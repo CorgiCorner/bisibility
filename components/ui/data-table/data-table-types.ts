@@ -22,6 +22,7 @@ export type DataTablePagination = {
 export type DataTableColumnMeta = {
   align?: "start" | "end";
   flex?: number;
+  headerHelp?: string;
   lockResize?: boolean;
   lockVisible?: boolean;
   pin?: "left" | "right";
@@ -55,6 +56,7 @@ export type DataTableProps<TRow extends DataTableRowBase> = DataTableLayoutContr
   id: string;
   layout?: "auto" | "fill";
   measureRows?: boolean;
+  onColumnOrderChange?: (next: readonly string[]) => void;
   onDensityChange?: (density: DataTableDensity) => void;
   onExpandedChange?: (next: ReadonlySet<string>) => void;
   onGroupRowClick?: (row: TRow) => void;
@@ -83,6 +85,7 @@ export type DataTableColumnsMenuProps<TRow extends DataTableRowBase> =
     footerContent?: ReactNode;
     columns: readonly DataTableColumn<TRow>[];
     id: string;
+    onColumnOrderChange?: (next: readonly string[]) => void;
   };
 
 export type DataTableDensityMenuProps = {

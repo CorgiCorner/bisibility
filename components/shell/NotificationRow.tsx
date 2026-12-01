@@ -70,7 +70,7 @@ const kindForType: Record<NotificationFeedItem["type"], NotificationKind> = {
 
 type NotificationRowProps = {
   item: NotificationFeedItem;
-  onNavigate: () => void;
+  onNavigate?: () => void;
   unread: boolean;
   timeZone?: string;
 };
@@ -112,7 +112,7 @@ export function NotificationRow({
             })
           : item.title;
     const target = data.linkTarget;
-    if (target && typeof target === "object" && !Array.isArray(target)) {
+    if (onNavigate && target && typeof target === "object" && !Array.isArray(target)) {
       if (typeof target.run === "string")
         runsHref = summaryRunsHref(item.projectId, { run: target.run });
       else if (typeof target.from === "string" && typeof target.to === "string")
@@ -143,56 +143,73 @@ export function NotificationRow({
     if (incidents.length) parts.push(t("summary.linkedIncidents", { count: incidents.length }));
     detail = new Intl.ListFormat(locale, { type: "unit" }).format(parts);
   }
+
+  const hasActions = summary && (runsHref !== null || incidents.length > 0);
+  const contentClassName = cn(
+    "flex w-full items-start gap-[11px] px-4 pt-3 text-left",
+    onNavigate && hasActions ? "pb-1.5" : "pb-3",
+  );
+  const content = (
+    <>
+      <span
+        className="grid h-8 w-8 flex-none place-items-center rounded-control"
+        style={{ background: tint.bg, color: tint.fg }}
+      >
+        <Icon aria-hidden size={16} weight="regular" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span
+          className={cn(
+            "block text-[13px] font-medium leading-[1.35] text-fg",
+            summary && "break-words",
+          )}
+          title={title}
+        >
+          {title}
+        </span>
+        <span
+          className={cn(
+            "mt-0.5 block font-sans text-[11px] text-fg-muted",
+            summary && "min-h-4 break-words leading-4 tabular-nums",
+          )}
+        >
+          {detail}
+        </span>
+      </span>
+      <span className="flex flex-none flex-col items-end gap-[5px]">
+        <span className="font-sans tabular-nums text-[10.5px] text-fg-muted">{item.time}</span>
+        <span
+          className="h-[7px] w-[7px] rounded-full bg-accent"
+          style={{ visibility: unread ? "visible" : "hidden" }}
+        />
+      </span>
+    </>
+  );
   return (
     <div
       data-notification-id={item.id}
       data-version={item.version}
-      className="group border-b border-border transition-colors last:border-b-0 hover:bg-bg-sunken focus-within:bg-bg-sunken"
+      className={cn(
+        "group border-b border-border last:border-b-0",
+        onNavigate && "transition-colors hover:bg-bg-sunken focus-within:bg-bg-sunken",
+      )}
     >
-      <Link
-        className={cn(
-          "flex w-full items-start gap-[11px] px-4 pt-3 text-left",
-          summary && (runsHref || incidents.length) ? "pb-1.5" : "pb-3",
-        )}
-        href={
-          summary && item.projectId ? `/app/${item.projectId}/runs/summaries/${item.id}` : item.href
-        }
-        onClick={onNavigate}
-      >
-        <span
-          className="grid h-8 w-8 flex-none place-items-center rounded-control"
-          style={{ background: tint.bg, color: tint.fg }}
+      {onNavigate ? (
+        <Link
+          className={contentClassName}
+          href={
+            summary && item.projectId
+              ? `/app/${item.projectId}/runs/summaries/${item.id}`
+              : item.href
+          }
+          onClick={onNavigate}
         >
-          <Icon aria-hidden size={16} weight="regular" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span
-            className={cn(
-              "block text-[13px] font-medium leading-[1.35] text-fg",
-              summary && "break-words",
-            )}
-            title={title}
-          >
-            {title}
-          </span>
-          <span
-            className={cn(
-              "mt-0.5 block font-sans text-[11px] text-fg-muted",
-              summary && "min-h-4 break-words leading-4 tabular-nums",
-            )}
-          >
-            {detail}
-          </span>
-        </span>
-        <span className="flex flex-none flex-col items-end gap-[5px]">
-          <span className="font-sans tabular-nums text-[10.5px] text-fg-muted">{item.time}</span>
-          <span
-            className="h-[7px] w-[7px] rounded-full bg-accent"
-            style={{ visibility: unread ? "visible" : "hidden" }}
-          />
-        </span>
-      </Link>
-      {summary && (runsHref || incidents.length > 0) ? (
+          {content}
+        </Link>
+      ) : (
+        <div className={cn(contentClassName, "break-words")}>{content}</div>
+      )}
+      {onNavigate && hasActions ? (
         <div className="ml-[43px] flex flex-wrap gap-x-3 gap-y-1 px-4 pb-3 text-xs text-accent-text [&_a]:no-underline [&_a:hover]:underline [&_a:focus-visible]:underline">
           {runsHref ? (
             <Link href={runsHref} onClick={onNavigate}>

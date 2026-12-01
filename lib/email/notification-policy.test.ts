@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ACCOUNT_ACCESS_EMAIL_PURPOSES, emailNotificationsDisabled } from "./notification-policy";
+import {
+  ACCOUNT_ACCESS_EMAIL_PURPOSES,
+  emailNotificationsDisabled,
+  skipEmailNotification,
+} from "./notification-policy";
 import { sendEmail } from "./send";
 
 const NOTIFICATION_EMAIL_PURPOSES = [
@@ -63,6 +67,9 @@ afterEach(() => {
 it.each(["1", "true", " yes ", "ON"])("uses the existing truthy parser for %s", (value) => {
   vi.stubEnv("EMAIL_NOTIFICATIONS_DISABLED", value);
   expect(emailNotificationsDisabled()).toBe(true);
+});
+it("keeps an AI limit alert when product notifications are off", () => {
+  expect(skipEmailNotification("ai-limit-alert")).toBe(false);
 });
 it.each([undefined, "", "0", "false", "off"])("leaves normal delivery enabled for %s", (value) => {
   vi.stubEnv("EMAIL_NOTIFICATIONS_DISABLED", value);

@@ -29,6 +29,7 @@ export type ModelPlaygroundCopy = Record<
   | "columnsChanged"
   | "draftChanged"
   | "prompt"
+  | "promptRequired"
   | "promptHint"
   | "language"
   | "market"

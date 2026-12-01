@@ -85,9 +85,15 @@ describe("keyword detail shared header", () => {
     );
 
     expect(screen.getAllByRole("button", { name: /United States/ })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "change" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Change schedule" })).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: "Device scope" })).toHaveLength(1);
     expect(screen.getAllByLabelText("Check scope")).toHaveLength(2);
+    for (const heading of screen.getAllByRole("heading", { level: 1, name: keyword.keyword })) {
+      const titleRow = heading.parentElement?.parentElement;
+      if (!titleRow) throw new Error("Keyword title row is missing");
+      expect(within(titleRow).getByRole("button", { name: "More keyword actions" })).toBeVisible();
+      expect(within(titleRow).queryByRole("button", { name: "Run check" })).not.toBeInTheDocument();
+    }
     const header = within(screen.getByRole("banner"));
     expect(header.getByRole("button", { name: /United States/ })).toBeInTheDocument();
     expect(header.getByRole("button", { name: "Device scope" })).toBeInTheDocument();

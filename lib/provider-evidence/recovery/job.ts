@@ -3,6 +3,7 @@ import { retryInterruptedRecovery } from "./retry-failure";
 import { providerRecoveryScope } from "./scope";
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { claimRecoveryIntent, finishRecoveryLookup } from "./lease";
 import { type LookupDependencies, lookupRecoveryEvidence } from "./lookup";
 import { recoveryWriteGateOpen } from "./predicate";
@@ -60,7 +61,11 @@ export async function runRecoveryLookup(intentId: string, dependencies?: LookupD
     const writeGateOpen = recoveryWriteGateOpen(original);
     const applied = await applyRecoveryLookup(lease, outcome);
     return { ...outcome, writeGateOpen, applied };
-  } catch {
+  } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") {
+      await finishRecoveryLookup(lease, error.reason);
+      return { kind: "skipped" as const, reason: error.reason };
+    }
     const retry = await retryInterruptedRecovery(lease);
     return { kind: "retry_scheduled" as const, retry };
   }

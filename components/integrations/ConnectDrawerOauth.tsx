@@ -2,6 +2,7 @@
 
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { googlePropertyOauthFailureMessage } from "@/lib/integrations/google-property-failure";
 import { defaultGoogleProperty } from "@/lib/integrations/google-property-grouping";
 import type { GoogleOAuthSetup } from "@/lib/integrations/types";
@@ -159,17 +160,19 @@ export function ConnectDrawerOauth({
     try {
       const result =
         selectionSource === "stored"
-          ? await saveStoredProperty?.({
+          ? saveStoredProperty &&
+            (await capacityActionClient(saveStoredProperty)({
               ...gscSelection,
               projectId,
               property: selectedValue,
               provider: oauthProviderId,
-            })
-          : await completePropertySelection?.({
+            }))
+          : completePropertySelection &&
+            (await capacityActionClient(completePropertySelection)({
               ...gscSelection,
               projectId,
               property: selectedValue,
-            });
+            }));
       if (!result) throw new Error(t("propertySelectionUnavailable"));
       if ("status" in result && result.status === "reauth_required") {
         setSetup({

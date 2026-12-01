@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ route: vi.fn(), mapping: vi.fn() }));
 vi.mock("@/lib/api/native-session", () => ({ handleNativeSessionApiRequest: mocks.route }));
 vi.mock("@/lib/mcp/tools", () => ({ mcpToolRestCall: mocks.mapping }));
+vi.mock("@/lib/mcp/schedule-tools", () => ({ dispatchScheduleTool: vi.fn() }));
 
 import { dispatchAssistantReadTool } from "./tool-dispatch";
 
@@ -34,4 +35,33 @@ test("sensitive or mutating tools cannot enter the read dispatch", async () => {
   await expect(
     dispatchAssistantReadTool("add_keywords", {}, principal, "prj_real", "call"),
   ).rejects.toThrow();
+});
+
+test("assistant schedule previews keep only the actor-bound review token", async () => {
+  const { dispatchScheduleTool } = await import("@/lib/mcp/schedule-tools");
+  const mockSchedule = vi.mocked(dispatchScheduleTool);
+  mockSchedule.mockResolvedValue({
+    ok: true,
+    status: 200,
+    payload: { preview_token: "signed-review", expected_revision: "1", api_key: "hidden" },
+  });
+  const input = { project_id: "prj_other", operation: "create_schedule", arguments: {} };
+  const result = await dispatchAssistantReadTool(
+    "preview_schedule_change",
+    input,
+    principal,
+    "prj_real",
+    "call",
+  );
+  expect(mockSchedule).toHaveBeenCalledWith(
+    "preview_schedule_change",
+    { ...input, project_id: "prj_real" },
+    principal,
+    "assistant-tool:call",
+  );
+  expect(result.payload).toEqual({ preview_token: "signed-review", expected_revision: "1" });
+  await expect(
+    dispatchAssistantReadTool("update_schedule", {}, principal, "prj_real", "call"),
+  ).rejects.toThrow("requires approval");
+  expect(mockSchedule).toHaveBeenCalledOnce();
 });

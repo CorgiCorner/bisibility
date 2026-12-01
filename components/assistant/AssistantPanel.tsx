@@ -31,6 +31,9 @@ export function AssistantPanel({ close, open, project }: Readonly<PanelProps>) {
   const [selection, select] = useAssistantSelection(project);
   const [history, setHistory] = useState(false);
   const config = data.config.data;
+  const hasConnectedProvider = config?.funding.some(
+    (item) => item.mode === "byok" && item.credential?.status === "active",
+  );
   const choice = composerChoice(config, selection);
   const activeRun = data.current?.runs.find((run) => run.id === data.current?.activeRunId);
   const busy =
@@ -47,7 +50,12 @@ export function AssistantPanel({ close, open, project }: Readonly<PanelProps>) {
       if (checked.isError || !checked.data) throw new Error("Setup unavailable");
       const next = composerChoice(checked.data, selection);
       const ready = checked.data.enabled && Boolean(next.model) && !next.fundingBlocked;
-      showToast(t(ready ? "setup.ready" : "setup.notReady"), {
+      const message = ready
+        ? "setup.ready"
+        : !checked.data.enabled && hasConnectedProvider
+          ? "setup.description"
+          : "setup.notReady";
+      showToast(t(message), {
         severity: ready ? "success" : "warning",
       });
     } catch {
@@ -110,6 +118,7 @@ export function AssistantPanel({ close, open, project }: Readonly<PanelProps>) {
         <AssistantSetupState
           project={project}
           canManage={config.project.role === "admin" || config.project.role === "owner"}
+          hasConnectedProvider={hasConnectedProvider}
           checking={data.config.isFetching}
           onCheck={() => void checkSetup()}
         />

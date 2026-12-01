@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   resourceUrl: "https://resource.example.com/api/mcp",
   userFindUnique: vi.fn(),
   getOAuthClientScopePolicy: vi.fn(),
-  verifyAccessToken: vi.fn(),
+  verifyBearerToken: vi.fn(),
 }));
 
 vi.mock("@/lib/auth/auth", () => ({
@@ -33,7 +33,7 @@ vi.mock("@/lib/queries/oauth-consent", () => ({
 }));
 
 vi.mock("better-auth/oauth2", () => ({
-  verifyAccessToken: mocks.verifyAccessToken,
+  verifyBearerToken: mocks.verifyBearerToken,
 }));
 
 function request(token?: string, host = "rank.example.com") {
@@ -64,7 +64,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("uses configured verification inputs despite a hostile Host header", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       client_id: "custom-client",
       scope: "openid read write admin",
       sub: "user_1",
@@ -82,7 +82,7 @@ describe("MCP OAuth authentication", () => {
       request("oauth-access-token", "attacker.example.com"),
     );
 
-    expect(mocks.verifyAccessToken).toHaveBeenCalledWith("oauth-access-token", {
+    expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
       jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
@@ -103,7 +103,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("ignores the request host when verifying the MCP OAuth trust boundary", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({ scope: "read", sub: "user_1" });
+    mocks.verifyBearerToken.mockResolvedValue({ scope: "read", sub: "user_1" });
     mocks.userFindUnique.mockResolvedValue({
       deactivatedAt: null,
       email: "owner@example.com",
@@ -115,7 +115,7 @@ describe("MCP OAuth authentication", () => {
 
     await authenticateMcpOAuthRequest(request("oauth-access-token"));
 
-    const verificationOptions = mocks.verifyAccessToken.mock.calls[0]?.[1];
+    const verificationOptions = mocks.verifyBearerToken.mock.calls[0]?.[1];
     expect(verificationOptions?.jwksUrl).not.toContain("rank.example.com");
     expect(verificationOptions?.verifyOptions.audience).not.toContain("rank.example.com");
     expect(verificationOptions?.verifyOptions.issuer).not.toContain("rank.example.com");
@@ -125,7 +125,7 @@ describe("MCP OAuth authentication", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("SITE_URL", "");
     vi.stubEnv("TRUST_REQUEST_ORIGIN", "true");
-    mocks.verifyAccessToken.mockResolvedValue({ scope: "read", sub: "user_1" });
+    mocks.verifyBearerToken.mockResolvedValue({ scope: "read", sub: "user_1" });
     mocks.userFindUnique.mockResolvedValue({
       deactivatedAt: null,
       email: "owner@example.com",
@@ -137,7 +137,7 @@ describe("MCP OAuth authentication", () => {
 
     await authenticateMcpOAuthRequest(request("oauth-access-token", "attacker.example.com"));
 
-    expect(mocks.verifyAccessToken).toHaveBeenCalledWith("oauth-access-token", {
+    expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
       jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
@@ -154,7 +154,7 @@ describe("MCP OAuth authentication", () => {
     expect(result.response.headers.get("www-authenticate")).toBe(
       'Bearer resource_metadata="https://resource.example.com/.well-known/oauth-protected-resource/api/mcp"',
     );
-    expect(mocks.verifyAccessToken).not.toHaveBeenCalled();
+    expect(mocks.verifyBearerToken).not.toHaveBeenCalled();
   });
 
   it("ignores the request host in the WWW-Authenticate metadata challenge", async () => {
@@ -162,7 +162,7 @@ describe("MCP OAuth authentication", () => {
     if (!("response" in result)) throw new Error("Expected an OAuth challenge response.");
 
     expect(result.response.headers.get("www-authenticate")).not.toContain("rank.example.com");
-    expect(mocks.verifyAccessToken).not.toHaveBeenCalled();
+    expect(mocks.verifyBearerToken).not.toHaveBeenCalled();
   });
 
   it("keeps the challenge available when no authentication server URL is configured", async () => {
@@ -177,7 +177,7 @@ describe("MCP OAuth authentication", () => {
     expect(result.response.headers.get("www-authenticate")).toBe(
       'Bearer resource_metadata="http://localhost:3000/.well-known/oauth-protected-resource/api/mcp"',
     );
-    expect(mocks.verifyAccessToken).not.toHaveBeenCalled();
+    expect(mocks.verifyBearerToken).not.toHaveBeenCalled();
   });
 
   it("fails closed when no authentication server URL is configured", async () => {
@@ -186,12 +186,12 @@ describe("MCP OAuth authentication", () => {
     await expect(authenticateMcpOAuthRequest(request("oauth-access-token"))).rejects.toThrow(
       "MCP OAuth token verification requires BETTER_AUTH_URL to be configured.",
     );
-    expect(mocks.verifyAccessToken).not.toHaveBeenCalled();
+    expect(mocks.verifyBearerToken).not.toHaveBeenCalled();
   });
 
   it("rejects verifier failures without emitting temporary diagnostics", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    mocks.verifyAccessToken.mockRejectedValue(
+    mocks.verifyBearerToken.mockRejectedValue(
       new APIError("UNAUTHORIZED", { message: "invalid audience" }),
     );
 
@@ -199,7 +199,7 @@ describe("MCP OAuth authentication", () => {
     if (!("response" in result)) throw new Error("Expected an OAuth rejection response.");
 
     expect(result.response.status).toBe(401);
-    expect(mocks.verifyAccessToken).toHaveBeenCalledWith("oauth-access-token", {
+    expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
       jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
@@ -211,7 +211,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it.each([401, 403] as const)("recognizes verifier base errors with status %s", async (status) => {
-    mocks.verifyAccessToken.mockRejectedValue(new VerifierAPIError(status));
+    mocks.verifyBearerToken.mockRejectedValue(new VerifierAPIError(status));
     const result = await authenticateMcpOAuthRequest(request("oauth-access-token"));
     expect(result).toMatchObject({ response: expect.objectContaining({ status: 401 }) });
     expect(mocks.userFindUnique).not.toHaveBeenCalled();
@@ -222,14 +222,14 @@ describe("MCP OAuth authentication", () => {
     Object.assign(new Error("private detail"), { name: "APIError", statusCode: 401 }),
     { statusCode: 403 },
   ])("does not treat infrastructure or shaped errors as invalid credentials", async (error) => {
-    mocks.verifyAccessToken.mockRejectedValue(error);
+    mocks.verifyBearerToken.mockRejectedValue(error);
     const result = await authenticateMcpOAuthRequest(request("oauth-access-token"));
     expect(result).toMatchObject({ response: expect.objectContaining({ status: 503 }) });
     expect(mocks.userFindUnique).not.toHaveBeenCalled();
   });
 
   it("fails closed with a safe response for unknown verifier failures", async () => {
-    mocks.verifyAccessToken.mockRejectedValue(
+    mocks.verifyBearerToken.mockRejectedValue(
       new Error("private verifier detail with oauth-access-token"),
     );
     const result = await authenticateMcpOAuthRequest(request("oauth-access-token"));
@@ -240,7 +240,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("rejects tokens without a user subject or bisibility access scope", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({ scope: "openid", sub: "user_1" });
+    mocks.verifyBearerToken.mockResolvedValue({ scope: "openid", sub: "user_1" });
 
     const result = await authenticateMcpOAuthRequest(request("oauth-access-token"));
     if (!("response" in result)) throw new Error("Expected an OAuth rejection response.");
@@ -250,7 +250,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("carries the JWT client_id as the OAuth client credential id", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       client_id: "mcp-client-1",
       scope: "read",
       sub: "user_1",
@@ -271,7 +271,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("falls back to azp, then to a literal client id, for missing client claims", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       azp: "mcp-client-2",
       scope: "read",
       sub: "user_1",
@@ -289,7 +289,7 @@ describe("MCP OAuth authentication", () => {
     if (!("auth" in azpResult)) throw new Error("Expected an authenticated auth result.");
     expect(azpResult.auth.oauthClientId).toBe("mcp-client-2");
 
-    mocks.verifyAccessToken.mockResolvedValue({ scope: "read", sub: "user_1" });
+    mocks.verifyBearerToken.mockResolvedValue({ scope: "read", sub: "user_1" });
     const fallbackResult = await authenticateMcpOAuthRequest(request("oauth-access-token"));
     if (!("auth" in fallbackResult)) throw new Error("Expected an authenticated auth result.");
     expect(fallbackResult.auth.oauthClientId).toBe("oauth");
@@ -302,7 +302,7 @@ describe("MCP OAuth authentication", () => {
         name: "ChatGPT",
         redirectUris: ["https://callback.example.com/return"],
       });
-      mocks.verifyAccessToken.mockResolvedValue({
+      mocks.verifyBearerToken.mockResolvedValue({
         [claim]: "chat-client",
         scope: "openid read write admin tokens:write",
         sub: "user_1",
@@ -323,7 +323,7 @@ describe("MCP OAuth authentication", () => {
 
   it("does not invent read access when a ChatGPT token only grants a broader scope", async () => {
     mocks.getOAuthClientScopePolicy.mockResolvedValue({ name: "ChatGPT", redirectUris: [] });
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       client_id: "chat-client",
       scope: "admin",
       sub: "user_1",
@@ -334,14 +334,14 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("does not let an unidentified token client retain write access", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({ scope: "write", sub: "user_1" });
+    mocks.verifyBearerToken.mockResolvedValue({ scope: "write", sub: "user_1" });
     const result = await authenticateMcpOAuthRequest(request("missing-client-token"));
     expect(result).toMatchObject({ response: expect.objectContaining({ status: 401 }) });
     expect(mocks.userFindUnique).not.toHaveBeenCalled();
   });
 
   it("refuses the first-party app client before evaluating any scope", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       azp: "bisibility-ios",
       scope: "openid read write admin",
       sub: "user_1",
@@ -355,7 +355,7 @@ describe("MCP OAuth authentication", () => {
   });
 
   it("rejects api-only scopes, which never map to MCP access", async () => {
-    mocks.verifyAccessToken.mockResolvedValue({
+    mocks.verifyBearerToken.mockResolvedValue({
       client_id: "custom-client",
       scope: "openid api:read api:write",
       sub: "user_1",

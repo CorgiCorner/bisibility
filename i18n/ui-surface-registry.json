@@ -794,27 +794,11 @@
     },
     {
       "anchor": "module",
-      "fingerprint": "2a7dd40ee4368d278e7ec83d0df05f9a37167ae358afee84349ab9aae825b1d0",
-      "kind": "jsx-text",
-      "path": "components/keywords/KeywordHeaderCard.test-utils.tsx",
-      "reason": "KeywordHeaderCard test-utils provides unmounted test controls only. Current consumer: module; retained value: \"Edit\".",
-      "text": "Edit"
-    },
-    {
-      "anchor": "module",
       "fingerprint": "44419e672b1c7ca837def4dc8e7d8baa4cea5903520fcfd73bd48b91d9e34af7",
       "kind": "jsx-text",
       "path": "components/keywords/KeywordHeaderCard.test-utils.tsx",
       "reason": "KeywordHeaderCard test-utils provides unmounted test controls only. Current consumer: module; retained value: \"Selected depth\".",
       "text": "Selected depth"
-    },
-    {
-      "anchor": "module",
-      "fingerprint": "b6b2f9616b634686ed8b5b35e11b8c4f69395355efe54eadad4b44a955bc69ee",
-      "kind": "jsx-text",
-      "path": "components/keywords/KeywordHeaderCard.test-utils.tsx",
-      "reason": "KeywordHeaderCard test-utils provides unmounted test controls only. Current consumer: module; retained value: \"Export\".",
-      "text": "Export"
     },
     {
       "anchor": "module",
@@ -2014,6 +1998,8 @@
       "components/ai-research/useAiResearchCatalogRefresh.ts",
       "components/ai-research/useAiResearchSubmission.ts",
       "components/ai-research/useModelPlayground.ts",
+      "components/ai-research/useModelPlaygroundCatalogs.ts",
+      "components/ai-research/useModelPlaygroundCopy.ts",
       "components/ai-research/useModelPlaygroundLifecycle.ts",
       "components/ai-research/useModelPlaygroundQuote.ts",
       "components/ai-research/useModelPlaygroundRead.ts",
@@ -2115,6 +2101,7 @@
       "components/integrations/ConnectDrawerSchema.ts",
       "components/integrations/project-chain-labels.ts",
       "components/integrations/provider-auth.ts",
+      "components/integrations/provider-billing-connections.ts",
       "components/integrations/provider-card-actions.ts",
       "components/integrations/provider-card-config.ts",
       "components/integrations/provider-credentials.ts",
@@ -2162,7 +2149,6 @@
       "components/keywords/grid/schedule-monthly-delta.ts",
       "components/keywords/grid/set-schedule-model.ts",
       "components/keywords/grid/set-schedule-request.ts",
-      "components/keywords/grid/use-filter-chip-edges.ts",
       "components/keywords/grid/use-flat-rank-tracker-navigation.ts",
       "components/keywords/grid/use-keywords-grid-view-state.ts",
       "components/keywords/grid/use-personal-keyword-layout.ts",
@@ -2352,6 +2338,7 @@
       "components/shell/user-menu-items.ts",
       "components/shell/workspace-labels.ts",
       "components/shell/workspace-menu-placement.ts",
+      "components/shell/workspace-shell-layout.ts",
       "components/site-audit/site-audit-table-layout.ts",
       "components/site-audit/useSiteAuditProgress.ts",
       "components/timeline/timeline-note-form-schema.ts",
@@ -2369,6 +2356,7 @@
       "components/ui/data-table/data-table-sorting.ts",
       "components/ui/data-table/data-table-story-fixtures.ts",
       "components/ui/data-table/data-table-styles.ts",
+      "components/ui/data-table/use-data-table-column-reorder.ts",
       "components/ui/data-table/use-data-table.ts",
       "components/ui/filter-chip-styles.ts",
       "components/ui/header-icon-button-styles.ts",
@@ -2386,6 +2374,7 @@
       "components/ui/toast-lifecycle.ts",
       "components/ui/toggle-control-styles.ts",
       "components/ui/toolbar-control-styles.ts",
+      "components/ui/use-scroll-edges.ts",
       "components/ui/useLiveNow.ts",
       "components/usage/usage-page-layout.ts",
       "components/usagekit/figure-sorting.ts",
@@ -4666,6 +4655,16 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/ai-research/useModelPlaygroundCatalogs.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/ai-research/useModelPlaygroundCopy.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/ai-research/useModelPlaygroundLifecycle.ts",
       "status": "pending"
     },
@@ -6510,6 +6509,11 @@
     },
     {
       "kind": "render",
+      "path": "components/domain-overview/DomainOverviewFailedAttempt.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/domain-overview/DomainOverviewKeywordsTable.tsx",
       "status": "excluded"
     },
@@ -6930,6 +6934,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/integrations/provider-billing-connections.ts",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/integrations/provider-card-actions.ts",
       "status": "pending"
     },
@@ -7071,6 +7080,11 @@
     {
       "kind": "render",
       "path": "components/invite/InviteSignOutButton.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keyword-detail-history/AttemptHistoryDetails.tsx",
       "status": "migrated"
     },
     {
@@ -7394,11 +7408,6 @@
       "status": "migrated"
     },
     {
-      "kind": "render",
-      "path": "components/keywords/filters/UrlFilterToggle.tsx",
-      "status": "migrated"
-    },
-    {
       "kind": "ui-data",
       "path": "components/keywords/grid/bulk-action-error.ts",
       "status": "migrated"
@@ -7515,11 +7524,6 @@
     },
     {
       "kind": "render",
-      "path": "components/keywords/grid/KeywordColumnOrderControl.tsx",
-      "status": "migrated"
-    },
-    {
-      "kind": "render",
       "path": "components/keywords/grid/KeywordDataTable.tsx",
       "status": "migrated"
     },
@@ -7576,11 +7580,6 @@
     {
       "kind": "render",
       "path": "components/keywords/grid/KeywordRecordedCheckCell.tsx",
-      "status": "migrated"
-    },
-    {
-      "kind": "render",
-      "path": "components/keywords/grid/KeywordReportSummary.tsx",
       "status": "migrated"
     },
     {
@@ -7685,6 +7684,11 @@
     },
     {
       "kind": "render",
+      "path": "components/keywords/grid/KeywordTableViewportFrame.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/keywords/grid/market-grid-cells.tsx",
       "status": "migrated"
     },
@@ -7696,6 +7700,11 @@
     {
       "kind": "render",
       "path": "components/keywords/grid/NewScheduleFromSelection.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/grid/RankTrackerLocalReportState.tsx",
       "status": "migrated"
     },
     {
@@ -7771,11 +7780,6 @@
     {
       "kind": "render",
       "path": "components/keywords/grid/TargetRankingCell.tsx",
-      "status": "migrated"
-    },
-    {
-      "kind": "ui-data",
-      "path": "components/keywords/grid/use-filter-chip-edges.ts",
       "status": "migrated"
     },
     {
@@ -8010,8 +8014,18 @@
     },
     {
       "kind": "render",
+      "path": "components/keywords/KeywordMarketField.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/keywords/KeywordMarketsDrawer.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/KeywordMoreActions.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -8061,6 +8075,16 @@
     {
       "kind": "render",
       "path": "components/keywords/KeywordTrafficCard.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/KeywordTrafficEmptyPanel.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/KeywordTrafficHeader.tsx",
       "status": "migrated"
     },
     {
@@ -8232,6 +8256,11 @@
       "kind": "render",
       "path": "components/keywords/saved/SavedKeywordsWorkspace.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/saved/SaveKeywordDialog.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -9913,6 +9942,11 @@
     },
     {
       "kind": "render",
+      "path": "components/research-history/HistoryFilterChip.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/research-history/HistoryMeta.tsx",
       "status": "migrated"
     },
@@ -9929,6 +9963,16 @@
     {
       "kind": "render",
       "path": "components/research-history/ResearchHistoryButton.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/research-history/ResearchResultsToolbar.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/research-history/StoredReportHistory.tsx",
       "status": "migrated"
     },
     {
@@ -10184,6 +10228,11 @@
     {
       "kind": "render",
       "path": "components/schedules/ArchiveScheduleModal.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/schedules/DataSyncScheduleSwitch.tsx",
       "status": "migrated"
     },
     {
@@ -10858,6 +10907,11 @@
     },
     {
       "kind": "render",
+      "path": "components/settings/advanced/AlteredResultsCard.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/settings/advanced/BackupExportCard.tsx",
       "status": "migrated"
     },
@@ -11443,6 +11497,11 @@
     },
     {
       "kind": "render",
+      "path": "components/shell/ActivationLink.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/shell/AdminPageExtension.tsx",
       "status": "migrated"
     },
@@ -11464,6 +11523,11 @@
     {
       "kind": "render",
       "path": "components/shell/AppHeaderTitle.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/shell/AppHeaderToolbar.tsx",
       "status": "migrated"
     },
     {
@@ -11504,6 +11568,11 @@
     {
       "kind": "render",
       "path": "components/shell/ContextSwitcherTrigger.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/shell/DashboardActivationExtension.tsx",
       "status": "migrated"
     },
     {
@@ -11752,6 +11821,11 @@
       "status": "migrated"
     },
     {
+      "kind": "ui-data",
+      "path": "components/shell/workspace-shell-layout.ts",
+      "status": "migrated"
+    },
+    {
       "kind": "render",
       "path": "components/shell/WorkspaceCreateRow.tsx",
       "status": "pending"
@@ -11788,7 +11862,22 @@
     },
     {
       "kind": "render",
+      "path": "components/site-audit/SiteAuditAllowancePanel.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/site-audit/SiteAuditForm.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditIssueEvidence.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditIssues.tsx",
       "status": "pending"
     },
     {
@@ -11798,7 +11887,27 @@
     },
     {
       "kind": "render",
+      "path": "components/site-audit/SiteAuditPages.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditReportPanel.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/site-audit/SiteAuditResults.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditRunStatus.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditStart.tsx",
       "status": "pending"
     },
     {
@@ -12129,6 +12238,11 @@
     {
       "kind": "render",
       "path": "components/ui/data-table/ReadOnlyDataTable.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/ui/data-table/use-data-table-column-reorder.ts",
       "status": "pending"
     },
     {
@@ -12613,6 +12727,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/ui/use-scroll-edges.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/ui/useLiveNow.ts",
       "status": "migrated"
     },
@@ -12643,7 +12762,17 @@
     },
     {
       "kind": "render",
+      "path": "components/usage/CostFormField.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/usage/CostLiveSummary.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/usage/CostPriceChanges.tsx",
       "status": "migrated"
     },
     {

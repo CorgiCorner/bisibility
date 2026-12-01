@@ -54,6 +54,20 @@ describe("project markets query", () => {
     );
   });
 
+  it("loads market creation context without reading rank history for the keyword list", async () => {
+    const view = await getProjectMarkets("prj_abcdefghijklmnopqrstuvwx", {
+      ...options,
+      includeRankStats: false,
+    });
+
+    expect(view.markets.map((market) => market.status)).toEqual(["active", "paused"]);
+    expect(view.markets[0]).toMatchObject({ activeKeywordCount: 2, monthlyCostCents: 0 });
+    expect(view.markets[0]).not.toHaveProperty("currentVisibility");
+    expect(view.marketCreation?.sources).toMatchObject([{ id: activeMarket.publicId }]);
+    expect(mocks.prisma.rankCheck.count).not.toHaveBeenCalled();
+    expect(mocks.prisma.rankCheck.findMany).not.toHaveBeenCalled();
+  });
+
   it("counts one keyword with two devices as two targets", async () => {
     const query = mocks.prisma.project.findUnique;
     const data = await query();

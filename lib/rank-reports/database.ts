@@ -88,21 +88,20 @@ export async function loadRetainedRankReportTargets(
     ...(onlyCheckPublicId ? { publicId: onlyCheckPublicId } : {}),
     ...(options.excludeRestored ? { recoveryRestoredAt: null } : {}),
   };
-  const [count, itemCount] = await Promise.all([
-    tx.rankCheck.count({ where }),
-    includeItems
-      ? tx.observationItem.count({
-          where: {
+  // Both counts share one transaction connection.
+  const count = await tx.rankCheck.count({ where });
+  const itemCount = includeItems
+    ? await tx.observationItem.count({
+        where: {
+          createdAt: { lte: policy.asOf },
+          observationRun: {
             createdAt: { lte: policy.asOf },
-            observationRun: {
-              createdAt: { lte: policy.asOf },
-              projectId: scope.project.id,
-              rankCheck: where,
-            },
+            projectId: scope.project.id,
+            rankCheck: where,
           },
-        })
-      : Promise.resolve(0),
-  ]);
+        },
+      })
+    : 0;
   if (count > limits.maxChecks || itemCount > limits.maxItems) throw new RankReportCapacityError();
   const readBatch = (cursor?: string) =>
     tx.rankCheck.findMany({

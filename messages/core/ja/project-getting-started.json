@@ -11,6 +11,15 @@
       "first_check": "最初の順位チェックを実行",
       "confirm_competitors": "競合を確定"
     },
+    "result": {
+      "completedChecks": "{count, plural, other {順位チェック完了 # 件}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, other {ほか # 件の競合サイト}}",
+        "keywords": "{count, plural, other {ほか # 件のキーワード}}",
+        "sources": "{count, plural, other {ほか # 件のデータソース}}"
+      }
+    },
     "cta": {
       "create_project": "プロジェクトを作成",
       "connect_source": "データソースを接続",

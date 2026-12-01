@@ -41,15 +41,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SavedWindow: Story = {
-  args: { history: fixtureHistoryPort(), keyword: "Stored target", timeZone: "UTC" },
+  args: { history: fixtureHistoryPort(), timeZone: "UTC" },
 };
 
 export const EmptyWindow: Story = {
-  args: { history: fixtureHistoryPort(historyPages(0)), keyword: "Stored target", timeZone: "UTC" },
+  args: { history: fixtureHistoryPort(historyPages(0)), timeZone: "UTC" },
 };
 
 export const AlignedDetailCards: Story = {
-  args: { history: fixtureHistoryPort(historyPages(0)), keyword: "Stored target", timeZone: "UTC" },
+  args: { history: fixtureHistoryPort(historyPages(0)), timeZone: "UTC" },
   render: (args) => (
     <div className="flex min-w-0 flex-col gap-4">
       <KeywordDetailHeaderChrome
@@ -72,7 +72,7 @@ boundaries.observations.records = [
 export const UnknownAndScopeBoundary: Story = {
   args: {
     history: fixtureHistoryPort(boundaries),
-    keyword: "Changed search definition",
+
     timeZone: "Europe/Warsaw",
   },
 };
@@ -81,11 +81,11 @@ const large = pagedHistory();
 const paging = fixtureHistoryPort(large.first);
 paging.readPage = async ({ stream }) => ({ ok: true, value: large.rest[stream] });
 export const MoreThan240: Story = {
-  args: { history: paging, keyword: "320 retained observations and attempts", timeZone: "UTC" },
+  args: { history: paging, timeZone: "UTC" },
 };
 
 const conflict = fixtureHistoryPort(large.first);
 conflict.readPage = async () => ({ ok: false, reason: "snapshot_conflict" });
 export const SnapshotChanged: Story = {
-  args: { history: conflict, keyword: "Stored target", timeZone: "UTC" },
+  args: { history: conflict, timeZone: "UTC" },
 };

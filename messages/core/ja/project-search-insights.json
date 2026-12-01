@@ -371,6 +371,7 @@
       "syncToastAlreadyRunning": "同期はすでに実行中です。完了すると画面が更新されます。",
       "syncToastNoConnection": "先に Search Console のプロパティを接続してから同期を実行してください。",
       "syncToastUnavailable": "同期はまだ利用できません。インポート済みのデータには影響ありません。",
+      "syncToastActivationRequired": "同期するには有料プランが必要です。同期するには有料プランを有効にしてください。インポート済みのデータは引き続き利用できます。",
       "openSearchConsole": "Search Console を開く",
       "searchConsoleModule": "Search Console モジュール",
       "noFinalizedDaysForProperty": "{property} の確定日はまだありません",
@@ -450,7 +451,8 @@
         "outside": "接続中のプロパティ外の URL が含まれています。URL は送信されませんでした。",
         "daily": "日次の検査上限に達しました。次の太平洋時間午前0時のリセットをお待ちください。",
         "minute": "1分あたりの上限に達しました。しばらく待ってから再試行してください。",
-        "failure": "検査に失敗しました。接続を確認して再試行してください。"
+        "failure": "検査に失敗しました。接続を確認して再試行してください。",
+        "activationRequired": "検査するには有料プランが必要です。URL を検査するには有料プランを有効にしてください。URL は送信されませんでした。"
       },
       "storedDescription": "Google が保持する登録状態です。ライブテストではありません。このパネルを開いても Google へのリクエストは発生しません。",
       "verdict": "判定",
@@ -595,6 +597,7 @@
       "readSitemaps": "サイトマップを読み込む",
       "refreshSitemaps": "サイトマップを更新",
       "sitemapReadFailed": "サイトマップを読み込めませんでした。Search Console の接続を確認し、再試行してください。",
+      "sitemapReadActivationRequired": "サイトマップを読み込むには有料プランが必要です。読み込むには有料プランを有効にしてください。保存済みのサイトマップは引き続き利用できます。",
       "sitemapReadRateLimited": "サイトマップを再読み込みする前に1分お待ちください。",
       "inspectionDetails": "検査の詳細",
       "modeLabel": "自動検査",

@@ -7,6 +7,8 @@ import {
   PROVIDER_REQUEST_SOURCES,
   type ProviderRequestContext,
   providerStage,
+  providerTagForRead,
+  providerTagRead,
   resolveProviderInstanceSlug,
 } from "./tag";
 
@@ -51,6 +53,63 @@ describe("buildProviderTag", () => {
       );
     },
   );
+
+  it("appends ;r=2 only for the second read and keeps the first tag byte-for-byte", () => {
+    const input = { context, instanceSlug: "white-label", stage: "production" };
+    const first =
+      "app=white-label;stage=prod;src=app;trg=manual;f=rank_check;p=project-456;c=check:123";
+    expect(buildProviderTag(input)).toBe(first);
+    expect(buildProviderTag({ ...input, read: undefined })).toBe(first);
+    expect(buildProviderTag(input)).not.toContain(";r=");
+    const second = buildProviderTag({ ...input, read: 2 });
+    expect(second).toBe(`${first};r=2`);
+    expect(providerTagRead(first)).toBe(1);
+    expect(providerTagRead(second)).toBe(2);
+    expect(providerTagForRead(first, 1)).toBe(first);
+    expect(providerTagForRead(first, 2)).toBe(second);
+    expect(providerTagForRead(second, 2)).toBe(second);
+    expect(providerTagForRead("fixture", 2)).toBe("fixture;r=2");
+  });
+
+  it("rejects a read marker other than the second-read suffix", () => {
+    expect(providerTagRead(`${context.correlationId};r=1`)).toBeNull();
+    expect(providerTagRead("app=b;r=2;c=check")).toBeNull();
+    expect(() => buildProviderTag({ context, instanceSlug: "b", read: 1 as never })).toThrow(
+      "read is invalid",
+    );
+    expect(() => providerTagForRead("app=b;r=1", 2)).toThrow("exceeds 255 bytes");
+    expect(() => providerTagForRead("already;r=2", 1)).toThrow("read is invalid");
+  });
+
+  it("counts the second-read suffix toward the 255-byte bound and keeps the correlation id", () => {
+    const projectId = "p".repeat(64);
+    const correlationId = "c".repeat(138);
+    const input = {
+      context: { ...context, correlationId, projectId },
+      instanceSlug: "b",
+      stage: "dev",
+    };
+    const first = buildProviderTag(input);
+    const second = buildProviderTag({ ...input, read: 2 });
+    expect(Buffer.byteLength(first, "utf8")).toBe(255);
+    expect(Buffer.byteLength(second, "utf8")).toBe(255);
+    expect(second.endsWith(`;r=2`)).toBe(true);
+    expect(second.endsWith(`c=${correlationId};r=2`)).toBe(true);
+    expect(providerTagForRead(first, 2)).toBe(second);
+    expect(second.slice(second.lastIndexOf("p=") + 2, second.lastIndexOf(";c="))).toBe(
+      "p".repeat(60),
+    );
+    const shortestPrefix = "app=b;stage=dev;src=app;trg=manual;f=rank_check;p=p;c=";
+    const filled = "c".repeat(255 - Buffer.byteLength(shortestPrefix, "utf8"));
+    expect(() =>
+      buildProviderTag({
+        context: { ...context, correlationId: filled, projectId: "p" },
+        instanceSlug: "b",
+        stage: "dev",
+        read: 2,
+      }),
+    ).toThrow("correlationId is too long");
+  });
 
   it("preserves the legacy tag byte-for-byte when no credential source is supplied", () => {
     const input = { context, instanceSlug: "white-label", stage: "production" };

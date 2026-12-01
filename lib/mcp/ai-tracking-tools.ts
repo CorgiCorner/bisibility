@@ -1,6 +1,7 @@
 import { operationPolicy } from "@/lib/api/operation-policy";
 import { operationPath } from "./operation-path";
 import type { RestCall } from "./rest-call";
+import { deprecatedPromptTrackerSchedules } from "./tracking-contract";
 import type { JsonObject, McpToolDefinition } from "./types";
 
 // MCP membership remains an explicit opt-in, independent of new REST policies.
@@ -71,11 +72,15 @@ export const promptTrackerToolDefinitions: McpToolDefinition[] = operations.map(
   const member = memberParameter(route.path);
   const preview = name === "previewPromptTrackerRun" || name === "promptResearchSuggestionsPreview";
   const readOnly = route.method === "GET" || preview || name === "suggestPromptResearchPrompts";
+  const replacement =
+    deprecatedPromptTrackerSchedules[name as keyof typeof deprecatedPromptTrackerSchedules];
   return {
     name,
+    ...(replacement ? { _meta: { deprecated: true, replacement } } : {}),
     title: name.replace(/([A-Z])/g, " $1").trim(),
-    description:
-      name.startsWith("promptResearch") || name.includes("PromptResearch")
+    description: replacement
+      ? `Deprecated. Use ${replacement} for unified schedules.`
+      : name.startsWith("promptResearch") || name.includes("PromptResearch")
         ? preview
           ? "Spend-free Prompt Research suggestion preview. Never submits a provider task."
           : "Prompt Research suggestions to review. Accepted drafts become Prompt Tracker prompts."

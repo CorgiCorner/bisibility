@@ -15,6 +15,7 @@ export async function assertRankCheckConnectionAllocation(
     connection: RankCheckConnectionInput;
     depth: SerpDepth;
     projectId: string;
+    restoreAlteredSerpResults?: boolean;
     surface: ProviderRequestSurface;
   },
   db: Pick<PrismaClient, "$queryRaw" | "project" | "providerConnection">,
@@ -25,6 +26,7 @@ export async function assertRankCheckConnectionAllocation(
     input.depth,
     input.connection.costPerCheckCents,
     input.connection.rateContext ?? LIST_PROVIDER_RATE_CONTEXT,
+    { restoreAlteredSerpResults: input.restoreAlteredSerpResults },
   );
   await assertProviderAllocationAvailable(
     {
@@ -46,6 +48,7 @@ export async function assertQueuedRankCheckBatchAllocation(
     connection: { id: string };
     priority: DataForSeoQueuePriority;
     projectId: string;
+    restoreAlteredSerpResults?: boolean;
     surface: ProviderRequestSurface;
     tasks: readonly { depth: SerpDepth; estimatedCostCents?: number; keyword?: string }[];
   },
@@ -55,7 +58,12 @@ export async function assertQueuedRankCheckBatchAllocation(
     (sum, task) =>
       sum +
       (task.estimatedCostCents ??
-        dataForSeoQueuedEstimate(input.priority, task.depth, task.keyword)),
+        dataForSeoQueuedEstimate(
+          input.priority,
+          task.depth,
+          task.keyword,
+          input.restoreAlteredSerpResults,
+        )),
     0,
   );
   const estimatedUsageQuantity = input.tasks.reduce(

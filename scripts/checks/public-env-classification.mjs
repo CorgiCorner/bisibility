@@ -40,6 +40,7 @@ export const envClassification = {
     "LOCAL_MONITOR_RECURRING_ENABLED",
   ],
   hostedOnly: [
+    "AI_ALERT_EMAIL",
     "AI_RESPONSE_ENGINES_ENABLED",
     "AMPLIFY_HOSTING",
     "APNS_KEY_ID",
@@ -65,6 +66,7 @@ export const envClassification = {
     "REVIEW_LOGIN_CODE_HASH",
     "REVIEW_LOGIN_EMAIL",
     "REVIEW_LOGIN_EXPIRES_AT",
+    "INTERNAL_PLAN_LOGIN_SLOTS",
     "ROADMAP_BOARD_ENABLED",
     "ROADMAP_FEEDBACK_ENABLED",
     "ROADMAP_FEEDBACK_NOTIFY_EMAIL",

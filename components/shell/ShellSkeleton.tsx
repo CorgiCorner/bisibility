@@ -16,6 +16,7 @@
 import { navItemGroups, navItems } from "@/lib/nav/nav-items";
 import { Fragment, type ReactNode } from "react";
 import { ShellHeaderLoading } from "./ShellHeaderLoading";
+import { workspaceRailFrame, workspaceShellGrid } from "./workspace-shell-layout";
 
 // The boundary has no project yet, so the rail is built against the literal route pattern.
 // Only the row counts are used - the hrefs and labels are discarded.
@@ -67,14 +68,18 @@ function RailHeading({ collapsed }: Readonly<{ collapsed: boolean }>) {
   );
 }
 
-function SidebarSkeleton({ collapsed }: Readonly<{ collapsed: boolean }>) {
+function SidebarSkeleton({
+  collapsed,
+  tabletOnly = false,
+}: Readonly<{ collapsed: boolean; tabletOnly?: boolean }>) {
   return (
     <div
       className={[
-        "sticky top-0 z-50 hidden h-dvh min-h-dvh flex-col overflow-hidden border-r border-border bg-bg-sidebar lg:flex",
+        workspaceRailFrame,
+        tabletOnly ? "sm:max-lg:flex" : collapsed ? "sm:flex" : "lg:flex",
         collapsed ? "px-0 py-3.5" : "p-3.5",
       ].join(" ")}
-      data-testid="shell-skeleton-sidebar"
+      data-testid={tabletOnly ? "shell-skeleton-tablet-sidebar" : "shell-skeleton-sidebar"}
     >
       {/* Order mirrors the settled rail: top control, switcher, scrollable nav, footer. */}
       <div className="flex-none">
@@ -125,13 +130,12 @@ export function ShellSkeleton({ children, collapsed = false }: Readonly<ShellSke
   return (
     <div
       aria-hidden
-      className={[
-        "min-h-dvh bg-bg text-fg lg:grid",
-        collapsed ? "lg:grid-cols-[80px_minmax(0,1fr)]" : "lg:grid-cols-[270px_minmax(0,1fr)]",
-      ].join(" ")}
+      className={`min-h-dvh bg-bg text-fg ${workspaceShellGrid}`}
+      data-collapsed={collapsed}
       data-testid="shell-skeleton"
     >
       <SidebarSkeleton collapsed={collapsed} />
+      {collapsed ? null : <SidebarSkeleton collapsed tabletOnly />}
       <div className="flex min-w-0 flex-col">
         <ShellHeaderLoading />
         {/* A plain div, not <main>: the settled shell owns that landmark and this is inert. */}

@@ -80,6 +80,7 @@
       "pauseError": "Search data sync could not be paused. Refresh the page and try again.",
       "resumeError": "Search data sync could not be resumed. Refresh the page and try again.",
       "retryError": "Search data sync could not be retried. Refresh the page and try again.",
+      "activationRequired": "Syncing needs a paid plan. Activate a paid plan to sync. Data already imported stays available.",
       "saveValidation": "Check the highlighted settings before saving.",
       "saveError": "Search data sync settings could not be saved.",
       "readOnly": "Read-only",

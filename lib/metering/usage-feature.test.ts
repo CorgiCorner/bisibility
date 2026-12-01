@@ -1,8 +1,12 @@
+import type { Prisma } from "@/lib/generated/prisma/client";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeEach, expect, test, vi } from "vitest";
 import { createUsageTables, seedTestUsage } from "./usage.test-fixture";
+import { hasConfirmedProviderSpend } from "./usage-read";
 import { canonicalUsageSql } from "./usage-sql";
 
+const query = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/db/prisma", () => ({ prisma: { $queryRaw: query } }));
 vi.mock("./runtime", () => ({ meteringNamespace: () => "default" }));
 const db = new PGlite();
 beforeEach(async () => {
@@ -35,4 +39,25 @@ test("historical operations with no separate feature keep their existing project
   const sql = canonicalUsageSql("default");
   const rows = (await db.query<{ id: string; feature: string }>(sql.text, sql.values)).rows;
   expect(rows.find((row) => row.id === "historical")?.feature).toBe("keyword_research");
+});
+
+test("lifetime spend requires positive measured budget on uncached usage for this project", async () => {
+  query.mockImplementation(async (sql: Prisma.Sql) => (await db.query(sql.text, sql.values)).rows);
+  await seedTestUsage(db, { projectId: "other_project", budgetCents: 10 });
+  await seedTestUsage(db, { cached: true, budgetCents: 10 });
+  await seedTestUsage(db, { costCents: 10, budgetCents: 0 });
+  await seedTestUsage(db, { id: "pending", budgetCents: 10 });
+  await db.exec(`
+    UPDATE metering_operation SET state='pending' WHERE operation_id='pending';
+    UPDATE metering_measurement SET certainty='estimated' WHERE receipt_pk='pending';
+  `);
+  await expect(hasConfirmedProviderSpend("project_1")).resolves.toBe(false);
+
+  await seedTestUsage(db, {
+    budgetCents: 0.125,
+    costCents: 0,
+    createdAt: "2020-01-01T00:00:00Z",
+    failed: true,
+  });
+  await expect(hasConfirmedProviderSpend("project_1")).resolves.toBe(true);
 });

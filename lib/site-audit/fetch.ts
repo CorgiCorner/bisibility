@@ -16,24 +16,43 @@ import { auditRedirectUrl } from "./target";
 export const MAX_PAGE_BYTES = 524_288;
 export const MAX_REQUESTS = 20;
 export const MAX_DURATION_MS = 15_000;
+export type AuditRequestPermit = {
+  beforeSend?: () => Promise<void>;
+  cooldown: (retryAfterMs: number) => Promise<void>;
+  release: () => Promise<void>;
+};
 export type AuditTransport = {
   fetch?: typeof fetch;
   resolveHost?: (hostname: string) => Promise<WebhookResolvedAddress[]>;
   now?: () => number;
+  reserveRequest?: (input: {
+    url: URL;
+    deadline: number;
+    signal: AbortSignal;
+  }) => Promise<AuditRequestPermit>;
 };
 export type CrawlBudget = {
   deadline: number;
   requests: number;
+  pageRequests?: number;
   origin: string;
   signal: AbortSignal;
   maxRequests?: number;
   disallowed?: (url: URL) => boolean | Promise<boolean>;
+  hasLease?: () => Promise<boolean>;
 };
 
 export class AuditRobotsDisallowedError extends Error {
   constructor(readonly url: string) {
     super("Crawl skipped because robots.txt disallows this URL.");
     this.name = "AuditRobotsDisallowedError";
+  }
+}
+
+export class AuditOriginDeferredError extends Error {
+  constructor(readonly stopReason?: "origin_throttled" | "unverified_origin_window") {
+    super("The site audit origin is temporarily unavailable for another request.");
+    this.name = "AuditOriginDeferredError";
   }
 }
 
@@ -90,7 +109,7 @@ function retryDelay(header: string | null, now: number) {
   return Number.isFinite(at) ? Math.max(0, at - now) : 1000;
 }
 
-async function waitForRetry(ms: number, signal: AbortSignal) {
+export async function waitForAuditRetry(ms: number, signal: AbortSignal) {
   if (!ms) return;
   await new Promise<void>((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -107,6 +126,28 @@ async function waitForRetry(ms: number, signal: AbortSignal) {
   });
 }
 
+async function createPinnedAuditAgent(url: URL, signal: AbortSignal, transport: AuditTransport) {
+  const resolveHost =
+    transport.resolveHost ??
+    ((hostname: string) => lookup(hostname, { all: true, verbatim: true }));
+  let rejectAbort: (() => void) | undefined;
+  const aborted = new Promise<never>((_, reject) => {
+    rejectAbort = () => reject(new Error("Audit time limit reached."));
+    signal.addEventListener("abort", rejectAbort, { once: true });
+    if (signal.aborted) rejectAbort();
+  });
+  try {
+    const vetted = await Promise.race([
+      resolveAllowedWebhookAddresses(url.href, { allowPrivateNetwork: false, resolveHost }),
+      aborted,
+    ]);
+    if (!vetted.length) throw new Error("Project domain has no public DNS addresses.");
+    return pinnedAgent(vetted);
+  } finally {
+    if (rejectAbort) signal.removeEventListener("abort", rejectAbort);
+  }
+}
+
 export async function fetchAuditPage(
   url: URL,
   budget: CrawlBudget,
@@ -118,40 +159,45 @@ export async function fetchAuditPage(
   let current = url;
   let hop = 0;
   let retries = 0;
+  let pacingWaitMs = 0;
+  let delayBeforeHopMs = 0;
   while (hop <= 3) {
+    if (delayBeforeHopMs) {
+      const beforeDelay = now();
+      await waitForAuditRetry(delayBeforeHopMs, budget.signal);
+      pacingWaitMs += now() - beforeDelay;
+      delayBeforeHopMs = 0;
+    }
     if (policy.checkRobots !== false && (await budget.disallowed?.(current)))
       throw new AuditRobotsDisallowedError(current.href);
     if (now() >= budget.deadline || budget.signal.aborted)
       throw new Error("Audit time limit reached.");
     if (budget.requests >= (budget.maxRequests ?? MAX_REQUESTS))
       throw new Error("Audit request limit reached.");
-    // The timeout covers DNS and the pinned request. The audit never enables the webhook private-network escape hatch.
-    const signal = AbortSignal.any([
-      budget.signal,
-      AbortSignal.timeout(Math.min(4000, Math.max(1, budget.deadline - now()))),
-    ]);
-    const resolveHost =
-      transport.resolveHost ??
-      ((hostname: string) => lookup(hostname, { all: true, verbatim: true }));
-    let rejectAbort: (() => void) | undefined;
-    const aborted = new Promise<never>((_, reject) => {
-      rejectAbort = () => reject(new Error("Audit time limit reached."));
-      signal.addEventListener("abort", rejectAbort, { once: true });
-      if (signal.aborted) rejectAbort();
+    const beforePermit = now();
+    const permit = await transport.reserveRequest?.({
+      url: current,
+      deadline: budget.deadline,
+      signal: budget.signal,
     });
-    let vetted: WebhookResolvedAddress[];
+    if (permit) pacingWaitMs += Math.max(0, now() - beforePermit);
+    let dispatcher: Dispatcher | undefined;
     try {
-      vetted = await Promise.race([
-        resolveAllowedWebhookAddresses(current.href, { allowPrivateNetwork: false, resolveHost }),
-        aborted,
+      if (budget.signal.aborted || now() >= budget.deadline)
+        throw new Error("Audit time limit reached.");
+      // The timeout covers DNS and the pinned request after the pacing slot is available.
+      const signal = AbortSignal.any([
+        budget.signal,
+        AbortSignal.timeout(Math.min(4000, Math.max(1, budget.deadline - now()))),
       ]);
-    } finally {
-      if (rejectAbort) signal.removeEventListener("abort", rejectAbort);
-    }
-    if (!vetted.length) throw new Error("Project domain has no public DNS addresses.");
-    const dispatcher: Dispatcher = pinnedAgent(vetted);
-    try {
+      dispatcher = await createPinnedAuditAgent(current, signal, transport);
+      if (budget.hasLease && !(await budget.hasLease()))
+        throw new Error("Site audit lease expired.");
+      signal.throwIfAborted();
+      await permit?.beforeSend?.();
+      signal.throwIfAborted();
       budget.requests++;
+      if (policy.checkRobots !== false && budget.pageRequests !== undefined) budget.pageRequests++;
       // Node's bundled fetch and the installed Agent can use different dispatcher protocols.
       const request = transport.fetch ?? undiciFetch;
       const options = {
@@ -161,19 +207,25 @@ export async function fetchAuditPage(
         headers: { "User-Agent": "BisibilitySiteAudit/1.0", Accept: "text/html,text/plain;q=0.5" },
       };
       const response = await request(current, options);
-      const delay = retryDelay(response.headers.get("retry-after"), now());
+      const retryAfter = response.headers.get("retry-after");
+      const redirect = [301, 302, 303, 307, 308].includes(response.status);
+      const retryAfterMs =
+        response.status === 429 || ((redirect || response.status === 503) && retryAfter)
+          ? retryDelay(retryAfter, now())
+          : 0;
+      if (retryAfterMs > 0) await permit?.cooldown(retryAfterMs);
       if (
         response.status === 429 &&
         retries === 0 &&
         budget.requests < (budget.maxRequests ?? MAX_REQUESTS) &&
-        delay < budget.deadline - now()
+        retryAfterMs < budget.deadline - now()
       ) {
         await response.body?.cancel();
         retries++;
-        await waitForRetry(delay, budget.signal);
+        if (!permit) await waitForAuditRetry(retryAfterMs, budget.signal);
         continue;
       }
-      if ([301, 302, 303, 307, 308].includes(response.status)) {
+      if (redirect) {
         await response.body?.cancel();
         const next = auditRedirectUrl(
           response.headers.get("location") ?? "",
@@ -182,6 +234,9 @@ export async function fetchAuditPage(
         );
         if (!next || !response.headers.get("location"))
           throw new Error("Redirect outside the project origin is blocked.");
+        if (retryAfterMs >= budget.deadline - now())
+          throw new AuditOriginDeferredError("origin_throttled");
+        if (!permit || next.origin !== current.origin) delayBeforeHopMs = retryAfterMs;
         current = next;
         hop++;
         continue;
@@ -192,10 +247,14 @@ export async function fetchAuditPage(
         url: current.href,
         status: response.status,
         headers: new Headers([...response.headers]),
-        responseTimeMs: Math.max(0, now() - started),
+        responseTimeMs: Math.max(0, now() - started - pacingWaitMs),
       };
     } finally {
-      await dispatcher.close();
+      try {
+        await dispatcher?.close();
+      } finally {
+        await permit?.release();
+      }
     }
   }
   throw new Error("Page exceeds the three-redirect audit limit.");

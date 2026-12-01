@@ -93,8 +93,8 @@ export async function sweepHistoricalRecovery(
           update: { value },
         });
         if (row.rankCheckId && ["recovery_candidate", "accounting_only"].includes(classification)) {
-          const task = await tx.queuedRankCheckTask.findUnique({
-            where: { rankCheckId: row.rankCheckId },
+          const task = await tx.queuedRankCheckTask.findFirst({
+            where: { rankCheckId: row.rankCheckId, readOrdinal: 1 },
             include: { batch: true },
           });
           await captureRecoveryCandidate(

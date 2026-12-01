@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/prisma";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { executeMonitorJob } from "./runtime";
 
@@ -14,9 +15,12 @@ const f = vi.hoisted(() => ({
   continue: vi.fn(),
   transition: vi.fn(),
   binding: vi.fn(),
+  write: vi.fn(),
 }));
 vi.mock("@/lib/db/prisma", () => ({
-  prisma: { $transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn({}) },
+  prisma: {
+    $transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn({ $executeRaw: f.write }),
+  },
 }));
 vi.mock("./claim", () => ({ claimMonitorJob: f.claim }));
 vi.mock("./repository", () => ({
@@ -117,5 +121,40 @@ describe("worker owns Local first-send and continuation", () => {
     expect(f.scope).not.toHaveBeenCalled();
     expect(f.factory).not.toHaveBeenCalled();
     expect(f.prepare).not.toHaveBeenCalled();
+  });
+  it("records a mid-run activation refusal and still collects what was already sent", async () => {
+    f.execute.mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+    expect(await executeMonitorJob("job", prisma)).toEqual({ state: "pending", nextPollMs: 60000 });
+    expect(f.assert).toHaveBeenCalled();
+    expect(f.write).toHaveBeenCalledTimes(1);
+    expect(f.write.mock.calls[0]).toContain("activation_required");
+    expect(f.write.mock.calls[0]).toContain("job");
+    expect(f.continue).toHaveBeenCalledTimes(1);
+    expect(f.transition).not.toHaveBeenCalled();
+  });
+  it("still fails the run on any other dispatch error", async () => {
+    f.execute.mockRejectedValue(new Error("unexpected"));
+    await executeMonitorJob("job", prisma);
+    expect(f.write).not.toHaveBeenCalled();
+    expect(f.continue).not.toHaveBeenCalled();
+    expect(f.transition).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      "blocked",
+      "admission_refused",
+      expect.any(Date),
+    );
+  });
+  it("blocks an activation refusal at admission with its own reason", async () => {
+    f.prepare.mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+    expect(await executeMonitorJob("job", prisma)).toEqual({ state: "blocked", nextPollMs: null });
+    expect(f.execute).not.toHaveBeenCalled();
+    expect(f.transition).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      "blocked",
+      "activation_required",
+      expect.any(Date),
+    );
   });
 });

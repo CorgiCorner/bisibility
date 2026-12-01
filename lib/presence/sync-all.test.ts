@@ -1,10 +1,29 @@
 import "./sync.test-support";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { syncPresenceForAllProjects, syncPresenceForProject } from "./sync";
 import { mocks } from "./sync.test-support";
 import { configurePresenceDatabase } from "./sync-database.test-support";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const now = new Date("2026-07-04T03:45:00.000Z");
 const legacyKey = ["BISIBILITY", "GSC", "INSPECTION", "DAILY", "BUDGET"].join("_");
@@ -82,6 +101,31 @@ describe("presence sync across projects", () => {
     });
     expect(mocks.provider.inspectUrl).toHaveBeenCalledTimes(1);
     expect(mocks.releaseInspections).toHaveBeenCalledWith(expect.objectContaining({ released: 1 }));
+  });
+
+  it("skips indexing without request access and still discovers and inspects for the paid project", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.provider.listSitemaps.mockResolvedValue([]);
+    mocks.prisma.project.findMany.mockResolvedValue([
+      { id: "free_project" },
+      { id: "paid_project" },
+    ]);
+    mocks.prisma.project.findFirst
+      .mockResolvedValueOnce({ defaults: null, id: "free_project", syncPauses: [] })
+      .mockResolvedValueOnce({ defaults: null, id: "paid_project", syncPauses: [] });
+    mocks.prisma.keyword.findMany.mockResolvedValue([{ targetUrl: "https://example.com/page" }]);
+    await expect(syncPresenceForAllProjects(now)).resolves.toMatchObject({
+      skippedReasons: { activation_required: 1 },
+      skipped: 1,
+      checked: 1,
+      failed: 0,
+    });
+    expect(mocks.provider.listSitemaps).toHaveBeenCalledTimes(1);
+    expect(mocks.provider.createUrlInspectionSession).toHaveBeenCalledTimes(1);
+    expect(mocks.provider.inspectUrl).toHaveBeenCalledTimes(1);
+    access.mockRestore();
   });
 
   it("propagates deferred URL counts through the all-project summary", async () => {

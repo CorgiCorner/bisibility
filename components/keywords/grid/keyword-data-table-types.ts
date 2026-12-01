@@ -4,24 +4,22 @@ import type {
 } from "@/components/keywords/action-utils";
 import type { LocalizedKeywordFilterChip } from "@/components/keywords/filters/keyword-filter-presentation";
 import type { DataTableDensity } from "@/components/ui/data-table/data-table-types";
+import type { CostRateInfo } from "@/lib/cost-estimate/project-estimate";
 import type { MarketGridViewRow } from "@/lib/keywords/market-grid-model";
 import type { RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query-types";
 import type { MarketScope } from "@/lib/markets/market-scope";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import type { RankTrackerAiOverviewPresentation } from "@/lib/queries/rank-tracker-ai-overview-model";
 import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-local-model";
-import type { ReportSummaryPresentation } from "@/lib/rank-reports/presentation";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import type { SerpDepth } from "@/lib/serp/constants";
 import type { ReactNode } from "react";
 import type { KeywordNoRowsState } from "./KeywordTableStatus";
-import type { CheckHealthView } from "./keywords-grid-types";
 
 export type KeywordDataTableProps = Omit<KeywordWorkspaceActions, "addKeywordsAction"> &
   Pick<KeywordDetailActions, "updateKeywordAction"> & {
     canDeleteKeyword: boolean;
     canUpdateKeyword: boolean;
-    checkHealth?: CheckHealthView;
     filterChips: LocalizedKeywordFilterChip[];
     filterCount: number;
     initialDensity?: DataTableDensity;
@@ -32,9 +30,7 @@ export type KeywordDataTableProps = Omit<KeywordWorkspaceActions, "addKeywordsAc
     pageCount: number;
     pageSize: RankTrackerQueryState["pageSize"];
     query: RankTrackerQueryState;
-    onAddKeyword?: () => void;
     onClearFilters: () => void;
-    onImportCsv?: () => void;
     onOpenExport: (selectedIds: string[]) => void;
     onOpenFilters: () => void;
     onRemoveFilter: (key: string) => void;
@@ -44,12 +40,12 @@ export type KeywordDataTableProps = Omit<KeywordWorkspaceActions, "addKeywordsAc
     onSearchCommit?: () => void;
     pendingCheckIds: ReadonlySet<string>;
     providerConnected?: boolean;
+    providerRate?: CostRateInfo;
     projectId: string;
     projectMarkets?: ProjectMarketsView;
     rankTrackerPath?: string;
     local?: RankTrackerLocalPresentation;
     aiOverview?: RankTrackerAiOverviewPresentation;
-    report?: ReportSummaryPresentation;
     rows: MarketGridViewRow[];
     viewDevices?: readonly import("@/lib/keywords/view-devices").KeywordViewDevice[];
     noRowsState?: KeywordNoRowsState;
@@ -57,5 +53,4 @@ export type KeywordDataTableProps = Omit<KeywordWorkspaceActions, "addKeywordsAc
     savedViewControl?: ReactNode;
     personalPreferences?: KeywordPersonalViewContext;
     scopeChip?: ReactNode;
-    scopeControl?: ReactNode;
   };

@@ -6,6 +6,7 @@ import type { ProviderCredentials } from "@/lib/providers/types";
 import {
   assertTrackingDeadline,
   TrackingDispatchDeniedError,
+  TrackingProviderAccessError,
   TrackingResponseCaptureError,
 } from "./dispatch-error";
 import type { TrackingEnvelope } from "./envelope";
@@ -92,6 +93,11 @@ export async function trackingTransport(input: {
       throw new TrackingResponseCaptureError(envelope, cause);
     }
   }
-  if (!response.ok) throw new TrackingTransportError("http", response.status);
+  if (!response.ok) {
+    // HTTP 403 is DataForSEO refusing the account itself: no task exists and the
+    // purchase is provably zero, so it must not linger as unknown usage.
+    if (response.status === 403) throw new TrackingProviderAccessError();
+    throw new TrackingTransportError("http", response.status);
+  }
   return envelope;
 }

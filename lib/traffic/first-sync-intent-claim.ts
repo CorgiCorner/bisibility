@@ -92,3 +92,18 @@ export async function claimFirstTrafficSyncIntent(
     };
   });
 }
+
+export async function finishFirstTrafficSyncIntent(
+  claimed: FirstTrafficSyncIntentClaim,
+  client: FirstSyncIntentClient = prisma,
+) {
+  await client.providerConnection.updateMany({
+    data: { firstSyncFinishedAt: new Date() },
+    where: {
+      firstSyncFinishedAt: null,
+      firstSyncRequestedAt: claimed.firstSyncRequestedAt,
+      firstSyncStartedAt: claimed.firstSyncStartedAt,
+      id: claimed.id,
+    },
+  });
+}

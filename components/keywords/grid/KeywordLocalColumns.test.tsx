@@ -40,7 +40,7 @@ describe("actual Local table projection rendering", () => {
       </>,
     );
     expect(html).toContain("Slot #2");
-    expect(html).toContain("Latest attempt completed");
+    expect(html).toContain("Latest check completed");
     expect(html).toContain("2026-10-12T11:00:00.000Z");
     expect(html).not.toContain("organic-only");
     const missing = projected.rows.find((row) => row.id === "target-0");

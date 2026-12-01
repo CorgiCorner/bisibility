@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db/prisma", () => {
   const tx = {
+    $queryRaw: vi.fn(async () => [{ id: "run" }]),
     siteAuditRun: { findUniqueOrThrow: mocks.get, updateMany: mocks.update },
     auditLog: { create: mocks.audit },
   };
@@ -37,6 +38,8 @@ const row = {
   id: "run",
   publicId: "agr_abcdefghijklmnopqrstuvwx",
   projectId: "project",
+  project: { domain: "example.com" },
+  target: "https://example.com/",
   state: "running",
   generation: 3,
   stopReason: null,

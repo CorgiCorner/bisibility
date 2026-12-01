@@ -1,4 +1,5 @@
 import { ModelAdmissionRefusal } from "@/lib/model-playground/payment";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
 const m = vi.hoisted(() => ({
@@ -11,7 +12,9 @@ const m = vi.hoisted(() => ({
   legacy: vi.fn(),
   actor: vi.fn(),
   scope: vi.fn(),
+  access: vi.fn(),
 }));
+vi.mock("@/lib/operations/access-extension", () => ({ assertRequestAccess: m.access }));
 vi.mock("@/lib/actions/_shared", () => ({ getActionActor: m.actor, requireProjectScope: m.scope }));
 vi.mock("@/lib/actions/ai-research", () => ({ getAiResearchPage: m.legacy }));
 vi.mock("@/lib/ai-research/model-playground-context", () => ({
@@ -46,7 +49,9 @@ import {
 
 beforeEach(() => {
   m.enabled.enabled = true;
-  for (const mock of [m.authorize, m.resolve, m.preview, m.launch, m.legacy]) mock.mockReset();
+  for (const mock of [m.authorize, m.resolve, m.preview, m.launch, m.legacy, m.access])
+    mock.mockReset();
+  m.access.mockResolvedValue(undefined);
   m.authorize.mockResolvedValue({
     actorId: "actor",
     projectId: "internal",
@@ -129,4 +134,37 @@ test("disabled launch still checks authorization first and never enters admissio
   expect((await launchModelPlaygroundAction("project", null)).kind).toBe("access_denied");
   expect(m.authorize).toHaveBeenCalledExactlyOnceWith("create");
   expect(m.launch).not.toHaveBeenCalled();
+});
+
+test("an account without request access sees the activation copy instead of Run and keeps its stored runs", async () => {
+  m.actor.mockResolvedValue({
+    id: "actor",
+    memberships: [{ projectId: "internal", role: "owner" }],
+  });
+  expect(await getModelPlaygroundPage("project")).toMatchObject({
+    canRun: true,
+    nativeComposer: { enabled: true, activationRequired: false },
+  });
+  m.access.mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+  expect(await getModelPlaygroundPage("project")).toMatchObject({
+    canRun: false,
+    nativeComposer: { enabled: true, activationRequired: true },
+  });
+  expect(m.access).toHaveBeenLastCalledWith("internal");
+});
+
+test("activation refusals reach the composer with the activation copy, never a generic failure", async () => {
+  const request = { providerId: "openai", connectionId: "conn_aaaaaaaaaaaaaaaaaaaaaaaa" };
+  const refusal = new ModelAdmissionRefusal("activation_required");
+  m.resolve.mockRejectedValue(refusal);
+  m.preview.mockRejectedValue(refusal);
+  const expected = {
+    kind: "refused",
+    reason: "activation_required",
+    message: "Activate a paid plan to run this action.",
+  };
+  expect(await getModelPlaygroundCatalogAction("project", request)).toEqual(expected);
+  expect(await previewModelPlaygroundAction("project", { revision: "r", input: {} })).toEqual(
+    expected,
+  );
 });

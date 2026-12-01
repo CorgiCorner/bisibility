@@ -115,12 +115,14 @@ describe("shared app layout", () => {
     });
     mocks.getLocalePreferenceForUser.mockResolvedValue({ locale: "en" });
     mocks.loadCoreMessages.mockResolvedValue({ shared: {} });
-    mocks.renderAccountDataSourceExtension.mockImplementation(async (children: ReactNode) => (
-      <>
-        <div data-credits-context />
-        {children}
-      </>
-    ));
+    mocks.renderAccountDataSourceExtension.mockImplementation(
+      async (children: ReactNode | Promise<ReactNode>) => (
+        <>
+          <div data-credits-context />
+          {await children}
+        </>
+      ),
+    );
   });
 
   afterEach(() => {
@@ -196,6 +198,23 @@ describe("shared app layout", () => {
     }
   });
 
+  it("starts account source reads while quiz eligibility is pending", async () => {
+    let finishQuiz!: (content: ReactNode) => void;
+    mocks.renderOnboardingQuizSlot.mockReturnValueOnce(
+      new Promise<ReactNode>((resolve) => {
+        finishQuiz = resolve;
+      }),
+    );
+    const children = <div>Workspace</div>;
+    const pending = AppLayout({ children });
+    try {
+      await vi.waitFor(() => expect(mocks.renderAccountDataSourceExtension).toHaveBeenCalledOnce());
+    } finally {
+      finishQuiz(children);
+      await pending;
+    }
+  });
+
   it("renders the decorated result inside the app-specific providers", async () => {
     const result = await AppLayout({ children: <div>Nested route layout</div> });
     const markup = renderToStaticMarkup(withDocumentLocale(result));
@@ -216,7 +235,7 @@ describe("shared app layout", () => {
   it("renders just children when the decorator returns them undecorated", async () => {
     mocks.renderOnboardingQuizSlot.mockImplementation(async (children: ReactNode) => children);
     mocks.renderAccountDataSourceExtension.mockImplementationOnce(
-      async (children: ReactNode) => children,
+      async (children: ReactNode | Promise<ReactNode>) => children,
     );
 
     const result = await AppLayout({ children: <div>Nested route layout</div> });

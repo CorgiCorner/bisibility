@@ -1,5 +1,6 @@
 "use client";
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { zodResolver } from "@/lib/forms/zod-resolver";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -205,7 +206,8 @@ export function StepConnectProvider({
           updateContinueDisabled();
           return;
         }
-        await connectProviderAction?.(providerConnectInput(values));
+        if (connectProviderAction)
+          await capacityActionClient(connectProviderAction)(providerConnectInput(values));
         const nextConnections = withConnectedProvider(
           connections,
           values.providerId,

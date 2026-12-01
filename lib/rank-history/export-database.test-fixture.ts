@@ -7,20 +7,27 @@ type LegacyMocks = {
   rankCheck: { count: Mock; findMany: Mock };
 };
 /** Unit-only DB model. It adds no observation metadata and never supplies positive quality proof. */
-export function configureHistoryExportDatabase(db: LegacyMocks) {
+export function configureHistoryExportDatabase(
+  db: LegacyMocks,
+  project?: { id: string; publicId: string },
+) {
   Object.assign(db, {
     providerDispatchIdentity: { findMany: vi.fn(async () => []) },
     providerRecoveryCandidate: { findMany: vi.fn(async () => []) },
   });
   db.$transaction.mockImplementation((read: (tx: LegacyMocks) => Promise<unknown>) => read(db));
-  db.$queryRaw.mockImplementation((parts: TemplateStringsArray, actorId: string) =>
-    Promise.resolve(
-      actorId !== "user_1"
-        ? []
-        : parts.join("").includes("memberships")
-          ? [{ role: "viewer" }]
-          : [{ id: actorId }],
-    ),
+  db.$queryRaw.mockImplementation(
+    async (parts: TemplateStringsArray, actorId: string, projectRef: string) => {
+      const sql = parts.join("");
+      if (sql.includes("FROM projects project") && sql.includes("AS active")) {
+        if (!project || project.publicId !== projectRef) return [];
+        return [
+          { ...project, domain: null, active: true, role: actorId === "user_1" ? "viewer" : null },
+        ];
+      }
+      if (actorId !== "user_1") return [];
+      return sql.includes("memberships") ? [{ role: "viewer" }] : [{ id: actorId }];
+    },
   );
   const rows = async () => {
     const returned = db.keyword.findMany.mock.results.at(-1);

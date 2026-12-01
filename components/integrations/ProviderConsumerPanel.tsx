@@ -26,8 +26,9 @@ export function ProviderConsumerPanel({
 }>) {
   const t = useTranslations("projectIntegrations.provider");
   const { readOnly } = useProjectWriteMode();
-  const { handleTrafficSync, syncPending, syncResult } = useProviderTrafficSync({
+  const { handleTrafficSync, syncBlocked, syncPending, syncResult } = useProviderTrafficSync({
     messages: {
+      activationRequired: t("trafficActivationRequired"),
       failed: t("trafficFailed"),
       noSource: t("trafficNoSource"),
       updated: (keywords, pages) => t("trafficUpdated", { keywords, pages }),
@@ -51,6 +52,7 @@ export function ProviderConsumerPanel({
         projectRef={projectRef}
         readOnly={readOnly}
         statuses={statuses}
+        syncBlocked={syncBlocked}
         syncFailure={provider.syncFailure}
         syncPending={syncPending}
         syncResult={syncResult}

@@ -5,7 +5,7 @@ import en from "@/messages/core/en/project-site-audit.json";
 import sharedEn from "@/messages/core/en/shared.json";
 import pl from "@/messages/core/pl/project-site-audit.json";
 import sharedPl from "@/messages/core/pl/shared.json";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SiteAuditWorkspace } from "./SiteAuditWorkspace";
 import { auditFixture, failedAuditFixture } from "./story-fixtures";
@@ -30,7 +30,37 @@ const wrap = (locale: ActiveLocale = "en", overrides = {}) =>
       <SiteAuditWorkspace {...props} {...overrides} />
     </FeatureMessagesProvider>,
   );
+function openPages(locale: ActiveLocale = "en") {
+  fireEvent.click(screen.getByRole("tab", { name: locale === "pl" ? "Strony" : "Pages" }));
+}
 describe("site audit workspace", () => {
+  it("uses full-run issue totals and opens the evidence for an affected URL", async () => {
+    const finding = { page: auditFixture.result.pages[1], brokenLinks: [] };
+    const overview = vi.fn(async () => ({
+      groups: [{ rule: "missing_description" as const, count: 17 }],
+      fetched: 25,
+      unavailable: 2,
+      blocked: 1,
+    }));
+    const pages = vi.fn(async () => ({ pages: [finding], next: null }));
+    wrap("en", { initial: auditFixture, issueActions: { overview, pages } });
+    expect(screen.getByRole("tab", { name: "Issues" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(await screen.findByRole("button", { name: "Affected URLs (17)" }));
+    const drawer = await screen.findByRole("dialog", { name: "Missing meta descriptions" });
+    fireEvent.click(await within(drawer).findByRole("button", { name: "Page details" }));
+    expect(within(drawer).getByText("Meta description is missing.")).toBeTruthy();
+    expect(within(drawer).getByRole("link", { name: "Open source page" })).toHaveAttribute(
+      "href",
+      finding.page.finalUrl,
+    );
+    expect(pages).toHaveBeenCalledWith({
+      after: 0,
+      issue: "missing_description",
+      projectId: "prj_demo",
+      reportId: auditFixture.id,
+      expectedAt: auditFixture.result.completedAt,
+    });
+  });
   it("accepts a catalog-sized crawl above the legacy page ceiling", async () => {
     const action = vi.fn(async () => auditFixture);
     wrap("en", { runAction: action, maxPages: 5000, workerEnabled: true });
@@ -76,12 +106,18 @@ describe("site audit workspace", () => {
       workerEnabled: true,
       initial: saved,
     });
+    fireEvent.click(screen.getByRole("button", { name: "New audit" }));
     fireEvent.click(screen.getByRole("button", { name: "Run audit" }));
     await waitFor(() =>
       expect(capacityNoticeSnapshot()?.details?.dimension).toBe("concurrentCrawls"),
     );
     publishCapacityNotice(null);
-    fireEvent.click(screen.getByRole("button", { name: "Resume audit" }));
+    fireEvent.click(
+      within(screen.getByRole("dialog", { name: "New audit" })).getByRole("button", {
+        name: "Close drawer",
+      }),
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Resume audit" }));
     await waitFor(() =>
       expect(capacityNoticeSnapshot()?.details?.dimension).toBe("concurrentCrawls"),
     );
@@ -96,6 +132,7 @@ describe("site audit workspace", () => {
   });
   it("shows an unavailable fetch as unknown, not measured zeros or noindex", async () => {
     wrap("en", { initial: failedAuditFixture });
+    openPages();
     expect(screen.getByText(/0 pages fetched · 1 not fetched/)).toBeTruthy();
     expect(screen.getByText(/Incomplete audit: some pages or robots.txt/)).toBeTruthy();
     expect(screen.getByText("Unknown")).toBeTruthy();
@@ -113,6 +150,7 @@ describe("site audit workspace", () => {
     const fixture = structuredClone(auditFixture);
     fixture.result.pages = [{ ...fixture.result.pages[1], responseTimeMs: 0, indexable: false }];
     wrap("en", { initial: fixture });
+    openPages();
     expect(screen.getByText("0 ms · 0 H1")).toBeTruthy();
     expect(screen.getByText("No")).toBeTruthy();
   });
@@ -121,6 +159,7 @@ describe("site audit workspace", () => {
     fixture.result.pages[0].issues[0].message =
       "getaddrinfo ENOTFOUND secret-value.internal.example.com";
     const { container } = wrap("pl", { initial: fixture });
+    openPages("pl");
     expect(screen.getByText(pl.projectSiteAudit.fetchReasons.dns)).toBeTruthy();
     expect(screen.getByText("Nieznana")).toBeTruthy();
     expect(container.textContent).not.toContain("secret-value");
@@ -128,6 +167,7 @@ describe("site audit workspace", () => {
   it("runs the form and shows real returned URL issues", async () => {
     wrap();
     fireEvent.click(screen.getByRole("button", { name: "Run audit" }));
+    fireEvent.click(await screen.findByRole("tab", { name: "Pages" }));
     await screen.findByText("Meta description is missing.", {}, { timeout: 10_000 });
     expect(run).toHaveBeenCalledWith({ projectId: "prj_demo", maxPages: 10 });
     expect(screen.getByText("Meta description is missing.")).toBeTruthy();
@@ -155,7 +195,8 @@ describe("site audit workspace", () => {
   });
   it("disables writes for viewers while allowing saved results", () => {
     wrap("en", { canRun: false, initial: auditFixture });
-    expect(screen.getByRole("button", { name: "Run audit" })).toHaveProperty("disabled", true);
+    expect(screen.getByRole("button", { name: "New audit" })).toHaveProperty("disabled", true);
+    openPages();
     expect(screen.getByText("URL issues")).toBeTruthy();
   });
   it("preserves unknown issue messages without accepting arbitrary translation paths", () => {
@@ -164,6 +205,9 @@ describe("site audit workspace", () => {
       { code: "unknown.future_code", severity: "info", message: "Future issue details" },
     ];
     wrap("en", { initial: fixture });
+    expect(screen.getByText("Other findings")).toBeTruthy();
+    expect(screen.queryByText("No issues found on the pages checked.")).toBeNull();
+    openPages();
     expect(screen.getByText("Future issue details")).toBeTruthy();
   });
   it("uses the shared table and opens every page issue and metadata in the details drawer", async () => {
@@ -174,6 +218,7 @@ describe("site audit workspace", () => {
       { code: "noindex", severity: "info", message: "Robots directives disallow indexing." },
     ];
     const { container } = wrap("en", { initial: fixture });
+    openPages();
     expect(screen.getByRole("table", { name: "URL issues" })).toBeTruthy();
     expect(container.querySelector("table")).toBeNull();
     fireEvent.click(screen.getAllByRole("button", { name: "Page details" })[0]);
@@ -183,7 +228,8 @@ describe("site audit workspace", () => {
   });
   it("localizes controls and parsed issue messages in Polish", () => {
     wrap("pl", { initial: auditFixture });
-    expect(screen.getByRole("button", { name: "Uruchom audyt" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Nowy audyt" })).toBeTruthy();
+    openPages("pl");
     expect(screen.getByText("Brak opisu meta.")).toBeTruthy();
     expect(screen.getByText("Nagłówki H1: 0; oczekiwany jeden.")).toBeTruthy();
   });
@@ -210,7 +256,15 @@ describe("site audit workspace", () => {
     expect(screen.getByText(/Running.*2.*15/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Cancel audit" }));
     await waitFor(() => expect(screen.getByText(/Cancelled.*2.*15/)).toBeTruthy());
+    expect(screen.queryByText(/reached its time limit/)).toBeNull();
     expect(cancelAction).toHaveBeenCalledWith({ projectId: "prj_demo", reportId: active.id });
+  });
+  it("keeps readable history accessible when the latest report cannot open", () => {
+    wrap("en", {
+      initial: null,
+      history: [{ id: auditFixture.id, title: "Prior audit", createdAt: auditFixture.createdAt }],
+    });
+    expect(screen.getByRole("button", { name: "Audit history" })).toBeEnabled();
   });
   it("does not offer cancellation to a read-only viewer", () => {
     const active = {
@@ -245,5 +299,96 @@ describe("site audit workspace", () => {
     expect(
       screen.getByRole("link", { name: "Verify this domain to crawl more pages." }),
     ).toHaveAttribute("href", "/app/prj_demo/settings/general");
+  });
+  describe("recheck result arrival", () => {
+    const resolved = {
+      state: "resolved" as const,
+      result: {
+        state: "fixed" as const,
+        checkedAt: auditFixture.result.completedAt,
+        observedStatus: 200,
+        targets: [],
+      },
+    };
+    const issueActions = (recheck: {
+      read: () => Promise<typeof resolved | null>;
+      start: () => Promise<typeof resolved>;
+    }) => ({
+      overview: async () => ({
+        groups: [{ rule: "missing_description" as const, count: 1 }],
+        fetched: 2,
+        unavailable: 0,
+        blocked: 0,
+      }),
+      pages: async () => ({
+        pages: [{ page: auditFixture.result.pages[1], brokenLinks: [] }],
+        next: null,
+      }),
+      recheck,
+    });
+    async function openDetails() {
+      fireEvent.click(await screen.findByRole("button", { name: "Affected URLs (1)" }));
+      const drawer = await screen.findByRole("dialog", { name: "Missing meta descriptions" });
+      fireEvent.click(await within(drawer).findByRole("button", { name: "Page details" }));
+      return drawer;
+    }
+    it("shows a stored result without an entrance", async () => {
+      wrap("en", {
+        initial: auditFixture,
+        issueActions: issueActions({ read: async () => resolved, start: async () => resolved }),
+      });
+      const drawer = await openDetails();
+      const status = (await within(drawer).findByText("Fix verified")).parentElement;
+      expect(status).toHaveAttribute("role", "status");
+      expect(status).not.toHaveClass("starting:opacity-0");
+    });
+    it("fades in a watched result once and keeps it through an unchanged read", async () => {
+      let stored: typeof resolved | null = null;
+      const read = vi.fn(async () => (stored ? { ...stored } : null));
+      const start = vi.fn(async () => {
+        stored = resolved;
+        return resolved;
+      });
+      wrap("en", { initial: auditFixture, issueActions: issueActions({ read, start }) });
+      const drawer = await openDetails();
+      fireEvent.click(await within(drawer).findByRole("button", { name: "Recheck" }));
+      const status = (await within(drawer).findByText("Fix verified")).parentElement;
+      expect(status).toHaveAttribute("role", "status");
+      expect(status).toHaveClass(
+        "transition-opacity",
+        "duration-[var(--motion-tooltip)]",
+        "ease-[var(--ease-out)]",
+        "starting:opacity-0",
+        "motion-reduce:transition-none",
+      );
+      await waitFor(() => expect(read).toHaveBeenCalledTimes(2));
+      await waitFor(() =>
+        expect(within(drawer).getByText("Fix verified").parentElement).toBe(status),
+      );
+      expect(within(drawer).getByRole("button", { name: "Recheck" })).toBeEnabled();
+    });
+    it("keeps focus on the pending recheck button and ignores another activation", async () => {
+      let finish = (_value: typeof resolved) => {};
+      const call = new Promise<typeof resolved>((resolve) => {
+        finish = resolve;
+      });
+      const start = vi.fn(() => call);
+      wrap("en", {
+        initial: auditFixture,
+        issueActions: issueActions({ read: async () => null, start }),
+      });
+      const drawer = await openDetails();
+      const button = await within(drawer).findByRole("button", { name: "Recheck" });
+      await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
+      button.focus();
+      fireEvent.click(button);
+      await waitFor(() => expect(button).toHaveAttribute("aria-disabled", "true"));
+      fireEvent.click(button);
+      expect(button).toHaveFocus();
+      expect(start).toHaveBeenCalledTimes(1);
+      finish(resolved);
+      await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
+      expect(button).toHaveFocus();
+    });
   });
 });

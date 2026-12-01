@@ -114,7 +114,8 @@ export async function searchInsightsBackfillWorkflow(
       if (batch.waitingForFirstData) return { days, status: "waiting_for_first_data" };
       days += batch.daysProcessed;
       // Nothing to import yet, or nothing readable: stop without claiming the window is done.
-      if (batch.blocked) return { days, status: "paused" };
+      if (batch.blocked)
+        return { days, status: "paused", ...(batch.reason && { reason: batch.reason }) };
       if (batch.importId) {
         if (patched("search-import-first-data-milestone-v1")) {
           await deliverSearchInsightsMilestoneActivity({

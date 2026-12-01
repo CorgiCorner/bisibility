@@ -123,6 +123,29 @@ it("Inspect URL submits at most ten URLs and rejects an oversized batch", async 
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 });
+it("asks for a paid plan when inspection is refused and does not offer it again", async () => {
+  const user = userEvent.setup();
+  inspectAction.mockImplementation(async ({ urls }: { urls: string[] }) =>
+    urls.map((url) => ({ url, status: "failure", reason: "activation_required" })),
+  );
+  renderTab();
+  await user.click(screen.getByRole("button", { name: "Inspect URL" }));
+  const dialog = screen.getByRole("dialog");
+  fireEvent.change(within(dialog).getByLabelText("URLs"), {
+    target: { value: "https://example.com/a" },
+  });
+  await user.click(within(dialog).getByRole("button", { name: "Inspect URL" }));
+  expect(
+    await within(dialog).findByText(
+      messages.projectSearchInsights.indexing.feedback.activationRequired,
+    ),
+  ).toBeInTheDocument();
+  expect(
+    within(dialog).queryByText(messages.projectSearchInsights.indexing.feedback.failure),
+  ).not.toBeInTheDocument();
+  expect(within(dialog).getByRole("button", { name: "Inspect URL" })).toBeDisabled();
+  expect(inspectAction).toHaveBeenCalledTimes(1);
+});
 it("shows the no-connection state without loading or inspecting", () => {
   renderTab({ data: null });
   expect(

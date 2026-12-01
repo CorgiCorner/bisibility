@@ -29,7 +29,13 @@ export async function reserveScheduledRunAllocation(
     projectId: string;
     selectionSpec: unknown;
     usageQuantity: number;
-    items?: readonly { keywordId: string; cost: number | null; depth: SerpDepth }[];
+    items?: readonly {
+      keywordId: string;
+      cost: number | null;
+      depth: SerpDepth;
+      perReadCost?: number | null;
+      reads?: number;
+    }[];
   },
 ) {
   try {

@@ -1,5 +1,5 @@
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { fixtureHistoryPort, pagedHistory } from "./history.test-fixture";
 import { KeywordDetailHistory } from "./KeywordDetailHistory";
@@ -11,7 +11,7 @@ describe("installed history workspace per-check URLs", () => {
     port.readPage = vi.fn(async () => ({ ok: true as const, value: rest.observations }));
     port.readWindow = vi.fn(port.readWindow);
     port.readSnapshot = vi.fn(port.readSnapshot);
-    render(<KeywordDetailHistory history={port} keyword="Stored target" timeZone="UTC" />);
+    render(<KeywordDetailHistory history={port} timeZone="UTC" />);
     const urls = screen.getByRole("table", { name: "Per-check recorded URLs" });
     expect(urls.querySelectorAll('[data-testid$="-body"] > [role="row"]')).toHaveLength(250);
     const record = first.observations.records[0];
@@ -46,7 +46,7 @@ describe("installed history workspace per-check URLs", () => {
     const { first } = pagedHistory(30, 25);
     const port = fixtureHistoryPort(first);
     port.readPage = async () => ({ ok: false, reason: "forbidden" });
-    render(<KeywordDetailHistory history={port} keyword="Sensitive target" timeZone="UTC" />);
+    render(<KeywordDetailHistory history={port} timeZone="UTC" />);
     fireEvent.click(screen.getByRole("button", { name: "Load more history" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("History access is unavailable.");
     expect(

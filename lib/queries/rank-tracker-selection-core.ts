@@ -58,8 +58,11 @@ const flatExactSortFields = new Set([
 ]);
 
 export function requiresExactRows(query: RankTrackerQueryState) {
+  if (query.filters.measurementResult && query.filters.measurementResult !== "any")
+    throw new Error("Measurement result filtering requires the rank report.");
   return Boolean(
     query.filters.change !== "any" ||
+      (query.filters.schedule && query.filters.schedule !== "any") ||
       query.filters.urlChanged ||
       query.filters.wrongUrl ||
       query.filters.serp.length ||

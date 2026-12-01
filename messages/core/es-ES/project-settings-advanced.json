@@ -1,5 +1,11 @@
 {
   "projectSettingsAdvanced": {
+    "alteredResults": {
+      "title": "Resultados de Google",
+      "label": "Restaurar resultados de Google alterados",
+      "help": "Activado de forma predeterminada. Cada comprobación de posición de DataForSEO también pide la página de resultados sin alterar de Google, con el coste de una página de resultados adicional, y vuelve a leer una palabra clave que antes posicionaba y ahora no aparece. Desactívalo para pagar una página por comprobación.",
+      "saveError": "No se pudo guardar el ajuste."
+    },
     "audit": {
       "title": "Registro de auditoría",
       "description": "Las cinco entradas más recientes. En la pantalla completa de auditoría puedes filtrar, consultar el detalle y exportar.",
@@ -103,6 +109,7 @@
         "entityMatchConfirmed": "Coincidencia de empresa confirmada",
         "entityMatchRejected": "Coincidencia de empresa rechazada",
         "entityRematched": "Empresa cotejada de nuevo",
+        "alteredResultsUpdated": "Ajuste de resultados alterados actualizado",
         "experimentalModulesUpdated": "Módulos experimentales actualizados",
         "firstRankCheckQueued": "Primera comprobación de posiciones puesta en cola",
         "inspectionBudgetUpdated": "Presupuesto de inspección actualizado",

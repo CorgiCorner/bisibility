@@ -1,4 +1,5 @@
 "use client";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MenuSelect } from "@/components/ui/MenuSelect";
@@ -83,7 +84,11 @@ export function MonitorManualLaunch({
         setPreview(null);
         key.current = null;
         await query.refetch();
-      } else setError(value);
+      } else {
+        // Confirming again would meet the same activation refusal.
+        if (value.code === "activation_required") setPreview(null);
+        setError(value);
+      }
     } catch {
       setError({ kind: "unavailable" });
     } finally {
@@ -155,9 +160,16 @@ export function MonitorManualLaunch({
       ) : null}
       {shownError ? (
         <p role="alert" className="text-sm text-red-text">
-          {t(shownError.reason ? `unavailable.${shownError.reason}` : `errors.${shownError.kind}`)}
+          {t(
+            shownError.code === "activation_required"
+              ? "activationRequired"
+              : shownError.reason
+                ? `unavailable.${shownError.reason}`
+                : `errors.${shownError.kind}`,
+          )}
         </p>
       ) : null}
+      {shownError?.code === "activation_required" ? <ActivationAction size="input" /> : null}
       {intent ? (
         <p role="status" className="text-sm">
           {t(`queue.${intent.state}`)}

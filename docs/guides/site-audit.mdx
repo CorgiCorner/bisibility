@@ -11,7 +11,9 @@ without rendering JavaScript or running Lighthouse.
 ## Run an audit
 
 1. Select a project with a tracked domain and open **Site Audit**.
-2. Choose a page limit between 1 and 15. The default is 10.
+2. Choose **New audit** and set the page limit. An inline audit can check up to
+   15 pages. With a crawl worker, the form shows the limit for the account and
+   domain, the remaining page pool and any applicable reset date.
 3. Select **Run audit**. Running and saving an audit requires project write
    access; reading an existing report requires project access.
 4. Read the crawl state, stop reason and limitations before reviewing issues.
@@ -20,7 +22,7 @@ REST and MCP use the same crawler and saved reports. The corresponding tools
 are `run_site_audit`, `list_site_audits` and `get_site_audit`. Request shapes and
 endpoints are in [Research workspace API](/api/research-workspace#site-audit).
 
-## Crawl budget
+## Inline crawl budget
 
 | Limit | What it covers |
 | --- | --- |
@@ -53,6 +55,12 @@ list: unknown extensions and extensionless document URLs remain eligible,
 rather than requiring every page to end in `.html`.
 
 ## Rate limits and robots
+
+Audits share one request slot per origin across projects. The next request
+waits at least one second after the previous request finishes. Unverified
+domains can receive up to 1,000 requests per rolling 24 hours, including robots
+and redirect requests. The apex and `www` share that limit. A fresh verification
+proof exempts the hosts it covers from the rolling limit.
 
 A page or robots fetch can retry an HTTP 429 response at most once. The
 crawler uses `Retry-After` as an integer number of seconds or an HTTP date;
@@ -110,6 +118,18 @@ contents and uses the HTML parser's single character-reference decoding pass.
 This remains a sample of returned HTML, not a visual visibility check.
 Broken-link findings compare sampled internal links with sampled HTTP errors,
 excluding 429 responses.
+
+## Saved audits and retention
+
+Open **Issues** for project-wide results, **Pages** for URL evidence, and
+**History** to revisit an earlier audit. At the concurrent audit limit,
+**View active audits** lists the running and queued audits you can open.
+
+When retention is enabled, newly covered audits can be resumed for seven days
+after stopping. Page details expire after 30 days. Issue totals and audit
+summaries remain available for 12 months. The saved report shows the expiry date
+when its page details have expired. Audits created before retention took effect
+keep their existing history.
 
 When a page cannot be fetched, the report records a bounded failure category,
 such as DNS, connection, TLS, timeout, redirect or size limit. A missing

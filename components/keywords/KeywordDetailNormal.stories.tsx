@@ -116,7 +116,6 @@ const meta = {
               <KeywordHeaderCard {...actions} keyword={keyword} searchConsoleConnected />
               <KeywordDetailHistory
                 history={fixtureHistoryPort()}
-                keyword={keyword.keyword}
                 timeZone={costContext.timezone}
               />
               <KeywordTrafficCard

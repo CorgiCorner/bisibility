@@ -7,12 +7,11 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openAIModelProvider } from "./adapter";
 import {
-  column,
   context,
   input,
+  lunaPlainFixture,
+  lunaSearchFixture,
   observer,
-  plainFixture,
-  searchFixture,
 } from "./adapter.test-support";
 
 vi.mock("@/lib/providers/rate-limit", () => ({
@@ -29,58 +28,52 @@ afterEach(() => {
 });
 
 describe("native Responses dispatch", () => {
-  it.each(["gpt-4.1", "gpt-4.1-2025-04-14", "gpt-5", "gpt-5-2025-08-07"])(
-    "fences one exact %s request and settles P01 evidence",
-    async (model) => {
-      const config = { ...input(), column: column(model) };
-      const fixture = plainFixture();
-      fixture.model = model.startsWith("gpt-5") ? "gpt-5-2025-08-07" : fixture.model;
-      const fence = observer();
-      fetchMock.mockImplementationOnce(async (url, options) => {
-        expect(url).toBe("https://api.openai.com/v1/responses");
-        expect(fence.beforeDispatch).toHaveBeenCalledExactlyOnceWith(config.operationKey);
-        const body = JSON.parse(String(options?.body));
-        expect(body).toMatchObject({
-          model,
-          input: config.prompt,
-          instructions: "Respond in en.",
-          stream: false,
-          store: false,
-          background: false,
-          max_output_tokens: 512,
-          tools: [],
-          tool_choice: "none",
-        });
-        expect(body).not.toHaveProperty("max_tool_calls");
-        return json(JSON.stringify(fixture));
+  it("fences one exact GPT-6 request and settles P01 evidence", async () => {
+    const config = input();
+    const fixture = lunaPlainFixture();
+    const fence = observer();
+    fetchMock.mockImplementationOnce(async (url, options) => {
+      expect(url).toBe("https://api.openai.com/v1/responses");
+      expect(fence.beforeDispatch).toHaveBeenCalledExactlyOnceWith(config.operationKey);
+      const body = JSON.parse(String(options?.body));
+      expect(body).toMatchObject({
+        model: "gpt-6-luna",
+        input: config.prompt,
+        instructions: "Respond in en.",
+        stream: false,
+        store: false,
+        background: false,
+        max_output_tokens: 512,
+        tools: [],
+        tool_choice: "none",
       });
-      const result = await openAIModelProvider.generate(context(), config, fence);
-      expect(result).toMatchObject({
-        state: "completed",
-        column: config.column,
-        actualProviderId: "openai",
-        actualModelId: fixture.model,
-        answer: fixture.output[0].content[0].text,
-        providerCost: { amount: null, certainty: "unknown" },
-      });
-      expect(modelColumnResultSchema.parse(JSON.parse(JSON.stringify(result)))).toEqual(result);
-      expect(fence.settle).toHaveBeenCalledExactlyOnceWith(config.operationKey, result);
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-    },
-  );
+      expect(body).not.toHaveProperty("max_tool_calls");
+      return json(JSON.stringify(fixture));
+    });
+    const result = await openAIModelProvider.generate(context(), config, fence);
+    expect(result).toMatchObject({
+      state: "completed",
+      column: config.column,
+      actualProviderId: "openai",
+      actualModelId: fixture.model,
+      answer: fixture.output[0].content[0].text,
+      providerCost: { amount: null, certainty: "unknown" },
+    });
+    expect(modelColumnResultSchema.parse(JSON.parse(JSON.stringify(result)))).toEqual(result);
+    expect(fence.settle).toHaveBeenCalledExactlyOnceWith(config.operationKey, result);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 
   it("uses only max_tool_calls for bounded optional native search", async () => {
     const config = input();
-    config.column = column("gpt-5");
     config.column.settings.search = { mode: "openai_web_search", maxCalls: 2 };
-    fetchMock.mockResolvedValueOnce(json(JSON.stringify(searchFixture())));
+    fetchMock.mockResolvedValueOnce(json(JSON.stringify(lunaSearchFixture())));
     const result = await openAIModelProvider.generate(context(), config, observer());
     const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
     expect(body).toMatchObject({
       max_tool_calls: 2,
       tools: [{ type: "web_search" }],
       tool_choice: "auto",
-      reasoning: { effort: "medium" },
     });
     expect(body.tools[0]).not.toHaveProperty("max_uses");
     expect(body).not.toHaveProperty("temperature");
@@ -92,38 +85,21 @@ describe("native Responses dispatch", () => {
   it("bounds search to one call when the caller supplies no maximum", async () => {
     const config = input();
     config.column.settings.search = { mode: "openai_web_search" };
-    fetchMock.mockResolvedValueOnce(json(JSON.stringify(plainFixture())));
+    fetchMock.mockResolvedValueOnce(json(JSON.stringify(lunaPlainFixture())));
     await openAIModelProvider.generate(context(), config, observer());
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body)).max_tool_calls).toBe(1);
-  });
-
-  it("forwards supported temperature and native search for the non-reasoning model", async () => {
-    const config = input();
-    config.column.settings.temperature = 0;
-    config.column.settings.search = { mode: "openai_web_search", maxCalls: 1 };
-    const raw = searchFixture();
-    raw.model = "gpt-4.1-2025-04-14";
-    raw.usage.output_tokens_details.reasoning_tokens = 0;
-    fetchMock.mockResolvedValueOnce(json(JSON.stringify(raw)));
-    const result = await openAIModelProvider.generate(context(), config, observer());
-    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
-      temperature: 0,
-      max_tool_calls: 1,
-      tools: [{ type: "web_search" }],
-    });
-    expect(result).toMatchObject({ state: "completed", actualModelId: raw.model });
   });
 
   it("settles known model substitution as failed while retaining both identities", async () => {
     const fence = observer();
     fetchMock.mockResolvedValueOnce(
-      json(JSON.stringify({ ...plainFixture(), model: "gpt-5-2025-08-07" })),
+      json(JSON.stringify({ ...lunaPlainFixture(), model: "gpt-5-2025-08-07" })),
     );
     const result = await openAIModelProvider.generate(context(), input(), fence);
     expect(result).toMatchObject({
       state: "failed",
       failure: "invalid_response",
-      column: { modelId: "gpt-4.1" },
+      column: { modelId: "gpt-6-luna" },
       actualModelId: "gpt-5-2025-08-07",
     });
     expect(fence.settle).toHaveBeenCalledExactlyOnceWith(input().operationKey, result);
@@ -135,7 +111,7 @@ describe("native Responses dispatch", () => {
     fetchMock.mockResolvedValueOnce(
       json(
         JSON.stringify({
-          ...plainFixture(),
+          ...lunaPlainFixture(),
           tool_usage: { web_search: { num_requests: 1 } },
         }),
       ),
@@ -159,13 +135,15 @@ describe("native Responses dispatch", () => {
   });
 
   it.each([
-    { modelId: "gpt-4.1-new" },
+    { modelId: "gpt-4.1" },
+    { modelId: "gpt-4.1-2025-04-14" },
+    { modelId: "gpt-5" },
+    { modelId: "gpt-5-2025-08-07" },
     { modelId: "gpt-5-image" },
     { providerId: "openrouter" },
     { modelId: "../secret" },
     { settings: { maxOutputTokens: 512, temperature: 3, search: { mode: "off" } } },
     {
-      modelId: "gpt-5",
       settings: { maxOutputTokens: 512, temperature: 1, search: { mode: "off" } },
     },
     { settings: { maxOutputTokens: 512, search: { mode: "openrouter_web_exa" } } },
@@ -265,7 +243,7 @@ describe("native Responses dispatch", () => {
     async (model) => {
       const fence = observer();
       fetchMock.mockResolvedValueOnce(
-        json(JSON.stringify({ ...plainFixture(), model, diagnostic: input().prompt })),
+        json(JSON.stringify({ ...lunaPlainFixture(), model, diagnostic: input().prompt })),
       );
       const error = await openAIModelProvider
         .generate(context(), input(), fence)

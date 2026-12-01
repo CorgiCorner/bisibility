@@ -58,6 +58,8 @@ vi.mock("@/lib/alerts/evaluate", () => ({
   evaluateKeywordAlerts: mocks.evaluateKeywordAlerts,
 }));
 
+const connectionUse = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: mocks.prisma,
 }));
@@ -148,6 +150,7 @@ describe("runCheck", () => {
       domain: "example.com",
       keyword: "rank tracker",
       location: US_LOCATION,
+      restoreAlteredSerpResults: true,
       stopOnMatch: false,
     });
     expect(result.rankCheck).toMatchObject({
@@ -516,10 +519,7 @@ describe("persistRankCheck", () => {
       expect.objectContaining({ position: 4, rankCheckId: "rank_1", raw }),
       { comparisonAllowed: true, deliveryMode: "immediate" },
     );
-    expect(mocks.prisma.providerConnection.update).toHaveBeenCalledWith({
-      data: { lastUsedAt: checkedAt },
-      where: { id: "connection_1" },
-    });
+    expect(connectionUse).toHaveBeenCalledWith(expect.anything(), "connection_1", checkedAt);
     expect(mocks.prisma.projectDefaults.update).toHaveBeenCalledWith({
       data: { lastCheckedAt: checkedAt },
       where: { projectId: "project_1" },

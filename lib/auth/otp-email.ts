@@ -34,7 +34,7 @@ function signInSubject(type: OtpEmail["type"]) {
 
 export async function sendOtpEmail({ email, otp, type }: OtpEmail) {
   if (await suppressTestAuthEmail(email, type)) return;
-  if (suppressReviewLoginEmail(email, type)) return;
+  if (await suppressReviewLoginEmail(email, type)) return;
   await refreshInstanceMailRuntime();
   const emailConfigured = isEmailConfigured();
   const requestState = otpSendState();

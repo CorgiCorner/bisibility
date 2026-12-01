@@ -132,6 +132,7 @@ export const backlinksFeatureTestMessages = mergeMessageCatalogs(
   sharedMessages,
   projectBacklinksMessages,
   projectResearchMessages,
+  researchHistoryMessages,
 );
 export const competitorsFeatureTestMessages = mergeMessageCatalogs(
   sharedMessages,
@@ -151,6 +152,7 @@ export const domainOverviewFeatureTestMessages = mergeMessageCatalogs(
   projectResearchMessages,
   projectRankTrackerMessages,
   projectRankTrackerKeywordImportMessages,
+  researchHistoryMessages,
 );
 /** The exact payload `loadKeywordManagementMessages` serializes for the add-keyword surfaces. */
 export const keywordManagementFeatureTestMessages = mergeMessageCatalogs(

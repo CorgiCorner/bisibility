@@ -39,7 +39,7 @@ export async function restoreRetainedRankResult(
     include: {
       keyword: { include: { locationRef: true, project: true } },
       run: true,
-      queuedTask: true,
+      queuedTasks: { orderBy: { readOrdinal: "asc" } },
       recoveryResult: true,
     },
   });
@@ -95,12 +95,12 @@ export async function restoreRetainedRankResult(
   )
     blocked = "result_context_changed";
   if (current.archivedAt) blocked = "project_unavailable";
-  if (value.target.queuedTaskId && check.queuedTask?.id !== value.target.queuedTaskId)
+  const queuedTask = value.target.queuedTaskId
+    ? (check.queuedTasks.find((task) => task.id === value.target.queuedTaskId) ?? null)
+    : (check.queuedTasks[0] ?? null);
+  if (value.target.queuedTaskId && queuedTask?.id !== value.target.queuedTaskId)
     blocked = "result_context_changed";
-  if (
-    check.queuedTask?.persistenceLeaseExpiresAt &&
-    check.queuedTask.persistenceLeaseExpiresAt > now
-  )
+  if (queuedTask?.persistenceLeaseExpiresAt && queuedTask.persistenceLeaseExpiresAt > now)
     blocked = "already_claimed";
   if (blocked === "already_claimed") return false;
   if (blocked) {
@@ -151,9 +151,9 @@ export async function restoreRetainedRankResult(
       value.result.definitionBindingId,
     );
   }
-  if (check.queuedTask)
+  if (queuedTask)
     await tx.queuedRankCheckTask.update({
-      where: { id: check.queuedTask.id },
+      where: { id: queuedTask.id },
       data: { state: "completed", persistenceLeaseOwner: null, persistenceLeaseExpiresAt: null },
     });
   await recoverRunItem(tx, checkId, now, check.preRecoveryFinishedAt ?? undefined);

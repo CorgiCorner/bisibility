@@ -25,8 +25,10 @@ import { PROVIDER_CATALOG } from "@/lib/providers/registry";
 import { assertBudgetAvailable, isBudgetExhaustedError } from "@/lib/rank-check/budget";
 import { estimatedRankCheckCostCents } from "@/lib/rank-check/default-cost";
 import type { loadSerpProviderChain } from "@/lib/rank-check/provider-chain-loader";
-import { resolveEffectiveSerpDepth, type SerpDepth } from "@/lib/serp/constants";
+import { maxRankCheckCostCents, rankCheckMaxReads } from "@/lib/rank-check/second-read";
+import { resolveEffectiveSerpDepth } from "@/lib/serp/constants";
 import { LaunchRankCheckRunError, type LaunchRankCheckRunInput } from "./launch-types";
+import type { RankReservationTarget } from "./payment-policy-contract";
 import { loadRankPaymentSources } from "./payment-sources";
 import { verifyPreviewToken } from "./preview-token";
 import { sumQuotedCents } from "./quoted-cents";
@@ -68,6 +70,7 @@ export async function lockLaunchSourceSnapshot(
   const project = await tx.project.findUnique({
     select: {
       domain: true,
+      restoreAlteredSerpResults: true,
       defaults: { select: { serpDepth: true, serpStopOnMatch: true } },
     },
     where: { id: projectId },
@@ -91,7 +94,7 @@ type ProviderAllocationReservationInput = {
 export async function estimateRunRows(
   rows: RunSelectionKeyword[],
   projectDepth: number | null | undefined,
-  input: Pick<LaunchRankCheckRunInput, "depth">,
+  input: Pick<LaunchRankCheckRunInput, "depth"> & { restoreAlteredSerpResults?: boolean },
   connection: ProviderConnection,
   targetCosts?: readonly (number | null)[],
 ) {
@@ -107,6 +110,13 @@ export async function estimateRunRows(
     connection.credentialSource === "hosted" && connection.provider === "serpapi"
       ? await hostedRankCheckEstimatedCostCents(connection.provider, 10)
       : null;
+  // A quote is the most the run can cost, so every target carries all the reads its check may
+  // make. Preview and launch both price through here, which keeps their quotes identical.
+  const maxReadsPerCheck = rankCheckMaxReads({
+    provider: connection.provider,
+    hosted: connection.credentialSource === "hosted",
+    restoreAlteredSerpResults: input.restoreAlteredSerpResults,
+  });
   const targets = rows.map((row, index) => {
     const depth = resolveEffectiveSerpDepth({
       projectDepth,
@@ -114,28 +124,35 @@ export async function estimateRunRows(
       checkScheduleDepth: row.checkSchedule?.serpDepth,
       scheduleDepth: row.schedule?.serpDepth,
     });
+    const perReadCents = targetCosts
+      ? (targetCosts[index] ?? null)
+      : connection.credentialSource === "hosted" && connection.provider === "serpapi"
+        ? hostedUnitCost === null
+          ? null
+          : hostedUnitCost * pagesPerCheck(depth)
+        : estimatedRankCheckCostCents(connection.provider, depth, override, rateContext, {
+            restoreAlteredSerpResults: input.restoreAlteredSerpResults,
+          });
     return {
-      cost: targetCosts
-        ? (targetCosts[index] ?? null)
-        : connection.credentialSource === "hosted" && connection.provider === "serpapi"
-          ? hostedUnitCost === null
-            ? null
-            : hostedUnitCost * pagesPerCheck(depth)
-          : estimatedRankCheckCostCents(connection.provider, depth, override, rateContext),
+      cost: maxRankCheckCostCents(perReadCents, maxReadsPerCheck),
       depth,
       keywordId: row.id,
+      perReadCost: perReadCents,
+      reads: maxReadsPerCheck,
     };
   });
   const known = targets.flatMap(({ cost }) => (cost === null ? [] : [cost]));
   return {
+    maxReadsPerCheck,
     native: estimateRankUsage(
       targets.map(({ depth }) => depth),
       {
         providerId: connection.provider,
         overrideCents: override == null ? null : Number(override),
         rateContext,
+        restoreAlteredSerpResults: input.restoreAlteredSerpResults,
       },
-      targetCosts,
+      maxReadsPerCheck > 1 ? targets.map(({ cost }) => cost) : targetCosts,
     ),
     costCents: known.length > 0 ? known.reduce((sum, cost) => sum + cost, 0) : null,
     targets,
@@ -148,7 +165,7 @@ export async function quoteRankRunReservation(
     connection: ProviderConnection;
     projectId: string;
     source: ProviderRequestSource;
-    targets: readonly { keywordId: string; cost: number | null; depth: SerpDepth }[];
+    targets: readonly RankReservationTarget[];
   },
 ) {
   if (!input.connection.id || input.connection.credentialSource !== "hosted") return {};
@@ -159,9 +176,9 @@ export async function quoteRankRunReservation(
     source: input.source,
     items: input.targets.map((target) => ({
       keywordId: target.keywordId,
-      estimatedCostCents: exactExecutionEstimate(target.cost, 4),
-      // Depth changes estimated cost; one rank task is one native operation.
+      estimatedCostCents: exactExecutionEstimate(target.perReadCost ?? target.cost, 4),
       estimatedQuantity: nativeUnits ? String(pagesPerCheck(target.depth)) : "1.000000",
+      reads: target.reads ?? 1,
     })),
   });
   if (!quote) throw new Error("Hosted run reservation unavailable.");

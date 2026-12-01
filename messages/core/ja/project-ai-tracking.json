@@ -33,6 +33,8 @@
     "notObserved": "未観測",
     "noAIOverviewWasPresentThisIsNot": "AI Overviewは表示されませんでした。これはブランドへの言及の失敗を意味するものではありません。",
     "noCompleteAnswerIsAvailableForThisSample": "このサンプルには完全な回答がありません。",
+    "providerAiAccessSelfHost": "AI Visibility を利用するには、DataForSEO アカウントで AI/LLM API へのアクセスを有効化する必要があります。このアカウントに対して AI Optimization API を有効化し、アカウントが検証済みであることを確認してから、再試行してください。",
+    "providerAiAccessCloud": "ホストされる DataForSEO アカウントが AI/LLM API を利用できないため、AI Visibility は現在利用できません。サポートにお問い合わせください。プロジェクト、キー、課金が原因ではありません。",
     "cancel": "キャンセル",
     "noRunsYetPreviewAConfigurationToBegin": "まだ実行履歴がありません。設定のプレビューから始めてください。",
     "costUnknown": "費用不明",
@@ -520,7 +522,8 @@
       "addedSkipped": "{added, number}件追加、{skipped, number}件はスキップ",
       "openPrompts": "プロンプトを開く",
       "showAnswer": "{prompt}の回答を表示",
-      "filterEmpty": "これらのフィルタに一致する質問はありません。"
+      "filterEmpty": "これらのフィルタに一致する質問はありません。",
+      "activationRequired": "この操作を実行するには有料プランを有効にしてください。"
     },
     "brandNames": {
       "yourBrandNames": "あなたのブランド名",

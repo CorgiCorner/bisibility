@@ -35,6 +35,32 @@ describe("saved keyword view modified state", () => {
     );
     expect(keywordViewModified({ ...current, grouped: !current.grouped }, null, false)).toBe(false);
   });
+  it("leaves a freshly opened sparse layout unmodified after defaults are filled in", () => {
+    const saved = config();
+    const resolved = {
+      ...saved,
+      presentation: {
+        ...saved.presentation,
+        columnOrder: ["keyword", "volume", "position"],
+        visibility: { keyword: true, volume: true, position: true },
+      },
+    };
+    expect(keywordViewModified(resolved, saved, false)).toBe(false);
+    expect(
+      keywordViewModified(
+        {
+          ...resolved,
+          presentation: {
+            ...resolved.presentation,
+            columnOrder: ["keyword", "position", "volume"],
+          },
+        },
+        saved,
+        true,
+      ),
+    ).toBe(true);
+  });
+
   it("marks unsaved General layout and concrete market changes", () => {
     const current = config();
     expect(keywordViewModified(current, null, true)).toBe(true);

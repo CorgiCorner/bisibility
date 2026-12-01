@@ -53,16 +53,14 @@ describe("explicit native port", () => {
     const provider = await ready();
     const input = request();
     input.column.settings.search.mode = "openrouter_web_exa";
-    input.column.settings.temperature = 0.25;
     const fence = observer();
     await provider.generate(context(), input, fence);
     const call = vi.mocked(generateModelResponse).mock.calls[0][0];
     expect(call.observer).toBe(fence);
     expect(call.body).toMatchObject({
-      model: "openai/gpt-5.2",
+      model: "openai/gpt-6-luna",
       stream: false,
       max_completion_tokens: 256,
-      temperature: 0.25,
       provider: {
         only: ["openai"],
         order: ["openai"],
@@ -77,6 +75,7 @@ describe("explicit native port", () => {
       ],
     });
     expect(call.body).not.toHaveProperty("models");
+    expect(call.body).not.toHaveProperty("temperature");
     expect(call.body).not.toHaveProperty("tools");
     expect(call.normalize({ body: normal(), requestId: null }).actualModelId).toBe(
       input.column.modelId,
@@ -138,6 +137,12 @@ describe("explicit native port", () => {
       "model alias",
       (r: ReturnType<typeof request>) => {
         r.column.modelId += ":online";
+      },
+    ],
+    [
+      "retired GPT-5.2",
+      (r: ReturnType<typeof request>) => {
+        r.column.modelId = "openai/gpt-5.2";
       },
     ],
     [

@@ -1,5 +1,6 @@
 "use client";
 
+import { FieldLabel } from "@/components/ui/FieldLabel";
 import { keywordMarketLabel } from "@/lib/keywords/market-position-history";
 import type { KeywordRow } from "@/lib/queries/keywords";
 import { useFormatter, useTranslations } from "next-intl";
@@ -56,10 +57,14 @@ export function KeywordSearchMetrics({ keyword }: Readonly<{ keyword: KeywordRow
   return (
     <section
       aria-label={t("header.searchMetrics")}
-      className="mt-4 border-t border-border pt-3 text-[11px] leading-5 text-fg-muted"
+      className="-mx-5 mt-4 border-t border-border px-5 pt-3 text-[11px] leading-5 text-fg-muted"
     >
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <span className="font-medium">{t("header.searchMetrics")}</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <FieldLabel
+          className="font-medium text-fg"
+          label={t("header.searchMetrics")}
+          help={t("header.researchMetricsHelp")}
+        />
         {!allMissing ? (
           <dl className="m-0 flex flex-wrap gap-x-6 gap-y-1">
             {metrics.map((metric) => (

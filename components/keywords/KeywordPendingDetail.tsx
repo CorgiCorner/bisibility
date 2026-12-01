@@ -16,6 +16,7 @@ import type { KeywordDetailActions } from "./action-utils";
 import { KeywordDetailHeaderChrome } from "./KeywordDetailHeaderChrome";
 import { KeywordEditDrawer } from "./KeywordEditDrawer";
 import { KeywordHeaderActions } from "./KeywordHeaderActions";
+import { KeywordMoreActions } from "./KeywordMoreActions";
 import { emptyRankCopy } from "./KeywordPendingEmptyState";
 import { KeywordPendingModules } from "./KeywordPendingModules";
 import { exportHistoryCsv } from "./keyword-history-export";
@@ -101,16 +102,13 @@ export function KeywordPendingDetail({
   });
   const sharedActions = {
     canUpdateKeyword,
-    editing,
     effectiveDepth: defaultDepth,
-    onExport: () => exportHistoryCsv(keyword),
     onRunCheck: (depth: SerpDepth) =>
       void preflight.request({
         depth,
         rows: [keyword],
         spec: { kind: "single", keywordId: keyword.id as `kw_${string}`, v: 1 },
       }),
-    onToggleEdit: () => setEditing((value) => !value),
     providerRate,
     runPending: preflight.opening,
     runActive: activeRun !== null,
@@ -118,7 +116,7 @@ export function KeywordPendingDetail({
   const actions = canRunCheck ? (
     <KeywordHeaderActions {...sharedActions} />
   ) : (
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className="flex flex-wrap gap-2">
       <AccentCtaLink href={copy.href}>{t("connectProvider")}</AccentCtaLink>
       <KeywordHeaderActions {...sharedActions} showCheck={false} />
     </div>
@@ -128,6 +126,14 @@ export function KeywordPendingDetail({
     <>
       <KeywordDetailHeaderChrome
         actions={actions}
+        moreActions={
+          <KeywordMoreActions
+            canUpdateKeyword={canUpdateKeyword}
+            editing={editing}
+            onExport={() => exportHistoryCsv(keyword)}
+            onToggleEdit={() => setEditing((value) => !value)}
+          />
+        }
         scheduleTargets={scheduleTargets}
         projectRef={projectId}
         keyword={keyword}

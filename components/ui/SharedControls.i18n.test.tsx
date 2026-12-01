@@ -2,10 +2,10 @@ import {
   renderWithFeatureMessages,
   renderWithSharedMessages,
 } from "@/i18n/test-support/render-with-feature-messages";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useTranslations } from "next-intl";
-import type { ReactElement } from "react";
+import { type ReactElement, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "./Button";
 import { ConfirmModal } from "./ConfirmModal";
@@ -268,4 +268,47 @@ it("preserves the menu interaction when columns have no embedded controls", asyn
   await user.click(screen.getByRole("checkbox", { name: "Hide Name column" }));
   expect(changed).toHaveBeenCalledOnce();
   expect(changed).toHaveBeenCalledWith({ name: false });
+});
+
+it("reorders hidden columns in the list without moving pinned columns or toggling visibility", async () => {
+  const user = userEvent.setup();
+  const changeOrder = vi.fn();
+  const changeVisibility = vi.fn();
+  function Columns() {
+    const [order, setOrder] = useState<readonly string[]>(["keyword", "position", "volume"]);
+    return (
+      <DataTableColumnsMenu
+        columns={[
+          { id: "keyword", header: "Keyword", meta: { lockVisible: true, pin: "left" } },
+          { id: "position", header: "Position" },
+          { id: "volume", header: "Volume" },
+        ]}
+        id="reorderable-columns"
+        columnOrder={order}
+        columnVisibility={{ volume: false }}
+        onColumnOrderChange={(next) => {
+          changeOrder(next);
+          setOrder(next);
+        }}
+        onColumnVisibilityChange={changeVisibility}
+      />
+    );
+  }
+  renderWithSharedMessages(<Columns />);
+  await user.click(screen.getByRole("button", { name: "Columns" }));
+  const dialog = await screen.findByRole("dialog", { name: "Columns" });
+  const grip = within(dialog).getByRole("button", { name: "Reorder Volume column" });
+  grip.focus();
+  await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
+  expect(changeOrder).not.toHaveBeenCalled();
+  await user.keyboard("{Alt>}{ArrowUp}{/Alt}");
+  expect(changeOrder).toHaveBeenCalledExactlyOnceWith(["keyword", "volume", "position"]);
+  expect(grip).toHaveFocus();
+  const checkboxes = within(dialog).getAllByRole("checkbox");
+  expect(checkboxes[0]).toHaveAccessibleName("Show Volume column");
+  expect(checkboxes[0]).not.toBeChecked();
+  expect(checkboxes[1]).toHaveAccessibleName("Hide Position column");
+  expect(changeVisibility).not.toHaveBeenCalled();
+  await user.click(within(dialog).getByRole("button", { name: "Reset layout" }));
+  expect(changeOrder).toHaveBeenLastCalledWith([]);
 });

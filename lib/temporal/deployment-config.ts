@@ -33,3 +33,7 @@ export function temporalDeploymentConfig(
 }
 
 export const TEMPORAL_TASK_QUEUE = temporalDeploymentConfig().taskQueue;
+
+export function siteAuditTaskQueue(mainTaskQueue: string) {
+  return `${mainTaskQueue}-site-audit`;
+}

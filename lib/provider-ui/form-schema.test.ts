@@ -29,12 +29,20 @@ describe("provider UI exact decimal forms", () => {
   it("keeps clear distinct from invalid native allocation input", () => {
     expect(allocationFromInput("", "cents")).toBeNull();
     expect(allocationFromInput("garbage", "cents")).toBeUndefined();
-    expect(allocationFromInput("1000", "customer_cents")).toBe("1000");
+    expect(allocationFromInput("1000", "customer_cents")).toBe("100");
     expect(allocationFromInput("0.01", "customer_cents")).toBeUndefined();
     expect(allocationFromInput("1000", "cents")).toBe("100000");
     expect(allocationFromInput("21474836.47", "cents")).toBe("2147483647");
     expect(allocationInputIssue("21474836.48", "cents")).toBe("tooLarge");
     expect(allocationInputIssue("1.5", "units")).toBe("wholeUnits");
     expect(parseNativeAllocation("0", "units")).toBeNull();
+  });
+  it("names the 10-credit increment when a whole credit count is not a whole cent", () => {
+    expect(allocationInputIssue("11", "customer_cents")).toBe("creditIncrement");
+    expect(allocationInputIssue("0,5", "customer_cents", "pl")).toBe("creditIncrement");
+    expect(allocationInputIssue("10", "customer_cents")).toBeNull();
+    expect(allocationInputIssue("20", "customer_cents")).toBeNull();
+    expect(allocationInputIssue("1,000", "customer_cents")).toBe("wholeUnits");
+    expect(allocationInputIssue("0", "customer_cents")).toBe("positiveUnits");
   });
 });

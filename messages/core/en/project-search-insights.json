@@ -371,6 +371,7 @@
       "syncToastAlreadyRunning": "A sync is already running. The screen updates as it finishes.",
       "syncToastNoConnection": "Connect a Search Console property first, then run a sync.",
       "syncToastUnavailable": "Syncing is not available yet. Nothing already imported is affected.",
+      "syncToastActivationRequired": "Syncing needs a paid plan. Activate a paid plan to sync. Data already imported stays available.",
       "openSearchConsole": "Open Search Console",
       "searchConsoleModule": "Search Console module",
       "noFinalizedDaysForProperty": "No finalized days yet for {property}",
@@ -450,7 +451,8 @@
         "outside": "The batch contains a URL outside the connected property. No URLs were sent.",
         "daily": "Daily inspection allowance exhausted. Wait until the next Pacific midnight reset.",
         "minute": "Per-minute limit reached. Wait briefly before trying again.",
-        "failure": "Inspection failed. Check the connection and try again."
+        "failure": "Inspection failed. Check the connection and try again.",
+        "activationRequired": "Inspection needs a paid plan. Activate a paid plan to inspect URLs. No URLs were sent."
       },
       "storedDescription": "Google's stored indexed state, not a live test. Opening this drawer makes no Google request.",
       "verdict": "Verdict",
@@ -595,6 +597,7 @@
       "readSitemaps": "Read sitemaps",
       "refreshSitemaps": "Refresh sitemaps",
       "sitemapReadFailed": "Could not read sitemaps. Check the Search Console connection and try again.",
+      "sitemapReadActivationRequired": "Reading sitemaps needs a paid plan. Activate a paid plan to read them. Stored sitemaps stay available.",
       "sitemapReadRateLimited": "Wait a minute before reading sitemaps again.",
       "inspectionDetails": "Inspection details",
       "modeLabel": "Automatic inspections",

@@ -1,5 +1,24 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { dateOnlyFromFrozenNow, FROZEN_NOW } from "@/tests/clock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   countCappedDays: vi.fn(),
@@ -59,6 +78,20 @@ describe("runOrganicSessionsIncrementalSync", () => {
     mocks.prisma.searchAnalyticsImport.findUnique.mockResolvedValue(importRow());
     mocks.prisma.organicSessionsPageDaily.groupBy.mockResolvedValue([]);
     mocks.syncRange.mockResolvedValue({ capHit: false });
+  });
+
+  it("skips an incremental run without request access without calling the sessions adapter", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      runOrganicSessionsIncrementalSync({ projectId: "project_1" }),
+    ).resolves.toMatchObject({
+      status: "activation_required",
+      daysProcessed: 0,
+    });
+    expect(mocks.syncRange).toHaveBeenCalledTimes(0);
+    access.mockRestore();
   });
 
   it("does not sync sessions while the project search import is user-paused", async () => {
@@ -223,6 +256,7 @@ describe("rereadOrganicSessionsMetrics", () => {
 describe("runOrganicSessionsIncrementalForAllProjects", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.ensureImport.mockResolvedValue({ status: "exists" });
     mocks.prisma.project.findMany.mockResolvedValue([{ id: "project_1" }]);
     mocks.prisma.searchAnalyticsImport.findFirst.mockResolvedValue(null);
     mocks.resolveConnection.mockResolvedValue({

@@ -1,17 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { menuSelectTriggerClass } from "@/components/ui/MenuSelect";
-import { StatusPill } from "@/components/ui/StatusPill";
-import { Tooltip } from "@/components/ui/Tooltip";
 import type { CanonicalSavedViewResource } from "@/lib/saved-views/canonical-model";
 import { canonicalSavedViewHref } from "@/lib/saved-views/navigation";
-import { BookmarkSimpleIcon as BookmarkSimple } from "@phosphor-icons/react/dist/csr/BookmarkSimple";
-import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { useRef, useState } from "react";
 import { PersonalSaveViewModal } from "./PersonalSaveViewModal";
-import { PersonalViewMenu } from "./PersonalViewMenu";
-import type { PersonalSavedViewsControlProps } from "./personal-control-types";
+import { PersonalViewMenu, PersonalViewMenuTrigger } from "./PersonalViewMenu";
+import type {
+  PersonalPreferenceResult,
+  PersonalSavedViewsControlProps,
+} from "./personal-control-types";
 
 type ConflictScope =
   | { kind: "view"; id: string; revision: number }
@@ -23,9 +21,9 @@ export function PersonalSavedViewsControl(props: PersonalSavedViewsControlProps)
 
 function PersonalSavedViewsSession(props: PersonalSavedViewsControlProps) {
   const { labels } = props;
+  const personalLayout = props.activeViewId === null ? props.savePersonalLayout : undefined;
   const trigger = useRef<HTMLButtonElement>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const [showNameHint, setShowNameHint] = useState(false);
   const [savingAs, setSavingAs] = useState(false);
   const [pending, setPending] = useState(false);
   const [conflictScope, setConflictScope] = useState<ConflictScope | null>(null);
@@ -106,23 +104,44 @@ function PersonalSavedViewsSession(props: PersonalSavedViewsControlProps) {
       { kind: "view", id: active.id, revision: active.revision },
     );
   }
-  function setDefault() {
+  function writePreference(action: (revision: number) => PersonalPreferenceResult) {
     void perform(
       async () => {
-        const updated = await props.setDefaultAction({
-          expectedRevision: preference.revision,
-          projectId: props.projectId,
-          surface: props.config.surface,
-          target: active
-            ? { kind: "saved_view", viewId: active.id }
-            : { kind: "preset", presetId: "general" },
-        });
+        const updated = await action(preference.revision);
         if (!updated.ok) throw updated.error;
         setPreference(updated.value);
         props.onRefresh();
       },
       { kind: "preference", revision: preference.revision },
     );
+  }
+  function setDefault() {
+    writePreference((expectedRevision) =>
+      props.setDefaultAction({
+        expectedRevision,
+        projectId: props.projectId,
+        surface: props.config.surface,
+        target: active
+          ? { kind: "saved_view", viewId: active.id }
+          : { kind: "preset", presetId: "general" },
+      }),
+    );
+  }
+  function saveLayout() {
+    if (!personalLayout?.modified) return;
+    const { presentation, surface } = props.config;
+    writePreference((expectedRevision) =>
+      personalLayout.action({
+        expectedRevision,
+        presentation,
+        projectId: props.projectId,
+        surface,
+      }),
+    );
+  }
+  function openSaveAs() {
+    setAnchor(null);
+    setSavingAs(true);
   }
   function saveChanges() {
     if (!active?.canEdit) return;
@@ -144,50 +163,15 @@ function PersonalSavedViewsSession(props: PersonalSavedViewsControlProps) {
   }
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <Tooltip
-        content={activeLabel}
-        disabled={!showNameHint || Boolean(anchor)}
-        semantics="description"
-        placement="bottom"
-      >
-        <button
-          ref={trigger}
-          type="button"
-          className={`${menuSelectTriggerClass} max-w-[280px] leading-[1.25]`}
-          aria-label={activeLabel}
-          aria-description={
-            props.modified ? `${props.scopeSummary}. ${labels.modified}` : props.scopeSummary
-          }
-          aria-haspopup="menu"
-          aria-expanded={Boolean(anchor)}
-          disabled={pending}
-          onPointerEnter={(event) => {
-            const label = event.currentTarget.querySelector("[data-view-name]");
-            setShowNameHint(Boolean(label && label.scrollWidth > label.clientWidth));
-          }}
-          onPointerLeave={() => setShowNameHint(false)}
-          onClick={(event) => {
-            setShowNameHint(false);
-            setAnchor(event.currentTarget);
-          }}
-        >
-          <BookmarkSimple
-            weight="regular"
-            className="shrink-0 text-fg-muted"
-            aria-hidden
-            size={15}
-          />
-          <span data-view-name className="min-w-0 truncate text-fg">
-            {activeLabel}
-          </span>
-          {props.modified ? (
-            <span aria-hidden className="shrink-0">
-              <StatusPill status="update" label={labels.modified} />
-            </span>
-          ) : null}
-          <CaretDown weight="regular" className="shrink-0 text-fg-muted" aria-hidden size={11} />
-        </button>
-      </Tooltip>
+      <PersonalViewMenuTrigger
+        ref={trigger}
+        label={props.formatTriggerLabel?.(activeLabel) ?? activeLabel}
+        modifiedLabel={props.modified ? labels.modified : undefined}
+        scopeSummary={props.scopeSummary}
+        open={Boolean(anchor)}
+        disabled={pending}
+        onOpen={setAnchor}
+      />
       <PersonalViewMenu
         anchor={anchor}
         active={active}
@@ -202,11 +186,19 @@ function PersonalSavedViewsSession(props: PersonalSavedViewsControlProps) {
         onDiscard={props.onDiscard}
         onSelect={select}
         onSetDefault={setDefault}
-        onSaveAs={() => {
-          setAnchor(null);
-          setSavingAs(true);
-        }}
+        onSaveAs={
+          personalLayout && !props.canCreatePrivate && !props.canCreateShared
+            ? undefined
+            : openSaveAs
+        }
         onSaveChanges={saveChanges}
+        savePersonalLayout={
+          personalLayout && {
+            label: personalLayout.label,
+            enabled: writable && personalLayout.modified,
+            onSave: saveLayout,
+          }
+        }
       />
       {preference.notice ? (
         <span role="status" className="basis-full text-[12px] text-fg-muted">

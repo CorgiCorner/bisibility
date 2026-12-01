@@ -82,6 +82,10 @@ Content-Type: application/json
 
 The response contains a short-lived `previewToken`, counts, exclusions, a cost
 estimate, and budget state. Send that token unchanged when launching the run.
+`estimate.costCents` is the most the run can cost. When `estimate.maxReadsPerCheck`
+is above `1`, a check may read a keyword once more (it ranked in the previous
+check and is missing now, or the first read returned no results), the estimate
+covers every such read, and most checks cost less.
 
 ```json
 {
@@ -94,7 +98,12 @@ estimate, and budget state. Send that token unchanged when launching the run.
       "remainingAfterCents": null,
       "spentCents": null
     },
-    "estimate": { "costCents": 120, "perTargetCents": 12, "unknownCostTargets": 0 },
+    "estimate": {
+      "costCents": 120,
+      "maxReadsPerCheck": 1,
+      "perTargetCents": 12,
+      "unknownCostTargets": 0
+    },
     "excluded": [],
     "executable": 10,
     "expiresAt": "2026-09-03T10:05:00.000Z",

@@ -80,6 +80,7 @@
       "pauseError": "Nie udało się wstrzymać synchronizacji danych wyszukiwania. Odśwież stronę i spróbuj ponownie.",
       "resumeError": "Nie udało się wznowić synchronizacji danych wyszukiwania. Odśwież stronę i spróbuj ponownie.",
       "retryError": "Nie udało się ponowić synchronizacji danych wyszukiwania. Odśwież stronę i spróbuj ponownie.",
+      "activationRequired": "Synchronizacja wymaga płatnego planu. Aktywuj płatny plan, aby synchronizować. Zaimportowane dane pozostają dostępne.",
       "saveValidation": "Sprawdź wyróżnione ustawienia przed zapisaniem.",
       "saveError": "Nie udało się zapisać ustawień synchronizacji danych wyszukiwania.",
       "readOnly": "Tylko do odczytu",

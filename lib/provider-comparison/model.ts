@@ -24,6 +24,8 @@ type FrozenComparisonFields = {
   locationId: string;
   locationLabel: string;
   location: SerpRankLocation;
+  /** Present only when the project has turned restoration off, so on-snapshots keep their hash. */
+  restoreAlteredSerpResults?: false;
   connections: {
     provider: "dataforseo" | "serpapi";
     id: string;

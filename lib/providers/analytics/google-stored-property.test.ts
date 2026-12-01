@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderHttpError } from "@/lib/providers/failure-class";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -5,6 +6,7 @@ import { googleResponseError } from "./google-failure";
 import { loadStoredGoogleProperties, saveStoredGoogleProperty } from "./google-stored-property";
 
 const mocks = vi.hoisted(() => ({
+  assertRequestAccess: vi.fn(),
   backfillLegacyProjectAllocationInLockedTransaction: vi.fn(),
   decryptProviderCredentials: vi.fn(),
   encryptSecret: vi.fn(),
@@ -36,6 +38,9 @@ vi.mock("@/lib/api/provider-verification", () => ({
 vi.mock("@/lib/auth/audit", () => ({
   requiredPublicAuditId: (value: string) => value,
   writeAudit: mocks.writeAudit,
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccess: mocks.assertRequestAccess,
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/provider-allocations/legacy-backfill", () => ({
@@ -70,6 +75,7 @@ const connection = {
 describe("stored Google property selection", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.assertRequestAccess.mockReset();
     mocks.backfillLegacyProjectAllocationInLockedTransaction.mockResolvedValue({
       internalPrimaryConnectionId: null,
       status: "already_backfilled",
@@ -91,6 +97,53 @@ describe("stored Google property selection", () => {
       { accountDisplayName: "Account", displayName: "Website", propertyId: "123456789" },
     ]);
     mocks.verifyProviderConnectionBeforeSave.mockResolvedValue(undefined);
+  });
+
+  it("returns retained property metadata without requesting live properties without request access", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      loadStoredGoogleProperties({ projectId: "project_1", provider: "gsc" }),
+    ).resolves.toMatchObject({
+      reason: "activation_required",
+      preferredProperty: "sc-domain:old.example.com",
+      properties: [],
+    });
+    expect(mocks.refreshGoogleAccessToken).toHaveBeenCalledTimes(0);
+    expect(mocks.listGoogleSites).toHaveBeenCalledTimes(0);
+  });
+
+  it("gates saved property verification before refreshing credentials", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      saveStoredGoogleProperty({
+        actorId: "owner",
+        projectId: "project_1",
+        provider: "gsc",
+        property: "sc-domain:example.com",
+      }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.refreshGoogleAccessToken).toHaveBeenCalledTimes(0);
+    expect(mocks.verifyProviderConnectionBeforeSave).toHaveBeenCalledTimes(0);
+    expect(mocks.prisma.providerConnection.update).toHaveBeenCalledTimes(0);
+  });
+
+  it("preserves activation required if access changes before stored connection verification", async () => {
+    mocks.verifyProviderConnectionBeforeSave.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      saveStoredGoogleProperty({
+        actorId: "owner",
+        projectId: "project_1",
+        provider: "gsc",
+        property: "sc-domain:example.com",
+      }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.prisma.providerConnection.update).toHaveBeenCalledTimes(0);
   });
 
   it("returns only property metadata and never exposes stored tokens", async () => {

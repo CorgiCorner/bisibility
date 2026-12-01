@@ -1,13 +1,10 @@
 import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
-import { presentReportSummary } from "@/lib/rank-reports/presentation";
 import { asMarketRef } from "@/lib/routing/app-path";
 import { routerMock, setNavigationState } from "@/tests/next-navigation";
 import { stubResizeObserver } from "@/tests/observers";
 import { fireEvent, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { groupedPendingRows, pendingRows, renderPendingGrid } from "./KeywordsGrid.test-helpers";
-import { wholeScopeReport } from "./keyword-rank-quality.test-fixture";
 
 function renderedKeywordOrder(keywords: readonly string[]) {
   const body = screen.getByTestId("rank-tracker-keywords-body");
@@ -52,7 +49,7 @@ beforeEach(() => {
 });
 
 describe("KeywordDataTable server contract", () => {
-  it("ignores a previously saved Device width and keeps tracking context after the keyword", () => {
+  it("ignores a saved Device width and keeps ranking metrics first", () => {
     renderPendingGrid();
     const key = "bv:data-table:rank-tracker-keywords:v1";
     fireEvent(
@@ -76,7 +73,7 @@ describe("KeywordDataTable server contract", () => {
           .getAllByRole("columnheader")
           .slice(1, 6)
           .map((header) => header.dataset.columnId),
-      ).toEqual(["keyword", "frequency", "position", "change", "location"]);
+      ).toEqual(["keyword", "position", "change", "sparkline", "volume"]);
     } finally {
       fireEvent(window, new StorageEvent("storage", { key, newValue: null }));
     }
@@ -161,53 +158,15 @@ describe("KeywordDataTable server contract", () => {
     expect(screen.queryByRole("radio", { name: "Flat" })).not.toBeInTheDocument();
   });
 
-  it("uses the full filtered server report for grouped summary independent of page children", async () => {
-    const [group] = groupedPendingRows();
-    if (!group) throw new Error("Expected a grouped fixture row");
-    const rows = [
-      {
-        ...group,
-        subRows: group.subRows?.map((row) => ({
-          ...row,
-          positionHistory: [
-            { checkedAt: "2026-08-01T00:00:00.000Z", label: "Aug 1", position: 8 },
-            { checkedAt: "2026-08-08T00:00:00.000Z", label: "Aug 8", position: 4 },
-          ],
-        })),
-      },
-    ];
-    const report = wholeScopeReport();
-    report.metric.counts = { ...report.metric.counts, expected: 100, unknown: 95 };
+  it("keeps project failures and organic visibility out of the tracked table", () => {
     renderPendingGrid({
-      report: presentReportSummary(report),
-      matchedGroupCount: 4,
       matchedTargetCount: 100,
-      query: {
-        filters: emptyKeywordFilters,
-        grouped: true,
-        lens: { device: "all", locationId: null },
-        page: 1,
-        pageSize: 25,
-        savedViewId: null,
-        search: "",
-        sort: { direction: "asc", field: "position" },
-      },
-      rows,
+      rows: pendingRows().map((row) => ({ ...row, lastCheckStatus: "failed" })),
     });
 
     expect(
-      screen.getByRole("status", {
-        name: "Organic visibility: 0.21",
-      }),
-    ).toBeInTheDocument();
-    const user = userEvent.setup();
-    await user.hover(screen.getByRole("button", { name: /Explain: Organic visibility/i }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "100 targets; 4 ranked, 1 confirmed absent, 95 unknown",
-    );
-    expect(screen.queryByText(/Current page:/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("radio", { name: /Grouped|Flat/ })).not.toBeInTheDocument();
-    expect(screen.getByText("100 matching targets")).toBeInTheDocument();
-    expect(screen.getByText("1-4 of 4")).toBeInTheDocument();
+      screen.queryByText(/Organic visibility|Latest check failed|Rank check failures/),
+    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show failed checks" })).toBeNull();
   });
 });

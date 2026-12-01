@@ -1,7 +1,9 @@
+import { SeoCostCard } from "@/components/overview/SeoCostCard";
 import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
 import { sharedControlTestMessages } from "@/i18n/test-support/feature-test-messages";
 import { renderWithFeatureMessages } from "@/i18n/test-support/render-with-feature-messages";
 import type { UsageCostsView } from "@/lib/cost-items/view";
+import dashboard from "@/messages/core/en/project-dashboard.json";
 import costs from "@/messages/core/en/project-usage-costs.json";
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -9,6 +11,98 @@ import { expect, it, vi } from "vitest";
 import { UsageCosts } from "./UsageCosts";
 
 const messages = mergeMessageCatalogs(sharedControlTestMessages, costs);
+const dashboardMessages = mergeMessageCatalogs(messages, dashboard);
+
+it.each([
+  { canEdit: true, hasCostHistory: false },
+  { canEdit: false, hasCostHistory: false },
+  { canEdit: true, hasCostHistory: true },
+  { canEdit: false, hasCostHistory: true },
+])(
+  "renders an empty dashboard month (editable: $canEdit, cost history: $hasCostHistory)",
+  ({ canEdit, hasCostHistory }) => {
+    const tiles = { custom: [], provider: [], seo: [], subscriptions: [] };
+    const view: UsageCostsView = {
+      canEdit,
+      catalog: [],
+      month: "2026-11",
+      projectPublicId: "prj_a",
+      projects: [],
+      rows: [],
+      suggestHref: null,
+      tiles,
+      today: "2026-11-01",
+    };
+    const card = renderWithFeatureMessages(
+      <SeoCostCard
+        model={{ canEdit, hasCostHistory, kind: "ready", month: view.month, tiles }}
+        projectRef={view.projectPublicId}
+      />,
+      { messages: dashboardMessages },
+    );
+    const emptyCopy = screen.queryByText("No cost recorded this month.");
+    if (hasCostHistory) expect(emptyCopy).toBeInTheDocument();
+    else expect(emptyCopy).not.toBeInTheDocument();
+    const action = screen.queryByRole("link", { name: "Add cost" });
+    if (canEdit) {
+      expect(action).toHaveAttribute("href", "/app/prj_a/usage?add=1");
+      expect(action).toHaveAttribute("data-variant", "outline");
+    } else {
+      expect(action).not.toBeInTheDocument();
+    }
+    card.unmount();
+
+    const createItem = vi.fn().mockResolvedValue(undefined);
+    const idle = async () => {};
+    renderWithFeatureMessages(
+      <UsageCosts
+        createItem={createItem}
+        deleteItem={idle}
+        endItem={idle}
+        initialAddOpen
+        updateItem={idle}
+        view={view}
+      />,
+      { messages },
+    );
+    const drawer = screen.queryByRole("dialog", { name: "Add cost" });
+    if (canEdit) expect(drawer).toBeInTheDocument();
+    else expect(drawer).not.toBeInTheDocument();
+    expect(createItem).not.toHaveBeenCalled();
+  },
+);
+
+it("renders current-month SEO cost totals and the Usage link", () => {
+  const providerSpend = [{ currency: "USD", minor: 125 }];
+  renderWithFeatureMessages(
+    <SeoCostCard
+      model={{
+        canEdit: true,
+        hasCostHistory: true,
+        kind: "ready",
+        month: "2026-11",
+        tiles: { custom: [], provider: providerSpend, seo: providerSpend, subscriptions: [] },
+      }}
+      projectRef="prj_a"
+    />,
+    { messages: dashboardMessages },
+  );
+
+  expect(screen.getByText("Total $1.25")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Open Usage" })).toHaveAttribute(
+    "href",
+    "/app/prj_a/usage",
+  );
+  expect(screen.queryByText("No cost recorded this month.")).not.toBeInTheDocument();
+});
+
+it("keeps the dashboard cost error visible", () => {
+  renderWithFeatureMessages(<SeoCostCard model={{ kind: "error" }} projectRef="prj_a" />, {
+    messages: dashboardMessages,
+  });
+  expect(screen.getByText("Cost could not be read.")).toBeInTheDocument();
+});
+
 it.each([0, 1, 2])(
   "explains global deletion when %i other projects use the item",
   async (others) => {

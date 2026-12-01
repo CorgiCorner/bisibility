@@ -1,5 +1,4 @@
 import { defaultRankTrackerQueryState } from "@/lib/keywords/rank-tracker-query";
-import { presentReportSummary } from "@/lib/rank-reports/presentation";
 import { redirect } from "@/tests/next-navigation";
 import {
   captured,
@@ -14,17 +13,15 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 const mocks = getPageMocks();
 beforeEach(setupPageTest);
-describe("whole report and row quality forwarding through the RSC page", () => {
-  it("forwards the shared-kernel whole summary and current/last-known distinction independently of one visible row", async () => {
+describe("row quality forwarding through the RSC page", () => {
+  it("forwards current and last-known rank quality without a table summary", async () => {
     const fixture = pageKernelSelection(defaultRankTrackerQueryState);
     mocks.getRankTrackerKeywordList.mockResolvedValue(fixture.flat);
     await renderPage({});
     expect(fixture.rows).toHaveLength(2);
     expect(fixture.flat.rows).toHaveLength(1);
     expect(fixture.summary.metric.counts.expected).toBe(2);
-    expect(captured.gridProps.report).toEqual(presentReportSummary(fixture.summary));
-    expect(captured.gridProps.report).not.toHaveProperty("metric.contributions");
-    expect(captured.gridProps.report).not.toHaveProperty("metric.exclusions");
+    expect(captured.gridProps).not.toHaveProperty("report");
     expect(captured.gridProps.rows).toBe(fixture.flat.rows);
     expect(captured.gridProps.matchedTargetCount).toBe(2);
     expect(fixture.rows[1]?.rankQuality).toMatchObject({
@@ -35,21 +32,17 @@ describe("whole report and row quality forwarding through the RSC page", () => {
     expect(mocks.getRankTrackerKeywordList.mock.calls[0]?.[1]).toBe(getPageReportOptions());
   });
 
-  it("forwards a grouped whole report instead of substituting its first visible group", async () => {
-    mocks.getProjectMarkets.mockResolvedValue({
-      markets: [
-        { id: "pmkt_a", status: "active" },
-        { id: "pmkt_b", status: "active" },
-      ],
-    });
+  it("preserves the visible group's quality and full matching counts", async () => {
+    mocks.scopeMarkets.mockResolvedValue([
+      { location: { canonicalKey: "US" }, status: "active" },
+      { location: { canonicalKey: "krakow" }, status: "active" },
+    ]);
     const fixture = pageKernelSelection(defaultRankTrackerQueryState);
     mocks.getRankTrackerGroupedList.mockResolvedValue(fixture.grouped);
     await renderPage({});
     expect(fixture.groups).toHaveLength(2);
     expect(fixture.grouped.groups).toHaveLength(1);
-    expect(captured.gridProps.report).toEqual(presentReportSummary(fixture.summary));
-    expect(captured.gridProps.report).not.toHaveProperty("metric.contributions");
-    expect(captured.gridProps.report).not.toHaveProperty("metric.exclusions");
+    expect(captured.gridProps).not.toHaveProperty("report");
     expect(captured.gridProps.rows).toBe(fixture.grouped.groups);
     expect(captured.gridProps.matchedGroupCount).toBe(2);
     expect(captured.gridProps.matchedTargetCount).toBe(2);

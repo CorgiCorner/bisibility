@@ -17,11 +17,17 @@ describe("getLocalizedKeywordFilterChips", () => {
       messages: nonEnglishMessages,
       namespace: "projectRankTracker.keywordImport.management.grid",
     });
+    const controls = createTranslator({
+      locale: "pl",
+      messages: nonEnglishMessages,
+      namespace: "projectRankTracker.keywordImport.management.filters",
+    });
 
     expect(
       getLocalizedKeywordFilterChips(
         { ...emptyKeywordFilters, position: ["top3"], volMax: 12, volMin: 1_000 },
         t,
+        controls,
       ),
     ).toEqual([
       { key: "position", label: "Pozycja: Pierwsza trójka" },

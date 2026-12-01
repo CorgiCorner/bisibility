@@ -1,3 +1,4 @@
+import { createDeploymentSkillSourceFile } from "@/lib/agent-ready/documents";
 import { getSkillSourceFile } from "@/lib/agent-ready/plugin-skill-archive";
 import { textResponse } from "@/lib/agent-ready/responses";
 
@@ -9,7 +10,8 @@ type RouteContext = { params: Promise<{ skill: string; file: string[] }> };
 export async function GET(_request: Request, context: RouteContext) {
   const { skill, file } = await context.params;
   const filename = file.join("/");
-  const content = getSkillSourceFile(skill, filename);
+  const content =
+    getSkillSourceFile(skill, filename) ?? createDeploymentSkillSourceFile(skill, filename);
   if (content === null) return new Response("Not found\n", { status: 404 });
   return textResponse(
     content,

@@ -95,6 +95,12 @@ function table(grouped: boolean, density: "compact" | "standard", filtered = fal
             rowCount: 1,
           }}
         />
+        <KeywordsScopeControls
+          basePath="/app/prj_fixture/rank-tracker"
+          lens={query.lens}
+          locationOptions={locations}
+          query={query}
+        />
         <KeywordDataTable
           bulkClearTargetAction={vi.fn()}
           bulkDeleteAction={vi.fn()}
@@ -107,9 +113,7 @@ function table(grouped: boolean, density: "compact" | "standard", filtered = fal
           initialDensity={density}
           matchedGroupCount={grouped ? 1 : undefined}
           matchedTargetCount={grouped ? 2 : 1}
-          onAddKeyword={vi.fn()}
           onClearFilters={vi.fn()}
-          onImportCsv={vi.fn()}
           onOpenExport={vi.fn()}
           onOpenFilters={vi.fn()}
           onRemoveFilter={vi.fn()}
@@ -129,14 +133,6 @@ function table(grouped: boolean, density: "compact" | "standard", filtered = fal
             <Button variant="secondary" size="sm">
               All keywords
             </Button>
-          }
-          scopeControl={
-            <KeywordsScopeControls
-              basePath="/app/prj_fixture/rank-tracker"
-              lens={query.lens}
-              locationOptions={locations}
-              query={query}
-            />
           }
         />
       </div>
@@ -216,17 +212,18 @@ it.each(sizes.flatMap(([width, height]) => themes.map((theme) => ({ width, heigh
       document.querySelector<HTMLElement>("[data-keywords-toolbar]") ??
       document.querySelector<HTMLElement>('[class*="py-3.5"]');
     if (!toolbar) throw new Error("Expected loading toolbar");
-    const summary = toolbar.nextElementSibling as HTMLElement | null;
-    if (!summary?.hasAttribute("data-loading-report-summary"))
-      throw new Error("Expected loading summary");
-    const header = summary.nextElementSibling?.firstElementChild?.firstElementChild as HTMLElement;
+    const viewport = screen.getByTestId("keywords-loading-viewport");
+    const header = viewport.firstElementChild?.firstElementChild as HTMLElement | undefined;
     if (!header) throw new Error("Expected loading header");
     await page.screenshot({ path: `../.tmp/ui-comparison/rank-${width}-${theme}-loading.png` });
     expect(
-      Math.abs(summary.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom),
+      Math.abs(header.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom),
     ).toBeLessThan(1);
     expect(
-      Math.abs(header.getBoundingClientRect().top - summary.getBoundingClientRect().bottom),
+      Math.abs(
+        screen.getByTestId("data-table-footer").getBoundingClientRect().bottom -
+          viewport.getBoundingClientRect().bottom,
+      ),
     ).toBeLessThan(1);
     expect(getComputedStyle(toolbar).borderBottomWidth).toBe("0px");
     expect(getComputedStyle(header).borderTopWidth).toBe("1px");
@@ -251,9 +248,9 @@ it.each(
             canCreateKeyword
             canManageProviders={false}
             hasMarkets={hasMarkets}
-            projectId="prj_fixture"
             onAddKeyword={vi.fn()}
             onImportCsv={vi.fn()}
+            projectId="prj_fixture"
             onImportQueries={vi.fn()}
             providerConnected={false}
           />

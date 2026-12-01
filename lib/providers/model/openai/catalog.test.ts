@@ -37,10 +37,11 @@ describe("explicit metadata probe", () => {
         JSON.stringify(
           list([
             "gpt-4.1",
-            "gpt-4.1",
+            "gpt-4.1-2025-04-14",
+            "gpt-5",
             "gpt-5-2025-08-07",
-            "gpt-4.1-new",
-            "gpt-5-image",
+            "gpt-6-luna",
+            "gpt-6-luna",
             "gpt-6-astra",
           ]),
         ),
@@ -48,11 +49,8 @@ describe("explicit metadata probe", () => {
     );
     const result = await openAIModelProvider.probe(context());
     expect(result.state).toBe("catalog_available");
-    expect(result.catalog?.models.map((entry) => entry.modelId)).toEqual([
-      "gpt-4.1",
-      "gpt-5-2025-08-07",
-    ]);
-    expect(result.catalog?.models.map((entry) => entry.temperature)).toEqual([true, false]);
+    expect(result.catalog?.models.map((entry) => entry.modelId)).toEqual(["gpt-6-luna"]);
+    expect(result.catalog?.models[0]?.temperature).toBe(false);
     expect(modelCatalogSnapshotSchema.parse(JSON.parse(JSON.stringify(result.catalog)))).toEqual(
       result.catalog,
     );

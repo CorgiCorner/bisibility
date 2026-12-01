@@ -27,6 +27,34 @@ function wrapper({ children }: PropsWithChildren) {
   );
 }
 afterEach(() => vi.useRealTimers());
+it("reads lightweight progress until the run finishes, then loads its saved report once", async () => {
+  vi.useFakeTimers();
+  const running = { ...active.run, pagesCrawled: 9 };
+  const finished = { ...running, state: "complete", stopReason: "finished" };
+  const progress = vi.fn().mockResolvedValueOnce(running).mockResolvedValueOnce(finished);
+  const read = vi.fn(async () => ({ ...active, run: finished }));
+  const { result } = renderHook(
+    () =>
+      useSiteAuditProgress({
+        projectId: "project",
+        initial: active,
+        readAction: read,
+        progressAction: progress,
+        paused: false,
+      }),
+    { wrapper },
+  );
+  await act(() => vi.advanceTimersByTimeAsync(4_000));
+  expect(progress).toHaveBeenCalledTimes(1);
+  expect(read).not.toHaveBeenCalled();
+  expect(result.current.saved?.run?.pagesCrawled).toBe(9);
+  await act(() => vi.advanceTimersByTimeAsync(4_000));
+  expect(read).toHaveBeenCalledOnce();
+  expect(result.current.saved?.run?.state).toBe("complete");
+  await act(() => vi.advanceTimersByTimeAsync(10_000));
+  expect(progress).toHaveBeenCalledTimes(2);
+});
+
 it("ignores a pending poll after cancel and allows the next resumed generation", async () => {
   vi.useFakeTimers();
   let resolvePoll = (_value: typeof active) => {};

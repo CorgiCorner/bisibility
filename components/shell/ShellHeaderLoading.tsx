@@ -19,7 +19,7 @@ export function ShellHeaderLoading() {
       data-testid="shell-skeleton-header"
     >
       <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:gap-3">
-        <Block className="size-9 flex-none lg:hidden" />
+        <Block className="size-9 flex-none sm:hidden" />
         <div className="col-start-2 row-start-1 min-w-0 overflow-hidden">
           <Block
             className={`h-[1lh] w-[180px] max-w-full leading-tight ${meta.headerVariant === "settings" ? "text-[21px]" : "text-lg sm:text-[21px]"}`}
@@ -29,9 +29,9 @@ export function ShellHeaderLoading() {
           ) : null}
         </div>
       </div>
-      <div className="col-start-3 row-start-1 flex flex-none items-center gap-2.5">
+      <div className="col-start-3 row-start-1 flex min-h-10 flex-none items-center gap-1.5 sm:gap-2.5">
         <Block className="h-8 w-8" />
-        <Block className="size-8 lg:hidden" />
+        <Block className="size-9 lg:hidden" />
         <Block className="h-8 w-8" />
         <Block className="h-8 w-8" />
       </div>

@@ -1,6 +1,6 @@
 import { MobileNav } from "@/components/shell/MobileNav";
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
-import { screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/shell/SidebarFooter", () => ({
@@ -40,7 +40,7 @@ vi.mock("@/components/shell/WorkspaceSwitcher", () => ({
 }));
 
 describe("MobileNav", () => {
-  it("keeps the MUI menu button inside a desktop-hidden wrapper", () => {
+  it("keeps the menu button inside a wrapper hidden from the rail breakpoint", () => {
     render(
       <MobileNav
         activeProjectId="project-1"
@@ -52,8 +52,55 @@ describe("MobileNav", () => {
 
     const menuButton = screen.getByRole("button", { name: "Menu" });
 
-    expect(menuButton).not.toHaveClass("lg:hidden");
-    expect(menuButton.parentElement).toHaveClass("lg:hidden");
+    expect(menuButton).not.toHaveClass("sm:hidden");
+    expect(menuButton.parentElement).toHaveClass("sm:hidden");
+  });
+
+  it("closes the modal and releases the scroll lock when the rail appears", async () => {
+    const railMedia = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal("matchMedia", (query: string) =>
+      query === "(min-width: 640px)"
+        ? railMedia
+        : Object.assign(new EventTarget(), { matches: false }),
+    );
+    function setRail(matches: boolean) {
+      act(() => {
+        railMedia.matches = matches;
+        railMedia.dispatchEvent(new Event("change"));
+      });
+    }
+
+    try {
+      render(
+        <>
+          <MobileNav
+            activeProjectId="project-1"
+            canCreateWorkspace={false}
+            projectRef="prj_1"
+            workspaces={[]}
+          />
+          <button type="button">Search</button>
+        </>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+      const dialog = screen.getByRole("dialog");
+      expect(dialog).toContainElement(document.activeElement as HTMLElement);
+      expect(document.body).toHaveAttribute("data-scroll-locked");
+
+      setRail(true);
+      expect(dialog).not.toBeInTheDocument();
+      expect(document.querySelector('[data-slot="dialog-overlay"]')).toBeNull();
+      await waitFor(() => expect(document.body).not.toHaveAttribute("data-scroll-locked"));
+      const headerSearch = screen.getByRole("button", { name: "Search" });
+      headerSearch.focus();
+      expect(headerSearch).toHaveFocus();
+
+      setRail(false);
+      expect(screen.getByRole("button", { name: "Menu" })).toBeInTheDocument();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("matches the below-desktop search trigger class contract", () => {

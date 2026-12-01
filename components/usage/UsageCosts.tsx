@@ -21,6 +21,7 @@ export function UsageCosts({
   createItem,
   deleteItem,
   endItem,
+  initialAddOpen = false,
   updateItem,
   view,
 }: Readonly<{
@@ -28,6 +29,7 @@ export function UsageCosts({
   createItem: CostAction;
   deleteItem: IdAction;
   endItem: IdAction;
+  initialAddOpen?: boolean;
   updateItem: CostAction;
   view: UsageCostsView;
 }>) {
@@ -37,7 +39,7 @@ export function UsageCosts({
     mode: "create" | "edit";
     open: boolean;
     instance: number;
-  } | null>(null);
+  } | null>(view.canEdit && initialAddOpen ? { mode: "create", open: true, instance: 1 } : null);
   const [remove, setRemove] = useState<CostRow | null>(null);
   const editing = view.rows.find((row) => row.id === drawer?.id);
   const initial = editing

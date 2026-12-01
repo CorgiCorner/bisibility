@@ -44,15 +44,12 @@
       },
       "notices": {
         "connectProvider": "データソースを選択",
-        "failedDetail": "一部のキーワード順位を更新できませんでした。",
-        "failedTitle": "過去{days}日間の順位チェックの失敗",
         "firstCheckDetail": "{count, plural, =0 {順位追跡を始めるにはキーワードを追加してください。} other {#件のキーワードが最初の順位チェックの準備を完了しています。}}",
         "firstCheckTitle": "順位データはまだありません",
         "migrationHoldDetail": "移行保留が解除されるまで、順位チェックを開始できません。",
         "migrationHoldTitle": "移行保留のため順位チェックは一時停止中です。",
         "notRankedDetail": "完了したチェックでは、これらのドメインは上位100件の結果に見つかりませんでした。",
         "notRankedTitle": "上位100位以内の順位は見つかりませんでした。",
-        "reviewCheckRuns": "チェック実行を確認",
         "runningDetail": "実行中のチェックが終了すると順位データが表示されます。",
         "runningTitle": "順位チェックを実行中です。",
         "viewCheckRuns": "チェック実行を表示"
@@ -61,12 +58,13 @@
       "scheduleMixed": "{count, plural, other {スケジュール#件}}",
       "toolbar": {
         "addKeyword": "キーワードを追加",
+        "addOptions": "キーワード追加オプション",
+        "display": "表示",
         "export": "エクスポート",
-        "exportKeywords": "キーワードをエクスポート",
         "filters": "フィルター",
-        "import": "インポート",
-        "importKeywords": "キーワードをインポート",
-        "importOrExport": "インポートまたはエクスポート"
+        "import": "キーワードをインポート",
+        "moreActions": "その他のテーブル操作",
+        "viewName": "ビュー: {name}"
       }
     },
     "checks": {
@@ -309,10 +307,13 @@
       "general": "通常のオーガニック検索結果",
       "local": "Googleのローカル検索結果",
       "ai_overviews": "AI オーバービュー",
-      "new": "新着",
+      "new": "新機能",
       "subject": "ビジネス",
-      "chooseSubject": "割り当て済みのビジネスを選択",
-      "setupBusiness": "ビジネスと割り当てを管理",
+      "chooseSubject": "ビジネスを選択",
+      "setupBusiness": "ビジネス拠点を管理",
+      "setupTitle": "ローカル結果を表示するビジネスを設定",
+      "setupDescription": "ビジネス拠点を追加して追跡キーワードに割り当てると、ローカルパックの結果を確認できます。",
+      "unavailableTitle": "ローカル結果を表示できません",
       "period": "比較期間",
       "days": "{days}日前",
       "asOfUtc": "参照日時（UTC）",
@@ -326,8 +327,8 @@
       "snapshot": "参照: {date} UTC",
       "state": {
         "ready": "ローカルの対象を参照できます。",
-        "missing": "ローカル結果を参照するには、割り当て済みのビジネスを選択してください。",
-        "invalid": "ローカルの対象が無効です。もう一度選択してください。",
+        "missing": "ビジネスを選択すると、そのローカルパックの結果を確認できます。",
+        "invalid": "ビジネスを選び直してください。",
         "unavailable": "選択したビジネス、識別情報または割り当てをこの範囲では利用できません。",
         "capacity": "ローカルの範囲が参照可能な上限を超えています。割り当てを絞ってください。"
       },
@@ -362,13 +363,12 @@
       "targetTimes": "展開して対象の日時を表示",
       "neverObserved": "未観測",
       "slot": "ビジネスの枠",
-      "observationAttempt": "観測 / 最新の試行",
       "presence": "Local Packの表示",
       "attempt": {
-        "failed": "最新の試行は失敗",
-        "running": "最新の試行は実行中",
-        "completed": "最新の試行は完了",
-        "unknown": "最新の試行状態は不明"
+        "failed": "前回のチェックは失敗",
+        "running": "チェックを実行中",
+        "completed": "前回のチェックは完了",
+        "unknown": "前回のチェック状態は不明"
       }
     },
     "localSummary": {
@@ -394,7 +394,7 @@
       "fresh": "測定済み観測は記録された鮮度ポリシーを満たしています。",
       "scope": "現在の有効な割り当て範囲です。アーカイブ済み対象と一時停止中の市場は除外しますが、チェックの停止だけでは対象は残ります。自然検索のローカルパック掲載位置のみで、Maps、Local Finder、広告および未分類の結果は含みません。",
       "comparisonUnavailable": "独立した過去の割り当て範囲が保持されていないため、変化は算出できません。",
-      "definition": "測定の定義",
+      "definition": "チェック設定",
       "versions": "識別情報の版: {identity}。照合方式: {matcher}。",
       "state": {
         "missing": "割り当て済みのビジネス拠点を選択すると、ローカル結果を表示します。",
@@ -445,6 +445,7 @@
       "locationCountries": "国",
       "locationRegions": "地域と都市",
       "locationClear": "地域検索をクリア",
+      "locationReset": "デフォルトの地域に戻す",
       "locationEmpty": "一致する地域はありません",
       "locationLoading": "地域を検索中",
       "refresh": "更新",

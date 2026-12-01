@@ -8,14 +8,14 @@ import {
 import { useKeywordImport } from "@/components/keywords/import/KeywordImportProvider";
 import { useMarketContext } from "@/components/markets/MarketContextProvider";
 import { useRunPreflight } from "@/components/rank-runs/useRunPreflight";
+import { RankTrackerTabs } from "@/components/rank-tracker/RankTrackerTabs";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Button } from "@/components/ui/Button";
-import { emptyKeywordFilters, removeFilterChip } from "@/lib/keywords/keyword-filter-model";
+import { removeFilterChip } from "@/lib/keywords/keyword-filter-model";
 import {
+  clearRankTrackerGridFilters,
   filterFieldsForChip,
   patchRankTrackerFilters,
-  RANK_TRACKER_FILTER_FIELDS,
-  resetRankTrackerPage,
 } from "@/lib/keywords/rank-tracker-navigation";
 import { marketRunPartition, resolveMarketScope } from "@/lib/markets/market-scope";
 import { appPath, marketPath } from "@/lib/routing/app-path";
@@ -30,6 +30,7 @@ import { KeywordsGridScopeChip } from "./KeywordsGridFilterOverlays";
 import { KeywordsGridNoticeBlock } from "./KeywordsGridNoticeBlock";
 import { KeywordsGridScopeView } from "./KeywordsGridScopeView";
 import { KeywordsGridServerFilters } from "./KeywordsGridServerFilters";
+import { RankTrackerAddKeyword } from "./KeywordsToolbarActions";
 import { emptyCheckStates } from "./keyword-empty-check-states";
 import { keywordNoRowsState } from "./keyword-scope-summary";
 import { initialAddKeywordDraft } from "./keywords-grid-initial-state";
@@ -43,7 +44,6 @@ export function KeywordsGrid(props: KeywordsGridProps) {
   const {
     activeViewId = null,
     canCreateKeyword,
-    checkHealth,
     costContext,
     createSavedViewAction,
     deletableSavedViewIds,
@@ -88,12 +88,13 @@ export function KeywordsGrid(props: KeywordsGridProps) {
     useRankTrackerNavigation({ keywordsPath, query, searchValue, setSearchValue });
   const openAddDrawer = (keyword = "", tab: AddKeywordDraft["tab"] = "manual") =>
     setAddDraft({ keyword, open: true, tab });
-  const clearFilters = () =>
-    navigateQuery(resetRankTrackerPage({ ...query, filters: emptyKeywordFilters, search: "" }), [
-      "search",
-      ...RANK_TRACKER_FILTER_FIELDS,
-      "page",
-    ]);
+  const openImport = () =>
+    openKeywordImport(projectId, {
+      markets: props.projectMarkets?.markets ?? [],
+      initialMarketKey: marketScope?.canonicalKey,
+    });
+  const locationFiltered = !marketContext.market && Boolean(query.lens.locationId);
+  const clearFilters = () => navigateQuery(...clearRankTrackerGridFilters(query, locationFiltered));
   const scopeView = KeywordsGridScopeView({
     activeFiltersSummary: capturedFilters,
     activeViewId,
@@ -101,12 +102,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
     createSavedViewAction,
     deletableSavedViewIds,
     deleteSavedViewAction,
-    keywordsPath,
-    lens: query.lens,
-    locationOptions: locations,
     projectId,
-    onQueryNavigation: markSearchCommitted,
-    query: { ...query, search: searchValue },
     savedViews,
   });
   const buildExportTarget = (selectedIds: string[] = []) =>
@@ -146,12 +142,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
         setDraftFilters(query.filters);
         setFiltersOpen(true);
       }}
-      onImport={() =>
-        openKeywordImport(projectId, {
-          markets: props.projectMarkets?.markets ?? [],
-          initialMarketKey: marketScope?.canonicalKey,
-        })
-      }
+      onImport={openImport}
       onRunChecks={marketScope ? runMarket : () => requestRunChecks(scopedRunIds)}
       openAddDrawer={openAddDrawer}
       pendingRows={targetRows.length}
@@ -162,20 +153,40 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       setExportTarget={setExportTarget}
     />
   );
-  if ((marketKeywordCount ?? totalCount) === 0) {
-    return (
-      <KeywordsGridEmpty
-        {...props}
-        dialogs={dialogs}
-        marketScope={marketScope}
-        onImportCsv={() =>
-          openKeywordImport(projectId, {
-            markets: props.projectMarkets?.markets ?? [],
-            initialMarketKey: marketScope?.canonicalKey,
-          })
+  const empty = (marketKeywordCount ?? totalCount) === 0;
+  const header = (
+    <>
+      <RankTrackerTabs
+        activeTab="tracked"
+        projectRef={projectId}
+        savedCount={props.savedCount ?? 0}
+        trackedCount={totalCount ?? matchedTargetCount}
+        actions={
+          !empty && canCreateKeyword ? (
+            <RankTrackerAddKeyword onAdd={() => openAddDrawer()} onImport={openImport} />
+          ) : undefined
         }
-        openAddDrawer={openAddDrawer}
       />
+      {props.reportControls}
+    </>
+  );
+  const localBlocked = props.local && props.local.context.state !== "ready";
+  if (localBlocked || empty) {
+    return (
+      <div className="grid min-w-0 gap-4">
+        {header}
+        {localBlocked ? (
+          dialogs
+        ) : (
+          <KeywordsGridEmpty
+            {...props}
+            dialogs={dialogs}
+            marketScope={marketScope}
+            onImportCsv={openImport}
+            openAddDrawer={openAddDrawer}
+          />
+        )}
+      </div>
     );
   }
   const emptyRankCheckStates = emptyCheckStates(targetRows);
@@ -198,6 +209,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
         : undefined;
   return (
     <ReplaySurface kind="rank-tracker" className="grid w-full min-w-0 gap-4">
+      {header}
       {dialogs}
       <KeywordsGridNoticeBlock
         {...props}
@@ -218,23 +230,17 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       ) : null}
       <KeywordDataTable
         {...props}
-        checkHealth={checkHealth}
-        matchedGroupCount={matchedGroupCount}
-        filterChips={filterChips}
-        filterCount={filterChips.length}
-        noRowsState={noRowsState}
-        savedViewControl={scopeView.savedView}
-        onAddKeyword={canCreateKeyword ? () => openAddDrawer() : undefined}
-        onClearFilters={clearFilters}
-        onImportCsv={
-          canCreateKeyword
-            ? () =>
-                openKeywordImport(projectId, {
-                  markets: props.projectMarkets?.markets ?? [],
-                  initialMarketKey: marketScope?.canonicalKey,
-                })
+        providerRate={
+          costContext
+            ? { overrideCents: costContext.costPerCheckCents, providerId: costContext.providerId }
             : undefined
         }
+        matchedGroupCount={matchedGroupCount}
+        filterChips={filterChips}
+        filterCount={filterChips.length + Number(locationFiltered)}
+        noRowsState={noRowsState}
+        savedViewControl={scopeView}
+        onClearFilters={clearFilters}
         onOpenExport={(selectedIds) => setExportTarget(buildExportTarget(selectedIds))}
         onOpenFilters={() => {
           setDraftFilters(query.filters);
@@ -256,7 +262,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
         rankTrackerPath={keywordsPath}
         searchValue={searchValue}
         scopeChip={
-          !marketContext.market && query.lens.locationId ? (
+          locationFiltered ? (
             <KeywordsGridScopeChip
               activeViewId={activeViewId}
               keywordsPath={keywordsPath}
@@ -266,7 +272,6 @@ export function KeywordsGrid(props: KeywordsGridProps) {
             />
           ) : undefined
         }
-        scopeControl={scopeView.control}
       />
       <KeywordsGridServerFilters
         activeViewId={activeViewId}

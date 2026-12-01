@@ -20,6 +20,7 @@ export type SearchInsightsBackfillActivityInput = SearchInsightsImportRef & {
 export type SearchInsightsBackfillBatchResult = {
   /** The batch could not run: no authorization, or the provider has finalized no day yet. */
   blocked: boolean;
+  reason?: "activation_required";
   daysProcessed: number;
   importId: string | null;
   done: boolean;
@@ -41,6 +42,7 @@ export type SearchInsightsBackfillWorkflowInput = SearchInsightsImportRef & {
 
 export type SearchInsightsBackfillWorkflowResult = {
   days: number;
+  reason?: "activation_required";
   status: "completed" | "failed" | "paused" | "waiting_for_first_data";
 };
 

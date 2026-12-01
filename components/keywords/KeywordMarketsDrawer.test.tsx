@@ -125,10 +125,23 @@ function setup(
   return { addKeywordsMatrixAction, bulkDeleteAction, onClose };
 }
 
+function openMarkets() {
+  fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+  return screen.getByRole("menu", { name: "Markets" });
+}
+
+function selectMarkets(selection: Record<string, boolean>) {
+  const menu = openMarkets();
+  for (const [name, selected] of Object.entries(selection)) {
+    const option = within(menu).getByRole("menuitemcheckbox", { name });
+    if ((option.getAttribute("aria-checked") === "true") !== selected) fireEvent.click(option);
+  }
+  fireEvent.keyDown(menu, { key: "Escape" });
+}
+
 function keepNetherlandsMobile() {
+  selectMarkets({ "United States / English": false, "Netherlands / Dutch": true });
   for (const [name, selected] of [
-    ["United States / English", false],
-    ["Netherlands / Dutch", true],
     ["Mobile", true],
     ["Desktop", false],
   ] as const) {
@@ -170,7 +183,7 @@ describe("KeywordMarketsDrawer", () => {
       target("kw_us_mobile", "US", "Mobile"),
     ]);
 
-    fireEvent.click(screen.getByRole("button", { name: "Netherlands / Dutch" }));
+    selectMarkets({ "Netherlands / Dutch": true });
     fireEvent.click(screen.getByRole("button", { name: "Save markets and devices" }));
 
     await waitFor(() => expect(actions.addKeywordsMatrixAction).toHaveBeenCalledOnce());
@@ -188,11 +201,7 @@ describe("KeywordMarketsDrawer", () => {
   it("blocks an empty market selection before either mutation runs", () => {
     const actions = setup();
 
-    for (const button of within(screen.getByRole("region", { name: "Markets" })).getAllByRole(
-      "button",
-      { pressed: true },
-    ))
-      fireEvent.click(button);
+    selectMarkets({ "United States / English": false, "Netherlands / Dutch": false });
     expect(screen.getByRole("button", { name: "Save markets and devices" })).toBeDisabled();
     expect(screen.getByText("Select at least one market and device.")).toBeInTheDocument();
     expect(actions.addKeywordsMatrixAction).not.toHaveBeenCalled();
@@ -255,7 +264,7 @@ describe("KeywordMarketsDrawer", () => {
     const { onClose } = setup();
     keepNetherlandsMobile();
     const drawer = screen.getByRole("dialog");
-    fireEvent.click(screen.getByRole("button", { name: "New market" }));
+    fireEvent.click(within(openMarkets()).getByRole("menuitem", { name: "New market" }));
 
     expect(screen.getAllByRole("dialog")).toEqual([drawer]);
     expect(screen.getByRole("heading", { name: "New market" })).toBeInTheDocument();
@@ -267,14 +276,14 @@ describe("KeywordMarketsDrawer", () => {
 
     expect(screen.getByRole("dialog")).toBe(drawer);
     expect(screen.getByRole("heading", { name: /Markets and devices/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Netherlands / Dutch" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(screen.getByRole("button", { name: "United States / English" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
+    const markets = openMarkets();
+    expect(
+      within(markets).getByRole("menuitemcheckbox", { name: "Netherlands / Dutch" }),
+    ).toBeChecked();
+    expect(
+      within(markets).getByRole("menuitemcheckbox", { name: "United States / English" }),
+    ).not.toBeChecked();
+    fireEvent.keyDown(markets, { key: "Escape" });
     expect(screen.getByRole("button", { name: "Mobile" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute(
       "aria-pressed",
@@ -298,7 +307,8 @@ describe("KeywordMarketsDrawer", () => {
     const actions = setup();
     await user.click(screen.getByRole("button", { name: "Desktop" }));
     const drawer = screen.getByRole("dialog");
-    await user.click(screen.getByRole("button", { name: "New market" }));
+    await user.click(screen.getByRole("button", { name: "Markets" }));
+    await user.click(screen.getByRole("menuitem", { name: "New market" }));
     await user.click(screen.getByRole("button", { name: "Country" }));
     await user.type(screen.getByRole("textbox", { name: "Search countries" }), "Spain");
     await user.click(screen.getByRole("menuitem", { name: "Spain" }));
@@ -316,10 +326,11 @@ describe("KeywordMarketsDrawer", () => {
     );
     expect(await screen.findByRole("heading", { name: /Markets and devices/ })).toBeInTheDocument();
     expect(screen.getAllByRole("dialog")).toEqual([drawer]);
-    expect(screen.getByRole("button", { name: "Spain / Spanish" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    const markets = openMarkets();
+    expect(
+      within(markets).getByRole("menuitemcheckbox", { name: "Spain / Spanish" }),
+    ).toBeChecked();
+    fireEvent.keyDown(markets, { key: "Escape" });
     expect(screen.getByRole("button", { name: "Mobile" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute(
       "aria-pressed",
@@ -363,7 +374,7 @@ keywordCreateReviewCases("KeywordMarketsDrawer", reviewPort.preview, async () =>
   const result = setup([target("kw_us_desktop", "US", "Desktop")], {
     addKeywordsMatrixAction: add,
   });
-  fireEvent.click(screen.getByRole("button", { name: "Netherlands / Dutch" }));
+  selectMarkets({ "Netherlands / Dutch": true });
   return {
     action: add,
     start: async () => {
@@ -372,10 +383,11 @@ keywordCreateReviewCases("KeywordMarketsDrawer", reviewPort.preview, async () =>
     assertDraft: () => {
       expect(result.onClose).not.toHaveBeenCalled();
       expect(result.bulkDeleteAction).not.toHaveBeenCalled();
-      expect(screen.getByRole("button", { name: "Netherlands / Dutch" })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
+      const markets = openMarkets();
+      expect(
+        within(markets).getByRole("menuitemcheckbox", { name: "Netherlands / Dutch" }),
+      ).toBeChecked();
+      fireEvent.keyDown(markets, { key: "Escape" });
     },
   };
 });

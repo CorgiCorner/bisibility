@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { businessLocationDatabase } from "@/lib/business-location-store/postgres.test-fixture";
 import { makePublicId } from "@/lib/db/public-id";
 import { projectSyncPausesMigration } from "@/scripts/data-migrations/20261117213100_project_sync_pauses";
-import { Client } from "pg";
 import { expect, it } from "vitest";
 
 const url = process.env.PROVIDER_UI_TEST_DATABASE_URL;
@@ -12,10 +12,13 @@ it.skipIf(!url)(
     if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostname)) {
       throw new Error("A disposable loopback Postgres database is required");
     }
-    const client = new Client({ connectionString: url });
+    const fixture = await businessLocationDatabase(
+      undefined,
+      "20261120010000_drop_schedule_default_and_sync_flags",
+    );
+    const { client } = fixture;
     const owner = randomUUID();
     const projectId = randomUUID();
-    await client.connect();
     try {
       await client.query("BEGIN");
       await client.query(
@@ -59,7 +62,7 @@ it.skipIf(!url)(
       await client.query("DELETE FROM projects WHERE id = $1", [projectId]);
       expect((await read()).rows).toEqual([]);
     } finally {
-      await client.query("ROLLBACK").finally(() => client.end());
+      await client.query("ROLLBACK").finally(() => fixture.close());
     }
   },
 );

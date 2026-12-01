@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   completeGooglePropertySelection: vi.fn(),
   loadStoredGoogleProperties: vi.fn(),
   getIntegrationsView: vi.fn(),
+  getProjectMeteringUsage: vi.fn(),
+  listProjectBillingConnections: vi.fn(),
   getQueryActor: vi.fn(),
   loadSearchSyncPreflightPlan: vi.fn(),
   integrationCategory: vi.fn(),
@@ -51,6 +53,7 @@ const costSummary = {
   tiles: { custom: [], provider: [], seo: [], subscriptions: [] },
   today: "2026-11-10",
 };
+const meteringSummary = { status: "available", budgets: [] };
 
 vi.mock("@/components/integrations/IntegrationUsagePanel", () => ({
   IntegrationUsagePanel: (props: unknown) => {
@@ -104,8 +107,14 @@ vi.mock("@/lib/queries/_auth", () => ({
 vi.mock("@/lib/cost-items/read", () => ({
   readUsageCosts: mocks.readUsageCosts,
 }));
+vi.mock("@/lib/metering/user-data", () => ({
+  getProjectMeteringUsage: mocks.getProjectMeteringUsage,
+}));
 vi.mock("@/lib/queries/integrations", () => ({
   getIntegrationsView: mocks.getIntegrationsView,
+}));
+vi.mock("@/lib/queries/project-billing-connections", () => ({
+  listProjectBillingConnections: mocks.listProjectBillingConnections,
 }));
 vi.mock("@/components/assistant/AssistantFundingSettings", () => ({
   AssistantFundingSettings: () => <section id="assistant-funding" />,
@@ -154,6 +163,8 @@ describe("IntegrationsPage", () => {
       retentionMonths: 3,
     });
     mocks.readUsageCosts.mockResolvedValue(costSummary);
+    mocks.getProjectMeteringUsage.mockResolvedValue(meteringSummary);
+    mocks.listProjectBillingConnections.mockResolvedValue([]);
     mocks.getIntegrationsView.mockResolvedValue({
       categories: [
         {
@@ -185,20 +196,29 @@ describe("IntegrationsPage", () => {
     expect(screen.getByText("Usage panel")).toBeInTheDocument();
     expect(screen.getByText("Example tool")).toBeInTheDocument();
     expect(mocks.readUsageCosts).toHaveBeenCalledWith("prj_abcdefghijklmnopqrstuvwx");
+    expect(mocks.listProjectBillingConnections).toHaveBeenCalledWith(
+      "prj_abcdefghijklmnopqrstuvwx",
+    );
+    expect(mocks.getIntegrationsView).not.toHaveBeenCalled();
   });
 
   it("passes connected paid and free providers to the usage panel", async () => {
-    mocks.getIntegrationsView.mockResolvedValue({
-      categories: [
-        {
-          providers: [
-            { connectionId: "c1", id: "serpapi", name: "SerpApi", credentialSource: "own" },
-            { connectionId: "c2", id: "gsc", name: "Search Console", credentialSource: "own" },
-            { id: "ga4", name: "Google Analytics 4" },
-          ],
-        },
-      ],
-    });
+    mocks.listProjectBillingConnections.mockResolvedValue([
+      {
+        connectionId: "c1",
+        providerId: "serpapi",
+        label: "SerpApi",
+        credentialSource: "own",
+        billable: true,
+      },
+      {
+        connectionId: "c2",
+        providerId: "gsc",
+        label: "Google Search Console",
+        credentialSource: "own",
+        billable: false,
+      },
+    ]);
     render(
       await UsagePage({
         params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
@@ -219,13 +239,50 @@ describe("IntegrationsPage", () => {
           {
             connectionId: "c2",
             providerId: "gsc",
-            label: "Search Console",
+            label: "Google Search Console",
             credentialSource: "own",
             billable: false,
           },
         ],
       }),
     );
+  });
+
+  it("starts metering while the cost tiles are still loading", async () => {
+    let resolveCosts!: (value: typeof costSummary) => void;
+    mocks.readUsageCosts.mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveCosts = resolve;
+      }),
+    );
+    const result = UsagePage({
+      params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
+      searchParams: Promise.resolve({ budget: "edit" }),
+    });
+    try {
+      await vi.waitFor(() =>
+        expect(mocks.getProjectMeteringUsage).toHaveBeenCalledExactlyOnceWith(
+          "prj_abcdefghijklmnopqrstuvwx",
+        ),
+      );
+    } finally {
+      resolveCosts(costSummary);
+    }
+    render(await result);
+    expect(mocks.usagePanel).toHaveBeenCalledWith(
+      expect.objectContaining({ editBudget: true, metering: meteringSummary }),
+    );
+  });
+
+  it("does not start billing reads when project access fails", async () => {
+    const error = new Error("project access denied");
+    mocks.resolveProjectAccess.mockRejectedValueOnce(error);
+
+    await expect(
+      UsagePage({ params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }) }),
+    ).rejects.toBe(error);
+    expect(mocks.getProjectMeteringUsage).not.toHaveBeenCalled();
+    expect(mocks.listProjectBillingConnections).not.toHaveBeenCalled();
   });
 
   it("does not render the self-host provider banner", async () => {

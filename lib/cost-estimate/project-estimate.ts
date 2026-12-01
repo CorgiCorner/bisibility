@@ -8,6 +8,7 @@ import {
   type ResolveProviderRateInput,
 } from "@/lib/provider-rates/resolver";
 import { estimatedRankCheckCostCents } from "@/lib/rank-check/default-cost";
+import { maxRankCheckCostCents, rankCheckMaxReads } from "@/lib/rank-check/second-read-limits";
 import type { SerpDepth } from "@/lib/serp/constants";
 import { parseCronExpression, type RankCheckFrequency, runsPerMonth } from "@/lib/settings/options";
 import { estimateRankUsage } from "./native-usage";
@@ -16,6 +17,8 @@ export type CostRateInfo = {
   providerId: string | null;
   overrideCents: number | null;
   rateContext?: Pick<ResolveProviderRateInput, "entries" | "manualAmountCents">;
+  /** False prices one page. Absent keeps the catalog surcharge page. */
+  restoreAlteredSerpResults?: boolean;
 };
 
 export type ProjectEstimateVolume = Omit<CheckVolumeInput, "frequency"> & {
@@ -29,7 +32,25 @@ export function unitCostCentsFor(rate: CostRateInfo, depth: SerpDepth): number |
     depth,
     rate.overrideCents,
     rate.rateContext ?? LIST_PROVIDER_RATE_CONTEXT,
+    { restoreAlteredSerpResults: rate.restoreAlteredSerpResults },
   );
+}
+
+/** Reads one check of this connection may make, including the second read of an altered page. */
+export function rankCheckReadsFor(rate: CostRateInfo): number {
+  return rankCheckMaxReads({
+    hosted: false,
+    provider: rate.providerId ?? "",
+    restoreAlteredSerpResults: rate.restoreAlteredSerpResults,
+  });
+}
+
+/**
+ * The most one check can cost. A price shown before a check must cover every read that check
+ * may make, so pre-check surfaces display this; `unitCostCentsFor` is the "from" side.
+ */
+export function maxUnitCostCentsFor(rate: CostRateInfo, depth: SerpDepth): number | null {
+  return maxRankCheckCostCents(unitCostCentsFor(rate, depth), rankCheckReadsFor(rate));
 }
 
 export function scheduledRunsPerMonth(
@@ -86,6 +107,7 @@ export function monthlyTrackingCostCents(
       overrideCents: context.overrideCents,
       providerId: context.providerId,
       rateContext: context.rateContext,
+      restoreAlteredSerpResults: context.restoreAlteredSerpResults,
     },
   );
 }

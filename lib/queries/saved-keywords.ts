@@ -9,13 +9,10 @@ export async function listSavedKeywords(
   projectId: string,
 ): Promise<{ rows: SavedKeywordRow[]; total: number }> {
   const { project } = await requireReadableProject(projectId);
-  const [rows, total] = await Promise.all([
-    listSavedKeywordRows(project.id),
-    prisma.savedKeyword.count({ where: { projectId: project.id } }),
-  ]);
+  const rows = await listSavedKeywordRows(project.id);
   return {
     rows,
-    total,
+    total: rows.length,
   };
 }
 

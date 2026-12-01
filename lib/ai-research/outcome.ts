@@ -40,7 +40,11 @@ export async function outcome(load: () => Promise<AiResearchOutcome>): Promise<A
       return { ...payment, message: "Review the current payment quote before starting." };
     const safe = caught instanceof AiPreDispatchRefusal;
     const error = safe ? caught.original : caught;
-    if (isOperationAccessDeniedError(error) && error.subscriptionRequired) throw error;
+    if (
+      isOperationAccessDeniedError(error) &&
+      (error.reason === "activation_required" || error.subscriptionRequired)
+    )
+      throw error;
     const refusal = safe ? { safeToStartNewRequest: true, retryBlocked: false } : {};
     if (error instanceof AiResearchValidationError)
       return {

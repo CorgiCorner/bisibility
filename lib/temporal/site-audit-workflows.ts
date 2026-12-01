@@ -15,12 +15,17 @@ export async function siteAuditCrawlWorkflow(input: {
   runId: string;
   generation?: number;
   batches?: number;
+  findingRecheck?: boolean;
 }): Promise<CrawlProgress> {
   let batches = input.batches ?? 0;
   while (true) {
     let progress: Awaited<ReturnType<typeof crawl>>;
     try {
-      progress = await crawl({ runId: input.runId, generation: input.generation ?? 0 });
+      progress = await crawl({
+        runId: input.runId,
+        generation: input.generation ?? 0,
+        ...(input.findingRecheck ? { findingRecheck: true } : {}),
+      });
     } catch (error) {
       if (isCancellation(error)) throw error;
       return fail({ runId: input.runId, generation: input.generation ?? 0 });

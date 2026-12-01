@@ -287,14 +287,12 @@ describe("control row size", () => {
     expect(rowMismatches(source, "row.tsx")).toEqual(["row.tsx:1"]);
   });
 
-  it("gives research history the form control size in the query tools", () => {
-    for (const file of [
-      "components/keywords/serp-playground/SerpPlaygroundHistory.tsx",
-      "components/research/KeywordResearchHistory.tsx",
-    ]) {
-      const source = readFileSync(resolve(root, file), "utf8");
-      expect(source).toContain('size="input"');
-      expect(source).not.toContain('size="sm"');
-    }
+  it.each([
+    ["components/keywords/serp-playground/SerpPlaygroundHistory.tsx", "xs"],
+    ["components/research/KeywordResearchHistory.tsx", "input"],
+  ])("matches the results toolbar size in %s", (file, size) => {
+    const source = readFileSync(resolve(root, file), "utf8");
+    const trigger = /<ResearchHistoryButton\b[^>]*\bsize="([^"]+)"/.exec(source);
+    expect(trigger?.[1]).toBe(size);
   });
 });

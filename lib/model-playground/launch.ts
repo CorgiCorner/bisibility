@@ -1,4 +1,5 @@
 import "server-only";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/operations/access-error";
 import { z } from "zod";
 import type { ModelAdmissionResult } from "./admission";
 import { readModelPaymentQuote } from "./admission-storage";
@@ -9,10 +10,11 @@ import type {
   ModelPlaygroundLaunchRejection,
   ModelPlaygroundLaunchResult,
 } from "./launch-service";
-import type { ModelAdmissionReason } from "./payment";
+import { type ModelAdmissionReason, ModelAdmissionRefusal } from "./payment";
 import { modelPaymentTransaction } from "./payment-transaction";
 import { prepareModelConnections } from "./preview";
 import { readModelPlayground } from "./read";
+import { assertModelRequestAccess } from "./request-access";
 import type { ModelPlaygroundRuntime } from "./runtime-contract";
 import { transactionDatabase } from "./runtime-transaction";
 import { modelPlaygroundLaunchSchema } from "./schema";
@@ -32,7 +34,7 @@ const launchSchema = modelPlaygroundLaunchSchema.extend({
 export type ModelLaunchOutcome =
   | Extract<ModelPlaygroundLaunchRejection, { kind: "invalid_request" }>
   | Extract<ModelPlaygroundLaunchRejection, { kind: "run_not_created" }>
-  | { kind: "access_denied" | "feature_disabled"; message: string }
+  | { kind: "access_denied" | "feature_disabled" | "activation_required"; message: string }
   | {
       kind: "not_dispatched";
       reason: ModelAdmissionReason;
@@ -59,6 +61,14 @@ export async function launchModelPlayground(
     access = await runtime.authorize("create");
   } catch {
     return { kind: "access_denied", message: "You cannot run this project." };
+  }
+  // Nothing is admitted or reserved yet, so a refused account gets a definite answer.
+  try {
+    await assertModelRequestAccess(access.projectId);
+  } catch (error) {
+    if (error instanceof ModelAdmissionRefusal)
+      return { kind: "activation_required", message: ACTIVATION_REQUIRED_DETAIL };
+    return { kind: "run_not_created", message: "The run was not started. Try again." };
   }
   const parsed = launchSchema.safeParse(value);
   if (!parsed.success)

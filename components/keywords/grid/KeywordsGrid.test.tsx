@@ -3,9 +3,9 @@ import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { stubBlobDownload } from "@/tests/blob-download";
 import { routerMock, setNavigationState } from "@/tests/next-navigation";
 import { stubResizeObserver } from "@/tests/observers";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { pendingRows, renderPendingGrid } from "./KeywordsGrid.test-helpers";
+import { renderPendingGrid } from "./KeywordsGrid.test-helpers";
 import { rankPoint, rankQualityRow } from "./keyword-rank-quality.test-fixture";
 
 const mocks = vi.hoisted(() => ({ exportKeywords: vi.fn() }));
@@ -31,14 +31,30 @@ beforeEach(() => {
 });
 
 describe("KeywordsGrid pending state", () => {
+  it("keeps report controls and hides the keyword table until Local setup is complete", () => {
+    renderPendingGrid({
+      local: {
+        context: { state: "missing", choices: [], selection: null },
+        facts: [],
+        summary: null,
+        unsupportedFilters: false,
+      },
+      reportControls: <p>Local setup</p>,
+      rows: [],
+      totalCount: 1,
+    });
+
+    expect(screen.getByText("Local setup")).toBeVisible();
+    expect(screen.queryByTestId("keywords-grid-viewport")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add keyword" })).toBeVisible();
+  });
+
   it("keeps the keyword table and pagination within the workspace viewport", () => {
     renderPendingGrid({ providerConnected: true, rows: [keywordRows[0]] });
 
-    expect(screen.getByTestId("keywords-grid-viewport")).toHaveClass(
-      "h-[650px]",
-      "min-h-[420px]",
-      "max-h-[calc(100dvh-200px)]",
-    );
+    const viewport = screen.getByTestId("keywords-grid-viewport");
+    expect(viewport).toHaveStyle({ minHeight: "calc(298px + 2rem)" });
+    expect(viewport).toContainElement(screen.getByTestId("data-table-footer"));
   });
 
   it("picks Search Console suggestions then opens the add drawer with them joined", async () => {
@@ -93,14 +109,13 @@ describe("KeywordsGrid pending state", () => {
     expect(screen.getByRole("button", { name: "Device scope" })).toHaveTextContent("All devices");
     expect(screen.queryByRole("radio", { name: /device scope/i })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /all keywords/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /columns/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Display" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /filters/i })).toBeInTheDocument();
-    expect(
-      within(screen.getByTestId("keywords-import-action")).getByRole("button", {
-        name: /^Import$/i,
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /add keyword/i })).toBeInTheDocument();
+    const add = screen.getByRole("button", { name: "Add keyword" });
+    const tabs = screen.getByRole("navigation", { name: "Rank Tracker views" });
+    expect(tabs.parentElement).toContainElement(add);
+    expect(add.closest("[data-keywords-toolbar]")).toBeNull();
+    expect(screen.getByRole("button", { name: "Add keyword options" })).toBeInTheDocument();
     // Devices are shown inline in the keyword cell, never as a separate column.
     expect(screen.queryByRole("columnheader", { name: /device/i })).not.toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: /schedule/i })).toBeInTheDocument();
@@ -136,7 +151,8 @@ describe("KeywordsGrid pending state", () => {
 
     const search = screen.getByRole("searchbox", { name: "Search keywords" });
     fireEvent.change(search, { target: { value: "rank tracker" } });
-    fireEvent.click(screen.getByRole("button", { name: "Refresh table" }));
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Refresh table" }));
 
     expect(routerMock.refresh).toHaveBeenCalledOnce();
     expect(routerMock.push).not.toHaveBeenCalled();
@@ -147,12 +163,14 @@ describe("KeywordsGrid pending state", () => {
   it("passes the supplied initial density to the grid", () => {
     renderPendingGrid({ initialDensity: "compact" });
 
+    fireEvent.click(screen.getByRole("button", { name: "Display" }));
     expect(screen.getByRole("button", { name: "Table density" })).toHaveTextContent("Compact");
   });
 
   it("persists density changes to a cookie and keeps the selection", () => {
     renderPendingGrid({ initialDensity: "standard" });
 
+    fireEvent.click(screen.getByRole("button", { name: "Display" }));
     fireEvent.click(screen.getByRole("button", { name: "Table density" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Compact" }));
 
@@ -218,11 +236,8 @@ describe("KeywordsGrid pending state", () => {
       query,
       totalCount: 100,
     });
-    fireEvent.click(
-      within(screen.getByTestId("keywords-export-action")).getByRole("button", {
-        name: /^Export$/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
     expect(await screen.findByText("Export 80 filtered keywords")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Export CSV" }));
     await waitFor(() =>

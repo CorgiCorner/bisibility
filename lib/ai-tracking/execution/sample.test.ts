@@ -6,6 +6,7 @@ import {
   ProviderUsagePersistenceError,
 } from "@/lib/providers/usage";
 import { describe, expect, it, vi } from "vitest";
+import { TrackingProviderAccessError } from "../providers/dispatch-error";
 import { samplePlan } from "./fixture";
 import { TrackingDispatchDeniedError, type TrackingExecutionPorts } from "./ports";
 import { executeTrackingSample } from "./sample";
@@ -205,6 +206,52 @@ describe("durable tracking execution", () => {
     expect(test.ports.persist).toHaveBeenCalledWith(
       test.plan,
       expect.objectContaining({ measurement: "failed" }),
+    );
+  });
+  it("an access refusal envelope settles zero cost and blocks instead of unknown usage", async () => {
+    const test = harness();
+    const settle = vi.fn(async () => undefined);
+    vi.mocked(test.ports.prepare).mockResolvedValueOnce({
+      observer: { begin: test.begin, settle },
+      submit: async () => ({
+        status_code: 40104,
+        status_message: "Account not verified.",
+        tasks: [],
+      }),
+    });
+    expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("blocked");
+    expect(settle).toHaveBeenCalledWith("ledger", {
+      cached: false,
+      costCents: 0,
+      quantity: 0,
+      failed: true,
+    });
+    expect(test.ports.persist).toHaveBeenCalledWith(
+      test.plan,
+      expect.objectContaining({
+        measurement: "unavailable",
+        evidence: expect.objectContaining({ providerStatus: "provider_account_restricted" }),
+        receipt: {
+          providerCostEntryId: null,
+          operationRef: { version: 1, namespace: meteringNamespace(), operationId: "ledger" },
+          amountUsd: "0",
+          state: "confirmed",
+        },
+      }),
+    );
+  });
+  it("an account access refusal before dispatch blocks with the provider access reason", async () => {
+    const test = harness();
+    vi.mocked(test.ports.prepare).mockRejectedValueOnce(new TrackingProviderAccessError());
+    expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("blocked");
+    expect(test.begin).not.toHaveBeenCalled();
+    expect(test.submit).not.toHaveBeenCalled();
+    expect(test.ports.persist).toHaveBeenCalledWith(
+      test.plan,
+      expect.objectContaining({
+        measurement: "unavailable",
+        evidence: expect.objectContaining({ providerStatus: "provider_account_restricted" }),
+      }),
     );
   });
   it("a lost result CAS is deferred after idempotent ledger settlement", async () => {

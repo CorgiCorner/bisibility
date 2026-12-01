@@ -248,10 +248,15 @@
       }
     },
     "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
       "pro": "Pro",
+      "solo": "Solo",
       "trial": "Trial",
       "trialDaysShort": "{days, plural, one {Trial · # dzień} few {Trial · # dni} many {Trial · # dni} other {Trial · # dnia}}",
-      "trialDays": "{days, plural, one {Okres próbny · pozostał # dzień} few {Okres próbny · pozostały # dni} many {Okres próbny · pozostało # dni} other {Okres próbny · pozostało # dnia}}"
+      "trialDays": "{days, plural, one {Okres próbny · pozostał # dzień} few {Okres próbny · pozostały # dni} many {Okres próbny · pozostało # dni} other {Okres próbny · pozostało # dnia}}",
+      "free": "Free",
+      "freeTitle": "Plan Free. Twoja konfiguracja jest zapisana i nie są wykonywane żadne sprawdzenia. Aktywuj płatny plan, aby je uruchomić."
     },
     "userMenu": {
       "accountMenu": "Menu konta",
@@ -277,7 +282,7 @@
     },
     "market": {
       "add": "Dodaj rynek",
-      "all": "Wszystkie rynki",
+      "all": "Wszystkie aktywne rynki",
       "count": "{count, plural, =0 {pusty} one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
       "dialog": "Zmień rynek",
       "empty": "Dodaj pierwszy rynek, aby wybrać, gdzie i w jakim języku śledzić słowa kluczowe.",
@@ -289,6 +294,7 @@
       "paused": "Wstrzymany"
     },
     "header": {
+      "toolbar": "Sterowanie w nagłówku",
       "changeContext": "Zmień kontekst",
       "copyRunId": "Kopiuj ID przebiegu",
       "gettingStartedProgress": "Pierwsze kroki, ukończono {settled} z {total, plural, one {# kroku} few {# kroków} many {# kroków} other {# kroków}}",
@@ -493,6 +499,9 @@
       "live": "Na żywo",
       "reconnecting": "Ponowne łączenie",
       "connecting": "Łączenie"
+    },
+    "activation": {
+      "action": "Aktywuj plan"
     }
   }
 }

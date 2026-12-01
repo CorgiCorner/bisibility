@@ -3,7 +3,10 @@ import { createKeywordBatchSet } from "@/lib/actions/keyword-batch";
 import type { Actor } from "@/lib/auth/authorize";
 import { PrismaClient } from "@/lib/generated/prisma/client";
 import { createProjectMarket } from "@/lib/markets/create";
-import { seedReviewProject } from "@/lib/schedules/review-permit.postgres-fixture";
+import {
+  seedLegacyScheduleDefault,
+  seedReviewProject,
+} from "@/lib/schedules/review-permit.postgres-fixture";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { archiveSchedule } from "./archive";
@@ -136,10 +139,7 @@ beforeEach(async () => {
   seeded = await seedReviewProject(ownedDb());
   state.actor = seeded.actor;
   state.projectId = seeded.projectId;
-  await ownedDb().checkSchedule.update({
-    where: { publicId: seeded.schedulePublicId },
-    data: { isDefault: true },
-  });
+  await seedLegacyScheduleDefault(ownedDb(), seeded.scheduleId);
   await ownedDb().projectDefaults.update({
     where: { projectId: seeded.projectId },
     data: { frequency: "daily", cronExpression: "0 6 * * *" },
@@ -248,7 +248,10 @@ describe("manual creation and legacy default retirement", () => {
     });
     expect(
       await db.checkSchedule.findUniqueOrThrow({ where: { publicId: seeded.schedulePublicId } }),
-    ).toMatchObject({ archivedAt: expect.any(Date), enabled: false, isDefault: true });
+    ).toMatchObject({ archivedAt: expect.any(Date), enabled: false });
+    expect(
+      await db.$queryRaw`SELECT EXISTS (SELECT 1 FROM measurement_legacy_schedule_defaults d JOIN check_schedules c ON c.id = d."scheduleId" WHERE c."publicId" = ${seeded.schedulePublicId}) AS "isDefault"`,
+    ).toEqual([{ isDefault: true }]);
     expect(
       await db.projectDefaults.findUniqueOrThrow({ where: { projectId: seeded.projectId } }),
     ).toEqual(defaultsBefore);
@@ -267,7 +270,10 @@ describe("manual creation and legacy default retirement", () => {
     ).rejects.toThrow("check_schedules_archived_inactive");
     expect(
       await db.checkSchedule.findUniqueOrThrow({ where: { publicId: seeded.schedulePublicId } }),
-    ).toMatchObject({ archivedAt: null, enabled: true, isDefault: true });
+    ).toMatchObject({ archivedAt: null, enabled: true });
+    expect(
+      await db.$queryRaw`SELECT EXISTS (SELECT 1 FROM measurement_legacy_schedule_defaults d JOIN check_schedules c ON c.id = d."scheduleId" WHERE c."publicId" = ${seeded.schedulePublicId}) AS "isDefault"`,
+    ).toEqual([{ isDefault: true }]);
     expect(
       await db.projectDefaults.findUniqueOrThrow({ where: { projectId: seeded.projectId } }),
     ).toEqual(before);

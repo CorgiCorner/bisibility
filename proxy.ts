@@ -42,9 +42,13 @@ const REGIONAL_AUTH_METADATA_PATHS = new Set([
   "/.well-known/openid-configuration",
 ]);
 const MARKETING_HOSTS = new Set([CANONICAL_MARKETING_HOST, "www.bisibility.com"]);
-// Anonymous API routes that apex marketing pages fetch from their own origin. A
-// redirect to the regional host would turn those fetches into CORS failures.
-const APEX_PUBLIC_API_PATHS = new Set(["/api/v1/cost-estimate"]);
+// API routes that apex marketing pages fetch from their own origin. A redirect to
+// the regional host would turn those fetches into CORS failures; for the attribution
+// sync that failure also left every consenting visitor retrying it for the page's life.
+const APEX_PUBLIC_API_PATHS = new Set([
+  "/api/v1/cost-estimate",
+  "/api/private/billing/attribution",
+]);
 // Interactive and API routes stay in the regional cell; public surfaces use the apex.
 const APP_SURFACE_PATHS = [
   "/api",
@@ -317,6 +321,8 @@ export const config = {
     "/wp-content/:path*",
     "/app/:path*",
     "/onboarding/:path*",
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:avif|css|gif|ico|jpeg|jpg|js|map|png|svg|webp|xml)$).*)",
+    // Draft routes stream their own bounded request bodies. Next also matches the raw
+    // pathname, so exclude percent-encoded spellings that resolve to the same routes.
+    "/((?!(?:a|%61)(?:p|%70)(?:i|%69)(?:/|%2[fF])(?:v|%76)(?:1|%31)(?:/|%2[fF])(?:s|%73)(?:e|%65)(?:t|%74)(?:u|%75)(?:p|%70)(?:-|%2[dD])(?:d|%64)(?:r|%72)(?:a|%61)(?:f|%66)(?:t|%74)(?:s|%73)(?:(?:/|%2[fF])(?:c|%63)(?:u|%75)(?:r|%72)(?:r|%72)(?:e|%65)(?:n|%6[eE])(?:t|%74))?(?:/|%2[fF])?$|_next/static|_next/image|favicon.ico|.*\\.(?:avif|css|gif|ico|jpeg|jpg|js|map|png|svg|webp|xml)$).*)",
   ],
 };

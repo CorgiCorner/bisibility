@@ -11,6 +11,15 @@
       "first_check": "Run your first rank check",
       "confirm_competitors": "Confirm competitors"
     },
+    "result": {
+      "completedChecks": "{count, plural, one {# completed rank check} other {# completed rank checks}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {and # more competitor} other {and # more competitors}}",
+        "keywords": "{count, plural, one {and # more keyword} other {and # more keywords}}",
+        "sources": "{count, plural, one {and # more data source} other {and # more data sources}}"
+      }
+    },
     "cta": {
       "create_project": "Create project",
       "connect_source": "Connect data source",

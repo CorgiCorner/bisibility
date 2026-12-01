@@ -5,12 +5,15 @@ import {
   withAnalyticsSyncScope,
 } from "@/lib/analytics/analytics-sync-scope";
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import {
   createGscSearchAnalyticsSession,
   type GscSearchAnalyticsSession,
 } from "@/lib/providers/analytics/gsc-search-analytics";
 import { isProjectSyncPaused } from "@/lib/schedules/sync-pauses";
 import { addDays, dateFromKey, diffDays } from "@/lib/search-insights/dates";
+import { holdRefusedBackfillForActivation } from "./activation-hold";
 import { formatSyncComplete, formatSyncPaused, logSyncInfo } from "./activity-log";
 import { type BackfillPlanState, ensurePlan } from "./backfill-plan";
 import { readSearchInsightsConnection } from "./credentials";
@@ -33,6 +36,7 @@ export type BackfillBatchOptions = {
 };
 export type BackfillBatchResult = {
   blocked: boolean;
+  reason?: "activation_required";
   daysProcessed: number;
   importId: string | null;
   done: boolean;
@@ -142,6 +146,14 @@ async function runBackfillBatchImpl(
       where: { id: row.id, state: "running", pausedReason: null },
     });
     return BLOCKED;
+  }
+
+  try {
+    await assertRequestAccess(row.projectId);
+  } catch (error) {
+    if (!isActivationRequiredError(error)) throw error;
+    await holdRefusedBackfillForActivation(row.id);
+    return { ...BLOCKED, reason: "activation_required" };
   }
 
   const { connection, problem } = await readSearchInsightsConnection(input.projectId);

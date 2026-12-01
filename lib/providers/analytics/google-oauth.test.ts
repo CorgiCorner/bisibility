@@ -3,6 +3,7 @@ import {
   type GoogleOAuthFailureReason,
   GoogleOAuthInstallError,
 } from "@/lib/integrations/google-oauth-failure";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderCredentialsDecryptError } from "@/lib/providers/crypto";
 import { ProviderHttpError } from "@/lib/providers/failure-class";
@@ -17,6 +18,7 @@ import {
 } from "./google-oauth";
 
 const mocks = vi.hoisted(() => ({
+  assertRequestAccess: vi.fn(),
   cookieStore: { delete: vi.fn(), get: vi.fn(), set: vi.fn() },
   decryptProviderCredentials: vi.fn(),
   decryptSecret: vi.fn(),
@@ -28,6 +30,9 @@ const mocks = vi.hoisted(() => ({
   storePendingGoogleOAuth: vi.fn(),
 }));
 
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccess: mocks.assertRequestAccess,
+}));
 vi.mock("next/headers", () => ({ cookies: async () => mocks.cookieStore }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/actions/_shared", () => ({
@@ -116,6 +121,17 @@ describe("completeGoogleOAuthInstall", () => {
     mocks.decryptProviderCredentials.mockReturnValue({});
     mocks.encryptSecret.mockReturnValue("encrypted");
     mocks.exchangeGoogleCode.mockResolvedValue({ refreshToken: "refresh_token" });
+  });
+
+  it("refuses activation before exchanging the code or storing a grant", async () => {
+    mocks.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      completeGoogleOAuthInstall({ code: "code_1", state: "encrypted_state" }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.exchangeGoogleCode).not.toHaveBeenCalled();
+    expect(mocks.storePendingGoogleOAuth).not.toHaveBeenCalled();
   });
 
   it("keeps GSC OAuth pending until a verified property is selected", async () => {

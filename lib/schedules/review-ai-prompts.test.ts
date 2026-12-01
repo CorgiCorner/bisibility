@@ -158,10 +158,19 @@ describe("AI schedule configuration pricing", () => {
   });
 
   it("requires review for a configuration change when both price bounds are unknown", async () => {
+    // Model API has no local bound (it needs a live token-rate forecast), so both sides are unknown.
+    const modelApi = (maxOutputTokens: number): SourceConfiguration => ({
+      ...configuration,
+      source: "model_api",
+      endpoint: "ai_optimization/chat_gpt/llm_responses/task_post",
+      model: "gpt-model",
+      parameters: { max_output_tokens: maxOutputTokens },
+    });
+    storedSchedule([promptIds[0]], [modelApi(1024)]);
     const loaded = await loadScheduleSpend(
       projectId,
-      update([promptIds[0]], [liveConfiguration]),
-      new Date("2026-11-14T12:00:00.000Z"),
+      update([promptIds[0]], [modelApi(2048)]),
+      now,
     );
     expect(loaded.spend.operation).toBe("update");
     expect(assessScheduleSpend(loaded.spend)).toEqual({

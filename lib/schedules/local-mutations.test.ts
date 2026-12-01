@@ -1,3 +1,5 @@
+import { errorFromUnknown } from "@/lib/api/error-mapper";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { beforeEach, expect, it, vi } from "vitest";
 import { ScheduleTransitionError } from "./errors";
 import { setScheduleState } from "./mutations";
@@ -239,4 +241,33 @@ it("runs local recurring pause on the receipt transaction and rejects unsuccessf
     ),
   ).rejects.toMatchObject({ code: "schedule_local_conflict" });
   expect(mocks.pause).toHaveBeenCalledWith(command, { actor }, tx);
+});
+
+it("answers activation_required when a reviewed restore is refused for activation", async () => {
+  const { setScheduleStateNow } = await import("./mutation-runs");
+  const tx = { $queryRaw: vi.fn() } as never;
+  mocks.local.mockResolvedValue([{ ...paused, state: "archived" }]);
+  mocks.restore.mockResolvedValueOnce({ kind: "unavailable", reason: "activation_required" });
+  const error = await setScheduleStateNow(
+    "project",
+    actor,
+    monitorId,
+    "paused",
+    {
+      kind: "local_monitor",
+      local: command,
+      projectPublicId: command.projectId,
+      restore: true,
+    },
+    tx,
+  ).catch((caught: unknown) => caught);
+  expect(mocks.restore).toHaveBeenCalledWith(command, { actor }, tx);
+  expect(isActivationRequiredError(error)).toBe(true);
+  const response = errorFromUnknown(
+    error,
+    new Headers(),
+    new URL("https://example.com/api/v1/projects/p/schedules/s"),
+  );
+  expect(response.status).toBe(403);
+  await expect(response.json()).resolves.toMatchObject({ code: "activation_required" });
 });

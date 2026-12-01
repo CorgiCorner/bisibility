@@ -12,6 +12,7 @@ const FIELDS = new Set([
   "depth",
   "priority",
   "search_param",
+  "resolve_poisoned_results",
   "find_targets_in",
   "stop_crawl_on_match",
   "tag",

@@ -51,7 +51,11 @@ vi.mock("@/lib/db/prisma", () => ({
     rankCheckRunItem: { findMany: mocks.itemFindMany },
   },
 }));
-vi.mock("@/lib/cost-estimate/project-estimate", () => ({ unitCostCentsFor: mocks.unitCost }));
+vi.mock("@/lib/cost-estimate/project-estimate", () => ({
+  maxUnitCostCentsFor: mocks.unitCost,
+  rankCheckReadsFor: vi.fn(() => 1),
+  unitCostCentsFor: mocks.unitCost,
+}));
 vi.mock("@/lib/rank-check/provider-chain-loader", () => ({
   loadSerpProviderChain: mocks.loadProviderChain,
 }));

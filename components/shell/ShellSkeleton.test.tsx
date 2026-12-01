@@ -8,14 +8,25 @@ function rowCount() {
 }
 
 describe("ShellSkeleton", () => {
-  it("reserves the expanded rail width the settled shell uses", () => {
+  it("reserves 80px on tablet and 270px on desktop for an expanded preference", () => {
     render(
       <ShellSkeleton>
         <div>content</div>
       </ShellSkeleton>,
     );
 
-    expect(screen.getByTestId("shell-skeleton")).toHaveClass("lg:grid-cols-[270px_minmax(0,1fr)]");
+    expect(screen.getByTestId("shell-skeleton")).toHaveAttribute("data-collapsed", "false");
+    expect(screen.getByTestId("shell-skeleton")).toHaveClass(
+      "[--app-sidebar-width:0px]",
+      "sm:grid",
+      "sm:grid-cols-[var(--app-sidebar-width)_minmax(0,1fr)]",
+      "sm:[--app-sidebar-width:80px]",
+      "data-[collapsed=false]:lg:[--app-sidebar-width:270px]",
+    );
+    expect(screen.getByTestId("shell-skeleton-sidebar")).toHaveClass("lg:flex");
+    const tablet = screen.getByTestId("shell-skeleton-tablet-sidebar");
+    expect(tablet).toHaveClass("sm:max-lg:flex");
+    expect(tablet.querySelectorAll(".h-9.w-9")).toHaveLength(rowCount());
   });
 
   it("reserves the collapsed rail width when the cookie says collapsed", () => {
@@ -25,7 +36,9 @@ describe("ShellSkeleton", () => {
       </ShellSkeleton>,
     );
 
-    expect(screen.getByTestId("shell-skeleton")).toHaveClass("lg:grid-cols-[80px_minmax(0,1fr)]");
+    expect(screen.getByTestId("shell-skeleton")).toHaveAttribute("data-collapsed", "true");
+    expect(screen.getByTestId("shell-skeleton-sidebar")).toHaveClass("sm:flex");
+    expect(screen.queryByTestId("shell-skeleton-tablet-sidebar")).toBeNull();
   });
 
   it("draws one expanded row per rail item on the same rhythm as Sidebar", () => {
@@ -70,7 +83,9 @@ describe("ShellSkeleton", () => {
         <div>content</div>
       </ShellSkeleton>,
     );
-    const headings = expanded.getAllByTestId("shell-skeleton-nav-heading");
+    const headings = expanded
+      .getByTestId("shell-skeleton-sidebar")
+      .querySelectorAll('[data-testid="shell-skeleton-nav-heading"]');
     expect(headings).toHaveLength(navItemGroups.length);
     // Same 28px box as the settled heading in Sidebar/SidebarNav: 14px top, a 10px line box
     // (asserted there as text-[10px] leading-none, here as the block's h-2.5), 4px bottom.
@@ -145,7 +160,10 @@ describe("ShellSkeleton", () => {
       </ShellSkeleton>,
     );
 
-    expect(screen.getByTestId("shell-skeleton-header")).toHaveClass("border-b", "border-border");
+    const header = screen.getByTestId("shell-skeleton-header");
+    expect(header).toHaveClass("border-b", "border-border");
+    expect(header.querySelector(".size-9.sm\\:hidden")).toBeInTheDocument();
+    expect(header.querySelector(".size-9.lg\\:hidden")).toBeInTheDocument();
     expect(container.querySelectorAll(".h-8.w-8.rounded-control")).toHaveLength(3);
   });
 

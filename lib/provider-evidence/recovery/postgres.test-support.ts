@@ -12,6 +12,7 @@ export const fixtureNamespace = `recovery-engine-${randomUUID()}`;
 export async function recoveryFixture(
   options: {
     queued?: boolean;
+    domain?: string;
     canonical?: boolean;
     hosted?: boolean;
     deadlineSeconds?: number;
@@ -22,9 +23,10 @@ export async function recoveryFixture(
   } = {},
 ) {
   const now = options.now ?? new Date();
+  const domain = options.domain ?? "example.test";
   const id = randomUUID();
   const user = await prisma.user.create({
-    data: { publicId: makePublicId("usr"), email: `${id}@example.test`, name: "Recovery fixture" },
+    data: { publicId: makePublicId("usr"), email: `${id}@${domain}`, name: "Recovery fixture" },
   });
   fixtureUsers.push(user.id);
   const location = await prisma.location.create({
@@ -47,7 +49,7 @@ export async function recoveryFixture(
       publicId: makePublicId("prj"),
       ownerId: user.id,
       name: "Recovery fixture",
-      domain: "example.test",
+      domain,
     },
   });
   const keyword = await prisma.keyword.create({

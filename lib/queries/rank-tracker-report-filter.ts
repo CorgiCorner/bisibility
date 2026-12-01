@@ -1,5 +1,5 @@
 import { hasUrlMismatch } from "@/lib/alerts/url-mismatch";
-import type { KeywordFilters } from "@/lib/keywords/keyword-filter-model";
+import { type KeywordFilters, matchesKeywordSchedule } from "@/lib/keywords/keyword-filter-model";
 import type { RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query-types";
 import type { RankTrackerQualityRow } from "./rank-tracker-report-model";
 
@@ -34,6 +34,17 @@ function changeMatches(row: RankTrackerQualityRow, change: KeywordFilters["chang
   return quality.event === "exited";
 }
 
+function measurementMatches(
+  row: RankTrackerQualityRow,
+  filter: KeywordFilters["measurementResult"],
+) {
+  if (!filter || filter === "any") return true;
+  const result = row.rankQuality.current?.evidence;
+  return filter === "not_found"
+    ? result === "known_absent"
+    : result !== "known_absent" && result !== "positive";
+}
+
 export function rankTrackerQualityRowMatches(
   row: RankTrackerQualityRow,
   query: RankTrackerQueryState,
@@ -58,6 +69,8 @@ export function rankTrackerQualityRowMatches(
   const features = row.serpFeatures.map((feature) => feature.toLowerCase());
   return (
     rankTrackerQualityPositionMatches(row, f.position) &&
+    measurementMatches(row, f.measurementResult) &&
+    matchesKeywordSchedule(row.schedule.frequency, f.schedule) &&
     changeMatches(row, f.change) &&
     (!volumeRequested ||
       (volume !== null && volume >= f.volMin && (f.volMax >= 50 || volume <= f.volMax))) &&

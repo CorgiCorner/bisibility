@@ -11,7 +11,7 @@ import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import type { SerpDevice } from "@/lib/serp/constants";
 import type { ComponentProps } from "react";
-import { type Dispatch, type SetStateAction, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useRef, useState } from "react";
 import type { AddKeywordTrackingControls } from "./AddKeywordTrackingControls";
 import { assignableSchedules, createdDrawerMarket } from "./add-keyword-drawer-markets";
 
@@ -59,9 +59,18 @@ export function useAddKeywordDrawerMarkets({
     },
   };
   const [marketOpen, setMarketOpen] = useState(false);
+  const restoreMarketFocus = useRef(false);
+  const marketControlRef = useCallback((button: HTMLButtonElement | null) => {
+    if (!button || !restoreMarketFocus.current) return;
+    restoreMarketFocus.current = false;
+    button.focus({ preventScroll: true });
+  }, []);
   const step = {
     open: marketOpen,
-    start: () => setMarketOpen(true),
+    start: () => {
+      restoreMarketFocus.current = true;
+      setMarketOpen(true);
+    },
     close: () => setMarketOpen(false),
   };
   function onCreated(result: NewMarketCreateResult) {
@@ -109,6 +118,7 @@ export function useAddKeywordDrawerMarkets({
   return {
     creator,
     reset: () => {
+      restoreMarketFocus.current = false;
       setCreated([]);
       step.close();
       scheduleStep.close();
@@ -127,6 +137,7 @@ export function useAddKeywordDrawerMarkets({
       fixed: keywordCount * selection.locationKeys.length * selection.devices.length,
       keywordCount,
       locationKeys: selection.locationKeys,
+      marketControlRef,
       markets: selectable,
       onChange,
       onNewMarket: markets.marketCreation ? step.start : undefined,

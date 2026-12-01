@@ -1,13 +1,18 @@
+import { aiAccessRefusal, refusalCarriesNoCost } from "@/lib/providers/ai-access";
 import type { DataForSeoResponse } from "@/lib/providers/serp/dataforseo-payload";
 import type { ProviderUsageReceipt } from "@/lib/providers/usage";
 
 // One live task per request. Its cost already includes the request base and model/tool
 // spending; conflicting or missing receipt amounts remain unknown for reconciliation.
+// A DataForSEO access refusal is the exception: no task exists, so the charge is a
+// definite zero rather than unknown usage.
 export function aiUsageReceipt(
   data: DataForSeoResponse | null,
   response: Pick<Response, "ok">,
 ): ProviderUsageReceipt {
   const task = data?.tasks?.length === 1 ? data.tasks[0] : undefined;
+  if (aiAccessRefusal(undefined, data) && refusalCarriesNoCost(data))
+    return { cached: false, costCents: 0, failed: true, providerRequestId: task?.id, quantity: 0 };
   const cost = task?.cost;
   const valid =
     typeof cost === "number" &&

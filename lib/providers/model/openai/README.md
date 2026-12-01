@@ -3,7 +3,7 @@
 Protocol review: 2026-11-11; source-evidence adoption reviewed 2026-11-12.
 API: `/v1/responses`, non-streaming JSON; native
 hosted search tool: `web_search` (unversioned). Capability revision:
-`responses-text-20261111-v1`. Fixture revision: `responses-synthetic-v1`.
+`responses-text-gpt6-v3`. Fixture revision: `responses-synthetic-v1`.
 There is no SDK, direct fetch, retry, fallback, quote, credential lookup, or
 module-initialization I/O here. All I/O uses the shared bounded transport.
 
@@ -16,10 +16,10 @@ parser, never account entitlement or a successful real generation.
 
 | Exact requested IDs | Documented output maximum | Temperature | Search |
 | --- | ---: | --- | --- |
-| `gpt-4.1`, `gpt-4.1-2025-04-14` | 32768 | Enabled, 0-2 | `web_search` |
-| `gpt-5`, `gpt-5-2025-08-07` | 128000 | Disabled | `web_search`, medium reasoning |
+| `gpt-6-luna` | 128000 | Disabled | `web_search` |
 
-The port further limits requests to 16-4096 output tokens. Only a documented
+GPT-4.1 and GPT-5 identities are retained for historical usage evidence.
+The port limits generation requests to 16-4096 output tokens. Only a documented
 alias-to-snapshot response can complete in addition to an exact model match;
 the requested column and returned snapshot remain separate. A different curated
 actual model is retained with token evidence as a failed `invalid_response`,
@@ -135,6 +135,8 @@ as are any upstream URL-length/list caps. Unknown types are tolerated defensivel
   `url_citation`, refusal, incomplete reasons, token/cache/TTL and hosted tool usage.
 - [Model listing](https://developers.openai.com/api/reference/resources/models/methods/list):
   metadata list envelope and exact model IDs.
+- [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna):
+  supported Responses tool, model ID and output ceiling.
 - [GPT-4.1](https://developers.openai.com/api/docs/models/gpt-4.1):
   exact snapshot, text output, Responses/search support and output ceiling.
 - [GPT-5](https://developers.openai.com/api/docs/models/gpt-5):
@@ -156,8 +158,8 @@ tool and revision apply to every row, including all programmatically derived cas
 | --- | --- | --- |
 | `__fixtures__/plain.json` | `gpt-4.1` / `gpt-4.1-2025-04-14` | Synthetic text, cache and usage values; Responses schema-derived structure |
 | `__fixtures__/search.json` | `gpt-5` / `gpt-5-2025-08-07` | Synthetic search, repeated citations and reasoning values; Responses/web_search schema-derived structure |
-| `adapter.test.ts`, plain fixture variants | Each of the four table IDs / its exact documented snapshot | Synthetic dispatch, temperature/tool controls, timeout and HTTP status cases |
-| `catalog.test.ts` | Four curated IDs plus explicitly unsupported IDs | Synthetic metadata envelopes and 401/403/429/5xx echoes |
+| `adapter.test.ts`, plain fixture variants | `gpt-6-luna` | Synthetic dispatch, temperature/tool controls, retired IDs, timeout and HTTP status cases |
+| `catalog.test.ts` | `gpt-6-luna`, retired IDs and unsupported IDs | Synthetic metadata envelopes and 401/403/429/5xx echoes |
 | `normalize.test.ts` | `gpt-4.1` / its snapshot, or `gpt-5` / its snapshot | Synthetic multiple blocks, Unicode, bounds, refusal, incomplete and malformed mutations |
 | `usage.test.ts` | Plain fixture's `gpt-4.1-2025-04-14` shape | Synthetic cache/TTL/reasoning, zero, absent/partial and conflicting usage mutations |
 | `sources.test.ts`, `adoption.test.ts`, `unsettled*.test.ts` | `gpt-4.1` / its snapshot, with deliberate mismatch cases | Synthetic consulted URL lists, malformed entries, missing evidence, Unicode titles, counters, byte limits, nonterminal conflicts and unknown money; no live capture |

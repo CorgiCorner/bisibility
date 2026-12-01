@@ -3,6 +3,7 @@ import { writeAudit } from "@/lib/auth/audit";
 import type { Actor } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import {
   countUserPausedSearchImports,
   resumeUserPausedSearchImports,
@@ -51,7 +52,7 @@ export async function setDataSyncState(
   }
   const actorId = auditActorId === undefined ? actor.id : auditActorId;
   const kind = syncPauseKinds[syncKind];
-  // The pause record, its legacy mirror and the audit row commit with the caller's
+  // The pause record and audit row commit with the caller's
   // transaction, so a reviewed write lands together with its review receipt.
   const write = async (client: Prisma.TransactionClient) => {
     const pauseRowAbsent = await writeProjectSyncPause(client, {
@@ -65,7 +66,11 @@ export async function setDataSyncState(
     // paused; a resume from Schedules clears it in the same transaction and audit row.
     const importPauses =
       syncKind === "search_console" ? await countUserPausedSearchImports(client, projectId) : 0;
-    if (enabled && importPauses > 0) await resumeUserPausedSearchImports(client, projectId);
+    if (enabled && importPauses > 0) {
+      // Resumed imports queue provider requests, so they need the same check as the sync.
+      await assertRequestAccessInTransaction(client, projectId);
+      await resumeUserPausedSearchImports(client, projectId);
+    }
     const previous = pauseRowAbsent && importPauses === 0;
     const imports = (count: number) =>
       syncKind === "search_console" ? { importPauses: count } : {};

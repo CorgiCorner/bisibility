@@ -107,6 +107,7 @@ export async function setKeywordCadence(
           (current.timezone === null && input.timezone === inheritedTimezone)) &&
         current.jitterMinutes === input.jitterMinutes);
     if (
+      input.frequency !== "manual" &&
       current &&
       !current.archivedAt &&
       current.enabled &&

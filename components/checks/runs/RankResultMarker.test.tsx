@@ -39,6 +39,14 @@ describe("UI-6 result markers", () => {
       expect(screen.queryByText("Cost remains unknown") !== null).toBe(cost === "unknown");
     },
   );
+  it("keeps evidence details accessible in a compact cell", () => {
+    render(
+      <RankResultMarker compact evidence={{ ...evidence, result: "recovered" }} position={7} />,
+    );
+    expect(screen.getByText("Recovered")).toBeVisible();
+    const trigger = screen.getByRole("button", { name: "Position 7, Recovered" });
+    expect(trigger).toHaveAccessibleDescription(/Original check:.*Cost remains unknown/);
+  });
   it("leaves unrelated legacy state untouched", () => {
     const { container } = render(
       <RankResultMarker evidence={{ ...evidence, result: null }} position={7} />,

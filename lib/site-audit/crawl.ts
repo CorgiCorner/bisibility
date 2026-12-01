@@ -1,5 +1,6 @@
 import { auditFailureMessage } from "./failure";
 import {
+  AuditOriginDeferredError,
   AuditRobotsDisallowedError,
   type AuditTransport,
   type CrawlBudget,
@@ -8,7 +9,9 @@ import {
   MAX_PAGE_BYTES,
   MAX_REQUESTS,
 } from "./fetch";
+import { URL_DISCOVERY_LIMITATION } from "./frontier";
 import { inspectHtml } from "./html";
+import { auditHttpStatuses } from "./issue-overview";
 import { auditRobotsPolicy } from "./robots";
 import type { SiteAuditPage, SiteAuditResult } from "./schema";
 import { auditTarget } from "./target";
@@ -55,11 +58,19 @@ export async function crawlSite(
   ];
   const robots = auditRobotsPolicy(target, budget, transport, limitations);
   budget.disallowed = robots.disallowed;
-  await robots.load(target.origin);
   const queue = [target.href];
   const seen = new Set<string>();
   const pages: SiteAuditPage[] = [];
+  let discoveryTruncated = false;
+  let originDeferred = false;
+  try {
+    await robots.load(target.origin);
+  } catch (error) {
+    if (!(error instanceof AuditOriginDeferredError)) throw error;
+    originDeferred = true;
+  }
   while (
+    !originDeferred &&
     queue.length &&
     pages.length < maxPages &&
     now() < budget.deadline &&
@@ -70,14 +81,22 @@ export async function crawlSite(
     seen.add(next);
     try {
       const fetched = await fetchAuditPage(new URL(next), budget, transport);
-      const { page, discovered } = inspectHtml(fetched, next);
+      const { page, discovered, discoveryTruncated: pageTruncated } = inspectHtml(fetched, next);
+      discoveryTruncated ||= pageTruncated;
       pages.push(page);
       seen.add(fetched.url);
       if (!robots.unavailable())
         for (const link of discovered) {
-          if (!seen.has(link) && queue.length < 200) queue.push(link);
+          if (!seen.has(link) && !queue.includes(link)) {
+            if (queue.length < 200) queue.push(link);
+            else discoveryTruncated = true;
+          }
         }
     } catch (error) {
+      if (error instanceof AuditOriginDeferredError) {
+        originDeferred = true;
+        break;
+      }
       if (error instanceof AuditRobotsDisallowedError) {
         const page = failedPage(next, error.message);
         page.finalUrl = error.url;
@@ -88,13 +107,12 @@ export async function crawlSite(
       pages.push(failedPage(next, auditFailureMessage(error)));
     }
   }
-  const failed = new Set(
-    pages
-      .filter((page) => page.status !== null && page.status >= 400 && page.status !== 429)
-      .map((page) => page.url),
-  );
+  const statuses = auditHttpStatuses(pages);
   for (const page of pages) {
-    const count = page.internalLinks.filter((link) => failed.has(link)).length;
+    const count = page.internalLinks.filter((link) => {
+      const status = statuses.get(link);
+      return status !== undefined && status >= 400 && status !== 429;
+    }).length;
     if (count)
       page.issues.push({
         code: "broken_internal_link",
@@ -102,12 +120,15 @@ export async function crawlSite(
         message: `${count} sampled internal links returned HTTP errors.`,
       });
   }
+  if (discoveryTruncated) limitations.push(URL_DISCOVERY_LIMITATION);
+  if (originDeferred)
+    limitations.push("The origin deferred further requests. Try the audit again later.");
   const stopReason =
-    now() >= budget.deadline
+    originDeferred || now() >= budget.deadline
       ? "time_limit"
       : budget.requests >= MAX_REQUESTS
         ? "request_limit"
-        : queue.length
+        : queue.length || discoveryTruncated
           ? "page_limit"
           : "finished";
   return {

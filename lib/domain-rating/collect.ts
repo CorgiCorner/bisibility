@@ -4,6 +4,9 @@ import "server-only";
 import { queueRequestUsageEvent } from "@/lib/analytics/request-usage-delivery";
 import { prisma } from "@/lib/db/prisma";
 import { normalizeDomain } from "@/lib/domains/normalize";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
+import { recordProviderConnectionUse } from "@/lib/providers/connection-usage";
 import { consumeProviderLimit } from "@/lib/providers/rate-limit";
 import { syncPauseSelection } from "@/lib/schedules/sync-pauses";
 import { resolveDomainRatingCredentials } from "./credentials";
@@ -88,6 +91,14 @@ async function collect(
     await prisma.domainRatingCheck.delete({ where });
     return "disabled";
   }
+  try {
+    await assertRequestAccess(projectId);
+  } catch (error) {
+    await prisma.domainRatingCheck.delete({ where });
+    if (!initial && isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return error.reason;
+    throw error;
+  }
   const active = await resolveDomainRatingCredentials(projectId, new Date());
   if (!active) {
     await prisma.domainRatingCheck.delete({ where });
@@ -125,10 +136,6 @@ async function collect(
     where,
     data: { rating, source: active.source, completedAt: new Date() },
   });
-  if (active.connectionId)
-    await prisma.providerConnection.updateMany({
-      where: { id: active.connectionId },
-      data: { lastUsedAt: now },
-    });
+  if (active.connectionId) await recordProviderConnectionUse(prisma, active.connectionId, now);
   return "succeeded";
 }

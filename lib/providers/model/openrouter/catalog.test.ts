@@ -16,13 +16,13 @@ describe("explicit catalog intersection", () => {
       capabilityVersion: CAPABILITY_VERSION,
       availability: "fixture_verified",
       maxOutputTokens: 4096,
-      temperature: true,
+      temperature: false,
       search: [{ mode: "openrouter_web_exa", countryHint: false, maxCalls: null }],
     });
     expect(result.models[0].text.fixtureRevision).toContain("synthetic");
   });
 
-  it.each(["no text", "no tokens", "duplicate", "alias", "missing limit"])(
+  it.each(["no text", "no tokens", "duplicate", "alias", "missing limit", "GPT-5.2"])(
     "excludes %s",
     (variant) => {
       const body = catalog();
@@ -32,6 +32,7 @@ describe("explicit catalog intersection", () => {
       if (variant === "duplicate") body.data.push(row);
       if (variant === "alias") row.id += ":online";
       if (variant === "missing limit") Object.assign(row, { top_provider: null });
+      if (variant === "GPT-5.2") row.id = "openai/gpt-5.2";
       expect(normalize(body).models).toEqual([]);
     },
   );

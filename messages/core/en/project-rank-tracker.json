@@ -44,15 +44,12 @@
       },
       "notices": {
         "connectProvider": "Choose a data source",
-        "failedDetail": "Some keyword positions could not be updated.",
-        "failedTitle": "Rank check failures in the last {days} days",
         "firstCheckDetail": "{count, plural, =0 {Add keywords to start rank tracking.} one {# keyword is ready for the first rank check.} other {# keywords are ready for the first rank check.}}",
         "firstCheckTitle": "No rankings yet",
         "migrationHoldDetail": "Rank checks cannot start until the migration hold is released.",
         "migrationHoldTitle": "Rank checks paused - migration hold.",
         "notRankedDetail": "Completed checks did not find these domains in the top 100 results.",
         "notRankedTitle": "No top-100 rankings found.",
-        "reviewCheckRuns": "Review check runs",
         "runningDetail": "Ranking data will appear after the running checks finish.",
         "runningTitle": "Rank checks are running.",
         "viewCheckRuns": "View check runs"
@@ -61,12 +58,13 @@
       "scheduleMixed": "{count, plural, one {# schedule} other {# schedules}}",
       "toolbar": {
         "addKeyword": "Add keyword",
+        "addOptions": "Add keyword options",
+        "display": "Display",
         "export": "Export",
-        "exportKeywords": "Export keywords",
         "filters": "Filters",
-        "import": "Import",
-        "importKeywords": "Import keywords",
-        "importOrExport": "Import or export"
+        "import": "Import keywords",
+        "moreActions": "More table actions",
+        "viewName": "View: {name}"
       }
     },
     "checks": {
@@ -309,10 +307,13 @@
       "general": "General organic results",
       "local": "Local Google results",
       "ai_overviews": "AI Overviews",
-      "new": "New",
-      "subject": "Business subject",
-      "chooseSubject": "Choose an assigned business",
-      "setupBusiness": "Manage businesses and assignments",
+      "new": "new",
+      "subject": "Business",
+      "chooseSubject": "Choose a business",
+      "setupBusiness": "Manage business locations",
+      "setupTitle": "Set up a business for Local results",
+      "setupDescription": "Add a business location and assign it to tracked keywords to see its Local Pack results.",
+      "unavailableTitle": "Local results unavailable",
       "period": "Comparison period",
       "days": "{days} days earlier",
       "asOfUtc": "Snapshot time (UTC)",
@@ -326,8 +327,8 @@
       "snapshot": "Snapshot: {date} UTC",
       "state": {
         "ready": "Local subject is ready.",
-        "missing": "Choose an explicit assigned business to read Local results.",
-        "invalid": "The Local subject is invalid. Choose it again.",
+        "missing": "Select a business to see its Local Pack results.",
+        "invalid": "Choose the business again.",
         "unavailable": "The selected business, identity or assignment is unavailable for this scope.",
         "capacity": "This Local scope exceeds the supported read capacity. Narrow the assignment."
       },
@@ -362,13 +363,12 @@
       "targetTimes": "Expand for target times",
       "neverObserved": "Never observed",
       "slot": "Business slot",
-      "observationAttempt": "Observation / latest attempt",
       "presence": "Local Pack presence",
       "attempt": {
-        "failed": "Latest attempt failed",
-        "running": "Latest attempt running",
-        "completed": "Latest attempt completed",
-        "unknown": "Latest attempt status unknown"
+        "failed": "Latest check failed",
+        "running": "Latest check running",
+        "completed": "Latest check completed",
+        "unknown": "Latest check status unknown"
       }
     },
     "localSummary": {
@@ -394,7 +394,7 @@
       "fresh": "Measured observations satisfy their captured freshness policies.",
       "scope": "Current active assignment cohort. Archived targets and paused markets are excluded; pausing checks alone keeps the target. Organic Local Pack slots only, excluding Maps, Local Finder and promoted or unclassified results.",
       "comparisonUnavailable": "Change is unavailable: an independent historical assignment cohort has not been retained.",
-      "definition": "Measurement definition",
+      "definition": "Check settings",
       "versions": "Identity revision: {identity}. Matcher: {matcher}.",
       "state": {
         "missing": "Choose an assigned business location to view Local results.",
@@ -445,6 +445,7 @@
       "locationCountries": "Countries",
       "locationRegions": "Regions and cities",
       "locationClear": "Clear location search",
+      "locationReset": "Reset to default location",
       "locationEmpty": "No matching locations",
       "locationLoading": "Searching locations",
       "refresh": "Refresh",

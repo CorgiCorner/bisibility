@@ -11,6 +11,7 @@ import { readModelPlayground } from "@/lib/model-playground/read";
 import type { ModelPlaygroundRuntime } from "@/lib/model-playground/runtime-contract";
 import { nativeComposer } from "@/lib/model-playground/server";
 import { createModelPlaygroundStore } from "@/lib/model-playground/store";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ModelTransportError } from "@/lib/providers/model/errors";
 import { z } from "zod";
 import { apiModelPlaygroundRuntime } from "./model-playground-runtime";
@@ -30,8 +31,13 @@ import type {
   ModelPlaygroundServiceFailure,
 } from "./model-playground-service";
 
+/** The shared transport mapping answers 403 activation_required with the activation copy. */
+const activationRequired = () => new OperationAccessDeniedError({ reason: "activation_required" });
+
 function refusal(error: unknown): ModelPlaygroundServiceFailure {
   if (error instanceof ProjectNotFoundError) return { kind: "not_found" };
+  if (error instanceof ModelAdmissionRefusal && error.reason === "activation_required")
+    throw activationRequired();
   if (error instanceof AuthorizationError) return { kind: "forbidden" };
   if (error instanceof ModelAdmissionRefusal)
     return { kind: error.reason === "access_denied" ? "forbidden" : "validation_failed" };
@@ -220,6 +226,8 @@ export const serverModelPlaygroundService: ModelPlaygroundService = {
           };
         case "access_denied":
           return { kind: "forbidden" as const };
+        case "activation_required":
+          throw activationRequired();
         case "feature_disabled":
         case "run_not_created":
         case "uncertain":

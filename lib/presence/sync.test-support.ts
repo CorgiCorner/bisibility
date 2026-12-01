@@ -37,7 +37,7 @@ const mocks = vi.hoisted(() => {
       urlPresenceChange: { create: vi.fn() },
       projectDefaults: { findUnique: vi.fn(), upsert: vi.fn() },
     },
-    provider: { createUrlInspectionSession: vi.fn(), inspectUrl: vi.fn() },
+    provider: { createUrlInspectionSession: vi.fn(), inspectUrl: vi.fn(), listSitemaps: vi.fn() },
     tx,
   };
 });

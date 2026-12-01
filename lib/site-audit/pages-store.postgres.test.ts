@@ -1,8 +1,12 @@
+import { getAgentReport, listAgentReportPage, listAgentReports } from "@/lib/agent-reports/service";
 import { makePublicId } from "@/lib/db/public-id-resources";
 import { closeoutPostgresFixture } from "@/lib/metering/history-closeout/postgres.test-fixture";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { inspectHtml } from "./html";
+import { readSiteAuditIssueOverview, readSiteAuditIssuePages } from "./issue-evidence";
 import { auditPageEvidence } from "./page-evidence";
 import { createCrawlStore, urlHash } from "./pages-store";
+import { purgeExpiredSiteAudits } from "./retention-purge";
 import type { SiteAuditPage } from "./schema";
 
 const fixtureState = vi.hoisted(() => ({ db: null as unknown }));
@@ -13,7 +17,13 @@ vi.mock("@/lib/db/prisma", () => ({
 }));
 
 import { failSiteAuditActivity } from "@/lib/temporal/site-audit-activities";
-import { cancelSiteAuditRun, createSiteAuditRun, resumeSiteAuditRun } from "./runs";
+import {
+  cancelSiteAuditRun,
+  createSiteAuditRun,
+  listSiteAuditRunPageSlice,
+  readSiteAuditRun,
+  resumeSiteAuditRun,
+} from "./runs";
 import { listSiteAudits, readSiteAudit } from "./service";
 
 const page: SiteAuditPage = {
@@ -39,13 +49,13 @@ const page: SiteAuditPage = {
 describe("site audit persisted page fencing", () => {
   let fixture: Awaited<ReturnType<typeof closeoutPostgresFixture>>;
   beforeAll(async () => {
-    fixture = await closeoutPostgresFixture({ schemaOnly: true });
+    fixture = await closeoutPostgresFixture();
     fixtureState.db = fixture.db;
   }, 180_000);
   afterAll(async () => {
     await fixture?.close();
   });
-  async function createRun() {
+  async function createRun(pageLimit = 15) {
     const report = await fixture.db.agentReport.create({
       data: {
         projectId: "normal",
@@ -62,13 +72,350 @@ describe("site audit persisted page fencing", () => {
         projectId: "normal",
         reportId: report.id,
         target: page.url,
-        requestedPages: 15,
-        budgetPages: 15,
+        requestedPages: pageLimit,
+        budgetPages: pageLimit,
         frontier: { create: { url: page.url, urlHash: urlHash(page.url), depth: 0 } },
       },
     });
     return { run, store: createCrawlStore(fixture.db) };
   }
+  it("caps unique frontier entries at twice the page allowance, including redirect aliases", async () => {
+    const { run, store } = await createRun(2);
+    const claim = await store.claim(run.id);
+    if (!("token" in claim)) throw new Error("Expected a claimed audit.");
+    const alias = "https://www.example.com/";
+    const first = "https://www.example.com/first";
+    const second = "https://www.example.com/second";
+    const omitted = "https://www.example.com/omitted";
+    expect(
+      await store.save({
+        claim,
+        entry: { url: page.url, depth: 0 },
+        page: { ...page, finalUrl: alias },
+        discovered: [page.url, alias, first, first, second, omitted],
+        requests: 2,
+      }),
+    ).toBe(true);
+    const frontier = await fixture.db.siteAuditFrontier.findMany({
+      where: { runId: run.id },
+      select: { url: true, state: true },
+    });
+    expect(frontier).toHaveLength(4);
+    expect(frontier).toEqual(
+      expect.arrayContaining([
+        { url: page.url, state: "done" },
+        { url: alias, state: "done" },
+        { url: first, state: "queued" },
+        { url: second, state: "queued" },
+      ]),
+    );
+    await store.finish(claim, "page_budget", 0);
+    const saved = await readSiteAudit("normal", run.publicId);
+    expect(saved?.result.limitations).toContain(
+      "The URL discovery limit was reached. This audit may not include every reachable page.",
+    );
+    expect(await readSiteAuditRun("normal", run.publicId)).toMatchObject({
+      discoveryLimited: true,
+    });
+  });
+
+  it("expires post-policy frontier, evidence, and summaries while preserving older reports", async () => {
+    const { db } = fixture;
+    const legacy = (await createRun()).run;
+    await db.instanceSetting.upsert({
+      where: { key: "siteAudit.worker" },
+      update: { value: "1" },
+      create: { key: "siteAudit.worker", value: "1" },
+    });
+    await db.instanceSetting.upsert({
+      where: { key: "siteAudit.retentionStartsAt" },
+      create: { key: "siteAudit.retentionStartsAt", value: "2026-01-01T00:00:00Z" },
+      update: { value: "2026-01-01T00:00:00Z" },
+    });
+    const saved = await createSiteAuditRun({
+      projectId: "normal",
+      actorId: null,
+      domain: "example.com",
+      target: page.url,
+      requestedPages: 2,
+    });
+    const run = await db.siteAuditRun.findUniqueOrThrow({ where: { publicId: saved.id } });
+    const store = createCrawlStore(db);
+    const claim = await store.claim(run.id);
+    if (!("token" in claim)) throw new Error("Expected a claimed audit.");
+    await store.save({
+      claim,
+      entry: { url: page.url, depth: 0 },
+      discovered: ["https://example.com/next"],
+      requests: 2,
+      page: {
+        ...page,
+        issues: [
+          { code: "missing_description", severity: "warning", message: "Missing description." },
+        ],
+      },
+    });
+    await store.finish(claim, "page_budget", 0);
+    const retention = await db.siteAuditRetention.findUniqueOrThrow({
+      where: { reportId: run.reportId },
+    });
+    if (!retention.detailsUntil || !retention.frontierUntil)
+      throw new Error("Expected expiry dates.");
+    expect(retention.detailsUntil.getTime() - retention.frontierUntil.getTime()).toBe(
+      23 * 86_400_000,
+    );
+    const expired = new Date(Date.now() - 1000);
+    await db.siteAuditRetention.update({
+      where: { reportId: run.reportId },
+      data: { frontierUntil: expired },
+    });
+    await expect(resumeSiteAuditRun("normal", saved.id, { actorId: null })).rejects.toThrow(
+      "resume window expired",
+    );
+    await purgeExpiredSiteAudits(db);
+    expect(await db.siteAuditFrontier.count({ where: { runId: run.id } })).toBe(0);
+    expect(await db.siteAuditPage.count({ where: { runId: run.id } })).toBe(1);
+    await db.siteAuditRetention.update({
+      where: { reportId: run.reportId },
+      data: { detailsUntil: expired },
+    });
+    expect(await listSiteAuditRunPageSlice("normal", saved.id, 0)).toEqual({
+      pages: [],
+      next: null,
+    });
+    expect(await readSiteAudit("normal", saved.id)).toMatchObject({
+      result: { pages: [], detailsExpiredAt: expired.toISOString(), summary: { pages: 1 } },
+      run: { resumeExpired: true },
+    });
+    await purgeExpiredSiteAudits(db);
+    expect(await db.siteAuditPage.count({ where: { runId: run.id } })).toBe(0);
+    const stored = await db.agentReport.findUniqueOrThrow({ where: { id: run.reportId } });
+    expect(stored.body).toMatchObject({ pages: [], detailsExpiredAt: expired.toISOString() });
+    expect((await readSiteAuditIssueOverview("normal", saved.id))?.groups).toContainEqual({
+      rule: "missing_description",
+      count: 1,
+    });
+    await db.siteAuditRetention.update({
+      where: { reportId: run.reportId },
+      data: { summaryUntil: expired },
+    });
+    expect(await readSiteAuditRun("normal", saved.id)).toBeNull();
+    expect(await listSiteAuditRunPageSlice("normal", saved.id, 0)).toBeNull();
+    expect(await listAgentReports({ projectId: "normal" })).not.toContainEqual(
+      expect.objectContaining({ id: saved.id }),
+    );
+    expect((await listAgentReportPage({ projectId: "normal" })).reports).not.toContainEqual(
+      expect.objectContaining({ id: saved.id }),
+    );
+    await purgeExpiredSiteAudits(db);
+    await purgeExpiredSiteAudits(db);
+    expect(await db.agentReport.findUnique({ where: { id: run.reportId } })).toBeNull();
+    expect(await db.agentReport.findUnique({ where: { id: legacy.reportId } })).toBeTruthy();
+    await db.instanceSetting.delete({ where: { key: "siteAudit.retentionStartsAt" } });
+  });
+
+  it("expires a legacy paused run before its retention schedule is repaired", async () => {
+    const { db } = fixture;
+    const { run } = await createRun();
+    const pausedAt = new Date(Date.now() - 8 * 86_400_000);
+    await db.siteAuditRun.update({
+      where: { id: run.id },
+      data: { state: "paused", updatedAt: pausedAt, lastHeartbeatAt: pausedAt },
+    });
+    await db.siteAuditRetention.create({ data: { reportId: run.reportId } });
+    await expect(resumeSiteAuditRun("normal", run.publicId, { actorId: null })).rejects.toThrow(
+      "resume window expired",
+    );
+    await expect(
+      cancelSiteAuditRun("normal", run.publicId, { actorId: null }),
+    ).resolves.toMatchObject({
+      state: "paused",
+      resumeExpired: true,
+    });
+    expect(await readSiteAuditRun("normal", run.publicId)).toMatchObject({ resumeExpired: true });
+  });
+
+  it("sets expiry at the database when an older worker stops an enrolled audit", async () => {
+    const { db } = fixture;
+    const { run } = await createRun();
+    await db.siteAuditRetention.create({ data: { reportId: run.reportId } });
+    await db.siteAuditPage.create({
+      data: {
+        runId: run.id,
+        ordinal: 1,
+        urlHash: urlHash(page.url),
+        facts: {
+          ...page,
+          issues: [
+            { code: "missing_description", severity: "warning", message: "Missing description." },
+          ],
+        },
+      },
+    });
+    const stoppedAt = new Date(Date.now() - 31 * 86_400_000);
+    await db.siteAuditRun.update({
+      where: { id: run.id },
+      data: {
+        state: "stopped",
+        stopReason: "page_budget",
+        completedAt: stoppedAt,
+        pagesCrawled: 1,
+      },
+    });
+    expect(await listSiteAuditRunPageSlice("normal", run.publicId, 0)).toEqual({
+      pages: [],
+      next: null,
+    });
+    expect(await readSiteAuditRun("normal", run.publicId)).toMatchObject({ resumeExpired: true });
+
+    const { run: expired } = await createRun();
+    await db.siteAuditRetention.create({ data: { reportId: expired.reportId } });
+    await db.siteAuditRun.update({
+      where: { id: expired.id },
+      data: { state: "complete", completedAt: new Date(Date.now() - 370 * 86_400_000) },
+    });
+    expect(await readSiteAuditRun("normal", expired.publicId)).toBeNull();
+    expect(await getAgentReport({ projectId: "normal", reportId: expired.publicId })).toBeNull();
+    expect((await listAgentReportPage({ projectId: "normal" })).reports).not.toContainEqual(
+      expect.objectContaining({ id: expired.publicId }),
+    );
+    await purgeExpiredSiteAudits(db);
+    expect(await db.siteAuditPage.count({ where: { runId: run.id } })).toBe(0);
+    expect(await readSiteAuditIssueOverview("normal", run.publicId)).toMatchObject({
+      groups: [{ rule: "missing_description", count: 1 }],
+    });
+  });
+
+  it("leaves legacy issue totals unavailable when a previous purge deleted some pages", async () => {
+    const { db } = fixture;
+    const { run } = await createRun();
+    await db.siteAuditRetention.create({ data: { reportId: run.reportId } });
+    await db.siteAuditPage.create({
+      data: { runId: run.id, ordinal: 2, urlHash: urlHash(page.url), facts: page },
+    });
+    await db.siteAuditRun.update({
+      where: { id: run.id },
+      data: {
+        state: "complete",
+        completedAt: new Date(Date.now() - 31 * 86_400_000),
+        pagesCrawled: 2,
+      },
+    });
+    await purgeExpiredSiteAudits(db);
+    expect(await readSiteAuditIssueOverview("normal", run.publicId)).toBeNull();
+  });
+
+  it("redacts HTTP evidence when an older worker marks a recheck as purged", async () => {
+    const { db } = fixture;
+    const expiredAt = new Date(Date.now() - 1000);
+    const report = await db.agentReport.create({
+      data: {
+        projectId: "normal",
+        publicId: makePublicId("agr"),
+        kind: "site_audit_recheck",
+        title: "Site audit recheck",
+        body: { state: "fixed", observedStatus: 200, targets: [] },
+        provenance: {},
+        siteAuditRetention: { create: { detailsUntil: expiredAt } },
+      },
+    });
+    await db.siteAuditRetention.update({
+      where: { reportId: report.id },
+      data: { detailsUntil: null, detailsPurgedAt: expiredAt },
+    });
+    const stored = await db.agentReport.findUniqueOrThrow({ where: { id: report.id } });
+    expect(stored.body).toEqual({ state: "fixed", targets: [] });
+  });
+
+  it("removes recheck HTTP evidence from the report projection and then from storage", async () => {
+    const { db } = fixture;
+    const report = await db.agentReport.create({
+      data: {
+        projectId: "normal",
+        publicId: makePublicId("agr"),
+        kind: "site_audit_recheck",
+        title: "Site audit recheck",
+        body: { state: "fixed", observedStatus: 200, targets: [{ url: page.url }] },
+        provenance: { recheck: { pageUrl: page.url } },
+        siteAuditRetention: { create: { detailsUntil: new Date(Date.now() - 1000) } },
+      },
+    });
+    const projected = await getAgentReport({ projectId: "normal", reportId: report.publicId });
+    expect(projected?.body).toEqual({ state: "fixed", targets: [] });
+    expect(projected?.provenance).toEqual({});
+    await purgeExpiredSiteAudits(db);
+    const stored = await db.agentReport.findUniqueOrThrow({ where: { id: report.id } });
+    expect(stored.body).toEqual(projected?.body);
+    expect(stored.provenance).toEqual({});
+  });
+  it("recounts the frontier after an older worker writes a page during rollout", async () => {
+    const { run, store } = await createRun(3);
+    const claim = await store.claim(run.id);
+    if (!("token" in claim)) throw new Error("Expected a claimed audit.");
+    const next = "https://example.com/next";
+    await store.save({
+      claim,
+      entry: { url: page.url, depth: 0 },
+      page,
+      discovered: [next],
+      requests: 1,
+    });
+    await fixture.db.$transaction(async (tx) => {
+      await tx.siteAuditFrontier.createMany({
+        data: ["old-a", "old-b"].map((slug) => {
+          const url = `https://example.com/${slug}`;
+          return { runId: run.id, url, urlHash: urlHash(url), depth: 1 };
+        }),
+      });
+      await tx.siteAuditRun.update({
+        where: { id: run.id },
+        data: { pagesCrawled: { increment: 1 } },
+      });
+    });
+    expect(
+      await store.save({
+        claim,
+        entry: { url: next, depth: 1 },
+        page: { ...page, url: next, finalUrl: next },
+        discovered: Array.from({ length: 3 }, (_, i) => `https://example.com/new-${i}`),
+        requests: 1,
+      }),
+    ).toBe(true);
+    expect(await fixture.db.siteAuditFrontier.count({ where: { runId: run.id } })).toBe(6);
+    expect(
+      await fixture.db.siteAuditRun.findUniqueOrThrow({ where: { id: run.id } }),
+    ).toMatchObject({ frontierEntries: 6, frontierCountedThrough: 3, discoveryLimited: true });
+  });
+
+  it("preserves the discovery stop when HTML parsing omitted reachable URLs", async () => {
+    const { run, store } = await createRun(1000);
+    const claim = await store.claim(run.id);
+    if (!("token" in claim)) throw new Error("Expected a claimed audit.");
+    const inspected = inspectHtml(
+      {
+        html: Array.from({ length: 201 }, (_, index) => `<a href="/p${index}">Link</a>`).join(""),
+        url: page.url,
+        status: 200,
+        headers: new Headers({ "content-type": "text/html" }),
+        responseTimeMs: 1,
+      },
+      page.url,
+    );
+    expect(inspected.discovered).toHaveLength(200);
+    expect(inspected.discoveryTruncated).toBe(true);
+    await expect(
+      store.save({ claim, entry: { url: page.url, depth: 0 }, requests: 1, ...inspected }),
+    ).resolves.toBe(true);
+    await expect(store.finish(claim, "finished", 0)).resolves.toMatchObject({
+      state: "stopped",
+      stopReason: "discovery_limit",
+    });
+    await cancelSiteAuditRun("normal", run.publicId, { actorId: null });
+    expect(await readSiteAuditRun("normal", run.publicId)).toMatchObject({
+      state: "stopped",
+      stopReason: "discovery_limit",
+    });
+  });
   it("commits the page and frontier once even if the activity replays", async () => {
     const { run, store } = await createRun();
     const claim = await store.claim(run.id);
@@ -177,10 +524,11 @@ describe("site audit persisted page fencing", () => {
     if (!("token" in claim)) throw new Error("run was not claimed");
     const destination = "https://www.example.com/";
     const missing = "https://www.example.com/missing";
+    const finalMissing = "https://www.example.com/unavailable";
     await store.save({
       claim,
       entry: { url: page.url, depth: 0 },
-      page: { ...page, finalUrl: destination, internalLinks: [missing] },
+      page: { ...page, finalUrl: destination, internalLinks: [missing, finalMissing] },
       discovered: [destination, missing],
       requests: 1,
     });
@@ -188,7 +536,7 @@ describe("site audit persisted page fencing", () => {
     await store.save({
       claim,
       entry: { url: missing, depth: 1 },
-      page: { ...page, url: missing, finalUrl: missing, status: 404 },
+      page: { ...page, url: missing, finalUrl: finalMissing, status: 404 },
       discovered: [],
       requests: 1,
     });
@@ -198,7 +546,12 @@ describe("site audit persisted page fencing", () => {
       summary: { pages: 2, warnings: 1 },
       pages: [
         expect.objectContaining({
-          issues: [expect.objectContaining({ code: "broken_internal_link" })],
+          issues: [
+            expect.objectContaining({
+              code: "broken_internal_link",
+              message: "2 sampled internal links returned HTTP errors.",
+            }),
+          ],
         }),
         expect.anything(),
       ],
@@ -211,6 +564,75 @@ describe("site audit persisted page fencing", () => {
       result: { summary: { pages: 2, warnings: 1 } },
     });
     expect(await readSiteAudit("rollback", run.publicId)).toBeNull();
+    expect(
+      await readSiteAuditIssuePages({
+        projectId: "normal",
+        publicId: run.publicId,
+        issue: "broken_internal_link",
+        after: 0,
+      }),
+    ).toMatchObject({
+      pages: [
+        {
+          page: { url: page.url },
+          brokenLinks: [
+            { url: missing, status: 404 },
+            { url: finalMissing, status: 404 },
+          ],
+        },
+      ],
+    });
+  });
+  it("materializes distinct issue groups across the run and pages by ordinal", async () => {
+    const { run, store } = await createRun();
+    const claim = await store.claim(run.id);
+    if (!("token" in claim)) throw new Error("run was not claimed");
+    const error = { code: "http_error", severity: "error", message: "HTTP 404" };
+    await fixture.db.siteAuditPage.createMany({
+      data: Array.from({ length: 17 }, (_, index) => {
+        const url = `https://example.com/missing-${index}`;
+        return {
+          runId: run.id,
+          ordinal: index + 1,
+          urlHash: urlHash(url),
+          facts: { ...page, url, finalUrl: url, status: 404, issues: [error, error] },
+        };
+      }),
+    });
+    await store.finish(claim, "finished", 0);
+    expect(await readSiteAuditIssueOverview("normal", run.publicId)).toEqual({
+      fetched: 17,
+      unavailable: 0,
+      blocked: 0,
+      groups: [{ rule: "http_404", count: 17 }],
+    });
+    expect(await readSiteAuditIssueOverview("rollback", run.publicId)).toBeNull();
+    const scope = { projectId: "normal", publicId: run.publicId, issue: "http_404" } as const;
+    const first = await readSiteAuditIssuePages({ ...scope, after: 0 });
+    expect(first?.pages).toHaveLength(15);
+    expect(first?.next).toBe(15);
+    const last = await readSiteAuditIssuePages({ ...scope, after: 15 });
+    expect(last?.pages.map(({ page }) => page.url)).toEqual([
+      "https://example.com/missing-15",
+      "https://example.com/missing-16",
+    ]);
+    expect(last?.next).toBeNull();
+    const { body } = await fixture.db.agentReport.findUniqueOrThrow({
+      where: { id: run.reportId },
+      select: { body: true },
+    });
+    const { completedAt } = body as { completedAt: string };
+    expect(await readSiteAuditIssueOverview("normal", run.publicId, completedAt)).not.toBeNull();
+    expect(
+      await readSiteAuditIssuePages({ ...scope, expectedAt: "2000-01-01T00:00:00.000Z", after: 0 }),
+    ).toBeNull();
+    await fixture.db.siteAuditRun.update({
+      where: { id: run.id },
+      data: { state: "running", generation: { increment: 1 } },
+    });
+    expect(
+      await readSiteAuditIssuePages({ ...scope, expectedAt: completedAt, after: 0 }),
+    ).toBeNull();
   });
   it.each(["cancel", "fail"])("retains saved report pages after %s", async (operation) => {
     const { run, store } = await createRun();

@@ -1,4 +1,6 @@
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { AuthorizationError } from "@/lib/auth/authorize";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -176,4 +178,21 @@ it.each([
 ])("loads the duration catalog explicitly for %s", async (locale, cacheDuration) => {
   mocks.locale.mockResolvedValue({ locale });
   expect(await getPromptResearchPage("prj_public")).toMatchObject({ cacheDuration });
+});
+
+it("returns the activation detail when research is refused for activation", async () => {
+  mocks.lookup.mockRejectedValueOnce(
+    new OperationAccessDeniedError({ reason: "activation_required" }),
+  );
+  await expect(
+    lookupPromptResearchAction("prj_public", {
+      keyword: "rank tracker",
+      max_cost_cents: 50,
+      estimate_only: true,
+    }),
+  ).resolves.toEqual({
+    ok: false,
+    reason: "activation_required",
+    message: ACTIVATION_REQUIRED_DETAIL,
+  });
 });

@@ -2,6 +2,8 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { normalizeGa4PropertyId } from "@/lib/providers/analytics/property-id";
 import { addDays, dateFromKey, dateKey, diffDays } from "@/lib/search-insights/dates";
 import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
@@ -25,7 +27,7 @@ export type EnsureImportOptions = {
 };
 
 export type EnsureImportResult = {
-  status: "queued" | "exists" | "unavailable";
+  status: "queued" | "exists" | "unavailable" | "activation_required";
 };
 
 /**
@@ -148,6 +150,7 @@ export async function ensureSearchInsightsImport(
   const input = importProperty(rawInput);
   let status: "exists" | "queued";
   try {
+    await assertRequestAccess(input.projectId);
     await prisma.searchAnalyticsImport.create({
       data: {
         projectId: input.projectId,
@@ -158,6 +161,7 @@ export async function ensureSearchInsightsImport(
     });
     return { status: "queued" };
   } catch (error) {
+    if (isActivationRequiredError(error)) return { status: "activation_required" };
     if (!isUniqueViolation(error)) {
       console.error("[search-insights] import row could not be created", {
         error,
@@ -199,7 +203,8 @@ export async function ensureSearchInsightsImport(
 // owns the eventual engine start.
 export async function queueSearchInsightsImport(input: EnsureImportInput) {
   try {
-    await ensureSearchInsightsImport(input, { rearm: true });
+    const result = await ensureSearchInsightsImport(input, { rearm: true });
+    if (result.status === "activation_required") return result;
   } catch (error) {
     console.error("[search-insights] import could not be queued", {
       error,

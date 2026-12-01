@@ -1,10 +1,12 @@
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { ProjectReadOnlyTooltip } from "@/components/shell/ProjectWriteModeNotices";
 import { Button } from "@/components/ui/Button";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
-import type { ProviderConsumerStatuses, ProviderTestResult } from "@/lib/integrations/types";
+import type { ProviderConsumerStatuses } from "@/lib/integrations/types";
 import { type ProjectRef, searchConsolePath } from "@/lib/routing/app-path";
 import { useTranslations } from "next-intl";
 import { ProviderSyncFailureAlert } from "./ProviderSyncFailureAlert";
+import type { ProviderSyncResult } from "./useProviderTrafficSync";
 
 type Props = {
   canSync: boolean;
@@ -13,9 +15,11 @@ type Props = {
   projectRef?: ProjectRef;
   readOnly: boolean;
   statuses: ProviderConsumerStatuses;
+  /** Set after an activation refusal; the same sync would be refused again. */
+  syncBlocked?: boolean;
   syncFailure?: { consecutiveFailures: number; errorClass: string; since: string };
   syncPending: boolean;
-  syncResult: ProviderTestResult | null;
+  syncResult: ProviderSyncResult | null;
   timeZone: string;
 };
 
@@ -95,7 +99,7 @@ export function ProviderConsumerRows(props: Readonly<Props>) {
         {props.canSync ? (
           <ProjectReadOnlyTooltip className="mt-auto inline-flex pt-3">
             <Button
-              disabled={props.readOnly || props.syncPending}
+              disabled={props.readOnly || props.syncPending || props.syncBlocked === true}
               onClick={props.onSync}
               size="sm"
               style={consumerActionStyle}
@@ -125,6 +129,11 @@ export function ProviderConsumerRows(props: Readonly<Props>) {
             </strong>{" "}
             {props.syncResult.message}
           </p>
+        ) : null}
+        {props.syncResult?.activationRequired ? (
+          <div className="mt-2">
+            <ActivationAction />
+          </div>
         ) : null}
       </fieldset>
     </div>

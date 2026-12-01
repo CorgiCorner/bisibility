@@ -214,7 +214,7 @@ export function useKeywordAiOverviewColumns(
     const keyword = kept.find((column) => column.id === "keyword");
     const schedule = kept.find((column) => column.id === "frequency");
     const lastChecked = kept.find((column) => column.id === "lastChecked");
-    return [device, keyword, schedule, overview, domain, citedPage, lastChecked].filter(
+    return [keyword, overview, domain, citedPage, device, schedule, lastChecked].filter(
       (column): column is DataTableColumn<KeywordRow> => Boolean(column),
     );
   }, [columnT, columns, facts, t]);

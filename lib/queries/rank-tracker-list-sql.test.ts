@@ -1,3 +1,4 @@
+import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { defaultRankTrackerQueryState } from "@/lib/keywords/rank-tracker-query";
 import { RANK_TRACKER_SORT_FIELDS } from "@/lib/keywords/rank-tracker-query-types";
 import { describe, expect, it } from "vitest";
@@ -28,6 +29,7 @@ describe("rank tracker list SQL", () => {
     const { sql } = rendered({
       ...defaultRankTrackerQueryState,
       filters: {
+        ...emptyKeywordFilters,
         change: "down",
         contains: "rank",
         intents: ["commercial"],

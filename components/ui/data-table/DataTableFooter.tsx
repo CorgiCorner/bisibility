@@ -8,6 +8,7 @@ import { CaretRightIcon as CaretRight } from "@phosphor-icons/react/dist/csr/Car
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { dataTableFooterHeight } from "./data-table-density";
+import { tableFooterTextClassName } from "./data-table-styles";
 import type { DataTablePagination } from "./data-table-types";
 
 type DataTableFooterProps = {
@@ -18,6 +19,28 @@ type DataTableFooterProps = {
   pagination?: DataTablePagination | null;
   rowCount: number;
 };
+
+export function TableFooter({
+  children,
+  className,
+}: Readonly<{
+  children: ReactNode;
+  className?: string;
+}>) {
+  return (
+    <div
+      className={cn(
+        "flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border bg-bg-elev px-4 py-2.5",
+        tableFooterTextClassName,
+        className,
+      )}
+      data-testid="data-table-footer"
+      style={{ minHeight: dataTableFooterHeight }}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function DataTableFooter({
   footerStart,
@@ -37,18 +60,9 @@ export function DataTableFooter({
     ? [...new Set([...pagination.pageSizeOptions, pagination.pageSize])]
     : [];
   return (
-    <div
-      className={cn(
-        "sticky left-0 z-10 flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border bg-bg-elev px-4 py-2.5",
-        layout === "fill" && "bottom-0 mt-auto",
-      )}
-      data-testid="data-table-footer"
-      style={{ minHeight: dataTableFooterHeight }}
-    >
+    <TableFooter className={cn("sticky left-0 z-10", layout === "fill" && "bottom-0 mt-auto")}>
       {footerStart !== undefined ? (
-        <div className="min-w-0 flex-1 basis-full text-[12px] text-fg-muted sm:basis-auto">
-          {footerStart}
-        </div>
+        <div className="min-w-0 flex-1 basis-full sm:basis-auto">{footerStart}</div>
       ) : null}
       {pagination ? (
         <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-x-4 gap-y-2">
@@ -66,7 +80,7 @@ export function DataTableFooter({
             triggerClassName="border-0 bg-transparent px-0 font-sans tabular-nums"
             value={String(pagination.pageSize)}
           />
-          <span className="whitespace-nowrap font-sans tabular-nums text-[12px] text-fg-muted">
+          <span className="whitespace-nowrap">
             {t("pageRange", { end, start, total: rowCount })}
           </span>
           <div className="flex gap-1">
@@ -95,6 +109,6 @@ export function DataTableFooter({
           </div>
         </div>
       ) : null}
-    </div>
+    </TableFooter>
   );
 }

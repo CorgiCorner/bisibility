@@ -12,6 +12,10 @@ const mocks = vi.hoisted(() => ({
   overview: vi.fn(),
   health: vi.fn(),
   competitors: vi.fn(),
+  activation: vi.fn(async () => null),
+}));
+vi.mock("@/components/shell/DashboardActivationExtension", () => ({
+  renderDashboardActivationExtension: mocks.activation,
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/audit", () => ({ writeAuditFailure: vi.fn() }));
@@ -48,7 +52,9 @@ async function readData() {
   const page = await DashboardPage({
     params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
   });
-  const data = page.props.children.props.children.props.children;
+  // The first child of the messages provider is the dashboard data boundary; the activation slot follows it.
+  const [content] = [page.props.children.props.children].flat();
+  const data = content.props.children;
   return data.type(data.props);
 }
 const personal = () => ({
@@ -161,4 +167,18 @@ it("leaves an unresolved explicit comparison scoped unavailable without any aggr
   expect(result.props.personal.comparison.state).toBe("unavailable");
   expect(mocks.overview).not.toHaveBeenCalled();
   expect(mocks.competitors).not.toHaveBeenCalled();
+});
+
+it("places the activation slot after the dashboard content, so the setup is seen first", async () => {
+  const page = await DashboardPage({
+    params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
+  });
+  const children = [page.props.children.props.children].flat().filter(Boolean);
+  expect(children).toHaveLength(2);
+  const slot = children[1].props.children;
+  await slot.type(slot.props);
+  expect(mocks.activation).toHaveBeenCalledWith({
+    locale: "en",
+    projectRef: "prj_abcdefghijklmnopqrstuvwx",
+  });
 });

@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { effectiveInspectionMode } from "@/lib/presence/budget-mode";
 import {
   assertInspectionReservationCurrent,
@@ -62,6 +63,7 @@ async function markAuth(error: unknown, selected: Connection, projectId: string)
 
 export async function listSearchIndexSitemaps(projectId: string) {
   const selected = await connectionForProject(projectId);
+  await assertRequestAccess(projectId);
   try {
     return {
       property: selected.property,
@@ -77,6 +79,7 @@ export async function getSearchIndexSitemap(projectId: string, path: string) {
   searchIndexSitemapPathSchema.parse(path);
   const selected = await connectionForProject(projectId);
   assertGscPropertyUrl(selected.property, path);
+  await assertRequestAccess(projectId);
   try {
     return {
       property: selected.property,
@@ -123,6 +126,7 @@ export async function inspectSearchIndexUrls(
       }),
     ),
   ];
+  await assertRequestAccess(projectId);
   const defaults = await prisma.projectDefaults.findUnique({ where: { projectId } });
   const mode = effectiveInspectionMode(defaults?.inspectionBudgetMode);
   const accountKey = propertyQuotaKey(selected.property);

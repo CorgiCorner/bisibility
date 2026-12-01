@@ -6,7 +6,7 @@ import type { LensLocationOption } from "@/lib/keywords/lens-model";
 import type { MarketContextValue } from "@/lib/markets/market-context-value";
 import { asMarketRef } from "@/lib/routing/app-path";
 import { routerMock } from "@/tests/next-navigation";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { KeywordsScopeControls, KeywordsScopeLocationSelect } from "./KeywordsScopeControls";
@@ -53,7 +53,7 @@ describe("KeywordsScopeControls", () => {
   });
 
   it("hides location selectors in a market and leaves them enabled at project level", () => {
-    const { rerender } = render(
+    const { container, rerender } = render(
       <ScopeSurfaces market={{ locationId: "loc_us", ref: asMarketRef("pmkt_us") }} />,
     );
 
@@ -61,12 +61,9 @@ describe("KeywordsScopeControls", () => {
 
     rerender(<ScopeSurfaces market={null} />);
 
-    const selectors = screen.getAllByLabelText("Location scope");
-    expect(selectors).toHaveLength(2);
-    expect(selectors.some((selector) => selector.closest("[class~='lg:hidden']"))).toBe(true);
-    selectors.forEach((selector) => {
-      expect(selector).toBeEnabled();
-    });
+    expect(within(container).getByLabelText("Location scope")).toBeEnabled();
+    const drawer = within(screen.getByRole("dialog"));
+    expect(drawer.getByLabelText("Location scope")).toBeEnabled();
   });
 
   it("wraps location and device controls so they do not overlap on narrow widths", () => {

@@ -27,6 +27,7 @@ vi.mock("@/i18n/document-locale.server", () => ({
 vi.mock("@/components/settings/shell/SettingsShell", () => ({
   SettingsShell: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }));
+vi.mock("@/lib/actions/altered-results", () => ({ setRestoreAlteredSerpResults: vi.fn() }));
 vi.mock("@/lib/actions/cloud", () => ({ exportCloudImportPackage: vi.fn() }));
 vi.mock("@/lib/actions/project-write-mode", () => ({
   cancelMigration: vi.fn(),

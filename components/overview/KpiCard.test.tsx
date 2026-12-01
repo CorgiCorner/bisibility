@@ -143,11 +143,33 @@ describe("KpiCard", () => {
     expect(screen.queryByText("+0.0pp")).not.toBeInTheDocument();
   });
 
-  it("links a failed first-check state to check runs", () => {
+  it("links all three failed first-check statuses to the same run detail", () => {
+    const runPublicId = "rcr_abcdefghijklmnopqrstuvwx";
+    const ids = ["averagePosition", "inTop10", "visibility"] as const;
+    renderKpi(
+      ids.map((id) => (
+        <KpiCard
+          delta={{ kind: "firstCheckFailed", runPublicId }}
+          deltaTone="negative"
+          id={id}
+          key={id}
+          projectRef="prj_example"
+          value={null}
+        />
+      )),
+    );
+
+    const links = screen.getAllByRole("link", { name: "first check failed" });
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", `/app/prj_example/runs/rank-checks/${runPublicId}`);
+    }
+  });
+
+  it("shows a failed first-check status without a link when no run was found", () => {
     renderKpi(
       <KpiCard
         delta={{ kind: "firstCheckFailed" }}
-        deltaAction="check_runs"
         deltaTone="negative"
         id="visibility"
         projectRef="prj_example"
@@ -155,10 +177,8 @@ describe("KpiCard", () => {
       />,
     );
 
-    expect(screen.getByRole("link", { name: "first check failed" })).toHaveAttribute(
-      "href",
-      "/app/prj_example/runs",
-    );
+    expect(screen.getByText("first check failed")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "first check failed" })).not.toBeInTheDocument();
   });
 
   it("uses the configured non-English locale for reordered ICU text and numeric formatting", () => {

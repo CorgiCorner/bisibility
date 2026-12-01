@@ -30,6 +30,7 @@ const ACTIVE_TOOLSETS = [
   "rank-history",
   "saved-keywords",
   "saved-views",
+  "schedules",
   "signals",
   "sitemaps",
   "system",

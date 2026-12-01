@@ -1,4 +1,5 @@
 "use client";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { recurringCentsUsd, recurringUsdCents } from "@/lib/local-monitor-recurring/cost";
@@ -20,6 +21,11 @@ type Preview = Extract<
   Awaited<ReturnType<typeof previewRecurringMonitorAction>>,
   { kind: "ready" }
 >;
+function failureCopy(result: { kind: string; reason?: string }) {
+  return result.kind === "unavailable" && result.reason === "activation_required"
+    ? ("activationRequired" as const)
+    : ("unavailable" as const);
+}
 export function MonitorRecurringSchedule({
   projectId,
   monitorId,
@@ -40,7 +46,7 @@ export function MonitorRecurringSchedule({
   });
   const [preview, setPreview] = useState<Preview | null>(null),
     [pending, setPending] = useState(false),
-    [error, setError] = useState(false);
+    [error, setError] = useState<false | "unavailable" | "activationRequired">(false);
   const state = query.data;
   async function review(values: RecurringFormValues) {
     if (!state) return;
@@ -65,9 +71,9 @@ export function MonitorRecurringSchedule({
         idempotencyKey: crypto.randomUUID(),
       });
       if (result.kind === "ready") setPreview(result);
-      else setError(true);
+      else setError(failureCopy(result));
     } catch {
-      setError(true);
+      setError("unavailable");
     } finally {
       setPending(false);
     }
@@ -79,14 +85,17 @@ export function MonitorRecurringSchedule({
     try {
       const result = await approveRecurringMonitorAction(preview.command);
       if (result.kind !== "saved") {
-        setError(true);
+        const copy = failureCopy(result);
+        // Approving again would meet the same activation refusal.
+        if (copy === "activationRequired") setPreview(null);
+        setError(copy);
         return;
       }
       setPreview(null);
       await query.refetch();
       router.refresh();
     } catch {
-      setError(true);
+      setError("unavailable");
     } finally {
       setPending(false);
     }
@@ -102,14 +111,14 @@ export function MonitorRecurringSchedule({
         idempotencyKey: crypto.randomUUID(),
       });
       if (result.kind !== "saved") {
-        setError(true);
+        setError("unavailable");
         return;
       }
       setPreview(null);
       await query.refetch();
       router.refresh();
     } catch {
-      setError(true);
+      setError("unavailable");
     } finally {
       setPending(false);
     }
@@ -199,9 +208,10 @@ export function MonitorRecurringSchedule({
       ) : null}
       {error ? (
         <p role="alert" className="text-sm text-red-text">
-          {t("unavailable")}
+          {t(error)}
         </p>
       ) : null}
+      {error === "activationRequired" ? <ActivationAction size="input" /> : null}
     </Card>
   );
 }

@@ -35,7 +35,10 @@ export const runSelectionSpecSchema = z.discriminatedUnion("kind", [
   z
     .object({
       kind: z.literal(SELECTION_KINDS[2]),
-      query: rankTrackerExportQuerySchema,
+      query: rankTrackerExportQuerySchema.refine(
+        ({ filters }) => filters.measurementResult === "any",
+        "Use explicit keyword IDs for a measurement result selection.",
+      ),
       v: z.literal(1),
     })
     .strict(),

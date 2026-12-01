@@ -255,6 +255,7 @@
       },
       "unified": {
         "syncSaveFailed": "No se pudo guardar la programación de sincronización.",
+        "syncActivationRequired": "Para activar esta sincronización se necesita un plan de pago. Activa un plan de pago para activarla. Los datos ya importados siguen disponibles.",
         "inspectionSettings": "Ajustes de inspección de URL",
         "checks": "Comprobaciones",
         "data_sync": "Sincronización de datos",
@@ -296,6 +297,12 @@
         "dataSyncArchive": "Esta sincronización de datos no se puede archivar.",
         "dataSyncUnsupported": "Esta sincronización de datos aún no se puede activar o pausar por proyecto ({syncKind}).",
         "kindRequired": "Se necesita el tipo de sincronización de datos.",
+        "mcpAiPaymentReview": "Revisa y acepta la cotización del pago recurrente de esta programación de IA en la aplicación web.",
+        "mcpInvalidChange": "Usa los campos admitidos por este tipo de programación e indica un cambio válido.",
+        "mcpStateOnly": "Esta sincronización de datos solo admite cambios a activa o pausada.",
+        "mcpLocalState": "Usa la versión actual del monitor para pausar o archivar esta programación. Revisa la reactivación en la aplicación web.",
+        "mcpReviewRequired": "Llama a preview_schedule_change con los mismos argumentos y vuelve a intentarlo con review.preview_token, review.expected_revision y review.window_start.",
+        "mcpReviewStale": "Vuelve a llamar a preview_schedule_change con los mismos argumentos y reintenta con los nuevos valores de review.preview_token, review.expected_revision y review.window_start.",
         "notFound": "No se encontró la programación.",
         "projectRequired": "Se necesita un id de proyecto para cambiar esta programación.",
         "transition": "Restaura una programación archivada a pausada antes de activarla."

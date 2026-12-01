@@ -8,6 +8,8 @@ import { providerRecoveryScope } from "./scope";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { attemptDimensions, recoveryAttempts } from "./attempts";
 import type { OnRecoveryEnqueued } from "./enqueue-contract";
 import { recoveryStartDecision } from "./predicate";
@@ -23,7 +25,10 @@ export async function enqueueWaitingRecovery(
 ) {
   if (!recoverySwitches().capture) return 0;
   await tx.$queryRaw`SELECT id FROM rank_checks WHERE id=${rankCheckId} FOR UPDATE`;
-  const check = await tx.rankCheck.findUnique({ where: { id: rankCheckId } });
+  const check = await tx.rankCheck.findUnique({
+    where: { id: rankCheckId },
+    include: { keyword: { select: { projectId: true } } },
+  });
   if (!check) return 0;
   const candidates = await tx.providerRecoveryCandidate.findMany({
     where: { ...providerRecoveryScope(), rankCheckId },
@@ -71,6 +76,20 @@ export async function enqueueWaitingRecovery(
       now,
     );
     if (decision !== "enqueue") continue;
+    try {
+      await assertRequestAccessInTransaction(
+        tx,
+        attempt.operation.providerDispatchIdentity?.projectId ?? check.keyword.projectId,
+      );
+    } catch (error) {
+      if (!isOperationAccessDeniedError(error) || error.reason !== "activation_required")
+        throw error;
+      await tx.providerOperationEvidence.updateMany({
+        where: { operationPk: candidate.operationPk, recoveryState: "waiting_for_attempt_end" },
+        data: { recoveryReason: error.reason },
+      });
+      continue;
+    }
     const accountingOnly = check.status === "completed";
     const created = await tx.providerRecoveryIntent.createMany({
       data: {
@@ -94,7 +113,12 @@ export async function enqueueWaitingRecovery(
         operationPk: candidate.operationPk,
         recoveryState: "scheduled",
       },
-      update: { recoveryState: "scheduled" },
+      update: {
+        recoveryState: "scheduled",
+        ...(attempt.operation.providerOperationEvidence?.recoveryReason === "activation_required"
+          ? { recoveryReason: null }
+          : {}),
+      },
     });
     const intent = await tx.providerRecoveryIntent.findUniqueOrThrow({
       where: { candidateId: candidate.id },

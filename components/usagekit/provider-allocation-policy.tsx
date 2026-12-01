@@ -5,6 +5,12 @@ import type {
   ProviderFeedbackSubject,
 } from "@/components/usagekit/provider-feedback";
 import { centsFromUsd, usdInput } from "@/components/usagekit/provider-feedback";
+import {
+  centsToCreditMillis,
+  creditMillisToCents,
+  formatExactCredits,
+  parseCreditCount,
+} from "@/lib/format/credit-count";
 import { formatQuantity } from "@usagekit/core";
 import type { ProviderAction } from "@usagekit/react";
 import type {
@@ -16,7 +22,8 @@ import type {
 import { parseProviderDecimal } from "@usagekit/views";
 import type { FocusEventHandler, FormEventHandler, ReactNode, Ref } from "react";
 export type AllocationInputPolicy = {
-  denomination?: "native" | "dollars";
+  denomination?: "native" | "dollars" | "credits";
+  locale?: string;
   /** Empty input clears the limit and replaces the separate unlimited toggle. */
   blank?: "unlimited";
   /** Maximum input decimals. Native storage precision is checked independently. */
@@ -35,6 +42,8 @@ export function allocationDisplay(
   row: ProviderAllocationRow,
   policy?: AllocationInputPolicy,
 ): string {
+  if (policy?.denomination === "credits")
+    return formatExactCredits(centsToCreditMillis(text), policy.locale, false);
   if (policy?.denomination !== "dollars" || !["cents", "customer_cents"].includes(row.unit))
     return text;
   const dollars = usdInput(text);
@@ -66,9 +75,19 @@ export function allocationInput(
     policy.precision ??
     (dollar ? 2 : row.unit === "cents" || row.unit === "customer_cents" ? 4 : 18);
   if (!Number.isInteger(precision) || precision < 0 || precision > 18) return fail("policy");
-  if (!/^\d+(\.\d+)?$/.test(text.trim())) return fail("decimal");
-  if ((text.trim().split(".")[1]?.length ?? 0) > precision) return fail("precision");
-  const native = dollar ? centsFromUsd(text.trim(), precision) : text.trim();
+  let native: string | null;
+  if (policy.denomination === "credits") {
+    try {
+      const exact = creditMillisToCents(parseCreditCount(text, policy.locale));
+      native = exact.replace(/\.0+$/, "");
+    } catch {
+      return fail("decimal");
+    }
+  } else {
+    if (!/^\d+(\.\d+)?$/.test(text.trim())) return fail("decimal");
+    if ((text.trim().split(".")[1]?.length ?? 0) > precision) return fail("precision");
+    native = dollar ? centsFromUsd(text.trim(), precision) : text.trim();
+  }
   if (native === null) return fail("storage");
   const parsed = parseProviderDecimal(native, row.unit, policy.nativePrecision);
   if (parsed.outcome !== "valid") return fail("storage");

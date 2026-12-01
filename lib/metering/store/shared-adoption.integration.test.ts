@@ -1,10 +1,16 @@
+import {
+  createPrismaPostgresDriver,
+  createPostgresStore as createSharedPostgresStore,
+} from "@usagekit/store-postgres";
 import { expect, test } from "vitest";
 import { saveBudget } from "./budgets";
 import { Prisma, transactions } from "./host-sql";
 import { createPostgresStore } from "./index";
 import { operationsReader } from "./operations";
-import { bound, request } from "./test-data";
+import { appendReceipt } from "./records";
+import { bound, receipt, request } from "./test-data";
 import { fixture } from "./test-fixture";
+import { utcPostgresDriver } from "./timestamp-policy";
 
 const query = {
   scope: { kind: "namespace" as const, namespace: "test" },
@@ -28,7 +34,12 @@ test("existing native cursors and shared cursors continue in both directions aft
         return operationsReader(f.clock, metadata.value)(sql, input);
       });
     const native = await nativePage(query);
-    const shared = await f.store.listOperations(query);
+    const upstream = await createSharedPostgresStore({
+      driver: utcPostgresDriver(createPrismaPostgresDriver(f.client()), f.schema),
+      schema: f.schema,
+      clock: f.clock,
+    });
+    const shared = await upstream.listOperations(query);
     expect(shared).toEqual(native);
     expect(native.nextCursor).toBeTruthy();
     f.clock.advance(1000);
@@ -40,6 +51,70 @@ test("existing native cursors and shared cursors continue in both directions aft
     expect(second.nextCursor).toBeUndefined();
     expect(second.asOf).toBe(native.asOf);
     expect(second.watermark).toBe(native.watermark);
+  } finally {
+    await f.close();
+  }
+});
+
+test("lists a project's receipts in sequence with a fixed query count", async () => {
+  const f = await fixture();
+  try {
+    const groupQuery = {
+      ...query,
+      scope: { kind: "group" as const, namespace: "test", group: "project" },
+      limit: 4,
+    };
+    const initial = await f.store.listOperations(groupQuery);
+    expect(initial.operations).toEqual([]);
+
+    for (const id of ["a-empty", "b-corrected", "c-single", "d-lookahead", "other"]) {
+      const input = request(id);
+      const reserved = await f.store.reserve({
+        ...input,
+        scope: { ...input.scope, group: id === "other" ? "other" : "project" },
+      });
+      if (reserved.outcome !== "reserved") throw new Error("Fixture reservation failed");
+      if (id === "a-empty") continue;
+      await transactions(f.client(), f.schema, f.counters).write(async (sql) => {
+        const first = { ...receipt(), id: `${id}-original` };
+        if (id === "b-corrected") {
+          await appendReceipt(
+            sql,
+            reserved.operation,
+            { ...receipt(), id: `${id}-correction`, supersedes: first.id },
+            1,
+          );
+        }
+        await appendReceipt(sql, reserved.operation, first, 0);
+      });
+    }
+
+    const statements = f.counters.statements;
+    const first = await f.store.listOperations({ ...groupQuery, limit: 3 });
+    expect(f.counters.statements - statements).toBeLessThanOrEqual(5);
+    expect(
+      first.operations.map(({ operationId, receipts }) => [
+        operationId,
+        receipts.map(({ id }) => id),
+      ]),
+    ).toEqual([
+      ["a-empty", []],
+      ["b-corrected", ["b-corrected-original", "b-corrected-correction"]],
+      ["c-single", ["c-single-original"]],
+    ]);
+    expect(first.nextCursor).toBeDefined();
+    const next = await f.store.listOperations({
+      ...groupQuery,
+      limit: 3,
+      cursor: first.nextCursor,
+    });
+    expect(
+      next.operations.map(({ operationId, receipts }) => [
+        operationId,
+        receipts.map(({ id }) => id),
+      ]),
+    ).toEqual([["d-lookahead", ["d-lookahead-original"]]]);
+    expect(next.nextCursor).toBeUndefined();
   } finally {
     await f.close();
   }

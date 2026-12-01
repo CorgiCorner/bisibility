@@ -13,6 +13,7 @@ export function comparisonRankInput(snapshot: FrozenComparison, tag?: string): S
     domain: snapshot.domain,
     depth: snapshot.depth ?? comparisonDepth,
     stopOnMatch: false,
+    ...(snapshot.restoreAlteredSerpResults === false ? { restoreAlteredSerpResults: false } : {}),
     ...(tag ? { tag } : {}),
   };
 }

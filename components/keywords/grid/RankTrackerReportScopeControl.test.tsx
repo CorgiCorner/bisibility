@@ -1,6 +1,7 @@
 import { DateDisplayProvider } from "@/components/dates/DateFormatProvider";
 import { ProjectRankTrackerMessages } from "@/components/rank-tracker/ProjectRankTrackerMessages";
 import type { LocalDashboardContext } from "@/lib/dashboard-local/model";
+import { localFixtureSelection } from "@/lib/dashboard-local/test-fixtures";
 import { defaultRankTrackerQueryState } from "@/lib/keywords/rank-tracker-query";
 import { appPath } from "@/lib/routing/app-path";
 import { routerMock, setNavigationState } from "@/tests/next-navigation";
@@ -16,6 +17,7 @@ function renderScope(
   state: LocalDashboardContext["state"],
   view: "general" | "local" | "ai_overviews" = "local",
   asOf: string | null = null,
+  choices: LocalDashboardContext["choices"] = [],
 ) {
   return render(
     <ProjectRankTrackerMessages>
@@ -30,7 +32,7 @@ function renderScope(
           basePath={appPath(project, "m", "pmkt_abcdefghijklmnopqrstuvwx", "rank-tracker")}
           localSetupHref={setupHref}
           local={{
-            context: { state, choices: [], selection: null },
+            context: { state, choices, selection: null },
             facts: [],
             summary: null,
             unsupportedFilters: false,
@@ -48,9 +50,10 @@ describe("Local scope recovery", () => {
       const fetch = vi.spyOn(globalThis, "fetch");
       try {
         renderScope(state);
-        expect(
-          screen.getByRole("link", { name: "Manage businesses and assignments" }),
-        ).toHaveAttribute("href", setupHref);
+        expect(screen.getByRole("link", { name: "Manage business locations" })).toHaveAttribute(
+          "href",
+          setupHref,
+        );
         expect(screen.getByRole("status")).toBeInTheDocument();
         expect(fetch).not.toHaveBeenCalled();
       } finally {
@@ -62,8 +65,23 @@ describe("Local scope recovery", () => {
   it.each(["general", "local"] as const)("does not show a recovery action for ready %s", (view) => {
     renderScope("ready", view);
     expect(
-      screen.queryByRole("link", { name: "Manage businesses and assignments" }),
+      screen.queryByRole("link", { name: "Manage business locations" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("puts setup in the business picker when there are assignments", async () => {
+    renderScope("missing", "local", null, [{ label: "Cafe", selection: localFixtureSelection }]);
+    const user = userEvent.setup();
+    expect(screen.queryByRole("button", { name: "Comparison period" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Snapshot time/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Business" }));
+    expect(screen.getByRole("menuitem", { name: "Manage business locations" })).toHaveAttribute(
+      "href",
+      setupHref,
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Cafe" }));
+    const url = new URL(routerMock.push.mock.calls.at(-1)?.[0], "https://example.test");
+    expect(JSON.parse(url.searchParams.get("localSubject") ?? "")).toEqual(localFixtureSelection);
   });
 });
 
@@ -179,13 +197,16 @@ describe("Snapshot calendar", () => {
     const user = userEvent.setup();
     await user.tab();
     await user.tab();
-    expect(screen.getByRole("button", { name: "Comparison period" })).toHaveFocus();
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("at least 7 days earlier");
-    await user.tab();
-    expect(screen.getByRole("button", { name: /Snapshot time \(UTC\)/ })).toHaveFocus();
+    const date = screen.getByRole("button", { name: /Snapshot time \(UTC\)/ });
+    expect(date).toHaveFocus();
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
       "The table uses your current keyword list",
     );
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Comparison period" })).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("at least 7 days earlier");
+    await user.tab({ shift: true });
+    expect(date).toHaveFocus();
     await user.keyboard("{Enter}");
     expect(screen.getByRole("dialog", { name: /Snapshot time \(UTC\)/ })).toBeInTheDocument();
     expect(routerMock.push).not.toHaveBeenCalled();
@@ -218,6 +239,6 @@ describe("AI Overviews scope", () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "View" }));
     expect(screen.getByRole("menuitem", { name: /AI Overviews/ })).toBeInTheDocument();
-    expect(screen.getByText("New")).toBeInTheDocument();
+    expect(screen.getByText("new")).toHaveClass("bg-accent-soft", "text-accent-text");
   });
 });

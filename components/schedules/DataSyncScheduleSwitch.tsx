@@ -1,5 +1,6 @@
 "use client";
 
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Button } from "@/components/ui/Button";
 import { Switch } from "@/components/ui/Switch";
@@ -30,22 +31,24 @@ export function DataSyncScheduleSwitch({
   const { readOnly } = useProjectWriteMode();
   const [enabled, setEnabled] = useOptimistic(schedule.state === "active");
   const [pending, startTransition] = useTransition();
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"activation" | "save" | null>(null);
   // Background inspection off (or a fixed limit of 0) stops Page indexing regardless of this
   // switch. The budget is changed in its own setting, never silently from here.
   const budgetOff = schedule.state_reason === "inspection_budget_off";
-  const disabled = !canUpdate || readOnly || pending || !saveState || budgetOff;
+  // A refused activation stays refused until the plan changes, so the switch is not offered again.
+  const disabled =
+    !canUpdate || readOnly || pending || !saveState || budgetOff || failed === "activation";
 
   function change(next: boolean) {
     if (disabled || !saveState) return;
-    setFailed(false);
+    setFailed(null);
     startTransition(async () => {
       setEnabled(next);
       try {
         await saveState({ enabled: next, projectId, syncKind: schedule.sync_kind });
         startTransition(() => router.refresh());
-      } catch {
-        setFailed(true);
+      } catch (error) {
+        setFailed(isActivationRefusal(error) ? "activation" : "save");
       }
     });
   }
@@ -67,11 +70,28 @@ export function DataSyncScheduleSwitch({
           {t("unified.inspectionSettings")}
         </Button>
       ) : null}
-      {failed ? (
+      {failed === "save" ? (
         <span role="alert" className="text-xs text-fg">
           {t("unified.syncSaveFailed")}
         </span>
       ) : null}
+      {failed === "activation" ? (
+        <>
+          <span role="alert" className="max-w-[260px] text-right text-xs text-fg">
+            {t("unified.syncActivationRequired")}
+          </span>
+          <ActivationAction size="xs" />
+        </>
+      ) : null}
     </div>
+  );
+}
+
+function isActivationRefusal(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "activation_required"
   );
 }

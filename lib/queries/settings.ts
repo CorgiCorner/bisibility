@@ -176,6 +176,7 @@ export async function getSettings(projectId: string, options: { dateFormat?: Dat
         ? (rateContexts.get(providerRateContextKey(primarySerp.id, "rank_check")) ??
           LIST_PROVIDER_RATE_CONTEXT)
         : LIST_PROVIDER_RATE_CONTEXT,
+      { restoreAlteredSerpResults: fullProject.restoreAlteredSerpResults },
     ) ?? 0;
   const completedMonthChecks = monthChecks.filter((check) => check.status === "completed");
   const capCents = await rankCheckBudgetCapCents(project.id);
@@ -274,6 +275,7 @@ export async function getSettings(projectId: string, options: { dateFormat?: Dat
         rateContexts,
         providerAvailability,
         sourceUsage,
+        fullProject.restoreAlteredSerpResults,
       ),
       hasProvider: primarySerp != null,
       onPaceCents: projectedMonthlySpendCents(spentCents, now),

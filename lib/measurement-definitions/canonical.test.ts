@@ -224,6 +224,15 @@ describe("persisted measurement definition proof", () => {
   it("retains timestamps in byte comparisons", () => {
     expect(sameDefinitionBytes(new Date(0), new Date(1))).toBe(false);
   });
+  it("changes the definition when restored altered results is turned off", () => {
+    const source = definitionSourceFixture();
+    const changed = structuredClone(source);
+    changed.policy.restoreAlteredSerpResults = false;
+    expect(definitionSourceSchema.parse(changed).policy.restoreAlteredSerpResults).toBe(false);
+    expect(definitionFingerprint(source)).not.toBe(definitionFingerprint(changed));
+    expect(currentHeadMatches(definitionHeadFixture(source), changed)).toBe(false);
+  });
+
   it("includes the emitted schedule isDefault key in the canonical hash", () => {
     const source = assignedDefinitionSourceFixture();
     const changed = structuredClone(source);

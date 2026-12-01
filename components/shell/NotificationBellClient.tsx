@@ -2,6 +2,7 @@
 
 import { Popup as Popover } from "@/components/ui/Popup";
 import { Tabs } from "@/components/ui/Tabs";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useToast } from "@/components/ui/toast-context";
 import {
   type NotificationTransport,
@@ -110,6 +111,11 @@ function NotificationBellView({
   const [open, setOpen] = useState(defaultOpen);
   const [autoFocus, setAutoFocus] = useState(false);
   const unreadCount = unreadCountForFeed(feed, readIds, allReadAt);
+  const items = feed.items.filter((item) => !item.withdrawnAt);
+  const recentItems = [...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4);
+  const emptyState = (
+    <div className="px-4 py-8 text-center text-xs text-fg-muted">{t("empty")}</div>
+  );
 
   function close() {
     setOpen(false);
@@ -149,31 +155,53 @@ function NotificationBellView({
   }
 
   return (
-    <span className="relative flex-none">
-      <button
-        aria-controls={open ? "notification-bell-menu" : undefined}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-label={t("title")}
-        className={[
-          "grid h-9 w-9 place-items-center rounded-control p-0 text-fg-muted transition-colors hover:bg-bg-sunken hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid",
-          open ? "bg-bg-sunken" : "",
-        ].join(" ")}
-        ref={setAnchorEl}
-        onClick={(event) => {
-          setAutoFocus(event.detail === 0);
-          setOpen(true);
-        }}
-        title={t("title")}
-        type="button"
+    <>
+      <Tooltip
+        content={
+          <div className="max-h-[calc(100dvh-96px)] w-80 max-w-[calc(100vw-64px)] overflow-y-auto">
+            {recentItems.length > 0
+              ? recentItems.map((item) => (
+                  <NotificationRow
+                    item={item}
+                    key={item.id}
+                    timeZone={timeZone}
+                    unread={isUnread(item, readIds, allReadAt)}
+                  />
+                ))
+              : emptyState}
+          </div>
+        }
+        disabled={open}
+        hoverOnly
+        interactive
+        placement="bottom-end"
+        tone="surface"
+        wrapperClassName="flex-none"
       >
-        <Bell aria-hidden size={17} weight="regular" />
-        {unreadCount > 0 ? (
-          <span className="absolute right-1.5 top-[5px] grid h-[15px] min-w-[15px] place-items-center rounded-full border-[1.5px] border-bg bg-accent-solid px-[3px] font-sans tabular-nums text-[9px] font-semibold leading-none text-accent-on-solid">
-            {unreadCount}
-          </span>
-        ) : null}
-      </button>
+        <button
+          aria-controls={open ? "notification-bell-menu" : undefined}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          aria-label={t("title")}
+          className={[
+            "grid h-9 w-9 place-items-center rounded-control p-0 text-fg-muted transition-colors hover:bg-bg-sunken hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid",
+            open ? "bg-bg-sunken" : "",
+          ].join(" ")}
+          ref={setAnchorEl}
+          onClick={(event) => {
+            setAutoFocus(event.detail === 0);
+            setOpen(true);
+          }}
+          type="button"
+        >
+          <Bell aria-hidden size={17} weight="regular" />
+          {unreadCount > 0 ? (
+            <span className="absolute right-1.5 top-[5px] grid h-[15px] min-w-[15px] place-items-center rounded-full border-[1.5px] border-bg bg-accent-solid px-[3px] font-sans tabular-nums text-[9px] font-semibold leading-none text-accent-on-solid">
+              {unreadCount}
+            </span>
+          ) : null}
+        </button>
+      </Tooltip>
       <Popover
         anchorEl={anchorEl}
         align="end"
@@ -239,26 +267,24 @@ function NotificationBellView({
               }}
               isUnread={(item) => isUnread(item, readIds, allReadAt)}
             />
-          ) : feed.items.some((item) => !item.withdrawnAt) ? (
-            feed.items
-              .filter((item) => !item.withdrawnAt)
-              .map((item) => (
-                <NotificationRow
-                  item={item}
-                  timeZone={timeZone}
-                  key={item.id}
-                  onNavigate={() => {
-                    markItemRead(item);
-                    close();
-                  }}
-                  unread={isUnread(item, readIds, allReadAt)}
-                />
-              ))
+          ) : items.length > 0 ? (
+            items.map((item) => (
+              <NotificationRow
+                item={item}
+                timeZone={timeZone}
+                key={item.id}
+                onNavigate={() => {
+                  markItemRead(item);
+                  close();
+                }}
+                unread={isUnread(item, readIds, allReadAt)}
+              />
+            ))
           ) : (
-            <div className="px-4 py-8 text-center text-xs text-fg-muted">{t("empty")}</div>
+            emptyState
           )}
         </div>
       </Popover>
-    </span>
+    </>
   );
 }

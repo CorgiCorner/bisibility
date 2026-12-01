@@ -68,11 +68,31 @@ export async function verifyMeteringProjectIndex(client, schema) {
     throw new Error("SQL-owned metering project index does not match its migration contract.");
 }
 
+/** Stage 2 of the schedule column retirement: the compatibility columns and their partial index are gone. */
+export async function verifyRetiredScheduleColumns(client, schema) {
+  const { rows } = await client.query(`
+    SELECT table_name AS "table", column_name AS "name"
+    FROM information_schema.columns
+    WHERE table_schema = $1 AND (
+      (table_name = 'check_schedules' AND column_name = 'isDefault') OR
+      (table_name = 'projects' AND column_name IN ('domainRatingEnabled', 'sitemapMonitoringEnabled'))
+    )
+    UNION ALL
+    SELECT tablename AS "table", indexname AS "name" FROM pg_catalog.pg_indexes
+    WHERE schemaname = $1 AND tablename = 'check_schedules'
+      AND indexname = 'check_schedules_one_default_per_project'
+    ORDER BY 1, 2
+  `, [schema]);
+  if (rows.length !== 0)
+    throw new Error("Retired schedule columns are still present after their drop migration.");
+}
+
 export async function verifyMigrationDiff(env, {
   createClient = (connectionString) => new pg.Client({ connectionString }),
   verifyAdditional = verifyAdditionalMigrationConstraints,
   verifyIncidentIndex = verifyProviderIncidentIndex,
   verifyProjectIndex = verifyMeteringProjectIndex,
+  verifyScheduleColumns = verifyRetiredScheduleColumns,
   capture = spawnSync,
 } = {}) {
   const schema = new URL(env.DIRECT_URL).searchParams.get("schema") || "public";
@@ -82,6 +102,7 @@ export async function verifyMigrationDiff(env, {
     await client.connect();
     // Validate SQL-owned objects even when introspection would report no drift.
     expectedScript = await verifyAdditional(client, schema);
+    await verifyScheduleColumns(client, schema);
     await verifyIncidentIndex(client, schema);
     await verifyProjectIndex(client, schema);
   } finally {

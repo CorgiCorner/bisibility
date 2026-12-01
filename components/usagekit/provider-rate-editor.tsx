@@ -28,6 +28,7 @@ export function ProviderRateEditor({
   action: guardedAction,
   labels: custom,
   feedbackLabels,
+  locale,
 }: {
   connection: ProviderConnection;
   /** Omit for explicit-data presentation; panels supply current evidence or null. */
@@ -36,6 +37,7 @@ export function ProviderRateEditor({
   labels?: Partial<ProviderRateLabels>;
   /** Status, funding and recovery copy shared with the other provider blocks. */
   feedbackLabels?: Partial<ProviderFeedbackLabels>;
+  locale?: string;
 }) {
   const labels = { ...providerRateLabels, ...custom };
   const feedback = { ...providerFeedbackLabels, ...feedbackLabels };
@@ -70,6 +72,7 @@ export function ProviderRateEditor({
           action={action}
           labels={labels}
           feedback={feedback}
+          locale={locale}
         />
       ))}
     </ul>
@@ -104,6 +107,7 @@ export function ProviderRatePanel({
   connectionId,
   labels,
   feedbackLabels,
+  locale,
   evidenceAvailable = true,
   canEdit = true,
   onReload,
@@ -111,6 +115,7 @@ export function ProviderRatePanel({
   connectionId: string;
   labels?: Partial<ProviderRateLabels>;
   feedbackLabels?: Partial<ProviderFeedbackLabels>;
+  locale?: string;
   evidenceAvailable?: boolean;
   canEdit?: boolean;
   /** Runs first on every explicit reload, such as reverifying the host's access grant. */
@@ -152,6 +157,7 @@ export function ProviderRatePanel({
         />
       )}
       <ProviderRateEditor
+        locale={locale}
         key={result.editorEpoch}
         connection={result.editorData.connection}
         evidence={evidenceAvailable ? (result.evidence?.connection ?? null) : null}

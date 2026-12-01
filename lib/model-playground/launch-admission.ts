@@ -1,3 +1,4 @@
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/operations/access-error";
 import type { ModelRunConsent } from "./admission";
 import { admitModelRun } from "./admission";
 import { readModelPaymentQuote } from "./admission-storage";
@@ -49,6 +50,9 @@ export async function admitAndCreateModelRun(
       kind: "uncertain" as const,
       message: "Run status is uncertain. Reconnect to check the saved run before trying again.",
     };
+  // Paid coverage can end between the launch gate and admission; the answer stays the activation one.
+  if (admitted.kind === "not_dispatched" && admitted.reason === "activation_required")
+    return { kind: "activation_required" as const, message: ACTIVATION_REQUIRED_DETAIL };
   if (admitted.kind === "not_dispatched")
     return {
       kind: "not_dispatched" as const,

@@ -42,18 +42,9 @@ describe("actual Rank Tracker automatic grouping and scope dispatch", () => {
     }));
     mocks.local.mockResolvedValue({ mode: "flat-server" });
   });
-  it.each([
-    { markets: [] },
-    { markets: [{ id: "one", status: "active" as const }] },
-    {
-      markets: [
-        { id: "one", status: "active" as const },
-        { id: "two", status: "active" as const },
-      ],
-    },
-  ])("dispatches the real automatic grouping with markets %j", async ({ markets }) => {
-    const result = await loadRankTrackerPageList(project, query(), markets);
-    const grouped = markets.length > 1,
+  it.each([0, 1, 2])("dispatches the real automatic grouping with %i markets", async (count) => {
+    const result = await loadRankTrackerPageList(project, query(), count);
+    const grouped = count > 1,
       selected = grouped ? mocks.grouped : mocks.flat;
     expect(result.mode).toBe(grouped ? "grouped-server" : "flat-server");
     expect(result.query.reportScope).toEqual(scope);
@@ -67,33 +58,37 @@ describe("actual Rank Tracker automatic grouping and scope dispatch", () => {
     expect(mocks.options).toHaveBeenCalledWith(localFixtureAsOf, 28);
     expect(mocks.local).not.toHaveBeenCalled();
   });
+  it("uses a flat table when the URL or saved view selects one market", async () => {
+    const requested = {
+      ...query(),
+      grouped: true,
+      lens: { device: "all" as const, locationId: "US" },
+    };
+    const result = await loadRankTrackerPageList(project, requested, 3, { explicitGrouping: true });
+
+    expect(result.mode).toBe("flat-server");
+    expect(result.query).toMatchObject({ grouped: false, lens: requested.lens });
+    expect(mocks.grouped).not.toHaveBeenCalled();
+  });
   it("preserves an explicit grouping choice without markets", async () => {
-    const result = await loadRankTrackerPageList(project, { ...query(), grouped: true }, [], {
+    const result = await loadRankTrackerPageList(project, { ...query(), grouped: true }, 0, {
       explicitGrouping: true,
     });
     expect(result.mode).toBe("grouped-server");
     expect(mocks.grouped).toHaveBeenCalledOnce();
   });
-  it.each([
-    { markets: [] },
-    {
-      markets: [
-        { id: "one", status: "active" as const },
-        { id: "two", status: "active" as const },
-      ],
-    },
-  ])(
-    "Local follows the same automatic grouping with markets %j and never requests the General list",
-    async ({ markets }) => {
+  it.each([0, 2])(
+    "Local follows the same automatic grouping with %i markets and never requests the General list",
+    async (count) => {
       const requested = {
         ...query(),
         reportScope: { ...scope, view: "local" as const, subject: localFixtureSelection },
       };
-      await loadRankTrackerPageList(project, requested, markets);
+      await loadRankTrackerPageList(project, requested, count);
       expect(mocks.local).toHaveBeenCalledWith(
         project,
         expect.objectContaining({
-          grouped: markets.length > 1,
+          grouped: count > 1,
           reportScope: requested.reportScope,
         }),
         expect.objectContaining({ asOf: localFixtureAsOf }),

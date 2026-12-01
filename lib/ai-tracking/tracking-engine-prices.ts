@@ -12,8 +12,8 @@ import {
 } from "@/lib/ai-tracking/tracking-engines";
 
 /**
- * Local price bound for one engine. Model API needs a network rate card, and a stale
- * bound is not an estimate, so both return null instead of a price.
+ * Local price bound for one engine. Model API needs a network rate card, so it returns
+ * null instead of a price.
  */
 export function trackingEngineEstimateUsd(engine: string, now = Date.now()): number | null {
   if (!trackingPromptEngines().includes(engine as TrackingEngine)) return null;

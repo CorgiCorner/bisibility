@@ -5,7 +5,13 @@ import {
 } from "@/lib/providers/model/transport.test-support";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openAIModelProvider } from "./adapter";
-import { context, input, observer, plainFixture, searchFixture } from "./adapter.test-support";
+import {
+  context,
+  input,
+  lunaPlainFixture,
+  lunaSearchFixture,
+  observer,
+} from "./adapter.test-support";
 import { searchCall, source } from "./evidence.test-support";
 
 vi.mock("@/lib/providers/rate-limit", () => ({
@@ -29,14 +35,14 @@ const cases = [
   { name: "duplicate output ids", changes: { output: [searchCall([]), searchCall([])] } },
   {
     name: "contradictory totals",
-    changes: { usage: { ...plainFixture().usage, total_tokens: 999 } },
+    changes: { usage: { ...lunaPlainFixture().usage, total_tokens: 999 } },
     usage: { inputTokens: null, outputTokens: null, cacheReadInputTokens: 20 },
   },
   {
     name: "contradictory cache",
     changes: {
       usage: {
-        ...plainFixture().usage,
+        ...lunaPlainFixture().usage,
         input_tokens_details: { cached_tokens: 80, cache_write_tokens: 30 },
       },
     },
@@ -46,7 +52,7 @@ const cases = [
     name: "contradictory reasoning",
     changes: {
       usage: {
-        ...plainFixture().usage,
+        ...lunaPlainFixture().usage,
         output_tokens_details: { reasoning_tokens: 41 },
       },
     },
@@ -56,7 +62,7 @@ const cases = [
     name: "contradictory TTL",
     changes: {
       usage: {
-        ...plainFixture().usage,
+        ...lunaPlainFixture().usage,
         input_tokens_details: {
           cache_write_tokens: 30,
           cache_write_tokens_details: { ttl_12h_tokens: 1, ttl_30m_tokens: 1 },
@@ -74,7 +80,7 @@ const cases = [
     name,
     changes: {
       usage: {
-        ...plainFixture().usage,
+        ...lunaPlainFixture().usage,
         input_tokens_details: {
           cached_tokens,
           cache_write_tokens,
@@ -93,7 +99,7 @@ const cases = [
     name: "bounded measured TTL subsets",
     changes: {
       usage: {
-        ...plainFixture().usage,
+        ...lunaPlainFixture().usage,
         input_tokens_details: {
           cached_tokens: 20,
           cache_write_tokens: 30,
@@ -111,7 +117,7 @@ const cases = [
   },
   {
     name: "malformed usage field",
-    changes: { usage: { ...plainFixture().usage, input_tokens: -1 } },
+    changes: { usage: { ...lunaPlainFixture().usage, input_tokens: -1 } },
     usage: { inputTokens: null, outputTokens: 40 },
   },
   {
@@ -124,7 +130,7 @@ const cases = [
     changes: {
       output: [
         {
-          ...plainFixture().output[0],
+          ...lunaPlainFixture().output[0],
           content: [
             {
               type: "output_text",
@@ -155,7 +161,7 @@ describe.each(["in_progress", "queued", "cancelled"])("unsettled %s response", (
     fetchMock.mockResolvedValueOnce(
       json(
         JSON.stringify({
-          ...plainFixture(),
+          ...lunaPlainFixture(),
           status,
           ...testCase.changes,
           tool_usage: { web_search: { num_requests: 3 } },
@@ -168,7 +174,7 @@ describe.each(["in_progress", "queued", "cancelled"])("unsettled %s response", (
       failure: "accounting_unknown",
       answer: null,
       citations: [],
-      actualModelId: testCase.name === "unknown model" ? null : plainFixture().model,
+      actualModelId: testCase.name === "unknown model" ? null : lunaPlainFixture().model,
       citationTotals: { total: null, omitted: null },
       usage: { searchCalls: 3, ...(testCase.usage ?? { inputTokens: 100, outputTokens: 40 }) },
     });
@@ -181,7 +187,9 @@ describe.each(["in_progress", "queued", "cancelled"])("unsettled %s response", (
 it("settles a terminal normalize throw with unknown usage and invalid_response", async () => {
   const fence = observer();
   const config = input();
-  fetchMock.mockResolvedValueOnce(json(JSON.stringify({ ...plainFixture(), model: "unknown" })));
+  fetchMock.mockResolvedValueOnce(
+    json(JSON.stringify({ ...lunaPlainFixture(), model: "unknown" })),
+  );
   await expect(openAIModelProvider.generate(context(), config, fence)).rejects.toMatchObject({
     code: "invalid_response",
     dispatched: true,
@@ -200,12 +208,12 @@ it("settles a paid answer despite a rejected supplementary source", async () => 
   const config = input();
   config.column.settings.search = { mode: "openai_web_search", maxCalls: 1 };
   const fence = observer();
-  const raw = searchFixture();
+  const raw = lunaSearchFixture();
   fetchMock.mockResolvedValueOnce(
     json(
       JSON.stringify({
         ...raw,
-        model: plainFixture().model,
+        model: lunaPlainFixture().model,
         output: [
           searchCall([source(), source("https://user:pass@example.com")]),
           ...raw.output.filter((item) => item.type !== "web_search_call"),

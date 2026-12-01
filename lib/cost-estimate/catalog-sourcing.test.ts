@@ -1,3 +1,4 @@
+import { nativeProviderCatalog } from "@/lib/provider-rates/catalog-source";
 import { defaultCostPerCheckCents } from "@/lib/rank-check/default-cost";
 import { formatQuantity } from "@usagekit/core";
 import { createCatalog, dataforseo, serpapi } from "@usagekit/providers";
@@ -14,10 +15,11 @@ const catalog = createCatalog({
 test.each([10, 20, 50, 100] as const)(
   "rank estimates match the shared admission quote at depth %i",
   (depth) => {
-    const quote = catalog.estimate(
+    // Every rank task carries the poisoned-result surcharge, in the list rate and at admission.
+    const quote = nativeProviderCatalog.estimate(
       { id: "fixture", provider: "dataforseo", fundingSource: "byok" },
       "serp.google.organic.live.advanced",
-      { depth: String(depth) },
+      { depth: String(depth), resolvePoisoned: "true" },
     );
     const amount = quote.quantities.find((quantity) => quantity.unit === "cents");
     if (!amount) throw new Error("Missing catalog price");
@@ -32,10 +34,10 @@ test.each([10, 20, 50, 100] as const)("queue estimates match admission at depth 
     ["standard", "normal"],
     ["priority", "high"],
   ] as const) {
-    const quote = catalog.estimate(
+    const quote = nativeProviderCatalog.estimate(
       { id: "fixture", provider: "dataforseo", fundingSource: "byok" },
       "serp.google.organic.task_post",
-      { depth: String(depth), priority },
+      { depth: String(depth), priority, resolvePoisoned: "true" },
     );
     const amount = quote.quantities.find((quantity) => quantity.unit === "cents");
     const option = rate.options.find((entry) => entry.key === key);

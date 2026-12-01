@@ -13,7 +13,6 @@ it("parses a scheduled keyword source that still carries the database isDefault 
       data: {
         enabled: true,
         frequency: "daily",
-        isDefault: false,
         name: "Assigned schedule",
         projectId,
         publicId: makePublicId("sch"),

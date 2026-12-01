@@ -142,7 +142,7 @@ test("a key refused before running moves to the next key as a new, separately ad
     { where: { operationId: "assistant:run:1" }, data: { providerKeyId: "key-a" } },
     { where: { operationId: "assistant:run:1:key1" }, data: { providerKeyId: "key-b" } },
   ]);
-  expect(mocks.health).toHaveBeenCalledWith("key-a", "invalid_key");
+  expect(mocks.health).toHaveBeenCalledWith("key-a", "invalid_key", "openai");
   expect(mocks.health).toHaveBeenCalledWith("key-b", "ok");
 });
 

@@ -1,5 +1,24 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { transitionExactSearchImport } from "./user-pause-control";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   audit: vi.fn(),
@@ -54,6 +73,26 @@ describe("transitionExactSearchImport", () => {
     mocks.readCredentials.mockReturnValue({ property: target.property });
     mocks.tx.searchAnalyticsImport.findFirst.mockResolvedValue(row);
     mocks.tx.searchAnalyticsImport.updateMany.mockResolvedValue({ count: 1 });
+  });
+
+  it("refuses queued resume and retry without writing the import", async () => {
+    const access = requestAccess.assertRequestAccessInTransaction.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.tx.searchAnalyticsImport.findFirst.mockResolvedValueOnce({
+      ...row,
+      state: "paused",
+      pausedReason: "user",
+    });
+    await expect(
+      transitionExactSearchImport({ ...target, transition: "resume" }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    mocks.tx.searchAnalyticsImport.findFirst.mockResolvedValueOnce({ ...row, state: "failed" });
+    await expect(
+      transitionExactSearchImport({ ...target, transition: "retry" }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.tx.searchAnalyticsImport.updateMany).toHaveBeenCalledTimes(0);
+    access.mockRestore();
   });
 
   it("pauses only the frozen import identity and audits that exact row", async () => {

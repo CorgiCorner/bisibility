@@ -14,6 +14,7 @@ import {
   type ModelPaymentContext,
   type ModelPaymentQuote,
 } from "./payment";
+import { assertModelRequestAccess } from "./request-access";
 import type { ModelPlaygroundAccess, ModelPlaygroundRuntime } from "./runtime-contract";
 import { transactionDatabase } from "./runtime-transaction";
 import { createModelPlaygroundRunSchema, modelPlaygroundDraftSchema } from "./schema";
@@ -62,6 +63,9 @@ export async function resolveModelPaymentContext(
   frozen?: ModelPaymentQuote,
   onlyAttempt?: string,
 ): Promise<ModelPaymentContext> {
+  // Preview, admission and the dispatch fence all read the live context here, in their own
+  // transaction, so a refused account is stopped before any reservation or provider request.
+  await assertModelRequestAccess(access.projectId, tx);
   const parsed = modelPlaygroundDraftSchema.safeParse(value);
   if (!parsed.success) throw new ModelAdmissionRefusal("configuration_changed");
   const input = parsed.data;

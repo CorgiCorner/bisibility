@@ -160,8 +160,6 @@ describe("TargetRankingCell", () => {
       />,
     );
     expect(screen.queryByText(/\(hreflang\)/)).not.toBeInTheDocument();
-    expect(screen.getByText("Expected URL captured with this measurement")).not.toHaveClass(
-      "sr-only",
-    );
+    expect(screen.getByText("Expected URL recorded during this check")).not.toHaveClass("sr-only");
   });
 });

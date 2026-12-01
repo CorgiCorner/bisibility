@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { normalizeDomain } from "@/lib/domains/normalize";
+import { resolvePoisonedResults } from "@/lib/providers/serp/dataforseo-resolve-poisoned";
 import { locationForProvider } from "@/lib/rank-check/fallback-location";
 import { serpRankLocation } from "@/lib/serp/location";
 import type { ProviderRequest } from "@usagekit/providers";
@@ -114,6 +115,7 @@ export function nativeDefinitionRequestProof(
       device: configured.device,
       language_code: location.hl,
       search_param: "&nfpr=1",
+      ...resolvePoisonedResults(binding.source.policy.restoreAlteredSerpResults),
       ...geo,
       ...(configured.stopOnMatch
         ? {

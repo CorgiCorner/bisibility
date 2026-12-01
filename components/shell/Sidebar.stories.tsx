@@ -1,6 +1,7 @@
 import { AppThemeRoot } from "@/components/shell/AppThemeRoot";
 import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
 import { Sidebar } from "@/components/shell/Sidebar";
+import { workspaceShellGrid } from "@/components/shell/workspace-shell-layout";
 import { mockWorkspaces } from "@/components/shell/workspaces.mock";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
@@ -11,7 +12,7 @@ function Frame({ collapsed = false }: { collapsed?: boolean }) {
       data-collapsed={collapsed ? "true" : "false"}
       data-shell-root
       defaultTheme="light"
-      className="min-h-[620px] bg-bg text-fg lg:grid lg:grid-cols-[270px_minmax(0,1fr)] data-[collapsed=true]:lg:grid-cols-[80px_minmax(0,1fr)]"
+      className={`min-h-[620px] bg-bg text-fg ${workspaceShellGrid}`}
     >
       <CommandPaletteProvider
         projectId={mockWorkspaces[0].id}
@@ -23,7 +24,7 @@ function Frame({ collapsed = false }: { collapsed?: boolean }) {
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
-        <div className="border-l border-border p-7">
+        <div className="min-w-0 p-7">
           <h1 className="m-0 text-[21px] font-semibold">Overview</h1>
         </div>
       </CommandPaletteProvider>
@@ -67,18 +68,16 @@ export const Expanded: Story = {
 };
 
 export const Collapsed: Story = {
-  name: "Collapsed - project mark expands sidebar",
+  name: "Collapsed - expand control",
   render: () => <Frame collapsed />,
 };
 
 export const CollapsedHovered: Story = {
-  name: "Collapsed - project mark",
+  name: "Collapsed - expand icon",
   render: () => <Frame collapsed />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Expand sidebar" });
-    await expect(
-      trigger.querySelector("[data-testid=workspace-tile-favicon-probe]"),
-    ).toBeInTheDocument();
+    await expect(within(trigger).getByTestId("sidebar-expand-icon")).toBeInTheDocument();
   },
 };

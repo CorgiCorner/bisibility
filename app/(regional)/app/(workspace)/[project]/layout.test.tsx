@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   resolveProjectAccess: vi.fn(),
   getQueryActor: vi.fn(),
   readUsageDisplay: vi.fn(),
-  decorateSource: vi.fn(async (children: ReactNode) => children),
+  decorateSource: vi.fn(async (children: ReactNode | Promise<ReactNode>) => children),
 }));
 
 vi.mock("@/lib/queries/scheduler-upgrade", () => ({
@@ -103,6 +103,27 @@ describe("project layout", () => {
     await renderLayout();
     expect(mocks.decorateSource).toHaveBeenCalledTimes(1);
     expect(mocks.decorateSource).toHaveBeenCalledWith(expect.anything(), PROJECT_REF);
+  });
+
+  it("starts source reads while usage settings are pending", async () => {
+    let finishUsage!: () => void;
+    mocks.readUsageDisplay.mockImplementationOnce(async (...args) => {
+      const value = await mocks.readUsageDisplay(...args);
+      return new Promise((resolve) => {
+        finishUsage = () => resolve(value);
+      });
+    });
+    const pending = ProjectLayout({
+      children: null,
+      context: null,
+      params: Promise.resolve({ project: PROJECT_REF }),
+    });
+    try {
+      await vi.waitFor(() => expect(mocks.decorateSource).toHaveBeenCalledOnce());
+    } finally {
+      finishUsage();
+      await pending;
+    }
   });
 
   it("still provides the project level to the page body", async () => {

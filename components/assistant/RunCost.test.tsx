@@ -37,13 +37,13 @@ const run = (
 it("marks the charge of a stopped answer as an estimate", () => {
   render(<RunCost run={run({ certainty: "estimated" }, "cancelled")} />);
   const line = screen.getByText(/chargedEstimate/);
-  expect(line.textContent).toContain("$0.12");
+  expect(line.textContent).toContain("120 credits");
   expect(line.closest("[data-run-cost]")?.getAttribute("data-run-cost")).toBe("estimated");
 });
 
 it("shows the exact charge once the provider-reported correction replaced the estimate", () => {
   render(<RunCost run={run({ certainty: "measured", chargedCents: "10.0000" }, "cancelled")} />);
-  expect(screen.getByText(/\bcharged\b/).textContent).toContain("$0.10");
+  expect(screen.getByText(/\bcharged\b/).textContent).toContain("100 credits");
   expect(screen.queryByText(/chargedEstimate/)).toBeNull();
 });
 

@@ -2,6 +2,9 @@ import { BudgetExhaustedError } from "@/lib/metering/admission-errors";
 import { MISSING_PROJECT_BUDGET_MESSAGE } from "@/lib/metering/budget-denial";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const requestAccess = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/operations/access-extension", () => ({ assertRequestAccess: requestAccess }));
+
 const mocks = vi.hoisted(() => ({
   source: vi.fn(),
   capabilities: vi.fn(),
@@ -44,7 +47,7 @@ import { ProviderCallError } from "@/lib/providers/call-error";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import { capabilities } from "./catalog-fixtures.test-support";
 import { AI_REQUEST_BUDGET_MS } from "./deadline";
-import { analyzeAiVisibility, compareAiPrompts } from "./service";
+import { analyzeAiVisibility, compareAiPrompts, researchAiQuestions } from "./service";
 
 const context = {
   projectId: "internal-project",
@@ -69,6 +72,7 @@ const row = {
 };
 beforeEach(() => {
   vi.clearAllMocks();
+  requestAccess.mockReset();
   mocks.source.mockResolvedValue({
     project: { id: context.projectId, budgetCapCents: 100 },
     connection: { id: "connection", provider: "dataforseo" },
@@ -111,6 +115,39 @@ it("retains internal scheduled attribution and distinct request correlations", a
 });
 afterEach(() => vi.useRealTimers());
 describe("AI research vertical contracts", () => {
+  it.each([
+    [
+      "brand visibility",
+      analyzeAiVisibility,
+      { ...visibilityInput, domain: "example.com", limit: 20 },
+    ],
+    [
+      "prompt explorer",
+      compareAiPrompts,
+      { ...input, domain: "example.com", prompt: "q", max_output_tokens: 4096 },
+    ],
+    [
+      "engine explorer",
+      compareAiPrompts,
+      { ...visibilityInput, domain: "example.com", prompt: "q", engines: ["chat_gpt"] },
+    ],
+    ["question research", researchAiQuestions, { keyword: "rank tracker", max_cost_cents: 60 }],
+  ] as const)(
+    "refuses %s without request access before credentials, metadata or paid calls",
+    async (_label, run, request) => {
+      requestAccess.mockRejectedValueOnce(
+        new OperationAccessDeniedError({ reason: "activation_required" }),
+      );
+      await expect(run(context, { ...request, estimate_only: true })).rejects.toMatchObject({
+        reason: "activation_required",
+      });
+      expect(requestAccess).toHaveBeenCalledExactlyOnceWith(context.projectId);
+      expect(mocks.source).toHaveBeenCalledTimes(0);
+      expect(mocks.capabilities).toHaveBeenCalledTimes(0);
+      expect(mocks.models).toHaveBeenCalledTimes(0);
+      expect(mocks.paid).toHaveBeenCalledTimes(0);
+    },
+  );
   it("preserves legacy omitted-model requests without new metadata admission", async () => {
     mocks.capabilities.mockRejectedValue(new Error("new catalog outage"));
     const legacy = { ...visibilityInput, prompt: "q", estimate_only: true };
@@ -366,6 +403,37 @@ describe("AI research vertical contracts", () => {
     expect(
       await compareAiPrompts(context, { ...input, prompt: "q", max_cost_cents: 0 }),
     ).toMatchObject({ ok: true, cached: true, costCents: 0 });
+    expect(mocks.paid).not.toHaveBeenCalled();
+    expect(mocks.capabilities).not.toHaveBeenCalled();
+    expect(mocks.preflight).not.toHaveBeenCalled();
+    expect(mocks.report).not.toHaveBeenCalled();
+  });
+  it("serves a stored result to an account without request access without admission or paid work", async () => {
+    requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.cache.mockResolvedValue({
+      status: "success",
+      cached: true,
+      value: {
+        reportId: "agr_cached",
+        result: { evidence: "observed_dataset", costCents: 11, rows: [] },
+      },
+    });
+    expect(
+      await analyzeAiVisibility(context, { ...visibilityInput, max_cost_cents: 0 }),
+    ).toMatchObject({ ok: true, cached: true, costCents: 0, reportId: "agr_cached" });
+    expect(mocks.paid).not.toHaveBeenCalled();
+    expect(mocks.capabilities).not.toHaveBeenCalled();
+    expect(mocks.preflight).not.toHaveBeenCalled();
+  });
+  it("refuses an account without request access on a cache miss before admission or paid work", async () => {
+    requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      analyzeAiVisibility(context, { ...visibilityInput, max_cost_cents: 60 }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
     expect(mocks.paid).not.toHaveBeenCalled();
     expect(mocks.capabilities).not.toHaveBeenCalled();
     expect(mocks.preflight).not.toHaveBeenCalled();

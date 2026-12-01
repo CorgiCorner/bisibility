@@ -14,6 +14,7 @@ import { AppThemeRoot } from "@/components/shell/AppThemeRoot";
 import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
 import { NotificationBellClient } from "@/components/shell/NotificationBellClient";
 import { Sidebar } from "@/components/shell/Sidebar";
+import { workspaceShellGrid } from "@/components/shell/workspace-shell-layout";
 import { SiteAuditWorkspace } from "@/components/site-audit/SiteAuditWorkspace";
 import { auditFixture, failedAuditFixture } from "@/components/site-audit/story-fixtures";
 import type { WorkspaceSummary } from "@/lib/queries/workspaces";
@@ -73,7 +74,7 @@ export function ResearchShell({
         <AppThemeRoot
           defaultTheme="light"
           data-shell-root
-          className="min-h-dvh bg-bg text-fg lg:grid lg:grid-cols-[270px_minmax(0,1fr)] lg:[--app-sidebar-width:270px] data-[collapsed=true]:lg:grid-cols-[80px_minmax(0,1fr)] data-[collapsed=true]:lg:[--app-sidebar-width:80px]"
+          className={`min-h-dvh bg-bg text-fg ${workspaceShellGrid}`}
         >
           <CommandPaletteProvider projectId={projectId} projectRef={projectId}>
             <Sidebar

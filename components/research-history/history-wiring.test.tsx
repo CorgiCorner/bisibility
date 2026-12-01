@@ -3,6 +3,7 @@ import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvid
 import { FetchAiOverview } from "@/components/keywords/FetchAiOverview";
 import { SerpPlaygroundHistoryButton } from "@/components/keywords/serp-playground/SerpPlaygroundHistory";
 import { KeywordResearchHistoryButton } from "@/components/research/KeywordResearchHistory";
+import { loadSerpPlaygroundHistoryAction } from "@/lib/actions/research-history";
 import aiMessages from "@/messages/core/en/project-ai-research.json";
 import rankMessages from "@/messages/core/en/project-rank-tracker-keyword-detail.json";
 import researchMessages from "@/messages/core/en/project-research.json";
@@ -154,13 +155,16 @@ describe("history drawer wiring", () => {
     const run = { id: "run-1" };
     mocks.readSerp.mockResolvedValue({ ok: true, run });
     const selectRun = vi.fn();
+    vi.mocked(loadSerpPlaygroundHistoryAction).mockClear();
     renderWithMessages(
       <SerpPlaygroundHistoryButton
         projectRef="prj_abcdefghijklmnopqrstuvwx"
         selectRun={selectRun}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: /History/ }));
+    expect(loadSerpPlaygroundHistoryAction).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "History" }));
+    await within(await screen.findByRole("dialog")).findByText("1 check");
     await screen.findByText("example.com rank");
     openHistoryRow(/example.com rank/);
     expect(mocks.readSerp).toHaveBeenCalledWith({

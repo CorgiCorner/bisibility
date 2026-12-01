@@ -6,6 +6,7 @@ import { expect, test, vi } from "vitest";
 import { reservePaidAttempts } from "./admission";
 import { input, paidFixture } from "./paid-attempt-test-fixture";
 import { ensureProjectSpendingBudget } from "./project-budget-bootstrap";
+import { projectFundingBudget } from "./project-funding-budgets";
 import { setProjectSpendingLimit } from "./project-spending-limit";
 import { putSpendingBudget, readSpendingBudgets } from "./spending-limit-store";
 import {
@@ -131,6 +132,25 @@ test("project cap commands persist alongside both funding budgets on initialized
     expect(await f.run((tx) => tx.$queryRaw`SELECT "budgetCapCents" AS cap FROM projects`)).toEqual(
       [{ cap: 999 }],
     );
+    await f.run((tx) => tx.$executeRaw`ALTER TABLE audit_logs DROP CONSTRAINT deny_audit`);
+    await f.run((tx) =>
+      putSpendingBudget(tx, projectFundingBudget("test", "project", "byok", "1", 1)),
+    );
+    const exactCap = 0.2567;
+    await expect(
+      run((tx) =>
+        setProjectSpendingLimit(tx, {
+          actor,
+          projectPublicId,
+          capCents: exactCap,
+          funding: "platform",
+        }),
+      ),
+    ).resolves.toEqual({ capCents: exactCap });
+    expect(
+      (await f.store.listBudgets("test")).find((b) => b.id === "credits-project:project:monthly")
+        ?.limit,
+    ).toEqual({ unit: "customer_cents", value: 2567n, scale: 4 });
   } finally {
     vi.unstubAllEnvs();
     await client.$disconnect();

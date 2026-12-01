@@ -57,6 +57,23 @@ function props(overrides: Partial<PreflightDialogProps> = {}): PreflightDialogPr
   };
 }
 
+const settlement =
+  "The amount is an estimate. The final charge is settled after the provider responds, can be higher or lower, and appears with a delay.";
+
+describe("PreflightDialog Credits estimate", () => {
+  it("states that a Credits price settles after the provider responds", () => {
+    const payment = paymentQuote();
+    payment.option = { ...payment.option, fundingSource: "platform" };
+    render(<PreflightDialog {...props({ initialPreview: { ...preview, payment } })} />);
+    expect(screen.getByText(settlement)).toBeInTheDocument();
+  });
+
+  it("keeps the settlement line off an own-key rank check", () => {
+    render(<PreflightDialog {...props()} />);
+    expect(screen.queryByText(settlement)).not.toBeInTheDocument();
+  });
+});
+
 describe("PreflightDialog payment failures", () => {
   it("shows an unavailable payment without requesting another estimate", async () => {
     const user = userEvent.setup();

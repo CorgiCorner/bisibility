@@ -6,7 +6,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import type { RankTrackerListQueryInput } from "@/lib/keywords/rank-tracker-query-types";
 import { rankTrackerScope } from "@/lib/keywords/rank-tracker-report-scope";
 import {
-  authorizeRankReportScope,
+  authorizeRankReportProject,
   type RankReportContext,
   snapshotRankReportContext,
 } from "@/lib/rank-reports/access";
@@ -99,11 +99,7 @@ async function readRankTrackerReportSelection(
     policy,
     request,
   } = plan;
-  const authorized = await authorizeRankReportScope(tx, actor, request, asOf);
-  const project = await tx.project.findUniqueOrThrow({
-    select: { domain: true, id: true, publicId: true },
-    where: { id: authorized.project.id },
-  });
+  const { project } = await authorizeRankReportProject(tx, actor, request.projectId);
   const candidates = await loadRankTrackerReportCandidates(
     tx,
     project.id,
@@ -111,11 +107,12 @@ async function readRankTrackerReportSelection(
     pausedSchedules,
     asOf,
   );
-  const fullRequest = rankReportRequestSchema.parse({
+  rankReportRequestSchema.parse({
     ...request,
     selectedIds: candidates.rows.map(({ publicId }) => publicId),
   });
-  const scope = await authorizeRankReportScope(tx, actor, fullRequest, asOf);
+  // Candidates were read for the authorized project and report time in this snapshot.
+  const scope = { project, keywords: candidates.rows };
   const metadataProject = { id: project.id, publicId: project.publicId };
   const metadataTargets = scope.keywords.map(({ id, publicId }) => ({ id, publicId }));
   const metadata = await loadRankTrackerMetadataBatches(

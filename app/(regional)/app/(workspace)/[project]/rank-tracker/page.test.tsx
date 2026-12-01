@@ -16,10 +16,10 @@ const mocks = getPageMocks();
 describe("KeywordsPage tabs", () => {
   beforeEach(setupPageTest);
 
-  it("keeps Tracked as the default branch and renders both counts", async () => {
+  it("keeps Tracked as the default branch and supplies both tab counts", async () => {
     await renderPage({});
 
-    expect(screen.getByTestId("rank-tracker-tabs")).toHaveTextContent("tracked:9:2");
+    expect(captured.gridProps).toMatchObject({ savedCount: 2, totalCount: 9 });
     expect(screen.getByTestId("tracked-grid")).toBeInTheDocument();
     expect(screen.queryByTestId("saved-workspace")).not.toBeInTheDocument();
     expect(captured.initialAction).toBeNull();
@@ -30,7 +30,9 @@ describe("KeywordsPage tabs", () => {
     );
     expect(mocks.getRankTrackerGroupedList).not.toHaveBeenCalled();
     expect(captured.gridProps.query).toMatchObject({ grouped: false });
-    expect(mocks.getCheckHealth).toHaveBeenCalledWith("prj_1");
+    expect(mocks.getCheckHealth).not.toHaveBeenCalled();
+    expect(mocks.getPreferences).not.toHaveBeenCalled();
+    expect(captured.gridProps).toMatchObject({ providerConnected: true });
     expect(mocks.isProviderConnected).toHaveBeenCalledWith("prj_1", "gsc");
     expect(mocks.loadRankTrackerCostContext).toHaveBeenCalledWith("prj_1");
     expect(mocks.requireReadableProject).toHaveBeenCalledWith("prj_1");
@@ -46,6 +48,17 @@ describe("KeywordsPage tabs", () => {
       PAGE_PROJECT_ID,
       "location_internal_1",
     );
+  });
+
+  it("uses the table density cookie and falls back for an invalid value", async () => {
+    mocks.readCookie.mockReturnValueOnce({ value: "compact" });
+    await renderPage({});
+    expect(captured.initialDensity).toBe("compact");
+    expect(mocks.readCookie).toHaveBeenCalledWith("pref_density");
+
+    mocks.readCookie.mockReturnValueOnce({ value: "invalid" });
+    await renderPage({});
+    expect(captured.initialDensity).toBe("standard");
   });
 
   it("drops a legacy market value this project cannot resolve", async () => {
@@ -123,6 +136,17 @@ describe("KeywordsPage tabs", () => {
     expect(mocks.listSavedKeywords).toHaveBeenCalledWith("prj_1");
     expect(mocks.loadRankTrackerCostContext).toHaveBeenCalledWith("prj_1");
     expect(mocks.requireReadableProject).toHaveBeenCalledWith("prj_1");
+    expect(mocks.getRankCheckRunCount).not.toHaveBeenCalled();
+    expect(mocks.getProjectMarkets).toHaveBeenCalledWith("prj_1", { includeRankStats: false });
+  });
+
+  it("skips the tracking cost context for an empty Saved list", async () => {
+    mocks.listSavedKeywords.mockResolvedValueOnce({ rows: [], total: 0 });
+
+    await renderPage({ tab: "saved" });
+
+    expect(screen.getByTestId("saved-workspace")).toHaveTextContent("9:0");
+    expect(mocks.loadRankTrackerCostContext).not.toHaveBeenCalled();
   });
 
   it.each(["runs", "checks"] as const)(

@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { BudgetRow } from "@usagekit/views";
 import { expect, test } from "vitest";
 import { UsageCapPill, usageCapFromBudget } from "./usage-cap-pill";
@@ -36,6 +36,17 @@ test("an exceeded budget retains its percentage and overflow marker", () => {
       "--usage-fill",
     ),
   ).toBe("100%");
+});
+
+test("compact linked budgets and unavailable budgets share the header chip height", () => {
+  render(
+    <>
+      <UsageCapPill state="ready" href="/usage" label="82% used" percent={82} size="sm" />
+      <UsageCapPill state="unavailable" size="sm" />
+    </>,
+  );
+  expect(screen.getByRole("link", { name: "82% used" })).toHaveClass("h-[22px]", "text-[11px]");
+  expect(screen.getByRole("status")).toHaveClass("h-[22px]", "text-[11px]");
 });
 
 test("arbitrarily large usage remains a finite exceeded percentage", () => {

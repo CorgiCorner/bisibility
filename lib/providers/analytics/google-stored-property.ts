@@ -4,6 +4,8 @@ import { verifyProviderConnectionBeforeSave } from "@/lib/api/provider-verificat
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import type { GoogleOAuthSetup, GooglePropertySaveResult } from "@/lib/integrations/types";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
 import { decryptProviderCredentials, encryptSecret } from "@/lib/providers/crypto";
 import { classifyProviderFailure } from "@/lib/providers/failure-class";
@@ -128,6 +130,7 @@ export async function loadStoredGoogleProperties(
   if (!credentials?.apiKey) return reconnectSetup(context.provider);
 
   try {
+    await assertRequestAccess(context.projectId);
     const accessToken = await refreshGoogleAccessToken(credentials.apiKey);
     const gscContext = context.provider === "gsc" ? await storedGscContext(context.projectId) : {};
     return {
@@ -138,6 +141,13 @@ export async function loadStoredGoogleProperties(
       provider: context.provider,
     };
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return {
+        preferredProperty: credentials.login,
+        properties: [],
+        provider: context.provider,
+        reason: error.reason,
+      };
     const failure = logGooglePropertyFailure(context.provider, error);
     return {
       error: googlePropertyFailureCopy(failure),
@@ -159,6 +169,7 @@ export async function saveStoredGoogleProperty(
   const credentials = readCredentials(connection);
   if (!connection || !credentials?.apiKey) return { status: "reauth_required" };
 
+  await assertRequestAccess(context.projectId);
   let properties: GoogleOAuthSetup["properties"];
   try {
     const accessToken = await refreshGoogleAccessToken(credentials.apiKey);
@@ -181,6 +192,7 @@ export async function saveStoredGoogleProperty(
       provider: providerDefinition(context.provider),
     });
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") throw error;
     const failure = logGooglePropertyFailure(context.provider, error);
     return {
       status: ["reconnect", "reauthorize"].includes(failure.action) ? "reauth_required" : "failed",

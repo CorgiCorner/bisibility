@@ -240,6 +240,7 @@ export async function workerNativeFixture(
           keyword: semantic.keyword,
           device: semantic.device,
           search_param: "&nfpr=1",
+          resolve_poisoned_results: true,
           ...(semantic.stopOnMatch
             ? {
                 find_targets_in: ["organic"],

@@ -1,5 +1,8 @@
+import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import type { SiteAuditAllowance } from "@/lib/site-audit/allowance";
 import type { CrawlBudgetResolution, CrawlClaim } from "@/lib/site-audit/run-contract";
+import { matchesAuditTarget } from "@/lib/site-audit/target";
 
 export { assertOperationAccess as assertSiteAuditOperationAccess } from "@/lib/operations/access-extension";
 
@@ -20,12 +23,36 @@ export async function readSiteAuditPageLimit(_projectId: string) {
   return 15;
 }
 
+export async function readSiteAuditAllowance(
+  _projectId: string,
+): Promise<SiteAuditAllowance | null> {
+  return null;
+}
+
+export async function hostedSiteAuditBudgetEnabled() {
+  return false;
+}
+
 export async function lockSiteAuditAdmission(_tx: Prisma.TransactionClient, _projectId: string) {}
+
+export async function assertSiteAuditTransferCapacity(
+  _tx: Prisma.TransactionClient,
+  _projectId: string,
+  _ownerId: string,
+) {}
 
 export async function rememberSiteAuditBudget(_tx: Prisma.TransactionClient, _runId: string) {}
 
 export async function settleSiteAuditCrawl(_tx: Prisma.TransactionClient, _runId: string) {}
 
+export async function expireSiteAuditCrawl(_tx: Prisma.TransactionClient, _runId: string) {}
+
 export async function readAdmittedCrawlBudget(claim: CrawlClaim): Promise<CrawlBudgetResolution> {
+  const project = await prisma.project.findUnique({
+    where: { id: claim.projectId },
+    select: { domain: true },
+  });
+  if (!matchesAuditTarget(project?.domain ?? null, claim.target))
+    return { maxPages: claim.pagesCrawled, priority: claim.priority, stopReason: "error" };
   return { maxPages: claim.budgetPages, priority: claim.priority, stopReason: "page_budget" };
 }

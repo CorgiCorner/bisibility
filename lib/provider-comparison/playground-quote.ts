@@ -14,7 +14,7 @@ export async function quotePlaygroundComparison(
 ): Promise<FrozenComparison & { version: 2 }> {
   const project = await db.project.findUnique({
     where: { id: projectId },
-    select: { domain: true },
+    select: { domain: true, restoreAlteredSerpResults: true },
   });
   const location = await db.location.findUnique({ where: { id: input.locationId } });
   if (!project?.domain || !location) throw new Error("Search settings are unavailable.");
@@ -83,7 +83,12 @@ export async function quotePlaygroundComparison(
       providers,
       now,
       db,
-      { allowDisabled: true, depth: input.depth, aiOverview: input.aiOverview },
+      {
+        allowDisabled: true,
+        depth: input.depth,
+        aiOverview: input.aiOverview,
+        restoreAlteredSerpResults: project.restoreAlteredSerpResults,
+      },
     ),
   };
 }

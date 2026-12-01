@@ -103,7 +103,8 @@ describe("BudgetEditModal", () => {
     });
     fireEvent.change(input("app"), { target: { value: "40.50" } });
     fireEvent.change(input("programmatic"), { target: { value: "25.00" } });
-    fireEvent.change(input("app", "credits"), { target: { value: "10001" } });
+    // 100,010 credits are 10,001 whole native cents.
+    fireEvent.change(input("app", "credits"), { target: { value: "100010" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(host.execute).toHaveBeenCalledTimes(1));
     expect(host.execute).toHaveBeenCalledWith(
@@ -346,7 +347,8 @@ it("localizes exact unit and money figures in Polish allocation rows", async () 
   expect(within(modal).getAllByText(`${copy.perMonth} (Credits)`)).toHaveLength(4);
   expect(within(modal).getAllByText("9 007 199 254 740 993 wyszukiwania")).toHaveLength(2);
   expect(within(modal).getAllByText("9 007 199 254 741,00 USD")).toHaveLength(2);
-  expect(within(modal).getAllByText("900 719 925 474 099,5 Credits")).toHaveLength(4);
+  // 900,719,925,474,099.5 reserved cents are 9,007,199,254,740,995 credits, past Number precision.
+  expect(within(modal).getAllByText("9 007 199 254 740 995 kredytów")).toHaveLength(4);
   expect(
     within(modal)
       .getAllByText("17,42 USD")
@@ -354,7 +356,7 @@ it("localizes exact unit and money figures in Polish allocation rows", async () 
   ).toHaveLength(2);
   expect(
     within(modal)
-      .getAllByText("1742 Credits")
+      .getAllByText("17 420 kredytów")
       .filter((node) => node.previousElementSibling?.textContent === copy.used),
   ).toHaveLength(4);
 });

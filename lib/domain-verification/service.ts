@@ -2,6 +2,7 @@ import "server-only";
 import { writeAudit } from "@/lib/auth/audit";
 import { type Actor, authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
+import type { Prisma } from "@/lib/generated/prisma/client";
 import { requireTrackedDomain } from "@/lib/projects/tracked-domain";
 import { checkDnsProof } from "./dns-check";
 import { domainVerificationEnabled } from "./feature";
@@ -205,15 +206,19 @@ export async function checkDomainVerification(
   return verificationForHost({ ...context, row });
 }
 
-export async function isProjectDomainVerified(projectId: string, host: string) {
-  if (!(await domainVerificationEnabled())) return false;
+export async function isProjectDomainVerified(
+  projectId: string,
+  host: string,
+  db: Prisma.TransactionClient = prisma,
+) {
+  if (!(await domainVerificationEnabled(db))) return false;
   let domain: string;
   try {
     domain = domainApex(host);
   } catch {
     return false;
   }
-  const project = await prisma.project.findUnique({
+  const project = await db.project.findUnique({
     where: { id: projectId },
     select: { domain: true },
   });
@@ -222,7 +227,7 @@ export async function isProjectDomainVerified(projectId: string, host: string) {
   } catch {
     return false;
   }
-  const row = await prisma.projectDomainVerification.findUnique({
+  const row = await db.projectDomainVerification.findUnique({
     where: { projectId_domain: { projectId, domain } },
   });
   const hostName = domainHost(host);

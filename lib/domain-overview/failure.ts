@@ -37,7 +37,7 @@ function classifiedFailure(error: unknown, depth = 0): DomainOverviewFailureDeta
   const deployed = deploymentLookupFailure(error);
   if (deployed) return deployed;
   if (error instanceof OperationAccessDeniedError)
-    return { reason: "operation_access_denied", phase: "before_dispatch" };
+    return { reason: error.reason ?? "operation_access_denied", phase: "before_dispatch" };
   if (error instanceof ProviderCostLimitError)
     return { reason: "cost_limit_exceeded", phase: "before_dispatch" };
   if (error instanceof ProviderRateLimitedError)
@@ -75,7 +75,7 @@ export function domainOverviewFailure(
 ): DomainOverviewLookupFailure {
   if (
     error instanceof OperationAccessDeniedError &&
-    error.subscriptionRequired &&
+    (error.reason === "activation_required" || error.subscriptionRequired) &&
     !receipt &&
     !module
   )

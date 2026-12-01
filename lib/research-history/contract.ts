@@ -14,11 +14,14 @@ export const researchHistorySurfaces = [
 ] as const;
 
 export type ResearchHistorySurface = (typeof researchHistorySurfaces)[number];
+export const reportHistorySurfaces = ["domain_overview", "backlinks"] as const;
+export type ReportHistorySurface = (typeof reportHistorySurfaces)[number];
 
 export type HistoryCost =
   | { kind: "unknown" }
   | { kind: "cached" }
-  | { kind: "amount"; amount: PaymentAmount };
+  /** `additional` is a second charge in another unit, such as own-key dollars beside Credits. */
+  | { kind: "amount"; amount: PaymentAmount; additional?: PaymentAmount };
 
 export type HistoryFilter = {
   facet: "device" | "engine" | "market" | "mode" | "pinned";
@@ -33,7 +36,15 @@ export type HistoryChip = {
 export type HistoryRowMeta =
   | { kind: "model"; engines: string[] }
   | { aiOverview: boolean; device: "desktop" | "mobile"; kind: "serp"; market: string }
-  | { kind: "keyword"; mode: string; scope: string };
+  | { kind: "keyword"; mode: string; scope: string }
+  | {
+      kind: "report";
+      provider: string;
+      countryCode?: string;
+      languageCode?: string;
+      includeSubdomains?: boolean;
+      scope: string;
+    };
 
 export type HistoryRow = {
   cost: HistoryCost;

@@ -82,8 +82,16 @@ describe("keyword export packages", () => {
     mocks.prisma.$transaction.mockImplementation((callback) => callback(mocks.prisma));
     mocks.prisma.$queryRaw.mockImplementation(async (query: TemplateStringsArray) => {
       const sql = query.join("?");
-      if (sql.includes("FROM users")) return [{ id: "user_1" }];
-      if (sql.includes("FROM memberships")) return [{ role: "admin" }];
+      if (sql.includes("FROM projects project") && sql.includes("AS active"))
+        return [
+          {
+            id: "project_1",
+            publicId: ids.project,
+            domain: "example.com",
+            active: true,
+            role: "admin",
+          },
+        ];
       if (sql.includes("AS tables")) return [{ tables: 0, source: false, guard: false }];
       return [];
     });

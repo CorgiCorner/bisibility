@@ -94,73 +94,27 @@ describe("KeywordsFilterBar", () => {
     expect(dividers).toHaveLength(0);
   });
 
-  it("omits the desktop context row when no optional controls are present", () => {
-    const { container } = render(<KeywordsFilterBar {...baseProps} />);
-
-    expect(container.querySelector("[data-keywords-toolbar-context]")).not.toBeInTheDocument();
+  it("keeps one saved view with the search and table actions", () => {
+    render(<KeywordsFilterBar {...baseProps} savedViewControl={<span>View: General</span>} />);
+    expect(screen.getAllByText("View: General")).toHaveLength(1);
+    expect(screen.queryByText("All locations")).toBeNull();
+    expect(screen.getByRole("button", { name: "Display" })).toBeVisible();
   });
 
-  it("keeps one saved view beside actions on tablet and scope on desktop", () => {
-    const { container } = render(
-      <KeywordsFilterBar
-        {...baseProps}
-        savedViewControl={<span>All keywords</span>}
-        scopeControl={<span>All locations</span>}
-      />,
-    );
-
-    const row = container.querySelector("[data-keywords-toolbar-context]");
-    expect(row).toHaveClass("contents", "lg:flex", "lg:items-center");
-    expect(screen.getByText("All locations").parentElement).toHaveClass("hidden", "lg:flex");
-    expect(screen.getByText("All keywords").parentElement).not.toHaveClass("hidden");
-    expect(screen.getAllByText("All keywords")).toHaveLength(1);
+  it("signals a refresh from the More trigger", () => {
+    render(<KeywordsFilterBar {...baseProps} refreshing />);
+    const more = screen.getByRole("button", { name: "More table actions" });
+    expect(more).toBeDisabled();
+    expect(more).toHaveAttribute("aria-busy", "true");
   });
 
-  it("refreshes the table from the action row", () => {
-    const onRefresh = vi.fn();
-    render(
-      <KeywordsFilterBar
-        {...baseProps}
-        scopeControl={<span>All locations</span>}
-        onRefresh={onRefresh}
-      />,
-    );
-
-    const refresh = screen.getByRole("button", { name: "Refresh table" });
-    expect(refresh).toHaveClass("size-8.5", "min-w-0");
-    expect(refresh.querySelector("svg")).toHaveClass("text-fg-muted");
-    expect(refresh.closest('[data-toolbar-tooltip="true"]')).toHaveAttribute(
-      "data-tooltip-label",
-      "Refresh table",
-    );
-    fireEvent.click(refresh);
-    expect(onRefresh).toHaveBeenCalledOnce();
-  });
-
-  it("keeps refresh in the actions row and disables it while busy", () => {
-    const onRefresh = vi.fn();
-    const { container } = render(
-      <KeywordsFilterBar {...baseProps} onRefresh={onRefresh} refreshing />,
-    );
-    const refresh = screen.getByRole("button", { name: "Refresh table" });
-    expect(refresh).toBeDisabled();
-    expect(refresh).toHaveAttribute("aria-busy", "true");
-    expect(refresh.closest("[data-keywords-toolbar-context]")).toBeNull();
-    expect(container.querySelector("[data-keywords-toolbar-context]")).toBeNull();
-    fireEvent.click(refresh);
-    expect(onRefresh).not.toHaveBeenCalled();
-  });
-
-  it("uses a full mobile search and bounded flexible desktop search with one wrapping action group", () => {
+  it("wraps controls and keys search layout to the available table width", () => {
     const { container } = render(<KeywordsFilterBar {...baseProps} />);
     const label = screen.getByRole("searchbox", { name: "Search keywords" }).closest("label");
-    expect(label).toHaveClass("basis-full", "lg:basis-32", "lg:max-w-sm", "lg:flex-1");
+    expect(label).toHaveClass("keyword-toolbar-search", "flex-1");
     expect(label?.parentElement).toHaveClass("flex", "flex-wrap");
-    expect(container.querySelector("[data-keywords-toolbar-actions]")).toHaveClass(
-      "contents",
-      "lg:flex",
-      "lg:flex-nowrap",
-    );
+    expect(container.querySelector("[data-keywords-toolbar]")).toHaveClass("@container");
+    expect(container.querySelector("[data-keywords-toolbar-actions]")).toHaveClass("flex-wrap");
   });
 
   it("renders filter chips and clear-all, and calls onClearFilters", () => {
@@ -279,10 +233,13 @@ describe("real rank tracker message loading", () => {
           />
         </FeatureMessagesProvider>,
       );
-      expect(screen.getByRole("button", { name: list.filterBar.refreshTable })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: list.toolbar.filters })).toBeInTheDocument();
       expect(screen.getByText(list.filterBar.activeFilters)).toBeInTheDocument();
       expect(screen.getByText(list.filterBar.clearAll)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: list.toolbar.moreActions }));
+      expect(
+        screen.getByRole("menuitem", { name: list.filterBar.refreshTable }),
+      ).toBeInTheDocument();
       expect(container.textContent).not.toMatch(/projectRankTracker\./);
       expect(list.toolbar.export).not.toMatch(/projectRankTracker\./);
       expect(catalog.projectRankTracker.keywordImport.management.saved.researchTrend).toBeTruthy();

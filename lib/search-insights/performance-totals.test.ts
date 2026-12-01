@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addDays } from "./dates";
 import {
@@ -26,6 +27,24 @@ vi.mock("@/lib/providers/analytics/gsc-search-analytics", () => ({
 }));
 
 import { readPerformanceTotals } from "./performance-totals";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const window = performanceWindow(
   performanceTotalsQuery.parse({
@@ -186,6 +205,28 @@ it("merges overlapping and adjacent provenance but rejects holes", () => {
       "2024-03-02",
     ),
   ).toBeNull();
+});
+
+it("serves stored totals without request access while refusing a live fallback before token exchange", async () => {
+  const access = requestAccess.assertRequestAccess.mockRejectedValue(
+    new OperationAccessDeniedError({ reason: "activation_required" }),
+  );
+  const input = {
+    projectId: "project",
+    property: credentials.login,
+    credentials,
+    window,
+    comparePrevious: true,
+  };
+  mocks.ranges.mockResolvedValueOnce([range("2024-02-28", "2024-03-02")]);
+  await expect(readPerformanceTotals(input)).resolves.toMatchObject({ source: "stored" });
+  expect(access).toHaveBeenCalledTimes(0);
+  await expect(readPerformanceTotals(input)).rejects.toMatchObject({
+    reason: "activation_required",
+  });
+  expect(mocks.session).toHaveBeenCalledTimes(0);
+  expect(mocks.fetchEnvelope).toHaveBeenCalledTimes(0);
+  access.mockRestore();
 });
 
 it("uses aggregate SQL only after complete finalized coverage, without dimensional readiness", async () => {

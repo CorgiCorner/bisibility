@@ -87,17 +87,14 @@ function FilterBarStory({ refreshing = false }: Readonly<{ refreshing?: boolean 
       onColumnSizingChange={() => undefined}
       onColumnVisibilityChange={setColumnVisibility}
       onDensityChange={setDensity}
-      onImportCsv={() => undefined}
       onOpenExport={() => undefined}
       onOpenFilters={() => undefined}
-      onAddKeyword={() => undefined}
       onRefresh={() => undefined}
       refreshing={refreshing}
       onRemoveFilter={() => undefined}
       onSearchChange={setSearchValue}
       savedViewControl={<ToolbarControl>General</ToolbarControl>}
       scopeChip={<span>Scope: example.com</span>}
-      scopeControl={<ToolbarControl>All projects</ToolbarControl>}
       searchValue={searchValue}
     />
   );

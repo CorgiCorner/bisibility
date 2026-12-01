@@ -6,7 +6,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { userEvent, within } from "storybook/test";
 import { RunPage } from "./RunPage";
 import { runPageFixture } from "./RunPageFixtures";
-import { unconfirmedRunFixture } from "./RunPageUnconfirmedFixture";
+import { singleUnconfirmedRunFixture, unconfirmedRunFixture } from "./RunPageUnconfirmedFixture";
 
 const meta = {
   args: { ...runPageFixture, canMutate: true, projectRef: "prj_example" },
@@ -81,7 +81,7 @@ export const ItemsSkippedFilter: Story = {
   name: "items-skipped-filter",
   play: async ({ canvasElement }) => {
     await userEvent.click(
-      within(canvasElement).getByRole("button", { name: "6 skipped or blocked" }),
+      within(canvasElement).getByRole("button", { name: "6 targets need review" }),
     );
   },
 };
@@ -103,6 +103,8 @@ export const RunstatePlanned: Story = {
 };
 
 export const Unconfirmed: Story = { args: unconfirmedRunFixture };
+
+export const SingleUnconfirmed: Story = { args: singleUnconfirmedRunFixture };
 
 export const AccountBlockedWithFailure: Story = {
   args: {

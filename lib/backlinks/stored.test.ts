@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { findStoredBacklinks, listStoredBacklinks } from "./stored";
+import { findStoredBacklinks, listStoredBacklinks, readBacklinksSnapshot } from "./stored";
 
 const mocks = vi.hoisted(() => ({ findFirst: vi.fn(), findMany: vi.fn() }));
 
@@ -53,6 +53,19 @@ describe("stored backlinks", () => {
     vi.clearAllMocks();
     mocks.findFirst.mockResolvedValue(snapshot);
     mocks.findMany.mockResolvedValue([snapshot]);
+  });
+
+  it("opens the selected historical snapshot by ID and project even after cache expiry", async () => {
+    await expect(readBacklinksSnapshot("project_1", "snapshot_1")).resolves.toMatchObject({
+      costCents: 0,
+      fetchedAt: "2026-06-01T12:00:00.000Z",
+      rows: [{ anchor: "old" }],
+    });
+    expect(mocks.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: "snapshot_1", projectId: "project_1" },
+      }),
+    );
   });
 
   it("keeps lost rows visible against their saved reference time", async () => {

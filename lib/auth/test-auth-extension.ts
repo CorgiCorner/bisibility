@@ -18,6 +18,6 @@ export async function suppressTestAuthEmail(_email: string, _type: string): Prom
 export function reviewLoginPlugin(): BetterAuthPlugin {
   return { id: "review-login" };
 }
-export function suppressReviewLoginEmail(_email: string, _type: string): boolean {
+export async function suppressReviewLoginEmail(_email: string, _type: string): Promise<boolean> {
   return false;
 }

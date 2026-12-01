@@ -50,7 +50,6 @@ describe("takePageSnapshotAction", () => {
     mocks.prisma.pageSnapshot.findFirst.mockResolvedValue(null);
     mocks.prisma.project.findFirst.mockResolvedValue({
       domain: "example.com",
-      sitemapMonitoringEnabled: true,
     });
     mocks.prisma.sitemapSnapshot.findMany.mockResolvedValue([
       {

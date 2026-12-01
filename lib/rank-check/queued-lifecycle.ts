@@ -14,6 +14,7 @@ import { resolveSerpDepth } from "@/lib/serp/constants";
 import { positiveCostCents } from "./cost";
 import { storedDeferralReason } from "./deferral-reason";
 import { RankCheckClosedBeforePersistenceError } from "./persistence-errors";
+import { finalizeAwaitingQueuedReads, releaseQueuedReadAtDeadline } from "./queued-held-read";
 import {
   assertQueuedPersistenceLease,
   claimQueuedPersistenceLease,
@@ -24,6 +25,7 @@ import {
   ACTIVE_QUEUED_BATCH_STATES,
   ACTIVE_QUEUED_TASK_STATES,
   countQueuedStates,
+  OPEN_QUEUED_TASK_STATES,
   queuedTaskStateForRankCheck,
 } from "./queued-state";
 import {
@@ -45,10 +47,11 @@ async function taskStateCounts(
     where: { batchId },
   });
   return {
+    awaitingSecondRead: countQueuedStates(groups, ["awaiting_second_read"]),
     completed: countQueuedStates(groups, ["completed"]),
     deferred: countQueuedStates(groups, ["deferred"]),
     failed: countQueuedStates(groups, ["failed"]),
-    pending: countQueuedStates(groups, ACTIVE_QUEUED_TASK_STATES),
+    pending: countQueuedStates(groups, OPEN_QUEUED_TASK_STATES),
   };
 }
 
@@ -59,6 +62,7 @@ export async function queuedBatchProgress(batchId: string) {
     where: { id: batchId },
   });
   return {
+    ...(counts.awaitingSecondRead > 0 ? { awaitingSecondRead: counts.awaitingSecondRead } : {}),
     completed: counts.completed,
     deferred: counts.deferred,
     failed: counts.failed,
@@ -93,6 +97,7 @@ async function reconcileTaskAtDeadline(
     Array<{ state: string; persistenceLeaseOwner: string | null }>
   >`SELECT state,"persistenceLeaseOwner" FROM queued_rank_check_tasks WHERE id=${task.id} FOR UPDATE`;
   if (!current || !ACTIVE_QUEUED_TASK_STATES.includes(current.state)) return;
+  if (await releaseQueuedReadAtDeadline(tx, task, current, reason)) return;
   await captureRecoveryCandidate(tx, task.rankCheckId, { finishedAt: now }, now);
   const persistenceState = ["persisting", "provider_failed", "ready"].includes(current.state);
   const lease = persistenceState ? await claimQueuedPersistenceLease(task.id, tx, "cleanup") : null;
@@ -145,7 +150,6 @@ async function reconcileTaskAtDeadline(
       if (!(error instanceof RankCheckClosedBeforePersistenceError)) throw error;
     }
   }
-  // The deferral code names the expiry; the stored text keeps the first failure reason too.
   const detail = withKeptReason(task.error, reason);
   const closed = await tx.rankCheck.updateMany({
     data: {
@@ -247,6 +251,8 @@ export async function deferQueuedRankCheckBatch(
   for (const projectId of projectIds) {
     await publishOperationChanged({ projectId }).catch(() => undefined);
   }
+  if ((await taskStateCounts(prisma, batchId)).awaitingSecondRead > 0)
+    await finalizeAwaitingQueuedReads(batchId);
   return finalizeQueuedBatchState(batchId, reason);
 }
 
@@ -258,9 +264,8 @@ function terminalBatchState(counts: Awaited<ReturnType<typeof taskStateCounts>>)
 
 export async function finalizeQueuedBatchState(batchId: string, deferredReason?: string) {
   const counts = await taskStateCounts(prisma, batchId);
-  if (counts.pending > 0) {
-    const progress = await queuedBatchProgress(batchId);
-    return progress;
+  if (counts.pending > 0 || counts.awaitingSecondRead > 0) {
+    return queuedBatchProgress(batchId);
   }
   const state = terminalBatchState(counts);
   const now = new Date();

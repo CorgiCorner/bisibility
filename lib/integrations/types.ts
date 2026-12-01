@@ -1,3 +1,4 @@
+import type { CapacityFailure } from "@/lib/capacity/action";
 import type { ActiveIntegrationKind } from "@/lib/integrations/category-copy";
 import type { GooglePropertyFailure } from "@/lib/integrations/google-property-failure";
 import type { ConnectionRecoveryView } from "@/lib/integrations/provider-recovery/types";
@@ -113,6 +114,7 @@ export type GoogleOAuthSetup = {
   properties: readonly GooglePropertyOption[];
   provider?: "ga4" | "gsc";
   requiresReauth?: boolean;
+  reason?: "activation_required";
 };
 
 export type GooglePropertySaveResult =
@@ -193,6 +195,7 @@ export type ProviderTestResult = {
 
 export type ProviderTrafficSyncResult = {
   connections: number;
+  refusal?: { reason: "activation_required"; message: string };
   keywordSnapshots: number;
   pageSnapshots: number;
   runs: readonly { status: string }[];
@@ -213,7 +216,7 @@ export type ProviderActionHandlers = {
   completeGooglePropertySelection?(input: {
     projectId: string;
     property: string;
-  }): Promise<GooglePropertySelectionResult>;
+  }): Promise<GooglePropertySelectionResult | CapacityFailure>;
   loadStoredGoogleProperties?(input: {
     projectId: string;
     provider: "ga4" | "gsc";
@@ -222,12 +225,14 @@ export type ProviderActionHandlers = {
     projectId: string;
     property: string;
     provider: "ga4" | "gsc";
-  }): Promise<GooglePropertySaveResult>;
+  }): Promise<GooglePropertySaveResult | CapacityFailure>;
   connectProvider(input: ConnectProviderActionInput): Promise<unknown>;
   disconnectProvider?(input: DisconnectProviderInput): Promise<unknown>;
   updateProviderSettings(input: ProviderConnectionSettingsInput): Promise<unknown>;
   syncProjectTraffic?(input: { projectId: string }): Promise<ProviderTrafficSyncResult>;
-  testProviderConnection(input: TestProviderConnectionInput): Promise<ProviderTestResult>;
+  testProviderConnection(
+    input: TestProviderConnectionInput,
+  ): Promise<ProviderTestResult & { reason?: "activation_required" }>;
   updateProviderCost(input: UpdateProviderCostInput): Promise<unknown>;
   updateProviderRate?(input: UpdateProviderRateInput): Promise<unknown>;
 };

@@ -5,7 +5,7 @@ import { CapacityLimitError } from "@/lib/capacity/errors";
 import { errorToolResult, restFailureToolError } from "@/lib/mcp/result";
 import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { expect, it } from "vitest";
-import { capacityActionClient, withCapacityFailure } from "./action";
+import { capacityActionClient, capacityActionServer, withCapacityFailure } from "./action";
 
 it("keeps unexpected client action failures as rejections", async () => {
   const error = new Error("Unexpected transfer failure.");
@@ -72,5 +72,27 @@ it("reuses main's subscription_required response and never disguises it as a cap
   expect(restFailureToolError(body, 403)).toMatchObject({
     code: "subscription_required",
     status: 403,
+  });
+});
+
+it("preserves activation denials across nested server and client action wrappers", async () => {
+  const action = () =>
+    withCapacityFailure(async () => {
+      throw new OperationAccessDeniedError({ reason: "activation_required" });
+    });
+  await expect(action()).resolves.toEqual({
+    ok: false,
+    capacityFailure: {
+      code: "activation_required",
+      message: "Activate a paid plan to run this action.",
+    },
+  });
+  await expect(capacityActionServer(action)()).rejects.toMatchObject({
+    reason: "activation_required",
+    subscriptionRequired: false,
+  });
+  await expect(capacityActionClient(action)()).rejects.toMatchObject({
+    code: "activation_required",
+    message: "Activate a paid plan to run this action.",
   });
 });

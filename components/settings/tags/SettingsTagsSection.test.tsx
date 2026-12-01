@@ -104,6 +104,12 @@ describe("SettingsTagsSection", () => {
     expect(screen.getByRole("dialog", { name: "Edit Docs" })).toBeInTheDocument();
   });
 
+  it("opens the existing new-tag drawer from its initial dialog state", () => {
+    renderSection({ initialDialog: { type: "create" }, rows: [] });
+    expect(screen.getByRole("dialog", { name: "New tag" })).toBeInTheDocument();
+    expect(actions.saveRule).not.toHaveBeenCalled();
+  });
+
   it("warns with the keyword and segment counts before delete", () => {
     renderSection({ initialDialog: { row: docs, type: "delete" } });
     expect(screen.getByRole("dialog", { name: "Remove Docs?" })).toHaveTextContent(

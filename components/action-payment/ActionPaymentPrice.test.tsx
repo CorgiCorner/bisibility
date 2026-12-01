@@ -22,20 +22,23 @@ it("prefetches only an exact free estimate and displays future provider-native u
   });
 });
 
-it("rounds a displayed credit estimate and keeps the exact amount in the title", async () => {
+it.each([
+  ["en", "about 99 credits", "98.889 credits"],
+  ["pl", "około 99 kredytów", "98,889 kredytu"],
+] as const)("displays the Credits estimate and exact value in %s", async (locale, shown, exact) => {
   const action = vi.fn().mockResolvedValue({
     estimate: true,
     ok: true,
     payment: paymentQuote({
       charge: {
         certainty: "estimate",
-        unit: { kind: "credits", key: "bisibility", plural: "Credits", singular: "Credit" },
+        unit: { kind: "credits", key: "credits", plural: "Credits", singular: "Credit" },
         value: "9.8889",
       },
     }),
   });
-  render(<ActionPaymentPrice action={action} input={{ projectId: "project" }} />);
-  expect(await screen.findByText("≈ 9.89 Credits")).toHaveAttribute("title", "≈ 9.8889 Credits");
+  render(<ActionPaymentPrice action={action} input={{ projectId: "project" }} />, { locale });
+  expect(await screen.findByText(shown)).toHaveAttribute("title", exact);
 });
 
 it("shows Review price for expired or missing quotes instead of a scalar-dollar fallback", async () => {

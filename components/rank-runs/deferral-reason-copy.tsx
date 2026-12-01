@@ -58,7 +58,7 @@ export function deferralDetail(code: DeferralReasonCode, t: RankRunTranslator) {
   return t(DETAIL[code]);
 }
 
-function deferralAction(code: DeferralReasonCode, projectRef: ProjectRef) {
+export function deferralAction(code: DeferralReasonCode, projectRef: ProjectRef) {
   if (
     code === "provider_account_blocked" ||
     code === "credentials_unavailable" ||

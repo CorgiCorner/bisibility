@@ -177,6 +177,60 @@ describe("live rank deployment boundary", () => {
     expect(finish).toHaveBeenCalledOnce();
   });
 
+  it("holds every read a Credits check may make and reserves one read per attempt", async () => {
+    vi.stubEnv("SCHEDULER_DRIVER", "none");
+    mocks.connection.mockResolvedValue({
+      credentialSource: "hosted",
+      projectId: "project_1",
+      provider: "dataforseo",
+    });
+    mocks.startExecution.mockResolvedValue({
+      credentials: {},
+      started: true,
+      costCents: 0.8,
+      quantity: 2,
+      lastRequestCostCents: 0.4,
+      finish: vi.fn(),
+    });
+    await runCheck(input(provider));
+    expect(mocks.startExecution).toHaveBeenCalledWith(
+      expect.objectContaining({
+        // Default depth is 100: ten result pages plus the surcharge page, held twice.
+        // The captured definition forces restoration on, so the off path is covered on rankCheckMaxReads.
+        estimatedCostCents: "4.4000",
+        estimatedQuantity: "2.000000",
+        attemptEstimate: { costCents: "2.2", quantity: "1.000000" },
+      }),
+    );
+    vi.unstubAllEnvs();
+  });
+
+  it("holds the one-page price when the project turns restoration off", async () => {
+    vi.stubEnv("SCHEDULER_DRIVER", "none");
+    mocks.connection.mockResolvedValue({
+      credentialSource: "hosted",
+      projectId: "project_1",
+      provider: "dataforseo",
+    });
+    mocks.startExecution.mockResolvedValue({
+      credentials: {},
+      started: true,
+      costCents: 2,
+      quantity: 1,
+      lastRequestCostCents: 2,
+      finish: vi.fn(),
+    });
+    await runCheck({ ...input(provider), restoreAlteredSerpResults: false });
+    expect(mocks.startExecution).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimatedCostCents: "2",
+        estimatedQuantity: "1.000000",
+        attemptEstimate: { costCents: "2", quantity: "1.000000" },
+      }),
+    );
+    vi.unstubAllEnvs();
+  });
+
   it.each([
     [0.3, 0.3, 0.3],
     [0, 0, 0],

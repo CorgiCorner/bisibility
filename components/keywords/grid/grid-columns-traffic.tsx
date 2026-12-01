@@ -73,7 +73,7 @@ export function trafficColumns({
       id: "clicks",
       meta: { align: "end", title: clicks },
       minSize: 96,
-      size: 96,
+      size: 104,
       sortDescFirst: true,
     },
     {

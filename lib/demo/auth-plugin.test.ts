@@ -35,11 +35,14 @@ async function fixture() {
     rateLimit: { enabled: false },
   });
   const context = await auth.$context;
-  const user = await context.internalAdapter.createUser({
-    email: "demo@example.com",
-    name: "Demo",
-    emailVerified: true,
-  });
+  const user = await context.internalAdapter.createUser(
+    {
+      email: "demo@example.com",
+      name: "Demo",
+      emailVerified: true,
+    },
+    { method: "test" },
+  );
   identities.legacy.mockResolvedValue(user);
   const request = (path: string, body: object, requestOrigin = origin) =>
     auth.handler(
@@ -124,16 +127,22 @@ describe("public demo authentication boundary", () => {
       rateLimit: { enabled: false },
     });
     const context = await auth.$context;
-    const owner = await context.internalAdapter.createUser({
-      email: "owner@example.com",
-      name: "Owner",
-      emailVerified: true,
-    });
-    const viewer = await context.internalAdapter.createUser({
-      email: "viewer@example.com",
-      name: "Viewer",
-      emailVerified: true,
-    });
+    const owner = await context.internalAdapter.createUser(
+      {
+        email: "owner@example.com",
+        name: "Owner",
+        emailVerified: true,
+      },
+      { method: "test" },
+    );
+    const viewer = await context.internalAdapter.createUser(
+      {
+        email: "viewer@example.com",
+        name: "Viewer",
+        emailVerified: true,
+      },
+      { method: "test" },
+    );
     identities.owner.mockResolvedValue(owner);
     identities.viewer.mockResolvedValue(viewer);
     const request = (path: string, body: object) =>

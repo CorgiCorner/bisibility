@@ -257,6 +257,36 @@ describe("live priority is not applicable; queued priority stays exact", () => {
     });
   });
 
+  it("matches each read of one live check instead of calling the pair ambiguous", () => {
+    const secondTag = `${payload.tag};r=2`;
+    const secondPayload = { ...livePayload, tag: secondTag };
+    const second = {
+      ...task,
+      id: "second-read",
+      tag: secondTag,
+      metadata: { ...secondPayload, function: "live" },
+    };
+    const secondSubmission = { ...live, nativeTag: secondTag, payload: secondPayload };
+    expect(matchHistoryTask(payload.tag, live, [task, second])).toEqual({ kind: "match", task });
+    expect(matchHistoryTask(secondTag, secondSubmission, [task, second])).toEqual({
+      kind: "match",
+      task: second,
+    });
+    expect(
+      matchHistoryTask(secondTag, secondSubmission, [second, { ...second, id: "other" }]),
+    ).toEqual({ kind: "ambiguous" });
+  });
+
+  it("does not match a read marker other than ;r=2", () => {
+    const bad = `${payload.tag};r=1`;
+    const badPayload = { ...livePayload, tag: bad };
+    expect(
+      matchHistoryTask(bad, { ...live, nativeTag: bad, payload: badPayload }, [
+        { ...task, tag: bad, metadata: { ...badPayload, function: "live" } },
+      ]),
+    ).toEqual({ kind: "no_match" });
+  });
+
   it("rejects queued candidate priority absence and difference", () => {
     expect(matchHistoryTask(payload.tag, retained, [candidate({ metadata: livePayload })])).toEqual(
       { kind: "no_match" },

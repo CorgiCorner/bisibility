@@ -125,6 +125,23 @@ it("serializes the settings-card chrome its cards read", async () => {
   ]);
 });
 
+it("reuses metering loaded by the page and still checks provider edit rights", async () => {
+  mocks.role.mockReturnValue("viewer");
+  mocks.readable.mockResolvedValue({
+    actor: {},
+    project: { id: "project_1", writeMode: "active" },
+  });
+  const metering = emptyProjectUsage(new Date("2026-10-01T00:00:00Z"));
+  renderToStaticMarkup(
+    await IntegrationUsagePanel({ projectRef: "prj_1", editBudget: true, metering }),
+  );
+
+  expect(mocks.metering).not.toHaveBeenCalled();
+  expect(mocks.readable).toHaveBeenCalledWith("prj_1");
+  expect(mocks.usageCard.mock.calls[0][0]).toMatchObject({ canEditBudget: false });
+  expect(mocks.meterCard.mock.calls[0][0].data).toBe(metering);
+});
+
 it("passes the authorized usage read and edit rights to the budget extension", async () => {
   mocks.role.mockReturnValue("owner");
   mocks.readable.mockResolvedValue({

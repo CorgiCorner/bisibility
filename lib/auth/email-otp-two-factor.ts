@@ -11,7 +11,9 @@ const TWO_FACTOR_COOKIE_NAME = "two_factor";
 const TWO_FACTOR_TABLE = "twoFactor";
 const TWO_FACTOR_COOKIE_MAX_AGE_SECONDS = 10 * 60;
 
-type EmailOtpTwoFactorContext = Parameters<typeof deleteSessionCookie>[0];
+type EmailOtpTwoFactorContext = Parameters<typeof deleteSessionCookie>[0] & {
+  context: { responseHeaders?: Headers };
+};
 
 export async function startTwoFactorChallenge(ctx: EmailOtpTwoFactorContext) {
   const signedIn = ctx.context.newSession;

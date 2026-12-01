@@ -11,7 +11,12 @@ import { effectiveKeywordDepth } from "@/lib/rank-check/schedules/effective-keyw
 import type { KeywordCreateChange } from "@/lib/schemas/keyword-create-review";
 import { resolveSerpDepth } from "@/lib/serp/constants";
 import { scheduleNotFound } from "./errors";
-import { cadenceIsActive, providerForPolicy, rankUnitCents } from "./review-cost";
+import {
+  cadenceIsActive,
+  providerForPolicy,
+  rankUnitCents,
+  readRestoreAlteredSerpResults,
+} from "./review-cost";
 import { resolveCreateSource } from "./review-create-source";
 import {
   asCadence,
@@ -103,6 +108,7 @@ export async function loadCreateKeywords(
   const projectDepth = resolveSerpDepth(defaults?.serpDepth);
   const timezone = defaults?.timezone ?? "UTC";
   const provider = await projectSerpProviderId(client, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(client, projectId);
   const target = input.scheduleId
     ? await client.checkSchedule.findFirst({
         where: {
@@ -183,6 +189,7 @@ export async function loadCreateKeywords(
           rankUnitCents(
             resolveSerpDepth(cadence?.serpDepth ?? projectDepth),
             providerForPolicy(policy, provider),
+            restoreAlteredSerpResults,
           ),
         ),
         providerBefore: null,

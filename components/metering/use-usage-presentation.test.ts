@@ -131,18 +131,18 @@ it("keeps project name context in budget labels", () => {
 describe("funding-aware credit presentation", () => {
   it("shows retained customer charges in credits for any provider, without applying a second margin", () => {
     const p = useUsagePresentation();
-    expect(p.figure(amount("1000", "customer_cents"))).toBe("1,000");
+    expect(p.figure(amount("1000", "customer_cents"))).toBe("10,000");
     expect(p.unit("customer_cents")).toBe("Credits");
-    expect(p.figure(amount("12.5", "customer_cents"))).toBe("12.5");
-    expect(p.figure(amount("25", "customer_cents"))).toBe("25");
+    expect(p.figure(amount("12.5", "customer_cents"))).toBe("125");
+    expect(p.figure(amount("25", "customer_cents"))).toBe("250");
     expect(p.figure(amount("3", "requests"))).toBe("3");
     expect(p.unit("requests")).toBe("Requests");
   });
 
   it("keeps tiny credit balances visible and exact without a currency conversion", () => {
     const p = useUsagePresentation();
-    expect(p.figure(amount("0.0001", "customer_cents"))).toBe("0.0001");
-    expect(p.figure(amount("-7.4071", "customer_cents"))).toBe("-7.4071");
+    expect(p.figure(amount("0.0001", "customer_cents"))).toBe("about 1");
+    expect(p.figure(amount("-7.4071", "customer_cents"))).toBe("about -74");
     expect(p.figure(amount("0", "customer_cents"))).toBe("0");
   });
 
@@ -182,8 +182,8 @@ describe("funding-aware credit presentation", () => {
   it("does not let the BYOK currency/raw-unit preference change the credit denomination", () => {
     saved.options = { moneyDisplay: "raw-unit", moneyFractionDigits: 0 };
     const p = useUsagePresentation();
-    expect(p.figure(amount("1000", "customer_cents"))).toBe("1,000");
-    expect(p.figure(amount("0.0001", "customer_cents"))).toBe("0.0001");
+    expect(p.figure(amount("1000", "customer_cents"))).toBe("10,000");
+    expect(p.figure(amount("0.0001", "customer_cents"))).toBe("about 1");
     expect(p.unit("customer_cents")).toBe("Credits");
     expect(p.figure({ ...amount("", "customer_cents"), certainty: "unknown" })).toBe("");
   });

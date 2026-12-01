@@ -6,7 +6,13 @@ import type { KeywordCreateChange } from "@/lib/schemas/keyword-create-review";
 import { resolveSerpDepth, type SerpDepth } from "@/lib/serp/constants";
 import type { ScheduleStateCommand } from "./current-state";
 import type { ScheduleCreateInput, ScheduleUpdateInput } from "./mutations";
-import { aiUnitCents, providerForPolicy, type ReviewCadence, rankUnitCents } from "./review-cost";
+import {
+  aiUnitCents,
+  providerForPolicy,
+  type ReviewCadence,
+  rankUnitCents,
+  readRestoreAlteredSerpResults,
+} from "./review-cost";
 import { loadCreateKeywords } from "./review-load-create-keywords";
 import { loadKeywordCadence } from "./review-load-keyword-cadence";
 import { loadKeywords } from "./review-load-keywords";
@@ -141,12 +147,21 @@ async function loadCreate(
   };
   const policy = body.input.providerPolicy ?? null;
   const projectProvider = await projectSerpProviderId(db, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(db, projectId);
   return pack(
     projectDepth,
     now,
     "create",
     idle(),
-    quote(cadence, 0, rankUnitCents(projectDepth, providerForPolicy(policy, projectProvider))),
+    quote(
+      cadence,
+      0,
+      rankUnitCents(
+        projectDepth,
+        providerForPolicy(policy, projectProvider),
+        restoreAlteredSerpResults,
+      ),
+    ),
     false,
     policy,
     policy,
@@ -219,8 +234,13 @@ async function loadRankUpdate(
         : "update";
   const depth = (cadence: ReviewCadence) => resolveSerpDepth(cadence.serpDepth ?? projectDepth);
   const projectProvider = await projectSerpProviderId(db, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(db, projectId);
   const unit = (cadence: ReviewCadence, policy: string | null) =>
-    rankUnitCents(depth(cadence), providerForPolicy(policy, projectProvider));
+    rankUnitCents(
+      depth(cadence),
+      providerForPolicy(policy, projectProvider),
+      restoreAlteredSerpResults,
+    );
   return pack(
     projectDepth,
     now,

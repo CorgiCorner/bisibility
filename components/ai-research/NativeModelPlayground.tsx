@@ -1,4 +1,5 @@
 "use client";
+import { ActivationNotice } from "@/components/shell/ActivationLink";
 import type { ModelPlaygroundCatalogLoader } from "@/lib/model-playground/catalog-request";
 import { columnBlocker } from "@/lib/model-playground/composer-blockers";
 import type { ModelPlaygroundCopy } from "@/lib/model-playground/composer-copy";
@@ -13,8 +14,7 @@ import {
 } from "@/lib/model-playground/composer-state";
 import { projectColumnResult, type ResultColumn } from "@/lib/model-playground/result-view";
 import type { ModelColumn } from "@/lib/model-playground/types";
-import type { ComponentProps } from "react";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { ModelPlaygroundAddColumn } from "./ModelPlaygroundAddColumn";
 import { ModelPlaygroundColumnSettings } from "./ModelPlaygroundColumnSettings";
 import { type ModelPlaygroundChoice, ModelPlaygroundComposer } from "./ModelPlaygroundComposer";
@@ -30,6 +30,7 @@ import { useModelPlaygroundReport } from "./useModelPlaygroundReport";
 export type NativeModelPlaygroundConfig = Omit<ModelPlaygroundConfig, "canRun"> & {
   enabled: true;
   canConnect: boolean;
+  activationRequired?: boolean;
   copy: ModelPlaygroundCopy;
   languages: readonly ModelPlaygroundChoice[];
   markets: readonly ModelPlaygroundChoice[];
@@ -55,7 +56,7 @@ export function NativeModelPlayground({
   topics: ResultsProps["topics"];
   sourceOverrides: ResultsProps["sourceContext"]["overrides"];
 }>) {
-  const copy = useModelPlaygroundCopy(config.copy);
+  const copy = useModelPlaygroundCopy(config.copy, config.activationRequired);
   const { catalogs, setCatalogs, refreshCatalogs } = useModelPlaygroundCatalogs(
     config.catalogs,
     config.connections,
@@ -150,9 +151,7 @@ export function NativeModelPlayground({
   return (
     <div className="grid min-w-0 gap-4" data-native-model-playground>
       {!canRun ? (
-        <p className="m-0 text-ui-body text-fg-muted" role="status">
-          {copy.readOnly}
-        </p>
+        <ActivationNotice activation={config.activationRequired}>{copy.readOnly}</ActivationNotice>
       ) : null}
       {!needsSetup ? (
         <ModelPlaygroundComposer

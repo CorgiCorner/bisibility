@@ -4,6 +4,7 @@ import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { readGscCredentials } from "@/lib/providers/analytics/gsc-credentials";
 import { decryptProviderCredentials } from "@/lib/providers/crypto";
 import { formatSyncPaused, formatSyncResumed, logSyncInfo } from "./activity-log";
@@ -167,6 +168,7 @@ export async function transitionExactSearchImport(
 
     const data = transitionData(row, input);
     if (!data) return unavailable();
+    if (data.state === "queued") await assertRequestAccessInTransaction(tx, project.id);
     const updated = await tx.searchAnalyticsImport.updateMany({
       data,
       where: {

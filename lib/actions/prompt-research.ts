@@ -12,8 +12,10 @@ import { aiVisibilityPath } from "@/lib/ai-tracking/ai-visibility-paths";
 import { canWriteAiTracking } from "@/lib/ai-tracking/projections/schedule-list";
 import { auditTrackingAcceptance, auditTrackingCatalog } from "@/lib/api/ai-tracking-audit";
 import { trackingScope } from "@/lib/api/ai-tracking-service";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { getProjectRole } from "@/lib/auth/authorize";
 import { withCapacityFailure } from "@/lib/capacity/action";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { reuseWindowLabel } from "@/lib/project-data-cache/duration";
 import { effectiveProjectLookupTtl } from "@/lib/provider-lookups/effective-lookup-ttl";
 import { ProviderLookupSignal } from "@/lib/provider-lookups/paid-call";
@@ -78,6 +80,8 @@ export async function lookupPromptResearchAction(projectId: string, value: unkno
 
     return { ...outcome, prompts: projectResearchQuestions(outcome.result.rows, state) };
   } catch (error) {
+    if (isActivationRequiredError(error))
+      return { ok: false as const, reason: error.reason, message: ACTIVATION_REQUIRED_DETAIL };
     const budget = budgetFailureResult(error);
     if (budget) return { ok: false as const, reason: budget.code, message: budget.message };
     throw error;

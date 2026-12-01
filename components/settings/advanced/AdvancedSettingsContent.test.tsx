@@ -54,6 +54,40 @@ function hostedProps(): AdvancedSettingsContentProps {
 }
 
 describe("AdvancedSettingsContent", () => {
+  it("saves restored altered results only when the owner turns the switch off", async () => {
+    const user = userEvent.setup();
+    const updateAlteredResults = vi.fn(async () => ({ restoreAlteredSerpResults: false }));
+    render(
+      <ToastProvider>
+        <AdvancedSettingsContent
+          {...hostedProps()}
+          canRestoreAlteredResults
+          updateAlteredResults={updateAlteredResults}
+        />
+      </ToastProvider>,
+    );
+
+    const toggle = screen.getByRole("switch", { name: "Restore altered Google results" });
+    expect(toggle).toBeChecked();
+    await user.click(toggle);
+
+    await waitFor(() =>
+      expect(updateAlteredResults).toHaveBeenCalledWith({
+        projectId: "prj_story",
+        restoreAlteredSerpResults: false,
+      }),
+    );
+  });
+
+  it("leaves the switch disabled for someone who cannot change project settings", () => {
+    render(
+      <ToastProvider>
+        <AdvancedSettingsContent {...hostedProps()} />
+      </ToastProvider>,
+    );
+    expect(screen.getByRole("switch", { name: "Restore altered Google results" })).toBeDisabled();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
   });

@@ -100,7 +100,17 @@ export async function runAssistantSpendBreaker(options: Options = {}) {
       after: { reason: trip.reason, threshold: trip.threshold, ...figures },
     });
     if (!raised.changed) return null;
-    return { ...trip, ...figures };
+    const { recordAiDisabledAlert } = await import("./funding-extension");
+    const alertId = await recordAiDisabledAlert(tx, {
+      at: now,
+      dailyCents: figures.dailyCents,
+      hourlyCents: figures.hourlyCents,
+      reason: trip.reason,
+      source: "spend_breaker",
+      threshold: trip.threshold,
+      unsettledAttempts: figures.unsettledAttempts,
+    });
+    return { ...trip, ...figures, alertId };
   });
   if (!outcome) return { tripped: null };
   const notify = options.notify ?? notifyOps;
@@ -123,5 +133,10 @@ export async function runAssistantSpendBreaker(options: Options = {}) {
     // The switch is already set and audited; a lost alert must not undo or repeat the trip.
     console.error("[assistant] spend breaker alert failed");
   }
-  return { tripped: outcome };
+  const { alertId, ...tripped } = outcome;
+  if (alertId) {
+    const { scheduleAiLimitAlertSend } = await import("./funding-extension");
+    scheduleAiLimitAlertSend(alertId);
+  }
+  return { tripped };
 }

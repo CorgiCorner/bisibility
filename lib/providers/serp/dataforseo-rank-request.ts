@@ -3,6 +3,7 @@ import type { SerpRankInput } from "@/lib/providers/types";
 import { resolveSerpStopOnMatch } from "@/lib/serp/constants";
 import type { ProviderRequest } from "@usagekit/providers";
 import { dataForSeoGoogleParams } from "./dataforseo-client";
+import { resolvePoisonedResults } from "./dataforseo-resolve-poisoned";
 
 export const DATA_FOR_SEO_SERP_URL =
   "https://api.dataforseo.com/v3/serp/google/organic/live/advanced";
@@ -21,6 +22,7 @@ export function dataForSeoRankTask(input: SerpRankInput) {
     keyword: input.keyword,
     search_param: "&nfpr=1",
     device: input.device,
+    ...resolvePoisonedResults(input.restoreAlteredSerpResults),
     ...(tag ? { tag } : {}),
     ...(resolveSerpStopOnMatch(input.stopOnMatch)
       ? {

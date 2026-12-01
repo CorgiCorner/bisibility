@@ -32,31 +32,59 @@ export function snapshotRankReportContext(context: RankReportContext): RankRepor
 }
 
 /** Context comes only from a verified server session/bearer adapter, never the request body. */
+export async function authorizeRankReportProject(
+  tx: Prisma.TransactionClient,
+  context: RankReportContext,
+  projectRef: string,
+) {
+  let actor = context.actor;
+  if (context.transport === "project_key") {
+    const project = await tx.project.findFirst({
+      select: { id: true, publicId: true, domain: true },
+      where: { publicId: projectRef },
+    });
+    if (!project) throw new RankReportSelectionError();
+    authorize(actor, "read", { projectId: project.id, type: "keyword" });
+    return { actor, project };
+  }
+
+  const [scope] = await tx.$queryRaw<
+    Array<{
+      id: string;
+      publicId: string;
+      domain: string | null;
+      active: boolean;
+      role: Role | null;
+    }>
+  >`
+    SELECT project.id, project."publicId", project.domain,
+      account.id IS NOT NULL AS active, membership.role::text AS role
+    FROM projects project
+    LEFT JOIN users account ON account.id = ${actor.id} AND account."deactivatedAt" IS NULL
+    LEFT JOIN memberships membership ON membership."userId" = account.id
+      AND membership."projectId" = project.id
+    WHERE project."publicId" = ${projectRef}
+  `;
+  if (!scope) throw new RankReportSelectionError();
+  if (!scope.active) throw new AuthorizationError("forbidden");
+  const { id, publicId, domain, role } = scope;
+  const project = { id, publicId, domain };
+  actor = { ...actor, memberships: role ? [{ projectId: id, role }] : [] };
+  authorize(actor, "read", { projectId: id, type: "keyword" });
+  return { actor, project };
+}
+
 export async function authorizeRankReportScope(
   tx: Prisma.TransactionClient,
   context: RankReportContext,
   request: RankReportRequest,
   asOf: Date,
 ) {
-  const project = await tx.project.findFirst({
-    select: { id: true, publicId: true },
-    where: { publicId: request.projectId },
-  });
-  if (!project) throw new RankReportSelectionError();
-  let actor = context.actor;
-  if (context.transport !== "project_key") {
-    const active = await tx.$queryRaw<
-      Array<{ id: string }>
-    >`SELECT id FROM users WHERE id=${actor.id} AND "deactivatedAt" IS NULL`;
-    if (active.length !== 1) throw new AuthorizationError("forbidden");
-    const memberships = await tx.$queryRaw<Array<{ role: Role }>>`
-      SELECT role::text AS role FROM memberships WHERE "userId"=${actor.id} AND "projectId"=${project.id}`;
-    actor = {
-      ...actor,
-      memberships: memberships.map(({ role }) => ({ projectId: project.id, role })),
-    };
-  }
-  authorize(actor, "read", { projectId: project.id, type: "keyword" });
+  const {
+    actor,
+    project: { id, publicId },
+  } = await authorizeRankReportProject(tx, context, request.projectId);
+  const project = { id, publicId };
   const keywords = request.selectedIds.length
     ? await tx.keyword.findMany({
         select: { createdAt: true, id: true, publicId: true },

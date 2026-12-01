@@ -17,6 +17,7 @@ type MarketCostSchedule = {
 type MarketCostInput = {
   defaults: MarketCostSchedule | null;
   providerConnections: (ProviderChainEntry & Parameters<typeof withRankCheckManualRate>[0])[];
+  restoreAlteredSerpResults?: boolean;
 };
 
 export type MarketCostKeyword = {
@@ -62,6 +63,7 @@ export function marketMonthlyCostCents(
       overrideCents: primary?.costPerCheckCents == null ? null : Number(primary.costPerCheckCents),
       providerId: primary?.provider ?? null,
       rawFrequency: schedule?.frequency ?? "manual",
+      restoreAlteredSerpResults: project.restoreAlteredSerpResults,
     });
     if (estimate == null) return null;
     total += Number(estimate);

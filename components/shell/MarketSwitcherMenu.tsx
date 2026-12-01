@@ -38,7 +38,7 @@ const listClassName =
   "-mx-1.5 flex max-h-[min(360px,60vh)] flex-col gap-1 overflow-y-auto px-1.5 outline-none";
 
 const rowClassName =
-  "flex min-h-11 w-full flex-none items-center gap-3 rounded-control px-2.5 py-2 text-left text-[13px] text-fg transition-colors hover:bg-bg-sunken active:bg-bg-inset";
+  "grid min-h-11 w-full flex-none grid-cols-[1.75rem_minmax(0,1fr)_auto_0.875rem] items-center gap-x-3 rounded-control px-2.5 py-2 text-left text-[13px] text-fg transition-colors hover:bg-bg-sunken active:bg-bg-inset";
 
 export type MarketSwitcherMenuProps = Readonly<{
   markets: readonly HeaderContextMarket[];
@@ -75,14 +75,18 @@ function MarketOption({ active, domId, onSelect, row, selected }: MarketOptionPr
       tabIndex={-1}
       type="button"
     >
-      <span aria-hidden className="grid h-7 w-7 flex-none place-items-center text-fg-muted">
+      <span
+        aria-hidden
+        className="grid h-7 w-7 place-items-center text-fg-muted"
+        data-market-leading
+      >
         {row.value === ALL_MARKETS_VALUE ? (
           <Globe size={17} weight="regular" />
         ) : (
           <CountryFlag code={row.countryCode ?? ""} className="h-4 w-6 rounded-[2px]" />
         )}
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0">
         <span className="block truncate" data-market-name title={row.name}>
           {row.name}
         </span>
@@ -96,13 +100,13 @@ function MarketOption({ active, domId, onSelect, row, selected }: MarketOptionPr
           </span>
         ) : null}
       </span>
-      {row.paused ? (
-        <span className="flex-none text-[10px] font-normal text-fg-muted">{t("paused")}</span>
-      ) : null}
-      <span className="ml-auto flex-none tabular-nums text-[11px] text-fg-muted" data-market-count>
-        {row.countLabel}
+      <span className="grid justify-items-end text-right text-[11px] font-normal text-fg-muted">
+        <span className="tabular-nums" data-market-count>
+          {row.countLabel}
+        </span>
+        {row.paused ? <span data-market-status>{t("paused")}</span> : null}
       </span>
-      <span className="w-3.5 flex-none text-accent-text">
+      <span className="w-3.5 text-accent-text">
         {selected ? <Check aria-hidden size={14} weight="regular" /> : null}
       </span>
     </button>
@@ -136,7 +140,7 @@ export function MarketSwitcherMenu({
   const [requestedValue, setRequestedValue] = useState(selectedValue);
 
   const allMarketsRow: MarketRow = {
-    countLabel: String(markets.length),
+    countLabel: String(markets.filter((market) => market.status !== "paused").length),
     name: t("all"),
     pair: "",
     value: ALL_MARKETS_VALUE,

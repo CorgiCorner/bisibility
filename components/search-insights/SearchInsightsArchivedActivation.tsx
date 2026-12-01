@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/toast-context";
 import type { SelectSearchInsightsPropertyAction } from "@/lib/actions/search-insights";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { formatDisplayDate } from "@/lib/dates/format";
 import { googlePropertyInsightsFailureMessage } from "@/lib/integrations/google-property-failure";
 import { actionErrorMessage } from "@/lib/ui/action-error";
@@ -43,7 +44,10 @@ export function SearchInsightsArchivedActivation({
     if (!target || busy) return;
     setBusy(true);
     try {
-      const result = await selectPropertyAction({ projectId, property: target.value });
+      const result = await capacityActionClient(selectPropertyAction)({
+        projectId,
+        property: target.value,
+      });
       if (result.status === "reauth_required") {
         showToast(
           result.failure

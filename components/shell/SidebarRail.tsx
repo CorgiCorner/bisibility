@@ -5,7 +5,7 @@
 // three hand-maintained copies: a row change had to land three times or the two live surfaces
 // silently drifted. Sidebar and SidebarNav now compose this; ShellSkeleton mirrors its boxes.
 
-import { compactBadgeClassName } from "@/components/ui/Pill";
+import { CompactBadge } from "@/components/ui/Pill";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { trackModuleNavigation } from "@/lib/analytics/product-interactions";
 import type { NavItem, NavItemGroupDescriptor } from "@/lib/nav/nav-items";
@@ -114,15 +114,7 @@ function SidebarRailBadge({
 }: Readonly<{ badge?: NavItem["badge"]; label?: string }>) {
   if (badge === "experimental" || !badge) return null;
 
-  return (
-    <span
-      // The decorative tag must not change the row's accessible name.
-      aria-hidden
-      className={compactBadgeClassName}
-    >
-      {label}
-    </span>
-  );
+  return <CompactBadge aria-hidden>{label}</CompactBadge>;
 }
 
 export function SidebarRailGroupHeading({

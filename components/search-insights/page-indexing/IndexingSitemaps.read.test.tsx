@@ -11,7 +11,9 @@ const { showToast } = vi.hoisted(() => ({ showToast: vi.fn() }));
 vi.mock("@/components/ui/toast-context", () => ({ useToast: () => ({ showToast }) }));
 
 const snapshot = { readAt: null, rows: [], lastError: null, lastErrorAt: null };
-function view(onRead: () => Promise<{ status: "ok" | "rate_limited" | "error" }>) {
+function view(
+  onRead: () => Promise<{ status: "ok" | "rate_limited" | "error" | "activation_required" }>,
+) {
   return render(
     <FeatureMessagesProvider locale="en" timeZone="UTC" messages={{ ...shared, ...messages }}>
       <IndexingSitemaps snapshot={snapshot} onRead={onRead} />
@@ -51,4 +53,23 @@ it("does not send a second request while the read is pending", async () => {
   await waitFor(() => expect(screen.getByRole("button", { name: /Read sitemaps/ })).toBeDisabled());
   finish?.({ status: "ok" });
   await waitFor(() => expect(routerMock.refresh).toHaveBeenCalledOnce());
+});
+it("asks for a paid plan and does not offer the refused read again", async () => {
+  showToast.mockClear();
+  const read = vi.fn(async () => ({ status: "activation_required" as const }));
+  view(read);
+  fireEvent.click(screen.getByRole("button", { name: "Read sitemaps" }));
+  await waitFor(() =>
+    expect(showToast).toHaveBeenCalledWith(
+      messages.projectSearchInsights.indexing.sitemapReadActivationRequired,
+      { severity: "info" },
+    ),
+  );
+  expect(showToast).not.toHaveBeenCalledWith(
+    expect.stringContaining("Could not read sitemaps"),
+    expect.anything(),
+  );
+  await waitFor(() => expect(screen.getByRole("button", { name: /Read sitemaps/ })).toBeDisabled());
+  fireEvent.click(screen.getByRole("button", { name: /Read sitemaps/ }));
+  expect(read).toHaveBeenCalledOnce();
 });

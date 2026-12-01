@@ -371,6 +371,7 @@
       "syncToastAlreadyRunning": "Ya hay una sincronización en curso. La pantalla se actualizará cuando termine.",
       "syncToastNoConnection": "Conecta antes una propiedad de Search Console y luego ejecuta una sincronización.",
       "syncToastUnavailable": "La sincronización todavía no está disponible. No afecta a nada de lo que ya se ha importado.",
+      "syncToastActivationRequired": "Para sincronizar se necesita un plan de pago. Activa un plan de pago para sincronizar. Los datos ya importados siguen disponibles.",
       "openSearchConsole": "Abrir Search Console",
       "searchConsoleModule": "Módulo de Search Console",
       "noFinalizedDaysForProperty": "Todavía no hay días consolidados para {property}",
@@ -450,7 +451,8 @@
         "outside": "El lote contiene una URL fuera de la propiedad conectada. No se ha enviado ninguna URL.",
         "daily": "Se ha agotado el límite diario de inspecciones. Espera al próximo restablecimiento a medianoche del Pacífico.",
         "minute": "Se ha alcanzado el límite por minuto. Espera un poco antes de volver a intentarlo.",
-        "failure": "La inspección ha fallado. Comprueba la conexión e inténtalo de nuevo."
+        "failure": "La inspección ha fallado. Comprueba la conexión e inténtalo de nuevo.",
+        "activationRequired": "Para inspeccionar se necesita un plan de pago. Activa un plan de pago para inspeccionar URL. No se ha enviado ninguna URL."
       },
       "storedDescription": "Estado de indexación almacenado por Google, no una prueba en directo. Abrir este panel no envía solicitudes a Google.",
       "verdict": "Veredicto",
@@ -595,6 +597,7 @@
       "readSitemaps": "Leer sitemaps",
       "refreshSitemaps": "Actualizar sitemaps",
       "sitemapReadFailed": "No se pudieron leer los sitemaps. Revisa la conexión con Search Console e inténtalo de nuevo.",
+      "sitemapReadActivationRequired": "Para leer los sitemaps se necesita un plan de pago. Activa un plan de pago para leerlos. Los sitemaps guardados siguen disponibles.",
       "sitemapReadRateLimited": "Espera un minuto antes de volver a leer los sitemaps.",
       "inspectionDetails": "Detalles de inspección",
       "modeLabel": "Inspecciones automáticas",

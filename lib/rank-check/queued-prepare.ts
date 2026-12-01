@@ -47,6 +47,7 @@ export async function prepareQueuedRankCheckBatch(
         Math.round((existing.queueDeadlineAt.getTime() - existing.createdAt.getTime()) / 1000),
       ),
       pollIntervalSeconds: config.pollIntervalSeconds,
+      secondReadAllowed: existing.secondReadAllowed,
       startedAt: existing.createdAt.toISOString(),
       state: existing.state,
     };
@@ -133,6 +134,7 @@ export async function prepareQueuedRankCheckBatch(
         priority: config.priority,
         projectId: input.projectId,
         queueDeadlineAt: new Date(now.getTime() + config.maxQueueAgeSeconds * 1000),
+        secondReadAllowed: true,
         ...(runItems.runId ? { runId: runItems.runId } : {}),
         state: deferredReason ? "deferred" : "prepared",
         terminalAt: deferredReason ? now : null,
@@ -230,6 +232,7 @@ export async function prepareQueuedRankCheckBatch(
       batchId: batch.id,
       maxQueueAgeSeconds: config.maxQueueAgeSeconds,
       pollIntervalSeconds: config.pollIntervalSeconds,
+      secondReadAllowed: true,
       startedAt: batch.createdAt.toISOString(),
       state: batch.state,
     };

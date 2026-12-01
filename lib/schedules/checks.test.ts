@@ -121,10 +121,12 @@ it("preserves rank and AI totals for the characterized fixture using existing pr
   });
   expect(scheduleCostTotal([...rank, ...ai])).toEqual({ cents: oldRank + oldAi, unknown: 0 });
 });
-it("does not turn stale AI pricing into a zero-priced schedule", async () => {
-  const ai = await projectAiSchedules("project", [aiFixture], new Date("2026-11-13T00:00:00Z"));
-  expect(ai[0].monthly_cost_estimate_cents).toBeNull();
-  expect(scheduleCostTotal(ai)).toEqual({ cents: 0, unknown: 1 });
+it("keeps pricing AI schedules after the bound review date", async () => {
+  const [current] = await projectAiSchedules("project", [aiFixture], priceNow);
+  const ai = await projectAiSchedules("project", [aiFixture], new Date("2027-06-01T00:00:00Z"));
+  expect(current.monthly_cost_estimate_cents).not.toBeNull();
+  expect(ai[0].monthly_cost_estimate_cents).toBe(current.monthly_cost_estimate_cents);
+  expect(scheduleCostTotal(ai).unknown).toBe(0);
 });
 it("excludes paused and archived schedules from the active total", async () => {
   const rows = await projectAiSchedules(

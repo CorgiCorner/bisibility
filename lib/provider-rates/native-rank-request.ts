@@ -3,6 +3,7 @@ import { pagesPerCheck } from "@/lib/cost-estimate/estimate";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { meteringNamespace } from "@/lib/metering/runtime";
 import { ownCredentialVersion } from "@/lib/provider-usage/credential-version";
+import { resolvePoisonedResults } from "@/lib/providers/serp/dataforseo-resolve-poisoned";
 import type { SerpDepth } from "@/lib/serp/constants";
 import { formatQuantity } from "@usagekit/core";
 import { nativeProviderCatalog } from "./catalog-source";
@@ -19,6 +20,8 @@ export type NativeRankRequest = {
   keyword: string;
   depth: SerpDepth;
   priority?: "normal" | "high";
+  /** False prices one page. Absent keeps the project default of on. */
+  restoreAlteredSerpResults?: boolean;
 };
 
 /** Exact existing request variant, shared by admission and display-only forecasts. */
@@ -42,6 +45,7 @@ export function nativeRankRequestDescriptor(provider: string, request: NativeRan
               keyword: request.keyword,
               depth: request.depth,
               search_param: "&nfpr=1",
+              ...resolvePoisonedResults(request.restoreAlteredSerpResults),
               ...(request.priority ? { priority: request.priority === "high" ? 2 : 1 } : {}),
             },
           ],
@@ -68,7 +72,7 @@ export async function loadNativeRankRequestCosts(
     where: { id: connection.id },
     select: {
       projectId: true,
-      project: { select: { ownerId: true } },
+      project: { select: { ownerId: true, restoreAlteredSerpResults: true } },
       enabled: true,
       status: true,
     },
@@ -92,7 +96,11 @@ export async function loadNativeRankRequestCosts(
   const quotes = new Map<string, number | null>();
   const costs: (number | null)[] = [];
   for (const request of requests) {
-    const { search, units, matched } = nativeRankRequestDescriptor(connection.provider, request);
+    const { search, units, matched } = nativeRankRequestDescriptor(connection.provider, {
+      ...request,
+      restoreAlteredSerpResults:
+        request.restoreAlteredSerpResults ?? current.project.restoreAlteredSerpResults,
+    });
     if (matched.operation === "unknown") {
       costs.push(null);
       continue;

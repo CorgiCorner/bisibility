@@ -137,7 +137,8 @@ describe("KeywordTrafficCard", () => {
     );
 
     expect(screen.getByText("Search performance")).toBeInTheDocument();
-    expect(screen.getByText("Trailing 28 days")).toBeInTheDocument();
+    expect(screen.queryByText("Trailing 28 days")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /average position.*over 28 days/ })).toBeVisible();
     expect(screen.getAllByText("Google Search Console")).toHaveLength(2);
     expect(
       screen.getByText(
@@ -150,7 +151,7 @@ describe("KeywordTrafficCard", () => {
     );
   });
 
-  it("shows the first-sync wait and reporting lag only when Search Console is connected", () => {
+  it("shows a concise first-sync empty state when Search Console is connected", () => {
     render(
       <KeywordTrafficCard
         projectRef="prj_1"
@@ -164,8 +165,10 @@ describe("KeywordTrafficCard", () => {
     );
 
     expect(screen.getByText("No Search Console data for this keyword yet.")).toBeInTheDocument();
-    expect(screen.getByText("Trailing 28 days")).toBeInTheDocument();
-    expect(screen.getByText(/approximately 3-day reporting lag/)).toBeInTheDocument();
+    expect(screen.queryByText("Trailing 28 days")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /average position.*over 28 days/ })).toBeVisible();
+    expect(screen.queryByText("Project data · all countries and devices")).not.toBeInTheDocument();
+    expect(screen.queryByText(/reporting lag/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Connect Search Console" })).toBeNull();
   });
 
@@ -202,6 +205,7 @@ describe("KeywordTrafficCard", () => {
       />,
     );
     expect(screen.getByText("Landing page performance")).toBeInTheDocument();
+    expect(screen.queryByText("No analytics data for this keyword yet.")).not.toBeInTheDocument();
     expect(screen.getByText("Pageviews")).toBeInTheDocument();
     expect(screen.getAllByText("Plausible").length).toBeGreaterThan(0);
   });

@@ -16,6 +16,7 @@ import {
   LocalMeasurementConflictError,
   LocalMeasurementUnavailableError,
 } from "@/lib/local-monitoring-store/errors";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { PreviewTokenError } from "@/lib/rank-check/runs/preview-token";
 import { z } from "zod";
 import { MonitorLaunchUnavailableError } from "./contracts";
@@ -31,6 +32,7 @@ import type {
 } from "./result";
 
 function failure(error: unknown): MonitorLaunchFailure {
+  if (isActivationRequiredError(error)) return { kind: "unavailable", code: error.reason };
   if (error instanceof AuthorizationError || error instanceof ProjectReadOnlyError)
     return { kind: "forbidden" };
   if (error instanceof PreviewTokenError)

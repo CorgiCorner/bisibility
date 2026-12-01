@@ -1,13 +1,14 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { centsToCreditMillis } from "@/lib/format/credit-count";
 import { Prisma } from "@/lib/generated/prisma/client";
 import {
   HISTORY_SCAN_BOUND,
   type HistoryQuery,
   type HistoryRow,
 } from "@/lib/research-history/contract";
-import { historyCostFromCents } from "@/lib/research-history/cost";
+import { historyCostFromFunding } from "@/lib/research-history/cost";
 import {
   assembleHistoryPage,
   decodeHistoryCursor,
@@ -20,7 +21,12 @@ import {
 import { projectHistoryTimeZone } from "@/lib/research-history/pins";
 import { countValue, ilike, keysetSql, textValues } from "@/lib/research-history/sql";
 import { parseComparisonSnapshot } from "./model";
-import { groupPlaygroundHistory, type PlaygroundHistorySource } from "./playground-history-group";
+import {
+  combinePlaygroundCosts,
+  groupPlaygroundHistory,
+  type PlaygroundCost,
+  type PlaygroundHistorySource,
+} from "./playground-history-group";
 import { fetchedOverviewWhere, playgroundSearch } from "./playground-history-search";
 import type { ComparisonRun } from "./types";
 
@@ -32,22 +38,33 @@ export type PlaygroundHistoryEntry = Pick<
 
 const sideSelect = { costCents: true, customerCostCents: true } as const;
 
-function decimalCents(value: { toString(): string } | null | undefined) {
-  if (value == null) return null;
-  const parsed = Number(value.toString());
-  return Number.isFinite(parsed) ? parsed : null;
+function ledgerUnits(value: { toString(): string }): bigint | null {
+  try {
+    return centsToCreditMillis(value.toString());
+  } catch {
+    return null;
+  }
 }
 
-function runCents(
+/** Hosted sides are charged in Credits; own-key sides keep their provider dollars. */
+function runCost(
   sides: ReadonlyArray<{
     costCents: { toString(): string } | null;
     customerCostCents: { toString(): string } | null;
   }>,
-) {
+): PlaygroundCost | null {
   if (sides.length === 0) return null;
-  const values = sides.map((side) => decimalCents(side.customerCostCents ?? side.costCents));
-  if (values.some((value) => value == null)) return null;
-  return values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+  return combinePlaygroundCosts(
+    sides.map((side) => {
+      if (side.customerCostCents != null) {
+        const credits = ledgerUnits(side.customerCostCents);
+        return credits === null ? null : { credits, ownKey: 0n };
+      }
+      if (side.costCents == null) return null;
+      const ownKey = ledgerUnits(side.costCents);
+      return ownKey === null ? null : { credits: 0n, ownKey };
+    }),
+  );
 }
 
 function sourceFromRun(row: {
@@ -64,7 +81,7 @@ function sourceFromRun(row: {
     if (snapshot.version !== 2 || snapshot.keywordId !== null) return null;
     return {
       aiOverview: snapshot.aiOverview === true,
-      cents: runCents(row.sides),
+      cost: runCost(row.sides),
       createdAt: row.createdAt.toISOString(),
       device: snapshot.device,
       id: row.id,
@@ -223,7 +240,7 @@ export async function readPlaygroundHistory(
         });
   const pinnedKeys = new Set(pins.map((pin) => pin.itemKey));
   const rows: HistoryRow[] = grouped.map((entry) => ({
-    cost: historyCostFromCents(entry.cents),
+    cost: historyCostFromFunding(entry.cost),
     key: entry.id,
     meta: {
       aiOverview: entry.overviewFetched === true,

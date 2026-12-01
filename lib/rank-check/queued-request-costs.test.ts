@@ -54,5 +54,5 @@ test("catalog estimates for separate funding still include the keyword modifier"
       "normal",
       {} as never,
     ),
-  ).toEqual([0.06, 0.3]);
+  ).toEqual([0.12, 0.6]);
 });

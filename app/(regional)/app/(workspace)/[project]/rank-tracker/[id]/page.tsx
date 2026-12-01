@@ -21,6 +21,7 @@ import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { createKeywordAlertRule } from "@/lib/capacity/client-actions";
 import { providerLabel } from "@/lib/checks/attempts";
+import { CHECK_LOG_AT_PARAM, checkLogWindowAt } from "@/lib/keyword-detail/check-log-navigation";
 import { keywordDetailRankState } from "@/lib/keyword-detail/quality-projector";
 import { deriveKeywordDetailState } from "@/lib/keyword-detail/state-model";
 import { rankTrackerDetailReturnHref } from "@/lib/keywords/rank-tracker-detail-navigation";
@@ -29,6 +30,7 @@ import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_aut
 import { getKeywordCompetitors } from "@/lib/queries/competitor-policies";
 import {
   loadKeywordDetailHistoryWindow,
+  loadKeywordHistoryAttemptDiagnostics,
   loadKeywordHistoryPage,
   loadKeywordHistorySnapshot,
   refreshKeywordHistoryWindow,
@@ -58,7 +60,8 @@ export default async function KeywordDetailPage({
   const messages = await loadCoreMessages(runtime.locale, ["projectRankTracker"]);
   const t = createIntlTranslator(runtime.locale, messages, { timeZone: runtime.timeZone });
   const { publicId } = await resolveProjectAccess(project);
-  const returnHref = rankTrackerDetailReturnHref(publicId, (await searchParams) ?? {});
+  const query = (await searchParams) ?? {};
+  const returnHref = rankTrackerDetailReturnHref(publicId, query);
   const [keywordMetadata, tagSuggestions, readable, costContext, targetContext, competitors] =
     await Promise.all([
       getKeywordDetail(publicId, id),
@@ -78,13 +81,14 @@ export default async function KeywordDetailPage({
     keywordId: id,
     windows: keywordHistoryWindows(new Date(), historyTimeZone),
   };
+  const checkLogWindow = checkLogWindowAt(query[CHECK_LOG_AT_PARAM], historyScope.windows);
   let initial: Awaited<
     ReturnType<typeof loadKeywordDetailHistoryWindow<NonNullable<typeof keywordMetadata>>>
   >;
   try {
     initial = await loadKeywordDetailHistoryWindow(
       historyScope,
-      historyScope.windows[1].window,
+      checkLogWindow?.window ?? historyScope.windows[1].window,
       keywordMetadata,
     );
   } catch (error) {
@@ -167,12 +171,12 @@ export default async function KeywordDetailPage({
 
   const positionHistory = (
     <KeywordDetailHistory
+      initialStream={checkLogWindow ? "attempts" : "observations"}
       noMatchDepths={Object.fromEntries(
         storedChecks.flatMap((check) =>
           check.recordedNoMatchDepth ? [[check.checkId, check.recordedNoMatchDepth]] : [],
         ),
       )}
-      keyword={keyword.keyword}
       timeZone={historyTimeZone}
       history={{
         initial: initial.history,
@@ -184,6 +188,10 @@ export default async function KeywordDetailPage({
         readWindow: async (window) => {
           "use server";
           return refreshKeywordHistoryWindow(historyScope, window);
+        },
+        readAttemptDiagnostics: async (checkId) => {
+          "use server";
+          return loadKeywordHistoryAttemptDiagnostics(historyScope, checkId);
         },
         readSnapshot: async (input) => {
           "use server";

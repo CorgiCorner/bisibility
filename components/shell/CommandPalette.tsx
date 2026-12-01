@@ -18,6 +18,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import { navContextFromPathname } from "@/lib/nav/nav-items";
 import type { ExperimentalModuleKey } from "@/lib/settings/experimental-modules";
 import { applyTheme } from "@/lib/theme/browser-theme";
+import { ChatCircleDotsIcon } from "@phosphor-icons/react/dist/csr/ChatCircleDots";
 import { CursorIcon as Cursor } from "@phosphor-icons/react/dist/csr/Cursor";
 import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { usePathname, useRouter } from "next/navigation";
@@ -164,7 +165,7 @@ function CommandPalette({
             title: t("groups.onThisPage"),
             items: registeredCommands.map((cmd) => ({
               id: cmd.id,
-              icon: Cursor,
+              icon: cmd.id === "ask-assistant" ? ChatCircleDotsIcon : Cursor,
               label: cmd.label,
               hint: cmd.hint,
               run: cmd.run,

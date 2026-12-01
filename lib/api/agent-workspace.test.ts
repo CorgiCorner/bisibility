@@ -8,12 +8,14 @@ import { decodeCursor, encodeCursor } from "./pagination";
 const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   get: vi.fn(),
+  cursor: vi.fn(),
   list: vi.fn(),
   context: vi.fn(),
   saveContext: vi.fn(),
 }));
 vi.mock("@/lib/agent-reports/service", () => ({
   createAgentReport: mocks.create,
+  findAgentReportCursor: mocks.cursor,
   getAgentReport: mocks.get,
   listAgentReportPage: mocks.list,
 }));
@@ -103,6 +105,7 @@ describe("workspace REST boundaries", () => {
     vi.clearAllMocks();
     mocks.create.mockResolvedValue(report);
     mocks.get.mockResolvedValue(report);
+    mocks.cursor.mockResolvedValue(report);
     mocks.list.mockResolvedValue({ reports: [report], hasMore: false });
     mocks.saveContext.mockImplementation((_project, input) =>
       Promise.resolve({ ...input, updatedAt: stamp }),
@@ -253,7 +256,7 @@ describe("workspace REST boundaries", () => {
   it.each(["project", "kind", "timestamp"])(
     "rejects a cursor from another %s",
     async (mismatch) => {
-      mocks.get.mockResolvedValue(
+      mocks.cursor.mockResolvedValue(
         mismatch === "project"
           ? null
           : {

@@ -34,7 +34,7 @@
     "tokenLimit": "回答のトークン上限",
     "tokenLimitMax": "最大",
     "tokenLimitTokens": "出力トークン {count} まで",
-    "tokenLimitHint": "推論とツールの手順を含め、回答全体の出力の上限です。停止したクレジット払いの回答は生成量の見積もりで課金されます。見積もりは表示された分を上回ることがありますが、回答が確保した額を超えることはありません。",
+    "tokenLimitHint": "推論とツールの手順を含め、回答全体の出力の上限です。停止したクレジット払いの回答は生成量の見積もりで課金されます。見積もりは表示された分を上回ることがあります。最終的な請求はプロバイダーの応答後に確定し、高くも低くもなり得ます。",
     "stopChargeNote": "停止すると、それまでの生成量の見積もりがすぐに課金されます。見積もりは表示された分を上回ることがあります。OpenRouter の回答は {minutes} 分以内に正確な金額へ補正されます。クレジット残高がマイナスになる場合があります。",
     "funding": "AI funding",
     "byok": "Own key",
@@ -105,7 +105,8 @@
       "credits_paused": "Paid AI credits are paused for now. Answers with your own key still work.",
       "assistant_paused": "The AI assistant is paused for now. Please try again later.",
       "team_daily_limit": "Your team has reached today's limit for paid AI credits. It resets at midnight UTC; answers with your own key still work.",
-      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again."
+      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again.",
+      "activation_required": "この操作を実行するには有料プランを有効にしてください。"
     },
     "statuses": {
       "proposed": "Proposed",
@@ -157,14 +158,15 @@
     "notConnected": "未接続",
     "setup": {
       "title": "アシスタントを設定",
-      "description": "管理者がアシスタントを有効にし、少なくとも1つのモデルを利用可能にする必要があります。その後、次の3つの手順に進んでください。",
+      "description": "管理者がアシスタントを有効にし、少なくとも1つのモデルを利用可能にする必要があります。",
       "connectTitle": "AIプロバイダーを接続",
+      "providerConnected": "AIプロバイダー接続済み",
       "connectDescription": "自分のキーを追加するか、利用可能な場合はクレジットを使います。",
       "memberConnectDescription": "管理者がCreditsを選択するか、共有キーを追加します。独自キーモードでは、チャットに個人用キーも使用できます。",
-      "memberLimitsDescription": "プロジェクトの上限を確認します。変更が必要な場合は管理者に依頼してください。",
+      "memberLimitsDescription": "AIクレジットの月間上限を確認できます。変更が必要な場合は管理者に依頼してください。",
       "connectAction": "プロバイダーを開く",
-      "limitsTitle": "利用上限を確認",
-      "limitsDescription": "このプロジェクトに合った利用金額の上限を設定します。",
+      "limitsTitle": "利用上限を確認（任意）",
+      "limitsDescription": "このプロジェクトのAIクレジットの月間使用額に上限を設定できます。",
       "limitsAction": "利用設定を開く",
       "startTitle": "会話を始める",
       "startDescription": "設定を確認し、モデルを選んで最初の質問を入力します。",

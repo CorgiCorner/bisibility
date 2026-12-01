@@ -1,4 +1,5 @@
 import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
+import type { SetupContext } from "@/lib/getting-started/setup-steps";
 import projectGettingStartedMessages from "@/messages/core/en/project-getting-started.json";
 import sharedMessages from "@/messages/core/en/shared.json";
 import type { ReactNode } from "react";
@@ -52,9 +53,14 @@ vi.mock("@/lib/getting-started/setup-acknowledgement", () => ({
   isSetupAcknowledgedAt: (value: Date | null | undefined) => value != null,
   loadSetupAcknowledgedAt: mocks.loadSetupAcknowledgedAt,
 }));
-vi.mock("@/lib/getting-started/setup-steps", () => ({
-  resolveSetupProgress: mocks.resolveSetupProgress,
-}));
+vi.mock("@/lib/getting-started/setup-steps", async (importOriginal) => {
+  const steps = await importOriginal<typeof import("@/lib/getting-started/setup-steps")>();
+  return {
+    ...steps,
+    resolveSetupProgress: (context: SetupContext) =>
+      mocks.resolveSetupProgress(context) ?? steps.resolveSetupProgress(context),
+  };
+});
 vi.mock("@/i18n/catalog-loader.server", () => ({ loadCoreMessages: mocks.loadCoreMessages }));
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: mocks.resolveRegionalDocumentLocale,
@@ -67,7 +73,22 @@ vi.mock("@/lib/queries/setup-context", () => ({ loadSetupContext: mocks.loadSetu
 import GettingStartedPage from "./page";
 
 const projectRef = "prj_abcdefghijklmnopqrstuvwx";
-const context = { project: { publicRef: projectRef } };
+const context: SetupContext = {
+  completedCheckCount: 2,
+  completionDetails: {
+    firstKeyword: "bicycle repair",
+    rankingSource: { label: "DataForSEO", count: 2 },
+    trackedCompetitor: { label: "repair.example.org", count: 1 },
+  },
+  competitorSetupOutcome: "confirmed",
+  competitorSuggestions: [],
+  inFlightBatch: null,
+  keywordCount: 3,
+  keywordIds: [],
+  project: { exists: true, name: "Bicycle repairs", publicRef: projectRef },
+  providerExists: true,
+  schedule: { mode: "manual" },
+};
 
 /** Every function reachable from a client island's props, which RSC cannot serialize. */
 function functionPaths(value: unknown, path = "props"): string[] {
@@ -94,13 +115,7 @@ describe("getting started route", () => {
       providerRate: { overrideCents: 1, providerId: null },
     });
     mocks.getKeywordRows.mockResolvedValue([]);
-    mocks.resolveSetupProgress.mockReturnValue({
-      completed: true,
-      doneCount: 4,
-      settledCount: 4,
-      steps: [],
-      totalCount: 4,
-    });
+    mocks.resolveSetupProgress.mockReset();
   });
 
   // A resolved step carries its definition, and a definition carries `resolve(ctx)`. Handing the
@@ -164,16 +179,28 @@ describe("getting started route", () => {
   it("keeps completed state A across a second render without acknowledgement", async () => {
     const first = await GettingStartedPage({ params: Promise.resolve({ project: projectRef }) });
     const second = await GettingStartedPage({ params: Promise.resolve({ project: projectRef }) });
-    expect(renderToStaticMarkup(first)).toContain('data-acknowledged="false"');
-    expect(renderToStaticMarkup(second)).toContain('data-acknowledged="false"');
+    for (const result of [first, second]) {
+      const markup = renderToStaticMarkup(result);
+      expect(markup).toContain('data-acknowledged="false"');
+      expect(markup).toContain("Bicycle repairs");
+      expect(markup).toContain("go further");
+    }
   });
 
-  it("renders state B after acknowledgement is stored on the membership row", async () => {
+  it("renders current completion results and next steps after persisted acknowledgement", async () => {
     mocks.loadSetupAcknowledgedAt.mockResolvedValue(new Date("2026-09-01T00:00:00.000Z"));
     const result = await GettingStartedPage({ params: Promise.resolve({ project: projectRef }) });
     const markup = renderToStaticMarkup(result);
     expect(markup).toContain('data-acknowledged="true"');
     expect(markup).toContain('data-header-mode="state-b"');
+    expect(markup).toContain("Bicycle repairs");
+    expect(markup).toContain("DataForSEO +1");
+    expect(markup).toContain("bicycle repair +2");
+    expect(markup).toContain("2 completed rank checks");
+    expect(markup).toContain("repair.example.org");
+    expect(markup).toContain("go further");
+    expect(markup).not.toContain("<button");
+    expect(markup).not.toContain("+0");
   });
 
   it("renders the checklist before completion and hides go further cards", async () => {

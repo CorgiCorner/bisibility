@@ -14,6 +14,7 @@ import type {
   completeGooglePropertySelection,
   disconnectGoogleSearchConsole,
 } from "@/lib/actions/providers";
+import { capacityActionClient } from "@/lib/capacity/action";
 import {
   type GooglePropertyFailure,
   googlePropertyInsightsFailureMessage,
@@ -119,7 +120,7 @@ export function SearchInsightsOauthReturn({
     setPropertyError(null);
     setSelectionError(null);
     try {
-      const result = await completeAction({
+      const result = await capacityActionClient(completeAction)({
         ...(isGa4 ? {} : selection),
         projectId,
         property,

@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
 import { ownCredentialVersion } from "@/lib/provider-usage/credential-version";
 import { accountHealthAdapter } from "@/lib/providers/account-health/registry";
@@ -46,6 +47,7 @@ export async function claimAccountCheck(input: CheckInput) {
       ownCredentialVersion(current.provider, current.id, current.credentialsEncrypted) !== version
     )
       throw new Error("The provider account changed. Check the current connection.");
+    await assertRequestAccessInTransaction(tx, current.projectId);
     const existing = await tx.providerConnectionRecovery.findUnique({
       where: { connectionId: original.id },
       include: { currentIncident: true },

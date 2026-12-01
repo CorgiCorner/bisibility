@@ -30,7 +30,7 @@ const loadPersonalInputs = perRequestCache(async (projectRef: string) => {
     }),
     prisma.projectMarket.findMany({
       where: { projectId: project.id, status: { in: ["active", "paused"] } },
-      select: { location: { select: { canonicalKey: true } } },
+      select: { location: { select: { canonicalKey: true } }, status: true },
     }),
     prisma.tag.findMany({ where: { projectId: project.id }, select: { name: true } }),
   ]);
@@ -70,6 +70,7 @@ export async function loadRankTrackerPersonalContext(projectRef: string, params:
     privateCreation: privateViewCreationCapability(),
     preference,
     views,
+    activeMarketCount: markets.filter((market) => market.status === "active").length,
     activeView: selection.kind === "saved_view" ? selection.view : null,
     scopeKey: createHash("sha256")
       .update(JSON.stringify([actor.id, project.publicId, "keywords", 1]))

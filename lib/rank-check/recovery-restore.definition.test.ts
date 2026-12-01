@@ -136,7 +136,7 @@ function fixture(bindingId: string | null | undefined, completeness?: "complete"
         status: "failed",
         keyword,
         run: null,
-        queuedTask: null,
+        queuedTasks: [],
         recoveryResult: evidence,
       })),
       update: vi.fn(),

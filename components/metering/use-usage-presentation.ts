@@ -6,6 +6,7 @@ import type { MeasurementCardLabels } from "@/components/usagekit/measurement-ca
 import type { UsageOverviewCardLabels } from "@/components/usagekit/usage-overview-card";
 import type { UsageSummaryCardsLabels } from "@/components/usagekit/usage-summary-cards";
 import type { UsageTableLabels } from "@/components/usagekit/usage-table";
+import { centsToCreditMillis, creditBalanceUnit, creditPriceUnit } from "@/lib/format/credit-count";
 import { providerBillingUnit } from "@/lib/providers/billing-unit";
 import type { BudgetRow } from "@usagekit/views";
 import { createTranslator, useLocale, useMessages } from "next-intl";
@@ -59,6 +60,9 @@ export function useUsagePresentation(options: UsagePresentationOptions = {}) {
   });
   const unit = (value: string, count?: string) => {
     if (numbers.showCurrency(value)) return "";
+    if (value === "customer_cents" && count !== undefined && /^-?\d+(?:\.\d+)?$/.test(count)) {
+      return creditPriceUnit(centsToCreditMillis(count), locale);
+    }
     if (count !== undefined && value in labels.unitCounts && /^-?\d+(?:\.\d+)?$/.test(count)) {
       // Preserve plural categories for very large integer strings without rounding their displayed value.
       const pluralCount =
@@ -78,6 +82,11 @@ export function useUsagePresentation(options: UsagePresentationOptions = {}) {
     }
     return units[value] ?? units.units;
   };
+  /** The unit after `remainingFigure`; Credits follow the rounded-down headroom count. */
+  const remainingUnit = (value: string, count?: string) =>
+    value === "customer_cents" && count !== undefined && /^-?\d+(?:\.\d+)?$/.test(count)
+      ? creditBalanceUnit(centsToCreditMillis(count), locale)
+      : unit(value, count);
   const providerUnit = (value: string, provider: string | null | undefined, count?: string) =>
     value === "units"
       ? unit(providerBillingUnit(provider) ?? value, count)
@@ -119,6 +128,8 @@ export function useUsagePresentation(options: UsagePresentationOptions = {}) {
   return {
     options: presentationOptions,
     budgetFigure: numbers.budgetFigure,
+    remainingFigure: numbers.remainingFigure,
+    remainingUnit,
     summary: labels.summary,
     cost: labels.cost,
     table: labels.table,

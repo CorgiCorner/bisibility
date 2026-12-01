@@ -17,9 +17,7 @@ export { mocked as mocks };
 
 type HeaderActionsMockProps = {
   effectiveDepth: 10 | 20 | 50 | 100;
-  onExport: () => void;
   onRunCheck: (depth: 10 | 20 | 50 | 100) => void;
-  onToggleEdit: () => void;
   runPending: boolean;
   runActive?: boolean;
 };
@@ -74,12 +72,6 @@ vi.mock("./KeywordHeaderActions", () => ({
         type="button"
       >
         Run check (Top 20)
-      </button>
-      <button onClick={props.onExport} type="button">
-        Export
-      </button>
-      <button onClick={props.onToggleEdit} type="button">
-        Edit
       </button>
     </div>
   ),

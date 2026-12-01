@@ -136,6 +136,24 @@ describe("HistoryDrawer", () => {
     expect(item).toContainElement(pin);
   });
 
+  it("shows a hosted credit charge beside own-key dollars", async () => {
+    const credit = { kind: "credits", key: "credits", singular: "credit", plural: "credits" };
+    const mixed: HistoryRow = {
+      ...row("mixed"),
+      cost: {
+        kind: "amount",
+        amount: { certainty: "measured", unit: credit, value: "1.0000" },
+        additional: {
+          certainty: "measured",
+          unit: { kind: "currency", code: "USD" },
+          value: "0.02",
+        },
+      },
+    } as HistoryRow;
+    renderDrawer(adapter(async () => page([mixed])));
+    expect(await screen.findByText("10 credits + $0.02")).toBeVisible();
+  });
+
   it("shows the empty and error states", async () => {
     renderDrawer(adapter(async () => page([])));
     expect(await screen.findByText("No history yet")).toBeVisible();

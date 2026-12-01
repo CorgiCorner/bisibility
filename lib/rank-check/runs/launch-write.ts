@@ -57,6 +57,13 @@ export async function materializeRankRun(
     source: input.origin.source,
     targets: estimate.targets,
   });
+  const pricedProject = await tx.project.findUnique({
+    where: { id: input.project.id },
+    select: {
+      restoreAlteredSerpResults: true,
+      defaults: { select: { serpStopOnMatch: true } },
+    },
+  });
   const payment =
     input.acceptedPayment || input.requirePayment
       ? await prepareRankPayment(
@@ -66,14 +73,8 @@ export async function materializeRankRun(
             source: input.origin.source,
             sourceHash: previewSourceHash({
               domain: input.project.domain,
-              stopOnMatch: resolveSerpStopOnMatch(
-                (
-                  await tx.project.findUnique({
-                    where: { id: input.project.id },
-                    select: { defaults: { select: { serpStopOnMatch: true } } },
-                  })
-                )?.defaults?.serpStopOnMatch,
-              ),
+              stopOnMatch: resolveSerpStopOnMatch(pricedProject?.defaults?.serpStopOnMatch),
+              restoreAlteredSerpResults: pricedProject?.restoreAlteredSerpResults,
               rows: executable,
               depths: estimate.targets.map((target) => target.depth),
               provider: currentConnection,

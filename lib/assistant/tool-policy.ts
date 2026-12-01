@@ -59,8 +59,8 @@ export const EXCLUDED_ASSISTANT_TOOLS = [
   "create_prompt_tracker_run",
   "retry_prompt_tracker_run",
   "prompt_research_suggestions_generate",
-  // Deprecated AI schedule writes skip the app's recurring payment review, so the assistant never
-  // proposes them.
+  // Deprecated AI schedule writes skip the app's recurring payment review; the assistant uses
+  // create_schedule and update_schedule, which apply it.
   "create_prompt_tracker_schedule",
   "update_prompt_tracker_schedule",
 ] as const;

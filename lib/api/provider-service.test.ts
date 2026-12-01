@@ -14,7 +14,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/analytics/request-usage-delivery", () => ({ queueRequestUsageEvent: vi.fn() }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
-vi.mock("@/lib/db/public-id", () => ({ makePublicId: vi.fn() }));
+vi.mock("@/lib/db/public-id", async (original) => ({
+  ...(await original<typeof import("@/lib/db/public-id")>()),
+  makePublicId: vi.fn(),
+}));
 vi.mock("@/lib/format/currency", () => ({ dollarsToCents: vi.fn() }));
 vi.mock("@/lib/provider-allocations/project-lock", () => ({
   lockProjectForProviderMutation: mocks.lockProjectForProviderMutation,

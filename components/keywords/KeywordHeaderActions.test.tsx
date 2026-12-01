@@ -5,6 +5,7 @@ import { routerMock } from "@/tests/next-navigation";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { KeywordHeaderActions } from "./KeywordHeaderActions";
+import { KeywordMoreActions } from "./KeywordMoreActions";
 
 function renderActions(
   overrides: Partial<Parameters<typeof KeywordHeaderActions>[0]> = {},
@@ -19,11 +20,16 @@ function renderActions(
     <ProjectWriteModeProvider projectRef="prj_1" writeMode={writeMode}>
       <KeywordHeaderActions
         canUpdateKeyword
-        editing={false}
         effectiveDepth={50}
         runPending={false}
-        {...handlers}
+        onRunCheck={handlers.onRunCheck}
         {...overrides}
+      />
+      <KeywordMoreActions
+        canUpdateKeyword={overrides.canUpdateKeyword ?? true}
+        editing={false}
+        onExport={handlers.onExport}
+        onToggleEdit={handlers.onToggleEdit}
       />
     </ProjectWriteModeProvider>,
   );
@@ -95,11 +101,8 @@ describe("KeywordHeaderActions", () => {
       <ProjectWriteModeProvider projectRef="prj_1" writeMode="active">
         <KeywordHeaderActions
           canUpdateKeyword
-          editing={false}
           effectiveDepth={100}
-          onExport={vi.fn()}
           onRunCheck={vi.fn()}
-          onToggleEdit={vi.fn()}
           primaryLabel={depthLabel}
           runPending={false}
         />
@@ -112,11 +115,8 @@ describe("KeywordHeaderActions", () => {
       <ProjectWriteModeProvider projectRef="prj_1" writeMode="active">
         <KeywordHeaderActions
           canUpdateKeyword
-          editing={false}
           effectiveDepth={50}
-          onExport={vi.fn()}
           onRunCheck={vi.fn()}
-          onToggleEdit={vi.fn()}
           primaryLabel={depthLabel}
           runPending={false}
         />
@@ -154,14 +154,9 @@ describe("KeywordHeaderActions", () => {
   });
 
   it("resets a manual selection when the effective schedule depth changes", () => {
-    const handlers = {
-      onExport: vi.fn(),
-      onRunCheck: vi.fn(),
-      onToggleEdit: vi.fn(),
-    };
+    const handlers = { onRunCheck: vi.fn() };
     const props = {
       canUpdateKeyword: true,
-      editing: false,
       effectiveDepth: 50 as const,
       runPending: false,
       ...handlers,
@@ -187,7 +182,7 @@ describe("KeywordHeaderActions", () => {
   });
 
   it("shows a pending check start without an alert control", () => {
-    renderActions({ editing: true, runPending: true });
+    renderActions({ runPending: true });
     expect(screen.queryByRole("button", { name: "Alert on" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Starting..." })).toBeDisabled();
   });

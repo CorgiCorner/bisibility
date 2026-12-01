@@ -11,7 +11,10 @@ export async function loadComparisonSource(
 ) {
   const keyword = await db.keyword.findFirst({
     where: { id: keywordId, projectId, archivedAt: null },
-    include: { locationRef: true, project: { select: { domain: true, ownerId: true } } },
+    include: {
+      locationRef: true,
+      project: { select: { domain: true, ownerId: true, restoreAlteredSerpResults: true } },
+    },
   });
   if (!keyword?.project.domain) throw new Error("Comparison keyword is unavailable.");
   const connections = await db.providerConnection.findMany({

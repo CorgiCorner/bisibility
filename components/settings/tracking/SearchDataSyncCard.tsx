@@ -5,6 +5,7 @@ import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages
 import { SearchSyncStatusControl } from "@/components/search-insights/SearchSyncStatusControl";
 import { SettingsCard } from "@/components/settings/shell/SettingsCard";
 import { SettingsField } from "@/components/settings/shell/settings-field-widths";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import { StatusChip } from "@/components/ui/StatusChip";
@@ -71,6 +72,7 @@ export function SearchDataSyncCard({
   const t = useTranslations("projectSettingsTracking.searchSync");
   const { showToast } = useToast();
   const [pauseBusy, setPauseBusy] = useState(false);
+  const [activationRefused, setActivationRefused] = useState(false);
   const form = useZodForm<FormData>(projectSearchSyncSchema, {
     defaultValues: { pace, projectId, retentionMonths },
   });
@@ -81,6 +83,10 @@ export function SearchDataSyncCard({
     facts: metrics,
     t: t as unknown as (key: string, values?: Record<string, number | string>) => string,
   });
+  // A Free owner cannot resume or retry; the card leads to activation instead of the same control.
+  const statusModel = activationRefused
+    ? { ...localizedControl, supportingText: t("activationRequired") }
+    : localizedControl;
   const selectedRetentionMonths = form.watch("retentionMonths");
   const selectedPace = form.watch("pace");
   const preflight = searchSyncPreflightFacts({
@@ -130,6 +136,8 @@ export function SearchDataSyncCard({
     try {
       const result = await action({ projectId, transition: control.action });
       if (!result.ok) {
+        if ("reason" in result && result.reason === "activation_required")
+          return setActivationRefused(true);
         const message =
           control.action === "pause"
             ? t("pauseError")
@@ -141,9 +149,7 @@ export function SearchDataSyncCard({
       }
       router.refresh();
     } catch {
-      showToast(t("actionError"), {
-        severity: "error",
-      });
+      showToast(t("actionError"), { severity: "error" });
     } finally {
       setPauseBusy(false);
     }
@@ -158,9 +164,7 @@ export function SearchDataSyncCard({
       router.refresh();
     } catch (cause) {
       const message = presentActionError(cause, sharedErrors, t("saveError"));
-      showToast(message, {
-        severity: "error",
-      });
+      showToast(message, { severity: "error" });
       throw cause;
     }
   }
@@ -268,8 +272,9 @@ export function SearchDataSyncCard({
                 askAdminToConnect: t("control.askAdminToConnect"),
                 pauseTooltip: t("control.pauseTooltip"),
               }}
-              model={localizedControl}
+              model={statusModel}
               onAction={runContextAction}
+              {...(activationRefused ? { actionNode: <ActivationAction size="xs" /> } : {})}
               reconnectHref={reconnectHref}
               suppressPauseTooltip
               statusTone={

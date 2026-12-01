@@ -40,7 +40,7 @@ describe("worker startup diagnostics", () => {
     expect(source).toContain("rank_check_scheduler_mode: schedulerMode,");
     expect(source).toContain("scheduler_driver: schedulerDriverValue,");
     expect(source).toContain(
-      "const taskQueues = [taskQueue, deliveryTaskQueue, fencedDigestTaskQueue(deliveryTaskQueue)];",
+      "const taskQueues = temporalWorkerQueues(taskQueue, deliveryTaskQueue);",
     );
     expect(source).toContain("task_queues: taskQueues,");
     expect(source).toContain("tls: connectionOptions.tls ?? false,");

@@ -1,6 +1,6 @@
 import { isPublicIdOfType } from "@/lib/db/public-id";
 import { z } from "zod";
-import { researchHistorySurfaces } from "./contract";
+import { reportHistorySurfaces, researchHistorySurfaces } from "./contract";
 
 const filterSchema = z
   .object({
@@ -33,3 +33,10 @@ export const storedResearchSchema = z
     requestKey: z.string().trim().min(1).max(200),
   })
   .strict();
+
+const reportSurface = z.enum(reportHistorySurfaces);
+export const reportHistoryRequestSchema = historyRequestSchema.extend({ surface: reportSurface });
+export const storedReportSchema = storedResearchSchema.omit({ requestKey: true }).extend({
+  snapshotId: z.string().trim().min(1).max(200),
+  surface: reportSurface,
+});

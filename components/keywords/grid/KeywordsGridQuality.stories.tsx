@@ -1,6 +1,5 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { projectRankTrackerFeatureTestMessages } from "@/i18n/test-support/feature-test-messages";
-import { presentReportSummary } from "@/lib/rank-reports/presentation";
 import type { Meta, StoryObj } from "@storybook/react";
 import workspaceMeta, { Flat as FlatWorkspace } from "./KeywordsGrid.stories";
 import {
@@ -8,7 +7,6 @@ import {
   rankPoint,
   rankQualityGroup,
   rankQualityRow,
-  wholeScopeReport,
 } from "./keyword-rank-quality.test-fixture";
 
 const meta = {
@@ -36,7 +34,6 @@ export const WholeFilteredScope: Story = {
     ...FlatWorkspace.args,
     matchedTargetCount: 10,
     pageCount: 2,
-    report: presentReportSummary(wholeScopeReport()),
     rows: [rankQualityRow(), currentScopeUnavailableRow()],
   },
 };
@@ -75,5 +72,4 @@ export const GroupQualityIndependentOfFirstChild: Story = {
 
 export const LegacyWithoutCurrentProof: Story = {
   ...FlatWorkspace,
-  args: { ...FlatWorkspace.args, report: undefined },
 };

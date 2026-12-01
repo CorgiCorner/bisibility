@@ -4,9 +4,11 @@ import { ActionPaymentPrice } from "@/components/action-payment/ActionPaymentPri
 import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine";
 import { useActionPaymentReview } from "@/components/action-payment/useActionPaymentReview";
 import { useSessionSpend } from "@/components/cost-estimate/SessionSpendProvider";
-import { MissingBudgetNotice } from "@/components/i18n/MissingBudgetNotice";
-import { UsageReconciliationNotice } from "@/components/i18n/UsageReconciliationNotice";
-import { WalletBudgetNotice } from "@/components/i18n/WalletBudgetNotice";
+import { StoredBacklinksView } from "@/components/demo-research/StoredBacklinksView";
+import {
+  StoredReportHistory,
+  type StoredReportSelection,
+} from "@/components/research-history/StoredReportHistory";
 import { ProviderAccessEmptyState } from "@/components/ui/ProviderAccessEmptyState";
 import { ProviderAccessGate } from "@/components/ui/ProviderAccessGate";
 import type { ActionPaymentOption } from "@/lib/action-payment/contract";
@@ -16,7 +18,7 @@ import { appPath } from "@/lib/routing/app-path";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AnalyzeCard } from "./AnalyzeCard";
-import { BacklinksFailedSummary } from "./BacklinksFailedSummary";
+import { BacklinksFailedSummary, BacklinksRunNotice } from "./BacklinksFailedSummary";
 import { BacklinksIdleState } from "./BacklinksIdleState";
 import { BacklinksResultsLoading } from "./BacklinksLoadingSkeletons";
 import { BacklinksResults } from "./BacklinksResults";
@@ -47,6 +49,7 @@ export function BacklinksWorkspace({
   const t = useTranslations("projectBacklinks.workspace");
   const { addSpend } = useSessionSpend();
   const [target, setTarget] = useState(initialTarget);
+  const [storedReport, setStoredReport] = useState<StoredReportSelection | null>(null);
   const [scope, setScope] = useState<BacklinkTargetScope>("site");
   const [resultLimit, setResultLimit] = useState<BacklinksLimit>(100);
   const [includeSubdomains, setIncludeSubdomains] = useState(true);
@@ -137,6 +140,7 @@ export function BacklinksWorkspace({
   }
 
   function openRecentTarget(recent: RecentBacklinksTarget) {
+    setStoredReport(null);
     selectTarget(
       recent.target,
       recent.targetScope,
@@ -203,7 +207,10 @@ export function BacklinksWorkspace({
               targetScope: nextScope,
             });
           }}
-          onSubmit={() => void analyze()}
+          onSubmit={() => {
+            setStoredReport(null);
+            void analyze();
+          }}
           onTargetChange={updateTarget}
           resultLimit={resultLimit}
           scope={scope}
@@ -212,6 +219,7 @@ export function BacklinksWorkspace({
         />
       </ProviderAccessGate>
       <ActionPaymentModal review={paymentReview} />
+      <StoredReportHistory onOpen={setStoredReport} projectRef={projectId} surface="backlinks" />
       {failurePayment && !failedSummary ? <PaymentChargeLine payment={failurePayment} /> : null}
       <RecentTargets
         onOpen={openRecentTarget}
@@ -223,18 +231,14 @@ export function BacklinksWorkspace({
         targets={recentTargets}
       />
       {failedSummary ? <BacklinksFailedSummary evidence={failedSummary} /> : null}
-      {walletBudgetBlocked ? (
-        <WalletBudgetNotice />
-      ) : budgetReason === "usage_reconciliation_required" ? (
-        <UsageReconciliationNotice />
-      ) : budgetReason === "budget_missing" ? (
-        <MissingBudgetNotice />
-      ) : failure ? (
-        <p className="m-0 text-center text-[13px] text-red-text" role="status">
-          {t("loadFailed")}
-        </p>
-      ) : null}
-      {submitting ? (
+      <BacklinksRunNotice
+        walletBudgetBlocked={walletBudgetBlocked}
+        budgetReason={budgetReason}
+        failed={Boolean(failure)}
+      />
+      {storedReport?.surface === "backlinks" ? (
+        <StoredBacklinksView archive result={storedReport.report} />
+      ) : submitting ? (
         <BacklinksResultsLoading />
       ) : snapshot ? (
         <div className="grid min-w-0 gap-3">

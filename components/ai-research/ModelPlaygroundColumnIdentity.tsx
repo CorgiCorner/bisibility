@@ -31,25 +31,24 @@ export function ModelPlaygroundColumnIdentity({
   disabled: boolean;
   copy: ModelPlaygroundCopy;
 }>) {
-  const models = availableModels(catalogs, column.providerId, column.settings.workspaceId);
+  // A workspace only scopes an own Anthropic key; Credits never carry one.
+  const workspaceFor = (id: string) =>
+    id === column.providerId &&
+    connections.find((connection) => connection.id === id)?.credentialSource !== "hosted"
+      ? column.settings.workspaceId
+      : undefined;
+  const models = availableModels(catalogs, column.providerId, workspaceFor(column.providerId));
   const reason = (id: string) => {
     const state = connectionReadiness(connections.find((connection) => connection.id === id));
     return state !== "connected"
       ? copy[state]
-      : availableModels(
-            catalogs,
-            id,
-            id === column.providerId ? column.settings.workspaceId : undefined,
-          ).length
+      : availableModels(catalogs, id, workspaceFor(id)).length
         ? undefined
         : copy.unavailable;
   };
   const select = (providerId: string, modelId?: string) => {
-    const available = availableModels(
-      catalogs,
-      providerId,
-      providerId === column.providerId ? column.settings.workspaceId : undefined,
-    );
+    const workspaceId = workspaceFor(providerId);
+    const available = availableModels(catalogs, providerId, workspaceId);
     const model = modelId ? available.find((item) => item.modelId === modelId) : available[0];
     const connection = connections.find((item) => item.id === providerId);
     if (!disabled && !reason(providerId) && model && connection)
@@ -60,9 +59,7 @@ export function ModelPlaygroundColumnIdentity({
           ? {
               settings: {
                 ...newColumn(model, connection).settings,
-                ...(column.settings.workspaceId !== undefined
-                  ? { workspaceId: column.settings.workspaceId }
-                  : {}),
+                ...(workspaceId !== undefined ? { workspaceId } : {}),
                 ...(column.settings.allowedProviders !== undefined
                   ? { allowedProviders: column.settings.allowedProviders }
                   : {}),

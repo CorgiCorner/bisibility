@@ -107,6 +107,7 @@ async function runKeywordCheckWithFallbackOriginal(input: RunKeywordCheckWithFal
     connections,
     depth,
     stopOnMatch,
+    restoreAlteredSerpResults: keyword.project.restoreAlteredSerpResults,
     keyword: {
       device: keyword.device,
       domain: projectDomain,

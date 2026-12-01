@@ -39,7 +39,7 @@ import {
   ApiNotFoundError,
   RequestBodyLimitError,
 } from "./errors";
-import { errorResponse } from "./responses";
+import { ACTIVATION_REQUIRED_DETAIL, errorResponse } from "./responses";
 
 export function errorFromUnknown(
   error: unknown,
@@ -196,6 +196,8 @@ export function errorFromUnknown(
     return errorResponse("forbidden", error.message, 403, { headers, instance });
   }
   if (isOperationAccessDeniedError(error)) {
+    if (error.reason === "activation_required")
+      return errorResponse(error.reason, ACTIVATION_REQUIRED_DETAIL, 403, { headers, instance });
     if (error.subscriptionRequired)
       return errorResponse(
         "subscription_required",

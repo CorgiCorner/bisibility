@@ -1,6 +1,8 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { type GscUrlInspectionSession, gscAnalyticsProvider } from "@/lib/providers/analytics/gsc";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { markProviderNeedsReauth } from "@/lib/providers/auth-state";
@@ -43,7 +45,13 @@ type Connection = { credentials: ProviderCredentials; id: string; property: stri
 export type SyncPresenceForProjectResult =
   | {
       projectId: string;
-      reason: "disabled" | "no_connection" | "no_urls" | "project_not_found" | "user_paused";
+      reason:
+        | "activation_required"
+        | "disabled"
+        | "no_connection"
+        | "no_urls"
+        | "project_not_found"
+        | "user_paused";
       status: "skipped";
     }
   | {
@@ -69,6 +77,7 @@ export type SyncPresenceForAllProjectsResult = {
   deferredProjects: number;
   signals: number;
   skipped: number;
+  skippedReasons?: { activation_required: number };
   urls: number;
 };
 
@@ -131,6 +140,13 @@ export async function syncPresenceForProject(
     return finish({ projectId: project.id, reason: "disabled", status: "skipped" });
   if (!connection)
     return finish({ projectId: project.id, reason: "no_connection", status: "skipped" });
+
+  try {
+    await assertRequestAccess(project.id);
+  } catch (error) {
+    if (!isActivationRequiredError(error)) throw error;
+    return { projectId: project.id, reason: "activation_required", status: "skipped" };
+  }
 
   const candidateUrls = await refreshInspectionCandidates({
     projectId: project.id,

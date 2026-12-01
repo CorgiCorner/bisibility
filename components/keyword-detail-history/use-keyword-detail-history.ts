@@ -17,9 +17,12 @@ import {
 } from "./history-page-state";
 
 /** Reads occur only in handlers; new source/window/cursor is accepted atomically or refused. */
-export function useKeywordDetailHistory(history: KeywordHistoryPort) {
+export function useKeywordDetailHistory(
+  history: KeywordHistoryPort,
+  initialStream: HistoryPage["stream"],
+) {
   const [pages, setPages] = useState<HistoryPages>(history.initial);
-  const [stream, setStream] = useState<HistoryPage["stream"]>("observations");
+  const [stream, setStream] = useState(initialStream);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<HistoryFailure | null>(
     validHistoryPages(history.initial) ? null : "snapshot_conflict",
@@ -128,5 +131,6 @@ export function useKeywordDetailHistory(history: KeywordHistoryPort) {
     loadMore,
     changeWindow,
     openSnapshot,
+    readAttemptDiagnostics: history.readAttemptDiagnostics,
   };
 }

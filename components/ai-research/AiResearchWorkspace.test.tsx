@@ -183,7 +183,7 @@ describe("AI catalog and cost preflight", () => {
     ["29.99", true],
     [null, false],
   ] as const)(
-    "compares an engine quote of %s credits with the customer cap",
+    "compares an engine quote of %s cents with the customer cap",
     async (value, affordable) => {
       const unit = {
         kind: "credits",
@@ -213,7 +213,8 @@ describe("AI catalog and cost preflight", () => {
       );
       fireEvent.change(screen.getByLabelText("brand"), { target: { value: "Acme" } });
       fireEvent.change(screen.getByLabelText("prompt"), { target: { value: "Compare tools" } });
-      fireEvent.change(screen.getByLabelText("costCap"), { target: { value: "0.30" } });
+      // 300 credits are a 30-cent cap.
+      fireEvent.change(screen.getByLabelText("creditCostCap"), { target: { value: "300" } });
       expect(screen.getByText("estimateRequired")).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "estimateCost" }));
       await waitFor(() => expect(analyze).toHaveBeenCalledOnce());

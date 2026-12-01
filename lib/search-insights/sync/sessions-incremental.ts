@@ -6,6 +6,8 @@ import {
 } from "@/lib/analytics/analytics-sync-scope";
 import { projectGa4KeyEvents } from "@/lib/conversions/ga4";
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess, withRequestAccessScope } from "@/lib/operations/access-extension";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { providerChainWhere } from "@/lib/rank-check/provider-chain-order";
 import { addDays, dateFromKey, dateKey, diffDays, pacificToday } from "@/lib/search-insights/dates";
@@ -21,6 +23,7 @@ import {
 import { isProjectGscUserPaused } from "./user-pause";
 
 export type SessionsIncrementalStatus =
+  | "activation_required"
   | "failed"
   | "needs_reauth"
   | "not_connected"
@@ -80,6 +83,12 @@ async function runOrganicSessionsIncrementalSyncImpl(input: {
   property?: string;
   analyticsTrigger?: "manual" | "scheduled" | "api" | "unknown";
 }): Promise<SessionsIncrementalResult> {
+  try {
+    await assertRequestAccess(input.projectId);
+  } catch (error) {
+    if (!isActivationRequiredError(error)) throw error;
+    return { daysProcessed: 0, projectId: input.projectId, status: "activation_required" };
+  }
   if (await isProjectGscUserPaused(input.projectId)) {
     return { daysProcessed: 0, projectId: input.projectId, status: "not_connected" };
   }
@@ -181,18 +190,22 @@ export async function runOrganicSessionsIncrementalForAllProjects(now = new Date
   });
   for (const project of projects) {
     try {
-      const connection = await resolveOrganicSessionsConnection(project.id);
-      if (!connection) continue;
-      await ensureSearchInsightsImport({
-        projectId: project.id,
-        property: connection.property,
-        source: ORGANIC_SESSIONS_SOURCE,
-      });
-      await runOrganicSessionsIncrementalSync({
-        analyticsTrigger: "scheduled",
-        now,
-        projectId: project.id,
-        property: connection.property,
+      // One scope per project: the import and sync gates below reuse one decision.
+      await withRequestAccessScope(async () => {
+        const connection = await resolveOrganicSessionsConnection(project.id);
+        if (!connection) return;
+        const admission = await ensureSearchInsightsImport({
+          projectId: project.id,
+          property: connection.property,
+          source: ORGANIC_SESSIONS_SOURCE,
+        });
+        if (admission.status === "activation_required") return;
+        await runOrganicSessionsIncrementalSync({
+          analyticsTrigger: "scheduled",
+          now,
+          projectId: project.id,
+          property: connection.property,
+        });
       });
     } catch (error) {
       console.error("[search-insights] sessions project sync failed", {

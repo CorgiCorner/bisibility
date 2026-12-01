@@ -7,6 +7,7 @@ import {
   trackingPayload,
   validateTrackingRequest,
 } from "./capabilities";
+import { TrackingProviderAccessError } from "./dispatch-error";
 
 it("queries the selected engine model catalog and rejects unavailable method capability", async () => {
   const request = vi.fn(
@@ -34,6 +35,23 @@ it("queries the selected engine model catalog and rejects unavailable method cap
     ),
   ).rejects.toThrow(/execution method/);
   expect(request.mock.calls[0][0]).toContain("/gemini/llm_responses/models");
+});
+it("classifies an account access refusal as the distinct tracking access error", async () => {
+  const request = vi.fn(
+    async () =>
+      new Response(
+        JSON.stringify({ status_code: 40104, status_message: "Account not verified." }),
+        { status: 200 },
+      ),
+  );
+  const error = await freshModelCapabilities(
+    samplePlan(),
+    { login: "fixture", password: "fixture" },
+    request,
+  ).catch((failure: unknown) => failure);
+  expect(error).toBeInstanceOf(TrackingProviderAccessError);
+  expect((error as TrackingProviderAccessError).reason).toBe("provider_account_restricted");
+  expect((error as TrackingProviderAccessError).message).toMatch(/AI Visibility/);
 });
 it("never forwards internal consent and advisory fields to the paid provider", () => {
   const payload = trackingPayload(

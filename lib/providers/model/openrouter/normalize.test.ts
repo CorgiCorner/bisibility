@@ -21,7 +21,7 @@ describe("native API evidence", () => {
       state: "completed",
       failure: null,
       answer: "Synthetic answer.",
-      actualModelId: "openai/gpt-5.2",
+      actualModelId: "openai/gpt-6-luna",
       actualProviderId: "OpenAI",
       paymentReceipt: null,
       usage: {
@@ -50,15 +50,25 @@ describe("native API evidence", () => {
     });
   });
 
+  it("recognizes the catalog's dated Luna response without rewriting the requested model", () => {
+    const model = "openai/gpt-6-luna-20260922";
+    expect(normalize({ ...normal(), model })).toMatchObject({
+      state: "completed",
+      column: { modelId: "openai/gpt-6-luna" },
+      actualModelId: model,
+    });
+  });
+
   it.each([
     ["model", "example/other/model", "unsupported_model"],
+    ["model", "openai/gpt-6-luna-20990101", "unsupported_model"],
     ["provider", "Azure", "provider_error"],
   ])("surfaces %s drift and retains the actual identity", (field, identity, failure) => {
     const body = { ...normal(), [field]: identity };
     const result = normalize(body);
     expect(result).toMatchObject({ state: "failed", failure });
     expect(field === "model" ? result.actualModelId : result.actualProviderId).toBe(identity);
-    expect(result.column.modelId).toBe("openai/gpt-5.2");
+    expect(result.column.modelId).toBe("openai/gpt-6-luna");
   });
 
   it("retains explicitly selected upstream metadata, never an unselected candidate", () => {
@@ -89,7 +99,7 @@ describe("native API evidence", () => {
     expect(result).toMatchObject({
       state: "failed",
       failure: "provider_error",
-      actualModelId: "openai/gpt-5.2",
+      actualModelId: "openai/gpt-6-luna",
       actualProviderId: null,
       answer: null,
       citations: [],

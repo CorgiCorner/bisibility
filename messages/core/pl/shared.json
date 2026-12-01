@@ -29,6 +29,7 @@
       "refreshPrice": "Odśwież cenę",
       "forecast": "Prognoza",
       "forecastRisk": "Rzeczywisty koszt u dostawcy może przekroczyć prognozę.",
+      "estimateSettlement": "Kwota jest szacunkowa. Ostateczna opłata jest rozliczana po odpowiedzi dostawcy, może być wyższa lub niższa i pojawia się z opóźnieniem.",
       "requestUnconfirmed": "Sprawdź poprzednie żądanie przed kolejną próbą."
     },
     "analyticsConsent": {
@@ -278,6 +279,39 @@
       "assignmentSummary": "Wybierz oddział dla słowa kluczowego lub rynku.",
       "helpLabel": "Informacje: {section}"
     },
+    "checkErrors": {
+      "providerBilling": "Dostawca nie mógł rozliczyć żądania. Możliwą przyczyną jest brak środków lub wyczerpanie limitu wyszukiwań.",
+      "capacityUnavailable": "Brakowało dostępnej przepustowości u dostawcy, aby rozpocząć sprawdzenie.",
+      "credentialsRejected": "Dostawca odrzucił dane uwierzytelniające użyte w żądaniu.",
+      "accountRestricted": "Dostawca ograniczył dostęp dla tego konta.",
+      "requestLimit": "Dostawca otrzymał więcej żądań, niż przewiduje limit częstotliwości.",
+      "temporaryFailure": "Bisibility uznało błąd za przejściowy. Zapisany komunikat dostawcy może podać dokładniejszą przyczynę.",
+      "usageUnconfirmed": "Nie udało się zweryfikować wyniku lub kosztu żądania u dostawcy.",
+      "resultUnconfirmed": "Nie udało się potwierdzić wyniku. Bisibility pominęło automatyczne ponowienie, aby uniknąć podwójnego naliczenia.",
+      "unresolvedRedirects": "Dostawca zwrócił linki, których adresów docelowych nie udało się ustalić.",
+      "unusableResult": "Bisibility nie mogło ustalić pozycji na podstawie otrzymanej odpowiedzi.",
+      "incompleteDepth": "Otrzymane wyniki nie objęły całej żądanej głębokości wyszukiwania.",
+      "unclassifiedResult": "Bisibility nie mogło sklasyfikować wyniku zwróconego przez dostawcę.",
+      "checkDeferred": "Bisibility odłożyło sprawdzenie, ponieważ nie mogło go rozpocząć lub ukończyć.",
+      "searchEngineError": "DataForSEO wysłało żądanie do wyszukiwarki. Wyszukiwarka zwróciła błąd, więc nie udało się pobrać wyników pozycji.",
+      "noSearchResults": "Wyszukiwarka nie zwróciła wyników dla tych parametrów.",
+      "taskFailed": "Dostawca nie mógł ukończyć tego zadania.",
+      "verifyAccount": "Dostawca wymaga weryfikacji konta przed wykonaniem żądań API.",
+      "taskDeleted": "Zadanie usunięto i jego wynik jest niedostępny.",
+      "partialResults": "Dostawca pobrał tylko część żądanych stron.",
+      "costLimit": "Konto osiągnęło ustawiony limit wydatków.",
+      "concurrencyLimit": "Konto osiągnęło limit równoczesnych żądań.",
+      "insufficientFunds": "Na koncie u dostawcy zabrakło środków na wykonanie żądania.",
+      "resourceMissing": "Dostawca nie znalazł żądanego zasobu.",
+      "resultsExpired": "Zapisane wyniki wyszukiwania wygasły. Nie da się ich już pobrać.",
+      "invalidRequest": "Dostawca nie mógł przetworzyć żądania. Możliwe, że brakuje parametru lub jego wartość jest nieprawidłowa.",
+      "providerServerError": "Serwer dostawcy napotkał błąd podczas przetwarzania żądania.",
+      "upstreamUnavailable": "Źródło danych używane przez dostawcę było niedostępne albo zwróciło błąd.",
+      "providerTimeout": "Dostawca nie przetworzył żądania w wyznaczonym czasie.",
+      "permissionDenied": "Konto u dostawcy nie ma uprawnień do wykonania tego żądania.",
+      "serpApiRequestLimit": "Konto osiągnęło godzinowy limit żądań lub wyczerpało pulę wyszukiwań.",
+      "matchedFromMessage": "Rozpoznano na podstawie zapisanego komunikatu"
+    },
     "controls": {
       "alert": {
         "dismiss": "Zamknij alert"
@@ -432,6 +466,10 @@
         "number": "{value, number}",
         "pageRange": "{start, number}–{end, number} z {total, number}",
         "previousPage": "Poprzednia strona",
+        "reorderColumn": "Zmień pozycję kolumny {column}",
+        "reorderListInstructions": "Przeciągnij, aby zmienić kolejność. Na klawiaturze użyj Alt i strzałki w górę lub w dół.",
+        "reorderInstructions": "Przeciągnij, aby zmienić kolejność. Na klawiaturze użyj Alt i strzałki w lewo lub w prawo.",
+        "columnMoved": "Kolumna {column} jest teraz na pozycji {position, number}.",
         "resizeColumn": "Zmień szerokość kolumny {column}",
         "resizeInstructions": "Przeciągnij, aby zmienić szerokość. Kliknij dwukrotnie, aby zresetować.",
         "resetLayout": "Zresetuj układ",
@@ -716,7 +754,11 @@
       "coverageSummary": "Wyniki są dostępne dla {measured} z {expected} słów kluczowych.",
       "coverageEmpty": "Dodaj słowa kluczowe, aby zobaczyć tutaj ich pozycje.",
       "coverageFilteredEmpty": "Żadne słowa kluczowe nie pasują do tego widoku.",
-      "coveragePending": "Podsumowanie pozycji pojawi się, gdy będą dostępne dane.",
+      "rankingEmptyTitle": "Brak danych o pozycjach",
+      "rankingEmptyWaiting": "Pozycje pojawią się tutaj, gdy sprawdzenie zwróci wyniki, które można wykorzystać.",
+      "rankingEmptyFailed": "Pierwsze sprawdzenie pozycji nie powiodło się, więc w tym widoku nie ma jeszcze wyników.",
+      "rankingEmptyRunDetails": "Zobacz szczegóły sprawdzenia",
+      "rankingEmptyFailedRuns": "Zobacz nieudane uruchomienia",
       "freshnessUnknown": "Pokrycie świeżymi danymi jest nieznane.",
       "freshCoverage": "Świeże rozstrzygnięte targety: {count}.",
       "invalidPreset": "Ten zestaw widoku jest niedostępny. Wybierz dostępny zestaw.",
@@ -1037,7 +1079,8 @@
           "blocked": "To uruchomienie wymaga sprawdzenia. Zapisane wyniki i nierozstrzygnięte opłaty pozostają zachowane.",
           "complete": "Worker zakończył to uruchomienie."
         },
-        "loadingRecorded": "Wczytywanie zapisanego stanu…"
+        "loadingRecorded": "Wczytywanie zapisanego stanu…",
+        "activationRequired": "Aktywuj płatny plan, aby uruchomić tę akcję."
       },
       "recurring": {
         "title": "Cykliczne pomiary Local",
@@ -1078,7 +1121,8 @@
           "weekly": "co tydzień",
           "monthly": "co miesiąc",
           "custom_cron": "kalendarz własny"
-        }
+        },
+        "activationRequired": "Aktywuj płatny plan, aby uruchomić tę akcję."
       },
       "results": {
         "title": "Wyniki uruchomienia",
@@ -1200,6 +1244,8 @@
       }
     },
     "markets": {
+      "chooseMarket": "Wybierz rynek",
+      "paused": "Wstrzymany",
       "add": "Dodaj {count, plural, one {rynek} few {# rynki} many {# rynków} other {# rynku}}",
       "addMarkets": "Dodaj rynki",
       "allLanguages": "Wszystkie języki",
@@ -1774,6 +1820,7 @@
       "name": "Nazwa",
       "personal": "Osobisty",
       "project": "Projektowy",
+      "save": "Zapisz",
       "saveAs": "Zapisz jako",
       "saved": "Zapisano",
       "saveChanges": "Zapisz zmiany",
@@ -1873,6 +1920,7 @@
       "nothingToCheck": "Brak fraz dostępnych do sprawdzenia w tym zakresie.",
       "startUnconfirmed": "Utracono odpowiedź na uruchomienie. Ponów, aby odzyskać ten sam przebieg bez uruchamiania go drugi raz.",
       "refreshEstimate": "Odśwież wycenę",
+      "maximumCost": "To maksymalny koszt tego przebiegu. Fraza, która wcześniej miała pozycję, a teraz jej brakuje, albo której odczyt nie zwrócił wyników, jest odczytywana jeszcze raz; większość sprawdzeń kosztuje połowę.",
       "marketInactive": "Ten market nie jest już aktywny. Wznów go przed uruchomieniem sprawdzenia.",
       "keywordsArchived": "Te frazy zostały zarchiwizowane. Odśwież stronę, aby wybrać inny zakres.",
       "measurementPolicy": "Polityka pomiarów",

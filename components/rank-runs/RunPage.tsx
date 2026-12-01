@@ -4,8 +4,17 @@ import { useDateDisplay } from "@/components/dates/DateFormatProvider";
 import { NewResultsBanner } from "@/components/realtime/NewResultsBanner";
 import { useHeldRows } from "@/components/realtime/useHeldRows";
 import { useAppRealtime } from "@/components/shell/AppRealtimeProvider";
+import { Button } from "@/components/ui/Button";
+import { InlineCallout } from "@/components/ui/InlineCallout";
 import { useLiveNow } from "@/components/ui/useLiveNow";
+import {
+  CHECK_HISTORY_ANCHOR,
+  CHECK_LOG_AT_PARAM,
+  checkLogWindowAt,
+} from "@/lib/keyword-detail/check-log-navigation";
+import { keywordHistoryWindows } from "@/lib/rank-reports/history-calendar";
 import { appPath, asProjectRef } from "@/lib/routing/app-path";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RetryDeferredDialog } from "./RetryDeferredDialog";
@@ -13,7 +22,13 @@ import { RunPageBlockedBanner } from "./RunPageBlockedBanner";
 import { RunPageCancelDialog } from "./RunPageCancelDialog";
 import { RunPageCounters } from "./RunPageCounters";
 import { RunPageHeader } from "./RunPageHeader";
-import { liveRun, orderedRunItems, type RunItemFilter, runSummary } from "./RunPageModel";
+import {
+  isUnconfirmedRunTarget,
+  liveRun,
+  orderedRunItems,
+  type RunItemFilter,
+  runSummary,
+} from "./RunPageModel";
 import { RunPageTargets } from "./RunPageTargets";
 import type { RunPageData, RunPageInitialData } from "./RunPageTypes";
 import { createRunPageSummaryLabels } from "./run-page-summary-presentation";
@@ -83,6 +98,19 @@ export function RunPage({
     t("loadingTargets"),
   );
   const currentRun = liveRun(run, operations);
+  const unconfirmedStarted = items.filter(
+    (item) => item.startedAt && isUnconfirmedRunTarget(item),
+  ).length;
+  const allTargetsUnconfirmed =
+    cursor === null &&
+    unconfirmedStarted > 0 &&
+    unconfirmedStarted === items.length &&
+    unconfirmedStarted === currentRun.counts.total &&
+    unconfirmedStarted === currentRun.counts.skipped &&
+    currentRun.counts.failed === 0;
+  const unconfirmedTarget = allTargetsUnconfirmed && unconfirmedStarted === 1 ? items[0] : null;
+  const unconfirmedMessage =
+    unconfirmedStarted > 0 ? t("summary.unconfirmedResults", { count: unconfirmedStarted }) : null;
   const ordered = useMemo(
     () => orderedRunItems(items, filter, { status: currentRun.status }),
     [items, filter, currentRun.status],
@@ -107,9 +135,25 @@ export function RunPage({
   const summary = runSummary(
     currentRun,
     { now },
-    createRunPageSummaryLabels({ currentRun, dateDisplay, locale, now, statusT, t, paymentT }),
+    createRunPageSummaryLabels({
+      allTargetsUnconfirmed,
+      currentRun,
+      dateDisplay,
+      locale,
+      now,
+      statusT,
+      t,
+      paymentT,
+    }),
   );
   const scopedProject = asProjectRef(projectRef);
+  const checkLogAt = unconfirmedTarget?.startedAt;
+  const checkLogHref =
+    unconfirmedTarget &&
+    checkLogAt &&
+    checkLogWindowAt(checkLogAt, keywordHistoryWindows(new Date(now), dateDisplay.timeZone))
+      ? `${appPath(scopedProject, "rank-tracker", unconfirmedTarget.keyword.publicId)}?${new URLSearchParams({ [CHECK_LOG_AT_PARAM]: checkLogAt })}#${CHECK_HISTORY_ANCHOR}`
+      : null;
   const sealed = Boolean(
     run.selectionSpec &&
       typeof run.selectionSpec === "object" &&
@@ -183,6 +227,24 @@ export function RunPage({
         summary={summary}
         now={now}
       />
+      {unconfirmedMessage ? (
+        <InlineCallout
+          contentClassName={checkLogHref ? "flex flex-wrap items-center gap-2" : undefined}
+          role="note"
+          tint="neutral"
+        >
+          <span className="min-w-0">
+            {unconfirmedMessage} {t("summary.unconfirmedPosition")}
+          </span>
+          {checkLogHref ? (
+            <Button asChild size="xs" variant="secondary">
+              <Link href={checkLogHref} prefetch={false}>
+                {t("summary.viewCheckLog")}
+              </Link>
+            </Button>
+          ) : null}
+        </InlineCallout>
+      ) : null}
       <RunPageBlockedBanner projectRef={scopedProject} run={currentRun} />
       {sealed && run.hasAccountDeferred && run.connectionNotice?.state !== "verified" ? (
         <section className="rounded-card border border-yellow/35 bg-yellow/10 px-4 py-3 text-[12px] text-fg-muted">
@@ -193,7 +255,11 @@ export function RunPage({
         </section>
       ) : null}
       <RunPageCounters
-        onShowSkipped={() => setFilter("skipped")}
+        allTargetsUnconfirmed={allTargetsUnconfirmed}
+        onShowReviewTargets={() => {
+          setFilter("skipped");
+          listFocus.current?.focus();
+        }}
         run={currentRun}
         summary={summary}
       />
@@ -216,6 +282,7 @@ export function RunPage({
           onCancel={() => setDialogOpen(true)}
           projectRef={scopedProject}
           run={currentRun}
+          showFilters={!allTargetsUnconfirmed}
           summary={summary}
         />
       </div>

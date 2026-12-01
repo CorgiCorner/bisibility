@@ -2,39 +2,28 @@ import { loadRankTrackerCostContext } from "@/components/keywords/rank-tracker-c
 import { SavedKeywordsWorkspace } from "@/components/keywords/saved/SavedKeywordsWorkspace";
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
 import { PageContent } from "@/components/shell/PageContent";
-import { removeSavedKeywords } from "@/lib/actions/saved-keyword";
+import { removeSavedKeywords, saveKeywords } from "@/lib/actions/saved-keyword";
 import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { addKeywords } from "@/lib/capacity/client-actions";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { getKeywordCount, getKeywordDefaultMarket } from "@/lib/queries/keywords";
 import { getProjectMarkets } from "@/lib/queries/project-markets";
-import { getRankCheckRunCount } from "@/lib/queries/rank-check-runs";
-import { listSavedKeywords, savedKeywordCount } from "@/lib/queries/saved-keywords";
+import { listSavedKeywords } from "@/lib/queries/saved-keywords";
 
-export async function SavedTab({
-  projectId,
-  projectRef,
-}: Readonly<{ projectId: string; projectRef: string }>) {
-  const [
-    saved,
-    savedCount,
-    trackedCount,
-    runsCount,
-    readable,
-    costContext,
-    keywordDefaults,
-    projectMarkets,
-  ] = await Promise.all([
-    listSavedKeywords(projectRef),
-    savedKeywordCount(projectRef),
-    getKeywordCount(projectRef),
-    getRankCheckRunCount(projectId),
-    requireReadableProject(projectRef),
-    loadRankTrackerCostContext(projectRef),
-    getKeywordDefaultMarket(projectRef),
-    getProjectMarkets(projectRef),
-  ]);
+export async function SavedTab({ projectRef }: Readonly<{ projectRef: string }>) {
+  const savedKeywords = listSavedKeywords(projectRef);
+  const [saved, trackedCount, readable, keywordDefaults, projectMarkets, costContext] =
+    await Promise.all([
+      savedKeywords,
+      getKeywordCount(projectRef),
+      requireReadableProject(projectRef),
+      getKeywordDefaultMarket(projectRef),
+      getProjectMarkets(projectRef, { includeRankStats: false }),
+      savedKeywords.then(({ total }) =>
+        total > 0 ? loadRankTrackerCostContext(projectRef) : undefined,
+      ),
+    ]);
   const role = getProjectRole(readable.actor, readable.project.id);
   return (
     <PageContent>
@@ -45,12 +34,13 @@ export async function SavedTab({
           canDeleteKeyword={canProjectAction(role, "delete", "keyword")}
           costContext={costContext}
           defaultDevice={keywordDefaults.device}
-          initialSavedCount={savedCount}
+          defaultMarket={keywordDefaults}
+          initialSavedCount={saved.total}
           projectId={readable.project.publicId}
           projectMarkets={projectMarkets}
           removeSavedKeywordsAction={removeSavedKeywords}
           rows={saved.rows}
-          runsCount={runsCount}
+          saveKeywordsAction={saveKeywords}
           trackedCount={trackedCount}
         />
       </RankTrackerFeatureBoundary>

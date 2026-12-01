@@ -15,6 +15,7 @@ import { migrationSchemas } from "./openapi-migration-components";
 import { pageIndexingSchemas } from "./openapi-page-indexing-components";
 import { personalAccessSchemas } from "./openapi-pat-components";
 import {
+  activationRequiredProblemSchema,
   capacityLimitDetailsSchema,
   capacityLimitProblemSchema,
   problemSchema,
@@ -173,6 +174,7 @@ export const schemas = {
   ScheduleReviewRequiredProblem: scheduleReviewProblemSchema(problemSchema),
   CapacityLimitDetails: capacityLimitDetailsSchema,
   CapacityLimitProblem: capacityLimitProblemSchema,
+  ActivationRequiredProblem: activationRequiredProblemSchema,
   SubscriptionRequiredProblem: subscriptionRequiredProblemSchema,
   MeDeletionForbidden: {
     ...problemSchema,

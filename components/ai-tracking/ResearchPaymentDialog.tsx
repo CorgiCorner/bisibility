@@ -2,6 +2,7 @@
 
 import { ActionPaymentReview } from "@/components/action-payment/ActionPaymentReview";
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { presentBudgetDenial } from "@/lib/ui/action-error";
 import { useTranslations } from "next-intl";
@@ -48,10 +49,16 @@ export function ResearchPaymentDialog({
       <p className="m-0 text-ui-caption text-fg-muted">{t("scopeHint")}</p>
       {!estimate.isFetching && failure && failure !== "no_source" ? (
         <p className="m-0 text-ui-body text-red-text" role="alert">
-          {presentBudgetDenial(failure, errors, t("requestFailure"))}
+          {failure === "activation_required"
+            ? t("activationRequired")
+            : presentBudgetDenial(failure, errors, t("requestFailure"))}
         </p>
       ) : null}
-      {!estimate.isFetching && (estimate.isError || failure) ? (
+      {/* Refreshing would meet the same activation refusal; activation is what fixes it. */}
+      {!estimate.isFetching && failure === "activation_required" ? <ActivationAction /> : null}
+      {!estimate.isFetching &&
+      (estimate.isError || failure) &&
+      failure !== "activation_required" ? (
         <Button
           onClick={() => {
             lookup.setOutcome(undefined);

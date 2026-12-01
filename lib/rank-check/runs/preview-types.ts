@@ -41,7 +41,10 @@ export type RankCheckRunPreview = {
   };
   estimate: {
     native?: NativeUsageEstimate;
+    /** The most the run can cost: every read each check may make, at the price of one read. */
     costCents: number | null;
+    /** Reads one check may make. Above 1, the estimate is a maximum and most checks cost less. */
+    maxReadsPerCheck?: number;
     perTargetCents: number | null;
     unknownCostTargets: number;
   };

@@ -13,6 +13,8 @@
     "locationCode": "Kod lokalizacji",
     "languageCode": "Kod języka",
     "prompt": "Twoje pytanie",
+    "creditCostCap": "Limit wydatków (kredyty)",
+    "creditCostCapInvalid": "Podaj wielokrotność 10 kredytów od 0 do 10 000.",
     "costCap": "Limit wydatków (USD)",
     "validation": "Sprawdź nazwę marki, adres witryny, pytanie i limit wydatków.",
     "estimateCost": "Sprawdź cenę",
@@ -120,12 +122,12 @@
     "enginesMode": "Silniki",
     "modelsMode": "Modele",
     "aiEngines": "Silniki AI",
-    "engineModeHint": "Płatność Kredytami Bisibility. Każda usługa używa modelu podanego pod jej nazwą. Sprawdź cenę, aby zobaczyć maksymalną opłatę.",
+    "engineModeHint": "Płatność Kredytami Bisibility. Każda usługa używa modelu podanego pod jej nazwą. Cena jest szacunkowa; ostateczna opłata jest rozliczana później i może być wyższa lub niższa.",
     "engineChatGpt": "ChatGPT",
     "engineClaude": "Claude",
     "engineGemini": "Gemini",
     "enginePerplexity": "Perplexity",
-    "engineWebSearchHint": "Cena maksymalna obejmuje wyszukiwanie w internecie. Wybór kraju dotyczy ChatGPT. Perplexity zawsze przeszukuje internet.",
+    "engineWebSearchHint": "Szacowana cena obejmuje wyszukiwanie w internecie. Wybór kraju dotyczy ChatGPT. Perplexity zawsze przeszukuje internet.",
     "advanced": "Zaawansowane",
     "chooseModels": "Wybierz konkretne modele",
     "useEngines": "Wybierz usługi AI",
@@ -190,6 +192,7 @@
       "usageDetails": "Szczegóły zużycia i kosztów",
       "apiResponse": "Odpowiedź API",
       "settings": "Ustawienia",
+      "settingsTitle": "Ustawienia modelu",
       "scrollAnswers": "Odpowiedzi według modelu; przewijaj w poziomie",
       "unknown": "Nieznane",
       "retainedAnswer": "Pełna zachowana odpowiedź",
@@ -244,10 +247,11 @@
       "workspaceMismatch": "Dostawca zgłosił inny obszar roboczy niż wskazany w ustawieniach.",
       "routingViolation": "Zgłoszony dostawca jest spoza dozwolonego zestawu. Odpowiedź i dane o zużyciu zostały zachowane.",
       "workspaceId": "ID obszaru roboczego",
+      "workspaceBadge": "BYOK",
       "allowedProviders": "Dozwoleni dostawcy",
       "workspaceInvalid": "Wpisz ID obszaru roboczego: wrkspc_, a po nim od 1 do 64 liter lub cyfr.",
       "allowedProvidersInvalid": "Wpisz od 1 do 16 różnych identyfikatorów obsługiwanych dostawców.",
-      "workspaceHint": "Potrzebne tylko wtedy, gdy klucz nie jest przypisany do jednego obszaru roboczego. Przypisany klucz nie pozwala zmienić obszaru.",
+      "workspaceHint": "Wskazuje, w którym obszarze Anthropic obsłuży zapytania. Wymagane tylko, gdy klucz nie ma przypisanego obszaru.",
       "allowedProvidersHint": "Opcjonalnie wpisz identyfikatory dostawców oddzielone przecinkami. Puste pole pozostawia wybór bramie. Żądanie może zostać przekierowane do innego dostawcy wyłącznie z tego zestawu.",
       "trackedScope": "Kolejność pierwszej wzmianki wśród śledzonych marek",
       "notStarted": "Nie rozpoczęto. Odśwież oszacowanie i spróbuj ponownie.",
@@ -313,7 +317,10 @@
       "noRetainedSources": "Do tej odpowiedzi nie zapisano linków źródłowych.",
       "costEstimate": "Szacowany koszt",
       "addModel": "Dodaj model",
-      "promptLabel": "Twój prompt"
-    }
+      "promptLabel": "Twój prompt",
+      "promptRequired": "Wpisz pytanie lub polecenie.",
+      "promptCounter": "{chars, number}/{charLimit, number} · {bytes, number}/{byteLimit, number} B"
+    },
+    "activationRequired": "Aktywuj płatny plan, aby uruchomić tę akcję."
   }
 }

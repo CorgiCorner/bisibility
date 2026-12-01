@@ -2,8 +2,11 @@
 
 import { HistoryTime } from "@/components/keyword-detail-history/HistoryTime";
 import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { FormField } from "@/components/ui/FieldLabel";
 import { Modal } from "@/components/ui/Modal";
 import type { KeywordDetailQuality } from "@/lib/keyword-detail/quality-model";
+import { ChartLineIcon as ChartLine } from "@phosphor-icons/react/dist/csr/ChartLine";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { KeywordCheckProvider } from "./KeywordCheckProvider";
@@ -28,62 +31,68 @@ export function KeywordDetailRankEvidence({
       >
         {t("measurementDetails")}
       </Button>
-      <Modal open={open} onClose={() => setOpen(false)} title={t("measurementDetails")}>
-        <dl className="m-0 grid gap-5 text-sm leading-6 sm:grid-cols-2 [&_dt]:text-xs [&_dt]:text-fg-muted">
-          {current?.evidence !== "positive" ? (
-            <div className="sm:col-span-2">
-              <KeywordDetailComparison quality={quality} timeZone={timeZone} />
-            </div>
+      <Modal
+        contentClassName="pt-2"
+        footer={
+          <FormField className="text-sm text-fg-muted" label={t("asOf")}>
+            <span className="font-medium tabular-nums text-fg">
+              <HistoryTime value={quality.asOf} timeZone={timeZone} />
+            </span>
+          </FormField>
+        }
+        footerClassName="justify-start"
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t("measurementDetails")}
+      >
+        <div className="grid gap-4 text-sm">
+          {!current ? (
+            <EmptyState
+              compact
+              icon={<ChartLine aria-hidden size={19} weight="regular" />}
+              title={t("measurementEmptyTitle")}
+              description={t("measurementEmptyDescription")}
+            />
+          ) : current.evidence !== "positive" ? (
+            <KeywordDetailComparison quality={quality} timeZone={timeZone} />
           ) : null}
           {current ? (
-            <>
-              <div>
-                <dt>{t("observed")}</dt>
-                <dd className="m-0 text-fg">
+            <div className="grid items-start gap-3 sm:grid-cols-2">
+              <FormField className="text-fg-muted" label={t("observed")}>
+                <span className="text-fg">
                   <HistoryTime value={current.observedAt} timeZone={timeZone} />
-                </dd>
-              </div>
-              <div>
-                <dt>{t("recorded")}</dt>
-                <dd className="m-0 text-fg">
+                </span>
+              </FormField>
+              <FormField className="text-fg-muted" label={t("recorded")}>
+                <span className="text-fg">
                   <HistoryTime value={current.recordedAt} timeZone={timeZone} />
-                </dd>
-              </div>
-            </>
+                </span>
+              </FormField>
+            </div>
           ) : null}
           {comparison === "comparable" && baseline ? (
-            <div>
-              <dt>{t("baseline")}</dt>
-              <dd className="m-0 text-fg">
+            <FormField className="text-fg-muted" label={t("baseline")}>
+              <span className="text-fg">
                 {baseline.evidence === "positive" && baseline.position !== null
                   ? history("rank", { position: format.number(baseline.position) })
                   : history(`evidence.${baseline.evidence}`)}
                 <span className="block text-fg-muted">
                   <HistoryTime value={baseline.observedAt} timeZone={timeZone} />
                 </span>
-              </dd>
-            </div>
+              </span>
+            </FormField>
           ) : null}
-          <div>
-            <dt>{t("asOf")}</dt>
-            <dd className="m-0 text-fg">
-              <HistoryTime value={quality.asOf} timeZone={timeZone} />
-            </dd>
-          </div>
           {quality.best && quality.best.qualifyingCount > 1 ? (
-            <div
-              data-testid="keyword-detail-retained-best"
-              className="border-t border-border pt-4 sm:col-span-2"
-            >
-              <dt>
+            <div data-testid="keyword-detail-retained-best" className="border-t border-border pt-3">
+              <p className="m-0 text-xs text-fg-muted">
                 {t(
                   quality.best.definitionOrigin === "current_definition"
                     ? "bestCurrentDefinition"
                     : "bestLastKnownDefinition",
                   { position: quality.best.position },
                 )}
-              </dt>
-              <dd className="m-0 mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-fg">
+              </p>
+              <p className="m-0 mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-fg">
                 <HistoryTime value={quality.best.observedAt} timeZone={timeZone} />
                 <span className="text-fg-muted">
                   <KeywordCheckProvider provider={quality.best.provider} />
@@ -91,10 +100,10 @@ export function KeywordDetailRankEvidence({
                 <span className="text-fg-muted">
                   {t("bestCount", { count: quality.best.qualifyingCount })}
                 </span>
-              </dd>
+              </p>
             </div>
           ) : null}
-        </dl>
+        </div>
       </Modal>
     </>
   );

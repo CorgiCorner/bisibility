@@ -23,11 +23,11 @@ describe("hosted list-rate input to customer pricing", () => {
       rates: source === "manual" ? hosted.rates : [],
     };
     const rate = connectionRates(row, false).find((entry) => entry.id === "rank_check");
-    // The catalog's default 100-result check includes nine additional pages.
+    // The catalog's default 100-result check has ten pages plus the fixed surcharge page.
     expect(rate).toMatchObject({
       editable: false,
       fundingSource: "platform",
-      price: { text: "2", certainty: "estimated" },
+      price: { text: "2.2", certainty: "estimated" },
       provenance: { source: "list", origin: "catalog", sampleSize: null },
     });
     expect(rate).not.toHaveProperty("fallback");

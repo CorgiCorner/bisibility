@@ -91,7 +91,8 @@ export type ConversionsSettingsModel = {
 
 export type ConversionActionResult =
   | { ok: true; unchanged?: boolean }
-  | { error: "failed" | "missing" | "not_connected" | "revenue"; ok: false };
+  | { error: "failed" | "missing" | "not_connected" | "revenue"; ok: false }
+  | { error: "activation_required"; message: string; ok: false };
 
 export function isConversionSource(value: string | null | undefined): value is ConversionSource {
   return typeof value === "string" && CONVERSION_SOURCE_SET.has(value);

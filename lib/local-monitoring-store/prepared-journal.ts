@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import type { LocalJournalPort } from "@/lib/local-monitoring/execution-types";
 import { applySubmissionEvent } from "@/lib/local-monitoring/submission-state";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import type { OwnAttemptGrant } from "@/lib/provider-usage/admission-extension-types";
 import type { ProviderRequest } from "@usagekit/providers";
 import { localProjectScope } from "./access";
@@ -92,6 +93,7 @@ export function preparedLocalJournal(input: {
           quote: input.command.quote,
           requests,
         });
+        await assertRequestAccessInTransaction(tx, input.projectId);
         await fenceLocalGrant(tx, input.grant);
         const next = submissionRecordSchema.parse(
           applySubmissionEvent(record, { kind: "possible_send", attemptId: id }),

@@ -209,10 +209,7 @@ async function verifyKeywordScheduleMigration() {
   }
 }
 
-await client.connect();
-try {
-  const version = await client.query<{ version: string }>("SELECT version()");
-  console.log(`PostgreSQL version: ${version.rows[0]?.version}`);
+async function verifyRunnerFinalization() {
   await client.query(`DELETE FROM "data_migrations" WHERE "id" = ANY($1::text[])`, [
     [cleanId, interruptedId],
   ]);
@@ -277,14 +274,26 @@ try {
   console.log(
     "finalization retry: run=1 finalize=2 finishedAt=set finalizationError=null",
   );
+}
 
-  await verifyKeywordScheduleMigration();
+const command = process.argv[2];
+if (command !== undefined && command !== "--keyword-schedule-import") {
+  throw new Error(`Unknown data migration smoke probe: ${command}`);
+}
 
+await client.connect();
+try {
+  const version = await client.query<{ version: string }>("SELECT version()");
+  console.log(`PostgreSQL version: ${version.rows[0]?.version}`);
+  if (command === "--keyword-schedule-import") {
+    await verifyKeywordScheduleMigration();
+  } else {
+    await verifyRunnerFinalization().finally(() =>
+      client.query(`DELETE FROM "data_migrations" WHERE "id" = ANY($1::text[])`, [
+        [cleanId, interruptedId],
+      ]).catch(() => undefined),
+    );
+  }
 } finally {
-  await client
-    .query(`DELETE FROM "data_migrations" WHERE "id" = ANY($1::text[])`, [
-      [cleanId, interruptedId],
-    ])
-    .catch(() => undefined);
   await client.end();
 }

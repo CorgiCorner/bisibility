@@ -1,6 +1,12 @@
 import { captureHttpResponse } from "@/lib/providers/provider-response";
 import "server-only";
 import { readBodyWithLimit } from "@/lib/http/bounded-body";
+import {
+  AI_ACCESS_REFUSED,
+  aiProviderAccessRefused,
+  dataForSeoStatusCodes,
+} from "@/lib/providers/ai-access";
+import { aiProviderAccessMessage } from "@/lib/providers/ai-access-message";
 import { ProviderCallError } from "@/lib/providers/call-error";
 import { consumeProviderLimit } from "@/lib/providers/rate-limit";
 import { requireDataForSeoLogin } from "@/lib/providers/serp/dataforseo-client";
@@ -76,6 +82,8 @@ async function metadata(credentials: ProviderCredentials, path: string, deadline
   );
   if (!response.ok) {
     await response.body?.cancel().catch(() => undefined);
+    if (response.status === 403)
+      throw new ProviderCallError(aiProviderAccessMessage(), 0, AI_ACCESS_REFUSED);
     throw new ProviderCallError("AI provider capabilities are unavailable.", 0);
   }
   const body = await readBodyWithLimit(response, 2 * 1024 * 1024);
@@ -84,6 +92,8 @@ async function metadata(credentials: ProviderCredentials, path: string, deadline
     throw new ProviderCallError("AI provider catalog exceeds its size limit or is unreadable.", 0);
   }
   const value: unknown = JSON.parse(body.bytes.toString("utf8"));
+  if (aiProviderAccessRefused({ codes: dataForSeoStatusCodes(value) }))
+    throw new ProviderCallError(aiProviderAccessMessage(), 0, AI_ACCESS_REFUSED);
   const parsed = envelope.safeParse(value);
   if (!parsed.success)
     throw new ProviderCallError("AI provider returned an invalid free catalog.", 0);

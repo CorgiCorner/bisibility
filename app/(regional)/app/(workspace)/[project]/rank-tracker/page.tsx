@@ -1,12 +1,12 @@
-import { MonitoringAccountBlocksServer } from "@/components/integrations/provider-recovery/MonitoringAccountBlocksServer";
+import { MonitoringAccountBlocks } from "@/components/integrations/provider-recovery/MonitoringAccountBlocks";
 import { KeywordPresentationDraftProvider } from "@/components/keywords/grid/KeywordPresentationDraftProvider";
 import { KeywordsGrid } from "@/components/keywords/grid/KeywordsGrid";
 import { RankTrackerReportScopeControl } from "@/components/keywords/grid/RankTrackerReportScopeControl";
 import { loadRankTrackerCostContext } from "@/components/keywords/rank-tracker-cost-context";
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
-import { RankTrackerTabs } from "@/components/rank-tracker/RankTrackerTabs";
 import { PersonalViewScopeNotice } from "@/components/saved-views/PersonalViewScopeNotice";
 import { PageContent } from "@/components/shell/PageContent";
+import { PREFERENCE_COOKIES, parsePreferences } from "@/lib/account/preferences-shared";
 import { updateKeyword } from "@/lib/actions/keyword";
 import {
   bulkClearTargetUrls,
@@ -23,6 +23,7 @@ import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { addKeywords } from "@/lib/capacity/client-actions";
 import { isPublicIdOfType } from "@/lib/db/public-id";
+import { readMonitoringAccountBlocks } from "@/lib/integrations/provider-recovery/monitoring";
 import { parseRankTrackerAction } from "@/lib/keywords/rank-tracker-command";
 import { rankTrackerNavigationHref } from "@/lib/keywords/rank-tracker-navigation";
 import { keywordSavedViewConfig } from "@/lib/keywords/saved-view-model";
@@ -30,15 +31,13 @@ import { keywordViewLegacyScope } from "@/lib/keywords/saved-view-v2-model";
 import { resolveLegacyMarketRef } from "@/lib/markets/market-context";
 import { LEGACY_MARKET_PARAM, legacyMarketDestination } from "@/lib/markets/market-routes";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
-import { getPreferences } from "@/lib/queries/account";
-import { getCheckHealth } from "@/lib/queries/check-health";
 import { isProviderConnected } from "@/lib/queries/integrations";
 import { getKeywordDefaultMarket, getKeywordTagSuggestions } from "@/lib/queries/keywords";
 import { getProjectMarkets } from "@/lib/queries/project-markets";
 import { savedKeywordCount } from "@/lib/queries/saved-keywords";
-import { presentReportSummary } from "@/lib/rank-reports/presentation";
 import { appPath } from "@/lib/routing/app-path";
 import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
+import { cookies } from "next/headers";
 import { permanentRedirect, redirect } from "next/navigation";
 import { loadRankTrackerPageList, resolveRankTrackerPageQuery } from "./rank-tracker-page-data";
 import { SavedTab } from "./rank-tracker-saved-tab";
@@ -105,7 +104,7 @@ export default async function KeywordsPage({
     }
   }
   if (tab === "saved") {
-    return SavedTab({ projectId, projectRef: publicId });
+    return SavedTab({ projectRef: publicId });
   }
   const openAddDrawer = paramValue(params?.add) === "1";
   // A notification links to one run. The value is echoed into the page, so it is narrowed here:
@@ -121,6 +120,7 @@ export default async function KeywordsPage({
     personalPreferences,
     query: requestedQuery,
     staleView,
+    activeMarketCount,
   } = await resolveRankTrackerPageQuery(publicId, params ?? {});
   if (status !== "ready")
     return (
@@ -137,23 +137,20 @@ export default async function KeywordsPage({
         lens: { ...requestedQuery.lens, locationId: marketLocationKey },
       }
     : requestedQuery;
-  const projectMarketsPromise = getProjectMarkets(publicId);
   const [
     list,
     savedViews,
     readable,
-    checkHealth,
     costContext,
     tagSuggestions,
     keywordDefaults,
     savedCount,
     projectMarkets,
-    preferences,
+    preferenceCookies,
     searchConsoleConnected,
+    monitoringAccountBlocks,
   ] = await Promise.all([
-    projectMarketsPromise.then(({ markets }) =>
-      loadRankTrackerPageList(publicId, scopedQuery, markets, { explicitGrouping }),
-    ),
+    loadRankTrackerPageList(publicId, scopedQuery, activeMarketCount, { explicitGrouping }),
     Promise.resolve(
       personalPreferences.views.flatMap((view) =>
         view.config.surface === "keywords"
@@ -162,14 +159,14 @@ export default async function KeywordsPage({
       ),
     ),
     requireReadableProject(publicId),
-    getCheckHealth(publicId),
     loadRankTrackerCostContext(publicId),
     getKeywordTagSuggestions(publicId),
     getKeywordDefaultMarket(publicId),
     savedKeywordCount(publicId),
-    projectMarketsPromise,
-    getPreferences(),
+    getProjectMarkets(publicId, { includeRankStats: false }),
+    cookies(),
     isProviderConnected(publicId, "gsc"),
+    readMonitoringAccountBlocks(projectId),
   ]);
   const canonicalPage = list.page;
   const staleLens =
@@ -191,6 +188,9 @@ export default async function KeywordsPage({
     );
   }
   const query = list.query;
+  const { density } = parsePreferences({
+    density: preferenceCookies.get(PREFERENCE_COOKIES.density)?.value,
+  });
   const scopeKey = JSON.stringify(query.reportScope);
   const gridKey = `${scopeKey}:${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${list.mode}:${activeView?.id ?? "all-keywords"}:${query.page}:${query.pageSize}:${query.search}:${query.sort.field}:${query.sort.direction}:${JSON.stringify(query.filters)}:${query.lens.device}:${query.lens.locationId ?? "all"}`;
   const role = getProjectRole(readable.actor, readable.project.id);
@@ -204,19 +204,6 @@ export default async function KeywordsPage({
     <PageContent>
       <RankTrackerFeatureBoundary>
         <section className="grid min-w-0 gap-4">
-          <RankTrackerTabs
-            activeTab="tracked"
-            projectRef={readable.project.publicId}
-            savedCount={savedCount}
-            trackedCount={list.totalCount}
-          />
-          <MonitoringAccountBlocksServer projectId={projectId} projectRef={publicId} />
-          <RankTrackerReportScopeControl
-            query={query}
-            basePath={routeRankTrackerPath ?? appPath(publicId, "rank-tracker")}
-            local={list.local}
-            localSetupHref={appPath(publicId, "settings", "business-locations")}
-          />
           <KeywordPresentationDraftProvider
             key={`${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${activeView?.id ?? "general"}`}
             initial={personalPreferences.presentation}
@@ -224,6 +211,18 @@ export default async function KeywordsPage({
             <KeywordsGrid
               local={list.local}
               aiOverview={list.aiOverview}
+              savedCount={savedCount}
+              reportControls={
+                <>
+                  <MonitoringAccountBlocks blocks={monitoringAccountBlocks} projectRef={publicId} />
+                  <RankTrackerReportScopeControl
+                    query={query}
+                    basePath={routeRankTrackerPath ?? appPath(publicId, "rank-tracker")}
+                    local={list.local}
+                    localSetupHref={appPath(publicId, "settings", "business-locations")}
+                  />
+                </>
+              }
               personalPreferences={personalPreferences}
               activeViewId={activeView?.id ?? null}
               addKeywordsAction={addKeywords}
@@ -231,7 +230,6 @@ export default async function KeywordsPage({
               bulkDeleteAction={bulkDeleteKeywords}
               bulkSetTargetAction={bulkSetTargetUrl}
               bulkTagAction={bulkTagKeywords}
-              checkHealth={checkHealth}
               canCreateKeyword={canProjectAction(role, "create", "keyword")}
               canDeleteKeyword={canProjectAction(role, "delete", "keyword")}
               canManageProviders={canProjectAction(role, "manage", "provider_connection")}
@@ -248,11 +246,11 @@ export default async function KeywordsPage({
               initialAddOpen={openAddDrawer}
               initialViewConfig={currentViewConfig}
               importTopQueriesAction={importTopQueries}
-              initialDensity={preferences.density}
+              initialDensity={density}
               key={gridKey}
               keywordDefaults={keywordDefaults}
               lens={query.lens}
-              providerConnected={checkHealth.providerConnected}
+              providerConnected={Boolean(costContext.providerId)}
               projectId={readable.project.publicId}
               projectMarkets={projectMarkets}
               searchConsoleConnected={searchConsoleConnected}
@@ -267,7 +265,6 @@ export default async function KeywordsPage({
                 list.mode === "grouped-server" ? list.matchedGroupCount : undefined
               }
               matchedTargetCount={list.matchedTargetCount}
-              report={list.report ? presentReportSummary(list.report) : undefined}
               page={list.page}
               pageCount={list.pageCount}
               pageSize={list.pageSize}

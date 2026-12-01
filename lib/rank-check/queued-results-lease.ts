@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { RankCheckClosedBeforePersistenceError } from "./persistence-errors";
 import {
   type QueuedPersistenceLease,
   transitionQueuedPersistenceLease,
@@ -10,6 +11,20 @@ import {
   queuedResultTransactionOptions,
 } from "./queued-result-attempt";
 import { ACTIVE_QUEUED_TASK_STATES, queuedTaskStateForRankCheck } from "./queued-state";
+
+/** A check closed by another path keeps the held task in that same terminal state. */
+export async function alignHeldTaskWithClosedCheck(taskId: string, rankCheckId: string) {
+  const check = await prisma.rankCheck.findUnique({
+    select: { status: true },
+    where: { id: rankCheckId },
+  });
+  const state = queuedTaskStateForRankCheck(check?.status ?? "");
+  if (!state) throw new RankCheckClosedBeforePersistenceError();
+  await prisma.queuedRankCheckTask.updateMany({
+    data: { state },
+    where: { id: taskId, state: "awaiting_second_read" },
+  });
+}
 
 export async function reconcileTaskWithRankCheck(lease: QueuedPersistenceLease) {
   return prisma.$transaction(async (tx) => {

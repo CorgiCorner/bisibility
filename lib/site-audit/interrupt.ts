@@ -3,6 +3,7 @@ import { writeAudit } from "@/lib/auth/audit";
 import type { PrismaClient } from "@/lib/generated/prisma/client";
 import { settleSiteAuditCrawl } from "./budget-extension";
 import { saveSiteAuditSummary } from "./report-store";
+import { isSiteAuditSummaryExpired, siteAuditResumeUntil } from "./retention";
 
 export type SiteAuditControlActor = {
   actorId: string | null;
@@ -16,21 +17,37 @@ export async function interruptSiteAuditRun(
   state: "cancelled" | "failed" | "paused",
   generation?: number,
   actor?: SiteAuditControlActor,
+  expiredWorkflowId?: string,
 ) {
   return db.$transaction(async (tx) => {
-    const before = await tx.siteAuditRun.findUniqueOrThrow({ where: { id } });
+    await tx.$queryRaw`SELECT id FROM site_audit_runs WHERE id = ${id} FOR UPDATE`;
+    const before = await tx.siteAuditRun.findUniqueOrThrow({
+      where: { id },
+      include: { report: { select: { siteAuditRetention: true } } },
+    });
+    const retention = before.report?.siteAuditRetention;
+    const resumeUntil = siteAuditResumeUntil(before, retention);
     const allowed =
       state === "cancelled" ? ["queued", "running", "paused", "stopped"] : ["queued", "running"];
     if (
       !allowed.includes(before.state) ||
+      before.stopReason === "discovery_limit" ||
+      isSiteAuditSummaryExpired(retention) ||
+      (resumeUntil && resumeUntil <= new Date()) ||
       (generation !== undefined && generation !== before.generation)
     )
-      return before;
+      return { ...before, retention };
     const updated = await tx.siteAuditRun.updateMany({
       where: {
         id,
         generation: before.generation,
         state: before.state,
+        ...(expiredWorkflowId
+          ? {
+              workflowId: expiredWorkflowId,
+              OR: [{ leaseExpiresAt: null }, { leaseExpiresAt: { lte: new Date() } }],
+            }
+          : {}),
       },
       data: {
         state,
@@ -60,6 +77,6 @@ export async function interruptSiteAuditRun(
         );
       }
     }
-    return run;
+    return { ...run, retention };
   });
 }

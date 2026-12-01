@@ -29,6 +29,7 @@
       "refreshPrice": "料金を更新",
       "forecast": "予測",
       "forecastRisk": "実際のプロバイダー料金は予測を超える場合があります。",
+      "estimateSettlement": "この金額は見積もりです。最終的な請求はプロバイダーの応答後に確定します。高くも低くもなり得て、表示には遅れがあります。",
       "requestUnconfirmed": "再実行する前に前のリクエストを確認してください。"
     },
     "analyticsConsent": {
@@ -278,6 +279,39 @@
       "assignmentSummary": "このキーワードまたは市場に対応する支店を選択します。",
       "helpLabel": "{section}について"
     },
+    "checkErrors": {
+      "providerBilling": "プロバイダーはこのリクエストを請求できませんでした。残高や検索枠の不足が原因の場合があります。",
+      "capacityUnavailable": "プロバイダーにチェックを開始できる空き容量がありませんでした。",
+      "credentialsRejected": "プロバイダーがこのリクエストの認証情報を拒否しました。",
+      "accountRestricted": "プロバイダーがこのアカウントのアクセスを制限しました。",
+      "requestLimit": "プロバイダーが単位時間あたりの上限を超えるリクエストを受信しました。",
+      "temporaryFailure": "Bisibility はこの失敗を一時的なエラーと判定しました。保存されたプロバイダーメッセージで詳しい原因を確認できる場合があります。",
+      "usageUnconfirmed": "プロバイダーへのリクエストの結果または費用を確認できませんでした。",
+      "resultUnconfirmed": "結果を確認できませんでした。重複利用を避けるため、Bisibility は自動で再試行しませんでした。",
+      "unresolvedRedirects": "プロバイダーが返したリンクの最終的なリンク先を特定できませんでした。",
+      "unusableResult": "Bisibility はこの応答から順位を特定できませんでした。",
+      "incompleteDepth": "取得した検索結果は、指定した検索の深さに達していませんでした。",
+      "unclassifiedResult": "Bisibility はプロバイダーが返した検索結果を分類できませんでした。",
+      "checkDeferred": "チェックの開始または完了を妨げる条件があったため、Bisibility はチェックを延期しました。",
+      "searchEngineError": "DataForSEO が検索エンジンにリクエストを送信しました。検索エンジンがエラーを返したため、順位データを取得できませんでした。",
+      "noSearchResults": "検索エンジンはこの検索条件に対する結果を返しませんでした。",
+      "taskFailed": "プロバイダーはこのタスクを完了できませんでした。",
+      "verifyAccount": "API を利用するには、プロバイダーでアカウントの確認が必要です。",
+      "taskDeleted": "タスクが削除されたため、結果を取得できません。",
+      "partialResults": "プロバイダーは要求されたページの一部のみを取得しました。",
+      "costLimit": "アカウントが設定された利用額の上限に達しました。",
+      "concurrencyLimit": "アカウントが同時リクエスト数の上限に達しました。",
+      "insufficientFunds": "プロバイダーのアカウントには、このリクエストを処理するための十分な残高がありませんでした。",
+      "resourceMissing": "プロバイダーは要求されたリソースを見つけられませんでした。",
+      "resultsExpired": "保存された検索結果の有効期限が切れたため、取得できません。",
+      "invalidRequest": "プロバイダーがリクエストを処理できませんでした。パラメーターの不足や無効な値が原因の場合があります。",
+      "providerServerError": "プロバイダーのサーバーでリクエストの処理中にエラーが発生しました。",
+      "upstreamUnavailable": "プロバイダーが使用するデータソースでエラーが発生したか、利用できませんでした。",
+      "providerTimeout": "プロバイダーは制限時間内にリクエストを処理できませんでした。",
+      "permissionDenied": "プロバイダーのアカウントには、このリクエストを実行する権限がありません。",
+      "serpApiRequestLimit": "アカウントが時間あたりのリクエスト上限に達したか、検索枠を使い切りました。",
+      "matchedFromMessage": "保存されたメッセージから特定"
+    },
     "controls": {
       "alert": {
         "dismiss": "アラートを閉じる"
@@ -432,6 +466,10 @@
         "number": "{value, number}",
         "pageRange": "{start, number}-{end, number} / {total, number}",
         "previousPage": "前のページ",
+        "reorderColumn": "列「{column}」の順序を変更",
+        "reorderListInstructions": "ドラッグして順序を変更します。キーボードでは Alt と上下の矢印キーを使います。",
+        "reorderInstructions": "ドラッグして順序を変更します。キーボードでは Alt と左右の矢印キーを使います。",
+        "columnMoved": "「{column}」を {position, number} 番目に移動しました。",
         "resizeColumn": "{column} 列の幅を変更",
         "resizeInstructions": "ドラッグしてサイズを変更します。ダブルクリックでリセットします。",
         "resetLayout": "レイアウトをリセット",
@@ -716,7 +754,11 @@
       "coverageSummary": "{expected} 件のキーワードのうち {measured} 件の結果があります。",
       "coverageEmpty": "キーワードを追加すると、ここに検索順位が表示されます。",
       "coverageFilteredEmpty": "この表示条件に一致するキーワードはありません。",
-      "coveragePending": "データが利用可能になると、検索順位の概要が表示されます。",
+      "rankingEmptyTitle": "検索順位データはまだありません",
+      "rankingEmptyWaiting": "チェックで利用可能な結果が得られると、ここに検索順位が表示されます。",
+      "rankingEmptyFailed": "最初の順位チェックに失敗したため、このビューに表示できる結果はありません。",
+      "rankingEmptyRunDetails": "チェックの詳細を見る",
+      "rankingEmptyFailedRuns": "失敗した実行を見る",
       "freshnessUnknown": "新しいデータのカバレッジは不明です。",
       "freshCoverage": "新しい判定済み対象: {count}件。",
       "invalidPreset": "この表示セットは利用できません。利用可能なセットを選んでください。",
@@ -1037,7 +1079,8 @@
           "blocked": "この実行には確認が必要です。保存済み結果と未確定の料金は保持されます。",
           "complete": "ワーカーの処理が終了しました。"
         },
-        "loadingRecorded": "保存済みの状態を読み込み中…"
+        "loadingRecorded": "保存済みの状態を読み込み中…",
+        "activationRequired": "この操作を実行するには有料プランを有効にしてください。"
       },
       "recurring": {
         "title": "Local の定期計測",
@@ -1078,7 +1121,8 @@
           "weekly": "毎週",
           "monthly": "毎月",
           "custom_cron": "独自カレンダー"
-        }
+        },
+        "activationRequired": "この操作を実行するには有料プランを有効にしてください。"
       },
       "results": {
         "title": "実行結果",
@@ -1200,6 +1244,8 @@
       }
     },
     "markets": {
+      "chooseMarket": "市場を選択",
+      "paused": "一時停止中",
       "add": "{count, plural, other {#件の市場を追加}}",
       "addMarkets": "市場を追加",
       "allLanguages": "すべての言語",
@@ -1774,6 +1820,7 @@
       "name": "名前",
       "personal": "個人用",
       "project": "プロジェクト共有",
+      "save": "保存",
       "saveAs": "名前を付けて保存",
       "saved": "保存済み",
       "saveChanges": "変更を保存",
@@ -1873,6 +1920,7 @@
       "nothingToCheck": "この範囲にチェック可能なキーワードはありません。",
       "startUnconfirmed": "開始の応答を受信できませんでした。再試行すると、重複して開始せずに同じ実行を取得します。",
       "refreshEstimate": "見積もりを更新",
+      "maximumCost": "これはこの実行の最大コストです。以前は順位があり今回は見つからないキーワード、または結果が返らなかったキーワードは、もう一度読み取ります。ほとんどのチェックは半額で済みます。",
       "marketInactive": "このマーケットは有効ではありません。チェックを開始する前に再開してください。",
       "keywordsArchived": "これらのキーワードはアーカイブされました。ページを更新して別の範囲を選択してください。",
       "measurementPolicy": "計測ポリシー",

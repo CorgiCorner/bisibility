@@ -47,6 +47,7 @@ export function retryDb() {
     },
   };
   const tx = {
+    $queryRaw: async () => [{ id: row.id }],
     hostedCrawlReservation: { findUnique: async () => null },
     siteAuditRun: run,
     siteAuditFrontier: {

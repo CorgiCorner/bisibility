@@ -7,7 +7,7 @@ import { appAdmissionErrorDetails } from "@/lib/api/admission-error-details";
 import { budgetExhaustedResponse } from "@/lib/api/budget-exhausted";
 import { ownProviderKeyRequiredResponse } from "@/lib/api/byok-required";
 import { ApiConflictError, ApiInputError, ApiNotFoundError } from "@/lib/api/errors";
-import { errorResponse } from "@/lib/api/responses";
+import { ACTIVATION_REQUIRED_DETAIL, errorResponse } from "@/lib/api/responses";
 import { type Actor, AuthorizationError } from "@/lib/auth/authorize";
 import { getSession } from "@/lib/auth/session";
 import {
@@ -67,6 +67,8 @@ function mappedError(
       instance: APP_INSTANCE,
       problemDetails: error.toJSON(),
     });
+  if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+    return problem(error.reason, ACTIVATION_REQUIRED_DETAIL, 403);
   if (isOperationAccessDeniedError(error) && error.subscriptionRequired)
     return errorResponse(
       "subscription_required",

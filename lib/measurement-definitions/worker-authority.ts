@@ -218,15 +218,16 @@ export function nativeReferenceMatches(scope: WorkerDefinitionScope, ref: PaidFe
   );
 }
 async function assertQueuedExecution(tx: DefinitionTransaction, scope: WorkerDefinitionScope) {
-  const rows = await tx.$queryRaw<Array<{ id: string }>>`
-    SELECT b.id FROM queued_rank_check_tasks t JOIN queued_rank_check_batches b ON b.id=t."batchId"
+  const rows = await tx.$queryRaw<Array<{ id: string; parentBatchId: string | null }>>`
+    SELECT b.id, b."parentBatchId" FROM queued_rank_check_tasks t JOIN queued_rank_check_batches b ON b.id=t."batchId"
     WHERE t.id=${scope.owner.queuedTaskId} AND t."rankCheckId"=${scope.owner.rankCheckId} AND t."keywordId"=${scope.keywordId}
       AND b."projectId"=${scope.projectId} AND b."connectionId"=${scope.connectionId}
       AND b."definitionWorkflowId"=${scope.permit.workflowId} AND b."definitionWorkflowRunId"=${scope.permit.workflowRunId}
       AND b."queueDeadlineAt">clock_timestamp() AND b.state IN ('prepared','submitting') AND t.state IN ('prepared','submitting')
     FOR UPDATE OF b,t`;
   if (rows.length !== 1) throw new DefinitionUnavailableError();
-  return rows[0].id;
+  // A second read is still the dispatch claim recorded for the parent batch.
+  return rows[0].parentBatchId ?? rows[0].id;
 }
 
 export async function lockWorkerDefinitionScope(

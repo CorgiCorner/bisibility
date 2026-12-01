@@ -2,7 +2,7 @@
   "captures": [
     {
       "body": {
-        "cost_after_cents": 0.394521,
+        "cost_after_cents": 0.591781,
         "cost_before_cents": 0,
         "requires_review": true,
         "review_reasons": ["cost_increase", "manual_to_scheduled", "provider_route_change"],

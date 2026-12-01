@@ -1,6 +1,6 @@
 import type { ModelColumn } from "@/lib/model-playground/types";
 import type { ModelNormalizedResponse } from "@/lib/providers/model/transport-evidence";
-import { acceptsActualModel, capability } from "./capabilities";
+import { acceptsActualModel, modelIdentity } from "./capabilities";
 import { normalizeText } from "./citations";
 import { type NativeResponse, nativeEnvelopeSchema, nativeResponseSchema } from "./native-schema";
 import { consultedSources } from "./sources";
@@ -61,7 +61,7 @@ export function normalizeResponse(
   if (["in_progress", "queued", "cancelled"].includes(envelope.status))
     return unsettledResponse(envelope, maxCalls > 0);
   const response = nativeResponseSchema.parse(raw);
-  if (!capability(response.model)) throw new Error();
+  if (!modelIdentity(response.model)) throw new Error();
   const modelMismatch = !acceptsActualModel(column.modelId, response.model);
   if (response.status === "completed" && (response.error || response.incomplete_details))
     throw new Error();

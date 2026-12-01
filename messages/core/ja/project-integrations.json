@@ -65,7 +65,7 @@
       "credentialClientSecretPlaceholder": "OAuth クライアントシークレット",
       "credentialSavedSecret": "保存済みで、暗号化されています。現在の値を維持するには空欄のままにし、置き換えるには新しい値を入力してください。",
       "costEstimate": "1回のチェックあたりの推定費用（USD）",
-      "costHelp": "設定した取得深度での順位チェック1回あたりの費用（USD、任意）です。DataForSEO Live では上位10位が約 0.002、上位100位が約 0.0155 です。",
+      "costHelp": "設定した取得深度での順位チェック1回あたりの費用（USD、任意）です。DataForSEO Live では上位10位が約 0.004から最大0.008まで、上位100位が約 0.022から最大0.044までです。チェックが2回読まれることがあるためです。プロジェクト設定で復元を無効にすると、1回につき1ページの支払いになります。",
       "testPassedUnsavedMessage": "テストに成功しました。{action}をクリックして接続を保存してください。",
       "connectionSaved": "{provider}への接続を保存しました。",
       "connectionSavedTraffic": "{provider}への接続を保存しました。トラフィック同期がキューに登録されました。"
@@ -174,6 +174,7 @@
       "trafficFinished": "トラフィックの同期が完了しました。",
       "trafficKeywordFinished": "キーワードトラフィックの同期が完了しました。",
       "trafficFailed": "トラフィックを同期できませんでした。",
+      "trafficActivationRequired": "トラフィックを同期するには有料プランが必要です。同期するには有料プランを有効にしてください。インポート済みのデータは引き続き利用できます。",
       "searchConsole": "Search Console",
       "openSearchConsole": "Search Console を開く",
       "trafficEnrichment": "トラフィック補完",

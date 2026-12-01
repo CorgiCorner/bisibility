@@ -2,7 +2,9 @@ import { isPublicIdOfType } from "@/lib/db/public-id";
 import {
   changeOptions,
   lastCheckOptions,
+  measurementResultFilters,
   positionBuckets,
+  scheduleFilters,
   serpFeatures,
 } from "@/lib/keywords/keyword-filter-model";
 import { z } from "zod";
@@ -47,7 +49,9 @@ export const rankTrackerExportQuerySchema: z.ZodType<RankTrackerQueryState> = z
         contains: text(80),
         intents: z.array(text(80)).max(20),
         lastCheck: z.enum(lastCheckIds),
+        measurementResult: z.enum(measurementResultFilters).default("any"),
         position: z.array(z.enum(positionIds)).max(4),
+        schedule: z.enum(scheduleFilters).default("any"),
         serp: z.array(z.enum(serpIds)).max(6),
         tags: z.array(text(40)).max(20),
         topics: z.array(text(80)).max(20),

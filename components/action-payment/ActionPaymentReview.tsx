@@ -9,13 +9,18 @@ import type {
   ActionPaymentOption,
   ActionPaymentQuote,
 } from "@/lib/action-payment/contract";
-import { formatPaymentAmount, formatPaymentMaximum } from "@/lib/action-payment/format";
+import {
+  formatPaymentAmount,
+  formatPaymentMaximum,
+  formatPaymentWallet,
+} from "@/lib/action-payment/format";
 import { appPath } from "@/lib/routing/app-path";
 import { useFormatDuration } from "@/lib/ui/use-format-duration";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { ActionPaymentLoading } from "./ActionPaymentLoading";
 import { ActionPaymentOptionPicker } from "./ActionPaymentOptionPicker";
+import { CreditsEstimateNote } from "./PaymentQuoteSummary";
 import { usePaymentQuoteExpiry } from "./usePaymentQuoteExpiry";
 
 export type PaymentReviewItem = {
@@ -155,7 +160,11 @@ export function ActionPaymentReview({
               <CacheWindowLine onRefresh={onRefresh} quote={quote} />
               {!assessment && quote.option.fundingSource === "platform" && quote.wallet ? (
                 <span className="text-[12px] tabular-nums">
-                  {t("wallet", { amount: formatPaymentAmount(quote.wallet.available, locale) })}
+                  <span title={formatPaymentWallet(quote.wallet.available, locale).exact}>
+                    {t("wallet", {
+                      amount: formatPaymentWallet(quote.wallet.available, locale).text,
+                    })}
+                  </span>
                 </span>
               ) : null}
               {!quote.availability.allowed ? (
@@ -169,6 +178,7 @@ export function ActionPaymentReview({
               ) : null}
             </section>
           ))}
+        {!loading && !failed && usesCredits ? <CreditsEstimateNote /> : null}
         {!loading && !failed && assessment ? (
           <div className="grid gap-2 border-t border-border pt-3">
             <span className="text-[12px] tabular-nums">
@@ -181,7 +191,11 @@ export function ActionPaymentReview({
             </span>
             {usesCredits && assessment.wallet ? (
               <span className="text-[12px] tabular-nums">
-                {t("wallet", { amount: formatPaymentAmount(assessment.wallet.available, locale) })}
+                <span title={formatPaymentWallet(assessment.wallet.available, locale).exact}>
+                  {t("wallet", {
+                    amount: formatPaymentWallet(assessment.wallet.available, locale).text,
+                  })}
+                </span>
               </span>
             ) : null}
             {!assessment.allowed ? (

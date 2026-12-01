@@ -8,15 +8,12 @@ import { readProjectProviderAccessScope } from "@/lib/queries/provider-access-sc
 import { getRequestPrimarySerpProvider } from "@/lib/queries/workspace-request-data";
 import type { AccessContext } from "@usagekit/core";
 import { cache } from "react";
-import { logBudgetReadFailure, mapAdminQueries } from "./admin-batch";
-import { readOwnConnectionBudgets } from "./own-budget-read";
+import { logBudgetReadFailure } from "./admin-batch";
 import { readOwnerUsage } from "./owner-reads";
 import { selectPaidWorkBlocked } from "./paid-work-block";
-import { readPlatformConnectionBudgets } from "./platform-budget-read";
 import type { ProjectBudgetRow } from "./project-budget-display";
-import { projectFundingStatuses } from "./project-budget-read";
+import { readProjectBudgetFacts } from "./project-budget-facts";
 import { parseProjectFundingBudgetId, projectBudgetId } from "./project-funding-budgets";
-import { readProjectBudgetSnapshot } from "./read-snapshot";
 import { meteringNamespace, meteringRuntime } from "./runtime";
 import { projectBudgetFigures, projectBudgetRow } from "./user-model";
 import { emptyProjectUsage, type ProjectUsageViews } from "./user-views";
@@ -61,7 +58,6 @@ const projectContext = perRequestCache(async (projectRef: string) => {
 async function readProjectBudgetState(projectRef: string, header = false) {
   const { actor, project, connections, empty, restricted, to } = await projectContext(projectRef);
   try {
-    const concurrency = header ? 1 : 4;
     const namespace = meteringNamespace();
     const access: AccessContext = {
       namespace,
@@ -75,8 +71,10 @@ async function readProjectBudgetState(projectRef: string, header = false) {
     const scope = { kind: "group" as const, namespace, group: project.id };
     const selected = connections.slice(0, connectionLimit);
     const refs = new Map(connections.map((connection) => [connection.id, connection.publicId]));
-    const statuses = await readProjectBudgetSnapshot(meter, access, project, selected, concurrency);
-    const funding = await projectFundingStatuses(project.id, new Date(to));
+    const { statuses, funding, own, provenance, platform } = await readProjectBudgetFacts(
+      { meter, access, actor, project, connections: selected, restricted, to },
+      header,
+    );
     const split = funding.some(
       (status) => parseProjectFundingBudgetId(status.budget.id)?.fundingSource === "byok",
     );
@@ -94,36 +92,8 @@ async function readProjectBudgetState(projectRef: string, header = false) {
     };
     if (restricted)
       return { data: { ...budgetData, status: "restricted" as const }, usageContext: null };
-    const own = await mapAdminQueries(
-      selected,
-      (connection) =>
-        readOwnConnectionBudgets({
-          namespace,
-          actorId: actor.id,
-          projectId: project.id,
-          connectionId: connection.id,
-        }),
-      concurrency,
-    );
-    const epochStarts = statuses
-      .flatMap((result) => result.statuses)
-      .filter(
-        (status) =>
-          status.budget.scope.kind === "connection" || status.budget.scope.kind === "group",
-      )
-      .map((status) => status.epoch.startsAt)
-      .sort();
-    const provenance = epochStarts.length
-      ? await meter.listOperations(access, {
-          scope,
-          from: epochStarts[0],
-          to,
-          limit: 100,
-        })
-      : null;
-    if (provenance && provenance.outcome !== "ok") throw new Error("Meter provenance unavailable");
-    const completeProvenance = provenance?.outcome === "ok" && !provenance.value.nextCursor;
-    const operations = provenance?.outcome === "ok" ? provenance.value.operations : [];
+    const completeProvenance = provenance !== null && !provenance.nextCursor;
+    const operations = provenance?.operations ?? [];
     const budgets: ProjectBudgetRow[] = [];
     const seen = new Set<string>();
     // Once split, the shared group budget is only an admission marker without a limit.
@@ -188,12 +158,6 @@ async function readProjectBudgetState(projectRef: string, header = false) {
       );
       if (row) budgets.push(row);
     }
-    const platform = await readPlatformConnectionBudgets({
-      namespace,
-      actor,
-      projectId: project.id,
-      connections: selected,
-    });
     for (const result of [...own, ...platform]) {
       if (
         !result ||

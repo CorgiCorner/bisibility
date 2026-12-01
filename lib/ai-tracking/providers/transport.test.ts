@@ -22,6 +22,7 @@ import { freshModelCapabilities } from "./capabilities";
 import {
   TrackingDeadlineError,
   TrackingDispatchDeniedError,
+  TrackingProviderAccessError,
   TrackingResponseCaptureError,
 } from "./dispatch-error";
 import { trackingTransport } from "./transport";
@@ -158,4 +159,27 @@ it("preserves the received task envelope when archiving fails", async () => {
   expect(error).toBeInstanceOf(TrackingResponseCaptureError);
   expect((error as TrackingResponseCaptureError).envelope).toEqual(envelope);
   expect(JSON.stringify(error)).toBe("{}");
+});
+it("classifies an HTTP 403 account refusal as a zero-cost access failure, not unknown usage", async () => {
+  const request = vi.fn(
+    async () =>
+      new Response(
+        JSON.stringify({ status_code: 40104, status_message: "Account not verified." }),
+        {
+          status: 403,
+        },
+      ),
+  );
+  const error = await trackingTransport({
+    endpoint: "ai_optimization/chat_gpt/llm_responses/task_post",
+    credentials,
+    projectId: "project",
+    payload: { user_prompt: "Exact fixture" },
+    deadline: new Date(Date.now() + 10_000).toISOString(),
+    request,
+  }).catch((failure: unknown) => failure);
+  expect(error).toBeInstanceOf(TrackingProviderAccessError);
+  expect((error as TrackingProviderAccessError).reason).toBe("provider_account_restricted");
+  expect((error as TrackingProviderAccessError).message).toMatch(/AI Visibility/);
+  expect(vi.mocked(storeProviderResponse)).toHaveBeenCalledTimes(1);
 });

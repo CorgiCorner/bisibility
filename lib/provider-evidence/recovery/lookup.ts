@@ -2,6 +2,7 @@ import { providerRecoveryScope } from "./scope";
 import { validateRecoveryGet } from "./validate-get";
 import "server-only";
 import type { ProviderDispatchIdentity } from "@/lib/generated/prisma/client";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import type { HistoryTask, ProviderRecoveryAdapter } from "./adapter";
 import { recoveryAdapters } from "./registry";
 import { retainedSubmission } from "./submission";
@@ -37,6 +38,7 @@ export async function lookupRecoveryEvidence(
   const capability = adapter?.capability(scope);
   if (!adapter || capability?.kind !== "supported")
     return { kind: "operator_review" as const, reason: "adapter_not_opted_in" };
+  await assertRequestAccess(identity.projectId);
   const account = await (dependencies.resolveAccount ?? adapter.resolveAccount)(identity).catch(
     () => null,
   );

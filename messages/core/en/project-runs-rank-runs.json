@@ -156,7 +156,8 @@
         "failedNote": "no position written",
         "notTerminal": "waiting or running",
         "skippedBeforeStart": "{count, plural, one {# skipped before start} other {# skipped before start}}",
-        "skippedOrBlocked": "{count} skipped or blocked",
+        "showReviewTargets": "{count, plural, one {Show # target that needs review} other {Show # targets that need review}}",
+        "unconfirmedTargets": "{count, plural, one {# unconfirmed target} other {# unconfirmed targets}}",
         "checkedRanked": "{checked, number} checked, {ranked, number} ranked"
       },
       "deferral": {
@@ -304,7 +305,10 @@
         "selected": "{count, plural, one {# target selected} other {# targets selected}}",
         "skippedBy": "Skipped by {name} on {date}",
         "skippedExplanation": "Skipped targets never reach a provider and cost nothing.",
-        "skippedOrBlockedExplanation": "Skipped or blocked targets are finished. See each target for the reason."
+        "resultNotConfirmed": "Result not confirmed",
+        "viewCheckLog": "View check log",
+        "unconfirmedPosition": "No confirmed position was saved for the affected checks. A separate check would be needed to look for a new position.",
+        "unconfirmedResults": "{count, plural, one {We couldn’t confirm the provider’s result for a check. The check wasn’t retried to avoid duplicate usage.} other {We couldn’t confirm the provider’s results for multiple checks. Those checks weren’t retried to avoid duplicate usage.}}"
       },
       "table": {
         "actual": "actual",
@@ -333,7 +337,7 @@
         "providerTransient": "The provider is temporarily unavailable.",
         "providerUnknown": "The provider could not complete this check.",
         "skippedBeforeStart": "Skipped before start",
-        "sendUnconfirmed": "Result not confirmed; not retried to avoid duplicate usage.",
+        "sendUnconfirmed": "No retry to avoid duplicate usage.",
         "stoppedAfterStart": "Stopped after starting",
         "providerCapacityUnavailable": "Checks are temporarily unavailable for this provider. You were not charged. Try again later, or connect your own provider keys.",
         "costNotRecorded": "Cost not recorded",
@@ -347,7 +351,7 @@
       "operations": "Operations",
       "usageNotRecorded": "Not recorded",
       "estimatedOperations": "estimate {count}",
-      "skippedOrBlocked": "Skipped or blocked",
+      "needsReview": "Needs review",
       "retryReview": {
         "title": "Review deferred checks",
         "cancel": "Cancel",

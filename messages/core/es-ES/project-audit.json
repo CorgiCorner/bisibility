@@ -126,6 +126,7 @@
         "entityMatchConfirmed": "Coincidencia de empresa confirmada",
         "entityMatchRejected": "Coincidencia de empresa rechazada",
         "entityRematched": "Empresa cotejada de nuevo",
+        "alteredResultsUpdated": "Ajuste de resultados alterados actualizado",
         "experimentalModulesUpdated": "Módulos experimentales actualizados",
         "firstRankCheckQueued": "Primera comprobación de posiciones puesta en cola",
         "inspectionBudgetUpdated": "Presupuesto de inspección actualizado",

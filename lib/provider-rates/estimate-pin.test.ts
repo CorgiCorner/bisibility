@@ -80,7 +80,7 @@ describe("provider rate estimates", () => {
         },
         "list": {
           "metrics1000": 13.2,
-          "rankCheck": 2,
+          "rankCheck": 2.2,
           "rankedPage": 1.212,
           "research100": 2.4,
           "research100Clickstream": 4.8,
@@ -101,7 +101,7 @@ describe("provider rate estimates", () => {
         },
         "tooFew": {
           "metrics1000": 13.2,
-          "rankCheck": 2,
+          "rankCheck": 2.2,
           "rankedPage": 1.212,
           "research100": 2.4,
           "research100Clickstream": 4.8,

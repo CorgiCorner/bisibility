@@ -5,10 +5,10 @@ import { KeywordsScopeLocationSelect } from "@/components/keywords/KeywordsScope
 import { useMarketContext } from "@/components/markets/MarketContextProvider";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
-import { Slider } from "@/components/ui/Slider";
 import {
   type ChangeFilter,
   emptyKeywordFilters,
+  getFilterChips,
   type KeywordFilters,
   type LastCheckFilter,
   type PositionBucketId,
@@ -30,13 +30,16 @@ import { QuestionIcon as Question } from "@phosphor-icons/react/dist/csr/Questio
 import { QuotesIcon as Quotes } from "@phosphor-icons/react/dist/csr/Quotes";
 import { SparkleIcon as Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle";
 import { TagIcon as Tag } from "@phosphor-icons/react/dist/csr/Tag";
-import { TextAaIcon as TextAa } from "@phosphor-icons/react/dist/csr/TextAa";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import {
   FilterCheckTile,
   type FilterIcon,
   FilterSection,
   FilterSegment,
+  FilterSelect,
+  FilterSwitchRow,
+  KeywordAttributeFilters,
   toggleFilterValue,
 } from "./FilterDrawerControls";
 import { FilterFacetPillSection } from "./FilterFacetPillSection";
@@ -44,10 +47,11 @@ import { getFilterFacets } from "./keyword-filter-facets";
 import {
   localizedChangeOptions,
   localizedLastCheckOptions,
+  localizedMeasurementResults,
   localizedPositionBuckets,
+  localizedSchedules,
   localizedSerpFeatures,
 } from "./keyword-filter-presentation";
-import { UrlFilterToggle } from "./UrlFilterToggle";
 
 type FiltersDrawerProps = {
   basePath: string;
@@ -55,7 +59,7 @@ type FiltersDrawerProps = {
   filters: KeywordFilters;
   lens?: ActiveLens;
   locationOptions?: LensLocationOption[];
-  onApply?: (filters: KeywordFilters) => void;
+  onApply?: (filters: KeywordFilters, locationId?: string | null) => void;
   onChange: (filters: KeywordFilters) => void;
   onClose: () => void;
   open: boolean;
@@ -89,6 +93,12 @@ export function FiltersDrawer({
 }: Readonly<FiltersDrawerProps>) {
   const t = useTranslations("projectRankTracker.keywordImport.management.filters");
   const { market } = useMarketContext();
+  const activeLocationId = lens?.locationId ?? null;
+  const [draftLocationId, setDraftLocationId] = useState(activeLocationId);
+  useEffect(() => {
+    if (open) setDraftLocationId(activeLocationId);
+  }, [open, activeLocationId]);
+  const canChooseLocation = Boolean(lens && !market);
   const facets = serverFacets ?? getFilterFacets(rows);
   const positions = localizedPositionBuckets(t);
   const positionCounts = new Map(facets.positions.map((bucket) => [bucket.id, bucket.count]));
@@ -96,18 +106,9 @@ export function FiltersDrawer({
   const lastChecks = localizedLastCheckOptions(t);
   const serp = localizedSerpFeatures(t);
   const activeCount =
-    filters.position.length +
-    (filters.change === "any" ? 0 : 1) +
-    (filters.volMin > 0 || filters.volMax < 50 ? 1 : 0) +
-    (filters.contains ? 1 : 0) +
-    filters.tags.length +
-    filters.topics.length +
-    filters.intents.length +
-    filters.serp.length +
-    (filters.lastCheck === "any" ? 0 : 1) +
-    (filters.wrongUrl ? 1 : 0) +
-    (filters.urlChanged ? 1 : 0) +
-    (filters.aiOverviewShown ? 1 : 0);
+    getFilterChips(filters).length +
+    Math.max(0, filters.position.length - 1) +
+    Number(canChooseLocation && draftLocationId !== null);
 
   function patch(patchValue: Partial<KeywordFilters>) {
     onChange({ ...filters, ...patchValue });
@@ -117,11 +118,23 @@ export function FiltersDrawer({
     <Sheet
       footer={
         <ReplaySurface kind="rank-tracker" className="flex items-center gap-2.5">
-          <Button onClick={() => onChange(emptyKeywordFilters)} type="button" variant="secondary">
+          <Button
+            onClick={() => {
+              onChange(emptyKeywordFilters);
+              if (canChooseLocation) setDraftLocationId(null);
+            }}
+            type="button"
+            variant="secondary"
+          >
             {t("reset")}
           </Button>
           <Button
-            onClick={() => (onApply ? onApply(filters) : onClose())}
+            onClick={() => {
+              if (onApply) {
+                if (canChooseLocation) onApply(filters, draftLocationId);
+                else onApply(filters);
+              } else onClose();
+            }}
             style={{ flex: 1 }}
             type="button"
           >
@@ -145,21 +158,20 @@ export function FiltersDrawer({
       widthVariant="filters"
     >
       <ReplaySurface kind="rank-tracker" className="-mt-1">
-        {lens && !market ? (
-          <div className="lg:hidden">
-            <FilterSection icon={MapPin} title={t("scope")}>
-              <div className="mt-[13px]">
-                <KeywordsScopeLocationSelect
-                  basePath={basePath}
-                  lens={lens}
-                  locationOptions={locationOptions}
-                  triggerClassName="w-full justify-between bg-transparent"
-                  query={query}
-                  viewId={viewId}
-                />
-              </div>
-            </FilterSection>
-          </div>
+        {lens && canChooseLocation ? (
+          <FilterSection icon={MapPin} title={t("scope")}>
+            <div className="mt-[13px]">
+              <KeywordsScopeLocationSelect
+                basePath={basePath}
+                lens={{ ...lens, locationId: draftLocationId }}
+                locationOptions={locationOptions}
+                onLocationChange={onApply ? setDraftLocationId : undefined}
+                triggerClassName="w-full justify-between bg-transparent"
+                query={query}
+                viewId={viewId}
+              />
+            </div>
+          </FilterSection>
         ) : null}
 
         <FilterSection icon={ChartLineUp} title={t("rankingData")}>
@@ -193,48 +205,23 @@ export function FiltersDrawer({
             options={lastChecks}
             value={filters.lastCheck}
           />
-        </FilterSection>
-
-        <FilterSection icon={TextAa} title={t("keywordAttributes")}>
-          <div className="mb-2 mt-[13px] flex items-center justify-between">
-            <span className="text-[12px] text-fg-muted">{t("searchVolume")}</span>
-            <span className="font-sans tabular-nums text-[11px] font-semibold text-accent-text">
-              {t("volumeRange", {
-                maximum: filters.volMax,
-                minimum: filters.volMin,
-                isCapped: filters.volMax >= 50 ? "yes" : "other",
-              })}
-            </span>
-          </div>
-          <Slider
-            getAriaLabel={(index) => t(index === 0 ? "volumeMinimumAria" : "volumeMaximumAria")}
-            max={50}
-            min={0}
-            onValueChange={(value) => {
-              const [volMin, volMax] = value as number[];
-              patch({ volMax, volMin });
-            }}
-            style={{ color: "var(--accent)", marginLeft: 4, marginRight: 4 }}
-            value={[filters.volMin, filters.volMax]}
-          />
-          <div className="flex justify-between font-sans tabular-nums text-[10px] text-fg-muted">
-            <span>{t("volumeMinimum")}</span>
-            <span>{t("volumeMaximum")}</span>
-          </div>
-          <label className="mt-4 block text-[12px] text-fg-muted" htmlFor="keyword-contains">
-            {t("keywordContains")}
-          </label>
-          <div className="mt-2 flex items-center gap-2 rounded-control border border-border-control bg-transparent px-[11px] py-2 transition-colors focus-within:border-accent">
-            <TextAa weight="regular" className="text-fg-muted" size={14} />
-            <input
-              className="min-w-0 flex-1 bg-transparent font-sans tabular-nums text-[12.5px] text-fg outline-none focus-visible:outline-none"
-              id="keyword-contains"
-              onChange={(event) => patch({ contains: event.target.value })}
-              placeholder={t("keywordContainsPlaceholder")}
-              value={filters.contains}
+          <div className="mt-4 flex flex-wrap items-start gap-x-5 gap-y-3">
+            <FilterSelect
+              label={t("measurementResult")}
+              value={filters.measurementResult}
+              options={localizedMeasurementResults(t)}
+              onChange={(measurementResult) => patch({ measurementResult })}
+            />
+            <FilterSelect
+              label={t("schedule")}
+              value={filters.schedule}
+              options={localizedSchedules(t)}
+              onChange={(schedule) => patch({ schedule })}
             />
           </div>
         </FilterSection>
+
+        <KeywordAttributeFilters filters={filters} onChange={patch} />
 
         <FilterSection icon={MagnifyingGlass} title={t("serpFeatures")}>
           <div className="mt-[13px] grid grid-cols-2 gap-[7px]">
@@ -247,6 +234,14 @@ export function FiltersDrawer({
                 onClick={() => patch({ serp: toggleFilterValue(filters.serp, feature.id) })}
               />
             ))}
+          </div>
+          <div className="mt-4">
+            <FilterSwitchRow
+              active={filters.aiOverviewShown}
+              description={t("aiOverviewShownDescription")}
+              label={t("aiOverviewShown")}
+              onChange={() => patch({ aiOverviewShown: !filters.aiOverviewShown })}
+            />
           </div>
         </FilterSection>
 
@@ -274,23 +269,17 @@ export function FiltersDrawer({
 
         <FilterSection icon={LinkSimple} title={t("urls")}>
           <div className="mt-[13px] grid gap-4">
-            <UrlFilterToggle
+            <FilterSwitchRow
               active={filters.wrongUrl}
               description={t("wrongUrlDescription")}
               label={t("wrongUrl")}
-              onClick={() => patch({ wrongUrl: !filters.wrongUrl })}
+              onChange={() => patch({ wrongUrl: !filters.wrongUrl })}
             />
-            <UrlFilterToggle
+            <FilterSwitchRow
               active={filters.urlChanged}
               description={t("urlChangedDescription")}
               label={t("urlChanged")}
-              onClick={() => patch({ urlChanged: !filters.urlChanged })}
-            />
-            <UrlFilterToggle
-              active={filters.aiOverviewShown}
-              description={t("aiOverviewShownDescription")}
-              label={t("aiOverviewShown")}
-              onClick={() => patch({ aiOverviewShown: !filters.aiOverviewShown })}
+              onChange={() => patch({ urlChanged: !filters.urlChanged })}
             />
           </div>
         </FilterSection>

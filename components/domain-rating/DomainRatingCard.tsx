@@ -46,30 +46,28 @@ export function DomainRatingCard({
           });
   return (
     <div className="min-w-0">
-      <Card
-        className="flex min-h-[24.625rem] min-w-0 flex-col p-4"
-        size="md"
-        data-domain-rating-card=""
-      >
+      <Card className="@container min-w-0" size="md" data-domain-rating-card="">
         <div
-          className="flex min-h-24 flex-wrap items-start justify-between gap-x-4 gap-y-2"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 @[28rem]:grid-cols-[minmax(0,1fr)_auto_auto]"
           data-rating-header=""
         >
           <div>
             <Tooltip content={t("definition")} semantics="description">
               <h2 className="m-0 text-sm font-semibold">{t("title")}</h2>
             </Tooltip>
-            <p className="mb-0 mt-0.5 text-[11px] text-fg-muted">{data.domain ?? t("noDomain")}</p>
+            <p className="mb-0 mt-0.5 text-[11px] wrap-anywhere text-fg-muted">
+              {data.domain ?? t("noDomain")}
+            </p>
           </div>
           <fieldset
             aria-label={t("range")}
-            className="order-3 m-0 flex min-w-0 basis-full justify-end gap-1 border-0 p-0 sm:order-2 sm:ml-auto sm:basis-auto"
+            className="col-span-2 col-start-1 row-start-2 m-0 flex min-w-0 justify-self-end gap-1 border-0 p-0 @[28rem]:col-span-1 @[28rem]:col-start-2 @[28rem]:row-start-1"
           >
             {[30, 90, 365].map((range) => (
               <Button
-                className="h-10 px-2 text-[11px] sm:h-7"
+                className="min-w-0 whitespace-nowrap"
                 key={range}
-                size="sm"
+                size="xs"
                 variant={days === range ? "secondary" : "ghost"}
                 aria-pressed={days === range}
                 onClick={() => setDays(range)}
@@ -78,7 +76,7 @@ export function DomainRatingCard({
               </Button>
             ))}
           </fieldset>
-          <div className="order-2 shrink-0 text-right sm:order-3">
+          <div className="col-start-2 row-start-1 text-right @[28rem]:col-start-3">
             <output
               aria-label={t("latest")}
               className="text-2xl font-semibold tabular-nums tracking-tight"
@@ -92,10 +90,7 @@ export function DomainRatingCard({
         {latest === null ? (
           <DashboardEmptyBody title={t("empty")} description={status} />
         ) : (
-          <ChartRegion
-            className="mt-1 min-h-[140px] flex-1"
-            label={t("chartLabel", { domain: data.domain ?? "" })}
-          >
+          <ChartRegion className="mt-2" label={t("chartLabel", { domain: data.domain ?? "" })}>
             <TimeSeriesChart
               height={140}
               dateAxisLayout="aligned"

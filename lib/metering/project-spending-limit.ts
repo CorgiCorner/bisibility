@@ -1,3 +1,4 @@
+import { isExactCreditCapCents } from "@/lib/format/credit-count";
 import "server-only";
 import { requireApiPublicId } from "@/lib/api/public-id";
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
@@ -31,7 +32,11 @@ export async function setProjectSpendingLimit(
   requireApiPublicId(input.projectPublicId, "prj");
   if (
     input.capCents !== null &&
-    (!Number.isSafeInteger(input.capCents) || input.capCents < 0 || input.capCents > 100000000)
+    (!(funding === "platform"
+      ? isExactCreditCapCents(input.capCents)
+      : Number.isSafeInteger(input.capCents)) ||
+      input.capCents < 0 ||
+      input.capCents > 100000000)
   )
     throw new RangeError("Invalid project spending limit");
   const reference = await tx.project.findUnique({

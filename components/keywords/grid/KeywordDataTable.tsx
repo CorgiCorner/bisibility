@@ -5,7 +5,6 @@ import { NewResultsBanner } from "@/components/realtime/NewResultsBanner";
 import { useHeldRows } from "@/components/realtime/useHeldRows";
 import { Card } from "@/components/ui/Card";
 import { useDataTableLayout } from "@/components/ui/data-table/data-table-layout-store";
-import { dataTableColumnId } from "@/components/ui/data-table/data-table-model";
 import type { DataTableDensity, DataTableSort } from "@/components/ui/data-table/data-table-types";
 import { FloatingSelectionBarSpacer } from "@/components/ui/FloatingSelectionBar";
 import { rankTrackerDetailHref } from "@/lib/keywords/rank-tracker-detail-navigation";
@@ -33,11 +32,9 @@ import { useMemo, useRef, useState, useTransition } from "react";
 import { BulkActionBar } from "./BulkActionBar";
 import { type KeywordColumnLabels, keywordColumns } from "./grid-columns";
 import { persistKeywordGridDensity } from "./grid-density";
-import { KeywordColumnOrderControl } from "./KeywordColumnOrderControl";
 import { keywordViewHasMultipleDevices } from "./KeywordDeviceCell";
 import { KeywordGridViewport } from "./KeywordGridViewport";
 import { KeywordPersonalViewControl } from "./KeywordPersonalViewControl";
-import { KeywordReportSummary } from "./KeywordReportSummary";
 import { KeywordsFilterBar } from "./KeywordsFilterBar";
 import { defaultKeywordColumnVisibility, KEYWORD_DATA_TABLE_ID } from "./keyword-data-table-config";
 import type { KeywordDataTableProps } from "./keyword-data-table-types";
@@ -59,7 +56,7 @@ function leafRows(rows: KeywordDataTableProps["rows"]): KeywordRow[] {
 }
 
 // biome-ignore format: Compact parameter destructuring keeps this production module within 300 lines.
-export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulkSetTargetAction, bulkTagAction, canDeleteKeyword, canUpdateKeyword, checkHealth, filterChips, filterCount, initialDensity, local, aiOverview, marketScope = null, matchedGroupCount, matchedTargetCount, page, pageSize, query, onAddKeyword, onClearFilters, onImportCsv, onOpenExport, onOpenFilters, onQueryNavigation, onRemoveFilter, onRunChecks, onSearchChange, onSearchCommit, pendingCheckIds, personalPreferences, providerConnected, projectId, projectMarkets, rankTrackerPath, report, rows: incomingRows, viewDevices, noRowsState, savedViewControl, searchValue, scopeChip, scopeControl, updateKeywordAction }: KeywordDataTableProps) {
+export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulkSetTargetAction, bulkTagAction, canDeleteKeyword, canUpdateKeyword, filterChips, filterCount, initialDensity, local, aiOverview, marketScope = null, matchedGroupCount, matchedTargetCount, page, pageSize, query, onClearFilters, onOpenExport, onOpenFilters, onQueryNavigation, onRemoveFilter, onRunChecks, onSearchChange, onSearchCommit, pendingCheckIds, personalPreferences, providerConnected, providerRate, projectId, projectMarkets, rankTrackerPath, rows: incomingRows, viewDevices, noRowsState, savedViewControl, searchValue, scopeChip, updateKeywordAction }: KeywordDataTableProps) {
   const t = useTranslations("projectRankTracker.keywordImport.management.grid");
   const columnT = useTranslations("projectRankTracker.keywordImport.management.columns");
   const researchT = useTranslations("projectRankTracker.keywordImport.management.saved");
@@ -201,9 +198,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
     <>
       <Card className="min-w-0 overflow-hidden p-0" size="md" style={keywordTableCardStyle}>
         <KeywordsFilterBar
-          columnOrderControl={personalPreferences ? <KeywordColumnOrderControl columns={viewColumns.flatMap((column) => {
-          const id = dataTableColumnId(column); return id && column.meta?.title ? [{ id, label: column.meta.title }] : [];
-        })} order={personalLayout.order} onChange={personalLayout.setOrder} /> : null}
+          columnOrder={personalPreferences ? personalLayout.order : undefined}
           columnSizing={sizing}
           columns={viewColumns}
           columnVisibility={columnVisibility}
@@ -211,12 +206,11 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
           filterChips={filterChips}
           filterCount={filterCount}
           id={KEYWORD_DATA_TABLE_ID}
-          onAddKeyword={() => { held.immediate(); onAddKeyword?.(); }}
           onClearFilters={onClearFilters}
+          onColumnOrderChange={personalPreferences ? personalLayout.setOrder : undefined}
           onColumnSizingChange={setSizing}
           onColumnVisibilityChange={setVisibility}
           onDensityChange={handleDensityChange}
-          onImportCsv={() => { held.immediate(); onImportCsv?.(); }}
           exportDisabled={Boolean(local) || Boolean(aiOverview)}
           onOpenExport={() => { if (!local && !aiOverview) onOpenExport(selectedIds); }}
           onOpenFilters={onOpenFilters}
@@ -232,9 +226,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
             onDiscardLayout={personalLayout.discard} /> : savedViewControl}
           searchValue={searchValue}
           scopeChip={scopeChip}
-          scopeControl={scopeControl}
         />
-        {!local ? <KeywordReportSummary report={report} expected={matchedTargetCount} pending={navigationPending} /> : null}
         {held.pending ? <NewResultsBanner onShow={held.show} focusRef={listFocus} /> : null}
         <div ref={listFocus} tabIndex={-1} aria-label={t("tableAria")} className="min-w-0 max-w-full">
         <KeywordGridViewport
@@ -249,6 +241,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
           }
           id={KEYWORD_DATA_TABLE_ID}
           noRowsState={noRowsState}
+          onColumnOrderChange={personalPreferences ? personalLayout.setOrder : undefined}
           onColumnSizingChange={setSizing}
           onColumnVisibilityChange={setVisibility}
           onNavigate={(keywordId) => router.push(rankTrackerDetailHref(projectId, keywordId, query))}
@@ -271,7 +264,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
             open
             projectId={projectId}
             projectMarkets={projectMarkets}
-            providerRate={checkHealth?.providerRate}
+            providerRate={providerRate}
             updateKeywordAction={async (...args) => { const result = await updateKeywordAction(...args); held.immediate(); return result; }}
           />
         ) : null}
@@ -290,7 +283,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
         onRunChecks={onRunChecks}
         projectId={projectId}
         providerConnected={providerConnected}
-        providerRate={checkHealth?.providerRate}
+        providerRate={providerRate}
         selectedRows={selectedRows}
       />
       {selectedRows.length > 0 ? <FloatingSelectionBarSpacer /> : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useToast } from "@/components/ui/toast-context";
@@ -67,6 +68,8 @@ export function SearchInsightsActions({
   const [exporting, setExporting] = useState(false);
   const [refreshing, startRefresh] = useTransition();
   const [cooldownExpiresAt, setCooldownExpiresAt] = useState<number | null>(null);
+  // A refused sync stays refused until the plan changes, so the button is not offered again.
+  const [activationRefused, setActivationRefused] = useState(false);
   const cooldownActive = useCooldownActive(cooldownExpiresAt);
   const sync = syncView(importState, cooldownActive ? "cooldown" : "idle", hasProperty);
 
@@ -103,6 +106,7 @@ export function SearchInsightsActions({
         );
         return;
       }
+      if (result.status === "activation_required") setActivationRefused(true);
       showToast(syncToast(result.status, t), {
         severity:
           result.status === "no_connection"
@@ -151,7 +155,7 @@ export function SearchInsightsActions({
           <span className="block w-full sm:w-auto">
             <Button
               className="w-full sm:w-auto"
-              disabled={sync.disabled}
+              disabled={sync.disabled || activationRefused}
               onClick={() => void runSync()}
               size="sm"
               startIcon={<ArrowsClockwise weight="regular" size={14} />}
@@ -162,14 +166,16 @@ export function SearchInsightsActions({
           </span>
         </Tooltip>
       )}
+      {!readOnly && activationRefused ? <ActivationAction /> : null}
     </div>
   );
 }
 
 function syncToast(
-  status: "already_running" | "no_connection" | "unavailable",
+  status: "activation_required" | "already_running" | "no_connection" | "unavailable",
   t: ReturnType<typeof useTranslations<"projectSearchInsights.copy">>,
 ) {
+  if (status === "activation_required") return t("syncToastActivationRequired");
   if (status === "already_running") return t("syncToastAlreadyRunning");
   if (status === "no_connection") return t("syncToastNoConnection");
   return t("syncToastUnavailable");

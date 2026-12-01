@@ -1,3 +1,4 @@
+import { MAX_RANK_READS_PER_CHECK } from "@/lib/rank-check/second-read-limits";
 import { serpDepthSchema } from "@/lib/schemas/serp-depth";
 import { DEFAULT_SERP_DEPTH, type SerpDepth } from "@/lib/serp/constants";
 import type { RankCheckFrequency } from "@/lib/settings/options";
@@ -54,6 +55,9 @@ export const costEstimateDataSchema = z.object({
       turnaround: z.string(),
       unit_cost_cents: count,
       additional_page_cost_cents: count,
+      fixed_surcharge_cents: count.default(0),
+      /** Reads one check may make; 2 means a check may be read twice to recover an altered page. */
+      max_reads: z.number().int().min(1).max(MAX_RANK_READS_PER_CHECK),
     })
     .optional(),
   selected_plan: z
@@ -123,6 +127,7 @@ export function pricedEstimate(data: CostEstimateData): CostEstimate | null {
           turnaround: option.turnaround,
           unitCostCents: option.unit_cost_cents,
           additionalPageCostCents: option.additional_page_cost_cents,
+          fixedSurchargeCents: option.fixed_surcharge_cents,
         }
       : null,
     selectedPlan: plan

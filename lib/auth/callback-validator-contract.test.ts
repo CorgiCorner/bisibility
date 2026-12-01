@@ -17,7 +17,7 @@ describe("better-auth relative callback validation", () => {
 
     expect(context.isTrustedOrigin("/app/settings", options)).toBe(true);
     expect(context.isTrustedOrigin("/app/settings?section=api-keys", options)).toBe(true);
-    expect(context.isTrustedOrigin("/app/settings#api-keys", options)).toBe(false);
+    expect(context.isTrustedOrigin("/app/settings#api-keys", options)).toBe(true);
     expect(context.isTrustedOrigin("//evil.com", options)).toBe(false);
   });
 

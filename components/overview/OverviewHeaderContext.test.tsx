@@ -1,6 +1,10 @@
 import { ProjectDashboardMessages } from "@/components/overview/ProjectDashboardMessages";
+import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
+import dashboardMessages from "@/messages/core/en/project-dashboard.json";
+import sharedMessages from "@/messages/core/en/shared.json";
+import shellMessages from "@/messages/core/en/shell.json";
 import { routerMock, setNavigationState } from "@/tests/next-navigation";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 import { OverviewHeaderContext } from "./OverviewHeaderContext";
 
@@ -32,6 +36,7 @@ it("shows markets in the header context and preserves the other dashboard filter
   );
   expect(markets.querySelector("[data-context-switcher-caret]")).toBeInTheDocument();
   fireEvent.click(markets);
+  expect(screen.queryByRole("menuitem", { name: "Add market" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Spain.*Spanish/ }));
   expect(routerMock.push).toHaveBeenCalledWith(
     "/app/prj_1/dashboard?range=7d&device=mobile&tag=Docs&market=loc_es_es",
@@ -106,4 +111,21 @@ it("omits an empty market selector", () => {
     </ProjectDashboardMessages>,
   );
   expect(screen.queryByRole("button", { name: "Markets" })).not.toBeInTheDocument();
+});
+
+it.each([0, 1])("links to the Markets sheet in the menu footer with %i market options", (count) => {
+  const addMarketHref = "/app/prj_1/markets?new-market=1";
+  render(
+    <ProjectDashboardMessages
+      messages={mergeMessageCatalogs(sharedMessages, dashboardMessages, shellMessages)}
+    >
+      <OverviewHeaderContext addMarketHref={addMarketHref} options={options.slice(0, count)} />
+    </ProjectDashboardMessages>,
+  );
+
+  fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+  const menu = within(screen.getByRole("menu", { name: "Markets" }));
+  expect(menu.queryAllByRole("menuitemcheckbox")).toHaveLength(count);
+  expect(menu.getByRole("menuitem", { name: "Add market" })).toHaveAttribute("href", addMarketHref);
+  expect(routerMock.push).not.toHaveBeenCalled();
 });

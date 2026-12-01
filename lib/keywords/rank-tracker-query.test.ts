@@ -9,6 +9,21 @@ import { emptySavedViewConfig } from "@/lib/keywords/saved-view-model";
 import { describe, expect, test } from "vitest";
 
 describe("rank tracker URL query contract", () => {
+  test("round-trips outcome and schedule filters and clears inherited values explicitly", () => {
+    const parsed = parseRankTrackerQuery({ measurementResult: "not_found", schedule: "paused" });
+    expect(parsed.issues).toEqual([]);
+    const url = serializeRankTrackerQuery(parsed).toString();
+    expect(url).toBe("measurementResult=not_found&schedule=paused");
+
+    const saved = { ...emptySavedViewConfig, filters: parsed.state.filters };
+    const inherited = resolveRankTrackerQuery(parseRankTrackerQuery({}), saved);
+    expect(inherited.filters).toMatchObject({ measurementResult: "not_found", schedule: "paused" });
+    const cleared = resolveRankTrackerQuery(
+      parseRankTrackerQuery({ measurementResult: "any", schedule: "any" }),
+      saved,
+    );
+    expect(cleared.filters).toMatchObject({ measurementResult: "any", schedule: "any" });
+  });
   test("retains an explicit General choice across serialization and reload", () => {
     const parsed = parseRankTrackerQuery({ view: "" });
     expect(parsed.present.has("savedViewId")).toBe(true);
@@ -150,7 +165,7 @@ describe("rank tracker URL query contract", () => {
     });
     const canonical = serializeRankTrackerQuery(first).toString();
     expect(canonical).toBe(
-      "q=boots&location=loc-1&device=mobile&position=top10%2Ctop3&change=down&volMin=5&volMax=40&contains=sale&tags=B%2CA&topics=Winter&intents=buy%2Clearn&serp=video%2Cpaa&lastCheck=not_checked&wrongUrl=1&urlChanged=1&sort=volume&dir=desc&page=3&pageSize=50&grouped=1&view=view-1",
+      "q=boots&location=loc-1&device=mobile&position=top10%2Ctop3&change=down&volMin=5&volMax=40&contains=sale&tags=B%2CA&topics=Winter&intents=buy%2Clearn&serp=video%2Cpaa&lastCheck=not_checked&measurementResult=any&schedule=any&wrongUrl=1&urlChanged=1&sort=volume&dir=desc&page=3&pageSize=50&grouped=1&view=view-1",
     );
     expect(
       serializeRankTrackerQuery(
@@ -230,7 +245,9 @@ describe("rank tracker URL query contract", () => {
   test("preserves enum any overrides for saved views through state-only serialization", () => {
     const parsed = parseRankTrackerQuery({ change: "any", view: "saved-id" });
     const canonical = serializeRankTrackerQuery(parsed.state).toString();
-    expect(canonical).toBe("change=any&lastCheck=any&view=saved-id");
+    expect(canonical).toBe(
+      "change=any&lastCheck=any&measurementResult=any&schedule=any&view=saved-id",
+    );
 
     const reparsed = parseRankTrackerQuery(Object.fromEntries(new URLSearchParams(canonical)));
     const saved = {

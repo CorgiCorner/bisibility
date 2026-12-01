@@ -1,7 +1,12 @@
 import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
-export type RankPaymentTarget = { keywordId: string; cost: number | null; quantity: number };
-export type RankPaymentPolicy = { authority: string; prices: Record<string, string> };
+import type {
+  RankPaymentPolicy,
+  RankPaymentTarget,
+} from "@/lib/rank-check/runs/payment-policy-contract";
+
+export type { RankPaymentPolicy, RankPaymentTarget };
+
 export async function quoteRankPayment(
   _provider: string,
   _targets: readonly RankPaymentTarget[],

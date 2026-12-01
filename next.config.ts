@@ -80,6 +80,11 @@ const nextConfig: NextConfig = {
     // collection fail with spawn ENOMEM and forced the 2.5x compute rate as a workaround.
     // The cap is a build-time constraint, so a dev run keeps the full worker pool.
     cpus: resolveNextBuildCpus(process.env),
+    // A memory-capped build starts from an empty `.next` and is never rebuilt in place, so the
+    // Turbopack build cache only costs memory: its snapshots kept the compiling process about
+    // 1.8 GiB larger (7.4 to 5.6 GiB RSS) and a managed 8 GB build was killed while
+    // compiling. Local builds keep the cache for faster rebuilds.
+    turbopackFileSystemCacheForBuild: isNextBuildMemoryCapped(process.env) ? false : undefined,
     // Keep icon and chart imports scoped to the components each page uses.
     // The server icon subpath needs its own entry; this option has no wildcards.
     optimizePackageImports: ["@phosphor-icons/react", "@phosphor-icons/react/dist/ssr", "recharts"],

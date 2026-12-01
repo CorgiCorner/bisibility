@@ -118,6 +118,19 @@ describe("search insights actions", () => {
     });
   });
 
+  it("preserves the retained selection with the activation reason", async () => {
+    mocks.loadProperties.mockResolvedValue({
+      reason: "activation_required",
+      properties: [],
+      preferredProperty: "sc-domain:example.com",
+    });
+    await expect(loadSearchInsightsProperties({ projectId: "prj_1" })).resolves.toMatchObject({
+      reason: "activation_required",
+      properties: [],
+      selected: "sc-domain:example.com",
+    });
+  });
+
   it("passes a lost consent on to the picker instead of an empty list", async () => {
     mocks.loadProperties.mockResolvedValue({
       archived: [],

@@ -256,11 +256,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenAI",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -286,11 +286,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Anthropic",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -316,11 +316,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenRouter",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -346,11 +346,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Vercel AI Gateway",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           }
@@ -618,11 +618,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenAI",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -648,11 +648,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Anthropic",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -678,11 +678,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenRouter",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -708,11 +708,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Vercel AI Gateway",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           }
@@ -984,11 +984,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenAI",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -1014,11 +1014,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Anthropic",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -1044,11 +1044,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "OpenRouter",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           },
@@ -1074,11 +1074,11 @@
               },
               {
                 "label": "State",
-                "value": "Not available yet"
+                "value": "Ready"
               }
             ],
             "name": "Vercel AI Gateway",
-            "status": "planned",
+            "status": "ready",
             "category_id": "model",
             "category_title": "Model providers"
           }

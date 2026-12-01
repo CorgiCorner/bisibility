@@ -1,5 +1,6 @@
 export const RESERVED_AGENT_REPORT_KINDS = [
   "site_audit",
+  "site_audit_recheck",
   "ai_visibility",
   "prompt_explorer",
   "prompt_research",

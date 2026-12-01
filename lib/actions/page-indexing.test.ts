@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -31,6 +32,24 @@ import {
   loadPageIndexingDetail,
   readPageIndexingSitemaps,
 } from "./page-indexing";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -101,6 +120,18 @@ describe("inspection action boundary", () => {
 });
 
 describe("explicit sitemap read", () => {
+  it("returns activation_required before the sitemap limiter or discovery adapter", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(readPageIndexingSitemaps({ projectId: "prj_test" })).resolves.toEqual({
+      status: "activation_required",
+    });
+    expect(access).toHaveBeenCalledExactlyOnceWith("internal");
+    expect(mocks.rate).toHaveBeenCalledTimes(0);
+    expect(mocks.readSitemaps).toHaveBeenCalledTimes(0);
+    access.mockRestore();
+  });
   it("uses the authorized internal project and does not run an inspection", async () => {
     expect(await readPageIndexingSitemaps({ projectId: "prj_test" })).toEqual({ status: "ok" });
     expect(mocks.readable).toHaveBeenCalledWith("prj_test");

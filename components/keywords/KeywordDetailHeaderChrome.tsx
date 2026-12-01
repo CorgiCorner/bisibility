@@ -31,6 +31,7 @@ import { metadataChipClassName } from "./keyword-header-model";
 
 type KeywordDetailHeaderChromeProps = {
   actions: ReactNode;
+  moreActions?: ReactNode;
   keyword: KeywordRow;
   quality?: KeywordDetailQuality;
   scheduleTargets?: readonly KeywordRow[];
@@ -44,6 +45,7 @@ type KeywordDetailHeaderChromeProps = {
 
 export function KeywordDetailHeaderChrome({
   actions,
+  moreActions,
   keyword,
   quality,
   scheduleTargets,
@@ -113,15 +115,16 @@ export function KeywordDetailHeaderChrome({
 
   return (
     <Card className="rounded-card" size="lg">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <h1 className="m-0 min-w-0 text-[23px] font-semibold leading-tight tracking-[-0.6px] text-fg">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
+          <h1 className="m-0 min-w-0 wrap-anywhere text-[23px] font-semibold leading-tight tracking-[-0.6px] text-fg">
             {keyword.keyword}
           </h1>
           <IdChip className="border-border bg-transparent" size="xs" value={keyword.id} />
         </div>
-        {actions}
+        {moreActions}
       </div>
+      {actions ? <div className="mt-3">{actions}</div> : null}
       {!quality ? (
         <div className="mt-3">
           <KeywordCheckScope keyword={keyword} />
@@ -148,7 +151,7 @@ export function KeywordDetailHeaderChrome({
       ) : null}
       <div
         aria-label={t("header.ariaLabel")}
-        className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)]"
+        className="-mx-5 mt-4 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-border px-5 pt-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)]"
       >
         {quality ? (
           <KeywordDetailRankSlot quality={quality} timeZone={timeZone} />

@@ -18,6 +18,8 @@ export type CheckVolumeInput = {
 
 export type FlatRateOption = {
   additionalPageCostCents: number;
+  /** Charged once per check on top of the page formula, whatever the depth. */
+  fixedSurchargeCents?: number;
   key: string;
   label: string;
   shortLabel: string;
@@ -104,10 +106,23 @@ export function pagesPerCheck(depth: SerpDepth): number {
   return Math.ceil(depth / 10);
 }
 
-export function flatPerCheckCostCents(option: FlatRateOption, depth: SerpDepth): number {
-  const pages = pagesPerCheck(depth);
+export type FlatPerCheckCostOptions = {
+  /** False omits the altered-results surcharge page. Absent keeps the catalog page. */
+  restoreAlteredSerpResults?: boolean;
+};
 
-  return Number((option.unitCostCents + option.additionalPageCostCents * (pages - 1)).toFixed(6));
+export function flatPerCheckCostCents(
+  option: FlatRateOption,
+  depth: SerpDepth,
+  options?: FlatPerCheckCostOptions,
+): number {
+  const pages = pagesPerCheck(depth);
+  const surcharge =
+    options?.restoreAlteredSerpResults === false ? 0 : (option.fixedSurchargeCents ?? 0);
+
+  return Number(
+    (option.unitCostCents + option.additionalPageCostCents * (pages - 1) + surcharge).toFixed(6),
+  );
 }
 
 function cheapestPlan(plans: ProviderPlan[]) {

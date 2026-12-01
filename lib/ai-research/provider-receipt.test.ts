@@ -80,6 +80,26 @@ describe("Single-task AI cost receipts", () => {
       aiUsageReceipt({ status_code: 20000, tasks: [task, task] }, { ok: true }).costCents,
     ).toBeNull();
   });
+  it.each([40104, 40201])(
+    "settles a refused account (%s) as a definite zero charge, not unknown usage",
+    (statusCode) => {
+      expect(aiUsageReceipt({ status_code: statusCode, tasks: [] }, { ok: true })).toMatchObject({
+        costCents: 0,
+        failed: true,
+        quantity: 0,
+      });
+    },
+  );
+  it("never books a refused task that reports a positive cost as zero", () => {
+    const receipt = aiUsageReceipt(
+      {
+        status_code: 20000,
+        tasks: [{ id: "task-1", status_code: 40201, cost: 0.0042 }],
+      } as never,
+      { ok: true },
+    );
+    expect(receipt.costCents).not.toBe(0);
+  });
   it("settles task cost once because it already includes model money_spent", () => {
     const result = {
       model_name: "gpt-4.1-mini-2025-04-14",

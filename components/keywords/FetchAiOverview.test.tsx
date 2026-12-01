@@ -95,6 +95,23 @@ it("reviews the cost and requires explicit confirmation before any paid lookup",
     }),
   );
 });
+it("states that a Credits overview price settles after the provider responds", async () => {
+  m.preview.mockResolvedValue({
+    ...preview,
+    sides: [{ ...preview.sides[0], fundingSource: "hosted" }],
+  });
+  render(
+    <FetchAiOverview
+      projectRef="prj_fixture"
+      target={{ kind: "check", checkId: "check_abcdefgh" }}
+    />,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Fetch AI overview" }));
+  await screen.findByRole("dialog", { name: "Fetch a fresh AI overview?" });
+  expect(screen.getByText("Estimated cost")).toBeInTheDocument();
+  expect(screen.getByText(/final charge is settled/)).toBeInTheDocument();
+  expect(screen.queryByText("Maximum cost")).not.toBeInTheDocument();
+});
 it("keeps the same request key when a launch response is interrupted", async () => {
   m.launch.mockResolvedValueOnce({ ok: false });
   render(

@@ -5,7 +5,9 @@ import {
   formatPaymentAmount,
   formatPaymentMaximum,
   formatPaymentUnit,
+  formatPaymentWallet,
 } from "./format";
+import { paymentAmountSchema } from "./schema";
 
 const usd: PaymentUnit = { kind: "currency", code: "USD" };
 const credits: PaymentUnit = {
@@ -179,4 +181,30 @@ it("retains exact measured currency below one cent without Number coercion", () 
   expect(formatMeasuredPaymentAmount({ ...amount, value: null, certainty: "unknown" }, "en")).toBe(
     "-",
   );
+});
+
+describe("wallet Credits", () => {
+  const wallet: PaymentUnit = {
+    kind: "credits",
+    key: "credits",
+    singular: "credit",
+    plural: "credits",
+  };
+  it("keeps the estimate label on a whole-credit forecast", () => {
+    expect(formatPaymentAmount(amount("0.3000", wallet, "estimate"), "en")).toBe("about 3 credits");
+    expect(formatPaymentAmount(amount("0.3000", wallet, "estimate"), "pl")).toBe(
+      "około 3 kredytów",
+    );
+    expect(formatPaymentAmount(amount("0.3000", wallet), "en")).toBe("3 credits");
+    expect(formatPaymentAmount(amount("0.2600", wallet, "estimate"), "en")).toBe("about 3 credits");
+    expect(formatPaymentAmount(amount("0", wallet, "estimate"), "en")).toBe("0 credits");
+  });
+  it("treats a wallet amount finer than the ledger as unavailable instead of throwing", () => {
+    const fine = amount("0.12345", wallet);
+    expect(paymentAmountSchema.safeParse(fine).success).toBe(false);
+    expect(formatPaymentAmount(fine, "en")).toBe("-");
+    expect(formatPaymentWallet(fine, "en")).toEqual({ text: "-" });
+    expect(paymentAmountSchema.safeParse(amount("0.1234", wallet)).success).toBe(true);
+    expect(paymentAmountSchema.safeParse(amount("0.12345", credits)).success).toBe(true);
+  });
 });

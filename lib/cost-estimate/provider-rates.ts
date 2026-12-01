@@ -1,5 +1,5 @@
 import { dataforseo, serpapi } from "@usagekit/providers";
-import type { ProviderRate } from "./estimate";
+import { flatPerCheckCostCents, type ProviderRate } from "./estimate";
 import {
   estimatedFeatureCostCents,
   PROVIDER_FEATURE_RATES,
@@ -37,10 +37,17 @@ function queueOption(key: string, label: string, turnaround: string, priority?: 
     additionalPageCostCents: Number(
       (base * Number(price.calculation.additionalPageFactor)).toFixed(6),
     ),
+    // Every rank task asks the provider to restore poisoned organic results. That is billed as
+    // one more page at the same mode and priority, once per task whatever the depth.
+    fixedSurchargeCents: base,
   };
 }
 
-export const DATAFORSEO_LIVE_RANK_CHECK_COST_CENTS = Number(livePrice.perUnit);
+/** One Top 10 Live rank check: its result page plus the fixed surcharge page. */
+export const DATAFORSEO_LIVE_RANK_CHECK_COST_CENTS = flatPerCheckCostCents(
+  queueOption("live", "Live", "~6 s"),
+  10,
+);
 
 export const PROVIDER_RATES: ProviderRate[] = [
   {
@@ -50,7 +57,7 @@ export const PROVIDER_RATES: ProviderRate[] = [
     sourceUrl: dataforseo.descriptor.docs.pricing,
     checkedAt: livePrice.checkedAt,
     notes:
-      "Reserve the full base rate for each requested SERP page. Actual provider receipts determine the final cost.",
+      "Reserve the full base rate for each requested SERP page, plus one page per check for restoring organic results that Google altered for automated collection. Actual provider receipts determine the final cost.",
     options: [
       queueOption("standard", "Standard queue", "~5 min", "normal"),
       queueOption("priority", "Priority queue", "~1 min", "high"),

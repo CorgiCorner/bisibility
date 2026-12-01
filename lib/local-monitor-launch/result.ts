@@ -3,6 +3,7 @@ import type { previewMonitorLaunch } from "./preview";
 import type { readMonitorLaunchState } from "./read";
 export type MonitorLaunchFailure = {
   kind: "forbidden" | "invalid" | "conflict" | "expired" | "unavailable";
+  code?: "activation_required";
   reason?:
     | "worker_unavailable"
     | "capability_unregistered"

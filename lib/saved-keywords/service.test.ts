@@ -10,6 +10,10 @@ const mocks = vi.hoisted(() => ({
   writeAudit: vi.fn(),
 }));
 
+vi.mock("@/lib/capacity/capacity-extension", () => ({
+  prepareResourceCapacity: vi.fn(async () => ({ enabled: false, check: async () => {} })),
+}));
+
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/audit", () => ({
   requiredPublicAuditId: (value: string) => value,

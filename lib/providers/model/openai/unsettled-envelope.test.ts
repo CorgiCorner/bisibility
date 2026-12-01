@@ -5,7 +5,7 @@ import {
 } from "@/lib/providers/model/transport.test-support";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openAIModelProvider } from "./adapter";
-import { context, input, observer, plainFixture } from "./adapter.test-support";
+import { context, input, lunaPlainFixture, observer } from "./adapter.test-support";
 import { searchCall, source } from "./evidence.test-support";
 
 vi.mock("@/lib/providers/rate-limit", () => ({
@@ -23,7 +23,7 @@ afterEach(() => {
 // Synthetic malformed terminal fields alongside independently valid source/usage evidence.
 function message(annotation: Record<string, unknown> = {}, text = "answer") {
   return {
-    ...plainFixture().output[0],
+    ...lunaPlainFixture().output[0],
     content: [
       {
         type: "output_text",
@@ -70,7 +70,7 @@ describe.each(["in_progress", "queued", "cancelled"])("minimal %s envelope", (st
     fetchMock.mockResolvedValueOnce(
       json(
         JSON.stringify({
-          ...plainFixture(),
+          ...lunaPlainFixture(),
           status,
           output: [searchCall([source()], "valid"), ...(testCase.output ?? [])],
           incomplete_details: testCase.incomplete_details ?? null,
@@ -105,10 +105,10 @@ describe.each(["in_progress", "queued", "cancelled"])("minimal %s envelope", (st
       json(
         JSON.stringify({
           object: "response",
-          model: plainFixture().model,
+          model: lunaPlainFixture().model,
           status,
           output: [null, 42, {}, { type: "unknown" }],
-          usage: plainFixture().usage,
+          usage: lunaPlainFixture().usage,
         }),
       ),
     );
@@ -126,13 +126,13 @@ describe.each(["in_progress", "queued", "cancelled"])("minimal %s envelope", (st
 });
 
 it.each([
-  { name: "measured", usage: plainFixture().usage, completeness: "partial" },
+  { name: "measured", usage: lunaPlainFixture().usage, completeness: "partial" },
   { name: "absent", usage: null, completeness: "unknown" },
 ])("keeps cancelled search-off $name usage non-final", async ({ usage, completeness }) => {
   const config = input();
   const fence = observer();
   fetchMock.mockResolvedValueOnce(
-    json(JSON.stringify({ ...plainFixture(), status: "cancelled", usage })),
+    json(JSON.stringify({ ...lunaPlainFixture(), status: "cancelled", usage })),
   );
   const result = await openAIModelProvider.generate(context(), config, fence);
   expect(result).toMatchObject({

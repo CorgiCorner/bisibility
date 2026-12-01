@@ -1,3 +1,5 @@
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+
 type PreparedMonitorRun = Readonly<{
   id: string;
   fresh: boolean;
@@ -15,7 +17,8 @@ export async function executePreparedMonitorRun<T>(
     for (const item of prepared.submitters) {
       try {
         await item.submit();
-      } catch {
+      } catch (error) {
+        if (isActivationRequiredError(error)) throw error;
         /* No retry: the durable owner and receipt determine recovery. */
       }
     }

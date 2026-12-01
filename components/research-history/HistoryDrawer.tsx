@@ -7,11 +7,11 @@ import { MenuSelect } from "@/components/ui/MenuSelect";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Sheet } from "@/components/ui/Sheet";
 import type { HistoryDayGroup, HistoryFilter, HistoryPage } from "@/lib/research-history/contract";
-import { cn } from "@/lib/ui/cn";
 import { ArrowRightIcon as ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { keepPreviousData, QueryClient, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useDeferredValue, useId, useState } from "react";
+import { useDeferredValue, useId, useState } from "react";
+import { HistoryFilterChip as FilterChip } from "./HistoryFilterChip";
 import { HistoryRowList, HistoryRowsLoading } from "./HistoryRowList";
 import type { HistoryAdapter } from "./history-adapter";
 
@@ -31,18 +31,20 @@ export function historyPageKey(query: string, filtersKey: string) {
   return ["research-history-page", query, filtersKey] as const;
 }
 
+const nounCopy = {
+  checks: { empty: "emptyChecks", older: "loadOlderChecks" },
+  reports: { empty: "emptyReports", older: "loadOlderReports" },
+  runs: { empty: "emptyRuns", older: "loadOlderRuns" },
+} as const;
+
 export function HistoryDrawer({
   adapter,
-  cache,
   onClose,
   open,
-  summary,
 }: Readonly<{
   adapter: HistoryAdapter;
-  cache?: QueryClient;
   onClose: () => void;
   open: boolean;
-  summary?: HistoryPage;
 }>) {
   const t = useTranslations("researchHistory");
   const searchId = useId();
@@ -50,7 +52,9 @@ export function HistoryDrawer({
   // Paint the typed value first; the server search uses the deferred text.
   const deferredQuery = useDeferredValue(query);
   const [filters, setFilters] = useState<HistoryFilter[]>([]);
-  const [client] = useState(() => cache ?? new QueryClient());
+  const [client] = useState(() => new QueryClient());
+  const [opening, setOpening] = useState(false);
+  const [openError, setOpenError] = useState(false);
   const filtersKey = JSON.stringify(filters);
   const first = useQuery(
     {
@@ -104,6 +108,7 @@ export function HistoryDrawer({
     }
   }
   async function toggle(row: (typeof groups)[number]["rows"][number]) {
+    if (!adapter.onTogglePin) return;
     const next = !(pins.get(row.key) ?? row.pinned);
     setPins((current) => new Map(current).set(row.key, next));
     if (!(await adapter.onTogglePin(row, next))) {
@@ -114,18 +119,26 @@ export function HistoryDrawer({
       });
     }
   }
+  async function openRow(row: (typeof groups)[number]["rows"][number]) {
+    if (opening) return;
+    setOpening(true);
+    setOpenError(false);
+    try {
+      if ((await adapter.onOpen(row)) === false) setOpenError(true);
+      else onClose();
+    } catch {
+      setOpenError(true);
+    } finally {
+      setOpening(false);
+    }
+  }
   const { noun } = adapter;
   const total = first.data?.total;
-  const count =
-    total === undefined
-      ? null
-      : noun === "checks"
-        ? t("checks", { count: total })
-        : t("runs", { count: total });
+  const count = total === undefined ? null : t(noun, { count: total });
   const selected = new Map(filters.map(({ facet, value }) => [facet, value]));
   const isPinned = selected.has("pinned");
   const isFiltered = filters.length > 0 || deferredQuery.trim() !== "";
-  const facets = summary ?? first.data;
+  const facets = first.data;
   const pinnedLabel = facets ? t("pinned", { count: String(facets.pinnedCount) }) : t("pinnedTab");
   const modelOption = adapter.modelOption;
   const modelOptions = modelOption
@@ -196,18 +209,20 @@ export function HistoryDrawer({
               value={selected.get("engine") ?? ""}
             />
           </div>
-        ) : (
+        ) : adapter.onTogglePin || first.data?.chips.length ? (
           <div className="flex flex-wrap gap-2">
             <FilterChip
               label={t("all")}
               onClick={() => setFilters([])}
               selected={filters.length === 0}
             />
-            <FilterChip
-              label={t("pinned", { count: String(first.data?.pinnedCount ?? 0) })}
-              onClick={() => selectFacet("pinned", isPinned ? "" : "1")}
-              selected={isPinned}
-            />
+            {adapter.onTogglePin ? (
+              <FilterChip
+                label={t("pinned", { count: String(first.data?.pinnedCount ?? 0) })}
+                onClick={() => selectFacet("pinned", isPinned ? "" : "1")}
+                selected={isPinned}
+              />
+            ) : null}
             {first.data?.chips.map((chip) => {
               const active = selected.get(chip.facet) === chip.value;
               return (
@@ -220,7 +235,17 @@ export function HistoryDrawer({
               );
             })}
           </div>
-        )}
+        ) : null}
+        {openError ? (
+          <p className="m-0 text-ui-body text-fg-muted" role="alert">
+            {t("openError")}
+          </p>
+        ) : null}
+        {opening ? (
+          <span className="sr-only" role="status">
+            {t("openingRun")}
+          </span>
+        ) : null}
         {first.isError || olderError ? (
           <p className="m-0 text-ui-body text-fg-muted" role="alert">
             {t("error")}{" "}
@@ -243,21 +268,18 @@ export function HistoryDrawer({
         {!first.isPending && !first.isPlaceholderData && !first.isError && groups.length === 0 ? (
           <EmptyState
             compact
-            description={t(
-              isFiltered ? "noMatchesDescription" : noun === "runs" ? "emptyRuns" : "emptyChecks",
+            description={t(isFiltered ? "noMatchesDescription" : nounCopy[noun].empty)}
+            title={t(
+              isFiltered ? (noun === "reports" ? "noMatchingReports" : "noMatches") : "emptyTitle",
             )}
-            title={t(isFiltered ? "noMatches" : "emptyTitle")}
           />
         ) : null}
         {groups.length > 0 ? (
           <HistoryRowList
             groups={groups}
             openHref={adapter.openHref}
-            onOpen={(row) => {
-              void adapter.onOpen(row);
-              onClose();
-            }}
-            onTogglePin={(row) => void toggle(row)}
+            onOpen={(row) => void openRow(row)}
+            onTogglePin={adapter.onTogglePin ? (row) => void toggle(row) : undefined}
             pinned={(row) => pins.get(row.key) ?? row.pinned}
             renderMeta={adapter.renderMeta}
             timeZone={timeZone}
@@ -272,34 +294,10 @@ export function HistoryDrawer({
             type="button"
             variant="ghost"
           >
-            {t(noun === "runs" ? "loadOlderRuns" : "loadOlderChecks")}
+            {t(nounCopy[noun].older)}
           </Button>
         ) : null}
       </div>
     </Sheet>
-  );
-}
-
-function FilterChip({
-  label,
-  onClick,
-  selected,
-}: Readonly<{ label: ReactNode; onClick: () => void; selected: boolean }>) {
-  return (
-    <Button
-      aria-pressed={selected}
-      className={cn(
-        "rounded-full border border-border-control text-ui-caption hover:border-accent focus-visible:border-accent",
-        selected
-          ? "bg-accent-soft text-accent-text"
-          : "bg-bg-elev text-fg-muted hover:text-accent-text focus-visible:text-accent-text",
-      )}
-      onClick={onClick}
-      size="input"
-      type="button"
-      variant="ghost"
-    >
-      {label}
-    </Button>
   );
 }

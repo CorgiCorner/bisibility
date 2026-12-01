@@ -1,8 +1,10 @@
+import { renderWithProjectRankTrackerMessages } from "@/i18n/test-support/render-with-feature-messages";
 import type { RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query-types";
 import { appPath } from "@/lib/routing/app-path";
-import { getPageMocks, renderPage, setupPageTest } from "@/tests/rank-tracker-page";
+import { captured, getPageMocks, renderPage, setupPageTest } from "@/tests/rank-tracker-page";
 import { PAGE_PROJECT_REF, pageFlatList } from "@/tests/rank-tracker-page-fixtures";
 import { screen } from "@testing-library/react";
+import type { ReactElement } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const local = vi.hoisted(() => vi.fn());
@@ -25,10 +27,14 @@ it("installs a Local recovery link for the authorized page project without colle
   const fetch = vi.spyOn(globalThis, "fetch");
   try {
     await renderPage({ reportView: "local" });
-    expect(screen.getByRole("link", { name: "Manage businesses and assignments" })).toHaveAttribute(
+    renderWithProjectRankTrackerMessages(captured.gridProps.reportControls as ReactElement);
+    expect(screen.getByRole("link", { name: "Manage business locations" })).toHaveAttribute(
       "href",
       appPath(PAGE_PROJECT_REF, "settings", "business-locations"),
     );
+    expect(
+      screen.getByRole("heading", { name: "Set up a business for Local results" }),
+    ).toBeVisible();
     expect(getPageMocks().requireReadableProject).toHaveBeenCalledWith(PAGE_PROJECT_REF);
     expect(local).toHaveBeenCalledWith(
       PAGE_PROJECT_REF,

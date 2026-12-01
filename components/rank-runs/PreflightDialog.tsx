@@ -260,6 +260,9 @@ export function PreflightDialog({
             void refreshPreview({ providerId: option.providerId, paymentOptionId: option.id })
           }
         />
+        {(preview.estimate.maxReadsPerCheck ?? 1) > 1 ? (
+          <p className="m-0 text-xs text-fg-muted">{t("maximumCost")}</p>
+        ) : null}
         {expired ? (
           <p role="alert" className="m-0 text-xs text-warning">
             {paymentT("expired")}

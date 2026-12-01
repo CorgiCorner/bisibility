@@ -10,8 +10,10 @@ const mocks = vi.hoisted(() => ({
   write: vi.fn(),
   policy: vi.fn(),
   access: vi.fn(),
+  hostedBudgets: vi.fn(),
   worker: vi.fn(),
   inlineFallback: vi.fn(),
+  retention: vi.fn(),
   createRun: vi.fn(),
   readRun: vi.fn(),
 }));
@@ -23,6 +25,7 @@ vi.mock("@/lib/agent-reports/service", () => ({
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     project: { findUniqueOrThrow: mocks.policy },
+    instanceSetting: { findUnique: mocks.retention },
     agentReport: {
       findMany: async () =>
         (await mocks.list()).map((row: { id: string; createdAt: string }) => ({
@@ -41,6 +44,10 @@ vi.mock("@/lib/redis/redis", () => ({
 vi.mock("@/lib/auth/authorize", () => ({ authorize: mocks.authorize }));
 vi.mock("@/lib/deployment/project-write-mode", () => ({ assertProjectWritable: mocks.write }));
 vi.mock("@/lib/operations/access-extension", () => ({ assertOperationAccess: mocks.access }));
+vi.mock("./budget-extension", () => ({
+  assertSiteAuditOperationAccess: mocks.access,
+  hostedSiteAuditBudgetEnabled: mocks.hostedBudgets,
+}));
 vi.mock("./crawl", () => ({ crawlSite: mocks.crawl }));
 vi.mock("./worker-config", () => ({
   siteAuditWorkerEnabled: mocks.worker,
@@ -74,16 +81,58 @@ const result = {
 };
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.unstubAllEnvs();
   mocks.list.mockResolvedValue([]);
   mocks.policy.mockResolvedValue({ lookupCacheTtlSeconds: null });
   mocks.access.mockResolvedValue(undefined);
+  mocks.hostedBudgets.mockResolvedValue(false);
   mocks.consume.mockResolvedValue({ success: true });
   mocks.crawl.mockResolvedValue(result);
   mocks.create.mockResolvedValue({ id: "agr_result", createdAt: result.completedAt });
   mocks.worker.mockResolvedValue(false);
   mocks.inlineFallback.mockResolvedValue(false);
+  mocks.retention.mockResolvedValue(null);
 });
 describe("site audit service", () => {
+  it("keeps the retention decision when the setting is removed during an inline crawl", async () => {
+    vi.stubEnv("SCHEDULER_DRIVER", "worker");
+    mocks.retention.mockResolvedValue({ value: "2026-01-01T00:00:00Z" });
+    mocks.crawl.mockImplementation(async () => {
+      mocks.retention.mockResolvedValue(null);
+      return result;
+    });
+    await runSiteAudit({ ...context, newAudit: true }, {});
+    expect(mocks.create).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        siteAuditRetention: expect.objectContaining({
+          detailsUntil: new Date("2026-11-01T10:00:01.000Z"),
+        }),
+      }),
+    );
+  });
+
+  it("leaves inline reports unenrolled when the worker is disabled", async () => {
+    vi.stubEnv("SCHEDULER_DRIVER", "none");
+    mocks.retention.mockResolvedValue({ value: "2026-01-01T00:00:00Z" });
+    await runSiteAudit({ ...context, newAudit: true }, {});
+    expect(mocks.create.mock.calls[0]?.[0]).not.toHaveProperty("siteAuditRetention");
+  });
+
+  it("starts a new audit on explicit request even when a matching report is reusable", async () => {
+    mocks.list.mockResolvedValue([{ id: "agr_saved", createdAt: new Date().toISOString() }]);
+    mocks.get.mockResolvedValue({ kind: "site_audit", body: result });
+    await expect(runSiteAudit({ ...context, newAudit: true }, {})).resolves.toMatchObject({
+      id: "agr_result",
+      cached: false,
+    });
+    expect(mocks.get).not.toHaveBeenCalled();
+    expect(mocks.crawl).toHaveBeenCalledExactlyOnceWith(
+      "example.com",
+      10,
+      expect.objectContaining({ reserveRequest: expect.any(Function) }),
+    );
+  });
+
   it("retains worker progress and page access when reusing a cached run", async () => {
     mocks.list.mockResolvedValue([{ id: "agr_saved", createdAt: new Date().toISOString() }]);
     mocks.get.mockResolvedValue({
@@ -219,7 +268,11 @@ describe("site audit service", () => {
     expect(mocks.access.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.consume.mock.invocationCallOrder[0],
     );
-    expect(mocks.crawl).toHaveBeenCalledExactlyOnceWith("example.com", 10);
+    expect(mocks.crawl).toHaveBeenCalledExactlyOnceWith(
+      "example.com",
+      10,
+      expect.objectContaining({ reserveRequest: expect.any(Function) }),
+    );
     expect(mocks.consume).toHaveBeenCalledWith({
       prefix: "bisibility:site-audit",
       bucketKey: "project1",
@@ -266,8 +319,25 @@ describe("site audit service", () => {
       expect(mocks.crawl).not.toHaveBeenCalled();
       mocks.inlineFallback.mockResolvedValue(true);
       await expect(runSiteAudit(context, {})).resolves.toMatchObject({ id: "agr_result" });
-      expect(mocks.crawl).toHaveBeenCalledExactlyOnceWith("example.com", 10);
+      expect(mocks.crawl).toHaveBeenCalledExactlyOnceWith(
+        "example.com",
+        10,
+        expect.objectContaining({ reserveRequest: expect.any(Function) }),
+      );
       expect(mocks.createRun).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+  it("does not let inline fallback bypass shared hosted admission", async () => {
+    vi.stubEnv("SCHEDULER_DRIVER", "none");
+    try {
+      mocks.worker.mockResolvedValue(true);
+      mocks.inlineFallback.mockResolvedValue(true);
+      mocks.hostedBudgets.mockResolvedValue(true);
+      await expect(runSiteAudit(context, {})).rejects.toThrow(/scheduled execution/i);
+      expect(mocks.createRun).not.toHaveBeenCalled();
+      expect(mocks.crawl).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllEnvs();
     }

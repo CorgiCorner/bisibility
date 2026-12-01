@@ -18,19 +18,14 @@ vi.mock("./KeywordMarketsDrawer", () => ({
 vi.mock("./KeywordHeaderActions", () => ({
   KeywordHeaderActions: ({
     effectiveDepth,
-    onToggleEdit,
     onRunCheck,
   }: {
     effectiveDepth: number;
-    onToggleEdit: () => void;
     onRunCheck: (depth: number) => void;
   }) => (
     <div>
       <button type="button" onClick={() => onRunCheck(effectiveDepth)}>
         Run check
-      </button>
-      <button type="button" onClick={onToggleEdit}>
-        Edit
       </button>
       <output>Selected depth {effectiveDepth}</output>
     </div>
@@ -125,7 +120,7 @@ describe("KeywordPendingDetail", () => {
     const header = screen.getByLabelText("Keyword check metadata");
     expect(header).toHaveTextContent("Schedule for this market and device");
     expect(header).toHaveTextContent("Manual");
-    fireEvent.click(screen.getByRole("button", { name: "set schedule" }));
+    fireEvent.click(screen.getByRole("button", { name: "Set schedule" }));
 
     expect(await screen.findByRole("dialog", { name: /Set schedule/ })).toBeInTheDocument();
     expect(screen.getByText("Set schedule for 1 keyword / 1 target")).toBeInTheDocument();
@@ -147,7 +142,8 @@ describe("KeywordPendingDetail", () => {
   });
   it("opens keyword details including the target URL without requiring market management actions", async () => {
     renderDetail();
-    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "More keyword actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
     expect(await screen.findByLabelText("Target URL")).toHaveDisplayValue("/self-host");
     expect(screen.getByRole("heading", { name: /Edit keyword/ })).toBeInTheDocument();
     expect(

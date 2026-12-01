@@ -1,3 +1,5 @@
+import { errorToolResult, restFailureToolError } from "@/lib/mcp/result";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handleApiRequest } from "./router";
@@ -123,6 +125,27 @@ describe("keyword research router", () => {
       details: { scope: "connection", surface: "programmatic" },
     });
     expect(budget.headers.get("Retry-After")).toBeTruthy();
+  });
+
+  it("propagates activation required for a keyword research lookup", async () => {
+    mocks.research.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    const response = await handleApiRequest(
+      request("GET", `/projects/${project.publicId}/keyword-research?seed=test`),
+      ["projects", project.publicId, "keyword-research"],
+    );
+    expect(response.status).toBe(403);
+    const problem = await response.json();
+    expect(problem).toMatchObject({
+      code: "activation_required",
+      status: 403,
+      type: "https://bisibility.com/problems/activation-required",
+    });
+    expect(errorToolResult(restFailureToolError(problem, response.status))).toMatchObject({
+      isError: true,
+      structuredContent: { error: { code: "activation_required", status: 403, payload: problem } },
+    });
   });
 
   it("keeps missing budget details in a lookup response without retry timing", async () => {

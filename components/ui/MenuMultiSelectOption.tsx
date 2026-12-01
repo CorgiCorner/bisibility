@@ -28,7 +28,14 @@ export function MenuMultiSelectOption({
       <span className={cn("min-w-0 flex-1", current && "text-fg")}>
         {option.label}
         {option.secondary ? (
-          <span className="ml-1 font-normal text-fg-muted">/ {option.secondary}</span>
+          <span
+            className={cn(
+              "font-normal text-fg-muted",
+              option.stackedSecondary ? "block text-ui-caption" : "ml-1",
+            )}
+          >
+            {option.stackedSecondary ? option.secondary : `/ ${option.secondary}`}
+          </span>
         ) : null}
       </span>
       <span className="grid size-[15px] shrink-0 place-items-center">

@@ -12,7 +12,13 @@ type ReservationInput = {
   };
   projectId: string;
   source: string;
-  targets: readonly { keywordId: string; cost: number | null; depth: SerpDepth }[];
+  targets: readonly {
+    keywordId: string;
+    cost: number | null;
+    depth: SerpDepth;
+    perReadCost?: number | null;
+    reads?: number;
+  }[];
 };
 
 /**

@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 export type AppHeaderProps = {
   actions?: ReactNode;
   accountActions?: ReactNode;
+  utilityActions?: ReactNode;
   activeProjectId: string;
   canCreateWorkspace: boolean;
   /** Set when the account owns as many projects as it may: creation shows as blocked. */
@@ -33,6 +34,7 @@ export type AppHeaderProps = {
 export function AppHeader({
   actions,
   accountActions,
+  utilityActions,
   activeProjectId,
   canCreateWorkspace,
   projectLimit = null,
@@ -54,6 +56,7 @@ export function AppHeader({
     <AppHeaderFrame
       actions={actions}
       accountActions={accountActions}
+      utilityActions={utilityActions}
       activeProjectId={activeProjectId}
       canCreateWorkspace={canCreateWorkspace}
       projectLimit={projectLimit}

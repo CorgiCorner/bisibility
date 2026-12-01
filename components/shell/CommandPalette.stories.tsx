@@ -46,9 +46,19 @@ const contextualCommands: RegisteredCommand[] = [
   },
 ];
 
+const assistantCommands: RegisteredCommand[] = [
+  { id: "ask-assistant", label: "Ask assistant", scope: "assistant", hint: "", run: () => {} },
+];
+
 function ContextualMarker() {
   const ref = useRegisterCommands(contextualCommands);
-  return <span ref={ref} hidden aria-hidden />;
+  const assistantRef = useRegisterCommands(assistantCommands);
+  return (
+    <>
+      <span ref={ref} hidden aria-hidden />
+      <span ref={assistantRef} hidden aria-hidden />
+    </>
+  );
 }
 
 function ContextualStory() {

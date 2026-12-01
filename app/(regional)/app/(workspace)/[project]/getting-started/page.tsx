@@ -1,3 +1,4 @@
+import { GettingStartedChecklist } from "@/components/getting-started/GettingStartedChecklist";
 import { GettingStartedCompletion } from "@/components/getting-started/GettingStartedCompletion";
 import { GettingStartedFirstCheckController } from "@/components/getting-started/GettingStartedFirstCheckController";
 import { GettingStartedHeaderProgress } from "@/components/getting-started/GettingStartedHeaderProgress";
@@ -13,7 +14,7 @@ import {
   isSetupAcknowledgedAt,
   loadSetupAcknowledgedAt,
 } from "@/lib/getting-started/setup-acknowledgement";
-import { resolveSetupProgress } from "@/lib/getting-started/setup-steps";
+import { resolveSetupProgress, setupChecklistSteps } from "@/lib/getting-started/setup-steps";
 import { getQuerySession } from "@/lib/queries/_auth";
 import { getCheckHealth } from "@/lib/queries/check-health";
 import { getKeywordRows } from "@/lib/queries/keywords";
@@ -62,6 +63,10 @@ export default async function GettingStartedPage({ params }: Readonly<GettingSta
         />
         {completed ? (
           <>
+            <GettingStartedChecklist
+              readOnly
+              steps={setupChecklistSteps(context, progress.steps)}
+            />
             <GettingStartedCompletion
               acknowledged={acknowledged}
               onAcknowledge={acknowledgeGettingStarted}

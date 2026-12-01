@@ -176,8 +176,12 @@ describe.skipIf(!url)("atomic research acceptance", () => {
     await expect(acceptResearchedPrompts(b.project.id, a.input, b.audit)).rejects.toThrow(
       "report not found",
     );
-    expect(await prisma.aiTopic.count()).toBe(0);
-    expect(await prisma.aiPrompt.count()).toBe(0);
+    expect(
+      await prisma.aiTopic.count({ where: { projectId: { in: [a.project.id, b.project.id] } } }),
+    ).toBe(0);
+    expect(
+      await prisma.aiPrompt.count({ where: { projectId: { in: [a.project.id, b.project.id] } } }),
+    ).toBe(0);
     expect(
       await prisma.auditLog.count({ where: { projectId: { in: [a.project.id, b.project.id] } } }),
     ).toBe(0);

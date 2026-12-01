@@ -276,6 +276,24 @@ describe("SearchInsightsActions", () => {
     expect(screen.getByRole("button", { name: /Sync now/ })).toBeEnabled();
   });
 
+  it("asks for a paid plan and does not offer the refused sync again", async () => {
+    const syncAction = vi.fn().mockResolvedValue({ status: "activation_required" });
+    renderActions({ syncAction });
+
+    await userEvent.click(screen.getByRole("button", { name: /Sync now/ }));
+
+    expect(
+      await screen.findByText(
+        "Syncing needs a paid plan. Activate a paid plan to sync. Data already imported stays available.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("Syncing is not available yet. Nothing already imported is affected."),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Sync now/ })).toBeDisabled();
+    expect(syncAction).toHaveBeenCalledOnce();
+  });
+
   it("keeps the button live and explains itself when syncing is not available", async () => {
     renderActions({ syncAction: vi.fn().mockResolvedValue({ status: "unavailable" }) });
 

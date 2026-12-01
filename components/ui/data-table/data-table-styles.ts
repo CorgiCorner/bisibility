@@ -1,6 +1,8 @@
 export const dataTableRootClassName =
   "group/table relative min-w-0 border border-border bg-bg-elev text-fg";
 
+export const tableFooterTextClassName = "font-sans tabular-nums text-ui-caption text-fg-muted";
+
 export const dataTableCellClassName =
   "flex min-w-0 shrink-0 items-center overflow-hidden border-b border-border-soft px-3 text-[13px] group-data-[last-row=true]:border-b-0";
 

@@ -37,7 +37,10 @@ beforeEach(() => {
   });
   mocks.provider.inspectUrl.mockResolvedValue({ verdict: "PASS" });
 });
-vi.mock("@/lib/deployment/deployment", () => ({ isSelfHost: true }));
+vi.mock("@/lib/deployment/deployment", () => ({
+  deploymentMode: () => "self-host",
+  isSelfHost: true,
+}));
 
 it("shares one deadline and defers a later project without starting it", async () => {
   let time = now.getTime();

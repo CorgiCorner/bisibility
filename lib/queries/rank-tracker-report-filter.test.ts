@@ -11,6 +11,39 @@ import {
 } from "./rank-tracker-report-test-fixture";
 
 describe("whole-scope rank tracker kernel predicates", () => {
+  it("distinguishes proven absence from missing evidence and combines it with the effective schedule", () => {
+    const absent = rankTrackerQualityFixture({
+      ...reportTarget(),
+      checks: [reportCheck(null)],
+    }).row;
+    const unknown = rankTrackerQualityFixture({ ...reportTarget(), expectedScope: null }).row;
+    const ranked = rankTrackerQualityFixture().row;
+    const disabled = { ...absent, schedule: { ...absent.schedule, frequency: "paused" as const } };
+    const query = {
+      ...defaultRankTrackerQueryState,
+      filters: {
+        ...defaultRankTrackerQueryState.filters,
+        measurementResult: "not_found" as const,
+        schedule: "paused" as const,
+      },
+    };
+    expect(absent.rankQuality.current?.evidence).toBe("known_absent");
+    expect(
+      [absent, unknown, ranked, disabled].filter((row) => rankTrackerQualityRowMatches(row, query)),
+    ).toEqual([disabled]);
+
+    const unmeasured = {
+      ...query,
+      filters: {
+        ...query.filters,
+        measurementResult: "unmeasured" as const,
+        schedule: "any" as const,
+      },
+    };
+    expect(
+      [absent, unknown, ranked].filter((row) => rankTrackerQualityRowMatches(row, unmeasured)),
+    ).toEqual([unknown]);
+  });
   it("does not admit a legacy unknown reported position into top-rank facets or a new-match filter", () => {
     const { row } = rankTrackerQualityFixture({
       ...reportTarget(),

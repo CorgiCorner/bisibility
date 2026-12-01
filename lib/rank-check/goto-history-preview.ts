@@ -122,7 +122,7 @@ export async function loadGotoHistoryCandidate(db: Reader, checkId: string, now:
       },
       keywordId: true,
       partialEvidence: { select: { expiresAt: true, kind: true, schemaVersion: true } },
-      queuedTask: {
+      queuedTasks: {
         select: {
           batch: { select: { connectionId: true } },
           createdAt: true,
@@ -131,6 +131,8 @@ export async function loadGotoHistoryCandidate(db: Reader, checkId: string, now:
           providerTaskId: true,
           recoveryContextHash: true,
         },
+        take: 1,
+        where: { readOrdinal: 1 },
       },
       raw: true,
       recoveryRestoredAt: true,
@@ -148,7 +150,8 @@ export async function loadGotoHistoryCandidate(db: Reader, checkId: string, now:
     where: { intent: { state: "operator_review" }, rankCheckId: checkId },
     select: { id: true },
   });
-  const connectionId = check.queuedTask?.batch.connectionId ?? null;
+  const queuedTask = check.queuedTasks[0] ?? null;
+  const connectionId = queuedTask?.batch.connectionId ?? null;
   const connectionMatches =
     identities.every((row) => row.connectionId === connectionId) &&
     (identities.length === 0 || Boolean(connectionId));
@@ -161,7 +164,7 @@ export async function loadGotoHistoryCandidate(db: Reader, checkId: string, now:
     finishedAt: check.finishedAt,
     now,
     operatorReviewPartial: Boolean(review) && evidenceActive(check.partialEvidence, now, 2),
-    providerTaskId: check.queuedTask?.providerTaskId ?? null,
+    providerTaskId: queuedTask?.providerTaskId ?? null,
     raw: check.raw,
     recoveryRestoredAt: check.recoveryRestoredAt,
     retainedSource: evidenceActive(
@@ -171,9 +174,13 @@ export async function loadGotoHistoryCandidate(db: Reader, checkId: string, now:
     ),
     run: check.run,
     status: check.status,
-    taskCreatedAt: check.queuedTask?.createdAt ?? null,
+    taskCreatedAt: queuedTask?.createdAt ?? null,
   };
-  return { candidate, check, classification: classifyGotoHistoryCandidate(candidate) };
+  return {
+    candidate,
+    check: { ...check, queuedTask },
+    classification: classifyGotoHistoryCandidate(candidate),
+  };
 }
 
 export async function previewGotoHistory(input: {

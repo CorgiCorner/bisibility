@@ -2,7 +2,7 @@ import "server-only";
 
 import type { FirstCheckRunPlan } from "@/lib/actions/rank-check-preview-result";
 import { estimateRankUsage } from "@/lib/cost-estimate/native-usage";
-import { unitCostCentsFor } from "@/lib/cost-estimate/project-estimate";
+import { maxUnitCostCentsFor } from "@/lib/cost-estimate/project-estimate";
 import { prisma } from "@/lib/db/prisma";
 import { connectionFunding } from "@/lib/metering/project-funding-budgets";
 import { rankCheckBudgetAmounts } from "@/lib/metering/rank-check-budget-read";
@@ -28,12 +28,16 @@ function previewSerpDepth(value: number | null | undefined) {
 export async function buildFirstCheckRunPlan(projectId: string): Promise<FirstCheckRunPlan> {
   const activeLocationIds = await activeMarketLocationIds(projectId, prisma);
   const runnable = runnableKeywordWhere(activeLocationIds);
-  const [readyCount, connections, defaults, keywords] = await Promise.all([
+  const [readyCount, connections, defaults, project, keywords] = await Promise.all([
     prisma.keyword.count({
       where: { ...runnable, projectId, rankChecks: { none: { status: "completed" } } },
     }),
     loadSerpProviderChain(projectId),
     prisma.projectDefaults.findUnique({ where: { projectId } }),
+    prisma.project.findUnique({
+      where: { id: projectId },
+      select: { restoreAlteredSerpResults: true },
+    }),
     prisma.keyword.findMany({
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       select: {
@@ -59,6 +63,7 @@ export async function buildFirstCheckRunPlan(projectId: string): Promise<FirstCh
       connections[0]?.costPerCheckCents == null ? null : Number(connections[0].costPerCheckCents),
     providerId: connections[0]?.provider ?? null,
     rateContext: connections[0]?.rateContext,
+    restoreAlteredSerpResults: project?.restoreAlteredSerpResults,
   };
   const readyDepths = keywords
     .filter((keyword) => !keyword.rankChecks?.length)
@@ -82,7 +87,8 @@ export async function buildFirstCheckRunPlan(projectId: string): Promise<FirstCh
       !reading.present ||
       reading.uncertain ||
       (reading.limited && spentCents + reservedCents >= capCents),
-    estimatedCostPerCheckCents: unitCostCentsFor(nativeRate, depth),
+    // The first-check price is shown before the check runs, so it covers every read it may make.
+    estimatedCostPerCheckCents: maxUnitCostCentsFor(nativeRate, depth),
     isSampleProject: false,
     providerReady: providers.length > 0,
     providers,

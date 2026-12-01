@@ -19,10 +19,14 @@ export async function providerRecoveryWorkflowStop(
     where: { id: checkId },
     select: {
       workflowRunId: true,
-      queuedTask: { select: { batch: { select: { definitionWorkflowRunId: true } } } },
+      queuedTasks: {
+        select: { batch: { select: { definitionWorkflowRunId: true } } },
+        take: 1,
+        where: { readOrdinal: 1 },
+      },
     },
   });
-  const runId = check?.workflowRunId ?? check?.queuedTask?.batch.definitionWorkflowRunId;
+  const runId = check?.workflowRunId ?? check?.queuedTasks[0]?.batch.definitionWorkflowRunId;
   if (!runId || !UUID.test(runId)) return null;
   const client = await getSchedulerTemporalClient();
   for await (const workflow of client.workflow.list({ query: `RunId = '${runId}'`, pageSize: 1 })) {

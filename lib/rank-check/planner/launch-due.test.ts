@@ -445,7 +445,7 @@ describe("planned run launching", () => {
     expect(mocks.assertBudget).toHaveBeenCalledWith(
       "project_1",
       expect.any(Date),
-      expect.objectContaining({ client: expect.any(Object), estimatedCostCents: 2 }),
+      expect.objectContaining({ client: expect.any(Object), estimatedCostCents: 3 }),
     );
     expect(mocks.nativeCosts.mock.invocationCallOrder[0]).toBeGreaterThan(
       mocks.queryRaw.mock.invocationCallOrder[0] ?? 0,

@@ -66,6 +66,7 @@ function keywordProjection(
   now: Date,
   projectDepth: number,
   projectProvider: string | null,
+  restoreAlteredSerpResults?: boolean,
 ) {
   const weight = keywordWeight(cadence, depth, now, projectDepth);
   const provider = policy && policy !== "project" ? policy : projectProvider;
@@ -78,7 +79,11 @@ function keywordProjection(
     cadence.frequency === "paused"
       ? 0
       : provider
-        ? rankUnitCents(resolveSerpDepth(depth ?? projectDepth), provider)
+        ? rankUnitCents(
+            resolveSerpDepth(depth ?? projectDepth),
+            provider,
+            restoreAlteredSerpResults,
+          )
         : null;
   if (weight === null) return { cents: null, perRunCents, runs: null, weight: null };
   if (weight === 0) return { cents: 0, perRunCents, runs: 0, weight: 0 };
@@ -102,6 +107,7 @@ export function keywordCadenceRequiresReview(
   projectDepth: number,
   now = new Date(),
   projectProvider: string | null = null,
+  restoreAlteredSerpResults?: boolean,
 ) {
   if (target.frequency === "manual" || target.frequency === "paused") return false;
   const beforeDepth = current?.serpDepth ?? projectDepth;
@@ -123,6 +129,7 @@ export function keywordCadenceRequiresReview(
     now,
     projectDepth,
     projectProvider,
+    restoreAlteredSerpResults,
   );
   const after = keywordProjection(
     afterCadence,
@@ -131,6 +138,7 @@ export function keywordCadenceRequiresReview(
     now,
     projectDepth,
     projectProvider,
+    restoreAlteredSerpResults,
   );
   const afterReview = {
     archived: false,

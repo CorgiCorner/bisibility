@@ -1,3 +1,4 @@
+import { rankCheckMaxReads } from "@/lib/rank-check/second-read-limits";
 import {
   type CostEstimate,
   estimateCost,
@@ -47,7 +48,9 @@ function validateRate(rate: ProviderRate) {
         (option) =>
           !positive(option.unitCostCents) ||
           !Number.isFinite(option.additionalPageCostCents) ||
-          option.additionalPageCostCents < 0,
+          option.additionalPageCostCents < 0 ||
+          !Number.isFinite(option.fixedSurchargeCents ?? 0) ||
+          (option.fixedSurchargeCents ?? 0) < 0,
       )
     )
       throw new Error("Invalid rate");
@@ -200,6 +203,7 @@ export function estimateSeoMix(
   let accessCents: string | null = null;
   let totalMonthlyCents: string | null = null;
   let usageMonthlyCents: string | null = null;
+  let maxMonthlyTotalCents: string | null = null;
   if (parsed.success) {
     const inputs = parsed.data;
     try {
@@ -237,12 +241,23 @@ export function estimateSeoMix(
             : roundedUnits(monthly);
       accessCents = fixedCents(accessUnits);
       if (Object.values(operations).every((operation) => operation.status === "available")) {
+        const rankUsageCents = operations.rank.usageCostCents;
+        if (rankUsageCents === null) throw new Error("Missing rank usage cost");
+        const rankUsageUnits = roundedUnits(decimalTicks(rankUsageCents));
         const usage = Object.values(operations).reduce((sum, operation) => {
           if (operation.usageCostCents === null) throw new Error("Missing operation cost");
           return sum + roundedUnits(decimalTicks(operation.usageCostCents));
         }, 0n);
         usageMonthlyCents = fixedCents(usage);
         totalMonthlyCents = fixedCents(usage + accessUnits);
+        // A DataForSEO check may be read twice, so the most a month can cost is the one-read
+        // total plus the rank usage priced at its per-check maximum, the same range the
+        // per-check price shows. The per-check cost already carries the fixed surcharge.
+        const maxReads = rankCheckMaxReads({ hosted: true, provider: inputs.providerId });
+        maxMonthlyTotalCents =
+          maxReads > 1
+            ? fixedCents(usage + accessUnits + rankUsageUnits * BigInt(maxReads - 1))
+            : totalMonthlyCents;
       }
     } catch {
       /* Never substitute a free subscription for missing access policy. */
@@ -255,6 +270,7 @@ export function estimateSeoMix(
     accessCents,
     usageMonthlyCents,
     totalMonthlyCents,
+    maxMonthlyTotalCents,
   };
 }
 export type SeoMixEstimate = ReturnType<typeof estimateSeoMix>;

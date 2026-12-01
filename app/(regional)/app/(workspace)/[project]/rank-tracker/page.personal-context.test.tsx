@@ -20,6 +20,12 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 const mocks = getPageMocks();
 function registry(count: number) {
+  mocks.scopeMarkets.mockResolvedValue(
+    Array.from({ length: count }, (_, index) => ({
+      location: { canonicalKey: `market_${index}` },
+      status: "active",
+    })),
+  );
   mocks.getProjectMarkets.mockResolvedValue({
     markets: Array.from({ length: count }, (_, i) => ({ id: `pmkt_${i}`, status: "active" })),
   });
@@ -53,7 +59,7 @@ describe("actual personal context in the Rank Tracker RSC page", () => {
     expect(captured.gridProps).toMatchObject({
       activeViewId: view.id,
       query: {
-        grouped: true,
+        grouped: false,
         pageSize: 100,
         search: "service",
         lens: { device: "mobile", locationId: "krakow" },
@@ -66,8 +72,8 @@ describe("actual personal context in the Rank Tracker RSC page", () => {
       viewId: view.id,
     });
     expect(JSON.stringify(getPagePersonalPreferences())).not.toContain('"ownerId"');
-    expect(mocks.getRankTrackerKeywordList).not.toHaveBeenCalled();
-    expect(mocks.getRankTrackerGroupedList).toHaveBeenCalledOnce();
+    expect(mocks.getRankTrackerKeywordList).toHaveBeenCalledOnce();
+    expect(mocks.getRankTrackerGroupedList).not.toHaveBeenCalled();
   });
 
   it.each([0, 1, 2])(
@@ -88,25 +94,21 @@ describe("actual personal context in the Rank Tracker RSC page", () => {
   );
 
   it.each([0, 1, 2])(
-    "retains automatic grouping for an explicit shared v1 view with %i markets",
+    "keeps a shared v1 view scoped to one market flat with %i registered markets",
     async (count) => {
       const view = pageView(1);
       registry(count);
       mocks.listSessionSavedViews.mockResolvedValue([view]);
       await renderPage({ view: view.id });
       expect(captured.gridProps.query).toMatchObject({
-        grouped: count > 1,
+        grouped: false,
         savedViewId: view.id,
         search: "service",
         lens: { device: "mobile", locationId: "krakow" },
         filters: { tags: ["Service"] },
       });
-      expect(
-        count > 1 ? mocks.getRankTrackerGroupedList : mocks.getRankTrackerKeywordList,
-      ).toHaveBeenCalledOnce();
-      expect(
-        count > 1 ? mocks.getRankTrackerKeywordList : mocks.getRankTrackerGroupedList,
-      ).not.toHaveBeenCalled();
+      expect(mocks.getRankTrackerKeywordList).toHaveBeenCalledOnce();
+      expect(mocks.getRankTrackerGroupedList).not.toHaveBeenCalled();
     },
   );
 

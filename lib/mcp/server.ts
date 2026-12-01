@@ -13,9 +13,11 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 import { isMcpMutation } from "./activity-classification";
 import { getMcpToolDefinitions } from "./definitions";
 import { domainVerificationTools } from "./domain-verification-tools";
+import { deploymentMcpInstructions } from "./instructions-extension";
 import { mcpRequestMetadata } from "./request-id";
 import type { McpApiAuthorization } from "./rest-call";
 import { errorToolResult, jsonToolResult, restFailureToolError } from "./result";
+import { scheduleToolScope } from "./schedule-tool-scope";
 import { dispatchMcpTool } from "./tools";
 
 type CreateMcpServerOptions = {
@@ -27,6 +29,14 @@ type CreateMcpServerOptions = {
   version?: string;
 };
 
+const CORE_INSTRUCTIONS =
+  "bisibility MCP lets you inspect and manage SEO tracking projects, rankings, alerts, webhooks, and integrations. Most tools are project-scoped and accept a project_id. If you do not already have a project id, call list_projects to see the available projects and their ids. Authentication comes from the bearer token on the MCP HTTP request; do not pass API keys as tool arguments.";
+
+export function serverInstructions(): string {
+  const deployment = deploymentMcpInstructions()?.trim();
+  return deployment ? `${CORE_INSTRUCTIONS}\n\n${deployment}` : CORE_INSTRUCTIONS;
+}
+
 export function createBisibilityMcpServer(options: CreateMcpServerOptions) {
   const version =
     options.version?.trim() || process.env.npm_package_version?.trim() || packageJson.version;
@@ -37,8 +47,7 @@ export function createBisibilityMcpServer(options: CreateMcpServerOptions) {
     },
     {
       capabilities: { tools: {} },
-      instructions:
-        "bisibility MCP lets you inspect and manage SEO tracking projects, rankings, alerts, webhooks, and integrations. Most tools are project-scoped and accept a project_id. If you do not already have a project id, call list_projects to see the available projects and their ids. Authentication comes from the bearer token on the MCP HTTP request; do not pass API keys as tool arguments.",
+      instructions: serverInstructions(),
     },
   );
 
@@ -68,7 +77,13 @@ export function createBisibilityMcpServer(options: CreateMcpServerOptions) {
         if (!result.ok) {
           if ((result.status ?? 0) >= 500)
             reportRequestFailure(new Error("API response failed."), "tool_dispatch", result.status);
-          return errorToolResult(restFailureToolError(result.payload, result.status));
+          return errorToolResult(
+            restFailureToolError(
+              result.payload,
+              result.status,
+              scheduleToolScope(request.params.name, args) !== null,
+            ),
+          );
         }
         if (options.activityUser && isMcpMutation(definition, args)) {
           recordUserActivity({

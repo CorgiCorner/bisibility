@@ -68,6 +68,20 @@ export type DomainOverviewTransportFailure = {
 
 export type DomainOverviewUiOutcome = DomainOverviewOutcome | DomainOverviewTransportFailure;
 
+export function workspaceEstimateInput(
+  projectId: string,
+  target: string,
+  researchScope: ReturnType<typeof supportedResearchScope>,
+  domainScope?: DomainOverviewScope,
+  paymentOption?: ActionPaymentOption,
+) {
+  if (!researchScope) return { estimateOnly: true as const, projectId, target };
+  return {
+    ...estimateInput({ domainScope, projectId, researchScope, target }),
+    ...(paymentOption ? { paymentOptionId: paymentOption.id } : {}),
+  };
+}
+
 export type DomainOverviewWorkspaceProps = {
   analyzeAction: AnalyzeDomainOverviewAction;
   context: DomainOverviewPageContext;

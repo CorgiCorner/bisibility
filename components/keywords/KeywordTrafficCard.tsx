@@ -1,23 +1,21 @@
 "use client";
 
-import {
-  SectionChevron,
-  useSectionDisclosure,
-} from "@/components/keyword-detail-history/section-disclosure";
+import { useSectionDisclosure } from "@/components/keyword-detail-history/section-disclosure";
 import { Card } from "@/components/ui/Card";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { ProviderActionHandlers } from "@/lib/integrations/types";
 import type { KeywordDetailTrafficState } from "@/lib/keyword-detail/state-model";
 import type { KeywordTrafficDetail, PageTrafficSnapshotLike } from "@/lib/queries/keyword-traffic";
 import { appPath } from "@/lib/routing/app-path";
-import { QUERY_STATS_LAG_DAYS } from "@/lib/traffic/constants";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { AnalyticsProviderBadge } from "./AnalyticsProviderBadge";
+import { KeywordTrafficEmptyPanel } from "./KeywordTrafficEmptyPanel";
+import { KeywordTrafficHeader } from "./KeywordTrafficHeader";
 import { KeywordTrafficSync } from "./KeywordTrafficSync";
 
 type QueryTraffic = NonNullable<KeywordTrafficDetail["query"]>;
 type Stat = { label: string; value: string | null };
+const sectionBodyClassName = "-mx-5 mt-4 border-t border-border px-5";
 
 type KeywordTrafficCardProps = {
   canSync?: boolean;
@@ -92,21 +90,19 @@ function SearchPerformanceCard({
 
   return (
     <Card className="rounded-card" size="lg">
-      <div className="flex flex-wrap items-center gap-2">
-        <SectionTitle>{t("searchPerformance")}</SectionTitle>
-        <AnalyticsProviderBadge provider={query.provider} connected={connected} />
-        <span className="ml-auto">
-          <SectionChevron open={open} toggle={toggle} title={t("searchPerformance")} />
-        </span>
-      </div>
-      <p className="m-0 mt-1 text-[12px] text-fg-muted">
-        {t("trailingDays", { days: query.windowDays })}
-        {" · "}
-        {t("dataThrough", {
+      <KeywordTrafficHeader
+        title={t("searchPerformance")}
+        help={t("searchPerformanceHelp", { days: query.windowDays })}
+        description={t("dataThrough", {
           date: format.dateTime(query.date, { dateStyle: "medium", timeZone: "UTC" }),
         })}
-      </p>
-      <div hidden={!open}>
+        open={open}
+        toggle={toggle}
+      />
+      <div className={sectionBodyClassName} hidden={!open}>
+        <div className="mt-3">
+          <AnalyticsProviderBadge provider={query.provider} connected={connected} />
+        </div>
         <StatGrid stats={stats} t={t} />
         <p className="m-0 mt-3 text-[11.5px] leading-[1.45] text-fg-muted">
           {t("gscPositionNote")}
@@ -124,36 +120,31 @@ function SearchPerformanceEmpty({
   const t = useTranslations("projectRankTracker.keywordDetail.traffic");
   return (
     <Card className="rounded-card" size="lg">
-      <div className="flex flex-wrap items-center gap-2">
-        <SectionTitle>{t("searchPerformance")}</SectionTitle>
-        <AnalyticsProviderBadge provider="gsc" connected={connected} />
-        <span className="ml-auto">
-          <SectionChevron open={open} toggle={toggle} title={t("searchPerformance")} />
-        </span>
-      </div>
-      <p className="m-0 mt-1 text-[12px] text-fg-muted">{t("trailingDays", { days: 28 })}</p>
-      <div
-        hidden={!open}
-        className="mt-3 rounded-control border border-dashed border-border bg-transparent px-4 py-5"
-      >
-        {connected ? (
-          <>
+      <KeywordTrafficHeader
+        title={t("searchPerformance")}
+        help={t("searchPerformanceHelp", { days: 28 })}
+        open={open}
+        toggle={toggle}
+      />
+      <div className={sectionBodyClassName} hidden={!open}>
+        <div className="mt-3">
+          <AnalyticsProviderBadge provider="gsc" connected={connected} />
+        </div>
+        <KeywordTrafficEmptyPanel>
+          {connected ? (
             <p className="m-0 text-[13.5px] font-medium text-fg">{t("awaitingSync")}</p>
-            <p className="m-0 mt-1 text-[12px] text-fg-muted">
-              {t("reportingLag", { days: QUERY_STATS_LAG_DAYS })}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="m-0 text-[13.5px] text-fg-muted">{t("connectDescription")}</p>
-            <Link
-              className="mt-3 inline-flex text-[13px] font-semibold text-fg underline decoration-fg underline-offset-3"
-              href={appPath(projectRef, "providers")}
-            >
-              {t("connect")}
-            </Link>
-          </>
-        )}
+          ) : (
+            <>
+              <p className="m-0 text-[13.5px] text-fg-muted">{t("connectDescription")}</p>
+              <Link
+                className="mt-3 inline-flex text-[13px] font-semibold text-fg underline decoration-fg underline-offset-3"
+                href={appPath(projectRef, "providers")}
+              >
+                {t("connect")}
+              </Link>
+            </>
+          )}
+        </KeywordTrafficEmptyPanel>
       </div>
     </Card>
   );
@@ -196,12 +187,13 @@ function LandingPagePerformanceCard({
 
   return (
     <Card className="rounded-card" size="lg">
-      <div className="flex items-center justify-between gap-2">
-        <SectionTitle>{t("landingPerformance")}</SectionTitle>
-        <SectionChevron open={open} toggle={toggle} title={t("landingPerformance")} />
-      </div>
-      <p className="m-0 mt-1 text-[12px] text-fg-muted">{t("allTraffic", { path: firstPath })}</p>
-      <div hidden={!open}>
+      <KeywordTrafficHeader
+        title={t("landingPerformance")}
+        description={t("allTraffic", { path: firstPath })}
+        open={open}
+        toggle={toggle}
+      />
+      <div className={sectionBodyClassName} hidden={!open}>
         <div className="mt-3 grid gap-3">
           {pages.map((page) => (
             <section
@@ -271,6 +263,7 @@ export function KeywordTrafficCard({
         canSync={canSync}
         connected={traffic.hasAnalyticsConnection}
         connectedProviders={connectedProviders}
+        hasData={Boolean(traffic.query) || traffic.pages.length > 0}
         projectRef={projectRef}
         syncAction={syncTrafficAction}
       />
@@ -281,15 +274,12 @@ export function KeywordTrafficCard({
           ["ga4", "plausible"].includes(provider),
         ) ? (
         <Card className="rounded-card" size="lg">
-          <div className="flex items-center justify-between gap-2">
-            <SectionTitle>{t("landingPerformance")}</SectionTitle>
-            <SectionChevron
-              open={landingDisclosure.open}
-              toggle={landingDisclosure.toggle}
-              title={t("landingPerformance")}
-            />
-          </div>
-          <div hidden={!landingDisclosure.open}>
+          <KeywordTrafficHeader
+            title={t("landingPerformance")}
+            open={landingDisclosure.open}
+            toggle={landingDisclosure.toggle}
+          />
+          <div className={sectionBodyClassName} hidden={!landingDisclosure.open}>
             <div className="mt-2 flex flex-wrap gap-2">
               {traffic.connectedProviders
                 .filter((provider) => provider !== "gsc")

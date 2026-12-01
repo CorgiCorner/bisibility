@@ -247,13 +247,13 @@ describe("keywordColumns", () => {
     );
 
     expect(sizing).toMatchObject({
-      clicks: { minSize: 96, size: 96 },
+      clicks: { minSize: 96, size: 104 },
       ctr: { minSize: 92, size: 92 },
       impressions: { minSize: 96, size: 96 },
       intent: { minSize: 132, size: 132 },
-      keyword: { minSize: 160, size: 300 },
+      keyword: { minSize: 160, size: 264 },
       location: { minSize: 220, size: 220 },
-      position: { minSize: 220, size: 220 },
+      position: { minSize: 104, size: 132 },
       tags: { minSize: 172, size: 172 },
       topic: { minSize: 132, size: 132 },
     });

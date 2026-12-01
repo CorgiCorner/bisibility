@@ -1,6 +1,8 @@
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import { setNavigationState } from "@/tests/next-navigation";
-import { fireEvent, screen } from "@testing-library/react";
+import { ChatCircleDotsIcon } from "@phosphor-icons/react/dist/csr/ChatCircleDots";
+import { CursorIcon } from "@phosphor-icons/react/dist/csr/Cursor";
+import { fireEvent, render as renderIcon, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { CommandPaletteProvider, CommandPaletteTrigger, useCommandPalette } from "./CommandPalette";
@@ -208,6 +210,38 @@ describe("CommandPalette", () => {
     fireEvent.click(screen.getByRole("button", { name: /Add keyword/ }));
     expect(runAdd).toHaveBeenCalledOnce();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("uses the assistant trigger icon for Ask assistant and keeps the other contextual icon", () => {
+    const ask = vi.fn();
+    render(
+      <CommandPaletteProvider defaultOpen projectId="project_1" projectRef="prj_1">
+        <RegistrationMarker
+          commands={[
+            { id: "ask-assistant", label: "Ask assistant", scope: "assistant", hint: "", run: ask },
+          ]}
+        />
+        <RegistrationMarker
+          commands={[
+            { id: "rt-add", label: "Add keyword", scope: "rank-tracker", hint: "", run: vi.fn() },
+          ]}
+        />
+      </CommandPaletteProvider>,
+    );
+    const icons = renderIcon(
+      <>
+        <ChatCircleDotsIcon weight="regular" />
+        <CursorIcon weight="regular" />
+      </>,
+    );
+    const [chat, cursor] = icons.container.querySelectorAll("svg");
+    const assistant = screen.getByRole("button", { name: "Ask assistant" });
+    expect(assistant.querySelector("svg")?.innerHTML).toBe(chat.innerHTML);
+    expect(
+      screen.getByRole("button", { name: "Add keyword" }).querySelector("svg")?.innerHTML,
+    ).toBe(cursor.innerHTML);
+    fireEvent.click(assistant);
+    expect(ask).toHaveBeenCalledOnce();
   });
 
   it("runs duplicate-label commands independently by stable id", () => {

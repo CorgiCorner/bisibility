@@ -30,6 +30,7 @@ export type SiteAuditResult = {
   limits: { maxPages: number; maxRequests: number; maxDurationMs: number; maxPageBytes: number };
   requests: number;
   pages: SiteAuditPage[];
+  detailsExpiredAt?: string;
   summary: { pages: number; errors: number; warnings: number; indexable: number };
   limitations: string[];
 };
@@ -41,6 +42,8 @@ export type SavedSiteAudit = {
   run?: {
     state: string;
     stopReason: string | null;
+    discoveryLimited?: boolean;
+    resumeExpired?: boolean;
     pagesCrawled: number;
     budgetPages: number;
     requests: number;
@@ -93,6 +96,7 @@ export const siteAuditResultSchema = z.object({
   }),
   requests: z.number().int().min(0),
   pages: z.array(pageSchema).max(15),
+  detailsExpiredAt: z.iso.datetime().optional(),
   summary: z.object({
     pages: z.number().int().nonnegative(),
     errors: z.number().int().nonnegative(),

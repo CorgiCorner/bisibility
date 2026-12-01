@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
+import { isPublicIdOfType } from "@/lib/db/public-id";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { keywordMembershipSelect } from "@/lib/keywords/membership-select";
 import { capturedObservationSelect } from "@/lib/observation/select";
@@ -9,6 +10,10 @@ import {
 } from "@/lib/rank-reports/errors";
 import { RANK_REPORT_HOST_LIMITS } from "@/lib/rank-reports/host-policy";
 
+function snapshotKeywords(where: Prisma.KeywordWhereInput, asOf: Date) {
+  return { AND: [where, { createdAt: { lte: asOf } }] };
+}
+
 /** Page targets, not the metric population. History includes every attempt in the frozen window. */
 export async function readOverviewMeasurements(
   where: Prisma.KeywordWhereInput,
@@ -16,7 +21,7 @@ export async function readOverviewMeasurements(
   asOf: Date,
   db: Prisma.TransactionClient = prisma,
 ) {
-  const selected = { AND: [where, { createdAt: { lte: asOf } }] };
+  const selected = snapshotKeywords(where, asOf);
   // A transaction owns one connection. Finish each query before starting another.
   const targetCount = await db.keyword.count({ where: selected });
   const checkCount = await db.rankCheck.count({
@@ -92,4 +97,34 @@ export async function readOverviewMeasurements(
     if (!next || next === cursor) throw new Error("Overview target cursor did not advance");
     cursor = next;
   }
+}
+
+export async function readOverviewFailedRun(
+  db: Prisma.TransactionClient,
+  projectId: string,
+  where: Prisma.KeywordWhereInput,
+  asOf: Date,
+) {
+  const visibleRun = { projectId, deletedAt: null, createdAt: { lte: asOf } };
+  const visibleItem = { run: { is: visibleRun } };
+  const select = { publicId: true } as const;
+  const check = await db.rankCheck.findFirst({
+    where: {
+      keyword: snapshotKeywords(where, asOf),
+      status: "failed",
+      checkedAt: { lte: asOf },
+      createdAt: { lte: asOf },
+      OR: [{ run: { is: visibleRun } }, { runItem: { is: visibleItem } }],
+    },
+    orderBy: [{ checkedAt: "desc" }, { id: "desc" }],
+    select: {
+      run: { select, where: visibleRun },
+      runItem: { select: { run: { select } }, where: visibleItem },
+    },
+  });
+  // Prefer the item association used by the run detail's target table.
+  for (const id of [check?.runItem?.run.publicId, check?.run?.publicId]) {
+    if (id && isPublicIdOfType(id, "rcr")) return id;
+  }
+  return null;
 }

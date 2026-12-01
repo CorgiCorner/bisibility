@@ -53,6 +53,8 @@ const progress = {
     requests: { type: "integer", minimum: 0 },
     started_at: nullableDate,
     completed_at: nullableDate,
+    discovery_limited: { type: "boolean" },
+    resume_expired: { type: "boolean" },
   },
   required: [
     "state",

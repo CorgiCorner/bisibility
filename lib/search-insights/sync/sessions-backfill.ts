@@ -6,8 +6,11 @@ import {
 } from "@/lib/analytics/analytics-sync-scope";
 import { projectGa4KeyEvents } from "@/lib/conversions/ga4";
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { addDays, dateFromKey, dateKey, diffDays, pacificToday } from "@/lib/search-insights/dates";
+import { holdRefusedBackfillForActivation } from "./activation-hold";
 import { type ImportRow, loadImportRow, recordImportFailure } from "./import-state";
 import { countCappedDays } from "./partitions";
 import { nextDateRanges, planBackfill } from "./plan";
@@ -29,6 +32,7 @@ export type SessionsBackfillBatchOptions = { signal?: AbortSignal };
 
 export type SessionsBackfillBatchResult = {
   blocked: boolean;
+  reason?: "activation_required";
   daysProcessed: number;
   done: boolean;
   nextCursor: string | null;
@@ -145,6 +149,14 @@ async function runOrganicSessionsBackfillBatchImpl(
   const row = await loadImportRow(input.projectId, input.property, "ga4");
   if (!row) return BLOCKED;
   if (row.state === "completed") return IDLE;
+
+  try {
+    await assertRequestAccess(row.projectId);
+  } catch (error) {
+    if (!isActivationRequiredError(error)) throw error;
+    await holdRefusedBackfillForActivation(row.id);
+    return { ...BLOCKED, reason: "activation_required" };
+  }
 
   const { connection, problem } = await readOrganicSessionsConnection(input.projectId);
   if (!connection) {

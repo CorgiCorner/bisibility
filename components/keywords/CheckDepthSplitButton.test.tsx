@@ -31,9 +31,10 @@ describe("CheckDepthSplitButton", () => {
     expect(action).toHaveAttribute("data-variant", "secondary");
     expect(action).not.toHaveAttribute("data-variant", "primary");
     expect(action.style.getPropertyValue("--control-border")).toBe("");
-    expect(action.style.getPropertyValue("--control-background-color")).toBe(
-      "var(--button-secondary-hover-bg)",
-    );
+    expect(action.style.getPropertyValue("--control-background-color")).toBe("");
+    const caret = screen.getByRole("button", { name: "Choose check depth" });
+    expect(caret).toHaveAttribute("data-variant", "secondary");
+    expect(caret.style.getPropertyValue("--control-background-color")).toBe("");
   });
 
   it("keeps both halves primary when placed on the bulk action bar", () => {

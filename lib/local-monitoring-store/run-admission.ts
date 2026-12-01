@@ -11,6 +11,7 @@ import { targetOperationScope } from "@/lib/local-monitoring/target-operation";
 import { meteringNamespace } from "@/lib/metering/runtime";
 import { createTransactionMeter, readPaidOperation } from "@/lib/metering/transaction-meter";
 import { ownTransportRef } from "@/lib/metering/transport-own-admission";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { localProjectScope } from "./access";
 import { auditLocal } from "./audit";
 import { freezeLocalInput, localDigest, localRequestHash, requireLocalTime } from "./canonical";
@@ -59,6 +60,7 @@ export async function admitLocalMeasurementRun(
       return { fresh: false as const, run: retained, prepared: [] };
     }
     await binding?.verify(tx, scope);
+    await assertRequestAccessInTransaction(tx, scope.project.id);
     const { selected, quoteHash, now } = await localRunSelection(tx, scope, data, ports);
     const connection = await tx.providerConnection.findFirst({
       where: { projectId: scope.project.id, publicId: data.connectionId },

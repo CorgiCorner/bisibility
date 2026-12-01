@@ -171,7 +171,18 @@ export async function seedReviewProject(left: PrismaClient) {
     actor: { id: userId, memberships: [{ projectId, role: "admin" as const }] },
     projectId,
     projectPublicId,
+    scheduleId: schedule.id,
     schedulePublicId,
     userId,
   };
+}
+
+export async function seedLegacyScheduleDefault(db: PrismaClient, scheduleId: string) {
+  // Recreate a row retained by the migration in an already migrated disposable fixture.
+  // The table lock and transaction restore the write guard before the row is visible.
+  await db.$transaction(async (tx) => {
+    await tx.$executeRaw`ALTER TABLE measurement_legacy_schedule_defaults DISABLE TRIGGER measurement_legacy_schedule_defaults_write`;
+    await tx.$executeRaw`INSERT INTO measurement_legacy_schedule_defaults ("scheduleId") VALUES (${scheduleId})`;
+    await tx.$executeRaw`ALTER TABLE measurement_legacy_schedule_defaults ENABLE TRIGGER measurement_legacy_schedule_defaults_write`;
+  });
 }

@@ -1,13 +1,9 @@
 "use client";
 
-import {
-  SectionChevron,
-  useSectionDisclosure,
-} from "@/components/keyword-detail-history/section-disclosure";
+import { useSectionDisclosure } from "@/components/keyword-detail-history/section-disclosure";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { ProviderActionHandlers, ProviderTrafficSyncResult } from "@/lib/integrations/types";
 import { appPath } from "@/lib/routing/app-path";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowClockwise";
@@ -16,6 +12,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { KeywordAnalyticsSources } from "./KeywordAnalyticsSources";
+import { KeywordTrafficEmptyPanel } from "./KeywordTrafficEmptyPanel";
+import { KeywordTrafficHeader } from "./KeywordTrafficHeader";
 
 function resultState(result: ProviderTrafficSyncResult) {
   const succeeded = result.runs.filter((run) =>
@@ -34,12 +32,14 @@ export function KeywordTrafficSync({
   canSync = false,
   connected,
   connectedProviders = [],
+  hasData = false,
   projectRef,
   syncAction,
 }: Readonly<{
   canSync?: boolean;
   connected: boolean;
   connectedProviders?: readonly string[];
+  hasData?: boolean;
   projectRef: string;
   syncAction?: ProviderActionHandlers["syncProjectTraffic"];
 }>) {
@@ -79,13 +79,13 @@ export function KeywordTrafficSync({
   const needsAttention = result && !["updated", "empty"].includes(result);
   return (
     <Card className="rounded-card" size="lg">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 basis-60">
-          <SectionTitle>{t("title")}</SectionTitle>
-          <p className="m-0 mt-1 text-[12px] leading-5 text-fg-muted">{t("scope")}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {canSync && connected && syncAction ? (
+      <KeywordTrafficHeader
+        title={t("title")}
+        help={connected ? t("hint") : undefined}
+        open={open}
+        toggle={toggle}
+        actions={
+          canSync && connected && syncAction ? (
             <Button
               disabled={readOnly}
               loading={pending}
@@ -93,19 +93,20 @@ export function KeywordTrafficSync({
               onClick={sync}
               size="sm"
               startIcon={<ArrowClockwiseIcon aria-hidden size={15} weight="regular" />}
-              title={readOnlyReason ?? t("hint")}
+              title={readOnlyReason ?? undefined}
               variant="secondary"
             >
               {t("action")}
             </Button>
-          ) : null}
-          <SectionChevron open={open} toggle={toggle} title={t("title")} />
-        </div>
-      </div>
-      <div hidden={!open}>
+          ) : null
+        }
+      />
+      <div className="-mx-5 mt-4 border-t border-border px-5" hidden={!open}>
         <KeywordAnalyticsSources connectedProviders={connectedProviders} />
-        {connected ? (
-          <p className="mb-0 mt-2 text-[12px] leading-5 text-fg-muted">{t("hint")}</p>
+        {connected && !hasData && result === null ? (
+          <KeywordTrafficEmptyPanel>
+            <p className="m-0 text-[13.5px] font-medium text-fg">{t("noData")}</p>
+          </KeywordTrafficEmptyPanel>
         ) : null}
         {result ? (
           <p

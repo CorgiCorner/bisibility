@@ -44,13 +44,11 @@ describe("compact Rank Tracker cells", () => {
     row.expectedUrl = "/target";
     render(<TargetRankingCell compact row={row} />);
     const target = screen.getByText("/target");
-    expect(target).toHaveAccessibleDescription(/Expected URL captured with this measurement/);
+    expect(target).toHaveAccessibleDescription(/Expected URL recorded during this check/);
     const ranking = screen.getByRole("link", { name: "/retained" });
     expect(ranking).toHaveAccessibleDescription(/Last known URL. Current result unavailable/);
     expect(screen.getByText("Last known")).toBeVisible();
     expect(screen.queryByText("Matches")).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Expected URL captured with this measurement"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Expected URL recorded during this check")).not.toBeInTheDocument();
   });
 });

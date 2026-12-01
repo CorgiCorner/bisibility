@@ -1,4 +1,5 @@
 import type { OAuthScope } from "@/components/integrations/provider-auth";
+import type { CapacityFailure } from "@/lib/capacity/action";
 import type {
   GoogleOAuthSetup,
   GooglePropertySaveResult,
@@ -17,7 +18,7 @@ export type ConnectDrawerOauthProps = {
     projectId: string;
     property: string;
     retentionMonths?: SearchSyncSelection["retentionMonths"];
-  }) => Promise<GooglePropertySelectionResult>;
+  }) => Promise<GooglePropertySelectionResult | CapacityFailure>;
   disconnectProvider?: ProviderActionHandlers["disconnectProvider"];
   loadStoredProperties?: (input: {
     projectId: string;
@@ -33,7 +34,7 @@ export type ConnectDrawerOauthProps = {
     property: string;
     provider: "ga4" | "gsc";
     retentionMonths?: SearchSyncSelection["retentionMonths"];
-  }) => Promise<GooglePropertySaveResult>;
+  }) => Promise<GooglePropertySaveResult | CapacityFailure>;
   scopes: readonly (OAuthScope | string)[];
   syncPlan: SearchSyncPreflightPlan | undefined;
 };

@@ -91,6 +91,7 @@ describe("DataForSEO queued tasks", () => {
       depth: 100,
       priority: 2,
       search_param: "&nfpr=1",
+      resolve_poisoned_results: true,
       tag: "app=bisibility;stage=dev;src=worker;trg=scheduled;f=rank_check;p=project_1;c=correlation_1",
     });
   });
@@ -106,7 +107,7 @@ describe("DataForSEO queued tasks", () => {
       tasks: [{ ...tasks(1)[0], depth: 20, stopOnMatch: false }],
     });
     const body = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body));
-    expect(body[0]).toMatchObject({ depth: 20 });
+    expect(body[0]).toMatchObject({ depth: 20, resolve_poisoned_results: true });
     expect(body[0]).not.toHaveProperty("stop_crawl_on_match");
     expect(body[0]).not.toHaveProperty("find_targets_in");
   });

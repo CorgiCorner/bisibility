@@ -19,3 +19,17 @@ it("redacts standalone query attributes and API key headers", () => {
   });
   expect(JSON.stringify(value)).not.toContain("private-value");
 });
+
+it("redacts bearer headers and setup draft response credentials from telemetry", () => {
+  const sample = {
+    request: { headers: { Authorization: "Bearer fixture-edit-value" } },
+    response: {
+      edit_token: "fixture-edit-value",
+      claim_url: "https://example.org/claim/fixture-claim-value",
+    },
+  };
+  expect(redactRequestSecrets(sample)).toEqual({
+    request: { headers: { Authorization: "[redacted]" } },
+    response: { edit_token: "[redacted]", claim_url: "[redacted]" },
+  });
+});

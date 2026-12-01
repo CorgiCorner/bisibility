@@ -302,8 +302,8 @@
         "balance": "Saldo: {balance, number}",
         "dataforseo": {
           "capability": "Zasila też analizę słów kluczowych i trudność.",
-          "costCaption": "Płatność za sprawdzenie – od ~0,002 USD",
-          "costDetail": "Rozliczenie w USD według ustawionej głębokości – około 0,002 USD przy Top 10 i 0,02 USD przy Top 100. Nowe konta dostają 1 USD kredytu próbnego; doładowania zaczynają się od 50 USD i nie są opłatą miesięczną.",
+          "costCaption": "Płatność za sprawdzenie - od ~0,004 USD do ~0,008 USD",
+          "costDetail": "Rozliczenie w USD według ustawionej głębokości - od około 0,004 USD do 0,008 USD przy Top 10 i od około 0,022 USD do 0,044 USD przy Top 100, bo sprawdzenie, które wygląda na zmienione, jest odczytywane raz jeszcze. Projekt może wyłączyć odtwarzanie w ustawieniach, żeby płacić za jedną stronę na sprawdzenie. Nowe konta dostają 1 USD kredytu próbnego; doładowania zaczynają się od 50 USD i nie są opłatą miesięczną.",
           "label": "DataForSEO"
         },
         "getCredentials": "Pobierz dane uwierzytelniające API",

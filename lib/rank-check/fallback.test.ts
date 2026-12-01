@@ -130,6 +130,8 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
+const connectionUse = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 // The public snapshot never requires own keys; the private policy has its own tests.
 vi.mock("@/lib/providers/own-key-policy-extension", () => ({
@@ -1716,10 +1718,11 @@ describe("runKeywordCheckWithFallback", () => {
         status: "completed",
       },
     });
-    expect(mocks.prisma.providerConnection.update).toHaveBeenCalledWith({
-      data: { lastUsedAt: new Date("2026-01-01T06:00:00.000Z") },
-      where: { id: "connection_secondary" },
-    });
+    expect(connectionUse).toHaveBeenCalledWith(
+      expect.anything(),
+      "connection_secondary",
+      new Date("2026-01-01T06:00:00.000Z"),
+    );
   });
 
   it("propagates the shared project cap for initialized projects", async () => {

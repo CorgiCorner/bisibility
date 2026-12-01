@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import { CONVERSION_SOURCE_PARAM } from "@/lib/conversions/selection";
 import type { ConversionSource } from "@/lib/conversions/types";
@@ -58,12 +59,23 @@ export function ConversionSourceSwitch({
   );
 }
 
-export function ConversionConnectLink({ projectId }: Readonly<{ projectId: string }>) {
+export function ConversionConnectLink({
+  projectId,
+  variant = "text",
+}: Readonly<{ projectId: string; variant?: "text" | "outline" }>) {
   const t = useTranslations("shared.conversions");
+  const href = appPath(asProjectRef(projectId), "settings", "conversions");
+  if (variant === "outline") {
+    return (
+      <Button className="ml-auto" component={Link} href={href} size="sm" variant="outline">
+        {t("connect")}
+      </Button>
+    );
+  }
   return (
     <Link
       className="font-sans text-ui-caption text-accent-text no-underline underline-offset-3 hover:underline"
-      href={appPath(asProjectRef(projectId), "settings", "conversions")}
+      href={href}
     >
       {t("connect")}
     </Link>

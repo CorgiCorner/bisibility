@@ -92,7 +92,7 @@ describe("RunPageTargets", () => {
     const onFilter = vi.fn();
     renderTargets({ onFilter });
 
-    fireEvent.click(screen.getByLabelText("Skipped or blocked"));
+    fireEvent.click(screen.getByLabelText("Needs review"));
 
     expect(onFilter).toHaveBeenCalledWith("skipped");
   });

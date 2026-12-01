@@ -104,7 +104,7 @@ export function researchColumns(
       id: "researchSource",
       meta: { title: labels.researchSource },
       minSize: 160,
-      size: 160,
+      size: 168,
     },
     {
       accessorFn: (row) => row.research?.fetchedAt ?? null,
@@ -115,7 +115,7 @@ export function researchColumns(
       id: "researchAt",
       meta: { title: labels.researchAt },
       minSize: 128,
-      size: 128,
+      size: 136,
     },
   ];
 }

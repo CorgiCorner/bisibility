@@ -1,6 +1,7 @@
 "use client";
 
 import { ChartRegion } from "@/components/ui/ChartRegion";
+import { tableFooterTextClassName } from "@/components/ui/data-table/data-table-styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { useFormatter, useTranslations } from "next-intl";
@@ -164,7 +165,7 @@ export function RecordedHistoryChart({
       </ChartRegion>
       {!empty ? (
         <>
-          <div className="mt-3 flex items-center gap-1 text-[11px] text-fg-muted">
+          <div className={`mt-3 flex items-center gap-1 ${tableFooterTextClassName}`}>
             <span>
               {t("loadedCount", {
                 loaded: format.number(page.records.length),

@@ -72,6 +72,7 @@ export const ASSISTANT_ERROR_CODES = [
   "invalid_request",
   "cancelled",
   "internal",
+  "activation_required",
 ] as const;
 export type AssistantErrorCode = (typeof ASSISTANT_ERROR_CODES)[number];
 

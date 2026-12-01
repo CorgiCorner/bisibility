@@ -59,7 +59,11 @@ describe("public cost API routes", () => {
               short_label: "Standard",
               turnaround: "~5 min",
               additional_page_cost_cents: 0.06,
-              top_100_check_cost_cents: 0.6,
+              fixed_surcharge_cents: 0.06,
+              max_reads: 2,
+              max_top_100_check_cost_cents: 1.32,
+              max_top_100_check_cost_usd: 0.0132,
+              top_100_check_cost_cents: 0.66,
               unit_cost_cents: 0.06,
               unit_cost_usd: 0.0006,
             }),
@@ -96,7 +100,7 @@ describe("public cost API routes", () => {
       billing_units_per_check: 10,
       monthly_billing_units: 74400,
       monthly_checks: 7440,
-      monthly_cost_usd: 44.64,
+      monthly_cost_usd: 49.104,
       pricing_model: "flat",
       provider_id: "dataforseo",
       selected_option: expect.objectContaining({
@@ -106,7 +110,32 @@ describe("public cost API routes", () => {
         turnaround: "~5 min",
       }),
     });
-    expect(body.data.monthly_cost_cents).toBeCloseTo(4464);
+    // 7,440 checks at ten Standard pages plus one fixed surcharge page: 0.66 cents each.
+    expect(body.data.monthly_cost_cents).toBeCloseTo(4910.4);
+    expect(body.data.selected_option).toMatchObject({
+      fixed_surcharge_cents: 0.06,
+      fixed_surcharge_usd: 0.0006,
+      unit_cost_cents: 0.06,
+      // A DataForSEO check may be read twice, so the most one check can cost is doubled.
+      max_reads: 2,
+      max_top_100_check_cost_cents: 1.32,
+      max_top_100_check_cost_usd: 0.0132,
+    });
+  });
+
+  it("reports one read for a provider without a second read", async () => {
+    const response = await call("/provider-rates");
+    const body = await response.json();
+    const local = body.data.find(
+      (rate: { provider_id: string }) => rate.provider_id === "local-sequence",
+    )?.options?.[0];
+
+    expect(local).toMatchObject({
+      max_reads: 1,
+      max_top_100_check_cost_cents: 0,
+      max_top_100_check_cost_usd: 0,
+      top_100_check_cost_cents: 0,
+    });
   });
 
   it("prices the requested depth and defaults to top 100", async () => {
@@ -120,7 +149,7 @@ describe("public cost API routes", () => {
       billing_units_per_check: 1,
       depth: 10,
       monthly_checks: 30000,
-      monthly_cost_usd: 60,
+      monthly_cost_usd: 120,
     });
   });
 

@@ -13,7 +13,7 @@ import { hasMarketRoute, sectionPathOf } from "@/lib/markets/market-route-sectio
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { listHeaderMarkets } from "@/lib/queries/header-markets";
 import { getKeywordTargetContext } from "@/lib/queries/keyword-target-context";
-import { listOverviewHeaderMarkets } from "@/lib/queries/overview-header-markets";
+import { loadOverviewHeaderMarkets } from "@/lib/queries/overview-header-markets";
 import { loadRankTrackerPersonalContext } from "@/lib/queries/rank-tracker-personal-context";
 
 export default async function ProjectHeaderContext({
@@ -50,8 +50,8 @@ export default async function ProjectHeaderContext({
     );
   }
   if (page.length === 1 && page[0] === "dashboard") {
-    const options = await listOverviewHeaderMarkets(project);
-    return <OverviewHeaderContextBoundary options={options} />;
+    const markets = await loadOverviewHeaderMarkets(project);
+    return <OverviewHeaderContextBoundary {...markets} />;
   }
   if (!hasMarketRoute(sectionPathOf(page))) return null;
   const access = await resolveProjectAccess(project);

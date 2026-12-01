@@ -141,16 +141,10 @@ const separators: Separator[] = [
     reason: "Navigation drawer edge.",
   },
   {
-    path: "components/shell/ShellSkeleton.tsx",
+    path: "components/shell/workspace-shell-layout.ts",
     token: "border-r",
-    reason: "Sidebar/workspace divider in the loading state.",
+    reason: "Shared sidebar/workspace divider.",
   },
-  {
-    path: "components/shell/Sidebar.stories.tsx",
-    token: "border-l",
-    reason: "Sidebar/workspace divider in the story layout.",
-  },
-  { path: "components/shell/Sidebar.tsx", token: "border-r", reason: "Sidebar/workspace divider." },
   {
     path: "components/usagekit/usage-overview-card.tsx",
     token: "border-l",

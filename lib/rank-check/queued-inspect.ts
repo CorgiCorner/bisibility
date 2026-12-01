@@ -26,6 +26,7 @@ function inspectionCounts(states: Array<{ state: string }>) {
   const count = (matches: string[]) => states.filter((task) => matches.includes(task.state)).length;
   return {
     ambiguous: count(["ambiguous", "submitting"]),
+    awaitingSecondRead: count(["awaiting_second_read"]),
     pending: count(["prepared", "submitted"]),
     ready: count(["persisting", "provider_failed", "ready"]),
     terminal: count(["completed", "deferred", "failed"]),

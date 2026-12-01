@@ -1,10 +1,14 @@
 import { prisma } from "@/lib/db/prisma";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { produceRecurringOccurrence } from "./produce-one";
+import { produceDueRecurringMonitors } from "./producer";
 import { approval, policy } from "./recurring.test-fixture";
 
 const f = vi.hoisted(() => ({
   approval: vi.fn(),
+  access: vi.fn(),
+  due: vi.fn(),
   cursor: vi.fn(),
   scope: vi.fn(),
   prepare: vi.fn(),
@@ -17,6 +21,7 @@ const f = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
+    $queryRaw: f.due,
     $transaction: async (fn: (tx: unknown) => Promise<unknown>) => {
       const tx = { $queryRaw: f.query, $executeRaw: f.execute };
       f.tx = tx;
@@ -27,6 +32,10 @@ vi.mock("@/lib/db/prisma", () => ({
     },
   },
 }));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccessInTransaction: f.access,
+}));
+vi.mock("./config", () => ({ recurringMonitorsEnabled: () => true }));
 vi.mock("./repository", () => ({
   loadRecurringApproval: f.approval,
   blockRecurringCursor: f.block,
@@ -81,6 +90,39 @@ beforeEach(() => {
   });
 });
 describe("atomic same-worker due producer", () => {
+  it("skips an occurrence without request access, keeps its cursor active and still enqueues a paid occurrence", async () => {
+    f.due.mockResolvedValue([{ id: "free-approval" }, { id: "approval" }]);
+    const free = { ...approval, id: "free-approval", projectId: "free-project" };
+    f.approval.mockResolvedValueOnce(free);
+    f.access.mockImplementation(async (_tx, projectId) => {
+      if (projectId === "free-project")
+        throw new OperationAccessDeniedError({ reason: "activation_required" });
+    });
+    await expect(
+      produceDueRecurringMonitors({ db: prisma, clock: () => now }),
+    ).resolves.toMatchObject({ queued: 1, blocked: 0, skipped: 1 });
+    // The cursor moves to its next slot and stays active, so the schedule resumes on its own
+    // once the account is paid, and a due refused row never holds the head of the batch.
+    expect(f.block).not.toHaveBeenCalled();
+    expect(f.advance).toHaveBeenNthCalledWith(1, expect.anything(), free, now, "skipped", now);
+    expect(f.prepare).toHaveBeenCalledTimes(1);
+    expect(f.execute).toHaveBeenCalledTimes(1);
+  });
+  it("keeps producing other approvals when one request check fails", async () => {
+    f.due.mockResolvedValue([{ id: "broken-approval" }, { id: "approval" }]);
+    f.approval.mockResolvedValueOnce({ ...approval, id: "broken-approval", projectId: "broken" });
+    f.access.mockImplementation(async (_tx, projectId) => {
+      if (projectId === "broken") throw new Error("billing resolution failed");
+    });
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    await expect(
+      produceDueRecurringMonitors({ db: prisma, clock: () => now }),
+    ).resolves.toMatchObject({ queued: 1, blocked: 0 });
+    expect(f.block).not.toHaveBeenCalled();
+    expect(f.prepare).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledTimes(1);
+    error.mockRestore();
+  });
   it("writes the original scheduled command and advances exact issuance in one transaction", async () => {
     expect(await produceRecurringOccurrence("approval", prisma, now)).toBe("queued");
     expect(f.prepare).toHaveBeenCalledWith(f.tx, expect.anything(), approval, "2026-10-12", now);

@@ -201,3 +201,32 @@ it("keeps the keyset page metadata-only, including facets and pin filters", asyn
     if (!sql.includes("COUNT")) expect(sql).toContain("LIMIT");
   }
 });
+
+it.each([
+  {
+    name: "a sub-cent hosted charge as credits",
+    sides: [{ costCents: 0.1, customerCostCents: 0.26 }],
+    cost: { kind: "amount", amount: { unit: { kind: "credits" }, value: "0.2600" } },
+  },
+  {
+    name: "hosted credits beside own-key dollars",
+    sides: [
+      { costCents: 0.5, customerCostCents: 1 },
+      { costCents: 2, customerCostCents: null },
+    ],
+    cost: {
+      kind: "amount",
+      amount: { unit: { kind: "credits" }, value: "1.0000" },
+      additional: { unit: { kind: "currency", code: "USD" }, value: "0.02" },
+    },
+  },
+])("keeps the funding unit of $name in history", async ({ sides, cost }) => {
+  mocks.find.mockResolvedValueOnce([{ ...row, sides }]).mockResolvedValueOnce([]);
+  const page = await readPlaygroundHistory(
+    "project",
+    "user",
+    { cursor: null, filters: [], query: "" },
+    new Date("2026-11-10T12:00:00Z"),
+  );
+  expect(page.groups[0]?.rows[0]?.cost).toMatchObject(cost);
+});

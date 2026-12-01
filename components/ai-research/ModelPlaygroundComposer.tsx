@@ -7,7 +7,8 @@ import { Switch } from "@/components/ui/Switch";
 import { Textarea } from "@/components/ui/Textarea";
 import { useToast } from "@/components/ui/toast-context";
 import type { ModelPlaygroundCopy } from "@/lib/model-playground/composer-copy";
-import { utf8Bytes } from "@/lib/model-playground/schema";
+import { MODEL_PLAYGROUND_LIMITS, utf8Bytes } from "@/lib/model-playground/schema";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { ModelPlaygroundEstimate } from "./ModelPlaygroundEstimate";
 import { ModelPlaygroundRetry } from "./ModelPlaygroundRetry";
@@ -30,6 +31,7 @@ export function ModelPlaygroundComposer({
   markets: readonly ModelPlaygroundChoice[];
 }>) {
   const { showToast } = useToast();
+  const t = useTranslations("projectAiResearch");
   const failureMessage = h.failed
     ? h.failure === "not_dispatched"
       ? copy.runRejected
@@ -39,15 +41,22 @@ export function ModelPlaygroundComposer({
     if (failureMessage) showToast(failureMessage, { severity: "error" });
   }, [failureMessage, showToast]);
   const prompt = h.input.prompt.trim();
-  const promptError = h.form.formState.errors.prompt?.message;
+  const promptFieldError = h.form.formState.errors.prompt;
+  const promptError =
+    promptFieldError?.type === "too_small" ? copy.promptRequired : promptFieldError?.message;
   return (
-    <Card data-model-playground-block="composer">
-      <form className="grid min-w-0 gap-4" onSubmit={h.form.handleSubmit(() => h.run())}>
-        <div className="grid min-w-0 gap-2 text-ui-body" data-form-field>
+    <Card className="p-0" data-model-playground-block="composer">
+      <form className="grid min-w-0 gap-4 pt-4" onSubmit={h.form.handleSubmit(() => h.run())}>
+        <div className="mx-4 grid min-w-0 gap-2 text-ui-body" data-form-field>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <FieldLabel htmlFor="native-model-prompt" label={copy.prompt} help={copy.promptHint} />
             <span className="text-ui-caption tabular-nums text-fg-muted" aria-live="off">
-              {Array.from(prompt).length}/500 · {utf8Bytes(prompt)}/2,000 B
+              {t("modelPlayground.promptCounter", {
+                bytes: utf8Bytes(prompt),
+                byteLimit: MODEL_PLAYGROUND_LIMITS.promptBytes,
+                chars: Array.from(prompt).length,
+                charLimit: MODEL_PLAYGROUND_LIMITS.promptCharacters,
+              })}
             </span>
           </div>
           <Textarea
@@ -64,7 +73,10 @@ export function ModelPlaygroundComposer({
             </p>
           ) : null}
         </div>
-        <div className="flex min-w-0 flex-wrap items-start gap-x-6 gap-y-4" data-composer-controls>
+        <div
+          className="mx-4 flex min-w-0 flex-wrap items-start gap-x-6 gap-y-4"
+          data-composer-controls
+        >
           <FormField className="content-start" label={copy.language}>
             <MenuSelect
               ariaLabel={copy.language}
@@ -109,7 +121,7 @@ export function ModelPlaygroundComposer({
             </div>
           </FormField>
         </div>
-        <div className="grid gap-2 border-t border-border pt-4">
+        <div className="grid min-w-0 gap-2 border-t border-border p-4" data-composer-footer>
           {blockers.map((blocker, index) => (
             <p
               key={`${index}-${blocker}`}

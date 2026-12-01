@@ -58,6 +58,20 @@ describe("SidebarFooter", () => {
 
     expect(container).toBeEmptyDOMElement();
   });
+  it("places the expired account's Free badge above the version in the collapsed rail", () => {
+    render(
+      <SidebarFooter
+        collapsed
+        planStatus={{ kind: "free", href: null }}
+        projectRef="prj_test"
+        showHostedLinks
+        version="0.50.0"
+      />,
+    );
+    const badge = screen.getByRole("link", { name: "Free" });
+    expect(badge).toHaveAttribute("href", "/app/prj_test/settings/billing");
+    expect(badge.nextElementSibling).toBe(screen.getByText("v0.50.0"));
+  });
   it("does not show a trial in self-hosted chrome even when a status was supplied", () => {
     const view = render(
       <SidebarFooter

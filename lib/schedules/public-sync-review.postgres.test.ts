@@ -49,7 +49,8 @@ it("rolls back a data sync change with its review receipt and permits a fresh re
   const project = { where: { id: projectId } };
   const pause = { where: { projectId, kind: "domain_rating" } };
   const audit = { where: { projectId, action: "project.domain_rating.update" } };
-  await db.project.update({ ...project, data: { domainRatingEnabled: false } });
+  const updatedAt = new Date("2026-11-01T00:00:00Z");
+  await db.project.update({ ...project, data: { updatedAt } });
   await db.projectSyncPause.create({ data: { projectId, kind: "domain_rating" } });
   const id = `sync:${projectPublicId}:domain_rating`;
   const command = {
@@ -81,7 +82,7 @@ it("rolls back a data sync change with its review receipt and permits a fresh re
           db.$transaction(async (tx) => {
             await run(tx);
             const inside = await tx.project.findUniqueOrThrow(project);
-            expect(inside.domainRatingEnabled).toBe(true);
+            expect(inside.updatedAt.getTime()).toBeGreaterThan(updatedAt.getTime());
             expect(await tx.projectSyncPause.count(pause)).toBe(0);
             expect(await tx.auditLog.count(audit)).toBe(1);
             throw new Error("Simulated write rollback");
@@ -89,7 +90,7 @@ it("rolls back a data sync change with its review receipt and permits a fresh re
       },
     }),
   ).rejects.toThrow("Simulated write rollback");
-  expect(await db.project.findUniqueOrThrow(project)).toMatchObject({ domainRatingEnabled: false });
+  expect(await db.project.findUniqueOrThrow(project)).toMatchObject({ updatedAt });
   expect(await db.projectSyncPause.count(pause)).toBe(1);
   expect(await db.auditLog.count(audit)).toBe(0);
   expect(await db.scheduleReviewReceipt.count({ where: { projectId } })).toBe(0);
@@ -99,7 +100,9 @@ it("rolls back a data sync change with its review receipt and permits a fresh re
     gate: true,
     review,
   });
-  expect(await db.project.findUniqueOrThrow(project)).toMatchObject({ domainRatingEnabled: true });
+  expect((await db.project.findUniqueOrThrow(project)).updatedAt.getTime()).toBeGreaterThan(
+    updatedAt.getTime(),
+  );
   expect(await db.projectSyncPause.count(pause)).toBe(0);
   expect(await db.auditLog.count(audit)).toBe(1);
   expect(await db.scheduleReviewReceipt.count({ where: { projectId } })).toBe(1);

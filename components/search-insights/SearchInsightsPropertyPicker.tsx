@@ -6,6 +6,7 @@ import type {
   ArchivedSearchInsightsProperty,
   SearchInsightsPropertyOption,
 } from "@/lib/actions/search-insights";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { googlePropertyInsightsFailureMessage } from "@/lib/integrations/google-property-failure";
 import { googleInstallUrl } from "@/lib/providers/analytics/google-install-url";
 import { asProjectRef, searchConsolePath } from "@/lib/routing/app-path";
@@ -109,7 +110,10 @@ export function SearchInsightsPropertyPicker({
     if (option.value === property?.value || selectPending) return;
     startSelectTransition(async () => {
       try {
-        const result = await selectPropertyAction({ projectId, property: option.value });
+        const result = await capacityActionClient(selectPropertyAction)({
+          projectId,
+          property: option.value,
+        });
         if (result.status === "reauth_required") {
           showToast(
             result.failure

@@ -27,6 +27,7 @@ type ScopeNavigationProps = {
 type LocationSelectProps = ScopeNavigationProps & {
   locationOptions: LensLocationOption[];
   triggerClassName?: string;
+  onLocationChange?: (locationId: string | null) => void;
 };
 
 type KeywordsScopeControlsProps = ScopeNavigationProps & {
@@ -97,6 +98,7 @@ export function KeywordsScopeLocationSelect({
   lens,
   locationOptions,
   onQueryNavigation,
+  onLocationChange,
   triggerClassName,
   viewId,
   query,
@@ -109,7 +111,11 @@ export function KeywordsScopeLocationSelect({
       ariaLabel={t("locationScope")}
       leadingIcon={<MapPin weight="regular" className="text-fg-muted" size={13} />}
       menuMinWidth={280}
-      onChange={(value) => go({ ...lens, locationId: value === ALL_LOCATIONS ? null : value })}
+      onChange={(value) => {
+        const locationId = value === ALL_LOCATIONS ? null : value;
+        if (onLocationChange) onLocationChange(locationId);
+        else go({ ...lens, locationId });
+      }}
       options={locationMenuOptions(locationOptions, t)}
       triggerClassName={triggerClassName}
       value={lens.locationId ?? ALL_LOCATIONS}

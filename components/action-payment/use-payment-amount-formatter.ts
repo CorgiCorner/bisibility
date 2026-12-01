@@ -2,7 +2,8 @@
 
 import { useUsageDisplaySettings } from "@/components/metering/use-usage-display-settings";
 import type { PaymentAmount } from "@/lib/action-payment/contract";
-import { formatPaymentAmount } from "@/lib/action-payment/format";
+import { formatPaymentAmount, walletCreditUnits } from "@/lib/action-payment/format";
+import { formatExactCredits } from "@/lib/format/credit-count";
 import { defaultUsageDisplayOptions } from "@/lib/project-usage-display/schema";
 import { useLocale } from "next-intl";
 
@@ -20,7 +21,9 @@ export function usePaymentAmountFormatter() {
       moneyFractionDigits: options.moneyFractionDigits,
       quantityFractionDigits: options.quantityFractionDigits,
     });
-    const exact = formatPaymentAmount(amount, locale);
+    const credits = walletCreditUnits(amount);
+    const exact =
+      credits !== null ? formatExactCredits(credits, locale) : formatPaymentAmount(amount, locale);
     return text === exact ? { text } : { text, title: exact };
   };
 }

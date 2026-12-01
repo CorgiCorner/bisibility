@@ -17,10 +17,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 import { type Resolver, useForm } from "react-hook-form";
 
-export function allocationPolicy(row: ProviderAllocationRow): AllocationInputPolicy {
+export function allocationPolicy(row: ProviderAllocationRow, locale = "en"): AllocationInputPolicy {
   return {
     blank: "unlimited",
-    denomination: row.unit === "cents" ? "dollars" : "native",
+    denomination:
+      row.unit === "customer_cents" ? "credits" : row.unit === "cents" ? "dollars" : "native",
+    locale,
     precision: row.unit === "cents" ? 2 : 0,
     nativePrecision: 0,
     min: "1",
@@ -62,7 +64,7 @@ export function useAllocationForm(
   const nodes = useRef(new Map<string, HTMLInputElement>());
   const resolver: Resolver<ProviderAllocationFormValues> = (values, context, options) => {
     const resolve: Resolver<ProviderAllocationFormValues> = zodResolver(
-      providerAllocationFormSchema([...mounted.current.values()]),
+      providerAllocationFormSchema([...mounted.current.values()], locale),
     );
     return resolve(values, context, options);
   };
@@ -74,6 +76,7 @@ export function useAllocationForm(
   const values = form.watch("limits");
   function validation(message: string | undefined, row: ProviderAllocationRow) {
     if (!message) return undefined;
+    if (message === "creditIncrement") return t("creditIncrement");
     if (row.unit === "customer_cents" && ["positiveUnits", "wholeUnits"].includes(message))
       return t(message === "positiveUnits" ? "positiveBudget" : "invalidBudget");
     if (message === "positiveMoney") return t("positiveBudget");
@@ -82,7 +85,9 @@ export function useAllocationForm(
     if (message !== "tooLarge") return t("invalidDecimal");
     const maximum =
       row.unit !== "cents"
-        ? new Intl.NumberFormat(locale).format(MAX_ALLOCATION_AMOUNT)
+        ? new Intl.NumberFormat(locale).format(
+            MAX_ALLOCATION_AMOUNT * (row.unit === "customer_cents" ? 10 : 1),
+          )
         : new Intl.NumberFormat(locale, {
             style: "currency",
             currency: "USD",
@@ -96,7 +101,7 @@ export function useAllocationForm(
     handleSubmit: (save) => form.handleSubmit(save),
     field: (row) => {
       const name = `limits.${row.id}` as const;
-      const initial = allocationDraftValue(row, allocationPolicy(row));
+      const initial = allocationDraftValue(row, allocationPolicy(row, locale));
       const registration = form.register(name);
       return {
         name,

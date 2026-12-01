@@ -60,7 +60,9 @@ export function initializePageFixture(
     captured.reportOptions = pageReportOptions(actor.id);
     return captured.reportOptions;
   });
+  mocks.readMonitoringAccountBlocks.mockResolvedValue([]);
   mocks.getCheckHealth.mockResolvedValue({ budget: {}, providerConnected: true });
+  mocks.readCookie.mockReturnValue(undefined);
   mocks.getKeywordCount.mockResolvedValue(9);
   mocks.getRankCheckRunCount.mockResolvedValue(25);
   mocks.getKeywordDefaultMarket.mockResolvedValue({
@@ -74,7 +76,11 @@ export function initializePageFixture(
   mocks.getRankTrackerGroupedList.mockImplementation(async ({ query }) => pageGroupedList(query));
   mocks.getRankTrackerKeywordList.mockImplementation(async ({ query }) => pageFlatList(query));
   mocks.getKeywordTagSuggestions.mockResolvedValue([]);
-  mocks.loadRankTrackerCostContext.mockResolvedValue({ costPerCheckCents: 1, spentCents: 3900 });
+  mocks.loadRankTrackerCostContext.mockResolvedValue({
+    costPerCheckCents: 1,
+    providerId: "dataforseo",
+    spentCents: 3900,
+  });
   mocks.getProjectMarkets.mockResolvedValue({
     markets: [],
     maxMarkets: 5,

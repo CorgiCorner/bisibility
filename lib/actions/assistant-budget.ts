@@ -9,10 +9,11 @@ import {
 import { recordAppAction } from "@/lib/activity/app-mutation";
 import { setAssistantProjectLimit } from "@/lib/assistant/funding-extension";
 import { prisma } from "@/lib/db/prisma";
+import { isExactCreditCapCents } from "@/lib/format/credit-count";
 import { z } from "zod";
 
 const schema = z.object({
-  capCents: z.number().int().positive().max(100_000_000).nullable(),
+  capCents: z.number().positive().max(100_000_000).refine(isExactCreditCapCents).nullable(),
   projectId: z.string().trim().min(1).max(120),
 });
 

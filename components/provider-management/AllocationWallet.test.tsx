@@ -25,7 +25,7 @@ it("shows the account wallet once across provider connections without summing or
       messages: { ...integrationsFeatureTestMessages, ...usageSettingsFeatureTestMessages },
     },
   );
-  expect(screen.getAllByText("239")).toHaveLength(1);
+  expect(screen.getAllByText("2,390 credits")).toHaveLength(1);
   expect(screen.queryByText("Measured")).toBeNull();
   expect(screen.queryByText("478")).toBeNull();
   expect(rows).toEqual(original);
@@ -44,7 +44,7 @@ it("does not let an unavailable first provider row hide a later verified account
       messages: { ...integrationsFeatureTestMessages, ...usageSettingsFeatureTestMessages },
     },
   );
-  expect(screen.getAllByText("123")).toHaveLength(1);
+  expect(screen.getAllByText("1,230 credits")).toHaveLength(1);
 });
 
 it.each([null, "not-a-date"])(
@@ -60,6 +60,6 @@ it.each([null, "not-a-date"])(
         messages: { ...integrationsFeatureTestMessages, ...usageSettingsFeatureTestMessages },
       },
     );
-    expect(screen.queryByText("239")).toBeNull();
+    expect(screen.queryByText("2,390 credits")).toBeNull();
   },
 );

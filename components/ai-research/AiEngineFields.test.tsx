@@ -152,8 +152,9 @@ describe("prompt engine picker", () => {
     fireEvent.change(screen.getByLabelText("brand"), { target: { value: "Example" } });
     fireEvent.change(screen.getByLabelText("prompt"), { target: { value: "Which tools?" } });
     fireEvent.click(screen.getByText("advanced"));
-    expect(screen.getByLabelText("costCap")).toHaveValue(0.6);
-    fireEvent.change(screen.getByLabelText("costCap"), { target: { value: "0.75" } });
+    // The 60-cent default reads as 600 credits; 750 credits are a 75-cent cap.
+    expect(screen.getByLabelText("creditCostCap")).toHaveValue("600");
+    fireEvent.change(screen.getByLabelText("creditCostCap"), { target: { value: "750" } });
     await submit(analyze);
     expect(analyze.mock.calls[0][2].max_cost_cents).toBe(75);
     await waitFor(() => expect(screen.getByRole("button", { name: /^runAnalysis/ })).toBeEnabled());

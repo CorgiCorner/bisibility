@@ -1,5 +1,6 @@
 import {
   itemStatusChipPresentation,
+  rankRunStatusKeyChipPresentation,
   runStatusChipPresentation,
 } from "@/components/ui/status-chip-mapping";
 import { formatMeasuredPaymentAmount, formatPaymentAmount } from "@/lib/action-payment/format";
@@ -38,6 +39,7 @@ function elapsedValue(
 }
 
 export function createRunPageSummaryLabels({
+  allTargetsUnconfirmed,
   currentRun,
   dateDisplay,
   locale,
@@ -46,6 +48,7 @@ export function createRunPageSummaryLabels({
   statusT,
   t,
 }: Readonly<{
+  allTargetsUnconfirmed: boolean;
   currentRun: RunPageData;
   dateDisplay: DateDisplayContext;
   locale: string;
@@ -218,6 +221,10 @@ export function createRunPageSummaryLabels({
         run.outcome,
         run.blockedReason,
       );
+      if (presentation.messageKey === "failed" && allTargetsUnconfirmed) {
+        const { tone } = rankRunStatusKeyChipPresentation("not_confirmed");
+        return { label: t("summary.resultNotConfirmed"), tone };
+      }
       return { ...presentation, label: statusT(presentation.messageKey) };
     },
     selected: (count) => t("summary.selected", { count }),

@@ -64,9 +64,14 @@ export async function captureRecoveryCandidate(
       });
       continue;
     }
-    const task = await tx.queuedRankCheckTask.findUnique({
-      where: { rankCheckId },
-    });
+    const linked = attempt.operation.providerDispatchIdentity?.queuedTaskId;
+    const linkedTask = linked
+      ? await tx.queuedRankCheckTask.findUnique({ where: { id: linked } })
+      : null;
+    const task =
+      linkedTask?.rankCheckId === rankCheckId
+        ? linkedTask
+        : await tx.queuedRankCheckTask.findFirst({ where: { rankCheckId, readOrdinal: 1 } });
     const data = {
       ...(input.stopReason ? { stopReason: input.stopReason } : {}),
       ...(input.pollingStopped ? { pollingStoppedAt: now } : {}),
@@ -179,7 +184,8 @@ export async function acknowledgeQueuedRankAttempt(tx: Prisma.TransactionClient,
   const task = await tx.queuedRankCheckTask.findUnique({
     where: { id: taskId },
   });
-  if (!task || !["completed", "failed", "deferred"].includes(task.state)) return;
+  if (!task || !["awaiting_second_read", "completed", "failed", "deferred"].includes(task.state))
+    return;
   const scope = providerRecoveryScope();
   await tx.meteringPaidAttemptContext.updateMany({
     where: {

@@ -2,6 +2,8 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { fetchPublicDocument } from "@/lib/expected-url/public-document-fetch";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { syncPauseSelection } from "@/lib/schedules/sync-pauses";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { emitSignal } from "@/lib/signals/emit";
@@ -29,7 +31,7 @@ type ResolvedSitemap = {
 export type SyncSitemapForProjectResult =
   | {
       projectId: string;
-      reason: "missing_domain" | "monitor_disabled" | "project_not_found";
+      reason: "missing_domain" | "monitor_disabled" | "project_not_found" | "activation_required";
       status: "skipped";
     }
   | {
@@ -90,7 +92,8 @@ function warnIfTruncated(projectId: string, sitemap: ResolvedSitemap) {
   });
 }
 
-async function resolveSitemap(sitemapUrl: string): Promise<ResolvedSitemap> {
+async function resolveSitemap(projectId: string, sitemapUrl: string): Promise<ResolvedSitemap> {
+  await assertRequestAccess(projectId);
   const document = await fetchSitemapXml(sitemapUrl);
   const root = parseSitemapXml(document.body);
   if (root.kind === "unknown") {
@@ -119,6 +122,7 @@ async function resolveSitemap(sitemapUrl: string): Promise<ResolvedSitemap> {
       break;
     }
 
+    await assertRequestAccess(projectId);
     const child = parseSitemapXml(
       (await fetchSitemapXml(resolveChildUrl(childUrl, document.url))).body,
       {
@@ -177,7 +181,13 @@ export async function syncSitemapForProject(
   const projectDomain = trackedProjectDomain(project.domain);
   if (!projectDomain) return { projectId: project.id, reason: "missing_domain", status: "skipped" };
 
-  const sitemap = await resolveSitemap(sitemapUrlForDomain(projectDomain));
+  const sitemap = await resolveSitemap(project.id, sitemapUrlForDomain(projectDomain)).catch(
+    (error: unknown) => {
+      if (isActivationRequiredError(error)) return null;
+      throw error;
+    },
+  );
+  if (!sitemap) return { projectId: project.id, reason: "activation_required", status: "skipped" };
   warnIfTruncated(project.id, sitemap);
   const latest = await prisma.sitemapSnapshot.findFirst({
     orderBy: { fetchedAt: "desc" },

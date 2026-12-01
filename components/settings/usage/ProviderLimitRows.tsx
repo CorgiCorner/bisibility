@@ -50,6 +50,18 @@ export function useLimitText(): {
       .filter(Boolean)
       .join(" ");
   };
+  // Headroom in Credits rounds down; native units keep the caller's provider wording.
+  const left = (value: Figure | "unlimited", unit: LimitUnit = p.unit) => {
+    const figure = knownFigure(value);
+    if (!figure) return t("unknown");
+    const credits = figure.unit === "customer_cents";
+    return [
+      p.remainingFigure(figure) ?? t("unknown"),
+      credits ? p.remainingUnit(figure.unit, figure.text) : unit(figure.unit, figure.text),
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
   const capped = (row: ProjectBudgetRow) => knownFigure(row.limit) !== null;
   // Proved own usage whose amount is still partly an admission estimate, never a lower bound.
   const estimated = (row: ProjectBudgetRow) => knownFigure(row.used)?.certainty === "estimated";
@@ -76,7 +88,7 @@ export function useLimitText(): {
               : capped(row)
                 ? [
                     row.level === "warning" ? t("nearLimit") : null,
-                    t("left", { amount: amount(row.remaining, unit) }),
+                    t("left", { amount: left(row.remaining, unit) }),
                   ]
                     .filter(Boolean)
                     .join(" · ")

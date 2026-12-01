@@ -89,6 +89,8 @@ vi.mock("@/components/assistant/useAssistantConversation", () => ({
 
 beforeEach(() => {
   conversation.config.data.enabled = true;
+  const byok = conversation.config.data.funding[0];
+  Object.assign(byok, { available: false, reason: "byok_missing", credential: null });
   conversation.config.refetch.mockReset();
   conversation.config.refetch.mockResolvedValue({ data: conversation.config.data, isError: false });
   showToast.mockClear();
@@ -193,6 +195,21 @@ it("shows three setup steps instead of a disabled composer when unconfigured", a
   );
   await userEvent.click(screen.getByRole("button", { name: "startAction" }));
   expect(conversation.config.refetch).toHaveBeenCalledTimes(1);
+});
+
+it("points to administrator setup when the provider is already connected", async () => {
+  conversation.config.data.enabled = false;
+  Object.assign(conversation.config.data.funding[0], {
+    reason: "not_configured",
+    credential: { id: "project-key", last4: "1234", status: "active" },
+  });
+  render(<AssistantPanel close={() => undefined} open project="prj_test" />);
+  expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  expect(screen.getByRole("heading", { name: "providerConnected" })).toBeVisible();
+  expect(screen.queryByRole("link", { name: "connectAction" })).toBeNull();
+  expect(screen.getByText("description")).toBeVisible();
+  await userEvent.click(screen.getByRole("button", { name: "startAction" }));
+  expect(showToast).toHaveBeenCalledWith("setup.description", { severity: "warning" });
 });
 
 it.each(["ready", "notReady", "checkFailed"] as const)(

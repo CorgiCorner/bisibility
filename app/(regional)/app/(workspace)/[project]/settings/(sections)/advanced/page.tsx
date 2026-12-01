@@ -4,6 +4,7 @@ import { AdvancedSettingsContent } from "@/components/settings/advanced/Advanced
 import { SettingsShell } from "@/components/settings/shell/SettingsShell";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
+import { setRestoreAlteredSerpResults } from "@/lib/actions/altered-results";
 import { exportCloudImportPackage } from "@/lib/actions/cloud";
 import {
   cancelMigration,
@@ -34,6 +35,8 @@ export default async function AdvancedSettingsPage({
   const canManageMigration = canProjectAction(role, "manage", "project");
   const canDeleteProject =
     access.project.writeMode === "active" && canProjectAction(role, "delete", "project");
+  const canRestoreAlteredResults =
+    access.project.writeMode === "active" && canProjectAction(role, "update", "project", "owner");
   const canReadAudit = canReadProjectAudit(role);
   const deployment = deploymentMode();
   const audit = canReadAudit ? await getAuditLogView(access.project.publicId) : null;
@@ -70,6 +73,8 @@ export default async function AdvancedSettingsPage({
             auditEntries={audit?.authorized ? audit.entries.slice(0, 5) : null}
             canDeleteProject={canDeleteProject}
             canManageMigration={canManageMigration}
+            canRestoreAlteredResults={canRestoreAlteredResults}
+            updateAlteredResults={setRestoreAlteredSerpResults}
             defaultMigrationTargetOrigin={
               deployment === "self-host" ? configuredMigrationTargetOrigin() : undefined
             }
@@ -78,6 +83,7 @@ export default async function AdvancedSettingsPage({
               domain: trackedProjectDomain(access.project.domain) ?? "",
               name: access.project.name,
               projectId: access.project.publicId,
+              restoreAlteredSerpResults: access.project.restoreAlteredSerpResults !== false,
               writeMode: access.project.writeMode,
             }}
           />

@@ -137,7 +137,7 @@ describe("RunPage", () => {
   it("implements a skipped filter with reasons", async () => {
     const user = userEvent.setup();
     renderPage();
-    await user.click(screen.getByRole("button", { name: "6 skipped or blocked" }));
+    await user.click(screen.getByRole("button", { name: "Show 6 targets that need review" }));
     expect(screen.getByText("Paused target - resumes when you unpause it")).toBeInTheDocument();
     expect(screen.getByText("Off-catalog language and location pair")).toBeInTheDocument();
   });

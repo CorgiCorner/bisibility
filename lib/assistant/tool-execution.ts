@@ -3,11 +3,12 @@ import type { NativeSessionPrincipal } from "@/lib/api/native-session";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { scheduleToolScope } from "@/lib/mcp/schedule-tool-scope";
 import { mcpToolRestCall } from "@/lib/mcp/tools";
 import { assistantReadOnly } from "./read-only";
 import { AssistantApprovalError } from "./tool-approval";
 import { assistantArgsHash, bindAssistantToolArgs } from "./tool-arguments";
-import { dispatchBoundRestCall } from "./tool-dispatch";
+import { dispatchBoundRestCall, dispatchBoundScheduleTool } from "./tool-dispatch";
 import { assistantToolHasCostCeiling, findAssistantTool } from "./tool-policy";
 import { assistantTransaction } from "./transaction";
 
@@ -58,8 +59,9 @@ export async function executeApprovedAssistantTool(
       tool.category === "excluded"
     )
       throw new AssistantApprovalError("permission_denied");
-    const rest = mcpToolRestCall(call.toolName, args);
-    if (tool.category === "paid" && assistantToolHasCostCeiling(tool.tool)) {
+    const scheduleScope = scheduleToolScope(call.toolName, args);
+    const rest = scheduleScope ? null : mcpToolRestCall(call.toolName, args);
+    if (rest && tool.category === "paid" && assistantToolHasCostCeiling(tool.tool)) {
       const query = new URL(`https://assistant.local${rest.path}`).searchParams.get(
         "max_cost_cents",
       );
@@ -85,15 +87,17 @@ export async function executeApprovedAssistantTool(
       data: { status: "running" },
     });
     if (changed.count !== 1) throw new AssistantApprovalError("approval_conflict");
-    return { call, project, rest };
+    return rest ? { call, project, rest } : { call, project, scheduleArgs: args };
   });
   try {
-    const result = await dispatchBoundRestCall(
-      claimed.rest,
-      principal,
-      claimed.project.publicId,
-      callId,
-    );
+    const result = claimed.scheduleArgs
+      ? await dispatchBoundScheduleTool(
+          claimed.call.toolName,
+          claimed.scheduleArgs,
+          principal,
+          callId,
+        )
+      : await dispatchBoundRestCall(claimed.rest, principal, claimed.project.publicId, callId);
     const status = result.ok ? "completed" : result.status >= 500 ? "unknown" : "failed";
     await assistantTransaction(async (tx) => {
       const updated = await tx.assistantToolCall.updateMany({

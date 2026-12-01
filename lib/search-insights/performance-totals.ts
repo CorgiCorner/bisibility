@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { createGscSearchAnalyticsSession } from "@/lib/providers/analytics/gsc-search-analytics";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { getWindowTotals } from "@/lib/search-insights/queries/kpis";
@@ -91,6 +92,8 @@ export async function readPerformanceTotals(input: PerformanceTotalsInput) {
     };
   }
   // At most 732 inclusive days fit below the 1000-row cap: date is the only dimension.
+  await assertRequestAccess(input.projectId);
+  input.signal?.throwIfAborted();
   const session = await createGscSearchAnalyticsSession(input.credentials, input.signal);
   const envelope = await session.fetchEnvelope({
     dimensions: ["date"],

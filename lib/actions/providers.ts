@@ -17,6 +17,9 @@ import {
   setProviderSettings,
 } from "@/lib/api/provider-service";
 import { testProviderConnection } from "@/lib/api/provider-test-service";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
+import { withCapacityFailure } from "@/lib/capacity/action";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import {
   cancelPendingGoogleOAuth,
   completePendingGooglePropertySelection,
@@ -95,23 +98,25 @@ async function persistSelectedSearchSyncSettings(
 }
 
 export async function completeGooglePropertySelection(input: unknown) {
-  const data = parseActionInput(googlePropertySelectionSchema, input);
-  let committedActor: Parameters<typeof recordAppAction>[0] = null;
-  try {
-    if ((await getPendingGoogleOAuthProvider(data.projectId)) === "gsc") {
-      await persistSelectedSearchSyncSettings(data, (actor) => {
-        committedActor = actor;
-      });
+  return withCapacityFailure(async () => {
+    const data = parseActionInput(googlePropertySelectionSchema, input);
+    let committedActor: Parameters<typeof recordAppAction>[0] = null;
+    try {
+      if ((await getPendingGoogleOAuthProvider(data.projectId)) === "gsc") {
+        await persistSelectedSearchSyncSettings(data, (actor) => {
+          committedActor = actor;
+        });
+      }
+      return await completePendingGooglePropertySelection(
+        { projectId: data.projectId, property: data.property },
+        (actor) => {
+          committedActor = actor;
+        },
+      );
+    } finally {
+      if (committedActor) recordAppAction(committedActor);
     }
-    return await completePendingGooglePropertySelection(
-      { projectId: data.projectId, property: data.property },
-      (actor) => {
-        committedActor = actor;
-      },
-    );
-  } finally {
-    if (committedActor) recordAppAction(committedActor);
-  }
+  });
 }
 
 export async function cancelGooglePropertySelection(input: unknown) {
@@ -153,54 +158,63 @@ export async function loadStoredGoogleProperties(input: unknown) {
 }
 
 export async function saveStoredGoogleProperty(input: unknown) {
-  const data = parseActionInput(storedGooglePropertySaveSchema, input);
-  const { actor, scope } = await providerScope(data.projectId);
-  let committed = false;
-  try {
-    if (data.provider === "gsc")
-      await persistSelectedSearchSyncSettings(data, () => {
-        committed = true;
-      });
-    const result = await saveStoredGooglePropertyService(
-      {
-        actorId: scope.actorId,
-        projectId: scope.projectId,
-        property: data.property,
-        provider: data.provider,
-      },
-      () => {
-        committed = true;
-      },
-    );
-    committed ||= result.status === "saved";
-    if (result.status === "saved") revalidateProviderViews();
-    return result;
-  } finally {
-    if (committed) recordAppAction(actor);
-  }
+  return withCapacityFailure(async () => {
+    const data = parseActionInput(storedGooglePropertySaveSchema, input);
+    const { actor, scope } = await providerScope(data.projectId);
+    let committed = false;
+    try {
+      if (data.provider === "gsc")
+        await persistSelectedSearchSyncSettings(data, () => {
+          committed = true;
+        });
+      const result = await saveStoredGooglePropertyService(
+        {
+          actorId: scope.actorId,
+          projectId: scope.projectId,
+          property: data.property,
+          provider: data.provider,
+        },
+        () => {
+          committed = true;
+        },
+      );
+      committed ||= result.status === "saved";
+      if (result.status === "saved") revalidateProviderViews();
+      return result;
+    } finally {
+      if (committed) recordAppAction(actor);
+    }
+  });
 }
 
 export async function connectProvider(input: unknown) {
-  const data = parseActionInput(connectProviderActionSchema, input);
-  const { actor, scope } = await providerScope(data.projectId);
-  await connectProviderConnection(data, scope, {}, () => recordAppAction(actor));
-  revalidateProviderViews();
-  const surface = await readAnalyticsSurfaceFromHeaders();
-  if (surface) {
-    await trackServerEvent("provider_connected", {
-      consent: await readConsentFromCookies(),
-      userId: scope.actorId ?? undefined,
-      properties: { provider: data.providerId, surface },
-    });
-  }
+  return withCapacityFailure(async () => {
+    const data = parseActionInput(connectProviderActionSchema, input);
+    const { actor, scope } = await providerScope(data.projectId);
+    await connectProviderConnection(data, scope, {}, () => recordAppAction(actor));
+    revalidateProviderViews();
+    const surface = await readAnalyticsSurfaceFromHeaders();
+    if (surface) {
+      await trackServerEvent("provider_connected", {
+        consent: await readConsentFromCookies(),
+        userId: scope.actorId ?? undefined,
+        properties: { provider: data.providerId, surface },
+      });
+    }
 
-  return providerMutationSuccess;
+    return providerMutationSuccess;
+  });
 }
 
 export async function testConnection(input: unknown) {
   const data = parseActionInput(testProviderConnectionSchema, input);
   const { actor, scope } = await providerScope(data.projectId);
-  const result = await testProviderConnection(data, scope);
+  const result = await testProviderConnection(data, scope).catch((error: unknown) => {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return { ok: false as const, message: ACTIVATION_REQUIRED_DETAIL, reason: error.reason };
+    throw error;
+  });
+  if ("reason" in result) return result;
   if (result.ok) recordAppAction(actor);
   await trackServerEvent("provider_connection_tested", {
     consent: await readConsentFromCookies(),

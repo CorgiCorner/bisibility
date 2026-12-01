@@ -4,10 +4,13 @@ import { queuedRankCheckBatchWorkflow } from "./queued-rank-check-workflow";
 const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   continueAsNew: vi.fn(),
+  finalizeSecond: vi.fn(),
   inspect: vi.fn(),
+  patched: vi.fn(() => false),
   persist: vi.fn(),
   persistRefusal: vi.fn(),
   prepare: vi.fn(),
+  prepareSecond: vi.fn(),
   progress: vi.fn(),
   proxies: [] as unknown[],
   sleep: vi.fn(),
@@ -20,6 +23,7 @@ vi.mock("@temporalio/workflow", () => ({
   CancellationScope: { nonCancellable: (operation: () => unknown) => operation() },
   continueAsNew: mocks.continueAsNew,
   isCancellation: vi.fn(() => false),
+  patched: mocks.patched,
   proxyActivities: vi.fn((options) => {
     mocks.proxies.push(options);
     if (options.startToCloseTimeout === "6 minutes") {
@@ -33,7 +37,9 @@ vi.mock("@temporalio/workflow", () => ({
     }
     return {
       authorizeQueuedRankCheckBatchActivity: mocks.authorize,
+      finalizeAwaitingQueuedReadsActivity: mocks.finalizeSecond,
       prepareQueuedRankCheckBatchActivity: mocks.prepare,
+      prepareQueuedSecondReadsActivity: mocks.prepareSecond,
       queuedRankCheckBatchProgressActivity: mocks.progress,
       persistQueuedRefusalActivity: mocks.persistRefusal,
       timeoutQueuedRankCheckBatchActivity: mocks.timeout,
@@ -90,6 +96,17 @@ describe("queuedRankCheckBatchWorkflow", () => {
       terminal: 0,
     });
     mocks.persist.mockResolvedValue({
+      completed: 2,
+      failed: 0,
+      pending: 0,
+      state: "completed",
+    });
+    mocks.patched.mockReturnValue(false);
+    mocks.prepareSecond.mockResolvedValue({
+      childBatchId: "batch_2",
+      startedAt: "2026-07-29T00:05:00.000Z",
+    });
+    mocks.finalizeSecond.mockResolvedValue({
       completed: 2,
       failed: 0,
       pending: 0,
@@ -556,6 +573,80 @@ describe("queuedRankCheckBatchWorkflow", () => {
           (options as { startToCloseTimeout?: string }).startToCloseTimeout === "6 minutes",
       ),
     ).toBe(true);
+  });
+
+  it("does not start a second read when the workflow patch is absent", async () => {
+    mocks.persist.mockResolvedValue({
+      awaitingSecondRead: 1,
+      completed: 0,
+      failed: 0,
+      pending: 0,
+      state: "ready",
+    });
+
+    await queuedRankCheckBatchWorkflow(input);
+
+    expect(mocks.prepareSecond).not.toHaveBeenCalled();
+    expect(mocks.persist).toHaveBeenCalledWith({
+      batchId: "batch_1",
+      deadlineAt: "2026-07-29T00:15:00.000Z",
+    });
+  });
+
+  it("prepares one child batch when the patch is on and a first read is held", async () => {
+    mocks.patched.mockReturnValue(true);
+    mocks.prepare.mockResolvedValue({
+      batchId: "batch_1",
+      maxQueueAgeSeconds: 900,
+      pollIntervalSeconds: 15,
+      secondReadAllowed: true,
+      startedAt: "2026-07-29T00:00:00.000Z",
+      state: "prepared",
+    });
+    mocks.persist.mockResolvedValue({
+      awaitingSecondRead: 1,
+      completed: 1,
+      failed: 0,
+      pending: 0,
+      state: "ready",
+    });
+
+    await queuedRankCheckBatchWorkflow(input);
+
+    expect(mocks.persist).toHaveBeenCalledWith({
+      batchId: "batch_1",
+      deadlineAt: "2026-07-29T00:15:00.000Z",
+      secondRead: true,
+    });
+    expect(mocks.prepareSecond).toHaveBeenCalledWith({ batchId: "batch_1" });
+    expect(mocks.finalizeSecond).toHaveBeenCalledWith({ batchId: "batch_1" });
+  });
+
+  it("stays on one read after continue-as-new when the batch was not marked", async () => {
+    mocks.patched.mockReturnValue(true);
+    mocks.prepare.mockResolvedValue({
+      batchId: "batch_1",
+      maxQueueAgeSeconds: 900,
+      pollIntervalSeconds: 15,
+      secondReadAllowed: true,
+      startedAt: "2026-07-29T00:00:00.000Z",
+      state: "submitted",
+    });
+    mocks.persist.mockResolvedValue({
+      awaitingSecondRead: 1,
+      completed: 0,
+      failed: 0,
+      pending: 0,
+      state: "ready",
+    });
+
+    await queuedRankCheckBatchWorkflow({ ...input, batchId: "batch_1", polls: 20 });
+
+    expect(mocks.prepareSecond).not.toHaveBeenCalled();
+    expect(mocks.persist).toHaveBeenCalledWith({
+      batchId: "batch_1",
+      deadlineAt: "2026-07-29T00:15:00.000Z",
+    });
   });
 
   it("configures result activities for heartbeat-delivered cancellation", () => {

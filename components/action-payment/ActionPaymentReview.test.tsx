@@ -34,9 +34,28 @@ describe("action payment presentation", () => {
       />,
     );
     expect(screen.getByText("≈ 4 tokens")).toBeInTheDocument();
+    expect(screen.queryByText(/final charge is settled/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Available:/)).not.toBeInTheDocument();
     expect(screen.queryByText(/\$/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start" })).toBeEnabled();
+  });
+
+  it("states that a Credits price settles after the provider responds", () => {
+    const quote = paymentQuote();
+    quote.option = { ...quote.option, fundingSource: "platform" };
+    render(
+      <ActionPaymentReview
+        {...handlers}
+        loading={false}
+        failed={false}
+        items={[{ key: "seed", label: "seed", quote, options: [quote.option] }]}
+      />,
+    );
+    expect(
+      screen.getByText(
+        "The amount is an estimate. The final charge is settled after the provider responds, can be higher or lower, and appears with a delay.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("renders retained receipt rather than current route and keeps unknown charge explicit", () => {

@@ -8,7 +8,7 @@ import { KeywordsGridNotices } from "./KeywordsGridNotices";
 import type { KeywordsGridProps } from "./keywords-grid-types";
 import { MarketRunSliceStatus } from "./MarketRunSliceStatus";
 
-type Props = Pick<KeywordsGridProps, "deepLinkRunId" | "checkHealth" | "projectId"> & {
+type Props = Pick<KeywordsGridProps, "deepLinkRunId" | "projectId"> & {
   emptyRankCheckStates: KeywordCheckState[];
   marketScope?: MarketScope | null;
 };
@@ -32,11 +32,7 @@ export function KeywordsGridNoticeBlock(props: Props) {
           runId={props.deepLinkRunId}
         />
       ) : null}
-      <KeywordsGridNotices
-        checkHealth={props.checkHealth}
-        checkStates={props.emptyRankCheckStates}
-        projectId={props.projectId}
-      />
+      <KeywordsGridNotices checkStates={props.emptyRankCheckStates} projectId={props.projectId} />
     </>
   );
 }

@@ -4,6 +4,7 @@
       "add": "追加",
       "addKeyword": "キーワードを追加",
       "allTags": "すべてのタグ",
+      "createTag": "タグを作成",
       "dateRangeAriaLabel": "日付範囲",
       "last28Days": "過去28日間",
       "last7Days": "過去7日間",
@@ -32,6 +33,7 @@
       "tooltipMore": "他{count, number}件"
     },
     "organicConversions": {
+      "definition": "自然検索からの訪問が登録や購入などの成果につながったページを確認できます。",
       "conversions": "コンバージョン",
       "deltaNew": "新規",
       "deltaUnchanged": "変化なし",
@@ -42,6 +44,7 @@
       "unavailable": "コンバージョンを読み取れませんでした。"
     },
     "seoCost": {
+      "definition": "今月のプロバイダー利用料と、サブスクリプションなどのSEO費用のうち、このプロジェクトの負担分を確認できます。",
       "empty": "今月のコストは記録されていません。",
       "openUsage": "使用状況を開く",
       "split": "操作 {operations} · サブスクリプション {subscriptions} · 単発 {oneOff}",

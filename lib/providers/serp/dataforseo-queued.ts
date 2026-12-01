@@ -35,6 +35,8 @@ export type DataForSeoQueuedTaskInput = {
   keyword: string;
   location: SerpRankLocation;
   stopOnMatch: boolean;
+  /** False omits `resolve_poisoned_results`. Absent keeps the project default of on. */
+  restoreAlteredSerpResults?: boolean;
   tag?: string;
 };
 

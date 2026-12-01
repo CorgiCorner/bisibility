@@ -31,7 +31,6 @@ type SavedKeywordsTableColumnsOptions = {
     intent: string;
     intentLabel: (intent: SavedKeywordRow["intent"]) => string;
     keyword: string;
-    researchFallback: string;
     relativePast: (fact: RelativePastFact) => string;
     saved: string;
     snapshotStale: string;
@@ -132,12 +131,15 @@ export function savedKeywordsTableColumns({
       size: 88,
     },
     {
-      cell: ({ row }) => (
-        <Sparkline
-          ariaLabel={labels.volumeTrend({ keyword: row.original.text })}
-          data={chronologicalTrend(row.original.trend).map((point) => point.searchVolume)}
-        />
-      ),
+      cell: ({ row }) =>
+        row.original.trend.some((point) => point.searchVolume !== null) ? (
+          <Sparkline
+            ariaLabel={labels.volumeTrend({ keyword: row.original.text })}
+            data={chronologicalTrend(row.original.trend).map((point) => point.searchVolume)}
+          />
+        ) : (
+          "-"
+        ),
       header: labels.trend,
       id: "trend",
       meta: { sortable: false, title: labels.trend },
@@ -175,19 +177,22 @@ export function savedKeywordsTableColumns({
     },
     {
       accessorKey: "sourceSeed",
-      cell: ({ row }) => (
-        <Link
-          aria-label={labels.sourceAria({
-            location: row.original.location,
-            source: row.original.sourceSeed ?? labels.researchFallback,
-          })}
-          className="inline-block max-w-full truncate rounded bg-bg-sunken px-1.5 py-0.5 font-sans tabular-nums text-[10px] text-fg-muted hover:text-accent-text"
-          href={savedKeywordResearchHref(projectRef, row.original)}
-          onClick={(event) => event.stopPropagation()}
-        >
-          {row.original.sourceSeed ?? labels.researchFallback} / {row.original.location}
-        </Link>
-      ),
+      cell: ({ row }) =>
+        row.original.sourceSeed ? (
+          <Link
+            aria-label={labels.sourceAria({
+              location: row.original.location,
+              source: row.original.sourceSeed,
+            })}
+            className="inline-block max-w-full truncate rounded bg-bg-sunken px-1.5 py-0.5 font-sans tabular-nums text-[10px] text-fg-muted hover:text-accent-text"
+            href={savedKeywordResearchHref(projectRef, row.original)}
+            onClick={(event) => event.stopPropagation()}
+          >
+            {row.original.sourceSeed} / {row.original.location}
+          </Link>
+        ) : (
+          <span className="text-ui-caption text-fg-muted">{row.original.location}</span>
+        ),
       header: labels.source,
       id: "source",
       meta: { title: labels.source },

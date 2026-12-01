@@ -1,8 +1,11 @@
 "use server";
 import { recordAppAction } from "@/lib/activity/app-mutation";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
+import { withCapacityFailure } from "@/lib/capacity/action";
 import { prisma } from "@/lib/db/prisma";
 import type { GooglePropertyFailure } from "@/lib/integrations/google-property-failure";
 import type { GooglePropertyOption } from "@/lib/integrations/types";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import {
   loadStoredGoogleProperties,
   saveStoredGoogleProperty,
@@ -59,6 +62,7 @@ export type ArchivedSearchInsightsProperty = SearchInsightsProperty & {
 };
 
 export type SearchInsightsPropertiesResult = {
+  reason?: "activation_required";
   failure?: GooglePropertyFailure;
   archived: readonly ArchivedSearchInsightsProperty[];
   error?: string;
@@ -126,6 +130,7 @@ export async function loadSearchInsightsProperties(
     archived: archived.filter((property) => property !== null),
     ...(setup.error ? { error: setup.error } : {}),
     ...(setup.failure ? { failure: setup.failure } : {}),
+    ...(setup.reason ? { reason: setup.reason } : {}),
     properties: setup.properties.map((option) => propertyOption(option)),
     ...(setup.requiresReauth ? { requiresReauth: true } : {}),
     ...(setup.preferredProperty ? { selected: setup.preferredProperty } : {}),
@@ -133,23 +138,25 @@ export async function loadSearchInsightsProperties(
 }
 
 export async function selectSearchInsightsProperty(input: unknown) {
-  const data = parseActionInput(selectPropertySchema, input);
-  const actor = await getActionActor();
-  const project = await requireProjectScope(actor, "manage", data.projectId, {
-    type: "provider_connection",
-  });
-  const result = await saveStoredGoogleProperty(
-    {
-      actorId: actor.id,
-      projectId: project.id,
-      property: data.property,
-      provider: SOURCE,
-    },
-    () => recordAppAction(actor),
-  );
-  if (result.status !== "failed") revalidatePath(MODULE_ROUTE, "page");
+  return withCapacityFailure(async () => {
+    const data = parseActionInput(selectPropertySchema, input);
+    const actor = await getActionActor();
+    const project = await requireProjectScope(actor, "manage", data.projectId, {
+      type: "provider_connection",
+    });
+    const result = await saveStoredGoogleProperty(
+      {
+        actorId: actor.id,
+        projectId: project.id,
+        property: data.property,
+        provider: SOURCE,
+      },
+      () => recordAppAction(actor),
+    );
+    if (result.status !== "failed") revalidatePath(MODULE_ROUTE, "page");
 
-  return result;
+    return result;
+  });
 }
 
 export async function syncSearchInsightsNow(input: unknown) {
@@ -170,7 +177,9 @@ export async function loadSearchInsightsImportFacts(input: unknown) {
   return scope.importFacts;
 }
 
-export type SearchImportActionResult = { ok: true; state: string } | { message: string; ok: false };
+export type SearchImportActionResult =
+  | { ok: true; state: string }
+  | { message: string; ok: false; reason?: "activation_required" };
 
 const transitionFailure = (transition: "pause" | "resume" | "retry") =>
   `Search data sync could not be ${transition === "retry" ? "retried" : `${transition}d`}. Refresh the page and try again.`;
@@ -202,6 +211,8 @@ async function runSearchImportTransition(
 
     return { ok: true, state: result.state };
   } catch (error) {
+    if (isActivationRequiredError(error))
+      return { message: ACTIVATION_REQUIRED_DETAIL, ok: false, reason: error.reason };
     console.error("[search-insights] import control transition failed", {
       error,
       projectId: data.projectId,

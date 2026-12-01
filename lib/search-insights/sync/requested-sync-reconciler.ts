@@ -1,6 +1,8 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { startSearchInsightsSyncWorkflow } from "@/lib/temporal/search-insights-client";
 
 const DEFAULT_BATCH_SIZE = 25;
@@ -11,6 +13,7 @@ export type RequestedSyncReconciliationResult = {
   failed: number;
   scanned: number;
   skipped: number;
+  skippedReasons?: { activation_required: number };
   started: number;
 };
 
@@ -43,6 +46,30 @@ export async function reconcileRequestedSearchInsightsSyncs(options: { batchSize
   for (const row of rows) {
     if (!row.syncRequestedAt) {
       result.skipped += 1;
+      continue;
+    }
+    try {
+      await assertRequestAccess(row.projectId);
+    } catch (error) {
+      if (!isActivationRequiredError(error)) {
+        // A failed check is not a refusal: leave the request untouched for the next sweep and
+        // keep going, so one row cannot stop the sweep or the worker intents after it.
+        result.failed += 1;
+        console.error("[search-insights] queued sync access check failed", {
+          error,
+          importId: row.id,
+          projectId: row.projectId,
+        });
+        continue;
+      }
+      // Consume this refused request so it cannot occupy the bounded queue indefinitely.
+      await prisma.searchAnalyticsImport.updateMany({
+        data: { syncRequestedAt: null },
+        where: { id: row.id, syncRequestedAt: row.syncRequestedAt, syncStartedAt: null },
+      });
+      result.skipped += 1;
+      result.skippedReasons ??= { activation_required: 0 };
+      result.skippedReasons.activation_required += 1;
       continue;
     }
     const syncStartedAt = new Date();

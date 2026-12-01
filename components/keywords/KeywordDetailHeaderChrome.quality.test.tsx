@@ -20,7 +20,7 @@ describe("installed detail header quality sidecar", () => {
       />,
     );
     expect(screen.getByTestId("keyword-detail-slot-value-position")).toHaveTextContent("#6");
-    fireEvent.click(screen.getByRole("button", { name: "Measurement details" }));
+    fireEvent.click(screen.getByRole("button", { name: "Rank check details" }));
     expect(screen.getByTestId("keyword-detail-retained-best")).toHaveTextContent(
       "Best #3 for the current definition",
     );
@@ -49,7 +49,7 @@ describe("installed detail header quality sidecar", () => {
       "Current rank unknown",
     );
     expect(screen.getByTestId("keyword-detail-last-known")).toHaveTextContent("Last known #6");
-    fireEvent.click(screen.getByRole("button", { name: "Measurement details" }));
+    fireEvent.click(screen.getByRole("button", { name: "Rank check details" }));
     expect(screen.getByTestId("keyword-detail-retained-best")).toHaveTextContent(
       "Best #3 for the last known definition",
     );
@@ -173,11 +173,11 @@ it("shows the first confirmed rank and time without redundant best or unknown fr
   expect(screen.queryByText("First observation")).not.toBeInTheDocument();
   expect(screen.queryByText("Checked")).not.toBeInTheDocument();
   expect(screen.queryByTestId("keyword-detail-definition-scope")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Measurement details" }));
+  fireEvent.click(screen.getByRole("button", { name: "Rank check details" }));
   expect(screen.queryByTestId("keyword-detail-definition-scope")).not.toBeInTheDocument();
 });
 
-it("keeps measurement details focused on dates without repeated scope or technical tooltips", () => {
+it("keeps rank check details focused on dates without repeated scope or technical tooltips", () => {
   render(
     <KeywordDetailHeaderChrome
       actions={null}
@@ -186,12 +186,12 @@ it("keeps measurement details focused on dates without repeated scope or technic
       timeZone="UTC"
     />,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Measurement details" }));
+  fireEvent.click(screen.getByRole("button", { name: "Rank check details" }));
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).queryByLabelText("Check scope")).not.toBeInTheDocument();
   expect(
     within(dialog).queryByRole("button", { name: /web_serp|Target revision/ }),
   ).not.toBeInTheDocument();
   expect(within(dialog).getByText(/confirmed checks/)).toBeVisible();
-  expect(within(dialog).getByText("Snapshot as of")).toBeVisible();
+  expect(within(dialog).getByText("Data as of")).toBeVisible();
 });

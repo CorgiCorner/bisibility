@@ -5,9 +5,11 @@ import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvid
 import { OverviewDashboardView } from "@/components/overview/OverviewDashboardView";
 import { OverviewPersonalDashboard } from "@/components/overview/OverviewPersonalDashboard";
 import { OverviewSkeleton } from "@/components/overview/OverviewSkeleton";
+import { renderDashboardActivationExtension } from "@/components/shell/DashboardActivationExtension";
 import { PageContent } from "@/components/shell/PageContent";
 import { DashboardLoadingContent } from "@/components/tracking-loading/DashboardLoading";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
+import type { AppLocale } from "@/i18n/config";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
@@ -176,6 +178,13 @@ async function OverviewData({
   );
 }
 
+async function DashboardActivation({
+  locale,
+  projectRef,
+}: Readonly<{ locale: AppLocale; projectRef: string }>) {
+  return renderDashboardActivationExtension({ locale, projectRef });
+}
+
 export default async function DashboardPage({
   params: routeParams,
   searchParams,
@@ -187,7 +196,11 @@ export default async function DashboardPage({
     resolveRegionalDocumentLocale(),
   ]);
   const filters = parseOverviewFilters(search);
-  const messages = await loadCoreMessages(runtime.locale, ["shared", "projectDashboard"]);
+  const messages = await loadCoreMessages(runtime.locale, [
+    "shared",
+    "projectDashboard",
+    "projectUsageCosts",
+  ]);
 
   return (
     <PageContent>
@@ -224,6 +237,12 @@ export default async function DashboardPage({
             scopeParams={{ device: search?.device, market: search?.market, tag: search?.tag }}
           />
         </Suspense>
+        {isSample ? null : (
+          // After the dashboard content: the setup is seen before any activation prompt.
+          <Suspense fallback={null}>
+            <DashboardActivation locale={runtime.locale} projectRef={publicId} />
+          </Suspense>
+        )}
       </FeatureMessagesProvider>
     </PageContent>
   );

@@ -33,6 +33,8 @@
     "notObserved": "Not observed",
     "noAIOverviewWasPresentThisIsNot": "No AI Overview was present. This is not a brand mention failure.",
     "noCompleteAnswerIsAvailableForThisSample": "No complete answer is available for this sample.",
+    "providerAiAccessSelfHost": "AI Visibility needs AI/LLM API access enabled on your DataForSEO account. Enable the AI Optimization API for this account and make sure the account is verified, then retry.",
+    "providerAiAccessCloud": "AI Visibility is unavailable because the hosted DataForSEO account cannot use the AI/LLM APIs. Contact support; your project, keys and billing are not the cause.",
     "cancel": "Cancel",
     "noRunsYetPreviewAConfigurationToBegin": "No runs yet. Preview a configuration to begin.",
     "costUnknown": "Cost unknown",
@@ -520,7 +522,8 @@
       "addedSkipped": "{added, number} added, {skipped, number} skipped",
       "openPrompts": "Open Prompts",
       "showAnswer": "Show the answer for {prompt}",
-      "filterEmpty": "No questions match these filters."
+      "filterEmpty": "No questions match these filters.",
+      "activationRequired": "Activate a paid plan to run this action."
     },
     "brandNames": {
       "yourBrandNames": "Your brand names",

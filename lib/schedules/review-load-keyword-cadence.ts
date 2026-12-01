@@ -3,7 +3,12 @@ import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { effectiveKeywordDepth } from "@/lib/rank-check/schedules/effective-keyword-depth";
 import { resolveSerpDepth } from "@/lib/serp/constants";
-import { cadenceIsActive, providerForPolicy, rankUnitCents } from "./review-cost";
+import {
+  cadenceIsActive,
+  providerForPolicy,
+  rankUnitCents,
+  readRestoreAlteredSerpResults,
+} from "./review-cost";
 import type { ScheduleChange } from "./review-load";
 import {
   asCadence,
@@ -33,13 +38,18 @@ export async function loadKeywordCadence(
     },
   });
   const provider = await projectSerpProviderId(db, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(db, projectId);
   const groups = rows.map((row) => {
     const current = row.checkSchedule;
     const preserved = change.source === "frequency" ? current : null;
     const policy = current?.providerPolicy ?? null;
     const depth = effectiveKeywordDepth(change.cadence.serpDepth, row);
     const unit = (value: number | null) =>
-      rankUnitCents(resolveSerpDepth(value ?? projectDepth), providerForPolicy(policy, provider));
+      rankUnitCents(
+        resolveSerpDepth(value ?? projectDepth),
+        providerForPolicy(policy, provider),
+        restoreAlteredSerpResults,
+      );
     const before = current
       ? quote(asCadence(current, timezone), 1, unit(current.serpDepth))
       : idle();

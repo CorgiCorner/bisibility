@@ -2,7 +2,12 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { resolveSerpDepth } from "@/lib/serp/constants";
-import { providerForPolicy, type ReviewCadence, rankUnitCents } from "./review-cost";
+import {
+  providerForPolicy,
+  type ReviewCadence,
+  rankUnitCents,
+  readRestoreAlteredSerpResults,
+} from "./review-cost";
 import {
   asCadence,
   idle,
@@ -61,6 +66,7 @@ export async function loadKeywords(
     left.publicId < right.publicId ? -1 : left.publicId > right.publicId ? 1 : 0,
   );
   const projectProvider = await projectSerpProviderId(db, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(db, projectId);
   const groupQuote = (group: { cadence: ReviewCadence; members: number; policy: string | null }) =>
     quote(
       group.cadence,
@@ -68,6 +74,7 @@ export async function loadKeywords(
       rankUnitCents(
         resolveSerpDepth(group.cadence.serpDepth ?? projectDepth),
         providerForPolicy(group.policy, projectProvider),
+        restoreAlteredSerpResults,
       ),
     );
   if (!scheduleId) {
@@ -110,6 +117,7 @@ export async function loadKeywords(
   const afterUnit = rankUnitCents(
     resolveSerpDepth(afterCadence.serpDepth ?? projectDepth),
     providerForPolicy(target.providerPolicy, projectProvider),
+    restoreAlteredSerpResults,
   );
   const afterQuote = (members: number) =>
     quote(runnable ? afterCadence : { ...afterCadence, enabled: false }, members, afterUnit);

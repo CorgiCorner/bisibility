@@ -6,12 +6,12 @@ import { Popup as Popover } from "@/components/ui/Popup";
 import { Tooltip } from "@/components/ui/Tooltip";
 import type { HeaderContextMarket } from "@/lib/markets/header-context";
 import { marketSwitchDestination } from "@/lib/markets/header-context";
-import { MARKETS_SECTION } from "@/lib/markets/market-routes";
-import { appPath, contextFreePathname, type ProjectRef } from "@/lib/routing/app-path";
+import { newMarketDestination } from "@/lib/markets/market-routes";
+import { contextFreePathname, type ProjectRef } from "@/lib/routing/app-path";
 import { UI_RADIUS_ROLES } from "@/lib/ui/design-role-tokens";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 
 const PAPER_STYLE = {
@@ -52,6 +52,8 @@ export function MarketSwitcher({
 }: MarketSwitcherProps) {
   const t = useTranslations("shell.market");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const [pending, startNavigation] = useTransition();
   const label = market?.name ?? (markets.length ? t("all") : t("noMarkets"));
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const open = Boolean(anchorEl);
@@ -67,8 +69,19 @@ export function MarketSwitcher({
     }
   }
 
-  function leaveMarket() {
-    router.push(contextFreePathname(pathname));
+  function navigate(path: string, allMarkets = false) {
+    const search = new URLSearchParams();
+    for (const key of ["device", "view"]) {
+      const value = searchParams?.get(key);
+      if (value !== null && value !== undefined) search.set(key, value);
+    }
+    if (allMarkets && (searchParams?.get("location") || search.get("view"))) {
+      search.set("location", "");
+    }
+    const query = search.toString();
+    const current = searchParams?.toString() ?? "";
+    if (path === pathname && query === current) return;
+    startNavigation(() => router.push(query ? `${path}?${query}` : path));
   }
 
   function select(value: string) {
@@ -78,11 +91,11 @@ export function MarketSwitcher({
       return;
     }
     if (value === ALL_MARKETS_VALUE) {
-      leaveMarket();
+      navigate(contextFreePathname(pathname), true);
       return;
     }
     if (value !== market?.ref) {
-      router.push(marketSwitchDestination({ marketRef: value, pathname, projectRef }));
+      navigate(marketSwitchDestination({ marketRef: value, pathname, projectRef }));
     }
   }
 
@@ -97,6 +110,7 @@ export function MarketSwitcher({
           // as a second toggle: a click there closes through `onClose` and never reaches here.
           onClick={(event) => setAnchorEl(event.currentTarget)}
           open={open}
+          pending={pending}
         >
           <span className="max-w-[100px] min-w-0 truncate sm:max-w-[240px]" data-market-name>
             {label}
@@ -121,7 +135,7 @@ export function MarketSwitcher({
               : () => {
                   close(false);
                   if (onAddMarket) onAddMarket();
-                  else router.push(`${appPath(projectRef, MARKETS_SECTION)}?new-market=1`);
+                  else router.push(newMarketDestination(projectRef));
                 }
           }
           onDismiss={() => close(true)}

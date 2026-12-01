@@ -23,22 +23,26 @@ export function PlanStatusBadge({
   status: PlanStatus;
 }>) {
   const t = useTranslations("shell.planStatus");
-  const fullLabel = status.kind === "pro" ? t("pro") : t("trialDays", { days: status.days });
+  const description =
+    status.kind === "trial"
+      ? t("trialDays", { days: status.days })
+      : status.kind === "free" && status.href
+        ? t("freeTitle")
+        : undefined;
   // The visible trial label stays short enough for the sidebar in every locale; the full
   // sentence remains the accessible name and tooltip.
   const visibleLabel =
-    status.kind === "pro"
-      ? fullLabel
-      : collapsed
-        ? t("trial")
-        : t("trialDaysShort", { days: status.days });
+    status.kind === "trial" && !collapsed
+      ? t("trialDaysShort", { days: status.days })
+      : t(status.kind);
 
   return (
     <Link
-      aria-label={status.kind === "trial" ? fullLabel : undefined}
-      title={status.kind === "trial" ? fullLabel : undefined}
+      aria-label={description}
+      title={description}
       className={cn(badgeClassName, collapsed && "justify-center")}
-      href={appPath(projectRef, "settings", "billing")}
+      href={(status.kind === "free" && status.href) || appPath(projectRef, "settings", "billing")}
+      data-plan-status={status.kind}
     >
       <span className="whitespace-nowrap">{visibleLabel}</span>
     </Link>

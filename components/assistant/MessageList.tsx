@@ -3,6 +3,7 @@
 import { RunCost } from "@/components/assistant/RunCost";
 import { SafeMarkdown } from "@/components/assistant/SafeMarkdown";
 import { ToolCard } from "@/components/assistant/ToolCard";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import type { ConversationView, MessageView, RunView, ToolCallView } from "@/lib/assistant/wire";
@@ -41,7 +42,7 @@ function useMessageScroll() {
   return { attach, onScroll, away, jump };
 }
 
-const retryBlocked = new Set(["limit_exceeded", "credits_insufficient"]);
+const retryBlocked = new Set(["limit_exceeded", "credits_insufficient", "activation_required"]);
 
 function runMessages(messages: readonly MessageView[], runId: string) {
   return messages.filter((message) => message.runId === runId);
@@ -133,6 +134,11 @@ export function MessageList({
                 ) : null}
                 {run && showRunReason(message, run, conversation.messages) && run.error ? (
                   <p role="status">{t(`errors.${run.error.code}`)}</p>
+                ) : null}
+                {run &&
+                showRunReason(message, run, conversation.messages) &&
+                run.error?.code === "activation_required" ? (
+                  <ActivationAction />
                 ) : null}
                 {message.role === "assistant" &&
                 message.id === runAnchor(conversation.messages, run?.id ?? "") &&

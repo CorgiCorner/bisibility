@@ -1,4 +1,9 @@
 import "server-only";
+import {
+  ACTIVATION_REQUIRED_DETAIL,
+  ACTIVATION_REQUIRED_TYPE,
+  buildProblemDetails,
+} from "@/lib/api/responses";
 import { CapacityLimitError } from "@/lib/capacity/errors";
 import { MISSING_PROJECT_BUDGET_MESSAGE } from "@/lib/metering/budget-denial";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
@@ -38,6 +43,11 @@ export function serializeToolError(error: unknown) {
       details: error.toJSON(),
       status: 403,
     };
+  if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+    return restFailureToolError(
+      buildProblemDetails(error.reason, ACTIVATION_REQUIRED_DETAIL, 403),
+      403,
+    );
   if (isOperationAccessDeniedError(error) && error.subscriptionRequired)
     return {
       code: "subscription_required",
@@ -128,7 +138,11 @@ function ownKeyRequiredMessage(payload: Record<string, unknown>) {
     : BYOK_REQUIRED_MESSAGE;
 }
 
-export function restFailureToolError(payload: unknown, status: number | undefined) {
+export function restFailureToolError(
+  payload: unknown,
+  status: number | undefined,
+  scheduleTool = false,
+) {
   if (
     status === 429 &&
     payload &&
@@ -161,6 +175,22 @@ export function restFailureToolError(payload: unknown, status: number | undefine
       status,
     };
   }
+  if (
+    status === 403 &&
+    payload &&
+    typeof payload === "object" &&
+    !Array.isArray(payload) &&
+    (payload as { type?: unknown }).type === ACTIVATION_REQUIRED_TYPE
+  )
+    return {
+      code: "activation_required",
+      message:
+        typeof (payload as { detail?: unknown }).detail === "string"
+          ? (payload as { detail: string }).detail
+          : ACTIVATION_REQUIRED_DETAIL,
+      payload,
+      status,
+    };
   if (
     status === 403 &&
     payload &&
@@ -214,6 +244,18 @@ export function restFailureToolError(payload: unknown, status: number | undefine
       payload,
       status: 429,
     };
+  }
+  if (scheduleTool && status && status < 500 && payload && typeof payload === "object") {
+    const problem = payload as { code?: unknown; detail?: unknown; type?: unknown };
+    if (typeof problem.detail === "string")
+      return {
+        code:
+          problem.code ??
+          (typeof problem.type === "string" ? problem.type.split("/").at(-1) : undefined),
+        message: problem.detail,
+        payload,
+        status,
+      };
   }
   return { message: "bisibility API request failed.", payload, status };
 }

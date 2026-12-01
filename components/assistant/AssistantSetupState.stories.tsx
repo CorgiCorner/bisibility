@@ -32,3 +32,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const NotConfigured: Story = {};
 export const Checking: Story = { args: { checking: true } };
+export const ProviderConnected: Story = { args: { hasConnectedProvider: true } };

@@ -4,6 +4,7 @@ import { getActionActor, requireProjectScope } from "@/lib/actions/_shared";
 import { validateReturnTo } from "@/lib/auth/return-to";
 import { isPublicIdOfType } from "@/lib/db/public-id";
 import { oauthRequestOrigin, oauthResultUrl } from "@/lib/integrations/oauth-url";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import {
   createGoogleInstallUrl,
   GOOGLE_OAUTH_STATE_COOKIE,
@@ -56,6 +57,8 @@ export async function GET(request: NextRequest) {
     const project = await requireProjectScope(actor, "manage", query.projectId, {
       type: "provider_connection",
     });
+
+    await assertRequestAccess(project.id);
 
     const install = {
       actorId: actor.id,

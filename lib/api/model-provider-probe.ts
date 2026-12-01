@@ -1,6 +1,8 @@
 import "server-only";
 import "@/lib/providers/model/server-registration";
 import { modelCatalogSnapshotSchema } from "@/lib/model-playground/schema";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { modelAccountDigest } from "@/lib/providers/model/account-scope";
 import { WORKSPACE_MESSAGES } from "@/lib/providers/model/errors";
 import { getModelProvider } from "@/lib/providers/model/registry";
@@ -13,7 +15,7 @@ import type { ProviderProbeResult } from "./provider-verification";
 const providerIdSchema = z.enum(NATIVE_MODEL_PROVIDERS);
 const unavailable = { ok: false, message: "Model provider is not available yet." } as const;
 
-/** Only fixed messages leave this boundary, including failures in loaders and quota checks. */
+/** Unexpected failures in loaders, access or quota checks return a fixed message. */
 export async function probeModelProviderConnection(
   providerId: string,
   credentials: ProviderCredentials,
@@ -21,6 +23,7 @@ export async function probeModelProviderConnection(
   selection?: { workspaceId: string },
 ): Promise<ProviderProbeResult> {
   try {
+    await assertRequestAccess(projectId);
     if (Object.keys(credentials).some((field) => field !== "apiKey"))
       return { ok: false, message: "Model providers accept an API key only." };
     const apiKey = credentials.apiKey;
@@ -88,7 +91,8 @@ export async function probeModelProviderConnection(
       default:
         return { ok: false, message: "Model provider connection test failed." };
     }
-  } catch {
+  } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") throw error;
     return { ok: false, message: "Model provider connection test failed." };
   }
 }

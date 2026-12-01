@@ -16,6 +16,7 @@ import { loadSerpProviderChain } from "@/lib/rank-check/provider-chain-loader";
 import { queuedRankCheckConfig } from "@/lib/rank-check/queued-config";
 import { queuedRankCheckRoute } from "@/lib/rank-check/queued-routing";
 import { hostedReservationCustomerCents } from "@/lib/rank-check/runs/customer-charge";
+import { rankCheckMaxReads } from "@/lib/rank-check/second-read";
 import { resolveEffectiveSerpDepth } from "@/lib/serp/constants";
 import { skipEmptyScheduleOccurrences } from "./empty-schedule";
 import { plannedOccurrences } from "./occurrence";
@@ -56,6 +57,7 @@ type ScheduleAdmissionInput = {
   keywords: readonly { id: string; text: string }[];
   project: {
     defaults: { serpDepth: number } | null;
+    restoreAlteredSerpResults?: boolean;
   };
   projectId: string;
   providerPolicy: string | null;
@@ -139,7 +141,12 @@ export async function scheduleAdmission(
     scheduleDepth: schedule.serpDepth,
   });
   const priority = route.mode === "queued" ? queuedRankCheckConfig().priority : undefined;
-  const itemCosts =
+  const maxReads = rankCheckMaxReads({
+    provider: connection.provider,
+    hosted: connection.credentialSource === "hosted",
+    restoreAlteredSerpResults: schedule.project.restoreAlteredSerpResults,
+  });
+  const quoted =
     (await loadNativeRankRequestCosts(
       client ?? prisma,
       { ...connection, credentialsEncrypted: connection.credentialsEncrypted ?? null },
@@ -147,6 +154,9 @@ export async function scheduleAdmission(
         keyword: text,
         depth,
         ...(priority ? { priority } : {}),
+        ...(typeof schedule.project.restoreAlteredSerpResults === "boolean"
+          ? { restoreAlteredSerpResults: schedule.project.restoreAlteredSerpResults }
+          : {}),
       })),
       now,
     )) ??
@@ -158,8 +168,10 @@ export async function scheduleAdmission(
         connection.credentialSource === "hosted"
           ? LIST_PROVIDER_RATE_CONTEXT
           : (connection.rateContext ?? LIST_PROVIDER_RATE_CONTEXT),
+        { restoreAlteredSerpResults: schedule.project.restoreAlteredSerpResults },
       ),
     );
+  const itemCosts = quoted.map((cost) => (cost === null ? null : cost * maxReads));
   const estimatedCostCents = Math.ceil(
     itemCosts.reduce<number>((sum, cost) => sum + (cost ?? 0), 0),
   );
@@ -183,6 +195,8 @@ export async function scheduleAdmission(
             targets: schedule.keywords.map((keyword, index) => ({
               keywordId: keyword.id,
               cost: itemCosts[index] ?? null,
+              perReadCost: quoted[index] ?? null,
+              reads: maxReads,
               depth,
             })),
           },
@@ -201,6 +215,8 @@ export async function scheduleAdmission(
       connection,
       estimatedCostCents,
       itemCosts,
+      perReadCosts: quoted,
+      maxReads,
       usageQuantity: schedule.keywords.length * pagesPerCheck(depth),
       depth,
     };

@@ -3,6 +3,7 @@ import "server-only";
 import { awaitWithSignal, withDeadline } from "@/lib/async/abort";
 import { prisma } from "@/lib/db/prisma";
 import { reportRequestFailure } from "@/lib/observability/request-failure";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { READINESS_REASON } from "@/lib/projects/readiness";
 import { gscQueryDimensions } from "@/lib/providers/analytics/gsc-query-pagination";
 import { analyticsReadDeadlineMs } from "@/lib/providers/analytics/read-deadline";
@@ -155,6 +156,7 @@ export async function listSearchPerformanceQueryStats(ctx: ApiContext, projectId
         instance: ctx.instance,
       },
     );
+  await assertRequestAccess(ctx.auth.project.id);
   try {
     const rows = await withDeadline(ctx.req.signal, analyticsReadDeadlineMs(), (signal) =>
       awaitWithSignal(

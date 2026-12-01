@@ -152,6 +152,23 @@ describe("searchInsightsBackfillWorkflow", () => {
     expect(mocks.sleep).not.toHaveBeenCalled();
   });
 
+  it("preserves activation_required when a worker skips a backfill", async () => {
+    mocks.backfill.mockResolvedValueOnce(
+      batch({
+        blocked: true,
+        daysProcessed: 0,
+        reason: "activation_required",
+      }),
+    );
+    await expect(searchInsightsBackfillWorkflow(input)).resolves.toEqual({
+      days: 0,
+      reason: "activation_required",
+      status: "paused",
+    });
+    expect(mocks.backfill).toHaveBeenCalledTimes(1);
+    expect(mocks.markFailed).toHaveBeenCalledTimes(0);
+  });
+
   it("does not report a window that never started as completed", async () => {
     mocks.backfill.mockResolvedValueOnce(batch({ blocked: true, daysProcessed: 0, done: false }));
 

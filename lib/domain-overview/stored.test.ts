@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { findStoredDomainOverview, listStoredDomainOverviews } from "./stored";
+import {
+  findStoredDomainOverview,
+  listStoredDomainOverviews,
+  readDomainOverviewSnapshot,
+} from "./stored";
 
-const mocks = vi.hoisted(() => ({ findMany: vi.fn(), findUnique: vi.fn() }));
+const mocks = vi.hoisted(() => ({ findFirst: vi.fn(), findMany: vi.fn(), findUnique: vi.fn() }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: { domainOverviewSnapshot: mocks } }));
@@ -89,5 +93,24 @@ describe("stored domain overview", () => {
     await expect(listStoredDomainOverviews({ projectId: "project_1" })).resolves.toEqual([
       expect.objectContaining({ languageCode: "en", locationCode: 2840, target: "example.com" }),
     ]);
+  });
+
+  it("opens the latest report for a selected scope using the project and snapshot identity", async () => {
+    mocks.findFirst.mockResolvedValueOnce(snapshot).mockResolvedValueOnce(null);
+    await expect(readDomainOverviewSnapshot("project_1", "snapshot_1")).resolves.toMatchObject({
+      costCents: 0,
+      languageCode: "en",
+      locationCode: 2840,
+      scope: "root",
+      target: "example.com",
+    });
+    await expect(readDomainOverviewSnapshot("other_project", "snapshot_1")).resolves.toBeNull();
+    expect(mocks.findFirst).toHaveBeenLastCalledWith({
+      where: {
+        id: "snapshot_1",
+        projectId: "other_project",
+      },
+    });
+    expect(mocks.findUnique).not.toHaveBeenCalled();
   });
 });

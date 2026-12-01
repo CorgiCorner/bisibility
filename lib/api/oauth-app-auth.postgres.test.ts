@@ -61,7 +61,12 @@ async function client(clientId: string, scopes: string[]) {
 /** A refresh row exactly as the provider stores it after an authorization-code grant. */
 async function grant(
   userId: string,
-  options: { authTime?: Date | null; clientId?: string; scopes?: string[] } = {},
+  options: {
+    authTime?: Date | null;
+    clientId?: string;
+    resources?: string[];
+    scopes?: string[];
+  } = {},
 ) {
   const raw = opaque();
   await prisma.oauthRefreshToken.create({
@@ -69,6 +74,7 @@ async function grant(
       authTime: options.authTime === undefined ? new Date() : options.authTime,
       clientId: options.clientId ?? IOS_OAUTH_CLIENT_ID,
       expiresAt: new Date(Date.now() + 86_400_000),
+      ...(options.resources ? { resources: options.resources } : {}),
       scopes: options.scopes ?? ["openid", "offline_access", "api:read", "api:write"],
       token: digest(raw),
       userId,
@@ -237,7 +243,8 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)("app OAuth tokens on
     // nosemgrep: generic.secrets.security.detected-jwt-token.detected-jwt-token
     await rejected("eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJl");
 
-    // Naming the MCP resource yields a JWT; /api/v1 must refuse it even for the app client.
+    // A grant stored the way the previous server left it (no resource list) can
+    // still name the one configured audience. /api/v1 must refuse the JWT.
     const jwt = await refresh(await grant(userId), { resource: MCP_RESOURCE_URL });
     expect(jwt.status).toBe(200);
     expect(jwt.body.access_token.split(".")).toHaveLength(3);

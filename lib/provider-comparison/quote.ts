@@ -29,6 +29,7 @@ export async function quoteComparison(
     comparisonProviders,
     now,
     db,
+    { restoreAlteredSerpResults: keyword.project.restoreAlteredSerpResults },
   );
   return {
     version: 1,
@@ -39,6 +40,9 @@ export async function quoteComparison(
     locationId: keyword.locationId,
     locationLabel: keyword.locationRef.displayName,
     location,
+    ...(keyword.project.restoreAlteredSerpResults === false
+      ? { restoreAlteredSerpResults: false as const }
+      : {}),
     connections: sides,
   };
 }
@@ -54,6 +58,7 @@ export async function quoteComparisonConnections(
     allowDisabled?: boolean;
     depth?: import("@/lib/serp/constants").SerpDepth;
     aiOverview?: true;
+    restoreAlteredSerpResults?: boolean;
   } = {},
 ): Promise<FrozenComparison["connections"]> {
   const depth = options.depth ?? comparisonDepth;
@@ -75,7 +80,9 @@ export async function quoteComparisonConnections(
       : await loadProviderRateContext(connection.id, "rank_check", now, db);
     const providerCost =
       (hosted ? await hostedRankCheckEstimatedCostCents(provider, billedDepth) : null) ??
-      estimatedRankCheckCostCents(provider, billedDepth, null, context);
+      estimatedRankCheckCostCents(provider, billedDepth, null, context, {
+        restoreAlteredSerpResults: options.restoreAlteredSerpResults,
+      });
     if (providerCost === null || !Number.isFinite(providerCost) || providerCost <= 0)
       throw new Error("Comparison quote is unavailable.");
     const quantity = provider === "serpapi" ? Math.ceil(billedDepth / 10) : 1;

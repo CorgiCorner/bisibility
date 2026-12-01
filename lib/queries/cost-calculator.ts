@@ -3,7 +3,10 @@ import {
   type EstimateFrequency,
   frequencyFromRankCheckFrequency,
 } from "@/lib/cost-estimate/estimate";
-import { rankCheckBudgetAmounts } from "@/lib/metering/rank-check-budget-read";
+import {
+  rankCheckBudgetAmounts,
+  rankCheckBudgetExhausted,
+} from "@/lib/metering/rank-check-budget-read";
 import { resolveSerpDepth, type SerpDepth } from "@/lib/serp/constants";
 import type { RankCheckFrequency } from "@/lib/settings/options";
 import { requireReadableProject } from "./_auth";
@@ -81,13 +84,13 @@ export async function getCalculatorPrefill(projectId: string): Promise<Calculato
   return (await loadCalculatorContext(project)).prefill;
 }
 
-export async function getProjectCostContext(projectId: string): Promise<ProjectCostContext> {
+export async function getProjectCostContextAndBudget(projectId: string) {
   const { project } = await requireReadableProject(projectId);
   const [context, reading] = await Promise.all([
     loadCalculatorContext(project),
     rankCheckBudgetAmounts(project.id),
   ]);
-  return {
+  const costContext: ProjectCostContext = {
     ...context.prefill,
     capCents: reading.capCents,
     cronExpression: context.cronExpression,
@@ -95,4 +98,9 @@ export async function getProjectCostContext(projectId: string): Promise<ProjectC
     spentCents: reading.spentCents,
     timezone: context.timezone,
   };
+  return { costContext, budgetExhausted: rankCheckBudgetExhausted(reading) };
+}
+
+export async function getProjectCostContext(projectId: string): Promise<ProjectCostContext> {
+  return (await getProjectCostContextAndBudget(projectId)).costContext;
 }

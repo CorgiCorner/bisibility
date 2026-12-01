@@ -11,7 +11,12 @@ export async function DomainOverviewMessagesBoundary({
   ttlSeconds,
 }: Readonly<{ children: ReactNode; ttlSeconds?: number }>) {
   const runtime = await resolveRegionalDocumentLocale();
-  const messages = await loadCoreMessages(runtime.locale, ["shared", "projectDomainOverview"]);
+  const messages = await loadCoreMessages(runtime.locale, [
+    "shared",
+    "projectDomainOverview",
+    "projectResearch",
+    "researchHistory",
+  ]);
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}

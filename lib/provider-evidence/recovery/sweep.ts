@@ -30,8 +30,8 @@ export async function sweepRecoveryCandidates(probe: WorkflowStopProbe, now = ne
   for (const id of ids) {
     const stopReason = await probe(id).catch(() => null);
     await notificationTransaction(async (tx) => {
-      const task = await tx.queuedRankCheckTask.findUnique({
-        where: { rankCheckId: id },
+      const task = await tx.queuedRankCheckTask.findFirst({
+        where: { rankCheckId: id, readOrdinal: 1 },
         include: { batch: true },
       });
       // Deadline and a terminal batch prove polling stopped, never Temporal termination.

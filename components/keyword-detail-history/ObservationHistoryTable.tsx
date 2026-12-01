@@ -29,6 +29,7 @@ export function ObservationHistoryTable({
   return (
     <div className="max-h-[480px] overflow-auto">
       <ReadOnlyDataTable
+        fillLastColumn
         id="history-observations"
         label={t("observationsTable")}
         emptyState={
@@ -130,7 +131,7 @@ export function ObservationHistoryTable({
               cells[2],
               cells[5],
               <HistoryDetails key="details">
-                <div className="mt-2 space-y-2 text-fg-muted">
+                <div className="space-y-2 text-fg-muted">
                   <div>
                     {t("columns.recorded")}: {cells[1]}
                   </div>

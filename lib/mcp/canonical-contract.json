@@ -655,6 +655,872 @@
     }
   },
   {
+    "name": "list_schedules",
+    "title": "List schedules",
+    "description": "List project schedules across tracking and data sync. Filter by kind or state and use the returned cursor to continue.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "kind": {
+          "description": "Public schedule kind.",
+          "type": "string",
+          "enum": [
+            "rank",
+            "local_monitor",
+            "ai",
+            "domain_rating",
+            "search_console_import",
+            "page_indexing",
+            "sitemap_fetch"
+          ]
+        },
+        "state": {
+          "description": "Schedule state. Omit to list current schedules.",
+          "type": "string",
+          "enum": ["active", "paused", "archived"]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "cursor": {
+          "description": "Cursor returned by the last page.",
+          "type": "string"
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_schedule",
+    "title": "Get schedule",
+    "description": "Read a project schedule by public ID, including cadence, state and estimated monthly spend.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "schedule_id": {
+          "description": "Public schedule ID from list_schedules.",
+          "type": "string",
+          "pattern": "^(sch|ais|lmn|dsy)_[a-z][a-z0-9]{23}$"
+        }
+      },
+      "required": ["project_id", "schedule_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "preview_schedule_change",
+    "title": "Preview schedule change",
+    "description": "Project the cost and capacity of a proposed schedule change. When review is required, send the returned preview_token, expected_revision and window_start as review on the same write.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "operation": {
+          "type": "string",
+          "enum": ["create_schedule", "update_schedule", "set_keyword_schedule", "add_keywords"],
+          "description": "Tool whose write you plan to submit."
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {},
+          "description": "Arguments for the planned write, omitting project_id, review and idempotency_key. For add_keywords, include schedule_id."
+        }
+      },
+      "required": ["project_id", "operation", "arguments"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_schedule",
+    "title": "Create schedule",
+    "description": "Create a rank or AI schedule. Data sync and local monitor schedules are managed by their integrations. Preview changes that increase recurring spend.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rank",
+            "local_monitor",
+            "ai",
+            "domain_rating",
+            "search_console_import",
+            "page_indexing",
+            "sitemap_fetch"
+          ],
+          "description": "Schedule kind. Creation supports rank and ai."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Schedule name."
+        },
+        "cadence": {
+          "type": "object",
+          "properties": {
+            "frequency": {
+              "description": "Rank recurrence or custom_cron for AI.",
+              "type": "string",
+              "enum": ["paused", "manual", "daily", "weekly", "monthly", "custom_cron"]
+            },
+            "cron_expression": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timezone": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_of_day": {
+              "type": ["string", "null"]
+            },
+            "jitter_minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            }
+          },
+          "additionalProperties": false,
+          "description": "Cadence fields. Rank creation requires frequency. AI creation requires cron_expression and timezone."
+        },
+        "settings": {
+          "description": "Rank provider policy and result depth, or AI configuration and consent.",
+          "type": "object",
+          "properties": {
+            "provider_policy": {
+              "type": ["string", "null"]
+            },
+            "serp_depth": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "configuration": {
+              "type": "object",
+              "properties": {
+                "prompt_ids": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "description": "Public prompt ID scoped to this project.",
+                    "type": "string",
+                    "pattern": "^aip_[a-z][a-z0-9]{23}$"
+                  },
+                  "description": "Active public prompt IDs to observe; each run captures immutable revisions."
+                },
+                "configurations": {
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "const": "dataforseo",
+                        "description": "Provider that supplies this observation."
+                      },
+                      "endpoint": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "description": "Capability-supported provider endpoint."
+                      },
+                      "engine": {
+                        "type": "string",
+                        "enum": ["chat_gpt", "gemini", "claude", "perplexity", "google"],
+                        "description": "Consumer engine, distinct from the model and observation source."
+                      },
+                      "source": {
+                        "type": "string",
+                        "enum": ["consumer_scrape", "model_api", "google_aio"],
+                        "description": "Observation mechanism; model API responses are synthetic tests."
+                      },
+                      "model": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Requested model, or null when unavailable for this source."
+                      },
+                      "parameters": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "$ref": "#/definitions/__schema0"
+                        },
+                        "description": "Requested provider parameters; capability and fresh price checks fail closed."
+                      }
+                    },
+                    "required": ["provider", "endpoint", "engine", "source", "model", "parameters"],
+                    "additionalProperties": false
+                  },
+                  "description": "Exact observation configurations to review before paid launch."
+                },
+                "credential_connection_id": {
+                  "description": "Provider connection returned by the reviewed preview.",
+                  "type": "string",
+                  "pattern": "^conn_[a-z][a-z0-9]{23}$"
+                },
+                "credential_version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Credential identity version returned by preview."
+                },
+                "budget_revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Budget revision returned by preview."
+                },
+                "consent_revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Consent identity returned by preview."
+                },
+                "deadline": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "UTC deadline after which work must stop."
+                },
+                "schedule_id": {
+                  "description": "Public schedule ID scoped to this project.",
+                  "type": "string",
+                  "pattern": "^ais_[a-z][a-z0-9]{23}$"
+                },
+                "planned_at": {
+                  "description": "UTC scheduled occurrence; supplied together with schedule_id.",
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "require_payment": {
+                  "type": "boolean"
+                },
+                "accepted_payment": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                },
+                "payment_scope": {
+                  "type": "string",
+                  "enum": ["recurring"]
+                },
+                "payment_schedule_id": {
+                  "type": "string",
+                  "pattern": "^ais_[a-z][a-z0-9]{23}$"
+                },
+                "payment_recurrence": {
+                  "type": "object",
+                  "properties": {
+                    "cron": {
+                      "type": "string",
+                      "description": "Cron recurrence covered by the quote."
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "description": "Timezone covered by the quote."
+                    }
+                  },
+                  "required": ["cron", "timezone"],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "prompt_ids",
+                "configurations",
+                "credential_connection_id",
+                "credential_version",
+                "budget_revision",
+                "consent_revision",
+                "deadline"
+              ],
+              "additionalProperties": false,
+              "description": "Reviewed immutable configuration for each scheduled occurrence."
+            },
+            "consent": {
+              "description": "Explicit AI provider consent when required by the reviewed configuration.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "state": {
+          "description": "Optional state change. AI schedules default to paused on creation.",
+          "type": "string",
+          "enum": ["active", "paused", "archived"]
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "description": "Optional retry key for this exact request.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": ["project_id", "kind", "name", "cadence"],
+      "additionalProperties": false,
+      "definitions": {
+        "__schema0": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/__schema0"
+              }
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "$ref": "#/definitions/__schema0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_schedule",
+    "title": "Update schedule",
+    "description": "Change a schedule's name, cadence, settings or state. Data sync schedules accept only active or paused state. Local monitor pause and archive use the current monitor version. For an explicit version guard, use the local monitor API. Restore archived schedules in the app. Preview changes that increase recurring spend.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "schedule_id": {
+          "description": "Public schedule ID from list_schedules.",
+          "type": "string",
+          "pattern": "^(sch|ais|lmn|dsy)_[a-z][a-z0-9]{23}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Schedule name."
+        },
+        "cadence": {
+          "type": "object",
+          "properties": {
+            "frequency": {
+              "description": "Rank recurrence or custom_cron for AI.",
+              "type": "string",
+              "enum": ["paused", "manual", "daily", "weekly", "monthly", "custom_cron"]
+            },
+            "cron_expression": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timezone": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_of_day": {
+              "type": ["string", "null"]
+            },
+            "jitter_minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            }
+          },
+          "additionalProperties": false,
+          "description": "Cadence fields. Rank creation requires frequency. AI creation requires cron_expression and timezone."
+        },
+        "settings": {
+          "description": "Rank provider policy and result depth, or AI configuration and consent.",
+          "type": "object",
+          "properties": {
+            "provider_policy": {
+              "type": ["string", "null"]
+            },
+            "serp_depth": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "configuration": {
+              "type": "object",
+              "properties": {
+                "prompt_ids": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "description": "Public prompt ID scoped to this project.",
+                    "type": "string",
+                    "pattern": "^aip_[a-z][a-z0-9]{23}$"
+                  },
+                  "description": "Active public prompt IDs to observe; each run captures immutable revisions."
+                },
+                "configurations": {
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "const": "dataforseo",
+                        "description": "Provider that supplies this observation."
+                      },
+                      "endpoint": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "description": "Capability-supported provider endpoint."
+                      },
+                      "engine": {
+                        "type": "string",
+                        "enum": ["chat_gpt", "gemini", "claude", "perplexity", "google"],
+                        "description": "Consumer engine, distinct from the model and observation source."
+                      },
+                      "source": {
+                        "type": "string",
+                        "enum": ["consumer_scrape", "model_api", "google_aio"],
+                        "description": "Observation mechanism; model API responses are synthetic tests."
+                      },
+                      "model": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Requested model, or null when unavailable for this source."
+                      },
+                      "parameters": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "$ref": "#/definitions/__schema0"
+                        },
+                        "description": "Requested provider parameters; capability and fresh price checks fail closed."
+                      }
+                    },
+                    "required": ["provider", "endpoint", "engine", "source", "model", "parameters"],
+                    "additionalProperties": false
+                  },
+                  "description": "Exact observation configurations to review before paid launch."
+                },
+                "credential_connection_id": {
+                  "description": "Provider connection returned by the reviewed preview.",
+                  "type": "string",
+                  "pattern": "^conn_[a-z][a-z0-9]{23}$"
+                },
+                "credential_version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Credential identity version returned by preview."
+                },
+                "budget_revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Budget revision returned by preview."
+                },
+                "consent_revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Consent identity returned by preview."
+                },
+                "deadline": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "UTC deadline after which work must stop."
+                },
+                "schedule_id": {
+                  "description": "Public schedule ID scoped to this project.",
+                  "type": "string",
+                  "pattern": "^ais_[a-z][a-z0-9]{23}$"
+                },
+                "planned_at": {
+                  "description": "UTC scheduled occurrence; supplied together with schedule_id.",
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "require_payment": {
+                  "type": "boolean"
+                },
+                "accepted_payment": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                },
+                "payment_scope": {
+                  "type": "string",
+                  "enum": ["recurring"]
+                },
+                "payment_schedule_id": {
+                  "type": "string",
+                  "pattern": "^ais_[a-z][a-z0-9]{23}$"
+                },
+                "payment_recurrence": {
+                  "type": "object",
+                  "properties": {
+                    "cron": {
+                      "type": "string",
+                      "description": "Cron recurrence covered by the quote."
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "description": "Timezone covered by the quote."
+                    }
+                  },
+                  "required": ["cron", "timezone"],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "prompt_ids",
+                "configurations",
+                "credential_connection_id",
+                "credential_version",
+                "budget_revision",
+                "consent_revision",
+                "deadline"
+              ],
+              "additionalProperties": false,
+              "description": "Reviewed immutable configuration for each scheduled occurrence."
+            },
+            "consent": {
+              "description": "Explicit AI provider consent when required by the reviewed configuration.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "state": {
+          "description": "Optional state change. AI schedules default to paused on creation.",
+          "type": "string",
+          "enum": ["active", "paused", "archived"]
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "description": "Optional retry key for this exact request.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": ["project_id", "schedule_id"],
+      "additionalProperties": false,
+      "definitions": {
+        "__schema0": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/__schema0"
+              }
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "$ref": "#/definitions/__schema0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_keyword_schedule",
+    "title": "Set keyword schedule",
+    "description": "Assign keywords to a rank schedule or set their cadence to manual. Preview changes that increase recurring spend. Returns the API's per-keyword statuses. An updated status can include a keyword already on the selected rank schedule.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Public project ID; membership and token scope are enforced.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "schedule_id": {
+          "anyOf": [
+            {
+              "description": "Public rank schedule ID.",
+              "type": "string",
+              "pattern": "^sch_[a-z][a-z0-9]{23}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Public rank schedule ID, or null for manual."
+        },
+        "keyword_ids": {
+          "minItems": 1,
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^kw_[a-z][a-z0-9]{23}$"
+          },
+          "description": "Public IDs of keywords in this project."
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "description": "Optional retry key for this exact request.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": ["project_id", "schedule_id", "keyword_ids"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
     "name": "list_keywords",
     "title": "List project keywords",
     "description": "List the tracked keywords (search terms) of a project with their current rankings: latest_position, previous_position, ranking_url, target URL, tags, schedule, and market. Supports pagination, search, filters, and sorting. Use it for rank positions, rank tracking, keyword rankings, and SERP position lookups. Each keyword includes location_key, language_code, and language_label for its exact market pair. latest_position can be null after a failed check, with unknown observation coverage, or for absence within the requested depth. Read latest_check.status and observation_completeness. Only complete coverage supports absence within depth; a positive position remains valid with truncated coverage. latest_successful_check is the most recent completed observation and can also have unknown coverage.",
@@ -1560,7 +2426,7 @@
   {
     "name": "add_keywords",
     "title": "Add keywords",
-    "description": "Add one or more keywords to a project, optionally with tags, target URL, and schedule. Use search_locations and pass its location_key verbatim; an @language qualifier selects a non-default language for that location.",
+    "description": "Add one or more keywords to a project, optionally with tags, target URL, and schedule. Use search_locations and pass its location_key verbatim; an @language qualifier selects a non-default language for that location. To enroll new or restored keywords in an existing rank schedule, pass schedule_id and preview the same operation if review is required.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -1828,6 +2694,37 @@
             }
           ],
           "description": "Canonical destination URL or site-relative path to associate with the keyword."
+        },
+        "schedule_id": {
+          "description": "Public rank schedule ID.",
+          "type": "string",
+          "pattern": "^sch_[a-z][a-z0-9]{23}$"
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
         }
       },
       "required": ["keywords", "project_id"]
@@ -2768,7 +3665,7 @@
   {
     "name": "enable_sitemap_monitor",
     "title": "Enable sitemap monitor",
-    "description": "Enable the project sitemap monitor. The next scheduled worker sync fetches the sitemap; enabling does not fetch immediately.",
+    "description": "Deprecated. Use update_schedule for unified schedules. Enable the project sitemap monitor. The next scheduled worker sync fetches the sitemap; enabling does not fetch immediately.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -2787,6 +3684,32 @@
           "description": "Identifier of the bisibility project to operate on; list_projects returns valid project ids.",
           "type": "string",
           "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
         }
       },
       "required": ["project_id"]
@@ -2798,12 +3721,16 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "update_schedule"
     }
   },
   {
     "name": "disable_sitemap_monitor",
     "title": "Disable sitemap monitor",
-    "description": "Disable the project sitemap monitor while retaining its existing snapshots.",
+    "description": "Deprecated. Use update_schedule for unified schedules. Disable the project sitemap monitor while retaining its existing snapshots.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -2822,6 +3749,32 @@
           "description": "Identifier of the bisibility project to operate on; list_projects returns valid project ids.",
           "type": "string",
           "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "review": {
+          "description": "Echo the preview token, expected revision and window start to approve an increase.",
+          "type": "object",
+          "properties": {
+            "preview_token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32768,
+              "description": "Review token returned by preview_schedule_change."
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^\\d{1,100}$",
+              "description": "Expected revision returned by the preview."
+            },
+            "window_start": {
+              "type": "string",
+              "maxLength": 40,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "Review window start returned by the preview."
+            }
+          },
+          "required": ["preview_token", "expected_revision", "window_start"],
+          "additionalProperties": false
         }
       },
       "required": ["project_id"]
@@ -2833,6 +3786,10 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "update_schedule"
     }
   },
   {
@@ -6831,7 +7788,7 @@
   {
     "name": "list_prompt_tracker_schedules",
     "title": "List Prompt Tracker schedules",
-    "description": "Read project-scoped Prompt Tracker evidence with original provenance, partial states, and cost uncertainty.",
+    "description": "Deprecated. Use list_schedules for unified schedules. Read project-scoped Prompt Tracker evidence with original provenance, partial states, and cost uncertainty.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -6863,12 +7820,16 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "list_schedules"
     }
   },
   {
     "name": "create_prompt_tracker_schedule",
     "title": "Create Prompt Tracker schedule",
-    "description": "Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
+    "description": "Deprecated. Use create_schedule for unified schedules. Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -7088,12 +8049,16 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "create_schedule"
     }
   },
   {
     "name": "update_prompt_tracker_schedule",
     "title": "Update Prompt Tracker schedule",
-    "description": "Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
+    "description": "Deprecated. Use update_schedule for unified schedules. Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -7317,12 +8282,16 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "update_schedule"
     }
   },
   {
     "name": "archive_prompt_tracker_schedule",
     "title": "Archive Prompt Tracker schedule",
-    "description": "Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
+    "description": "Deprecated. Use update_schedule for unified schedules. Manage project-scoped Prompt Tracker. Preserve immutable revisions, explicit budget consent, and stable retry keys. This does not start an automatic paid baseline.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -7348,6 +8317,10 @@
     },
     "execution": {
       "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "deprecated": true,
+      "replacement": "update_schedule"
     }
   },
   {

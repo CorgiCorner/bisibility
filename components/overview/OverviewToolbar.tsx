@@ -1,9 +1,12 @@
 "use client";
 
 import { useDashboardToolbarControls } from "@/components/dashboard-layout/DashboardToolbarContext";
+import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Toolbar } from "@/components/shell/Toolbar";
 import { Button } from "@/components/ui/Button";
+import { MenuItem } from "@/components/ui/MenuItem";
 import { MenuSelect, type MenuSelectOption } from "@/components/ui/MenuSelect";
+import { menuSelectRowStyle } from "@/components/ui/MenuSelectOptionItem";
 import { appPath } from "@/lib/routing/app-path";
 import { CalendarBlankIcon as CalendarBlank } from "@phosphor-icons/react/dist/csr/CalendarBlank";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
@@ -34,6 +37,7 @@ export function OverviewToolbar({
 }>) {
   const t = useTranslations("projectDashboard.toolbar");
   const dashboardControls = useDashboardToolbarControls();
+  const { readOnly } = useProjectWriteMode();
   const inline = placement === "inline";
   const pathname = usePathname();
   const router = useRouter();
@@ -109,6 +113,18 @@ export function OverviewToolbar({
         <MenuSelect
           ariaLabel={t("tagAriaLabel")}
           leadingIcon={<Tag weight="regular" aria-hidden className="text-fg-muted" size={15} />}
+          menuFooter={
+            canCreateKeyword && !readOnly && initialSelected?.availableTags.length === 0 ? (
+              <MenuItem
+                className="w-full"
+                component={Link}
+                href={appPath(projectRef, "settings", "tags?add=1")}
+                style={menuSelectRowStyle}
+              >
+                <span className="text-fg">{t("createTag")}</span>
+              </MenuItem>
+            ) : null
+          }
           onChange={(value) => pushFilter("tag", value === ALL_TAGS ? null : value)}
           options={tagOptions(t("allTags"), selected.availableTags)}
           triggerClassName="overview-toolbar-filter"

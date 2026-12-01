@@ -46,17 +46,15 @@ const CHECK_PUBLIC_ID = "check_abcdefghijklmnopqrstuvwx";
 const CHECK_PUBLIC_ID_2 = "check_bbcdefghijklmnopqrstuvwx";
 const KEYWORD_PUBLIC_ID = "kw_abcdefghijklmnopqrstuvwx";
 const PROJECT_PUBLIC_ID = "prj_abcdefghijklmnopqrstuvwx";
+const project = { id: "project_1", publicId: PROJECT_PUBLIC_ID };
 
 describe("rank-history export core", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.setSystemTime(reportAsOf);
-    configureHistoryExportDatabase(mocks.prisma);
+    configureHistoryExportDatabase(mocks.prisma, project);
     mocks.writeAuditFailure.mockResolvedValue(undefined);
-    mocks.prisma.project.findFirst.mockResolvedValue({
-      id: "project_1",
-      publicId: PROJECT_PUBLIC_ID,
-    });
+    mocks.prisma.project.findFirst.mockResolvedValue(project);
     mocks.prisma.keyword.findMany.mockResolvedValue([
       {
         createdAt: new Date("2026-01-01T00:00:00.000Z"),
@@ -210,12 +208,9 @@ describe("rank-history export core", () => {
 describe("rank-history CSV format safety", () => {
   beforeEach(() => {
     vi.setSystemTime(reportAsOf);
-    configureHistoryExportDatabase(mocks.prisma);
+    configureHistoryExportDatabase(mocks.prisma, project);
     const keyword = historicKeywordFixture();
-    mocks.prisma.project.findFirst.mockResolvedValue({
-      id: "project_1",
-      publicId: PROJECT_PUBLIC_ID,
-    });
+    mocks.prisma.project.findFirst.mockResolvedValue(project);
     mocks.prisma.keyword.findMany.mockResolvedValue([
       {
         ...keyword,

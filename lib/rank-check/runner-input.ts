@@ -43,6 +43,8 @@ export type RunCheckInput = {
   connection: RankCheckConnectionInput;
   depth?: SerpDepth;
   stopOnMatch?: boolean;
+  /** False skips the altered-results field and the second read. Absent keeps the default of on. */
+  restoreAlteredSerpResults?: boolean;
   provider?: SerpProvider;
   previousPosition?: number | null;
   completedCheckCount?: number;

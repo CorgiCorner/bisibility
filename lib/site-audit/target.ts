@@ -1,5 +1,8 @@
+import { createHash } from "node:crypto";
 import { isBlockedWebhookAddress } from "@/lib/alerts/webhook-target";
 import { parse } from "tldts";
+
+export const urlHash = (url: string) => createHash("sha256").update(url).digest("hex");
 
 export function auditTarget(value: string) {
   const url = new URL(value.includes("://") ? value : `https://${value}`);
@@ -19,6 +22,15 @@ export function auditTarget(value: string) {
   url.hash = "";
   url.search = "";
   return url;
+}
+
+export function matchesAuditTarget(domain: string | null, target: string) {
+  if (!domain) return false;
+  try {
+    return auditTarget(domain.trim()).href === target;
+  } catch {
+    return false;
+  }
 }
 
 export function sameOriginAuditUrl(value: string, base: URL, origin: string): URL | null {

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.51.0] - 2026-12-01
+
+### Added
+
+- Site Audit groups findings with page evidence, lets you recheck fixes and resume crawls, and uses a dedicated queue with site limits and tiered retention.
+- Reopen saved research and add saved keywords from Rank Tracker. The dashboard, run history, Assistant setup, AI Visibility and Model Playground have clearer guidance.
+
+### Changed
+
+- Preview and update schedules and sync pauses with MCP. Self-hosters who skipped the previous release must stop web and worker before migrating retired schedule columns.
+- DataForSEO restores altered results and retries missing ranks within a quoted cost range. Projects can opt out. Bisibility settles the Credits charge after the provider replies.
+
+### Fixed
+
+- Updated auth and patched dependencies. Fixed sitemap queries, transaction reads and accounting upgrades, and filtered injected scripts and malformed requests from error reports.
+
 ## [0.50.0] - 2026-11-18
 
 ### Added

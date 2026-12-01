@@ -60,7 +60,7 @@ const metrics = {
 };
 
 function context(action: string, body: unknown) {
-  const url = new URL(`https://example.test/api/v1/projects/prj_1/domain-overview/${action}`);
+  const url = new URL(`https://example.com/api/v1/projects/prj_1/domain-overview/${action}`);
   return {
     actorId: "user_1",
     auth: { project: { id: "project_1", publicId: "prj_1" } },
@@ -105,6 +105,22 @@ describe("Domain Overview REST handlers", () => {
     mocks.history.mockResolvedValue({ ...moduleSuccess, data: [] });
     mocks.keywords.mockResolvedValue(moduleSuccess);
     mocks.pages.mockResolvedValue(moduleSuccess);
+  });
+
+  it("returns activation required and preserves the existing payment receipt", async () => {
+    mocks.analyze.mockResolvedValueOnce({
+      ok: false,
+      reason: "activation_required",
+      costCents: 0,
+      payment: { kind: "receipt", status: "not_dispatched" },
+    });
+    const response = await postDomainOverviewAnalyze(context("analyze", commonBody), "prj_1");
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({
+      code: "activation_required",
+      type: "https://bisibility.com/problems/activation-required",
+      details: { payment: { kind: "receipt", status: "not_dispatched" } },
+    });
   });
 
   it("parses a free estimate and removes only the top-level ok discriminator", async () => {

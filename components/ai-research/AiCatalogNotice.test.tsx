@@ -1,15 +1,25 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import en from "@/messages/core/en/project-ai-research.json";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { AiCatalogNotice } from "./AiCatalogNotice";
+import { failureMessage } from "./ai-research-failure-copy";
 
-function notice(mode: "prompt" | "visibility", reason?: "no_source") {
+function notice(
+  mode: "prompt" | "visibility",
+  reason?: "no_source" | "activation_required",
+  onRetry?: () => void,
+  activation: { href: string; label: string } | null = null,
+) {
   return render(
-    <FeatureMessagesProvider locale="en" timeZone="UTC" messages={en}>
-      <AiCatalogNotice projectId="prj_fixture" mode={mode} reason={reason} />
-    </FeatureMessagesProvider>,
+    <ActivationLinkProvider href={activation?.href ?? null} label={activation?.label ?? ""}>
+      <FeatureMessagesProvider locale="en" timeZone="UTC" messages={en}>
+        <AiCatalogNotice projectId="prj_fixture" mode={mode} reason={reason} onRetry={onRetry} />
+      </FeatureMessagesProvider>
+    </ActivationLinkProvider>,
   );
 }
 
@@ -43,6 +53,38 @@ describe("module-specific catalog guidance", () => {
     expect(screen.getByRole("button", { name: "About available AI settings" })).toHaveFocus();
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
       "Other settings need a new price check",
+    );
+  });
+  it.each(["prompt", "visibility"] as const)(
+    "asks for a paid plan instead of offering a %s catalog retry that would be refused again",
+    (mode) => {
+      notice(mode, "activation_required", () => undefined);
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Activate a paid plan to run this action.",
+      );
+      expect(screen.getByRole("alert")).not.toHaveTextContent("mini/nano");
+      expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+      expect(screen.queryByRole("link")).toBeNull();
+    },
+  );
+
+  it("leads an activation refusal to the activation surface instead of a dead end", () => {
+    notice("prompt", "activation_required", undefined, {
+      href: "/app/activate?project=prj_fixture",
+      label: "Activate a plan",
+    });
+    expect(screen.getByRole("link", { name: "Activate a plan" })).toHaveAttribute(
+      "href",
+      "/app/activate?project=prj_fixture",
+    );
+  });
+});
+
+describe("research failure copy", () => {
+  it("names paid plan activation for a refused research request", () => {
+    const t = createTranslator({ locale: "en", messages: en, namespace: "projectAiResearch" });
+    expect(failureMessage("activation_required", t)).toBe(
+      "Activate a paid plan to run this action.",
     );
   });
 });

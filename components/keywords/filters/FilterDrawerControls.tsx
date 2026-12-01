@@ -1,6 +1,13 @@
+import { FormField } from "@/components/ui/FieldLabel";
+import { MenuSelect } from "@/components/ui/MenuSelect";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { Slider } from "@/components/ui/Slider";
+import { Switch } from "@/components/ui/Switch";
+import type { KeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
-import type { ComponentType, ReactNode } from "react";
+import { TextAaIcon as TextAa } from "@phosphor-icons/react/dist/csr/TextAa";
+import { useTranslations } from "next-intl";
+import { type ComponentType, type ReactNode, useId } from "react";
 
 export type FilterIcon = ComponentType<{
   className?: string;
@@ -52,6 +59,7 @@ export function FilterCheckTile({
         active ? "border-accent" : "border-border-control"
       }`}
       onClick={onClick}
+      aria-pressed={active}
       style={{
         backgroundColor: active ? "var(--accent-soft)" : "var(--bg-elev)",
       }}
@@ -68,11 +76,39 @@ export function FilterCheckTile({
         {active ? <Check className="text-white" size={11} weight="regular" /> : null}
       </span>
       {Icon ? <Icon className="shrink-0 text-fg-muted" size={14} /> : null}
-      <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-fg">{label}</span>
+      <span className="min-w-0 flex-1 break-words text-[12.5px] font-medium leading-tight text-fg">
+        {label}
+      </span>
       {typeof count === "number" ? (
         <span className="font-sans tabular-nums text-[11px] text-fg-muted">{count}</span>
       ) : null}
     </button>
+  );
+}
+
+export function FilterSwitchRow({
+  active,
+  description,
+  label,
+  onChange,
+}: Readonly<{
+  active: boolean;
+  description: string;
+  label: string;
+  onChange: () => void;
+}>) {
+  const descriptionId = useId();
+  return (
+    <Switch
+      aria-describedby={descriptionId}
+      aria-label={label}
+      checked={active}
+      className="flex w-full flex-row-reverse items-center justify-between gap-3 border-0 bg-transparent p-0 text-fg"
+      description={<span id={descriptionId}>{description}</span>}
+      label={label}
+      labelClassName="font-medium"
+      onChange={onChange}
+    />
   );
 }
 
@@ -103,5 +139,84 @@ export function FilterSegment<T extends string>({
         value={value}
       />
     </div>
+  );
+}
+
+export function FilterSelect<T extends string>({
+  label,
+  onChange,
+  options,
+  value,
+}: Readonly<{
+  label: string;
+  onChange: (value: T) => void;
+  options: readonly { value: T; label: string }[];
+  value: T;
+}>) {
+  return (
+    <FormField label={label} className="content-start justify-items-start">
+      <MenuSelect
+        ariaLabel={label}
+        options={options}
+        value={value}
+        onChange={(next) => {
+          const option = options.find((option) => option.value === next);
+          if (option) onChange(option.value);
+        }}
+      />
+    </FormField>
+  );
+}
+
+type KeywordAttributes = Pick<KeywordFilters, "contains" | "volMin" | "volMax">;
+export function KeywordAttributeFilters({
+  filters,
+  onChange,
+}: Readonly<{
+  filters: KeywordAttributes;
+  onChange: (patch: Partial<KeywordAttributes>) => void;
+}>) {
+  const t = useTranslations("projectRankTracker.keywordImport.management.filters");
+  return (
+    <FilterSection icon={TextAa} title={t("keywordAttributes")}>
+      <div className="mb-2 mt-[13px] flex items-center justify-between">
+        <span className="text-[12px] text-fg-muted">{t("searchVolume")}</span>
+        <span className="font-sans tabular-nums text-[11px] font-semibold text-accent-text">
+          {t("volumeRange", {
+            maximum: filters.volMax,
+            minimum: filters.volMin,
+            isCapped: filters.volMax >= 50 ? "yes" : "other",
+          })}
+        </span>
+      </div>
+      <Slider
+        getAriaLabel={(index) => t(index === 0 ? "volumeMinimumAria" : "volumeMaximumAria")}
+        max={50}
+        min={0}
+        onValueChange={(value) => {
+          const [volMin, volMax] = value as number[];
+          onChange({ volMax, volMin });
+        }}
+        style={{ color: "var(--accent)", marginLeft: 4, marginRight: 4 }}
+        value={[filters.volMin, filters.volMax]}
+      />
+      <div className="flex justify-between font-sans tabular-nums text-[10px] text-fg-muted">
+        <span>{t("volumeMinimum")}</span>
+        <span>{t("volumeMaximum")}</span>
+      </div>
+      <label className="mt-4 block text-[12px] text-fg-muted" htmlFor="keyword-contains">
+        {t("keywordContains")}
+      </label>
+      <div className="mt-2 flex items-center gap-2 rounded-control border border-border-control bg-transparent px-[11px] py-2 transition-colors focus-within:border-accent">
+        <TextAa weight="regular" className="text-fg-muted" size={14} />
+        <input
+          className="min-w-0 flex-1 bg-transparent font-sans tabular-nums text-[12.5px] text-fg outline-none focus-visible:outline-none"
+          id="keyword-contains"
+          onChange={(event) => onChange({ contains: event.target.value })}
+          placeholder={t("keywordContainsPlaceholder")}
+          value={filters.contains}
+        />
+      </div>
+    </FilterSection>
   );
 }

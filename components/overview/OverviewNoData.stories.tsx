@@ -1,8 +1,14 @@
+import { OverviewCoverageSummary } from "@/components/overview/OverviewCoverageSummary";
+import { OverviewKpiGrid } from "@/components/overview/OverviewKpiGrid";
 import { OverviewNoData } from "@/components/overview/OverviewNoData";
 import { overviewFixture } from "@/components/overview/overview-fixtures";
 import { ProjectDashboardMessages } from "@/components/overview/ProjectDashboardMessages";
+import { unmeasuredOverviewReport } from "@/components/overview/quality-test-fixture";
 import type { OverviewView } from "@/components/overview/types";
+import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
 import type { FirstCheckRunPlan } from "@/lib/actions/rank-check-preview";
+import dashboardEs from "@/messages/core/es-ES/project-dashboard.json";
+import sharedEs from "@/messages/core/es-ES/shared.json";
 import type { Meta, StoryObj } from "@storybook/react";
 
 const noDataOverview = {
@@ -144,5 +150,44 @@ export const UsageNeedsReview: Story = {
     budgetReason: "usage_reconciliation_required",
     overview: readyOverview,
     runningCheckCount: 0,
+  },
+};
+
+export const RankingFirstCheckFailed: Story = {
+  args: ReadyForFirstCheck.args,
+  render: () => {
+    const projectRef = "prj_abcdefghijklmnopqrstuvwx";
+    const report = unmeasuredOverviewReport(3);
+    const kpis = overviewFixture.kpis.map((kpi) =>
+      kpi.id === "trackedKeywords"
+        ? { ...kpi, value: 3 }
+        : ({
+            ...kpi,
+            delta: { kind: "firstCheckFailed", runPublicId: "rcr_abcdefghijklmnopqrstuvwx" },
+            deltaTone: "negative",
+            value: null,
+          } satisfies OverviewView["kpis"][number]),
+    );
+    return (
+      <ProjectDashboardMessages
+        locale="es-ES"
+        messages={mergeMessageCatalogs(sharedEs, dashboardEs)}
+      >
+        <div className="flex min-w-0 flex-col gap-4">
+          <OverviewCoverageSummary
+            emptyProject={false}
+            kpis={kpis}
+            projectRef={projectRef}
+            report={report}
+          />
+          <OverviewKpiGrid
+            kpis={kpis}
+            projectRef={projectRef}
+            qualityReport={report}
+            visibilityCoverage={{ limited: false, measured: 0, total: 3 }}
+          />
+        </div>
+      </ProjectDashboardMessages>
+    );
   },
 };

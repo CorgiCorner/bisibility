@@ -156,7 +156,8 @@
         "failedNote": "順位の記録なし",
         "notTerminal": "待機中または実行中",
         "skippedBeforeStart": "{count, plural, other {#件を開始前にスキップ}}",
-        "skippedOrBlocked": "{count} 件がスキップまたはブロック",
+        "showReviewTargets": "{count, plural, other {要確認のターゲット（# 件）を表示}}",
+        "unconfirmedTargets": "{count, plural, other {# 件のターゲットが未確認}}",
         "checkedRanked": "{checked, number} 件確認、{ranked, number} 件ランクイン"
       },
       "deferral": {
@@ -304,7 +305,10 @@
         "selected": "{count, plural, other {#件のターゲットを選択中}}",
         "skippedBy": "{name} が {date} にスキップ",
         "skippedExplanation": "スキップしたターゲットはプロバイダーに送信されず、費用も発生しません。",
-        "skippedOrBlockedExplanation": "スキップまたはブロックされた対象の処理は終了しています。理由は各対象をご確認ください。"
+        "resultNotConfirmed": "結果未確認",
+        "viewCheckLog": "チェック履歴を表示",
+        "unconfirmedPosition": "該当するチェックでは、確認済みの順位は保存されませんでした。新しい順位を調べるには、別のチェックが必要です。",
+        "unconfirmedResults": "{count, plural, other {プロバイダーのチェック結果を確認できませんでした。利用が重複しないよう、該当するチェックは再試行していません。}}"
       },
       "table": {
         "actual": "実績",
@@ -333,7 +337,7 @@
         "providerTransient": "プロバイダーが一時的に利用できません。",
         "providerUnknown": "プロバイダーはこのチェックを完了できませんでした。",
         "skippedBeforeStart": "開始前にスキップ",
-        "sendUnconfirmed": "結果を確認できませんでした。重複消費を避けるため再試行していません。",
+        "sendUnconfirmed": "利用の重複を避けるため再試行なし。",
         "stoppedAfterStart": "開始後に停止",
         "providerCapacityUnavailable": "このプロバイダーでのチェックは一時的に利用できません。料金は請求されていません。しばらくしてから再試行するか、ご自身のプロバイダーキーを接続してください。",
         "costNotRecorded": "コストは記録されていません",
@@ -347,7 +351,7 @@
       "operations": "操作数",
       "usageNotRecorded": "未記録",
       "estimatedOperations": "推定 {count}",
-      "skippedOrBlocked": "スキップまたはブロック",
+      "needsReview": "要確認",
       "retryReview": {
         "title": "延期されたチェックを確認",
         "cancel": "キャンセル",

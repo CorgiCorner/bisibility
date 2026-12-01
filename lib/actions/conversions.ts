@@ -8,6 +8,7 @@ import {
   revalidateTimelineViews,
 } from "@/lib/actions/_shared";
 import { recordAppAction } from "@/lib/activity/app-mutation";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { writeAudit } from "@/lib/auth/audit";
 import { projectGa4KeyEvents } from "@/lib/conversions/ga4";
 import {
@@ -23,6 +24,8 @@ import {
   primaryConversionSignalPayload,
 } from "@/lib/conversions/types";
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { emitSignal } from "@/lib/signals/emit";
 import { SIGNAL_TYPES } from "@/lib/signals/types";
 
@@ -157,6 +160,13 @@ export async function syncConversionSource(input: unknown): Promise<ConversionAc
     connection?.kind === "analytics" && connection.status === "connected" && connection.enabled;
   if (!connected) return { error: "not_connected", ok: false };
   if (data.source === "plausible") {
+    // Plausible is an outbound provider request; the GA4 branch only reprojects stored rows.
+    try {
+      await assertRequestAccess(project.id);
+    } catch (error) {
+      if (!isActivationRequiredError(error)) throw error;
+      return { error: error.reason, message: ACTIVATION_REQUIRED_DETAIL, ok: false };
+    }
     const result = await syncPlausibleConversions(project.id);
     if (!result.ok) return { error: "failed", ok: false };
   } else {

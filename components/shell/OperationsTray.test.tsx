@@ -4,7 +4,8 @@ import type { OperationSnapshot } from "@/lib/rank-check/runs/contract";
 import { AppRealtimeContext, type AppRealtimeValue } from "@/lib/realtime/useAppRealtime";
 import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
 import { UI_RADIUS_ROLES } from "@/lib/ui/design-role-tokens";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   OperationsTray,
@@ -104,6 +105,99 @@ function renderTray(
 
 describe("OperationsTray", () => {
   afterEach(() => vi.useRealTimers());
+
+  it.each(["running", "queued"] as const)(
+    "previews %s work on hover without moving focus",
+    (state) => {
+      vi.useFakeTimers();
+      renderTray([gscImport(state)], "live", false);
+      const trigger = screen.getByRole("button", { name: /open activity/ });
+      fireEvent.pointerMove(trigger, { pointerType: "mouse" });
+      act(() => vi.advanceTimersByTime(500));
+
+      const preview = screen.getByRole("tooltip");
+      expect(preview).toHaveTextContent(gscImport(state).presentation.title);
+      expect(preview).toHaveTextContent("2 / 16");
+      expect(preview.querySelector("button, a")).not.toBeInTheDocument();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(document.body).toHaveFocus();
+
+      vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 10, 100, 22));
+      vi.spyOn(preview, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 38, 300, 200));
+      fireEvent.pointerLeave(trigger, { pointerType: "mouse", clientX: 70, clientY: 32 });
+      fireEvent.pointerMove(document.body, { pointerType: "mouse", clientX: 70, clientY: 35 });
+      expect(preview).toBeVisible();
+      fireEvent.pointerMove(preview, { pointerType: "mouse" });
+      expect(preview).toBeVisible();
+
+      fireEvent.pointerLeave(preview, { pointerType: "mouse" });
+      fireEvent.pointerMove(document.body, { pointerType: "mouse", clientX: 300, clientY: 300 });
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    },
+  );
+
+  it("dismisses a hover preview on Escape and opens only the dialog on click after hover", async () => {
+    renderTray([gscImport("running")], "live", false);
+    const user = userEvent.setup();
+    const trigger = screen.getByRole("button", { name: /open activity/ });
+    await user.hover(trigger);
+    expect(await screen.findByRole("tooltip")).toBeVisible();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+
+    await user.unhover(trigger);
+    await user.hover(trigger);
+    expect(await screen.findByRole("tooltip")).toBeVisible();
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Activity" });
+    expect(document.querySelector("[data-ui-tooltip]")).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: /pause/i })).toBeVisible();
+    const close = within(dialog).getByRole("button", { name: "Close activity" });
+    expect(close).toHaveFocus();
+    await user.click(close);
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("opens on touch activation and skips hover on touch or while a pen is pressed", () => {
+    vi.useFakeTimers();
+    renderTray([gscImport("running")], "live", false);
+    const trigger = screen.getByRole("button", { name: /open activity/ });
+    fireEvent.pointerMove(trigger, { pointerType: "pen", buttons: 1 });
+    fireEvent.touchStart(trigger);
+    fireEvent.pointerMove(trigger, { pointerType: "touch" });
+    act(() => vi.advanceTimersByTime(800));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    fireEvent.touchEnd(trigger);
+    fireEvent.click(trigger);
+    expect(screen.getByRole("dialog", { name: "Activity" })).toBeVisible();
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("opens on Enter and restores focus on Escape without a hover preview", async () => {
+    renderTray([gscImport("running")], "live", false);
+    const user = userEvent.setup();
+    const trigger = screen.getByRole("button", { name: /open activity/ });
+    await user.tab();
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("dialog", { name: "Activity" })).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("keeps the idle Runs link free of hover previews", () => {
+    vi.useFakeTimers();
+    renderTray([], "live", false);
+    fireEvent.pointerMove(screen.getByRole("link", { name: "Runs" }), { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(500));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
 
   it.each(["budget_exhausted", "usage_reconciliation_required"])(
     "does not promise recovery at reset for %s without confirmed amounts",

@@ -157,7 +157,7 @@ describe("WorkspaceSwitcher", () => {
     });
   });
 
-  it("uses a square trigger with equal padding when the sidebar is collapsed", () => {
+  it("opens the project menu from a square icon trigger on the compact rail", async () => {
     render(
       <WorkspaceSwitcher
         activeProjectId={mockWorkspaces[0].id}
@@ -170,6 +170,11 @@ describe("WorkspaceSwitcher", () => {
     const trigger = screen.getByRole("button", { name: "Switch project" });
     expect(trigger).toHaveClass("size-9", "p-0", "justify-center");
     expect(trigger).not.toHaveClass("w-full", "h-11");
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("menu", { name: "Projects" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitem", { name: new RegExp(mockWorkspaces[1].name) }),
+    ).toHaveAttribute("href", `/app/${mockWorkspaces[1].publicId}/dashboard`);
   });
 
   it("keeps the expanded trigger at the collapsed square height", () => {

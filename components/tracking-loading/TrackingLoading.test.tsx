@@ -57,7 +57,12 @@ describe("tracking loading boundaries", () => {
     expect(MarketTrackerLoading).toBe(TrackerLoading);
     const { container } = render(<TrackerLoading />);
     expect(container.querySelector("[data-loading-report-scope]")).not.toBeNull();
-    expect(container.querySelector("[data-loading-report-summary]")).not.toBeNull();
+    expect(container.querySelector("[data-loading-report-summary]")).toBeNull();
+    expect(
+      container.querySelector(
+        '[data-testid="keywords-loading-viewport"] [data-testid="data-table-footer"]',
+      ),
+    ).not.toBeNull();
     expect(container.querySelector("[data-loading-tracker-tabs]")?.children).toHaveLength(2);
   });
   it("keeps legacy overview redirect and loading pointed at the canonical dashboard", () => {

@@ -3,9 +3,12 @@ import type { ModelProviderContext, ModelUsageObserver } from "@/lib/providers/m
 import { vi } from "vitest";
 import plain from "./__fixtures__/plain.json";
 import search from "./__fixtures__/search.json";
+import { MODEL_ID } from "./capabilities";
 
 export const plainFixture = () => structuredClone(plain);
 export const searchFixture = () => structuredClone(search);
+export const lunaPlainFixture = () => ({ ...plainFixture(), model: MODEL_ID as string });
+export const lunaSearchFixture = () => ({ ...searchFixture(), model: MODEL_ID as string });
 export const context = (): ModelProviderContext => ({
   apiKey: "SYNTHETIC-ARBITRARY-CREDENTIAL-CANARY",
   accountDigest: "a".repeat(64),
@@ -23,7 +26,7 @@ export function column(modelId = "gpt-4.1"): ModelColumn {
   };
 }
 export const input = () => ({
-  column: column(),
+  column: column(MODEL_ID),
   operationKey: "operation:synthetic",
   prompt: "SYNTHETIC-PROMPT-CANARY",
   responseLanguage: "en",

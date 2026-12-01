@@ -29,6 +29,13 @@ export const promptTrackerToolNames = {
   promptResearchSuggestionsGenerate: "prompt_research_suggestions_generate",
 } as const;
 
+export const deprecatedPromptTrackerSchedules = {
+  listPromptTrackerSchedules: "list_schedules",
+  createPromptTrackerSchedule: "create_schedule",
+  updatePromptTrackerSchedule: "update_schedule",
+  archivePromptTrackerSchedule: "update_schedule",
+} as const;
+
 type InputSchema = {
   properties?: Record<string, unknown>;
   required?: string[];

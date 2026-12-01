@@ -80,6 +80,7 @@
       "pauseError": "No se ha podido pausar la sincronización de datos de búsqueda. Actualiza la página e inténtalo de nuevo.",
       "resumeError": "No se ha podido reanudar la sincronización de datos de búsqueda. Actualiza la página e inténtalo de nuevo.",
       "retryError": "No se ha podido reintentar la sincronización de datos de búsqueda. Actualiza la página e inténtalo de nuevo.",
+      "activationRequired": "Para sincronizar se necesita un plan de pago. Activa un plan de pago para sincronizar. Los datos ya importados siguen disponibles.",
       "saveValidation": "Revisa los ajustes destacados antes de guardar.",
       "saveError": "No se han podido guardar los ajustes de sincronización de datos de búsqueda.",
       "readOnly": "Solo lectura",

@@ -67,6 +67,7 @@ function request(route: "live" | "queued", priority?: number): ProviderRequest {
         device: "desktop",
         language_code: "en",
         search_param: "&nfpr=1",
+        resolve_poisoned_results: true,
         location_code: 2840,
         ...(priority === undefined ? {} : { priority }),
       },

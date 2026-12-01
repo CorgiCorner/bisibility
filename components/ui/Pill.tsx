@@ -7,6 +7,10 @@ import { Button, type ButtonProps } from "./Button";
 export const compactBadgeClassName =
   "inline-flex flex-none items-center rounded-full px-[7px] py-0.5 text-[9.5px] font-semibold bg-accent-soft text-accent-text";
 
+export function CompactBadge({ className, ...props }: Readonly<ComponentProps<"span">>) {
+  return <span className={cn(compactBadgeClassName, className)} {...props} />;
+}
+
 export type PillProps = Omit<ButtonProps, "size"> & {
   active?: boolean;
   size?: "sm" | "md" | "lg";

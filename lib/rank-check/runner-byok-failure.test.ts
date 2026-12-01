@@ -60,15 +60,16 @@ it.each([
       },
     };
     const error = await failedCheck(provider).catch((cause: unknown) => cause);
+    const chargedCents = (earlierPage ? 1.2 : 0) * 2 + costCents * 2;
     expect(error).toBeInstanceOf(RankCheckRunnerError);
-    expect(error).toMatchObject({ code: "provider_failed", chargedCents: costCents });
-    expect(ledger.rows).toHaveLength(earlierPage ? 2 : 1);
+    expect(error).toMatchObject({ code: "provider_failed", chargedCents });
+    expect(ledger.rows).toHaveLength((earlierPage ? 2 : 1) * 2);
     expect(ledger.rows.at(-1)).toMatchObject({
       costCents,
       failed: true,
       measurementStatus: "recorded",
     });
-    if (costCents > 0) expect(fallbackAttempt(error, "dataforseo")).toBeNull();
+    if (chargedCents > 0) expect(fallbackAttempt(error, "dataforseo")).toBeNull();
     else expect(fallbackAttempt(error, "dataforseo")).not.toBeNull();
   },
 );

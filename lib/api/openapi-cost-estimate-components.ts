@@ -1,3 +1,4 @@
+import { MAX_RANK_READS_PER_CHECK } from "@/lib/rank-check/second-read-limits";
 import { sdkName, taggedUnion, usdCents, usdNumber } from "./openapi-sdk-schema";
 
 const costCount = { minimum: 0, type: "number" } as const;
@@ -48,8 +49,13 @@ const selectedCostOption = {
   properties: {
     additional_page_cost_cents: { ...costCount, ...usdCents },
     additional_page_cost_usd: { ...costCount, ...usdNumber },
+    fixed_surcharge_cents: { ...costCount, ...usdCents },
+    fixed_surcharge_usd: { ...costCount, ...usdNumber },
     key: { type: "string" },
     label: { type: "string" },
+    max_reads: { maximum: MAX_RANK_READS_PER_CHECK, minimum: 1, type: "integer" },
+    max_top_100_check_cost_cents: { ...costCount, ...usdCents },
+    max_top_100_check_cost_usd: { ...costCount, ...usdNumber },
     short_label: { type: "string" },
     top_100_check_cost_cents: { ...costCount, ...usdCents },
     top_100_check_cost_usd: { ...costCount, ...usdNumber },
@@ -60,8 +66,13 @@ const selectedCostOption = {
   required: [
     "additional_page_cost_cents",
     "additional_page_cost_usd",
+    "fixed_surcharge_cents",
+    "fixed_surcharge_usd",
     "key",
     "label",
+    "max_reads",
+    "max_top_100_check_cost_cents",
+    "max_top_100_check_cost_usd",
     "short_label",
     "top_100_check_cost_cents",
     "top_100_check_cost_usd",

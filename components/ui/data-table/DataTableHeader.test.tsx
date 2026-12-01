@@ -2,7 +2,8 @@ import {
   renderWithFeatureMessages,
   sharedControlTestMessages,
 } from "@/i18n/test-support/render-with-feature-messages";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { DataTable } from "./DataTable";
 import type { DataTableColumn } from "./data-table-types";
@@ -63,7 +64,14 @@ describe("DataTableHeader", () => {
       <DataTable
         ariaLabel="Helpful columns"
         columns={[
-          { accessorKey: "name", header: "Sessions", meta: { title: "Long help about sessions" } },
+          {
+            accessorKey: "name",
+            header: "Sessions",
+            meta: {
+              headerHelp: "Analytics sources for this column",
+              title: "Long help about sessions",
+            },
+          },
           { accessorKey: "score", id: "raw-score", header: () => <span>Translated score</span> },
         ]}
         id="helpful-headers"
@@ -72,7 +80,10 @@ describe("DataTableHeader", () => {
         sorting={null}
       />,
     );
-    expect(screen.getByRole("columnheader", { name: "Sessions" })).toBeInTheDocument();
+    const sessions = screen.getByRole("columnheader", { name: "Sessions" });
+    expect(
+      within(sessions).getByRole("button", { name: "Analytics sources for this column" }),
+    ).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Translated score" })).toBeInTheDocument();
   });
 
@@ -105,6 +116,58 @@ describe("DataTableHeader", () => {
     expect(table).not.toHaveClass("-mt-px");
     expect(headerRow).toHaveClass("border-y");
     expect(headerRow).not.toHaveClass("border-t-0");
+  });
+
+  it("moves visible unpinned columns by keyboard and keeps sorting separate", () => {
+    const onSortingChange = vi.fn();
+    const onOrderChange = vi.fn();
+    function ReorderableTable() {
+      const [order, setOrder] = useState<readonly string[]>(["name", "score", "hidden", "volume"]);
+      return (
+        <DataTable
+          ariaLabel="Reorderable columns"
+          columnOrder={order}
+          columns={[
+            ...columns,
+            { accessorKey: "name", id: "hidden", header: "Hidden" },
+            { accessorKey: "score", id: "volume", header: "Volume" },
+          ]}
+          columnVisibility={{ hidden: false }}
+          id="reorderable-headers"
+          onColumnOrderChange={(next) => {
+            onOrderChange(next);
+            setOrder(next);
+          }}
+          onSelectionChange={vi.fn()}
+          onSortingChange={onSortingChange}
+          rows={[{ id: "a", name: "Alpha", score: 2 }]}
+          selection={new Set()}
+          sorting={null}
+        />
+      );
+    }
+    render(<ReorderableTable />);
+    expect(screen.queryByRole("button", { name: "Reorder Name column" })).toBeNull();
+    const grip = screen.getByRole("button", { name: "Reorder Score column" });
+    grip.focus();
+
+    fireEvent.keyDown(grip, { key: "ArrowRight", altKey: true });
+
+    expect(onOrderChange).toHaveBeenCalledExactlyOnceWith(["name", "volume", "hidden", "score"]);
+    expect(screen.getAllByRole("columnheader").map((header) => header.dataset.columnId)).toEqual([
+      "selection",
+      "name",
+      "volume",
+      "score",
+    ]);
+    expect(grip).toHaveFocus();
+    expect(onSortingChange).not.toHaveBeenCalled();
+    fireEvent.click(
+      within(screen.getByRole("columnheader", { name: "Score" })).getByRole("button", {
+        name: "Sort Score descending",
+      }),
+    );
+    expect(onSortingChange).toHaveBeenCalledWith({ direction: "desc", field: "ranking" });
   });
 
   it("cycles descending-first sort through descending, ascending and default", () => {

@@ -13,6 +13,7 @@ import {
   ProviderQuoteUnavailableError,
 } from "@/lib/provider-rates/native-quote";
 import { ownCredentialVersion } from "@/lib/provider-usage/credential-version";
+import { resolvePoisonedResults } from "@/lib/providers/serp/dataforseo-resolve-poisoned";
 import { formatQuantity } from "@usagekit/core";
 import type { ProviderRate } from "@usagekit/views";
 import { connectionRates, unknownFigure } from "./rates";
@@ -28,7 +29,7 @@ type Variant = {
 };
 
 /** Reference requests are explicit; a row is a whole request, never a unit coefficient. */
-function referenceVariants(provider: string): Variant[] {
+function referenceVariants(provider: string, restoreAlteredSerpResults?: boolean): Variant[] {
   if (provider === "serpapi")
     return [1, 10].map((unitsPerCheck) => ({
       id: `request:rank_check:${unitsPerCheck * 10}`,
@@ -44,7 +45,7 @@ function referenceVariants(provider: string): Variant[] {
     const matched = nativeProviderCatalog.match(provider, {
       method: "POST",
       url: "/v3/serp/google/organic/live/advanced",
-      body: [{ depth }],
+      body: [{ depth, ...resolvePoisonedResults(restoreAlteredSerpResults) }],
     });
     if (matched.operation === "unknown") continue;
     variants.push({
@@ -112,15 +113,23 @@ export async function loadNativeProviderRates(
   state: Pick<ProviderUiState, "project" | "binding">,
   connection: StoredUiConnection,
 ): Promise<ProviderRate[]> {
-  const variants = referenceVariants(connection.provider);
+  const listed = referenceVariants(connection.provider);
   const coefficients = connectionRates(connection, state.binding.canManage === true);
-  const unavailable = () => [...coefficients, ...variants.map(unknownQuote)];
-  if (!variants.length || !connection.enabled || connection.status !== "connected")
-    return unavailable();
+  if (!listed.length || !connection.enabled || connection.status !== "connected") {
+    return [...coefficients, ...listed.map(unknownQuote)];
+  }
   const stored = await db.providerConnection.findUnique({
     where: { id: connection.id },
-    select: { credentialsEncrypted: true },
+    select: {
+      credentialsEncrypted: true,
+      project: { select: { restoreAlteredSerpResults: true } },
+    },
   });
+  const variants = referenceVariants(
+    connection.provider,
+    stored?.project.restoreAlteredSerpResults,
+  );
+  const unavailable = () => [...coefficients, ...variants.map(unknownQuote)];
   const version = ownCredentialVersion(
     connection.provider,
     connection.id,

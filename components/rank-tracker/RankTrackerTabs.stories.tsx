@@ -18,7 +18,6 @@ const meta = {
   args: {
     activeTab: "runs",
     projectRef: "prj_story",
-    runsCount: 1_248,
     savedCount: 36,
     trackedCount: 248,
   },

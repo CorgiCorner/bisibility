@@ -8,7 +8,9 @@ import {
   cloneElement,
   isValidElement,
   type ReactElement,
+  type FocusEvent as ReactFocusEvent,
   type ReactNode,
+  type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
   useCallback,
   useEffect,
@@ -48,6 +50,7 @@ export type TooltipProps = {
   semantics?: TooltipSemantics;
   wrapperClassName?: string;
   openOnClick?: boolean;
+  hoverOnly?: boolean;
 };
 
 const TOUCH_OPEN_DELAY = 700;
@@ -87,12 +90,14 @@ function TooltipContent({
   disabled = false,
   tone = "inverse",
   openOnClick = false,
+  hoverOnly = false,
 }: Readonly<TooltipProps>) {
   const { beginClose, beginOpen } = useTooltipContext();
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [requestedOpen, setOpen] = useState(false);
   const open = requestedOpen && !disabled;
   const [warmCycle, setWarmCycle] = useState(false);
+  if (hoverOnly && disabled && requestedOpen) setOpen(false);
 
   const isDescription = semantics === "description";
   const descriptionId = useId();
@@ -167,25 +172,39 @@ function TooltipContent({
     "aria-describedby"?: string;
     "aria-label"?: string;
     "aria-labelledby"?: string;
+    onFocus?: (e: ReactFocusEvent<Element>) => void;
+    onPointerMove?: (e: ReactPointerEvent<Element>) => void;
     onTouchStart?: (e: ReactTouchEvent<Element>) => void;
     onTouchEnd?: (e: ReactTouchEvent<Element>) => void;
     onTouchCancel?: (e: ReactTouchEvent<Element>) => void;
   };
 
-  let childElement = cloneElement(child, {
-    onTouchStart: (e: ReactTouchEvent<Element>) => {
-      childProps.onTouchStart?.(e);
-      handleTouchStart();
-    },
-    onTouchEnd: (e: ReactTouchEvent<Element>) => {
-      childProps.onTouchEnd?.(e);
-      handleTouchEnd();
-    },
-    onTouchCancel: (e: ReactTouchEvent<Element>) => {
-      childProps.onTouchCancel?.(e);
-      handleTouchEnd();
-    },
-  });
+  let childElement = hoverOnly
+    ? cloneElement(child, {
+        onFocus: (e: ReactFocusEvent<Element>) => {
+          childProps.onFocus?.(e);
+          e.preventDefault();
+        },
+        onPointerMove: (e: ReactPointerEvent<Element>) => {
+          childProps.onPointerMove?.(e);
+          // Radix ignores touch pointers. A pressed pen or mouse is not hovering either.
+          if (e.buttons !== 0) e.preventDefault();
+        },
+      })
+    : cloneElement(child, {
+        onTouchStart: (e: ReactTouchEvent<Element>) => {
+          childProps.onTouchStart?.(e);
+          handleTouchStart();
+        },
+        onTouchEnd: (e: ReactTouchEvent<Element>) => {
+          childProps.onTouchEnd?.(e);
+          handleTouchEnd();
+        },
+        onTouchCancel: (e: ReactTouchEvent<Element>) => {
+          childProps.onTouchCancel?.(e);
+          handleTouchEnd();
+        },
+      });
 
   if (isDescription) {
     childElement = cloneElement(childElement as ReactElement<Record<string, unknown>>, {
@@ -214,6 +233,7 @@ function TooltipContent({
     <span
       className={cn("relative inline-flex max-w-full", wrapperClassName)}
       onClickCapture={(event) => {
+        if (hoverOnly) return;
         clickInProgressRef.current = true;
         if (openOnClick && !disabled) {
           // This help action owns opening; prevent the primitive's trigger-click dismissal.
@@ -237,7 +257,7 @@ function TooltipContent({
         open={open}
         onOpenChange={(next) => {
           if (next) {
-            if (touchActiveRef.current || touchOpenedRef.current) return;
+            if ((hoverOnly && disabled) || touchActiveRef.current || touchOpenedRef.current) return;
             setOpen(true);
             setWarmCycle(beginOpen());
           } else {
@@ -253,23 +273,25 @@ function TooltipContent({
         }}
       >
         <Primitive.TooltipTrigger asChild>{childElement}</Primitive.TooltipTrigger>
-        <Primitive.TooltipPortal>
-          <Primitive.TooltipContent
-            onEscapeKeyDown={openOnClick ? dismissTouch : undefined}
-            onPointerDownOutside={openOnClick ? dismissTouch : undefined}
-            side={side}
-            align={alignment ?? "center"}
-            sideOffset={6}
-            data-ui-tooltip
-            data-tone={tone}
-            data-interactive={interactive || undefined}
-            className={tooltipStyles.content}
-            data-instant={warmCycle || reducedMotion || undefined}
-          >
-            {content}
-            {arrow ? <Primitive.TooltipArrow className="fill-fg" /> : null}
-          </Primitive.TooltipContent>
-        </Primitive.TooltipPortal>
+        {(!hoverOnly || !disabled) && (
+          <Primitive.TooltipPortal>
+            <Primitive.TooltipContent
+              onEscapeKeyDown={openOnClick ? dismissTouch : undefined}
+              onPointerDownOutside={openOnClick ? dismissTouch : undefined}
+              side={side}
+              align={alignment ?? "center"}
+              sideOffset={6}
+              data-ui-tooltip
+              data-tone={tone}
+              data-interactive={interactive || undefined}
+              className={tooltipStyles.content}
+              data-instant={warmCycle || reducedMotion || undefined}
+            >
+              {content}
+              {arrow ? <Primitive.TooltipArrow className="fill-fg" /> : null}
+            </Primitive.TooltipContent>
+          </Primitive.TooltipPortal>
+        )}
       </Primitive.Tooltip>
       {isDescription && !disabled ? (
         <span id={descriptionId} style={visuallyHidden}>

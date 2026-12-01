@@ -1,20 +1,17 @@
 import { keywordRows } from "@/components/keywords/keywords-fixtures";
 import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
-import { presentReportSummary } from "@/lib/rank-reports/presentation";
 import { screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { KeywordChangeCell } from "./KeywordChangeCell";
 import { KeywordRankValue } from "./KeywordRankValue";
 import { KeywordRecordedCheckCell } from "./KeywordRecordedCheckCell";
-import { KeywordReportSummary } from "./KeywordReportSummary";
 import {
   currentScopeUnavailableRow,
   rankPoint,
   rankQualityGroup,
   rankQualityRow,
-  wholeScopeReport,
 } from "./keyword-rank-quality.test-fixture";
 
 function Wrapper({ children }: Readonly<{ children: ReactNode }>) {
@@ -87,66 +84,6 @@ describe("rank quality UI", () => {
     expect(screen.getByText("Failed")).toBeInTheDocument();
     expect(screen.getByText(/Last known #6/)).toBeInTheDocument();
     expect(screen.getByText("Current position unknown")).toBeInTheDocument();
-  });
-
-  it("renders whole-scope counts from the report regardless of the currently displayed page", () => {
-    render(<KeywordReportSummary report={presentReportSummary(wholeScopeReport())} expected={1} />);
-    expect(screen.getByTestId("keyword-full-scope-report")).toHaveTextContent("10 targets");
-    expect(screen.getByTestId("keyword-full-scope-report")).toHaveTextContent("4 ranked");
-    expect(screen.getByText("No comparable baseline")).toBeInTheDocument();
-    expect(screen.queryByText(/Current page/)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Explain: Organic visibility/ })).toBeInTheDocument();
-  });
-
-  it("hides old headline values while a new report is loading", () => {
-    const report = presentReportSummary(wholeScopeReport());
-    render(<KeywordReportSummary report={report} expected={10} pending />);
-    const summary = screen.getByTestId("keyword-full-scope-report");
-    expect(summary).toHaveAttribute("aria-busy", "true");
-    expect(summary).not.toHaveTextContent("measured");
-    expect(summary).not.toHaveTextContent("Freshness");
-    expect(screen.queryByRole("status")).toBeNull();
-  });
-
-  it("shows direction counts from the whole report and omits them when comparison was not requested", () => {
-    const report = wholeScopeReport();
-    const { rerender } = render(
-      <KeywordReportSummary report={presentReportSummary(report)} expected={1} />,
-    );
-    expect(screen.getByText("1 improved; 1 declined")).toBeInTheDocument();
-    rerender(
-      <KeywordReportSummary
-        report={presentReportSummary({
-          ...report,
-          comparison: "not_requested",
-          movementCounts: null,
-        })}
-        expected={1}
-      />,
-    );
-    expect(screen.queryByText("1 improved; 1 declined")).not.toBeInTheDocument();
-  });
-
-  it("does not populate full-scope metrics from page rows when the server report is missing", () => {
-    render(<KeywordReportSummary expected={120} />);
-    expect(
-      screen.getByText("120 matching targets; full-scope measurement unavailable"),
-    ).toBeInTheDocument();
-    expect(screen.queryByTestId("keyword-full-scope-report")).not.toBeInTheDocument();
-  });
-
-  it("keeps unavailable metric and comparison values unknown rather than zero", () => {
-    const report = wholeScopeReport();
-    report.metric.value = null;
-    report.metric.dataCoverage = null;
-    report.metric.observedCoverage = null;
-    render(<KeywordReportSummary report={presentReportSummary(report)} expected={10} />);
-    expect(screen.getByRole("status", { name: /Organic visibility: unknown/ })).toBeInTheDocument();
-    expect(
-      screen.getByText("Data coverage unknown; observed coverage unknown"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("No comparable baseline")).toBeInTheDocument();
-    expect(screen.queryByText("Metric change 0")).not.toBeInTheDocument();
   });
 
   it("does not borrow the first child's execution status for a group", () => {

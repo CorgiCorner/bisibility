@@ -32,7 +32,7 @@ import {
 } from "./domain-overview-input";
 import { commonLookupFailureResponse } from "./lookup-failure-response";
 import { providerOrigin } from "./request-origin";
-import { dataResponse, errorResponse } from "./responses";
+import { ACTIVATION_REQUIRED_DETAIL, dataResponse, errorResponse } from "./responses";
 import { retryHeaders } from "./retry-headers";
 import { readJsonBody, scopedProject, snakeizeKeys } from "./surface";
 
@@ -59,6 +59,11 @@ function lookupError(ctx: ApiContext, outcome: DomainOverviewLookupFailure) {
   return paymentFailureResponse(lookupErrorBase(ctx, outcome), outcome);
 }
 function lookupErrorBase(ctx: ApiContext, outcome: DomainOverviewLookupFailure) {
+  if (outcome.reason === "activation_required")
+    return errorResponse(outcome.reason, ACTIVATION_REQUIRED_DETAIL, 403, {
+      headers: ctx.headers,
+      instance: ctx.instance,
+    });
   const commonFailure = commonLookupFailureResponse(ctx, outcome, failureDetails(outcome));
   if (commonFailure) return commonFailure;
   if (outcome.reason === "wallet_budget_exhausted")

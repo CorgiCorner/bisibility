@@ -14,6 +14,7 @@ import { resolveManualLocalDriver } from "@/lib/local-monitoring-host/manual-dri
 import { localProjectScope } from "@/lib/local-monitoring-store/access";
 import type { LocalDatabase } from "@/lib/local-monitoring-store/context";
 import { prepareLocalMeasurementRun } from "@/lib/local-monitoring-store/prepare-run";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { monitorWorkerBinding } from "./binding";
 import { claimMonitorJob } from "./claim";
 import { continueMonitorRun } from "./continuation";
@@ -98,7 +99,15 @@ export async function executeMonitorJob(
         { binding: monitorWorkerBinding(claim, clock), adapterForItem: driver.bindPreparedItem },
       );
       // This helper invokes each in-process permit once. The following recovery also handles pre-send failures.
-      await executePreparedMonitorRun(prepared, async () => undefined);
+      try {
+        await executePreparedMonitorRun(prepared, async () => undefined);
+      } catch (error) {
+        if (!isActivationRequiredError(error)) throw error;
+        await db.$transaction(async (tx) => {
+          await assertMonitorClaim(tx, claim, clock());
+          await tx.$executeRaw`UPDATE local_monitor_launch_intents SET reason=${error.reason},version=version+1,"updatedAt"=${clock()} WHERE id=${claim.id}`;
+        });
+      }
     }
     return await continueMonitorRun(claim, db, clock);
   } catch (error) {
@@ -116,7 +125,11 @@ export async function executeMonitorJob(
         tx,
         claim,
         "blocked",
-        job.expiresAt <= clock() ? "expired" : "admission_refused",
+        isActivationRequiredError(error)
+          ? error.reason
+          : job.expiresAt <= clock()
+            ? "expired"
+            : "admission_refused",
         clock(),
       ),
     );

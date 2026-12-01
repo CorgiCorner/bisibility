@@ -13,6 +13,16 @@ function renderCard(children: ReactNode) {
 }
 
 describe("OrganicConversionsCard", () => {
+  it("shows an outline settings link for an unconnected project", () => {
+    renderCard(<OrganicConversionsCard model={{ kind: "connect" }} projectRef="prj_1" />);
+    const action = screen.getByRole("link", { name: "Connect analytics" });
+    expect(action).toHaveAttribute("href", "/app/prj_1/settings/conversions");
+    expect(action).toHaveAttribute("data-variant", "outline");
+    expect(action.parentElement).toContainElement(
+      screen.getByRole("heading", { name: "Organic conversions" }),
+    );
+  });
+
   it("shows the period delta, page links, and a quiet footer action", () => {
     renderCard(
       <OrganicConversionsCard

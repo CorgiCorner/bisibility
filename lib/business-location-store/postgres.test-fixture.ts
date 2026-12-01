@@ -24,6 +24,7 @@ const tables = [
 /** Own random database, full real migration chain; never alters or drops the supplied database. */
 export async function businessLocationDatabase(
   prefix: "business_locations_" | "bisibility_local_review_" = "business_locations_",
+  beforeMigration?: string,
 ) {
   const adminUrl = process.env.PROVIDER_UI_TEST_DATABASE_URL;
   if (!adminUrl) throw new Error("Owned PostgreSQL fixture URL is required.");
@@ -67,7 +68,7 @@ export async function businessLocationDatabase(
     created = true;
     await client.connect();
     const migrations = (await readdir("prisma/migrations"))
-      .filter((entry) => /^\d{14}_/u.test(entry))
+      .filter((entry) => /^\d{14}_/u.test(entry) && (!beforeMigration || entry < beforeMigration))
       .sort();
     if (!migrations.includes(businessLocationMigration))
       throw new Error("Full business-location expansion migration is missing.");

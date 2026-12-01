@@ -50,7 +50,7 @@ describe("data migration registry metadata", () => {
         lifecycle: "active",
         execution: "deploy-blocking",
         prerequisiteSchemaMigrationId: "20261117213000_project_sync_pauses",
-        contractMigrationId: "20261118213000_drop_project_sync_flags",
+        contractMigrationId: "20261120010000_drop_schedule_default_and_sync_flags",
       }),
     ]);
     await expect(

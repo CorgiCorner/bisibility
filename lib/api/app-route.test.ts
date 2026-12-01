@@ -37,6 +37,7 @@ import { ProjectNotFoundError } from "@/lib/actions/_shared";
 import { ApiConflictError, ApiInputError, ApiNotFoundError } from "@/lib/api/errors";
 import { AuthorizationError } from "@/lib/auth/authorize";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderAllocationExhaustedError } from "@/lib/provider-usage/enforcement";
 import {
   DeploymentAdmissionExhaustedError,
@@ -59,6 +60,20 @@ import { withAppRoute } from "./app-route";
 const request = new Request("https://example.com/api/rank-check-runs");
 
 describe("withAppRoute", () => {
+  it("returns an activation problem before the legacy subscription mapping", async () => {
+    const response = await withAppRoute(async () => {
+      throw new OperationAccessDeniedError({
+        reason: "activation_required",
+        subscriptionRequired: true,
+      });
+    })(request);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({
+      code: "activation_required",
+      type: "https://bisibility.com/problems/activation-required",
+    });
+  });
+
   it("returns typed capacity details from the app HTTP boundary", async () => {
     const details = {
       dimension: "scheduledKeywords",
