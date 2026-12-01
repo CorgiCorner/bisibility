@@ -2,6 +2,7 @@ import "server-only";
 
 import { awaitWithSignal, withDeadline } from "@/lib/async/abort";
 import { reportRequestFailure } from "@/lib/observability/request-failure";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { analyticsReadDeadlineMs } from "@/lib/providers/analytics/read-deadline";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { markProviderNeedsReauth } from "@/lib/providers/auth-state";
@@ -55,6 +56,7 @@ export async function getSearchPerformanceTotals(ctx: ApiContext, projectId: str
       }, signal),
     );
   } catch (error) {
+    if (isActivationRequiredError(error)) throw error;
     if (ctx.req.signal.aborted || (error instanceof Error && error.name === "TimeoutError")) {
       if (!ctx.req.signal.aborted) reportRequestFailure(error, "api_dispatch", 504);
       return errorResponse(

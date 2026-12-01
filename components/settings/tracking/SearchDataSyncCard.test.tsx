@@ -2,6 +2,7 @@ import {
   SearchDataSyncCard,
   type SearchSyncMetrics,
 } from "@/components/settings/tracking/SearchDataSyncCard";
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import {
   renderWithTrackingSettingsMessages as render,
   renderWithFeatureMessages,
@@ -380,6 +381,59 @@ describe("SearchDataSyncCard", () => {
       fireEvent.click(screen.getByRole("button", { name: actionName }));
       await waitFor(() => expect(action).toHaveBeenCalledWith({ projectId: "prj_1", transition }));
       expect(routerMock.refresh).toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    [
+      "resume",
+      { ...metrics, pausedReason: "user", state: "paused" } satisfies SearchSyncMetrics,
+      "Resume Search Console sync",
+    ],
+    [
+      "retry",
+      { ...metrics, state: "failed" } satisfies SearchSyncMetrics,
+      "Retry Search Console sync",
+    ],
+  ] as const)(
+    "leads a refused %s to activation instead of offering it again",
+    async (transition, actionMetrics, actionName) => {
+      const action = vi.fn(async () => ({
+        message: "untranslated server detail",
+        ok: false as const,
+        reason: "activation_required" as const,
+      }));
+      render(
+        <ActivationLinkProvider href="/app/activate?project=prj_1" label="Activate a plan">
+          <SearchDataSyncCard
+            canEdit
+            metrics={actionMetrics}
+            pace="normal"
+            projectId="prj_1"
+            retentionMonths={16}
+            resumeAction={action}
+            retryAction={action}
+            updateSettings={vi.fn()}
+          />
+        </ActivationLinkProvider>,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: actionName }));
+      await waitFor(() =>
+        expect(
+          screen.getByText(
+            "Syncing needs a paid plan. Activate a paid plan to sync. Data already imported stays available.",
+          ),
+        ).toBeInTheDocument(),
+      );
+      expect(action).toHaveBeenCalledWith({ projectId: "prj_1", transition });
+      expect(screen.getByRole("link", { name: "Activate a plan" })).toHaveAttribute(
+        "href",
+        "/app/activate?project=prj_1",
+      );
+      expect(screen.queryByRole("button", { name: actionName })).not.toBeInTheDocument();
+      expect(mocks.showToast).not.toHaveBeenCalled();
+      expect(routerMock.refresh).not.toHaveBeenCalled();
     },
   );
 

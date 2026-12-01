@@ -1,9 +1,28 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   countCappedDays: vi.fn(),
   loadImportRow: vi.fn(),
-  prisma: { searchAnalyticsImport: { update: vi.fn() } },
+  prisma: { searchAnalyticsImport: { update: vi.fn(), updateMany: vi.fn() } },
   readConnection: vi.fn(),
   recordImportFailure: vi.fn(),
   projectGa4: vi.fn(),
@@ -49,6 +68,37 @@ describe("runOrganicSessionsBackfillBatch", () => {
       problem: null,
     });
     mocks.syncRange.mockResolvedValue({ capHit: false });
+  });
+
+  it("skips a stored import without request access before calling the provider", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      runOrganicSessionsBackfillBatch({ projectId: "project_1", property: "123456789" }),
+    ).resolves.toMatchObject({
+      blocked: true,
+      daysProcessed: 0,
+      reason: "activation_required",
+    });
+    expect(access).toHaveBeenCalledWith("project_1");
+    expect(mocks.syncRange).toHaveBeenCalledTimes(0);
+    expect(mocks.prisma.searchAnalyticsImport.updateMany).toHaveBeenCalledWith({
+      data: {
+        lastErrorClass: "activation_required",
+        pausedReason: null,
+        state: "queued",
+        workflowId: null,
+      },
+      where: {
+        id: "imp_1",
+        OR: [
+          { state: { in: ["queued", "running", "waiting_for_first_data"] } },
+          { pausedReason: "rate_limited", state: "paused" },
+        ],
+      },
+    });
+    access.mockRestore();
   });
 
   it("walks a thirty-day-capable range newest first and completes once it reaches retention", async () => {

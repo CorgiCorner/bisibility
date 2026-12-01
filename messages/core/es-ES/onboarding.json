@@ -302,8 +302,8 @@
         "balance": "Saldo: {balance, number}",
         "dataforseo": {
           "capability": "También impulsa la investigación de palabras clave y la dificultad.",
-          "costCaption": "Pago por comprobación: desde unos 0,002 $",
-          "costDetail": "Se factura en USD según la profundidad que configures: unos 0,002 $ en el Top 10 y 0,02 $ en el Top 100. Las cuentas nuevas reciben 1 $ de crédito de prueba; las recargas parten de 50 $ y no son una cuota mensual.",
+          "costCaption": "Pago por comprobación: desde unos 0,004 $ y hasta unos 0,008 $",
+          "costDetail": "Se factura en USD según la profundidad que configures: desde unos 0,004 $ hasta 0,008 $ en el Top 10, y desde unos 0,022 $ hasta 0,044 $ en el Top 100, porque una comprobación que parece alterada se lee una vez más. Un proyecto puede desactivar la restauración en la configuración para pagar una página por comprobación. Las cuentas nuevas reciben 1 $ de crédito de prueba; las recargas parten de 50 $ y no son una cuota mensual.",
           "label": "DataForSEO"
         },
         "getCredentials": "Obtener credenciales de API",

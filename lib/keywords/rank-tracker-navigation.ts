@@ -114,6 +114,22 @@ export function resetRankTrackerPage(query: RankTrackerQueryState): RankTrackerQ
   return { ...query, page: 1 };
 }
 
+export function clearRankTrackerGridFilters(
+  query: RankTrackerQueryState,
+  locationFiltered: boolean,
+) {
+  const next = resetRankTrackerPage({
+    ...query,
+    filters: emptyKeywordFilters,
+    lens: locationFiltered ? { ...query.lens, locationId: null } : query.lens,
+    search: "",
+  });
+  const fields: RankTrackerQueryField[] = ["search", ...RANK_TRACKER_FILTER_FIELDS];
+  if (locationFiltered) fields.push("location");
+  fields.push("page");
+  return [next, fields] as const;
+}
+
 export function patchRankTrackerFilters(
   query: RankTrackerQueryState,
   filters: KeywordFilters,

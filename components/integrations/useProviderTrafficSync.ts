@@ -7,6 +7,9 @@ import type {
 } from "@/lib/integrations/types";
 import { useState } from "react";
 
+/** A sync outcome; an activation refusal also carries the activation action. */
+export type ProviderSyncResult = ProviderTestResult & { activationRequired?: boolean };
+
 const demoTrafficSync = async (): Promise<ProviderTrafficSyncResult> => ({
   connections: 1,
   keywordSnapshots: 12,
@@ -21,6 +24,7 @@ export function useProviderTrafficSync({
   syncProjectTraffic = demoTrafficSync,
 }: {
   messages: {
+    activationRequired: string;
     failed: string;
     noSource: string;
     updated: (keywords: number, pages: number) => string;
@@ -30,14 +34,25 @@ export function useProviderTrafficSync({
   syncProjectTraffic?: ProviderActionHandlers["syncProjectTraffic"];
 }) {
   const [syncPending, setSyncPending] = useState(false);
-  const [syncResult, setSyncResult] = useState<ProviderTestResult | null>(null);
+  const [syncResult, setSyncResult] = useState<ProviderSyncResult | null>(null);
+  // A refused sync stays refused until the plan changes, so the control is not offered again.
+  const [syncBlocked, setSyncBlocked] = useState(false);
 
   async function handleTrafficSync() {
-    if (readOnly) return;
+    if (readOnly || syncBlocked) return;
     setSyncPending(true);
     setSyncResult(null);
     try {
       const result = await syncProjectTraffic({ projectId: projectId ?? "prj_storybook" });
+      if (result.refusal) {
+        setSyncBlocked(true);
+        setSyncResult({
+          activationRequired: true,
+          message: messages.activationRequired,
+          ok: false,
+        });
+        return;
+      }
       const failures = result.runs.filter((run) => run.status === "failed").length;
       setSyncResult({
         message:
@@ -55,5 +70,5 @@ export function useProviderTrafficSync({
       setSyncPending(false);
     }
   }
-  return { handleTrafficSync, syncPending, syncResult };
+  return { handleTrafficSync, syncBlocked, syncPending, syncResult };
 }

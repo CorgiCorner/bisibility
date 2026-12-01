@@ -17,6 +17,8 @@ const FILTER_PARAMS = [
   ["intents", "intents"],
   ["serp", "serp"],
   ["lastCheck", "lastCheck"],
+  ["measurementResult", "measurementResult"],
+  ["schedule", "schedule"],
   ["wrongUrl", "wrongUrl"],
   ["urlChanged", "urlChanged"],
   ["aiOverviewShown", "aiOverviewShown"],

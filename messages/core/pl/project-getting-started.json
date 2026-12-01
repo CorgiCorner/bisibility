@@ -11,6 +11,15 @@
       "first_check": "Uruchom pierwsze sprawdzenie pozycji",
       "confirm_competitors": "Potwierdź konkurentów"
     },
+    "result": {
+      "completedChecks": "{count, plural, one {# ukończone sprawdzenie pozycji} few {# ukończone sprawdzenia pozycji} many {# ukończonych sprawdzeń pozycji} other {# ukończonego sprawdzenia pozycji}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {i # dodatkowy konkurent} few {i # dodatkowych konkurentów} many {i # dodatkowych konkurentów} other {i # dodatkowych konkurentów}}",
+        "keywords": "{count, plural, one {i # dodatkowe słowo kluczowe} few {i # dodatkowe słowa kluczowe} many {i # dodatkowych słów kluczowych} other {i # dodatkowego słowa kluczowego}}",
+        "sources": "{count, plural, one {i # dodatkowe źródło danych} few {i # dodatkowe źródła danych} many {i # dodatkowych źródeł danych} other {i # dodatkowego źródła danych}}"
+      }
+    },
     "cta": {
       "create_project": "Utwórz projekt",
       "connect_source": "Połącz źródło danych",

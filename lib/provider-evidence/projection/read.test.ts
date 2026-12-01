@@ -4,7 +4,7 @@ import { readCheckEvidence } from "./read";
 
 vi.mock("server-only", () => ({}));
 describe("DM-15 batched projection reader", () => {
-  it("uses three batched reads for fifty checks and returns null for legacy rows", async () => {
+  it("skips recovery reads for legacy checks without a provider identity", async () => {
     const checks = Array.from({ length: 50 }, (_, i) => ({
       id: `internal-${i}`,
       publicId: `check-${i}`,
@@ -27,7 +27,9 @@ describe("DM-15 batched projection reader", () => {
     );
     expect(result.size).toBe(50);
     expect([...result.values()].every((value) => value === null)).toBe(true);
-    for (const table of Object.values(db)) expect(table.findMany).toHaveBeenCalledTimes(1);
+    expect(db.rankCheck.findMany).toHaveBeenCalledOnce();
+    expect(db.providerDispatchIdentity.findMany).toHaveBeenCalledOnce();
+    expect(db.providerRecoveryCandidate.findMany).not.toHaveBeenCalled();
     expect(db.providerDispatchIdentity.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {

@@ -1,7 +1,9 @@
 vi.mock("@/lib/auth/audit", () => ({ writeAuditFailure: vi.fn() }));
 vi.mock("@/lib/ai-research/history-payment", () => ({ aiHistoryPayments: async () => new Map() }));
 
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { AuthorizationError } from "@/lib/auth/authorize";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import { notFound } from "@/tests/next-navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -109,6 +111,34 @@ describe("AI action authorization", () => {
       expect.objectContaining({ projectId: "internal-project", actorId: "actor" }),
       expect.objectContaining(input),
     );
+  });
+});
+
+describe("activation refusals reach the page as a typed result", () => {
+  it("returns the activation detail for refused research", async () => {
+    mocks.analyze.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(analyzeAiResearchAction("prj_public", "visibility", input)).resolves.toEqual({
+      ok: false,
+      reason: "activation_required",
+      message: ACTIVATION_REQUIRED_DETAIL,
+    });
+  });
+  it("returns the activation detail for a refused catalog read", async () => {
+    mocks.catalog.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(getAiResearchCatalogAction("prj_public")).resolves.toEqual({
+      ok: false,
+      reason: "activation_required",
+      message: ACTIVATION_REQUIRED_DETAIL,
+    });
+  });
+  it("keeps other access refusals on their existing path", async () => {
+    const error = new OperationAccessDeniedError({ subscriptionRequired: true });
+    mocks.catalog.mockRejectedValueOnce(error);
+    await expect(getAiResearchCatalogAction("prj_public")).rejects.toBe(error);
   });
 });
 

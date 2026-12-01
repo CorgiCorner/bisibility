@@ -255,6 +255,7 @@
       },
       "unified": {
         "syncSaveFailed": "同期スケジュールを保存できませんでした。",
+        "syncActivationRequired": "この同期をオンにするには有料プランが必要です。オンにするには有料プランを有効にしてください。インポート済みのデータは引き続き利用できます。",
         "inspectionSettings": "URL 検査の設定",
         "checks": "チェック",
         "data_sync": "データ同期",
@@ -296,6 +297,12 @@
         "dataSyncArchive": "このデータ同期はアーカイブできません。",
         "dataSyncUnsupported": "このデータ同期はプロジェクトごとにまだオンまたはオフにできません ({syncKind})。",
         "kindRequired": "データ同期の種類が必要です。",
+        "mcpAiPaymentReview": "ウェブアプリで、この AI スケジュールの定期支払いの見積もりを確認して承認してください。",
+        "mcpInvalidChange": "このスケジュールの種類で使えるフィールドを指定し、有効な変更を入力してください。",
+        "mcpStateOnly": "このデータ同期で変更できる状態は有効と一時停止のみです。",
+        "mcpLocalState": "現在のモニターのバージョンを指定して、このスケジュールを一時停止またはアーカイブしてください。再有効化はウェブアプリで確認してください。",
+        "mcpReviewRequired": "同じ引数で preview_schedule_change を呼び出し、review.preview_token、review.expected_revision、review.window_start を指定して再試行してください。",
+        "mcpReviewStale": "同じ引数で preview_schedule_change を再度呼び出し、新しい review.preview_token、review.expected_revision、review.window_start を指定して再試行してください。",
         "notFound": "スケジュールが見つかりません。",
         "projectRequired": "このスケジュールを変更するにはプロジェクト ID が必要です。",
         "transition": "有効にする前に、アーカイブしたスケジュールを一時停止へ戻してください。"

@@ -1,5 +1,5 @@
 import type { ModelNormalizedResponse } from "@/lib/providers/model/transport-evidence";
-import { capability } from "./capabilities";
+import { modelIdentity } from "./capabilities";
 import type { NativeEnvelope } from "./native-schema";
 import { consultedSources } from "./sources";
 import { unsettledUsage } from "./unsettled-usage";
@@ -11,7 +11,7 @@ export function unsettledResponse(
 ): ModelNormalizedResponse {
   return {
     actualProviderId: "openai",
-    actualModelId: capability(response.model) ? response.model : null,
+    actualModelId: modelIdentity(response.model) ? response.model : null,
     state: "unknown",
     failure: "accounting_unknown",
     answer: null,

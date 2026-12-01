@@ -13,6 +13,7 @@ import type { KeywordDetailActions } from "./action-utils";
 import { KeywordDetailHeaderChrome } from "./KeywordDetailHeaderChrome";
 import { KeywordEditDrawer } from "./KeywordEditDrawer";
 import { KeywordHeaderActions } from "./KeywordHeaderActions";
+import { KeywordMoreActions } from "./KeywordMoreActions";
 import { exportHistoryCsv } from "./keyword-history-export";
 import { useKeywordScheduleModal } from "./use-keyword-schedule-modal";
 import { useRankCheckPoll } from "./use-rank-check-poll";
@@ -77,9 +78,7 @@ export function KeywordHeaderCard({
         actions={
           <KeywordHeaderActions
             canUpdateKeyword={canUpdateKeyword}
-            editing={editing}
             effectiveDepth={effectiveDepth}
-            onExport={() => exportHistoryCsv(keyword)}
             onRunCheck={(depth) =>
               void preflight.request({
                 depth,
@@ -87,10 +86,17 @@ export function KeywordHeaderCard({
                 spec: { kind: "single", keywordId: keyword.id as `kw_${string}`, v: 1 },
               })
             }
-            onToggleEdit={() => setEditing((value) => !value)}
             providerRate={providerRate}
             runPending={runPending}
             runActive={activeRunId !== null}
+          />
+        }
+        moreActions={
+          <KeywordMoreActions
+            canUpdateKeyword={canUpdateKeyword}
+            editing={editing}
+            onExport={() => exportHistoryCsv(keyword)}
+            onToggleEdit={() => setEditing((value) => !value)}
           />
         }
         scheduleTargets={scheduleTargets}

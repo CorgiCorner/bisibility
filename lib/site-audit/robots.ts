@@ -1,4 +1,9 @@
-import { type AuditTransport, type CrawlBudget, fetchAuditPage } from "./fetch";
+import {
+  AuditOriginDeferredError,
+  type AuditTransport,
+  type CrawlBudget,
+  fetchAuditPage,
+} from "./fetch";
 
 function pathMatches(pattern: string, path: string) {
   const anchored = pattern.endsWith("$");
@@ -65,7 +70,11 @@ export function auditRobotsPolicy(
       });
       if (fetched.status !== 200 && fetched.status !== 404) {
         limitations.push(`robots.txt returned HTTP ${fetched.status}.`);
-        if (fetched.status === 429) throw new Error("robots.txt is rate limited.");
+        if (
+          fetched.status === 429 ||
+          (fetched.status === 503 && fetched.headers.has("retry-after"))
+        )
+          throw new AuditOriginDeferredError("origin_throttled");
         if (origin !== target.origin || new URL(fetched.url).origin !== target.origin)
           throw new Error("Canonical origin robots.txt could not be read.");
       }
@@ -74,7 +83,8 @@ export function auditRobotsPolicy(
       if ([200, 404].includes(fetched.status) && final.pathname === "/robots.txt")
         policies.set(final.origin, Promise.resolve(text));
       return text;
-    } catch {
+    } catch (error) {
+      if (error instanceof AuditOriginDeferredError && transport.reserveRequest) throw error;
       unavailable = true;
       const message = "robots.txt could not be read; no additional paths were crawled.";
       if (!limitations.includes(message)) limitations.push(message);

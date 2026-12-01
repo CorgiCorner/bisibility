@@ -4,6 +4,7 @@
       "add": "Añadir",
       "addKeyword": "Añadir palabra clave",
       "allTags": "Todas las etiquetas",
+      "createTag": "Crear etiqueta",
       "dateRangeAriaLabel": "Intervalo de fechas",
       "last28Days": "Últimos 28 días",
       "last7Days": "Últimos 7 días",
@@ -32,6 +33,7 @@
       "tooltipMore": "+{count, number} más"
     },
     "organicConversions": {
+      "definition": "Consulta qué páginas generan registros, compras u otras conversiones a partir de búsquedas orgánicas.",
       "conversions": "Conversiones",
       "deltaNew": "nuevo",
       "deltaUnchanged": "sin cambios",
@@ -42,6 +44,7 @@
       "unavailable": "No se han podido leer las conversiones."
     },
     "seoCost": {
+      "definition": "Consulta el coste mensual de los proveedores y la parte del proyecto en las suscripciones y otros costes SEO.",
       "empty": "No hay coste registrado este mes.",
       "openUsage": "Abrir Uso",
       "split": "operaciones {operations} · suscripciones {subscriptions} · puntual {oneOff}",

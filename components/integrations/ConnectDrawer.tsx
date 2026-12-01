@@ -34,6 +34,7 @@ import { ConnectionRatePanel } from "@/components/provider-management/Connection
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Sheet } from "@/components/ui/Sheet";
 import { useToast } from "@/components/ui/toast-context";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { useZodForm } from "@/lib/forms/use-zod-form";
 import type {
   IntegrationProviderData,
@@ -153,7 +154,7 @@ export function ConnectDrawer({
           title: t("testRequiredTitle"),
         };
       }
-      await activeActions.connectProvider(
+      await capacityActionClient(activeActions.connectProvider)(
         connectInput(values, {
           expectedConnectionId: provider.connectionId ?? null,
           expectedConnectionUpdatedAt: provider.connectionUpdatedAt ?? null,

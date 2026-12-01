@@ -3,7 +3,7 @@ import type { KeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import type { ActiveLens, LensLocationOption } from "@/lib/keywords/lens-model";
 import type { MarketGridViewRow } from "@/lib/keywords/market-grid-model";
 import { keywordSavedViewConfig } from "@/lib/keywords/saved-view-model";
-import type { useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { capturedKeywordFiltersSummary } from "./keyword-scope-summary";
 
@@ -17,9 +17,10 @@ type Input = {
 };
 
 export function useKeywordsGridViewState(input: Input) {
+  const controls = useTranslations("projectRankTracker.keywordImport.management.filters");
   const filterChips = useMemo(
-    () => getLocalizedKeywordFilterChips(input.filters, input.t),
-    [input.filters, input.t],
+    () => getLocalizedKeywordFilterChips(input.filters, input.t, controls),
+    [input.filters, input.t, controls],
   );
   const targetRows = useMemo(
     () => input.rows.flatMap((row) => (row.kind === "group" ? (row.subRows ?? []) : [row])),

@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import { itemStatusChipPresentation } from "@/components/ui/status-chip-mapping";
 import type { ProjectRef } from "@/lib/routing/app-path";
+import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { useLocale, useTranslations } from "next-intl";
-import { type RunItemFilter, runFilters } from "./RunPageModel";
+import { isUnconfirmedRunTarget, type RunItemFilter, runFilters } from "./RunPageModel";
 import { RunPageTargetActions } from "./RunPageTargetActions";
 import type { RunPageData, RunPageItem } from "./RunPageTypes";
 import { runTargetNote, runTargetTableColumns } from "./run-target-table-columns";
@@ -21,12 +22,14 @@ type RunPageTargetsProps = {
   onMutate: (mutation: "run-now" | "skip" | "retry-failed" | "retry-deferred") => void;
   projectRef: ProjectRef;
   run: RunPageData;
+  showFilters?: boolean;
   summary: { active: boolean; planned: boolean };
 };
 
 const ignoreSorting = () => undefined;
 function expandedTargetRow(row: RunPageItem) {
   return (
+    isUnconfirmedRunTarget(row) ||
     row.status === "deferred" ||
     row.accountBlocks?.length ||
     row.rankCheck?.attempts?.some((attempt) => attempt.outcome !== "ok")
@@ -45,7 +48,7 @@ function RunPageFilters({
   return (
     <div
       aria-label={t("filterTargets")}
-      className="inline-flex min-h-[34px] items-center gap-0.5 rounded-control border border-border-control p-[3px]"
+      className="inline-flex min-h-[34px] max-w-full items-center gap-0.5 overflow-x-auto rounded-control border border-border-control p-[3px]"
       role="radiogroup"
     >
       {filters.map(({ count, value }) => {
@@ -53,11 +56,11 @@ function RunPageFilters({
           value === "all"
             ? t("allTargets")
             : value === "skipped"
-              ? t("skippedOrBlocked")
+              ? t("needsReview")
               : statusT(itemStatusChipPresentation(value).messageKey);
         return (
           <label
-            className={`h-[26px] cursor-pointer rounded-control border px-2.5 text-[12.5px] font-normal leading-[24px] ${filter === value ? "border-border-control bg-nav-active text-fg" : "border-transparent bg-transparent text-fg-muted"}`}
+            className={`relative h-[26px] shrink-0 cursor-pointer whitespace-nowrap rounded-control border px-2.5 text-[12.5px] font-normal leading-[24px] has-[:focus-visible]:outline has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-accent-solid ${filter === value ? "border-border-control bg-nav-active text-fg" : "border-transparent bg-transparent text-fg-muted"}`}
             key={value}
             title={count === null ? undefined : t("targets", { count })}
           >
@@ -89,12 +92,14 @@ export function RunPageTargets({
   onMutate,
   projectRef,
   run,
+  showFilters = true,
   summary,
 }: Readonly<RunPageTargetsProps>) {
   const deploymentMode = useDeploymentMode();
   const locale = useLocale();
   const t = useTranslations("projectRuns.rankRuns");
   const statusT = useTranslations("shared.controls.status");
+  const narrow = useMediaQuery("(max-width: 639px)");
   const live = summary.active && filter === "all";
   const showNotes =
     run.status === "blocked" ||
@@ -121,8 +126,8 @@ export function RunPageTargets({
             {live ? t("newestFirst") : t("alphabetical")}
           </p>
         </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <RunPageFilters filter={filter} onFilter={onFilter} run={run} />
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          {showFilters ? <RunPageFilters filter={filter} onFilter={onFilter} run={run} /> : null}
           <RunPageTargetActions
             busy={busy}
             canMutate={canMutate}
@@ -139,6 +144,7 @@ export function RunPageTargets({
         columns={runTargetTableColumns({
           deploymentMode,
           locale,
+          narrow,
           projectRef,
           run,
           showNotes,

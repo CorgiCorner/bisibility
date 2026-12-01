@@ -1,5 +1,6 @@
 "use client";
 
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { HelpButton } from "@/components/ui/HelpButton";
@@ -33,6 +34,14 @@ export function AiCatalogNotice({
 }>) {
   const t = useTranslations("projectAiResearch");
   const noSource = reason === "no_source";
+  // A retry would meet the same refusal, so activation shows only what fixes it.
+  if (reason === "activation_required")
+    return (
+      <Card role="alert" className="flex flex-wrap items-center gap-2 text-ui-body text-fg-muted">
+        <p className="m-0 min-w-0 flex-1">{t("activationRequired")}</p>
+        <ActivationAction />
+      </Card>
+    );
   return (
     <Card role="alert" className="flex flex-wrap items-center gap-2 text-ui-body text-fg-muted">
       <p className="m-0 min-w-0 flex-1">

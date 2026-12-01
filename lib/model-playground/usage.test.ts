@@ -244,3 +244,16 @@ it("retains only the reviewed OpenAI alias-to-snapshot pair as the same requeste
   response.actualProviderId = "anthropic";
   expect(() => createModelUsageReceipt(expected, response)).toThrow("frozen model column");
 });
+
+it.each(["OpenAI", null])("retains the OpenRouter Luna snapshot with provider %s", (provider) => {
+  const expected = binding();
+  expected.column.modelId = "openai/gpt-6-luna";
+  const response = measuredResult();
+  response.column = expected.column;
+  response.actualProviderId = provider;
+  response.actualModelId = "openai/gpt-6-luna-20260922";
+  const receipt = createModelUsageReceipt(expected, response);
+  expect(validateModelUsageReceipt(receipt, expected)).toEqual(receipt);
+  response.actualModelId = "openai/gpt-6-luna-20990101";
+  expect(() => createModelUsageReceipt(expected, response)).toThrow("frozen model column");
+});

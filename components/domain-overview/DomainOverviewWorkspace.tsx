@@ -1,8 +1,12 @@
 "use client";
 import { ActionPaymentModal } from "@/components/action-payment/ActionPaymentModal";
-import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine";
 import { useActionPaymentReview } from "@/components/action-payment/useActionPaymentReview";
 import { useSessionSpend } from "@/components/cost-estimate/SessionSpendProvider";
+import { StoredDomainOverviewView } from "@/components/demo-research/StoredDomainOverviewView";
+import {
+  StoredReportHistory,
+  type StoredReportSelection,
+} from "@/components/research-history/StoredReportHistory";
 import { ProviderAccessEmptyState } from "@/components/ui/ProviderAccessEmptyState";
 import { ProviderAccessGate } from "@/components/ui/ProviderAccessGate";
 import type { ActionPaymentOption } from "@/lib/action-payment/contract";
@@ -11,6 +15,7 @@ import { appPath } from "@/lib/routing/app-path";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { DomainOverviewAnalyzeCard } from "./DomainOverviewAnalyzeCard";
+import { DomainOverviewFailedAttempt } from "./DomainOverviewFailedAttempt";
 import { DomainOverviewResultsLoading } from "./DomainOverviewLoadingSkeletons";
 import { DomainOverviewRecentTargets } from "./DomainOverviewRecentTargets";
 import { DomainOverviewResults } from "./DomainOverviewResults";
@@ -18,12 +23,12 @@ import { DomainOverviewStatePanel } from "./DomainOverviewStatePanel";
 import {
   type DomainOverviewWorkspaceProps,
   detectedDomainScope,
-  estimateInput,
   failureCharge,
   failureResetAt,
   failureState,
   reportFrom,
   supportedResearchScope,
+  workspaceEstimateInput,
 } from "./domain-overview-workspace-model";
 import { useDomainOverviewEstimate } from "./useDomainOverviewEstimate";
 import { useDomainOverviewHistory } from "./useDomainOverviewHistory";
@@ -52,23 +57,14 @@ export function DomainOverviewWorkspace({
   const activeResearchScope = supportedResearchScope(researchScope);
   const providerReady = context.providerStatus === "connected";
   const [target, setTarget] = useState(initialTarget);
+  const [storedReport, setStoredReport] = useState<StoredReportSelection | null>(null);
   const [domainScopeOverride, setDomainScopeOverride] = useState<DomainOverviewScope | undefined>(
     detectedDomainScope(initialTarget) === "root" ? undefined : initialScope,
   );
   const [paymentOption, setPaymentOption] = useState<ActionPaymentOption>();
   const paymentReview = useActionPaymentReview();
   const requestInput = (nextTarget: string, nextScope = domainScopeOverride) =>
-    activeResearchScope
-      ? {
-          ...estimateInput({
-            domainScope: nextScope,
-            projectId,
-            researchScope: activeResearchScope,
-            target: nextTarget,
-          }),
-          ...(paymentOption ? { paymentOptionId: paymentOption.id } : {}),
-        }
-      : { estimateOnly: true, projectId, target: nextTarget };
+    workspaceEstimateInput(projectId, nextTarget, activeResearchScope, nextScope, paymentOption);
   const { estimate, scheduleEstimate } = useDomainOverviewEstimate(
     analyzeAction,
     requestInput,
@@ -190,7 +186,10 @@ export function DomainOverviewWorkspace({
             setDomainScopeOverride(next);
             if (activeResearchScope) scheduleEstimate(target, next);
           }}
-          onSubmit={(next, fresh) => void analyze(next, fresh)}
+          onSubmit={(next, fresh) => {
+            setStoredReport(null);
+            void analyze(next, fresh);
+          }}
           disabled={run.unresolved}
           onPaymentOptionChange={(option) => {
             setPaymentOption(option);
@@ -205,23 +204,28 @@ export function DomainOverviewWorkspace({
         />
       </ProviderAccessGate>
       <ActionPaymentModal review={paymentReview} />
-      {report && run.failure ? (
-        <DomainOverviewStatePanel
-          charged={failureCharge(run.failure)}
-          projectRef={projectRef}
-          researchScope={researchScope}
-          state={failureState(run.failure) ?? "lookup_failed"}
-        />
-      ) : null}
-      {run.failure && "payment" in run.failure ? (
-        <PaymentChargeLine payment={run.failure.payment} />
-      ) : null}
+      <StoredReportHistory
+        onOpen={setStoredReport}
+        projectRef={projectRef}
+        surface="domain_overview"
+      />
+      <DomainOverviewFailedAttempt
+        failure={run.failure}
+        showState={Boolean(report)}
+        projectRef={projectRef}
+        researchScope={researchScope}
+      />
       <DomainOverviewRecentTargets
         currentTarget={report?.target}
-        onOpen={navigation.openRecent}
+        onOpen={(recent) => {
+          setStoredReport(null);
+          navigation.openRecent(recent);
+        }}
         targets={recentTargets}
       />
-      {submitting && !report ? (
+      {storedReport?.surface === "domain_overview" ? (
+        <StoredDomainOverviewView archive result={storedReport.report} />
+      ) : submitting && !report ? (
         <DomainOverviewResultsLoading ariaLabel={uiT("loading")} />
       ) : report && activeResearchScope ? (
         <DomainOverviewResults

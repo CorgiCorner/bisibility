@@ -49,6 +49,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/alerts/evaluate", () => ({
   evaluateKeywordAlerts: mocks.evaluateKeywordAlerts,
 }));
+const connectionUse = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/notifications/events", () => ({
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,

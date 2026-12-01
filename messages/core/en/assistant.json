@@ -34,7 +34,7 @@
     "tokenLimit": "Answer token limit",
     "tokenLimitMax": "Max",
     "tokenLimitTokens": "Up to {count} output tokens",
-    "tokenLimitHint": "Caps the output of the whole answer, reasoning and tool steps included. A stopped Credits answer is charged an estimate of what it generated, which can be more than you saw and is never more than the answer reserved.",
+    "tokenLimitHint": "Caps the output of the whole answer, reasoning and tool steps included. A stopped Credits answer is charged an estimate of what it generated, which can be more than you saw. The final charge is settled after the provider responds and can be higher or lower.",
     "stopChargeNote": "Stop charges at once an estimate of what was generated so far, which can be more than you saw. An OpenRouter answer is corrected to its exact cost within {minutes} minutes. It can take your Credits balance below zero.",
     "funding": "AI funding",
     "byok": "Own key",
@@ -105,7 +105,8 @@
       "credits_paused": "Paid AI credits are paused for now. Answers with your own key still work.",
       "assistant_paused": "The AI assistant is paused for now. Please try again later.",
       "team_daily_limit": "Your team has reached today's limit for paid AI credits. It resets at midnight UTC; answers with your own key still work.",
-      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again."
+      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again.",
+      "activation_required": "Activate a paid plan to run this action."
     },
     "statuses": {
       "proposed": "Proposed",
@@ -157,14 +158,15 @@
     "notConnected": "Not connected",
     "setup": {
       "title": "Set up your assistant",
-      "description": "The assistant needs to be enabled by your administrator and have at least one model available. Then follow these three steps.",
+      "description": "An administrator needs to enable Assistant and make at least one model available.",
       "connectTitle": "Connect an AI provider",
+      "providerConnected": "AI provider connected",
       "connectDescription": "Add your own key or use Credits where available.",
       "memberConnectDescription": "An admin chooses Credits or adds a shared key. In own-key mode, you can also use a personal key for chat.",
-      "memberLimitsDescription": "View the project limit. Ask an admin if it needs to change.",
+      "memberLimitsDescription": "View the monthly AI Credits limit. Ask an admin if it needs to change.",
       "connectAction": "Open Providers",
-      "limitsTitle": "Review your usage limits",
-      "limitsDescription": "Choose a spending limit that works for this project.",
+      "limitsTitle": "Review spending limits (optional)",
+      "limitsDescription": "You can cap monthly AI Credits spending for this project.",
       "limitsAction": "View usage settings",
       "startTitle": "Start a conversation",
       "startDescription": "Check the setup, then choose a model and ask your first question.",

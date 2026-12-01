@@ -131,7 +131,7 @@ describe("snapshot continuation control", () => {
       />,
     );
     await open();
-    expect(screen.getByRole("dialog")).toHaveTextContent("≈ 2 Credits");
+    expect(screen.getByRole("dialog")).toHaveTextContent("about 20 credits");
     expect(screen.getByRole("dialog")).not.toHaveTextContent("$");
     await act(async () => confirm());
     expect(action).toHaveBeenCalledWith(

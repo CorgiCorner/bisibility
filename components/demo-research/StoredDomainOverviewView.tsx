@@ -5,8 +5,9 @@ import type { StoredDomainOverviewResult } from "@/lib/domain-overview/stored";
 import { StoredResearchEmpty } from "./StoredResearchEmpty";
 
 export function StoredDomainOverviewView({
+  archive,
   result,
-}: Readonly<{ result: StoredDomainOverviewResult | null }>) {
+}: Readonly<{ archive?: boolean; result: StoredDomainOverviewResult | null }>) {
   if (!result) return <StoredResearchEmpty module="domainOverview" />;
   const { history, keywords, pages, ...report } = result;
   return (
@@ -17,7 +18,7 @@ export function StoredDomainOverviewView({
       projectRef=""
       readOnly
       report={report}
-      storedFreshness={result}
+      storedFreshness={{ ...result, archive }}
       storedModules={{ keywords, pages }}
       tableError={null}
       tableFetchedCount={{

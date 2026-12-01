@@ -10,7 +10,10 @@ import type { RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query-ty
 import { rankTrackerScope } from "@/lib/keywords/rank-tracker-report-scope";
 import { keywordSavedViewConfigV2 } from "@/lib/keywords/saved-view-v2-model";
 import { keywordViewModified } from "@/lib/keywords/view-modified-state";
-import { setPersonalDefault } from "@/lib/project-surface-preferences/actions";
+import {
+  savePersonalPresentation,
+  setPersonalDefault,
+} from "@/lib/project-surface-preferences/actions";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import { canonicalSavedViewHref } from "@/lib/saved-views/navigation";
 import type { TablePresentation } from "@/lib/saved-views/presentation-model";
@@ -38,6 +41,7 @@ export function KeywordPersonalViewControl({
 }>) {
   const router = useRouter();
   const t = useTranslations("shared.personalViews");
+  const toolbar = useTranslations("projectRankTracker.list.toolbar");
   const labels = Object.fromEntries(
     personalViewLabelKeys.map((key) => [key, t(key)]),
   ) as PersonalViewLabels;
@@ -77,8 +81,14 @@ export function KeywordPersonalViewControl({
       projectId={projectId}
       scopeKey={context.scopeKey}
       scopeSummary={scopeSummary}
+      formatTriggerLabel={(name) => toolbar("viewName", { name })}
       views={context.views}
       setDefaultAction={setPersonalDefault}
+      savePersonalLayout={{
+        action: savePersonalPresentation,
+        label: t("save"),
+        modified: layoutModified,
+      }}
       onRefresh={() => router.refresh()}
       onClearDraft={onDiscardLayout}
       onSelect={(view) =>

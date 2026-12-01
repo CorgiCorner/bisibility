@@ -135,6 +135,16 @@ it("preserves an uncharged subscription denial for the REST mapper", () => {
   expect(() => domainOverviewFailure(error)).toThrow(error);
 });
 
+it("preserves activation refusals in both transport and module results", () => {
+  const error = new OperationAccessDeniedError({ reason: "activation_required" });
+  expect(() => domainOverviewFailure(error)).toThrow(error);
+  expect(domainOverviewFailure(error, undefined, true)).toMatchObject({
+    ok: false,
+    reason: "activation_required",
+    phase: "before_dispatch",
+  });
+});
+
 it("retains subscription refusals inside paid or aggregate module results", () => {
   const error = new OperationAccessDeniedError({ subscriptionRequired: true });
   for (const [receipt, module] of [

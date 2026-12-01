@@ -1,6 +1,7 @@
 import { failedPage } from "./crawl";
 import { auditFailureMessage } from "./failure";
 import {
+  AuditOriginDeferredError,
   AuditRobotsDisallowedError,
   type AuditTransport,
   type CrawlBudget,
@@ -14,7 +15,7 @@ import type { SiteAuditPage } from "./schema";
 type Options = {
   store: CrawlStore;
   budget: (input: CrawlClaim) => Promise<CrawlBudgetResolution>;
-  transport?: AuditTransport;
+  transport?: AuditTransport | ((claim: CrawlClaim) => AuditTransport);
   maxPages?: number;
   maxMs?: number;
   signal?: AbortSignal;
@@ -48,7 +49,8 @@ async function crawlClaimedBatch(claim: CrawlClaim, options: Options) {
   if (!entry) return options.store.finish(claim, "finished", 0);
   if (claim.pagesCrawled >= resolution.maxPages)
     return options.store.finish(claim, resolution.stopReason, 0);
-  const transport = options.transport ?? {};
+  const transport =
+    typeof options.transport === "function" ? options.transport(claim) : (options.transport ?? {});
   const now = transport.now ?? Date.now;
   const maxMs = Math.max(1, Math.min(options.maxMs ?? 60_000, 60_000));
   const maxPages = Math.max(1, Math.min(options.maxPages ?? 50, 50));
@@ -63,7 +65,12 @@ async function crawlClaimedBatch(claim: CrawlClaim, options: Options) {
   };
   const robots = auditRobotsPolicy(new URL(claim.target), budget, transport, []);
   budget.disallowed = robots.disallowed;
-  await robots.load(budget.origin);
+  try {
+    await robots.load(budget.origin);
+  } catch (error) {
+    if (!(error instanceof AuditOriginDeferredError) || options.signal?.aborted) throw error;
+    return options.store.finish(claim, error.stopReason ?? "batch", budget.requests);
+  }
   if (options.signal?.aborted) throw new Error("Audit activity cancelled.");
   if (robots.unavailable()) return options.store.finish(claim, "error", budget.requests);
   let pages = claim.pagesCrawled;
@@ -72,13 +79,21 @@ async function crawlClaimedBatch(claim: CrawlClaim, options: Options) {
   while (entry && pages < resolution.maxPages && saved < maxPages && now() < budget.deadline) {
     let page: SiteAuditPage;
     let discovered: string[] = [];
+    let discoveryTruncated = false;
     try {
       const fetched = await fetchAuditPage(new URL(entry.url), budget, transport);
       const inspected = inspectHtml(fetched, entry.url);
       page = inspected.page;
       discovered = inspected.discovered;
+      discoveryTruncated = inspected.discoveryTruncated;
     } catch (error) {
       if (options.signal?.aborted || now() >= budget.deadline) break;
+      if (error instanceof AuditOriginDeferredError)
+        return options.store.finish(
+          claim,
+          error.stopReason ?? "batch",
+          budget.requests - accounted,
+        );
       page = failedPage(entry.url, auditFailureMessage(error));
       if (error instanceof AuditRobotsDisallowedError) {
         page.finalUrl = error.url;
@@ -91,6 +106,7 @@ async function crawlClaimedBatch(claim: CrawlClaim, options: Options) {
       entry,
       page,
       discovered,
+      discoveryTruncated,
       requests: budget.requests - accounted,
     });
     accounted = budget.requests;

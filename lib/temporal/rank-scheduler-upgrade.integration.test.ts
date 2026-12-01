@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
+import { databaseConnectionConfig } from "@/lib/db/pool-config";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
+import pg from "pg";
 import { expect, it, vi } from "vitest";
 import { buildRankCheckScheduleOptions } from "../rank-check/legacy-schedule-builder";
 import { upgradeRankScheduler } from "../rank-check/scheduler-upgrade";
@@ -105,57 +108,103 @@ it.skipIf(process.env.BISIBILITY_RANK_SCHEDULER_UPGRADE_INTEGRATION !== "1")(
   120_000,
 );
 
-it.skipIf(
-  process.env.BISIBILITY_RANK_SCHEDULER_UPGRADE_INTEGRATION !== "1" ||
-    !process.env.PROVIDER_UI_TEST_DATABASE_URL,
-)(
+async function withEmptySchedulerDatabase(
+  fixtureUrl: string,
+  runFixture: (connectionString: string) => Promise<void>,
+) {
+  const url = new URL(fixtureUrl);
+  if (
+    !["postgres:", "postgresql:"].includes(url.protocol) ||
+    !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) ||
+    !url.pathname.endsWith("_fixture") ||
+    url.hash ||
+    [...url.searchParams.keys()].some((key) => key !== "schema")
+  ) {
+    throw new Error("Scheduler upgrade requires a disposable loopback database fixture.");
+  }
+
+  const admin = new pg.Client({
+    connectionString: url.href,
+    ...databaseConnectionConfig(url.href),
+  });
+  const name = `scheduler_upgrade_${randomUUID().replaceAll("-", "")}`;
+  const identifier = pg.escapeIdentifier(name);
+  await admin.connect();
+  try {
+    await admin.query(`CREATE DATABASE ${identifier}`);
+    try {
+      url.pathname = `/${name}`;
+      url.searchParams.delete("schema");
+      await runFixture(url.href);
+    } finally {
+      await admin.query(`DROP DATABASE ${identifier} WITH (FORCE)`);
+    }
+  } finally {
+    await admin.end();
+  }
+}
+
+const fixtureUrl = process.env.PROVIDER_UI_TEST_DATABASE_URL;
+
+it.skipIf(process.env.BISIBILITY_RANK_SCHEDULER_UPGRADE_INTEGRATION !== "1" || !fixtureUrl)(
   "runs the packaged offline CLI against an empty migrated PostgreSQL install and real Temporal",
   async () => {
     const { execFile } = await import("node:child_process");
     const { promisify } = await import("node:util");
     const run = promisify(execFile);
-    const environment = await TestWorkflowEnvironment.createLocal();
-    const env = {
-      ...process.env,
-      DATABASE_URL: process.env.PROVIDER_UI_TEST_DATABASE_URL,
-      TEMPORAL_ADDRESS: environment.address,
-      TEMPORAL_NAMESPACE: environment.client.options.namespace,
-      TEMPORAL_TLS: "false",
-      // The command must override retired settings in its own process only.
-      RANK_CHECK_SCHEDULER_MODE: "legacy",
-      RANK_CHECK_RECONCILER_ENABLED: "true",
-    };
-    try {
-      const args = [
-        "--experimental-transform-types",
-        "--import",
-        "./lib/temporal/register-loader.mjs",
-        "scripts/self-host/upgrade-rank-scheduler.ts",
-      ];
-      const preview = await run(process.execPath, [...args, "--dry-run"], { env, timeout: 30_000 });
-      expect(preview.stdout).toContain('"applied":false');
-      const unknown = await run(process.execPath, [...args, "--list-unknown"], {
-        env,
-        timeout: 30_000,
-      });
-      expect(unknown.stdout).toContain('"unknownSchedules":[]');
-      const repair = await run(process.execPath, [...args, "--dry-run", "--repair-assignments"], {
-        env,
-        timeout: 30_000,
-      });
-      expect(repair.stdout).toContain('"assignments":[]');
-      const result = await run(process.execPath, [...args, "--apply", "--workers-stopped"], {
-        env,
-        timeout: 30_000,
-      });
-      expect(result.stdout).toContain('"applied":true');
-      expect(
-        (await environment.client.schedule.getHandle(RANK_CHECK_PLANNER_SCHEDULE_ID).describe())
-          .state.paused,
-      ).toBe(false);
-    } finally {
-      await environment.teardown();
-    }
+    if (!fixtureUrl) throw new Error("Missing PostgreSQL fixture URL.");
+    await withEmptySchedulerDatabase(fixtureUrl, async (connectionString) => {
+      const databaseEnv = {
+        ...process.env,
+        DATABASE_URL: connectionString,
+        DIRECT_URL: connectionString,
+      };
+      await run("npm", ["run", "db:migrate"], { env: databaseEnv, timeout: 45_000 });
+      const environment = await TestWorkflowEnvironment.createLocal();
+      const env = {
+        ...databaseEnv,
+        TEMPORAL_ADDRESS: environment.address,
+        TEMPORAL_NAMESPACE: environment.client.options.namespace,
+        TEMPORAL_TLS: "false",
+        // The command must override retired settings in its own process only.
+        RANK_CHECK_SCHEDULER_MODE: "legacy",
+        RANK_CHECK_RECONCILER_ENABLED: "true",
+      };
+      try {
+        const args = [
+          "--experimental-transform-types",
+          "--import",
+          "./lib/temporal/register-loader.mjs",
+          "scripts/self-host/upgrade-rank-scheduler.ts",
+        ];
+        const preview = await run(process.execPath, [...args, "--dry-run"], {
+          env,
+          timeout: 30_000,
+        });
+        expect(preview.stdout).toContain('"applied":false');
+        const unknown = await run(process.execPath, [...args, "--list-unknown"], {
+          env,
+          timeout: 30_000,
+        });
+        expect(unknown.stdout).toContain('"unknownSchedules":[]');
+        const repair = await run(process.execPath, [...args, "--dry-run", "--repair-assignments"], {
+          env,
+          timeout: 30_000,
+        });
+        expect(repair.stdout).toContain('"assignments":[]');
+        const result = await run(process.execPath, [...args, "--apply", "--workers-stopped"], {
+          env,
+          timeout: 30_000,
+        });
+        expect(result.stdout).toContain('"applied":true');
+        expect(
+          (await environment.client.schedule.getHandle(RANK_CHECK_PLANNER_SCHEDULE_ID).describe())
+            .state.paused,
+        ).toBe(false);
+      } finally {
+        await environment.teardown();
+      }
+    });
   },
   90_000,
 );

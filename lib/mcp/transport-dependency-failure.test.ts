@@ -20,7 +20,7 @@ vi.mock("@/lib/auth/auth", () => ({
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: { user: { findUnique: mocks.user } } }));
 vi.mock("@/lib/queries/oauth-consent", () => ({ getOAuthClientScopePolicy: mocks.policy }));
-vi.mock("better-auth/oauth2", () => ({ verifyAccessToken: mocks.verify }));
+vi.mock("better-auth/oauth2", () => ({ verifyBearerToken: mocks.verify }));
 vi.mock("@/lib/redis/redis", () => ({ redisConfigured: () => true, getRedisClient: mocks.redis }));
 vi.mock("./server", () => ({ createBisibilityMcpServer: mocks.server }));
 

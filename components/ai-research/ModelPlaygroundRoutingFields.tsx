@@ -1,6 +1,8 @@
 "use client";
 import { FormField } from "@/components/ui/FieldLabel";
 import { Input } from "@/components/ui/Input";
+import { PillBadge } from "@/components/ui/Pill";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { modelColumnSchema } from "@/lib/model-playground/schema";
 import type { ModelColumn } from "@/lib/model-playground/types";
 import { useTranslations } from "next-intl";
@@ -21,8 +23,9 @@ export function ModelPlaygroundRoutingFields({
   const [providersText, setProvidersText] = useState(
     column.settings.allowedProviders?.join(", ") ?? "",
   );
-  const workspace = column.providerId === "anthropic";
+  const workspace = column.providerId === "anthropic" && column.payment.fundingSource === "byok";
   if (!workspace && column.providerId !== "vercel_ai_gateway") return null;
+  const workspaceHint = workspace ? t("workspaceHint") : undefined;
   const value = workspace ? (column.settings.workspaceId ?? "") : providersText;
   const parsed = modelColumnSchema.safeParse(column);
   const issue = parsed.error?.issues.find((issue) =>
@@ -37,8 +40,17 @@ export function ModelPlaygroundRoutingFields({
     <FormField
       htmlFor={id}
       label={workspace ? t("workspaceId") : t("allowedProviders")}
+      suffix={
+        workspace ? (
+          <Tooltip content={workspaceHint} placement="top" semantics="description" openOnClick>
+            <PillBadge className="cursor-help" size="xs" tabIndex={0}>
+              {t("workspaceBadge")}
+            </PillBadge>
+          </Tooltip>
+        ) : undefined
+      }
       captionId={`${id}-hint`}
-      caption={workspace ? t("workspaceHint") : t("allowedProvidersHint")}
+      caption={workspace ? undefined : t("allowedProvidersHint")}
     >
       <Input
         id={id}
@@ -69,6 +81,11 @@ export function ModelPlaygroundRoutingFields({
           }
         }}
       />
+      {workspaceHint ? (
+        <span className="sr-only" id={`${id}-hint`}>
+          {workspaceHint}
+        </span>
+      ) : null}
       {error ? (
         <p className="m-0 text-ui-caption text-red-text" id={`${id}-error`}>
           {error}

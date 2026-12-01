@@ -46,7 +46,7 @@ function PendingChart({
   return (
     <Card radius="card" size="lg">
       <SectionTitle>{t("history")}</SectionTitle>
-      <div className="mt-3 grid min-h-[176px] place-items-center rounded-card px-5 text-center">
+      <div className="-mx-5 mt-4 grid min-h-[176px] place-items-center border-t border-border px-5 text-center">
         <div>
           <span
             className={cn(

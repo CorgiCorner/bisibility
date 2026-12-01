@@ -129,4 +129,24 @@ describe("reviewed recurring authority", () => {
     expect(m.approve).not.toHaveBeenCalled();
     expect(m.pause).not.toHaveBeenCalled();
   });
+  it("explains an activation refusal and removes the approval that would be refused again", async () => {
+    m.approve.mockResolvedValue({ kind: "unavailable", reason: "activation_required" });
+    renderRecurring(
+      <MonitorRecurringSchedule
+        projectId="prj_abcdefghijklmnopqrstuvwx"
+        monitorId="lmn_abcdefghijklmnopqrstuvwx"
+        version={1}
+        canWrite
+      />,
+    );
+    const user = await reviewForm();
+    await user.click(screen.getByRole("button", { name: "Approve recurring measurements" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Activate a paid plan to run this action.",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Approve recurring measurements" }),
+    ).not.toBeInTheDocument();
+    expect(m.approve).toHaveBeenCalledTimes(1);
+  });
 });

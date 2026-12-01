@@ -7,13 +7,19 @@ const mocks = vi.hoisted(() => ({
   keyword: { groupBy: vi.fn() },
   keywordTag: { findMany: vi.fn() },
   loadProviderChain: vi.fn(),
+  maxUnitCost: vi.fn(),
   projectMarket: { findMany: vi.fn() },
+  rankReads: vi.fn(),
   resolveDepth: vi.fn(),
   unitCost: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/cost-estimate/project-estimate", () => ({ unitCostCentsFor: mocks.unitCost }));
+vi.mock("@/lib/cost-estimate/project-estimate", () => ({
+  maxUnitCostCentsFor: mocks.maxUnitCost,
+  rankCheckReadsFor: mocks.rankReads,
+  unitCostCentsFor: mocks.unitCost,
+}));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     checkSchedule: mocks.checkSchedule,
@@ -22,6 +28,9 @@ vi.mock("@/lib/db/prisma", () => ({
         args._count ? mocks.assignedCounts(args) : mocks.keyword.groupBy(args),
     },
     keywordTag: mocks.keywordTag,
+    project: {
+      findUnique: vi.fn(async () => ({ restoreAlteredSerpResults: true })),
+    },
     projectMarket: mocks.projectMarket,
   },
 }));
@@ -47,6 +56,8 @@ describe("check schedule list query", () => {
     ]);
     mocks.resolveDepth.mockReturnValue(20);
     mocks.unitCost.mockReturnValue(12);
+    mocks.maxUnitCost.mockReturnValue(12);
+    mocks.rankReads.mockReturnValue(1);
     mocks.keyword.groupBy.mockResolvedValue([]);
     mocks.keywordTag.findMany.mockResolvedValue([]);
     mocks.projectMarket.findMany.mockResolvedValue([{ locationId: "market_live" }]);
@@ -107,7 +118,7 @@ describe("check schedule list query", () => {
       }),
     ]);
     expect(mocks.loadProviderChain).toHaveBeenCalledWith("project_1", undefined);
-    expect(mocks.unitCost).toHaveBeenCalledWith(
+    expect(mocks.maxUnitCost).toHaveBeenCalledWith(
       expect.objectContaining({ overrideCents: 12, providerId: "serpapi" }),
       20,
     );
@@ -119,6 +130,38 @@ describe("check schedule list query", () => {
     expect(mocks.keyword.groupBy).toHaveBeenCalledWith(
       expect.objectContaining({ by: ["checkScheduleId", "device", "locationId", "text"] }),
     );
+  });
+
+  it("prices a scheduled run at the most its checks can cost", async () => {
+    mocks.checkSchedule.findMany.mockResolvedValue([
+      {
+        cronExpression: null,
+        enabled: true,
+        frequency: "daily",
+        isDefault: false,
+        jitterMinutes: 15,
+        _count: { keywords: 2 },
+        id: "schedule_1",
+        name: "Daily double-read",
+        providerPolicy: null,
+        publicId: "sch_double",
+        rankCheckRuns: [],
+        serpDepth: null,
+        timeOfDay: "06:00",
+        timezone: null,
+      },
+    ]);
+    mocks.keyword.groupBy.mockResolvedValue([
+      { checkScheduleId: "schedule_1", device: "desktop", locationId: "es", text: "coffee beans" },
+      { checkScheduleId: "schedule_1", device: "desktop", locationId: "fr", text: "coffee beans" },
+    ]);
+    // One read costs 12 cents; a check that may be read twice is shown at its 24-cent maximum.
+    mocks.maxUnitCost.mockReturnValue(24);
+    mocks.rankReads.mockReturnValue(2);
+
+    await expect(listCheckScheduleRows("project_1")).resolves.toEqual([
+      expect.objectContaining({ perRunCents: 48, targetCount: 2 }),
+    ]);
   });
 
   it("keeps a paused schedule estimate when it has no planned run", async () => {

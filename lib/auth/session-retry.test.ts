@@ -189,7 +189,7 @@ describe("native getSession contract with a signed local cookie", () => {
     expect(fixture.update).not.toHaveBeenCalled();
   });
 
-  it("recovers once from the actual cause-free wrapper emitted for an adapter invariant", async () => {
+  it("recovers once from the adapter invariant wrapper and keeps its cause", async () => {
     const fixture = await nativeSession();
     fixture.lookup.mockRejectedValueOnce(
       Object.assign(new Error("Missing schema"), { code: "P2021" }),
@@ -205,12 +205,15 @@ describe("native getSession contract with a signed local cookie", () => {
       statusCode: 500,
       body: { code: "FAILED_TO_GET_SESSION" },
     });
-    expect((fixture.failures[0] as Error).cause).toBeUndefined();
+    expect((fixture.failures[0] as Error).cause).toMatchObject({
+      code: "P2021",
+      message: "Missing schema",
+    });
     expect(fixture.lookup).toHaveBeenCalledTimes(2);
     expect(fixture.update).not.toHaveBeenCalled();
   });
 
-  it("preserves the last actual APIError from a persistent adapter invariant", async () => {
+  it("preserves the last APIError and adapter cause from a persistent invariant", async () => {
     const fixture = await nativeSession();
     fixture.lookup.mockRejectedValue(Object.assign(new Error("Missing schema"), { code: "P2021" }));
     const failure = await retryTransientSessionDatabaseRead(fixture.read).catch(
@@ -220,7 +223,10 @@ describe("native getSession contract with a signed local cookie", () => {
     expect(failure).toBe(fixture.failures[1]);
     expect(failure).toBeInstanceOf(Error);
     expect(failure).toMatchObject({ statusCode: 500, body: { code: "FAILED_TO_GET_SESSION" } });
-    expect((failure as Error).cause).toBeUndefined();
+    expect((failure as Error).cause).toMatchObject({
+      code: "P2021",
+      message: "Missing schema",
+    });
     expect(fixture.lookup).toHaveBeenCalledTimes(2);
     expect(fixture.update).not.toHaveBeenCalled();
   });

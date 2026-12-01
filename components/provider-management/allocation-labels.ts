@@ -118,7 +118,7 @@ export function useAllocationLabels(
     unit === "units"
       ? presentation.unit(countedUnit ?? unit, count)
       : unit === "customer_cents"
-        ? presentation.unit(unit)
+        ? presentation.unit(unit, count)
         : unit === "cents"
           ? ""
           : unit;

@@ -185,8 +185,10 @@ describe("keyword cadence review prices", () => {
     expect(before.cents).not.toBeNull();
     expect(after.cents).not.toBeNull();
     expect(after.weight).toBeLessThan(before.weight as number);
+    // Fewer result pages, but every check also pays the fixed surcharge page, so thirty
+    // shallow checks cost more than four deep ones and the weight alone would miss it.
     const increases = (after.cents as number) > (before.cents as number);
-    expect(increases).toBe(false);
+    expect(increases).toBe(true);
     mocks.findMembership.mockResolvedValue({
       checkSchedule: active("weekly", { providerPolicy: "dataforseo", serpDepth: 100 }),
     });
@@ -197,7 +199,7 @@ describe("keyword cadence review prices", () => {
       keywordId,
     );
     const observed = await statusOf(response);
-    expect(observed.status).toBe(200);
+    expect(observed.status).toBe(428);
   });
 
   it("rejects a month-restricted cron that the next month would miss", async () => {
@@ -242,7 +244,8 @@ describe("keyword cadence review prices", () => {
       }),
       keywordId,
     );
-    expect((await statusOf(response)).status).toBe(200);
+    // The page weight falls, so only the connected provider's price can require this review.
+    expect((await statusOf(response)).status).toBe(428);
   });
 
   it("prices an equal custom cron from the project's provider instead of the weight fallback", async () => {

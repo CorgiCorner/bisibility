@@ -2,6 +2,7 @@ import { pagesPerCheck } from "@/lib/cost-estimate/estimate";
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { LIST_PROVIDER_RATE_CONTEXT } from "@/lib/provider-rates/resolver";
 import { createProviderRequestAttribution } from "@/lib/provider-usage/tag";
 import {
@@ -14,6 +15,36 @@ import { ProviderUsagePersistenceError } from "@/lib/providers/usage";
 import type { SerpDepth } from "@/lib/serp/constants";
 import { estimatedRankCheckCostCents } from "./default-cost";
 import type { RunCheckInput } from "./runner";
+import { rankCheckMaxReads } from "./second-read";
+
+async function hostedRankEstimate(
+  provider: string,
+  depth: SerpDepth,
+  restoreAlteredSerpResults: boolean | undefined,
+) {
+  const perReadCost = exactExecutionEstimate(
+    (await hostedRankCheckEstimatedCostCents(provider, depth)) ??
+      estimatedRankCheckCostCents(provider, depth, null, LIST_PROVIDER_RATE_CONTEXT, {
+        restoreAlteredSerpResults,
+      }),
+    4,
+  );
+  const perReadQuantity = (await deploymentRankUsesNativeUnits(provider))
+    ? String(pagesPerCheck(depth))
+    : "1.000000";
+  const reads = rankCheckMaxReads({
+    provider,
+    hosted: true,
+    restoreAlteredSerpResults,
+  });
+  return {
+    estimatedCostCents:
+      reads === 1 ? perReadCost : new Prisma.Decimal(perReadCost).times(reads).toFixed(4),
+    estimatedQuantity:
+      reads === 1 ? perReadQuantity : new Prisma.Decimal(perReadQuantity).times(reads).toFixed(6),
+    attemptEstimate: { costCents: perReadCost, quantity: perReadQuantity },
+  };
+}
 
 export async function assertLiveSourceAtDispatch(input: RunCheckInput) {
   if (!input.connection.id) return;
@@ -101,21 +132,14 @@ export async function prepareLiveRankExecution(
           "hosted",
         )
       : input.providerUsage;
+  const connectionId = input.connection.id;
   const execution =
-    hosted && input.connection.id && input.projectId && providerUsage && input.rankCheckId
+    hosted && connectionId && input.projectId && providerUsage && input.rankCheckId
       ? await startDeploymentExecution({
           attribution: providerUsage,
-          connectionId: input.connection.id,
+          connectionId,
           credential: providerUsage.credential,
-          estimatedCostCents: exactExecutionEstimate(
-            (await hostedRankCheckEstimatedCostCents(provider, depth)) ??
-              estimatedRankCheckCostCents(provider, depth, null, LIST_PROVIDER_RATE_CONTEXT),
-            4,
-          ),
-          // Depth changes estimated cost; one rank task is one native operation.
-          estimatedQuantity: (await deploymentRankUsesNativeUnits(provider))
-            ? String(pagesPerCheck(depth))
-            : "1.000000",
+          ...(await hostedRankEstimate(provider, depth, input.restoreAlteredSerpResults)),
           keywordId: input.keyword.id,
           operationKey: input.payment?.operationKey ?? `rank-check:${input.rankCheckId}`,
           costLimit: input.payment?.costLimit,

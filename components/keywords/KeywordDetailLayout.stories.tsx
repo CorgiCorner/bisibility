@@ -108,11 +108,7 @@ const meta = {
                 data-theme={context.parameters.theme ?? "light"}
               >
                 <Story />
-                <KeywordDetailHistory
-                  history={fixtureHistoryPort()}
-                  keyword={context.args.keyword.keyword}
-                  timeZone="UTC"
-                />
+                <KeywordDetailHistory history={fixtureHistoryPort()} timeZone="UTC" />
                 <RetrievedResultsCard
                   keyword={context.args.keyword}
                   entries={[entry]}

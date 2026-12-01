@@ -179,6 +179,7 @@ export const modelPlaygroundAdmissionReasonSchema = z.enum([
   "budget_exhausted",
   "budget_unavailable",
   "access_denied",
+  "activation_required",
 ] as const);
 export const modelPlaygroundAdmissionSchema = z.discriminatedUnion("kind", [
   z

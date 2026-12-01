@@ -11,9 +11,9 @@ import {
 } from "./tool-policy";
 
 test("each canonical tool has exactly one policy and exclusions are explicit", () => {
-  expect(canonicalTools).toHaveLength(148);
+  expect(canonicalTools).toHaveLength(154);
   expect(ASSISTANT_TOOL_POLICY).toHaveLength(canonicalTools.length);
-  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(148);
+  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(154);
   for (const entry of ASSISTANT_TOOL_POLICY) {
     expect(["read", "paid", "mutation", "destructive", "excluded"]).toContain(entry.category);
     if (entry.category === "excluded") expect(EXCLUDED_ASSISTANT_TOOLS).toContain(entry.tool.name);
@@ -62,6 +62,19 @@ test("every paid tool with a cost ceiling forwards it to its REST operation", ()
       rest.body && typeof rest.body === "object" ? Reflect.get(rest.body, "max_cost_cents") : null;
     expect([String(query), String(body)], entry.tool.name).toContain("123");
   }
+});
+
+test.each([
+  ["list_schedules", "read"],
+  ["get_schedule", "read"],
+  ["preview_schedule_change", "read"],
+  ["create_schedule", "mutation"],
+  ["update_schedule", "destructive"],
+  ["set_keyword_schedule", "mutation"],
+  ["create_prompt_tracker_schedule", "excluded"],
+  ["update_prompt_tracker_schedule", "excluded"],
+])("classifies %s as %s", (name, category) => {
+  expect(findAssistantTool(name)?.category).toBe(category);
 });
 
 test.each(["create_prompt_tracker_schedule", "update_prompt_tracker_schedule"])(

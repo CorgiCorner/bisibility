@@ -5,6 +5,10 @@ import { hasMarketRoute, sectionPathOf } from "./market-route-sections";
 /** The project-scoped page where markets are managed. */
 export const MARKETS_SECTION = "markets";
 
+export function newMarketDestination(projectRef: ProjectRef): string {
+  return `${appPath(projectRef, MARKETS_SECTION)}?new-market=1`;
+}
+
 /** Carries the one-time note the markets route renders after an archived market was opened. */
 export const ARCHIVED_MARKET_NOTE_PARAM = "archived-market";
 

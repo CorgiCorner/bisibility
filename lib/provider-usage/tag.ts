@@ -12,6 +12,7 @@ import type { ProviderCredential } from "./surface";
 const DEFAULT_INSTANCE_SLUG = "bisibility";
 const INSTANCE_SLUG_CACHE_MS = 60_000;
 const MAX_TAG_LENGTH = 255;
+const SECOND_READ_SUFFIX = ";r=2";
 const MAX_INSTANCE_SLUG_LENGTH = 48;
 const MAX_PROJECT_ID_LENGTH = 64;
 const MIN_NON_KEY_VALUE_LENGTH = 1;
@@ -46,6 +47,8 @@ type BuildProviderTagInput = {
   // Optional credential-source attribution; omitted keeps the legacy tag byte-for-byte.
   credentialSource?: ProviderCredentialSource;
   instanceSlug: string | null | undefined;
+  // Second read only. Omitted keeps the first-read tag byte-for-byte.
+  read?: 2;
   stage?: string;
 };
 
@@ -127,6 +130,9 @@ function trustedProjectId(value: string) {
 
 export function buildProviderTag(input: BuildProviderTagInput) {
   const context = normalizedContext(input.context);
+  if (input.read !== undefined && input.read !== 2) {
+    throw new Error("Provider request read is invalid.");
+  }
   // Supplied sources are validated strictly; undefined is the legacy no-attribution path.
   const credentialSource =
     input.credentialSource === undefined
@@ -138,7 +144,8 @@ export function buildProviderTag(input: BuildProviderTagInput) {
   let projectId = sanitizedIdentifier(context.projectId, "projectId", MAX_PROJECT_ID_LENGTH);
   const credentialPart = credentialSource === null ? "" : `;cs=${credentialSource}`;
   const stage = input.stage === undefined ? deploymentProviderStage() : providerStage(input.stage);
-  const fixed = `app=;stage=${stage};src=${context.source}${credentialPart};trg=${context.trigger};f=${context.feature};p=;c=${context.correlationId}`;
+  const readPart = input.read === 2 ? SECOND_READ_SUFFIX : "";
+  const fixed = `app=;stage=${stage};src=${context.source}${credentialPart};trg=${context.trigger};f=${context.feature};p=;c=${context.correlationId}${readPart}`;
   let excess = byteLength(fixed) + byteLength(app) + byteLength(projectId) - MAX_TAG_LENGTH;
   if (excess > 0) {
     const projectReduction = Math.min(excess, projectId.length - MIN_NON_KEY_VALUE_LENGTH);
@@ -153,11 +160,79 @@ export function buildProviderTag(input: BuildProviderTagInput) {
   if (excess > 0) {
     throw new Error("Provider request correlationId is too long for the 255-byte provider tag.");
   }
-  const tag = `app=${app};stage=${stage};src=${context.source}${credentialPart};trg=${context.trigger};f=${context.feature};p=${projectId};c=${context.correlationId}`;
+  const tag = `app=${app};stage=${stage};src=${context.source}${credentialPart};trg=${context.trigger};f=${context.feature};p=${projectId};c=${context.correlationId}${readPart}`;
   if (byteLength(tag) > MAX_TAG_LENGTH) {
     throw new Error("Provider request tag exceeds 255 bytes.");
   }
   return tag;
+}
+
+/** 1 when the tag has no read suffix. Null when a read marker is present and is not `;r=2`. */
+export function providerTagRead(tag: string): 1 | 2 | null {
+  const at = tag.lastIndexOf(";r=");
+  if (at === -1) return 1;
+  if (tag.slice(at) !== SECOND_READ_SUFFIX || tag.slice(0, at).includes(";r=")) return null;
+  return 2;
+}
+
+export function providerTagBase(tag: string) {
+  return providerTagRead(tag) === 2 ? tag.slice(0, -SECOND_READ_SUFFIX.length) : tag;
+}
+
+function tagFields(tag: string) {
+  if (providerTagRead(tag) === null) return null;
+  const fields = new Map<string, string>();
+  for (const part of providerTagBase(tag).split(";")) {
+    const eq = part.indexOf("=");
+    const key = eq <= 0 ? "" : part.slice(0, eq);
+    if (!key || fields.has(key)) return null;
+    fields.set(key, part.slice(eq + 1));
+  }
+  if ([...fields.values()].some((value) => value.length === 0)) return null;
+  const keys = [...fields.keys()];
+  const expected = fields.has("cs")
+    ? ["app", "stage", "src", "cs", "trg", "f", "p", "c"]
+    : ["app", "stage", "src", "trg", "f", "p", "c"];
+  if (keys.length !== expected.length || keys.some((key, index) => key !== expected[index]))
+    return null;
+  return fields;
+}
+
+/** First read returns the tag unchanged. A canonical second read is rebuilt inside 255 bytes. */
+export function providerTagForRead(tag: string, read: 1 | 2) {
+  if (read === 1) {
+    if (providerTagRead(tag) !== 1) throw new Error("Provider request read is invalid.");
+    return tag;
+  }
+  if (providerTagRead(tag) === 2) return tag;
+  const fields = tagFields(tag);
+  const cs = fields?.get("cs");
+  const credentialSource: ProviderCredentialSource | undefined =
+    cs === "own" || cs === "hosted" ? cs : undefined;
+  if (fields && (cs === undefined || credentialSource)) {
+    const base: BuildProviderTagInput = {
+      context: {
+        correlationId: fields.get("c") ?? "",
+        feature: fields.get("f") as ProviderRequestContext["feature"],
+        projectId: fields.get("p") ?? "",
+        source: fields.get("src") as ProviderRequestContext["source"],
+        trigger: fields.get("trg") as ProviderRequestContext["trigger"],
+      },
+      instanceSlug: fields.get("app"),
+      stage: fields.get("stage"),
+      ...(credentialSource ? { credentialSource } : {}),
+    };
+    try {
+      if (buildProviderTag(base) === tag) return buildProviderTag({ ...base, read: 2 });
+    } catch {
+      // An opaque tag that only looks structured keeps a literal suffix when it fits.
+    }
+  }
+  const suffixed = `${tag}${SECOND_READ_SUFFIX}`;
+  if (providerTagRead(tag) !== 1 || byteLength(suffixed) > MAX_TAG_LENGTH) {
+    throw new Error("Provider request tag exceeds 255 bytes.");
+  }
+  return suffixed;
 }
 
 export function resolveProviderInstanceSlug(settings: readonly { key: string; value: string }[]) {

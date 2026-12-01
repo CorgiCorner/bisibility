@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { describe, expect, it, vi } from "vitest";
 import { executePreparedMonitorRun } from "./execute";
 
@@ -40,6 +41,25 @@ describe("manual monitor one-shot dispatch", () => {
     expect(events).toEqual(["a", "b", "read"]);
     expect(result).toEqual({ complete: 0, unknown: 1 });
   });
+  it("preserves a dispatch refusal and does not invoke later permits", async () => {
+    const denial = new OperationAccessDeniedError({ reason: "activation_required" });
+    const later = vi.fn();
+    await expect(
+      executePreparedMonitorRun(
+        {
+          id: "run",
+          fresh: true,
+          submitters: [
+            { targetKey: "first", submit: vi.fn().mockRejectedValue(denial) },
+            { targetKey: "second", submit: later },
+          ],
+        },
+        async () => undefined,
+      ),
+    ).rejects.toBe(denial);
+    expect(later).toHaveBeenCalledTimes(0);
+  });
+
   it("never retries an uncertain transport or replaces it with success", async () => {
     const submit = vi.fn(async () => {
       throw new Error("ambiguous transport");

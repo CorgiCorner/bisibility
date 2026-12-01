@@ -130,7 +130,7 @@ describe("KeywordHeaderCard", () => {
   it("opens SetScheduleModal for the current keyword", async () => {
     renderCard();
     mocks.fetch.mockResolvedValueOnce(new Response(JSON.stringify({ data: [] })));
-    fireEvent.click(screen.getByRole("button", { name: "change" }));
+    fireEvent.click(screen.getByRole("button", { name: "Change schedule" }));
     expect(await screen.findByRole("dialog", { name: /Set schedule/ })).toBeInTheDocument();
   });
 
@@ -145,9 +145,10 @@ describe("KeywordHeaderCard", () => {
       },
     });
     expect(screen.queryByText("Markets and devices drawer")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "More keyword actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
     expect(screen.getByText("Keyword editor")).toHaveAttribute("data-open", "true");
     expect(screen.getByText("Keyword editor")).toHaveAttribute("data-can-save", "true");
-    expect(screen.getByRole("button", { name: "change" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change schedule" })).toBeInTheDocument();
   });
 });

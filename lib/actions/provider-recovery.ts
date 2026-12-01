@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { parsePublicId } from "@/lib/db/public-id";
 import { checkRecoveryAccount } from "@/lib/integrations/provider-recovery/check-account";
 import { readNotSentChecks } from "@/lib/integrations/provider-recovery/not-sent-checks";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { accountHealthProviders } from "@/lib/providers/account-health/registry";
 import { z } from "zod";
 import { getActionActor, requireProjectScope, revalidateProviderViews } from "./_shared";
@@ -45,7 +46,12 @@ export async function checkProviderRecoveryAccount(value: unknown) {
     projectPublicId: project.publicId,
     connectionPublicId: input.connectionId,
     actorId: actor.id,
+  }).catch((error: unknown) => {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return { accountState: "unknown" as const, view: null, reason: error.reason };
+    throw error;
   });
+  if ("reason" in result) return result;
   if (result.accountState === "verified") recordAppAction(actor);
   revalidateProviderViews();
 

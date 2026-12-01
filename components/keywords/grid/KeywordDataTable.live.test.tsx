@@ -1,6 +1,8 @@
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
+import { generalPreference } from "@/lib/project-surface-preferences/model";
 import { AppRealtimeContext } from "@/lib/realtime/useAppRealtime";
+import { emptyTablePresentation } from "@/lib/saved-views/presentation-model";
 import { setNavigationState } from "@/tests/next-navigation";
 import { stubResizeObserver } from "@/tests/observers";
 import { fireEvent, screen, within } from "@testing-library/react";
@@ -52,12 +54,19 @@ function grid(
   version = 0,
   query = props.query,
   aiOverview?: ComponentProps<typeof KeywordDataTable>["aiOverview"],
+  options?: Pick<ComponentProps<typeof KeywordDataTable>, "local" | "personalPreferences">,
 ) {
   return (
     <AppRealtimeContext.Provider
       value={{ notifications: null, operations: [], status: "live", rankDataVersion: version }}
     >
-      <KeywordDataTable {...props} rows={nextRows} query={query} aiOverview={aiOverview} />
+      <KeywordDataTable
+        {...props}
+        {...options}
+        rows={nextRows}
+        query={query}
+        aiOverview={aiOverview}
+      />
     </AppRealtimeContext.Provider>
   );
 }
@@ -92,7 +101,7 @@ describe("keyword realtime banner", () => {
         rows[0],
         ...(add ? [{ ...rows[0], id: "new", keyword: "fresh result" }] : []),
       ];
-      const viewport = screen.getByTestId("keywords-grid-viewport");
+      const viewport = screen.getByRole("table", { name: "Rank tracker keywords" });
       viewport.scrollTop = 120;
       view.rerender(grid(incoming, 1));
       expect(bodyKeywords()).toEqual(before);
@@ -138,6 +147,116 @@ describe("keyword realtime banner", () => {
     expect(bodyKeywords()).toEqual([rows[1].id, rows[0].id]);
     expect(screen.queryByText("New results")).toBeNull();
   });
+});
+
+function columnOrder() {
+  return screen
+    .getAllByRole("columnheader")
+    .map((header) => header.dataset.columnId)
+    .filter((id) => id && id !== "selection");
+}
+
+it("puts ranking results first in each report's default column order", () => {
+  const research = [
+    "researchVolume",
+    "researchTrend",
+    "researchDifficulty",
+    "researchCpc",
+    "researchIntent",
+    "researchSource",
+    "researchAt",
+  ];
+  const traffic = ["clicks", "impressions", "ctr"];
+  const end = ["intent", "tags", "topic", ...research, "frequency", "lastChecked", "actions"];
+  const view = render(grid());
+  expect(columnOrder()).toEqual([
+    "keyword",
+    "position",
+    "change",
+    "sparkline",
+    "volume",
+    "difficulty",
+    "targetRanking",
+    "location",
+    ...traffic,
+    ...end,
+  ]);
+  view.rerender(
+    grid(rows, 0, props.query, undefined, {
+      local: {
+        context: { state: "missing", selection: null, choices: [] },
+        facts: [],
+        summary: null,
+        unsupportedFilters: false,
+      },
+    }),
+  );
+  expect(columnOrder()).toEqual([
+    "keyword",
+    "localPresence",
+    "position",
+    "location",
+    "volume",
+    "difficulty",
+    ...traffic,
+    ...end,
+  ]);
+  view.rerender(grid(rows, 0, props.query, { facts: [] }));
+  expect(columnOrder()).toEqual([
+    "keyword",
+    "aiOverview",
+    "yourDomain",
+    "citedPage",
+    "device",
+    "frequency",
+    "lastChecked",
+  ]);
+});
+
+it("uses compact default widths for organic ranking columns", () => {
+  render(grid());
+  expect(screen.getByRole("separator", { name: "Resize Position column" })).toHaveAttribute(
+    "aria-valuenow",
+    "132",
+  );
+  expect(screen.getByRole("separator", { name: "Resize Change column" })).toHaveAttribute(
+    "aria-valuenow",
+    "112",
+  );
+});
+
+it("keeps saved column order, widths, and visibility ahead of the report defaults", () => {
+  render(
+    grid(rows, 0, props.query, undefined, {
+      personalPreferences: {
+        preference: generalPreference(props.projectId, "keywords"),
+        presentation: {
+          ...emptyTablePresentation,
+          columnOrder: ["keyword", "frequency", "volume", "position", "change"],
+          sizing: { keyword: 300, position: 220 },
+          visibility: { change: false },
+        },
+        scopeKey: "organic",
+        views: [],
+      },
+    }),
+  );
+  expect(columnOrder().slice(0, 5)).toEqual([
+    "keyword",
+    "frequency",
+    "volume",
+    "position",
+    "sparkline",
+  ]);
+  expect(columnOrder()).not.toContain("change");
+  expect(screen.getByRole("separator", { name: "Resize Keyword column" })).toHaveAttribute(
+    "aria-valuenow",
+    "300",
+  );
+  expect(screen.getByRole("separator", { name: "Resize Position column" })).toHaveAttribute(
+    "aria-valuenow",
+    "220",
+  );
 });
 
 it("switches AI Overview columns and facts on server re-render, then restores the normal view", () => {

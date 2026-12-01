@@ -1,5 +1,6 @@
 import "@/lib/deployment/runtime-env.generated";
 
+import { isMalformedRequestEvent } from "@/lib/observability/malformed-request-event";
 import { sentryNextBuildIdentity } from "@/lib/observability/next-build-identity";
 import { redactRequestSecrets, secretBearingRequest } from "@/lib/observability/secret-request";
 import * as Sentry from "@sentry/nextjs";
@@ -28,7 +29,7 @@ Sentry.init({
   integrations: [
     Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: secretBearingRequest }),
   ],
-  beforeSend: (event) => redactRequestSecrets(event),
+  beforeSend: (event) => (isMalformedRequestEvent(event) ? null : redactRequestSecrets(event)),
   beforeSendTransaction: (event) => redactRequestSecrets(event),
   beforeBreadcrumb: (breadcrumb) => redactRequestSecrets(breadcrumb),
   tracesSampleRate: parseSampleRate(

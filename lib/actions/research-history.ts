@@ -2,6 +2,8 @@
 
 import { recordAppAction } from "@/lib/activity/app-mutation";
 import { readModelPlaygroundHistory } from "@/lib/ai-research/model-playground-history";
+import { readBacklinksSnapshot } from "@/lib/backlinks/stored";
+import { readDomainOverviewSnapshot } from "@/lib/domain-overview/stored";
 import {
   openStoredKeywordResearch,
   readKeywordResearchHistory,
@@ -11,7 +13,13 @@ import { readRetainedModelRun } from "@/lib/model-playground/history";
 import { saveModelPlaygroundReport } from "@/lib/model-playground/report";
 import { loadModelReportEntities } from "@/lib/model-playground/report-context";
 import { readPlaygroundHistory } from "@/lib/provider-comparison/playground-history";
-import { historyRequestSchema, storedResearchSchema } from "@/lib/research-history/input";
+import {
+  historyRequestSchema,
+  reportHistoryRequestSchema,
+  storedReportSchema,
+  storedResearchSchema,
+} from "@/lib/research-history/input";
+import { readReportHistory } from "@/lib/research-history/report-history";
 import { z } from "zod";
 import { getActionActor, requireProjectScope } from "./_shared";
 
@@ -69,6 +77,31 @@ export async function readStoredKeywordResearchAction(input: unknown) {
       requestKey: value.requestKey,
     });
     return stored ? { ok: true as const, stored } : { ok: false as const };
+  } catch {
+    return { ok: false as const };
+  }
+}
+
+export async function loadReportHistoryAction(input: unknown) {
+  try {
+    const value = reportHistoryRequestSchema.parse(input);
+    const { project } = await readableProject(value.projectRef);
+    return { ok: true as const, page: await readReportHistory(project.id, value.surface, value) };
+  } catch {
+    return { ok: false as const };
+  }
+}
+
+export async function readStoredResearchReportAction(input: unknown) {
+  try {
+    const { projectRef, snapshotId, surface } = storedReportSchema.parse(input);
+    const { project } = await readableProject(projectRef);
+    if (surface === "domain_overview") {
+      const report = await readDomainOverviewSnapshot(project.id, snapshotId);
+      return report ? { ok: true as const, surface, report } : { ok: false as const };
+    }
+    const report = await readBacklinksSnapshot(project.id, snapshotId);
+    return report ? { ok: true as const, surface, report } : { ok: false as const };
   } catch {
     return { ok: false as const };
   }

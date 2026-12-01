@@ -1,6 +1,8 @@
 import { captureHttpResponse } from "@/lib/providers/provider-response";
 import "server-only";
 import { readBodyWithLimit } from "@/lib/http/bounded-body";
+import { AI_ACCESS_REFUSED, aiAccessRefusal } from "@/lib/providers/ai-access";
+import { aiProviderAccessMessage } from "@/lib/providers/ai-access-message";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderCallError } from "@/lib/providers/call-error";
 import {
@@ -86,6 +88,9 @@ export async function aiProviderRequest(
   const data = observed.data;
   const task = data?.tasks?.[0];
   if (observed.response.status === 401) throw new ProviderAuthError("dataforseo");
+  if (aiAccessRefusal(observed.response.status, data))
+    // A refusal creates no task, so the charge is provably zero rather than unknown.
+    throw new ProviderCallError(aiProviderAccessMessage(), 0, AI_ACCESS_REFUSED);
   if (!observed.response.ok || data?.status_code !== 20000 || !task || task.status_code !== 20000)
     throw new ProviderCallError(
       "AI provider rejected the request.",
@@ -169,11 +174,16 @@ export async function supportedPromptModels(
   );
   if (!response.ok) {
     await response.body?.cancel().catch(() => undefined);
+    if (response.status === 403)
+      throw new ProviderCallError(aiProviderAccessMessage(), 0, AI_ACCESS_REFUSED);
     throw new ProviderCallError("Provider model capabilities are unavailable.", 0);
   }
   const body = await readBodyWithLimit(response, 2 * 1024 * 1024);
   if (!body.ok)
     throw new ProviderCallError("Provider model capabilities are unreadable or too large.", 0);
+  const value: unknown = JSON.parse(body.bytes.toString("utf8"));
+  if (aiAccessRefusal(response.status, value))
+    throw new ProviderCallError(aiProviderAccessMessage(), 0, AI_ACCESS_REFUSED);
   const envelope = z
     .object({
       status_code: z.literal(20000),
@@ -186,7 +196,7 @@ export async function supportedPromptModels(
         }),
       ),
     })
-    .parse(JSON.parse(body.bytes.toString("utf8")));
+    .parse(value);
   return new Set(
     envelope.tasks.flatMap((task) =>
       task.result.filter((model) => !model.reasoning).map((model) => model.model_name),

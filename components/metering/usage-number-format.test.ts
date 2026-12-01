@@ -25,7 +25,15 @@ describe("clear budget amounts", () => {
   it("keeps native quantities and exact Credits independent of provider USD", () => {
     const f = createUsageNumberFormat("en");
     expect(f.budgetFigure(amount("243", "measured", "units"))).toBe("243");
-    expect(f.budgetFigure(amount("13.0001", "measured", "customer_cents"))).toBe("13.0001");
+    expect(f.budgetFigure(amount("13.0001", "measured", "customer_cents"))).toBe("about 130");
     expect(f.budgetFigure({ text: "", unit: "cents", certainty: "unknown" })).toBeNull();
+  });
+  it("rounds Credits headroom down while prices keep the approximate rule", () => {
+    const f = createUsageNumberFormat("en");
+    expect(f.budgetFigure(amount("0.26", "measured", "customer_cents"))).toBe("about 3");
+    expect(f.remainingFigure(amount("0.26", "measured", "customer_cents"))).toBe("about 2");
+    expect(f.remainingFigure(amount("0.078", "measured", "customer_cents"))).toBe("less than 1");
+    expect(f.remainingFigure(amount("0", "measured", "customer_cents"))).toBe("0");
+    expect(f.remainingFigure(amount("120"))).toBe("$1.20");
   });
 });

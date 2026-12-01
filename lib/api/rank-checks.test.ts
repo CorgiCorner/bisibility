@@ -1,3 +1,5 @@
+import { errorToolResult, restFailureToolError } from "@/lib/mcp/result";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -197,6 +199,7 @@ describe("rank-check API list serialization", () => {
 });
 
 describe("rank-check API router", () => {
+  beforeEach(() => vi.clearAllMocks());
   it("serves the keyword check list and a check detail", async () => {
     mocks.authenticateBearer.mockResolvedValue({
       apiKey: {
@@ -234,7 +237,9 @@ describe("rank-check API router", () => {
 
     expect([list.status, detail.status]).toEqual([200, 200]);
   });
-  it.each([false, true])("captures a successful launch with inline=%s", async (inline) => {
+  it.each(["queued", "inline", "activation_required"])("handles a %s launch", async (scenario) => {
+    const inline = scenario !== "queued";
+    const activationRequired = scenario === "activation_required";
     mocks.authenticateBearer.mockResolvedValue({
       kind: "project_key",
       creatorRole: "owner",
@@ -248,7 +253,13 @@ describe("rank-check API router", () => {
     });
     mocks.keywordFindFirst.mockResolvedValue(keyword);
     mocks.inlineEnabled.mockReturnValue(inline);
-    mocks.launchSingleRankCheckRun.mockResolvedValue({ publicId: "rcr_a00000000000000000000000" });
+    mocks.launchSingleRankCheckRun.mockResolvedValue({
+      publicId: "rcr_a00000000000000000000000",
+    });
+    if (activationRequired)
+      mocks.launchSingleRankCheckRun.mockRejectedValueOnce(
+        new OperationAccessDeniedError({ reason: "activation_required" }),
+      );
     mocks.runInline.mockResolvedValue({ rankCheckId: "rank_check_1", provider: "serpapi" });
     mocks.rankCheckFindUnique.mockResolvedValue(checkRecord());
     mocks.queryRaw.mockResolvedValue([ledgerRow()]);
@@ -256,11 +267,31 @@ describe("rank-check API router", () => {
     const response = await handleApiRequest(
       new Request(`https://example.com/api/v1/${path}`, {
         method: "POST",
-        headers: { authorization: "Bearer bsb_key_live_test", "content-type": "application/json" },
+        headers: {
+          authorization: "Bearer bsb_key_live_test",
+          "content-type": "application/json",
+        },
         body: JSON.stringify({ provider_id: "serpapi", max_cost_cents: 10 }),
       }),
       path.split("/"),
     );
+    if (activationRequired) {
+      expect(response.status).toBe(403);
+      const problem = await response.json();
+      expect(problem).toMatchObject({
+        code: "activation_required",
+        status: 403,
+        type: "https://bisibility.com/problems/activation-required",
+      });
+      expect(errorToolResult(restFailureToolError(problem, response.status))).toMatchObject({
+        isError: true,
+        structuredContent: {
+          error: { code: "activation_required", status: 403, payload: problem },
+        },
+      });
+      expect(mocks.runInline).not.toHaveBeenCalled();
+      return;
+    }
     expect(response.status).toBe(inline ? 201 : 202);
     expect(await response.json()).toMatchObject(
       inline

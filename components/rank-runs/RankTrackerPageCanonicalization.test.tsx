@@ -29,12 +29,17 @@ const mocks = vi.hoisted(() => ({
 
 const state = vi.hoisted(() => ({ initialAddOpen: undefined as boolean | undefined }));
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: vi.fn(async () => ({ locale: "en", timeZone: "UTC" })),
 }));
 
-vi.mock("@/components/integrations/provider-recovery/MonitoringAccountBlocksServer", () => ({
-  MonitoringAccountBlocksServer: () => null,
+vi.mock("@/lib/integrations/provider-recovery/monitoring", () => ({
+  readMonitoringAccountBlocks: async () => [],
+}));
+vi.mock("@/components/integrations/provider-recovery/MonitoringAccountBlocks", () => ({
+  MonitoringAccountBlocks: () => null,
 }));
 vi.mock("@/components/keywords/grid/KeywordsGrid", () => ({
   KeywordsGrid: ({ initialAddOpen }: { initialAddOpen?: boolean }) => {
@@ -205,7 +210,9 @@ describe("KeywordsPage canonicalization", () => {
             contains: "",
             intents: [],
             lastCheck: "any",
+            measurementResult: "any",
             position: [],
+            schedule: "any",
             serp: [],
             tags: ["saved"],
             topics: [],

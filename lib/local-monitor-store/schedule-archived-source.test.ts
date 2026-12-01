@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, expect, it, vi } from "vitest";
 import { LocalMonitorConflictError } from "./model";
 
@@ -13,6 +14,8 @@ const f = vi.hoisted(() => {
     version: 2,
   };
   const previous = { id: "intent_old", mode: "archived", revision: 2 };
+  const access = vi.fn();
+  const revision = vi.fn();
   const tx = {
     $queryRaw: async () => [],
     localMonitor: {
@@ -29,10 +32,14 @@ const f = vi.hoisted(() => {
       create: created,
       findFirst: async () => previous,
     },
+    localMonitorRevision: { findFirstOrThrow: revision },
   };
-  return { created, entered, tx };
+  return { access, created, entered, previous, revision, tx };
 });
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccessInTransaction: f.access,
+}));
 vi.mock("./mutation", () => ({
   mutateMonitor: async (input: {
     execute: (tx: unknown, scope: unknown, now: Date) => Promise<unknown>;
@@ -73,6 +80,9 @@ const scheduled = {
 };
 
 beforeEach(() => {
+  f.previous.mode = "archived";
+  f.access.mockReset();
+  f.revision.mockReset();
   f.created.mockReset();
   f.entered.value = false;
 });
@@ -96,4 +106,22 @@ it("appends a paused intent from an archived source only when restore is explici
       data: expect.objectContaining({ mode: "paused", previousRevisionId: "intent_old" }),
     }),
   );
+});
+
+it("refuses to schedule for an account that needs activation before reading the revision", async () => {
+  f.previous.mode = "paused";
+  f.access.mockRejectedValueOnce(new OperationAccessDeniedError({ reason: "activation_required" }));
+  await expect(
+    setLocalMonitorScheduleIntent(scheduled, actor, { verify: vi.fn() }),
+  ).rejects.toMatchObject({ reason: "activation_required" });
+  expect(f.access).toHaveBeenCalledExactlyOnceWith(f.tx, "project_internal");
+  expect(f.revision).not.toHaveBeenCalled();
+  expect(f.created).not.toHaveBeenCalled();
+});
+
+it("pauses without a request check, so an account that needs activation can still stop work", async () => {
+  f.previous.mode = "scheduled";
+  await setLocalMonitorScheduleIntent(paused, actor, { verify: vi.fn() });
+  expect(f.access).not.toHaveBeenCalled();
+  expect(f.created).toHaveBeenCalledTimes(1);
 });

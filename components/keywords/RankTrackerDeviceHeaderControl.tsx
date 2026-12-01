@@ -22,6 +22,7 @@ import { DevicesIcon as Devices } from "@phosphor-icons/react/dist/csr/Devices";
 import { MonitorIcon as Monitor } from "@phosphor-icons/react/dist/csr/Monitor";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useTransition } from "react";
 import { useRankTrackerSearchDraft } from "./RankTrackerSearchDraft";
 
 function deviceScopeOptions(
@@ -68,32 +69,33 @@ export function RankTrackerDeviceHeaderControl({ savedView }: { savedView?: Save
   const t = useTranslations("projectRankTracker.keywordImport.management.grid");
   const pathname = usePathname() ?? "";
   const router = useRouter();
+  const [pending, startNavigation] = useTransition();
   const searchParams = useSearchParams();
   const current = new URLSearchParams(searchParams.toString());
   const query = resolveRankTrackerQuery(parseRankTrackerQuery(searchRecord(current)), savedView);
   const searchDraft = useRankTrackerSearchDraft();
 
   function changeDevice(device: string) {
-    if (!isDevice(device)) return;
+    if (!isDevice(device) || device === query.lens.device) return;
     const search = searchDraft?.read(query.search) ?? query.search;
     const next = resetRankTrackerPage({ ...query, search, lens: { ...query.lens, device } });
     searchDraft?.commit(search);
-    router.push(
-      rankTrackerNavigationHref({
-        basePath: pathname,
-        current,
-        present: rankTrackerMutationPresence(query, next, ["device", "location", "page"]),
-        query: next,
-      }),
-    );
+    const href = rankTrackerNavigationHref({
+      basePath: pathname,
+      current,
+      present: rankTrackerMutationPresence(query, next, ["device", "location", "page"]),
+      query: next,
+    });
+    startNavigation(() => router.push(href));
   }
 
   return (
     <MenuSelect
+      ariaBusy={pending}
       ariaLabel={t("deviceScope")}
       onChange={changeDevice}
       options={deviceScopeOptions(t)}
-      trailingIcon={<ContextSwitcherCaret />}
+      trailingIcon={<ContextSwitcherCaret pending={pending} />}
       triggerClassName={contextSwitcherTriggerClassName}
       value={query.lens.device}
     />

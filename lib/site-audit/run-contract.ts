@@ -13,6 +13,9 @@ export type CrawlStopReason =
   | "page_budget"
   | "monthly_pool"
   | "unverified_cap"
+  | "discovery_limit"
+  | "origin_throttled"
+  | "unverified_origin_window"
   | "time_limit"
   | "cancelled"
   | "error";
@@ -51,6 +54,7 @@ export type CrawlStore = {
     entry: FrontierEntry;
     page: SiteAuditPage;
     discovered: string[];
+    discoveryTruncated?: boolean;
     requests: number;
   }) => Promise<boolean>;
   finish: (

@@ -255,6 +255,7 @@
       },
       "unified": {
         "syncSaveFailed": "Could not save the sync schedule.",
+        "syncActivationRequired": "Turning this sync on needs a paid plan. Activate a paid plan to turn it on. Data already imported stays available.",
         "inspectionSettings": "URL inspection settings",
         "checks": "Checks",
         "data_sync": "Data sync",
@@ -296,6 +297,12 @@
         "dataSyncArchive": "This data sync cannot be archived.",
         "dataSyncUnsupported": "This data sync cannot be turned on or off per project yet ({syncKind}).",
         "kindRequired": "A data sync kind is required.",
+        "mcpAiPaymentReview": "Review and accept the recurring payment quote for this AI schedule in the web app.",
+        "mcpInvalidChange": "Use the fields supported by this schedule type and supply a valid change.",
+        "mcpStateOnly": "This data sync accepts only active or paused state changes.",
+        "mcpLocalState": "Use the current monitor version to pause or archive this schedule. Review reactivation in the web app.",
+        "mcpReviewRequired": "Call preview_schedule_change with the same arguments, then retry with review.preview_token, review.expected_revision and review.window_start.",
+        "mcpReviewStale": "Call preview_schedule_change again with the same arguments, then retry with the new review.preview_token, review.expected_revision and review.window_start.",
         "notFound": "Schedule not found.",
         "projectRequired": "A project id is required to change this schedule.",
         "transition": "Restore an archived schedule to paused before activating it."

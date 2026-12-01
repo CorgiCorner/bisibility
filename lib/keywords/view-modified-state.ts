@@ -11,9 +11,17 @@ export function keywordViewModified(
   layoutModified: boolean,
 ) {
   if (active?.version === 2) {
-    const { grouped: _savedGrouping, ...saved } = keywordSavedViewV2Schema.parse(active);
-    const { grouped: _currentGrouping, ...current } = keywordSavedViewV2Schema.parse(config);
-    return JSON.stringify(saved) !== JSON.stringify(current);
+    const {
+      grouped: _savedGrouping,
+      presentation: _savedLayout,
+      ...saved
+    } = keywordSavedViewV2Schema.parse(active);
+    const {
+      grouped: _currentGrouping,
+      presentation: _currentLayout,
+      ...current
+    } = keywordSavedViewV2Schema.parse(config);
+    return layoutModified || JSON.stringify(saved) !== JSON.stringify(current);
   }
   const defaults = defaultRankTrackerQueryState;
   const scope = keywordViewLegacyScope(config);

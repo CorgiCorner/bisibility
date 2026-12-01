@@ -57,6 +57,18 @@ export async function monthlySpendCents(
   return Number(row?.total ?? 0);
 }
 
+export async function hasConfirmedProviderSpend(
+  projectId: string,
+  client: UsageReadClient = prisma,
+): Promise<boolean> {
+  const [row] = await client.$queryRaw<{ found: boolean }[]>(Prisma.sql`
+    SELECT EXISTS (
+      SELECT 1 FROM (${canonicalUsageSql()}) u
+      WHERE "projectId"=${projectId} AND NOT cached AND "budgetCents">0
+    ) AS found`);
+  return row?.found ?? false;
+}
+
 /** Resolves an existing native identity exclusively inside the retained Store scope. */
 export async function canonicalReceipt(
   client: UsageReadClient,

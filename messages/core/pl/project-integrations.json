@@ -65,7 +65,7 @@
       "credentialClientSecretPlaceholder": "Klucz tajny klienta OAuth",
       "credentialSavedSecret": "Zapisano i zaszyfrowano. Zostaw puste, aby zachować bieżącą wartość, lub wpisz nową, aby ją zastąpić.",
       "costEstimate": "Szacowany koszt sprawdzenia (USD)",
-      "costHelp": "Opcjonalny koszt jednego sprawdzenia pozycji w USD przy ustawionej głębokości – w DataForSEO Live Top 10 to około 0,002, a Top 100 około 0,0155.",
+      "costHelp": "Opcjonalny koszt jednego sprawdzenia pozycji w USD przy ustawionej głębokości - w DataForSEO Live Top 10 to od około 0,004 do 0,008, a Top 100 od około 0,022 do 0,044, bo sprawdzenie może zostać odczytane dwa razy. Projekt może wyłączyć odtwarzanie w ustawieniach, żeby płacić za jedną stronę na sprawdzenie.",
       "testPassedUnsavedMessage": "Test zakończony pomyślnie. Kliknij {action}, aby zapisać połączenie.",
       "connectionSaved": "Połączenie z {provider} zostało zapisane.",
       "connectionSavedTraffic": "Połączenie z {provider} zostało zapisane. Synchronizacja ruchu czeka w kolejce."
@@ -174,6 +174,7 @@
       "trafficFinished": "Zakończono synchronizację ruchu.",
       "trafficKeywordFinished": "Zakończono synchronizację ruchu dla słów kluczowych.",
       "trafficFailed": "Synchronizacja ruchu nie powiodła się.",
+      "trafficActivationRequired": "Synchronizacja ruchu wymaga płatnego planu. Aktywuj płatny plan, aby ją uruchomić. Zaimportowane dane pozostają dostępne.",
       "searchConsole": "Search Console",
       "openSearchConsole": "Otwórz Search Console",
       "trafficEnrichment": "Wzbogacanie o ruch",

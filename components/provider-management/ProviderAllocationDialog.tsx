@@ -34,7 +34,7 @@ import {
 import { allocationLimitFromAvailable, type ProviderAllocationRow } from "@usagekit/views";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 export type ProviderAllocationDialogProps = Readonly<{
@@ -62,6 +62,7 @@ export function ProviderAllocationDialog(props: ProviderAllocationDialogProps) {
     connectionIds: props.connections.map((item) => item.connectionId),
   });
   const { adapter: formAdapter, onReload } = useAllocationForm(entry, status.state === "ready");
+  const locale = useLocale();
   const labels = useAllocationLabels(props.connections, result.data?.rows ?? []);
   const selectedRow = (row: ProviderAllocationRow) =>
     !props.surface ||
@@ -183,7 +184,7 @@ export function ProviderAllocationDialog(props: ProviderAllocationDialogProps) {
                 formAdapter={formAdapter}
                 actionsContainer={actionsContainer}
                 inputPolicy={(row) => ({
-                  ...allocationPolicy(row),
+                  ...allocationPolicy(row, locale),
                   unitLabel: row.unit === "cents" ? "USD" : labels.formatUnit(row.unit),
                 })}
                 evidenceAvailable={status.state === "ready" && !result.refreshing}

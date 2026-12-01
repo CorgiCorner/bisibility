@@ -3,7 +3,7 @@ import {
   renderWithFeatureMessages,
 } from "@/i18n/test-support/render-with-feature-messages";
 import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FiltersDrawer } from "./FiltersDrawer";
 
@@ -17,6 +17,10 @@ describe("FiltersDrawer localization boundary", () => {
     filters.filterChangeAny = "Dowolna zmiana";
     filters.filterLastCheckFailed = "Nieudane";
     filters.filterSerpFeatured = "Polecany fragment";
+    filters.serpFeatures = "Elementy wyników";
+    filters.aiOverviewShown = "Zapisany przegląd AI";
+    filters.urls = "Adresy URL";
+    const onChange = vi.fn();
 
     renderWithFeatureMessages(
       <FiltersDrawer
@@ -33,7 +37,7 @@ describe("FiltersDrawer localization boundary", () => {
           topics: [],
         }}
         filters={{ ...emptyKeywordFilters, lastCheck: "failed" }}
-        onChange={vi.fn()}
+        onChange={onChange}
         onClose={vi.fn()}
         open
         rows={[]}
@@ -52,7 +56,21 @@ describe("FiltersDrawer localization boundary", () => {
     expect(screen.getByRole("button", { name: "Pierwsza trójka3" })).toHaveTextContent("3");
     expect(screen.getByRole("radio", { name: "Dowolna zmiana" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Nieudane" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: filters.measurementResult })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: filters.schedule })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Polecany fragment/ })).toBeInTheDocument();
     expect(screen.queryByText("legacy English position label")).not.toBeInTheDocument();
+    const serp = screen.getByText("Elementy wyników").closest("section");
+    const urls = screen.getByText("Adresy URL").closest("section");
+    if (!serp || !urls) throw new Error("Expected SERP and URL filter sections");
+    const savedAi = within(serp).getByRole("switch", { name: "Zapisany przegląd AI" });
+    expect(savedAi).toHaveAccessibleDescription(filters.aiOverviewShownDescription);
+    expect(within(urls).queryByRole("switch", { name: "Zapisany przegląd AI" })).toBeNull();
+    fireEvent.click(savedAi);
+    expect(onChange).toHaveBeenCalledWith({
+      ...emptyKeywordFilters,
+      lastCheck: "failed",
+      aiOverviewShown: true,
+    });
   });
 });

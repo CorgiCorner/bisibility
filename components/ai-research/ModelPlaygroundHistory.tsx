@@ -49,16 +49,8 @@ function useModelHistoryAdapter(projectId: string): HistoryAdapter {
   };
 }
 
-export function ModelPlaygroundHistoryButton({
-  projectId,
-  outline = false,
-}: Readonly<{ projectId: string; outline?: boolean }>) {
-  return (
-    <ResearchHistoryButton
-      adapter={useModelHistoryAdapter(projectId)}
-      variant={outline ? "outline" : "secondary"}
-    />
-  );
+export function ModelPlaygroundHistoryButton({ projectId }: Readonly<{ projectId: string }>) {
+  return <ResearchHistoryButton adapter={useModelHistoryAdapter(projectId)} size="md" />;
 }
 
 export function ModelPlaygroundSuggestions({

@@ -98,31 +98,34 @@ describe("auth route first-run registration context", () => {
   );
 
   it.each([
-    ["password", {}, { code: "VALIDATION_ERROR" }, "validation_error", undefined],
+    ["password", {}, 400, { error: "unsupported_grant_type" }, "unsupported_grant_type", undefined],
     [
       "refresh_token",
       { client_id: "fixture-client" },
-      { error: "invalid_grant" },
-      "invalid_grant",
+      400,
+      { error: "invalid_request" },
+      "invalid_request",
       undefined,
     ],
     [
       "refresh_token",
       { client_id: "fixture-client", refresh_token: "missing-fixture-token" },
-      { error: "invalid_grant" },
-      "invalid_grant",
+      400,
+      { error: "invalid_client" },
+      "invalid_client",
       undefined,
     ],
     [
       "refresh_token",
       {},
+      401,
       { error: "invalid_client" },
       "invalid_client",
       "Basic bWlzc2luZy1jb2xvbg==",
     ],
   ] as const)(
     "preserves the real %s token endpoint refusal",
-    async (grant_type, fields, payload, category, authorization) => {
+    async (grant_type, fields, status, payload, category, authorization) => {
       const auth = betterAuth({
         baseURL: "https://auth.example.com",
         secret: "test-fixture-secret-".repeat(3),
@@ -133,8 +136,7 @@ describe("auth route first-run registration context", () => {
             loginPage: "/login",
             consentPage: "/oauth/consent",
             scopes: ["read"],
-            validAudiences: ["https://api.example.com/api/mcp"],
-            silenceWarnings: { oauthAuthServerConfig: true, openidConfig: true },
+            resources: ["https://api.example.com/api/mcp"],
           }),
         ],
       });
@@ -149,7 +151,7 @@ describe("auth route first-run registration context", () => {
           body: new URLSearchParams({ grant_type, ...fields }),
         }),
       );
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(status);
       expect(await response.json()).toMatchObject(payload);
       expect(mocks.setAttribute).toHaveBeenCalledExactlyOnceWith("auth.oauth.error", category);
       expect(mocks.firstRunPending).not.toHaveBeenCalled();

@@ -1,4 +1,9 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import {
+  auditIssueOverviewFromPages,
+  inlineAuditIssuePages,
+} from "@/lib/site-audit/issue-overview";
+import type { SiteAuditRecheckProgress } from "@/lib/site-audit/recheck-contract";
 import type { SavedSiteAudit } from "@/lib/site-audit/schema";
 import messages from "@/messages/core/en/project-site-audit.json";
 import sharedMessages from "@/messages/core/en/shared.json";
@@ -45,6 +50,96 @@ export const Results: Story = {
     history: [
       { id: auditFixture.id, createdAt: auditFixture.createdAt, title: "Site audit: acme.com" },
     ],
+  },
+};
+const pastAudit: SavedSiteAudit = {
+  ...auditFixture,
+  id: "agr_demo_audit_previous",
+  createdAt: "2026-09-25T09:30:00.000Z",
+  result: {
+    ...auditFixture.result,
+    startedAt: "2026-09-25T09:30:00.000Z",
+    completedAt: "2026-09-25T09:30:02.000Z",
+  },
+};
+export const FindingRecheck: Story = {
+  args: {
+    ...Results.args,
+    workerEnabled: true,
+    history: [
+      ...(Results.args?.history ?? []),
+      { id: pastAudit.id, createdAt: pastAudit.createdAt, title: "Site audit: acme.com" },
+    ],
+    readAction: async (input?: { reportId: string }) =>
+      input?.reportId === pastAudit.id ? pastAudit : auditFixture,
+  },
+  render: (args) => {
+    let status: SiteAuditRecheckProgress | null = null;
+    return (
+      <SiteAuditWorkspace
+        {...args}
+        issueActions={{
+          overview: async () => auditIssueOverviewFromPages(auditFixture.result.pages),
+          pages: async ({ issue, after }) =>
+            inlineAuditIssuePages(auditFixture.result.pages, issue, after),
+          recheck: {
+            read: async () => status,
+            start: async () => {
+              status = {
+                state: "resolved",
+                result: {
+                  state: "fixed",
+                  checkedAt: auditFixture.result.completedAt,
+                  observedStatus: 200,
+                  targets: [],
+                },
+              };
+              return status;
+            },
+          },
+        }}
+      />
+    );
+  },
+};
+/** Recheck stays queued, then running, and resolves on the second poll (about 6 s). */
+export const FindingRecheckPolling: Story = {
+  args: FindingRecheck.args,
+  render: (args) => {
+    let status: SiteAuditRecheckProgress | null = null;
+    let reads = 0;
+    return (
+      <SiteAuditWorkspace
+        {...args}
+        issueActions={{
+          overview: async () => auditIssueOverviewFromPages(auditFixture.result.pages),
+          pages: async ({ issue, after }) =>
+            inlineAuditIssuePages(auditFixture.result.pages, issue, after),
+          recheck: {
+            read: async () => {
+              reads += 1;
+              if (status?.state === "queued" && reads >= 2) status = { state: "running" };
+              else if (status?.state === "running")
+                status = {
+                  state: "resolved",
+                  result: {
+                    state: "present",
+                    checkedAt: auditFixture.result.completedAt,
+                    observedStatus: 200,
+                    targets: [],
+                  },
+                };
+              return status;
+            },
+            start: async () => {
+              reads = 0;
+              status = { state: "queued" };
+              return status;
+            },
+          },
+        }}
+      />
+    );
   },
 };
 const runningAudit = {
@@ -118,7 +213,70 @@ export const InProgressPolish: Story = {
     </FeatureMessagesProvider>
   ),
 };
+export const DiscoveryLimited: Story = {
+  args: {
+    ...FindingRecheck.args,
+    initial: {
+      ...auditFixture,
+      run: {
+        ...runningAudit.run,
+        state: "stopped",
+        stopReason: "discovery_limit",
+        discoveryLimited: true,
+      },
+    },
+  },
+};
 export const ReadOnly: Story = { args: { canRun: false, initial: auditFixture } };
+export const ExpiredDetails: Story = {
+  args: {
+    ...Results.args,
+    initial: {
+      ...auditFixture,
+      result: { ...auditFixture.result, pages: [], detailsExpiredAt: "2026-11-01T10:00:00Z" },
+    },
+    issueActions: {
+      overview: async () => auditIssueOverviewFromPages(auditFixture.result.pages),
+      pages: async () => null,
+    },
+  },
+};
+export const ActiveAudits: Story = {
+  args: {
+    ...Results.args,
+    workerEnabled: true,
+    allowance: {
+      maxPages: 5_000,
+      perAudit: 5_000,
+      poolRemaining: 34_100,
+      poolResetsAt: "2026-12-01T00:00:00.000Z",
+      trial: false,
+      verification: "verified",
+      verifiedMaxPages: 5_000,
+      activeAudits: 3,
+      concurrentAudits: 3,
+      alternatives: [],
+    },
+    activeAuditsAction: async () => [
+      {
+        id: "agr_running",
+        projectId: "prj_demo",
+        projectName: "Acme marketing",
+        reportId: "agr_running",
+        state: "running",
+        kind: "audit",
+      },
+      {
+        id: "agr_queued",
+        projectId: "prj_uk",
+        projectName: "Acme United Kingdom corporate website",
+        reportId: "agr_queued",
+        state: "queued",
+        kind: "audit",
+      },
+    ],
+  },
+};
 export const Failure: Story = {
   args: {
     runAction: async () => {

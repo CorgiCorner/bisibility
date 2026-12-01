@@ -26,7 +26,7 @@ export async function syncPresenceForAllProjects(
       },
     },
   });
-  const summary = {
+  const summary: SyncPresenceForAllProjectsResult = {
     checked: 0,
     deferred: 0,
     deferredProjects: 0,
@@ -61,6 +61,10 @@ export async function syncPresenceForAllProjects(
       );
       if (result.status === "skipped") {
         summary.skipped += 1;
+        if (result.reason === "activation_required") {
+          summary.skippedReasons ??= { activation_required: 0 };
+          summary.skippedReasons.activation_required += 1;
+        }
         continue;
       }
       summary.checked += result.checked;

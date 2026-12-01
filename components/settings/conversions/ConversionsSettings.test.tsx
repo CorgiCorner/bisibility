@@ -184,6 +184,31 @@ describe("ConversionsSettings", () => {
     expect(routerMock.refresh).toHaveBeenCalled();
   });
 
+  it("explains an activation refusal and does not offer the same sync again", async () => {
+    const user = userEvent.setup();
+    routerMock.refresh.mockClear();
+    const syncSource = vi.fn<SyncSource>().mockResolvedValue({
+      error: "activation_required",
+      message: "Activate a paid plan to run this action.",
+      ok: false,
+    });
+    renderSettings(model({}), { syncSource });
+    const plausible = document.querySelector('[data-conversion-source="plausible"]');
+    if (!(plausible instanceof HTMLElement)) throw new Error("missing source");
+    await user.click(within(plausible).getByRole("button", { name: "Sync now" }));
+    expect(
+      screen.getByText(
+        projectSettingsConversions.projectSettingsConversions.sources.syncActivation,
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText("The source could not be synced.")).toBeNull();
+    expect(within(plausible).getByRole("button", { name: "Sync now" })).toHaveProperty(
+      "disabled",
+      true,
+    );
+    expect(routerMock.refresh).not.toHaveBeenCalled();
+  });
+
   it("saves a display name and an enabled switch", async () => {
     const user = userEvent.setup();
     const updateGoal = vi.fn<UpdateGoal>().mockResolvedValue({ ok: true });

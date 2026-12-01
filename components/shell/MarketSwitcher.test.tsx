@@ -2,7 +2,7 @@ import { renderWithShellMessages as render } from "@/i18n/test-support/render-wi
 import type { HeaderContextMarket } from "@/lib/markets/header-context";
 import { MARKET_SEARCH_THRESHOLD } from "@/lib/markets/header-context";
 import { appPath, asMarketRef, asProjectRef, marketPath } from "@/lib/routing/app-path";
-import { routerMock } from "@/tests/next-navigation";
+import { routerMock, setNavigationState } from "@/tests/next-navigation";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -97,11 +97,23 @@ describe("MarketSwitcher trigger", () => {
     expect(button.closest("[data-tooltip]")).toHaveAttribute("data-tooltip", "United States");
   });
 
-  it("leaves the market through All markets in the selector", async () => {
+  it("switches from the project list and carries the selected device and General view across", async () => {
+    const user = userEvent.setup();
+    const pathname = appPath(PROJECT, "rank-tracker");
+    setNavigationState({ pathname, searchParams: { device: "mobile", page: "3", view: "" } });
+    render(<MarketSwitcher markets={MARKETS} pathname={pathname} projectRef={PROJECT} />);
+
+    await user.click(screen.getByRole("button", { name: "All active markets" }));
+    await user.click(screen.getByRole("option", { name: /United States/ }));
+
+    expect(routerMock.push).toHaveBeenCalledWith(`${RANK_TRACKER}?device=mobile&view=`);
+  });
+
+  it("leaves the market through All active markets in the selector", async () => {
     const user = userEvent.setup();
     renderSwitcher();
     await openMenu(user);
-    await user.click(screen.getByRole("option", { name: /All markets/ }));
+    await user.click(screen.getByRole("option", { name: /All active markets/ }));
     expect(routerMock.push).toHaveBeenCalledWith(appPath(PROJECT, "rank-tracker"));
   });
 });
@@ -114,7 +126,11 @@ describe("MarketSwitcher menu", () => {
     const dialog = await openMenu(user);
     const options = within(dialog).getAllByRole("option");
 
-    expect(partsOf(options[0])).toEqual({ count: "2", name: "All markets", pair: undefined });
+    expect(partsOf(options[0])).toEqual({
+      count: "2",
+      name: "All active markets",
+      pair: undefined,
+    });
     expect(partsOf(options[1])).toEqual({
       count: "12 keywords",
       name: "United States",
@@ -199,7 +215,10 @@ describe("MarketSwitcher menu", () => {
     await user.type(screen.getByRole("searchbox", { name: "Find market" }), "Market 3");
 
     const options = screen.getAllByRole("option");
-    expect(options.map((option) => partsOf(option).name)).toEqual(["All markets", "Market 3"]);
+    expect(options.map((option) => partsOf(option).name)).toEqual([
+      "All active markets",
+      "Market 3",
+    ]);
   });
 });
 
@@ -303,7 +322,7 @@ describe("MarketSwitcher keyboard", () => {
   });
 });
 
-it("offers the only paused market from All markets and shows its location and name", async () => {
+it("offers the only paused market from All active markets and shows its location and name", async () => {
   const user = userEvent.setup();
   const paused = {
     ...MARKETS[0],
@@ -318,8 +337,8 @@ it("offers the only paused market from All markets and shows its location and na
       projectRef={PROJECT}
     />,
   );
-  await user.click(screen.getByRole("button", { name: "All markets" }));
-  expect(screen.getByRole("option", { name: /All markets/ })).toHaveAttribute(
+  await user.click(screen.getByRole("button", { name: "All active markets" }));
+  expect(screen.getByRole("option", { name: /All active markets/ })).toHaveAttribute(
     "aria-selected",
     "true",
   );
@@ -360,7 +379,7 @@ it("supports a keyword menu without project navigation, including an empty searc
     />,
   );
   await user.click(screen.getByRole("button", { name: "Market 0" }));
-  expect(screen.queryByRole("option", { name: /All markets/ })).toBeNull();
+  expect(screen.queryByRole("option", { name: /All active markets/ })).toBeNull();
   expect(screen.queryByRole("button", { name: "Add market" })).toBeNull();
   const list = screen.getByRole("listbox", { name: "Markets" });
   list.focus();

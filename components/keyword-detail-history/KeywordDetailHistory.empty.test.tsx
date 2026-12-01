@@ -23,13 +23,7 @@ describe("empty recorded history", () => {
   });
 
   it("keeps empty observations and attempts readable, with a table divider", () => {
-    render(
-      <KeywordDetailHistory
-        history={fixtureHistoryPort(historyPages(0))}
-        keyword="Stored target"
-        timeZone="UTC"
-      />,
-    );
+    render(<KeywordDetailHistory history={fixtureHistoryPort(historyPages(0))} timeZone="UTC" />);
     const observations = screen.getByRole("table", { name: "Ranking history" });
     expect(
       within(observations).getByRole("heading", { name: "No observations in this period" }),
@@ -41,5 +35,7 @@ describe("empty recorded history", () => {
       within(attempts).getByRole("heading", { name: "No check attempts in this period" }),
     ).toBeVisible();
     expect(within(attempts).getAllByRole("row")[0]).not.toHaveClass("border-b-0");
+    expect(screen.queryByText("Showing 0 of 0 checks")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("data-table-footer")).not.toBeInTheDocument();
   });
 });

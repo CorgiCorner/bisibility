@@ -3,6 +3,7 @@ import type { Actor } from "@/lib/auth/authorize";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { pauseRecurringFor, restoreRecurringFor } from "@/lib/local-monitor-recurring/service";
 import { setLocalMonitorScheduleIntent } from "@/lib/local-monitor-store/schedule";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ScheduleMutationError, ScheduleTransitionError } from "./errors";
 import { listLocalMonitorSchedules } from "./local-monitors";
 import { scheduleMessage } from "./messages";
@@ -39,6 +40,9 @@ export async function setLocalMonitorScheduleState(
     const mutate = restore ? restoreRecurringFor : pauseRecurringFor;
     if (!tx) return mutate(command, { actor });
     const result = await mutate(command, { actor }, tx);
+    // An activation refusal keeps its own reason, so every transport answers activation_required.
+    if (result.kind === "unavailable")
+      throw new OperationAccessDeniedError({ reason: result.reason });
     if (result.kind !== "saved") {
       throw new ScheduleMutationError(
         `schedule_local_${result.kind}`,

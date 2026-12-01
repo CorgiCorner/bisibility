@@ -1,6 +1,8 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { readGa4KeyEventsConfigured } from "@/lib/providers/analytics/ga4-admin";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { providerChainWhere } from "@/lib/rank-check/provider-chain-order";
@@ -12,6 +14,7 @@ export async function cacheGa4KeyEventsConfiguration(input: {
   projectId: string;
   property: string;
 }): Promise<boolean | null> {
+  await assertRequestAccess(input.projectId);
   const keyEventsConfigured = await readGa4KeyEventsConfigured(input.credentials);
   if (keyEventsConfigured === null) return null;
 
@@ -51,6 +54,7 @@ export async function cacheGa4KeyEventsConfigurationsForAllProjects(now: Date) {
         property: connection.property,
       });
     } catch (error) {
+      if (isActivationRequiredError(error)) continue;
       console.error("[search-insights] key events cache failed", { error, projectId: project.id });
     }
   }

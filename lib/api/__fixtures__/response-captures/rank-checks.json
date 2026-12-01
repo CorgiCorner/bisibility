@@ -39,6 +39,22 @@
     },
     {
       "body": {
+        "detail": "Activate a paid plan to run this action.",
+        "docs_url": "https://bisibility.com/docs/api/errors#activation-required",
+        "instance": "urn:bisibility:api:v1:/api/v1/keywords/kw_000000000000000000000000/checks",
+        "status": 403,
+        "title": "Activation required",
+        "type": "https://bisibility.com/problems/activation-required",
+        "code": "activation_required"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "runRankCheck",
+      "path": "/keywords/{keyword_id}/checks",
+      "status": 403
+    },
+    {
+      "body": {
         "id": "rcr_a00000000000000000000000",
         "status": "queued"
       },

@@ -162,11 +162,8 @@ describe("KeywordsGrid actions", () => {
       '[role="row"]',
     ) as HTMLElement;
     fireEvent.click(within(keywordRow).getByRole("checkbox"));
-    fireEvent.click(
-      within(screen.getByTestId("keywords-export-action")).getByRole("button", {
-        name: /^export$/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
 
     expect(
       await screen.findByText("Export 1 selected keyword", {}, { timeout: 10_000 }),
@@ -202,11 +199,6 @@ describe("KeywordsGrid actions", () => {
   it("wiring: opens preflight from the bulk run-check trigger and launches with the preview token", async () => {
     const rows = pendingRows(2);
     renderPendingGrid({
-      checkHealth: {
-        budget: { capCents: 5000, exhausted: false, spentCents: 1250 },
-        failed24h: { count: 0, latest: null },
-        providerRate: { overrideCents: 2, providerId: "dataforseo" },
-      },
       providerConnected: true,
       rows,
     });
@@ -296,11 +288,8 @@ describe("KeywordsGrid actions", () => {
       target: { value: rows[0].keyword },
     });
     await screen.findByRole("button", { name: /clear all search and filters/i });
-    fireEvent.click(
-      within(screen.getByTestId("keywords-export-action")).getByRole("button", {
-        name: /^export$/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
 
     expect(await screen.findByText("Export 2 filtered keywords")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /export csv/i }));

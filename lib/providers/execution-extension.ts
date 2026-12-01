@@ -12,6 +12,7 @@ import type {
   QueuedDeploymentExecution,
   QueuedDeploymentRecovery,
 } from "@/lib/providers/execution-extension-types";
+import type { SettledQueuedPrice } from "@/lib/rank-check/queued-second-read";
 
 export type {
   DeploymentExecution,
@@ -56,6 +57,13 @@ export async function recoverQueuedDeploymentExecution(
 
 export async function queuedDeploymentCredentialsAvailable(_provider: string): Promise<boolean> {
   return false;
+}
+
+export async function settledQueuedCustomerPrice(
+  _taskId: string,
+  _providerQuoteCents: string,
+): Promise<SettledQueuedPrice | null> {
+  return null;
 }
 
 export async function readDeploymentMeteringSnapshot(

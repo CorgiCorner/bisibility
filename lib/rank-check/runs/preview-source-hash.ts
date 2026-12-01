@@ -10,6 +10,8 @@ type Source = {
   measurementPolicy: HostPolicySnapshot;
   domain: string | null;
   stopOnMatch: boolean;
+  /** Absent hashes as on, matching a project that has not turned restoration off. */
+  restoreAlteredSerpResults?: boolean;
   rows: readonly RunSelectionKeyword[];
   depths: readonly number[];
   provider: {
@@ -30,6 +32,7 @@ function amountText(value: unknown) {
 export function previewSourceHash({
   domain,
   stopOnMatch,
+  restoreAlteredSerpResults = true,
   rows,
   depths,
   provider,
@@ -65,6 +68,7 @@ export function previewSourceHash({
         domain,
         surface: "web_serp",
         stopOnMatch,
+        restoreAlteredSerpResults,
         capabilityVersion: capability?.capabilityVersion ?? null,
         adapterVersion: capability?.adapterVersion ?? null,
         provider: provider

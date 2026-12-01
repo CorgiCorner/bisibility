@@ -9,11 +9,10 @@ import { AUTH_URL, auth, MCP_RESOURCE_URL } from "./auth";
 type OauthProviderPlugin = {
   id?: string;
   options?: {
-    silenceWarnings?: {
-      oauthAuthServerConfig?: boolean;
-      openidConfig?: boolean;
-    };
-    validAudiences?: string[];
+    resources?: string[];
+    clientRegistrationDefaultResources?: string[];
+    clientRegistrationDefaultApplicationType?: string;
+    silenceWarnings?: unknown;
   };
 };
 
@@ -27,25 +26,26 @@ function oauthProviderOptions() {
 describe("OAuth provider audiences", () => {
   it("installs the consent scope guard after provider query-signature verification", () => {
     const plugins = (auth.options as { plugins?: OauthProviderPlugin[] }).plugins ?? [];
+    const legacy = plugins.findIndex((plugin) => plugin.id === "legacy-oauth-resource");
     const provider = plugins.findIndex((plugin) => plugin.id === "oauth-provider");
     const guard = plugins.findIndex((plugin) => plugin.id === "oauth-consent-scope-guard");
-    expect(provider).toBeGreaterThanOrEqual(0);
+    expect(legacy).toBeGreaterThanOrEqual(0);
+    expect(provider).toBeGreaterThan(legacy);
     expect(guard).toBeGreaterThan(provider);
   });
 
   it("accepts exactly one resource, so a grant cannot be redeemed for another audience", () => {
-    expect(oauthProviderOptions().validAudiences).toEqual([MCP_RESOURCE_URL]);
+    expect(oauthProviderOptions().resources).toEqual([MCP_RESOURCE_URL]);
+    expect(oauthProviderOptions().clientRegistrationDefaultResources).toEqual([MCP_RESOURCE_URL]);
+    expect(oauthProviderOptions().clientRegistrationDefaultApplicationType).toBe("infer");
   });
 
-  it("silences exactly the discovery warnings covered by application routes", () => {
-    expect(oauthProviderOptions().silenceWarnings).toEqual({
-      oauthAuthServerConfig: true,
-      openidConfig: true,
-    });
+  it("does not set the removed discovery warning override", () => {
+    expect(oauthProviderOptions().silenceWarnings).toBeUndefined();
   });
 
   it("does not accept the authorization server itself as a resource", () => {
-    expect(oauthProviderOptions().validAudiences).not.toContain(AUTH_URL);
+    expect(oauthProviderOptions().resources).not.toContain(AUTH_URL);
   });
 
   it("keeps the MCP resource distinct from the authorization server", () => {

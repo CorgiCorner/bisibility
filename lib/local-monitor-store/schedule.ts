@@ -6,6 +6,7 @@ import type {
   LocalStoreContext,
   LocalTransaction,
 } from "@/lib/local-monitoring-store/context";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { assertMonitorDefinition } from "./definition";
 import {
   LocalMonitorConflictError,
@@ -61,6 +62,7 @@ export async function setLocalMonitorScheduleIntent(
         throw new LocalMonitorConflictError();
       }
       if (data.mode === "scheduled") {
+        await assertRequestAccessInTransaction(tx, scope.project.id);
         const revision = await tx.localMonitorRevision.findFirstOrThrow({
           where: { projectId: scope.project.id, id: monitor.currentRevisionId },
         });

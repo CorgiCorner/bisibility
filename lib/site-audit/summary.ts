@@ -1,3 +1,4 @@
+import { URL_DISCOVERY_LIMITATION } from "./frontier";
 import type { CrawlStopReason } from "./run-contract";
 import type { SiteAuditPage, SiteAuditResult } from "./schema";
 
@@ -8,6 +9,7 @@ export function auditRunSummary(input: {
   budgetPages: number;
   requests: number;
   stopReason: CrawlStopReason;
+  discoveryLimited?: boolean;
   pages: SiteAuditPage[];
   totals?: {
     pages: number;
@@ -38,7 +40,8 @@ export function auditRunSummary(input: {
         ? "finished"
         : input.stopReason === "page_budget" ||
             input.stopReason === "monthly_pool" ||
-            input.stopReason === "unverified_cap"
+            input.stopReason === "unverified_cap" ||
+            input.stopReason === "discovery_limit"
           ? "page_limit"
           : "time_limit",
     limits: {
@@ -71,6 +74,7 @@ export function auditRunSummary(input: {
     limitations: [
       "HTTP crawl only; JavaScript rendering and Lighthouse are not included.",
       "Only sampled pages are included in this summary; use paginated pages for the full crawl.",
+      ...(input.discoveryLimited ? [URL_DISCOVERY_LIMITATION] : []),
     ],
   };
 }

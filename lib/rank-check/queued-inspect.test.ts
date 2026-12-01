@@ -77,6 +77,7 @@ describe("inspectQueuedRankCheckBatch", () => {
 
     await expect(inspectQueuedRankCheckBatch("batch_1")).resolves.toEqual({
       ambiguous: 0,
+      awaitingSecondRead: 0,
       deadlineReached: false,
       pending: 0,
       ready: 1,

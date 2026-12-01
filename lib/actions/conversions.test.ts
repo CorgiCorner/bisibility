@@ -1,5 +1,7 @@
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { auditEventMessageKeyFor } from "@/lib/audit/event-presentation";
 import { primaryConversionSignalPayload } from "@/lib/conversions/types";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import projectAudit from "@/messages/core/en/project-audit.json";
 import projectSettingsAdvanced from "@/messages/core/en/project-settings-advanced.json";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -11,6 +13,7 @@ import {
 
 const projectId = "prj_abcdefghijklmnopqrstuvwx";
 const mocks = vi.hoisted(() => ({
+  assertRequestAccess: vi.fn(),
   emitSignal: vi.fn(),
   getActionActor: vi.fn(),
   prisma: {
@@ -42,6 +45,9 @@ vi.mock("@/lib/auth/audit", () => ({ writeAudit: mocks.writeAudit }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/signals/emit", () => ({ emitSignal: mocks.emitSignal }));
 vi.mock("@/lib/conversions/ga4", () => ({ projectGa4KeyEvents: mocks.projectGa4 }));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccess: mocks.assertRequestAccess,
+}));
 vi.mock("@/lib/conversions/plausible-sync", () => ({
   syncPlausibleConversions: mocks.syncPlausible,
 }));
@@ -50,6 +56,7 @@ describe("conversion actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.prisma.$transaction.mockImplementation(async (callback) => callback(mocks.prisma));
+    mocks.assertRequestAccess.mockResolvedValue(undefined);
     mocks.getActionActor.mockResolvedValue({ id: "user_1" });
     mocks.requireProjectScope.mockResolvedValue({ id: "project_1", publicId: projectId });
     mocks.prisma.providerConnection.findUnique.mockResolvedValue({
@@ -206,5 +213,37 @@ describe("conversion actions", () => {
     });
     expect(mocks.recordAppAction).not.toHaveBeenCalled();
     expect(mocks.writeAudit).not.toHaveBeenCalled();
+  });
+
+  it("refuses a manual Plausible sync for an account without request access before calling the provider", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(syncConversionSource({ projectId, source: "plausible" })).resolves.toEqual({
+      error: "activation_required",
+      message: ACTIVATION_REQUIRED_DETAIL,
+      ok: false,
+    });
+    expect(mocks.assertRequestAccess).toHaveBeenCalledWith("project_1");
+    expect(mocks.syncPlausible).not.toHaveBeenCalled();
+    expect(mocks.recordAppAction).not.toHaveBeenCalled();
+    expect(mocks.writeAudit).not.toHaveBeenCalled();
+  });
+
+  it("keeps the stored GA4 reprojection available without request access", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.projectGa4.mockResolvedValue({ created: 0, deleted: 0, updated: 0 });
+    await expect(syncConversionSource({ projectId, source: "ga4" })).resolves.toEqual({ ok: true });
+    expect(mocks.assertRequestAccess).not.toHaveBeenCalled();
+  });
+
+  it("rethrows a gate failure that is not an activation refusal", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(new Error("database unavailable"));
+    await expect(syncConversionSource({ projectId, source: "plausible" })).rejects.toThrow(
+      "database unavailable",
+    );
+    expect(mocks.syncPlausible).not.toHaveBeenCalled();
   });
 });

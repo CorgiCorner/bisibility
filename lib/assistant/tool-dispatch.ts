@@ -3,6 +3,7 @@ import {
   handleNativeSessionApiRequest,
   type NativeSessionPrincipal,
 } from "@/lib/api/native-session";
+import { scheduleToolScope } from "@/lib/mcp/schedule-tool-scope";
 import { mcpToolRestCall } from "@/lib/mcp/tools";
 import { bindAssistantToolArgs } from "./tool-arguments";
 import { findAssistantTool } from "./tool-policy";
@@ -20,8 +21,36 @@ export async function dispatchAssistantReadTool(
   if (entry?.category !== "read")
     throw new Error("Assistant tool requires approval or is excluded");
   const args = bindAssistantToolArgs(input, projectPublicId);
+  const scope = scheduleToolScope(name, args);
+  if (scope) return dispatchBoundScheduleTool(name, args, principal, callId);
   const rest = mcpToolRestCall(name, args);
   return dispatchBoundRestCall(rest, principal, projectPublicId, callId);
+}
+
+export async function dispatchBoundScheduleTool(
+  name: string,
+  args: Record<string, unknown>,
+  principal: NativeSessionPrincipal,
+  callId: string,
+) {
+  const { dispatchScheduleTool } = await import("@/lib/mcp/schedule-tools");
+  const result = await dispatchScheduleTool(name, args, principal, `assistant-tool:${callId}`);
+  const raw: unknown = result.payload;
+  const payload = safeAssistantToolResult(raw);
+  // A schedule review token binds this actor, project, and change; writes still need approval.
+  if (
+    name === "preview_schedule_change" &&
+    result.ok &&
+    raw &&
+    typeof raw === "object" &&
+    "preview_token" in raw &&
+    typeof raw.preview_token === "string" &&
+    payload &&
+    typeof payload === "object" &&
+    "expected_revision" in payload
+  )
+    return { ...result, payload: { ...payload, preview_token: raw.preview_token } };
+  return { ...result, payload };
 }
 
 /** Internal transport: callers must first enforce read policy or claim an approved call. */

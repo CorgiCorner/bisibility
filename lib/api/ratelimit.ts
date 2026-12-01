@@ -285,6 +285,15 @@ export async function checkRateLimit(req: Request, identity: Identity): Promise<
   };
 }
 
+/** Consumes a custom HTTP quota and formats the standard rate-limit headers. */
+export async function consumeHttpRateLimit(input: LimiterInput): Promise<LimitResult> {
+  const result = await consume(input);
+  return {
+    success: result.success,
+    headers: rateHeaders(result.limit, result.remaining, result.resetAt, result.success),
+  };
+}
+
 export function rateLimitExceeded(result: LimitResult) {
   return errorResponse("rate_limited", "Rate limit exceeded.", 429, { headers: result.headers });
 }

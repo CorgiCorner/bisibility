@@ -7,10 +7,12 @@ import { menuSelectRowStyle } from "@/components/ui/MenuSelectOptionItem";
 import { useMenuExitLifecycle } from "@/components/ui/menu-exit-lifecycle";
 import {
   MenuSearchField,
+  MenuSelectFooter,
   type MenuSelectOption,
   menuSelectInputClass,
   menuSelectPaperStyle,
   menuSelectTriggerClass,
+  resolveMenuSelectPaperStyle,
   selectedSummary,
 } from "@/components/ui/menu-select-support";
 import { track } from "@/lib/analytics/client";
@@ -19,19 +21,24 @@ import { cn } from "@/lib/ui/cn";
 import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, type Ref, useState } from "react";
 
 export type MenuMultiSelectProps = {
   analytics?: { control: AnalyticsControlId };
   allLabel?: string;
   allSelected?: boolean;
+  ariaDescribedBy?: string;
   ariaLabel: string;
+  id?: string;
   leadingIcon?: ReactNode;
+  matchTriggerWidth?: boolean;
+  menuFooter?: ReactNode;
   minSelected?: number;
   onChange: (values: string[]) => void;
   onSelectAll?: () => void;
   options: readonly MenuSelectOption[];
   placeholder?: string;
+  ref?: Ref<HTMLButtonElement>;
   searchPlaceholder?: string;
   searchable?: boolean;
   size?: "input" | "toolbar";
@@ -46,13 +53,18 @@ export function MenuMultiSelect({
   analytics,
   allLabel,
   allSelected,
+  ariaDescribedBy,
   ariaLabel,
+  id,
   leadingIcon,
+  matchTriggerWidth = false,
+  menuFooter,
   minSelected = 1,
   onChange,
   onSelectAll,
   options,
   placeholder = ariaLabel,
+  ref,
   searchPlaceholder,
   searchable = false,
   size = "toolbar",
@@ -114,6 +126,7 @@ export function MenuMultiSelect({
   return (
     <>
       <button
+        aria-describedby={ariaDescribedBy}
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={ariaLabel}
@@ -122,7 +135,9 @@ export function MenuMultiSelect({
           triggerClassName,
         )}
         data-state={open ? "open" : "closed"}
+        id={id}
         onClick={(event) => openMenuWithWidth(event.currentTarget)}
+        ref={ref}
         style={open && menuWidth ? { width: menuWidth } : undefined}
         type="button"
       >
@@ -146,14 +161,20 @@ export function MenuMultiSelect({
         open={open}
         listProps={{ "aria-label": ariaLabel, style: { padding: 0 } }}
         contentProps={{
-          style: {
-            ...menuSelectPaperStyle,
-            boxSizing: "border-box",
-            maxWidth: "calc(100vw - 32px)",
-            minWidth: `min(${Math.max(menuWidth ?? 0, 180)}px, calc(100vw - 32px))`,
-            overflowX: "hidden",
-            width: "max-content",
-          },
+          style: matchTriggerWidth
+            ? resolveMenuSelectPaperStyle({
+                anchorWidth: menuWidth ?? 0,
+                compact: false,
+                matchTriggerWidth,
+              })
+            : {
+                ...menuSelectPaperStyle,
+                boxSizing: "border-box",
+                maxWidth: "calc(100vw - 32px)",
+                minWidth: `min(${Math.max(menuWidth ?? 0, 180)}px, calc(100vw - 32px))`,
+                overflowX: "hidden",
+                width: "max-content",
+              },
         }}
         onExited={handleExited}
       >
@@ -195,6 +216,7 @@ export function MenuMultiSelect({
             option={option}
           />
         ))}
+        <MenuSelectFooter>{menuFooter}</MenuSelectFooter>
       </Menu>
     </>
   );

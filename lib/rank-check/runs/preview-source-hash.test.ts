@@ -46,6 +46,7 @@ describe("preview source binding", () => {
     for (const changed of [
       { ...source, domain: "example.org" },
       { ...source, stopOnMatch: false },
+      { ...source, restoreAlteredSerpResults: false },
       { ...source, depths: [100] },
       { ...source, rows: [{ ...row, text: "orthodontist" }] },
       { ...source, rows: [{ ...row, device: "mobile" as const }] },

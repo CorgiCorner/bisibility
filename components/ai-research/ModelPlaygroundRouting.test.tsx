@@ -1,4 +1,5 @@
 import { renderWithFeatureMessages } from "@/i18n/test-support/render-with-feature-messages";
+import { newColumn } from "@/lib/model-playground/composer-state";
 import { columnResult } from "@/lib/model-playground/result-fixtures.test-support";
 import { projectColumnResult } from "@/lib/model-playground/result-view";
 import aiMessages from "@/messages/core/en/project-ai-research.json";
@@ -10,15 +11,59 @@ import { ModelPlaygroundColumnFrame } from "./ModelPlaygroundColumnFrame";
 import { renderNative } from "./model-playground-render.test-support";
 
 // Synthetic selections and observed identities, never live captures.
-it("offers an optional workspace field only for Anthropic and validates it locally", async () => {
+it("explains and validates the workspace field for an Anthropic own key", async () => {
   renderNative();
   await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[1]);
   const drawer = within(screen.getByRole("dialog"));
-  expect(drawer.getByLabelText("Workspace ID")).toBeVisible();
-  expect(drawer.getByText(/key tied to a workspace cannot switch/i)).toBeVisible();
+  const field = drawer.getByLabelText("Workspace ID");
+  const badge = drawer.getByText("BYOK");
+  expect(field).toBeVisible();
+  expect(field).toHaveAccessibleDescription(/Required only if your key has no assigned workspace/);
+  expect(badge).toHaveAccessibleDescription(/Chooses where Anthropic runs your requests/);
+  await userEvent.click(badge);
+  expect(screen.getByRole("tooltip").textContent).toMatch(/Required only if your key/);
   expect(drawer.queryByLabelText("Allowed providers")).toBeNull();
-  await userEvent.type(drawer.getByLabelText("Workspace ID"), "invalid");
+  expect(drawer.getByRole("button", { name: "Save changes" })).toBeEnabled();
+  await userEvent.type(field, "invalid");
   expect(drawer.getByRole("button", { name: "Save changes" })).toBeDisabled();
+});
+it("hides the workspace field when Anthropic uses Credits", async () => {
+  renderNative(true, (fixture) => {
+    const connection = {
+      ...fixture.connections[1],
+      connectionId: "platform:anthropic",
+      credentialSource: "hosted" as const,
+    };
+    fixture.connections[1] = connection;
+    fixture.input.columns[1] = newColumn(fixture.catalogs[1].models[0], connection);
+  });
+  await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[1]);
+  const drawer = within(screen.getByRole("dialog"));
+  expect(drawer.queryByLabelText(/Workspace ID/i)).toBeNull();
+  expect(drawer.queryByText("BYOK")).toBeNull();
+  expect(drawer.getByRole("button", { name: "Save changes" })).toBeEnabled();
+});
+it("drops a stale workspace once Anthropic runs on Credits", async () => {
+  renderNative(true, (fixture) => {
+    const connection = {
+      ...fixture.connections[1],
+      connectionId: "platform:anthropic",
+      credentialSource: "hosted" as const,
+    };
+    fixture.connections[1] = connection;
+    const column = newColumn(fixture.catalogs[1].models[0], connection);
+    fixture.input.columns[1] = {
+      ...column,
+      settings: { ...column.settings, workspaceId: "wrkspc_Stale1" },
+    };
+  });
+  await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[1]);
+  const drawer = within(screen.getByRole("dialog"));
+  expect(drawer.queryByLabelText(/Workspace ID/i)).toBeNull();
+  await userEvent.click(drawer.getByRole("button", { name: "Model" }));
+  await userEvent.click(screen.getByRole("menuitem", { name: /Reasoning Pro 2/ }));
+  expect(drawer.getByRole("button", { name: "Model" })).toHaveTextContent("Reasoning Pro 2");
+  expect(drawer.getByRole("button", { name: "Save changes" })).toBeEnabled();
 });
 it("follows the comma-separated multi-value input precedent and rejects an explicit invalid set", async () => {
   renderNative(true, (fixture) => {
@@ -29,7 +74,7 @@ it("follows the comma-separated multi-value input precedent and rejects an expli
   await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[1]);
   const drawer = within(screen.getByRole("dialog"));
   const field = drawer.getByLabelText("Allowed providers");
-  expect(drawer.queryByLabelText("Workspace ID")).toBeNull();
+  expect(drawer.queryByLabelText(/Workspace ID/i)).toBeNull();
   await userEvent.type(field, "bedrock, anthropic");
   expect(drawer.queryByText("bedrock, anthropic")).toBeNull();
   expect(drawer.getByRole("button", { name: "Save changes" })).toBeEnabled();

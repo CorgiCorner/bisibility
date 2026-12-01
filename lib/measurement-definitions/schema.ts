@@ -95,6 +95,8 @@ export const definitionSourceSchema = z
       .strict(),
     policy: z
       .object({
+        // Absent on historical sources: those captures always restored altered results.
+        restoreAlteredSerpResults: z.boolean().optional(),
         config: persistedPolicySchema.nullable(),
         defaults: cadence
           .extend({

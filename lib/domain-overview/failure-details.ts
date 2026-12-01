@@ -2,6 +2,7 @@ import { isProviderErrorCode, type ProviderErrorCode } from "@/lib/providers/pro
 
 export const DOMAIN_OVERVIEW_FAILURE_REASONS = [
   "operation_access_denied",
+  "activation_required",
   "payment_admission",
   "provider_connection_changed",
   "usage_persistence",

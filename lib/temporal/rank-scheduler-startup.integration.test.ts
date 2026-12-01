@@ -225,7 +225,6 @@ it.skipIf(
         frequency: "daily",
         timezone: "UTC",
         jitterMinutes: 60,
-        isDefault: false,
       });
       expect(await db.checkSchedule.findUnique({ where: { id: named.id } })).toMatchObject({
         enabled: false,

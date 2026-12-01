@@ -1,5 +1,11 @@
 {
   "projectSettingsAdvanced": {
+    "alteredResults": {
+      "title": "Google results",
+      "label": "Restore altered Google results",
+      "help": "On by default. Each DataForSEO rank check also asks for Google's unaltered results page, costing one extra result page, and re-reads a keyword that ranked before and is now missing. Turn off to pay for one page per check.",
+      "saveError": "The setting could not be saved."
+    },
     "audit": {
       "title": "Audit log",
       "description": "The five most recent entries. Filtering, inspection and export are available on the full audit screen.",
@@ -103,6 +109,7 @@
         "entityMatchConfirmed": "Business match confirmed",
         "entityMatchRejected": "Business match rejected",
         "entityRematched": "Business matched again",
+        "alteredResultsUpdated": "Altered results setting updated",
         "experimentalModulesUpdated": "Experimental modules updated",
         "firstRankCheckQueued": "First rank check queued",
         "inspectionBudgetUpdated": "Inspection budget updated",

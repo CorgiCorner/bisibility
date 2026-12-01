@@ -1,9 +1,10 @@
 import type { SamplePlan, SourceConfiguration, TrackingEngine } from "@/lib/ai-tracking/contract";
 import { readBodyWithLimit } from "@/lib/http/bounded-body";
+import { aiProviderAccessRefused, dataForSeoStatusCodes } from "@/lib/providers/ai-access";
 import { requireDataForSeoLogin } from "@/lib/providers/serp/dataforseo-client";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { z } from "zod";
-import { assertTrackingDeadline } from "./dispatch-error";
+import { assertTrackingDeadline, TrackingProviderAccessError } from "./dispatch-error";
 import { array, object, type TrackingEnvelope } from "./envelope";
 import { admitTrackingRequest } from "./request-admission";
 
@@ -138,6 +139,13 @@ export async function freshModelCapabilities(
   const body = await readBodyWithLimit(response, 2 * 1024 * 1024);
   if (!body.ok) throw new Error("Fresh model capabilities exceed the response bound.");
   const envelope = JSON.parse(body.bytes.toString("utf8")) as TrackingEnvelope;
+  if (
+    aiProviderAccessRefused({
+      httpStatus: response.status,
+      codes: dataForSeoStatusCodes(envelope),
+    })
+  )
+    throw new TrackingProviderAccessError();
   if (
     !response.ok ||
     envelope.status_code !== 20000 ||

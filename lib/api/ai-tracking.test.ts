@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -5,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   catalog: vi.fn(),
   launch: vi.fn(),
   mutate: vi.fn(),
+  mutateSchedule: vi.fn(),
   samples: vi.fn(),
   runs: vi.fn(),
   run: vi.fn(),
@@ -24,6 +26,7 @@ vi.mock("./ai-tracking-service", () => ({
   trackingRunOperation: mocks.operation,
   trackingRevisions: mocks.revisions,
 }));
+vi.mock("@/lib/schedules/mutations", () => ({ mutateAiSchedule: mocks.mutateSchedule }));
 vi.mock("@/lib/ai-tracking/stores/topics", () => ({ listTopics: mocks.topics }));
 vi.mock("@/lib/ai-tracking/stores/prompts", () => ({ listPrompts: mocks.prompts }));
 vi.mock("./ai-tracking-audit", () => ({
@@ -46,7 +49,7 @@ function context(
   scopes: readonly ApiScope[] = ["read", "write"],
 ): ApiContext {
   const url = new URL(
-    `https://example.test/api/v1/projects/prj_public/prompt-tracker/${suffix.join("/")}`,
+    `https://example.com/api/v1/projects/prj_public/prompt-tracker/${suffix.join("/")}`,
   );
   return {
     method,
@@ -78,7 +81,7 @@ function context(
         id: "internal_project",
         publicId: "prj_public",
         name: "Tracking test project",
-        domain: "example.test",
+        domain: "example.com",
         createdAt: new Date("2026-01-01T00:00:00Z"),
         updatedAt: new Date("2026-01-01T00:00:00Z"),
       },
@@ -92,6 +95,23 @@ beforeEach(() => {
   mocks.prompts.mockResolvedValue([]);
 });
 describe("tracking project REST boundary", () => {
+  it.each([
+    ["prompts", "aip_public", { paused: false }],
+    ["topics", "ait_public", { paused: false }],
+    ["schedules", "ais_public", { enabled: true }],
+  ] as const)("preserves an activation denial when updating %s", async (resource, id, body) => {
+    // Schedule writes go through the reviewed schedule mutation, the catalog through its service.
+    (resource === "schedules" ? mocks.mutateSchedule : mocks.mutate).mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    const response = await promptTrackerRoute(context("PATCH", [resource, id], body));
+    expect(response?.status).toBe(403);
+    expect(await response?.json()).toMatchObject({
+      code: "activation_required",
+      type: "https://bisibility.com/problems/activation-required",
+    });
+  });
+
   it("returns public topic identities without internal project IDs", async () => {
     mocks.catalog.mockResolvedValue([
       {

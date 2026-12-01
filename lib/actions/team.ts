@@ -8,9 +8,10 @@ import { writeAudit } from "@/lib/auth/audit";
 import { requireSession } from "@/lib/auth/session";
 import { withCapacityFailure } from "@/lib/capacity/action";
 import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
-import { lockResourceOwners } from "@/lib/capacity/resource-lock";
+import { lockResourceOwners, lockResourceProject } from "@/lib/capacity/resource-lock";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId, parsePublicId } from "@/lib/db/public-id";
+import { assertSiteAuditTransferCapacity } from "@/lib/site-audit/budget-extension";
 import {
   changeTeamMemberRole,
   hashInviteToken,
@@ -235,6 +236,7 @@ export async function transferOwnership(input: unknown) {
       throw new Error("Choose another project member to become owner.");
 
     const result = await prisma.$transaction(async (tx) => {
+      await lockResourceProject(tx, project.id, "exclusive");
       await lockResourceOwners(tx, [actor.id, target.userId]);
       const currentProject = await tx.project.findUnique({
         where: { id: project.id },
@@ -248,10 +250,13 @@ export async function transferOwnership(input: unknown) {
       });
       if (!currentTarget || currentTarget.role === "owner")
         throw new Error("Choose another project member to become owner.");
+      await assertSiteAuditTransferCapacity(tx, project.id, currentTarget.userId);
       const capacity = await prepareResourceCapacity(tx, {
         ownerId: currentTarget.userId,
+        incomingProjectId: project.id,
         dimensions: [
           "projects",
+          "savedKeywords",
           "scheduledKeywords",
           "trackedPrompts",
           "alertRulesAndWebhooks",

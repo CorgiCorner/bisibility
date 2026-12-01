@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   prisma: {
     keyword: { findMany: vi.fn() },
     project: { findUnique: vi.fn() },
-    providerConnection: { count: vi.fn() },
+    providerConnection: { findMany: vi.fn() },
     projectDefaults: { findUnique: vi.fn() },
     queuedRankCheckBatch: { findMany: vi.fn() },
     rankCheck: { count: vi.fn() },
@@ -39,7 +39,7 @@ describe("loadSetupContext", () => {
     });
     mocks.prisma.project.findUnique.mockResolvedValue({ competitorSetupOutcome: null });
     mocks.prisma.keyword.findMany.mockResolvedValue([]);
-    mocks.prisma.providerConnection.count.mockResolvedValue(0);
+    mocks.prisma.providerConnection.findMany.mockResolvedValue([]);
     mocks.prisma.projectDefaults.findUnique.mockResolvedValue({
       frequency: "daily",
       timezone: "UTC",
@@ -55,9 +55,15 @@ describe("loadSetupContext", () => {
 
     expect(mocks.requireReadableProject).toHaveBeenCalledWith(PROJECT_REF);
     expect(mocks.prisma.keyword.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { projectId: "project_1", archivedAt: null } }),
+      expect.objectContaining({
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        select: expect.objectContaining({ text: true }),
+        where: { projectId: "project_1", archivedAt: null },
+      }),
     );
-    expect(mocks.prisma.providerConnection.count).toHaveBeenCalledWith({
+    expect(mocks.prisma.providerConnection.findMany).toHaveBeenCalledWith({
+      orderBy: [{ priority: "asc" }, { provider: "asc" }],
+      select: { provider: true },
       where: {
         enabled: true,
         kind: "serp",
@@ -77,19 +83,28 @@ describe("loadSetupContext", () => {
         id: "keyword_1",
         publicId: "kw_abcdefghijklmnopqrstuvwx",
         schedule: null,
+        text: "bicycle tire repair",
       },
       {
         dispatchState: null,
         id: "keyword_2",
         publicId: "kw_bcdefghijklmnopqrstuvwxy",
         schedule: { frequency: "manual", timezone: "UTC" },
+        text: "bicycle chain repair",
       },
     ]);
-    mocks.prisma.providerConnection.count.mockResolvedValue(1);
+    mocks.prisma.providerConnection.findMany.mockResolvedValue([
+      { provider: "serpapi" },
+      { provider: "dataforseo" },
+    ]);
     mocks.prisma.rankCheck.count.mockResolvedValue(2);
 
     await expect(loadSetupContext(PROJECT_REF, now)).resolves.toEqual({
       completedCheckCount: 2,
+      completionDetails: {
+        firstKeyword: "bicycle tire repair",
+        rankingSource: { label: "SerpApi", count: 2 },
+      },
       competitorSetupOutcome: null,
       competitorSuggestions: [],
       inFlightBatch: null,
@@ -132,6 +147,7 @@ describe("loadSetupContext", () => {
     mocks.getCompetitorSuggestions.mockResolvedValue([suggestion]);
 
     await expect(loadSetupContext(PROJECT_REF, now)).resolves.toMatchObject({
+      completionDetails: { trackedCompetitor: undefined },
       competitorSetupOutcome: null,
       competitorSuggestions: [suggestion],
     });
@@ -154,6 +170,7 @@ describe("loadSetupContext", () => {
     ]);
 
     await expect(loadSetupContext(PROJECT_REF, now)).resolves.toMatchObject({
+      completionDetails: { trackedCompetitor: { label: "legacy.example.org", count: 1 } },
       competitorSetupOutcome: "confirmed",
       competitorSuggestions: [],
     });

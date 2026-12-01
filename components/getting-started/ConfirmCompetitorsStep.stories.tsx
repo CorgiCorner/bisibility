@@ -2,6 +2,8 @@ import {
   type CompetitorSetupActions,
   ConfirmCompetitorsStep,
 } from "@/components/getting-started/ConfirmCompetitorsStep";
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { gettingStartedFeatureTestMessages } from "@/i18n/test-support/feature-test-messages";
 import type { Decorator, Meta, StoryObj } from "@storybook/react";
 import { GettingStartedChecklist } from "./GettingStartedChecklist";
 
@@ -20,7 +22,13 @@ const withFrame: Decorator = (Story, context) => (
         : "w-[560px] max-w-full rounded-card border border-border bg-bg-elev p-5"
     }
   >
-    <Story />
+    <FeatureMessagesProvider
+      locale="en"
+      messages={gettingStartedFeatureTestMessages}
+      timeZone="UTC"
+    >
+      <Story />
+    </FeatureMessagesProvider>
   </div>
 );
 
@@ -115,4 +123,42 @@ export const ChecklistEmpty: Story = {
 export const ChecklistWithSuggestions: Story = {
   ...ChecklistEmpty,
   args: ManySuggestions.args,
+};
+
+export const ChecklistCompletion: Story = {
+  ...ChecklistEmpty,
+  parameters: {
+    ...ChecklistEmpty.parameters,
+    chromatic: { viewports: [320, 824, 1440] },
+  },
+  render: () => (
+    <GettingStartedChecklist
+      competitorActions={actions}
+      context={{
+        completedCheckCount: 1254,
+        completionDetails: {
+          firstKeyword: "where to find replacement hydraulic brake parts for electric cargo bikes",
+          rankingSource: { label: "DataForSEO", count: 2 },
+          trackedCompetitor: {
+            label: "replacementpartsforelectriccargobikes.catalog.example.org",
+            count: 6,
+          },
+        },
+        competitorSetupOutcome: "confirmed",
+        competitorSuggestions: [],
+        inFlightBatch: null,
+        keywordCount: 42,
+        keywordIds: [],
+        project: {
+          exists: true,
+          name: "Northwest Electric Cargo Bike Parts and Service Directory",
+          publicRef: "prj_abcdefghijklmnopqrstuvwx",
+        },
+        providerExists: true,
+        schedule: { mode: "manual" },
+      }}
+      now={new Date("2026-09-07T00:00:00Z")}
+      onCta={() => undefined}
+    />
+  ),
 };

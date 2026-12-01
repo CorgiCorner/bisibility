@@ -3,17 +3,18 @@ import { IconButton } from "@/components/ui/IconButton";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-export function useSectionDisclosure(name: string) {
+export function useSectionDisclosure(name: string, openOnEntry = false) {
   const key = `bisibility:keyword-sections:${name}`;
   const [open, setOpen] = useState(true);
   useEffect(() => {
+    if (openOnEntry) return;
     try {
       const value = localStorage.getItem(key);
       setOpen(value !== "closed");
     } catch {
       setOpen(true);
     }
-  }, [key]);
+  }, [key, openOnEntry]);
   const toggle = () =>
     setOpen((value) => {
       const next = !value;

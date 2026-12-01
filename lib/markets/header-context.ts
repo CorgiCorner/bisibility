@@ -136,9 +136,7 @@ export type MarketSwitchInput = {
  * market-URL builder - so a section with no market route drops to the project level instead of
  * minting a URL whose only handler is the catch-all that redirects it straight back.
  *
- * The pathname alone is carried over. A query string is a within-page state (a tab, a filter)
- * that belongs to the market being left, and reading it here would need `useSearchParams` in
- * the shell, which opts the whole chrome out of static rendering.
+ * This helper returns the path. The switcher carries over the device and saved-view choice.
  */
 export function marketSwitchDestination({
   marketRef,

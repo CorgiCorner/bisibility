@@ -156,7 +156,8 @@
         "failedNote": "nie zapisano pozycji",
         "notTerminal": "oczekujące lub w trakcie",
         "skippedBeforeStart": "{count, plural, one {# pominięty przed startem} few {# pominięte przed startem} many {# pominiętych przed startem} other {# pominiętego przed startem}}",
-        "skippedOrBlocked": "Pominięte lub zablokowane: {count}",
+        "showReviewTargets": "{count, plural, one {Pokaż # cel do sprawdzenia} few {Pokaż # cele do sprawdzenia} many {Pokaż # celów do sprawdzenia} other {Pokaż # celu do sprawdzenia}}",
+        "unconfirmedTargets": "{count, plural, one {# cel z niepotwierdzonym wynikiem} few {# cele z niepotwierdzonym wynikiem} many {# celów z niepotwierdzonym wynikiem} other {# celu z niepotwierdzonym wynikiem}}",
         "checkedRanked": "Sprawdzono {checked, number}, sklasyfikowano {ranked, number}"
       },
       "deferral": {
@@ -304,7 +305,10 @@
         "selected": "Wybrano {count, plural, one {# cel} few {# cele} many {# celów} other {# celu}}",
         "skippedBy": "Pominięto przez: {name} · {date}",
         "skippedExplanation": "Pominięte cele nie trafiają do dostawcy i nic nie kosztują.",
-        "skippedOrBlockedExplanation": "Pominięte lub zablokowane zadania są zakończone. Powód podano przy każdym zadaniu."
+        "resultNotConfirmed": "Wynik niepotwierdzony",
+        "viewCheckLog": "Zobacz dziennik sprawdzeń",
+        "unconfirmedPosition": "Dla tych sprawdzeń nie zapisano żadnej potwierdzonej pozycji. Aby poszukać nowej pozycji, potrzebne byłoby osobne sprawdzenie.",
+        "unconfirmedResults": "{count, plural, one {Nie udało się potwierdzić wyniku sprawdzenia u dostawcy. Nie ponowiono próby, aby uniknąć podwójnego zużycia.} other {Są sprawdzenia, których wyników u dostawcy nie udało się potwierdzić. Tych prób nie ponowiono, aby uniknąć podwójnego zużycia.}}"
       },
       "table": {
         "actual": "rzeczywisty",
@@ -333,7 +337,7 @@
         "providerTransient": "Dostawca jest tymczasowo niedostępny.",
         "providerUnknown": "Dostawca nie mógł ukończyć tego sprawdzenia.",
         "skippedBeforeStart": "Pominięto przed startem",
-        "sendUnconfirmed": "Wynik niepotwierdzony; bez ponowienia, aby uniknąć podwójnego zużycia.",
+        "sendUnconfirmed": "Bez ponawiania, aby uniknąć podwójnego zużycia.",
         "stoppedAfterStart": "Zatrzymano po rozpoczęciu",
         "providerCapacityUnavailable": "Sprawdzanie pozycji u tego dostawcy jest tymczasowo niedostępne. Nie naliczono opłat. Spróbuj później lub podłącz własne klucze dostawcy.",
         "costNotRecorded": "Koszt nie został zapisany",
@@ -347,7 +351,7 @@
       "operations": "Operacje",
       "usageNotRecorded": "Brak danych",
       "estimatedOperations": "szacunkowo {count}",
-      "skippedOrBlocked": "Pominięte lub zablokowane",
+      "needsReview": "Do sprawdzenia",
       "retryReview": {
         "title": "Sprawdź odroczone zadania",
         "cancel": "Anuluj",

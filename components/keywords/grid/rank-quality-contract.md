@@ -1,10 +1,7 @@
 # Rank quality in the keyword table
 
-The table accepts an optional aggregate-only `ReportSummaryPresentation` through `KeywordsGridProps`.
-`KeywordReportSummary` consumes that report directly. Its scope counts, coverage,
-metric, comparison and snapshot date do not depend on the visible page or expanded groups.
-Without a report, it shows the matching target count and an unavailable measurement.
-It does not calculate a full-scope result from page rows.
+Project visibility lives on Dashboard. The Runs control in the project header
+shows run failures and links to the record for each recent run.
 
 Leaf rows carry `rankQuality`. Current position requires a positive qualified
 current point. Unknown current scope leaves that position unknown while a separately
@@ -40,12 +37,10 @@ retain the registry's neutral behavior. The leaf renderers do not fetch, refresh
 run a provider. Existing table sizing, density, borders, padding, filters, actions,
 personal layout controls and automatic grouping remain in their existing owners.
 
-The server page must pass `presentReportSummary(list.report)` and preserve row sidecars when selecting flat
+The server page preserves row sidecars when selecting flat
 or grouped results. Its trusted policy port and immutable current revision adapter
 remain required. Locale additions must be merged before rendering this consumer.
 Authored contract tests and stories require the final integrated validation pass;
 source review is not a test, accessibility or browser acceptance result.
 
-The RSC boundary omits per-target contribution/exclusion and membership ID arrays.
-Whole-scope aggregates and explicit composition counts remain unchanged; detailed
-server reports and authorized exports retain the original full report.
+Detailed server reports and authorized exports retain the full report.

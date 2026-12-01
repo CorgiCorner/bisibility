@@ -148,4 +148,36 @@ describe("real failed-subset retry controls", () => {
     ).not.toBeInTheDocument();
     expect(f.launch).not.toHaveBeenCalled();
   });
+  it("explains an activation refusal and offers no paid confirmation to repeat it", async () => {
+    f.preview.mockResolvedValue({ kind: "unavailable", code: "activation_required" });
+    mount();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("checkbox", { name: /Dentist/ }));
+    await user.click(screen.getByRole("button", { name: "Provider connection" }));
+    await user.click(await screen.findByRole("menuitem", { name: "DataForSEO" }));
+    await user.click(screen.getByRole("button", { name: "Review run" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Activate a paid plan to run this action.",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Confirm paid subset retry" }),
+    ).not.toBeInTheDocument();
+  });
+  it("drops the signed quote when launch is refused for activation", async () => {
+    f.launch.mockResolvedValue({ kind: "unavailable", code: "activation_required" });
+    mount();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("checkbox", { name: /Dentist/ }));
+    await user.click(screen.getByRole("button", { name: "Provider connection" }));
+    await user.click(await screen.findByRole("menuitem", { name: "DataForSEO" }));
+    await user.click(screen.getByRole("button", { name: "Review run" }));
+    await user.click(await screen.findByRole("button", { name: "Confirm paid subset retry" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Activate a paid plan to run this action.",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Confirm paid subset retry" }),
+    ).not.toBeInTheDocument();
+    expect(f.launch).toHaveBeenCalledTimes(1);
+  });
 });

@@ -28,9 +28,9 @@ export default async function AppLayout({ children }: Readonly<AppLayoutProps>) 
   await appExtensions.guardAccountSurface(session.user.id);
   const demo = readDemoConfig();
   const isDemo = demo.kind !== "disabled";
-  const quizDecorated = isDemo
-    ? Promise.resolve(children)
-    : appExtensions.renderOnboardingQuizSlot(children);
+  const dataSourceContent = isDemo
+    ? children
+    : renderAccountDataSourceExtension(appExtensions.renderOnboardingQuizSlot(children));
   const [{ resolved }, supportWidget, decorated] = await Promise.all([
     getResolvedDateFormat(),
     isCloud && !isDemo
@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: Readonly<AppLayoutProps>) 
           userId: session.user.id,
         })
       : Promise.resolve(null),
-    quizDecorated.then((base) => (isDemo ? base : renderAccountDataSourceExtension(base))),
+    dataSourceContent,
   ]);
   return (
     <DeploymentModeProvider deploymentMode={isCloud ? "cloud" : "self-host"}>

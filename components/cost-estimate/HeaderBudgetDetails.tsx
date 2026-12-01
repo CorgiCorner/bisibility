@@ -54,7 +54,6 @@ export function HeaderBudgetDetails({
                     value={row.limit}
                     unitLabel={unitLabel}
                     href={editHref}
-                    monthly={row.window === "calendar_month"}
                   />
                 </span>
               </div>

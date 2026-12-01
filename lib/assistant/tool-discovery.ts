@@ -1,3 +1,4 @@
+import { scheduleToolNames } from "@/lib/mcp/schedule-tool-scope";
 import { ASSISTANT_TOOL_POLICY, type AssistantCanonicalTool } from "./tool-policy";
 
 export const ASSISTANT_TOOL_GROUPS = [
@@ -17,7 +18,7 @@ export const ASSISTANT_TOOL_GROUPS = [
 export type AssistantToolGroup = (typeof ASSISTANT_TOOL_GROUPS)[number];
 const groups: Record<AssistantToolGroup, RegExp> = {
   keywords: /keyword/,
-  rankings: /rank|sitemap_monitor/,
+  rankings: /rank|sitemap_monitor|schedule/,
   research: /research|cost_estimate/,
   backlinks: /backlink|domain_overview/,
   alerts: /alert|signal/,
@@ -31,7 +32,7 @@ const groups: Record<AssistantToolGroup, RegExp> = {
 };
 const intent: Record<AssistantToolGroup, RegExp> = {
   keywords: /keyword|phrase|track|add/i,
-  rankings: /rank|position|serp/i,
+  rankings: /rank|position|serp|schedule/i,
   research: /research|suggest|discover/i,
   backlinks: /backlink|domain|link/i,
   alerts: /alert|signal/i,
@@ -78,7 +79,8 @@ export function discoverAssistantTools(
   const candidates = ASSISTANT_TOOL_POLICY.filter(
     ({ tool, category }) =>
       category !== "excluded" &&
-      (!readOnly || category === "read") &&
+      (!readOnly ||
+        (category === "read" && tool.name !== scheduleToolNames.previewScheduleChange)) &&
       (core.includes(tool.name) || [...active].some((group) => groups[group].test(tool.name))),
   );
   candidates.sort(

@@ -1,3 +1,4 @@
+import { creditMillisToCents, parseCreditCount } from "@/lib/format/credit-count";
 import { formatQuantity } from "@usagekit/core";
 import { type ProviderAllocationRow, parseProviderDecimal } from "@usagekit/views";
 import { z } from "zod";
@@ -40,10 +41,37 @@ export function parseNativeAllocation(text: string, unit: string): string | null
   return amount !== null && BigInt(amount) > 0n ? amount : null;
 }
 
-export function allocationInputIssue(text: string, unit: string) {
+function customerCentsFromInput(text: string, locale: string) {
+  try {
+    const cents = creditMillisToCents(parseCreditCount(text, locale));
+    return cents.endsWith(".0000") ? cents.slice(0, -5) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Credits budgets store whole native cents, so a valid count must be a multiple of 10. */
+function isCreditCount(text: string, locale: string) {
+  try {
+    parseCreditCount(text, locale);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function allocationInputIssue(text: string, unit: string, locale = "en") {
   if (!text.trim()) return null;
+  if (unit === "customer_cents" && customerCentsFromInput(text, locale) === null) {
+    return isCreditCount(text, locale) ? "creditIncrement" : "wholeUnits";
+  }
   const monetary = unit === "cents";
-  const parsed = monetary ? nativeCentsFromDollars(text, 2) : parseProviderDecimal(text, unit, 0);
+  const parsed =
+    unit === "customer_cents"
+      ? customerCentsFromInput(text, locale)
+      : monetary
+        ? nativeCentsFromDollars(text, 2)
+        : parseProviderDecimal(text, unit, 0);
   if (parsed === null || (typeof parsed !== "string" && parsed.outcome !== "valid")) {
     return monetary ? "invalidDecimal" : "wholeUnits";
   }
@@ -54,16 +82,28 @@ export function allocationInputIssue(text: string, unit: string) {
   return monetary ? "positiveMoney" : "positiveUnits";
 }
 
-export function allocationFromInput(text: string, unit: string): string | null | undefined {
+export function allocationFromInput(
+  text: string,
+  unit: string,
+  locale = "en",
+): string | null | undefined {
   if (!text.trim()) return null;
-  const native = unit === "cents" ? nativeCentsFromDollars(text, 2) : text.trim();
+  const native =
+    unit === "customer_cents"
+      ? customerCentsFromInput(text, locale)
+      : unit === "cents"
+        ? nativeCentsFromDollars(text, 2)
+        : text.trim();
   return native === null ? undefined : (parseNativeAllocation(native, unit) ?? undefined);
 }
 
-export function providerAllocationFormSchema(rows: readonly ProviderAllocationRow[]) {
+export function providerAllocationFormSchema(
+  rows: readonly ProviderAllocationRow[],
+  locale = "en",
+) {
   return z.object({ limits: z.record(z.string(), z.string()) }).superRefine((form, context) => {
     for (const row of rows) {
-      const issue = allocationInputIssue(form.limits[row.id] ?? "", row.unit);
+      const issue = allocationInputIssue(form.limits[row.id] ?? "", row.unit, locale);
       if (issue) context.addIssue({ code: "custom", message: issue, path: ["limits", row.id] });
     }
   });

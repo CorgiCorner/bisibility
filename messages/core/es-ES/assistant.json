@@ -34,7 +34,7 @@
     "tokenLimit": "Límite de tokens de la respuesta",
     "tokenLimitMax": "Máx.",
     "tokenLimitTokens": "Hasta {count} tokens de salida",
-    "tokenLimitHint": "Limita la salida de toda la respuesta, incluidos el razonamiento y los pasos con herramientas. Una respuesta detenida pagada con créditos se cobra según una estimación de lo que generó, que puede superar lo que viste y nunca supera lo que la respuesta reservó.",
+    "tokenLimitHint": "Limita la salida de toda la respuesta, incluidos el razonamiento y los pasos con herramientas. Una respuesta detenida pagada con créditos se cobra según una estimación de lo que generó, que puede superar lo que viste. El cargo final se liquida cuando el proveedor responde y puede ser mayor o menor.",
     "stopChargeNote": "Detener cobra al instante una estimación de lo generado hasta ahora, que puede superar lo que viste. Una respuesta de OpenRouter se corrige a su coste exacto en un máximo de {minutes} minutos. Tu saldo de créditos puede quedar por debajo de cero.",
     "funding": "AI funding",
     "byok": "Own key",
@@ -105,7 +105,8 @@
       "credits_paused": "Paid AI credits are paused for now. Answers with your own key still work.",
       "assistant_paused": "The AI assistant is paused for now. Please try again later.",
       "team_daily_limit": "Your team has reached today's limit for paid AI credits. It resets at midnight UTC; answers with your own key still work.",
-      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again."
+      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again.",
+      "activation_required": "Activa un plan de pago para ejecutar esta acción."
     },
     "statuses": {
       "proposed": "Proposed",
@@ -157,14 +158,15 @@
     "notConnected": "Sin conexión",
     "setup": {
       "title": "Prepara tu asistente",
-      "description": "Un administrador debe activar el asistente y habilitar al menos un modelo. Después, sigue estos tres pasos.",
+      "description": "Un administrador debe activar el asistente y habilitar al menos un modelo.",
       "connectTitle": "Conecta un proveedor de IA",
+      "providerConnected": "Proveedor de IA conectado",
       "connectDescription": "Añade tu propia clave o usa Créditos si están disponibles.",
       "memberConnectDescription": "Un administrador elige Credits o añade una clave compartida. En el modo de clave propia, también puedes usar una clave personal para el chat.",
-      "memberLimitsDescription": "Consulta el límite del proyecto. Pide a un administrador que lo cambie si es necesario.",
+      "memberLimitsDescription": "Consulta el límite mensual de créditos de IA. Pide a un administrador que lo cambie si es necesario.",
       "connectAction": "Abrir Proveedores",
-      "limitsTitle": "Revisa los límites de uso",
-      "limitsDescription": "Elige un límite de gasto adecuado para este proyecto.",
+      "limitsTitle": "Revisa los límites de gasto (opcional)",
+      "limitsDescription": "Puedes limitar el gasto mensual de créditos de IA de este proyecto.",
       "limitsAction": "Ver ajustes de uso",
       "startTitle": "Inicia una conversación",
       "startDescription": "Comprueba la configuración, elige un modelo y haz tu primera pregunta.",

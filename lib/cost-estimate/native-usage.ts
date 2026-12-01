@@ -40,6 +40,7 @@ export function estimateRankUsage(
                 depth,
                 rate.overrideCents,
                 rate.rateContext ?? LIST_PROVIDER_RATE_CONTEXT,
+                { restoreAlteredSerpResults: rate.restoreAlteredSerpResults },
               )
           : null,
   );

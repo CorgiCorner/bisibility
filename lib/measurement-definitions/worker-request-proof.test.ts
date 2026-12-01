@@ -44,6 +44,18 @@ describe("original native child request before pricing/admission", () => {
       }
     }
   });
+  it("omits the altered-results field when the captured setting is off", () => {
+    const binding = nativeBindingFixture("dataforseo");
+    binding.source.policy.restoreAlteredSerpResults = false;
+    const request = nativeRequestFixture(binding);
+    const child = { ...(request.body as Record<string, unknown>[])[0] };
+    delete child.resolve_poisoned_results;
+    expect(nativeDefinitionRequestProof(binding, { ...request, body: [child] })).toMatchObject({
+      route: "live",
+    });
+    expect(() => nativeDefinitionRequestProof(binding, request)).toThrow();
+  });
+
   it("checks actual DFS child depth and stop/geo policy; only a queued child may carry native priority", () => {
     const binding = nativeBindingFixture("dataforseo");
     const request = nativeRequestFixture(binding);
@@ -58,6 +70,10 @@ describe("original native child request before pricing/admission", () => {
       { ...child, keyword: "changed" },
       { ...child, find_targets_in: [] },
       { ...child, priority: 2 },
+      { ...child, resolve_poisoned_results: false },
+      Object.fromEntries(
+        Object.entries(child).filter(([key]) => key !== "resolve_poisoned_results"),
+      ),
     ])
       expect(() =>
         nativeDefinitionRequestProof(binding, { ...request, body: [changed] }),

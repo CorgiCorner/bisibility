@@ -34,16 +34,18 @@ export default async function ResearchPage({
   // it, so wrapping the workspace in the keyword-management boundary dropped `projectResearch`
   // for every descendant; `projectMarkets` is here because the tracking drawer renders the
   // markets schedule-assignment block.
-  const messages = await loadCoreMessages(runtime.locale, [
-    "shared",
-    "projectMarkets",
-    "projectRankTracker",
-    "projectResearch",
-    "projectRuns",
-    "researchHistory",
+  const [messages, demo] = await Promise.all([
+    loadCoreMessages(runtime.locale, [
+      "shared",
+      "projectMarkets",
+      "projectRankTracker",
+      "projectResearch",
+      "projectRuns",
+      "researchHistory",
+    ]),
+    getDemoResearchAccess(project),
   ]);
   const t = createIntlTranslator(runtime.locale, messages, { timeZone: runtime.timeZone });
-  const demo = await getDemoResearchAccess(project);
   const demoManage = paramValue(params?.demoManage) === "1";
 
   if (demo && !(demo.actorKind === "owner" && demoManage)) {
@@ -93,8 +95,7 @@ export default async function ResearchPage({
     { getProjectRole },
     { canProjectAction },
     { requireReadableProject, resolveProjectAccess },
-    { getCheckHealth },
-    { getProjectCostContext },
+    { getProjectCostContextAndBudget },
     { getKeywordResearchPageContext },
     { getProjectMarkets },
   ] = await Promise.all([
@@ -105,7 +106,6 @@ export default async function ResearchPage({
     import("@/lib/auth/authorize"),
     import("@/lib/auth/capabilities"),
     import("@/lib/queries/_auth"),
-    import("@/lib/queries/check-health"),
     import("@/lib/queries/cost-calculator"),
     import("@/lib/queries/keyword-research"),
     import("@/lib/queries/project-markets"),
@@ -113,12 +113,11 @@ export default async function ResearchPage({
   const { publicId } = await resolveProjectAccess(project);
   const seed = paramValue(params?.seed)?.trim();
   const locationKey = paramValue(params?.location)?.trim();
-  const [context, checkHealth, costContext, readable, projectMarkets] = await Promise.all([
+  const [context, { costContext, budgetExhausted }, readable, projectMarkets] = await Promise.all([
     getKeywordResearchPageContext(publicId),
-    getCheckHealth(publicId),
-    getProjectCostContext(publicId),
+    getProjectCostContextAndBudget(publicId),
     requireReadableProject(publicId),
-    getProjectMarkets(publicId),
+    getProjectMarkets(publicId, { includeRankStats: false }),
   ]);
   const role = getProjectRole(readable.actor, readable.project.id);
 
@@ -140,7 +139,7 @@ export default async function ResearchPage({
         <ResearchWorkspace
           addKeywordsAction={addKeywords}
           canDeleteSavedKeywords={canProjectAction(role, "delete", "keyword")}
-          checkHealth={checkHealth}
+          checkHealth={{ budget: { exhausted: budgetExhausted } }}
           context={context}
           costContext={costContext}
           prefill={seed ? { locationKey: locationKey || undefined, seed } : undefined}

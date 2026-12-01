@@ -88,9 +88,18 @@ describe("HeaderContextSlot", () => {
     fireEvent.click(device);
     fireEvent.click(screen.getByRole("menuitem", { name: "Desktop" }));
 
-    expect(routerMock.push).toHaveBeenCalledWith(
-      "/app/prj_example/m/pmkt_us/rank-tracker?q=boots&location=loc_us&device=desktop&change=any&tags=Docs&lastCheck=any&page=1&grouped=1&view=weekly&action=add",
-    );
+    const destination = new URL(routerMock.push.mock.calls[0][0], "https://example.test");
+    expect(destination.pathname).toBe(marketPath(PROJECT, asMarketRef("pmkt_us"), "rank-tracker"));
+    expect(Object.fromEntries(destination.searchParams)).toMatchObject({
+      q: "boots",
+      location: "loc_us",
+      device: "desktop",
+      tags: "Docs",
+      page: "1",
+      grouped: "1",
+      view: "weekly",
+      action: "add",
+    });
   });
 
   it("renders no element and no hairline on a project-scoped page", () => {
@@ -138,7 +147,7 @@ it.each([0, 1, 3])(
       Array.from({ length: count }, (_, i) => ({ ...MARKETS[0], ref: asMarketRef(`pmkt_${i}`) })),
     );
     if (count) {
-      expect(screen.getByRole("button", { name: "All markets" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "All active markets" })).toBeInTheDocument();
     } else {
       expect(screen.getByText("No markets")).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "No markets" })).not.toBeInTheDocument();

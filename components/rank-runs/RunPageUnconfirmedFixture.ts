@@ -18,6 +18,7 @@ export const unconfirmedRunFixture: RunPageInitialData = {
     costCents: 0,
     estimatedCostCents: 4,
     finishedAt: "2026-08-31T14:20:08.000Z",
+    hasRunningTargets: false,
     keywordCount: 2,
     outcome: "failed",
     provider: "serpapi",
@@ -45,4 +46,16 @@ export const unconfirmedRunFixture: RunPageInitialData = {
     startedAt: "2026-08-31T14:20:00.000Z",
     status: "blocked",
   })),
+};
+
+export const singleUnconfirmedRunFixture: RunPageInitialData = {
+  ...unconfirmedRunFixture,
+  items: unconfirmedRunFixture.items.slice(0, 1),
+  run: {
+    ...unconfirmedRunFixture.run,
+    counts: { ...unconfirmedRunFixture.run.counts, requested: 1, skipped: 1, total: 1 },
+    keywordCount: 1,
+    startedTargets: 1,
+    targetCount: 1,
+  },
 };

@@ -9,16 +9,12 @@ import { key } from "@/lib/metering/store/codec";
 import { createPostgresStore } from "@/lib/metering/store/index";
 import { testDatabaseUrl } from "@/lib/metering/store/test-fixture";
 import { accountingHistoryMigration } from "@/scripts/data-migrations/20261011021000_accounting_history";
+import { projectSyncPausesMigration } from "@/scripts/data-migrations/20261117213100_project_sync_pauses";
 import { runActiveDataMigrations } from "@/scripts/data-migrations/runner";
 import { PrismaPg } from "@prisma/adapter-pg";
 import type { Budget } from "@usagekit/core";
 import pg from "pg";
-import {
-  type CloseoutManifest,
-  closeoutPolicy,
-  historyMigration,
-  liveConnectionCloseoutPolicy,
-} from "./manifest";
+import { type CloseoutManifest, closeoutPolicy, liveConnectionCloseoutPolicy } from "./manifest";
 import { applyCloseout, previewCloseout } from "./service";
 
 /** Existing BYOK connections that existed before the history snapshot, like production. */
@@ -63,6 +59,11 @@ liveCohorts.retiredsnap = {
   entries: [["a", "live-retiredsnap"]],
 };
 export const liveCredentialEnvelope = "sealed-fixture-envelope";
+/** Like db:migrate, each replayed backfill finishes before its contract migration runs. */
+const backfills = [accountingHistoryMigration, projectSyncPausesMigration].map((migration) => ({
+  ...dataMigrationManifest.find(({ id }) => id === migration.id)!,
+  ...migration,
+}));
 
 export async function closeoutPostgresFixture({
   migrationsRoot = "prisma/migrations",
@@ -200,12 +201,9 @@ export async function closeoutPostgresFixture({
         await client.query("BEGIN");
         await saveBudget(sql, definition);
         await client.query("COMMIT");
-        const metadata = dataMigrationManifest.find((m) => m.id === historyMigration)!;
-        await runActiveDataMigrations(client, [{ ...metadata, ...accountingHistoryMigration }], {
-          batchSize: 100,
-          log: () => {},
-        });
       }
+      const due = backfills.filter(({ contractMigrationId }) => contractMigrationId === migration);
+      await runActiveDataMigrations(client, due, { batchSize: 100, log: () => {} });
       await client.query(readFileSync(join(migrationsRoot, migration, "migration.sql"), "utf8"));
       appliedMigrations.push(migration);
     }

@@ -21,11 +21,10 @@ import { startRankCheckSchedulers } from "../rank-check/scheduler-startup";
 import { assertTemporalSchedulerEnabled, schedulerDriver } from "../scheduler/driver";
 import * as activities from "./activities";
 import { ensureAlertDeliverySweepSchedule } from "./alert-delivery-bootstrap";
-import { createAlertDeliveryWorkers } from "./alert-delivery-workers";
+import { createAlertDeliveryWorkers, temporalWorkerQueues } from "./alert-delivery-workers";
 import { deleteRetiredJobProcessorSchedule, RECONCILER_SCHEDULE_ID } from "./bootstrap";
 import { temporalConnectionOptions, temporalSdkConnectionOptions } from "./connection-options";
 import { temporalDeploymentConfig } from "./deployment-config";
-import { fencedDigestTaskQueue } from "./digest-fencing";
 import { ensureDomainRatingSchedule } from "./domain-rating-bootstrap";
 import { ensureDomainVerificationSchedule } from "./domain-verification-bootstrap";
 import {
@@ -81,7 +80,7 @@ const startupIdentity = workerStartupIdentity(deploymentConfig);
 const namespace = startupIdentity.namespace;
 const taskQueue = startupIdentity.taskQueue;
 const deliveryTaskQueue = startupIdentity.alertDeliveryTaskQueue;
-const taskQueues = [taskQueue, deliveryTaskQueue, fencedDigestTaskQueue(deliveryTaskQueue)];
+const taskQueues = temporalWorkerQueues(taskQueue, deliveryTaskQueue);
 const smokeMode = process.env.TEMPORAL_WORKER_SMOKE === "1";
 const release = process.env.APP_VERSION?.trim() || "unknown";
 const schedulerMode = rankCheckSchedulerMode();
@@ -174,7 +173,7 @@ async function run() {
       ensureRankCheckSearchAttributes(connection, { address, namespace }),
     );
     console.error("[temporal] rank-check search attributes", searchAttributes);
-    const { worker, deliveryWorker, fencedDigestWorker } = await createAlertDeliveryWorkers({
+    const { worker, deliveryWorker, additionalWorkers } = await createAlertDeliveryWorkers({
       activities,
       connection,
       identity: workerIdentity,
@@ -271,7 +270,7 @@ async function run() {
       await runWelcomeIntentRuntime({
         connectionOptions,
         deliveryWorker,
-        additionalWorkers: [fencedDigestWorker],
+        additionalWorkers,
         worker,
       });
     });

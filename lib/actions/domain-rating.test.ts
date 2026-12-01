@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   scope: vi.fn(),
   read: vi.fn(),
   update: vi.fn(),
+  createPause: vi.fn(),
   audit: vi.fn(),
   revalidate: vi.fn(),
   transaction: vi.fn(),
@@ -42,7 +43,7 @@ beforeEach(() => {
   mocks.transaction.mockImplementation((callback) =>
     callback({
       $queryRaw: vi.fn(),
-      projectSyncPause: { create: vi.fn(), deleteMany: vi.fn() },
+      projectSyncPause: { create: mocks.createPause, deleteMany: vi.fn() },
       project: { findUniqueOrThrow: mocks.read, update: mocks.update },
     }),
   );
@@ -62,7 +63,10 @@ describe("domain rating settings authorization", () => {
     );
     expect(mocks.update).toHaveBeenCalledWith({
       where: { id: "p1" },
-      data: { domainRatingEnabled: false },
+      data: { updatedAt: expect.any(Date) },
+    });
+    expect(mocks.createPause).toHaveBeenCalledWith({
+      data: { actorId: "actor", kind: "domain_rating", projectId: "p1" },
     });
     expect(mocks.audit).toHaveBeenCalledWith(
       expect.objectContaining({

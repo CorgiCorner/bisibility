@@ -2,6 +2,14 @@ import { Prisma } from "@/lib/generated/prisma/client";
 import { SITEMAP_SNAPSHOT_RETENTION_DAYS } from "@/lib/sitemap/snapshot";
 import type { StoredSitemapRead } from "./sitemap-read-model";
 
+export const sitemapPageSourceJoin = Prisma.sql`
+  LEFT JOIN LATERAL (
+    SELECT source."firstSeenAt", source."lastSeenAt", source.detail->>'listed' = 'true' AS listed
+    FROM "project_page_sources" source
+    WHERE source."pageId" = page.id AND source.source = 'sitemap'
+  ) sitemap ON TRUE
+`;
+
 export function sitemapObservationCtes(_projectId: string, read: StoredSitemapRead | null) {
   return Prisma.sql`
     sitemap_read AS (
@@ -66,10 +74,6 @@ export function pageSitemapMembershipQuery(
     )
     SELECT page.url, ${sitemapListedSql()} AS listed
     FROM page
-    LEFT JOIN LATERAL (
-      SELECT source.detail->>'listed' = 'true' AS listed, source."lastSeenAt"
-      FROM "project_page_sources" source
-      WHERE source."pageId" = page.id AND source.source = 'sitemap'
-    ) sitemap ON TRUE
+    ${sitemapPageSourceJoin}
   `;
 }

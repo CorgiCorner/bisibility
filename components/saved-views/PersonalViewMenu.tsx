@@ -3,8 +3,80 @@
 import { Divider } from "@/components/ui/Divider";
 import { Menu } from "@/components/ui/Menu";
 import { MenuItem } from "@/components/ui/MenuItem";
+import { menuSelectTriggerClass } from "@/components/ui/MenuSelect";
+import { Tooltip } from "@/components/ui/Tooltip";
 import type { CanonicalSavedViewResource } from "@/lib/saved-views/canonical-model";
+import { BookmarkSimpleIcon } from "@phosphor-icons/react/dist/csr/BookmarkSimple";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
+import { type Ref, useRef, useState } from "react";
 import type { PersonalViewLabels } from "./personal-control-types";
+
+export function PersonalViewMenuTrigger({
+  disabled,
+  label,
+  modifiedLabel,
+  onOpen,
+  open,
+  ref,
+  scopeSummary,
+}: Readonly<{
+  disabled: boolean;
+  label: string;
+  modifiedLabel?: string;
+  onOpen: (element: HTMLButtonElement) => void;
+  open: boolean;
+  ref: Ref<HTMLButtonElement>;
+  scopeSummary: string;
+}>) {
+  const name = useRef<HTMLSpanElement>(null);
+  const [showNameHint, setShowNameHint] = useState(false);
+  return (
+    <Tooltip
+      content={label}
+      disabled={!showNameHint || open}
+      semantics="description"
+      placement="bottom"
+    >
+      <button
+        ref={ref}
+        type="button"
+        className={`${menuSelectTriggerClass} max-w-[280px] leading-[1.25]`}
+        aria-label={label}
+        aria-description={modifiedLabel ? `${scopeSummary}. ${modifiedLabel}` : scopeSummary}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        disabled={disabled}
+        onPointerEnter={() => {
+          const text = name.current;
+          setShowNameHint(Boolean(text && text.scrollWidth > text.clientWidth));
+        }}
+        onPointerLeave={() => setShowNameHint(false)}
+        onClick={(event) => {
+          setShowNameHint(false);
+          onOpen(event.currentTarget);
+        }}
+      >
+        <BookmarkSimpleIcon
+          weight="regular"
+          className="shrink-0 text-fg-muted"
+          aria-hidden
+          size={15}
+        />
+        <span ref={name} className="min-w-0 truncate text-fg">
+          {label}
+        </span>
+        {modifiedLabel ? (
+          <span
+            aria-hidden
+            className="size-1.5 shrink-0 rounded-full bg-yellow"
+            title={modifiedLabel}
+          />
+        ) : null}
+        <CaretDownIcon weight="regular" className="shrink-0 text-fg-muted" aria-hidden size={11} />
+      </button>
+    </Tooltip>
+  );
+}
 
 type Props = {
   anchor: HTMLElement | null;
@@ -20,7 +92,8 @@ type Props = {
   onDiscard: () => void;
   onSelect: (view: CanonicalSavedViewResource | null) => void;
   onSetDefault: () => void;
-  onSaveAs: () => void;
+  onSaveAs?: () => void;
+  savePersonalLayout?: { label: string; enabled: boolean; onSave: () => void };
   onSaveChanges: () => void;
 };
 
@@ -40,6 +113,7 @@ export function PersonalViewMenu({
   onSetDefault,
   onSaveAs,
   onSaveChanges,
+  savePersonalLayout,
 }: Readonly<Props>) {
   return (
     <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={onClose}>
@@ -55,9 +129,16 @@ export function PersonalViewMenu({
         </MenuItem>
       ))}
       <Divider />
-      <MenuItem disabled={pending} onClick={onSaveAs}>
-        {labels.saveAs}
-      </MenuItem>
+      {savePersonalLayout ? (
+        <MenuItem disabled={!savePersonalLayout.enabled} onClick={savePersonalLayout.onSave}>
+          {savePersonalLayout.label}
+        </MenuItem>
+      ) : null}
+      {onSaveAs ? (
+        <MenuItem disabled={pending} onClick={onSaveAs}>
+          {labels.saveAs}
+        </MenuItem>
+      ) : null}
       {modified && active?.canEdit ? (
         <MenuItem disabled={!writable} onClick={onSaveChanges}>
           {labels.saveChanges}

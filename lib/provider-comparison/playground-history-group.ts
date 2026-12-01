@@ -1,6 +1,9 @@
+/** Exact charge totals in ledger units (0.0001 cent), kept apart by who funded them. */
+export type PlaygroundCost = { credits: bigint; ownKey: bigint };
+
 export type PlaygroundHistorySource = {
   aiOverview: boolean;
-  cents: number | null;
+  cost: PlaygroundCost | null;
   createdAt: string;
   device: "desktop" | "mobile";
   id: string;
@@ -17,9 +20,15 @@ export type GroupedPlaygroundHistory = Omit<PlaygroundHistorySource, "aiOverview
   overviewFetched?: true;
 };
 
-function combineCents(values: Array<number | null>): number | null {
-  if (values.some((value) => value == null)) return null;
-  return values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+export function combinePlaygroundCosts(
+  values: ReadonlyArray<PlaygroundCost | null>,
+): PlaygroundCost | null {
+  let total: PlaygroundCost = { credits: 0n, ownKey: 0n };
+  for (const value of values) {
+    if (value === null) return null;
+    total = { credits: total.credits + value.credits, ownKey: total.ownKey + value.ownKey };
+  }
+  return total;
 }
 
 /** Overview runs mark searches with their exact identity, never add history rows. */
@@ -35,7 +44,7 @@ export function groupPlaygroundHistory(
     return {
       ...run,
       ...(matches.length ? { overviewFetched: true as const } : {}),
-      cents: combineCents([run.cents, ...matches.map((match) => match.cents)]),
+      cost: combinePlaygroundCosts([run.cost, ...matches.map((match) => match.cost)]),
     };
   });
 }

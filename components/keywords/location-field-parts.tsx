@@ -23,6 +23,7 @@ export function LocationClearButton({
       aria-label={ariaLabel}
       className="absolute right-[6px] grid h-6 w-6 place-items-center rounded-full text-fg-muted hover:text-fg"
       onClick={onClick}
+      title={ariaLabel}
       type="button"
     >
       <X aria-hidden size={12} weight="regular" />

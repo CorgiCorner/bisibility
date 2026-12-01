@@ -1,9 +1,23 @@
 "use client";
 
 import type { ActionPaymentOption, ActionPaymentQuote } from "@/lib/action-payment/contract";
-import { formatPaymentAmount, formatPaymentMaximum } from "@/lib/action-payment/format";
+import {
+  formatPaymentAmount,
+  formatPaymentMaximum,
+  formatPaymentWallet,
+} from "@/lib/action-payment/format";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ActionPaymentOptionPicker } from "./ActionPaymentOptionPicker";
+
+/** Shown beside a Credits price. Confirming the dialog accepts this settlement. */
+export function CreditsEstimateNote() {
+  const t = useTranslations("shared.actionPayment");
+  return (
+    <p className="m-0 text-xs leading-5 text-fg-muted" data-credits-estimate-settlement="">
+      {t("estimateSettlement")}
+    </p>
+  );
+}
 
 /** Amount, payer and wallet are all supplied by this exact server quote. */
 export function PaymentQuoteSummary({
@@ -46,6 +60,7 @@ export function PaymentQuoteSummary({
         {label ? `${label}: ` : ""}
         {formatPaymentAmount(quote.charge, locale)}
       </span>
+      {quote.option.fundingSource === "platform" ? <CreditsEstimateNote /> : null}
       {quote.maximumCharge ? (
         <span className="tabular-nums">
           {t("maximum", { amount: formatPaymentMaximum(quote.maximumCharge, locale) })}
@@ -53,7 +68,9 @@ export function PaymentQuoteSummary({
       ) : null}
       {quote.option.fundingSource === "platform" && quote.wallet ? (
         <span className="tabular-nums">
-          {t("wallet", { amount: formatPaymentAmount(quote.wallet.available, locale) })}
+          <span title={formatPaymentWallet(quote.wallet.available, locale).exact}>
+            {t("wallet", { amount: formatPaymentWallet(quote.wallet.available, locale).text })}
+          </span>
         </span>
       ) : null}
       {quote.cache.freeUntil ? (

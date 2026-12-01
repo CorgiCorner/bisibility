@@ -65,7 +65,7 @@
       "credentialClientSecretPlaceholder": "Secreto de cliente de OAuth",
       "credentialSavedSecret": "Guardado y cifrado. Déjalo en blanco para conservar el valor actual o introduce uno nuevo para sustituirlo.",
       "costEstimate": "Coste estimado por comprobación (USD)",
-      "costHelp": "Coste opcional en USD de una comprobación de posiciones con la profundidad que has configurado: en DataForSEO Live, Top 10 cuesta unos 0,002 y Top 100 unos 0,0155.",
+      "costHelp": "Coste opcional en USD de una comprobación de posiciones con la profundidad que has configurado: en DataForSEO Live, Top 10 va de unos 0,004 hasta 0,008 y Top 100 de unos 0,022 hasta 0,044, porque una comprobación puede leerse dos veces. Un proyecto puede desactivar la restauración en la configuración para pagar una página por comprobación.",
       "testPassedUnsavedMessage": "Prueba superada. Haz clic en {action} para guardar la conexión.",
       "connectionSaved": "Se ha guardado la conexión con {provider}.",
       "connectionSavedTraffic": "Se ha guardado la conexión con {provider}. La sincronización de tráfico está en cola."
@@ -174,6 +174,7 @@
       "trafficFinished": "La sincronización de tráfico ha terminado.",
       "trafficKeywordFinished": "La sincronización del tráfico de palabras clave ha terminado.",
       "trafficFailed": "La sincronización de tráfico ha fallado.",
+      "trafficActivationRequired": "Para sincronizar el tráfico se necesita un plan de pago. Activa un plan de pago para sincronizarlo. Los datos ya importados siguen disponibles.",
       "searchConsole": "Search Console",
       "openSearchConsole": "Abrir Search Console",
       "trafficEnrichment": "Enriquecimiento de tráfico",

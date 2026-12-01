@@ -1,22 +1,18 @@
+import type { PublicIdForPrefix } from "@/lib/db/public-id";
+
 export type Tone = "positive" | "negative" | "neutral";
 export type OverviewKpiId = "averagePosition" | "inTop10" | "trackedKeywords" | "visibility";
 export type OverviewKpiDelta =
   | {
-      kind:
-        | "awaitingFirstCheck"
-        | "firstCheckFailed"
-        | "new"
-        | "noNewThisMonth"
-        | "noRankedPositions"
-        | "awaitingTop20";
+      kind: "awaitingFirstCheck" | "new" | "noNewThisMonth" | "noRankedPositions" | "awaitingTop20";
     }
+  | { kind: "firstCheckFailed"; runPublicId?: PublicIdForPrefix<"rcr"> }
   | { kind: "averageComparison"; value: number }
   | { kind: "countThisMonth"; value: number }
   | { kind: "countChange"; value: number }
   | { kind: "percentagePointChange"; value: number };
 export type Kpi = {
   delta: OverviewKpiDelta;
-  deltaAction?: "check_runs";
   deltaTone: Tone;
   id: OverviewKpiId;
   value: number | null;

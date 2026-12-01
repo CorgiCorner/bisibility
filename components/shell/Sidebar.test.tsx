@@ -1,12 +1,16 @@
 import { applyTheme } from "@/components/shell/set-theme";
 import { mockWorkspaces } from "@/components/shell/workspaces.mock";
-import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import {
+  renderWithShellMessages as render,
+  shellMessagesElement,
+} from "@/i18n/test-support/render-with-feature-messages";
 import type { NavBadge, NavContext } from "@/lib/nav/nav-items";
 import { appPath, asMarketRef, marketPath } from "@/lib/routing/app-path";
 import type { ExperimentalModuleKey } from "@/lib/settings/experimental-modules";
 import { setNavigationState } from "@/tests/next-navigation";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppThemeRoot } from "./AppThemeRoot";
 import { Sidebar } from "./Sidebar";
@@ -214,6 +218,66 @@ describe("Sidebar", () => {
     expect(screen.getByTestId("shell-root")).toHaveAttribute("data-theme", "dark");
     expect(screen.getByTestId("shell-root")).toHaveAttribute("data-collapsed", "true");
     expect(screen.queryByText("bisibility")).not.toBeInTheDocument();
+  });
+
+  it("uses the compact tablet rail without changing either desktop preference", () => {
+    const tabletMedia = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", (query: string) =>
+      query === "(640px <= width < 1024px)"
+        ? tabletMedia
+        : Object.assign(new EventTarget(), { matches: false }),
+    );
+    function setTablet(matches: boolean) {
+      act(() => {
+        tabletMedia.matches = matches;
+        tabletMedia.dispatchEvent(new Event("change"));
+      });
+    }
+    const cookie = vi.spyOn(document, "cookie", "set");
+    const shell = (
+      <AppThemeRoot data-collapsed="false" data-testid="shell-root" defaultTheme="light">
+        <Sidebar
+          activeHref={appPath(mockWorkspaces[0].publicId, "dashboard")}
+          activeProjectId={mockWorkspaces[0].id}
+          canCreateWorkspace
+          projectRef={mockWorkspaces[0].publicId}
+          workspaces={mockWorkspaces}
+        />
+      </AppThemeRoot>
+    );
+    try {
+      const html = renderToString(shellMessagesElement(shell));
+      expect(html).toContain('<aside data-collapsed="true"');
+
+      render(shell);
+      const root = screen.getByTestId("shell-root");
+      expect(root).toHaveAttribute("data-collapsed", "false");
+      expect(screen.getByRole("complementary")).toHaveClass("sm:flex");
+      expect(screen.getByTestId("workspace-switcher")).toHaveTextContent("icons");
+      const dashboard = screen.getByRole("link", { name: "Dashboard" });
+      expect(dashboard).toHaveAttribute("aria-label", "Dashboard");
+      expect(dashboard).toHaveAttribute("aria-current", "page");
+      expect(screen.queryByRole("button", { name: /^(expand|collapse) sidebar$/i })).toBeNull();
+
+      setTablet(false);
+      expect(cookie).not.toHaveBeenCalled();
+      expect(screen.getByTestId("workspace-switcher")).toHaveTextContent("labels");
+      fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+      expect(document.cookie).toContain("sidebar-collapsed=true");
+
+      setTablet(true);
+      expect(root).toHaveAttribute("data-collapsed", "true");
+      expect(screen.getByTestId("workspace-switcher")).toHaveTextContent("icons");
+      expect(screen.queryByRole("button", { name: "Expand sidebar" })).toBeNull();
+
+      setTablet(false);
+      expect(cookie).toHaveBeenCalledTimes(1);
+      expect(document.cookie).toContain("sidebar-collapsed=true");
+      expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeInTheDocument();
+    } finally {
+      cookie.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("uses the sidebar expand icon as the collapsed expand control", () => {
@@ -513,7 +577,7 @@ describe("Sidebar", () => {
     const dashboardNav = screen.getByRole("link", { name: "Dashboard" }).closest("nav");
 
     expect(switcher).toHaveTextContent("labels");
-    expect(dashboardNav).toHaveClass("mt-4");
+    expect(dashboardNav?.parentElement).toHaveClass("mt-4");
   });
 
   it("orders the switcher before navigation, with the footer last", () => {

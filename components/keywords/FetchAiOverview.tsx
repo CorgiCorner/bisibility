@@ -1,11 +1,11 @@
 "use client";
+import { CreditsEstimateNote } from "@/components/action-payment/PaymentQuoteSummary";
 import {
   searchLocationLabel,
   searchScopeKeyword,
 } from "@/components/keywords/serp-playground/search-scope";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { formatMeasuredPaymentAmount } from "@/lib/action-payment/format";
 import {
   previewSerpOverviewFetchAction,
   readSavedSerpOverviewAction,
@@ -14,6 +14,7 @@ import {
   launchSerpPlaygroundAction,
   readSerpPlaygroundAction,
 } from "@/lib/actions/serp-playground";
+import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 import type { ComparisonPreview, ComparisonRun } from "@/lib/provider-comparison/types";
 import type { UrlRepairTarget } from "@/lib/serp-url-repair/model";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
@@ -66,15 +67,7 @@ function FetchControl({ projectRef, target }: Props) {
   const pending = side && ["queued", "claimed"].includes(side.status);
   const ai = side?.result?.features?.aiOverview;
   const completedAt = side?.result?.observedAt ?? current?.createdAt;
-  const money = (cents: number) =>
-    formatMeasuredPaymentAmount(
-      {
-        value: String(cents / 100),
-        unit: { kind: "currency", code: "USD" },
-        certainty: "measured",
-      },
-      locale,
-    );
+  const credits = (units: bigint) => formatCreditPrice(units, locale);
   async function preview() {
     setBusy(true);
     setError(false);
@@ -133,7 +126,9 @@ function FetchControl({ projectRef, target }: Props) {
       {side?.status === "completed" && side.quantity !== null ? (
         <p className="m-0 text-xs text-fg-muted">
           {t("usage", { count: side.quantity })}
-          {side.customerCostCents != null ? ` · ${money(side.customerCostCents)}` : ""}
+          {side.customerCostCents != null
+            ? ` · ${credits(centsToCreditMillis(String(side.customerCostCents)))}`
+            : ""}
         </p>
       ) : null}
       {!run && !saved.isPending ? (
@@ -179,15 +174,21 @@ function FetchControl({ projectRef, target }: Props) {
               locationLabel={searchLocationLabel(review.preview, locale)}
             />
             <dl className="m-0 flex items-center justify-between gap-4 text-sm">
-              <dt>{t("maximum")}</dt>
+              <dt>
+                {review.preview.sides[0]?.fundingSource === "own" ? t("maximum") : t("estimate")}
+              </dt>
               <dd className="m-0 font-semibold">
                 {review.preview.sides[0]?.fundingSource === "own"
                   ? t("quantity", { count: review.preview.sides[0].nativeQuantity })
-                  : money(
-                      review.preview.sides.reduce((sum, side) => sum + side.estimatedCostCents, 0),
+                  : credits(
+                      review.preview.sides.reduce(
+                        (sum, side) => sum + centsToCreditMillis(String(side.estimatedCostCents)),
+                        0n,
+                      ),
                     )}
               </dd>
             </dl>
+            {review.preview.sides[0]?.fundingSource === "own" ? null : <CreditsEstimateNote />}
           </div>
         ) : null}
       </Modal>

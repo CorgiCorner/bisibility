@@ -1,5 +1,9 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { syncSitemapForAllProjects, syncSitemapForProject } from "./sync";
+
+const requestAccess = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/operations/access-extension", () => ({ assertRequestAccess: requestAccess }));
 
 const mocks = vi.hoisted(() => {
   const tx = {
@@ -50,6 +54,7 @@ function urlset(urls: string[]) {
 describe("sitemap sync", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    requestAccess.mockReset();
     vi.stubGlobal("fetch", vi.fn());
     mocks.emitSignal.mockResolvedValue({ id: "signal_1" });
     mocks.prisma.$transaction.mockImplementation((callback) => callback(mocks.tx));
@@ -108,6 +113,54 @@ describe("sitemap sync", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it("skips a project without request access and crawls the paid project in the same sweep", async () => {
+    const fetchMock = vi.mocked(fetch);
+    const projects = [
+      { id: "free", domain: "free.example.com", syncPauses: [] },
+      { id: "paid", domain: "paid.example.com", syncPauses: [] },
+    ];
+    requestAccess.mockImplementation(async (id) => {
+      if (id === "free") throw new OperationAccessDeniedError({ reason: "activation_required" });
+    });
+    mocks.prisma.project.findMany.mockResolvedValue(projects);
+    mocks.prisma.project.findFirst
+      .mockResolvedValueOnce(projects[0])
+      .mockResolvedValueOnce(projects[1]);
+    mocks.prisma.sitemapSnapshot.findFirst.mockResolvedValue(null);
+    fetchMock.mockResolvedValueOnce(xmlResponse(urlset(["https://paid.example.com/"])));
+    await expect(syncSitemapForAllProjects(now)).resolves.toMatchObject({
+      baselined: 1,
+      skipped: 1,
+      failed: 0,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("https://paid.example.com/sitemap.xml");
+  });
+
+  it("rechecks access before fetching a child after the index was downloaded", async () => {
+    const fetchMock = vi.mocked(fetch);
+    mocks.prisma.project.findFirst.mockResolvedValue({
+      id: "project_1",
+      domain: "example.com",
+      syncPauses: [],
+    });
+    requestAccess
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+    fetchMock.mockResolvedValueOnce(
+      xmlResponse(
+        "<sitemapindex><sitemap><loc>https://example.com/child.xml</loc></sitemap></sitemapindex>",
+      ),
+    );
+    await expect(syncSitemapForProject("project_1", now)).resolves.toEqual({
+      projectId: "project_1",
+      status: "skipped",
+      reason: "activation_required",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(mocks.prisma.sitemapSnapshot.create).toHaveBeenCalledTimes(0);
   });
 
   it("stores a baseline snapshot without emitting a signal", async () => {

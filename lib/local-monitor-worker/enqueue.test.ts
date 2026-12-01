@@ -2,11 +2,14 @@ import { prisma } from "@/lib/db/prisma";
 import { signMonitorConsent } from "@/lib/local-monitor-launch/consent";
 import { occurrenceBody } from "@/lib/local-monitor-launch/identity";
 import { command, now } from "@/lib/local-monitor-launch/launch.test-fixture";
+import { launchMonitorFor } from "@/lib/local-monitor-launch/service";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { enqueueMonitorLaunch } from "./enqueue";
 
 const f = vi.hoisted(() => ({
   scope: vi.fn(),
+  access: vi.fn(),
   snapshot: vi.fn(),
   query: vi.fn(),
   execute: vi.fn(),
@@ -24,6 +27,9 @@ vi.mock("@/lib/db/prisma", () => ({
       return result;
     },
   },
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccessInTransaction: f.access,
 }));
 vi.mock("@/lib/local-monitoring-store/access", () => ({ localProjectScope: f.scope }));
 vi.mock("@/lib/local-monitor-launch/snapshot", () => ({
@@ -89,6 +95,23 @@ afterEach(() => {
   delete process.env.SCHEDULER_DRIVER;
 });
 describe("durable worker-only enqueue", () => {
+  it("refuses a launch without request access before persistence or worker publication", async () => {
+    f.access.mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+    await expect(
+      enqueueMonitorLaunch(signed(), { actor: { id: "actor" } }, prisma, () => now),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(f.access).toHaveBeenCalledExactlyOnceWith(expect.anything(), "db-project");
+    expect(f.execute).toHaveBeenCalledTimes(0);
+    expect(f.publish).toHaveBeenCalledTimes(0);
+  });
+  it("carries the activation code to the launch caller without publishing work", async () => {
+    f.access.mockRejectedValue(new OperationAccessDeniedError({ reason: "activation_required" }));
+    await expect(launchMonitorFor(signed(), { actor: { id: "actor" } }, prisma)).resolves.toEqual({
+      kind: "unavailable",
+      code: "activation_required",
+    });
+    expect(f.publish).toHaveBeenCalledTimes(0);
+  });
   it("stores verified command without the raw token and wakes only after commit", async () => {
     const input = signed();
     expect(

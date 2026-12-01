@@ -2,22 +2,12 @@ import { ProjectRankTrackerMessages } from "@/components/rank-tracker/ProjectRan
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import type { KeywordRow } from "@/lib/queries/keywords";
 import { fireEvent, render as renderDom, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { KeywordsToolbarActions } from "./KeywordsToolbarActions";
+import { KeywordsToolbarActions, RankTrackerAddKeyword } from "./KeywordsToolbarActions";
 
-function render(children: ReactNode) {
-  const result = renderDom(<ProjectRankTrackerMessages>{children}</ProjectRankTrackerMessages>);
-  return {
-    ...result,
-    rerender(nextChildren: ReactNode) {
-      result.rerender(<ProjectRankTrackerMessages>{nextChildren}</ProjectRankTrackerMessages>);
-    },
-  };
+function render(children: React.ReactNode) {
+  return renderDom(<ProjectRankTrackerMessages>{children}</ProjectRankTrackerMessages>);
 }
-
-const mocks = vi.hoisted(() => ({ useMediaQuery: vi.fn() }));
-vi.mock("@/lib/ui/use-media-query", () => ({ useMediaQuery: mocks.useMediaQuery }));
 
 const columns: readonly DataTableColumn<KeywordRow>[] = [
   {
@@ -43,71 +33,17 @@ const props = {
   refreshing: false,
 };
 
-function expectCompactWidth(button: HTMLElement) {
-  expect(button).toHaveClass("size-8.5", "min-w-0", "gap-0", "p-0");
-}
-
 describe("KeywordsToolbarActions", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.useMediaQuery.mockReturnValue(false);
-  });
+  beforeEach(() => vi.clearAllMocks());
 
-  it("enables toolbar tooltips only for the mobile media query without noSsr", () => {
-    const { rerender } = render(<KeywordsToolbarActions {...props} density="compact" />);
-    expect(
-      screen.getByRole("button", { name: "Filters" }).closest("[data-toolbar-tooltip]"),
-    ).toBeNull();
-    const mobileQueryCall = mocks.useMediaQuery.mock.calls.find(
-      ([query]) => query === "(max-width:1023px)",
-    );
-    expect(mobileQueryCall).toEqual(["(max-width:1023px)"]);
-
-    mocks.useMediaQuery.mockImplementation((query: string) => query === "(max-width:1023px)");
-    rerender(<KeywordsToolbarActions {...props} density="compact" />);
-    expect(
-      screen.getByRole("button", { name: "Filters" }).closest("[data-toolbar-tooltip]"),
-    ).toBeInTheDocument();
-  });
-
-  it("keeps the shared columns menu functional on mobile with locked columns omitted", () => {
-    mocks.useMediaQuery.mockReturnValue(true);
+  it("keeps the column list and density in the same Display panel", () => {
     render(<KeywordsToolbarActions {...props} density="compact" />);
 
-    const trigger = screen.getByRole("button", { name: "Columns" });
-    expect(trigger.parentElement).not.toHaveClass("hidden");
-    fireEvent.click(trigger);
-    expect(screen.getByRole("menuitem", { name: /Position/ })).toBeInTheDocument();
-    expect(screen.queryByRole("menuitem", { name: /Keyword/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("menuitem", { name: /Actions/ })).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("menuitem", { name: /Position/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Display" }));
+    expect(screen.getByRole("dialog", { name: "Display" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Hide Keyword column" })).toBeNull();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Hide Position column" }));
     expect(props.onColumnVisibilityChange).toHaveBeenCalledWith({ position: false });
-  });
-
-  it("keeps secondary transfer action icons on the muted foreground contract", () => {
-    render(
-      <KeywordsToolbarActions
-        {...props}
-        density="compact"
-        filterCount={1}
-        onAddKeyword={vi.fn()}
-        onImportCsv={vi.fn()}
-      />,
-    );
-
-    for (const label of ["Import or export", "Export", "Import"]) {
-      for (const action of screen.getAllByRole("button", { name: label })) {
-        expect(action).toHaveClass("[&_[data-button-start-icon]]:text-fg-muted");
-        expect(action.querySelector("[data-button-start-icon] svg")).toHaveClass("text-fg-muted");
-      }
-    }
-    expect(screen.getByRole("button", { name: "Filters" })).toHaveStyle({ color: "var(--fg)" });
-    expect(screen.getByRole("button", { name: "Add keyword" })).toBeInTheDocument();
-  });
-
-  it("uses the shared density menu and emits its selected value", () => {
-    render(<KeywordsToolbarActions {...props} density="compact" />);
 
     const density = screen.getByRole("button", { name: "Table density" });
     expect(density).toHaveTextContent("Compact");
@@ -116,54 +52,39 @@ describe("KeywordsToolbarActions", () => {
     expect(props.onDensityChange).toHaveBeenCalledWith("standard");
   });
 
-  it("renders one mobile transfer icon and exposes import and export menu items", () => {
-    const onImportCsv = vi.fn();
-    render(<KeywordsToolbarActions {...props} density="compact" onImportCsv={onImportCsv} />);
-    const transfer = screen.getByRole("button", { name: "Import or export" });
-    expect(transfer.querySelectorAll("svg")).toHaveLength(1);
-    fireEvent.click(transfer);
-    fireEvent.click(screen.getByRole("menuitem", { name: "Export keywords" }));
+  it("exposes export and refresh under More, while Filters stays visible", () => {
+    render(<KeywordsToolbarActions {...props} density="compact" filterCount={2} />);
+
+    const filters = screen.getByRole("button", { name: "Filters" });
+    expect(filters).toHaveTextContent("2");
+    fireEvent.click(filters);
+    expect(props.onOpenFilters).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
     expect(props.onOpenExport).toHaveBeenCalledOnce();
-    fireEvent.click(transfer);
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Refresh table" }));
+    expect(props.onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it("keeps keyword creation and import together without table export in their menu", () => {
+    const onAdd = vi.fn(),
+      onImport = vi.fn();
+    render(<RankTrackerAddKeyword onAdd={onAdd} onImport={onImport} />);
+
+    const add = screen.getByRole("button", { name: "Add keyword" });
+    const options = screen.getByRole("button", { name: "Add keyword options" });
+    expect(add).toHaveAttribute("data-variant", "outline");
+    expect(options).toHaveAttribute("data-variant", "outline");
+
+    fireEvent.click(add);
+    expect(onAdd).toHaveBeenCalledOnce();
+    expect(onImport).not.toHaveBeenCalled();
+    fireEvent.click(options);
     fireEvent.click(screen.getByRole("menuitem", { name: "Import keywords" }));
-    expect(onImportCsv).toHaveBeenCalledOnce();
-  });
-
-  it("renders exactly one accessible desktop action per transfer operation", () => {
-    render(<KeywordsToolbarActions {...props} density="compact" onImportCsv={vi.fn()} />);
-
-    expect(screen.getAllByRole("button", { name: "Export" })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "Import" })).toHaveLength(1);
-  });
-
-  it("keeps transfer icons square and accessible", () => {
-    render(<KeywordsToolbarActions {...props} density="compact" onImportCsv={vi.fn()} />);
-
-    for (const [action, label] of [
-      ["export", "Export"],
-      ["import", "Import"],
-    ] as const) {
-      expect(screen.getByTestId(`keywords-${action}-action`)).toHaveClass(
-        "hidden",
-        "lg:inline-flex",
-      );
-      const button = screen.getByRole("button", { name: label });
-      expect(button).toHaveAttribute("aria-label", label);
-      expect(button.querySelectorAll("svg")).toHaveLength(1);
-      expectCompactWidth(button);
-    }
-  });
-
-  it("keeps Add keyword labeled until the narrow phone layout", () => {
-    render(<KeywordsToolbarActions {...props} density="compact" onAddKeyword={vi.fn()} />);
-
-    const addKeyword = screen.getByRole("button", { name: "Add keyword" });
-    expect(addKeyword).toHaveClass("keyword-toolbar-add");
-    expect(addKeyword).toHaveTextContent("Add keyword");
-    expect(addKeyword).toHaveAttribute("data-size", "sm");
-    expect(addKeyword.closest('[data-toolbar-tooltip="true"]')).toHaveAttribute(
-      "data-tooltip-label",
-      "Add keyword",
-    );
+    expect(onImport).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("menuitem", { name: "Export" })).toBeNull();
   });
 });

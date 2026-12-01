@@ -1,4 +1,5 @@
 "use client";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -94,7 +95,11 @@ export function MonitorRetryPanel({
         invalidate();
         form.setValue("targetIds", []);
         await query.refetch();
-      } else setError(result);
+      } else {
+        // Confirming again would meet the same activation refusal.
+        if (result.code === "activation_required") setPreview(null);
+        setError(result);
+      }
     } catch {
       setError({ kind: "unavailable" });
     } finally {
@@ -208,10 +213,15 @@ export function MonitorRetryPanel({
       {shownError ? (
         <p role="alert" className="text-sm text-red-text">
           {manual(
-            shownError.reason ? `unavailable.${shownError.reason}` : `errors.${shownError.kind}`,
+            shownError.code === "activation_required"
+              ? "activationRequired"
+              : shownError.reason
+                ? `unavailable.${shownError.reason}`
+                : `errors.${shownError.kind}`,
           )}
         </p>
       ) : null}
+      {shownError?.code === "activation_required" ? <ActivationAction size="input" /> : null}
       {queued ? <p role="status">{t("queued", { id: queued })}</p> : null}
       <Button
         size="input"

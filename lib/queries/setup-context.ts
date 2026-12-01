@@ -1,5 +1,6 @@
 import "server-only";
 
+import { providerLabel } from "@/lib/checks/provider-label";
 import { effectiveCompetitors } from "@/lib/competitors/effective";
 import { getCompetitorSuggestions } from "@/lib/competitors/suggestions";
 import { prisma } from "@/lib/db/prisma";
@@ -74,11 +75,14 @@ async function loadSetupContextUncached(
       select: {
         id: true,
         publicId: true,
+        text: true,
         checkSchedule: { select: keywordMembershipSelect },
       },
       where: { projectId: project.id, archivedAt: null },
     }),
-    prisma.providerConnection.count({
+    prisma.providerConnection.findMany({
+      orderBy: [{ priority: "asc" }, { provider: "asc" }],
+      select: { provider: true },
       where: { enabled: true, kind: "serp", projectId: project.id, status: "connected" },
     }),
     prisma.rankCheck.count({
@@ -97,7 +101,7 @@ async function loadSetupContextUncached(
     }),
     effectiveCompetitors(project.id, null),
   ]);
-  const [keywords, providerCount, completedCheckCount, activeBatch, competitorSetup, competitors] =
+  const [keywords, providers, completedCheckCount, activeBatch, competitorSetup, competitors] =
     setupReads;
   const competitorSetupOutcome =
     competitors.length > 0 ? "confirmed" : (competitorSetup?.competitorSetupOutcome ?? null);
@@ -108,6 +112,15 @@ async function loadSetupContextUncached(
 
   return {
     completedCheckCount,
+    completionDetails: {
+      firstKeyword: keywords[0]?.text,
+      rankingSource: providers[0]
+        ? { label: providerLabel(providers[0].provider), count: providers.length }
+        : undefined,
+      trackedCompetitor: competitors[0]
+        ? { label: competitors[0].domain, count: competitors.length }
+        : undefined,
+    },
     competitorSetupOutcome,
     competitorSuggestions,
     inFlightBatch: batchProgress(activeBatch),
@@ -118,7 +131,7 @@ async function loadSetupContextUncached(
       name: project.name,
       publicRef: requirePublicId(project.publicId, "prj"),
     },
-    providerExists: providerCount > 0,
+    providerExists: providers.length > 0,
     schedule: resolveSchedule(keywords, now),
   };
 }

@@ -71,6 +71,7 @@ export async function launchRankCheckRun(
     prisma.project.findUnique({
       select: {
         domain: true,
+        restoreAlteredSerpResults: true,
         defaults: { select: { serpDepth: true, serpStopOnMatch: true } },
       },
       where: { id: input.project.id },
@@ -96,8 +97,12 @@ export async function launchRankCheckRun(
       isRunnableKeyword(row, activeLocationIds) &&
       (input.retry ? true : !runSelectionKeywordHeld(row, input.trigger)),
   );
+  const rankQuoteInput = {
+    ...input,
+    restoreAlteredSerpResults: project.restoreAlteredSerpResults,
+  };
   const estimate = connections[0]
-    ? await quoteRunRows(executable, project.defaults?.serpDepth, input, connections[0])
+    ? await quoteRunRows(executable, project.defaults?.serpDepth, rankQuoteInput, connections[0])
     : {
         native: { providerId: null, unit: null, quantity: null, unknownTargets: 0 },
         costCents: null,
@@ -124,6 +129,7 @@ export async function launchRankCheckRun(
         domain: project.domain,
         rows: executable,
         stopOnMatch: resolveSerpStopOnMatch(project.defaults?.serpStopOnMatch),
+        restoreAlteredSerpResults: project.restoreAlteredSerpResults,
         depths: estimate.targets.map((target) => target.depth),
         provider: connections[0] ?? null,
         measurementPolicy,
@@ -189,7 +195,7 @@ export async function launchRankCheckRun(
         const estimate = await quoteRunRows(
           executable,
           currentProject.defaults?.serpDepth,
-          input,
+          { ...input, restoreAlteredSerpResults: currentProject.restoreAlteredSerpResults },
           currentConnection,
           tx,
         );
@@ -209,6 +215,7 @@ export async function launchRankCheckRun(
               domain: currentProject.domain,
               rows: executable,
               stopOnMatch: resolveSerpStopOnMatch(currentProject.defaults?.serpStopOnMatch),
+              restoreAlteredSerpResults: currentProject.restoreAlteredSerpResults,
               depths: estimate.targets.map((target) => target.depth),
               provider: currentConnection,
               measurementPolicy: currentPolicy,

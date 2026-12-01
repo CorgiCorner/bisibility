@@ -1,6 +1,12 @@
 import { registerErrorReportSink } from "@/lib/observability/error-reporting";
 import { isInjectedScriptEvent } from "@/lib/observability/injected-script-event";
 import { sentryNextBuildIdentity } from "@/lib/observability/next-build-identity";
+import {
+  scrubBreadcrumb,
+  scrubErrorEvent,
+  scrubSpan,
+  scrubTransactionEvent,
+} from "@/lib/observability/telemetry-url-scrub";
 import type * as Sentry from "@sentry/nextjs";
 
 function parseSampleRate(value: string | undefined, fallback: number) {
@@ -33,7 +39,11 @@ async function initializeSentry() {
     environment: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT || process.env.NODE_ENV,
     ...sentryNextBuildIdentity("browser"),
     sendDefaultPii: false,
-    beforeSend: (event) => (isInjectedScriptEvent(event) ? null : event),
+    beforeSend: (event) => (isInjectedScriptEvent(event) ? null : scrubErrorEvent(event)),
+    // URL fragments and token-shaped query values never leave the browser in a report.
+    beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
+    beforeSendTransaction: (event) => scrubTransactionEvent(event),
+    beforeSendSpan: (span) => scrubSpan(span),
     tracesSampleRate: parseSampleRate(
       process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
       process.env.NODE_ENV === "production" ? 0.05 : 1,

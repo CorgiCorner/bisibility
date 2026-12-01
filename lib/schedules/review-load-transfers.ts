@@ -7,6 +7,7 @@ import {
   providerForPolicy,
   type ReviewCadence,
   rankUnitCents,
+  readRestoreAlteredSerpResults,
 } from "./review-cost";
 import {
   asCadence,
@@ -49,6 +50,7 @@ export async function loadTransfer(
   const depth = resolveSerpDepth(defaults?.serpDepth);
   const timezone = defaults?.timezone ?? "UTC";
   const provider = await projectSerpProviderId(client, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(client, projectId);
   const marketChange = change.op === "market-reactivate";
   const source = !marketChange
     ? await client.checkSchedule.findFirst({
@@ -114,6 +116,7 @@ export async function loadTransfer(
           rankUnitCents(
             resolveSerpDepth(cadence?.serpDepth ?? depth),
             providerForPolicy(policy, provider),
+            restoreAlteredSerpResults,
           ),
         );
       return {

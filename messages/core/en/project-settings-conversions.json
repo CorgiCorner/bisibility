@@ -17,6 +17,7 @@
       "syncNow": "Sync now",
       "syncing": "Syncing...",
       "syncError": "The source could not be synced.",
+      "syncActivation": "Syncing this source needs a paid plan. Activate a paid plan to sync it. Data already imported stays available.",
       "confirmTitle": "Change the primary conversion source?",
       "confirmBody": "Charts will use {source} as the default view. Existing data stays, and a note is added so a jump has a reason.",
       "confirmAction": "Change primary source",

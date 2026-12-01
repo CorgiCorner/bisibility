@@ -49,6 +49,7 @@ export function SavedViewsControl({
   savedViews,
 }: Readonly<SavedViewsControlProps>) {
   const t = useTranslations("projectRankTracker.keywordImport.management.savedViews");
+  const toolbar = useTranslations("projectRankTracker.list.toolbar");
   const sharedErrors = useSharedErrorMessages();
   const router = useRouter();
   const { showToast } = useToast();
@@ -102,7 +103,9 @@ export function SavedViewsControl({
         <span className="flex shrink-0 text-fg-muted">
           <BookmarkSimple weight="regular" aria-hidden size={15} />
         </span>
-        <span className="min-w-0 truncate text-fg">{activeView?.name ?? t("allKeywords")}</span>
+        <span className="min-w-0 truncate text-fg">
+          {toolbar("viewName", { name: activeView?.name ?? t("allKeywords") })}
+        </span>
         <CaretDown aria-hidden className="shrink-0 text-fg-muted" size={11} weight="regular" />
       </button>
       <Menu

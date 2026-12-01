@@ -65,9 +65,12 @@ describe("CopyButton", () => {
         finish = resolve;
       }),
     );
-    render(<CopyButton label="Copy request" text="Audit example.com" showLabel />);
+    render(
+      <CopyButton label="Copy request" text="Audit example.com" showLabel variant="outline" />,
+    );
     const button = screen.getByRole("button", { name: "Copy request" });
     expect(button).toHaveTextContent("Copy");
+    expect(button.style.getPropertyValue("--control-color")).toBe("");
     await act(async () => {
       fireEvent.click(button);
     });
@@ -76,6 +79,7 @@ describe("CopyButton", () => {
       finish();
     });
     expect(button).toHaveTextContent("Copied!");
+    expect(button.style.getPropertyValue("--control-color")).toBe("var(--green)");
     expect(mocks.writeText).toHaveBeenCalledWith("Audit example.com");
   });
 

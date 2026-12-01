@@ -32,7 +32,7 @@ describe("aggregateProviderReferenceUsage", () => {
         provider: "dataforseo",
         providerLabel: "DataForSEO",
         rateBasis: "live_depth",
-        referenceCostCents: 2.4,
+        referenceCostCents: 3,
         referenceCostKnown: true,
       },
     ]);

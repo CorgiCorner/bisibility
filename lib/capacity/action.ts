@@ -1,4 +1,5 @@
 import {
+  ACTIVATION_REQUIRED_DETAIL,
   isOperationAccessDeniedError,
   OperationAccessDeniedError,
 } from "@/lib/operations/access-error";
@@ -8,7 +9,7 @@ import { publishCapacityNotice } from "./notice-store";
 export type CapacityFailure = {
   ok: false;
   capacityFailure: {
-    code: "plan_limit_reached" | "subscription_required";
+    code: "plan_limit_reached" | "subscription_required" | "activation_required";
     message: string;
     details?: CapacityLimitDetails;
   };
@@ -21,7 +22,9 @@ function isCapacityFailure(value: unknown): value is CapacityFailure {
     !!failure &&
     typeof failure === "object" &&
     "code" in failure &&
-    (failure.code === "plan_limit_reached" || failure.code === "subscription_required")
+    (failure.code === "plan_limit_reached" ||
+      failure.code === "subscription_required" ||
+      failure.code === "activation_required")
   );
 }
 
@@ -40,6 +43,11 @@ export async function withCapacityFailure<T>(run: () => Promise<T>): Promise<T |
       return {
         ok: false,
         capacityFailure: { code: error.code, message: error.message, details: error.toJSON() },
+      };
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return {
+        ok: false,
+        capacityFailure: { code: error.reason, message: ACTIVATION_REQUIRED_DETAIL },
       };
     if (isOperationAccessDeniedError(error) && error.subscriptionRequired)
       return {
@@ -73,7 +81,11 @@ export function capacityActionServer<A extends unknown[], T>(
     if (isCapacityFailure(result)) {
       const failure = result.capacityFailure;
       if (failure.details) throw new CapacityLimitError(failure.details, failure.message);
-      throw new OperationAccessDeniedError({ subscriptionRequired: true });
+      throw new OperationAccessDeniedError({
+        ...(failure.code === "activation_required"
+          ? { reason: failure.code }
+          : { subscriptionRequired: true }),
+      });
     }
     return result as T;
   };

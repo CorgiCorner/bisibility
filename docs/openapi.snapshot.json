@@ -85,6 +85,44 @@
         "required": ["analytics", "decided_at", "source", "version"],
         "type": "object"
       },
+      "ActivationRequiredProblem": {
+        "properties": {
+          "code": {
+            "const": "activation_required",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "docs_url": {
+            "type": "string"
+          },
+          "errors": {},
+          "instance": {
+            "type": "string"
+          },
+          "status": {
+            "const": 403,
+            "type": "integer"
+          },
+          "subscriptionRequired": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "const": "https://bisibility.com/problems/activation-required",
+            "type": "string"
+          }
+        },
+        "required": ["type", "title", "status", "detail", "instance", "docs_url", "code"],
+        "type": "object"
+      },
       "AlertRule": {
         "anyOf": [
           {
@@ -6846,11 +6884,36 @@
                     "type": "number",
                     "x-bisibility-money": "usd_number"
                   },
+                  "fixed_surcharge_cents": {
+                    "minimum": 0,
+                    "type": "number",
+                    "x-bisibility-money": "usd_cents"
+                  },
+                  "fixed_surcharge_usd": {
+                    "minimum": 0,
+                    "type": "number",
+                    "x-bisibility-money": "usd_number"
+                  },
                   "key": {
                     "type": "string"
                   },
                   "label": {
                     "type": "string"
+                  },
+                  "max_reads": {
+                    "maximum": 2,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "max_top_100_check_cost_cents": {
+                    "minimum": 0,
+                    "type": "number",
+                    "x-bisibility-money": "usd_cents"
+                  },
+                  "max_top_100_check_cost_usd": {
+                    "minimum": 0,
+                    "type": "number",
+                    "x-bisibility-money": "usd_number"
                   },
                   "short_label": {
                     "type": "string"
@@ -6882,8 +6945,13 @@
                 "required": [
                   "additional_page_cost_cents",
                   "additional_page_cost_usd",
+                  "fixed_surcharge_cents",
+                  "fixed_surcharge_usd",
                   "key",
                   "label",
+                  "max_reads",
+                  "max_top_100_check_cost_cents",
+                  "max_top_100_check_cost_usd",
                   "short_label",
                   "top_100_check_cost_cents",
                   "top_100_check_cost_usd",
@@ -12389,6 +12457,7 @@
           "reason": {
             "enum": [
               "operation_access_denied",
+              "activation_required",
               "payment_admission",
               "provider_connection_changed",
               "usage_persistence",
@@ -22962,7 +23031,8 @@
                       "budget_changed",
                       "budget_exhausted",
                       "budget_unavailable",
-                      "access_denied"
+                      "access_denied",
+                      "activation_required"
                     ],
                     "type": "string",
                     "x-bisibility-enum": "open",
@@ -23062,7 +23132,8 @@
                   "budget_changed",
                   "budget_exhausted",
                   "budget_unavailable",
-                  "access_denied"
+                  "access_denied",
+                  "activation_required"
                 ],
                 "type": "string",
                 "x-bisibility-enum": "open",
@@ -37396,6 +37467,11 @@
                         "enum": ["any", "completed", "failed", "not_checked", "running"],
                         "type": "string"
                       },
+                      "measurement_result": {
+                        "default": "any",
+                        "enum": ["any", "not_found", "unmeasured"],
+                        "type": "string"
+                      },
                       "position": {
                         "default": [],
                         "items": {
@@ -37404,6 +37480,11 @@
                         },
                         "maxItems": 4,
                         "type": "array"
+                      },
+                      "schedule": {
+                        "default": "any",
+                        "enum": ["any", "manual", "automatic", "paused"],
+                        "type": "string"
                       },
                       "serp": {
                         "default": [],
@@ -37460,7 +37541,9 @@
                       "contains",
                       "intents",
                       "last_check",
+                      "measurement_result",
                       "position",
+                      "schedule",
                       "serp",
                       "tags",
                       "topics",
@@ -37611,6 +37694,11 @@
                         "enum": ["any", "completed", "failed", "not_checked", "running"],
                         "type": "string"
                       },
+                      "measurement_result": {
+                        "default": "any",
+                        "enum": ["any", "not_found", "unmeasured"],
+                        "type": "string"
+                      },
                       "position": {
                         "default": [],
                         "items": {
@@ -37619,6 +37707,11 @@
                         },
                         "maxItems": 4,
                         "type": "array"
+                      },
+                      "schedule": {
+                        "default": "any",
+                        "enum": ["any", "manual", "automatic", "paused"],
+                        "type": "string"
                       },
                       "serp": {
                         "default": [],
@@ -37675,7 +37768,9 @@
                       "contains",
                       "intents",
                       "last_check",
+                      "measurement_result",
                       "position",
+                      "schedule",
                       "serp",
                       "tags",
                       "topics",
@@ -47467,6 +47562,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -47475,14 +47573,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -48830,6 +48928,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -48838,14 +48939,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -49387,6 +49488,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -49395,14 +49499,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -54992,6 +55096,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -55000,14 +55107,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -55202,6 +55309,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -55210,14 +55320,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -58336,6 +58446,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -58344,14 +58457,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project role or token scope denied, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Project role or token scope denied, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -59598,6 +59711,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -59606,14 +59722,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -59777,6 +59893,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -59785,14 +59904,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -59970,6 +60089,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -59978,14 +60100,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -60158,6 +60280,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -60166,14 +60291,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -60346,6 +60471,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -60354,14 +60482,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -61424,6 +61552,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -61432,14 +61563,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -61718,6 +61849,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -61726,14 +61860,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -63114,6 +63248,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -63122,14 +63259,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -66752,22 +66889,22 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/CapacityLimitProblem"
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
                     },
                     {
                       "$ref": "#/components/schemas/Problem"
                     }
                   ],
-                  "x-bisibility-name": "ForbiddenProblem",
+                  "x-bisibility-name": "ActivationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["capacityLimit", "problem"],
+                    "cases": ["activationRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden; capacity denials use plan_limit_reached"
+            "description": "Forbidden, or activation_required: activate a paid plan"
           },
           "404": {
             "content": {
@@ -66958,6 +67095,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -66966,14 +67106,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -67578,22 +67718,22 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/CapacityLimitProblem"
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
                     },
                     {
                       "$ref": "#/components/schemas/Problem"
                     }
                   ],
-                  "x-bisibility-name": "ForbiddenProblem",
+                  "x-bisibility-name": "ActivationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["capacityLimit", "problem"],
+                    "cases": ["activationRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden; capacity denials use plan_limit_reached"
+            "description": "Forbidden, or activation_required: activate a paid plan"
           },
           "404": {
             "content": {
@@ -71350,6 +71490,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -71358,14 +71501,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project role or token scope denied, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Project role or token scope denied, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -73787,6 +73930,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -73795,14 +73941,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project membership or credential scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -77176,11 +77322,24 @@
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Problem"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "ActivationForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["activationRequired", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
                 }
               }
             },
-            "description": "Project membership or credential scope denied"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan"
           },
           "404": {
             "content": {
@@ -77690,6 +77849,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -77698,14 +77860,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project membership or credential scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -78371,6 +78533,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -78379,14 +78544,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project membership or credential scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -79389,6 +79554,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -79397,14 +79565,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project membership or credential scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -79969,6 +80137,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -79977,14 +80148,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project membership or credential scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -80710,11 +80881,24 @@
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Problem"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "ActivationForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["activationRequired", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
                 }
               }
             },
-            "description": "Project membership or credential scope denied"
+            "description": "Project membership or credential scope denied, or activation_required: activate a paid plan"
           },
           "404": {
             "content": {
@@ -82723,6 +82907,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -82731,14 +82918,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or `byok_required`: the account runs paid provider work only on its own provider keys and none serves this request, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -84051,6 +84238,11 @@
                                         ],
                                         "type": "string"
                                       },
+                                      "measurement_result": {
+                                        "default": "any",
+                                        "enum": ["any", "not_found", "unmeasured"],
+                                        "type": "string"
+                                      },
                                       "position": {
                                         "default": [],
                                         "items": {
@@ -84059,6 +84251,11 @@
                                         },
                                         "maxItems": 4,
                                         "type": "array"
+                                      },
+                                      "schedule": {
+                                        "default": "any",
+                                        "enum": ["any", "manual", "automatic", "paused"],
+                                        "type": "string"
                                       },
                                       "serp": {
                                         "default": [],
@@ -84122,7 +84319,9 @@
                                       "contains",
                                       "intents",
                                       "last_check",
+                                      "measurement_result",
                                       "position",
+                                      "schedule",
                                       "serp",
                                       "tags",
                                       "topics",
@@ -84279,6 +84478,11 @@
                                         ],
                                         "type": "string"
                                       },
+                                      "measurement_result": {
+                                        "default": "any",
+                                        "enum": ["any", "not_found", "unmeasured"],
+                                        "type": "string"
+                                      },
                                       "position": {
                                         "default": [],
                                         "items": {
@@ -84287,6 +84491,11 @@
                                         },
                                         "maxItems": 4,
                                         "type": "array"
+                                      },
+                                      "schedule": {
+                                        "default": "any",
+                                        "enum": ["any", "manual", "automatic", "paused"],
+                                        "type": "string"
                                       },
                                       "serp": {
                                         "default": [],
@@ -84350,7 +84559,9 @@
                                       "contains",
                                       "intents",
                                       "last_check",
+                                      "measurement_result",
                                       "position",
+                                      "schedule",
                                       "serp",
                                       "tags",
                                       "topics",
@@ -85043,6 +85254,11 @@
                                   "enum": ["any", "completed", "failed", "not_checked", "running"],
                                   "type": "string"
                                 },
+                                "measurement_result": {
+                                  "default": "any",
+                                  "enum": ["any", "not_found", "unmeasured"],
+                                  "type": "string"
+                                },
                                 "position": {
                                   "default": [],
                                   "items": {
@@ -85051,6 +85267,11 @@
                                   },
                                   "maxItems": 4,
                                   "type": "array"
+                                },
+                                "schedule": {
+                                  "default": "any",
+                                  "enum": ["any", "manual", "automatic", "paused"],
+                                  "type": "string"
                                 },
                                 "serp": {
                                   "default": [],
@@ -85114,7 +85335,9 @@
                                 "contains",
                                 "intents",
                                 "last_check",
+                                "measurement_result",
                                 "position",
+                                "schedule",
                                 "serp",
                                 "tags",
                                 "topics",
@@ -85265,6 +85488,11 @@
                                   "enum": ["any", "completed", "failed", "not_checked", "running"],
                                   "type": "string"
                                 },
+                                "measurement_result": {
+                                  "default": "any",
+                                  "enum": ["any", "not_found", "unmeasured"],
+                                  "type": "string"
+                                },
                                 "position": {
                                   "default": [],
                                   "items": {
@@ -85273,6 +85501,11 @@
                                   },
                                   "maxItems": 4,
                                   "type": "array"
+                                },
+                                "schedule": {
+                                  "default": "any",
+                                  "enum": ["any", "manual", "automatic", "paused"],
+                                  "type": "string"
                                 },
                                 "serp": {
                                   "default": [],
@@ -85336,7 +85569,9 @@
                                 "contains",
                                 "intents",
                                 "last_check",
+                                "measurement_result",
                                 "position",
+                                "schedule",
                                 "serp",
                                 "tags",
                                 "topics",
@@ -86345,6 +86580,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -86353,14 +86591,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -86756,6 +86994,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -86764,14 +87005,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Forbidden, or subscription_required: paid access is required for this operation"
+            "description": "Forbidden, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -88810,6 +89051,11 @@
                               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                               "type": "string"
                             },
+                            "details_expired_at": {
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                              "type": "string"
+                            },
                             "limitations": {
                               "items": {
                                 "maxLength": 500,
@@ -89123,6 +89369,9 @@
                                 }
                               ]
                             },
+                            "discovery_limited": {
+                              "type": "boolean"
+                            },
                             "pages_crawled": {
                               "minimum": 0,
                               "type": "integer"
@@ -89130,6 +89379,9 @@
                             "requests": {
                               "minimum": 0,
                               "type": "integer"
+                            },
+                            "resume_expired": {
+                              "type": "boolean"
                             },
                             "started_at": {
                               "anyOf": [
@@ -89219,6 +89471,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
                       "$ref": "#/components/schemas/SubscriptionRequiredProblem"
                     },
                     {
@@ -89227,14 +89482,14 @@
                   ],
                   "x-bisibility-name": "PaidOperationForbiddenProblem",
                   "x-bisibility-union": {
-                    "cases": ["subscriptionRequired", "problem"],
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
                     "style": "tagged",
                     "tag": "type"
                   }
                 }
               }
             },
-            "description": "Project role or token scope denied, or subscription_required: paid access is required for this operation"
+            "description": "Project role or token scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -89390,6 +89645,11 @@
                               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                               "type": "string"
                             },
+                            "details_expired_at": {
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                              "type": "string"
+                            },
                             "limitations": {
                               "items": {
                                 "maxLength": 500,
@@ -89703,6 +89963,9 @@
                                 }
                               ]
                             },
+                            "discovery_limited": {
+                              "type": "boolean"
+                            },
                             "pages_crawled": {
                               "minimum": 0,
                               "type": "integer"
@@ -89710,6 +89973,9 @@
                             "requests": {
                               "minimum": 0,
                               "type": "integer"
+                            },
+                            "resume_expired": {
+                              "type": "boolean"
                             },
                             "started_at": {
                               "anyOf": [
@@ -89951,6 +90217,9 @@
                             }
                           ]
                         },
+                        "discovery_limited": {
+                          "type": "boolean"
+                        },
                         "pages_crawled": {
                           "minimum": 0,
                           "type": "integer"
@@ -89958,6 +90227,9 @@
                         "requests": {
                           "minimum": 0,
                           "type": "integer"
+                        },
+                        "resume_expired": {
+                          "type": "boolean"
                         },
                         "started_at": {
                           "anyOf": [
@@ -90561,6 +90833,9 @@
                             }
                           ]
                         },
+                        "discovery_limited": {
+                          "type": "boolean"
+                        },
                         "pages_crawled": {
                           "minimum": 0,
                           "type": "integer"
@@ -90568,6 +90843,9 @@
                         "requests": {
                           "minimum": 0,
                           "type": "integer"
+                        },
+                        "resume_expired": {
+                          "type": "boolean"
                         },
                         "started_at": {
                           "anyOf": [
@@ -90650,11 +90928,27 @@
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Problem"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SubscriptionRequiredProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "PaidOperationForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["activationRequired", "subscriptionRequired", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
                 }
               }
             },
-            "description": "Project role or token scope denied"
+            "description": "Project role or token scope denied, or activation_required: activate a paid plan, or subscription_required: paid access is required for this operation"
           },
           "404": {
             "content": {
@@ -90791,6 +91085,9 @@
                             }
                           ]
                         },
+                        "discovery_limited": {
+                          "type": "boolean"
+                        },
                         "pages_crawled": {
                           "minimum": 0,
                           "type": "integer"
@@ -90798,6 +91095,9 @@
                         "requests": {
                           "minimum": 0,
                           "type": "integer"
+                        },
+                        "resume_expired": {
+                          "type": "boolean"
                         },
                         "started_at": {
                           "anyOf": [

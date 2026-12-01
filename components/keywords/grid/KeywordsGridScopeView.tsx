@@ -1,7 +1,5 @@
 "use client";
 
-import { KeywordsScopeControls } from "@/components/keywords/KeywordsScopeControls";
-import type { ReactNode } from "react";
 import { pickGridProps } from "./keywords-grid-projection";
 import type { KeywordsGridProps } from "./keywords-grid-types";
 import { SavedViewsControl } from "./SavedViewsControl";
@@ -16,26 +14,11 @@ const savedViewProps = [
   "projectId",
   "savedViews",
 ] as const;
-const scopeProps = ["lens", "locationOptions", "onQueryNavigation", "query"] as const;
-type Props = Pick<Parameters<typeof SavedViewsControl>[0], (typeof savedViewProps)[number]> &
-  Pick<Parameters<typeof KeywordsScopeControls>[0], (typeof scopeProps)[number]> & {
-    createSavedViewAction: KeywordsGridProps["createSavedViewAction"];
-    deleteSavedViewAction: KeywordsGridProps["deleteSavedViewAction"];
-    keywordsPath: string;
-  };
+type Props = Pick<Parameters<typeof SavedViewsControl>[0], (typeof savedViewProps)[number]> & {
+  createSavedViewAction: KeywordsGridProps["createSavedViewAction"];
+  deleteSavedViewAction: KeywordsGridProps["deleteSavedViewAction"];
+};
 
-export function KeywordsGridScopeView(props: Readonly<Props>): {
-  control: ReactNode;
-  savedView: ReactNode;
-} {
-  return {
-    control: (
-      <KeywordsScopeControls
-        {...pickGridProps(props, scopeProps)}
-        basePath={props.keywordsPath}
-        viewId={props.activeViewId}
-      />
-    ),
-    savedView: <SavedViewsControl {...pickGridProps(props, savedViewProps)} />,
-  };
+export function KeywordsGridScopeView(props: Readonly<Props>) {
+  return <SavedViewsControl {...pickGridProps(props, savedViewProps)} />;
 }

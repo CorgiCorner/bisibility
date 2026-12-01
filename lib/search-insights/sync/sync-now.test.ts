@@ -1,7 +1,26 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { SYNC_NOW_COOLDOWN_MS } from "@/lib/search-insights/constants";
 import { requestSearchInsightsSync } from "@/lib/search-insights/sync/sync-now";
 import { dateFromFrozenNow, FROZEN_NOW } from "@/tests/clock";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   audit: vi.fn(),
@@ -48,6 +67,18 @@ describe("requestSearchInsightsSync", () => {
   });
 
   afterEach(() => vi.unstubAllEnvs());
+
+  it("refuses a request without request access and without writing or publishing intent", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(requestSearchInsightsSync(input)).resolves.toEqual({
+      status: "activation_required",
+    });
+    expect(mocks.prisma.searchAnalyticsImport.upsert).toHaveBeenCalledTimes(0);
+    expect(mocks.publishWorkerIntent).toHaveBeenCalledTimes(0);
+    access.mockRestore();
+  });
 
   it("reports an empty state when the project has no readable property", async () => {
     mocks.resolveConnection.mockResolvedValue(null);

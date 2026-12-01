@@ -1,5 +1,11 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { listSitemapMonitors, updateSitemapMonitor } from "./monitors";
+
+const requestAccess = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccessInTransaction: requestAccess,
+}));
 
 const mocks = vi.hoisted(() => ({
   prisma: {
@@ -29,6 +35,7 @@ const project = {
 describe("sitemap monitor core", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    requestAccess.mockReset();
     mocks.prisma.project.findFirst.mockResolvedValue(project);
     mocks.prisma.project.findUniqueOrThrow.mockResolvedValue(project);
     mocks.prisma.$transaction.mockImplementation((callback) => callback(mocks.prisma));
@@ -50,7 +57,7 @@ describe("sitemap monitor core", () => {
     ]);
   });
 
-  it("writes the pause and legacy flag and audits before and after", async () => {
+  it("writes the pause, touches the project timestamp and audits before and after", async () => {
     const result = await updateSitemapMonitor({
       actor,
       auditActorId: null,
@@ -63,7 +70,7 @@ describe("sitemap monitor core", () => {
       data: { actorId: null, kind: "sitemap_fetch", projectId: "project_1" },
     });
     expect(mocks.prisma.project.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { sitemapMonitoringEnabled: false } }),
+      expect.objectContaining({ data: { updatedAt: expect.any(Date) } }),
     );
     expect(mocks.writeAudit).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -74,6 +81,27 @@ describe("sitemap monitor core", () => {
       }),
       mocks.prisma,
     );
+  });
+
+  it("refuses to resume a paused monitor without request access but still allows pausing it", async () => {
+    const context = { actor, monitorId: projectPublicId, projectId: projectPublicId };
+    const paused = { ...project, syncPauses: [{ kind: "sitemap_fetch" }] };
+    mocks.prisma.project.findUniqueOrThrow.mockResolvedValue(paused);
+    requestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(updateSitemapMonitor({ ...context, enabled: true })).rejects.toMatchObject({
+      reason: "activation_required",
+    });
+    expect(requestAccess).toHaveBeenCalledExactlyOnceWith(mocks.prisma, project.id);
+    expect(mocks.prisma.projectSyncPause.deleteMany).toHaveBeenCalledTimes(0);
+    expect(mocks.prisma.project.update).toHaveBeenCalledTimes(0);
+    expect(mocks.writeAudit).toHaveBeenCalledTimes(0);
+    mocks.prisma.project.findUniqueOrThrow.mockResolvedValue(project);
+    await expect(updateSitemapMonitor({ ...context, enabled: false })).resolves.toMatchObject({
+      enabled: false,
+    });
+    expect(requestAccess).toHaveBeenCalledTimes(1);
   });
 
   it("rejects a monitor id that is not the scoped project", async () => {

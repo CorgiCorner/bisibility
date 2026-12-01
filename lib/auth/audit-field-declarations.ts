@@ -178,6 +178,8 @@ declare(["cost_item.end"], {
   before: strings("endedOn", "id"),
 });
 declare(["cost_item.delete"], { before: strings("id", "name") });
+// biome-ignore format: compact declaration keeps this module under the project line cap.
+declare(["settings.altered_results.update"], { after: f.booleans("restoreAlteredSerpResults"), before: f.booleans("restoreAlteredSerpResults") });
 declare(["settings.experimental_modules.update"], {
   after: { enabledExperimentalModules: list("string") },
   before: { enabledExperimentalModules: list("string") },

@@ -13,6 +13,7 @@ import { validateMcpPublicIds } from "./public-id-input";
 import { dispatchRankRunTool } from "./rank-run-tools";
 import { dispatchResearchWorkspaceTool } from "./research-workspace-tools";
 import { dispatchMcpRestCall, type McpApiAuthorization, type RestCall } from "./rest-call";
+import { scheduleToolScope } from "./schedule-tool-scope";
 import { dispatchSessionProfile } from "./session-profile";
 import { addKeywordsBody, body, query } from "./tool-arguments";
 import type { JsonObject } from "./types";
@@ -246,5 +247,10 @@ export async function dispatchMcpTool(
 ) {
   if (internalMcpToolName(name) === "getSessionProfile")
     return dispatchSessionProfile(authorization);
+  const scheduleScope = scheduleToolScope(name, input);
+  if (scheduleScope)
+    return import("./schedule-tools").then(({ dispatchScheduleTool }) =>
+      dispatchScheduleTool(name, input, authorization),
+    );
   return dispatchMcpRestCall(mcpToolRestCall(name, input), authorization, clientHeader);
 }

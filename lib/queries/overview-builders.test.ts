@@ -487,15 +487,17 @@ describe("overview builders", () => {
     expect(shallow.find((item) => item.id === "visibility")?.value).toEqual(expect.any(Number));
   });
 
-  it("keeps failed first-check KPIs actionable without a display fallback", () => {
-    const kpis = buildKpis(
-      [snapshotFor(keyword("failed", [check(null, { status: "failed" })]))],
-      1,
-      0,
-    );
+  it("shares one run across the failed first-check KPIs and keeps legacy failure text", () => {
+    const snapshots = [snapshotFor(keyword("failed", [check(null, { status: "failed" })]))];
+    const runPublicId = "rcr_abcdefghijklmnopqrstuvwx";
+    const kpis = buildKpis(snapshots, 1, 0, undefined, runPublicId);
 
-    expect(kpis.filter((item) => item.delta.kind === "firstCheckFailed")).toHaveLength(3);
-    expect(kpis.filter((item) => item.deltaAction === "check_runs")).toHaveLength(3);
+    const failed = kpis.filter((item) => item.delta.kind === "firstCheckFailed");
+    expect(failed.map((item) => item.id)).toEqual(["averagePosition", "inTop10", "visibility"]);
+    expect(failed.map((item) => item.delta)).toEqual(
+      Array.from({ length: 3 }, () => ({ kind: "firstCheckFailed", runPublicId })),
+    );
+    expect(buildKpis(snapshots, 1, 0)[0].delta).toEqual({ kind: "firstCheckFailed" });
 
     const pending = buildKpis([snapshotFor(keyword("pending"))], 1, 0);
     expect(pending.filter((item) => item.delta.kind === "awaitingFirstCheck")).toHaveLength(3);

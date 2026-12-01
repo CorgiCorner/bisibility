@@ -5,6 +5,7 @@ import { ProviderUsageCard } from "@/components/settings/usage/ProviderUsageCard
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { getProjectMeteringUsage } from "@/lib/metering/user-data";
+import type { ProjectUsageViews } from "@/lib/metering/user-views";
 import { readProjectProviderAccessScope } from "@/lib/queries/provider-access-scope";
 import { appPath } from "@/lib/routing/app-path";
 import { OwnUsageDetails, OwnUsagePeriod } from "./OwnUsageDetails";
@@ -13,18 +14,20 @@ import { type BillingConnection, ProviderBillingCard } from "./ProviderBillingCa
 export async function IntegrationUsagePanel({
   projectRef,
   editBudget,
+  metering: preloadedMetering,
   fundingSource,
   connections = [],
 }: Readonly<{
   projectRef: string;
   editBudget: boolean;
+  metering?: ProjectUsageViews;
   fundingSource?: "platform" | "byok";
   connections?: readonly BillingConnection[];
 }>) {
   const [access, runtime, metering] = await Promise.all([
     readProjectProviderAccessScope(projectRef),
     resolveRegionalDocumentLocale(),
-    getProjectMeteringUsage(projectRef),
+    preloadedMetering ?? getProjectMeteringUsage(projectRef),
   ]);
   // A nested boundary replaces its parent's payload, so the settings-card chrome this panel
   // renders inside has to be restated here: SettingsCard reads `projectSettingsShell.card`.

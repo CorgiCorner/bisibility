@@ -28,7 +28,7 @@ function renderDetails(value: FundingOptionView) {
 
 test("renders monthly AI usage and a precise unavailable reason", () => {
   const { rerender } = renderDetails(option({}));
-  expect(screen.getByText("AI credits used this month: $0.03 of $0.10")).toBeVisible();
+  expect(screen.getByText("AI credits used this month: 25 credits of 100 credits")).toBeVisible();
   rerender(
     <NextIntlClientProvider locale="en" messages={messages}>
       <FundingDetails

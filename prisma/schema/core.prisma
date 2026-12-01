@@ -181,6 +181,11 @@ enum CompetitorSource {
   manual
 }
 
+enum SavedKeywordSource {
+  manual
+  agent_suggested
+}
+
 enum CompetitorScopePolicy {
   all_markets
   selected_markets
@@ -235,6 +240,7 @@ model User {
   providerComparisonRuns ProviderComparisonRun[]
   measurementSettingsMutations MeasurementSettingsMutation[]
   scheduleReviewReceipts       ScheduleReviewReceipt[]
+  siteAuditDispatchTurns       SiteAuditDispatchTurn[]
   id                           String                   @id @default(cuid())
   publicId                     String                   @unique
   name                         String
@@ -475,11 +481,20 @@ model OauthClient {
   public                  Boolean?
   type                    String?
   requirePKCE             Boolean?
-  referenceId             String?
-  metadata                Json?
-  refreshTokens           OauthRefreshToken[]
-  accessTokens            OauthAccessToken[]
-  consents                OauthConsent[]
+  referenceId                      String?
+  metadata                         Json?
+  clientDiscoveryId                String?
+  clientCredentialsScopes          String[]              @default([])
+  backchannelLogoutUri             String?
+  backchannelLogoutSessionRequired Boolean?
+  applicationType                  String?
+  jwks                             String?
+  jwksUri                          String?
+  dpopBoundAccessTokens            Boolean               @default(false)
+  refreshTokens                    OauthRefreshToken[]
+  accessTokens                     OauthAccessToken[]
+  consents                         OauthConsent[]
+  clientResources                  OauthClientResource[]
 
   @@index([userId])
   @@map("oauthClient")
@@ -497,14 +512,22 @@ model OauthRefreshToken {
   referenceId  String?
   expiresAt    DateTime
   createdAt    DateTime           @default(now())
-  revoked      DateTime?
-  authTime     DateTime?
-  scopes       String[]
-  accessTokens OauthAccessToken[]
+  revoked                   DateTime?
+  authTime                  DateTime?
+  scopes                    String[]
+  authorizationCodeId       String?
+  resources                 Json?
+  requestedUserInfoClaims   String[]              @default([])
+  rotatedAt                 DateTime?
+  rotationReplayResponse    String?
+  rotationReplayExpiresAt   DateTime?
+  confirmation              Json?
+  accessTokens              OauthAccessToken[]
 
   @@index([clientId])
   @@index([sessionId])
   @@index([userId])
+  @@index([authorizationCodeId])
   @@map("oauthRefreshToken")
 }
 
@@ -518,16 +541,22 @@ model OauthAccessToken {
   userId       String?
   user         User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
   referenceId  String?
-  refreshId    String?
-  refreshToken OauthRefreshToken? @relation(fields: [refreshId], references: [id], onDelete: Cascade)
-  expiresAt    DateTime
-  createdAt    DateTime           @default(now())
-  scopes       String[]
+  refreshId               String?
+  refreshToken            OauthRefreshToken? @relation(fields: [refreshId], references: [id], onDelete: Cascade)
+  expiresAt               DateTime
+  createdAt               DateTime            @default(now())
+  scopes                  String[]
+  authorizationCodeId     String?
+  resources               Json?
+  requestedUserInfoClaims String[]            @default([])
+  revoked                 DateTime?
+  confirmation            Json?
 
   @@index([clientId])
   @@index([sessionId])
   @@index([userId])
   @@index([refreshId])
+  @@index([authorizationCodeId])
   @@map("oauthAccessTokenV2")
 }
 
@@ -537,14 +566,59 @@ model OauthConsent {
   client      OauthClient @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
   userId      String?
   user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId String?
-  scopes      String[]
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  referenceId             String?
+  scopes                  String[]
+  resources               Json?
+  requestedUserInfoClaims String[]    @default([])
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
 
   @@index([clientId])
   @@index([userId])
   @@map("oauthConsentV2")
+}
+
+model OauthResource {
+  id                            String                @id @default(cuid())
+  identifier                    String                @unique
+  name                          String
+  accessTokenTtl                Int?
+  refreshTokenTtl               Int?
+  signingAlgorithm              String?
+  signingKeyId                  String?
+  allowedScopes                 Json?
+  customClaims                  Json?
+  dpopBoundAccessTokensRequired Boolean               @default(false)
+  disabled                      Boolean               @default(false)
+  createdAt                     DateTime?             @default(now())
+  updatedAt                     DateTime?             @updatedAt
+  policyVersion                 Int                   @default(1)
+  metadata                      Json?
+  clients                       OauthClientResource[]
+
+  @@map("oauthResource")
+}
+
+model OauthClientResource {
+  id         String        @id @default(cuid())
+  clientId   String
+  client     OauthClient   @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  resourceId String
+  resource   OauthResource @relation(fields: [resourceId], references: [identifier], onDelete: Cascade)
+  metadata   Json?
+  createdAt  DateTime?     @default(now())
+
+  @@unique([clientId, resourceId])
+  @@index([clientId])
+  @@index([resourceId])
+  @@map("oauthClientResource")
+}
+
+model OauthClientAssertion {
+  id        String   @id
+  expiresAt DateTime
+
+  @@map("oauthClientAssertion")
 }
 
 model Jwks {
@@ -553,6 +627,8 @@ model Jwks {
   privateKey String
   createdAt  DateTime  @default(now())
   expiresAt  DateTime?
+  alg        String?
+  crv        String?
 
   @@map("jwks")
 }
@@ -607,6 +683,8 @@ model Project {
   measurementTargetEpoch BigInt @default(0)
   measurementPolicyEpoch BigInt @default(0)
   measurementPolicyConfig Json?
+  // On: DataForSEO rank tasks ask for the unaltered results page and may read a missing keyword again.
+  restoreAlteredSerpResults Boolean @default(true)
   usageDisplaySettings Json?
   lookupCacheTtlSeconds Int?
   providerUiRevision               BigInt                           @default(0)
@@ -617,7 +695,6 @@ model Project {
   domain                           String?
   brandAliases                     String[]                         @default([])
   brandExcludedNames               String[]                         @default([])
-  domainRatingEnabled              Boolean @default(true)
   domainRatingChecks               DomainRatingCheck[]
   isSample                         Boolean                          @default(false)
   trackingScope                    String                           @default("country")
@@ -683,7 +760,6 @@ model Project {
   auditLogs                        AuditLog[]
   alertRules                       AlertRule[]
   signals                          Signal[]
-  sitemapMonitoringEnabled         Boolean                          @default(true)
   syncPauses                        ProjectSyncPause[]
   sitemapSnapshots                 SitemapSnapshot[]
   pages                            ProjectPage[]
@@ -892,6 +968,7 @@ model SavedKeyword {
   trend          Json?
   variantCount   Int      @default(0)
   sourceSeed     String?
+  source         SavedKeywordSource @default(manual)
   savedAt        DateTime @default(now())
   project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
@@ -1044,10 +1121,9 @@ model CheckSchedule {
   /// Null uses the project provider policy.
   providerPolicy String?
   enabled        Boolean            @default(true)
-  /// A migration-only partial unique index enforces one default per project.
-  isDefault      Boolean            @default(false)
   keywords       Keyword[]
   rankCheckRuns  RankCheckRun[]
+  legacyMeasurementDefault MeasurementLegacyScheduleDefault? @ignore
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
 
@@ -1126,7 +1202,7 @@ model RankCheck {
   attemptCount         Int                  @default(1)
   triggeredAlerts       TriggeredAlert[]
   alertEvaluationIntent AlertEvaluationIntent?
-  queuedTask            QueuedRankCheckTask?
+  queuedTasks           QueuedRankCheckTask[]
   recoveryResult       RankCheckResultEvidence?
   observationRun       ObservationRun?
   createdAt            DateTime             @default(now())
@@ -1367,10 +1443,17 @@ model QueuedRankCheckBatch {
   terminalAt      DateTime?
   expiresAt       DateTime?
   error           String?
+  /// Set on the one batch that repeats checks from a parent batch.
+  parentBatchId   String?
+  /// Prepared by code that quoted a second read. Older rows stay false.
+  secondReadAllowed Boolean @default(false)
+  parentBatch     QueuedRankCheckBatch? @relation("QueuedSecondReadBatch", fields: [parentBatchId], references: [id], onDelete: SetNull)
+  childBatches    QueuedRankCheckBatch[] @relation("QueuedSecondReadBatch")
   tasks           QueuedRankCheckTask[]
   createdAt       DateTime              @default(now())
   updatedAt       DateTime              @updatedAt
 
+  @@index([parentBatchId])
   @@index([projectId, createdAt])
   @@index([runId])
   @@index([state, expiresAt])
@@ -1386,8 +1469,14 @@ model QueuedRankCheckTask {
   batch                     QueuedRankCheckBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
   keywordId                 String
   keyword                   Keyword              @relation(fields: [keywordId], references: [id], onDelete: Cascade)
-  rankCheckId               String               @unique
+  rankCheckId               String
   rankCheck                 RankCheck            @relation(fields: [rankCheckId], references: [id], onDelete: Cascade)
+  /// 1 is the first provider task for the check. 2 is its single repeat.
+  readOrdinal               Int                  @default(1) @db.SmallInt
+  /// The first-read task this repeat belongs to. Null on the first read.
+  firstReadTaskId           String?
+  /// First-read result held until the repeat is collected or skipped.
+  readSnapshot              Json?
   providerTaskId            String?              @unique
   providerTag               String?
   meteringContext           Json?
@@ -1402,7 +1491,8 @@ model QueuedRankCheckTask {
   createdAt                 DateTime             @default(now())
   updatedAt                 DateTime             @updatedAt
 
-  @@unique([batchId, keywordId])
+  @@unique([rankCheckId, readOrdinal])
+  @@unique([batchId, keywordId, readOrdinal])
   @@index([batchId, state])
   @@index([keywordId, state])
   @@map("queued_rank_check_tasks")
@@ -2894,6 +2984,7 @@ model ProjectContext {
 model AgentReport {
   modelPlaygroundRun ModelPlaygroundRun?
   siteAuditRun SiteAuditRun?
+  siteAuditRetention SiteAuditRetention?
   shareLinkReports AgentReportShareLinkReport[]
   cacheReuseUntil DateTime?
   id          String   @id @default(cuid())
@@ -3014,6 +3105,15 @@ model InspectionPropertyQuota {
   dailyStoppedUntil DateTime?
 
   @@map("inspection_property_quotas")
+}
+
+/// Historical measurement-definition projection. Rows are created by the retirement migration.
+model MeasurementLegacyScheduleDefault {
+  scheduleId String        @id
+  schedule   CheckSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@ignore
+  @@map("measurement_legacy_schedule_defaults")
 }
 
 model ProjectSyncPause {

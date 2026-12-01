@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { withPreDataMigrations } from "../deploy/pre-data-migrations.ts";
 import { verifyMigrationDiff } from "./migration-diff.mjs";
 import { verifySavedKeywordMarketMigration } from "./saved-keyword-market-migration-postgres.ts";
 import { verifyWelcomeIntentMigration } from "./welcome-intent-migration-postgres.ts";
@@ -131,6 +132,8 @@ async function runScopedMigrationContract(env, runCommand) {
     DIRECT_URL: withSchema(directUrl, "public"),
   };
 
+  // Exercise recovery after a schema-only replay as well as a staged bootstrap.
+  runCommand("npx", ["prisma", "migrate", "deploy"], sentinelEnv);
   runCommand("npm", ["run", "db:migrate"], sentinelEnv);
   runCommand("npm", ["run", "db:migrate"], configuredEnv);
   runCommand("npm", ["run", "db:migrate"], configuredEnv);
@@ -167,6 +170,16 @@ async function runScopedMigrationContract(env, runCommand) {
   );
   runCommand("npm", ["run", "test:rank-check-run-launch-postgres"], configuredEnv);
   runCommand("npm", ["run", "test:data-migration-runner-postgres"], configuredEnv);
+  // Exercise the original keyword schedule data migration on its pre-contract schema.
+  await withOwnedMigrationSchema(env, (historicalEnv) =>
+    withPreDataMigrations(fileURLToPath(new URL("../../", import.meta.url)), async (path) => {
+      runCommand("npx", ["prisma", "migrate", "deploy"], {
+        ...historicalEnv,
+        BISIBILITY_MIGRATIONS_PATH: path,
+      });
+      runCommand("npm", ["run", "test:data-migration-runner-postgres", "--", "--keyword-schedule-import"], historicalEnv);
+    }),
+  );
   runCommand("npm", ["run", "test:baseline-catalog"], configuredEnv);
 }
 

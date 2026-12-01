@@ -8,6 +8,7 @@ import {
   filterFlatOptions,
   filterGroupedGroups,
   MenuSearchField,
+  MenuSelectFooter,
   type MenuSelectInput,
   menuSelectHeaderClass,
   menuSelectInputClass,
@@ -28,12 +29,14 @@ export { menuSelectPaperStyle, menuSelectTriggerClass } from "@/components/ui/me
 
 type MenuSelectBaseProps = {
   analytics?: { control: AnalyticsControlId };
+  ariaBusy?: boolean;
   ariaDescribedBy?: string;
   ariaInvalid?: boolean;
   ariaLabel: string;
   compact?: boolean;
   disabled?: boolean;
   emptyMessage?: string;
+  id?: string;
   /** Off for options a remote source already narrowed to the search text; the list shows them as given. */
   filterOptions?: boolean;
   leadingIcon?: ReactNode;
@@ -64,12 +67,14 @@ export type MenuSelectProps = MenuSelectBaseProps & MenuSelectInput;
 
 export function MenuSelect({
   analytics,
+  ariaBusy,
   ariaDescribedBy,
   ariaInvalid,
   ariaLabel,
   compact = false,
   disabled,
   emptyMessage,
+  id,
   filterOptions = true,
   leadingIcon,
   leadingLabel,
@@ -159,6 +164,7 @@ export function MenuSelect({
 
   const triggerButton = (
     <button
+      aria-busy={ariaBusy || undefined}
       aria-describedby={ariaDescribedBy}
       aria-expanded={open}
       aria-haspopup="menu"
@@ -175,6 +181,7 @@ export function MenuSelect({
       )}
       disabled={disabled}
       data-state={open ? "open" : "closed"}
+      id={id}
       onClick={(event) => openMenu(event.currentTarget)}
       type="button"
     >
@@ -286,9 +293,7 @@ export function MenuSelect({
                 option={option}
               />
             ))}
-        {menuFooter ? (
-          <div className="sticky -bottom-1.5 bg-bg-elev pt-1.5">{menuFooter}</div>
-        ) : null}
+        <MenuSelectFooter>{menuFooter}</MenuSelectFooter>
       </Menu>
     </>
   );

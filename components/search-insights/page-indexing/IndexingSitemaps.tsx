@@ -1,18 +1,20 @@
 "use client";
 
 import { SearchInsightsRowsCard } from "@/components/search-insights/SearchInsightsRowsCard";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import { InlineCallout } from "@/components/ui/InlineCallout";
 import { useToast } from "@/components/ui/toast-context";
 import type {
   IndexingBackgroundRun,
+  ReadSitemapsAction,
   SitemapSnapshot,
   StoredSitemap,
 } from "@/lib/search-index/ui-model";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { useRef, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { groupSitemaps } from "./history-presentation";
 import { IndexingSitemapChecks } from "./IndexingSitemapChecks";
 import { IndexingPath, IndexingTable } from "./IndexingTable";
@@ -26,7 +28,7 @@ export function IndexingSitemaps({
   backgroundRun,
   onRead,
 }: Readonly<{
-  onRead?: () => Promise<{ status: "ok" | "rate_limited" | "error" }>;
+  onRead?: () => ReturnType<ReadSitemapsAction>;
   rows?: StoredSitemap[];
   snapshot?: SitemapSnapshot;
   backgroundRun?: IndexingBackgroundRun;
@@ -35,13 +37,18 @@ export function IndexingSitemaps({
   const [reading, startRead] = useTransition();
   const { showToast } = useToast();
   const inFlight = useRef(false);
+  // A refused read stays refused until the plan changes, so the button is not offered again.
+  const [activationRefused, setActivationRefused] = useState(false);
   const read = () => {
-    if (!onRead || inFlight.current) return;
+    if (!onRead || inFlight.current || activationRefused) return;
     inFlight.current = true;
     startRead(async () => {
       try {
         const result = await onRead();
-        if (result.status !== "ok")
+        if (result.status === "activation_required") {
+          setActivationRefused(true);
+          showToast(t("sitemapReadActivationRequired"), { severity: "info" });
+        } else if (result.status !== "ok")
           showToast(
             t(result.status === "rate_limited" ? "sitemapReadRateLimited" : "sitemapReadFailed"),
             { severity: result.status === "rate_limited" ? "info" : "error" },
@@ -178,9 +185,18 @@ export function IndexingSitemaps({
         title={t("sitemaps")}
         headerEnd={
           onRead ? (
-            <Button loading={reading} size="xs" variant="secondary" onClick={read}>
-              {t(snapshot?.readAt ? "refreshSitemaps" : "readSitemaps")}
-            </Button>
+            <span className="flex flex-wrap items-center gap-2">
+              {activationRefused ? <ActivationAction size="xs" /> : null}
+              <Button
+                disabled={activationRefused}
+                loading={reading}
+                size="xs"
+                variant="secondary"
+                onClick={read}
+              >
+                {t(snapshot?.readAt ? "refreshSitemaps" : "readSitemaps")}
+              </Button>
+            </span>
           ) : undefined
         }
         caption={

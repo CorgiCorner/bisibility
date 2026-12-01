@@ -45,6 +45,32 @@ describe("legacy full-cohort Top3 reuses retained report authority", () => {
     ).toEqual({ topThreeCount: 1, currentVisibility: 50 });
     expect(result.policy.metric).toEqual(legacyReportOptions().policyAt(legacyAsOf).metric);
     expect(m.checks.mock.calls[0][0].where.keyword).toEqual({ projectId: legacyProject.id });
+    expect(m.itemCount).not.toHaveBeenCalled();
+  });
+  it("finishes the retained check count before counting items for the competitor read", async () => {
+    const queries: string[] = [];
+    m.count.mockImplementationOnce(async () => {
+      await Promise.resolve();
+      queries.push("check count finished");
+      return 2;
+    });
+    m.itemCount.mockImplementationOnce(async () => {
+      queries.push("item count started");
+      return 2;
+    });
+    m.checks.mockResolvedValue([legacyDbCheck(keywords[0], 1), legacyDbCheck(keywords[1], 8, 1)]);
+
+    const result = await readLegacyOverviewQuality(db, scope, keywords, {
+      now: legacyAsOf,
+      horizon: 10,
+      includeItems: true,
+      report: legacyReportOptions(),
+    });
+
+    expect(queries).toEqual(["check count finished", "item count started"]);
+    expect(m.count).toHaveBeenCalledOnce();
+    expect(m.itemCount).toHaveBeenCalledOnce();
+    expect(result.targets).toHaveLength(2);
   });
   it("retains the current observation after a newer failed execution without making failure a measurement", async () => {
     m.count.mockResolvedValue(3);

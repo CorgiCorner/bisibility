@@ -1,6 +1,7 @@
 export type JsonObject = Record<string, unknown>;
 
 export type McpToolDefinition = {
+  _meta?: JsonObject;
   annotations: {
     destructiveHint: boolean;
     openWorldHint: boolean;

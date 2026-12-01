@@ -13,6 +13,8 @@
     "locationCode": "Location code",
     "languageCode": "Language code",
     "prompt": "Your question",
+    "creditCostCap": "Spending limit (Credits)",
+    "creditCostCapInvalid": "Enter a multiple of 10 credits from 0 to 10,000.",
     "costCap": "Spending limit (USD)",
     "validation": "Check your brand name, website, question and spending limit.",
     "estimateCost": "Check the price",
@@ -120,12 +122,12 @@
     "enginesMode": "Engines",
     "modelsMode": "Models",
     "aiEngines": "AI engines",
-    "engineModeHint": "Paid with Bisibility Credits. Each engine uses the model shown below its name. Check the price to see the most you can be charged.",
+    "engineModeHint": "Paid with Bisibility Credits. Each engine uses the model shown below its name. The price is an estimate; the final charge is settled later and can be higher or lower.",
     "engineChatGpt": "ChatGPT",
     "engineClaude": "Claude",
     "engineGemini": "Gemini",
     "enginePerplexity": "Perplexity",
-    "engineWebSearchHint": "The maximum price includes web search. The country choice applies to ChatGPT. Perplexity always searches the web.",
+    "engineWebSearchHint": "The estimate includes web search. The country choice applies to ChatGPT. Perplexity always searches the web.",
     "advanced": "Advanced",
     "chooseModels": "Choose specific models instead",
     "useEngines": "Choose AI engines",
@@ -191,6 +193,7 @@
       "usageDetails": "Usage and cost details",
       "apiResponse": "API response",
       "settings": "Settings",
+      "settingsTitle": "Model settings",
       "scrollAnswers": "Answers by model, scroll sideways",
       "trackedScope": "Order of first mention among tracked brands",
       "unknown": "Unknown",
@@ -246,10 +249,11 @@
       "workspaceMismatch": "The observed workspace differs from the requested workspace.",
       "routingViolation": "The reported provider is outside the allowed set. Answer and usage evidence retained.",
       "workspaceId": "Workspace ID",
+      "workspaceBadge": "BYOK",
       "allowedProviders": "Allowed providers",
       "workspaceInvalid": "Use a Workspace ID starting with wrkspc_ and 1 to 64 letters or numbers.",
       "allowedProvidersInvalid": "Use 1 to 16 unique, supported provider slugs.",
-      "workspaceHint": "Needed only when the key is not tied to one workspace. A key tied to a workspace cannot switch.",
+      "workspaceHint": "Chooses where Anthropic runs your requests. Required only if your key has no assigned workspace.",
       "allowedProvidersHint": "Optional comma-separated provider slugs. Leave blank for gateway choice. This controls provider eligibility, with failover inside the set.",
       "reportSavedHint": "Already saved automatically. Open the full report.",
       "reportPendingHint": "Report will be saved when the run finishes",
@@ -313,7 +317,10 @@
       "noRetainedSources": "No source links were saved for this answer.",
       "costEstimate": "Estimated cost",
       "addModel": "Add model",
-      "promptLabel": "Your prompt"
-    }
+      "promptLabel": "Your prompt",
+      "promptRequired": "Enter a prompt.",
+      "promptCounter": "{chars, number}/{charLimit, number} · {bytes, number}/{byteLimit, number} B"
+    },
+    "activationRequired": "Activate a paid plan to run this action."
   }
 }

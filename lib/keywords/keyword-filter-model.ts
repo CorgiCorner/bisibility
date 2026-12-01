@@ -4,6 +4,10 @@ import type { KeywordRow } from "@/lib/queries/keywords";
 export type PositionBucketId = "top3" | "top10" | "11-50" | "51-100";
 export type ChangeFilter = "any" | "up" | "down" | "new" | "lost";
 export type LastCheckFilter = "any" | "completed" | "failed" | "not_checked" | "running";
+export const measurementResultFilters = ["any", "not_found", "unmeasured"] as const;
+export const scheduleFilters = ["any", "manual", "automatic", "paused"] as const;
+export type MeasurementResultFilter = (typeof measurementResultFilters)[number];
+export type ScheduleFilter = (typeof scheduleFilters)[number];
 
 export type KeywordFilters = {
   position: PositionBucketId[];
@@ -16,6 +20,8 @@ export type KeywordFilters = {
   intents: string[];
   serp: string[];
   lastCheck: LastCheckFilter;
+  measurementResult: MeasurementResultFilter;
+  schedule: ScheduleFilter;
   wrongUrl: boolean;
   urlChanged: boolean;
   /** Latest completed check stored an AI Overview block. */
@@ -32,7 +38,9 @@ export const emptyKeywordFilters: KeywordFilters = {
   contains: "",
   intents: [],
   lastCheck: "any",
+  measurementResult: "any",
   position: [],
+  schedule: "any",
   serp: [],
   tags: [],
   topics: [],
@@ -147,6 +155,7 @@ export function applyKeywordFilters(rows: KeywordRow[], filters: KeywordFilters)
       (!filters.position.length ||
         filters.position.some((bucket) => inPositionBucket(row.position, bucket))) &&
       matchesChange(row, filters.change) &&
+      matchesKeywordSchedule(row.schedule.frequency, filters.schedule) &&
       volume >= filters.volMin &&
       (filters.volMax >= 50 || volume <= filters.volMax) &&
       (!contains || row.keyword.toLowerCase().includes(contains)) &&
@@ -170,6 +179,14 @@ export function applyKeywordFilters(rows: KeywordRow[], filters: KeywordFilters)
       (!filters.aiOverviewShown || row.aiOverviewShown === true)
     );
   });
+}
+
+export function matchesKeywordSchedule(
+  frequency: KeywordRow["schedule"]["frequency"],
+  filter: ScheduleFilter = "any",
+) {
+  const state = frequency === "manual" || frequency === "paused" ? frequency : "automatic";
+  return filter === "any" || state === filter;
 }
 
 export function getFilterChips(filters: KeywordFilters): KeywordFilterChip[] {
@@ -201,6 +218,8 @@ export function getFilterChips(filters: KeywordFilters): KeywordFilterChip[] {
   if (filters.lastCheck !== "any") {
     chips.push({ key: "lastCheck" });
   }
+  if (filters.measurementResult !== "any") chips.push({ key: "measurementResult" });
+  if (filters.schedule !== "any") chips.push({ key: "schedule" });
   if (filters.wrongUrl) {
     chips.push({ key: "wrongUrl" });
   }
@@ -241,6 +260,9 @@ export function removeFilterChip(filters: KeywordFilters, key: string): KeywordF
   }
   if (key === "lastCheck") {
     return { ...filters, lastCheck: reset.lastCheck };
+  }
+  if (key === "measurementResult" || key === "schedule") {
+    return { ...filters, [key]: reset[key] };
   }
   if (key === "wrongUrl") {
     return { ...filters, wrongUrl: reset.wrongUrl };

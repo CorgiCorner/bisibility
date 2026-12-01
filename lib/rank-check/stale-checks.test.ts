@@ -132,7 +132,7 @@ describe("markStaleRunningChecks", () => {
       take: 100,
       where: {
         checkedAt: { lt: cutoff },
-        queuedTask: null,
+        queuedTasks: { none: {} },
         status: "running",
       },
     });

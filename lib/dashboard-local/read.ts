@@ -65,10 +65,9 @@ async function readChecks(
 ) {
   const where = { keyword: { projectId }, keywordId: { in: ids }, createdAt: { lte: asOf } };
   const itemWhere = { observationRun: { projectId, rankCheck: where } };
-  const [checkCount, itemCount] = await Promise.all([
-    tx.rankCheck.count({ where }),
-    tx.observationItem.count({ where: itemWhere }),
-  ]);
+  // Both counts share one transaction connection.
+  const checkCount = await tx.rankCheck.count({ where });
+  const itemCount = await tx.observationItem.count({ where: itemWhere });
   if (checkCount > limits.maxChecks || itemCount > limits.maxItems)
     throw new RankReportCapacityError();
   const checks = await tx.rankCheck.findMany({

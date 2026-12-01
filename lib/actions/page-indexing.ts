@@ -1,6 +1,8 @@
 "use server";
 import { recordAppAction } from "@/lib/activity/app-mutation";
 import { consume } from "@/lib/api/ratelimit";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess, withRequestAccessScope } from "@/lib/operations/access-extension";
 import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { searchConsolePath } from "@/lib/routing/app-path";
@@ -44,6 +46,8 @@ export async function inspectPageIndexingUrls(input: unknown): Promise<Inspectio
               : "failure",
     }));
   } catch (error) {
+    if (isActivationRequiredError(error))
+      return urls.map((url) => ({ url, status: "failure", reason: "activation_required" }));
     if (error instanceof GscPropertyUrlError)
       return urls.map((url) => ({ url, status: "outside" }));
     // Provider details can contain sensitive transport context; expose only catalog keys.
@@ -72,20 +76,25 @@ export async function exportNotIndexedUrls(input: unknown) {
 
 export async function readPageIndexingSitemaps(
   input: unknown,
-): Promise<{ status: "ok" | "rate_limited" | "error" }> {
+): Promise<{ status: "ok" | "rate_limited" | "error" | "activation_required" }> {
   const { projectId } = z.object({ projectId: projectRef }).parse(input);
   const { project } = await requireReadableProject(projectId);
   try {
-    const rate = await consume({
-      prefix: "search-index:sitemap-read",
-      bucketKey: project.id,
-      limit: 1,
-      windowSeconds: 60,
+    // The early gate keeps a refused read off the rate bucket; the service gate reuses it.
+    return await withRequestAccessScope(async () => {
+      await assertRequestAccess(project.id);
+      const rate = await consume({
+        prefix: "search-index:sitemap-read",
+        bucketKey: project.id,
+        limit: 1,
+        windowSeconds: 60,
+      });
+      if (!rate.success) return { status: "rate_limited" as const };
+      await readProjectSitemaps(project.id);
+      return { status: "ok" as const };
     });
-    if (!rate.success) return { status: "rate_limited" };
-    await readProjectSitemaps(project.id);
-    return { status: "ok" };
   } catch (error) {
+    if (isActivationRequiredError(error)) return { status: "activation_required" };
     console.error("[search-index] sitemap read failed", {
       ...errorLogFields(error),
       projectId: project.id,

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
-export function useMediaQuery(query: string) {
+export function useMediaQuery(query: string, serverMatches = false) {
   const subscribe = useCallback(
     (notify: () => void) => {
       if (typeof window.matchMedia !== "function") return () => undefined;
@@ -14,5 +14,5 @@ export function useMediaQuery(query: string) {
     () => typeof window.matchMedia === "function" && window.matchMedia(query).matches,
     [query],
   );
-  return useSyncExternalStore(subscribe, snapshot, () => false);
+  return useSyncExternalStore(subscribe, snapshot, () => serverMatches);
 }

@@ -147,6 +147,7 @@ function connectionCostPerCheck(
   observedAverageCents: number | null,
   serpDepth: SerpDepth,
   rateContexts: ProviderRateContextMap,
+  restoreAlteredSerpResults?: boolean,
 ) {
   const rateCents = estimatedRankCheckCostCents(
     connection.provider,
@@ -155,6 +156,7 @@ function connectionCostPerCheck(
       connection.costPerCheckCents,
     rateContexts.get(providerRateContextKey(connection.id, "rank_check")) ??
       LIST_PROVIDER_RATE_CONTEXT,
+    { restoreAlteredSerpResults },
   );
   if (rateCents !== null) return `$${centsToDollars(rateCents).toFixed(4)}`;
   return observedAverageCents !== null && observedAverageCents > 0
@@ -253,6 +255,7 @@ export function settingsConnectionUsage(
   rateContexts: ProviderRateContextMap,
   availability: ReadonlyMap<string, ProviderAvailabilityData | null> = new Map(),
   sourceUsage: readonly ConnectionSourceUsageInput[] = [],
+  restoreAlteredSerpResults?: boolean,
 ): ProviderConnectionUsageData[] {
   const primaryConnectionId = primaryProviderConnection(connections, "serp")?.id ?? null;
   return connections
@@ -270,7 +273,13 @@ export function settingsConnectionUsage(
       return {
         ...(availableAtProvider == null ? {} : { availableAtProvider }),
         connectionId: requiredConnectionPublicId(connection.publicId),
-        costPerCheck: connectionCostPerCheck(connection, averageCostCents, serpDepth, rateContexts),
+        costPerCheck: connectionCostPerCheck(
+          connection,
+          averageCostCents,
+          serpDepth,
+          rateContexts,
+          restoreAlteredSerpResults,
+        ),
         features: connectionFeatures(connection, checks, primaryConnectionId, sourceUsage),
         primary: connection.id === primaryConnectionId,
         provider:

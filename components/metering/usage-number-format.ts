@@ -1,3 +1,8 @@
+import {
+  centsToCreditMillis,
+  formatCreditBalance,
+  formatCreditPrice,
+} from "@/lib/format/credit-count";
 import type { Figure } from "@usagekit/views";
 
 export type UsagePresentationOptions = {
@@ -47,15 +52,14 @@ export function createUsageNumberFormat(locale: string, options: UsagePresentati
     if (value.certainty === "unknown" || !/^-?\d+(?:\.\d+)?$/.test(value.text)) return null;
     const sourceText = isZeroFigure(value) ? "0" : value.text;
     const credits = isCreditUnit(value.unit);
-    const money = isMoneyUnit(value.unit) && !credits;
+    if (credits) return formatCreditPrice(centsToCreditMillis(sourceText), locale, false);
+    const money = isMoneyUnit(value.unit);
     const currency = value.currency ?? "USD";
-    const digits = credits
-      ? 4
-      : money
-        ? moneyDigits
-        : ["units", "requests", "paid_attempts"].includes(value.unit)
-          ? 0
-          : quantityDigits;
+    const digits = money
+      ? moneyDigits
+      : ["units", "requests", "paid_attempts"].includes(value.unit)
+        ? 0
+        : quantityDigits;
     const roundingMode = value.certainty === "estimated" ? "floor" : "halfExpand";
     const key = `${money ? "money" : "quantity"}:${money && currencyDisplay ? currency : "decimal"}:${digits}:${roundingMode}`;
     let formatter = formatters.get(key);
@@ -84,14 +88,26 @@ export function createUsageNumberFormat(locale: string, options: UsagePresentati
       money && currencyDisplay && value.unit !== "USD" ? majorUnits(sourceText) : sourceText,
     );
   };
+  const budgetFigure = (value: UsagePresentationFigure) => {
+    const text = figure(value);
+    return text === null
+      ? null
+      : `${value.certainty === "estimated" && !isCreditUnit(value.unit) && !isZeroFigure(value) ? "≈ " : ""}${text}`;
+  };
   return {
     figure,
-    budgetFigure: (value: UsagePresentationFigure) => {
-      const text = figure(value);
-      return text === null
-        ? null
-        : `${value.certainty === "estimated" && !isZeroFigure(value) ? "≈ " : ""}${text}`;
-    },
+    budgetFigure,
+    /** Headroom: Credits round down like a balance, so no unspendable credit is promised. */
+    remainingFigure: (value: UsagePresentationFigure) =>
+      isCreditUnit(value.unit) &&
+      value.certainty !== "unknown" &&
+      /^-?\d+(?:\.\d+)?$/.test(value.text)
+        ? formatCreditBalance(
+            centsToCreditMillis(isZeroFigure(value) ? "0" : value.text),
+            locale,
+            false,
+          )
+        : budgetFigure(value),
     showCurrency: (unit: string) => currencyDisplay && isMoneyUnit(unit) && !isCreditUnit(unit),
   };
 }

@@ -4,6 +4,7 @@ import {
   CancellationScope,
   continueAsNew,
   isCancellation,
+  patched,
   proxyActivities,
   sleep,
   workflowInfo,
@@ -25,6 +26,13 @@ import type {
   QueuedBatchProgress,
   QueuedRankCheckWorkflowInput,
 } from "./queued-rank-check-contract";
+import {
+  finishQueuedSecondRead,
+  heldReadProgress,
+  QUEUED_SECOND_READ_PATCH,
+  queuedContinuation,
+  queuedSecondReadAllowed,
+} from "./queued-second-read-workflow";
 
 const POLLS_PER_RUN = 20;
 const USAGE_SETTLEMENT_RESUMES = 8;
@@ -61,6 +69,7 @@ type ResultActivities = {
   persistReadyQueuedRankCheckTasksActivity(input: {
     batchId: string;
     deadlineAt: string;
+    secondRead?: boolean;
   }): Promise<QueuedBatchProgress>;
 };
 
@@ -150,9 +159,38 @@ function cleanupCancelledInspection(batchId: string) {
     }),
   );
 }
-
 export async function queuedRankCheckBatchWorkflow(
   input: QueuedRankCheckWorkflowInput,
+): Promise<QueuedBatchProgress> {
+  const patchOn = patched(QUEUED_SECOND_READ_PATCH);
+  let batchId = input.batchId ?? workflowInfo().workflowId;
+  let allowSecondRead = false;
+  const progress = await runQueuedRankCheckBatch(
+    input,
+    patchOn,
+    (id) => {
+      batchId = id;
+    },
+    (allow) => {
+      allowSecondRead = allow;
+    },
+  );
+  return finishQueuedSecondRead(
+    input,
+    progress,
+    allowSecondRead,
+    (child) => {
+      return runQueuedRankCheckBatch(child, false);
+    },
+    batchId,
+  );
+}
+
+async function runQueuedRankCheckBatch(
+  input: QueuedRankCheckWorkflowInput,
+  patchOn: boolean,
+  onBatch?: (batchId: string) => void,
+  onAllow?: (allow: boolean) => void,
 ): Promise<QueuedBatchProgress> {
   const info = workflowInfo();
   const batchId = input.batchId ?? info.workflowId;
@@ -165,6 +203,9 @@ export async function queuedRankCheckBatchWorkflow(
     batchId,
     workflowRunId: info.runId,
   });
+  onBatch?.(prepared.batchId);
+  const allowSecondRead = queuedSecondReadAllowed(patchOn, input, prepared);
+  onAllow?.(allowSecondRead);
   if (prepared.persisted === false) {
     return { completed: 0, failed: 0, pending: 0, state: "deferred" };
   }
@@ -234,31 +275,24 @@ export async function queuedRankCheckBatchWorkflow(
       deadlineReached = queueExpired(startedAt, prepared.maxQueueAgeSeconds);
       if (deadlineReached) continue;
       if (inspection.ready > 0) {
-        const progress = await persistReadyQueuedRankCheckTasksActivity({
-          batchId: prepared.batchId,
-          deadlineAt,
-        });
+        const progress = await persistReadyQueuedRankCheckTasksActivity(
+          allowSecondRead
+            ? { batchId: prepared.batchId, deadlineAt, secondRead: true }
+            : { batchId: prepared.batchId, deadlineAt },
+        );
         if (progress.pending === 0) return progress;
         deadlineReached = queueExpired(startedAt, prepared.maxQueueAgeSeconds);
         if (deadlineReached) continue;
       } else if (inspection.pending === 0 && inspection.ambiguous === 0) {
-        return {
-          completed: inspection.terminal,
-          failed: 0,
-          pending: 0,
-          state: inspection.state,
-        };
+        return heldReadProgress(inspection);
       }
     }
 
     polls += 1;
     if (polls > 0 && polls % POLLS_PER_RUN === 0) {
-      return continueAsNew<typeof queuedRankCheckBatchWorkflow>({
-        ...input,
-        batchId: prepared.batchId,
-        polls,
-        startedAt,
-      });
+      return continueAsNew<typeof queuedRankCheckBatchWorkflow>(
+        queuedContinuation(input, prepared.batchId, polls, startedAt, allowSecondRead),
+      );
     }
     await sleep(`${prepared.pollIntervalSeconds} seconds`);
   }

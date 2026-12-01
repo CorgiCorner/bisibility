@@ -9,6 +9,7 @@ import { createCrawlStore, urlHash } from "@/lib/site-audit/pages-store";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
 import { Worker } from "@temporalio/worker";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { siteAuditTaskQueue } from "./deployment-config";
 
 describe.runIf(process.env.SITE_AUDIT_TEMPORAL_TEST === "1")(
   "site audit owned Temporal fixture",
@@ -21,7 +22,7 @@ describe.runIf(process.env.SITE_AUDIT_TEMPORAL_TEST === "1")(
 
     beforeAll(async () => {
       vi.useRealTimers();
-      fixture = await closeoutPostgresFixture({ schemaOnly: true });
+      fixture = await closeoutPostgresFixture();
       server = createServer((request, response) => {
         const path = request.url ?? "/";
         requests.push(path);
@@ -92,7 +93,7 @@ describe.runIf(process.env.SITE_AUDIT_TEMPORAL_TEST === "1")(
           },
         },
       });
-      const taskQueue = `site-audit-fixture-${randomUUID()}`;
+      const taskQueue = siteAuditTaskQueue(`fixture-${randomUUID()}`);
       const activities = {
         crawlSiteAuditBatchActivity: async () =>
           crawlSiteAuditBatch(run.id, {

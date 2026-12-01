@@ -11,7 +11,7 @@ import {
   ProviderRatePanel,
 } from "@/components/usagekit/provider-rate-editor";
 import { useProviderAction, useProviderConnection, useProviderConnections } from "@usagekit/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 type ConnectionRatePanelProps = {
@@ -85,6 +85,7 @@ function BoundRatePanel({
   readOnlyRates: boolean;
 }) {
   const labels = useRateLabels();
+  const locale = useLocale();
   const feedbackLabels = useFeedbackLabels();
   const status = useProviderUiStatus();
   const action = useProviderAction();
@@ -109,6 +110,7 @@ function BoundRatePanel({
       key={`${connectionId}:${editorSource ?? "loading"}`}
       connectionId={connectionId}
       labels={labels}
+      locale={locale}
       feedbackLabels={feedbackLabels}
       canEdit={!readOnlyRates}
       onReload={() => {

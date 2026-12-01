@@ -1,4 +1,23 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   findMany: vi.fn(),
@@ -35,6 +54,32 @@ describe("GA4 key events configuration cache", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.update.mockResolvedValue(undefined);
+  });
+
+  it("skips a key-event refresh without request access and keeps processing the next project", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.findMany.mockResolvedValue([{ id: "free_project" }, { id: "project_1" }]);
+    mocks.resolveConnection.mockResolvedValue({
+      credentials: input.credentials,
+      property: input.property,
+    });
+    mocks.readConfigured.mockResolvedValue(true);
+    await cacheGa4KeyEventsConfigurationsForAllProjects(input.now);
+    expect(mocks.readConfigured).toHaveBeenCalledTimes(1);
+    expect(mocks.update).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        where: {
+          projectId_property_source: {
+            projectId: "project_1",
+            property: input.property,
+            source: "ga4",
+          },
+        },
+      }),
+    );
+    access.mockRestore();
   });
 
   it("stores a known configuration with the check timestamp", async () => {

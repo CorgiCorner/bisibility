@@ -31,13 +31,11 @@ export default async function ProjectLayout({
   const { project } = await params;
   const access = await resolveProjectAccess(project);
   const actor = await getQueryActor();
-  // One indexed lookup: the visit hook mounts only for an open challenge window.
-  const [usageDisplay, upgradeIssues, challengeTimeZone] = await Promise.all([
-    readProjectUsageDisplaySettings(access.publicId, actor),
+  const shell = Promise.all([
     listSchedulerUpgradeIssues(access.publicId),
+    // The visit hook mounts only for an open challenge window.
     readChallengeVisitTimeZone(actor.id, access.projectId).catch(() => null),
-  ]);
-  const content = await renderProjectDataSourceExtension(
+  ]).then(([upgradeIssues, challengeTimeZone]) => (
     <WorkspaceShell
       activeProjectId={access.projectId}
       context={context}
@@ -54,9 +52,12 @@ export default async function ProjectLayout({
         />
       ) : null}
       {children}
-    </WorkspaceShell>,
-    access.publicId,
-  );
+    </WorkspaceShell>
+  ));
+  const [usageDisplay, content] = await Promise.all([
+    readProjectUsageDisplaySettings(access.publicId, actor),
+    renderProjectDataSourceExtension(shell, access.publicId),
+  ]);
 
   return (
     // The project level, wrapping the SHELL and not just the page. The chrome - header, rail,

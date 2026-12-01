@@ -354,8 +354,8 @@ describe("historical GoTo repair PostgreSQL", () => {
 
   it("skips incomplete retained evidence without restoring a miss", async () => {
     const check = await seed("incomplete", "failed");
-    const task = await prisma.queuedRankCheckTask.findUniqueOrThrow({
-      where: { rankCheckId: check.id },
+    const task = await prisma.queuedRankCheckTask.findFirstOrThrow({
+      where: { rankCheckId: check.id, readOrdinal: 1 },
     });
     await prisma.providerPartialEvidence.create({
       data: {

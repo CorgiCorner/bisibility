@@ -1,12 +1,14 @@
 import { ActionNotice } from "@/components/integrations/ConnectDrawerControls";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import type { ProviderTestResult } from "@/lib/integrations/types";
 import { useTranslations } from "next-intl";
 import type { Notice } from "./ConnectDrawerSchema";
+import type { ProviderSyncResult } from "./useProviderTrafficSync";
 
 type Props = {
   disconnectNotice: Notice | null;
   neverSynced: boolean;
-  syncResult: ProviderTestResult | null;
+  syncResult: ProviderSyncResult | null;
   testResult: ProviderTestResult | null;
 };
 
@@ -52,6 +54,11 @@ export function ProviderCardFeedback({
           label={syncResult.ok ? t("trafficFinished") : t("trafficFailed")}
           result={syncResult}
         />
+      ) : null}
+      {syncResult?.activationRequired ? (
+        <div className="mt-2">
+          <ActivationAction />
+        </div>
       ) : null}
     </>
   );

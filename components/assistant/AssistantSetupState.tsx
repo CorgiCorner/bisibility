@@ -3,17 +3,20 @@
 import { Button } from "@/components/ui/Button";
 import { appPath } from "@/lib/routing/app-path";
 import { ChatCircleDotsIcon } from "@phosphor-icons/react/dist/csr/ChatCircleDots";
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
 import { useTranslations } from "next-intl";
 
 /** Configuration guidance replaces a composer that cannot accept a question yet. */
 export function AssistantSetupState({
   project,
   canManage = false,
+  hasConnectedProvider = false,
   checking,
   onCheck,
 }: Readonly<{
   project: string;
   canManage?: boolean;
+  hasConnectedProvider?: boolean;
   checking: boolean;
   onCheck: () => void;
 }>) {
@@ -21,9 +24,12 @@ export function AssistantSetupState({
   const providers = appPath(project, "providers");
   const steps = [
     {
-      title: t("connectTitle"),
-      description: t(canManage ? "connectDescription" : "memberConnectDescription"),
-      action: (
+      completed: hasConnectedProvider,
+      title: t(hasConnectedProvider ? "providerConnected" : "connectTitle"),
+      description: hasConnectedProvider
+        ? null
+        : t(canManage ? "connectDescription" : "memberConnectDescription"),
+      action: hasConnectedProvider ? null : (
         <Button href={`${providers}#assistant-funding`} size="input" variant="outline">
           {t("connectAction")}
         </Button>
@@ -72,11 +78,17 @@ export function AssistantSetupState({
                 aria-hidden
                 className="grid size-7 place-items-center rounded-full bg-bg-sunken text-ui-caption font-semibold"
               >
-                {index + 1}
+                {step.completed ? (
+                  <CheckIcon className="text-green-text" size={16} weight="regular" />
+                ) : (
+                  index + 1
+                )}
               </span>
               <div className="grid min-w-0 justify-items-start gap-2">
                 <h4 className="m-0 text-ui-body font-semibold">{step.title}</h4>
-                <p className="m-0 text-ui-caption text-fg-muted">{step.description}</p>
+                {step.description ? (
+                  <p className="m-0 text-ui-caption text-fg-muted">{step.description}</p>
+                ) : null}
                 {step.action}
               </div>
             </li>

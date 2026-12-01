@@ -1,5 +1,6 @@
 "use client";
 import { useSessionSpend } from "@/components/cost-estimate/SessionSpendProvider";
+import { ResearchResultsToolbar } from "@/components/research-history/ResearchResultsToolbar";
 import { ProviderAccessEmptyState } from "@/components/ui/ProviderAccessEmptyState";
 import { ProviderAccessGate } from "@/components/ui/ProviderAccessGate";
 import type { ResearchKeywordsActionInput } from "@/lib/actions/keyword-research";
@@ -139,9 +140,6 @@ export function ResearchWorkspace({
     activeTab && hasProvider && void reviewDeeperResearch(activeTab, reviewRun, setResultLimit);
   return (
     <section className="grid min-w-0 grid-cols-1 gap-4">
-      <div className="flex justify-end">
-        <KeywordResearchHistoryButton onStored={openStoredSearch} projectId={context.project.id} />
-      </div>
       <ProviderAccessGate
         blocked={!hasProvider}
         showNotice={hasResults}
@@ -211,6 +209,23 @@ export function ResearchWorkspace({
         </div>
       </ProviderAccessGate>
       <ResearchPaymentReview review={paymentReview} />
+      <ResearchResultsToolbar
+        history={
+          <KeywordResearchHistoryButton
+            onStored={openStoredSearch}
+            projectId={context.project.id}
+          />
+        }
+      >
+        {tabs.length > 1 ? (
+          <ResearchSeedTabs
+            activeId={activeTab?.id}
+            onChange={setActiveTabId}
+            onClose={closeTab}
+            tabs={tabs}
+          />
+        ) : null}
+      </ResearchResultsToolbar>
       {!hasProvider && !hasResults ? (
         <ProviderAccessEmptyState
           href={appPath(context.project.id, "providers")}
@@ -232,12 +247,6 @@ export function ResearchWorkspace({
           }
         />
       ) : null}
-      <ResearchSeedTabs
-        activeId={activeTab?.id}
-        onChange={setActiveTabId}
-        onClose={closeTab}
-        tabs={tabs}
-      />
       {!researching && activeTab?.outcome.ok && activeTab.outcome.rows.length > 0 ? (
         <ResearchResults
           costContext={costContext}

@@ -5,6 +5,18 @@ import { composerCopy } from "./model-playground-composer-copy.test-support";
 import { renderNative as render } from "./model-playground-render.test-support";
 
 describe("native composer DOM", () => {
+  it("asks for a prompt when the field is cleared", async () => {
+    render();
+    const user = userEvent.setup();
+    const prompt = screen.getByRole("textbox", { name: "Your prompt" });
+    await user.clear(prompt);
+    expect(await screen.findByText("Enter a prompt.")).toBeVisible();
+    expect(prompt).toHaveAccessibleDescription("Enter a prompt.");
+    expect(screen.getByRole("button", { name: "Run" })).toBeDisabled();
+    await user.type(prompt, "Compare the models.");
+    await waitFor(() => expect(screen.queryByText("Enter a prompt.")).toBeNull());
+  });
+
   it("omits the duplicate lead and keys block, shows a free estimate and explicit cost and retention notice", async () => {
     render();
     expect(screen.queryByText(composerCopy.lead)).toBeNull();
@@ -66,7 +78,7 @@ describe("native composer DOM", () => {
     const settings = screen.getAllByRole("button", { name: /^Settings:/ })[0];
     settings.focus();
     await user.keyboard("{Enter}");
-    drawer = screen.getByRole("dialog", { name: "Column settings" });
+    drawer = screen.getByRole("dialog", { name: "Model settings" });
     await user.clear(within(drawer).getByLabelText("Output token limit"));
     await user.type(within(drawer).getByLabelText("Output token limit"), "512");
     within(drawer).getByRole("button", { name: "Save changes" }).focus();
@@ -89,6 +101,20 @@ describe("native composer DOM", () => {
     expect(screen.queryByRole("button", { name: "Manage OpenAI" })).toBeNull();
     expect(screen.getAllByText(composerCopy.readOnly).length).toBeGreaterThan(0);
     expect(launch).not.toHaveBeenCalled();
+  });
+  it("shows the activation copy instead of Run for an account that cannot send requests", async () => {
+    const { launch, preview } = render(false, (fixture) =>
+      Object.assign(fixture, { activationRequired: true }),
+    );
+    expect(screen.getByText("History")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Run" })).toBeDisabled();
+    expect(screen.getAllByText("Activate a paid plan to run this action.").length).toBeGreaterThan(
+      0,
+    );
+    expect(screen.queryByText(composerCopy.readOnly)).toBeNull();
+    expect(screen.queryByRole("button", { name: /retry/i })).toBeNull();
+    expect(launch).not.toHaveBeenCalled();
+    expect(preview).not.toHaveBeenCalled();
   });
   it.each(["planned", "missing"])(
     "blocks an unavailable or missing key (%s) in the form",

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
+import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id";
 import { normalizeResearchKeyword } from "@/lib/keyword-research/context";
@@ -85,40 +86,59 @@ export async function saveSavedKeywordRows(
       volume: row.searchVolume ?? null,
     };
   });
-  const { createdRows, result } = await prisma.$transaction(
-    async (tx) => {
-      const trackedRows = await tx.keyword.findMany({
-        select: { locationRef: { select: { canonicalKey: true } }, text: true },
-        where: { projectId: scope.projectId },
-      });
-      const tracked = new Set(
-        trackedRows.map((row) =>
-          savedKeywordTuple(normalizeResearchKeyword(row.text), row.locationRef.canonicalKey),
-        ),
-      );
-      const saveableRows = candidates.filter(
-        (row) => !tracked.has(savedKeywordTuple(row.normalizedText, row.location)),
-      );
-      if (saveableRows.length === 0) return { createdRows: [], result: { count: 0 } };
+  const save = () =>
+    prisma.$transaction(
+      async (tx) => {
+        const capacity = await prepareResourceCapacity(tx, {
+          projectId: scope.projectId,
+          dimensions: ["savedKeywords"],
+        });
+        const trackedRows = await tx.keyword.findMany({
+          select: { locationRef: { select: { canonicalKey: true } }, text: true },
+          where: { projectId: scope.projectId },
+        });
+        const tracked = new Set(
+          trackedRows.map((row) =>
+            savedKeywordTuple(normalizeResearchKeyword(row.text), row.locationRef.canonicalKey),
+          ),
+        );
+        const saveableRows = candidates.filter(
+          (row) => !tracked.has(savedKeywordTuple(row.normalizedText, row.location)),
+        );
+        if (saveableRows.length === 0) return { createdRows: [], result: { count: 0 } };
 
-      const result = await tx.savedKeyword.createMany({
-        data: saveableRows,
-        skipDuplicates: true,
-      });
-      const createdRows =
-        result.count > 0
-          ? await tx.savedKeyword.findMany({
-              select: { publicId: true },
-              where: {
-                projectId: scope.projectId,
-                publicId: { in: saveableRows.map((row) => row.publicId) },
-              },
-            })
-          : [];
-      return { createdRows, result };
-    },
-    { isolationLevel: "Serializable" },
-  );
+        const result = await tx.savedKeyword.createMany({
+          data: saveableRows,
+          skipDuplicates: true,
+        });
+        await capacity.check();
+        const createdRows =
+          result.count > 0
+            ? await tx.savedKeyword.findMany({
+                select: { publicId: true },
+                where: {
+                  projectId: scope.projectId,
+                  publicId: { in: saveableRows.map((row) => row.publicId) },
+                },
+              })
+            : [];
+        return { createdRows, result };
+      },
+      { isolationLevel: "Serializable" },
+    );
+  // A serializable waiter can retain a snapshot from before the owner lock.
+  // Retry the entire transaction so its deduplication and counts see the winner.
+  let saved: Awaited<ReturnType<typeof save>>;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      saved = await save();
+      break;
+    } catch (error) {
+      if (attempt >= 3 || !(error instanceof Error) || !("code" in error) || error.code !== "P2034")
+        throw error;
+    }
+  }
+  const { createdRows, result } = saved;
   if (result.count > 0) onCommitted?.();
   const createdIds = new Set(createdRows.map((row) => row.publicId));
   const results = candidates.map((row) => ({

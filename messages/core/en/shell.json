@@ -248,10 +248,15 @@
       }
     },
     "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
       "pro": "Pro",
+      "solo": "Solo",
       "trial": "Trial",
       "trialDaysShort": "{days, plural, one {Trial · # day} other {Trial · # days}}",
-      "trialDays": "{days, plural, one {Trial · # day left} other {Trial · # days left}}"
+      "trialDays": "{days, plural, one {Trial · # day left} other {Trial · # days left}}",
+      "free": "Free",
+      "freeTitle": "Free plan. Your setup is saved and no checks run. Activate a paid plan to run them."
     },
     "userMenu": {
       "accountMenu": "Account menu",
@@ -277,7 +282,7 @@
     },
     "market": {
       "add": "Add market",
-      "all": "All markets",
+      "all": "All active markets",
       "count": "{count, plural, =0 {empty} one {# keyword} other {# keywords}}",
       "dialog": "Switch market",
       "empty": "Add your first market to choose where and in which language to track keywords.",
@@ -289,6 +294,7 @@
       "paused": "Paused"
     },
     "header": {
+      "toolbar": "Header controls",
       "changeContext": "Change context",
       "copyRunId": "Copy run ID",
       "gettingStartedProgress": "Get set up, {settled} of {total, plural, one {# step} other {# steps}} complete",
@@ -493,6 +499,9 @@
       "live": "Live",
       "reconnecting": "Reconnecting",
       "connecting": "Connecting"
+    },
+    "activation": {
+      "action": "Activate a plan"
     }
   }
 }

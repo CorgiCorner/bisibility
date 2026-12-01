@@ -16,6 +16,7 @@ import {
   providerAllocationReservation,
   reserveProviderAllocation,
 } from "@/lib/rank-check/runs/launch-preflight";
+import { rankCheckMaxReads } from "@/lib/rank-check/second-read";
 import type { SerpDepth } from "@/lib/serp/constants";
 
 export async function wrapLegacyRankCheck(
@@ -50,6 +51,13 @@ export async function wrapLegacyRankCheck(
       surface: "app",
     });
   }
+  const project =
+    reservation.allocationConnection?.credentialSource === "hosted"
+      ? await tx.project.findUnique({
+          where: { id: reservation.projectId },
+          select: { restoreAlteredSerpResults: true },
+        })
+      : null;
   const rankQuote =
     reservation.allocationConnection?.credentialSource === "hosted"
       ? await quoteDeploymentRankReservations(tx, {
@@ -71,15 +79,20 @@ export async function wrapLegacyRankCheck(
                       reservation.depth,
                       null,
                       LIST_PROVIDER_RATE_CONTEXT,
+                      { restoreAlteredSerpResults: project?.restoreAlteredSerpResults },
                     ),
                 4,
               ),
-              // Depth changes estimated cost; one rank task is one native operation.
               estimatedQuantity: (await deploymentRankUsesNativeUnits(
                 reservation.allocationConnection.provider,
               ))
                 ? String(pagesPerCheck(reservation.depth))
                 : "1.000000",
+              reads: rankCheckMaxReads({
+                provider: reservation.allocationConnection.provider,
+                hosted: true,
+                restoreAlteredSerpResults: project?.restoreAlteredSerpResults,
+              }),
             },
           ],
         })

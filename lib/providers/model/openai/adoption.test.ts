@@ -6,7 +6,13 @@ import {
 } from "@/lib/providers/model/transport.test-support";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openAIModelProvider } from "./adapter";
-import { context, input, observer, plainFixture, searchFixture } from "./adapter.test-support";
+import {
+  context,
+  input,
+  lunaPlainFixture,
+  lunaSearchFixture,
+  observer,
+} from "./adapter.test-support";
 import { evidence, searchCall, source } from "./evidence.test-support";
 
 vi.mock("@/lib/providers/rate-limit", () => ({
@@ -25,7 +31,7 @@ describe("shared result adoption through bounded transport", () => {
   it("requests sources only for search and settles the normalized evidence once", async () => {
     const config = input();
     config.column.settings.search = { mode: "openai_web_search", maxCalls: 1 };
-    const raw = { ...searchFixture(), model: plainFixture().model };
+    const raw = { ...lunaSearchFixture(), model: lunaPlainFixture().model };
     const fence = observer();
     fetchMock.mockResolvedValueOnce(json(JSON.stringify(raw)));
     const result = await openAIModelProvider.generate(context(), config, fence);
@@ -41,7 +47,7 @@ describe("shared result adoption through bounded transport", () => {
   });
 
   it("does not request search evidence when search is off", async () => {
-    fetchMock.mockResolvedValueOnce(json(JSON.stringify(plainFixture())));
+    fetchMock.mockResolvedValueOnce(json(JSON.stringify(lunaPlainFixture())));
     const result = await openAIModelProvider.generate(context(), input(), observer());
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).not.toHaveProperty("include");
     expect(result).not.toHaveProperty("consultedSources");
@@ -54,7 +60,7 @@ describe("shared result adoption through bounded transport", () => {
     const sources = Array.from({ length: 100 }, (_, i) =>
       source(`https://example.org/${i}/${"a".repeat(1970)}`),
     );
-    const raw = searchFixture();
+    const raw = lunaSearchFixture();
     const message = raw.output.find((item) => item.type === "message");
     if (!message?.content) throw new Error("Fixture message missing");
     message.content[0].text = "a".repeat(24576);
@@ -65,7 +71,11 @@ describe("shared result adoption through bounded transport", () => {
       url: `https://example.org/cited/${i}/${"a".repeat(1000)}`,
       title: "t".repeat(512),
     }));
-    const body = { ...raw, model: plainFixture().model, output: [searchCall(sources), message] };
+    const body = {
+      ...raw,
+      model: lunaPlainFixture().model,
+      output: [searchCall(sources), message],
+    };
     const normalized = evidence(body);
     expect(normalized.consultedSources?.sources).toHaveLength(100);
     expect(fitsModelResult(normalized)).toBe(false);
@@ -96,7 +106,7 @@ describe("shared result adoption through bounded transport", () => {
       for (const conflict of ["search", "model", "refusal", "both"]) {
         const searchCalls = conflict === "search" || conflict === "both" ? 3 : 0;
         const raw = {
-          ...plainFixture(),
+          ...lunaPlainFixture(),
           status,
           ...(conflict === "model" || conflict === "both" ? { model: "gpt-5-2025-08-07" } : {}),
           tool_usage: { web_search: { num_requests: searchCalls } },
@@ -132,8 +142,8 @@ describe("shared result adoption through bounded transport", () => {
     const config = input();
     config.column.settings.search = { mode: "openai_web_search", maxCalls: 1 };
     const raw = {
-      ...searchFixture(),
-      model: plainFixture().model,
+      ...lunaSearchFixture(),
+      model: lunaPlainFixture().model,
       tool_usage: { web_search: { num_requests: 3 } },
     };
     fetchMock.mockResolvedValueOnce(json(JSON.stringify(raw)));
@@ -155,11 +165,11 @@ describe("shared result adoption through bounded transport", () => {
       fetchMock.mockResolvedValueOnce(
         json(
           JSON.stringify({
-            ...plainFixture(),
+            ...lunaPlainFixture(),
             status,
             cost: 0,
             costEvidence: { providerReported: { amount: "1.23" } },
-            usage: { ...plainFixture().usage, cost: 4.56, total_cost: "7.89" },
+            usage: { ...lunaPlainFixture().usage, cost: 4.56, total_cost: "7.89" },
           }),
         ),
       );

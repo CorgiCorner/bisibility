@@ -97,14 +97,20 @@ export function useKeywordLocalColumns(
   const t = useTranslations("projectRankTracker.localList");
   return useMemo(() => {
     const byId = new Map(facts.map((fact) => [fact.keywordId, fact]));
+    const location = columns.find((column) => column.id === "location");
     const result = columns
-      .filter((column) => !["change", "sparkline", "targetRanking"].includes(String(column.id)))
+      .filter(
+        (column) =>
+          !["change", "sparkline", "targetRanking", "location"].includes(String(column.id)),
+      )
       .map((column) => {
         if (column.id === "position")
           return {
             ...column,
             header: t("slot"),
             meta: { ...column.meta, title: t("slot") },
+            minSize: 160,
+            size: 184,
             accessorFn: (row: KeywordRow) => byId.get(row.id)?.target?.position ?? null,
             cell: ({ row }: { row: { original: KeywordRow } }) => (
               <LocalMeasurementCell row={row.original} fact={byId.get(row.original.id)} />
@@ -113,8 +119,6 @@ export function useKeywordLocalColumns(
         if (column.id === "lastChecked")
           return {
             ...column,
-            header: t("observationAttempt"),
-            meta: { ...column.meta, title: t("observationAttempt") },
             cell: ({ row }: { row: { original: KeywordRow } }) => (
               <LocalTimeCell row={row.original} fact={byId.get(row.original.id)} />
             ),
@@ -131,7 +135,12 @@ export function useKeywordLocalColumns(
         <LocalMeasurementCell row={row.original} fact={byId.get(row.original.id)} presence />
       ),
     };
-    result.splice(2, 0, presence);
+    const positionIndex = Math.max(
+      0,
+      result.findIndex((column) => column.id === "position"),
+    );
+    result.splice(positionIndex, 0, presence);
+    if (location) result.splice(positionIndex + 2, 0, location);
     return result;
   }, [columns, facts, t]);
 }

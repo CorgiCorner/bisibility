@@ -6,13 +6,9 @@ import { connectionResponseRecorder } from "@/lib/provider-responses/connection"
 import type { RunCheckInput } from "./runner-input";
 import { credentialsFromConnection, isProviderThrottleError, rankCheckRaw } from "./runner-support";
 import "server-only";
-import { pagesPerCheck } from "@/lib/cost-estimate/estimate";
-import { prisma } from "@/lib/db/prisma";
 import { assertOperationAccess } from "@/lib/operations/access-extension";
 import { WeeklyRequestCapError } from "@/lib/operations/weekly-request-error";
 import { LIST_PROVIDER_RATE_CONTEXT } from "@/lib/provider-rates/resolver";
-import { ownCredentialVersion } from "@/lib/provider-usage/credential-version";
-import { createProviderRequestJournal } from "@/lib/provider-usage/request-journal";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import { assertOwnKeyStored } from "@/lib/providers/own-key-guard";
 import { consumeProviderLimit, writeCooldown } from "@/lib/providers/rate-limit";
@@ -27,7 +23,10 @@ import { CURRENT_RANK_NORMALIZATION_VERSION } from "./normalization-version";
 import { organicDomainRanksFromV2Results } from "./organic-ranks";
 import { RankCheckRunnerError } from "./runner-error";
 import { assertLiveSourceAtDispatch, prepareLiveRankExecution } from "./runner-hosted";
+import { runnerRequestJournal } from "./runner-journal";
 import type { RankCheckRunResult } from "./runner-result";
+import { runnerSecondRead } from "./runner-second-read";
+import { type RankReadsSummary, readRankWithSecondRead } from "./second-read";
 
 export { RankCheckClosedBeforePersistenceError } from "./persistence-errors";
 export type {
@@ -109,45 +108,28 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
   }
 
   let rank: SerpRankResult;
+  let reads: RankReadsSummary | null = null;
   const allocation = providerAllocationMetadata(provider.id);
-  const journal =
-    !hosted &&
-    input.connection.id &&
-    input.projectId &&
-    providerUsage &&
-    allocation?.kind === "billable"
-      ? createProviderRequestJournal(prisma, {
-          attribution: providerUsage,
-          logicalOperationKey: input.payment?.operationKey,
-          costLimit: input.payment?.costLimit,
-          beforeFence: input.definitionFence,
-          beforeReserve: input.definitionBeforeReserve,
-          connectionId: input.connection.id,
-          projectId: input.projectId,
-          provider: provider.id,
-          keywordId: input.keyword.id,
-          unit: allocation.allocationUnit,
-          credentialVersion: ownCredentialVersion(
-            provider.id,
-            input.connection.id,
-            input.connection.credentialsEncrypted,
-          ),
-          estimate: {
-            cents: (
-              estimatedRankCheckCostCents(
-                provider.id,
-                requestedDepth,
-                input.connection.costPerCheckCents,
-                input.connection.rateContext ?? LIST_PROVIDER_RATE_CONTEXT,
-              ) ?? 0
-            ).toFixed(4),
-            units: String(pagesPerCheck(requestedDepth)),
-          },
-        })
-      : null;
-
-  try {
-    rank = await provider.fetchRank({
+  const journal = runnerRequestJournal(
+    input,
+    provider.id,
+    requestedDepth,
+    providerUsage,
+    allocation,
+    hosted,
+  );
+  const secondRead = runnerSecondRead({
+    provider: provider.id,
+    hosted,
+    restoreAlteredSerpResults: input.restoreAlteredSerpResults,
+    journal,
+    execution,
+    credentials,
+    projectId: input.projectId,
+    accountKey: gate.accountKey,
+  });
+  const read = () =>
+    provider.fetchRank({
       keyword: input.keyword.text,
       completedCheckCount: input.completedCheckCount,
       location: input.keyword.location,
@@ -155,8 +137,10 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
       domain: input.keyword.domain,
       depth: requestedDepth,
       stopOnMatch: resolveSerpStopOnMatch(input.stopOnMatch),
-      attribution: providerUsage,
-      tag: providerUsage?.tag,
+      ...(typeof input.restoreAlteredSerpResults === "boolean"
+        ? { restoreAlteredSerpResults: input.restoreAlteredSerpResults }
+        : {}),
+      ...secondRead.tagFor(providerUsage),
       credentials: journal
         ? {
             ...credentials,
@@ -173,6 +157,15 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
           }
         : credentials,
     });
+
+  try {
+    // One read, and one more for a keyword that ranked before and is missing now, or whose
+    // first read returned no results. The best position wins.
+    ({ rank, reads } = await readRankWithSecondRead({
+      read,
+      previousPosition: input.previousPosition ?? null,
+      ...secondRead.options,
+    }));
   } catch (caughtError) {
     let error = caughtError;
     await recordRunnerRefusal(error, input, provider.id, journal?.fenced ?? 0);
@@ -198,7 +191,9 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
     // must not buy the same check again from the next provider in the chain.
     const chargedCents = execution
       ? Math.max(execution.costCents ?? 0, execution.lastRequestCostCents ?? 0)
-      : (journal?.lastRequestCostCents ?? null);
+      : secondRead.started && journal?.costCents != null
+        ? journal.costCents
+        : (journal?.lastRequestCostCents ?? null);
     if (isProviderThrottleError(error)) {
       writeCooldown(gate.accountKey);
       throw new RankCheckRunnerError(
@@ -233,7 +228,10 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
       : rankCheckCostCents(rank.costCents);
   if (hosted && (!execution?.started || costCents === null))
     throw new ProviderUsagePersistenceError();
-  const reportedCostCents = execution?.costCents ?? Number(rank.costCents);
+  // Two reads report what both cost; one result only carries the cost of its own read.
+  const reportedCostCents =
+    execution?.costCents ??
+    (secondRead.started ? (journal?.costCents ?? Number(rank.costCents)) : Number(rank.costCents));
 
   const definitionPrevious = definition
     ? await loadDefinitionComparablePrevious(
@@ -279,10 +277,11 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
               requestedDepth,
               input.connection.costPerCheckCents,
               input.connection.rateContext ?? LIST_PROVIDER_RATE_CONTEXT,
+              { restoreAlteredSerpResults: input.restoreAlteredSerpResults },
             ),
       normalizationVersion: CURRENT_RANK_NORMALIZATION_VERSION,
       observation: configuredWorkerObservation(rank.observation, definition),
-      raw: rankCheckRaw(rank, input.connection.id),
+      raw: rankCheckRaw(rank, input.connection.id, reads),
     },
     scheduleUpdate: {
       lastCheckedAt: checkedAt,

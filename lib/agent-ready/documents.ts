@@ -4,10 +4,12 @@ import { protectedResourceMetadataUrl } from "@/lib/deployment/mcp-origin-contra
 import { MARKETING_URL } from "@/lib/site/site";
 import packageJson from "@/package.json";
 import type { MetadataRoute } from "next";
-import { getSkillArchive } from "./archive";
+import { getSkillArchive, taskSkillSkillMd } from "./archive";
 import { absoluteUrl } from "./origin";
 import { skillCatalog } from "./skill-catalog";
 import { taskSkills } from "./skills";
+import type { TaskSkill } from "./skills/types";
+import { deploymentTaskSkills } from "./skills-extension";
 
 export const contentSignal = "ai-train=yes, search=yes, ai-input=yes";
 
@@ -151,6 +153,12 @@ function archiveSkillMetadata(slug: string): Record<string, string> | null {
   };
 }
 
+/** Core task skills plus deployment ones; a deployment skill never replaces a core slug. */
+function servedTaskSkills(): readonly TaskSkill[] {
+  const core = new Set(taskSkills.map((skill) => skill.slug));
+  return [...taskSkills, ...deploymentTaskSkills().filter((skill) => !core.has(skill.slug))];
+}
+
 export function createAgentSkillsIndex(origin: string) {
   const skills = mcpToolCapabilities.map((tool) => {
     const slug = skillSlug(tool.name);
@@ -167,7 +175,7 @@ export function createAgentSkillsIndex(origin: string) {
     };
   });
 
-  const archiveSkills = taskSkills.map((skill) => {
+  const archiveSkills = servedTaskSkills().map((skill) => {
     const { sha256: hash } = getSkillArchive(skill);
     const metadata = archiveSkillMetadata(skill.slug);
     return {
@@ -194,8 +202,20 @@ export function createAgentSkillMarkdown(slug: string) {
 
 export function createSkillArchiveBytes(slug: string): Buffer | null {
   const cleanSlug = slug.replace(/\.tar\.gz$/i, "");
-  const skill = taskSkills.find((entry) => entry.slug === cleanSlug);
+  const skill = servedTaskSkills().find((entry) => entry.slug === cleanSlug);
   return skill ? getSkillArchive(skill).bytes : null;
+}
+
+/**
+ * Readable source of a deployment task skill, so an agent can read it without unpacking an
+ * archive. Core skills are served from the workflow catalog and never from here.
+ */
+export function createDeploymentSkillSourceFile(slug: string, file: string): string | null {
+  const core = new Set(taskSkills.map((skill) => skill.slug));
+  const skill = deploymentTaskSkills().find((entry) => entry.slug === slug && !core.has(slug));
+  if (!skill) return null;
+  if (file === "SKILL.md") return taskSkillSkillMd(skill);
+  return skill.references?.find((reference) => reference.path === file)?.content ?? null;
 }
 
 export function createMcpServerCard(

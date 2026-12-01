@@ -1,5 +1,26 @@
+import {
+  centsToCreditMillis,
+  formatCreditBalance,
+  formatCreditPrice,
+  formatExactCredits,
+} from "@/lib/format/credit-count";
 import type { ActionPaymentQuote, PaymentAmount, PaymentUnit } from "./contract";
 import { paymentAmountSchema } from "./schema";
+
+/** Ledger units of a wallet Credits amount, or null for another unit or an unsupported value. */
+export function walletCreditUnits(amount: PaymentAmount): bigint | null {
+  if (amount.unit.kind !== "credits" || amount.unit.key !== "credits" || amount.value === null)
+    return null;
+  try {
+    return centsToCreditMillis(amount.value);
+  } catch {
+    return null;
+  }
+}
+
+function isWalletCredits(unit: PaymentUnit): boolean {
+  return unit.kind === "credits" && unit.key === "credits";
+}
 
 /** Labels are supplied/localized by the capability; no provider or native-unit allowlist. */
 export function formatPaymentUnit(unit: PaymentUnit): string {
@@ -82,6 +103,10 @@ export function formatPaymentAmount(
   const parsed = paymentAmountSchema.safeParse(amount);
   if (!parsed.success || parsed.data.value === null) return "-";
   const { value, unit, certainty } = parsed.data;
+  if (isWalletCredits(unit)) {
+    const units = walletCreditUnits(parsed.data);
+    return units === null ? "-" : formatCreditPrice(units, locale, true, certainty === "estimate");
+  }
   const digits = displayDigits(display);
   const rounded =
     digits === null
@@ -139,4 +164,11 @@ export function formatMeasuredPaymentAmount(amount: PaymentAmount, locale: strin
   )
     return exactDecimal(parsed.data.value, parsed.data.unit, locale);
   return formatPaymentAmount(amount, locale);
+}
+
+/** Wallet readings use the balance rule and expose the exact value for disclosure. */
+export function formatPaymentWallet(amount: PaymentAmount, locale: string) {
+  const credits = walletCreditUnits(amount);
+  if (credits === null) return { text: formatPaymentAmount(amount, locale) };
+  return { text: formatCreditBalance(credits, locale), exact: formatExactCredits(credits, locale) };
 }

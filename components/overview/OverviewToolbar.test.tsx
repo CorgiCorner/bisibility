@@ -1,17 +1,18 @@
-import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
-import messages from "@/messages/core/en/project-dashboard.json";
+import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
 import { setNavigationState } from "@/tests/next-navigation";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { OverviewToolbar } from "./OverviewToolbar";
+import { ProjectDashboardMessages } from "./ProjectDashboardMessages";
 import type { OverviewView } from "./types";
 
 function renderToolbar(props: ComponentProps<typeof OverviewToolbar>) {
   return render(
-    <FeatureMessagesProvider locale="en" messages={messages} timeZone="UTC">
+    <ProjectDashboardMessages>
       <OverviewToolbar {...props} />
-    </FeatureMessagesProvider>,
+    </ProjectDashboardMessages>,
   );
 }
 
@@ -36,6 +37,48 @@ describe("OverviewToolbar", () => {
     renderToolbar({ canCreateKeyword: false, initialSelected: selected, projectRef: "prj_1" });
     expect(screen.queryByRole("link", { name: /Add keyword/ })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Date range" })).toHaveTextContent("Last 28 days");
+  });
+
+  it("lets editors reach the Create tag link by keyboard in the loaded empty menu", async () => {
+    renderToolbar({ initialSelected: selected, projectRef: "prj_1" });
+    const user = userEvent.setup();
+    screen.getByRole("button", { name: "Tag" }).focus();
+    await user.keyboard("{Enter}");
+
+    const allTags = await screen.findByRole("menuitem", { name: "All tags" });
+    expect(allTags).toHaveAttribute("data-current", "true");
+    await user.keyboard("{ArrowDown}");
+    const action = screen.getByRole("menuitem", { name: "Create tag" });
+    expect(action.tagName).toBe("A");
+    expect(action).toHaveAttribute("href", "/app/prj_1/settings/tags?add=1");
+    expect(action).toHaveFocus();
+  });
+
+  it.each([
+    { scenario: "viewers", props: { canCreateKeyword: false, initialSelected: selected } },
+    { scenario: "unloaded data", props: {} },
+    {
+      scenario: "existing tags",
+      props: { initialSelected: { ...selected, availableTags: ["Docs"] } },
+    },
+  ])("omits the create action for $scenario", async ({ props }) => {
+    renderToolbar({ ...props, projectRef: "prj_1" });
+    await userEvent.click(screen.getByRole("button", { name: "Tag" }));
+    expect(await screen.findByRole("menuitem", { name: "All tags" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Create tag" })).not.toBeInTheDocument();
+  });
+
+  it("omits the create action in a read-only project", async () => {
+    render(
+      <ProjectDashboardMessages>
+        <ProjectWriteModeProvider projectRef="prj_1" writeMode="migration_hold">
+          <OverviewToolbar initialSelected={selected} projectRef="prj_1" />
+        </ProjectWriteModeProvider>
+      </ProjectDashboardMessages>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Tag" }));
+    expect(await screen.findByRole("menuitem", { name: "All tags" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Create tag" })).not.toBeInTheDocument();
   });
   it("uses the compact 37px primary action", () => {
     renderToolbar({ initialSelected: selected, projectRef: "prj_1" });

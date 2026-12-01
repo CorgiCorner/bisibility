@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { getOverviewMocks, keyword, now, resetOverviewMocks } from "./overview-query.test-fixture";
+import {
+  getOverviewMocks,
+  keyword,
+  now,
+  project,
+  rankCheck,
+  resetOverviewMocks,
+} from "./overview-query.test-fixture";
 
 const { getOverview } = await import("./overview");
 const mocks = getOverviewMocks();
@@ -40,7 +47,78 @@ describe("overview query", () => {
     expect(result.highlights.find((list) => list.kind === "recentlyAdded")?.rows).toHaveLength(2);
     expect(result.dataSource.lastCheckAt).toBeNull();
     expect(result.dataSource.nextCheckAt).toBeNull();
+    expect(mocks.prisma.rankCheck.findFirst).toHaveBeenCalledOnce();
   });
+
+  it.each(["direct", "item", "both", "legacy", "malformed"] as const)(
+    "handles %s failed-run associations in the selected dashboard snapshot",
+    async (association) => {
+      const publicId = "rcr_abcdefghijklmnopqrstuvwx";
+      const run = { publicId };
+      const otherRun = { publicId: "rcr_zbcdefghijklmnopqrstuvwx" };
+      const associations = {
+        direct: { run, runItem: null },
+        item: { run: null, runItem: { run } },
+        both: { run: otherRun, runItem: { run } },
+        legacy: null,
+        malformed: { run: { publicId: "internal-id" }, runItem: null },
+      };
+      mocks.prisma.keyword.findMany.mockResolvedValue([
+        keyword({ rankChecks: [rankCheck({ position: null, status: "failed" })] }),
+      ]);
+      mocks.prisma.rankCheck.findFirst
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(associations[association]);
+
+      const result = await getOverview("prj_1", {
+        filters: { device: "mobile", marketIds: ["loc_us_en"], tag: "Launch" },
+        now,
+      });
+
+      const visibleRun = { projectId: project.id, deletedAt: null, createdAt: { lte: now } };
+      expect(mocks.prisma.rankCheck.findFirst).toHaveBeenCalledTimes(2);
+      expect(mocks.prisma.rankCheck.findFirst).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          orderBy: [{ checkedAt: "desc" }, { id: "desc" }],
+          select: {
+            run: { select: { publicId: true }, where: visibleRun },
+            runItem: {
+              select: { run: { select: { publicId: true } } },
+              where: { run: { is: visibleRun } },
+            },
+          },
+          where: {
+            status: "failed",
+            checkedAt: { lte: now },
+            createdAt: { lte: now },
+            keyword: {
+              AND: [
+                expect.objectContaining({
+                  projectId: project.id,
+                  device: "mobile",
+                  locationId: { in: ["loc_us_en"] },
+                  tags: { some: { tag: { name: "Launch" } } },
+                }),
+                { createdAt: { lte: now } },
+              ],
+            },
+            OR: [{ run: { is: visibleRun } }, { runItem: { is: { run: { is: visibleRun } } } }],
+          },
+        }),
+      );
+      expect(result.qualityReport.counts).toMatchObject({ expected: 1, measured: 0 });
+      expect(
+        result.kpis.filter(({ id }) => id !== "trackedKeywords").map(({ delta }) => delta),
+      ).toEqual(
+        Array.from({ length: 3 }, () => ({
+          kind: "firstCheckFailed",
+          ...(association === "legacy" || association === "malformed"
+            ? {}
+            : { runPublicId: publicId }),
+        })),
+      );
+    },
+  );
 
   it("keeps a project populated when its latest check is older than the selected window", async () => {
     const lastCheckEverAt = new Date("2026-05-01T10:00:00.000Z");

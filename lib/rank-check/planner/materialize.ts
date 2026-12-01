@@ -158,7 +158,12 @@ export async function materializePlannedRun(runId: string, now: Date, runNow = f
         id: true,
         providerPolicy: true,
         serpDepth: true,
-        project: { select: { defaults: { select: { serpDepth: true } } } },
+        project: {
+          select: {
+            defaults: { select: { serpDepth: true } },
+            restoreAlteredSerpResults: true,
+          },
+        },
       },
     });
     if (!current) return "not_ready" as const;
@@ -230,6 +235,8 @@ export async function materializePlannedRun(runId: string, now: Date, runNow = f
       items: lockedRows.map((row, index) => ({
         keywordId: row.id,
         cost: admission.itemCosts[index],
+        perReadCost: admission.perReadCosts[index],
+        reads: admission.maxReads,
         depth: admission.depth,
       })),
     });

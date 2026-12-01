@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ProviderLogo } from "@/components/ui/ProviderLogo";
 import { Spinner } from "@/components/ui/Spinner";
 import { formatMeasuredPaymentAmount } from "@/lib/action-payment/format";
+import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 import { centsToDollars } from "@/lib/format/currency";
 import type { ComparisonProvider, ComparisonRun } from "@/lib/provider-comparison/types";
 import { isResolvableRedirect } from "@/lib/providers/serp/google-redirect";
@@ -213,18 +214,18 @@ export function SerpPlaygroundResults({
                     : t("savedResult")}
                 </span>
                 <span>
-                  {side.customerCostCents != null || side.costCents != null
-                    ? formatMeasuredPaymentAmount(
-                        {
-                          value: String(
-                            centsToDollars(side.customerCostCents ?? side.costCents ?? 0),
-                          ),
-                          unit: { kind: "currency", code: "USD" },
-                          certainty: "measured",
-                        },
-                        locale,
-                      )
-                    : t("costUnknown")}
+                  {side.customerCostCents != null
+                    ? formatCreditPrice(centsToCreditMillis(String(side.customerCostCents)), locale)
+                    : side.costCents != null
+                      ? formatMeasuredPaymentAmount(
+                          {
+                            value: String(centsToDollars(side.costCents)),
+                            unit: { kind: "currency", code: "USD" },
+                            certainty: "measured",
+                          },
+                          locale,
+                        )
+                      : t("costUnknown")}
                 </span>
               </div>
             ) : null}

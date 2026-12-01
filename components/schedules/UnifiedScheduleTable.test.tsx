@@ -1,3 +1,4 @@
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import { renderWithProjectRunsMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import { aiFixture, rankFixture } from "@/lib/schedules/list.test-fixture";
 import { readOnlyScheduleFixtures } from "@/lib/schedules/read-only.test-fixture";
@@ -123,6 +124,47 @@ it("shows a save error and restores the previous switch state", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("Could not save the sync schedule.");
   await waitFor(() => expect(toggle).toBeEnabled());
   expect(toggle).toBeChecked();
+});
+
+it("leads a refused resume to activation and does not offer the switch again", async () => {
+  setSyncState.mockResolvedValueOnce({
+    ok: false,
+    error: { code: "activation_required", message: "untranslated server detail", status: 403 },
+  });
+  render(
+    <ActivationLinkProvider href="/app/activate?project=prj_one" label="Activate a plan">
+      <SchedulesWorkspace
+        ai={null}
+        aiTarget={null}
+        canManage={false}
+        canUpdate
+        canUpdateSyncs={allSyncs}
+        projectId="prj_one"
+        projectRef="prj_one"
+        schedules={[]}
+        unifiedSchedules={readOnlyScheduleFixtures.map((row) =>
+          row.kind === "data_sync" && row.sync_kind === "domain_rating"
+            ? { ...row, state: "paused" }
+            : row,
+        )}
+        status="current"
+      />
+    </ActivationLinkProvider>,
+  );
+  const toggle = screen.getByRole("switch", { name: "Domain rating" });
+  fireEvent.click(toggle);
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Turning this sync on needs a paid plan. Activate a paid plan to turn it on. Data already imported stays available.",
+  );
+  expect(screen.queryByText("Could not save the sync schedule.")).not.toBeInTheDocument();
+  expect(screen.queryByText("untranslated server detail")).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Activate a plan" })).toHaveAttribute(
+    "href",
+    "/app/activate?project=prj_one",
+  );
+  await waitFor(() => expect(toggle).not.toBeChecked());
+  expect(toggle).toBeDisabled();
+  expect(routerMock.refresh).not.toHaveBeenCalled();
 });
 
 it("keeps unknown paid estimates visible without counting free syncs as unknown", () => {

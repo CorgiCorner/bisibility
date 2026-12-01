@@ -11,6 +11,15 @@
       "first_check": "Ejecuta tu primera comprobación de posiciones",
       "confirm_competitors": "Confirma los competidores"
     },
+    "result": {
+      "completedChecks": "{count, plural, one {# comprobación de posición completada} other {# comprobaciones de posición completadas}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {y # competidor más} other {y # competidores más}}",
+        "keywords": "{count, plural, one {y # palabra clave más} other {y # palabras clave más}}",
+        "sources": "{count, plural, one {y # fuente de datos más} other {y # fuentes de datos más}}"
+      }
+    },
     "cta": {
       "create_project": "Crear proyecto",
       "connect_source": "Conectar fuente de datos",

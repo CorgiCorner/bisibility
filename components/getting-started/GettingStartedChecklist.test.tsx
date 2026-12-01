@@ -303,6 +303,69 @@ describe("GettingStartedChecklist", () => {
     expect(container.querySelectorAll("li.border-t")).toHaveLength(4);
   });
 
+  it("describes completed rows with current results and keeps their button names", () => {
+    render(
+      <GettingStartedChecklist
+        competitorActions={competitorActions}
+        context={{
+          ...contextFor({ family: "done" }),
+          completedCheckCount: 1200,
+          completionDetails: {
+            firstKeyword: "bicycle tire repair",
+            rankingSource: { label: "DataForSEO", count: 2 },
+            trackedCompetitor: { label: "repairs.example.org", count: 3 },
+          },
+        }}
+        now={now}
+        onCta={vi.fn()}
+      />,
+    );
+
+    const cases = [
+      ["Create your project", "Project", "Project"],
+      ["Connect a data source", "DataForSEO +1", "DataForSEO and 1 more data source"],
+      ["Track your first keywords", "bicycle tire repair", "bicycle tire repair"],
+      ["Run your first rank check", "1,200 completed rank checks", "1,200 completed rank checks"],
+      [
+        "Confirm competitors",
+        "repairs.example.org +2",
+        "repairs.example.org and 2 more competitors",
+      ],
+    ];
+    for (const [name, visible, description] of cases) {
+      const row = screen.getByRole("button", { name });
+      expect(row).toHaveAccessibleDescription(description);
+      expect(within(row.parentElement as HTMLElement).getByText(visible)).toBeVisible();
+    }
+    expect(screen.queryByText(/\+0/)).toBeNull();
+  });
+
+  it.each(["blocked", "skipped"] as const)("omits competitor results when %s", (family) => {
+    render(
+      <GettingStartedChecklist
+        competitorActions={competitorActions}
+        context={{
+          ...contextFor({ family: "done" }),
+          completedCheckCount: family === "blocked" ? 0 : 1,
+          completionDetails: { trackedCompetitor: { label: "repairs.example.org", count: 2 } },
+          competitorSetupOutcome: family === "blocked" ? "confirmed" : "skipped",
+        }}
+        now={now}
+        onCta={vi.fn()}
+      />,
+    );
+
+    const row = screen.getByRole("button", { name: "Confirm competitors" });
+    expect(
+      within(row.parentElement as HTMLElement).queryByText(/repairs\.example\.org/),
+    ).toBeNull();
+    if (family === "blocked") {
+      expect(row).toHaveAccessibleDescription("Needs first check results");
+    } else {
+      expect(row).not.toHaveAttribute("aria-describedby");
+    }
+  });
+
   it("keeps done copy past tense and all copy free of banned promises", async () => {
     const { user } = setup({ family: "done" });
     await user.click(screen.getByRole("button", { name: "Run your first rank check" }));

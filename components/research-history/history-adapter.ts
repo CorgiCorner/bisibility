@@ -13,9 +13,9 @@ export type HistoryAdapter = {
   modelOption?: (value: string) => MenuSelectOption;
   openHref?: (row: HistoryRow) => string;
   loadPage: (input: HistoryQuery) => Promise<HistoryPage>;
-  noun: "checks" | "runs";
-  onOpen: (row: HistoryRow) => void | Promise<void>;
-  onTogglePin: (row: HistoryRow, pinned: boolean) => Promise<boolean>;
+  noun: "checks" | "reports" | "runs";
+  onOpen: (row: HistoryRow) => void | Promise<void> | Promise<boolean>;
+  onTogglePin?: (row: HistoryRow, pinned: boolean) => Promise<boolean>;
   renderMeta: (row: HistoryRow) => ReactNode;
   searchPlaceholder: string;
 };

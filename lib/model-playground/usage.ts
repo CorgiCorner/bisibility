@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { acceptsActualModel } from "@/lib/providers/model/openai/capabilities";
+import { acceptsOpenRouterActualModel } from "@/lib/providers/model/openrouter/capabilities";
 import { type ModelColumnResult, modelColumnResultSchema } from "./types";
 import {
   type ModelNativeUsageReceipt,
@@ -40,7 +41,10 @@ function matchesRequestedModel(
     actual === binding.column.modelId ||
     (binding.column.providerId === "openai" &&
       provider === "openai" &&
-      acceptsActualModel(binding.column.modelId, actual))
+      acceptsActualModel(binding.column.modelId, actual)) ||
+    (binding.column.providerId === "openrouter" &&
+      (provider == null || provider === "OpenAI") &&
+      acceptsOpenRouterActualModel(binding.column.modelId, actual))
   );
 }
 

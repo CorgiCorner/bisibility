@@ -29,15 +29,15 @@ vi.mock("@/lib/queries/header-markets", () => ({ listHeaderMarkets: mocks.header
 vi.mock("@/lib/actions/keyword", () => ({ addKeywordsMatrix: vi.fn() }));
 vi.mock("@/lib/actions/keyword-bulk", () => ({ bulkDeleteKeywords: vi.fn() }));
 
-vi.mock("@/lib/queries/overview-header-markets", () => ({
-  listOverviewHeaderMarkets: mocks.overviewMarkets,
+vi.mock("@/lib/db/prisma", () => ({
+  prisma: { projectMarket: { findMany: mocks.overviewMarkets } },
 }));
 
 const keyword = { ...keywordRows[0], id: "kw_a00000000000000000000000" };
 const projectId = "prj_a00000000000000000000000";
-const readable = (role: string) => ({
+const readable = (role: string, writeMode = "active") => ({
   actor: { memberships: [{ projectId: "project_db", role }] },
-  project: { id: "project_db" },
+  project: { id: "project_db", publicId: projectId, writeMode },
 });
 const route = (page: string[]) =>
   ProjectHeaderContext({ params: Promise.resolve({ page, project: projectId }) });
@@ -63,13 +63,34 @@ describe("project header context route", () => {
     mocks.targetContext.mockResolvedValue({ projectMarkets: { markets: [] }, targets: [keyword] });
   });
 
-  it("loads dashboard markets into the top header", async () => {
-    const options = [{ label: "Spain", secondary: "Spanish", value: "loc_es_es" }];
-    mocks.overviewMarkets.mockResolvedValue(options);
+  it("loads dashboard markets and the Markets sheet destination for a writable member", async () => {
+    mocks.readable.mockResolvedValue(readable("member"));
+    mocks.overviewMarkets.mockResolvedValue([
+      { locationId: "loc_es_es", location: { displayName: "Spain", languageLabel: "Spanish" } },
+    ]);
     const element = await route(["dashboard"]);
     expect(element?.type).toBe(OverviewHeaderContextBoundary);
-    expect(element?.props).toEqual({ options });
-    expect(mocks.overviewMarkets).toHaveBeenCalledWith(projectId);
+    expect(element?.props).toEqual({
+      options: [{ label: "Spain", secondary: "Spanish", value: "loc_es_es" }],
+      addMarketHref: `/app/${projectId}/markets?new-market=1`,
+    });
+    expect(mocks.overviewMarkets).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { projectId: "project_db", status: "active" } }),
+    );
+  });
+
+  it.each([
+    ["viewer", "active"],
+    ["owner", "migration_hold"],
+    ["owner", "migrated"],
+  ])("keeps dashboard market options read-only for %s with write mode %s", async (role, mode) => {
+    mocks.readable.mockResolvedValue(readable(role, mode));
+    mocks.overviewMarkets.mockResolvedValue([
+      { locationId: "loc_es_es", location: { displayName: "Spain", languageLabel: "Spanish" } },
+    ]);
+    expect((await route(["dashboard"]))?.props).toEqual({
+      options: [{ label: "Spain", secondary: "Spanish", value: "loc_es_es" }],
+    });
   });
 
   it("loads keyword context in the header slot on direct detail navigation", async () => {

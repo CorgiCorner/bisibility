@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { withFreeRequestUsage } from "@/lib/analytics/request-usage-context";
 import { ahrefsProvider } from "@/lib/domain-rating/provider";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { providerCredentialRequirementMessage } from "@/lib/providers/credential-requirements";
 import { consumeProviderLimit } from "@/lib/providers/rate-limit";
 import { getAnalyticsProvider, getSerpProvider } from "@/lib/providers/registry";
@@ -39,6 +40,7 @@ export async function probeProviderConnection({
 }): Promise<ProviderProbeResult> {
   if (provider.kind === "model")
     return probeModelProviderConnection(provider.id, credentials, projectId);
+  await assertRequestAccess(projectId);
   const credentialError = providerCredentialRequirementMessage(provider, credentials);
   if (credentialError) {
     throw new Error(credentialError);
@@ -77,6 +79,7 @@ export async function verifyProviderConnectionBeforeSave({
   analytics?: { actorId?: string | null; trigger?: "manual" | "api" | "unknown" };
 }) {
   if (hasStoredCredentials && !hasCredentials(credentials)) {
+    await assertRequestAccess(projectId);
     return;
   }
 

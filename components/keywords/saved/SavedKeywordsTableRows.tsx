@@ -68,7 +68,6 @@ export function SavedKeywordsTableRows({
             return "";
           },
           keyword: t("keyword"),
-          researchFallback: t("researchFallback"),
           relativePast,
           saved: t("saved"),
           snapshotStale: t("snapshotStale"),

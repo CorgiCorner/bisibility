@@ -4,7 +4,7 @@ import type { CapacityRequest } from "@/lib/capacity/types";
 import type { Prisma } from "@/lib/generated/prisma/client";
 
 export function readCapacityLimit(_ownerId: string, dimension: string): Promise<number | null> {
-  return Promise.resolve(readEnvironmentCapacity(dimension));
+  return Promise.resolve(dimension === "savedKeywords" ? null : readEnvironmentCapacity(dimension));
 }
 
 export function assertCapacity(
@@ -18,7 +18,7 @@ export function assertCapacity(
     ownerId,
     dimension,
     requested,
-    readEnvironmentCapacity(dimension),
+    dimension === "savedKeywords" ? null : readEnvironmentCapacity(dimension),
     dimension === "keywordsPerProject" ? "project" : "account",
   );
 }

@@ -91,6 +91,7 @@ export async function loadRankTrackerLocalList(
             urlChanged: false,
             serp: [],
             lastCheck: "any" as const,
+            measurementResult: "any" as const,
             aiOverviewShown: false,
           },
         };

@@ -4,7 +4,10 @@ import { queueAnalyticsDataSynced } from "@/lib/analytics/analytics-data-synced"
 import { syncPlausibleConversions } from "@/lib/conversions/plausible-sync";
 import { prisma } from "@/lib/db/prisma";
 import { notifyProviderNeedsReauth } from "@/lib/notifications/provider-events";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { markProviderNeedsReauth } from "@/lib/providers/auth-state";
+import { recordProviderConnectionUse } from "@/lib/providers/connection-usage";
 import { classifyProviderFailure, type ProviderFailureClass } from "@/lib/providers/failure-class";
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
 import { getAnalyticsProvider } from "@/lib/providers/registry";
@@ -69,7 +72,8 @@ export type ProjectTrafficSyncSummary = {
 
 export type TrafficProjectRunResult =
   | { ok: true; projectId: string; summary: ProjectTrafficSyncSummary }
-  | { error: string; ok: false; projectId: string };
+  | { error: string; ok: false; projectId: string }
+  | { ok: false; projectId: string; status: "skipped"; reason: "activation_required" };
 
 export type SyncTrafficForAllProjectsResult = {
   projects: TrafficProjectRunResult[];
@@ -105,6 +109,7 @@ export async function syncTrafficForProject(
   scheduledFor: Date | null = null,
   options: TrafficSyncOptions = {},
 ): Promise<ProjectTrafficSyncSummary> {
+  await assertRequestAccess(projectId);
   const [connections, keywords] = await Promise.all([
     loadTrafficConnections(projectId, options),
     loadKeywords(projectId),
@@ -175,10 +180,7 @@ export async function syncTrafficForProject(
 
           status = metrics.rowsFetched === 0 ? "succeeded_empty" : "succeeded_with_data";
           summary.connections += 1;
-          await prisma.providerConnection.update({
-            data: { lastUsedAt: now },
-            where: { id: connection.id },
-          });
+          await recordProviderConnectionUse(prisma, connection.id, now);
           if (
             connection.provider === "gsc" ||
             connection.provider === "ga4" ||
@@ -270,9 +272,8 @@ export async function syncTrafficForAllProjects(
   now = new Date(),
   scheduledFor: Date | null = null,
 ): Promise<SyncTrafficForAllProjectsResult> {
-  const dailyFirstSyncCutoff = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
-  );
+  const dailyFirstSyncCutoff = new Date(now);
+  dailyFirstSyncCutoff.setUTCHours(0, 0, 0, 0);
   const projects = await prisma.project.findMany({
     select: { id: true },
     where: {
@@ -291,19 +292,23 @@ export async function syncTrafficForAllProjects(
   });
   const results: TrafficProjectRunResult[] = [];
 
-  for (const project of projects) {
+  for (const { id: projectId } of projects) {
     try {
       results.push({
         ok: true,
-        projectId: project.id,
-        summary: await syncTrafficForProject(project.id, now, scheduledFor, {
+        projectId,
+        summary: await syncTrafficForProject(projectId, now, scheduledFor, {
           dailyFirstSyncCutoff,
           analyticsTrigger: "scheduled",
         }),
       });
     } catch (error) {
-      console.error("[traffic] project sync failed", { error, projectId: project.id });
-      results.push({ error: errorMessage(error), ok: false, projectId: project.id });
+      if (isActivationRequiredError(error)) {
+        results.push({ ok: false, projectId, status: "skipped", reason: error.reason });
+        continue;
+      }
+      console.error("[traffic] project sync failed", { error, projectId });
+      results.push({ error: errorMessage(error), ok: false, projectId });
     }
   }
 

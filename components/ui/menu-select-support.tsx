@@ -19,6 +19,7 @@ export type MenuSelectOption = {
   label: string;
   noWrap?: boolean;
   secondary?: string;
+  stackedSecondary?: boolean;
   searchText?: string;
   trailing?: ReactNode;
   tooltip?: string;
@@ -69,6 +70,10 @@ export const menuSelectInputClass = cn(
   inputControlSizeClassName,
   "inline-flex w-full items-center gap-1.5 rounded-control font-medium",
 );
+
+export function MenuSelectFooter({ children }: Readonly<{ children?: ReactNode }>) {
+  return children ? <div className="sticky -bottom-1.5 bg-bg-elev pt-1.5">{children}</div> : null;
+}
 
 function matchOption(option: MenuSelectOption, term: string): boolean {
   const haystack =

@@ -63,7 +63,7 @@ beforeEach(() => {
   mocks.importUpdate.mockResolvedValue({ count: 1 });
 });
 
-it("writes the domain rating pause and its legacy mirror, and delegates the sitemap write", async () => {
+it("writes the domain rating pause, touches the project timestamp and delegates the sitemap write", async () => {
   await setScheduleState(
     "project_1",
     actor,
@@ -80,7 +80,7 @@ it("writes the domain rating pause and its legacy mirror, and delegates the site
     data: { actorId: actor.id, kind: "domain_rating", projectId: "project_1" },
   });
   expect(mocks.update).toHaveBeenCalledWith({
-    data: { domainRatingEnabled: false },
+    data: { updatedAt: expect.any(Date) },
     where: { id: "project_1" },
   });
   expect(mocks.audit).toHaveBeenCalledWith(

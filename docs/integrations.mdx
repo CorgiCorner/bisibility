@@ -77,13 +77,38 @@ the dashboard to find your API login and automatically generated API password.
 | - | - |
 | `Login` | DataForSEO API login from your account dashboard. |
 | `Password` | DataForSEO API password from your account dashboard. |
-| `Cost estimate per check (USD)` | `0.0155` is the current Live estimate for a Top 100 check; use `0.0020` for Top 10. |
+| `Cost estimate per check (USD)` | `0.0440` is the most a Top 100 Live check can cost, two reads at the current list estimate; `0.0080` is the Top 10 maximum. One read costs half of each. |
 
-bisibility currently uses DataForSEO Live. Its estimated cost is about `$0.0020`
-for Top 10 and `$0.0155` for Top 100 because additional pages are billed below
-the first-page rate. bisibility stores the actual cost reported by DataForSEO
-for each completed check; if the provider does not report a positive cost, the
-app falls back to the connection's configured per-check estimate.
+bisibility currently uses DataForSEO Live. One read costs about `$0.0040`
+for Top 10 and `$0.0220` for Top 100: one result page per ten positions at the
+Live rate, plus one more page per check for restoring poisoned results (see
+below). A check that is read twice costs up to double that, so per-check prices
+run from one read up to two. bisibility stores the actual cost reported by
+DataForSEO for each completed check; if the provider does not report a positive
+cost, the app falls back to the connection's configured per-check estimate.
+
+Google serves altered organic results to automated collection, which makes a
+domain look as if it dropped out of the results. Every Google organic rank
+check therefore sends `resolve_poisoned_results: true`, so DataForSEO compares
+the first page with Google's Web results and restores the affected organic
+entries. DataForSEO bills this as one extra result page at the same mode and
+priority on every check, whatever the depth and whether or not the page was
+altered. Estimates, budgets and the price shown before a run include it. A
+manually entered cost estimate is used as entered, so raise it if you set one
+before this change.
+
+A keyword that ranked in the previous check and is missing now is still the
+likeliest sign of an altered page that was not restored. bisibility reads such a
+keyword once more, and also reads once more when the first read returned no
+results. This applies to every check path: inline Live checks with your own
+DataForSEO credentials, checks paid from Credits, and checks that go through
+the DataForSEO task queue. The better position is kept, and a keyword missing in
+both reads is reported as missing. DataForSEO bills each read as its own
+request, so the price shown before a run is the most it can cost - two reads of
+every keyword - and most checks cost half of that. A second read is never sent
+when it would take a check past the accepted price or a budget. A project can
+turn the restoration page and the second read off in **Settings > Advanced >
+Google results** and then pays for one page per check.
 
 For Top 20 checks, bisibility requests the full configured depth without
 `stop_crawl_on_match`. At other depths, **My position** mode can send the tracked

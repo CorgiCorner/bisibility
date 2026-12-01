@@ -30,7 +30,8 @@
   "lib/http/client-ip.ts": ["lib/deployment/runtime-env.generated.ts"],
   "lib/api/ratelimit-reset.ts": ["lib/redis/redis.ts"],
   "lib/api/ratelimit-scripts.ts": [],
-  "lib/api/responses.ts": [],
+  "lib/api/responses.ts": ["lib/operations/access-error.ts"],
+  "lib/operations/access-error.ts": [],
   "lib/queries/instance-admin-account-facts.ts": ["lib/auth/audit.ts", "lib/db/prisma.ts"],
   "lib/queries/admin/oss-audit.ts": [
     "lib/queries/instance-admin-audit.ts",

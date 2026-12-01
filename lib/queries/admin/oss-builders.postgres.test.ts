@@ -28,16 +28,21 @@ import { ago, clearFixture, db, now, publicId, seedFixture } from "./oss-postgre
 import { getOssTasks } from "./oss-tasks";
 
 const url = new URL(process.env.DATABASE_URL ?? "");
+const schema = url.searchParams.get("schema");
+const ownedDatabase = process.env.BISIBILITY_TEST_OWNED_DATABASE;
+const ownsPublicSchema =
+  schema === null &&
+  /^release_owned_[a-f0-9]{32}_fixture$/.test(ownedDatabase ?? "") &&
+  url.pathname === `/${ownedDatabase}`;
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
   url.port === "5440" ||
   !url.pathname.endsWith("_fixture") ||
-  !url.searchParams.get("schema") ||
-  url.searchParams.get("schema") === "public" ||
+  ((!schema || schema === "public") && !ownsPublicSchema) ||
   process.env.DIRECT_URL !== url.toString()
 ) {
   throw new Error(
-    "OSS admin tests require matching disposable loopback DATABASE_URL/DIRECT_URL with a non-public schema.",
+    "OSS admin tests require matching disposable loopback DATABASE_URL/DIRECT_URL with a non-public schema or a dedicated test database.",
   );
 }
 beforeAll(async () => {

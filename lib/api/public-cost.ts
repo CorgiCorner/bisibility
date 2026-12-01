@@ -49,7 +49,7 @@ function providerRateResponse(rate: ProviderRate) {
     pricing_model: rate.pricingModel,
     source_url: rate.sourceUrl,
     ...(rate.pricingModel === "flat"
-      ? { options: rate.options.map(optionResponse) }
+      ? { options: rate.options.map((option) => optionResponse(option, rate.providerId)) }
       : { plans: rate.plans.map(planResponse) }),
   };
 }

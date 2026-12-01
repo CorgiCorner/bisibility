@@ -10,8 +10,8 @@ import { definitionSourceFixture } from "./fixtures";
 import type { CaptureDefinitionInput, DefinitionProducerPorts } from "./model";
 
 /** Existing full-schema owned fixture. Proposed SQL must first be materialized into the host migration chain. */
-export async function definitionDatabaseFixture() {
-  const fixture = await businessLocationDatabase();
+export async function definitionDatabaseFixture(beforeMigration?: string) {
+  const fixture = await businessLocationDatabase(undefined, beforeMigration);
   try {
     const intact = await fixture.client.query(
       "SELECT measurement_definition_authority_intact() AS intact",

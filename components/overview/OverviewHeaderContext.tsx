@@ -4,25 +4,33 @@ import {
   ContextSwitcherCaret,
   contextSwitcherTriggerClassName,
 } from "@/components/shell/ContextSwitcherTrigger";
-import { MenuMultiSelect, MenuSelect } from "@/components/ui/MenuSelect";
+import { MenuItem } from "@/components/ui/MenuItem";
+import { MenuMultiSelect } from "@/components/ui/MenuMultiSelect";
+import { MenuSelect } from "@/components/ui/MenuSelect";
+import { menuSelectRowStyle } from "@/components/ui/MenuSelectOptionItem";
 import { compactLocationLabel } from "@/lib/i18n/location-label";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { OverviewView } from "./types";
 
 export function OverviewHeaderContext({
+  addMarketHref,
   options,
 }: Readonly<{
+  addMarketHref?: string;
   options: OverviewView["toolbar"]["marketOptions"];
 }>) {
   const t = useTranslations("projectDashboard.headerContext");
+  const marketT = useTranslations("shell.market");
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const deviceValue = searchParams.get("device");
   const selectedDevice =
     deviceValue === "desktop" || deviceValue === "mobile" ? deviceValue : "all";
-  if (!options.length) return null;
+  const hasMarkets = options.length > 0;
+  if (!hasMarkets && !addMarketHref) return null;
   const deviceScopeOptions = [
     { label: t("allDevices"), value: "all" },
     { label: t("desktop"), value: "desktop" },
@@ -50,8 +58,20 @@ export function OverviewHeaderContext({
     // biome-ignore lint/a11y/useSemanticElements: labelled header context, matching the shared shell slot
     <div aria-label={t("changeContext")} className="flex min-w-0 items-center gap-1" role="group">
       <MenuMultiSelect
-        allLabel={t("allMarkets")}
+        allLabel={hasMarkets ? t("allMarkets") : undefined}
         ariaLabel={t("markets")}
+        menuFooter={
+          addMarketHref ? (
+            <MenuItem
+              className="w-full"
+              component={Link}
+              href={addMarketHref}
+              style={menuSelectRowStyle}
+            >
+              <span className="text-fg">{marketT("add")}</span>
+            </MenuItem>
+          ) : null
+        }
         minSelected={0}
         onChange={changeMarkets}
         options={options.map((option) => ({
@@ -68,14 +88,16 @@ export function OverviewHeaderContext({
         triggerClassName={`${contextSwitcherTriggerClassName} max-w-[116px] sm:max-w-[220px]`}
         values={searchParams.getAll("market")}
       />
-      <MenuSelect
-        ariaLabel={t("deviceScope")}
-        onChange={changeDevice}
-        options={deviceScopeOptions}
-        trailingIcon={<ContextSwitcherCaret />}
-        triggerClassName={`${contextSwitcherTriggerClassName} max-w-[108px] sm:max-w-none`}
-        value={selectedDevice}
-      />
+      {hasMarkets ? (
+        <MenuSelect
+          ariaLabel={t("deviceScope")}
+          onChange={changeDevice}
+          options={deviceScopeOptions}
+          trailingIcon={<ContextSwitcherCaret />}
+          triggerClassName={`${contextSwitcherTriggerClassName} max-w-[108px] sm:max-w-none`}
+          value={selectedDevice}
+        />
+      ) : null}
     </div>
   );
 }

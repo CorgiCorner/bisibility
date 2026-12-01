@@ -106,6 +106,22 @@ describe("TagsSettingsPage", () => {
     expect(section).toHaveAttribute("data-can-create", "true");
     expect(section).toHaveAttribute("data-can-edit", "true");
     expect(section).toHaveAttribute("data-can-delete", "false");
+    expect(mocks.sectionProps?.initialDialog).toBeUndefined();
+  });
+
+  it.each([
+    ["member", "active", { type: "create" }],
+    ["viewer", "active", undefined],
+    ["admin", "migration_hold", undefined],
+  ])("gates the add=1 dialog for %s in %s", async (role, writeMode, expected) => {
+    mocks.requireReadableProject.mockResolvedValue(projectAccess(role, writeMode));
+    render(
+      await TagsSettingsPage({
+        params: Promise.resolve({ project: "prj_resolved" }),
+        searchParams: Promise.resolve({ add: "1" }),
+      }),
+    );
+    expect(mocks.sectionProps?.initialDialog).toEqual(expected);
   });
 
   it("lets an admin delete tags", async () => {

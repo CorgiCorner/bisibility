@@ -1,4 +1,6 @@
 import "server-only";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { decryptSecret } from "@/lib/providers/crypto";
 import { admitAssistantAttempt } from "./accounting-admission";
 import { AssistantBindingError } from "./accounting-binding";
@@ -75,11 +77,14 @@ export async function runAssistantAttempt(
   const { binding, signal } = input;
   let reservation: Awaited<ReturnType<typeof admitAssistantAttempt>>;
   try {
-    reservation = await assistantTransaction((tx) =>
-      admitAssistantAttempt(tx, binding, input.step),
-    );
+    reservation = await assistantTransaction(async (tx) => {
+      // Every model step, a continuation after a tool included, passes the request gate first.
+      await assertRequestAccessInTransaction(tx, binding.projectId);
+      return admitAssistantAttempt(tx, binding, input.step);
+    });
   } catch (error) {
     if (error instanceof AssistantBindingError) return refused(error.code);
+    if (isActivationRequiredError(error)) return refused("activation_required");
     throw error;
   }
   if (reservation.outcome !== "reserved") {
@@ -196,7 +201,7 @@ export async function runAssistantAttempt(
         const keyId = dispatched.hosted?.keyId ?? null;
         // A key refused before the provider ran anything: the attempt closed at zero above.
         if (outcome === "rejected" && keyRejection && keyId && !text && !calls.length) {
-          void recordHostedAssistantKeyOutcome(keyId, keyRejection);
+          await recordHostedAssistantKeyOutcome(keyId, keyRejection, binding.model.provider);
           return {
             ...{ text, calls, reasoning, error: code, usage: null, cost: null, unknown: false },
             keyRefusal: { keyId, rejection: keyRejection },

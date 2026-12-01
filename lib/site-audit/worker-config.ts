@@ -15,6 +15,14 @@ export async function siteAuditWorkerAvailable() {
   return (await siteAuditWorkerEnabled()) && schedulerDriver() !== "none";
 }
 
+export async function siteAuditDedicatedQueueEnabled() {
+  const row = await prisma.instanceSetting.findUnique({
+    where: { key: "siteAudit.dedicatedQueue" },
+    select: { value: true },
+  });
+  return row?.value === "1";
+}
+
 export async function siteAuditInlineFallbackEnabled() {
   const row = await prisma.instanceSetting.findUnique({
     where: { key: "siteAudit.inlineFallback" },

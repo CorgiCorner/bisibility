@@ -1,4 +1,5 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import type { ActiveSiteAudit, SiteAuditAllowance } from "@/lib/site-audit/allowance";
 import en from "@/messages/core/en/project-site-audit.json";
 import sharedEn from "@/messages/core/en/shared.json";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -7,15 +8,90 @@ import { SiteAuditForm } from "./SiteAuditForm";
 
 const run = vi.fn(async () => undefined);
 
-function renderForm(maxPages = 15) {
+function renderForm(
+  maxPages = 15,
+  allowance?: SiteAuditAllowance,
+  readActiveAudits?: () => Promise<ActiveSiteAudit[]>,
+) {
   return render(
     <FeatureMessagesProvider locale="en" messages={{ ...sharedEn, ...en }} timeZone="UTC">
-      <SiteAuditForm busy={false} canRun maxPages={maxPages} run={run} workerEnabled={false} />
+      <SiteAuditForm
+        allowance={allowance}
+        busy={false}
+        canRun
+        maxPages={maxPages}
+        run={run}
+        workerEnabled={false}
+        readActiveAudits={readActiveAudits}
+      />
     </FeatureMessagesProvider>,
   );
 }
 
+const allowance = {
+  maxPages: 5000,
+  perAudit: 5000,
+  poolRemaining: 34100,
+  poolResetsAt: "2026-12-01T00:00:00.000Z",
+  trial: false,
+  verification: "verified",
+  verifiedMaxPages: 5000,
+  activeAudits: 0,
+  concurrentAudits: 3,
+  alternatives: [{ name: "Agency", maxPages: 20000, perAudit: 20000, monthlyPool: 250000 }],
+} satisfies SiteAuditAllowance;
+
 describe("site audit form", () => {
+  it("shows the current account pool and compares plans for the typed size without losing the draft", () => {
+    renderForm(allowance.maxPages, allowance);
+    expect(screen.getByText(/34,100 pages left this month/)).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Compare plans" })).toBeNull();
+    const field = screen.getByLabelText("Pages to check");
+    fireEvent.change(field, { target: { value: "8000" } });
+    fireEvent.blur(field);
+    expect(field).toHaveValue(8000);
+    expect(screen.getByText(/Agency includes 20,000 pages per audit and 250,000/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Compare plans" })).toHaveAttribute("target", "_blank");
+    fireEvent.change(field, { target: { value: "22000" } });
+    expect(screen.queryByRole("link", { name: "Compare plans" })).toBeNull();
+  });
+
+  it("shows the domain action when verification alone can increase the limit", () => {
+    renderForm(500, { ...allowance, maxPages: 500, verification: "unverified", alternatives: [] });
+    expect(screen.getByText("Ask a project admin to verify the domain.")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Compare plans" })).toBeNull();
+  });
+
+  it("loads active audits on demand and links to the exact report", async () => {
+    const read = vi.fn(
+      async (): Promise<ActiveSiteAudit[]> => [
+        {
+          id: "agr_running",
+          projectId: "prj_second",
+          projectName: "Second project",
+          reportId: "agr_running",
+          kind: "audit",
+          state: "running",
+        },
+      ],
+    );
+    renderForm(allowance.maxPages, { ...allowance, activeAudits: 3 }, read);
+    expect(read).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "View active audits" }));
+    expect(await screen.findByText("Second project")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open report" })).toHaveAttribute(
+      "href",
+      "/app/prj_second/site-audit?audit=agr_running",
+    );
+    expect(screen.getByRole("button", { name: "Run audit" })).toBeDisabled();
+  });
+
+  it("shows the renewal date and prevents starting at zero remaining capacity", () => {
+    renderForm(0, { ...allowance, maxPages: 0, poolRemaining: 0, alternatives: [] });
+    expect(screen.getByText("Pool renews on Dec 1, 2026 UTC.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Run audit" })).toBeDisabled();
+  });
+
   it("sets the field to the limit from the Max button", () => {
     renderForm();
     fireEvent.click(screen.getByRole("button", { name: "Max" }));

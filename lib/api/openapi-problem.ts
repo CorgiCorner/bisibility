@@ -55,6 +55,17 @@ export const problemSchema = {
   type: "object",
 };
 
+export const activationRequiredProblemSchema = {
+  ...problemSchema,
+  properties: {
+    ...problemSchema.properties,
+    code: { const: "activation_required", type: "string" },
+    status: { const: 403, type: "integer" },
+    type: { const: "https://bisibility.com/problems/activation-required", type: "string" },
+  },
+  required: [...problemSchema.required, "code"],
+};
+
 export const subscriptionRequiredProblemSchema = {
   ...problemSchema,
   properties: {

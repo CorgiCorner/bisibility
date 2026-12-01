@@ -45,19 +45,6 @@ export type CheckDepthSplitButtonCopy = {
 
 const caretStyle = { minWidth: 34, paddingLeft: 6, paddingRight: 6 } as const;
 
-function splitButtonStyle(size: CheckDepthSplitButtonSize, variant: "primary" | "secondary") {
-  return {
-    ...(size === "xs" ? buttonXsStyle : { minHeight: 36 }),
-    ...(variant === "secondary"
-      ? {
-          "--control-background-color": "var(--button-secondary-hover-bg)",
-          "--control-hover-background-color":
-            "color-mix(in srgb, var(--fg) 6%, var(--button-secondary-hover-bg))",
-        }
-      : {}),
-  };
-}
-
 export function CheckDepthSplitButton({
   actionLabel,
   actionDescription,
@@ -79,7 +66,7 @@ export function CheckDepthSplitButton({
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const { projectRef } = useProjectWriteMode();
   const compact = size === "xs";
-  const buttonStyle = splitButtonStyle(size, variant);
+  const buttonStyle = compact ? buttonXsStyle : { minHeight: 36 };
   const heightClass = compact ? "min-h-[30px]" : "min-h-[36px]";
   // Feature callers can own presentation without requiring the shared control to load a
   // feature catalog. Existing callers retain their narrow, message-free default.

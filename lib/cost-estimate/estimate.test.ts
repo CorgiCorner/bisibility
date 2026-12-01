@@ -268,7 +268,7 @@ describe("depth-aware flat pricing", () => {
     expect(pagesPerCheck(100)).toBe(10);
   });
 
-  it("prices a top-100 check at the catalog rate for all ten pages", () => {
+  it("prices a top-100 check at the catalog rate for ten pages plus the fixed surcharge page", () => {
     const live = options.find((option) => option.key === "live");
     const standard = options.find((option) => option.key === "standard");
     const priority = options.find((option) => option.key === "priority");
@@ -276,13 +276,39 @@ describe("depth-aware flat pricing", () => {
       throw new Error("All DataForSEO rate options are required for cost estimate tests");
     }
 
-    expect(flatPerCheckCostCents(live, 100)).toBeCloseTo(2, 6);
-    expect(flatPerCheckCostCents(standard, 100)).toBeCloseTo(0.6, 6);
-    expect(flatPerCheckCostCents(priority, 100)).toBeCloseTo(1.2, 6);
-    expect(centsToDollars(flatPerCheckCostCents(standard, 100))).toBeCloseTo(0.006, 6);
+    expect(flatPerCheckCostCents(live, 100)).toBeCloseTo(2.2, 6);
+    expect(flatPerCheckCostCents(standard, 100)).toBeCloseTo(0.66, 6);
+    expect(flatPerCheckCostCents(priority, 100)).toBeCloseTo(1.32, 6);
+    expect(centsToDollars(flatPerCheckCostCents(standard, 100))).toBeCloseTo(0.0066, 6);
   });
 
-  it("estimates 30,000 monthly Live top-100 checks at $600", () => {
+  it("charges the poisoned-result surcharge once per check, whatever the depth", () => {
+    // DataForSEO one-page prices: $0.0006 -> $0.0012, $0.0012 -> $0.0024, $0.002 -> $0.004.
+    const cents = (key: string, depth: 10 | 20 | 50 | 100) => {
+      const option = options.find((entry) => entry.key === key);
+      if (!option) throw new Error(`Missing ${key} option`);
+      return flatPerCheckCostCents(option, depth);
+    };
+    expect([cents("standard", 10), cents("priority", 10), cents("live", 10)]).toEqual([
+      0.12, 0.24, 0.4,
+    ]);
+    expect([cents("live", 20), cents("live", 50), cents("live", 100)]).toEqual([0.6, 1.2, 2.2]);
+    expect(
+      flatPerCheckCostCents(
+        {
+          additionalPageCostCents: 0.2,
+          key: "x",
+          label: "x",
+          shortLabel: "x",
+          turnaround: "x",
+          unitCostCents: 0.2,
+        },
+        20,
+      ),
+    ).toBe(0.4);
+  });
+
+  it("estimates 30,000 monthly Live top-100 checks at $660", () => {
     const estimate = estimateCost(
       { depth: 100, keywordCount: 1000, locationCount: 1, deviceCount: 1, frequency: "daily" },
       dataforseo,
@@ -290,11 +316,11 @@ describe("depth-aware flat pricing", () => {
     );
 
     expect(estimate.monthlyChecks).toBe(30_000);
-    expect(estimate.monthlyCostCents).toBeCloseTo(60_000, 3);
+    expect(estimate.monthlyCostCents).toBeCloseTo(66_000, 3);
     expect(estimate.billingUnitsPerCheck).toBe(10);
   });
 
-  it("estimates 30,000 monthly Live top-10 checks at $60", () => {
+  it("estimates 30,000 monthly Live top-10 checks at $120", () => {
     const estimate = estimateCost(
       { depth: 10, keywordCount: 1000, locationCount: 1, deviceCount: 1, frequency: "daily" },
       dataforseo,
@@ -302,7 +328,7 @@ describe("depth-aware flat pricing", () => {
     );
 
     expect(estimate.monthlyChecks).toBe(30_000);
-    expect(estimate.monthlyCostCents).toBeCloseTo(6_000, 3);
+    expect(estimate.monthlyCostCents).toBeCloseTo(12_000, 3);
     expect(estimate.billingUnitsPerCheck).toBe(1);
     expect(estimate.monthlyBillingUnits).toBe(30_000);
   });

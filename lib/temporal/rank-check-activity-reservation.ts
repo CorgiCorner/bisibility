@@ -7,6 +7,7 @@ import { loadNativeRankRequestCosts } from "../provider-rates/native-rank-reques
 import { LIST_PROVIDER_RATE_CONTEXT } from "../provider-rates/resolver";
 import { estimatedRankCheckCostCents } from "../rank-check/default-cost";
 import { serpProviderChainOrderBy } from "../rank-check/provider-chain-order";
+import { maxRankCheckCostCents, rankCheckMaxReads } from "../rank-check/second-read";
 import { resolveEffectiveSerpDepth } from "../serp/constants";
 import type { RankCheckActivityInput } from "./rank-check-activity-contract";
 
@@ -44,7 +45,12 @@ export async function runningReservation(
       text: true,
       projectId: true,
       publicId: true,
-      project: { select: { defaults: { select: { serpDepth: true } } } },
+      project: {
+        select: {
+          defaults: { select: { serpDepth: true } },
+          restoreAlteredSerpResults: true,
+        },
+      },
       checkSchedule: { select: { serpDepth: true } },
       schedule: { select: { serpDepth: true } },
     },
@@ -58,8 +64,15 @@ export async function runningReservation(
     checkScheduleDepth: keyword.checkSchedule?.serpDepth,
     scheduleDepth: keyword.schedule?.serpDepth,
   });
+  const restoreAlteredSerpResults = keyword.project.restoreAlteredSerpResults;
   const native = connection
-    ? await loadNativeRankRequestCosts(db, connection, [{ keyword: keyword.text, depth }])
+    ? await loadNativeRankRequestCosts(db, connection, [
+        {
+          keyword: keyword.text,
+          depth,
+          ...(typeof restoreAlteredSerpResults === "boolean" ? { restoreAlteredSerpResults } : {}),
+        },
+      ])
     : undefined;
   if (native && native[0] == null) throw new ProviderQuoteUnavailableError();
   const loaded = native
@@ -71,6 +84,15 @@ export async function runningReservation(
     connection?.credentialSource === "hosted" && loaded
       ? { ...loaded, manualAmountCents: null }
       : loaded;
+  const perReadCents = native
+    ? native[0]
+    : estimatedRankCheckCostCents(
+        connection?.provider,
+        depth,
+        context?.manualAmountCents,
+        context ?? LIST_PROVIDER_RATE_CONTEXT,
+        { restoreAlteredSerpResults },
+      );
   return {
     allocationConnection: connection
       ? {
@@ -79,14 +101,14 @@ export async function runningReservation(
           provider: connection.provider,
         }
       : null,
-    estimatedCostCents: native
-      ? native[0]
-      : estimatedRankCheckCostCents(
-          connection?.provider,
-          depth,
-          context?.manualAmountCents,
-          context ?? LIST_PROVIDER_RATE_CONTEXT,
-        ),
+    estimatedCostCents: maxRankCheckCostCents(
+      perReadCents,
+      rankCheckMaxReads({
+        provider: connection?.provider ?? "",
+        hosted: connection?.credentialSource === "hosted",
+        restoreAlteredSerpResults,
+      }),
+    ),
     depth,
     projectId: anchor.projectId,
     keywordPublicId: keyword.publicId,

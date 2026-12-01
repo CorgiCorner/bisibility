@@ -1,5 +1,6 @@
 import { PlanStatusBadge } from "@/components/shell/PlanStatusBadge";
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import shell from "@/messages/core/en/shell.json";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -45,5 +46,14 @@ describe("PlanStatusBadge", () => {
     render(<PlanStatusBadge collapsed projectRef={projectRef} status={{ kind: "pro" }} />);
 
     expect(screen.getByRole("link", { name: "Pro" })).toHaveTextContent("Pro");
+  });
+
+  it("shows a quiet Free indicator that leads to the activation surface", () => {
+    const href = `/app/activate?project=${projectRef}`;
+    render(<PlanStatusBadge projectRef={projectRef} status={{ kind: "free", href }} />);
+
+    const link = screen.getByRole("link", { name: shell.shell.planStatus.freeTitle });
+    expect(link).toHaveTextContent(shell.shell.planStatus.free);
+    expect(link).toHaveAttribute("href", href);
   });
 });

@@ -16,10 +16,11 @@ import type { TimelineSignalRow } from "@/lib/queries/timeline";
 import { AppRealtimeContext } from "@/lib/realtime/useAppRealtime";
 import type { Meta, StoryObj } from "@storybook/react";
 import { AppHeaderFrame } from "./AppHeaderFrame";
+import { AppThemeRoot } from "./AppThemeRoot";
 import { CommandPaletteProvider } from "./CommandPalette";
 import { ShellSkeleton } from "./ShellSkeleton";
 import { Sidebar } from "./Sidebar";
-import { SidebarCollapsedProvider } from "./SidebarCollapsedState";
+import { workspaceShellGrid } from "./workspace-shell-layout";
 import { mockWorkspaces } from "./workspaces.mock";
 
 const context: SetupContext = {
@@ -97,29 +98,29 @@ function WorkspaceLoadingAudit({
           loading ? (
             <ShellSkeleton collapsed={collapsed}>{content}</ShellSkeleton>
           ) : (
-            <SidebarCollapsedProvider defaultCollapsed={collapsed}>
+            <AppThemeRoot
+              className={`min-h-dvh bg-bg ${workspaceShellGrid}`}
+              data-collapsed={collapsed ? "true" : "false"}
+              defaultTheme={undefined}
+            >
               <CommandPaletteProvider projectId={workspace.id} projectRef={workspace.publicId}>
                 <AppRealtimeContext.Provider
                   value={{ notifications: null, operations: [], status: "live" }}
                 >
-                  <div
-                    className={`min-h-dvh bg-bg lg:grid ${collapsed ? "lg:grid-cols-[80px_minmax(0,1fr)]" : "lg:grid-cols-[270px_minmax(0,1fr)]"}`}
-                  >
-                    <Sidebar {...shellProps} />
-                    <div className="flex min-w-0 flex-col">
-                      <AppHeaderFrame
-                        {...shellProps}
-                        user={{ name: "Example user" }}
-                        notificationControl={<span className="size-8" />}
-                      />
-                      <div className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5.5">
-                        {content}
-                      </div>
+                  <Sidebar {...shellProps} />
+                  <div className="flex min-w-0 flex-col">
+                    <AppHeaderFrame
+                      {...shellProps}
+                      user={{ name: "Example user" }}
+                      notificationControl={<span className="size-8" />}
+                    />
+                    <div className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5.5">
+                      {content}
                     </div>
                   </div>
                 </AppRealtimeContext.Provider>
               </CommandPaletteProvider>
-            </SidebarCollapsedProvider>
+            </AppThemeRoot>
           )
         ) : (
           <div className="p-4 sm:p-6">

@@ -14,6 +14,9 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     keyword: { count: mocks.keywordCount, findMany: mocks.keywordFindMany },
+    project: {
+      findUnique: vi.fn(async () => ({ restoreAlteredSerpResults: true })),
+    },
     projectDefaults: { findUnique: mocks.defaults },
     projectMarket: mocks.projectMarket,
     providerConnection: { findFirst: vi.fn().mockResolvedValue(null) },

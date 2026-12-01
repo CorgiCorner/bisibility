@@ -61,7 +61,7 @@ export default async function MarketsPage({ params, searchParams }: Readonly<Mar
           onRestore={restoreProjectMarketFromProject}
           onSave={updateProjectMarket}
           onStatusChange={setProjectMarketEnabled}
-          openNewMarket={pageSearchParams?.["new-market"] === "1"}
+          openNewMarket={canCreateMarket && pageSearchParams?.["new-market"] === "1"}
         />
       </ProjectMarketsMessagesBoundary>
     </PageContent>

@@ -16,7 +16,7 @@ it("allows runs for members without showing connection management", async () => 
 });
 async function open(index = 0) {
   await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[index]);
-  return within(screen.getByRole("dialog", { name: "Column settings" }));
+  return within(screen.getByRole("dialog", { name: "Model settings" }));
 }
 it("counts a valid 500-character prompt with a trailing newline as 500/500", async () => {
   const { preview } = renderNative(true, (f) => {

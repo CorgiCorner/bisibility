@@ -1,10 +1,11 @@
 import { keywordRows } from "@/components/keywords/keywords-fixtures";
 import type { RetrievedResults, StoredResultsIndexEntry } from "@/lib/checks/contract";
+import { keywordHistoryWindows } from "@/lib/rank-reports/history-calendar";
 import { reportAsOf } from "@/lib/rank-reports/report-test-fixture";
 import { detailRouteFixture } from "@/tests/keyword-detail-page-history-fixture";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import KeywordDetailPage from "./page";
 
 const mocks = vi.hoisted(() => ({
@@ -93,7 +94,7 @@ const normalDetailState = {
 };
 
 vi.mock("@/components/keyword-detail-history/KeywordDetailHistory", () => ({
-  KeywordDetailHistory: (props: { history: unknown; keyword: unknown; timeZone: string }) => {
+  KeywordDetailHistory: (props: { history: unknown; timeZone: string }) => {
     positionHistoryProps(props);
     return (
       <div data-testid="position-history">
@@ -179,6 +180,8 @@ const savedEntries: StoredResultsIndexEntry[] = savedResults.map((result) => ({
 }));
 
 describe("KeywordDetailPage", () => {
+  afterEach(() => vi.useRealTimers());
+
   beforeEach(() => {
     vi.clearAllMocks();
     positionHistoryProps.mockClear();
@@ -393,6 +396,52 @@ describe("KeywordDetailPage", () => {
     expect(positionHistoryProps).toHaveBeenCalledWith(
       expect.objectContaining({ timeZone: "Europe/Madrid" }),
     );
+  });
+
+  it.each([
+    ["2026-10-07T10:00:00.000Z", "90d", "attempts"],
+    ["2026-11-16T23:00:00.000Z", "7d", "attempts"],
+    ["2026-11-16T22:59:59.999Z", "30d", "attempts"],
+    [undefined, "30d", "observations"],
+    ["2026-08-01T10:00:00.000Z", "30d", "observations"],
+    ["2026-09-31T10:00:00.000Z", "30d", "observations"],
+    ["2026-10-07", "30d", "observations"],
+    ["2026-11-23T12:00:00.001Z", "30d", "observations"],
+    [["2026-10-07T10:00:00.000Z", "2026-10-08T10:00:00.000Z"], "30d", "observations"],
+  ])("resolves checkLogAt %j to %s and %s", async (checkLogAt, windowId, stream) => {
+    const now = new Date("2026-11-23T12:00:00.000Z");
+    vi.setSystemTime(now);
+    const timeZone = "Europe/Warsaw";
+    const windows = keywordHistoryWindows(now, timeZone);
+    const expectedWindow = windows.find(({ id }) => id === windowId)?.window;
+    mocks.loadRankTrackerCostContext.mockResolvedValue({ timezone: timeZone });
+    mocks.getKeywordDetail.mockResolvedValue({
+      ...normalDetailState,
+      traffic: { hasAnalyticsConnection: false, pages: [], query: null },
+    });
+
+    render(
+      await KeywordDetailPage({
+        params: Promise.resolve({ id: "kw_ranked", project: "prj_1" }),
+        searchParams: Promise.resolve({ checkLogAt, listScope: "q=alpha" }),
+      }),
+    );
+
+    expect(screen.getByRole("link", { name: "All keywords" })).toHaveAttribute(
+      "href",
+      "/app/prj_1/rank-tracker?q=alpha",
+    );
+    expect(mocks.loadKeywordDetailHistoryWindow).toHaveBeenCalledExactlyOnceWith(
+      { projectId: "prj_1", keywordId: "kw_ranked", windows },
+      expectedWindow,
+      expect.any(Object),
+    );
+    expect(positionHistoryProps).toHaveBeenCalledWith(
+      expect.objectContaining({ initialStream: stream }),
+    );
+    expect(mocks.refreshKeywordHistoryWindow).not.toHaveBeenCalled();
+    expect(mocks.loadKeywordHistoryPage).not.toHaveBeenCalled();
+    expect(mocks.loadKeywordHistorySnapshot).not.toHaveBeenCalled();
   });
 
   it("falls back to UTC when costContext lacks a timezone", async () => {

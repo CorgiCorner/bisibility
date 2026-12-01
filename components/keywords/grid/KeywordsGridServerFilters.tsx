@@ -35,9 +35,12 @@ export function KeywordsGridServerFilters(props: Props) {
       keywordsPath={props.keywordsPath}
       lens={props.lens}
       locationOptions={props.locationOptions}
-      onApply={(next) => {
-        props.navigateQuery(patchRankTrackerFilters(props.query, next), [
+      onApply={(next, locationId) => {
+        const query = patchRankTrackerFilters(props.query, next);
+        if (locationId !== undefined) query.lens = { ...query.lens, locationId };
+        props.navigateQuery(query, [
           ...RANK_TRACKER_FILTER_FIELDS,
+          ...(locationId === undefined ? [] : (["location"] as const)),
           "page",
         ]);
         props.onClose();

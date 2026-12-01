@@ -59,6 +59,7 @@ export function DataTable<TRow extends DataTableRowBase>({
   footerStart,
   id,
   layout = "auto",
+  onColumnOrderChange,
   onColumnSizingChange,
   onColumnVisibilityChange,
   onExpandedChange,
@@ -180,7 +181,7 @@ export function DataTable<TRow extends DataTableRowBase>({
       tabIndex={tabIndex}
     >
       <div
-        className="w-full min-w-full shrink-0"
+        className={cn("w-full min-w-full shrink-0", layout === "fill" && "flex grow flex-col")}
         style={{
           minWidth: "100%",
           width: `max(100%, var(${DATA_TABLE_WIDTH_VARIABLE}))`,
@@ -189,8 +190,11 @@ export function DataTable<TRow extends DataTableRowBase>({
         <DataTableHeader
           bordered={bordered}
           hasBody={layout === "fill" || renderedRows.length > 0 || emptyState !== undefined}
+          onColumnOrderChange={onColumnOrderChange}
           onSelectionChange={onSelectionChange}
           onSortingChange={onSortingChange}
+          pending={pending}
+          scrollElement={container.scrollElement}
           rows={selectionRows}
           selectable={selectable}
           selection={selection}
@@ -222,6 +226,13 @@ export function DataTable<TRow extends DataTableRowBase>({
           table={table}
           visibleColumns={visibleColumns}
         />
+        {layout === "fill" && renderedRows.length > 0 ? (
+          // The rule is clipped when rows leave no space before the footer or frame.
+          <div
+            aria-hidden="true"
+            className="relative min-h-0 flex-1 overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-soft"
+          />
+        ) : null}
       </div>
       <DataTableFooter
         footerStart={footerStart}

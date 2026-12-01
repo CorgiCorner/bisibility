@@ -255,6 +255,23 @@ describe("rank-check run app routes", () => {
     );
   });
 
+  it("signs the preview for the actor and payment option the launch will check", async () => {
+    // The run dialog previews through this route and launches through the server action. The
+    // payment quote binds both values, so a preview without them is refused at every launch.
+    await preview(
+      json("/api/rank-check-runs/preview", {
+        paymentOptionId: "option-a",
+        projectId,
+        spec: { kind: "all", v: 1 },
+        trigger: "manual",
+      }),
+    );
+
+    expect(mocks.preview).toHaveBeenCalledWith(
+      expect.objectContaining({ actorId: mocks.actor.id, paymentOptionId: "option-a" }),
+    );
+  });
+
   it("previews the manual overlap rule only when the run dialog asks for it", async () => {
     await preview(
       json("/api/rank-check-runs/preview", {

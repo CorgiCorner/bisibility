@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createAgentReport,
+  findAgentReportCursor,
   getAgentReport,
   getAgentReportRecord,
   listAgentReportPage,
@@ -74,6 +75,7 @@ describe("agent report storage", () => {
     await getAgentReport({ projectId: "project2", reportId });
     expect(mocks.findFirst).toHaveBeenCalledWith({
       where: { projectId: "project2", publicId: reportId },
+      include: { siteAuditRetention: true },
     });
     mocks.findFirst.mockClear();
     await expect(getAgentReport({ projectId: "project1", reportId: "internal" })).rejects.toThrow();
@@ -83,7 +85,15 @@ describe("agent report storage", () => {
     await listAgentReports({ projectId: "project1", kind: "site_audit", limit: 12 });
     expect(mocks.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { projectId: "project1", kind: "site_audit" },
+        where: {
+          projectId: "project1",
+          kind: "site_audit",
+          OR: [
+            { siteAuditRetention: null },
+            { siteAuditRetention: { summaryUntil: null } },
+            { siteAuditRetention: { summaryUntil: { gt: expect.any(Date) } } },
+          ],
+        },
         take: 12,
         select: { publicId: true, kind: true, title: true, createdAt: true },
       }),
@@ -101,14 +111,37 @@ describe("agent report storage", () => {
         where: {
           projectId: "project1",
           OR: [
-            { createdAt: { lt: row.createdAt } },
-            { createdAt: row.createdAt, publicId: { lt: reportId } },
+            { siteAuditRetention: null },
+            { siteAuditRetention: { summaryUntil: null } },
+            { siteAuditRetention: { summaryUntil: { gt: expect.any(Date) } } },
           ],
+          AND: {
+            OR: [
+              { createdAt: { lt: row.createdAt } },
+              { createdAt: row.createdAt, publicId: { lt: reportId } },
+            ],
+          },
         },
         take: 2,
       }),
     );
     await expect(listAgentReports({ projectId: "project1", limit: 101 })).rejects.toThrow();
+  });
+  it("finds an expired cursor anchor without returning report evidence", async () => {
+    mocks.findFirst.mockResolvedValue({
+      ...row,
+      siteAuditRetention: { summaryUntil: new Date(Date.now() - 1000) },
+    });
+    expect(await getAgentReport({ projectId: row.projectId, reportId })).toBeNull();
+    expect(await findAgentReportCursor(row.projectId, reportId)).toEqual({
+      id: reportId,
+      kind: row.kind,
+      createdAt: row.createdAt.toISOString(),
+    });
+    expect(mocks.findFirst).toHaveBeenLastCalledWith({
+      where: { projectId: row.projectId, publicId: reportId },
+      select: { publicId: true, kind: true, createdAt: true },
+    });
   });
 });
 

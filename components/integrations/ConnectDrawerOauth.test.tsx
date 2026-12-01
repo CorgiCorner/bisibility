@@ -830,6 +830,31 @@ describe("ConnectDrawerOauth", () => {
     ).toBeNull();
   });
 
+  it("shows the activation message when discovery is refused", () => {
+    render(
+      <ConnectDrawerOauthSelection
+        allowManualEntry={false}
+        isGa4
+        manualEntry={false}
+        onManualEntryChange={vi.fn()}
+        onPropertyChange={vi.fn()}
+        onPropertyErrorChange={vi.fn()}
+        onSelect={vi.fn()}
+        pending={false}
+        property=""
+        propertyError={null}
+        readOnly={false}
+        setup={{
+          reason: "activation_required",
+          properties: [],
+          provider: "ga4",
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Activate a paid plan to run this action.")).toBeInTheDocument();
+  });
+
   it("uses the typed GA4 discovery failure class instead of provider error prose", () => {
     render(
       <ConnectDrawerOauthSelection

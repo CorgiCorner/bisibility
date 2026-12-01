@@ -1,8 +1,9 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import type { LocalDatabase } from "@/lib/local-monitoring-store/context";
+import { redactOpsText } from "@/lib/ops/redact-text";
 import { recurringMonitorsEnabled } from "./config";
-import { produceRecurringOccurrence } from "./produce-one";
+import { produceRecurringOccurrence, RecurringAccessCheckError } from "./produce-one";
 /** Called by existing worker sweep only. No additional timer, cron or direct provider I/O. */
 export async function produceDueRecurringMonitors(
   options: { db?: LocalDatabase; clock?: () => Date } = {},
@@ -29,7 +30,18 @@ export async function produceDueRecurringMonitors(
     )
     ORDER BY c."nextDueAt",c."approvalId" LIMIT 25`;
   const outcomes = [];
-  for (const row of rows) outcomes.push(await produceRecurringOccurrence(row.id, db, now));
+  for (const row of rows)
+    outcomes.push(
+      await produceRecurringOccurrence(row.id, db, now).catch((error: unknown) => {
+        // The rolled back approval stays due and is retried next sweep; the rest still run.
+        if (!(error instanceof RecurringAccessCheckError)) throw error;
+        console.error("[local-monitor] recurring request check failed", {
+          id: row.id,
+          error: redactOpsText(error.cause),
+        });
+        return "skipped" as const;
+      }),
+    );
   return {
     enabled: true,
     queued: outcomes.filter((v) => v === "queued").length,

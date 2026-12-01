@@ -1,10 +1,12 @@
+import { Button } from "@/components/ui/Button";
 import { useLocale, useTranslations } from "next-intl";
 import { deferralDetail } from "./deferral-reason-copy";
 import type { RunPageSummary } from "./RunPageModel";
 import type { RunPageData } from "./RunPageTypes";
 
 type RunPageCountersProps = {
-  onShowSkipped: () => void;
+  allTargetsUnconfirmed: boolean;
+  onShowReviewTargets: () => void;
   run: RunPageData;
   summary: RunPageSummary;
 };
@@ -13,7 +15,12 @@ function width(value: number, total: number): string {
   return `${total ? (value / total) * 100 : 0}%`;
 }
 
-export function RunPageCounters({ onShowSkipped, run, summary }: Readonly<RunPageCountersProps>) {
+export function RunPageCounters({
+  allTargetsUnconfirmed,
+  onShowReviewTargets,
+  run,
+  summary,
+}: Readonly<RunPageCountersProps>) {
   const locale = useLocale();
   const t = useTranslations("projectRuns.rankRuns");
   if (summary.planned) return null;
@@ -27,26 +34,23 @@ export function RunPageCounters({ onShowSkipped, run, summary }: Readonly<RunPag
         <p className="m-0 text-[12.5px] leading-[1.55] text-fg">{summary.skippedLine}</p>
       ) : (
         <>
-          <p className="m-0 w-fit text-[11.5px] leading-[1.6] text-fg">
-            {summary.matchedLine}
-            {run.counts.skipped > 0 ? (
-              <>
-                <span aria-hidden className="px-2 text-fg-muted">
-                  /
-                </span>
-                <button
-                  className="border-0 border-b border-dashed border-border-control bg-transparent p-0 font-sans text-[11.5px] text-fg"
-                  onClick={onShowSkipped}
-                  title={t("summary.skippedOrBlockedExplanation")}
-                  type="button"
-                >
-                  {t("counters.skippedOrBlocked", {
-                    count: new Intl.NumberFormat(locale).format(run.counts.skipped),
-                  })}
-                </button>
-              </>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <p className="m-0 text-[11.5px] leading-[1.6] text-fg">{summary.matchedLine}</p>
+            {allTargetsUnconfirmed ? (
+              <p className="m-0 text-[11.5px] leading-[1.6] text-fg-muted">
+                {t("counters.unconfirmedTargets", { count: run.counts.skipped })}
+              </p>
+            ) : run.counts.skipped > 0 ? (
+              <Button
+                aria-controls="run-page-targets-table"
+                onClick={onShowReviewTargets}
+                size="xs"
+                variant="secondary"
+              >
+                {t("counters.showReviewTargets", { count: run.counts.skipped })}
+              </Button>
             ) : null}
-          </p>
+          </div>
           <div
             aria-label={t("progressAria", { progress: summary.progressLabel })}
             aria-valuemax={run.counts.total}

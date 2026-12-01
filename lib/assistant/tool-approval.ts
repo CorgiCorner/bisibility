@@ -6,6 +6,7 @@ import { writeAudit } from "@/lib/auth/audit";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { scheduleToolScope } from "@/lib/mcp/schedule-tool-scope";
 import { mcpToolRestCall } from "@/lib/mcp/tools";
 import { assistantArgsHash, bindAssistantToolArgs } from "./tool-arguments";
 import { assistantToolHasCostCeiling, findAssistantTool } from "./tool-policy";
@@ -148,24 +149,30 @@ export async function decideAssistantTool(
     throw new AssistantApprovalError("permission_denied");
   if (decision.decision === "approve") {
     if (isProjectReadOnly(project.writeMode)) throw new AssistantApprovalError("project_read_only");
-    const rest = mcpToolRestCall(call.toolName, args);
-    const path = new URL(`https://assistant.local/api/v1${rest.path}`).pathname
-      .replace(/^\/api\/v1\/?/, "")
-      .split("/")
-      .filter(Boolean)
-      .map(decodeURIComponent);
-    const policy = operationPolicyForRequest(rest.method, path);
-    if (
-      !policy ||
-      !hasScope(scopesForRole(membership.role), policy.requiredScope) ||
-      (policy.capability &&
-        !canProjectAction(
-          membership.role,
-          policy.capability.action,
-          policy.capability.resourceType,
-        ))
-    )
-      throw new AssistantApprovalError("permission_denied");
+    const scope = scheduleToolScope(call.toolName, args);
+    if (scope) {
+      if (!hasScope(scopesForRole(membership.role), scope))
+        throw new AssistantApprovalError("permission_denied");
+    } else {
+      const rest = mcpToolRestCall(call.toolName, args);
+      const path = new URL(`https://assistant.local/api/v1${rest.path}`).pathname
+        .replace(/^\/api\/v1\/?/, "")
+        .split("/")
+        .filter(Boolean)
+        .map(decodeURIComponent);
+      const policy = operationPolicyForRequest(rest.method, path);
+      if (
+        !policy ||
+        !hasScope(scopesForRole(membership.role), policy.requiredScope) ||
+        (policy.capability &&
+          !canProjectAction(
+            membership.role,
+            policy.capability.action,
+            policy.capability.resourceType,
+          ))
+      )
+        throw new AssistantApprovalError("permission_denied");
+    }
   }
   const status = decision.decision === "approve" ? "approved" : "denied";
   const changed = await tx.assistantToolCall.updateMany({

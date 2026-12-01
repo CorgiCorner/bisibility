@@ -36,16 +36,20 @@ export async function listPromptRevisions(projectId: string, promptId: string) {
 }
 async function topicExists(tx: TrackingTransaction, projectId: string, topicId?: string | null) {
   if (topicId)
-    requireFound(
+    return requireFound(
       await tx.aiTopic.findFirst({ where: { projectId, id: topicId, archivedAt: null } }),
       "Topic",
     );
 }
+/** Trusted server-side origins. Client input never selects one. */
+export type PromptCreationSource = { method: "agent_suggested" };
+
 export function createPrompt(
   projectId: string,
   input: PromptInput,
   limits: TrackingLimits = DEFAULT_TRACKING_LIMITS,
   transaction?: TrackingTransaction,
+  source?: PromptCreationSource,
 ) {
   const data = promptInputSchema.parse(input);
   return inTrackingTransaction(transaction, async (tx) => {
@@ -56,12 +60,14 @@ export function createPrompt(
       projectId,
       dimensions: ["trackedPrompts"],
     });
-    const provenance = await resolvePromptProvenance(tx, projectId, data);
+    const provenance = source
+      ? { generationId: null, generationDraftId: null, provenance: jsonInput(source) }
+      : await resolvePromptProvenance(tx, projectId, data);
     const created = await tx.aiPrompt.create({
       data: {
         projectId,
         publicId: makePublicId("aip"),
-        pausedAt: data.paused ? new Date() : null,
+        pausedAt: capacity.pauseNewPrompts || data.paused ? new Date() : null,
         topicId: data.topicId,
         label: data.label,
         revisions: {
@@ -96,11 +102,11 @@ export function updatePrompt(
   return prisma.$transaction(async (tx) => {
     await prepareResourceCapacity(tx, { projectId: projectId, dimensions: [] });
     await lockTrackingProject(tx, projectId);
-    await topicExists(tx, projectId, data.topicId);
+    const targetTopic = await topicExists(tx, projectId, data.topicId);
     const prompt = requireFound(
       await tx.aiPrompt.findFirst({
         where: { projectId, id: promptId, archivedAt: null },
-        include: { revisions: { ...revisions, take: 1 } },
+        include: { revisions: { ...revisions, take: 1 }, topic: true },
       }),
       "Prompt",
     );
@@ -136,6 +142,13 @@ export function updatePrompt(
       projectId,
       dimensions: ["trackedPrompts"],
       activating: data.paused === false && prompt.pausedAt !== null,
+      activatingPrompts:
+        data.topicId !== undefined &&
+        data.topicId !== prompt.topicId &&
+        data.paused !== true &&
+        prompt.pausedAt === null &&
+        Boolean(prompt.topic?.pausedAt || prompt.topic?.archivedAt) &&
+        !targetTopic?.pausedAt,
     });
     const updated = await tx.aiPrompt.update({
       where: { id: promptId },

@@ -37,7 +37,13 @@ function HistoryCostText({ cost }: Readonly<{ cost: HistoryRow["cost"] }>) {
   const t = useTranslations("researchHistory");
   if (cost.kind === "cached") return <span>{t("cached")}</span>;
   if (cost.kind === "unknown") return <span>-</span>;
-  return <span>{formatPaymentAmount(cost.amount, locale)}</span>;
+  return (
+    <span>
+      {[cost.amount, cost.additional]
+        .flatMap((amount) => (amount ? [formatPaymentAmount(amount, locale)] : []))
+        .join(" + ")}
+    </span>
+  );
 }
 
 function dayLabel(
@@ -96,7 +102,7 @@ export function HistoryRowList({
 }: Readonly<{
   groups: readonly HistoryDayGroup[];
   onOpen: (row: HistoryRow) => void;
-  onTogglePin: (row: HistoryRow) => void;
+  onTogglePin?: (row: HistoryRow) => void;
   openHref?: (row: HistoryRow) => string;
   pinned: (row: HistoryRow) => boolean;
   renderMeta: (row: HistoryRow) => ReactNode;
@@ -170,17 +176,19 @@ export function HistoryRowList({
                       {content}
                     </button>
                   )}
-                  <IconButton
-                    aria-label={t(isPinned ? "unpin" : "pin", { title: row.title })}
-                    aria-pressed={isPinned}
-                    className="size-8 shrink-0 text-fg-muted"
-                    data-history-pin=""
-                    onClick={() => onTogglePin(row)}
-                    size="small"
-                    type="button"
-                  >
-                    <PushPin aria-hidden size={16} weight="regular" />
-                  </IconButton>
+                  {onTogglePin ? (
+                    <IconButton
+                      aria-label={t(isPinned ? "unpin" : "pin", { title: row.title })}
+                      aria-pressed={isPinned}
+                      className="size-8 shrink-0 text-fg-muted"
+                      data-history-pin=""
+                      onClick={() => onTogglePin(row)}
+                      size="small"
+                      type="button"
+                    >
+                      <PushPin aria-hidden size={16} weight="regular" />
+                    </IconButton>
+                  ) : null}
                 </li>
               );
             })}

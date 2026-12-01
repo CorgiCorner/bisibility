@@ -5,6 +5,7 @@ import { formatProviderCost } from "@/lib/checks/provider-cost-format";
 import { providerLabel } from "@/lib/checks/provider-label";
 import { isUnrunnableReason } from "@/lib/rank-check/runnable-reasons";
 import type { useTranslations } from "next-intl";
+import { isUnconfirmedRunTarget } from "./RunPageModel";
 import type { RunPageData, RunPageItem } from "./RunPageTypes";
 import { localizedBlockedRunCopy } from "./rank-run-copy";
 export function runTargetNote(
@@ -30,7 +31,7 @@ export function runTargetNote(
         }),
       )
       .join(" ");
-  if (item.blockedReason === "send_unconfirmed") return t("targetPresentation.sendUnconfirmed");
+  if (isUnconfirmedRunTarget(item)) return "";
   if (
     item.blockedReason === "target_paused" ||
     item.blockedReason === "location_language_unavailable"

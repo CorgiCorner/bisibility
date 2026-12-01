@@ -7,7 +7,9 @@ export const ACCOUNT_ACCESS_EMAIL_PURPOSES = [
   "change-email",
   "team-invitation",
 ] as const;
-/** Extensions define their own notification purposes; only account-access purposes bypass the switch. */
+/** Owner alerts stay on when product notification email is switched off. */
+const OPERATIONAL_EMAIL_PURPOSES = ["ai-limit-alert"] as const;
+/** Extensions define their own notification purposes; account-access and operational purposes bypass the switch. */
 export type EmailPurpose = string;
 
 export const NOTIFICATIONS_DISABLED_REASON =
@@ -21,7 +23,8 @@ export function emailNotificationsDisabled() {
 export function skipEmailNotification(purpose: EmailPurpose = "notification") {
   if (
     !emailNotificationsDisabled() ||
-    (ACCOUNT_ACCESS_EMAIL_PURPOSES as readonly string[]).includes(purpose)
+    (ACCOUNT_ACCESS_EMAIL_PURPOSES as readonly string[]).includes(purpose) ||
+    (OPERATIONAL_EMAIL_PURPOSES as readonly string[]).includes(purpose)
   )
     return false;
   console.info(`[email] skipped purpose=${purpose}: notifications disabled`);

@@ -1,4 +1,5 @@
 import type { RetainedSubmission } from "@/lib/provider-evidence/recovery/submission";
+import { providerTagBase, providerTagRead } from "@/lib/provider-usage/tag";
 import { ORGANIC_LIVE_PATH, ORGANIC_POST_PATH } from "./capabilities";
 import type { HistoryTask } from "./history";
 import { record } from "./outcomes";
@@ -15,6 +16,7 @@ const FIELDS = [
   "depth",
   "priority",
   "search_param",
+  "resolve_poisoned_results",
   "find_targets_in",
   "stop_crawl_on_match",
 ] as const;
@@ -91,7 +93,13 @@ export function matchHistoryTask(
     return { kind: "missing_retained_payload" };
   }
   if (!tag) return { kind: "no_match" };
-  const tagged = candidates.filter((candidate) => candidate.tag === tag);
+  const read = providerTagRead(tag);
+  if (read === null) return { kind: "no_match" };
+  const base = providerTagBase(tag);
+  const tagged = candidates.filter((candidate) => {
+    if (!candidate.tag || providerTagRead(candidate.tag) !== read) return false;
+    return providerTagBase(candidate.tag) === base;
+  });
   if (tagged.length > 1) return { kind: "ambiguous" };
   const task = tagged[0];
   return task?.metadata &&

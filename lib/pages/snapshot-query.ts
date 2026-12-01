@@ -3,6 +3,7 @@ import type { ConversionSource } from "@/lib/conversions/types";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { canonicalPagePathSql } from "./page-path";
 import type { StoredSitemapRead } from "./sitemap-read-model";
+import { sitemapPageSourceJoin } from "./sitemap-sql";
 import type { SnapshotMetricId } from "./snapshot-view";
 import { pageBucketSql, snapshotStatusCtes } from "./status-sql";
 
@@ -140,11 +141,7 @@ function membersCte(input: SnapshotMetricQuery) {
           AND member."pageId" = page.id
       ) AS in_snapshot
     FROM "project_pages" page
-    LEFT JOIN LATERAL (
-      SELECT source."firstSeenAt", source."lastSeenAt"
-      FROM "project_page_sources" source
-      WHERE source."pageId" = page.id AND source.source = 'sitemap'::"ProjectPageSourceKind"
-    ) sitemap ON true
+    ${sitemapPageSourceJoin}
     WHERE page."projectId" = ${input.projectId}
       AND ${tagLimit(input.tagId)}
   )`;

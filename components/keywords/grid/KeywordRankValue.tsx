@@ -66,6 +66,7 @@ export function KeywordRankValue({
   if (row.rankEvidence && !marketGridParent(row))
     return (
       <RankResultMarker
+        compact={compact}
         evidence={row.rankEvidence.projection}
         position={row.rankEvidence.position}
       />
@@ -82,7 +83,7 @@ export function KeywordRankValue({
         ? t("freshnessUnknownHelp")
         : detail;
     return (
-      <div className="grid min-w-0 gap-0.5 text-right leading-tight">
+      <div className="grid min-w-0 justify-items-end gap-0.5 text-right leading-tight">
         <KeywordCellHelp
           label={value}
           description={explanation}

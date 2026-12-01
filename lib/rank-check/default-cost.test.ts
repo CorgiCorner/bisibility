@@ -17,12 +17,33 @@ describe("defaultCostPerCheckCents", () => {
   });
 
   it.each([
-    [10, 0.2],
-    [20, 0.4],
-    [50, 1],
-    [100, 2],
+    // Result pages at the Live rate plus one fixed surcharge page per check.
+    [10, 0.4],
+    [20, 0.6],
+    [50, 1.2],
+    [100, 2.2],
   ] as const)("returns the DataForSEO Live top-%i estimate", (depth, expected) => {
     expect(defaultCostPerCheckCents("dataforseo", depth)).toBe(expected);
+  });
+
+  it("omits the surcharge page when the project turns restoration off", () => {
+    expect(defaultCostPerCheckCents("dataforseo", 10, { restoreAlteredSerpResults: false })).toBe(
+      0.2,
+    );
+    expect(defaultCostPerCheckCents("dataforseo", 100, { restoreAlteredSerpResults: false })).toBe(
+      2,
+    );
+    expect(
+      estimatedRankCheckCostCents("dataforseo", 10, null, LIST_PROVIDER_RATE_CONTEXT, {
+        restoreAlteredSerpResults: true,
+      }),
+    ).toBe(0.4);
+    expect(
+      estimatedRankCheckCostCents("dataforseo", 100, null, LIST_PROVIDER_RATE_CONTEXT, {
+        restoreAlteredSerpResults: false,
+      }),
+    ).toBe(2);
+    expect(defaultCostPerCheckCents("serpapi", 10, { restoreAlteredSerpResults: false })).toBe(1);
   });
 
   it("returns zero for unknown providers", () => {

@@ -27,7 +27,11 @@ export type AiResearchCatalog = {
   fetchedAt: string;
   actualCostAvailable?: boolean;
 };
-export type AiCatalogFailureReason = "no_source" | "provider_unavailable" | "contended";
+export type AiCatalogFailureReason =
+  | "no_source"
+  | "provider_unavailable"
+  | "contended"
+  | "activation_required";
 
 export type AiCatalogOutcome =
   | { ok: true; catalog: AiResearchCatalog }

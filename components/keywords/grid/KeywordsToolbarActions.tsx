@@ -2,6 +2,8 @@
 
 import { ProjectReadOnlyTooltip } from "@/components/shell/ProjectWriteModeNotices";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
+import { Button } from "@/components/ui/Button";
+import { ButtonGroup } from "@/components/ui/ButtonGroup";
 import { DataTableColumnsMenu } from "@/components/ui/data-table/DataTableColumnsMenu";
 import { DataTableDensityMenu } from "@/components/ui/data-table/DataTableDensityMenu";
 import type {
@@ -10,34 +12,33 @@ import type {
 } from "@/components/ui/data-table/data-table-types";
 import { Menu } from "@/components/ui/Menu";
 import { MenuItem } from "@/components/ui/MenuItem";
+import { menuSelectPaperStyle } from "@/components/ui/MenuSelect";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { trackKeywordAction } from "@/lib/analytics/product-interactions";
 import type { KeywordRow } from "@/lib/queries/keywords";
-import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { ArrowClockwiseIcon as ArrowClockwise } from "@phosphor-icons/react/dist/csr/ArrowClockwise";
+import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
+import { DotsThreeIcon as DotsThree } from "@phosphor-icons/react/dist/csr/DotsThree";
 import { DownloadSimpleIcon as DownloadSimple } from "@phosphor-icons/react/dist/csr/DownloadSimple";
 import { FunnelIcon as Funnel } from "@phosphor-icons/react/dist/csr/Funnel";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
 import { UploadSimpleIcon as UploadSimple } from "@phosphor-icons/react/dist/csr/UploadSimple";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
-import { KeywordsToolbarButton, toolbarSecondaryIconClassName } from "./KeywordsToolbarButton";
-import "./KeywordsToolbarActions.module.css";
-
-const menuRowStyle = { alignItems: "center", display: "flex", gap: "10px", minHeight: 36 };
+import { useState } from "react";
+import { KeywordsToolbarButton } from "./KeywordsToolbarButton";
 
 type KeywordsToolbarActionsProps = {
-  columnOrderControl?: ReactNode;
+  columnOrder?: readonly string[];
   columnSizing: Record<string, number>;
   columns: readonly DataTableColumn<KeywordRow>[];
   columnVisibility: Record<string, boolean>;
   density: DataTableDensity;
   filterCount: number;
   id: string;
-  onAddKeyword?: () => void;
   onColumnSizingChange: (next: Record<string, number>) => void;
+  onColumnOrderChange?: (next: readonly string[]) => void;
   onColumnVisibilityChange: (next: Record<string, boolean>) => void;
   onDensityChange: (density: DataTableDensity) => void;
-  onImportCsv?: () => void;
   exportDisabled?: boolean;
   onOpenExport: () => void;
   onOpenFilters: () => void;
@@ -46,18 +47,17 @@ type KeywordsToolbarActionsProps = {
 };
 
 export function KeywordsToolbarActions({
-  columnOrderControl,
+  columnOrder,
   columnSizing,
   columns,
   columnVisibility,
   density,
   filterCount,
   id,
-  onAddKeyword,
   onColumnSizingChange,
+  onColumnOrderChange,
   onColumnVisibilityChange,
   onDensityChange,
-  onImportCsv,
   exportDisabled,
   onOpenExport,
   onOpenFilters,
@@ -66,43 +66,16 @@ export function KeywordsToolbarActions({
 }: Readonly<KeywordsToolbarActionsProps>) {
   const t = useTranslations("projectRankTracker.list.toolbar");
   const filterT = useTranslations("projectRankTracker.list.filterBar");
-  const [transferAnchor, setTransferAnchor] = useState<null | HTMLElement>(null);
-  const { readOnly } = useProjectWriteMode();
-  const mobileTooltips = useMediaQuery("(max-width:1023px)");
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const hasFilters = filterCount > 0;
-
-  function transfer(action: "add" | "import" | "export", callback?: () => void) {
-    trackKeywordAction(action, "rank_tracker_toolbar");
-    callback?.();
-  }
-
   return (
-    <div
-      className="contents lg:ml-auto lg:flex lg:flex-none lg:flex-nowrap lg:items-center lg:gap-1.5"
-      data-keywords-toolbar-actions=""
-    >
-      <span className="keyword-toolbar-columns inline-flex">
-        <DataTableColumnsMenu
-          footerContent={columnOrderControl}
-          columnSizing={columnSizing}
-          columns={columns}
-          columnVisibility={columnVisibility}
-          id={id}
-          onColumnSizingChange={onColumnSizingChange}
-          onColumnVisibilityChange={onColumnVisibilityChange}
-        />
-      </span>
+    <div className="flex min-w-0 flex-wrap items-center gap-2" data-keywords-toolbar-actions="">
       <KeywordsToolbarButton
-        showTooltip={mobileTooltips}
+        showTooltip={false}
         label={t("filters")}
+        labelFrom="always"
         onClick={onOpenFilters}
-        startIcon={
-          <Funnel
-            weight="regular"
-            size={15}
-            className={hasFilters ? "text-current" : toolbarSecondaryIconClassName}
-          />
-        }
+        startIcon={<Funnel aria-hidden weight="regular" size={15} />}
         style={{
           "--control-background-color": hasFilters ? "var(--accent-soft)" : "var(--bg-elev)",
           "--control-color": hasFilters ? "var(--accent)" : "var(--fg-muted)",
@@ -110,132 +83,126 @@ export function KeywordsToolbarActions({
         variant="secondary"
       >
         {hasFilters ? (
-          <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent-solid px-1 font-sans tabular-nums text-ui-micro text-accent-on-solid lg:static lg:ml-1">
+          <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent-solid px-1 font-sans tabular-nums text-ui-micro text-accent-on-solid">
             {filterCount}
           </span>
         ) : null}
       </KeywordsToolbarButton>
-      <span className="hidden lg:inline-flex">
-        <DataTableDensityMenu density={density} onDensityChange={onDensityChange} />
-      </span>
-      <span className="inline-flex lg:hidden">
-        <KeywordsToolbarButton
-          showTooltip={mobileTooltips}
-          aria-controls={transferAnchor ? "keyword-transfer-menu" : undefined}
-          aria-expanded={transferAnchor ? "true" : undefined}
+      <DataTableColumnsMenu
+        ariaLabel={t("display")}
+        columnOrder={columnOrder}
+        columnSizing={columnSizing}
+        columns={columns}
+        columnVisibility={columnVisibility}
+        footerContent={<DataTableDensityMenu density={density} onDensityChange={onDensityChange} />}
+        id={id}
+        onColumnSizingChange={onColumnSizingChange}
+        onColumnOrderChange={onColumnOrderChange}
+        onColumnVisibilityChange={onColumnVisibilityChange}
+      />
+      <Tooltip content={t("moreActions")}>
+        <Button
+          aria-label={t("moreActions")}
+          aria-expanded={Boolean(anchor)}
           aria-haspopup="menu"
-          label={t("importOrExport")}
-          onClick={(event) => setTransferAnchor(event.currentTarget)}
-          startIcon={
-            <UploadSimple weight="regular" size={15} className={toolbarSecondaryIconClassName} />
-          }
-          variant="secondary"
+          className="w-8.5 min-w-0 px-0"
+          loading={refreshing}
+          onClick={(event) => setAnchor(event.currentTarget)}
+          size="sm"
+          variant="outline"
+          startIcon={<DotsThree aria-hidden size={16} weight="regular" />}
         />
-      </span>
+      </Tooltip>
       <Menu
-        anchorEl={transferAnchor}
-        id="keyword-transfer-menu"
-        onClose={() => setTransferAnchor(null)}
-        open={Boolean(transferAnchor)}
-        contentProps={{ style: { border: "1px solid var(--border)", minWidth: 190 } }}
+        align="end"
+        anchorEl={anchor}
+        contentProps={{ style: menuSelectPaperStyle }}
+        listProps={{ "aria-label": t("moreActions") }}
+        onClose={() => setAnchor(null)}
+        open={Boolean(anchor)}
       >
         <MenuItem
           disabled={exportDisabled}
-          onClick={() => {
-            setTransferAnchor(null);
-            transfer("export", onOpenExport);
+          leadingIcon={<DownloadSimple size={15} weight="regular" />}
+          onSelect={() => {
+            setAnchor(null);
+            trackKeywordAction("export", "rank_tracker_toolbar");
+            onOpenExport();
           }}
-          style={menuRowStyle}
         >
-          <UploadSimple weight="regular" aria-hidden size={15} />
-          {t("exportKeywords")}
+          {t("export")}
         </MenuItem>
-        {onImportCsv ? (
-          <MenuItem
+        <MenuItem
+          leadingIcon={<ArrowClockwise size={15} weight="regular" />}
+          onSelect={() => {
+            setAnchor(null);
+            onRefresh();
+          }}
+        >
+          {filterT("refreshTable")}
+        </MenuItem>
+      </Menu>
+    </div>
+  );
+}
+
+export function RankTrackerAddKeyword({
+  onAdd,
+  onImport,
+}: Readonly<{ onAdd: () => void; onImport: () => void }>) {
+  const t = useTranslations("projectRankTracker.list.toolbar");
+  const { readOnly } = useProjectWriteMode();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+
+  return (
+    <>
+      <ProjectReadOnlyTooltip focusable>
+        <ButtonGroup aria-label={t("addOptions")} variant="secondary">
+          <Button
             disabled={readOnly}
             onClick={() => {
-              setTransferAnchor(null);
-              transfer("import", onImportCsv);
+              trackKeywordAction("add", "rank_tracker_toolbar");
+              onAdd();
             }}
-            style={menuRowStyle}
+            size="sm"
+            startIcon={<Plus aria-hidden size={15} weight="regular" />}
+            variant="outline"
           >
-            <DownloadSimple weight="regular" aria-hidden size={15} />
-            {t("importKeywords")}
-          </MenuItem>
-        ) : null}
+            {t("addKeyword")}
+          </Button>
+          <Button
+            aria-expanded={Boolean(anchor)}
+            aria-haspopup="menu"
+            aria-label={t("addOptions")}
+            className="w-8.5 min-w-0 px-0"
+            disabled={readOnly}
+            onClick={(event) => setAnchor(event.currentTarget)}
+            size="sm"
+            startIcon={<CaretDown aria-hidden size={13} weight="regular" />}
+            variant="outline"
+          />
+        </ButtonGroup>
+      </ProjectReadOnlyTooltip>
+      <Menu
+        align="end"
+        anchorEl={anchor}
+        contentProps={{ style: menuSelectPaperStyle }}
+        listProps={{ "aria-label": t("addOptions") }}
+        onClose={() => setAnchor(null)}
+        open={Boolean(anchor)}
+      >
+        <MenuItem
+          disabled={readOnly}
+          leadingIcon={<UploadSimple size={15} weight="regular" />}
+          onSelect={() => {
+            setAnchor(null);
+            trackKeywordAction("import", "rank_tracker_toolbar");
+            onImport();
+          }}
+        >
+          {t("import")}
+        </MenuItem>
       </Menu>
-      <span className="hidden lg:inline-flex" data-testid="keywords-export-action">
-        <KeywordsToolbarButton
-          iconOnly
-          disabled={exportDisabled}
-          label={t("export")}
-          onClick={() => transfer("export", onOpenExport)}
-          showTooltip
-          startIcon={
-            <UploadSimple
-              aria-hidden
-              weight="regular"
-              size={15}
-              className={toolbarSecondaryIconClassName}
-            />
-          }
-          variant="secondary"
-        />
-      </span>
-      {onImportCsv ? (
-        <span className="hidden lg:inline-flex" data-testid="keywords-import-action">
-          <ProjectReadOnlyTooltip>
-            <KeywordsToolbarButton
-              iconOnly
-              disabled={readOnly}
-              label={t("import")}
-              onClick={() => transfer("import", onImportCsv)}
-              showTooltip
-              startIcon={
-                <DownloadSimple
-                  aria-hidden
-                  weight="regular"
-                  size={15}
-                  className={toolbarSecondaryIconClassName}
-                />
-              }
-              variant="secondary"
-            />
-          </ProjectReadOnlyTooltip>
-        </span>
-      ) : null}
-      <span className="ml-auto inline-flex shrink-0 items-center gap-2 lg:ml-0 lg:gap-1.5">
-        <KeywordsToolbarButton
-          iconOnly
-          label={filterT("refreshTable")}
-          loading={refreshing}
-          onClick={onRefresh}
-          showTooltip
-          startIcon={
-            <ArrowClockwise
-              aria-hidden
-              size={15}
-              weight="regular"
-              className={toolbarSecondaryIconClassName}
-            />
-          }
-          variant="secondary"
-        />
-        {onAddKeyword ? (
-          <ProjectReadOnlyTooltip>
-            <KeywordsToolbarButton
-              labelFrom="always"
-              className="keyword-toolbar-add"
-              showTooltip
-              disabled={readOnly}
-              label={t("addKeyword")}
-              onClick={() => transfer("add", onAddKeyword)}
-              startIcon={<Plus size={15} weight="regular" className="text-current" />}
-              variant="primary"
-            />
-          </ProjectReadOnlyTooltip>
-        ) : null}
-      </span>
-    </div>
+    </>
   );
 }

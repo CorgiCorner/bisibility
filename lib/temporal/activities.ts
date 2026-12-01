@@ -58,11 +58,13 @@ export type { ProviderUsageReconciliationActivityResult } from "./provider-usage
 export { reconcileProviderUsageActivity } from "./provider-usage-reconcile-activity";
 export {
   authorizeQueuedRankCheckBatchActivity,
+  finalizeAwaitingQueuedReadsActivity,
   inspectQueuedRankCheckBatchActivity,
   persistQueuedRefusalActivity,
   persistReadyQueuedRankCheckTasksActivity,
   planQueuedRankCheckGroupActivity,
   prepareQueuedRankCheckBatchActivity,
+  prepareQueuedSecondReadsActivity,
   queuedRankCheckBatchProgressActivity,
   submitQueuedRankCheckBatchActivity,
   timeoutQueuedRankCheckBatchActivity,

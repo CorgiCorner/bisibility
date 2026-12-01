@@ -65,7 +65,7 @@
       "credentialClientSecretPlaceholder": "OAuth client secret",
       "credentialSavedSecret": "Saved and encrypted. Leave blank to keep the current value, or enter a new one to replace it.",
       "costEstimate": "Cost estimate per check (USD)",
-      "costHelp": "Optional USD cost of one rank check at your configured depth - for DataForSEO Live, Top 10 is about 0.002 and Top 100 is about 0.0155.",
+      "costHelp": "Optional USD cost of one rank check at your configured depth - for DataForSEO Live, Top 10 runs from about 0.004 up to 0.008 and Top 100 from about 0.022 up to 0.044, because a check may be read twice. A project can turn restored results off in settings for one page per check.",
       "testPassedUnsavedMessage": "Test passed. Click {action} to save the connection.",
       "connectionSaved": "{provider} connection saved.",
       "connectionSavedTraffic": "{provider} connection saved. Traffic sync is queued."
@@ -174,6 +174,7 @@
       "trafficFinished": "Traffic sync finished.",
       "trafficKeywordFinished": "Keyword traffic sync finished.",
       "trafficFailed": "Traffic sync failed.",
+      "trafficActivationRequired": "Syncing traffic needs a paid plan. Activate a paid plan to sync it. Data already imported stays available.",
       "searchConsole": "Search Console",
       "openSearchConsole": "Open Search Console",
       "trafficEnrichment": "Traffic enrichment",

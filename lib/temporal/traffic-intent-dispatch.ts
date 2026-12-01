@@ -1,7 +1,12 @@
 import "server-only";
 
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { prisma } from "../db/prisma";
-import { claimFirstTrafficSyncIntent } from "../traffic/first-sync-intent-claim";
+import {
+  claimFirstTrafficSyncIntent,
+  finishFirstTrafficSyncIntent,
+} from "../traffic/first-sync-intent-claim";
 import { startFirstTrafficSyncWorkflow } from "./traffic-first-sync-client";
 import { isTrafficSyncEnabled } from "./traffic-sync-enabled";
 
@@ -15,9 +20,14 @@ export async function dispatchFirstTrafficSyncIntent(options: DispatchOptions = 
   const claim = await (options.claim ?? claimFirstTrafficSyncIntent)();
   if (!claim) return { status: "idle" as const };
   try {
+    await assertRequestAccess(claim.projectId);
     const started = await (options.start ?? startFirstTrafficSyncWorkflow)(claim);
     return { connectionId: claim.id, status: "started" as const, workflowId: started.workflowId };
   } catch (error) {
+    if (isActivationRequiredError(error)) {
+      await finishFirstTrafficSyncIntent(claim);
+      return { connectionId: claim.id, reason: "activation_required", status: "skipped" } as const;
+    }
     await prisma.providerConnection.updateMany({
       data: { firstSyncStartedAt: null },
       where: {

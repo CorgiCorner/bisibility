@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderHttpError } from "@/lib/providers/failure-class";
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
@@ -11,6 +12,7 @@ import {
 } from "./google-oauth-pending";
 
 const mocks = vi.hoisted(() => ({
+  assertRequestAccess: vi.fn(),
   backfillLegacyProjectAllocationInLockedTransaction: vi.fn(),
   cookieStore: {
     delete: vi.fn(),
@@ -49,6 +51,9 @@ vi.mock("@/lib/auth/audit", () => ({
   requiredPublicAuditId: (value: string) => value,
   writeAudit: mocks.writeAudit,
 }));
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccess: mocks.assertRequestAccess,
+}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/provider-allocations/legacy-backfill", () => ({
   backfillLegacyProjectAllocationInLockedTransaction:
@@ -85,6 +90,7 @@ describe("pending Google OAuth property selection", () => {
   });
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.assertRequestAccess.mockReset();
     mocks.backfillLegacyProjectAllocationInLockedTransaction.mockResolvedValue({
       internalPrimaryConnectionId: null,
       status: "already_backfilled",
@@ -145,6 +151,47 @@ describe("pending Google OAuth property selection", () => {
       expect(mocks.cookieStore.delete).not.toHaveBeenCalled();
     },
   );
+
+  it("gates pending property discovery before refreshing credentials", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(getPendingGoogleOAuthSetup("prj_1")).resolves.toMatchObject({
+      reason: "activation_required",
+      properties: [],
+    });
+    expect(mocks.assertRequestAccess).toHaveBeenCalledWith("project_1");
+    expect(mocks.refreshGoogleAccessToken).toHaveBeenCalledTimes(0);
+    expect(mocks.listGoogleSites).toHaveBeenCalledTimes(0);
+  });
+
+  it("gates pending property save before refreshing credentials", async () => {
+    mocks.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      completePendingGooglePropertySelection({
+        projectId: "prj_1",
+        property: "sc-domain:example.com",
+      }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.refreshGoogleAccessToken).toHaveBeenCalledTimes(0);
+    expect(mocks.verifyProviderConnectionBeforeSave).toHaveBeenCalledTimes(0);
+    expect(mocks.prisma.providerConnection.upsert).toHaveBeenCalledTimes(0);
+  });
+
+  it("preserves activation required if access changes before pending connection verification", async () => {
+    mocks.verifyProviderConnectionBeforeSave.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      completePendingGooglePropertySelection({
+        projectId: "prj_1",
+        property: "sc-domain:example.com",
+      }),
+    ).rejects.toMatchObject({ reason: "activation_required" });
+    expect(mocks.prisma.providerConnection.upsert).toHaveBeenCalledTimes(0);
+  });
 
   it("exposes GA4 account summaries as display-name and numeric-id options", async () => {
     mocks.decryptSecret.mockReturnValue(JSON.stringify({ ...pending, provider: "ga4" }));

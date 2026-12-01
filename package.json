@@ -1,6 +1,6 @@
 {
   "name": "bisibility",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "private": true,
   "description": "Self-hostable open-source keyword rank tracker with keyword and backlink research, MCP, and bring-your-own providers.",
   "license": "AGPL-3.0-only",
@@ -153,10 +153,10 @@
     "@ai-sdk/provider": "4.0.37",
     "@ai-sdk/provider-utils": "5.0.76",
     "@aws-sdk/client-sesv2": "^3.1092.0",
-    "@better-auth/core": "^1.6.23",
-    "@better-auth/oauth-provider": "^1.6.23",
-    "@better-auth/utils": "^0.4.2",
-    "@better-fetch/fetch": "^1.3.1",
+    "@better-auth/core": "^1.7.26",
+    "@better-auth/oauth-provider": "^1.7.26",
+    "@better-auth/utils": "^0.5.1",
+    "@better-fetch/fetch": "^1.3.3",
     "@hookform/resolvers": "^5.4.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@noble/hashes": "^2.2.0",
@@ -190,8 +190,8 @@
     "@usagekit/store-postgres": "0.12.1",
     "@usagekit/views": "0.12.1",
     "ai": "7.0.166",
-    "better-auth": "1.6.23",
-    "better-call": "^1.3.7",
+    "better-auth": "1.7.26",
+    "better-call": "^1.4.6",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -259,7 +259,8 @@
   },
   "overrides": {
     "@prisma/config": {
-      "deepmerge-ts": "8.0.2"
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.1"
     },
     "@sentry/bundler-plugin-core": {
       "glob": {
@@ -268,6 +269,7 @@
         }
       }
     },
+    "cross-spawn": "7.1.0",
     "fast-uri": "3.1.9",
     "ip-address": "10.7.4",
     "nanoid": "3.3.18",

@@ -40,5 +40,9 @@ export async function maintainMeteringReservations() {
     await runAssistantSpendBreaker().catch((error) =>
       console.error("[assistant] spend breaker check failed", { error }),
     );
+    const { retryUnsentAiLimitAlerts } = await import("@/lib/assistant/funding-extension");
+    await retryUnsentAiLimitAlerts().catch(() =>
+      console.error("[ai-limit-alert] retry failed", { class: "retry_failed" }),
+    );
   }
 }

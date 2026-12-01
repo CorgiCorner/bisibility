@@ -2,11 +2,18 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { isProjectSyncPaused } from "@/lib/schedules/sync-pauses";
 import {
   startSearchInsightsBackfillWorkflow,
   startSearchInsightsSyncWorkflow,
 } from "@/lib/temporal/search-insights-client";
+import {
+  ACTIVATION_HOLD,
+  holdQueuedImportForActivation,
+  NOT_HELD_FOR_ACTIVATION,
+} from "./activation-hold";
 import { resolveSearchInsightsConnection } from "./credentials";
 import { resolveOrganicSessionsConnection } from "./sessions-credentials";
 
@@ -22,7 +29,10 @@ export type QueuedImportReconciliationResult = {
   failed: number;
   scanned: number;
   skipped: number;
+  skippedReasons?: { activation_required: number };
   stamped: number;
+  /** Held rows whose account may run requests again; the main scan starts them. */
+  released?: number;
 };
 
 function boundedBatchSize(value: number | undefined) {
@@ -52,6 +62,42 @@ async function matchesActiveConnection(row: {
   return connection?.property === row.property;
 }
 
+/**
+ * Rechecks a bounded page of held rows, least recently checked first. A row whose account may
+ * run requests again drops its hold; a row still refused is touched so the next sweep checks
+ * other rows first. The page never shares the main scan budget.
+ */
+async function releaseActivationHolds(limit: number, result: QueuedImportReconciliationResult) {
+  const held = await prisma.searchAnalyticsImport.findMany({
+    orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
+    select: { id: true, projectId: true },
+    take: limit,
+    where: { lastErrorClass: ACTIVATION_HOLD, pausedReason: null, state: "queued" },
+  });
+  for (const row of held) {
+    try {
+      await assertRequestAccess(row.projectId);
+    } catch (error) {
+      if (!isActivationRequiredError(error)) {
+        result.failed += 1;
+        console.error("[search-insights] activation hold recheck failed", {
+          error,
+          importId: row.id,
+          projectId: row.projectId,
+        });
+        continue;
+      }
+      await holdQueuedImportForActivation(row.id);
+      continue;
+    }
+    const released = await prisma.searchAnalyticsImport.updateMany({
+      data: { lastErrorClass: null },
+      where: { id: row.id, lastErrorClass: ACTIVATION_HOLD },
+    });
+    if (released.count === 1) result.released = (result.released ?? 0) + 1;
+  }
+}
+
 export async function reconcileQueuedSearchInsightsImports(options: { batchSize?: number } = {}) {
   const batchSize = boundedBatchSize(options.batchSize);
   const scanLimit = batchSize * MAX_SCAN_BATCHES;
@@ -63,6 +109,8 @@ export async function reconcileQueuedSearchInsightsImports(options: { batchSize?
     stamped: 0,
   };
   let cursorId: string | undefined;
+
+  await releaseActivationHolds(batchSize, result);
 
   while (result.scanned < scanLimit && result.attempted < batchSize) {
     const rows = await prisma.searchAnalyticsImport.findMany({
@@ -77,7 +125,12 @@ export async function reconcileQueuedSearchInsightsImports(options: { batchSize?
         source: true,
       },
       take: Math.min(batchSize, scanLimit - result.scanned),
-      where: { pausedReason: null, source: { in: ["gsc", "ga4"] }, state: "queued" },
+      where: {
+        ...NOT_HELD_FOR_ACTIVATION,
+        pausedReason: null,
+        source: { in: ["gsc", "ga4"] },
+        state: "queued",
+      },
     });
     if (rows.length === 0) break;
 
@@ -91,6 +144,7 @@ export async function reconcileQueuedSearchInsightsImports(options: { batchSize?
           result.skipped += 1;
           continue;
         }
+        await assertRequestAccess(row.projectId);
         result.attempted += 1;
         // A queued row with history left is a backfill. A queued row with none is a sync the user
         // asked for on an import that already finished, which is what the Sync now button now
@@ -130,6 +184,14 @@ export async function reconcileQueuedSearchInsightsImports(options: { batchSize?
         if (stamped.count === 1) result.stamped += 1;
         else result.skipped += 1;
       } catch (error) {
+        if (isActivationRequiredError(error)) {
+          // Held rows leave this scan, so a refused account never spends the budget twice.
+          await holdQueuedImportForActivation(row.id);
+          result.skipped += 1;
+          result.skippedReasons ??= { activation_required: 0 };
+          result.skippedReasons.activation_required += 1;
+          continue;
+        }
         result.failed += 1;
         console.error("[search-insights] queued import reconciliation failed", {
           error,

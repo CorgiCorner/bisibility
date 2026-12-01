@@ -9,6 +9,8 @@ import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id";
 import type { GoogleOAuthSetup, GooglePropertySelectionResult } from "@/lib/integrations/types";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
 import { decryptProviderCredentials, decryptSecret, encryptSecret } from "@/lib/providers/crypto";
 import {
@@ -127,6 +129,7 @@ export async function getPendingGoogleOAuthSetup(
   const context = await pendingForProject(projectId);
   if (!context) return null;
   try {
+    await assertRequestAccess(context.project.id);
     const accessToken = await refreshGoogleAccessToken(context.pending.refreshToken);
     const properties =
       context.pending.provider === "ga4"
@@ -142,6 +145,8 @@ export async function getPendingGoogleOAuthSetup(
       provider: context.pending.provider,
     };
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return { properties: [], provider: context.pending.provider, reason: error.reason };
     const failureClass = classifyProviderFailure(error);
     const failure = googlePropertyFailure(error);
     console.info(
@@ -170,6 +175,7 @@ export async function completePendingGooglePropertySelection(
 ): Promise<GooglePropertySelectionResult> {
   const context = await pendingForProject(input.projectId);
   if (!context) return { status: "reauth_required" };
+  await assertRequestAccess(context.project.id);
 
   let property: string;
   let permissionLevel: string | undefined;
@@ -211,6 +217,7 @@ export async function completePendingGooglePropertySelection(
       provider: providerDefinition,
     });
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") throw error;
     return googlePropertySaveFailure(provider, error);
   }
   const where = { projectId_provider: { projectId: context.project.id, provider } };

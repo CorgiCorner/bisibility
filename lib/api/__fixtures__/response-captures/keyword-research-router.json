@@ -130,6 +130,22 @@
     },
     {
       "body": {
+        "detail": "Activate a paid plan to run this action.",
+        "docs_url": "https://bisibility.com/docs/api/errors#activation-required",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-research",
+        "status": 403,
+        "title": "Activation required",
+        "type": "https://bisibility.com/problems/activation-required",
+        "code": "activation_required"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "researchKeywords",
+      "path": "/projects/{project_id}/keyword-research",
+      "status": 403
+    },
+    {
+      "body": {
         "detail": "An identical cached lookup is still in progress. Try again after the cache lock expires.",
         "docs_url": "https://bisibility.com/docs/api/errors#lookup_in_progress",
         "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-metrics",

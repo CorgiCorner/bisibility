@@ -8,15 +8,16 @@ import type {
 } from "@/components/ui/data-table/data-table-types";
 import { Pill } from "@/components/ui/Pill";
 import { ToolbarSearch } from "@/components/ui/ToolbarSearch";
+import { useScrollEdges } from "@/components/ui/use-scroll-edges";
 import type { KeywordRow } from "@/lib/queries/keywords";
 import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { KeywordsToolbarActions } from "./KeywordsToolbarActions";
-import { useFilterChipEdges } from "./use-filter-chip-edges";
+import "./KeywordsToolbarActions.module.css";
 
 type KeywordsFilterBarProps = {
-  columnOrderControl?: ReactNode;
+  columnOrder?: readonly string[];
   columnSizing: Record<string, number>;
   columns: readonly DataTableColumn<KeywordRow>[];
   columnVisibility: Record<string, boolean>;
@@ -24,12 +25,11 @@ type KeywordsFilterBarProps = {
   filterChips: LocalizedKeywordFilterChip[];
   filterCount: number;
   id: string;
-  onAddKeyword?: () => void;
   onClearFilters: () => void;
   onColumnSizingChange: (next: Record<string, number>) => void;
+  onColumnOrderChange?: (next: readonly string[]) => void;
   onColumnVisibilityChange: (next: Record<string, boolean>) => void;
   onDensityChange: (density: DataTableDensity) => void;
-  onImportCsv?: () => void;
   exportDisabled?: boolean;
   onOpenExport: () => void;
   onOpenFilters: () => void;
@@ -41,11 +41,10 @@ type KeywordsFilterBarProps = {
   savedViewControl?: ReactNode;
   searchValue: string;
   scopeChip?: ReactNode;
-  scopeControl?: ReactNode;
 };
 
 export function KeywordsFilterBar({
-  columnOrderControl,
+  columnOrder,
   columnSizing,
   columns,
   columnVisibility,
@@ -53,12 +52,11 @@ export function KeywordsFilterBar({
   filterChips,
   filterCount,
   id,
-  onAddKeyword,
   onClearFilters,
   onColumnSizingChange,
+  onColumnOrderChange,
   onColumnVisibilityChange,
   onDensityChange,
-  onImportCsv,
   exportDisabled,
   onOpenExport,
   onOpenFilters,
@@ -70,33 +68,22 @@ export function KeywordsFilterBar({
   savedViewControl,
   searchValue,
   scopeChip,
-  scopeControl,
 }: Readonly<KeywordsFilterBarProps>) {
   const t = useTranslations("projectRankTracker.list.filterBar");
-  const { edges, setChipsRow } = useFilterChipEdges();
+  const { edges, setScroller: setChipsRow } = useScrollEdges();
   const hasFilters = filterCount > 0 || Boolean(searchValue.trim());
-  const hasContextControls = Boolean(scopeControl || savedViewControl);
 
   return (
-    <div className="px-4 py-3" data-keywords-toolbar="">
+    <div className="@container px-4 py-3" data-keywords-toolbar="">
       <div className="flex flex-wrap items-center gap-2" data-keywords-toolbar-row="">
-        {hasContextControls ? (
-          <div
-            className="contents lg:flex lg:shrink-0 lg:items-center lg:gap-2"
-            data-keywords-toolbar-context=""
-          >
-            {scopeControl ? (
-              <div className="hidden min-w-0 items-center gap-2 lg:flex">{scopeControl}</div>
-            ) : null}
-            {savedViewControl ? (
-              <span className="inline-flex min-w-0 flex-none">{savedViewControl}</span>
-            ) : null}
-          </div>
+        {savedViewControl ? (
+          <span className="inline-flex min-w-0 max-w-full [&_button]:max-w-full">
+            {savedViewControl}
+          </span>
         ) : null}
-
         <ToolbarSearch
           variant="outlined"
-          className="order-first min-w-0 basis-full lg:order-none lg:max-w-sm lg:basis-32 lg:flex-1"
+          className="keyword-toolbar-search min-w-0 flex-1 basis-44"
           id="keywords-filter"
           label={t("searchKeywords")}
           onChange={onSearchChange}
@@ -105,18 +92,17 @@ export function KeywordsFilterBar({
           value={searchValue}
         />
         <KeywordsToolbarActions
-          columnOrderControl={columnOrderControl}
+          columnOrder={columnOrder}
           columnSizing={columnSizing}
           columns={columns}
           columnVisibility={columnVisibility}
           density={density}
           filterCount={filterCount}
           id={id}
-          onAddKeyword={onAddKeyword}
           onColumnSizingChange={onColumnSizingChange}
+          onColumnOrderChange={onColumnOrderChange}
           onColumnVisibilityChange={onColumnVisibilityChange}
           onDensityChange={onDensityChange}
-          onImportCsv={onImportCsv}
           exportDisabled={exportDisabled}
           onOpenExport={onOpenExport}
           onOpenFilters={onOpenFilters}
@@ -125,7 +111,7 @@ export function KeywordsFilterBar({
         />
       </div>
       {hasFilters || scopeChip ? (
-        <div className={`relative mt-3 min-w-0 ${hasFilters ? "" : "lg:hidden"}`}>
+        <div className="relative mt-3 min-w-0">
           <div
             className="flex min-h-7 min-w-0 items-center gap-2 overflow-x-auto px-1 py-1 [&>*]:shrink-0"
             data-keywords-filter-chips=""

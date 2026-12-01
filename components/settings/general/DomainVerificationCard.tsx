@@ -12,8 +12,13 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
 type Verification = ReturnType<typeof verificationResource>;
-type Props = { projectId: string; initial: Verification; canEdit: boolean };
-export function DomainVerificationCard({ projectId, initial, canEdit }: Props) {
+type Props = {
+  projectId: string;
+  initial: Verification;
+  canEdit: boolean;
+  onVerified?: () => void;
+};
+export function DomainVerificationCard({ projectId, initial, canEdit, onVerified }: Props) {
   const t = useTranslations("projectSettingsGeneral.domainVerification");
   const [verification, setVerification] = useState(initial);
   const [message, setMessage] = useState<"error" | "copied" | null>(null);
@@ -22,11 +27,11 @@ export function DomainVerificationCard({ projectId, initial, canEdit }: Props) {
     startTransition(async () => {
       setMessage(null);
       try {
-        setVerification(
-          method
-            ? await startProjectDomainVerification({ projectId, method })
-            : await checkProjectDomainVerification({ projectId }),
-        );
+        const next = method
+          ? await startProjectDomainVerification({ projectId, method })
+          : await checkProjectDomainVerification({ projectId });
+        setVerification(next);
+        if (next?.verified_at) onVerified?.();
       } catch {
         setMessage("error");
       }

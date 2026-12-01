@@ -330,6 +330,8 @@
     "components/ai-research/ModelPlaygroundTrackDialog.tsx",
     "components/ai-research/ModelPlaygroundViewTabs.tsx",
     "components/ai-research/useAiResearchCatalogRefresh.ts",
+    "components/ai-research/useModelPlaygroundCatalogs.ts",
+    "components/ai-research/useModelPlaygroundCopy.ts",
     "components/ai-tracking/ai-visibility-column-layout.ts",
     "components/ai-tracking/AiTrackingPageContent.tsx",
     "components/ai-tracking/AiVisibilityAddPromptDialog.tsx",
@@ -649,6 +651,7 @@
     "components/domain-overview/DomainOverviewCacheProvider.tsx",
     "components/domain-overview/DomainOverviewContextBar.tsx",
     "components/domain-overview/DomainOverviewDistribution.tsx",
+    "components/domain-overview/DomainOverviewFailedAttempt.tsx",
     "components/domain-overview/DomainOverviewKeywordsTable.tsx",
     "components/domain-overview/DomainOverviewKpiRow.tsx",
     "components/domain-overview/DomainOverviewLoadingSkeletons.tsx",
@@ -755,6 +758,7 @@
     "components/integrations/WebMcpTools.tsx",
     "components/invite/InviteSignInForm.tsx",
     "components/invite/InviteSignOutButton.tsx",
+    "components/keyword-detail-history/AttemptHistoryDetails.tsx",
     "components/keyword-detail-history/AttemptHistoryTable.tsx",
     "components/keyword-detail-history/history-chart-model.ts",
     "components/keyword-detail-history/history-page-state.ts",
@@ -817,7 +821,6 @@
     "components/keywords/filters/FiltersDrawer.tsx",
     "components/keywords/filters/keyword-filter-facets.ts",
     "components/keywords/filters/keyword-filter-presentation.ts",
-    "components/keywords/filters/UrlFilterToggle.tsx",
     "components/keywords/grid/bulk-action-error.ts",
     "components/keywords/grid/bulk-action-styles.ts",
     "components/keywords/grid/bulk-form-chrome.ts",
@@ -841,7 +844,6 @@
     "components/keywords/grid/KeywordAiOverviewColumns.tsx",
     "components/keywords/grid/KeywordCellHelp.tsx",
     "components/keywords/grid/KeywordChangeCell.tsx",
-    "components/keywords/grid/KeywordColumnOrderControl.tsx",
     "components/keywords/grid/KeywordDataTable.tsx",
     "components/keywords/grid/KeywordDeviceCell.tsx",
     "components/keywords/grid/KeywordGridViewport.tsx",
@@ -854,7 +856,6 @@
     "components/keywords/grid/KeywordRankTrendCell.tsx",
     "components/keywords/grid/KeywordRankValue.tsx",
     "components/keywords/grid/KeywordRecordedCheckCell.tsx",
-    "components/keywords/grid/KeywordReportSummary.tsx",
     "components/keywords/grid/keywords-grid-initial-state.ts",
     "components/keywords/grid/KeywordsEmptyState.tsx",
     "components/keywords/grid/KeywordsFilterBar.tsx",
@@ -877,6 +878,7 @@
     "components/keywords/grid/market-grid-cells.tsx",
     "components/keywords/grid/MarketRunSliceStatus.tsx",
     "components/keywords/grid/NewScheduleFromSelection.tsx",
+    "components/keywords/grid/RankTrackerLocalReportState.tsx",
     "components/keywords/grid/RankTrackerReportScopeControl.tsx",
     "components/keywords/grid/research-grid-columns.tsx",
     "components/keywords/grid/ResearchMetricCells.tsx",
@@ -891,7 +893,6 @@
     "components/keywords/grid/SetScheduleModal.tsx",
     "components/keywords/grid/SetScheduleModalChoices.tsx",
     "components/keywords/grid/TargetRankingCell.tsx",
-    "components/keywords/grid/use-filter-chip-edges.ts",
     "components/keywords/grid/use-flat-rank-tracker-navigation.ts",
     "components/keywords/grid/use-keywords-grid-view-state.ts",
     "components/keywords/grid/use-personal-keyword-layout.ts",
@@ -944,6 +945,8 @@
     "components/keywords/keywords-fixtures.ts",
     "components/keywords/KeywordsScopeControls.tsx",
     "components/keywords/KeywordTrafficCard.tsx",
+    "components/keywords/KeywordTrafficEmptyPanel.tsx",
+    "components/keywords/KeywordTrafficHeader.tsx",
     "components/keywords/KeywordTrafficSync.tsx",
     "components/keywords/location-field-parts.tsx",
     "components/keywords/location-field-results.tsx",
@@ -1272,10 +1275,13 @@
     "components/report-sharing/ReportShareDialog.tsx",
     "components/report-sharing/ReportSharePanels.tsx",
     "components/research-history/HistoryDrawer.tsx",
+    "components/research-history/HistoryFilterChip.tsx",
     "components/research-history/HistoryMeta.tsx",
     "components/research-history/HistoryRowList.tsx",
     "components/research-history/HistorySuggestions.tsx",
     "components/research-history/ResearchHistoryButton.tsx",
+    "components/research-history/ResearchResultsToolbar.tsx",
+    "components/research-history/StoredReportHistory.tsx",
     "components/research-history/toggle-history-pin.ts",
     "components/research/KeywordResearchHistory.tsx",
     "components/research/research-diagnostics.tsx",
@@ -1324,6 +1330,7 @@
     "components/schedules/AddKeywordsDrawer.tsx",
     "components/schedules/ArchivedScheduleDetails.tsx",
     "components/schedules/ArchiveScheduleModal.tsx",
+    "components/schedules/DataSyncScheduleSwitch.tsx",
     "components/schedules/MarketLabel.tsx",
     "components/schedules/ReadOnlyScheduleCell.tsx",
     "components/schedules/schedule-editor-field-options.ts",
@@ -1426,6 +1433,7 @@
     "components/settings/advanced/AdvancedCardFrame.tsx",
     "components/settings/advanced/AdvancedSettingsContent.tsx",
     "components/settings/advanced/AdvancedSettingsLoading.tsx",
+    "components/settings/advanced/AlteredResultsCard.tsx",
     "components/settings/advanced/BackupExportCard.tsx",
     "components/settings/advanced/DeleteProjectCard.tsx",
     "components/settings/advanced/DeleteProjectConfirmation.tsx",
@@ -1535,11 +1543,13 @@
     "components/settings/webhooks/DeployHookCreateModal.tsx",
     "components/settings/webhooks/DeployHookReveal.tsx",
     "components/settings/webhooks/DeployHookRotationModal.tsx",
+    "components/shell/ActivationLink.tsx",
     "components/shell/AdminPageExtension.tsx",
     "components/shell/AppFooter.tsx",
     "components/shell/AppHeader.tsx",
     "components/shell/AppHeaderFrame.tsx",
     "components/shell/AppHeaderTitle.tsx",
+    "components/shell/AppHeaderToolbar.tsx",
     "components/shell/AppRealtimeProvider.tsx",
     "components/shell/AppThemeRoot.tsx",
     "components/shell/command-keyboard.ts",
@@ -1548,6 +1558,7 @@
     "components/shell/command-registry.tsx",
     "components/shell/CommandPalette.tsx",
     "components/shell/ContextSwitcherTrigger.tsx",
+    "components/shell/DashboardActivationExtension.tsx",
     "components/shell/DemoBanner.tsx",
     "components/shell/DeploymentModeProvider.tsx",
     "components/shell/GettingStartedNavLink.tsx",
@@ -1588,6 +1599,7 @@
     "components/shell/UserMenuRow.tsx",
     "components/shell/workspace-labels.ts",
     "components/shell/workspace-menu-placement.ts",
+    "components/shell/workspace-shell-layout.ts",
     "components/shell/WorkspaceRow.tsx",
     "components/shell/WorkspaceSwitcher.tsx",
     "components/shell/WorkspaceSwitcherTrigger.tsx",
@@ -1747,12 +1759,15 @@
     "components/ui/ToolbarSearch.tsx",
     "components/ui/tooltip-context.tsx",
     "components/ui/Tooltip.tsx",
+    "components/ui/use-scroll-edges.ts",
     "components/ui/useLiveNow.ts",
     "components/ui/ZonedTime.tsx",
     "components/usage/cost-money.tsx",
     "components/usage/CostDrawer.tsx",
     "components/usage/CostDrawerFields.tsx",
+    "components/usage/CostFormField.tsx",
     "components/usage/CostLiveSummary.tsx",
+    "components/usage/CostPriceChanges.tsx",
     "components/usage/CostSubscriptions.tsx",
     "components/usage/CostTiles.tsx",
     "components/usage/usage-page-layout.ts",
@@ -4103,6 +4118,11 @@
       },
       {
         "arguments": [],
+        "key": "assistant.errors.activation_required",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "assistant.errors.approval_conflict",
         "tags": []
       },
@@ -4553,6 +4573,11 @@
       {
         "arguments": [],
         "key": "assistant.setup.notReady",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.setup.providerConnected",
         "tags": []
       },
       {
@@ -15473,6 +15498,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectAiResearch.activationRequired",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "cost",
@@ -15650,6 +15680,16 @@
       {
         "arguments": [],
         "key": "projectAiResearch.credentialsChanged",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiResearch.creditCostCap",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiResearch.creditCostCapInvalid",
         "tags": []
       },
       {
@@ -16328,8 +16368,35 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "byteLimit",
+            2
+          ],
+          [
+            "bytes",
+            2
+          ],
+          [
+            "charLimit",
+            2
+          ],
+          [
+            "chars",
+            2
+          ]
+        ],
+        "key": "projectAiResearch.modelPlayground.promptCounter",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "projectAiResearch.modelPlayground.promptLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiResearch.modelPlayground.promptRequired",
         "tags": []
       },
       {
@@ -16633,6 +16700,11 @@
       },
       {
         "arguments": [],
+        "key": "projectAiResearch.modelPlayground.settingsTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectAiResearch.modelPlayground.sharedPayment",
         "tags": []
       },
@@ -16833,6 +16905,11 @@
       {
         "arguments": [],
         "key": "projectAiResearch.modelPlayground.viewLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiResearch.modelPlayground.workspaceBadge",
         "tags": []
       },
       {
@@ -19336,6 +19413,16 @@
       },
       {
         "arguments": [],
+        "key": "projectAiTracking.providerAiAccessCloud",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiTracking.providerAiAccessSelfHost",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectAiTracking.providerDatasetPrompt",
         "tags": []
       },
@@ -19347,6 +19434,11 @@
       {
         "arguments": [],
         "key": "projectAiTracking.requestedLocale",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAiTracking.research.activationRequired",
         "tags": []
       },
       {
@@ -22908,6 +23000,11 @@
       {
         "arguments": [],
         "key": "projectAudit.presentation.event.alertSnoozed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAudit.presentation.event.alteredResultsUpdated",
         "tags": []
       },
       {
@@ -28450,6 +28547,11 @@
       },
       {
         "arguments": [],
+        "key": "projectDashboard.organicConversions.definition",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectDashboard.organicConversions.deltaNew",
         "tags": []
       },
@@ -28974,6 +29076,11 @@
       },
       {
         "arguments": [],
+        "key": "projectDashboard.seoCost.definition",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectDashboard.seoCost.empty",
         "tags": []
       },
@@ -29033,6 +29140,11 @@
       {
         "arguments": [],
         "key": "projectDashboard.toolbar.allTags",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectDashboard.toolbar.createTag",
         "tags": []
       },
       {
@@ -30566,6 +30678,56 @@
           ]
         ],
         "key": "projectGettingStarted.header.progress",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectGettingStarted.result.completedChecks",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectGettingStarted.result.more.competitors",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectGettingStarted.result.more.keywords",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectGettingStarted.result.more.sources",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectGettingStarted.result.moreCount",
         "tags": []
       },
       {
@@ -32553,6 +32715,11 @@
       {
         "arguments": [],
         "key": "projectIntegrations.provider.testing",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectIntegrations.provider.trafficActivationRequired",
         "tags": []
       },
       {
@@ -39239,6 +39406,11 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.keywordDetail.header.researchMetricsHelp",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.keywordDetail.header.scheduled",
         "tags": []
       },
@@ -40128,6 +40300,16 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.keywordDetail.quality.measurementEmptyDescription",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.quality.measurementEmptyTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.keywordDetail.quality.observed",
         "tags": []
       },
@@ -40257,6 +40439,111 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.recordedHistory.attemptCountMeaning",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.billingMessage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.billingTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.checkId",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.copyDetails",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.errorCode",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.httpStatus",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.noDiagnostics",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.noSavedResult",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.providerStatus",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.recordedMessage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.reviewUsage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.runId",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.shareDetails",
+        "tags": [
+          "support"
+        ]
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.transientMessage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.transientTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.unconfirmedMessage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.unconfirmedTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.unknownFailure",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.verifyOriginal",
+        "tags": [
+          "activity",
+          "support"
+        ]
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.recordedHistory.attemptDetails.viewRun",
         "tags": []
       },
       {
@@ -41876,6 +42163,11 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.keywordDetail.results.overviewFetch.estimate",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.keywordDetail.results.overviewFetch.failed",
         "tags": []
       },
@@ -42329,16 +42621,6 @@
         "tags": []
       },
       {
-        "arguments": [
-          [
-            "days",
-            2
-          ]
-        ],
-        "key": "projectRankTracker.keywordDetail.traffic.reportingLag",
-        "tags": []
-      },
-      {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.traffic.scrollDepth",
         "tags": []
@@ -42346,6 +42628,16 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.traffic.searchPerformance",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "days",
+            2
+          ]
+        ],
+        "key": "projectRankTracker.keywordDetail.traffic.searchPerformanceHelp",
         "tags": []
       },
       {
@@ -42390,6 +42682,11 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.keywordDetail.traffic.sync.noData",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.keywordDetail.traffic.sync.partial",
         "tags": []
       },
@@ -42406,11 +42703,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.traffic.sync.reconnect",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.keywordDetail.traffic.sync.scope",
         "tags": []
       },
       {
@@ -42441,16 +42733,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.traffic.sync.updated",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "days",
-            2
-          ]
-        ],
-        "key": "projectRankTracker.keywordDetail.traffic.trailingDays",
         "tags": []
       },
       {
@@ -44480,6 +44762,26 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.measurementResult",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.measurementResults.any",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.measurementResults.not_found",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.measurementResults.unmeasured",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.keywordImport.management.filters.positionChange",
         "tags": []
       },
@@ -44496,6 +44798,31 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordImport.management.filters.reset",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.schedule",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.schedules.any",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.schedules.automatic",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.schedules.manual",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.filters.schedules.paused",
         "tags": []
       },
       {
@@ -44882,11 +45209,31 @@
       {
         "arguments": [
           [
+            "value",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.keywordImport.management.grid.filterChipMeasurementResult",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
             "positions",
             1
           ]
         ],
         "key": "projectRankTracker.keywordImport.management.grid.filterChipPosition",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "value",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.keywordImport.management.grid.filterChipSchedule",
         "tags": []
       },
       {
@@ -45394,40 +45741,6 @@
       {
         "arguments": [
           [
-            "date",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.asOf",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "date",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.baselineBefore",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "from",
-            1
-          ],
-          [
-            "to",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.baselineWindow",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
             "position",
             1
           ]
@@ -45473,39 +45786,6 @@
       {
         "arguments": [
           [
-            "added",
-            1
-          ],
-          [
-            "removed",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.compositionChanges",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.compositionUnknown",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "data",
-            1
-          ],
-          [
-            "observed",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.coverage",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
             "position",
             1
           ]
@@ -45516,16 +45796,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordImport.management.grid.quality.currentScopeUnavailable",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "date",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.currentSince",
         "tags": []
       },
       {
@@ -45705,44 +45975,11 @@
       {
         "arguments": [
           [
-            "expected",
-            1
-          ],
-          [
-            "measured",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.measuredCount",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.metric",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
             "delta",
             1
           ]
         ],
         "key": "projectRankTracker.keywordImport.management.grid.quality.metricDelta",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "declined",
-            1
-          ],
-          [
-            "improved",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.movementDirections",
         "tags": []
       },
       {
@@ -45768,28 +46005,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordImport.management.grid.quality.qualificationUnknown",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "comparable",
-            1
-          ],
-          [
-            "failed",
-            1
-          ],
-          [
-            "stale",
-            1
-          ],
-          [
-            "unsupported",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.qualityCounts",
         "tags": []
       },
       {
@@ -45835,51 +46050,11 @@
       {
         "arguments": [
           [
-            "absent",
-            1
-          ],
-          [
-            "expected",
-            1
-          ],
-          [
-            "ranked",
-            1
-          ],
-          [
-            "title",
-            1
-          ],
-          [
-            "unknown",
-            1
-          ],
-          [
-            "value",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.scopeSummary",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
             "date",
             1
           ]
         ],
         "key": "projectRankTracker.keywordImport.management.grid.quality.storedCheckAt",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "expected",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.grid.quality.summaryUnavailable",
         "tags": []
       },
       {
@@ -46704,6 +46879,31 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.manualDescription",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.manualDuplicate",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.manualFailed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.manualMarket",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.manualSaved",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "cost",
@@ -46858,11 +47058,6 @@
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.saved.researchFallback",
-        "tags": []
-      },
-      {
-        "arguments": [],
         "key": "projectRankTracker.keywordImport.management.saved.researchIntent",
         "tags": []
       },
@@ -46924,6 +47119,11 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordImport.management.saved.saved",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordImport.management.saved.saveKeyword",
         "tags": []
       },
       {
@@ -48470,21 +48670,6 @@
         "tags": []
       },
       {
-        "arguments": [],
-        "key": "projectRankTracker.list.notices.failedDetail",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "days",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.list.notices.failedTitle",
-        "tags": []
-      },
-      {
         "arguments": [
           [
             "count",
@@ -48517,11 +48702,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.list.notices.notRankedTitle",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.list.notices.reviewCheckRuns",
         "tags": []
       },
       {
@@ -48561,12 +48741,17 @@
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.list.toolbar.export",
+        "key": "projectRankTracker.list.toolbar.addOptions",
         "tags": []
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.list.toolbar.exportKeywords",
+        "key": "projectRankTracker.list.toolbar.display",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.list.toolbar.export",
         "tags": []
       },
       {
@@ -48581,12 +48766,17 @@
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.list.toolbar.importKeywords",
+        "key": "projectRankTracker.list.toolbar.moreActions",
         "tags": []
       },
       {
-        "arguments": [],
-        "key": "projectRankTracker.list.toolbar.importOrExport",
+        "arguments": [
+          [
+            "name",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.list.toolbar.viewName",
         "tags": []
       },
       {
@@ -48632,11 +48822,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.localList.neverObserved",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.localList.observationAttempt",
         "tags": []
       },
       {
@@ -48960,6 +49145,16 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectRankTracker.reportScope.setupDescription",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.reportScope.setupTitle",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "date",
@@ -49002,6 +49197,11 @@
       {
         "arguments": [],
         "key": "projectRankTracker.reportScope.title",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.reportScope.unavailableTitle",
         "tags": []
       },
       {
@@ -49222,6 +49422,11 @@
       {
         "arguments": [],
         "key": "projectRankTracker.serpPlayground.locationRegions",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.serpPlayground.locationReset",
         "tags": []
       },
       {
@@ -51621,6 +51826,16 @@
             6
           ]
         ],
+        "key": "projectRuns.rankRuns.counters.showReviewTargets",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
         "key": "projectRuns.rankRuns.counters.skippedBeforeStart",
         "tags": []
       },
@@ -51628,10 +51843,10 @@
         "arguments": [
           [
             "count",
-            1
+            6
           ]
         ],
-        "key": "projectRuns.rankRuns.counters.skippedOrBlocked",
+        "key": "projectRuns.rankRuns.counters.unconfirmedTargets",
         "tags": []
       },
       {
@@ -52192,6 +52407,11 @@
       },
       {
         "arguments": [],
+        "key": "projectRuns.rankRuns.needsReview",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRuns.rankRuns.newestFirst",
         "tags": []
       },
@@ -52712,11 +52932,6 @@
       },
       {
         "arguments": [],
-        "key": "projectRuns.rankRuns.skippedOrBlocked",
-        "tags": []
-      },
-      {
-        "arguments": [],
         "key": "projectRuns.rankRuns.started",
         "tags": []
       },
@@ -52764,6 +52979,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectRuns.rankRuns.summary.resultNotConfirmed",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "count",
@@ -52794,7 +53014,22 @@
       },
       {
         "arguments": [],
-        "key": "projectRuns.rankRuns.summary.skippedOrBlockedExplanation",
+        "key": "projectRuns.rankRuns.summary.unconfirmedPosition",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectRuns.rankRuns.summary.unconfirmedResults",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.rankRuns.summary.viewCheckLog",
         "tags": []
       },
       {
@@ -53997,6 +54232,36 @@
       },
       {
         "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpAiPaymentReview",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpInvalidChange",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpLocalState",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpReviewRequired",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpReviewStale",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.errors.mcpStateOnly",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRuns.schedules.errors.notFound",
         "tags": []
       },
@@ -54587,6 +54852,11 @@
       {
         "arguments": [],
         "key": "projectRuns.schedules.unified.states.paused",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRuns.schedules.unified.syncActivationRequired",
         "tags": []
       },
       {
@@ -57129,6 +57399,11 @@
       },
       {
         "arguments": [],
+        "key": "projectSearchInsights.copy.syncToastActivationRequired",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSearchInsights.copy.syncToastAlreadyRunning",
         "tags": []
       },
@@ -58118,6 +58393,11 @@
       },
       {
         "arguments": [],
+        "key": "projectSearchInsights.indexing.feedback.activationRequired",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSearchInsights.indexing.feedback.daily",
         "tags": []
       },
@@ -58885,6 +59165,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectSearchInsights.indexing.sitemapReadActivationRequired",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "date",
@@ -59353,6 +59638,26 @@
       },
       {
         "arguments": [],
+        "key": "projectSettingsAdvanced.alteredResults.help",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsAdvanced.alteredResults.label",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsAdvanced.alteredResults.saveError",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsAdvanced.alteredResults.title",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSettingsAdvanced.audit.actor.system",
         "tags": []
       },
@@ -59549,6 +59854,11 @@
       {
         "arguments": [],
         "key": "projectSettingsAdvanced.audit.event.alertSnoozed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsAdvanced.audit.event.alteredResultsUpdated",
         "tags": []
       },
       {
@@ -61162,6 +61472,11 @@
           ]
         ],
         "key": "projectSettingsConversions.sources.primaryFor",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsConversions.sources.syncActivation",
         "tags": []
       },
       {
@@ -65804,6 +66119,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectSettingsTracking.searchSync.activationRequired",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "count",
@@ -66813,6 +67133,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectSettingsUsage.provider.budgetDialog.creditIncrement",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "provider",
@@ -67135,6 +67460,124 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.active",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.askAdmin",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "limit",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.available",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.compare",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.loadingActive",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.noVisibleActive",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.remaining",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "date",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.resets",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "date",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.trialEnds",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.trialRemaining",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.unverified",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "pages",
+            2
+          ],
+          [
+            "plan",
+            1
+          ],
+          [
+            "pool",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.upgrade",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.verified",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.verify",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.allowance.viewActive",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "projectSiteAudit.budgetEmpty",
         "tags": []
@@ -67215,6 +67658,21 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "date",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.detailsExpired",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.discoveryLimited",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "projectSiteAudit.emptyDescription",
         "tags": []
@@ -67292,6 +67750,249 @@
       {
         "arguments": [],
         "key": "projectSiteAudit.fetchReasons.unknown",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.findings.affected",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.backToPages",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "blocked",
+            2
+          ],
+          [
+            "fetched",
+            2
+          ],
+          [
+            "unavailable",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.findings.coverage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.currentReport",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.broken_internal_link",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.fetch_failed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.h1_count",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.http_404",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.http_5xx",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.http_error",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.missing_description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.missing_image_alt",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.missing_title",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.noindex",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.non_html",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.other",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.robots_disallowed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.history",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.issues",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.loading",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.newAudit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.noCoverage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.noEvidence",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.noHistory",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.none",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.observed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.openReport",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.openSource",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.pages",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.pending",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.reportViews",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.broken_internal_link",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.fetch_failed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.h1_count",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.http_404",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.http_5xx",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.http_error",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.missing_description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.missing_image_alt",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.missing_title",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.noindex",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.non_html",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.other",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.robots_disallowed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.whatToCheck",
         "tags": []
       },
       {
@@ -67506,6 +68207,41 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.recheck.action",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.recheck.error",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.recheck.fixed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.recheck.not_checked",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.recheck.present",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.recheck.running",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.resumeExpired",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.resumeRun",
         "tags": []
       },
@@ -67580,6 +68316,41 @@
       {
         "arguments": [],
         "key": "projectSiteAudit.runStates.unknown",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.error",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.monthly_pool",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.origin_throttled",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.page_budget",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.time_limit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.unverified_cap",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.runStopReasons.unverified_origin_window",
         "tags": []
       },
       {
@@ -69249,6 +70020,11 @@
       },
       {
         "arguments": [],
+        "key": "researchHistory.emptyReports",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "researchHistory.emptyRuns",
         "tags": []
       },
@@ -69279,6 +70055,11 @@
       },
       {
         "arguments": [],
+        "key": "researchHistory.loadOlderReports",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "researchHistory.loadOlderRuns",
         "tags": []
       },
@@ -69299,7 +70080,17 @@
       },
       {
         "arguments": [],
+        "key": "researchHistory.noMatchingReports",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "researchHistory.openAllRuns",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "researchHistory.openError",
         "tags": []
       },
       {
@@ -69330,6 +70121,21 @@
       {
         "arguments": [],
         "key": "researchHistory.pinnedTab",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "researchHistory.reports",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "researchHistory.results",
         "tags": []
       },
       {
@@ -69365,6 +70171,11 @@
       {
         "arguments": [],
         "key": "researchHistory.searchPrompts",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "researchHistory.searchReports",
         "tags": []
       },
       {
@@ -69760,6 +70571,11 @@
       {
         "arguments": [],
         "key": "shared.actionPayment.description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.actionPayment.estimateSettlement",
         "tags": []
       },
       {
@@ -71199,6 +72015,161 @@
       },
       {
         "arguments": [],
+        "key": "shared.checkErrors.accountRestricted",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.capacityUnavailable",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.checkDeferred",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.concurrencyLimit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.costLimit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.credentialsRejected",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.incompleteDepth",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.insufficientFunds",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.invalidRequest",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.matchedFromMessage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.noSearchResults",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.partialResults",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.permissionDenied",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.providerBilling",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.providerServerError",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.providerTimeout",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.requestLimit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.resourceMissing",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.resultsExpired",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.resultUnconfirmed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.searchEngineError",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.serpApiRequestLimit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.taskDeleted",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.taskFailed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.temporaryFailure",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.unclassifiedResult",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.unresolvedRedirects",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.unusableResult",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.upstreamUnavailable",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.usageUnconfirmed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.checkErrors.verifyAccount",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shared.controls.alert.dismiss",
         "tags": []
       },
@@ -71859,6 +72830,20 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "column",
+            1
+          ],
+          [
+            "position",
+            2
+          ]
+        ],
+        "key": "shared.controls.dataTable.columnMoved",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "shared.controls.dataTable.columns",
         "tags": []
@@ -71934,6 +72919,26 @@
       {
         "arguments": [],
         "key": "shared.controls.dataTable.previousPage",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "column",
+            1
+          ]
+        ],
+        "key": "shared.controls.dataTable.reorderColumn",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.controls.dataTable.reorderInstructions",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.controls.dataTable.reorderListInstructions",
         "tags": []
       },
       {
@@ -72694,11 +73699,6 @@
         "tags": []
       },
       {
-        "arguments": [],
-        "key": "shared.dashboardLayout.coveragePending",
-        "tags": []
-      },
-      {
         "arguments": [
           [
             "expected",
@@ -72844,6 +73844,31 @@
       {
         "arguments": [],
         "key": "shared.dashboardLayout.presets.local",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.dashboardLayout.rankingEmptyFailed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.dashboardLayout.rankingEmptyFailedRuns",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.dashboardLayout.rankingEmptyRunDetails",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.dashboardLayout.rankingEmptyTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.dashboardLayout.rankingEmptyWaiting",
         "tags": []
       },
       {
@@ -74257,6 +75282,11 @@
       },
       {
         "arguments": [],
+        "key": "shared.localMonitors.manual.activationRequired",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shared.localMonitors.manual.chooseConnection",
         "tags": []
       },
@@ -74687,6 +75717,11 @@
       {
         "arguments": [],
         "key": "shared.localMonitors.readOnly",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.localMonitors.recurring.activationRequired",
         "tags": []
       },
       {
@@ -75548,6 +76583,11 @@
       },
       {
         "arguments": [],
+        "key": "shared.markets.chooseMarket",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shared.markets.desktop",
         "tags": []
       },
@@ -75629,6 +76669,11 @@
       {
         "arguments": [],
         "key": "shared.markets.noVolume",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.markets.paused",
         "tags": []
       },
       {
@@ -77821,6 +78866,11 @@
       },
       {
         "arguments": [],
+        "key": "shared.personalViews.save",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shared.personalViews.saveAs",
         "tags": []
       },
@@ -78151,6 +79201,11 @@
           ]
         ],
         "key": "shared.rankPreflight.markets",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shared.rankPreflight.maximumCost",
         "tags": []
       },
       {
@@ -79632,6 +80687,11 @@
       },
       {
         "arguments": [],
+        "key": "shell.activation.action",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shell.announcements.learnMore",
         "tags": []
       },
@@ -80421,6 +81481,11 @@
       {
         "arguments": [],
         "key": "shell.header.titles.usage",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shell.header.toolbar",
         "tags": []
       },
       {
@@ -81451,7 +82516,32 @@
       },
       {
         "arguments": [],
+        "key": "shell.planStatus.agency",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shell.planStatus.founder",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shell.planStatus.free",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shell.planStatus.freeTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "shell.planStatus.pro",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "shell.planStatus.solo",
         "tags": []
       },
       {

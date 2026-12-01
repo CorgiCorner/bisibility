@@ -2,6 +2,7 @@ import "server-only";
 import { AuthorizationError } from "@/lib/auth/authorize";
 import { projectKeywordDetailQuality } from "@/lib/keyword-detail/quality-projector";
 import type { KeywordRow } from "@/lib/queries/keyword-row-types";
+import { readAttemptDiagnosticsFor } from "@/lib/rank-reports/attempt-diagnostics";
 import {
   RankReportCapacityError,
   RankReportCursorError,
@@ -167,6 +168,16 @@ export function loadKeywordHistorySnapshot(
       { ...input, projectId: scope.projectId, keywordId: scope.keywordId },
       options,
     );
+  });
+}
+export function loadKeywordHistoryAttemptDiagnostics(scope: KeywordHistoryScope, checkId: string) {
+  return historyRead(async () => {
+    const { context } = await sessionOptions();
+    return readAttemptDiagnosticsFor(context, {
+      projectId: scope.projectId,
+      keywordId: scope.keywordId,
+      checkId,
+    });
   });
 }
 async function historyRead<T>(read: () => Promise<T>): Promise<HistoryRead<T>> {

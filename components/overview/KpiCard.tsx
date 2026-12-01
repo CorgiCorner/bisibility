@@ -2,7 +2,7 @@
 
 import { LocalizedMeasurementHelp } from "@/components/measurement-help/LocalizedMeasurementHelp";
 import { Card } from "@/components/ui/Card";
-import { projectRunsPath } from "@/lib/routing/project-runs-path";
+import { projectRunRankCheckPath } from "@/lib/routing/project-runs-path";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import type { KpiDeltaTone, OverviewKpi, OverviewView } from "./types";
@@ -63,7 +63,6 @@ function deltaCopy(
 export function KpiCard({
   value,
   delta,
-  deltaAction,
   deltaTone,
   id,
   projectRef,
@@ -120,10 +119,11 @@ export function KpiCard({
           >
             {renderedValue}
           </span>
-          {deltaAction === "check_runs" && projectRef ? (
+          {delta.kind === "firstCheckFailed" && delta.runPublicId && projectRef ? (
             <Link
-              className={`ml-2 align-baseline font-sans tabular-nums text-xs font-semibold hover:underline ${deltaToneClassName[deltaTone]}`}
-              href={projectRunsPath(projectRef)}
+              className={`ml-2 align-baseline font-sans tabular-nums text-xs font-semibold underline-offset-2 hover:underline focus-visible:underline ${deltaToneClassName[deltaTone]}`}
+              href={projectRunRankCheckPath(projectRef, delta.runPublicId)}
+              prefetch={false}
             >
               {renderedDelta}
             </Link>

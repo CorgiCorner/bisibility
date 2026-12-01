@@ -50,23 +50,27 @@ export async function continueMonitorRun(
     retained.context,
     db,
   );
-  const state = monitorProgress(
+  const progress = monitorProgress(
     view.items,
     blockedTargets,
     retained.job.collectionDeadline,
     clock(),
   );
+  const activationRequired = retained.job.reason === "activation_required";
+  const state = activationRequired && progress === "complete" ? "blocked" : progress;
   await db.$transaction(async (tx) => {
     if (state !== "pending")
       return transitionMonitorJob(
         tx,
         claim,
         state,
-        state === "complete"
-          ? null
-          : blockedTargets.size
-            ? "provider_evidence_required"
-            : "unavailable",
+        activationRequired
+          ? retained.job.reason
+          : state === "complete"
+            ? null
+            : blockedTargets.size
+              ? "provider_evidence_required"
+              : "unavailable",
         clock(),
       );
     await assertMonitorClaim(tx, claim, clock());

@@ -32,19 +32,7 @@ function setup() {
       bulkTagAction={vi.fn()}
       canDeleteKeyword={false}
       canUpdateKeyword={false}
-      checkHealth={{
-        budget: { capCents: 5000, exhausted: false, spentCents: 0 },
-        failed24h: {
-          count: 1,
-          latest: {
-            error: null,
-            errorCode: "provider_billing",
-            keyword: "test",
-            provider: "dataforseo",
-          },
-        },
-        providerRate: { overrideCents: null, providerId: "dataforseo" },
-      }}
+      providerRate={{ overrideCents: null, providerId: "dataforseo" }}
       filterChips={[]}
       filterCount={0}
       matchedTargetCount={100}

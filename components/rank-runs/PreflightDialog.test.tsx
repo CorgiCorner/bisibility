@@ -96,6 +96,21 @@ describe("PreflightDialog", () => {
     expect(launchAction.mock.calls[1]?.[0]).toEqual(launchAction.mock.calls[0]?.[0]);
   });
 
+  it("says the quote is a maximum only when a check may read a keyword twice", () => {
+    const note = /This is the most the run can cost\..*is read once more; most checks cost half\./;
+    const { unmount } = render(<PreflightDialog {...props()} />);
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
+    unmount();
+    render(
+      <PreflightDialog
+        {...props({
+          initialPreview: { ...preview, estimate: { ...preview.estimate, maxReadsPerCheck: 2 } },
+        })}
+      />,
+    );
+    expect(screen.getByText(note)).toBeInTheDocument();
+  });
+
   it("does not launch against an old estimate after a depth refresh fails", async () => {
     const user = userEvent.setup();
     const launchAction = vi.fn();

@@ -8,6 +8,7 @@ import { appPath } from "@/lib/routing/app-path";
 import { makeCostContext } from "@/tests/factories/cost-context";
 import { projectMarketsFixture } from "@/tests/factories/project-markets";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SavedKeywordsTable } from "./SavedKeywordsTable";
@@ -78,22 +79,26 @@ function renderTable(overrides: Partial<ComponentProps<typeof SavedKeywordsTable
   }));
   const onCountChange = vi.fn();
   const removeSavedKeywordsAction = vi.fn(async () => ({ removedCount: 1 }));
-  render(
-    <SavedKeywordsTable
-      addKeywordsAction={addKeywordsAction}
-      canCreateKeyword
-      canDeleteKeyword
-      costContext={costContext}
-      defaultDevice="desktop"
-      onCountChange={onCountChange}
-      projectId="prj_1"
-      removeSavedKeywordsAction={removeSavedKeywordsAction}
-      rows={rows}
-      total={rows.length}
-      {...overrides}
-    />,
-  );
-  return { addKeywordsAction, onCountChange, removeSavedKeywordsAction };
+  function table(next: Partial<ComponentProps<typeof SavedKeywordsTable>> = {}) {
+    return (
+      <SavedKeywordsTable
+        addKeywordsAction={addKeywordsAction}
+        canCreateKeyword
+        canDeleteKeyword
+        costContext={costContext}
+        defaultDevice="desktop"
+        onCountChange={onCountChange}
+        projectId="prj_1"
+        removeSavedKeywordsAction={removeSavedKeywordsAction}
+        rows={rows}
+        total={rows.length}
+        {...overrides}
+        {...next}
+      />
+    );
+  }
+  const view = render(table());
+  return { addKeywordsAction, onCountChange, removeSavedKeywordsAction, view, table };
 }
 
 beforeEach(() => {
@@ -110,6 +115,48 @@ afterEach(() => {
 });
 
 describe("SavedKeywordsTable", () => {
+  it("keeps keyword research metrics together before saved metadata and actions", () => {
+    renderTable();
+    expect(
+      screen
+        .getAllByRole("columnheader")
+        .map((header) => header.dataset.columnId)
+        .filter((id) => id && id !== "selection"),
+    ).toEqual([
+      "keyword",
+      "volume",
+      "trend",
+      "difficulty",
+      "cpc",
+      "intent",
+      "source",
+      "savedAt",
+      "actions",
+    ]);
+  });
+
+  it("shows new saved rows on refresh while keeping an already removed row hidden", async () => {
+    const { view, table } = renderTable();
+    fireEvent.click(screen.getByRole("button", { name: "Actions for standing desk mat" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Remove from saved" }));
+    await waitFor(() => expect(screen.queryByText("standing desk mat")).not.toBeInTheDocument());
+
+    const newRow = {
+      ...rows[0],
+      publicId: "svkw_new",
+      sourceSeed: null,
+      text: "new idea",
+      trend: [],
+      volume: null,
+    };
+    view.rerender(table({ rows: [...rows, newRow], total: rows.length + 1 }));
+    const row = screen.getByRole("row", { name: /new idea/ });
+    expect(within(row).getByText("new idea")).toBeInTheDocument();
+    expect(within(row).getByText("US")).toBeInTheDocument();
+    expect(within(row).queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByText("standing desk mat")).not.toBeInTheDocument();
+  });
+
   it("sorts the entire filtered collection before paging and retains sorting between pages", () => {
     const many = Array.from({ length: 12 }, (_, i) => ({
       ...rows[0],
@@ -218,9 +265,8 @@ describe("SavedKeywordsTable", () => {
     expect(screen.getByRole("textbox", { name: "Keywords" })).toHaveValue(
       rows.map((row) => row.text).join("\n"),
     );
-    expect(screen.getByRole("button", { name: /United States \/ English/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
+    expect(screen.getByRole("button", { name: "Markets" })).toHaveTextContent(
+      "United States / English",
     );
     fireEvent.click(screen.getByRole("button", { name: "Add keywords" }));
 
@@ -301,12 +347,14 @@ describe("SavedKeywordsTable", () => {
     }
 
     fireEvent.click(screen.getByRole("button", { name: "Track 2" }));
-    const us = screen.getByRole("button", { name: /United States \/ English/ });
-    const es = screen.getByRole("button", { name: /Spain \/ English/ });
-    expect(us).toHaveAttribute("aria-pressed", "true");
-    expect(es).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+    const us = screen.getByRole("menuitemcheckbox", { name: /United States \/ English/ });
+    const es = screen.getByRole("menuitemcheckbox", { name: /Spain \/ English/ });
+    expect(us).toHaveAttribute("aria-checked", "true");
+    expect(es).toHaveAttribute("aria-checked", "true");
 
     fireEvent.click(us);
+    await userEvent.keyboard("{Escape}");
     fireEvent.click(screen.getByRole("button", { name: "Add keywords" }));
 
     await waitFor(() =>

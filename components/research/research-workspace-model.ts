@@ -12,7 +12,6 @@ import { formatDateTime } from "@/lib/dates/format";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
 import type { KeywordResearchMode, KeywordResearchSuccess } from "@/lib/keyword-research/types";
 import { budgetDenialReason } from "@/lib/metering/budget-denial";
-import type { CheckHealth } from "@/lib/queries/check-health";
 import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import type { getKeywordResearchPageContext } from "@/lib/queries/keyword-research";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
@@ -28,7 +27,7 @@ export type ResearchWorkspaceProps = {
   assessPaymentsAction?: typeof assessResearchPaymentsAction;
   addKeywordsAction: typeof addKeywords;
   canDeleteSavedKeywords: boolean;
-  checkHealth: CheckHealth;
+  checkHealth: { budget: { exhausted: boolean } };
   context: PageContext;
   costContext: ProjectCostContext;
   prefill?: { locationKey?: string; seed: string };

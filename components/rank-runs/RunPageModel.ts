@@ -1,10 +1,11 @@
-import type { StatusChipPresentation } from "@/components/ui/status-chip-mapping";
+import type { StatusChipProps } from "@/components/ui/StatusChip";
 import { deferredBeforeProviderChoice } from "@/lib/rank-check/deferral-reason";
-import type {
-  ItemStatus,
-  OperationSnapshot,
-  RankCheckOperation,
-  RunStatus,
+import {
+  type ItemStatus,
+  type OperationSnapshot,
+  type RankCheckOperation,
+  type RunStatus,
+  SEND_UNCONFIRMED_REASON,
 } from "@/lib/rank-check/runs/contract";
 import type { RunScheduleTiming } from "@/lib/rank-check/runs/start-facts";
 import type { RunPageData, RunPageItem } from "./RunPageTypes";
@@ -53,7 +54,10 @@ export type RunPageSummaryLabels = {
   fact: (fact: RunFact) => { label: string; note: string; value: string };
   matched: (started: number, total: number) => string;
   progress: (processed: number, total: number) => string;
-  runPresentation: (run: RunPageData, skipped: boolean) => StatusChipPresentation;
+  runPresentation: (
+    run: RunPageData,
+    skipped: boolean,
+  ) => Pick<StatusChipProps, "label" | "messageKey" | "tone">;
   selected: (count: number) => string;
   skippedBy: (name: string, date: string) => string;
   skippedExplanation: () => string;
@@ -69,6 +73,10 @@ const FILTERABLE_ITEM_STATUSES: ItemStatus[] = [
   "skipped",
   "blocked",
 ];
+
+export function isUnconfirmedRunTarget(item: RunPageItem): boolean {
+  return item.status === "blocked" && item.blockedReason === SEND_UNCONFIRMED_REASON;
+}
 
 function isActiveRun(status: RunStatus): boolean {
   return status === "queued" || status === "running" || status === "cancelling";

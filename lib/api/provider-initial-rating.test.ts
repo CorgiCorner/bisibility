@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -93,4 +94,12 @@ it("preserves a successfully saved key when the separate measurement fails", asy
 it("does not dispatch from a disabled connection", async () => {
   await connectProviderConnection({ ...input, enabled: false }, context);
   expect(mocks.initial).not.toHaveBeenCalled();
+});
+
+it("reports the saved connection when the post-connect rating is refused", async () => {
+  mocks.initial.mockRejectedValue(
+    new OperationAccessDeniedError({ reason: "activation_required" }),
+  );
+  await expect(connectProviderConnection(input, context)).resolves.toMatchObject({ id: "c" });
+  expect(mocks.upsert).toHaveBeenCalledOnce();
 });

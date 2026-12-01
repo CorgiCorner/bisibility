@@ -1,3 +1,4 @@
+import { CreditsEstimateNote } from "@/components/action-payment/PaymentQuoteSummary";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { formatMeasuredPaymentAmount } from "@/lib/action-payment/format";
 import type { ModelPlaygroundCopy } from "@/lib/model-playground/composer-copy";
@@ -74,6 +75,9 @@ export function ModelPlaygroundEstimate({
             </p>
           );
         })}
+      {input.columns.some((column) => column.payment.fundingSource === "platform") ? (
+        <CreditsEstimateNote />
+      ) : null}
     </div>
   );
 }

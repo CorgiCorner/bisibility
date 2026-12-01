@@ -1,9 +1,28 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import {
   runIncrementalForAllProjects,
   runIncrementalSync,
 } from "@/lib/search-insights/sync/incremental";
 import { dateFromFrozenNow } from "@/tests/clock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   countCappedDays: vi.fn(),
@@ -121,6 +140,7 @@ describe("runIncrementalSync", () => {
       returnedRows: 10,
     });
     mocks.sessionsForAll.mockResolvedValue(undefined);
+    mocks.ensureImport.mockResolvedValue({ status: "exists" });
     mocks.fetchAggregateRange.mockResolvedValue({ kind: "no_data", returnedDays: 0 });
     mocks.recordImportFailure.mockResolvedValue("error");
     mocks.readImportObservability.mockResolvedValue({
@@ -133,6 +153,22 @@ describe("runIncrementalSync", () => {
     });
     mocks.refreshWindowFacts.mockResolvedValue({ failed: [], written: [28] });
     mocks.resolveSessionsConnection.mockResolvedValue(null);
+  });
+
+  it("skips a project without request access in the scheduled sweep and still dispatches the next project", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.prisma.project.findMany.mockResolvedValue([{ id: "free_project" }, { id: "project_1" }]);
+    mocks.probeFreshness.mockResolvedValue({ newestFinalizedDate: "2026-07-07", probedAt });
+    const result = await runIncrementalForAllProjects(now);
+    expect(result.projects).toMatchObject([
+      { projectId: "free_project", status: "activation_required" },
+      { projectId: "project_1" },
+    ]);
+    expect(mocks.createSession).toHaveBeenCalledTimes(1);
+    expect(mocks.resolveConnection).toHaveBeenCalledExactlyOnceWith("project_1");
+    access.mockRestore();
   });
 
   it("reports an empty state instead of an error when nothing is connected", async () => {
@@ -323,6 +359,7 @@ describe("runIncrementalSync", () => {
       probedAt,
     });
     mocks.sessionsForAll.mockResolvedValue(undefined);
+    mocks.ensureImport.mockResolvedValue({ status: "exists" });
 
     await expect(runIncrementalSync({ now, projectId: "project_1" })).resolves.toEqual({
       daysProcessed: 0,

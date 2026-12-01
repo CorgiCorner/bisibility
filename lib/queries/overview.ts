@@ -133,7 +133,7 @@ async function readOverview(project: Awaited<ReturnType<typeof requireReadablePr
   const hasKeywordFilter =
     filters.device !== "all" || filters.marketIds.length > 0 || filters.tag !== null;
   // Pool reads may run in parallel; a Local report shares one transaction connection.
-  const metricRead = () => loadOverviewMetricData(project.id, filters, now, { includeMarkets: true, keywordIds, ...(localReport ? { tx: db } : {}), report });
+  const metricRead = () => loadOverviewMetricData(project.id, filters, now, { includeFailedRun: !project.isSample, includeMarkets: true, keywordIds, ...(localReport ? { tx: db } : {}), report });
   const countRead = () => hasKeywordFilter && !localReport ? db.keyword.count({ where: { projectId: project.id } }) : Promise.resolve(null);
   const providerRead = () => db.providerConnection.findMany({ orderBy: providerChainOrderBy(), select: { credentialSource: true, credentialsEncrypted: true, enabled: true, kind: true, priority: true, provider: true, status: true }, where: { OR: [{ kind: "serp" }, { enabled: true, kind: "analytics", status: "connected" }], projectId: project.id } });
   const costRead = () => readOverviewMonthlyCost(project.id, where, now, db, Boolean(localReport));
@@ -238,7 +238,7 @@ async function readOverview(project: Awaited<ReturnType<typeof requireReadablePr
     hasEverChecked,
     highlights: needs("keyword_highlights") ? buildHighlights(snapshots, now) : [],
     isEmpty: totalKeywordCount === 0,
-    kpis: buildKpis(snapshots, filteredKeywordCount, addedThisMonth, overviewMetrics),
+    kpis: buildKpis(snapshots, filteredKeywordCount, addedThisMonth, overviewMetrics, metricData.failedRunPublicId),
     lastCheckAt: lastCheckEverAt,
     lastCheckEverAt,
     nextCheckAt: upcoming,

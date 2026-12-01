@@ -2,7 +2,7 @@
   "id": "gen-synthetic-p07",
   "object": "chat.completion",
   "created": 1794438000,
-  "model": "openai/gpt-5.2",
+  "model": "openai/gpt-6-luna",
   "provider": "OpenAI",
   "choices": [
     {

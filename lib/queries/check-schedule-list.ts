@@ -2,7 +2,7 @@ import { scheduleProviderId } from "@/lib/rank-check/schedules/provider-policy";
 import "server-only";
 
 import { estimateRankUsage } from "@/lib/cost-estimate/native-usage";
-import { unitCostCentsFor } from "@/lib/cost-estimate/project-estimate";
+import { maxUnitCostCentsFor, rankCheckReadsFor } from "@/lib/cost-estimate/project-estimate";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { loadSerpProviderChain } from "@/lib/rank-check/provider-chain-loader";
@@ -86,24 +86,21 @@ function scheduledRunProjectionCounts(
   schedule: { keywordCount: number; serpDepth: number | null; targetCount: number },
   projectDepth: number | null | undefined,
   provider: ScheduleProvider | undefined,
+  restoreAlteredSerpResults?: boolean,
 ) {
-  const costPerCheck = unitCostCentsFor(
-    {
-      overrideCents:
-        provider?.costPerCheckCents == null ? null : Number(provider.costPerCheckCents),
-      providerId: provider?.provider ?? null,
-      rateContext: provider?.rateContext,
-    },
-    resolveSerpDepth(schedule.serpDepth ?? projectDepth ?? undefined),
-  );
+  const rateInfo = {
+    overrideCents: provider?.costPerCheckCents == null ? null : Number(provider.costPerCheckCents),
+    providerId: provider?.provider ?? null,
+    rateContext: provider?.rateContext,
+    restoreAlteredSerpResults,
+  };
+  const depth = resolveSerpDepth(schedule.serpDepth ?? projectDepth ?? undefined);
+  // A schedule's price is shown before its checks run, so it covers every read a check may make.
+  const costPerCheck = maxUnitCostCentsFor(rateInfo, depth);
   const nativePerTarget = estimateRankUsage(
-    [resolveSerpDepth(schedule.serpDepth ?? projectDepth ?? undefined)],
-    {
-      providerId: provider?.provider ?? null,
-      overrideCents:
-        provider?.costPerCheckCents == null ? null : Number(provider.costPerCheckCents),
-      rateContext: provider?.rateContext,
-    },
+    [depth],
+    rateInfo,
+    rankCheckReadsFor(rateInfo) > 1 ? [costPerCheck] : undefined,
   );
   return {
     nativeEstimate: {
@@ -125,6 +122,7 @@ export function scheduledRunProjection(
   schedule: ScheduleRunProjectionInput,
   projectDepth: number | null | undefined,
   provider: ScheduleProvider | undefined,
+  restoreAlteredSerpResults?: boolean,
 ) {
   return scheduledRunProjectionCounts(
     {
@@ -134,6 +132,7 @@ export function scheduledRunProjection(
     },
     projectDepth,
     provider,
+    restoreAlteredSerpResults,
   );
 }
 
@@ -144,6 +143,7 @@ function scheduleListDto(
   projectTimezone: string | null | undefined,
   provider: ScheduleProvider | undefined,
   tagAssignments: readonly ScheduleTagAssignment[],
+  restoreAlteredSerpResults?: boolean,
 ) {
   const { _count, id: _scheduleId, rankCheckRuns, ...schedule } = row;
   const timezone = schedule.timezone ?? projectTimezone ?? "UTC";
@@ -157,6 +157,7 @@ function scheduleListDto(
     },
     projectDepth,
     provider,
+    restoreAlteredSerpResults,
   );
 
   return {
@@ -191,9 +192,13 @@ export async function listCheckScheduleRows(
   projectId: string,
   status: "current" | "archived" = "current",
 ) {
-  const [defaults, activeLocationIds] = await Promise.all([
+  const [defaults, activeLocationIds, project] = await Promise.all([
     getRequestProjectDefaults(projectId),
     activeMarketLocationIds(projectId, prisma),
+    prisma.project.findUnique({
+      where: { id: projectId },
+      select: { restoreAlteredSerpResults: true },
+    }),
   ]);
   const rows = await prisma.checkSchedule.findMany({
     orderBy: [{ name: "asc" }, { publicId: "asc" }],
@@ -248,6 +253,7 @@ export async function listCheckScheduleRows(
       defaults?.timezone,
       providers[index]?.[0],
       tagAssignments.filter(({ keyword }) => keyword.checkScheduleId === schedule.id),
+      project?.restoreAlteredSerpResults,
     ),
   }));
 }

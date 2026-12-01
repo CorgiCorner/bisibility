@@ -251,8 +251,9 @@ describe("rank check preview read actions", () => {
 
     const result = await getFirstCheckRunPlan({ projectId: PROJECT_PUBLIC_ID });
 
+    // Two reads at 0.25 each: the first-check plan quotes the second-read maximum.
     // biome-ignore format: compact assertion keeps this test under the project line cap.
-    expect(result).toMatchObject({ budget: { capCents: 100, spentCents: 0 }, estimatedCostPerCheckCents: 0.25, providerReady: true, providers: ["dataforseo", "secondary"], readyCount: 2, scope: { depth: 50, device: "mobile", engine: "google", frequency: "manual", location: "Poland" } });
+    expect(result).toMatchObject({ budget: { capCents: 100, spentCents: 0 }, estimatedCostPerCheckCents: 0.5, providerReady: true, providers: ["dataforseo", "secondary"], readyCount: 2, scope: { depth: 50, device: "mobile", engine: "google", frequency: "manual", location: "Poland" } });
     expect(mocks.prisma.keyword.count).toHaveBeenCalledWith({
       where: {
         projectId: "project_1",

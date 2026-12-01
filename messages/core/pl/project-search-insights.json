@@ -371,6 +371,7 @@
       "syncToastAlreadyRunning": "Synchronizacja już trwa. Ekran zaktualizuje się po jej zakończeniu.",
       "syncToastNoConnection": "Najpierw połącz usługę w Search Console, a potem uruchom synchronizację.",
       "syncToastUnavailable": "Synchronizacja nie jest jeszcze dostępna. Nie wpływa to na nic, co już zaimportowano.",
+      "syncToastActivationRequired": "Synchronizacja wymaga płatnego planu. Aktywuj płatny plan, aby synchronizować. Zaimportowane dane pozostają dostępne.",
       "openSearchConsole": "Otwórz Search Console",
       "searchConsoleModule": "Moduł Search Console",
       "noFinalizedDaysForProperty": "Brak dni ostatecznych dla usługi {property}",
@@ -450,7 +451,8 @@
         "outside": "Zestaw zawiera adres spoza połączonej usługi. Nie wysłano żadnych adresów.",
         "daily": "Dzienny limit inspekcji został wyczerpany. Poczekaj na odnowienie o północy czasu pacyficznego.",
         "minute": "Osiągnięto limit na minutę. Poczekaj chwilę przed kolejną próbą.",
-        "failure": "Inspekcja nie powiodła się. Sprawdź połączenie i spróbuj ponownie."
+        "failure": "Inspekcja nie powiodła się. Sprawdź połączenie i spróbuj ponownie.",
+        "activationRequired": "Inspekcja wymaga płatnego planu. Aktywuj płatny plan, aby sprawdzać adresy. Nie wysłano żadnych adresów."
       },
       "storedDescription": "Zapisany stan indeksowania w Google, a nie test na żywo. Otwarcie tego panelu nie wysyła zapytania do Google.",
       "verdict": "Werdykt",
@@ -595,6 +597,7 @@
       "readSitemaps": "Wczytaj mapy witryny",
       "refreshSitemaps": "Odśwież mapy witryny",
       "sitemapReadFailed": "Nie udało się wczytać map witryny. Sprawdź połączenie z Search Console i spróbuj ponownie.",
+      "sitemapReadActivationRequired": "Wczytywanie map witryny wymaga płatnego planu. Aktywuj płatny plan, aby je wczytać. Zapisane mapy witryny pozostają dostępne.",
       "sitemapReadRateLimited": "Poczekaj minutę przed ponownym wczytaniem map witryny.",
       "inspectionDetails": "Szczegóły inspekcji",
       "modeLabel": "Automatyczne inspekcje",

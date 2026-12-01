@@ -4,6 +4,7 @@
       "add": "Add",
       "addKeyword": "Add keyword",
       "allTags": "All tags",
+      "createTag": "Create tag",
       "dateRangeAriaLabel": "Date range",
       "last28Days": "Last 28 days",
       "last7Days": "Last 7 days",
@@ -32,6 +33,7 @@
       "tooltipMore": "+{count, number} more"
     },
     "organicConversions": {
+      "definition": "See which pages turn unpaid search traffic into sign-ups, purchases, or other goals.",
       "conversions": "Conversions",
       "deltaNew": "new",
       "deltaUnchanged": "unchanged",
@@ -42,6 +44,7 @@
       "unavailable": "Conversions could not be read."
     },
     "seoCost": {
+      "definition": "See this month’s provider usage and the project’s share of subscriptions and other SEO costs.",
       "empty": "No cost recorded this month.",
       "openUsage": "Open Usage",
       "split": "operations {operations} · subscriptions {subscriptions} · one-off {oneOff}",

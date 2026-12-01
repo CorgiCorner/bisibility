@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { getOpenApiDocument } from "./openapi";
 import { withRequiredBody } from "./openapi-operations";
+import { operationSpend } from "./operation-provider-spend";
 
 describe("withRequiredBody", () => {
   it("marks an existing request body as required", () => {
@@ -15,9 +17,7 @@ describe("withRequiredBody", () => {
   });
 });
 
-it("documents subscription refusal for paid operations and site audits only", async () => {
-  const { getOpenApiDocument } = await import("./openapi");
-  const { operationSpend } = await import("./operation-provider-spend");
+it("documents activation and subscription refusals where they can occur", () => {
   const document = getOpenApiDocument();
   const operations = Object.values(document.paths).flatMap((path) => Object.values(path));
   for (const value of operations) {
@@ -27,10 +27,21 @@ it("documents subscription refusal for paid operations and site audits only", as
     };
     if (!operation.operationId || !operation.responses?.["403"]) continue;
     const paid =
-      Boolean(operationSpend(operation.operationId)) || operation.operationId === "runSiteAudit";
+      Boolean(operationSpend(operation.operationId)) ||
+      ["runSiteAudit", "resumeSiteAuditRun"].includes(operation.operationId);
+    const storage = [
+      "updatePromptTrackerPrompt",
+      "updatePromptTrackerTopic",
+      "getModelPlaygroundCatalog",
+      "previewModelPlaygroundRun",
+    ].includes(operation.operationId);
     const forbidden = JSON.stringify(operation.responses["403"]);
     expect(forbidden.includes("#/components/schemas/SubscriptionRequiredProblem")).toBe(paid);
+    expect(forbidden.includes("#/components/schemas/ActivationRequiredProblem")).toBe(
+      paid || storage,
+    );
     if (paid) expect(operation.responses["403"].description).toContain("subscription_required");
   }
   expect(document.components.schemas).toHaveProperty("SubscriptionRequiredProblem");
+  expect(document.components.schemas).toHaveProperty("ActivationRequiredProblem");
 });

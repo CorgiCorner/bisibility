@@ -1,4 +1,8 @@
-import { flatPerCheckCostCents, pagesPerCheck } from "@/lib/cost-estimate/estimate";
+import {
+  type FlatPerCheckCostOptions,
+  flatPerCheckCostCents,
+  pagesPerCheck,
+} from "@/lib/cost-estimate/estimate";
 import { rateForProvider } from "@/lib/cost-estimate/provider-rates";
 import { type ProviderRateContext, resolveProviderRate } from "@/lib/provider-rates/resolver";
 import type { SerpDepth } from "@/lib/serp/constants";
@@ -6,7 +10,7 @@ import type { SerpDepth } from "@/lib/serp/constants";
 const DEFAULT_FLAT_OPTION_KEY = "live";
 const DEFAULT_PLAN_KEY = "production";
 
-export type RankCheckCostEstimateOptions = {
+export type RankCheckCostEstimateOptions = FlatPerCheckCostOptions & {
   measuredRateBaselineDepth?: SerpDepth;
 };
 
@@ -19,7 +23,11 @@ export function defaultCostPerBillingUnitCents(providerId: string | undefined): 
   return plan.monthlyPriceCents / plan.includedChecks;
 }
 
-export function defaultCostPerCheckCents(providerId: string | undefined, depth: SerpDepth): number {
+export function defaultCostPerCheckCents(
+  providerId: string | undefined,
+  depth: SerpDepth,
+  options?: FlatPerCheckCostOptions,
+): number {
   if (!providerId) return 0;
   const rate = rateForProvider(providerId);
   if (!rate) return 0;
@@ -27,7 +35,7 @@ export function defaultCostPerCheckCents(providerId: string | undefined, depth: 
     return Number((defaultCostPerBillingUnitCents(providerId) * pagesPerCheck(depth)).toFixed(6));
   }
   const option = rate.options.find((item) => item.key === DEFAULT_FLAT_OPTION_KEY);
-  return option ? flatPerCheckCostCents(option, depth) : 0;
+  return option ? flatPerCheckCostCents(option, depth, options) : 0;
 }
 
 export function estimatedRankCheckCostCents(
@@ -50,7 +58,7 @@ export function estimatedRankCheckCostCents(
     entries: context.entries,
     list: listRate
       ? {
-          amountCents: defaultCostPerCheckCents(providerId, depth),
+          amountCents: defaultCostPerCheckCents(providerId, depth, options),
           checkedAt: new Date(`${listRate.checkedAt}T00:00:00.000Z`),
         }
       : null,
@@ -62,8 +70,12 @@ export function estimatedRankCheckCostCents(
     return resolved.amountCents;
   }
 
-  const baselineCostCents = defaultCostPerCheckCents(providerId, options.measuredRateBaselineDepth);
-  const depthCostCents = defaultCostPerCheckCents(providerId, depth);
+  const baselineCostCents = defaultCostPerCheckCents(
+    providerId,
+    options.measuredRateBaselineDepth,
+    options,
+  );
+  const depthCostCents = defaultCostPerCheckCents(providerId, depth, options);
   if (
     !Number.isFinite(baselineCostCents) ||
     !Number.isFinite(depthCostCents) ||

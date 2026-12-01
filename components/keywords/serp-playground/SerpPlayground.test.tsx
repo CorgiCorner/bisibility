@@ -1,6 +1,7 @@
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { PlaygroundPageData } from "@/lib/provider-comparison/playground-model";
 import type { ComparisonPreview, ComparisonRun } from "@/lib/provider-comparison/types";
+import { locationSearchWireCandidate } from "@/lib/test/fixtures/location";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SerpPlayground } from "./SerpPlayground";
@@ -20,9 +21,6 @@ vi.mock("@/lib/actions/serp-playground", () => ({
   launchSerpPlaygroundAction: vi.fn(),
   readSerpPlaygroundAction: vi.fn(),
   getSerpPlaygroundRawAction: vi.fn(async () => ({ ok: true, response: null })),
-}));
-vi.mock("@/components/keywords/LocationField", () => ({
-  LocationField: () => <div>Location selection</div>,
 }));
 Element.prototype.scrollIntoView = vi.fn();
 const data: PlaygroundPageData = {
@@ -107,6 +105,45 @@ function service() {
 }
 
 describe("SERP Playground", () => {
+  it("resets the selected location and language to the Playground defaults", async () => {
+    const api = service();
+    const fetchLocations = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      Response.json({
+        data: [
+          locationSearchWireCandidate({
+            canonical_key: "PL",
+            country_code: "PL",
+            display_name: "Poland",
+            hl: "pl",
+            id: "country:PL",
+            language_code: "pl",
+            language_label: "Polish",
+          }),
+        ],
+      }),
+    );
+    try {
+      render(<SerpPlayground projectRef="prj_test" data={data} service={api} />);
+      const location = screen.getByRole("combobox", { name: "Location" });
+      const reset = () => screen.queryByRole("button", { name: "Reset to default location" });
+      expect(reset()).not.toBeInTheDocument();
+      fireEvent.change(location, { target: { value: "Pol" } });
+      fireEvent.click(await screen.findByRole("option", { name: "Poland" }));
+      expect(location).toHaveValue("Poland");
+      expect(screen.getByText("Polish")).toBeVisible();
+
+      fireEvent.click(screen.getByRole("button", { name: "Reset to default location" }));
+
+      expect(location).toHaveValue("United States");
+      expect(location).toHaveFocus();
+      expect(screen.getByText("English")).toBeVisible();
+      expect(reset()).not.toBeInTheDocument();
+      expect(api.preview).not.toHaveBeenCalled();
+    } finally {
+      fetchLocations.mockRestore();
+    }
+  });
+
   it("shows a connection empty state without an enabled search", () => {
     render(
       <SerpPlayground

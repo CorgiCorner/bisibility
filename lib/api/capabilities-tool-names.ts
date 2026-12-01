@@ -1,9 +1,11 @@
 import type { McpToolName } from "@/lib/mcp/canonical-tools";
 import { researchWorkspaceToolNames } from "@/lib/mcp/research-workspace-contract";
+import { scheduleToolNames } from "@/lib/mcp/schedule-tool-scope";
 import { promptTrackerToolNames } from "@/lib/mcp/tracking-contract";
 
 export const mcpToolNameByCapability = {
   ...promptTrackerToolNames,
+  ...scheduleToolNames,
   ...researchWorkspaceToolNames,
   getSearchPerformanceTotals: "get_search_performance_totals",
   addCompetitor: "add_competitor",

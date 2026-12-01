@@ -6,8 +6,10 @@ import {
   type KeywordFilters,
   type LastCheckFilter,
   lastCheckOptions,
+  measurementResultFilters,
   type PositionBucketId,
   positionBuckets,
+  scheduleFilters,
   serpFeatures,
 } from "@/lib/keywords/keyword-filter-model";
 import type { useTranslations } from "next-intl";
@@ -117,6 +119,17 @@ export function localizedLastCheckOptions(t: FilterTranslations) {
   return lastCheckOptions.map((option) => ({ id: option.id, label: lastCheckLabel(t, option.id) }));
 }
 
+export function localizedMeasurementResults(t: FilterTranslations) {
+  return measurementResultFilters.map((value) => ({
+    value,
+    label: t(`measurementResults.${value}`),
+  }));
+}
+
+export function localizedSchedules(t: FilterTranslations) {
+  return scheduleFilters.map((value) => ({ value, label: t(`schedules.${value}`) }));
+}
+
 export function localizedSerpFeatures(t: FilterTranslations) {
   return serpFeatures.map((feature) => ({ id: feature.id, label: serpLabel(t, feature.id) }));
 }
@@ -124,6 +137,7 @@ export function localizedSerpFeatures(t: FilterTranslations) {
 export function getLocalizedKeywordFilterChips(
   filters: KeywordFilters,
   t: GridTranslations,
+  controls: FilterTranslations,
 ): LocalizedKeywordFilterChip[] {
   return getFilterChips(filters).map((chip) => {
     if (chip.key === "position") {
@@ -168,6 +182,20 @@ export function getLocalizedKeywordFilterChips(
       return {
         ...chip,
         label: t("filterChipLastCheck", { status: lastCheckLabel(t, filters.lastCheck) }),
+      };
+    }
+    if (chip.key === "measurementResult") {
+      return {
+        ...chip,
+        label: t("filterChipMeasurementResult", {
+          value: controls(`measurementResults.${filters.measurementResult}`),
+        }),
+      };
+    }
+    if (chip.key === "schedule") {
+      return {
+        ...chip,
+        label: t("filterChipSchedule", { value: controls(`schedules.${filters.schedule}`) }),
       };
     }
     if (chip.key === "wrongUrl") {

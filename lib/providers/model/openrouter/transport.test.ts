@@ -116,7 +116,7 @@ describe("P04-only dispatch and settlement", () => {
       expect(url).toBe("https://openrouter.ai/api/v1/chat/completions");
       expect(init).toMatchObject({ method: "POST", redirect: "error", cache: "no-store" });
       expect(JSON.parse(String(init?.body))).toMatchObject({
-        model: "openai/gpt-5.2",
+        model: "openai/gpt-6-luna",
         stream: false,
       });
       return json(normal(), 200, { "x-request-id": "req_SYNTHETICP07ID" });

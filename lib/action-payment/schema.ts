@@ -69,6 +69,18 @@ export const paymentAmountSchema = z
         path: ["value"],
         message: "Only an unknown amount has no value.",
       });
+    // Wallet Credits are ledger cents with four decimals; a finer value has no display count.
+    if (
+      amount.unit.kind === "credits" &&
+      amount.unit.key === "credits" &&
+      amount.value !== null &&
+      !/^\d+(?:\.\d{1,4}0*)?$/.test(amount.value)
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["value"],
+        message: "A Credits amount has at most four decimal places of cents.",
+      });
     if (amount.certainty === "free" && !/^0(?:\.0+)?$/.test(amount.value ?? ""))
       context.addIssue({
         code: "custom",

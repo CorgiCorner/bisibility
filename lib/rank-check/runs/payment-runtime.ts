@@ -94,7 +94,7 @@ export async function assertRankPaymentForCheck(
   if (consent.option.fundingSource === "platform") {
     const policy = await quoteRankPayment(
       consent.option.providerId,
-      [{ ...target, quantity: Number(target.quantity) }],
+      [{ ...target, quantity: Number(target.quantity), reads: target.reads ?? 1 }],
       tx,
     );
     if (

@@ -41,3 +41,15 @@ test("a read-only role is offered read tools only", () => {
   ]);
   expect(writable.some((tool) => findAssistantTool(tool.name)?.category !== "read")).toBe(true);
 });
+
+test("only writable discovery offers schedule change previews", () => {
+  const readOnly = discoverAssistantTools("list schedules", "/project", [], true).map(
+    (tool) => tool.name,
+  );
+  expect(readOnly).toContain("list_schedules");
+  expect(readOnly).toContain("get_schedule");
+  expect(readOnly).not.toContain("preview_schedule_change");
+  expect(discoverAssistantTools("change schedules", "/project").map((tool) => tool.name)).toContain(
+    "preview_schedule_change",
+  );
+});

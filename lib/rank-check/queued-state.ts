@@ -3,7 +3,8 @@ export const QUEUED_TASK_TRANSITIONS = {
   completed: [],
   deferred: [],
   failed: [],
-  persisting: ["completed", "deferred", "failed", "ready"],
+  awaiting_second_read: ["completed", "deferred", "failed"],
+  persisting: ["awaiting_second_read", "completed", "deferred", "failed", "ready"],
   prepared: ["deferred", "submitting"],
   provider_failed: ["deferred", "persisting"],
   ready: ["deferred", "persisting"],
@@ -25,6 +26,11 @@ export const QUEUED_BATCH_TRANSITIONS = {
 export const ACTIVE_QUEUED_TASK_STATES = Object.entries(QUEUED_TASK_TRANSITIONS)
   .filter(([, next]) => next.length > 0)
   .map(([state]) => state);
+
+/** Active tasks that still block the batch, excluding a first read waiting on its repeat. */
+export const OPEN_QUEUED_TASK_STATES = ACTIVE_QUEUED_TASK_STATES.filter(
+  (state) => state !== "awaiting_second_read",
+);
 
 export const TERMINAL_QUEUED_TASK_STATES = Object.entries(QUEUED_TASK_TRANSITIONS)
   .filter(([, next]) => next.length === 0)

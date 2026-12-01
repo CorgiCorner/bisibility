@@ -54,7 +54,7 @@ export function KeywordIndexStatus({
   ];
 
   return (
-    <footer className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 font-sans tabular-nums text-[11px] text-fg-muted">
+    <footer className="-mx-5 mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-5 pt-3 font-sans tabular-nums text-[11px] text-fg-muted">
       <span className="uppercase tracking-[0.5px] text-fg-muted">{t("indexStatus")}</span>
       {fields.map((field) => (
         <span key={field.label}>

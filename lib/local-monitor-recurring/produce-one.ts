@@ -8,6 +8,8 @@ import { LocalMonitorConflictError } from "@/lib/local-monitor-store/model";
 import { monitorWorkerPolicy } from "@/lib/local-monitor-worker/policy";
 import { localProjectScope } from "@/lib/local-monitoring-store/access";
 import type { LocalDatabase } from "@/lib/local-monitoring-store/context";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { nextRecurringSlot } from "./calendar";
 import { advanceRecurringCursor, lockedRecurringCursor } from "./cursor";
 import { assertRecurringQuote } from "./limits";
@@ -22,6 +24,13 @@ const policyReasons = new Set([
   "connection_unavailable",
   "pricing_unavailable",
 ]);
+/** A request check that failed for another reason than activation; only its approval waits. */
+export class RecurringAccessCheckError extends Error {
+  constructor(readonly cause: unknown) {
+    super("Recurring request check failed.");
+    this.name = "RecurringAccessCheckError";
+  }
+}
 /** Same project lock as manual admission; one due cursor produces at most one immutable job. */
 export async function produceRecurringOccurrence(id: string, db: LocalDatabase, now: Date) {
   return db.$transaction(async (tx) => {
@@ -40,6 +49,12 @@ export async function produceRecurringOccurrence(id: string, db: LocalDatabase, 
         approval.snapshot.projectId,
         "create",
       );
+      try {
+        await assertRequestAccessInTransaction(tx, approval.projectId);
+      } catch (error) {
+        if (isActivationRequiredError(error)) throw error;
+        throw new RecurringAccessCheckError(error);
+      }
       if (
         now >= nextRecurringSlot(approval.snapshot.calendar, approval.monitorId, slot.dueAt).dueAt
       ) {
@@ -77,6 +92,12 @@ export async function produceRecurringOccurrence(id: string, db: LocalDatabase, 
       await advanceRecurringCursor(tx, approval, slot.dueAt, "queued", now, cents);
       return "queued" as const;
     } catch (error) {
+      if (isActivationRequiredError(error)) {
+        // Skip only this occurrence. The cursor stays active, so the schedule resumes by itself
+        // once the account is paid, and it leaves the due set until its next slot.
+        await advanceRecurringCursor(tx, approval, now, "skipped", now);
+        return "skipped" as const;
+      }
       const known =
         error instanceof AuthorizationError ||
         error instanceof ProjectReadOnlyError ||

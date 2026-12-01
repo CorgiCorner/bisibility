@@ -38,4 +38,6 @@ export type OrganicConversionsWidget =
       sourceLabel: string;
     };
 
-export type SeoCostWidget = { kind: "error" } | { kind: "ready"; month: string; tiles: CostTiles };
+export type SeoCostWidget =
+  | { kind: "error" }
+  | { canEdit: boolean; hasCostHistory: boolean; kind: "ready"; month: string; tiles: CostTiles };

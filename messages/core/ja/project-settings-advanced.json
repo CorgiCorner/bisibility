@@ -1,5 +1,11 @@
 {
   "projectSettingsAdvanced": {
+    "alteredResults": {
+      "title": "Google の検索結果",
+      "label": "改変された Google の検索結果を復元",
+      "help": "既定ではオンです。DataForSEO の順位チェックは毎回、Google の改変前の検索結果ページも依頼し、結果ページ 1 ページ分が追加でかかります。以前は順位があったのに今回見つからないキーワードは再取得します。オフにすると、チェック 1 回につき 1 ページ分の料金になります。",
+      "saveError": "設定を保存できませんでした。"
+    },
     "audit": {
       "title": "監査ログ",
       "description": "直近5件のエントリーです。フィルター、詳細の確認、エクスポートは監査ログ画面で利用できます。",
@@ -103,6 +109,7 @@
         "entityMatchConfirmed": "ビジネスの一致を確認しました",
         "entityMatchRejected": "ビジネスの一致を却下しました",
         "entityRematched": "ビジネスを再照合しました",
+        "alteredResultsUpdated": "改変された検索結果の設定を更新",
         "experimentalModulesUpdated": "実験的モジュールを更新",
         "firstRankCheckQueued": "初回の順位チェックをキューに追加しました",
         "inspectionBudgetUpdated": "検査予算を更新",

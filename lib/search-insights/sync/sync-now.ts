@@ -2,6 +2,8 @@ import "server-only";
 
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { SchedulerDisabledError, schedulerDriver } from "@/lib/scheduler/driver";
 import { SYNC_NOW_COOLDOWN_MS } from "@/lib/search-insights/constants";
 import { publishWorkerIntent } from "@/lib/worker-intents/realtime";
@@ -16,7 +18,13 @@ export type SyncNowInput = {
 
 export type SyncNowResult = {
   nextAllowedAt?: string;
-  status: "queued" | "already_running" | "cooldown" | "no_connection" | "unavailable";
+  status:
+    | "queued"
+    | "already_running"
+    | "cooldown"
+    | "no_connection"
+    | "unavailable"
+    | "activation_required";
 };
 
 /**
@@ -32,6 +40,13 @@ export async function requestSearchInsightsSync(input: SyncNowInput): Promise<Sy
     where: { id: input.projectId },
   });
   if (!project) return { status: "no_connection" };
+
+  try {
+    await assertRequestAccess(project.id);
+  } catch (error) {
+    if (!isActivationRequiredError(error)) throw error;
+    return { status: "activation_required" };
+  }
 
   const connection = await resolveSearchInsightsConnection(project.id);
   if (!connection) return { status: "no_connection" };

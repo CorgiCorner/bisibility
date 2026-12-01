@@ -1,6 +1,8 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { activationRefusalOf } from "@/lib/operations/access-error";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { AssistantRequestError, assistantEnabled, assistantProject } from "./access";
 import { expireAssistantApprovals } from "./approval-expiry";
 import { resolveAssistantEffort } from "./effort";
@@ -45,6 +47,9 @@ export async function startAssistantTurn(userId: string, input: unknown) {
         select: { id: true },
       });
       if (!membership) throw new AssistantRequestError("permission_denied", 404);
+      // Before any run, reservation or model call, whatever funds the turn.
+      if (await activationRefusalOf(assertRequestAccessInTransaction(tx, project.id)))
+        throw new AssistantRequestError("activation_required", 403);
       if (!request.conversationId) {
         const existing = await tx.assistantRun.findFirst({
           where: { userId, projectId: project.id, requestId: request.requestId },

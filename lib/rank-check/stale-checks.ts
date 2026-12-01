@@ -66,7 +66,7 @@ export async function markStaleRunningChecks(
       take: STALE_RUNNING_CHECK_BATCH_SIZE,
       where: {
         checkedAt: { lt: cutoff },
-        queuedTask: null,
+        queuedTasks: { none: {} },
         status: "running",
       },
     });

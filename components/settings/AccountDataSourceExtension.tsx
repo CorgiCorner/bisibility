@@ -8,15 +8,18 @@ import { readProjectProviderAccessScope } from "@/lib/queries/provider-access-sc
 import type { ReactNode } from "react";
 
 export async function renderProjectDataSourceExtension(
-  children: ReactNode,
+  children: ReactNode | Promise<ReactNode>,
   projectRef: string,
 ): Promise<ReactNode> {
-  const { scope } = await readProjectProviderAccessScope(projectRef);
-  return <ProviderAccessScopeProvider scope={scope}>{children}</ProviderAccessScopeProvider>;
+  const [{ scope }, content] = await Promise.all([
+    readProjectProviderAccessScope(projectRef),
+    children,
+  ]);
+  return <ProviderAccessScopeProvider scope={scope}>{content}</ProviderAccessScopeProvider>;
 }
 
 export async function renderAccountDataSourceExtension(
-  children: ReactNode,
+  children: ReactNode | Promise<ReactNode>,
   _options: Readonly<{ onboardingOffer?: boolean }> = {},
 ): Promise<ReactNode> {
   return children;

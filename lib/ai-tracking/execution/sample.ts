@@ -1,12 +1,19 @@
 import type { CostReceipt, SamplePlan } from "@/lib/ai-tracking/contract";
 import {
   assertTrackingDeadline,
+  TrackingProviderAccessError,
   TrackingResponseCaptureError,
 } from "@/lib/ai-tracking/providers/dispatch-error";
 import { type TrackingEnvelope, taskOutcome } from "@/lib/ai-tracking/providers/envelope";
 import { normalizeTrackingResponse } from "@/lib/ai-tracking/providers/normalize";
 import { trackingCostReceipt } from "@/lib/ai-tracking/reconciliation/cost";
 import { meterOperationReference, receiptOperationId } from "@/lib/metering/operation-reference";
+import {
+  AI_ACCESS_REFUSED,
+  aiProviderAccessRefused,
+  dataForSeoStatusCodes,
+  refusalCarriesNoCost,
+} from "@/lib/providers/ai-access";
 import { ProviderUsagePersistenceError } from "@/lib/providers/usage";
 import { TrackingDispatchDeniedError, type TrackingExecutionPorts } from "./ports";
 
@@ -114,19 +121,22 @@ export async function executeTrackingSample(
   } catch (error) {
     const result = normalizeTrackingResponse(plan, {}, new Date().toISOString());
     const message = error instanceof Error ? error.message : "";
-    const reason = /model|capabilit|pricing|price/i.test(message)
-      ? "unsupported_or_unpriced_model"
-      : /budget|allocation/i.test(message)
-        ? "budget_exhausted"
-        : /credential/i.test(message)
-          ? "credential_changed"
-          : /actor|forbidden|scope|consent/i.test(message)
-            ? "authorization_changed"
-            : /paused|archived/i.test(message)
-              ? "prompt_inactive"
-              : /deadline/i.test(message)
-                ? "deadline_expired"
-                : "admission_refused";
+    const reason =
+      error instanceof TrackingProviderAccessError
+        ? error.reason
+        : /model|capabilit|pricing|price/i.test(message)
+          ? "unsupported_or_unpriced_model"
+          : /budget|allocation/i.test(message)
+            ? "budget_exhausted"
+            : /credential/i.test(message)
+              ? "credential_changed"
+              : /actor|forbidden|scope|consent/i.test(message)
+                ? "authorization_changed"
+                : /paused|archived/i.test(message)
+                  ? "prompt_inactive"
+                  : /deadline/i.test(message)
+                    ? "deadline_expired"
+                    : "admission_refused";
     result.evidence.providerStatus = reason;
     await ports.persist(plan, {
       ...result,
@@ -212,6 +222,35 @@ export async function executeTrackingSample(
   }
   const receipt = trackingCostReceipt({ plan, envelope, ledgerId, retrieval: false });
   const taskId = envelope.tasks?.[0]?.id;
+  if (
+    aiProviderAccessRefused({ codes: dataForSeoStatusCodes(envelope) }) &&
+    refusalCarriesNoCost(envelope)
+  ) {
+    // A refusal envelope proves no task was created and nothing was charged, so it
+    // is a definite zero-cost failure rather than ambiguous unknown usage.
+    await prepared.observer.settle(ledgerId, {
+      cached: false,
+      costCents: 0,
+      quantity: 0,
+      failed: true,
+    });
+    const result = normalizeTrackingResponse(plan, envelope, new Date().toISOString());
+    result.evidence.providerStatus = AI_ACCESS_REFUSED;
+    const persisted = await ports.persist(plan, {
+      ...result,
+      measurement: "unavailable",
+      observations: [],
+      receipt: {
+        providerCostEntryId: null,
+        operationRef: meterOperationReference(ledgerId),
+        amountUsd: "0",
+        state: "confirmed",
+      },
+      attemptId: plan.attemptId,
+      expectedDispatch: "submission_started",
+    });
+    return persisted ? "blocked" : "deferred";
+  }
   if (plan.endpoint.endsWith("task_post") && taskId && taskOutcome(envelope) !== "failed") {
     if (!(await ports.transition(plan, "submission_started", "submitted", taskId, receipt)))
       return "deferred";

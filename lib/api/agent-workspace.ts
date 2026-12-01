@@ -8,6 +8,7 @@ import {
 } from "@/lib/agent-reports/model";
 import {
   createAgentReport,
+  findAgentReportCursor,
   getAgentReport,
   listAgentReportPage,
 } from "@/lib/agent-reports/service";
@@ -82,9 +83,7 @@ export async function agentReportsRoute(ctx: ApiContext, projectId: string) {
     limit: ctx.url.searchParams.get("limit") ?? undefined,
   });
   const cursor = decodeCursor(ctx.url.searchParams.get("cursor"), "agr");
-  const after = cursor
-    ? await getAgentReport({ projectId: ctx.auth.project.id, reportId: cursor.public_id })
-    : null;
+  const after = cursor ? await findAgentReportCursor(ctx.auth.project.id, cursor.public_id) : null;
   if (
     cursor &&
     (!after || after.createdAt !== cursor.t || (input.kind && after.kind !== input.kind))

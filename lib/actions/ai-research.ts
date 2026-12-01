@@ -4,12 +4,15 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import { listAgentReports } from "@/lib/agent-reports/service";
 import { getAiResearchCatalog, getPromptEngineOptions } from "@/lib/ai-research/catalog-service";
 import { aiHistoryPayments } from "@/lib/ai-research/history-payment";
+import type { AiResearchOutcome } from "@/lib/ai-research/outcome-types";
 import { promptSchema, visibilitySchema } from "@/lib/ai-research/schema";
 import { analyzeAiVisibility, compareAiPrompts } from "@/lib/ai-research/service";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import { AuthorizationError, getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { captureProjectWork } from "@/lib/challenge-report/capture-project-work";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { APP_REQUEST_ORIGIN } from "@/lib/provider-usage/surface";
 import { moduleSupport } from "@/lib/providers/module-support";
 import { budgetFailureResult } from "@/lib/rank-check/budget-failure";
@@ -17,11 +20,26 @@ import { trackedProjectDomain } from "@/lib/schemas/project";
 import { notFound } from "next/navigation";
 import { getActionActor, ProjectNotFoundError, requireProjectScope } from "./_shared";
 
+function activationFailure(error: unknown) {
+  if (!isActivationRequiredError(error)) return null;
+  return { ok: false as const, reason: error.reason, message: ACTIVATION_REQUIRED_DETAIL };
+}
+
+async function catalogForApp(projectId: string) {
+  try {
+    return await getAiResearchCatalog(projectId);
+  } catch (error) {
+    const failure = activationFailure(error);
+    if (failure) return failure;
+    throw error;
+  }
+}
+
 export async function analyzeAiResearchAction(
   projectId: string,
   mode: "visibility" | "prompt",
   input: unknown,
-) {
+): Promise<AiResearchOutcome> {
   const data = (mode === "visibility" ? visibilitySchema : promptSchema).parse(input);
   const actor = await getActionActor();
   const project = await requireProjectScope(actor, "create", projectId, { type: "project" });
@@ -43,6 +61,8 @@ export async function analyzeAiResearchAction(
 
     return result;
   } catch (error) {
+    const activation = activationFailure(error);
+    if (activation) return activation;
     const budget = budgetFailureResult(error);
     if (budget) return { ok: false as const, reason: budget.code, message: budget.message };
     throw error;
@@ -70,7 +90,7 @@ export async function getAiResearchPage(projectId: string, mode: "visibility" | 
     project.id,
     history.map((row) => row.id),
   );
-  const catalogOutcome = await getAiResearchCatalog(project.id);
+  const catalogOutcome = await catalogForApp(project.id);
   const engineOptions = mode === "prompt" ? await getPromptEngineOptions(project.id) : [];
   return {
     engineOptions,
@@ -92,5 +112,5 @@ export async function getAiResearchPage(projectId: string, mode: "visibility" | 
 export async function getAiResearchCatalogAction(projectId: string) {
   const actor = await getActionActor();
   const project = await requireProjectScope(actor, "read", projectId, { type: "project" });
-  return getAiResearchCatalog(project.id);
+  return catalogForApp(project.id);
 }

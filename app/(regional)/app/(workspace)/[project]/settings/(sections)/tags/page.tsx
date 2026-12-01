@@ -13,14 +13,21 @@ import { requireReadableProject } from "@/lib/queries/_auth";
 import { getSettingsTags } from "@/lib/queries/tag-settings";
 import { asProjectRef } from "@/lib/routing/app-path";
 
-type TagsSettingsPageProps = { params: Promise<{ project: string }> };
+type TagsSettingsPageProps = {
+  params: Promise<{ project: string }>;
+  searchParams?: Promise<{ add?: string | string[] }>;
+};
 
-export default async function TagsSettingsPage({ params }: Readonly<TagsSettingsPageProps>) {
+export default async function TagsSettingsPage({
+  params,
+  searchParams,
+}: Readonly<TagsSettingsPageProps>) {
   const { project: projectRef } = await params;
   const { actor, project } = await requireReadableProject(projectRef);
-  const [model, runtime] = await Promise.all([
+  const [model, runtime, query] = await Promise.all([
     getSettingsTags(project.id),
     resolveRegionalDocumentLocale(),
+    searchParams,
   ]);
   const messages = await loadCoreMessages(runtime.locale, [
     "shared",
@@ -30,6 +37,7 @@ export default async function TagsSettingsPage({ params }: Readonly<TagsSettings
   ]);
   const role = getProjectRole(actor, project.id);
   const writable = !isProjectReadOnly(project.writeMode);
+  const canCreate = writable && canProjectAction(role, "create", "keyword");
   const projectId = project.publicId;
 
   return (
@@ -48,9 +56,10 @@ export default async function TagsSettingsPage({ params }: Readonly<TagsSettings
               renameTag: renameTagResult,
               saveRule: saveTagPageRule.bind(null, projectId),
             }}
-            canCreate={writable && canProjectAction(role, "create", "keyword")}
+            canCreate={canCreate}
             canDelete={writable && canProjectAction(role, "delete", "keyword")}
             canEdit={writable && canProjectAction(role, "update", "keyword")}
+            initialDialog={canCreate && query?.add === "1" ? { type: "create" } : undefined}
             projectId={projectId}
             rows={model.rows}
             sitemaps={model.sitemaps}

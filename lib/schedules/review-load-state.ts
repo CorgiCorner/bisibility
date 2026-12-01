@@ -7,7 +7,13 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { resolveSerpDepth } from "@/lib/serp/constants";
 import { readScheduleState } from "./current-state";
 import { DataSyncStateError, ScheduleTransitionError, scheduleNotFound } from "./errors";
-import { aiUnitCents, providerForPolicy, type ReviewCadence, rankUnitCents } from "./review-cost";
+import {
+  aiUnitCents,
+  providerForPolicy,
+  type ReviewCadence,
+  rankUnitCents,
+  readRestoreAlteredSerpResults,
+} from "./review-cost";
 import type { ScheduleChange } from "./review-load";
 import { loadLocal } from "./review-load-local";
 import {
@@ -210,9 +216,11 @@ export async function loadState(
     enabled: operation === "update" ? change.state === "active" : false,
   };
   const projectProvider = await projectSerpProviderId(db, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(db, projectId);
   const unit = rankUnitCents(
     resolveSerpDepth(beforeCadence.serpDepth ?? projectDepth),
     providerForPolicy(row.providerPolicy, projectProvider),
+    restoreAlteredSerpResults,
   );
   return pack(
     projectDepth,

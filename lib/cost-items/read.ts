@@ -3,7 +3,7 @@ import "server-only";
 import { requireProjectScope } from "@/lib/actions/_shared";
 import { canManageWorkspace, getProjectRole } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
-import { monthlySpendCents } from "@/lib/metering/usage-read";
+import { hasConfirmedProviderSpend, monthlySpendCents } from "@/lib/metering/usage-read";
 import { getQueryActor } from "@/lib/queries/_auth";
 import { costCatalog } from "./catalog";
 import { utcDayKey } from "./persist";
@@ -15,7 +15,17 @@ function day(value: Date) {
   return value.toISOString().slice(0, 10);
 }
 
-export async function readUsageCosts(projectPublicId: string): Promise<UsageCostsView> {
+type UsageCostsWithHistory = UsageCostsView & { hasCostHistory: boolean };
+
+export async function readUsageCosts(projectPublicId: string): Promise<UsageCostsView>;
+export async function readUsageCosts(
+  projectPublicId: string,
+  options: { includeCostHistory: true },
+): Promise<UsageCostsWithHistory>;
+export async function readUsageCosts(
+  projectPublicId: string,
+  { includeCostHistory = false } = {},
+): Promise<UsageCostsView | UsageCostsWithHistory> {
   const actor = await getQueryActor();
   const project = await requireProjectScope(
     actor,
@@ -76,7 +86,7 @@ export async function readUsageCosts(projectPublicId: string): Promise<UsageCost
   });
   const editable =
     project.writeMode === "active" && canManageWorkspace(getProjectRole(actor, project.id));
-  return {
+  const view: UsageCostsView = {
     canEdit: editable,
     catalog: costCatalog().map((entry) => ({ ...entry, plans: [...entry.plans] })),
     month: today.slice(0, 7),
@@ -90,5 +100,12 @@ export async function readUsageCosts(projectPublicId: string): Promise<UsageCost
     suggestHref: suggestToolHref(),
     tiles: presented.tiles,
     today,
+  };
+  if (!includeCostHistory) return view;
+
+  return {
+    ...view,
+    hasCostHistory:
+      items.length > 0 || providerMinor > 0 || (await hasConfirmedProviderSpend(project.id)),
   };
 }

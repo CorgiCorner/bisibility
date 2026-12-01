@@ -4,6 +4,7 @@ import { getActionActor, requireProjectScope } from "@/lib/actions/_shared";
 import { validateReturnTo } from "@/lib/auth/return-to";
 import { prisma } from "@/lib/db/prisma";
 import { GoogleOAuthInstallError } from "@/lib/integrations/google-oauth-failure";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { decryptProviderCredentials, decryptSecret, encryptSecret } from "@/lib/providers/crypto";
 import { cookies } from "next/headers";
 import { z } from "zod";
@@ -242,6 +243,7 @@ export async function completeGoogleOAuthInstall(input: {
   const property = state.property ? pendingProperty(state) : undefined;
   const where = { projectId_provider: { projectId: project.id, provider: state.provider } };
   const before = await prisma.providerConnection.findUnique({ where });
+  await assertRequestAccess(project.id);
   let exchanged: Awaited<ReturnType<typeof exchangeGoogleCode>>;
   try {
     exchanged = await exchangeGoogleCode(code, state.redirectUri);

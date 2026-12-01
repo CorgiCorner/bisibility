@@ -12,7 +12,7 @@ export type HeaderReader = {
 
 type ResolveOptions = {
   env?: Record<string, string | undefined>;
-  warn?: (message: string) => void;
+  warn?: false | ((message: string) => void);
 };
 
 let warnedAboutMissingHeader = false;
@@ -101,7 +101,7 @@ export function resolveClientIp(headers: HeaderReader, options: ResolveOptions =
     .trim()
     .slice(-MAX_HEADER_LENGTH);
   const resolved = raw ? normalizeIp(candidateFrom(header, raw, trustedDepth(env))) : null;
-  if (!resolved) {
+  if (!resolved && options.warn !== false) {
     warnAboutMissingHeader(header, env, options.warn ?? console.warn);
   }
 

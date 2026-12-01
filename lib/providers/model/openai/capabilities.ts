@@ -1,29 +1,29 @@
 import type { ModelCatalogEntry } from "@/lib/providers/model/types";
 
-export const CAPABILITY_VERSION = "responses-text-20261117-v2";
+export const CAPABILITY_VERSION = "responses-text-gpt6-v3";
 export const FIXTURE_REVISION = "responses-synthetic-v1";
+export const MODEL_ID = "gpt-6-luna";
 const reviewedAt = "2026-11-17T00:00:00Z";
-const families = [
-  { alias: "gpt-6-luna", snapshot: "gpt-6-luna", maximum: 128000, temperature: false },
-  { alias: "gpt-4.1", snapshot: "gpt-4.1-2025-04-14", maximum: 32768, temperature: true },
-  { alias: "gpt-5", snapshot: "gpt-5-2025-08-07", maximum: 128000, temperature: false },
+// Keep retired identities readable in stored evidence.
+const modelIdentities = [
+  { alias: MODEL_ID, snapshot: MODEL_ID },
+  { alias: "gpt-4.1", snapshot: "gpt-4.1-2025-04-14" },
+  { alias: "gpt-5", snapshot: "gpt-5-2025-08-07" },
 ] as const;
 
-/** Exact IDs only. A metadata listing is never evidence of generation entitlement. */
-export function capability(modelId: string) {
-  return families.find((item) => item.alias === modelId || item.snapshot === modelId);
+export function modelIdentity(modelId: string) {
+  return modelIdentities.find((item) => item.alias === modelId || item.snapshot === modelId);
 }
 
 export function acceptsActualModel(requested: string, actual: string) {
-  const entry = capability(requested);
+  const entry = modelIdentity(requested);
   return (
     !!entry && (actual === requested || (requested === entry.alias && actual === entry.snapshot))
   );
 }
 
 export function catalogEntry(modelId: string): ModelCatalogEntry | null {
-  const entry = capability(modelId);
-  if (!entry) return null;
+  if (modelId !== MODEL_ID) return null;
   return {
     providerId: "openai",
     modelId,
@@ -32,12 +32,12 @@ export function catalogEntry(modelId: string): ModelCatalogEntry | null {
     capabilityVersion: CAPABILITY_VERSION,
     availability: "fixture_verified",
     text: {
-      documentationUrl: `https://developers.openai.com/api/docs/models/${entry.alias}`,
+      documentationUrl: `https://developers.openai.com/api/docs/models/${MODEL_ID}`,
       reviewedAt,
       fixtureRevision: FIXTURE_REVISION,
     },
-    maxOutputTokens: entry.maximum,
-    temperature: entry.temperature,
+    maxOutputTokens: 128000,
+    temperature: false,
     search: [
       {
         mode: "openai_web_search",

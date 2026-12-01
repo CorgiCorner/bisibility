@@ -16,6 +16,7 @@ import { LocalMonitorConflictError } from "@/lib/local-monitor-store/model";
 import { localProjectScope } from "@/lib/local-monitoring-store/access";
 import { requireLocalTime } from "@/lib/local-monitoring-store/canonical";
 import type { LocalDatabase, LocalStoreContext } from "@/lib/local-monitoring-store/context";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { schedulerDriver } from "@/lib/scheduler/driver";
 import { publishWorkerIntent } from "@/lib/worker-intents/realtime";
 import { monitorWorkerPolicy } from "./policy";
@@ -32,6 +33,7 @@ export async function enqueueMonitorLaunch(
   const { consentToken, ...command } = inputCommand;
   const receipt = await db.$transaction(async (tx) => {
     const scope = await localProjectScope(tx, context, command.projectId, "create");
+    await assertRequestAccessInTransaction(tx, scope.project.id);
     const now = requireLocalTime(clock());
     const previous = await tx.$queryRaw<
       Array<{ id: string }>

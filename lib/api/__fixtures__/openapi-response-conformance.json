@@ -54,6 +54,8 @@
       "missing-required /definition/filters/excluded_keyword_ids",
       "missing-required /definition/filters/intents",
       "missing-required /definition/filters/last_check",
+      "missing-required /definition/filters/measurement_result",
+      "missing-required /definition/filters/schedule",
       "missing-required /definition/filters/serp",
       "missing-required /definition/filters/tag",
       "missing-required /definition/filters/tags",
@@ -71,9 +73,7 @@
       "missing-required /definition/search",
       "missing-required /definition/sort",
       "type-mismatch /definition/filters/position must be array",
-      "type-mismatch /definition/filters/position must be string",
-      "type-mismatch /definition/filters/tag must be string",
-      "... 4 more"
+      "... 6 more"
     ],
     "kinds": ["missing-required", "type-mismatch", "value-mismatch"],
     "operation": "createSavedView",
@@ -243,6 +243,8 @@
       "missing-required /data/*/definition/filters/excluded_keyword_ids",
       "missing-required /data/*/definition/filters/intents",
       "missing-required /data/*/definition/filters/last_check",
+      "missing-required /data/*/definition/filters/measurement_result",
+      "missing-required /data/*/definition/filters/schedule",
       "missing-required /data/*/definition/filters/serp",
       "missing-required /data/*/definition/filters/tag",
       "missing-required /data/*/definition/filters/tags",
@@ -260,9 +262,7 @@
       "missing-required /data/*/definition/search",
       "missing-required /data/*/definition/sort",
       "type-mismatch /data/*/definition/filters/position must be array",
-      "type-mismatch /data/*/definition/filters/position must be string",
-      "type-mismatch /data/*/definition/filters/tag must be string",
-      "... 6 more"
+      "... 8 more"
     ],
     "kinds": ["missing-required", "type-mismatch", "value-mismatch"],
     "operation": "listSavedViews",

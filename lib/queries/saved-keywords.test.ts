@@ -25,7 +25,6 @@ describe("saved keyword queries", () => {
   });
 
   it("lists authorized project rows by volume descending and returns the total", async () => {
-    mocks.prisma.savedKeyword.count.mockResolvedValueOnce(2);
     mocks.prisma.savedKeyword.findMany.mockResolvedValueOnce([
       {
         countryCode: "US",
@@ -52,7 +51,7 @@ describe("saved keyword queries", () => {
           volume: 1_200,
         }),
       ],
-      total: 2,
+      total: 1,
     });
     expect(mocks.requireReadableProject).toHaveBeenCalledWith("prj_1");
     expect(mocks.prisma.savedKeyword.findMany).toHaveBeenCalledWith({
@@ -65,9 +64,7 @@ describe("saved keyword queries", () => {
       }),
       where: { projectId: "project_1" },
     });
-    expect(mocks.prisma.savedKeyword.count).toHaveBeenCalledWith({
-      where: { projectId: "project_1" },
-    });
+    expect(mocks.prisma.savedKeyword.count).not.toHaveBeenCalled();
   });
 
   it("counts rows after resolving readable project scope", async () => {

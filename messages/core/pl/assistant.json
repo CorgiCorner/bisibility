@@ -34,7 +34,7 @@
     "tokenLimit": "Limit tokenów odpowiedzi",
     "tokenLimitMax": "Maks.",
     "tokenLimitTokens": "Do {count} tokenów wyjścia",
-    "tokenLimitHint": "Ogranicza wyjście całej odpowiedzi, razem z rozumowaniem i krokami narzędzi. Zatrzymana odpowiedź opłacana z Credits jest obciążana szacunkiem tego, co wygenerowała. Szacunek może przekroczyć to, co widać, ale nigdy nie przekracza kwoty zarezerwowanej na odpowiedź.",
+    "tokenLimitHint": "Ogranicza wyjście całej odpowiedzi, razem z rozumowaniem i krokami narzędzi. Zatrzymana odpowiedź opłacana z Credits jest obciążana szacunkiem tego, co wygenerowała. Szacunek może przekroczyć to, co widać. Ostateczna opłata jest rozliczana po odpowiedzi dostawcy i może być wyższa lub niższa.",
     "stopChargeNote": "Zatrzymanie od razu obciąża szacunkiem tego, co już powstało. Szacunek może przekroczyć to, co widać. Odpowiedź z OpenRouter zostaje skorygowana do dokładnej kwoty w ciągu {minutes} minut. Saldo Credits może spaść poniżej zera.",
     "funding": "AI funding",
     "byok": "Own key",
@@ -105,7 +105,8 @@
       "credits_paused": "Paid AI credits are paused for now. Answers with your own key still work.",
       "assistant_paused": "The AI assistant is paused for now. Please try again later.",
       "team_daily_limit": "Your team has reached today's limit for paid AI credits. It resets at midnight UTC; answers with your own key still work.",
-      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again."
+      "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again.",
+      "activation_required": "Aktywuj płatny plan, aby uruchomić tę akcję."
     },
     "statuses": {
       "proposed": "Proposed",
@@ -157,14 +158,15 @@
     "notConnected": "Niepołączono",
     "setup": {
       "title": "Przygotuj swojego asystenta",
-      "description": "Administrator musi włączyć asystenta i udostępnić co najmniej jeden model. Następnie wykonaj te trzy kroki.",
+      "description": "Administrator musi włączyć Asystenta i udostępnić co najmniej jeden model.",
       "connectTitle": "Podłącz dostawcę AI",
+      "providerConnected": "Dostawca AI podłączony",
       "connectDescription": "Dodaj własny klucz lub skorzystaj z Credits, jeśli są dostępne.",
       "memberConnectDescription": "Administrator wybiera Credits lub dodaje wspólny klucz. W trybie własnego klucza możesz też użyć osobistego klucza do czatu.",
-      "memberLimitsDescription": "Sprawdź limit projektu. Jeśli wymaga zmiany, poproś administratora.",
+      "memberLimitsDescription": "Sprawdź miesięczny limit AI Credits. Jeśli wymaga zmiany, poproś administratora.",
       "connectAction": "Otwórz Providers",
-      "limitsTitle": "Sprawdź limity użycia",
-      "limitsDescription": "Ustaw limit wydatków odpowiedni dla tego projektu.",
+      "limitsTitle": "Sprawdź limity wydatków (opcjonalnie)",
+      "limitsDescription": "Możesz ustawić miesięczny limit wydatków tego projektu w AI Credits.",
       "limitsAction": "Zobacz ustawienia użycia",
       "startTitle": "Rozpocznij rozmowę",
       "startDescription": "Sprawdź konfigurację, wybierz model i zadaj pierwsze pytanie.",

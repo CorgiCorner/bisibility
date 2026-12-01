@@ -1,7 +1,9 @@
 "use client";
+import { CreditsEstimateNote } from "@/components/action-payment/PaymentQuoteSummary";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { formatMeasuredPaymentAmount } from "@/lib/action-payment/format";
+import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 import type { ComparisonPreview, ComparisonRun } from "@/lib/provider-comparison/types";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { providerLabels } from "./provider-labels";
@@ -31,6 +33,28 @@ export function PlaygroundReview({
       },
       locale,
     );
+  const creditPrice = (cents: number) =>
+    formatCreditPrice(centsToCreditMillis(String(cents)), locale);
+  const formatSide = (side: ComparisonPreview["sides"][number]) =>
+    side.fundingSource === "hosted"
+      ? creditPrice(side.estimatedCostCents)
+      : money(side.estimatedCostCents);
+  const sides = review?.preview.sides ?? [];
+  const totals = (["hosted", "own"] as const).flatMap((funding) => {
+    const group = sides.filter((side) => side.fundingSource === funding);
+    if (!group.length) return [];
+    return [
+      funding === "hosted"
+        ? formatCreditPrice(
+            group.reduce(
+              (total, side) => total + centsToCreditMillis(String(side.estimatedCostCents)),
+              0n,
+            ),
+            locale,
+          )
+        : money(group.reduce((total, side) => total + side.estimatedCostCents, 0)),
+    ];
+  });
   return (
     <Modal
       open={Boolean(review)}
@@ -77,18 +101,15 @@ export function PlaygroundReview({
                 key={side.provider}
               >
                 <span>{providerLabels[side.provider]}</span>
-                <span>{money(side.estimatedCostCents)}</span>
+                <span>{formatSide(side)}</span>
               </li>
             ))}
           </ul>
           <p className="m-0 flex justify-between text-sm font-semibold">
             <span>{t("estimatedTotal")}</span>
-            <span>
-              {money(
-                review.preview.sides.reduce((total, side) => total + side.estimatedCostCents, 0),
-              )}
-            </span>
+            <span>{totals.join(" + ")}</span>
           </p>
+          {sides.some((side) => side.fundingSource === "hosted") ? <CreditsEstimateNote /> : null}
         </div>
       ) : null}
     </Modal>

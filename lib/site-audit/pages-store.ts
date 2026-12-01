@@ -1,13 +1,16 @@
 import "server-only";
 
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import type { Prisma, PrismaClient } from "@/lib/generated/prisma/client";
 import { settleSiteAuditCrawl } from "./budget-extension";
+import { auditFrontierCount, extendAuditFrontier } from "./frontier";
 import { saveSiteAuditSummary } from "./report-store";
 import type { CrawlProgress, CrawlState, CrawlStopReason, CrawlStore } from "./run-contract";
+import { urlHash } from "./target";
+
+export { urlHash } from "./target";
 
 const LEASE_MS = 90_000;
-export const urlHash = (url: string) => createHash("sha256").update(url).digest("hex");
 const state = (row: {
   state: string;
   pagesCrawled: number;
@@ -102,7 +105,7 @@ export function createCrawlStore(db: PrismaClient, generation?: number): CrawlSt
         select: { url: true, depth: true },
       });
     },
-    async save({ claim, entry, page, discovered, requests }) {
+    async save({ claim, entry, page, discovered, discoveryTruncated, requests }) {
       return db.$transaction(async (tx) => {
         const now = new Date();
         const owned = await tx.siteAuditRun.updateMany({
@@ -117,7 +120,12 @@ export function createCrawlStore(db: PrismaClient, generation?: number): CrawlSt
         if (!owned.count) return false;
         const current = await tx.siteAuditRun.findUniqueOrThrow({
           where: { id: claim.id },
-          select: { pagesCrawled: true, budgetPages: true },
+          select: {
+            pagesCrawled: true,
+            budgetPages: true,
+            frontierEntries: true,
+            frontierCountedThrough: true,
+          },
         });
         if (current.pagesCrawled >= current.budgetPages) return false;
         const frontier = await tx.siteAuditFrontier.updateMany({
@@ -137,31 +145,23 @@ export function createCrawlStore(db: PrismaClient, generation?: number): CrawlSt
           skipDuplicates: true,
         });
         if (!inserted.count) return false;
-        if (page.finalUrl !== entry.url)
-          await tx.siteAuditFrontier.upsert({
-            where: { runId_urlHash: { runId: claim.id, urlHash: urlHash(page.finalUrl) } },
-            create: {
-              runId: claim.id,
-              url: page.finalUrl,
-              urlHash: urlHash(page.finalUrl),
-              depth: entry.depth,
-              state: "done",
-            },
-            update: { state: "done" },
-          });
-        if (discovered.length)
-          await tx.siteAuditFrontier.createMany({
-            data: discovered.map((url) => ({
-              runId: claim.id,
-              url,
-              urlHash: urlHash(url),
-              depth: entry.depth + 1,
-            })),
-            skipDuplicates: true,
-          });
+        const discovery = await extendAuditFrontier(
+          tx,
+          claim.id,
+          current,
+          entry,
+          page.finalUrl,
+          discovered,
+        );
         await tx.siteAuditRun.update({
           where: { id: claim.id },
-          data: { pagesCrawled: { increment: 1 }, requests: { increment: requests } },
+          data: {
+            pagesCrawled: { increment: 1 },
+            requests: { increment: requests },
+            frontierEntries: discovery.frontierEntries,
+            frontierCountedThrough: current.pagesCrawled + 1,
+            ...(discoveryTruncated || discovery.discoveryLimited ? { discoveryLimited: true } : {}),
+          },
         });
         return true;
       });
@@ -197,8 +197,22 @@ export function createCrawlStore(db: PrismaClient, generation?: number): CrawlSt
             ...(terminal ? { completedAt: now } : {}),
           },
         });
-        const run = await tx.siteAuditRun.findUniqueOrThrow({ where: { id: claim.id } });
+        let run = await tx.siteAuditRun.findUniqueOrThrow({ where: { id: claim.id } });
         if (updated.count && terminal) {
+          const limited =
+            run.discoveryLimited ||
+            (await auditFrontierCount(tx, run.id, run)) > run.budgetPages * 2;
+          if (limited && (!run.discoveryLimited || reason === "finished")) {
+            run = await tx.siteAuditRun.update({
+              where: { id: claim.id },
+              data: {
+                discoveryLimited: true,
+                ...(reason === "finished"
+                  ? { state: "stopped", stopReason: "discovery_limit" }
+                  : {}),
+              },
+            });
+          }
           await saveSiteAuditSummary(tx, run);
           await settleSiteAuditCrawl(tx, claim.id);
         }

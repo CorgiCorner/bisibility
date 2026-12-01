@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getDemoResearchAccess } from "./demo-research";
 
 const mocks = vi.hoisted(() => ({
-  actor: vi.fn(),
   configured: vi.fn(),
   editable: vi.fn(),
   readable: vi.fn(),
@@ -13,15 +12,14 @@ vi.mock("@/lib/demo/research-storage", () => ({
 }));
 vi.mock("@/lib/demo/identity", () => ({ loadConfiguredDemoActor: mocks.configured }));
 vi.mock("./_auth", () => ({
-  getQueryActor: mocks.actor,
-  requireReadableProjectFor: mocks.readable,
+  requireReadableProject: mocks.readable,
 }));
 
 describe("getDemoResearchAccess", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.actor.mockResolvedValue({ id: "user_1" });
     mocks.readable.mockResolvedValue({
+      actor: { id: "user_1" },
       project: { id: "project_1", publicId: "prj_abcdefghijklmnopqrstuvwx" },
     });
     mocks.editable.mockReturnValue(true);
@@ -33,7 +31,7 @@ describe("getDemoResearchAccess", () => {
       actorKind: "viewer",
       project: { id: "project_1", publicId: "prj_abcdefghijklmnopqrstuvwx" },
     });
-    expect(mocks.readable).toHaveBeenCalledWith({ id: "user_1" }, "prj_abcdefghijklmnopqrstuvwx");
+    expect(mocks.readable).toHaveBeenCalledWith("prj_abcdefghijklmnopqrstuvwx");
   });
 
   it("returns the configured Owner role without inferring it from project membership", async () => {

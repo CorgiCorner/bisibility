@@ -7,10 +7,23 @@ import { ensureTimestampContract, requireTimestampContract } from "./timestamp-h
 
 export type { Counters } from "./sql";
 export { Prisma } from "./sql";
-export type Sql = ReturnType<typeof createSql>;
+export type Sql = ReturnType<typeof guardedSql>;
+
+const snapshotPorts = new WeakMap<object, Sql>();
 
 /** Active host executor. The immutable pre-DDL migration keeps its original narrow SQL port. */
-export function createSql(tx: Prisma.TransactionClient, counters: Counters) {
+export function createSql(tx: Prisma.TransactionClient, counters: Counters): Sql {
+  return snapshotPorts.get(tx) ?? guardedSql(tx, counters);
+}
+
+/** One read snapshot proves its UTC session and contract once for every reader it hosts. */
+export function snapshotSql(tx: Prisma.TransactionClient, counters: Counters): Sql {
+  const sql = guardedSql(tx, counters);
+  snapshotPorts.set(tx, sql);
+  return sql;
+}
+
+function guardedSql(tx: Prisma.TransactionClient, counters: Counters) {
   const core = immutableSql(tx, counters);
   let ready: Promise<number> | undefined;
   const ensureUtc = () => (ready ??= tx.$executeRaw(Prisma.sql`SET LOCAL TIME ZONE 'UTC'`));

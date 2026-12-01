@@ -101,6 +101,7 @@ async function recordedSession(
   };
   source.policy.defaults!.serpStopOnMatch = input.stopOnMatch ?? true;
   source.policy.defaults!.serpDepth = input.depth ?? 100;
+  if (input.restoreAlteredSerpResults === false) source.policy.restoreAlteredSerpResults = false;
   const parsedSource = definitionSourceSchema.parse(source);
   const binding: DefinitionBinding = deepFreeze({
     id: "recorded-binding:" + rankCheckId + ":" + providerId,

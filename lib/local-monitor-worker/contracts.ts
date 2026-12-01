@@ -8,6 +8,7 @@ export const intentReasonSchema = z.enum([
   "access_revoked",
   "source_changed",
   "admission_refused",
+  "activation_required",
   "provider_evidence_required",
   "interrupted_before_dispatch",
   "unavailable",

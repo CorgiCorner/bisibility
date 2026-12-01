@@ -3,7 +3,10 @@ import type { ClientDeploymentMode } from "@/components/shell/DeploymentModeProv
 import { dataLinkClassName } from "@/components/ui/data-link-styles";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import { StatusChip } from "@/components/ui/StatusChip";
-import { itemStatusChipPresentation } from "@/components/ui/status-chip-mapping";
+import {
+  itemStatusChipPresentation,
+  rankRunStatusKeyChipPresentation,
+} from "@/components/ui/status-chip-mapping";
 import { providerLabel } from "@/lib/checks/provider-label";
 import { deviceLabel } from "@/lib/queries/keyword-row-format";
 import { appPath, type ProjectRef } from "@/lib/routing/app-path";
@@ -11,11 +14,13 @@ import { hasIncompleteObservation } from "@/lib/serp/rank-depth";
 import Link from "next/link";
 import type { useTranslations } from "next-intl";
 import { DeferralReasonText } from "./deferral-reason-copy";
+import { isUnconfirmedRunTarget } from "./RunPageModel";
 import type { RunPageData, RunPageItem } from "./RunPageTypes";
 
 type RunTargetTableColumnsOptions = {
   deploymentMode: ClientDeploymentMode;
   locale: string;
+  narrow: boolean;
   projectRef: ProjectRef;
   run: RunPageData;
   showNotes: boolean;
@@ -30,6 +35,7 @@ import { runTargetNote, targetCost } from "./run-target-presentation";
 export function runTargetTableColumns({
   deploymentMode,
   locale,
+  narrow,
   projectRef,
   run,
   showNotes,
@@ -51,20 +57,28 @@ export function runTargetTableColumns({
       header: t("keyword"),
       id: "keyword",
       meta: { flex: 1.4, lockResize: true, title: t("keyword") },
-      minSize: 192,
-      size: 248,
+      minSize: narrow ? 140 : 192,
+      size: narrow ? 140 : 248,
     },
     {
       accessorFn: (item) => item.status,
       cell: ({ row }) => {
+        if (isUnconfirmedRunTarget(row.original)) {
+          return (
+            <div className="min-w-0 space-y-1">
+              <StatusChip {...rankRunStatusKeyChipPresentation("not_confirmed")} />
+              <p className="m-0 whitespace-normal break-words text-[11.5px] leading-[1.4] text-fg-muted">
+                {t("targetPresentation.sendUnconfirmed")}
+              </p>
+            </div>
+          );
+        }
         const status = itemStatusChipPresentation(
           run.status === "blocked" && row.original.status === "queued"
             ? "blocked"
             : row.original.status,
         );
-        const messageKey =
-          row.original.blockedReason === "send_unconfirmed" ? "notConfirmed" : status.messageKey;
-        return <StatusChip {...status} messageKey={messageKey} label={statusT(messageKey)} />;
+        return <StatusChip {...status} label={statusT(status.messageKey)} />;
       },
       enableSorting: false,
       header: t("status"),

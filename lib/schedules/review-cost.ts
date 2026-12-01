@@ -242,7 +242,11 @@ export function providerForPolicy(
   return projectProvider;
 }
 
-export function rankUnitCents(depth: SerpDepth, providerPolicy: string | null): number | null {
+export function rankUnitCents(
+  depth: SerpDepth,
+  providerPolicy: string | null,
+  restoreAlteredSerpResults?: boolean,
+): number | null {
   const providerId = scheduleProviderId(providerPolicy);
   if (!providerId) return null;
   return unitCostCentsFor(
@@ -250,9 +254,28 @@ export function rankUnitCents(depth: SerpDepth, providerPolicy: string | null): 
       overrideCents: null,
       providerId,
       rateContext: LIST_PROVIDER_RATE_CONTEXT,
+      restoreAlteredSerpResults,
     },
     depth,
   );
+}
+
+/** The stored project setting, or undefined when this client cannot read it. */
+export async function readRestoreAlteredSerpResults(
+  db: object,
+  projectId: string,
+): Promise<boolean | undefined> {
+  const project = await (
+    db as {
+      project?: {
+        findUnique?: (args: object) => Promise<{ restoreAlteredSerpResults?: boolean } | null>;
+      };
+    }
+  ).project?.findUnique?.({
+    where: { id: projectId },
+    select: { restoreAlteredSerpResults: true },
+  });
+  return project?.restoreAlteredSerpResults;
 }
 
 /** Per-prompt cents for one run. Member count is applied by the projection. */

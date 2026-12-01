@@ -48,7 +48,7 @@ describe("KeywordDetailHeaderChrome", () => {
     const metadata = screen.getByLabelText("Keyword check metadata");
     expect(metadata.querySelectorAll('[data-testid="keyword-detail-slot"]')).toHaveLength(3);
     expect(screen.queryByText("Competition", { exact: true })).not.toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Search metrics" })).toHaveTextContent("Volume");
+    expect(screen.getByRole("region", { name: "Keyword research" })).toHaveTextContent("Volume");
     expect(screen.queryByText("Intent", { exact: true })).not.toBeInTheDocument();
     expect(screen.getByTestId("keyword-detail-slot-value-position")).toHaveClass(
       "text-[24px]",
@@ -70,7 +70,7 @@ describe("KeywordDetailHeaderChrome", () => {
     );
 
     expect(screen.getByText("Daily 06:00")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "change" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change schedule" })).toBeInTheDocument();
 
     rerender(
       <KeywordDetailHeaderChrome
@@ -82,7 +82,7 @@ describe("KeywordDetailHeaderChrome", () => {
     );
     expect(screen.getByText("Schedule for this market and device")).toBeInTheDocument();
     expect(screen.getByText("Manual")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "set schedule" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Set schedule" })).toBeInTheDocument();
   });
 
   it("uses a quiet textual position state with its depth in the detail", () => {

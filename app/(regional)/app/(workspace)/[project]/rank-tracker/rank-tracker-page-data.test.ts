@@ -66,13 +66,6 @@ describe("loadRankTrackerPageList", () => {
     mocks.grouped.mockResolvedValue(grouped);
   });
 
-  function markets(count: number) {
-    return Array.from({ length: count }, (_, index) => ({
-      id: `mkt_${index}`,
-      status: index === 0 ? ("active" as const) : ("paused" as const),
-    }));
-  }
-
   it.each([
     [1, true],
     [2, false],
@@ -80,7 +73,7 @@ describe("loadRankTrackerPageList", () => {
     const result = await loadRankTrackerPageList(
       "prj_1",
       { ...query, grouped: groupedChoice },
-      markets(count),
+      count,
       { explicitGrouping: true, report },
     );
     expect(result.query.grouped).toBe(groupedChoice);
@@ -93,7 +86,7 @@ describe("loadRankTrackerPageList", () => {
       const result = await loadRankTrackerPageList(
         "prj_1",
         { ...query, grouped: count <= 1 },
-        markets(count),
+        count,
         { report },
       );
       expect(result.mode).toBe(count > 1 ? "grouped-server" : "flat-server");
@@ -118,7 +111,7 @@ describe("loadRankTrackerPageList", () => {
   ])(
     "preserves validated explicit grouped=$grouped with $count markets",
     async ({ count, grouped }) => {
-      const result = await loadRankTrackerPageList("prj_1", { ...query, grouped }, markets(count), {
+      const result = await loadRankTrackerPageList("prj_1", { ...query, grouped }, count, {
         explicitGrouping: true,
         report,
       });
@@ -133,27 +126,27 @@ describe("loadRankTrackerPageList", () => {
     },
   );
 
-  it("keeps multi-market grouping with one filtered market and one paginated row", async () => {
-    mocks.grouped.mockResolvedValue({ ...grouped, matchedTargetCount: 1, page: 3, pageCount: 4 });
+  it("returns the flat list when the view filters to one market", async () => {
+    mocks.flat.mockResolvedValue({ ...flat, matchedTargetCount: 1, page: 3, pageCount: 4 });
     const filtered = {
       ...query,
       page: 3,
       savedViewId: "viw_old",
       lens: { ...query.lens, locationId: "country:us@en" },
     };
-    const result = await loadRankTrackerPageList("prj_1", filtered, markets(2), { report });
-    expect(result.mode).toBe("grouped-server");
-    expect(mocks.grouped).toHaveBeenCalledWith(
-      { projectRef: "prj_1", query: { ...filtered, grouped: true } },
+    const result = await loadRankTrackerPageList("prj_1", filtered, 2, { report });
+    expect(result.mode).toBe("flat-server");
+    expect(mocks.flat).toHaveBeenCalledWith(
+      { projectRef: "prj_1", query: { ...filtered, grouped: false } },
       report,
     );
-    expect(mocks.flat).not.toHaveBeenCalled();
+    expect(mocks.grouped).not.toHaveBeenCalled();
   });
 
   it("retains the canonical page from the selected list instead of rewriting its input scope", async () => {
     mocks.flat.mockResolvedValue({ ...flat, page: 2, pageCount: 2 });
     const requested = { ...query, page: 99 };
-    const result = await loadRankTrackerPageList("prj_1", requested, markets(1), { report });
+    const result = await loadRankTrackerPageList("prj_1", requested, 1, { report });
     expect(result).toMatchObject({ mode: "flat-server", page: 2, pageCount: 2 });
     expect(mocks.flat).toHaveBeenCalledWith(
       { projectRef: "prj_1", query: { ...requested, grouped: false } },
@@ -163,15 +156,12 @@ describe("loadRankTrackerPageList", () => {
   });
 
   it("updates grouping when a market is added or archived, even with empty list facets", async () => {
-    expect((await loadRankTrackerPageList("prj_1", query, markets(1), { report })).mode).toBe(
-      "flat-server",
-    );
-    expect((await loadRankTrackerPageList("prj_1", query, markets(2), { report })).mode).toBe(
+    expect((await loadRankTrackerPageList("prj_1", query, 1, { report })).mode).toBe("flat-server");
+    expect((await loadRankTrackerPageList("prj_1", query, 2, { report })).mode).toBe(
       "grouped-server",
     );
     expect(
-      (await loadRankTrackerPageList("prj_1", { ...query, grouped: true }, markets(1), { report }))
-        .mode,
+      (await loadRankTrackerPageList("prj_1", { ...query, grouped: true }, 1, { report })).mode,
     ).toBe("flat-server");
   });
 });

@@ -6,6 +6,7 @@ import {
 } from "@usagekit/store-postgres";
 import { billingImports } from "./billing";
 import { type Counters, transactions } from "./host-sql";
+import { storeOperationsReader } from "./operations";
 import { budgetSnapshotDriver, budgetSnapshotStatusReader } from "./read-snapshot";
 import { utcPostgresDriver } from "./timestamp-policy";
 
@@ -22,8 +23,11 @@ export async function createPostgresStore({
   counters?: Counters;
   testHooks?: { afterOperationWrite?: () => void };
 }) {
+  const driver = budgetSnapshotDriver(
+    utcPostgresDriver(createPrismaPostgresDriver(prisma), schema),
+  );
   const store = await createSharedPostgresStore({
-    driver: budgetSnapshotDriver(utcPostgresDriver(createPrismaPostgresDriver(prisma), schema)),
+    driver,
     clock,
     schema,
     counters,
@@ -38,6 +42,7 @@ export async function createPostgresStore({
   return {
     ...store,
     importBilling,
+    listOperations: storeOperationsReader(driver, schema, counters, clock),
     applicableBudgets: budgetSnapshotStatusReader(store.applicableBudgets),
   };
 }

@@ -1,4 +1,5 @@
 import { capturedObservationSelect } from "@/lib/observation/select";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { recordedFixture } from "@/lib/rank-measurements/recorded-fixtures";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { keywordLocationRelation } from "./keyword-location-test-fixtures";
@@ -11,8 +12,10 @@ const mocks = vi.hoisted(() => ({
   fetchProjectKeywordTraffic: vi.fn(),
   getKeywordTraffic: vi.fn(),
   resolveExpectedUrlForKeyword: vi.fn(),
+  requestAccess: vi.fn(),
+  fetchExpectedDocument: vi.fn(),
   prisma: {
-    keyword: { findFirst: vi.fn(), findMany: vi.fn() },
+    keyword: { findFirst: vi.fn(), findMany: vi.fn(), findUnique: vi.fn() },
     rankCheck: { aggregate: vi.fn() },
     urlPresence: { findUnique: vi.fn() },
   },
@@ -28,9 +31,14 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
-vi.mock("@/lib/expected-url/keyword", () => ({
+vi.mock("@/lib/expected-url/keyword", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/expected-url/keyword")>()),
   resolveExpectedUrlForKeyword: mocks.resolveExpectedUrlForKeyword,
 }));
+vi.mock("@/lib/expected-url/public-document-fetch", () => ({
+  fetchPublicDocument: mocks.fetchExpectedDocument,
+}));
+vi.mock("@/lib/operations/access-extension", () => ({ assertRequestAccess: mocks.requestAccess }));
 vi.mock("./_auth", () => ({
   requireReadableProject: mocks.requireReadableProject,
 }));
@@ -118,6 +126,8 @@ function keyword(overrides: Record<string, unknown> = {}) {
 describe("keyword detail query", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.requestAccess.mockReset();
+    mocks.fetchExpectedDocument.mockReset();
     mocks.fetchKeywordMetrics.mockResolvedValue(noMetrics());
     mocks.getKeywordTraffic.mockResolvedValue({
       hasAnalyticsConnection: false,
@@ -197,6 +207,60 @@ describe("keyword detail query", () => {
       "https://example.com/current",
     ]);
     expect(detail?.serpFeatures.sort()).toEqual(["featured", "image", "paa"]);
+  });
+
+  it("returns stored keyword detail and canonical target without a document fetch when request access is missing", async () => {
+    const row = keyword({ projectId: mocks.project.id, targetUrl: null });
+    mocks.prisma.keyword.findFirst.mockResolvedValue(row);
+    mocks.prisma.keyword.findUnique.mockResolvedValue(row);
+    mocks.prisma.keyword.findMany.mockResolvedValue([
+      { locationRef: keywordLocationRelation, targetUrl: "https://example.com/canonical" },
+    ]);
+    const { resolveExpectedUrlForKeyword } = await vi.importActual<
+      typeof import("@/lib/expected-url/keyword")
+    >("@/lib/expected-url/keyword");
+    mocks.resolveExpectedUrlForKeyword.mockImplementationOnce(resolveExpectedUrlForKeyword);
+    mocks.requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    const detail = await getKeywordDetail(mocks.project.publicId, row.publicId);
+    expect(detail).toMatchObject({
+      keyword: row.text,
+      expectedUrl: "https://example.com/canonical",
+    });
+    expect(mocks.fetchExpectedDocument).toHaveBeenCalledTimes(0);
+    expect(mocks.requestAccess).toHaveBeenCalledExactlyOnceWith(mocks.project.id);
+  });
+
+  it("still uses a cached document for keyword detail without request access without another request", async () => {
+    const row = keyword({ projectId: mocks.project.id, targetUrl: null });
+    mocks.prisma.keyword.findFirst.mockResolvedValue(row);
+    mocks.prisma.keyword.findUnique.mockResolvedValue(row);
+    mocks.prisma.keyword.findMany.mockResolvedValue([
+      { locationRef: keywordLocationRelation, targetUrl: "https://example.com/cached" },
+    ]);
+    mocks.fetchExpectedDocument.mockResolvedValueOnce({
+      url: "https://example.com/cached",
+      body: '<link rel="alternate" hreflang="x-default" href="/alternate">',
+    });
+    const { resolveExpectedUrlForKeyword } = await vi.importActual<
+      typeof import("@/lib/expected-url/keyword")
+    >("@/lib/expected-url/keyword");
+    mocks.resolveExpectedUrlForKeyword
+      .mockImplementationOnce(resolveExpectedUrlForKeyword)
+      .mockImplementationOnce(resolveExpectedUrlForKeyword);
+    mocks.requestAccess
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new OperationAccessDeniedError({ reason: "activation_required" }));
+    const detail = { keyword: row.text, expectedUrl: "https://example.com/alternate" };
+    await expect(getKeywordDetail(mocks.project.publicId, row.publicId)).resolves.toMatchObject(
+      detail,
+    );
+    await expect(getKeywordDetail(mocks.project.publicId, row.publicId)).resolves.toMatchObject(
+      detail,
+    );
+    expect(mocks.requestAccess).toHaveBeenCalledTimes(1);
+    expect(mocks.fetchExpectedDocument).toHaveBeenCalledTimes(1);
   });
 
   it("keeps a keyword pending when it has no completed rank checks", async () => {

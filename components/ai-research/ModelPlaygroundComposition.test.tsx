@@ -12,7 +12,7 @@ const findEstimate = () => screen.findByRole("status", { name: composerCopy.esti
 async function edit(index = 0) {
   const trigger = within(cards()[index]).getByRole("button", { name: /^Settings:/ });
   await userEvent.click(trigger);
-  return { trigger, drawer: within(screen.getByRole("dialog", { name: "Column settings" })) };
+  return { trigger, drawer: within(screen.getByRole("dialog", { name: "Model settings" })) };
 }
 async function close() {
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -23,9 +23,7 @@ describe("one column surface", () => {
     const composer = within(
       document.querySelector('[data-model-playground-block="composer"]') as HTMLElement,
     );
-    expect(
-      composer.queryByRole("button", { name: /Provider|Model|Column settings|Remove|Move|Add/ }),
-    ).toBeNull();
+    expect(composer.queryByRole("button", { name: /Provider|Model|Remove|Move|Add/ })).toBeNull();
     expect(cards()).toHaveLength(2);
     for (const card of cards()) {
       expect(within(card).getByText("Ready to run")).toBeInTheDocument();
@@ -179,6 +177,7 @@ describe("one column surface", () => {
     });
     const estimate = await findEstimate();
     expect(estimate).toHaveTextContent("OpenAI · Credits");
+    expect(estimate).toHaveTextContent("final charge is settled");
     expect(estimate).toHaveTextContent("Anthropic · Your key");
     expect(cards()[0]).toHaveTextContent("OpenAI · Credits");
     expect(cards()[0]).not.toHaveTextContent("OpenAI · Your key");
@@ -203,6 +202,7 @@ describe("one column surface", () => {
     renderNative();
     const estimate = await findEstimate();
     expect(estimate).toHaveTextContent("~$0.0024");
+    expect(estimate).not.toHaveTextContent("final charge is settled");
     expect(estimate).not.toHaveTextContent("story-fixture-v1");
     expect(
       within(estimate).getByRole("button", {

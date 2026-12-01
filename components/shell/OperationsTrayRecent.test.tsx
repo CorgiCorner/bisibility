@@ -1,8 +1,8 @@
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { OperationSnapshot } from "@/lib/rank-check/runs/contract";
 import { AppRealtimeContext } from "@/lib/realtime/useAppRealtime";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { OperationsTray } from "./OperationsTray";
 
 const mocks = vi.hoisted(() => ({ dismiss: vi.fn(async () => ({ dismissed: true })) }));
@@ -45,14 +45,19 @@ const recent: OperationSnapshot = {
     incidentHref: "/app/prj_test/runs?view=checks&incidentId=incident",
   },
 };
-function tray(operations: OperationSnapshot[]) {
-  return render(
+function trayContent(operations: OperationSnapshot[]) {
+  return (
     <AppRealtimeContext.Provider value={{ notifications: null, operations, status: "live" }}>
       <OperationsTray projectRef="prj_test" />
-    </AppRealtimeContext.Provider>,
+    </AppRealtimeContext.Provider>
   );
 }
+function tray(operations: OperationSnapshot[]) {
+  return render(trayContent(operations));
+}
 describe("UI-7 recent operations", () => {
+  afterEach(() => vi.useRealTimers());
+
   it("opens idle recent popup, shows outcome, counts and incident, and persists dismissal", async () => {
     tray([recent]);
     fireEvent.click(screen.getByRole("button", { name: "Recent runs" }));
@@ -116,5 +121,30 @@ describe("UI-7 recent operations", () => {
     expect(
       screen.getByRole("button", { name: "1 blocked operation, open activity" }),
     ).toBeVisible();
+  });
+
+  it("clears the preview when work drains to recent runs", () => {
+    vi.useFakeTimers();
+    const active: OperationSnapshot = {
+      ...recent,
+      id: "rcr_bbcdefghijklmnopqrstuvwx",
+      recent: undefined,
+      status: "running",
+      outcome: null,
+      finishedAt: null,
+    };
+    const view = tray([recent, active]);
+    fireEvent.pointerMove(screen.getByRole("button", { name: /running operation/ }), {
+      pointerType: "mouse",
+    });
+    act(() => vi.advanceTimersByTime(500));
+    expect(screen.getByRole("tooltip")).toBeVisible();
+
+    view.rerender(trayContent([recent]));
+    const recentPill = screen.getByRole("button", { name: "Recent runs" });
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    fireEvent.pointerLeave(recentPill, { pointerType: "mouse" });
+    view.rerender(trayContent([recent, active]));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 });

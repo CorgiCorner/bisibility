@@ -30,6 +30,14 @@ export type RankCheckBudgetAmounts = {
   limited: boolean;
 };
 
+export function rankCheckBudgetExhausted(reading: RankCheckBudgetAmounts) {
+  return (
+    !reading.present ||
+    reading.uncertain ||
+    (reading.limited && reading.spentCents + reading.reservedCents >= reading.capCents)
+  );
+}
+
 /**
  * Cap and spend for the rank-check funding source. Unsplit projects keep the combined
  * monthly total. Split projects use that source's own budget usage.

@@ -25,6 +25,16 @@ export const AvgPosition: Story = {
   args: overviewFixture.kpis[0],
 };
 
+export const FailedFirstCheck: Story = {
+  args: {
+    delta: { kind: "firstCheckFailed", runPublicId: "rcr_abcdefghijklmnopqrstuvwx" },
+    deltaTone: "negative",
+    id: "visibility",
+    projectRef: "prj_story",
+    value: null,
+  },
+};
+
 export const Row: Story = {
   args: overviewFixture.kpis[0],
   render: () => (

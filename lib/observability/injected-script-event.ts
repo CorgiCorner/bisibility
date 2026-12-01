@@ -1,6 +1,9 @@
 import type { ErrorEvent } from "@sentry/nextjs";
 
 const INJECTED_PREFIXES = [
+  // Scripts a browser or extension injects under the page origin, which the SDK then
+  // normalizes to app:///. Application frames live under app:///_next/.
+  "app:///executors/",
   "app:///frame_ant/",
   "chrome-extension://",
   "moz-extension://",

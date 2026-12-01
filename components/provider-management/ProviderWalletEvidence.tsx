@@ -1,15 +1,15 @@
 "use client";
 
-import { useUsagePresentation } from "@/components/metering/use-usage-presentation";
 import { MeasurementCard } from "@/components/usagekit/measurement-card";
+import { centsToCreditMillis, formatCreditBalance } from "@/lib/format/credit-count";
 import type { ProviderAllocationRow } from "@usagekit/views";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 /** Wallet figures stay separate from provider-account evidence and the chosen monthly cap. */
 export function ProviderWalletEvidence({ row }: { row: ProviderAllocationRow | undefined }) {
   const t = useTranslations("projectIntegrations.providerManagement");
   const meter = useTranslations("projectSettingsUsage.meter");
-  const presentation = useUsagePresentation();
+  const locale = useLocale();
   const available = row?.available;
   if (
     row?.fundingSource !== "platform" ||
@@ -27,8 +27,8 @@ export function ProviderWalletEvidence({ row }: { row: ProviderAllocationRow | u
       title={t("availableBalance")}
       description={t("creditWallet")}
       value={available}
-      formatFigure={presentation.figure}
-      formatUnit={presentation.unit}
+      formatFigure={(value) => formatCreditBalance(centsToCreditMillis(value.text), locale)}
+      formatUnit={() => ""}
       labels={{
         measured: meter("certaintyValue.measured"),
         estimated: meter("certaintyValue.estimated"),

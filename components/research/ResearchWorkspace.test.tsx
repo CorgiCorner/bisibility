@@ -242,15 +242,6 @@ const context = {
   project: { domain: "example.com", id: "prj_1", name: "Example" },
 };
 
-const checkHealth = {
-  budget: { reason: undefined, capCents: 5_000, exhausted: false, spentCents: 200 },
-  currentFailures: { count: 0, latestCheckId: null },
-  failed24h: { count: 0, latest: null },
-  providerConnected: true,
-  providerRate: { overrideCents: null, providerId: "dataforseo" },
-  runningCount: 0,
-};
-
 const costContext = makeCostContext({
   costPerCheckCents: null,
   spentCents: 200,
@@ -357,7 +348,7 @@ describe("ResearchWorkspace", () => {
         <ResearchWorkspace
           {...savedKeywordActions}
           addKeywordsAction={vi.fn() as never}
-          checkHealth={checkHealth}
+          checkHealth={{ budget: { exhausted: false } }}
           context={context}
           costContext={costContext}
           assessPaymentsAction={async () => ({ allowed: true, reason: null, charges: [] })}
@@ -419,7 +410,7 @@ describe("ResearchWorkspace", () => {
         <ResearchWorkspace
           {...savedKeywordActions}
           addKeywordsAction={vi.fn() as never}
-          checkHealth={checkHealth}
+          checkHealth={{ budget: { exhausted: false } }}
           context={{ ...context, connections: [] }}
           costContext={costContext}
           researchAction={researchAction as unknown as ResearchKeywordsAction}
@@ -651,16 +642,19 @@ describe("ResearchWorkspace", () => {
     renderWorkspace(vi.fn() as unknown as ResearchKeywordsAction, {
       context: { ...context, connections: [] },
     });
-    const history = await screen.findByRole("button", { name: /45 checks/ });
+    const history = screen.getByRole("button", { name: "History" });
     expect(history).toBeEnabled();
     expect(history.closest("fieldset")).toBeNull();
+    expect(loadKeywordResearchHistoryAction).not.toHaveBeenCalled();
+    fireEvent.click(history);
+    expect(await screen.findByText("45 checks")).toBeVisible();
   });
 
   it("does not describe missing-provider fields as waiting for a budget reset", () => {
     const researchAction = vi.fn();
     renderWorkspace(researchAction as unknown as ResearchKeywordsAction, {
       context: { ...context, connections: [] },
-      checkHealth: { ...checkHealth, budget: { ...checkHealth.budget, exhausted: true } },
+      checkHealth: { budget: { exhausted: true } },
     });
     expect(
       screen.queryByLabelText(

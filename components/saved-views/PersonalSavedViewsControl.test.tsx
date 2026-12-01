@@ -74,6 +74,37 @@ function chooseViewAction(name: string) {
 }
 
 describe("personal saved-view explicit commands", () => {
+  it("saves the modified General layout directly without creating a named view", async () => {
+    const props = propsFixture();
+    const action = vi.fn(async () => ({
+      ok: true as const,
+      value: {
+        ...props.preference,
+        defaultTarget: { kind: "preset", presetId: "general" } as const,
+        revision: 1,
+      },
+    }));
+    render(
+      <PersonalSavedViewsControl
+        {...props}
+        activeViewId={null}
+        canCreatePrivate={false}
+        savePersonalLayout={{ action, label: "Save", modified: true }}
+      />,
+    );
+    chooseViewAction("Save");
+    await waitFor(() => expect(props.onRefresh).toHaveBeenCalledTimes(1));
+    expect(action).toHaveBeenCalledWith({
+      expectedRevision: 0,
+      presentation: props.config.presentation,
+      projectId: viewProjectId,
+      surface: "keywords",
+    });
+    expect(props.createAction).not.toHaveBeenCalled();
+    expect(props.setDefaultAction).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("selects without writing the default and requires a separate default command", async () => {
     const props = propsFixture();
     render(<PersonalSavedViewsControl {...props} />);
@@ -128,7 +159,8 @@ describe("personal saved-view explicit commands", () => {
     fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
     expect(props.updateAction).not.toHaveBeenCalled();
     const viewTrigger = screen.getByRole("button", { name: "Service mobile" });
-    expect(within(viewTrigger).getByText("Unsaved changes")).toBeVisible();
+    expect(within(viewTrigger).getByTitle("Unsaved changes")).toBeVisible();
+    expect(viewTrigger).toHaveAccessibleDescription(/Unsaved changes/);
     expect(screen.queryByRole("button", { name: "Discard" })).not.toBeInTheDocument();
     fireEvent.click(viewTrigger);
     fireEvent.click(screen.getByRole("menuitem", { name: "Discard" }));
@@ -149,7 +181,7 @@ describe("personal saved-view explicit commands", () => {
     expect(props.preference).toEqual(before);
     expect(props.onSelect).not.toHaveBeenCalled();
     expect(props.onRefresh).not.toHaveBeenCalled();
-    expect(screen.getByText("Unsaved changes")).toBeVisible();
+    expect(screen.getByTitle("Unsaved changes")).toBeVisible();
   });
 
   it("reloads after409 without discarding the draft, then explicitly reviews the new revision before retry", async () => {
@@ -186,7 +218,7 @@ describe("personal saved-view explicit commands", () => {
       "true",
     );
     fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
-    expect(screen.getByText("Unsaved changes")).toBeVisible();
+    expect(screen.getByTitle("Unsaved changes")).toBeVisible();
     expect(screen.getByText("Latest revision: 9")).toBeVisible();
     expect(screen.getByRole("link", { name: "Open latest view in a new tab" })).toHaveAttribute(
       "target",

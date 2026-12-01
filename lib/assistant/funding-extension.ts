@@ -168,7 +168,28 @@ export async function hostedAssistantProviderKeyById(
 export async function recordHostedAssistantKeyOutcome(
   _keyId: string | null,
   _outcome: string,
+  _provider?: string,
 ): Promise<void> {}
+
+export async function recordAiDisabledAlert(
+  _db: unknown,
+  _input: {
+    source: "spend_breaker" | "kill_switch";
+    at: Date;
+    reason: string;
+    tripId?: string;
+    threshold?: number;
+    hourlyCents?: number;
+    dailyCents?: number;
+    unsettledAttempts?: number;
+  },
+): Promise<string | null> {
+  return null;
+}
+
+export function scheduleAiLimitAlertSend(_id: string) {}
+
+export async function retryUnsentAiLimitAlerts(_now?: Date): Promise<void> {}
 
 export async function readAssistantProjectLimit(): Promise<{ limitCents: null; version: number }> {
   return { limitCents: null, version: 0 };

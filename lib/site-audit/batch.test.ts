@@ -1,6 +1,7 @@
 import { crawlStoreFixture } from "@/tests/fixtures/site-audit/crawl-store";
 import { describe, expect, it, vi } from "vitest";
 import { crawlSiteAuditBatch } from "./batch";
+import { AuditOriginDeferredError } from "./fetch";
 import { capturedSiteAuditBudget } from "./run-contract";
 
 function transport(includeDisallowed = false) {
@@ -22,6 +23,28 @@ function transport(includeDisallowed = false) {
 }
 
 describe("durable crawl batches", () => {
+  it.each([false, true])(
+    "does not record an error when an origin slot is unavailable (%s)",
+    async (extended) => {
+      const fixture = crawlStoreFixture();
+      const io = transport();
+      const result = await crawlSiteAuditBatch("run", {
+        store: fixture.store,
+        budget: fixture.budget,
+        transport: {
+          ...io,
+          reserveRequest: async () => {
+            throw new AuditOriginDeferredError(extended ? "origin_throttled" : undefined);
+          },
+        },
+      });
+      expect(result).toMatchObject(
+        extended ? { state: "stopped", stopReason: "origin_throttled" } : { state: "running" },
+      );
+      expect(io.calls).toEqual([]);
+      expect(fixture.pages.size).toBe(0);
+    },
+  );
   it("keeps the captured page cap across batches even if the current resolver changes", async () => {
     const fixture = crawlStoreFixture();
     const io = transport();

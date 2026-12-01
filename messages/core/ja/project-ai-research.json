@@ -13,6 +13,8 @@
     "locationCode": "地域コード",
     "languageCode": "言語コード",
     "prompt": "質問",
+    "creditCostCap": "支出上限（クレジット）",
+    "creditCostCapInvalid": "0から10,000までの範囲で10クレジット単位で入力してください。",
     "costCap": "利用上限（米ドル）",
     "validation": "ブランド名、サイト、質問、利用上限を確認してください。",
     "estimateCost": "料金を確認",
@@ -120,12 +122,12 @@
     "enginesMode": "エンジン",
     "modelsMode": "モデル",
     "aiEngines": "AIエンジン",
-    "engineModeHint": "Bisibilityクレジットで支払います。各サービスは名前の下に表示されたモデルを使います。料金を確認すると、請求額の上限がわかります。",
+    "engineModeHint": "Bisibilityクレジットで支払います。各サービスは名前の下に表示されたモデルを使います。料金は見積もりです。最終的な請求は後で確定し、高くも低くもなり得ます。",
     "engineChatGpt": "ChatGPT",
     "engineClaude": "Claude",
     "engineGemini": "Gemini",
     "enginePerplexity": "Perplexity",
-    "engineWebSearchHint": "料金上限にはウェブ検索を含みます。国の選択はChatGPTに適用されます。Perplexityは常にウェブ検索を行います。",
+    "engineWebSearchHint": "見積もりにはウェブ検索を含みます。国の選択はChatGPTに適用されます。Perplexityは常にウェブ検索を行います。",
     "advanced": "詳細設定",
     "chooseModels": "モデルを個別に選ぶ",
     "useEngines": "AIサービスを選ぶ",
@@ -190,6 +192,7 @@
       "usageDetails": "使用量と費用の詳細",
       "apiResponse": "API の応答",
       "settings": "設定",
+      "settingsTitle": "モデル設定",
       "scrollAnswers": "モデル別の回答。横にスクロールできます",
       "unknown": "不明",
       "retainedAnswer": "保存されている回答全文",
@@ -244,10 +247,11 @@
       "workspaceMismatch": "実際のワークスペースが指定したワークスペースと異なります。",
       "routingViolation": "報告されたプロバイダーは許可リストに含まれていません。回答と使用量の記録は保存されています。",
       "workspaceId": "ワークスペース ID",
+      "workspaceBadge": "BYOK",
       "allowedProviders": "許可するプロバイダー",
       "workspaceInvalid": "wrkspc_ に続けて1〜64文字の英数字を含むワークスペース ID を入力してください。",
       "allowedProvidersInvalid": "対応するプロバイダーの識別子を重複なく1〜16個入力してください。",
-      "workspaceHint": "キーが特定のワークスペースに紐づいていない場合のみ必要です。紐づいているキーでは別のワークスペースに切り替えられません。",
+      "workspaceHint": "Anthropic がリクエストを処理するワークスペースを指定します。キーにワークスペースが割り当てられていない場合のみ必須です。",
       "allowedProvidersHint": "プロバイダーの識別子をカンマ区切りで入力します（任意）。空欄の場合はゲートウェイが選択します。指定したプロバイダー内で選択とフェイルオーバーが行われます。",
       "trackedScope": "追跡対象のブランド内での初出順",
       "notStarted": "未開始です。見積もりを更新して、もう一度お試しください。",
@@ -313,7 +317,10 @@
       "noRetainedSources": "この回答の出典リンクは保存されていません。",
       "costEstimate": "見積もり費用",
       "addModel": "モデルを追加",
-      "promptLabel": "プロンプト"
-    }
+      "promptLabel": "プロンプト",
+      "promptRequired": "プロンプトを入力してください。",
+      "promptCounter": "{chars, number}/{charLimit, number} · {bytes, number}/{byteLimit, number} B"
+    },
+    "activationRequired": "この操作を実行するには有料プランを有効にしてください。"
   }
 }

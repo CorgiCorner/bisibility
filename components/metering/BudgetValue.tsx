@@ -53,9 +53,12 @@ export function BudgetValue({
   const zero = isZeroFigure(value);
   const over =
     kind === "remaining" && typeof value !== "string" && value.text.startsWith("-") && !zero;
+  const headroom = kind === "remaining" && !over;
   const number =
     typeof value !== "string"
-      ? p.budgetFigure(over ? { ...value, text: value.text.slice(1) } : value)
+      ? headroom
+        ? p.remainingFigure(value)
+        : p.budgetFigure(over ? { ...value, text: value.text.slice(1) } : value)
       : null;
   const missing =
     value === "unavailable" ||
@@ -64,7 +67,9 @@ export function BudgetValue({
     typeof value !== "string"
       ? unitLabel
         ? unitLabel(value.text)
-        : p.unit(value.unit, value.text)
+        : headroom
+          ? p.remainingUnit(value.unit, value.text)
+          : p.unit(value.unit, value.text)
       : "";
   const formatted = [number, unit].filter(Boolean).join(" ");
   const text =

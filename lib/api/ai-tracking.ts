@@ -1,4 +1,5 @@
 import { paymentFailure } from "@/lib/action-payment/session";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { paymentResource } from "./action-payment";
 import "server-only";
 import { collectTrackingDownload } from "@/lib/ai-tracking/exports/download";
@@ -52,6 +53,7 @@ import { trackingTrends } from "./ai-tracking-trends";
 import { apiAiScheduleInput } from "./api-ai-schedule-input";
 import type { ApiContext } from "./context";
 import { projectScopes, requireApiActor } from "./context";
+import { errorFromUnknown } from "./error-mapper";
 import { paginateItems } from "./pagination";
 import { providerOrigin } from "./request-origin";
 import { dataResponse, errorResponse, listResponse } from "./responses";
@@ -234,6 +236,8 @@ export async function promptTrackerRoute(ctx: ApiContext): Promise<Response | nu
       return null;
     })();
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required")
+      return errorFromUnknown(error, ctx.headers, ctx.url);
     if (error instanceof ScheduleReviewRequiredError || error instanceof ScheduleMutationError)
       throw error;
     const payment = paymentFailure(error);

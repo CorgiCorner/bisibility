@@ -1,8 +1,10 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import type { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 
 const mocks = vi.hoisted(() => ({
+  assertRequestAccess: vi.fn(),
   cookieStore: { get: vi.fn() },
   createGoogleInstallUrl: vi.fn(),
   getActionActor: vi.fn(),
@@ -10,6 +12,9 @@ const mocks = vi.hoisted(() => ({
   reusableGoogleInstallUrl: vi.fn(),
 }));
 
+vi.mock("@/lib/operations/access-extension", () => ({
+  assertRequestAccess: mocks.assertRequestAccess,
+}));
 vi.mock("next/headers", () => ({ cookies: async () => mocks.cookieStore }));
 vi.mock("@/lib/actions/_shared", () => ({
   getActionActor: mocks.getActionActor,
@@ -45,6 +50,16 @@ describe("GET /api/integrations/google/install", () => {
     );
     mocks.cookieStore.get.mockReturnValue(undefined);
     mocks.reusableGoogleInstallUrl.mockReturnValue(null);
+  });
+
+  it("refuses activation before starting or reusing a provider authorization", async () => {
+    mocks.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    const response = await GET(request(`projectId=${projectId}&provider=gsc`));
+    expect(response.headers.get("location")).toBe("https://app.example.com/app?google=error");
+    expect(mocks.reusableGoogleInstallUrl).not.toHaveBeenCalled();
+    expect(mocks.createGoogleInstallUrl).not.toHaveBeenCalled();
   });
 
   it("starts GSC OAuth without a manually entered property", async () => {

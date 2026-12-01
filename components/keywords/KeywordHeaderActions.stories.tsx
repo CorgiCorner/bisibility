@@ -22,11 +22,8 @@ const meta = {
   ],
   args: {
     canUpdateKeyword: true,
-    editing: false,
     effectiveDepth: 50,
-    onExport: () => undefined,
     onRunCheck: () => undefined,
-    onToggleEdit: () => undefined,
     runPending: false,
   },
 } satisfies Meta<typeof KeywordHeaderActions>;

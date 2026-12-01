@@ -1,3 +1,5 @@
+import { AI_ACCESS_REFUSED } from "@/lib/providers/ai-access";
+import { aiProviderAccessMessage } from "@/lib/providers/ai-access-message";
 import type { TrackingEnvelope } from "./envelope";
 
 /** The provider transport was never invoked, so zero spend is proved. */
@@ -14,6 +16,17 @@ export class TrackingDispatchDeniedError extends Error {
 export class TrackingDeadlineError extends TrackingDispatchDeniedError {
   constructor() {
     super(new Error("Tracking deadline expired."), "deadline_expired");
+  }
+}
+/**
+ * DataForSEO refused the account itself (HTTP 403 or the restricted-account status
+ * codes in lib/providers/ai-access.ts), so no task exists and zero spend is proved.
+ * Carries the AI access reason the run evidence and UI map to an actionable message.
+ */
+export class TrackingProviderAccessError extends TrackingDispatchDeniedError {
+  constructor() {
+    super(new Error(aiProviderAccessMessage()), AI_ACCESS_REFUSED);
+    this.name = "TrackingProviderAccessError";
   }
 }
 export function assertTrackingDeadline(deadline: string, now = Date.now()) {

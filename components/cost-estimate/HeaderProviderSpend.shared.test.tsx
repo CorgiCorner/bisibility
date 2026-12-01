@@ -86,8 +86,9 @@ it("keeps mixed budgets in one compact header status with scoped details", async
   expect(screen.queryByText("Usage unavailable")).toBeNull();
   await userEvent.tab();
   const tooltip = await screen.findByRole("tooltip");
-  expect(tooltip).toHaveTextContent("$0.07");
-  expect(tooltip).toHaveTextContent("$50.00");
+  expect(tooltip).toHaveTextContent("Project spending");
+  expect(tooltip).toHaveTextContent("$0.07 / $50.00");
+  expect(tooltip).not.toHaveTextContent("/ month");
   expect(tooltip).toHaveTextContent("1 Requests");
   expect(tooltip).not.toHaveTextContent("7.4071");
 });
@@ -274,6 +275,47 @@ it("gives the no-budget header link its Polish accessible name", async () => {
   );
 });
 
+it("shows a Polish monthly cap as an editable amount without the interval suffix", async () => {
+  const shared = (await import("@/messages/core/pl/shared.json")).default;
+  const cost = (await import("@/messages/core/pl/project-cost-estimate.json")).default;
+  const money = (text: string) => ({ ...figure(text), unit: "cents" });
+  const budgets = {
+    state: "ok" as const,
+    rows: [
+      {
+        ...row,
+        unit: "cents",
+        used: money("25"),
+        reserved: money("0"),
+        remaining: money("4975"),
+        limit: money("5000"),
+      },
+    ],
+    problem: null,
+  };
+  renderWithFeatureMessages(
+    <HeaderProviderSpend
+      projectRef="prj_example"
+      summary={{
+        paidWorkBlocked: null,
+        eligible: true,
+        canEditBudget: true,
+        budgets,
+        status: headerStatusFromBudgets(budgets),
+      }}
+    />,
+    { locale: "pl", messages: { ...shared, ...cost } },
+  );
+  await userEvent.tab();
+  const tooltip = await screen.findByRole("tooltip");
+  expect(tooltip).toHaveTextContent("Wydatki projektu");
+  expect(tooltip).not.toHaveTextContent("/ mies.");
+  expect(within(tooltip).getByRole("link", { name: /^50,00\sUSD$/ })).toHaveAttribute(
+    "href",
+    "/app/prj_example/usage?budget=edit",
+  );
+});
+
 it.each([
   { level: "ok" as const, used: "0", expected: "Usage unknown" },
   { level: "exceeded" as const, used: "1500", expected: "Budget exceeded" },
@@ -393,8 +435,8 @@ it("distinguishes app and programmatic traffic within their own provider budget 
   const agents = within(tooltip).getByText("API and agents").closest("li");
   expect(app).not.toHaveTextContent("API and agents");
   expect(agents).not.toHaveTextContent("App and schedules");
-  expect(app).toHaveTextContent("1,000 billing units / month");
-  expect(agents).toHaveTextContent("1,000 billing units / month");
+  expect(app).toHaveTextContent("1 billing unit / 1,000 billing units");
+  expect(agents).toHaveTextContent("1 billing unit / 1,000 billing units");
 });
 
 it("keeps no-limit viewer chrome informational without a budget-edit action", () => {

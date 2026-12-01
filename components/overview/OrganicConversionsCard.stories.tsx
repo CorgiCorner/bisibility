@@ -1,8 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { OrganicConversionsCard } from "./OrganicConversionsCard";
+import { ProjectDashboardMessages } from "./ProjectDashboardMessages";
 
 const meta = {
   component: OrganicConversionsCard,
+  decorators: [
+    (Story) => (
+      <ProjectDashboardMessages>
+        <Story />
+      </ProjectDashboardMessages>
+    ),
+  ],
+  parameters: { nextjs: { appDirectory: true } },
   title: "Dashboard/Organic conversions",
 } satisfies Meta<typeof OrganicConversionsCard>;
 

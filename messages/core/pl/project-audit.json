@@ -126,6 +126,7 @@
         "entityMatchConfirmed": "Potwierdzono dopasowanie firmy",
         "entityMatchRejected": "Odrzucono dopasowanie firmy",
         "entityRematched": "Ponownie dopasowano firmę",
+        "alteredResultsUpdated": "Zaktualizowano ustawienie zmienionych wyników",
         "experimentalModulesUpdated": "Zaktualizowano moduły eksperymentalne",
         "firstRankCheckQueued": "Dodano pierwsze sprawdzanie pozycji do kolejki",
         "inspectionBudgetUpdated": "Zaktualizowano budżet inspekcji URL",

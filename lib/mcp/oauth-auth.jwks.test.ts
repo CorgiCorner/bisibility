@@ -2,9 +2,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { authenticateMcpOAuthRequest } from "./oauth-auth";
 
-const mocks = vi.hoisted(() => ({ userFindUnique: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  authUrl: "https://auth.example.com",
+  userFindUnique: vi.fn(),
+}));
 vi.mock("@/lib/auth/auth", () => ({
-  AUTH_URL: "https://auth.example.com",
+  get AUTH_URL() {
+    return mocks.authUrl;
+  },
   AUTH_URL_CONFIGURED: true,
   MCP_RESOURCE_URL: "https://resource.example.com/api/mcp",
 }));
@@ -27,8 +32,10 @@ describe("MCP OAuth verification availability", () => {
   it.each([404, 503])(
     "returns a safe unavailable response for real JWKS HTTP %s failures",
     async (status) => {
+      const issuer = `https://auth-${status}.example.com`;
+      mocks.authUrl = issuer;
       const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-        expect(String(input)).toContain("https://auth.example.com/api/auth/jwks");
+        expect(String(input)).toContain(`${issuer}/api/auth/jwks`);
         return Response.json({ error: "fixture JWKS unavailable" }, { status });
       });
       vi.stubGlobal("fetch", fetchMock);
@@ -39,9 +46,7 @@ describe("MCP OAuth verification availability", () => {
       const result = await authenticateMcpOAuthRequest(req);
       if (!("response" in result)) throw new Error("Expected the rejected OAuth result.");
       expect(fetchMock).toHaveBeenCalled();
-      expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-        "https://auth.example.com/api/auth/jwks",
-      );
+      expect(String(fetchMock.mock.calls[0]?.[0])).toContain(`${issuer}/api/auth/jwks`);
       expect(result.response.status).toBe(503);
       expect(result.response.headers.get("www-authenticate")).toBeNull();
       expect(await result.response.json()).toMatchObject({

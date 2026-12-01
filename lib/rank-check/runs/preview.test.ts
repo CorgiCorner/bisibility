@@ -234,13 +234,13 @@ describe("rank-check run preview", () => {
       "project_1",
       expect.any(Date),
       expect.objectContaining({
-        estimatedCostCents: 30,
+        estimatedCostCents: 60,
         estimatedCustomerCents: 9,
         funding: "platform",
       }),
     );
     expect(mocks.assertAllocation).toHaveBeenCalledWith(
-      expect.objectContaining({ estimatedCostCents: 30, estimatedCustomerCents: 9 }),
+      expect.objectContaining({ estimatedCostCents: 60, estimatedCustomerCents: 9 }),
       mocks.prisma,
     );
   });

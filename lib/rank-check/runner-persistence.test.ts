@@ -45,6 +45,8 @@ vi.mock("@/lib/alerts/evaluate", () => ({
 vi.mock("@/lib/temporal/alert-delivery-client", () => ({
   enqueueAlertDeliveries: mocks.enqueueAlertDeliveries,
 }));
+const connectionUse = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/notifications/events", () => ({
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
@@ -207,10 +209,7 @@ describe("rank-check persistence update path", () => {
       },
       where: { keywordId: "keyword_1" },
     });
-    expect(tx.providerConnection.update).toHaveBeenCalledWith({
-      data: { lastUsedAt: checkedAt },
-      where: { id: "connection_1" },
-    });
+    expect(connectionUse).toHaveBeenCalledWith(tx, "connection_1", checkedAt);
     expect(tx.providerCostEntry.createMany).not.toHaveBeenCalled();
     expect(tx.auditLog.create).toHaveBeenCalledWith(
       expect.objectContaining({

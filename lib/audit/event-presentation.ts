@@ -208,6 +208,7 @@ const eventKeyByAction = {
   "search_data_sync.retry": "searchDataSyncRetried",
   "search_index.inspect": "urlInspectionAllowanceUpdated",
   "search_insights.sync_now": "searchInsightsSyncStarted",
+  "settings.altered_results.update": "alteredResultsUpdated",
   "settings.budget_updated": "budgetUpdated",
   "settings.data_cache.delete": "cachedDataDeleted",
   "settings.data_cache.update": "dataCacheSettingsUpdated",

@@ -1,5 +1,7 @@
 import { actionPaymentReceiptSchema } from "@/lib/action-payment/schema";
 import { withRequestUsage } from "@/lib/analytics/request-usage-context";
+import { activationRefusalOf } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { researchCacheIdentity } from "./cache-identity";
 import { AiResearchPaidFailure, outcome } from "./outcome";
 import {
@@ -45,10 +47,19 @@ async function run(
   input: ResearchInput,
 ): Promise<AiResearchOutcome> {
   const deadlineAt = Date.now() + AI_REQUEST_BUDGET_MS;
+  // A refused account may still reopen a stored result. A quote, an actual-cost run and a cache
+  // miss all need a request, so they refuse before any admission or provider work.
+  const refused = await activationRefusalOf(assertRequestAccess(context.projectId));
+  if (
+    refused &&
+    (input.estimate_only || ("prompt" in input && input.cost_policy === "provider_actual_cost"))
+  )
+    throw refused;
   let source: Awaited<ReturnType<typeof requireAiSource>>;
   try {
     source = await requireAiSource(context.projectId);
   } catch (error) {
+    if (refused) throw refused;
     if ("prompt" in input && input.cost_policy === "provider_actual_cost" && !input.estimate_only)
       throw new AiPreDispatchRefusal(error);
     throw error;
@@ -123,6 +134,7 @@ async function run(
         ttlSeconds: effectiveProjectLookupTtl(source.project.lookupCacheTtlSeconds, kind),
         lockTtlSeconds: 330,
         load: async () => {
+          if (refused) throw refused;
           const admitted = await admission();
           const { estimate } = admitted;
           if (input.max_cost_cents === 0)

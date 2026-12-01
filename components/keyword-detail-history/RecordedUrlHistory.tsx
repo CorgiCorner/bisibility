@@ -2,6 +2,7 @@
 
 import { LocalizedMeasurementHelp } from "@/components/measurement-help/LocalizedMeasurementHelp";
 import { Card } from "@/components/ui/Card";
+import { TableFooter } from "@/components/ui/data-table/DataTableFooter";
 import { ReadOnlyDataTable } from "@/components/ui/data-table/ReadOnlyDataTable";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -80,12 +81,14 @@ export function RecordedUrlHistory({
             })}
           />
         </div>
-        <p className="m-0 border-t border-border px-5 py-3 text-[11px] text-fg-muted">
-          {t("loadedCount", {
-            loaded: format.number(page.records.length),
-            total: format.number(page.totalCount),
-          })}
-        </p>
+        {page.totalCount > 0 ? (
+          <TableFooter className="rounded-b-[calc(var(--radius-card)-1px)]">
+            {t("loadedCount", {
+              loaded: format.number(page.records.length),
+              total: format.number(page.totalCount),
+            })}
+          </TableFooter>
+        ) : null}
       </div>
     </Card>
   );

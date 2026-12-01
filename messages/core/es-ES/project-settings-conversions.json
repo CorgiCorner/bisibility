@@ -17,6 +17,7 @@
       "syncNow": "Sincronizar ahora",
       "syncing": "Sincronizando…",
       "syncError": "No se ha podido sincronizar la fuente.",
+      "syncActivation": "Para sincronizar esta fuente se necesita un plan de pago. Activa un plan de pago para sincronizarla. Los datos ya importados siguen disponibles.",
       "confirmTitle": "¿Cambiar la fuente principal de conversiones?",
       "confirmBody": "Los gráficos usarán {source} como vista predeterminada. Los datos existentes se conservan y se añade una nota para explicar un salto.",
       "confirmAction": "Cambiar fuente principal",

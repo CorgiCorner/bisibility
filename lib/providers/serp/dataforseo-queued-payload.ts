@@ -2,6 +2,7 @@ import { normalizeDomain } from "@/lib/domains/normalize";
 import type { DataForSeoQueuePriority } from "@/lib/rank-check/queued-config";
 import { resolveSerpDepth, resolveSerpStopOnMatch } from "@/lib/serp/constants";
 import type { DataForSeoQueuedTaskInput } from "./dataforseo-queued";
+import { resolvePoisonedResults } from "./dataforseo-resolve-poisoned";
 
 export function queuedRankTaskPayload(
   input: DataForSeoQueuedTaskInput,
@@ -18,6 +19,7 @@ export function queuedRankTaskPayload(
       ? { location_name: input.location.primaryGeoName }
       : { location_code: input.location.primaryGeoCode }),
     priority: priority === "high" ? 2 : 1,
+    ...resolvePoisonedResults(input.restoreAlteredSerpResults),
     tag: input.attribution.tag,
     ...(resolveSerpStopOnMatch(input.stopOnMatch)
       ? {

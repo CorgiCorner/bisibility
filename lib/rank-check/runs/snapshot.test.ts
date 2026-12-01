@@ -16,7 +16,11 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: { ...mocks, $queryRaw: mocks.ledgerRaw } }));
-vi.mock("@/lib/cost-estimate/project-estimate", () => ({ unitCostCentsFor: mocks.unitCost }));
+vi.mock("@/lib/cost-estimate/project-estimate", () => ({
+  maxUnitCostCentsFor: mocks.unitCost,
+  rankCheckReadsFor: vi.fn(() => 1),
+  unitCostCentsFor: mocks.unitCost,
+}));
 vi.mock("@/lib/rank-check/provider-chain-loader", () => ({
   loadSerpProviderChain: mocks.loadProviderChain,
 }));

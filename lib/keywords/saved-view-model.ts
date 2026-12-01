@@ -1,6 +1,11 @@
 import { appPath } from "@/lib/routing/app-path";
 import { z } from "zod";
-import { emptyKeywordFilters, type KeywordFilters } from "./keyword-filter-model";
+import {
+  emptyKeywordFilters,
+  type KeywordFilters,
+  measurementResultFilters,
+  scheduleFilters,
+} from "./keyword-filter-model";
 import { type ActiveLens, type LensDevice, lensHref } from "./lens-model";
 
 const idSchema = z.string().trim().min(1);
@@ -31,10 +36,12 @@ export const savedViewFiltersSchema = z.preprocess(
       contains: z.string().trim().max(80).default(""),
       intents: z.array(z.string().trim().min(1).max(80)).max(20).default([]),
       lastCheck: z.enum(["any", "completed", "failed", "not_checked", "running"]).default("any"),
+      measurementResult: z.enum(measurementResultFilters).default("any"),
       position: z
         .array(z.enum(["top3", "top10", "11-50", "51-100"]))
         .max(4)
         .default([]),
+      schedule: z.enum(scheduleFilters).default("any"),
       serp: z
         .array(z.enum(["featured", "paa", "sitelinks", "image", "video", "ai"]))
         .max(8)

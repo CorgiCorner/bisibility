@@ -1,16 +1,15 @@
 import "server-only";
 import { databaseSchemaFromUrl } from "@/lib/db/pool-config";
 import { prisma } from "@/lib/db/prisma";
+import type { Prisma } from "@/lib/generated/prisma/client";
 import type { ApplicableBudgetsQuery, BudgetStatus } from "@usagekit/core";
 import { prismaPostgresExecutor } from "@usagekit/store-postgres";
 import { readProjectBudgetStatuses } from "./project-budget-statuses";
 import { currentBudgets, matchingScopes, status } from "./store/budgets";
 import { canonical } from "./store/codec";
-import { createSql, type Sql } from "./store/host-sql";
+import { type Sql, snapshotSql } from "./store/host-sql";
 import { exactNumericExecutor } from "./store/numeric";
 import { withBudgetReadExecutor } from "./store/read-snapshot";
-import { requireTimestampContract } from "./store/timestamp-history";
-import { setLocalUtc } from "./store/timestamp-policy";
 
 /** Load each surface once; Meter still checks authority separately for every requested source. */
 export function projectSnapshotStatusReader(sql: Sql, now: Date) {
@@ -45,19 +44,26 @@ export function projectSnapshotStatusReader(sql: Sql, now: Date) {
 }
 
 /** One connection and one consistent set of facts for a page's many source-specific budgets. */
-function withMeteringBudgetSnapshot<T>(body: () => Promise<T>): Promise<T> {
+export function withMeteringBudgetSnapshot<T>(
+  body: (tx: Prisma.TransactionClient) => Promise<T>,
+  timeout = 15_000,
+): Promise<T> {
   return prisma.$transaction(
     async (tx) => {
       await tx.$executeRaw`SET TRANSACTION READ ONLY`;
       const schema = databaseSchemaFromUrl(process.env.DATABASE_URL ?? "") ?? "public";
       await tx.$queryRaw`SELECT set_config('search_path',${`"${schema.replaceAll('"', '""')}"`},true)`;
+      // Shared by every reader below, so one snapshot never repeats its own proof.
+      const sql = snapshotSql(tx, { statements: 0, changes: 0n, rowsRead: 0 });
+      await sql.verifyTimestampContract();
       const executor = exactNumericExecutor(prismaPostgresExecutor(tx));
-      await setLocalUtc(executor);
-      await requireTimestampContract(executor);
-      const sql = createSql(tx, { statements: 0, changes: 0n, rowsRead: 0 });
-      return withBudgetReadExecutor(executor, body, projectSnapshotStatusReader(sql, new Date()));
+      return withBudgetReadExecutor(
+        executor,
+        () => body(tx),
+        projectSnapshotStatusReader(sql, new Date()),
+      );
     },
-    { isolationLevel: "RepeatableRead", maxWait: 15_000, timeout: 15_000 },
+    { isolationLevel: "RepeatableRead", maxWait: 15_000, timeout },
   );
 }
 

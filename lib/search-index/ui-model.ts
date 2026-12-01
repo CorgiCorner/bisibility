@@ -74,8 +74,12 @@ export type { IndexingOverview };
 export type IndexingDrop = DeindexRow;
 export type ReadSitemapsAction = (input: {
   projectId: string;
-}) => Promise<{ status: "ok" | "rate_limited" | "error" }>;
-export type InspectionFeedback = { url: string; status: InspectionStatus };
+}) => Promise<{ status: "ok" | "rate_limited" | "error" | "activation_required" }>;
+export type InspectionFeedback = {
+  url: string;
+  status: InspectionStatus;
+  reason?: "activation_required";
+};
 export type InspectionStatus = "success" | "outside" | "daily" | "minute" | "failure";
 export type InspectAction = (input: {
   projectId: string;

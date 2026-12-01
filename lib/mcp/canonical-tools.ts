@@ -1,3 +1,4 @@
+import { scheduleToolNames } from "./schedule-tool-scope";
 import { promptTrackerToolNames } from "./tracking-contract";
 
 export const MCP_TOOL_NAMES = [
@@ -18,6 +19,7 @@ export const MCP_TOOL_NAMES = [
   "get_project_defaults",
   "preview_project_defaults",
   "update_project_defaults",
+  ...Object.values(scheduleToolNames),
   "list_keywords",
   "list_ranked_keyword_suggestions",
   "research_keywords",

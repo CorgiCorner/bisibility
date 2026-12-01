@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   allocation: vi.fn(),
   budget: vi.fn(),
+  inline: vi.fn(() => false),
   quote: vi.fn(),
 }));
 
@@ -11,6 +12,9 @@ vi.mock("@/lib/providers/execution-extension", () => ({
   deploymentRankUsesNativeUnits: async () => false,
   hostedRankCheckEstimatedCostCents: async () => null,
   quoteDeploymentRankReservations: mocks.quote,
+}));
+vi.mock("@/lib/rank-check/inline-execution", () => ({
+  inlineRankCheckExecutionEnabled: mocks.inline,
 }));
 vi.mock("@/lib/rank-check/budget", () => ({
   assertBudgetAvailable: mocks.budget,
@@ -44,8 +48,8 @@ describe("estimateRunRows", () => {
     } as Parameters<typeof estimateRunRows>[3];
     const result = await estimateRunRows(rows, depth, {}, connection);
     expect(expected).toBeGreaterThan(0.0001);
-    expect(result.targets[0].cost).toBe(expected);
-    expect(result.native.quantity).toBe(expected);
+    expect(result.targets[0].cost).toBe((expected ?? 0) * result.maxReadsPerCheck);
+    expect(result.native.quantity).toBe((expected ?? 0) * result.maxReadsPerCheck);
   });
 
   it("uses exact request quotes for each target and its native allocation", async () => {
@@ -56,9 +60,88 @@ describe("estimateRunRows", () => {
       rateContext: { entries: [], manualAmountCents: null },
     } as Parameters<typeof estimateRunRows>[3];
     const result = await estimateRunRows(rows, 10, {}, connection, [0.2, 1]);
+    expect(result.targets.map((target) => target.cost)).toEqual([0.4, 2]);
+    expect(result.costCents).toBe(2.4);
+    expect(result.native.quantity).toBe(2.4);
+    expect(result.maxReadsPerCheck).toBe(2);
+  });
+});
+
+describe("estimateRunRows quotes the most a run can cost", () => {
+  const rows = [{ id: "plain" }, { id: "operator" }] as Parameters<typeof estimateRunRows>[0];
+  const own = {
+    credentialSource: "own",
+    provider: "dataforseo",
+    rateContext: { entries: [], manualAmountCents: null },
+  } as Parameters<typeof estimateRunRows>[3];
+  const oneRead =
+    estimatedRankCheckCostCents("dataforseo", 10, null, LIST_PROVIDER_RATE_CONTEXT) ?? 0;
+
+  afterEach(() => mocks.inline.mockReturnValue(false));
+
+  it("covers the possible second read of every inline own-key DataForSEO check", async () => {
+    mocks.inline.mockReturnValue(true);
+    const listed = await estimateRunRows(rows, 10, {}, own);
+    expect(oneRead).toBeGreaterThan(0);
+    expect(listed.maxReadsPerCheck).toBe(2);
+    expect(listed.targets.map((target) => target.cost)).toEqual([oneRead * 2, oneRead * 2]);
+    expect(listed.costCents).toBe(oneRead * 4);
+    expect(listed.native.quantity).toBe(Number((oneRead * 4).toFixed(6)));
+
+    const exact = await estimateRunRows(rows, 10, {}, own, [0.2, 1]);
+    expect(exact.targets.map((target) => target.cost)).toEqual([0.4, 2]);
+    expect(exact.costCents).toBe(2.4);
+    expect(exact.native.quantity).toBe(2.4);
+  });
+
+  it("quotes two reads for a queued DataForSEO deployment", async () => {
+    mocks.inline.mockReturnValue(false);
+    const result = await estimateRunRows(rows, 10, {}, own, [0.2, 1]);
+    expect(result.maxReadsPerCheck).toBe(2);
+    expect(result.targets.map((target) => target.cost)).toEqual([0.4, 2]);
+    expect(result.costCents).toBe(2.4);
+  });
+
+  it("quotes one read for another provider", async () => {
+    mocks.inline.mockReturnValue(true);
+    const result = await estimateRunRows(rows, 10, {}, { ...own, provider: "serpapi" }, [0.2, 1]);
+    expect(result.maxReadsPerCheck).toBe(1);
     expect(result.targets.map((target) => target.cost)).toEqual([0.2, 1]);
     expect(result.costCents).toBe(1.2);
-    expect(result.native.quantity).toBe(1.2);
+  });
+
+  it("quotes the one-page list price when restoration is off and the surcharge page when it is on", async () => {
+    const on = await estimateRunRows(rows, 10, { restoreAlteredSerpResults: true }, own);
+    const off = await estimateRunRows(rows, 10, { restoreAlteredSerpResults: false }, own);
+    expect(on.targets.map((target) => target.cost)).toEqual([oneRead * 2, oneRead * 2]);
+    expect(on.native.quantity).toBe(oneRead * 4);
+    expect(off.targets.map((target) => target.perReadCost)).toEqual([0.2, 0.2]);
+    expect(off.targets.map((target) => target.cost)).toEqual([0.2, 0.2]);
+    expect(off.native.quantity).toBe(0.4);
+    expect(off.costCents).toBe(0.4);
+  });
+
+  it("quotes two reads for an inline Credits DataForSEO check and one when restoration is off", async () => {
+    mocks.inline.mockReturnValue(true);
+    const hosted = { ...own, credentialSource: "hosted", id: "connection_1" } as typeof own;
+    const result = await estimateRunRows(rows, 10, {}, hosted, [0.2, 1]);
+    expect(result.maxReadsPerCheck).toBe(2);
+    expect(result.targets.map((target) => target.perReadCost)).toEqual([0.2, 1]);
+    expect(result.targets.map((target) => target.reads)).toEqual([2, 2]);
+    expect(result.targets.map((target) => target.cost)).toEqual([0.4, 2]);
+    expect(result.costCents).toBe(2.4);
+
+    const off = await estimateRunRows(
+      rows,
+      10,
+      { restoreAlteredSerpResults: false },
+      hosted,
+      [0.2, 1],
+    );
+    expect(off.maxReadsPerCheck).toBe(1);
+    expect(off.targets.map((target) => target.perReadCost)).toEqual([0.2, 1]);
+    expect(off.targets.map((target) => target.cost)).toEqual([0.2, 1]);
+    expect(off.costCents).toBe(1.2);
   });
 });
 

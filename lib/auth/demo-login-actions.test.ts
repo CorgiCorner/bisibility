@@ -50,11 +50,14 @@ async function fixture() {
     rateLimit: { enabled: false },
   });
   const context = await auth.$context;
-  const owner = await context.internalAdapter.createUser({
-    email: "owner@example.com",
-    name: "Owner",
-    emailVerified: true,
-  });
+  const owner = await context.internalAdapter.createUser(
+    {
+      email: "owner@example.com",
+      name: "Owner",
+      emailVerified: true,
+    },
+    { method: "test" },
+  );
   mocks.owner.mockResolvedValue(owner);
   mocks.sendVerificationOTP.mockImplementation(auth.api.sendVerificationOTP);
   return { deliver };

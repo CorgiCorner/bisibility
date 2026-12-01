@@ -1,8 +1,27 @@
 "use client";
 
 import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine";
+import { MissingBudgetNotice } from "@/components/i18n/MissingBudgetNotice";
+import { UsageReconciliationNotice } from "@/components/i18n/UsageReconciliationNotice";
+import { WalletBudgetNotice } from "@/components/i18n/WalletBudgetNotice";
 import type { BacklinksFailedSummary as FailedSummary } from "@/lib/backlinks/types";
 import { useFormatter, useTranslations } from "next-intl";
+
+export function BacklinksRunNotice({
+  walletBudgetBlocked,
+  budgetReason,
+  failed,
+}: Readonly<{ walletBudgetBlocked: boolean; budgetReason?: string | null; failed: boolean }>) {
+  const t = useTranslations("projectBacklinks.workspace");
+  if (walletBudgetBlocked) return <WalletBudgetNotice />;
+  if (budgetReason === "usage_reconciliation_required") return <UsageReconciliationNotice />;
+  if (budgetReason === "budget_missing") return <MissingBudgetNotice />;
+  return failed ? (
+    <p className="m-0 text-center text-[13px] text-red-text" role="status">
+      {t("loadFailed")}
+    </p>
+  ) : null;
+}
 
 export function BacklinksFailedSummary({ evidence }: Readonly<{ evidence: FailedSummary }>) {
   const t = useTranslations("projectBacklinks.workspace.failedSummary");

@@ -6,7 +6,7 @@ import { renderNative } from "./model-playground-render.test-support";
 const run = () => screen.getByRole("button", { name: "Run" });
 async function open(index = 0) {
   await userEvent.click(screen.getAllByRole("button", { name: /^Settings:/ })[index]);
-  return within(screen.getByRole("dialog", { name: "Column settings" }));
+  return within(screen.getByRole("dialog", { name: "Model settings" }));
 }
 async function choose(name: string, option: RegExp) {
   await userEvent.click(screen.getByRole("button", { name }));

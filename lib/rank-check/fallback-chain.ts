@@ -37,6 +37,7 @@ export type RunCheckChainInput = {
   schedule: RankCheckScheduleInput;
   depth?: SerpDepth;
   stopOnMatch?: boolean;
+  restoreAlteredSerpResults?: boolean;
   connections: RankCheckConnectionInput[];
   previousPosition?: number | null;
   completedCheckCount?: number;
@@ -150,6 +151,7 @@ export async function runCheckWithFallback(
         connection: liveConnection,
         depth: input.depth,
         stopOnMatch: input.stopOnMatch,
+        restoreAlteredSerpResults: input.restoreAlteredSerpResults,
         keyword: {
           ...input.keyword,
           location: locationForProvider(

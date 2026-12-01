@@ -5,6 +5,7 @@ import { PrismaClient } from "@/lib/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { databasePoolConfig, databaseSchemaFromUrl } from "./pool-config";
 import { withPublicIdWrites } from "./public-id-writes";
+import { withSerialPgTransactions } from "./serial-pg-transactions";
 
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: ReturnType<typeof createPrismaClient>;
@@ -18,9 +19,11 @@ const datasourceUrl =
 function createPrismaClient() {
   return withPublicIdWrites(
     new PrismaClient({
-      adapter: new PrismaPg(
-        { connectionString: datasourceUrl, ...databasePoolConfig(undefined, datasourceUrl) },
-        { schema: databaseSchemaFromUrl(datasourceUrl) },
+      adapter: withSerialPgTransactions(
+        new PrismaPg(
+          { connectionString: datasourceUrl, ...databasePoolConfig(undefined, datasourceUrl) },
+          { schema: databaseSchemaFromUrl(datasourceUrl) },
+        ),
       ),
     }),
   );

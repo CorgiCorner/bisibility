@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   actor: vi.fn(),
   audit: vi.fn(),
+  createPause: vi.fn(),
   read: vi.fn(),
   scope: vi.fn(),
   snapshot: vi.fn(),
@@ -48,18 +49,13 @@ beforeEach(() => {
   mocks.actor.mockResolvedValue(admin);
   mocks.scope.mockResolvedValue({ id: "p1", publicId: projectPublicId });
   mocks.read.mockResolvedValue({ ...project, syncPauses: [] });
-  mocks.update.mockImplementation(
-    async ({ data }: { data: { sitemapMonitoringEnabled: boolean } }) => ({
-      ...project,
-      sitemapMonitoringEnabled: data.sitemapMonitoringEnabled,
-    }),
-  );
+  mocks.update.mockResolvedValue(project);
   mocks.snapshot.mockResolvedValue(null);
   mocks.transaction.mockImplementation(async (callback) =>
     callback({
       $queryRaw: vi.fn(),
       sitemapSnapshot: { findFirst: mocks.snapshot },
-      projectSyncPause: { create: vi.fn(), deleteMany: vi.fn() },
+      projectSyncPause: { create: mocks.createPause, deleteMany: vi.fn() },
       project: {
         findUniqueOrThrow: async () => ({ syncPauses: [] }),
         update: mocks.update,
@@ -75,6 +71,9 @@ describe("data sync toggles", () => {
     ).resolves.toEqual({ ok: true });
     expect(mocks.scope).toHaveBeenCalledWith(admin, "manage", projectPublicId, {
       type: "provider_connection",
+    });
+    expect(mocks.createPause).toHaveBeenCalledWith({
+      data: { actorId: admin.id, kind: "domain_rating", projectId: project.id },
     });
     expect(mocks.audit).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -102,6 +101,9 @@ describe("data sync toggles", () => {
       projectId: projectPublicId,
     });
     expect(result).toMatchObject({ enabled: false, status: "disabled" });
+    expect(mocks.createPause).toHaveBeenCalledWith({
+      data: { actorId: admin.id, kind: "sitemap_fetch", projectId: project.id },
+    });
     expect(mocks.audit).toHaveBeenCalledWith(
       expect.objectContaining({
         action: "sitemap_monitor.disable",
@@ -121,6 +123,7 @@ describe("data sync toggles", () => {
         projectId: projectPublicId,
       }),
     ).rejects.toThrow("not authorized");
+    expect(mocks.createPause).not.toHaveBeenCalled();
     expect(mocks.update).not.toHaveBeenCalled();
   });
 });

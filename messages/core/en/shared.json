@@ -29,6 +29,7 @@
       "refreshPrice": "Refresh price",
       "forecast": "Forecast",
       "forecastRisk": "Actual provider costs may exceed this forecast.",
+      "estimateSettlement": "The amount is an estimate. The final charge is settled after the provider responds, can be higher or lower, and appears with a delay.",
       "requestUnconfirmed": "Check the previous request before starting again."
     },
     "analyticsConsent": {
@@ -278,6 +279,39 @@
       "assignmentSummary": "Choose a branch for this keyword or market.",
       "helpLabel": "About {section}"
     },
+    "checkErrors": {
+      "providerBilling": "The provider could not bill this request. This can happen when the account has no funds or searches left.",
+      "capacityUnavailable": "No provider capacity was available to start the check.",
+      "credentialsRejected": "The provider rejected the credentials for this request.",
+      "accountRestricted": "The provider restricted access for this account.",
+      "requestLimit": "The provider received more requests than its rate limit allows.",
+      "temporaryFailure": "Bisibility classified the failure as temporary. The saved provider message can give a more specific reason.",
+      "usageUnconfirmed": "The outcome or cost of the provider request could not be verified.",
+      "resultUnconfirmed": "The result could not be confirmed. Bisibility avoided an automatic retry to prevent duplicate usage.",
+      "unresolvedRedirects": "The provider returned links whose final destinations could not be resolved.",
+      "unusableResult": "Bisibility could not use the response to determine a position.",
+      "incompleteDepth": "The results covered less than the requested search depth.",
+      "unclassifiedResult": "Bisibility could not classify a result returned by the provider.",
+      "checkDeferred": "Bisibility postponed the check because a condition prevented it from starting or finishing.",
+      "searchEngineError": "DataForSEO sent the request to the search engine. The search engine returned an error, so no ranking results were available.",
+      "noSearchResults": "The search engine returned no results for these search parameters.",
+      "taskFailed": "The provider could not complete this task.",
+      "verifyAccount": "The provider requires account verification before allowing API requests.",
+      "taskDeleted": "The task was deleted and its result is unavailable.",
+      "partialResults": "The provider retrieved only some of the requested pages.",
+      "costLimit": "The account reached its configured spending limit.",
+      "concurrencyLimit": "The account reached its limit for simultaneous requests.",
+      "insufficientFunds": "The provider account did not have enough funds to process this request.",
+      "resourceMissing": "The provider could not find the requested resource.",
+      "resultsExpired": "The stored search results expired and can no longer be retrieved.",
+      "invalidRequest": "The provider could not process the request. A parameter may be missing or invalid.",
+      "providerServerError": "The provider’s server encountered an error while processing the request.",
+      "upstreamUnavailable": "A data source used by the provider was unavailable or returned an error.",
+      "providerTimeout": "The provider did not finish processing the request within its time limit.",
+      "permissionDenied": "The provider account does not have permission to run this request.",
+      "serpApiRequestLimit": "The account reached its hourly request limit or has no searches left.",
+      "matchedFromMessage": "Matched from the saved message"
+    },
     "controls": {
       "alert": {
         "dismiss": "Dismiss alert"
@@ -432,6 +466,10 @@
         "number": "{value, number}",
         "pageRange": "{start, number}-{end, number} of {total, number}",
         "previousPage": "Previous page",
+        "reorderColumn": "Reorder {column} column",
+        "reorderListInstructions": "Drag to reorder. Use Alt + Up or Down from the keyboard.",
+        "reorderInstructions": "Drag to reorder. Use Alt + Left or Right from the keyboard.",
+        "columnMoved": "{column} moved to position {position, number}.",
         "resizeColumn": "Resize {column} column",
         "resizeInstructions": "Drag to resize. Double-click to reset.",
         "resetLayout": "Reset layout",
@@ -716,7 +754,11 @@
       "coverageSummary": "Results available for {measured} of {expected} keywords.",
       "coverageEmpty": "Add keywords to see your rankings here.",
       "coverageFilteredEmpty": "No keywords match this view.",
-      "coveragePending": "Your ranking summary will appear when data is available.",
+      "rankingEmptyTitle": "No ranking data yet",
+      "rankingEmptyWaiting": "Rankings will appear here after a check returns usable results.",
+      "rankingEmptyFailed": "The first ranking check failed, so there are no results to show for this view.",
+      "rankingEmptyRunDetails": "View check details",
+      "rankingEmptyFailedRuns": "View failed runs",
       "freshnessUnknown": "Freshness coverage is unknown.",
       "freshCoverage": "Fresh resolved targets: {count}.",
       "invalidPreset": "This dashboard preset is unavailable. Choose an available preset.",
@@ -1037,7 +1079,8 @@
           "blocked": "This run needs review. Its saved results and unresolved charges are retained.",
           "complete": "The worker has finished this run."
         },
-        "loadingRecorded": "Loading saved status…"
+        "loadingRecorded": "Loading saved status…",
+        "activationRequired": "Activate a paid plan to run this action."
       },
       "recurring": {
         "title": "Recurring Local measurements",
@@ -1078,7 +1121,8 @@
           "weekly": "weekly",
           "monthly": "monthly",
           "custom_cron": "custom calendar"
-        }
+        },
+        "activationRequired": "Activate a paid plan to run this action."
       },
       "results": {
         "title": "Run results",
@@ -1200,6 +1244,8 @@
       }
     },
     "markets": {
+      "chooseMarket": "Choose a market",
+      "paused": "Paused",
       "add": "Add {count, plural, one {market} other {# markets}}",
       "addMarkets": "Add markets",
       "allLanguages": "All languages",
@@ -1774,6 +1820,7 @@
       "name": "Name",
       "personal": "Personal",
       "project": "Project",
+      "save": "Save",
       "saveAs": "Save as",
       "saved": "Saved",
       "saveChanges": "Save changes",
@@ -1873,6 +1920,7 @@
       "nothingToCheck": "No keywords are available to check in this scope.",
       "startUnconfirmed": "The start response was lost. Retry to recover the same run without starting it twice.",
       "refreshEstimate": "Refresh estimate",
+      "maximumCost": "This is the most the run can cost. A keyword that ranked before and is missing now, or whose read returned no results, is read once more; most checks cost half.",
       "marketInactive": "This market is no longer active. Resume it before starting a check.",
       "keywordsArchived": "These keywords have been archived. Refresh the page to choose another scope.",
       "measurementPolicy": "Measurement policy",

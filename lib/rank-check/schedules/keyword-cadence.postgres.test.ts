@@ -9,6 +9,7 @@ import { keywordInclude, keywordResources } from "@/lib/api/resources";
 import { makePublicId } from "@/lib/db/public-id";
 import { type Prisma, PrismaClient } from "@/lib/generated/prisma/client";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
+import { seedLegacyScheduleDefault } from "@/lib/schedules/review-permit.postgres-fixture";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setKeywordCadence } from "./keyword-cadence";
@@ -495,15 +496,15 @@ describe("explicit keyword cadence membership", () => {
 
   it("does not inherit an available default or stale legacy Daily row", async () => {
     await db.projectDefaults.create({ data: { projectId, frequency: "daily" } });
-    await db.checkSchedule.create({
+    const legacy = await db.checkSchedule.create({
       data: {
         projectId,
         publicId: makePublicId("sch"),
         name: "Default",
         frequency: "daily",
-        isDefault: true,
       },
     });
+    await seedLegacyScheduleDefault(db, legacy.id);
     await db.keywordSchedule.create({
       data: { keywordId, frequency: "daily", timezone: "UTC", nextCheckAt: new Date() },
     });
@@ -567,17 +568,19 @@ describe("explicit keyword cadence membership", () => {
         frequency: "daily",
         timezone: "UTC",
         jitterMinutes: 60,
-        isDefault: true,
       },
     });
+    await seedLegacyScheduleDefault(db, existing.id);
     await apply([keywordId]);
     expect((await db.keyword.findUniqueOrThrow({ where: { id: keywordId } })).checkScheduleId).toBe(
       existing.id,
     );
     expect(await db.checkSchedule.findUnique({ where: { id: existing.id } })).toMatchObject({
       name: "Chosen daily",
-      isDefault: true,
     });
+    expect(
+      await db.$queryRaw`SELECT EXISTS (SELECT 1 FROM measurement_legacy_schedule_defaults WHERE "scheduleId" = ${existing.id}) AS "isDefault"`,
+    ).toEqual([{ isDefault: true }]);
   });
 
   it("does not silently adopt another cadence's provider or fixed time", async () => {
@@ -601,8 +604,10 @@ describe("explicit keyword cadence membership", () => {
     expect(row.checkSchedule).toMatchObject({
       timeOfDay: null,
       providerPolicy: null,
-      isDefault: false,
     });
+    expect(
+      await db.$queryRaw`SELECT EXISTS (SELECT 1 FROM measurement_legacy_schedule_defaults WHERE "scheduleId" = ${row.checkSchedule?.id}) AS "isDefault"`,
+    ).toEqual([{ isDefault: false }]);
     expect(await db.checkSchedule.count({ where: { projectId } })).toBe(2);
   });
 

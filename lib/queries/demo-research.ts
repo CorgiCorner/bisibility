@@ -2,7 +2,7 @@ import "server-only";
 
 import { loadConfiguredDemoActor } from "@/lib/demo/identity";
 import { isEditableDemoResearchProject } from "@/lib/demo/research-storage";
-import { getQueryActor, requireReadableProjectFor } from "./_auth";
+import { requireReadableProject } from "./_auth";
 
 export type DemoResearchAccess = {
   actorKind: "owner" | "viewer";
@@ -13,8 +13,7 @@ export type DemoResearchAccess = {
 export async function getDemoResearchAccess(
   projectPublicId: string,
 ): Promise<DemoResearchAccess | null> {
-  const actor = await getQueryActor();
-  const { project } = await requireReadableProjectFor(actor, projectPublicId);
+  const { actor, project } = await requireReadableProject(projectPublicId);
   if (!isEditableDemoResearchProject(project.publicId)) return null;
 
   const configuredActor = await loadConfiguredDemoActor(actor.id);

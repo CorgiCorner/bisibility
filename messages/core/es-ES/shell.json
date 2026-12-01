@@ -248,10 +248,15 @@
       }
     },
     "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
       "pro": "Pro",
+      "solo": "Solo",
       "trial": "Trial",
       "trialDaysShort": "{days, plural, one {Prueba · # día} other {Prueba · # días}}",
-      "trialDays": "{days, plural, one {Prueba · queda # día} other {Prueba · quedan # días}}"
+      "trialDays": "{days, plural, one {Prueba · queda # día} other {Prueba · quedan # días}}",
+      "free": "Free",
+      "freeTitle": "Plan Free. Tu configuración está guardada y no se ejecutan comprobaciones. Activa un plan de pago para ejecutarlas."
     },
     "userMenu": {
       "accountMenu": "Menú de la cuenta",
@@ -277,7 +282,7 @@
     },
     "market": {
       "add": "Añadir mercado",
-      "all": "Todos los mercados",
+      "all": "Todos los mercados activos",
       "count": "{count, plural, =0 {vacío} one {# palabra clave} other {# palabras clave}}",
       "dialog": "Cambiar de mercado",
       "empty": "Añade tu primer mercado para elegir dónde y en qué idioma quieres seguir tus palabras clave.",
@@ -289,6 +294,7 @@
       "paused": "En pausa"
     },
     "header": {
+      "toolbar": "Controles de la cabecera",
       "changeContext": "Cambiar de contexto",
       "copyRunId": "Copiar el ID de la ejecución",
       "gettingStartedProgress": "Puesta en marcha, {settled} de {total, plural, one {# paso completado} other {# pasos completados}}",
@@ -493,6 +499,9 @@
       "live": "En directo",
       "reconnecting": "Reconectando",
       "connecting": "Conectando"
+    },
+    "activation": {
+      "action": "Activar un plan"
     }
   }
 }

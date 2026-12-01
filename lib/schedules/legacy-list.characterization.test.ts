@@ -34,12 +34,12 @@ describe("current schedule pricing characterization", () => {
     ).toBe(720);
   });
 
-  it("uses the AI page's fresh server price and hides stale prices", () => {
+  it("uses the AI page's server price at any date", () => {
     const perRun = defaultPromptRunEstimateUsd(aiFixture.promptIds.length, priceNow.getTime());
     expect(perRun).toBe(0.24);
     expect((perRun ?? 0) * 100 * (scheduledRunsPerMonth("custom_cron", aiFixture.cron) ?? 0)).toBe(
       96,
     );
-    expect(defaultPromptRunEstimateUsd(2, Date.parse("2026-11-13T00:00:00Z"))).toBeNull();
+    expect(defaultPromptRunEstimateUsd(2, Date.parse("2027-06-01T00:00:00Z"))).toBe(0.24);
   });
 });

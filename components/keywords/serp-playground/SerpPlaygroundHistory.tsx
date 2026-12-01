@@ -46,9 +46,7 @@ export function SerpPlaygroundHistoryButton({
   projectRef,
   selectRun,
 }: Readonly<{ projectRef: string; selectRun: (run: ComparisonRun) => void }>) {
-  return (
-    <ResearchHistoryButton adapter={useSerpHistoryAdapter(projectRef, selectRun)} size="input" />
-  );
+  return <ResearchHistoryButton adapter={useSerpHistoryAdapter(projectRef, selectRun)} size="xs" />;
 }
 
 export function SerpPlaygroundSuggestions({

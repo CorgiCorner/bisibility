@@ -229,6 +229,8 @@ export async function connectProviderConnection(
   onCommitted?.();
   if (result.shouldWake) wakeTrafficFirstSyncWorker();
   if (item.id === "ahrefs" && result.connection.enabled) {
+    // The verified connection is already stored, so the caller learns that it was saved. A
+    // refused rating sends no provider request and fails like any other separate measurement.
     await collectInitialDomainRating(
       context.projectId,
       new Date(),

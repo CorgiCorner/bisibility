@@ -44,15 +44,12 @@
       },
       "notices": {
         "connectProvider": "Elige una fuente de datos",
-        "failedDetail": "No se han podido actualizar las posiciones de algunas palabras clave.",
-        "failedTitle": "Comprobaciones fallidas en los últimos {days} días",
         "firstCheckDetail": "{count, plural, =0 {Añade palabras clave para empezar el seguimiento de posiciones.} one {# palabra clave está lista para la primera comprobación.} other {# palabras clave están listas para la primera comprobación.}}",
         "firstCheckTitle": "Todavía no hay posiciones",
         "migrationHoldDetail": "Las comprobaciones de posiciones no pueden empezar hasta que se libere la retención por migración.",
         "migrationHoldTitle": "Comprobaciones de posiciones en pausa: retención por migración.",
         "notRankedDetail": "Las comprobaciones completadas no han encontrado estos dominios entre los 100 primeros resultados.",
         "notRankedTitle": "No se ha encontrado ninguna posición en el Top 100.",
-        "reviewCheckRuns": "Revisar las ejecuciones",
         "runningDetail": "Los datos de posiciones aparecerán cuando terminen las comprobaciones en curso.",
         "runningTitle": "Las comprobaciones de posiciones están en curso.",
         "viewCheckRuns": "Ver las ejecuciones"
@@ -61,12 +58,13 @@
       "scheduleMixed": "{count, plural, one {# programación} other {# programaciones}}",
       "toolbar": {
         "addKeyword": "Añadir palabra clave",
+        "addOptions": "Opciones para añadir palabras clave",
+        "display": "Visualización",
         "export": "Exportar",
-        "exportKeywords": "Exportar palabras clave",
         "filters": "Filtros",
-        "import": "Importar",
-        "importKeywords": "Importar palabras clave",
-        "importOrExport": "Importar o exportar"
+        "import": "Importar palabras clave",
+        "moreActions": "Más acciones de la tabla",
+        "viewName": "Vista: {name}"
       }
     },
     "checks": {
@@ -309,10 +307,13 @@
       "general": "Resultados orgánicos generales",
       "local": "Resultados locales de Google",
       "ai_overviews": "Resúmenes de IA",
-      "new": "Nuevo",
-      "subject": "Empresa",
-      "chooseSubject": "Elige una empresa asignada",
-      "setupBusiness": "Gestionar empresas y asignaciones",
+      "new": "nuevo",
+      "subject": "Negocio",
+      "chooseSubject": "Elige un negocio",
+      "setupBusiness": "Gestionar ubicaciones de negocio",
+      "setupTitle": "Configura un negocio para ver los resultados locales",
+      "setupDescription": "Añade una ubicación de negocio y asígnala a palabras clave en seguimiento para ver sus resultados en el paquete local.",
+      "unavailableTitle": "Resultados locales no disponibles",
       "period": "Periodo de comparación",
       "days": "{days} días antes",
       "asOfUtc": "Fecha del informe (UTC)",
@@ -326,8 +327,8 @@
       "snapshot": "Consulta: {date} UTC",
       "state": {
         "ready": "La empresa está lista.",
-        "missing": "Elige explícitamente una empresa asignada para consultar resultados locales.",
-        "invalid": "La empresa seleccionada no es válida. Elígela de nuevo.",
+        "missing": "Elige un negocio para ver sus resultados en el paquete local.",
+        "invalid": "Vuelve a elegir el negocio.",
         "unavailable": "La empresa, identidad o asignación seleccionada no está disponible en este alcance.",
         "capacity": "El alcance local supera la capacidad de consulta. Reduce la asignación."
       },
@@ -362,13 +363,12 @@
       "targetTimes": "Expandir para ver las fechas",
       "neverObserved": "Nunca observado",
       "slot": "Posición de la empresa",
-      "observationAttempt": "Observación / último intento",
       "presence": "Presencia de Local Pack",
       "attempt": {
-        "failed": "Último intento fallido",
-        "running": "Último intento en curso",
-        "completed": "Último intento completado",
-        "unknown": "Estado del último intento desconocido"
+        "failed": "Última comprobación fallida",
+        "running": "Comprobación en curso",
+        "completed": "Última comprobación completada",
+        "unknown": "Estado de la última comprobación desconocido"
       }
     },
     "localSummary": {
@@ -394,7 +394,7 @@
       "fresh": "Las observaciones medidas cumplen sus políticas de vigencia conservadas.",
       "scope": "Ámbito actual de asignaciones activas. Se excluyen objetivos archivados y mercados pausados; pausar las comprobaciones conserva el objetivo. Solo posiciones orgánicas del paquete local, sin Maps, Local Finder ni resultados promocionados o sin clasificar.",
       "comparisonUnavailable": "El cambio no está disponible: no se conservó un ámbito histórico independiente de asignaciones.",
-      "definition": "Definición de la medición",
+      "definition": "Ajustes de la comprobación",
       "versions": "Revisión de identidad: {identity}. Identificador: {matcher}.",
       "state": {
         "missing": "Elige una ubicación asignada para ver resultados locales.",
@@ -445,6 +445,7 @@
       "locationCountries": "Países",
       "locationRegions": "Regiones y ciudades",
       "locationClear": "Borrar ubicación",
+      "locationReset": "Restablecer la ubicación predeterminada",
       "locationEmpty": "No hay ubicaciones coincidentes",
       "locationLoading": "Buscando ubicaciones",
       "refresh": "Actualizar",

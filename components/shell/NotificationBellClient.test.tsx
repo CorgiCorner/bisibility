@@ -1,7 +1,7 @@
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { NotificationFeed, NotificationFeedItem } from "@/lib/queries/notifications";
 import { dateFromFrozenNow, isoFromFrozenNow } from "@/tests/clock";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NotificationBellClient } from "./NotificationBellClient";
 
@@ -104,6 +104,112 @@ describe("NotificationBellClient", () => {
         notificationId: "ntf_abcdefghijklmnopqrstuvwx",
       }),
     );
+  });
+
+  it("previews only the four most recent visible notifications and opens the full panel on click", async () => {
+    const collectedFeed = {
+      items: [
+        ...feed.items,
+        checkFailedItem,
+        {
+          ...checkFailedItem,
+          id: "ntf_withdrawn",
+          title: "Withdrawn notification",
+          createdAt: isoFromFrozenNow({ hours: 17 }),
+          withdrawnAt: isoFromFrozenNow({ hours: 18 }),
+        },
+        {
+          ...checkFailedItem,
+          id: "ntf_summary",
+          title: "Original summary title",
+          type: "manual_run_summary",
+          createdAt: isoFromFrozenNow({ hours: 16 }),
+          readAt: isoFromFrozenNow({ hours: 17 }),
+          payload: { counts: { up: 2 }, linkedIncidentIds: ["incident"] },
+        },
+        {
+          ...checkFailedItem,
+          id: "ntf_system",
+          title: "System update",
+          type: "system",
+          createdAt: isoFromFrozenNow({ hours: 15 }),
+        },
+      ],
+      unreadCount: 4,
+    } satisfies NotificationFeed;
+    const save = vi.fn(async () => ({ updated: 1 }));
+    const refresh = vi.fn(async () => collectedFeed);
+    mocks.notifications = collectedFeed;
+    render(
+      <>
+        <button type="button">Outside the bell</button>
+        <NotificationBellClient
+          feed={feed}
+          markAllNotificationsRead={save}
+          markNotificationRead={save}
+          projectRef="prj_1"
+          refreshNotificationFeed={refresh}
+        />
+      </>,
+    );
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    const outside = screen.getByRole("button", { name: "Outside the bell" });
+    act(() => bell.focus());
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    act(() => outside.focus());
+    fireEvent.pointerMove(bell, { pointerType: "mouse", buttons: 0 });
+
+    const preview = within(await screen.findByRole("tooltip"));
+    expect(outside).toHaveFocus();
+    expect(bell).toHaveTextContent("3");
+    expect(bell).toHaveAttribute("aria-expanded", "false");
+    expect(preview.getByText("Manual check summary")).toBeVisible();
+    expect(preview.getByText("2 up, 1 linked incident")).toBeVisible();
+    expect(preview.getByText("System update")).toBeVisible();
+    expect(preview.getByText("Import complete")).toBeVisible();
+    expect(preview.getByText("Rank check failed")).toBeVisible();
+    expect(preview.queryByText("Maintenance")).not.toBeInTheDocument();
+    expect(preview.queryByText("Withdrawn notification")).not.toBeInTheDocument();
+    expect(preview.queryAllByRole("link")).toHaveLength(0);
+    expect(preview.queryAllByRole("button")).toHaveLength(0);
+    fireEvent.click(preview.getByText("Manual check summary"));
+    expect(save).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
+
+    fireEvent.click(bell, { detail: 1 });
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
+    const panel = within(screen.getByRole("dialog"));
+    expect(panel.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "true");
+    expect(panel.getByRole("tab", { name: "Incidents" })).toBeVisible();
+    expect(panel.getByRole("link", { name: /Maintenance/ })).toBeVisible();
+    expect(panel.getByRole("link", { name: "View incident" })).toBeVisible();
+    expect(panel.getByRole("button", { name: "Mark all read" })).toBeEnabled();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(bell).toHaveFocus());
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(save).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it("shows the existing empty copy on hover when the collected feed has only withdrawn rows", async () => {
+    render(
+      <NotificationBellClient
+        feed={{
+          items: [{ ...checkFailedItem, withdrawnAt: isoFromFrozenNow({ hours: 13 }) }],
+          unreadCount: 1,
+        }}
+        markAllNotificationsRead={vi.fn(async () => ({ updated: 0 }))}
+        markNotificationRead={vi.fn(async () => ({ updated: 0 }))}
+        projectRef="prj_1"
+        refreshNotificationFeed={vi.fn(async () => feed)}
+      />,
+    );
+    fireEvent.pointerMove(screen.getByRole("button", { name: "Notifications" }), {
+      pointerType: "mouse",
+      buttons: 0,
+    });
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("No notifications");
   });
 
   it("marks all notifications read and renders offline state", async () => {

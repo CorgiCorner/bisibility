@@ -1,5 +1,6 @@
 import { resetRateLimitStateForTests } from "@/lib/api/ratelimit";
 import { monthlyCostCentsFor } from "@/lib/cost-estimate/project-estimate";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { decryptSecret, encryptSecret } from "@/lib/providers/crypto";
 import { clearProviderRateLimitState, consumeProviderLimit } from "@/lib/providers/rate-limit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -566,7 +567,7 @@ describe("provider actions", () => {
         },
         { overrideCents: null, providerId: "dataforseo" },
       ),
-    ).toBe(60);
+    ).toBeCloseTo(66, 6);
   });
 
   it("keeps a stored secret when a non-secret provider field is updated", async () => {
@@ -941,6 +942,55 @@ describe("provider actions", () => {
       userId: "user_1",
       properties: { error_category: null, ok: true, provider: "serpapi" },
     });
+  });
+
+  it("returns an activation failure when verification refuses a new connection", async () => {
+    mocks.prisma.providerConnection.findUnique.mockResolvedValue(null);
+    mocks.provider.testConnection.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      connectProvider({
+        projectId: "prj_a00000000000000000000000",
+        providerId: "serpapi",
+        secret: "fixture",
+      }),
+    ).resolves.toMatchObject({
+      ok: false,
+      capacityFailure: { code: "activation_required" },
+    });
+    expect(mocks.prisma.providerConnection.upsert).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [completeGooglePropertySelection, mocks.completePendingGooglePropertySelection],
+    [saveStoredGoogleProperty, mocks.saveStoredGoogleProperty],
+  ] as const)("returns an activation failure from a property save", async (action, save) => {
+    save.mockRejectedValueOnce(new OperationAccessDeniedError({ reason: "activation_required" }));
+    await expect(
+      action({
+        projectId: "prj_a00000000000000000000000",
+        property: "sc-domain:example.com",
+        ...(action === saveStoredGoogleProperty ? { provider: "gsc" } : {}),
+      }),
+    ).resolves.toMatchObject({
+      ok: false,
+      capacityFailure: { code: "activation_required" },
+    });
+  });
+
+  it("serializes activation required from connection testing", async () => {
+    mocks.provider.testConnection.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(
+      testConnection({
+        projectId: "prj_a00000000000000000000000",
+        providerId: "serpapi",
+        secret: "fixture",
+      }),
+    ).resolves.toMatchObject({ ok: false, reason: "activation_required" });
+    expect(mocks.prisma.providerConnection.updateMany).toHaveBeenCalledTimes(0);
   });
 
   it("does not restore stored connection state after testing credential overrides", async () => {

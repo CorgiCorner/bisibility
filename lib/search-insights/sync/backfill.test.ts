@@ -1,6 +1,25 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
 import { runBackfillBatch } from "@/lib/search-insights/sync/backfill";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   countCappedDays: vi.fn(),
@@ -118,6 +137,38 @@ describe("runBackfillBatch", () => {
       },
     });
     mocks.refreshWindowFacts.mockResolvedValue({ failed: [], written: [7, 90] });
+  });
+
+  it("skips a stored import without request access before calling the provider", async () => {
+    mocks.loadImportRow.mockResolvedValue(importRow());
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(runBackfillBatch(input)).resolves.toMatchObject({
+      blocked: true,
+      daysProcessed: 0,
+      reason: "activation_required",
+    });
+    expect(access).toHaveBeenCalledWith("project_1");
+    expect(mocks.createSession).toHaveBeenCalledTimes(0);
+    // The workflow closes on this result, so the row gives up its id and waits in the queue
+    // for the reconciler instead of claiming a running backfill nothing is moving.
+    expect(mocks.prisma.searchAnalyticsImport.updateMany).toHaveBeenCalledWith({
+      data: {
+        lastErrorClass: "activation_required",
+        pausedReason: null,
+        state: "queued",
+        workflowId: null,
+      },
+      where: {
+        id: "imp_1",
+        OR: [
+          { state: { in: ["queued", "running", "waiting_for_first_data"] } },
+          { pausedReason: "rate_limited", state: "paused" },
+        ],
+      },
+    });
+    access.mockRestore();
   });
 
   it("requeues a paused GSC batch without opening a provider session", async () => {

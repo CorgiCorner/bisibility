@@ -56,7 +56,10 @@ export function isModelPlaygroundConfirmation(
 
 /** Definite only before dispatch, including admission with every attempt durably refused. */
 export type ModelPlaygroundLaunchRejection =
-  | { kind: "not_dispatched" | "access_denied" | "feature_disabled"; message: string }
+  | {
+      kind: "not_dispatched" | "access_denied" | "feature_disabled" | "activation_required";
+      message: string;
+    }
   | { kind: "run_not_created"; message: string }
   | {
       kind: "invalid_request";
@@ -75,6 +78,7 @@ export function isModelPlaygroundLaunchRejection(
       "not_dispatched",
       "access_denied",
       "feature_disabled",
+      "activation_required",
       "invalid_request",
       "run_not_created",
     ].includes(String(error.kind)) &&

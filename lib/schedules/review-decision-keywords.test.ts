@@ -114,7 +114,8 @@ describe("keyword cadence review with a provider price", () => {
     expect(after.cents).not.toBeNull();
     const requiresReview = (after.cents as number) > (before.cents as number);
     expect(after.weight).toBeLessThan(before.weight as number);
-    expect(requiresReview).toBe(false);
+    // Each check pays a fixed surcharge page, so more frequent shallow checks cost more.
+    expect(requiresReview).toBe(true);
     expect(
       keywordCadenceRequiresReview(
         current("weekly", { providerPolicy: "dataforseo", serpDepth: 100 }),

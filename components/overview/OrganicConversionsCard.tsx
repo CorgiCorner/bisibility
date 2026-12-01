@@ -6,6 +6,7 @@ import {
   ConversionSourceSwitch,
 } from "@/components/conversions/ConversionSourceSwitch";
 import { Card } from "@/components/ui/Card";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import type { StatTileDirection } from "@/components/ui/StatTile";
 import type { ChartMarker } from "@/lib/annotations/marker-style";
 import type { OrganicConversionsWidget } from "@/lib/conversions/surface";
@@ -60,10 +61,14 @@ export function OrganicConversionsCard({
   const t = useTranslations("projectDashboard.organicConversions");
   const format = useFormatter();
   const search = appPath(projectRef, "search-console");
+  const needsConnection = model?.kind === "connect" || model == null;
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="m-0 text-ui-section font-semibold">{t("title")}</h2>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <h2 className="m-0 text-ui-section font-semibold">{t("title")}</h2>
+          <InfoTooltip size="label" text={t("definition")} />
+        </div>
         {model?.kind === "ready" && model.selection.showSwitch && model.selection.selected ? (
           <ConversionSourceSwitch
             options={model.selection.options}
@@ -71,12 +76,11 @@ export function OrganicConversionsCard({
             value={model.selection.selected}
           />
         ) : null}
+        {needsConnection ? (
+          <ConversionConnectLink projectId={projectRef} variant="outline" />
+        ) : null}
       </div>
-      {model?.kind === "connect" || model == null ? (
-        <div className="mt-3">
-          <ConversionConnectLink projectId={projectRef} />
-        </div>
-      ) : model.kind === "error" ? (
+      {needsConnection ? null : model.kind === "error" ? (
         <p className="m-0 mt-3 text-ui-caption text-fg-muted">{t("unavailable")}</p>
       ) : (
         <div className="mt-3 flex flex-col gap-3">

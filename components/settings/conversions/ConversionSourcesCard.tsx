@@ -1,6 +1,7 @@
 "use client";
 
 import { SettingsCard } from "@/components/settings/shell/SettingsCard";
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { StatusChip } from "@/components/ui/StatusChip";
@@ -47,6 +48,8 @@ export function ConversionSourcesCard({
   const [pending, setPending] = useState(false);
   const [syncing, setSyncing] = useState<ConversionSource | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // A refused sync stays refused until the plan changes, so the button is not offered again.
+  const [refused, setRefused] = useState<ReadonlySet<ConversionSource>>(new Set());
 
   async function sync(source: ConversionSource) {
     setSyncing(source);
@@ -54,6 +57,11 @@ export function ConversionSourcesCard({
     try {
       const result = await syncSource({ projectId, source });
       if (!result.ok) {
+        if (result.error === "activation_required") {
+          setRefused((current) => new Set(current).add(source));
+          setError(t("sources.syncActivation"));
+          return;
+        }
         setError(t("sources.syncError"));
         return;
       }
@@ -122,7 +130,7 @@ export function ConversionSourcesCard({
               {source.connected ? (
                 <>
                   <Button
-                    disabled={!canEdit || syncing !== null}
+                    disabled={!canEdit || syncing !== null || refused.has(source.source)}
                     onClick={() => void sync(source.source)}
                     size="sm"
                     type="button"
@@ -153,6 +161,11 @@ export function ConversionSourcesCard({
         ))}
       </ul>
       {error ? <p className="m-0 mt-3 text-sm text-fg-muted">{error}</p> : null}
+      {error === t("sources.syncActivation") ? (
+        <div className="mt-2">
+          <ActivationAction />
+        </div>
+      ) : null}
       <Modal
         onClose={() => setPendingSource(null)}
         onPrimaryAction={() => void confirm()}

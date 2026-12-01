@@ -1,5 +1,6 @@
 "use client";
 
+import { ActivationAction } from "@/components/shell/ActivationLink";
 import { AppDrawer } from "@/components/ui/AppDrawer";
 import { Button } from "@/components/ui/Button";
 import { InlineCallout } from "@/components/ui/InlineCallout";
@@ -52,6 +53,8 @@ export function IndexingInspect({
   const router = useRouter();
   const [loadingUrls, setLoadingUrls] = useState(false);
   const [feedback, setFeedback] = useState<InspectionFeedback[]>([]);
+  // A refused inspection stays refused until the plan changes, so submit is not offered again.
+  const activationRefused = feedback.some((item) => item.reason === "activation_required");
   const {
     register,
     setValue,
@@ -119,7 +122,7 @@ export function IndexingInspect({
           type="submit"
           size="input"
           loading={isSubmitting}
-          disabled={loadingUrls || !watch("urls").trim()}
+          disabled={loadingUrls || activationRefused || !watch("urls").trim()}
         >
           {t("inspect")}
         </Button>
@@ -129,7 +132,10 @@ export function IndexingInspect({
             role="status"
             tint={item.status === "success" ? "neutral" : "yellow"}
           >
-            <span className="break-all">{item.url}</span> {t(`feedback.${item.status}`)}
+            <span className="break-all">{item.url}</span>{" "}
+            {item.reason === "activation_required"
+              ? t("feedback.activationRequired")
+              : t(`feedback.${item.status}`)}
             {item.status === "success" ? (
               <Button size="input" variant="ghost" onClick={() => onStoredResult(item.url)}>
                 {t("viewStored")}
@@ -137,6 +143,11 @@ export function IndexingInspect({
             ) : null}
           </InlineCallout>
         ))}
+        {activationRefused ? (
+          <div className="self-start">
+            <ActivationAction size="input" />
+          </div>
+        ) : null}
       </form>
     </AppDrawer>
   );

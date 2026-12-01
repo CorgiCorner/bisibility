@@ -360,6 +360,7 @@ describe("dataForSeoProvider", () => {
         device: "desktop",
         keyword: "rank tracker",
         search_param: "&nfpr=1",
+        resolve_poisoned_results: true,
         language_code: "de",
         location_name: "Germany",
         ...stopOnMatchParams,
@@ -405,6 +406,7 @@ describe("dataForSeoProvider", () => {
         device: "desktop",
         keyword: "rank tracker",
         search_param: "&nfpr=1",
+        resolve_poisoned_results: true,
         language_code: "en",
         location_code: 1026339,
         ...stopOnMatchParams,
@@ -491,6 +493,7 @@ describe("dataForSeoProvider", () => {
         device: "desktop",
         keyword: "rank tracker",
         search_param: "&nfpr=1",
+        resolve_poisoned_results: true,
         language_code: "en",
         location_name: "United Kingdom",
         ...stopOnMatchParams,
@@ -507,6 +510,61 @@ describe("dataForSeoProvider", () => {
     const [payload] = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
     expect(payload).not.toHaveProperty("stop_crawl_on_match");
     expect(payload).not.toHaveProperty("find_targets_in");
+  });
+
+  it.each([true, false])(
+    "asks the provider to restore poisoned organic results with stop on match %s",
+    async (stopOnMatch) => {
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse(serpEnvelope([])));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await dataForSeoProvider.fetchRank(rankInput({ stopOnMatch }));
+
+      const [payload] = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+      expect(payload.resolve_poisoned_results).toBe(true);
+      expect(Object.hasOwn(payload, "stop_crawl_on_match")).toBe(stopOnMatch);
+      expect(Object.hasOwn(payload, "find_targets_in")).toBe(stopOnMatch);
+      // The provider rejects the field together with a Web-mode parameter.
+      expect(payload.search_param).toBe("&nfpr=1");
+      expect(payload).not.toHaveProperty("url");
+    },
+  );
+
+  it("ranks an organic result the provider restored from the Web-mode page", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse(
+          serpEnvelope([
+            {
+              checks: ["from_web"],
+              domain: "www.example.com",
+              rank_absolute: 4,
+              rank_group: 2,
+              title: "Restored result",
+              type: "organic",
+              url: "https://www.example.com/restored",
+            },
+            {
+              checks: null,
+              domain: "other.example.org",
+              rank_absolute: 5,
+              rank_group: 3,
+              title: "Unchanged result",
+              type: "organic",
+              url: "https://other.example.org/",
+            },
+          ]),
+        ),
+      ),
+    );
+
+    const result = await dataForSeoProvider.fetchRank(rankInput({}));
+
+    expect(result).toMatchObject({
+      position: 2,
+      rankingUrl: "https://www.example.com/restored",
+    });
   });
 
   it("returns null rank data when the domain is not in organic results", async () => {

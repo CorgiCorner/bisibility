@@ -121,12 +121,12 @@ describe("cost calculator characterization", () => {
     ).toEqual({
       billingUnitsPerCheck: 2,
       checksPerRun: 100,
-      effectiveCostPerCheckCents: 0.4,
+      effectiveCostPerCheckCents: 0.6,
       exceedsLargestPlan: false,
       exceedsSelectedPlan: false,
       monthlyBillingUnits: 6000,
       monthlyChecks: 3000,
-      monthlyCostCents: 1200,
+      monthlyCostCents: 1800,
       selectedOption: "live",
       selectedPlan: null,
     });
@@ -141,7 +141,7 @@ describe("cost calculator characterization", () => {
       {
         monthlyBillingUnits: 60000,
         monthlyChecks: 6000,
-        monthlyCostCents: 3600,
+        monthlyCostCents: 3960,
         selectedOption: "standard",
       },
     ],
@@ -153,7 +153,7 @@ describe("cost calculator characterization", () => {
       {
         monthlyBillingUnits: 1,
         monthlyChecks: 1,
-        monthlyCostCents: 0.12,
+        monthlyCostCents: 0.24,
         selectedOption: "priority",
       },
     ],
@@ -234,38 +234,42 @@ describe("cost calculator characterization", () => {
     const rows = fullGrid();
     expect(rows).toHaveLength(1440);
     expect(createHash("sha256").update(JSON.stringify(rows)).digest("hex")).toBe(
-      "17db58d7ca74d692bb7b6e65e45169214b1f0b384a06db653df7871264e285ee",
+      "be8dfdfb6726f983eea308adc290a27e3940e724caa0402708ae9417282d444a",
     );
   });
 
   it.each([
-    [10, { cron: 320, daily: 600, monthly: 20, weekly: 80 }],
-    [20, { cron: 640, daily: 1200, monthly: 40, weekly: 160 }],
-    [50, { cron: 1600, daily: 3000, monthly: 100, weekly: 400 }],
-    [100, { cron: 3200, daily: 6000, monthly: 200, weekly: 800 }],
+    // Each check adds one surcharge page to its result pages: 2, 3, 6 and 11 live pages.
+    [10, { cron: 640, daily: 1200, monthly: 40, weekly: 160 }],
+    [20, { cron: 960, daily: 1800, monthly: 60, weekly: 240 }],
+    [50, { cron: 1920, daily: 3600, monthly: 120, weekly: 480 }],
+    [100, { cron: 3520, daily: 6600, monthly: 220, weekly: 880 }],
   ] as const)("prices project schedules at top %s", (depth, expected) => {
     const monthly = (frequency: "daily" | "weekly" | "monthly") =>
       monthlyCostCentsFor({ ...hundredKeywords, depth, frequency }, dataForSeo);
+    const exact = (value: number | null) => (value === null ? null : Number(value.toFixed(6)));
     expect({
-      cron: monthlyCostCentsFor(
-        {
-          ...hundredKeywords,
-          cronExpression: "0 6 * * 1,4",
-          depth,
-          deviceCount: 2,
-          frequency: "custom_cron",
-        },
-        dataForSeo,
+      cron: exact(
+        monthlyCostCentsFor(
+          {
+            ...hundredKeywords,
+            cronExpression: "0 6 * * 1,4",
+            depth,
+            deviceCount: 2,
+            frequency: "custom_cron",
+          },
+          dataForSeo,
+        ),
       ),
-      daily: monthly("daily"),
-      monthly: monthly("monthly"),
-      weekly: monthly("weekly"),
+      daily: exact(monthly("daily")),
+      monthly: exact(monthly("monthly")),
+      weekly: exact(monthly("weekly")),
     }).toEqual(expected);
   });
 
   it("keeps run, volume and delta helpers", () => {
     const volume = { depth: 100, deviceCount: 2, keywordCount: 250, locationCount: 3 } as const;
-    expect(runCostCents([10, 20, 50, 100], dataForSeo)).toBe(3.6);
+    expect(runCostCents([10, 20, 50, 100], dataForSeo)).toBe(4.4);
     expect(runCostCents([10, 20, 50, 100], { overrideCents: null, providerId: "serpapi" })).toBe(
       18,
     );
@@ -275,7 +279,7 @@ describe("cost calculator characterization", () => {
     ).toBe(12000);
     expect(
       frequencyDeltaCents({ ...hundredKeywords, depth: 50 }, "weekly", "daily", dataForSeo),
-    ).toBe(2600);
+    ).toBe(3120);
   });
 
   it("round-trips every depth through the calculator link", () => {

@@ -156,7 +156,8 @@
         "failedNote": "sin posición registrada",
         "notTerminal": "en espera o en ejecución",
         "skippedBeforeStart": "{count, plural, one {# omitido antes de empezar} other {# omitidos antes de empezar}}",
-        "skippedOrBlocked": "Omitidos o bloqueados: {count}",
+        "showReviewTargets": "{count, plural, one {Mostrar # objetivo por revisar} other {Mostrar # objetivos por revisar}}",
+        "unconfirmedTargets": "{count, plural, one {# objetivo sin confirmar} other {# objetivos sin confirmar}}",
         "checkedRanked": "{checked, number} comprobados, {ranked, number} posicionados"
       },
       "deferral": {
@@ -304,7 +305,10 @@
         "selected": "{count, plural, one {# objetivo seleccionado} other {# objetivos seleccionados}}",
         "skippedBy": "Omitida por {name} el {date}",
         "skippedExplanation": "Los objetivos omitidos no llegan a ningún proveedor y no generan ningún coste.",
-        "skippedOrBlockedExplanation": "Los objetivos omitidos o bloqueados han finalizado. Consulta el motivo en cada objetivo."
+        "resultNotConfirmed": "Resultado sin confirmar",
+        "viewCheckLog": "Ver registro de comprobaciones",
+        "unconfirmedPosition": "No se guardó ninguna posición confirmada para las comprobaciones afectadas. Haría falta otra comprobación para buscar una nueva posición.",
+        "unconfirmedResults": "{count, plural, one {No pudimos confirmar el resultado del proveedor para una comprobación. No se repitió para evitar duplicar el consumo.} other {No pudimos confirmar los resultados del proveedor para varias comprobaciones. No se repitieron para evitar duplicar el consumo.}}"
       },
       "table": {
         "actual": "real",
@@ -333,7 +337,7 @@
         "providerTransient": "El proveedor no está disponible temporalmente.",
         "providerUnknown": "El proveedor no ha podido completar esta comprobación.",
         "skippedBeforeStart": "Omitido antes de empezar",
-        "sendUnconfirmed": "Resultado sin confirmar; no se reintentó para evitar un consumo duplicado.",
+        "sendUnconfirmed": "Sin reintento para evitar duplicar el consumo.",
         "stoppedAfterStart": "Detenido después de empezar",
         "providerCapacityUnavailable": "Las comprobaciones no están disponibles temporalmente para este proveedor. No se te ha cobrado. Inténtalo más tarde o conecta tus propias claves del proveedor.",
         "costNotRecorded": "Coste no registrado",
@@ -347,7 +351,7 @@
       "operations": "Operaciones",
       "usageNotRecorded": "Sin registrar",
       "estimatedOperations": "estimación: {count}",
-      "skippedOrBlocked": "Omitidos o bloqueados",
+      "needsReview": "Por revisar",
       "retryReview": {
         "title": "Revisar comprobaciones aplazadas",
         "cancel": "Cancelar",

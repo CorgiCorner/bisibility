@@ -1,4 +1,5 @@
 import { makePublicId } from "@/lib/db/public-id";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ scope: vi.fn(), find: vi.fn(), check: vi.fn(), page: vi.fn() }));
@@ -76,4 +77,16 @@ it("allows a manager to check either supported own-key provider", async () => {
       }),
     }),
   );
+});
+
+it("retains the activation reason in the manual check action result", async () => {
+  mocks.scope.mockResolvedValue({ id: "authorized-project", publicId: projectId });
+  mocks.find.mockResolvedValue({ id: "connection" });
+  mocks.check.mockRejectedValueOnce(
+    new OperationAccessDeniedError({ reason: "activation_required" }),
+  );
+  await expect(checkProviderRecoveryAccount({ projectId, connectionId })).resolves.toMatchObject({
+    accountState: "unknown",
+    reason: "activation_required",
+  });
 });

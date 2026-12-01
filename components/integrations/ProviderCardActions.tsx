@@ -21,6 +21,8 @@ type Props = {
   provider: IntegrationProviderData;
   readOnly: boolean;
   showSync: boolean;
+  /** Set after an activation refusal; the same sync would be refused again. */
+  syncBlocked?: boolean;
   syncPending: boolean;
   testPending: boolean;
 };
@@ -55,7 +57,7 @@ export function ProviderCardActions(props: Readonly<Props>) {
       {props.showSync ? (
         <ProjectReadOnlyTooltip className="inline-flex">
           <Button
-            disabled={readOnly || syncPending}
+            disabled={readOnly || syncPending || props.syncBlocked === true}
             onClick={() => void props.onSync()}
             size="sm"
             style={outlineActionStyle}

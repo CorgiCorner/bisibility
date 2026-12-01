@@ -1,5 +1,6 @@
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderLookupSignal } from "@/lib/provider-lookups/lookup-failure";
+import { AI_ACCESS_REFUSED } from "@/lib/providers/ai-access";
 import { ProviderCallError } from "@/lib/providers/call-error";
 import {
   DeploymentAdmissionExhaustedError,
@@ -23,12 +24,16 @@ export function researchFailure(error: unknown, dispatched: boolean) {
     reason = error.reason === "balance" ? "credits_exhausted" : "budget_exhausted";
   else if (isOperationAccessDeniedError(error)) reason = "operation_unavailable";
   else if (error instanceof AiDeadlineError) reason = "deadline_reached";
+  else if (error instanceof ProviderCallError && error.code === AI_ACCESS_REFUSED)
+    reason = AI_ACCESS_REFUSED;
   return {
     costCents: measured ? cost : 0,
     costStatus,
     message:
       costStatus === "unknown"
         ? "Provider request failed or usage is uncertain. Review provider usage before retrying."
-        : `Analysis stopped: ${reason}. Partial results and confirmed costs are preserved.`,
+        : reason === AI_ACCESS_REFUSED && error instanceof Error
+          ? error.message
+          : `Analysis stopped: ${reason}. Partial results and confirmed costs are preserved.`,
   };
 }

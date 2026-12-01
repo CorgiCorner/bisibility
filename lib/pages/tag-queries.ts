@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { getStoredSitemapRead } from "./sitemap-read";
+import { sitemapPageSourceJoin } from "./sitemap-sql";
 import { pageBucketSql, snapshotStatusCtes } from "./status-sql";
 import type { TagPageRuleKind } from "./tag-pattern";
 import { tagPageRuleKinds } from "./tag-pattern";
@@ -72,11 +73,7 @@ export async function getProjectPageTagView(projectId: string): Promise<ProjectP
       LEFT JOIN "tag_page_rules" rule ON rule."tagId" = tag.id
       LEFT JOIN "page_tags" page_tag ON page_tag."tagId" = tag.id
       LEFT JOIN "project_pages" page ON page.id = page_tag."pageId"
-      LEFT JOIN LATERAL (
-        SELECT source."firstSeenAt", source."lastSeenAt"
-        FROM "project_page_sources" source
-        WHERE source."pageId" = page.id AND source.source = 'sitemap'::"ProjectPageSourceKind"
-      ) sitemap ON true
+      ${sitemapPageSourceJoin}
       WHERE tag."projectId" = ${projectId}
       GROUP BY tag.id, rule.id
       HAVING COUNT(page_tag.id) > 0 OR rule.id IS NOT NULL

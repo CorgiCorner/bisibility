@@ -88,4 +88,21 @@ describe("MarketsPage", () => {
       }),
     );
   });
+
+  it.each([
+    ["viewer", "active"],
+    ["owner", "migration_hold"],
+  ])("keeps the creation sheet closed for %s with write mode %s", async (role, writeMode) => {
+    mocks.requireReadableProject.mockResolvedValue({
+      actor: { memberships: [{ projectId: "project_1", role }] },
+      project: { id: "project_1", writeMode },
+    });
+    render(
+      await MarketsPage({
+        params: Promise.resolve({ project: "prj_1" }),
+        searchParams: Promise.resolve({ "new-market": "1" }),
+      }),
+    );
+    expect(mocks.props).toMatchObject({ canCreateMarket: false, openNewMarket: false });
+  });
 });

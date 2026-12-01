@@ -6,14 +6,16 @@ Import and construction perform no I/O. Call `probe(context)` explicitly, then
 catalog for the exact account and credential hash is required. Listing proves
 metadata access only. This package adds no registry entry or activation.
 
-Only exact `openai/gpt-5.2` is curated. Metadata must confirm text input/output,
+Curated models are `openai/gpt-6-luna`, `google/gemini-4-hydrogen` and
+`deepseek/deepseek-v4.1-flash-1017`. Metadata must confirm text input/output,
 the token control and a positive output limit. Temperature also requires metadata
 support. Offline fixtures verify parsing and request construction; they are not
 evidence of live compatibility or entitlement. Model variants, aliases and other
-catalog entries are excluded. Add exact candidates through reviewed fixtures.
+catalog entries are excluded. For Luna the returned model can also match its
+[documented snapshot](https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints).
 
 Requests use `stream: false`, `max_completion_tokens`, the validated, trimmed
-prompt, and a language system message. Routing is pinned to `openai` with both `only` and `order`,
+prompt, and a language system message. Routing pins the model's provider with both `only` and `order`,
 `allow_fallbacks: false` and `require_parameters: true`. Actual identities come
 from response fields, including explicitly selected routing metadata, never from
 the request or an unselected endpoint. Policy: unreported identity stays null;

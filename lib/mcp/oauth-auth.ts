@@ -15,7 +15,7 @@ import {
   requestFailureContext,
   setRequestFailureStage,
 } from "@/lib/observability/request-failure";
-import { verifyAccessToken } from "better-auth/oauth2";
+import { verifyBearerToken } from "better-auth/oauth2";
 import { APIError } from "better-call";
 
 type OAuthAuthentication = { auth: PersonalTokenAuth } | { response: Response };
@@ -77,9 +77,9 @@ export async function authenticateMcpOAuthRequest(req: Request): Promise<OAuthAu
 
   setRequestFailureStage("oauth_verify");
   const verificationOptions = oauthVerificationOptions();
-  let payload: Awaited<ReturnType<typeof verifyAccessToken>>;
+  let payload: Awaited<ReturnType<typeof verifyBearerToken>>;
   try {
-    payload = await awaitWithSignal(() => verifyAccessToken(rawToken, verificationOptions), signal);
+    payload = await awaitWithSignal(() => verifyBearerToken(rawToken, verificationOptions), signal);
   } catch (error) {
     signal?.throwIfAborted();
     if (error instanceof APIError && (error.statusCode === 401 || error.statusCode === 403)) {

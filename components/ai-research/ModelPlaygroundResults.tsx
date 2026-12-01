@@ -120,7 +120,7 @@ export function ModelPlaygroundResults({
       >
         <ModelPlaygroundViewTabs value={view} onChange={setView} />
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex min-w-0 flex-wrap items-center gap-2"
           role="toolbar"
           aria-label={t("modelPlayground.viewLabel")}
         >
@@ -177,7 +177,9 @@ export function ModelPlaygroundResults({
               </Button>
             </span>
           </Tooltip>
-          <ModelPlaygroundHistoryButton projectId={projectId} outline={Boolean(draftCards)} />
+          <div className="ml-auto shrink-0">
+            <ModelPlaygroundHistoryButton projectId={projectId} />
+          </div>
         </div>
       </div>
       {setupState}

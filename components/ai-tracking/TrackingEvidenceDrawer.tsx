@@ -1,15 +1,18 @@
 "use client";
 import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine";
+import { useDeploymentMode } from "@/components/shell/DeploymentModeProvider";
 import { AppDrawer } from "@/components/ui/AppDrawer";
 import { PillBadge } from "@/components/ui/Pill";
 import { trackingSourceLabel } from "@/lib/ai-tracking/projections/trends";
 import type { TrackingSampleRow } from "@/lib/ai-tracking/projections/workspace";
+import { aiAccessRefusedProviderStatus } from "@/lib/providers/ai-access";
 import { useTranslations } from "next-intl";
 export function TrackingEvidenceDrawer({
   sample,
   onClose,
 }: Readonly<{ sample: TrackingSampleRow | null; onClose: () => void }>) {
   const t = useTranslations("projectAiTracking");
+  const deploymentMode = useDeploymentMode();
   const evidence = sample?.evidence;
   return (
     <AppDrawer
@@ -27,6 +30,13 @@ export function TrackingEvidenceDrawer({
             <PillBadge>{trackingSourceLabel[sample.source]}</PillBadge>
             <PillBadge>{evidence?.recordedSource ?? t("unknownFreshness")}</PillBadge>
           </div>
+          {aiAccessRefusedProviderStatus(evidence?.providerStatus) ? (
+            <p role="alert" className="m-0 text-sm text-red-text">
+              {deploymentMode === "cloud"
+                ? t("providerAiAccessCloud")
+                : t("providerAiAccessSelfHost")}
+            </p>
+          ) : null}
           <div>
             <p className="text-xs font-mono uppercase text-fg-muted">
               Exact prompt · {sample.promptRevisionId}

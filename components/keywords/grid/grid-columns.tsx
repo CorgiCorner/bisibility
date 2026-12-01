@@ -115,18 +115,7 @@ export function keywordColumns(
       id: "keyword",
       meta: { flex: 1.55, lockVisible: true, pin: "left", title: labels.keyword },
       minSize: 160,
-      size: 300,
-    },
-    {
-      accessorFn: (row) => scheduleRowSortValue(scheduleTargetsForRow(row)),
-      cell: ({ row }) => (
-        <ScheduleCell projectRef={projectRef} targets={scheduleTargetsForRow(row.original)} />
-      ),
-      header: labels.schedule,
-      id: "frequency",
-      meta: { title: labels.schedule },
-      minSize: 148,
-      size: 148,
+      size: 264,
     },
     {
       accessorFn: (row) => keywordRankView(row).currentPosition,
@@ -134,8 +123,8 @@ export function keywordColumns(
       header: labels.positionShort,
       id: "position",
       meta: { align: "end", title: labels.position },
-      minSize: 220,
-      size: 220,
+      minSize: 104,
+      size: 132,
     },
     {
       accessorFn: keywordRankMovement,
@@ -144,36 +133,7 @@ export function keywordColumns(
       id: "change",
       meta: { align: "end", title: labels.change },
       minSize: 92,
-      size: 92,
-    },
-    {
-      accessorFn: (row) => row.location.displayName,
-      cell: ({ row }) => <MarketLocationCell row={row.original} />,
-      header: labels.location,
-      id: "location",
-      meta: { flex: 0.9, title: labels.location },
-      minSize: 220,
-      size: 220,
-    },
-    {
-      accessorFn: (row) => row.volume,
-      cell: ({ row }) => <MarketVolumeCell row={row.original} />,
-      header: labels.volume,
-      id: "volume",
-      meta: { align: "end", title: labels.volume },
-      minSize: 96,
-      size: 96,
-      sortDescFirst: true,
-    },
-    {
-      accessorFn: (row) =>
-        marketGridParent(row)?.aggregate.difficulty === "mixed" ? null : row.difficulty,
-      cell: ({ row }) => <MarketDifficultyCell row={row.original} />,
-      header: labels.difficulty,
-      id: "difficulty",
-      meta: { align: "end", title: labels.difficulty },
-      minSize: 104,
-      size: 104,
+      size: 112,
     },
     {
       accessorFn: (row) => keywordRankView(row).currentPosition,
@@ -186,22 +146,25 @@ export function keywordColumns(
       minSize: 120,
       size: 120,
     },
-    ...researchColumns(labels, projectRef),
-    ...trafficColumns(labels),
     {
-      accessorFn: (row) => row.lastCheckAt,
-      cell: ({ row }) => (
-        <KeywordRecordedCheckCell
-          row={row.original}
-          pending={pendingCheckIds.has(row.original.id)}
-          compact
-        />
-      ),
-      header: labels.lastChecked,
-      id: "lastChecked",
-      meta: { title: labels.lastChecked },
-      minSize: 152,
-      size: 152,
+      accessorFn: (row) => row.volume,
+      cell: ({ row }) => <MarketVolumeCell row={row.original} />,
+      header: labels.volume,
+      id: "volume",
+      meta: { align: "end", title: labels.volume },
+      minSize: 96,
+      size: 108,
+      sortDescFirst: true,
+    },
+    {
+      accessorFn: (row) =>
+        marketGridParent(row)?.aggregate.difficulty === "mixed" ? null : row.difficulty,
+      cell: ({ row }) => <MarketDifficultyCell row={row.original} />,
+      header: labels.difficulty,
+      id: "difficulty",
+      meta: { align: "end", title: labels.difficulty },
+      minSize: 104,
+      size: 128,
     },
     {
       accessorFn: (row) => [row.targetUrl, row.rankingUrl].filter(Boolean).join(" "),
@@ -211,6 +174,25 @@ export function keywordColumns(
       meta: { flex: 1.35, title: labels.targetAndRanking },
       minSize: 300,
       size: 300,
+    },
+    {
+      accessorFn: (row) => row.location.displayName,
+      cell: ({ row }) => <MarketLocationCell row={row.original} />,
+      header: labels.location,
+      id: "location",
+      meta: { flex: 0.9, title: labels.location },
+      minSize: 220,
+      size: 220,
+    },
+    ...trafficColumns(labels),
+    {
+      accessorFn: (row) => row.intent,
+      cell: ({ row }) => <MetadataChip value={row.original.intent} />,
+      header: labels.intent,
+      id: "intent",
+      meta: { title: labels.intent },
+      minSize: 132,
+      size: 132,
     },
     {
       accessorFn: (row) => row.tags.join(", "),
@@ -230,14 +212,32 @@ export function keywordColumns(
       minSize: 132,
       size: 132,
     },
+    ...researchColumns(labels, projectRef),
     {
-      accessorFn: (row) => row.intent,
-      cell: ({ row }) => <MetadataChip value={row.original.intent} />,
-      header: labels.intent,
-      id: "intent",
-      meta: { title: labels.intent },
-      minSize: 132,
-      size: 132,
+      accessorFn: (row) => scheduleRowSortValue(scheduleTargetsForRow(row)),
+      cell: ({ row }) => (
+        <ScheduleCell projectRef={projectRef} targets={scheduleTargetsForRow(row.original)} />
+      ),
+      header: labels.schedule,
+      id: "frequency",
+      meta: { title: labels.schedule },
+      minSize: 148,
+      size: 148,
+    },
+    {
+      accessorFn: (row) => row.lastCheckAt,
+      cell: ({ row }) => (
+        <KeywordRecordedCheckCell
+          row={row.original}
+          pending={pendingCheckIds.has(row.original.id)}
+          compact
+        />
+      ),
+      header: labels.lastChecked,
+      id: "lastChecked",
+      meta: { title: labels.lastChecked },
+      minSize: 152,
+      size: 152,
     },
     rowActionsColumn(actions, projectRef, pendingCheckIds, detailHref),
   ];

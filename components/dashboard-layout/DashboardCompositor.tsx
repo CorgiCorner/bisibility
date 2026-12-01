@@ -36,7 +36,13 @@ export function DashboardCompositor({
       <section
         key={id}
         aria-label={t(`shell.${id}`)}
-        className={id === "health" || id === "budget" ? "w-full min-w-0 basis-full" : ""}
+        className={
+          id === "health" || id === "budget"
+            ? "w-full min-w-0 basis-full"
+            : id === "coverage"
+              ? "min-w-0 max-w-full has-[[data-slot=card]]:basis-full"
+              : undefined
+        }
         data-dashboard-shell={id}
       >
         {composition.authorized && shell[id] != null && shell[id] !== false ? (

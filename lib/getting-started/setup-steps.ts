@@ -40,6 +40,11 @@ export type SetupStepState =
 
 export type SetupContext = {
   completedCheckCount: number;
+  completionDetails?: {
+    firstKeyword?: string;
+    rankingSource?: SetupResultSummary;
+    trackedCompetitor?: SetupResultSummary;
+  };
   competitorSetupOutcome: "confirmed" | "skipped" | null;
   competitorSuggestions: CompetitorSuggestionEvidence[];
   inFlightBatch: {
@@ -57,6 +62,54 @@ export type SetupContext = {
   providerExists: boolean;
   schedule: { mode: "manual" } | { mode: "scheduled"; nextRunAt: Date; timezone: string };
 };
+
+type SetupResultSummary = { label: string; count: number };
+type SetupResultKind = "competitors" | "keywords" | "sources";
+
+export type SetupCompletionResult =
+  | {
+      label: string;
+      additional?: { count: number; kind: SetupResultKind };
+    }
+  | { completedChecks: number };
+
+function summarizeResult(
+  label: string | undefined,
+  count: number,
+  kind: SetupResultKind,
+): SetupCompletionResult | undefined {
+  if (!label) return;
+  return count > 1 ? { label, additional: { count: count - 1, kind } } : { label };
+}
+
+function setupCompletionResult(
+  ctx: SetupContext,
+  id: SetupStepId,
+  state: SetupStepState,
+): SetupCompletionResult | undefined {
+  if (state.family !== "done") return;
+  const details = ctx.completionDetails;
+  switch (id) {
+    case "create_project":
+      return ctx.project.name ? { label: ctx.project.name } : undefined;
+    case "connect_source":
+      return details?.rankingSource
+        ? summarizeResult(details.rankingSource.label, details.rankingSource.count, "sources")
+        : undefined;
+    case "add_keywords":
+      return summarizeResult(details?.firstKeyword, ctx.keywordCount, "keywords");
+    case "first_check":
+      return { completedChecks: ctx.completedCheckCount };
+    case "confirm_competitors":
+      return details?.trackedCompetitor
+        ? summarizeResult(
+            details.trackedCompetitor.label,
+            details.trackedCompetitor.count,
+            "competitors",
+          )
+        : undefined;
+  }
+}
 
 export type StepDefinition = {
   id: SetupStepId;
@@ -145,6 +198,23 @@ export type ResolvedSetupStep = {
   definition: StepDefinition;
   state: SetupStepState;
 };
+
+export type SetupChecklistStep = {
+  definition: Pick<StepDefinition, "id" | "videoRef">;
+  result: SetupCompletionResult | undefined;
+  state: SetupStepState;
+};
+
+export function setupChecklistSteps(
+  ctx: SetupContext,
+  steps: readonly ResolvedSetupStep[],
+): SetupChecklistStep[] {
+  return steps.map(({ definition: { id, videoRef }, state }) => ({
+    definition: { id, videoRef },
+    result: setupCompletionResult(ctx, id, state),
+    state,
+  }));
+}
 
 export function isStepSettled(state: SetupStepState): boolean {
   return state.family === "done" || state.family === "skipped";

@@ -1,11 +1,14 @@
 import "server-only";
+import { prisma } from "@/lib/db/prisma";
 import type { WorkerDefinitionSession } from "@/lib/measurement-definitions/worker-session";
-import { createProviderRequestAttribution } from "@/lib/provider-usage/tag";
+import { createProviderRequestAttribution, providerTagForRead } from "@/lib/provider-usage/tag";
+import { settledQueuedCustomerPrice } from "@/lib/providers/execution-extension";
 import { serpRankLocation } from "@/lib/serp/location";
 import { locationForProvider } from "./fallback-location";
 import { queuedBatchAttribution } from "./queued-attribution";
 import { queuedBillingUnits } from "./queued-pricing";
 import { queuedRequestCosts } from "./queued-request-costs";
+import { queuedSecondReadRemainder } from "./queued-second-read-consent";
 import type { claimQueuedSubmission } from "./queued-submit-claim";
 import { queuedRankPaymentLimit } from "./runs/payment-queued";
 
@@ -18,15 +21,19 @@ export async function submissionTasks(
   if (!batch.connection) throw new Error("Queued provider connection is unavailable");
   const costs = await queuedRequestCosts(
     batch.connection,
-    batch.tasks.map((task) => ({
-      keyword: requiredRequest(definitions, task.id).keyword,
-      depth: requiredRequest(definitions, task.id).depth,
-    })),
+    batch.tasks.map((task) => {
+      const original = requiredBinding(definitions, task.id);
+      return {
+        keyword: original.request.keyword,
+        depth: original.request.depth,
+        restoreAlteredSerpResults: original.restoreAlteredSerpResults,
+      };
+    }),
     batch.priority === "normal" ? "normal" : "high",
   );
   return Promise.all(
     batch.tasks.map(async (task, index) => {
-      const request = requiredRequest(definitions, task.id);
+      const { request, restoreAlteredSerpResults } = requiredBinding(definitions, task.id);
       const attribution = await createProviderRequestAttribution(
         {
           correlationId: task.id,
@@ -38,8 +45,12 @@ export async function submissionTasks(
         origin.credential,
         batch.connection?.credentialSource === "hosted" ? "hosted" : undefined,
       );
+      const tag = task.readOrdinal === 2 ? providerTagForRead(attribution.tag, 2) : attribution.tag;
       return {
-        maxCostCents: await queuedRankPaymentLimit(task.rankCheckId),
+        maxCostCents:
+          task.readOrdinal === 2
+            ? await remainingReadCap(task, costs[index].toFixed(4))
+            : await queuedRankPaymentLimit(task.rankCheckId),
         estimate: {
           cents: costs[index].toFixed(4),
           units: String(queuedBillingUnits(request.depth)),
@@ -56,19 +67,43 @@ export async function submissionTasks(
           request.location.kind === "city",
         ),
         stopOnMatch: request.stopOnMatch,
-        attribution,
-        tag: attribution.tag,
+        restoreAlteredSerpResults,
+        attribution: { ...attribution, tag },
+        tag,
       };
     }),
   );
 }
 
-function requiredRequest(
+/** This check's own remainder, and only when it pays for the whole repeat. */
+async function remainingReadCap(
+  task: { firstReadTaskId: string | null; rankCheckId: string },
+  quoteCents: string,
+) {
+  if (!task.firstReadTaskId) return "0";
+  const first = await prisma.queuedRankCheckTask.findUnique({
+    select: { costCents: true },
+    where: { id: task.firstReadTaskId },
+  });
+  const left = await queuedSecondReadRemainder(
+    task.rankCheckId,
+    task.firstReadTaskId,
+    first?.costCents ?? null,
+    quoteCents,
+    settledQueuedCustomerPrice,
+  );
+  return left ? left.toFixed() : "0";
+}
+
+function requiredBinding(
   definitions: ReadonlyMap<string, WorkerDefinitionSession>,
   taskId: string,
 ) {
-  const request = definitions.get(taskId)?.binding.request;
-  if (!request || request.providerId !== "dataforseo")
+  const binding = definitions.get(taskId)?.binding;
+  if (binding?.request.providerId !== "dataforseo")
     throw new Error("Original queued request is unavailable.");
-  return request;
+  return {
+    request: binding.request,
+    restoreAlteredSerpResults: binding.source.policy.restoreAlteredSerpResults !== false,
+  };
 }

@@ -73,7 +73,8 @@ export function useAiResearchCatalogRefresh({
     });
   }
   function refreshCatalog(force = false) {
-    if (noticeReason === "no_source" || inFlight.current) return;
+    if (noticeReason === "no_source" || noticeReason === "activation_required" || inFlight.current)
+      return;
     const current = held;
     if (!force) {
       if (initialError || !current || !researchCatalogNeedsRefresh(current, Date.now())) return;

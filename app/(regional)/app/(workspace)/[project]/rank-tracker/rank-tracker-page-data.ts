@@ -49,6 +49,7 @@ export async function resolveRankTrackerPageQuery(projectRef: string, params: Ne
     query: context.state,
     status: context.status,
     explicitGrouping: context.explicitGrouping,
+    activeMarketCount: context.activeMarketCount,
     malformedDevice: false,
     staleView: context.status === "unavailable_view",
     personalPreferences: {
@@ -69,13 +70,14 @@ export async function resolveRankTrackerPageQuery(projectRef: string, params: Ne
 export async function loadRankTrackerPageList(
   projectRef: string,
   query: RankTrackerQueryState,
-  projectMarkets: readonly { id: string; status: "active" | "paused" }[],
+  activeMarketCount: number,
   options: { explicitGrouping?: boolean; report?: RankTrackerReportOptions } = {},
 ): Promise<RankTrackerPageList> {
-  // The visible registry includes paused markets and excludes archived markets.
   const effectiveQuery = {
     ...query,
-    grouped: options.explicitGrouping ? query.grouped : projectMarkets.length > 1,
+    grouped:
+      query.lens.locationId === null &&
+      (options.explicitGrouping ? query.grouped : activeMarketCount > 1),
   };
   const time = resolveRankTrackerReportTime(rankTrackerScope(effectiveQuery));
   const report =

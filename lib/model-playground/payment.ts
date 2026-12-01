@@ -89,7 +89,8 @@ export type ModelAdmissionReason =
   | "budget_changed"
   | "budget_exhausted"
   | "budget_unavailable"
-  | "access_denied";
+  | "access_denied"
+  | "activation_required";
 
 /** Multiset identity: settings are hashed whole, including future workspace selection. */
 export function modelContentHash(input: ModelPlaygroundInput) {

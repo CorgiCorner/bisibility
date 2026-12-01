@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
   event: vi.fn(),
 }));
 vi.mock("@/lib/analytics/request-usage-delivery", () => ({ queueRequestUsageEvent: mocks.event }));
+const connectionUse = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks }));
 vi.mock("./credentials", () => ({ resolveDomainRatingCredentials: mocks.credentials }));
 vi.mock("@/lib/providers/rate-limit", () => ({ consumeProviderLimit: mocks.gate }));

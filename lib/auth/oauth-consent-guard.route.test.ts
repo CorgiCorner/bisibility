@@ -31,8 +31,8 @@ function testAuth() {
         allowDynamicClientRegistration: true,
         allowUnauthenticatedClientRegistration: true,
         scopes: ["openid", "read", "write", "admin", "tokens:write"],
-        validAudiences: [resource],
-        silenceWarnings: { oauthAuthServerConfig: true, openidConfig: true },
+        resources: [resource],
+        clientRegistrationDefaultResources: [resource],
       }),
       oauthConsentGuard(),
     ],
@@ -73,7 +73,7 @@ describe("OAuth consent POST scope enforcement", () => {
         grant_types: ["authorization_code", "refresh_token"],
         response_types: ["code"],
       });
-      expect(registered.status).toBe(200);
+      expect(registered.status).toBe(201);
       const client = (await registered.json()) as { client_id: string };
       mocks.getPolicy.mockResolvedValue({ name, redirectUris: [redirectUri] });
       mocks.getClient.mockResolvedValue({

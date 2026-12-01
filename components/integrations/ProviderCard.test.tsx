@@ -1,3 +1,4 @@
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
 import { renderWithIntegrationMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { ProviderActionHandlers } from "@/lib/integrations/types";
@@ -362,6 +363,101 @@ describe("ProviderCard", () => {
       "Keyword traffic sync finished. 12 keyword and 4 page snapshots updated.",
     );
     expect(actions.syncProjectTraffic).toHaveBeenCalledWith({ projectId: "prj_1" });
+  });
+
+  function refusedSyncActions() {
+    return {
+      connectProvider: vi.fn(async () => undefined),
+      disconnectProvider: vi.fn(async () => undefined),
+      syncProjectTraffic: vi.fn(async () => ({
+        connections: 0,
+        keywordSnapshots: 0,
+        pageSnapshots: 0,
+        refusal: {
+          message: "Activate a paid plan to run this action.",
+          reason: "activation_required" as const,
+        },
+        runs: [],
+      })),
+      testProviderConnection: vi.fn(async () => ({ message: "ok", ok: true })),
+      updateProviderCost: vi.fn(async () => undefined),
+      updateProviderSettings: vi.fn(async () => undefined),
+    } satisfies ProviderActionHandlers;
+  }
+  const refusedSyncCopy =
+    "Syncing traffic needs a paid plan. Activate a paid plan to sync it. Data already imported stays available.";
+
+  it("asks for a paid plan in the catalog language and does not offer the refused sync again", async () => {
+    const actions = refusedSyncActions();
+    const provider = {
+      ...integrationCategories[1].providers[0],
+      consumerStatuses: {
+        searchModule: { state: "first_view_ready" as const, summary: "First view ready" },
+        trafficEnrichment: { state: "ready" as const, summary: "Ready" },
+      },
+      enabled: true,
+    };
+
+    render(
+      <ActivationLinkProvider href="/app/activate?project=prj_1" label="Activate a plan">
+        <ProviderCard
+          actions={actions}
+          canManageProviders
+          canUpdateProject
+          projectId="prj_1"
+          provider={provider}
+        />
+      </ActivationLinkProvider>,
+    );
+    expect(screen.queryByTestId("activation-action")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Sync keyword traffic" }));
+
+    await waitFor(() => expect(screen.getByText(refusedSyncCopy)).toBeInTheDocument());
+    expect(screen.queryByText("Activate a paid plan to run this action.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Sync keyword traffic" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Activate a plan" })).toHaveAttribute(
+      "href",
+      "/app/activate?project=prj_1",
+    );
+  });
+
+  it("leads a refused footer sync to activation", async () => {
+    const actions = refusedSyncActions();
+    const provider = { ...integrationCategories[1].providers[0], enabled: true };
+    render(
+      <ActivationLinkProvider href="/app/activate?project=prj_1" label="Activate a plan">
+        <ProviderCard
+          actions={actions}
+          canManageProviders
+          canUpdateProject
+          projectId="prj_1"
+          provider={provider}
+        />
+      </ActivationLinkProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
+
+    await waitFor(() => expect(screen.getByText(refusedSyncCopy)).toBeInTheDocument());
+    expect(screen.getByRole("link", { name: "Activate a plan" })).toHaveAttribute(
+      "href",
+      "/app/activate?project=prj_1",
+    );
+  });
+
+  it("shows no activation action for a refused sync where no activation surface exists", async () => {
+    const provider = { ...integrationCategories[1].providers[0], enabled: true };
+    render(
+      <ProviderCard
+        actions={refusedSyncActions()}
+        canManageProviders
+        canUpdateProject
+        projectId="prj_1"
+        provider={provider}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
+    await waitFor(() => expect(screen.getByText(refusedSyncCopy)).toBeInTheDocument());
+    expect(screen.queryByTestId("activation-action")).not.toBeInTheDocument();
   });
 
   it("runs only traffic sync from the Traffic enrichment row", async () => {

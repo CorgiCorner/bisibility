@@ -33,7 +33,8 @@ type AuditRow = SiteAuditPage & { id: string };
 export function SiteAuditResults({
   result,
   showPartial = true,
-}: Readonly<{ result: SiteAuditResult; showPartial?: boolean }>) {
+  showCoverage = true,
+}: Readonly<{ result: SiteAuditResult; showPartial?: boolean; showCoverage?: boolean }>) {
   const t = useTranslations("projectSiteAudit");
   const [sorting, setSorting] = useState<DataTableSort | null>(null);
   const [selectedPage, setSelectedPage] = useState<SiteAuditPage | null>(null);
@@ -150,14 +151,16 @@ export function SiteAuditResults({
   ];
   return (
     <div className="grid min-w-0 gap-4">
-      <SummaryStrip
-        className="border border-border"
-        sentence={t(coverage.unavailable ? "unavailableSummary" : "summary", {
-          ...result.summary,
-          ...coverage,
-        })}
-        tone={result.summary.errors ? "dropped" : "steady"}
-      />
+      {showCoverage ? (
+        <SummaryStrip
+          className="border border-border"
+          sentence={t(coverage.unavailable ? "unavailableSummary" : "summary", {
+            ...result.summary,
+            ...coverage,
+          })}
+          tone={result.summary.errors ? "dropped" : "steady"}
+        />
+      ) : null}
       {showPartial && result.state === "partial" ? (
         <p className="m-0 text-[13px] text-fg-muted" role="status">
           {result.stopReason === "finished"
@@ -170,6 +173,7 @@ export function SiteAuditResults({
         <DataTable<AuditRow>
           ariaLabel={t("urlIssues")}
           bordered={false}
+          className="[&_[role=row]>:first-child]:pl-4 [&_[role=row]>:last-child]:pr-4"
           columns={columns}
           density="comfortable"
           id="site-audit-results"

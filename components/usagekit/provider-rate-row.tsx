@@ -3,6 +3,7 @@ import { Button } from "@/components/usagekit/primitives/button";
 import { Input } from "@/components/usagekit/primitives/input";
 import { Label } from "@/components/usagekit/primitives/label";
 import type { ProviderRateLabels } from "@/components/usagekit/provider-rate-labels";
+import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 
 export type { ProviderRateLabels } from "@/components/usagekit/provider-rate-labels";
 export { providerRateLabels } from "@/components/usagekit/provider-rate-labels";
@@ -41,8 +42,10 @@ const known = (price: Figure): price is Exclude<Figure, "unavailable"> =>
   price !== "unavailable" && price.certainty !== "unknown";
 /** Usagekit money is USD cents, so it reads and edits as dollars; other units stay native. */
 const isMoney = (unit: string) => unit === "cents" || unit === "customer_cents";
-function priceText(price: Figure) {
+function priceText(price: Figure, locale: string, platform: boolean) {
   if (!known(price)) return null;
+  if (price.unit === "customer_cents" || (platform && price.unit === "cents"))
+    return formatCreditPrice(centsToCreditMillis(price.text), locale);
   return isMoney(price.unit) ? (usdText(price.text) ?? price.text) : `${price.text} ${price.unit}`;
 }
 function sourceLabel(source: RateSource, labels: ProviderRateLabels) {
@@ -55,6 +58,7 @@ export function ProviderRateRow({
   action,
   labels,
   feedback,
+  locale = "en",
 }: {
   connection: ProviderConnection;
   rate: ProviderRate;
@@ -62,8 +66,10 @@ export function ProviderRateRow({
   action: ProviderAction;
   labels: ProviderRateLabels;
   feedback: ProviderFeedbackLabels;
+  locale?: string;
 }) {
   const id = useId();
+  const platform = rate.fundingSource === "platform";
   const money = isMoney(rate.priceUnit);
   // Drafts and pending prices read in the unit the form edits.
   const editText = (native: string) => (money ? (usdInput(native) ?? native) : native);
@@ -118,7 +124,7 @@ export function ProviderRateRow({
       rates: [{ rateId: rate.id, price }],
     });
   };
-  const current = evidence ? priceText(evidence.price) : null;
+  const current = evidence ? priceText(evidence.price, locale, platform) : null;
   // Only a manual rate can be cleared, and only then does its fallback matter.
   const fallback = evidence?.provenance.source === "manual" ? evidence.fallback : undefined;
   const manual = evidence?.provenance.source === "manual";
@@ -134,7 +140,7 @@ export function ProviderRateRow({
         <p className="text-sm font-semibold">{rate.label}</p>
         {evidence && evidence.price !== "unavailable" && (
           <p className="text-sm tabular-nums">
-            {priceText(evidence.price) ?? labels.unknown} {labels.per} {rate.unit}
+            {priceText(evidence.price, locale, platform) ?? labels.unknown} {labels.per} {rate.unit}
           </p>
         )}
       </li>
@@ -182,7 +188,7 @@ export function ProviderRateRow({
                   <dt className="text-fg-muted">{labels.fallback}</dt>
                   <dd className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
                     <span className="font-medium">
-                      {priceText(fallback.price) ?? labels.notSet}
+                      {priceText(fallback.price, locale, platform) ?? labels.notSet}
                     </span>{" "}
                     <UsageStatus tone={sourceTone[fallback.provenance.source]}>
                       {sourceLabel(fallback.provenance.source, labels)}

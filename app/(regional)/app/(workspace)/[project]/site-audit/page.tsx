@@ -6,42 +6,78 @@ import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { checkSiteAuditVitalsAction } from "@/lib/actions/page-vitals";
 import {
   cancelSiteAuditAction,
-  listSiteAuditPagesAction,
+  listActiveSiteAuditsAction,
+  listSiteAuditIssuePagesAction,
+  listSiteAuditPageSliceAction,
   readSiteAuditAction,
+  readSiteAuditAllowanceAction,
+  readSiteAuditIssueOverviewAction,
+  readSiteAuditProgressAction,
+  readSiteAuditRecheckAction,
   resumeSiteAuditAction,
   runSiteAuditAction,
+  startSiteAuditRecheckAction,
 } from "@/lib/actions/site-audit";
 import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
+import { parsePublicId } from "@/lib/db/public-id-resources";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
+import { readDomainVerification, verificationResource } from "@/lib/domain-verification/service";
 import { readCoreWebVitalsCard } from "@/lib/pagespeed/read";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { trackedProjectDomain } from "@/lib/schemas/project";
-import { readSiteAuditPageLimit } from "@/lib/site-audit/budget-extension";
+import { readSiteAuditAllowance } from "@/lib/site-audit/budget-extension";
 import { listSiteAudits, readSiteAudit } from "@/lib/site-audit/service";
 import { siteAuditWorkerAvailable } from "@/lib/site-audit/worker-config";
 
 export default async function SiteAuditPage({
   params,
-}: Readonly<{ params: Promise<{ project: string }> }>) {
+  searchParams,
+}: Readonly<{
+  params: Promise<{ project: string }>;
+  searchParams: Promise<{ audit?: string | string[] }>;
+}>) {
   const { project: ref } = await params;
+  const { audit } = await searchParams;
+  const reportId =
+    typeof audit === "string" && parsePublicId(audit)?.prefix === "agr" ? audit : undefined;
   const runtime = await resolveRegionalDocumentLocale();
-  const messages = await loadCoreMessages(runtime.locale, ["shared", "projectSiteAudit"]);
   const { publicId } = await resolveProjectAccess(ref);
   const { actor, project } = await requireReadableProject(publicId);
-  const history = await listSiteAudits(project.id);
-  const initial = history[0] ? await readSiteAudit(project.id, history[0].id) : null;
-  const workerEnabled = await siteAuditWorkerAvailable();
-  const maxPages = workerEnabled ? await readSiteAuditPageLimit(project.id) : 15;
+  const [history, workerEnabled] = await Promise.all([
+    listSiteAudits(project.id),
+    siteAuditWorkerAvailable(),
+  ]);
+  const role = getProjectRole(actor, project.id);
   const canRun =
-    canProjectAction(getProjectRole(actor, project.id), "create", "project") &&
+    canProjectAction(role, "create", "project") &&
     !isProjectReadOnly(project.writeMode) &&
     trackedProjectDomain(project.domain) !== null;
-  const vitals = await readCoreWebVitalsCard({
-    domain: project.domain ?? "",
-    pages: initial?.result.pages ?? [],
-    projectId: project.id,
-  });
+  const [initial, allowance] = await Promise.all([
+    (async () => {
+      if (reportId) {
+        const linked = await readSiteAudit(project.id, reportId);
+        if (linked) return linked;
+      }
+      return history[0] ? readSiteAudit(project.id, history[0].id) : null;
+    })(),
+    workerEnabled && canRun ? readSiteAuditAllowance(project.id) : null,
+  ]);
+  const canVerify =
+    allowance?.verification === "unverified" && canProjectAction(role, "manage", "project");
+  const [verification, messages, vitals] = await Promise.all([
+    canVerify ? readDomainVerification(project.id, actor) : undefined,
+    loadCoreMessages(runtime.locale, [
+      "shared",
+      "projectSiteAudit",
+      ...(canVerify ? ["projectSettingsGeneral" as const] : []),
+    ]),
+    readCoreWebVitalsCard({
+      domain: project.domain ?? "",
+      pages: initial?.result.pages ?? [],
+      projectId: project.id,
+    }),
+  ]);
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
@@ -50,18 +86,33 @@ export default async function SiteAuditPage({
     >
       <PageContent>
         <SiteAuditWorkspace
+          key={reportId ?? publicId}
           domain={project.domain ?? ""}
           projectId={publicId}
           canRun={canRun}
           workerEnabled={workerEnabled}
-          maxPages={maxPages}
+          allowance={allowance}
+          allowanceAction={readSiteAuditAllowanceAction}
+          activeAuditsAction={listActiveSiteAuditsAction}
+          verification={
+            verification === undefined ? undefined : { initial: verificationResource(verification) }
+          }
           initial={initial}
           history={history}
           runAction={runSiteAuditAction}
           readAction={readSiteAuditAction}
+          progressAction={readSiteAuditProgressAction}
+          issueActions={{
+            overview: readSiteAuditIssueOverviewAction,
+            pages: listSiteAuditIssuePagesAction,
+            recheck: {
+              read: readSiteAuditRecheckAction,
+              start: workerEnabled && canRun ? startSiteAuditRecheckAction : undefined,
+            },
+          }}
           cancelAction={cancelSiteAuditAction}
           resumeAction={resumeSiteAuditAction}
-          pagesAction={listSiteAuditPagesAction}
+          pagesAction={listSiteAuditPageSliceAction}
           vitals={{ checkAction: checkSiteAuditVitalsAction, model: vitals }}
         />
       </PageContent>

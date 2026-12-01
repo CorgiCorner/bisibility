@@ -126,6 +126,7 @@
         "entityMatchConfirmed": "ビジネスの一致を確認しました",
         "entityMatchRejected": "ビジネスの一致を却下しました",
         "entityRematched": "ビジネスを再照合しました",
+        "alteredResultsUpdated": "改変された検索結果の設定を更新",
         "experimentalModulesUpdated": "実験的モジュールを更新",
         "firstRankCheckQueued": "初回の順位チェックをキューに追加しました",
         "inspectionBudgetUpdated": "検査予算を更新",

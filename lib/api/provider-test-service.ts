@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import {
   credentialsForProviderTest,
   restoreProviderAfterSuccessfulTest,
@@ -64,6 +65,7 @@ export async function testProviderConnection(
     });
     return result;
   } catch (error) {
+    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") throw error;
     const result = {
       message: error instanceof Error ? error.message : "Provider connection test failed.",
       ok: false,

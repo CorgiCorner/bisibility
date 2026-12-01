@@ -64,8 +64,9 @@ export function ProviderCard({
   const hasConsumerRows = Boolean(consumerStatuses);
   const testProviderConnection =
     actions?.testProviderConnection ?? (projectId ? testConnectionAction : demoTestConnection);
-  const { handleTrafficSync, syncPending, syncResult } = useProviderTrafficSync({
+  const { handleTrafficSync, syncBlocked, syncPending, syncResult } = useProviderTrafficSync({
     messages: {
+      activationRequired: t("trafficActivationRequired"),
       failed: t("trafficFailed"),
       noSource: t("trafficNoSource"),
       updated: (keywords, pages) => t("trafficUpdated", { keywords, pages }),
@@ -140,6 +141,7 @@ export function ProviderCard({
               projectRef={projectRef}
               readOnly={readOnly}
               statuses={consumerStatuses}
+              syncBlocked={syncBlocked}
               syncFailure={provider.syncFailure}
               syncPending={syncPending}
               syncResult={syncResult}
@@ -219,6 +221,7 @@ export function ProviderCard({
               provider={provider}
               readOnly={readOnly}
               showSync={canSync && canUpdateProject && !hasConsumerRows}
+              syncBlocked={syncBlocked}
               syncPending={syncPending}
               testPending={testPending}
             />

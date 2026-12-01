@@ -57,8 +57,12 @@ export async function projectBudgetStatus(
  * Project funding limits as the project's own readers see them. Meter redacts tag budgets for
  * non-administrators, but these tags belong to one project, like its group cap.
  */
-export async function projectFundingStatuses(projectId: string, now = new Date()) {
-  const { sql, budgets } = await readProjectBudgets(projectId, prisma);
+export async function projectFundingStatuses(
+  projectId: string,
+  now = new Date(),
+  client: BudgetClient = prisma,
+) {
+  const { sql, budgets } = await readProjectBudgets(projectId, client);
   return Promise.all(
     budgets
       .filter((budget) => parseProjectFundingBudgetId(budget.id)?.projectId === projectId)

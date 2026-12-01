@@ -44,15 +44,12 @@
       },
       "notices": {
         "connectProvider": "Wybierz źródło danych",
-        "failedDetail": "Nie udało się zaktualizować pozycji części słów kluczowych.",
-        "failedTitle": "Nieudane sprawdzenia z ostatnich {days} dni",
         "firstCheckDetail": "{count, plural, =0 {Dodaj słowa kluczowe, aby zacząć monitorowanie pozycji.} one {# słowo kluczowe jest gotowe do pierwszego sprawdzenia pozycji.} few {# słowa kluczowe są gotowe do pierwszego sprawdzenia pozycji.} many {# słów kluczowych jest gotowych do pierwszego sprawdzenia pozycji.} other {# słowa kluczowego jest gotowe do pierwszego sprawdzenia pozycji.}}",
         "firstCheckTitle": "Brak pozycji",
         "migrationHoldDetail": "Sprawdzenia pozycji nie ruszą, dopóki wstrzymanie na czas migracji nie zostanie zdjęte.",
         "migrationHoldTitle": "Sprawdzenia pozycji wstrzymane – trwa migracja.",
         "notRankedDetail": "Zakończone sprawdzenia nie znalazły tych domen w Top 100.",
         "notRankedTitle": "Nie znaleziono pozycji w Top 100.",
-        "reviewCheckRuns": "Przejrzyj przebiegi sprawdzeń",
         "runningDetail": "Dane o pozycjach pojawią się po zakończeniu trwających sprawdzeń.",
         "runningTitle": "Sprawdzenia pozycji są w toku.",
         "viewCheckRuns": "Zobacz przebiegi sprawdzeń"
@@ -61,12 +58,13 @@
       "scheduleMixed": "{count, plural, one {# harmonogram} few {# harmonogramy} many {# harmonogramów} other {# harmonogramu}}",
       "toolbar": {
         "addKeyword": "Dodaj słowo kluczowe",
+        "addOptions": "Opcje dodawania słów kluczowych",
+        "display": "Wygląd",
         "export": "Eksportuj",
-        "exportKeywords": "Eksportuj słowa kluczowe",
         "filters": "Filtry",
-        "import": "Importuj",
-        "importKeywords": "Importuj słowa kluczowe",
-        "importOrExport": "Import lub eksport"
+        "import": "Importuj słowa kluczowe",
+        "moreActions": "Więcej akcji tabeli",
+        "viewName": "Widok: {name}"
       }
     },
     "checks": {
@@ -309,10 +307,13 @@
       "general": "Ogólne wyniki organiczne",
       "local": "Lokalne wyniki Google",
       "ai_overviews": "Przeglądy AI",
-      "new": "Nowość",
+      "new": "nowe",
       "subject": "Firma",
-      "chooseSubject": "Wybierz przypisaną firmę",
-      "setupBusiness": "Zarządzaj firmami i przypisaniami",
+      "chooseSubject": "Wybierz firmę",
+      "setupBusiness": "Zarządzaj lokalizacjami firm",
+      "setupTitle": "Skonfiguruj firmę dla wyników lokalnych",
+      "setupDescription": "Dodaj lokalizację firmy i przypisz ją do śledzonych fraz, aby zobaczyć jej wyniki w pakiecie lokalnym.",
+      "unavailableTitle": "Wyniki lokalne są niedostępne",
       "period": "Okres porównania",
       "days": "{days} dni wcześniej",
       "asOfUtc": "Czas odczytu (UTC)",
@@ -326,8 +327,8 @@
       "snapshot": "Odczyt: {date} UTC",
       "state": {
         "ready": "Firma jest gotowa do odczytu lokalnego.",
-        "missing": "Wybierz przypisaną firmę, aby odczytać wyniki lokalne.",
-        "invalid": "Wybrana firma jest nieprawidłowa. Wybierz ją ponownie.",
+        "missing": "Wybierz firmę, aby zobaczyć jej wyniki w pakiecie lokalnym.",
+        "invalid": "Wybierz firmę ponownie.",
         "unavailable": "Wybrana firma, tożsamość lub przypisanie są niedostępne dla tego zakresu.",
         "capacity": "Zakres lokalny przekracza obsługiwany limit odczytu. Ogranicz przypisanie."
       },
@@ -362,13 +363,12 @@
       "targetTimes": "Rozwiń, aby zobaczyć daty targetów",
       "neverObserved": "Nigdy nie zaobserwowano",
       "slot": "Slot firmy",
-      "observationAttempt": "Obserwacja / ostatnia próba",
       "presence": "Obecność Local Pack",
       "attempt": {
-        "failed": "Ostatnia próba nieudana",
-        "running": "Ostatnia próba trwa",
-        "completed": "Ostatnia próba zakończona",
-        "unknown": "Nieznany stan ostatniej próby"
+        "failed": "Ostatnie sprawdzenie nie powiodło się",
+        "running": "Sprawdzanie trwa",
+        "completed": "Ostatnie sprawdzenie zakończone",
+        "unknown": "Nieznany stan ostatniego sprawdzenia"
       }
     },
     "localSummary": {
@@ -394,7 +394,7 @@
       "fresh": "Zmierzone obserwacje spełniają zachowane reguły świeżości.",
       "scope": "Aktualny zakres aktywnych przypisań. Bez zarchiwizowanych celów i wstrzymanych rynków; samo wstrzymanie sprawdzania zachowuje cel. Tylko organiczne miejsca w pakiecie lokalnym, bez Map, Local Findera oraz wyników promowanych lub niesklasyfikowanych.",
       "comparisonUnavailable": "Zmiana jest niedostępna: nie zachowano niezależnego historycznego zakresu przypisań.",
-      "definition": "Definicja pomiaru",
+      "definition": "Ustawienia sprawdzania",
       "versions": "Rewizja tożsamości: {identity}. Dopasowanie: {matcher}.",
       "state": {
         "missing": "Wybierz przypisaną lokalizację firmy, aby zobaczyć wyniki lokalne.",
@@ -445,6 +445,7 @@
       "locationCountries": "Kraje",
       "locationRegions": "Regiony i miasta",
       "locationClear": "Wyczyść wyszukiwanie lokalizacji",
+      "locationReset": "Przywróć domyślną lokalizację",
       "locationEmpty": "Brak pasujących lokalizacji",
       "locationLoading": "Wyszukiwanie lokalizacji",
       "refresh": "Odśwież",

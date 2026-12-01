@@ -20,6 +20,7 @@ import {
   resolveModelFundingConnection,
 } from "./funding-extension";
 import { ModelAdmissionRefusal } from "./payment";
+import { assertModelRequestAccess } from "./request-access";
 import type { ModelConnectionResolution } from "./runtime-contract";
 
 export type { ModelConnectionResolution } from "./runtime-contract";
@@ -105,6 +106,8 @@ export async function resolveModelConnection(
   const catalogCache = options.cache ?? cache;
   let catalog = catalogCache.get(scope);
   if (!catalog) {
+    // A cached catalog stays readable; loading a missing one is a provider request.
+    await assertModelRequestAccess(projectId);
     const gate = await consumeProviderLimit(request.providerId, { apiKey }, { projectId });
     if (!gate.success) throw new ModelAdmissionRefusal("connection_unavailable");
     const result = await adapter.probe({

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { InlineCallout, InlineCode } from "@/components/ui/InlineCallout";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import { StatusPill } from "@/components/ui/StatusPill";
+import type { CapacityFailure } from "@/lib/capacity/action";
+import { capacityActionClient } from "@/lib/capacity/action";
 import { googlePropertyOauthFailureMessage } from "@/lib/integrations/google-property-failure";
 import { defaultGoogleProperty } from "@/lib/integrations/google-property-grouping";
 import type {
@@ -24,7 +26,7 @@ type StepConnectGscCardProps = {
   completePropertySelection?: (input: {
     projectId: string;
     property: string;
-  }) => Promise<GooglePropertySelectionResult>;
+  }) => Promise<GooglePropertySelectionResult | CapacityFailure>;
   configured: boolean;
   connectedPropertyLabel?: string | null;
   googleOAuth?: GoogleOAuthSetup | null;
@@ -40,7 +42,7 @@ type StepConnectGscCardProps = {
     projectId: string;
     property: string;
     provider: "gsc";
-  }) => Promise<GooglePropertySaveResult>;
+  }) => Promise<GooglePropertySaveResult | CapacityFailure>;
 };
 
 export function StepConnectGscSetupNotice({ configured }: Readonly<{ configured: boolean }>) {
@@ -129,8 +131,14 @@ export function StepConnectGscCard({
     try {
       const result =
         selectionSource === "stored"
-          ? await saveStoredProperty?.({ projectId, property, provider: "gsc" })
-          : await completePropertySelection?.({ projectId, property });
+          ? saveStoredProperty &&
+            (await capacityActionClient(saveStoredProperty)({
+              projectId,
+              property,
+              provider: "gsc",
+            }))
+          : completePropertySelection &&
+            (await capacityActionClient(completePropertySelection)({ projectId, property }));
       if (!result) throw new Error(t("errors.selectionUnavailable"));
       if ("status" in result && result.status === "reauth_required") {
         setSetup({

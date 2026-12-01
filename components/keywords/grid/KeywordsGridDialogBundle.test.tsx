@@ -35,7 +35,6 @@ const baseProps = {
   addKeywordsAction: vi.fn(),
   canCreateKeyword: true,
   canUpdateKeyword: true,
-  checkHealth: undefined,
   closeRunChecks: vi.fn(),
   confirmRunChecks: vi.fn(),
   costContext: undefined,

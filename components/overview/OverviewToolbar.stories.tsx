@@ -1,7 +1,7 @@
-import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
-import messages from "@/messages/core/en/project-dashboard.json";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent, within } from "storybook/test";
 import { OverviewToolbar } from "./OverviewToolbar";
+import { ProjectDashboardMessages } from "./ProjectDashboardMessages";
 
 const meta = {
   args: {
@@ -22,11 +22,11 @@ const meta = {
   component: OverviewToolbar,
   decorators: [
     (Story) => (
-      <FeatureMessagesProvider locale="en" messages={messages} timeZone="UTC">
+      <ProjectDashboardMessages>
         <div className="min-h-[180px] bg-bg px-7 pt-5.5">
           <Story />
         </div>
-      </FeatureMessagesProvider>
+      </ProjectDashboardMessages>
     ),
   ],
   parameters: { nextjs: { appDirectory: true } },
@@ -37,3 +37,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const EmptyTags: Story = {
+  args: {
+    initialSelected: { ...meta.args.initialSelected, availableTags: [] },
+    placement: "inline",
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Tag" }));
+    await expect(
+      await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Create tag" }),
+    ).toHaveAttribute("href", "/app/prj_story/settings/tags?add=1");
+  },
+};

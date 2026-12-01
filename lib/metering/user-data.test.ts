@@ -15,7 +15,11 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("./read-snapshot", async () => {
   const { readProjectBudgetStatuses } = await import("./project-budget-statuses");
-  return { readProjectBudgetSnapshot: readProjectBudgetStatuses };
+  return {
+    readProjectBudgetSnapshot: readProjectBudgetStatuses,
+    // The header hosts its reads in one snapshot; without a database that is a plain call.
+    withMeteringBudgetSnapshot: (body: (tx: object) => unknown) => body({}),
+  };
 });
 vi.mock("@/lib/demo/config", () => ({ readDemoConfig: mocks.demo }));
 // These actors are never the configured demo owner, so any demo mode locks them.
@@ -31,11 +35,17 @@ vi.mock("@/lib/db/prisma", () => ({
 vi.mock("./runtime", () => ({ meteringNamespace: () => "test", meteringRuntime: mocks.runtime }));
 vi.mock("./project-budget-read", () => ({ projectFundingStatuses: vi.fn(async () => []) }));
 // Credits connection rows have their own suite (user-credits-budgets.test.ts).
-vi.mock("./platform-budget-read", () => ({ readPlatformConnectionBudgets: vi.fn(async () => []) }));
+vi.mock("./platform-budget-read", () => ({
+  readPlatformConnectionBudgets: vi.fn(async () => []),
+  readPlatformConnectionBudgetSnapshot: vi.fn(async () => []),
+}));
 vi.mock("@/lib/providers/execution-extension", () => ({
   readDeploymentMeteringAuthority: mocks.authority,
 }));
-vi.mock("./own-budget-read", () => ({ readOwnConnectionBudgets: mocks.ownBudgets }));
+vi.mock("./own-budget-read", () => ({
+  readOwnConnectionBudgets: mocks.ownBudgets,
+  readOwnConnectionBudgetSnapshot: (_tx: object, input: unknown) => mocks.ownBudgets(input),
+}));
 
 import { projectBudgetId, projectFundingBudget } from "./project-funding-budgets";
 import { getProjectMeteringBudgets, getProjectMeteringUsage } from "./user-data";

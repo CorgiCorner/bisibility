@@ -17,6 +17,7 @@ import {
 import {
   estimateWorkspaceMenuHeight,
   resolveWorkspaceMenuPlacement,
+  WORKSPACE_MENU_RAIL_GAP,
   WORKSPACE_MENU_WIDTH,
   type WorkspaceMenuPlacement,
   workspaceMenuOrigins,
@@ -202,7 +203,9 @@ export function WorkspaceSwitcher({
       <Menu
         anchorEl={anchorEl}
         align="start"
-        side={anchorOrigin.vertical === "top" ? "top" : "bottom"}
+        side={collapsed ? "right" : anchorOrigin.vertical}
+        // The centred 36px trigger ends 22px before the rail edge.
+        sideOffset={collapsed ? 22 + WORKSPACE_MENU_RAIL_GAP : undefined}
         // Don't restore focus to the trigger on close: a mouse-opened menu otherwise
         // leaves a lingering focus-visible ring on the switcher after it closes.
         autoFocus={false}
@@ -212,7 +215,10 @@ export function WorkspaceSwitcher({
         onClose={close}
         open={open}
         listProps={{ "aria-label": t("projects"), style: { padding: 0 } }}
-        contentProps={{ ref: measureMenu, style: { ...PAPER_STYLE, ...offset } }}
+        contentProps={{
+          ref: measureMenu,
+          style: collapsed ? PAPER_STYLE : { ...PAPER_STYLE, ...offset },
+        }}
       >
         <WorkspaceSearchHeader
           inputRef={focusSearch}

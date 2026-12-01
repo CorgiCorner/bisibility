@@ -33,6 +33,7 @@ export type StatusChipProps = {
   pulse?: boolean;
   icon?: string;
   live?: boolean;
+  wrap?: boolean;
 };
 
 type ToneStyle = { dot: string; hue: string; text: string; fill: number; line: number };
@@ -129,6 +130,7 @@ export function StatusChip({
   pulse = false,
   icon = "",
   live = false,
+  wrap = false,
 }: Readonly<StatusChipProps>) {
   const t = useTranslations("shared.controls.status");
   const toneStyle = TONE_STYLES[tone];
@@ -155,6 +157,8 @@ export function StatusChip({
           "box-border inline-flex items-center whitespace-nowrap border font-sans font-medium leading-none tabular-nums",
           sizeClasses[size],
           shape === "square" ? "rounded-control" : "rounded-full",
+          wrap && "h-auto max-w-full min-w-0 whitespace-normal py-0.5 leading-tight",
+          wrap && (size === "sm" ? "min-h-5" : "min-h-6"),
         )}
         role={live ? "status" : undefined}
         style={{
@@ -187,7 +191,7 @@ export function StatusChip({
             weight="regular"
           />
         ) : null}
-        <span>{renderedLabel}</span>
+        <span className={wrap ? "min-w-0 break-words" : undefined}>{renderedLabel}</span>
       </span>
     </>
   );

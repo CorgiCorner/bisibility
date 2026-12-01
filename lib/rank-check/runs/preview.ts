@@ -40,15 +40,16 @@ function selectedPublicIds(spec: RunSelectionSpec) {
 async function estimateTargets(
   rows: KeywordRow[],
   projectDepth: number | null | undefined,
-  requestedDepth: SerpDepth | undefined,
+  quote: { depth?: SerpDepth; restoreAlteredSerpResults: boolean },
   connection: Awaited<ReturnType<typeof loadSerpProviderChain>>[number],
 ) {
-  const estimate = await quoteRunRows(rows, projectDepth, { depth: requestedDepth }, connection);
+  const estimate = await quoteRunRows(rows, projectDepth, quote, connection);
   const known = estimate.targets.flatMap(({ cost }) => (cost === null ? [] : [cost]));
   const unique = new Set(known);
   return {
     costCents: estimate.costCents,
     depths: estimate.targets.map(({ depth }) => depth),
+    maxReadsPerCheck: estimate.maxReadsPerCheck,
     native: estimate.native,
     targets: estimate.targets,
     perTargetCents:
@@ -111,6 +112,7 @@ export async function previewRankCheckRun(
       select: {
         domain: true,
         publicId: true,
+        restoreAlteredSerpResults: true,
         defaults: { select: { serpDepth: true, serpStopOnMatch: true } },
       },
       where: { id: input.project.id },
@@ -169,16 +171,13 @@ export async function previewRankCheckRun(
           new Date(),
         )
       : { runs: [], total: 0 };
+  // biome-ignore format: one quote input keeps this module under the project line cap.
   const estimate = connections[0]
-    ? await estimateTargets(
-        executableRows,
-        project.defaults?.serpDepth,
-        input.depth,
-        connections[0],
-      )
+    ? await estimateTargets(executableRows, project.defaults?.serpDepth, { depth: input.depth, restoreAlteredSerpResults: project.restoreAlteredSerpResults }, connections[0])
     : {
         costCents: null,
         depths: [],
+        maxReadsPerCheck: 1,
         perTargetCents: null,
         targets: [],
         unknownCostTargets: 0,
@@ -251,6 +250,7 @@ export async function previewRankCheckRun(
   if (policyBlock && connections[0]) budget = { ...budget, blocked: true, reason: policyBlock };
   const sourceHash = previewSourceHash({
     domain: project.domain,
+    restoreAlteredSerpResults: project.restoreAlteredSerpResults,
     stopOnMatch: resolveSerpStopOnMatch(project.defaults?.serpStopOnMatch),
     rows: executableRows,
     depths: estimate.depths,
@@ -289,6 +289,7 @@ export async function previewRankCheckRun(
     estimate: {
       native: "native" in estimate ? estimate.native : undefined,
       costCents: estimate.costCents,
+      maxReadsPerCheck: estimate.maxReadsPerCheck,
       perTargetCents: estimate.perTargetCents,
       unknownCostTargets: estimate.unknownCostTargets,
     },

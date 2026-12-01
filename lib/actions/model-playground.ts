@@ -15,6 +15,8 @@ import { ModelAdmissionRefusal } from "@/lib/model-playground/payment";
 import { previewModelPlayground } from "@/lib/model-playground/preview";
 import { readModelPlayground } from "@/lib/model-playground/read";
 import { modelPlaygroundRuntime, nativeComposer } from "@/lib/model-playground/server";
+import { ACTIVATION_REQUIRED_DETAIL, activationRefusalOf } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { z } from "zod";
 
 function nativeRefusal(error: unknown) {
@@ -45,7 +47,10 @@ function nativeRefusal(error: unknown) {
     ? {
         kind: "refused" as const,
         reason: error.reason,
-        message: "Check access, settings and connections, then refresh the estimate.",
+        message:
+          error.reason === "activation_required"
+            ? ACTIVATION_REQUIRED_DETAIL
+            : "Check access, settings and connections, then refresh the estimate.",
       }
     : {
         kind: "uncertain" as const,
@@ -115,9 +120,13 @@ export async function getModelPlaygroundPage(projectId: string) {
     const actor = await getActionActor();
     const project = await requireProjectScope(actor, "read", projectId, { type: "project" });
     const context = await loadModelPlaygroundContext(project.id);
+    // Stored runs stay readable; a refused account sees the activation copy instead of Run.
+    const activationRequired =
+      (await activationRefusalOf(assertRequestAccess(project.id))) !== null;
     const canRun =
       hasProjectCapability(getProjectRole(actor, project.id), "assistant.use") &&
-      !isProjectReadOnly(project.writeMode);
+      !isProjectReadOnly(project.writeMode) &&
+      !activationRequired;
     return {
       ...context,
       canRun,
@@ -130,6 +139,7 @@ export async function getModelPlaygroundPage(projectId: string) {
       domain: project.domain ?? "",
       nativeComposer: {
         ...(await loadNativeModelComposer(project, modelPlaygroundRuntime(projectId))),
+        activationRequired,
         canConnect: canProjectAction(
           getProjectRole(actor, project.id),
           "manage",

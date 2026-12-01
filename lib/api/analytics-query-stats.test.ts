@@ -1,3 +1,4 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { analyticsReadDeadlineMs } from "@/lib/providers/analytics/read-deadline";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,6 +25,24 @@ vi.mock("@/lib/traffic/runtime-credentials", () => ({
 
 import { listSearchPerformanceQueryStats } from "./analytics-query-stats";
 import type { ApiContext } from "./context";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const projectId = "prj_a00000000000000000000000";
 function context(signal?: AbortSignal): ApiContext {
@@ -78,6 +97,18 @@ describe("search-performance operation deadline", () => {
     expect((await response.json()).detail).toBe("Provider request was cancelled.");
     expect(mocks.fetchQueryStats).not.toHaveBeenCalled();
     expect(mocks.markReauth).not.toHaveBeenCalled();
+  });
+
+  it("refuses live query statistics before the provider request", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(listSearchPerformanceQueryStats(context(), projectId)).rejects.toMatchObject({
+      reason: "activation_required",
+    });
+    expect(access).toHaveBeenCalledWith("project");
+    expect(mocks.fetchQueryStats).toHaveBeenCalledTimes(0);
+    access.mockRestore();
   });
 
   it("keeps genuine provider authorization failures at 422", async () => {

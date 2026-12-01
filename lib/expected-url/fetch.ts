@@ -1,3 +1,5 @@
+import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { assertRequestAccess } from "@/lib/operations/access-extension";
 import type { PublicDocumentFetchOptions } from "./public-document-fetch";
 import { fetchPublicDocument } from "./public-document-fetch";
 import type { ExpectedUrlCache, ExpectedUrlDocument, ExpectedUrlLogger } from "./types";
@@ -23,6 +25,7 @@ export async function fetchExpectedUrlDocument(
   const cached = input.cache.get(key);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
   try {
+    await assertRequestAccess(input.projectId);
     const value = await fetchPublicDocument({
       allowedHosts: input.allowedHosts,
       fetcher: input.fetcher,
@@ -35,6 +38,7 @@ export async function fetchExpectedUrlDocument(
     input.cache.set(key, { expiresAt: Date.now() + CACHE_WINDOW_MS, value });
     return value;
   } catch (error) {
+    if (isActivationRequiredError(error)) return null;
     const message = error instanceof Error ? error.message : String(error);
     input.logger({
       reason: message.includes("exceeds") ? "body_too_large" : "fetch_failed",

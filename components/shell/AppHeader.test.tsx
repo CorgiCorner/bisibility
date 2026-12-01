@@ -52,7 +52,10 @@ describe("AppHeader", () => {
     const activity = screen.getByRole("link", { name: "Activity streak" });
     const account = screen.getByRole("button", { name: "Account menu" });
     expect(activity.parentElement).toHaveClass("hidden", "xl:inline-flex");
-    expect(activity.parentElement?.nextElementSibling).toBe(account);
+    const toolbar = screen.getByRole("region", { name: "Header controls" });
+    expect(toolbar).toContainElement(activity);
+    expect(toolbar).not.toContainElement(account);
+    expect(toolbar.parentElement?.nextElementSibling).toContainElement(account);
     expect(screen.getByRole("button", { name: "Notifications" }).nextElementSibling).toBe(
       activity.parentElement,
     );
@@ -128,6 +131,8 @@ describe("AppHeader", () => {
         activeProjectId="proj_example"
         canCreateWorkspace={false}
         context={<div data-testid="context-slot">United States</div>}
+        actions={<a href="/app/prj_example/usage">Project usage</a>}
+        utilityActions={<button type="button">Ask assistant</button>}
         projectRef="prj_example"
         workspaces={[]}
       />,
@@ -136,8 +141,14 @@ describe("AppHeader", () => {
     const title = screen.getByTestId("header-title");
     const slot = screen.getByTestId("context-slot");
     expect(title.compareDocumentPosition(slot)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    // Below `sm` only the context takes the second grid row, spanning all three columns.
-    expect(slot.parentElement).toHaveClass("col-span-3", "col-start-1", "row-start-2");
+    const toolbar = screen.getByRole("region", { name: "Header controls" });
+    const usage = screen.getByRole("link", { name: "Project usage" });
+    const assistant = screen.getByRole("button", { name: "Ask assistant" });
+    expect(toolbar).toContainElement(slot);
+    expect(toolbar).toContainElement(usage);
+    expect(toolbar).toContainElement(assistant);
+    expect(slot.compareDocumentPosition(usage)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(usage.compareDocumentPosition(assistant)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("keeps the page title on the menu row below the small breakpoint", () => {

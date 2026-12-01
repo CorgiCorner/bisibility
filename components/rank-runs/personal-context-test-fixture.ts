@@ -33,5 +33,6 @@ export function personalContextFixture(
     activeView: selection.kind === "saved_view" ? selection.view : null,
     scopeKey: "synthetic-personal-keyword-scope",
     explicitGrouping: parsed.present.has("grouped"),
+    visibleMarketCount: 0,
   };
 }

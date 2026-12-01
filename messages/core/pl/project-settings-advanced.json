@@ -1,5 +1,11 @@
 {
   "projectSettingsAdvanced": {
+    "alteredResults": {
+      "title": "Wyniki Google",
+      "label": "Przywracaj zmienione wyniki Google",
+      "help": "Domyślnie włączone. Każde sprawdzenie pozycji w DataForSEO prosi też o niezmienioną stronę wyników Google, co kosztuje jedną dodatkową stronę wyników, i ponownie odczytuje słowo kluczowe, które wcześniej było w rankingu, a teraz go nie ma. Wyłącz, aby płacić za jedną stronę na sprawdzenie.",
+      "saveError": "Nie udało się zapisać ustawienia."
+    },
     "audit": {
       "title": "Dziennik audytu",
       "description": "Pięć najnowszych wpisów. Filtrowanie, podgląd i eksport są dostępne w pełnym widoku dziennika audytu.",
@@ -103,6 +109,7 @@
         "entityMatchConfirmed": "Potwierdzono dopasowanie firmy",
         "entityMatchRejected": "Odrzucono dopasowanie firmy",
         "entityRematched": "Ponownie dopasowano firmę",
+        "alteredResultsUpdated": "Zaktualizowano ustawienie zmienionych wyników",
         "experimentalModulesUpdated": "Zaktualizowano moduły eksperymentalne",
         "firstRankCheckQueued": "Dodano pierwsze sprawdzanie pozycji do kolejki",
         "inspectionBudgetUpdated": "Zaktualizowano budżet inspekcji URL",

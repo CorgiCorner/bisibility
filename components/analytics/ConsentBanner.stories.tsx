@@ -3,6 +3,7 @@ import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvid
 import { AppThemeRoot } from "@/components/shell/AppThemeRoot";
 import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
 import { Sidebar } from "@/components/shell/Sidebar";
+import { workspaceShellGrid } from "@/components/shell/workspace-shell-layout";
 import { mockWorkspaces } from "@/components/shell/workspaces.mock";
 import spanishShared from "@/messages/core/es-ES/shared.json";
 import japaneseShared from "@/messages/core/ja/shared.json";
@@ -76,10 +77,7 @@ export const ReplayUpdateInDashboard: Story = {
     },
   },
   render: (args) => (
-    <AppThemeRoot
-      defaultTheme="light"
-      className="min-h-dvh bg-bg text-fg lg:grid lg:grid-cols-[270px_minmax(0,1fr)]"
-    >
+    <AppThemeRoot defaultTheme="light" className={`min-h-dvh bg-bg text-fg ${workspaceShellGrid}`}>
       <ConsentBanner {...args} />
       <CommandPaletteProvider
         projectId={mockWorkspaces[0].id}

@@ -189,7 +189,7 @@ describe("ConnectionRatePanel", () => {
       <ConnectionRatePanel connected projectId="prj_1" providerId="dataforseo" readOnlyRates />,
     );
     await screen.findByRole("heading", { name: "Credits price list" });
-    expect(screen.getByText("Keyword research").closest("li")).toHaveTextContent("$0.00325");
+    expect(screen.getByText("Keyword research").closest("li")).toHaveTextContent("about 3 credits");
     expect(screen.queryByText("List price")).not.toBeInTheDocument();
     expect(screen.queryByText("Your rate")).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
@@ -237,7 +237,7 @@ describe("ConnectionRatePanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Refresh rate evidence" }));
     await screen.findByRole("heading", { name: "Credits price list" });
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-    expect(screen.getByText("Keyword research").closest("li")).toHaveTextContent("$0.00325");
+    expect(screen.getByText("Keyword research").closest("li")).toHaveTextContent("about 3 credits");
     expect(host.execute).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,7 @@
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import type { CapacityFailure } from "@/lib/capacity/action";
 import { publishCapacityNotice } from "@/lib/capacity/notice-store";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { ZodError } from "zod";
 import {
   DataSyncStateError,
@@ -15,7 +17,7 @@ export type ScheduleActionFailure = {
   error: {
     code: string;
     message: string;
-    status: 404 | 409 | 422 | 428;
+    status: 403 | 404 | 409 | 422 | 428;
     preview?: ScheduleChangePreview;
   };
 };
@@ -35,7 +37,11 @@ export function isScheduleActionFailure(value: unknown): value is ScheduleAction
   return (
     typeof error.code === "string" &&
     typeof error.message === "string" &&
-    (error.status === 404 || error.status === 409 || error.status === 422 || error.status === 428)
+    (error.status === 403 ||
+      error.status === 404 ||
+      error.status === 409 ||
+      error.status === 422 ||
+      error.status === 428)
   );
 }
 
@@ -47,6 +53,12 @@ export async function withScheduleActionResult<T>(
   try {
     return await run();
   } catch (error) {
+    if (isActivationRequiredError(error)) {
+      return {
+        ok: false,
+        error: { code: error.reason, message: ACTIVATION_REQUIRED_DETAIL, status: 403 },
+      };
+    }
     if (options.reviewValidation && error instanceof ZodError) {
       return {
         ok: false,

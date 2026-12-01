@@ -28,7 +28,15 @@ export async function prepareRankPayment(
     sourceHash: string;
     selectionHash: string;
     connection: Connection;
-    targets: readonly { keywordId: string; cost: number | null; depth: SerpDepth }[];
+    targets: readonly {
+      keywordId: string;
+      /** Maximum provider cost, already every read the check may make. */
+      cost: number | null;
+      depth: SerpDepth;
+      /** One read. Absent means `cost` is already that one read. */
+      perReadCost?: number | null;
+      reads?: number;
+    }[];
     acceptedPayment?: AcceptedActionPayment;
     requirePayment?: boolean;
   },
@@ -62,15 +70,34 @@ export async function prepareRankPayment(
         descriptor.basis === "provider_quantity"
           ? descriptor.estimateQuantity?.("rank_check", pagesPerCheck(target.depth))
           : "1";
-      if (native == null || target.cost === null)
+      const reads = target.reads ?? 1;
+      const perReadCost = target.perReadCost ?? target.cost;
+      if (
+        native == null ||
+        target.cost === null ||
+        perReadCost === null ||
+        !Number.isInteger(reads)
+      )
         throw new ActionPaymentError("payment_unavailable");
-      return { ...target, quantity: native };
+      return {
+        keywordId: target.keywordId,
+        depth: target.depth,
+        cost: perReadCost,
+        maxCost: target.cost,
+        quantity: native,
+        reads,
+      };
     });
   const policy =
     option.fundingSource === "platform"
       ? await quoteRankPayment(
           option.providerId,
-          targets.map((target) => ({ ...target, quantity: Number(target.quantity) })),
+          targets.map((target) => ({
+            keywordId: target.keywordId,
+            cost: target.cost,
+            quantity: Number(target.quantity),
+            reads: target.reads,
+          })),
           tx,
         )
       : null;
@@ -109,8 +136,8 @@ export async function prepareRankPayment(
             ? policy!.prices[target.keywordId]
             : descriptor.basis === "provider_quantity"
               ? target.quantity
-              : new Prisma.Decimal(target.cost ?? 0).div(100).toFixed(),
-        providerCostCents: String(target.cost),
+              : new Prisma.Decimal(target.maxCost).div(100).toFixed(),
+        providerCostCents: String(target.maxCost),
         nativeQuantity: descriptor.basis === "provider_quantity" ? target.quantity : null,
       },
     ]),
@@ -128,7 +155,7 @@ export async function prepareRankPayment(
       authority: paymentFingerprint(children),
       amount,
       providerCostCents: targets
-        .reduce((sum, target) => sum.plus(target.cost ?? 0), new Prisma.Decimal(0))
+        .reduce((sum, target) => sum.plus(target.maxCost), new Prisma.Decimal(0))
         .toFixed(),
       nativeQuantity:
         descriptor.basis === "provider_quantity"
@@ -178,7 +205,7 @@ export async function prepareRankPayment(
       connectionId: input.connection.id ?? "",
       provider: option.providerId,
       source: input.source,
-      providerCostCents: targets.reduce((sum, target) => sum + (target.cost ?? 0), 0),
+      providerCostCents: targets.reduce((sum, target) => sum + target.maxCost, 0),
       nativeQuantity:
         descriptor.basis === "provider_quantity"
           ? targets.reduce((sum, target) => sum + Number(target.quantity), 0)
@@ -205,7 +232,11 @@ export async function prepareRankPayment(
         credentialFingerprint: paymentFingerprint(input.connection.credentialsEncrypted),
         authority: policy?.authority ?? "",
         targets: targets.map((target) => ({
-          ...target,
+          keywordId: target.keywordId,
+          cost: target.cost,
+          depth: target.depth,
+          quantity: target.quantity,
+          reads: target.reads,
           amount: children[paymentFingerprint(target.keywordId)].amount,
         })),
       });

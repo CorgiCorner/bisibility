@@ -13,7 +13,8 @@ import {
   overviewCheckStart,
 } from "./overview-filters";
 import { overviewMarketHistoryStart } from "./overview-markets";
-import { readOverviewMeasurements } from "./overview-measurement-read";
+import { readOverviewFailedRun, readOverviewMeasurements } from "./overview-measurement-read";
+import { overviewCheckState } from "./overview-snapshot";
 import { loadRankTrackerMetadataBatches } from "./rank-tracker-metadata-batches";
 import type { RankTrackerReportOptions } from "./rank-tracker-report-model";
 import { createSessionRankTrackerReportOptions } from "./rank-tracker-session-report";
@@ -27,6 +28,7 @@ export async function loadOverviewMetricData(
   input: Partial<OverviewFilters> = {},
   now = new Date(),
   options: {
+    includeFailedRun?: boolean;
     includeMarkets?: boolean;
     keywordIds?: readonly string[];
     tx?: Prisma.TransactionClient;
@@ -98,6 +100,10 @@ export async function loadOverviewMetricData(
         status: "completed",
       },
     });
+    const failedRunPublicId =
+      options.includeFailedRun && overviewCheckState(selectedKeywords) === "failed"
+        ? await readOverviewFailedRun(tx, projectId, where, now)
+        : null;
 
     // Execution pause stops new work; active-market membership retains its observed targets.
     const eligible = selectedKeywords;
@@ -115,6 +121,7 @@ export async function loadOverviewMetricData(
       filteredKeywordCount,
       addedThisMonth,
       latestCheck,
+      failedRunPublicId,
       metadata,
       where,
     };
@@ -126,6 +133,7 @@ export async function loadOverviewMetricData(
     filteredKeywordCount,
     addedThisMonth,
     latestCheck,
+    failedRunPublicId,
     metadata,
     where,
   } = options.tx
@@ -153,6 +161,7 @@ export async function loadOverviewMetricData(
 
   return {
     addedThisMonth,
+    failedRunPublicId,
     filteredKeywordCount,
     eligibleTargetCount: keywords.length,
     filters,

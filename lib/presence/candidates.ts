@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/prisma";
+import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { gscPropertyContainsUrl } from "@/lib/providers/analytics/gsc-property-membership";
 import type { GscSitemapStatus } from "@/lib/providers/analytics/gsc-sitemaps";
 import { inspectionDay } from "./inspection-budget";
@@ -35,6 +36,7 @@ export async function refreshInspectionCandidates(input: {
   try {
     sitemaps = await input.listSitemaps();
   } catch (error) {
+    if (isActivationRequiredError(error)) throw error;
     listError = error;
   }
   try {

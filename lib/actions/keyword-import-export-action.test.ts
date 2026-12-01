@@ -119,6 +119,13 @@ async function workbookFile(
 
 describe("keyword workbook import action", () => {
   const maxImportFileBytes = 5 * 1024 * 1024;
+  const exportScope = {
+    id: "project_1",
+    publicId: PROJECT_PUBLIC_ID,
+    domain: "example.com",
+    active: true,
+    role: "admin",
+  };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -129,8 +136,8 @@ describe("keyword workbook import action", () => {
         if (sql === 'SELECT "id" FROM "projects" WHERE "id" = ? FOR UPDATE')
           return [{ id: "project_1" }];
         if (sql.includes('FROM "keywords" k')) return [];
-        if (sql.includes("FROM users")) return [{ id: "user_1" }];
-        if (sql.includes("FROM memberships")) return [{ role: "admin" }];
+        if (sql.includes("FROM projects project") && sql.includes("AS active"))
+          return [exportScope];
         if (sql.includes("to_regclass")) return [{ tables: 0, source: false, guard: false }];
         throw new Error(`Unexpected export authority query: ${sql}`);
       },
@@ -961,12 +968,15 @@ describe("keyword workbook import action", () => {
       mocks.prisma.$queryRaw.mockImplementation(
         async (strings: TemplateStringsArray, ...values: unknown[]) => {
           const sql = strings.join("?");
-          if (
-            (reason === "deactivated" && sql.includes("FROM users")) ||
-            (reason === "removed_membership" && sql.includes("FROM memberships"))
-          ) {
+          if (sql.includes("FROM projects project") && sql.includes("AS active")) {
             rejectedAuthorityReads += 1;
-            return [];
+            return [
+              {
+                ...exportScope,
+                active: reason !== "deactivated",
+                role: reason === "removed_membership" ? null : exportScope.role,
+              },
+            ];
           }
           return previousQuery(strings, ...values);
         },

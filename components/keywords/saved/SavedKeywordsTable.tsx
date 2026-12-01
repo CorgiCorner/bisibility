@@ -3,6 +3,7 @@
 import type { KeywordAction } from "@/components/keywords/action-utils";
 import { AddKeywordDrawer } from "@/components/keywords/add/AddKeywordDrawer";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import type { DataTableSort } from "@/components/ui/data-table/data-table-types";
 import { FloatingSelectionBarSpacer } from "@/components/ui/FloatingSelectionBar";
@@ -14,9 +15,10 @@ import { sortSavedKeywords } from "@/lib/saved-keywords/sort";
 import type { AddKeywordsInput } from "@/lib/schemas/keyword";
 import type { RemoveSavedKeywordsInput } from "@/lib/schemas/saved-keyword";
 import type { SerpDevice } from "@/lib/serp/constants";
+import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SavedKeywordsEmptyState } from "./SavedKeywordsEmptyState";
 import {
   SavedKeywordsBulkBar,
@@ -31,10 +33,11 @@ export type SavedKeywordsTableProps = {
   addKeywordsAction: KeywordAction<AddKeywordsInput>;
   canCreateKeyword: boolean;
   canDeleteKeyword: boolean;
-  costContext: ProjectCostContext;
+  costContext?: ProjectCostContext;
   defaultDevice: SerpDevice;
   domain?: string;
   onCountChange?: (count: number) => void;
+  onSaveKeyword?: () => void;
   projectId: string;
   projectMarkets?: ProjectMarketsView;
   removeSavedKeywordsAction: (input: RemoveSavedKeywordsInput) => Promise<unknown>;
@@ -52,6 +55,7 @@ export function SavedKeywordsTable({
   defaultDevice,
   domain,
   onCountChange,
+  onSaveKeyword,
   projectId,
   projectMarkets,
   removeSavedKeywordsAction,
@@ -66,15 +70,23 @@ export function SavedKeywordsTable({
   const [actionError, setActionError] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [rows, setRows] = useState(initialRows);
+  const [removedIds, setRemovedIds] = useState<ReadonlySet<string>>(new Set());
   const [search, setSearch] = useState("");
   const [sorting, setSorting] = useState<DataTableSort | null>({
     field: "volume",
     direction: "desc",
   });
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [totalCount, setTotalCount] = useState(total);
   const [trackDraft, setTrackDraft] = useState<SavedKeywordRow[] | null>(null);
+  const rows = useMemo(
+    () =>
+      removedIds.size ? initialRows.filter((row) => !removedIds.has(row.publicId)) : initialRows,
+    [initialRows, removedIds],
+  );
+  const totalCount = Math.max(0, total - (initialRows.length - rows.length));
+  useEffect(() => {
+    if (totalCount !== total) onCountChange?.(totalCount);
+  }, [onCountChange, total, totalCount]);
   const filtered = useMemo(() => filterSavedKeywords(rows, search), [rows, search]);
   const maxPage = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
   const activePage = Math.min(page, maxPage);
@@ -92,26 +104,11 @@ export function SavedKeywordsTable({
   );
   const selectedSet = new Set(selectedIds);
   const selectedRows = rows.filter((row) => selectedSet.has(row.publicId));
-  const trackingUsage = monthlyNativeUsage(
-    {
-      cronExpression: costContext.cronExpression,
-      depth: costContext.depth,
-      deviceCount: 1,
-      keywordCount: selectedRows.length,
-      locationCount: 1,
-      frequency: "daily",
-    },
-    { overrideCents: costContext.costPerCheckCents, providerId: costContext.providerId },
-  );
 
-  function updateRows(removedIds: readonly string[]) {
-    const removed = new Set(removedIds);
-    const nextRows = rows.filter((row) => !removed.has(row.publicId));
-    const nextTotal = Math.max(0, totalCount - removed.size);
-    setRows(nextRows);
+  function updateRows(ids: readonly string[]) {
+    const removed = new Set(ids);
+    setRemovedIds((current) => new Set([...current, ...ids]));
     setSelectedIds((current) => current.filter((id) => !removed.has(id)));
-    setTotalCount(nextTotal);
-    onCountChange?.(nextTotal);
   }
 
   async function removeRows(targetRows: readonly SavedKeywordRow[]) {
@@ -138,6 +135,18 @@ export function SavedKeywordsTable({
   if (rows.length === 0) {
     return (
       <SavedKeywordsEmptyState
+        action={
+          onSaveKeyword ? (
+            <Button
+              onClick={onSaveKeyword}
+              size="md"
+              startIcon={<Plus aria-hidden size={15} weight="regular" />}
+              variant="secondary"
+            >
+              {t("saveKeyword")}
+            </Button>
+          ) : undefined
+        }
         copy={{
           browseResearch: t("browseResearch"),
           cpc: t("cpc"),
@@ -152,6 +161,20 @@ export function SavedKeywordsTable({
       />
     );
   }
+
+  const trackingUsage = costContext
+    ? monthlyNativeUsage(
+        {
+          cronExpression: costContext.cronExpression,
+          depth: costContext.depth,
+          deviceCount: 1,
+          keywordCount: selectedRows.length,
+          locationCount: 1,
+          frequency: "daily",
+        },
+        { overrideCents: costContext.costPerCheckCents, providerId: costContext.providerId },
+      )
+    : null;
 
   return (
     <>

@@ -1,5 +1,24 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { reconcileRequestedSearchInsightsSyncs } from "./requested-sync-reconciler";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   findMany: vi.fn(),
@@ -30,6 +49,48 @@ describe("reconcileRequestedSearchInsightsSyncs", () => {
       workflowId: "search-insights-sync:project_1",
     });
     mocks.updateMany.mockResolvedValue({ count: 1 });
+  });
+
+  it("skips a sync request without request access and starts the next eligible project", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.findMany.mockResolvedValue([
+      { ...requested, projectId: "free_project" },
+      { ...requested, id: "import_2", projectId: "paid_project" },
+    ]);
+    await expect(reconcileRequestedSearchInsightsSyncs()).resolves.toMatchObject({
+      skippedReasons: { activation_required: 1 },
+      skipped: 1,
+      started: 1,
+      failed: 0,
+    });
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith({ projectId: "paid_project" });
+    access.mockRestore();
+  });
+
+  it("keeps sweeping after a transient gate failure and leaves that request for later", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new Error("database timeout"),
+    );
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+    mocks.findMany.mockResolvedValue([
+      { ...requested, projectId: "flaky_project" },
+      { ...requested, id: "import_2", projectId: "paid_project" },
+    ]);
+    await expect(reconcileRequestedSearchInsightsSyncs()).resolves.toMatchObject({
+      claimed: 1,
+      failed: 1,
+      started: 1,
+    });
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith({ projectId: "paid_project" });
+    // Neither consumed nor claimed: the next sweep retries the flaky row.
+    expect(mocks.updateMany).not.toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ id: "import_1" }) }),
+    );
+    access.mockRestore();
+    consoleError.mockRestore();
   });
 
   it("claims before starting and consumes the request after the worker accepts it", async () => {

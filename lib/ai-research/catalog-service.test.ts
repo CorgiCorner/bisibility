@@ -1,5 +1,9 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { ProviderLookupSignal } from "@/lib/provider-lookups/lookup-failure";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/operations/access-extension", () => ({ assertRequestAccess: requestAccess }));
 
 const mocks = vi.hoisted(() => ({
   source: vi.fn(),
@@ -24,6 +28,7 @@ import { getAiResearchCatalog, loadAiResearchCapabilities } from "./catalog-serv
 
 beforeEach(() => {
   vi.clearAllMocks();
+  requestAccess.mockReset();
   mocks.source.mockResolvedValue({
     connection: {
       id: "connection",
@@ -37,6 +42,42 @@ beforeEach(() => {
 });
 
 describe("AI catalog source failures", () => {
+  it("serves a stored catalog to an account without request access without resolving credentials or fetching", async () => {
+    requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    const catalog = { fetchedAt: "2026-11-17T00:00:00.000Z", models: [] };
+    mocks.cache.mockResolvedValueOnce({ status: "success", cached: true, value: catalog });
+    await expect(getAiResearchCatalog("project")).resolves.toEqual({
+      ok: true,
+      catalog: { ...catalog, actualCostAvailable: true },
+    });
+    expect(requestAccess).toHaveBeenCalledExactlyOnceWith("project");
+    expect(mocks.credentials).toHaveBeenCalledTimes(0);
+    expect(mocks.fetch).toHaveBeenCalledTimes(0);
+  });
+  it("refuses an account without request access on a catalog cache miss before credentials or a fetch", async () => {
+    requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(getAiResearchCatalog("project")).rejects.toMatchObject({
+      reason: "activation_required",
+    });
+    expect(mocks.credentials).toHaveBeenCalledTimes(0);
+    expect(mocks.fetch).toHaveBeenCalledTimes(0);
+  });
+  it("refuses an account without request access that has no source instead of asking for a connection", async () => {
+    requestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.source.mockRejectedValueOnce(
+      new ProviderLookupSignal({ ok: false, reason: "no_source" }),
+    );
+    await expect(getAiResearchCatalog("project")).rejects.toMatchObject({
+      reason: "activation_required",
+    });
+    expect(mocks.cache).toHaveBeenCalledTimes(0);
+  });
   it.each([
     null,
     {},

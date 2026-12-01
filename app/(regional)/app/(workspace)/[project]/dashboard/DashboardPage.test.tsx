@@ -54,7 +54,11 @@ describe("DashboardPage translation boundary", () => {
     renderToStaticMarkup(page);
 
     expect(mocks.resolveRegionalDocumentLocale).toHaveBeenCalledOnce();
-    expect(mocks.loadCoreMessages).toHaveBeenCalledWith("en", ["shared", "projectDashboard"]);
+    expect(mocks.loadCoreMessages).toHaveBeenCalledWith("en", [
+      "shared",
+      "projectDashboard",
+      "projectUsageCosts",
+    ]);
     expect(mocks.providerProps).toEqual({
       locale: "en",
       messages: { projectDashboard: {}, shared: {} },

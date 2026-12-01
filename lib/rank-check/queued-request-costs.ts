@@ -9,7 +9,11 @@ import { dataForSeoQueuedEstimate } from "./queued-pricing";
 /** Own-key budgets and journals use one credential-bound quote per actual request. */
 export async function queuedRequestCosts(
   connection: Parameters<typeof loadNativeRankRequestCosts>[1],
-  requests: readonly { keyword: string; depth: SerpDepth }[],
+  requests: readonly {
+    keyword: string;
+    depth: SerpDepth;
+    restoreAlteredSerpResults?: boolean;
+  }[],
   priority: DataForSeoQueuePriority,
   db: Parameters<typeof loadNativeRankRequestCosts>[0] = prisma,
   now = new Date(),
@@ -24,7 +28,12 @@ export async function queuedRequestCosts(
   return requests.map((request, index) => {
     const amount = costs
       ? costs[index]
-      : dataForSeoQueuedEstimate(priority, request.depth, request.keyword);
+      : dataForSeoQueuedEstimate(
+          priority,
+          request.depth,
+          request.keyword,
+          request.restoreAlteredSerpResults,
+        );
     if (amount === null || amount === undefined) throw new ProviderQuoteUnavailableError();
     return amount;
   });

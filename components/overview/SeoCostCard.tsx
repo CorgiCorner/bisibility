@@ -1,10 +1,13 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import type { SeoCostWidget } from "@/lib/conversions/surface";
 import { minorDigits } from "@/lib/cost-items/money";
 import type { MoneyLine } from "@/lib/cost-items/tiles";
 import { appPath, type ProjectRef } from "@/lib/routing/app-path";
+import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { DashboardWidgetLink } from "./DashboardWidgetLink";
 
@@ -28,15 +31,35 @@ export function SeoCostCard({
   projectRef,
 }: Readonly<{ model: SeoCostWidget | null; projectRef: ProjectRef }>) {
   const t = useTranslations("projectDashboard.seoCost");
+  const costs = useTranslations("projectUsageCosts.drawer");
   const format = useFormatter();
   const tiles = model?.kind === "ready" ? model.tiles : null;
+  const empty = tiles?.seo.length === 0;
   return (
     <Card>
-      <h2 className="m-0 text-ui-section font-semibold">{t("title")}</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <h2 className="m-0 text-ui-section font-semibold">{t("title")}</h2>
+          <InfoTooltip size="label" text={t("definition")} />
+        </div>
+        {empty && model?.kind === "ready" && model.canEdit ? (
+          <Button
+            className="ml-auto"
+            component={Link}
+            href={appPath(projectRef, "usage?add=1")}
+            size="sm"
+            variant="outline"
+          >
+            {costs("addTitle")}
+          </Button>
+        ) : null}
+      </div>
       {model?.kind === "error" || model == null ? (
         <p className="m-0 mt-3 text-ui-caption text-fg-muted">{t("unavailable")}</p>
-      ) : tiles && tiles.seo.length === 0 ? (
-        <p className="m-0 mt-3 text-ui-caption text-fg-muted">{t("empty")}</p>
+      ) : empty ? (
+        model.hasCostHistory && (
+          <p className="m-0 mt-3 text-ui-caption text-fg-muted">{t("empty")}</p>
+        )
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           {tiles?.seo.map((total) => {

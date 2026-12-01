@@ -61,7 +61,7 @@ describe("updateAssistantProjectLimitAction", () => {
     expect(mocks.record).not.toHaveBeenCalled();
     mocks.scope.mockResolvedValue({ id: "project_1", publicId: "prj_example" });
     await expect(
-      updateAssistantProjectLimitAction({ projectId: "prj_example", capCents: 1.5 }),
+      updateAssistantProjectLimitAction({ projectId: "prj_example", capCents: 1.55555 }),
     ).rejects.toThrow();
     expect(mocks.set).not.toHaveBeenCalled();
   });

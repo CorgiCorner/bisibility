@@ -1,5 +1,6 @@
 "use client";
 
+import { compactChipHeightClassName } from "@/components/ui/quiet-chip-styles";
 import { Badge } from "@/components/usagekit/primitives/badge";
 import { UsageMeter, UsageTrack } from "@/components/usagekit/usage-meter";
 import { usageMotion } from "@/components/usagekit/usage-motion";
@@ -33,7 +34,10 @@ export type UsageCapPillProps = {
   renderTooltip?: (trigger: ReactNode) => ReactNode;
 };
 
-const sizeClass = { sm: "h-6 gap-1.5 px-2 text-[11px]", md: "h-7 gap-2 px-2.5 text-xs" } as const;
+const sizeClass = {
+  sm: `${compactChipHeightClassName} gap-1.5 px-2 text-[11px]`,
+  md: "h-7 gap-2 px-2.5 text-xs",
+} as const;
 const levelClass = {
   ok: "border-border",
   warning: "border-yellow/70",

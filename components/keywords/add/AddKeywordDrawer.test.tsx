@@ -94,9 +94,13 @@ function setupUser() {
 }
 
 async function openMarketStep() {
-  act(() => {
-    fireEvent.click(screen.getByRole("button", { name: "New market" }));
-  });
+  const firstMarket = screen.queryByRole("button", { name: "New market" });
+  if (firstMarket) {
+    fireEvent.click(firstMarket);
+    return;
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+  fireEvent.click(await screen.findByRole("menuitem", { name: "New market" }));
 }
 
 function clickControl(name: string, role: "button" | "menuitem" | "radio" = "button") {
@@ -186,9 +190,12 @@ it("uses field geometry for every single-line input and method tabs", () => {
     const input = addKeywordForm().querySelector(`input[name="${name}"]`);
     expect.soft(input).toHaveClass("min-h-10", "max-sm:min-h-11");
   }
-  for (const name of ["New market", "Product"]) {
-    expect.soft(screen.getByRole("button", { name })).toHaveAttribute("data-size", "input");
-  }
+  expect
+    .soft(screen.getByRole("button", { name: "Markets" }))
+    .toHaveClass("min-h-10", "max-sm:min-h-11");
+  expect
+    .soft(screen.getByRole("button", { name: "Product" }))
+    .toHaveAttribute("data-size", "input");
   expect.soft(document.getElementById("add-tags-input")).toHaveClass("min-h-10", "max-sm:min-h-11");
   const method = screen.getByRole("radio", { name: "Manual" }).closest("fieldset");
   expect.soft(method?.firstElementChild).toHaveClass("min-h-10", "max-sm:min-h-11");
@@ -272,10 +279,10 @@ describe("AddKeywordDrawer", () => {
   it("marks required fields instead of optional ones", () => {
     renderDrawer();
 
-    expect(screen.getAllByText("Required")).toHaveLength(3);
+    expect(screen.getAllByText("Required")).toHaveLength(2);
     expect(screen.getByText("Keywords").nextElementSibling).toHaveTextContent("Required");
     expect(screen.getByLabelText("Keywords")).toHaveAttribute("aria-required", "true");
-    expect(screen.getByText("Markets").nextElementSibling).toHaveTextContent("Required");
+    expect(screen.getByLabelText("Markets")).toBeVisible();
     expect(screen.getByText("Devices").nextElementSibling).toHaveTextContent("Required");
     expect(screen.queryByText("Optional")).not.toBeInTheDocument();
   });
@@ -291,7 +298,8 @@ describe("AddKeywordDrawer", () => {
   it("offers no nested market step when the project sends no creation catalogue", () => {
     renderDrawer();
 
-    expect(screen.queryByRole("button", { name: "New market" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+    expect(screen.queryByRole("menuitem", { name: "New market" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Country" })).not.toBeInTheDocument();
   });
 
@@ -326,9 +334,9 @@ describe("AddKeywordDrawer", () => {
     await user.click(screen.getByRole("button", { name: "Back to keywords" }));
 
     expect(screen.getAllByRole("heading", { name: "Add keywords" })).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "United States / English" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
+    expect(screen.getByRole("button", { name: "Markets" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Markets" })).toHaveTextContent(
+      "United States / English",
     );
     expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByLabelText("Keywords")).toHaveValue("rank tracker");
@@ -386,8 +394,12 @@ describe("AddKeywordDrawer", () => {
       projectId,
       schedule: null,
     });
-    const chip = await screen.findByRole("button", { name: "All of Spain / Spanish" });
-    expect(chip).toHaveAttribute("aria-pressed", "true");
+    const marketPicker = await screen.findByRole("button", { name: "Markets" });
+    expect(marketPicker).toHaveTextContent("2 markets selected");
+    fireEvent.click(marketPicker);
+    expect(
+      screen.getByRole("menuitemcheckbox", { name: "All of Spain / Spanish" }),
+    ).toHaveAttribute("aria-checked", "true");
   });
 
   it("refuses a market name the server would reject rather than masking the failure", async () => {
@@ -421,9 +433,7 @@ describe("AddKeywordDrawer", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "This location is already tracked by the project.",
     );
-    expect(
-      screen.queryByRole("button", { name: "All of Spain / Spanish" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Markets" })).not.toBeInTheDocument();
   });
 
   it("counts targets without treating a project-wide unit price as the selected schedule price", async () => {
@@ -513,8 +523,10 @@ describe("AddKeywordDrawer", () => {
     });
 
     // The reader leaves the market the drawer opened on and tracks another one instead.
-    await user.click(screen.getByRole("button", { name: "All of Spain / Spanish" }));
-    await user.click(screen.getByRole("button", { name: "United States / English" }));
+    await user.click(screen.getByRole("button", { name: "Markets" }));
+    await user.click(screen.getByRole("menuitemcheckbox", { name: "All of Spain / Spanish" }));
+    await user.click(screen.getByRole("menuitemcheckbox", { name: "United States / English" }));
+    await user.keyboard("{Escape}");
     await user.click(screen.getByRole("button", { name: "Add keywords" }));
 
     await waitFor(() => expect(addKeywordsMatrix).toHaveBeenCalledOnce());
@@ -549,7 +561,8 @@ describe("AddKeywordDrawer", () => {
     const submit = screen.getByRole("button", { name: "Add keywords" });
     expect(submit).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: "United States / English" }));
+    fireEvent.click(screen.getByRole("button", { name: "Markets" }));
+    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "United States / English" }));
 
     expect(submit).toBeDisabled();
     fireEvent.click(submit);
@@ -778,9 +791,8 @@ it("preselects a paused market opened for preparation and saves its keywords", a
       markets: [{ ...projectMarkets.markets[0], status: "paused" }],
     },
   });
-  expect(screen.getByRole("button", { name: "United States / English" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
+  expect(screen.getByRole("button", { name: "Markets" })).toHaveTextContent(
+    "United States / English",
   );
   expect(screen.getByRole("status")).toHaveTextContent(
     "They will not be checked until those markets are resumed",
@@ -816,9 +828,8 @@ it("creates the first country-wide market without requiring an optional custom n
   expect(createProjectMarket).toHaveBeenCalledWith(
     expect.objectContaining({ canonicalKey: "ES", name: "" }),
   );
-  expect(await screen.findByRole("button", { name: "All of Spain / Spanish" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
+  expect(await screen.findByRole("button", { name: "Markets" })).toHaveTextContent(
+    "All of Spain / Spanish",
   );
 });
 
@@ -886,10 +897,7 @@ it("saves a schedule inside the market creator, creates pasted keywords and sele
     }),
   );
   expect(screen.getByLabelText("Keywords")).toHaveValue("original keyword");
-  expect(screen.getByRole("button", { name: "All of Spain / Spanish" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  expect(screen.getByRole("button", { name: "Markets" })).toHaveTextContent("2 markets selected");
   await user.click(screen.getByRole("button", { name: "Schedule" }));
   expect(screen.getByRole("menuitem", { name: "Daily 06:00" })).toBeVisible();
 });

@@ -38,7 +38,7 @@ describe("SavedViewsControl", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "All keywords" }));
+    fireEvent.click(screen.getByRole("button", { name: "View: All keywords" }));
 
     expect(await screen.findByRole("button", { name: "Delete Own view" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Delete Other view" })).not.toBeInTheDocument();
@@ -56,7 +56,7 @@ describe("SavedViewsControl", () => {
       />,
     );
 
-    const trigger = screen.getByRole("button", { name: "All keywords" });
+    const trigger = screen.getByRole("button", { name: "View: All keywords" });
     expect(trigger).toHaveClass("font-normal", "text-fg", "min-h-[34px]");
     expect(trigger).not.toHaveAttribute("data-slot", "button");
     expect(trigger.querySelector(".truncate")).toHaveClass("text-fg");
@@ -73,7 +73,7 @@ describe("SavedViewsControl", () => {
         savedViews={savedViews}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "All keywords" }));
+    fireEvent.click(screen.getByRole("button", { name: "View: All keywords" }));
     fireEvent.click(await screen.findByRole("menuitem", { name: /Own view/ }));
     expect(routerMock.push).toHaveBeenCalledWith(expect.stringContaining("view=viw_"));
     expect(routerMock.replace).not.toHaveBeenCalled();

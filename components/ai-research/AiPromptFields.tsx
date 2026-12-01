@@ -279,7 +279,7 @@ export function AiPromptFields({
             </label>
           )}
           {engineMode ? (
-            <AiResearchCostCap form={form} disabled={disabled} />
+            <AiResearchCostCap credits form={form} disabled={disabled} />
           ) : (
             <AiCostPolicyFields
               form={form}

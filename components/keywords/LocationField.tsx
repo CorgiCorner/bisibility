@@ -34,6 +34,7 @@ export type { LocationFieldValue };
 type LocationFieldProps = {
   value: LocationFieldValue;
   onChange: (value: LocationFieldValue) => void;
+  reset?: { label: string; value: LocationFieldValue };
   projectId?: string | null;
   error?: string;
   help?: string;
@@ -53,6 +54,7 @@ type LocationFieldProps = {
 export function LocationField({
   value,
   onChange,
+  reset,
   projectId = null,
   error,
   help,
@@ -73,6 +75,7 @@ export function LocationField({
   const [expanded, setExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const anchorRef = useRef<HTMLSpanElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const listboxRef = useRef<HTMLDivElement | null>(null);
   const { clear, lastCompletedTerm, loading, search, suggestions } = useLocationSearch(projectId);
   const places = suggestions.filter((suggestion) => suggestion.kind !== "country");
@@ -80,6 +83,7 @@ export function LocationField({
   const options = [...countries, ...places];
   const selectedName = localizedLocationLabel(value, locale);
   const currentInput = draft ?? selectedName;
+  const clearLabel = draft !== null ? messages.clearSearch : disabled ? undefined : reset?.label;
   const hasOptions = options.length > 0;
   const listId = `${prefix}-location-list`;
   const visible = expanded && (hasOptions || loading || Boolean(lastCompletedTerm));
@@ -138,7 +142,11 @@ export function LocationField({
     setActiveIndex(-1);
   }
 
-  function clearDraft() {
+  function clearInput() {
+    if (draft === null && reset) {
+      onChange(reset.value);
+      inputRef.current?.focus();
+    }
     clear();
     setDraft(null);
     setExpanded(false);
@@ -186,13 +194,12 @@ export function LocationField({
             onFocus={() => setExpanded(true)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
+            ref={inputRef}
             role="combobox"
             value={currentInput}
           />
-          {draft !== null ? (
-            <LocationClearButton ariaLabel={messages.clearSearch} onClick={clearDraft} />
-          ) : null}
-          {draft === null && variant === "research" ? (
+          {clearLabel ? <LocationClearButton ariaLabel={clearLabel} onClick={clearInput} /> : null}
+          {!clearLabel && variant === "research" ? (
             <CaretDown
               aria-hidden
               className="pointer-events-none absolute right-3 text-fg-muted"

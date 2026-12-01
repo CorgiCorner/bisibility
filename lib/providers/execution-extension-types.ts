@@ -18,6 +18,11 @@ export type DeploymentExecutionInput = {
   credential?: ProviderCredential;
   estimatedCostCents: string;
   estimatedQuantity: string;
+  /**
+   * One read. The execution estimate above is the maximum and sizes the hold; each attempt
+   * reserves this instead, so a second read does not ask for the whole check again.
+   */
+  attemptEstimate?: { costCents: string; quantity: string };
   operationKey: string;
   provider: string;
   /** Persisted identity of a live rank check, verified by private admission. */
@@ -36,8 +41,10 @@ export type DeploymentRankReservationInput = {
   rankCheckId?: string;
   items: readonly {
     keywordId: string;
+    /** Provider cost of one read. The customer price is this read's price times `reads`. */
     estimatedCostCents: string;
     estimatedQuantity: string;
+    reads?: number;
   }[];
 };
 

@@ -13,6 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Open: Story = {
+  globals: { viewport: { value: "mobile1", isRotated: false } },
   args: {
     activeProjectId: mockWorkspaces[0].id,
     canCreateWorkspace: true,

@@ -51,7 +51,7 @@ export type ProjectMarketsView = {
 
 export async function getProjectMarkets(
   projectRef: string,
-  options: { now?: Date; report?: RankTrackerReportOptions } = {},
+  options: { includeRankStats?: boolean; now?: Date; report?: RankTrackerReportOptions } = {},
 ): Promise<ProjectMarketsView> {
   const scope = await requireReadableProject(projectRef);
   const { project } = scope;
@@ -104,16 +104,19 @@ export async function getProjectMarkets(
       ]);
       if (!data) throw new Error("Project not found.");
 
-      const quality = await readLegacyOverviewQuality(
-        tx,
-        scope,
-        data.keywords.filter(
-          (keyword) =>
-            keyword.archivedAt === null &&
-            data.markets.some((market) => market.locationId === keyword.locationId),
-        ),
-        { now, horizon: 3, report: options.report },
-      );
+      const quality =
+        options.includeRankStats === false
+          ? null
+          : await readLegacyOverviewQuality(
+              tx,
+              scope,
+              data.keywords.filter(
+                (keyword) =>
+                  keyword.archivedAt === null &&
+                  data.markets.some((market) => market.locationId === keyword.locationId),
+              ),
+              { now, horizon: 3, report: options.report },
+            );
 
       const markets: ProjectMarketsView["markets"] = data.markets.map((market) => {
         const marketKeywords = data.keywords.filter(
@@ -121,10 +124,6 @@ export async function getProjectMarkets(
         );
         const activeKeywords = marketKeywords.filter((keyword) => keyword.archivedAt === null);
         const deviceCandidates = marketDeviceCandidates(marketKeywords);
-        const rollup = legacyMarketTopThree(
-          activeKeywords.map((keyword) => keyword.publicId),
-          quality.resolutions,
-        );
         return {
           activeKeywordCount: activeKeywords.length,
           distinctKeywordCount: deviceCandidates.length,
@@ -132,7 +131,6 @@ export async function getProjectMarkets(
           trackedDevices: [...new Set(activeKeywords.map((keyword) => keyword.device))],
           canonicalKey: market.location.canonicalKey,
           countryCode: market.location.countryCode,
-          currentVisibility: rollup.currentVisibility,
           displayName: market.location.displayName,
           futureKeywordDevices: market.futureKeywordDevices,
           id: market.publicId,
@@ -147,7 +145,12 @@ export async function getProjectMarkets(
             market.location.languageCode,
           ),
           status: market.status === "active" ? "active" : "paused",
-          topThreeCount: rollup.topThreeCount,
+          ...(quality
+            ? legacyMarketTopThree(
+                activeKeywords.map((keyword) => keyword.publicId),
+                quality.resolutions,
+              )
+            : {}),
         };
       });
       const monthlyCosts = markets

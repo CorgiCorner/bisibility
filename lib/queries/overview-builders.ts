@@ -1,3 +1,4 @@
+import type { PublicIdForPrefix } from "@/lib/db/public-id";
 import { rankBucketColors } from "@/lib/theme/chart-colors";
 import { buildOverviewMetrics } from "./overview-metrics";
 import type {
@@ -32,7 +33,7 @@ export type {
   Tone,
 } from "./overview-view-models";
 
-import type { Snapshot } from "./overview-snapshot";
+import { overviewCheckState, type Snapshot } from "./overview-snapshot";
 
 export { pos, type Snapshot, snapshotFor } from "./overview-snapshot";
 
@@ -169,28 +170,18 @@ export function buildKpis(
   keywordCount: number,
   addedThisMonth: number,
   metrics: OverviewMetrics = buildOverviewMetrics(snapshots),
+  failedRunPublicId?: PublicIdForPrefix<"rcr"> | null,
 ): Kpi[] {
-  const hasCompletedChecks = snapshots.some((item) =>
-    item.keyword.rankChecks.some((check) => check.status === "completed"),
-  );
-  const hasFailedChecks = snapshots.some((item) =>
-    item.keyword.rankChecks.some((check) => check.status === "failed"),
-  );
+  const checkState = overviewCheckState(snapshots.map(({ keyword }) => keyword));
+  const hasFailedChecks = checkState === "failed";
   const hasPositionData = metrics.averagePosition !== null;
   const hasComparison = metrics.averagePositionDelta !== null;
   const averageDelta = roundToDisplayTenth(metrics.averagePositionDelta ?? 0);
   const waitingCopy: OverviewKpiDelta = hasFailedChecks
-    ? { kind: "firstCheckFailed" }
+    ? { kind: "firstCheckFailed", ...(failedRunPublicId ? { runPublicId: failedRunPublicId } : {}) }
     : { kind: "awaitingFirstCheck" };
   const waitingTone = hasFailedChecks ? "negative" : "neutral";
-  const waitingAction = hasFailedChecks ? "check_runs" : undefined;
-  const waitingKpi = (id: OverviewKpiId, value: number | null): Kpi => ({
-    delta: waitingCopy,
-    ...(waitingAction ? { deltaAction: waitingAction } : {}),
-    deltaTone: waitingTone,
-    id,
-    value,
-  });
+  const waitingKpi = (id: OverviewKpiId) => kpi(id, null, waitingCopy, waitingTone);
   const averageCopy: OverviewKpiDelta = hasPositionData
     ? hasComparison
       ? { kind: "averageComparison", value: averageDelta }
@@ -200,12 +191,12 @@ export function buildKpis(
     ? { kind: "countChange", value: metrics.top10Delta ?? 0 }
     : { kind: "new" };
   const visibilityDelta = roundToDisplayTenth(metrics.visibilityDelta ?? 0);
-  if (!hasCompletedChecks) {
+  if (checkState !== "completed") {
     return [
-      waitingKpi("averagePosition", null),
+      waitingKpi("averagePosition"),
       kpi("trackedKeywords", keywordCount, addedThisMonth ? { kind: "countThisMonth", value: addedThisMonth } : { kind: "noNewThisMonth" }),
-      waitingKpi("inTop10", null),
-      waitingKpi("visibility", null),
+      waitingKpi("inTop10"),
+      waitingKpi("visibility"),
     ];
   }
   const visibilityKpi =

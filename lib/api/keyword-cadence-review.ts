@@ -2,6 +2,7 @@ import type { StoredSchedule } from "@/lib/actions/_schedule";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
 import { ScheduleReviewRequiredError } from "@/lib/schedules/errors";
+import { readRestoreAlteredSerpResults } from "@/lib/schedules/review-cost";
 import { keywordCadenceRequiresReview } from "@/lib/schedules/review-decision-keywords";
 import { projectSerpProviderId } from "@/lib/schedules/review-load-shared";
 import { DEFAULT_SERP_DEPTH } from "@/lib/serp/constants";
@@ -27,6 +28,7 @@ export async function assertCadenceReviewNotRequired(
 ) {
   await lockProjectForProviderMutation(tx, projectId);
   const projectProvider = await projectSerpProviderId(tx, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(tx, projectId);
   const defaults = await tx.projectDefaults.findUnique({
     where: { projectId },
     select: { serpDepth: true },
@@ -55,6 +57,7 @@ export async function assertCadenceReviewNotRequired(
         defaults?.serpDepth ?? DEFAULT_SERP_DEPTH,
         new Date(),
         projectProvider,
+        restoreAlteredSerpResults,
       )
     ) {
       throw new ScheduleReviewRequiredError();
@@ -103,6 +106,7 @@ export async function prepareCreateCadenceReview(
       });
   }
   const projectProvider = await projectSerpProviderId(client, projectId);
+  const restoreAlteredSerpResults = await readRestoreAlteredSerpResults(client, projectId);
   const runnable = [...rows.values()].filter(
     (row) =>
       row.schedule &&
@@ -112,6 +116,7 @@ export async function prepareCreateCadenceReview(
         DEFAULT_SERP_DEPTH,
         new Date(),
         projectProvider,
+        restoreAlteredSerpResults,
       ),
   );
   const findExisting = (db: CreateReviewClient, row: (typeof runnable)[number]) =>

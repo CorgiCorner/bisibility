@@ -237,7 +237,7 @@ export function compareRows(opts: {
     },
     {
       ...COMPARE_CRITERIA.hostedPlan,
-      bisibility: featureCell("hostedCloud", "$3/month after a free trial"),
+      bisibility: featureCell("hostedCloud", "Free plan, paid from $3/month"),
       competitor: cell("paid", opts.hostedPlan),
     },
     {

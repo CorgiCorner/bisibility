@@ -115,6 +115,7 @@ export function CopyButton({
 
   const copied = state === "copied";
   const error = state === "error";
+  const useOutlineColors = showLabel && props.variant === "outline" && !copied && !error;
   const tooltipTitle = copied ? t("copied") : error ? t("failed") : copyLabel;
   const color = copied ? "var(--green)" : error ? "var(--red)" : "var(--fg-muted)";
   const hoverColor = copied ? "var(--green)" : error ? "var(--red)" : "var(--accent)";
@@ -138,9 +139,13 @@ export function CopyButton({
         ref={setNodeRef}
         size={iconButtonSizeBySize[size]}
         style={{
-          "--control-color": color,
-          "--control-hover-color": hoverColor,
-          "--control-hover-background-color": hoverBg,
+          ...(!useOutlineColors
+            ? {
+                "--control-color": color,
+                "--control-hover-color": hoverColor,
+                "--control-hover-background-color": hoverBg,
+              }
+            : {}),
           ...(size === "xs" ? { minHeight: 12, minWidth: 12, padding: 0 } : {}),
           ...(showLabel ? { borderRadius: "var(--radius-control)" } : {}),
           transition: `background-color ${MOTION_PRESS}ms ease, color ${MOTION_PRESS}ms ease, transform ${MOTION_PRESS}ms ease`,

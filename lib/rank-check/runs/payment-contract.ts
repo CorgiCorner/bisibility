@@ -23,6 +23,8 @@ export const retainedRankPaymentSchema = z
           depth: z.union([z.literal(10), z.literal(20), z.literal(50), z.literal(100)]),
           quantity: paymentDecimalSchema,
           amount: paymentDecimalSchema,
+          /** Absent on a consent sealed before the second read; those checks quote one read. */
+          reads: z.number().int().min(1).max(2).optional(),
         })
         .strict(),
     ),

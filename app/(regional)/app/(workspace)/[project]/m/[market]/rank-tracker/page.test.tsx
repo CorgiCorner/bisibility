@@ -34,6 +34,10 @@ let capturedGridProps: Record<string, unknown> = {};
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: vi.fn(async () => ({ locale: "en", timeZone: "UTC" })),
 }));
+vi.mock("next/headers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/headers")>()),
+  cookies: async () => ({ get: () => undefined }),
+}));
 
 vi.mock("@/app/(regional)/app/(workspace)/workspace-shell", () => ({
   WorkspaceShell: ({
@@ -49,8 +53,8 @@ vi.mock("@/app/(regional)/app/(workspace)/workspace-shell", () => ({
     </div>
   ),
 }));
-vi.mock("@/components/integrations/provider-recovery/MonitoringAccountBlocksServer", () => ({
-  MonitoringAccountBlocksServer: () => null,
+vi.mock("@/lib/integrations/provider-recovery/monitoring", () => ({
+  readMonitoringAccountBlocks: vi.fn(async () => []),
 }));
 vi.mock("@/components/keywords/grid/KeywordsGrid", () => ({
   KeywordsGrid: (props: Record<string, unknown>) => {
@@ -201,7 +205,7 @@ describe("market Rank Tracker route composition", () => {
     ]);
     mocks.listSchedulerUpgradeIssues.mockResolvedValue([]);
     mocks.loadRankTrackerPersonalContext.mockResolvedValue({ state: pageQuery(null) });
-    mocks.loadRankTrackerCostContext.mockResolvedValue(null);
+    mocks.loadRankTrackerCostContext.mockResolvedValue({ providerId: "dataforseo" });
     mocks.loadRankTrackerPageList.mockImplementation(async (_projectRef, query) => ({
       facets: { intents: [], positions: [], tags: [], topics: [] },
       locations: [],
@@ -228,6 +232,7 @@ describe("market Rank Tracker route composition", () => {
     mocks.resolveProjectAccess.mockResolvedValue({ projectId: "project_1", publicId: PROJECT });
     mocks.resolveRankTrackerPageQuery.mockResolvedValue({
       activeView: null,
+      activeMarketCount: 2,
       status: "ready",
       personalPreferences: {
         views: [],
@@ -254,7 +259,7 @@ describe("market Rank Tracker route composition", () => {
     expect(mocks.loadRankTrackerPageList).toHaveBeenCalledWith(
       PROJECT,
       expect.objectContaining({ lens: { device: "all", locationId: MARKET_LOCATION_KEY } }),
-      [],
+      2,
       { explicitGrouping: undefined },
     );
     expect(capturedGridProps.lens).toEqual({ device: "all", locationId: MARKET_LOCATION_KEY });

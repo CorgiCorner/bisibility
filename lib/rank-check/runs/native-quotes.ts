@@ -18,6 +18,9 @@ export async function quoteRunRows(
     draft.targets.map((target, index) => ({
       depth: target.depth,
       keyword: rows[index].text,
+      ...(typeof input.restoreAlteredSerpResults === "boolean"
+        ? { restoreAlteredSerpResults: input.restoreAlteredSerpResults }
+        : {}),
     })),
   );
   return costs ? await estimateRunRows(rows, projectDepth, input, connection, costs) : draft;

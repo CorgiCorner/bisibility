@@ -271,6 +271,33 @@ describe("AI provider request accounting", () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(begin).not.toHaveBeenCalled();
   });
+  it.each([
+    [
+      "HTTP 403",
+      { status: 403, body: { status_code: 40104, status_message: "Account not verified." } },
+    ],
+    ["restricted envelope", { status: 200, body: { status_code: 40201, tasks: [] } }],
+  ])("classifies a %s as a provider account access refusal", async (_kind, refusal) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json(refusal.body, { status: refusal.status })),
+    );
+    const settle = vi.fn();
+    const error = await aiProviderRequest(
+      {
+        login: "test",
+        password: "secret",
+        usageObserver: { begin: vi.fn().mockResolvedValue("attempt"), settle },
+      },
+      VISIBILITY_PATH,
+      {},
+    ).catch((failure: unknown) => failure);
+    expect(error).toBeInstanceOf(ProviderCallError);
+    expect(error).toMatchObject({ code: "provider_account_restricted" });
+    expect((error as Error).message).toMatch(/AI Visibility/);
+    expect((error as ProviderCallError).costCents).toBe(0);
+    expect(settle).toHaveBeenCalledWith("attempt", expect.objectContaining({ failed: true }));
+  });
   it("aborts the actual paid request at the aggregate deadline and keeps usage unknown", async () => {
     const settle = vi.fn();
     let requestSignal: AbortSignal | undefined;

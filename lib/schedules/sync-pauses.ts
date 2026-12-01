@@ -3,6 +3,7 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { assertProjectWritable } from "@/lib/deployment/project-write-mode";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
 import type { DataSyncKind } from "./types";
 
@@ -37,7 +38,7 @@ export async function writeProjectSyncPause(
   input: { actorId: string | null; enabled: boolean; kind: PauseKind; projectId: string },
 ) {
   const { actorId, enabled, kind, projectId } = input;
-  // Serialize state, legacy mirrors and audit with other project writes.
+  // Serialize pause state and audit with other project writes.
   await lockProjectForProviderMutation(tx, projectId);
   const project = await tx.project.findUniqueOrThrow({
     where: { id: projectId },
@@ -46,19 +47,17 @@ export async function writeProjectSyncPause(
   assertProjectWritable(project);
   const wasEnabled = project.syncPauses.length === 0;
   if (enabled && !wasEnabled) {
+    // A resume lets the sync send requests again; pausing never needs this check.
+    await assertRequestAccessInTransaction(tx, projectId);
     await tx.projectSyncPause.deleteMany({ where: { projectId, kind } });
   }
   if (!enabled && wasEnabled) {
     await tx.projectSyncPause.create({ data: { actorId, kind, projectId } });
   }
 
-  // Older workers still read these mirrors during the rolling deployment.
-  const legacy =
-    kind === "domain_rating"
-      ? { domainRatingEnabled: enabled }
-      : kind === "sitemap_fetch"
-        ? { sitemapMonitoringEnabled: enabled }
-        : null;
-  if (legacy) await tx.project.update({ where: { id: projectId }, data: legacy });
+  // These controls have always refreshed the public project's updated_at.
+  if (kind === "domain_rating" || kind === "sitemap_fetch") {
+    await tx.project.update({ where: { id: projectId }, data: { updatedAt: new Date() } });
+  }
   return wasEnabled;
 }

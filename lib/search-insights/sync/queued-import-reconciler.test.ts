@@ -1,7 +1,27 @@
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { reconcileQueuedSearchInsightsImports } from "./queued-import-reconciler";
 
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
+
 const mocks = vi.hoisted(() => ({
+  findHeld: vi.fn(),
   findMany: vi.fn(),
   resolveGa4: vi.fn(),
   resolveGsc: vi.fn(),
@@ -12,7 +32,15 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     projectSyncPause: { findUnique: async () => null },
-    searchAnalyticsImport: { findMany: mocks.findMany, updateMany: mocks.updateMany },
+    searchAnalyticsImport: {
+      // The hold recheck page and the main scan are separate queries; route them apart so each
+      // test controls the one it is about.
+      findMany: (args: { where: { lastErrorClass?: unknown } }) =>
+        args.where.lastErrorClass === "activation_required"
+          ? mocks.findHeld(args)
+          : mocks.findMany(args),
+      updateMany: mocks.updateMany,
+    },
   },
 }));
 vi.mock("@/lib/temporal/search-insights-client", () => ({
@@ -39,11 +67,152 @@ describe("reconcileQueuedSearchInsightsImports", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.findMany.mockResolvedValue([]);
+    mocks.findHeld.mockResolvedValue([]);
     mocks.resolveGsc.mockResolvedValue({ property: "sc-domain:example.com" });
     mocks.resolveGa4.mockResolvedValue({ property: "123456789" });
     mocks.start.mockResolvedValue({ workflowId: "workflow_1" });
     mocks.startSync.mockResolvedValue({ workflowId: "sync_workflow_1" });
     mocks.updateMany.mockResolvedValue({ count: 1 });
+  });
+
+  it("skips a queued import without request access and starts the next eligible project", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValueOnce(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    mocks.findMany.mockResolvedValue([
+      queued({ projectId: "free_project" }),
+      queued({ id: "import_2", projectId: "paid_project" }),
+    ]);
+    await expect(reconcileQueuedSearchInsightsImports()).resolves.toMatchObject({
+      skippedReasons: { activation_required: 1 },
+      skipped: 1,
+      attempted: 1,
+      failed: 0,
+    });
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ projectId: "paid_project" }),
+    );
+    expect(mocks.startSync).toHaveBeenCalledTimes(0);
+    access.mockRestore();
+  });
+
+  it("holds rows refused for request access so a later paid import is not starved by the scan limit", async () => {
+    type Row = ReturnType<typeof queued> & { lastErrorClass: string | null; updatedAt: number };
+    let clock = 0;
+    const table: Row[] = [
+      ...Array.from({ length: 100 }, (_, index) =>
+        Object.assign(queued({ id: `free_${index}`, projectId: `free_project_${index}` }), {
+          lastErrorClass: null,
+          updatedAt: clock++,
+        }),
+      ),
+      Object.assign(queued({ id: "paid_import", projectId: "paid_project" }), {
+        lastErrorClass: null,
+        updatedAt: clock++,
+      }),
+    ];
+    const held = (row: Row) => row.lastErrorClass === "activation_required";
+    const query = ({
+      cursor,
+      take,
+      where,
+    }: {
+      cursor?: { id: string };
+      take: number;
+      where: { lastErrorClass?: unknown };
+    }) => {
+      const wantsHeld = where.lastErrorClass === "activation_required";
+      const rows = table
+        .filter((row) => (wantsHeld ? held(row) : !held(row)) && row.state === "queued")
+        .sort((a, b) => (wantsHeld ? a.updatedAt - b.updatedAt : 0));
+      const start = cursor ? rows.findIndex((row) => row.id === cursor.id) + 1 : 0;
+      return Promise.resolve(rows.slice(start, start + take));
+    };
+    mocks.findMany.mockImplementation(query);
+    mocks.findHeld.mockImplementation(query);
+    mocks.updateMany.mockImplementation(({ data, where }) => {
+      const row = table.find((candidate) => candidate.id === where.id);
+      if (!row || (where.lastErrorClass && row.lastErrorClass !== where.lastErrorClass)) {
+        return Promise.resolve({ count: 0 });
+      }
+      if ("lastErrorClass" in data) {
+        row.lastErrorClass = data.lastErrorClass;
+        row.updatedAt = clock++;
+      }
+      return Promise.resolve({ count: 1 });
+    });
+    const access = requestAccess.assertRequestAccess.mockImplementation(async (projectId) => {
+      if (projectId.startsWith("free_")) {
+        throw new OperationAccessDeniedError({ reason: "activation_required" });
+      }
+    });
+
+    await expect(reconcileQueuedSearchInsightsImports()).resolves.toMatchObject({
+      attempted: 0,
+      scanned: 100,
+      skippedReasons: { activation_required: 100 },
+    });
+    expect(table.filter(held)).toHaveLength(100);
+    expect(mocks.start).not.toHaveBeenCalled();
+
+    const second = await reconcileQueuedSearchInsightsImports();
+    expect(second).toMatchObject({ attempted: 1, failed: 0, stamped: 1 });
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ projectId: "paid_project" }),
+    );
+    // The bounded recheck page rotates instead of reading the same held rows every sweep.
+    const firstRecheck = access.mock.calls.slice(100, 125).map(([projectId]) => projectId);
+    expect(firstRecheck).toEqual(Array.from({ length: 25 }, (_, index) => `free_project_${index}`));
+    access.mockClear();
+    await reconcileQueuedSearchInsightsImports();
+    expect(access.mock.calls.slice(0, 25).map(([projectId]) => projectId)).toEqual(
+      Array.from({ length: 25 }, (_, index) => `free_project_${index + 25}`),
+    );
+    access.mockRestore();
+  });
+
+  it("releases a held row once its account may run requests and starts it in that sweep", async () => {
+    const row = { ...queued({ id: "held_import" }), lastErrorClass: "activation_required" };
+    let released = false;
+    mocks.findHeld.mockImplementation(() => Promise.resolve(released ? [] : [row]));
+    mocks.findMany.mockImplementation(() => Promise.resolve(released ? [row] : []));
+    mocks.updateMany.mockImplementation(({ data }) => {
+      if (data.lastErrorClass === null) released = true;
+      return Promise.resolve({ count: 1 });
+    });
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+
+    await expect(reconcileQueuedSearchInsightsImports()).resolves.toMatchObject({
+      attempted: 1,
+      released: 1,
+      stamped: 1,
+    });
+    expect(mocks.updateMany).toHaveBeenCalledWith({
+      data: { lastErrorClass: null },
+      where: { id: "held_import", lastErrorClass: "activation_required" },
+    });
+    expect(mocks.start).toHaveBeenCalledOnce();
+  });
+
+  it("isolates a failed hold recheck and keeps the sweep running", async () => {
+    mocks.findHeld.mockResolvedValueOnce([{ id: "held_a", projectId: "project_a" }]);
+    mocks.findMany.mockResolvedValueOnce([queued({ id: "import_b", projectId: "project_b" })]);
+    const access = requestAccess.assertRequestAccess
+      .mockRejectedValueOnce(new Error("database timeout"))
+      .mockResolvedValue(undefined);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+
+    await expect(reconcileQueuedSearchInsightsImports()).resolves.toMatchObject({
+      attempted: 1,
+      failed: 1,
+      stamped: 1,
+    });
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ projectId: "project_b" }),
+    );
+    access.mockRestore();
+    consoleError.mockRestore();
   });
 
   it("starts an eligible frozen queued import and stamps its workflow id", async () => {
@@ -90,7 +259,12 @@ describe("reconcileQueuedSearchInsightsImports", () => {
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       select: expect.any(Object),
       take: 7,
-      where: { pausedReason: null, source: { in: ["gsc", "ga4"] }, state: "queued" },
+      where: {
+        OR: [{ lastErrorClass: null }, { lastErrorClass: { not: "activation_required" } }],
+        pausedReason: null,
+        source: { in: ["gsc", "ga4"] },
+        state: "queued",
+      },
     });
   });
 

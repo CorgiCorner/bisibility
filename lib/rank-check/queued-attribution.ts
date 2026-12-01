@@ -129,11 +129,16 @@ export async function queuedBatchBudgetDeferral(
     return null;
   }
   try {
+    const project = await tx.project.findUnique({
+      where: { id: call.projectId },
+      select: { restoreAlteredSerpResults: true },
+    });
     await assertQueuedRankCheckBatchAllocation(
       {
         connection: { id: batch.connectionId },
         priority: call.priority,
         projectId: call.projectId,
+        restoreAlteredSerpResults: project?.restoreAlteredSerpResults,
         surface: "programmatic" satisfies ProviderRequestSurface,
         tasks: batch.tasks,
       },

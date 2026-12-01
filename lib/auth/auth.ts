@@ -13,6 +13,7 @@ import {
   socialOAuthTwoFactorPlugin,
 } from "@/lib/auth/email-otp-two-factor";
 import { firstRunCreationState } from "@/lib/auth/first-run-context";
+import { legacyOauthResourcePlugin } from "@/lib/auth/legacy-oauth-resource";
 import { loginCodeGuardPlugin, withOtpEmailRequest } from "@/lib/auth/login-code-guard";
 import { oauthConsentGuard } from "@/lib/auth/oauth-consent-guard";
 import {
@@ -270,6 +271,9 @@ export const auth = betterAuth({
         audience: AUTH_URL,
       },
     }),
+    // Runs before the provider so a pre-upgrade client is linked to the one
+    // audience before the per-client resource check.
+    legacyOauthResourcePlugin(MCP_RESOURCE_URL),
     oauthProvider({
       loginPage: "/login",
       consentPage: "/oauth/consent",
@@ -278,10 +282,8 @@ export const auth = betterAuth({
       refreshTokenExpiresIn: OAUTH_REFRESH_TOKEN_TTL_SECONDS,
       allowDynamicClientRegistration: true,
       allowUnauthenticatedClientRegistration: true,
-      silenceWarnings: {
-        oauthAuthServerConfig: true,
-        openidConfig: true,
-      },
+      // Loopback and custom-scheme callbacks stay native; https clients stay web.
+      clientRegistrationDefaultApplicationType: "infer",
       // Registered clients keep exactly the public scope list; `api:*` exists only for the
       // first-party app client, whose opaque tokens `/api/v1` accepts (ADR-021).
       clientRegistrationDefaultScopes: [...oidcScopes],
@@ -294,12 +296,11 @@ export const auth = betterAuth({
         ]),
       ),
       advertisedMetadata: { scopes_supported: [...oidcScopes] },
-      // GHSA-p2fr-6hmx-4528: on this provider line a grant or refresh token bound to one
-      // allowed audience can be exchanged for a token addressed to another allowed audience.
-      // Listing exactly one resource removes the second audience to switch to. Keep this list
-      // at one entry until the provider gains per-client resource binding. `/api/v1` accepts
-      // only opaque tokens, which are issued when the request names no resource.
-      validAudiences: [MCP_RESOURCE_URL],
+      // One configured resource, so a grant cannot be redeemed for a second audience.
+      // Requests that name no resource still receive opaque tokens. Dynamic clients are
+      // linked to this resource; pre-registered clients that omit `resource` stay valid.
+      resources: [MCP_RESOURCE_URL],
+      clientRegistrationDefaultResources: [MCP_RESOURCE_URL],
     }),
     oauthConsentGuard(),
     // ADR-021 native Sign in with Apple: issues only the iOS app token pair, never a session.

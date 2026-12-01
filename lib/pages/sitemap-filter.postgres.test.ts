@@ -8,6 +8,8 @@ import { projectPagesListQuery } from "./list-sql";
 import { connectedSources } from "./pages.test-fixture";
 import { normalizeStoredSitemapReads, type StoredSitemapRead } from "./sitemap-read-model";
 import { latestSitemapReadsQuery } from "./sitemap-sql";
+import { existingVsNewQueries } from "./snapshot-query";
+import { getProjectPageTagView } from "./tag-queries";
 
 const mocks = vi.hoisted(() => ({ query: vi.fn(), read: vi.fn(), scope: vi.fn() }));
 vi.mock("server-only", () => ({}));
@@ -25,6 +27,7 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     project: { findFirst: async () => ({ id: "project_1", domain: "example.com" }) },
     providerConnection: { findFirst: async () => null },
+    tag: { findMany: async () => [] },
     $queryRaw: mocks.query,
   },
 }));
@@ -145,6 +148,49 @@ it.each(table)("count: $state / $filter", async ({ state, filter, paths, checked
   const rows = (await db.query<{ path: string }>(query.rows.text, query.rows.values)).rows;
   expect(counts).toMatchObject({ all: 2, total: paths.length, sitemapChecked: checked });
   expect(rows.map((row) => row.path)).toEqual(paths);
+});
+
+it.each(["tags", "snapshot"] as const)("uses sitemap evidence in the %s summary", async (view) => {
+  await db.exec(`
+    INSERT INTO page_snapshots VALUES ('active','project_1','2026-10-01',2,NULL);
+    INSERT INTO page_snapshot_pages VALUES ('active','a'), ('active','b');
+    INSERT INTO project_page_sources VALUES
+      ('a','sitemap','2026-10-01','2026-10-03','{"listed":true}'),
+      ('b','sitemap','2026-10-01','2026-10-02','{"listed":true}');
+  `);
+  const read = evidence("complete");
+  if (view === "snapshot") {
+    const { summary } = existingVsNewQueries({
+      from: now,
+      to: now,
+      host: "example.com",
+      metric: "clicks",
+      projectId: "project_1",
+      sessions: "none",
+      ga4Property: null,
+      gscProperty: null,
+      sitemapRead: read,
+    });
+    expect((await db.query(summary.text, summary.values)).rows).toEqual([
+      { snapshotPages: 2, existingPages: 1, freshPages: 0, removedPages: 1 },
+    ]);
+    return;
+  }
+  await db.exec(`
+    ALTER TABLE tags ADD PRIMARY KEY (id), ADD COLUMN "projectId" text;
+    ALTER TABLE page_tags ADD COLUMN id text;
+    CREATE TABLE keyword_tags (id text, "tagId" text);
+    CREATE TABLE tag_page_rules (id text PRIMARY KEY, "tagId" text, kind text, pattern text,
+      "sitemapUrl" text, "excludePatterns" text[], urls text[], "autoJoin" boolean,
+      "tagTargetingKeywords" boolean);
+    INSERT INTO tags VALUES ('tag','tag_1','Sample','project_1');
+    INSERT INTO page_tags VALUES ('a','tag','page_tag_a'), ('b','tag','page_tag_b');
+  `);
+  mocks.read.mockResolvedValue(read);
+  const result = await getProjectPageTagView("project_1");
+  expect(result.rows).toMatchObject([
+    { tagId: "tag_1", pages: 2, existingPages: 1, newPages: 0, removedPages: 1 },
+  ]);
 });
 
 it.each(table)("list: $state / $filter", async ({ state, filter, status, paths }) => {

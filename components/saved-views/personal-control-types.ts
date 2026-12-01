@@ -1,5 +1,6 @@
 import type { ActionResult } from "@/lib/actions/action-result";
 import type {
+  SavePersonalPresentationInput,
   SetPersonalDefaultInput,
   UserProjectSurfacePreference,
 } from "@/lib/project-surface-preferences/model";
@@ -39,6 +40,8 @@ export type PersonalViewLabels = {
   visibility: string;
 };
 
+export type PersonalPreferenceResult = Promise<ActionResult<UserProjectSurfacePreference>>;
+
 export type PersonalSavedViewsControlProps = {
   activeViewId: string | null;
   canCreateShared: boolean;
@@ -58,11 +61,15 @@ export type PersonalSavedViewsControlProps = {
   preference: EffectivePersonalPreference;
   projectId: string;
   scopeSummary: string;
+  formatTriggerLabel?: (name: string) => string;
   /** Opaque session/project/surface identity; changing it discards all client draft state. */
   scopeKey: string;
-  setDefaultAction: (
-    input: SetPersonalDefaultInput,
-  ) => Promise<ActionResult<UserProjectSurfacePreference>>;
+  savePersonalLayout?: {
+    action: (input: SavePersonalPresentationInput) => PersonalPreferenceResult;
+    label: string;
+    modified: boolean;
+  };
+  setDefaultAction: (input: SetPersonalDefaultInput) => PersonalPreferenceResult;
   updateAction: (
     input: UpdateSavedViewV2Input,
   ) => Promise<ActionResult<CanonicalSavedViewResource>>;

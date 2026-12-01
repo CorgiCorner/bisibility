@@ -180,7 +180,7 @@ it("shows the retained SerpAPI customer price as Credits, independently of reque
   render(<UsageSummary data={data} />);
   await userEvent.click(screen.getByText("Usage details"));
   const table = screen.getByRole("table");
-  expect(table).toHaveTextContent("13.0001 Credits");
+  expect(table).toHaveTextContent("about 130 credits");
   expect(table).toHaveTextContent("Requests");
   expect(table).not.toHaveTextContent("$0.12");
   expect(within(table).queryByRole("columnheader", { name: "Units" })).toBeNull();

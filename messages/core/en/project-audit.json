@@ -126,6 +126,7 @@
         "entityMatchConfirmed": "Business match confirmed",
         "entityMatchRejected": "Business match rejected",
         "entityRematched": "Business matched again",
+        "alteredResultsUpdated": "Altered results setting updated",
         "experimentalModulesUpdated": "Experimental modules updated",
         "firstRankCheckQueued": "First rank check queued",
         "inspectionBudgetUpdated": "Inspection budget updated",

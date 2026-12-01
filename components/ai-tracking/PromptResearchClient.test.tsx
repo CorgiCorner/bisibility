@@ -257,3 +257,18 @@ it("restores the research keyword when URL props change without remounting the c
     "documentation",
   );
 });
+
+it("asks for a paid plan instead of offering a refused estimate retry", async () => {
+  mocks.lookup.mockResolvedValue({
+    ok: false,
+    reason: "activation_required",
+    message: "Activate a paid plan to run this action.",
+  });
+  view("tools");
+  await waitFor(() => expect(mocks.lookup).toHaveBeenCalledTimes(1));
+  await userEvent.click(screen.getByRole("button", { name: /Find prompts/ }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    tracking.projectAiTracking.research.activationRequired,
+  );
+  expect(screen.queryByRole("button", { name: "Refresh estimate" })).not.toBeInTheDocument();
+});

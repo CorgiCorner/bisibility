@@ -5,6 +5,8 @@ import {
   withAnalyticsSyncScope,
 } from "@/lib/analytics/analytics-sync-scope";
 import { prisma } from "@/lib/db/prisma";
+import { activationRefusalOf } from "@/lib/operations/access-error";
+import { assertRequestAccess, withRequestAccessScope } from "@/lib/operations/access-extension";
 import { createGscSearchAnalyticsSession } from "@/lib/providers/analytics/gsc-search-analytics";
 import { providerChainWhere } from "@/lib/rank-check/provider-chain-order";
 import { isProjectSyncPaused } from "@/lib/schedules/sync-pauses";
@@ -31,6 +33,7 @@ import { reprobeWaitingImport } from "./waiting-first-data";
 import { refreshReadyWindowFacts } from "./window-facts-refresh";
 
 export type IncrementalStatus =
+  | "activation_required"
   | "already_claimed"
   | "backfill_queued"
   | "failed"
@@ -160,9 +163,8 @@ async function runIncrementalSyncImpl(input: {
         },
         where: userPauseGuard(row.id),
       });
-      if (row.pausedReason === "rate_limited") {
+      if (row.pausedReason === "rate_limited")
         logSyncInfo(formatSyncResumed({ reason: "quota", stream: "incremental" }));
-      }
       return { daysProcessed: 0, projectId: input.projectId, status: "no_new_days" };
     }
 
@@ -222,9 +224,8 @@ async function runIncrementalSyncImpl(input: {
         projectId: input.projectId,
       });
     }
-    if (row.pausedReason === "rate_limited") {
+    if (row.pausedReason === "rate_limited")
       logSyncInfo(formatSyncResumed({ reason: "quota", stream: "incremental" }));
-    }
     return { daysProcessed, projectId: input.projectId, status: "synced" };
   } catch (error) {
     const reason = await recordImportFailure({
@@ -246,11 +247,12 @@ async function runOrganicSessionsIncrementalForProject(input: { now: Date; proje
   try {
     const connection = await resolveOrganicSessionsConnection(input.projectId);
     if (!connection) return;
-    await ensureSearchInsightsImport({
+    const admission = await ensureSearchInsightsImport({
       projectId: input.projectId,
       property: connection.property,
       source: "ga4",
     });
+    if (admission.status === "activation_required") return;
     try {
       await cacheGa4KeyEventsConfiguration({
         credentials: connection.credentials,
@@ -315,13 +317,15 @@ export async function runIncrementalForAllProjects(
   return { projects: results };
 }
 
-export function runIncrementalSync(input: Parameters<typeof runIncrementalSyncImpl>[0]) {
-  return withAnalyticsSyncScope(
-    { projectId: input.projectId, provider: "gsc", trigger: input.analyticsTrigger ?? "unknown" },
-    () => runIncrementalSyncImpl(input),
-    (result) =>
-      !["failed", "needs_reauth", "rate_limited", "not_connected", "user_paused"].includes(
-        result.status,
-      ),
-  );
-}
+const FAILED = new Set(["failed", "needs_reauth", "rate_limited", "not_connected", "user_paused"]);
+// One scope for the run: the nested sessions, import and key-events gates reuse this decision.
+export const runIncrementalSync = (input: Parameters<typeof runIncrementalSyncImpl>[0]) =>
+  withRequestAccessScope(async () => {
+    const refused = await activationRefusalOf(assertRequestAccess(input.projectId));
+    if (refused) return { daysProcessed: 0, projectId: input.projectId, status: refused.reason };
+    return withAnalyticsSyncScope(
+      { projectId: input.projectId, provider: "gsc", trigger: input.analyticsTrigger ?? "unknown" },
+      () => runIncrementalSyncImpl(input),
+      (result) => !FAILED.has(result.status),
+    );
+  });

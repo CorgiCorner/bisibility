@@ -248,10 +248,15 @@
       }
     },
     "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
       "pro": "Pro",
+      "solo": "Solo",
       "trial": "Trial",
       "trialDaysShort": "{days, plural, other {トライアル · #日}}",
-      "trialDays": "{days, plural, other {トライアル · 残り#日}}"
+      "trialDays": "{days, plural, other {トライアル · 残り#日}}",
+      "free": "Free",
+      "freeTitle": "Free プランです。設定は保存されていますが、チェックは実行されません。チェックを実行するには有料プランを有効にしてください。"
     },
     "userMenu": {
       "accountMenu": "アカウントメニュー",
@@ -277,7 +282,7 @@
     },
     "market": {
       "add": "市場を追加",
-      "all": "すべての市場",
+      "all": "すべての有効な市場",
       "count": "{count, plural, =0 {キーワードなし} other {#件のキーワード}}",
       "dialog": "市場を切り替え",
       "empty": "最初の市場を追加すると、どの地域・どの言語でキーワードを追跡するかを選べます。",
@@ -289,6 +294,7 @@
       "paused": "一時停止中"
     },
     "header": {
+      "toolbar": "ヘッダーの操作",
       "changeContext": "コンテキストを変更",
       "copyRunId": "実行 ID をコピー",
       "gettingStartedProgress": "セットアップ、{settled} / {total, plural, other {# ステップ}} 完了",
@@ -493,6 +499,9 @@
       "live": "ライブ",
       "reconnecting": "再接続中",
       "connecting": "接続中"
+    },
+    "activation": {
+      "action": "プランを有効にする"
     }
   }
 }

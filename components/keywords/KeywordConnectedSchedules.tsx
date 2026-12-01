@@ -19,7 +19,7 @@ export function KeywordConnectedSchedules({
 }>) {
   const t = useTranslations("projectRankTracker.keywordDetail.header");
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4 border-t border-border pt-3">
+    <div className="-mx-5 flex flex-wrap items-start justify-between gap-4 border-t border-border px-5 pt-3">
       <div className="grid justify-items-start gap-1.5 text-left">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-fg-muted">
           {t("connectedSchedule")}
@@ -27,7 +27,7 @@ export function KeywordConnectedSchedules({
         <div className="flex flex-wrap items-center gap-3">
           <ScheduleCell projectRef={projectRef} targets={[keywordScheduleTarget(keyword)]} />
           {onChange ? (
-            <Button variant="ghost" size="xs" onClick={onChange} type="button">
+            <Button variant="outline" size="xs" onClick={onChange} type="button">
               {keyword.checkSchedule ? t("changeSchedule") : t("setSchedule")}
             </Button>
           ) : null}

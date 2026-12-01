@@ -179,11 +179,23 @@ export async function findStoredBacklinks(input: {
   });
   if (!snapshot) return null;
   if (input.provider === "unknown" && snapshotProvider(snapshot.summary) !== "unknown") return null;
+  return storedBacklinksResult(snapshot, input.now);
+}
+
+export async function readBacklinksSnapshot(projectId: string, id: string) {
+  const snapshot = await prisma.backlinkSnapshot.findFirst({
+    include: { rows: { orderBy: { id: "asc" } } },
+    where: { id, projectId },
+  });
+  return snapshot ? storedBacklinksResult(snapshot) : null;
+}
+
+function storedBacklinksResult(snapshot: SnapshotWithRows, now?: Date) {
   const freshUntil = demoResearchFreshUntil([snapshot.fetchedAt]);
   if (!freshUntil) return null;
   return {
     ...snapshotEnvelope(snapshot, { cached: true, costCents: 0, now: snapshot.fetchedAt }),
-    ...demoResearchStorageState({ freshUntil, now: input.now, savedAt: snapshot.fetchedAt }),
+    ...demoResearchStorageState({ freshUntil, now, savedAt: snapshot.fetchedAt }),
   };
 }
 

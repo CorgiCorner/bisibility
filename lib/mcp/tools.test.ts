@@ -55,13 +55,13 @@ describe("MCP tool dispatch", () => {
     vi.clearAllMocks();
   });
 
-  it("publishes the 148-tool canonical mirror", () => {
+  it("publishes the 154-tool canonical mirror", () => {
     const definitions = getMcpToolDefinitions();
 
     expect(canonicalContract.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
-    expect(canonicalContract.length).toBe(148);
+    expect(canonicalContract.length).toBe(154);
     expect(definitions.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
-    expect(definitions).toHaveLength(148);
+    expect(definitions).toHaveLength(154);
     expect(definitions.some((tool) => tool.name === "preview_project_defaults")).toBe(true);
     expect(definitions.every((tool) => /^[a-z][a-z0-9_]*$/.test(tool.name))).toBe(true);
     expect(definitions.some((tool) => tool.name.startsWith("bisibility_"))).toBe(false);

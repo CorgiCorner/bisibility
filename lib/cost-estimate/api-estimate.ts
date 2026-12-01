@@ -1,4 +1,5 @@
 import { centsToDollars } from "@/lib/format/currency";
+import { maxRankCheckCostCents, rankCheckMaxReads } from "@/lib/rank-check/second-read";
 import { DEFAULT_SERP_DEPTH } from "@/lib/serp/constants";
 import type { CostEstimateData, CostEstimateQuery } from "./api-contract";
 import {
@@ -11,12 +12,24 @@ import {
 } from "./estimate";
 import { scheduledRunsPerMonth } from "./project-estimate";
 
-export function optionResponse(option: FlatRateOption) {
+/**
+ * One option's price facts. `top_100_check_cost_*` is one read including the altered-results
+ * surcharge page; `max_reads` and `max_top_100_check_cost_*` say what a check may cost at most,
+ * because a DataForSEO check may be read twice (see lib/rank-check/second-read.ts).
+ */
+export function optionResponse(option: FlatRateOption, providerId: string) {
   const perCheckCostCents = flatPerCheckCostCents(option, DEFAULT_SERP_DEPTH);
+  const maxReads = rankCheckMaxReads({ hosted: true, provider: providerId });
+  const maxPerCheckCostCents = maxRankCheckCostCents(perCheckCostCents, maxReads);
   return {
     additional_page_cost_cents: option.additionalPageCostCents,
     additional_page_cost_usd: centsToDollars(option.additionalPageCostCents),
+    fixed_surcharge_cents: option.fixedSurchargeCents ?? 0,
+    fixed_surcharge_usd: centsToDollars(option.fixedSurchargeCents ?? 0),
     key: option.key,
+    max_reads: maxReads,
+    max_top_100_check_cost_cents: maxPerCheckCostCents,
+    max_top_100_check_cost_usd: centsToDollars(maxPerCheckCostCents),
     label: option.label,
     short_label: option.shortLabel,
     turnaround: option.turnaround,
@@ -69,7 +82,7 @@ export function estimateForQuery(query: CostEstimateQuery, rate: ProviderRate): 
     rate_checked_at: rate.checkedAt,
     rate_source_url: rate.sourceUrl,
     ...(estimate.selectedOption
-      ? { selected_option: optionResponse(estimate.selectedOption) }
+      ? { selected_option: optionResponse(estimate.selectedOption, rate.providerId) }
       : {}),
     ...(estimate.selectedPlan && runs !== null
       ? { selected_plan: planResponse(estimate.selectedPlan) }

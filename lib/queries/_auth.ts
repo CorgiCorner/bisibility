@@ -63,6 +63,7 @@ async function loadProject(projectId: string, onMissing: () => never) {
       name: true,
       ownerId: true,
       publicId: true,
+      restoreAlteredSerpResults: true,
       trackingScope: true,
       writeMode: true,
     },

@@ -1,5 +1,6 @@
 "use client";
 
+import { ActivationRefusal } from "@/components/shell/ActivationLink";
 import { Button } from "@/components/ui/Button";
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { MenuSelect, type MenuSelectOption } from "@/components/ui/MenuSelect";
@@ -12,6 +13,7 @@ import {
   groupGoogleProperties,
 } from "@/lib/integrations/google-property-grouping";
 import type { GoogleOAuthSetup, GooglePropertyOption } from "@/lib/integrations/types";
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/operations/access-error";
 import { projectSearchSyncSchema } from "@/lib/schemas/project";
 import type { SearchSyncPreflightPlan } from "@/lib/search-insights/sync/plan";
 import {
@@ -275,7 +277,9 @@ export function ConnectDrawerOauthSelection({
               weight="regular"
             />
             <span>
-              {setup.failure ? (
+              {setup.reason === "activation_required" ? (
+                <ActivationRefusal>{ACTIVATION_REQUIRED_DETAIL}</ActivationRefusal>
+              ) : setup.failure ? (
                 googlePropertyOauthFailureMessage(setup.failure, t)
               ) : isGa4 && setup.failureClass ? (
                 <span className="flex flex-col gap-1">

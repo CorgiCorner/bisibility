@@ -3,6 +3,7 @@ import { pagesPerCheck } from "@/lib/cost-estimate/estimate";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { meteringNamespace } from "@/lib/metering/runtime";
 import { ownCredentialVersion } from "@/lib/provider-usage/credential-version";
+import { resolvePoisonedResults } from "@/lib/providers/serp/dataforseo-resolve-poisoned";
 import { serpDepthValues } from "@/lib/serp/constants";
 import { formatQuantity } from "@usagekit/core";
 import { nativeProviderCatalog } from "./catalog-source";
@@ -28,7 +29,7 @@ export async function loadNativeRankContexts(
       id: true,
       provider: true,
       projectId: true,
-      project: { select: { ownerId: true } },
+      project: { select: { ownerId: true, restoreAlteredSerpResults: true } },
       credentialsEncrypted: true,
       enabled: true,
       status: true,
@@ -59,7 +60,12 @@ export async function loadNativeRankContexts(
           : {
               method: "POST",
               url: "/v3/serp/google/organic/live/advanced",
-              body: [{ depth }],
+              body: [
+                {
+                  depth,
+                  ...resolvePoisonedResults(connection.project.restoreAlteredSerpResults),
+                },
+              ],
             },
       );
       if (matched.operation === "unknown") continue;

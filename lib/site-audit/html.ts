@@ -91,14 +91,14 @@ export function inspectHtml(
     .filter((node) => node.tagName === "a")
     .map((node) => attribute(node, "href"))
     .filter((href): href is string => href !== null);
-  const discovered = [
+  const documentLinks = [
     ...new Set(
       links
         .map((href) => sameOriginAuditUrl(href, base, url.origin))
         .filter((linked): linked is URL => !!linked && isAuditDocumentUrl(linked))
         .map((linked) => linked.href),
     ),
-  ].slice(0, 200);
+  ];
   let externalLinkCount = 0;
   let internalLinkCount = 0;
   for (const href of links) {
@@ -142,10 +142,17 @@ export function inspectHtml(
     robots,
     internalLinkCount,
     externalLinkCount,
-    internalLinks: discovered.slice(0, 5),
+    internalLinks: documentLinks.slice(0, 5),
     imageCount: images.length,
     missingAltCount,
     issues,
   };
-  return { page, discovered: isHtml && input.status < 400 ? discovered : [] };
+  const canDiscover = isHtml && input.status < 400;
+  const discoveryTruncated = canDiscover && (nodes.length >= 15_000 || documentLinks.length > 200);
+  return {
+    page,
+    discovered: canDiscover ? documentLinks.slice(0, 200) : [],
+    discoveryTruncated,
+    discoveryComplete: canDiscover && !discoveryTruncated,
+  };
 }

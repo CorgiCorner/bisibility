@@ -1,3 +1,4 @@
+import { measurementResultFilters, scheduleFilters } from "@/lib/keywords/keyword-filter-model";
 import {
   RANK_TRACKER_MAX_PAGE,
   RANK_TRACKER_SORT_FIELDS,
@@ -19,7 +20,9 @@ const schema = z
         contains: z.string().trim().max(80),
         intents: names,
         lastCheck: z.enum(["any", "completed", "failed", "not_checked", "running"]),
+        measurementResult: z.enum(measurementResultFilters).default("any"),
         position: z.array(z.enum(["top3", "top10", "11-50", "51-100"])).max(4),
+        schedule: z.enum(scheduleFilters).default("any"),
         serp: z.array(z.enum(["featured", "paa", "sitelinks", "image", "video", "ai"])).max(6),
         tags: z.array(z.string().trim().max(40)).max(20),
         topics: names,

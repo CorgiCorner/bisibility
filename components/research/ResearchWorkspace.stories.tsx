@@ -48,14 +48,7 @@ export const Idle: Story = {
   args: {
     addKeywordsAction: async () => ({ created: 0, keywords: [], warning: null }),
     canDeleteSavedKeywords: true,
-    checkHealth: {
-      budget: { reason: undefined, capCents: 5000, exhausted: false, spentCents: 1280 },
-      currentFailures: { count: 0, latestCheckId: null },
-      failed24h: { count: 0, latest: null },
-      providerConnected: true,
-      providerRate: { overrideCents: null, providerId: "dataforseo" },
-      runningCount: 0,
-    },
+    checkHealth: { budget: { exhausted: false } },
     context,
     costContext: {
       capCents: 5000,
@@ -93,10 +86,7 @@ export const Idle: Story = {
 export const BudgetExhausted: Story = {
   args: {
     ...Idle.args,
-    checkHealth: {
-      ...Idle.args?.checkHealth,
-      budget: { reason: undefined, capCents: 5000, exhausted: true, spentCents: 5000 },
-    } as never,
+    checkHealth: { budget: { exhausted: true } },
   },
 };
 

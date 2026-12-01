@@ -11,6 +11,7 @@ import { notifyRankCheckCompleted, notifyRankCheckFailed } from "@/lib/notificat
 import { publishOperationChanged } from "@/lib/notifications/realtime";
 import { persistRankCheckObservation } from "@/lib/observation/persist";
 import { captureRecoveryCandidate } from "@/lib/provider-evidence/recovery/capture";
+import { recordProviderConnectionUse } from "@/lib/providers/connection-usage";
 import type { RankCheckFailureCode } from "@/lib/rank-check/failure-presentation";
 import { DEFAULT_SERP_DEPTH } from "@/lib/serp/constants";
 import { emitSignal } from "@/lib/signals/emit";
@@ -105,10 +106,7 @@ export async function persistRankCheck(
       });
     }
     if (target.connectionId) {
-      await tx.providerConnection.update({
-        data: { lastUsedAt: result.rankCheck.checkedAt },
-        where: { id: target.connectionId },
-      });
+      await recordProviderConnectionUse(tx, target.connectionId, result.rankCheck.checkedAt);
     }
     await writeRankCheckAudit(tx, {
       action: "rank_check.completed",

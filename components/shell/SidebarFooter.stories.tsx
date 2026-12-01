@@ -47,6 +47,7 @@ export const Pro: Story = {
     planStatus: { kind: "pro" },
     projectRef,
     showBrand: true,
+    showHostedLinks: true,
     version: "1.2.3",
   },
   decorators: [withShellMessages],
@@ -57,6 +58,7 @@ export const Trial: Story = {
     planStatus: { days: 3, kind: "trial" },
     projectRef,
     showBrand: true,
+    showHostedLinks: true,
     version: "1.2.3",
   },
   decorators: [withShellMessages],
@@ -67,6 +69,7 @@ export const CollapsedTrial: Story = {
     collapsed: true,
     planStatus: { days: 3, kind: "trial" },
     projectRef,
+    showHostedLinks: true,
     version: "1.2.3",
   },
   decorators: [
@@ -77,6 +80,20 @@ export const CollapsedTrial: Story = {
       </div>
     ),
   ],
+};
+
+export const CollapsedFree: Story = {
+  ...CollapsedTrial,
+  args: {
+    ...CollapsedTrial.args,
+    planStatus: { kind: "free", href: null },
+    version: "0.50.0",
+  },
+};
+
+export const CollapsedAgency: Story = {
+  ...CollapsedFree,
+  args: { ...CollapsedFree.args, planStatus: { kind: "agency" } },
 };
 
 export const Collapsed: Story = {

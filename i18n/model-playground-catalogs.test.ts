@@ -32,7 +32,19 @@ const englishMessages = flattenMessageCatalog(english);
 describe("Model Playground locale contract", () => {
   const usedKeys = sourceKeys(
     ["components/ai-research", "components/integrations"],
-    resultCopyKeys.map((key) => `projectAiResearch.modelPlayground.${key}`),
+    [
+      ...resultCopyKeys.map((key) => `projectAiResearch.modelPlayground.${key}`),
+      "researchHistory.checks",
+      "researchHistory.reports",
+      "researchHistory.runs",
+      "researchHistory.emptyChecks",
+      "researchHistory.emptyReports",
+      "researchHistory.emptyRuns",
+      "researchHistory.noMatchesDescription",
+      "researchHistory.loadOlderChecks",
+      "researchHistory.loadOlderReports",
+      "researchHistory.loadOlderRuns",
+    ],
     Object.keys(english),
     (file) =>
       file.includes("/integrations/") ||

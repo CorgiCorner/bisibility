@@ -17,7 +17,8 @@ const mocks = vi.hoisted(() => ({
   get: vi.fn(),
   create: vi.fn(),
   project: vi.fn(),
-  setEnabled: vi.fn(),
+  createPause: vi.fn(),
+  deletePause: vi.fn(),
   receipt: vi.fn(),
   keyword: vi.fn(),
   rank: vi.fn(),
@@ -64,10 +65,10 @@ vi.mock("@/lib/db/prisma", () => {
     project: {
       findFirst: mocks.project,
       findUniqueOrThrow: mocks.project,
-      update: mocks.setEnabled,
+      update: async () => ({}),
     },
     projectDefaults: { findUnique: async () => null },
-    projectSyncPause: { create: async () => ({}), deleteMany: async () => ({ count: 1 }) },
+    projectSyncPause: { create: mocks.createPause, deleteMany: mocks.deletePause },
     providerConnection: { findFirst: async () => null },
     keyword: { findMany: mocks.keyword },
     checkSchedule: { findFirst: mocks.rank },
@@ -109,12 +110,15 @@ beforeEach(() => {
   mocks.project.mockImplementation(async () => ({
     id: "project_1",
     publicId: projectId,
-    domainRatingEnabled: enabled,
     syncPauses: enabled ? [] : [{ kind: "domain_rating" }],
     writeMode: "active",
   }));
-  mocks.setEnabled.mockImplementation(async (args) => {
-    enabled = args.data.domainRatingEnabled;
+  mocks.createPause.mockImplementation(async () => {
+    enabled = false;
+  });
+  mocks.deletePause.mockImplementation(async () => {
+    enabled = true;
+    return { count: 1 };
   });
   mocks.create.mockResolvedValue({ publicId: rankId });
   mocks.keyword.mockResolvedValue([]);
@@ -192,7 +196,8 @@ it("creates a rank schedule and refuses data sync creation or edits to sync prop
   expect(patch.status).toBe(400);
   expect(await patch.json()).toMatchObject({ code: "data_sync_state_only" });
   expect(mocks.create).toHaveBeenCalledTimes(1);
-  expect(mocks.setEnabled).not.toHaveBeenCalled();
+  expect(mocks.createPause).not.toHaveBeenCalled();
+  expect(mocks.deletePause).not.toHaveBeenCalled();
 });
 
 it("previews, refuses an increase without review, accepts a fresh review and refuses replay", async () => {
@@ -210,7 +215,7 @@ it("previews, refuses an increase without review, accepts a fresh review and ref
   const missing = await call("PATCH", `${path}/${id}`, update);
   expect(missing.status).toBe(428);
   expect(await missing.json()).toMatchObject({ code: "schedule_review_required" });
-  expect(mocks.setEnabled).not.toHaveBeenCalled();
+  expect(mocks.deletePause).not.toHaveBeenCalled();
 
   const stale = await call("PATCH", `${path}/${id}`, {
     ...update,
@@ -223,6 +228,9 @@ it("previews, refuses an increase without review, accepts a fresh review and ref
   const allowed = await call("PATCH", `${path}/${id}`, { ...update, review });
   expect(allowed.status).toBe(200);
   expect(await allowed.json()).toMatchObject({ id, state: "active" });
+  expect(mocks.deletePause).toHaveBeenCalledWith({
+    where: { kind: "domain_rating", projectId: "project_1" },
+  });
   expect(mocks.receipt).toHaveBeenCalledTimes(1);
   expect((await call("PATCH", `${path}/${id}`, { ...update, review })).status).toBe(409);
   expect(mocks.receipt).toHaveBeenCalledTimes(1);
@@ -294,14 +302,13 @@ it("pauses a paid data sync without requiring a receipt", async () => {
   mocks.project.mockResolvedValue({
     id: "project_1",
     publicId: projectId,
-    domainRatingEnabled: true,
     syncPauses: [],
     writeMode: "active",
   });
   const response = await call("PATCH", `${path}/${id}`, { state: "paused" });
   expect(response.status).toBe(200);
   expect(await response.json()).toMatchObject({ id, state: "paused" });
-  expect(mocks.setEnabled).toHaveBeenCalledTimes(1);
+  expect(mocks.createPause).toHaveBeenCalledTimes(1);
   expect(mocks.receipt).not.toHaveBeenCalled();
 });
 
@@ -318,7 +325,6 @@ it("refuses a member's Domain Rating pause and preview with 403 and lets an admi
   mocks.project.mockResolvedValue({
     id: "project_1",
     publicId: projectId,
-    domainRatingEnabled: true,
     syncPauses: [],
     writeMode: "active",
   });
@@ -331,13 +337,12 @@ it("refuses a member's Domain Rating pause and preview with 403 and lets an admi
     schedule: { state: "paused" },
   });
   expect(preview.status).toBe(403);
-  expect(mocks.setEnabled).not.toHaveBeenCalled();
+  expect(mocks.createPause).not.toHaveBeenCalled();
 
   personal("admin");
   const allowed = await call("PATCH", `${path}/${id}`, { state: "paused" });
   expect(allowed.status).toBe(200);
-  expect(mocks.setEnabled).toHaveBeenCalledWith({
-    data: { domainRatingEnabled: false },
-    where: { id: "project_1" },
+  expect(mocks.createPause).toHaveBeenCalledWith({
+    data: { actorId: expect.any(String), kind: "domain_rating", projectId: "project_1" },
   });
 });

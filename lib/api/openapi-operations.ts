@@ -50,7 +50,15 @@ export function withCreditsExhausted<T extends object>(operation: T) {
   };
 }
 
-/** Publish the paid-access refusal without coupling it to provider cost amounts. */
+/** Free operations that can still refuse with activation_required before a provider request. */
+const activationSensitiveStorageOperations = new Set([
+  "updatePromptTrackerPrompt",
+  "updatePromptTrackerTopic",
+  "getModelPlaygroundCatalog",
+  "previewModelPlaygroundRun",
+]);
+
+/** Publish access refusals without coupling them to provider cost amounts. */
 export function withOperationAccessProblems<T extends { paths: Record<string, unknown> }>(
   document: T,
 ): T {
@@ -63,10 +71,12 @@ export function withOperationAccessProblems<T extends { paths: Record<string, un
             operationId?: string;
             responses?: Record<string, { description?: string }>;
           };
-          if (
-            !operation?.operationId ||
-            (!operationSpend(operation.operationId) && operation.operationId !== "runSiteAudit")
-          )
+          if (!operation?.operationId) return [method, value];
+          const paid =
+            Boolean(operationSpend(operation.operationId)) ||
+            operation.operationId === "runSiteAudit" ||
+            operation.operationId === "resumeSiteAuditRun";
+          if (!paid && !activationSensitiveStorageOperations.has(operation.operationId))
             return [method, value];
           const forbidden = operation.responses?.["403"];
           const ladderForbidden = "Forbidden; capacity denials use plan_limit_reached";
@@ -74,23 +84,37 @@ export function withOperationAccessProblems<T extends { paths: Record<string, un
             ladderForbidden,
             "Forbidden",
           );
+          const activation = `${prior}, or activation_required: activate a paid plan`;
+          const genericProblem = { $ref: "#/components/schemas/Problem" };
+          const activationProblem = { $ref: "#/components/schemas/ActivationRequiredProblem" };
           return [
             method,
             {
               ...operation,
               responses: {
                 ...operation.responses,
-                "403": problemResponse(
-                  `${prior}, or subscription_required: paid access is required for this operation`,
-                  {
-                    anyOf: [
-                      { $ref: "#/components/schemas/SubscriptionRequiredProblem" },
-                      { $ref: "#/components/schemas/Problem" },
-                    ],
-                    ...sdkName("PaidOperationForbiddenProblem"),
-                    ...taggedUnion("type", ["subscriptionRequired", "problem"]),
-                  },
-                ),
+                "403": paid
+                  ? problemResponse(
+                      `${activation}, or subscription_required: paid access is required for this operation`,
+                      {
+                        anyOf: [
+                          activationProblem,
+                          { $ref: "#/components/schemas/SubscriptionRequiredProblem" },
+                          genericProblem,
+                        ],
+                        ...sdkName("PaidOperationForbiddenProblem"),
+                        ...taggedUnion("type", [
+                          "activationRequired",
+                          "subscriptionRequired",
+                          "problem",
+                        ]),
+                      },
+                    )
+                  : problemResponse(activation, {
+                      anyOf: [activationProblem, genericProblem],
+                      ...sdkName("ActivationForbiddenProblem"),
+                      ...taggedUnion("type", ["activationRequired", "problem"]),
+                    }),
               },
             },
           ];

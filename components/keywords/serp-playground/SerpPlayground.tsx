@@ -1,6 +1,7 @@
 "use client";
 
 import { LocationField } from "@/components/keywords/LocationField";
+import { ResearchResultsToolbar } from "@/components/research-history/ResearchResultsToolbar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FieldLabel } from "@/components/ui/FieldLabel";
@@ -63,6 +64,8 @@ export function SerpPlayground({
     refresh,
   } = useSerpPlayground(projectRef, data, service);
   const [queryFocused, setQueryFocused] = useState(false);
+  const isDefaultLocation =
+    location.canonicalKey.split("@")[0] === data.location.canonicalKey.split("@")[0];
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
       <div>
@@ -100,20 +103,17 @@ export function SerpPlayground({
                 selectRun={selectRun}
               />
             </div>
-            <div className="flex items-end gap-2">
-              <SerpPlaygroundHistoryButton projectRef={projectRef} selectRun={selectRun} />
-              <Button
-                type="submit"
-                disabled={
-                  !data.canRun || !hasConnection || !providers.length || !query.trim() || busy
-                }
-                loading={busy && !pendingRun}
-                startIcon={<MagnifyingGlassIcon weight="regular" size={16} aria-hidden />}
-                size="input"
-              >
-                {t("search")}
-              </Button>
-            </div>
+            <Button
+              type="submit"
+              disabled={
+                !data.canRun || !hasConnection || !providers.length || !query.trim() || busy
+              }
+              loading={busy && !pendingRun}
+              startIcon={<MagnifyingGlassIcon weight="regular" size={16} aria-hidden />}
+              size="input"
+            >
+              {t("search")}
+            </Button>
           </div>
           <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <LocationField
@@ -122,6 +122,9 @@ export function SerpPlayground({
                 setLocation(next);
                 if (next.languageCode) setLanguage(next.languageCode);
               }}
+              reset={
+                isDefaultLocation ? undefined : { label: t("locationReset"), value: data.location }
+              }
               projectId={projectRef}
               disabled={busy}
               label={t("location")}
@@ -214,7 +217,9 @@ export function SerpPlayground({
           </p>
         ) : null}
       </Card>
-      <div className="flex min-w-0 items-center gap-3 overflow-x-auto">
+      <ResearchResultsToolbar
+        history={<SerpPlaygroundHistoryButton projectRef={projectRef} selectRun={selectRun} />}
+      >
         <SegmentedControl
           className="shrink-0"
           ariaLabel={t("view")}
@@ -228,7 +233,7 @@ export function SerpPlayground({
             { value: "provider", label: t("providerJson"), tooltip: t("providerJsonHelp") },
           ]}
         />
-      </div>
+      </ResearchResultsToolbar>
       {run ? (
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
           <div className="grid min-w-0 gap-1.5">

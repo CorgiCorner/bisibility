@@ -3,7 +3,10 @@ import "server-only";
 
 import type { CostRateInfo } from "@/lib/cost-estimate/project-estimate";
 import { prisma } from "@/lib/db/prisma";
-import { rankCheckBudgetAmounts } from "@/lib/metering/rank-check-budget-read";
+import {
+  rankCheckBudgetAmounts,
+  rankCheckBudgetExhausted,
+} from "@/lib/metering/rank-check-budget-read";
 import { requireReadableProject } from "./_auth";
 import { projectConnectionNotice } from "./rank-check-run-deferral";
 import { getRequestPrimarySerpProvider } from "./workspace-request-data";
@@ -101,7 +104,7 @@ export async function getCheckHealth(projectId: string, options: { now?: Date } 
     getRequestPrimarySerpProvider(project.id),
     projectConnectionNotice(project.id),
   ]);
-  const { capCents, reservedCents, spentCents } = reading;
+  const { capCents, spentCents } = reading;
   const configuredCost =
     provider?.costPerCheckCents == null ? null : Number(provider.costPerCheckCents);
   const providerRate: CostRateInfo = {
@@ -120,10 +123,7 @@ export async function getCheckHealth(projectId: string, options: { now?: Date } 
         : reading.uncertain
           ? ("usage_reconciliation_required" as const)
           : undefined,
-      exhausted:
-        !reading.present ||
-        reading.uncertain ||
-        (reading.limited && spentCents + reservedCents >= capCents),
+      exhausted: rankCheckBudgetExhausted(reading),
       spentCents,
     },
     connectionNotice,

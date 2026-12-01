@@ -2,7 +2,7 @@ import { modelColumnSchema, modelPlaygroundDraftSchema } from "@/lib/model-playg
 import { ModelTransportError } from "@/lib/providers/model/errors";
 import type { ModelProvider } from "@/lib/providers/model/types";
 import { z } from "zod";
-import { capability } from "./capabilities";
+import { MODEL_ID } from "./capabilities";
 
 const request = z
   .object({
@@ -22,13 +22,11 @@ export function prepareRequest(input: Parameters<ModelProvider["generate"]>[1]) 
   if (!parsed.success) throw new ModelTransportError("invalid_request");
   const value = parsed.data;
   const { column } = value;
-  const entry = capability(column.modelId);
   const { search, temperature, maxOutputTokens } = column.settings;
   if (
     column.providerId !== "openai" ||
-    !entry ||
-    maxOutputTokens > entry.maximum ||
-    (temperature !== undefined && !entry.temperature) ||
+    column.modelId !== MODEL_ID ||
+    temperature !== undefined ||
     !["off", "openai_web_search"].includes(search.mode) ||
     search.countryCode !== undefined
   )
@@ -45,8 +43,6 @@ export function prepareRequest(input: Parameters<ModelProvider["generate"]>[1]) 
     background: false,
     truncation: "disabled",
     text: { format: { type: "text" } },
-    ...(temperature === undefined ? {} : { temperature }),
-    ...(entry.alias === "gpt-5" ? { reasoning: { effort: "medium" } } : {}),
     tools: searching ? [{ type: "web_search" }] : [],
     tool_choice: searching ? "auto" : "none",
     ...(searching ? { max_tool_calls: maxCalls, include: ["web_search_call.action.sources"] } : {}),

@@ -302,8 +302,8 @@
         "balance": "Balance: {balance, number}",
         "dataforseo": {
           "capability": "Also powers keyword research and difficulty.",
-          "costCaption": "Pay per check - from ~$0.002",
-          "costDetail": "Billed in USD at your configured depth - about $0.002 at Top 10 and $0.02 at Top 100. New accounts get $1 of trial credit; top-ups start at $50 and are not a monthly fee.",
+          "costCaption": "Pay per check - from ~$0.004 up to ~$0.008",
+          "costDetail": "Billed in USD at your configured depth - from about $0.004 up to $0.008 at Top 10 and about $0.022 up to $0.044 at Top 100, because a check that looks altered is read once more. A project can turn restored results off in settings for one page per check. New accounts get $1 of trial credit; top-ups start at $50 and are not a monthly fee.",
           "label": "DataForSEO"
         },
         "getCredentials": "Get API credentials",

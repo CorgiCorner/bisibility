@@ -7,6 +7,7 @@ import {
 } from "@/lib/actions/_shared";
 import { recordAppAction } from "@/lib/activity/app-mutation";
 import { prisma } from "@/lib/db/prisma";
+import { isExactCreditCapCents } from "@/lib/format/credit-count";
 import { setProjectSpendingLimit } from "@/lib/metering/project-spending-limit";
 import { z } from "zod";
 
@@ -14,10 +15,18 @@ const MAX_BUDGET_CAP_CENTS = 100_000_000;
 
 const updateProjectBudgetSchema = z
   .object({
-    capCents: z.number().int().positive().max(MAX_BUDGET_CAP_CENTS).nullable(),
+    capCents: z.number().positive().max(MAX_BUDGET_CAP_CENTS).nullable(),
     funding: z.enum(["byok", "platform"]).default("byok"),
     projectId: z.string().trim().min(1).max(120),
   })
+  .refine(
+    (data) =>
+      data.capCents === null ||
+      (data.funding === "platform"
+        ? isExactCreditCapCents(data.capCents)
+        : Number.isSafeInteger(data.capCents)),
+    { path: ["capCents"] },
+  )
   // Your keys always keep a limit; the Credits limit is optional within the wallet.
   .refine((data) => data.funding === "platform" || data.capCents !== null, {
     path: ["capCents"],

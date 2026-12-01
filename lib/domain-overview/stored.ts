@@ -2,6 +2,7 @@ import "server-only";
 import type { ActionPaymentReceipt } from "@/lib/action-payment/contract";
 import { prisma } from "@/lib/db/prisma";
 import { demoResearchFreshUntil, demoResearchStorageState } from "@/lib/demo/research-storage";
+import type { DomainOverviewSnapshot } from "@/lib/generated/prisma/client";
 import type {
   DomainRankMetrics,
   HistoricalOverviewRow,
@@ -80,7 +81,18 @@ export async function findStoredDomainOverview(input: {
       },
     },
   });
-  if (!snapshot) return null;
+  return snapshot ? storedDomainOverviewResult(snapshot, input) : null;
+}
+
+export async function readDomainOverviewSnapshot(projectId: string, id: string) {
+  const snapshot = await prisma.domainOverviewSnapshot.findFirst({ where: { id, projectId } });
+  return snapshot ? storedDomainOverviewResult(snapshot, {}) : null;
+}
+
+function storedDomainOverviewResult(
+  snapshot: DomainOverviewSnapshot,
+  input: { countryCode?: string; now?: Date },
+): StoredDomainOverviewResult | null {
   const freshUntil = demoResearchFreshUntil([snapshot.fetchedAt]);
   if (!freshUntil) return null;
   const overview = storedMetrics(snapshot.overview);

@@ -22,6 +22,8 @@ export type QueuedResultAttemptOptions = {
   /** When the owning activity attempt reaches its start-to-close timeout. */
   activityDeadlineAt?: Date;
   deadlineAt?: Date;
+  /** Hold a qualifying first read instead of closing the check. Omitted on the pre-patch path. */
+  secondRead?: boolean;
   signal?: AbortSignal;
 };
 

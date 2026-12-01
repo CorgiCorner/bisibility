@@ -1,7 +1,12 @@
+import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/operations/access-error";
 import type { ScheduleMutationCode } from "@/lib/schedules/errors";
 import { NextResponse } from "next/server";
 
+export { ACTIVATION_REQUIRED_DETAIL };
+export const ACTIVATION_REQUIRED_TYPE = "https://bisibility.com/problems/activation-required";
+
 export type ApiErrorCode =
+  | "activation_required"
   | ScheduleMutationCode
   | "bad_request"
   | "budget_exhausted"
@@ -68,6 +73,7 @@ type ApiResponseInit = {
 const docsBaseUrl = "https://bisibility.com/docs/api/errors";
 
 const errorTitles = {
+  activation_required: "Activation required",
   bad_request: "Bad request",
   budget_exhausted: "Budget exhausted",
   byok_required: "Own provider key required",
@@ -144,13 +150,16 @@ export function resourceResponse<T>(resource: T, init: ApiResponseInit = {}) {
   return jsonResponse(resource, { headers: init.headers, status: init.status ?? 200 });
 }
 
-export function errorResponse(
+export function buildProblemDetails(
   code: ApiErrorCode,
   detail: string,
   status: number,
   init: ApiResponseInit = {},
-) {
-  const slug = code === "subscription_required" ? "subscription-required" : code;
+): ProblemDetails {
+  const slug =
+    code === "activation_required" || code === "subscription_required"
+      ? code.replace("_", "-")
+      : code;
   const docsUrl = `${docsBaseUrl}#${slug}`;
   const body: ProblemDetails = {
     detail,
@@ -161,7 +170,7 @@ export function errorResponse(
     type: `https://bisibility.com/problems/${slug}`,
   };
   if (code.startsWith("schedule_") || code.startsWith("data_sync_")) body.code = code;
-  if (code === "plan_limit_reached") body.code = code;
+  if (code === "activation_required" || code === "plan_limit_reached") body.code = code;
   if (code === "subscription_required") {
     body.code = code;
     body.subscriptionRequired = true;
@@ -173,6 +182,16 @@ export function errorResponse(
     body.details = init.problemDetails;
   }
 
+  return body;
+}
+
+export function errorResponse(
+  code: ApiErrorCode,
+  detail: string,
+  status: number,
+  init: ApiResponseInit = {},
+) {
+  const body = buildProblemDetails(code, detail, status, init);
   const headers = new Headers(init.headers);
   headers.set("Content-Type", "application/problem+json");
 

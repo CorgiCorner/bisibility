@@ -41,7 +41,7 @@ export function KeywordHeaderContext({
       {/* biome-ignore lint/a11y/useSemanticElements: navigation context, not form fields */}
       <div
         aria-label={t("keywordContext")}
-        className="flex min-w-0 max-w-full flex-wrap items-center gap-2"
+        className="flex min-w-0 flex-nowrap items-center gap-2"
         role="group"
       >
         <TargetSwitcher

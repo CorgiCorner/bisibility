@@ -21,6 +21,15 @@ describe("connection read recovery boundary", () => {
   });
 
   it.each([
+    { meta: { driverAdapterError: { cause: { originalCode: "EHOSTUNREACH" } } } },
+    new Error("Invalid database read invocation:\nread EHOSTUNREACH"),
+  ])("handles an unreachable database host within the retry limit", async (failure) => {
+    const read = vi.fn().mockRejectedValue(failure);
+    await expect(retryTransientDatabaseRead(read)).resolves.toEqual({ ok: false });
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
     "Connection terminated due to connection timeout",
     "Connection terminated unexpectedly",
     "connection timeout",

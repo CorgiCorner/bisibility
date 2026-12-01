@@ -7,6 +7,7 @@ import { resolveProviderCredentials } from "@/lib/providers/credentials";
 import { redactProviderResponse } from "@/lib/providers/provider-response";
 import type { SerpRankResult } from "@/lib/providers/types";
 import type { RankCheckScheduleInput } from "@/lib/rank-check/schedule";
+import type { RankReadsSummary } from "@/lib/rank-check/second-read";
 
 export const PROVIDER_NOT_CONNECTED_MESSAGE = "Connect a SERP provider before running rank checks.";
 
@@ -40,10 +41,16 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 
-export function rankCheckRaw(rank: SerpRankResult, connectionId?: string) {
+export function rankCheckRaw(
+  rank: SerpRankResult,
+  connectionId?: string,
+  reads?: RankReadsSummary | null,
+) {
   const json: Record<string, unknown> = isRecord(rank.raw) ? structuredClone(rank.raw) : {};
   const native = rank.raw?.provider_response ?? rank.providerResponse;
   if (native !== undefined) json.provider_response = redactProviderResponse(native);
+  // Retained beside the winning read: why this check was read twice and what each read found.
+  if (reads) json.rank_reads = reads;
   if (isRecord(json) && isRecord(json.snapshotContinuation) && connectionId) {
     json.snapshotContinuation.connectionId = connectionId;
   }

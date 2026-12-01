@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id-resources";
 import { assertProjectWritable } from "@/lib/deployment/project-write-mode";
 import { type AgentReport, Prisma } from "@/lib/generated/prisma/client";
+import { expiredSiteAuditDetailsAt, isSiteAuditSummaryExpired } from "@/lib/site-audit/retention";
 import {
   type AgentReportInput,
   type AgentReportResource,
@@ -16,16 +17,31 @@ import {
   storedAgentReportSchema,
 } from "./model";
 
-function resource(row: AgentReport): AgentReportResource {
+function resource(
+  row: AgentReport & {
+    siteAuditRetention?: { detailsUntil: Date | null; detailsPurgedAt: Date | null } | null;
+  },
+): AgentReportResource {
   const { body, provenance, kind, title } = storedAgentReportSchema.parse({
     body: row.body,
     provenance: row.provenance,
     kind: row.kind,
     title: row.title,
   });
+  const expired = expiredSiteAuditDetailsAt(row.siteAuditRetention);
+  const retainedBody =
+    expired && kind === "site_audit"
+      ? { ...body, pages: [], detailsExpiredAt: expired.toISOString() }
+      : expired && kind === "site_audit_recheck"
+        ? { ...body, targets: [] }
+        : body;
+  if (expired && kind === "site_audit_recheck") {
+    delete retainedBody.observedStatus;
+    delete provenance.recheck;
+  }
   return {
     id: row.publicId,
-    body,
+    body: retainedBody,
     provenance,
     kind,
     title,
@@ -39,9 +55,10 @@ export async function createAgentReport(
     actorId?: string | null;
     cacheReuseUntil?: Date;
     requestId?: string;
+    siteAuditRetention?: Prisma.SiteAuditRetentionCreateWithoutReportInput;
   },
 ) {
-  const { projectId, actorId, cacheReuseUntil, requestId, ...payload } = input;
+  const { projectId, actorId, cacheReuseUntil, requestId, siteAuditRetention, ...payload } = input;
   const data = agentReportSchema.parse(payload);
   const project = await prisma.project.findUniqueOrThrow({
     where: { id: projectId },
@@ -57,6 +74,7 @@ export async function createAgentReport(
   const row = {
     ...data,
     ...(cacheReuseUntil ? { cacheReuseUntil } : {}),
+    ...(siteAuditRetention ? { siteAuditRetention: { create: siteAuditRetention } } : {}),
     projectId,
     publicId,
     createdById: actorId ?? null,
@@ -88,6 +106,7 @@ export async function listAgentReports(input: {
     where: {
       projectId: input.projectId,
       ...(kind ? { kind } : {}),
+      ...retainedReportSummaryFilter(),
       ...(before ? { createdAt: { lt: new Date(before) } } : {}),
     },
     orderBy: [{ createdAt: "desc" }, { publicId: "desc" }],
@@ -106,8 +125,9 @@ export async function getAgentReportRecord(input: { projectId: string; reportId:
   const publicId = agentReportIdSchema.parse(input.reportId);
   const row = await prisma.agentReport.findFirst({
     where: { projectId: input.projectId, publicId },
+    include: { siteAuditRetention: true },
   });
-  if (!row) return null;
+  if (!row || isSiteAuditSummaryExpired(row.siteAuditRetention)) return null;
   const report = resource(row);
   if (report.kind === "prompt_explorer" && report.provenance.source === "model_playground") {
     const linked = await prisma.modelPlaygroundRun.findFirst({
@@ -130,6 +150,25 @@ export function findAgentReport(input: { projectId: string; publicId: string }) 
   return getAgentReport({ projectId: input.projectId, reportId: input.publicId });
 }
 
+function retainedReportSummaryFilter(): Prisma.AgentReportWhereInput {
+  return {
+    OR: [
+      { siteAuditRetention: null },
+      { siteAuditRetention: { summaryUntil: null } },
+      { siteAuditRetention: { summaryUntil: { gt: new Date() } } },
+    ],
+  };
+}
+
+// An expired report can still be the boundary of a previously issued page.
+export async function findAgentReportCursor(projectId: string, reportId: string) {
+  const row = await prisma.agentReport.findFirst({
+    where: { projectId, publicId: agentReportIdSchema.parse(reportId) },
+    select: { publicId: true, kind: true, createdAt: true },
+  });
+  return row && { id: row.publicId, kind: row.kind, createdAt: row.createdAt.toISOString() };
+}
+
 export async function listAgentReportPage(input: {
   projectId: string;
   kind?: string;
@@ -141,12 +180,15 @@ export async function listAgentReportPage(input: {
     where: {
       projectId: input.projectId,
       ...(kind ? { kind } : {}),
+      ...retainedReportSummaryFilter(),
       ...(input.after
         ? {
-            OR: [
-              { createdAt: { lt: new Date(input.after.createdAt) } },
-              { createdAt: new Date(input.after.createdAt), publicId: { lt: input.after.id } },
-            ],
+            AND: {
+              OR: [
+                { createdAt: { lt: new Date(input.after.createdAt) } },
+                { createdAt: new Date(input.after.createdAt), publicId: { lt: input.after.id } },
+              ],
+            },
           }
         : {}),
     },

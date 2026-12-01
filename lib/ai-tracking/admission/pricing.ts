@@ -10,13 +10,34 @@ export const TRACKING_PRICE_SOURCES = [
   "https://dataforseo.com/pricing/ai-optimization/llm-scraper",
   "https://dataforseo.com/pricing/serp/google-organic-serp-api",
 ];
-function assertTrackingPriceFresh(now = Date.now()) {
+export const TRACKING_PRICE_REVIEW_LOG_MESSAGE =
+  "AI tracking price bounds are due for review against DataForSEO pricing.";
+let trackingPriceReviewLogged = false;
+/**
+ * The bounds above are maintainer-reviewed constants. An old review date is a reminder for
+ * maintainers, never a reason to refuse checks: shipped images (self-host and Cloud) keep
+ * running long after any fixed date, so this logs once per process instead of throwing.
+ */
+export function remindTrackingPriceReview(
+  now = Date.now(),
+  warn: (message: string, details: Record<string, unknown>) => void = console.warn,
+) {
+  if (trackingPriceReviewLogged) return;
   const age = now - Date.parse(TRACKING_PRICE_CHECKED_AT);
-  if (age < 0 || age > TRACKING_PRICE_MAX_AGE_MS)
-    throw new Error("Tracking price verification is stale.");
+  if (age <= TRACKING_PRICE_MAX_AGE_MS) return;
+  trackingPriceReviewLogged = true;
+  warn(TRACKING_PRICE_REVIEW_LOG_MESSAGE, {
+    checkedAt: TRACKING_PRICE_CHECKED_AT,
+    ageDays: Math.floor(age / 86400_000),
+    sources: TRACKING_PRICE_SOURCES,
+  });
+}
+/** Test seam: lets a suite observe the once-per-process reminder again. */
+export function resetTrackingPriceReviewReminder() {
+  trackingPriceReviewLogged = false;
 }
 export function trackingPriceBound(configuration: SourceConfiguration, now = Date.now()) {
-  assertTrackingPriceFresh(now);
+  remindTrackingPriceReview(now);
   const queued = configuration.endpoint.endsWith("task_post");
   if (configuration.source === "consumer_scrape") return queued ? 0.12 : 0.4;
   if (configuration.source === "google_aio") return queued ? 0.12 : 0.4;
@@ -27,7 +48,7 @@ export async function trackingModelForecast(
   prompt: string,
   deadline: number,
 ) {
-  assertTrackingPriceFresh();
+  remindTrackingPriceReview();
   if (configuration.source !== "model_api") {
     const searchOperator =
       /(?:allinanchor|allintext|allintitle|allinurl|define|filetype|id|inanchor|info|intext|intitle|inurl|link|site):/i;

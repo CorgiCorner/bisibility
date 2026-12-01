@@ -1,10 +1,11 @@
 "use client";
-import { LocalReportCard } from "@/components/local-reports/LocalReportCard";
 import { Button } from "@/components/ui/Button";
 import { Calendar } from "@/components/ui/Calendar";
+import { MenuItem } from "@/components/ui/MenuItem";
 import { MenuSelect } from "@/components/ui/MenuSelect";
+import { menuSelectRowStyle } from "@/components/ui/MenuSelectOptionItem";
+import { CompactBadge } from "@/components/ui/Pill";
 import { Popup } from "@/components/ui/Popup";
-import { StatusChip } from "@/components/ui/StatusChip";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { toolbarControlClassName } from "@/components/ui/toolbar-control-styles";
 import { rankTrackerAsOfFormSchema } from "@/lib/keywords/rank-tracker-as-of-input";
@@ -23,10 +24,13 @@ import {
 import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-local-model";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank";
+import { MapPinIcon } from "@phosphor-icons/react/dist/csr/MapPin";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { RankTrackerLocalReportState } from "./RankTrackerLocalReportState";
 
 const clockOptions = (count: number) =>
   Array.from({ length: count }, (_, value) => {
@@ -53,6 +57,9 @@ export function RankTrackerReportScopeControl({
   const router = useRouter(),
     params = useSearchParams(),
     scope = rankTrackerScope(query);
+  const localState = local?.context.state ?? "missing";
+  const needsLocalSetup = scope.view === "local" && localState !== "ready";
+  const choices = local?.context.choices ?? [];
   const [timeAnchor, setTimeAnchor] = useState<HTMLElement | null>(null);
   const form = useForm({
     values: { date: scope.asOf?.slice(0, 16) ?? "" },
@@ -94,7 +101,7 @@ export function RankTrackerReportScopeControl({
     );
   }
   return (
-    <section aria-label={t("title")} className="grid gap-2">
+    <section aria-label={t("title")} className="grid gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <MenuSelect
           ariaLabel={t("view")}
@@ -105,9 +112,7 @@ export function RankTrackerReportScopeControl({
             {
               value: "ai_overviews",
               label: t("ai_overviews"),
-              trailing: (
-                <StatusChip dot={false} label={t("new")} size="sm" tone="info" variant="solid" />
-              ),
+              trailing: <CompactBadge>{t("new")}</CompactBadge>,
             },
           ]}
           onChange={(view) => {
@@ -115,28 +120,69 @@ export function RankTrackerReportScopeControl({
               go({ view }, ["reportView"]);
           }}
         />
-        {scope.view === "local" ? (
+        {scope.view === "local" && choices.length > 0 ? (
           <MenuSelect
             ariaLabel={t("subject")}
             value={JSON.stringify(scope.subject)}
             searchable
+            menuFooter={
+              localSetupHref ? (
+                <MenuItem
+                  component={Link}
+                  href={localSetupHref}
+                  leadingIcon={<MapPinIcon size={15} weight="regular" />}
+                  style={{ ...menuSelectRowStyle, justifyContent: "flex-start" }}
+                >
+                  {t("setupBusiness")}
+                </MenuItem>
+              ) : null
+            }
             options={[
               { value: "null", label: t("chooseSubject") },
-              ...(local?.context.choices ?? []).map((choice) => ({
+              ...choices.map((choice) => ({
                 value: JSON.stringify(choice.selection),
                 label: choice.label,
               })),
             ]}
             onChange={(value) => {
-              const choice = local?.context.choices.find(
-                (item) => JSON.stringify(item.selection) === value,
-              );
+              const choice = choices.find((item) => JSON.stringify(item.selection) === value);
               if (value === "null" || choice)
                 go({ subject: choice?.selection ?? null }, ["localSubject"]);
             }}
           />
         ) : null}
-        {scope.view === "ai_overviews" ? null : (
+        {!needsLocalSetup ? (
+          <Tooltip
+            content={
+              scope.view === "local"
+                ? `${t("membership")} ${t("localScope")}`
+                : scope.view === "ai_overviews"
+                  ? `${t("membership")} ${t("aiOverviewScope")}`
+                  : t("membership")
+            }
+            semantics="description"
+            placement="top"
+            disabled={Boolean(timeAnchor)}
+          >
+            <Button
+              size="sm"
+              variant="outline"
+              className={`${toolbarControlClassName} h-8.5 px-2.5`}
+              style={{ fontWeight: 400 }}
+              aria-label={`${t("asOfUtc")}: ${snapshotLabel}`}
+              aria-haspopup="dialog"
+              aria-expanded={Boolean(timeAnchor)}
+              startIcon={<CalendarBlankIcon weight="regular" aria-hidden size={15} />}
+              onClick={(event) => {
+                form.reset({ date: scope.asOf?.slice(0, 16) ?? "" });
+                setTimeAnchor(event.currentTarget);
+              }}
+            >
+              {snapshotLabel}
+            </Button>
+          </Tooltip>
+        ) : null}
+        {scope.view === "general" ? (
           <MenuSelect
             ariaLabel={t("period")}
             triggerTitle={t("comparisonHelp", { days: format.number(scope.comparisonDays) })}
@@ -151,36 +197,7 @@ export function RankTrackerReportScopeControl({
               if (days) go({ comparisonDays: days }, ["comparisonDays"]);
             }}
           />
-        )}
-        <Tooltip
-          content={
-            scope.view === "local"
-              ? `${t("membership")} ${t("localScope")}`
-              : scope.view === "ai_overviews"
-                ? `${t("membership")} ${t("aiOverviewScope")}`
-                : t("membership")
-          }
-          semantics="description"
-          placement="top"
-          disabled={Boolean(timeAnchor)}
-        >
-          <Button
-            size="sm"
-            variant="outline"
-            className={`${toolbarControlClassName} h-8.5 px-2.5`}
-            style={{ fontWeight: 400 }}
-            aria-label={`${t("asOfUtc")}: ${snapshotLabel}`}
-            aria-haspopup="dialog"
-            aria-expanded={Boolean(timeAnchor)}
-            startIcon={<CalendarBlankIcon weight="regular" aria-hidden size={15} />}
-            onClick={(event) => {
-              form.reset({ date: scope.asOf?.slice(0, 16) ?? "" });
-              setTimeAnchor(event.currentTarget);
-            }}
-          >
-            {snapshotLabel}
-          </Button>
-        </Tooltip>
+        ) : null}
       </div>
       <Popup
         anchorEl={timeAnchor}
@@ -254,22 +271,7 @@ export function RankTrackerReportScopeControl({
         </form>
       </Popup>
       {scope.view === "local" ? (
-        <>
-          {local?.context.state !== "ready" ? (
-            <>
-              <p role="status">{t(`state.${local?.context.state ?? "missing"}`)}</p>
-              {localSetupHref ? (
-                <Button href={localSetupHref} variant="outline" className="justify-self-start">
-                  {t("setupBusiness")}
-                </Button>
-              ) : null}
-            </>
-          ) : null}
-          {local?.unsupportedFilters ? <p role="status">{t("unsupportedFilters")}</p> : null}
-          {local?.summary ? (
-            <LocalReportCard namespace="projectRankTracker.localSummary" report={local.summary} />
-          ) : null}
-        </>
+        <RankTrackerLocalReportState local={local} localSetupHref={localSetupHref} />
       ) : null}
     </section>
   );

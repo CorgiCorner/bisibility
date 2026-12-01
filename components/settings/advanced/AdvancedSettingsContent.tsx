@@ -1,6 +1,10 @@
 "use client";
 
 import {
+  AlteredResultsCard,
+  type UpdateAlteredResults,
+} from "@/components/settings/advanced/AlteredResultsCard";
+import {
   type BackupExportAction,
   BackupExportCard,
 } from "@/components/settings/advanced/BackupExportCard";
@@ -19,6 +23,7 @@ type AdvancedProject = {
   domain: string;
   name: string;
   projectId: string;
+  restoreAlteredSerpResults?: boolean;
   writeMode: "active" | "migration_hold" | "migrated";
 };
 
@@ -37,6 +42,8 @@ export type AdvancedSettingsContentProps = {
   auditEntries: readonly AuditEntry[] | null;
   canDeleteProject: boolean;
   canManageMigration: boolean;
+  canRestoreAlteredResults?: boolean;
+  updateAlteredResults?: UpdateAlteredResults;
   defaultMigrationTargetOrigin?: string;
   deployment: "cloud" | "self-host";
   project: AdvancedProject;
@@ -47,12 +54,20 @@ export function AdvancedSettingsContent({
   auditEntries,
   canDeleteProject,
   canManageMigration,
+  canRestoreAlteredResults = false,
+  updateAlteredResults,
   defaultMigrationTargetOrigin = "",
   deployment,
   project,
 }: Readonly<AdvancedSettingsContentProps>) {
   return (
     <div className="flex flex-col gap-3.5 lg:max-w-[760px]" data-advanced-settings="">
+      <AlteredResultsCard
+        canEdit={canRestoreAlteredResults}
+        projectId={project.projectId}
+        restoreAlteredSerpResults={project.restoreAlteredSerpResults !== false}
+        updateAlteredResults={updateAlteredResults}
+      />
       {auditEntries ? (
         <RecentAuditCard entries={auditEntries} projectId={project.projectId} />
       ) : null}

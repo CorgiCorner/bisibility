@@ -178,6 +178,7 @@ export function frozenRunnerInput(
     ...input,
     depth: request.depth,
     stopOnMatch: request.stopOnMatch,
+    restoreAlteredSerpResults: session.binding.source.policy.restoreAlteredSerpResults !== false,
     keyword: {
       ...input.keyword,
       text: request.keyword,

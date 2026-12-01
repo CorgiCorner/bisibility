@@ -394,10 +394,11 @@ describe("rank-check run planner", () => {
       serpDepth: null,
     };
     const result = await scheduleAdmission(input, new Date());
-    expect(result.itemCosts).toEqual([0.2, 1]);
-    expect(result.estimatedCostCents).toBe(2);
+    // DataForSEO quotes the maximum: one read plus one possible repeat.
+    expect(result.itemCosts).toEqual([0.4, 2]);
+    expect(result.estimatedCostCents).toBe(3);
     expect(mocks.assertBudget.mock.calls[0]?.[2]).toMatchObject({
-      estimatedCostCents: 2,
+      estimatedCostCents: 3,
       funding: "byok",
     });
     expect(mocks.assertBudget.mock.calls[0]?.[2]).not.toHaveProperty("estimatedCustomerCents");
@@ -447,6 +448,40 @@ describe("rank-check run planner", () => {
     );
   });
 
+  it("prices the schedule from the project restoration setting", async () => {
+    mocks.loadChain.mockResolvedValue([
+      {
+        credentialSource: "hosted",
+        id: "connection_1",
+        provider: "dataforseo",
+      },
+    ]);
+    mocks.nativeCosts.mockResolvedValue(undefined);
+    const keywords = [{ id: "a", text: "plain" }];
+    const on = await scheduleAdmission(
+      {
+        keywords,
+        project: { defaults: { serpDepth: 10 }, restoreAlteredSerpResults: true },
+        projectId: "project_1",
+        providerPolicy: "project",
+        serpDepth: null,
+      },
+      new Date(),
+    );
+    const off = await scheduleAdmission(
+      {
+        keywords,
+        project: { defaults: { serpDepth: 10 }, restoreAlteredSerpResults: false },
+        projectId: "project_1",
+        providerPolicy: "project",
+        serpDepth: null,
+      },
+      new Date(),
+    );
+    expect(on.perReadCosts).toEqual([0.4]);
+    expect(off.perReadCosts).toEqual([0.2]);
+  });
+
   it("does not treat a partly unknown schedule price as zero", async () => {
     mocks.nativeCosts.mockResolvedValue([null]);
     const result = await scheduleAdmission(
@@ -486,7 +521,8 @@ describe("rank-check run planner", () => {
         },
         new Date(),
       );
-      expect(result.itemCosts).toEqual([0.3]);
+      // Queued DataForSEO uses the same two-read maximum as a live check.
+      expect(result.itemCosts).toEqual([0.6]);
       expect(mocks.nativeCosts).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),

@@ -2,7 +2,7 @@ import { modelIdSchema } from "@/lib/model-playground/schema";
 import { ModelTransportError } from "@/lib/providers/model/errors";
 import type { ModelNormalizedResponse } from "@/lib/providers/model/transport-evidence";
 import { z } from "zod";
-import { MODEL_ID, reviewedModel } from "./capabilities";
+import { acceptsOpenRouterActualModel, MODEL_ID, reviewedModel } from "./capabilities";
 import { normalizeCitations, retainAnswer } from "./citations";
 import { normalizeOpenRouterAccounting, record } from "./usage";
 
@@ -76,7 +76,7 @@ export function normalizeOpenRouterResponse(
   };
   const accounting = normalizeOpenRouterAccounting(body, search);
   const failure =
-    actualModelId !== null && actualModelId !== expected.id
+    actualModelId !== null && !acceptsOpenRouterActualModel(expected.id, actualModelId)
       ? "unsupported_model"
       : providerConflict ||
           (actualProviderId !== null && actualProviderId !== expected.routing.reported) ||

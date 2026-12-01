@@ -19,6 +19,7 @@ export type KeywordDetailDepthMenuProviderRate = {
 export type KeywordDetailDepthMenuInput = {
   keyword: KeywordDetailDepthMenuKeyword;
   providerRate: KeywordDetailDepthMenuProviderRate;
+  restoreAlteredSerpResults?: boolean;
 };
 
 export type KeywordDetailDepthMenuOption = {
@@ -52,7 +53,10 @@ export function buildKeywordDetailDepthMenu(
         depth,
         input.providerRate.configuredCostCents,
         input.providerRate.rateContext,
-        { measuredRateBaselineDepth: trackedDepth },
+        {
+          measuredRateBaselineDepth: trackedDepth,
+          restoreAlteredSerpResults: input.restoreAlteredSerpResults,
+        },
       ),
     })),
     preselectedDepth,

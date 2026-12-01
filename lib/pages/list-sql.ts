@@ -11,7 +11,7 @@ import {
 } from "./list-sql-clauses";
 import { canonicalPagePathSql } from "./page-path";
 import type { StoredSitemapRead } from "./sitemap-read-model";
-import { sitemapListedSql } from "./sitemap-sql";
+import { sitemapListedSql, sitemapPageSourceJoin } from "./sitemap-sql";
 import {
   pageBucketSql,
   pageStatusDaySql,
@@ -127,11 +127,7 @@ function fromClause(input: ProjectPagesQueryInput, includeMetrics = true) {
         ? Prisma.sql`LEFT JOIN presence ON presence.path = page.path`
         : Prisma.empty
     }
-    LEFT JOIN LATERAL (
-      SELECT source."firstSeenAt", source."lastSeenAt", source.detail->>'listed' = 'true' AS listed
-      FROM "project_page_sources" source
-      WHERE source."pageId" = page.id AND source.source = 'sitemap'
-    ) sitemap ON true
+    ${sitemapPageSourceJoin}
     ${
       includeMetrics
         ? Prisma.sql`

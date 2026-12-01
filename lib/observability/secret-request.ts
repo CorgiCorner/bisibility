@@ -11,7 +11,9 @@ export function redactRequestSecrets<T>(value: T, depth = 0): T {
     return Object.fromEntries(
       Object.entries(value).map(([key, item]) => [
         key,
-        /^(authorization|cookie|password|apiKey|api_key|x-api-key|secret|access_token)$/i.test(key)
+        /^(authorization|cookie|password|apiKey|api_key|x-api-key|secret|access_token|edit_token|claim_url)$/i.test(
+          key,
+        )
           ? "[redacted]"
           : redactRequestSecrets(item, depth + 1),
       ]),

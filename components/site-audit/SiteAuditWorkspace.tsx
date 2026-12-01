@@ -1,22 +1,25 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { type CapacityFailure, capacityActionClient } from "@/lib/capacity/action";
+import type { verificationResource } from "@/lib/domain-verification/service";
 import type { CoreWebVitalsCardModel, PageVitalsActionResult } from "@/lib/pagespeed/view";
-import { appPath } from "@/lib/routing/app-path";
-import type { SavedSiteAudit, SiteAuditInput, SiteAuditPage } from "@/lib/site-audit/schema";
+import type { ActiveSiteAudit, SiteAuditAllowance } from "@/lib/site-audit/allowance";
+import type { SavedSiteAudit, SiteAuditInput } from "@/lib/site-audit/schema";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import Link from "next/link";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CoreWebVitalsCard } from "./CoreWebVitalsCard";
 import { SiteAuditForm } from "./SiteAuditForm";
+import type { SiteAuditIssueActions } from "./SiteAuditIssues";
 import { SiteAuditResultsLoading } from "./SiteAuditLoading";
-import { SiteAuditResults } from "./SiteAuditResults";
+import { SiteAuditPages, type SiteAuditPagesAction } from "./SiteAuditPages";
+import { SiteAuditReportPanel } from "./SiteAuditReportPanel";
+import { SiteAuditRunStatus } from "./SiteAuditRunStatus";
+import { SiteAuditStart } from "./SiteAuditStart";
 import { useSiteAuditProgress } from "./useSiteAuditProgress";
 export type SiteAuditWorkspaceProps = {
   domain: string;
@@ -24,20 +27,24 @@ export type SiteAuditWorkspaceProps = {
   canRun: boolean;
   workerEnabled?: boolean;
   maxPages?: number;
+  allowance?: SiteAuditAllowance | null;
+  allowanceAction?: (input: { projectId: string }) => Promise<SiteAuditAllowance | null>;
+  activeAuditsAction?: (input: { projectId: string }) => Promise<ActiveSiteAudit[]>;
+  verification?: { initial: ReturnType<typeof verificationResource> };
   initial: SavedSiteAudit | null;
   history: { id: string; title: string; createdAt: string }[];
   runAction: (
     input: SiteAuditInput & { projectId: string },
   ) => Promise<SavedSiteAudit | CapacityFailure>;
   readAction: (input: { projectId: string; reportId: string }) => Promise<SavedSiteAudit | null>;
-  cancelAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
-  resumeAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
-  pagesAction?: (input: {
+  progressAction?: (input: {
     projectId: string;
     reportId: string;
-    offset: number;
-    limit: number;
-  }) => Promise<{ pages: SiteAuditPage[]; offset: number; nextOffset: number | null } | null>;
+  }) => Promise<NonNullable<SavedSiteAudit["run"]> | null>;
+  issueActions?: SiteAuditIssueActions;
+  cancelAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
+  resumeAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
+  pagesAction?: SiteAuditPagesAction;
   vitals?: {
     checkAction: (input: { projectId: string }) => Promise<PageVitalsActionResult>;
     model: CoreWebVitalsCardModel;
@@ -57,10 +64,16 @@ function Workspace({
   canRun,
   workerEnabled = false,
   maxPages = 15,
+  allowance: initialAllowance,
+  allowanceAction,
+  activeAuditsAction,
+  verification,
   initial,
   history,
   runAction,
   readAction,
+  progressAction,
+  issueActions,
   cancelAction,
   resumeAction,
   pagesAction,
@@ -71,29 +84,35 @@ function Workspace({
   const date = (value: string) =>
     format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short" });
   const router = useRouter();
+  const allowanceQuery = useQuery({
+    queryKey: ["site-audit-allowance", projectId, domain],
+    queryFn: () => allowanceAction?.({ projectId }) ?? null,
+    initialData: initialAllowance,
+    enabled: Boolean(allowanceAction && initialAllowance),
+    staleTime: 20_000,
+    refetchOnWindowFocus: "always",
+  });
+  const allowance = allowanceQuery.data;
   const [error, setError] = useState<string | null>(null);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [changingRun, setChangingRun] = useState(false);
-  const [page, setPage] = useState<{
-    reportId: string;
-    pages: SiteAuditPage[];
-    offset: number;
-    nextOffset: number | null;
-  } | null>(null);
   const { saved, setSaved, cancelPending, refresh } = useSiteAuditProgress({
     projectId,
     initial,
     readAction,
+    progressAction,
     paused: changingRun,
   });
   const active = ["queued", "running"].includes(saved?.run?.state ?? "");
   const [isSubmitting, setSubmitting] = useState(false);
+  const [newAuditOpen, setNewAuditOpen] = useState(false);
   async function run(input: SiteAuditInput) {
     setSubmitting(true);
     setError(null);
     try {
       setSaved(await capacityActionClient(runAction)({ ...input, projectId }));
-      setPage(null);
+      setNewAuditOpen(false);
+      if (allowanceAction && initialAllowance) void allowanceQuery.refetch();
       router.refresh();
     } catch (error) {
       if (!isCapacityDenial(error)) setError(t("errorRun"));
@@ -108,7 +127,6 @@ function Workspace({
       const report = await readAction({ projectId, reportId });
       if (!report) throw new Error(t("errorLoad"));
       setSaved(report);
-      setPage(null);
     } catch {
       setError(t("errorLoad"));
     } finally {
@@ -126,113 +144,81 @@ function Workspace({
       const report = await refresh();
       if (!report) throw new Error("Missing audit.");
       setSaved(report);
-      setPage(null);
+      if (allowanceAction && initialAllowance) void allowanceQuery.refetch();
     } catch (error) {
       if (!isCapacityDenial(error)) setError(t("errorRun"));
     } finally {
       setChangingRun(false);
     }
   }
-  async function loadPage(offset: number) {
-    if (!saved || !pagesAction) return;
-    setChangingRun(true);
-    try {
-      const result = await pagesAction({ projectId, reportId: saved.id, offset, limit: 15 });
-      if (!result) throw new Error("Missing audit.");
-      setPage({ ...result, reportId: saved.id });
-    } catch {
-      setError(t("errorLoad"));
-    } finally {
-      setChangingRun(false);
-    }
-  }
-  const currentPage = page?.reportId === saved?.id ? page : null;
-  const nextOffset = currentPage
-    ? currentPage.nextOffset
-    : (saved?.run?.pagesCrawled ?? 0) > 15
-      ? 15
-      : null;
-  const knownState =
-    (["queued", "running", "paused", "complete", "stopped", "failed", "cancelled"] as const).find(
-      (state) => state === saved?.run?.state,
-    ) ?? "unknown";
+  const busy = loadingHistory || changingRun;
+  const form = (
+    <SiteAuditForm
+      maxPages={allowance?.maxPages ?? maxPages}
+      canRun={canRun}
+      busy={busy}
+      workerEnabled={workerEnabled}
+      run={run}
+      allowance={allowance}
+      readActiveAudits={activeAuditsAction ? () => activeAuditsAction({ projectId }) : undefined}
+      verification={
+        verification
+          ? { ...verification, projectId, onVerified: () => void allowanceQuery.refetch() }
+          : undefined
+      }
+    />
+  );
+  const reportHistory =
+    saved && !history.some(({ id }) => id === saved.id)
+      ? [{ id: saved.id, title: t("heading"), createdAt: saved.createdAt }, ...history]
+      : history;
   return (
     <section className="grid min-w-0 gap-4" aria-label={t("heading")}>
-      <Card>
-        <p className="m-0 text-[13px] text-fg-muted">{t("description", { domain })}</p>
-        <SiteAuditForm
-          maxPages={maxPages}
-          canRun={canRun}
-          busy={loadingHistory || changingRun}
-          workerEnabled={workerEnabled}
-          run={run}
-        />
-        {!canRun ? <p className="mb-0 mt-3 text-[12px] text-fg-muted">{t("readOnly")}</p> : null}
-      </Card>
-      {history.length ? (
-        <Card>
-          <h2 className="m-0 text-[14px] font-semibold">{t("history")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {history.map((report) => (
-              <Button
-                size="xs"
-                variant="secondary"
-                key={report.id}
-                disabled={isSubmitting || loadingHistory || changingRun}
-                onClick={() => void open(report.id)}
-              >
-                {date(report.createdAt)}
-              </Button>
-            ))}
-          </div>
-        </Card>
-      ) : null}
-      {error ? (
+      <SiteAuditStart
+        busy={busy || isSubmitting}
+        canRun={canRun}
+        domain={domain}
+        form={
+          newAuditOpen && error ? (
+            <>
+              {form}
+              <p className="m-0 mt-3 text-ui-caption text-red-text" role="alert">
+                {error}
+              </p>
+            </>
+          ) : (
+            form
+          )
+        }
+        history={reportHistory}
+        onOpenReport={(id) => void open(id)}
+        reportId={saved?.id}
+        open={newAuditOpen}
+        setOpen={setNewAuditOpen}
+      />
+      {error && !newAuditOpen ? (
         <Card className="text-[13px] text-red-text" role="alert">
           {error}
         </Card>
       ) : null}
       {saved?.run ? (
-        <Card>
-          <p className="m-0 text-[13px] text-fg-muted" role="status">
-            {t("runProgress", {
-              state: t(`runStates.${knownState}`),
-              pages: saved.run.pagesCrawled,
-              budget: saved.run.budgetPages,
-            })}
-          </p>
-          {saved.run.stopReason === "unverified_cap" ? (
-            <p className="mb-0 mt-3 text-[13px]">
-              <Link href={appPath(projectId, "settings", "general")}>{t("verifyDomain")}</Link>
-            </p>
-          ) : null}
-          {canRun &&
-          ((active && cancelAction) ||
-            (!active && workerEnabled && saved.run.state !== "complete" && resumeAction)) ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {active && cancelAction ? (
-                <Button
-                  size="xs"
-                  variant="secondary"
-                  disabled={changingRun}
-                  onClick={() => void changeRun(cancelAction)}
-                >
-                  {t("cancelRun")}
-                </Button>
-              ) : null}
-              {!active && workerEnabled && saved.run.state !== "complete" && resumeAction ? (
-                <Button
-                  size="xs"
-                  variant="secondary"
-                  disabled={changingRun}
-                  onClick={() => void changeRun(resumeAction)}
-                >
-                  {t("resumeRun")}
-                </Button>
-              ) : null}
-            </div>
-          ) : null}
-        </Card>
+        <SiteAuditRunStatus
+          busy={changingRun}
+          projectId={projectId}
+          run={saved.run}
+          cancel={canRun && active && cancelAction ? () => void changeRun(cancelAction) : undefined}
+          resume={
+            canRun &&
+            !active &&
+            workerEnabled &&
+            saved.run.state !== "complete" &&
+            saved.run.stopReason !== "discovery_limit" &&
+            !saved.run.resumeExpired &&
+            resumeAction
+              ? () => void changeRun(resumeAction)
+              : undefined
+          }
+        />
       ) : null}
       {isSubmitting || loadingHistory ? (
         <SiteAuditResultsLoading
@@ -241,33 +227,32 @@ function Workspace({
         />
       ) : saved ? (
         <>
-          <p className="m-0 text-[11px] text-fg-muted">
-            {t("saved", { time: date(saved.createdAt), stored: saved.cached ? t("stored") : "" })}
+          <p className="m-0 flex min-w-0 flex-wrap gap-x-2 gap-y-1 text-ui-caption text-fg-muted">
+            <span className="min-w-0 break-all font-mono">{saved.result.target}</span>
+            <span>
+              {t("saved", { time: date(saved.createdAt), stored: saved.cached ? t("stored") : "" })}
+            </span>
           </p>
-          <SiteAuditResults
-            result={currentPage ? { ...saved.result, pages: currentPage.pages } : saved.result}
-            showPartial={!active}
+          <SiteAuditReportPanel
+            active={active}
+            busy={busy}
+            history={reportHistory}
+            issueActions={issueActions}
+            onOpen={(id) => void open(id)}
+            projectId={projectId}
+            report={saved}
+            pages={
+              saved.result.detailsExpiredAt ? null : (
+                <SiteAuditPages
+                  key={saved.id}
+                  active={active}
+                  report={saved}
+                  projectId={projectId}
+                  loadPages={pagesAction}
+                />
+              )
+            }
           />
-          {saved.run && pagesAction && (currentPage || nextOffset !== null) ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                size="xs"
-                variant="secondary"
-                disabled={changingRun || !currentPage?.offset}
-                onClick={() => void loadPage(Math.max(0, (currentPage?.offset ?? 0) - 15))}
-              >
-                {t("previousPages")}
-              </Button>
-              <Button
-                size="xs"
-                variant="secondary"
-                disabled={changingRun || nextOffset === null}
-                onClick={() => nextOffset !== null && void loadPage(nextOffset)}
-              >
-                {t("nextPages")}
-              </Button>
-            </div>
-          ) : null}
         </>
       ) : (
         <EmptyState

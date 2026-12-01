@@ -158,12 +158,13 @@ describe("scheduleMonthlyDeltaLabel", () => {
   });
 
   it("keeps the metered cents counterpart for the same depth change", () => {
-    // Pinned to the maintained list rates: a DataForSEO check costs 0.4 cents at Top 20
-    // and 2 cents at Top 100. A configured override replaces the per-check amount, so
-    // the depth-driven change is only visible on the list rates.
-    expect(defaultCostPerCheckCents("dataforseo", 20)).toBe(0.4);
-    expect(defaultCostPerCheckCents("dataforseo", 100)).toBe(2);
-    const expectedCentsDelta = (2 - 0.4) * dailyRuns;
+    // Pinned to the maintained list rates: a DataForSEO check costs 0.6 cents at Top 20
+    // and 2.2 cents at Top 100, each including the fixed surcharge page. A configured
+    // override replaces the per-check amount, so the depth-driven change is only visible
+    // on the list rates.
+    expect(defaultCostPerCheckCents("dataforseo", 20)).toBe(0.6);
+    expect(defaultCostPerCheckCents("dataforseo", 100)).toBe(2.2);
+    const expectedCentsDelta = (2.2 - 0.6) * dailyRuns;
 
     const result = label({
       providerRate: { overrideCents: null, providerId: "dataforseo" },

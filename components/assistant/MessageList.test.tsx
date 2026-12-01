@@ -1,3 +1,4 @@
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import type { AssistantErrorCode, ConversationView } from "@/lib/assistant/wire";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -160,6 +161,46 @@ describe("MessageList", () => {
     );
     expect(screen.getByText("errors.credits_insufficient")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "retry" })).toBeNull();
+  });
+
+  it("shows the activation copy for an account without request access and offers no retry", () => {
+    render(
+      <MessageList
+        conversation={refused("activation_required")}
+        decide={async () => {}}
+        retry={() => {}}
+      />,
+    );
+    expect(screen.getAllByText("errors.activation_required")).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "retry" })).toBeNull();
+  });
+
+  it("links an activation refusal to the activation surface when the shell provides one", () => {
+    render(
+      <ActivationLinkProvider href="/app/activate?project=p" label="Activate a plan">
+        <MessageList
+          conversation={refused("activation_required")}
+          decide={async () => {}}
+          retry={() => {}}
+        />
+      </ActivationLinkProvider>,
+    );
+    expect(screen.getByRole("link", { name: "Activate a plan" }).getAttribute("href")).toBe(
+      "/app/activate?project=p",
+    );
+  });
+
+  it("adds no activation link to a refusal that activation would not fix", () => {
+    render(
+      <ActivationLinkProvider href="/app/activate?project=p" label="Activate a plan">
+        <MessageList
+          conversation={refused("credits_insufficient")}
+          decide={async () => {}}
+          retry={() => {}}
+        />
+      </ActivationLinkProvider>,
+    );
+    expect(screen.queryByRole("link", { name: "Activate a plan" })).toBeNull();
   });
 
   it("offers retry once, under the answer, when another attempt could succeed", () => {

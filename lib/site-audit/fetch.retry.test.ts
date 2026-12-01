@@ -84,6 +84,47 @@ describe("bounded Retry-After", () => {
     expect(request).toHaveBeenCalledOnce();
   });
 
+  it.each([429, 503])("releases the shared slot with Retry-After from HTTP %s", async (status) => {
+    const response = new Response("Try later", { status, headers: { "retry-after": "120" } });
+    const release = vi.fn(async () => undefined);
+    const cooldown = vi.fn(async () => undefined);
+    const reserveRequest = vi.fn(async () => ({ release, cooldown }));
+    const request = vi.fn(async () => response);
+    await expect(
+      fetchAuditPage(target, budget(), { fetch: request, resolveHost, reserveRequest }),
+    ).resolves.toMatchObject({ status });
+    expect(reserveRequest).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ url: target }),
+    );
+    expect(cooldown).toHaveBeenCalledExactlyOnceWith(120_000);
+    expect(cooldown.mock.invocationCallOrder[0]).toBeLessThan(release.mock.invocationCallOrder[0]);
+    expect(release).toHaveBeenCalledOnce();
+    expect(response.bodyUsed).toBe(true);
+    expect(request).toHaveBeenCalledOnce();
+  });
+
+  it("releases a newly acquired slot when cancelled while waiting", async () => {
+    const controller = new AbortController();
+    const release = vi.fn(async () => undefined);
+    const request = vi.fn();
+    await expect(
+      fetchAuditPage(
+        target,
+        { ...budget(), signal: controller.signal },
+        {
+          fetch: request,
+          resolveHost,
+          reserveRequest: async () => {
+            controller.abort();
+            return { release, cooldown: async () => undefined };
+          },
+        },
+      ),
+    ).rejects.toThrow("Audit time limit reached.");
+    expect(request).not.toHaveBeenCalled();
+    expect(release).toHaveBeenCalledOnce();
+  });
+
   it("aborts a retry wait without issuing another request", async () => {
     vi.useFakeTimers();
     const controller = new AbortController();

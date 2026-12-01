@@ -15,7 +15,9 @@ import { PAGE_PROJECT_REF, pagePreference, pageView } from "./rank-tracker-page-
 import { initializePageActor, initializePageFixture } from "./rank-tracker-page-setup";
 
 const mocks = vi.hoisted(() => ({
+  readCookie: vi.fn(),
   getCheckHealth: vi.fn(),
+  readMonitoringAccountBlocks: vi.fn(),
   resolveLegacyMarketRef: vi.fn(),
   getKeywordCount: vi.fn(),
   getRankCheckRunCount: vi.fn(),
@@ -51,6 +53,10 @@ export const captured = {
 };
 
 vi.mock("server-only", () => ({}));
+vi.mock("next/headers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/headers")>()),
+  cookies: async () => ({ get: mocks.readCookie }),
+}));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     keyword: { findMany: mocks.scopeLocations },
@@ -74,8 +80,11 @@ vi.mock("@/components/rank-tracker/RankTrackerTabs", () => ({
     </div>
   ),
 }));
-vi.mock("@/components/integrations/provider-recovery/MonitoringAccountBlocksServer", () => ({
-  MonitoringAccountBlocksServer: () => null,
+vi.mock("@/lib/integrations/provider-recovery/monitoring", () => ({
+  readMonitoringAccountBlocks: mocks.readMonitoringAccountBlocks,
+}));
+vi.mock("@/components/integrations/provider-recovery/MonitoringAccountBlocks", () => ({
+  MonitoringAccountBlocks: () => null,
 }));
 vi.mock("@/components/keywords/grid/KeywordsGrid", () => ({
   KeywordsGrid: (props: Readonly<KeywordsGridProps>) => {

@@ -45,6 +45,7 @@ export function nativeRequestFixture(binding: DefinitionBinding, start = 0): Pro
         device: r.device,
         language_code: location.hl,
         search_param: "&nfpr=1",
+        resolve_poisoned_results: true,
         ...(location.primaryGeoCode === null
           ? { location_name: location.primaryGeoName }
           : { location_code: location.primaryGeoCode }),

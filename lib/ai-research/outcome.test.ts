@@ -51,6 +51,15 @@ it("preserves a pre-dispatch subscription refusal for the REST mapper", async ()
   ).rejects.toBe(error);
 });
 
+it("preserves a pre-dispatch activation refusal for the REST mapper", async () => {
+  const error = new OperationAccessDeniedError({ reason: "activation_required" });
+  await expect(
+    outcome(async () => {
+      throw new AiPreDispatchRefusal(error);
+    }),
+  ).rejects.toBe(error);
+});
+
 it("keeps other pre-dispatch operation refusals generic", async () => {
   await expect(
     outcome(async () => {

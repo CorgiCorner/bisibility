@@ -17,6 +17,7 @@
       "syncNow": "Synchronizuj teraz",
       "syncing": "Synchronizowanie…",
       "syncError": "Nie udało się zsynchronizować źródła.",
+      "syncActivation": "Synchronizacja tego źródła wymaga płatnego planu. Aktywuj płatny plan, aby ją uruchomić. Zaimportowane dane pozostają dostępne.",
       "confirmTitle": "Zmienić główne źródło konwersji?",
       "confirmBody": "Wykresy użyją {source} jako widoku domyślnego. Dotychczasowe dane zostają, a notatka wyjaśnia skok.",
       "confirmAction": "Zmień główne źródło",

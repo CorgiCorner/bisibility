@@ -11,6 +11,7 @@ import {
 import { SessionSpendProvider } from "@/components/cost-estimate/SessionSpendProvider";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { renderAccountNoticeExtension } from "@/components/shell/AccountNoticeExtension";
+import { ActivationLinkProvider } from "@/components/shell/ActivationLink";
 import { AppFooter } from "@/components/shell/AppFooter";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { AppRealtimeProvider } from "@/components/shell/AppRealtimeProvider";
@@ -23,6 +24,7 @@ import { renderPlanStatusExtension } from "@/components/shell/PlanStatusExtensio
 import { ProjectWriteModeBanner } from "@/components/shell/ProjectWriteModeNotices";
 import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
 import { Sidebar } from "@/components/shell/Sidebar";
+import { workspaceShellGrid } from "@/components/shell/workspace-shell-layout";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { createIntlTranslator } from "@/i18n/translator.server";
@@ -128,7 +130,10 @@ export async function WorkspaceShell({
         ),
     isDemo || !isCloud
       ? null
-      : optionalShellRead(renderPlanStatusExtension({ userId: session.user.id }), "plan_status"),
+      : optionalShellRead(
+          renderPlanStatusExtension({ userId: session.user.id, projectRef }),
+          "plan_status",
+        ),
     instanceAdminSession ? getWorkerLivenessDetails() : null,
   ]);
   const temporalIdentityComparison = workerLiveness
@@ -169,93 +174,46 @@ export async function WorkspaceShell({
     theme,
   };
 
+  const activationHref = planStatus?.kind === "free" ? planStatus.href : null;
+
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
       messages={messages}
       timeZone={runtime.timeZone}
     >
-      <AssistantProvider key={active.publicId} project={active.publicId}>
-        <AppThemeRoot
-          defaultTheme={serverThemeMode(theme)}
-          data-shell-root
-          data-collapsed={collapsed ? "true" : "false"}
-          className="min-h-dvh bg-bg text-fg lg:grid lg:grid-cols-[270px_minmax(0,1fr)] lg:[--app-sidebar-width:270px] data-[collapsed=true]:lg:grid-cols-[80px_minmax(0,1fr)] data-[collapsed=true]:lg:[--app-sidebar-width:80px]"
-        >
-          <ProjectWriteModeProvider
-            canEditProject={
-              active.writeMode === "active" && canProjectAction(active.role, "update", "project")
-            }
-            projectRef={projectRef}
-            reasons={{
-              migrated: t("shell.writeMode.reasons.migrated"),
-              migration_hold: t("shell.writeMode.reasons.migrationHold"),
-            }}
-            writeMode={active.writeMode}
+      <ActivationLinkProvider href={activationHref} label={t("shell.activation.action")}>
+        <AssistantProvider key={active.publicId} project={active.publicId}>
+          <AppThemeRoot
+            defaultTheme={serverThemeMode(theme)}
+            data-shell-root
+            data-collapsed={collapsed ? "true" : "false"}
+            className={`min-h-dvh bg-bg text-fg ${workspaceShellGrid}`}
           >
-            <SessionSpendProvider key={active.publicId}>
-              <CommandPaletteProvider
-                markets={markets}
-                enabledExperimentalModules={enabledExperimentalModules}
-                projectId={active.publicId}
-                projectRef={projectRef}
-              >
-                <AppRealtimeProvider key={active.publicId} projectRef={active.publicId}>
-                  <Sidebar
-                    activeProjectId={active.publicId}
-                    canCreateWorkspace={canCreateWorkspace}
-                    projectLimit={projectLimit}
-                    canSetDefault={canSetDefault}
-                    enabledExperimentalModules={enabledExperimentalModules}
-                    planStatus={planStatus}
-                    projectRef={projectRef}
-                    setupCompleted={setupCompleted}
-                    setupDoneCount={setupProgress.doneCount}
-                    setupSettledCount={setupProgress.settledCount}
-                    setupTotalCount={setupProgress.totalCount}
-                    showGettingStarted={showGettingStarted}
-                    showHostedLinks={isCloud}
-                    user={user}
-                    version={appVersion()}
-                    workspaces={workspaces}
-                  />
-                  <AssistantContentReserve>
-                    {announcements.map((announcement) => (
-                      <InstanceAnnouncementBanner
-                        key={announcement.id}
-                        announcement={announcement}
-                        defaultLinkLabel={t("shell.announcements.learnMore")}
-                      />
-                    ))}
-                    {isDemo ? (
-                      <DemoBanner
-                        actor={demoActor?.kind ?? notFound()}
-                        capturedAt={demoCapturedAt}
-                        mode={demo.kind}
-                      />
-                    ) : null}
-                    {accountNotice?.content}
-                    <AppHeader
-                      accountActions={
-                        <Suspense fallback={null}>
-                          <AchievementHeader />
-                        </Suspense>
-                      }
-                      actions={
-                        <>
-                          <AssistantTrigger />
-                          {active.role === "owner" ? (
-                            <Suspense fallback={<HeaderProviderSpendSkeleton />}>
-                              <HeaderProviderSpendData projectRef={projectRef} />
-                            </Suspense>
-                          ) : null}
-                        </>
-                      }
+            <ProjectWriteModeProvider
+              canEditProject={
+                active.writeMode === "active" && canProjectAction(active.role, "update", "project")
+              }
+              projectRef={projectRef}
+              reasons={{
+                migrated: t("shell.writeMode.reasons.migrated"),
+                migration_hold: t("shell.writeMode.reasons.migrationHold"),
+              }}
+              writeMode={active.writeMode}
+            >
+              <SessionSpendProvider key={active.publicId}>
+                <CommandPaletteProvider
+                  markets={markets}
+                  enabledExperimentalModules={enabledExperimentalModules}
+                  projectId={active.publicId}
+                  projectRef={projectRef}
+                >
+                  <AppRealtimeProvider key={active.publicId} projectRef={active.publicId}>
+                    <Sidebar
                       activeProjectId={active.publicId}
                       canCreateWorkspace={canCreateWorkspace}
                       projectLimit={projectLimit}
                       canSetDefault={canSetDefault}
-                      context={<Suspense fallback={<HeaderContextLoading />}>{context}</Suspense>}
                       enabledExperimentalModules={enabledExperimentalModules}
                       planStatus={planStatus}
                       projectRef={projectRef}
@@ -266,36 +224,85 @@ export async function WorkspaceShell({
                       showGettingStarted={showGettingStarted}
                       showHostedLinks={isCloud}
                       user={user}
+                      version={appVersion()}
                       workspaces={workspaces}
                     />
-                    <ProjectWriteModeBanner />
-                    <main className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5.5">
-                      {children}
-                    </main>
-                    <AppFooter
-                      schemaStatus={
-                        instanceAdminSession && workerLiveness
-                          ? workerLiveness.schemaComparison === "ok"
-                            ? "ok"
-                            : workerLiveness.schemaComparison === "unknown"
-                              ? "unknown"
-                              : "drift"
-                          : undefined
-                      }
-                      showInstanceAdmin={Boolean(instanceAdminSession)}
-                      temporalIdentityDetail={temporalIdentityComparison?.detail}
-                      temporalIdentityStatus={temporalIdentityComparison?.status}
-                      workerStatus={
-                        instanceAdminSession && workerLiveness ? workerLiveness.status : undefined
-                      }
-                    />
-                  </AssistantContentReserve>
-                </AppRealtimeProvider>
-              </CommandPaletteProvider>
-            </SessionSpendProvider>
-          </ProjectWriteModeProvider>
-        </AppThemeRoot>
-      </AssistantProvider>
+                    <AssistantContentReserve>
+                      {announcements.map((announcement) => (
+                        <InstanceAnnouncementBanner
+                          key={announcement.id}
+                          announcement={announcement}
+                          defaultLinkLabel={t("shell.announcements.learnMore")}
+                        />
+                      ))}
+                      {isDemo ? (
+                        <DemoBanner
+                          actor={demoActor?.kind ?? notFound()}
+                          capturedAt={demoCapturedAt}
+                          mode={demo.kind}
+                        />
+                      ) : null}
+                      {accountNotice?.content}
+                      <AppHeader
+                        accountActions={
+                          <Suspense fallback={null}>
+                            <AchievementHeader />
+                          </Suspense>
+                        }
+                        actions={
+                          active.role === "owner" ? (
+                            <Suspense fallback={<HeaderProviderSpendSkeleton />}>
+                              <HeaderProviderSpendData projectRef={projectRef} />
+                            </Suspense>
+                          ) : null
+                        }
+                        utilityActions={<AssistantTrigger />}
+                        activeProjectId={active.publicId}
+                        canCreateWorkspace={canCreateWorkspace}
+                        projectLimit={projectLimit}
+                        canSetDefault={canSetDefault}
+                        context={<Suspense fallback={<HeaderContextLoading />}>{context}</Suspense>}
+                        enabledExperimentalModules={enabledExperimentalModules}
+                        planStatus={planStatus}
+                        projectRef={projectRef}
+                        setupCompleted={setupCompleted}
+                        setupDoneCount={setupProgress.doneCount}
+                        setupSettledCount={setupProgress.settledCount}
+                        setupTotalCount={setupProgress.totalCount}
+                        showGettingStarted={showGettingStarted}
+                        showHostedLinks={isCloud}
+                        user={user}
+                        workspaces={workspaces}
+                      />
+                      <ProjectWriteModeBanner />
+                      <main className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5.5">
+                        {children}
+                      </main>
+                      <AppFooter
+                        schemaStatus={
+                          instanceAdminSession && workerLiveness
+                            ? workerLiveness.schemaComparison === "ok"
+                              ? "ok"
+                              : workerLiveness.schemaComparison === "unknown"
+                                ? "unknown"
+                                : "drift"
+                            : undefined
+                        }
+                        showInstanceAdmin={Boolean(instanceAdminSession)}
+                        temporalIdentityDetail={temporalIdentityComparison?.detail}
+                        temporalIdentityStatus={temporalIdentityComparison?.status}
+                        workerStatus={
+                          instanceAdminSession && workerLiveness ? workerLiveness.status : undefined
+                        }
+                      />
+                    </AssistantContentReserve>
+                  </AppRealtimeProvider>
+                </CommandPaletteProvider>
+              </SessionSpendProvider>
+            </ProjectWriteModeProvider>
+          </AppThemeRoot>
+        </AssistantProvider>
+      </ActivationLinkProvider>
     </FeatureMessagesProvider>
   );
 }

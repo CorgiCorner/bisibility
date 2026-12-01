@@ -6,7 +6,14 @@ vi.mock("@/lib/ai-research/official-model-rates", () => ({
 }));
 
 import type { SourceConfiguration } from "@/lib/ai-tracking/contract";
-import { trackingModelForecast, trackingPriceBound } from "./pricing";
+import {
+  remindTrackingPriceReview,
+  resetTrackingPriceReviewReminder,
+  TRACKING_PRICE_CHECKED_AT,
+  TRACKING_PRICE_REVIEW_LOG_MESSAGE,
+  trackingModelForecast,
+  trackingPriceBound,
+} from "./pricing";
 
 const configuration: SourceConfiguration = {
   provider: "dataforseo",
@@ -67,12 +74,26 @@ it("fails closed for unavailable or stale official prices and unsupported engine
       Date.now() + 10000,
     ),
   ).rejects.toThrow(/engine/);
-  expect(() =>
-    trackingPriceBound(
-      { ...configuration, source: "consumer_scrape" },
-      Date.parse("2026-12-01T12:00:00Z"),
-    ),
-  ).toThrow(/stale/);
+});
+it("keeps pricing checks after the review date and only reminds maintainers once", () => {
+  resetTrackingPriceReviewReminder();
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  const late = Date.parse("2027-06-01T12:00:00Z");
+  const consumer = { ...configuration, source: "consumer_scrape" as const };
+  expect(trackingPriceBound(consumer, late)).toBe(0.12);
+  expect(trackingPriceBound(consumer, late)).toBe(0.12);
+  expect(warn).toHaveBeenCalledTimes(1);
+  expect(warn).toHaveBeenCalledWith(
+    TRACKING_PRICE_REVIEW_LOG_MESSAGE,
+    expect.objectContaining({ checkedAt: TRACKING_PRICE_CHECKED_AT }),
+  );
+  warn.mockRestore();
+});
+it("does not remind while the price review is recent", () => {
+  resetTrackingPriceReviewReminder();
+  const warn = vi.fn();
+  remindTrackingPriceReview(Date.parse(TRACKING_PRICE_CHECKED_AT) + 86400_000, warn);
+  expect(warn).not.toHaveBeenCalled();
 });
 it("treats the advisory limit as a forecast check rather than a provider maximum", async () => {
   await expect(

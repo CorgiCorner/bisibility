@@ -6,6 +6,7 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     $transaction: async (work: (tx: unknown) => Promise<unknown>) =>
       work({
+        instanceSetting: { findUnique: async () => null },
         agentReport: {
           create: async ({ data }: { data: AgentReport }) => {
             state.row = { ...data, id: "internal", createdAt: new Date() };

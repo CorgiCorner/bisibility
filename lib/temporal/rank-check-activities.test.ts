@@ -193,8 +193,9 @@ describe("rank-check activities", () => {
       publicId: "check_a00000000000000000000000",
     });
     await createRunningRankCheckActivity(runningInput({ depth: 10 }));
+    // The native quote is one read. A DataForSEO running check stores the two-read maximum.
     expect(mocks.prisma.rankCheck.create).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ estimatedCostCents: 1 }) }),
+      expect.objectContaining({ data: expect.objectContaining({ estimatedCostCents: 2 }) }),
     );
     expect(mocks.nativeCosts).toHaveBeenCalledWith(
       mocks.prisma,
@@ -399,6 +400,7 @@ describe("rank-check activities", () => {
         project: {
           select: {
             defaults: { select: { serpDepth: true } },
+            restoreAlteredSerpResults: true,
           },
         },
         checkSchedule: { select: { serpDepth: true } },

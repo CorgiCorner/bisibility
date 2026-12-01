@@ -68,7 +68,7 @@ it("shows credits before the import and sends the displayed payer only after Sta
   render(<Harness action={action} />);
   fireEvent.click(screen.getByRole("button", { name: /Import from DataForSEO/ }));
   const start = await screen.findByRole("button", { name: "Start" });
-  expect(screen.getAllByText(/3 credits/).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/about 30 credits/).length).toBeGreaterThan(0);
   expect(screen.queryByText(/\$0\.02/)).not.toBeInTheDocument();
   expect(action.mock.calls.every(([input]) => input.estimateOnly)).toBe(true);
   fireEvent.click(start);
@@ -82,7 +82,7 @@ it("shows credits before the import and sends the displayed payer only after Sta
     paymentOptionId: "credits",
     acceptedPayment: { quoteToken: quote.quoteToken },
   });
-  expect(await screen.findByText(/2 credits/)).toBeVisible();
+  expect(await screen.findByText(/20 credits/)).toBeVisible();
 });
 
 it("keeps an unknown charge visible and blocks another paid import", async () => {

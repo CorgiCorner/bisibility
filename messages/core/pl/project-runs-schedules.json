@@ -255,6 +255,7 @@
       },
       "unified": {
         "syncSaveFailed": "Nie udało się zapisać harmonogramu synchronizacji.",
+        "syncActivationRequired": "Włączenie tej synchronizacji wymaga płatnego planu. Aktywuj płatny plan, aby ją włączyć. Zaimportowane dane pozostają dostępne.",
         "inspectionSettings": "Ustawienia sprawdzania adresów URL",
         "checks": "Kontrole",
         "data_sync": "Synchronizacja danych",
@@ -296,6 +297,12 @@
         "dataSyncArchive": "Tej synchronizacji danych nie można zarchiwizować.",
         "dataSyncUnsupported": "Tej synchronizacji danych nie można jeszcze włączyć ani wyłączyć dla projektu ({syncKind}).",
         "kindRequired": "Rodzaj synchronizacji danych jest wymagany.",
+        "mcpAiPaymentReview": "Sprawdź i zaakceptuj wycenę płatności cyklicznej za ten harmonogram AI w aplikacji webowej.",
+        "mcpInvalidChange": "Użyj pól obsługiwanych przez ten typ harmonogramu i podaj prawidłową zmianę.",
+        "mcpStateOnly": "Ta synchronizacja danych obsługuje tylko zmianę stanu na aktywny lub wstrzymany.",
+        "mcpLocalState": "Użyj aktualnej wersji monitora, aby wstrzymać lub zarchiwizować harmonogram. Sprawdź ponowną aktywację w aplikacji webowej.",
+        "mcpReviewRequired": "Wywołaj preview_schedule_change z tymi samymi argumentami i spróbuj ponownie z review.preview_token, review.expected_revision i review.window_start.",
+        "mcpReviewStale": "Wywołaj ponownie preview_schedule_change z tymi samymi argumentami i użyj nowych wartości review.preview_token, review.expected_revision i review.window_start.",
         "notFound": "Nie znaleziono harmonogramu.",
         "projectRequired": "Do zmiany tego harmonogramu potrzebny jest identyfikator projektu.",
         "transition": "Przywróć zarchiwizowany harmonogram do wstrzymania, zanim go aktywujesz."

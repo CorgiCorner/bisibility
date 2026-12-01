@@ -21,6 +21,13 @@ export type HistoryPage = ObservationHistoryPage | AttemptHistoryPage;
 export type HistoryPages = { observations: ObservationHistoryPage; attempts: AttemptHistoryPage };
 export type HistoryFailure = "forbidden" | "capacity" | "snapshot_conflict" | "unavailable";
 export type HistoryRead<T> = { ok: true; value: T } | { ok: false; reason: HistoryFailure };
+export type AttemptDiagnostics = {
+  runId: string | null;
+  message: string | null;
+  httpStatus: string | null;
+  providerStatus: string | null;
+  resultUnconfirmed: boolean;
+};
 
 export type SavedFeatureFact = {
   checkId: string;
@@ -52,6 +59,7 @@ export type KeywordHistoryPort = {
     window: HistoryWindow;
   }) => Promise<HistoryRead<HistoryPage>>;
   readWindow: (window: HistoryWindow) => Promise<HistoryRead<HistoryPages>>;
+  readAttemptDiagnostics?: (checkId: string) => Promise<HistoryRead<AttemptDiagnostics>>;
   readSnapshot: (input: {
     asOf: string;
     checkId: string;

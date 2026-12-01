@@ -1,4 +1,5 @@
 import { Prisma } from "@/lib/generated/prisma/client";
+import { OperationAccessDeniedError } from "@/lib/operations/access-error";
 import {
   BACKFILL_RESTART_COOLDOWN_MS,
   ensureSearchInsightsImport,
@@ -6,6 +7,24 @@ import {
 } from "@/lib/search-insights/sync/ensure-import";
 import { dateFromFrozenNow } from "@/tests/clock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestAccess = vi.hoisted(() => ({
+  assertOperationAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertOperationAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+  assertRequestAccess: vi.fn(async (_projectId: string): Promise<void> => {}),
+  assertRequestAccessInTransaction: vi.fn(
+    async (_tx: unknown, _projectId: string): Promise<void> => {},
+  ),
+}));
+vi.mock("@/lib/operations/access-extension", () => ({
+  ...requestAccess,
+  withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
+}));
+beforeEach(() => {
+  for (const check of Object.values(requestAccess)) check.mockReset();
+});
 
 const mocks = vi.hoisted(() => ({
   prisma: {
@@ -74,6 +93,21 @@ describe("ensureSearchInsightsImport", () => {
     vi.clearAllMocks();
     mocks.prisma.searchAnalyticsImport.findUnique.mockResolvedValue(importRow());
     mocks.prisma.searchAnalyticsImport.updateMany.mockResolvedValue({ count: 1 });
+  });
+
+  it("does not write a fresh or rearmed intent without request access", async () => {
+    const access = requestAccess.assertRequestAccess.mockRejectedValue(
+      new OperationAccessDeniedError({ reason: "activation_required" }),
+    );
+    await expect(ensureSearchInsightsImport(input)).resolves.toEqual({
+      status: "activation_required",
+    });
+    await expect(queueSearchInsightsImport(input)).resolves.toEqual({
+      status: "activation_required",
+    });
+    expect(mocks.prisma.searchAnalyticsImport.create).toHaveBeenCalledTimes(0);
+    expect(mocks.prisma.searchAnalyticsImport.updateMany).toHaveBeenCalledTimes(0);
+    access.mockRestore();
   });
 
   it("creates a queued row without opening an engine connection", async () => {

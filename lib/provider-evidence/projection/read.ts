@@ -5,15 +5,15 @@ import { QUEUED_SOURCE_EVIDENCE_SCHEMA_VERSION } from "@/lib/rank-check/queued-s
 import { type EvidenceProjection, projectCheckEvidence } from "./model";
 
 /** Constant query count for any page; caller supplies an already authorized project. */
-export async function readCheckEvidence(
+export async function readCheckEvidenceRows(
   projectId: string,
   input: { checkIds?: readonly string[]; where?: Prisma.RankCheckWhereInput },
   db: Pick<
     Prisma.TransactionClient,
     "rankCheck" | "providerDispatchIdentity" | "providerRecoveryCandidate"
   > = prisma,
-): Promise<Map<string, EvidenceProjection | null>> {
-  if (input.checkIds?.length === 0) return new Map();
+) {
+  if (input.checkIds?.length === 0) return [];
   const checks = await db.rankCheck.findMany({
     where: {
       AND: [
@@ -36,6 +36,7 @@ export async function readCheckEvidence(
       id: true,
       publicId: true,
       provider: true,
+      position: true,
       status: true,
       checkedAt: true,
       recoveryRestoredAt: true,
@@ -48,45 +49,48 @@ export async function readCheckEvidence(
     },
   });
   const ids = checks.map((check) => check.id);
-  if (!ids.length) return new Map();
-  const [identities, candidates] = await Promise.all([
-    db.providerDispatchIdentity.findMany({
-      where: { projectId, rankCheckId: { in: ids } },
-      select: {
-        rankCheckId: true,
-        operationPk: true,
-        provider: true,
-        operation: { select: { providerOperationEvidence: true } },
-      },
-    }),
-    db.providerRecoveryCandidate.findMany({
-      where: { rankCheckId: { in: ids } },
-      select: { operationPk: true, accountingOnly: true },
-    }),
-  ]);
-  const accountingOnly = new Set(
-    candidates
-      .filter((candidate) => candidate.accountingOnly)
-      .map((candidate) => candidate.operationPk),
-  );
+  if (!ids.length) return [];
+  const identities = await db.providerDispatchIdentity.findMany({
+    where: { projectId, rankCheckId: { in: ids } },
+    select: {
+      rankCheckId: true,
+      operationPk: true,
+      provider: true,
+      operation: { select: { providerOperationEvidence: true } },
+    },
+  });
+  const candidates = identities.length
+    ? await db.providerRecoveryCandidate.findMany({
+        where: { rankCheckId: { in: ids }, accountingOnly: true },
+        select: { operationPk: true },
+      })
+    : [];
+  const accountingOnly = new Set(candidates.map(({ operationPk }) => operationPk));
   const byCheck = new Map<string, typeof identities>();
   for (const identity of identities) {
     const group = byCheck.get(identity.rankCheckId) ?? [];
     group.push(identity);
     byCheck.set(identity.rankCheckId, group);
   }
+  return checks.map((check) => ({
+    id: check.publicId ?? check.id,
+    position: check.position,
+    projection: projectCheckEvidence(
+      check,
+      (byCheck.get(check.id) ?? []).map((identity) => ({
+        operationPk: identity.operationPk,
+        provider: identity.provider,
+        accountingOnly: accountingOnly.has(identity.operationPk),
+        evidence: identity.operation.providerOperationEvidence,
+      })),
+    ),
+  }));
+}
+
+export async function readCheckEvidence(
+  ...args: Parameters<typeof readCheckEvidenceRows>
+): Promise<Map<string, EvidenceProjection | null>> {
   return new Map(
-    checks.map((check) => [
-      check.publicId ?? check.id,
-      projectCheckEvidence(
-        check,
-        (byCheck.get(check.id) ?? []).map((identity) => ({
-          operationPk: identity.operationPk,
-          provider: identity.provider,
-          accountingOnly: accountingOnly.has(identity.operationPk),
-          evidence: identity.operation.providerOperationEvidence,
-        })),
-      ),
-    ]),
+    (await readCheckEvidenceRows(...args)).map(({ id, projection }) => [id, projection]),
   );
 }

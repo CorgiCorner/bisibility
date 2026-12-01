@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   formatEstimateCents,
   frequencyDeltaCents,
+  maxUnitCostCentsFor,
   monthlyCostCentsFor,
+  rankCheckReadsFor,
   runCostCents,
   scheduledRunsPerMonth,
   unitCostCentsFor,
@@ -77,7 +79,34 @@ describe("project estimates", () => {
   });
 
   it("sums mixed-depth run costs", () => {
-    expect(runCostCents([10, 100], dataForSeo)).toBe(2.2);
+    expect(runCostCents([10, 100], dataForSeo)).toBe(2.6);
+  });
+
+  it("prices the most a check can cost at its read limit", () => {
+    // The DataForSEO default reads a suspect check twice, so the pre-check price is doubled.
+    expect(maxUnitCostCentsFor(dataForSeo, 100)).toBeCloseTo(
+      2 * (unitCostCentsFor(dataForSeo, 100) ?? 0),
+    );
+    expect(rankCheckReadsFor(dataForSeo)).toBe(2);
+  });
+
+  it("keeps a single read for providers without a second read", () => {
+    expect(rankCheckReadsFor({ providerId: "serpapi", overrideCents: null })).toBe(1);
+    expect(maxUnitCostCentsFor({ providerId: "serpapi", overrideCents: null }, 100)).toBe(
+      unitCostCentsFor({ providerId: "serpapi", overrideCents: null }, 100),
+    );
+  });
+
+  it("keeps one read when the project turns restored results off", () => {
+    const off = { ...dataForSeo, restoreAlteredSerpResults: false };
+    expect(rankCheckReadsFor(off)).toBe(1);
+    // Off prices one page per check: the per-read price without the surcharge page.
+    expect(maxUnitCostCentsFor(off, 100)).toBe(unitCostCentsFor(off, 100));
+    expect(maxUnitCostCentsFor(off, 100)).toBeLessThan(unitCostCentsFor(dataForSeo, 100) ?? 0);
+  });
+
+  it("keeps the maximum unknown when the per-read price is unknown", () => {
+    expect(maxUnitCostCentsFor({ providerId: "unknown", overrideCents: null }, 100)).toBeNull();
   });
 
   it("hides money for an unknown provider", () => {

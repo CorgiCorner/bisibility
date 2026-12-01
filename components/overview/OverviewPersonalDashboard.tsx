@@ -227,7 +227,14 @@ export async function OverviewPersonalDashboard({
           budget: checkHealth?.budget.exhausted ? (
             <p className="text-sm text-fg-muted">{t("budgetBlocked")}</p>
           ) : null,
-          coverage: <OverviewCoverageSummary report={report} emptyProject={overview.isEmpty} />,
+          coverage: (
+            <OverviewCoverageSummary
+              emptyProject={overview.isEmpty}
+              kpis={overview.kpis}
+              projectRef={projectRef}
+              report={report}
+            />
+          ),
         }}
       />
       <ViewAllKeywordsButton projectRef={projectRef} />

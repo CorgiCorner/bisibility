@@ -1,18 +1,12 @@
-import { createUsageNumberFormat } from "@/components/metering/usage-number-format";
 import type { CreditUsageView, FundingOptionView } from "@/lib/assistant/wire";
+import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 
-/** A Credits amount in customer cents, in the same currency reading as a project limit. */
+/** Display an exact customer cents reading as a credit count. */
 export function money(locale: string, cents: string) {
-  return (
-    createUsageNumberFormat(locale).budgetFigure({
-      text: cents,
-      unit: "budget_cents",
-      certainty: "measured",
-    }) ?? cents
-  );
+  return formatCreditPrice(centsToCreditMillis(cents), locale);
 }
 
-/** Same currency reading as a project limit: spent, or spent of the cap. */
+/** Credits spent, with the current cap when present. */
 export function creditUsageLabel(
   usage: CreditUsageView,
   locale: string,

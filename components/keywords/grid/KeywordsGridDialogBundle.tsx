@@ -27,10 +27,7 @@ const commandProps = [
 ] as const;
 type Props = Pick<Parameters<typeof KeywordsGridDialogs>[0], (typeof dialogProps)[number]> &
   Pick<Parameters<typeof RankTrackerCommandMarker>[0], (typeof commandProps)[number]> &
-  Pick<
-    KeywordsGridProps,
-    "checkHealth" | "getFirstCheckRunPlanAction" | "initialAction" | "tagSuggestions"
-  > & {
+  Pick<KeywordsGridProps, "getFirstCheckRunPlanAction" | "initialAction" | "tagSuggestions"> & {
     marketScope?: MarketScope | null;
     openAddDrawer: (keyword?: string, tab?: AddKeywordDraft["tab"]) => void;
     pendingRows: number;
