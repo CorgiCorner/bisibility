@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI agenti",
+      "description": "Vyberte nástroj, zkopírujte jeden příkaz a vložte ho do terminálu. To je celé nastavení.",
+      "copyCommand": "Kopírovat příkaz pro {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Pak v Claude Code spusťte /mcp a přihlaste se."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex se přihlašuje stejným postupem OAuth."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "Editor",
+        "note": "Nastavení, MCP a pak vložte obsah do mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Aplikace",
+        "note": "Otevřete ChatGPT Plugins, vyberte + a pak Přidat vlastní MCP server. Použijte MCP URL a OAuth.",
+        "caveat": "Přístup závisí na zásadách pracovního prostoru. Toto připojení bisibility požaduje přístup jen pro čtení."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asistent",
+        "note": "Vložte to do chatu Grok Bot, potvrďte přidání vlastního MCP serveru a pak se přihlaste z karty připojení. Obrazovka souhlasu bisibility může klienta pojmenovat Cursor a uvést, že byl zaregistrován automaticky; u Grok Bot je to očekávané.",
+        "caveat": "Placené operace, jako jsou kontroly pozic a analýza zpětných odkazů, jsou nástroje pro zápis a účtují se ze zdroje platby projektu. Než je spustíte, požádejte bota o potvrzení ceny."
+      },
+      "claude-desktop": {
+        "label": "Claude (web a počítač)",
+        "hint": "Konektor",
+        "note": "Přizpůsobit, Konektory, Přidat vlastní konektor, vložte URL a pak schvalte přihlášení.",
+        "caveat": "Claude zpřístupní všechny nástroje. Při prvním použití každého nástroje pro zápis vás požádá o souhlas. Možnost „Povolit vždy“ použijte jen u nástrojů, kterým důvěřujete natolik, abyste je nechali běžet bez dohledu. Research spouští nástroje bez dotazu, takže tam nástroje pro zápis vypněte."
+      },
+      "other": {
+        "label": "Libovolný MCP klient",
+        "hint": "Ruční",
+        "note": "Streamable HTTP s přihlášením OAuth. V URL není klíč."
+      }
+    },
+    "endpoint": {
+      "heading": "Koncový bod MCP",
+      "description": "Používáte nástroj, který není na seznamu? Vložte do něj tuto adresu a přihlaste se účtem bisibility.",
+      "copy": "Kopírovat MCP URL",
+      "selfHosted": "Self-hosting? Použijte místo toho vlastní adresu: '<your-instance>'/api/mcp",
+      "toolScope": "Nástroje jen pro čtení: {readOnly} z {total}. Klienti a schválená oprávnění mohou dostupnost nástrojů omezit. Nástroje pro placené operace, jako jsou kontroly pozic a analýza zpětných odkazů, patří mezi nástroje pro zápis. Uložené reporty a odhady nákladů jsou jen pro čtení."
+    },
+    "apiKey": {
+      "heading": "API klíč",
+      "scope": "rozsah: {scope}",
+      "scopeRead": "Jen pro čtení",
+      "scopeWrite": "Čtení a zápis",
+      "scopeAdmin": "Plný přístup",
+      "description": "Použijte ho, když má něco běžet bez vás, třeba noční skript.{created, select, none {} other { {created}.}}",
+      "created": "Vytvořeno {date}",
+      "manage": "Spravovat v Nastavení, Vývojáři",
+      "none": "Zatím žádný API klíč. Správci projektu ho mohou vytvořit v Nastavení → Vývojáři.",
+      "copyCurl": "Kopírovat příklad curl"
+    },
+    "skills": {
+      "heading": "Dovednosti",
+      "planned": "Plánováno",
+      "description": "Nainstaluje všechny dovednosti Bisibility pro Claude Code, Codex, Cursor a další klienty Agent Skills.",
+      "footer": "Zkopírujte příkaz jedné dovednosti, nebo stáhněte archiv tam, kde je k dispozici.",
+      "copyCommand": "Kopírovat instalační příkaz",
+      "copySkill": "Kopírovat instalační příkaz pro {skill}",
+      "archiveDownload": "Stáhnout archiv",
+      "keyword-import": "Hromadné přidání, deduplikace",
+      "provider-setup": "Připojit, ověřit klíče",
+      "weekly-report": "Přehled posunů",
+      "keyword-clustering": "Seskupit podle záměru",
+      "seo-audit": "SEO opravy podle priority",
+      "availableCount": "{count, plural, one {# k dispozici} few {# k dispozici} many {# k dispozici} other {# k dispozici}}",
+      "domain-onboarding": "První nastavení domény",
+      "bisibility": "Najít správnou dovednost",
+      "ai-visibility-audit": "Zkontrolovat viditelnost značky",
+      "keyword-opportunity-research": "Najít příležitosti v klíčových slovech",
+      "rank-tracking-report": "Zkontrolovat změny pozic",
+      "alert-triage": "Prověřit upozornění na pozice",
+      "backlink-profile-analysis": "Posoudit kvalitu zpětných odkazů",
+      "team-api-governance": "Spravovat týmový přístup k API",
+      "self-host-health": "Zkontrolovat stav instance",
+      "competitor-analysis": "Porovnat výkon konkurentů",
+      "competitive-landscape": "Zmapovat konkurenci",
+      "ai-prompt-research": "Vybrat otázky ke sledování",
+      "local-seo": "Zjistit lokální viditelnost v mapách",
+      "project-setup": "Uložit kontext projektu a nastavení sledování",
+      "seo-coach": "Vybrat další SEO dovednost",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "Viditelnost v AI",
+        "setup-admin": "Nastavení a správa"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopírovat URL ikony",
+      "description": "Tuto ikonu použijte, když přidáváte bisibility jako vlastní MCP aplikaci.",
+      "download": "Stáhnout PNG",
+      "heading": "Ikona MCP aplikace",
+      "imageAlt": "Ikona aplikace bisibility",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bajt} few {# bajty} many {# bajtu} other {# bajtů}}) · pod 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopírovat MCP URL pro ChatGPT",
+        "description": "Vytvořte plugin pomocí MCP URL níže, vyberte OAuth a přihlaste se do bisibility. Nainstalujte výsledný plugin.",
+        "title": "2. Přidejte bisibility"
+      },
+      "description": "Připojte bisibility k ChatGPT.",
+      "developerMode": {
+        "description": "Otevřete ChatGPT Plugins. Pracovní prostor musí povolovat vlastní MCP servery.",
+        "title": "1. Otevřete Plugins"
+      },
+      "dismiss": "Skrýt část „Jak začít“",
+      "firstChat": {
+        "description": "V novém chatu napište @ a vyberte bisibility. Zkuste: „{prompt}“",
+        "prompt": {
+          "withChecks": "Která klíčová slova tento týden ztratila pozice?",
+          "withoutChecks": "Které projekty a klíčová slova si mohu zobrazit?"
+        },
+        "title": "3. Začněte konverzaci"
+      },
+      "guideLink": "Návod k nastavení ChatGPT",
+      "heading": "Jak začít",
+      "note": "Správce pracovního prostoru možná bude muset povolit vlastní MCP servery.",
+      "show": "Zobrazit část „Jak začít“",
+      "clientSwitcher": "AI asistent",
+      "accessTitle": "Přístup jen pro čtení",
+      "accessDescription": "Toto připojení ChatGPT může číst data projektu a pozic. Nemůže měnit ani mazat projekty, spravovat členy ani vytvářet API klíče.",
+      "claude": {
+        "description": "Připojte bisibility k Claude.",
+        "accessTitle": "Přístup pro čtení a zápis",
+        "accessDescription": "Claude může číst data a používat dostupné nástroje pro zápis. Řídí se přitom oprávněními, která schválíte, a vašimi stávajícími oprávněními v projektu.",
+        "developerMode": {
+          "title": "1. Otevřete konektory",
+          "description": "V Claude otevřete Nastavení → Konektory a vyberte Přidat vlastní konektor."
+        },
+        "addApp": {
+          "title": "2. Přidejte bisibility",
+          "description": "Pojmenujte ho bisibility a vložte MCP URL níže. Přidejte konektor, pak vyberte Připojit a přihlaste se do bisibility, abyste zkontrolovali přístup.",
+          "copyMcpUrl": "Kopírovat MCP URL pro Claude"
+        },
+        "firstChat": {
+          "description": "V novém chatu otevřete nabídku +, zvolte Konektory a zapněte bisibility. Zkuste: „{prompt}“"
+        },
+        "note": "Správce pracovního prostoru možná bude muset přidat nebo zapnout vlastní konektory.",
+        "guideLink": "Návod k nastavení Claude"
+      }
+    }
+  }
+}

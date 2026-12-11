@@ -1,10 +1,12 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
+import { prisma } from "@/lib/db/prisma";
+import { Prisma } from "@/lib/generated/prisma/client";
+import { lookupCacheScope } from "@/lib/project-data-cache/key";
 import {
-  isProjectResultKey,
+  cachedValueTime,
   projectCacheEntryCurrent,
-  unpackProjectCache,
 } from "@/lib/provider-lookups/project-cache-policy";
 import { getRedisClient, redisConfigured } from "@/lib/redis/redis";
 
@@ -15,7 +17,7 @@ const REDIS_OPERATION_TIMEOUT_MS = 1_000;
 export type ProviderLookupLock = { key: string; token: string };
 
 export function providerLookupCacheConfigured() {
-  return redisConfigured();
+  return true;
 }
 
 async function withTimeout<T>(operation: Promise<T>): Promise<T> {
@@ -53,20 +55,18 @@ export function positiveTtl(raw: string | undefined, fallback: number) {
 }
 
 export async function readProviderLookupCache<T>(key: string): Promise<T | null | undefined> {
-  if (!redisConfigured()) return null;
-  const raw = await redisOperation((redis) => redis.get(key));
-  if (raw === undefined) return undefined;
-  if (!raw) return null;
   try {
-    const entry = unpackProjectCache(JSON.parse(raw));
-    if (isProjectResultKey(key) && !Number.isFinite(entry.storedAt)) {
-      const remaining = await redisOperation((redis) => redis.ttl(key));
-      if (remaining === undefined) return undefined;
-      if (remaining <= 0) return null;
-    }
-    return projectCacheEntryCurrent(key, entry.value) ? (entry.value as T) : null;
+    const row = await prisma.providerLookupCache.findUnique({
+      where: { key },
+      select: { value: true, storedAt: true, expiresAt: true },
+    });
+    const now = Date.now();
+    if (!row || row.expiresAt.getTime() <= now) return null;
+    return projectCacheEntryCurrent(key, row.value, now, row.storedAt.getTime())
+      ? (row.value as T)
+      : null;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -94,22 +94,52 @@ export async function releaseProviderLookupLock(lock?: ProviderLookupLock | null
   );
 }
 
-export async function writeProviderLookupCache<T>(key: string, value: T, ttlSeconds: number) {
+export async function isProviderLookupLocked(key: string): Promise<boolean | undefined> {
   if (!redisConfigured()) return false;
-  const result = await redisOperation((redis) =>
-    redis.set(key, JSON.stringify(value), { EX: ttlSeconds }),
-  );
-  return result === "OK";
+  const result = await redisOperation((redis) => redis.exists(`${key}:lock`));
+  return result === undefined ? undefined : Number(result) > 0;
+}
+
+export async function anyProviderLookupLocked(
+  keys: readonly string[],
+): Promise<boolean | undefined> {
+  if (!keys.length || !redisConfigured()) return false;
+  const result = await redisOperation((redis) => redis.exists(keys.map((key) => `${key}:lock`)));
+  return result === undefined ? undefined : Number(result) > 0;
+}
+
+export async function writeProviderLookupCache<T>(key: string, value: T, ttlSeconds: number) {
+  if (value === undefined) return false;
+  const now = new Date();
+  const valueTime = cachedValueTime(value);
+  const storedAt = Number.isFinite(valueTime) ? new Date(valueTime) : now;
+  const expiresAt = new Date(now.getTime() + ttlSeconds * 1000);
+  const { projectId, module } = lookupCacheScope(key);
+  const jsonValue = value === null ? Prisma.JsonNull : (value as Prisma.InputJsonValue);
+  try {
+    await prisma.providerLookupCache.upsert({
+      where: { key },
+      create: { key, projectId, module, value: jsonValue, storedAt, expiresAt },
+      update: { projectId, module, value: jsonValue, storedAt, expiresAt },
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function waitForProviderLookupCache<T>(key: string) {
+export async function waitForProviderLookupCache<T>(
+  key: string,
+  read?: () => Promise<T | null | undefined>,
+) {
+  const readEntry = read ?? (() => readProviderLookupCache<T>(key));
   for (const delay of POLL_DELAYS_MS) {
     await wait(delay);
-    const cached = await readProviderLookupCache<T>(key);
+    const cached = await readEntry();
     if (cached === undefined) return undefined;
     if (cached) return cached;
   }
@@ -129,27 +159,30 @@ export async function withProviderLookupCache<T>(input: {
   fresh?: boolean;
   key: string;
   load: () => Promise<T>;
+  persist?: boolean;
+  read?: () => Promise<T | null | undefined>;
   ttlSeconds: number;
   lockTtlSeconds?: number;
 }): Promise<ProviderLookupCacheResult<T>> {
-  let cacheAvailable = redisConfigured();
-  if (!input.fresh && cacheAvailable) {
-    const cached = await readProviderLookupCache<T>(input.key);
-    if (cached === undefined) cacheAvailable = false;
+  let storeAvailable = true;
+  const readEntry = input.read ?? (() => readProviderLookupCache<T>(input.key));
+  if (!input.fresh) {
+    const cached = await readEntry();
+    if (cached === undefined) storeAvailable = false;
     else if (cached) return { cached: true, status: "success", value: cached };
   }
-  const lock = cacheAvailable
+  const locksEnabled = storeAvailable && redisConfigured();
+  const lock = locksEnabled
     ? await acquireProviderLookupLock(input.key, input.lockTtlSeconds)
     : undefined;
-  if (lock === undefined) cacheAvailable = false;
-  if (cacheAvailable && lock === null) {
-    const cached = await waitForProviderLookupCache<T>(input.key);
-    if (cached === undefined) cacheAvailable = false;
+  if (locksEnabled && lock === null) {
+    const cached = await waitForProviderLookupCache<T>(input.key, readEntry);
+    if (cached === undefined) storeAvailable = false;
     else if (!input.fresh && cached) return { cached: true, status: "success", value: cached };
     else return { resetAt: await providerLookupContentionResetAt(input.key), status: "contended" };
   }
   if (lock && !input.fresh) {
-    const cached = await readProviderLookupCache<T>(input.key);
+    const cached = await readEntry();
     if (cached) {
       await releaseProviderLookupLock(lock);
       return { cached: true, status: "success", value: cached };
@@ -157,11 +190,9 @@ export async function withProviderLookupCache<T>(input: {
   }
   try {
     const value = await input.load();
-    await Promise.resolve(
-      cacheAvailable
-        ? writeProviderLookupCache(input.key, value, input.ttlSeconds)
-        : Promise.resolve(false),
-    ).catch(() => false);
+    if (storeAvailable && input.persist !== false) {
+      await writeProviderLookupCache(input.key, value, input.ttlSeconds).catch(() => false);
+    }
     return { cached: false, status: "success", value };
   } finally {
     await Promise.resolve(releaseProviderLookupLock(lock)).catch(() => undefined);
@@ -169,6 +200,9 @@ export async function withProviderLookupCache<T>(input: {
 }
 
 export async function deleteProviderLookupCache(key: string) {
-  if (!redisConfigured()) return;
-  await redisOperation((redis) => redis.del(key));
+  try {
+    await prisma.providerLookupCache.deleteMany({ where: { key } });
+  } catch {
+    // Ignore transient cache cleanup failures.
+  }
 }

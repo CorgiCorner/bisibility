@@ -109,7 +109,8 @@ export function AdminAnnouncements({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <SectionTitle>{t("heading")}</SectionTitle>
-          <p className="mt-1 text-sm text-fg-muted">{t("description")}</p>
+          <p className="mt-1 text-ui-body text-fg-muted">{t("description")}</p>
+          <p className="mt-1 text-ui-caption text-fg-muted">{t("refreshHelp")}</p>
         </div>
         <DangerousActionGate action="changeAnnouncements">
           <Button
@@ -124,8 +125,11 @@ export function AdminAnnouncements({
           </Button>
         </DangerousActionGate>
       </div>
-      <p className="text-xs text-fg-muted">{t("refreshHelp")}</p>
-      {announcements.length === 0 ? <p className="text-sm text-fg-muted">{t("empty")}</p> : null}
+      {announcements.length === 0 ? (
+        <p className="rounded-control border border-border-soft bg-bg-sunken/50 px-3 py-2.5 text-ui-body text-fg-muted">
+          {t("empty")}
+        </p>
+      ) : null}
       {announcements.map((announcement) => (
         <div
           key={announcement.id}
@@ -197,12 +201,12 @@ export function AdminAnnouncements({
         </div>
       ))}
       {notice ? (
-        <p role="status" className="text-sm text-green-text">
+        <p role="status" className="text-ui-body text-green-text">
           {notice}
         </p>
       ) : null}
       {error && !editor && !deleting ? (
-        <p role="alert" className="text-sm text-red-text">
+        <p role="alert" className="text-ui-body text-red-text">
           {error}
         </p>
       ) : null}
@@ -241,11 +245,11 @@ export function AdminAnnouncements({
             </div>
           }
         >
-          <p className="text-sm text-fg-muted">
+          <p className="text-ui-body text-fg-muted">
             {t("deleteDescription", { title: deleting.title })}
           </p>
           {error ? (
-            <p role="alert" className="mt-3 text-sm text-red-text">
+            <p role="alert" className="mt-3 text-ui-body text-red-text">
               {error}
             </p>
           ) : null}

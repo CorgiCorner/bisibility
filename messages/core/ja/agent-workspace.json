@@ -1,6 +1,6 @@
 {
   "agentWorkspace": {
-    "contextTitle": "プロジェクトのコンテキスト",
+    "contextTitle": "プロジェクトコンテキスト",
     "contextDescription": "分析の前にビジネス情報をエージェントと共有します。この指示は他のプロジェクトへのアクセスやクレジットの使用を許可するものではありません。",
     "business": "ビジネス",
     "audience": "対象顧客",
@@ -11,7 +11,7 @@
     "audienceHint": "顧客は誰で、何を必要としていますか？",
     "productsHint": "主な製品、サービス、ポジショニングを説明してください。",
     "goalsHint": "分析によって達成したいことは何ですか？",
-    "agentRulesHint": "文体、制約、エージェントへの指示。認証情報は含めないでください。",
+    "agentRulesHint": "文体や制約、エージェントへの指示を記入してください。認証情報は含めないでください。",
     "save": "コンテキストを保存",
     "saving": "保存中",
     "saved": "コンテキストを保存しました。",
@@ -31,7 +31,7 @@
     "copyLink": "レポートのリンクをコピー",
     "membersOnly": "このリンクはプロジェクトのメンバーのみ開けます。",
     "provenance": "データの出典",
-    "created": "保存日時 {date}",
+    "created": "保存日時：{date}",
     "historyLimit": "最新の100件を表示しています。過去の履歴はAPIカーソルで取得できます。",
     "reportValidation": "タイトルは160文字、分析は12000文字以内で入力してください。",
     "reportSaved": "分析を保存しました。",
@@ -50,7 +50,7 @@
     "audienceLink": "リンクを知っている人",
     "audienceMembers": "プロジェクトのメンバー",
     "share": "共有",
-    "whoCanOpen": "開ける人",
+    "whoCanOpen": "閲覧できるユーザー",
     "reportTitle": "レポートのタイトル",
     "reportContent": "レポートの内容"
   }

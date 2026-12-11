@@ -1,7 +1,9 @@
 "use client";
 import { useAdminTableSort } from "@/components/admin/AdminTableState";
+import { Card } from "@/components/ui/Card";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { PartialEvidenceView } from "@/lib/metering/recovery/evidence-model";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -61,12 +63,16 @@ export function RecoveryPartialEvidence({ rows }: { rows: PartialEvidenceView[] 
     },
   ];
   return (
-    <section
+    <Card
+      component="section"
+      size="lg"
       data-testid="oss-partial-evidence"
-      className="grid gap-3"
+      className="grid min-w-0 gap-3"
       aria-label={t("partialTitle")}
     >
-      <h3 className="m-0 text-sm font-semibold">{t("partialTitle")}</h3>
+      <SectionTitle component="h3" size="sm">
+        {t("partialTitle")}
+      </SectionTitle>
       <p className="m-0 text-xs text-fg-muted">{t("partialHelp")}</p>
       <DataTable
         id="admin-partial-evidence"
@@ -78,6 +84,6 @@ export function RecoveryPartialEvidence({ rows }: { rows: PartialEvidenceView[] 
         sortingMode="client"
         emptyState={<p className="p-4 text-sm text-fg-muted">{t("empty")}</p>}
       />
-    </section>
+    </Card>
   );
 }

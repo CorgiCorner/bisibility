@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Kijelöltek címkézése",
+      "choose": "Címke",
+      "check": "Core Web Vitals ellenőrzése",
+      "clear": "Kijelölés törlése",
+      "remove": "Címke eltávolítása",
+      "selected": "{count, plural, one {# kijelölve} other {# kijelölve}}"
+    },
+    "byTag": {
+      "addToPages": "Hozzáadás az oldalakhoz",
+      "cancel": "Mégse",
+      "columns": {
+        "actions": "Műveletek",
+        "existing": "Meglévő",
+        "keywords": "Kulcsszavak",
+        "new": "Új",
+        "removed": "Eltávolított",
+        "pages": "Oldalak",
+        "rule": "Szabály",
+        "tag": "Címke",
+        "type": "Típus"
+      },
+      "edit": "Szabály szerkesztése",
+      "empty": "Még nincs címke az oldalakon.",
+      "hide": "Elrejtés",
+      "keywordOnly": "{count, plural, one {További # címke csak kulcsszavakon szerepel: {names}} other {További # címke csak kulcsszavakon szerepel: {names}}}",
+      "kind": {
+        "manual": "Kézzel",
+        "path_pattern": "Útvonalminta",
+        "sitemap": "Sitemap",
+        "url_list": "URL-lista"
+      },
+      "lead": "Egy címkekészlet az egész projektre: ugyanaz a címke lehet oldalakon és kulcsszavakon is.",
+      "manage": "Címkék kezelése a Beállításokban",
+      "remove": "Eltávolítás az oldalakról",
+      "removeBody": "A címke a kulcsszavakon marad. Az oldal-hozzárendelések és az oldalszabály törlődnek.",
+      "removeConfirm": "Eltávolítás az oldalakról",
+      "removeTitle": "{name} eltávolítása az oldalakról",
+      "ruleHand": "kézzel hozzáadva",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL}}",
+      "show": "Megjelenítés",
+      "tableLabel": "Címkék az oldalakon"
+    },
+    "columns": {
+      "aiCitations": "AI-hivatkozások",
+      "clicks": "Kattintások",
+      "conversions": "Konv.",
+      "conversionsConnect": "Analitika csatlakoztatása",
+      "conversionsEmpty": "Nincs konverzió ezen az oldalon ebben az időszakban.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Megjel.",
+      "index": "Index",
+      "keywords": "Kulcsszavak",
+      "openUrl": "{path} megnyitása",
+      "page": "Oldal",
+      "position": "Poz.",
+      "sessions": "Munkamenetek",
+      "sitemap": "Sitemap",
+      "status": "Állapot",
+      "tags": "Címkék",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Megjegyzés hozzáadása",
+      "annotationLabel": "A változás időpontja",
+      "annotationOption": "Annotáció · {date} · {title}",
+      "caveat": "Ez irányt mutat, nem bizonyítékot. Más események, például a Google-frissítések, mindkét csoportot érintik. Lásd a G jelölőket.",
+      "changed": "Változott",
+      "chartLabel": "Indexált változás",
+      "chooseAnnotation": "Válassz annotációt",
+      "dayOf": "{day, number}. nap a 28-ból. A(z) {metric} százalékos változása a változás előtti {day, plural, one {naphoz} other {# naphoz}} képest.",
+      "differenceLabel": "Különbség",
+      "emptyAnnotations": "Még nincs annotáció.",
+      "emptyAnnotationsAction": "Megjegyzés hozzáadása",
+      "emptyOverlap": "Ezek a címkék ugyanazokat az oldalakat fedik le, ezért nincs változatlan csoport.",
+      "emptyTags": "Még nincs oldalcímke.",
+      "emptyTagsAction": "Oldalak címkézése",
+      "finished": "Kész",
+      "forecastLabel": "Mostanáig várható",
+      "forecastUnavailable": "Az előrejelzés ebben a verzióban nem érhető el",
+      "groupDetail": "{count, plural, one {# oldal} other {# oldal}}, a(z) {metric} a korábbihoz képest",
+      "madeToday": "A változás ma történt. Az első eredmények holnap jelennek meg.",
+      "metric": {
+        "clicks": "Kattintások",
+        "impressions": "Megjelenítések",
+        "sessions": "Munkamenetek"
+      },
+      "metricLabel": "Mutató",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Figyelés",
+      "notEnough": "Nincs elég adat",
+      "notEnoughClicks": "Nincs elég kattintási adat, próbáld ki a megjelenítéseket",
+      "overlap": "{count, plural, one {# oldal mindkét címkében szerepel, ezért kimarad mindkét csoportból.} other {# oldal mindkét címkében szerepel, ezért kimarad mindkét csoportból.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} pont a változatlan oldalakhoz képest} negative {{points, number} pont a változatlan oldalakhoz képest} other {0 pont a változatlan oldalakhoz képest}}",
+      "seriesChanged": "Változott oldalak",
+      "seriesUnchanged": "Változatlan oldalak",
+      "source": {
+        "analytics": "elsődleges analitika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Címke: {name} · {pages, plural, one {# oldal} other {# oldal}}",
+      "unchanged": "Változatlan",
+      "unconnected": "Csatlakoztasd a(z) {source} forrást a mutató használatához",
+      "waiting": "Várakozás"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# oldal} other {# oldal}} ellenőrizve.",
+      "error": {
+        "invalid_key": "A PageSpeed Insights elutasította az API-kulcsot.",
+        "no_sample": "Válassz a projekthez tartozó oldalakat.",
+        "not_connected": "Az ellenőrzés előtt csatlakoztasd a PageSpeed Insights szolgáltatást.",
+        "quota": "A PageSpeed Insights kvótája betelt. Próbáld újra később."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Javítandó",
+      "none": "-",
+      "pass": "Megfelelt",
+      "poor": "Gyenge",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Éles használati adatok valós felhasználóktól",
+        "lab": "Laborbecslés",
+        "origin": "Origin-szintű éles használati adatok"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "A később hozzáadott oldalak automatikusan bekerülnek",
+      "cancel": "Mégse",
+      "errors": {
+        "exclude_invalid": "Adj meg egy / jellel kezdődő kizárási mintát.",
+        "invalid_url": "Adj meg egy útvonalat vagy URL-t ezen a webhelyen.",
+        "must_start_with_slash": "A mintának / jellel kell kezdődnie.",
+        "required": "Adj meg egy mintát.",
+        "sitemap_required": "Válassz sitemapet.",
+        "tag_required": "Adj meg egy címkenevet.",
+        "too_long": "Ez a minta túl hosszú.",
+        "too_many_urls": "Egy szabály legfeljebb 2 000 URL-t sorolhat fel.",
+        "too_many_wildcards": "Egy minta legfeljebb 16 helyettesítő karaktert használhat."
+      },
+      "exclude": "Kizárás",
+      "excludeAdd": "Hozzáadás",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "{pattern} eltávolítása",
+      "handNote": "Nincs oldalakra illeszkedő szabály. Add hozzá ezt a címkét kézzel az oldalakhoz.",
+      "keywordHint": "{name} már {count, plural, one {# kulcsszón} other {# kulcsszón}} szerepel",
+      "pattern": "Minta",
+      "patternHint": "'{slug}' = egy útvonalszakasz. * = bármi.",
+      "preview": "{count, plural, one {# oldalra illeszkedik} other {# oldalra illeszkedik}}",
+      "previewFailed": "Az előnézet betöltése nem sikerült.",
+      "previewMore": "és további {count, number}",
+      "rule": "Szabály",
+      "save": "Címke mentése",
+      "saveFailed": "A címkét nem sikerült menteni.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Válassz sitemapet",
+      "sitemapEmpty": "Még nincs ismert sitemap-URL.",
+      "tag": "Címke",
+      "tagHint": "Válassz meglévő címkét, vagy írj be újat.",
+      "tagKeywords": "Címkézd azokat a kulcsszavakat is, amelyek ezeket az oldalakat célozzák",
+      "titleEdit": "{name} szerkesztése",
+      "titleNew": "Új címke",
+      "urls": "URL-lista",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Egy oldal akkor jelenik meg itt, ha valamelyik forrás észleli az URL-jét. Ezekből a forrásokból érkezhetnek oldalak.",
+      "filtered": "Egy oldal sem felel meg ezeknek a szűrőknek.",
+      "title": "Még nincsenek oldalak"
+    },
+    "existing": {
+      "allTags": "Minden címke",
+      "columns": {
+        "existing": "Meglévő",
+        "existingMetric": "Meglévő {metric}",
+        "fresh": "Új",
+        "freshMetric": "Új {metric}",
+        "share": "Új oldalak részaránya",
+        "tag": "Címke"
+      },
+      "disabled": "A(z) {source} nincs csatlakoztatva",
+      "disabledConversions": "Csatlakoztasd az analitikát a konverziók ábrázolásához",
+      "emptyBody": "A pillanatkép a dátum és az azon a napon létező URL-ek listája. A mutatók az egyes forrásoknál maradnak, így bármelyik mutató szétbontható a pillanatkép napján létező és a később hozzáadott oldalakra.",
+      "emptyTitle": "Még nincs oldalpillanatkép",
+      "metric": {
+        "ai_cites": "AI-hivatkozások",
+        "clicks": "Kattintások",
+        "conversions": "Konverziók",
+        "option": "{metric} · {source}",
+        "sessions": "Munkamenetek"
+      },
+      "metricLabel": "Mutató",
+      "noSource": "Csatlakoztasd a Search Console-t, az analitikát vagy az AI Visibility modult, hogy összehasonlítsd a pillanatkép napján létező oldalakat a később hozzáadottakkal.",
+      "rolling": "A munkamenetek a legutóbbi gördülő 28 napos időablakot mutatják, nem napi összesítést.",
+      "series": {
+        "existing": "Meglévő oldalak",
+        "fresh": "Új oldalak",
+        "removed": "Eltávolított oldalak"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Elmúlt 28 nap",
+        "since": "A pillanatkép óta"
+      },
+      "spanLabel": "Időszak",
+      "summaryExisting": "Meglévő oldalak {total, number} · {pages, number} / {snapshot, plural, one {# oldal} other {# oldal}}",
+      "summaryFresh": "Új oldalak {total, number} · {pages, plural, one {# oldal} other {# oldal}} a pillanatkép után",
+      "summaryRemoved": "Eltávolított {total, number} · {pages, plural, one {# oldal} other {# oldal}} kikerült a sitemapből",
+      "tableLabel": "Meglévő és új oldalak címke szerint",
+      "title": "A(z) {metric} összege a pillanatkép óta"
+    },
+    "filters": {
+      "any": "Bármely",
+      "clear": "Szűrők törlése",
+      "index": "Index",
+      "label": "Szűrők",
+      "sitemap": "Sitemap",
+      "source": "Forrás",
+      "title": "Szűrők",
+      "coverage": "Lefedettség állapota",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Nincs ellenőrizve",
+        "needs_work": "Javítandó",
+        "pass": "Megfelelt",
+        "poor": "Gyenge"
+      },
+      "clearCoverage": "Lefedettségi állapot törlése: {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexelt",
+      "inspection_failed": "Ellenőrzés sikertelen",
+      "not_checked": "Nincs ellenőrizve",
+      "not_indexed": "Nincs indexelve"
+    },
+    "columnNotConnected": "A(z) {source} nincs csatlakoztatva",
+    "keywordsLink": "Kulcsszavak ehhez: {path}",
+    "loadFailed": "Az oldallista betöltése nem sikerült.",
+    "missing": "Nincs {source} adat ehhez az oldalhoz.",
+    "paste": {
+      "added": "{count, plural, one {# hozzáadva} other {# hozzáadva}}",
+      "cancel": "Mégse",
+      "description": "Soronként egy URL vagy útvonal, legfeljebb 500 sor.",
+      "existing": "{count, plural, one {# már a listán} other {# már a listán}}",
+      "label": "URL-ek",
+      "line": "{line, number}. sor: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Elutasított sorok",
+      "submit": "Oldalak hozzáadása",
+      "title": "URL-ek beillesztése"
+    },
+    "plausibleWindow": "A Plausible gördülő 28 napos ablakot használ.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Ez az URL másik webhelyen van.",
+      "invalid": "Adj meg egy URL-t vagy útvonalat ezen a webhelyen.",
+      "missingDomain": "Ennek a projektnek nincs projektdomainje.",
+      "tooMany": "Egy műveletben legfeljebb 50 000 URL adható hozzá.",
+      "tooManyLines": "Legfeljebb 500 sort illessz be."
+    },
+    "refresh": {
+      "done": "Oldalak frissítve ({count, number}).",
+      "failed": "Az oldalakat nem sikerült frissíteni."
+    },
+    "search": {
+      "label": "Keresés útvonal szerint",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Összes",
+      "inSnapshot": "A pillanatképben",
+      "listed": "A sitemapben",
+      "new": "Új",
+      "notListed": "Nincs a sitemapben",
+      "removed": "Eltávolított"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# oldal} other {# oldal}}",
+      "bannerRegistry": "Ennek a projektnek nem volt sitemapje, ezért a pillanatkép a nyilvántartás minden oldalát felsorolja. A mutatókat nem másoljuk át. Minden forrás a saját napi előzményeit őrzi meg.",
+      "bannerSitemap": "A mutatókat nem másoljuk át. Minden forrás a saját napi előzményeit őrzi meg, így bármelyik mutató szétbontható az ezen a napon létező és a később hozzáadott oldalakra.",
+      "bannerTitle": "{label} pillanatkép · {date}",
+      "button": "Oldalpillanatkép mentése",
+      "cancel": "Mégse",
+      "confirmBody": "Az új pillanatkép lesz az összehasonlítás viszonyítási alapja. A jelenlegi archiválódik, nem törlődik.",
+      "confirmTitle": "Új oldalpillanatkép mentése?",
+      "dateLabel": "Viszonyítási alap: {date}",
+      "failed": "A pillanatképet nem sikerült menteni.",
+      "openAnnotations": "Annotációk megnyitása",
+      "replace": "Új pillanatkép mentése",
+      "taken": "Oldalpillanatkép mentve ({count, plural, one {# oldal} other {# oldal}}).",
+      "results": "Eredmények ettől a pillanatképtől"
+    },
+    "status": {
+      "gone": "Eltűnt · {day, number}. nap",
+      "in_snapshot": "A pillanatképben",
+      "new": "Új · {day, number}. nap",
+      "redirected": "Átirányítva · {day, number}. nap",
+      "removed": "Eltávolítva · {day, number}. nap"
+    },
+    "sitemapState": {
+      "listed": "Szerepel",
+      "notListed": "Nem szerepel",
+      "notChecked": "A sitemap nincs ellenőrizve",
+      "notCheckedCell": "Nincs ellenőrizve",
+      "notCheckedHint": "Akkor érhető el, ha a sitemap-figyelő beolvasta a projekt sitemapjét.",
+      "lastRead": "Utolsó sikeres beolvasás: {date} UTC",
+      "freshnessHint": "A besorolás az elmúlt 48 óra sikeres beolvasásain alapul. A sitemap beolvasása után először észlelt oldalak addig maradnak ellenőrizetlenek, amíg az összes sitemapet újra be nem olvassuk.",
+      "absenceNotChecked": "Nincs a sitemapben: nincs ellenőrizve"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-hivatkozások",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analitika",
+      "analyticsConversions": "Analitika / Konverziók",
+      "manual": "Kézi",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Forrás hozzáadása",
+      "connect": "Csatlakoztatás",
+      "hint": "Elsődleges forrás a munkamenetekhez és a konverziókhoz. Kattints a váltáshoz.",
+      "label": "Oszlopok innen",
+      "paste": "URL-ek beillesztése",
+      "refresh": "Frissítés most",
+      "refreshing": "Frissítés",
+      "state": {
+        "beta": "Béta",
+        "connected": "Csatlakoztatva",
+        "not_connected": "Nincs csatlakoztatva"
+      }
+    },
+    "tableLabel": "Projektoldalak",
+    "tabs": {
+      "all": "Minden oldal",
+      "byTag": "Címke szerint",
+      "compare": "Összehasonlítás",
+      "existingVsNew": "Meglévő és új",
+      "navigation": "Oldalnézetek"
+    },
+    "tags": {
+      "all": "Minden címke",
+      "new": "Új címke"
+    },
+    "export": {
+      "csv": "CSV-exportálás",
+      "hint": "Az összes illeszkedő sor és a látható oszlopok exportja, legfeljebb 5 000 sorig. A címkék elválasztója szóköz, függőleges vonal, szóköz ( | ).",
+      "empty": "Nincs exportálható illeszkedő oldal.",
+      "tooLarge": "Ebben a nézetben több mint {count, number} oldal van. Szűkítsd a keresést vagy a szűrőket, majd exportálj újra. Nem töltődött le fájl.",
+      "failed": "Az oldalak exportálása nem sikerült. Próbáld újra."
+    }
+  }
+}

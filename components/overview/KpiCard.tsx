@@ -1,7 +1,7 @@
 "use client";
 
 import { LocalizedMeasurementHelp } from "@/components/measurement-help/LocalizedMeasurementHelp";
-import { Card } from "@/components/ui/Card";
+import { ProjectSparkline } from "@/components/projects/ProjectSparkline";
 import { projectRunRankCheckPath } from "@/lib/routing/project-runs-path";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
@@ -11,11 +11,21 @@ export type KpiCardProps = OverviewKpi & {
   projectRef?: string;
   visibilityCoverage?: OverviewView["visibilityCoverage"];
   qualityReport?: OverviewView["qualityReport"];
+  sparkline?: number[];
+  sparklineBounds?: readonly [number, number];
+  sparklineTone?: "accent" | "blue" | "green" | "purple";
+  reserveSparklineSpace?: boolean;
 };
 
 const deltaToneClassName = {
   positive: "text-green-text",
   negative: "text-red-text",
+  neutral: "text-fg-muted",
+} satisfies Record<KpiDeltaTone, string>;
+
+const deltaPillToneClassName = {
+  positive: "rounded bg-green-text/10 px-1.5 py-0.5 text-green-text",
+  negative: "rounded bg-red-text/10 px-1.5 py-0.5 text-red-text",
   neutral: "text-fg-muted",
 } satisfies Record<KpiDeltaTone, string>;
 
@@ -68,12 +78,22 @@ export function KpiCard({
   projectRef,
   visibilityCoverage,
   qualityReport,
+  sparkline,
+  sparklineBounds,
+  sparklineTone = "blue",
+  reserveSparklineSpace = false,
 }: Readonly<KpiCardProps>) {
   const format = useFormatter();
   const t = useTranslations("projectDashboard.kpis");
   const label = labelCopy(t, id);
   const renderedDelta = deltaCopy(t, delta);
-  const valueClassName = value === null ? "text-fg-muted" : "text-fg";
+  const valueClassName = value === null ? "text-fg-muted/60" : "text-fg";
+  const isPillDelta =
+    deltaTone !== "neutral" &&
+    (delta.kind === "averageComparison" ||
+      delta.kind === "countThisMonth" ||
+      delta.kind === "countChange" ||
+      delta.kind === "percentagePointChange");
   const renderedValue =
     value === null
       ? "–"
@@ -92,8 +112,8 @@ export function KpiCard({
       : undefined;
 
   return (
-    <Card className="min-w-0 rounded-card px-4.5 py-4" size="md">
-      <div className="flex min-h-11 items-center sm:min-h-7 gap-1 font-sans tabular-nums text-[10.5px] uppercase tracking-[0.8px] text-fg-muted">
+    <div className="flex min-w-0 flex-col justify-between gap-2 bg-bg-elev px-4 py-3.5">
+      <div className="flex items-center gap-1 text-[11px] font-medium text-fg-muted">
         <span className="min-w-0 whitespace-normal break-words">{label}</span>
         {id === "visibility" && qualityReport ? (
           <span className="inline-flex">
@@ -112,35 +132,40 @@ export function KpiCard({
           </span>
         ) : null}
       </div>
-      <div className="mt-[9px] flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="min-w-0 whitespace-normal">
-          <span
-            className={`bv-countup text-[28px] font-bold leading-none tracking-[-0.8px] ${valueClassName}`}
-          >
-            {renderedValue}
-          </span>
-          {delta.kind === "firstCheckFailed" && delta.runPublicId && projectRef ? (
-            <Link
-              className={`ml-2 align-baseline font-sans tabular-nums text-xs font-semibold underline-offset-2 hover:underline focus-visible:underline ${deltaToneClassName[deltaTone]}`}
-              href={projectRunRankCheckPath(projectRef, delta.runPublicId)}
-              prefetch={false}
-            >
-              {renderedDelta}
-            </Link>
-          ) : (
-            <span
-              className={`ml-2 align-baseline font-sans tabular-nums text-xs font-semibold ${deltaToneClassName[deltaTone]}`}
-            >
-              {renderedDelta}
-            </span>
-          )}
+      <div className="flex flex-wrap items-baseline gap-2">
+        <span
+          className={`bv-countup text-[22px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${valueClassName}`}
+        >
+          {renderedValue}
         </span>
+        {delta.kind === "firstCheckFailed" && delta.runPublicId && projectRef ? (
+          <Link
+            className={`align-baseline font-sans tabular-nums text-[11px] font-medium underline-offset-2 hover:underline focus-visible:underline ${deltaToneClassName[deltaTone]}`}
+            href={projectRunRankCheckPath(projectRef, delta.runPublicId)}
+            prefetch={false}
+          >
+            {renderedDelta}
+          </Link>
+        ) : (
+          <span
+            className={`align-baseline font-sans tabular-nums text-[11px] font-medium leading-none ${
+              isPillDelta ? deltaPillToneClassName[deltaTone] : deltaToneClassName[deltaTone]
+            }`}
+          >
+            {renderedDelta}
+          </span>
+        )}
       </div>
+      {sparkline && sparkline.length >= 2 ? (
+        <ProjectSparkline bounds={sparklineBounds} tone={sparklineTone} values={sparkline} />
+      ) : reserveSparklineSpace ? (
+        <span aria-hidden className="h-7" />
+      ) : null}
       {detail ? (
-        <div className="mt-2 font-sans tabular-nums text-[11px] leading-normal text-fg-muted">
+        <div className="font-sans tabular-nums text-[11px] leading-normal text-fg-muted">
           {detail}
         </div>
       ) : null}
-    </Card>
+    </div>
   );
 }

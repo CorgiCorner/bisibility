@@ -1,3 +1,4 @@
+import { PersonalDashboardSurface } from "@/components/dashboard-layout/PersonalDashboardSurface";
 import { presetDashboardLayout } from "@/lib/dashboard-layout/layout";
 import { organicAccess } from "@/lib/dashboard-layout/test-fixtures";
 import type { CheckHealth } from "@/lib/queries/check-health";
@@ -58,6 +59,18 @@ vi.mock("next-intl/server", () => ({
 }));
 vi.mock("./OverviewNoDataBottom", () => ({ ViewAllKeywordsButton: () => null }));
 vi.mock("server-only", () => ({}));
+function surfaceProps(result: Awaited<ReturnType<typeof OverviewPersonalDashboard>>) {
+  const children = [result.props.children].flat();
+  const node = children.find(
+    (child) => isValidElement(child) && child.type === PersonalDashboardSurface,
+  );
+  if (!isValidElement(node)) throw new Error("PersonalDashboardSurface not found");
+  return node.props as {
+    widgets: Record<string, { state: string }>;
+    shell: { health: ReactNode; budget: ReactNode };
+  };
+}
+
 describe("dashboard host widget states", () => {
   beforeEach(() => vi.clearAllMocks());
   it("keeps failed projections explicit and omits absent health and budget banners", async () => {
@@ -80,7 +93,7 @@ describe("dashboard host widget states", () => {
         scopeKey: "scope",
       },
     });
-    const props = result.props.children[0].props;
+    const props = surfaceProps(result);
     expect(props.widgets.organic_kpis.state).toBe("ready");
     expect(props.widgets.data_source.state).toBe("error");
     expect(props.widgets.competitor_comparison.state).toBe("error");
@@ -94,12 +107,12 @@ describe("dashboard host widget states", () => {
       ...quietChecks,
       connectionNotice: { provider: "DataForSEO" },
     });
-    const health = result.props.children[0].props.shell.health;
+    const health = surfaceProps(result).shell.health;
     expect(showsVerifyConnection(health)).toBe(true);
   });
 
   it("keeps a populated project without failures or a connection notice free of health banners", async () => {
     const result = await personalDashboard(quietChecks);
-    expect(result.props.children[0].props.shell.health).toBeNull();
+    expect(surfaceProps(result).shell.health).toBeNull();
   });
 });

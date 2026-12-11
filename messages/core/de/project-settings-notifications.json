@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanäle",
+      "description": "Wohin ein Alert gesendet wird, sobald er ausgelöst wird. Die Alert-Bedingungen werden im Bereich „Alerts“ festgelegt.",
+      "eventsAndChannels": "Ereignisse und Kanäle",
+      "event": "Ereignis",
+      "inApp": "In-App",
+      "email": "E-Mail",
+      "alertFired": "Alert ausgelöst",
+      "checkComplete": "Check-Benachrichtigungen",
+      "importFinished": "Import abgeschlossen",
+      "invite": "Einladung",
+      "weeklyReport": "Wochenbericht",
+      "unavailable": "{label} ist nicht verfügbar",
+      "unavailableHelp": "Ein Strich bedeutet, dass es den Kanal für dieses Ereignis nicht gibt. Der Wochenbericht ist eine E-Mail und wird nur einmal pro Woche gesendet. Einladungs-E-Mails sind transaktional und gehen an die eingeladene Person; diese Einstellungen steuern sie nicht.",
+      "saveError": "Der Speicherstatus konnte nicht bestätigt werden. Die gespeicherten Einstellungen werden angezeigt.",
+      "providerIncident": "Anbieterstörungen"
+    },
+    "delivery": {
+      "title": "Zustelladresse",
+      "description": "Die Adresse, an die Benachrichtigungs-E-Mails gehen.",
+      "manageEmail": "E-Mail verwalten",
+      "deliveredTo": "Benachrichtigungen werden an <address>{email}</address> zugestellt."
+    },
+    "checks": {
+      "mode": "Check-Benachrichtigungen",
+      "modes": {
+        "all": "Alle",
+        "important": "Wichtig",
+        "none": "Keine"
+      },
+      "descriptions": {
+        "all": "Manuelle Zusammenfassungen und jedes geplante Check-Fenster.",
+        "important": "Manuelle Zusammenfassungen, signifikante Änderungen und Fehler.",
+        "none": "Keine Check-Zusammenfassungen. Anbieterstörungen haben einen eigenen Schalter."
+      },
+      "checkNotificationTopN": "Top-N-Eintritt oder -Austritt",
+      "checkNotificationPositionMove": "Minimale Positionsänderung",
+      "thresholdError": "Gib eine ganze Zahl von 1 bis 100 ein.",
+      "significantChange": "Signifikante Änderung",
+      "positions": "Positionen",
+      "optionDescriptions": {
+        "all": "Jede Check-Zusammenfassung",
+        "important": "Signifikante Änderungen und Fehler",
+        "none": "Check-Zusammenfassungen deaktiviert"
+      }
+    }
+  }
+}

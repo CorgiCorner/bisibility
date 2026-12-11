@@ -1,6 +1,7 @@
 import { CapacityLimitError } from "@/lib/capacity/errors";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import "server-only";
+import { ActionPaymentError } from "@/lib/action-payment/token";
 import { getActionActor, ProjectNotFoundError } from "@/lib/actions/_shared";
 import { recordAppAction } from "@/lib/activity/app-mutation";
 import { appAdmissionErrorDetails } from "@/lib/api/admission-error-details";
@@ -209,6 +210,14 @@ function mappedError(
             ? "not_found"
             : "validation_failed";
     return problem(code, error.message, status, { code: error.code });
+  }
+  if (error instanceof ActionPaymentError) {
+    return problem(
+      "provider_unavailable",
+      "Payment quote is unavailable for this provider connection.",
+      409,
+      { code: error.reason },
+    );
   }
   return null;
 }

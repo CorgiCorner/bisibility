@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Configurare",
+      "progress": "{settled, number} din {total, number} {total, plural, one {pas} few {pași} other {de pași}}"
+    },
+    "steps": {
+      "create_project": "Creează-ți proiectul",
+      "connect_source": "Conectează o sursă de date",
+      "add_keywords": "Monitorizează-ți primele cuvinte-cheie",
+      "first_check": "Rulează prima ta verificare de poziții",
+      "confirm_competitors": "Confirmă competitorii"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# verificare de poziții finalizată} few {# verificări de poziții finalizate} other {# de verificări de poziții finalizate}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {și încă # competitor} few {și încă # competitori} other {și încă # de competitori}}",
+        "keywords": "{count, plural, one {și încă # cuvânt-cheie} few {și încă # cuvinte-cheie} other {și încă # de cuvinte-cheie}}",
+        "sources": "{count, plural, one {și încă # sursă de date} few {și încă # surse de date} other {și încă # de surse de date}}"
+      }
+    },
+    "cta": {
+      "create_project": "Creează proiectul",
+      "connect_source": "Conectează sursa de date",
+      "add_keywords": "Adaugă cuvinte-cheie",
+      "run_first_check": "Rulează prima verificare",
+      "run_first_check_now": "Ruleaz-o acum"
+    },
+    "state": {
+      "needs_data_source": "Necesită mai întâi o sursă de date",
+      "needs_keywords": "Necesită mai întâi cuvinte-cheie",
+      "needs_first_check": "Necesită rezultatele primei verificări",
+      "running": "În curs - {completed, number} din {total, plural, one {#} few {#} other {#}} verificate",
+      "scheduledToday": "Programat - rulează azi la {time} ({timezone})",
+      "scheduledTomorrow": "Programat - rulează mâine la {time} ({timezone})",
+      "scheduledInDays": "Programat - rulează peste {days, number} {days, plural, one {zi} few {zile} other {de zile}} la {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Denumește proiectul pe care vrei să-l monitorizezi. Poți actualiza detaliile mai târziu în „Setările proiectului”.",
+        "done": "Când ai creat proiectul, s-a întâmplat asta: un singur domeniu, cu toate verificările și importurile limitate la el. Numele și domeniul sunt în Setările proiectului."
+      },
+      "add_keywords": {
+        "active": "Tastează sau lipește cuvintele-cheie, unul pe linie. Eliminăm duplicatele față de ce monitorizezi deja.",
+        "done": "Astfel ai adăugat primele cuvinte-cheie. Fiecare cuvânt-cheie are propria piață și propriul dispozitiv - editează-le în rândul cuvântului-cheie din Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console adaugă gratuit date de trafic. Alege o sursă de date de poziții pentru verificări live.",
+        "done": "Sursa ta de date de poziții este configurată. Verifică sursa și setările de utilizare în secțiunea Furnizori."
+      },
+      "first_check": {
+        "active": "Rulează prima verificare pentru a colecta pozițiile cuvintelor-cheie monitorizate. Setările verificării se află în setările de monitorizare ale proiectului.",
+        "done": "Prima verificare finalizată a salvat pozițiile și URL-urile clasate pentru țintele verificate. Cuvintele-cheie noi se verifică manual până când le atribui unei programări în „Rulări” → „Programări”.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Sugestiile folosesc verificările tale de poziții finalizate. Acest pas se deschide după prima ta verificare.",
+      "ready": "Alege competitorii de monitorizat. Poți schimba asta mai târziu în Setări.",
+      "skipped": "Omis. Niciun domeniu nu este monitorizat ca competitor, iar share of voice rămâne dezactivat până confirmi un set.",
+      "confirmed": "Confirmat. Competitorii selectați de tine sunt acum monitorizați.",
+      "none": "Încă nu există sugestii. Adaugă un competitor sau fă asta mai târziu în Setări.",
+      "review": "Verifică competitorii",
+      "addOwn": "Adaugă manual",
+      "skip": "Omite deocamdată",
+      "modalAdd": "Adaugă competitor",
+      "modalReview": "Verifică competitorii",
+      "trackSelected": "Monitorizează selecția",
+      "trackCount": "Monitorizează {count, number} {count, plural, one {competitor} few {competitori} other {de competitori}}",
+      "saving": "Se salvează...",
+      "select": "Selectează domeniile pe care vrei să le monitorizezi.",
+      "noneLeft": "Nu au mai rămas sugestii. Poți adăuga propriul competitor.",
+      "back": "Înapoi",
+      "cancel": "Anulează",
+      "confirmError": "Nu toți competitorii selectați au putut fi confirmați. Încearcă din nou.",
+      "dismissError": "Competitorul nu a putut fi eliminat.",
+      "skipError": "Configurarea competitorilor nu a putut fi omisă.",
+      "manual": {
+        "domain": "Domeniu",
+        "domainError": "Introdu un domeniu.",
+        "domainInvalid": "Introdu un domeniu de competitor valid.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Alias-uri de brand (opțional)",
+        "aliasesPlaceholder": "Nume de brand, separate prin virgulă",
+        "aliasesHelp": "Alte nume de brand de identificat în citate, separate prin virgule.",
+        "adding": "Se adaugă...",
+        "add": "Adaugă competitor",
+        "addError": "Competitorul nu a putut fi adăugat."
+      },
+      "suggestions": {
+        "suggestedTitle": "Competitori sugerați",
+        "suggestedDescription": "Apar pe cel puțin două cuvinte-cheie diferite, fără brand.",
+        "otherTitle": "Alte domenii din rezultate",
+        "otherDescription": "Doar aceste rezultate nu confirmă că este un competitor. Adaugă un domeniu doar dacă concurează cu site-ul tău.",
+        "evidence": "observat pe {seenOn, number} din {of, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} / cea mai bună poziție #{bestPosition, number}",
+        "platform": "{coverage} - Platformă sau director",
+        "limited": "{coverage} - Dovezi limitate",
+        "remove": "Elimină"
+      }
+    },
+    "completion": {
+      "allComplete": "Toți pașii de configurare sunt finalizați",
+      "heading": "Ce urmează",
+      "acknowledged": "Configurarea este completă. Poți reveni aici ori de câte ori vrei să-ți amintești cum este conectat proiectul.",
+      "helper": "Confirmă configurarea când ești gata. Proiectul își păstrează datele și setările existente.",
+      "finish": "Finalizează configurarea",
+      "checklistError": "Finalizează toți pașii de configurare înainte de a încheia.",
+      "writeError": "Finalizarea configurării nu a putut fi salvată. Încearcă din nou."
+    },
+    "goFurther": {
+      "heading": "Mergi mai departe",
+      "ai": {
+        "title": "Conectează un asistent AI",
+        "description": "Conectează Claude, ChatGPT sau orice client MCP."
+      },
+      "github": {
+        "title": "Dă o stea pentru bisibility pe GitHub",
+        "description": "Gratuit și open source - o stea ajută."
+      },
+      "team": {
+        "title": "Invită colegi de echipă",
+        "description": "Invită colegi de echipă și atribuie roluri."
+      }
+    },
+    "video": {
+      "aria": "Ghid video",
+      "heading": "Ghiduri video",
+      "description": "Fiecare pas se deschide cu versiunea sa scrisă. Clipurile apar aici pe măsură ce sunt publicate."
+    }
+  }
+}

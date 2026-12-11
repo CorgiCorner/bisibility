@@ -5,6 +5,7 @@ import { createOnboardingProject, deriveOnboardingWebsite, saveOnboardingMarkets
 
 const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
+  completeProjectOnboarding: vi.fn(),
   createProject: vi.fn(),
   getActionActor: vi.fn(),
   hashApiKey: vi.fn(() => "hashed_key"),
@@ -35,7 +36,10 @@ vi.mock("@/lib/actions/_shared", () => ({
   requireProjectScope: mocks.requireProjectScope,
   revalidateSettingsViews: mocks.revalidateSettingsViews,
 }));
-vi.mock("@/lib/actions/project", () => ({ createProject: mocks.createProject }));
+vi.mock("@/lib/actions/project", () => ({
+  completeProjectOnboarding: mocks.completeProjectOnboarding,
+  createProject: mocks.createProject,
+}));
 vi.mock("@/lib/auth/audit", () => ({ writeAudit: mocks.writeAudit }));
 vi.mock("@/lib/auth/authorize", () => ({ authorize: mocks.authorize }));
 vi.mock("@/lib/actions/project-markets", () => ({
@@ -49,6 +53,7 @@ describe("onboarding actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getActionActor.mockResolvedValue({ id: "user_1" });
+    mocks.completeProjectOnboarding.mockResolvedValue({ completed: true });
     mocks.createProject.mockResolvedValue({
       domain: "example.com",
       id: "project_internal_1",
@@ -85,6 +90,7 @@ describe("onboarding actions", () => {
       name: "example",
       defaults: { frequency: "manual", timezone: "UTC" },
     });
+    expect(mocks.completeProjectOnboarding).toHaveBeenCalledWith({ projectId: "prj_public_1" });
     expect(mocks.prisma.apiKey.create).not.toHaveBeenCalled();
     expect(mocks.trackServerEvent).toHaveBeenCalledWith("onboarding_project_created", {
       consent: { analytics: true, decidedAt: 1, replay: false, status: "decided" },
@@ -165,7 +171,6 @@ describe("onboarding actions", () => {
 
     expect(mocks.getActionActor).toHaveBeenCalledTimes(1);
     expect(mocks.authorize).toHaveBeenCalledWith({ id: "user_1" }, "create", {
-      ownerId: "user_1",
       requiredRole: "member",
       type: "project",
     });

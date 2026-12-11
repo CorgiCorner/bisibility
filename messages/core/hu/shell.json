@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Műveletek",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: kulcsszó hozzáadása",
+        "exportKeywords": "Rank Tracker: kulcsszavak exportálása",
+        "importCsv": "Rank Tracker: CSV importálása",
+        "signOut": "Kijelentkezés",
+        "toggleTheme": "Téma váltása",
+        "newProject": "New project"
+      },
+      "close": "bezárás",
+      "closeAriaLabel": "Parancspaletta bezárása",
+      "dialogAriaLabel": "Parancspaletta",
+      "groups": {
+        "keywords": "Kulcsszavak",
+        "markets": "Piacok",
+        "navigate": "Navigálás",
+        "onThisPage": "Ezen az oldalon",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Fiók",
+        "downloadFile": "Fájl letöltése",
+        "goTo": "Ugrás",
+        "keyword": "Kulcsszó",
+        "market": "Piac",
+        "newKeyword": "Új kulcsszó",
+        "theme": "Téma",
+        "uploadFile": "Fájl feltöltése",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} - {market}",
+      "navigation": {
+        "docs": "Dokumentáció és saját üzemeltetés"
+      },
+      "noMatches": "Nincs találat",
+      "open": "megnyitás",
+      "placeholder": "Kulcsszavak, nézetek és műveletek keresése...",
+      "search": "Keresés",
+      "searchTooltip": "Keresés ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Oldalsáv összecsukása",
+      "expandSidebar": "Oldalsáv kibontása",
+      "badges": {
+        "experimental": "Kísérleti",
+        "new": "új"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Pozíciók követése, valamint kulcsszavak, weboldalak, backlinkek és a webhely állapotának vizsgálata."
+        },
+        "ai": {
+          "label": "AI-láthatóság",
+          "tag": "AI",
+          "tooltip": "Márkaláthatóság követése AI-válaszokban."
+        },
+        "reports": {
+          "label": "Adatok és jelentések",
+          "tag": "ADATOK",
+          "tooltip": "Csatlakoztatott keresési adatok és mentett jelentések áttekintése."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Projektkonfiguráció és közös műveletek."
+        }
+      },
+      "items": {
+        "alerts": "Riasztások",
+        "backlinks": "Backlinks",
+        "competitors": "Versenytársak",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Telepítés",
+        "integrations": "Szolgáltatók",
+        "keywordResearch": "Kulcsszókutatás",
+        "markets": "Piacok",
+        "rankTracker": "Rank Tracker",
+        "runs": "Futások",
+        "schedules": "Ütemezések",
+        "usage": "Használat",
+        "pages": "Oldalak",
+        "searchConsole": "Search Console",
+        "annotations": "Annotációk",
+        "settings": "Beállítások",
+        "aiVisibility": "Márkaláthatóság",
+        "promptResearch": "Prompt-kutatás",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontextus",
+        "agentReports": "Jelentések",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai keresés",
+          "promptTracker": "prompt követő",
+          "promptResearch": "prompt kutatás",
+          "brandVisibility": "márka láthatóság"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt játszótér",
+          "compareModels": "modellek összehasonlítása",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "ágens jelentések"
+        }
+      },
+      "menu": "Menü"
+    },
+    "notifications": {
+      "empty": "Nincs értesítés",
+      "markAllRead": "Összes megjelölése olvasottként",
+      "markReadError": "Az értesítések olvasottként jelölése nem sikerült. Próbáld újra.",
+      "title": "Értesítések",
+      "incident": {
+        "title": "Szolgáltatói bizonyítékok áttekintése",
+        "resolved": "A szolgáltatói bizonyítékok áttekintése lezárult.",
+        "noRepeat": "Ezeket az ellenőrzéseket nem próbáltuk újra automatikusan.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# eredmény áttekintés alatt} other {# eredmény áttekintés alatt}}",
+        "resultRecoveredCount": "{count, plural, one {# helyreállt eredmény} other {# helyreállt eredmény}}",
+        "resultPartialCount": "{count, plural, one {# részleges eredmény} other {# részleges eredmény}}",
+        "resultProviderErrorCount": "{count, plural, one {# szolgáltatói hiba} other {# szolgáltatói hiba}}",
+        "resultMissingCount": "{count, plural, one {# hiányzó eredmény} other {# hiányzó eredmény}}",
+        "costMeasuredCount": "{count, plural, one {# ellenőrzésnél mért költség} other {# ellenőrzésnél mért költség}}",
+        "costUnknownCount": "{count, plural, one {# ellenőrzésnél ismeretlen költség} other {# ellenőrzésnél ismeretlen költség}}",
+        "costUnderReviewCount": "{count, plural, one {# ellenőrzésnél költség áttekintés alatt} other {# ellenőrzésnél költség áttekintés alatt}}",
+        "costConflictCount": "{count, plural, one {# ellenőrzésnél költségütközés} other {# ellenőrzésnél költségütközés}}"
+      },
+      "summary": {
+        "manualTitle": "Manuális ellenőrzés összefoglalója",
+        "scheduledTitle": "Ütemezett ellenőrzések: {window} UTC",
+        "down": "{count, plural, one {# romlott} other {# romlott}}",
+        "up": "{count, plural, one {# javult} other {# javult}}",
+        "failed": "{count, plural, one {# sikertelen} other {# sikertelen}}",
+        "under_review": "{count, plural, one {# áttekintés alatt} other {# áttekintés alatt}}",
+        "unchanged": "{count, plural, one {# változatlan} other {# változatlan}}",
+        "new": "{count, plural, one {# új} other {# új}}",
+        "linkedIncidents": "{count, plural, one {# kapcsolódó incidens} other {# kapcsolódó incidens}}",
+        "clientScheduledTitle": "Ütemezett ellenőrzések: {window} ({timeZone})",
+        "viewRuns": "Futások megtekintése",
+        "viewIncident": "Incidens megtekintése"
+      },
+      "openIncidents": "Nyitott incidensek",
+      "allNotifications": "Összes értesítés",
+      "filterError": "A nyitott incidensek betöltése nem sikerült.",
+      "allTab": "Összes",
+      "incidentsTab": "Incidensek",
+      "accountBlock": {
+        "title": "{provider} kapcsolat szüneteltetve",
+        "body": "Ellenőrizd a szolgáltatói fiókot a Szolgáltatók oldalon. A meglévő ütemezésed mentve marad.",
+        "resolvedTitle": "{provider} fiók ellenőrizve",
+        "resolvedBody": "A további ellenőrzések használhatják ezt a kapcsolatot, ha nincs fennmaradó elszámolási visszatartás. A kihagyott ellenőrzéseket nem próbáljuk újra automatikusan.",
+        "billing": "Ellenőrizd a szolgáltatói fiók fizetését vagy elérhető kapacitását a Szolgáltatók oldalon.",
+        "credentials": "Kérj meg egy projekttulajdonost, hogy frissítse a szolgáltatói hitelesítő adatokat a Szolgáltatók oldalon.",
+        "restricted": "Ellenőrizd a szolgáltatói fiók jogosultságait a Szolgáltatók oldalon."
+      }
+    },
+    "operations": {
+      "actionError": "Ezt a műveletet nem sikerült frissíteni. Frissítsd az oldalt, és próbáld újra.",
+      "activity": "Tevékenység",
+      "closeActivity": "Tevékenység bezárása",
+      "gsc": {
+        "states": {
+          "completed": "Befejezve",
+          "delayed": "Késésben",
+          "failed": "Sikertelen",
+          "importing": "Importálás",
+          "paused": "Szüneteltetve",
+          "queued": "Sorban áll",
+          "reconnectRequired": "Újracsatlakozás szükséges",
+          "statusUnavailable": "Állapot nem érhető el",
+          "waitingForData": "Várakozás adatokra",
+          "waitingForGoogle": "Várakozás a Google-re"
+        },
+        "title": "Search Console importálása"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Az e hónapban (UTC) jelentett szolgáltatói költség: {spent}. A projekt havi költségkerete: {cap}. Az aktuális limiteket és az esetleges rendezetlen elszámolásokat a „Használat” nézetben tekintheted meg.",
+          "budgetWithoutAmounts": "A használat áttekintésre szorul. Ellenőrizd a költségkeretet és a rendezetlen elszámolásokat, mielőtt újra próbálkozol.",
+          "keywordArchived": "Ezt a kulcsszót az ellenőrzés kezdete előtt archiválták, így az ellenőrzés leállt, mielőtt költség keletkezett volna.",
+          "marketInactive": "A kulcsszó piaca szünetel, így az ellenőrzés leállt, mielőtt költség keletkezett volna.",
+          "noProvider": "A futás indításához tekintsd át a kiválasztott adatforrást a Szolgáltatók oldalon.",
+          "providerUnavailable": "A szolgáltató jelenleg nem elérhető. Amint újracsatlakozik, a futás magától elindul.",
+          "waiting": "Ez a futás vár az indulásra. Automatikusan folytatódik, amint lehetséges.",
+          "workerCloud": "A háttérben futó worker jelenleg nem elérhető. Amint újracsatlakozik, a futás magától elindul.",
+          "workerSelfHost": "A háttérben futó worker nem fut. Indítsd újra, és a futás magától elindul."
+        },
+        "keywordCount": "{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+        "scope": "{keywords}, {selection} alapján",
+        "selectionKinds": {
+          "all": "összes követett kulcsszó",
+          "filter": "szűrés",
+          "legacy_schedule": "ütemezés",
+          "rerun": "újrafuttatott kiválasztás",
+          "retry_failed": "sikertelen célok",
+          "scheduled_due": "esedékes ütemezett elemek",
+          "selected": "kiválasztott kulcsszavak",
+          "single": "egy kulcsszó"
+        },
+        "targetUnit": "{count, plural, one {cél} other {cél}}",
+        "titles": {
+          "api": "API-futás",
+          "manual": "Manuális futás",
+          "retry": "Ismételt futás",
+          "scheduled": "Ütemezett futás"
+        }
+      },
+      "emptyDescription": "Nincs folyamatban pozícióellenőrzés vagy importálás. A befejezett pozícióellenőrzések a „Futások” oldalon, az importálások pedig a Search Console-ban maradnak meg.",
+      "emptyTitle": "Semmi sem fut",
+      "pillAria": "{count, plural, =0 {Nincs művelet} one {# {state} művelet, tevékenység megnyitása} other {# {state} művelet, tevékenység megnyitása}}",
+      "pillTitle": "{count, plural, =0 {Nincs művelet} one {# {state} művelet} other {# {state} művelet}}",
+      "runs": "Futások",
+      "stale": "Az élő frissítés nem elérhető. Az utolsó ismert műveletek láthatók.",
+      "states": {
+        "blocked": "blokkolt",
+        "failed": "sikertelen",
+        "running": "futó",
+        "waiting": "várakozó"
+      },
+      "viewAll": "Összes futás megtekintése",
+      "recent": {
+        "title": "Legutóbbi futások",
+        "pill": "friss",
+        "dismiss": "Elvetés",
+        "counts": "{completed, plural, one {# kész} other {# kész}} · {up, plural, one {# javult} other {# javult}} · {down, plural, one {# romlott} other {# romlott}} · {failed, plural, one {# sikertelen} other {# sikertelen}}",
+        "underReview": "{count, number} áttekintés alatt",
+        "incident": "Incidens megtekintése",
+        "outcomes": {
+          "succeeded": "Befejezve",
+          "partial": "Részben befejezve",
+          "failed": "Sikertelen",
+          "deferred": "Elhalasztva",
+          "unconfirmed": "Nem megerősített"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Próba",
+      "trialDaysShort": "{days, plural, one {Próba · # nap} other {Próba · # nap}}",
+      "trialDays": "{days, plural, one {Próba · # nap hátra} other {Próba · # nap hátra}}",
+      "free": "Free",
+      "freeTitle": "Free csomag. A beállításaid mentve maradnak, ellenőrzés nem fut. A futtatásukhoz aktiválj egy fizetős csomagot."
+    },
+    "userMenu": {
+      "accountMenu": "Fiók menüje",
+      "accountSettings": "Fiókbeállítások",
+      "discord": "Discord",
+      "docs": "Dokumentáció és saját üzemeltetés",
+      "feedback": "Visszajelzés küldése",
+      "homepage": "Kezdőlap",
+      "github": "GitHub",
+      "roleInProject": "{role} a(z) {project} projektben",
+      "roles": {
+        "admin": "Admin",
+        "auditor": "Auditor",
+        "member": "Tag",
+        "owner": "Tulajdonos",
+        "viewer": "Megtekintő"
+      },
+      "signOut": "Kijelentkezés",
+      "signOutError": "A kijelentkezés nem sikerült. Próbáld újra.",
+      "fallbackName": "Fiókod",
+      "opensInNewTab": "{label} (új lapon nyílik meg)",
+      "activity": "Tevékenység és jelvények"
+    },
+    "market": {
+      "add": "Piac hozzáadása",
+      "all": "Összes aktív piac",
+      "count": "{count, plural, =0 {üres} one {# kulcsszó} other {# kulcsszó}}",
+      "dialog": "Piacváltás",
+      "empty": "Add hozzá az első piacod, hogy kiválaszd, hol és milyen nyelven kövess nyomon kulcsszavakat.",
+      "find": "Piac keresése",
+      "findPlaceholder": "Piac keresése...",
+      "list": "Piacok",
+      "noMatches": "Nincs ilyen piac.",
+      "noMarkets": "Nincs piac",
+      "paused": "Szüneteltetve"
+    },
+    "header": {
+      "toolbar": "Fejléc vezérlői",
+      "changeContext": "Kontextusváltás",
+      "copyRunId": "Futásazonosító másolása",
+      "gettingStartedProgress": "Első lépések: {settled} / {total, plural, one {# lépés} other {# lépés}} kész",
+      "noMarkets": "Nincs piac",
+      "subtitles": {
+        "account": "Kezeld a bisibility felhasználódat, külön a projektbeállításoktól.",
+        "alerts": "Kapj értesítést, ha a pozíciók változnak.",
+        "audit": "Projektmódosítások és biztonsági események áttekintése.",
+        "backlinks": "Nézd meg, ki hivatkozik egy webhelyre, mi változott, és minden futás előtt a költséget is.",
+        "competitors": "Versenytársak összehasonlítása a követett kulcsszavaidon.",
+        "docs": "A bisibility telepítése, konfigurálása és saját üzemeltetése.",
+        "domainOverview": "Bármely domain becsült organikus láthatóságának elemzése.",
+        "gettingStartedComplete": "Kész. Az alábbiak mind opcionálisak.",
+        "gettingStartedIncomplete": "Négy lépés az első pozícióidig.",
+        "integrations": "Adatszolgáltatók és analitikai források csatlakoztatása.",
+        "install": "Az AI-ágensed, a kódszerkesztőd vagy a szkriptjeid is használhatják az itt látható adatokat.",
+        "importFromAnotherInstance": "Adatok áthelyezése ebbe a projektbe egyszeri migrációs tokennel.",
+        "instanceAdministration": "Növekedés, használat és fiókadminisztráció.",
+        "instanceAdministrationAudit": "A példány adminisztrátorainak tevékenysége és eredményei.",
+        "instanceAdministrationOverview": "A worker állapota és üzemeltetői diagnosztika.",
+        "keywordResearch": "Találj követésre érdemes kifejezéseket, minden lekérdezés előtt látható költséggel.",
+        "markets": "Helyszínek, kulcsszó-alapértelmezések és piaci életciklus kezelése.",
+        "preferences": "Téma és személyes alapértelmezések.",
+        "runs": "Pozícióellenőrzések, Prompt Tracker és Search Console-importálások ehhez a projekthez.",
+        "pages": "A projekt ismert URL-jei, soronként egy.",
+        "searchConsole": "Amit a Google jelentett, amit visszatartott, és ami nálad marad.",
+        "security": "Jelszó, munkamenetek és fiókvédelem.",
+        "timeline": "A jegyzeteid, plusz Google-frissítések, deployok, tartalom- és sitemap-változások.",
+        "annotations": "A jegyzeteid, plusz Google-frissítések, deployok, tartalom- és sitemap-változások.",
+        "aiVisibility": "Márkaemlítések és hivatkozások az elérhető szolgáltatói megfigyelésekből.",
+        "promptResearch": "Keress olyan, az adathalmazban szereplő kérdéseket, amelyeket a piacodról tesznek fel az AI-nak, és nézd meg, mely oldalakra hivatkoznak a válaszok.",
+        "promptExplorer": "Egy kérdés, több modell. Hasonlítsd össze, kiket neveznek meg, és mely oldalakra hivatkoznak.",
+        "siteAudit": "Térképezd fel a projekt webhelyét, és vizsgáld meg a problémákat URL szerint.",
+        "projectContext": "Üzleti információk, célközönség, termékek és célok az ágenseidnek.",
+        "agentReports": "Mentett elemzések, megosztva a projekt tagjaival.",
+        "aiTracking": "AI-válaszok, márkaemlítések és hivatkozott források időbeli nyomon követése."
+      },
+      "titles": {
+        "account": "Fiókbeállítások",
+        "alerts": "Riasztások",
+        "audit": "Auditnapló",
+        "backlinks": "Backlinks",
+        "competitors": "Versenytársak",
+        "dashboard": "Dashboard",
+        "docs": "Dokumentáció",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Első lépések",
+        "integrations": "Szolgáltatók",
+        "install": "Telepítés",
+        "importFromAnotherInstance": "Importálás másik példányból",
+        "instanceAdministration": "Példányadminisztráció",
+        "keywordDetails": "Kulcsszó részletei",
+        "keywordResearch": "Kulcsszókutatás",
+        "markets": "Piacok",
+        "overview": "Áttekintés",
+        "preferences": "Preferenciák",
+        "rankTracker": "Rank Tracker",
+        "run": "Futás",
+        "runs": "Futások",
+        "schedules": "Ütemezések",
+        "usage": "Használat",
+        "pages": "Oldalak",
+        "searchConsole": "Search Console",
+        "security": "Biztonság",
+        "settings": "Beállítások",
+        "timeline": "Annotációk",
+        "annotations": "Annotációk",
+        "aiVisibility": "Márkaláthatóság",
+        "promptResearch": "Prompt-kutatás",
+        "promptExplorer": "Modelljátszótér",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontextus",
+        "agentReports": "Jelentések",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-játszótér"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Példányadminisztráció",
+        "manualMode": "Példányadminisztráció · Kézi mód",
+        "schemaDrift": "Példányadminisztráció · Sémaeltérés",
+        "workerDifferentQueues": "Példányadminisztráció · Worker eltérő sorokon",
+        "workerDown": "Példányadminisztráció · Worker nem fut",
+        "workerStatusUnknown": "Példányadminisztráció · A worker állapota ismeretlen"
+      },
+      "privacyChoices": "Adatvédelmi lehetőségek"
+    },
+    "workspace": {
+      "create": "Projekt létrehozása",
+      "createDescription": "Közös munka másokkal egy új projektben",
+      "empty": "A létrehozott projektek és azok, amelyekhez csatlakoztál, itt jelennek meg a gyors kontextusváltáshoz.",
+      "find": "Projekt keresése",
+      "findPlaceholder": "Projekt keresése...",
+      "newProject": "Új projekt",
+      "noData": "{count, number} sorban - nincs adat",
+      "project": "Projekt",
+      "projects": "Projektek",
+      "sample": "Minta",
+      "switch": "Projektváltás",
+      "keywordCount": "{count, plural, =0 {# kulcsszó} one {# kulcsszó} other {# kulcsszó}}",
+      "defaultProject": {
+        "error": "Az alapértelmezett projekted frissítése nem sikerült. Próbáld újra.",
+        "isDefault": "Alapértelmezett projekt",
+        "isDefaultDescription": "Válaszd ki, hogy ne ez a projekt nyíljon meg elsőként.",
+        "label": "Alapértelmezett projekt: {name}",
+        "makeDefault": "Beállítás alapértelmezett projektnek",
+        "makeDefaultDescription": "Bejelentkezéskor ez nyílik meg először."
+      },
+      "limitReached": "Projektlimit elérve: {limit, plural, one {# projekt} other {# projekt}}",
+      "limitHelp": "A fiókod legfeljebb {limit, plural, one {# projekt} other {# projekt}} tulajdonosa lehet. Kattints, hogy kapcsolatba lépj az ügyfélszolgálattal és emeld a limitet, vagy törölj egy projektet, amelyre már nincs szükséged.",
+      "limitSupportMessage": "Szia! Szeretném emelni a projektlimitemet. A fiókom legfeljebb {limit, plural, one {# projekt} other {# projekt}} tulajdonosa lehet.",
+      "allProjects": "Összes projekt"
+    },
+    "writeMode": {
+      "migrationSettings": "Migrációs beállítások",
+      "reasons": {
+        "migrated": "Projekt migrálva és letiltva",
+        "migrationHold": "Csak olvasható migrációs zárolás alatt"
+      },
+      "migrated": {
+        "detail": "Ez a projekt átköltözött egy másik bisibility példányba. Az írás és a pozícióellenőrzések kikapcsolva maradnak, amíg a beállításokban újra nem aktiválod.",
+        "title": "Projekt migrálva - ezen a példányon letiltva."
+      },
+      "migrationHold": {
+        "detail": "Az olvasás továbbra is működik. Az írás, az importálás, a szolgáltatói módosítások és a pozícióellenőrzések indítása szünetel. Az írás folytatásához szakítsd meg a migrációt a beállításokban. A „Haladó” szakasz mutatja, mikor oldható fel automatikusan a zárolás; az óránkénti feldolgozó röviddel ezután feloldja.",
+        "title": "A projekt csak olvasható - migráció folyamatban."
+      }
+    },
+    "demo": {
+      "createAccount": "Fiók létrehozása",
+      "editableOwner": {
+        "message": "Az itt végzett módosítások a demo látogatói számára is láthatók.",
+        "title": "Demo munkaterület."
+      },
+      "editableViewer": {
+        "message": "Mentett adatok böngészése csak olvasható módban. A módosítások és az új ellenőrzések le vannak tiltva."
+      },
+      "legacy": {
+        "message": "Mentett pozíciók böngészése. A módosítások és az új ellenőrzések le vannak tiltva."
+      },
+      "readOnlyTitle": "Csak olvasható demo.",
+      "snapshot": "Pillanatkép: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Mégse",
+      "duration": "Általában kevesebb mint egy perc",
+      "errors": {
+        "keywordLimit": "Ez a csomag legfeljebb {limit, plural, one {# kulcsszót} other {# kulcsszót}} tartalmazhat.",
+        "rankCheckLimit": "Ez a csomag kulcsszónként legfeljebb {limit, plural, one {# pozícióellenőrzést} other {# pozícióellenőrzést}} tartalmazhat.",
+        "unsupportedHistory": "Ez a csomag olyan előzményeket tartalmaz, amelyek nem exportálhatók."
+      },
+      "exportError": "A példány importcsomagjának exportálása nem sikerült.",
+      "exporting": "Exportálás...",
+      "exportPackage": "Csomag exportálása",
+      "included": "Belefoglalva",
+      "lastExport": {
+        "days": "Utolsó exportálás {count, number} napja",
+        "hours": "Utolsó exportálás {count, number} órája",
+        "justNow": "Utolsó exportálás épp most",
+        "minutes": "Utolsó exportálás {count, number} perce",
+        "never": "Sosem exportálva",
+        "yesterday": "Utolsó exportálás tegnap"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Küszöbértékek, célok és kézbesítési csatornák",
+          "label": "Riasztási szabályok"
+        },
+        "competitors": {
+          "description": "Követett domainek és címkéik",
+          "label": "Versenytársak"
+        },
+        "keywords": {
+          "description": "Nevek, címkék és cél-URL-ek",
+          "label": "Kulcsszavak és címkék"
+        },
+        "notification_preferences": {
+          "description": "Projekt értesítési beállításai",
+          "label": "Értesítési preferenciák"
+        },
+        "projects": {
+          "description": "Név, domain és importálási metaadatok",
+          "label": "Projekt részletei"
+        },
+        "rank_checks": {
+          "description": "Minden megőrzött pozíció és rangsorolt URL",
+          "label": "Pozícióelőzmények"
+        },
+        "saved_views": {
+          "description": "Nevek és projektszűrési konfigurációk",
+          "label": "Mentett nézetek"
+        }
+      },
+      "subtitle": "A(z) {projectName} teljes másolata, amelyet visszaállíthatsz saját üzemeltetésbe.",
+      "success": "A csomag exportálva és letöltve.",
+      "title": "Projektadatok exportálása"
+    },
+    "announcements": {
+      "learnMore": "További információ"
+    },
+    "realtime": {
+      "live": "Élő",
+      "reconnecting": "Újracsatlakozás",
+      "connecting": "Csatlakozás"
+    },
+    "activation": {
+      "action": "Csomag aktiválása"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Fagyasztva"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projekt műveletei",
+        "runCheck": "Ellenőrzés indítása…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Ez a projekt fagyasztva van. <verify>Igazolja webhelye tulajdonjogát</verify> az aktiváláshoz.",
+      "quickCheck": {
+        "title": "Ellenőrzés indítása",
+        "description": "Válassza ki, mit szeretne ellenőrizni ehhez a projekthez.",
+        "rankCheckTitle": "Helyezések ellenőrzése",
+        "rankCheckDescription": "{count, plural, one {# követett kulcsszó ellenőrzése és költség megtekintése indítás előtt.} other {Mind a(z) # követett kulcsszó ellenőrzése és költség megtekintése indítás előtt.}}",
+        "rankCheckEmpty": "Még nincs követett kulcsszó. Nyissa meg a Rank Trackert a hozzáadáshoz.",
+        "siteAuditTitle": "Webhelyaudit",
+        "siteAuditDescription": "Oldalak bejárása a technikai állapot és SEO-hibák ellenőrzéséhez.",
+        "domainOverviewTitle": "Domain áttekintés",
+        "domainOverviewDescription": "Organikus forgalom, kulcsszavak és domainelőzmények megtekintése.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating, hivatkozó domainek és linkprofil megtekintése.",
+        "allKeywordsTitle": "Összes kulcsszó ellenőrzése ({count})",
+        "sampleProjectNotice": "A mintaprojektek nem futtatnak valódi ellenőrzéseket. Válassz vagy hozz létre saját projektet az élő ellenőrzésekhez.",
+        "paymentUnavailableError": "Az árazás jelenleg nem érhető el ehhez a szolgáltatói kapcsolathoz. Ellenőrizd a Szolgáltatókat, vagy próbáld újra.",
+        "activationRequiredError": "Élő ellenőrzések futtatása előtt igazold a domained, vagy aktiváld a csomagod.",
+        "subscriptionRequiredError": "Az ellenőrzés futtatásához fizetős csomag szükséges.",
+        "contextLoadError": "Nem sikerült betölteni az indítási beállításokat. Próbáld újra."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

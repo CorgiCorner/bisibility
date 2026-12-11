@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "सदस्य",
+      "description": "{domain} तक पहुंच रखने वाले सभी लोग।",
+      "thisProject": "यह प्रोजेक्ट",
+      "accessSince": "{date} से प्रोजेक्ट तक पहुंच।",
+      "you": "आप",
+      "updatingRole": "भूमिका अपडेट हो रही है...",
+      "inviteMember": "सदस्य को आमंत्रित करें",
+      "viewerAudit": "व्यूअर / ऑडिट",
+      "role": {
+        "admin": "एडमिन",
+        "editor": "एडिटर",
+        "owner": "ओनर",
+        "viewer": "व्यूअर"
+      },
+      "roleDescription": {
+        "admin": "सेटिंग्स, सदस्य और कुंजियां",
+        "editor": "कीवर्ड, अलर्ट और व्यू",
+        "viewer": "डैशबोर्ड और एक्सपोर्ट"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "{name} के लिए एक्शन",
+      "auditExplanation": "व्यूअर / ऑडिट एक मैनेज्ड ऑडिट भूमिका है और इसे सामान्य असाइन योग्य भूमिका के रूप में नहीं दिखाया जा सकता।",
+      "changeRole": "भूमिका बदलें",
+      "transferOwnership": "ओनरशिप ट्रांसफ़र करें",
+      "removeFromProject": "प्रोजेक्ट से हटाएं",
+      "backToActions": "कार्रवाइयों पर वापस जाएं"
+    },
+    "invite": {
+      "done": "हो गया",
+      "cancel": "रद्द करें",
+      "sending": "भेजा जा रहा है",
+      "send": "आमंत्रण भेजें",
+      "title": "टीम सदस्य को आमंत्रित करें",
+      "description": "उन्हें {domain} तक पहुंच मिलेगी।",
+      "sentTitle": "आमंत्रण भेज दिया गया",
+      "sentDescription": "हमने {email} को आमंत्रण ईमेल कर दिया है। आप यह लिंक सीधे भी साझा कर सकते हैं।",
+      "copyLink": "आमंत्रण लिंक कॉपी करें",
+      "email": "ईमेल पता",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "टीम सदस्य का ईमेल दर्ज करें।",
+      "role": "भूमिका",
+      "roleDescription": {
+        "admin": "सेटिंग्स, टीम सदस्य और कुंजियां प्रबंधित कर सकते हैं।",
+        "editor": "कीवर्ड, टैग और अलर्ट नियम प्रबंधित कर सकते हैं।",
+        "viewer": "डैशबोर्ड, एक्सपोर्ट और रिपोर्ट देख सकते हैं।"
+      }
+    },
+    "pending": {
+      "title": "लंबित आमंत्रण",
+      "description": "भेजे गए, जो अभी स्वीकार नहीं हुए हैं।",
+      "empty": "कोई लंबित आमंत्रण नहीं है।",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "{inviter} द्वारा आमंत्रित",
+      "expired": "अवधि समाप्त",
+      "resend": "फिर भेजें",
+      "revokeFor": "{email} का आमंत्रण रद्द करें",
+      "resendSuccess": "{email} को नया आमंत्रण भेजा गया।",
+      "expiresIn": "{unit, select, hour {{count, plural, one {# घंटे} other {# घंटे}} में समाप्त होगा} day {{count, plural, one {# दिन} other {# दिन}} में समाप्त होगा} other {जल्द समाप्त होगा}}",
+      "expiredAgo": "{unit, select, hour {{count, plural, one {# घंटा} other {# घंटे}} पहले समाप्त हुआ} day {{count, plural, one {# दिन} other {# दिन}} पहले समाप्त हुआ} other {समाप्त हो गया}}",
+      "invitedAgo": "{unit, select, hour {{count, plural, one {# घंटे} other {# घंटे}} पहले आमंत्रित किया गया} day {{count, plural, one {# दिन} other {# दिन}} पहले आमंत्रित किया गया} other {आमंत्रित किया गया}}",
+      "invitedNow": "अभी आमंत्रित किया गया"
+    },
+    "roles": {
+      "title": "भूमिकाएं और पहुंच",
+      "description": "हर भूमिका क्या कर सकती है; भूमिका सदस्य की रो से बदली जाती है।",
+      "capability": "क्षमता",
+      "view": "डैशबोर्ड, कीवर्ड और एक्सपोर्ट देखें",
+      "edit": "कीवर्ड, अलर्ट और व्यू जोड़ना और एडिट करना",
+      "delete": "कीवर्ड, अलर्ट और प्रतिस्पर्धी हटाएं",
+      "keys": "API कुंजियां और हुक बनाएं व रद्द करें",
+      "manage": "सदस्यों को आमंत्रित करें और प्रबंधित करें",
+      "audit": "ऑडिट लॉग पढ़ें",
+      "billing": "बिलिंग",
+      "ownership": "ओनरशिप ट्रांसफ़र करें, प्रोजेक्ट हटाएं",
+      "permission": "{role}: {capability}: {allowed, select, true {अनुमति है} other {अनुमति नहीं है}}",
+      "footnote": "ओनर एक ही होता है और ओनरशिप ट्रांसफ़र कर सकता है। हर भूमिका परिवर्तन ऑडिट लॉग में दर्ज होता है। मौजूदा ऑडिट अनुमतियां सदस्यों की रो में दिखती हैं और यहां असाइन नहीं की जा सकतीं।"
+    },
+    "errors": {
+      "teamChange": "टीम में बदलाव विफल रहा।",
+      "roleChange": "भूमिका नहीं बदली जा सकी।",
+      "inviteSend": "आमंत्रण नहीं भेजा जा सका।",
+      "inviteUnavailable": "इस प्रोजेक्ट के लिए आमंत्रण उपलब्ध नहीं हैं।",
+      "inviteMailer": "टीम आमंत्रणों के लिए ईमेल डिलीवरी कॉन्फ़िगर नहीं है।",
+      "memberExists": "यह उपयोगकर्ता पहले से सदस्य है।",
+      "memberNotEditable": "इस सदस्य का विवरण एडिट नहीं किया जा सकता।",
+      "inviteNotFound": "आमंत्रण नहीं मिला।",
+      "lastManager": "प्रोजेक्ट में कम से कम एक एडमिन या ओनर बना रहना चाहिए।",
+      "chooseNewOwner": "ओनर बनाने के लिए प्रोजेक्ट का कोई दूसरा सदस्य चुनें।",
+      "inviteTemporarilyUnavailable": "आमंत्रण अस्थायी रूप से उपलब्ध नहीं हैं। कृपया थोड़ी देर में फिर कोशिश करें।",
+      "inviteRateLimitedSeconds": "बहुत ज़्यादा आमंत्रण भेजे जा चुके हैं। {count, plural, one {# सेकंड} other {# सेकंड}} में फिर कोशिश करें।",
+      "inviteRateLimitedMinutes": "बहुत ज़्यादा आमंत्रण भेजे जा चुके हैं। {count, plural, one {# मिनट} other {# मिनट}} में फिर कोशिश करें।",
+      "inviteRecentlySentSeconds": "यह आमंत्रण हाल ही में भेजा गया था। {count, plural, one {# सेकंड} other {# सेकंड}} में फिर कोशिश करें।",
+      "inviteRecentlySentMinutes": "यह आमंत्रण हाल ही में भेजा गया था। {count, plural, one {# मिनट} other {# मिनट}} में फिर कोशिश करें।",
+      "action": "टीम की कार्रवाई पूरी नहीं हो सकी।"
+    }
+  }
+}

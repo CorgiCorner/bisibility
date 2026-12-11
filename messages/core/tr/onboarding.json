@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Google oturumunu, farklı bir bisibility hesabında oturum açıkken tamamladınız. Bağlantıyı başlatan hesapta yeniden oturum açın, ardından yeniden deneyin.",
+        "credentialsDecrypt": "Google oturumu açıldı ancak kayıtlı bağlantı tamamlanamadı. Google hesabınızda uygulama erişimini kaldırıp yeniden bağlanın.",
+        "denied": "Google, bağlantının reddedildiğini bildirdi.",
+        "generic": "Google bağlantısı tamamlanmadı. Mülkün sahibi olan hesapla yeniden deneyin.",
+        "noRefreshToken": "Google yenileme belirteci döndürmedi. Uygulama erişimini kaldırıp yeniden bağlanın.",
+        "stateExpired": "Oturum açma akışının süresi doldu veya akış yeniden başlatıldı. Tek bir sekmede yalnızca bir kez deneyin.",
+        "storeFailed": "Google oturumu açıldı ancak sunucumuz bağlantıyı tamamlayamadı. Bu bizden kaynaklanıyor - yeniden deneyin, tekrarlarsa bize ulaşın."
+      },
+      "searchConsoleSync": "Search Console eşitlemesi tamamlanmadı. Gözlemlenen veriler biraz gecikebilir. Sağlayıcılar bölümünden yeniden deneyebilirsiniz."
+    },
+    "firstCheck": {
+      "back": "Geri",
+      "connect": "Bağlan",
+      "completion": {
+        "manual": "{keywords, plural, one {# anahtar kelimeniz} other {# anahtar kelimeniz}} hazır. Siz başlatana kadar hiçbir kontrol çalıştırılmaz ve harcama yapılmaz. {objectPronoun} istediğiniz zaman <tracker>Rank Tracker</tracker> üzerinden çalıştırın veya otomatik takip için “<schedules>Zamanlamalar</schedules>” bölümünde zamanlama ayarlayın.",
+        "paused": "{keywords, plural, one {# anahtar kelimeniz} other {# anahtar kelimeniz}} duraklatıldı. “<schedules>Zamanlamalar</schedules>” bölümünde takibe devam edene kadar zamanlanmış kontroller çalıştırılmaz. Yine de {objectPronoun} <tracker>Rank Tracker</tracker> üzerinden çalıştırabilirsiniz.",
+        "scheduled": "{keywords, plural, one {# anahtar kelimeniz} other {# anahtar kelimeniz}} {frequency} zamanlamanızda otomatik çalışır{nextRun, select, none {} other { - sonraki çalıştırma {nextRun}}}. İstediğiniz zaman {objectPronoun} <tracker>Rank Tracker</tracker> üzerinden de çalıştırabilirsiniz.",
+        "it": "onu",
+        "them": "onları"
+      },
+      "dataSource": "Veri kaynağı",
+      "device": {
+        "desktop": "Masaüstü",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "İlk sonuçlarınız hazır.",
+        "manual": "Her şey hazır. İlk kontrolünüzü istediğiniz zaman çalıştırın - siz başlatmadan hiçbir şey çalışmaz.",
+        "noKeywords": "Henüz anahtar kelime eklenmedi. Eklemek için geri dönün veya uygulamayı açıp daha sonra ekleyin.",
+        "noProvider": "Anahtar kelimeleriniz hazır. Kontrolleri çalıştırmaya hazır olduğunuzda bir veri kaynağı seçin.",
+        "paused": "Her şey hazır. Zamanlamayı devam ettirene kadar kontroller duraklatılmış durumda kalır.",
+        "scheduled": "Zamanlamanız {frequency} olarak ayarlandı. İsterseniz şimdi bir örnek kontrol de çalıştırabilirsiniz."
+      },
+      "errors": {
+        "complete": "İlk kurulum tamamlanamadı. Yeniden deneyin.",
+        "keyword": "Örnek anahtar kelime yüklenemedi. Yeniden deneyin.",
+        "preview": "Örnek kontrol başlatılamadı. Yeniden deneyin.",
+        "previewUnavailable": "Bu sürümde ilk kontrol önizlemesi yok.",
+        "retryKeyword": "Anahtar kelimeyi yeniden yükle",
+        "sampleProject": "Örnek projelerde gerçek kontroller çalıştırılmaz.",
+        "selectKeyword": "Örnek kontroller için bir anahtar kelime seçin.",
+        "statusUnavailable": "Kontrol durumu yenilenemedi. Otomatik olarak yeniden denenecek. Tamamlanırken uygulamayı açabilirsiniz.",
+        "timezone": "Saat dilimi kaydedilemedi. Yeniden deneyin.",
+        "unavailableKeyword": "Bu anahtar kelime artık kullanılamıyor. Anahtar kelime seçmek için geri dönün.",
+        "waitingForProvider": "Kontrol çalıştırmadan önce bir veri kaynağı seçin."
+      },
+      "footer": {
+        "hint": "İsteğe bağlı: şimdi 1 anahtar kelimeyi kontrol edin. Zamanlamanız aynı kalır.",
+        "openApp": "Uygulamayı aç",
+        "queued": "Sırada",
+        "run": "Kontrolü çalıştır",
+        "running": "{count, plural, one {# örnek kontrol çalışıyor} other {# örnek kontrol çalışıyor}}",
+        "viewDashboard": "Dashboard’u görüntüle",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Özel cron",
+        "daily": "Günlük",
+        "manual": "Manuel",
+        "monthly": "Aylık",
+        "paused": "Duraklatıldı",
+        "weekly": "Haftalık"
+      },
+      "matrix": "1 anahtar kelime · {markets, plural, one {# pazar} other {# pazar}} · {devices} · {checks, plural, one {# kontrol} other {# kontrol}}",
+      "notConnected": "Bağlı değil",
+      "queue": {
+        "completed": "Örnek {checks, plural, one {kontrol} other {kontroller}} tamamlandı. Otomatik kontroller için anahtar kelimeleri bir zamanlamaya ekleyin.",
+        "completedWithFailures": "Örnek {checks, plural, one {kontrol} other {kontroller}} bir sorunla tamamlandı. Başarısız {checks, plural, one {kontrolü} other {kontrolleri}} aşağıdan yeniden deneyebilirsiniz.",
+        "initial": "{checks, plural, one {Süreci görmeniz için şimdi # kontrol bir kez çalıştırılır.} other {Süreci görmeniz için şimdi # kontrol bir kez çalıştırılır.}} Başka hiçbir işlem otomatik çalıştırılmaz.",
+        "manual": "Kontroller yalnızca siz başlattığınızda çalışır.",
+        "queued": "Örnek kontroller sıraya alındı. Arka plan işlemi başlatırken dashboard’u açabilirsiniz.",
+        "running": "Örnek kontroller çalışıyor. Tamamlanırken dashboard’u açabilirsiniz.",
+        "sample": "Örnek projeler yapay sıralama geçmişini korur."
+      },
+      "results": {
+        "checking": "Kontrol ediliyor...",
+        "completed": "{total, number} {total, plural, one {kontrolden} other {kontrolden}} {completed, number} tanesi · kayıtlı maliyet ${cost, number, ::.0000}",
+        "completedUnavailable": "{total, number} {total, plural, one {kontrolden} other {kontrolden}} {completed, number} tanesi · Kayıtlı maliyet kullanılamıyor",
+        "completedWithOutcomes": "{total, number} {total, plural, one {kontrolden} other {kontrolden}} {completed, number} tanesi tamamlandı. Kalan sonuç durumlarını inceleyin.",
+        "device": "{device} cihaz",
+        "failed": "{failed, plural, =1 {Örnek kontrol başarısız oldu. Aşağıdan yeniden deneyin.} other {{total, number} kontrolden # tanesi başarısız oldu. Başarılı sonuçlar korunur.}}",
+        "failure": {
+          "budgetExhausted": "Aylık sıralama kontrolü bütçesine ulaşıldı.",
+          "blocked": "Bu kontrol engellendi.",
+          "cancelled": "Bu kontrol iptal edildi.",
+          "client": "Örnek kontrol başlatılamadı. Yeniden deneyin.",
+          "deferred": "Bu kontrol ertelendi.",
+          "failed": "Bu kontrol çalıştırılamadı. Biraz sonra yeniden deneyin.",
+          "noProvider": "Kontrol çalıştırmadan önce bir veri kaynağı seçin.",
+          "projectReadOnly": "Bu proje şu anda salt okunur.",
+          "rateLimited": "Sağlayıcı hız sınırına ulaşıldı. Kısa süre sonra yeniden deneyin.",
+          "sampleProject": "Örnek projelerde gerçek kontroller çalıştırılmaz.",
+          "sendUnconfirmed": "Bu kontrolün gönderildiği doğrulanamadığı için yeniden denenmedi. Gerekirse yeniden çalıştırın.",
+          "skipped": "Bu kontrol atlandı.",
+          "unexpected": "Bizden kaynaklanan bir sorun nedeniyle kontrol başarısız oldu. Biraz sonra yeniden deneyin.",
+          "measurementPolicy": "Yeni kontrollerden önce ölçüm politikasını yapılandırın."
+        },
+        "live": "Canlı kontroller genellikle bir dakika içinde sonuçlanır.",
+        "notChecked": "Henüz kontrol edilmedi",
+        "notRanked": "İlk {depth, number} içinde değil",
+        "queued": "Sırada",
+        "queuedNote": "Sıradaki kontroller, arka plan işlemi çalıştırmayı alınca başlar.",
+        "retry": "Başarısızları yeniden dene",
+        "retryNote": "Hazır olduğunuzda kalan hedefler için örnek bir kontrol çalıştırın.",
+        "coverageUnknown": "Kapsam bilinmiyor"
+      },
+      "review": {
+        "dataSourceWaiting": "Sağlayıcı bağlandığında kontroller başlar.",
+        "bothDevices": "her iki cihaz",
+        "devices": "{count, plural, one {# cihaz} other {# cihaz}}",
+        "manual": "Manuel - kontroller siz başlatınca çalışır",
+        "paused": "Duraklatıldı - zamanlanmış kontrol yok",
+        "projectTimezone": "Proje saat dilimi",
+        "schedule": "Zamanlama",
+        "searchTimezone": "Şehir veya bölge",
+        "tracking": "Takip",
+        "trackingSummary": "{keywords, plural, one {# anahtar kelime} other {# anahtar kelime}} · {engine} · {markets} · {devices}"
+      },
+      "title": "İlk kontrol",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Siz değil misiniz?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} ve diğer tüm alt domain’ler de sayılır.",
+        "title": "Tüm alt domain’ler"
+      },
+      "rootAndWww": {
+        "description": "{domains} adreslerini HTTP ve HTTPS üzerinde sayar. Diğer alt domain’ler ayrı kalır.",
+        "title": "Birincil domain + www"
+      },
+      "urlPrefix": {
+        "description": "Yalnızca belirli bir yolun altındaki sayfaları sayar, örneğin {example}.",
+        "title": "Yalnızca URL öneki"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Sağlayıcı maliyetini tahmin et",
+      "monthlyLine": "{schedule, select, manual {İlk {depth, number} için manuel kontroller} paused {İlk {depth, number} için kontroller duraklatıldı} custom {özel cron zamanlaması hariç, İlk {depth, number}} other {≈ {pages, plural, one {ayda # sonuç sayfası} other {ayda # sonuç sayfası}}, İlk {depth, number}}}",
+      "perRun": "Çalıştırma başına en fazla {pages, plural, one {# sonuç sayfası} other {# sonuç sayfası}} · {markets, plural, one {# pazar} other {# pazar}}"
+    },
+    "keywords": {
+      "approachingLimit": "500 anahtar kelimelik içe aktarma sınırına yaklaşılıyor",
+      "description": "Anahtar kelimeleri yapıştırın veya bağladığınız veri kaynaklarından öneri içe aktarın.",
+      "empty": "En az bir anahtar kelime ekleyin.",
+      "import": {
+        "added": "{count, plural, one {# sorgu eklendi} other {# sorgu eklendi}}",
+        "choose": "Sorgu seç",
+        "drawer": {
+          "add": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}} ekle",
+          "cancel": "İptal",
+          "clear": "Temizle",
+          "clicks": "Tıklamalar",
+          "description": "Temizlenmiş Search Console sorguları. Takip etmek istediklerinizi seçin.",
+          "filterAria": "Önerileri filtrele",
+          "filterPlaceholder": "Sorguları filtrele",
+          "hidden": "{count, plural, one {# düşük kaliteli sorgu gizlendi.} other {# düşük kaliteli sorgu gizlendi.}}",
+          "hide": "Gizle",
+          "impressions": "Göst.",
+          "inDraft": "Taslakta",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# anahtar kelime} other {# anahtar kelime}} = +{checks, plural, one {# kontrol} other {# kontrol}}/ay",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# anahtar kelime} other {# anahtar kelime}} = +{checks, plural, one {# kontrol} other {# kontrol}}/ay ~ < {minimum, number, ::currency/USD}/ay",
+          "monthlyChecksCost": "+{count, plural, one {# anahtar kelime} other {# anahtar kelime}} = +{checks, plural, one {# kontrol} other {# kontrol}}/ay ~ {cost, number, ::currency/USD}/ay",
+          "query": "Sorgu",
+          "selected": "{count, plural, one {# seçili} other {# seçili}}",
+          "selectionCount": "+{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+          "selectAll": "Tümünü seç",
+          "show": "Yine de göster",
+          "title": "Search Console’dan içe aktar",
+          "top": "Tıklamaya göre ilk {count, number}",
+          "tracked": "Takipte",
+          "use": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}} kullan"
+        },
+        "empty": "Henüz gözlemlenen sorgu yok - yeni Search Console mülklerinde verilerin görünmesi birkaç gün sürebilir.",
+        "expiredAuthorization": "Google yetkilendirmesinin süresi doldu.",
+        "import": "Search Console’dan en çok tıklanan sorguları içe aktar",
+        "importing": "En çok tıklanan sorgular içe aktarılıyor...",
+        "loadError": "Sorgular yüklenemedi. Yeniden deneyin.",
+        "noSource": "Bağlı bir analiz kaynağı yok.",
+        "rateLimited": "Search Console meşgul. Kısa süre sonra yeniden deneyin.",
+        "reconnect": "Google hesabınızı yeniden bağlayın"
+      },
+      "limit": "Her içe aktarmada en fazla {maximum, plural, one {# anahtar kelime} other {# anahtar kelime}} ekleyin.",
+      "marketRequired": "Devam etmek için en az bir pazar ekleyin.",
+      "ranked": {
+        "added": "{count, plural, one {# anahtar kelime eklendi} other {# anahtar kelime eklendi}}",
+        "add": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}} ekle",
+        "alreadyTracked": "Zaten takipte",
+        "aboutPage": "(yaklaşık {cost, number, ::currency/USD}/sayfa)",
+        "budgetExhausted": "Aylık sıralama kontrolü bütçesine ulaşıldı.",
+        "cancel": "İptal",
+        "choose": "Anahtar kelime seç",
+        "clear": "Temizle",
+        "connection": "Bağlantı",
+        "connectionLabel": "DataForSEO bağlantısı",
+        "description": "DataForSEO hesabınızı kullanır. Önbellekteki sonuçlar, süreleri dolana kadar ücretsiz yeniden açılabilir.",
+        "drawerDescription": "Sitenizin sıralama aldığı anahtar kelimeler, tahmini trafiğe göre sıralanır.",
+        "drawerTitle": "DataForSEO’dan içe aktar",
+        "estimatedTraffic": "Tah. trafik",
+        "import": "DataForSEO’dan içe aktar",
+        "importFor": "{domain} adresinin sıralama aldığı anahtar kelimeleri içe aktar",
+        "inDraft": "Taslakta",
+        "keyword": "Anahtar kelime",
+        "load": "Sonraki 100’ü yükle",
+        "lookupFailed": "Sıralama alınan anahtar kelime sorgusu başarısız oldu. Yeniden deneyin.",
+        "needsReauth": "DataForSEO yetkilendirmesinin süresi doldu.",
+        "noDomain": "Sıralama alınan anahtar kelimeleri sorgulamadan önce geçerli bir proje domain’i ekleyin.",
+        "noSource": "Uygun bir DataForSEO bağlantısı yok.",
+        "position": "Pozisyon",
+        "rateLimited": "Sağlayıcı hız sınırına ulaşıldı. Kısa süre sonra yeniden deneyin.",
+        "raiseBudget": "Bütçeyi yükselt",
+        "reconnect": "DataForSEO’yu yeniden bağlayın",
+        "remaining": "{selected, number} / {available, number} seçili",
+        "select": "{keyword} anahtar kelimesini seç",
+        "selectAll": "Tümünü seç",
+        "selectKeyword": "Anahtar kelime seç",
+        "spent": "Bu oturumda harcanan: {cost, number, ::currency/USD}{cached, select, yes {. {page, number}. sayfa önbellekte.} other {}}",
+        "table": "Sıralama alınan anahtar kelime önerileri",
+        "top": "Trafiğe göre ilk 3",
+        "tracked": "Zaten takipte",
+        "unsupportedLocation": "Bu konum için sıralama alınan anahtar kelime sorgusu DataForSEO’da kullanılamıyor.",
+        "use": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}} kullan",
+        "variants": "+{count, plural, one {# varyant} other {# varyant}}",
+        "volume": "Hacim"
+      },
+      "placeholder": "Her satıra bir anahtar kelime",
+      "saveError": "Anahtar kelimeler kaydedilemedi. Yeniden deneyin.",
+      "summary": "{keywords, plural, one {# benzersiz anahtar kelime} other {# benzersiz anahtar kelime}}{duplicates, plural, =0 {} one { · # yinelenen satır yok sayıldı} other { · # yinelenen satır yok sayıldı}}",
+      "tooLong": "{count, plural, one {# satır} other {# satır}}, {maximum, plural, one {# karakterlik} other {# karakterlik}} anahtar kelime sınırını aşıyor.",
+      "skip": "Anahtar kelime eklemeyi atlayıp ilk kontrole geçin",
+      "skipLabel": "Şimdilik atla",
+      "title": "Anahtar kelimeler",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Oturumu kapat",
+    "navigation": {
+      "back": "Geri",
+      "continue": "Devam et",
+      "savingKeywords": "Anahtar kelimeler kaydediliyor...",
+      "viewDashboard": "Dashboard’u görüntüle"
+    },
+    "metadata": {
+      "description": "Bir bisibility projesi kurun.",
+      "title": "İlk kurulum"
+    },
+    "markets": {
+      "add": "Pazar ekle",
+      "another": "Başka bir pazar",
+      "drawer": {
+        "active": "{market} zaten etkin.",
+        "allLanguages": "Tüm diller",
+        "archived": "{market} arşivlendi. Kullanmadan önce Pazarlar bölümünden geri yükleyin.",
+        "cancel": "İptal",
+        "country": "Ülke",
+        "create": "Pazar oluştur",
+        "createFailed": "Pazar oluşturulamadı.",
+        "customName": "Özel ad (isteğe bağlı)",
+        "description": "Birlikte takip ettiğiniz bir konum ve bir dil.",
+        "language": "Dil",
+        "location": "Konum",
+        "locationHint": "Varsayılan olarak ülkenin tamamı seçilidir. Şehir veya bölge takip etmek için arayın.",
+        "marketDefinition": "Pazar tanımı",
+        "marketName": "Pazar adı",
+        "newMarket": "Yeni pazar",
+        "newSchedule": "Yeni zamanlama",
+        "noLocationResults": "Eşleşen bölge veya şehir yok. Başka bir ad deneyin veya ülkenin tamamını seçin.",
+        "searchAllLanguages": "Tüm dilleri ara",
+        "searchLocations": "Bölge ve şehir ara",
+        "searchingLocations": "Bölgeler ve şehirler aranıyor...",
+        "suggested": "Önerilen",
+        "backToMarket": "Pazara dön"
+      },
+      "errors": {
+        "createProjectFirst": "Pazar eklemeden önce projeyi oluşturun."
+      },
+      "maximum": "Maksimum pazar sayısına ({count, plural, one {# pazar} other {# pazar}}) ulaşıldı.",
+      "remove": "{market} / {language} öğesini kaldır",
+      "title": "Pazarlar"
+    },
+    "page": {
+      "description": "Web sitenizi takip etmeye başlamak için birkaç kısa adım.",
+      "title": "Projenizi kurun",
+      "backToProjects": "Projelere dön"
+    },
+    "projectOptions": {
+      "importError": "Proje içe aktarma açılamadı.",
+      "openingImport": "İçe aktarma açılıyor...",
+      "restoreProject": "Projeyi geri yükle",
+      "restoreProjectTooltip": "Başka bir bisibility kurulumundan proje paketi içe aktarın. Yerel bir proje oluşturup verilerini geri yükleriz. Sağlayıcı kimlik bilgileri ve API anahtarları dahil değildir.",
+      "sampleProject": "Örnek proje yükle",
+      "sampleHelp": "Geçici bir örnek proje yükler ve ilk kurulumun geri kalanını atlar.",
+      "moreOptions": "Daha fazla"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "iş ortaklığı bağlantısı",
+        "balance": "Bakiye: {balance, number}",
+        "dataforseo": {
+          "capability": "Anahtar kelime araştırmasını ve zorluk ölçümünü de destekler.",
+          "costCaption": "Kontrol başına ödeme - ~$0,004 ile ~$0,008 arası",
+          "costDetail": "Yapılandırdığınız derinliğe göre USD olarak faturalandırılır - değiştirilmiş görünen bir kontrol bir kez daha okunduğu için İlk 10’da yaklaşık $0,004 ile $0,008, İlk 100’de yaklaşık $0,022 ile $0,044 arasıdır. Bir proje, kontrol başına tek sayfa için ayarlardan geri yüklenen sonuçları kapatabilir. Yeni hesaplara $1 deneme kredisi verilir; kredi yükleme $50’dan başlar ve aylık ücret değildir.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "API kimlik bilgilerini al",
+        "group": "SERP sağlayıcısı",
+        "label": "Sağlayıcınızı seçin",
+        "notice": "Bağlantılar sağlayıcıya göre kaydedilir - değiştirmek bağlantıyı kesmez.",
+        "serpapi": {
+          "capability": "Yalnızca sıralama kontrolleri.",
+          "costCaption": "Plan bazlı - aylık arama kotası, ayda 250 arama ücretsiz",
+          "costDetail": "Planlara aylık aramalar dahildir; ücretsiz planda 250 arama vardır. İlk N kontrolü, her 10 sonuç için en fazla bir arama kullanır; eşleşme erken bulunursa genellikle daha az arama gerekir.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Bağlı",
+          "dirty": "Kaydedilmemiş değişiklikler",
+          "failed": "Test başarısız",
+          "idle": "Bağlı değil",
+          "tested": "Doğrulandı"
+        },
+        "tooltip": "Canlı sıralamalar desteklenen bir veri sağlayıcısından gelir. Nasıl kullanılacağını Sağlayıcılar bölümünde seçin. Önce anahtar kelime ekleyip kaynağı daha sonra seçebilirsiniz."
+      },
+      "credentials": {
+        "connected": "{provider} bağlı",
+        "fields": {
+          "apiKey": "API anahtarı",
+          "apiLogin": "API kullanıcı adı",
+          "apiPassword": "API parolası",
+          "apiPasswordDescription": "Hesap parolanızı değil, API parolanızı kullanın.",
+          "apiPasswordPlaceholder": "API parolası",
+          "apiKeyPlaceholder": "Gizli API anahtarınız",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Kaydedildi ve şifrelendi. Mevcut değeri korumak için boş bırakın; değiştirmek için yeni bir değer girin.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Kayıtlı bağlantıyı korumak için kimlik bilgilerini boş bırakın.",
+        "save": "Bağlantıyı kaydet",
+        "saveHint": "Kimlik bilgilerini test edip kaydedin.",
+        "test": "Bağlantıyı test et",
+        "failed": "Bağlantı testi başarısız oldu. Kimlik bilgilerini kontrol edip yeniden deneyin.",
+        "title": "API kimlik bilgileri",
+        "verified": "{provider} doğrulandı"
+      },
+      "errors": {
+        "costPrecision": "En fazla 4 ondalık basamak kullanın.",
+        "credentialTooLong": "Kimlik bilgileri en fazla {maximum, plural, one {# karakter} other {# karakter}} olabilir.",
+        "loginRequired": "API kullanıcı adınızı girin.",
+        "save": "Sağlayıcı bağlantısı kaydedilemedi. Yeniden deneyin.",
+        "saveBeforeContinue": "Devam etmeden önce bir sağlayıcı kaydedin.",
+        "secretRequired": "API parolanızı girin.",
+        "test": "Sağlayıcı bağlantısı test edilemedi. Yeniden deneyin.",
+        "testBeforeConnect": "Bağlamadan önce {provider} bağlantısını test edin."
+      },
+      "modal": {
+        "cancel": "İptal",
+        "save": "Bağlantıyı kaydet",
+        "title": "Sağlayıcı bağla"
+      },
+      "searchConsole": {
+        "label": "Search Console · İsteğe bağlı",
+        "tooltip": "Search Console, sitenizin sıralama aldığı sorguları gösterir. Anahtar kelime önerileri ücretsiz içe aktarılır; sıralama kontrolü yapamaz."
+      },
+      "title": "Sıralama verisi",
+      "skip": "Sağlayıcı bağlantısını atlayıp anahtar kelimeleri duraklatılmış olarak ekleyin",
+      "skipLabel": "Şimdilik atla",
+      "video": {
+        "dataforseo": {
+          "description": "Hesap oluşturun, API kimlik bilgilerinizi bulun ve hesabınızı doğrulayın.",
+          "title": "DataForSEO hesap kurulumu"
+        },
+        "serpapi": {
+          "description": "Hesap oluşturun ve API anahtarınızı bulun.",
+          "title": "SerpApi hesap kurulumu"
+        },
+        "watch": "Kurulum kılavuzunu izle"
+      },
+      "description": "Sıralama kontrollerinizin kaynağını seçin. Bunu daha sonra Sağlayıcılar bölümünde değiştirebilirsiniz."
+    },
+    "residency": {
+      "message": "Verileriniz {region} içinde saklanır ve işlenir."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Mülkü değiştir",
+        "connect": "Bağlan",
+        "connecting": "Bağlanıyor...",
+        "loading": "Mülkler yükleniyor...",
+        "otherAccount": "Başka hesap kullan",
+        "select": "Mülk seç",
+        "useSelected": "Seçili mülkü kullan"
+      },
+      "description": "Ücretsiz - gerçek sorguları, tıklamaları ve gösterimleri içe aktarın. API anahtarı gerekmez.",
+      "drawer": {
+        "description": "Bağlı Google hesabınızda bulunan bir mülkü seçin.",
+        "noProperties": "Bu hesapta doğrulanmış Search Console mülkü yok. Bir mülk doğrulayın veya farklı bir Google hesabı bağlayın.",
+        "property": "Search Console mülkü",
+        "title": "Bir Search Console mülkü seçin"
+      },
+      "errors": {
+        "connectionFailed": "Search Console bağlantısı başarısız oldu.",
+        "propertiesLoad": "Mülkler yüklenemedi. Yeniden deneyin veya hesabı yeniden bağlayın.",
+        "reconnect": "Mülkü değiştirmek için Google hesabını yeniden bağlayın.",
+        "selectionUnavailable": "Mülk seçimi kullanılamıyor."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "bakın.",
+        "before": "Bu kurulumda Search Console OAuth yapılandırılmamış. Ayarlayın:",
+        "guide": "kurulum kılavuzuna",
+        "guideBefore": "Nasıl oluşturulacaklarını görmek için",
+        "message": "Bu kurulumda Search Console OAuth yapılandırılmamış. <clientId>GOOGLE_CLIENT_ID</clientId> ve <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> değerlerini ayarlayın. Nasıl oluşturulacaklarını görmek için <guide>kurulum kılavuzuna</guide> bakın."
+      },
+      "status": {
+        "connected": "Bağlı",
+        "ready": "Bağlanmaya hazır"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Çalıştırın ve dashboard’unuzu açın",
+        "title": "İlk kontrol"
+      },
+      "keywords": {
+        "description": "Anahtar kelimeler ve takip varsayılanları",
+        "title": "Anahtar kelimeler"
+      },
+      "provider": {
+        "description": "Sıralama kontrolleri ve arama içgörüleri",
+        "title": "Sıralama verisi"
+      },
+      "website": {
+        "description": "Ad ve domain",
+        "title": "Web sitesi"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Alan adını doğrula",
+        "description": "İsteğe bağlı - ücretsiz kontrolü aç"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, tamamlandı",
+      "steps": "İlk kurulum adımları",
+      "progress": "İlk kurulum ilerlemesi",
+      "stepCount": "Adım {currentStep, number}/{totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Kurulum",
+      "watchProviderSetup": "Sağlayıcı kurulumunu izle",
+      "watchSetup": "Kurulum videosunu izle"
+    },
+    "tracking": {
+      "bothDevices": "Masaüstü, mobil",
+      "depth": "SERP derinliği",
+      "depthHelp": "İlk {depth, number} sonucu kontrol eder. Derinlik dışında kalan sıralamalar bulunamadı olarak bildirilir ve uyarı tetiklemez. {visibilityDepth, plural, =0 {} other {Görünürlüğü güncellemek için İlk # veya daha derinini seçin.}}",
+      "depthOption": "İlk {depth, number}",
+      "description": "Bu anahtar kelimelere uygulanır. Her anahtar kelimeyi daha sonra değiştirebilirsiniz.",
+      "devices": "Cihazlar",
+      "frequency": "Sıklık",
+      "moreChecks": "Daha fazla konum veya cihaz, daha fazla sağlayıcı kontrolü oluşturur.",
+      "title": "Takip varsayılanları",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Web sitesi kontrol ediliyor...",
+      "description": "Takip etmek istediğiniz web sitesini girin.",
+      "errors": {
+        "projectLimit": "Bu hesap en fazla {limit, plural, one {# projeyle} other {# projeyle}} sınırlıdır. Başka bir proje oluşturmadan önce bir projeyi silin.",
+        "invalid": "example.com gibi bir web sitesi girin.",
+        "required": "Web sitenizi girin.",
+        "tooLong": "Daha kısa bir web sitesi URL’si girin.",
+        "updateUnavailable": "Web sitesi değişiklikleri kullanılamıyor. Yeniden deneyin."
+      },
+      "label": "Web siteniz",
+      "matchingHint": "www ve domain’inizin tüm alt domain’leri siteniz kapsamında sayılır - eşleştirme şimdilik sabittir, kapsam bazlı kontrol yol haritasındadır.",
+      "placeholder": "https://example.com",
+      "projectName": "Proje adı: {name}",
+      "projectNameFallback": "Proje adı olarak web sitesi kullanılır.",
+      "saving": "Proje kaydediliyor...",
+      "trackingStarted": "{date} tarihinden beri {domain} takip ediliyor",
+      "trackingStartedDescription": "Bu web sitesinde sıralama kontrolleri var. Farklı bir web sitesini takip etmek için yeni bir proje oluşturun.",
+      "title": "Web sitesi",
+      "freeCheckHint": "En fazla 25 anahtar kelime için 1 ücretsiz kontrolün (0 USD) kilidini açmak üzere bir sonraki adımda alan adı sahipliğini onaylayın."
+    },
+    "verifyDomain": {
+      "title": "Alan adı sahipliğini doğrula",
+      "optionalBadge": "İsteğe bağlı",
+      "description": "En fazla 25 anahtar kelime için 1 ücretsiz sıralama kontrolünün (0 USD, 1. sayfa) kilidini açmak üzere bu web sitesinin sahibi olduğunuzu onaylayın. Bunu daha sonra proje ayarlarından da yapabilirsiniz.",
+      "verifiedBanner": "Alan adı doğrulandı - en fazla 25 anahtar kelime için ücretsiz kontrolünüz (0 USD) açıldı. Anahtar kelimeleri eklemek için devam edin.",
+      "gscTitle": "En hızlısı: Google Search Console",
+      "gscDescription": "Google hesabınız bu mülkü zaten yönetiyorsa tek tıkla doğrulama, ayrıca bir sonraki adımda en iyi sorgu önerileri.",
+      "dnsTitle": "Veya DNS TXT kaydı ile doğrulayın",
+      "dnsDescription": "DNS sağlayıcınıza bir TXT kaydı ekleyin ve doğrulamayı buradan kontrol edin.",
+      "haveOwnKey": "Kendi SERP API anahtarınız var mı?",
+      "connectOwnKey": "API anahtarı bağla",
+      "skipForNow": "Şimdilik atla",
+      "backToVerifyPrompt": "Önce en fazla 25 anahtar kelime için ücretsiz kontrolünüzü (0 USD) kullanmayı mı tercih edersiniz?",
+      "backToVerify": "Alan adını doğrula",
+      "freeCheckBadge": "1 ücretsiz kontrol · en fazla 25 anahtar kelime · 0 USD",
+      "gscBadge": "En hızlı",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Proje oluştur",
+      "description": "Web sitenizin URL'sini girin — diğer her şeyi daha sonra uygulama içinde ayarlayabilirsiniz.",
+      "submit": "Proje oluştur",
+      "freeCheckNote": "Projeyi oluşturduktan sonra en fazla 25 anahtar kelime için 1 ücretsiz kontrolün (0 USD) kilidini açmak üzere Başlangıç bölümünden alan adınızı doğrulayın."
+    }
+  }
+}

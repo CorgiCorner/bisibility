@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Nastavitve e-pošte"
+    },
+    "page": {
+      "back": "Nazaj v bisibility",
+      "docsLink": "Še vedno potrebujete pomoč? Preberite dokumentacijo",
+      "invalidDescription": "Povezave ni bilo mogoče preveriti. Odgovorite na e-poštno sporočilo in nastavitev bomo posodobili namesto vas.",
+      "invalidTitle": "Ta povezava za odjavo ni veljavna",
+      "kicker": "NASTAVITVE E-POŠTE",
+      "successDescription": "Ne bomo vam več pošiljali nadaljnjih pozdravnih ali drugih trženjskih e-poštnih sporočil. Sporočila glede uporabniškega računa in storitve ostanejo nespremenjena.",
+      "successTitle": "Odjava je uspela",
+      "validDescription": "Ne boste več prejemali sporočil ustanovitelja in druge trženjske e-pošte. Sporočila glede uporabniškega računa in storitve boste še vedno prejemali.",
+      "validTitle": "Želite izklopiti sporočila ustanovitelja?",
+      "notificationTitle": "Želite izklopiti ta projektna e-poštna sporočila?",
+      "notificationDescription": "Te vrste e-poštnih sporočil za ta projekt ne boste več prejemali. Druge nastavitve e-pošte ostanejo nespremenjene.",
+      "notificationSuccess": "Te vrste e-poštnih sporočil za ta projekt ne boste več prejemali."
+    },
+    "button": {
+      "error": "Vaše nastavitve ni bilo mogoče posodobiti. Poskusite znova.",
+      "idle": "Odjavite se",
+      "pending": "Posodabljanje…"
+    }
+  }
+}

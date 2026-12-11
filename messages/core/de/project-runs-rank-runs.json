@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Alle Durchläufe",
+      "alphabeticalByKeyword": "Alphabetisch nach Keyword.",
+      "alphabetical": "Alphabetisch",
+      "allTargets": "Alle",
+      "api": "API",
+      "archived": "Archiviert",
+      "cancel": "Abbrechen",
+      "cancelling": "Wird abgebrochen",
+      "cancelRun": "Durchlauf abbrechen",
+      "copyParentRunId": "ID des übergeordneten Durchlaufs kopieren",
+      "copyRunId": "Durchlauf-ID {id} kopieren",
+      "cost": "Kosten",
+      "duration": "Dauer",
+      "emptyDescription": "Durchläufe erscheinen hier, sobald ein Durchlauf startet - manuell, nach Zeitplan oder über die API.",
+      "emptyTitle": "Noch keine Durchläufe",
+      "firstCheck": "Erste Prüfung {relative}",
+      "firstCheckIn": "Erste Prüfung in",
+      "filterTargets": "Ziele filtern",
+      "from": "von",
+      "history": "Verlauf",
+      "inProgress": "Läuft",
+      "keepRun": "Durchlauf weiterlaufen lassen",
+      "keyword": "Keyword",
+      "launchedBy": "Gestartet von",
+      "loadMore": "Mehr laden",
+      "loadTwentyMore": "20 weitere laden",
+      "loadingTargets": "Weitere Ziele konnten nicht geladen werden. Versuche es erneut.",
+      "manualRun": "Manueller Durchlauf",
+      "manageSchedules": "Zeitpläne verwalten",
+      "newRunsWhileReading": "{count, plural, one {# Durchlauf gestartet, während du gelesen hast} other {# Durchläufe gestartet, während du gelesen hast}}",
+      "newestFirst": "Neueste zuerst",
+      "newestFirstActive": "Neueste zuerst, solange dieser Durchlauf aktiv ist.",
+      "nextCheck": "Nächste Prüfung {relative}",
+      "nextSevenDays": "Nächste 7 Tage · früheste zuerst",
+      "noScheduledRuns": "In den nächsten 7 Tagen ist kein Durchlauf nach Zeitplan fällig.",
+      "notStarted": "Nicht gestartet",
+      "nothingBilled": "nichts berechnet",
+      "nothingSent": "Es wurde nichts gesendet.",
+      "planned": "Geplant",
+      "plannedRun": "Geplanter Durchlauf",
+      "plannedRunCount": "{count, plural, one {# geplanter Durchlauf} other {# geplante Durchläufe}}",
+      "progress": "Fortschritt",
+      "progressAria": "Fortschritt des Durchlaufs: {progress}",
+      "provider": "Anbieter",
+      "aTeamMember": "ein Teammitglied",
+      "durationMinutes": "{count, plural, one {# Min.} other {# Min.}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} Min. {seconds, number} s}}} other {# Std. {minutes, number} Min. {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# Keyword} other {# Keywords}} · {targets, plural, one {# Ziel} other {# Ziele}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# Keyword} other {# Keywords}} / {targets, plural, one {# Ziel} other {# Ziele}}",
+      "relative": {
+        "days": "in {count, number} Tg.",
+        "dueNow": "jetzt fällig",
+        "hours": "in {count, number} Std.",
+        "minutes": "in {count, number} Min.",
+        "notScheduled": "Nicht geplant",
+        "shortDays": "{count, number} Tg.",
+        "shortHours": "{count, number} Std.",
+        "shortMinutes": "{count, number} Min."
+      },
+      "selectionKinds": {
+        "all": "Alle getrackten Keywords",
+        "filter": "Gefilterte Keywords",
+        "legacy_schedule": "Geplante Keywords",
+        "rerun": "Auswahl für den erneuten Durchlauf",
+        "retry_failed": "Fehlgeschlagene Ziele",
+        "scheduled_due": "Fällige Zeitplan-Keywords",
+        "selected": "Ausgewählte Keywords",
+        "single": "Ein Keyword"
+      },
+      "remaining": "Verbleibend",
+      "retry": "Erneut versuchen",
+      "retryDeferred": "{count, number} {count, plural, one {zurückgestelltes Ziel} other {zurückgestellte Ziele}} erneut versuchen",
+      "retryFailed": "{count, number} {count, plural, one {fehlgeschlagenes Ziel} other {fehlgeschlagene Ziele}} erneut versuchen",
+      "retryRun": "Durchlauf erneut versuchen",
+      "retryNow": "Jetzt erneut versuchen",
+      "run": "Durchlauf",
+      "runCount": "{count, plural, one {# Durchlauf} other {# Durchläufe}}",
+      "runCounters": "Zähler des Durchlaufs",
+      "runInProgress": "Durchlauf läuft",
+      "runNotices": "Hinweise zum Durchlauf",
+      "runOptions": "Optionen des Durchlaufs",
+      "runScope": "Bereich des Durchlaufs",
+      "runTargetFilters": "Ziele filtern",
+      "runTargets": "Ziele in diesem Durchlauf",
+      "runs": "Durchläufe",
+      "runsCouldNotLoad": "Durchläufe konnten nicht geladen werden. Versuche es erneut.",
+      "runsRefreshFailed": "Abgeschlossene Durchläufe konnten nicht aktualisiert werden. Versuche es erneut.",
+      "scheduled": "Nach Zeitplan",
+      "scheduleActor": "Zeitplan",
+      "scheduledRun": "Durchlauf nach Zeitplan",
+      "selection": "Auswahl",
+      "show": "Anzeigen",
+      "showingMore": "{count, number} angezeigt - weitere verfügbar",
+      "skipOnce": "Einmal überspringen",
+      "skipped": "Übersprungen",
+      "startRun": "Jetzt starten",
+      "started": "Gestartet",
+      "status": "Status",
+      "target": "{count, plural, one {# Ziel} other {# Ziele}}",
+      "targets": "{count, plural, one {# Ziel} other {# Ziele}}",
+      "targetsInRun": "Ziele in diesem Durchlauf",
+      "unavailable": "-",
+      "unknownDate": "unbekanntes Datum",
+      "updateFailed": "Der Durchlauf konnte nicht aktualisiert werden. Versuche es erneut.",
+      "you": "Du",
+      "actions": {
+        "editBudget": "Budget bearbeiten",
+        "connectionSettings": "Verbindungseinstellungen",
+        "workerStatus": "Worker-Status",
+        "reviewUsage": "Nutzung prüfen"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Gemeldete Anbieterkosten in diesem Monat (UTC): {spent}. Monatliches Budgetlimit des Projekts: {cap}. } other {}}Prüfe die Nutzung auf aktuelle Limits und ungeklärte Abrechnung.",
+        "budgetReached": "Budget erreicht",
+        "guidance": "Hinweis zum blockierten Durchlauf",
+        "keywordArchived": "Keyword archiviert",
+        "keywordArchivedDescription": "Dieses Keyword wurde archiviert, bevor die Prüfung startete, und daher gestoppt, bevor Kosten entstanden.",
+        "locationLanguageUnavailable": "Nicht unterstützte Kombination aus Sprache und Standort",
+        "marketInactive": "Markt nicht aktiv",
+        "marketInactiveDescription": "Der Markt dieses Keywords ist pausiert, daher wurde die Prüfung gestoppt, bevor Kosten entstanden.",
+        "noProvider": "Kein funktionierender Anbieter",
+        "noProviderDescription": "Prüfe die ausgewählte Datenquelle unter „Anbieter“, um diesen Durchlauf zu starten.",
+        "providerUnavailable": "Anbieter nicht verfügbar",
+        "providerUnavailableDescription": "Der Anbieter ist gerade nicht erreichbar. Der Durchlauf startet von selbst, sobald die Verbindung wieder da ist.",
+        "targetPaused": "Pausiertes Ziel - läuft weiter, sobald du die Pause aufhebst",
+        "waiting": "Wartet auf den Start",
+        "waitingDescription": "Prüfe, was den Start dieses Durchlaufs verhindert.",
+        "workerCloudDescription": "Der Hintergrund-Worker ist gerade nicht erreichbar. Der Durchlauf startet von selbst, sobald die Verbindung wieder da ist.",
+        "workerSelfHostDescription": "Der Hintergrund-Worker läuft nicht. Starte ihn neu, dann startet der Durchlauf von selbst.",
+        "workerWaiting": "Wartet auf den Hintergrund-Worker",
+        "reviewUsage": "Budget und Nutzung prüfen",
+        "reviewUsageDescription": "Dieser Durchlauf ist blockiert. Prüfe die Nutzung und ungeklärte Abrechnungen, bevor du es erneut versuchst. Eine monatliche Zurücksetzung behebt das Problem möglicherweise nicht.",
+        "usageUnconfirmed": "Nutzung muss bestätigt werden",
+        "usageUnconfirmedDescription": "Frühere Nutzung wurde nicht bestätigt. Prüfe die Nutzung, bevor du es erneut versuchst.",
+        "planRequired": "Blockiert: Tarif erforderlich",
+        "verifyProvider": "Blockiert: Anbieter prüfen",
+        "reason": "Blockiert: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Das Abbrechen gilt nur für diesen Durchlauf. Der Zeitplan ändert sich nicht, und abgeschlossene Ergebnisse bleiben erhalten.",
+        "completedKept": "Abgeschlossene Ziele und ihre Ergebnisse bleiben erhalten.",
+        "outcome": "Ergebnis des Abbruchs",
+        "providerFinishes": "Ziele, die der Anbieter schon hat, laufen zu Ende und werden berechnet.",
+        "stateLine": "{count, plural, one {# Ziel ist möglicherweise noch beim Anbieter.} other {# Ziele sind möglicherweise noch beim Anbieter.}}",
+        "title": "Diesen Durchlauf abbrechen?",
+        "unsentStop": "Ziele, die noch nicht gesendet wurden, stoppen sofort."
+      },
+      "counters": {
+        "cancelledNote": "vor dem Senden gestoppt",
+        "completedNote": "Rank-Checks abgeschlossen",
+        "deferredNote": "Wiederholung beim nächsten Durchlauf",
+        "failedNote": "keine Position gespeichert",
+        "notTerminal": "wartet oder läuft",
+        "skippedBeforeStart": "{count, plural, one {# vor dem Start übersprungen} other {# vor dem Start übersprungen}}",
+        "showReviewTargets": "{count, plural, one {# Ziel anzeigen, das geprüft werden muss} other {# Ziele anzeigen, die geprüft werden müssen}}",
+        "unconfirmedTargets": "{count, plural, one {# unbestätigtes Ziel} other {# unbestätigte Ziele}}",
+        "checkedRanked": "{checked, number} geprüft, {ranked, number} gerankt"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Das Budget war erreicht, bevor der Preis für diese Prüfung feststand.",
+          "label": "Budget erreicht"
+        },
+        "budget_missing": {
+          "detail": "Für dieses Projekt ist kein monatliches Budget eingerichtet.",
+          "label": "Budget fehlt"
+        },
+        "credentials_unavailable": {
+          "detail": "Die Zugangsdaten des Anbieters für diese Prüfung sind nicht verfügbar.",
+          "label": "Zugangsdaten nicht verfügbar"
+        },
+        "credits_exhausted": {
+          "detail": "Die Credits waren aufgebraucht, bevor diese Prüfung lief.",
+          "label": "Credits aufgebraucht"
+        },
+        "dispatcher_disabled": {
+          "detail": "Der Rank-Check-Dispatcher ist in dieser Installation ausgeschaltet.",
+          "label": "Dispatcher aus"
+        },
+        "keyword_archived": {
+          "detail": "Das Keyword wurde archiviert, bevor diese Prüfung starten konnte.",
+          "label": "Keyword archiviert"
+        },
+        "market_inactive": {
+          "detail": "Der Markt für dieses Keyword ist nicht mehr aktiv.",
+          "label": "Markt inaktiv"
+        },
+        "migration_hold": {
+          "detail": "Rank-Checks sind pausiert, solange für dieses Projekt eine Migrationssperre gilt.",
+          "label": "Migrationssperre"
+        },
+        "no_provider": {
+          "detail": "Für diese Prüfung war kein Anbieter verfügbar.",
+          "label": "Kein Anbieter"
+        },
+        "openIntegrations": "Anbieter öffnen",
+        "primary_provider_not_dataforseo": {
+          "detail": "Geplante Rank-Checks in der Warteschlange laufen nur, wenn DataForSEO der primäre Anbieter ist.",
+          "label": "Rank-Checks in der Warteschlange brauchen DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Dieses Projekt ist für geplante Rank-Checks nicht zugelassen.",
+          "label": "Projekt kann keine Rank-Checks ausführen"
+        },
+        "provider_account_blocked": {
+          "detail": "Dieser Rank-Check wurde nicht gesendet, weil das Anbieterkonto deine Aufmerksamkeit erfordert.",
+          "label": "Anbieterkonto erfordert Prüfung"
+        },
+        "project_read_only": {
+          "detail": "Dieses Projekt ist schreibgeschützt, daher wurde die Prüfung zurückgestellt.",
+          "label": "Projekt ist schreibgeschützt"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Geplante Rank-Checks mit DataForSEO sind in dieser Installation deaktiviert.",
+          "label": "Geplante Rank-Checks deaktiviert"
+        },
+        "queued_submission_disabled": {
+          "detail": "Das Übermitteln von Rank-Checks aus der Warteschlange ist für den aktuellen Zeitplanmodus deaktiviert.",
+          "label": "Übermittlung deaktiviert"
+        },
+        "quote_unavailable": {
+          "detail": "Der Preis des Anbieters war nicht verfügbar. Der Rank-Check für dieses Ziel wird beim nächsten Durchlauf erneut versucht.",
+          "label": "Preis nicht verfügbar"
+        },
+        "rate_limited": {
+          "detail": "Das Anfragelimit des Anbieters hat diese Prüfung bis zum nächsten Durchlauf zurückgestellt.",
+          "label": "Anfragelimit"
+        },
+        "reviewBudget": "Budget prüfen",
+        "schedule_ineligible": {
+          "detail": "Der Zeitplan dieses Keywords erlaubt keine automatische Prüfung mehr.",
+          "label": "Zeitplan ist nicht automatisch"
+        },
+        "unknown": {
+          "detail": "Dieser Rank-Check wurde zurückgestellt und wird beim nächsten Durchlauf wiederholt.",
+          "label": "Zurückgestellt"
+        },
+        "usage_unconfirmed": {
+          "detail": "Die Nutzung beim Anbieter ist nicht vollständig bestätigt, daher wurde diese Prüfung zurückgestellt.",
+          "label": "Nutzung nicht bestätigt"
+        }
+      },
+      "facts": {
+        "actual": "tatsächlich",
+        "blockedSince": "Blockiert seit",
+        "chosenAtLaunch": "beim Start gewählt",
+        "cost": "Kosten",
+        "deferredBeforeProvider": "zurückgestellt, bevor ein Anbieter gewählt wurde",
+        "elapsed": "Verstrichen",
+        "estimated": "Geschätzte Kosten",
+        "estimate": "Schätzung",
+        "estimateWithCost": "Schätzung {cost}",
+        "finished": "Beendet {time}",
+        "firstCheck": "Erste Prüfung in",
+        "noRateYet": "noch kein Preis",
+        "notChosen": "nicht gewählt",
+        "notChosenYet": "noch nicht gewählt",
+        "notFinished": "Nicht beendet",
+        "nothingBilled": "nichts berechnet",
+        "scheduledOccurrence": "geplante Ausführung",
+        "selection": "Auswahl",
+        "setWhenPlanned": "bei der Planung festgelegt",
+        "spreadAcrossDay": "über den Tag verteilt",
+        "spreadAcrossInterval": "über das Intervall verteilt",
+        "spent": "Bisher ausgegeben",
+        "started": "Gestartet {time}",
+        "startsAtScheduledTime": "startet zur geplanten Zeit",
+        "startsIn": "Startet in",
+        "startsWithinMinutes": "startet innerhalb von {count, number} Min. ab der geplanten Zeit",
+        "waitingToStart": "Wartet auf den Start",
+        "waitingForWorker": "Wartet auf den Worker",
+        "executedBy": "Ausführender Anbieter"
+      },
+      "filters": {
+        "all": "Alle",
+        "targets": "{count, plural, one {# Ziel} other {# Ziele}}"
+      },
+      "notices": {
+        "budgetReached": "Ziele sind pausiert, weil das Budget erreicht wurde.",
+        "checksRunning": "Rank-Checks laufen.",
+        "dismiss": "Schließen",
+        "dismissAria": "Diesen Hinweis schließen",
+        "editBudget": "Budget bearbeiten",
+        "failedTargets": "{count, plural, one {# Ziel ist in den letzten 24 Stunden fehlgeschlagen.} other {# Ziele sind in den letzten 24 Stunden fehlgeschlagen.}}",
+        "keywordDetail": "Ranking-Daten erscheinen, sobald die laufenden Rank-Checks abgeschlossen sind.",
+        "resume": "Bearbeite das Budget, um die Ziele wieder zu aktivieren.",
+        "retry": "Erneut versuchen",
+        "retryAria": "Fehlgeschlagene Ziele erneut versuchen",
+        "viewRuns": "Durchläufe anzeigen"
+      },
+      "plannedSection": {
+        "budgetReached": "Ziele sind pausiert, weil das Budget erreicht wurde.",
+        "editBudget": "Budget bearbeiten",
+        "runNow": "Jetzt starten",
+        "running": "Läuft",
+        "scheduled": "Nach Zeitplan"
+      },
+      "summary": {
+        "matched": "{started, number} von {total, number} ausgewählten Zielen gestartet",
+        "processed": "{processed, number} von {total, number} Zielen verarbeitet",
+        "selected": "{count, plural, one {# Ziel ausgewählt} other {# Ziele ausgewählt}}",
+        "skippedBy": "Übersprungen von {name} ({date})",
+        "skippedExplanation": "Übersprungene Ziele erreichen keinen Anbieter und kosten nichts.",
+        "resultNotConfirmed": "Ergebnis nicht bestätigt",
+        "viewCheckLog": "Prüfprotokoll anzeigen",
+        "unconfirmedPosition": "Für die betroffenen Rank-Checks wurde keine bestätigte Position gespeichert. Um eine neue Position zu ermitteln, wäre ein separater Rank-Check nötig.",
+        "unconfirmedResults": "{count, plural, one {Wir konnten das Ergebnis des Anbieters für einen Rank-Check nicht bestätigen. Der Rank-Check wurde nicht wiederholt, um doppelte Nutzung zu vermeiden.} other {Wir konnten die Ergebnisse des Anbieters für mehrere Rank-Checks nicht bestätigen. Diese Rank-Checks wurden nicht wiederholt, um doppelte Nutzung zu vermeiden.}}"
+      },
+      "table": {
+        "actual": "tatsächlich",
+        "archived": "Archiviert",
+        "cost": "Kosten",
+        "device": "Gerät",
+        "keyword": "Keyword",
+        "market": "Markt",
+        "next": "Nächste",
+        "perRun": "pro Durchlauf",
+        "position": "Position",
+        "progress": "Fortschritt",
+        "progressValue": "{processed, number} / {total, number} Ziele",
+        "run": "Durchlauf",
+        "scheduledBy": "Übersprungen von {name} · nie gesendet",
+        "selection": "Auswahl",
+        "started": "Gestartet",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Hinweis",
+        "providerAuth": "Der Anbieter muss neu verbunden werden.",
+        "providerBilling": "Das Anbieterkonto benötigt Guthaben, bevor dieser Rank-Check ausgeführt werden kann.",
+        "providerRateLimited": "Der Anbieter hat vorübergehend das Anfragelimit erreicht.",
+        "providerRestricted": "Der Anbieter hat dieses Konto eingeschränkt.",
+        "providerTransient": "Der Anbieter ist vorübergehend nicht verfügbar.",
+        "providerUnknown": "Der Anbieter konnte diese Prüfung nicht abschließen.",
+        "skippedBeforeStart": "Vor dem Start übersprungen",
+        "sendUnconfirmed": "Keine Wiederholung, um doppelte Nutzung zu vermeiden.",
+        "stoppedAfterStart": "Nach dem Start gestoppt",
+        "providerCapacityUnavailable": "Rank-Checks sind bei diesem Anbieter vorübergehend nicht verfügbar. Dir wurde nichts berechnet. Versuche es später erneut oder hinterlege eigene Anbieterschlüssel.",
+        "costNotRecorded": "Kosten nicht erfasst",
+        "scheduleChanged": "Zeitplan geändert. Vor dem Start abgebrochen.",
+        "organicDepthNotCovered": "Die zurückgegebenen organischen Ergebnisse haben die angeforderte Tiefe nicht abgedeckt, daher ließ sich weder eine Position noch das Fehlen in den Ergebnissen feststellen.",
+        "waiting": "Wartet",
+        "notInTop": "Nicht in den Top {depth, number}",
+        "fallback": "{failed} fehlgeschlagen ({detail}), abgeschlossen mit {completed}",
+        "coverageUnknown": "Abdeckung unbekannt"
+      },
+      "operations": "Operationen",
+      "usageNotRecorded": "Nicht erfasst",
+      "estimatedOperations": "Schätzung {count}",
+      "needsReview": "Prüfung nötig",
+      "retryReview": {
+        "title": "Zurückgestellte Rank-Checks prüfen",
+        "cancel": "Abbrechen",
+        "confirm": "Diese Rank-Checks wiederholen",
+        "warning": "Jede Wiederholung ist ein neuer kostenpflichtiger Versuch und hängt vom aktuellen Status des Anbieterkontos ab. Eine blockierte Verbindung kann ihn erneut zurückstellen.",
+        "targets": "{count, plural, one {# zu wiederholender Rank-Check} other {# zu wiederholende Rank-Checks}}",
+        "loadFailed": "Die Rank-Checks konnten nicht geladen werden. Schließe den Dialog und versuche es erneut.",
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Verbindung mit {provider} prüfen",
+      "connectionVerified": "Verbindung geprüft. Diese Rank-Checks bleiben zurückgestellt. Der nächste geplante Durchlauf kann diese Verbindung nutzen.",
+      "sealedAccountPaused": "Der freigegebene Anbieter ist pausiert. Starte einen neuen Durchlauf und prüfe eine neue Kostenvorschau, bevor du einen weiteren Versuch bezahlst.",
+      "startNewRun": "Neuen Durchlauf starten",
+      "accountBlock": {
+        "provider_billing": "{provider}: nicht gesendet, weil Abrechnung oder Kapazität geprüft werden müssen.",
+        "provider_auth": "{provider}: nicht gesendet, weil die Zugangsdaten abgelehnt wurden.",
+        "provider_account_restricted": "{provider}: nicht gesendet, weil der Zugriff eingeschränkt wurde.",
+        "not_verified": "{provider}: nicht gesendet, weil das Konto nicht verifiziert war.",
+        "accounting_review": "{provider}: nicht gesendet, weil die Abrechnung noch geprüft wird."
+      },
+      "retryLinks": "Zugehörige Durchläufe",
+      "retryOf": "Erneuter Versuch von {id}",
+      "retriedIn": "Erneut versucht in {id}"
+    }
+  }
+}

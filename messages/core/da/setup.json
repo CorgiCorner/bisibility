@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Denne instans har endnu ingen konti. Opret administratorkontoen for at afslutte opsætningen.",
+      "email": "E-mailadresse",
+      "name": "Dit navn",
+      "notice": "Den første konto bliver instansens administrator. Alle andre logger ind som normalt, når opsætningen er færdig.",
+      "sendCode": "Fortsæt",
+      "sendingCode": "Sender kode...",
+      "title": "Velkommen til bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Administratoropsætningen er allerede fuldført. Log ind for at fortsætte.",
+      "complete": "Opsætningen kunne ikke afsluttes. Prøv igen.",
+      "expiredCode": "Koden er forkert eller udløbet. Bed om en ny kode, og prøv igen.",
+      "requestCode": "Koden kunne ikke sendes. Tjek serverens e-mailkonfiguration, og prøv igen."
+    },
+    "frame": {
+      "version": "self-hostet · v{version}"
+    },
+    "metadata": {
+      "description": "Opret administratorkontoen til denne bisibility-installation.",
+      "title": "Opsæt bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] login-engangskode til {email}: ******",
+      "description": "E-maillevering er ikke konfigureret endnu, så din kode er skrevet i serverloggene. At du kan læse den dér, bekræfter, at du har kontrol over serveren.",
+      "title": "Hent koden fra loggene"
+    },
+    "recovery": {
+      "complete": "Afslut opsætning",
+      "completing": "Afslutter opsætning"
+    },
+    "status": {
+      "administratorExists": "Denne instans har allerede en administrator. Hvis du har brug for administratoradgang, så spørg vedkommende - ellers kan en serveroperatør tildele rollen på ny fra kommandolinjen.",
+      "complete": "Opsætningen er fuldført",
+      "finish": "Afslut administratoropsætning",
+      "goToApp": "Gå til appen",
+      "pending": "Denne instans har ingen administrator. Kontoen, du er logget ind med, kan afslutte opsætningen nu.",
+      "switchAccount": "Skift konto",
+      "switchAccountAria": "Log ud, og skift konto"
+    },
+    "stepper": {
+      "label": "Instansopsætning",
+      "progress": "Opsætningsforløb"
+    },
+    "success": {
+      "adminPanel": "Åbn administratorpanelet",
+      "continue": "Gå til dit projekt",
+      "description": "Opsætningen er fuldført. Instansen er nu klar til brug - forbind en dataprovider som det næste, og tilføj dine første keywords.",
+      "emailDescription": "Login-koder til andre brugere kræver en fungerende e-mailudbyder - tilføj en i serverkonfigurationen, før du inviterer nogen.",
+      "emailTitle": "Næste: konfigurér e-mail-levering.",
+      "title": "Du er administrator"
+    },
+    "verify": {
+      "changeEmail": "Brug en anden e-mail",
+      "description": "Vi har sendt en 6-cifret kode til <recipient>{email}</recipient>. Indtast den for at bekræfte adressen.",
+      "resend": "Send koden igen",
+      "submit": "Bekræft, og opret konto",
+      "submitting": "Opretter administratorkonto...",
+      "title": "Tjek din indbakke"
+    },
+    "validation": {
+      "email": "Indtast en gyldig e-mailadresse.",
+      "nameLong": "Hold navnet under 100 tegn.",
+      "nameRequired": "Indtast dit navn.",
+      "otp": "Indtast den 6-cifrede kode."
+    }
+  }
+}

@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 // Rendered by app/opengraph-image.tsx. Bump the query when the artwork changes, because
 // social crawlers cache images by URL.
 export const defaultSocialImage = {
-  alt: "bisibility. Find your next SEO topic. Track it after you publish. Research competitors and keywords, save ideas and track them after you publish. Self-host, BYOK or Cloud credits.",
+  alt: "bisibility. Find keywords. Track Google rankings. Research competitors and keywords, save ideas and track them after you publish. Self-host, BYOK or Cloud credits.",
   height: 630,
   type: "image/png",
-  url: "/opengraph-image?v=4",
+  url: "/opengraph-image?v=5",
   width: 1200,
 } as const;
 

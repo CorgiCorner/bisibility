@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "คุณเข้าสู่ระบบ Google เสร็จขณะที่เข้าสู่ระบบบัญชี bisibility คนละบัญชี กลับไปเข้าสู่ระบบบัญชีที่เริ่มการเชื่อมต่อ แล้วลองอีกครั้ง",
+        "credentialsDecrypt": "เข้าสู่ระบบ Google สำเร็จ แต่เราไม่สามารถบันทึกการเชื่อมต่อให้เสร็จสมบูรณ์ได้ ลบสิทธิ์เข้าถึงของแอปในบัญชี Google ของคุณ แล้วเชื่อมต่อใหม่",
+        "denied": "Google รายงานว่าการเชื่อมต่อถูกปฏิเสธ",
+        "generic": "การเชื่อมต่อ Google ไม่เสร็จสมบูรณ์ ลองอีกครั้งด้วยบัญชีที่เป็นเจ้าของพร็อพเพอร์ตี",
+        "noRefreshToken": "Google ไม่ส่งรีเฟรชโทเค็นกลับมา ลบสิทธิ์เข้าถึงของแอปแล้วเชื่อมต่อใหม่",
+        "stateExpired": "ขั้นตอนเข้าสู่ระบบหมดอายุหรือถูกเริ่มใหม่ ลองใหม่อีกครั้งในแท็บเดียว",
+        "storeFailed": "เข้าสู่ระบบ Google สำเร็จ แต่เซิร์ฟเวอร์ของเราทำการเชื่อมต่อให้เสร็จไม่ได้ นี่เป็นความผิดพลาดของเรา ลองอีกครั้ง และติดต่อเราหากยังเป็นซ้ำ"
+      },
+      "searchConsoleSync": "การซิงก์ Search Console ไม่เสร็จสมบูรณ์ ข้อมูลที่ตรวจพบอาจใช้เวลาแสดงผลสักครู่ คุณลองอีกครั้งได้จากหน้า \"ผู้ให้บริการ\""
+    },
+    "firstCheck": {
+      "back": "ย้อนกลับ",
+      "connect": "เชื่อมต่อ",
+      "completion": {
+        "manual": "{keywords, plural, other {คีย์เวิร์ดของคุณ # คำพร้อมแล้ว}} ระบบจะไม่เริ่มตรวจสอบหรือคิดค่าใช้จ่ายจนกว่าคุณจะสั่ง สั่งตรวจสอบ{objectPronoun}ได้ทุกเมื่อจาก <tracker>Rank Tracker</tracker> หรือไปที่หน้า \"<schedules>กำหนดเวลา</schedules>\" เพื่อตั้งให้ติดตามอัตโนมัติ",
+        "paused": "{keywords, plural, other {คีย์เวิร์ดของคุณ # คำถูกหยุดชั่วคราว}} จะไม่มีการตรวจสอบตามกำหนดจนกว่าคุณจะกลับมาติดตามต่อใน<schedules>กำหนดเวลา</schedules> คุณยังตรวจสอบ{objectPronoun}ได้จาก <tracker>Rank Tracker</tracker>",
+        "scheduled": "{keywords, plural, other {คีย์เวิร์ดของคุณ # คำจะทำงาน}}อัตโนมัติตามกำหนดเวลา{frequency}ของคุณ{nextRun, select, none {} other { - รอบการตรวจสอบถัดไป {nextRun}}} หรือตรวจสอบ{objectPronoun}ได้ทุกเมื่อจาก <tracker>Rank Tracker</tracker>",
+        "it": "คีย์เวิร์ดนี้",
+        "them": "คีย์เวิร์ดเหล่านี้"
+      },
+      "dataSource": "แหล่งข้อมูล",
+      "device": {
+        "desktop": "เดสก์ท็อป",
+        "mobile": "มือถือ"
+      },
+      "description": {
+        "completed": "ผลลัพธ์แรกของคุณพร้อมแล้ว",
+        "manual": "ทุกอย่างพร้อมแล้ว รันการตรวจสอบครั้งแรกเมื่อไรก็ได้ จะไม่มีอะไรรันจนกว่าคุณจะเริ่ม",
+        "noKeywords": "ยังไม่ได้เพิ่มคีย์เวิร์ด ย้อนกลับไปเพิ่มคีย์เวิร์ด หรือเปิดแอปแล้วเพิ่มทีหลัง",
+        "noProvider": "คีย์เวิร์ดของคุณพร้อมแล้ว เลือกแหล่งข้อมูลเมื่อคุณพร้อมรันการตรวจสอบ",
+        "paused": "ทุกอย่างพร้อมแล้ว การตรวจสอบถูกหยุดไว้จนกว่าคุณจะกลับมาใช้กำหนดเวลาต่อ",
+        "scheduled": "กำหนดเวลาของคุณตั้งไว้เป็น {frequency} คุณรันการตรวจสอบตัวอย่างตอนนี้ได้ด้วย"
+      },
+      "errors": {
+        "complete": "ทำขั้นตอนเริ่มต้นใช้งานให้เสร็จไม่ได้ ลองอีกครั้ง",
+        "keyword": "โหลดคีย์เวิร์ดตัวอย่างไม่ได้ ลองอีกครั้ง",
+        "preview": "เริ่มการตรวจสอบตัวอย่างไม่ได้ ลองอีกครั้ง",
+        "previewUnavailable": "ตัวอย่างการตรวจสอบครั้งแรกไม่พร้อมใช้งานในบิลด์นี้",
+        "retryKeyword": "ลองโหลดคีย์เวิร์ดอีกครั้ง",
+        "sampleProject": "โปรเจกต์ตัวอย่างไม่รันการตรวจสอบจริง",
+        "selectKeyword": "เลือกคีย์เวิร์ดหนึ่งรายการสำหรับการตรวจสอบตัวอย่าง",
+        "statusUnavailable": "รีเฟรชสถานะการตรวจสอบไม่ได้ กำลังลองอีกครั้งอัตโนมัติ คุณเปิดแอปได้ระหว่างที่รอให้เสร็จ",
+        "timezone": "บันทึกเขตเวลาไม่ได้ ลองอีกครั้ง",
+        "unavailableKeyword": "คีย์เวิร์ดนี้ใช้ไม่ได้อีกต่อไป ย้อนกลับไปเลือกคีย์เวิร์ด",
+        "waitingForProvider": "เลือกแหล่งข้อมูลก่อนรันการตรวจสอบ"
+      },
+      "footer": {
+        "hint": "ไม่บังคับ: ตรวจสอบ 1 คีย์เวิร์ดตอนนี้ กำหนดเวลาของคุณจะไม่เปลี่ยน",
+        "openApp": "เปิดแอป",
+        "queued": "อยู่ในคิว",
+        "run": "รันการตรวจสอบ",
+        "running": "{count, plural, other {กำลังตรวจสอบตัวอย่าง # รายการ}}",
+        "viewDashboard": "ดูแดชบอร์ด",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "cron แบบกำหนดเอง",
+        "daily": "รายวัน",
+        "manual": "ด้วยตนเอง",
+        "monthly": "รายเดือน",
+        "paused": "หยุดชั่วคราว",
+        "weekly": "รายสัปดาห์"
+      },
+      "matrix": "1 คีย์เวิร์ด · {markets, plural, other {# ตลาดเป้าหมาย}} · {devices} · {checks, plural, other {# การตรวจสอบ}}",
+      "notConnected": "ยังไม่ได้เชื่อมต่อ",
+      "queue": {
+        "completed": "การตรวจสอบตัวอย่างเสร็จแล้ว{checks, plural, other {}} เพิ่มคีย์เวิร์ดลงในกำหนดเวลาเพื่อให้ตรวจสอบอัตโนมัติ",
+        "completedWithFailures": "การตรวจสอบตัวอย่างเสร็จแล้วแต่มีปัญหา คุณลองรัน{checks, plural, other {การตรวจสอบ}}ที่ล้มเหลวอีกครั้งได้ด้านล่าง",
+        "initial": "{checks, plural, other {ระบบจะเริ่มการตรวจสอบ # รายการ 1 ครั้งตอนนี้เพื่อให้คุณเห็นการทำงาน}} จะไม่มีการตรวจสอบอื่นทำงานอัตโนมัติ",
+        "manual": "การตรวจสอบจะรันเมื่อคุณเริ่มเท่านั้น",
+        "queued": "การตรวจสอบตัวอย่างอยู่ในคิว คุณเปิดแดชบอร์ดได้ระหว่างที่เวิร์กเกอร์เริ่มรัน",
+        "running": "กำลังตรวจสอบตัวอย่าง คุณเปิดแดชบอร์ดได้ระหว่างรอ",
+        "sample": "โปรเจกต์ตัวอย่างจะเก็บประวัติอันดับจำลองไว้"
+      },
+      "results": {
+        "checking": "กำลังตรวจสอบ...",
+        "completed": "{completed, number} จาก {total, number} {total, plural, other {การตรวจสอบ}} · ต้นทุนที่บันทึก ${cost, number, ::.0000}",
+        "completedUnavailable": "ตรวจสอบเสร็จแล้ว {completed, number} จากทั้งหมด {total, number} {total, plural, other {รายการ}} · ไม่มีข้อมูลค่าใช้จ่ายที่บันทึกไว้",
+        "completedWithOutcomes": "เสร็จแล้ว {completed, number} จาก {total, number} {total, plural, other {การตรวจสอบ}} ตรวจดูสถานะผลลัพธ์ที่เหลือ",
+        "device": "อุปกรณ์ {device}",
+        "failed": "{failed, plural, =1 {การตรวจสอบตัวอย่างล้มเหลว ลองใหม่อีกครั้งด้านล่าง} other {การตรวจสอบล้มเหลว # จาก {total, number} รายการ ผลลัพธ์ที่สำเร็จจะถูกเก็บไว้}}",
+        "failure": {
+          "budgetExhausted": "ถึงงบประมาณการตรวจสอบอันดับรายเดือนแล้ว",
+          "blocked": "การตรวจสอบนี้ถูกบล็อก",
+          "cancelled": "การตรวจสอบนี้ถูกยกเลิก",
+          "client": "เริ่มการตรวจสอบตัวอย่างไม่ได้ ลองอีกครั้ง",
+          "deferred": "การตรวจสอบนี้ถูกเลื่อนออกไป",
+          "failed": "เรารันการตรวจสอบนี้ไม่ได้ ลองอีกครั้งในอีกสักครู่",
+          "noProvider": "เลือกแหล่งข้อมูลก่อนรันการตรวจสอบ",
+          "projectReadOnly": "ขณะนี้โปรเจกต์นี้เป็นแบบอ่านอย่างเดียว",
+          "rateLimited": "ถึงขีดจำกัดจำนวนคำขอของผู้ให้บริการแล้ว ลองอีกครั้งในอีกสักครู่",
+          "sampleProject": "โปรเจกต์ตัวอย่างไม่รันการตรวจสอบจริง",
+          "sendUnconfirmed": "เรายืนยันไม่ได้ว่าส่งการตรวจสอบนี้แล้วหรือไม่ จึงไม่ได้ลองอีกครั้ง รันอีกครั้งหากต้องการ",
+          "skipped": "การตรวจสอบนี้ถูกข้าม",
+          "unexpected": "การตรวจสอบล้มเหลวจากฝั่งเรา ลองอีกครั้งในอีกสักครู่",
+          "measurementPolicy": "ตั้งค่านโยบายการวัดผลก่อนรันการตรวจสอบใหม่"
+        },
+        "live": "การตรวจสอบแบบเรียลไทม์มักได้ผลภายในหนึ่งนาที",
+        "notChecked": "ยังไม่ได้ตรวจสอบ",
+        "notRanked": "ไม่อยู่ใน {depth, number} อันดับแรก",
+        "queued": "อยู่ในคิว",
+        "queuedNote": "การตรวจสอบที่อยู่ในคิวจะเริ่มเมื่อเวิร์กเกอร์รับรอบการตรวจสอบนั้น",
+        "retry": "ลองรายการที่ล้มเหลวอีกครั้ง",
+        "retryNote": "รันการตรวจสอบตัวอย่างสำหรับเป้าหมายที่เหลือเมื่อคุณพร้อม",
+        "coverageUnknown": "ไม่ทราบความครอบคลุม"
+      },
+      "review": {
+        "dataSourceWaiting": "การตรวจสอบจะเริ่มเมื่อเชื่อมต่อผู้ให้บริการแล้ว",
+        "bothDevices": "ทั้งสองอุปกรณ์",
+        "devices": "{count, plural, other {# อุปกรณ์}}",
+        "manual": "ด้วยตนเอง - การตรวจสอบจะรันเมื่อคุณเริ่ม",
+        "paused": "หยุดชั่วคราว - ไม่มีการตรวจสอบตามกำหนด",
+        "projectTimezone": "เขตเวลาของโปรเจกต์",
+        "schedule": "กำหนดเวลา",
+        "searchTimezone": "เมืองหรือภูมิภาค",
+        "tracking": "การติดตาม",
+        "trackingSummary": "{keywords, plural, other {# คีย์เวิร์ด}} · {engine} · {markets} · {devices}"
+      },
+      "title": "การตรวจสอบครั้งแรก",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "ไม่ใช่คุณใช่ไหม"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "นับ docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} และซับโดเมนอื่นทั้งหมดด้วย",
+        "title": "ซับโดเมนทั้งหมด"
+      },
+      "rootAndWww": {
+        "description": "นับ {domains} ทั้ง HTTP และ HTTPS ซับโดเมนอื่นจะแยกต่างหาก",
+        "title": "โดเมนหลัก + www"
+      },
+      "urlPrefix": {
+        "description": "นับเฉพาะหน้าภายใต้พาธที่ระบุ เช่น {example}",
+        "title": "เฉพาะส่วนต้นของ URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "ประมาณการค่าใช้จ่ายของผู้ให้บริการ",
+      "monthlyLine": "{schedule, select, manual {ตรวจสอบด้วยตนเองที่ Top {depth, number}} paused {หยุดตรวจสอบชั่วคราวที่ Top {depth, number}} custom {ไม่รวมกำหนดเวลา cron แบบกำหนดเองที่ Top {depth, number}} other {≈ {pages, plural, other {# หน้าผลลัพธ์/เดือน}} ที่ Top {depth, number}}}",
+      "perRun": "สูงสุด {pages, plural, other {# หน้าผลลัพธ์}} ต่อรอบ · {markets, plural, other {# ตลาดเป้าหมาย}}"
+    },
+    "keywords": {
+      "approachingLimit": "ใกล้ถึงขีดจำกัดการนำเข้า 500 คีย์เวิร์ด",
+      "description": "วางคีย์เวิร์ดหรือนำเข้าคำแนะนำจากแหล่งข้อมูลที่คุณเชื่อมต่อไว้",
+      "empty": "เพิ่มอย่างน้อยหนึ่งคีย์เวิร์ด",
+      "import": {
+        "added": "{count, plural, other {เพิ่ม # คำค้นหาแล้ว}}",
+        "choose": "เลือกคำค้นหา",
+        "drawer": {
+          "add": "เพิ่ม {count, plural, other {# คีย์เวิร์ด}}",
+          "cancel": "ยกเลิก",
+          "clear": "ล้าง",
+          "clicks": "คลิก",
+          "description": "คำค้นหาจาก Search Console ที่คัดกรองแล้ว เลือกรายการที่จะติดตาม",
+          "filterAria": "กรองคำแนะนำ",
+          "filterPlaceholder": "กรองคำค้นหา",
+          "hidden": "{count, plural, other {ซ่อนคำค้นหาคุณภาพต่ำ # รายการ}}",
+          "hide": "ซ่อน",
+          "impressions": "การแสดงผล",
+          "inDraft": "อยู่ในฉบับร่าง",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, other {# คีย์เวิร์ด}} = +{checks, plural, other {# การตรวจสอบ}}/เดือน",
+          "monthlyChecksCostBelowCent": "+{count, plural, other {# คีย์เวิร์ด}} = +{checks, plural, other {# การตรวจสอบ}}/เดือน ~ < {minimum, number, ::currency/USD}/เดือน",
+          "monthlyChecksCost": "+{count, plural, other {# คีย์เวิร์ด}} = +{checks, plural, other {# การตรวจสอบ}}/เดือน ~ {cost, number, ::currency/USD}/เดือน",
+          "query": "คำค้นหา",
+          "selected": "{count, plural, other {เลือกแล้ว #}}",
+          "selectionCount": "+{count, plural, other {# คีย์เวิร์ด}}",
+          "selectAll": "เลือกทั้งหมด",
+          "show": "แสดงอยู่ดี",
+          "title": "นำเข้าจาก Search Console",
+          "top": "{count, number} อันดับแรกตามคลิก",
+          "tracked": "ติดตามอยู่",
+          "use": "ใช้ {count, plural, other {# คีย์เวิร์ด}}"
+        },
+        "empty": "ยังไม่พบคำค้นหา - พร็อพเพอร์ตี Search Console ใหม่อาจใช้เวลาสองสามวัน",
+        "expiredAuthorization": "การอนุญาตของ Google หมดอายุแล้ว",
+        "import": "นำเข้าคำค้นหายอดนิยมจาก Search Console",
+        "importing": "กำลังนำเข้าคำค้นหายอดนิยม...",
+        "loadError": "โหลดคำค้นหาไม่ได้ ลองอีกครั้ง",
+        "noSource": "ยังไม่ได้เชื่อมต่อแหล่งข้อมูลวิเคราะห์",
+        "rateLimited": "Search Console กำลังใช้งานหนาแน่น ลองอีกครั้งในอีกสักครู่",
+        "reconnect": "เชื่อมต่อบัญชี Google ของคุณใหม่"
+      },
+      "limit": "เพิ่มได้สูงสุด {maximum, plural, other {# คีย์เวิร์ด}}ต่อการนำเข้าหนึ่งครั้ง",
+      "marketRequired": "เพิ่มตลาดเป้าหมายอย่างน้อยหนึ่งรายการเพื่อดำเนินการต่อ",
+      "ranked": {
+        "added": "{count, plural, other {เพิ่ม # คีย์เวิร์ดแล้ว}}",
+        "add": "เพิ่ม {count, plural, other {# คีย์เวิร์ด}}",
+        "alreadyTracked": "ติดตามอยู่แล้ว",
+        "aboutPage": "(ประมาณ {cost, number, ::currency/USD}/หน้า)",
+        "budgetExhausted": "ถึงงบประมาณการตรวจสอบอันดับรายเดือนแล้ว",
+        "cancel": "ยกเลิก",
+        "choose": "เลือกคีย์เวิร์ด",
+        "clear": "ล้าง",
+        "connection": "การเชื่อมต่อ",
+        "connectionLabel": "การเชื่อมต่อ DataForSEO",
+        "description": "ใช้บัญชี DataForSEO ของคุณ ผลลัพธ์ที่แคชไว้เปิดดูซ้ำได้ฟรีจนกว่าจะหมดอายุ",
+        "drawerDescription": "คีย์เวิร์ดที่เว็บไซต์ของคุณติดอันดับอยู่แล้ว เรียงตามทราฟฟิกโดยประมาณ",
+        "drawerTitle": "นำเข้าจาก DataForSEO",
+        "estimatedTraffic": "ทราฟฟิกโดยประมาณ",
+        "import": "นำเข้าจาก DataForSEO",
+        "importFor": "นำเข้าคีย์เวิร์ดที่ {domain} ติดอันดับ",
+        "inDraft": "อยู่ในฉบับร่าง",
+        "keyword": "คีย์เวิร์ด",
+        "load": "โหลด 100 รายการถัดไป",
+        "lookupFailed": "ค้นหาคีย์เวิร์ดที่ติดอันดับไม่สำเร็จ ลองอีกครั้ง",
+        "needsReauth": "การอนุญาตของ DataForSEO หมดอายุแล้ว",
+        "noDomain": "เพิ่มโดเมนโปรเจกต์ที่ถูกต้องก่อนค้นหาคีย์เวิร์ดที่ติดอันดับ",
+        "noSource": "ไม่มีการเชื่อมต่อ DataForSEO ที่เข้าเกณฑ์",
+        "position": "อันดับ",
+        "rateLimited": "ถึงขีดจำกัดจำนวนคำขอของผู้ให้บริการแล้ว ลองอีกครั้งในอีกสักครู่",
+        "raiseBudget": "เพิ่มงบประมาณ",
+        "reconnect": "เชื่อมต่อ DataForSEO ใหม่",
+        "remaining": "เลือกแล้ว {selected, number} จาก {available, number}",
+        "select": "เลือก {keyword}",
+        "selectAll": "เลือกทั้งหมด",
+        "selectKeyword": "เลือกคีย์เวิร์ด",
+        "spent": "ใช้ไปในเซสชันนี้: {cost, number, ::currency/USD}{cached, select, yes {. แคชหน้า {page, number} แล้ว} other {}}",
+        "table": "คำแนะนำคีย์เวิร์ดที่ติดอันดับ",
+        "top": "3 อันดับแรกตามทราฟฟิก",
+        "tracked": "ติดตามอยู่แล้ว",
+        "unsupportedLocation": "DataForSEO ไม่รองรับการค้นหาคีย์เวิร์ดที่ติดอันดับสำหรับตำแหน่งที่ตั้งนี้",
+        "use": "ใช้ {count, plural, other {# คีย์เวิร์ด}}",
+        "variants": "+{count, plural, other {# รูปแบบ}}",
+        "volume": "ปริมาณการค้นหา"
+      },
+      "placeholder": "หนึ่งคีย์เวิร์ดต่อบรรทัด",
+      "saveError": "บันทึกคีย์เวิร์ดไม่ได้ ลองอีกครั้ง",
+      "summary": "{keywords, plural, other {# คีย์เวิร์ดที่ไม่ซ้ำ}}{duplicates, plural, =0 {} other { · ละเว้นบรรทัดซ้ำ # บรรทัด}}",
+      "tooLong": "{count, plural, other {มี # บรรทัดที่ยาวเกิน}}ขีดจำกัดคีย์เวิร์ด {maximum, plural, other {# ตัวอักษร}}",
+      "skip": "ข้ามการเพิ่มคีย์เวิร์ดและเปิดการตรวจสอบครั้งแรก",
+      "skipLabel": "ข้ามไปก่อน",
+      "title": "คีย์เวิร์ด",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "ออกจากระบบ",
+    "navigation": {
+      "back": "ย้อนกลับ",
+      "continue": "ดำเนินการต่อ",
+      "savingKeywords": "กำลังบันทึกคีย์เวิร์ด...",
+      "viewDashboard": "ดูแดชบอร์ด"
+    },
+    "metadata": {
+      "description": "ตั้งค่าโปรเจกต์ bisibility",
+      "title": "ขั้นตอนเริ่มต้นใช้งาน"
+    },
+    "markets": {
+      "add": "เพิ่มตลาดเป้าหมาย",
+      "another": "ตลาดเป้าหมายอื่น",
+      "drawer": {
+        "active": "{market} ใช้งานอยู่แล้ว",
+        "allLanguages": "ทุกภาษา",
+        "archived": "{market} ถูกเก็บถาวรแล้ว กู้คืนได้จากหน้า \"ตลาดเป้าหมาย\" ก่อนใช้งาน",
+        "cancel": "ยกเลิก",
+        "country": "ประเทศ",
+        "create": "สร้างตลาดเป้าหมาย",
+        "createFailed": "สร้างตลาดเป้าหมายไม่ได้",
+        "customName": "ชื่อที่กำหนดเอง (ไม่บังคับ)",
+        "description": "ตำแหน่งที่ตั้งและภาษาที่คุณติดตามร่วมกัน",
+        "language": "ภาษา",
+        "location": "ตำแหน่งที่ตั้ง",
+        "locationHint": "ระบบเลือกทั้งประเทศไว้เป็นค่าเริ่มต้น ค้นหาเพื่อติดตามเมืองหรือภูมิภาคแทน",
+        "marketDefinition": "คำนิยามตลาดเป้าหมาย",
+        "marketName": "ชื่อตลาดเป้าหมาย",
+        "newMarket": "ตลาดเป้าหมายใหม่",
+        "newSchedule": "กำหนดเวลาใหม่",
+        "noLocationResults": "ไม่พบภูมิภาคหรือเมืองที่ตรงกัน ลองชื่ออื่นหรือเลือกทั้งประเทศ",
+        "searchAllLanguages": "ค้นหาทุกภาษา",
+        "searchLocations": "ค้นหาภูมิภาคและเมือง",
+        "searchingLocations": "กำลังค้นหาภูมิภาคและเมือง...",
+        "suggested": "แนะนำ",
+        "backToMarket": "กลับไปที่ตลาดเป้าหมาย"
+      },
+      "errors": {
+        "createProjectFirst": "สร้างโปรเจกต์ก่อนเพิ่มตลาดเป้าหมาย"
+      },
+      "maximum": "เลือกตลาดเป้าหมายครบสูงสุด {count, plural, other {# รายการ}}แล้ว",
+      "remove": "ลบ {market} / {language}",
+      "title": "ตลาดเป้าหมาย"
+    },
+    "page": {
+      "description": "ไม่กี่ขั้นตอนง่าย ๆ เพื่อเริ่มติดตามเว็บไซต์ของคุณ",
+      "title": "ตั้งค่าโปรเจกต์ของคุณ",
+      "backToProjects": "กลับไปที่โปรเจกต์"
+    },
+    "projectOptions": {
+      "importError": "เปิดการนำเข้าโปรเจกต์ไม่ได้",
+      "openingImport": "กำลังเปิดการนำเข้า...",
+      "restoreProject": "กู้คืนโปรเจกต์",
+      "restoreProjectTooltip": "นำเข้าแพ็กเกจโปรเจกต์จากอินสแตนซ์ bisibility อื่น เราจะสร้างโปรเจกต์ใหม่ในระบบนี้หนึ่งรายการและกู้คืนข้อมูลของโปรเจกต์นั้น ไม่รวมข้อมูลรับรองของผู้ให้บริการและคีย์ API",
+      "sampleProject": "โหลดโปรเจกต์ตัวอย่าง",
+      "sampleHelp": "โหลดโปรเจกต์ตัวอย่างชั่วคราวและข้ามขั้นตอนการตั้งค่าที่เหลือ",
+      "moreOptions": "เพิ่มเติม"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "ลิงก์แอฟฟิลิเอต",
+        "balance": "ยอดคงเหลือ: {balance, number}",
+        "dataforseo": {
+          "capability": "ใช้กับการวิจัยคีย์เวิร์ดและการดูระดับความยากได้ด้วย",
+          "costCaption": "จ่ายตามการตรวจสอบ - ตั้งแต่ ~$0.004 ถึง ~$0.008",
+          "costDetail": "เรียกเก็บเป็น USD ตามความลึกที่คุณตั้งไว้ - ตั้งแต่ประมาณ $0.004 ถึง $0.008 ที่ Top 10 และประมาณ $0.022 ถึง $0.044 ที่ Top 100 เพราะระบบจะดึงผลซ้ำ 1 ครั้งหากผลจากการตรวจสอบดูเหมือนถูกเปลี่ยนแปลง คุณปิดการกู้คืนผลลัพธ์ได้ในการตั้งค่าโปรเจกต์ เพื่อดึงข้อมูล 1 หน้าต่อการตรวจสอบ บัญชีใหม่ได้รับเครดิตทดลอง $1 การเติมเครดิตเริ่มที่ $50 และไม่ใช่ค่าบริการรายเดือน",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "รับข้อมูลรับรอง API",
+        "group": "ผู้ให้บริการ SERP",
+        "label": "เลือกผู้ให้บริการของคุณ",
+        "notice": "การเชื่อมต่อจะบันทึกแยกตามผู้ให้บริการ การสลับไม่ได้ตัดการเชื่อมต่อ",
+        "serpapi": {
+          "capability": "ตรวจสอบอันดับเท่านั้น",
+          "costCaption": "ตามแพ็กเกจ - โควตาการค้นหารายเดือน ฟรี 250 ครั้ง/เดือน",
+          "costDetail": "แพ็กเกจมีโควตาการค้นหารายเดือน แพ็กเกจฟรีมี 250 ครั้ง การตรวจสอบ Top-N ใช้การค้นหาสูงสุด 1 ครั้งต่อผลการค้นหา 10 รายการ และมักใช้น้อยกว่านั้นเมื่อพบรายการที่ตรงกันตั้งแต่ต้น",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "เชื่อมต่อแล้ว",
+          "dirty": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก",
+          "failed": "การทดสอบล้มเหลว",
+          "idle": "ยังไม่ได้เชื่อมต่อ",
+          "tested": "ยืนยันแล้ว"
+        },
+        "tooltip": "อันดับแบบเรียลไทม์มาจากผู้ให้บริการข้อมูลที่รองรับ เลือกวิธีใช้งานในหน้า \"ผู้ให้บริการ\" คุณเพิ่มคีย์เวิร์ดก่อนแล้วเลือกแหล่งข้อมูลทีหลังได้"
+      },
+      "credentials": {
+        "connected": "เชื่อมต่อ {provider} แล้ว",
+        "fields": {
+          "apiKey": "คีย์ API",
+          "apiLogin": "API login",
+          "apiPassword": "รหัสผ่าน API",
+          "apiPasswordDescription": "ใช้รหัสผ่าน API ไม่ใช่รหัสผ่านบัญชีของคุณ",
+          "apiPasswordPlaceholder": "รหัสผ่าน API",
+          "apiKeyPlaceholder": "คีย์ API ส่วนตัวของคุณ",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "บันทึกและเข้ารหัสแล้ว เว้นว่างไว้เพื่อใช้ค่าเดิม หรือป้อนค่าใหม่เพื่อแทนที่",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "เว้นข้อมูลรับรองว่างไว้เพื่อคงการเชื่อมต่อที่บันทึกไว้",
+        "save": "บันทึกการเชื่อมต่อ",
+        "saveHint": "ทดสอบข้อมูลรับรองแล้วบันทึก",
+        "test": "ทดสอบการเชื่อมต่อ",
+        "failed": "ทดสอบการเชื่อมต่อไม่สำเร็จ ตรวจสอบข้อมูลรับรองแล้วลองอีกครั้ง",
+        "title": "ข้อมูลรับรอง API",
+        "verified": "ยืนยัน {provider} แล้ว"
+      },
+      "errors": {
+        "costPrecision": "ใช้ทศนิยมไม่เกิน 4 ตำแหน่ง",
+        "credentialTooLong": "ข้อมูลรับรองต้องยาวไม่เกิน {maximum, plural, other {# ตัวอักษร}}",
+        "loginRequired": "ป้อน API login ของคุณ",
+        "save": "บันทึกการเชื่อมต่อผู้ให้บริการไม่ได้ ลองอีกครั้ง",
+        "saveBeforeContinue": "บันทึกผู้ให้บริการก่อนดำเนินการต่อ",
+        "secretRequired": "ป้อนรหัสผ่าน API ของคุณ",
+        "test": "ทดสอบการเชื่อมต่อผู้ให้บริการไม่ได้ ลองอีกครั้ง",
+        "testBeforeConnect": "ทดสอบ {provider} ก่อนเชื่อมต่อ"
+      },
+      "modal": {
+        "cancel": "ยกเลิก",
+        "save": "บันทึกการเชื่อมต่อ",
+        "title": "เชื่อมต่อผู้ให้บริการ"
+      },
+      "searchConsole": {
+        "label": "Search Console · ไม่บังคับ",
+        "tooltip": "Search Console แสดงคำค้นหาที่เว็บไซต์ของคุณติดอันดับอยู่แล้ว นำเข้าฟรีเพื่อรับคำแนะนำคีย์เวิร์ด แต่ตรวจสอบอันดับไม่ได้"
+      },
+      "title": "ข้อมูลอันดับ",
+      "skip": "ข้ามการเชื่อมต่อผู้ให้บริการและเพิ่มคีย์เวิร์ดแบบหยุดชั่วคราว",
+      "skipLabel": "ข้ามไปก่อน",
+      "video": {
+        "dataforseo": {
+          "description": "สร้างบัญชี ค้นหาข้อมูลรับรอง API และยืนยันบัญชีของคุณ",
+          "title": "การตั้งค่าบัญชี DataForSEO"
+        },
+        "serpapi": {
+          "description": "สร้างบัญชีและค้นหาคีย์ API ของคุณ",
+          "title": "การตั้งค่าบัญชี SerpApi"
+        },
+        "watch": "ดูคู่มือการตั้งค่า"
+      },
+      "description": "เลือกแหล่งข้อมูลสำหรับการตรวจสอบอันดับของคุณ เปลี่ยนภายหลังได้ในหน้า \"ผู้ให้บริการ\""
+    },
+    "residency": {
+      "message": "ข้อมูลของคุณถูกจัดเก็บและประมวลผลใน {region}"
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "เปลี่ยนพร็อพเพอร์ตี",
+        "connect": "เชื่อมต่อ",
+        "connecting": "กำลังเชื่อมต่อ...",
+        "loading": "กำลังโหลดพร็อพเพอร์ตี...",
+        "otherAccount": "ใช้บัญชีอื่น",
+        "select": "เลือกพร็อพเพอร์ตี",
+        "useSelected": "ใช้พร็อพเพอร์ตีที่เลือก"
+      },
+      "description": "ฟรี - นำเข้าคำค้นหา คลิก และการแสดงผลจริง ไม่ต้องใช้คีย์ API",
+      "drawer": {
+        "description": "เลือกพร็อพเพอร์ตีที่ส่งกลับมาจากบัญชี Google ที่คุณเชื่อมต่อ",
+        "noProperties": "บัญชีนี้ไม่มีพร็อพเพอร์ตี Search Console ที่ยืนยันแล้ว ยืนยันหนึ่งรายการหรือเชื่อมต่อบัญชี Google อื่น",
+        "property": "พร็อพเพอร์ตี Search Console",
+        "title": "เลือกพร็อพเพอร์ตี Search Console"
+      },
+      "errors": {
+        "connectionFailed": "การเชื่อมต่อ Search Console ล้มเหลว",
+        "propertiesLoad": "โหลดพร็อพเพอร์ตีไม่ได้ ลองอีกครั้งหรือเชื่อมต่อบัญชีใหม่",
+        "reconnect": "เชื่อมต่อบัญชี Google ใหม่เพื่อเปลี่ยนพร็อพเพอร์ตี",
+        "selectionUnavailable": "ไม่สามารถเลือกพร็อพเพอร์ตีได้"
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "เพื่อดูวิธีสร้าง",
+        "before": "ยังไม่ได้ตั้งค่า Search Console OAuth ในอินสแตนซ์นี้ ตั้งค่า",
+        "guide": "คู่มือการตั้งค่า",
+        "guideBefore": "ดู",
+        "message": "ยังไม่ได้กำหนดค่า Search Console OAuth ในอินสแตนซ์นี้ ตั้งค่า <clientId>GOOGLE_CLIENT_ID</clientId> และ <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> ดูวิธีสร้างค่าเหล่านี้ได้ใน<guide>คู่มือการตั้งค่า</guide>"
+      },
+      "status": {
+        "connected": "เชื่อมต่อแล้ว",
+        "ready": "พร้อมเชื่อมต่อ"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "เริ่มตรวจสอบแล้วเปิดแดชบอร์ดของคุณ",
+        "title": "การตรวจสอบครั้งแรก"
+      },
+      "keywords": {
+        "description": "คีย์เวิร์ดและค่าเริ่มต้นการติดตาม",
+        "title": "คีย์เวิร์ด"
+      },
+      "provider": {
+        "description": "การตรวจสอบอันดับและข้อมูลเชิงลึกการค้นหา",
+        "title": "ข้อมูลอันดับ"
+      },
+      "website": {
+        "description": "ชื่อและโดเมน",
+        "title": "เว็บไซต์"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "ยืนยันโดเมน",
+        "description": "ไม่บังคับ - ปลดล็อกการตรวจฟรี"
+      }
+    },
+    "stepper": {
+      "completed": "{title} เสร็จสมบูรณ์แล้ว",
+      "steps": "ขั้นตอนเริ่มต้นใช้งาน",
+      "progress": "ความคืบหน้าของขั้นตอนเริ่มต้นใช้งาน",
+      "stepCount": "ขั้นตอนที่ {currentStep, number} จาก {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "การตั้งค่า",
+      "watchProviderSetup": "ดูวิธีตั้งค่าผู้ให้บริการ",
+      "watchSetup": "ดูวิดีโอการตั้งค่า"
+    },
+    "tracking": {
+      "bothDevices": "เดสก์ท็อป, มือถือ",
+      "depth": "ความลึก SERP",
+      "depthHelp": "ตรวจสอบ {depth, number} ผลลัพธ์แรก อันดับที่ต่ำกว่านั้นจะรายงานว่าไม่พบและไม่ทำให้เกิดการเตือน {visibilityDepth, plural, =0 {} other {เลือก Top # หรือลึกกว่าเพื่ออัปเดตการมองเห็น}}",
+      "depthOption": "Top {depth, number}",
+      "description": "ใช้กับคีย์เวิร์ดเหล่านี้ คุณเปลี่ยนแต่ละคีย์เวิร์ดได้ภายหลัง",
+      "devices": "อุปกรณ์",
+      "frequency": "ความถี่",
+      "moreChecks": "ตำแหน่งที่ตั้งหรืออุปกรณ์ที่มากขึ้นจะทำให้มีการตรวจสอบกับผู้ให้บริการมากขึ้น",
+      "title": "ค่าเริ่มต้นการติดตาม",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "กำลังตรวจสอบเว็บไซต์...",
+      "description": "ป้อนเว็บไซต์ที่คุณต้องการติดตาม",
+      "errors": {
+        "projectLimit": "บัญชีนี้จำกัดที่ {limit, plural, other {# โปรเจกต์}} ลบโปรเจกต์ก่อนสร้างโปรเจกต์ใหม่",
+        "invalid": "ป้อนเว็บไซต์ เช่น example.com",
+        "required": "ป้อนเว็บไซต์ของคุณ",
+        "tooLong": "ป้อน URL เว็บไซต์ที่สั้นกว่านี้",
+        "updateUnavailable": "ไม่สามารถเปลี่ยนแปลงเว็บไซต์ได้ ลองอีกครั้ง"
+      },
+      "label": "เว็บไซต์ของคุณ",
+      "matchingHint": "www และทุกซับโดเมนของโดเมนคุณนับเป็นของคุณ - การจับคู่ถูกกำหนดตายตัวในขณะนี้ และการควบคุมตามขอบเขตอยู่ในแผนงาน",
+      "placeholder": "https://example.com",
+      "projectName": "ชื่อโปรเจกต์: {name}",
+      "projectNameFallback": "เราจะใช้เว็บไซต์เป็นชื่อโปรเจกต์",
+      "saving": "กำลังบันทึกโปรเจกต์...",
+      "trackingStarted": "ติดตาม {domain} ตั้งแต่ {date}",
+      "trackingStartedDescription": "เว็บไซต์นี้มีการตรวจสอบอันดับแล้ว หากต้องการติดตามเว็บไซต์อื่น ให้สร้างโปรเจกต์ใหม่",
+      "title": "เว็บไซต์",
+      "freeCheckHint": "ยืนยันความเป็นเจ้าของโดเมนในขั้นตอนถัดไปเพื่อปลดล็อกการตรวจฟรี 1 ครั้ง สูงสุด 25 คีย์เวิร์ด ($0)"
+    },
+    "verifyDomain": {
+      "title": "ยืนยันความเป็นเจ้าของโดเมน",
+      "optionalBadge": "ไม่บังคับ",
+      "description": "ยืนยันว่าคุณเป็นเจ้าของเว็บไซต์นี้เพื่อปลดล็อกการตรวจอันดับฟรี 1 ครั้งสำหรับสูงสุด 25 คีย์เวิร์ด ($0 หน้า 1) หรือยืนยันภายหลังได้ในการตั้งค่าโปรเจกต์",
+      "verifiedBanner": "ยืนยันโดเมนแล้ว - ปลดล็อกการตรวจฟรีสูงสุด 25 คีย์เวิร์ด ($0) เรียบร้อยแล้ว ดำเนินการต่อเพื่อเพิ่มคีย์เวิร์ด",
+      "gscTitle": "เร็วที่สุด: Google Search Console",
+      "gscDescription": "ยืนยันได้ใน 1 คลิกหากบัญชี Google ของคุณดูแลพร็อพเพอร์ตี้นี้อยู่แล้ว พร้อมคำแนะนำคำค้นหายอดนิยมในขั้นตอนถัดไป",
+      "dnsTitle": "หรือยืนยันด้วยระเบียน DNS TXT",
+      "dnsDescription": "เพิ่มระเบียน TXT 1 รายการที่ผู้ให้บริการ DNS ของคุณแล้วกดตรวจยืนยันที่นี่",
+      "haveOwnKey": "มีคีย์ SERP API ของตัวเองอยู่แล้ว?",
+      "connectOwnKey": "เชื่อมต่อคีย์ API",
+      "skipForNow": "ข้ามไปก่อน",
+      "backToVerifyPrompt": "ต้องการใช้สิทธิ์ตรวจฟรีสูงสุด 25 คีย์เวิร์ด ($0) ก่อนไหม?",
+      "backToVerify": "ยืนยันโดเมนแทน",
+      "freeCheckBadge": "ตรวจฟรี 1 ครั้ง · สูงสุด 25 คีย์เวิร์ด · $0",
+      "gscBadge": "เร็วที่สุด",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "สร้างโปรเจกต์",
+      "description": "ป้อน URL เว็บไซต์ของคุณ — คุณสามารถตั้งค่าส่วนอื่น ๆ ภายหลังในแอปได้",
+      "submit": "สร้างโปรเจกต์",
+      "freeCheckNote": "หลังจากสร้างโปรเจกต์แล้ว ให้ยืนยันโดเมนในหน้าเริ่มต้นใช้งานเพื่อปลดล็อกการตรวจฟรี 1 ครั้ง สูงสุด 25 คีย์เวิร์ด ($0)"
+    }
+  }
+}

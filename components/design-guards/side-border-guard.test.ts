@@ -28,6 +28,17 @@ type Separator = { path: string; token: string; reason: string; count?: number }
 // Test files contain assertions/negative fixtures, so only production and stories are scanned.
 const separators: Separator[] = [
   {
+    path: "components/admin/AdminInstanceUsage.tsx",
+    token: "border-r",
+    count: 3,
+    reason: "Adjacent usage metric columns share one divider; the outer edge is clipped.",
+  },
+  {
+    path: "components/admin/AdminPrimitives.tsx",
+    token: "border-r",
+    reason: "Adjacent rank-window metric cells share one divider; the outer edge is clipped.",
+  },
+  {
     path: "app/(regional)/(auth)/login/page.tsx",
     token: "border-r",
     reason: "Auth illustration/form divider.",

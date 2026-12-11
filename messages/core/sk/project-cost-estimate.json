@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Spotreba nedostupná",
+      "headerUsageUnknown": "Spotreba neznáma",
+      "headerCapTooltip": "Otvor sekciu „Spotreba“, kde nájdeš limity a detaily poskytovateľov.",
+      "headerNoCap": "Bez rozpočtu · Nastaviť",
+      "headerNoCapAria": "Bez rozpočtu, nastav ho",
+      "headerUsed": "Využité: {percent} %",
+      "headerAtLeastUsed": "Využité najmenej {percent} %",
+      "headerUnderOne": "Využité menej než 1 %",
+      "headerAtLeastUnderOne": "Aspoň nejaká spotreba",
+      "headerExceeded": "Rozpočet prekročený",
+      "headerUsageAria": "Spotreba rozpočtu: {status}. Zobraziť detaily",
+      "headerNoLimit": "Bez limitu",
+      "headerWarning": "Upozornenie na rozpočet",
+      "headerDetailsTitle": "Výdavky projektu",
+      "headerCredits": "Kredity",
+      "headerOwnKeys": "Tvoje kľúče",
+      "headerProject": "Rozpočet projektu",
+      "headerPartialDetail": "Časť spotreby nie je potvrdená.",
+      "headerReviewRequired": "Spotreba vyžaduje kontrolu"
+    },
+    "status": {
+      "unavailable": "Odhad nie je dostupný.",
+      "retry": "Skúsiť znova",
+      "updating": "Aktualizuje sa odhad..."
+    },
+    "spendInfo": {
+      "aria": "O výdavkoch u poskytovateľov",
+      "description": "Tvoj mesačný limit poskytovateľa a aktuálna spotreba.",
+      "session": "{spent} v tejto relácii",
+      "details": "Detaily",
+      "setBudget": "Nastaviť rozpočet"
+    }
+  }
+}

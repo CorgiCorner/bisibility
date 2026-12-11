@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Utilizzo non disponibile",
+      "headerUsageUnknown": "Utilizzo sconosciuto",
+      "headerCapTooltip": "Apri Utilizzo per i limiti dei provider e i dettagli.",
+      "headerNoCap": "Nessun budget · Impostane uno",
+      "headerNoCapAria": "Nessun budget, impostane uno",
+      "headerUsed": "{percent}% usato",
+      "headerAtLeastUsed": "Almeno il {percent}% utilizzato",
+      "headerUnderOne": "Meno dell’1% usato",
+      "headerAtLeastUnderOne": "Utilizzo minimo rilevato",
+      "headerExceeded": "Budget superato",
+      "headerUsageAria": "Utilizzo del budget: {status}. Vedi i dettagli",
+      "headerNoLimit": "Nessun limite",
+      "headerWarning": "Avviso di budget",
+      "headerDetailsTitle": "Spesa del progetto",
+      "headerCredits": "Crediti",
+      "headerOwnKeys": "Le tue chiavi",
+      "headerProject": "Budget del progetto",
+      "headerPartialDetail": "Parte dell’utilizzo non è confermata.",
+      "headerReviewRequired": "Utilizzo da controllare"
+    },
+    "status": {
+      "unavailable": "Stima non disponibile.",
+      "retry": "Riprova",
+      "updating": "Aggiornamento della stima..."
+    },
+    "spendInfo": {
+      "aria": "Informazioni sulla spesa dei provider",
+      "description": "Il tuo limite mensile dei provider e l’utilizzo attuale.",
+      "session": "{spent} in questa sessione",
+      "details": "Dettagli",
+      "setBudget": "Imposta budget"
+    }
+  }
+}

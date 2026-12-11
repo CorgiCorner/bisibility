@@ -40,7 +40,7 @@ export async function probeProviderConnection({
 }): Promise<ProviderProbeResult> {
   if (provider.kind === "model")
     return probeModelProviderConnection(provider.id, credentials, projectId);
-  await assertRequestAccess(projectId);
+  await assertRequestAccess(projectId, { provider: provider.id });
   const credentialError = providerCredentialRequirementMessage(provider, credentials);
   if (credentialError) {
     throw new Error(credentialError);
@@ -79,7 +79,7 @@ export async function verifyProviderConnectionBeforeSave({
   analytics?: { actorId?: string | null; trigger?: "manual" | "api" | "unknown" };
 }) {
   if (hasStoredCredentials && !hasCredentials(credentials)) {
-    await assertRequestAccess(projectId);
+    await assertRequestAccess(projectId, { provider: provider.id });
     return;
   }
 

@@ -48,3 +48,34 @@ it("keeps a 1 hour to 30 day range and leaves option checks to the app schema", 
     await db.close();
   }
 });
+
+it("creates provider_lookup_cache with unique keys, nullable shared projectId, and cascade delete", async () => {
+  const db = new PGlite();
+  try {
+    await db.exec(
+      "CREATE TABLE projects (id TEXT PRIMARY KEY); INSERT INTO projects VALUES ('prj_1');",
+    );
+    await db.exec(
+      await readFile(
+        "prisma/migrations/20261209213000_provider_lookup_cache/migration.sql",
+        "utf8",
+      ),
+    );
+    await db.exec(`
+      INSERT INTO provider_lookup_cache (id, key, "projectId", module, value, "expiresAt")
+      VALUES ('row_1', 'kr:v2:prj_1:k', 'prj_1', 'keyword_research', '{"ok":true}', NOW() + INTERVAL '1 hour'),
+             ('row_2', 'ai:prompt-research-v2:hash', NULL, 'prompt_research_shared', '{"ok":true}', NOW() + INTERVAL '1 hour');
+    `);
+    await expect(
+      db.exec(`
+        INSERT INTO provider_lookup_cache (id, key, "projectId", module, value, "expiresAt")
+        VALUES ('row_dup', 'kr:v2:prj_1:k', 'prj_1', 'keyword_research', '{}', NOW() + INTERVAL '1 hour');
+      `),
+    ).rejects.toThrow();
+    await db.exec("DELETE FROM projects WHERE id = 'prj_1';");
+    const remaining = await db.query('SELECT id, "projectId" FROM provider_lookup_cache');
+    expect(remaining.rows).toEqual([{ id: "row_2", projectId: null }]);
+  } finally {
+    await db.close();
+  }
+});

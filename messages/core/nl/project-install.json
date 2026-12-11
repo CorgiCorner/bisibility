@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-agents",
+      "description": "Kies je tool, kopieer één commando en plak het in je terminal. Daarmee ben je klaar.",
+      "copyCommand": "{agent}-commando kopiëren",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Voer daarna /mcp uit in Claude Code om in te loggen."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex logt in via dezelfde OAuth-flow."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "editor",
+        "note": "Settings, MCP, en plak het daarna in mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "App",
+        "note": "Open ChatGPT Plugins, kies + en daarna Add custom MCP server. Gebruik de MCP-URL en OAuth.",
+        "caveat": "Toegang hangt af van het beleid van je werkruimte. Deze bisibility-verbinding vraagt alleen-lezen toegang."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Assistent",
+        "note": "Plak dit in een Grok Bot-chat, bevestig het toevoegen van de aangepaste MCP-server en log daarna in via de verbindingskaart. Het toestemmingsscherm van bisibility kan de client Cursor noemen en melden dat deze automatisch is geregistreerd; dat is normaal bij Grok Bot.",
+        "caveat": "Betaalde bewerkingen zoals positiechecks en backlinkanalyse zijn schrijftools en brengen kosten in rekening via de betaalbron van je project. Vraag de bot om de kosten te bevestigen voordat je ze uitvoert."
+      },
+      "claude-desktop": {
+        "label": "Claude (web en desktop)",
+        "hint": "connector",
+        "note": "Customize, Connectors, Add custom connector, plak daarna de URL en keur het inloggen goed.",
+        "caveat": "Claude stelt elke tool beschikbaar. De eerste keer vraagt Claude vóór elke schrijftool om toestemming; gebruik Allow always alleen voor tools die je zonder toezicht wilt laten draaien. Research voert tools uit zonder te vragen, dus schakel schrijftools daar uit."
+      },
+      "other": {
+        "label": "Elke MCP-client",
+        "hint": "handmatig",
+        "note": "Streamable HTTP met inloggen via OAuth. Geen sleutel in de URL."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-endpoint",
+      "description": "Gebruik je een tool die niet in de lijst staat? Plak dit adres in die tool en log in met je bisibility-account.",
+      "copy": "MCP-URL kopiëren",
+      "selfHosted": "zelf hosten? gebruik dan je eigen adres: '<your-instance>'/api/mcp",
+      "toolScope": "Aantal tools gemarkeerd als alleen-lezen: {readOnly} van {total}. Clients en goedgekeurde scopes kunnen de beschikbaarheid van tools beperken. Betaalde bewerkingen zoals positiechecks en backlinkanalyse zijn schrijftools. Opgeslagen rapporten en kostenramingen zijn alleen-lezen."
+    },
+    "apiKey": {
+      "heading": "API-sleutel",
+      "scope": "scope: {scope}",
+      "scopeRead": "Alleen lezen",
+      "scopeWrite": "Lezen en schrijven",
+      "scopeAdmin": "Volledige toegang",
+      "description": "Gebruik dit als iets zonder jou moet draaien, zoals een nachtscript.{created, select, none {} other { {created}.}}",
+      "created": "Aangemaakt {date}",
+      "manage": "Beheren in Instellingen, Ontwikkelaars",
+      "none": "Nog geen API-sleutel. Projectbeheerders kunnen er een aanmaken via Instellingen → Ontwikkelaars.",
+      "copyCurl": "curl-voorbeeld kopiëren"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "gepland",
+      "description": "Installeert alle Bisibility-skills voor Claude Code, Codex, Cursor en andere Agent Skills-clients.",
+      "footer": "Kopieer de opdracht voor één skill, of download een archief als dat in de lijst staat.",
+      "copyCommand": "Installatieopdracht kopiëren",
+      "copySkill": "Installatieopdracht voor {skill} kopiëren",
+      "archiveDownload": "Archief downloaden",
+      "keyword-import": "In bulk toevoegen en ontdubbelen",
+      "provider-setup": "Koppelen, sleutels controleren",
+      "weekly-report": "Overzicht van bewegingen",
+      "keyword-clustering": "Groeperen op intentie",
+      "seo-audit": "SEO-fixes op volgorde van prioriteit",
+      "availableCount": "{count, plural, one {# beschikbaar} other {# beschikbaar}}",
+      "domain-onboarding": "Eerste domein instellen",
+      "bisibility": "De juiste skill vinden",
+      "ai-visibility-audit": "Merkzichtbaarheid controleren",
+      "keyword-opportunity-research": "Zoekwoordkansen vinden",
+      "rank-tracking-report": "Positiewijzigingen bekijken",
+      "alert-triage": "Positiealerts onderzoeken",
+      "backlink-profile-analysis": "Backlinkkwaliteit beoordelen",
+      "team-api-governance": "API-toegang van het team beheren",
+      "self-host-health": "Status van de instantie controleren",
+      "competitor-analysis": "Prestaties van concurrenten vergelijken",
+      "competitive-landscape": "De concurrentie in kaart brengen",
+      "ai-prompt-research": "Vragen kiezen om te volgen",
+      "local-seo": "Lokale kaartzichtbaarheid bekijken",
+      "project-setup": "Projectcontext en tracking opslaan",
+      "seo-coach": "Volgende SEO-skill kiezen",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-zichtbaarheid",
+        "setup-admin": "Configuratie en beheer"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Icoon-URL kopiëren",
+      "description": "Gebruik dit icoon wanneer je bisibility toevoegt als aangepaste MCP-app.",
+      "download": "PNG downloaden",
+      "heading": "MCP-appicoon",
+      "imageAlt": "bisibility-appicoon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# bytes}}) · onder 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "ChatGPT-MCP-URL kopiëren",
+        "description": "Maak de plug-in aan met de MCP-URL hieronder, kies OAuth en log in bij bisibility. Installeer de plug-in die je dan krijgt.",
+        "title": "2. bisibility toevoegen"
+      },
+      "description": "Koppel bisibility aan ChatGPT.",
+      "developerMode": {
+        "description": "Open ChatGPT Plugins. Je werkruimte moet aangepaste MCP-servers toestaan.",
+        "title": "1. Plugins openen"
+      },
+      "dismiss": "„Zo begin je” verbergen",
+      "firstChat": {
+        "description": "Typ @ in een nieuwe chat en selecteer bisibility. Probeer: „{prompt}”",
+        "prompt": {
+          "withChecks": "Welke zoekwoorden hebben deze week posities verloren?",
+          "withoutChecks": "Welke projecten en zoekwoorden kan ik bekijken?"
+        },
+        "title": "3. Een gesprek starten"
+      },
+      "guideLink": "Installatiegids voor ChatGPT",
+      "heading": "Zo begin je",
+      "note": "Mogelijk moet de beheerder van je werkruimte aangepaste MCP-servers toestaan.",
+      "show": "„Zo begin je” tonen",
+      "clientSwitcher": "AI-assistent",
+      "accessTitle": "Alleen-lezen toegang",
+      "accessDescription": "Deze ChatGPT-verbinding kan project- en positiegegevens lezen. Die kan geen projecten wijzigen of verwijderen, geen leden beheren en geen API-sleutels aanmaken.",
+      "claude": {
+        "description": "Koppel bisibility aan Claude.",
+        "accessTitle": "Lees- en schrijftoegang",
+        "accessDescription": "Claude kan gegevens lezen en beschikbare schrijftools gebruiken, binnen de scopes die je goedkeurt en binnen je bestaande projectrechten.",
+        "developerMode": {
+          "title": "1. Connectors openen",
+          "description": "Open in Claude Settings → Connectors en kies Add custom connector."
+        },
+        "addApp": {
+          "title": "2. bisibility toevoegen",
+          "description": "Geef de connector de naam bisibility en plak de MCP-URL hieronder. Voeg de connector toe, kies daarna Connect en log in bij bisibility om de toegang te beoordelen.",
+          "copyMcpUrl": "Claude-MCP-URL kopiëren"
+        },
+        "firstChat": {
+          "description": "Open in een nieuwe chat het +-menu, kies Connectors en schakel bisibility in. Probeer: „{prompt}”"
+        },
+        "note": "Mogelijk moet de beheerder van je werkruimte aangepaste connectors toevoegen of inschakelen.",
+        "guideLink": "Installatiegids voor Claude"
+      }
+    }
+  }
+}

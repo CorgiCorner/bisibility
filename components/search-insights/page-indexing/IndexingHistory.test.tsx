@@ -107,7 +107,7 @@ it("does not turn a failure history row into a Google transition", () => {
 it("exposes dates and state counts without relying on color", () => {
   view(<IndexingHistoryStrip detail={drawerToday} />);
   expect(screen.getByRole("img")).toHaveAccessibleName(
-    "Jul 27, 2026 to Oct 24, 2026: 1 indexed days, 0 not indexed days, 89 not checked days.",
+    "Jul 27, 2026 to Oct 24, 2026: 1 indexed day, 0 not indexed days, 89 not checked days.",
   );
 });
 it("shows on-demand provenance for a single manual inspection", () => {

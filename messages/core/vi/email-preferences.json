@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Tùy chọn email"
+    },
+    "page": {
+      "back": "Quay lại bisibility",
+      "docsLink": "Vẫn gặp khó khăn? Đọc tài liệu",
+      "invalidDescription": "Không thể xác minh liên kết. Hãy trả lời email và chúng tôi sẽ cập nhật tùy chọn cho bạn.",
+      "invalidTitle": "Liên kết hủy đăng ký này không hợp lệ",
+      "kicker": "TÙY CHỌN EMAIL",
+      "successDescription": "Chúng tôi sẽ không gửi cho bạn email chào mừng tiếp theo hay các email tiếp thị khác. Email về tài khoản và dịch vụ không bị ảnh hưởng.",
+      "successTitle": "Bạn đã hủy đăng ký",
+      "validDescription": "Bạn sẽ ngừng nhận email hỏi thăm từ người sáng lập và các email tiếp thị khác. Email về tài khoản và dịch vụ vẫn được gửi.",
+      "validTitle": "Ngừng nhận email hỏi thăm từ người sáng lập?",
+      "notificationTitle": "Ngừng nhận các email dự án này?",
+      "notificationDescription": "Bạn sẽ ngừng nhận loại email này cho dự án này. Các tùy chọn email khác được giữ nguyên.",
+      "notificationSuccess": "Bạn sẽ không còn nhận loại email này cho dự án này."
+    },
+    "button": {
+      "error": "Chúng tôi không thể cập nhật tùy chọn của bạn. Vui lòng thử lại.",
+      "idle": "Hủy đăng ký",
+      "pending": "Đang cập nhật..."
+    }
+  }
+}

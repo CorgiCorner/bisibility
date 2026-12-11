@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Tüm çalıştırmalar",
+      "alphabeticalByKeyword": "Anahtar kelimeye göre alfabetik.",
+      "alphabetical": "Alfabetik",
+      "allTargets": "Tümü",
+      "api": "API",
+      "archived": "Arşivlendi",
+      "cancel": "İptal",
+      "cancelling": "İptal ediliyor",
+      "cancelRun": "Çalıştırmayı iptal et",
+      "copyParentRunId": "Üst çalıştırma kimliğini kopyala",
+      "copyRunId": "Çalıştırma kimliğini kopyala: {id}",
+      "cost": "Maliyet",
+      "duration": "Süre",
+      "emptyDescription": "Bir çalıştırma elle, bir zamanlamadan veya API üzerinden başladığında burada görünür.",
+      "emptyTitle": "Henüz çalıştırma yok",
+      "firstCheck": "İlk kontrol {relative}",
+      "firstCheckIn": "İlk kontrole kalan",
+      "filterTargets": "Hedefleri filtrele",
+      "from": "kaynak",
+      "history": "Geçmiş",
+      "inProgress": "Sürüyor",
+      "keepRun": "Çalıştırmaya devam et",
+      "keyword": "Anahtar kelime",
+      "launchedBy": "Başlatan",
+      "loadMore": "Daha fazla yükle",
+      "loadTwentyMore": "20 tane daha yükle",
+      "loadingTargets": "Diğer hedefler yüklenemedi. Yeniden deneyin.",
+      "manualRun": "Manuel çalıştırma",
+      "manageSchedules": "Zamanlamaları yönet",
+      "newRunsWhileReading": "{count, plural, one {Siz incelerken # çalıştırma başladı} other {Siz incelerken # çalıştırma başladı}}",
+      "newestFirst": "Önce en yeni",
+      "newestFirstActive": "Bu çalıştırma etkinken önce en yeni.",
+      "nextCheck": "Sonraki kontrol {relative}",
+      "nextSevenDays": "Önümüzdeki 7 gün · önce en yakın tarih",
+      "noScheduledRuns": "Önümüzdeki 7 günde zamanlanmış çalıştırma yok.",
+      "notStarted": "Başlamadı",
+      "nothingBilled": "ücret yok",
+      "nothingSent": "Hiçbir şey gönderilmedi.",
+      "planned": "Planlandı",
+      "plannedRun": "Planlanan çalıştırma",
+      "plannedRunCount": "{count, plural, one {# planlanan çalıştırma} other {# planlanan çalıştırma}}",
+      "progress": "İlerleme",
+      "progressAria": "Çalıştırma ilerlemesi: {progress}",
+      "provider": "Sağlayıcı",
+      "aTeamMember": "bir ekip üyesi",
+      "durationMinutes": "{count, plural, one {# dk} other {# dk}}",
+      "durationSeconds": "{count, plural, one {# sn} other {# sn}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} sn} other {{minutes, number} dk {seconds, number} sn}}} other {# sa {minutes, number} dk {seconds, number} sn}}",
+      "keywordsAndTargets": "{keywords, plural, one {# anahtar kelime} other {# anahtar kelime}} · {targets, plural, one {# hedef} other {# hedef}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# anahtar kelime} other {# anahtar kelime}} / {targets, plural, one {# hedef} other {# hedef}}",
+      "relative": {
+        "days": "{count, number} gün sonra",
+        "dueNow": "zamanı geldi",
+        "hours": "{count, number} sa sonra",
+        "minutes": "{count, number} dk sonra",
+        "notScheduled": "Zamanlanmadı",
+        "shortDays": "{count, number} gün",
+        "shortHours": "{count, number} sa",
+        "shortMinutes": "{count, number} dk"
+      },
+      "selectionKinds": {
+        "all": "Tüm takip edilen anahtar kelimeler",
+        "filter": "Filtrelenmiş anahtar kelimeler",
+        "legacy_schedule": "Zamanlanmış anahtar kelimeler",
+        "rerun": "Yeniden çalıştırma seçimi",
+        "retry_failed": "Başarısız hedefler",
+        "scheduled_due": "Zamanı gelen zamanlama öğeleri",
+        "selected": "Seçili anahtar kelimeler",
+        "single": "Tek anahtar kelime"
+      },
+      "remaining": "Kalan",
+      "retry": "Yeniden dene",
+      "retryDeferred": "Ertelenen {count, number} {count, plural, one {hedefi} other {hedefi}} yeniden dene",
+      "retryFailed": "Başarısız {count, number} {count, plural, one {hedefi} other {hedefi}} yeniden dene",
+      "retryRun": "Çalıştırmayı yeniden dene",
+      "retryNow": "Şimdi yeniden dene",
+      "run": "Çalıştırma",
+      "runCount": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
+      "runCounters": "Çalıştırma sayaçları",
+      "runInProgress": "Çalıştırma sürüyor",
+      "runNotices": "Çalıştırma bildirimleri",
+      "runOptions": "Çalıştırma seçenekleri",
+      "runScope": "Çalıştırma kapsamı",
+      "runTargetFilters": "Hedefleri filtrele",
+      "runTargets": "Bu çalıştırmadaki hedefler",
+      "runs": "Çalıştırmalar",
+      "runsCouldNotLoad": "Çalıştırmalar yüklenemedi. Yeniden deneyin.",
+      "runsRefreshFailed": "Biten çalıştırmalar yenilenemedi. Yeniden deneyin.",
+      "scheduled": "Zamanlanmış",
+      "scheduleActor": "Zamanlama",
+      "scheduledRun": "Zamanlanmış çalıştırma",
+      "selection": "Seçim",
+      "show": "Göster",
+      "showingMore": "{count, number} öğe gösteriliyor - devamı var",
+      "skipOnce": "Bir kez atla",
+      "skipped": "Atlandı",
+      "startRun": "Şimdi çalıştır",
+      "started": "Başladı",
+      "status": "Durum",
+      "target": "{count, plural, one {# hedef} other {# hedef}}",
+      "targets": "{count, plural, one {# hedef} other {# hedef}}",
+      "targetsInRun": "Bu çalıştırmadaki hedefler",
+      "unavailable": "-",
+      "unknownDate": "bilinmeyen bir tarih",
+      "updateFailed": "Çalıştırma güncellenemedi. Yeniden deneyin.",
+      "you": "Siz",
+      "actions": {
+        "editBudget": "Bütçeyi düzenle",
+        "connectionSettings": "Bağlantı ayarları",
+        "workerStatus": "İşleyici durumu",
+        "reviewUsage": "Kullanımı incele"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Bu ay bildirilen sağlayıcı maliyeti (UTC): {spent}. Aylık proje bütçe sınırı: {cap}. } other {}}Güncel sınırlar ve çözülmemiş kullanım kaydı için kullanımı inceleyin.",
+        "budgetReached": "Bütçeye ulaşıldı",
+        "guidance": "Engellenen çalıştırma yönlendirmesi",
+        "keywordArchived": "Anahtar kelime arşivlendi",
+        "keywordArchivedDescription": "Bu anahtar kelime kontrol başlamadan arşivlendi, bu yüzden ücret oluşmadan durduruldu.",
+        "locationLanguageUnavailable": "Katalog dışı dil ve konum çifti",
+        "marketInactive": "Pazar etkin değil",
+        "marketInactiveDescription": "Bu anahtar kelimenin pazarı duraklatıldı, bu yüzden kontrol ücret oluşmadan durduruldu.",
+        "noProvider": "Çalışan sağlayıcı yok",
+        "noProviderDescription": "Bu çalıştırmayı başlatmak için “Sağlayıcılar” bölümünde seçili veri kaynağını inceleyin.",
+        "providerUnavailable": "Sağlayıcı kullanılamıyor",
+        "providerUnavailableDescription": "Sağlayıcıya şu anda ulaşılamıyor. Yeniden bağlanınca çalıştırma kendiliğinden başlar.",
+        "targetPaused": "Duraklatılmış hedef - yeniden etkinleştirdiğinizde devam eder",
+        "waiting": "Başlamak için bekliyor",
+        "waitingDescription": "Bu çalıştırmanın başlamasını neyin engellediğini inceleyin.",
+        "workerCloudDescription": "Arka plan işleyicisine şu anda ulaşılamıyor. Yeniden bağlanınca çalıştırma kendiliğinden başlar.",
+        "workerSelfHostDescription": "Arka plan işleyicisi çalışmıyor. Yeniden başlatın; çalıştırma kendiliğinden başlar.",
+        "workerWaiting": "Arka plan işleyicisi bekleniyor",
+        "reviewUsage": "Bütçeyi ve kullanımı incele",
+        "reviewUsageDescription": "Bu çalıştırma engellendi. Yeniden denemeden önce kullanımı ve çözülmemiş kullanım kaydını inceleyin. Aylık sıfırlama sorunu çözmeyebilir.",
+        "usageUnconfirmed": "Kullanımın doğrulanması gerekiyor",
+        "usageUnconfirmedDescription": "Önceki kullanım doğrulanmadı. Yeniden denemeden önce kullanımı inceleyin.",
+        "planRequired": "Engellendi: plan gerekli",
+        "verifyProvider": "Engellendi: sağlayıcıyı doğrulayın",
+        "reason": "Engellendi: {reason}"
+      },
+      "cancelDialog": {
+        "body": "İptal yalnızca bu çalıştırmayı etkiler. Zamanlamayı değiştirmez ve tamamlanan sonuçları kaldırmaz.",
+        "completedKept": "Tamamlanan hedefler ve sonuçları korunur.",
+        "outcome": "İptal sonucu",
+        "providerFinishes": "Sağlayıcıya ulaşmış hedefler tamamlanır ve ücretlendirilir.",
+        "stateLine": "{count, plural, one {# hedef hâlâ sağlayıcıda olabilir.} other {# hedef hâlâ sağlayıcıda olabilir.}}",
+        "title": "Bu çalıştırma iptal edilsin mi?",
+        "unsentStop": "Henüz gönderilmemiş hedefler hemen durur."
+      },
+      "counters": {
+        "cancelledNote": "gönderilmeden durduruldu",
+        "completedNote": "kontroller tamamlandı",
+        "deferredNote": "sonraki çalıştırmada yeniden denenir",
+        "failedNote": "pozisyon yazılmadı",
+        "notTerminal": "bekliyor veya çalışıyor",
+        "skippedBeforeStart": "{count, plural, one {# kontrol başlamadan atlandı} other {# kontrol başlamadan atlandı}}",
+        "showReviewTargets": "{count, plural, one {İnceleme gerektiren # hedefi göster} other {İnceleme gerektiren # hedefi göster}}",
+        "unconfirmedTargets": "{count, plural, one {# doğrulanmamış hedef} other {# doğrulanmamış hedef}}",
+        "checkedRanked": "{checked, number} hedef kontrol edildi, {ranked, number} hedef sıralama aldı"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Bu kontrol için fiyat belirlenmeden bütçe sınırına ulaşıldı.",
+          "label": "Bütçeye ulaşıldı"
+        },
+        "budget_missing": {
+          "detail": "Bu proje için aylık bütçe yapılandırılmadı.",
+          "label": "Bütçe eksik"
+        },
+        "credentials_unavailable": {
+          "detail": "Bu kontrol için sağlayıcı kimlik bilgileri kullanılamıyor.",
+          "label": "Kimlik bilgileri kullanılamıyor"
+        },
+        "credits_exhausted": {
+          "detail": "Ödeme bakiyesi bu kontrol çalıştırılmadan önce tükendi.",
+          "label": "Kredi tükendi"
+        },
+        "dispatcher_disabled": {
+          "detail": "Bu kurulumda sıralama kontrolü dağıtıcısı kapalı.",
+          "label": "Dağıtıcı kapalı"
+        },
+        "keyword_archived": {
+          "detail": "Anahtar kelime bu kontrol başlayamadan arşivlendi.",
+          "label": "Anahtar kelime arşivlendi"
+        },
+        "market_inactive": {
+          "detail": "Bu anahtar kelimenin pazarı artık etkin değil.",
+          "label": "Etkin olmayan pazar"
+        },
+        "migration_hold": {
+          "detail": "Bu proje taşıma bekletmesindeyken kontroller duraklatılır.",
+          "label": "Taşıma bekletmesi"
+        },
+        "no_provider": {
+          "detail": "Bu kontrol için kullanılabilir sağlayıcı yoktu.",
+          "label": "Sağlayıcı yok"
+        },
+        "openIntegrations": "Sağlayıcıları aç",
+        "primary_provider_not_dataforseo": {
+          "detail": "Kuyruğa alınan zamanlanmış kontroller yalnızca DataForSEO birincil sağlayıcı olduğunda çalıştırılır.",
+          "label": "Kuyruk kontrolleri için DataForSEO gerekir"
+        },
+        "project_ineligible": {
+          "detail": "Bu proje zamanlanmış sıralama kontrollerine uygun değil.",
+          "label": "Proje kontrol çalıştıramaz"
+        },
+        "provider_account_blocked": {
+          "detail": "Sağlayıcı hesabında işlem gerektiği için bu kontrol gönderilmedi.",
+          "label": "Sağlayıcı hesabında işlem gerekiyor"
+        },
+        "project_read_only": {
+          "detail": "Bu proje salt okunur olduğu için kontrol ertelendi.",
+          "label": "Proje salt okunur"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Bu kurulumda zamanlanmış DataForSEO kontrolleri kapalı.",
+          "label": "Zamanlanmış kontroller kapalı"
+        },
+        "queued_submission_disabled": {
+          "detail": "Geçerli zamanlayıcı modunda kuyruğa alınan sıralama kontrolü gönderimi kapalı.",
+          "label": "Gönderim kapalı"
+        },
+        "quote_unavailable": {
+          "detail": "Sağlayıcı fiyatı kullanılamadı. Bu hedef sonraki çalıştırmada yeniden denenir.",
+          "label": "Fiyat kullanılamıyor"
+        },
+        "rate_limited": {
+          "detail": "Sağlayıcı hız sınırı bu kontrolü sonraki çalıştırmaya erteledi.",
+          "label": "Hız sınırında"
+        },
+        "reviewBudget": "Bütçeyi incele",
+        "schedule_ineligible": {
+          "detail": "Bu anahtar kelimenin zamanlaması artık otomatik kontrole izin vermiyor.",
+          "label": "Zamanlama otomatik değil"
+        },
+        "unknown": {
+          "detail": "Bu kontrol ertelendi ve sonraki çalıştırmada yeniden denenecek.",
+          "label": "Ertelendi"
+        },
+        "usage_unconfirmed": {
+          "detail": "Sağlayıcı kullanımı tam olarak doğrulanmadığından bu kontrol ertelendi.",
+          "label": "Kullanım doğrulanmadı"
+        }
+      },
+      "facts": {
+        "actual": "gerçekleşen",
+        "blockedSince": "Engel başlangıcı",
+        "chosenAtLaunch": "başlangıçta seçildi",
+        "cost": "Maliyet",
+        "deferredBeforeProvider": "sağlayıcı seçilmeden ertelendi",
+        "elapsed": "Geçen süre",
+        "estimated": "Tahmini maliyet",
+        "estimate": "tahmini",
+        "estimateWithCost": "tahmini {cost}",
+        "finished": "Bitti: {time}",
+        "firstCheck": "İlk kontrole kalan",
+        "noRateYet": "henüz birim fiyat yok",
+        "notChosen": "seçilmedi",
+        "notChosenYet": "henüz seçilmedi",
+        "notFinished": "Bitmedi",
+        "nothingBilled": "ücret yok",
+        "scheduledOccurrence": "zamanlanmış çalıştırma",
+        "selection": "Seçim",
+        "setWhenPlanned": "planlanınca belirlenir",
+        "spreadAcrossDay": "güne yayılır",
+        "spreadAcrossInterval": "aralığa yayılır",
+        "spent": "Şimdiye kadarki harcama",
+        "started": "Başladı: {time}",
+        "startsAtScheduledTime": "zamanlanan saatte başlar",
+        "startsIn": "Başlamasına kalan",
+        "startsWithinMinutes": "zamanlanan saatten en fazla {count, number} dk farkla başlar",
+        "waitingToStart": "Başlamak için bekliyor",
+        "waitingForWorker": "İşleyici bekleniyor",
+        "executedBy": "Yürüten sağlayıcı"
+      },
+      "filters": {
+        "all": "Tümü",
+        "targets": "{count, plural, one {# hedef} other {# hedef}}"
+      },
+      "notices": {
+        "budgetReached": "Bütçeye ulaşıldığı için hedefler duraklatıldı.",
+        "checksRunning": "Sıralama hedefleri çalışıyor.",
+        "dismiss": "Kapat",
+        "dismissAria": "Bu bildirimi kapat",
+        "editBudget": "Bütçeyi düzenle",
+        "failedTargets": "{count, plural, one {Son 24 saatte # hedef başarısız oldu.} other {Son 24 saatte # hedef başarısız oldu.}}",
+        "keywordDetail": "Sıralama verileri, çalışan hedefler bitince görünür.",
+        "resume": "Hedefleri devam ettirmek için bütçeyi düzenleyin.",
+        "retry": "Yeniden dene",
+        "retryAria": "Başarısız hedefleri yeniden dene",
+        "viewRuns": "Çalıştırmaları görüntüle"
+      },
+      "plannedSection": {
+        "budgetReached": "Bütçeye ulaşıldığı için hedefler duraklatıldı.",
+        "editBudget": "Bütçeyi düzenle",
+        "runNow": "Şimdi çalıştır",
+        "running": "Çalışıyor",
+        "scheduled": "Zamanlanmış"
+      },
+      "summary": {
+        "matched": "Seçilen {total, number} hedeften {started, number} tanesi başladı",
+        "processed": "{total, number} hedeften {processed, number} tanesi işlendi",
+        "selected": "{count, plural, one {# hedef seçildi} other {# hedef seçildi}}",
+        "skippedBy": "{name} tarafından atlandı · {date}",
+        "skippedExplanation": "Atlanan hedefler sağlayıcıya hiç ulaşmaz ve ücret oluşturmaz.",
+        "resultNotConfirmed": "Sonuç doğrulanmadı",
+        "viewCheckLog": "Kontrol günlüğünü görüntüle",
+        "unconfirmedPosition": "Etkilenen kontroller için doğrulanmış pozisyon kaydedilmedi. Yeni bir pozisyon aramak için ayrı bir kontrol gerekir.",
+        "unconfirmedResults": "{count, plural, one {Bir kontrol için sağlayıcının sonucunu doğrulayamadık. Mükerrer kullanımı önlemek için kontrol yeniden denenmedi.} other {Birden fazla kontrol için sağlayıcının sonuçlarını doğrulayamadık. Mükerrer kullanımı önlemek için bu kontroller yeniden denenmedi.}}"
+      },
+      "table": {
+        "actual": "gerçekleşen",
+        "archived": "Arşivlendi",
+        "cost": "Maliyet",
+        "device": "Cihaz",
+        "keyword": "Anahtar kelime",
+        "market": "Pazar",
+        "next": "Sonraki",
+        "perRun": "çalıştırma başına",
+        "position": "Pozisyon",
+        "progress": "İlerleme",
+        "progressValue": "{processed, number} / {total, number} hedef",
+        "run": "Çalıştırma",
+        "scheduledBy": "{name} tarafından atlandı · hiç gönderilmedi",
+        "selection": "Seçim",
+        "started": "Başladı",
+        "status": "Durum"
+      },
+      "targetPresentation": {
+        "note": "Not",
+        "providerAuth": "Sağlayıcı bağlantısını kimlik bilgilerinizle yeniden kurmanız gerekiyor.",
+        "providerBilling": "Bu kontrolün çalışması için sağlayıcı hesabında bakiye gerekir.",
+        "providerRateLimited": "Sağlayıcı geçici olarak hız sınırında.",
+        "providerRestricted": "Sağlayıcı bu hesabı kısıtladı.",
+        "providerTransient": "Sağlayıcı geçici olarak kullanılamıyor.",
+        "providerUnknown": "Sağlayıcı bu kontrolü tamamlayamadı.",
+        "skippedBeforeStart": "Başlamadan atlandı",
+        "sendUnconfirmed": "Mükerrer kullanımı önlemek için yeniden deneme yok.",
+        "stoppedAfterStart": "Başladıktan sonra durduruldu",
+        "providerCapacityUnavailable": "Bu sağlayıcı için kontroller geçici olarak kullanılamıyor. Sizden ücret alınmadı. Daha sonra yeniden deneyin veya kendi sağlayıcı anahtarlarınızı bağlayın.",
+        "costNotRecorded": "Maliyet kaydedilmedi",
+        "scheduleChanged": "Zamanlama değişti. Başlamadan iptal edildi.",
+        "organicDepthNotCovered": "Döndürülen organik sonuçlar istenen derinliği kapsamadığından pozisyon veya sonuçlarda yer almama durumu belirlenemedi.",
+        "waiting": "Bekliyor",
+        "notInTop": "İlk {depth, number} içinde değil",
+        "fallback": "{failed} başarısız ({detail}), {completed} ile tamamlandı",
+        "coverageUnknown": "Kapsam bilinmiyor"
+      },
+      "operations": "İşlemler",
+      "usageNotRecorded": "Kaydedilmedi",
+      "estimatedOperations": "tahmini {count}",
+      "needsReview": "İnceleme gerekiyor",
+      "retryReview": {
+        "title": "Ertelenen kontrolleri incele",
+        "cancel": "İptal",
+        "confirm": "Bu kontrolleri yeniden dene",
+        "warning": "Her yeniden deneme yeni bir ücretli denemedir ve güncel sağlayıcı hesabı durumuna bağlıdır. Engellenen bir bağlantı yeniden ertelenebilir.",
+        "targets": "{count, plural, one {Yeniden denenecek # kontrol} other {Yeniden denenecek # kontrol}}",
+        "loadFailed": "Kontroller yüklenemedi. Bu iletişim kutusunu kapatıp yeniden deneyin.",
+        "desktop": "Masaüstü",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "{provider} bağlantınızı doğrulayın",
+      "connectionVerified": "Bağlantı doğrulandı. Bu kontroller ertelenmiş olarak kalır. Sonraki zamanlanmış çalıştırma bu bağlantıyı kullanabilir.",
+      "sealedAccountPaused": "Onaylanan sağlayıcı duraklatıldı. Başka bir deneme için ödeme yapmadan önce güncel bir maliyet önizlemesini incelemek üzere yeni bir çalıştırma başlatın.",
+      "startNewRun": "Yeni çalıştırma başlat",
+      "accountBlock": {
+        "provider_billing": "{provider}: faturalandırma veya kapasite için işlem gerektiğinden gönderilmedi.",
+        "provider_auth": "{provider}: kimlik bilgileri reddedildiği için gönderilmedi.",
+        "provider_account_restricted": "{provider}: erişim kısıtlandığı için gönderilmedi.",
+        "not_verified": "{provider}: hesap doğrulanmadığı için gönderilmedi.",
+        "accounting_review": "{provider}: kullanım kaydı incelemesi beklediği için gönderilmedi."
+      },
+      "retryLinks": "İlgili çalıştırmalar",
+      "retryOf": "{id} yeniden denemesi",
+      "retriedIn": "{id} çalıştırmasında yeniden denendi"
+    }
+  }
+}

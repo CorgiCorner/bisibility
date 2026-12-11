@@ -108,7 +108,7 @@
       "waiting": "Waiting"
     },
     "cwv": {
-      "checked": "Checked {count, number} pages.",
+      "checked": "Checked {count, plural, one {# page} other {# pages}}.",
       "error": {
         "invalid_key": "The PageSpeed Insights API key was rejected.",
         "no_sample": "Select pages that belong to this project.",
@@ -207,9 +207,9 @@
         "since": "Since snapshot"
       },
       "spanLabel": "Period",
-      "summaryExisting": "Existing pages {total, number} · {pages, number} of {snapshot, number} pages",
-      "summaryFresh": "New pages {total, number} · {pages, number} pages added after the snapshot",
-      "summaryRemoved": "Removed {total, number} · {pages, number} pages left the sitemap",
+      "summaryExisting": "Existing pages {total, number} · {pages, number} of {snapshot, plural, one {# page} other {# pages}}",
+      "summaryFresh": "New pages {total, number} · {pages, plural, one {# page} other {# pages}} added after the snapshot",
+      "summaryRemoved": "Removed {total, number} · {pages, plural, one {# page} other {# pages}} left the sitemap",
       "tableLabel": "Existing and new pages by tag",
       "title": "{metric} added up since the snapshot"
     },
@@ -242,10 +242,10 @@
     "loadFailed": "The page list could not be loaded.",
     "missing": "No {source} data for this page.",
     "paste": {
-      "added": "{count, number} added",
+      "added": "{count, plural, one {# added} other {# added}}",
       "cancel": "Cancel",
       "description": "One URL or path per line, up to 500 lines.",
-      "existing": "{count, number} already listed",
+      "existing": "{count, plural, one {# already listed} other {# already listed}}",
       "label": "URLs",
       "line": "Line {line, number}: {value} - {reason}",
       "placeholder": "/docs",
@@ -282,7 +282,7 @@
       "removed": "Removed"
     },
     "snapshot": {
-      "bannerCount": "{count, number} pages",
+      "bannerCount": "{count, plural, one {# page} other {# pages}}",
       "bannerRegistry": "This project had no sitemap, so the snapshot lists every page in the registry. Metrics are not copied. Each source keeps its own daily history.",
       "bannerSitemap": "Metrics are not copied. Each source keeps its own daily history, so any metric can be split into pages that existed on this day and pages added later.",
       "bannerTitle": "{label} snapshot · {date}",
@@ -294,7 +294,7 @@
       "failed": "The snapshot could not be saved.",
       "openAnnotations": "Open in Annotations",
       "replace": "Save new snapshot",
-      "taken": "Page snapshot saved ({count, number} pages).",
+      "taken": "Page snapshot saved ({count, plural, one {# page} other {# pages}}).",
       "results": "See results since this snapshot"
     },
     "status": {

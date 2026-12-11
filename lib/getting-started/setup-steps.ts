@@ -47,6 +47,8 @@ export type SetupContext = {
   };
   competitorSetupOutcome: "confirmed" | "skipped" | null;
   competitorSuggestions: CompetitorSuggestionEvidence[];
+  /** True when a free first-check offer is active above the checklist (no provider needed first). */
+  freeFirstCheckAvailable?: boolean;
   inFlightBatch: {
     completed: number;
     rankCheckIds: PublicIdForPrefix<"check">[];
@@ -126,6 +128,22 @@ const action = (id: SetupCta["id"]): SetupStepState => ({
 function resolveFirstCheck(ctx: SetupContext): SetupStepState {
   if (ctx.completedCheckCount > 0) return done();
   if (!ctx.providerExists) {
+    if (ctx.freeFirstCheckAvailable) {
+      if (ctx.inFlightBatch) {
+        return {
+          family: "running",
+          progress: { completed: ctx.inFlightBatch.completed, total: ctx.inFlightBatch.total },
+        };
+      }
+      if (ctx.keywordCount === 0) {
+        return {
+          family: "blocked",
+          reason: "needs_keywords",
+          unblockedBy: "add_keywords",
+        };
+      }
+      return { family: "ready" };
+    }
     return {
       family: "blocked",
       reason: "needs_data_source",
@@ -220,12 +238,27 @@ export function isStepSettled(state: SetupStepState): boolean {
   return state.family === "done" || state.family === "skipped";
 }
 
+export function sortChecklistSteps(steps: readonly SetupChecklistStep[]): SetupChecklistStep[] {
+  const settled: SetupChecklistStep[] = [];
+  const open: SetupChecklistStep[] = [];
+  for (const step of steps) {
+    if (isStepSettled(step.state)) settled.push(step);
+    else open.push(step);
+  }
+  return [...settled, ...open];
+}
+
 export function isSetupComplete(steps: readonly Pick<ResolvedSetupStep, "state">[]): boolean {
   return steps.length > 0 && steps.every(({ state }) => isStepSettled(state));
 }
 
 export function resolveSetupProgress(ctx: SetupContext) {
-  const steps = SETUP_STEP_DEFINITIONS.map((definition) => ({
+  const omitProviderStep =
+    Boolean(ctx.freeFirstCheckAvailable) && !ctx.providerExists && ctx.completedCheckCount === 0;
+  const definitions = omitProviderStep
+    ? SETUP_STEP_DEFINITIONS.filter((definition) => definition.id !== "connect_source")
+    : SETUP_STEP_DEFINITIONS;
+  const steps = definitions.map((definition) => ({
     definition,
     state: definition.resolve(ctx),
   }));

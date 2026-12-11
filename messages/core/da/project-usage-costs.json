@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plan, providerbudgetter og hvad SEO koster dig i alt.",
+    "lifetimeHint": "Livstidsomkostningen fordeles over 36 måneder. Delvise måneder beregnes forholdsmæssigt.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO-omkostning denne måned",
+      "seoHint": "Dette projekts andel",
+      "provider": "Provideroperationer",
+      "providerHint": "Rank checks, research og AI-kørsler",
+      "subscriptions": "Abonnementer",
+      "subscriptionsHint": "Værktøjer på abonnement",
+      "custom": "Brugerdefinerede poster",
+      "customHint": "Engangsposter",
+      "empty": "Intet registreret for denne måned."
+    },
+    "card": {
+      "title": "Abonnementer",
+      "description": "Beløb, du betaler, ikke leverandørens priser.",
+      "add": "Tilføj en omkostning",
+      "emptyTitle": "Hold styr på, hvad SEO koster dig",
+      "emptyDescription": "Tilføj de værktøjer, du betaler for, så rapporter kan vise omkostningen ved siden af resultaterne. Forbrug fra forbundne providere registreres automatisk.",
+      "menu": "Handlinger for {name}",
+      "edit": "Rediger",
+      "end": "Afslut",
+      "delete": "Slet",
+      "deleteTitle": "Slet denne omkostning?",
+      "deleteBody": "Dette fjerner {name} fra dine SEO-omkostninger.",
+      "cancel": "Annuller",
+      "columns": {
+        "item": "Post",
+        "type": "Type",
+        "plan": "Plan",
+        "perMonth": "Månedlig omkostning",
+        "actions": "Handlinger",
+        "project": "Dette projekts andel"
+      },
+      "deleteShared": "Denne post bruges også af {count, plural, one {# andet projekt} other {# andre projekter}}. Hvis du sletter den, fjernes den fra alle projekter."
+    },
+    "kinds": {
+      "seo_tool": "SEO-værktøj",
+      "ai": "AI",
+      "analytics": "Analyse",
+      "custom": "Brugerdefineret"
+    },
+    "billing": {
+      "monthly": "Månedligt",
+      "yearly": "Årligt",
+      "lifetime": "Livstid",
+      "one_off": "Engangsbetaling"
+    },
+    "notes": {
+      "trialUntil": "prøveperiode indtil {date}",
+      "discountUntil": "-{percent, number} % indtil {date}"
+    },
+    "drawer": {
+      "addTitle": "Tilføj omkostning",
+      "editTitle": "Rediger omkostning",
+      "tool": "Værktøj",
+      "name": "Brugerdefineret værktøj",
+      "suggest": "Ikke på listen? Foreslå det",
+      "plan": "Plan",
+      "planHint": "Skriv et plannavn, eller vælg et typisk.",
+      "billing": "Fakturering",
+      "amount": "Beløb",
+      "currency": "Valuta",
+      "priceChanges": "Prøve og rabatter",
+      "trialUntil": "Gratis prøve indtil",
+      "discount": "Rabat",
+      "percent": "Procent",
+      "money": "Beløb",
+      "forMonths": "Antal måneder",
+      "untilDate": "Indtil dato",
+      "months": "Måneder",
+      "none": "Ingen",
+      "partial": "Kun en del af denne omkostning hører til dette projekt",
+      "partialHint": "Kun den valgte andel tæller med i dette projekt.",
+      "lands": "{amount} om måneden tæller med i dette projekt",
+      "landsOnce": "{amount} tæller med i dette projekt",
+      "started": "Startet",
+      "footnote": "Beløb, du betaler, ikke leverandørens pris",
+      "cancel": "Annuller",
+      "submit": "Tilføj omkostning",
+      "save": "Gem",
+      "then": "derefter",
+      "until": "indtil",
+      "aMonth": "om måneden",
+      "saveError": "Omkostningen kunne ikke gemmes.",
+      "errors": {
+        "amount": "Angiv et beløb.",
+        "name": "Angiv et navn.",
+        "projects": "Medtag dette projekt.",
+        "percent": "Angiv en procentsats fra 0 til 100 med højst to decimaler.",
+        "trial": "Prøveperioden skal slutte på eller efter startdatoen.",
+        "discount": "Angiv en rabat, og hvornår den slutter.",
+        "date": "Angiv en gyldig dato.",
+        "customType": "Angiv højst 80 tegn."
+      },
+      "nameHint": "Dit navn på dette værktøj, vist i abonnementslisten.",
+      "description": "Registrer projektets udgifter for et tydeligere omkostningsoverblik.",
+      "customType": "Brugerdefineret type",
+      "customTypeHint": "For eksempel hosting, CRM eller design."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Pēc apstiprinājuma",
+      "cancel": "Atcelt",
+      "competitorHistory": "Vecie konkurentu rezultāti paliek piesaistīti vecajam domēnam; jaunie salīdzina ar jauno.",
+      "confirmationFirst": "Atstājiet apstiprinājumu tukšu, lai iestatītu pirmo domēnu",
+      "confirmationFirstError": "Atstājiet apstiprinājumu tukšu, lai iestatītu šī projekta pirmo domēnu.",
+      "confirmationMustMatch": "Apstiprinājumam jāatbilst {domain}.",
+      "confirmationWithDomain": "Ierakstiet {domain}, lai apstiprinātu",
+      "confirm": "Apstiprināt domēna maiņu",
+      "confirming": "Notiek apstiprināšana",
+      "description": "Maina domēnu, ko šis projekts izseko jaunajās pārbaudēs.",
+      "error": "Domēnu neizdevās nomainīt.",
+      "futureChecks": "Iepriekšējās pārbaudes nemainās. Jaunās atpazīs jauno domēnu un tā apakšdomēnus.",
+      "newDomain": "Jaunais domēns",
+      "title": "Jauna projekta domēna apstiprināšana",
+      "recommendNewProjectTitle": "Vislabāk projektiem bez datiem",
+      "recommendNewProjectBody": "Ja projektam jau ir vēsture, izveidojiet jaunu projektu, lai vecā un jaunā domēna dati nesajauktos.",
+      "createNewProject": "Izveidot jaunu projektu",
+      "learnMoreDocs": "Kā domēna maiņa ietekmē vēsturi"
+    },
+    "projectDetails": {
+      "changeDomain": "Mainīt domēnu",
+      "copyProjectId": "Kopēt projekta ID",
+      "description": "Projekta nosaukums, domēns un ID.",
+      "domain": "Domēns",
+      "domainHelp": "Pārbaude uzskata rezultātu par Jūsu rezultātu, ja tajā parādās šis domēns. Tā maiņai nepieciešams apstiprinājums.",
+      "name": "Projekta nosaukums",
+      "nameRequired": "Ievadiet projekta nosaukumu.",
+      "nameTooLong": "Projekta nosaukums var būt ne garāks par 120 rakstzīmēm.",
+      "projectId": "Projekta ID",
+      "saveError": "Projekta datus neizdevās saglabāt.",
+      "title": "Projekta dati"
+    },
+    "validation": {
+      "confirmationTooLong": "Apstiprinājums var būt ne garāks par 253 rakstzīmēm.",
+      "domainTooLong": "Domēns var būt ne garāks par 253 rakstzīmēm.",
+      "invalidDomain": "Ievadiet domēnu, piemēram, example.com."
+    },
+    "domainVerification": {
+      "title": "Domēna verificēšana",
+      "description": "Verificējiet īpašumtiesības, lai atbloķētu funkcijas savam domēnam.",
+      "verifiedDns": "Verificēts ar DNS",
+      "verifiedSearch": "Verificēts ar Search Console",
+      "unverified": "Nav verificēts",
+      "recordHost": "TXT ieraksta hosts",
+      "recordValue": "TXT ieraksta vērtība",
+      "copy": "Kopēt vērtību",
+      "startDns": "Izmantot DNS TXT",
+      "startSearch": "Izmantot Search Console",
+      "check": "Pārbaudīt tagad",
+      "error": "Domēna verificēšanas statusu neizdevās atjaunināt. Mēģiniet vēlreiz.",
+      "copied": "Nokopēts.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Pievienojiet augstāk redzamo TXT ierakstu Cloudflare DNS ar starpniekservera statusu Tikai DNS (TTL Auto) un noklikšķiniet Pārbaudīt tūlīt.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Pievienojiet verificētu Google Search Console īpašumu šim domēnam un pēc tam noklikšķiniet uz Pārbaudīt tūlīt.",
+      "searchConsoleConnect": "Pievienot Google Search Console",
+      "notFound": "Verifikācijas pierādījums vēl nav atrasts. Pievienojiet ierakstu vai pievienojiet Search Console un mēģiniet vēlreiz.",
+      "recordFullHost": "Pilns resursdators"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Når du har bekræftet",
+      "cancel": "Annuller",
+      "competitorHistory": "Tidligere konkurrentresultater forbliver knyttet til det gamle domæne; nye tjek sammenligner mod det nye.",
+      "confirmationFirst": "Lad bekræftelsen stå tom for at angive det første domæne",
+      "confirmationFirstError": "Lad bekræftelsen stå tom for at angive dette projekts første domæne.",
+      "confirmationMustMatch": "Bekræftelsen skal matche {domain}.",
+      "confirmationWithDomain": "Skriv {domain} for at bekræfte",
+      "confirm": "Bekræft domæneskift",
+      "confirming": "Bekræfter",
+      "description": "Ændrer hvilket domæne projektet sporer i nye tjek.",
+      "error": "Domænet kunne ikke ændres.",
+      "futureChecks": "Tidligere tjek forbliver uændrede. Nye tjek matcher det nye domæne og dets subdomæner.",
+      "newDomain": "Nyt domæne",
+      "title": "Bekræft et nyt projektdomæne",
+      "recommendNewProjectTitle": "Bedst til projekter uden data endnu",
+      "recommendNewProjectBody": "Hvis projektet allerede har historik, bør du oprette et nyt projekt, så gammelt og nyt domæne ikke blandes.",
+      "createNewProject": "Opret et nyt projekt",
+      "learnMoreDocs": "Sådan påvirker domæneskift historikken"
+    },
+    "projectDetails": {
+      "changeDomain": "Skift domæne",
+      "copyProjectId": "Kopiér projekt-id",
+      "description": "Navn, domæne og id for dette projekt.",
+      "domain": "Domæne",
+      "domainHelp": "Et tjek tæller et resultat som dit, når dette domæne optræder i det. En ændring kræver bekræftelse.",
+      "name": "Projektnavn",
+      "nameRequired": "Angiv et projektnavn.",
+      "nameTooLong": "Projektnavne må højst være på 120 tegn.",
+      "projectId": "Projekt-id",
+      "saveError": "Projektoplysningerne kunne ikke gemmes.",
+      "title": "Projektoplysninger"
+    },
+    "validation": {
+      "confirmationTooLong": "Bekræftelsen må højst være på 253 tegn.",
+      "domainTooLong": "Domæner må højst være på 253 tegn.",
+      "invalidDomain": "Angiv et domæne som example.com."
+    },
+    "domainVerification": {
+      "title": "Domæneverificering",
+      "description": "Verificer ejerskab for at låse funktioner op for dit domæne.",
+      "verifiedDns": "Verificeret via DNS",
+      "verifiedSearch": "Verificeret via Search Console",
+      "unverified": "Ikke verificeret",
+      "recordHost": "Vært for TXT-post",
+      "recordValue": "Værdi for TXT-post",
+      "copy": "Kopiér værdi",
+      "startDns": "Brug DNS TXT",
+      "startSearch": "Brug Search Console",
+      "check": "Tjek nu",
+      "error": "Domæneverificeringen kunne ikke opdateres. Prøv igen.",
+      "copied": "Kopieret.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Tilføj TXT-posten ovenfor i Cloudflare DNS med Proxy-status sat til Kun DNS (TTL Auto), og klik derefter på Tjek nu.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Forbind en verificeret Google Search Console-ejendom for dette domæne, og klik derefter på Tjek nu.",
+      "searchConsoleConnect": "Forbind Google Search Console",
+      "notFound": "Ejerskabsbekræftelse blev ikke fundet endnu. Tilføj posten eller forbind Search Console, og prøv igen.",
+      "recordFullHost": "Fuld vært"
+    }
+  }
+}

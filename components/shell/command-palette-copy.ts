@@ -14,6 +14,7 @@ export function commandPaletteCopy(
       addKeyword: t("actionItems.addKeyword"),
       exportKeywords: t("actionItems.exportKeywords"),
       importCsv: t("actionItems.importCsv"),
+      newProject: t("actionItems.newProject"),
       signOut: t("actionItems.signOut"),
       toggleTheme: t("actionItems.toggleTheme"),
     },
@@ -22,6 +23,7 @@ export function commandPaletteCopy(
       keywords: t("groups.keywords"),
       markets: t("groups.markets"),
       navigate: t("groups.navigate"),
+      projects: t("groups.projects"),
     },
     hints: {
       account: t("hints.account"),
@@ -30,6 +32,7 @@ export function commandPaletteCopy(
       keyword: t("hints.keyword"),
       market: t("hints.market"),
       newKeyword: t("hints.newKeyword"),
+      project: t("hints.project"),
       theme: t("hints.theme"),
       uploadFile: t("hints.uploadFile"),
     },

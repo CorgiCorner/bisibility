@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "키워드",
+      "pages": "페이지",
+      "rule": "규칙",
+      "tag": "태그",
+      "actions": "작업",
+      "usedIn": "사용처"
+    },
+    "delete": {
+      "cancel": "취소",
+      "confirm": "태그 제거",
+      "error": "태그를 제거하지 못했어요.",
+      "title": "{name} 태그를 제거할까요?",
+      "usageBothManyKeywords": "키워드 {keywordCount, number}개와 {segmentCount, plural, other {세그먼트 #개}}에서 사용 중이에요.",
+      "usageBothOneKeyword": "키워드 1개와 {segmentCount, plural, other {세그먼트 #개}}에서 사용 중이에요.",
+      "usageKeywordOnly": "{count, plural, other {키워드 #개}}에서 사용 중이에요.",
+      "usageSegmentOnly": "{count, plural, other {세그먼트 #개}}에서 사용 중이에요."
+    },
+    "empty": "아직 태그가 없어요.",
+    "lead": "프로젝트 전체에서 하나의 태그 세트를 페이지와 키워드에 사용해요.",
+    "menu": "{name} 추가 작업",
+    "menuDelete": "삭제",
+    "menuEdit": "규칙 편집",
+    "menuMerge": "병합...",
+    "menuRename": "이름 변경",
+    "merge": {
+      "alerts": "{count, plural, other {알럿 #개}}",
+      "cancel": "취소",
+      "choose": "태그",
+      "confirm": "병합",
+      "error": "태그를 병합하지 못했어요.",
+      "keywordSegments": "{count, plural, other {키워드 세그먼트 #개}}",
+      "keywords": "{count, plural, other {키워드 #개}}",
+      "none": "이 태그를 사용하는 항목이 없어요. 태그가 삭제돼요.",
+      "pages": "{count, plural, other {페이지 #개}}",
+      "rule": "{target} 태그에는 규칙이 없으므로 페이지 규칙이 함께 이동해요.",
+      "savedViews": "{count, plural, other {저장된 보기 #개}}",
+      "summary": "{target} 태그로 이동하는 항목: {counts}.",
+      "title": "{name} 태그 병합 대상"
+    },
+    "new": "새 태그",
+    "rename": {
+      "cancel": "취소",
+      "confirm": "이름 변경",
+      "error": "태그 이름을 변경하지 못했어요.",
+      "exists": "{name} 태그가 이미 있어요. 대신 그 태그로 병합하세요.",
+      "label": "새 이름",
+      "required": "태그 이름을 입력하세요.",
+      "title": "{name} 이름 변경",
+      "tooLong": "태그 이름은 최대 48자까지 입력할 수 있어요."
+    },
+    "rule": {
+      "hand": "수동",
+      "none": "-",
+      "sitemap": "사이트맵",
+      "urls": "{count, plural, other {URL #개}}"
+    },
+    "ruleLead": "규칙을 설정하면 이후에 추가되는 페이지를 포함해 일치하는 페이지에 태그가 유지돼요.",
+    "tableLabel": "프로젝트 태그",
+    "usage": {
+      "alert": "{count, plural, other {알럿 #개}}",
+      "keywordSegment": "{count, plural, other {키워드 세그먼트 #개}}",
+      "none": "아직 사용하지 않음",
+      "savedView": "{count, plural, other {저장된 보기 #개}}",
+      "tooltipAlerts": "알럿: {names}",
+      "tooltipKeywordSegments": "키워드 세그먼트: {names}",
+      "tooltipSavedViews": "저장된 보기: {names}"
+    },
+    "where": {
+      "body": "페이지 필터, 태그별 보기, 비교. Rank Tracker 필터와 저장된 보기. 알럿 규칙 대상. 대시보드의 전체 태그 필터.",
+      "title": "태그를 사용하는 곳"
+    }
+  }
+}

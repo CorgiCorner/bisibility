@@ -222,7 +222,7 @@ export function compareRows(opts: {
     },
     {
       ...COMPARE_CRITERIA.selfHostedLicense,
-      bisibility: cell("free", "$0 / AGPL-3.0-only"),
+      bisibility: cell("free", "$0 / AGPL-3.0"),
       competitor: opts.selfHostedLicense ?? cell("na", "Not available"),
     },
     {

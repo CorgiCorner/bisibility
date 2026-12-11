@@ -5,6 +5,7 @@ import type { ObservationCompleteness } from "@/lib/observation/types";
 import { redactOpsText } from "@/lib/ops/redact-text";
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
 import { budgetFailureResult } from "@/lib/rank-check/budget-failure";
+import type { FirstCheckFreeOfferPlan } from "@/lib/rank-check/first-check-offer-extension";
 import { RankCheckRunnerError } from "@/lib/rank-check/runner-error";
 import { LaunchRankCheckRunError } from "@/lib/rank-check/runs/launch-types";
 import type { SerpDevice } from "@/lib/serp/constants";
@@ -47,6 +48,7 @@ export type FirstCheckRunPlan = {
   isSampleProject: boolean;
   budgetExhausted: boolean;
   budgetReason?: BudgetDenialReason;
+  freeFirstCheckOffer?: FirstCheckFreeOfferPlan | null;
 };
 
 export type ObservedPosition = {

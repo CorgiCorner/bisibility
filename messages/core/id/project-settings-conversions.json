@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konversi ditetapkan sekali untuk proyek ini. Setiap sumber analitik yang terhubung menyimpan hitungan hariannya sendiri, dan sumber utama menjadi tampilan default.",
+    "sources": {
+      "title": "Sumber",
+      "description": "Pilih sumber utama untuk tampilan default. Mengubahnya tetap mempertahankan data setiap sumber dan menambahkan catatan pada grafik.",
+      "connected": "Terhubung",
+      "notConnected": "Tidak terhubung",
+      "connect": "Hubungkan",
+      "primary": "Utama",
+      "primaryFor": "Sumber utama: {source}",
+      "last28": "{count} dalam 28 hari terakhir",
+      "lastDay": "Hari terakhir dengan data: {date}",
+      "noData": "Belum ada data konversi",
+      "ga4Together": "GA4 melaporkan semua peristiwa utama sekaligus.",
+      "plausibleOrganic": "Konversi tujuan dari pencarian organik, satu hitungan harian per landing page.",
+      "syncNow": "Sinkronkan sekarang",
+      "syncing": "Menyinkronkan...",
+      "syncError": "Sumber tidak dapat disinkronkan.",
+      "syncActivation": "Menyinkronkan sumber ini memerlukan paket berbayar. Aktifkan paket berbayar untuk menyinkronkannya. Data yang sudah diimpor tetap tersedia.",
+      "confirmTitle": "Ubah sumber konversi utama?",
+      "confirmBody": "Grafik akan menggunakan {source} sebagai tampilan default. Data yang sudah ada tetap tersimpan, dan catatan ditambahkan agar lonjakan punya alasannya.",
+      "confirmAction": "Ubah sumber utama",
+      "cancel": "Batal",
+      "error": "Sumber utama tidak dapat disimpan."
+    },
+    "comparison": {
+      "title": "Semua sumber berdampingan",
+      "description": "Konversi yang diaktifkan dalam 28 hari terakhir, satu kolom per sumber yang terhubung.",
+      "goal": "Konversi",
+      "primary": "Utama",
+      "notReported": "Tidak dilaporkan",
+      "empty": "Tidak ada konversi yang diaktifkan dalam 28 hari terakhir.",
+      "tableLabel": "Konversi per sumber"
+    },
+    "goals": {
+      "title": "Konversi",
+      "description": "Ganti nama konversi untuk proyek ini, atau berhenti menghitungnya. Nama di dalam tool tetap seperti yang dilaporkan sumber.",
+      "emptyTitle": "Belum ada konversi",
+      "emptyDescription": "Saat sumber yang terhubung melaporkan konversi, datanya akan muncul di sini.",
+      "sourceName": "Nama di dalam tool",
+      "displayNameLabel": "Nama tampilan untuk {name}",
+      "enabled": "Diaktifkan",
+      "countsRevenue": "Menghitung pendapatan",
+      "last28": "28 hari terakhir",
+      "error": "Konversi tidak dapat disimpan."
+    }
+  }
+}

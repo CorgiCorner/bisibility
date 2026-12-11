@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Acties",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: zoekwoord toevoegen",
+        "exportKeywords": "Rank Tracker: zoekwoorden exporteren",
+        "importCsv": "Rank Tracker: CSV importeren",
+        "signOut": "Uitloggen",
+        "toggleTheme": "Thema wisselen",
+        "newProject": "New project"
+      },
+      "close": "sluiten",
+      "closeAriaLabel": "Opdrachtpalet sluiten",
+      "dialogAriaLabel": "Opdrachtpalet",
+      "groups": {
+        "keywords": "Zoekwoorden",
+        "markets": "Markten",
+        "navigate": "Navigeren",
+        "onThisPage": "Op deze pagina",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Account",
+        "downloadFile": "Bestand downloaden",
+        "goTo": "Ga naar",
+        "keyword": "Zoekwoord",
+        "market": "Markt",
+        "newKeyword": "Nieuw zoekwoord",
+        "theme": "Thema",
+        "uploadFile": "Bestand uploaden",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} in {market}",
+      "navigation": {
+        "docs": "Documentatie en zelf hosten"
+      },
+      "noMatches": "Geen resultaten",
+      "open": "openen",
+      "placeholder": "Zoek naar zoekwoorden, weergaven en acties...",
+      "search": "Zoeken",
+      "searchTooltip": "Zoeken ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Zijbalk inklappen",
+      "expandSidebar": "Zijbalk uitklappen",
+      "badges": {
+        "experimental": "Experimenteel",
+        "new": "nieuw"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Volg posities en onderzoek zoekwoorden, websites, backlinks en de gezondheid van de site."
+        },
+        "ai": {
+          "label": "AI-zichtbaarheid",
+          "tag": "AI",
+          "tooltip": "Volg de merkzichtbaarheid in AI-antwoorden."
+        },
+        "reports": {
+          "label": "Data en rapporten",
+          "tag": "DATA",
+          "tooltip": "Bekijk gekoppelde zoekdata en opgeslagen rapporten."
+        },
+        "project": {
+          "label": "Project",
+          "tag": "PROJECT",
+          "tooltip": "Projectconfiguratie en gedeelde bewerkingen."
+        }
+      },
+      "items": {
+        "alerts": "Alerts",
+        "backlinks": "Backlinks",
+        "competitors": "Concurrenten",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Installatie",
+        "integrations": "Providers",
+        "keywordResearch": "Zoekwoordenonderzoek",
+        "markets": "Markten",
+        "rankTracker": "Rank Tracker",
+        "runs": "Runs",
+        "schedules": "Planningen",
+        "usage": "Verbruik",
+        "pages": "Pagina’s",
+        "searchConsole": "Search Console",
+        "annotations": "Annotaties",
+        "settings": "Instellingen",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Project Context",
+        "agentReports": "Rapporten",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai-zoeken",
+          "promptTracker": "prompt tracker",
+          "promptResearch": "prompt research",
+          "brandVisibility": "brand visibility"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt playground",
+          "compareModels": "modellen vergelijken",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agent reports"
+        }
+      },
+      "menu": "Menu"
+    },
+    "notifications": {
+      "empty": "Geen meldingen",
+      "markAllRead": "Alles als gelezen markeren",
+      "markReadError": "Meldingen konden niet als gelezen worden gemarkeerd. Probeer het opnieuw.",
+      "title": "Meldingen",
+      "incident": {
+        "title": "Beoordeling van providerbewijs",
+        "resolved": "Beoordeling van providerbewijs afgerond.",
+        "noRepeat": "We hebben deze controles niet automatisch opnieuw geprobeerd.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# resultaat in onderzoek} other {# resultaten in onderzoek}}",
+        "resultRecoveredCount": "{count, plural, one {# hersteld resultaat} other {# herstelde resultaten}}",
+        "resultPartialCount": "{count, plural, one {# gedeeltelijk resultaat} other {# gedeeltelijke resultaten}}",
+        "resultProviderErrorCount": "{count, plural, one {# providerfout} other {# providerfouten}}",
+        "resultMissingCount": "{count, plural, one {# ontbrekend resultaat} other {# ontbrekende resultaten}}",
+        "costMeasuredCount": "{count, plural, one {kosten gemeten voor # controle} other {kosten gemeten voor # controles}}",
+        "costUnknownCount": "{count, plural, one {kosten onbekend voor # controle} other {kosten onbekend voor # controles}}",
+        "costUnderReviewCount": "{count, plural, one {kosten in onderzoek voor # check} other {kosten in onderzoek voor # checks}}",
+        "costConflictCount": "{count, plural, one {kostenconflict voor # controle} other {kostenconflicten voor # controles}}"
+      },
+      "summary": {
+        "manualTitle": "Samenvatting van de handmatige positiecheck",
+        "scheduledTitle": "Geplande positiechecks: {window} UTC",
+        "down": "{count, plural, one {# gedaald} other {# gedaald}}",
+        "up": "{count, plural, one {# gestegen} other {# gestegen}}",
+        "failed": "{count, plural, one {# mislukt} other {# mislukt}}",
+        "under_review": "{count, plural, one {# in onderzoek} other {# in onderzoek}}",
+        "unchanged": "{count, plural, one {# ongewijzigd} other {# ongewijzigd}}",
+        "new": "{count, plural, one {# nieuw} other {# nieuw}}",
+        "linkedIncidents": "{count, plural, one {# gekoppeld incident} other {# gekoppelde incidenten}}",
+        "clientScheduledTitle": "Geplande positiechecks: {window} ({timeZone})",
+        "viewRuns": "Runs bekijken",
+        "viewIncident": "Incident bekijken"
+      },
+      "openIncidents": "Open incidenten",
+      "allNotifications": "Alle meldingen",
+      "filterError": "Open incidenten konden niet worden geladen.",
+      "allTab": "Alle",
+      "incidentsTab": "Incidenten",
+      "accountBlock": {
+        "title": "Verbinding met {provider} gepauzeerd",
+        "body": "Controleer het provideraccount in Providers. Je bestaande planning is opgeslagen.",
+        "resolvedTitle": "{provider}-account geverifieerd",
+        "resolvedBody": "Toekomstige checks kunnen deze verbinding gebruiken, onder voorbehoud van een eventuele resterende administratieve blokkade. Gemiste checks worden niet automatisch opnieuw geprobeerd.",
+        "billing": "Controleer de betaling of de beschikbare capaciteit van het provideraccount in Providers.",
+        "credentials": "Vraag een projecteigenaar om de inloggegevens van de provider bij te werken in Providers.",
+        "restricted": "Controleer de rechten van het provideraccount in Providers."
+      }
+    },
+    "operations": {
+      "actionError": "Deze bewerking kon niet worden bijgewerkt. Vernieuw de pagina en probeer het opnieuw.",
+      "activity": "Activiteit",
+      "closeActivity": "Activiteit sluiten",
+      "gsc": {
+        "states": {
+          "completed": "Voltooid",
+          "delayed": "Vertraagd",
+          "failed": "Mislukt",
+          "importing": "Importeren",
+          "paused": "Gepauzeerd",
+          "queued": "In de wachtrij",
+          "reconnectRequired": "Opnieuw verbinden vereist",
+          "statusUnavailable": "Status niet beschikbaar",
+          "waitingForData": "Wachten op data",
+          "waitingForGoogle": "Wachten op Google"
+        },
+        "title": "Search Console-import"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Gerapporteerde providerkosten deze maand (UTC): {spent}. Maandelijkse projectbudgetlimiet: {cap}. Bekijk het verbruik voor de actuele limieten en openstaande verrekeningen.",
+          "budgetWithoutAmounts": "Het verbruik moet worden gecontroleerd. Bekijk het budget en de openstaande verrekeningen voordat je het opnieuw probeert.",
+          "keywordArchived": "Dit zoekwoord is gearchiveerd voordat de positiecheck startte, dus die is gestopt voordat er kosten werden gemaakt.",
+          "marketInactive": "De markt van dit zoekwoord is gepauzeerd, dus de positiecheck is gestopt voordat er kosten werden gemaakt.",
+          "noProvider": "Controleer de gekozen databron in Providers om deze run te starten.",
+          "providerUnavailable": "De provider is nu niet bereikbaar. De run start vanzelf zodra de verbinding terug is.",
+          "waiting": "Deze run wacht om te starten. Die gaat automatisch verder zodra dat kan.",
+          "workerCloud": "De achtergrondworker is nu niet bereikbaar. De run start vanzelf zodra de verbinding terug is.",
+          "workerSelfHost": "De achtergrondworker draait niet. Start die opnieuw, dan start de run vanzelf."
+        },
+        "keywordCount": "{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+        "scope": "{keywords} via {selection}",
+        "selectionKinds": {
+          "all": "alle bijgehouden zoekwoorden",
+          "filter": "filter",
+          "legacy_schedule": "planning",
+          "rerun": "herhaalde selectie",
+          "retry_failed": "mislukte doelen",
+          "scheduled_due": "items uit de planning die aan de beurt zijn",
+          "selected": "geselecteerde zoekwoorden",
+          "single": "één zoekwoord"
+        },
+        "targetUnit": "{count, plural, one {doel} other {doelen}}",
+        "titles": {
+          "api": "API-run",
+          "manual": "Handmatige run",
+          "retry": "Herhaalde run",
+          "scheduled": "Geplande run"
+        }
+      },
+      "emptyDescription": "Er is geen positiecheck of import bezig. Afgeronde positiechecks blijven staan bij Runs, imports bij Search Console.",
+      "emptyTitle": "Niets actief",
+      "pillAria": "{count, plural, =0 {Geen bewerkingen} one {# bewerking {state}, activiteit openen} other {# bewerkingen {state}, activiteit openen}}",
+      "pillTitle": "{count, plural, =0 {Geen bewerkingen} one {# bewerking {state}} other {# bewerkingen {state}}}",
+      "runs": "Runs",
+      "stale": "Live-updates zijn niet beschikbaar. De laatst bekende bewerkingen worden getoond.",
+      "states": {
+        "blocked": "geblokkeerd",
+        "failed": "mislukt",
+        "running": "actief",
+        "waiting": "wachtend"
+      },
+      "viewAll": "Alle runs bekijken",
+      "recent": {
+        "title": "Recente runs",
+        "pill": "recent",
+        "dismiss": "Sluiten",
+        "counts": "{completed, plural, one {# voltooid} other {# voltooid}} · {up, plural, one {# gestegen} other {# gestegen}} · {down, plural, one {# gedaald} other {# gedaald}} · {failed, plural, one {# mislukt} other {# mislukt}}",
+        "underReview": "{count, number} in beoordeling",
+        "incident": "Incident bekijken",
+        "outcomes": {
+          "succeeded": "Voltooid",
+          "partial": "Gedeeltelijk voltooid",
+          "failed": "Mislukt",
+          "deferred": "Uitgesteld",
+          "unconfirmed": "Onbevestigd"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Proefperiode",
+      "trialDaysShort": "{days, plural, one {Proefperiode · # dag} other {Proefperiode · # dagen}}",
+      "trialDays": "{days, plural, one {Proefperiode · nog # dag} other {Proefperiode · nog # dagen}}",
+      "free": "Free",
+      "freeTitle": "Free-plan. Je configuratie is opgeslagen en er worden geen checks uitgevoerd. Activeer een betaald plan om ze uit te voeren."
+    },
+    "userMenu": {
+      "accountMenu": "Accountmenu",
+      "accountSettings": "Accountinstellingen",
+      "discord": "Discord",
+      "docs": "Documentatie en zelf hosten",
+      "feedback": "Feedback sturen",
+      "homepage": "Startpagina",
+      "github": "GitHub",
+      "roleInProject": "{role} in {project}",
+      "roles": {
+        "admin": "Beheerder",
+        "auditor": "Auditor",
+        "member": "Lid",
+        "owner": "Eigenaar",
+        "viewer": "Lezer"
+      },
+      "signOut": "Uitloggen",
+      "signOutError": "Uitloggen is mislukt. Probeer het opnieuw.",
+      "fallbackName": "Je account",
+      "opensInNewTab": "{label} (opent in een nieuw tabblad)",
+      "activity": "Activiteit en badges"
+    },
+    "market": {
+      "add": "Markt toevoegen",
+      "all": "Alle actieve markten",
+      "count": "{count, plural, =0 {leeg} one {# zoekwoord} other {# zoekwoorden}}",
+      "dialog": "Van markt wisselen",
+      "empty": "Voeg je eerste markt toe om te kiezen waar en in welke taal je zoekwoorden volgt.",
+      "find": "Markt zoeken",
+      "findPlaceholder": "Markt zoeken...",
+      "list": "Markten",
+      "noMatches": "Geen overeenkomende markt.",
+      "noMarkets": "Geen markten",
+      "paused": "Gepauzeerd"
+    },
+    "header": {
+      "toolbar": "Bediening in de kopbalk",
+      "changeContext": "Context wijzigen",
+      "copyRunId": "Run-ID kopiëren",
+      "gettingStartedProgress": "Aan de slag, {settled} van {total, plural, one {# stap} other {# stappen}} voltooid",
+      "noMarkets": "Geen markten",
+      "subtitles": {
+        "account": "Beheer je gebruiker in bisibility, los van de projectinstellingen.",
+        "alerts": "Krijg een melding wanneer posities veranderen.",
+        "audit": "Bekijk projectwijzigingen en beveiligingsgebeurtenissen.",
+        "backlinks": "Zie wie naar een site linkt, wat er veranderde en de kosten vóór elke run.",
+        "competitors": "Vergelijk concurrenten op je bijgehouden zoekwoorden.",
+        "docs": "Installeer, configureer en host bisibility zelf.",
+        "domainOverview": "Analyseer de geschatte organische zichtbaarheid van elk domein.",
+        "gettingStartedComplete": "Klaar. Alles hieronder is optioneel.",
+        "gettingStartedIncomplete": "Vier stappen naar je eerste posities.",
+        "integrations": "Verbind dataproviders en analysebronnen.",
+        "install": "Laat je AI-agent, editor of scripts dezelfde data gebruiken die je hier ziet.",
+        "importFromAnotherInstance": "Verplaats data naar dit project met een eenmalig migratietoken.",
+        "instanceAdministration": "Groei, verbruik en accountbeheer.",
+        "instanceAdministrationAudit": "Activiteit en resultaten van de instancebeheerder.",
+        "instanceAdministrationOverview": "Workerstatus en diagnostiek voor operators.",
+        "keywordResearch": "Vind zoektermen die het volgen waard zijn, met de kosten zichtbaar vóór elke zoekopdracht.",
+        "markets": "Beheer locaties, standaardwaarden voor zoekwoorden en de levenscyclus van markten.",
+        "preferences": "Thema en persoonlijke standaardwaarden.",
+        "runs": "Positiechecks, Prompt Tracker en Search Console-imports voor dit project.",
+        "pages": "Bekende project-URL’s, elk op een eigen rij.",
+        "searchConsole": "Wat Google rapporteerde, wat het achterhield en wat je bewaart.",
+        "security": "Wachtwoord, sessies en accountbeveiliging.",
+        "timeline": "Je notities plus Google-updates, deployments en wijzigingen in content en sitemaps.",
+        "annotations": "Je notities plus Google-updates, deployments en wijzigingen in content en sitemaps.",
+        "aiVisibility": "Merkvermeldingen en citaties uit beschikbare providerobservaties.",
+        "promptResearch": "Vind datasetvragen die mensen aan AI stellen over je markt en de sites die in de antwoorden worden geciteerd.",
+        "promptExplorer": "Eén vraag, meerdere modellen. Vergelijk wie ze noemen en welke pagina’s ze citeren.",
+        "siteAudit": "Crawl je projectsite en bekijk problemen per URL.",
+        "projectContext": "Bedrijf, doelgroep, producten en doelen voor je agents.",
+        "agentReports": "Opgeslagen analyses, gedeeld met leden van dit project.",
+        "aiTracking": "Volg AI-antwoorden, merkvermeldingen en geciteerde bronnen door de tijd heen."
+      },
+      "titles": {
+        "account": "Accountinstellingen",
+        "alerts": "Alerts",
+        "audit": "Auditlog",
+        "backlinks": "Backlinks",
+        "competitors": "Concurrenten",
+        "dashboard": "Dashboard",
+        "docs": "Documentatie",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Aan de slag",
+        "integrations": "Providers",
+        "install": "Installatie",
+        "importFromAnotherInstance": "Import uit een andere instance",
+        "instanceAdministration": "Instancebeheer",
+        "keywordDetails": "Zoekwoorddetails",
+        "keywordResearch": "Zoekwoordenonderzoek",
+        "markets": "Markten",
+        "overview": "Overzicht",
+        "preferences": "Voorkeuren",
+        "rankTracker": "Rank Tracker",
+        "run": "Run",
+        "runs": "Runs",
+        "schedules": "Planningen",
+        "usage": "Verbruik",
+        "pages": "Pagina’s",
+        "searchConsole": "Search Console",
+        "security": "Beveiliging",
+        "settings": "Instellingen",
+        "timeline": "Annotaties",
+        "annotations": "Annotaties",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Project Context",
+        "agentReports": "Rapporten",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instancebeheer",
+        "manualMode": "Instancebeheer · Handmatige modus",
+        "schemaDrift": "Instancebeheer · Schema-drift",
+        "workerDifferentQueues": "Instancebeheer · Worker op andere wachtrijen",
+        "workerDown": "Instancebeheer · Worker offline",
+        "workerStatusUnknown": "Instancebeheer · Workerstatus onbekend"
+      },
+      "privacyChoices": "Privacykeuzes"
+    },
+    "workspace": {
+      "create": "Project aanmaken",
+      "createDescription": "Werk samen met anderen in een nieuw project",
+      "empty": "Projecten die je aanmaakt en waar je aan deelneemt, verschijnen hier zodat je snel van context kunt wisselen.",
+      "find": "Project zoeken",
+      "findPlaceholder": "Project zoeken...",
+      "newProject": "Nieuw project",
+      "noData": "{count, number} in de wachtrij - geen data",
+      "project": "Project",
+      "projects": "Projecten",
+      "sample": "Voorbeeld",
+      "switch": "Van project wisselen",
+      "keywordCount": "{count, plural, =0 {# zoekwoorden} one {# zoekwoord} other {# zoekwoorden}}",
+      "defaultProject": {
+        "error": "Je standaardproject kon niet worden bijgewerkt. Probeer het opnieuw.",
+        "isDefault": "Standaardproject",
+        "isDefaultDescription": "Selecteer om dit project niet meer als eerste te openen.",
+        "label": "Standaardproject: {name}",
+        "makeDefault": "Instellen als standaardproject",
+        "makeDefaultDescription": "Opent als eerste wanneer je inlogt."
+      },
+      "limitReached": "{limit, plural, one {Limiet van # project bereikt} other {Limiet van # projecten bereikt}}",
+      "limitHelp": "Je account kan eigenaar zijn van maximaal {limit, plural, one {# project} other {# projecten}}. Klik om contact op te nemen met support en de limiet te verhogen, of verwijder een project dat je niet meer nodig hebt.",
+      "limitSupportMessage": "Hallo, ik wil graag mijn projectlimiet verhogen. Mijn account kan eigenaar zijn van maximaal {limit, plural, one {# project} other {# projecten}}.",
+      "allProjects": "Alle projecten"
+    },
+    "writeMode": {
+      "migrationSettings": "Migratie-instellingen",
+      "reasons": {
+        "migrated": "Project gemigreerd en uitgeschakeld",
+        "migrationHold": "Alleen-lezen tijdens migratieblokkade"
+      },
+      "migrated": {
+        "detail": "Dit project is verplaatst naar een andere bisibility-instance. Schrijven en positiechecks blijven uit tot je het opnieuw activeert in de instellingen.",
+        "title": "Project gemigreerd - uitgeschakeld op deze instance."
+      },
+      "migrationHold": {
+        "detail": "Lezen werkt nog. Schrijven, imports, providerwijzigingen en het starten van positiechecks zijn gepauzeerd. Annuleer de migratie in de instellingen om schrijven te hervatten. Geavanceerd toont wanneer de blokkade in aanmerking komt voor automatische vrijgave; de worker die elk uur draait, geeft die kort daarna vrij.",
+        "title": "Project is alleen-lezen - migratie bezig."
+      }
+    },
+    "demo": {
+      "createAccount": "Je account aanmaken",
+      "editableOwner": {
+        "message": "Wijzigingen die je hier maakt, zijn zichtbaar voor demobezoekers.",
+        "title": "Demowerkruimte."
+      },
+      "editableViewer": {
+        "message": "Bekijk opgeslagen data in alleen-lezenmodus. Wijzigingen en nieuwe checks zijn uitgeschakeld."
+      },
+      "legacy": {
+        "message": "Verken opgeslagen posities. Wijzigingen en nieuwe controles zijn uitgeschakeld."
+      },
+      "readOnlyTitle": "Alleen-lezen demo.",
+      "snapshot": "Momentopname: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Annuleren",
+      "duration": "Meestal binnen een minuut",
+      "errors": {
+        "keywordLimit": "Dit pakket kan maximaal {limit, plural, one {# zoekwoord} other {# zoekwoorden}} bevatten.",
+        "rankCheckLimit": "Dit pakket kan maximaal {limit, plural, one {# positiecheck} other {# positiechecks}} per zoekwoord bevatten.",
+        "unsupportedHistory": "Dit pakket bevat geschiedenis die niet kan worden geëxporteerd."
+      },
+      "exportError": "Export van het instance-importpakket is mislukt.",
+      "exporting": "Exporteren...",
+      "exportPackage": "Pakket exporteren",
+      "included": "Inbegrepen",
+      "lastExport": {
+        "days": "Laatste export {count, number} d geleden",
+        "hours": "Laatste export {count, number} uur geleden",
+        "justNow": "Laatste export zojuist",
+        "minutes": "Laatste export {count, number} min geleden",
+        "never": "Nooit geëxporteerd",
+        "yesterday": "Laatste export gisteren"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Drempelwaarden, doelen en meldingskanalen",
+          "label": "Alertregels"
+        },
+        "competitors": {
+          "description": "Bijgehouden domeinen en hun labels",
+          "label": "Concurrenten"
+        },
+        "keywords": {
+          "description": "Namen, tags en doel-URL’s",
+          "label": "Zoekwoorden en tags"
+        },
+        "notification_preferences": {
+          "description": "Meldingskeuzes van het project",
+          "label": "Meldingsvoorkeuren"
+        },
+        "projects": {
+          "description": "Naam, domein en importmetagegevens",
+          "label": "Projectdetails"
+        },
+        "rank_checks": {
+          "description": "Elke bewaarde positie en de bijbehorende URL",
+          "label": "Positiegeschiedenis"
+        },
+        "saved_views": {
+          "description": "Namen en filterconfiguraties van het project",
+          "label": "Opgeslagen weergaven"
+        }
+      },
+      "subtitle": "Een volledige kopie van {projectName} die je kunt terugzetten bij zelf hosten",
+      "success": "Pakket geëxporteerd en gedownload.",
+      "title": "Projectdata exporteren"
+    },
+    "announcements": {
+      "learnMore": "Meer informatie"
+    },
+    "realtime": {
+      "live": "Live",
+      "reconnecting": "Opnieuw verbinden",
+      "connecting": "Verbinden"
+    },
+    "activation": {
+      "action": "Plan activeren"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Bevroren"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projectacties",
+        "runCheck": "Controle uitvoeren…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Dit project is bevroren. <verify>Verifieer het eigendom van je website</verify> om het te activeren.",
+      "quickCheck": {
+        "title": "Controle uitvoeren",
+        "description": "Kies wat je voor dit project wilt controleren.",
+        "rankCheckTitle": "Positiecontrole",
+        "rankCheckDescription": "{count, plural, one {Controleer # bijgehouden zoekwoord en bekijk de kosten vooraf.} other {Controleer alle # bijgehouden zoekwoorden en bekijk de kosten vooraf.}}",
+        "rankCheckEmpty": "Nog geen bijgehouden zoekwoorden. Open Rank Tracker om er toe te voegen.",
+        "siteAuditTitle": "Site-audit",
+        "siteAuditDescription": "Crawl pagina’s op technische gezondheid en SEO-problemen.",
+        "domainOverviewTitle": "Domeinoverzicht",
+        "domainOverviewDescription": "Bekijk organisch verkeer, zoekwoorden en domeingeschiedenis.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Bekijk Domain Rating, verwijzende domeinen en linkprofiel.",
+        "allKeywordsTitle": "Alle zoekwoorden controleren ({count})",
+        "sampleProjectNotice": "Voorbeeldprojecten voeren geen echte controles uit. Selecteer of maak je eigen project om live controles uit te voeren.",
+        "paymentUnavailableError": "Prijzen zijn momenteel niet beschikbaar voor de providerverbinding van dit project. Controleer Providers of probeer het opnieuw.",
+        "activationRequiredError": "Verifieer je domein of activeer je abonnement voordat je live controles uitvoert.",
+        "subscriptionRequiredError": "Er is een betaald abonnement vereist om deze controle uit te voeren.",
+        "contextLoadError": "Kan startinstellingen niet laden. Probeer het opnieuw."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

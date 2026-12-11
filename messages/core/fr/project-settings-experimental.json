@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Modules expérimentaux",
+    "description": "Active un module expérimental pour ce projet. Les modules désactivés ne sont pas disponibles dans la navigation.",
+    "module": {
+      "competitors": "Concurrents"
+    },
+    "saveError": "Les modules expérimentaux n’ont pas pu être enregistrés."
+  }
+}

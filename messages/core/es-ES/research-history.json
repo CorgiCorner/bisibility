@@ -1,17 +1,17 @@
 {
   "researchHistory": {
-    "aiOverview": "Resumen de IA",
+    "aiOverview": "AI Overview",
     "all": "Todas",
     "allModels": "Todos los modelos",
     "cached": "en caché",
     "checks": "{count, plural, one {# comprobación} other {# comprobaciones}}",
     "close": "Cerrar historial",
-    "desktop": "Escritorio",
+    "desktop": "Ordenador",
     "emptyChecks": "Las comprobaciones de este proyecto aparecen aquí.",
     "emptyReports": "Aquí aparecen los informes guardados de este proyecto.",
     "emptyRuns": "Las ejecuciones de este proyecto aparecen aquí.",
     "emptyTitle": "Aún no hay historial",
-    "error": "No se pudo cargar el historial.",
+    "error": "No se ha podido cargar el historial.",
     "filterModel": "Filtrar por modelo",
     "loadOlderChecks": "Cargar comprobaciones anteriores",
     "loadOlderReports": "Cargar informes anteriores",
@@ -22,10 +22,10 @@
     "noMatchesDescription": "Prueba otra búsqueda u otro filtro.",
     "noMatchingReports": "No hay informes que coincidan",
     "openAllRuns": "Abrir todas las ejecuciones como tabla",
-    "openError": "No se pudo abrir el resultado. Inténtalo de nuevo.",
+    "openError": "No se ha podido abrir el resultado. Inténtalo de nuevo.",
     "openingRun": "Abriendo informe",
     "pin": "Fijar {title}",
-    "pinned": "Fijadas {count}",
+    "pinned": "Fijados {count}",
     "pinnedTab": "Fijados",
     "reports": "{count, plural, one {# informe} other {# informes}}",
     "results": "Resultados",
@@ -39,7 +39,7 @@
     "suggestions": "Recientes",
     "title": "Historial",
     "today": "Hoy",
-    "unpin": "Quitar la fijación de {title}",
+    "unpin": "Desfijar {title}",
     "yesterday": "Ayer"
   }
 }

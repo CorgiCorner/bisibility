@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Salva",
+      "saved": "Salvato"
+    },
+    "mobileSectionLabel": "Sezione impostazioni",
+    "navigationLabel": "Sezioni impostazioni",
+    "search": {
+      "empty": "Nessuna impostazione trovata. Prova con fuso orario, chiave API o budget.",
+      "label": "Cerca impostazioni",
+      "placeholder": "Cerca impostazioni...",
+      "results": "{count, plural, one {# impostazione trovata} many {# impostazioni trovate} other {# impostazioni trovate}}",
+      "resultsLabel": "Impostazioni corrispondenti",
+      "sections": {
+        "providerConnections": "Provider / Connessioni",
+        "providerUsage": "Provider / Utilizzo"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "Chiavi API",
+          "keywords": "chiave api token accesso credenziali"
+        },
+        "applicationPlan": {
+          "label": "Piano dell’applicazione",
+          "keywords": "fatturazione prezzo abbonamento cloud self-host"
+        },
+        "checkFrequency": {
+          "label": "Frequenza dei controlli",
+          "keywords": "pianificazione manuale giornaliera settimanale mensile cron automatico"
+        },
+        "competitors": {
+          "label": "Competitor e alias del brand",
+          "keywords": "competitor concorrenza menzioni citazioni"
+        },
+        "defaultDevice": {
+          "label": "Dispositivo predefinito",
+          "keywords": "mobile desktop"
+        },
+        "defaultLocation": {
+          "label": "Località predefinita",
+          "keywords": "paese città mercato regione lingua località"
+        },
+        "defaultSerpDepth": {
+          "label": "Profondità SERP predefinita",
+          "keywords": "top 10 20 50 100 controllo posizionamento risultati"
+        },
+        "deployWebhooks": {
+          "label": "Webhook di deploy",
+          "keywords": "endpoint segreto deploy hook webhook"
+        },
+        "domainMatching": {
+          "label": "Corrispondenza del dominio",
+          "keywords": "sottodominio esatto radice url ambito"
+        },
+        "experimentalFeatures": {
+          "label": "Funzionalità sperimentali",
+          "keywords": "moduli anteprima beta alpha funzioni"
+        },
+        "members": {
+          "label": "Membri e inviti",
+          "keywords": "utenti invito ruolo accesso permessi"
+        },
+        "notificationChannels": {
+          "label": "Canali di notifica",
+          "keywords": "email slack webhook avvisi riepilogo notifiche"
+        },
+        "projectManagement": {
+          "label": "Gestione del progetto",
+          "keywords": "backup esportazione migrazione self-host elimina progetto audit cronologia"
+        },
+        "projectName": {
+          "label": "Nome del progetto",
+          "keywords": "rinomina progetto workspace"
+        },
+        "providerBudgets": {
+          "label": "Budget e utilizzo dei provider",
+          "keywords": "allocazione spesa costo saldo limite crediti ricerche"
+        },
+        "providerConnections": {
+          "label": "Connessioni dei provider",
+          "keywords": "collega scollega credenziali dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Fuso orario della pianificazione",
+          "keywords": "fuso orario orologio utc"
+        },
+        "searchDataSync": {
+          "label": "Sincronizzazione dati di ricerca",
+          "keywords": "gsc conservazione mesi importazione pausa ritmo"
+        },
+        "stopOnMatch": {
+          "label": "Interrompi i controlli alla prima corrispondenza",
+          "keywords": "dominio primo risultato profondità costo"
+        },
+        "tagsAndSegments": {
+          "label": "Tag",
+          "keywords": "organizza pagine keyword tag regole unisci segmenti"
+        },
+        "conversions": {
+          "label": "Conversioni",
+          "keywords": "conversione obiettivo principale fonte eventi chiave ricavi"
+        },
+        "urlInspectionLimit": {
+          "label": "Limite di ispezione URL",
+          "keywords": "limite giornaliero indicizzazione google search console"
+        },
+        "websiteDomain": {
+          "label": "Dominio del sito",
+          "keywords": "sito web url cambio dominio"
+        },
+        "projectContext": {
+          "label": "Contesto del progetto",
+          "keywords": "attività pubblico prodotti obiettivi agenti contesto"
+        },
+        "businessLocations": {
+          "label": "Sedi dell’attività",
+          "keywords": "attività sede località cid place id soggetto locale"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Avanzate",
+      "billing": "Fatturazione",
+      "usage": "Utilizzo",
+      "competitors": "Competitor",
+      "dataSources": "Fonti dati",
+      "conversions": "Conversioni",
+      "developers": "Sviluppatori",
+      "experimental": "Sperimentale",
+      "general": "Generali",
+      "tags": "Tag",
+      "notifications": "Notifiche",
+      "team": "Team",
+      "tracking": "Monitoraggio",
+      "context": "Contesto del progetto",
+      "businessLocations": "Sedi dell’attività"
+    },
+    "groups": {
+      "project": "Progetto",
+      "measurement": "Misurazioni",
+      "team": "Team e fatturazione",
+      "administration": "Amministrazione"
+    }
+  }
+}

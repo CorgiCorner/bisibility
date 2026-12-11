@@ -28,4 +28,9 @@ describe("StatTile", () => {
     expect(screen.getByText("No data")).toHaveClass("text-fg-muted");
     expect(screen.getByText("No data")).not.toHaveClass("text-ui-h1");
   });
+
+  it("renders negative delta direction in red-text", () => {
+    render(<StatTile delta={{ direction: "down", label: "-4" }} label="Clicks" value="8" />);
+    expect(screen.getByText("-4")).toHaveClass("text-red-text");
+  });
 });

@@ -13,7 +13,10 @@ import {
   requireProjectScope,
   revalidateSettingsViews,
 } from "@/lib/actions/_shared";
-import { createProject as createProjectCapacityAction } from "@/lib/actions/project";
+import {
+  completeProjectOnboarding,
+  createProject as createProjectCapacityAction,
+} from "@/lib/actions/project";
 import { reconcileProjectMarkets } from "@/lib/actions/project-markets";
 import { readConsentFromCookies, trackServerEvent } from "@/lib/analytics/server";
 import { ProjectLimitExceededError } from "@/lib/api/resource-limits";
@@ -50,7 +53,7 @@ const createOnboardingProjectSchema = onboardingWebsiteSchema.extend({
 export async function deriveOnboardingWebsite(input: OnboardingWebsiteInput) {
   const data = parseActionInput(onboardingWebsiteSchema, input);
   const actor = await getActionActor();
-  authorize(actor, "create", { ownerId: actor.id, requiredRole: "member", type: "project" });
+  authorize(actor, "create", { requiredRole: "member", type: "project" });
   return websiteProjectIdentity(data.website);
 }
 
@@ -72,6 +75,7 @@ export async function createOnboardingProject(
       if (!(error instanceof ProjectLimitExceededError)) throw error;
       return { ok: false, error: { code: "PROJECT_LIMIT_REACHED", limit: error.limit } };
     }
+    await completeProjectOnboarding({ projectId: project.publicId });
     await trackServerEvent("onboarding_project_created", {
       consent: await readConsentFromCookies(),
       userId: actor.id,

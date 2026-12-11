@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Keyword",
+      "pages": "Halaman",
+      "rule": "Aturan",
+      "tag": "Tag",
+      "actions": "Aksi",
+      "usedIn": "Dipakai di"
+    },
+    "delete": {
+      "cancel": "Batal",
+      "confirm": "Hapus tag",
+      "error": "Tag tidak bisa dihapus.",
+      "title": "Hapus {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} keyword dan {segmentCount, plural, other {# segmen menggunakannya.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, other {1 keyword dan # segmen menggunakannya.}}",
+      "usageKeywordOnly": "{count, plural, other {# keyword menggunakannya.}}",
+      "usageSegmentOnly": "{count, plural, other {# segmen menggunakannya.}}"
+    },
+    "empty": "Belum ada tag.",
+    "lead": "Satu set tag untuk seluruh proyek, dipakai di halaman dan keyword.",
+    "menu": "Aksi lain untuk {name}",
+    "menuDelete": "Hapus",
+    "menuEdit": "Edit aturan",
+    "menuMerge": "Gabungkan ke...",
+    "menuRename": "Ganti nama",
+    "merge": {
+      "alerts": "{count, plural, other {# peringatan}}",
+      "cancel": "Batal",
+      "choose": "Tag",
+      "confirm": "Gabungkan",
+      "error": "Tag tidak bisa digabungkan.",
+      "keywordSegments": "{count, plural, other {# segmen keyword}}",
+      "keywords": "{count, plural, other {# keyword}}",
+      "none": "Tidak ada yang lain memakai tag ini. Tag akan dihapus.",
+      "pages": "{count, plural, other {# halaman}}",
+      "rule": "Aturan halaman berpindah karena {target} tidak punya aturan.",
+      "savedViews": "{count, plural, other {# tampilan tersimpan}}",
+      "summary": "{counts} berpindah ke {target}.",
+      "title": "Gabungkan {name} ke"
+    },
+    "new": "Tag baru",
+    "rename": {
+      "cancel": "Batal",
+      "confirm": "Ganti nama",
+      "error": "Tag tidak bisa diganti namanya.",
+      "exists": "{name} sudah ada. Gabungkan ke tag itu saja.",
+      "label": "Nama baru",
+      "required": "Masukkan nama tag.",
+      "title": "Ganti nama {name}",
+      "tooLong": "Nama tag maksimal 48 karakter."
+    },
+    "rule": {
+      "hand": "manual",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, other {# URL}}"
+    },
+    "ruleLead": "Aturan mempertahankan tag di halaman yang cocok, termasuk halaman yang ditambahkan nanti.",
+    "tableLabel": "Tag proyek",
+    "usage": {
+      "alert": "{count, plural, other {# peringatan}}",
+      "keywordSegment": "{count, plural, other {# segmen keyword}}",
+      "none": "belum dipakai",
+      "savedView": "{count, plural, other {# tampilan tersimpan}}",
+      "tooltipAlerts": "Peringatan: {names}",
+      "tooltipKeywordSegments": "Segmen keyword: {names}",
+      "tooltipSavedViews": "Tampilan tersimpan: {names}"
+    },
+    "where": {
+      "body": "Filter di Halaman, Berdasarkan tag, dan Bandingkan. Filter dan tampilan tersimpan di Rank Tracker. Target aturan peringatan. Filter Semua tag di dashboard.",
+      "title": "Tempat tag berfungsi"
+    }
+  }
+}

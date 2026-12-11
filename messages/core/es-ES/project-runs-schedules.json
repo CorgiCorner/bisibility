@@ -60,20 +60,20 @@
       "weekday": "Día de la semana",
       "ai": {
         "archiveBody": "Las ejecuciones futuras de monitorización de prompts se detendrán. Las que ya han empezado podrán terminar y los resultados anteriores seguirán disponibles. Las programaciones de monitorización de prompts archivadas no se pueden restaurar.",
-        "archiveFailed": "No se pudo archivar la programación de monitorización de prompts.",
+        "archiveFailed": "No se ha podido archivar la programación de monitorización de prompts.",
         "archived": "Programación de monitorización de prompts archivada. Las ejecuciones y los resultados anteriores se conservan.",
         "archivedReadOnlyHint": "Las programaciones de monitorización de prompts archivadas se conservan como historial y no se pueden editar ni restaurar.",
         "emptyNext": "Añade prompts para empezar",
-        "kindAi": "Seguimiento de prompts",
-        "kindRank": "Comprobaciones de posición",
-        "newSchedule": "Nueva programación de seguimiento de prompts",
+        "kindAi": "Prompt Tracker",
+        "kindRank": "Comprobaciones de posiciones",
+        "newSchedule": "Nueva programación de Prompt Tracker",
         "nextPending": "Pendiente",
         "prompts": "{count, plural, one {# prompt} other {# prompts}}",
         "readOnly": "Solo lectura",
         "resumeTitle": "Abre la programación para revisar su configuración, previsualizar el coste y aprobarla antes de que vuelva a ejecutarse.",
-        "loadFailed": "No se pudieron cargar los horarios de prompts. Los horarios de posiciones se muestran abajo.",
+        "loadFailed": "No se han podido cargar las programaciones de monitorización de prompts. A continuación se muestran las programaciones de posiciones.",
         "retry": "Reintentar",
-        "addPromptFirst": "Primero añade o activa un prompt en Seguimiento de prompts."
+        "addPromptFirst": "Primero añade o activa un prompt en Prompt Tracker."
       },
       "archiveDialog": {
         "body": "Las ejecuciones futuras se detendrán. Las que ya han empezado podrán terminar y los resultados anteriores seguirán disponibles.",
@@ -90,7 +90,7 @@
         "runHistory": "Historial de ejecuciones",
         "serpDepth": "Profundidad de la SERP",
         "spreadInterval": "Se reparte a lo largo del intervalo",
-        "startWindow": "Ventana de inicio",
+        "startWindow": "Intervalo de inicio",
         "timeZone": "Zona horaria",
         "topDepth": "Top {depth, number}",
         "withinWindow": "En los {minutes, number} min posteriores a {time}"
@@ -98,11 +98,11 @@
       "cadenceLabels": {
         "hourly": "Cada hora, :{minute}",
         "custom": "Personalizada: {expression}",
-        "dayOfMonth": "{day, selectordinal, other {#.º}}",
+        "dayOfMonth": "{day, selectordinal, other {#}}",
         "daily": "Diaria, {time}",
         "every": "Cada {interval}, sin hora fija",
         "manual": "Manual",
-        "monthly": "Mensual, el {day}, {time}",
+        "monthly": "Mensual, el día {day}, {time}",
         "paused": "En pausa",
         "weekly": "{day}, {time}"
       },
@@ -121,15 +121,15 @@
         "adding": "Añadiendo…",
         "alreadyHere": "Ya incluida",
         "choose": "Elige las palabras clave que quieras añadir a esta programación.",
-        "clear": "Borrar",
-        "clearSelection": "Borrar la selección ({count, number})",
-        "listScope": "Ámbito de la lista",
+        "clear": "Limpiar",
+        "clearSelection": "Limpiar la selección ({count, number})",
+        "listScope": "Alcance de la lista",
         "manual": "Manual",
-        "matches": "Ahora coinciden {count, number} palabras clave. Las nuevas no se añadirán automáticamente.",
+        "matches": "Ahora {count, plural, one {coincide # palabra clave} other {coinciden # palabras clave}}. Las nuevas no se añadirán automáticamente.",
         "noMatches": "No hay ninguna palabra clave que coincida.",
         "onSchedule": "en {name}",
         "selected": "{count, plural, one {# seleccionada} other {# seleccionadas}}",
-        "selectAll": "Seleccionar las {count, number} coincidencias",
+        "selectAll": "Seleccionar {count, plural, one {# coincidencia} other {las # coincidencias}}",
         "submitFailed": "No se han podido añadir las palabras clave a esta programación. Inténtalo de nuevo.",
         "toSchedule": "a {name}",
         "schedule": "Programación"
@@ -138,7 +138,7 @@
         "always": "Siempre {label}",
         "cancel": "Cancelar",
         "cronExpression": "Expresión cron",
-        "cronTooLong": "Las expresiones cron no pueden superar los {maximum, number} caracteres.",
+        "cronTooLong": "Las expresiones cron no pueden superar {maximum, plural, one {# carácter} other {los # caracteres}}.",
         "customCron": "Cron personalizado",
         "customPreview": "Programación cron personalizada.",
         "depth": "Profundidad",
@@ -168,18 +168,18 @@
         "projectDefaultPlain": "Predeterminado del proyecto",
         "overrideHelp": "Usa la configuración del proyecto o elige un valor para esta programación.",
         "save": "Guardar programación",
-        "saveFailed": "No se pudo guardar. Tus cambios siguen aquí. Inténtalo de nuevo.",
+        "saveFailed": "No se ha podido guardar. Tus cambios siguen aquí. Inténtalo de nuevo.",
         "saved": "Programación guardada.",
         "saving": "Guardando…",
         "schedule": "Programación",
         "scheduleName": "Introduce un nombre para la programación.",
-        "scheduleNameTooLong": "Los nombres de programación no pueden superar los {maximum, number} caracteres.",
-        "startWindow": "Ventana de inicio",
+        "scheduleNameTooLong": "Los nombres de programación no pueden superar {maximum, plural, one {# carácter} other {los # caracteres}}.",
+        "startWindow": "Intervalo de inicio",
         "startWindowHelp": "Reparte el inicio para que las programaciones que coinciden a la misma hora no lleguen al proveedor a la vez.",
         "thirtyMinuteSteps": "Usa :00 o :30, por ejemplo, 09:00 o 09:30.",
         "time24": "Hora, formato de 24 h",
         "topDepth": "Top {depth, number}",
-        "nameHelp": "Es solo un nombre. Cambia Frecuencia abajo para ajustar cuándo se ejecutan las comprobaciones.",
+        "nameHelp": "Es solo un nombre. Cambia «Frecuencia» abajo para ajustar cuándo se ejecutan las comprobaciones.",
         "saveSessionExpired": "Tu sesión ha caducado. Inicia sesión y vuelve a guardar.",
         "saveForbidden": "Ya no tienes permiso para editar esta programación.",
         "saveNotFound": "Esta programación ya no está disponible. Vuelve a la lista.",
@@ -187,9 +187,9 @@
         "saveReadOnly": "Este proyecto es de solo lectura. Podrás guardar cuando se restablezca la edición.",
         "saveInvalid": "Revisa la configuración de la programación antes de volver a guardar.",
         "marketDevice": "Mercado × dispositivo",
-        "removeMember": "Quitar de la programación",
-        "memberRemoved": "Se quitó de la programación. La palabra clave sigue disponible para comprobaciones manuales.",
-        "memberRemoveFailed": "No se pudo quitar la palabra clave de esta programación. Inténtalo de nuevo."
+        "removeMember": "Eliminar de la programación",
+        "memberRemoved": "Se ha eliminado de la programación. La palabra clave sigue disponible para comprobaciones manuales.",
+        "memberRemoveFailed": "No se ha podido eliminar la palabra clave de esta programación. Inténtalo de nuevo."
       },
       "empty": {
         "archivedDescription": "Aquí aparecerán las programaciones archivadas. Sus ejecuciones y resultados anteriores se conservan.",
@@ -217,7 +217,7 @@
         "noAssignedKeywords": "No hay palabras clave asignadas",
         "pause": "Pausar",
         "pauseAria": "{action} {name}",
-        "pauseTitle": "Detiene todas las ejecuciones futuras de esta programación. Para omitir solo la siguiente, usa «Omitir una vez» con el filtro «Previstas» en Ejecuciones.",
+        "pauseTitle": "Detiene todas las ejecuciones futuras de esta programación. Para omitir solo la siguiente, usa «Omitir una vez» con el filtro «Previstas» en «Ejecuciones».",
         "paused": "En pausa",
         "perRun": "por ejecución",
         "resume": "Reanudar",
@@ -225,7 +225,7 @@
         "tagScope": "etiqueta = {tag}",
         "toggleFailed": "No se ha podido actualizar la programación. Inténtalo de nuevo.",
         "empty": "Vacía · configuración guardada",
-        "emptyNext": "Añade palabras para empezar"
+        "emptyNext": "Añade palabras clave para empezar"
       },
       "loading": {
         "loadingRuns": "Cargando las ejecuciones",
@@ -245,17 +245,17 @@
         "nextRun": "Próxima ejecución",
         "perMonth": "Estimación mensual",
         "nextPending": "Planificación en curso",
-        "nonEmptyDeletion": "Mueve o elimina todas las palabras clave antes de eliminar esta programación. También puedes archivarla.",
+        "nonEmptyDeletion": "Mueve o quita todas las palabras clave antes de eliminar esta programación. También puedes archivarla.",
         "unscheduledCount": "{count, plural, one {# palabra clave no tiene programación.} other {# palabras clave no tienen programación.}}",
         "addToSchedule": "Añadir a una programación"
       },
       "planning": {
-        "delay": "Las ejecuciones planificadas suelen aparecer en Runs en {minutes, number} minutos. Las comprobaciones se realizan a la hora programada.",
-        "delayUnknown": "Las ejecuciones planificadas pueden tardar un poco en aparecer en Runs. Las comprobaciones se realizan a la hora programada."
+        "delay": "Las ejecuciones planificadas suelen aparecer en «Ejecuciones» en menos de {minutes, number} minutos. Las comprobaciones se realizan a la hora programada.",
+        "delayUnknown": "Las ejecuciones planificadas pueden tardar un poco en aparecer en «Ejecuciones». Las comprobaciones se realizan a la hora programada."
       },
       "unified": {
-        "syncSaveFailed": "No se pudo guardar la programación de sincronización.",
-        "syncActivationRequired": "Para activar esta sincronización se necesita un plan de pago. Activa un plan de pago para activarla. Los datos ya importados siguen disponibles.",
+        "syncSaveFailed": "No se ha podido guardar la programación de sincronización.",
+        "syncActivationRequired": "Necesitas un plan de pago para activar esta sincronización. Activa uno para habilitarla. Los datos ya importados siguen disponibles.",
         "inspectionSettings": "Ajustes de inspección de URL",
         "checks": "Comprobaciones",
         "data_sync": "Sincronización de datos",
@@ -263,7 +263,7 @@
         "unknownCosts": "{count, plural, one {# estimación no disponible} other {# estimaciones no disponibles}}",
         "lastRun": "Última ejecución registrada",
         "noRecordedRun": "Sin ejecución registrada",
-        "lastEvidenceHint": "Última evidencia conservada",
+        "lastEvidenceHint": "Últimas evidencias conservadas",
         "monitorCount": "{count, plural, one {# monitor} other {# monitores}}",
         "states": {
           "active": "Activo",
@@ -293,19 +293,19 @@
       },
       "errors": {
         "commandRequired": "Se necesita la versión del monitor para cambiar esta programación.",
-        "createUnsupported": "Solo se pueden crear programaciones de ranking y de seguimiento de prompts.",
+        "createUnsupported": "Solo se pueden crear programaciones de posiciones y de monitorización de prompts.",
         "dataSyncArchive": "Esta sincronización de datos no se puede archivar.",
         "dataSyncUnsupported": "Esta sincronización de datos aún no se puede activar o pausar por proyecto ({syncKind}).",
         "kindRequired": "Se necesita el tipo de sincronización de datos.",
-        "mcpAiPaymentReview": "Revisa y acepta la cotización del pago recurrente de esta programación de IA en la aplicación web.",
+        "mcpAiPaymentReview": "Revisa y acepta la estimación del pago recurrente de esta programación de IA en la aplicación web.",
         "mcpInvalidChange": "Usa los campos admitidos por este tipo de programación e indica un cambio válido.",
-        "mcpStateOnly": "Esta sincronización de datos solo admite cambios a activa o pausada.",
+        "mcpStateOnly": "Esta sincronización de datos solo admite cambios al estado activo o en pausa.",
         "mcpLocalState": "Usa la versión actual del monitor para pausar o archivar esta programación. Revisa la reactivación en la aplicación web.",
         "mcpReviewRequired": "Llama a preview_schedule_change con los mismos argumentos y vuelve a intentarlo con review.preview_token, review.expected_revision y review.window_start.",
         "mcpReviewStale": "Vuelve a llamar a preview_schedule_change con los mismos argumentos y reintenta con los nuevos valores de review.preview_token, review.expected_revision y review.window_start.",
-        "notFound": "No se encontró la programación.",
+        "notFound": "No se ha encontrado la programación.",
         "projectRequired": "Se necesita un id de proyecto para cambiar esta programación.",
-        "transition": "Restaura una programación archivada a pausada antes de activarla."
+        "transition": "Restaura la programación archivada en pausa antes de activarla."
       }
     }
   }

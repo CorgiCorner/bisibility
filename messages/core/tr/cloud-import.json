@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Kendi sunucusunda barındırılan bir kurulumun verilerini bu barındırılan projeye göndermesine izin veren tek kullanımlık bir taşıma token’ı oluşturun.",
+      "cloudLayoutDescription": "Cloud: projeniz için odaklı kurulum ve içe aktarma görevleri.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Kurulum içe aktarma",
+      "instanceDescription": "Başka bir bisibility kurulumunun verilerini bu projeye göndermesine izin veren tek kullanımlık bir taşıma token’ı oluşturun.",
+      "instanceTitle": "Başka bir kurulumdan içe aktar"
+    },
+    "screen": {
+      "backToSetup": "Kuruluma dön",
+      "cloudSubtitle": "Kendi sunucusunda barındırılan bir kurulumun verilerini bu projeye göndermesini sağlayan tek kullanımlık bir token oluşturun.",
+      "cloudTitle": "Kendi sunucunuzdan içe aktar",
+      "instanceSubtitle": "Başka bir kurulumun verilerini bu projeye göndermesini sağlayan tek kullanımlık bir token oluşturun.",
+      "instanceTitle": "Başka bir kurulumdan içe aktar",
+      "onboardSubtitle": "Bu, barındırılan yeni projeniz olur.",
+      "onboardTitle": "Kendi sunucunuzdaki verileri içe aktarın",
+      "settings": "Ayarlar"
+    },
+    "source": {
+      "instance": "kaynak kurulum",
+      "selfHost": "kendi sunucusunda barındırılan kurulum"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Proje",
+      "setupProgress": "Adım {current, number} / {total, number}"
+    },
+    "token": {
+      "activeDescription": "Değeri gizli. Kopyalamak için token’ı yenileyin.",
+      "activeTitle": "Etkin token var",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Bu token, tek bir {source} için <workspace>{project}</workspace> projesine dışa aktarım verisi gönderme yetkisi verir.",
+      "copy": "{label} kopyala",
+      "createdBy": "Oluşturan: {email}",
+      "createdTitle": "Token oluşturuldu",
+      "create": "Taşıma token’ı oluştur",
+      "creating": "Token oluşturuluyor",
+      "defaultSource": "kendi sunucusunda barındırılan kurulum",
+      "destinationUrl": "Hedef URL",
+      "error": {
+        "create": "Token oluşturulamadı",
+        "generic": "Taşıma token’ı işlemi başarısız oldu. Yeniden deneyin.",
+        "notActive": "Bu taşıma token’ı artık etkin değil. Devam etmek için yeni bir token oluşturun.",
+        "rateLimited": "Çok fazla taşıma token’ı isteği yapıldı. Kısa süre sonra yeniden deneyin.",
+        "regenerate": "Token yenilenemedi",
+        "revoke": "Token iptal edilemedi",
+        "tokenUsed": "Bu taşıma token’ı zaten kullanıldı. Devam etmek için yeni bir token oluşturun.",
+        "writeLocked": "Bu proje salt okunur durumdayken taşıma token’ı denetimleri kullanılamaz. Taşımayı tamamlamak veya iptal etmek için önce “Taşıma” ayarlarına dönün."
+      },
+      "expires": "Bitiş",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Şimdi sona eriyor} one {# dakika içinde sona erer} other {# dakika içinde sona erer}}",
+      "header": "Taşıma token’ı",
+      "noneDescription": "İçe aktarmayı başlatmak için bir token oluşturun. Yalnızca bir kez gösterilir, 60 dakika içinde sona erer ve başarılı içe aktarmadan sonra geçersiz olur.",
+      "noneTitle": "Etkin token yok",
+      "noTokenIssued": "Token verilmedi. Hiçbir şey açığa çıkmadı.",
+      "readOnlyRole": "Taşıma denetimleri proje yöneticilerine ve sahiplerine açıktır.",
+      "regenerating": "Token yenileniyor",
+      "remaining": "{count, plural, =0 {şimdi sona eriyor} one {# dakika kaldı} other {# dakika kaldı}}",
+      "reusable": "Yeniden kullanılabilir",
+      "reusableDetails": "yeniden kullanılabilir",
+      "revoke": "Token’ı iptal et",
+      "revoking": "İptal ediliyor",
+      "roll": "Token’ı yenile",
+      "scope": "Kapsam {scope}",
+      "scopeFull": "Tüm proje",
+      "scopeKeywords": "Anahtar kelimeler",
+      "security": {
+        "cloud": "Token yalnızca bu projeye içe aktarma erişimi verir. Sağlayıcılarınıza veya faturalandırmaya asla erişmez. Kendiliğinden sona erer ve kullanılmadan önce istediğiniz zaman iptal edilebilir.",
+        "instance": "Token yalnızca bu projeye içe aktarma erişimi verir. Sağlayıcı kimlik bilgilerine asla erişmez. Kendiliğinden sona erer ve kullanılmadan önce istediğiniz zaman iptal edilebilir."
+      },
+      "singleUse": "Tek kullanımlık",
+      "singleUseDetails": "tek kullanım",
+      "scopeLabel": "Kapsam",
+      "targetProject": "Hedef proje",
+      "tryAgain": "Yeniden dene",
+      "valueHidden": "Bu token’ı şimdi kopyalayın. Güvenlik için, sayfayı yeniledikten veya bu sayfadan ayrıldıktan sonra yeniden gösterilemez."
+    },
+    "reachability": {
+      "copy": "Komutu kopyala",
+      "destinationFollowUp": "Oluşturulan HTTPS URL’sini kaynaktaki “Hedef URL” alanında kullanın ve aktarım bitene kadar komutu çalışır tutun. <learnMore>Daha fazla bilgi</learnMore>.",
+      "intro": "Bu adrese yalnızca bu makineden ulaşılır. Quick Tunnel ile geçici olarak yayınlayın.",
+      "runningLocal": "Yerelde mi çalışıyor?",
+      "sourceFollowUp": "Oluşturulan HTTPS URL’sini buraya yapıştırın, sonra uyumluluk denetimini yeniden çalıştırın. <learnMore>Daha fazla bilgi</learnMore>.",
+      "unreachable": "Hedefe bu kurulumdan ulaşılamıyorsa geçici bir Cloudflare Tunnel kullanın ya da bir ZIP paketi içe aktarın."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Aktarım tamamlandı. {visibility, select, none {} other {{visibility} }}Sıralama kontrollerine devam etmek için sağlayıcıları yeniden bağlayın.",
+        "imported": "{items} içe aktarıldı. {visibility, select, none {} other {{visibility} }}Sıralama kontrollerine devam etmek için sağlayıcıları yeniden bağlayın.",
+        "importedWithSkipped": "{items} içe aktarıldı. {skipped} atlandı. {visibility, select, none {} other {{visibility} }}Sıralama kontrollerine devam etmek için sağlayıcıları yeniden bağlayın.",
+        "visibilityNote": "{count, plural, one {Alınan # geçmiş kaydının derinliği bilinmiyor.} other {Alınan # geçmiş kaydının derinliği bilinmiyor.}} Derinliği bilinmeyen sıralama kontrolleri “Görünürlük” metriğini güncellemez. Etkilenen anahtar kelimeler yine de bu metriğin kapsadığı toplam anahtar kelime sayısına dahil edilir."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# uyarı kuralı} other {# uyarı kuralı}}",
+        "alertRulesSkipped": "{count, plural, one {# uyarı kuralı} other {# uyarı kuralı}}",
+        "competitors": "{count, plural, one {# rakip} other {# rakip}}",
+        "competitorsSkipped": "{count, plural, one {# rakip} other {# rakip}}",
+        "history": "{count, plural, one {# geçmiş satırı} other {# geçmiş satırı}}",
+        "historySkipped": "{count, plural, one {# geçmiş satırı} other {# geçmiş satırı}}",
+        "historyUnknownDepth": "{count, plural, one {derinliği bilinmeyen, alınan # geçmiş satırı} other {derinliği bilinmeyen, alınan # geçmiş satırı}}",
+        "keywords": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+        "keywordsCreated": "{count, plural, one {# yeni anahtar kelime} other {# yeni anahtar kelime}}",
+        "keywordsSkipped": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+        "notificationPreferences": "{count, plural, one {# bildirim tercihi} other {# bildirim tercihi}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# bildirim tercihi} other {# bildirim tercihi}}",
+        "savedViews": "{count, plural, one {# kayıtlı görünüm} other {# kayıtlı görünüm}}",
+        "savedViewsSkipped": "{count, plural, one {# kayıtlı görünüm} other {# kayıtlı görünüm}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# uyarı kuralı içe aktarıldı} other {# uyarı kuralı içe aktarıldı}}",
+        "alertRulesSkipped": "{count, plural, one {# uyarı kuralı atlandı} other {# uyarı kuralı atlandı}}",
+        "competitors": "{count, plural, one {# rakip içe aktarıldı} other {# rakip içe aktarıldı}}",
+        "competitorsSkipped": "{count, plural, one {# rakip atlandı} other {# rakip atlandı}}",
+        "history": "{count, plural, one {# geçmiş satırı içe aktarıldı} other {# geçmiş satırı içe aktarıldı}}",
+        "historySkipped": "{count, plural, one {# geçmiş satırı atlandı} other {# geçmiş satırı atlandı}}",
+        "historyUnknownDepth": "{count, plural, one {derinliği bilinmeyen, alınan # geçmiş satırı} other {derinliği bilinmeyen, alınan # geçmiş satırı}}",
+        "keywords": "{count, plural, one {# anahtar kelime içe aktarıldı} other {# anahtar kelime içe aktarıldı}}",
+        "keywordsCreated": "{count, plural, one {# yeni anahtar kelime oluşturuldu} other {# yeni anahtar kelime oluşturuldu}}",
+        "keywordsSkipped": "{count, plural, one {# anahtar kelime atlandı} other {# anahtar kelime atlandı}}",
+        "notificationPreferences": "{count, plural, one {# bildirim tercihi içe aktarıldı} other {# bildirim tercihi içe aktarıldı}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# bildirim tercihi atlandı} other {# bildirim tercihi atlandı}}",
+        "savedViews": "{count, plural, one {# kayıtlı görünüm içe aktarıldı} other {# kayıtlı görünüm içe aktarıldı}}",
+        "savedViewsSkipped": "{count, plural, one {# kayıtlı görünüm atlandı} other {# kayıtlı görünüm atlandı}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Hata günlüğünü indir",
+      "failed": {
+        "fallback": "İçe aktarma tamamlanamadı. Yeni bir token oluşturup yeniden gönderin.",
+        "followUp": "Şimdiye kadar içe aktarılanlar bu projede kalır.",
+        "stopped": "Aktarım %{progress, number} değerinde durdu.",
+        "timedOut": "İçe aktarma zaman aşımına uğradı. Yeni bir token oluşturup yeniden gönderin."
+      },
+      "importingDescription": "Anahtar kelimeler, sıralama geçmişi, etiketler ve uyarı kuralları bu projeye aktarılıyor.",
+      "importingPill": "Aktarılıyor",
+      "importingTitle": "Aktarım sürüyor",
+      "importJob": "İçe aktarma işi",
+      "newToken": "Yeni token",
+      "notesPill": "Notlar",
+      "notesTitle": "Notlarla geri yüklendi",
+      "openProject": "Projeyi aç",
+      "pending": "beklemede",
+      "readyDescription": "Aktarımı başlatmak için tek kullanımlık token’ı kaynak kurulumla paylaşın.",
+      "readyPill": "Hazır",
+      "readyTitle": "Almaya hazır",
+      "receivingDescription": "{source} üzerinden dışa aktarma paketi alınıyor.",
+      "receivingPill": "Alınıyor",
+      "receivingTitle": "Paket alınıyor",
+      "retryFromSource": "Ardından kaynaktan yeniden gönderin.",
+      "successPill": "Bitti",
+      "successTitle": "Aktarım tamamlandı",
+      "failedPill": "Başarısız",
+      "failedTitle": "Aktarım başarısız"
+    }
+  }
+}

@@ -6,23 +6,23 @@
     },
     "steps": {
       "create_project": "プロジェクトを作成",
-      "connect_source": "データソースを接続",
-      "add_keywords": "最初のキーワードを追跡",
+      "connect_source": "データソースを連携",
+      "add_keywords": "最初のキーワードをトラッキング",
       "first_check": "最初の順位チェックを実行",
       "confirm_competitors": "競合を確定"
     },
     "result": {
-      "completedChecks": "{count, plural, other {順位チェック完了 # 件}}",
+      "completedChecks": "{count, plural, other {順位チェック#件完了}}",
       "moreCount": "+{count, number}",
       "more": {
-        "competitors": "{count, plural, other {ほか # 件の競合サイト}}",
-        "keywords": "{count, plural, other {ほか # 件のキーワード}}",
-        "sources": "{count, plural, other {ほか # 件のデータソース}}"
+        "competitors": "{count, plural, other {ほか#件の競合ドメイン}}",
+        "keywords": "{count, plural, other {ほか#件のキーワード}}",
+        "sources": "{count, plural, other {ほか#件のデータソース}}"
       }
     },
     "cta": {
       "create_project": "プロジェクトを作成",
-      "connect_source": "データソースを接続",
+      "connect_source": "データソースを連携",
       "add_keywords": "キーワードを追加",
       "run_first_check": "最初のチェックを実行",
       "run_first_check_now": "今すぐ実行"
@@ -31,45 +31,46 @@
       "needs_data_source": "先にデータソースが必要です",
       "needs_keywords": "先にキーワードが必要です",
       "needs_first_check": "最初のチェック結果が必要です",
-      "running": "実行中: {total, number}件中{completed, number}件をチェック済み",
-      "scheduledToday": "予定: 本日 {time} ({timezone}) に実行",
-      "scheduledTomorrow": "予定: 明日 {time} ({timezone}) に実行",
-      "scheduledInDays": "予定: {days, plural, other {#日後}}の {time} ({timezone}) に実行"
+      "running": "実行中：{total, plural, other {#件}}中{completed, number}件をチェック済み",
+      "scheduledToday": "スケジュール済み：本日{time}（{timezone}）に実行",
+      "scheduledTomorrow": "スケジュール済み：明日{time}（{timezone}）に実行",
+      "scheduledInDays": "スケジュール済み：{days, plural, other {#日後}}の{time}（{timezone}）に実行"
     },
     "walkthrough": {
       "create_project": {
-        "active": "追跡するプロジェクトの名前を入力してください。詳細は後からプロジェクト設定で変更できます。",
-        "done": "プロジェクトを作成したときに行われたことです。ドメインを1件設定し、すべてのチェックとインポートがその範囲に限定されます。名前とドメインはプロジェクト設定にあります。"
+        "active": "トラッキングするプロジェクトの名前を入力してください。詳細は後から「プロジェクト設定」で変更できます。",
+        "done": "プロジェクト作成時に設定済みです。1つのドメインを登録しており、すべてのチェックとインポートがこのドメインを対象に実行されます。名前とドメインは「プロジェクト設定」で確認・変更できます。"
       },
       "add_keywords": {
-        "active": "キーワードを1行に1件ずつ入力または貼り付けてください。すでに追跡中のキーワードとの重複は自動で除外されます。",
-        "done": "最初のキーワードを追加したときに行われたことです。各キーワードは固有の市場とデバイスを持ち、順位トラッカーのキーワード行で変更できます。"
+        "active": "キーワードを1行に1件ずつ入力または貼り付けてください。すでにトラッキング中のキーワードとの重複は自動で除外されます。",
+        "done": "最初のキーワード追加時に設定済みです。各キーワードには個別の市場とデバイスが設定されており、Rank Trackerのキーワード行から変更できます。"
       },
       "connect_source": {
-        "active": "Search Console は無料のトラフィックデータを追加します。最新の順位チェックには、順位データソースを選択してください。",
-        "done": "順位データソースが設定されています。プロバイダーでソースと使用設定を確認できます。"
+        "active": "Search Consoleを連携すると、無料のトラフィックデータを取得できます。最新の順位チェックには、順位データソースを選択してください。",
+        "done": "順位データソースが設定されています。「プロバイダー」でソースと利用設定を確認できます。"
       },
       "first_check": {
-        "active": "最初のチェックを実行すると、追跡中のキーワードの順位を取得します。チェックの設定はプロジェクトの追跡設定にあります。",
-        "done": "最初のチェックで対象の順位とURLが保存されました。新しいキーワードは「実行 → スケジュール」で追加するまで手動のままです。"
+        "active": "最初のチェックを実行すると、トラッキング中のキーワードの順位を取得します。チェックの設定はプロジェクトのトラッキング設定で確認・変更できます。",
+        "done": "最初のチェックで対象の順位とランクインURLが保存されました。新しいキーワードは「実行履歴 → スケジュール」で割り当てるまで手動のままです。",
+        "ready": "Verify your domain in the card above to run your first rank check free."
       }
     },
     "competitors": {
       "blocked": "候補は完了した順位チェックから生成されます。このステップは最初のチェックの完了後に利用できます。",
-      "ready": "追跡する競合ドメインを選択してください。設定で後から変更できます。",
-      "skipped": "スキップしました。競合ドメインは追跡されず、選択を確定するまでシェアオブボイスは無効のままです。",
-      "confirmed": "確定しました。選択した競合ドメインの追跡を開始しました。",
-      "none": "候補はまだありません。競合ドメインを追加するか、後から設定で行ってください。",
+      "ready": "トラッキングする競合ドメインを選択してください。「設定」で後から変更できます。",
+      "skipped": "スキップしました。競合ドメインはトラッキングされず、選択を確定するまでシェアオブボイスは無効のままです。",
+      "confirmed": "確定しました。選択した競合ドメインのトラッキングを開始しました。",
+      "none": "候補はまだありません。競合ドメインを追加するか、後から「設定」で行ってください。",
       "review": "競合を確認",
-      "addOwn": "自分で追加",
+      "addOwn": "手動で追加",
       "skip": "今はスキップ",
       "modalAdd": "競合を追加",
       "modalReview": "競合を確認",
-      "trackSelected": "選択項目を追跡",
-      "trackCount": "{count, plural, other {競合#件}}を追跡",
+      "trackSelected": "選択項目をトラッキング",
+      "trackCount": "{count, plural, other {競合#件}}をトラッキング",
       "saving": "保存中...",
-      "select": "追跡するドメインを選択してください。",
-      "noneLeft": "候補はもうありません。自分で競合ドメインを追加できます。",
+      "select": "トラッキングするドメインを選択してください。",
+      "noneLeft": "候補はもうありません。手動で競合ドメインを追加できます。",
       "back": "戻る",
       "cancel": "キャンセル",
       "confirmError": "選択したすべての競合を確定できませんでした。再試行してください。",
@@ -92,16 +93,16 @@
         "suggestedDescription": "非ブランドキーワード2件以上に出現しています。",
         "otherTitle": "結果に含まれるその他のドメイン",
         "otherDescription": "この結果だけでは競合とは判断できません。自社サイトと競合する場合のみ追加してください。",
-        "evidence": "{of, number}件中{seenOn, number}件のキーワードで検出 / 最高{bestPosition, number}位",
-        "platform": "{coverage}、プラットフォームまたはディレクトリ",
-        "limited": "{coverage}、根拠が限定的",
+        "evidence": "{of, plural, other {#件}}中{seenOn, number}件のキーワードで検出 / 最高{bestPosition, number}位",
+        "platform": "{coverage} · プラットフォームまたはディレクトリ",
+        "limited": "{coverage} · 根拠が少ない",
         "remove": "削除"
       }
     },
     "completion": {
       "allComplete": "セットアップのすべてのステップが完了",
       "heading": "次にできること",
-      "acknowledged": "セットアップは完了しました。プロジェクトの接続状況を確認したいときは、いつでもこのページに戻れます。",
+      "acknowledged": "セットアップは完了しました。プロジェクトの連携状況を確認したいときは、いつでもこのページに戻れます。",
       "helper": "準備ができたらセットアップを確定してください。プロジェクトの既存のデータと設定はそのまま保持されます。",
       "finish": "セットアップを完了",
       "checklistError": "セットアップを完了するには、すべてのステップを終えてください。",
@@ -110,11 +111,11 @@
     "goFurther": {
       "heading": "さらに活用する",
       "ai": {
-        "title": "AI アシスタントを接続",
-        "description": "Claude、ChatGPT などの MCP クライアントを接続します。"
+        "title": "AIアシスタントを連携",
+        "description": "Claude、ChatGPTなどのMCPクライアントを連携します。"
       },
       "github": {
-        "title": "GitHub で bisibility にスターを付ける",
+        "title": "GitHubでbisibilityにスターを付ける",
         "description": "無料のオープンソースです。スターが励みになります。"
       },
       "team": {

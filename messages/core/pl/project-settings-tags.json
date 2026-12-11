@@ -5,7 +5,7 @@
       "pages": "Strony",
       "rule": "Reguła",
       "tag": "Tag",
-      "actions": "Akcje",
+      "actions": "Działania",
       "usedIn": "Użyty w"
     },
     "delete": {
@@ -19,11 +19,11 @@
       "usageSegmentOnly": "{count, plural, one {Używany przez # segment.} few {Używany przez # segmenty.} many {Używany przez # segmentów.} other {Używany przez # segmentu.}}"
     },
     "empty": "Nie ma jeszcze tagów.",
-    "lead": "Jeden zestaw tagów dla całego projektu, używany na stronach i przy słowach kluczowych.",
+    "lead": "Jeden zestaw tagów dla całego projektu, przypisywany do stron i słów kluczowych.",
     "menu": "Więcej działań dla {name}",
     "menuDelete": "Usuń",
     "menuEdit": "Edytuj regułę",
-    "menuMerge": "Scal z...",
+    "menuMerge": "Scal z…",
     "menuRename": "Zmień nazwę",
     "merge": {
       "alerts": "{count, plural, one {# alert} few {# alerty} many {# alertów} other {# alertu}}",
@@ -35,17 +35,17 @@
       "keywords": "{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
       "none": "Nic innego nie używa tego tagu. Zostanie usunięty.",
       "pages": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
-      "rule": "Reguła stron przechodzi, bo {target} nie ma własnej.",
+      "rule": "Reguła stron zostanie przeniesiona, ponieważ tag {target} nie ma własnej.",
       "savedViews": "{count, plural, one {# zapisany widok} few {# zapisane widoki} many {# zapisanych widoków} other {# zapisanego widoku}}",
-      "summary": "{counts} przechodzą do tagu {target}.",
-      "title": "Scal tag {name} z"
+      "summary": "Przeniesienie do tagu {target}: {counts}.",
+      "title": "Scal tag {name} z innym tagiem"
     },
     "new": "Nowy tag",
     "rename": {
       "cancel": "Anuluj",
       "confirm": "Zmień nazwę",
       "error": "Nie udało się zmienić nazwy tagu.",
-      "exists": "Tag {name} już istnieje. Scal z nim.",
+      "exists": "Tag {name} już istnieje. Zamiast tego scal z nim ten tag.",
       "label": "Nowa nazwa",
       "required": "Wpisz nazwę tagu.",
       "title": "Zmień nazwę tagu {name}",
@@ -57,7 +57,7 @@
       "sitemap": "mapa witryny",
       "urls": "{count, plural, one {# adres URL} few {# adresy URL} many {# adresów URL} other {# adresu URL}}"
     },
-    "ruleLead": "Reguła utrzymuje tag na pasujących stronach, także na stronach dodanych później.",
+    "ruleLead": "Reguła automatycznie przypisuje tag do pasujących stron, także tych dodanych później.",
     "tableLabel": "Tagi projektu",
     "usage": {
       "alert": "{count, plural, one {# alert} few {# alerty} many {# alertów} other {# alertu}}",
@@ -69,7 +69,7 @@
       "tooltipSavedViews": "Zapisane widoki: {names}"
     },
     "where": {
-      "body": "Filtr stron, Według tagu i Porównanie. Filtr i zapisane widoki Rank Trackera. Cel reguły alertu. Filtr Wszystkie tagi na pulpicie.",
+      "body": "Filtr stron, „Według tagu” i „Porównanie”. Filtr i zapisane widoki Rank Trackera. Cel reguły alertu. Filtr „Wszystkie tagi” na pulpicie.",
       "title": "Gdzie działają tagi"
     }
   }

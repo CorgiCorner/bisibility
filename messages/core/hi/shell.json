@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "एक्शन",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: कीवर्ड जोड़ें",
+        "exportKeywords": "Rank Tracker: कीवर्ड एक्सपोर्ट करें",
+        "importCsv": "Rank Tracker: CSV इंपोर्ट करें",
+        "signOut": "साइन आउट करें",
+        "toggleTheme": "थीम बदलें",
+        "newProject": "New project"
+      },
+      "close": "बंद करें",
+      "closeAriaLabel": "कमांड पैलेट बंद करें",
+      "dialogAriaLabel": "कमांड पैलेट",
+      "groups": {
+        "keywords": "कीवर्ड",
+        "markets": "मार्केट",
+        "navigate": "नेविगेट करें",
+        "onThisPage": "इस पेज पर",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "अकाउंट",
+        "downloadFile": "फ़ाइल डाउनलोड करें",
+        "goTo": "यहां जाएं",
+        "keyword": "कीवर्ड",
+        "market": "मार्केट",
+        "newKeyword": "नया कीवर्ड",
+        "theme": "थीम",
+        "uploadFile": "फ़ाइल अपलोड करें",
+        "project": "Project"
+      },
+      "marketNavigation": "{market} में {section}",
+      "navigation": {
+        "docs": "डॉक्स और सेल्फ़-होस्टिंग"
+      },
+      "noMatches": "कोई मेल नहीं मिला",
+      "open": "खोलें",
+      "placeholder": "कीवर्ड, व्यू और एक्शन खोजें...",
+      "search": "खोजें",
+      "searchTooltip": "खोजें ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "साइडबार समेटें",
+      "expandSidebar": "साइडबार फैलाएं",
+      "badges": {
+        "experimental": "प्रायोगिक",
+        "new": "नया"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "रैंकिंग ट्रैक करें और कीवर्ड, वेबसाइट, बैकलिंक और साइट की सेहत पर रिसर्च करें।"
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "AI जवाबों में ब्रांड की विज़िबिलिटी ट्रैक करें।"
+        },
+        "reports": {
+          "label": "डेटा और रिपोर्ट",
+          "tag": "डेटा",
+          "tooltip": "कनेक्टेड सर्च डेटा और सहेजी गई रिपोर्ट देखें।"
+        },
+        "project": {
+          "label": "प्रोजेक्ट",
+          "tag": "प्रोजेक्ट",
+          "tooltip": "प्रोजेक्ट कॉन्फ़िगरेशन और साझा ऑपरेशन।"
+        }
+      },
+      "items": {
+        "alerts": "अलर्ट",
+        "backlinks": "Backlinks",
+        "competitors": "प्रतिस्पर्धी",
+        "dashboard": "डैशबोर्ड",
+        "domainOverview": "Domain Overview",
+        "install": "इंस्टॉल",
+        "integrations": "प्रोवाइडर",
+        "keywordResearch": "कीवर्ड रिसर्च",
+        "markets": "मार्केट",
+        "rankTracker": "Rank Tracker",
+        "runs": "रन",
+        "schedules": "शेड्यूल",
+        "usage": "उपयोग",
+        "pages": "पेज",
+        "searchConsole": "Search Console",
+        "annotations": "एनोटेशन",
+        "settings": "सेटिंग्स",
+        "aiVisibility": "ब्रांड विज़िबिलिटी",
+        "promptResearch": "प्रॉम्प्ट रिसर्च",
+        "promptExplorer": "मॉडल प्लेग्राउंड",
+        "siteAudit": "Site Audit",
+        "projectContext": "Project Context",
+        "agentReports": "रिपोर्ट",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP प्लेग्राउंड"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai search",
+          "promptTracker": "Prompt Tracker",
+          "promptResearch": "प्रॉम्प्ट रिसर्च",
+          "brandVisibility": "ब्रांड विज़िबिलिटी"
+        },
+        "modelPlayground": {
+          "promptPlayground": "प्रॉम्प्ट प्लेग्राउंड",
+          "compareModels": "मॉडल की तुलना",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "एजेंट रिपोर्ट"
+        }
+      },
+      "menu": "मेन्यू"
+    },
+    "notifications": {
+      "empty": "कोई सूचना नहीं",
+      "markAllRead": "सभी को पढ़ा हुआ मार्क करें",
+      "markReadError": "सूचनाओं को पढ़ा हुआ मार्क नहीं किया जा सका। कृपया फिर कोशिश करें।",
+      "title": "सूचनाएं",
+      "incident": {
+        "title": "प्रोवाइडर प्रमाण की समीक्षा",
+        "resolved": "प्रोवाइडर प्रमाण की समीक्षा पूरी हुई।",
+        "noRepeat": "हमने इन जांचों को अपने आप दोबारा नहीं चलाया।",
+        "counts": "{results}; {costs}।",
+        "resultUnderReviewCount": "{count, plural, one {# परिणाम समीक्षा में} other {# परिणाम समीक्षा में}}",
+        "resultRecoveredCount": "{count, plural, one {# रिकवर किया गया परिणाम} other {# रिकवर किए गए परिणाम}}",
+        "resultPartialCount": "{count, plural, one {# आंशिक परिणाम} other {# आंशिक परिणाम}}",
+        "resultProviderErrorCount": "{count, plural, one {# प्रोवाइडर त्रुटि} other {# प्रोवाइडर त्रुटियां}}",
+        "resultMissingCount": "{count, plural, one {# परिणाम उपलब्ध नहीं} other {# परिणाम उपलब्ध नहीं}}",
+        "costMeasuredCount": "{count, plural, one {# जांच की लागत मापी गई} other {# जांच की लागत मापी गई}}",
+        "costUnknownCount": "{count, plural, one {# जांच की लागत अज्ञात} other {# जांच की लागत अज्ञात}}",
+        "costUnderReviewCount": "{count, plural, one {# जांच की लागत समीक्षा में} other {# जांच की लागत समीक्षा में}}",
+        "costConflictCount": "{count, plural, one {# जांच की लागत में टकराव} other {# जांच की लागत में टकराव}}"
+      },
+      "summary": {
+        "manualTitle": "मैन्युअल जांच का सारांश",
+        "scheduledTitle": "निर्धारित जांच: {window} UTC",
+        "down": "{count, plural, one {# नीचे} other {# नीचे}}",
+        "up": "{count, plural, one {# ऊपर} other {# ऊपर}}",
+        "failed": "{count, plural, one {# विफल} other {# विफल}}",
+        "under_review": "{count, plural, one {# समीक्षा में} other {# समीक्षा में}}",
+        "unchanged": "{count, plural, one {# अपरिवर्तित} other {# अपरिवर्तित}}",
+        "new": "{count, plural, one {# नया} other {# नए}}",
+        "linkedIncidents": "{count, plural, one {# लिंक किया गया इंसिडेंट} other {# लिंक किए गए इंसिडेंट}}",
+        "clientScheduledTitle": "निर्धारित जांच: {window} ({timeZone})",
+        "viewRuns": "रन देखें",
+        "viewIncident": "इंसिडेंट देखें"
+      },
+      "openIncidents": "ओपन इंसिडेंट",
+      "allNotifications": "सभी सूचनाएं",
+      "filterError": "ओपन इंसिडेंट लोड नहीं हो सके।",
+      "allTab": "सभी",
+      "incidentsTab": "इंसिडेंट",
+      "accountBlock": {
+        "title": "{provider} कनेक्शन पॉज़ किया गया",
+        "body": "\"प्रोवाइडर\" में प्रोवाइडर अकाउंट जांचें। आपका मौजूदा शेड्यूल सहेजा हुआ है।",
+        "resolvedTitle": "{provider} अकाउंट सत्यापित हुआ",
+        "resolvedBody": "भविष्य की जांच इस कनेक्शन का उपयोग कर सकती हैं, बशर्ते कोई अकाउंटिंग होल्ड बाकी न हो। छूटी हुई जांच अपने आप दोबारा नहीं चलाई जातीं।",
+        "billing": "\"प्रोवाइडर\" में प्रोवाइडर अकाउंट का भुगतान या उपलब्ध क्षमता जांचें।",
+        "credentials": "\"प्रोवाइडर\" में प्रोवाइडर के क्रेडेंशियल अपडेट करने के लिए किसी प्रोजेक्ट ओनर से कहें।",
+        "restricted": "\"प्रोवाइडर\" में प्रोवाइडर अकाउंट की अनुमतियां जांचें।"
+      }
+    },
+    "operations": {
+      "actionError": "यह ऑपरेशन अपडेट नहीं हो सका। रीफ़्रेश करके फिर कोशिश करें।",
+      "activity": "गतिविधि",
+      "closeActivity": "गतिविधि बंद करें",
+      "gsc": {
+        "states": {
+          "completed": "पूरा हुआ",
+          "delayed": "विलंबित",
+          "failed": "विफल",
+          "importing": "इंपोर्ट हो रहा है",
+          "paused": "पॉज़ किया गया",
+          "queued": "कतार में",
+          "reconnectRequired": "दोबारा कनेक्ट करना ज़रूरी",
+          "statusUnavailable": "स्थिति उपलब्ध नहीं",
+          "waitingForData": "डेटा की प्रतीक्षा",
+          "waitingForGoogle": "Google की प्रतीक्षा"
+        },
+        "title": "Search Console इंपोर्ट"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "इस माह (UTC) रिपोर्ट की गई प्रोवाइडर लागत: {spent}। मासिक प्रोजेक्ट बजट सीमा: {cap}। वर्तमान सीमाओं और किसी भी अनसुलझी अकाउंटिंग के लिए \"उपयोग\" की समीक्षा करें।",
+          "budgetWithoutAmounts": "उपयोग की समीक्षा ज़रूरी है। दोबारा कोशिश करने से पहले बजट और अनसुलझी अकाउंटिंग जांचें।",
+          "keywordArchived": "जांच शुरू होने से पहले यह कीवर्ड आर्काइव कर दिया गया, इसलिए उसे कोई लागत लगने से पहले ही रोक दिया गया।",
+          "marketInactive": "इस कीवर्ड का मार्केट पॉज़ है, इसलिए जांच को कोई लागत लगने से पहले ही रोक दिया गया।",
+          "noProvider": "यह रन शुरू करने के लिए \"प्रोवाइडर\" में चुना गया डेटा स्रोत जांचें।",
+          "providerUnavailable": "प्रोवाइडर अभी पहुंच में नहीं है। दोबारा कनेक्ट होते ही रन अपने आप शुरू हो जाएगा।",
+          "waiting": "यह रन शुरू होने की प्रतीक्षा में है। संभव होते ही यह अपने आप जारी रहेगा।",
+          "workerCloud": "बैकग्राउंड वर्कर अभी पहुंच में नहीं है। दोबारा कनेक्ट होते ही रन अपने आप शुरू हो जाएगा।",
+          "workerSelfHost": "बैकग्राउंड वर्कर नहीं चल रहा है। उसे फिर शुरू करें और रन अपने आप शुरू हो जाएगा।"
+        },
+        "keywordCount": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+        "scope": "{selection} के अनुसार {keywords}",
+        "selectionKinds": {
+          "all": "सभी ट्रैक किए गए कीवर्ड",
+          "filter": "फ़िल्टर",
+          "legacy_schedule": "शेड्यूल",
+          "rerun": "दोबारा चलाने का चयन",
+          "retry_failed": "विफल टारगेट",
+          "scheduled_due": "निर्धारित शेड्यूल आइटम",
+          "selected": "चुने गए कीवर्ड",
+          "single": "एक कीवर्ड"
+        },
+        "targetUnit": "{count, plural, one {टारगेट} other {टारगेट}}",
+        "titles": {
+          "api": "API रन",
+          "manual": "मैन्युअल रन",
+          "retry": "रीट्राई रन",
+          "scheduled": "निर्धारित रन"
+        }
+      },
+      "emptyDescription": "कोई रैंक चेक या इंपोर्ट जारी नहीं है। पूरे हुए रैंक चेक का रिकॉर्ड \"रन\" में और इंपोर्ट का Search Console में रहता है।",
+      "emptyTitle": "कुछ नहीं चल रहा",
+      "pillAria": "{count, plural, =0 {कोई ऑपरेशन नहीं} one {# {state} ऑपरेशन, गतिविधि खोलें} other {# {state} ऑपरेशन, गतिविधि खोलें}}",
+      "pillTitle": "{count, plural, =0 {कोई ऑपरेशन नहीं} one {# {state} ऑपरेशन} other {# {state} ऑपरेशन}}",
+      "runs": "रन",
+      "stale": "लाइव अपडेट उपलब्ध नहीं हैं। आखिरी ज्ञात ऑपरेशन दिखाए जा रहे हैं।",
+      "states": {
+        "blocked": "रुका हुआ",
+        "failed": "विफल",
+        "running": "चल रहा",
+        "waiting": "प्रतीक्षा में"
+      },
+      "viewAll": "सभी रन देखें",
+      "recent": {
+        "title": "हाल के रन",
+        "pill": "हाल के",
+        "dismiss": "हटाएं",
+        "counts": "{completed, plural, one {# पूरा} other {# पूरे}} · {up, plural, one {# ऊपर} other {# ऊपर}} · {down, plural, one {# नीचे} other {# नीचे}} · {failed, plural, one {# विफल} other {# विफल}}",
+        "underReview": "{count, number} समीक्षा में",
+        "incident": "इंसिडेंट देखें",
+        "outcomes": {
+          "succeeded": "पूरा हुआ",
+          "partial": "आंशिक रूप से पूरा",
+          "failed": "विफल",
+          "deferred": "टाला गया",
+          "unconfirmed": "कन्फ़र्म नहीं"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "ट्रायल",
+      "trialDaysShort": "{days, plural, one {ट्रायल · # दिन} other {ट्रायल · # दिन}}",
+      "trialDays": "{days, plural, one {ट्रायल · # दिन बाकी} other {ट्रायल · # दिन बाकी}}",
+      "free": "Free",
+      "freeTitle": "Free प्लान। आपका सेटअप सहेजा गया है और कोई जांच नहीं चलती। जांच चलाने के लिए पेड प्लान सक्रिय करें।"
+    },
+    "userMenu": {
+      "accountMenu": "अकाउंट मेन्यू",
+      "accountSettings": "अकाउंट सेटिंग्स",
+      "discord": "Discord",
+      "docs": "डॉक्स और सेल्फ़-होस्टिंग",
+      "feedback": "फ़ीडबैक भेजें",
+      "homepage": "होमपेज",
+      "github": "GitHub",
+      "roleInProject": "{project} में {role}",
+      "roles": {
+        "admin": "एडमिन",
+        "auditor": "ऑडिटर",
+        "member": "सदस्य",
+        "owner": "ओनर",
+        "viewer": "व्यूअर"
+      },
+      "signOut": "साइन आउट करें",
+      "signOutError": "साइन आउट नहीं हो सका। कृपया फिर कोशिश करें।",
+      "fallbackName": "आपका अकाउंट",
+      "opensInNewTab": "{label} (नए टैब में खुलता है)",
+      "activity": "गतिविधि और बैज"
+    },
+    "market": {
+      "add": "मार्केट जोड़ें",
+      "all": "सभी सक्रिय मार्केट",
+      "count": "{count, plural, =0 {खाली} one {# कीवर्ड} other {# कीवर्ड}}",
+      "dialog": "मार्केट बदलें",
+      "empty": "कीवर्ड कहां और किस भाषा में ट्रैक करने हैं, यह चुनने के लिए अपना पहला मार्केट जोड़ें।",
+      "find": "मार्केट खोजें",
+      "findPlaceholder": "मार्केट खोजें...",
+      "list": "मार्केट",
+      "noMatches": "कोई मार्केट मेल नहीं खाता।",
+      "noMarkets": "कोई मार्केट नहीं",
+      "paused": "पॉज़ किया गया"
+    },
+    "header": {
+      "toolbar": "हेडर कंट्रोल",
+      "changeContext": "कॉन्टेक्स्ट बदलें",
+      "copyRunId": "रन ID कॉपी करें",
+      "gettingStartedProgress": "सेटअप करें, {total, plural, one {# चरण} other {# चरणों}} में से {settled} पूरे",
+      "noMarkets": "कोई मार्केट नहीं",
+      "subtitles": {
+        "account": "अपना bisibility अकाउंट मैनेज करें। इसकी सेटिंग्स प्रोजेक्ट सेटिंग्स से अलग हैं।",
+        "alerts": "रैंकिंग बदलने पर सूचना पाएं।",
+        "audit": "प्रोजेक्ट के बदलाव और सुरक्षा घटनाओं की समीक्षा करें।",
+        "backlinks": "देखें कि किसी साइट से कौन लिंक करता है, क्या बदला, और हर रन से पहले उसकी लागत कितनी होगी।",
+        "competitors": "अपने ट्रैक किए गए कीवर्ड पर प्रतिस्पर्धियों से तुलना करें।",
+        "docs": "bisibility इंस्टॉल, कॉन्फ़िगर और सेल्फ़-होस्ट करें।",
+        "domainOverview": "किसी भी डोमेन की अनुमानित ऑर्गेनिक विज़िबिलिटी का विश्लेषण करें।",
+        "gettingStartedComplete": "हो गया। नीचे सब कुछ वैकल्पिक है।",
+        "gettingStartedIncomplete": "अपनी पहली पोज़िशन तक चार चरण।",
+        "integrations": "डेटा प्रोवाइडर और एनालिटिक्स स्रोत कनेक्ट करें।",
+        "install": "अपने AI एजेंट, एडिटर या स्क्रिप्ट को वही डेटा उपयोग करने दें जो आप यहां देखते हैं।",
+        "importFromAnotherInstance": "एक बार के माइग्रेशन टोकन से इस प्रोजेक्ट में डेटा लाएं।",
+        "instanceAdministration": "ग्रोथ, उपयोग और अकाउंट एडमिनिस्ट्रेशन।",
+        "instanceAdministrationAudit": "इंस्टेंस एडमिनिस्ट्रेटर की गतिविधि और नतीजे।",
+        "instanceAdministrationOverview": "वर्कर की सेहत और ऑपरेटर डायग्नोस्टिक्स।",
+        "keywordResearch": "ट्रैक करने लायक सर्च फ़्रेज़ खोजें, जहां हर लुकअप से पहले लागत दिखती है।",
+        "markets": "लोकेशन, कीवर्ड डिफ़ॉल्ट और मार्केट लाइफ़साइकिल मैनेज करें।",
+        "preferences": "थीम और व्यक्तिगत डिफ़ॉल्ट।",
+        "runs": "इस प्रोजेक्ट के रैंक चेक, Prompt Tracker और Search Console इंपोर्ट।",
+        "pages": "प्रोजेक्ट के ज्ञात URL, हर एक की एक पंक्ति।",
+        "searchConsole": "Google ने क्या बताया, क्या रोका, और आपके पास क्या रहता है।",
+        "security": "पासवर्ड, सेशन और अकाउंट सुरक्षा।",
+        "timeline": "आपके नोट के साथ Google अपडेट, डिप्लॉय, कंटेंट और साइटमैप के बदलाव।",
+        "annotations": "आपके नोट के साथ Google अपडेट, डिप्लॉय, कंटेंट और साइटमैप के बदलाव।",
+        "aiVisibility": "उपलब्ध प्रोवाइडर ऑब्ज़र्वेशन से ब्रांड मेंशन और साइटेशन।",
+        "promptResearch": "डेटासेट के वे सवाल खोजें जो लोग आपके मार्केट के बारे में AI से पूछते हैं और वे साइटें जिनका जवाबों में साइटेशन होता है।",
+        "promptExplorer": "एक सवाल, कई मॉडल। तुलना करें कि वे किसका नाम लेते हैं और किन पेज का साइटेशन देते हैं।",
+        "siteAudit": "अपनी प्रोजेक्ट साइट क्रॉल करें और URL के अनुसार समस्याएं जांचें।",
+        "projectContext": "आपके एजेंट के लिए बिज़नेस, ऑडियंस, प्रोडक्ट और लक्ष्य।",
+        "agentReports": "इस प्रोजेक्ट के सदस्यों के साथ साझा किए गए सहेजे हुए विश्लेषण।",
+        "aiTracking": "समय के साथ AI जवाब, ब्रांड मेंशन और साइटेशन वाले स्रोतों की निगरानी करें।"
+      },
+      "titles": {
+        "account": "अकाउंट सेटिंग्स",
+        "alerts": "अलर्ट",
+        "audit": "ऑडिट लॉग",
+        "backlinks": "Backlinks",
+        "competitors": "प्रतिस्पर्धी",
+        "dashboard": "डैशबोर्ड",
+        "docs": "डॉक्स",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "सेटअप करें",
+        "integrations": "प्रोवाइडर",
+        "install": "इंस्टॉल",
+        "importFromAnotherInstance": "दूसरे इंस्टेंस से इंपोर्ट करें",
+        "instanceAdministration": "इंस्टेंस एडमिनिस्ट्रेशन",
+        "keywordDetails": "कीवर्ड का विवरण",
+        "keywordResearch": "कीवर्ड रिसर्च",
+        "markets": "मार्केट",
+        "overview": "ओवरव्यू",
+        "preferences": "प्राथमिकताएं",
+        "rankTracker": "Rank Tracker",
+        "run": "रन",
+        "runs": "रन",
+        "schedules": "शेड्यूल",
+        "usage": "उपयोग",
+        "pages": "पेज",
+        "searchConsole": "Search Console",
+        "security": "सुरक्षा",
+        "settings": "सेटिंग्स",
+        "timeline": "एनोटेशन",
+        "annotations": "एनोटेशन",
+        "aiVisibility": "ब्रांड विज़िबिलिटी",
+        "promptResearch": "प्रॉम्प्ट रिसर्च",
+        "promptExplorer": "मॉडल प्लेग्राउंड",
+        "siteAudit": "Site Audit",
+        "projectContext": "Project Context",
+        "agentReports": "रिपोर्ट",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP प्लेग्राउंड"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "इंस्टेंस एडमिन",
+        "manualMode": "इंस्टेंस एडमिन · मैन्युअल मोड",
+        "schemaDrift": "इंस्टेंस एडमिन · स्कीमा ड्रिफ़्ट",
+        "workerDifferentQueues": "इंस्टेंस एडमिन · वर्कर अलग कतारों पर",
+        "workerDown": "इंस्टेंस एडमिन · वर्कर बंद",
+        "workerStatusUnknown": "इंस्टेंस एडमिन · वर्कर की स्थिति अज्ञात"
+      },
+      "privacyChoices": "गोपनीयता विकल्प"
+    },
+    "workspace": {
+      "create": "प्रोजेक्ट बनाएं",
+      "createDescription": "नए प्रोजेक्ट में दूसरों के साथ सहयोग करें",
+      "empty": "आपके बनाए और जॉइन किए गए प्रोजेक्ट तुरंत स्विच करने के लिए यहां दिखते हैं।",
+      "find": "प्रोजेक्ट खोजें",
+      "findPlaceholder": "प्रोजेक्ट खोजें...",
+      "newProject": "नया प्रोजेक्ट",
+      "noData": "{count, number} कतार में - कोई डेटा नहीं",
+      "project": "प्रोजेक्ट",
+      "projects": "प्रोजेक्ट",
+      "sample": "सैंपल",
+      "switch": "प्रोजेक्ट बदलें",
+      "keywordCount": "{count, plural, =0 {# कीवर्ड} one {# कीवर्ड} other {# कीवर्ड}}",
+      "defaultProject": {
+        "error": "आपका डिफ़ॉल्ट प्रोजेक्ट अपडेट नहीं हो सका। कृपया फिर कोशिश करें।",
+        "isDefault": "डिफ़ॉल्ट प्रोजेक्ट",
+        "isDefaultDescription": "इस प्रोजेक्ट को पहले खुलने से रोकने के लिए चुनें।",
+        "label": "डिफ़ॉल्ट प्रोजेक्ट: {name}",
+        "makeDefault": "डिफ़ॉल्ट प्रोजेक्ट बनाएं",
+        "makeDefaultDescription": "साइन इन करने पर पहले खुलता है।"
+      },
+      "limitReached": "{limit, plural, one {# प्रोजेक्ट} other {# प्रोजेक्ट}} की सीमा पूरी हुई",
+      "limitHelp": "आपका अकाउंट अधिकतम {limit, plural, one {# प्रोजेक्ट} other {# प्रोजेक्टों}} का ओनर हो सकता है। सीमा बढ़वाने के लिए क्लिक करके सपोर्ट से संपर्क करें या ऐसा प्रोजेक्ट हटाएं जिसकी अब ज़रूरत नहीं है।",
+      "limitSupportMessage": "नमस्ते, कृपया मेरे प्रोजेक्ट की सीमा बढ़ा दें। मेरा अकाउंट अधिकतम {limit, plural, one {# प्रोजेक्ट} other {# प्रोजेक्ट}} का ओनर हो सकता है।",
+      "allProjects": "सभी प्रोजेक्ट"
+    },
+    "writeMode": {
+      "migrationSettings": "माइग्रेशन सेटिंग्स",
+      "reasons": {
+        "migrated": "प्रोजेक्ट माइग्रेट होकर बंद किया गया",
+        "migrationHold": "माइग्रेशन होल्ड के दौरान केवल पढ़ने योग्य"
+      },
+      "migrated": {
+        "detail": "यह प्रोजेक्ट किसी दूसरे bisibility इंस्टेंस पर चला गया है। \"सेटिंग्स\" में दोबारा सक्रिय करने तक बदलाव करना और रैंक चेक बंद रहते हैं।",
+        "title": "प्रोजेक्ट माइग्रेट हो गया - इस इंस्टेंस पर बंद है।"
+      },
+      "migrationHold": {
+        "detail": "डेटा अब भी देखा जा सकता है। डेटा में बदलाव, इंपोर्ट, प्रोवाइडर में बदलाव और नए रैंक चेक शुरू करने पर रोक है। बदलाव फिर से शुरू करने के लिए \"सेटिंग्स\" में माइग्रेशन रद्द करें। \"एडवांस्ड\" में दिखता है कि होल्ड अपने आप कब हट सकता है। हर घंटे चलने वाला वर्कर उसके कुछ देर बाद उसे हटा देता है।",
+        "title": "प्रोजेक्ट केवल पढ़ने योग्य है - माइग्रेशन जारी है।"
+      }
+    },
+    "demo": {
+      "createAccount": "अपना अकाउंट बनाएं",
+      "editableOwner": {
+        "message": "यहां आपके किए बदलाव डेमो विज़िटर को दिखाई देते हैं।",
+        "title": "डेमो वर्कस्पेस।"
+      },
+      "editableViewer": {
+        "message": "सहेजा गया रीड-ओनली डेटा देखें। बदलाव और नई जांच बंद हैं।"
+      },
+      "legacy": {
+        "message": "सहेजी गई रैंकिंग देखें। बदलाव और नई जांच बंद हैं।"
+      },
+      "readOnlyTitle": "केवल पढ़ने योग्य डेमो।",
+      "snapshot": "स्नैपशॉट: {date} UTC"
+    },
+    "backup": {
+      "cancel": "रद्द करें",
+      "duration": "आमतौर पर एक मिनट से कम",
+      "errors": {
+        "keywordLimit": "इस पैकेज में अधिकतम {limit, plural, one {# कीवर्ड} other {# कीवर्ड}} शामिल हो सकते हैं।",
+        "rankCheckLimit": "इस पैकेज में प्रति कीवर्ड अधिकतम {limit, plural, one {# रैंक चेक} other {# रैंक चेक}} शामिल हो सकते हैं।",
+        "unsupportedHistory": "इस पैकेज में ऐसा इतिहास है जिसे एक्सपोर्ट नहीं किया जा सकता।"
+      },
+      "exportError": "इंस्टेंस इंपोर्ट पैकेज का एक्सपोर्ट विफल रहा।",
+      "exporting": "एक्सपोर्ट हो रहा है...",
+      "exportPackage": "पैकेज एक्सपोर्ट करें",
+      "included": "शामिल",
+      "lastExport": {
+        "days": "पिछला एक्सपोर्ट {count, number} दिन पहले",
+        "hours": "पिछला एक्सपोर्ट {count, number} घंटे पहले",
+        "justNow": "पिछला एक्सपोर्ट अभी-अभी",
+        "minutes": "पिछला एक्सपोर्ट {count, number} मिनट पहले",
+        "never": "कभी एक्सपोर्ट नहीं किया",
+        "yesterday": "पिछला एक्सपोर्ट कल"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "थ्रेशोल्ड, टारगेट और डिलीवरी चैनल",
+          "label": "अलर्ट नियम"
+        },
+        "competitors": {
+          "description": "ट्रैक किए गए डोमेन और उनके लेबल",
+          "label": "प्रतिस्पर्धी"
+        },
+        "keywords": {
+          "description": "नाम, टैग और टारगेट URL",
+          "label": "कीवर्ड और टैग"
+        },
+        "notification_preferences": {
+          "description": "प्रोजेक्ट की सूचना के विकल्प",
+          "label": "सूचना प्राथमिकताएं"
+        },
+        "projects": {
+          "description": "नाम, डोमेन और इंपोर्ट मेटाडेटा",
+          "label": "प्रोजेक्ट का विवरण"
+        },
+        "rank_checks": {
+          "description": "सुरक्षित रखी गई हर पोज़िशन और रैंकिंग URL",
+          "label": "रैंक का इतिहास"
+        },
+        "saved_views": {
+          "description": "नाम और प्रोजेक्ट फ़िल्टर कॉन्फ़िगरेशन",
+          "label": "सहेजे गए व्यू"
+        }
+      },
+      "subtitle": "{projectName} की पूरी कॉपी जिसे आप सेल्फ़-होस्ट में रिस्टोर कर सकते हैं",
+      "success": "पैकेज एक्सपोर्ट और डाउनलोड हो गया।",
+      "title": "प्रोजेक्ट डेटा एक्सपोर्ट करें"
+    },
+    "announcements": {
+      "learnMore": "और जानें"
+    },
+    "realtime": {
+      "live": "लाइव",
+      "reconnecting": "दोबारा कनेक्ट हो रहा है",
+      "connecting": "कनेक्ट हो रहा है"
+    },
+    "activation": {
+      "action": "प्लान सक्रिय करें"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "फ़्रीज़"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "प्रोजेक्ट क्रियाएं",
+        "runCheck": "जांच चलाएं…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "यह प्रोजेक्ट फ़्रीज़ है। इसे सक्रिय करने के लिए <verify>अपनी वेबसाइट का स्वामित्व सत्यापित करें</verify>।",
+      "quickCheck": {
+        "title": "जांच चलाएं",
+        "description": "चुनें कि आप इस प्रोजेक्ट के लिए क्या जांचना चाहते हैं।",
+        "rankCheckTitle": "रैंक जांच",
+        "rankCheckDescription": "{count, plural, one {# ट्रैक किए गए कीवर्ड की जांच करें और शुरू करने से पहले लागत देखें।} other {सभी # ट्रैक किए गए कीवर्ड की जांच करें और शुरू करने से पहले लागत देखें।}}",
+        "rankCheckEmpty": "अभी कोई ट्रैक किया गया कीवर्ड नहीं है। जोड़ने के लिए Rank Tracker खोलें।",
+        "siteAuditTitle": "साइट ऑडिट",
+        "siteAuditDescription": "तकनीकी स्वास्थ्य और SEO समस्याओं के लिए पृष्ठ क्रॉल करें।",
+        "domainOverviewTitle": "डोमेन अवलोकन",
+        "domainOverviewDescription": "ऑर्गेनिक ट्रैफ़िक, रैंकिंग कीवर्ड और डोमेन इतिहास देखें।",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating, रेफ़रिंग डोमेन और लिंक प्रोफ़ाइल देखें।",
+        "allKeywordsTitle": "सभी कीवर्ड जांचें ({count})",
+        "sampleProjectNotice": "सैंपल प्रोजेक्ट वास्तविक जांच नहीं चलाते हैं। लाइव जांच चलाने के लिए अपना खुद का प्रोजेक्ट चुनें या बनाएं।",
+        "paymentUnavailableError": "इस प्रोजेक्ट के प्रदाता कनेक्शन के लिए अभी मूल्य निर्धारण उपलब्ध नहीं है। प्रदाता जांचें या पुनः प्रयास करें।",
+        "activationRequiredError": "लाइव जांच चलाने से पहले अपना डोमेन सत्यापित करें या अपना प्लान सक्रिय करें।",
+        "subscriptionRequiredError": "इस जांच को चलाने के लिए सशुल्क प्लान आवश्यक है।",
+        "contextLoadError": "लॉन्च सेटिंग्स लोड नहीं की जा सकीं। पुनः प्रयास करें।"
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

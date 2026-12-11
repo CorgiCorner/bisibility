@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Tutte le esecuzioni",
+      "alphabeticalByKeyword": "Ordine alfabetico per keyword.",
+      "alphabetical": "Alfabetico",
+      "allTargets": "Tutti",
+      "api": "API",
+      "archived": "Archiviate",
+      "cancel": "Annulla",
+      "cancelling": "Annullamento",
+      "cancelRun": "Annulla esecuzione",
+      "copyParentRunId": "Copia ID dell’esecuzione principale",
+      "copyRunId": "Copia ID dell’esecuzione {id}",
+      "cost": "Costo",
+      "duration": "Durata",
+      "emptyDescription": "Le esecuzioni compaiono qui quando ne parte una: manualmente, da una pianificazione o tramite l’API.",
+      "emptyTitle": "Ancora nessuna esecuzione",
+      "firstCheck": "Primo controllo {relative}",
+      "firstCheckIn": "Primo controllo tra",
+      "filterTargets": "Filtra target",
+      "from": "da",
+      "history": "Cronologia",
+      "inProgress": "In corso",
+      "keepRun": "Mantieni esecuzione",
+      "keyword": "Keyword",
+      "launchedBy": "Avviata da",
+      "loadMore": "Carica altri",
+      "loadTwentyMore": "Carica altri 20",
+      "loadingTargets": "Non è stato possibile caricare altri obiettivi. Riprova.",
+      "manualRun": "Esecuzione manuale",
+      "manageSchedules": "Gestisci pianificazioni",
+      "newRunsWhileReading": "{count, plural, one {# esecuzione avviata mentre leggevi} many {# esecuzioni avviate mentre leggevi} other {# esecuzioni avviate mentre leggevi}}",
+      "newestFirst": "Prima i più recenti",
+      "newestFirstActive": "Prima i più recenti finché questa esecuzione è attiva.",
+      "nextCheck": "Prossimo controllo {relative}",
+      "nextSevenDays": "Prossimi 7 giorni · prima le più vicine",
+      "noScheduledRuns": "Nessuna esecuzione pianificata prevista nei prossimi 7 giorni.",
+      "notStarted": "Non avviata",
+      "nothingBilled": "nessun addebito",
+      "nothingSent": "Non è stato inviato nulla.",
+      "planned": "Prevista",
+      "plannedRun": "Esecuzione prevista",
+      "plannedRunCount": "{count, plural, one {# esecuzione prevista} many {# esecuzioni previste} other {# esecuzioni previste}}",
+      "progress": "Avanzamento",
+      "progressAria": "Avanzamento dell’esecuzione: {progress}",
+      "provider": "Provider",
+      "aTeamMember": "un membro del team",
+      "durationMinutes": "{count, plural, one {# min} many {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} many {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# keyword} many {# keyword} other {# keyword}} · {targets, plural, one {# target} many {# target} other {# target}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# keyword} many {# keyword} other {# keyword}} / {targets, plural, one {# obiettivo} many {# obiettivi} other {# obiettivi}}",
+      "relative": {
+        "days": "Giorni mancanti: {count, number}",
+        "dueNow": "prevista ora",
+        "hours": "tra {count, number} h",
+        "minutes": "tra {count, number} min",
+        "notScheduled": "Non pianificato",
+        "shortDays": "Giorni: {count, number}",
+        "shortHours": "{count, number} h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Tutte le keyword monitorate",
+        "filter": "Keyword filtrate",
+        "legacy_schedule": "Keyword pianificate",
+        "rerun": "Selezione da ripetere",
+        "retry_failed": "Target non riusciti",
+        "scheduled_due": "Elementi della pianificazione da eseguire",
+        "selected": "Keyword selezionate",
+        "single": "Una keyword"
+      },
+      "remaining": "Rimanenti",
+      "retry": "Riprova",
+      "retryDeferred": "Riprova {count, number} {count, plural, one {target rinviato} many {target rinviati} other {target rinviati}}",
+      "retryFailed": "Riprova {count, number} {count, plural, one {obiettivo non riuscito} many {obiettivi non riusciti} other {obiettivi non riusciti}}",
+      "retryRun": "Ripeti esecuzione",
+      "retryNow": "Riprova ora",
+      "run": "Esecuzione",
+      "runCount": "{count, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}",
+      "runCounters": "Contatori dell’esecuzione",
+      "runInProgress": "Esecuzione in corso",
+      "runNotices": "Note dell’esecuzione",
+      "runOptions": "Opzioni dell’esecuzione",
+      "runScope": "Ambito dell’esecuzione",
+      "runTargetFilters": "Filtra obiettivi",
+      "runTargets": "Obiettivi in questa esecuzione",
+      "runs": "Esecuzioni",
+      "runsCouldNotLoad": "Non è stato possibile caricare le esecuzioni. Riprova.",
+      "runsRefreshFailed": "Non è stato possibile aggiornare le esecuzioni terminate. Riprova.",
+      "scheduled": "Pianificata",
+      "scheduleActor": "Pianificazione",
+      "scheduledRun": "Esecuzione pianificata",
+      "selection": "Selezione",
+      "show": "Mostra",
+      "showingMore": "Mostrati: {count, number} - altri disponibili",
+      "skipOnce": "Salta una volta",
+      "skipped": "Saltata",
+      "startRun": "Esegui ora",
+      "started": "Avviata",
+      "status": "Stato",
+      "target": "{count, plural, one {# obiettivo} many {# obiettivi} other {# obiettivi}}",
+      "targets": "{count, plural, one {# obiettivo} many {# obiettivi} other {# obiettivi}}",
+      "targetsInRun": "Obiettivi in questa esecuzione",
+      "unavailable": "-",
+      "unknownDate": "una data sconosciuta",
+      "updateFailed": "Non è stato possibile aggiornare l’esecuzione. Riprova.",
+      "you": "Tu",
+      "actions": {
+        "editBudget": "Modifica budget",
+        "connectionSettings": "Impostazioni di connessione",
+        "workerStatus": "Stato del worker",
+        "reviewUsage": "Controlla utilizzo"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Costo del provider riportato questo mese (UTC): {spent}. Limite di budget mensile del progetto: {cap}. } other {}}Controlla l’utilizzo per i limiti attuali e gli eventuali conteggi in sospeso.",
+        "budgetReached": "Budget raggiunto",
+        "guidance": "Indicazioni per l’esecuzione bloccata",
+        "keywordArchived": "Keyword archiviata",
+        "keywordArchivedDescription": "Questa keyword è stata archiviata prima dell’avvio del controllo, che è stato quindi interrotto prima di generare costi.",
+        "locationLanguageUnavailable": "Coppia lingua e località fuori catalogo",
+        "marketInactive": "Mercato non attivo",
+        "marketInactiveDescription": "Il mercato di questa keyword è in pausa, quindi il controllo è stato interrotto prima di generare costi.",
+        "noProvider": "Nessun provider funzionante",
+        "noProviderDescription": "Controlla la fonte dati selezionata in «Provider» per avviare questa esecuzione.",
+        "providerUnavailable": "Provider non disponibile",
+        "providerUnavailableDescription": "Il provider non è raggiungibile al momento. L’esecuzione riparte da sola appena si riconnette.",
+        "targetPaused": "Obiettivo in pausa - riprende quando lo riattivi",
+        "waiting": "In attesa di avvio",
+        "waitingDescription": "Controlla che cosa impedisce l’avvio di questa esecuzione.",
+        "workerCloudDescription": "Il worker in background non è raggiungibile al momento. L’esecuzione riparte da sola appena si riconnette.",
+        "workerSelfHostDescription": "Il worker in background non è in esecuzione. Riavvialo e l’esecuzione riparte da sola.",
+        "workerWaiting": "In attesa del worker in background",
+        "reviewUsage": "Controlla budget e utilizzo",
+        "reviewUsageDescription": "Questa esecuzione è bloccata. Controlla l’utilizzo e gli eventuali conteggi in sospeso prima di riprovare. L’azzeramento mensile potrebbe non risolvere il problema.",
+        "usageUnconfirmed": "Utilizzo da confermare",
+        "usageUnconfirmedDescription": "L’utilizzo precedente non è stato confermato. Controlla l’utilizzo prima di riprovare.",
+        "planRequired": "Bloccata: serve un piano",
+        "verifyProvider": "Bloccata: verifica il provider",
+        "reason": "Bloccata: {reason}"
+      },
+      "cancelDialog": {
+        "body": "L’annullamento riguarda solo questa esecuzione. Non cambia la pianificazione e non rimuove i risultati completati.",
+        "completedKept": "Gli obiettivi completati e i relativi risultati vengono conservati.",
+        "outcome": "Esito dell’annullamento",
+        "providerFinishes": "I target già inviati al provider vengono completati e addebitati.",
+        "stateLine": "{count, plural, one {# target potrebbe essere ancora in carico al provider.} many {# target potrebbero essere ancora in carico al provider.} other {# target potrebbero essere ancora in carico al provider.}}",
+        "title": "Vuoi annullare questa esecuzione?",
+        "unsentStop": "Gli obiettivi non ancora inviati si fermano subito."
+      },
+      "counters": {
+        "cancelledNote": "fermati prima dell’invio",
+        "completedNote": "controlli completati",
+        "deferredNote": "nuovo tentativo alla prossima esecuzione",
+        "failedNote": "nessuna posizione registrata",
+        "notTerminal": "in attesa o in corso",
+        "skippedBeforeStart": "{count, plural, one {# saltato prima dell’avvio} many {# saltati prima dell’avvio} other {# saltati prima dell’avvio}}",
+        "showReviewTargets": "{count, plural, one {Mostra # target da verificare} other {Mostra # target da verificare}}",
+        "unconfirmedTargets": "{count, plural, one {# target non confermato} other {# target non confermati}}",
+        "checkedRanked": "Controlli: {checked, number}. Con posizione: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Il budget è stato raggiunto prima del calcolo del prezzo di questo controllo.",
+          "label": "Budget raggiunto"
+        },
+        "budget_missing": {
+          "detail": "Per questo progetto non è configurato un budget mensile.",
+          "label": "Budget mancante"
+        },
+        "credentials_unavailable": {
+          "detail": "Le credenziali del provider per questo controllo non sono disponibili.",
+          "label": "Credenziali non disponibili"
+        },
+        "credits_exhausted": {
+          "detail": "Il saldo disponibile si è esaurito prima di questo controllo.",
+          "label": "Crediti esauriti"
+        },
+        "dispatcher_disabled": {
+          "detail": "Il dispatcher dei controlli del posizionamento è disattivato su questa installazione.",
+          "label": "Dispatcher disattivato"
+        },
+        "keyword_archived": {
+          "detail": "La keyword è stata archiviata prima che questo controllo potesse partire.",
+          "label": "Keyword archiviata"
+        },
+        "market_inactive": {
+          "detail": "Il mercato di questa keyword non è più attivo.",
+          "label": "Mercato non attivo"
+        },
+        "migration_hold": {
+          "detail": "I controlli sono in pausa finché questo progetto è in sospensione per migrazione.",
+          "label": "Sospensione per migrazione"
+        },
+        "no_provider": {
+          "detail": "Nessun provider era disponibile per questo controllo.",
+          "label": "Nessun provider"
+        },
+        "openIntegrations": "Apri Provider",
+        "primary_provider_not_dataforseo": {
+          "detail": "I controlli in coda pianificati partono solo se DataForSEO è il provider principale.",
+          "label": "I controlli in coda richiedono DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Questo progetto non può eseguire controlli del posizionamento pianificati.",
+          "label": "Il progetto non può eseguire controlli"
+        },
+        "provider_account_blocked": {
+          "detail": "Questo controllo non è stato inviato perché l’account del provider richiede attenzione.",
+          "label": "L’account del provider richiede attenzione"
+        },
+        "project_read_only": {
+          "detail": "Questo progetto è in sola lettura, quindi il controllo è stato rimandato.",
+          "label": "Progetto in sola lettura"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "I controlli DataForSEO pianificati sono disattivati su questa installazione.",
+          "label": "Controlli pianificati disattivati"
+        },
+        "queued_submission_disabled": {
+          "detail": "L’invio in coda dei controlli del posizionamento è disattivato nella modalità di pianificazione attuale.",
+          "label": "Invio disattivato"
+        },
+        "quote_unavailable": {
+          "detail": "Il prezzo del provider non era disponibile. Questo target verrà ripetuto alla prossima esecuzione.",
+          "label": "Prezzo non disponibile"
+        },
+        "rate_limited": {
+          "detail": "Il limite di frequenza del provider ha rimandato questo controllo alla prossima esecuzione.",
+          "label": "Limite di frequenza"
+        },
+        "reviewBudget": "Verifica il budget",
+        "schedule_ineligible": {
+          "detail": "La pianificazione di questa keyword non consente più un controllo automatico.",
+          "label": "Pianificazione non automatica"
+        },
+        "unknown": {
+          "detail": "Questo controllo è stato rinviato e verrà ripetuto alla prossima esecuzione.",
+          "label": "Rinviato"
+        },
+        "usage_unconfirmed": {
+          "detail": "L’utilizzo del provider non è del tutto confermato, quindi questo controllo è stato rimandato.",
+          "label": "Utilizzo non confermato"
+        }
+      },
+      "facts": {
+        "actual": "effettivo",
+        "blockedSince": "Bloccata da",
+        "chosenAtLaunch": "scelto all’avvio",
+        "cost": "Costo",
+        "deferredBeforeProvider": "rimandato prima della scelta del provider",
+        "elapsed": "Trascorso",
+        "estimated": "Costo stimato",
+        "estimate": "stima",
+        "estimateWithCost": "stima {cost}",
+        "finished": "Terminata {time}",
+        "firstCheck": "Primo controllo tra",
+        "noRateYet": "ancora nessuna tariffa",
+        "notChosen": "non scelto",
+        "notChosenYet": "non ancora scelto",
+        "notFinished": "Non terminata",
+        "nothingBilled": "nessun addebito",
+        "scheduledOccurrence": "occorrenza pianificata",
+        "selection": "Selezione",
+        "setWhenPlanned": "impostato in pianificazione",
+        "spreadAcrossDay": "distribuiti nella giornata",
+        "spreadAcrossInterval": "distribuiti nell’intervallo",
+        "spent": "Speso finora",
+        "started": "Avviata {time}",
+        "startsAtScheduledTime": "parte all’orario pianificato",
+        "startsIn": "Parte tra",
+        "startsWithinMinutes": "parte entro {count, number} min dall’orario pianificato",
+        "waitingToStart": "In attesa di avvio",
+        "waitingForWorker": "In attesa del worker",
+        "executedBy": "Provider utilizzato"
+      },
+      "filters": {
+        "all": "Tutti",
+        "targets": "{count, plural, one {# obiettivo} many {# obiettivi} other {# obiettivi}}"
+      },
+      "notices": {
+        "budgetReached": "Gli obiettivi sono in pausa perché il budget è stato raggiunto.",
+        "checksRunning": "I target di posizionamento sono in esecuzione.",
+        "dismiss": "Ignora",
+        "dismissAria": "Ignora questa nota",
+        "editBudget": "Modifica budget",
+        "failedTargets": "{count, plural, one {# obiettivo non riuscito nelle ultime 24 ore.} many {# obiettivi non riusciti nelle ultime 24 ore.} other {# obiettivi non riusciti nelle ultime 24 ore.}}",
+        "keywordDetail": "I dati di posizionamento compariranno al termine degli obiettivi in corso.",
+        "resume": "Modifica il budget per riattivare i target.",
+        "retry": "Riprova",
+        "retryAria": "Riprova gli obiettivi non riusciti",
+        "viewRuns": "Vedi esecuzioni"
+      },
+      "plannedSection": {
+        "budgetReached": "I target sono in pausa perché il limite di budget è stato raggiunto.",
+        "editBudget": "Modifica budget",
+        "runNow": "Esegui ora",
+        "running": "In corso",
+        "scheduled": "Pianificate"
+      },
+      "summary": {
+        "matched": "Target selezionati con controlli avviati: {started, number} su {total, number}",
+        "processed": "Target elaborati: {processed, number} su {total, number}",
+        "selected": "{count, plural, one {# obiettivo selezionato} many {# obiettivi selezionati} other {# obiettivi selezionati}}",
+        "skippedBy": "Saltato da {name} il {date}",
+        "skippedExplanation": "I target saltati non vengono inviati al provider e non costano nulla.",
+        "resultNotConfirmed": "Risultato non confermato",
+        "viewCheckLog": "Visualizza il registro del controllo",
+        "unconfirmedPosition": "Per i controlli interessati non è stata salvata alcuna posizione confermata. Servirebbe un controllo separato per cercare una nuova posizione.",
+        "unconfirmedResults": "{count, plural, one {Non siamo riusciti a confermare il risultato del provider per un controllo. Il controllo non è stato ripetuto per evitare un utilizzo duplicato.} other {Non siamo riusciti a confermare i risultati del provider per più controlli. Quei controlli non sono stati ripetuti per evitare un utilizzo duplicato.}}"
+      },
+      "table": {
+        "actual": "effettivo",
+        "archived": "Archiviata",
+        "cost": "Costo",
+        "device": "Dispositivo",
+        "keyword": "Keyword",
+        "market": "Mercato",
+        "next": "Prossima",
+        "perRun": "per esecuzione",
+        "position": "Posizione",
+        "progress": "Avanzamento",
+        "progressValue": "{processed, number} / {total, number} target",
+        "run": "Esecuzione",
+        "scheduledBy": "Saltato da {name} · mai inviato",
+        "selection": "Selezione",
+        "started": "Avviata",
+        "status": "Stato"
+      },
+      "targetPresentation": {
+        "note": "Nota",
+        "providerAuth": "Le credenziali del provider vanno riconnesse.",
+        "providerBilling": "L’account del provider necessita di fondi prima che questo controllo possa essere eseguito.",
+        "providerRateLimited": "Il provider sta limitando temporaneamente le richieste.",
+        "providerRestricted": "Il provider ha limitato questo account.",
+        "providerTransient": "Il provider è temporaneamente non disponibile.",
+        "providerUnknown": "Il provider non è riuscito a completare questo controllo.",
+        "skippedBeforeStart": "Saltato prima dell’avvio",
+        "sendUnconfirmed": "Nessun nuovo tentativo, per evitare un utilizzo duplicato.",
+        "stoppedAfterStart": "Fermato dopo l’avvio",
+        "providerCapacityUnavailable": "I controlli sono temporaneamente non disponibili per questo provider. Non ti è stato addebitato nulla. Riprova più tardi, oppure connetti le tue chiavi del provider.",
+        "costNotRecorded": "Costo non registrato",
+        "scheduleChanged": "Pianificazione cambiata. Annullato prima dell’avvio.",
+        "organicDepthNotCovered": "I risultati organici restituiti non coprivano la profondità richiesta, quindi non è stato possibile stabilire né una posizione né un’assenza.",
+        "waiting": "In attesa",
+        "notInTop": "Fuori dalla top {depth, number}",
+        "fallback": "{failed} non riuscito ({detail}), completato con {completed}",
+        "coverageUnknown": "Copertura sconosciuta"
+      },
+      "operations": "Operazioni",
+      "usageNotRecorded": "Non registrato",
+      "estimatedOperations": "stima {count}",
+      "needsReview": "Da verificare",
+      "retryReview": {
+        "title": "Verifica i controlli rimandati",
+        "cancel": "Annulla",
+        "confirm": "Riprova questi controlli",
+        "warning": "Ogni nuovo tentativo è a pagamento e dipende dallo stato attuale dell’account del provider. Una connessione bloccata può causare un nuovo rinvio.",
+        "targets": "{count, plural, one {# controllo da riprovare} many {# controlli da riprovare} other {# controlli da riprovare}}",
+        "loadFailed": "Non è stato possibile caricare i controlli. Chiudi questa finestra e riprova.",
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "verifyConnection": "Verifica la tua connessione a {provider}",
+      "connectionVerified": "Connessione verificata. Questi controlli restano rimandati. La prossima esecuzione pianificata può usare questa connessione.",
+      "sealedAccountPaused": "Il provider approvato è in pausa. Avvia una nuova esecuzione per verificare un’anteprima dei costi aggiornata prima di pagare per un altro tentativo.",
+      "startNewRun": "Avvia una nuova esecuzione",
+      "accountBlock": {
+        "provider_billing": "{provider}: non inviato perché fatturazione o capacità richiedono attenzione.",
+        "provider_auth": "{provider}: non inviato perché le credenziali sono state rifiutate.",
+        "provider_account_restricted": "{provider}: non inviato perché l’accesso è stato limitato.",
+        "not_verified": "{provider}: non inviato perché l’account non era verificato.",
+        "accounting_review": "{provider}: non inviato, in attesa della revisione contabile."
+      },
+      "retryLinks": "Esecuzioni correlate",
+      "retryOf": "Nuovo tentativo di {id}",
+      "retriedIn": "Ritentato in {id}"
+    }
+  }
+}

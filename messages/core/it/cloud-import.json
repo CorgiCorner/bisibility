@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Crea un token di migrazione monouso che autorizza un’istanza self-hosted a inviare i propri dati in questo progetto ospitato.",
+      "cloudLayoutDescription": "Cloud: attività mirate di configurazione e importazione per il tuo progetto.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Importazione dell’istanza",
+      "instanceDescription": "Crea un token di migrazione monouso che autorizza un’altra istanza bisibility a inviare i propri dati in questo progetto.",
+      "instanceTitle": "Importa da un’altra istanza"
+    },
+    "screen": {
+      "backToSetup": "Torna alla configurazione",
+      "cloudSubtitle": "Crea un token monouso che permette a un’istanza self-hosted di inviare i propri dati in questo progetto.",
+      "cloudTitle": "Importa da self-host",
+      "instanceSubtitle": "Crea un token monouso che permette a un’altra istanza di inviare i propri dati in questo progetto.",
+      "instanceTitle": "Importa da un’altra istanza",
+      "onboardSubtitle": "Diventerà il tuo nuovo progetto ospitato.",
+      "onboardTitle": "Importa i tuoi dati self-hosted",
+      "settings": "Impostazioni"
+    },
+    "source": {
+      "instance": "istanza di origine",
+      "selfHost": "istanza self-hosted"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Progetto",
+      "setupProgress": "Passaggio {current, number} su {total, number}"
+    },
+    "token": {
+      "activeDescription": "Il valore è nascosto. Rigenera il token se devi copiarne uno.",
+      "activeTitle": "Token attivo presente",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Autorizza un’{source} a inviare la propria esportazione in <workspace>{project}</workspace>.",
+      "copy": "Copia {label}",
+      "createdBy": "Creato da {email}",
+      "createdTitle": "Token creato",
+      "create": "Crea token di migrazione",
+      "creating": "Creazione del token in corso",
+      "defaultSource": "istanza self-hosted",
+      "destinationUrl": "URL di destinazione",
+      "error": {
+        "create": "Impossibile creare il token",
+        "generic": "Azione sul token di migrazione non riuscita. Riprova.",
+        "notActive": "Questo token di migrazione non è più attivo. Creane uno nuovo per continuare.",
+        "rateLimited": "Troppe richieste di token di migrazione. Riprova tra poco.",
+        "regenerate": "Impossibile rigenerare il token",
+        "revoke": "Impossibile revocare il token",
+        "tokenUsed": "Questo token di migrazione è già stato usato. Creane uno nuovo per continuare.",
+        "writeLocked": "I controlli del token di migrazione non sono disponibili mentre questo progetto è in sola lettura. Torna alle impostazioni di migrazione per completare o annullare prima la migrazione."
+      },
+      "expires": "Scadenza",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Scade ora} one {Scade tra # minuto} many {Scade tra # minuti} other {Scade tra # minuti}}",
+      "header": "Token di migrazione",
+      "noneDescription": "Crea un token per avviare un’importazione. Viene mostrato una sola volta, scade dopo 60 minuti e viene consumato dopo un’importazione riuscita.",
+      "noneTitle": "Nessun token attivo",
+      "noTokenIssued": "Nessun token è stato emesso. Nulla è stato esposto.",
+      "readOnlyRole": "I controlli di migrazione sono disponibili per gli amministratori e i proprietari del progetto.",
+      "regenerating": "Rigenerazione del token in corso",
+      "remaining": "{count, plural, =0 {scade ora} one {# minuto rimanente} many {# minuti rimanenti} other {# minuti rimanenti}}",
+      "reusable": "Riutilizzabile",
+      "reusableDetails": "riutilizzabile",
+      "revoke": "Revoca token",
+      "revoking": "Revoca in corso",
+      "roll": "Rigenera token",
+      "scope": "Ambito {scope}",
+      "scopeFull": "Progetto completo",
+      "scopeKeywords": "Keyword",
+      "security": {
+        "cloud": "Il token concede l’accesso di importazione solo a questo progetto, mai ai tuoi provider o alla fatturazione. Scade automaticamente e puoi revocarlo in qualsiasi momento prima dell’uso.",
+        "instance": "Il token concede l’accesso di importazione solo a questo progetto, mai alle credenziali dei provider. Scade automaticamente e puoi revocarlo in qualsiasi momento prima dell’uso."
+      },
+      "singleUse": "Monouso",
+      "singleUseDetails": "monouso",
+      "scopeLabel": "Ambito",
+      "targetProject": "Progetto di destinazione",
+      "tryAgain": "Riprova",
+      "valueHidden": "Copia questo token ora. Per sicurezza, non può essere mostrato di nuovo dopo che aggiorni la pagina o la lasci."
+    },
+    "reachability": {
+      "copy": "Copia comando",
+      "destinationFollowUp": "Usa l’URL HTTPS generato come URL di destinazione sull’origine e tieni il comando in esecuzione fino alla fine del trasferimento. <learnMore>Scopri di più</learnMore>.",
+      "intro": "Questo indirizzo è raggiungibile solo su questa macchina. Pubblicalo temporaneamente con un Quick Tunnel.",
+      "runningLocal": "In esecuzione in locale?",
+      "sourceFollowUp": "Incolla qui l’URL HTTPS generato, poi ripeti il controllo di compatibilità. <learnMore>Scopri di più</learnMore>.",
+      "unreachable": "Se la destinazione non è raggiungibile da questa istanza, usa un Cloudflare Tunnel temporaneo oppure importa un pacchetto ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Trasferimento completato. {visibility, select, none {} other {{visibility} }}Riconnetti i provider per riprendere i controlli del posizionamento.",
+        "imported": "Importati {items}. {visibility, select, none {} other {{visibility} }}Riconnetti i provider per riprendere i controlli del posizionamento.",
+        "importedWithSkipped": "Importati {items}. {skipped} saltati. {visibility, select, none {} other {{visibility} }}Riconnetti i provider per riprendere i controlli del posizionamento.",
+        "visibilityNote": "{count, plural, one {# riga di cronologia ricevuta ha una profondità sconosciuta.} many {# righe di cronologia ricevute hanno una profondità sconosciuta.} other {# righe di cronologia ricevute hanno una profondità sconosciuta.}} I controlli con profondità sconosciuta non aggiornano la visibilità. Le keyword interessate contano comunque nel totale di copertura della visibilità."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# regola di avviso} many {# regole di avviso} other {# regole di avviso}}",
+        "alertRulesSkipped": "{count, plural, one {# regola di avviso} many {# regole di avviso} other {# regole di avviso}}",
+        "competitors": "{count, plural, one {# competitor} many {# competitor} other {# competitor}}",
+        "competitorsSkipped": "{count, plural, one {# competitor} many {# competitor} other {# competitor}}",
+        "history": "{count, plural, one {# riga di cronologia} many {# righe di cronologia} other {# righe di cronologia}}",
+        "historySkipped": "{count, plural, one {# riga di cronologia} many {# righe di cronologia} other {# righe di cronologia}}",
+        "historyUnknownDepth": "{count, plural, one {# riga di cronologia ricevuta con profondità sconosciuta} many {# righe di cronologia ricevute con profondità sconosciuta} other {# righe di cronologia ricevute con profondità sconosciuta}}",
+        "keywords": "{count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+        "keywordsCreated": "{count, plural, one {# nuova keyword} many {# nuove keyword} other {# nuove keyword}}",
+        "keywordsSkipped": "{count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+        "notificationPreferences": "{count, plural, one {# preferenza di notifica} many {# preferenze di notifica} other {# preferenze di notifica}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preferenza di notifica} many {# preferenze di notifica} other {# preferenze di notifica}}",
+        "savedViews": "{count, plural, one {# vista salvata} many {# viste salvate} other {# viste salvate}}",
+        "savedViewsSkipped": "{count, plural, one {# vista salvata} many {# viste salvate} other {# viste salvate}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# regola di avviso importata} many {# regole di avviso importate} other {# regole di avviso importate}}",
+        "alertRulesSkipped": "{count, plural, one {# regola di avviso saltata} many {# regole di avviso saltate} other {# regole di avviso saltate}}",
+        "competitors": "{count, plural, one {# competitor importato} many {# competitor importati} other {# competitor importati}}",
+        "competitorsSkipped": "{count, plural, one {# competitor saltato} many {# competitor saltati} other {# competitor saltati}}",
+        "history": "{count, plural, one {# riga di cronologia importata} many {# righe di cronologia importate} other {# righe di cronologia importate}}",
+        "historySkipped": "{count, plural, one {# riga di cronologia saltata} many {# righe di cronologia saltate} other {# righe di cronologia saltate}}",
+        "historyUnknownDepth": "{count, plural, one {# riga di cronologia ricevuta con profondità sconosciuta} many {# righe di cronologia ricevute con profondità sconosciuta} other {# righe di cronologia ricevute con profondità sconosciuta}}",
+        "keywords": "{count, plural, one {# keyword importata} many {# keyword importate} other {# keyword importate}}",
+        "keywordsCreated": "{count, plural, one {# nuova keyword creata} many {# nuove keyword create} other {# nuove keyword create}}",
+        "keywordsSkipped": "{count, plural, one {# keyword saltata} many {# keyword saltate} other {# keyword saltate}}",
+        "notificationPreferences": "{count, plural, one {# preferenza di notifica importata} many {# preferenze di notifica importate} other {# preferenze di notifica importate}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preferenza di notifica saltata} many {# preferenze di notifica saltate} other {# preferenze di notifica saltate}}",
+        "savedViews": "{count, plural, one {# vista salvata importata} many {# viste salvate importate} other {# viste salvate importate}}",
+        "savedViewsSkipped": "{count, plural, one {# vista salvata saltata} many {# viste salvate saltate} other {# viste salvate saltate}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Scarica il registro errori",
+      "failed": {
+        "fallback": "Impossibile completare l’importazione. Genera un nuovo token e invia di nuovo.",
+        "followUp": "Quanto già importato resta in questo progetto.",
+        "stopped": "Trasferimento interrotto al {progress, number}%.",
+        "timedOut": "L’importazione ha superato il tempo massimo. Genera un nuovo token e invia di nuovo."
+      },
+      "importingDescription": "Trasferimento di keyword, cronologia del posizionamento, tag e regole di avviso in questo progetto.",
+      "importingPill": "In trasferimento",
+      "importingTitle": "Trasferimento in corso",
+      "importJob": "Operazione di importazione",
+      "newToken": "Nuovo token",
+      "notesPill": "Note",
+      "notesTitle": "Ripristinato con note",
+      "openProject": "Apri il progetto",
+      "pending": "in attesa",
+      "readyDescription": "Condividi il token monouso con l’istanza di origine per avviare il trasferimento.",
+      "readyPill": "Pronto",
+      "readyTitle": "Pronto a ricevere",
+      "receivingDescription": "Ricezione del pacchetto di esportazione dall’{source}.",
+      "receivingPill": "In ricezione",
+      "receivingTitle": "Ricezione del pacchetto",
+      "retryFromSource": "Poi invia di nuovo dall’origine.",
+      "successPill": "Fatto",
+      "successTitle": "Trasferimento completato",
+      "failedPill": "Non riuscito",
+      "failedTitle": "Trasferimento non riuscito"
+    }
+  }
+}

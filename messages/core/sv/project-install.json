@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-agenter",
+      "description": "Välj ditt verktyg, kopiera ett kommando och klistra in det i terminalen. Det är hela installationen.",
+      "copyCommand": "Kopiera kommandot för {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Kör sedan /mcp i Claude Code för att logga in."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex loggar in via samma OAuth-flöde."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "kodredigerare",
+        "note": "Settings, MCP, klistra sedan in i mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "App",
+        "note": "Öppna ChatGPT Plugins, välj + och sedan Add custom MCP server. Använd MCP-URL:en och OAuth.",
+        "caveat": "Åtkomsten beror på din arbetsytas policy. Den här bisibility-anslutningen begär endast läsbehörighet."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Assistent",
+        "note": "Klistra in det här i en Grok Bot-chatt, bekräfta att den anpassade MCP-servern läggs till och logga sedan in från anslutningskortet. Samtyckesskärmen i bisibility kan ange klienten Cursor och visa att den registrerades automatiskt; det är normalt för Grok Bot.",
+        "caveat": "Betalda åtgärder som rankningskontroller och backlink-analys är skrivverktyg och debiterar projektets betalningskälla. Be boten bekräfta kostnaden innan du kör dem."
+      },
+      "claude-desktop": {
+        "label": "Claude (webb och dator)",
+        "hint": "koppling",
+        "note": "Customize, Connectors, Add custom connector, klistra in URL:en och godkänn sedan inloggningen.",
+        "caveat": "Claude gör alla verktyg tillgängliga och ber om godkännande första gången varje skrivverktyg används. Välj ”Allow always” bara om du litar på att verktyget kan köras utan övervakning. I Research körs verktygen utan att Claude frågar, så inaktivera skrivverktygen där."
+      },
+      "other": {
+        "label": "Valfri MCP-klient",
+        "hint": "manuell",
+        "note": "Streamable HTTP med OAuth-inloggning. Ingen nyckel i URL:en."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-slutpunkt",
+      "description": "Använder du ett verktyg som inte finns i listan? Klistra in den här adressen i verktyget och logga in med ditt bisibility-konto.",
+      "copy": "Kopiera MCP-URL",
+      "selfHosted": "Self-host? Använd din egen adress istället: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} av {total} verktyg är markerade för endast läsning. Klienter och godkända behörigheter kan begränsa verktygens tillgänglighet. Betalda åtgärder som rankningskontroller och backlinkanalys är skrivverktyg. Sparade rapporter och kostnadsuppskattningar kräver endast läsbehörighet."
+    },
+    "apiKey": {
+      "heading": "API-nyckel",
+      "scope": "behörighet: {scope}",
+      "scopeRead": "Endast läsning",
+      "scopeWrite": "Läsning och skrivning",
+      "scopeAdmin": "Fullständig åtkomst",
+      "description": "Använd den här nyckeln när något måste köras utan dig, som ett nattligt skript.{created, select, none {} other { {created}.}}",
+      "created": "Skapad {date}",
+      "manage": "Hantera i Inställningar, Utvecklare",
+      "none": "Ingen API-nyckel än. Projektadministratörer kan skapa en under Inställningar → Utvecklare.",
+      "copyCurl": "Kopiera curl-exempel"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "planerad",
+      "description": "Installerar alla Bisibility-skills för Claude Code, Codex, Cursor och andra klienter som stöder Agent Skills.",
+      "footer": "Kopiera kommandot för en enskild skill, eller ladda ner ett arkiv där ett sådant finns listat.",
+      "copyCommand": "Kopiera installationskommandot",
+      "copySkill": "Kopiera installationskommandot för {skill}",
+      "archiveDownload": "Ladda ner arkivet",
+      "keyword-import": "Lägg till flera, rensa dubbletter",
+      "provider-setup": "Anslut, verifiera nycklar",
+      "weekly-report": "Sammandrag av förändringar",
+      "keyword-clustering": "Gruppera efter avsikt",
+      "seo-audit": "Prioriterade SEO-åtgärder",
+      "availableCount": "{count, plural, one {# tillgänglig} other {# tillgängliga}}",
+      "domain-onboarding": "Konfiguration av första domänen",
+      "bisibility": "Hitta rätt skill",
+      "ai-visibility-audit": "Kontrollera varumärkessynlighet",
+      "keyword-opportunity-research": "Hitta sökordsmöjligheter",
+      "rank-tracking-report": "Granska rankningsförändringar",
+      "alert-triage": "Undersök rankningsbevakningar",
+      "backlink-profile-analysis": "Bedöm backlink-kvalitet",
+      "team-api-governance": "Hantera teamets API-åtkomst",
+      "self-host-health": "Kontrollera instansens hälsa",
+      "competitor-analysis": "Jämför konkurrenters prestanda",
+      "competitive-landscape": "Kartlägg konkurrensen",
+      "ai-prompt-research": "Välj frågor att spåra",
+      "local-seo": "Läs av synligheten i lokala kartresultat",
+      "project-setup": "Spara projektkontext och spårningsinställningar",
+      "seo-coach": "Välj nästa SEO-skill",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-synlighet",
+        "setup-admin": "Konfiguration och hantering"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopiera ikon-URL",
+      "description": "Använd den här ikonen när du lägger till bisibility som en anpassad MCP-app.",
+      "download": "Ladda ner PNG",
+      "heading": "MCP-appikon",
+      "imageAlt": "bisibility-appikon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# byte}}) · under 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopiera MCP-URL för ChatGPT",
+        "description": "Skapa pluginen med MCP-URL:en nedan, välj OAuth och logga in på bisibility. Installera pluginen som skapas.",
+        "title": "2. Lägg till bisibility"
+      },
+      "description": "Anslut bisibility till ChatGPT.",
+      "developerMode": {
+        "description": "Öppna ChatGPT Plugins. Din arbetsyta måste tillåta anpassade MCP-servrar.",
+        "title": "1. Öppna Plugins"
+      },
+      "dismiss": "Stäng ”Så här kommer du igång”",
+      "firstChat": {
+        "description": "I en ny chatt skriver du @ och väljer bisibility. Testa: ”{prompt}”",
+        "prompt": {
+          "withChecks": "Vilka sökord tappade positioner den här veckan?",
+          "withoutChecks": "Vilka projekt och sökord kan jag se?"
+        },
+        "title": "3. Starta en konversation"
+      },
+      "guideLink": "Installationsguide för ChatGPT",
+      "heading": "Så här kommer du igång",
+      "note": "Administratören för din arbetsyta kan behöva tillåta anpassade MCP-servrar.",
+      "show": "Visa ”Så här kommer du igång”",
+      "clientSwitcher": "AI-assistent",
+      "accessTitle": "Läsbehörighet",
+      "accessDescription": "Den här ChatGPT-anslutningen kan läsa projekt- och rankningsdata. Den kan inte ändra eller ta bort projekt, hantera medlemmar eller skapa API-nycklar.",
+      "claude": {
+        "description": "Anslut bisibility till Claude.",
+        "accessTitle": "Läs- och skrivbehörighet",
+        "accessDescription": "Claude kan läsa data och använda tillgängliga skrivverktyg inom ramen för de behörigheter du godkänner och de projektbehörigheter du redan har.",
+        "developerMode": {
+          "title": "1. Öppna Connectors",
+          "description": "Öppna Settings → Connectors i Claude och välj Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Lägg till bisibility",
+          "description": "Ge den namnet bisibility och klistra in MCP-URL:en nedan. Lägg till kopplingen, välj sedan Connect och logga in på bisibility för att granska åtkomsten.",
+          "copyMcpUrl": "Kopiera MCP-URL för Claude"
+        },
+        "firstChat": {
+          "description": "I en ny chatt öppnar du +-menyn, väljer Connectors och aktiverar bisibility. Testa: ”{prompt}”"
+        },
+        "note": "Administratören för din arbetsyta kan behöva lägga till eller aktivera anpassade kopplingar.",
+        "guideLink": "Installationsguide för Claude"
+      }
+    }
+  }
+}

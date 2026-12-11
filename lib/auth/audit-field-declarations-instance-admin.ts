@@ -3,7 +3,18 @@ import { type AuditPayloadPolicy, auditFields as f } from "@/lib/auth/audit-payl
 export function registerInstanceAdminAuditDeclarations(
   declare: (actions: readonly string[], policy?: AuditPayloadPolicy) => void,
 ) {
-  declare(["instance_admin.project_seo_challenge.set"], { after: f.booleans("enabled") });
+  declare(["instance_admin.project_seo_challenge.set", "instance_admin.domain_verification.set"], {
+    after: f.booleans("enabled"),
+  });
+  const overviewRefreshPolicy = {
+    ...f.booleans("enabled", "allowProjectOptIn"),
+    ...f.strings("cloudFreeVerifiedCadence", "cloudPaidVerifiedCadence"),
+    ...f.numbers("cloudOwnerDailyCap", "defaultSiteAuditMaxPages"),
+  };
+  declare(["instance_admin.overview_refresh_policy.set"], {
+    before: overviewRefreshPolicy,
+    after: overviewRefreshPolicy,
+  });
   declare(["instance_admin.assistant_kill_switch.set"], {
     before: f.strings("level"),
     after: f.strings("level", "reason"),

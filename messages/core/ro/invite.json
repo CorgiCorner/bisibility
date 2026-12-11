@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Acceptă invitația",
+    "alreadyUsed": "Această invitație a fost deja folosită",
+    "alreadyUsedBody": "Invitația a fost deja acceptată sau înlocuită cu una mai nouă.",
+    "expires": "Expiră",
+    "expired": "Această invitație a expirat",
+    "expiredBody": "Cere unui administrator al proiectului să trimită o invitație nouă.",
+    "goToSignIn": "Mergi la conectare",
+    "invalid": "Invitația nu a fost găsită",
+    "invalidBody": "Verifică linkul sau cere expeditorului să retrimită invitația.",
+    "invitedEmail": "Email invitat",
+    "join": "Alătură-te proiectului {project}",
+    "metadataDescription": "Acceptă o invitație la un proiect bisibility.",
+    "mismatchedAccount": "Ești conectat ca {current}. Conectează-te ca {invited} pentru a accepta această invitație.",
+    "oneTimeCodeSent": "Am trimis un cod de unică folosință la <address>{email}</address>.",
+    "role": "Rol",
+    "roles": {
+      "admin": "Admin",
+      "member": "Editor",
+      "viewer": "Viewer"
+    },
+    "sendSignInCode": "Trimite codul de conectare",
+    "signInCode": "Cod de conectare",
+    "signOut": "Deconectează-te",
+    "teamInvite": "Invitație în echipă",
+    "validEmail": "Introdu o adresă de email validă.",
+    "verifyAndReturn": "Verifică și revino la invitație",
+    "verifyCode": "Introdu codul din 6 cifre.",
+    "verifyFailed": "Ceva nu a mers bine. Încearcă din nou.",
+    "capacityReached": "Acest cont nu poate adăuga încă un membru al echipei. Cere proprietarului proiectului să își verifice planul."
+  }
+}

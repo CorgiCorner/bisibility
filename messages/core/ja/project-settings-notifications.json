@@ -2,7 +2,7 @@
   "projectSettingsNotifications": {
     "channels": {
       "title": "チャネル",
-      "description": "アラートが発生したときの通知先です。アラートの条件はアラート画面で設定します。",
+      "description": "アラートが発生したときの通知先です。アラートの条件は「アラート」画面で設定します。",
       "eventsAndChannels": "イベントとチャネル",
       "event": "イベント",
       "inApp": "アプリ内",
@@ -13,7 +13,7 @@
       "invite": "招待",
       "weeklyReport": "週次レポート",
       "unavailable": "{label}は利用不可",
-      "unavailableHelp": "ダッシュは、そのイベントにそのチャネルが存在しないことを示します。週次レポートはメールのみで、週に1回だけ配信されます。 招待メールは招待された人に送信されるトランザクションメールです。これらの設定は適用されません。",
+      "unavailableHelp": "「-」は、そのイベントに対応するチャネルがないことを示します。週次レポートはメールのみで、週に1回配信されます。招待メールは招待されたユーザーに自動送信されるため、これらの設定は適用されません。",
       "saveError": "保存結果を確認できませんでした。保存済みの設定を表示しています。",
       "providerIncident": "プロバイダーのインシデント"
     },
@@ -21,7 +21,7 @@
       "title": "配信先アドレス",
       "description": "通知メールを受け取るアドレスです。",
       "manageEmail": "メールを管理",
-      "deliveredTo": "通知は <address>{email}</address> に配信されます。"
+      "deliveredTo": "通知は<address>{email}</address>に配信されます。"
     },
     "checks": {
       "mode": "チェック通知",
@@ -31,19 +31,19 @@
         "none": "なし"
       },
       "descriptions": {
-        "all": "手動実行とすべての定期チェックの概要。",
-        "important": "手動実行の概要、重要な変動と失敗。",
-        "none": "チェックの概要を通知しません。インシデントは別に設定します。"
+        "all": "手動実行のサマリーとすべての定期チェックを通知します。",
+        "important": "手動実行のサマリー、大きな変動、失敗を通知します。",
+        "none": "チェックのサマリーを通知しません。プロバイダーのインシデントは別に設定します。"
       },
-      "checkNotificationTopN": "上位 N 位への出入り",
+      "checkNotificationTopN": "上位N位への出入り",
       "checkNotificationPositionMove": "最小順位変動",
-      "thresholdError": "1～100 の整数を入力してください。",
+      "thresholdError": "1～100の整数を入力してください。",
       "significantChange": "大きな変化",
-      "positions": "位",
+      "positions": "ランク",
       "optionDescriptions": {
-        "all": "すべてのチェックのまとめ",
+        "all": "すべてのチェックのサマリー",
         "important": "大きな変動と失敗のみ",
-        "none": "チェックのまとめを通知しない"
+        "none": "チェックのサマリーを通知しない"
       }
     }
   }

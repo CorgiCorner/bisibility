@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Začetna nastavitev",
+      "progress": "{settled, number} od {total, number} {total, plural, one {koraka} two {korakov} few {korakov} other {korakov}}"
+    },
+    "steps": {
+      "create_project": "Ustvarite svoj projekt",
+      "connect_source": "Povežite vir podatkov",
+      "add_keywords": "Spremljajte prve ključne besede",
+      "first_check": "Zaženite prvo preverjanje pozicij",
+      "confirm_competitors": "Potrdite konkurente"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# dokončano preverjanje pozicij} two {# dokončani preverjanji pozicij} few {# dokončana preverjanja pozicij} other {# dokončanih preverjanj pozicij}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {in še # konkurent} two {in še # konkurenta} few {in še # konkurenti} other {in še # konkurentov}}",
+        "keywords": "{count, plural, one {in še # ključna beseda} two {in še # ključni besedi} few {in še # ključne besede} other {in še # ključnih besed}}",
+        "sources": "{count, plural, one {in še # vir podatkov} two {in še # vira podatkov} few {in še # viri podatkov} other {in še # virov podatkov}}"
+      }
+    },
+    "cta": {
+      "create_project": "Ustvarite projekt",
+      "connect_source": "Povežite vir podatkov",
+      "add_keywords": "Dodajte ključne besede",
+      "run_first_check": "Zaženite prvo preverjanje",
+      "run_first_check_now": "Raje zaženite zdaj"
+    },
+    "state": {
+      "needs_data_source": "Najprej je potreben vir podatkov",
+      "needs_keywords": "Najprej so potrebne ključne besede",
+      "needs_first_check": "Najprej so potrebni rezultati prvega preverjanja",
+      "running": "V teku - preverjeno: {completed, number} od {total, plural, one {#} two {#} few {#} other {#}}",
+      "scheduledToday": "Načrtovano - zažene se danes ob {time} ({timezone})",
+      "scheduledTomorrow": "Načrtovano - zažene se jutri ob {time} ({timezone})",
+      "scheduledInDays": "Načrtovano - zažene se čez {days, number} {days, plural, one {dan} two {dneva} few {dni} other {dni}} ob {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Poimenujte projekt, ki ga želite spremljati. Podrobnosti lahko pozneje posodobite v nastavitvah projekta.",
+        "done": "To se je zgodilo ob ustvarjanju projekta: ena domena, na katero sta omejena vsako preverjanje in uvoz. Ime in domeno najdete v nastavitvah projekta."
+      },
+      "add_keywords": {
+        "active": "Vnesite ali prilepite svoje ključne besede, po eno v vrstico. Dvojnike glede na že spremljane besede samodejno odstranimo.",
+        "done": "To se je zgodilo ob dodajanju prvih ključnih besed. Vsaka ključna beseda ima svoj trg in napravo - uredite ju v vrstici ključne besede v modulu Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console doda brezplačne podatke o prometu. Za sprotno preverjanje pozicij izberite vir podatkov o uvrstitvah.",
+        "done": "Vaš vir podatkov o pozicijah je nastavljen. Nastavitve vira in porabe preglejte v razdelku »Ponudniki«."
+      },
+      "first_check": {
+        "active": "Zaženite prvo preverjanje, da zberete pozicije za spremljane ključne besede. Nastavitve preverjanja najdete v projektnih nastavitvah spremljanja.",
+        "done": "Prvo dokončano preverjanje je shranilo pozicije in uvrščene URL-je za ciljne izraze. Nove ključne besede se preverjajo ročno, dokler jih ne dodelite urniku v razdelku »Zagoni → Urniki«.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Predlogi temeljijo na vaših dokončanih preverjanjih pozicij. Ta korak se odpre po prvem preverjanju.",
+      "ready": "Izberite konkurente za spremljanje. To lahko pozneje spremenite v nastavitvah.",
+      "skipped": "Preskočeno. Nobena domena se ne spremlja kot konkurent, delež glasu pa ostane izklopljen, dokler ne potrdite nabora.",
+      "confirmed": "Potrjeno. Vaši izbrani konkurenti se zdaj spremljajo.",
+      "none": "Predlogov še ni. Dodajte konkurenta ali to storite pozneje v nastavitvah.",
+      "review": "Preglejte konkurente",
+      "addOwn": "Dodajte svojega",
+      "skip": "Za zdaj preskočite",
+      "modalAdd": "Dodajanje konkurenta",
+      "modalReview": "Pregled konkurentov",
+      "trackSelected": "Spremljajte izbrane",
+      "trackCount": "Spremljajte {count, number} {count, plural, one {konkurenta} two {konkurenta} few {konkurente} other {konkurentov}}",
+      "saving": "Shranjevanje...",
+      "select": "Izberite domene, ki jih želite spremljati.",
+      "noneLeft": "Predlogov ni več. Dodate lahko svojega konkurenta.",
+      "back": "Nazaj",
+      "cancel": "Prekliči",
+      "confirmError": "Vseh izbranih konkurentov ni bilo mogoče potrditi. Poskusite znova.",
+      "dismissError": "Konkurenta ni bilo mogoče odstraniti.",
+      "skipError": "Nastavitve konkurentov ni bilo mogoče preskočiti.",
+      "manual": {
+        "domain": "Domena",
+        "domainError": "Vnesite domeno.",
+        "domainInvalid": "Vnesite veljavno domeno konkurenta.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Druga imena blagovne znamke (izbirno)",
+        "aliasesPlaceholder": "Imena blagovne znamke, ločena z vejico",
+        "aliasesHelp": "Druga imena blagovne znamke za ujemanje v navedkih, ločena z vejico.",
+        "adding": "Dodajanje...",
+        "add": "Dodajte konkurenta",
+        "addError": "Konkurenta ni bilo mogoče dodati."
+      },
+      "suggestions": {
+        "suggestedTitle": "Predlagani konkurenti",
+        "suggestedDescription": "Pojavljajo se pri vsaj dveh različnih ključnih besedah brez imena znamke.",
+        "otherTitle": "Druge domene v rezultatih",
+        "otherDescription": "Ti rezultati sami po sebi še ne pomenijo konkurence. Domeno dodajte le, če konkurira vašemu spletnemu mestu.",
+        "evidence": "zaznano pri {seenOn, number} od {of, plural, one {# ključne besede} two {# ključnih besed} few {# ključnih besed} other {# ključnih besed}} / najboljša #{bestPosition, number}",
+        "platform": "{coverage} - Platforma ali imenik",
+        "limited": "{coverage} - Omejeni podatki",
+        "remove": "Odstrani"
+      }
+    },
+    "completion": {
+      "allComplete": "Vsi koraki nastavitve so končani",
+      "heading": "Kaj sledi",
+      "acknowledged": "Vaša nastavitev je končana. Sem se lahko vrnete kadar koli, ko potrebujete opomnik, kako je projekt povezan.",
+      "helper": "Potrdite nastavitev, ko boste pripravljeni. Vaš projekt ohrani obstoječe podatke in nastavitve.",
+      "finish": "Dokončajte nastavitev",
+      "checklistError": "Pred zaključkom dokončajte vse korake nastavitve.",
+      "writeError": "Zaključka nastavitve ni bilo mogoče shraniti. Poskusite znova."
+    },
+    "goFurther": {
+      "heading": "Nadaljnji koraki",
+      "ai": {
+        "title": "Povežite pomočnika AI",
+        "description": "Povežite aplikacijo Claude, aplikacijo ChatGPT ali katerega koli odjemalca MCP."
+      },
+      "github": {
+        "title": "Označite bisibility z zvezdico na GitHubu",
+        "description": "Brezplačno in odprtokodno - zvezdica pomaga."
+      },
+      "team": {
+        "title": "Povabite sodelavce",
+        "description": "Povabite sodelavce in dodelite vloge."
+      }
+    },
+    "video": {
+      "aria": "Videovodič",
+      "heading": "Videovodiči",
+      "description": "Vsak korak se odpre s pisno različico. Posnetki se tukaj prikažejo, ko so objavljeni."
+    }
+  }
+}

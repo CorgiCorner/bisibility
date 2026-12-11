@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Terima undangan",
+    "alreadyUsed": "Undangan ini sudah digunakan",
+    "alreadyUsedBody": "Undangan ini sudah diterima atau digantikan oleh undangan yang lebih baru.",
+    "expires": "Kedaluwarsa",
+    "expired": "Undangan ini sudah kedaluwarsa",
+    "expiredBody": "Minta admin proyek untuk mengirim undangan baru.",
+    "goToSignIn": "Ke halaman masuk",
+    "invalid": "Undangan tidak ditemukan",
+    "invalidBody": "Periksa tautan atau minta pengirim untuk mengirim ulang undangan.",
+    "invitedEmail": "Email yang diundang",
+    "join": "Gabung ke {project}",
+    "metadataDescription": "Terima undangan proyek bisibility.",
+    "mismatchedAccount": "Kamu masuk sebagai {current}. Masuk sebagai {invited} untuk menerima undangan ini.",
+    "oneTimeCodeSent": "Kami mengirim kode sekali pakai ke <address>{email}</address>.",
+    "role": "Peran",
+    "roles": {
+      "admin": "Admin",
+      "member": "Editor",
+      "viewer": "Viewer"
+    },
+    "sendSignInCode": "Kirim kode masuk",
+    "signInCode": "Kode masuk",
+    "signOut": "Keluar",
+    "teamInvite": "Undangan tim",
+    "validEmail": "Masukkan alamat email yang valid.",
+    "verifyAndReturn": "Verifikasi dan kembali ke undangan",
+    "verifyCode": "Masukkan kode 6 digit.",
+    "verifyFailed": "Terjadi kesalahan. Coba lagi.",
+    "capacityReached": "Akun ini tidak bisa menambah anggota tim lagi. Minta pemilik proyek untuk meninjau paketnya."
+  }
+}

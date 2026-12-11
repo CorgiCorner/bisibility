@@ -31,6 +31,7 @@ import {
 import {
   type BacklinksLimit,
   type BacklinksWorkspaceProps,
+  initialBacklinksLimit,
   type RecentBacklinksTarget,
   recentTargetKey,
 } from "./backlinks-workspace-model";
@@ -42,6 +43,7 @@ export function BacklinksWorkspace({
   analyzeAction,
   context,
   initialEstimate,
+  initialSnapshot = null,
   initialTarget = "",
   loadMoreAction,
   projectId,
@@ -51,7 +53,9 @@ export function BacklinksWorkspace({
   const [target, setTarget] = useState(initialTarget);
   const [storedReport, setStoredReport] = useState<StoredReportSelection | null>(null);
   const [scope, setScope] = useState<BacklinkTargetScope>("site");
-  const [resultLimit, setResultLimit] = useState<BacklinksLimit>(100);
+  const [resultLimit, setResultLimit] = useState<BacklinksLimit>(
+    initialBacklinksLimit(initialSnapshot),
+  );
   const [includeSubdomains, setIncludeSubdomains] = useState(true);
   const [provider, setProvider] = useState(context.providers?.[0]?.value);
   const [recentTargets, setRecentTargets] = useState(context.recentTargets);
@@ -95,6 +99,7 @@ export function BacklinksWorkspace({
     clearResult,
   } = useBacklinksRun({
     analyzeAction,
+    initialSnapshot,
     requestInput,
     target,
     resultLimit,

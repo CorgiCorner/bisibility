@@ -1,8 +1,10 @@
 import "server-only";
+import { recordDomainVerifiedMilestone } from "@/lib/activity/account-milestone-extension";
 import { writeAudit } from "@/lib/auth/audit";
 import { type Actor, authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/access-extension";
 import { requireTrackedDomain } from "@/lib/projects/tracked-domain";
 import { checkDnsProof } from "./dns-check";
 import { domainVerificationEnabled } from "./feature";
@@ -151,7 +153,8 @@ export async function checkStoredVerification(
       ? { revokedAt: null, noticeSentAt: null, proofScope: proof.scope }
       : {}),
   };
-  return prisma.$transaction(async (tx) => {
+  let verifiedOwnerId: string | null = null;
+  const updatedRow = await prisma.$transaction(async (tx) => {
     const updated = await tx.projectDomainVerification.updateMany({
       where: { id: row.id, revision: row.revision },
       data,
@@ -159,8 +162,9 @@ export async function checkStoredVerification(
     if (updated.count === 1 && (granted || revoked)) {
       const project = await tx.project.findUniqueOrThrow({
         where: { id: row.projectId },
-        select: { publicId: true },
+        select: { publicId: true, ownerId: true },
       });
+      if (granted && !revoked) verifiedOwnerId = project.ownerId;
       const snapshot = (value: typeof row) => ({
         domain: value.domain,
         method: value.method,
@@ -188,6 +192,25 @@ export async function checkStoredVerification(
     }
     return tx.projectDomainVerification.findUniqueOrThrow({ where: { id: row.id } });
   });
+  if (verifiedOwnerId) {
+    const method = row.method === "search_console" ? "search_console" : "dns_txt";
+    recordDomainVerifiedMilestone({
+      userId: verifiedOwnerId,
+      method,
+      at: now,
+    });
+    const snapshotRun = ensureVerifiedDomainOverviewSnapshot({
+      projectId: row.projectId,
+      method,
+      now,
+    }).catch(() => undefined);
+    if (audit.source === "manual") {
+      await snapshotRun;
+    } else {
+      void snapshotRun;
+    }
+  }
+  return updatedRow;
 }
 
 export async function checkDomainVerification(

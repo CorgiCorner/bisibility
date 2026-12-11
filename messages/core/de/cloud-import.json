@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Erstelle einen einmalig gültigen Migrations-Token, der eine Self-Hosting-Instanz berechtigt, ihre Daten in dieses gehostete Projekt zu übertragen.",
+      "cloudLayoutDescription": "Cloud: gezielte Einrichtungs- und Importaufgaben für dein Projekt.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Instanzimport",
+      "instanceDescription": "Erstelle einen einmalig gültigen Migrations-Token, der eine andere bisibility-Instanz berechtigt, ihre Daten in dieses Projekt zu übertragen.",
+      "instanceTitle": "Import aus einer anderen Instanz"
+    },
+    "screen": {
+      "backToSetup": "Zurück zur Einrichtung",
+      "cloudSubtitle": "Erstelle einen einmalig gültigen Token, mit dem eine Self-Hosting-Instanz ihre Daten in dieses Projekt übertragen kann.",
+      "cloudTitle": "Import aus dem Self-Hosting",
+      "instanceSubtitle": "Erstelle einen einmalig gültigen Token, mit dem eine andere Instanz ihre Daten in dieses Projekt übertragen kann.",
+      "instanceTitle": "Import aus einer anderen Instanz",
+      "onboardSubtitle": "Daraus wird dein neues gehostetes Projekt.",
+      "onboardTitle": "Self-Hosting-Daten importieren",
+      "settings": "Einstellungen"
+    },
+    "source": {
+      "instance": "Quellinstanz",
+      "selfHost": "Self-Hosting-Instanz"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Schritt {current, number} von {total, number}"
+    },
+    "token": {
+      "activeDescription": "Der Wert ist verborgen. Erneuere den Token, wenn du einen kopieren musst.",
+      "activeTitle": "Aktiver Token vorhanden",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Autorisiert eine {source}, ihren Export in <workspace>{project}</workspace> zu übertragen.",
+      "copy": "{label} kopieren",
+      "createdBy": "Erstellt von {email}",
+      "createdTitle": "Token erstellt",
+      "create": "Migrations-Token erstellen",
+      "creating": "Token wird erstellt",
+      "defaultSource": "Self-Hosting-Instanz",
+      "destinationUrl": "Ziel-URL",
+      "error": {
+        "create": "Token konnte nicht erstellt werden",
+        "generic": "Aktion für den Migrations-Token fehlgeschlagen. Versuche es erneut.",
+        "notActive": "Dieser Migrations-Token ist nicht mehr aktiv. Erstelle einen neuen Token, um fortzufahren.",
+        "rateLimited": "Zu viele Anfragen für Migrations-Token. Versuch es später erneut.",
+        "regenerate": "Token konnte nicht erneuert werden",
+        "revoke": "Token konnte nicht widerrufen werden",
+        "tokenUsed": "Dieser Migrations-Token wurde bereits verwendet. Erstelle einen neuen Token, um fortzufahren.",
+        "writeLocked": "Die Steuerung für den Migrations-Token ist nicht verfügbar, solange dieses Projekt schreibgeschützt ist. Gehe zuerst zurück zu den Migrationseinstellungen und schließe die Migration ab oder brich sie ab."
+      },
+      "expires": "Läuft ab",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Läuft jetzt ab} one {Läuft in # Minute ab} other {Läuft in # Minuten ab}}",
+      "header": "Migrations-Token",
+      "noneDescription": "Erstelle einen Token, um einen Import zu starten. Er wird einmal angezeigt, läuft nach 60 Minuten ab und wird nach einem erfolgreichen Import verbraucht.",
+      "noneTitle": "Kein aktiver Token",
+      "noTokenIssued": "Es wurde kein Token ausgestellt. Es wurde nichts preisgegeben.",
+      "readOnlyRole": "Die Migrationssteuerung ist für Projekt-Admins und Inhaber verfügbar.",
+      "regenerating": "Token wird erneuert",
+      "remaining": "{count, plural, =0 {läuft jetzt ab} one {noch # Minute} other {noch # Minuten}}",
+      "reusable": "Wiederverwendbar",
+      "reusableDetails": "wiederverwendbar",
+      "revoke": "Token widerrufen",
+      "revoking": "Wird widerrufen",
+      "roll": "Token erneuern",
+      "scope": "Geltungsbereich {scope}",
+      "scopeFull": "Gesamtes Projekt",
+      "scopeKeywords": "Keywords",
+      "security": {
+        "cloud": "Der Token erlaubt den Import nur in dieses Projekt, nie den Zugriff auf deine Anbieter oder die Abrechnung. Er läuft automatisch ab und lässt sich vor der Verwendung jederzeit widerrufen.",
+        "instance": "Der Token erlaubt den Import nur in dieses Projekt, nie den Zugriff auf Anbieterzugangsdaten. Er läuft automatisch ab und lässt sich vor der Verwendung jederzeit widerrufen."
+      },
+      "singleUse": "Einmalig",
+      "singleUseDetails": "einmalig",
+      "scopeLabel": "Geltungsbereich",
+      "targetProject": "Zielprojekt",
+      "tryAgain": "Erneut versuchen",
+      "valueHidden": "Kopiere diesen Token jetzt. Aus Sicherheitsgründen wird er nach dem Aktualisieren oder Verlassen dieser Seite nicht noch einmal angezeigt."
+    },
+    "reachability": {
+      "copy": "Befehl kopieren",
+      "destinationFollowUp": "Nutze die erzeugte HTTPS-URL auf der Quelle als Ziel-URL und lass den Befehl laufen, bis die Übertragung fertig ist. <learnMore>Mehr erfahren</learnMore>.",
+      "intro": "Diese Adresse ist nur auf diesem Rechner erreichbar. Veröffentliche sie vorübergehend mit einem Quick Tunnel.",
+      "runningLocal": "Läuft lokal?",
+      "sourceFollowUp": "Füge die erzeugte HTTPS-URL hier ein und führe die Kompatibilitätsprüfung erneut aus. <learnMore>Mehr erfahren</learnMore>.",
+      "unreachable": "Wenn das Ziel von dieser Instanz aus nicht erreichbar ist, nutze einen temporären Cloudflare Tunnel oder importiere stattdessen ein ZIP-Paket."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Übertragung abgeschlossen. {visibility, select, none {} other {{visibility} }}Verbinde die Anbieter erneut, um die Checks fortzusetzen.",
+        "imported": "{items} importiert. {visibility, select, none {} other {{visibility} }}Verbinde die Anbieter erneut, um die Checks fortzusetzen.",
+        "importedWithSkipped": "{items} importiert. {skipped} übersprungen. {visibility, select, none {} other {{visibility} }}Verbinde die Anbieter erneut, um die Checks fortzusetzen.",
+        "visibilityNote": "{count, plural, one {# empfangene Verlaufszeile hat eine unbekannte Tiefe.} other {# empfangene Verlaufszeilen haben eine unbekannte Tiefe.}} Checks mit unbekannter Tiefe aktualisieren die Sichtbarkeit nicht. Betroffene Keywords zählen weiter zu ihrer Abdeckung."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# Alert-Regel} other {# Alert-Regeln}}",
+        "alertRulesSkipped": "{count, plural, one {# Alert-Regel} other {# Alert-Regeln}}",
+        "competitors": "{count, plural, one {# Wettbewerber} other {# Wettbewerber}}",
+        "competitorsSkipped": "{count, plural, one {# Wettbewerber} other {# Wettbewerber}}",
+        "history": "{count, plural, one {# Verlaufszeile} other {# Verlaufszeilen}}",
+        "historySkipped": "{count, plural, one {# Verlaufszeile} other {# Verlaufszeilen}}",
+        "historyUnknownDepth": "{count, plural, one {# empfangene Verlaufszeile mit unbekannter Tiefe} other {# empfangene Verlaufszeilen mit unbekannter Tiefe}}",
+        "keywords": "{count, plural, one {# Keyword} other {# Keywords}}",
+        "keywordsCreated": "{count, plural, one {# neues Keyword} other {# neue Keywords}}",
+        "keywordsSkipped": "{count, plural, one {# Keyword} other {# Keywords}}",
+        "notificationPreferences": "{count, plural, one {# Benachrichtigungseinstellung} other {# Benachrichtigungseinstellungen}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# Benachrichtigungseinstellung} other {# Benachrichtigungseinstellungen}}",
+        "savedViews": "{count, plural, one {# gespeicherte Ansicht} other {# gespeicherte Ansichten}}",
+        "savedViewsSkipped": "{count, plural, one {# gespeicherte Ansicht} other {# gespeicherte Ansichten}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importierte Alert-Regel} other {# importierte Alert-Regeln}}",
+        "alertRulesSkipped": "{count, plural, one {# Alert-Regel übersprungen} other {# Alert-Regeln übersprungen}}",
+        "competitors": "{count, plural, one {# importierter Wettbewerber} other {# importierte Wettbewerber}}",
+        "competitorsSkipped": "{count, plural, one {# Wettbewerber übersprungen} other {# Wettbewerber übersprungen}}",
+        "history": "{count, plural, one {# importierte Verlaufszeile} other {# importierte Verlaufszeilen}}",
+        "historySkipped": "{count, plural, one {# Verlaufszeile übersprungen} other {# Verlaufszeilen übersprungen}}",
+        "historyUnknownDepth": "{count, plural, one {# empfangene Verlaufszeile mit unbekannter Tiefe} other {# empfangene Verlaufszeilen mit unbekannter Tiefe}}",
+        "keywords": "{count, plural, one {# importiertes Keyword} other {# importierte Keywords}}",
+        "keywordsCreated": "{count, plural, one {# neues Keyword erstellt} other {# neue Keywords erstellt}}",
+        "keywordsSkipped": "{count, plural, one {# Keyword übersprungen} other {# Keywords übersprungen}}",
+        "notificationPreferences": "{count, plural, one {# importierte Benachrichtigungseinstellung} other {# importierte Benachrichtigungseinstellungen}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# Benachrichtigungseinstellung übersprungen} other {# Benachrichtigungseinstellungen übersprungen}}",
+        "savedViews": "{count, plural, one {# importierte gespeicherte Ansicht} other {# importierte gespeicherte Ansichten}}",
+        "savedViewsSkipped": "{count, plural, one {# gespeicherte Ansicht übersprungen} other {# gespeicherte Ansichten übersprungen}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Fehlerprotokoll herunterladen",
+      "failed": {
+        "fallback": "Der Import konnte nicht abgeschlossen werden. Erzeuge einen neuen Token und übertrage erneut.",
+        "followUp": "Bereits Importiertes bleibt in diesem Projekt.",
+        "stopped": "Übertragung gestoppt bei {progress, number} %.",
+        "timedOut": "Der Import hat das Zeitlimit überschritten. Erzeuge einen neuen Token und übertrage erneut."
+      },
+      "importingDescription": "Keywords, Ranking-Verlauf, Tags und Alert-Regeln werden in dieses Projekt übertragen.",
+      "importingPill": "Übertragung",
+      "importingTitle": "Übertragung läuft",
+      "importJob": "Importauftrag",
+      "newToken": "Neuer Token",
+      "notesPill": "Hinweise",
+      "notesTitle": "Mit Hinweisen wiederhergestellt",
+      "openProject": "Projekt öffnen",
+      "pending": "ausstehend",
+      "readyDescription": "Gib den einmalig gültigen Token an die Quellinstanz weiter, um die Übertragung zu starten.",
+      "readyPill": "Bereit",
+      "readyTitle": "Bereit für den Empfang",
+      "receivingDescription": "Das Exportpaket von der {source} wird empfangen.",
+      "receivingPill": "Empfang",
+      "receivingTitle": "Paket wird empfangen",
+      "retryFromSource": "Übertrage danach erneut von der Quelle.",
+      "successPill": "Fertig",
+      "successTitle": "Übertragung abgeschlossen",
+      "failedPill": "Fehlgeschlagen",
+      "failedTitle": "Übertragung fehlgeschlagen"
+    }
+  }
+}

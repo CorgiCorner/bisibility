@@ -1,6 +1,5 @@
 "use client";
 
-import { Card } from "@/components/ui/Card";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { DateDisplayContext } from "@/lib/dates/format";
 import { formatDisplayDateTimeWithSeconds } from "@/lib/dates/format";
@@ -79,15 +78,30 @@ export function statusLabel(status: string, t: AdminTranslations) {
   }
 }
 
+function statusDotTone(status: string) {
+  if (["ok", "completed", "succeeded_empty", "succeeded_with_data", "delivered"].includes(status)) {
+    return "bg-green";
+  }
+  if (["stale", "deferred", "deferred_rate_limit", "warning"].includes(status)) {
+    return "bg-yellow";
+  }
+  if (["failed", "error", "undelivered"].includes(status)) return "bg-red";
+  return "bg-fg-muted";
+}
+
 export function Badge({ children, status }: Readonly<{ children?: ReactNode; status: string }>) {
   const t = useTranslations("instanceAdmin");
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1 rounded-full border border-border px-2 py-1 text-xs font-medium leading-4 [overflow-wrap:anywhere]",
+        "inline-flex max-w-full items-center gap-1.5 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium leading-4 [overflow-wrap:anywhere]",
         statusTone(status),
       )}
     >
+      <span
+        aria-hidden
+        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDotTone(status))}
+      />
       {children ?? statusLabel(status, t)}
     </span>
   );
@@ -97,17 +111,30 @@ export function Metric({
   label,
   value,
   technical = false,
-}: Readonly<{ label: string; value: ReactNode; technical?: boolean }>) {
+  variant = "card",
+}: Readonly<{
+  label: string;
+  value: ReactNode;
+  technical?: boolean;
+  variant?: "card" | "cell";
+}>) {
   const format = useFormatter();
+  const numericHero = !technical && typeof value === "number";
   return (
-    <div className="min-w-0 rounded-card border border-border bg-bg-sunken p-3">
-      <div className="text-xs font-medium leading-5 text-fg-muted">{label}</div>
+    <div
+      className={
+        variant === "cell"
+          ? "flex min-w-0 flex-col justify-between gap-1.5 border-b border-r border-border bg-bg-elev px-3.5 py-3"
+          : "flex min-w-0 flex-col justify-between gap-1.5 rounded-control border border-border bg-bg-subtle/40 px-3.5 py-3"
+      }
+    >
+      <div className="text-[11px] font-medium leading-4 text-fg-muted">{label}</div>
       <div
         className={cn(
-          "mt-1 min-w-0 text-fg [overflow-wrap:anywhere]",
-          !technical && typeof value === "number"
-            ? "text-xl font-semibold leading-7 tabular-nums"
-            : "text-[13px] font-normal leading-5 tabular-nums",
+          "min-w-0 text-fg [overflow-wrap:anywhere]",
+          numericHero
+            ? "text-[21px] font-semibold leading-none tracking-[-0.02em] tabular-nums"
+            : "text-[13px] font-medium leading-5 tabular-nums",
         )}
       >
         {typeof value === "number" ? format.number(value) : value}
@@ -123,12 +150,16 @@ export function Panel({
   title,
 }: Readonly<{ children: ReactNode; description: string; id: string; title: string }>) {
   return (
-    <section data-testid={id} aria-labelledby={id} className="min-w-0">
-      <Card className="min-w-0" size="lg">
+    <section
+      data-testid={id}
+      aria-labelledby={id}
+      className="min-w-0 overflow-hidden rounded-card border border-border bg-bg-elev"
+    >
+      <header className="border-b border-border px-4 py-3">
         <SectionTitle id={id}>{title}</SectionTitle>
-        <p className="mt-1 max-w-4xl text-[13px] leading-relaxed text-fg-muted">{description}</p>
-        <div className="mt-4">{children}</div>
-      </Card>
+        <p className="m-0 mt-0.5 max-w-4xl text-xs leading-relaxed text-fg-muted">{description}</p>
+      </header>
+      <div className="p-4">{children}</div>
     </section>
   );
 }
@@ -140,15 +171,27 @@ export function RankWindow({
   const t = useTranslations("instanceAdmin");
   return (
     <div>
-      <h3 className="text-sm font-semibold text-fg">{label}</h3>
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
-        <Metric label={t("rankWindow.scheduled")} value={data.scheduled} />
-        <Metric label={t("rankWindow.succeeded")} value={data.succeeded} />
-        <Metric label={t("rankWindow.failed")} value={data.failed} />
-        <Metric label={t("rankWindow.deferred")} value={data.deferred} />
-        <Metric label={t("rankWindow.stuck")} value={data.stuck} />
-        <Metric label={t("rankWindow.lagP50")} value={duration(data.lagP50Ms, t)} />
-        <Metric label={t("rankWindow.lagP95")} value={duration(data.lagP95Ms, t)} />
+      <h3 className="m-0 text-xs font-semibold uppercase tracking-[0.05em] text-fg-muted">
+        {label}
+      </h3>
+      <div className="mt-2.5 overflow-hidden rounded-control border border-border bg-bg-elev">
+        <div className="-mb-px -mr-px grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7">
+          <Metric variant="cell" label={t("rankWindow.scheduled")} value={data.scheduled} />
+          <Metric variant="cell" label={t("rankWindow.succeeded")} value={data.succeeded} />
+          <Metric variant="cell" label={t("rankWindow.failed")} value={data.failed} />
+          <Metric variant="cell" label={t("rankWindow.deferred")} value={data.deferred} />
+          <Metric variant="cell" label={t("rankWindow.stuck")} value={data.stuck} />
+          <Metric
+            variant="cell"
+            label={t("rankWindow.lagP50")}
+            value={duration(data.lagP50Ms, t)}
+          />
+          <Metric
+            variant="cell"
+            label={t("rankWindow.lagP95")}
+            value={duration(data.lagP95Ms, t)}
+          />
+        </div>
       </div>
     </div>
   );

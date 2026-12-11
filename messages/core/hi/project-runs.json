@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "रन",
+      "runsSections": "रन के सेक्शन",
+      "schedules": "शेड्यूल"
+    },
+    "filters": {
+      "active": "सक्रिय",
+      "all": "सभी",
+      "allSources": "सभी स्रोत",
+      "allStatuses": "सभी स्थितियां",
+      "finished": "पूरे हुए",
+      "needsAttention": "ध्यान देने योग्य",
+      "rankChecks": "रैंक चेक",
+      "runSource": "रन का स्रोत",
+      "runStatus": "रन की स्थिति",
+      "searchConsole": "Search Console",
+      "source": "स्रोत:",
+      "status": "स्थिति:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "रन हिस्ट्री देखें या पूरे हुए काम खोजने के लिए कोई दूसरी स्थिति चुनें।",
+      "activeTitle": "कोई रन जारी नहीं है",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "filteredDescription": "दूसरे रन देखने के लिए फ़िल्टर बदलें या साफ़ करें।",
+      "filteredTitle": "कोई मेल खाता रन नहीं",
+      "historyDescription": "रैंक चेक, Prompt Tracker रन और Search Console इंपोर्ट यहां दिखेंगे।",
+      "historyTitle": "अभी कोई रन नहीं",
+      "loadError": "रन लोड नहीं हो सके",
+      "manageSchedules": "शेड्यूल प्रबंधित करें",
+      "nextPage": "अगला पेज",
+      "openSearchConsole": "Search Console खोलें",
+      "plannedDescription": "शेड्यूल किए गए रैंक चेक शुरू होने से पहले यहां दिखते हैं।",
+      "plannedSearchConsoleDescription": "Search Console इंपोर्ट के शेड्यूल नहीं होते।",
+      "plannedSearchConsoleTitle": "कोई आगामी Search Console रन नहीं",
+      "plannedTitle": "कोई आगामी रन नहीं",
+      "returnToFirstPage": "पहले पेज पर लौटें",
+      "runCount": "{count, plural, one {# रन} other {# रन}}",
+      "runs": "रन",
+      "searchConsoleDescription": "रन हिस्ट्री यहां रखने के लिए Search Console डेटा इंपोर्ट करें।",
+      "searchConsoleTitle": "अभी कोई Search Console रन नहीं",
+      "staleDescription": "कर्सर अब इन फ़िल्टर से मेल नहीं खाता। आगे बढ़ने के लिए पहले पेज पर लौटें।",
+      "staleTitle": "यह रन पेज पुराना हो चुका है",
+      "tryAgainDescription": "फिर से कोशिश करें। समस्या बनी रहे तो पहले पेज पर लौटें।",
+      "upcomingRuns": "आगामी रन",
+      "viewHistory": "रन हिस्ट्री देखें"
+    },
+    "table": {
+      "actions": "एक्शन",
+      "actual": "वास्तविक",
+      "cost": "लागत",
+      "finalizedDays": "फ़ाइनल हो चुके दिन",
+      "notAvailable": "उपलब्ध नहीं",
+      "notStarted": "शुरू नहीं हुआ",
+      "operation": "कार्य",
+      "plannedUpdateFailed": "नियोजित रन अपडेट नहीं हो सका। फिर से कोशिश करें।",
+      "progress": "प्रगति",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "प्रोजेक्ट रन",
+      "rankCheck": "रैंक चेक",
+      "rankCheckApi": "API रैंक चेक",
+      "rankCheckManual": "मैन्युअल रैंक चेक",
+      "rankCheckRetry": "रीट्राई रैंक चेक",
+      "rankCheckScheduled": "शेड्यूल किया गया रैंक चेक",
+      "scope": "दायरा",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console इंपोर्ट",
+      "started": "शुरू हुआ",
+      "status": "स्थिति",
+      "statusLegend": "स्थितियों के अर्थ",
+      "submitted": "सबमिट किया गया",
+      "targets": "टारगेट",
+      "type": "प्रकार",
+      "unit": "इकाई",
+      "updatingPlannedRun": "तय रन अपडेट हो रहा है",
+      "keywordCount": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+      "reviewIssue": "समस्या देखें",
+      "reviewUsage": "बजट और उपयोग देखें",
+      "usageUnconfirmed": "उपयोग की पुष्टि ज़रूरी है",
+      "connectProvider": "कोई समर्थित प्रोवाइडर कनेक्ट करें",
+      "providerUnavailable": "प्रोवाइडर उपलब्ध नहीं",
+      "workerUnavailable": "वर्कर उपलब्ध नहीं",
+      "marketPaused": "मार्केट रुका हुआ है",
+      "noActiveKeywords": "कोई सक्रिय कीवर्ड नहीं",
+      "reviewBlocker": "देखें कि इस रन को क्या रोक रहा है",
+      "targetProgress": "{completed, number} / {total, plural, one {# टारगेट} other {# टारगेट}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# फ़ाइनल हो चुका दिन} other {# फ़ाइनल हो चुके दिन}}",
+      "aiTrackingRun": "Prompt Tracker मेज़रमेंट",
+      "sampleCount": "सैंपल: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# सैंपल} other {# सैंपल}}",
+      "costUnknown": "लागत की पुष्टि नहीं हुई",
+      "knownCost": "ज्ञात लागत {cost} + बिना पुष्टि वाली",
+      "actualCost": "लागत {cost}",
+      "planRequired": "रुका हुआ: प्लान ज़रूरी है",
+      "verifyProvider": "रुका हुआ: प्रोवाइडर सत्यापित करें",
+      "blockReason": "रुका हुआ: {reason}"
+    },
+    "actions": {
+      "actionsFor": "{title} के लिए एक्शन",
+      "deleteRun": "रन हटाएं",
+      "plannedUpdateFailed": "तय रन अपडेट नहीं हो सका। फिर से कोशिश करें।",
+      "runNow": "अभी चलाएं",
+      "skipOnce": "एक बार छोड़ें",
+      "viewDetails": "विवरण देखें"
+    },
+    "timeline": {
+      "all": "सभी",
+      "active": "जारी",
+      "upcoming": "शुरू होने की प्रतीक्षा में",
+      "history": "हिस्ट्री",
+      "sections": "रन टाइमलाइन",
+      "activeHint": "पहले शुरू हुआ सबसे ऊपर",
+      "upcomingHint": "सबसे जल्दी वाला पहले।",
+      "historyHint": "हाल ही में पूरा हुआ सबसे ऊपर",
+      "noActiveKeywords": "कोई सक्रिय कीवर्ड नहीं",
+      "when": "कब",
+      "finishedAt": "पूरा हुआ",
+      "plannedFor": "नियोजित समय",
+      "retryFrom": "दोबारा चलाने का समय",
+      "readyFrom": "तैयार होगा",
+      "parallelWorkers": "वर्कर एक साथ चल सकते हैं।",
+      "oldestFirst": "सबसे पुराना पहले",
+      "newestFirst": "सबसे नया पहले",
+      "waiting": "शुरू होने की प्रतीक्षा में",
+      "waitingHint": "इंतज़ार कर रहे रन। तारीखें उसी तरह दिखाई जाती हैं जैसे दर्ज की गई थीं।",
+      "due": "शुरू होने का समय बीत गया",
+      "dueHint": "प्रतीक्षा में काम, जिसका दर्ज शुरुआती या दोबारा कोशिश का समय बीत चुका है।",
+      "later": "बाद के लिए शेड्यूल",
+      "laterHint": "भविष्य के शेड्यूल समय की प्रतीक्षा में।",
+      "pastFailuresHint": "पिछले रन जो किसी समस्या के साथ खत्म हुए। ये मौजूदा प्रतीक्षा वाले रन नहीं हैं।",
+      "attention": "ध्यान देने योग्य",
+      "pastScheduled": "शेड्यूल समय बीत चुका",
+      "pastScheduledDays": "शुरू नहीं हुआ · {count, plural, one {शेड्यूल समय से # दिन बीत चुका} other {शेड्यूल समय से # दिन बीत चुके}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "नियोजित",
+        "description": "AI मेज़रमेंट शुरू होने की प्रतीक्षा में है।"
+      },
+      "running": {
+        "label": "चल रहा है",
+        "description": "AI मेज़रमेंट के सैंपल प्रोसेस किए जा रहे हैं।"
+      },
+      "completed": {
+        "label": "पूरा हुआ",
+        "description": "AI मेज़रमेंट पूरा हो गया।"
+      },
+      "partial": {
+        "label": "आंशिक",
+        "description": "AI मेज़रमेंट का केवल एक हिस्सा सफलतापूर्वक पूरा हुआ।"
+      },
+      "blocked": {
+        "label": "रुका हुआ",
+        "description": "AI मेज़रमेंट आगे नहीं बढ़ सका।"
+      },
+      "failed": {
+        "label": "विफल",
+        "description": "AI मेज़रमेंट विफल रहा।"
+      },
+      "cancelled": {
+        "label": "रद्द किया गया",
+        "description": "AI मेज़रमेंट रद्द कर दिया गया।"
+      },
+      "skipped": {
+        "label": "छोड़ा गया",
+        "description": "AI मेज़रमेंट छोड़ दिया गया। कारण देखें।"
+      },
+      "cost_limit_exceeded": {
+        "label": "लागत सीमा पार हुई",
+        "description": "लागत सीमा पार होने के कारण AI मेज़रमेंट छोड़ दिया गया।"
+      },
+      "status_unavailable": {
+        "label": "स्थिति उपलब्ध नहीं",
+        "description": "AI मेज़रमेंट की स्थिति पहचानी नहीं जा सकी।"
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker के नतीजे",
+      "back": "\"रन\" पर वापस जाएं",
+      "next": "अगले सैंपल",
+      "empty": "इस रन के लिए कोई सैंपल सहेजा नहीं गया।",
+      "answer": "सहेजा गया जवाब",
+      "citations": "साइटेशन वाले पेज",
+      "observed": "देखा गया",
+      "model": "मॉडल",
+      "measurement": "मेज़रमेंट",
+      "measurements": {
+        "answer_present": "जवाब उपलब्ध",
+        "aio_not_present": "AI Overview मौजूद नहीं",
+        "partial": "आंशिक नतीजा",
+        "unavailable": "उपलब्ध नहीं",
+        "failed": "विफल",
+        "unknown": "अज्ञात"
+      }
+    },
+    "summary": {
+      "title": "चेक सारांश",
+      "withdrawn": "यह सारांश वापस ले लिया गया।",
+      "down": "गिरा",
+      "up": "बढ़ा",
+      "failed": "विफल",
+      "under_review": "समीक्षाधीन",
+      "quiet": "अपरिवर्तित / नया",
+      "unavailable": "अनुपलब्ध चेक",
+      "openRuns": "रन पेज पर खोलें",
+      "thresholds": "टॉप {topN}; {positionMove}+ पोज़िशन का बदलाव",
+      "version": "सारांश वर्ज़न {version}",
+      "keyword": "कीवर्ड",
+      "market": "मार्केट",
+      "positions": "पिछली → मौजूदा",
+      "incident": "{count, plural, one {# लिंक किया गया इंसिडेंट} other {# लिंक किए गए इंसिडेंट}}",
+      "run": "रन {run}",
+      "classification": "रीड टाइम पर वर्गीकरण: {classification}",
+      "noResult": "कोई नतीजा नहीं"
+    }
+  }
+}

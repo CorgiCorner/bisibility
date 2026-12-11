@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Tinjau biaya",
+      "description": "Cek harga sebelum mulai.",
+      "confirm": "Mulai",
+      "cancel": "Batal",
+      "payer": "Bayar dengan",
+      "byok": "Akun providermu",
+      "platform": "Kredit",
+      "wallet": "Tersedia: {amount}",
+      "freeUntil": "Gratis dari cache sampai {date}",
+      "cacheWindow": "Hasil tetap gratis untuk dibuka kembali selama {duration}",
+      "changeCache": "Ubah",
+      "refreshEstimate": "Perbarui estimasi",
+      "addCredits": "Tambah kredit",
+      "loading": "Memeriksa harga…",
+      "unavailable": "Detail pembayaran tidak tersedia",
+      "expired": "Harga ini kedaluwarsa. Perbarui untuk cek biaya terkini.",
+      "blocked": "Opsi ini tidak tersedia. Pilih yang lain atau periksa akunmu.",
+      "pending": "Penagihan tertunda",
+      "unknown": "Penagihan belum dikonfirmasi",
+      "byokRoute": "Di kunci {provider}-mu",
+      "maximum": "Maksimum: {amount}",
+      "total": "Total",
+      "originalCharge": "Pencarian awal:",
+      "reviewPrice": "Tinjau harga",
+      "insufficientCredits": "Kredit tidak cukup.",
+      "refreshPrice": "Perbarui harga",
+      "forecast": "Perkiraan",
+      "forecastRisk": "Biaya provider sebenarnya bisa melebihi perkiraan ini.",
+      "estimateSettlement": "Nominal ini adalah estimasi. Biaya akhir ditetapkan setelah provider merespons, bisa lebih tinggi atau lebih rendah, dan muncul setelah jeda.",
+      "requestUnconfirmed": "Periksa permintaan sebelumnya sebelum mulai lagi."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Terima semua",
+        "rejectAll": "Tolak semua",
+        "save": "Simpan",
+        "settings": "Pengaturan"
+      },
+      "banner": {
+        "ariaLabel": "Persetujuan analitik",
+        "body": "Kami menghitung kunjungan dan aktivitas di produk, seperti pendaftaran dan langkah penyiapan, tanpa cookie, profil persisten, atau tautan ke akunmu. Cookie analitik opsional dan rekaman yang disamarkan membantu kami meningkatkan bisibility.",
+        "saveError": "Pilihanmu tidak bisa disimpan. Pilihan yang kamu matikan tetap mati. Coba lagi.",
+        "update": "Rekaman yang disamarkan bisa mencakup layar aplikasi. Tinjau pilihanmu. Analitik tidak berubah."
+      },
+      "modal": {
+        "alwaysOn": "Selalu aktif",
+        "essential": {
+          "body": "Diperlukan untuk masuk, keamanan, dan pengaturan yang kamu simpan.",
+          "title": "Esensial"
+        },
+        "footer": "Pilihan yang diterima disimpan selama 6 bulan; pilihan menolak keduanya disimpan selama 7 hari. Ubah pilihanmu kapan saja dari \"Pilihan privasi\" di footer.",
+        "intro": "Pilih analitik dan rekaman yang disamarkan secara terpisah. Cookie esensial tetap aktif.",
+        "privacyPolicy": "Kebijakan privasi",
+        "replay": {
+          "body": "Rekaman opsional membantu kami meningkatkan situs dan penyiapan. Di aplikasi, rekaman bisa mencakup pengecekan pertama dan pelacak peringkat. Input dan data proyek disamarkan. Layar masuk, akun, dan tagihan, serta kredensial dan data Google, tidak disertakan.",
+          "title": "Rekaman yang disamarkan"
+        },
+        "saveError": "Perubahanmu tidak bisa disimpan. Pilihan yang kamu matikan tetap mati. Coba lagi.",
+        "usage": {
+          "body": "Halaman dan langkah penyiapan yang kamu pakai, ditautkan antar kunjungan lewat cookie analitik.",
+          "title": "Analitik penggunaan"
+        },
+        "visitCounts": "Jika kamu menolak analitik opsional, kami tetap menghitung kunjungan dan aktivitas di produk, seperti pendaftaran dan langkah penyiapan, tanpa cookie, profil persisten, atau kaitan dengan akunmu."
+      },
+      "title": "Pilihan privasi"
+    },
+    "appError": {
+      "cloudMessage": "Aplikasi tetap berjalan, jadi datamu aman. Coba buka tampilan ini lagi - jika terus gagal, bagikan referensi error ke <support>tim dukungan</support>.",
+      "copied": "Tersalin",
+      "copyUrl": "Salin URL",
+      "diagnostics": {
+        "copied": "Tersalin",
+        "copyDetails": "Salin detail",
+        "hideTrace": "Sembunyikan trace",
+        "noReference": "tidak ada referensi",
+        "publicReview": "Detail ini bisa memuat path proyekmu. Periksa sebelum memposting secara publik.",
+        "showTrace": "Tampilkan trace",
+        "stackTrace": "Stack trace"
+      },
+      "goToOverview": "Buka Overview",
+      "retrying": "Mencoba lagi",
+      "selfHostMessage": "Aplikasi tetap berjalan, jadi datamu aman. Coba buka tampilan ini lagi - jika terus gagal, salin detailnya dan <issue>buat issue</issue>.",
+      "title": "Tampilan ini gagal dirender",
+      "tryAgain": "Coba lagi",
+      "urlCopied": "URL tersalin",
+      "viewError": "Error tampilan"
+    },
+    "appNotFound": {
+      "backToProjects": "Kembali ke proyekmu",
+      "description": "Proyek ini tidak ada atau akunmu bukan anggotanya.",
+      "descriptionSignedIn": "Masuk sebagai {email}. Proyek ini tidak ada atau akun tersebut bukan anggotanya. Jika rekan tim mengirim tautan ini, dia mungkin memakai akun lain yang berbeda dengan yang kamu gunakan di sini.",
+      "footnote": "404 - Tidak ditemukan",
+      "pageTitle": "Halaman ini tidak tersedia",
+      "signInDifferentAccount": "Masuk dengan akun lain",
+      "title": "Halaman tidak tersedia"
+    },
+    "businessLocations": {
+      "locations": "Lokasi bisnis",
+      "locationsHelp": "Cabang tetap punya identitas terpisah meskipun menggunakan situs yang sama. Memilih cabang di sini tidak menetapkan subjek.",
+      "locationVisibility": "Tampilkan lokasi",
+      "noLocations": "Tidak ada lokasi dalam status ini.",
+      "readOnly": "Kamu hanya bisa melihat lokasi ini. Pengeditan tidak tersedia.",
+      "createLocation": "Tambah lokasi bisnis",
+      "editIdentity": "Edit identitas",
+      "archive": "Arsipkan",
+      "restore": "Pulihkan",
+      "identityRevision": "Revisi identitas {revision}",
+      "identityVersionHelp": "Menyimpan akan membuat revisi identitas baru. Observasi historis tetap tidak berubah.",
+      "identityHelp": "Simpan CID dan Place ID sebagai teks. Situs hanya sinyal lemah, bukan identifier cabang. URL Maps tidak diambil.",
+      "save": "Simpan identitas",
+      "cancel": "Batal",
+      "saving": "Menyimpan…",
+      "saved": "Tersimpan.",
+      "conflict": "Terjadi konflik saat menyimpan. Tinjau data terkini sebelum melanjutkan; drafmu tetap tersimpan.",
+      "saveError": "Gagal menyimpan. Drafmu tetap tersimpan; coba lagi.",
+      "selectionChanged": "Resource yang dipilih berubah. Tutup editor ini dan buka pilihan terkini.",
+      "currentUnavailable": "Data terkini tidak tersedia. Minta refresh terotorisasi sebelum meninjau konflik.",
+      "reviewCurrent": "Tinjau data terkini",
+      "reviewChangedFields": "Bandingkan nilai terkini dengan drafmu. Mempertahankan perubahan juga memperbarui kolom yang tidak diubah.",
+      "current": "Terkini",
+      "yourDraft": "Drafmu",
+      "notProvided": "Tidak diisi",
+      "keepChangedFields": "Pertahankan perubahanku",
+      "useCurrent": "Gunakan nilai terkini",
+      "editConflictingIdentity": "Tinjau dan edit identitas yang berkonflik",
+      "unavailableBranch": "Cabang tidak tersedia",
+      "archiveHelp": "Mengarsipkan tetap mempertahankan identitas dan riwayat kecocokan. Subjek terarsip menjadi tidak tersedia; memulihkan akan mengecek ulang klaim identifier aktif.",
+      "archiveConfirmation": "Saya sudah meninjau efeknya pada subjek yang ditetapkan.",
+      "currentState": "Status terkini: {state}; versi {version}.",
+      "reviewState": "Gunakan versi status yang ditinjau",
+      "confirmAction": "Konfirmasi perubahan status",
+      "assignSubject": "Tetapkan subjek lokal",
+      "assignmentHelp": "Pilih cabang subjek aktif dan revisi identitas terkininya secara eksplisit untuk keyword atau market ini. Tidak ada cabang yang dipilih otomatis.",
+      "staleAssignment": "Identitas subjek ini terarsip atau tidak lagi terkini. Pilih revisi cabang yang memenuhi syarat atau hapus penetapannya.",
+      "subject": "Cabang subjek",
+      "noSubject": "Tidak ada subjek yang ditetapkan",
+      "saveSubject": "Simpan penetapan subjek",
+      "currentAssignment": "Subjek terkini: {name}; revisi penetapan {revision}.",
+      "reviewAssignmentKeepChoice": "Gunakan revisi penetapan yang ditinjau dan pertahankan pilihanku",
+      "reviewCandidate": "Tinjau kandidat",
+      "candidateBranch": "Cabang: {name}",
+      "candidateItem": "Bisnis teramati",
+      "candidateDomain": "Situs teramati",
+      "surface": "Jenis hasil Google",
+      "matchStatus": "Status kecocokan",
+      "matchReason": "Alasan kecocokan",
+      "observedAt": "Teramati pada",
+      "promotion": "Bukti promosi",
+      "sourceSlot": "Slot awal",
+      "sourcePage": "Halaman awal",
+      "sourceOrdinal": "Ordinal item awal",
+      "confirmationBlocked": "Item ini tidak bisa dikonfirmasi manual sebagai kandidat lemah. Konflik kritis dan detail tinjauan yang tidak lengkap masih belum terselesaikan.",
+      "reviewOnlyThisItem": "Konfirmasi hanya berlaku untuk item tersimpan ini. Konfirmasi ini tidak berlaku untuk hasil berikutnya dan tidak mengubah item yang tidak diketahui atau dipromosikan menjadi hasil organik.",
+      "reviewAction": "Tindakan tinjauan",
+      "confirmCandidate": "Konfirmasi kandidat ini",
+      "rejectCandidate": "Tolak item ini",
+      "candidateConfirmation": "Saya sudah meninjau cabang ini dan item teramati spesifik ini.",
+      "saveReview": "Simpan tinjauan item",
+      "candidateConflictHelp": "Keputusan atau identitasnya berubah. Muat ulang atau cocokkan ulang bukti tersimpan, lalu tinjau keputusan baru.",
+      "reviewLatestDecision": "Tinjau keputusan terbaru",
+      "rematch": "Cocokkan ulang hasil tersimpan",
+      "rematchHelp": "Hanya mengevaluasi ulang observasi tersimpan yang dipilih beserta versi keputusan terkini yang spesifik. Tindakan ini tidak mengirim permintaan ke provider atau mengubah keputusan sebelumnya.",
+      "missingRetainedEvidence": "Bukti tersimpan yang diperlukan tidak tersedia. Pencocokan ulang diblokir.",
+      "rematchConfirmation": "Saya sudah meninjau observasi tersimpan yang dipilih dan versi keputusan terkininya.",
+      "confirmRematch": "Cocokkan ulang observasi tersimpan",
+      "fields": {
+        "name": "Nama cabang",
+        "address": "Alamat",
+        "domain": "Domain situs",
+        "cid": "Google CID (teks)",
+        "placeId": "Google Place ID (teks)",
+        "mapsUrl": "URL Google Maps",
+        "latitude": "Garis lintang",
+        "longitude": "Garis bujur",
+        "reason": "Alasan",
+        "role": "Peran bisnis"
+      },
+      "roles": {
+        "subject": "Subjek",
+        "competitor": "Kompetitor"
+      },
+      "states": {
+        "active": "Aktif",
+        "archived": "Terarsip"
+      },
+      "surfaces": {
+        "web_serp": "Hasil web Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Terkonfirmasi",
+        "candidate": "Kandidat",
+        "rejected": "Ditolak",
+        "unresolved": "Belum terselesaikan"
+      },
+      "promotions": {
+        "organic": "Organik",
+        "promoted": "Dipromosikan",
+        "unknown": "Tidak diketahui"
+      },
+      "validation": {
+        "name": "Masukkan nama cabang yang valid.",
+        "address": "Gunakan maksimal 500 karakter alamat.",
+        "domain": "Masukkan domain situs yang valid.",
+        "cid": "Masukkan CID sebagai digit dalam bentuk teks; jangan pernah dikonversi menjadi angka.",
+        "placeId": "Masukkan Place ID yang valid tanpa spasi.",
+        "mapsUrl": "Gunakan URL Google Maps HTTPS yang didukung, tanpa kredensial.",
+        "coordinates": "Masukkan kedua koordinat berhingga: garis lintang −90 sampai 90, garis bujur −180 sampai 180.",
+        "reason": "Masukkan alasan dengan panjang 1-500 karakter.",
+        "confirmed": "Tinjau dan konfirmasi tindakan ini.",
+        "noChange": "Ubah salah satu field identitas sebelum menyimpan revisi."
+      },
+      "reasons": {
+        "exact_identifier": "Identifier stabil yang sama",
+        "stable_identifier_conflict": "Identifier stabil berkonflik",
+        "contradictory_identifiers": "Identifier yang bertentangan",
+        "ambiguous_exact_items": "Beberapa item yang persis sama",
+        "ambiguous_registry_identity": "Beberapa cabang yang cocok",
+        "invalid_identifier": "Identifier tidak valid",
+        "unsafe_numeric_identifier": "Identifier numerik tidak aman",
+        "invalid_ordinals": "Posisi awal tidak valid",
+        "duplicate_observation_identity": "Identitas observasi duplikat",
+        "weak_name": "Nama mirip",
+        "weak_domain": "Situs yang sama",
+        "weak_name_and_domain": "Nama mirip dan situs yang sama",
+        "insufficient_evidence": "Bukti tidak cukup",
+        "manually_confirmed_item": "Item ini dikonfirmasi manual",
+        "manually_rejected_item": "Item ini ditolak manual"
+      },
+      "chooseAssignmentScope": "Pilih keyword atau market",
+      "assignmentScopeKind": "Cakupan penetapan",
+      "keywordScope": "Keyword",
+      "marketScope": "Market",
+      "searchScope": "Cari",
+      "noScopes": "Tidak ada keyword atau market aktif yang cocok.",
+      "nextScopes": "Hasil berikutnya",
+      "scopeSelectionHelp": "Cari dan pilih cakupan secara eksplisit. Memilih lokasi di atas tidak menetapkannya.",
+      "readError": "Tidak bisa membaca data terkini. Pilihanmu tetap tersimpan.",
+      "loading": "Memuat…",
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "retainedMatches": "Kecocokan tersimpan",
+      "chooseRetainedObservation": "Pilih observasi yang sudah ada untuk meninjau cabang ini. Membaca atau rematch memakai data tersimpan.",
+      "readObservations": "Baca observasi tersimpan",
+      "recordedAt": "Tercatat",
+      "noRetainedObservations": "Tidak ada observasi lokal tersimpan yang tersedia.",
+      "retainedBatch": "Meninjau {included} dari {total} item ternormalisasi dalam batch ini.",
+      "noMatchDecisions": "Tidak ada keputusan kecocokan untuk batch ini. Cocokkan ulang bukti tersimpan untuk mengevaluasinya.",
+      "identityHistory": "Riwayat identitas",
+      "identityHistoryHelp": "Identitas sebelumnya tetap tercatat. Membaca sebuah revisi tidak menafsirkan ulang observasinya.",
+      "readIdentityHistory": "Baca riwayat identitas",
+      "identityEffectiveFrom": "Berlaku sejak",
+      "identifierClaimed": "Cabang aktif lain sudah mengklaim CID atau PlaceID ini. Perbaiki identifier atau selesaikan klaim tersebut sebelum mencoba lagi.",
+      "mapsIdentifierConflict": "URL Maps tidak cocok dengan CID atau PlaceID pada identitas ini. Tinjau keduanya sebelum menyimpan.",
+      "invalidMapsIdentifier": "URL Maps memuat identifier yang tidak valid atau berkonflik. Gunakan URL Maps eksplisit yang didukung.",
+      "idempotencyConflict": "Command key ini sudah dipakai untuk permintaan yang berbeda. Tutup tinjauan ini dan mulai tindakan baru.",
+      "decisionSource": "Sumber keputusan",
+      "decisionRecordedAt": "Keputusan tercatat",
+      "matcherVersion": "Versi matcher",
+      "sourceGroup": "Grup Maps awal",
+      "sourceScale": "Skala peringkat awal",
+      "reviewSnapshotAt": "Snapshot tinjauan",
+      "previousCandidates": "Batch kandidat sebelumnya",
+      "nextCandidates": "Batch kandidat berikutnya",
+      "decisionSources": {
+        "automatic": "Kecocokan otomatis awal",
+        "manual": "Tinjauan manual",
+        "rematch": "Hasil pencocokan ulang"
+      },
+      "locationsSummary": "Kelola identitas cabang dan lokasi terarsip.",
+      "scopeSelectionSummary": "Pilih tempat menetapkan cabang subjek.",
+      "identitySummary": "Pastikan detail cabang ini selalu terbaru.",
+      "assignmentSummary": "Pilih cabang untuk keyword atau market ini.",
+      "helpLabel": "Tentang {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Provider tidak dapat menagih permintaan ini. Hal ini bisa terjadi saat akun kehabisan dana atau jatah pencarian.",
+      "capacityUnavailable": "Tidak ada kapasitas provider yang tersedia untuk memulai pengecekan.",
+      "credentialsRejected": "Provider menolak kredensial untuk permintaan ini.",
+      "accountRestricted": "Provider membatasi akses untuk akun ini.",
+      "requestLimit": "Provider menerima permintaan melebihi rate limit-nya.",
+      "temporaryFailure": "Bisibility mengklasifikasikan kegagalan ini sebagai gangguan sementara. Pesan provider yang tersimpan dapat memberikan alasan yang lebih spesifik.",
+      "usageUnconfirmed": "Hasil atau biaya permintaan provider tidak dapat diverifikasi.",
+      "resultUnconfirmed": "Hasil tidak dapat dikonfirmasi. Bisibility tidak mengulang secara otomatis agar penggunaan tidak ganda.",
+      "unresolvedRedirects": "Provider mengembalikan tautan yang tujuan akhirnya tidak dapat ditelusuri.",
+      "unusableResult": "Bisibility tidak dapat memakai respons tersebut untuk menentukan posisi.",
+      "incompleteDepth": "Hasil mencakup kedalaman pencarian yang kurang dari yang diminta.",
+      "unclassifiedResult": "Bisibility tidak dapat mengklasifikasikan hasil yang dikembalikan provider.",
+      "checkDeferred": "Bisibility menunda pengecekan karena ada kondisi yang membuatnya tidak bisa dimulai atau diselesaikan.",
+      "searchEngineError": "DataForSEO mengirim permintaan ke mesin pencari. Mesin pencari mengembalikan error, sehingga tidak ada hasil peringkat yang tersedia.",
+      "noSearchResults": "Mesin pencari tidak mengembalikan hasil untuk parameter pencarian ini.",
+      "taskFailed": "Provider tidak dapat menyelesaikan tugas ini.",
+      "verifyAccount": "Provider mewajibkan verifikasi akun sebelum mengizinkan permintaan API.",
+      "taskDeleted": "Tugas telah dihapus dan hasilnya tidak tersedia.",
+      "partialResults": "Provider hanya mengambil sebagian halaman yang diminta.",
+      "costLimit": "Akun mencapai batas pengeluaran yang telah diatur.",
+      "concurrencyLimit": "Akun mencapai batas permintaan simultan.",
+      "insufficientFunds": "Akun provider tidak memiliki dana yang cukup untuk memproses permintaan ini.",
+      "resourceMissing": "Provider tidak dapat menemukan resource yang diminta.",
+      "resultsExpired": "Hasil pencarian yang tersimpan sudah kedaluwarsa dan tidak dapat diambil lagi.",
+      "invalidRequest": "Provider tidak dapat memproses permintaan. Mungkin ada parameter yang hilang atau tidak valid.",
+      "providerServerError": "Server provider mengalami error saat memproses permintaan.",
+      "upstreamUnavailable": "Sumber data yang dipakai provider tidak tersedia atau mengembalikan error.",
+      "providerTimeout": "Provider tidak selesai memproses permintaan dalam batas waktunya.",
+      "permissionDenied": "Akun provider tidak punya izin untuk menjalankan permintaan ini.",
+      "serpApiRequestLimit": "Akun mencapai batas permintaan per jam atau kehabisan jatah pencarian.",
+      "matchedFromMessage": "Dicocokkan dari pesan yang tersimpan"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Tutup peringatan"
+      },
+      "confirmation": {
+        "cancel": "Batal",
+        "failure": "Tindakan tidak bisa diselesaikan. Coba lagi.",
+        "typeToConfirm": "Ketik <strong>{word}</strong> untuk mengonfirmasi",
+        "working": "Memproses...",
+        "clearTargetUrlsBody": "Hapus URL target yang dikonfigurasi dari keyword terpilih. Riwayat peringkat tidak terpengaruh.",
+        "clearTargetUrlsDangerLabel": "Hapus URL target",
+        "clearTargetUrlsTitle": "Hapus URL target",
+        "clearTargetUrlsToastMessage": "URL target dihapus",
+        "deactivateAccountBody": "Penonaktifan akan memblokir akses masuk dan mencabut semua sesi. Tindakan ini akan menjeda pengecekan terjadwal milik akun tersebut. Semua personal access token miliknya akan dicabut permanen. Administrator instance tetap terlindungi.",
+        "deactivateAccountDangerLabel": "Nonaktifkan akun",
+        "deactivateAccountTitle": "Nonaktifkan akun",
+        "deactivateAccountToastMessage": "Tindakan akun diminta",
+        "deleteAccountBody": "Tindakan ini menghapus akunmu, proyekmu, dan semua yang dilacak di dalamnya secara permanen. Tindakan ini tidak bisa dibatalkan.",
+        "deleteAccountDangerLabel": "Hapus akun",
+        "deleteAccountTitle": "Hapus akun",
+        "deleteAccountToastMessage": "Akun dihapus",
+        "deleteBulkBody": "Hapus keyword terpilih beserta riwayatnya. Tindakan ini tidak bisa dibatalkan.",
+        "deleteBulkDangerLabel": "Hapus keyword",
+        "deleteBulkTitle": "Hapus keyword terpilih",
+        "deleteBulkToastMessage": "Keyword terpilih dihapus",
+        "deleteKeywordBody": "Berhenti melacak keyword ini dan hapus riwayat posisinya. Tindakan ini tidak bisa dibatalkan.",
+        "deleteKeywordDangerLabel": "Hapus keyword",
+        "deleteKeywordTitle": "Hapus keyword",
+        "deleteKeywordToastMessage": "Keyword dihapus",
+        "deleteProjectBody": "Tindakan ini menghapus proyek beserta semua keyword terlacak, riwayat, dan kunci API secara permanen. Tindakan ini tidak bisa dibatalkan.",
+        "deleteProjectDangerLabel": "Hapus proyek",
+        "deleteProjectTitle": "Hapus proyek",
+        "deleteProjectToastMessage": "Proyek dihapus",
+        "deleteRunBody": "Hapus run ini dari riwayat? Posisi keyword dan pengeluaran provider yang tercatat tetap tersimpan. Tindakan ini tidak bisa dibatalkan.",
+        "deleteRunDangerLabel": "Hapus run",
+        "deleteRunTitle": "Hapus run",
+        "deleteRunToastMessage": "Run dihapus",
+        "deleteAlertRuleBody": "Menghapus aturan ini juga menghapus riwayat peringatannya. Tindakan ini tidak bisa dibatalkan.",
+        "deleteAlertRuleDangerLabel": "Hapus aturan",
+        "deleteAlertRuleTitle": "Hapus aturan peringatan",
+        "deleteAlertRuleToastMessage": "Aturan peringatan dihapus",
+        "deleteWebhookEndpointBody": "Hentikan pengiriman berikutnya ke endpoint ini dan hapus kaitan riwayat pengirimannya. Tindakan ini tidak bisa dibatalkan.",
+        "deleteWebhookEndpointDangerLabel": "Hapus endpoint",
+        "deleteWebhookEndpointTitle": "Hapus endpoint webhook",
+        "deleteWebhookEndpointToastMessage": "Endpoint webhook dihapus",
+        "reactivateAccountBody": "Izinkan masuk kembali. Personal access token yang sebelumnya dicabut tetap dicabut dan harus dibuat ulang. Pengecekan terjadwal akan kembali selaras melalui schedule reconciler.",
+        "reactivateAccountDangerLabel": "Aktifkan kembali akun",
+        "reactivateAccountTitle": "Aktifkan kembali akun",
+        "reactivateAccountToastMessage": "Tindakan akun diminta",
+        "removeIntegrationBody": "Tindakan ini menghapus koneksi provider beserta kredensial tersimpannya. Pengecekan hanya bisa lanjut lewat sumber lain yang aktif.",
+        "removeIntegrationDangerLabel": "Putuskan koneksi provider",
+        "removeIntegrationTitle": "Putuskan koneksi provider",
+        "removeIntegrationToastMessage": "Koneksi provider diputus",
+        "removeSampleDataBody": "Tindakan ini menghapus proyek contoh dan data demo yang dibuat. Proyek lainmu tidak terpengaruh.",
+        "removeSampleDataDangerLabel": "Hapus data contoh",
+        "removeSampleDataTitle": "Hapus data contoh",
+        "removeSampleDataToastMessage": "Data contoh dihapus",
+        "removeSearchConsoleConnectionBody": "Tindakan ini menghapus koneksi tersimpan dan token otorisasi dari proyek ini. Metrik Search Console yang sudah diimpor tetap tersedia.",
+        "removeSearchConsoleConnectionDangerLabel": "Putuskan koneksi Search Console",
+        "removeSearchConsoleConnectionTitle": "Putuskan koneksi Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Koneksi Search Console diputus",
+        "removeTeamMemberBody": "Keluarkan anggota ini dari proyek. Akun dan aksesnya ke proyek lain tidak terpengaruh.",
+        "removeTeamMemberDangerLabel": "Keluarkan anggota",
+        "removeTeamMemberTitle": "Keluarkan anggota proyek",
+        "removeTeamMemberToastMessage": "Anggota proyek dikeluarkan",
+        "resetAccountLimitsBody": "Bersihkan bucket rate-limit akun ini.",
+        "resetAccountLimitsDangerLabel": "Reset rate limit",
+        "resetAccountLimitsTitle": "Reset rate limit",
+        "resetAccountLimitsToastMessage": "Reset rate-limit diminta",
+        "revokeKeyBody": "Aplikasi atau skrip apa pun yang memakai kunci ini akan langsung berhenti bekerja. Buat kunci baru untuk memulihkan akses.",
+        "revokeKeyDangerLabel": "Cabut kunci",
+        "revokeKeyTitle": "Cabut kunci API",
+        "revokeKeyToastMessage": "Kunci API dicabut",
+        "revokeMigrationTokenBody": "Tindakan ini membuat token saat ini tidak lagi valid. Transfer apa pun yang memakainya tidak akan berfungsi lagi.",
+        "revokeMigrationTokenDangerLabel": "Cabut token",
+        "revokeMigrationTokenTitle": "Cabut token migrasi",
+        "revokeMigrationTokenToastMessage": "Token migrasi dicabut",
+        "rollMigrationTokenBody": "Tindakan ini membuat token saat ini tidak lagi valid. Transfer apa pun yang memakainya tidak akan berfungsi lagi.",
+        "rollMigrationTokenDangerLabel": "Ganti token",
+        "rollMigrationTokenTitle": "Ganti token",
+        "rollMigrationTokenToastMessage": "Token diganti",
+        "transferProjectOwnershipBody": "Jadikan anggota ini pemilik proyek. Peranmu di proyek berubah menjadi admin, dan hanya pemilik baru yang bisa memindahkan kepemilikan lagi.",
+        "transferProjectOwnershipDangerLabel": "Pindahkan kepemilikan",
+        "transferProjectOwnershipTitle": "Pindahkan kepemilikan proyek",
+        "transferProjectOwnershipToastMessage": "Kepemilikan proyek dipindahkan",
+        "deleteTimelineNoteBody": "Hapus catatan ini? Tindakan ini tidak bisa dibatalkan.",
+        "deleteTimelineNoteDangerLabel": "Hapus catatan",
+        "deleteTimelineNoteTitle": "Hapus catatan ini?",
+        "deleteTimelineNoteToastMessage": "Catatan dihapus.",
+        "removeProviderKeyTitle": "Hapus kunci tersimpan?",
+        "removeProviderKeyBody": "Tindakan ini menghapus kunci tersimpan dan memutuskan koneksi provider ini. Pilih sumber lain untuk tetap memakainya.",
+        "removeProviderKeyDangerLabel": "Hapus kunci",
+        "removeProviderKeyToastMessage": "Kunci dihapus"
+      },
+      "copy": {
+        "action": "Salin",
+        "copied": "Tersalin!",
+        "failed": "Gagal menyalin",
+        "id": "Salin ID"
+      },
+      "calendar": {
+        "april": "April",
+        "august": "Agustus",
+        "chooseDate": "Pilih tanggal",
+        "december": "Desember",
+        "february": "Februari",
+        "friday": "Jum",
+        "january": "Januari",
+        "july": "Juli",
+        "june": "Juni",
+        "march": "Maret",
+        "may": "Mei",
+        "monthYear": "{month} {year}",
+        "monday": "Sen",
+        "nextMonth": "Bulan berikutnya",
+        "november": "November",
+        "october": "Oktober",
+        "previousMonth": "Bulan sebelumnya",
+        "saturday": "Sab",
+        "september": "September",
+        "sunday": "Min",
+        "thursday": "Kam",
+        "tuesday": "Sel",
+        "wednesday": "Rab"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (waktumu)"
+      },
+      "checkStatus": {
+        "completed": "Selesai",
+        "failed": "Gagal",
+        "pending": "Tertunda",
+        "running": "Berjalan"
+      },
+      "countrySelect": {
+        "catalog": "Semua negara",
+        "noResults": "Tidak ada negara yang cocok dengan pencarian ini.",
+        "searchPlaceholder": "Cari negara",
+        "tracked": "Negara terlacak"
+      },
+      "dataTable": {
+        "clearSort": "Hapus pengurutan {column}",
+        "column": "Kolom",
+        "columns": "Kolom",
+        "compact": "Padat",
+        "comfortable": "Nyaman",
+        "density": "Kepadatan tabel",
+        "hideColumn": "Sembunyikan kolom {column}",
+        "nextPage": "Halaman berikutnya",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} dari {total, number}",
+        "previousPage": "Halaman sebelumnya",
+        "reorderColumn": "Urutkan ulang kolom {column}",
+        "reorderListInstructions": "Seret untuk mengurutkan ulang. Dari keyboard, gunakan Alt + Atas atau Bawah.",
+        "reorderInstructions": "Seret untuk mengurutkan ulang. Dari keyboard, gunakan Alt + Kiri atau Kanan.",
+        "columnMoved": "{column} dipindahkan ke posisi {position, number}.",
+        "resizeColumn": "Ubah ukuran kolom {column}",
+        "resizeInstructions": "Seret untuk mengubah ukuran. Klik dua kali untuk mereset.",
+        "resetLayout": "Reset tata letak",
+        "rows": "Baris",
+        "rowsPerPage": "Baris per halaman",
+        "selectRow": "Pilih {row}",
+        "selectVisibleRows": "Pilih semua baris yang terlihat",
+        "collapseRow": "Ciutkan {row}",
+        "expandRow": "Perluas {row}",
+        "showColumn": "Tampilkan kolom {column}",
+        "sortAscending": "Urutkan {column} menaik",
+        "sortDescending": "Urutkan {column} menurun",
+        "standard": "Standar",
+        "toggleColumns": "Atur kolom"
+      },
+      "drawer": {
+        "close": "Tutup drawer"
+      },
+      "emailCapture": {
+        "emailAddress": "Alamat email",
+        "joining": "Mendaftar...",
+        "submitFailed": "Belum bisa bergabung sekarang.",
+        "validation": {
+          "emailInvalid": "Masukkan alamat email yang valid.",
+          "emailTooLong": "Masukkan alamat email di bawah {maximum, plural, other {# karakter}}.",
+          "workEmail": "Gunakan email kerjamu."
+        }
+      },
+      "expandableCard": {
+        "expand": "Perluas",
+        "expandNamed": "Perluas {title}"
+      },
+      "expiryChoice": {
+        "label": "Berlaku sampai"
+      },
+      "menuMultiSelect": {
+        "noResults": "Tidak ada hasil",
+        "searchPlaceholder": "Cari...",
+        "selected": "{count, plural, other {# terpilih}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Masih ada opsi lain. Ketik untuk mencari.",
+        "noResults": "Tidak ada hasil",
+        "searchPlaceholder": "Cari..."
+      },
+      "modal": {
+        "close": "Tutup modal"
+      },
+      "password": {
+        "hide": "Sembunyikan kata sandi",
+        "show": "Tampilkan kata sandi"
+      },
+      "sheet": {
+        "close": "Tutup sheet"
+      },
+      "status": {
+        "blocked": "Diblokir",
+        "cancelled": "Dibatalkan",
+        "cancelling": "Membatalkan",
+        "completed": "Selesai",
+        "deferred": "Ditunda",
+        "fallback": "Status",
+        "notConfirmed": "Belum terkonfirmasi",
+        "partial": "Sebagian",
+        "primary": "Utama",
+        "queued": "Dalam antrean",
+        "running": "Berjalan",
+        "skipped": "Dilewati",
+        "succeeded": "Berhasil",
+        "connected": "Terhubung",
+        "needsReauth": "Perlu dihubungkan ulang",
+        "ready": "Siap",
+        "planned": "Direncanakan",
+        "optional": "Opsional",
+        "success": "Berhasil",
+        "failed": "Gagal",
+        "matches": "Cocok",
+        "wrongUrl": "URL salah",
+        "disabled": "Nonaktif",
+        "create": "Buat",
+        "update": "Perbarui",
+        "delete": "Hapus",
+        "import": "Impor",
+        "export": "Ekspor",
+        "login": "Masuk"
+      },
+      "tagAdder": {
+        "action": "Tambah tag",
+        "cancel": "Batal menambah tag",
+        "enter": "Enter",
+        "input": "Nama tag baru",
+        "validation": {
+          "required": "Masukkan nama tag.",
+          "tooLong": "Nama tag maksimal {maximum, plural, other {# karakter}}."
+        }
+      },
+      "theme": {
+        "dark": "Gelap",
+        "label": "Tema",
+        "light": "Terang",
+        "system": "Sistem"
+      },
+      "toast": {
+        "undo": "Urungkan",
+        "undoFailed": "Gagal mengurungkan. Coba lagi."
+      },
+      "toolbarSearch": {
+        "clear": "Bersihkan {label}"
+      },
+      "noticeMotion": {
+        "pause": "Jeda gulir",
+        "resume": "Lanjutkan gulir"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Perbandingan kompetitor",
+      "choose": "Pilih perbandingan tersimpan",
+      "remember": "Ingat perbandingan ini",
+      "clear": "Hapus perbandingan yang diingat",
+      "saved": "Perbandingan diingat. Default dashboardmu tidak berubah.",
+      "cleared": "Perbandingan yang diingat dihapus.",
+      "conflict": "Preferensi berubah. Muat ulang sebelum menyimpan referensi ini.",
+      "saveError": "Tidak bisa mengingat perbandingan ini. Preferensi yang sudah ada tetap dipertahankan.",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "title": "Share of Voice kompetitor",
+      "unknown": "Tidak diketahui",
+      "domain": "Domain",
+      "current": "Terkini",
+      "baseline": "Baseline",
+      "change": "Perubahan",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "{count} target terpilih yang sama dengan bobot volume tetap di kedua periode.",
+      "comparisonCoverage": "Target yang bisa dibandingkan: {comparable} / {expected}. Perubahan tidak tersedia jika seluruh kohort terpilih tidak bisa dibandingkan.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Terukur: {measured} / {expected}. Cakupan terdeteksi: {observed}. Cakupan terbaru: {fresh}.",
+      "asOf": "Laporan per:",
+      "baselineAsOf": "Batas waktu baseline yang diminta:",
+      "providerConnected": "Provider peringkat sudah terhubung. Pembacaan ini tidak menjalankan pengecekan.",
+      "providerMissing": "Tidak ada sumber data peringkat yang dikonfigurasi. Observasi tersimpan tetap bisa dibaca.",
+      "state": {
+        "missing": "Pilih perbandingan tersimpan untuk melihat hasilnya.",
+        "invalid": "Tautan perbandingan ini tidak valid. Pilih perbandingan tersimpan.",
+        "unavailable": "Perbandingan tersimpan ini tidak tersedia. Pilih perbandingan lain.",
+        "capacity": "Perbandingan ini punya terlalu banyak target. Pilih perbandingan tersimpan yang lebih kecil."
+      },
+      "reloadRevision": "Tinjau revisi preferensi terkini",
+      "reloadUnavailable": "Preferensi terbaru yang kompatibel tidak tersedia. Muat ulang halaman untuk meninjau cakupannya.",
+      "reviewRevision": "Revisi {revision} dimuat. Tinjau perbandingan pilihanmu dan pilih \"Ingat\" atau \"Hapus\" untuk menyimpan secara eksplisit.",
+      "emptyTitle": "Tidak ada perbandingan tersimpan",
+      "emptyDescription": "Atur dan simpan perbandingan di halaman Kompetitor untuk memakainya di sini.",
+      "configureComparison": "Atur perbandingan"
+    },
+    "conversions": {
+      "connect": "Hubungkan analitik",
+      "primary": "Utama",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Sumber konversi"
+    },
+    "dashboardLayout": {
+      "title": "Sesuaikan dashboard",
+      "presentationOnly": "Hanya tampilan pribadi. Jadwal dan pengecekan berbayar tidak berubah.",
+      "preset": "Preset dashboard",
+      "resetPreset": "Reset ke preset",
+      "show": "Tampilkan {title}",
+      "hide": "Sembunyikan {title}",
+      "moveUp": "Pindahkan {title} ke atas",
+      "moveDown": "Pindahkan {title} ke bawah",
+      "reorder": "Atur ulang {title}",
+      "reorderHint": "Seret pegangan, atau gunakan tombol panah, Home, dan End untuk mengatur ulang.",
+      "widgetHelp": "Tentang {title}",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "saving": "Menyimpan preferensi tampilan.",
+      "conflict": "Preferensi berubah di tempat lain. Drafmu tetap tersimpan; tinjau tata letak terkini sebelum menyimpan.",
+      "saveError": "Tidak bisa menyimpan. Draf dan default sebelumnya tetap dipertahankan.",
+      "saved": "Preferensi tampilan tersimpan.",
+      "moved": "{title} dipindahkan ke posisi {position}.",
+      "shellUnavailable": "Konteks tidak tersedia. Ini bukan berarti nol.",
+      "widgetUnavailable": "Laporan tersimpan untuk bagian ini tidak tersedia.",
+      "widgetNoData": "Tidak ada data untuk ditampilkan",
+      "widgetLoading": "Memuat laporan tersimpan.",
+      "widgetError": "Bagian ini tidak bisa dibaca. Bagian lain tetap tersedia.",
+      "span": "Lebar {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Metrik organik",
+          "description": "Baca metrik organik tersimpan beserta versi, cakupan, dan kohort yang bisa dibandingkan."
+        },
+        "position_trend": {
+          "label": "Riwayat posisi",
+          "description": "Baca tanggal observasi awal dan peringkat positif yang kompatibel, dengan jeda data tetap ditampilkan."
+        },
+        "position_distribution": {
+          "label": "Distribusi posisi",
+          "description": "Kelompokkan posisi organik terkonfirmasi; hasil yang tidak diketahui bukan posisi sintetis."
+        },
+        "recent_targets": {
+          "label": "Target terbaru",
+          "description": "Tampilkan target yang baru ditambahkan dalam cakupan pencarian yang ditetapkan."
+        },
+        "data_source": {
+          "label": "Sumber data",
+          "description": "Baca koneksi tersimpan dan informasi provider; menampilkannya tidak menjalankan pengecekan."
+        },
+        "by_market": {
+          "label": "Per market",
+          "description": "Baca laporan tiap market dalam rentang waktu dan filter yang sama."
+        },
+        "movers": {
+          "label": "Pergerakan",
+          "description": "Baca perubahan yang bisa dibandingkan dan pisahkan status masuk, keluar, dan tidak diketahui."
+        },
+        "local_business_results": {
+          "label": "Hasil lokal Google",
+          "description": "Bisnis dengan peta di hasil Google reguler, untuk cabang terkonfirmasi yang dipilih secara eksplisit."
+        },
+        "competitor_comparison": {
+          "label": "Perbandingan kompetitor",
+          "description": "Baca cakupan set kompetitor yang dipilih secara eksplisit; ini bukan seluruh market."
+        },
+        "visibility_history": {
+          "label": "Riwayat visibilitas",
+          "description": "Baca riwayat visibilitas tersimpan yang berversi saat laporan kompatibel tersedia."
+        },
+        "contributors": {
+          "label": "Kontributor",
+          "description": "Baca kontribusi target dari laporan resminya, bukan hitungan di sisi klien."
+        },
+        "quality_history": {
+          "label": "Riwayat kualitas",
+          "description": "Baca secara terpisah jumlah data terdeteksi, terbaru, dan yang bisa dibandingkan dari laporan kualitas tersimpan."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Riwayat otoritas backlink harian untuk domain proyek. Pengaturan tampilan tidak mengubah pengumpulan data."
+        },
+        "organic_conversions": {
+          "label": "Konversi organik",
+          "description": "Konversi untuk periode dashboard, dengan tren harian dan halaman teratas."
+        },
+        "seo_cost": {
+          "label": "Biaya SEO",
+          "description": "Porsi proyek bulan ini dari biaya operasi provider, langganan, dan biaya sekali bayar."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Akses baca proyek diperlukan.",
+        "preset_mismatch": "Pilih preset dashboard yang cocok untuk memakai bagian ini.",
+        "missing_competitors_access": "Akses baca kompetitor diperlukan.",
+        "missing_local_subject": "Pilih revisi identitas bisnis secara eksplisit untuk Local SEO.",
+        "foreign_local_subject": "Bisnis yang dipilih bukan milik proyek ini.",
+        "missing_competitor_scope": "Pilih cakupan perbandingan kompetitor secara eksplisit.",
+        "foreign_competitor_scope": "Cakupan kompetitor ini bukan milik proyek ini.",
+        "missing_capability": "Bagian ini belum tersedia untuk proyek ini."
+      },
+      "shell": {
+        "scope": "Lingkup pencarian bersama",
+        "mode": "Mode proyek",
+        "health": "Kondisi pengecekan",
+        "budget": "Status anggaran",
+        "coverage": "Cakupan data"
+      },
+      "presets": {
+        "general": "Umum",
+        "local": "SEO lokal",
+        "competitors": "Kompetitor"
+      },
+      "spans": {
+        "standard": "Standar",
+        "wide": "Lebar"
+      },
+      "setDefault": "Jadikan default-ku",
+      "defaultSaved": "Dashboard default-mu sudah disimpan.",
+      "reviewCurrent": "Tinjau tata letak tersimpan saat ini",
+      "keepDraft": "Pertahankan drafku",
+      "useCurrent": "Gunakan tata letak saat ini",
+      "readOnly": "Proyek baca saja. Preferensi tampilan tetap pribadi.",
+      "healthClear": "Tidak ada pengecekan gagal dalam 24 jam terakhir.",
+      "budgetBlocked": "Pengecekan berbayar diblokir oleh anggaran saat ini.",
+      "budgetReadOnly": "Melihat laporan tersimpan tidak menjalankan pengecekan berbayar.",
+      "coverageSummary": "Hasil tersedia untuk {measured} dari {expected} keyword.",
+      "coverageEmpty": "Tambahkan keyword untuk melihat peringkatmu di sini.",
+      "coverageFilteredEmpty": "Tidak ada keyword yang cocok dengan tampilan ini.",
+      "rankingEmptyTitle": "Belum ada data peringkat",
+      "rankingEmptyWaiting": "Peringkat akan muncul di sini setelah pengecekan mengembalikan hasil yang dapat dipakai.",
+      "rankingEmptyFailed": "Pengecekan peringkat pertama gagal, jadi tidak ada hasil untuk ditampilkan di tampilan ini.",
+      "rankingEmptyRunDetails": "Lihat detail pengecekan",
+      "rankingEmptyFailedRuns": "Lihat run yang gagal",
+      "freshnessUnknown": "Cakupan kebaruan tidak diketahui.",
+      "freshCoverage": "Target terbaru dengan hasil pasti: {count}.",
+      "invalidPreset": "Preset dashboard ini tidak tersedia. Pilih preset yang tersedia.",
+      "scopeNotMeasured": "Lingkup ini belum ditetapkan. Tidak ada metrik peringkat yang dihitung.",
+      "widgetLoadOnSave": "Simpan tata letak ini untuk memuat data bagian.",
+      "healthUnknown": "Kondisi pengecekan tidak tersedia. Ini bukan berarti tanpa kegagalan.",
+      "budgetUnknown": "Status anggaran tidak diketahui. Tampilan ini tidak menjalankan pengecekan berbayar.",
+      "preferenceUnavailable": "Tata letak dashboard tersimpan tidak tersedia di versi ini.",
+      "preferencePreserved": "Tata letak tersimpan dan drafmu tetap dipertahankan. Penyimpanan diblokir sampai revisi saat ini yang kompatibel ditinjau.",
+      "reloadPreference": "Muat ulang tata letak tersimpan",
+      "preferenceReloadFailed": "Tata letak tersimpan tidak bisa dimuat ulang. Drafmu tetap dipertahankan.",
+      "preferenceRevision": "Revisi tata letak saat ini: {revision}",
+      "unsavedDraft": "Draf tata letak belum disimpan. Tata letak tersimpan tidak berubah.",
+      "viewDetails": "Tentang tampilan ini",
+      "viewHelp": "Tampilan ini menampilkan hasil tersimpan. Tidak menjalankan pengecekan.",
+      "viewHelpClose": "Tutup"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, other {# menit}}",
+      "hours": "{count, plural, other {# jam}}",
+      "days": "{count, plural, other {# hari}}",
+      "weeks": "{count, plural, other {# minggu}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Kembali ke aplikasi",
+        "description": "Pelacak tidak bisa menyelesaikan permintaan ini. Coba lagi, atau kembali ke aplikasi sementara rute ini dipulihkan.",
+        "retry": "Coba lagi",
+        "status": "500 - kesalahan server",
+        "title": "Pelacak mengalami kesalahan"
+      },
+      "notFound": {
+        "backToApp": "Kembali ke aplikasi",
+        "description": "Halaman ini mungkin sudah dipindahkan, atau memang tidak pernah ada.",
+        "status": "404 - tidak ditemukan",
+        "title": "Halaman ini tidak tersedia"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Anggaran pengeluaran deployment sudah habis.",
+      "budgetMissing": "Anggaran pengeluaran proyek belum diatur. Minta pemilik proyek mengatur anggaran bulanan di \"Pengaturan\" > \"Penggunaan\".",
+      "genericFallback": "Tindakan tidak bisa diselesaikan.",
+      "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+      "serverComponentDigest": "Pengecekan gagal di sisi kami (ref {digest}). Coba lagi beberapa saat lagi.",
+      "staleDeployment": "bisibility diperbarui saat halaman ini terbuka. Muat ulang aplikasi untuk melanjutkan. Perubahan yang belum disimpan akan hilang.",
+      "verificationFailed": "Verifikasi gagal. Coba lagi.",
+      "usageReconciliationRequired": "Penggunaan provider belum sepenuhnya terkonfirmasi. Tinjau dan rekonsiliasi riwayat penggunaan sebelum memulai permintaan berbayar lain."
+    },
+    "firstCheck": {
+      "action": "Jalankan pengecekan pertama",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi dan jalankan",
+      "loading": "Memuat detail run...",
+      "manualRunDescription": "Run manual ini memulai pengecekan sekarang, di luar jadwal.",
+      "providerOrder": "Urutan fallback provider",
+      "providerOrderAriaLabel": "Urutan fallback provider SERP",
+      "retry": "Coba lagi",
+      "starting": "Memulai...",
+      "title": "Jalankan pengecekan pertama",
+      "unavailable": "Detail run tidak tersedia.",
+      "errors": {
+        "checkInProgress": "Pengecekan peringkat untuk keyword ini sedang berjalan.",
+        "keywordArchived": "Keyword ini tidak lagi tersedia untuk pengecekan peringkat.",
+        "loadPlan": "Detail run tidak bisa dimuat.",
+        "marketInactive": "Market ini tidak aktif dan tidak bisa menjalankan pengecekan peringkat.",
+        "start": "Pengecekan peringkat pertama tidak bisa dimulai."
+      },
+      "notices": {
+        "budgetExhausted": "Batas anggaran pengecekan peringkat bulanan tercapai.",
+        "noneReady": "Tidak ada keyword yang siap untuk pengecekan pertama.",
+        "providerMissing": "Pilih sumber data sebelum menjalankan pengecekan.",
+        "raiseBudget": "Naikkan anggaran",
+        "sampleProject": "Proyek contoh tidak menjalankan pengecekan sungguhan.",
+        "reviewUsage": "Tinjau penggunaan"
+      },
+      "scope": {
+        "allReady": "Semua siap ({count, number})",
+        "budget": "Anggaran",
+        "depth": "Kedalaman",
+        "depthValue": "Top {value, number}",
+        "desktop": "Desktop",
+        "device": "Perangkat",
+        "engine": "Mesin pencari",
+        "google": "Google",
+        "firstKeyword": "Keyword pertama",
+        "frequency": "Frekuensi",
+        "location": "Lokasi",
+        "mobile": "Mobile",
+        "runAriaLabel": "Lingkup run - {count, number} {count, plural, other {keyword}} siap",
+        "title": "Lingkup pengecekan",
+        "queueDetail": "Keyword pertama langsung dijalankan; sisanya {count, number} {count, plural, other {keyword masuk antrean pengecekan}}."
+      },
+      "frequency": {
+        "custom_cron": "Cron kustom",
+        "daily": "Harian",
+        "manual": "Manual",
+        "monthly": "Bulanan",
+        "paused": "Dijeda",
+        "weekly": "Mingguan"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} dari {cap}",
+        "budgetWithoutCap": "{spent} bulan ini",
+        "estimated": "Estimasi biaya",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Aplikasi tidak bisa menampilkan halaman ini. Muat ulang untuk mencoba lagi.",
+      "retry": "Muat ulang aplikasi",
+      "title": "Terjadi kesalahan"
+    },
+    "humanVerification": {
+      "ariaLabel": "Uji verifikasi manusia",
+      "complete": "Verifikasi selesai.",
+      "expired": "Verifikasi kedaluwarsa. Selesaikan verifikasi kembali.",
+      "failed": "Verifikasi gagal. Coba lagi.",
+      "unavailable": "Verifikasi manusia saat ini tidak tersedia."
+    },
+    "language": {
+      "english": "Inggris",
+      "label": "Bahasa"
+    },
+    "localMonitors": {
+      "title": "Monitor lokal",
+      "create": "Buat monitor",
+      "edit": "Edit monitor",
+      "definition": "Konfigurasi monitor",
+      "subject": "Lokasi bisnis",
+      "manageSubjects": "Kelola lokasi bisnis",
+      "reviewIntegrations": "Tinjau provider",
+      "setupOnly": "Menyimpan monitor hanya menyimpan konfigurasinya. Tidak memulai pengecekan atau menimbulkan biaya.",
+      "noSubjects": "Tambahkan lokasi bisnis aktif dulu, lalu pilih secara eksplisit.",
+      "moreSubjects": "Lokasi bisnis lainnya",
+      "useCurrentIdentity": "Gunakan identitas lokasi saat ini",
+      "keywords": "Keyword",
+      "searchKeywords": "Cari keyword yang sudah ada",
+      "search": "Cari",
+      "selectedKeywords": "{count} dipilih (maksimum 20)",
+      "noKeywords": "Tidak ada keyword di halaman ini. Coba pencarian lain.",
+      "moreKeywords": "Keyword lainnya",
+      "targetCount": "{count} kombinasi keyword dan titik (maksimum 100)",
+      "validation": "Periksa nama, lokasi, keyword, koordinat, bahasa yang didukung, sistem operasi, zoom peta, dan maksimum 100 target.",
+      "save": "Simpan konfigurasi",
+      "saving": "Menyimpan…",
+      "cancel": "Batal",
+      "status": "Status",
+      "points": "Titik",
+      "revision": "Revisi",
+      "visibility": "Visibilitas monitor",
+      "activeOnly": "Monitor aktif",
+      "includingArchived": "Sertakan monitor terarsip",
+      "moreMonitors": "Monitor lainnya",
+      "empty": "Belum ada monitor. Buat dari lokasi bisnis yang sudah ada.",
+      "readOnly": "Kamu hanya bisa membaca konfigurasi ini. Editor proyek bisa mengubahnya.",
+      "readError": "Data tersimpan tidak bisa dimuat. Coba lagi.",
+      "back": "Kembali ke monitor",
+      "archive": "Arsipkan",
+      "archiveConfirm": "Arsipkan monitor ini? Konfigurasi dan riwayatnya tetap dipertahankan.",
+      "confirmArchive": "Konfirmasi arsip",
+      "mode": "Rencana jadwal tersimpan",
+      "launchUnavailable": "Menjalankan pengecekan dari monitor ini belum tersedia. Tinjau bagian \"Provider\" untuk melihat ketersediaan provider.",
+      "configuredPoints": "Titik terkonfigurasi",
+      "pointHelp": "Ini koordinat sampling yang tersimpan. Hasil belum tersedia sampai ada run yang ditautkan secara eksplisit ke revisi monitor ini.",
+      "point": "Titik",
+      "row": "Baris",
+      "column": "Kolom",
+      "result": "Hasil tercatat",
+      "resultUnavailable": "Tidak tersedia",
+      "definitionHistory": "Riwayat konfigurasi",
+      "revisionNumber": "Revisi {revision}",
+      "showHistory": "Tampilkan revisi tersimpan",
+      "moreHistory": "Revisi sebelumnya",
+      "axesHelp": "Pilih sistem operasi dan zoom peta untuk Maps. Menyimpan opsi yang diubah akan membuat revisi; tinjau biayanya dan konfirmasi lagi sebelum menjalankan pengecekan.",
+      "fields": {
+        "name": "Nama",
+        "latitude": "Lintang pusat",
+        "longitude": "Bujur pusat",
+        "language": "Kode bahasa pencarian",
+        "spacing": "Jarak antar titik (meter)",
+        "cutoff": "Hasil maksimum per titik",
+        "surface": "Kanal pencarian",
+        "device": "Perangkat",
+        "grid": "Ukuran grid",
+        "subjectReference": "Referensi lokasi bisnis",
+        "identityRevision": "Revisi identitas lokasi",
+        "engine": "Mesin pencari",
+        "resultKind": "Jenis hasil",
+        "rankScale": "Skala posisi",
+        "operatingSystem": "Sistem operasi",
+        "zoom": "Zoom peta",
+        "calendarReference": "Referensi kalender",
+        "calendarEpoch": "Versi kalender",
+        "frequency": "Frekuensi",
+        "cron": "Ekspresi cron",
+        "timeOfDay": "Waktu",
+        "timezone": "Zona waktu kalender",
+        "jitter": "Jitter jadwal",
+        "configuredDepth": "Kedalaman kalender terkonfigurasi",
+        "providerPolicy": "Kebijakan provider terkonfigurasi",
+        "retainedGrid": "7 × 7 (riwayat dipertahankan)",
+        "gridPilotHelp": "Pilot mendukung grid 1 × 1, 3 × 3 dan 5 × 5. Grid yang lebih besar memerlukan lingkup dan persetujuan anggaran terpisah."
+      },
+      "surfaces": {
+        "maps": "Hasil Maps",
+        "local_finder": "Hasil Local Finder"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobile",
+        "unknown": "Perangkat tidak diketahui"
+      },
+      "states": {
+        "active": "Aktif",
+        "archived": "Terarsip"
+      },
+      "modes": {
+        "archived": "Jadwal terarsip",
+        "manual": "Manual",
+        "paused": "Dijeda",
+        "scheduled": "Rencana terjadwal",
+        "unknown": "Tidak diketahui"
+      },
+      "readiness": {
+        "archived": "Monitor ini terarsip.",
+        "subject_changed": "Lokasi bisnis berubah. Tinjau dan simpan revisi baru.",
+        "keyword_changed": "Salah satu keyword terpilih berubah atau tidak tersedia. Tinjau pilihannya.",
+        "manual": "Tidak ada eksekusi berulang yang diaktifkan.",
+        "paused": "Rencana jadwal tersimpan sedang dijeda.",
+        "schedule_archived": "Jadwal tersimpan terarsip. Pengecekan manual tetap memakai monitor ini.",
+        "definition_changed": "Jadwal merujuk ke konfigurasi sebelumnya.",
+        "calendar_changed": "Kalender berubah atau tidak tersedia. Tinjau sebelum menjadwalkan."
+      },
+      "errors": {
+        "conflict": "Konfigurasi tersimpan berubah. Muat ulang dan tinjau sebelum menyimpan lagi.",
+        "invalid": "Beberapa kolom konfigurasi tidak valid. Tinjau formulirnya.",
+        "forbidden": "Kamu tidak lagi punya izin untuk mengubah proyek ini.",
+        "unavailable": "Lokasi atau monitor yang diminta tidak tersedia. Muat ulang dan coba lagi."
+      },
+      "reload": "Muat ulang konfigurasi saat ini",
+      "capturedScope": "Lingkup pengukuran tersimpan",
+      "capturedCalendar": "Kalender tersimpan",
+      "noSavedCalendar": "Tidak ada kalender tersimpan untuk rencana ini.",
+      "unrestricted": "Tidak dibatasi",
+      "notSet": "Belum diatur",
+      "metres": "{count} m",
+      "minutes": "{count} menit",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Listing Maps",
+        "listing": "Listing Local Finder"
+      },
+      "rankScales": {
+        "pack_slot": "Slot Local pack",
+        "maps_organic": "Posisi organik di Maps",
+        "finder_organic": "Posisi organik di Local Finder",
+        "finder_group": "Grup listing Local Finder (termasuk slot iklan)"
+      },
+      "frequencies": {
+        "daily": "Harian",
+        "weekly": "Mingguan",
+        "monthly": "Bulanan",
+        "custom_cron": "Cron kustom"
+      },
+      "manual": {
+        "title": "Jalankan monitor ini",
+        "help": "Pilih koneksi, tinjau jumlah tugas lengkap dan biaya provider, lalu konfirmasi. Membuka panel ini atau memperbarui status tersimpan tidak menghubungi provider.",
+        "connection": "Koneksi provider",
+        "chooseConnection": "Pilih koneksi",
+        "noConnection": "Hubungkan provider yang didukung di halaman \"Provider\" untuk menjalankan monitor ini.",
+        "preview": "Tinjau run",
+        "consent": "Konfirmasi biaya provider",
+        "taskCount": "Run ini mengirim {count} tugas keyword-titik.",
+        "expires": "Penawaran berakhir: {time}",
+        "consentHelp": "Konfirmasi hanya mengizinkan run ini. Tidak mengaktifkan jadwal.",
+        "confirmLaunch": "Konfirmasi dan jalankan",
+        "refreshRecorded": "Perbarui status tersimpan",
+        "noRun": "Belum ada run tersimpan.",
+        "recordedRun": "Run tersimpan terbaru",
+        "progress": "{complete} dari {total} tugas selesai",
+        "receiptHelp": "Penerimaan yang tidak diketahui tetap belum terselesaikan. Memperbarui status tidak pernah mengirim ulang tugas atau mengambil hasil provider.",
+        "keyword": "Keyword",
+        "point": "Titik",
+        "coordinate": "Koordinat",
+        "status": "Status tersimpan",
+        "pointNumber": "Titik {number}",
+        "unknown": "Tidak diketahui",
+        "nativeCents": "Sen AS",
+        "errors": {
+          "forbidden": "Kamu tidak bisa menjalankan monitor ini.",
+          "invalid": "Periksa pengaturan run yang dipilih.",
+          "conflict": "Monitor atau koneksinya berubah. Tinjau run baru.",
+          "expired": "Penawaran kedaluwarsa. Tinjau run baru.",
+          "unavailable": "Run ini saat ini tidak tersedia. Perbarui status tersimpan sebelum mencoba lagi."
+        },
+        "unavailable": {
+          "capability_unregistered": "Kemampuan pencarian lokal ini tidak terdaftar. Pilih konfigurasi yang didukung.",
+          "connection_unavailable": "Koneksi ini tidak tersedia. Tinjau di halaman \"Provider\".",
+          "unsupported": "Provider tidak mendukung konfigurasi monitor ini. Edit pengaturan pencariannya.",
+          "pricing_unavailable": "Total biaya provider tidak diketahui. Run berbayar tidak bisa dimulai.",
+          "worker_unavailable": "Worker eksekusi dinonaktifkan. Aktifkan worker sebelum mengantrekan run."
+        },
+        "states": {
+          "awaiting_dispatch": "Menunggu dimulai",
+          "cancelled": "Dibatalkan",
+          "needs_provider_evidence": "Penerimaan provider tidak diketahui",
+          "pending_reconciliation": "Bukti perlu ditinjau",
+          "accounting_pending": "Mengonfirmasi biaya provider",
+          "awaiting_collection": "Diterima; menunggu hasil",
+          "owner_release_pending": "Menyelesaikan hasil tersimpan",
+          "complete": "Selesai",
+          "unavailable": "Tidak tersedia"
+        },
+        "queue": {
+          "queued": "Run masuk antrean. Worker akan memeriksa ulang lingkup dan harga yang disetujui sebelum memulai.",
+          "running": "Worker sedang memproses run ini.",
+          "blocked": "Run ini perlu ditinjau. Hasil tersimpan dan biaya yang belum terselesaikan tetap dipertahankan.",
+          "complete": "Worker sudah menyelesaikan run ini."
+        },
+        "loadingRecorded": "Memuat status tersimpan…",
+        "activationRequired": "Aktifkan paket berbayar untuk menjalankan tindakan ini."
+      },
+      "recurring": {
+        "title": "Pengukuran lokal berulang",
+        "loading": "Memuat jadwal tersimpan…",
+        "unavailable": "Jadwal tidak bisa ditinjau. Muat ulang dan periksa akses, perubahan sumber, atau konfigurasi worker.",
+        "disabled": "Eksekusi lokal otomatis dinonaktifkan di deployment ini. Operator harus mengaktifkan worker yang ada secara eksplisit sebelum persetujuan. Run tersimpan tetap bisa dibaca.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Pilih kalender yang sudah ada",
+        "projectTimezone": "Zona waktu proyek",
+        "connection": "Koneksi kunci sendiri",
+        "chooseConnection": "Pilih koneksi",
+        "perOccurrence": "Maksimum per pengukuran (USD)",
+        "total": "Plafon total penerbitan (USD)",
+        "maximumOccurrences": "Jumlah pengukuran maksimum",
+        "validUntil": "Akhir persetujuan (waktu lokalmu)",
+        "invalid": "Tinjau kolom wajib dan batasnya.",
+        "policy": "Setujui grid dan kalender ini sesuai pengaturan. Setiap pengukuran yang dijadwalkan mendapat estimasi biaya baru dengan versi harga dan plafon yang dicatat. Interval penuh yang terlewat akan diabaikan; pekerjaan dengan penerimaan tidak diketahui mencegah pembelian ulang. Estimasi yang diterbitkan dihitung secara konservatif terhadap plafon total, bahkan jika tidak ada tugas yang dikirim.",
+        "review": "Tinjau persetujuan berulang",
+        "next": "Jadwal run berikutnya",
+        "validThrough": "Persetujuan berakhir",
+        "issuedCeiling": "Kewenangan penawaran yang diterbitkan",
+        "status": "Status tersimpan",
+        "noApproval": "Tidak ada persetujuan berulang berbayar yang aktif untuk rencana jadwal ini.",
+        "tooManyChoices": "Jumlah pilihan melebihi batas formulir ini. Persempit atau arsipkan kalender/koneksi sebelum meninjau.",
+        "pause": "Jeda pengukuran mendatang",
+        "reviewNotice": "Konfirmasi ini mengizinkan pengukuran mendatang hingga batas waktu dan kuota yang kamu pilih. Tindakan ini tidak mengirim permintaan apa pun ke provider saat ini.",
+        "capturedCalendar": "Kalender: {frequency}, {timezone}",
+        "quoted": "Penawaran pasti saat ini",
+        "approve": "Setujui pengukuran berulang",
+        "cancel": "Batal",
+        "states": {
+          "active": "Kewenangan aktif",
+          "blocked": "Diblokir; tinjau lagi",
+          "finished": "Kewenangan selesai"
+        },
+        "frequencies": {
+          "daily": "harian",
+          "weekly": "mingguan",
+          "monthly": "bulanan",
+          "custom_cron": "kalender kustom"
+        },
+        "activationRequired": "Aktifkan paket berbayar untuk menjalankan tindakan ini."
+      },
+      "results": {
+        "title": "Hasil run",
+        "history": "Riwayat run",
+        "rank": "Peringkat bisnis terkualifikasi",
+        "unknown": "Tidak diketahui",
+        "evidence": "Bukti",
+        "freshness": "Kebaruan",
+        "observedAt": "Diamati pada",
+        "receipt": "Status tanda terima",
+        "points": "Titik terukur",
+        "grid": "Grid titik sampel",
+        "business": "Bisnis",
+        "nativeGroup": "Peringkat grup native",
+        "nativeAbsolute": "Peringkat absolut native",
+        "promotion": "Promosi",
+        "identityMatch": "Kecocokan identitas",
+        "pointEvidence": "Listing titik yang dipertahankan",
+        "scope": "Lingkup tercatat",
+        "reason": "Alasan kualitas",
+        "none": "Tidak ada",
+        "observedRank": "Peringkat teramati sebelum kualifikasi lingkup",
+        "loading": "Memuat bukti yang dipertahankan…",
+        "seedHelp": "Koordinat adalah seed query yang dikonfirmasi provider, bukan bukti lokasi pengamat yang tepat. Jika tidak ada konfirmasi, statusnya tetap tidak diketahui.",
+        "unavailable": "Run tersimpan ini tidak tersedia untuk proyek, monitor, atau waktu yang dipilih.",
+        "empty": "Belum ada run tersimpan. Run memerlukan pratinjau dan konfirmasi biaya secara eksplisit.",
+        "asOf": "Laporan per",
+        "accountingHelp": "Bukti dipilih per waktu laporan. Status tanda terima dan pencatatan biaya menampilkan kondisi terkini.",
+        "topN": "Top {n} teramati",
+        "observedCoverage": "Cakupan teramati",
+        "dataCoverage": "Cakupan data terbaru",
+        "bounds": "Batas sampel",
+        "comparisonHelp": "Kebaruan memakai kebijakan proyek saat ini dan rencana monitor tersimpan yang asli. Perbandingan memerlukan lingkup tercatat yang kompatibel.",
+        "exportCsv": "Ekspor Local CSV v1",
+        "exportJson": "Ekspor Local JSON v1",
+        "pointHistory": "Riwayat titik",
+        "pointHistoryHelp": "Percobaan tersimpan untuk titik, keyword, identitas, dan kebijakan yang persis sama dalam interval yang dipilih. Lingkup yang berubah memulai riwayat terpisah.",
+        "pointHistoryMore": "Muat percobaan sebelumnya",
+        "evidenceStates": {
+          "positive": "Peringkat positif terkonfirmasi",
+          "known_absent": "Terbukti tidak ada",
+          "unknown": "Tidak diketahui",
+          "unsupported": "Tidak didukung",
+          "not_observed": "Tidak teramati"
+        },
+        "freshnessStates": {
+          "fresh": "Terbaru",
+          "stale": "Usang",
+          "unknown": "Tidak diketahui"
+        },
+        "matchStates": {
+          "confirmed": "Terkonfirmasi",
+          "candidate": "Kandidat",
+          "rejected": "Ditolak",
+          "unavailable": "Tidak tersedia"
+        },
+        "promotionStates": {
+          "organic": "Organik",
+          "promoted": "Dipromosikan",
+          "unknown": "Tidak diketahui"
+        },
+        "reasonStates": {
+          "not_completed": "Tidak selesai",
+          "unsupported": "Lingkup tidak didukung",
+          "missing_scope": "Bukti lingkup tidak ada",
+          "scope_mismatch": "Lingkup berbeda",
+          "missing_normalization": "Bukti normalizer tidak ada",
+          "invalid_position": "Posisi native tidak valid",
+          "insufficient_depth": "Kedalaman pengambilan data terlalu kecil",
+          "current_scope_unavailable": "Lingkup saat ini tidak tersedia",
+          "unproven_absence": "Ketiadaan belum terbukti",
+          "future_observation": "Observasi masa depan",
+          "missing_observation_time": "Waktu observasi tidak ada"
+        },
+        "historyWindow": "Periode riwayat",
+        "allHistory": "Semua riwayat yang dipertahankan",
+        "historyDays": "{days} hari terakhir",
+        "customHistory": "Interval kustom",
+        "historyWindowHelp": "Periode berakhir pada waktu laporan tersimpan dan memakai rentang 24 jam yang telah berlalu. Tanggal memakai zona waktu laporanmu. Membaca riwayat tidak menjalankan pemindaian.",
+        "historyBounds": "Dari {from} sampai {to}",
+        "historyCount": "{count, plural, other {# run tersimpan dalam interval ini}}",
+        "matcherVersionMixed": "Pemindaian ini memakai aturan pencocokan berbeda. Hasil per titik tetap tersedia; metrik peringkat gabungan tidak tersedia."
+      },
+      "retry": {
+        "title": "Ulangi titik gagal terpilih",
+        "help": "Pilih hanya tugas asli yang terbukti ditolak atau tidak pernah dikirim. Ini run berbayar baru dengan penawaran baru. Tugas yang diterima atau belum terselesaikan harus menyelesaikan pengumpulan atau rekonsiliasi di run aslinya.",
+        "parentCount": "Run asli: {count} target.",
+        "childScope": "Percobaan ulang terpilih: {selected} dari {parent} target asli. Cakupan hanya menggambarkan pilihan ini.",
+        "selection": "Titik asli",
+        "point": "Titik {point}",
+        "confirm": "Konfirmasi percobaan ulang berbayar",
+        "queued": "Percobaan ulang masuk antrean: {id}",
+        "reasons": {
+          "eligible_rejected": "Terbukti ditolak",
+          "eligible_unsent": "Terbukti tidak pernah dikirim",
+          "accepted_original": "Diterima: ambil hasil tugas asli",
+          "unknown_acceptance": "Penerimaan belum terselesaikan: rekonsiliasi tugas asli",
+          "in_progress": "Tugas asli sedang berjalan",
+          "accounting_pending": "Pencatatan biaya masih tertunda",
+          "reconciliation_pending": "Rekonsiliasi masih tertunda",
+          "owner_retained": "Pemilik asli dipertahankan",
+          "proof_unavailable": "Bukti status akhir native tidak tersedia"
+        }
+      },
+      "center": {
+        "title": "Pusat pengukuran",
+        "help": "Pilih lokasi tersimpan untuk menyalin koordinatnya. Bisnis yang dilacak tetap sama.",
+        "choose": "Pilih lokasi tersimpan",
+        "search": "Cari nama atau alamat",
+        "missingCoordinates": "Belum ada koordinat tersimpan",
+        "empty": "Belum ada koordinat tersimpan. Tambahkan ke lokasi bisnis atau masukkan di bawah.",
+        "manual": "Lanjutan: masukkan koordinat",
+        "previewEmpty": "Pilih pusat untuk pratinjau titik pengukuran.",
+        "preview": "{count, plural, other {# titik terencana}}",
+        "previewSpacing": "Jarak antar titik: {metres} m",
+        "previewHelp": "Tata letak titik, utara di atas. Belum ada hasil yang diukur.",
+        "showPoints": "Lihat koordinat titik",
+        "previewInvalid": "Pengaturan ini tidak bisa menghasilkan grid. Periksa koordinat dan jarak antar titiknya."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Pilih market",
+      "paused": "Dijeda",
+      "add": "Tambah {count, plural, other {# market}}",
+      "addMarkets": "Tambah market",
+      "allLanguages": "Semua bahasa",
+      "cancel": "Batal",
+      "catalog": "Katalog",
+      "desktop": "Desktop",
+      "estimateProviderCost": "Perkirakan biaya provider",
+      "languages": "Bahasa",
+      "location": "Lokasi",
+      "locationCity": "Kota",
+      "locationClearSearch": "Hapus pencarian lokasi",
+      "locationCountries": "Negara",
+      "locationNoMatching": "Tidak ada lokasi yang cocok. Coba nama lain atau pilih negaranya.",
+      "locationRegion": "Wilayah",
+      "locationRegionsAndCities": "Wilayah dan kota",
+      "locationSearching": "Mencari lokasi...",
+      "markets": "Market",
+      "mobile": "Mobile",
+      "moreLanguages": "Bahasa lainnya",
+      "newMarket": "Market baru",
+      "noMatchingLanguages": "Tidak ada bahasa didukung yang cocok dengan pencarian itu.",
+      "noVolume": "tanpa volume/KD",
+      "researchUnavailable": "{language}: tidak ada data volume pencarian atau kesulitan untuk market ini - posisi tetap dilacak normal.",
+      "searchAllLanguages": "Cari semua bahasa yang didukung",
+      "searchMarkets": "Cari market...",
+      "searchMoreLanguages": "Cari bahasa lainnya",
+      "selected": "{count, plural, other {# market dipilih}}",
+      "suggestedLanguages": "Bahasa yang disarankan",
+      "suggestedOnly": "Hanya yang disarankan",
+      "tracked": "Dilacak",
+      "trackedMarkets": "Market yang dilacak"
+    },
+    "measurementHelp": {
+      "explain": "Penjelasan: {title}",
+      "close": "Tutup",
+      "glossary": "Penjelasan lengkap: {title}",
+      "unknownVersion": "Definisi rinci tidak tersedia untuk versi ini.",
+      "neutralDefinition": "Laporan ini mengidentifikasi sebuah pengukuran, tetapi definisi rincinya tidak tersedia.",
+      "contextLoading": "Konteks laporan sedang dimuat. Definisi tetap tersedia.",
+      "contextError": "Konteks laporan tidak tersedia. Ini bukan berarti hasil nol.",
+      "unknownValue": "Tidak diketahui",
+      "counts": {
+        "expected": "Target yang diharapkan",
+        "measured": "Target teramati dengan hasil pasti",
+        "ranked": "Target dengan peringkat",
+        "knownAbsent": "Terkonfirmasi tidak ada",
+        "unknown": "Hasil tidak diketahui",
+        "neverChecked": "Belum pernah teramati",
+        "failed": "Percobaan gagal",
+        "stale": "Observasi usang",
+        "unsupported": "Tidak didukung",
+        "freshDeterminate": "Target terbaru dengan hasil pasti",
+        "comparable": "Target berpasangan yang bisa dibandingkan",
+        "metricEligible": "Target yang memenuhi syarat metrik",
+        "unknownFreshness": "Target dengan kebaruan tidak diketahui"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Visibilitas organik",
+          "versions": {
+            "v1": {
+              "definition": "Indeks berversi dari hasil organik dalam 20 posisi pertama.",
+              "interpretation": "Baca indeks bersama cakupan terdeteksi, jumlah target terbaru dengan hasil pasti, dan target yang bisa dibandingkan.",
+              "limitation": "Ini bukan trafik atau prospek. Hasil yang tidak diketahui bukan berarti terkonfirmasi tidak ada; perubahan cakupan saja tidak membuktikan peningkatan."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Rasio Top 10 organik",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Porsi target dengan hasil pasti yang memenuhi syarat dan terkonfirmasi di Top 10 organik.",
+              "interpretation": "Baca rasio ini bersama jumlah target yang diharapkan, terukur, dan mendapat peringkat dalam lingkup yang sama.",
+              "limitation": "Target yang tidak diketahui tidak dihitung mendapat peringkat maupun tidak ada. Persentase yang sama bisa menggambarkan cakupan yang berbeda; perbandingan memerlukan kohort yang bisa dibandingkan."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Posisi organik",
+          "versions": {
+            "help-v1": {
+              "definition": "Posisi terkonfirmasi dari link organik pada skala peringkat yang dinyatakan.",
+              "interpretation": "Bandingkan posisi hanya dalam lingkup pencarian dan metodologi yang kompatibel.",
+              "limitation": "Slot bisnis, listing Maps, atau kemunculan fitur bukan posisi organik. Hasil yang tidak diketahui atau tidak ada tidak punya posisi sintetis."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Kemunculan fitur pencarian",
+          "versions": {
+            "help-v1": {
+              "definition": "Apakah sebuah blok hasil pencarian terdeteksi, misalnya Hasil lokal Google: bisnis dengan peta di hasil Google reguler.",
+              "interpretation": "Blok yang terlihat dan target terkonfirmasi di dalam blok itu adalah dua observasi terpisah.",
+              "limitation": "Blok tidak teramati, bisnis tidak terkonfirmasi, identitas tidak diketahui, dan pengukuran tidak didukung punya makna yang berbeda."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Hasil lokal Google",
+          "versions": {
+            "help-v1": {
+              "definition": "Bisnis dengan peta di hasil Google reguler; slot bisnis merujuk pada cabang yang dikonfirmasi secara eksplisit.",
+              "interpretation": "Identitas stabil cabang serta blok, halaman, dan slot aslinya mengidentifikasi observasi ini.",
+              "limitation": "Domain bersama atau nama yang mirip hanya sebatas kandidat. Hasil yang dipromosikan, maupun yang status promosinya tidak diketahui, tidak memenuhi syarat organik; Maps dan Local Finder memakai skala terpisah."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Posisi Maps",
+          "versions": {
+            "help-v1": {
+              "definition": "Posisi listing terkonfirmasi di kanal Google Maps, dengan skala peringkatnya sendiri.",
+              "interpretation": "Pisahkan observasi Maps dari hasil Google reguler dan Local Finder.",
+              "limitation": "Penjelasan ini tidak berarti pengukuran Maps tersedia. Pengukuran yang tidak didukung bukan berarti bisnis tidak ada atau peringkat nol."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Posisi Local Finder",
+          "versions": {
+            "help-v1": {
+              "definition": "Posisi listing terkonfirmasi di tampilan hasil lokal yang diperluas milik Google, dengan skalanya sendiri.",
+              "interpretation": "Pisahkan observasi Local Finder dari slot bisnis di hasil reguler dan dari Maps.",
+              "limitation": "Penjelasan ini tidak mengaktifkan pengukuran Local Finder. Observasi yang tidak diketahui atau tidak didukung tidak membuktikan ketiadaan."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Posisi rata-rata terperingkat",
+          "versions": {
+            "help-v1": {
+              "definition": "Posisi rata-rata dari target dengan peringkat positif terkonfirmasi dalam satu lingkup dan skala peringkat yang kompatibel.",
+              "interpretation": "Baca jumlah target terperingkat dan cakupan bersama nilai rata-ratanya.",
+              "limitation": "Target yang tidak ada maupun tidak diketahui tidak diberi posisi nol atau 101. Hilangnya observasi saja tidak membuktikan peningkatan."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Waktu observasi",
+          "versions": {
+            "help-v1": {
+              "definition": "Kapan hasil pencarian diamati, bukan kapan laporan atau cache dibaca.",
+              "interpretation": "Waktu permintaan, waktu pencatatan, waktu observasi, dan waktu acuan laporan punya makna yang berbeda.",
+              "limitation": "Membaca hasil dari cache tidak membuat observasi baru atau menjadikan data lama terbaru. Timestamp historis yang tidak ada tetap tidak diketahui."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Kualitas dan cakupan data",
+          "versions": {
+            "help-v1": {
+              "definition": "Cakupan terdeteksi menggambarkan observasi tersimpan dengan hasil pasti; cakupan terbaru juga memerlukan kebijakan kebaruan eksplisit.",
+              "interpretation": "Baca secara terpisah jumlah target yang diharapkan, terdeteksi, terbaru dengan hasil pasti, tidak diketahui, dan bisa dibandingkan. Jumlah yang bisa dibandingkan menggambarkan target berpasangan, bukan cakupan.",
+              "limitation": "Kebaruan yang tidak diketahui bukan berarti terbaru. Percobaan gagal bisa berdampingan dengan observasi berhasil yang tetap dipertahankan; hitungan kualitas tidak selalu saling eksklusif."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Perubahan yang bisa dibandingkan",
+          "versions": {
+            "help-v1": {
+              "definition": "Perubahan antara observasi dengan lingkup, metodologi, identitas, dan bukti yang kompatibel.",
+              "interpretation": "Baca jumlah pasangan yang bisa dibandingkan dan tanggal observasi aslinya. Perubahan poin persentase berbeda dengan perubahan persen relatif.",
+              "limitation": "Baseline yang hilang, lingkup yang berubah, masuk, keluar, atau masuk kembali bukan pergerakan angka biasa. Perubahan keanggotaan saja tidak membuktikan peningkatan."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "URL teramati dan URL yang diinginkan",
+          "versions": {
+            "help-v1": {
+              "definition": "URL teramati adalah halaman yang benar-benar ditemukan dalam observasi itu; URL yang diinginkan adalah target yang dikonfigurasi.",
+              "interpretation": "Gunakan URL teramati dari setiap pengecekan historis saat membaca hasilnya.",
+              "limitation": "URL hari ini atau URL yang diinginkan tidak bisa mengisi URL teramati historis yang hilang. Bukti yang hilang tetap tidak tersedia."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Penggunaan dan biaya provider",
+          "versions": {
+            "help-v1": {
+              "definition": "Estimasi sebelum eksekusi berbeda dari penggunaan atau biaya provider yang terkonfirmasi setelah penyelesaian.",
+              "interpretation": "Baca jumlah dalam satuan aslinya. Biaya provider, tagihan pelanggan, dan kredit aplikasi adalah ukuran yang terpisah.",
+              "limitation": "Kuota pencarian bukan USD. Tagihan yang tidak diketahui bukan nol; pembacaan dari cache bukan permintaan berbayar baru. Bantuan tidak mengambil harga terkini dan tidak menjalankan pengecekan."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Kedalaman hasil",
+          "versions": {
+            "help-v1": {
+              "definition": "Rentang hasil yang diminta berbeda dari rentang yang terbukti lengkap menurut observasi.",
+              "interpretation": "Tafsirkan target yang hilang menggunakan lingkup teramati, jenis hasil, skala peringkat, dan bukti kelengkapan.",
+              "limitation": "Kedalaman yang diminta saja tidak membuktikan ketiadaan. Kelengkapan yang tidak diketahui tetap tidak diketahui; kelengkapan organik tidak membuktikan kelengkapan blok lokal."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Lokasi pencarian",
+          "versions": {
+            "help-v1": {
+              "definition": "Tempat pencarian disimulasikan; ini berbeda dari alamat bisnis atau identitas cabang.",
+              "interpretation": "Baca lingkup pencarian yang dikonfigurasi dan efektif saat provider mengganti lokasi.",
+              "limitation": "Satu observasi kota tidak mencakup setiap titik di kota itu. Fallback ke negara bukan bukti untuk kota yang diminta."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Jadwal dan muat ulang",
+          "versions": {
+            "help-v1": {
+              "definition": "Jadwal meminta observasi baru; memuat ulang tampilan hanya membaca data laporan tersimpan.",
+              "interpretation": "Baca waktu observasi asli dan kebijakan kebaruan data eksplisit secara terpisah dari waktu tampilan dimuat ulang.",
+              "limitation": "Membuka bantuan atau membaca widget tidak menjalankan pengecekan provider, mengubah jadwal, atau menjadikan observasi cache sebagai data baru."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Visibilitas organik",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Indeks berversi dari hasil organik dalam 20 posisi pertama.",
+              "interpretation": "Baca indeks bersama cakupan terdeteksi, jumlah hasil pasti yang terbaru, dan target yang sebanding.",
+              "limitation": "Ini bukan traffic atau leads. Hasil yang tidak diketahui bukan konfirmasi ketiadaan; perubahan cakupan saja tidak membuktikan peningkatan."
+            },
+            "visibility-top20-v2": {
+              "definition": "Kekuatan peringkat berbobot volume di Top 20 Google.",
+              "interpretation": "100% berarti setiap keyword terukur berperingkat pertama. Posisi terkonfirmasi dari pengecekan Top 10 juga dihitung.",
+              "limitation": "Hasil yang hilang tetap tidak diketahui kecuali cakupan membuktikan ketiadaan hingga posisi 20. Cek cakupan bersama skor ini."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of voice kompetitor",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Bagian domain terpilih dari skor Top 10 linear berbobot volume di antara seluruh domain terpilih.",
+              "interpretation": "Semua domain memakai kohort keyword terkualifikasi dan bobot yang sama. Baca cakupan terdeteksi dan cakupan terbaru bersama persentasenya.",
+              "limitation": "Ini indeks relatif dari domain terpilih, bukan pangsa pasar, trafik, atau leads. Observasi yang tidak diketahui dan kedaluwarsa dikecualikan; total skor nol tidak menghasilkan persentase. Versi 2 mengubah perlakuan lama untuk volume yang hilang dan observasi tidak lengkap."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Pengaturan pengukuran",
+      "displayHelp": "Mengedit, membaca, atau menyembunyikan tampilan ini tidak menjalankan pengukuran atau mengubah jadwal.",
+      "readOnly": "Kamu bisa meninjau pengaturan. Perubahan pengukuran dan jadwal tidak tersedia.",
+      "manualOnly": "Hanya pengukuran manual; tidak ada jadwal yang dibuat di sini.",
+      "enabled": "Aktif",
+      "paused": "Dijeda",
+      "unavailable": "Opsi tidak tersedia",
+      "invalidSettings": "Tinjau pengaturan yang ditandai. Gunakan waktu, zona waktu, dan pilihan kalender yang didukung, serta jitter dari 0 sampai 120 menit.",
+      "preview": "Tinjau estimasi pengukuran",
+      "cancel": "Batal",
+      "selectionChanged": "Lingkup terpilih berubah. Tutup dan buka kembali kontrol ini.",
+      "quoteReview": "Tinjauan estimasi dan lingkup",
+      "scopeReview": "Lingkup terkonfigurasi dan efektif",
+      "configured": "Lingkup terkonfigurasi",
+      "effective": "Lingkup efektif",
+      "effectiveUnknown": "Lingkup efektif tidak diketahui; lingkup terkonfigurasi bukan bukti geolokasi provider.",
+      "geoHelp": "Satu kota atau titik memilih satu lingkup kueri, bukan cakupan seluruh area. Alamat cabang dan lokasi pencarian adalah hal yang terpisah.",
+      "counts": "{keywords} keyword; {targets} target; {eligible} target memenuhi syarat.",
+      "overlaps": "{count} run aktif lain tumpang tindih dengan pilihan ini.",
+      "manualEstimate": "Estimasi penggunaan untuk satu run manual",
+      "amountUnknown": "Jumlah tidak diketahui",
+      "estimateHelp": "Ini adalah estimasi dalam satuan asli tiap provider, bukan penggunaan terkonfirmasi. Jumlah parsial hanya mencakup target yang diketahui; yang tidak diketahui tidak pernah nol. Tidak ada mata uang atau satuan yang digabungkan.",
+      "scheduleForecast": "Prakiraan jadwal",
+      "calendarWindow": "{count} jadwal run dari {start} sampai {end} ({timezone}), disediakan oleh kalender server.",
+      "nextRun": "Jadwal run berikutnya: {time} ({timezone}).",
+      "nextRunUnknown": "Belum ada jadwal run berikutnya yang ditetapkan.",
+      "noScheduleForecast": "Prakiraan jadwal tidak tersedia.",
+      "quoteMetadata": "Kapabilitas {capability}; tarif {rate}; estimasi kedaluwarsa {expiry}.",
+      "budgetRecheck": "Pemeriksaan anggaran dan eksekusi diulang saat dijalankan. Estimasi bukan reservasi atau biaya final.",
+      "scheduleDraft": "Jadwal mendatang",
+      "scheduleHelp": "Mengedit draf ini tidak mengubah jadwal saat ini. Menyimpan akan mengubah jadwal mendatang dan tidak memulai pemindaian langsung.",
+      "manualLaunch": "Jalankan pengukuran manual",
+      "manualConsent": "Aku sudah meninjau lingkup persis seperti ini dan estimasi dalam satuan asli provider; ajukan satu run manual.",
+      "launch": "Ajukan run manual",
+      "saveSchedule": "Simpan rencana jadwal mendatang",
+      "scheduleConsent": "Saya sudah meninjau kalender dan estimasinya; terapkan perubahan ini untuk jadwal mendatang.",
+      "saveScheduleButton": "Simpan jadwal mendatang",
+      "recoverLaunch": "Pulihkan permintaan run yang sama",
+      "recoverSchedule": "Pulihkan penyimpanan jadwal yang sama",
+      "actionFailed": "Tindakan tidak bisa dikonfirmasi. Drafmu tetap tersimpan.",
+      "revisionConflict": "Revisi pengaturan berubah: draf {base}, saat ini {current}.",
+      "reviewConflictHelp": "Bandingkan pengaturan saat ini dengan drafmu. Mempertahankan draf akan memakai revisi yang ditinjau dan membutuhkan estimasi baru.",
+      "reviewCurrent": "Muat ulang pengaturan saat ini",
+      "keepDraftNewRevision": "Pertahankan draf dengan revisi yang ditinjau",
+      "current": "Saat ini",
+      "yourDraft": "Drafmu",
+      "fields": {
+        "provider": "Provider",
+        "surface": "Hasil Google",
+        "geo": "Lokasi pencarian",
+        "language": "Bahasa pencarian",
+        "device": "Perangkat",
+        "depth": "Kedalaman diminta",
+        "enabled": "Aktifkan pengukuran terjadwal mendatang",
+        "frequency": "Frekuensi",
+        "timezone": "Zona waktu jadwal",
+        "timeOfDay": "Waktu lokal (HH:mm)",
+        "jitter": "Jitter (menit)",
+        "weekday": "Hari",
+        "dayOfMonth": "Tanggal",
+        "cron": "Ekspresi cron kustom"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "surfaces": {
+        "web_serp": "Hasil web Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Negara",
+        "region": "Wilayah",
+        "city": "Kota",
+        "point": "Titik"
+      },
+      "cadences": {
+        "daily": "Harian",
+        "weekly": "Mingguan",
+        "monthly": "Bulanan",
+        "custom_cron": "Cron kustom"
+      },
+      "weekdays": {
+        "Monday": "Senin",
+        "Tuesday": "Selasa",
+        "Wednesday": "Rabu",
+        "Thursday": "Kamis",
+        "Friday": "Jumat",
+        "Saturday": "Sabtu",
+        "Sunday": "Minggu"
+      },
+      "units": {
+        "cents": "sen",
+        "searches": "pencarian",
+        "test": "unit uji"
+      },
+      "certainty": {
+        "estimate": "Estimasi",
+        "partial": "Subtotal yang diketahui; {count} target masih tidak diketahui",
+        "unknown": "Estimasi tidak diketahui untuk {count} target"
+      },
+      "sources": {
+        "project": "Diwarisi dari proyek",
+        "schedule": "Diwarisi dari jadwal",
+        "keyword": "Diwarisi dari keyword",
+        "explicit": "Override eksplisit",
+        "unknown": "Sumber tidak diketahui"
+      },
+      "basis": {
+        "resolved_request": "Opsi efektif menggambarkan permintaan final yang direncanakan, bukan geolokasi Google terverifikasi.",
+        "retained_observation": "Lingkup efektif mengacu pada bukti observasi tersimpan, bukan bukti run berikutnya.",
+        "unknown": "Tidak ada bukti lingkup efektif yang tersedia."
+      },
+      "effectiveAt": "Bukti lingkup teramati pada {time}.",
+      "degradation": {
+        "none": "Tidak ada penurunan lingkup tertentu yang dilaporkan. Hal ini tidak menjamin kelengkapan hasil mendatang.",
+        "location_coarsened": "Lokasi efektif lebih luas daripada yang dikonfigurasi; tidak sebanding dengan kota/titik terkonfigurasi.",
+        "location_unverified": "Lokasi provider tidak diverifikasi.",
+        "language_unverified": "Bahasa pencarian efektif tidak diverifikasi.",
+        "device_unverified": "Perangkat efektif tidak diverifikasi.",
+        "point_unverified": "Titik efektif tidak dibuktikan; jangan menyimpulkan cakupan titik yang presisi.",
+        "scope_unknown": "Lingkup efektif tidak diketahui."
+      },
+      "phases": {
+        "previewing": "Memuat estimasi…",
+        "launching": "Mengajukan run…",
+        "saving_schedule": "Menyimpan rencana jadwal…",
+        "launch_unknown": "Hasil peluncuran tidak diketahui. Pertahankan rencana ini; pulihkan dengan kunci yang sama. Jangan membuat permintaan berbayar lain.",
+        "schedule_unknown": "Hasil penyimpanan tidak diketahui. Pertahankan rencana ini dan pulihkan sebelum membuat penyimpanan lain.",
+        "started": "Run diajukan; ini bukan penggunaan provider terkonfirmasi.",
+        "saved": "Jadwal mendatang tersimpan; tidak ada pemindaian manual yang dimulai.",
+        "error": "Tidak bisa memuat estimasi. Drafmu tetap tersimpan.",
+        "conflict": "Konflik pengaturan memerlukan tinjauan data terkini.",
+        "blocked": "Tindakan ini diblokir.",
+        "saving_intent": "Menyimpan default mendatang…",
+        "intent_unknown": "Penyimpanan tidak bisa dikonfirmasi. Pulihkan operasi yang sama sebelum mengubah lingkup."
+      },
+      "blocks": {
+        "no_provider": "Tidak ada provider terhubung yang tersedia.",
+        "provider_disabled": "Koneksi yang dikonfigurasi dinonaktifkan.",
+        "needs_reauth": "Koneksi yang dikonfigurasi butuh otorisasi.",
+        "unsupported_surface": "Adapter yang digunakan tidak mendukung jenis hasil yang dipilih.",
+        "capability_changed": "Versi kapabilitas berubah; tinjau provider dan jenis hasil secara eksplisit, lalu lihat pratinjau lagi.",
+        "unsupported_device": "Perangkat yang dipilih tidak didukung.",
+        "unsupported_geo": "Lokasi yang dipilih tidak didukung.",
+        "unsupported_language": "Bahasa pencarian yang dipilih tidak didukung.",
+        "unsupported_depth": "Kedalaman yang dipilih tidak didukung.",
+        "ambiguous_capability": "Bukti kemampuan ambigu; tidak ada opsi yang dipilih otomatis.",
+        "settings_conflict": "Pengaturan berubah; tinjau revisi saat ini dan buat estimasi lagi.",
+        "preview_required": "Ajukan dan tinjau kuotasi terkini dulu.",
+        "invalid_quote": "Kuotasi tidak memiliki bukti lingkup/biaya/kalender yang valid. Pratinjau lagi.",
+        "preview_expired": "Kuotasi kedaluwarsa. Pratinjau lagi.",
+        "preview_mismatch": "Lingkup atau harga berubah. Pratinjau lagi.",
+        "rate_changed": "Versi tarif berubah. Pratinjau lagi.",
+        "rate_unavailable": "Versi tarif saat ini tidak tersedia. Tidak ada harga yang diasumsikan.",
+        "budget_missing": "Anggaran yang dibutuhkan tidak ada.",
+        "budget_exhausted": "Anggaran saat ini sudah habis.",
+        "usage_reconciliation_required": "Rekonsiliasi penggunaan diperlukan sebelum pekerjaan berbayar.",
+        "duplicate": "Run aktif sudah mencakup pilihan ini.",
+        "budget_blocked": "Anggaran memblokir peluncuran ini.",
+        "nothing_eligible": "Tidak ada target yang memenuhi syarat untuk run manual ini.",
+        "payment_already_executed": "Pembayaran ini sudah dipakai untuk sebuah run.",
+        "payment_unavailable": "Detail pembayaran untuk provider ini tidak tersedia. Periksa sumber pembayaran di Penggunaan.",
+        "cost_limit_exceeded": "Operasi yang diestimasi melebihi batas biayanya.",
+        "sample_project": "Proyek sampel tidak bisa menjalankan pengukuran berbayar.",
+        "preview_failed": "Tidak bisa membaca kuotasi. Draf kamu dipertahankan.",
+        "action_failed": "Tindakan tidak bisa dikonfirmasi.",
+        "invalid_settings": "Server menolak pengaturan ini tanpa menyimpannya.",
+        "forbidden": "Kamu tidak berwenang mengubah pengaturan ini.",
+        "unsupported_capability": "Server menolak kapabilitas yang tidak didukung.",
+        "measurement_policy_unconfigured": "Atur kebijakan pengukuran sebelum menjalankan pengecekan baru.",
+        "measurement_policy_unsupported": "Kebijakan pengukuran tidak lagi cocok dengan adapter saat ini. Tinjau dan atur lagi.",
+        "save_intent_first": "Simpan default lokasi, bahasa, atau perangkat dulu, lalu tinjau jadwalnya lagi.",
+        "scheduler_calendar_unavailable": "Prakiraan untuk mode scheduler saat ini tidak tersedia. Run manual dan jeda jadwal eksplisit tetap tersedia."
+      },
+      "recoverIntent": "Pulihkan penyimpanan default yang sama",
+      "hostSchedule": "Jadwal yang akan ditinjau",
+      "intentConsent": "Saya sudah meninjau default mendatang beserta estimasi yang tidak diketahui.",
+      "scheduleScope": "Seluruh jadwal: {keywords} keyword, {targets} target di {locations} lokasi, {languages} bahasa, dan {devices} perangkat.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Atur kebijakan pengukuran sebelum meninjau run.",
+        "measurement_policy_unsupported": "Kebijakan tersimpan perlu ditinjau untuk adapter provider saat ini.",
+        "source_unavailable": "Pengaturan target atau provider saat ini tidak tersedia.",
+        "settings_revision_unavailable": "Revisi pengaturan saat ini tidak bisa direpresentasikan oleh kontrol ini.",
+        "default_geo_unavailable": "Lokasi default tidak tersedia di market aktif.",
+        "defaults_missing": "Default proyek belum dikonfigurasi.",
+        "needs_reauth": "Koneksi provider memerlukan autentikasi lagi.",
+        "provider_disabled": "Koneksi provider dinonaktifkan.",
+        "provider_disconnected": "Tidak ada koneksi provider yang siap.",
+        "provider_missing": "Tidak ada koneksi provider yang dikonfigurasi.",
+        "unsupported_capability": "Kemampuan adapter yang dipilih tidak tersedia."
+      },
+      "intentScopeHelp": "Perubahan ini tidak membuat atau mengarahkan ulang target yang sudah ada. {count} target yang ada mewarisi kedalaman proyek.",
+      "intentHelp": "Lokasi, bahasa, dan perangkat berlaku untuk target baru. Kedalaman berlaku pada target yang mewarisinya. Menyimpan akan mempertahankan identitas target yang ada dan tidak menjalankan pemindaian apa pun. Pemilihan provider diatur di run manual atau jadwal terpilih.",
+      "existingCalendar": "Fase jadwal yang sudah ada",
+      "intentForecastUnknown": "Penggunaan berulang mendatang untuk perubahan kedalaman yang diwarisi tidak diketahui. Estimasi run manual dan jadwal terpilih terpisah.",
+      "readFailed": "Pengaturan saat ini tidak bisa dimuat. Draf kamu dipertahankan.",
+      "configurePolicy": "Atur kebijakan pengukuran",
+      "saveIntent": "Simpan default proyek",
+      "quoteExpires": "Kuotasi berlaku sampai {expiry}.",
+      "saveIntentButton": "Simpan default",
+      "defaultDepthReview": "Kedalaman proyek saat ini: {current}. Menyimpan default ini akan memakai {chosen}.",
+      "capabilityEvidence": {
+        "title": "Apa yang bisa disimpan adapter ini",
+        "retained_provider_ids": "ID provider yang stabil hanya tersedia jika ada dalam hasil tersimpan.",
+        "unavailable": "Adapter ini tidak menyediakan place ID yang stabil.",
+        "organic_group_and_provider_axes_when_retained": "Sumbu peringkat grup organik dan posisi provider tetap terpisah saat tersimpan.",
+        "organic_group": "Adapter ini menyediakan peringkat grup organik.",
+        "coverage": "Cakupan dibuktikan secara terpisah untuk tiap jenis hasil oleh metadata observasi yang dicatat.",
+        "pagination": "Ketiadaan membutuhkan prefiks lengkap yang dicatat; kedalaman yang diminta saja tidak cukup.",
+        "freshness": "Kebaruan data membutuhkan kebijakan dan waktu provider yang dicatat. Bukti yang tidak tersedia tetap tidak diketahui."
+      },
+      "excluded": {
+        "paused": "Jadwal dijeda",
+        "manual": "Jadwal manual saja",
+        "in_progress": "Sedang berjalan",
+        "no_provider": "Tidak ada provider yang bisa dijalankan",
+        "other_project": "Di luar proyek ini",
+        "keyword_archived": "Keyword terarsip",
+        "market_inactive": "Market tidak aktif"
+      },
+      "excludedTitle": "Target yang dikecualikan",
+      "impact": {
+        "scope_changed": "Perubahan lokasi, bahasa, perangkat, atau jenis hasil membutuhkan bukti definisi independen sebelum dibandingkan secara historis. Observasi lama tetap disimpan.",
+        "policy_changed": "Kebijakan kedalaman atau provider berubah. Komparabilitas bergantung pada definisi tersimpan; tidak disimpulkan dari pratinjau ini.",
+        "cadence_only": "Hanya frekuensi yang berubah. Lingkup target dipertahankan; kualitas historis tetap berasal dari definisi yang dicatat.",
+        "unchanged": "Lingkup dan frekuensi terpilih sama dengan baseline. Kualitas historis tetap berasal dari definisi yang dicatat."
+      },
+      "recovery": {
+        "provider": "Tinjau koneksi provider",
+        "market": "Tinjau market aktif",
+        "defaults": "Tinjau default proyek",
+        "policy": "Atur kebijakan pengukuran",
+        "review": "Muat ulang pengaturan saat ini"
+      },
+      "runAccepted": "Run disimpan untuk {keywords} keyword dan {targets} target.",
+      "runReceipt": "Tanda terima run tersimpan",
+      "runReceiptHelp": "Pekerjaan yang mengantre bukan observasi yang selesai. Buka run tersimpan untuk hasil item yang diterima, diblokir, atau ditunda.",
+      "runStatuses": {
+        "planned": "Terencana",
+        "blocked": "Diblokir",
+        "queued": "Mengantre",
+        "running": "Berjalan",
+        "cancelling": "Pembatalan diminta",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan"
+      },
+      "viewRun": "Buka hasil run"
+    },
+    "nativeUsage": {
+      "estimated": "Estimasi penggunaan",
+      "usage": "Penggunaan",
+      "monthly": "Penggunaan bulanan",
+      "unknown": "Tidak diketahui",
+      "operations": "{count, plural, other {# operasi}}",
+      "belowCent": "< $0.01",
+      "monthlyEstimate": "Estimasi penggunaan bulanan: {usage}",
+      "delta": "Perubahan penggunaan bulanan: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, other {hari}}",
+      "actions": {
+        "cancel": {
+          "label": "Batal",
+          "tip": "Menghentikan pengecekan yang belum dikirim. Pengecekan yang sudah ada di provider akan selesai dan ditagih."
+        },
+        "pause": {
+          "label": "Jeda",
+          "tip": "Menjeda impor setelah bulan berjalan. Yang sudah diimpor tidak dibuang."
+        },
+        "reconnect": {
+          "label": "Sambung ulang",
+          "tip": "Menyambungkan ulang Search Console untuk properti ini."
+        },
+        "resume": {
+          "label": "Lanjutkan",
+          "tip": "Mengembalikan impor ini ke antrean tersimpannya."
+        },
+        "retry": {
+          "label": "Coba lagi",
+          "tip": "Mengulangi operasi yang sama dari status tersimpannya."
+        }
+      },
+      "etaMinutes": "~{count, plural, other {# menit lagi}}",
+      "etaSeconds": "~{count, plural, other {# detik lagi}}",
+      "items": "item",
+      "nextCheck": "Pengecekan {kind} {when}",
+      "nextCheckFirst": "pertama",
+      "nextCheckNext": "berikutnya",
+      "provider": "Provider",
+      "relative": {
+        "dueNow": "sekarang juga",
+        "inDays": "dalam {count, plural, other {# hari}}",
+        "inHours": "dalam {count, plural, other {# jam}}",
+        "inMinutes": "dalam {count, plural, other {# menit}}"
+      },
+      "progress": "{title}: {processed, number} dari {total, number} {unit} diproses, {completed, number} selesai, {failed, number} gagal, {deferred, number} ditunda",
+      "states": {
+        "budget": "Batas bulanan tercapai{hasResumeDate, select, no { - item tersisa dilewati.} other { - sisanya dilewati sampai {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Dibatalkan - yang sudah selesai dipertahankan.} other {Dibatalkan oleh {actor} - yang sudah selesai dipertahankan.}}",
+        "cancelling": "Membatalkan - pengecekan yang sudah dikirim ke provider tetap akan selesai.",
+        "deferred": "Ditunda karena rate limit provider - akan dicoba lagi pada run terjadwal berikutnya.",
+        "failed": "Tidak ada yang selesai - {provider} menolak semua permintaan.",
+        "notConfirmed": "Run sudah selesai, tetapi hasilnya tidak terkonfirmasi.",
+        "partial": "Selesai dengan {failed, plural, other {# kegagalan}} - percobaan ulang hanya mengirimkan yang gagal itu dan tidak ada yang lain.",
+        "queued": "Menunggu pengecekan pertama dimulai.",
+        "quota": "Kuota {provider} tercapai. Impor akan dilanjutkan otomatis saat diizinkan.",
+        "retrying": "Mencoba ulang pengecekan yang gagal{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} sedang mengirimkan hasil{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Semua item selesai.",
+        "worker": "Status worker impor tertunda. Muat ulang untuk mengecek lagi."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Revisi terbaru",
+      "openLatest": "Buka tampilan terbaru di tab baru",
+      "reloadLatest": "Muat ulang revisi terbaru",
+      "reviewLatest": "Pertahankan draf dan pakai revisi terbaru",
+      "cancel": "Batal",
+      "conflict": "Tampilan ini berubah. Tinjau versi terbaru sebelum menyimpan.",
+      "delete": "Hapus tampilan",
+      "discard": "Buang perubahan",
+      "failed": "Tampilan tidak bisa disimpan. Perubahanmu tetap tersedia.",
+      "general": "Umum",
+      "modified": "Perubahan belum tersimpan",
+      "name": "Nama",
+      "personal": "Pribadi",
+      "project": "Proyek",
+      "save": "Simpan",
+      "saveAs": "Simpan sebagai",
+      "saved": "Tersimpan",
+      "saveChanges": "Simpan perubahan",
+      "saving": "Menyimpan",
+      "setDefault": "Jadikan default saya",
+      "unavailableDefault": "Default tersimpanmu tidak tersedia. Tampilan \"Umum\" ditampilkan.",
+      "unavailableView": "Tampilan ini tidak tersedia. Pilih Umum secara eksplisit untuk mengubah lingkup.",
+      "visibility": "Visibilitas",
+      "unavailable_scope": "Lingkup ini tidak tersedia. Pilih tampilan lain atau hapus filter yang tidak tersedia.",
+      "invalid_url": "Tautan berisi filter tidak valid. Perbaiki tautannya atau pilih Umum.",
+      "unavailable_view": "Tampilan ini tidak tersedia. Pilih Umum secara eksplisit untuk mengubah lingkup.",
+      "columnOrder": "Urutan kolom",
+      "moveUp": "Pindah ke atas",
+      "moveDown": "Pindah ke bawah",
+      "privateUnavailable": "Tampilan pribadi belum tersedia.",
+      "privateSharing": "Pilih Proyek untuk membagikan tampilan ini ke proyek."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Kembali ke proyekmu",
+      "description": "Proyek ini terbuka, tetapi halaman yang dituju tautan bukan bagiannya. Item mungkin sudah dihapus, atau alamatnya kedaluwarsa.",
+      "footnote": "404 - Tidak ditemukan",
+      "pageTitle": "Kami tidak menemukan halaman itu",
+      "title": "Halaman tidak ditemukan"
+    },
+    "providerAccess": {
+      "connect": "Pilih sumber data untuk memakai kolom ini.",
+      "supported": "Provider yang didukung: {providers}.",
+      "unavailable": "Buka Provider untuk memeriksa koneksimu dan mulai.",
+      "action": "Buka Provider",
+      "reconnect": "Hubungkan ulang sumber data terpilih untuk memakai kolom ini.",
+      "reconnectAction": "Hubungkan ulang provider",
+      "emptyTitle": "Pilih sumber data",
+      "reconnectTitle": "Hubungkan ulang sumber data terpilih",
+      "emptyDescription": "Pilih sumber data yang didukung di Provider untuk menjalankan pencarian.",
+      "reconnectDescription": "Hubungkan ulang sumber data terpilih di Provider sebelum menjalankan pencarian lain.",
+      "connectAction": "Pilih sumber data",
+      "askAdmin": "Minta admin proyek memilih sumber data sebelum pengecekan bisa dimulai.",
+      "unavailableTitle": "Pilih sumber data"
+    },
+    "rankEvidence": {
+      "position": "Posisi {position, number}",
+      "partialNoMatch": "Tidak ada kecocokan dalam hasil yang tidak lengkap",
+      "noMatch": "Tidak ada kecocokan",
+      "partialUnknownDepth": "Hasil tidak lengkap; kedalaman pengecekan tidak diketahui",
+      "partialDepth": "Tidak lengkap · sampai #{depth, number}",
+      "originalTime": "Pengecekan asli: {date}",
+      "costUnknown": "Biaya tetap tidak diketahui",
+      "recovered": "Dipulihkan"
+    },
+    "rankPreflight": {
+      "budget": "Anggaran",
+      "budgetBlocked": "Run ini dijeda karena batas anggaran sudah tercapai.",
+      "cancel": "Batal",
+      "configuredProvider": "{provider} diatur sebagai provider utama.",
+      "couldNotLoad": "Estimasi run tidak bisa dimuat. Coba lagi.",
+      "couldNotRefresh": "Estimasi tidak bisa diperbarui. Coba lagi.",
+      "couldNotStart": "Run ini tidak bisa dimulai. Coba lagi.",
+      "depth": "Kedalaman",
+      "depthAria": "Kedalaman hasil",
+      "devices": "{count, plural, other {# perangkat}}",
+      "duplicate": "Semua keyword terpilih sedang dicek oleh run lain sekarang, jadi tidak ada yang bisa dimulai.",
+      "editBudget": "Edit anggaran",
+      "noProvider": "Tidak ada provider",
+      "noProviderBlocked": "Pilih sumber data di bagian \"Provider\" sebelum menjalankan pengecekan ini.",
+      "openIntegrations": "Buka Provider",
+      "openRun": "Buka run",
+      "pricePerTarget": "harga per target",
+      "primaryProvider": "Provider utama",
+      "primaryProviderAria": "Provider utama",
+      "paymentUnavailable": "Detail pembayaran untuk provider ini tidak tersedia. Periksa sumber pembayaran di Penggunaan.",
+      "previewChanged": "Detail run berubah. Muat ulang untuk meninjau estimasi saat ini.",
+      "runInProgress": "Run sedang berjalan",
+      "runOptions": "Opsi run",
+      "runScope": "Lingkup run",
+      "markets": "{count, plural, other {# market}}",
+      "startRun": "Mulai run",
+      "sampleProject": "Proyek sampel tidak menjalankan pengecekan sungguhan.",
+      "scopeDescription": "Tidak ada yang dikirim ke provider sebelum kamu memulai.",
+      "scopeEquation": "{keywords, plural, other {# keyword}} · {market} · {devices} = {targets, plural, other {# target}}",
+      "scopeMany": "Cek {count, plural, other {# keyword terpilih}} di {market}",
+      "scopeOne": "Cek {keyword} di {market}",
+      "scopeSubtitle": "Tinjau lingkup sebelum memulai.",
+      "starting": "Memulai...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Sudah terjadwal",
+      "cancelRun": "Batalkan run",
+      "cancellingRun": "Membatalkan...",
+      "couldNotCancel": "Run itu tidak bisa dibatalkan. Coba lagi.",
+      "overlapCancelHint": "Batalkan run itu, atau pertahankan keduanya dan bayar dua kali untuk posisi ini.",
+      "overlapKeepHint": "Memulai run ini berarti membayar dua kali untuk posisi ini.",
+      "overlapMessage": "{count, plural, other {# dari keyword ini}} juga ada di run yang {status, select, planned {dijadwalkan pada {time}} running {sedang berjalan} cancelling {sedang dibatalkan} blocked {diblokir} other {mengantre}}.",
+      "overlapMore": "+{count, plural, other {# run lain}}",
+      "runMarket": "Jalankan pengecekan untuk seluruh market",
+      "scopeMarket": "Cek semua keyword di {market}",
+      "marketDescription": "Mencakup semua keyword dan perangkat terlacak di market ini, apa pun filter tabel atau halamannya. Jadwal pelacakanmu tetap sama.",
+      "runCounts": "{keywords, plural, other {# keyword}} · {targets, plural, other {# pengecekan}}",
+      "nothingToCheck": "Tidak ada keyword yang bisa dicek dalam lingkup ini.",
+      "startUnconfirmed": "Respons awal tidak diterima. Coba lagi untuk memulihkan run yang sama tanpa memulainya dua kali.",
+      "refreshEstimate": "Muat ulang estimasi",
+      "maximumCost": "Ini biaya maksimum untuk run. Keyword yang sebelumnya berperingkat tetapi kini hilang, atau yang hasil bacanya kosong, dibaca sekali lagi; sebagian besar pengecekan hanya memakan separuhnya.",
+      "marketInactive": "Market ini tidak lagi aktif. Aktifkan kembali sebelum memulai pengecekan.",
+      "keywordsArchived": "Keyword ini sudah diarsipkan. Muat ulang halaman untuk memilih lingkup lain.",
+      "measurementPolicy": "Kebijakan pengukuran",
+      "configureMeasurementPolicy": "Atur kebijakan",
+      "measurementPolicyUnconfigured": "Atur kebijakan pengukuran sebelum menjalankan pengecekan baru.",
+      "measurementPolicyUnsupported": "Kebijakan pengukuran tidak lagi cocok dengan adapter saat ini. Tinjau dan atur lagi.",
+      "nextScheduledCheck": "Pengecekan terjadwal berikutnya",
+      "futureScheduledCheck": "{count, plural, other {# dari keyword ini}} sudah punya pengecekan terjadwal pada {time}. Kamu juga bisa cek sekarang."
+    },
+    "realtime": {
+      "newResults": "Hasil baru",
+      "show": "Tampilkan"
+    },
+    "reviewedDefaults": {
+      "title": "Tinjau default mendatang",
+      "scope": "{place}, {language}, {device}; kedalaman {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; jitter {jitter} menit.",
+      "impact": "Tidak ada target yang diarahkan ulang atau dibuat. {count} target yang ada mewarisi kedalaman proyek.",
+      "estimateUnknown": "Penggunaan berulang mendatang untuk perubahan kedalaman ini tidak diketahui. Tinjau tiap run berbayar secara terpisah.",
+      "estimateUnchanged": "Penggunaan kedalaman yang diwarisi tidak berubah. Penyimpanan ini tidak menjalankan pengukuran apa pun.",
+      "policyUnknown": "Kebijakan pengukuran tidak tersedia. Menyimpan rencana mendatang tidak mengaturnya dan tidak mengaktifkan eksekusi berbayar.",
+      "expiry": "Tinjauan ini kedaluwarsa pada {time}.",
+      "consent": "Saya sudah meninjau default mendatang ini beserta penggunaan yang tidak diketahui.",
+      "recover": "Hasil penyimpanan belum terkonfirmasi. Pulihkan perintah yang sama sebelum mengedit.",
+      "retry": "Pulihkan penyimpanan yang sama",
+      "review": "Tinjau perubahan",
+      "confirmSave": "Konfirmasi penyimpanan yang ditinjau",
+      "stopAtMatch": "Berhenti saat target ditemukan.",
+      "scanFullDepth": "Lanjutkan hingga kedalaman penuh yang ditinjau."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Run menunggu waktu terjadwalnya."
+        },
+        "blocked": {
+          "description": "Masalah seperti anggaran yang habis atau provider yang tidak ada menghentikan run."
+        },
+        "queued": {
+          "description": "Run diterima dan menunggu pengecekan pertamanya."
+        },
+        "running": {
+          "description": "Run sedang mengecek targetnya."
+        },
+        "cancelling": {
+          "description": "Run berhenti setelah pengecekan yang sudah dimulai selesai."
+        },
+        "succeeded": {
+          "description": "Setiap target mendapat hasil."
+        },
+        "partial": {
+          "description": "Sebagian target mendapat hasil, sebagian lagi tidak."
+        },
+        "deferred": {
+          "description": "Run menunda targetnya tanpa membebankan biaya apa pun."
+        },
+        "failed": {
+          "description": "Tidak ada target yang mendapat hasil karena pengecekannya gagal atau dilewati."
+        },
+        "cancelled": {
+          "description": "Run dihentikan atas permintaan dan mempertahankan hasil yang sudah didapat."
+        },
+        "not_confirmed": {
+          "description": "Run sudah selesai, tetapi tidak ada hasil tercatat."
+        },
+        "skipped": {
+          "description": "Tidak ada keyword aktif"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Mengantre",
+          "description": "Impor menunggu untuk dimulai."
+        },
+        "importing": {
+          "label": "Mengimpor",
+          "description": "Impor sedang mengambil data pencarian dari Google."
+        },
+        "paused": {
+          "label": "Dijeda",
+          "description": "Seorang pengguna menjeda impor ini sampai ada yang melanjutkannya."
+        },
+        "waiting_for_google": {
+          "label": "Menunggu Google",
+          "description": "Google membatasi permintaan, dan impor akan berlanjut otomatis saat memungkinkan."
+        },
+        "reconnect_required": {
+          "label": "Perlu sambungan ulang",
+          "description": "Impor ini meminta kamu menyambungkan ulang Search Console."
+        },
+        "waiting_for_data": {
+          "label": "Menunggu data",
+          "description": "Google belum punya data pencarian final untuk properti ini."
+        },
+        "delayed": {
+          "label": "Tertunda",
+          "description": "Impor tidak bisa lanjut karena worker-nya tidak tersedia."
+        },
+        "failed": {
+          "label": "Gagal",
+          "description": "Percobaan impor terakhir gagal dan perlu diulang."
+        },
+        "completed": {
+          "label": "Selesai",
+          "description": "Impor selesai."
+        },
+        "status_unavailable": {
+          "label": "Status tidak tersedia",
+          "description": "Aplikasi tidak bisa membaca status impor saat ini."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Kustom · {expression}",
+      "daily": "Harian {time}",
+      "monthly": "Bulanan · {day} {time}",
+      "noFixedTime": "Tanpa waktu tetap",
+      "weekly": "Mingguan · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, other {# keyword perlu tinjauan jadwal}}",
+      "detail": "Pengecekan otomatis untuk keyword ini dijeda. Pilih jadwal untuk keyword tersebut di \"Jadwal\". Keyword lain tetap berjalan sesuai konfigurasi.",
+      "review": "Tampilkan keyword terdampak",
+      "schedules": "Buka Jadwal",
+      "affected": "Keyword terdampak",
+      "detailShort": "Pengecekan otomatis dijeda sampai kamu memilih jadwal.",
+      "reviewShort": "Tampilkan keyword"
+    },
+    "setupVideo": {
+      "fallback": "Browser-mu tidak mendukung video.",
+      "open": "Buka video"
+    },
+    "siteNotFound": {
+      "backToApp": "Kembali ke aplikasi",
+      "description": "Kami melacak setiap URL yang bisa kami temukan dan yang ini tidak mendapat peringkat. Mungkin sudah berpindah, atau memang tidak pernah ada.",
+      "docsLink": "Masih buntu? Baca dokumentasi",
+      "goToHomepage": "Ke beranda",
+      "goToSignIn": "Ke halaman masuk",
+      "kicker": "404 - TIDAK DITEMUKAN",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "coba salah satu dari ini",
+      "title": "Halaman ini tidak ada dalam indeks"
+    },
+    "tokens": {
+      "githubRepository": "Repositori GitHub",
+      "githubStars": "{count, plural, other {# bintang}} di GitHub",
+      "remove": "Hapus {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Per",
+        "title": "Penggunaan",
+        "customerCharges": "Tagihan pelanggan",
+        "loading": "Memuat ringkasan penggunaan.",
+        "empty": "Tidak ada penggunaan dalam periode ini.",
+        "forbidden": "Kamu tidak bisa melihat penggunaan untuk lingkup ini.",
+        "failed": "Ringkasan penggunaan tidak tersedia saat ini.",
+        "incomplete": "Ringkasan tidak bisa mencakup seluruh periode. Persempit periodenya dan coba lagi.",
+        "unknownOperations": "Operasi dengan pengukuran yang tidak diketahui"
+      },
+      "cost": {
+        "asOf": "Per",
+        "title": "Biaya provider",
+        "description": "Biaya provider untuk penggunaan terlacak dalam periode ini.",
+        "loading": "Memuat ringkasan biaya.",
+        "empty": "Tidak ada biaya terlacak pada periode ini.",
+        "forbidden": "Kamu tidak dapat melihat biaya untuk cakupan ini.",
+        "failed": "Ringkasan biaya saat ini tidak tersedia.",
+        "incomplete": "Seluruh periode tidak bisa diringkas. Biaya tidak tersedia.",
+        "byok": "Kunci sendiri",
+        "platform": "Didanai platform",
+        "costOwner": "Pemilik biaya",
+        "funding": "Berdasarkan sumber pendanaan"
+      },
+      "table": {
+        "title": "Detail penggunaan",
+        "funding": "Sumber pendanaan",
+        "byok": "Kunci sendiri",
+        "platform": "Didanai platform",
+        "cost": "Biaya",
+        "customerCharges": "Tagihan pelanggan",
+        "cents": "sen",
+        "certainty": "Kepastian",
+        "unknownOperations": "Operasi tidak diketahui",
+        "measured": "Terukur",
+        "estimated": "Estimasi",
+        "unknown": "Tidak diketahui",
+        "unavailable": "Tidak tersedia",
+        "loading": "Memuat penggunaan.",
+        "empty": "Tidak ada penggunaan pada periode ini.",
+        "forbidden": "Kamu tidak dapat melihat penggunaan untuk cakupan ini.",
+        "failed": "Penggunaan saat ini tidak tersedia.",
+        "next": "Halaman berikutnya",
+        "first": "Halaman pertama"
+      },
+      "exceptions": {
+        "title": "Perlu perhatian",
+        "next": "Halaman berikutnya",
+        "first": "Halaman pertama",
+        "operation": "Operasi",
+        "provider": "Provider",
+        "principal": "Identitas",
+        "kind": "Anomali",
+        "state": "Status",
+        "age": "Usia",
+        "reservation_expired": "Reservasi kedaluwarsa",
+        "lease_expired": "Lease kedaluwarsa",
+        "pending": "Menunggu bukti",
+        "loading": "Memuat anomali.",
+        "empty": "Tidak ada anomali pada periode ini.",
+        "forbidden": "Kamu tidak dapat melihat operasi untuk cakupan ini.",
+        "failed": "Anomali saat ini tidak tersedia."
+      },
+      "budget": {
+        "used": "Terpakai",
+        "reserved": "Dicadangkan",
+        "remaining": "Tersisa",
+        "limit": "Batas",
+        "hardLimit": "Batas mutlak",
+        "alert": "Peringatan",
+        "resets": "Reset",
+        "noReset": "Tanpa reset",
+        "unlimited": "Tak terbatas",
+        "unavailable": "Tidak tersedia",
+        "unknown": "Tidak diketahui",
+        "redacted": "Anggaran bersama ini berlaku, tetapi angkanya disembunyikan dari kamu.",
+        "block": "Berhenti di batas",
+        "allow": "Mengizinkan melebihi batas",
+        "ok": "Dalam anggaran",
+        "warning": "Peringatan",
+        "exceeded": "Melebihi batas",
+        "loading": "Memuat anggaran.",
+        "empty": "Tidak ada anggaran yang berlaku.",
+        "forbidden": "Kamu tidak dapat melihat anggaran ini.",
+        "failed": "Anggaran saat ini tidak tersedia.",
+        "noLimit": "Tanpa batas",
+        "setLimit": "Atur batas",
+        "perMonth": "/ bulan",
+        "overBy": "Kelebihan {amount}",
+        "reservedHint": "Ditahan untuk pengecekan yang sedang berjalan atau mengantre. Diperbarui otomatis; tidak bisa diedit.",
+        "reservedInfo": "Tentang penggunaan tercadangkan"
+      },
+      "overview": {
+        "unknown": "Penggunaan tidak diketahui",
+        "empty": "Belum ada koneksi.",
+        "ok": "Dalam anggaran",
+        "warning": "Mendekati batas",
+        "exceeded": "Melebihi batas",
+        "partial": "Masih mengukur",
+        "loading": "Memuat penggunaan."
+      },
+      "measurement": {
+        "measured": "Terukur",
+        "estimated": "Estimasi",
+        "unknown": "Tidak diketahui",
+        "unavailable": "Tidak tersedia",
+        "cents": "sen"
+      },
+      "units": {
+        "cents": "sen",
+        "customer_cents": "Kredit",
+        "units": "Satuan tagihan",
+        "searches": "Pencarian",
+        "apiUnits": "Unit API",
+        "requests": "Permintaan",
+        "budget_cents": "sen",
+        "paid_attempts": "Percobaan berbayar"
+      },
+      "unitCounts": {
+        "units": "{count, plural, other {unit tagihan}}",
+        "searches": "{count, plural, other {pencarian}}",
+        "apiUnits": "{count, plural, other {unit API}}"
+      },
+      "dimensions": {
+        "connection": "Koneksi",
+        "provider": "Provider",
+        "surface": "Jenis hasil",
+        "source": "Sumber"
+      },
+      "other": {
+        "project": "Proyek",
+        "retained": "Koneksi dipertahankan",
+        "app": "Aplikasi dan jadwal",
+        "programmatic": "API dan agen",
+        "any": "Semua trafik",
+        "rank_check": "Pengecekan peringkat",
+        "operation": "Operasi lain",
+        "worker": "Worker terjadwal",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Operasi tercadangkan",
+        "dispatch_intended": "Akan dikirim",
+        "pending": "Tertunda",
+        "settled": "Terselesaikan",
+        "released": "Dilepaskan"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Kekuatan profil backlink kamu pada skala logaritmik dari 0 sampai 100.",
+      "attribution": "Domain Rating oleh Ahrefs",
+      "chartLabel": "Riwayat Domain Rating untuk {domain}",
+      "daily": "Satu pengecekan per hari",
+      "own": "Kunci Ahrefs kamu",
+      "hosted": "Koneksi terkelola",
+      "noSource": "Tidak ada koneksi Ahrefs",
+      "connect": "Hubungkan Ahrefs",
+      "manageConnection": "Kelola koneksi",
+      "settings": "Pengaturan pelacakan",
+      "empty": "Riwayat Domain Rating kamu dimulai di sini",
+      "emptyHelp": "Hubungkan Ahrefs untuk merekam pengukuran pertamamu. Pengecekan harian membangun riwayatmu secara otomatis.",
+      "waiting": "Menunggu pengecekan harian pertama. Koneksimu sudah siap.",
+      "paused": "Pelacakan dijeda",
+      "noDomain": "Tambahkan domain proyek untuk mulai melacak.",
+      "failure": "Pengecekan terakhir gagal. Riwayatmu tetap tersimpan; pengecekan berikutnya berjalan besok.",
+      "latest": "Rating terbaru",
+      "change": "{value} pada periode ini",
+      "unchanged": "Tidak ada perubahan pada periode ini",
+      "single": "Observasi pertama",
+      "noValue": "Belum ada pengukuran",
+      "range": "Rentang riwayat",
+      "days": "{count} hari",
+      "trackingTitle": "Pelacakan Domain Rating",
+      "trackingHelp": "Rekam satu pengukuran Ahrefs Domain Rating untuk domain proyek ini setiap hari (UTC). Jika dimatikan, riwayatmu tetap tersimpan.",
+      "enable": "Lacak Domain Rating setiap hari",
+      "save": "Simpan",
+      "saved": "Pengaturan pelacakan disimpan.",
+      "saveError": "Tidak bisa menyimpan pengaturan pelacakan. Coba lagi.",
+      "lastSuccess": "Pengecekan berhasil terakhir: {date}",
+      "unknown": "Belum ada pengecekan yang selesai",
+      "missing": "Tidak ada pengukuran",
+      "history": "Riwayat pengukuran",
+      "date": "Tanggal",
+      "rating": "Rating"
+    },
+    "chartMarkers": {
+      "note": "Catatan",
+      "deploy": "Deploy",
+      "content": "Konten",
+      "sitemap": "Sitemap",
+      "searchEngine": "Pembaruan Google",
+      "fromAnnotations": "Marker berasal dari anotasi.",
+      "openAnnotations": "Buka anotasi",
+      "hideMarkers": "Sembunyikan marker",
+      "showMarkers": "Tampilkan marker",
+      "legendAria": "Marker anotasi",
+      "markers": "Marker",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, other {# anotasi}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, other {# anotasi}}",
+      "clusterMore": "+{count, number} lagi",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, other {# anotasi}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Konten diperbarui",
+      "deindexedTitle": "URL dihapus dari indeks",
+      "deployFallback": "Deploy",
+      "noteFallback": "Catatan",
+      "sitemapTitle": "Sitemap: {added, plural, other {# ditambahkan}}, {removed, plural, other {# dihapus}}",
+      "primaryConversion": "Sumber konversi utama berubah dari {from} ke {to}",
+      "conversionSource": {
+        "none": "tidak ada",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Tinjau biaya jadwal",
+      "description": "Estimasi biaya provider untuk 30 hari ke depan.",
+      "before": "Sebelum",
+      "after": "Sesudah",
+      "unknown": "Tidak diketahui",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi",
+      "changed": "Biayanya berubah. Tinjau estimasi terbaru sebelum mengonfirmasi.",
+      "emptyScheduleCreated": "Jadwal kosong sudah dibuat. Jika kamu batal, jadwal tetap kosong dan keyword ini mempertahankan jadwalnya saat ini.",
+      "capacity": "Perubahan ini melebihi batas paketmu. Jika kamu konfirmasi, penyimpanan akan ditolak kecuali paketmu mengizinkannya.",
+      "capacityDetail": "{dimension}: proyeksi {projected}, batas {limit}.",
+      "reasons": {
+        "cost_increase": "Estimasi biaya berulang meningkat.",
+        "manual_to_scheduled": "Keyword manual akan mendapat pengecekan otomatis.",
+        "provider_route_change": "Provider yang dipakai untuk pengecekan berubah.",
+        "price_unknown": "Beberapa harga provider tidak diketahui. Biaya akhir bisa berbeda."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Keyword terjadwal",
+        "scheduleFrequencies": "Pengecekan per minggu",
+        "promptSchedules": "Pengecekan prompt per minggu"
+      },
+      "previewFailed": "Tidak bisa menampilkan pratinjau perubahan ini. Coba lagi."
+    }
+  }
+}

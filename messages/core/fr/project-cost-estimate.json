@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Utilisation indisponible",
+      "headerUsageUnknown": "Utilisation inconnue",
+      "headerCapTooltip": "Ouvre « Utilisation » pour voir les limites fournisseur et les détails.",
+      "headerNoCap": "Aucun budget · En définir un",
+      "headerNoCapAria": "Aucun budget, en définir un",
+      "headerUsed": "{percent} % utilisé",
+      "headerAtLeastUsed": "Au moins {percent} % utilisé",
+      "headerUnderOne": "Moins de 1 % utilisé",
+      "headerAtLeastUnderOne": "Au moins une faible utilisation",
+      "headerExceeded": "Budget dépassé",
+      "headerUsageAria": "Utilisation du budget : {status}. Voir les détails",
+      "headerNoLimit": "Aucune limite",
+      "headerWarning": "Avertissement de budget",
+      "headerDetailsTitle": "Dépenses du projet",
+      "headerCredits": "Crédits",
+      "headerOwnKeys": "Tes clés",
+      "headerProject": "Budget du projet",
+      "headerPartialDetail": "Une partie de l’utilisation n’est pas confirmée.",
+      "headerReviewRequired": "Utilisation à vérifier"
+    },
+    "status": {
+      "unavailable": "Estimation indisponible.",
+      "retry": "Réessayer",
+      "updating": "Mise à jour de l’estimation…"
+    },
+    "spendInfo": {
+      "aria": "À propos des dépenses fournisseur",
+      "description": "Ta limite mensuelle fournisseur et l’utilisation actuelle.",
+      "session": "{spent} sur cette session",
+      "details": "Détails",
+      "setBudget": "Définir le budget"
+    }
+  }
+}

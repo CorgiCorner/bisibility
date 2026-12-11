@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "Agent AI",
+      "description": "Pilih tool-mu, salin satu perintah, tempel ke terminal. Cukup itu saja setup-nya.",
+      "copyCommand": "Salin perintah {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Lalu jalankan /mcp di dalam Claude Code untuk masuk."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex masuk lewat alur OAuth yang sama."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "editor",
+        "note": "Settings, MCP, lalu tempel ke mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Aplikasi",
+        "note": "Buka ChatGPT Plugins, pilih +, lalu Add custom MCP server. Gunakan MCP URL dan OAuth.",
+        "caveat": "Akses bergantung pada kebijakan workspace-mu. Koneksi bisibility ini meminta akses hanya baca."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asisten",
+        "note": "Tempel ini ke chat Grok Bot, konfirmasi penambahan server MCP kustom, lalu masuk dari kartu koneksi. Layar persetujuan bisibility mungkin menyebut kliennya Cursor dan mengatakan klien itu terdaftar otomatis; itu memang wajar untuk Grok Bot.",
+        "caveat": "Operasi berbayar seperti pengecekan peringkat dan analisis backlink termasuk write tool dan mengenakan biaya ke sumber pembayaran proyekmu. Minta bot mengonfirmasi biayanya sebelum menjalankannya."
+      },
+      "claude-desktop": {
+        "label": "Claude (web dan desktop)",
+        "hint": "connector",
+        "note": "Customize, Connectors, Add custom connector, tempel URL, lalu setujui proses masuknya.",
+        "caveat": "Claude mengekspos semua tool. Claude akan bertanya dulu untuk tiap write tool saat pertama kali; gunakan Allow always hanya untuk tool yang kamu percaya bisa berjalan tanpa pengawasan. Mode Research menjalankan tool tanpa bertanya, jadi nonaktifkan write tool di sana."
+      },
+      "other": {
+        "label": "Klien MCP apa pun",
+        "hint": "manual",
+        "note": "Streamable HTTP dengan proses masuk OAuth. Tidak ada kunci di URL."
+      }
+    },
+    "endpoint": {
+      "heading": "Endpoint MCP",
+      "description": "Memakai tool yang tidak ada di daftar? Tempel alamat ini ke sana dan masuk dengan akun bisibility kamu.",
+      "copy": "Salin MCP URL",
+      "selfHosted": "self-hosting? gunakan alamatmu sendiri: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} dari {total} tool ditandai hanya baca. Klien dan cakupan yang disetujui dapat membatasi ketersediaan tool. Operasi berbayar seperti pengecekan peringkat dan analisis backlink termasuk write tool. Laporan tersimpan dan estimasi biaya bersifat hanya baca."
+    },
+    "apiKey": {
+      "heading": "Kunci API",
+      "scope": "cakupan: {scope}",
+      "scopeRead": "Hanya baca",
+      "scopeWrite": "Baca dan tulis",
+      "scopeAdmin": "Akses penuh",
+      "description": "Gunakan ini saat ada yang perlu berjalan tanpa kamu, seperti skrip tiap malam.{created, select, none {} other { {created}.}}",
+      "created": "Dibuat {date}",
+      "manage": "Kelola di Pengaturan, Developers",
+      "none": "Belum ada kunci API. Admin proyek bisa membuatnya di Pengaturan → Developers.",
+      "copyCurl": "Salin contoh curl"
+    },
+    "skills": {
+      "heading": "Skill",
+      "planned": "direncanakan",
+      "description": "Memasang semua skill Bisibility untuk Claude Code, Codex, Cursor, dan klien Agent Skills lainnya.",
+      "footer": "Salin perintah untuk satu skill, atau unduh arsipnya jika tersedia.",
+      "copyCommand": "Salin perintah pemasangan",
+      "copySkill": "Salin perintah pemasangan {skill}",
+      "archiveDownload": "Unduh arsip",
+      "keyword-import": "Tambah massal, hapus duplikat",
+      "provider-setup": "Hubungkan, lalu verifikasi kunci",
+      "weekly-report": "Rangkuman pergerakan",
+      "keyword-clustering": "Kelompokkan berdasarkan intent",
+      "seo-audit": "Perbaikan SEO berdasarkan prioritas",
+      "availableCount": "{count, plural, other {# tersedia}}",
+      "domain-onboarding": "Setup domain pertama",
+      "bisibility": "Temukan skill yang tepat",
+      "ai-visibility-audit": "Periksa visibilitas merek",
+      "keyword-opportunity-research": "Temukan peluang keyword",
+      "rank-tracking-report": "Tinjau perubahan peringkat",
+      "alert-triage": "Selidiki peringatan peringkat",
+      "backlink-profile-analysis": "Nilai kualitas backlink",
+      "team-api-governance": "Kelola akses API tim",
+      "self-host-health": "Periksa kesehatan instance",
+      "competitor-analysis": "Bandingkan performa kompetitor",
+      "competitive-landscape": "Petakan kompetisi",
+      "ai-prompt-research": "Pilih pertanyaan untuk dilacak",
+      "local-seo": "Pantau visibilitas peta lokal",
+      "project-setup": "Simpan konteks proyek dan pengaturan pelacakan",
+      "seo-coach": "Pilih skill SEO berikutnya",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "Visibilitas AI",
+        "setup-admin": "Setup dan pengelolaan"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Salin URL ikon",
+      "description": "Gunakan ikon ini saat menambahkan bisibility sebagai aplikasi MCP kustom.",
+      "download": "Unduh PNG",
+      "heading": "Ikon aplikasi MCP",
+      "imageAlt": "ikon aplikasi bisibility",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, other {# byte}}) · di bawah 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Salin MCP URL ChatGPT",
+        "description": "Buat plugin dengan MCP URL di bawah, pilih OAuth dan masuk ke bisibility. Instal plugin yang dihasilkan.",
+        "title": "2. Tambahkan bisibility"
+      },
+      "description": "Hubungkan bisibility ke ChatGPT.",
+      "developerMode": {
+        "description": "Buka ChatGPT Plugins. Workspace-mu harus mengizinkan server MCP kustom.",
+        "title": "1. Buka Plugins"
+      },
+      "dismiss": "Tutup cara memulai",
+      "firstChat": {
+        "description": "Di chat baru, ketik @ dan pilih bisibility. Coba: \"{prompt}\"",
+        "prompt": {
+          "withChecks": "Keyword mana yang turun posisinya minggu ini?",
+          "withoutChecks": "Proyek dan keyword apa saja yang bisa saya lihat?"
+        },
+        "title": "3. Mulai percakapan"
+      },
+      "guideLink": "Panduan setup ChatGPT",
+      "heading": "Cara memulai",
+      "note": "Administrator workspace-mu mungkin perlu mengizinkan server MCP kustom.",
+      "show": "Tampilkan cara memulai",
+      "clientSwitcher": "Asisten AI",
+      "accessTitle": "Akses hanya baca",
+      "accessDescription": "Koneksi ChatGPT ini bisa membaca data proyek dan peringkat. Koneksi ini tidak bisa mengubah atau menghapus proyek, mengelola anggota, atau membuat kunci API.",
+      "claude": {
+        "description": "Hubungkan bisibility ke Claude.",
+        "accessTitle": "Akses baca dan tulis",
+        "accessDescription": "Claude bisa membaca data dan memakai write tool yang tersedia, dalam cakupan yang kamu setujui dan izin proyekmu yang sudah ada.",
+        "developerMode": {
+          "title": "1. Buka Connectors",
+          "description": "Di Claude, buka Settings → Connectors dan pilih Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Tambahkan bisibility",
+          "description": "Beri nama bisibility dan tempel MCP URL di bawah. Tambahkan connector, lalu pilih Connect dan masuk ke bisibility untuk meninjau akses.",
+          "copyMcpUrl": "Salin MCP URL Claude"
+        },
+        "firstChat": {
+          "description": "Di chat baru, buka menu +, pilih Connectors dan aktifkan bisibility. Coba: \"{prompt}\""
+        },
+        "note": "Administrator workspace-mu mungkin perlu menambahkan atau mengaktifkan connector kustom.",
+        "guideLink": "Panduan setup Claude"
+      }
+    }
+  }
+}

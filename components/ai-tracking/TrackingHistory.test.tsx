@@ -63,7 +63,7 @@ describe("history pagination", () => {
       expect(screen.queryByRole("button", { name: "Load more runs" })).not.toBeInTheDocument(),
     );
     expect(screen.getAllByRole("button", { name: /air_oct07.*samples/ })).toHaveLength(1);
-    await user.click(screen.getByText(/example.com · 1 citing answers/));
+    await user.click(screen.getByText(/example.com · 1 citing answer\b/));
     await user.click(screen.getByText(/https:\/\/example.com\/rank-tracking-guide · 1/));
     await user.click(screen.getByRole("button", { name: /apr_neutral · asm_answer/ }));
     expect(

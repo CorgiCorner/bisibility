@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Ajot",
+      "runsSections": "Ajojen osiot",
+      "schedules": "Ajastukset"
+    },
+    "filters": {
+      "active": "Aktiiviset",
+      "all": "Kaikki",
+      "allSources": "Kaikki lähteet",
+      "allStatuses": "Kaikki tilat",
+      "finished": "Valmiit",
+      "needsAttention": "Vaatii huomiota",
+      "rankChecks": "Sijoitustarkistukset",
+      "runSource": "Ajon lähde",
+      "runStatus": "Ajon tila",
+      "searchConsole": "Search Console",
+      "source": "Lähde:",
+      "status": "Tila:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Tarkista ajojen historia tai valitse toinen tila nähdäksesi valmistuneet ajot.",
+      "activeTitle": "Ei käynnissä olevia ajoja",
+      "clearFilters": "Tyhjennä suodattimet",
+      "filteredDescription": "Muuta suodattimia tai tyhjennä ne, jotta näet muut ajot.",
+      "filteredTitle": "Ei vastaavia ajoja",
+      "historyDescription": "Sijoitustarkistukset, Prompt Tracker -ajot ja Search Console -tuonnit näkyvät täällä.",
+      "historyTitle": "Ei vielä ajoja",
+      "loadError": "Ajoja ei voitu ladata",
+      "manageSchedules": "Hallitse ajastuksia",
+      "nextPage": "Seuraava sivu",
+      "openSearchConsole": "Avaa Search Console",
+      "plannedDescription": "Ajastetut sijoitustarkistukset näkyvät täällä ennen aloitusta.",
+      "plannedSearchConsoleDescription": "Search Console -tuonneilla ei ole ajastuksia.",
+      "plannedSearchConsoleTitle": "Ei tulevia Search Console -ajoja",
+      "plannedTitle": "Ei tulevia ajoja",
+      "returnToFirstPage": "Palaa ensimmäiselle sivulle",
+      "runCount": "{count, plural, one {# ajo} other {# ajoa}}",
+      "runs": "Ajot",
+      "searchConsoleDescription": "Tuo Search Console -data, jotta sen ajojen historia säilyy täällä.",
+      "searchConsoleTitle": "Ei vielä Search Console -ajoja",
+      "staleDescription": "Sivutuskohta ei enää vastaa näitä suodattimia. Palaa ensimmäiselle sivulle jatkaaksesi.",
+      "staleTitle": "Tämä Ajot-sivu on vanhentunut",
+      "tryAgainDescription": "Yritä uudelleen. Jos ongelma jatkuu, palaa ensimmäiselle sivulle.",
+      "upcomingRuns": "Tulevat ajot",
+      "viewHistory": "Näytä ajojen historia"
+    },
+    "table": {
+      "actions": "Toiminnot",
+      "actual": "toteutunut",
+      "cost": "Kustannus",
+      "finalizedDays": "Vahvistetut päivät",
+      "notAvailable": "Ei saatavilla",
+      "notStarted": "Ei aloitettu",
+      "operation": "Tehtävä",
+      "plannedUpdateFailed": "Suunniteltua ajoa ei voitu päivittää. Yritä uudelleen.",
+      "progress": "Edistyminen",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projektin ajot",
+      "rankCheck": "Sijoitustarkistus",
+      "rankCheckApi": "API-sijoitustarkistus",
+      "rankCheckManual": "Manuaalinen sijoitustarkistus",
+      "rankCheckRetry": "Sijoitustarkistuksen uusinta",
+      "rankCheckScheduled": "Ajastettu sijoitustarkistus",
+      "scope": "Laajuus",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console -tuonti",
+      "started": "Aloitettu",
+      "status": "Tila",
+      "statusLegend": "Tilojen merkitykset",
+      "submitted": "Lähetetty",
+      "targets": "Kohteet",
+      "type": "Tyyppi",
+      "unit": "Yksikkö",
+      "updatingPlannedRun": "Päivitetään suunniteltua ajoa",
+      "keywordCount": "{count, plural, one {# avainsana} other {# avainsanaa}}",
+      "reviewIssue": "Tarkista ongelma",
+      "reviewUsage": "Tarkista budjetti ja käyttö",
+      "usageUnconfirmed": "Käyttö vaatii vahvistuksen",
+      "connectProvider": "Yhdistä sopiva palveluntarjoaja",
+      "providerUnavailable": "Palveluntarjoaja ei ole käytettävissä",
+      "workerUnavailable": "Taustaprosessi ei ole käytettävissä",
+      "marketPaused": "Markkina on keskeytetty",
+      "noActiveKeywords": "Ei aktiivisia avainsanoja",
+      "reviewBlocker": "Tarkista, mikä estää tämän ajon",
+      "targetProgress": "{completed, number} / {total, plural, one {# kohde} other {# kohdetta}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# vahvistettu päivä} other {# vahvistettua päivää}}",
+      "aiTrackingRun": "Prompt Tracker -mittaus",
+      "sampleCount": "Näytteitä: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# näyte} other {# näytettä}}",
+      "costUnknown": "Kustannusta ei ole vahvistettu",
+      "knownCost": "Tiedossa oleva kustannus {cost} + vahvistamaton",
+      "actualCost": "Kustannus {cost}",
+      "planRequired": "Estetty: paketti vaaditaan",
+      "verifyProvider": "Estetty: vahvista palveluntarjoaja",
+      "blockReason": "Estetty: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Toiminnot: {title}",
+      "deleteRun": "Poista ajo",
+      "plannedUpdateFailed": "Suunniteltua ajoa ei voitu päivittää. Yritä uudelleen.",
+      "runNow": "Aja nyt",
+      "skipOnce": "Ohita kerran",
+      "viewDetails": "Näytä tiedot"
+    },
+    "timeline": {
+      "all": "Kaikki",
+      "active": "Käynnissä",
+      "upcoming": "Odottaa käynnistystä",
+      "history": "Historia",
+      "sections": "Ajojen aikajana",
+      "activeHint": "Aikaisimmin aloitetut ensin",
+      "upcomingHint": "Aikaisimmat ensin.",
+      "historyHint": "Viimeksi valmistuneet ensin",
+      "noActiveKeywords": "Ei aktiivisia avainsanoja",
+      "when": "Ajankohta",
+      "finishedAt": "Valmistunut",
+      "plannedFor": "Suunniteltu",
+      "retryFrom": "Uusinta alkaen",
+      "readyFrom": "Valmis alkaen",
+      "parallelWorkers": "Taustaprosessit voivat toimia rinnakkain.",
+      "oldestFirst": "Vanhimmat ensin",
+      "newestFirst": "Uusimmat ensin",
+      "waiting": "Odottaa käynnistystä",
+      "waitingHint": "Odottavat ajot. Päivämäärät näytetään sellaisina kuin ne on tallennettu.",
+      "due": "Aloitusaika mennyt",
+      "dueHint": "Odottavat ajot, joiden tallennettu aloitus- tai uusinta-aika on mennyt.",
+      "later": "Ajastettu myöhemmäksi",
+      "laterHint": "Odottaa tulevaa ajastettua aikaa.",
+      "pastFailuresHint": "Aiemmat ajot, jotka päättyivät ongelmaan. Nämä eivät ole tällä hetkellä odottavia ajoja.",
+      "attention": "Vaatii huomiota",
+      "pastScheduled": "Ajastettu aika mennyt",
+      "pastScheduledDays": "Ei aloitettu · {count, plural, one {# päivä myöhässä ajastetusta ajasta} other {# päivää myöhässä ajastetusta ajasta}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Suunniteltu",
+        "description": "AI-mittaus odottaa käynnistystä."
+      },
+      "running": {
+        "label": "Käynnissä",
+        "description": "AI-mittauksen näytteitä käsitellään."
+      },
+      "completed": {
+        "label": "Valmis",
+        "description": "AI-mittaus valmistui."
+      },
+      "partial": {
+        "label": "Osittainen",
+        "description": "Vain osa AI-mittauksesta valmistui onnistuneesti."
+      },
+      "blocked": {
+        "label": "Estetty",
+        "description": "AI-mittausta ei voitu jatkaa."
+      },
+      "failed": {
+        "label": "Epäonnistui",
+        "description": "AI-mittaus epäonnistui."
+      },
+      "cancelled": {
+        "label": "Peruutettu",
+        "description": "AI-mittaus peruttiin."
+      },
+      "skipped": {
+        "label": "Ohitettu",
+        "description": "AI-mittaus ohitettiin. Tarkista syy."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kuluraja ylittyi",
+        "description": "AI-mittaus ohitettiin, koska sen kuluraja ylittyi."
+      },
+      "status_unavailable": {
+        "label": "Tila ei ole saatavilla",
+        "description": "AI-mittauksen tilaa ei voitu tunnistaa."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker -tulokset",
+      "back": "Takaisin Ajoihin",
+      "next": "Seuraavat näytteet",
+      "empty": "Tästä ajosta ei säilytetty näytteitä.",
+      "answer": "Säilytetty vastaus",
+      "citations": "Viitatut sivut",
+      "observed": "Havaittu",
+      "model": "Malli",
+      "measurement": "Mittaus",
+      "measurements": {
+        "answer_present": "Vastaus saatavilla",
+        "aio_not_present": "AI Overview puuttuu",
+        "partial": "Osittainen tulos",
+        "unavailable": "Ei saatavilla",
+        "failed": "Epäonnistui",
+        "unknown": "Tuntematon"
+      }
+    },
+    "summary": {
+      "title": "Tarkistuksen yhteenveto",
+      "withdrawn": "Tämä yhteenveto on peruttu.",
+      "down": "Laskenut",
+      "up": "Noussut",
+      "failed": "Epäonnistui",
+      "under_review": "Tarkistettavana",
+      "quiet": "Ennallaan / uusi",
+      "unavailable": "Tarkistus ei saatavilla",
+      "openRuns": "Avaa Ajot-sivulla",
+      "thresholds": "Top {topN}; muutos {positionMove}+ sijoitusta",
+      "version": "Yhteenvedon versio {version}",
+      "keyword": "Avainsana",
+      "market": "Markkina",
+      "positions": "Edellinen → nykyinen",
+      "incident": "{count, plural, one {# liitetty tapaus} other {# liitettyä tapausta}}",
+      "run": "Ajo {run}",
+      "classification": "Luokitus lukuhetkellä: {classification}",
+      "noResult": "Ei tulosta"
+    }
+  }
+}

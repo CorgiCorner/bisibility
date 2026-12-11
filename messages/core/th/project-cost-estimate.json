@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "ไม่มีข้อมูลการใช้งาน",
+      "headerUsageUnknown": "ไม่ทราบการใช้งาน",
+      "headerCapTooltip": "เปิดหน้า \"การใช้งาน\" เพื่อดูขีดจำกัดและรายละเอียดของผู้ให้บริการ",
+      "headerNoCap": "ยังไม่ได้ตั้งงบประมาณ · ตั้งงบประมาณ",
+      "headerNoCapAria": "ยังไม่ได้ตั้งงบประมาณ ตั้งงบประมาณ",
+      "headerUsed": "ใช้แล้ว {percent}%",
+      "headerAtLeastUsed": "ใช้แล้วอย่างน้อย {percent}%",
+      "headerUnderOne": "ใช้แล้วน้อยกว่า 1%",
+      "headerAtLeastUnderOne": "มีการใช้งานอย่างน้อยบางส่วน",
+      "headerExceeded": "เกินงบประมาณ",
+      "headerUsageAria": "การใช้งบประมาณ: {status} ดูรายละเอียด",
+      "headerNoLimit": "ไม่จำกัด",
+      "headerWarning": "คำเตือนงบประมาณ",
+      "headerDetailsTitle": "ค่าใช้จ่ายของโปรเจกต์",
+      "headerCredits": "เครดิต",
+      "headerOwnKeys": "คีย์ของคุณ",
+      "headerProject": "งบประมาณโปรเจกต์",
+      "headerPartialDetail": "การใช้งานบางส่วนยังไม่ได้รับการยืนยัน",
+      "headerReviewRequired": "ต้องตรวจสอบการใช้งาน"
+    },
+    "status": {
+      "unavailable": "ไม่สามารถประมาณการค่าใช้จ่ายได้",
+      "retry": "ลองอีกครั้ง",
+      "updating": "กำลังอัปเดตประมาณการ..."
+    },
+    "spendInfo": {
+      "aria": "เกี่ยวกับค่าใช้จ่ายผู้ให้บริการ",
+      "description": "ขีดจำกัดรายเดือนของผู้ให้บริการและการใช้งานปัจจุบัน",
+      "session": "{spent} ในเซสชันนี้",
+      "details": "รายละเอียด",
+      "setBudget": "ตั้งงบประมาณ"
+    }
+  }
+}

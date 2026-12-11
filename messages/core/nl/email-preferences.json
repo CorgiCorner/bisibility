@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-mailvoorkeuren"
+    },
+    "page": {
+      "back": "Terug naar bisibility",
+      "docsLink": "Kom je er niet uit? Lees de documentatie",
+      "invalidDescription": "De link kon niet worden geverifieerd. Beantwoord de e-mail, dan werken we de voorkeur voor je bij.",
+      "invalidTitle": "Deze afmeldlink is ongeldig",
+      "kicker": "E-MAILVOORKEUREN",
+      "successDescription": "We sturen je geen opvolgmails na de welkomstmail en geen andere marketing-e-mails. Account- en serviceberichten blijven ongewijzigd.",
+      "successTitle": "Je bent afgemeld",
+      "validDescription": "Je ontvangt geen korte berichten van de oprichter en geen andere marketing-e-mails meer. Account- en serviceberichten blijf je wel ontvangen.",
+      "validTitle": "Korte berichten van de oprichter stoppen?",
+      "notificationTitle": "Deze project-e-mails stoppen?",
+      "notificationDescription": "Je ontvangt dit type e-mail voor dit project niet meer. Andere e-mailvoorkeuren blijven ongewijzigd.",
+      "notificationSuccess": "Je ontvangt dit type e-mail voor dit project niet meer."
+    },
+    "button": {
+      "error": "We konden je voorkeur niet bijwerken. Probeer het opnieuw.",
+      "idle": "Afmelden",
+      "pending": "Bijwerken..."
+    }
+  }
+}

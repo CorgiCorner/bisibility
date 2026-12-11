@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Kõik käivitused",
+      "alphabeticalByKeyword": "Märksõna järgi tähestikuliselt.",
+      "alphabetical": "Tähestikuliselt",
+      "allTargets": "Kõik",
+      "api": "API",
+      "archived": "Arhiveeritud",
+      "cancel": "Tühista",
+      "cancelling": "Tühistamine",
+      "cancelRun": "Tühista käivitus",
+      "copyParentRunId": "Kopeeri ülemkäivituse ID",
+      "copyRunId": "Kopeeri käivituse ID {id}",
+      "cost": "Kulu",
+      "duration": "Kestus",
+      "emptyDescription": "Käivitused ilmuvad siia, kui käivitus algab – käsitsi, ajakava järgi või API kaudu.",
+      "emptyTitle": "Käivitusi veel pole",
+      "firstCheck": "Esimene kontroll {relative}",
+      "firstCheckIn": "Esimene kontroll",
+      "filterTargets": "Filtreeri sihtobjekte",
+      "from": "alates",
+      "history": "Ajalugu",
+      "inProgress": "Käimas",
+      "keepRun": "Jäta käivitus alles",
+      "keyword": "Märksõna",
+      "launchedBy": "Käivitaja",
+      "loadMore": "Laadi veel",
+      "loadTwentyMore": "Laadi veel 20",
+      "loadingTargets": "Rohkem sihtobjekte ei õnnestunud laadida. Proovi uuesti.",
+      "manualRun": "Käsitsi käivitus",
+      "manageSchedules": "Halda ajakavasid",
+      "newRunsWhileReading": "{count, plural, one {Lugemise ajal algas # käivitus} other {Lugemise ajal algas # käivitust}}",
+      "newestFirst": "Uusimad eespool",
+      "newestFirstActive": "Uusimad eespool, kuni see käivitus on aktiivne.",
+      "nextCheck": "Järgmine kontroll {relative}",
+      "nextSevenDays": "Järgmised 7 päeva · lähimad eespool",
+      "noScheduledRuns": "Järgmise 7 päeva jooksul pole ajastatud käivitusi.",
+      "notStarted": "Pole alanud",
+      "nothingBilled": "tasu ei võetud",
+      "nothingSent": "Midagi ei saadetud.",
+      "planned": "Planeeritud",
+      "plannedRun": "Planeeritud käivitus",
+      "plannedRunCount": "{count, plural, one {# planeeritud käivitus} other {# planeeritud käivitust}}",
+      "progress": "Edenemine",
+      "progressAria": "Käivituse edenemine: {progress}",
+      "provider": "Teenusepakkuja",
+      "aTeamMember": "meeskonnaliige",
+      "durationMinutes": "{count, plural, one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} one {{minutes, number} min {seconds, number} s} other {{minutes, number} min {seconds, number} s}}} one {# h {minutes, number} min {seconds, number} s} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# märksõna} other {# märksõna}} · {targets, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# märksõna} other {# märksõna}} / {targets, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "relative": {
+        "days": "{count, number} p pärast",
+        "dueNow": "kohe",
+        "hours": "{count, number} h pärast",
+        "minutes": "{count, number} min pärast",
+        "notScheduled": "Ajastamata",
+        "shortDays": "{count, number} p",
+        "shortHours": "{count, number} h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Kõik jälgitavad märksõnad",
+        "filter": "Filtreeritud märksõnad",
+        "legacy_schedule": "Ajastatud märksõnad",
+        "rerun": "Uuesti käivitatud valik",
+        "retry_failed": "Ebaõnnestunud kontrolliga sihtobjektid",
+        "scheduled_due": "Ajakava järgi käivituvad sihtobjektid",
+        "selected": "Valitud märksõnad",
+        "single": "Üks märksõna"
+      },
+      "remaining": "Jäänud",
+      "retry": "Proovi uuesti",
+      "retryDeferred": "Proovi {count, number} {count, plural, one {edasilükatud sihtobjekti} other {edasilükatud sihtobjekti}} uuesti",
+      "retryFailed": "Proovi {count, number} {count, plural, one {ebaõnnestunud sihtobjekti} other {ebaõnnestunud sihtobjekti}} uuesti",
+      "retryRun": "Proovi käivitust uuesti",
+      "retryNow": "Proovi kohe uuesti",
+      "run": "Käivitus",
+      "runCount": "{count, plural, one {# käivitus} other {# käivitust}}",
+      "runCounters": "Käivituse loendurid",
+      "runInProgress": "Käivitus on käimas",
+      "runNotices": "Käivituse teated",
+      "runOptions": "Käivituse valikud",
+      "runScope": "Käivituse ulatus",
+      "runTargetFilters": "Filtreeri sihtobjekte",
+      "runTargets": "Selle käivituse sihtobjektid",
+      "runs": "Käivitused",
+      "runsCouldNotLoad": "Käivitusi ei õnnestunud laadida. Proovi uuesti.",
+      "runsRefreshFailed": "Lõpetatud käivitusi ei õnnestunud värskendada. Proovi uuesti.",
+      "scheduled": "Ajastatud",
+      "scheduleActor": "Ajakava",
+      "scheduledRun": "Ajastatud käivitus",
+      "selection": "Valik",
+      "show": "Näita",
+      "showingMore": "Kuvatakse {count, number} – saadaval on rohkem",
+      "skipOnce": "Jäta üks kord vahele",
+      "skipped": "Vahele jäetud",
+      "startRun": "Käivita kohe",
+      "started": "Alanud",
+      "status": "Olek",
+      "target": "{count, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "targets": "{count, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "targetsInRun": "Selle käivituse sihtobjektid",
+      "unavailable": "-",
+      "unknownDate": "teadmata kuupäev",
+      "updateFailed": "Käivitust ei õnnestunud uuendada. Proovi uuesti.",
+      "you": "Sina",
+      "actions": {
+        "editBudget": "Muuda eelarvet",
+        "connectionSettings": "Ühenduse seaded",
+        "workerStatus": "Taustaprotsessi olek",
+        "reviewUsage": "Vaata kasutus üle"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Sel kuul (UTC) teatatud teenusepakkuja kulu: {spent}. Projekti kuueelarve limiit: {cap}. } other {}}Praeguste limiitide ja lahendamata arvestuse nägemiseks vaata kasutus üle.",
+        "budgetReached": "Eelarve on täis",
+        "guidance": "Blokeeritud käivituse juhised",
+        "keywordArchived": "Märksõna arhiveeritud",
+        "keywordArchivedDescription": "See märksõna arhiveeriti enne kontrolli algust, seega peatati see enne, kui see midagi maksma läks.",
+        "locationLanguageUnavailable": "Kataloogist puuduv keele ja asukoha paar",
+        "marketInactive": "Turg pole aktiivne",
+        "marketInactiveDescription": "Selle märksõna turg on peatatud, seega peatati kontroll enne, kui see midagi maksma läks.",
+        "noProvider": "Töötavat teenusepakkujat pole",
+        "noProviderDescription": "Selle käivituse alustamiseks vaata jaotises „Teenusepakkujad“ valitud andmeallikas üle.",
+        "providerUnavailable": "Teenusepakkuja pole saadaval",
+        "providerUnavailableDescription": "Teenusepakkuja pole praegu kättesaadav. Käivitus algab ise, kui ühendus taastub.",
+        "targetPaused": "Peatatud sihtobjekt – kontrollid jätkuvad, kui selle uuesti aktiveerid",
+        "waiting": "Ootab alustamist",
+        "waitingDescription": "Vaata üle, mis takistab selle käivituse alustamist.",
+        "workerCloudDescription": "Taustaprotsess pole praegu kättesaadav. Käivitus algab ise, kui ühendus taastub.",
+        "workerSelfHostDescription": "Taustaprotsess ei tööta. Taaskäivita see ja käivitus algab ise.",
+        "workerWaiting": "Taustaprotsessi ootamine",
+        "reviewUsage": "Vaata eelarve ja kasutus üle",
+        "reviewUsageDescription": "See käivitus on blokeeritud. Enne uuesti proovimist vaata üle kasutus ja lahendamata arvestus. Igakuine lähtestamine ei pruugi probleemi lahendada.",
+        "usageUnconfirmed": "Kasutus vajab kinnitamist",
+        "usageUnconfirmedDescription": "Varasemat kasutust pole kinnitatud. Enne uuesti proovimist vaata kasutus üle.",
+        "planRequired": "Blokeeritud: pakett on nõutav",
+        "verifyProvider": "Blokeeritud: kinnita teenusepakkuja",
+        "reason": "Blokeeritud: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Tühistamine mõjutab ainult seda käivitust. See ei muuda ajakava ega eemalda lõpetatud tulemusi.",
+        "completedKept": "Kontrollitud sihtobjektid ja nende tulemused jäävad alles.",
+        "outcome": "Tühistamise tulemus",
+        "providerFinishes": "Teenusepakkuja viib talle juba saadetud sihtobjektide kontrollid lõpule ja nende eest võetakse tasu.",
+        "stateLine": "{count, plural, one {Teenusepakkujal võib veel olla pooleli # sihtobjekti kontroll.} other {Teenusepakkujal võib veel olla pooleli # sihtobjekti kontroll.}}",
+        "title": "Kas tühistada see käivitus?",
+        "unsentStop": "Saatmata sihtobjektide kontroll peatub kohe."
+      },
+      "counters": {
+        "cancelledNote": "peatati enne saatmist",
+        "completedNote": "kontrolli lõpetatud",
+        "deferredNote": "proovitakse uuesti järgmisel käivitusel",
+        "failedNote": "positsiooni ei salvestatud",
+        "notTerminal": "ootel või käimas",
+        "skippedBeforeStart": "{count, plural, one {# jäeti enne algust vahele} other {# jäeti enne algust vahele}}",
+        "showReviewTargets": "{count, plural, one {Näita # ülevaatust vajavat sihtobjekti} other {Näita # ülevaatust vajavat sihtobjekti}}",
+        "unconfirmedTargets": "{count, plural, one {# kinnitamata sihtobjekt} other {# kinnitamata sihtobjekti}}",
+        "checkedRanked": "{checked, number} kontrollitud, {ranked, number} positsiooniga"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Eelarve sai täis enne, kui selle kontrolli hind määrati.",
+          "label": "Eelarve on täis"
+        },
+        "budget_missing": {
+          "detail": "Selle projekti jaoks pole kuueelarvet seadistatud.",
+          "label": "Eelarve puudub"
+        },
+        "credentials_unavailable": {
+          "detail": "Selle kontrolli teenusepakkuja juurdepääsuandmed pole saadaval.",
+          "label": "Juurdepääsuandmed pole saadaval"
+        },
+        "credits_exhausted": {
+          "detail": "Maksesaldo sai enne selle kontrolli käivitumist otsa.",
+          "label": "Krediidid otsas"
+        },
+        "dispatcher_disabled": {
+          "detail": "Positsioonikontrollide dispetšer on selles paigalduses välja lülitatud.",
+          "label": "Dispetšer väljas"
+        },
+        "keyword_archived": {
+          "detail": "Märksõna arhiveeriti enne, kui see kontroll jõudis alata.",
+          "label": "Märksõna arhiveeritud"
+        },
+        "market_inactive": {
+          "detail": "Selle märksõna turg pole enam aktiivne.",
+          "label": "Turg pole aktiivne"
+        },
+        "migration_hold": {
+          "detail": "Kontrollid on peatatud, kuni projektil kehtib migratsioonipeatus.",
+          "label": "Migratsioonipeatus"
+        },
+        "no_provider": {
+          "detail": "Selle kontrolli jaoks polnud teenusepakkujat saadaval.",
+          "label": "Teenusepakkuja puudub"
+        },
+        "openIntegrations": "Ava teenusepakkujad",
+        "primary_provider_not_dataforseo": {
+          "detail": "Ajastatud järjekorras olevad kontrollid käivituvad ainult siis, kui DataForSEO on peamine teenusepakkuja.",
+          "label": "Järjekorras kontrollid vajavad DataForSEO-d"
+        },
+        "project_ineligible": {
+          "detail": "See projekt ei sobi ajastatud positsioonikontrollideks.",
+          "label": "Projekt ei saa kontrolle käivitada"
+        },
+        "provider_account_blocked": {
+          "detail": "Seda kontrolli ei saadetud, sest teenusepakkuja konto vajab tähelepanu.",
+          "label": "Teenusepakkuja konto vajab tähelepanu"
+        },
+        "project_read_only": {
+          "detail": "See projekt on kirjutuskaitstud, seega lükati kontroll edasi.",
+          "label": "Projekt on kirjutuskaitstud"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Ajastatud DataForSEO kontrollid on selles paigalduses välja lülitatud.",
+          "label": "Ajastatud kontrollid väljas"
+        },
+        "queued_submission_disabled": {
+          "detail": "Positsioonikontrollide järjekorda esitamine on praeguses ajastaja režiimis välja lülitatud.",
+          "label": "Esitamine välja lülitatud"
+        },
+        "quote_unavailable": {
+          "detail": "Teenusepakkuja hind polnud saadaval. Seda sihtobjekti proovitakse järgmisel käivitusel uuesti kontrollida.",
+          "label": "Hind pole saadaval"
+        },
+        "rate_limited": {
+          "detail": "Teenusepakkuja päringupiirang lükkas selle kontrolli edasi järgmisele käivitusele.",
+          "label": "Päringupiirang"
+        },
+        "reviewBudget": "Vaata eelarve üle",
+        "schedule_ineligible": {
+          "detail": "Selle märksõna ajakava ei luba enam automaatset kontrolli.",
+          "label": "Ajakava pole automaatne"
+        },
+        "unknown": {
+          "detail": "See kontroll lükati edasi ja seda proovitakse järgmisel käivitusel uuesti.",
+          "label": "Edasi lükatud"
+        },
+        "usage_unconfirmed": {
+          "detail": "Teenusepakkuja kasutus pole täielikult kinnitatud, seega lükati see kontroll edasi.",
+          "label": "Kasutus kinnitamata"
+        }
+      },
+      "facts": {
+        "actual": "tegelik",
+        "blockedSince": "Blokeeritud alates",
+        "chosenAtLaunch": "valitakse käivitamisel",
+        "cost": "Kulu",
+        "deferredBeforeProvider": "lükati edasi enne teenusepakkuja valimist",
+        "elapsed": "Kulunud aeg",
+        "estimated": "Hinnanguline kulu",
+        "estimate": "hinnang",
+        "estimateWithCost": "hinnang {cost}",
+        "finished": "Lõppes {time}",
+        "firstCheck": "Esimene kontroll",
+        "noRateYet": "hinda veel pole",
+        "notChosen": "valimata",
+        "notChosenYet": "veel valimata",
+        "notFinished": "Pole lõppenud",
+        "nothingBilled": "tasu ei võetud",
+        "scheduledOccurrence": "ajastatud kord",
+        "selection": "Valik",
+        "setWhenPlanned": "määratakse planeerimisel",
+        "spreadAcrossDay": "jaotatud päeva peale",
+        "spreadAcrossInterval": "jaotatud intervalli peale",
+        "spent": "Seni kulutatud",
+        "started": "Algas {time}",
+        "startsAtScheduledTime": "algab ajastatud ajal",
+        "startsIn": "Algab",
+        "startsWithinMinutes": "algab {count, number} min jooksul pärast ajastatud aega",
+        "waitingToStart": "Ootab alustamist",
+        "waitingForWorker": "Ootab taustaprotsessi",
+        "executedBy": "Täitnud teenusepakkuja"
+      },
+      "filters": {
+        "all": "Kõik",
+        "targets": "{count, plural, one {# sihtobjekt} other {# sihtobjekti}}"
+      },
+      "notices": {
+        "budgetReached": "Sihtmärgid on peatatud, sest eelarve sai täis.",
+        "checksRunning": "Positsioonikontrollid on käimas.",
+        "dismiss": "Sulge",
+        "dismissAria": "Sulge see teade",
+        "editBudget": "Muuda eelarvet",
+        "failedTargets": "{count, plural, one {Viimase 24 tunni jooksul ebaõnnestus kontroll # sihtobjekti puhul.} other {Viimase 24 tunni jooksul ebaõnnestusid kontrollid # sihtobjekti puhul.}}",
+        "keywordDetail": "Positsiooniandmed ilmuvad pärast käimasolevate kontrollide lõppu.",
+        "resume": "Sihtobjektide kontrollimise jätkamiseks muuda eelarvet.",
+        "retry": "Proovi uuesti",
+        "retryAria": "Korda sihtobjektide ebaõnnestunud kontrolle",
+        "viewRuns": "Vaata käivitusi"
+      },
+      "plannedSection": {
+        "budgetReached": "Sihtmärgid on peatatud, sest eelarve sai täis.",
+        "editBudget": "Muuda eelarvet",
+        "runNow": "Käivita kohe",
+        "running": "Käimas",
+        "scheduled": "Ajastatud"
+      },
+      "summary": {
+        "matched": "Valitud sihtobjekte, mille kontrolli alustati: {started, number} / {total, number}",
+        "processed": "Töödeldud sihtobjekte: {processed, number} / {total, number}",
+        "selected": "{count, plural, one {# sihtobjekt valitud} other {# sihtobjekti valitud}}",
+        "skippedBy": "Vahele jättis {name} ({date})",
+        "skippedExplanation": "Vahele jäetud sihtobjekte teenusepakkujale ei saadeta ja nende eest tasu ei võeta.",
+        "resultNotConfirmed": "Tulemus kinnitamata",
+        "viewCheckLog": "Vaata kontrollide logi",
+        "unconfirmedPosition": "Mõjutatud kontrollide kohta ei salvestatud kinnitatud positsiooni. Uue positsiooni leidmiseks oleks vaja eraldi kontrolli.",
+        "unconfirmedResults": "{count, plural, one {Me ei saanud ühe kontrolli puhul teenusepakkuja tulemust kinnitada. Topeltkasutuse vältimiseks kontrolli uuesti ei proovitud.} other {Me ei saanud mitme kontrolli puhul teenusepakkuja tulemusi kinnitada. Topeltkasutuse vältimiseks neid kontrolle uuesti ei proovitud.}}"
+      },
+      "table": {
+        "actual": "tegelik",
+        "archived": "Arhiveeritud",
+        "cost": "Kulu",
+        "device": "Seade",
+        "keyword": "Märksõna",
+        "market": "Turg",
+        "next": "Järgmine",
+        "perRun": "käivituse kohta",
+        "position": "Positsioon",
+        "progress": "Edenemine",
+        "progressValue": "Sihtobjektid: {processed, number} / {total, number}",
+        "run": "Käivitus",
+        "scheduledBy": "Vahele jättis {name} · ei saadetud",
+        "selection": "Valik",
+        "started": "Alanud",
+        "status": "Olek"
+      },
+      "targetPresentation": {
+        "note": "Märkus",
+        "providerAuth": "Teenusepakkuja juurdepääsuandmed tuleb uuesti ühendada.",
+        "providerBilling": "Teenusepakkuja kontole on enne selle kontrolli käivitamist vaja raha lisada.",
+        "providerRateLimited": "Teenusepakkuja on ajutiselt päringupiirangu all.",
+        "providerRestricted": "Teenusepakkuja on selle konto kasutamist piiranud.",
+        "providerTransient": "Teenusepakkuja pole ajutiselt saadaval.",
+        "providerUnknown": "Teenusepakkuja ei suutnud seda kontrolli lõpetada.",
+        "skippedBeforeStart": "Jäeti enne algust vahele",
+        "sendUnconfirmed": "Topeltkasutuse vältimiseks uuesti ei proovita.",
+        "stoppedAfterStart": "Peatati pärast algust",
+        "providerCapacityUnavailable": "Selle teenusepakkuja kontrollid pole ajutiselt saadaval. Sinult tasu ei võetud. Proovi hiljem uuesti või ühenda oma teenusepakkuja võtmed.",
+        "costNotRecorded": "Kulu pole salvestatud",
+        "scheduleChanged": "Ajakava muutus. Tühistati enne algust.",
+        "organicDepthNotCovered": "Tagastatud orgaanilised tulemused ei katnud soovitud sügavust, seega ei saanud positsiooni ega selle puudumist tuvastada.",
+        "waiting": "Ootel",
+        "notInTop": "Pole top {depth, number} hulgas",
+        "fallback": "{failed} ebaõnnestus ({detail}), lõpetati teenusepakkujaga {completed}",
+        "coverageUnknown": "Katvus teadmata"
+      },
+      "operations": "Toimingud",
+      "usageNotRecorded": "Pole salvestatud",
+      "estimatedOperations": "hinnang {count}",
+      "needsReview": "Vajab ülevaatust",
+      "retryReview": {
+        "title": "Vaata edasilükatud kontrollid üle",
+        "cancel": "Tühista",
+        "confirm": "Proovi neid kontrolle uuesti",
+        "warning": "Iga uus katse on uus tasuline katse ja sõltub teenusepakkuja konto praegusest olekust. Blokeeritud ühenduse korral võidakse kontroll uuesti edasi lükata.",
+        "targets": "{count, plural, one {# kontroll uuesti proovimiseks} other {# kontrolli uuesti proovimiseks}}",
+        "loadFailed": "Kontrolle ei õnnestunud laadida. Sulge see aken ja proovi uuesti.",
+        "desktop": "Lauaarvuti",
+        "mobile": "Mobiil"
+      },
+      "verifyConnection": "Kinnita oma {provider} ühendus",
+      "connectionVerified": "Ühendus kinnitatud. Need kontrollid jäävad edasilükatuks. Järgmine ajastatud käivitus saab seda ühendust kasutada.",
+      "sealedAccountPaused": "Heakskiidetud teenusepakkuja on peatatud. Alusta uut käivitust, et enne uue katse eest maksmist värske kuluhinnang üle vaadata.",
+      "startNewRun": "Alusta uut käivitust",
+      "accountBlock": {
+        "provider_billing": "{provider}: ei saadetud, sest arveldus või maht vajab tähelepanu.",
+        "provider_auth": "{provider}: ei saadetud, sest juurdepääsuandmed lükati tagasi.",
+        "provider_account_restricted": "{provider}: ei saadetud, sest juurdepääsu on piiratud.",
+        "not_verified": "{provider}: ei saadetud, sest konto pole kinnitatud.",
+        "accounting_review": "{provider}: ei saadetud, ootab arvestuse ülevaatust."
+      },
+      "retryLinks": "Seotud käivitused",
+      "retryOf": "Käivituse {id} kordus",
+      "retriedIn": "Korrati käivituses {id}"
+    }
+  }
+}

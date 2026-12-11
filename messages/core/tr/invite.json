@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Daveti kabul et",
+    "alreadyUsed": "Bu davet zaten kullanıldı",
+    "alreadyUsedBody": "Davet kabul edildi veya daha yeni bir davetle değiştirildi.",
+    "expires": "Bitiş",
+    "expired": "Bu davetin süresi doldu",
+    "expiredBody": "Yeni bir davet için proje yöneticisine başvurun.",
+    "goToSignIn": "Oturum açma sayfasına git",
+    "invalid": "Davet bulunamadı",
+    "invalidBody": "Bağlantıyı kontrol edin veya gönderenden daveti yeniden göndermesini isteyin.",
+    "invitedEmail": "Davet edilen e-posta",
+    "join": "{project} projesine katıl",
+    "metadataDescription": "Bir bisibility proje davetini kabul edin.",
+    "mismatchedAccount": "{current} olarak oturum açtınız. Bu daveti kabul etmek için {invited} olarak oturum açın.",
+    "oneTimeCodeSent": "<address>{email}</address> adresine tek kullanımlık bir kod gönderdik.",
+    "role": "Rol",
+    "roles": {
+      "admin": "Yönetici",
+      "member": "Düzenleyici",
+      "viewer": "Görüntüleyici"
+    },
+    "sendSignInCode": "Oturum açma kodu gönder",
+    "signInCode": "Oturum açma kodu",
+    "signOut": "Oturumu kapat",
+    "teamInvite": "Ekip daveti",
+    "validEmail": "Geçerli bir e-posta adresi girin.",
+    "verifyAndReturn": "Doğrula ve davete dön",
+    "verifyCode": "6 haneli kodu girin.",
+    "verifyFailed": "Bir sorun oluştu. Yeniden deneyin.",
+    "capacityReached": "Bu hesap başka bir ekip üyesi ekleyemez. Proje sahibinden planını gözden geçirmesini isteyin."
+  }
+}

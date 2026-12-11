@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Αφού επιβεβαιώσεις",
+      "cancel": "Ακύρωση",
+      "competitorHistory": "Τα παλιά αποτελέσματα ανταγωνιστών αφορούν τον παλιό τομέα· οι νέοι έλεγχοι συγκρίνουν με τον νέο.",
+      "confirmationFirst": "Άφησε την επιβεβαίωση κενή για να οριστεί το πρώτο domain",
+      "confirmationFirstError": "Άφησε την επιβεβαίωση κενή για να οριστεί το πρώτο domain αυτού του έργου.",
+      "confirmationMustMatch": "Η επιβεβαίωση πρέπει να ταιριάζει με το {domain}.",
+      "confirmationWithDomain": "Πληκτρολόγησε το {domain} για επιβεβαίωση",
+      "confirm": "Επιβεβαίωση αλλαγής domain",
+      "confirming": "Γίνεται επιβεβαίωση",
+      "description": "Αλλάζει τον τομέα που παρακολουθεί αυτό το έργο στους νέους ελέγχους.",
+      "error": "Δεν ήταν δυνατή η αλλαγή του domain.",
+      "futureChecks": "Οι παλιοί έλεγχοι μένουν ως έχουν. Οι νέοι εντοπίζουν τον νέο τομέα και τους υποτομείς του.",
+      "newDomain": "Νέο domain",
+      "title": "Επιβεβαίωση νέου domain για το έργο",
+      "recommendNewProjectTitle": "Καλύτερο για έργα χωρίς δεδομένα ακόμα",
+      "recommendNewProjectBody": "Εάν το έργο έχει ήδη ιστορικό, δημιουργήστε νέο έργο για να μην αναμειχθούν τα δεδομένα.",
+      "createNewProject": "Δημιουργία νέου έργου",
+      "learnMoreDocs": "Πώς η αλλαγή τομέα επηρεάζει το ιστορικό"
+    },
+    "projectDetails": {
+      "changeDomain": "Αλλαγή domain",
+      "copyProjectId": "Αντιγραφή ID έργου",
+      "description": "Όνομα, domain και ID για αυτό το έργο.",
+      "domain": "Domain",
+      "domainHelp": "Ένας έλεγχος μετρά ένα αποτέλεσμα ως δικό σου όταν αυτό το domain εμφανίζεται σε αυτό. Η αλλαγή του απαιτεί επιβεβαίωση.",
+      "name": "Όνομα έργου",
+      "nameRequired": "Καταχώρισε ένα όνομα έργου.",
+      "nameTooLong": "Τα ονόματα έργων μπορούν να έχουν το πολύ 120 χαρακτήρες.",
+      "projectId": "ID έργου",
+      "saveError": "Δεν ήταν δυνατή η αποθήκευση των στοιχείων του έργου.",
+      "title": "Στοιχεία έργου"
+    },
+    "validation": {
+      "confirmationTooLong": "Η επιβεβαίωση μπορεί να έχει το πολύ 253 χαρακτήρες.",
+      "domainTooLong": "Τα domains μπορούν να έχουν το πολύ 253 χαρακτήρες.",
+      "invalidDomain": "Καταχώρισε ένα domain όπως το example.com."
+    },
+    "domainVerification": {
+      "title": "Επαλήθευση domain",
+      "description": "Επαλήθευσε την ιδιοκτησία για να ξεκλειδώσεις λειτουργίες για το domain σου.",
+      "verifiedDns": "Επαληθεύτηκε με DNS",
+      "verifiedSearch": "Επαληθεύτηκε με Search Console",
+      "unverified": "Μη επαληθευμένο",
+      "recordHost": "Host εγγραφής TXT",
+      "recordValue": "Τιμή εγγραφής TXT",
+      "copy": "Αντιγραφή τιμής",
+      "startDns": "Χρήση DNS TXT",
+      "startSearch": "Χρήση Search Console",
+      "check": "Έλεγχος τώρα",
+      "error": "Δεν ήταν δυνατή η ενημέρωση της επαλήθευσης του domain. Δοκίμασε ξανά.",
+      "copied": "Αντιγράφηκε.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Προσθέστε την παραπάνω εγγραφή TXT στο Cloudflare DNS με την κατάσταση Proxy στο DNS only (TTL Auto) και κάντε κλικ στο Έλεγχος τώρα.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Συνδέστε μια επαληθευμένη ιδιοκτησία Google Search Console για αυτόν τον τομέα και έπειτα κάντε κλικ στο Έλεγχος τώρα.",
+      "searchConsoleConnect": "Σύνδεση Google Search Console",
+      "notFound": "Η απόδειξη ιδιοκτησίας δεν βρέθηκε ακόμη. Προσθέστε την εγγραφή ή συνδέστε το Search Console και δοκιμάστε ξανά.",
+      "recordFullHost": "Πλήρες όνομα host"
+    }
+  }
+}

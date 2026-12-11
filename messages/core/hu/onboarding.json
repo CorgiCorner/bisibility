@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "A Google-bejelentkezést egy másik bisibility-fiókkal fejezted be. Jelentkezz be újra abba a fiókba, amely a kapcsolatot indította, majd próbáld újra.",
+        "credentialsDecrypt": "A Google-bejelentkezés sikerült, de a kapcsolat mentését nem tudtuk befejezni. Vond vissza az alkalmazás hozzáférését a Google-fiókodban, és csatlakozz újra.",
+        "denied": "A Google szerint a kapcsolatot elutasították.",
+        "generic": "A Google-kapcsolat nem jött létre. Próbáld újra azzal a fiókkal, amelyhez a tulajdon tartozik.",
+        "noRefreshToken": "A Google nem adott vissza frissítő tokent. Vond vissza az alkalmazás hozzáférését, és csatlakozz újra.",
+        "stateExpired": "A bejelentkezési folyamat lejárt vagy újraindult. Próbáld újra egyszer, egyetlen lapon.",
+        "storeFailed": "A Google-bejelentkezés sikerült, de a szerverünk nem tudta befejezni a kapcsolatot. Ez a mi hibánk - próbáld újra, és jelezd, ha megismétlődik."
+      },
+      "searchConsoleSync": "A Search Console szinkronizálása nem fejeződött be. A megfigyelt adatok megjelenése eltarthat egy pillanatig. A „Szolgáltatók” részben újrapróbálhatod."
+    },
+    "firstCheck": {
+      "back": "Vissza",
+      "connect": "Csatlakoztatás",
+      "completion": {
+        "manual": "{keywords, plural, one {# kulcsszavad készen áll} other {# kulcsszavad készen áll}}. Semmi nem fut, és költség sem keletkezik, amíg te nem kéred: futtasd {objectPronoun} bármikor a <tracker>Rank Tracker</tracker>ből, vagy válts ütemezésre az <schedules>Ütemezések</schedules> között, ha automatikusan szeretnéd követni.",
+        "paused": "{keywords, plural, one {# kulcsszavad szünetel} other {# kulcsszavad szünetel}}. Ütemezett ellenőrzés nem fut, amíg az <schedules>Ütemezések</schedules> között újra nem indítod a követést. A <tracker>Rank Tracker</tracker>ből továbbra is futtathatod {objectPronoun}.",
+        "scheduled": "{keywords, plural, one {# kulcsszavad} other {# kulcsszavad}} automatikusan fut a(z) {frequency} ütemezés szerint{nextRun, select, none {} other { - következő futás: {nextRun}}}. Vagy futtasd {objectPronoun} bármikor a <tracker>Rank Tracker</tracker>ből.",
+        "it": "azt",
+        "them": "azokat"
+      },
+      "dataSource": "Adatforrás",
+      "device": {
+        "desktop": "Asztali",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Az első eredményeid készen állnak.",
+        "manual": "Minden kész. Futtasd az első ellenőrzést, amikor szeretnéd - semmi nem fut, amíg el nem indítod.",
+        "noKeywords": "Még nincs hozzáadott kulcsszó. Lépj vissza, és adj hozzá kulcsszavakat, vagy nyisd meg az alkalmazást, és add hozzá őket később.",
+        "noProvider": "A kulcsszavaid készen állnak. Válassz adatforrást, amikor ellenőrzést szeretnél futtatni.",
+        "paused": "Minden kész. Az ellenőrzések szünetelnek, amíg újra nem indítod az ütemezést.",
+        "scheduled": "Az ütemezés beállítása: {frequency}. Most mintaellenőrzést is futtathatsz."
+      },
+      "errors": {
+        "complete": "A bevezetést nem sikerült befejezni. Próbáld újra.",
+        "keyword": "A mintakulcsszót nem sikerült betölteni. Próbáld újra.",
+        "preview": "A mintaellenőrzést nem sikerült elindítani. Próbáld újra.",
+        "previewUnavailable": "Az első ellenőrzés előnézete ebben a verzióban nem érhető el.",
+        "retryKeyword": "Kulcsszó betöltésének újrapróbálása",
+        "sampleProject": "A mintaprojektek nem futtatnak valódi ellenőrzéseket.",
+        "selectKeyword": "Válassz egy kulcsszót a mintaellenőrzésekhez.",
+        "statusUnavailable": "Az ellenőrzés állapotát nem sikerült frissíteni. Az újrapróbálás automatikus. Az alkalmazást megnyithatod, amíg befejeződik.",
+        "timezone": "Az időzónát nem sikerült menteni. Próbáld újra.",
+        "unavailableKeyword": "Ez a kulcsszó már nem érhető el. Lépj vissza, és válassz kulcsszót.",
+        "waitingForProvider": "Ellenőrzés előtt válassz adatforrást."
+      },
+      "footer": {
+        "hint": "Nem kötelező: ellenőrizz most 1 kulcsszót. Az ütemezés változatlan marad.",
+        "openApp": "Alkalmazás megnyitása",
+        "queued": "Sorban",
+        "run": "Ellenőrzés futtatása",
+        "running": "{count, plural, one {# mintaellenőrzés fut} other {# mintaellenőrzés fut}}",
+        "viewDashboard": "Dashboard megtekintése",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Egyéni cron",
+        "daily": "Napi",
+        "manual": "Kézi",
+        "monthly": "Havi",
+        "paused": "Szüneteltetve",
+        "weekly": "Heti"
+      },
+      "matrix": "1 kulcsszó · {markets, plural, one {# piac} other {# piac}} · {devices} · {checks, plural, one {# ellenőrzés} other {# ellenőrzés}}",
+      "notConnected": "Nincs csatlakoztatva",
+      "queue": {
+        "completed": "{checks, plural, one {A mintaellenőrzés befejeződött} other {A mintaellenőrzések befejeződtek}}. Az automatikus ellenőrzéshez adj kulcsszavakat egy ütemezéshez.",
+        "completedWithFailures": "{checks, plural, one {A mintaellenőrzés problémával fejeződött be} other {A mintaellenőrzések problémával fejeződtek be}}. A sikertelen {checks, plural, one {ellenőrzést} other {ellenőrzéseket}} alább újrapróbálhatod.",
+        "initial": "{checks, plural, one {# ellenőrzés fut le most egyszer, hogy lásd a működését.} other {# ellenőrzés fut le most egyszer, hogy lásd a működésüket.}} Más automatikusan nem fut.",
+        "manual": "Az ellenőrzések csak akkor futnak, ha te indítod őket.",
+        "queued": "A mintaellenőrzések sorban állnak. A dashboardot megnyithatod, amíg a feldolgozó elindítja őket.",
+        "running": "A mintaellenőrzések futnak. A dashboardot megnyithatod, amíg befejeződnek.",
+        "sample": "A mintaprojektek megőrzik a szintetikus pozícióelőzményeiket."
+      },
+      "results": {
+        "checking": "Ellenőrzés...",
+        "completed": "{completed, number} / {total, number} {total, plural, one {ellenőrzés} other {ellenőrzés}} · ${cost, number, ::.0000} rögzített költség",
+        "completedUnavailable": "{completed, number} / {total, number} {total, plural, one {ellenőrzés} other {ellenőrzés}} · A rögzített költség nem érhető el",
+        "completedWithOutcomes": "{completed, number} / {total, number} {total, plural, one {ellenőrzés} other {ellenőrzés}} kész. Nézd át a többi eredmény állapotát.",
+        "device": "{device} eszköz",
+        "failed": "{failed, plural, =1 {A mintaellenőrzés sikertelen. Próbáld újra alább.} other {A(z) {total, number} ellenőrzésből # sikertelen. A sikeres eredmények megmaradnak.}}",
+        "failure": {
+          "budgetExhausted": "A havi pozícióellenőrzési keret kimerült.",
+          "blocked": "Ez az ellenőrzés blokkolva van.",
+          "cancelled": "Ez az ellenőrzés megszakítva.",
+          "client": "A mintaellenőrzést nem sikerült elindítani. Próbáld újra.",
+          "deferred": "Ez az ellenőrzés elhalasztva.",
+          "failed": "Ezt az ellenőrzést nem tudtuk lefuttatni. Próbáld újra egy pillanat múlva.",
+          "noProvider": "Ellenőrzés előtt válassz adatforrást.",
+          "projectReadOnly": "Ez a projekt jelenleg csak olvasható.",
+          "rateLimited": "Elérted a szolgáltatói sebességkorlátot. Próbáld újra hamarosan.",
+          "sampleProject": "A mintaprojektek nem futtatnak valódi ellenőrzéseket.",
+          "sendUnconfirmed": "Nem tudtuk megerősíteni, hogy ezt az ellenőrzést elküldtük, ezért nem próbáltuk újra. Futtasd újra, ha szükséged van rá.",
+          "skipped": "Ez az ellenőrzés kihagyva.",
+          "unexpected": "Az ellenőrzés a mi oldalunkon meghiúsult. Próbáld újra egy pillanat múlva.",
+          "measurementPolicy": "Állítsd be a mérési szabályzatot, mielőtt új ellenőrzéseket futtatsz."
+        },
+        "live": "Az élő ellenőrzések általában egy percen belül megérkeznek.",
+        "notChecked": "Még nincs ellenőrizve",
+        "notRanked": "Nincs a top {depth, number} között",
+        "queued": "Sorban",
+        "queuedNote": "A sorban álló ellenőrzések akkor indulnak, amikor a feldolgozó átveszi a futást.",
+        "retry": "Sikertelenek újrapróbálása",
+        "retryNote": "Futtass mintaellenőrzést a hátralévő célokra, amikor készen állsz.",
+        "coverageUnknown": "Ismeretlen lefedettség"
+      },
+      "review": {
+        "dataSourceWaiting": "Az ellenőrzések a szolgáltató csatlakoztatása után indulnak.",
+        "bothDevices": "mindkét eszköz",
+        "devices": "{count, plural, one {# eszköz} other {# eszköz}}",
+        "manual": "Kézi - az ellenőrzések akkor futnak, ha te indítod őket",
+        "paused": "Szüneteltetve - nincs ütemezett ellenőrzés",
+        "projectTimezone": "Projekt időzónája",
+        "schedule": "Ütemezés",
+        "searchTimezone": "Város vagy régió",
+        "tracking": "Követés",
+        "trackingSummary": "{keywords, plural, one {# kulcsszó} other {# kulcsszó}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Első ellenőrzés",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Nem te vagy?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Beleszámít a docs.{rootDomain}, az app.{rootDomain}, a blog.{rootDomain} és minden más aldomain is.",
+        "title": "Minden aldomain"
+      },
+      "rootAndWww": {
+        "description": "A(z) {domains} számít HTTP-n és HTTPS-en is. A többi aldomain külön marad.",
+        "title": "Elsődleges domain + www"
+      },
+      "urlPrefix": {
+        "description": "Csak egy adott útvonal alatti oldalak számítanak, például {example}.",
+        "title": "Csak URL-előtag"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Szolgáltatói költségbecslés",
+      "monthlyLine": "{schedule, select, manual {Kézi ellenőrzés, Top {depth, number}} paused {Az ellenőrzések szünetelnek, Top {depth, number}} custom {egyéni cron ütemezés nélkül, Top {depth, number}} other {≈ {pages, plural, one {# találati oldal/hó} other {# találati oldal/hó}}, Top {depth, number}}}",
+      "perRun": "Legfeljebb {pages, plural, one {# találati oldal} other {# találati oldal}} futásonként · {markets, plural, one {# piac} other {# piac}}"
+    },
+    "keywords": {
+      "approachingLimit": "közel az 500 kulcsszavas importkorláthoz",
+      "description": "Illessz be kulcsszavakat, vagy importálj javaslatokat a csatlakoztatott adatforrásokból.",
+      "empty": "Adj hozzá legalább egy kulcsszót.",
+      "import": {
+        "added": "{count, plural, one {# lekérdezés hozzáadva} other {# lekérdezés hozzáadva}}",
+        "choose": "Lekérdezések kiválasztása",
+        "drawer": {
+          "add": "{count, plural, one {# kulcsszó hozzáadása} other {# kulcsszó hozzáadása}}",
+          "cancel": "Mégse",
+          "clear": "Ürítés",
+          "clicks": "Kattintások",
+          "description": "Tisztított Search Console-lekérdezések. Válaszd ki, melyeket követed.",
+          "filterAria": "Javaslatok szűrése",
+          "filterPlaceholder": "Lekérdezések szűrése",
+          "hidden": "{count, plural, one {# alacsony minőségű lekérdezés elrejtve.} other {# alacsony minőségű lekérdezés elrejtve.}}",
+          "hide": "Elrejtés",
+          "impressions": "Megj.",
+          "inDraft": "Piszkozatban",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# kulcsszó} other {# kulcsszó}} = +{checks, plural, one {# ellenőrzés} other {# ellenőrzés}}/hó",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# kulcsszó} other {# kulcsszó}} = +{checks, plural, one {# ellenőrzés} other {# ellenőrzés}}/hó ~ < {minimum, number, ::currency/USD}/hó",
+          "monthlyChecksCost": "+{count, plural, one {# kulcsszó} other {# kulcsszó}} = +{checks, plural, one {# ellenőrzés} other {# ellenőrzés}}/hó ~ {cost, number, ::currency/USD}/hó",
+          "query": "Lekérdezés",
+          "selected": "{count, plural, one {# kijelölve} other {# kijelölve}}",
+          "selectionCount": "+{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+          "selectAll": "Összes kijelölése",
+          "show": "Megjelenítés így is",
+          "title": "Importálás a Search Console-ból",
+          "top": "Top {count, number} kattintás szerint",
+          "tracked": "Követett",
+          "use": "{count, plural, one {# kulcsszó használata} other {# kulcsszó használata}}"
+        },
+        "empty": "Még nincs megfigyelt lekérdezés - az új Search Console-tulajdonoknál ez néhány napot is igénybe vehet.",
+        "expiredAuthorization": "A Google-engedély lejárt.",
+        "import": "Top lekérdezések importálása a Search Console-ból",
+        "importing": "Top lekérdezések importálása...",
+        "loadError": "A lekérdezéseket nem sikerült betölteni. Próbáld újra.",
+        "noSource": "Nincs csatlakoztatott analitikai forrás.",
+        "rateLimited": "A Search Console foglalt. Próbáld újra hamarosan.",
+        "reconnect": "Google-fiók újrakapcsolása"
+      },
+      "limit": "Importálásonként legfeljebb {maximum, plural, one {# kulcsszó} other {# kulcsszó}} adható hozzá.",
+      "marketRequired": "A folytatáshoz adj hozzá legalább egy piacot.",
+      "ranked": {
+        "added": "{count, plural, one {# kulcsszó hozzáadva} other {# kulcsszó hozzáadva}}",
+        "add": "{count, plural, one {# kulcsszó hozzáadása} other {# kulcsszó hozzáadása}}",
+        "alreadyTracked": "Már követve",
+        "aboutPage": "(kb. {cost, number, ::currency/USD}/oldal)",
+        "budgetExhausted": "A havi pozícióellenőrzési keret kimerült.",
+        "cancel": "Mégse",
+        "choose": "Kulcsszavak kiválasztása",
+        "clear": "Ürítés",
+        "connection": "Kapcsolat",
+        "connectionLabel": "DataForSEO-kapcsolat",
+        "description": "A saját DataForSEO-fiókodat használja. A gyorsítótárazott eredmények a lejáratig ingyen újra megnyithatók.",
+        "drawerDescription": "Kulcsszavak, amelyekre az oldalad már rangsorol, becsült forgalom szerint rendezve.",
+        "drawerTitle": "Importálás a DataForSEO-ból",
+        "estimatedTraffic": "Becs. forgalom",
+        "import": "Importálás a DataForSEO-ból",
+        "importFor": "Kulcsszavak importálása, amelyekre a(z) {domain} rangsorol",
+        "inDraft": "Piszkozatban",
+        "keyword": "Kulcsszó",
+        "load": "Következő 100 betöltése",
+        "lookupFailed": "A rangsorolt kulcsszavak lekérése sikertelen. Próbáld újra.",
+        "needsReauth": "A DataForSEO-engedély lejárt.",
+        "noDomain": "A rangsorolt kulcsszavak lekérése előtt adj meg érvényes projektdomaint.",
+        "noSource": "Nincs használható DataForSEO-kapcsolat.",
+        "position": "Pozíció",
+        "rateLimited": "Elérted a szolgáltatói sebességkorlátot. Kis idő múlva próbáld újra.",
+        "raiseBudget": "Keret emelése",
+        "reconnect": "DataForSEO újrakapcsolása",
+        "remaining": "{selected, number} / {available, number} kijelölve",
+        "select": "{keyword} kijelölése",
+        "selectAll": "Összes kijelölése",
+        "selectKeyword": "Kulcsszó kijelölése",
+        "spent": "Ebben a munkamenetben elköltve: {cost, number, ::currency/USD}{cached, select, yes {. A(z) {page, number}. oldal gyorsítótárazva.} other {}}",
+        "table": "Rangsorolt kulcsszójavaslatok",
+        "top": "Top 3 forgalom szerint",
+        "tracked": "Már követve",
+        "unsupportedLocation": "A rangsorolt kulcsszavak lekérése ennél a helyszínnél a DataForSEO-n nem érhető el.",
+        "use": "{count, plural, one {# kulcsszó használata} other {# kulcsszó használata}}",
+        "variants": "+{count, plural, one {# változat} other {# változat}}",
+        "volume": "Volumen"
+      },
+      "placeholder": "Soronként egy kulcsszó",
+      "saveError": "A kulcsszavakat nem sikerült menteni. Próbáld újra.",
+      "summary": "{keywords, plural, one {# egyedi kulcsszó} other {# egyedi kulcsszó}}{duplicates, plural, =0 {} one { · # ismétlődő sor kihagyva} other { · # ismétlődő sor kihagyva}}",
+      "tooLong": "{count, plural, one {# sor lépi túl} other {# sor lépi túl}} a(z) {maximum, plural, one {# karakteres} other {# karakteres}} kulcsszókorlátot.",
+      "skip": "Kulcsszavak kihagyása és az első ellenőrzés megnyitása",
+      "skipLabel": "Kihagyás egyelőre",
+      "title": "Kulcsszavak",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Kijelentkezés",
+    "navigation": {
+      "back": "Vissza",
+      "continue": "Folytatás",
+      "savingKeywords": "Kulcsszavak mentése...",
+      "viewDashboard": "Dashboard megtekintése"
+    },
+    "metadata": {
+      "description": "Állíts be egy bisibility-projektet.",
+      "title": "Bevezetés"
+    },
+    "markets": {
+      "add": "Piac hozzáadása",
+      "another": "Másik piac",
+      "drawer": {
+        "active": "A(z) {market} már aktív.",
+        "allLanguages": "Minden nyelv",
+        "archived": "A(z) {market} archiválva van. Használat előtt állítsd vissza a „Piacok” részben.",
+        "cancel": "Mégse",
+        "country": "Ország",
+        "create": "Piac létrehozása",
+        "createFailed": "A piacot nem sikerült létrehozni.",
+        "customName": "Egyéni név (nem kötelező)",
+        "description": "Egy helyszín és egy nyelv, amelyeket együtt követsz.",
+        "language": "Nyelv",
+        "location": "Helyszín",
+        "locationHint": "Alapértelmezés szerint az egész ország van kiválasztva. Keress, ha várost vagy régiót szeretnél követni.",
+        "marketDefinition": "Piac meghatározása",
+        "marketName": "Piac neve",
+        "newMarket": "Új piac",
+        "newSchedule": "Új ütemezés",
+        "noLocationResults": "Nincs egyező régió vagy város. Próbálj másik nevet, vagy válaszd ki az egész országot.",
+        "searchAllLanguages": "Keresés az összes nyelv között",
+        "searchLocations": "Régiók és városok keresése",
+        "searchingLocations": "Régiók és városok keresése...",
+        "suggested": "Javasolt",
+        "backToMarket": "Vissza a piachoz"
+      },
+      "errors": {
+        "createProjectFirst": "Piac hozzáadása előtt hozd létre a projektet."
+      },
+      "maximum": "Legfeljebb {count, plural, one {# piac} other {# piac}} jelölhető ki.",
+      "remove": "{market} / {language} eltávolítása",
+      "title": "Piacok"
+    },
+    "page": {
+      "description": "Néhány gyors lépés a weboldalad követésének elindításához.",
+      "title": "Állítsd be a projekted",
+      "backToProjects": "Vissza a projektekhez"
+    },
+    "projectOptions": {
+      "importError": "A projektimportálást nem sikerült megnyitni.",
+      "openingImport": "Import megnyitása...",
+      "restoreProject": "Projekt visszaállítása",
+      "restoreProjectTooltip": "Importálj egy projektcsomagot egy másik bisibility-példányból. Létrehozunk egy helyi projektet, és visszaállítjuk az adatait. A szolgáltatói hitelesítő adatok és az API-kulcsok nem kerülnek bele.",
+      "sampleProject": "Mintaprojekt betöltése",
+      "sampleHelp": "Ideiglenes mintaprojektet tölt be, és kihagyja a beállítás többi részét.",
+      "moreOptions": "Több"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "partnerlink",
+        "balance": "Egyenleg: {balance, number}",
+        "dataforseo": {
+          "capability": "A kulcsszókutatást és a nehézséget is ez szolgáltatja.",
+          "costCaption": "Fizetés ellenőrzésenként - ~$0,004-tól ~$0,008-ig",
+          "costDetail": "A DataForSEO USD-ben számláz a beállított mélység alapján. Top 10-nél a díj körülbelül $0,004 és $0,008 között, Top 100-nál körülbelül $0,022 és $0,044 között mozog, mert a rendszer újra lekéri a módosultnak tűnő eredményeket. A projekt beállításaiban kikapcsolhatod a helyreállított eredményeket, így a rendszer ellenőrzésenként egy oldalt kér le. Az új fiókok $1 próbakreditet kapnak. A kreditfeltöltés $50-tól indul, és ez nem havidíj.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "API-hitelesítő adatok beszerzése",
+        "group": "SERP-szolgáltató",
+        "label": "Válaszd ki a szolgáltatót",
+        "notice": "A kapcsolatokat szolgáltatónként mentjük - a váltás nem bontja őket.",
+        "serpapi": {
+          "capability": "Csak pozícióellenőrzés.",
+          "costCaption": "Csomagalapú - havi keresési kvóta, 250 keresés/hó ingyen",
+          "costDetail": "A csomagok havi kereséseket tartalmaznak; az ingyenes csomagban 250 van. Egy Top-N ellenőrzés 10 találatonként legfeljebb egy keresést használ, gyakran kevesebbet, ha hamar talál egyezést.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Csatlakoztatva",
+          "dirty": "Mentetlen módosítások",
+          "failed": "Sikertelen teszt",
+          "idle": "Nincs csatlakoztatva",
+          "tested": "Ellenőrizve"
+        },
+        "tooltip": "Az élő pozíciók támogatott adatszolgáltatótól érkeznek. A használat módját a „Szolgáltatók” részben választhatod ki. Előbb kulcsszavakat is hozzáadhatsz, a forrást pedig később."
+      },
+      "credentials": {
+        "connected": "{provider} csatlakoztatva",
+        "fields": {
+          "apiKey": "API-kulcs",
+          "apiLogin": "API-bejelentkezési név",
+          "apiPassword": "API-jelszó",
+          "apiPasswordDescription": "Az API-jelszavadat használd, ne a fiók jelszavát.",
+          "apiPasswordPlaceholder": "API-jelszó",
+          "apiKeyPlaceholder": "A privát API-kulcsod",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Mentve és titkosítva. Hagyd üresen a jelenlegi érték megtartásához, vagy adj meg újat a cseréjéhez.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Hagyd üresen a hitelesítő adatokat a tárolt kapcsolat megtartásához.",
+        "save": "Kapcsolat mentése",
+        "saveHint": "Teszteld a hitelesítő adatokat, majd mentsd el.",
+        "test": "Kapcsolat tesztelése",
+        "failed": "A kapcsolatteszt sikertelen. Ellenőrizd a hitelesítő adatokat, és próbáld újra.",
+        "title": "API-hitelesítő adatok",
+        "verified": "{provider} ellenőrizve"
+      },
+      "errors": {
+        "costPrecision": "Legfeljebb 4 tizedesjegy lehet.",
+        "credentialTooLong": "A hitelesítő adatok hossza legfeljebb {maximum, plural, one {# karakter} other {# karakter}}.",
+        "loginRequired": "Add meg az API-bejelentkezési nevet.",
+        "save": "A szolgáltatói kapcsolatot nem sikerült menteni. Próbáld újra.",
+        "saveBeforeContinue": "Folytatás előtt ments el egy szolgáltatót.",
+        "secretRequired": "Add meg az API-jelszót.",
+        "test": "A szolgáltatói kapcsolatot nem sikerült tesztelni. Próbáld újra.",
+        "testBeforeConnect": "Csatlakoztatás előtt teszteld a(z) {provider} kapcsolatot."
+      },
+      "modal": {
+        "cancel": "Mégse",
+        "save": "Kapcsolat mentése",
+        "title": "Szolgáltató csatlakoztatása"
+      },
+      "searchConsole": {
+        "label": "Search Console · Nem kötelező",
+        "tooltip": "A Search Console megmutatja azokat a lekérdezéseket, amelyekre az oldalad már rangsorol. A kulcsszójavaslatok importálása ingyenes; pozíciót nem tud ellenőrizni."
+      },
+      "title": "Pozícióadatok",
+      "skip": "Szolgáltató kihagyása, és a kulcsszavak hozzáadása szüneteltetve",
+      "skipLabel": "Kihagyás egyelőre",
+      "video": {
+        "dataforseo": {
+          "description": "Hozz létre fiókot, keresd meg az API-hitelesítő adatokat, és igazold a fiókot.",
+          "title": "DataForSEO-fiók beállítása"
+        },
+        "serpapi": {
+          "description": "Hozz létre fiókot, és keresd meg az API-kulcsot.",
+          "title": "SerpApi-fiók beállítása"
+        },
+        "watch": "Beállítási útmutató megtekintése"
+      },
+      "description": "Válaszd ki, melyik szolgáltató biztosítsa a pozícióellenőrzéseket. Ezt később a „Szolgáltatók” részben módosíthatod."
+    },
+    "residency": {
+      "message": "Az adataid tárolása és feldolgozása itt történik: {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Tulajdon módosítása",
+        "connect": "Csatlakoztatás",
+        "connecting": "Csatlakoztatás...",
+        "loading": "Tulajdonok betöltése...",
+        "otherAccount": "Másik fiók használata",
+        "select": "Tulajdon kiválasztása",
+        "useSelected": "Kiválasztott tulajdon használata"
+      },
+      "description": "Ingyenes - valós lekérdezések, kattintások és megjelenítések importálása. Nem kell API-kulcs.",
+      "drawer": {
+        "description": "Válassz egy tulajdont, amelyet a csatlakoztatott Google-fiókod visszaad.",
+        "noProperties": "Ennek a fióknak nincs igazolt Search Console-tulajdona. Igazolj egyet, vagy csatlakoztass másik Google-fiókot.",
+        "property": "Search Console-tulajdon",
+        "title": "Search Console-tulajdon kiválasztása"
+      },
+      "errors": {
+        "connectionFailed": "A Search Console-kapcsolat sikertelen.",
+        "propertiesLoad": "A tulajdonokat nem sikerült betölteni. Próbáld újra, vagy csatlakoztasd újra a fiókot.",
+        "reconnect": "A tulajdon módosításához csatlakoztasd újra a Google-fiókot.",
+        "selectionUnavailable": "A tulajdon kiválasztása nem érhető el."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "a létrehozásukhoz.",
+        "before": "A Search Console OAuth nincs beállítva ezen a példányon. Állítsd be a következőket:",
+        "guide": "beállítási útmutatót",
+        "guideBefore": "Lásd a",
+        "message": "A Search Console OAuth nincs beállítva ezen a példányon. Állítsd be a <clientId>GOOGLE_CLIENT_ID</clientId> és a <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> értékét. A létrehozásukhoz lásd a <guide>beállítási útmutatót</guide>."
+      },
+      "status": {
+        "connected": "Csatlakoztatva",
+        "ready": "Csatlakoztatásra kész"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Futtasd le, és nyisd meg a dashboardot",
+        "title": "Első ellenőrzés"
+      },
+      "keywords": {
+        "description": "Kulcsszavak és követési alapértékek",
+        "title": "Kulcsszavak"
+      },
+      "provider": {
+        "description": "Pozícióellenőrzés és keresési betekintések",
+        "title": "Pozícióadatok"
+      },
+      "website": {
+        "description": "Név és domain",
+        "title": "Weboldal"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Domain igazolása",
+        "description": "Opcionális - ingyenes ellenőrzés feloldása"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, kész",
+      "steps": "A bevezetés lépései",
+      "progress": "A bevezetés előrehaladása",
+      "stepCount": "{currentStep, number}. lépés / {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Beállítás",
+      "watchProviderSetup": "Szolgáltatói beállítás megtekintése",
+      "watchSetup": "Beállítási videó megtekintése"
+    },
+    "tracking": {
+      "bothDevices": "Asztali, mobil",
+      "depth": "SERP-mélység",
+      "depthHelp": "Az első {depth, number} találatot ellenőrzi. Az ennél rosszabb pozíciók nem találhatóként jelennek meg, és nem váltanak ki riasztást. {visibilityDepth, plural, =0 {} other {A láthatóság frissítéséhez válassz Top # vagy mélyebb beállítást.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Ezekre a kulcsszavakra érvényes. Később kulcsszavanként módosíthatod.",
+      "devices": "Eszközök",
+      "frequency": "Gyakoriság",
+      "moreChecks": "Több helyszín vagy eszköz több szolgáltatói ellenőrzést jelent.",
+      "title": "Követési alapértékek",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Weboldal ellenőrzése...",
+      "description": "Add meg a weboldalt, amelyet követni szeretnél.",
+      "errors": {
+        "projectLimit": "Ez a fiók legfeljebb {limit, plural, one {# projektet} other {# projektet}} tartalmazhat. Új létrehozása előtt törölj egy projektet.",
+        "invalid": "Adj meg egy weboldalt, például example.com.",
+        "required": "Add meg a weboldaladat.",
+        "tooLong": "Adj meg rövidebb weboldal-URL-t.",
+        "updateUnavailable": "A weboldal módosítása most nem érhető el. Próbáld újra."
+      },
+      "label": "A weboldalad",
+      "matchingHint": "A www és a domained minden aldomainje a tiédnek számít - az egyeztetés egyelőre rögzített, a hatókörönkénti vezérlés később érkezik.",
+      "placeholder": "https://example.com",
+      "projectName": "Projekt neve: {name}",
+      "projectNameFallback": "A weboldalt használjuk projektnévként.",
+      "saving": "Projekt mentése...",
+      "trackingStarted": "{domain} követése {date} óta",
+      "trackingStartedDescription": "Ehhez a weboldalhoz tartoznak pozícióellenőrzések. Másik weboldal követéséhez hozz létre új projektet.",
+      "title": "Weboldal",
+      "freeCheckHint": "Igazold a domain tulajdonjogát a következő lépésben 1 ingyenes ellenőrzéshez akár 25 kulcsszóra (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Igazold a domain tulajdonjogát",
+      "optionalBadge": "Opcionális",
+      "description": "Igazold, hogy tiéd a webhely, és oldd fel az 1 ingyenes helyezés-ellenőrzést akár 25 kulcsszóra (0 USD, 1. oldal). Ezt később a projektbeállításokban is elvégezheted.",
+      "verifiedBanner": "Domain igazolva - az ingyenes, legfeljebb 25 kulcsszavas ellenőrzés (0 USD) feloldva. Lépj tovább a kulcsszavak hozzáadásához.",
+      "gscTitle": "Leggyorsabb: Google Search Console",
+      "gscDescription": "1 kattintásos igazolás, ha a Google-fiókod már kezeli ezt a tulajdont, plusz népszerű keresési javaslatok a következő lépésben.",
+      "dnsTitle": "Vagy igazolj DNS TXT-rekorddal",
+      "dnsDescription": "Adj hozzá egy TXT-rekordot a DNS-szolgáltatódnál, és ellenőrizd itt.",
+      "haveOwnKey": "Saját SERP API-kulcsod van?",
+      "connectOwnKey": "API-kulcs csatlakoztatása",
+      "skipForNow": "Kihagyás most",
+      "backToVerifyPrompt": "Előbb az ingyenes, legfeljebb 25 kulcsszavas ellenőrzést (0 USD) használnád?",
+      "backToVerify": "Domain igazolása inkább",
+      "freeCheckBadge": "1 ingyenes ellenőrzés · legfeljebb 25 kulcsszó · 0 USD",
+      "gscBadge": "Leggyorsabb",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Projekt létrehozása",
+      "description": "Add meg a webhelyed URL-jét — minden mást később beállíthatsz az alkalmazásban.",
+      "submit": "Projekt létrehozása",
+      "freeCheckNote": "Létrehozás után igazold a domained az Első lépésekben, és oldd fel az ingyenes, legfeljebb 25 kulcsszavas ellenőrzést (0 USD)."
+    }
+  }
+}

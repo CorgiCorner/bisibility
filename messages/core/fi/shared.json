@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Tarkista kustannus",
+      "description": "Tarkista hinta ennen aloitusta.",
+      "confirm": "Aloita",
+      "cancel": "Peruuta",
+      "payer": "Maksutapa",
+      "byok": "Oma palveluntarjoajatili",
+      "platform": "Krediitit",
+      "wallet": "Käytettävissä: {amount}",
+      "freeUntil": "Ilmainen välimuistista {date} asti",
+      "cacheWindow": "Aikaa avata tulos uudelleen maksutta: {duration}",
+      "changeCache": "Muuta",
+      "refreshEstimate": "Päivitä arvio",
+      "addCredits": "Lisää krediittejä",
+      "loading": "Tarkistetaan hintaa…",
+      "unavailable": "Maksutiedot eivät ole käytettävissä",
+      "expired": "Tämä hinta on vanhentunut. Päivitä, niin näet nykyisen kustannuksen.",
+      "blocked": "Tämä vaihtoehto ei ole käytettävissä. Valitse toinen tai tarkista tilisi.",
+      "pending": "Veloitus odottaa",
+      "unknown": "Veloitusta ei vahvistettu",
+      "byokRoute": "Omalla {provider}-avaimella",
+      "maximum": "Enintään: {amount}",
+      "total": "Yhteensä",
+      "originalCharge": "Alkuperäinen haku:",
+      "reviewPrice": "Tarkista hinta",
+      "insufficientCredits": "Krediitit eivät riitä.",
+      "refreshPrice": "Päivitä hinta",
+      "forecast": "Ennuste",
+      "forecastRisk": "Palveluntarjoajan todelliset kustannukset voivat ylittää tämän ennusteen.",
+      "estimateSettlement": "Summa on arvio. Lopullinen veloitus vahvistetaan palveluntarjoajan vastauksen jälkeen. Se voi olla suurempi tai pienempi, ja se näkyy viiveellä.",
+      "requestUnconfirmed": "Tarkista edellinen pyyntö ennen uutta aloitusta."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Hyväksy kaikki",
+        "rejectAll": "Hylkää kaikki",
+        "save": "Tallenna",
+        "settings": "Asetukset"
+      },
+      "banner": {
+        "ariaLabel": "Analytiikan suostumus",
+        "body": "Laskemme käynnit ja tuotteen toiminnot, kuten rekisteröitymiset ja käyttöönoton vaiheet, ilman evästeitä, pysyvää profiilia tai yhdistämistä tiliisi. Valinnaiset analytiikkaevästeet ja peitetyt istuntotallenteet auttavat meitä parantamaan bisibilityä.",
+        "saveError": "Valintaasi ei voitu tallentaa. Pois kytkemäsi valinnat pysyvät pois päältä. Yritä uudelleen.",
+        "update": "Peitetyt istuntotallenteet voivat sisältää sovelluksen näkymiä. Tarkista valintasi. Analytiikka pysyy ennallaan."
+      },
+      "modal": {
+        "alwaysOn": "Aina käytössä",
+        "essential": {
+          "body": "Tarvitaan kirjautumiseen, tietoturvaan ja tallennettuihin asetuksiisi.",
+          "title": "Välttämättömät"
+        },
+        "footer": "Hyväksytyt valinnat säilyvät 6 kuukautta. Molempien hylkäys säilyy 7 päivää. Voit muuttaa valintaa milloin tahansa alatunnisteen kohdasta Tietosuojavalinnat.",
+        "intro": "Valitse analytiikka ja peitetyt istuntotallenteet erikseen. Välttämättömät evästeet pysyvät käytössä.",
+        "privacyPolicy": "Tietosuojaseloste",
+        "replay": {
+          "body": "Valinnaiset tallenteet auttavat parantamaan verkkosivustoa ja käyttöönottoa. Sovelluksessa tallenteet voivat sisältää ensimmäisen tarkistuksen ja Rank Tracker -näkymän. Syötteet ja projektitiedot peitetään. Kirjautumis-, tili- ja laskutusnäytöt, tunnistetiedot ja Google-tiedot jätetään pois.",
+          "title": "Peitetyt istuntotallenteet"
+        },
+        "saveError": "Muutoksiasi ei voitu tallentaa. Pois kytkemäsi valinnat pysyvät pois päältä. Yritä uudelleen.",
+        "usage": {
+          "body": "Käyttämäsi sivut ja käyttöönoton vaiheet, jotka yhdistetään käyntien välillä analytiikkaevästeellä.",
+          "title": "Käyttöanalytiikka"
+        },
+        "visitCounts": "Jos hylkäät valinnaisen analytiikan, laskemme silti käynnit ja tuotteen toiminnot, kuten rekisteröitymiset ja käyttöönoton vaiheet, ilman evästeitä, pysyvää profiilia tai yhdistämistä tiliisi."
+      },
+      "title": "Tietosuojavalinnat"
+    },
+    "appError": {
+      "cloudMessage": "Sovellus pysyi käynnissä, joten tietosi ovat turvassa. Yritä ladata näkymä uudelleen - jos se epäonnistuu yhä, lähetä virhetunniste <support>tuelle</support>.",
+      "copied": "Kopioitu",
+      "copyUrl": "Kopioi URL",
+      "diagnostics": {
+        "copied": "Kopioitu",
+        "copyDetails": "Kopioi tiedot",
+        "hideTrace": "Piilota kutsupino",
+        "noReference": "ei viitettä",
+        "publicReview": "Näissä tiedoissa voi olla projektisi polku. Tarkista ne ennen julkista jakamista.",
+        "showTrace": "Näytä kutsupino",
+        "stackTrace": "Kutsupino"
+      },
+      "goToOverview": "Siirry yleiskatsaukseen",
+      "retrying": "Yritetään uudelleen",
+      "selfHostMessage": "Sovellus pysyi käynnissä, joten tietosi ovat turvassa. Yritä ladata näkymä uudelleen - jos se epäonnistuu yhä, kopioi tiedot ja <issue>tee vikailmoitus</issue>.",
+      "title": "Tämän näkymän renderöinti pysähtyi",
+      "tryAgain": "Yritä uudelleen",
+      "urlCopied": "URL kopioitu",
+      "viewError": "Näkymän virhe"
+    },
+    "appNotFound": {
+      "backToProjects": "Takaisin projekteihisi",
+      "description": "Tätä projektia ei ole, tai tilisi ei ole sen jäsen.",
+      "descriptionSignedIn": "Olet kirjautunut tunnuksella {email}. Projektia ei ole tai käyttämäsi tili ei kuulu projektiin. Jos sait linkin tiimin jäseneltä, hän saattaa käyttää eri tiliä kuin sinä.",
+      "footnote": "404 - Ei löydy",
+      "pageTitle": "Tämä sivu ei ole käytettävissä",
+      "signInDifferentAccount": "Kirjaudu sisään toisella tilillä",
+      "title": "Sivu ei ole käytettävissä"
+    },
+    "businessLocations": {
+      "locations": "Toimipisteet",
+      "locationsHelp": "Toimipisteillä on erilliset identiteetit, vaikka verkkosivusto olisi yhteinen. Toimipisteen valinta tässä ei määritä kohdetta.",
+      "locationVisibility": "Näytä toimipisteet",
+      "noLocations": "Ei toimipisteitä tässä tilassa.",
+      "readOnly": "Voit tarkastella näitä toimipisteitä. Muokkaus ei ole käytettävissä.",
+      "createLocation": "Lisää toimipiste",
+      "editIdentity": "Muokkaa identiteettiä",
+      "archive": "Arkistoi",
+      "restore": "Palauta",
+      "identityRevision": "Identiteettirevisio {revision}",
+      "identityVersionHelp": "Tallentaminen luo uuden identiteettirevision. Aiemmat havainnot pysyvät ennallaan.",
+      "identityHelp": "Pidä CID ja Place ID tekstinä. Verkkosivusto on heikko signaali, ei toimipisteen tunniste. Maps-URL-osoitteita ei haeta.",
+      "save": "Tallenna identiteetti",
+      "cancel": "Peruuta",
+      "saving": "Tallennetaan…",
+      "saved": "Tallennettu.",
+      "conflict": "Tallennus aiheutti ristiriidan. Tarkista nykyiset tiedot ennen jatkamista. Luonnos säilyy.",
+      "saveError": "Tallennus epäonnistui. Luonnos säilyy. Yritä uudelleen.",
+      "selectionChanged": "Valittu resurssi muuttui. Sulje tämä muokkain ja avaa nykyinen valinta.",
+      "currentUnavailable": "Nykyisiä tietoja ei ole käytettävissä. Pyydä valtuutettu päivitys ennen ristiriidan tarkistamista.",
+      "reviewCurrent": "Tarkista nykyiset tiedot",
+      "reviewChangedFields": "Vertaa nykyisiä arvoja luonnokseesi. Muutosten säilyttäminen päivittää myös koskemattomat kentät.",
+      "current": "Nykyinen",
+      "yourDraft": "Luonnoksesi",
+      "notProvided": "Ei annettu",
+      "keepChangedFields": "Säilytä muuttamani kentät",
+      "useCurrent": "Käytä nykyisiä arvoja",
+      "editConflictingIdentity": "Tarkista ja muokkaa ristiriitaista identiteettiä",
+      "unavailableBranch": "Toimipiste ei ole käytettävissä",
+      "archiveHelp": "Arkistointi säilyttää identiteetin ja täsmäyshistorian. Arkistoidut kohteet eivät ole käytettävissä. Palautus tarkistaa aktiiviset tunnistevaraukset uudelleen.",
+      "archiveConfirmation": "Tarkistin vaikutuksen määritettyihin kohteisiin.",
+      "currentState": "Nykyinen tila: {state}; versio {version}.",
+      "reviewState": "Käytä tarkistettua tilaversiota",
+      "confirmAction": "Vahvista tilan muutos",
+      "assignSubject": "Määritä paikallinen kohde",
+      "assignmentHelp": "Valitse tälle avainsanalle tai markkinalle aktiivinen kohdetoimipiste ja sen nykyinen identiteettirevisio erikseen. Toimipistettä ei valita automaattisesti.",
+      "staleAssignment": "Tämä kohdeidentiteetti on arkistoitu tai ei ole enää voimassa. Valitse kelvollinen toimipisteen revisio tai tyhjennä määritys.",
+      "subject": "Kohdetoimipiste",
+      "noSubject": "Ei määritettyä kohdetta",
+      "saveSubject": "Tallenna kohteen määritys",
+      "currentAssignment": "Nykyinen kohde: {name}; määritysrevisio {revision}.",
+      "reviewAssignmentKeepChoice": "Käytä tarkistettua määritysrevisiota ja säilytä valintani",
+      "reviewCandidate": "Tarkista ehdokas",
+      "candidateBranch": "Toimipiste: {name}",
+      "candidateItem": "Havaittu yritys",
+      "candidateDomain": "Havaittu verkkosivusto",
+      "surface": "Googlen tulosnäkymä",
+      "matchStatus": "Täsmäyksen tila",
+      "matchReason": "Täsmäyksen syy",
+      "observedAt": "Havaittu",
+      "promotion": "Mainostustieto",
+      "sourceSlot": "Alkuperäinen paikka",
+      "sourcePage": "Alkuperäinen sivu",
+      "sourceOrdinal": "Alkuperäinen järjestysluku",
+      "confirmationBlocked": "Tätä tulosta ei voi vahvistaa manuaalisesti heikkona ehdokkaana. Vahvat ristiriidat ja puuttuvat tarkistustiedot ovat yhä ratkaisematta.",
+      "reviewOnlyThisItem": "Vahvistus koskee vain tätä säilytettyä tulosta. Se ei koskaan vahvista tulevia tuloksia eikä muuta tuntemattomia tai mainostettuja tuloksia orgaanisiksi tuloksiksi.",
+      "reviewAction": "Tarkistustoiminto",
+      "confirmCandidate": "Vahvista tämä ehdokas",
+      "rejectCandidate": "Hylkää tämä tulos",
+      "candidateConfirmation": "Tarkistin tämän toimipisteen ja tämän nimenomaisen havaitun tuloksen.",
+      "saveReview": "Tallenna tuloksen tarkistus",
+      "candidateConflictHelp": "Päätös tai identiteetti muuttui. Päivitä säilytetty lähdeaineisto tai täsmää se uudelleen ja tarkista sitten uusi päätös.",
+      "reviewLatestDecision": "Tarkista uusin päätös",
+      "rematch": "Täsmää säilytetyt tulokset uudelleen",
+      "rematchHelp": "Arvioi uudelleen vain valittu säilytetty havainto ja täsmälleen nykyiset päätösversiot. Tämä ei lähetä pyyntöä palveluntarjoajalle eikä muuta aiempia päätöksiä.",
+      "missingRetainedEvidence": "Tarvittavaa tallennettua lähdeaineistoa ei ole saatavilla. Uudelleentäsmäystä ei voi tehdä.",
+      "rematchConfirmation": "Tarkistin valitun säilytetyn havainnon ja nykyiset päätösversiot.",
+      "confirmRematch": "Täsmää säilytetty havainto uudelleen",
+      "fields": {
+        "name": "Toimipisteen nimi",
+        "address": "Osoite",
+        "domain": "Sivuston domain",
+        "cid": "Google CID (teksti)",
+        "placeId": "Google Place ID (teksti)",
+        "mapsUrl": "Google Maps URL",
+        "latitude": "Leveysaste",
+        "longitude": "Pituusaste",
+        "reason": "Syy",
+        "role": "Käyttötarkoitus"
+      },
+      "roles": {
+        "subject": "Kohde",
+        "competitor": "Kilpailija"
+      },
+      "states": {
+        "active": "Aktiivinen",
+        "archived": "Arkistoitu"
+      },
+      "surfaces": {
+        "web_serp": "Googlen verkkotulokset",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Vahvistettu",
+        "candidate": "Ehdokas",
+        "rejected": "Hylätty",
+        "unresolved": "Ratkaisematon"
+      },
+      "promotions": {
+        "organic": "Orgaaninen",
+        "promoted": "Mainostettu",
+        "unknown": "Tuntematon"
+      },
+      "validation": {
+        "name": "Anna kelvollinen toimipisteen nimi.",
+        "address": "Käytä osoitteessa enintään 500 merkkiä.",
+        "domain": "Anna kelvollinen sivuston domain.",
+        "cid": "Anna CID numeroina tekstinä. Älä muunna sitä luvuksi.",
+        "placeId": "Anna kelvollinen Place ID ilman välilyöntejä.",
+        "mapsUrl": "Käytä tuettua Google Mapsin HTTPS-osoitetta ilman tunnistetietoja.",
+        "coordinates": "Anna molemmat äärelliset koordinaatit: leveysaste välillä −90 – 90, pituusaste välillä −180 – 180.",
+        "reason": "Anna syy, jossa on 1-500 merkkiä.",
+        "confirmed": "Tarkista ja vahvista tämä toiminto.",
+        "noChange": "Muuta identiteettikenttää ennen revision tallentamista."
+      },
+      "reasons": {
+        "exact_identifier": "Sama vakaa tunniste",
+        "stable_identifier_conflict": "Ristiriitainen vakaa tunniste",
+        "contradictory_identifiers": "Keskenään ristiriitaiset tunnisteet",
+        "ambiguous_exact_items": "Useita tarkkoja tuloksia",
+        "ambiguous_registry_identity": "Useita täsmääviä toimipisteitä",
+        "invalid_identifier": "Virheellisesti muodostettu tunniste",
+        "unsafe_numeric_identifier": "Turvaton numeerinen tunniste",
+        "invalid_ordinals": "Virheelliset alkuperäiset sijoitukset",
+        "duplicate_observation_identity": "Päällekkäinen havaintoidentiteetti",
+        "weak_name": "Samankaltainen nimi",
+        "weak_domain": "Yhteinen verkkosivusto",
+        "weak_name_and_domain": "Samankaltainen nimi ja yhteinen verkkosivusto",
+        "insufficient_evidence": "Riittämättömät lähdetiedot",
+        "manually_confirmed_item": "Tämä tulos vahvistettiin manuaalisesti",
+        "manually_rejected_item": "Tämä tulos hylättiin manuaalisesti"
+      },
+      "chooseAssignmentScope": "Valitse avainsana tai markkina",
+      "assignmentScopeKind": "Määrityksen laajuus",
+      "keywordScope": "Avainsana",
+      "marketScope": "Markkina",
+      "searchScope": "Hae",
+      "noScopes": "Ei vastaavia aktiivisia avainsanoja tai markkinoita.",
+      "nextScopes": "Seuraavat tulokset",
+      "scopeSelectionHelp": "Hae ja valitse laajuus erikseen. Toimipisteen valinta ylempänä ei tee määritystä.",
+      "readError": "Nykyisiä tietoja ei voitu lukea. Valintasi säilyy.",
+      "loading": "Ladataan…",
+      "devices": {
+        "desktop": "Tietokone",
+        "mobile": "Mobiili"
+      },
+      "retainedMatches": "Säilytetyt täsmäykset",
+      "chooseRetainedObservation": "Valitse olemassa oleva havainto tämän toimipisteen tarkistukseen. Luku ja uudelleentäsmäys käyttävät säilytettyjä tietoja.",
+      "readObservations": "Lue tallennetut havainnot",
+      "recordedAt": "Kirjattu",
+      "noRetainedObservations": "Tallennettuja paikallisia havaintoja ei ole saatavilla.",
+      "retainedBatch": "Tarkistetaan {included}/{total} normalisoitua tulosta tässä erässä.",
+      "noMatchDecisions": "Erälle ei ole täsmäyspäätöksiä. Arvioi erä täsmäämällä tallennettu lähdeaineisto uudelleen.",
+      "identityHistory": "Identiteettihistoria",
+      "identityHistoryHelp": "Aiemmat identiteetit pysyvät kirjattuina. Revision lukeminen ei tulkitse sen havaintoja uudelleen.",
+      "readIdentityHistory": "Lue identiteettihistoria",
+      "identityEffectiveFrom": "Voimassa alkaen",
+      "identifierClaimed": "Toinen aktiivinen toimipiste on jo varannut tämän CID:n tai PlaceID:n. Korjaa tunnisteet tai ratkaise varaus ennen uutta yritystä.",
+      "mapsIdentifierConflict": "Maps-URL ei vastaa tämän identiteetin CID:tä tai PlaceID:tä. Tarkista molemmat ennen tallennusta.",
+      "invalidMapsIdentifier": "Maps-URL sisältää virheellisiä tai ristiriitaisia tunnisteita. Käytä tuettua yksiselitteistä Maps-URL-osoitetta.",
+      "idempotencyConflict": "Tätä komentoavainta on käytetty toiseen pyyntöön. Sulje tämä tarkistus ja aloita uusi toiminto.",
+      "decisionSource": "Päätöksen lähde",
+      "decisionRecordedAt": "Päätös kirjattu",
+      "matcherVersion": "Täsmäyttimen versio",
+      "sourceGroup": "Alkuperäinen Maps-ryhmä",
+      "sourceScale": "Alkuperäinen sijoitusasteikko",
+      "reviewSnapshotAt": "Tarkistuksen tilannekuva",
+      "previousCandidates": "Edellinen ehdokaserä",
+      "nextCandidates": "Seuraava ehdokaserä",
+      "decisionSources": {
+        "automatic": "Alkuperäinen automaattinen täsmäys",
+        "manual": "Manuaalinen tarkistus",
+        "rematch": "Johdettu uudelleentäsmäys"
+      },
+      "locationsSummary": "Hallitse toimipisteiden identiteettejä ja arkistoituja toimipisteitä.",
+      "scopeSelectionSummary": "Valitse, mihin kohdetoimipiste määritetään.",
+      "identitySummary": "Pidä tämän toimipisteen tiedot ajan tasalla.",
+      "assignmentSummary": "Valitse toimipiste tälle avainsanalle tai markkinalle.",
+      "helpLabel": "Tietoja: {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Palveluntarjoaja ei voinut laskuttaa tätä pyyntöä. Näin voi käydä, kun tilillä ei ole varoja tai hakuja jäljellä.",
+      "capacityUnavailable": "Palveluntarjoajalla ei ollut kapasiteettia tarkistuksen aloittamiseen.",
+      "credentialsRejected": "Palveluntarjoaja hylkäsi tämän pyynnön tunnukset.",
+      "accountRestricted": "Palveluntarjoaja rajoitti tämän tilin käyttöä.",
+      "requestLimit": "Palveluntarjoaja vastaanotti enemmän pyyntöjä kuin sen pyyntörajoitus sallii.",
+      "temporaryFailure": "Bisibility luokitteli virheen tilapäiseksi. Tallennettu palveluntarjoajan viesti voi kertoa tarkemman syyn.",
+      "usageUnconfirmed": "Palveluntarjoajan pyynnön lopputulosta tai kustannusta ei voitu varmistaa.",
+      "resultUnconfirmed": "Tulosta ei voitu vahvistaa. Bisibility ei yrittänyt automaattisesti uudelleen päällekkäisen käytön estämiseksi.",
+      "unresolvedRedirects": "Palveluntarjoaja palautti linkkejä, joiden lopullisia kohteita ei voitu selvittää.",
+      "unusableResult": "Bisibility ei voinut käyttää vastausta sijoituksen määrittämiseen.",
+      "incompleteDepth": "Hakutulokset eivät yltäneet pyydettyyn syvyyteen.",
+      "unclassifiedResult": "Bisibility ei voinut luokitella palveluntarjoajan palauttamaa tulosta.",
+      "checkDeferred": "Bisibility siirsi tarkistusta, koska jokin ehto esti sen aloittamisen tai valmistumisen.",
+      "searchEngineError": "DataForSEO lähetti pyynnön hakukoneelle. Hakukone palautti virheen, joten sijoitustuloksia ei ollut saatavilla.",
+      "noSearchResults": "Hakukone ei palauttanut tuloksia näillä hakuparametreilla.",
+      "taskFailed": "Palveluntarjoaja ei voinut suorittaa tätä tehtävää.",
+      "verifyAccount": "Palveluntarjoaja vaatii tilin vahvistuksen ennen API-pyyntöjen sallimista.",
+      "taskDeleted": "Tehtävä poistettiin, eikä sen tulos ole saatavilla.",
+      "partialResults": "Palveluntarjoaja haki vain osan pyydetyistä sivuista.",
+      "costLimit": "Tili saavutti asetetun kulurajansa.",
+      "concurrencyLimit": "Tili saavutti samanaikaisten pyyntöjen rajansa.",
+      "insufficientFunds": "Palveluntarjoajan tilillä ei ollut tarpeeksi varoja tämän pyynnön käsittelyyn.",
+      "resourceMissing": "Palveluntarjoaja ei löytänyt pyydettyä resurssia.",
+      "resultsExpired": "Tallennetut hakutulokset vanhenivat, eikä niitä voi enää hakea.",
+      "invalidRequest": "Palveluntarjoaja ei voinut käsitellä pyyntöä. Jokin parametri voi puuttua tai olla virheellinen.",
+      "providerServerError": "Palveluntarjoajan palvelimella tapahtui virhe pyynnön käsittelyssä.",
+      "upstreamUnavailable": "Palveluntarjoajan käyttämä tietolähde ei ollut käytettävissä tai palautti virheen.",
+      "providerTimeout": "Palveluntarjoaja ei saanut pyyntöä käsiteltyä määräajassa.",
+      "permissionDenied": "Palveluntarjoajan tilillä ei ole oikeutta suorittaa tätä pyyntöä.",
+      "serpApiRequestLimit": "Tili saavutti tuntikohtaisen pyyntörajansa tai sillä ei ole hakuja jäljellä.",
+      "matchedFromMessage": "Tunnistettu tallennetusta viestistä"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Sulje hälytys"
+      },
+      "confirmation": {
+        "cancel": "Peruuta",
+        "failure": "Toimintoa ei voitu suorittaa. Yritä uudelleen.",
+        "typeToConfirm": "Vahvista kirjoittamalla <strong>{word}</strong>",
+        "working": "Käsitellään...",
+        "clearTargetUrlsBody": "Poista määritetty kohde-URL valituista avainsanoista. Sijoitushistoria ei muutu.",
+        "clearTargetUrlsDangerLabel": "Tyhjennä kohde-URL:t",
+        "clearTargetUrlsTitle": "Tyhjennä kohde-URL:t",
+        "clearTargetUrlsToastMessage": "Kohde-URL:t tyhjennetty",
+        "deactivateAccountBody": "Käytöstä poisto estää kirjautumisen ja mitätöi kaikki istunnot. Se keskeyttää tämän tilin omistamat ajastetut tarkistukset. Kaikki tilin henkilökohtaiset käyttöoikeustunnukset mitätöidään pysyvästi. Instanssin ylläpitäjät on suojattu.",
+        "deactivateAccountDangerLabel": "Poista tili käytöstä",
+        "deactivateAccountTitle": "Poista tili käytöstä",
+        "deactivateAccountToastMessage": "Tilitoimintoa pyydetty",
+        "deleteAccountBody": "Tämä poistaa pysyvästi tilisi, projektisi ja kaiken niissä seuratun. Toimintoa ei voi perua.",
+        "deleteAccountDangerLabel": "Poista tili",
+        "deleteAccountTitle": "Poista tili",
+        "deleteAccountToastMessage": "Tili poistettu",
+        "deleteBulkBody": "Poista valitut avainsanat ja niiden historia. Toimintoa ei voi perua.",
+        "deleteBulkDangerLabel": "Poista avainsanat",
+        "deleteBulkTitle": "Poista valitut avainsanat",
+        "deleteBulkToastMessage": "Valitut avainsanat poistettu",
+        "deleteKeywordBody": "Lopeta tämän avainsanan seuranta ja poista sen sijoitushistoria. Toimintoa ei voi perua.",
+        "deleteKeywordDangerLabel": "Poista avainsana",
+        "deleteKeywordTitle": "Poista avainsana",
+        "deleteKeywordToastMessage": "Avainsana poistettu",
+        "deleteProjectBody": "Tämä poistaa pysyvästi tämän projektin sekä kaikki seuratut avainsanat, historian ja API-avaimet. Toimintoa ei voi perua.",
+        "deleteProjectDangerLabel": "Poista projekti",
+        "deleteProjectTitle": "Poista projekti",
+        "deleteProjectToastMessage": "Projekti poistettu",
+        "deleteRunBody": "Poistetaanko tämä ajo historiasta? Avainsanojen sijoitukset ja kirjatut palveluntarjoajan kulut säilyvät. Toimintoa ei voi perua.",
+        "deleteRunDangerLabel": "Poista ajo",
+        "deleteRunTitle": "Poista ajo",
+        "deleteRunToastMessage": "Ajo poistettu",
+        "deleteAlertRuleBody": "Tämän säännön poistaminen poistaa myös sen hälytyshistorian. Toimintoa ei voi perua.",
+        "deleteAlertRuleDangerLabel": "Poista sääntö",
+        "deleteAlertRuleTitle": "Poista hälytyssääntö",
+        "deleteAlertRuleToastMessage": "Hälytyssääntö poistettu",
+        "deleteWebhookEndpointBody": "Lopeta tulevat toimitukset tähän päätepisteeseen ja poista sen kytkös toimitushistoriaan. Toimintoa ei voi perua.",
+        "deleteWebhookEndpointDangerLabel": "Poista päätepiste",
+        "deleteWebhookEndpointTitle": "Poista webhook-päätepiste",
+        "deleteWebhookEndpointToastMessage": "Webhook-päätepiste poistettu",
+        "reactivateAccountBody": "Salli kirjautuminen uudelleen. Aiemmin mitätöidyt henkilökohtaiset käyttöoikeustunnukset pysyvät mitätöityinä, ja ne on luotava uudelleen. Ajastetut tarkistukset palautuvat automaattisesti ajastuksen synkronoinnin myötä.",
+        "reactivateAccountDangerLabel": "Aktivoi tili uudelleen",
+        "reactivateAccountTitle": "Aktivoi tili uudelleen",
+        "reactivateAccountToastMessage": "Tilitoimintoa pyydetty",
+        "removeIntegrationBody": "Tämä poistaa tämän palveluntarjoajan yhteyden ja sen tallennetut tunnistetiedot. Tarkistukset voivat jatkua vain toisen käytössä olevan lähteen kautta.",
+        "removeIntegrationDangerLabel": "Irrota palveluntarjoaja",
+        "removeIntegrationTitle": "Irrota palveluntarjoaja",
+        "removeIntegrationToastMessage": "Palveluntarjoaja irrotettu",
+        "removeSampleDataBody": "Tämä poistaa esimerkkiprojektin ja siihen luodut esimerkkitiedot. Muihin projekteihisi tämä ei vaikuta.",
+        "removeSampleDataDangerLabel": "Poista esimerkkitiedot",
+        "removeSampleDataTitle": "Poista esimerkkitiedot",
+        "removeSampleDataToastMessage": "Esimerkkitiedot poistettu",
+        "removeSearchConsoleConnectionBody": "Tämä poistaa tallennetun yhteyden ja valtuutustunnukset tästä projektista. Jo tuodut Search Console -mittarit jäävät käyttöön.",
+        "removeSearchConsoleConnectionDangerLabel": "Irrota Search Console",
+        "removeSearchConsoleConnectionTitle": "Irrota Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console irrotettu",
+        "removeTeamMemberBody": "Poista tämä jäsen projektista. Jäsenen tili ja pääsy muihin projekteihin eivät muutu.",
+        "removeTeamMemberDangerLabel": "Poista jäsen",
+        "removeTeamMemberTitle": "Poista projektin jäsen",
+        "removeTeamMemberToastMessage": "Projektin jäsen poistettu",
+        "resetAccountLimitsBody": "Tyhjennä tämän tilin pyyntörajojen kiintiöt.",
+        "resetAccountLimitsDangerLabel": "Nollaa pyyntörajoitukset",
+        "resetAccountLimitsTitle": "Nollaa pyyntörajoitukset",
+        "resetAccountLimitsToastMessage": "Pyyntörajojen nollausta pyydetty",
+        "revokeKeyBody": "Mikä tahansa tätä avainta käyttävä sovellus tai skripti lakkaa toimimasta heti. Luo uusi avain, jotta saat pääsyn takaisin.",
+        "revokeKeyDangerLabel": "Mitätöi avain",
+        "revokeKeyTitle": "Mitätöi API-avain",
+        "revokeKeyToastMessage": "API-avain mitätöity",
+        "revokeMigrationTokenBody": "Tämä mitätöi nykyisen tunnuksen. Mikään sitä käyttävä siirto ei enää toimi.",
+        "revokeMigrationTokenDangerLabel": "Mitätöi tunnus",
+        "revokeMigrationTokenTitle": "Mitätöi siirtotunnus",
+        "revokeMigrationTokenToastMessage": "Siirtotunnus mitätöity",
+        "rollMigrationTokenBody": "Tämä mitätöi nykyisen tunnuksen. Mikään sitä käyttävä siirto ei enää toimi.",
+        "rollMigrationTokenDangerLabel": "Uusi tunnus",
+        "rollMigrationTokenTitle": "Uusi tunnus",
+        "rollMigrationTokenToastMessage": "Tunnus uusittu",
+        "transferProjectOwnershipBody": "Tee tästä jäsenestä projektin omistaja. Roolisi projektissa vaihtuu ylläpitäjäksi, ja vain uusi omistaja voi siirtää omistajuuden uudelleen.",
+        "transferProjectOwnershipDangerLabel": "Siirrä omistajuus",
+        "transferProjectOwnershipTitle": "Siirrä projektin omistajuus",
+        "transferProjectOwnershipToastMessage": "Projektin omistajuus siirretty",
+        "deleteTimelineNoteBody": "Poistetaanko tämä muistiinpano? Toimintoa ei voi perua.",
+        "deleteTimelineNoteDangerLabel": "Poista muistiinpano",
+        "deleteTimelineNoteTitle": "Poistetaanko tämä muistiinpano?",
+        "deleteTimelineNoteToastMessage": "Muistiinpano poistettu.",
+        "removeProviderKeyTitle": "Poistetaanko tallennettu avain?",
+        "removeProviderKeyBody": "Tämä poistaa tallennetun avaimen ja irrottaa tämän palveluntarjoajan. Valitse toinen lähde, jotta voit jatkaa sen käyttöä.",
+        "removeProviderKeyDangerLabel": "Poista avain",
+        "removeProviderKeyToastMessage": "Avain poistettu"
+      },
+      "copy": {
+        "action": "Kopioi",
+        "copied": "Kopioitu",
+        "failed": "Kopiointi epäonnistui",
+        "id": "Kopioi ID"
+      },
+      "calendar": {
+        "april": "huhtikuu",
+        "august": "elokuu",
+        "chooseDate": "Valitse päivämäärä",
+        "december": "joulukuu",
+        "february": "helmikuu",
+        "friday": "pe",
+        "january": "tammikuu",
+        "july": "heinäkuu",
+        "june": "kesäkuu",
+        "march": "maaliskuu",
+        "may": "toukokuu",
+        "monthYear": "{month} {year}",
+        "monday": "ma",
+        "nextMonth": "Seuraava kuukausi",
+        "november": "marraskuu",
+        "october": "lokakuu",
+        "previousMonth": "Edellinen kuukausi",
+        "saturday": "la",
+        "september": "syyskuu",
+        "sunday": "su",
+        "thursday": "to",
+        "tuesday": "ti",
+        "wednesday": "ke"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (oma aikasi)"
+      },
+      "checkStatus": {
+        "completed": "Valmis",
+        "failed": "Epäonnistui",
+        "pending": "Odottaa",
+        "running": "Käynnissä"
+      },
+      "countrySelect": {
+        "catalog": "Kaikki maat",
+        "noResults": "Yksikään maa ei vastaa tätä hakua.",
+        "searchPlaceholder": "Hae maita",
+        "tracked": "Seuratut maat"
+      },
+      "dataTable": {
+        "clearSort": "Poista sarakkeen {column} lajittelu",
+        "column": "Sarake",
+        "columns": "Sarakkeet",
+        "compact": "Tiivis",
+        "comfortable": "Väljä",
+        "density": "Taulukon tiheys",
+        "hideColumn": "Piilota sarake {column}",
+        "nextPage": "Seuraava sivu",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} / {total, number}",
+        "previousPage": "Edellinen sivu",
+        "reorderColumn": "Siirrä saraketta {column}",
+        "reorderListInstructions": "Järjestä vetämällä. Käytä näppäimistöllä Alt + ylä- tai alanuolta.",
+        "reorderInstructions": "Järjestä vetämällä. Käytä näppäimistöllä Alt + vasenta tai oikeaa nuolta.",
+        "columnMoved": "{column} siirretty kohtaan {position, number}.",
+        "resizeColumn": "Muuta sarakkeen {column} kokoa",
+        "resizeInstructions": "Muuta kokoa vetämällä. Palauta kaksoisnapsautuksella.",
+        "resetLayout": "Palauta asettelu",
+        "rows": "Rivit",
+        "rowsPerPage": "Rivejä sivulla",
+        "selectRow": "Valitse {row}",
+        "selectVisibleRows": "Valitse näkyvät rivit",
+        "collapseRow": "Kutista {row}",
+        "expandRow": "Laajenna {row}",
+        "showColumn": "Näytä sarake {column}",
+        "sortAscending": "Lajittele {column} nousevasti",
+        "sortDescending": "Lajittele {column} laskevasti",
+        "standard": "Normaali",
+        "toggleColumns": "Näytä tai piilota sarakkeet"
+      },
+      "drawer": {
+        "close": "Sulje sivupaneeli"
+      },
+      "emailCapture": {
+        "emailAddress": "Sähköpostiosoite",
+        "joining": "Liitytään...",
+        "submitFailed": "Liittyminen ei onnistu juuri nyt.",
+        "validation": {
+          "emailInvalid": "Anna kelvollinen sähköpostiosoite.",
+          "emailTooLong": "Anna sähköpostiosoite, jossa on alle {maximum, plural, one {# merkki} other {# merkkiä}}.",
+          "workEmail": "Käytä työsähköpostia."
+        }
+      },
+      "expandableCard": {
+        "expand": "Laajenna",
+        "expandNamed": "Laajenna {title}"
+      },
+      "expiryChoice": {
+        "label": "Vanhenee"
+      },
+      "menuMultiSelect": {
+        "noResults": "Ei tuloksia",
+        "searchPlaceholder": "Hae...",
+        "selected": "{count, plural, one {# valittu} other {# valittua}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Lisää vaihtoehtoja on saatavilla. Hae kirjoittamalla.",
+        "noResults": "Ei tuloksia",
+        "searchPlaceholder": "Hae..."
+      },
+      "modal": {
+        "close": "Sulje valintaikkuna"
+      },
+      "password": {
+        "hide": "Piilota salasana",
+        "show": "Näytä salasana"
+      },
+      "sheet": {
+        "close": "Sulje paneeli"
+      },
+      "status": {
+        "blocked": "Estetty",
+        "cancelled": "Peruutettu",
+        "cancelling": "Peruutetaan",
+        "completed": "Valmis",
+        "deferred": "Lykätty",
+        "fallback": "Tila",
+        "notConfirmed": "Ei vahvistettu",
+        "partial": "Osittainen",
+        "primary": "Ensisijainen",
+        "queued": "Jonossa",
+        "running": "Käynnissä",
+        "skipped": "Ohitettu",
+        "succeeded": "Onnistui",
+        "connected": "Yhdistetty",
+        "needsReauth": "Vaatii uudelleenyhdistämisen",
+        "ready": "Valmiina",
+        "planned": "Suunniteltu",
+        "optional": "Valinnainen",
+        "success": "Onnistunut",
+        "failed": "Epäonnistui",
+        "matches": "Täsmää",
+        "wrongUrl": "Väärä URL",
+        "disabled": "Pois käytöstä",
+        "create": "Luonti",
+        "update": "Päivitys",
+        "delete": "Poisto",
+        "import": "Tuonti",
+        "export": "Vienti",
+        "login": "Kirjautuminen"
+      },
+      "tagAdder": {
+        "action": "Lisää tagi",
+        "cancel": "Peruuta tagin lisäys",
+        "enter": "Enter",
+        "input": "Uuden tagin nimi",
+        "validation": {
+          "required": "Anna tagin nimi.",
+          "tooLong": "Tagin nimessä voi olla enintään {maximum, plural, one {# merkki} other {# merkkiä}}."
+        }
+      },
+      "theme": {
+        "dark": "Tumma",
+        "label": "Teema",
+        "light": "Vaalea",
+        "system": "Järjestelmä"
+      },
+      "toast": {
+        "undo": "Kumoa",
+        "undoFailed": "Kumoaminen epäonnistui. Yritä uudelleen."
+      },
+      "toolbarSearch": {
+        "clear": "Tyhjennä {label}"
+      },
+      "noticeMotion": {
+        "pause": "Keskeytä vieritys",
+        "resume": "Jatka vieritystä"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Kilpailijavertailu",
+      "choose": "Valitse tallennettu vertailu",
+      "remember": "Muista tämä vertailu",
+      "clear": "Tyhjennä muistettu vertailu",
+      "saved": "Vertailu tallennettiin muistiin. Kojelaudan oletus ei muuttunut.",
+      "cleared": "Muistettu vertailu tyhjennettiin.",
+      "conflict": "Käyttöasetukset muuttuivat. Lataa uudelleen ennen tämän viitteen tallentamista.",
+      "saveError": "Vertailua ei voitu tallentaa muistiin. Aiempi käyttöasetus säilyy.",
+      "desktop": "Tietokone",
+      "mobile": "Mobiili",
+      "title": "Kilpailijoiden share of voice",
+      "unknown": "Tuntematon",
+      "domain": "Domain",
+      "current": "Nykyinen",
+      "baseline": "Lähtötaso",
+      "change": "Muutos",
+      "percentagePoints": "{value} %-yks.",
+      "fixedCohort": "Sama kohdejoukko (valittuja kohteita: {count}) ja kiinteät hakuvolyymipainot molemmissa jaksoissa.",
+      "comparisonCoverage": "Vertailukelpoiset kohteet: {comparable} / {expected}. Muutokset eivät ole käytettävissä, jos koko valittua joukkoa ei voi vertailla.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Määrittynyt: {measured} / {expected}. Havaittu kattavuus: {observed}. Tuore kattavuus: {fresh}.",
+      "asOf": "Raportti ajankohdalta:",
+      "baselineAsOf": "Pyydetty lähtötason aikaraja:",
+      "providerConnected": "Sijoitusten palveluntarjoaja on yhdistetty. Tämä näkymä ei käynnistä tarkistuksia.",
+      "providerMissing": "Sijoitustietojen lähdettä ei ole määritetty. Tallennetut havainnot ovat yhä luettavissa.",
+      "state": {
+        "missing": "Valitse tallennettu vertailu, jotta näet sen tulokset.",
+        "invalid": "Tämä vertailulinkki on virheellinen. Valitse tallennettu vertailu.",
+        "unavailable": "Tämä tallennettu vertailu ei ole käytettävissä. Valitse toinen vertailu.",
+        "capacity": "Tässä vertailussa on liian monta kohdetta. Valitse pienempi tallennettu vertailu."
+      },
+      "reloadRevision": "Tarkista nykyinen käyttöasetusrevisio",
+      "reloadUnavailable": "Uudempaa yhteensopivaa käyttöasetusta ei ole käytettävissä. Lataa sivu uudelleen, jotta voit tarkistaa sen laajuuden.",
+      "reviewRevision": "Revisio {revision} on ladattu. Tarkista valitsemasi vertailu ja valitse ”Muista” tai ”Tyhjennä”, jotta tallennus tehdään erikseen.",
+      "emptyTitle": "Ei tallennettuja vertailuja",
+      "emptyDescription": "Määritä ja tallenna vertailu Kilpailijat-sivulla, jotta voit käyttää sitä tässä.",
+      "configureComparison": "Määritä vertailu"
+    },
+    "conversions": {
+      "connect": "Yhdistä analytiikka",
+      "primary": "Ensisijainen",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konversiolähde"
+    },
+    "dashboardLayout": {
+      "title": "Mukauta kojelautaa",
+      "presentationOnly": "Vain henkilökohtainen näkymä. Ajastukset ja maksulliset tarkistukset eivät muutu.",
+      "preset": "Kojelaudan esiasetus",
+      "resetPreset": "Palauta esiasetus",
+      "show": "Näytä {title}",
+      "hide": "Piilota {title}",
+      "moveUp": "Siirrä {title} ylös",
+      "moveDown": "Siirrä {title} alas",
+      "reorder": "Järjestä {title} uudelleen",
+      "reorderHint": "Vedä kahvasta tai järjestä uudelleen nuolinäppäimillä sekä Home- ja End-näppäimillä.",
+      "widgetHelp": "Tietoja: {title}",
+      "save": "Tallenna",
+      "cancel": "Peruuta",
+      "saving": "Tallennetaan näyttöasetuksia.",
+      "conflict": "Käyttöasetuksia on muutettu muualla. Luonnos säilyy. Tarkista nykyinen asettelu ennen tallennusta.",
+      "saveError": "Tallennus epäonnistui. Luonnos ja aiempi oletus säilyvät.",
+      "saved": "Näyttöasetukset tallennettu.",
+      "moved": "Siirretty {title} kohtaan {position}.",
+      "shellUnavailable": "Konteksti ei ole käytettävissä. Tämä ei tarkoita nollaa.",
+      "widgetUnavailable": "Tämän osion tallennettu raportti ei ole käytettävissä.",
+      "widgetNoData": "Ei näytettäviä tietoja",
+      "widgetLoading": "Ladataan tallennettua raporttia.",
+      "widgetError": "Tätä osiota ei voitu lukea. Muut osiot ovat yhä käytettävissä.",
+      "span": "Leveys: {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Orgaaniset mittarit",
+          "description": "Lue tallennetut orgaaniset mittarit sekä niiden versio, kattavuus ja vertailukelpoinen joukko."
+        },
+        "position_trend": {
+          "label": "Sijoitushistoria",
+          "description": "Lue alkuperäiset havaintopäivät ja yhteensopivat positiiviset sijoitukset. Aukot säilyvät."
+        },
+        "position_distribution": {
+          "label": "Sijoitusjakauma",
+          "description": "Ryhmitä vahvistetut orgaaniset sijoitukset. Tuntemattomat tulokset eivät ole keinotekoisia sijoituksia."
+        },
+        "recent_targets": {
+          "label": "Viimeisimmät kohteet",
+          "description": "Näytä äskettäin lisätyt kohteet määritetyssä hakulaajuudessa."
+        },
+        "data_source": {
+          "label": "Tietolähde",
+          "description": "Lue tallennetut yhteys- ja palveluntarjoajatiedot. Näyttäminen ei käynnistä tarkistusta."
+        },
+        "by_market": {
+          "label": "Markkinoittain",
+          "description": "Lue erilliset markkinaraportit yhteisellä aikavälillä ja suodattimilla."
+        },
+        "movers": {
+          "label": "Muuttuneet",
+          "description": "Lue vertailukelpoiset muutokset sekä erilliset tulo-, poistumis- ja tuntemattomat tilat."
+        },
+        "local_business_results": {
+          "label": "Paikalliset Google-tulokset",
+          "description": "Yritykset, joilla on kartta tavallisissa Google-tuloksissa, erikseen valitulle vahvistetulle toimipisteelle."
+        },
+        "competitor_comparison": {
+          "label": "Kilpailijavertailu",
+          "description": "Lue erikseen valitun kilpailijajoukon laajuus. Tämä ei ole koko markkina."
+        },
+        "visibility_history": {
+          "label": "Näkyvyyshistoria",
+          "description": "Lue versioitu tallennettu näkyvyyshistoria, kun yhteensopiva raportti on saatavilla."
+        },
+        "contributors": {
+          "label": "Osatekijät",
+          "description": "Lue kohteiden vaikutusosuudet virallisesta raportista, ei asiakasohjelman laskennasta."
+        },
+        "quality_history": {
+          "label": "Laatuhistoria",
+          "description": "Lue havaitut, tuoreet ja vertailukelpoiset lukumäärät erikseen tallennetuista laaturaporteista."
+        },
+        "domain_rating": {
+          "label": "Domain-luokitus",
+          "description": "Projektin domainin päivittäinen backlink-auktoriteetin historia. Näyttöasetukset eivät muuta keräystä."
+        },
+        "organic_conversions": {
+          "label": "Orgaaniset konversiot",
+          "description": "Kojelaudan jakson konversiot, päivätrendi ja kärkisivut."
+        },
+        "seo_cost": {
+          "label": "SEO-kustannus",
+          "description": "Projektin osuus tämän kuukauden palveluntarjoajan toimintoihin ja tilauksiin liittyvistä kustannuksista sekä kertakuluista."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Projektin lukuoikeus vaaditaan.",
+        "preset_mismatch": "Valitse vastaava kojelaudan esiasetus, jotta voit käyttää tätä osiota.",
+        "missing_competitors_access": "Kilpailijoiden lukuoikeus vaaditaan.",
+        "missing_local_subject": "Valitse paikallista SEO:ta varten yrityksen identiteettirevisio erikseen.",
+        "foreign_local_subject": "Valittu yritys ei kuulu tähän projektiin.",
+        "missing_competitor_scope": "Valitse kilpailijavertailun laajuus erikseen.",
+        "foreign_competitor_scope": "Kilpailijavertailun laajuus ei kuulu tähän projektiin.",
+        "missing_capability": "Tämä osio ei ole vielä käytettävissä tässä projektissa."
+      },
+      "shell": {
+        "scope": "Jaettu hakulaajuus",
+        "mode": "Projektitila",
+        "health": "Tarkistusten tila",
+        "budget": "Budjetin tila",
+        "coverage": "Datan kattavuus"
+      },
+      "presets": {
+        "general": "Yleinen",
+        "local": "Paikallinen SEO",
+        "competitors": "Kilpailijat"
+      },
+      "spans": {
+        "standard": "Vakio",
+        "wide": "Leveä"
+      },
+      "setDefault": "Aseta oletuksekseni",
+      "defaultSaved": "Oletuskojelautasi on tallennettu.",
+      "reviewCurrent": "Tarkista nykyinen tallennettu asettelu",
+      "keepDraft": "Säilytä luonnokseni",
+      "useCurrent": "Käytä nykyistä asettelua",
+      "readOnly": "Vain luku -projekti. Näyttöasetukset pysyvät henkilökohtaisina.",
+      "healthClear": "Ei epäonnistuneita tarkistuksia viimeisen 24 tunnin aikana.",
+      "budgetBlocked": "Nykyinen budjetti estää maksulliset tarkistukset.",
+      "budgetReadOnly": "Tallennettujen raporttien katselu ei käynnistä maksullista tarkistusta.",
+      "coverageSummary": "Tuloksia on saatavilla {measured}/{expected} avainsanasta.",
+      "coverageEmpty": "Lisää avainsanoja, niin sijoitukset näkyvät täällä.",
+      "coverageFilteredEmpty": "Yksikään avainsana ei vastaa tätä näkymää.",
+      "rankingEmptyTitle": "Ei vielä sijoitustietoja",
+      "rankingEmptyWaiting": "Sijoitukset näkyvät tässä, kun tarkistus palauttaa käyttökelpoisia tuloksia.",
+      "rankingEmptyFailed": "Ensimmäinen sijoitustarkistus epäonnistui, joten tässä näkymässä ei ole näytettäviä tuloksia.",
+      "rankingEmptyRunDetails": "Näytä tarkistuksen tiedot",
+      "rankingEmptyFailedRuns": "Näytä epäonnistuneet ajot",
+      "freshnessUnknown": "Tuoreuden kattavuus on tuntematon.",
+      "freshCoverage": "Tuoreita ratkaistuja kohteita: {count}.",
+      "invalidPreset": "Tämä kojelaudan esiasetus ei ole käytettävissä. Valitse käytettävissä oleva esiasetus.",
+      "scopeNotMeasured": "Tätä laajuutta ei ole määritetty. Sijoitusmittaria ei laskettu.",
+      "widgetLoadOnSave": "Tallenna tämä asettelu, jotta osion data latautuu.",
+      "healthUnknown": "Tarkistusten tila ei ole saatavilla. Tämä ei tarkoita, että epäonnistumisia olisi nolla.",
+      "budgetUnknown": "Budjetin tila on tuntematon. Tämä näkymä ei käynnistä maksullisia tarkistuksia.",
+      "preferenceUnavailable": "Tallennettu kojelaudan asettelu ei ole käytettävissä tässä versiossa.",
+      "preferencePreserved": "Tallennettu asettelusi ja luonnoksesi säilyvät. Tallennus on estetty, kunnes yhteensopiva nykyinen revisio on tarkistettu.",
+      "reloadPreference": "Lataa tallennettu asettelu uudelleen",
+      "preferenceReloadFailed": "Tallennettua asettelua ei voitu ladata uudelleen. Luonnoksesi säilyy.",
+      "preferenceRevision": "Asettelun nykyinen revisio: {revision}",
+      "unsavedDraft": "Tallentamaton asetteluluonnos. Tallennettu asettelu ei ole muuttunut.",
+      "viewDetails": "Tietoa tästä näkymästä",
+      "viewHelp": "Tämä näkymä näyttää tallennetut tulokset. Se ei aja tarkistuksia.",
+      "viewHelpClose": "Sulje"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minuutti} other {# minuuttia}}",
+      "hours": "{count, plural, one {# tunti} other {# tuntia}}",
+      "days": "{count, plural, one {# päivä} other {# päivää}}",
+      "weeks": "{count, plural, one {# viikko} other {# viikkoa}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Takaisin sovellukseen",
+        "description": "Sijoitusseuranta ei saanut tätä pyyntöä valmiiksi. Yritä uudelleen tai palaa sovellukseen siksi aikaa, kun tämä näkymä palautuu.",
+        "retry": "Yritä uudelleen",
+        "status": "500 - palvelinvirhe",
+        "title": "Sijoitusseurannassa tapahtui virhe"
+      },
+      "notFound": {
+        "backToApp": "Takaisin sovellukseen",
+        "description": "Tämä sivu on voinut siirtyä, tai sitä ei ole koskaan ollut olemassa.",
+        "status": "404 - ei löydy",
+        "title": "Tämä sivu ei ole käytettävissä"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Instanssin kulubudjetti on käytetty loppuun.",
+      "budgetMissing": "Projektin kulubudjetti puuttuu. Pyydä projektin omistajaa asettamaan kuukausibudjetti kohdassa Asetukset > Käyttö.",
+      "genericFallback": "Toimintoa ei voitu suorittaa.",
+      "rateLimited": "Liian monta pyyntöä. Yritä myöhemmin uudelleen.",
+      "serverComponentDigest": "Tarkistus epäonnistui meidän puolellamme (viite {digest}). Yritä hetken päästä uudelleen.",
+      "staleDeployment": "bisibility päivitettiin tämän sivun ollessa auki. Lataa sovellus uudelleen, jotta voit jatkaa. Tallentamattomat muutokset menetetään.",
+      "verificationFailed": "Vahvistus epäonnistui. Yritä uudelleen.",
+      "usageReconciliationRequired": "Palveluntarjoajan käyttöä ei ole täysin vahvistettu. Tarkista käyttöhistoria ja täsmäytä se ennen seuraavaa maksullista pyyntöä."
+    },
+    "firstCheck": {
+      "action": "Aja ensimmäinen tarkistus",
+      "cancel": "Peruuta",
+      "confirm": "Vahvista ja aja",
+      "loading": "Ladataan ajon tietoja…",
+      "manualRunDescription": "Tämä manuaalinen ajo käynnistää tarkistukset nyt, ajastuksen ulkopuolella.",
+      "providerOrder": "Palveluntarjoajien varajärjestys",
+      "providerOrderAriaLabel": "SERP-palveluntarjoajien varajärjestys",
+      "retry": "Yritä uudelleen",
+      "starting": "Käynnistetään…",
+      "title": "Aja ensimmäinen tarkistus",
+      "unavailable": "Ajon tiedot eivät ole saatavilla.",
+      "errors": {
+        "checkInProgress": "Tämän avainsanan sijoitustarkistus on jo käynnissä.",
+        "keywordArchived": "Tämä avainsana ei ole enää sijoitustarkistuksen käytettävissä.",
+        "loadPlan": "Ajon tietoja ei voitu ladata.",
+        "marketInactive": "Tämä markkina ei ole aktiivinen, eikä sille voi ajaa sijoitustarkistuksia.",
+        "start": "Ensimmäistä sijoitustarkistusta ei voitu käynnistää."
+      },
+      "notices": {
+        "budgetExhausted": "Kuukauden sijoitustarkistusbudjetti on täynnä.",
+        "noneReady": "Yksikään avainsana ei ole valmis ensimmäiseen tarkistukseen.",
+        "providerMissing": "Valitse tietolähde ennen tarkistusten ajoa.",
+        "raiseBudget": "Nosta budjettia",
+        "sampleProject": "Esimerkkiprojektit eivät aja oikeita tarkistuksia.",
+        "reviewUsage": "Tarkista käyttö"
+      },
+      "scope": {
+        "allReady": "Kaikki valmiit ({count, number})",
+        "budget": "Budjetti",
+        "depth": "Syvyys",
+        "depthValue": "Top {value, number}",
+        "desktop": "Tietokone",
+        "device": "Laite",
+        "engine": "Hakukone",
+        "google": "Google",
+        "firstKeyword": "Ensimmäinen avainsana",
+        "frequency": "Toistuvuus",
+        "location": "Sijainti",
+        "mobile": "Mobiili",
+        "runAriaLabel": "Ajon laajuus - {count, number} {count, plural, one {avainsana} other {avainsanaa}} valmiina",
+        "title": "Tarkistuksen laajuus",
+        "queueDetail": "Ensimmäinen avainsana tarkistetaan heti. Tarkistusjonoon siirtyy vielä {count, number} {count, plural, one {avainsana} other {avainsanaa}}."
+      },
+      "frequency": {
+        "custom_cron": "Mukautettu cron",
+        "daily": "Päivittäin",
+        "manual": "Manuaalinen",
+        "monthly": "Kuukausittain",
+        "paused": "Keskeytetty",
+        "weekly": "Viikoittain"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} / {cap}",
+        "budgetWithoutCap": "{spent} tässä kuussa",
+        "estimated": "Kustannusarvio",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Sovellus ei voinut näyttää tätä sivua. Lataa uudelleen ja yritä uudestaan.",
+      "retry": "Lataa sovellus uudelleen",
+      "title": "Jokin meni vikaan"
+    },
+    "humanVerification": {
+      "ariaLabel": "Ihmisvarmennus",
+      "complete": "Varmennus valmis.",
+      "expired": "Varmennus vanheni. Tee se uudelleen.",
+      "failed": "Varmennus epäonnistui. Yritä uudelleen.",
+      "unavailable": "Ihmisvarmennus ei ole juuri nyt käytettävissä."
+    },
+    "language": {
+      "english": "englanti",
+      "label": "Kieli"
+    },
+    "localMonitors": {
+      "title": "Local Monitors",
+      "create": "Luo monitori",
+      "edit": "Muokkaa monitoria",
+      "definition": "Monitorin määritys",
+      "subject": "Toimipiste",
+      "manageSubjects": "Hallitse toimipisteitä",
+      "reviewIntegrations": "Tarkista palveluntarjoajat",
+      "setupOnly": "Monitorin tallentaminen tallentaa määrityksen. Se ei käynnistä tarkistuksia eikä luo veloituksia.",
+      "noSubjects": "Lisää ensin aktiivinen toimipiste ja valitse se sitten erikseen.",
+      "moreSubjects": "Näytä lisää toimipisteitä",
+      "useCurrentIdentity": "Käytä nykyistä sijainti-identiteettiä",
+      "keywords": "Avainsanat",
+      "searchKeywords": "Hae olemassa olevia avainsanoja",
+      "search": "Hae",
+      "selectedKeywords": "{count} valittu (enintään 20)",
+      "noKeywords": "Tällä sivulla ei ole avainsanoja. Kokeile toista hakua.",
+      "moreKeywords": "Näytä lisää avainsanoja",
+      "targetCount": "Avainsana-pisteyhdistelmiä: {count} (enintään 100)",
+      "validation": "Tarkista nimi, sijainti, avainsanat, koordinaatit, tuettu kieli, käyttöjärjestelmä, kartan zoomaus ja kohteiden enimmäismäärä (100).",
+      "save": "Tallenna määritys",
+      "saving": "Tallennetaan…",
+      "cancel": "Peruuta",
+      "status": "Tila",
+      "points": "Pisteet",
+      "revision": "Revisio",
+      "visibility": "Näytettävät monitorit",
+      "activeOnly": "Aktiiviset monitorit",
+      "includingArchived": "Sisällytä arkistoidut monitorit",
+      "moreMonitors": "Näytä lisää monitoreja",
+      "empty": "Ei vielä monitoreja. Luo monitori olemassa olevasta toimipaikasta.",
+      "readOnly": "Voit lukea tämän määrityksen. Projektin muokkaaja voi muuttaa sitä.",
+      "readError": "Tallennettuja tietoja ei voitu ladata. Yritä uudelleen.",
+      "back": "Takaisin monitoreihin",
+      "archive": "Arkistoi",
+      "archiveConfirm": "Arkistoidaanko tämä monitori? Sen määritys ja historia säilyvät.",
+      "confirmArchive": "Vahvista arkistointi",
+      "mode": "Tallennettu ajastusasetus",
+      "launchUnavailable": "Tarkistusten ajaminen tästä monitorista ei ole vielä käytettävissä. Tarkista palveluntarjoajien saatavuus.",
+      "configuredPoints": "Määritetyt pisteet",
+      "pointHelp": "Nämä ovat tallennetut näytteenottokoordinaatit. Tulokset eivät ole saatavilla, ennen kuin ajo on liitetty erikseen tähän monitorirevisioon.",
+      "point": "Piste",
+      "row": "Rivi",
+      "column": "Sarake",
+      "result": "Kirjattu tulos",
+      "resultUnavailable": "Ei saatavilla",
+      "definitionHistory": "Määrityshistoria",
+      "revisionNumber": "Revisio {revision}",
+      "showHistory": "Näytä tallennetut revisiot",
+      "moreHistory": "Aiemmat revisiot",
+      "axesHelp": "Valitse käyttöjärjestelmä ja kartan zoomaus Mapsia varten. Muuttuneiden asetusten tallennus luo revision. Tarkista kustannus ja vahvista uudelleen ennen tarkistusten ajoa.",
+      "fields": {
+        "name": "Nimi",
+        "latitude": "Keskipisteen leveysaste",
+        "longitude": "Keskipisteen pituusaste",
+        "language": "Hakukielen koodi",
+        "spacing": "Pisteväli (metriä)",
+        "cutoff": "Tulosten enimmäismäärä pistettä kohden",
+        "surface": "Hakunäkymä",
+        "device": "Laite",
+        "grid": "Ruudukon koko",
+        "subjectReference": "Toimipisteen viite",
+        "identityRevision": "Sijainti-identiteetin revisio",
+        "engine": "Hakukone",
+        "resultKind": "Tulostyyppi",
+        "rankScale": "Sijoitusasteikko",
+        "operatingSystem": "Käyttöjärjestelmä",
+        "zoom": "Kartan zoomaus",
+        "calendarReference": "Kalenteriviite",
+        "calendarEpoch": "Kalenteriversio",
+        "frequency": "Toistuvuus",
+        "cron": "Cron-lauseke",
+        "timeOfDay": "Kellonaika",
+        "timezone": "Kalenterin aikavyöhyke",
+        "jitter": "Ajastuksen hajonta",
+        "configuredDepth": "Määritetty kalenterisyvyys",
+        "providerPolicy": "Määritetty palveluntarjoajakäytäntö",
+        "retainedGrid": "7 × 7 (säilytetty historia)",
+        "gridPilotHelp": "Pilotti tukee ruudukoita 1 × 1, 3 × 3 ja 5 × 5. Suurempien ruudukoiden laajuus ja budjetti on hyväksyttävä erikseen."
+      },
+      "surfaces": {
+        "maps": "Maps-tulokset",
+        "local_finder": "Local Finder -tulokset"
+      },
+      "devices": {
+        "desktop": "Tietokone",
+        "mobile": "Mobiili",
+        "unknown": "Tuntematon laite"
+      },
+      "states": {
+        "active": "Aktiivinen",
+        "archived": "Arkistoitu"
+      },
+      "modes": {
+        "archived": "Arkistoitu ajastus",
+        "manual": "Manuaalinen",
+        "paused": "Keskeytetty",
+        "scheduled": "Ajastettu suoritus",
+        "unknown": "Tuntematon"
+      },
+      "readiness": {
+        "archived": "Tämä monitori on arkistoitu.",
+        "subject_changed": "Toimipiste on muuttunut. Tarkista ja tallenna uusi revisio.",
+        "keyword_changed": "Valittu avainsana on muuttunut tai ei ole käytettävissä. Tarkista valinta.",
+        "manual": "Toistuvaa suoritusta ei ole käytössä.",
+        "paused": "Tallennettu ajastusasetus on keskeytetty.",
+        "schedule_archived": "Tallennettu ajastus on arkistoitu. Manuaaliset tarkistukset käyttävät yhä tätä monitoria.",
+        "definition_changed": "Ajastus viittaa aiempaan määritykseen.",
+        "calendar_changed": "Kalenteri on muuttunut tai ei ole käytettävissä. Tarkista se ennen ajastamista."
+      },
+      "errors": {
+        "conflict": "Tallennettu määritys on muuttunut. Lataa se uudelleen ja tarkista ennen uutta tallennusta.",
+        "invalid": "Osa määrityskentistä on virheellisiä. Tarkista lomake.",
+        "forbidden": "Käyttöoikeus tämän projektin muuttamiseen on poistunut.",
+        "unavailable": "Pyydetty sijainti tai monitori ei ole käytettävissä. Lataa uudelleen ja yritä uudestaan."
+      },
+      "reload": "Lataa nykyinen määritys uudelleen",
+      "capturedScope": "Tallennettu mittauslaajuus",
+      "capturedCalendar": "Tallennettu kalenteri",
+      "noSavedCalendar": "Tälle ajastusasetukselle ei ole tallennettua kalenteria.",
+      "unrestricted": "Rajoittamaton",
+      "notSet": "Ei asetettu",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Maps-listaus",
+        "listing": "Local Finder -listaus"
+      },
+      "rankScales": {
+        "pack_slot": "Local pack -paikka",
+        "maps_organic": "Orgaaninen Maps-sijoitus",
+        "finder_organic": "Orgaaninen Local Finder -sijoitus",
+        "finder_group": "Local Finder -listausryhmä (sisältää mainospaikat)"
+      },
+      "frequencies": {
+        "daily": "Päivittäin",
+        "weekly": "Viikoittain",
+        "monthly": "Kuukausittain",
+        "custom_cron": "Mukautettu cron"
+      },
+      "manual": {
+        "title": "Aja tämä monitori",
+        "help": "Valitse yhteys, tarkista tehtävien kokonaismäärä ja palveluntarjoajan veloitus ja vahvista. Paneelin avaaminen tai tallennetun tilan päivittäminen ei ota yhteyttä palveluntarjoajaan.",
+        "connection": "Palveluntarjoajan yhteys",
+        "chooseConnection": "Valitse yhteys",
+        "noConnection": "Yhdistä tuettu palveluntarjoaja kohdassa Palveluntarjoajat, jotta voit ajaa tämän monitorin.",
+        "preview": "Tarkista ajo",
+        "consent": "Vahvista palveluntarjoajan veloitus",
+        "taskCount": "Avainsana-pistetehtäviä tässä ajossa: {count}.",
+        "expires": "Hinta-arvio vanhenee: {time}",
+        "consentHelp": "Vahvistus valtuuttaa vain tämän ajon. Se ei ota ajastusta käyttöön.",
+        "confirmLaunch": "Vahvista ja aja",
+        "refreshRecorded": "Päivitä tallennettu tila",
+        "noRun": "Ei vielä tallennettua ajoa.",
+        "recordedRun": "Viimeisin tallennettu ajo",
+        "progress": "{complete}/{total} tehtävää valmiina",
+        "receiptHelp": "Tuntematon hyväksyntä pysyy ratkaisemattomana. Päivittäminen ei lähetä tehtävää uudelleen eikä kerää palveluntarjoajan tuloksia.",
+        "keyword": "Avainsana",
+        "point": "Piste",
+        "coordinate": "Koordinaatit",
+        "status": "Tallennettu tila",
+        "pointNumber": "Piste {number}",
+        "unknown": "Tuntematon",
+        "nativeCents": "USD-sentit",
+        "errors": {
+          "forbidden": "Et voi käynnistää tätä monitoria.",
+          "invalid": "Tarkista valitut ajon asetukset.",
+          "conflict": "Monitori tai sen yhteys on muuttunut. Tarkista uusi ajo.",
+          "expired": "Hinta-arvio on vanhentunut. Tarkista uusi ajo.",
+          "unavailable": "Tämä ajo ei ole juuri nyt käytettävissä. Päivitä tallennettu tila ennen uutta yritystä."
+        },
+        "unavailable": {
+          "capability_unregistered": "Tätä paikallishakuominaisuutta ei ole rekisteröity. Valitse tuettu määritys.",
+          "connection_unavailable": "Tämä yhteys ei ole käytettävissä. Tarkista se kohdassa Palveluntarjoajat.",
+          "unsupported": "Palveluntarjoaja ei tue tätä monitorin määritystä. Muokkaa sen hakuasetuksia.",
+          "pricing_unavailable": "Palveluntarjoajan kokonaisveloitusta ei tunneta. Maksullista ajoa ei voi aloittaa.",
+          "worker_unavailable": "Suorituksen worker on poissa käytöstä. Ota worker käyttöön ennen ajon asettamista jonoon."
+        },
+        "states": {
+          "awaiting_dispatch": "Odottaa aloitusta",
+          "cancelled": "Peruutettu",
+          "needs_provider_evidence": "Palveluntarjoajan hyväksyntä on tuntematon",
+          "pending_reconciliation": "Vahvistustiedot vaativat tarkistuksen",
+          "accounting_pending": "Vahvistetaan palveluntarjoajan veloitusta",
+          "awaiting_collection": "Hyväksytty, tulokset odottavat",
+          "owner_release_pending": "Viimeistellään tallennettua tulosta",
+          "complete": "Valmis",
+          "unavailable": "Ei käytettävissä"
+        },
+        "queue": {
+          "queued": "Ajo on jonossa. Worker tarkistaa hyväksytyn laajuuden ja hinnan uudelleen ennen käynnistystä.",
+          "running": "Worker käsittelee tätä ajoa.",
+          "blocked": "Tämä ajo vaatii tarkistuksen. Sen tallennetut tulokset ja ratkaisemattomat veloitukset säilyvät.",
+          "complete": "Worker on saattanut tämän ajon valmiiksi."
+        },
+        "loadingRecorded": "Ladataan tallennettua tilaa…",
+        "activationRequired": "Aktivoi maksullinen paketti, jotta voit suorittaa tämän toiminnon."
+      },
+      "recurring": {
+        "title": "Toistuvat paikallismittaukset",
+        "loading": "Ladataan tallennettua ajastusta…",
+        "unavailable": "Ajastusta ei voitu tarkistaa. Lataa uudelleen ja tarkista käyttöoikeus, lähteen muutokset tai workerin määritys.",
+        "disabled": "Automaattinen paikallissuoritus on poissa käytöstä tässä instanssissa. Operaattorin on otettava olemassa oleva taustaprosessi erikseen käyttöön ennen hyväksyntää. Tallennetut ajot pysyvät luettavissa.",
+        "calendar": "Kalenteri",
+        "chooseCalendar": "Valitse olemassa oleva kalenteri",
+        "projectTimezone": "Projektin aikavyöhyke",
+        "connection": "Oman avaimen yhteys",
+        "chooseConnection": "Valitse yhteys",
+        "perOccurrence": "Enimmäissumma mittausta kohden (USD)",
+        "total": "Enimmäissumma yhteensä (USD)",
+        "maximumOccurrences": "Mittausten enimmäismäärä",
+        "validUntil": "Hyväksynnän päättyminen (oma aikavyöhyke)",
+        "invalid": "Tarkista pakolliset kentät ja rajat.",
+        "policy": "Hyväksy juuri tämä ruudukko ja kalenteri. Jokainen erääntyvä mittaus saa uuden tarjouksen tallennetun hintaversion ja katon mukaan. Väliin jääneet kokonaiset jaksot ohitetaan. Tuntemattomaksi jäänyt hyväksytty työ estää uuden oston. Myönnetyt tarjoukset lasketaan varovaisesti kokonaiskattoon, vaikka tehtävää ei lähetettäisi.",
+        "review": "Tarkista toistuva hyväksyntä",
+        "next": "Seuraava määritetty mittauskerta",
+        "validThrough": "Hyväksyntä päättyy",
+        "issuedCeiling": "Myönnetty tarjousvaltuutus",
+        "status": "Tallennettu tila",
+        "noApproval": "Tälle ajastusasetukselle ei ole voimassa maksullista toistuvaa hyväksyntää.",
+        "tooManyChoices": "Vaihtoehtoja on enemmän kuin tähän rajattuun lomakkeeseen mahtuu. Rajaa tai arkistoi kalentereita tai yhteyksiä ennen tarkistusta.",
+        "pause": "Keskeytä tulevat mittaukset",
+        "reviewNotice": "Tämä vahvistus valtuuttaa tulevat mittaukset valittuun päättymisajankohtaan ja määritettyihin rajoihin asti. Pyyntöä palveluntarjoajalle ei lähetetä vielä.",
+        "capturedCalendar": "Kalenteri: {frequency}, {timezone}",
+        "quoted": "Nykyinen tarkka tarjous",
+        "approve": "Hyväksy toistuvat mittaukset",
+        "cancel": "Peruuta",
+        "states": {
+          "active": "Aktiivinen valtuutus",
+          "blocked": "Estetty, tarkista uudelleen",
+          "finished": "Valtuutus päättynyt"
+        },
+        "frequencies": {
+          "daily": "päivittäin",
+          "weekly": "viikoittain",
+          "monthly": "kuukausittain",
+          "custom_cron": "mukautettu kalenteri"
+        },
+        "activationRequired": "Aktivoi maksullinen paketti, jotta voit suorittaa tämän toiminnon."
+      },
+      "results": {
+        "title": "Ajon tulokset",
+        "history": "Ajohistoria",
+        "rank": "Kelpuutettu yrityssijoitus",
+        "unknown": "Tuntematon",
+        "evidence": "Lähdeaineisto",
+        "freshness": "Tuoreus",
+        "observedAt": "Havaintoaika",
+        "receipt": "Kuitin tila",
+        "points": "Mitatut pisteet",
+        "grid": "Näytteistetty pisteruudukko",
+        "business": "Yritys",
+        "nativeGroup": "Natiivi ryhmäsijoitus",
+        "nativeAbsolute": "Natiivi absoluuttinen sijoitus",
+        "promotion": "Mainostila",
+        "identityMatch": "Identiteettivastaavuus",
+        "pointEvidence": "Säilytetyt pistelistaukset",
+        "scope": "Tallennettu laajuus",
+        "reason": "Laatusyy",
+        "none": "Ei mitään",
+        "observedRank": "Havaittu sijoitus ennen laajuuden kelpuutusta",
+        "loading": "Ladataan säilytettyä lähdeaineistoa…",
+        "seedHelp": "Koordinaatit ovat palveluntarjoajan kuittaamia haun lähtöpisteitä, eivät todiste havainnoijan tarkasta sijainnista. Puuttuva kuittaus pysyy tuntemattomana.",
+        "unavailable": "Tämä tallennettu ajo ei ole käytettävissä valitulle projektille, seurannalle tai ajankohdalle.",
+        "empty": "Ei vielä tallennettuja ajoja. Ajo edellyttää erillisen esikatselun ja kustannusten vahvistuksen.",
+        "asOf": "Raportin ajankohta",
+        "accountingHelp": "Todiste valitaan raporttiajan mukaisesti. Kuitin ja kirjanpidon tilat näyttävät nykyisen tilansa.",
+        "topN": "Havaittu Top {n}",
+        "observedCoverage": "Havaittu kattavuus",
+        "dataCoverage": "Tuoreen datan kattavuus",
+        "bounds": "Näytteen rajat",
+        "comparisonHelp": "Tuoreus perustuu projektin nykyiseen käytäntöön ja seurannan alkuperäisiin tallennettuihin asetuksiin. Vertailu edellyttää yhteensopivia tallennettuja laajuuksia.",
+        "exportCsv": "Vie Local CSV v1",
+        "exportJson": "Vie Local JSON v1",
+        "pointHistory": "Pistehistoria",
+        "pointHistoryHelp": "Tallennetut yritykset juuri tälle pisteelle, avainsanalle, identiteetille ja käytännölle valitulla jaksolla. Muuttunut laajuus aloittaa oman historiansa.",
+        "pointHistoryMore": "Lataa aiemmat yritykset",
+        "evidenceStates": {
+          "positive": "Vahvistettu positiivinen sijoitus",
+          "known_absent": "Todistetusti poissa",
+          "unknown": "Tuntematon",
+          "unsupported": "Ei tuettu",
+          "not_observed": "Ei havaittu"
+        },
+        "freshnessStates": {
+          "fresh": "Tuore",
+          "stale": "Vanhentunut",
+          "unknown": "Tuntematon"
+        },
+        "matchStates": {
+          "confirmed": "Vahvistettu",
+          "candidate": "Ehdokas",
+          "rejected": "Hylätty",
+          "unavailable": "Ei käytettävissä"
+        },
+        "promotionStates": {
+          "organic": "Orgaaninen",
+          "promoted": "Mainostettu",
+          "unknown": "Tuntematon"
+        },
+        "reasonStates": {
+          "not_completed": "Ei suoritettu",
+          "unsupported": "Ei-tuettu laajuus",
+          "missing_scope": "Laajuustodiste puuttuu",
+          "scope_mismatch": "Laajuus eroaa",
+          "missing_normalization": "Normalisointitodiste puuttuu",
+          "invalid_position": "Virheellinen natiivisijoitus",
+          "insufficient_depth": "Keräyssyvyys on liian pieni",
+          "current_scope_unavailable": "Nykyinen laajuus ei ole käytettävissä",
+          "unproven_absence": "Puuttumista ei ole todistettu",
+          "future_observation": "Tuleva havainto",
+          "missing_observation_time": "Havaintoaika puuttuu"
+        },
+        "historyWindow": "Historiajakso",
+        "allHistory": "Koko säilytetty historia",
+        "historyDays": "Viimeiset {days} päivää",
+        "customHistory": "Mukautettu jakso",
+        "historyWindowHelp": "Jaksot päättyvät tallennettuun raporttiaikaan, ja päivät lasketaan täysinä 24 tunnin vuorokausina. Päivämäärät näytetään raportin aikavyöhykkeellä. Historian lukeminen ei käynnistä skannausta.",
+        "historyBounds": "Alkaen {from}, päättyen {to}",
+        "historyCount": "{count, plural, one {# tallennettu ajo tällä jaksolla} other {# tallennettua ajoa tällä jaksolla}}",
+        "matcherVersionMixed": "Tämä skannaus käyttää eri täsmäyssääntöjä. Yksittäisten pisteiden tulokset ovat yhä saatavilla. Yhdistetty sijoitusmittari ei ole käytettävissä."
+      },
+      "retry": {
+        "title": "Aja valitut epäonnistuneet pisteet uudelleen",
+        "help": "Valitse vain alkuperäiset tehtävät, jotka on todistetusti hylätty tai jätetty lähettämättä. Tämä on uusi maksullinen ajo uudella tarjouksella. Hyväksytty tai ratkaisematon tehtävä kerätään tai täsmäytetään loppuun alkuperäisessä ajossaan.",
+        "parentCount": "Alkuperäisen ajon kohteita: {count}.",
+        "childScope": "Valittu uudelleenyritys: {selected}/{parent} alkuperäisestä kohteesta. Kattavuus kuvaa vain tätä valintaa.",
+        "selection": "Alkuperäiset pisteet",
+        "point": "Piste {point}",
+        "confirm": "Vahvista osajoukon maksullinen uudelleenajo",
+        "queued": "Uudelleenyritys jonossa: {id}",
+        "reasons": {
+          "eligible_rejected": "Todistetusti hylätty",
+          "eligible_unsent": "Todistetusti lähettämättä",
+          "accepted_original": "Hyväksytty: kerää alkuperäinen tehtävä",
+          "unknown_acceptance": "Hyväksyntä ratkaisematta: täsmäytä alkuperäinen tehtävä",
+          "in_progress": "Alkuperäinen tehtävä on kesken",
+          "accounting_pending": "Kirjanpito on kesken",
+          "reconciliation_pending": "Täsmäytys on kesken",
+          "owner_retained": "Alkuperäinen omistajuus säilyy",
+          "proof_unavailable": "Natiivi päättymistodiste ei ole saatavilla"
+        }
+      },
+      "center": {
+        "title": "Mittauksen keskipiste",
+        "help": "Valitse tallennettu sijainti, niin sen koordinaatit kopioidaan. Seurattava yritys pysyy samana.",
+        "choose": "Valitse tallennettu sijainti",
+        "search": "Hae nimellä tai osoitteella",
+        "missingCoordinates": "Ei tallennettuja koordinaatteja",
+        "empty": "Ei vielä tallennettuja koordinaatteja. Lisää ne toimipaikkaan tai syötä ne alle.",
+        "manual": "Lisäasetukset: syötä koordinaatit",
+        "previewEmpty": "Valitse keskipiste, niin näet mittauspisteiden esikatselun.",
+        "preview": "{count, plural, one {# suunniteltu piste} other {# suunniteltua pistettä}}",
+        "previewSpacing": "Pisteväli: {metres} m",
+        "previewHelp": "Pisteiden asettelu, pohjoinen ylhäällä. Yhtään tulosta ei ole mitattu.",
+        "showPoints": "Näytä pisteiden koordinaatit",
+        "previewInvalid": "Näillä asetuksilla ei muodostu ruudukkoa. Tarkista koordinaatit ja pisteväli."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Valitse markkina",
+      "paused": "Tauolla",
+      "add": "Lisää {count, plural, one {markkina} other {# markkinaa}}",
+      "addMarkets": "Lisää markkinoita",
+      "allLanguages": "Kaikki kielet",
+      "cancel": "Peruuta",
+      "catalog": "Luettelo",
+      "desktop": "Tietokone",
+      "estimateProviderCost": "Arvioi palveluntarjoajan kustannus",
+      "languages": "Kielet",
+      "location": "Sijainti",
+      "locationCity": "Kaupunki",
+      "locationClearSearch": "Tyhjennä sijaintihaku",
+      "locationCountries": "Maat",
+      "locationNoMatching": "Ei vastaavia sijainteja. Kokeile toista nimeä tai valitse maa.",
+      "locationRegion": "Alue",
+      "locationRegionsAndCities": "Alueet ja kaupungit",
+      "locationSearching": "Haetaan sijainteja…",
+      "markets": "Markkinat",
+      "mobile": "Mobiili",
+      "moreLanguages": "Lisää kieliä",
+      "newMarket": "Uusi markkina",
+      "noMatchingLanguages": "Yksikään tuettu kieli ei vastaa hakua.",
+      "noVolume": "ei hakuvolyymia/KD:tä",
+      "researchUnavailable": "{language}: tälle markkinalle ei ole hakuvolyymi- eikä vaikeustietoja. Sijoituksia seurataan normaalisti.",
+      "searchAllLanguages": "Hae kaikista tuetuista kielistä",
+      "searchMarkets": "Hae markkinoita…",
+      "searchMoreLanguages": "Hae lisää kieliä",
+      "selected": "{count, plural, one {# markkina valittu} other {# markkinaa valittu}}",
+      "suggestedLanguages": "Ehdotetut kielet",
+      "suggestedOnly": "Vain ehdotetut",
+      "tracked": "Seurattu",
+      "trackedMarkets": "Seuratut markkinat"
+    },
+    "measurementHelp": {
+      "explain": "Selitys: {title}",
+      "close": "Sulje",
+      "glossary": "Koko selitys: {title}",
+      "unknownVersion": "Yksityiskohtaista määritelmää ei ole tälle versiolle.",
+      "neutralDefinition": "Raportti tunnistaa mittauksen, mutta yksityiskohtaista määritelmää ei ole saatavilla.",
+      "contextLoading": "Raportin konteksti latautuu. Määritelmä on yhä saatavilla.",
+      "contextError": "Raportin konteksti ei ole saatavilla. Tämä ei tarkoita nollatulosta.",
+      "unknownValue": "Tuntematon",
+      "counts": {
+        "expected": "Odotetut kohteet",
+        "measured": "Varmistetut havaitut kohteet",
+        "ranked": "Sijoittuneet kohteet",
+        "knownAbsent": "Vahvistetusti poissa",
+        "unknown": "Tuntemattomat tulokset",
+        "neverChecked": "Ei koskaan havaittu",
+        "failed": "Epäonnistuneet yritykset",
+        "stale": "Vanhentuneet havainnot",
+        "unsupported": "Ei tuettu",
+        "freshDeterminate": "Tuoreet varmistetut kohteet",
+        "comparable": "Vertailukelpoiset parittaiset kohteet",
+        "metricEligible": "Mittariin kelpaavat kohteet",
+        "unknownFreshness": "Kohteet, joiden tuoreus on tuntematon"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Orgaaninen näkyvyys",
+          "versions": {
+            "v1": {
+              "definition": "Versioitu indeksi orgaanisista tuloksista 20 ensimmäisen sijoituksen joukossa.",
+              "interpretation": "Lue indeksiä yhdessä havaitun kattavuuden, tuoreiden varmistettujen lukumäärien ja vertailukelpoisten kohteiden kanssa.",
+              "limitation": "Tämä ei ole liikennettä eikä liidejä. Tuntematon tulos ei ole vahvistettu poissaolo. Pelkkä kattavuuden muuttuminen ei todista parannusta."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Orgaaninen Top 10 -osuus",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Niiden ehdot täyttävien varmistettujen kohteiden osuus, jotka on vahvistettu orgaanisessa top 10:ssä.",
+              "interpretation": "Lue osuus yhdessä saman laajuuden odotettujen, mitattujen ja sijoittuneiden määrien kanssa.",
+              "limitation": "Tuntemattomat kohteet eivät ole sijoittuneita eivätkä puuttuvia. Sama prosenttiluku voi kuvata eri kattavuutta. Vertailu vaatii vertailukelpoisen kohortin."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Orgaaninen sijoitus",
+          "versions": {
+            "help-v1": {
+              "definition": "Orgaanisen linkin vahvistettu sijoitus sen ilmoitetulla sijoitusasteikolla.",
+              "interpretation": "Vertaile sijoituksia vain yhteensopivan hakulaajuuden ja menetelmän sisällä.",
+              "limitation": "Yrityspaikka, Maps-listaus tai hakuominaisuuden esiintyminen ei ole orgaaninen sijoitus. Tuntemattomalle tai puuttuvalle tulokselle ei anneta keinotekoista sijoitusta."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Hakuominaisuuden esiintyminen",
+          "versions": {
+            "help-v1": {
+              "definition": "Kertoo, onko hakutulosten lohko havaittu, esimerkiksi paikalliset Google-tulokset eli kartan kanssa näytettävät yritykset tavallisissa Google-tuloksissa.",
+              "interpretation": "Näkyvä lohko ja lohkon sisällä vahvistettu kohde ovat erillisiä havaintoja.",
+              "limitation": "Havaitsematta jäänyt lohko, vahvistamaton yritys, tuntematon identiteetti ja ei-tuettu mittaus tarkoittavat eri asioita."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Paikalliset Google-tulokset",
+          "versions": {
+            "help-v1": {
+              "definition": "Kartan kanssa näytettävät yritykset tavallisissa Google-tuloksissa. Yrityspaikka tarkoittaa nimenomaisesti vahvistettua toimipistettä.",
+              "interpretation": "Toimipaikan pysyvä identiteetti sekä alkuperäinen lohko, sivu ja paikka yksilöivät havainnon.",
+              "limitation": "Yhteinen domain tai samankaltainen nimi on vain ehdokas. Mainostettu tulos tai tulos, jonka mainostilaa ei tunneta, ei kelpaa orgaaniseksi. Maps ja Local Finder käyttävät erillisiä asteikkoja."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-sijoitus",
+          "versions": {
+            "help-v1": {
+              "definition": "Vahvistettu listaussijoitus Google Maps -näkymässä, omalla sijoitusasteikollaan.",
+              "interpretation": "Pidä Maps-havainnot erillään tavallisista Google-tuloksista ja Local Finder -havainnoista.",
+              "limitation": "Tämä selitys ei tarkoita, että Maps-mittaus olisi käytettävissä. Ei-tuettu mittaus ei ole puuttuva yritys eikä nollasijoitus."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder -sijoitus",
+          "versions": {
+            "help-v1": {
+              "definition": "Vahvistettu listaussijoitus Googlen laajennetussa paikallistulosnäkymässä, omalla asteikollaan.",
+              "interpretation": "Pidä Local Finder -havainnot erillään tavallisten tulosten yrityspaikoista ja Mapsista.",
+              "limitation": "Tämä selitys ei ota Local Finder -mittausta käyttöön. Tuntematon tai ei-tuettu havainto ei todista poissaoloa."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Sijoittuneiden keskimääräinen sijoitus",
+          "versions": {
+            "help-v1": {
+              "definition": "Keskimääräinen sijoitus kohteilla, joilla on vahvistettu positiivinen sijoitus yhdessä yhteensopivassa laajuudessa ja sijoitusasteikossa.",
+              "interpretation": "Lue sijoittuneiden määrä ja kattavuus keskiarvon rinnalla.",
+              "limitation": "Puuttuva tai tuntematon kohde ei saa sijoitusta 0 eikä 101. Pelkkä havaintojen katoaminen ei todista parannusta."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Havaintoaika",
+          "versions": {
+            "help-v1": {
+              "definition": "Hetki, jolloin hakutulos havaittiin, ei hetki, jolloin raportti tai välimuisti luettiin.",
+              "interpretation": "Pyydetyllä ajalla, kirjatulla ajalla, havaintoajalla ja raportin ajankohdalla on eri merkitykset.",
+              "limitation": "Välimuistituloksen lukeminen ei luo uutta havaintoa eikä tee vanhasta datasta tuoretta. Puuttuva historiallinen aikaleima pysyy tuntemattomana."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datan laatu ja kattavuus",
+          "versions": {
+            "help-v1": {
+              "definition": "Havaittu kattavuus kuvaa varmistettuja säilytettyjä havaintoja. Tuore kattavuus vaatii lisäksi nimenomaisen tuoreuskäytännön.",
+              "interpretation": "Lue odotetut, havaitut, tuoreet varmistetut, tuntemattomat ja vertailukelpoiset määrät erikseen. Vertailukelpoinen määrä kuvaa parittaisia kohteita, ei kattavuutta.",
+              "limitation": "Tuntematon tuoreus ei ole sama kuin tuore. Epäonnistunut yritys voi esiintyä yhdessä säilytetyn onnistuneen havainnon kanssa. Laatumäärät eivät välttämättä sulje toisiaan pois."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Vertailukelpoinen muutos",
+          "versions": {
+            "help-v1": {
+              "definition": "Muutos havaintojen välillä, kun laajuus, menetelmä, identiteetti ja todiste ovat yhteensopivia.",
+              "interpretation": "Lue parittainen vertailukelpoinen määrä ja alkuperäiset havaintopäivät. Prosenttiyksikön muutos on eri asia kuin suhteellinen prosenttimuutos.",
+              "limitation": "Puuttuva vertailutaso, muuttunut laajuus, mukaan tulo, poistuminen tai paluu ei ole tavallista numeerista liikettä. Pelkkä joukon muuttuminen ei todista parannusta."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Havaittu ja toivottu URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Havaittu URL on sivu, joka kyseisessä havainnossa todella löytyi. Toivottu URL on määritetty kohde.",
+              "interpretation": "Kun luet historiallisen tarkistuksen tulosta, käytä sen havaittua URL-osoitetta.",
+              "limitation": "Tämän päivän URL tai toivottu URL ei voi paikata puuttuvaa historiallista havaittua URL-osoitetta. Puuttuva lähdeaineisto ei ole saatavilla."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Palveluntarjoajan käyttö ja kustannus",
+          "versions": {
+            "help-v1": {
+              "definition": "Arvio ennen suoritusta on eri asia kuin vahvistettu palveluntarjoajan käyttö tai kustannus tilityksen jälkeen.",
+              "interpretation": "Lue luvut niiden omassa yksikössä. Palveluntarjoajan kustannus, asiakasveloitus ja sovelluksen krediitit ovat erillisiä mittareita.",
+              "limitation": "Hakukiintiö ei ole USD. Tuntematon veloitus ei ole nolla, eikä välimuistista luettu tieto ole uusi maksullinen pyyntö. Ohje ei hae nykyisiä hintoja eikä aja tarkistuksia."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Tulossyvyys",
+          "versions": {
+            "help-v1": {
+              "definition": "Pyydetty tulossyvyys on eri asia kuin syvyys, jonka havainto todistaa täydelliseksi.",
+              "interpretation": "Tulkitse puuttuva kohde havaitun laajuuden, tulostyypin, sijoitusasteikon ja täydellisyysaineiston avulla.",
+              "limitation": "Pelkkä pyydetty syvyys ei todista puuttumista. Tuntematon täydellisyys pysyy tuntemattomana; orgaaninen täydellisyys ei todista paikallisen lohkon täydellisyyttä."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Hakusijainti",
+          "versions": {
+            "help-v1": {
+              "definition": "Sijainti, jossa haku simuloidaan. Tämä eroaa yrityksen osoitteesta ja toimipisteen identiteetistä.",
+              "interpretation": "Lue määritetty ja voimassa oleva hakulaajuus, kun palveluntarjoaja korvaa sijainnin.",
+              "limitation": "Yksi kaupunkihavainto ei kata jokaista pistettä siinä kaupungissa. Maatasolle siirtyminen ei ole todiste pyydetystä kaupungista."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Ajastus ja näkymän päivitys",
+          "versions": {
+            "help-v1": {
+              "definition": "Ajastus pyytää uusia havaintoja; näkymän päivittäminen lukee tallennetut raporttitiedot.",
+              "interpretation": "Lue alkuperäinen havaintoaika ja nimenomainen tuoreuskäytäntö riippumatta siitä, milloin näkymä päivitettiin.",
+              "limitation": "Ohjeen avaaminen tai widgetin lukeminen ei käynnistä palveluntarjoajan tarkistusta, ei muuta ajastusta eikä tee välimuistihavainnosta uutta."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Orgaaninen näkyvyys",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Versioitu indeksi orgaanisista tuloksista 20 ensimmäisessä sijoituksessa.",
+              "interpretation": "Lue indeksi yhdessä havaitun kattavuuden, tuoreiden varmistettujen lukumäärien ja vertailukelpoisten kohteiden kanssa.",
+              "limitation": "Tämä ei ole liikennettä eikä liidejä. Tuntemattomat tulokset eivät ole vahvistettu puuttuminen; pelkkä kattavuuden muutos ei todista parannusta."
+            },
+            "visibility-top20-v2": {
+              "definition": "Hakuvolyymilla painotettu sijoitusvoima Googlen Top 20 -tuloksissa.",
+              "interpretation": "100 % tarkoittaa, että jokainen mitattu avainsana on sijalla 1. Myös Top 10 -tarkistusten vahvistetut sijoitukset lasketaan mukaan.",
+              "limitation": "Puuttuvat tulokset pysyvät tuntemattomina, ellei kattavuus todista puuttumista sijoitukseen 20 asti. Tarkista kattavuus tämän pistemäärän rinnalla."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Kilpailijan share of voice",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Valitun domainin osuus valittujen domainien hakuvolyymilla painotetuista lineaarisista Top 10 -pisteistä.",
+              "interpretation": "Kaikki domainit käyttävät samaa kelpuutettua avainsanajoukkoa ja samoja painoja. Lue havaittu kattavuus ja tuore kattavuus prosenttiluvun rinnalla.",
+              "limitation": "Tämä on valittujen domainien suhteellinen indeksi, ei markkinaosuus, liikenne tai liidit. Tuntemattomat ja vanhentuneet havainnot jätetään pois. Jos kokonaispisteet ovat nolla, prosenttia ei lasketa. Versio 2 muuttaa puuttuvien hakuvolyymien ja puutteellisten havaintojen aiempaa käsittelyä."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Mittausasetukset",
+      "displayHelp": "Tämän näkymän muokkaaminen, lukeminen tai piilottaminen ei käynnistä mittausta eikä muuta ajastusta.",
+      "readOnly": "Voit tarkastella asetuksia. Mittauksen ja ajastuksen muutokset eivät ole käytettävissä.",
+      "manualOnly": "Vain manuaaliset mittaukset; tässä ei luoda ajastusta.",
+      "enabled": "Käytössä",
+      "paused": "Keskeytetty",
+      "unavailable": "Vaihtoehto ei ole käytettävissä",
+      "invalidSettings": "Tarkista merkityt asetukset. Käytä tuettua kellonaikaa, aikavyöhykettä ja kalenterivalintaa sekä 0-120 minuutin hajontaa.",
+      "preview": "Tarkista mittauksen tarjous",
+      "cancel": "Peruuta",
+      "selectionChanged": "Valittu laajuus muuttui. Sulje nämä säätimet ja avaa ne uudelleen.",
+      "quoteReview": "Tarjouksen ja laajuuden tarkistus",
+      "scopeReview": "Määritetty ja voimassa oleva laajuus",
+      "configured": "Määritetty laajuus",
+      "effective": "Voimassa oleva laajuus",
+      "effectiveUnknown": "Voimassa oleva laajuus on tuntematon; määritetty laajuus ei todista palveluntarjoajan geopaikannusta.",
+      "geoHelp": "Kaupunki tai piste määrittää yhden hakulaajuuden, ei koko alueen kattavuutta. Toimipisteen osoite ja hakusijainti ovat eri asioita.",
+      "counts": "{keywords} avainsanaa; {targets} kohdetta; {eligible} kelvollista kohdetta.",
+      "overlaps": "{count} muuta aktiivista ajoa osuu tähän valintaan.",
+      "manualEstimate": "Arvioitu käyttö yhdelle manuaaliselle ajolle",
+      "amountUnknown": "Tuntematon summa",
+      "estimateHelp": "Nämä ovat arvioita kunkin palveluntarjoajan omassa yksikössä, eivät vahvistettua käyttöä. Osasummat kattavat vain tunnetut kohteet; tuntematon ei ole koskaan nolla. Valuuttoja tai yksiköitä ei yhdistetä.",
+      "scheduleForecast": "Ajastuksen ennuste",
+      "calendarWindow": "{count} erääntyvää ajokertaa aikavälillä {start}-{end} ({timezone}), palvelimen kalenterin mukaan.",
+      "nextRun": "Seuraava suunniteltu ajokerta: {time} ({timezone}).",
+      "nextRunUnknown": "Seuraavaa ajokertaa ei saatu määritettyä.",
+      "noScheduleForecast": "Ajastuksen ennustetta ei ole saatavilla.",
+      "quoteMetadata": "Kyvykkyys {capability}; hintaversio {rate}; tarjous vanhenee {expiry}.",
+      "budgetRecheck": "Budjetti ja suoritus tarkistetaan uudelleen käynnistettäessä. Tarjous ei ole varaus eikä toteutunut veloitus.",
+      "scheduleDraft": "Tuleva ajastus",
+      "scheduleHelp": "Tämän luonnoksen muokkaaminen ei muuta nykyistä ajastusta. Tallennus muuttaa tulevia ajokertoja eikä koskaan käynnistä välitöntä skannausta.",
+      "manualLaunch": "Käynnistä manuaalinen mittaus",
+      "manualConsent": "Olen tarkistanut tämän tarkan laajuuden ja palveluntarjoajan oman yksikön arvion ja pyydän yhden manuaalisen ajon.",
+      "launch": "Pyydä manuaalinen ajo",
+      "saveSchedule": "Tallenna tuleva ajastusasetus",
+      "scheduleConsent": "Olen tarkistanut kalenterin ja arviot ja otan muutoksen käyttöön tulevissa ajokerroissa.",
+      "saveScheduleButton": "Tallenna tuleva ajastus",
+      "recoverLaunch": "Palauta sama käynnistyspyyntö",
+      "recoverSchedule": "Palauta sama ajastuksen tallennus",
+      "actionFailed": "Toimintoa ei voitu vahvistaa. Luonnoksesi säilyy.",
+      "revisionConflict": "Asetusversio muuttui: luonnos {base}, nykyinen {current}.",
+      "reviewConflictHelp": "Vertaa nykyisiä asetuksia ja luonnostasi. Luonnoksen säilyttäminen ottaa tarkistetun version käyttöön ja vaatii uuden tarjouksen.",
+      "reviewCurrent": "Päivitä nykyiset asetukset",
+      "keepDraftNewRevision": "Säilytä luonnos ja ota tarkistettu versio pohjaksi",
+      "current": "Nykyinen",
+      "yourDraft": "Luonnoksesi",
+      "fields": {
+        "provider": "Palveluntarjoaja",
+        "surface": "Google-tulokset",
+        "geo": "Hakusijainti",
+        "language": "Hakukieli",
+        "device": "Laite",
+        "depth": "Pyydetty syvyys",
+        "enabled": "Ota tulevat ajastetut mittaukset käyttöön",
+        "frequency": "Toistuvuus",
+        "timezone": "Ajastuksen aikavyöhyke",
+        "timeOfDay": "Paikallinen aika (HH:mm)",
+        "jitter": "Hajontaminuutit",
+        "weekday": "Viikonpäivä",
+        "dayOfMonth": "Kuukauden päivä",
+        "cron": "Mukautettu cron-lauseke"
+      },
+      "devices": {
+        "desktop": "Tietokone",
+        "mobile": "Mobiili"
+      },
+      "surfaces": {
+        "web_serp": "Googlen verkkotulokset",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Maa",
+        "region": "Alue",
+        "city": "Kaupunki",
+        "point": "Piste"
+      },
+      "cadences": {
+        "daily": "Päivittäin",
+        "weekly": "Viikoittain",
+        "monthly": "Kuukausittain",
+        "custom_cron": "Mukautettu cron"
+      },
+      "weekdays": {
+        "Monday": "maanantai",
+        "Tuesday": "tiistai",
+        "Wednesday": "keskiviikko",
+        "Thursday": "torstai",
+        "Friday": "perjantai",
+        "Saturday": "lauantai",
+        "Sunday": "sunnuntai"
+      },
+      "units": {
+        "cents": "senttiä",
+        "searches": "hakua",
+        "test": "testiyksikköä"
+      },
+      "certainty": {
+        "estimate": "Arvio",
+        "partial": "Tunnettu välisumma; tuntemattomia kohteita: {count}",
+        "unknown": "{count} kohteen arvio on tuntematon"
+      },
+      "sources": {
+        "project": "Peritty projektista",
+        "schedule": "Peritty ajastuksesta",
+        "keyword": "Peritty avainsanasta",
+        "explicit": "Nimenomainen ohitus",
+        "unknown": "Lähde tuntematon"
+      },
+      "basis": {
+        "resolved_request": "Voimassa olevat valinnat kuvaavat suunniteltua lopullista pyyntöä, eivät vahvistettua Googlen geopaikannusta.",
+        "retained_observation": "Voimassa oleva laajuus viittaa säilytettyyn havaintoaineistoon eikä todista seuraavan ajon laajuutta.",
+        "unknown": "Voimassa olevan laajuuden aineistoa ei ole saatavilla."
+      },
+      "effectiveAt": "Laajuusaineisto havaittu {time}.",
+      "degradation": {
+        "none": "Tunnistettua laajuuden heikkenemistä ei raportoitu. Tämä ei vahvista tulevien tulosten täydellisyyttä.",
+        "location_coarsened": "Voimassa oleva sijainti oli karkeampi kuin määritetty; sitä ei voi verrata määritettyyn kaupunkiin tai pisteeseen.",
+        "location_unverified": "Palveluntarjoajan sijaintia ei vahvistettu.",
+        "language_unverified": "Voimassa olevaa hakukieltä ei vahvistettu.",
+        "device_unverified": "Voimassa olevaa laitetta ei vahvistettu.",
+        "point_unverified": "Voimassa olevaa pistettä ei todistettu; tästä ei voi päätellä tarkkaa pistekattavuutta.",
+        "scope_unknown": "Voimassa oleva laajuus on tuntematon."
+      },
+      "phases": {
+        "previewing": "Luetaan tarjousta…",
+        "launching": "Pyydetään ajoa…",
+        "saving_schedule": "Tallennetaan ajastusasetusta…",
+        "launch_unknown": "Käynnistyksen tulos on tuntematon. Säilytä tämä pyyntö ja selvitä tulos samalla avaimella. Älä tee toista maksullista pyyntöä.",
+        "schedule_unknown": "Tallennuksen tulos on tuntematon. Säilytä tämä tallennuspyyntö ja palauta se ennen uutta tallennusta.",
+        "started": "Ajo on pyydetty; tämä ei ole vahvistettua palveluntarjoajan käyttöä.",
+        "saved": "Tuleva ajastus on tallennettu; manuaalista skannausta ei käynnistetty.",
+        "error": "Tarjousta ei voitu lukea. Luonnoksesi säilyy.",
+        "conflict": "Asetusristiriita vaatii nykyisten tietojen tarkistuksen.",
+        "blocked": "Toiminto on estetty.",
+        "saving_intent": "Tallennetaan tulevia oletuksia…",
+        "intent_unknown": "Tallennusta ei voitu vahvistaa. Palauta sama toiminto ennen laajuuden muuttamista."
+      },
+      "blocks": {
+        "no_provider": "Yhtään yhdistettyä palveluntarjoajaa ei ole käytettävissä.",
+        "provider_disabled": "Määritetty yhteys on poistettu käytöstä.",
+        "needs_reauth": "Määritetty yhteys tarvitsee valtuutuksen.",
+        "unsupported_surface": "Käytössä oleva adapteri ei tue valittua hakunäkymää.",
+        "capability_changed": "Kyvykkyysversio muuttui; tarkista palveluntarjoaja ja hakunäkymä ja esikatsele uudelleen.",
+        "unsupported_device": "Valittua laitetta ei tueta.",
+        "unsupported_geo": "Valittua sijaintia ei tueta.",
+        "unsupported_language": "Valittua hakukieltä ei tueta.",
+        "unsupported_depth": "Valittua syvyyttä ei tueta.",
+        "ambiguous_capability": "Kyvykkyysaineisto on monitulkintaista; mitään vaihtoehtoa ei valita automaattisesti.",
+        "settings_conflict": "Asetukset muuttuivat; tarkista nykyinen versio ja pyydä tarjous uudelleen.",
+        "preview_required": "Pyydä ensin nykyinen tarjous ja tarkista se.",
+        "invalid_quote": "Tarjouksesta puuttuu kelvollinen aineisto laajuudesta, kustannuksesta tai kalenterista. Esikatsele uudelleen.",
+        "preview_expired": "Tarjous on vanhentunut. Esikatsele uudelleen.",
+        "preview_mismatch": "Laajuus tai hinta muuttui. Esikatsele uudelleen.",
+        "rate_changed": "Hintaversio muuttui. Esikatsele uudelleen.",
+        "rate_unavailable": "Nykyinen hintaversio ei ole saatavilla. Hintaa ei oleteta.",
+        "budget_missing": "Vaadittu budjetti puuttuu.",
+        "budget_exhausted": "Nykyinen budjetti on käytetty loppuun.",
+        "usage_reconciliation_required": "Käyttö on täsmäytettävä ennen maksullista työtä.",
+        "duplicate": "Aktiivinen ajo kattaa jo tämän valinnan.",
+        "budget_blocked": "Budjetti estää tämän käynnistyksen.",
+        "nothing_eligible": "Tähän manuaaliseen ajoon ei ole kelvollisia kohteita.",
+        "payment_already_executed": "Tämä maksu on jo käytetty ajoon.",
+        "payment_unavailable": "Tämän palveluntarjoajan maksutietoja ei ole saatavilla. Tarkista maksulähde Käyttö-näkymästä.",
+        "cost_limit_exceeded": "Arvioitu toiminto ylittää kustannusrajansa.",
+        "sample_project": "Esimerkkiprojekteissa ei voi käynnistää maksullisia mittauksia.",
+        "preview_failed": "Tarjousta ei voitu lukea. Luonnoksesi säilyy.",
+        "action_failed": "Toimintoa ei voitu vahvistaa.",
+        "invalid_settings": "Palvelin hylkäsi nämä asetukset tallentamatta niitä.",
+        "forbidden": "Sinulla ei ole oikeutta muuttaa näitä asetuksia.",
+        "unsupported_capability": "Palvelin hylkäsi kyvykkyyden, jota ei tueta.",
+        "measurement_policy_unconfigured": "Määritä mittauskäytäntö ennen uusien tarkistusten ajoa.",
+        "measurement_policy_unsupported": "Mittauskäytäntö ei enää vastaa nykyisiä adaptereita. Tarkista se ja määritä uudelleen.",
+        "save_intent_first": "Tallenna ensin sijainnin, kielen tai laitteen oletukset ja tarkista ajastus sen jälkeen uudelleen.",
+        "scheduler_calendar_unavailable": "Nykyisen ajastintilan ennustetta ei ole saatavilla. Manuaaliset ajot ja ajastuksen nimenomainen keskeytys ovat yhä käytettävissä."
+      },
+      "recoverIntent": "Palauta sama oletusten tallennus",
+      "hostSchedule": "Tarkistettava ajastus",
+      "intentConsent": "Olen tarkistanut tulevat oletukset ja mahdollisen tuntemattoman arvion.",
+      "scheduleScope": "Koko ajastus: {keywords} avainsanaa, {targets} kohdetta, {locations} sijaintia, {languages} kieltä ja {devices} laitetta.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Määritä mittauskäytäntö, ennen kuin tarkistat ajon.",
+        "measurement_policy_unsupported": "Tallennettu käytäntö on tarkistettava nykyisen palveluntarjoajan adapteria varten.",
+        "source_unavailable": "Kohteen tai palveluntarjoajan nykyiset asetukset eivät ole saatavilla.",
+        "settings_revision_unavailable": "Nykyistä asetusversiota ei voi esittää näillä säätimillä.",
+        "default_geo_unavailable": "Oletussijainti ei ole käytettävissä aktiivisilla markkinoilla.",
+        "defaults_missing": "Projektin oletuksia ei ole määritetty.",
+        "needs_reauth": "Palveluntarjoajan yhteys on todennettava uudelleen.",
+        "provider_disabled": "Palveluntarjoajan yhteydet on poistettu käytöstä.",
+        "provider_disconnected": "Yksikään palveluntarjoajan yhteys ei ole valmis.",
+        "provider_missing": "Palveluntarjoajan yhteyttä ei ole määritetty.",
+        "unsupported_capability": "Valitun adapterin kyvykkyys ei ole käytettävissä."
+      },
+      "intentScopeHelp": "Tämä muutos ei luo kohteita eikä kohdista olemassa olevia uudelleen. {count} olemassa olevaa kohdetta perii projektin syvyyden.",
+      "intentHelp": "Sijainti, kieli ja laite koskevat uusia kohteita. Syvyys pätee silloin, kun se periytyy. Tallennus säilyttää olemassa olevien kohteiden identiteetin eikä käynnistä skannausta. Palveluntarjoaja valitaan manuaalisessa ajossa tai valitussa ajastuksessa.",
+      "existingCalendar": "Nykyinen ajastusvaihe",
+      "intentForecastUnknown": "Periytyvän syvyyden muutoksen vaikutus tulevaan toistuvaan käyttöön ei ole tiedossa. Manuaalisen ajon ja valitun ajastuksen hinta-arviot ovat erillisiä.",
+      "readFailed": "Nykyisiä asetuksia ei voitu ladata. Luonnoksesi säilyy.",
+      "configurePolicy": "Määritä mittauskäytäntö",
+      "saveIntent": "Tallenna projektin oletukset",
+      "quoteExpires": "Tarjous on voimassa {expiry} asti.",
+      "saveIntentButton": "Tallenna oletukset",
+      "defaultDepthReview": "Projektin nykyinen syvyys: {current}. Näiden oletusten tallennus käyttää syvyyttä {chosen}.",
+      "capabilityEvidence": {
+        "title": "Mitä tämä adapteri voi säilyttää",
+        "retained_provider_ids": "Pysyvät palveluntarjoajatunnukset ovat käytettävissä vain, jos ne ovat säilytetyissä tuloksissa.",
+        "unavailable": "Tämä adapteri ei toimita pysyviä paikkatunnuksia.",
+        "organic_group_and_provider_axes_when_retained": "Orgaanisen ryhmän sijoitus ja palveluntarjoajan sijoitusakseli pysyvät erillisinä silloin, kun ne on säilytetty.",
+        "organic_group": "Tämä adapteri toimittaa orgaanisen ryhmän sijoituksen.",
+        "coverage": "Kattavuus osoitetaan erikseen kullekin tulostyypille tallennetun havainnon metatiedoilla.",
+        "pagination": "Puuttuminen edellyttää tallennettua täydellistä alkuosaa; pelkkä pyydetty syvyys ei riitä.",
+        "freshness": "Tuoreus edellyttää tallennettua käytäntöä ja palveluntarjoajan aikaa. Jos vahvistustiedot puuttuvat, tuoreus jää tuntemattomaksi."
+      },
+      "excluded": {
+        "paused": "Keskeytetty ajastus",
+        "manual": "Vain manuaalinen ajastus",
+        "in_progress": "Jo käynnissä",
+        "no_provider": "Ei käytettävissä olevaa palveluntarjoajaa",
+        "other_project": "Tämän projektin ulkopuolella",
+        "keyword_archived": "Arkistoitu avainsana",
+        "market_inactive": "Epäaktiivinen markkina"
+      },
+      "excludedTitle": "Pois jätetyt kohteet",
+      "impact": {
+        "scope_changed": "Sijainnin, kielen, laitteen tai hakunäkymän muutos vaatii määritelmän erillisen vahvistuksen ennen historiallista vertailua. Vanhat havainnot säilytetään.",
+        "policy_changed": "Syvyys tai palveluntarjoajan käytäntö muuttui. Vertailtavuus riippuu säilytetyistä määritelmistä. Sitä ei päätellä tästä esikatselusta.",
+        "cadence_only": "Vain toistuvuus muuttui. Kohteiden laajuus säilyy; historiallinen laatu perustuu yhä tallennettuihin määritelmiin.",
+        "unchanged": "Valittu laajuus ja toistuvuus vastaavat lähtötilannetta. Historiallinen laatu perustuu yhä tallennettuihin määritelmiin."
+      },
+      "recovery": {
+        "provider": "Tarkista palveluntarjoajan yhteys",
+        "market": "Tarkista aktiiviset markkinat",
+        "defaults": "Tarkista projektin oletukset",
+        "policy": "Määritä mittauskäytäntö",
+        "review": "Lataa nykyiset asetukset uudelleen"
+      },
+      "runAccepted": "Ajo säilytettiin: {keywords} avainsanaa ja {targets} kohdetta.",
+      "runReceipt": "Säilytetyn ajon kuitti",
+      "runReceiptHelp": "Jonoon asetettu työ ei ole valmis havainto. Avaa säilytetty ajo nähdäksesi hyväksytyt, estetyt ja siirretyt tulokset.",
+      "runStatuses": {
+        "planned": "Suunniteltu",
+        "blocked": "Estetty",
+        "queued": "Jonossa",
+        "running": "Käynnissä",
+        "cancelling": "Peruutus pyydetty",
+        "completed": "Valmis",
+        "cancelled": "Peruutettu"
+      },
+      "viewRun": "Avaa ajon tulokset"
+    },
+    "nativeUsage": {
+      "estimated": "Arvioitu käyttö",
+      "usage": "Käyttö",
+      "monthly": "Kuukausittainen käyttö",
+      "unknown": "Tuntematon",
+      "operations": "{count, plural, one {# operaatio} other {# operaatiota}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Arvioitu kuukausittainen käyttö: {usage}",
+      "delta": "Kuukausittaisen käytön muutos: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {päivä} other {päivää}}",
+      "actions": {
+        "cancel": {
+          "label": "Peruuta",
+          "tip": "Pysäyttää tarkistukset, joita ei ole vielä lähetetty. Palveluntarjoajalle jo lähetetyt tarkistukset valmistuvat, ja niistä veloitetaan."
+        },
+        "pause": {
+          "label": "Keskeytä",
+          "tip": "Keskeyttää tuonnin kuluvan kuukauden jälkeen. Jo tuotua ei hylätä."
+        },
+        "reconnect": {
+          "label": "Yhdistä uudelleen",
+          "tip": "Yhdistä Search Console uudelleen tälle mittauskokonaisuudelle."
+        },
+        "resume": {
+          "label": "Jatka",
+          "tip": "Palauttaa tämän tuonnin sen tallennettuun jonoon."
+        },
+        "retry": {
+          "label": "Yritä uudelleen",
+          "tip": "Ajaa juuri tämän toiminnon uudelleen sen tallennetusta tilasta."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min jäljellä} other {# min jäljellä}}",
+      "etaSeconds": "~{count, plural, one {# s jäljellä} other {# s jäljellä}}",
+      "items": "kohdetta",
+      "nextCheck": "{kind} tarkistus {when}",
+      "nextCheckFirst": "Ensimmäinen",
+      "nextCheckNext": "Seuraava",
+      "provider": "Palveluntarjoaja",
+      "relative": {
+        "dueNow": "vuorossa nyt",
+        "inDays": "{count, plural, one {# päivän} other {# päivän}} päästä",
+        "inHours": "{count, plural, one {# tunnin} other {# tunnin}} päästä",
+        "inMinutes": "{count, plural, one {# minuutin} other {# minuutin}} päästä"
+      },
+      "progress": "{title}: käsitelty {processed, number}/{total, number} ({unit}), valmiita {completed, number}, epäonnistuneita {failed, number}, siirrettyjä {deferred, number}",
+      "states": {
+        "budget": "Kuukausiraja täynnä{hasResumeDate, select, no { - jäljellä olevat kohteet ohitetaan.} other { - loput ohitetaan {resumeDate} asti.}}",
+        "cancelled": "{hasActor, select, no {Peruutettu - jo valmistuneet tulokset säilytetään.} other {{actor} peruutti - jo valmistuneet tulokset säilytetään.}}",
+        "cancelling": "Peruutetaan - palveluntarjoajalle jo lähetetyt tarkistukset valmistuvat silti.",
+        "deferred": "Siirretty palveluntarjoajan pyyntörajojen vuoksi - tarkistukset ajetaan uudelleen seuraavassa ajastetussa ajossa.",
+        "failed": "Mikään ei valmistunut - {provider} hylkäsi jokaisen pyynnön.",
+        "notConfirmed": "Ajo päättyi, mutta sen tulosta ei vahvistettu.",
+        "partial": "Valmistui, mutta {failed, plural, one {# epäonnistui - uudelleenyritys lähettää vain sen} other {# epäonnistui - uudelleenyritys lähettää vain ne}}.",
+        "queued": "Odottaa ensimmäisen tarkistuksen alkamista.",
+        "quota": "{provider}-kiintiö on täynnä. Tuonti jatkuu automaattisesti, kun se on sallittua.",
+        "retrying": "Epäonnistuneita tarkistuksia yritetään uudelleen{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} palauttaa tuloksia{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Jokainen kohde valmistui.",
+        "worker": "Tieto tuonnin taustaprosessin tilasta on viivästynyt. Päivitä ja tarkista uudelleen."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Uusin versio",
+      "openLatest": "Avaa uusin näkymä uuteen välilehteen",
+      "reloadLatest": "Lataa uusin versio uudelleen",
+      "reviewLatest": "Säilytä luonnos ja käytä uusinta versiota",
+      "cancel": "Peruuta",
+      "conflict": "Tämä näkymä on muuttunut. Tarkista uusin versio ennen tallennusta.",
+      "delete": "Poista näkymä",
+      "discard": "Hylkää muutokset",
+      "failed": "Näkymää ei voitu tallentaa. Muutoksesi ovat yhä käytettävissä.",
+      "general": "Yleinen",
+      "modified": "Tallentamattomat muutokset",
+      "name": "Nimi",
+      "personal": "Henkilökohtainen",
+      "project": "Projekti",
+      "save": "Tallenna",
+      "saveAs": "Tallenna nimellä",
+      "saved": "Tallennettu",
+      "saveChanges": "Tallenna muutokset",
+      "saving": "Tallennetaan",
+      "setDefault": "Aseta oletuksekseni",
+      "unavailableDefault": "Tallennettu oletuksesi ei ole käytettävissä. Näytetään Yleinen.",
+      "unavailableView": "Tämä näkymä ei ole käytettävissä. Valitse erikseen Yleinen-näkymä, jos haluat vaihtaa laajuutta.",
+      "visibility": "Näkyvyys",
+      "unavailable_scope": "Tämä laajuus ei ole käytettävissä. Valitse toinen näkymä tai poista suodatin, joka ei ole käytettävissä.",
+      "invalid_url": "Linkissä on virheellisiä suodattimia. Korjaa linkki tai valitse Yleinen.",
+      "unavailable_view": "Tämä näkymä ei ole käytettävissä. Valitse erikseen Yleinen-näkymä, jos haluat vaihtaa laajuutta.",
+      "columnOrder": "Sarakejärjestys",
+      "moveUp": "Siirrä ylös",
+      "moveDown": "Siirrä alas",
+      "privateUnavailable": "Yksityiset näkymät eivät ole vielä käytettävissä.",
+      "privateSharing": "Valitse Projekti, jos haluat jakaa tämän näkymän projektille."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Takaisin omiin projekteihin",
+      "description": "Tämä projekti on auki, mutta linkin sivu ei kuulu siihen. Kohde on voitu poistaa, tai osoite voi olla vanhentunut.",
+      "footnote": "404 - Ei löydy",
+      "pageTitle": "Sivua ei löytynyt",
+      "title": "Sivua ei löydy"
+    },
+    "providerAccess": {
+      "connect": "Valitse tietolähde, jotta voit käyttää näitä kenttiä.",
+      "supported": "Tuetut palveluntarjoajat: {providers}.",
+      "unavailable": "Avaa palveluntarjoajat, tarkista yhteytesi ja aloita.",
+      "action": "Avaa palveluntarjoajat",
+      "reconnect": "Yhdistä valittu tietolähde uudelleen, jotta voit käyttää näitä kenttiä.",
+      "reconnectAction": "Yhdistä palveluntarjoaja uudelleen",
+      "emptyTitle": "Valitse tietolähde",
+      "reconnectTitle": "Yhdistä valittu tietolähde uudelleen",
+      "emptyDescription": "Valitse tuettu tietolähde Palveluntarjoajat-näkymässä, jotta voit tehdä haun.",
+      "reconnectDescription": "Yhdistä valittu tietolähde uudelleen Palveluntarjoajat-näkymässä ennen uutta hakua.",
+      "connectAction": "Valitse tietolähde",
+      "askAdmin": "Pyydä projektin ylläpitäjää valitsemaan tietolähde, ennen kuin tarkistukset voivat alkaa.",
+      "unavailableTitle": "Valitse tietolähde"
+    },
+    "rankEvidence": {
+      "position": "Sijoitus {position, number}",
+      "partialNoMatch": "Ei osumaa puutteellisissa tuloksissa",
+      "noMatch": "Ei osumaa",
+      "partialUnknownDepth": "Puutteelliset tulokset; tarkistettu syvyys tuntematon",
+      "partialDepth": "Puutteellinen · sijaan {depth, number} asti",
+      "originalTime": "Alkuperäinen tarkistus: {date}",
+      "costUnknown": "Kustannus on yhä tuntematon",
+      "recovered": "Palautettu"
+    },
+    "rankPreflight": {
+      "budget": "Budjetti",
+      "budgetBlocked": "Tämä ajo on keskeytetty, koska budjetti täyttyi.",
+      "cancel": "Peruuta",
+      "configuredProvider": "{provider} on asetettu ensisijaiseksi palveluntarjoajaksi.",
+      "couldNotLoad": "Ajon arviota ei voitu ladata. Yritä uudelleen.",
+      "couldNotRefresh": "Arviota ei voitu päivittää. Yritä uudelleen.",
+      "couldNotStart": "Tätä ajoa ei voitu käynnistää. Yritä uudelleen.",
+      "depth": "Syvyys",
+      "depthAria": "Tulossyvyys",
+      "devices": "{count, plural, one {# laite} other {# laitetta}}",
+      "duplicate": "Toinen ajo tarkistaa parhaillaan kaikki valitut avainsanat, joten mitään ei ole käynnistettävänä.",
+      "editBudget": "Muokkaa budjettia",
+      "noProvider": "Ei palveluntarjoajaa",
+      "noProviderBlocked": "Valitse tietolähde Palveluntarjoajat-näkymässä ennen näiden tarkistusten ajoa.",
+      "openIntegrations": "Avaa palveluntarjoajat",
+      "openRun": "Avaa ajo",
+      "pricePerTarget": "hinta kohdetta kohti",
+      "primaryProvider": "Ensisijainen palveluntarjoaja",
+      "primaryProviderAria": "Ensisijainen palveluntarjoaja",
+      "paymentUnavailable": "Tämän palveluntarjoajan maksutietoja ei ole saatavilla. Tarkista maksulähde Käyttö-näkymästä.",
+      "previewChanged": "Ajon tiedot muuttuivat. Päivitä, jotta voit tarkistaa nykyisen arvion.",
+      "runInProgress": "Ajo käynnissä",
+      "runOptions": "Ajon valinnat",
+      "runScope": "Ajon laajuus",
+      "markets": "{count, plural, one {# markkina} other {# markkinaa}}",
+      "startRun": "Käynnistä ajo",
+      "sampleProject": "Esimerkkiprojekteissa ei tehdä oikeita tarkistuksia.",
+      "scopeDescription": "Palveluntarjoajalle ei lähetetä mitään, ennen kuin käynnistät ajon.",
+      "scopeEquation": "{keywords, plural, one {# avainsana} other {# avainsanaa}} · {market} · {devices} = {targets, plural, one {# kohde} other {# kohdetta}}",
+      "scopeMany": "Tarkista {count, plural, one {# valittu avainsana} other {# valittua avainsanaa}} markkinassa {market}",
+      "scopeOne": "Tarkista {keyword} markkinassa {market}",
+      "scopeSubtitle": "Tarkista laajuus ennen käynnistystä.",
+      "starting": "Käynnistetään...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Jo ajastettu",
+      "cancelRun": "Peruuta ajo",
+      "cancellingRun": "Peruutetaan...",
+      "couldNotCancel": "Ajoa ei voitu peruuttaa. Yritä uudelleen.",
+      "overlapCancelHint": "Peruuta aiempi ajo tai pidä molemmat, jolloin maksat näistä sijoituksista kahdesti.",
+      "overlapKeepHint": "Jos käynnistät tämän ajon, maksat näistä sijoituksista kahdesti.",
+      "overlapMessage": "{count, plural, one {# näistä avainsanoista on} other {# näistä avainsanoista on}} myös ajossa, joka on {status, select, planned {suunniteltu ajalle {time}} running {käynnissä} cancelling {peruutuksessa} blocked {estetty} other {jonossa}}.",
+      "overlapMore": "+{count, plural, one {# ajo lisää} other {# ajoa lisää}}",
+      "runMarket": "Aja tarkistukset koko markkinalle",
+      "scopeMarket": "Tarkista kaikki avainsanat markkinassa {market}",
+      "marketDescription": "Mukana ovat kaikki tämän markkinan seuratut avainsanat ja laitteet taulukon suodattimista ja sivusta riippumatta. Sijoitusten seurannan ajastus ei muutu.",
+      "runCounts": "{keywords, plural, one {# avainsana} other {# avainsanaa}} · {targets, plural, one {# tarkistus} other {# tarkistusta}}",
+      "nothingToCheck": "Tässä laajuudessa ei ole avainsanoja, jotka voisi tarkistaa.",
+      "startUnconfirmed": "Käynnistyksen vastaus katosi. Yritä uudelleen, niin sama ajo palautuu eikä käynnisty kahdesti.",
+      "refreshEstimate": "Päivitä arvio",
+      "maximumCost": "Tämä on ajon enimmäishinta. Avainsana, joka sijoittui aiemmin mutta puuttuu nyt tai jonka luku ei palauttanut tuloksia, luetaan vielä kerran. Useimmat tarkistukset maksavat puolet tästä.",
+      "marketInactive": "Tämä markkina ei ole enää aktiivinen. Aktivoi se uudelleen ennen tarkistuksen aloittamista.",
+      "keywordsArchived": "Nämä avainsanat on arkistoitu. Päivitä sivu ja valitse toinen laajuus.",
+      "measurementPolicy": "Mittauskäytäntö",
+      "configureMeasurementPolicy": "Määritä käytäntö",
+      "measurementPolicyUnconfigured": "Määritä mittauskäytäntö ennen uusien tarkistusten ajoa.",
+      "measurementPolicyUnsupported": "Mittauskäytäntö ei enää vastaa nykyisiä adaptereita. Tarkista se ja määritä uudelleen.",
+      "nextScheduledCheck": "Seuraava ajastettu tarkistus",
+      "futureScheduledCheck": "{count, plural, one {# näistä avainsanoista kuuluu tarkistukseen, joka on suunniteltu} other {# näistä avainsanoista kuuluu tarkistukseen, joka on suunniteltu}} ajalle {time}. Voit tarkistaa myös nyt."
+    },
+    "realtime": {
+      "newResults": "Uudet tulokset",
+      "show": "Näytä"
+    },
+    "reviewedDefaults": {
+      "title": "Tarkista tulevat oletukset",
+      "scope": "{place}, {language}, {device}; syvyys {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; hajonta {jitter} minuuttia.",
+      "impact": "Olemassa olevia kohteita ei kohdisteta uudelleen eikä uusia luoda. {count} olemassa olevaa kohdetta perii projektin syvyyden.",
+      "estimateUnknown": "Tämän syvyysmuutoksen vaikutus tulevaan toistuvaan käyttöön ei ole tiedossa. Tarkista jokainen maksullinen ajo erikseen.",
+      "estimateUnchanged": "Periytyvän syvyyden käyttö ei muutu. Tämä tallennus ei käynnistä mittausta.",
+      "policyUnknown": "Mittauskäytäntö ei ole käytettävissä. Tulevien oletusten tallennus ei määritä sitä eikä ota maksullista suoritusta käyttöön.",
+      "expiry": "Tämä tarkistus vanhenee {time}.",
+      "consent": "Olen tarkistanut nämä täsmälliset tulevat oletukset ja mahdollisen tuntemattoman käytön.",
+      "recover": "Tallennuksen tulosta ei ole vahvistettu. Palauta sama komento ennen muokkausta.",
+      "retry": "Palauta sama tallennus",
+      "review": "Tarkista muutokset",
+      "confirmSave": "Vahvista tarkistettu tallennus",
+      "stopAtMatch": "Pysäytä, kun kohde löytyy.",
+      "scanFullDepth": "Jatka koko tarkistettuun syvyyteen asti."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Ajo odottaa ajastettua ajankohtaansa."
+        },
+        "blocked": {
+          "description": "Ongelma, kuten loppuun käytetty budjetti tai puuttuva palveluntarjoaja, pysäyttää ajon."
+        },
+        "queued": {
+          "description": "Ajo on hyväksytty ja odottaa ensimmäistä tarkistustaan."
+        },
+        "running": {
+          "description": "Ajo tarkistaa kohteitaan."
+        },
+        "cancelling": {
+          "description": "Ajo pysähtyy, kun aloitetut tarkistukset valmistuvat."
+        },
+        "succeeded": {
+          "description": "Jokainen kohde sai tuloksen."
+        },
+        "partial": {
+          "description": "Osa kohteista sai tuloksen, osa ei."
+        },
+        "deferred": {
+          "description": "Ajon kohteet siirrettiin myöhemmäksi eikä niistä veloitettu mitään."
+        },
+        "failed": {
+          "description": "Yksikään kohde ei saanut tulosta, koska sen tarkistukset epäonnistuivat tai ohitettiin."
+        },
+        "cancelled": {
+          "description": "Ajo pysäytettiin pyynnöstä, ja jo saadut tulokset säilyvät."
+        },
+        "not_confirmed": {
+          "description": "Ajo päättyi, mutta sillä ei ole tallennettua tulosta."
+        },
+        "skipped": {
+          "description": "Ei aktiivisia avainsanoja"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Jonossa",
+          "description": "Tuonti odottaa käynnistymistä."
+        },
+        "importing": {
+          "label": "Tuodaan",
+          "description": "Tuonti hakee hakudataa Googlelta."
+        },
+        "paused": {
+          "label": "Keskeytetty",
+          "description": "Käyttäjä keskeytti tuonnin, kunnes joku jatkaa sitä."
+        },
+        "waiting_for_google": {
+          "label": "Odottaa Googlea",
+          "description": "Google rajoittaa pyyntöjä, ja tuonti jatkuu itsestään heti kun voi."
+        },
+        "reconnect_required": {
+          "label": "Uudelleenyhdistäminen tarvitaan",
+          "description": "Search Console on yhdistettävä uudelleen, jotta tuonti voi jatkua."
+        },
+        "waiting_for_data": {
+          "label": "Odottaa dataa",
+          "description": "Googlella ei ole vielä lopullista hakudataa tälle mittauskokonaisuudelle."
+        },
+        "delayed": {
+          "label": "Viivästynyt",
+          "description": "Tuonti ei voi jatkua, koska sen taustaprosessi ei ole käytettävissä."
+        },
+        "failed": {
+          "label": "Epäonnistui",
+          "description": "Viimeisin tuontiyritys epäonnistui, ja tuonti on ajettava uudelleen."
+        },
+        "completed": {
+          "label": "Valmis",
+          "description": "Tuonti valmistui."
+        },
+        "status_unavailable": {
+          "label": "Tila ei ole saatavilla",
+          "description": "Sovellus ei voi juuri nyt lukea tuonnin nykyistä tilaa."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Mukautettu · {expression}",
+      "daily": "Päivittäin {time}",
+      "monthly": "Kuukausittain · {day} {time}",
+      "noFixedTime": "Ei kiinteää aikaa",
+      "weekly": "Viikoittain · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# avainsana tarvitsee ajastuksen tarkistuksen} other {# avainsanaa tarvitsee ajastuksen tarkistuksen}}",
+      "detail": "Automaattiset tarkistukset on keskeytetty näiltä avainsanoilta. Valitse niille ajastus Ajastukset-näkymässä. Muut avainsanat jatkavat määritetyllä tavalla.",
+      "review": "Näytä avainsanat, joita muutos koskee",
+      "schedules": "Avaa ajastukset",
+      "affected": "Avainsanat, joita muutos koskee",
+      "detailShort": "Automaattiset tarkistukset on keskeytetty, kunnes valitset ajastuksen.",
+      "reviewShort": "Näytä avainsanat"
+    },
+    "setupVideo": {
+      "fallback": "Selaimesi ei tue videota.",
+      "open": "Avaa video"
+    },
+    "siteNotFound": {
+      "backToApp": "Takaisin sovellukseen",
+      "description": "Jokainen löydetty URL-osoite tarkistettiin, eikä tämä sijoittunut. Sivu on voinut siirtyä, tai sitä ei ole ollutkaan.",
+      "docsLink": "Etkö pääse eteenpäin? Lue ohjeet",
+      "goToHomepage": "Siirry etusivulle",
+      "goToSignIn": "Siirry kirjautumiseen",
+      "kicker": "404 - EI LÖYDY",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "kokeile jotakin näistä",
+      "title": "Tätä sivua ei ole indeksissä"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-arkisto",
+      "githubStars": "{count, plural, one {# tähti} other {# tähteä}} GitHubissa",
+      "remove": "Poista {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Ajankohta",
+        "title": "Käyttö",
+        "customerCharges": "Asiakasveloitukset",
+        "loading": "Ladataan käytön yhteenvetoa.",
+        "empty": "Ei käyttöä tällä jaksolla.",
+        "forbidden": "Et voi tarkastella käyttöä tässä laajuudessa.",
+        "failed": "Käytön yhteenveto ei ole juuri nyt saatavilla.",
+        "incomplete": "Yhteenveto ei kattanut koko jaksoa. Rajaa jakso ja yritä uudelleen.",
+        "unknownOperations": "Operaatiot, joiden mittaustiedot eivät ole tiedossa"
+      },
+      "cost": {
+        "asOf": "Ajankohta",
+        "title": "Palveluntarjoajan kustannus",
+        "description": "Palveluntarjoajan veloitukset tämän jakson seuratusta käytöstä.",
+        "loading": "Ladataan kustannusyhteenvetoa.",
+        "empty": "Ei seurattuja kustannuksia tällä jaksolla.",
+        "forbidden": "Et voi tarkastella tämän laajuuden kustannuksia.",
+        "failed": "Kustannusyhteenveto ei ole juuri nyt saatavilla.",
+        "incomplete": "Koko jakson yhteenvetoa ei voitu muodostaa. Kustannus ei ole saatavilla.",
+        "byok": "Oma avain",
+        "platform": "Alustan maksama",
+        "costOwner": "Kustannuksesta vastaava",
+        "funding": "Rahoituslähteittäin"
+      },
+      "table": {
+        "title": "Käytön erittely",
+        "funding": "Rahoituslähde",
+        "byok": "Oma avain",
+        "platform": "Alustan maksama",
+        "cost": "Kustannus",
+        "customerCharges": "Asiakasveloitukset",
+        "cents": "senttiä",
+        "certainty": "Varmuus",
+        "unknownOperations": "Tuntemattomat toiminnot",
+        "measured": "Mitattu",
+        "estimated": "Arvioitu",
+        "unknown": "Tuntematon",
+        "unavailable": "Ei saatavilla",
+        "loading": "Ladataan käyttöä.",
+        "empty": "Ei käyttöä tällä jaksolla.",
+        "forbidden": "Et voi tarkastella tämän laajuuden käyttöä.",
+        "failed": "Käyttö ei ole juuri nyt saatavilla.",
+        "next": "Seuraava sivu",
+        "first": "Ensimmäinen sivu"
+      },
+      "exceptions": {
+        "title": "Vaatii huomiota",
+        "next": "Seuraava sivu",
+        "first": "Ensimmäinen sivu",
+        "operation": "Toiminto",
+        "provider": "Palveluntarjoaja",
+        "principal": "Toimija",
+        "kind": "Poikkeus",
+        "state": "Tila",
+        "age": "Ikä",
+        "reservation_expired": "Varaus vanhentunut",
+        "lease_expired": "Suorituslukitus vanhentunut",
+        "pending": "Odottaa vahvistustietoja",
+        "loading": "Ladataan poikkeuksia.",
+        "empty": "Ei poikkeuksia tällä jaksolla.",
+        "forbidden": "Et voi tarkastella tämän laajuuden toimintoja.",
+        "failed": "Poikkeukset eivät ole juuri nyt saatavilla."
+      },
+      "budget": {
+        "used": "Käytetty",
+        "reserved": "Varattu",
+        "remaining": "Jäljellä",
+        "limit": "Raja",
+        "hardLimit": "Ehdoton raja",
+        "alert": "Hälytys",
+        "resets": "Nollautuu",
+        "noReset": "Ei nollausta",
+        "unlimited": "Rajoittamaton",
+        "unavailable": "Ei saatavilla",
+        "unknown": "Tuntematon",
+        "redacted": "Tämä jaettu budjetti on voimassa, mutta sen luvut on piilotettu sinulta.",
+        "block": "Estää rajan täyttyessä",
+        "allow": "Sallii ylityksen",
+        "ok": "Budjetissa",
+        "warning": "Varoitus",
+        "exceeded": "Yli rajan",
+        "loading": "Ladataan budjetteja.",
+        "empty": "Mikään budjetti ei ole voimassa.",
+        "forbidden": "Et voi tarkastella näitä budjetteja.",
+        "failed": "Budjetit eivät ole juuri nyt saatavilla.",
+        "noLimit": "Ei rajaa",
+        "setLimit": "Aseta raja",
+        "perMonth": "/kk",
+        "overBy": "Ylitys {amount}",
+        "reservedHint": "Varattu käynnissä olevia tai jonossa olevia tarkistuksia varten. Päivittyy automaattisesti, eikä sitä voi muokata.",
+        "reservedInfo": "Tietoa varatusta käytöstä"
+      },
+      "overview": {
+        "unknown": "Käyttö tuntematon",
+        "empty": "Ei vielä yhteyksiä.",
+        "ok": "Budjetissa",
+        "warning": "Lähellä rajaa",
+        "exceeded": "Yli rajan",
+        "partial": "Mittaus kesken",
+        "loading": "Ladataan käyttöä."
+      },
+      "measurement": {
+        "measured": "Mitattu",
+        "estimated": "Arvioitu",
+        "unknown": "Tuntematon",
+        "unavailable": "Ei saatavilla",
+        "cents": "senttiä"
+      },
+      "units": {
+        "cents": "senttiä",
+        "customer_cents": "Krediitit",
+        "units": "Laskutusyksiköt",
+        "searches": "Haut",
+        "apiUnits": "API-yksiköt",
+        "requests": "Pyynnöt",
+        "budget_cents": "senttiä",
+        "paid_attempts": "Maksulliset yrityskerrat"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {laskutusyksikkö} other {laskutusyksikköä}}",
+        "searches": "{count, plural, one {haku} other {hakua}}",
+        "apiUnits": "{count, plural, one {API-yksikkö} other {API-yksikköä}}"
+      },
+      "dimensions": {
+        "connection": "Yhteys",
+        "provider": "Palveluntarjoaja",
+        "surface": "Hakunäkymä",
+        "source": "Lähde"
+      },
+      "other": {
+        "project": "Projekti",
+        "retained": "Säilytetty yhteys",
+        "app": "Sovellus ja ajastukset",
+        "programmatic": "API ja agentit",
+        "any": "Kaikki liikenne",
+        "rank_check": "Sijoitustarkistus",
+        "operation": "Muu toiminto",
+        "worker": "Ajastettu taustaprosessi",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Välityspalvelin"
+      },
+      "states": {
+        "reserved": "Varattu toiminto",
+        "dispatch_intended": "Lähetys suunniteltu",
+        "pending": "Odottaa",
+        "settled": "Tilitetty",
+        "released": "Vapautettu"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Backlink-profiilisi vahvuus logaritmisella asteikolla 0-100.",
+      "attribution": "Ahrefsin Domain Rating",
+      "chartLabel": "Domain Rating -historia domainille {domain}",
+      "daily": "Yksi tarkistus päivässä",
+      "own": "Oma Ahrefs-avain",
+      "hosted": "Hallinnoitu yhteys",
+      "noSource": "Ei Ahrefs-yhteyttä",
+      "connect": "Yhdistä Ahrefs",
+      "manageConnection": "Hallitse yhteyttä",
+      "settings": "Seurannan asetukset",
+      "empty": "Domain Rating -historiasi alkaa tästä",
+      "emptyHelp": "Yhdistä Ahrefs, niin ensimmäinen mittaus tallentuu. Päivittäiset tarkistukset kartuttavat historiaa automaattisesti.",
+      "waiting": "Odotetaan ensimmäistä päivätarkistusta. Yhteys on valmis.",
+      "paused": "Seuranta tauolla",
+      "noDomain": "Lisää projektin domain, jotta seuranta voi alkaa.",
+      "failure": "Viimeisin tarkistus epäonnistui. Historia on tallessa. Seuraava tarkistus ajetaan huomenna.",
+      "latest": "Viimeisin arvosana",
+      "change": "{value} tällä jaksolla",
+      "unchanged": "Ei muutosta tällä jaksolla",
+      "single": "Ensimmäinen havainto",
+      "noValue": "Ei vielä mittausta",
+      "range": "Historian aikaväli",
+      "days": "{count} pv",
+      "trackingTitle": "Domain Rating -seuranta",
+      "trackingHelp": "Tallenna tämän projektin domainille yksi Ahrefs Domain Rating -mittaus päivässä (UTC). Jos kytket seurannan pois, historia säilyy.",
+      "enable": "Seuraa Domain Ratingia päivittäin",
+      "save": "Tallenna",
+      "saved": "Seurannan asetukset tallennettu.",
+      "saveError": "Seurannan asetuksia ei voitu tallentaa. Yritä uudelleen.",
+      "lastSuccess": "Viimeisin onnistunut tarkistus: {date}",
+      "unknown": "Yhtään tarkistusta ei ole vielä valmistunut",
+      "missing": "Ei mittausta",
+      "history": "Mittaushistoria",
+      "date": "Päivämäärä",
+      "rating": "Arvosana"
+    },
+    "chartMarkers": {
+      "note": "Muistiinpano",
+      "deploy": "Julkaisu",
+      "content": "Sisältö",
+      "sitemap": "Sivustokartta",
+      "searchEngine": "Google-päivitys",
+      "fromAnnotations": "Merkit tulevat Merkinnät-näkymästä.",
+      "openAnnotations": "Avaa merkinnät",
+      "hideMarkers": "Piilota merkit",
+      "showMarkers": "Näytä merkit",
+      "legendAria": "Merkintöjen symbolit",
+      "markers": "Merkit",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# merkintä} other {# merkintää}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# merkintä} other {# merkintää}}",
+      "clusterMore": "+{count, number} lisää",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# merkintä} other {# merkintää}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Sisältö päivitetty",
+      "deindexedTitle": "URL poistettu indeksistä",
+      "deployFallback": "Julkaisu",
+      "noteFallback": "Muistiinpano",
+      "sitemapTitle": "Sivustokartta: {added, plural, one {# lisätty} other {# lisätty}}, {removed, plural, one {# poistettu} other {# poistettu}}",
+      "primaryConversion": "Ensisijainen konversiolähde vaihtui: {from} → {to}",
+      "conversionSource": {
+        "none": "ei lähdettä",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Tarkista ajastuksen kulu",
+      "description": "Palveluntarjoajan arvioitu kustannus seuraaville 30 päivälle.",
+      "before": "Ennen",
+      "after": "Jälkeen",
+      "unknown": "Tuntematon",
+      "cancel": "Peruuta",
+      "confirm": "Vahvista",
+      "changed": "Kulu muuttui. Tarkista päivitetty arvio ennen vahvistusta.",
+      "emptyScheduleCreated": "Tyhjä ajastus on luotu. Jos peruutat, se jää tyhjäksi ja nämä avainsanat säilyttävät nykyiset ajastuksensa.",
+      "capacity": "Tämä muutos ylittää pakettisi rajan. Jos vahvistat, tallennus hylätään, ellei pakettisi salli sitä.",
+      "capacityDetail": "{dimension}: ennuste {projected}, raja {limit}.",
+      "reasons": {
+        "cost_increase": "Arvioitu toistuva kulu kasvaa.",
+        "manual_to_scheduled": "Manuaaliset avainsanat saavat automaattiset tarkistukset.",
+        "provider_route_change": "Tarkistusten palveluntarjoaja vaihtuu.",
+        "price_unknown": "Osa palveluntarjoajan hinnoista on tuntemattomia. Lopullinen kulu voi vaihdella."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Ajastetut avainsanat",
+        "scheduleFrequencies": "Tarkistukset viikossa",
+        "promptSchedules": "Promptitarkistukset viikossa"
+      },
+      "previewFailed": "Tätä muutosta ei voitu esikatsella. Yritä uudelleen."
+    }
+  }
+}

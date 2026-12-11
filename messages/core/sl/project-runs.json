@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Zagoni",
+      "runsSections": "Razdelki zagonov",
+      "schedules": "Urniki"
+    },
+    "filters": {
+      "active": "Aktivni",
+      "all": "Vsi",
+      "allSources": "Vsi viri",
+      "allStatuses": "Vsi statusi",
+      "finished": "Končani",
+      "needsAttention": "Potrebno ukrepanje",
+      "rankChecks": "Preverjanja pozicij",
+      "runSource": "Vir zagona",
+      "runStatus": "Status zagona",
+      "searchConsole": "Search Console",
+      "source": "Vir:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Preglejte zgodovino zagonov ali izberite drug status, da najdete končana opravila.",
+      "activeTitle": "Ni zagonov v teku",
+      "clearFilters": "Počistite filtre",
+      "filteredDescription": "Če želite videti druge zagone, spremenite ali počistite filtre.",
+      "filteredTitle": "Ni ustreznih zagonov",
+      "historyDescription": "Tukaj bodo prikazana preverjanja pozicij, zagoni modula Prompt Tracker in uvozi iz storitve Search Console.",
+      "historyTitle": "Še ni zagonov",
+      "loadError": "Zagonov ni bilo mogoče naložiti",
+      "manageSchedules": "Upravljajte urnike",
+      "nextPage": "Naslednja stran",
+      "openSearchConsole": "Odprite Search Console",
+      "plannedDescription": "Načrtovana preverjanja pozicij so pred začetkom prikazana tukaj.",
+      "plannedSearchConsoleDescription": "Uvozi iz Search Console nimajo urnikov.",
+      "plannedSearchConsoleTitle": "Ni prihajajočih zagonov za Search Console",
+      "plannedTitle": "Ni prihajajočih zagonov",
+      "returnToFirstPage": "Vrnite se na prvo stran",
+      "runCount": "{count, plural, one {# zagon} two {# zagona} few {# zagoni} other {# zagonov}}",
+      "runs": "Zagoni",
+      "searchConsoleDescription": "Uvozite podatke iz Search Console, da se bo njihova zgodovina zagonov hranila tukaj.",
+      "searchConsoleTitle": "Še ni zagonov za Search Console",
+      "staleDescription": "Kazalec strani se ne ujema več s temi filtri. Za nadaljevanje se vrnite na prvo stran.",
+      "staleTitle": "Ta stran zagonov je zastarela",
+      "tryAgainDescription": "Poskusite znova. Če se težava nadaljuje, se vrnite na prvo stran.",
+      "upcomingRuns": "Prihajajoči zagoni",
+      "viewHistory": "Prikažite zgodovino zagonov"
+    },
+    "table": {
+      "actions": "Dejanja",
+      "actual": "dejansko",
+      "cost": "Strošek",
+      "finalizedDays": "Zaključeni dnevi",
+      "notAvailable": "Ni na voljo",
+      "notStarted": "Ni zagnano",
+      "operation": "Opravilo",
+      "plannedUpdateFailed": "Načrtovanega zagona ni bilo mogoče posodobiti. Poskusite znova.",
+      "progress": "Napredek",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Zagoni projekta",
+      "rankCheck": "Preverjanje pozicij",
+      "rankCheckApi": "Preverjanje pozicij prek API-ja",
+      "rankCheckManual": "Ročno preverjanje pozicij",
+      "rankCheckRetry": "Ponovno preverjanje pozicij",
+      "rankCheckScheduled": "Načrtovano preverjanje pozicij",
+      "scope": "Obseg",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Uvoz iz Search Console",
+      "started": "Začetek",
+      "status": "Status",
+      "statusLegend": "Pomen statusov",
+      "submitted": "Oddano",
+      "targets": "Cilji",
+      "type": "Vrsta",
+      "unit": "Enota",
+      "updatingPlannedRun": "Posodabljanje načrtovanega zagona",
+      "keywordCount": "{count, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+      "reviewIssue": "Preglejte težavo",
+      "reviewUsage": "Preglejte proračun in porabo",
+      "usageUnconfirmed": "Porabo je treba potrditi",
+      "connectProvider": "Povežite ustreznega ponudnika",
+      "providerUnavailable": "Ponudnik ni na voljo",
+      "workerUnavailable": "Delovni proces ni na voljo",
+      "marketPaused": "Trg je začasno ustavljen",
+      "noActiveKeywords": "Ni aktivnih ključnih besed",
+      "reviewBlocker": "Preglejte, kaj blokira ta zagon",
+      "targetProgress": "{completed, number} / {total, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# zaključen dan} two {# zaključena dneva} few {# zaključeni dnevi} other {# zaključenih dni}}",
+      "aiTrackingRun": "Meritev modula Prompt Tracker",
+      "sampleCount": "Vzorci: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# vzorec} two {# vzorca} few {# vzorci} other {# vzorcev}}",
+      "costUnknown": "Strošek ni potrjen",
+      "knownCost": "Znani strošek {cost} + nepotrjeno",
+      "actualCost": "Strošek {cost}",
+      "planRequired": "Blokirano: potreben je paket",
+      "verifyProvider": "Blokirano: preverite ponudnika",
+      "blockReason": "Blokirano: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Dejanja za {title}",
+      "deleteRun": "Izbrišite zagon",
+      "plannedUpdateFailed": "Načrtovanega zagona ni bilo mogoče posodobiti. Poskusite znova.",
+      "runNow": "Zaženite zdaj",
+      "skipOnce": "Preskočite enkrat",
+      "viewDetails": "Prikažite podrobnosti"
+    },
+    "timeline": {
+      "all": "Vsi",
+      "active": "V teku",
+      "upcoming": "Čaka na začetek",
+      "history": "Zgodovina",
+      "sections": "Časovnica zagonov",
+      "activeHint": "Po času zagona, od najzgodnejšega",
+      "upcomingHint": "Najprej najzgodnejši.",
+      "historyHint": "Najprej zadnji končani",
+      "noActiveKeywords": "Ni aktivnih ključnih besed",
+      "when": "Kdaj",
+      "finishedAt": "Končano",
+      "plannedFor": "Načrtovano za",
+      "retryFrom": "Ponovni poskus od",
+      "readyFrom": "Pripravljeno od",
+      "parallelWorkers": "Delovni procesi se lahko izvajajo vzporedno.",
+      "oldestFirst": "Najprej najstarejši",
+      "newestFirst": "Najprej najnovejši",
+      "waiting": "Čaka na začetek",
+      "waitingHint": "Zagoni na čakanju. Datumi so prikazani, kot so zabeleženi.",
+      "due": "Čas začetka je že minil",
+      "dueHint": "Čakajoča opravila, katerih zabeleženi čas začetka ali ponovnega poskusa je že minil.",
+      "later": "Načrtovano pozneje",
+      "laterHint": "Čaka na prihodnji načrtovani čas.",
+      "pastFailuresHint": "Pretekli zagoni, ki so se končali s težavo. To niso trenutni čakajoči zagoni.",
+      "attention": "Potrebno ukrepanje",
+      "pastScheduled": "Po načrtovanem času",
+      "pastScheduledDays": "Ni zagnano · {count, plural, one {# dan po načrtovanem času} two {# dneva po načrtovanem času} few {# dnevi po načrtovanem času} other {# dni po načrtovanem času}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Načrtovano",
+        "description": "Meritev AI čaka na začetek."
+      },
+      "running": {
+        "label": "V teku",
+        "description": "Vzorci meritve AI se obdelujejo."
+      },
+      "completed": {
+        "label": "Končano",
+        "description": "Meritev AI je končana."
+      },
+      "partial": {
+        "label": "Delno",
+        "description": "Uspešno se je zaključil le del meritve AI."
+      },
+      "blocked": {
+        "label": "Blokirano",
+        "description": "Meritev AI se ni mogla nadaljevati."
+      },
+      "failed": {
+        "label": "Neuspešno",
+        "description": "Meritev AI ni uspela."
+      },
+      "cancelled": {
+        "label": "Preklicano",
+        "description": "Meritev AI je bila preklicana."
+      },
+      "skipped": {
+        "label": "Preskočeno",
+        "description": "Meritev AI je bila preskočena. Preglejte razlog."
+      },
+      "cost_limit_exceeded": {
+        "label": "Omejitev stroškov je presežena",
+        "description": "Meritev AI je bila preskočena, ker je bila presežena njena omejitev stroškov."
+      },
+      "status_unavailable": {
+        "label": "Status ni na voljo",
+        "description": "Stanja meritve AI ni bilo mogoče določiti."
+      }
+    },
+    "aiResults": {
+      "title": "Rezultati modula Prompt Tracker",
+      "back": "Nazaj na zagone",
+      "next": "Naslednji vzorci",
+      "empty": "Za ta zagon niso bili shranjeni nobeni vzorci.",
+      "answer": "Shranjeni odgovor",
+      "citations": "Navedene strani",
+      "observed": "Zabeleženo",
+      "model": "Model",
+      "measurement": "Meritev",
+      "measurements": {
+        "answer_present": "Odgovor je na voljo",
+        "aio_not_present": "AI Overview ni prisoten",
+        "partial": "Delni rezultat",
+        "unavailable": "Ni na voljo",
+        "failed": "Neuspešno",
+        "unknown": "Neznano"
+      }
+    },
+    "summary": {
+      "title": "Povzetek preverjanja",
+      "withdrawn": "Ta povzetek je bil umaknjen.",
+      "down": "Padec",
+      "up": "Rast",
+      "failed": "Neuspešno",
+      "under_review": "V pregledu",
+      "quiet": "Nespremenjeno / novo",
+      "unavailable": "Nedostopno preverjanje",
+      "openRuns": "Odprite na strani zagonov",
+      "thresholds": "Prvih {topN}; premik pozicije: {positionMove}+",
+      "version": "Različica povzetka {version}",
+      "keyword": "Ključna beseda",
+      "market": "Trg",
+      "positions": "Prejšnja → trenutna",
+      "incident": "{count, plural, one {# povezan incident} two {# povezana incidenta} few {# povezani incidenti} other {# povezanih incidentov}}",
+      "run": "Zagon {run}",
+      "classification": "Klasifikacija ob branju: {classification}",
+      "noResult": "Ni rezultata"
+    }
+  }
+}

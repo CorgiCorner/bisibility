@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI agent",
+      "description": "Chọn công cụ, sao chép một lệnh, dán vào terminal. Vậy là xong.",
+      "copyCommand": "Sao chép lệnh {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Sau đó chạy /mcp trong Claude Code để đăng nhập."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex đăng nhập qua cùng luồng OAuth."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "trình soạn thảo",
+        "note": "Vào Settings, MCP, rồi dán vào mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Ứng dụng",
+        "note": "Mở ChatGPT Plugins, chọn +, rồi Add custom MCP server. Dùng URL MCP và OAuth.",
+        "caveat": "Quyền truy cập phụ thuộc chính sách không gian làm việc của bạn. Kết nối bisibility này yêu cầu quyền chỉ đọc."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Trợ lý",
+        "note": "Dán nội dung này vào cuộc trò chuyện Grok Bot, xác nhận thêm máy chủ MCP tùy chỉnh, rồi đăng nhập từ thẻ kết nối. Màn hình cấp quyền của bisibility có thể hiển thị tên ứng dụng khách là Cursor và thông báo rằng ứng dụng đã được đăng ký tự động; điều này là bình thường với Grok Bot.",
+        "caveat": "Các thao tác trả phí như kiểm tra thứ hạng và phân tích backlink là công cụ ghi và sẽ tính phí vào nguồn thanh toán của dự án. Hãy yêu cầu bot xác nhận chi phí trước khi chạy."
+      },
+      "claude-desktop": {
+        "label": "Claude (web và desktop)",
+        "hint": "trình kết nối",
+        "note": "Vào Customize, Connectors, Add custom connector, dán URL, rồi chấp thuận đăng nhập.",
+        "caveat": "Claude hiển thị mọi công cụ và hỏi xác nhận trước lần đầu chạy từng công cụ ghi. Chỉ chọn \"Allow always\" cho những công cụ bạn tin có thể chạy mà không cần giám sát. Chế độ \"Research\" chạy công cụ mà không hỏi xác nhận, vì vậy hãy tắt các công cụ ghi trong chế độ này."
+      },
+      "other": {
+        "label": "Ứng dụng khách MCP bất kỳ",
+        "hint": "thủ công",
+        "note": "Streamable HTTP với đăng nhập OAuth. Không có khóa trong URL."
+      }
+    },
+    "endpoint": {
+      "heading": "Điểm cuối MCP",
+      "description": "Công cụ của bạn không có trong danh sách? Hãy dán địa chỉ này vào đó và đăng nhập bằng tài khoản bisibility của bạn.",
+      "copy": "Sao chép URL MCP",
+      "selfHosted": "self-host? hãy dùng địa chỉ riêng của bạn: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} trên {total} công cụ được đánh dấu chỉ đọc. Ứng dụng khách và phạm vi quyền đã được phê duyệt có thể giới hạn những công cụ khả dụng. Các thao tác trả phí như kiểm tra thứ hạng và phân tích backlink được xếp vào nhóm công cụ ghi. Báo cáo đã lưu và ước tính chi phí chỉ cho phép đọc."
+    },
+    "apiKey": {
+      "heading": "Khóa API",
+      "scope": "phạm vi: {scope}",
+      "scopeRead": "Chỉ đọc",
+      "scopeWrite": "Đọc và ghi",
+      "scopeAdmin": "Toàn quyền",
+      "description": "Dùng khi cần tác vụ chạy tự động không cần thao tác thủ công, như một script hằng đêm.{created, select, none {} other { {created}.}}",
+      "created": "Tạo ngày {date}",
+      "manage": "Quản lý trong mục \"Nhà phát triển\" của \"Cài đặt\"",
+      "none": "Chưa có khóa API. Quản trị viên dự án có thể tạo tại Cài đặt → Nhà phát triển.",
+      "copyCurl": "Sao chép ví dụ curl"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "dự kiến",
+      "description": "Cài đặt tất cả skill của Bisibility cho Claude Code, Codex, Cursor và các ứng dụng khách Agent Skills khác.",
+      "footer": "Sao chép lệnh của từng skill, hoặc tải xuống bản lưu trữ nếu có.",
+      "copyCommand": "Sao chép lệnh cài đặt",
+      "copySkill": "Sao chép lệnh cài đặt {skill}",
+      "archiveDownload": "Tải xuống bản lưu trữ",
+      "keyword-import": "Thêm hàng loạt, loại trùng",
+      "provider-setup": "Kết nối, xác minh khóa",
+      "weekly-report": "Tóm tắt biến động",
+      "keyword-clustering": "Nhóm theo ý định tìm kiếm",
+      "seo-audit": "Khắc phục lỗi SEO theo thứ tự ưu tiên",
+      "availableCount": "{count, plural, other {# khả dụng}}",
+      "domain-onboarding": "Thiết lập tên miền đầu tiên",
+      "bisibility": "Tìm skill phù hợp",
+      "ai-visibility-audit": "Kiểm tra mức độ hiển thị thương hiệu",
+      "keyword-opportunity-research": "Tìm cơ hội từ khóa",
+      "rank-tracking-report": "Xem lại thay đổi thứ hạng",
+      "alert-triage": "Kiểm tra cảnh báo thứ hạng",
+      "backlink-profile-analysis": "Đánh giá chất lượng backlink",
+      "team-api-governance": "Quản lý quyền truy cập API của nhóm",
+      "self-host-health": "Kiểm tra tình trạng hệ thống",
+      "competitor-analysis": "So sánh hiệu suất đối thủ cạnh tranh",
+      "competitive-landscape": "Phân tích bức tranh cạnh tranh",
+      "ai-prompt-research": "Chọn câu hỏi để theo dõi",
+      "local-seo": "Xem mức độ hiển thị trên bản đồ địa phương",
+      "project-setup": "Lưu bối cảnh dự án và thiết lập theo dõi",
+      "seo-coach": "Chọn skill SEO tiếp theo",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "Mức độ hiển thị AI",
+        "setup-admin": "Thiết lập và quản lý"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Sao chép URL biểu tượng",
+      "description": "Dùng biểu tượng này khi thêm bisibility làm ứng dụng MCP tùy chỉnh.",
+      "download": "Tải xuống PNG",
+      "heading": "Biểu tượng ứng dụng MCP",
+      "imageAlt": "Biểu tượng ứng dụng bisibility",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, other {# byte}}) · dưới 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Sao chép URL MCP cho ChatGPT",
+        "description": "Tạo plugin bằng URL MCP bên dưới, chọn OAuth và đăng nhập vào bisibility. Cài đặt plugin vừa tạo.",
+        "title": "2. Thêm bisibility"
+      },
+      "description": "Kết nối bisibility với ChatGPT.",
+      "developerMode": {
+        "description": "Mở ChatGPT Plugins. Không gian làm việc của bạn phải cho phép máy chủ MCP tùy chỉnh.",
+        "title": "1. Mở Plugins"
+      },
+      "dismiss": "Ẩn hướng dẫn bắt đầu",
+      "firstChat": {
+        "description": "Trong cuộc trò chuyện mới, gõ @ và chọn bisibility. Thử: \"{prompt}\"",
+        "prompt": {
+          "withChecks": "Từ khóa nào tụt hạng trong tuần này?",
+          "withoutChecks": "Tôi xem được những dự án và từ khóa nào?"
+        },
+        "title": "3. Bắt đầu trò chuyện"
+      },
+      "guideLink": "Hướng dẫn thiết lập ChatGPT",
+      "heading": "Cách bắt đầu",
+      "note": "Quản trị viên không gian làm việc của bạn có thể cần cho phép máy chủ MCP tùy chỉnh.",
+      "show": "Hiện hướng dẫn bắt đầu",
+      "clientSwitcher": "Trợ lý AI",
+      "accessTitle": "Quyền chỉ đọc",
+      "accessDescription": "Kết nối ChatGPT này có thể đọc dữ liệu dự án và thứ hạng, nhưng không thể thay đổi hay xóa dự án, quản lý thành viên hoặc tạo khóa API.",
+      "claude": {
+        "description": "Kết nối bisibility với Claude.",
+        "accessTitle": "Quyền đọc và ghi",
+        "accessDescription": "Claude có thể đọc dữ liệu và dùng các công cụ ghi khả dụng theo phạm vi bạn chấp thuận và các quyền bạn hiện có trong dự án.",
+        "developerMode": {
+          "title": "1. Mở trình kết nối",
+          "description": "Trong Claude, mở Settings → Connectors và chọn Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Thêm bisibility",
+          "description": "Đặt tên là bisibility và dán URL MCP bên dưới. Thêm trình kết nối, rồi chọn Connect và đăng nhập vào bisibility để xem lại quyền truy cập.",
+          "copyMcpUrl": "Sao chép URL MCP cho Claude"
+        },
+        "firstChat": {
+          "description": "Trong cuộc trò chuyện mới, mở menu +, chọn Connectors và bật bisibility. Thử: \"{prompt}\""
+        },
+        "note": "Quản trị viên không gian làm việc của bạn có thể cần thêm hoặc bật trình kết nối tùy chỉnh.",
+        "guideLink": "Hướng dẫn thiết lập Claude"
+      }
+    }
+  }
+}

@@ -1,5 +1,18 @@
-import type { OnboardingConnectProviderInput } from "@/components/onboarding/steps/StepConnectProvider.fields";
+import {
+  type ConnectedProviderMap,
+  type OnboardingConnectProviderInput,
+  providerOptions,
+} from "@/components/onboarding/steps/StepConnectProvider.fields";
 import { onboardingFormId } from "./onboarding-form-utils";
+
+export function resolveConnectedProviderId(
+  flowProviderId: string | null | undefined,
+  serpConnections: ConnectedProviderMap,
+) {
+  const requested = providerOptions.find(({ value }) => value === flowProviderId)?.value;
+  const saved = providerOptions.find(({ value }) => serpConnections[value])?.value;
+  return requested && (serpConnections[requested] || saved === undefined) ? requested : saved;
+}
 
 function stringValue(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : undefined;

@@ -44,6 +44,7 @@ import {
 } from "@/lib/getting-started/setup-acknowledgement";
 import { resolveSetupProgress } from "@/lib/getting-started/setup-steps";
 import { listEnabledInstanceAnnouncements } from "@/lib/instance-announcements/store";
+import { instanceFooterStatus } from "@/lib/ops/instance-footer-status";
 import { getWorkerLivenessDetails } from "@/lib/ops/liveness";
 import { compareWorkerTemporalIdentity } from "@/lib/ops/worker-temporal-identity";
 import { getQuerySession } from "@/lib/queries/_auth";
@@ -62,20 +63,20 @@ import { type ReactNode, Suspense } from "react";
 
 type WorkspaceShellProps = {
   activeProjectId: string;
+  allProjects?: boolean;
   children: ReactNode;
-  /**
-   * The header context slot, already rendered. The shell neither fetches nor resolves it: the
-   * project layout hands down a parallel route that is matched against the URL, and the account
-   * layout mounts this same shell for three routes that have no context and hands down nothing.
-   */
+  /** Header context slot rendered by the matched parallel route; omitted on `/app/projects` and account routes. */
   context?: ReactNode;
   projectRef: string;
+  showOperationsTray?: boolean;
 };
 
 export async function WorkspaceShell({
+  allProjects = false,
   children,
   context,
   projectRef,
+  showOperationsTray = true,
 }: Readonly<WorkspaceShellProps>) {
   const session = await getQuerySession();
   const demo = readDemoConfig();
@@ -139,6 +140,8 @@ export async function WorkspaceShell({
   const temporalIdentityComparison = workerLiveness
     ? compareWorkerTemporalIdentity(temporalDeploymentConfig(), workerLiveness)
     : null;
+  const footerStatus =
+    instanceAdminSession && workerLiveness ? instanceFooterStatus(workerLiveness) : {};
   // Only builds with an in-app support channel explain how to raise the limit.
   const projectLimit =
     reachedProjectLimit === null
@@ -150,10 +153,8 @@ export async function WorkspaceShell({
   const theme = normalizeThemePreference(cookieStore.get("theme")?.value);
   const collapsed = isSidebarCollapsed(cookieStore.get("sidebar-collapsed")?.value);
   const setupProgress = resolveSetupProgress(setupContext);
-  const setupCompleted = setupProgress.completed;
   const showGettingStarted =
-    !isDemo && (!setupCompleted || !isSetupAcknowledgedAt(setupAcknowledgedAt));
-
+    !isDemo && (!setupProgress.completed || !isSetupAcknowledgedAt(setupAcknowledgedAt));
   // Header meta + user role line follow the active workspace.
   const t = createIntlTranslator(runtime.locale, messages, runtime);
   const roleLine = workspaceRoleLine(active.role, active.name, active.domain, {
@@ -173,17 +174,41 @@ export async function WorkspaceShell({
     roleLine,
     theme,
   };
-
-  const activationHref = planStatus?.kind === "free" ? planStatus.href : null;
-
+  const freePlan = planStatus?.kind === "free" ? planStatus : null;
+  const paletteWorkspaces = workspaces.map(({ domain, name, publicId }) => ({
+    domain,
+    name,
+    publicId,
+  }));
+  const chromeProps = {
+    activeProjectId: active.publicId,
+    canCreateWorkspace,
+    canSetDefault,
+    enabledExperimentalModules,
+    planStatus,
+    projectLimit,
+    projectRef,
+    setupCompleted: setupProgress.completed,
+    setupDoneCount: setupProgress.doneCount,
+    setupSettledCount: setupProgress.settledCount,
+    setupTotalCount: setupProgress.totalCount,
+    showGettingStarted,
+    showHostedLinks: isCloud,
+    user,
+    workspaces,
+  };
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
       messages={messages}
       timeZone={runtime.timeZone}
     >
-      <ActivationLinkProvider href={activationHref} label={t("shell.activation.action")}>
-        <AssistantProvider key={active.publicId} project={active.publicId}>
+      <ActivationLinkProvider
+        freeCheckHref={freePlan?.freeCheckHref ?? null}
+        href={freePlan?.href ?? null}
+        label={t("shell.activation.action")}
+      >
+        <AssistantProvider key={active.publicId} disabled={allProjects} project={active.publicId}>
           <AppThemeRoot
             defaultTheme={serverThemeMode(theme)}
             data-shell-root
@@ -203,30 +228,15 @@ export async function WorkspaceShell({
             >
               <SessionSpendProvider key={active.publicId}>
                 <CommandPaletteProvider
+                  allProjects={allProjects}
                   markets={markets}
                   enabledExperimentalModules={enabledExperimentalModules}
                   projectId={active.publicId}
                   projectRef={projectRef}
+                  workspaces={paletteWorkspaces}
                 >
                   <AppRealtimeProvider key={active.publicId} projectRef={active.publicId}>
-                    <Sidebar
-                      activeProjectId={active.publicId}
-                      canCreateWorkspace={canCreateWorkspace}
-                      projectLimit={projectLimit}
-                      canSetDefault={canSetDefault}
-                      enabledExperimentalModules={enabledExperimentalModules}
-                      planStatus={planStatus}
-                      projectRef={projectRef}
-                      setupCompleted={setupCompleted}
-                      setupDoneCount={setupProgress.doneCount}
-                      setupSettledCount={setupProgress.settledCount}
-                      setupTotalCount={setupProgress.totalCount}
-                      showGettingStarted={showGettingStarted}
-                      showHostedLinks={isCloud}
-                      user={user}
-                      version={appVersion()}
-                      workspaces={workspaces}
-                    />
+                    <Sidebar {...chromeProps} version={appVersion()} />
                     <AssistantContentReserve>
                       {announcements.map((announcement) => (
                         <InstanceAnnouncementBanner
@@ -244,56 +254,33 @@ export async function WorkspaceShell({
                       ) : null}
                       {accountNotice?.content}
                       <AppHeader
+                        {...chromeProps}
                         accountActions={
                           <Suspense fallback={null}>
                             <AchievementHeader />
                           </Suspense>
                         }
                         actions={
-                          active.role === "owner" ? (
+                          !allProjects && active.role === "owner" ? (
                             <Suspense fallback={<HeaderProviderSpendSkeleton />}>
                               <HeaderProviderSpendData projectRef={projectRef} />
                             </Suspense>
                           ) : null
                         }
-                        utilityActions={<AssistantTrigger />}
-                        activeProjectId={active.publicId}
-                        canCreateWorkspace={canCreateWorkspace}
-                        projectLimit={projectLimit}
-                        canSetDefault={canSetDefault}
+                        allProjects={allProjects}
                         context={<Suspense fallback={<HeaderContextLoading />}>{context}</Suspense>}
-                        enabledExperimentalModules={enabledExperimentalModules}
-                        planStatus={planStatus}
-                        projectRef={projectRef}
-                        setupCompleted={setupCompleted}
-                        setupDoneCount={setupProgress.doneCount}
-                        setupSettledCount={setupProgress.settledCount}
-                        setupTotalCount={setupProgress.totalCount}
-                        showGettingStarted={showGettingStarted}
-                        showHostedLinks={isCloud}
-                        user={user}
-                        workspaces={workspaces}
+                        showOperationsTray={showOperationsTray}
+                        utilityActions={allProjects ? null : <AssistantTrigger />}
                       />
-                      <ProjectWriteModeBanner />
+                      {allProjects ? null : <ProjectWriteModeBanner />}
                       <main className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5.5">
                         {children}
                       </main>
                       <AppFooter
-                        schemaStatus={
-                          instanceAdminSession && workerLiveness
-                            ? workerLiveness.schemaComparison === "ok"
-                              ? "ok"
-                              : workerLiveness.schemaComparison === "unknown"
-                                ? "unknown"
-                                : "drift"
-                            : undefined
-                        }
+                        {...footerStatus}
                         showInstanceAdmin={Boolean(instanceAdminSession)}
                         temporalIdentityDetail={temporalIdentityComparison?.detail}
                         temporalIdentityStatus={temporalIdentityComparison?.status}
-                        workerStatus={
-                          instanceAdminSession && workerLiveness ? workerLiveness.status : undefined
-                        }
                       />
                     </AssistantContentReserve>
                   </AppRealtimeProvider>

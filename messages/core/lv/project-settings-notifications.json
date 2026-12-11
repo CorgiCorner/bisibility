@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanāli",
+      "description": "Kur nonāk brīdinājums pēc tā aktivizēšanas. Brīdinājumu nosacījumi tiek konfigurēti sadaļā „Brīdinājumi“.",
+      "eventsAndChannels": "Notikumi un kanāli",
+      "event": "Notikums",
+      "inApp": "Lietotnē",
+      "email": "E-pasts",
+      "alertFired": "Brīdinājums aktivizēts",
+      "checkComplete": "Pārbaudes paziņojumi",
+      "importFinished": "Importēšana pabeigta",
+      "invite": "Uzaicinājums",
+      "weeklyReport": "Nedēļas atskaite",
+      "unavailable": "{label} nav pieejams",
+      "unavailableHelp": "Domuzīme nozīmē, ka šim notikumam kanāls nepastāv; nedēļas atskaite ir e-pasts, un to sūta tikai vienu reizi nedēļā. Uzaicinājuma e-pasti ir transakciju e-pasti un tiek nosūtīti uzaicinātajam; šie iestatījumi tos neietekmē.",
+      "saveError": "Saglabāšanas statusu neizdevās apstiprināt. Tiek rādīti saglabātie iestatījumi.",
+      "providerIncident": "Pakalpojumu sniedzēja incidenti"
+    },
+    "delivery": {
+      "title": "Saņemšanas adrese",
+      "description": "Adrese, kas saņem paziņojumu e-pastus.",
+      "manageEmail": "Pārvaldīt e-pastu",
+      "deliveredTo": "Paziņojumi tiek nosūtīti uz <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Pārbaudes paziņojumi",
+      "modes": {
+        "all": "Visi",
+        "important": "Svarīgi",
+        "none": "Nav"
+      },
+      "descriptions": {
+        "all": "Manuālie kopsavilkumi un katrs plānotais pārbaudes periods.",
+        "important": "Manuālie kopsavilkumi, būtiskās izmaiņas un kļūmes.",
+        "none": "Bez pārbaudes kopsavilkumiem. Pakalpojumu sniedzēja incidentiem ir atsevišķs slēdzis."
+      },
+      "checkNotificationTopN": "Iekļūšana top N vai izkrišana no tā",
+      "checkNotificationPositionMove": "Minimālā pozīcijas izmaiņa",
+      "thresholdError": "Ievadiet veselu skaitli no 1 līdz 100.",
+      "significantChange": "Būtiska izmaiņa",
+      "positions": "pozīcijas",
+      "optionDescriptions": {
+        "all": "Katrs pārbaudes kopsavilkums",
+        "important": "Būtiskās izmaiņas un kļūmes",
+        "none": "Pārbaudes kopsavilkumi izslēgti"
+      }
+    }
+  }
+}

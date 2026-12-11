@@ -243,9 +243,9 @@
     "creatingReport": "Creating report…",
     "savingReport": "Saving report…",
     "scopeProject": "Counts your work on this project.",
-    "clickBuckets": "Clicks per {days, number}-day group",
+    "clickBuckets": "Clicks per {days, plural, one {#-day} other {#-day}} group",
     "journeyName": "30 days of SEO",
-    "journeyFrame": "{workDays, number} work days · {calendarDays, number} calendar days",
+    "journeyFrame": "{workDays, plural, one {# work day} other {# work days}} · {calendarDays, plural, one {# calendar day} other {# calendar days}}",
     "journeyCreate": "Create challenge report",
     "intro": {
       "learnMore": "Learn more",
@@ -291,7 +291,7 @@
     "challengeStatus": "Day {day, number} of 30 · {count, plural, one {# day checked in} other {# days checked in}}",
     "challengeEnded": "Finished {date} · {count, number} of 30 days checked in",
     "openChallenge": "Open challenge",
-    "journeyFrameCheckIns": "{checkIns, number} of {calendarDays, number} days checked in",
+    "journeyFrameCheckIns": "{checkIns, number} of {calendarDays, plural, one {# day} other {# days}} checked in",
     "preview": {
       "badge": "Day 1 preview",
       "lead": "This is what Day 1 looks like. Nothing is saved until you start.",

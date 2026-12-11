@@ -2,7 +2,7 @@ import KeywordsPage from "@/app/(regional)/app/(workspace)/[project]/rank-tracke
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
 import { redirect } from "@/tests/next-navigation";
 import { render } from "@testing-library/react";
-import { cloneElement, type ReactElement } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -110,12 +110,24 @@ async function renderPage(searchParams: Record<string, string | string[] | undef
     params: Promise.resolve({ project: "prj_1" }),
     searchParams: Promise.resolve(searchParams),
   })) as ReactElement<{ children: ReactElement }>;
-  const boundary = page.props.children as ReactElement<
-    Parameters<typeof RankTrackerFeatureBoundary>[0]
-  >;
-
-  expect(boundary.type).toBe(RankTrackerFeatureBoundary);
-  render(cloneElement(page, undefined, await RankTrackerFeatureBoundary(boundary.props)));
+  const layout = page.props.children as ReactElement<{ children: ReactNode }>;
+  const children = Children.toArray(layout.props.children);
+  const boundary = children.find(
+    (child): child is ReactElement<Parameters<typeof RankTrackerFeatureBoundary>[0]> =>
+      isValidElement(child) && child.type === RankTrackerFeatureBoundary,
+  );
+  if (!boundary) throw new Error("Expected the rank tracker feature boundary");
+  const resolvedBoundary = await RankTrackerFeatureBoundary(boundary.props);
+  const resolvedPage = cloneElement(
+    page,
+    undefined,
+    cloneElement(
+      layout,
+      undefined,
+      ...children.map((child) => (child === boundary ? resolvedBoundary : child)),
+    ),
+  );
+  render(resolvedPage);
 }
 
 describe("KeywordsPage canonicalization", () => {

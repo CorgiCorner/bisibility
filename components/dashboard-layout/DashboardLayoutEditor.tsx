@@ -83,6 +83,23 @@ export function DashboardLayoutEditor({
   );
   const saving = state.status === "saving" || pending;
   const conflict = state.status === "conflict";
+  const visibleCount = available.filter((widget) => widget.selection.visible).length;
+  const presetSelect = (
+    <MenuSelect
+      ariaLabel={t("preset")}
+      value={state.draft.preset}
+      disabled={saving}
+      options={(["general", "local", "competitors"] as const).map((preset) => ({
+        value: preset,
+        label: t(`presets.${preset}`),
+      }))}
+      onChange={(preset) => {
+        reorder.cancel();
+        if (preset === "general" || preset === "local" || preset === "competitors")
+          change({ type: "preset", layout: layoutForPreset(preset) });
+      }}
+    />
+  );
   function change(action: DashboardDraftAction) {
     onChange(updateDashboardDraft(state, action));
   }
@@ -130,14 +147,18 @@ export function DashboardLayoutEditor({
         else cancel();
       }}
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        {embedded ? (
+      {embedded ? (
+        <header className="flex flex-wrap items-center justify-between gap-2.5 rounded-card border border-border bg-bg-inset/70 px-3.5 py-2.5">
           <div className="flex min-w-0 items-center gap-2">
+            <span className="text-xs font-medium text-fg-muted">{t("preset")}</span>
+            {presetSelect}
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
             {onSetDefault ? (
               <Button
                 variant="outline"
                 size="sm"
-                className="min-h-9 font-normal xl:min-h-[34px]"
+                className="font-normal"
                 disabled={defaultDisabled || saving}
                 onClick={onSetDefault}
               >
@@ -146,48 +167,47 @@ export function DashboardLayoutEditor({
             ) : null}
             <DashboardViewHelp label={t("viewDetails")} description={t("viewHelp")} />
           </div>
-        ) : (
+        </header>
+      ) : (
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
           <div className="flex min-w-0 flex-1 items-center gap-1">
             <h2 id={`${id}-title`} className="m-0 text-base font-semibold leading-6">
               {t("title")}
             </h2>
             <DashboardViewHelp label={t("viewDetails")} description={t("viewHelp")} />
           </div>
-        )}
-        <div className="flex shrink-0 items-center justify-between gap-2 xl:justify-start">
-          <span className="sr-only text-[12.5px] text-fg-muted sm:not-sr-only">{t("preset")}</span>
-          <MenuSelect
-            ariaLabel={t("preset")}
-            value={state.draft.preset}
-            disabled={saving}
-            options={(["general", "local", "competitors"] as const).map((preset) => ({
-              value: preset,
-              label: t(`presets.${preset}`),
-            }))}
-            onChange={(preset) => {
-              reorder.cancel();
-              if (preset === "general" || preset === "local" || preset === "competitors")
-                change({ type: "preset", layout: layoutForPreset(preset) });
-            }}
-          />
-        </div>
-      </header>
-      <p
-        id={`${id}-reorder-hint`}
-        className="sr-only m-0 text-[12.5px] leading-5 text-fg-muted sm:not-sr-only sm:py-2"
-      >
-        {t("reorderHint")}
-      </p>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="sr-only text-xs font-medium text-fg-muted sm:not-sr-only">
+              {t("preset")}
+            </span>
+            {presetSelect}
+          </div>
+        </header>
+      )}
+      <div className="mt-3 mb-2 flex items-center justify-between gap-2 px-0.5">
+        <p
+          id={`${id}-reorder-hint`}
+          className="sr-only m-0 text-xs leading-5 text-fg-muted sm:not-sr-only"
+        >
+          {t("reorderHint")}
+        </p>
+        <span
+          aria-hidden
+          className="ml-auto shrink-0 rounded-full border border-border bg-bg-inset px-2 py-0.5 text-[11px] font-medium tabular-nums text-fg-muted"
+        >
+          {visibleCount} / {available.length}
+        </span>
+      </div>
       <div
         ref={reorder.attachScroller}
-        className="max-h-[min(28rem,48dvh)] min-h-32 overflow-y-auto overscroll-contain px-1 py-1"
+        className="max-h-[min(28rem,50dvh)] min-h-32 overflow-y-auto overscroll-contain py-0.5"
       >
         <ol
           ref={reorder.list}
           // biome-ignore lint/a11y/noRedundantRoles: VoiceOver needs an explicit list role when native markers are removed.
           role="list"
           aria-busy={saving}
-          className={`m-0 flex list-none flex-col gap-2 p-0 ${reorder.preview ? "select-none" : ""}`}
+          className={`m-0 flex list-none flex-col gap-1.5 p-0 ${reorder.preview ? "select-none" : ""}`}
         >
           {available.map((widget, index) => (
             <DashboardWidgetRow
@@ -224,18 +244,19 @@ export function DashboardLayoutEditor({
           ))}
         </ol>
       </div>
-      <footer className="mt-3 flex flex-col items-stretch gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-3.5 flex flex-col gap-2.5 border-t border-border pt-3.5">
         <p
           role="status"
           aria-live="polite"
-          className="m-0 min-w-0 flex-1 text-[13px] leading-5 text-fg-muted empty:hidden"
+          className="m-0 text-xs leading-5 text-fg-muted empty:hidden"
         >
           {editorStatus(state, t)}
         </p>
-        <div className="flex max-w-full shrink-0 flex-wrap justify-end gap-2 self-end sm:ml-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Button
             variant="ghost"
-            className="min-h-11 min-w-0 px-2 text-xs sm:px-4 sm:text-[13px] xl:min-h-[34px]"
+            size="sm"
+            className="text-fg-muted hover:text-fg"
             disabled={saving || conflict}
             onClick={() => {
               reorder.cancel();
@@ -244,35 +265,32 @@ export function DashboardLayoutEditor({
           >
             {t("resetPreset")}
           </Button>
-          <Button
-            variant="ghost"
-            className="min-h-11 min-w-0 px-2 text-xs sm:px-4 sm:text-[13px] xl:min-h-[34px]"
-            disabled={saving || conflict}
-            onClick={cancel}
-          >
-            {t("cancel")}
-          </Button>
-          <Button
-            className="min-h-11 min-w-0 px-2 text-xs sm:px-4 sm:text-[13px] xl:min-h-[34px]"
-            disabled={
-              !composition.authorized ||
-              canSavePersonalLayout !== true ||
-              saving ||
-              conflict ||
-              !dashboardDraftIsDirty(state)
-            }
-            onClick={() => {
-              reorder.cancel();
-              pendingFocus.current = null;
-              const result = requestDashboardSave(state);
-              if (result) {
-                onChange(result.state);
-                onSave(result.request);
+          <div className="ml-auto flex items-center gap-2">
+            <Button variant="outline" size="sm" disabled={saving || conflict} onClick={cancel}>
+              {t("cancel")}
+            </Button>
+            <Button
+              size="sm"
+              disabled={
+                !composition.authorized ||
+                canSavePersonalLayout !== true ||
+                saving ||
+                conflict ||
+                !dashboardDraftIsDirty(state)
               }
-            }}
-          >
-            {t("save")}
-          </Button>
+              onClick={() => {
+                reorder.cancel();
+                pendingFocus.current = null;
+                const result = requestDashboardSave(state);
+                if (result) {
+                  onChange(result.state);
+                  onSave(result.request);
+                }
+              }}
+            >
+              {t("save")}
+            </Button>
+          </div>
         </div>
       </footer>
     </Card>

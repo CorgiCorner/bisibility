@@ -3,6 +3,10 @@ import "server-only";
 import { verifyProviderConnectionBeforeSave } from "@/lib/api/provider-verification";
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
+import {
+  notifySearchConsoleDomainVerified,
+  syncSearchConsoleDomainVerification,
+} from "@/lib/domain-verification/sync-search-console";
 import type { GoogleOAuthSetup, GooglePropertySaveResult } from "@/lib/integrations/types";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
@@ -130,7 +134,7 @@ export async function loadStoredGoogleProperties(
   if (!credentials?.apiKey) return reconnectSetup(context.provider);
 
   try {
-    await assertRequestAccess(context.projectId);
+    await assertRequestAccess(context.projectId, { provider: context.provider });
     const accessToken = await refreshGoogleAccessToken(credentials.apiKey);
     const gscContext = context.provider === "gsc" ? await storedGscContext(context.projectId) : {};
     return {
@@ -169,7 +173,7 @@ export async function saveStoredGoogleProperty(
   const credentials = readCredentials(connection);
   if (!connection || !credentials?.apiKey) return { status: "reauth_required" };
 
-  await assertRequestAccess(context.projectId);
+  await assertRequestAccess(context.projectId, { provider: context.provider });
   let properties: GoogleOAuthSetup["properties"];
   try {
     const accessToken = await refreshGoogleAccessToken(credentials.apiKey);
@@ -200,7 +204,7 @@ export async function saveStoredGoogleProperty(
     };
   }
 
-  await prisma.$transaction(async (tx) => {
+  const gscVerificationSync = await prisma.$transaction(async (tx) => {
     await lockProjectForProviderMutation(tx, context.projectId);
     const current = await tx.providerConnection.findUnique({
       select: { credentialsEncrypted: true, id: true, publicId: true },
@@ -218,6 +222,9 @@ export async function saveStoredGoogleProperty(
       },
       where: { id: current.id },
     });
+    let verificationSync:
+      | Awaited<ReturnType<typeof syncSearchConsoleDomainVerification>>
+      | undefined;
     if (context.provider === "gsc") {
       const ga4Connection = await tx.providerConnection.findUnique({
         select: { credentialsEncrypted: true, id: true, publicId: true },
@@ -258,6 +265,12 @@ export async function saveStoredGoogleProperty(
           projectId_propertyKey: { projectId: context.projectId, propertyKey: selected.value },
         },
       });
+      verificationSync = await syncSearchConsoleDomainVerification(tx, {
+        projectId: context.projectId,
+        actorId: context.actorId,
+        propertyKey: selected.value,
+        permissionLevel: selected.permissionLevel,
+      });
     }
     await writeAudit(
       {
@@ -280,8 +293,12 @@ export async function saveStoredGoogleProperty(
       },
       tx,
     );
+    return verificationSync;
   });
 
+  if (gscVerificationSync) {
+    notifySearchConsoleDomainVerified(gscVerificationSync);
+  }
   onCommitted?.();
   if (context.provider === "gsc" || context.provider === "ga4") {
     await queueSearchInsightsImport({

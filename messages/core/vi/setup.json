@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Bản cài đặt này chưa có tài khoản nào. Hãy tạo tài khoản quản trị viên để hoàn tất thiết lập.",
+      "email": "Địa chỉ email",
+      "name": "Tên của bạn",
+      "notice": "Tài khoản đầu tiên sẽ trở thành quản trị viên của bản cài đặt này. Những người khác đăng nhập bình thường sau khi thiết lập.",
+      "sendCode": "Tiếp tục",
+      "sendingCode": "Đang gửi mã...",
+      "title": "Chào mừng đến với bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Việc thiết lập quản trị viên đã hoàn tất. Hãy đăng nhập để tiếp tục.",
+      "complete": "Chúng tôi không thể hoàn tất thiết lập. Hãy thử lại.",
+      "expiredCode": "Mã đó không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới và thử lại.",
+      "requestCode": "Chúng tôi không thể gửi mã. Hãy kiểm tra cấu hình email của máy chủ và thử lại."
+    },
+    "frame": {
+      "version": "self-host · v{version}"
+    },
+    "metadata": {
+      "description": "Tạo tài khoản quản trị viên cho bản cài đặt bisibility này.",
+      "title": "Thiết lập bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Chưa cấu hình gửi email, nên chúng tôi đã ghi mã xác minh vào nhật ký máy chủ. Việc đọc mã tại đó xác nhận bạn có quyền kiểm soát máy chủ này.",
+      "title": "Lấy mã từ nhật ký máy chủ"
+    },
+    "recovery": {
+      "complete": "Hoàn tất thiết lập",
+      "completing": "Đang hoàn tất thiết lập"
+    },
+    "status": {
+      "administratorExists": "Bản cài đặt này đã có quản trị viên. Nếu cần quyền quản trị, hãy liên hệ với họ - hoặc người vận hành máy chủ có thể gán lại vai trò qua dòng lệnh.",
+      "complete": "Thiết lập đã hoàn tất",
+      "finish": "Hoàn tất thiết lập quản trị viên",
+      "goToApp": "Đến ứng dụng",
+      "pending": "Bản cài đặt này chưa có quản trị viên. Tài khoản bạn đang đăng nhập có thể hoàn tất thiết lập ngay bây giờ.",
+      "switchAccount": "Đổi tài khoản",
+      "switchAccountAria": "Đăng xuất và đổi tài khoản"
+    },
+    "stepper": {
+      "label": "Thiết lập bản cài đặt",
+      "progress": "Tiến độ thiết lập"
+    },
+    "success": {
+      "adminPanel": "Mở trang quản trị",
+      "continue": "Đến dự án của bạn",
+      "description": "Thiết lập đã hoàn tất. Bản cài đặt này do bạn toàn quyền vận hành - bước tiếp theo, hãy kết nối một nhà cung cấp dữ liệu và thêm những từ khóa đầu tiên.",
+      "emailDescription": "Để gửi mã đăng nhập cho người dùng khác, bạn cần cấu hình một nhà cung cấp email đang hoạt động - hãy thêm vào cấu hình máy chủ trước khi mời bất kỳ ai.",
+      "emailTitle": "Tiếp theo: cấu hình gửi email.",
+      "title": "Bạn là quản trị viên"
+    },
+    "verify": {
+      "changeEmail": "Dùng email khác",
+      "description": "Chúng tôi đã gửi mã 6 chữ số tới <recipient>{email}</recipient>. Nhập mã để xác minh địa chỉ.",
+      "resend": "Gửi lại mã",
+      "submit": "Xác minh và tạo tài khoản",
+      "submitting": "Đang tạo tài khoản quản trị viên...",
+      "title": "Kiểm tra hộp thư của bạn"
+    },
+    "validation": {
+      "email": "Nhập địa chỉ email hợp lệ.",
+      "nameLong": "Tên phải dưới 100 ký tự.",
+      "nameRequired": "Nhập tên của bạn.",
+      "otp": "Nhập mã 6 chữ số."
+    }
+  }
+}

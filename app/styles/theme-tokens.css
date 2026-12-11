@@ -79,12 +79,12 @@
 
 [data-theme="dark"] {
   --error-contrast: var(--bg);
-  --bg: #1e1e1e;
-  --bg-elev: #282828;
-  --bg-sidebar: #121212;
-  --bg-sunken: #222222;
-  --bg-band: #242424;
-  --bg-inset: #1c1c1c;
+  --bg: #111111;
+  --bg-elev: #171717;
+  --bg-sidebar: #0c0c0c;
+  --bg-sunken: #141414;
+  --bg-band: #151515;
+  --bg-inset: #0e0e0e;
   --contrast-bg: #e8e8e8;
   --contrast-surface: #ffffff;
   --contrast-fg: #202020;
@@ -94,20 +94,20 @@
   --table-header-bg: transparent;
   --fg: #eeeeee;
   --fg-muted: #bababa;
-  --border: #424242;
-  --border-soft: #343434;
+  --border: #262626;
+  --border-soft: #1f1f1f;
   --border-control: #878787;
-  --nav-active: #303030;
+  --nav-active: #232323;
   --meter-track: #696969;
   --accent: #e5e5e5;
   --accent-hover: #d4d4d4;
   --accent-text: #e5e5e5;
-  --accent-soft: #333333;
+  --accent-soft: #232323;
   --accent-solid: #e5e5e5;
   --accent-solid-hover: #d4d4d4;
   --accent-on-solid: #171717;
-  --button-secondary-bg: #383838;
-  --button-secondary-hover-bg: #464646;
+  --button-secondary-bg: #242424;
+  --button-secondary-hover-bg: #2e2e2e;
   --module-mark-top: rgba(0, 0, 0, 0.32);
   --module-mark-bottom: rgba(255, 255, 255, 0.08);
   --blue: #80b0ff;
@@ -127,10 +127,10 @@
   --red-text: #ef8a7b;
   --select-arrow-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 256 256' fill='%23BABABA'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80A8 8 0 0 1 53.66 90.34L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E");
   /* One step below the card (--bg-inset), with the code hairline drawn on the block. */
-  --code-bg: #1c1c1c;
+  --code-bg: #0e0e0e;
   --code-fg: #eeeeee;
   --code-faint: #aaaaaa;
-  --code-border: #404040;
+  --code-border: #2a2a2a;
   color-scheme: dark;
 }
 

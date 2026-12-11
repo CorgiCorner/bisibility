@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Keywords",
+      "pages": "Sider",
+      "rule": "Regel",
+      "tag": "Tag",
+      "actions": "Handlinger",
+      "usedIn": "Brugt i"
+    },
+    "delete": {
+      "cancel": "Annuller",
+      "confirm": "Fjern tag",
+      "error": "Tagget kunne ikke fjernes.",
+      "title": "Fjern {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} keywords og {segmentCount, plural, one {# segment bruger det.} other {# segmenter bruger det.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 keyword og # segment bruger det.} other {1 keyword og # segmenter bruger det.}}",
+      "usageKeywordOnly": "{count, plural, one {# keyword bruger det.} other {# keywords bruger det.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment bruger det.} other {# segmenter bruger det.}}"
+    },
+    "empty": "Ingen tags endnu.",
+    "lead": "Ét sæt tags til hele projektet, som bruges på sider og keywords.",
+    "menu": "Flere handlinger for {name}",
+    "menuDelete": "Slet",
+    "menuEdit": "Rediger regel",
+    "menuMerge": "Flet ind i...",
+    "menuRename": "Omdøb",
+    "merge": {
+      "alerts": "{count, plural, one {# alert} other {# alerts}}",
+      "cancel": "Annuller",
+      "choose": "Tag",
+      "confirm": "Flet",
+      "error": "Tagget kunne ikke flettes.",
+      "keywordSegments": "{count, plural, one {# keyword-segment} other {# keyword-segmenter}}",
+      "keywords": "{count, plural, one {# keyword} other {# keywords}}",
+      "none": "Intet andet bruger dette tag. Det bliver slettet.",
+      "pages": "{count, plural, one {# side} other {# sider}}",
+      "rule": "Sidereglen flyttes, fordi {target} ikke har nogen.",
+      "savedViews": "{count, plural, one {# gemt visning} other {# gemte visninger}}",
+      "summary": "{counts} flyttes til {target}.",
+      "title": "Flet {name} ind i"
+    },
+    "new": "Nyt tag",
+    "rename": {
+      "cancel": "Annuller",
+      "confirm": "Omdøb",
+      "error": "Tagget kunne ikke omdøbes.",
+      "exists": "{name} findes allerede. Flet ind i det i stedet.",
+      "label": "Nyt navn",
+      "required": "Indtast et tagnavn.",
+      "title": "Omdøb {name}",
+      "tooLong": "Tagnavne må højst være på 48 tegn."
+    },
+    "rule": {
+      "hand": "manuelt",
+      "none": "-",
+      "sitemap": "Sitemap",
+      "urls": "{count, plural, one {# URL} other {# URL'er}}"
+    },
+    "ruleLead": "En regel holder tagget på matchende sider, også på sider, der tilføjes senere.",
+    "tableLabel": "Projektets tags",
+    "usage": {
+      "alert": "{count, plural, one {# alert} other {# alerts}}",
+      "keywordSegment": "{count, plural, one {# keyword-segment} other {# keyword-segmenter}}",
+      "none": "ikke brugt endnu",
+      "savedView": "{count, plural, one {# gemt visning} other {# gemte visninger}}",
+      "tooltipAlerts": "Alerts: {names}",
+      "tooltipKeywordSegments": "Keyword-segmenter: {names}",
+      "tooltipSavedViews": "Gemte visninger: {names}"
+    },
+    "where": {
+      "body": "Filter på »Sider«, »Efter tag« og »Sammenligning«. Filter og gemte visninger i Rank Tracker. Mål for en alert-regel. Filteret »Alle tags« på dashboardet.",
+      "title": "Hvor tags virker"
+    }
+  }
+}

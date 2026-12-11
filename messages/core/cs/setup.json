@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Tato instance zatím nemá žádné účty. Pro dokončení nastavení vytvořte účet správce.",
+      "email": "E-mailová adresa",
+      "name": "Vaše jméno",
+      "notice": "První účet se stane správcem instance. Ostatní se po nastavení přihlašují běžným způsobem.",
+      "sendCode": "Pokračovat",
+      "sendingCode": "Odesílání kódu...",
+      "title": "Vítejte v bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Nastavení správce je už hotové. Pro pokračování se přihlaste.",
+      "complete": "Nastavení se nepodařilo dokončit. Zkuste to znovu.",
+      "expiredCode": "Tento kód je nesprávný nebo vypršel. Požádejte o nový kód a zkuste to znovu.",
+      "requestCode": "Kód se nepodařilo odeslat. Zkontrolujte nastavení e-mailu na serveru a zkuste to znovu."
+    },
+    "frame": {
+      "version": "self-hosting · v{version}"
+    },
+    "metadata": {
+      "description": "Vytvořte účet správce pro tuto instalaci bisibility.",
+      "title": "Nastavení bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] přihlašovací OTP pro {email}: ******",
+      "description": "Odesílání e-mailů ještě není nastavené, proto jsme kód vypsali do protokolu serveru. Když ho tam najdete, potvrdíte, že tento server spravujete.",
+      "title": "Kód najdete v protokolu"
+    },
+    "recovery": {
+      "complete": "Dokončit nastavení",
+      "completing": "Dokončování nastavení"
+    },
+    "status": {
+      "administratorExists": "Tato instance už správce má. Pokud potřebujete přístup správce, požádejte ho. Roli může z příkazového řádku znovu přiřadit také provozovatel serveru.",
+      "complete": "Nastavení je hotové",
+      "finish": "Dokončit nastavení správce",
+      "goToApp": "Přejít do aplikace",
+      "pending": "Tato instance nemá správce. Nastavení teď můžete dokončit ze svého přihlášeného účtu.",
+      "switchAccount": "Přepnout účet",
+      "switchAccountAria": "Odhlásit se a přepnout účet"
+    },
+    "stepper": {
+      "label": "Nastavení instance",
+      "progress": "Průběh nastavení"
+    },
+    "success": {
+      "adminPanel": "Otevřít panel správce",
+      "continue": "Přejít k projektu",
+      "description": "Nastavení je hotové. Tuto instanci teď provozujete vy. Jako další připojte poskytovatele dat a přidejte první klíčová slova.",
+      "emailDescription": "Přihlašovací kódy pro další uživatele potřebují funkčního poskytovatele e-mailu. Než někoho pozvete, přidejte ho do konfigurace serveru.",
+      "emailTitle": "Další krok: nastavte odesílání e-mailů.",
+      "title": "Jste správce"
+    },
+    "verify": {
+      "changeEmail": "Použít jiný e-mail",
+      "description": "Šestimístný kód jsme poslali na <recipient>{email}</recipient>. Zadejte ho a adresu tím ověříte.",
+      "resend": "Znovu odeslat kód",
+      "submit": "Ověřit a vytvořit účet",
+      "submitting": "Vytváření účtu správce...",
+      "title": "Zkontrolujte e-mail"
+    },
+    "validation": {
+      "email": "Zadejte platnou e-mailovou adresu.",
+      "nameLong": "Jméno může mít nejvýše 100 znaků.",
+      "nameRequired": "Zadejte své jméno.",
+      "otp": "Zadejte šestimístný kód."
+    }
+  }
+}

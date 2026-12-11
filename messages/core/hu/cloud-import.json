@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Hozz létre egy egyszer használatos migrációs tokent, amely feljogosít egy saját üzemeltetésű példányt, hogy az adatait ebbe a felhőben futó projektbe küldje.",
+      "cloudLayoutDescription": "Cloud: célzott beállítási és importálási feladatok a projektedhez.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Importálás példányból",
+      "instanceDescription": "Hozz létre egy egyszer használatos migrációs tokent, amellyel egy másik bisibility-példány ebbe a projektbe küldheti az adatait.",
+      "instanceTitle": "Importálás másik példányból"
+    },
+    "screen": {
+      "backToSetup": "Vissza a beállításhoz",
+      "cloudSubtitle": "Hozz létre egy egyszer használatos tokent, amellyel egy saját üzemeltetésű példány az adatait ebbe a projektbe küldheti.",
+      "cloudTitle": "Importálás saját üzemeltetésből",
+      "instanceSubtitle": "Hozz létre egy egyszer használatos tokent, amellyel egy másik példány az adatait ebbe a projektbe küldheti.",
+      "instanceTitle": "Importálás másik példányból",
+      "onboardSubtitle": "Ez lesz az új, felhőben futó projekted.",
+      "onboardTitle": "Saját üzemeltetésű adataid importálása",
+      "settings": "Beállítások"
+    },
+    "source": {
+      "instance": "forráspéldány",
+      "selfHost": "saját üzemeltetésű példány"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "{current, number} / {total, number}. lépés"
+    },
+    "token": {
+      "activeDescription": "Az értéke rejtve van. Ha másolni szeretnél, generáld újra a tokent.",
+      "activeTitle": "Van aktív token",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "A tokennel egy {source} a(z) <workspace>{project}</workspace> projektbe küldheti az exportját.",
+      "copy": "{label} másolása",
+      "createdBy": "Létrehozta: {email}",
+      "createdTitle": "Token létrehozva",
+      "create": "Migrációs token létrehozása",
+      "creating": "Token létrehozása...",
+      "defaultSource": "saját üzemeltetésű példány",
+      "destinationUrl": "Cél-URL",
+      "error": {
+        "create": "A tokent nem sikerült létrehozni.",
+        "generic": "A migrációs token művelet nem sikerült. Próbáld újra.",
+        "notActive": "Ez a migrációs token már nem aktív. A folytatáshoz hozz létre új tokent.",
+        "rateLimited": "Túl sok migrációs tokenkérés. Próbáld újra később.",
+        "regenerate": "A tokent nem sikerült újragenerálni.",
+        "revoke": "A tokent nem sikerült visszavonni.",
+        "tokenUsed": "Ezt a migrációs tokent már felhasználták. A folytatáshoz hozz létre új tokent.",
+        "writeLocked": "Amíg ez a projekt csak olvasható, a migrációs token vezérlői nem érhetők el. Térj vissza a „Migrációs beállítások” oldalra, és fejezd be vagy szakítsd meg előbb a migrációt."
+      },
+      "expires": "Lejárat",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Most lejár} one {# perc múlva lejár} other {# perc múlva lejár}}",
+      "header": "Migrációs token",
+      "noneDescription": "Hozz létre tokent az importálás elkezdéséhez. Egyszer jelenik meg, 60 perc múlva lejár, és sikeres importálás után érvénytelenné válik.",
+      "noneTitle": "Nincs aktív token",
+      "noTokenIssued": "Nem adtunk ki tokent. Semmi nem került nyilvánosságra.",
+      "readOnlyRole": "A migrációs vezérlők a projekt adminjai és tulajdonosai számára érhetők el.",
+      "regenerating": "Token újragenerálása...",
+      "remaining": "{count, plural, =0 {most lejár} one {# perc van hátra} other {# perc van hátra}}",
+      "reusable": "Többször használható",
+      "reusableDetails": "többször használható",
+      "revoke": "Token visszavonása",
+      "revoking": "Visszavonás...",
+      "roll": "Token újragenerálása",
+      "scope": "Hatókör: {scope}",
+      "scopeFull": "Teljes projekt",
+      "scopeKeywords": "Kulcsszavak",
+      "security": {
+        "cloud": "A token csak ehhez a projekthez ad importálási hozzáférést, soha a szolgáltatóidhoz vagy a számlázáshoz nem. Automatikusan lejár, és felhasználás előtt bármikor visszavonható.",
+        "instance": "A token csak ehhez a projekthez ad importálási hozzáférést, soha nem ad hozzáférést szolgáltatói hitelesítő adatokhoz. Automatikusan lejár, és felhasználás előtt bármikor visszavonható."
+      },
+      "singleUse": "Egyszer használatos",
+      "singleUseDetails": "egyszer használatos",
+      "scopeLabel": "Hatókör",
+      "targetProject": "Célprojekt",
+      "tryAgain": "Próbáld újra",
+      "valueHidden": "Másold ki ezt a tokent most. Biztonsági okból nem jeleníthető meg újra, ha frissíted vagy elhagyod ezt az oldalt."
+    },
+    "reachability": {
+      "copy": "Parancs másolása",
+      "destinationFollowUp": "Használd a generált HTTPS URL-t cél-URL-ként a forráson, és hagyd futni a parancsot, amíg az átvitel be nem fejeződik. <learnMore>Tudj meg többet</learnMore>.",
+      "intro": "Ez a cím csak ezen a gépen érhető el. Tedd ideiglenesen elérhetővé egy Quick Tunnellel.",
+      "runningLocal": "Helyben futtatod?",
+      "sourceFollowUp": "Illeszd be ide a generált HTTPS URL-t, majd futtasd újra a kompatibilitási ellenőrzést. <learnMore>Tudj meg többet</learnMore>.",
+      "unreachable": "Ha a célpéldány nem érhető el erről a példányról, használj ideiglenes Cloudflare Tunnelt, vagy importálj egy ZIP-csomagot."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Az átvitel befejeződött. {visibility, select, none {} other {{visibility} }}Kapcsold vissza a szolgáltatókat az ellenőrzések folytatásához.",
+        "imported": "Importálva: {items}. {visibility, select, none {} other {{visibility} }}Kapcsold vissza a szolgáltatókat az ellenőrzések folytatásához.",
+        "importedWithSkipped": "Importálva: {items}. Kihagyva: {skipped}. {visibility, select, none {} other {{visibility} }}Kapcsold vissza a szolgáltatókat az ellenőrzések folytatásához.",
+        "visibilityNote": "{count, plural, one {# fogadott előzménysor ismeretlen mélységű.} other {# fogadott előzménysor ismeretlen mélységű.}} Az ismeretlen mélységű ellenőrzések nem frissítik a Láthatóságot. Az érintett kulcsszavak továbbra is beszámítanak a lefedettség összegébe."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# riasztási szabály} other {# riasztási szabály}}",
+        "alertRulesSkipped": "{count, plural, one {# riasztási szabály} other {# riasztási szabály}}",
+        "competitors": "{count, plural, one {# versenytárs} other {# versenytárs}}",
+        "competitorsSkipped": "{count, plural, one {# versenytárs} other {# versenytárs}}",
+        "history": "{count, plural, one {# előzménysor} other {# előzménysor}}",
+        "historySkipped": "{count, plural, one {# előzménysor} other {# előzménysor}}",
+        "historyUnknownDepth": "{count, plural, one {# fogadott előzménysor ismeretlen mélységgel} other {# fogadott előzménysor ismeretlen mélységgel}}",
+        "keywords": "{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+        "keywordsCreated": "{count, plural, one {# új kulcsszó} other {# új kulcsszó}}",
+        "keywordsSkipped": "{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+        "notificationPreferences": "{count, plural, one {# értesítési beállítás} other {# értesítési beállítás}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# értesítési beállítás} other {# értesítési beállítás}}",
+        "savedViews": "{count, plural, one {# mentett nézet} other {# mentett nézet}}",
+        "savedViewsSkipped": "{count, plural, one {# mentett nézet} other {# mentett nézet}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importált riasztási szabály} other {# importált riasztási szabály}}",
+        "alertRulesSkipped": "{count, plural, one {# kihagyott riasztási szabály} other {# kihagyott riasztási szabály}}",
+        "competitors": "{count, plural, one {# importált versenytárs} other {# importált versenytárs}}",
+        "competitorsSkipped": "{count, plural, one {# kihagyott versenytárs} other {# kihagyott versenytárs}}",
+        "history": "{count, plural, one {# importált előzménysor} other {# importált előzménysor}}",
+        "historySkipped": "{count, plural, one {# kihagyott előzménysor} other {# kihagyott előzménysor}}",
+        "historyUnknownDepth": "{count, plural, one {# fogadott előzménysor ismeretlen mélységgel} other {# fogadott előzménysor ismeretlen mélységgel}}",
+        "keywords": "{count, plural, one {# importált kulcsszó} other {# importált kulcsszó}}",
+        "keywordsCreated": "{count, plural, one {# új kulcsszó létrehozva} other {# új kulcsszó létrehozva}}",
+        "keywordsSkipped": "{count, plural, one {# kihagyott kulcsszó} other {# kihagyott kulcsszó}}",
+        "notificationPreferences": "{count, plural, one {# importált értesítési beállítás} other {# importált értesítési beállítás}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# kihagyott értesítési beállítás} other {# kihagyott értesítési beállítás}}",
+        "savedViews": "{count, plural, one {# importált mentett nézet} other {# importált mentett nézet}}",
+        "savedViewsSkipped": "{count, plural, one {# kihagyott mentett nézet} other {# kihagyott mentett nézet}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Hibanapló letöltése",
+      "failed": {
+        "fallback": "Az importálást nem sikerült befejezni. Hozz létre új tokent, és küldd újra.",
+        "followUp": "A már importált adatok megmaradnak ebben a projektben.",
+        "stopped": "Az átvitel {progress, number} %-nál leállt.",
+        "timedOut": "Az import időtúllépés miatt megszakadt. Hozz létre új tokent, és küldd újra."
+      },
+      "importingDescription": "Kulcsszavak, pozícióelőzmények, címkék és riasztási szabályok átvitele ebbe a projektbe.",
+      "importingPill": "Átvitel",
+      "importingTitle": "Átvitel folyamatban",
+      "importJob": "Importálási feladat",
+      "newToken": "Új token",
+      "notesPill": "Megjegyzések",
+      "notesTitle": "Megjegyzésekkel helyreállítva",
+      "openProject": "Projekt megnyitása",
+      "pending": "függőben",
+      "readyDescription": "Oszd meg az egyszer használatos tokent a forráspéldánnyal az átvitel indításához.",
+      "readyPill": "Kész",
+      "readyTitle": "Készen áll a fogadásra",
+      "receivingDescription": "Az exportcsomag fogadása a(z) {source}tól.",
+      "receivingPill": "Fogadás",
+      "receivingTitle": "Csomag fogadása",
+      "retryFromSource": "Ezután küldd újra a forrásról.",
+      "successPill": "Kész",
+      "successTitle": "Átvitel kész",
+      "failedPill": "Sikertelen",
+      "failedTitle": "Az átvitel nem sikerült"
+    }
+  }
+}

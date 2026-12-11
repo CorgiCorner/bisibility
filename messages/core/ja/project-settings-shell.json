@@ -7,18 +7,18 @@
     "mobileSectionLabel": "設定セクション",
     "navigationLabel": "設定セクション",
     "search": {
-      "empty": "設定が見つかりません。タイムゾーン、API キー、予算などで検索してください。",
+      "empty": "設定が見つかりません。タイムゾーン、APIキー、予算などで検索してください。",
       "label": "設定を検索",
       "placeholder": "設定を検索...",
       "results": "{count, plural, other {#件の設定が見つかりました}}",
       "resultsLabel": "一致した設定",
       "sections": {
-        "providerConnections": "プロバイダー / 接続",
+        "providerConnections": "プロバイダー / 連携",
         "providerUsage": "プロバイダー / 利用状況"
       },
       "entries": {
         "apiKeys": {
-          "label": "API キー",
+          "label": "APIキー",
           "keywords": "api キー トークン アクセス 認証情報"
         },
         "applicationPlan": {
@@ -42,15 +42,15 @@
           "keywords": "国 都市 市場 地域 言語"
         },
         "defaultSerpDepth": {
-          "label": "デフォルトの SERP 取得深度",
+          "label": "デフォルトのSERP取得深度",
           "keywords": "上位 10 20 50 100 順位チェック 結果"
         },
         "deployWebhooks": {
-          "label": "デプロイ Webhook",
+          "label": "デプロイWebhook",
           "keywords": "エンドポイント シークレット デプロイ フック"
         },
         "domainMatching": {
-          "label": "ドメインの一致",
+          "label": "ドメインの照合",
           "keywords": "サブドメイン 完全一致 ルート URL スコープ"
         },
         "experimentalFeatures": {
@@ -78,8 +78,8 @@
           "keywords": "割り当て 利用額 費用 残高 クォータ クレジット 検索回数 上限"
         },
         "providerConnections": {
-          "label": "プロバイダー接続",
-          "keywords": "接続 切断 認証情報 DataForSEO SerpApi Google Search Console Google Analytics GA4"
+          "label": "プロバイダー連携",
+          "keywords": "連携 接続 切断 認証情報 DataForSEO SerpApi Google Search Console Google Analytics GA4"
         },
         "scheduleTimezone": {
           "label": "スケジュールのタイムゾーン",
@@ -102,7 +102,7 @@
           "keywords": "コンバージョン 目標 プライマリ ソース キーイベント 収益"
         },
         "urlInspectionLimit": {
-          "label": "URL 検査の上限",
+          "label": "URL検査の上限",
           "keywords": "毎日 クォータ インデックス登録 Google Search Console"
         },
         "websiteDomain": {
@@ -110,19 +110,19 @@
           "keywords": "ウェブサイト URL ドメインの変更"
         },
         "projectContext": {
-          "label": "プロジェクトのコンテキスト",
+          "label": "プロジェクトコンテキスト",
           "keywords": "事業 対象顧客 製品 目標 エージェント コンテキスト"
         },
         "businessLocations": {
-          "label": "店舗",
-          "keywords": "企業 支店 店舗 cid place id ローカル 対象"
+          "label": "ビジネス拠点",
+          "keywords": "ビジネス拠点 拠点 企業 cid place id ローカル 対象"
         }
       }
     },
     "sections": {
       "advanced": "詳細設定",
       "billing": "請求",
-      "usage": "使用量",
+      "usage": "利用状況",
       "competitors": "競合",
       "dataSources": "データソース",
       "conversions": "コンバージョン",
@@ -132,9 +132,9 @@
       "tags": "タグ",
       "notifications": "通知",
       "team": "チーム",
-      "tracking": "追跡",
-      "context": "プロジェクトのコンテキスト",
-      "businessLocations": "店舗"
+      "tracking": "トラッキング",
+      "context": "プロジェクトコンテキスト",
+      "businessLocations": "ビジネス拠点"
     },
     "groups": {
       "project": "プロジェクト",

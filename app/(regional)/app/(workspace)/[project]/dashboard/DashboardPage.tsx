@@ -5,7 +5,10 @@ import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvid
 import { OverviewDashboardView } from "@/components/overview/OverviewDashboardView";
 import { OverviewPersonalDashboard } from "@/components/overview/OverviewPersonalDashboard";
 import { OverviewSkeleton } from "@/components/overview/OverviewSkeleton";
-import { renderDashboardActivationExtension } from "@/components/shell/DashboardActivationExtension";
+import {
+  renderDashboardActivationExtension,
+  renderDashboardFreeCheckExtension,
+} from "@/components/shell/DashboardActivationExtension";
 import { PageContent } from "@/components/shell/PageContent";
 import { DashboardLoadingContent } from "@/components/tracking-loading/DashboardLoading";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
@@ -18,12 +21,14 @@ import {
   BusinessLocationUnavailableError,
 } from "@/lib/business-location-store/errors";
 import type { ProjectionId } from "@/lib/dashboard-layout/types";
+import { deploymentMode } from "@/lib/deployment/deployment";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { getCheckHealth } from "@/lib/queries/check-health";
 import { optionalDashboardRead } from "@/lib/queries/dashboard-optional-read";
 import { loadDashboardPersonalContext } from "@/lib/queries/dashboard-personal-context";
 import { getOverview, parseOverviewFilters } from "@/lib/queries/overview";
 import { getOverviewCompetitors } from "@/lib/queries/overview-competitors";
+import { getProjectOverviewSnapshot } from "@/lib/queries/projects-overview";
 import {
   RankReportCapacityError,
   RankReportSnapshotConflictError,
@@ -39,6 +44,7 @@ async function OverviewData({
   conversionSource,
   filters,
   isSample,
+  locale,
   projectRef,
   explicitPreset,
   explicitLocalSubject,
@@ -48,6 +54,7 @@ async function OverviewData({
   conversionSource?: string | null;
   filters: ReturnType<typeof parseOverviewFilters>;
   isSample: boolean;
+  locale: AppLocale;
   projectRef: import("@/lib/routing/app-path").ProjectRef;
   explicitPreset: string | string[] | undefined;
   explicitLocalSubject: string | string[] | undefined;
@@ -91,6 +98,7 @@ async function OverviewData({
     isSample || !personal?.composition.projections.all.includes("competitor_comparison")
       ? Promise.resolve({ state: "ready" as const, value: null })
       : optionalDashboardRead(() => getOverviewCompetitors(projectRef, filters, now), reauthorize),
+    optionalDashboardRead(() => getProjectOverviewSnapshot(projectRef), reauthorize),
   ]).catch((error: unknown) => {
     if (
       personal?.local &&
@@ -124,15 +132,21 @@ async function OverviewData({
       />
     );
   }
-  const [overview, healthRead, competitorRead] = result;
+  const [overview, healthRead, competitorRead, snapshotRead] = result;
   const checkHealth = healthRead.value;
   const competitors = competitorRead.value;
+  const projectSnapshot = snapshotRead.value;
+  const isCloud = deploymentMode() === "cloud";
   const failedProjections: ProjectionId[] = [
     ...(healthRead.state === "error" ? ["connection_details" as const] : []),
     ...(competitorRead.state === "error" ? ["competitor_comparison" as const] : []),
   ];
   const state = overview.state ?? (overview.isEmpty ? "empty" : "populated");
   const role = getProjectRole(readable.actor, readable.project.id);
+  const freeCheckBanner =
+    isSample || state === "populated"
+      ? null
+      : await renderDashboardFreeCheckExtension({ locale, projectRef });
 
   if (personal)
     return (
@@ -144,8 +158,11 @@ async function OverviewData({
         canCreateKeyword={canProjectAction(role, "create", "keyword")}
         canManageProviders={canProjectAction(role, "manage", "provider_connection")}
         canRunChecks={canProjectAction(role, "update", "keyword")}
+        freeCheckBanner={freeCheckBanner}
+        isCloud={isCloud}
         loadedProjections={personal.composition.projections.all}
         localReport={overview.localReport}
+        projectSnapshot={projectSnapshot}
         personal={{
           access: personal.access,
           layout: personal.composition.layout,
@@ -164,11 +181,14 @@ async function OverviewData({
         canManageProviders={canProjectAction(role, "manage", "provider_connection")}
         canRunChecks={canProjectAction(role, "update", "keyword")}
         checkHealth={checkHealth}
+        freeCheckBanner={freeCheckBanner}
+        isCloud={isCloud}
         isSample={isSample}
         overview={{ ...overview, state }}
+        projectSnapshot={projectSnapshot}
       />
       {!isSample ? (
-        <div className="mt-4 grid grid-cols-1 gap-4">
+        <div className="mt-4 grid grid-cols-1 gap-4 scroll-mt-24" id="domain-rating">
           <Suspense fallback={null}>
             <DomainRatingSection projectRef={projectRef} />
           </Suspense>
@@ -198,6 +218,7 @@ export default async function DashboardPage({
   const filters = parseOverviewFilters(search);
   const messages = await loadCoreMessages(runtime.locale, [
     "shared",
+    "shell",
     "projectDashboard",
     "projectUsageCosts",
   ]);
@@ -230,6 +251,7 @@ export default async function DashboardPage({
             conversionSource={Array.isArray(search?.conv) ? search.conv[0] : search?.conv}
             filters={filters}
             isSample={isSample}
+            locale={runtime.locale}
             projectRef={publicId}
             explicitPreset={search?.dashboardView}
             explicitLocalSubject={search?.dashboardLocalSubject}

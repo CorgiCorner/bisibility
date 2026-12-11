@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Accepter l’invitation",
+    "alreadyUsed": "Cette invitation a déjà été utilisée",
+    "alreadyUsedBody": "L’invitation a déjà été acceptée ou remplacée par une invitation plus récente.",
+    "expires": "Expiration",
+    "expired": "Cette invitation a expiré",
+    "expiredBody": "Demande à un administrateur du projet d’envoyer une nouvelle invitation.",
+    "goToSignIn": "Se connecter",
+    "invalid": "Invitation introuvable",
+    "invalidBody": "Vérifie le lien ou demande à l’expéditeur de renvoyer l’invitation.",
+    "invitedEmail": "E-mail invité",
+    "join": "Rejoindre {project}",
+    "metadataDescription": "Accepter une invitation à un projet bisibility.",
+    "mismatchedAccount": "Tu es connecté en tant que {current}. Connecte-toi en tant que {invited} pour accepter cette invitation.",
+    "oneTimeCodeSent": "Nous avons envoyé un code à usage unique à <address>{email}</address>.",
+    "role": "Rôle",
+    "roles": {
+      "admin": "Administrateur",
+      "member": "Éditeur",
+      "viewer": "Lecteur"
+    },
+    "sendSignInCode": "Envoyer le code de connexion",
+    "signInCode": "Code de connexion",
+    "signOut": "Se déconnecter",
+    "teamInvite": "Invitation d’équipe",
+    "validEmail": "Saisis une adresse e-mail valide.",
+    "verifyAndReturn": "Vérifier et revenir à l’invitation",
+    "verifyCode": "Saisis le code à 6 chiffres.",
+    "verifyFailed": "Un problème est survenu. Réessaie.",
+    "capacityReached": "Ce compte ne peut pas ajouter un autre membre de l’équipe. Demande au propriétaire du projet de vérifier son offre."
+  }
+}

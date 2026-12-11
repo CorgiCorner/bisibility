@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Klíčová slova",
+      "pages": "Stránky",
+      "rule": "Pravidlo",
+      "tag": "Štítek",
+      "actions": "Akce",
+      "usedIn": "Použití"
+    },
+    "delete": {
+      "cancel": "Zrušit",
+      "confirm": "Odebrat štítek",
+      "error": "Štítek se nepodařilo odebrat.",
+      "title": "Odebrat {name}?",
+      "usageBothManyKeywords": "Štítek je použit pro klíčová slova ({keywordCount, number}) a {segmentCount, plural, one {# segment.} few {# segmenty.} many {# segmentu.} other {# segmentů.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 klíčové slovo a # segment ho používají.} few {1 klíčové slovo a # segmenty ho používají.} many {1 klíčové slovo a # segmentu ho používají.} other {1 klíčové slovo a # segmentů ho používají.}}",
+      "usageKeywordOnly": "{count, plural, one {# klíčové slovo ho používá.} few {# klíčová slova ho používají.} many {# klíčového slova ho používá.} other {# klíčových slov ho používá.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment ho používá.} few {# segmenty ho používají.} many {# segmentu ho používá.} other {# segmentů ho používá.}}"
+    },
+    "empty": "Zatím žádné štítky.",
+    "lead": "Jedna sada štítků pro celý projekt, na stránkách i u klíčových slov.",
+    "menu": "Další akce pro {name}",
+    "menuDelete": "Smazat",
+    "menuEdit": "Upravit pravidlo",
+    "menuMerge": "Sloučit do...",
+    "menuRename": "Přejmenovat",
+    "merge": {
+      "alerts": "{count, plural, one {# upozornění} few {# upozornění} many {# upozornění} other {# upozornění}}",
+      "cancel": "Zrušit",
+      "choose": "Štítek",
+      "confirm": "Sloučit",
+      "error": "Štítek se nepodařilo sloučit.",
+      "keywordSegments": "{count, plural, one {# segment klíčových slov} few {# segmenty klíčových slov} many {# segmentu klíčových slov} other {# segmentů klíčových slov}}",
+      "keywords": "{count, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+      "none": "Tento štítek už nic jiného nepoužívá. Smaže se.",
+      "pages": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+      "rule": "Pravidlo stránek se přesune, protože štítek {target} žádné nemá.",
+      "savedViews": "{count, plural, one {# uložené zobrazení} few {# uložená zobrazení} many {# uloženého zobrazení} other {# uložených zobrazení}}",
+      "summary": "Do štítku {target} se přesune: {counts}.",
+      "title": "Sloučit {name} do"
+    },
+    "new": "Nový štítek",
+    "rename": {
+      "cancel": "Zrušit",
+      "confirm": "Přejmenovat",
+      "error": "Štítek se nepodařilo přejmenovat.",
+      "exists": "{name} už existuje. Místo toho ho slučte do něj.",
+      "label": "Nový název",
+      "required": "Zadejte název štítku.",
+      "title": "Přejmenovat {name}",
+      "tooLong": "Název štítku může mít nejvýše 48 znaků."
+    },
+    "rule": {
+      "hand": "ručně",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}"
+    },
+    "ruleLead": "Pravidlo ponechává štítek na odpovídajících stránkách, včetně stránek přidaných později.",
+    "tableLabel": "Štítky projektu",
+    "usage": {
+      "alert": "{count, plural, one {# upozornění} few {# upozornění} many {# upozornění} other {# upozornění}}",
+      "keywordSegment": "{count, plural, one {# segment klíčových slov} few {# segmenty klíčových slov} many {# segmentu klíčových slov} other {# segmentů klíčových slov}}",
+      "none": "zatím nepoužito",
+      "savedView": "{count, plural, one {# uložené zobrazení} few {# uložená zobrazení} many {# uloženého zobrazení} other {# uložených zobrazení}}",
+      "tooltipAlerts": "Upozornění: {names}",
+      "tooltipKeywordSegments": "Segmenty klíčových slov: {names}",
+      "tooltipSavedViews": "Uložená zobrazení: {names}"
+    },
+    "where": {
+      "body": "Filtr stránek, „Podle štítku“ a „Porovnání“. Filtr v Rank Trackeru a uložená zobrazení. Cíl pravidla upozornění. Filtr „Všechny štítky“ v přehledu.",
+      "title": "Kde štítky fungují"
+    }
+  }
+}

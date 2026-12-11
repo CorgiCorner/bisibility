@@ -136,9 +136,16 @@ export function importColumnMappingTableColumns(
     {
       accessorKey: "label",
       cell: ({ row }) => (
-        <span className="inline-flex min-w-0 items-center gap-[7px] font-sans tabular-nums text-[12.5px]">
-          <Table className="shrink-0 text-fg-muted" size={14} weight="regular" />
-          <span className="truncate">{row.original.label}</span>
+        <span className="inline-flex min-w-0 items-start gap-[7px] font-sans tabular-nums text-[12.5px]">
+          <Table className="mt-0.5 shrink-0 text-fg-muted" size={14} weight="regular" />
+          <span className="min-w-0">
+            <span className="block truncate">{row.original.label}</span>
+            {row.original.sample ? (
+              <span className="block truncate text-[11px] font-normal text-fg-muted">
+                {row.original.sample}
+              </span>
+            ) : null}
+          </span>
         </span>
       ),
       enableResizing: false,

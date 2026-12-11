@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Eksperimentālie moduļi",
+    "description": "Ieslēdziet eksperimentālu moduli šim projektam. Atspējotie moduļi nav pieejami navigācijā.",
+    "module": {
+      "competitors": "Konkurenti"
+    },
+    "saveError": "Eksperimentālos moduļus neizdevās saglabāt."
+  }
+}

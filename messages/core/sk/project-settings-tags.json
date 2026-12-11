@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Kľúčové slová",
+      "pages": "Stránky",
+      "rule": "Pravidlo",
+      "tag": "Štítok",
+      "actions": "Akcie",
+      "usedIn": "Použité v"
+    },
+    "delete": {
+      "cancel": "Zrušiť",
+      "confirm": "Odstrániť štítok",
+      "error": "Štítok sa nepodarilo odstrániť.",
+      "title": "Odstrániť {name}?",
+      "usageBothManyKeywords": "Štítok sa používa pri kľúčových slovách (počet: {keywordCount, number}) aj segmentoch (počet: {segmentCount, plural, one {#} few {#} many {#} other {#}}).",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 kľúčové slovo a # segment ho používajú.} few {1 kľúčové slovo a # segmenty ho používajú.} many {1 kľúčové slovo a # segmentu ho používajú.} other {1 kľúčové slovo a # segmentov ho používajú.}}",
+      "usageKeywordOnly": "{count, plural, one {# kľúčové slovo ho používa.} few {# kľúčové slová ho používajú.} many {# kľúčového slova ho používa.} other {# kľúčových slov ho používa.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment ho používa.} few {# segmenty ho používajú.} many {# segmentu ho používa.} other {# segmentov ho používa.}}"
+    },
+    "empty": "Zatiaľ žiadne štítky.",
+    "lead": "Jedna skupina štítkov pre celý projekt, ktorá sa používa na stránkach a kľúčových slovách.",
+    "menu": "Ďalšie akcie pre {name}",
+    "menuDelete": "Odstrániť",
+    "menuEdit": "Upraviť pravidlo",
+    "menuMerge": "Zlúčiť do...",
+    "menuRename": "Premenovať",
+    "merge": {
+      "alerts": "{count, plural, one {# upozornenie} few {# upozornenia} many {# upozornenia} other {# upozornení}}",
+      "cancel": "Zrušiť",
+      "choose": "Štítok",
+      "confirm": "Zlúčiť",
+      "error": "Štítok sa nepodarilo zlúčiť.",
+      "keywordSegments": "{count, plural, one {# segment kľúčových slov} few {# segmenty kľúčových slov} many {# segmentu kľúčových slov} other {# segmentov kľúčových slov}}",
+      "keywords": "{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+      "none": "Tento štítok nič iné nepoužíva. Bude odstránený.",
+      "pages": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránok}}",
+      "rule": "Pravidlo stránky sa presunie, pretože {target} žiadne nemá.",
+      "savedViews": "{count, plural, one {# uložený pohľad} few {# uložené pohľady} many {# uloženého pohľadu} other {# uložených pohľadov}}",
+      "summary": "Položky ({counts}) sa presunú pod štítok {target}.",
+      "title": "Zlúčiť štítok {name} do štítka"
+    },
+    "new": "Nový štítok",
+    "rename": {
+      "cancel": "Zrušiť",
+      "confirm": "Premenovať",
+      "error": "Štítok sa nepodarilo premenovať.",
+      "exists": "Štítok s názvom {name} už existuje. Radšej doň zlúč tento štítok.",
+      "label": "Nový názov",
+      "required": "Zadaj názov štítka.",
+      "title": "Premenovať {name}",
+      "tooLong": "Názov štítka môže mať najviac 48 znakov."
+    },
+    "rule": {
+      "hand": "ručne",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}"
+    },
+    "ruleLead": "Pravidlo udržiava štítok na zodpovedajúcich stránkach, aj na tých pridaných neskôr.",
+    "tableLabel": "Štítky projektu",
+    "usage": {
+      "alert": "{count, plural, one {# upozornenie} few {# upozornenia} many {# upozornenia} other {# upozornení}}",
+      "keywordSegment": "{count, plural, one {# segment kľúčových slov} few {# segmenty kľúčových slov} many {# segmentu kľúčových slov} other {# segmentov kľúčových slov}}",
+      "none": "zatiaľ nepoužitý",
+      "savedView": "{count, plural, one {# uložený pohľad} few {# uložené pohľady} many {# uloženého pohľadu} other {# uložených pohľadov}}",
+      "tooltipAlerts": "Upozornenia: {names}",
+      "tooltipKeywordSegments": "Segmenty kľúčových slov: {names}",
+      "tooltipSavedViews": "Uložené pohľady: {names}"
+    },
+    "where": {
+      "body": "Filter stránok, „Podľa štítka“ a „Porovnanie“. Filter a uložené pohľady v Rank Trackeri. Cieľ pravidla upozornenia. Filter „Všetky štítky“ v dashboarde.",
+      "title": "Kde štítky fungujú"
+    }
+  }
+}

@@ -30,15 +30,17 @@ export function DangerousActionGate({
   action,
   actionLabel,
   children,
+  fallback,
   returnTo,
 }: Readonly<
-  { children: ReactNode; returnTo?: string } & (
+  { children: ReactNode; fallback?: ReactNode; returnTo?: string } & (
     | { action: Action; actionLabel?: never }
     | { actionLabel: string; action?: never }
   )
 >) {
   const allowed = useContext(DangerousActionAccess);
   if (allowed) return children;
+  if (fallback !== undefined) return fallback;
   return <DangerousActionNotice action={action} actionLabel={actionLabel} destination={returnTo} />;
 }
 

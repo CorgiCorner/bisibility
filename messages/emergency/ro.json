@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Aplicația nu a putut afișa această pagină. Reîncarcă pentru a încerca din nou.",
+      "retry": "Reîncarcă aplicația",
+      "title": "Ceva nu a funcționat"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Înapoi în aplicație",
+        "description": "Instrumentul de monitorizare a pozițiilor nu a putut finaliza această solicitare. Încearcă din nou sau revino în aplicație cât timp pagina este indisponibilă.",
+        "retry": "Încearcă din nou",
+        "status": "500 - eroare de server",
+        "title": "Instrumentul de monitorizare a pozițiilor a întâmpinat o eroare"
+      },
+      "notFound": {
+        "backToApp": "Înapoi în aplicație",
+        "description": "Este posibil ca această pagină să se fi mutat sau să nu fi existat niciodată.",
+        "status": "404 - negăsit",
+        "title": "Această pagină nu este disponibilă"
+      }
+    }
+  }
+}

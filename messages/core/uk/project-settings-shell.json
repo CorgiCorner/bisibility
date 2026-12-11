@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Зберегти",
+      "saved": "Збережено"
+    },
+    "mobileSectionLabel": "Розділ налаштувань",
+    "navigationLabel": "Розділи налаштувань",
+    "search": {
+      "empty": "Налаштувань не знайдено. Спробуйте «часовий пояс», «API-ключ» або «бюджет».",
+      "label": "Пошук у налаштуваннях",
+      "placeholder": "Шукати в налаштуваннях...",
+      "results": "{count, plural, one {Знайдено # налаштування} few {Знайдено # налаштування} many {Знайдено # налаштувань} other {Знайдено # налаштування}}",
+      "resultsLabel": "Відповідні налаштування",
+      "sections": {
+        "providerConnections": "Провайдери / Підключення",
+        "providerUsage": "Провайдери / Використання"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-ключі",
+          "keywords": "api ключ токен доступ облікові дані key token"
+        },
+        "applicationPlan": {
+          "label": "Тариф застосунку",
+          "keywords": "білінг ціна підписка тариф хмара самостійний хостинг"
+        },
+        "checkFrequency": {
+          "label": "Частота перевірок",
+          "keywords": "розклад вручну щодня щотижня щомісяця cron автоматично"
+        },
+        "competitors": {
+          "label": "Конкуренти й альтернативні назви бренду",
+          "keywords": "конкуренція згадки цитування"
+        },
+        "defaultDevice": {
+          "label": "Типовий пристрій",
+          "keywords": "мобільний десктоп"
+        },
+        "defaultLocation": {
+          "label": "Типова локація",
+          "keywords": "країна місто ринок регіон мова"
+        },
+        "defaultSerpDepth": {
+          "label": "Типова глибина SERP",
+          "keywords": "топ 10 20 50 100 перевірка позицій результати"
+        },
+        "deployWebhooks": {
+          "label": "Вебхуки деплою",
+          "keywords": "кінцева точка секрет деплой хук webhook"
+        },
+        "domainMatching": {
+          "label": "Зіставлення домену",
+          "keywords": "субдомен точний кореневий url область"
+        },
+        "experimentalFeatures": {
+          "label": "Експериментальні функції",
+          "keywords": "модулі попередній перегляд бета альфа функції"
+        },
+        "members": {
+          "label": "Учасники та запрошення",
+          "keywords": "користувачі запросити роль доступ дозволи"
+        },
+        "notificationChannels": {
+          "label": "Канали сповіщень",
+          "keywords": "email пошта slack вебхук алерти дайджест"
+        },
+        "projectManagement": {
+          "label": "Керування проєктом",
+          "keywords": "резервна копія експорт міграція самостійний хостинг видалити проєкт аудит історія"
+        },
+        "projectName": {
+          "label": "Назва проєкту",
+          "keywords": "перейменувати проєкт робочий простір"
+        },
+        "providerBudgets": {
+          "label": "Бюджети й використання провайдерів",
+          "keywords": "розподіл витрати вартість баланс квота кредити пошукові запити ліміт"
+        },
+        "providerConnections": {
+          "label": "Підключення провайдерів",
+          "keywords": "підключити відключити облікові дані dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Часовий пояс розкладу",
+          "keywords": "часовий пояс час годинник utc"
+        },
+        "searchDataSync": {
+          "label": "Синхронізація пошукових даних",
+          "keywords": "gsc зберігання місяці імпорт пауза темп"
+        },
+        "stopOnMatch": {
+          "label": "Зупиняти перевірки на першому збігу",
+          "keywords": "домен перший результат глибина вартість"
+        },
+        "tagsAndSegments": {
+          "label": "Теги",
+          "keywords": "упорядкувати сторінки ключові слова мітки правила об’єднати сегменти"
+        },
+        "conversions": {
+          "label": "Конверсії",
+          "keywords": "конверсія ціль основне джерело ключові події дохід"
+        },
+        "urlInspectionLimit": {
+          "label": "Ліміт перевірки URL",
+          "keywords": "денна квота індексування google search console"
+        },
+        "websiteDomain": {
+          "label": "Домен вебсайту",
+          "keywords": "вебсайт url змінити домен"
+        },
+        "projectContext": {
+          "label": "Контекст проєкту",
+          "keywords": "бізнес аудиторія продукти цілі агенти контекст"
+        },
+        "businessLocations": {
+          "label": "Локації компанії",
+          "keywords": "компанія філія локація cid place id локальний об’єкт"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Додатково",
+      "billing": "Білінг",
+      "usage": "Використання",
+      "competitors": "Конкуренти",
+      "dataSources": "Джерела даних",
+      "conversions": "Конверсії",
+      "developers": "Розробникам",
+      "experimental": "Експериментальне",
+      "general": "Загальні",
+      "tags": "Теги",
+      "notifications": "Сповіщення",
+      "team": "Команда",
+      "tracking": "Відстеження",
+      "context": "Контекст проєкту",
+      "businessLocations": "Локації компанії"
+    },
+    "groups": {
+      "project": "Проєкт",
+      "measurement": "Вимірювання",
+      "team": "Команда й білінг",
+      "administration": "Адміністрування"
+    }
+  }
+}

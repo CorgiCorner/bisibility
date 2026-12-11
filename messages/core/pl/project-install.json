@@ -23,19 +23,19 @@
         "label": "ChatGPT",
         "hint": "aplikacja",
         "note": "Otwórz Plugins w ChatGPT, wybierz +, a następnie Add custom MCP server. Podaj URL MCP i wybierz OAuth.",
-        "caveat": "Dostęp zależy od zasad przestrzeni roboczej. To połączenie bisibility prosi o dostęp tylko do odczytu."
+        "caveat": "Dostęp zależy od zasad przestrzeni roboczej. To połączenie z bisibility prosi o dostęp tylko do odczytu."
       },
       "grok-bot": {
         "label": "Grok Bot",
         "hint": "asystent",
-        "note": "Wklej to do czatu Grok Bot, potwierdź dodanie własnego serwera MCP, a następnie zaloguj się z karty połączenia. Ekran zgody bisibility może nazwać klienta Cursor i podać, że został zarejestrowany automatycznie; tak ma być w przypadku Grok Bot.",
+        "note": "Wklej to do czatu Grok Bota, potwierdź dodanie własnego serwera MCP, a następnie zaloguj się z karty połączenia. Ekran zgody bisibility może wyświetlić nazwę klienta Cursor i podać, że został zarejestrowany automatycznie; to oczekiwane zachowanie w przypadku Grok Bota.",
         "caveat": "Płatne operacje, takie jak sprawdzanie pozycji i analiza linków zwrotnych, są narzędziami zapisu i obciążają źródło płatności projektu. Poproś bota o potwierdzenie kosztu przed ich uruchomieniem."
       },
       "claude-desktop": {
-        "label": "Claude (web i pulpit)",
+        "label": "Claude (web i desktop)",
         "hint": "łącznik",
         "note": "Dostosuj, Łączniki, Dodaj własny łącznik, wklej adres URL, a następnie zatwierdź logowanie.",
-        "caveat": "Claude udostępnia wszystkie narzędzia. Za pierwszym razem pyta przed każdym narzędziem zapisu; opcję Zawsze zezwalaj używaj tylko dla narzędzi, którym ufasz na tyle, by działały bez nadzoru. Research uruchamia narzędzia bez pytania, więc wyłącz tam narzędzia zapisu."
+        "caveat": "Claude udostępnia wszystkie narzędzia. Za pierwszym razem pyta przed każdym narzędziem zapisu; opcji „Zawsze zezwalaj” używaj tylko dla narzędzi, którym ufasz na tyle, by działały bez nadzoru. Research uruchamia narzędzia bez pytania, więc wyłącz tam narzędzia zapisu."
       },
       "other": {
         "label": "Dowolny klient MCP",
@@ -48,7 +48,7 @@
       "description": "Używasz narzędzia spoza listy? Wklej w nim ten adres i zaloguj się kontem bisibility.",
       "copy": "Kopiuj URL MCP",
       "selfHosted": "self-hosting? użyj zamiast tego własnego adresu: '<your-instance>'/api/mcp",
-      "toolScope": "{readOnly} z {total} narzędzi jest oznaczonych jako tylko do odczytu. Klient i zatwierdzone zakresy dostępu mogą ograniczać dostępność narzędzi. Płatne operacje, takie jak sprawdzanie pozycji i analiza linków zwrotnych, są narzędziami zapisu. Zapisane raporty i szacunki kosztów są tylko do odczytu."
+      "toolScope": "Narzędzia oznaczone jako tylko do odczytu: {readOnly} z {total}. Klient i zatwierdzone zakresy dostępu mogą ograniczać dostępność narzędzi. Płatne operacje, takie jak sprawdzanie pozycji i analiza linków zwrotnych, są narzędziami zapisu. Zapisane raporty i szacunki kosztów są tylko do odczytu."
     },
     "apiKey": {
       "heading": "Klucz API",
@@ -58,8 +58,8 @@
       "scopeAdmin": "Pełny dostęp",
       "description": "Użyj go, gdy coś ma działać bez Ciebie – na przykład nocny skrypt.{created, select, none {} other { {created}.}}",
       "created": "Utworzono {date}",
-      "manage": "Zarządzaj w sekcji Ustawienia, Deweloperzy",
-      "none": "Nie ma jeszcze klucza API. Administratorzy projektu mogą go utworzyć w sekcji Ustawienia → Deweloperzy.",
+      "manage": "Zarządzaj w sekcji „Ustawienia”, „Deweloperzy”",
+      "none": "Nie ma jeszcze klucza API. Administratorzy projektu mogą go utworzyć w sekcji „Ustawienia” → „Deweloperzy”.",
       "copyCurl": "Kopiuj przykład curl"
     },
     "skills": {
@@ -79,7 +79,7 @@
       "domain-onboarding": "Konfiguracja pierwszej domeny",
       "bisibility": "Wybór odpowiedniej umiejętności",
       "ai-visibility-audit": "Sprawdzenie widoczności marki",
-      "keyword-opportunity-research": "Szukanie szans słów kluczowych",
+      "keyword-opportunity-research": "Wyszukiwanie obiecujących słów kluczowych",
       "rank-tracking-report": "Przegląd zmian pozycji",
       "alert-triage": "Analiza alertów pozycji",
       "backlink-profile-analysis": "Ocena jakości linków",
@@ -89,11 +89,11 @@
       "competitive-landscape": "Analiza otoczenia konkurencyjnego",
       "ai-prompt-research": "Pytania do śledzenia w AI",
       "local-seo": "Odczyt widoczności w mapach",
-      "project-setup": "Zapisz kontekst projektu i skonfiguruj śledzenie",
-      "seo-coach": "Wybierz kolejną umiejętność SEO",
+      "project-setup": "Zapisanie kontekstu projektu i konfiguracji śledzenia",
+      "seo-coach": "Wybór kolejnej umiejętności SEO",
       "groups": {
         "seo": "SEO",
-        "ai-visibility": "Widoczność AI",
+        "ai-visibility": "AI Visibility",
         "setup-admin": "Konfiguracja i zarządzanie"
       }
     },
@@ -103,12 +103,12 @@
       "download": "Pobierz PNG",
       "heading": "Ikona aplikacji MCP",
       "imageAlt": "ikona aplikacji bisibility",
-      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, number} bajtów) · poniżej 10 KB"
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bajt} few {# bajty} many {# bajtów} other {# bajta}}) · poniżej 10 KB"
     },
     "gettingStarted": {
       "addApp": {
         "copyMcpUrl": "Kopiuj URL MCP dla ChatGPT",
-        "description": "Utwórz plugin z poniższym URL MCP, wybierz OAuth i zaloguj się do bisibility. Zainstaluj utworzony plugin.",
+        "description": "Utwórz plugin z poniższym adresem URL MCP, wybierz OAuth i zaloguj się do bisibility. Zainstaluj utworzony plugin.",
         "title": "2. Dodaj bisibility"
       },
       "description": "Połącz bisibility z ChatGPT.",
@@ -118,7 +118,7 @@
       },
       "dismiss": "Ukryj pierwsze kroki",
       "firstChat": {
-        "description": "W nowym czacie wpisz @ i wybierz bisibility. Spróbuj: \"{prompt}\"",
+        "description": "W nowym czacie wpisz @ i wybierz bisibility. Spróbuj: „{prompt}”",
         "prompt": {
           "withChecks": "Które słowa kluczowe straciły pozycje w tym tygodniu?",
           "withoutChecks": "Jakie projekty i słowa kluczowe mogę wyświetlić?"
@@ -127,29 +127,29 @@
       },
       "guideLink": "Przewodnik konfiguracji ChatGPT",
       "heading": "Pierwsze kroki",
-      "note": "Administrator przestrzeni roboczej może musieć zezwolić na własne serwery MCP.",
+      "note": "Być może administrator przestrzeni roboczej będzie musiał zezwolić na własne serwery MCP.",
       "show": "Pokaż pierwsze kroki",
       "clientSwitcher": "Asystent AI",
       "accessTitle": "Dostęp tylko do odczytu",
       "accessDescription": "To połączenie z ChatGPT pozwala odczytywać dane projektów i pozycji. Nie pozwala zmieniać ani usuwać projektów, zarządzać członkami ani tworzyć kluczy API.",
       "claude": {
-        "description": "Połącz bisibility z Claude.",
+        "description": "Połącz bisibility z Claude’em.",
         "accessTitle": "Dostęp do odczytu i zapisu",
         "accessDescription": "Claude może odczytywać dane i korzystać z dostępnych narzędzi zapisu w ramach zatwierdzonych zakresów i Twoich uprawnień w projektach.",
         "developerMode": {
-          "title": "1. Otwórz konektory",
+          "title": "1. Otwórz łączniki",
           "description": "W Claude otwórz Settings → Connectors i wybierz Add custom connector."
         },
         "addApp": {
           "title": "2. Dodaj bisibility",
-          "description": "Wpisz nazwę bisibility i wklej poniższy adres MCP. Dodaj konektor, wybierz Connect i zaloguj się do bisibility, aby sprawdzić uprawnienia.",
-          "copyMcpUrl": "Kopiuj adres MCP dla Claude"
+          "description": "Wpisz nazwę bisibility i wklej poniższy adres MCP. Dodaj łącznik, wybierz Connect i zaloguj się do bisibility, aby sprawdzić uprawnienia.",
+          "copyMcpUrl": "Kopiuj adres MCP dla Claude’a"
         },
         "firstChat": {
           "description": "W nowej rozmowie otwórz menu +, wybierz Connectors i włącz bisibility. Spróbuj: „{prompt}”"
         },
-        "note": "Administrator przestrzeni roboczej może musieć dodać lub włączyć własne konektory.",
-        "guideLink": "Instrukcja konfiguracji Claude"
+        "note": "Być może administrator przestrzeni roboczej będzie musiał dodać lub włączyć własne łączniki.",
+        "guideLink": "Instrukcja konfiguracji Claude’a"
       }
     }
   }

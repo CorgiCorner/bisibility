@@ -8,6 +8,11 @@ import { verifyProviderConnectionBeforeSave } from "@/lib/api/provider-verificat
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id";
+import {
+  activateSearchInsightsPropertyAndVerifyDomain,
+  notifySearchConsoleDomainVerified,
+  type syncSearchConsoleDomainVerification,
+} from "@/lib/domain-verification/sync-search-console";
 import type { GoogleOAuthSetup, GooglePropertySelectionResult } from "@/lib/integrations/types";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
@@ -19,6 +24,7 @@ import {
   ProviderHttpError,
 } from "@/lib/providers/failure-class";
 import { PROVIDER_CATALOG } from "@/lib/providers/registry";
+import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
 import { queueSearchInsightsImport } from "@/lib/search-insights/sync/ensure-import";
 import { firstSyncIntentOnConnect } from "@/lib/traffic/first-sync-intent-state";
 import { publishWorkerIntent } from "@/lib/worker-intents/realtime";
@@ -129,7 +135,7 @@ export async function getPendingGoogleOAuthSetup(
   const context = await pendingForProject(projectId);
   if (!context) return null;
   try {
-    await assertRequestAccess(context.project.id);
+    await assertRequestAccess(context.project.id, { provider: context.pending.provider });
     const accessToken = await refreshGoogleAccessToken(context.pending.refreshToken);
     const properties =
       context.pending.provider === "ga4"
@@ -175,7 +181,7 @@ export async function completePendingGooglePropertySelection(
 ): Promise<GooglePropertySelectionResult> {
   const context = await pendingForProject(input.projectId);
   if (!context) return { status: "reauth_required" };
-  await assertRequestAccess(context.project.id);
+  await assertRequestAccess(context.project.id, { provider: context.pending.provider });
 
   let property: string;
   let permissionLevel: string | undefined;
@@ -241,6 +247,19 @@ export async function completePendingGooglePropertySelection(
       update: data,
       where,
     });
+    let gscVerificationSync:
+      | Awaited<ReturnType<typeof syncSearchConsoleDomainVerification>>
+      | undefined;
+    if (provider === "gsc") {
+      const key = searchInsightsPropertyKey(property);
+      gscVerificationSync = await activateSearchInsightsPropertyAndVerifyDomain(tx, {
+        projectId: context.project.id,
+        actorId: context.actor.id,
+        propertyKey: key ?? "",
+        fallbackProperty: property,
+        permissionLevel,
+      });
+    }
     await writeAudit(
       {
         action: before ? "provider.update" : "provider.connect",
@@ -264,8 +283,10 @@ export async function completePendingGooglePropertySelection(
       },
       tx,
     );
-    return { saved, shouldWake: "firstSyncRequestedAt" in firstSyncIntent };
+    return { saved, shouldWake: "firstSyncRequestedAt" in firstSyncIntent, gscVerificationSync };
   });
+  if (savedConnection.gscVerificationSync)
+    notifySearchConsoleDomainVerified(savedConnection.gscVerificationSync);
   onCommitted?.(context.actor);
   if (savedConnection.shouldWake)
     void publishWorkerIntent("traffic_first_sync").catch(() => undefined);

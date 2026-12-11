@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Onayladıktan sonra",
+      "cancel": "İptal",
+      "competitorHistory": "Eski rakip sonuçları eski alan adına bağlı kalır; yeni kontroller yenisiyle karşılaştırır.",
+      "confirmationFirst": "İlk domain’i ayarlamak için onayı boş bırakın",
+      "confirmationFirstError": "Bu projenin ilk domain’ini ayarlamak için onayı boş bırakın.",
+      "confirmationMustMatch": "Onay, {domain} ile aynı olmalıdır.",
+      "confirmationWithDomain": "Onaylamak için {domain} yazın",
+      "confirm": "Domain değişikliğini onaylayın",
+      "confirming": "Onaylanıyor",
+      "description": "Bu projenin yeni kontrollerde hangi alan adını izlediğini günceller.",
+      "error": "Domain değiştirilemedi.",
+      "futureChecks": "Eski kontroller değişmez. Yeni kontroller yeni alan adını ve alt alan adlarını eşleştirir.",
+      "newDomain": "Yeni domain",
+      "title": "Yeni proje domain’ini onaylayın",
+      "recommendNewProjectTitle": "Henüz verisi olmayan projeler için en iyisi",
+      "recommendNewProjectBody": "Projenin geçmişi zaten varsa eski ve yeni alan adı verilerinin karışmaması için yeni bir proje oluşturun.",
+      "createNewProject": "Yeni proje oluştur",
+      "learnMoreDocs": "Alan adı değişikliği geçmişi nasıl etkiler"
+    },
+    "projectDetails": {
+      "changeDomain": "Domain’i değiştir",
+      "copyProjectId": "Proje kimliğini kopyala",
+      "description": "Bu projenin adı, domain’i ve kimliği.",
+      "domain": "Domain",
+      "domainHelp": "Bu domain bir sonuçta göründüğünde sıralama kontrolü, sonucu size ait sayar. Değiştirmek onay gerektirir.",
+      "name": "Proje adı",
+      "nameRequired": "Bir proje adı girin.",
+      "nameTooLong": "Proje adları en fazla 120 karakter olabilir.",
+      "projectId": "Proje kimliği",
+      "saveError": "Proje ayrıntıları kaydedilemedi.",
+      "title": "Proje ayrıntıları"
+    },
+    "validation": {
+      "confirmationTooLong": "Onay en fazla 253 karakter olabilir.",
+      "domainTooLong": "Domain’ler en fazla 253 karakter olabilir.",
+      "invalidDomain": "example.com gibi bir domain girin."
+    },
+    "domainVerification": {
+      "title": "Domain doğrulama",
+      "description": "Domain’inize ait özellikleri etkinleştirmek için sahipliği doğrulayın.",
+      "verifiedDns": "DNS ile doğrulandı",
+      "verifiedSearch": "Search Console ile doğrulandı",
+      "unverified": "Doğrulanmadı",
+      "recordHost": "TXT kaydı host’u",
+      "recordValue": "TXT kaydı değeri",
+      "copy": "Değeri kopyala",
+      "startDns": "DNS TXT kullanın",
+      "startSearch": "Search Console kullanın",
+      "check": "Şimdi kontrol et",
+      "error": "Domain doğrulaması güncellenemedi. Yeniden deneyin.",
+      "copied": "Kopyalandı.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Yukarıdaki TXT kaydını Cloudflare DNS’e Proxy durumu Yalnızca DNS (TTL Auto) olacak şekilde ekleyin ve Şimdi kontrol et’e tıklayın.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Bu alan adı için doğrulanmış bir Google Search Console mülkü bağlayın ve ardından Şimdi kontrol et seçeneğine tıklayın.",
+      "searchConsoleConnect": "Google Search Console Bağla",
+      "notFound": "Doğrulama kanıtı henüz bulunamadı. Kaydı ekleyin veya Search Console'u bağlayın ve tekrar deneyin.",
+      "recordFullHost": "Tam ana bilgisayar"
+    }
+  }
+}

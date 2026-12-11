@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "След Вашето потвърждение",
+      "cancel": "Отказ",
+      "competitorHistory": "Старите резултати за конкуренти остават към стария домейн; новите сравняват с новия.",
+      "confirmationFirst": "Оставете потвърждението празно, за да зададете първия домейн",
+      "confirmationFirstError": "Оставете потвърждението празно, за да зададете първия домейн на този проект.",
+      "confirmationMustMatch": "Потвърждението трябва да съвпада с {domain}.",
+      "confirmationWithDomain": "Въведете {domain}, за да потвърдите",
+      "confirm": "Потвърдете смяната на домейна",
+      "confirming": "Потвърждаване",
+      "description": "Променя домейна, който проектът следи при нови проверки.",
+      "error": "Неуспешна смяна на домейна.",
+      "futureChecks": "Предишните проверки остават без промяна. Новите засичат новия домейн и поддомейните му.",
+      "newDomain": "Нов домейн",
+      "title": "Потвърдете нов домейн на проекта",
+      "recommendNewProjectTitle": "Най-подходящо за проекти без данни",
+      "recommendNewProjectBody": "Ако проектът вече има история, създайте нов проект, за да не се смесват данните.",
+      "createNewProject": "Създай нов проект",
+      "learnMoreDocs": "Как смяната на домейн влияе на историята"
+    },
+    "projectDetails": {
+      "changeDomain": "Сменете домейна",
+      "copyProjectId": "Копирайте ID на проекта",
+      "description": "Име, домейн и ID на този проект.",
+      "domain": "Домейн",
+      "domainHelp": "Проверката отбелязва един резултат като Ваш, когато този домейн се появи в него. Смяната изисква потвърждение.",
+      "name": "Име на проекта",
+      "nameRequired": "Въведете име на проекта.",
+      "nameTooLong": "Имената на проекти могат да бъдат най-много 120 знака.",
+      "projectId": "ID на проекта",
+      "saveError": "Детайлите на проекта не можаха да бъдат запазени.",
+      "title": "Детайли за проекта"
+    },
+    "validation": {
+      "confirmationTooLong": "Потвърждението може да бъде най-много 253 знака.",
+      "domainTooLong": "Домейните могат да бъдат най-много 253 знака.",
+      "invalidDomain": "Въведете домейн като example.com."
+    },
+    "domainVerification": {
+      "title": "Потвърждение на домейна",
+      "description": "Потвърдете собствеността, за да отключите функции за Вашия домейн.",
+      "verifiedDns": "Потвърден чрез DNS",
+      "verifiedSearch": "Потвърден чрез Search Console",
+      "unverified": "Непотвърден",
+      "recordHost": "Хост на TXT запис",
+      "recordValue": "Стойност на TXT запис",
+      "copy": "Копирайте стойността",
+      "startDns": "Използвайте DNS TXT",
+      "startSearch": "Използвайте Search Console",
+      "check": "Проверете сега",
+      "error": "Неуспешно обновяване на потвърждението на домейна. Опитайте отново.",
+      "copied": "Копирано.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Добавете горния TXT запис в Cloudflare DNS със статус на проксито Само DNS (TTL Auto), след което кликнете Провери сега.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Свържете потвърден ресурс в Google Search Console за този домейн, след което натиснете Провери сега.",
+      "searchConsoleConnect": "Свържи Google Search Console",
+      "notFound": "Доказателството за собственост все още не е намерено. Добавете записа или свържете Search Console и опитайте отново.",
+      "recordFullHost": "Пълен хост"
+    }
+  }
+}

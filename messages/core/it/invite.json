@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Accetta l’invito",
+    "alreadyUsed": "Questo invito è già stato usato",
+    "alreadyUsedBody": "L’invito è già stato accettato o sostituito da uno più recente.",
+    "expires": "Scadenza",
+    "expired": "Questo invito è scaduto",
+    "expiredBody": "Chiedi a un amministratore del progetto di inviare un nuovo invito.",
+    "goToSignIn": "Vai all’accesso",
+    "invalid": "Invito non trovato",
+    "invalidBody": "Controlla il link o chiedi al mittente di reinviare l’invito.",
+    "invitedEmail": "Email invitata",
+    "join": "Unisciti a {project}",
+    "metadataDescription": "Accetta un invito a un progetto bisibility.",
+    "mismatchedAccount": "Hai effettuato l’accesso come {current}. Accedi come {invited} per accettare questo invito.",
+    "oneTimeCodeSent": "Abbiamo inviato un codice monouso a <address>{email}</address>.",
+    "role": "Ruolo",
+    "roles": {
+      "admin": "Amministratore",
+      "member": "Editor",
+      "viewer": "Lettore"
+    },
+    "sendSignInCode": "Invia codice di accesso",
+    "signInCode": "Codice di accesso",
+    "signOut": "Esci",
+    "teamInvite": "Invito al team",
+    "validEmail": "Inserisci un indirizzo email valido.",
+    "verifyAndReturn": "Verifica e torna all’invito",
+    "verifyCode": "Inserisci il codice di 6 cifre.",
+    "verifyFailed": "Qualcosa è andato storto. Riprova.",
+    "capacityReached": "Questo account non può aggiungere un altro membro del team. Chiedi al proprietario del progetto di verificare il piano."
+  }
+}

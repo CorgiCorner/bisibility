@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Eksperimentiniai moduliai",
+    "description": "Įjunkite eksperimentinį modulį šiam projektui. Išjungti moduliai naršymo meniu nerodomi.",
+    "module": {
+      "competitors": "Konkurentai"
+    },
+    "saveError": "Eksperimentinių modulių įrašyti nepavyko."
+  }
+}

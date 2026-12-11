@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Kosten controleren",
+      "description": "Controleer de prijs voordat je begint.",
+      "confirm": "Starten",
+      "cancel": "Annuleren",
+      "payer": "Betalen met",
+      "byok": "Je provideraccount",
+      "platform": "Credits",
+      "wallet": "Beschikbaar: {amount}",
+      "freeUntil": "Gratis uit de cache tot {date}",
+      "cacheWindow": "Je kunt dit resultaat {duration} lang gratis opnieuw openen",
+      "changeCache": "Wijzigen",
+      "refreshEstimate": "Kostenraming vernieuwen",
+      "addCredits": "Credits toevoegen",
+      "loading": "Prijs controleren…",
+      "unavailable": "Betaalgegevens niet beschikbaar",
+      "expired": "Deze prijs is verlopen. Vernieuw om de actuele kosten te controleren.",
+      "blocked": "Deze optie is niet beschikbaar. Kies een andere of controleer je account.",
+      "pending": "Afschrijving in behandeling",
+      "unknown": "Afschrijving niet bevestigd",
+      "byokRoute": "Op je {provider}-sleutel",
+      "maximum": "Maximaal: {amount}",
+      "total": "Totaal",
+      "originalCharge": "Oorspronkelijke zoekopdracht:",
+      "reviewPrice": "Prijs controleren",
+      "insufficientCredits": "Onvoldoende credits.",
+      "refreshPrice": "Prijs vernieuwen",
+      "forecast": "Prognose",
+      "forecastRisk": "De werkelijke providerkosten kunnen hoger uitvallen dan deze prognose.",
+      "estimateSettlement": "Het bedrag is een schatting. De definitieve afschrijving wordt vastgesteld nadat de provider reageert, kan hoger of lager uitvallen en verschijnt met vertraging.",
+      "requestUnconfirmed": "Controleer het vorige verzoek voordat je opnieuw begint."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Alles accepteren",
+        "rejectAll": "Alles weigeren",
+        "save": "Opslaan",
+        "settings": "Instellingen"
+      },
+      "banner": {
+        "ariaLabel": "Toestemming voor analytics",
+        "body": "We tellen bezoeken en productacties, zoals registraties en instelstappen, zonder cookies, een blijvend profiel of een koppeling met je account. Optionele analyticscookies en gemaskeerde opnamen helpen ons bisibility te verbeteren.",
+        "saveError": "Je keuze kon niet worden opgeslagen. Keuzes die je hebt uitgezet, blijven uit. Probeer het opnieuw.",
+        "update": "Gemaskeerde opnamen kunnen app-schermen bevatten. Controleer je keuze. Analytics blijft ongewijzigd."
+      },
+      "modal": {
+        "alwaysOn": "Altijd aan",
+        "essential": {
+          "body": "Nodig voor inloggen, beveiliging en je opgeslagen instellingen.",
+          "title": "Essentieel"
+        },
+        "footer": "Geaccepteerde keuzes worden 6 maanden bewaard; als je beide weigert, wordt dat 7 dagen bewaard. Je kunt je keuze altijd wijzigen via Privacykeuzes in de footer.",
+        "intro": "Kies analytics en gemaskeerde opnamen apart. Essentiële cookies blijven aan.",
+        "privacyPolicy": "Privacybeleid",
+        "replay": {
+          "body": "Optionele opnamen helpen ons de website en het instellen te verbeteren. In de app kunnen opnamen de eerste positiecheck en de positietracker bevatten. Invoer en projectgegevens worden gemaskeerd. Schermen voor inloggen, account en facturering, inloggegevens en Google-gegevens zijn uitgesloten.",
+          "title": "Gemaskeerde opnamen"
+        },
+        "saveError": "Je wijzigingen konden niet worden opgeslagen. Keuzes die je hebt uitgezet, blijven uit. Probeer het opnieuw.",
+        "usage": {
+          "body": "Pagina’s en instelstappen die je gebruikt, via een analyticscookie gekoppeld tussen bezoeken.",
+          "title": "Gebruiksanalytics"
+        },
+        "visitCounts": "Als je optionele analytics weigert, tellen we nog steeds bezoeken en productacties, zoals registraties en instelstappen, zonder cookies, een blijvend profiel of een koppeling met je account."
+      },
+      "title": "Privacykeuzes"
+    },
+    "appError": {
+      "cloudMessage": "De app bleef actief, dus je gegevens zijn veilig. Probeer de weergave opnieuw. Blijft het mislukken, deel dan de foutreferentie met <support>support</support>.",
+      "copied": "Gekopieerd",
+      "copyUrl": "URL kopiëren",
+      "diagnostics": {
+        "copied": "Gekopieerd",
+        "copyDetails": "Details kopiëren",
+        "hideTrace": "Trace verbergen",
+        "noReference": "geen referentie",
+        "publicReview": "Deze details kunnen je projectpad bevatten. Controleer ze voordat je ze openbaar plaatst.",
+        "showTrace": "Trace tonen",
+        "stackTrace": "Stacktrace"
+      },
+      "goToOverview": "Naar overzicht",
+      "retrying": "Bezig met opnieuw proberen",
+      "selfHostMessage": "De app bleef actief, dus je gegevens zijn veilig. Probeer de weergave opnieuw. Blijft het mislukken, kopieer dan de details en <issue>open een issue</issue>.",
+      "title": "Deze weergave is gestopt met renderen",
+      "tryAgain": "Opnieuw proberen",
+      "urlCopied": "URL gekopieerd",
+      "viewError": "Weergavefout"
+    },
+    "appNotFound": {
+      "backToProjects": "Terug naar je projecten",
+      "description": "Dit project bestaat niet, of je account is er geen lid van.",
+      "descriptionSignedIn": "Ingelogd als {email}. Dit project bestaat niet, of dat account is er geen lid van. Als een teamlid de link heeft gestuurd, gebruikt die persoon mogelijk een ander account dan het account dat je hier gebruikt.",
+      "footnote": "404 - Niet gevonden",
+      "pageTitle": "Deze pagina is niet beschikbaar",
+      "signInDifferentAccount": "Inloggen met een ander account",
+      "title": "Pagina niet beschikbaar"
+    },
+    "businessLocations": {
+      "locations": "Bedrijfslocaties",
+      "locationsHelp": "Vestigingen houden een aparte identiteit, ook als ze een website delen. Een vestiging hier selecteren wijst geen subject toe.",
+      "locationVisibility": "Locaties tonen",
+      "noLocations": "Geen locaties met deze status.",
+      "readOnly": "Je kunt deze locaties bekijken. Bewerken is niet beschikbaar.",
+      "createLocation": "Bedrijfslocatie toevoegen",
+      "editIdentity": "Identiteit bewerken",
+      "archive": "Archiveren",
+      "restore": "Terugzetten",
+      "identityRevision": "Identiteitsrevisie {revision}",
+      "identityVersionHelp": "Opslaan maakt een nieuwe identiteitsrevisie aan. Historische waarnemingen blijven ongewijzigd.",
+      "identityHelp": "Bewaar CID en Place ID als tekst. Een website is een zwak signaal en identificeert een vestiging niet. Maps-URL’s worden niet opgehaald.",
+      "save": "Identiteit opslaan",
+      "cancel": "Annuleren",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen.",
+      "conflict": "Er is een conflict bij het opslaan. Controleer de huidige gegevens voordat je doorgaat; je concept blijft bewaard.",
+      "saveError": "Opslaan is mislukt. Je concept blijft bewaard; probeer het opnieuw.",
+      "selectionChanged": "Het geselecteerde item is gewijzigd. Sluit deze editor en open de huidige selectie.",
+      "currentUnavailable": "Huidige gegevens zijn niet beschikbaar. Vraag een geautoriseerde vernieuwing aan voordat je het conflict beoordeelt.",
+      "reviewCurrent": "Huidige gegevens controleren",
+      "reviewChangedFields": "Vergelijk de huidige waarden met je concept. Als je wijzigingen behoudt, worden ongewijzigde velden ook vernieuwd.",
+      "current": "Huidig",
+      "yourDraft": "Je concept",
+      "notProvided": "Niet opgegeven",
+      "keepChangedFields": "Mijn gewijzigde velden behouden",
+      "useCurrent": "Huidige waarden gebruiken",
+      "editConflictingIdentity": "Conflicterende identiteit controleren en bewerken",
+      "unavailableBranch": "Niet-beschikbare vestiging",
+      "archiveHelp": "Archiveren behoudt de identiteit en de matchgeschiedenis. Gearchiveerde subjects zijn niet meer beschikbaar. Bij terugzetten worden actieve claims op identificatiekenmerken opnieuw gecontroleerd.",
+      "archiveConfirmation": "Ik heb het effect op toegewezen subjects gecontroleerd.",
+      "currentState": "Huidige status: {state}; versie {version}.",
+      "reviewState": "Gecontroleerde statusversie gebruiken",
+      "confirmAction": "Statuswijziging bevestigen",
+      "assignSubject": "Lokaal subject toewijzen",
+      "assignmentHelp": "Kies expliciet een actieve subjectvestiging en de huidige identiteitsrevisie voor dit zoekwoord of deze markt. Er wordt geen vestiging automatisch geselecteerd.",
+      "staleAssignment": "Deze subjectidentiteit is gearchiveerd of niet meer actueel. Selecteer een vestigingsrevisie die in aanmerking komt, of wis de toewijzing.",
+      "subject": "Subjectvestiging",
+      "noSubject": "Geen subject toegewezen",
+      "saveSubject": "Subjecttoewijzing opslaan",
+      "currentAssignment": "Huidig subject: {name}; toewijzingsrevisie {revision}.",
+      "reviewAssignmentKeepChoice": "Gecontroleerde toewijzingsrevisie gebruiken en mijn keuze behouden",
+      "reviewCandidate": "Kandidaat controleren",
+      "candidateBranch": "Vestiging: {name}",
+      "candidateItem": "Waargenomen bedrijf",
+      "candidateDomain": "Waargenomen website",
+      "surface": "Google-zoekomgeving",
+      "matchStatus": "Matchstatus",
+      "matchReason": "Matchreden",
+      "observedAt": "Waargenomen op",
+      "promotion": "Aanwijzing voor gesponsorde plaatsing",
+      "sourceSlot": "Oorspronkelijke positie",
+      "sourcePage": "Oorspronkelijke pagina",
+      "sourceOrdinal": "Oorspronkelijk itemnummer",
+      "confirmationBlocked": "Dit item kan niet handmatig als zwakke kandidaat worden bevestigd. Harde conflicten en ontbrekende controlegegevens zijn nog niet opgelost.",
+      "reviewOnlyThisItem": "De bevestiging geldt alleen voor dit bewaarde item. Deze bevestigt nooit toekomstige resultaten en maakt van onbekende of gepromote items geen organische resultaten.",
+      "reviewAction": "Controleactie",
+      "confirmCandidate": "Deze kandidaat bevestigen",
+      "rejectCandidate": "Dit item afwijzen",
+      "candidateConfirmation": "Ik heb deze vestiging en dit specifieke waargenomen item gecontroleerd.",
+      "saveReview": "Itemcontrole opslaan",
+      "candidateConflictHelp": "De beslissing of identiteit is gewijzigd. Vernieuw het bewaarde bewijs of match het opnieuw en controleer daarna de nieuwe beslissing.",
+      "reviewLatestDecision": "Nieuwste beslissing controleren",
+      "rematch": "Bewaarde resultaten opnieuw matchen",
+      "rematchHelp": "Evalueer alleen de geselecteerde bewaarde waarneming en exact de huidige versies van de beslissingen opnieuw. Er wordt geen aanvraag naar de provider gestuurd en eerdere beslissingen blijven ongewijzigd.",
+      "missingRetainedEvidence": "Het vereiste bewaarde bewijs is niet beschikbaar. Opnieuw matchen is geblokkeerd.",
+      "rematchConfirmation": "Ik heb de geselecteerde bewaarde waarneming en de meest recente beslissingen gecontroleerd.",
+      "confirmRematch": "Bewaarde waarneming opnieuw matchen",
+      "fields": {
+        "name": "Vestigingsnaam",
+        "address": "Adres",
+        "domain": "Websitedomein",
+        "cid": "Google CID (tekst)",
+        "placeId": "Google Place ID (tekst)",
+        "mapsUrl": "Google Maps-URL",
+        "latitude": "Breedtegraad",
+        "longitude": "Lengtegraad",
+        "reason": "Reden",
+        "role": "Bedrijfsdoel"
+      },
+      "roles": {
+        "subject": "Subject",
+        "competitor": "Concurrent"
+      },
+      "states": {
+        "active": "Actief",
+        "archived": "Gearchiveerd"
+      },
+      "surfaces": {
+        "web_serp": "Google-webresultaten",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Bevestigd",
+        "candidate": "Kandidaat",
+        "rejected": "Afgewezen",
+        "unresolved": "Onopgelost"
+      },
+      "promotions": {
+        "organic": "Organisch",
+        "promoted": "Gepromoot",
+        "unknown": "Onbekend"
+      },
+      "validation": {
+        "name": "Voer een geldige vestigingsnaam in.",
+        "address": "Gebruik maximaal 500 tekens voor het adres.",
+        "domain": "Voer een geldig websitedomein in.",
+        "cid": "Voer de CID in als cijfers in tekst; nooit als omzetting naar een getal.",
+        "placeId": "Voer een geldige Place ID in zonder witruimte.",
+        "mapsUrl": "Gebruik een ondersteunde HTTPS-URL van Google Maps zonder inloggegevens.",
+        "coordinates": "Voer beide geldige coördinaten in: breedtegraad −90 t/m 90, lengtegraad −180 t/m 180.",
+        "reason": "Voer een reden in van 1–500 tekens.",
+        "confirmed": "Controleer en bevestig deze actie.",
+        "noChange": "Wijzig een identiteitsveld voordat je een revisie opslaat."
+      },
+      "reasons": {
+        "exact_identifier": "Gelijk stabiel identificatiekenmerk",
+        "stable_identifier_conflict": "Conflicterend stabiel identificatiekenmerk",
+        "contradictory_identifiers": "Tegenstrijdige identificatiekenmerken",
+        "ambiguous_exact_items": "Meerdere exacte items",
+        "ambiguous_registry_identity": "Meerdere overeenkomende vestigingen",
+        "invalid_identifier": "Ongeldig opgemaakt identificatiekenmerk",
+        "unsafe_numeric_identifier": "Onveilig numeriek identificatiekenmerk",
+        "invalid_ordinals": "Ongeldige oorspronkelijke posities",
+        "duplicate_observation_identity": "Dubbele waarnemingsidentiteit",
+        "weak_name": "Vergelijkbare naam",
+        "weak_domain": "Gedeelde website",
+        "weak_name_and_domain": "Vergelijkbare naam en gedeelde website",
+        "insufficient_evidence": "Onvoldoende bewijs",
+        "manually_confirmed_item": "Dit item is handmatig bevestigd",
+        "manually_rejected_item": "Dit item is handmatig afgewezen"
+      },
+      "chooseAssignmentScope": "Kies een zoekwoord of markt",
+      "assignmentScopeKind": "Toewijzingsbereik",
+      "keywordScope": "Zoekwoord",
+      "marketScope": "Markt",
+      "searchScope": "Zoeken",
+      "noScopes": "Geen overeenkomende actieve zoekwoorden of markten.",
+      "nextScopes": "Volgende resultaten",
+      "scopeSelectionHelp": "Zoek en kies expliciet een bereik. Een locatie hierboven selecteren wijst die niet toe.",
+      "readError": "Huidige gegevens konden niet worden gelezen. Je selectie blijft bewaard.",
+      "loading": "Laden…",
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobiel"
+      },
+      "retainedMatches": "Bewaarde matches",
+      "chooseRetainedObservation": "Kies een bestaande waarneming om deze vestiging te controleren. Lezen of opnieuw matchen gebruikt bewaarde gegevens.",
+      "readObservations": "Opgeslagen waarnemingen lezen",
+      "recordedAt": "Vastgelegd",
+      "noRetainedObservations": "Er zijn geen opgeslagen lokale waarnemingen beschikbaar.",
+      "retainedBatch": "Controle van genormaliseerde items in deze batch: {included} van in totaal {total}.",
+      "noMatchDecisions": "Geen matchbeslissingen voor deze batch. Match het bewaarde bewijs opnieuw om het te beoordelen.",
+      "identityHistory": "Identiteitsgeschiedenis",
+      "identityHistoryHelp": "Eerdere identiteiten blijven vastgelegd. Het lezen van een revisie herinterpreteert de waarnemingen niet.",
+      "readIdentityHistory": "Identiteitsgeschiedenis lezen",
+      "identityEffectiveFrom": "Geldig vanaf",
+      "identifierClaimed": "Een andere actieve vestiging claimt deze CID of Place ID al. Corrigeer de identificatiekenmerken of los die claim op voordat je het opnieuw probeert.",
+      "mapsIdentifierConflict": "De Maps-URL wijkt af van de CID of Place ID van deze identiteit. Controleer beide voordat je opslaat.",
+      "invalidMapsIdentifier": "De Maps-URL bevat ongeldige of conflicterende identificatiekenmerken. Gebruik een ondersteunde expliciete Maps-URL.",
+      "idempotencyConflict": "Deze opdrachtsleutel is voor een ander verzoek gebruikt. Sluit deze controle en start een nieuwe actie.",
+      "decisionSource": "Beslissingsbron",
+      "decisionRecordedAt": "Beslissing vastgelegd",
+      "matcherVersion": "Matcherversie",
+      "sourceGroup": "Oorspronkelijke Maps-groep",
+      "sourceScale": "Oorspronkelijke positieschaal",
+      "reviewSnapshotAt": "Controlesnapshot",
+      "previousCandidates": "Vorige kandidatenbatch",
+      "nextCandidates": "Volgende kandidatenbatch",
+      "decisionSources": {
+        "automatic": "Oorspronkelijke automatische match",
+        "manual": "Handmatige controle",
+        "rematch": "Afgeleide nieuwe match"
+      },
+      "locationsSummary": "Beheer vestigingsidentiteiten en gearchiveerde locaties.",
+      "scopeSelectionSummary": "Kies waar je een subjectvestiging toewijst.",
+      "identitySummary": "Houd de gegevens van deze vestiging actueel.",
+      "assignmentSummary": "Kies een vestiging voor dit zoekwoord of deze markt.",
+      "helpLabel": "Over {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "De provider kon dit verzoek niet factureren. Dat kan gebeuren als het account geen tegoed of zoekopdrachten meer heeft.",
+      "capacityUnavailable": "Er was geen providercapaciteit beschikbaar om de check te starten.",
+      "credentialsRejected": "De provider heeft de inloggegevens voor dit verzoek geweigerd.",
+      "accountRestricted": "De provider heeft de toegang voor dit account beperkt.",
+      "requestLimit": "De provider heeft meer verzoeken ontvangen dan de aanvraaglimiet toestaat.",
+      "temporaryFailure": "Bisibility heeft de fout als tijdelijk aangemerkt. Het opgeslagen providerbericht kan een specifiekere reden geven.",
+      "usageUnconfirmed": "De uitkomst of de kosten van het providerverzoek konden niet worden geverifieerd.",
+      "resultUnconfirmed": "Het resultaat kon niet worden bevestigd. Bisibility heeft geen automatische nieuwe poging gedaan om dubbel verbruik te voorkomen.",
+      "unresolvedRedirects": "De provider gaf links terug waarvan de uiteindelijke bestemming niet kon worden bepaald.",
+      "unusableResult": "Bisibility kon de respons niet gebruiken om een positie te bepalen.",
+      "incompleteDepth": "De resultaten besloegen minder dan de gevraagde zoekdiepte.",
+      "unclassifiedResult": "Bisibility kon een resultaat van de provider niet classificeren.",
+      "checkDeferred": "Bisibility heeft de check uitgesteld omdat een voorwaarde verhinderde dat die kon starten of worden afgerond.",
+      "searchEngineError": "DataForSEO heeft het verzoek naar de zoekmachine gestuurd. De zoekmachine meldde een fout, dus er waren geen positieresultaten beschikbaar.",
+      "noSearchResults": "De zoekmachine gaf geen resultaten voor deze zoekparameters.",
+      "taskFailed": "De provider kon deze taak niet voltooien.",
+      "verifyAccount": "De provider vereist accountverificatie voordat API-verzoeken worden toegestaan.",
+      "taskDeleted": "De taak is verwijderd en het resultaat ervan is niet beschikbaar.",
+      "partialResults": "De provider heeft slechts een deel van de gevraagde pagina’s opgehaald.",
+      "costLimit": "Het account heeft de ingestelde bestedingslimiet bereikt.",
+      "concurrencyLimit": "Het account heeft de limiet voor gelijktijdige verzoeken bereikt.",
+      "insufficientFunds": "Het provideraccount had onvoldoende tegoed om dit verzoek te verwerken.",
+      "resourceMissing": "De provider kon de gevraagde resource niet vinden.",
+      "resultsExpired": "De opgeslagen zoekresultaten zijn verlopen en kunnen niet meer worden opgehaald.",
+      "invalidRequest": "De provider kon het verzoek niet verwerken. Mogelijk ontbreekt een parameter of is die ongeldig.",
+      "providerServerError": "Op de server van de provider is een fout opgetreden bij het verwerken van het verzoek.",
+      "upstreamUnavailable": "Een gegevensbron die de provider gebruikt was niet beschikbaar of gaf een fout terug.",
+      "providerTimeout": "De provider heeft het verzoek niet binnen de tijdslimiet verwerkt.",
+      "permissionDenied": "Het provideraccount heeft geen toestemming om dit verzoek uit te voeren.",
+      "serpApiRequestLimit": "Het account heeft de limiet voor verzoeken per uur bereikt of heeft geen zoekopdrachten meer.",
+      "matchedFromMessage": "Herkend aan het opgeslagen bericht"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Alert sluiten"
+      },
+      "confirmation": {
+        "cancel": "Annuleren",
+        "failure": "De actie kon niet worden voltooid. Probeer het opnieuw.",
+        "typeToConfirm": "Typ <strong>{word}</strong> om te bevestigen",
+        "working": "Bezig...",
+        "clearTargetUrlsBody": "Verwijder de ingestelde doel-URL bij de geselecteerde zoekwoorden. De positiegeschiedenis blijft ongewijzigd.",
+        "clearTargetUrlsDangerLabel": "Doel-URL’s wissen",
+        "clearTargetUrlsTitle": "Doel-URL’s wissen",
+        "clearTargetUrlsToastMessage": "Doel-URL’s gewist",
+        "deactivateAccountBody": "Deactiveren blokkeert inloggen en trekt elke sessie in. Geplande positiechecks van dit account worden gepauzeerd. Elk persoonlijk toegangstoken van dit account wordt definitief ingetrokken. Instancebeheerders zijn beschermd.",
+        "deactivateAccountDangerLabel": "Account deactiveren",
+        "deactivateAccountTitle": "Account deactiveren",
+        "deactivateAccountToastMessage": "Accountactie aangevraagd",
+        "deleteAccountBody": "Dit verwijdert je account, je projecten en alles wat daarin wordt bijgehouden definitief. Dit kan niet ongedaan worden gemaakt.",
+        "deleteAccountDangerLabel": "Account verwijderen",
+        "deleteAccountTitle": "Account verwijderen",
+        "deleteAccountToastMessage": "Account verwijderd",
+        "deleteBulkBody": "Verwijder de geselecteerde zoekwoorden en hun geschiedenis. Dit kan niet ongedaan worden gemaakt.",
+        "deleteBulkDangerLabel": "Zoekwoorden verwijderen",
+        "deleteBulkTitle": "Geselecteerde zoekwoorden verwijderen",
+        "deleteBulkToastMessage": "Geselecteerde zoekwoorden verwijderd",
+        "deleteKeywordBody": "Stop de positietracking van dit zoekwoord en verwijder de positiegeschiedenis. Dit kan niet ongedaan worden gemaakt.",
+        "deleteKeywordDangerLabel": "Zoekwoord verwijderen",
+        "deleteKeywordTitle": "Zoekwoord verwijderen",
+        "deleteKeywordToastMessage": "Zoekwoord verwijderd",
+        "deleteProjectBody": "Dit verwijdert dit project en alle bijgehouden zoekwoorden, de geschiedenis en de API-sleutels definitief. Dit kan niet ongedaan worden gemaakt.",
+        "deleteProjectDangerLabel": "Project verwijderen",
+        "deleteProjectTitle": "Project verwijderen",
+        "deleteProjectToastMessage": "Project verwijderd",
+        "deleteRunBody": "Deze run uit de geschiedenis verwijderen? Zoekwoordposities en vastgelegde providerkosten blijven behouden. Dit kan niet ongedaan worden gemaakt.",
+        "deleteRunDangerLabel": "Run verwijderen",
+        "deleteRunTitle": "Run verwijderen",
+        "deleteRunToastMessage": "Run verwijderd",
+        "deleteAlertRuleBody": "Als je deze regel verwijdert, wordt ook de alertgeschiedenis verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "deleteAlertRuleDangerLabel": "Regel verwijderen",
+        "deleteAlertRuleTitle": "Alertregel verwijderen",
+        "deleteAlertRuleToastMessage": "Alertregel verwijderd",
+        "deleteWebhookEndpointBody": "Stop toekomstige verzendingen naar dit endpoint en verwijder de koppeling met de verzendgeschiedenis. Dit kan niet ongedaan worden gemaakt.",
+        "deleteWebhookEndpointDangerLabel": "Eindpunt verwijderen",
+        "deleteWebhookEndpointTitle": "Webhookeindpunt verwijderen",
+        "deleteWebhookEndpointToastMessage": "Webhookeindpunt verwijderd",
+        "reactivateAccountBody": "Inloggen wordt weer toegestaan. Eerder ingetrokken persoonlijke toegangstokens blijven ingetrokken en moeten opnieuw worden aangemaakt. Geplande positiechecks worden automatisch weer ingepland.",
+        "reactivateAccountDangerLabel": "Account heractiveren",
+        "reactivateAccountTitle": "Account heractiveren",
+        "reactivateAccountToastMessage": "Accountactie aangevraagd",
+        "removeIntegrationBody": "Dit verwijdert deze providerverbinding en de opgeslagen toegangsgegevens. Positiechecks kunnen alleen doorgaan via een andere ingeschakelde bron.",
+        "removeIntegrationDangerLabel": "Provider loskoppelen",
+        "removeIntegrationTitle": "Provider loskoppelen",
+        "removeIntegrationToastMessage": "Provider losgekoppeld",
+        "removeSampleDataBody": "Dit verwijdert het voorbeeldproject en de gegenereerde demogegevens. Je andere projecten blijven ongewijzigd.",
+        "removeSampleDataDangerLabel": "Voorbeeldgegevens verwijderen",
+        "removeSampleDataTitle": "Voorbeeldgegevens verwijderen",
+        "removeSampleDataToastMessage": "Voorbeeldgegevens verwijderd",
+        "removeSearchConsoleConnectionBody": "Dit verwijdert de opgeslagen verbinding en de autorisatietokens uit dit project. Al geïmporteerde Search Console-statistieken blijven beschikbaar.",
+        "removeSearchConsoleConnectionDangerLabel": "Search Console loskoppelen",
+        "removeSearchConsoleConnectionTitle": "Search Console loskoppelen",
+        "removeSearchConsoleConnectionToastMessage": "Search Console losgekoppeld",
+        "removeTeamMemberBody": "Verwijder dit lid uit het project. Het account en de toegang tot andere projecten blijven ongewijzigd.",
+        "removeTeamMemberDangerLabel": "Lid verwijderen",
+        "removeTeamMemberTitle": "Projectlid verwijderen",
+        "removeTeamMemberToastMessage": "Projectlid verwijderd",
+        "resetAccountLimitsBody": "Wis de tellers voor de aanvraaglimieten van dit account.",
+        "resetAccountLimitsDangerLabel": "Aanvraaglimieten resetten",
+        "resetAccountLimitsTitle": "Aanvraaglimieten resetten",
+        "resetAccountLimitsToastMessage": "Reset van aanvraaglimieten aangevraagd",
+        "revokeKeyBody": "Elke app of elk script dat deze sleutel gebruikt, werkt meteen niet meer. Maak een nieuwe sleutel aan om de toegang te herstellen.",
+        "revokeKeyDangerLabel": "Sleutel intrekken",
+        "revokeKeyTitle": "API-sleutel intrekken",
+        "revokeKeyToastMessage": "API-sleutel ingetrokken",
+        "revokeMigrationTokenBody": "Dit maakt het huidige token ongeldig. Elke overdracht die het gebruikt, werkt dan niet meer.",
+        "revokeMigrationTokenDangerLabel": "Token intrekken",
+        "revokeMigrationTokenTitle": "Migratietoken intrekken",
+        "revokeMigrationTokenToastMessage": "Migratietoken ingetrokken",
+        "rollMigrationTokenBody": "Dit maakt het huidige token ongeldig. Elke overdracht die het gebruikt, werkt dan niet meer.",
+        "rollMigrationTokenDangerLabel": "Token roteren",
+        "rollMigrationTokenTitle": "Token roteren",
+        "rollMigrationTokenToastMessage": "Token geroteerd",
+        "transferProjectOwnershipBody": "Maak dit lid projecteigenaar. Je projectrol wordt beheerder en alleen de nieuwe eigenaar kan het eigenaarschap opnieuw overdragen.",
+        "transferProjectOwnershipDangerLabel": "Eigenaarschap overdragen",
+        "transferProjectOwnershipTitle": "Projecteigendom overdragen",
+        "transferProjectOwnershipToastMessage": "Projecteigendom overgedragen",
+        "deleteTimelineNoteBody": "Deze notitie verwijderen? Dit kan niet ongedaan worden gemaakt.",
+        "deleteTimelineNoteDangerLabel": "Notitie verwijderen",
+        "deleteTimelineNoteTitle": "Deze notitie verwijderen?",
+        "deleteTimelineNoteToastMessage": "Notitie verwijderd.",
+        "removeProviderKeyTitle": "Opgeslagen sleutel verwijderen?",
+        "removeProviderKeyBody": "Dit verwijdert de opgeslagen sleutel en koppelt deze provider los. Kies een andere bron om deze provider te blijven gebruiken.",
+        "removeProviderKeyDangerLabel": "Sleutel verwijderen",
+        "removeProviderKeyToastMessage": "Sleutel verwijderd"
+      },
+      "copy": {
+        "action": "Kopiëren",
+        "copied": "Gekopieerd",
+        "failed": "Kopiëren mislukt",
+        "id": "ID kopiëren"
+      },
+      "calendar": {
+        "april": "April",
+        "august": "Augustus",
+        "chooseDate": "Kies een datum",
+        "december": "December",
+        "february": "Februari",
+        "friday": "Vr",
+        "january": "Januari",
+        "july": "Juli",
+        "june": "Juni",
+        "march": "Maart",
+        "may": "Mei",
+        "monthYear": "{month} {year}",
+        "monday": "Ma",
+        "nextMonth": "Volgende maand",
+        "november": "November",
+        "october": "Oktober",
+        "previousMonth": "Vorige maand",
+        "saturday": "Za",
+        "september": "September",
+        "sunday": "Zo",
+        "thursday": "Do",
+        "tuesday": "Di",
+        "wednesday": "Wo"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (jouw tijd)"
+      },
+      "checkStatus": {
+        "completed": "Voltooid",
+        "failed": "Mislukt",
+        "pending": "In behandeling",
+        "running": "Bezig"
+      },
+      "countrySelect": {
+        "catalog": "Alle landen",
+        "noResults": "Er komt geen land overeen met deze zoekopdracht.",
+        "searchPlaceholder": "Landen zoeken",
+        "tracked": "Bijgehouden landen"
+      },
+      "dataTable": {
+        "clearSort": "Sortering van {column} wissen",
+        "column": "Kolom",
+        "columns": "Kolommen",
+        "compact": "Compact",
+        "comfortable": "Comfortabel",
+        "density": "Tabeldichtheid",
+        "hideColumn": "Kolom {column} verbergen",
+        "nextPage": "Volgende pagina",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} van {total, number}",
+        "previousPage": "Vorige pagina",
+        "reorderColumn": "Kolom {column} verplaatsen",
+        "reorderListInstructions": "Sleep om de volgorde te wijzigen. Gebruik op het toetsenbord Alt + pijl omhoog of omlaag.",
+        "reorderInstructions": "Sleep om de volgorde te wijzigen. Gebruik op het toetsenbord Alt + pijl links of rechts.",
+        "columnMoved": "{column} verplaatst naar positie {position, number}.",
+        "resizeColumn": "Breedte van kolom {column} aanpassen",
+        "resizeInstructions": "Sleep om de breedte te wijzigen. Dubbelklik om te resetten.",
+        "resetLayout": "Indeling resetten",
+        "rows": "Rijen",
+        "rowsPerPage": "Rijen per pagina",
+        "selectRow": "{row} selecteren",
+        "selectVisibleRows": "Zichtbare rijen selecteren",
+        "collapseRow": "{row} inklappen",
+        "expandRow": "{row} uitklappen",
+        "showColumn": "Kolom {column} tonen",
+        "sortAscending": "{column} oplopend sorteren",
+        "sortDescending": "{column} aflopend sorteren",
+        "standard": "Standaard",
+        "toggleColumns": "Kolommen in- of uitschakelen"
+      },
+      "drawer": {
+        "close": "Zijpaneel sluiten"
+      },
+      "emailCapture": {
+        "emailAddress": "E-mailadres",
+        "joining": "Aanmelden...",
+        "submitFailed": "Aanmelden lukt nu niet.",
+        "validation": {
+          "emailInvalid": "Voer een geldig e-mailadres in.",
+          "emailTooLong": "Voer een e-mailadres in van minder dan {maximum, plural, one {# teken} other {# tekens}}.",
+          "workEmail": "Gebruik je zakelijke e-mailadres."
+        }
+      },
+      "expandableCard": {
+        "expand": "Uitklappen",
+        "expandNamed": "{title} uitklappen"
+      },
+      "expiryChoice": {
+        "label": "Verloopt"
+      },
+      "menuMultiSelect": {
+        "noResults": "Geen resultaten",
+        "searchPlaceholder": "Zoeken...",
+        "selected": "{count, plural, one {# geselecteerd} other {# geselecteerd}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Meer opties beschikbaar. Typ om te zoeken.",
+        "noResults": "Geen resultaten",
+        "searchPlaceholder": "Zoeken..."
+      },
+      "modal": {
+        "close": "Dialoogvenster sluiten"
+      },
+      "password": {
+        "hide": "Wachtwoord verbergen",
+        "show": "Wachtwoord tonen"
+      },
+      "sheet": {
+        "close": "Paneel sluiten"
+      },
+      "status": {
+        "blocked": "Geblokkeerd",
+        "cancelled": "Geannuleerd",
+        "cancelling": "Wordt geannuleerd",
+        "completed": "Voltooid",
+        "deferred": "Uitgesteld",
+        "fallback": "Status",
+        "notConfirmed": "Niet bevestigd",
+        "partial": "Gedeeltelijk",
+        "primary": "Primair",
+        "queued": "In de wachtrij",
+        "running": "Bezig",
+        "skipped": "Overgeslagen",
+        "succeeded": "Geslaagd",
+        "connected": "Verbonden",
+        "needsReauth": "Opnieuw verbinden vereist",
+        "ready": "Gereed",
+        "planned": "Gepland",
+        "optional": "Optioneel",
+        "success": "Gelukt",
+        "failed": "Mislukt",
+        "matches": "Komt overeen",
+        "wrongUrl": "Onjuiste URL",
+        "disabled": "Uitgeschakeld",
+        "create": "Aanmaken",
+        "update": "Bijwerken",
+        "delete": "Verwijderen",
+        "import": "Importeren",
+        "export": "Exporteren",
+        "login": "Inloggen"
+      },
+      "tagAdder": {
+        "action": "Tag toevoegen",
+        "cancel": "Tag toevoegen annuleren",
+        "enter": "Enter",
+        "input": "Nieuwe tagnaam",
+        "validation": {
+          "required": "Voer een tagnaam in.",
+          "tooLong": "Tagnamen mogen maximaal {maximum, plural, one {# teken} other {# tekens}} zijn."
+        }
+      },
+      "theme": {
+        "dark": "Donker",
+        "label": "Thema",
+        "light": "Licht",
+        "system": "Systeem"
+      },
+      "toast": {
+        "undo": "Ongedaan maken",
+        "undoFailed": "Ongedaan maken is mislukt. Probeer het opnieuw."
+      },
+      "toolbarSearch": {
+        "clear": "{label} wissen"
+      },
+      "noticeMotion": {
+        "pause": "Scrollen pauzeren",
+        "resume": "Scrollen hervatten"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Concurrentvergelijking",
+      "choose": "Kies een opgeslagen vergelijking",
+      "remember": "Deze vergelijking onthouden",
+      "clear": "Onthouden vergelijking wissen",
+      "saved": "Vergelijking onthouden. De standaard van je dashboard is ongewijzigd.",
+      "cleared": "Onthouden vergelijking gewist.",
+      "conflict": "Voorkeuren zijn gewijzigd. Laad opnieuw voordat je deze referentie opslaat.",
+      "saveError": "De vergelijking kon niet worden onthouden. Je bestaande voorkeur blijft behouden.",
+      "desktop": "Desktop",
+      "mobile": "Mobiel",
+      "title": "Share of voice van concurrenten",
+      "unknown": "Onbekend",
+      "domain": "Domein",
+      "current": "Huidig",
+      "baseline": "Basislijn",
+      "change": "Verschil",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "Dezelfde {count} geselecteerde doelen en bevroren volumegewichten in beide perioden.",
+      "comparisonCoverage": "Vergelijkbare doelen: {comparable} / {expected}. Verschillen zijn niet beschikbaar als de volledige geselecteerde groep niet vergeleken kan worden.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Vastgesteld: {measured} / {expected}. Waargenomen dekking: {observed}. Actuele dekking: {fresh}.",
+      "asOf": "Rapport per:",
+      "baselineAsOf": "Gevraagde peildatum van de basislijn:",
+      "providerConnected": "Er is een positieprovider gekoppeld. Dit uitlezen start geen positiechecks.",
+      "providerMissing": "Er is geen bron voor positiegegevens ingesteld. Opgeslagen waarnemingen blijven leesbaar.",
+      "state": {
+        "missing": "Kies een opgeslagen vergelijking om de resultaten te zien.",
+        "invalid": "Deze vergelijkingslink is ongeldig. Kies een opgeslagen vergelijking.",
+        "unavailable": "Deze opgeslagen vergelijking is niet beschikbaar. Kies een andere vergelijking.",
+        "capacity": "Deze vergelijking heeft te veel doelen. Kies een kleinere opgeslagen vergelijking."
+      },
+      "reloadRevision": "Huidige voorkeursrevisie controleren",
+      "reloadUnavailable": "Een nieuwere compatibele voorkeur is niet beschikbaar. Laad de pagina opnieuw om het bereik te controleren.",
+      "reviewRevision": "Revisie {revision} geladen. Controleer de geselecteerde vergelijking en kies Onthouden of Wissen om expliciet op te slaan.",
+      "emptyTitle": "Geen opgeslagen vergelijkingen",
+      "emptyDescription": "Stel een vergelijking in op de pagina Concurrenten en sla die op om hem hier te gebruiken.",
+      "configureComparison": "Vergelijking instellen"
+    },
+    "conversions": {
+      "connect": "Analytics verbinden",
+      "primary": "Primair",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Conversiebron"
+    },
+    "dashboardLayout": {
+      "title": "Dashboard aanpassen",
+      "presentationOnly": "Alleen persoonlijke weergave. Planningen en betaalde positiechecks veranderen niet.",
+      "preset": "Dashboardvoorinstelling",
+      "resetPreset": "Terugzetten naar voorinstelling",
+      "show": "{title} tonen",
+      "hide": "{title} verbergen",
+      "moveUp": "{title} omhoog verplaatsen",
+      "moveDown": "{title} omlaag verplaatsen",
+      "reorder": "{title} herschikken",
+      "reorderHint": "Sleep een handgreep, of gebruik de pijltoetsen, Home en End om te herschikken.",
+      "widgetHelp": "Over {title}",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "saving": "Weergavevoorkeuren worden opgeslagen.",
+      "conflict": "Voorkeuren zijn elders gewijzigd. Je concept blijft bewaard; controleer de huidige indeling voordat je opslaat.",
+      "saveError": "Opslaan is mislukt. Je concept en de vorige standaard blijven behouden.",
+      "saved": "Weergavevoorkeuren opgeslagen.",
+      "moved": "{title} verplaatst naar positie {position}.",
+      "shellUnavailable": "Context is niet beschikbaar. Dit betekent niet dat de waarde nul is.",
+      "widgetUnavailable": "Het opgeslagen rapport van deze sectie is niet beschikbaar.",
+      "widgetNoData": "Geen gegevens om weer te geven",
+      "widgetLoading": "Opgeslagen rapport laden.",
+      "widgetError": "Deze sectie kon niet worden gelezen. Andere secties blijven beschikbaar.",
+      "span": "Breedte van {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organische statistieken",
+          "description": "Lees opgeslagen organische statistieken met hun versie, dekking en vergelijkbare groep."
+        },
+        "position_trend": {
+          "label": "Positiegeschiedenis",
+          "description": "Lees oorspronkelijke waarnemingsdatums en compatibele positieve posities, met behoud van hiaten."
+        },
+        "position_distribution": {
+          "label": "Positieverdeling",
+          "description": "Groepeer bevestigde organische posities; onbekende resultaten zijn geen synthetische posities."
+        },
+        "recent_targets": {
+          "label": "Recente doelen",
+          "description": "Toon recent toegevoegde doelen in het vastgestelde zoekbereik."
+        },
+        "data_source": {
+          "label": "Gegevensbron",
+          "description": "Lees opgeslagen gegevens over verbinding en provider; het tonen ervan start geen positiecheck."
+        },
+        "by_market": {
+          "label": "Per markt",
+          "description": "Lees aparte marktrapporten binnen hetzelfde bereik en dezelfde filters."
+        },
+        "movers": {
+          "label": "Verschuivingen",
+          "description": "Lees vergelijkbare veranderingen, met aparte statussen voor instroom, uitstroom en onbekend."
+        },
+        "local_business_results": {
+          "label": "Lokale Google-resultaten",
+          "description": "Bedrijven die met een kaart in gewone Google-resultaten staan, voor een expliciet geselecteerde bevestigde vestiging."
+        },
+        "competitor_comparison": {
+          "label": "Concurrentvergelijking",
+          "description": "Lees het expliciet geselecteerde bereik van de concurrentenset; dit is niet de hele markt."
+        },
+        "visibility_history": {
+          "label": "Zichtbaarheidsgeschiedenis",
+          "description": "Lees opgeslagen zichtbaarheidsgeschiedenis met versiebeheer wanneer een compatibel rapport beschikbaar is."
+        },
+        "contributors": {
+          "label": "Bijdragen",
+          "description": "Lees de bijdragen van doelen uit het leidende rapport, niet uit een berekening aan de clientzijde."
+        },
+        "quality_history": {
+          "label": "Kwaliteitsgeschiedenis",
+          "description": "Lees waargenomen, actuele en vergelijkbare aantallen apart uit opgeslagen kwaliteitsrapporten."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Dagelijkse geschiedenis van de backlinkautoriteit voor het projectdomein. Weergave-instellingen veranderen het verzamelen niet."
+        },
+        "organic_conversions": {
+          "label": "Organische conversies",
+          "description": "Conversies voor de dashboardperiode, met de dagelijkse trend en de belangrijkste pagina’s."
+        },
+        "seo_cost": {
+          "label": "SEO-kosten",
+          "description": "Het aandeel van dit project in provideroperaties, abonnementen en eenmalige kosten van deze maand."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Leestoegang tot het project is vereist.",
+        "preset_mismatch": "Kies de bijpassende dashboardvoorinstelling om deze sectie te gebruiken.",
+        "missing_competitors_access": "Leestoegang tot concurrenten is vereist.",
+        "missing_local_subject": "Selecteer een expliciete revisie van de bedrijfsidentiteit voor lokale SEO.",
+        "foreign_local_subject": "Het geselecteerde bedrijf hoort niet bij dit project.",
+        "missing_competitor_scope": "Selecteer een expliciet bereik voor de concurrentvergelijking.",
+        "foreign_competitor_scope": "Het concurrentiebereik hoort niet bij dit project.",
+        "missing_capability": "Deze sectie is voor dit project nog niet beschikbaar."
+      },
+      "shell": {
+        "scope": "Gedeeld zoekbereik",
+        "mode": "Projectmodus",
+        "health": "Checkstatus",
+        "budget": "Budgetstatus",
+        "coverage": "Datadekking"
+      },
+      "presets": {
+        "general": "Algemeen",
+        "local": "Lokale SEO",
+        "competitors": "Concurrenten"
+      },
+      "spans": {
+        "standard": "Standaard",
+        "wide": "Breed"
+      },
+      "setDefault": "Als mijn standaard instellen",
+      "defaultSaved": "Je standaarddashboard is opgeslagen.",
+      "reviewCurrent": "Huidige opgeslagen indeling beoordelen",
+      "keepDraft": "Mijn concept behouden",
+      "useCurrent": "Huidige indeling gebruiken",
+      "readOnly": "Alleen-lezen project. Weergavevoorkeuren blijven persoonlijk.",
+      "healthClear": "Geen mislukte checks in de afgelopen 24 uur.",
+      "budgetBlocked": "Betaalde checks worden geblokkeerd door het huidige budget.",
+      "budgetReadOnly": "Opgeslagen rapporten bekijken start geen betaalde check.",
+      "coverageSummary": "Resultaten beschikbaar voor {measured} van {expected} zoekwoorden.",
+      "coverageEmpty": "Voeg zoekwoorden toe om hier je posities te zien.",
+      "coverageFilteredEmpty": "Er passen geen zoekwoorden bij deze weergave.",
+      "rankingEmptyTitle": "Nog geen positiegegevens",
+      "rankingEmptyWaiting": "Posities verschijnen hier zodra een check bruikbare resultaten oplevert.",
+      "rankingEmptyFailed": "De eerste positiecheck is mislukt, dus er zijn geen resultaten om in deze weergave te tonen.",
+      "rankingEmptyRunDetails": "Checkdetails bekijken",
+      "rankingEmptyFailedRuns": "Mislukte runs bekijken",
+      "freshnessUnknown": "Actualiteitsdekking is onbekend.",
+      "freshCoverage": "Actueel bepaalde doelen: {count}.",
+      "invalidPreset": "Deze dashboardvoorinstelling is niet beschikbaar. Kies een beschikbare voorinstelling.",
+      "scopeNotMeasured": "Dit bereik is niet bepaald. Er is geen positiemetriek berekend.",
+      "widgetLoadOnSave": "Sla deze indeling op om de sectiegegevens te laden.",
+      "healthUnknown": "Checkstatus is niet beschikbaar. Dat betekent niet dat er geen checks zijn mislukt.",
+      "budgetUnknown": "Budgetstatus is onbekend. Deze weergave start geen betaalde checks.",
+      "preferenceUnavailable": "De opgeslagen dashboardindeling is niet beschikbaar in deze versie.",
+      "preferencePreserved": "Je opgeslagen indeling en concept blijven bewaard. Opslaan is geblokkeerd tot een compatibele huidige revisie is beoordeeld.",
+      "reloadPreference": "Opgeslagen indeling opnieuw laden",
+      "preferenceReloadFailed": "De opgeslagen indeling kon niet opnieuw worden geladen. Je concept blijft bewaard.",
+      "preferenceRevision": "Huidige indelingsrevisie: {revision}",
+      "unsavedDraft": "Niet-opgeslagen indelingsconcept. De opgeslagen indeling is niet gewijzigd.",
+      "viewDetails": "Over deze weergave",
+      "viewHelp": "Deze weergave toont opgeslagen resultaten. Er worden geen checks uitgevoerd.",
+      "viewHelpClose": "Sluiten"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minuut} other {# minuten}}",
+      "hours": "{count, plural, one {# uur} other {# uur}}",
+      "days": "{count, plural, one {# dag} other {# dagen}}",
+      "weeks": "{count, plural, one {# week} other {# weken}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Terug naar de app",
+        "description": "De positietracker kon dit verzoek niet afronden. Probeer het opnieuw, of ga terug naar de app terwijl deze route herstelt.",
+        "retry": "Opnieuw proberen",
+        "status": "500 - serverfout",
+        "title": "Fout in de positietracker"
+      },
+      "notFound": {
+        "backToApp": "Terug naar de app",
+        "description": "Deze pagina is mogelijk verplaatst, of heeft nooit bestaan.",
+        "status": "404 - niet gevonden",
+        "title": "Deze pagina is niet beschikbaar"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Het bestedingsbudget van de deployment is op.",
+      "budgetMissing": "Het bestedingsbudget van het project ontbreekt. Vraag de projecteigenaar een maandelijks budget in te stellen via Instellingen > Verbruik.",
+      "genericFallback": "De actie kon niet worden voltooid.",
+      "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
+      "serverComponentDigest": "De check is aan onze kant mislukt (ref {digest}). Probeer het zo meteen opnieuw.",
+      "staleDeployment": "bisibility is bijgewerkt terwijl deze pagina openstond. Vernieuw de app om verder te gaan. Niet-opgeslagen wijzigingen gaan verloren.",
+      "verificationFailed": "Verificatie mislukt. Probeer het opnieuw.",
+      "usageReconciliationRequired": "Het providerverbruik is niet volledig bevestigd. Beoordeel de verbruikshistorie en stem die af voordat je een nieuw betaald verzoek start."
+    },
+    "firstCheck": {
+      "action": "Eerste check uitvoeren",
+      "cancel": "Annuleren",
+      "confirm": "Bevestigen en uitvoeren",
+      "loading": "Rundetails laden...",
+      "manualRunDescription": "Deze handmatige run start nu checks, buiten de planning.",
+      "providerOrder": "Terugvalvolgorde van providers",
+      "providerOrderAriaLabel": "Terugvalvolgorde van SERP-providers",
+      "retry": "Opnieuw",
+      "starting": "Starten...",
+      "title": "Eerste check uitvoeren",
+      "unavailable": "Rundetails zijn niet beschikbaar.",
+      "errors": {
+        "checkInProgress": "Er loopt al een positiecheck voor dit zoekwoord.",
+        "keywordArchived": "Dit zoekwoord is niet meer beschikbaar voor een positiecheck.",
+        "loadPlan": "Rundetails konden niet worden geladen.",
+        "marketInactive": "Deze markt is inactief en kan geen positiechecks uitvoeren.",
+        "start": "De eerste positiecheck kon niet worden gestart."
+      },
+      "notices": {
+        "budgetExhausted": "Maandelijks budget voor positiechecks bereikt.",
+        "noneReady": "Er zijn geen zoekwoorden klaar voor een eerste check.",
+        "providerMissing": "Kies een gegevensbron voordat je checks uitvoert.",
+        "raiseBudget": "Budget verhogen",
+        "sampleProject": "Voorbeeldprojecten voeren geen echte checks uit.",
+        "reviewUsage": "Verbruik bekijken"
+      },
+      "scope": {
+        "allReady": "Alle beschikbare ({count, number})",
+        "budget": "Budget",
+        "depth": "Diepte",
+        "depthValue": "Top {value, number}",
+        "desktop": "Desktop",
+        "device": "Apparaat",
+        "engine": "Zoekmachine",
+        "google": "Google",
+        "firstKeyword": "Eerste zoekwoord",
+        "frequency": "Frequentie",
+        "location": "Locatie",
+        "mobile": "Mobiel",
+        "runAriaLabel": "Runbereik - {count, number} {count, plural, one {zoekwoord} other {zoekwoorden}} klaar",
+        "title": "Checkbereik",
+        "queueDetail": "Het eerste zoekwoord start direct; nog {count, number} {count, plural, one {zoekwoord komt in} other {zoekwoorden komen in}} de checkwachtrij."
+      },
+      "frequency": {
+        "custom_cron": "Aangepaste cron",
+        "daily": "Dagelijks",
+        "manual": "Handmatig",
+        "monthly": "Maandelijks",
+        "paused": "Gepauzeerd",
+        "weekly": "Wekelijks"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} van {cap}",
+        "budgetWithoutCap": "{spent} deze maand",
+        "estimated": "Geschatte kosten",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "De app kon deze pagina niet weergeven. Laad opnieuw om het nog eens te proberen.",
+      "retry": "App opnieuw laden",
+      "title": "Er is iets misgegaan"
+    },
+    "humanVerification": {
+      "ariaLabel": "Menselijke verificatie",
+      "complete": "Verificatie voltooid.",
+      "expired": "Verificatie verlopen. Voer deze opnieuw uit.",
+      "failed": "Verificatie mislukt. Probeer het opnieuw.",
+      "unavailable": "Menselijke verificatie is nu niet beschikbaar."
+    },
+    "language": {
+      "english": "Engels",
+      "label": "Taal"
+    },
+    "localMonitors": {
+      "title": "Lokale monitors",
+      "create": "Monitor aanmaken",
+      "edit": "Monitor bewerken",
+      "definition": "Monitorconfiguratie",
+      "subject": "Bedrijfslocatie",
+      "manageSubjects": "Bedrijfslocaties beheren",
+      "reviewIntegrations": "Providers bekijken",
+      "setupOnly": "Een monitor opslaan bewaart de configuratie. Dit start geen checks en brengt geen kosten in rekening.",
+      "noSubjects": "Voeg eerst een actieve bedrijfslocatie toe en kies die daarna expliciet.",
+      "moreSubjects": "Meer bedrijfslocaties",
+      "useCurrentIdentity": "Huidige locatie-identiteit gebruiken",
+      "keywords": "Zoekwoorden",
+      "searchKeywords": "Bestaande zoekwoorden zoeken",
+      "search": "Zoeken",
+      "selectedKeywords": "{count} geselecteerd (maximaal 20)",
+      "noKeywords": "Geen zoekwoorden op deze pagina. Probeer een andere zoekopdracht.",
+      "moreKeywords": "Meer zoekwoorden",
+      "targetCount": "{count} combinaties van zoekwoord en punt (maximaal 100)",
+      "validation": "Controleer de naam, de locatie, de zoekwoorden, de coördinaten, de ondersteunde taal, het besturingssysteem, de kaartzoom en het maximum van 100 doelen.",
+      "save": "Configuratie opslaan",
+      "saving": "Opslaan…",
+      "cancel": "Annuleren",
+      "status": "Status",
+      "points": "Punten",
+      "revision": "Revisie",
+      "visibility": "Weergave van monitors",
+      "activeOnly": "Actieve monitors",
+      "includingArchived": "Gearchiveerde monitors tonen",
+      "moreMonitors": "Meer monitors",
+      "empty": "Nog geen monitors. Maak er een aan op basis van een bestaande bedrijfslocatie.",
+      "readOnly": "Je kunt deze configuratie bekijken. Een projectbewerker kan deze wijzigen.",
+      "readError": "De opgeslagen gegevens konden niet worden geladen. Probeer het opnieuw.",
+      "back": "Terug naar monitors",
+      "archive": "Archiveren",
+      "archiveConfirm": "Deze monitor archiveren? De configuratie en de historie blijven bewaard.",
+      "confirmArchive": "Archiveren bevestigen",
+      "mode": "Opgeslagen planningsintentie",
+      "launchUnavailable": "Checks uitvoeren vanuit deze monitor is nog niet beschikbaar. Controleer de providers op beschikbaarheid.",
+      "configuredPoints": "Geconfigureerde punten",
+      "pointHelp": "Dit zijn de opgeslagen steekproefcoördinaten. Resultaten zijn niet beschikbaar tot een run expliciet aan deze monitorrevisie is gekoppeld.",
+      "point": "Punt",
+      "row": "Rij",
+      "column": "Kolom",
+      "result": "Vastgelegd resultaat",
+      "resultUnavailable": "Niet beschikbaar",
+      "definitionHistory": "Configuratiehistorie",
+      "revisionNumber": "Revisie {revision}",
+      "showHistory": "Opgeslagen revisies tonen",
+      "moreHistory": "Eerdere revisies",
+      "axesHelp": "Kies een besturingssysteem en kaartzoom voor Maps. Als je gewijzigde opties opslaat, wordt er een revisie aangemaakt; controleer de kosten en bevestig opnieuw voordat je checks uitvoert.",
+      "fields": {
+        "name": "Naam",
+        "latitude": "Breedtegraad middelpunt",
+        "longitude": "Lengtegraad middelpunt",
+        "language": "Taalcode voor zoeken",
+        "spacing": "Puntafstand (meter)",
+        "cutoff": "Maximaal aantal resultaten per punt",
+        "surface": "Zoekomgeving",
+        "device": "Apparaat",
+        "grid": "Rastergrootte",
+        "subjectReference": "Referentie van bedrijfslocatie",
+        "identityRevision": "Revisie van locatie-identiteit",
+        "engine": "Zoekmachine",
+        "resultKind": "Resultaattype",
+        "rankScale": "Positieschaal",
+        "operatingSystem": "Besturingssysteem",
+        "zoom": "Kaartzoom",
+        "calendarReference": "Kalenderreferentie",
+        "calendarEpoch": "Kalenderversie",
+        "frequency": "Frequentie",
+        "cron": "Cron-expressie",
+        "timeOfDay": "Tijdstip",
+        "timezone": "Tijdzone van de kalender",
+        "jitter": "Spreiding in de planning",
+        "configuredDepth": "Geconfigureerde kalenderdiepte",
+        "providerPolicy": "Geconfigureerd providerbeleid",
+        "retainedGrid": "7 × 7 (bewaarde historie)",
+        "gridPilotHelp": "De pilot ondersteunt rasters van 1 × 1, 3 × 3 en 5 × 5. Grotere rasters vereisen aparte goedkeuring van bereik en budget."
+      },
+      "surfaces": {
+        "maps": "Maps-resultaten",
+        "local_finder": "Local Finder-resultaten"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobiel",
+        "unknown": "Onbekend apparaat"
+      },
+      "states": {
+        "active": "Actief",
+        "archived": "Gearchiveerd"
+      },
+      "modes": {
+        "archived": "Gearchiveerde planning",
+        "manual": "Handmatig",
+        "paused": "Gepauzeerd",
+        "scheduled": "Geplande uitvoering",
+        "unknown": "Onbekend"
+      },
+      "readiness": {
+        "archived": "Deze monitor is gearchiveerd.",
+        "subject_changed": "De bedrijfslocatie is gewijzigd. Beoordeel dit en sla een nieuwe revisie op.",
+        "keyword_changed": "Een geselecteerd zoekwoord is gewijzigd of niet beschikbaar. Controleer de selectie.",
+        "manual": "Er is geen terugkerende uitvoering ingeschakeld.",
+        "paused": "De opgeslagen planningsintentie is gepauzeerd.",
+        "schedule_archived": "De opgeslagen planning is gearchiveerd. Handmatige checks gebruiken deze monitor nog wel.",
+        "definition_changed": "De planning verwijst naar een eerdere configuratie.",
+        "calendar_changed": "De kalender is gewijzigd of niet beschikbaar. Beoordeel deze voordat je inplant."
+      },
+      "errors": {
+        "conflict": "De opgeslagen configuratie is gewijzigd. Laad deze opnieuw en controleer de instellingen voordat je opnieuw opslaat.",
+        "invalid": "Sommige configuratievelden zijn ongeldig. Controleer het formulier.",
+        "forbidden": "Je hebt geen toestemming meer om dit project te wijzigen.",
+        "unavailable": "De gevraagde locatie of monitor is niet beschikbaar. Laad opnieuw en probeer het nog eens."
+      },
+      "reload": "Huidige configuratie opnieuw laden",
+      "capturedScope": "Opgeslagen meetbereik",
+      "capturedCalendar": "Opgeslagen kalender",
+      "noSavedCalendar": "Er is geen kalender opgeslagen voor deze intentie.",
+      "unrestricted": "Onbeperkt",
+      "notSet": "Niet ingesteld",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Maps-vermelding",
+        "listing": "Local Finder-vermelding"
+      },
+      "rankScales": {
+        "pack_slot": "Local pack-slot",
+        "maps_organic": "Organische positie in Maps",
+        "finder_organic": "Organische positie in Local Finder",
+        "finder_group": "Local Finder-vermeldingsgroep (inclusief advertentieslots)"
+      },
+      "frequencies": {
+        "daily": "Dagelijks",
+        "weekly": "Wekelijks",
+        "monthly": "Maandelijks",
+        "custom_cron": "Aangepaste cron"
+      },
+      "manual": {
+        "title": "Deze monitor uitvoeren",
+        "help": "Kies een verbinding, beoordeel het volledige aantal taken en de providerkosten, en bevestig daarna. Dit paneel openen of de opgeslagen status vernieuwen neemt geen contact op met de provider.",
+        "connection": "Providerverbinding",
+        "chooseConnection": "Verbinding kiezen",
+        "noConnection": "Koppel een ondersteunde provider in Providers om deze monitor uit te voeren.",
+        "preview": "Run controleren",
+        "consent": "Providerkosten bevestigen",
+        "taskCount": "Deze run verstuurt taken voor combinaties van zoekwoorden en meetpunten. Aantal taken: {count}.",
+        "expires": "Prijsopgave verloopt: {time}",
+        "consentHelp": "Bevestiging machtigt alleen deze run. Er wordt geen planning ingeschakeld.",
+        "confirmLaunch": "Bevestigen en uitvoeren",
+        "refreshRecorded": "Opgeslagen status vernieuwen",
+        "noRun": "Nog geen opgeslagen run.",
+        "recordedRun": "Laatste opgeslagen run",
+        "progress": "{complete} van {total} taken voltooid",
+        "receiptHelp": "Onbekende acceptatie blijft openstaan. Vernieuwen verstuurt nooit een taak opnieuw en haalt geen providerresultaten op.",
+        "keyword": "Zoekwoord",
+        "point": "Punt",
+        "coordinate": "Coördinaten",
+        "status": "Opgeslagen status",
+        "pointNumber": "Punt {number}",
+        "unknown": "Onbekend",
+        "nativeCents": "Amerikaanse centen",
+        "errors": {
+          "forbidden": "Je kunt deze monitor niet starten.",
+          "invalid": "Controleer de geselecteerde runinstellingen.",
+          "conflict": "De monitor of de verbinding is gewijzigd. Beoordeel een nieuwe run.",
+          "expired": "De prijsopgave is verlopen. Controleer een nieuwe run.",
+          "unavailable": "Deze run is nu niet beschikbaar. Vernieuw de opgeslagen status voordat je het opnieuw probeert."
+        },
+        "unavailable": {
+          "capability_unregistered": "Deze mogelijkheid voor lokaal zoeken is niet geregistreerd. Kies een ondersteunde configuratie.",
+          "connection_unavailable": "Deze verbinding is niet beschikbaar. Controleer deze in Providers.",
+          "unsupported": "De provider ondersteunt deze monitorconfiguratie niet. Pas de zoekinstellingen aan.",
+          "pricing_unavailable": "De volledige providerkosten zijn onbekend. Een betaalde run kan niet starten.",
+          "worker_unavailable": "De uitvoeringsworker is uitgeschakeld. Schakel de worker in voordat je een run in de wachtrij zet."
+        },
+        "states": {
+          "awaiting_dispatch": "Wacht op start",
+          "cancelled": "Geannuleerd",
+          "needs_provider_evidence": "Acceptatie door de provider is onbekend",
+          "pending_reconciliation": "Bewijs moet worden beoordeeld",
+          "accounting_pending": "Providerkosten worden bevestigd",
+          "awaiting_collection": "Geaccepteerd; resultaten volgen",
+          "owner_release_pending": "Opgeslagen resultaat wordt afgerond",
+          "complete": "Voltooid",
+          "unavailable": "Niet beschikbaar"
+        },
+        "queue": {
+          "queued": "Run staat in de wachtrij. De worker controleert het goedgekeurde bereik en de prijs opnieuw voordat de run start.",
+          "running": "De worker verwerkt deze run.",
+          "blocked": "Deze run vereist controle. Opgeslagen resultaten en openstaande kosten blijven bewaard.",
+          "complete": "De worker heeft deze run afgerond."
+        },
+        "loadingRecorded": "Opgeslagen status laden…",
+        "activationRequired": "Activeer een betaald plan om deze actie uit te voeren."
+      },
+      "recurring": {
+        "title": "Terugkerende lokale metingen",
+        "loading": "Opgeslagen planning laden…",
+        "unavailable": "De planning kon niet worden beoordeeld. Laad opnieuw en controleer de toegang, bronwijzigingen of de workerconfiguratie.",
+        "disabled": "Automatische lokale uitvoering is uitgeschakeld op deze deployment. Een beheerder moet de bestaande worker expliciet inschakelen vóór goedkeuring. Opgeslagen runs blijven leesbaar.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Bestaande kalender kiezen",
+        "projectTimezone": "Projecttijdzone",
+        "connection": "Verbinding met eigen sleutel",
+        "chooseConnection": "Verbinding kiezen",
+        "perOccurrence": "Maximum per meting (USD)",
+        "total": "Totaal uitgifteplafond (USD)",
+        "maximumOccurrences": "Maximaal aantal metingen",
+        "validUntil": "Einde van de goedkeuring (je lokale tijd)",
+        "invalid": "Controleer de verplichte velden en limieten.",
+        "policy": "Keur dit exacte raster en deze kalender goed. Elke geplande meting krijgt een nieuwe prijsopgave onder de vastgelegde prijsversie en het plafond. Volledig gemiste intervallen worden overgeslagen; werk met onbekende acceptatie voorkomt dubbele afname. Afgegeven prijsopgaven tellen conservatief mee voor het totaalplafond, ook als er geen taak wordt verstuurd.",
+        "review": "Terugkerende goedkeuring beoordelen",
+        "next": "Volgende geconfigureerde uitvoering",
+        "validThrough": "Goedkeuring eindigt",
+        "issuedCeiling": "Machtiging voor afgegeven prijsopgaven",
+        "status": "Opgeslagen status",
+        "noApproval": "Er is geen betaalde terugkerende goedkeuring actief voor deze planningsintentie.",
+        "tooManyChoices": "Er zijn te veel keuzes voor dit formulier. Beperk of archiveer kalenders of verbindingen voordat je dit controleert.",
+        "pause": "Toekomstige metingen pauzeren",
+        "reviewNotice": "Deze bevestiging geeft toestemming voor toekomstige metingen tot de gekozen einddatum en limieten. Er wordt nu geen verzoek aan de provider verstuurd.",
+        "capturedCalendar": "Kalender: {frequency}, {timezone}",
+        "quoted": "Huidige exacte prijsopgave",
+        "approve": "Terugkerende metingen goedkeuren",
+        "cancel": "Annuleren",
+        "states": {
+          "active": "Actieve machtiging",
+          "blocked": "Geblokkeerd; opnieuw beoordelen",
+          "finished": "Machtiging afgerond"
+        },
+        "frequencies": {
+          "daily": "dagelijks",
+          "weekly": "wekelijks",
+          "monthly": "maandelijks",
+          "custom_cron": "aangepaste kalender"
+        },
+        "activationRequired": "Activeer een betaald plan om deze actie uit te voeren."
+      },
+      "results": {
+        "title": "Runresultaten",
+        "history": "Runhistorie",
+        "rank": "Gekwalificeerde bedrijfspositie",
+        "unknown": "Onbekend",
+        "evidence": "Bewijs",
+        "freshness": "Actualiteit",
+        "observedAt": "Waargenomen om",
+        "receipt": "Ontvangststatus",
+        "points": "Gemeten punten",
+        "grid": "Bemonsterd puntenraster",
+        "business": "Bedrijf",
+        "nativeGroup": "Groepspositie bij de provider",
+        "nativeAbsolute": "Absolute positie bij de provider",
+        "promotion": "Promotie",
+        "identityMatch": "Identiteitsmatch",
+        "pointEvidence": "Bewaarde puntvermeldingen",
+        "scope": "Vastgelegd bereik",
+        "reason": "Kwaliteitsreden",
+        "none": "Geen",
+        "observedRank": "Waargenomen positie vóór bereikskwalificatie",
+        "loading": "Bewaard bewijs laden…",
+        "seedHelp": "Coördinaten zijn door de provider bevestigde startpunten van de zoekopdracht, geen bewijs van de exacte locatie van de waarnemer. Ontbrekende bevestiging blijft onbekend.",
+        "unavailable": "Deze opgeslagen run is niet beschikbaar voor het geselecteerde project, de monitor of het tijdstip.",
+        "empty": "Nog geen opgeslagen runs. Een run vereist een expliciete voorvertoning en kostenbevestiging.",
+        "asOf": "Rapport per",
+        "accountingHelp": "Bewijs is geselecteerd op het rapporttijdstip. Ontvangst- en boekingsstatus tonen de huidige stand.",
+        "topN": "Waargenomen Top {n}",
+        "observedCoverage": "Waargenomen dekking",
+        "dataCoverage": "Actuele datadekking",
+        "bounds": "Steekproefgrenzen",
+        "comparisonHelp": "Actualiteit gebruikt het huidige projectbeleid en de oorspronkelijke opgeslagen monitorintentie. Vergelijken vereist compatibele vastgelegde bereiken.",
+        "exportCsv": "Local CSV v1 exporteren",
+        "exportJson": "Local JSON v1 exporteren",
+        "pointHistory": "Punthistorie",
+        "pointHistoryHelp": "Opgeslagen pogingen voor exact dit punt, zoekwoord, deze identiteit en dit beleid in het gekozen interval. Een gewijzigd bereik start een aparte historie.",
+        "pointHistoryMore": "Eerdere pogingen laden",
+        "evidenceStates": {
+          "positive": "Bevestigde gevonden positie",
+          "known_absent": "Aantoonbaar afwezig",
+          "unknown": "Onbekend",
+          "unsupported": "Niet ondersteund",
+          "not_observed": "Niet waargenomen"
+        },
+        "freshnessStates": {
+          "fresh": "Actueel",
+          "stale": "Verouderd",
+          "unknown": "Onbekend"
+        },
+        "matchStates": {
+          "confirmed": "Bevestigd",
+          "candidate": "Kandidaat",
+          "rejected": "Afgewezen",
+          "unavailable": "Niet beschikbaar"
+        },
+        "promotionStates": {
+          "organic": "Organisch",
+          "promoted": "Gepromoot",
+          "unknown": "Onbekend"
+        },
+        "reasonStates": {
+          "not_completed": "Niet voltooid",
+          "unsupported": "Niet-ondersteund bereik",
+          "missing_scope": "Bewijs van bereik ontbreekt",
+          "scope_mismatch": "Bereik wijkt af",
+          "missing_normalization": "Normalisatiebewijs ontbreekt",
+          "invalid_position": "Ongeldige positie bij de provider",
+          "insufficient_depth": "Vastlegdiepte te klein",
+          "current_scope_unavailable": "Huidig bereik niet beschikbaar",
+          "unproven_absence": "Afwezigheid niet aangetoond",
+          "future_observation": "Toekomstige waarneming",
+          "missing_observation_time": "Waarnemingstijd ontbreekt"
+        },
+        "historyWindow": "Historieperiode",
+        "allHistory": "Alle bewaarde historie",
+        "historyDays": "Afgelopen {days} dagen",
+        "customHistory": "Aangepast interval",
+        "historyWindowHelp": "Periodes eindigen op het opgeslagen rapporttijdstip en gebruiken verstreken dagen van 24 uur. Datums gebruiken je rapporttijdzone. Historie bekijken voert geen scan uit.",
+        "historyBounds": "Van {from} tot {to}",
+        "historyCount": "{count, plural, one {# opgeslagen run in dit interval} other {# opgeslagen runs in dit interval}}",
+        "matcherVersionMixed": "Deze scan gebruikt verschillende matchingregels. Resultaten per punt blijven beschikbaar; de gecombineerde positiewaarde is niet beschikbaar."
+      },
+      "retry": {
+        "title": "Geselecteerde mislukte punten opnieuw proberen",
+        "help": "Kies alleen oorspronkelijke taken die aantoonbaar zijn afgewezen of nooit zijn verstuurd. Dit is een nieuwe betaalde run met een nieuwe prijsopgave. Geaccepteerde of niet-afgehandelde taken moeten het ophalen of afstemmen afronden binnen hun oorspronkelijke run.",
+        "parentCount": "Oorspronkelijke run: {count} doelen.",
+        "childScope": "Geselecteerde nieuwe poging: {selected} van {parent} oorspronkelijke doelen. De dekking beschrijft alleen deze selectie.",
+        "selection": "Oorspronkelijke punten",
+        "point": "Punt {point}",
+        "confirm": "Betaalde nieuwe poging voor selectie bevestigen",
+        "queued": "Nieuwe poging in de wachtrij: {id}",
+        "reasons": {
+          "eligible_rejected": "Aantoonbaar afgewezen",
+          "eligible_unsent": "Aantoonbaar nooit verstuurd",
+          "accepted_original": "Geaccepteerd: oorspronkelijke taak ophalen",
+          "unknown_acceptance": "Acceptatie openstaand: oorspronkelijke taak afstemmen",
+          "in_progress": "Oorspronkelijke taak is bezig",
+          "accounting_pending": "Boeking is in behandeling",
+          "reconciliation_pending": "Afstemming is in behandeling",
+          "owner_retained": "Oorspronkelijke eigenaar blijft behouden",
+          "proof_unavailable": "Eindbewijs van de provider is niet beschikbaar"
+        }
+      },
+      "center": {
+        "title": "Meetmiddelpunt",
+        "help": "Kies een opgeslagen locatie om de coördinaten over te nemen. Het bijgehouden bedrijf blijft hetzelfde.",
+        "choose": "Opgeslagen locatie kiezen",
+        "search": "Naam of adres zoeken",
+        "missingCoordinates": "Geen opgeslagen coördinaten",
+        "empty": "Nog geen opgeslagen coördinaten. Voeg ze toe aan een bedrijfslocatie of vul ze hieronder in.",
+        "manual": "Geavanceerd: coördinaten invoeren",
+        "previewEmpty": "Kies een middelpunt om de meetpunten te bekijken.",
+        "preview": "{count, plural, one {# gepland punt} other {# geplande punten}}",
+        "previewSpacing": "Puntafstand: {metres} m",
+        "previewHelp": "Puntindeling, noorden boven. Er zijn nog geen resultaten gemeten.",
+        "showPoints": "Puntcoördinaten bekijken",
+        "previewInvalid": "Deze instellingen leveren geen raster op. Controleer de coördinaten en de puntafstand."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Kies een markt",
+      "paused": "Gepauzeerd",
+      "add": "{count, plural, one {Markt} other {# markten}} toevoegen",
+      "addMarkets": "Markten toevoegen",
+      "allLanguages": "Alle talen",
+      "cancel": "Annuleren",
+      "catalog": "Catalogus",
+      "desktop": "Desktop",
+      "estimateProviderCost": "Providerkosten schatten",
+      "languages": "Talen",
+      "location": "Locatie",
+      "locationCity": "Stad",
+      "locationClearSearch": "Locatiezoekopdracht wissen",
+      "locationCountries": "Landen",
+      "locationNoMatching": "Geen overeenkomende locaties. Probeer een andere naam of selecteer het land.",
+      "locationRegion": "Regio",
+      "locationRegionsAndCities": "Regio’s en steden",
+      "locationSearching": "Locaties zoeken...",
+      "markets": "Markten",
+      "mobile": "Mobiel",
+      "moreLanguages": "Meer talen",
+      "newMarket": "Nieuwe markt",
+      "noMatchingLanguages": "Geen enkele ondersteunde taal komt overeen met die zoekopdracht.",
+      "noVolume": "geen zoekvolume/KD",
+      "researchUnavailable": "{language}: geen zoekvolume of moeilijkheidsgegevens voor deze markt - posities worden gewoon bijgehouden.",
+      "searchAllLanguages": "Alle ondersteunde talen doorzoeken",
+      "searchMarkets": "Markten zoeken...",
+      "searchMoreLanguages": "Meer talen zoeken",
+      "selected": "{count, plural, one {# markt geselecteerd} other {# markten geselecteerd}}",
+      "suggestedLanguages": "Voorgestelde talen",
+      "suggestedOnly": "Alleen voorgesteld",
+      "tracked": "Bijgehouden",
+      "trackedMarkets": "Bijgehouden markten"
+    },
+    "measurementHelp": {
+      "explain": "Uitleg: {title}",
+      "close": "Sluiten",
+      "glossary": "Volledige uitleg: {title}",
+      "unknownVersion": "Gedetailleerde definitie is niet beschikbaar voor deze versie.",
+      "neutralDefinition": "Dit rapport identificeert een meting, maar de gedetailleerde definitie is niet beschikbaar.",
+      "contextLoading": "De rapportcontext wordt geladen. De definitie blijft beschikbaar.",
+      "contextError": "De rapportcontext is niet beschikbaar. Dat betekent niet dat het resultaat nul is.",
+      "unknownValue": "Onbekend",
+      "counts": {
+        "expected": "Verwachte doelen",
+        "measured": "Vastgestelde waargenomen doelen",
+        "ranked": "Gerangschikte doelen",
+        "knownAbsent": "Bevestigd afwezig",
+        "unknown": "Onbekende resultaten",
+        "neverChecked": "Nooit waargenomen",
+        "failed": "Mislukte pogingen",
+        "stale": "Verouderde waarnemingen",
+        "unsupported": "Niet ondersteund",
+        "freshDeterminate": "Actuele vastgestelde doelen",
+        "comparable": "Vergelijkbare gekoppelde doelen",
+        "metricEligible": "Doelen die meetellen voor de statistiek",
+        "unknownFreshness": "Doelen met onbekende actualiteit"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organische zichtbaarheid",
+          "versions": {
+            "v1": {
+              "definition": "Een index met versiebeheer van organische resultaten in de eerste 20 posities.",
+              "interpretation": "Lees de index samen met de waargenomen dekking, de actuele vastgestelde aantallen en de vergelijkbare doelen.",
+              "limitation": "Dit is geen verkeer of leads. Onbekende resultaten zijn geen bevestigde afwezigheid; alleen een verandering in de dekking bewijst geen verbetering."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organisch top-10-percentage",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Het aandeel in aanmerking komende vastgestelde doelen dat bevestigd in de organische top 10 staat.",
+              "interpretation": "Lees het percentage naast de verwachte, gemeten en gerangschikte aantallen in hetzelfde bereik.",
+              "limitation": "Onbekende doelen zijn niet gerangschikt of afwezig. Hetzelfde percentage kan een andere dekking beschrijven; vergelijken vereist een vergelijkbare groep."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organische positie",
+          "versions": {
+            "help-v1": {
+              "definition": "De bevestigde positie van een organische link op de aangegeven positieschaal.",
+              "interpretation": "Vergelijk posities alleen binnen een compatibel zoekbereik en een compatibele methodiek.",
+              "limitation": "Een bedrijfspositie, een Maps-vermelding of de aanwezigheid van een zoekfunctie is geen organische positie. Onbekende of afwezige resultaten hebben geen fictieve positie."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Aanwezigheid van een zoekfunctie",
+          "versions": {
+            "help-v1": {
+              "definition": "Of een blok in de zoekresultaten is waargenomen, zoals lokale Google-resultaten: bedrijven met een kaart in de gewone Google-resultaten.",
+              "interpretation": "Een zichtbaar blok en een bevestigd doel in dat blok zijn aparte waarnemingen.",
+              "limitation": "Geen waargenomen blok, geen bevestigd bedrijf, een onbekende identiteit en een niet-ondersteunde meting betekenen elk iets anders."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokale Google-resultaten",
+          "versions": {
+            "help-v1": {
+              "definition": "Bedrijven met een kaart in de gewone Google-resultaten; een bedrijfsslot verwijst naar de expliciet bevestigde vestiging.",
+              "interpretation": "De stabiele identiteit van de vestiging en het oorspronkelijke blok, de pagina en het slot identificeren de waarneming.",
+              "limitation": "Een gedeeld domein of een vergelijkbare naam is alleen een kandidaat. Gepromote resultaten en resultaten met onbekende promotiestatus tellen niet mee als organisch resultaat; Maps en Local Finder gebruiken aparte schalen."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-positie",
+          "versions": {
+            "help-v1": {
+              "definition": "De bevestigde positie van de vermelding in Google Maps, op een eigen positieschaal.",
+              "interpretation": "Houd Maps-waarnemingen apart van gewone Google-resultaten en van Local Finder.",
+              "limitation": "Deze uitleg betekent niet dat Maps-meting beschikbaar is. Een niet-ondersteunde meting is geen ontbrekend bedrijf of positie nul."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder-positie",
+          "versions": {
+            "help-v1": {
+              "definition": "De bevestigde positie van de vermelding in de uitgebreide weergave van lokale resultaten van Google, op een eigen schaal.",
+              "interpretation": "Houd Local Finder-waarnemingen apart van bedrijfsslots in gewone resultaten en van Maps.",
+              "limitation": "Deze uitleg schakelt Local Finder-meting niet in. Onbekende of niet-ondersteunde waarnemingen bewijzen geen afwezigheid."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Gemiddelde behaalde positie",
+          "versions": {
+            "help-v1": {
+              "definition": "Gemiddelde positie van doelen met een bevestigde gevonden positie, in één compatibel bereik en op één positieschaal.",
+              "interpretation": "Lees het aantal gerangschikte doelen en de dekking naast het gemiddelde.",
+              "limitation": "Afwezige en onbekende doelen krijgen geen positie 0 of 101. Alleen het wegvallen van waarnemingen bewijst geen verbetering."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Waarnemingstijd",
+          "versions": {
+            "help-v1": {
+              "definition": "Het moment waarop het zoekresultaat is waargenomen, niet het moment waarop het rapport of de cache is gelezen.",
+              "interpretation": "Het gevraagde tijdstip, het vastgelegde tijdstip, de waarnemingstijd en het peiltijdstip van het rapport hebben verschillende betekenissen.",
+              "limitation": "Een resultaat uit de cache lezen levert geen nieuwe waarneming op en maakt oude gegevens niet actueel. Ontbrekende historische tijdstempels blijven onbekend."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datakwaliteit en dekking",
+          "versions": {
+            "help-v1": {
+              "definition": "Waargenomen dekking beschrijft vastgestelde bewaarde waarnemingen; actuele dekking vereist daarnaast een expliciet actualiteitsbeleid.",
+              "interpretation": "Lees de verwachte, waargenomen, actueel bepaalde, onbekende en vergelijkbare aantallen apart. Het vergelijkbare aantal beschrijft gekoppelde doelen, niet de dekking.",
+              "limitation": "Onbekende actualiteit is niet actueel. Een mislukte poging kan samengaan met een bewaarde geslaagde waarneming; kwaliteitsaantallen sluiten elkaar niet noodzakelijk uit."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Vergelijkbare verandering",
+          "versions": {
+            "help-v1": {
+              "definition": "Een verandering tussen waarnemingen met compatibel bereik, compatibele methodiek, identiteit en bewijs.",
+              "interpretation": "Lees het gekoppelde vergelijkbare aantal en de oorspronkelijke waarnemingsdatums. Een verandering in procentpunten verschilt van een relatieve procentuele verandering.",
+              "limitation": "Een ontbrekende basislijn, een gewijzigd bereik, instroom, uitstroom of hernieuwde instroom is geen gewone numerieke beweging. Alleen een wijziging in de samenstelling bewijst geen verbetering."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Waargenomen en gewenste URL",
+          "versions": {
+            "help-v1": {
+              "definition": "De waargenomen URL is de pagina die bij die waarneming echt is gevonden; de gewenste URL is het ingestelde doel.",
+              "interpretation": "Gebruik de waargenomen URL van elke historische check bij het lezen van het resultaat.",
+              "limitation": "De URL van vandaag of de gewenste URL kan een ontbrekende historische waargenomen URL niet vervangen. Ontbrekend bewijs blijft niet beschikbaar."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Providerverbruik en kosten",
+          "versions": {
+            "help-v1": {
+              "definition": "Een raming vóór de uitvoering staat los van bevestigd providerverbruik of bevestigde kosten na afrekening.",
+              "interpretation": "Lees bedragen in hun eigen eenheid. Providerkosten, klantkosten en applicatiecredits zijn aparte grootheden.",
+              "limitation": "Zoekquotum is geen USD. Onbekende kosten zijn niet nul. Een gecachete uitlezing is geen nieuw betaald verzoek. De help haalt geen actuele prijzen op en voert geen positiechecks uit."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Resultaatdiepte",
+          "versions": {
+            "help-v1": {
+              "definition": "De gevraagde resultaathorizon verschilt van de horizon die de waarneming als volledig aantoont.",
+              "interpretation": "Interpreteer een ontbrekend doel aan de hand van het waargenomen bereik, de resultaatsoort, de positieschaal en het bewijs van volledigheid.",
+              "limitation": "Alleen de gevraagde diepte bewijst geen afwezigheid. Onbekende volledigheid blijft onbekend. Organische volledigheid bewijst de volledigheid van het lokale blok niet."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Zoeklocatie",
+          "versions": {
+            "help-v1": {
+              "definition": "Waar de zoekopdracht wordt gesimuleerd. Dit verschilt van het bedrijfsadres of de identiteit van de vestiging.",
+              "interpretation": "Lees het geconfigureerde en het effectieve zoekbereik wanneer een provider een locatie vervangt.",
+              "limitation": "Eén waarneming in een stad dekt niet elk punt in die stad. Een terugval naar landniveau is geen bewijs voor de gevraagde stad."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Planning en vernieuwen",
+          "versions": {
+            "help-v1": {
+              "definition": "De planning vraagt nieuwe waarnemingen aan. De weergave vernieuwen leest opgeslagen rapportgegevens.",
+              "interpretation": "Lees het oorspronkelijke tijdstip van de waarneming en het expliciete actualiteitsbeleid los van het moment waarop de weergave is vernieuwd.",
+              "limitation": "Help openen of een widget lezen start geen positiecheck bij de provider, wijzigt de planning niet en maakt van een gecachte waarneming geen nieuwe."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organische zichtbaarheid",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Een index van organische resultaten op de eerste 20 posities, bijgehouden per versie.",
+              "interpretation": "Lees de index samen met de waargenomen dekking, de actuele vastgestelde aantallen en de vergelijkbare doelen.",
+              "limitation": "Dit is geen verkeer of leads. Onbekende resultaten zijn geen bevestigde afwezigheid. Alleen een andere dekking bewijst geen verbetering."
+            },
+            "visibility-top20-v2": {
+              "definition": "Volumegewogen positiesterkte in de top 20 van Google.",
+              "interpretation": "100% betekent dat elk gemeten zoekwoord op de eerste positie staat. Bevestigde posities uit Top 10-positiechecks tellen ook mee.",
+              "limitation": "Ontbrekende resultaten blijven onbekend, tenzij de dekking afwezigheid tot en met positie 20 aantoont. Controleer de dekking naast deze score."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of voice van de concurrent",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Het aandeel van het geselecteerde domein in de volumegewogen lineaire Top 10-scores van de geselecteerde domeinen.",
+              "interpretation": "Alle domeinen gebruiken dezelfde gekwalificeerde zoekwoordgroep en dezelfde wegingen. Lees de waargenomen dekking en de actuele dekking naast het percentage.",
+              "limitation": "Dit is een relatieve index van geselecteerde domeinen, geen marktaandeel, verkeer of leads. Onbekende en verouderde waarnemingen worden uitgesloten. Bij een totaalscore van nul is er geen percentage. Versie 2 wijzigt de oude verwerking van ontbrekende zoekvolumes en onvolledige waarnemingen."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Meetinstellingen",
+      "displayHelp": "Deze weergave bewerken, lezen of verbergen start geen meting en wijzigt geen planning.",
+      "readOnly": "Je kunt de instellingen bekijken. Wijzigingen aan meting en planning zijn niet beschikbaar.",
+      "manualOnly": "Alleen handmatige metingen. Hier wordt geen planning gemaakt.",
+      "enabled": "Ingeschakeld",
+      "paused": "Gepauzeerd",
+      "unavailable": "Niet-beschikbare optie",
+      "invalidSettings": "Controleer de gemarkeerde instellingen. Gebruik een ondersteunde tijd, tijdzone en kalenderkeuze, en een jitter van 0 tot 120 minuten.",
+      "preview": "Prijsopgave controleren",
+      "cancel": "Annuleren",
+      "selectionChanged": "Het geselecteerde bereik is gewijzigd. Sluit deze bedieningselementen en open ze opnieuw.",
+      "quoteReview": "Controle van prijsopgave en bereik",
+      "scopeReview": "Geconfigureerd en effectief bereik",
+      "configured": "Geconfigureerd bereik",
+      "effective": "Effectief bereik",
+      "effectiveUnknown": "Het effectieve bereik is onbekend. Het geconfigureerde bereik bewijst de geolocatie van de provider niet.",
+      "geoHelp": "Een stad of punt kiest één zoekbereik, niet de dekking van het hele gebied. Het vestigingsadres en de zoeklocatie staan los van elkaar.",
+      "counts": "Zoekwoorden: {keywords}; doelen: {targets}; in aanmerking komende doelen: {eligible}.",
+      "overlaps": "Andere actieve runs met overlap op deze selectie: {count}.",
+      "manualEstimate": "Geschat verbruik voor één handmatige run",
+      "amountUnknown": "Onbekend bedrag",
+      "estimateHelp": "Dit zijn ramingen in de eigen eenheid van elke provider, geen bevestigd verbruik. Gedeeltelijke bedragen dekken alleen bekende doelen. Onbekend is nooit nul. Valuta en eenheden worden niet samengevoegd.",
+      "scheduleForecast": "Planningsprognose",
+      "calendarWindow": "Geplande momenten van {start} tot {end} ({timezone}): {count}, aangeleverd door de serverkalender.",
+      "nextRun": "Volgend gepland moment: {time} ({timezone}).",
+      "nextRunUnknown": "Er is geen volgend moment vastgesteld.",
+      "noScheduleForecast": "Er is geen planningsprognose beschikbaar.",
+      "quoteMetadata": "Mogelijkheid {capability}; tarief {rate}; prijsopgave verloopt {expiry}.",
+      "budgetRecheck": "Budget- en uitvoeringscontroles worden bij de start herhaald. Een prijsopgave is geen reservering en geen definitieve afrekening.",
+      "scheduleDraft": "Toekomstige planning",
+      "scheduleHelp": "Dit concept bewerken laat de huidige planning ongewijzigd. Opslaan wijzigt toekomstige momenten en start nooit meteen een scan.",
+      "manualLaunch": "Handmatige meting starten",
+      "manualConsent": "Ik heb dit exacte bereik en de raming in de eigen eenheid gecontroleerd en vraag één handmatige run aan.",
+      "launch": "Handmatige run aanvragen",
+      "saveSchedule": "Planningsintentie opslaan",
+      "scheduleConsent": "Ik heb de kalender en de ramingen gecontroleerd en pas deze wijziging toe op toekomstige momenten.",
+      "saveScheduleButton": "Toekomstige planning opslaan",
+      "recoverLaunch": "Dezelfde startintentie herstellen",
+      "recoverSchedule": "Dezelfde planningswijziging herstellen",
+      "actionFailed": "De actie kon niet worden bevestigd. Je concept blijft bewaard.",
+      "revisionConflict": "Revisie van de instellingen gewijzigd: concept {base}, huidig {current}.",
+      "reviewConflictHelp": "Vergelijk de huidige instellingen met je concept. Als je het concept behoudt, wordt de gecontroleerde revisie overgenomen en is een nieuwe prijsopgave nodig.",
+      "reviewCurrent": "Huidige instellingen vernieuwen",
+      "keepDraftNewRevision": "Concept behouden met gecontroleerde revisie",
+      "current": "Huidig",
+      "yourDraft": "Je concept",
+      "fields": {
+        "provider": "Provider",
+        "surface": "Google-resultaten",
+        "geo": "Zoeklocatie",
+        "language": "Zoektaal",
+        "device": "Apparaat",
+        "depth": "Gevraagde diepte",
+        "enabled": "Toekomstige geplande metingen inschakelen",
+        "frequency": "Frequentie",
+        "timezone": "Tijdzone van de planning",
+        "timeOfDay": "Lokale tijd (HH:mm)",
+        "jitter": "Jitter in minuten",
+        "weekday": "Weekdag",
+        "dayOfMonth": "Dag van de maand",
+        "cron": "Aangepaste cron-expressie"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobiel"
+      },
+      "surfaces": {
+        "web_serp": "Google-webresultaten",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Land",
+        "region": "Regio",
+        "city": "Stad",
+        "point": "Punt"
+      },
+      "cadences": {
+        "daily": "Dagelijks",
+        "weekly": "Wekelijks",
+        "monthly": "Maandelijks",
+        "custom_cron": "Aangepaste cron"
+      },
+      "weekdays": {
+        "Monday": "Maandag",
+        "Tuesday": "Dinsdag",
+        "Wednesday": "Woensdag",
+        "Thursday": "Donderdag",
+        "Friday": "Vrijdag",
+        "Saturday": "Zaterdag",
+        "Sunday": "Zondag"
+      },
+      "units": {
+        "cents": "cent",
+        "searches": "zoekopdrachten",
+        "test": "testeenheden"
+      },
+      "certainty": {
+        "estimate": "Raming",
+        "partial": "Bekend subtotaal; doelen nog onbekend: {count}",
+        "unknown": "Raming onbekend voor dit aantal doelen: {count}"
+      },
+      "sources": {
+        "project": "Overgenomen van het project",
+        "schedule": "Overgenomen van de planning",
+        "keyword": "Overgenomen van het zoekwoord",
+        "explicit": "Expliciete afwijking",
+        "unknown": "Bron onbekend"
+      },
+      "basis": {
+        "resolved_request": "Effectieve opties beschrijven het geplande, vastgestelde verzoek, niet een geverifieerde geolocatie van Google.",
+        "retained_observation": "Het effectieve bereik verwijst naar bewaarde waarnemingsgegevens, niet naar bewijs voor de volgende run.",
+        "unknown": "Er zijn geen gegevens over het effectieve bereik beschikbaar."
+      },
+      "effectiveAt": "Bereikgegevens waargenomen op {time}.",
+      "degradation": {
+        "none": "Er is geen specifieke beperking van het bereik gemeld. Dit stelt de volledigheid van toekomstige resultaten niet vast.",
+        "location_coarsened": "De effectieve locatie was grover dan geconfigureerd. Die is niet vergelijkbaar met de geconfigureerde stad of het geconfigureerde punt.",
+        "location_unverified": "De locatie van de provider was niet geverifieerd.",
+        "language_unverified": "De effectieve zoektaal was niet geverifieerd.",
+        "device_unverified": "Het effectieve apparaat was niet geverifieerd.",
+        "point_unverified": "Het effectieve punt is niet aangetoond. Leid hier geen precieze puntdekking uit af.",
+        "scope_unknown": "Het effectieve bereik is onbekend."
+      },
+      "phases": {
+        "previewing": "Prijsopgave ophalen…",
+        "launching": "Run aanvragen…",
+        "saving_schedule": "Planningsintentie opslaan…",
+        "launch_unknown": "Het is onbekend of de start is gelukt. Bewaar deze startintentie en gebruik bij herstel dezelfde sleutel. Dien geen nieuwe betaalde aanvraag in.",
+        "schedule_unknown": "Het resultaat van het opslaan is onbekend. Bewaar deze intentie en herstel die voordat je opnieuw opslaat.",
+        "started": "Run aangevraagd. Dit is geen bevestigd providerverbruik.",
+        "saved": "Toekomstige planning opgeslagen. Er is geen handmatige scan gestart.",
+        "error": "De prijsopgave kon niet worden opgehaald. Je concept blijft bewaard.",
+        "conflict": "Een conflict in de instellingen vereist controle van de huidige gegevens.",
+        "blocked": "De actie is geblokkeerd.",
+        "saving_intent": "Toekomstige standaardwaarden opslaan…",
+        "intent_unknown": "Het opslaan kon niet worden bevestigd. Herstel dezelfde bewerking voordat je het bereik wijzigt."
+      },
+      "blocks": {
+        "no_provider": "Er is geen gekoppelde provider beschikbaar.",
+        "provider_disabled": "De geconfigureerde verbinding is uitgeschakeld.",
+        "needs_reauth": "De geconfigureerde verbinding heeft autorisatie nodig.",
+        "unsupported_surface": "Deze geïmplementeerde adapter ondersteunt het geselecteerde resultaattype niet.",
+        "capability_changed": "De versie van de mogelijkheid is gewijzigd. Controleer de provider en het resultaattype expliciet en bekijk de prijsopgave opnieuw.",
+        "unsupported_device": "Het geselecteerde apparaat wordt niet ondersteund.",
+        "unsupported_geo": "De geselecteerde locatie wordt niet ondersteund.",
+        "unsupported_language": "De geselecteerde zoektaal wordt niet ondersteund.",
+        "unsupported_depth": "De geselecteerde diepte wordt niet ondersteund.",
+        "ambiguous_capability": "De gegevens over de mogelijkheid zijn niet eenduidig. Er wordt geen optie automatisch gekozen.",
+        "settings_conflict": "De instellingen zijn gewijzigd. Controleer de huidige revisie en vraag de offerte opnieuw op.",
+        "preview_required": "Vraag eerst een actuele prijsopgave op en controleer deze.",
+        "invalid_quote": "De offerte mist geldige gegevens over bereik, kosten of kalender. Bekijk de offerte opnieuw.",
+        "preview_expired": "De offerte is verlopen. Bekijk de offerte opnieuw.",
+        "preview_mismatch": "Het bereik of de prijs is gewijzigd. Bekijk de offerte opnieuw.",
+        "rate_changed": "De tariefversie is gewijzigd. Bekijk de offerte opnieuw.",
+        "rate_unavailable": "De huidige tariefversie is niet beschikbaar. Er wordt geen prijs aangenomen.",
+        "budget_missing": "Een vereist budget ontbreekt.",
+        "budget_exhausted": "Het huidige budget is op.",
+        "usage_reconciliation_required": "Het verbruik moet worden afgestemd voordat betaald werk kan starten.",
+        "duplicate": "Een actieve run dekt deze selectie al.",
+        "budget_blocked": "Het budget blokkeert deze start.",
+        "nothing_eligible": "Geen enkel doel komt in aanmerking voor deze handmatige run.",
+        "payment_already_executed": "Deze betaling is al gebruikt voor een run.",
+        "payment_unavailable": "Betalingsgegevens voor deze provider zijn niet beschikbaar. Controleer de betalingsbron bij Verbruik.",
+        "cost_limit_exceeded": "De geraamde bewerking overschrijdt de kostenlimiet.",
+        "sample_project": "Voorbeeldprojecten kunnen geen betaalde metingen starten.",
+        "preview_failed": "De offerte kon niet worden opgehaald. Je concept blijft bewaard.",
+        "action_failed": "De actie kon niet worden bevestigd.",
+        "invalid_settings": "De server heeft deze instellingen geweigerd zonder ze op te slaan.",
+        "forbidden": "Je bent niet gemachtigd om deze instellingen te wijzigen.",
+        "unsupported_capability": "De server heeft een niet-ondersteunde mogelijkheid geweigerd.",
+        "measurement_policy_unconfigured": "Configureer het meetbeleid voordat je nieuwe positiechecks uitvoert.",
+        "measurement_policy_unsupported": "Het meetbeleid komt niet meer overeen met de huidige adapters. Controleer het en configureer het opnieuw.",
+        "save_intent_first": "Sla eerst de standaardwaarden voor locatie, taal of apparaat op en controleer daarna de planning opnieuw.",
+        "scheduler_calendar_unavailable": "Een prognose voor de huidige planningsmodus is niet beschikbaar. Handmatige runs en het expliciet pauzeren van de planning blijven beschikbaar."
+      },
+      "recoverIntent": "Dezelfde wijziging van standaardwaarden herstellen",
+      "hostSchedule": "Te controleren planning",
+      "intentConsent": "Ik heb de toekomstige standaardwaarden en een eventueel onbekende raming gecontroleerd.",
+      "scheduleScope": "Hele planning - zoekwoorden: {keywords}, doelen: {targets}, locaties: {locations}, talen: {languages}, apparaten: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Configureer het meetbeleid voordat je een run controleert.",
+        "measurement_policy_unsupported": "Het opgeslagen beleid moet worden gecontroleerd voor de huidige provideradapter.",
+        "source_unavailable": "De huidige doel- of providerinstellingen zijn niet beschikbaar.",
+        "settings_revision_unavailable": "Deze bedieningselementen kunnen de huidige revisie van de instellingen niet weergeven.",
+        "default_geo_unavailable": "De standaardlocatie is niet beschikbaar in een actieve markt.",
+        "defaults_missing": "De standaardwaarden van het project zijn nog niet geconfigureerd.",
+        "needs_reauth": "De providerverbinding moet opnieuw worden geauthenticeerd.",
+        "provider_disabled": "Providerverbindingen zijn uitgeschakeld.",
+        "provider_disconnected": "Er is geen providerverbinding gereed.",
+        "provider_missing": "Er is geen providerverbinding geconfigureerd.",
+        "unsupported_capability": "De geselecteerde adaptermogelijkheid is niet beschikbaar."
+      },
+      "intentScopeHelp": "Deze wijziging maakt geen doelen aan en past bestaande doelen niet aan. Bestaande doelen die de projectdiepte overnemen: {count}.",
+      "intentHelp": "Locatie, taal en apparaat gelden voor nieuwe doelen. Diepte geldt waar die wordt overgenomen. Opslaan behoudt de identiteit van bestaande doelen en start geen scan. De keuze van de provider hoort bij de handmatige run of de geselecteerde planning.",
+      "existingCalendar": "Bestaande planningsfase",
+      "intentForecastUnknown": "Toekomstig terugkerend verbruik voor de wijziging van de overgenomen diepte is onbekend. Offertes voor een handmatige run en voor de geselecteerde planning staan los van elkaar.",
+      "readFailed": "De huidige instellingen konden niet worden geladen. Je concept blijft bewaard.",
+      "configurePolicy": "Meetbeleid configureren",
+      "saveIntent": "Projectstandaardwaarden opslaan",
+      "quoteExpires": "Prijsopgave geldig tot {expiry}.",
+      "saveIntentButton": "Standaardwaarden opslaan",
+      "defaultDepthReview": "Huidige projectdiepte: {current}. Als je deze standaardwaarden opslaat, wordt {chosen} gebruikt.",
+      "capabilityEvidence": {
+        "title": "Wat deze adapter kan bewaren",
+        "retained_provider_ids": "Stabiele provider-ID’s zijn alleen beschikbaar als ze in de bewaarde resultaten staan.",
+        "unavailable": "Deze adapter levert geen stabiele place-ID’s.",
+        "organic_group_and_provider_axes_when_retained": "De as van de organische groepspositie en de as van de providerpositie blijven gescheiden wanneer ze bewaard zijn.",
+        "organic_group": "Deze adapter levert de organische groepspositie.",
+        "coverage": "Dekking wordt voor elke resultaatsoort apart aangetoond via vastgelegde metagegevens van de waarneming.",
+        "pagination": "Afwezigheid vereist een vastgelegde volledige reeks vanaf het begin. Alleen de gevraagde diepte volstaat niet.",
+        "freshness": "Actualiteit vereist vastgelegd beleid en een providertijdstip. Ontbrekend bewijs blijft onbekend."
+      },
+      "excluded": {
+        "paused": "Gepauzeerde planning",
+        "manual": "Alleen handmatige planning",
+        "in_progress": "Al bezig",
+        "no_provider": "Geen bruikbare provider",
+        "other_project": "Buiten dit project",
+        "keyword_archived": "Gearchiveerd zoekwoord",
+        "market_inactive": "Inactieve markt"
+      },
+      "excludedTitle": "Uitgesloten doelen",
+      "impact": {
+        "scope_changed": "Wijzigingen van locatie, taal, apparaat of resultaattype vereisen onafhankelijk bewijs van de definitie vóór een historische vergelijking. Oude waarnemingen blijven bewaard.",
+        "policy_changed": "Diepte of providerbeleid is gewijzigd. De vergelijkbaarheid hangt af van de bewaarde definities en volgt niet uit deze voorvertoning.",
+        "cadence_only": "Alleen de frequentie is gewijzigd. Het doelbereik blijft behouden. De historische kwaliteit komt nog steeds uit de vastgelegde definities.",
+        "unchanged": "Het geselecteerde bereik en de frequentie komen overeen met de basislijn. De historische kwaliteit komt nog steeds uit de vastgelegde definities."
+      },
+      "recovery": {
+        "provider": "Providerverbinding controleren",
+        "market": "Actieve markten controleren",
+        "defaults": "Projectstandaardwaarden controleren",
+        "policy": "Meetbeleid configureren",
+        "review": "Huidige instellingen opnieuw laden"
+      },
+      "runAccepted": "Run bewaard. Zoekwoorden: {keywords}. Doelen: {targets}.",
+      "runReceipt": "Ontvangstbewijs van de bewaarde run",
+      "runReceiptHelp": "Werk in de wachtrij is geen voltooide waarneming. Open de bewaarde run voor de uitkomst per onderdeel: geaccepteerd, geblokkeerd of uitgesteld.",
+      "runStatuses": {
+        "planned": "Gepland",
+        "blocked": "Geblokkeerd",
+        "queued": "In wachtrij",
+        "running": "Bezig",
+        "cancelling": "Annulering aangevraagd",
+        "completed": "Voltooid",
+        "cancelled": "Geannuleerd"
+      },
+      "viewRun": "Uitkomsten van de run openen"
+    },
+    "nativeUsage": {
+      "estimated": "Geschat verbruik",
+      "usage": "Verbruik",
+      "monthly": "Maandelijks verbruik",
+      "unknown": "Onbekend",
+      "operations": "{count, plural, one {# bewerking} other {# bewerkingen}}",
+      "belowCent": "< $ 0,01",
+      "monthlyEstimate": "Geschat maandelijks verbruik: {usage}",
+      "delta": "Wijziging in maandelijks verbruik: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {dag} other {dagen}}",
+      "actions": {
+        "cancel": {
+          "label": "Annuleren",
+          "tip": "Stopt positiechecks die nog niet zijn verzonden. Positiechecks die al bij de provider zijn, worden afgemaakt en in rekening gebracht."
+        },
+        "pause": {
+          "label": "Pauzeren",
+          "tip": "Pauzeert de import na de huidige maand. Niets wat al is geïmporteerd, wordt verwijderd."
+        },
+        "reconnect": {
+          "label": "Opnieuw verbinden",
+          "tip": "Verbind Search Console opnieuw voor deze property."
+        },
+        "resume": {
+          "label": "Hervatten",
+          "tip": "Zet deze import terug in de opgeslagen wachtrij."
+        },
+        "retry": {
+          "label": "Opnieuw proberen",
+          "tip": "Probeert exact deze bewerking opnieuw vanuit de opgeslagen toestand."
+        }
+      },
+      "etaMinutes": "nog ~{count, plural, one {# min} other {# min}}",
+      "etaSeconds": "nog ~{count, plural, one {# s} other {# s}}",
+      "items": "onderdelen",
+      "nextCheck": "{kind} positiecheck {when}",
+      "nextCheckFirst": "Eerste",
+      "nextCheckNext": "Volgende",
+      "provider": "Provider",
+      "relative": {
+        "dueNow": "nu aan de beurt",
+        "inDays": "over {count, plural, one {# dag} other {# dagen}}",
+        "inHours": "over {count, plural, one {# uur} other {# uur}}",
+        "inMinutes": "over {count, plural, one {# minuut} other {# minuten}}"
+      },
+      "progress": "{title}: {processed, number} van {total, number} {unit} verwerkt, {completed, number} voltooid, {failed, number} mislukt, {deferred, number} uitgesteld",
+      "states": {
+        "budget": "Maandlimiet bereikt{hasResumeDate, select, no { - resterende onderdelen worden overgeslagen.} other { - de rest wordt overgeslagen tot {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Geannuleerd - wat al voltooid was, blijft bewaard.} other {Geannuleerd door {actor} - wat al voltooid was, blijft bewaard.}}",
+        "cancelling": "Bezig met annuleren - positiechecks die al naar de provider zijn gestuurd, worden nog afgemaakt.",
+        "deferred": "Uitgesteld door snelheidslimieten van de provider - ze worden bij de volgende geplande run opnieuw geprobeerd.",
+        "failed": "Niets voltooid - {provider} heeft elk verzoek geweigerd.",
+        "notConfirmed": "De run is afgerond, maar de uitkomst is niet bevestigd.",
+        "partial": "Afgerond met {failed, plural, one {# fout} other {# fouten}} - een nieuwe poging verstuurt alleen de mislukte onderdelen.",
+        "queued": "Wachten tot de eerste positiecheck start.",
+        "quota": "Quotum van {provider} bereikt. De import wordt automatisch hervat zodra dat mag.",
+        "retrying": "Mislukte positiechecks worden opnieuw geprobeerd{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} levert resultaten{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Elk onderdeel is voltooid.",
+        "worker": "De status van het importproces is vertraagd. Vernieuw om opnieuw te controleren."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Nieuwste revisie",
+      "openLatest": "Nieuwste weergave in een nieuw tabblad openen",
+      "reloadLatest": "Nieuwste revisie opnieuw laden",
+      "reviewLatest": "Concept behouden en nieuwste revisie gebruiken",
+      "cancel": "Annuleren",
+      "conflict": "Deze weergave is gewijzigd. Controleer de nieuwste versie voordat je opslaat.",
+      "delete": "Weergave verwijderen",
+      "discard": "Wijzigingen verwerpen",
+      "failed": "De weergave kon niet worden opgeslagen. Je wijzigingen blijven beschikbaar.",
+      "general": "Algemeen",
+      "modified": "Niet-opgeslagen wijzigingen",
+      "name": "Naam",
+      "personal": "Persoonlijk",
+      "project": "Project",
+      "save": "Opslaan",
+      "saveAs": "Opslaan als",
+      "saved": "Opgeslagen",
+      "saveChanges": "Wijzigingen opslaan",
+      "saving": "Bezig met opslaan",
+      "setDefault": "Als mijn standaardweergave instellen",
+      "unavailableDefault": "Je opgeslagen standaardweergave is niet beschikbaar. Algemeen wordt getoond.",
+      "unavailableView": "Deze weergave is niet beschikbaar. Kies expliciet Algemeen om het bereik te wijzigen.",
+      "visibility": "Zichtbaarheid",
+      "unavailable_scope": "Dit bereik is niet beschikbaar. Kies een andere weergave of verwijder het niet-beschikbare filter.",
+      "invalid_url": "De link bevat ongeldige filters. Corrigeer de link of kies Algemeen.",
+      "unavailable_view": "Deze weergave is niet beschikbaar. Kies expliciet Algemeen om het bereik te wijzigen.",
+      "columnOrder": "Kolomvolgorde",
+      "moveUp": "Omhoog verplaatsen",
+      "moveDown": "Omlaag verplaatsen",
+      "privateUnavailable": "Privéweergaven zijn nog niet beschikbaar.",
+      "privateSharing": "Kies Project om deze weergave met het project te delen."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Terug naar je projecten",
+      "description": "Dit project is geopend, maar de pagina waar de link naartoe wijst hoort er niet bij. Het item is mogelijk verwijderd, of het adres is verouderd.",
+      "footnote": "404 - Niet gevonden",
+      "pageTitle": "We hebben die pagina niet gevonden",
+      "title": "Pagina niet gevonden"
+    },
+    "providerAccess": {
+      "connect": "Kies een gegevensbron om deze velden te gebruiken.",
+      "supported": "Ondersteunde providers: {providers}.",
+      "unavailable": "Open Providers om je verbindingen te controleren en aan de slag te gaan.",
+      "action": "Providers openen",
+      "reconnect": "Verbind de geselecteerde gegevensbron opnieuw om deze velden te gebruiken.",
+      "reconnectAction": "Provider opnieuw verbinden",
+      "emptyTitle": "Gegevensbron kiezen",
+      "reconnectTitle": "Geselecteerde gegevensbron opnieuw verbinden",
+      "emptyDescription": "Kies een ondersteunde gegevensbron in Providers om een zoekopdracht uit te voeren.",
+      "reconnectDescription": "Verbind de geselecteerde gegevensbron opnieuw in Providers voordat je nog een zoekopdracht uitvoert.",
+      "connectAction": "Gegevensbron kiezen",
+      "askAdmin": "Vraag een projectbeheerder om een gegevensbron te kiezen voordat positiechecks kunnen starten.",
+      "unavailableTitle": "Gegevensbron kiezen"
+    },
+    "rankEvidence": {
+      "position": "Positie {position, number}",
+      "partialNoMatch": "Geen treffer in onvolledige resultaten",
+      "noMatch": "Geen treffer",
+      "partialUnknownDepth": "Onvolledige resultaten; gecontroleerde diepte onbekend",
+      "partialDepth": "Onvolledig · tot #{depth, number}",
+      "originalTime": "Oorspronkelijke positiecheck: {date}",
+      "costUnknown": "Kosten blijven onbekend",
+      "recovered": "Hersteld"
+    },
+    "rankPreflight": {
+      "budget": "Budget",
+      "budgetBlocked": "Deze run is gepauzeerd omdat het budget is bereikt.",
+      "cancel": "Annuleren",
+      "configuredProvider": "{provider} is ingesteld als primaire provider.",
+      "couldNotLoad": "De raming voor de run kon niet worden geladen. Probeer het opnieuw.",
+      "couldNotRefresh": "De raming kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "couldNotStart": "Deze run kon niet worden gestart. Probeer het opnieuw.",
+      "depth": "Diepte",
+      "depthAria": "Resultaatdiepte",
+      "devices": "{count, plural, one {# apparaat} other {# apparaten}}",
+      "duplicate": "Elk geselecteerd zoekwoord wordt op dit moment door een andere run gecontroleerd, dus er valt niets te starten.",
+      "editBudget": "Budget bewerken",
+      "noProvider": "Geen provider",
+      "noProviderBlocked": "Kies een gegevensbron in Providers voordat je deze positiechecks uitvoert.",
+      "openIntegrations": "Providers openen",
+      "openRun": "Run openen",
+      "pricePerTarget": "prijs per doel",
+      "primaryProvider": "Primaire provider",
+      "primaryProviderAria": "Primaire provider",
+      "paymentUnavailable": "Betalingsgegevens voor deze provider zijn niet beschikbaar. Controleer de betalingsbron bij Verbruik.",
+      "previewChanged": "De rundetails zijn gewijzigd. Vernieuw om de huidige raming te controleren.",
+      "runInProgress": "Lopende run",
+      "runOptions": "Runopties",
+      "runScope": "Runbereik",
+      "markets": "{count, plural, one {# markt} other {# markten}}",
+      "startRun": "Run starten",
+      "sampleProject": "Voorbeeldprojecten voeren geen echte positiechecks uit.",
+      "scopeDescription": "Er wordt niets naar de provider gestuurd tot je start.",
+      "scopeEquation": "{keywords, plural, one {# zoekwoord} other {# zoekwoorden}} · {market} · {devices} = {targets, plural, one {# doel} other {# doelen}}",
+      "scopeMany": "Controleer {count, plural, one {# geselecteerd zoekwoord} other {# geselecteerde zoekwoorden}} in {market}",
+      "scopeOne": "Controleer {keyword} in {market}",
+      "scopeSubtitle": "Controleer het bereik voordat je start.",
+      "starting": "Starten...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Al gepland",
+      "cancelRun": "Run annuleren",
+      "cancellingRun": "Annuleren...",
+      "couldNotCancel": "Die run kon niet worden geannuleerd. Probeer het opnieuw.",
+      "overlapCancelHint": "Annuleer die run, of behoud beide en betaal dubbel voor deze posities.",
+      "overlapKeepHint": "Als je deze run start, betaal je dubbel voor deze posities.",
+      "overlapMessage": "{count, plural, one {# van deze zoekwoorden zit} other {# van deze zoekwoorden zitten}} ook in een run die {status, select, planned {gepland is voor {time}} running {bezig is} cancelling {wordt geannuleerd} blocked {geblokkeerd is} other {in de wachtrij staat}}.",
+      "overlapMore": "+{count, plural, one {# extra run} other {# extra runs}}",
+      "runMarket": "Positiechecks voor de hele markt uitvoeren",
+      "scopeMarket": "Controleer alle zoekwoorden in {market}",
+      "marketDescription": "Omvat elk gevolgd zoekwoord en elk apparaat in deze markt, ongeacht tabelfilters of pagina. Je planning voor positietracking blijft hetzelfde.",
+      "runCounts": "{keywords, plural, one {# zoekwoord} other {# zoekwoorden}} · {targets, plural, one {# positiecheck} other {# positiechecks}}",
+      "nothingToCheck": "Er zijn in dit bereik geen zoekwoorden om te controleren.",
+      "startUnconfirmed": "Het antwoord op het starten is weggevallen. Probeer opnieuw om dezelfde run te herstellen, zonder die een tweede keer te starten.",
+      "refreshEstimate": "Raming vernieuwen",
+      "maximumCost": "Dit is het maximum dat de run kan kosten. Een zoekwoord dat eerder een positie had en nu ontbreekt, of waarbij het opvragen geen resultaten opleverde, wordt nog een keer gecontroleerd; de meeste positiechecks kosten de helft.",
+      "marketInactive": "Deze markt is niet meer actief. Hervat de markt voordat je een positiecheck start.",
+      "keywordsArchived": "Deze zoekwoorden zijn gearchiveerd. Vernieuw de pagina om een ander bereik te kiezen.",
+      "measurementPolicy": "Meetbeleid",
+      "configureMeasurementPolicy": "Beleid configureren",
+      "measurementPolicyUnconfigured": "Configureer het meetbeleid voordat je nieuwe positiechecks uitvoert.",
+      "measurementPolicyUnsupported": "Het meetbeleid komt niet meer overeen met de huidige adapters. Controleer het en configureer het opnieuw.",
+      "nextScheduledCheck": "Volgende geplande positiecheck",
+      "futureScheduledCheck": "{count, plural, one {# van deze zoekwoorden heeft} other {# van deze zoekwoorden hebben}} een positiecheck gepland voor {time}. Je kunt ze ook nu controleren."
+    },
+    "realtime": {
+      "newResults": "Nieuwe resultaten",
+      "show": "Tonen"
+    },
+    "reviewedDefaults": {
+      "title": "Toekomstige standaardwaarden controleren",
+      "scope": "{place}, {language}, {device}; diepte {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; jitter {jitter} min.",
+      "impact": "Er worden geen bestaande doelen aangepast of nieuwe doelen aangemaakt. Bestaande doelen die de projectdiepte overnemen: {count}.",
+      "estimateUnknown": "Toekomstig terugkerend verbruik voor deze dieptewijziging is onbekend. Controleer elke betaalde run apart.",
+      "estimateUnchanged": "Het verbruik van de overgenomen diepte is ongewijzigd. Als je dit opslaat, start er geen meting.",
+      "policyUnknown": "Het meetbeleid is niet beschikbaar. Een toekomstige intentie opslaan configureert het beleid niet en schakelt geen betaalde uitvoering in.",
+      "expiry": "Deze controle vervalt om {time}.",
+      "consent": "Ik heb deze exacte toekomstige standaardwaarden en eventueel onbekend verbruik gecontroleerd.",
+      "recover": "De uitkomst van het opslaan is niet bevestigd. Herstel dezelfde opdracht voordat je wijzigingen aanbrengt.",
+      "retry": "Dezelfde wijziging herstellen",
+      "review": "Wijzigingen controleren",
+      "confirmSave": "Gecontroleerde wijziging opslaan",
+      "stopAtMatch": "Stop wanneer het doel is gevonden.",
+      "scanFullDepth": "Ga door tot de volledige gecontroleerde diepte."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "De run wacht op het geplande tijdstip."
+        },
+        "blocked": {
+          "description": "Een probleem, zoals een opgebruikt budget of een ontbrekende provider, stopt de run."
+        },
+        "queued": {
+          "description": "De run is geaccepteerd en wacht op de eerste positiecheck."
+        },
+        "running": {
+          "description": "De run controleert zijn doelen."
+        },
+        "cancelling": {
+          "description": "De run stopt wanneer de gestarte positiechecks klaar zijn."
+        },
+        "succeeded": {
+          "description": "Elk doel heeft een resultaat gekregen."
+        },
+        "partial": {
+          "description": "Sommige doelen hebben een resultaat gekregen, andere niet."
+        },
+        "deferred": {
+          "description": "De run heeft de doelen uitgesteld en er niets voor in rekening gebracht."
+        },
+        "failed": {
+          "description": "Geen enkel doel heeft een resultaat gekregen, omdat de positiechecks zijn mislukt of zijn overgeslagen."
+        },
+        "cancelled": {
+          "description": "De run is op verzoek gestopt en behoudt de resultaten die al binnen waren."
+        },
+        "not_confirmed": {
+          "description": "De run is afgerond, maar er is geen vastgelegd resultaat."
+        },
+        "skipped": {
+          "description": "Geen actieve zoekwoorden"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "In wachtrij",
+          "description": "De import wacht om te starten."
+        },
+        "importing": {
+          "label": "Importeren",
+          "description": "De import haalt zoekgegevens op van Google."
+        },
+        "paused": {
+          "label": "Gepauzeerd",
+          "description": "Een gebruiker heeft de import gepauzeerd tot iemand die hervat."
+        },
+        "waiting_for_google": {
+          "label": "Wachten op Google",
+          "description": "Google beperkt het aantal verzoeken. De import wordt vanzelf hervat zodra dat kan."
+        },
+        "reconnect_required": {
+          "label": "Opnieuw verbinden vereist",
+          "description": "Je moet Search Console opnieuw verbinden voor deze import."
+        },
+        "waiting_for_data": {
+          "label": "Wachten op gegevens",
+          "description": "Google heeft nog geen definitieve zoekgegevens voor deze property."
+        },
+        "delayed": {
+          "label": "Vertraagd",
+          "description": "De import kan niet doorgaan omdat het achtergrondproces niet beschikbaar is."
+        },
+        "failed": {
+          "label": "Mislukt",
+          "description": "De laatste importpoging is mislukt en moet opnieuw worden geprobeerd."
+        },
+        "completed": {
+          "label": "Voltooid",
+          "description": "De import is afgerond."
+        },
+        "status_unavailable": {
+          "label": "Status niet beschikbaar",
+          "description": "De app kan de huidige importstatus nu niet lezen."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Aangepast · {expression}",
+      "daily": "Dagelijks {time}",
+      "monthly": "Maandelijks · {day} {time}",
+      "noFixedTime": "Geen vast tijdstip",
+      "weekly": "Wekelijks · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# zoekwoord heeft controle van de planning nodig} other {# zoekwoorden hebben controle van de planning nodig}}",
+      "detail": "Automatische positiechecks zijn gepauzeerd voor deze zoekwoorden. Kies een planning voor ze bij Planningen. Andere zoekwoorden gaan door zoals ingesteld.",
+      "review": "Getroffen zoekwoorden tonen",
+      "schedules": "Planningen openen",
+      "affected": "Getroffen zoekwoorden",
+      "detailShort": "Automatische positiechecks zijn gepauzeerd tot je een planning kiest.",
+      "reviewShort": "Zoekwoorden tonen"
+    },
+    "setupVideo": {
+      "fallback": "Je browser ondersteunt geen video.",
+      "open": "De video openen"
+    },
+    "siteNotFound": {
+      "backToApp": "Terug naar de app",
+      "description": "We hebben elke URL gevolgd die we konden vinden, en deze had geen positie. De pagina is mogelijk verplaatst of heeft nooit bestaan.",
+      "docsLink": "Kom je er niet uit? Lees de documentatie",
+      "goToHomepage": "Naar de homepage gaan",
+      "goToSignIn": "Naar de inlogpagina gaan",
+      "kicker": "404 - NIET GEVONDEN",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "probeer anders een van deze",
+      "title": "Deze pagina staat niet in de index"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-repository",
+      "githubStars": "{count, plural, one {# ster} other {# sterren}} op GitHub",
+      "remove": "{value} verwijderen"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Per",
+        "title": "Verbruik",
+        "customerCharges": "Klantkosten",
+        "loading": "Verbruiksoverzicht laden.",
+        "empty": "Geen verbruik in deze periode.",
+        "forbidden": "Je kunt het verbruik voor dit bereik niet bekijken.",
+        "failed": "Het verbruiksoverzicht is nu niet beschikbaar.",
+        "incomplete": "Het overzicht kon de hele periode niet dekken. Kies een kortere periode en probeer het opnieuw.",
+        "unknownOperations": "Bewerkingen met onbekende meetwaarden"
+      },
+      "cost": {
+        "asOf": "Per",
+        "title": "Providerkosten",
+        "description": "Providerkosten voor bijgehouden verbruik in deze periode.",
+        "loading": "Kostensamenvatting laden.",
+        "empty": "Geen bijgehouden kosten in deze periode.",
+        "forbidden": "Je kunt de kosten voor dit bereik niet bekijken.",
+        "failed": "De kostensamenvatting is nu niet beschikbaar.",
+        "incomplete": "De hele periode kon niet worden samengevat. De kosten zijn niet beschikbaar.",
+        "byok": "Eigen sleutel",
+        "platform": "Door het platform betaald",
+        "costOwner": "Kosteneigenaar",
+        "funding": "Per financieringsbron"
+      },
+      "table": {
+        "title": "Verbruiksdetail",
+        "funding": "Financieringsbron",
+        "byok": "Eigen sleutel",
+        "platform": "Door het platform betaald",
+        "cost": "Kosten",
+        "customerCharges": "Klantkosten",
+        "cents": "cent",
+        "certainty": "Zekerheid",
+        "unknownOperations": "Onbekende bewerkingen",
+        "measured": "Gemeten",
+        "estimated": "Geschat",
+        "unknown": "Onbekend",
+        "unavailable": "Niet beschikbaar",
+        "loading": "Verbruik laden.",
+        "empty": "Geen verbruik in deze periode.",
+        "forbidden": "Je kunt het verbruik voor dit bereik niet bekijken.",
+        "failed": "Verbruik is nu niet beschikbaar.",
+        "next": "Volgende pagina",
+        "first": "Eerste pagina"
+      },
+      "exceptions": {
+        "title": "Aandacht nodig",
+        "next": "Volgende pagina",
+        "first": "Eerste pagina",
+        "operation": "Bewerking",
+        "provider": "Provider",
+        "principal": "Uitvoerder",
+        "kind": "Uitzondering",
+        "state": "Status",
+        "age": "Ouderdom",
+        "reservation_expired": "Reservering verlopen",
+        "lease_expired": "Lease verlopen",
+        "pending": "In afwachting van bewijs",
+        "loading": "Uitzonderingen laden.",
+        "empty": "Geen uitzonderingen in deze periode.",
+        "forbidden": "Je kunt de bewerkingen voor dit bereik niet bekijken.",
+        "failed": "Uitzonderingen zijn nu niet beschikbaar."
+      },
+      "budget": {
+        "used": "Gebruikt",
+        "reserved": "Gereserveerd",
+        "remaining": "Resterend",
+        "limit": "Limiet",
+        "hardLimit": "Harde limiet",
+        "alert": "Alert",
+        "resets": "Reset",
+        "noReset": "Geen reset",
+        "unlimited": "Onbeperkt",
+        "unavailable": "Niet beschikbaar",
+        "unknown": "Onbekend",
+        "redacted": "Dit gedeelde budget geldt, maar de cijfers zijn voor jou verborgen.",
+        "block": "Blokkeert bij de limiet",
+        "allow": "Overschrijding toegestaan",
+        "ok": "Binnen budget",
+        "warning": "Waarschuwing",
+        "exceeded": "Boven de limiet",
+        "loading": "Budgetten laden.",
+        "empty": "Er gelden geen budgetten.",
+        "forbidden": "Je kunt deze budgetten niet bekijken.",
+        "failed": "Budgetten zijn nu niet beschikbaar.",
+        "noLimit": "Geen limiet",
+        "setLimit": "Limiet instellen",
+        "perMonth": "/ maand",
+        "overBy": "Overschreden met {amount}",
+        "reservedHint": "Gereserveerd voor lopende checks of checks in de wachtrij. Wordt automatisch bijgewerkt; niet bewerkbaar.",
+        "reservedInfo": "Over gereserveerd verbruik"
+      },
+      "overview": {
+        "unknown": "Verbruik onbekend",
+        "empty": "Nog geen verbindingen.",
+        "ok": "Binnen budget",
+        "warning": "Dicht bij de limiet",
+        "exceeded": "Boven de limiet",
+        "partial": "Wordt nog gemeten",
+        "loading": "Verbruik laden."
+      },
+      "measurement": {
+        "measured": "Gemeten",
+        "estimated": "Geschat",
+        "unknown": "Onbekend",
+        "unavailable": "Niet beschikbaar",
+        "cents": "cent"
+      },
+      "units": {
+        "cents": "cent",
+        "customer_cents": "Credits",
+        "units": "Factureringseenheden",
+        "searches": "Zoekopdrachten",
+        "apiUnits": "API-eenheden",
+        "requests": "Verzoeken",
+        "budget_cents": "cent",
+        "paid_attempts": "Betaalde pogingen"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {factureringseenheid} other {factureringseenheden}}",
+        "searches": "{count, plural, one {zoekopdracht} other {zoekopdrachten}}",
+        "apiUnits": "{count, plural, one {API-eenheid} other {API-eenheden}}"
+      },
+      "dimensions": {
+        "connection": "Verbinding",
+        "provider": "Provider",
+        "surface": "Zoekomgeving",
+        "source": "Bron"
+      },
+      "other": {
+        "project": "Project",
+        "retained": "Bewaarde verbinding",
+        "app": "App en planningen",
+        "programmatic": "API en agents",
+        "any": "Al het verkeer",
+        "rank_check": "Positiecheck",
+        "operation": "Andere bewerking",
+        "worker": "Geplande worker",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Gereserveerde bewerking",
+        "dispatch_intended": "Verzending beoogd",
+        "pending": "In afwachting",
+        "settled": "Afgewikkeld",
+        "released": "Vrijgegeven"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "De sterkte van je backlinkprofiel op een logaritmische schaal van 0 tot 100.",
+      "attribution": "Domain Rating van Ahrefs",
+      "chartLabel": "Domain Rating-geschiedenis voor {domain}",
+      "daily": "Eén controle per dag",
+      "own": "Je Ahrefs-sleutel",
+      "hosted": "Beheerde verbinding",
+      "noSource": "Geen Ahrefs-verbinding",
+      "connect": "Ahrefs verbinden",
+      "manageConnection": "Verbinding beheren",
+      "settings": "Instellingen voor bijhouden",
+      "empty": "Je Domain Rating-geschiedenis begint hier",
+      "emptyHelp": "Verbind Ahrefs om je eerste meting vast te leggen. Dagelijkse controles bouwen je geschiedenis automatisch op.",
+      "waiting": "Wachten op de eerste dagelijkse controle. Je verbinding staat klaar.",
+      "paused": "Bijhouden gepauzeerd",
+      "noDomain": "Voeg een projectdomein toe om te beginnen met bijhouden.",
+      "failure": "De laatste controle is mislukt. Je geschiedenis blijft bewaard; de volgende controle wordt morgen uitgevoerd.",
+      "latest": "Laatste score",
+      "change": "{value} in deze periode",
+      "unchanged": "Geen verandering in deze periode",
+      "single": "Eerste observatie",
+      "noValue": "Nog geen meting",
+      "range": "Geschiedenisbereik",
+      "days": "{count} dagen",
+      "trackingTitle": "Domain Rating bijhouden",
+      "trackingHelp": "Leg elke dag (UTC) één Ahrefs Domain Rating-meting vast voor dit projectdomein. Als je dit uitzet, blijft je geschiedenis bewaard.",
+      "enable": "Domain Rating dagelijks bijhouden",
+      "save": "Opslaan",
+      "saved": "Instellingen voor bijhouden opgeslagen.",
+      "saveError": "De instellingen voor bijhouden konden niet worden opgeslagen. Probeer het opnieuw.",
+      "lastSuccess": "Laatste geslaagde controle: {date}",
+      "unknown": "Nog geen controle afgerond",
+      "missing": "Geen meting",
+      "history": "Meetgeschiedenis",
+      "date": "Datum",
+      "rating": "Score"
+    },
+    "chartMarkers": {
+      "note": "Notitie",
+      "deploy": "Uitrol",
+      "content": "Inhoud",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google-update",
+      "fromAnnotations": "Markeringen komen uit Annotaties.",
+      "openAnnotations": "Annotaties openen",
+      "hideMarkers": "Markeringen verbergen",
+      "showMarkers": "Markeringen tonen",
+      "legendAria": "Annotatiemarkeringen",
+      "markers": "Markeringen",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# annotatie} other {# annotaties}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# annotatie} other {# annotaties}}",
+      "clusterMore": "+{count, number} meer",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# annotatie} other {# annotaties}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Inhoud bijgewerkt",
+      "deindexedTitle": "URL uit de index verwijderd",
+      "deployFallback": "Uitrol",
+      "noteFallback": "Notitie",
+      "sitemapTitle": "Sitemap: {added, plural, one {# toegevoegd} other {# toegevoegd}}, {removed, plural, one {# verwijderd} other {# verwijderd}}",
+      "primaryConversion": "Primaire conversiebron gewijzigd van {from} naar {to}",
+      "conversionSource": {
+        "none": "geen",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Planningskosten controleren",
+      "description": "Geschatte providerkosten voor de komende 30 dagen.",
+      "before": "Voor",
+      "after": "Na",
+      "unknown": "Onbekend",
+      "cancel": "Annuleren",
+      "confirm": "Bevestigen",
+      "changed": "De kosten zijn gewijzigd. Controleer de bijgewerkte kostenraming voordat je bevestigt.",
+      "emptyScheduleCreated": "De lege planning is aangemaakt. Als je annuleert, blijft die leeg en houden deze zoekwoorden hun huidige planningen.",
+      "capacity": "Deze wijziging overschrijdt de limiet van je plan. Als je bevestigt, wordt het opslaan geweigerd, tenzij je plan dit toestaat.",
+      "capacityDetail": "{dimension}: verwacht {projected}, limiet {limit}.",
+      "reasons": {
+        "cost_increase": "De geschatte terugkerende kosten stijgen.",
+        "manual_to_scheduled": "Handmatige zoekwoorden krijgen automatische controles.",
+        "provider_route_change": "De provider voor controles verandert.",
+        "price_unknown": "Sommige providerprijzen zijn onbekend. De uiteindelijke kosten kunnen afwijken."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Geplande zoekwoorden",
+        "scheduleFrequencies": "Controles per week",
+        "promptSchedules": "Promptcontroles per week"
+      },
+      "previewFailed": "Het voorbeeld van deze wijziging kon niet worden geladen. Probeer het opnieuw."
+    }
+  }
+}

@@ -27,6 +27,8 @@ import { GOOGLE_CAPACITY_EXHAUSTED } from "./signin-capacity-types";
 const settings = {
   email_daily_send_cap: 100,
   email_monthly_send_cap: 3_000,
+  free_first_check_enabled: 0 as const,
+  free_first_check_monthly_budget_cents: 2_000,
   google_signup_cap: 125,
 };
 

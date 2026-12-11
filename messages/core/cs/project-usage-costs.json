@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Tarif, rozpočty poskytovatelů a kolik vás SEO stojí celkem.",
+    "lifetimeHint": "Doživotní náklad se rozkládá do 36 měsíců. Neúplné měsíce se počítají poměrně.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Náklady na SEO tento měsíc",
+      "seoHint": "Podíl tohoto projektu",
+      "provider": "Operace poskytovatelů",
+      "providerHint": "Kontroly pozic, analýzy a běhy AI",
+      "subscriptions": "Předplatné",
+      "subscriptionsHint": "Pravidelné nástroje",
+      "custom": "Vlastní položky",
+      "customHint": "Jednorázové položky",
+      "empty": "Tento měsíc není nic zaznamenáno."
+    },
+    "card": {
+      "title": "Předplatné",
+      "description": "Částky, které platíte, ne ceník dodavatele.",
+      "add": "Přidat náklad",
+      "emptyTitle": "Sledujte, kolik vás SEO stojí",
+      "emptyDescription": "Přidejte nástroje, za které platíte, aby reporty zobrazovaly náklady vedle výsledků. Využití připojených poskytovatelů se sleduje automaticky.",
+      "menu": "Akce pro {name}",
+      "edit": "Upravit",
+      "end": "Ukončit",
+      "delete": "Smazat",
+      "deleteTitle": "Smazat tento náklad?",
+      "deleteBody": "Tím odeberete {name} ze svých nákladů na SEO.",
+      "cancel": "Zrušit",
+      "columns": {
+        "item": "Položka",
+        "type": "Typ",
+        "plan": "Tarif",
+        "perMonth": "Měsíční náklad",
+        "actions": "Akce",
+        "project": "Podíl tohoto projektu"
+      },
+      "deleteShared": "{count, plural, one {Tuto položku používá i # další projekt} few {Tuto položku používají i # další projekty} many {Tuto položku používá i # dalšího projektu} other {Tuto položku používá i # dalších projektů}}. Smazáním ji odeberete ze všech projektů."
+    },
+    "kinds": {
+      "seo_tool": "Nástroj SEO",
+      "ai": "AI",
+      "analytics": "Analytika",
+      "custom": "Vlastní"
+    },
+    "billing": {
+      "monthly": "Měsíční",
+      "yearly": "Roční",
+      "lifetime": "Doživotní",
+      "one_off": "Jednorázový"
+    },
+    "notes": {
+      "trialUntil": "zkušební do {date}",
+      "discountUntil": "-{percent, number} % do {date}"
+    },
+    "drawer": {
+      "addTitle": "Přidat náklad",
+      "editTitle": "Upravit náklad",
+      "tool": "Nástroj",
+      "name": "Vlastní nástroj",
+      "suggest": "Není v seznamu? Navrhněte ho",
+      "plan": "Tarif",
+      "planHint": "Napište název tarifu, nebo vyberte obvyklý.",
+      "billing": "Fakturace",
+      "amount": "Částka",
+      "currency": "Měna",
+      "priceChanges": "Zkušební období a slevy",
+      "trialUntil": "Zkušební období zdarma do",
+      "discount": "Sleva",
+      "percent": "Procenta",
+      "money": "Částka",
+      "forMonths": "Počet měsíců",
+      "untilDate": "Do data",
+      "months": "Měsíce",
+      "none": "Žádné",
+      "partial": "K tomuto projektu patří jen část nákladu",
+      "partialHint": "Do tohoto projektu se počítá jen zvolený podíl.",
+      "lands": "Na tento projekt připadá {amount} měsíčně",
+      "landsOnce": "Na tento projekt připadá {amount}",
+      "started": "Začátek",
+      "footnote": "Částka, kterou platíte, ne ceník dodavatele",
+      "cancel": "Zrušit",
+      "submit": "Přidat náklad",
+      "save": "Uložit",
+      "then": "pak",
+      "until": "do",
+      "aMonth": "měsíčně",
+      "saveError": "Tento náklad se nepodařilo uložit.",
+      "errors": {
+        "amount": "Zadejte částku.",
+        "name": "Zadejte název.",
+        "projects": "Zahrňte tento projekt.",
+        "percent": "Zadejte procenta od 0 do 100, nejvýše na dvě desetinná místa.",
+        "trial": "Zkušební období musí skončit v den zahájení nebo později.",
+        "discount": "Zadejte slevu a kdy končí.",
+        "date": "Zadejte platné datum.",
+        "customType": "Zadejte nejvýše 80 znaků."
+      },
+      "nameHint": "Váš název tohoto nástroje, zobrazený v seznamu předplatného.",
+      "description": "Sledujte výdaje projektu pro jasnější přehled nákladů.",
+      "customType": "Vlastní typ",
+      "customTypeHint": "Například hosting, CRM nebo design."
+    }
+  }
+}

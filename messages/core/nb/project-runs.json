@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Kjøringer",
+      "runsSections": "Kjøringsseksjoner",
+      "schedules": "Tidsplaner"
+    },
+    "filters": {
+      "active": "Aktive",
+      "all": "Alle",
+      "allSources": "Alle kilder",
+      "allStatuses": "Alle statuser",
+      "finished": "Fullført",
+      "needsAttention": "Trenger oppfølging",
+      "rankChecks": "Posisjonssjekker",
+      "runSource": "Kjøringskilde",
+      "runStatus": "Kjøringsstatus",
+      "searchConsole": "Search Console",
+      "source": "Kilde:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Se gjennom kjøringshistorikken, eller velg en annen status for å finne fullført arbeid.",
+      "activeTitle": "Ingen kjøringer pågår",
+      "clearFilters": "Nullstill filtre",
+      "filteredDescription": "Endre eller nullstill filtrene for å se andre kjøringer.",
+      "filteredTitle": "Ingen samsvarende kjøringer",
+      "historyDescription": "Posisjonssjekker, Prompt Tracker-kjøringer og Search Console-importer vises her.",
+      "historyTitle": "Ingen kjøringer ennå",
+      "loadError": "Kjøringer kunne ikke lastes inn",
+      "manageSchedules": "Administrer tidsplaner",
+      "nextPage": "Neste side",
+      "openSearchConsole": "Åpne Search Console",
+      "plannedDescription": "Planlagte posisjonssjekker vises her før de starter.",
+      "plannedSearchConsoleDescription": "Search Console-importer har ikke tidsplaner.",
+      "plannedSearchConsoleTitle": "Ingen kommende Search Console-kjøringer",
+      "plannedTitle": "Ingen kommende kjøringer",
+      "returnToFirstPage": "Gå tilbake til første side",
+      "runCount": "{count, plural, one {# kjøring} other {# kjøringer}}",
+      "runs": "Kjøringer",
+      "searchConsoleDescription": "Importer Search Console-data for å samle kjøringshistorikken her.",
+      "searchConsoleTitle": "Ingen Search Console-kjøringer ennå",
+      "staleDescription": "Sideposisjonen samsvarer ikke lenger med disse filtrene. Gå tilbake til første side for å fortsette.",
+      "staleTitle": "Denne siden i «Kjøringer» er utdatert",
+      "tryAgainDescription": "Prøv igjen. Hvis problemet fortsetter, gå tilbake til første side.",
+      "upcomingRuns": "Kommende kjøringer",
+      "viewHistory": "Vis kjøringshistorikk"
+    },
+    "table": {
+      "actions": "Handlinger",
+      "actual": "faktisk",
+      "cost": "Kostnad",
+      "finalizedDays": "Ferdigstilte dager",
+      "notAvailable": "Ikke tilgjengelig",
+      "notStarted": "Ikke startet",
+      "operation": "Oppgave",
+      "plannedUpdateFailed": "Den planlagte kjøringen kunne ikke oppdateres. Prøv igjen.",
+      "progress": "Fremdrift",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Prosjektkjøringer",
+      "rankCheck": "Posisjonssjekk",
+      "rankCheckApi": "API-posisjonssjekk",
+      "rankCheckManual": "Manuell posisjonssjekk",
+      "rankCheckRetry": "Posisjonssjekk på nytt",
+      "rankCheckScheduled": "Planlagt posisjonssjekk",
+      "scope": "Omfang",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console-import",
+      "started": "Startet",
+      "status": "Status",
+      "statusLegend": "Betydning av status",
+      "submitted": "Sendt inn",
+      "targets": "Mål",
+      "type": "Type",
+      "unit": "Enhet",
+      "updatingPlannedRun": "Oppdaterer planlagt kjøring",
+      "keywordCount": "{count, plural, one {# søkeord} other {# søkeord}}",
+      "reviewIssue": "Se gjennom problem",
+      "reviewUsage": "Se gjennom budsjett og forbruk",
+      "usageUnconfirmed": "Forbruket må bekreftes",
+      "connectProvider": "Koble til en leverandør som støtter dette",
+      "providerUnavailable": "Leverandør utilgjengelig",
+      "workerUnavailable": "Bakgrunnsprosess utilgjengelig",
+      "marketPaused": "Markedet er på pause",
+      "noActiveKeywords": "Ingen aktive søkeord",
+      "reviewBlocker": "Se hva som blokkerer denne kjøringen",
+      "targetProgress": "{completed, number} / {total, plural, one {# mål} other {# mål}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# ferdigstilt dag} other {# ferdigstilte dager}}",
+      "aiTrackingRun": "Prompt Tracker-måling",
+      "sampleCount": "Stikkprøver: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# stikkprøve} other {# stikkprøver}}",
+      "costUnknown": "Kostnad ikke bekreftet",
+      "knownCost": "Kjent kostnad {cost} + ubekreftet",
+      "actualCost": "Kostnad {cost}",
+      "planRequired": "Blokkert: plan kreves",
+      "verifyProvider": "Blokkert: verifiser leverandør",
+      "blockReason": "Blokkert: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Handlinger for {title}",
+      "deleteRun": "Slett kjøring",
+      "plannedUpdateFailed": "Den planlagte kjøringen kunne ikke oppdateres. Prøv igjen.",
+      "runNow": "Kjør nå",
+      "skipOnce": "Hopp over én gang",
+      "viewDetails": "Vis detaljer"
+    },
+    "timeline": {
+      "all": "Alle",
+      "active": "Pågår",
+      "upcoming": "Venter på start",
+      "history": "Historikk",
+      "sections": "Kjøringstidslinje",
+      "activeHint": "Startet først",
+      "upcomingHint": "Tidligst først.",
+      "historyHint": "Sist fullført først",
+      "noActiveKeywords": "Ingen aktive søkeord",
+      "when": "Når",
+      "finishedAt": "Fullført",
+      "plannedFor": "Planlagt til",
+      "retryFrom": "Nytt forsøk fra",
+      "readyFrom": "Klar fra",
+      "parallelWorkers": "Bakgrunnsprosesser kan kjøre parallelt.",
+      "oldestFirst": "Eldste først",
+      "newestFirst": "Nyeste først",
+      "waiting": "Venter på start",
+      "waitingHint": "Ventende kjøringer. Datoer vises slik de er registrert.",
+      "due": "Starttidspunkt passert",
+      "dueHint": "Ventende arbeid der registrert starttid eller tid for nytt forsøk er passert.",
+      "later": "Planlagt senere",
+      "laterHint": "Venter på et fremtidig planlagt tidspunkt.",
+      "pastFailuresHint": "Tidligere kjøringer som endte med et problem. Dette er ikke ventende kjøringer nå.",
+      "attention": "Trenger oppfølging",
+      "pastScheduled": "Planlagt tid passert",
+      "pastScheduledDays": "Ikke startet · {count, plural, one {# dag etter planlagt tid} other {# dager etter planlagt tid}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planlagt",
+        "description": "AI-målingen venter på å starte."
+      },
+      "running": {
+        "label": "Kjører",
+        "description": "Stikkprøvene i AI-målingen behandles."
+      },
+      "completed": {
+        "label": "Fullført",
+        "description": "AI-målingen er fullført."
+      },
+      "partial": {
+        "label": "Delvis",
+        "description": "Bare en del av AI-målingen ble fullført."
+      },
+      "blocked": {
+        "label": "Blokkert",
+        "description": "AI-målingen kunne ikke fortsette."
+      },
+      "failed": {
+        "label": "Mislyktes",
+        "description": "AI-målingen mislyktes."
+      },
+      "cancelled": {
+        "label": "Avbrutt",
+        "description": "AI-målingen ble avbrutt."
+      },
+      "skipped": {
+        "label": "Hoppet over",
+        "description": "AI-målingen ble hoppet over. Se gjennom årsaken."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kostnadsgrense overskredet",
+        "description": "AI-målingen ble hoppet over fordi kostnadsgrensen ble overskredet."
+      },
+      "status_unavailable": {
+        "label": "Status utilgjengelig",
+        "description": "Tilstanden for AI-målingen kunne ikke identifiseres."
+      }
+    },
+    "aiResults": {
+      "title": "Resultater fra Prompt Tracker",
+      "back": "Tilbake til Kjøringer",
+      "next": "Neste stikkprøver",
+      "empty": "Ingen stikkprøver ble lagret for denne kjøringen.",
+      "answer": "Lagret svar",
+      "citations": "Siterte sider",
+      "observed": "Observert",
+      "model": "Modell",
+      "measurement": "Måling",
+      "measurements": {
+        "answer_present": "Svar tilgjengelig",
+        "aio_not_present": "Ingen AI Overview",
+        "partial": "Delvis resultat",
+        "unavailable": "Utilgjengelig",
+        "failed": "Mislyktes",
+        "unknown": "Ukjent"
+      }
+    },
+    "summary": {
+      "title": "Sjekksammendrag",
+      "withdrawn": "Dette sammendraget er trukket tilbake.",
+      "down": "Ned",
+      "up": "Opp",
+      "failed": "Mislyktes",
+      "under_review": "Under gjennomgang",
+      "quiet": "Uendret / ny",
+      "unavailable": "Utilgjengelig sjekk",
+      "openRuns": "Åpne på kjøringssiden",
+      "thresholds": "Topp {topN}; endring på {positionMove}+ posisjoner",
+      "version": "Sammendragsversjon {version}",
+      "keyword": "Søkeord",
+      "market": "Marked",
+      "positions": "Forrige → gjeldende",
+      "incident": "{count, plural, one {# tilknyttet hendelse} other {# tilknyttede hendelser}}",
+      "run": "Kjøring {run}",
+      "classification": "Klassifisering på lesetidspunktet: {classification}",
+      "noResult": "Ingen resultater"
+    }
+  }
+}

@@ -629,26 +629,18 @@ describe("AddKeywordDrawer", () => {
   });
 
   it.each([
-    [
-      "semicolon",
-      "keyword;target_url;tags;country;device\nrank tracker;/rank;Core;US;desktop",
-      "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.",
-    ],
-    [
-      "tab",
-      "keyword\ttarget_url\ttags\tcountry\tdevice\nrank tracker\t/rank\tCore\tUS\tdesktop",
-      "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.",
-    ],
-  ])("shows %s CSV parser guidance and blocks review", async (_separator, csv, message) => {
+    ["semicolon", "keyword;target_url;tags;country;device\nrank tracker;/rank;Core;US;desktop"],
+    ["tab", "keyword\ttarget_url\ttags\tcountry\tdevice\nrank tracker\t/rank\tCore\tUS\tdesktop"],
+  ])("parses %s CSV inputs natively and opens review", async (_separator, csv) => {
     const { addKeywordsAction } = renderDrawer({ initialTab: "csv" });
 
     fireEvent.change(screen.getByLabelText("Paste CSV"), { target: { value: csv } });
-    expect(await screen.findByText(message)).toBeInTheDocument();
-    expect(screen.getByText("0 keywords parsed")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /review keywords/i })).toBeDisabled();
+    expect(await screen.findByText("1 keyword parsed")).toBeInTheDocument();
+    const review = screen.getByRole("button", { name: /review keywords/i });
+    expect(review).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: /review keywords/i }));
-    expect(screen.queryByRole("heading", { name: "Review keywords" })).not.toBeInTheDocument();
+    fireEvent.click(review);
+    expect(await screen.findByRole("heading", { name: "Review keywords" })).toBeInTheDocument();
     expect(addKeywordsAction).not.toHaveBeenCalled();
   });
 
@@ -727,12 +719,16 @@ describe("AddKeywordDrawer", () => {
   it("does not let a hidden CSV error disable manual keyword submission", async () => {
     renderDrawer({ initialTab: "csv" });
     fireEvent.change(screen.getByLabelText("Paste CSV"), {
-      target: { value: "keyword;country\nrank tracker;US" },
+      target: { value: 'keyword,country\n"rank tracker,US' },
     });
     expect(screen.getByRole("button", { name: /review keywords/i })).toBeDisabled();
 
     fireEvent.click(screen.getByRole("radio", { name: "Manual" }));
-    fireEvent.change(screen.getByLabelText("Keywords"), { target: { value: "rank tracker" } });
+    fireEvent.change(screen.getByLabelText("Keywords"), {
+      target: { value: "rank tracker\nrank tracker\nseo tool" },
+    });
+    expect(screen.getByText("2 / 500")).toBeInTheDocument();
+    expect(screen.getByText("1 duplicate(s) in list")).toBeInTheDocument();
     const submit = screen.getByRole("button", { name: "Add keywords" });
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
@@ -869,25 +865,24 @@ it("keeps one drawer and all keyword and market drafts across the schedule Back 
 });
 
 it("saves a schedule inside the market creator, creates pasted keywords and selects the market", async () => {
-  const user = setupUser();
   const createdScheduleId = `sch_${"s".repeat(24)}`;
   renderDrawer({ projectMarkets: { ...projectMarkets, marketCreation } });
   fireEvent.change(screen.getByLabelText("Keywords"), { target: { value: "original keyword" } });
   await openMarketStep();
   await completeDefinition();
-  await user.click(screen.getByRole("radio", { name: "Paste keywords" }));
+  clickControl("Paste keywords", "radio");
   fireEvent.change(screen.getByRole("textbox", { name: "Paste keywords" }), {
     target: { value: "market keyword" },
   });
-  await user.click(screen.getByRole("button", { name: "New schedule" }));
+  clickControl("New schedule");
   fetchMock.mockResolvedValueOnce({
     ok: true,
     json: async () => ({ data: { publicId: createdScheduleId } }),
   } as never);
-  await user.click(screen.getByRole("button", { name: "Save schedule" }));
+  clickControl("Save schedule");
   expect(await screen.findByRole("heading", { name: "New market" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Schedule" })).toHaveTextContent("Daily 06:00");
-  await user.click(screen.getByRole("button", { name: "Create market" }));
+  clickControl("Create market");
   await waitFor(() => expect(createProjectMarket).toHaveBeenCalledOnce());
   expect(createProjectMarket).toHaveBeenCalledWith(
     expect.objectContaining({
@@ -898,7 +893,7 @@ it("saves a schedule inside the market creator, creates pasted keywords and sele
   );
   expect(screen.getByLabelText("Keywords")).toHaveValue("original keyword");
   expect(screen.getByRole("button", { name: "Markets" })).toHaveTextContent("2 markets selected");
-  await user.click(screen.getByRole("button", { name: "Schedule" }));
+  clickControl("Schedule");
   expect(screen.getByRole("menuitem", { name: "Daily 06:00" })).toBeVisible();
 });
 

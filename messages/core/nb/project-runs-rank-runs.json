@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Alle kjøringer",
+      "alphabeticalByKeyword": "Alfabetisk etter søkeord.",
+      "alphabetical": "Alfabetisk",
+      "allTargets": "Alle",
+      "api": "API",
+      "archived": "Arkivert",
+      "cancel": "Avbryt",
+      "cancelling": "Avbryter",
+      "cancelRun": "Avbryt kjøring",
+      "copyParentRunId": "Kopier ID for overordnet kjøring",
+      "copyRunId": "Kopier kjørings-ID {id}",
+      "cost": "Kostnad",
+      "duration": "Varighet",
+      "emptyDescription": "Kjøringer vises her når en kjøring starter - manuelt, fra en tidsplan eller via API-et.",
+      "emptyTitle": "Ingen kjøringer ennå",
+      "firstCheck": "Første sjekk {relative}",
+      "firstCheckIn": "Første sjekk om",
+      "filterTargets": "Filtrer mål",
+      "from": "fra",
+      "history": "Historikk",
+      "inProgress": "Pågår",
+      "keepRun": "Behold kjøring",
+      "keyword": "Søkeord",
+      "launchedBy": "Startet av",
+      "loadMore": "Last inn flere",
+      "loadTwentyMore": "Last inn 20 til",
+      "loadingTargets": "Kunne ikke laste inn flere mål. Prøv igjen.",
+      "manualRun": "Manuell kjøring",
+      "manageSchedules": "Administrer tidsplaner",
+      "newRunsWhileReading": "{count, plural, one {# kjøring startet mens du leste} other {# kjøringer startet mens du leste}}",
+      "newestFirst": "Nyeste først",
+      "newestFirstActive": "Nyeste først mens denne kjøringen er aktiv.",
+      "nextCheck": "Neste sjekk {relative}",
+      "nextSevenDays": "Neste 7 dager · tidligst først",
+      "noScheduledRuns": "Ingen planlagte kjøringer skal kjøre de neste 7 dagene.",
+      "notStarted": "Ikke startet",
+      "nothingBilled": "ingenting fakturert",
+      "nothingSent": "Ingenting ble sendt.",
+      "planned": "Planlagt",
+      "plannedRun": "Planlagt kjøring",
+      "plannedRunCount": "{count, plural, one {# planlagt kjøring} other {# planlagte kjøringer}}",
+      "progress": "Fremdrift",
+      "progressAria": "Fremdrift for kjøringen: {progress}",
+      "provider": "Leverandør",
+      "aTeamMember": "et teammedlem",
+      "durationMinutes": "{count, plural, one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# t {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# søkeord} other {# søkeord}} · {targets, plural, one {# mål} other {# mål}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# søkeord} other {# søkeord}} / {targets, plural, one {# mål} other {# mål}}",
+      "relative": {
+        "days": "om {count, number} d",
+        "dueNow": "skal kjøre nå",
+        "hours": "om {count, number} t",
+        "minutes": "om {count, number} min",
+        "notScheduled": "Ikke planlagt",
+        "shortDays": "{count, number} d",
+        "shortHours": "{count, number} t",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Alle sporede søkeord",
+        "filter": "Filtrerte søkeord",
+        "legacy_schedule": "Tidsplanlagte søkeord",
+        "rerun": "Utvalg som kjøres på nytt",
+        "retry_failed": "Mislykkede mål",
+        "scheduled_due": "Planlagte oppføringer som skal kjøre",
+        "selected": "Valgte søkeord",
+        "single": "Ett søkeord"
+      },
+      "remaining": "Gjenstår",
+      "retry": "Prøv på nytt",
+      "retryDeferred": "Prøv {count, number} {count, plural, one {utsatt mål} other {utsatte mål}} på nytt",
+      "retryFailed": "Prøv {count, number} {count, plural, one {mislykket mål} other {mislykkede mål}} på nytt",
+      "retryRun": "Kjør på nytt",
+      "retryNow": "Prøv på nytt nå",
+      "run": "Kjøring",
+      "runCount": "{count, plural, one {# kjøring} other {# kjøringer}}",
+      "runCounters": "Kjøringstellere",
+      "runInProgress": "Kjøring pågår",
+      "runNotices": "Kjøringsmerknader",
+      "runOptions": "Kjøringsvalg",
+      "runScope": "Kjøringsomfang",
+      "runTargetFilters": "Filtrer mål",
+      "runTargets": "Mål i denne kjøringen",
+      "runs": "Kjøringer",
+      "runsCouldNotLoad": "Kjøringer kunne ikke lastes inn. Prøv igjen.",
+      "runsRefreshFailed": "Fullførte kjøringer kunne ikke oppdateres. Prøv igjen.",
+      "scheduled": "Tidsplanlagt",
+      "scheduleActor": "Tidsplan",
+      "scheduledRun": "Tidsplanlagt kjøring",
+      "selection": "Utvalg",
+      "show": "Vis",
+      "showingMore": "Viser {count, number} - flere er tilgjengelige",
+      "skipOnce": "Hopp over én gang",
+      "skipped": "Hoppet over",
+      "startRun": "Kjør nå",
+      "started": "Startet",
+      "status": "Status",
+      "target": "{count, plural, one {# mål} other {# mål}}",
+      "targets": "{count, plural, one {# mål} other {# mål}}",
+      "targetsInRun": "Mål i denne kjøringen",
+      "unavailable": "-",
+      "unknownDate": "en ukjent dato",
+      "updateFailed": "Kjøringen kunne ikke oppdateres. Prøv igjen.",
+      "you": "Du",
+      "actions": {
+        "editBudget": "Rediger budsjett",
+        "connectionSettings": "Tilkoblingsinnstillinger",
+        "workerStatus": "Status for bakgrunnstjenesten",
+        "reviewUsage": "Se gjennom forbruk"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Rapportert leverandørkostnad denne måneden (UTC): {spent}. Månedlig budsjettgrense for prosjektet: {cap}. } other {}}Se gjennom forbruket for å se gjeldende grenser og eventuell uavklart avstemming.",
+        "budgetReached": "Budsjett nådd",
+        "guidance": "Veiledning for blokkert kjøring",
+        "keywordArchived": "Søkeord arkivert",
+        "keywordArchivedDescription": "Dette søkeordet ble arkivert før sjekken startet, så sjekken ble stoppet før den kostet noe.",
+        "locationLanguageUnavailable": "Språk og sted utenfor katalogen",
+        "marketInactive": "Marked ikke aktivt",
+        "marketInactiveDescription": "Markedet for dette søkeordet er satt på pause, så sjekken ble stoppet før den kostet noe.",
+        "noProvider": "Ingen fungerende leverandør",
+        "noProviderDescription": "Se gjennom den valgte datakilden under «Leverandører» for å starte denne kjøringen.",
+        "providerUnavailable": "Leverandør utilgjengelig",
+        "providerUnavailableDescription": "Leverandøren er ikke tilgjengelig akkurat nå. Kjøringen starter av seg selv når tilkoblingen er tilbake.",
+        "targetPaused": "Mål på pause - fortsetter når du opphever pausen",
+        "waiting": "Venter på å starte",
+        "waitingDescription": "Se hva som hindrer denne kjøringen i å starte.",
+        "workerCloudDescription": "Bakgrunnstjenesten er ikke tilgjengelig akkurat nå. Kjøringen starter av seg selv når tilkoblingen er tilbake.",
+        "workerSelfHostDescription": "Bakgrunnstjenesten kjører ikke. Start den på nytt, så starter kjøringen av seg selv.",
+        "workerWaiting": "Venter på bakgrunnstjenesten",
+        "reviewUsage": "Se gjennom budsjett og forbruk",
+        "reviewUsageDescription": "Denne kjøringen er blokkert. Se gjennom forbruket og eventuell uavklart avstemming før du prøver igjen. En månedlig nullstilling løser ikke nødvendigvis problemet.",
+        "usageUnconfirmed": "Forbruket må bekreftes",
+        "usageUnconfirmedDescription": "Tidligere forbruk er ikke bekreftet. Se gjennom forbruket før du prøver igjen.",
+        "planRequired": "Blokkert: plan kreves",
+        "verifyProvider": "Blokkert: bekreft leverandør",
+        "reason": "Blokkert: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Avbryting gjelder bare denne kjøringen. Den endrer ikke tidsplanen og fjerner ikke fullførte resultater.",
+        "completedKept": "Fullførte mål og resultatene deres beholdes.",
+        "outcome": "Utfall av avbryting",
+        "providerFinishes": "Mål som allerede er hos leverandøren, fullføres og faktureres.",
+        "stateLine": "{count, plural, one {# mål kan fortsatt være hos leverandøren.} other {# mål kan fortsatt være hos leverandøren.}}",
+        "title": "Avbryt denne kjøringen?",
+        "unsentStop": "Mål som ikke er sendt, stoppes med en gang."
+      },
+      "counters": {
+        "cancelledNote": "stoppet før sending",
+        "completedNote": "sjekker fullført",
+        "deferredNote": "prøves på nytt i neste kjøring",
+        "failedNote": "ingen posisjon lagret",
+        "notTerminal": "venter eller kjører",
+        "skippedBeforeStart": "{count, plural, one {# hoppet over før start} other {# hoppet over før start}}",
+        "showReviewTargets": "{count, plural, one {Vis # mål som må gjennomgås} other {Vis # mål som må gjennomgås}}",
+        "unconfirmedTargets": "{count, plural, one {# ubekreftet mål} other {# ubekreftede mål}}",
+        "checkedRanked": "{checked, number} sjekket, {ranked, number} rangert"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Budsjettet ble nådd før prisen for denne sjekken var klar.",
+          "label": "Budsjett nådd"
+        },
+        "budget_missing": {
+          "detail": "Det er ikke satt et månedsbudsjett for dette prosjektet.",
+          "label": "Budsjett mangler"
+        },
+        "credentials_unavailable": {
+          "detail": "Påloggingsopplysninger hos leverandøren er ikke tilgjengelige for denne sjekken.",
+          "label": "Påloggingsopplysninger utilgjengelige"
+        },
+        "credits_exhausted": {
+          "detail": "Betalingssaldoen var brukt opp før denne sjekken ble kjørt.",
+          "label": "Kreditter brukt opp"
+        },
+        "dispatcher_disabled": {
+          "detail": "Utsendingen av posisjonssjekker er slått av i denne installasjonen.",
+          "label": "Utsending slått av"
+        },
+        "keyword_archived": {
+          "detail": "Søkeordet ble arkivert før denne sjekken kunne starte.",
+          "label": "Søkeord arkivert"
+        },
+        "market_inactive": {
+          "detail": "Markedet for dette søkeordet er ikke lenger aktivt.",
+          "label": "Marked inaktivt"
+        },
+        "migration_hold": {
+          "detail": "Sjekker er satt på pause mens dette prosjektet står på vent under migrering.",
+          "label": "Migreringssperre"
+        },
+        "no_provider": {
+          "detail": "Ingen leverandør var tilgjengelig for denne sjekken.",
+          "label": "Ingen leverandør"
+        },
+        "openIntegrations": "Åpne leverandører",
+        "primary_provider_not_dataforseo": {
+          "detail": "Tidsplanlagte sjekker i kø kjører bare når DataForSEO er hovedleverandør.",
+          "label": "Sjekker i kø krever DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Dette prosjektet er ikke kvalifisert for tidsplanlagte posisjonssjekker.",
+          "label": "Prosjektet kan ikke kjøre sjekker"
+        },
+        "provider_account_blocked": {
+          "detail": "Denne sjekken ble ikke sendt fordi leverandørkontoen trenger oppfølging.",
+          "label": "Leverandørkontoen trenger oppfølging"
+        },
+        "project_read_only": {
+          "detail": "Dette prosjektet er skrivebeskyttet, så sjekken ble utsatt.",
+          "label": "Prosjektet er skrivebeskyttet"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Tidsplanlagte DataForSEO-sjekker er slått av i denne installasjonen.",
+          "label": "Tidsplanlagte sjekker slått av"
+        },
+        "queued_submission_disabled": {
+          "detail": "Innsending av posisjonssjekker i kø er slått av for gjeldende planleggingsmodus.",
+          "label": "Innsending slått av"
+        },
+        "quote_unavailable": {
+          "detail": "Prisen fra leverandøren var ikke tilgjengelig. Dette målet prøves på nytt i neste kjøring.",
+          "label": "Pris utilgjengelig"
+        },
+        "rate_limited": {
+          "detail": "Leverandørens forespørselsgrense utsatte denne sjekken til neste kjøring.",
+          "label": "Forespørselsgrense nådd"
+        },
+        "reviewBudget": "Se gjennom budsjett",
+        "schedule_ineligible": {
+          "detail": "Tidsplanen for dette søkeordet tillater ikke lenger en automatisk sjekk.",
+          "label": "Tidsplanen er ikke automatisk"
+        },
+        "unknown": {
+          "detail": "Denne sjekken ble utsatt og prøves på nytt i neste kjøring.",
+          "label": "Utsatt"
+        },
+        "usage_unconfirmed": {
+          "detail": "Forbruket hos leverandøren er ikke fullt ut bekreftet, så denne sjekken ble utsatt.",
+          "label": "Forbruk ikke bekreftet"
+        }
+      },
+      "facts": {
+        "actual": "faktisk",
+        "blockedSince": "Blokkert siden",
+        "chosenAtLaunch": "valgt ved start",
+        "cost": "Kostnad",
+        "deferredBeforeProvider": "utsatt før en leverandør ble valgt",
+        "elapsed": "Medgått tid",
+        "estimated": "Estimert kostnad",
+        "estimate": "estimat",
+        "estimateWithCost": "estimat {cost}",
+        "finished": "Fullført {time}",
+        "firstCheck": "Første sjekk om",
+        "noRateYet": "ingen sats ennå",
+        "notChosen": "ikke valgt",
+        "notChosenYet": "ikke valgt ennå",
+        "notFinished": "Ikke fullført",
+        "nothingBilled": "ingenting fakturert",
+        "scheduledOccurrence": "tidsplanlagt forekomst",
+        "selection": "Utvalg",
+        "setWhenPlanned": "satt ved planlegging",
+        "spreadAcrossDay": "fordelt gjennom dagen",
+        "spreadAcrossInterval": "fordelt over intervallet",
+        "spent": "Brukt så langt",
+        "started": "Startet {time}",
+        "startsAtScheduledTime": "starter til planlagt tid",
+        "startsIn": "Starter om",
+        "startsWithinMinutes": "starter innen {count, number} min fra planlagt tid",
+        "waitingToStart": "Venter på å starte",
+        "waitingForWorker": "Venter på bakgrunnstjenesten",
+        "executedBy": "Utførende leverandør"
+      },
+      "filters": {
+        "all": "Alle",
+        "targets": "{count, plural, one {# mål} other {# mål}}"
+      },
+      "notices": {
+        "budgetReached": "Målene er satt på pause fordi budsjettet er nådd.",
+        "checksRunning": "Posisjonssjekker kjører.",
+        "dismiss": "Lukk",
+        "dismissAria": "Lukk denne merknaden",
+        "editBudget": "Rediger budsjett",
+        "failedTargets": "{count, plural, one {# mål mislyktes de siste 24 timene.} other {# mål mislyktes de siste 24 timene.}}",
+        "keywordDetail": "Posisjonsdata vises når målene som kjører, er ferdige.",
+        "resume": "Rediger budsjettet for å gjenoppta målene.",
+        "retry": "Prøv på nytt",
+        "retryAria": "Prøv mislykkede mål på nytt",
+        "viewRuns": "Vis kjøringer"
+      },
+      "plannedSection": {
+        "budgetReached": "Målene er satt på pause fordi budsjettet er nådd.",
+        "editBudget": "Rediger budsjett",
+        "runNow": "Kjør nå",
+        "running": "Kjører",
+        "scheduled": "Tidsplanlagt"
+      },
+      "summary": {
+        "matched": "Startet for {started, number} av {total, number} valgte mål",
+        "processed": "{processed, number} av {total, number} mål er behandlet",
+        "selected": "{count, plural, one {# mål valgt} other {# mål valgt}}",
+        "skippedBy": "Hoppet over av {name} {date}",
+        "skippedExplanation": "Mål som hoppes over, sendes aldri til en leverandør og koster ingenting.",
+        "resultNotConfirmed": "Resultatet er ikke bekreftet",
+        "viewCheckLog": "Vis sjekklogg",
+        "unconfirmedPosition": "Ingen bekreftet posisjon ble lagret for de berørte sjekkene. Det trengs en egen sjekk for å se etter en ny posisjon.",
+        "unconfirmedResults": "{count, plural, one {Vi kunne ikke bekrefte leverandørens resultat for en sjekk. Sjekken ble ikke prøvd på nytt for å unngå dobbelt forbruk.} other {Vi kunne ikke bekrefte leverandørens resultater for flere sjekker. Disse sjekkene ble ikke prøvd på nytt for å unngå dobbelt forbruk.}}"
+      },
+      "table": {
+        "actual": "faktisk",
+        "archived": "Arkivert",
+        "cost": "Kostnad",
+        "device": "Enhet",
+        "keyword": "Søkeord",
+        "market": "Marked",
+        "next": "Neste",
+        "perRun": "per kjøring",
+        "position": "Posisjon",
+        "progress": "Fremdrift",
+        "progressValue": "{processed, number} / {total, number} mål",
+        "run": "Kjøring",
+        "scheduledBy": "Hoppet over av {name} · aldri sendt",
+        "selection": "Utvalg",
+        "started": "Startet",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Merknad",
+        "providerAuth": "Leverandøren må kobles til på nytt med gyldige tilgangsopplysninger.",
+        "providerBilling": "Leverandørkontoen trenger midler før denne sjekken kan kjøre.",
+        "providerRateLimited": "Leverandørens forespørselsgrense er midlertidig nådd.",
+        "providerRestricted": "Leverandøren har begrenset denne kontoen.",
+        "providerTransient": "Leverandøren er midlertidig utilgjengelig.",
+        "providerUnknown": "Leverandøren kunne ikke fullføre denne sjekken.",
+        "skippedBeforeStart": "Hoppet over før start",
+        "sendUnconfirmed": "Ikke prøvd på nytt for å unngå dobbelt forbruk.",
+        "stoppedAfterStart": "Stoppet etter start",
+        "providerCapacityUnavailable": "Sjekker er midlertidig utilgjengelige hos denne leverandøren. Du ble ikke belastet. Prøv igjen senere, eller koble til dine egne leverandørnøkler.",
+        "costNotRecorded": "Kostnad ikke registrert",
+        "scheduleChanged": "Tidsplanen ble endret. Avbrutt før den startet.",
+        "organicDepthNotCovered": "De organiske resultatene som ble returnert, dekket ikke forespurt dybde, så verken posisjon eller fravær kunne fastslås.",
+        "waiting": "Venter",
+        "notInTop": "Ikke i topp {depth, number}",
+        "fallback": "{failed} mislyktes ({detail}), fullført med {completed}",
+        "coverageUnknown": "Ukjent dekning"
+      },
+      "operations": "Operasjoner",
+      "usageNotRecorded": "Ikke registrert",
+      "estimatedOperations": "estimat {count}",
+      "needsReview": "Må gjennomgås",
+      "retryReview": {
+        "title": "Se gjennom utsatte sjekker",
+        "cancel": "Avbryt",
+        "confirm": "Prøv disse sjekkene på nytt",
+        "warning": "Hvert nytt forsøk er et betalt forsøk og avhenger av leverandørkontoens gjeldende status. Hvis tilkoblingen er blokkert, kan sjekkene bli utsatt igjen.",
+        "targets": "{count, plural, one {# sjekk som skal prøves på nytt} other {# sjekker som skal prøves på nytt}}",
+        "loadFailed": "Kunne ikke laste inn sjekkene. Lukk dialogen og prøv igjen.",
+        "desktop": "Datamaskin",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Bekreft tilkoblingen din til {provider}",
+      "connectionVerified": "Tilkoblingen er bekreftet. Disse sjekkene er fortsatt utsatt. Neste tidsplanlagte kjøring kan bruke denne tilkoblingen.",
+      "sealedAccountPaused": "Den godkjente leverandøren er satt på pause. Start en ny kjøring for å se en oppdatert kostnadsoversikt før du betaler for et nytt forsøk.",
+      "startNewRun": "Start en ny kjøring",
+      "accountBlock": {
+        "provider_billing": "{provider}: ikke sendt fordi fakturering eller kapasitet trenger oppfølging.",
+        "provider_auth": "{provider}: ikke sendt fordi påloggingsopplysningene ble avvist.",
+        "provider_account_restricted": "{provider}: ikke sendt fordi tilgangen ble begrenset.",
+        "not_verified": "{provider}: ikke sendt fordi kontoen ikke var bekreftet.",
+        "accounting_review": "{provider}: ikke sendt i påvente av avstemming."
+      },
+      "retryLinks": "Relaterte kjøringer",
+      "retryOf": "Nytt forsøk på {id}",
+      "retriedIn": "Forsøkt på nytt i {id}"
+    }
+  }
+}

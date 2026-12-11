@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "आपने किसी दूसरे bisibility अकाउंट में साइन इन रहते हुए Google साइन-इन पूरा किया। जिस अकाउंट से कनेक्शन शुरू किया था, उसमें वापस साइन इन करें और फिर कोशिश करें।",
+        "credentialsDecrypt": "Google साइन-इन हो गया, लेकिन सहेजे गए कनेक्शन का सेटअप पूरा नहीं हो सका। अपने Google अकाउंट में ऐप का एक्सेस हटाएं और फिर से कनेक्ट करें।",
+        "denied": "Google ने बताया कि कनेक्शन अस्वीकार कर दिया गया।",
+        "generic": "Google कनेक्शन पूरा नहीं हुआ। जिस अकाउंट के पास इस प्रॉपर्टी का मालिकाना हक है, उससे फिर कोशिश करें।",
+        "noRefreshToken": "Google ने रीफ़्रेश टोकन नहीं लौटाया। ऐप का एक्सेस हटाएं और फिर से कनेक्ट करें।",
+        "stateExpired": "साइन-इन प्रक्रिया की समय सीमा खत्म हो गई या वह दोबारा शुरू हो गई। एक ही टैब में एक बार फिर कोशिश करें।",
+        "storeFailed": "Google साइन-इन हो गया, लेकिन हमारा सर्वर कनेक्शन पूरा नहीं कर सका। यह हमारी तरफ़ की गड़बड़ी है - फिर कोशिश करें, और बार-बार हो तो हमसे संपर्क करें।"
+      },
+      "searchConsoleSync": "Search Console सिंक पूरा नहीं हुआ। सर्च डेटा आने में कुछ समय लग सकता है। आप \"प्रोवाइडर\" सेक्शन से फिर कोशिश कर सकते हैं।"
+    },
+    "firstCheck": {
+      "back": "वापस",
+      "connect": "कनेक्ट करें",
+      "completion": {
+        "manual": "{keywords, plural, one {आपका # कीवर्ड तैयार है} other {आपके # कीवर्ड तैयार हैं}}। जब तक आप न कहें, कुछ नहीं चलता और न ही कोई खर्च होता है: {objectPronoun} कभी भी <tracker>Rank Tracker</tracker> से चलाएं, या ऑटोमैटिक ट्रैकिंग के लिए <schedules>शेड्यूल</schedules> में शेड्यूल चालू करें।",
+        "paused": "{keywords, plural, one {आपका # कीवर्ड रुका हुआ है} other {आपके # कीवर्ड रुके हुए हैं}}। <schedules>शेड्यूल</schedules> में ट्रैकिंग फिर शुरू करने तक कोई शेड्यूल्ड चेक नहीं चलेगा। आप अब भी {objectPronoun} <tracker>Rank Tracker</tracker> से चला सकते हैं।",
+        "scheduled": "{keywords, plural, one {आपका # कीवर्ड आपके {frequency} शेड्यूल पर अपने आप चलता है} other {आपके # कीवर्ड आपके {frequency} शेड्यूल पर अपने आप चलते हैं}}{nextRun, select, none {} other { - अगला रन {nextRun}}}। या {objectPronoun} कभी भी <tracker>Rank Tracker</tracker> से चलाएं।",
+        "it": "इसे",
+        "them": "इन्हें"
+      },
+      "dataSource": "डेटा सोर्स",
+      "device": {
+        "desktop": "डेस्कटॉप",
+        "mobile": "मोबाइल"
+      },
+      "description": {
+        "completed": "आपके पहले नतीजे तैयार हैं।",
+        "manual": "सब कुछ तैयार है। अपना पहला चेक जब चाहें चलाएं - आपके शुरू करने तक कुछ नहीं चलता।",
+        "noKeywords": "अभी तक कोई कीवर्ड नहीं जोड़ा गया। कीवर्ड जोड़ने के लिए वापस जाएं, या ऐप खोलें और बाद में जोड़ें।",
+        "noProvider": "आपके कीवर्ड तैयार हैं। चेक चलाने के लिए जब तैयार हों, तब डेटा सोर्स चुनें।",
+        "paused": "सब कुछ तैयार है। शेड्यूल फिर शुरू करने तक चेक रुके हुए हैं।",
+        "scheduled": "आपका शेड्यूल {frequency} पर सेट है। आप अभी एक सैंपल चेक भी चला सकते हैं।"
+      },
+      "errors": {
+        "complete": "ऑनबोर्डिंग पूरी नहीं हो सकी। फिर कोशिश करें।",
+        "keyword": "सैंपल कीवर्ड लोड नहीं हो सका। फिर कोशिश करें।",
+        "preview": "सैंपल चेक शुरू नहीं हो सका। फिर कोशिश करें।",
+        "previewUnavailable": "इस बिल्ड में पहले चेक का प्रीव्यू उपलब्ध नहीं है।",
+        "retryKeyword": "कीवर्ड फिर लोड करें",
+        "sampleProject": "सैंपल प्रोजेक्ट असली चेक नहीं चलाते।",
+        "selectKeyword": "सैंपल चेक के लिए एक कीवर्ड चुनें।",
+        "statusUnavailable": "चेक की स्थिति रीफ़्रेश नहीं हो सकी। अपने आप फिर कोशिश हो रही है। इसके पूरा होने तक आप ऐप खोल सकते हैं।",
+        "timezone": "टाइमज़ोन सहेजा नहीं जा सका। फिर कोशिश करें।",
+        "unavailableKeyword": "यह कीवर्ड अब उपलब्ध नहीं है। कीवर्ड चुनने के लिए वापस जाएं।",
+        "waitingForProvider": "चेक चलाने से पहले डेटा सोर्स चुनें।"
+      },
+      "footer": {
+        "hint": "वैकल्पिक: अभी 1 कीवर्ड चेक करें। आपका शेड्यूल नहीं बदलेगा।",
+        "openApp": "ऐप खोलें",
+        "queued": "कतार में",
+        "run": "चेक चलाएं",
+        "running": "{count, plural, one {# सैंपल चेक चल रहा है} other {# सैंपल चेक चल रहे हैं}}",
+        "viewDashboard": "डैशबोर्ड देखें",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "कस्टम क्रॉन",
+        "daily": "दैनिक",
+        "manual": "मैन्युअल",
+        "monthly": "मासिक",
+        "paused": "रुका हुआ",
+        "weekly": "साप्ताहिक"
+      },
+      "matrix": "1 कीवर्ड · {markets, plural, one {# मार्केट} other {# मार्केट}} · {devices} · {checks, plural, one {# चेक} other {# चेक}}",
+      "notConnected": "कनेक्ट नहीं है",
+      "queue": {
+        "completed": "सैंपल {checks, plural, one {चेक पूरा हुआ} other {चेक पूरे हुए}}। ऑटोमैटिक चेक के लिए कीवर्ड को शेड्यूल में जोड़ें।",
+        "completedWithFailures": "सैंपल {checks, plural, one {चेक एक समस्या के साथ पूरा हुआ} other {चेक एक समस्या के साथ पूरे हुए}}। आप नीचे विफल {checks, plural, one {चेक} other {चेक}} फिर चला सकते हैं।",
+        "initial": "{checks, plural, one {# चेक अभी एक बार चलता है ताकि आप इसे काम करते देख सकें।} other {# चेक अभी एक बार चलते हैं ताकि आप इन्हें काम करते देख सकें।}} और कुछ अपने आप नहीं चलता।",
+        "manual": "चेक केवल तब चलते हैं जब आप उन्हें शुरू करें।",
+        "queued": "सैंपल चेक कतार में हैं। वर्कर के उन्हें शुरू करने तक आप डैशबोर्ड खोल सकते हैं।",
+        "running": "सैंपल चेक चल रहे हैं। इनके पूरा होने तक आप डैशबोर्ड खोल सकते हैं।",
+        "sample": "सैंपल प्रोजेक्ट अपना सिंथेटिक रैंकिंग इतिहास बनाए रखते हैं।"
+      },
+      "results": {
+        "checking": "जांच हो रही है...",
+        "completed": "{total, number} में से {completed, number} {total, plural, one {चेक} other {चेक}} · ${cost, number, ::.0000} दर्ज लागत",
+        "completedUnavailable": "{total, number} में से {completed, number} {total, plural, one {चेक} other {चेक}} · दर्ज लागत उपलब्ध नहीं",
+        "completedWithOutcomes": "{total, number} में से {completed, number} {total, plural, one {चेक} other {चेक}} पूरे हुए। बाकी नतीजों की स्थिति देखें।",
+        "device": "{device} डिवाइस",
+        "failed": "{failed, plural, =1 {सैंपल चेक विफल रहा। इसे नीचे फिर चलाएं।} other {{total, number} में से # चेक विफल रहे। सफल नतीजे सुरक्षित रखे गए हैं।}}",
+        "failure": {
+          "budgetExhausted": "मासिक रैंक चेक बजट पूरा हो गया।",
+          "blocked": "यह चेक ब्लॉक है।",
+          "cancelled": "यह चेक रद्द कर दिया गया।",
+          "client": "सैंपल चेक शुरू नहीं हो सका। फिर कोशिश करें।",
+          "deferred": "यह चेक टाल दिया गया।",
+          "failed": "हम यह चेक नहीं चला सके। थोड़ी देर बाद फिर कोशिश करें।",
+          "noProvider": "चेक चलाने से पहले डेटा सोर्स चुनें।",
+          "projectReadOnly": "यह प्रोजेक्ट अभी रीड-ओनली है।",
+          "rateLimited": "प्रोवाइडर की रेट लिमिट पूरी हो गई। थोड़ी देर बाद फिर कोशिश करें।",
+          "sampleProject": "सैंपल प्रोजेक्ट असली चेक नहीं चलाते।",
+          "sendUnconfirmed": "हम पुष्टि नहीं कर सके कि यह चेक भेजा गया था, इसलिए इसे दोबारा नहीं चलाया गया। ज़रूरत हो तो इसे फिर चलाएं।",
+          "skipped": "यह चेक छोड़ दिया गया।",
+          "unexpected": "हमारी तरफ़ से चेक विफल हुआ। थोड़ी देर बाद फिर कोशिश करें।",
+          "measurementPolicy": "नए चेक चलाने से पहले मेज़रमेंट पॉलिसी कॉन्फ़िगर करें।"
+        },
+        "live": "लाइव चेक आमतौर पर एक मिनट के भीतर नतीजे देते हैं।",
+        "notChecked": "अभी चेक नहीं हुआ",
+        "notRanked": "टॉप {depth, number} में नहीं",
+        "queued": "कतार में",
+        "queuedNote": "कतार में लगे चेक तब शुरू होते हैं जब वर्कर रन उठाता है।",
+        "retry": "विफल को फिर चलाएं",
+        "retryNote": "जब आप तैयार हों, बाकी लक्ष्यों के लिए सैंपल चेक चलाएं।",
+        "coverageUnknown": "कवरेज अज्ञात"
+      },
+      "review": {
+        "dataSourceWaiting": "प्रोवाइडर कनेक्ट होते ही चेक शुरू होते हैं।",
+        "bothDevices": "दोनों डिवाइस",
+        "devices": "{count, plural, one {# डिवाइस} other {# डिवाइस}}",
+        "manual": "मैन्युअल - चेक तब चलते हैं जब आप उन्हें शुरू करें",
+        "paused": "रुका हुआ - कोई चेक शेड्यूल नहीं है",
+        "projectTimezone": "प्रोजेक्ट टाइमज़ोन",
+        "schedule": "शेड्यूल",
+        "searchTimezone": "शहर या क्षेत्र",
+        "tracking": "ट्रैकिंग",
+        "trackingSummary": "{keywords, plural, one {# कीवर्ड} other {# कीवर्ड}} · {engine} · {markets} · {devices}"
+      },
+      "title": "पहला चेक",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "आप नहीं हैं?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} और किसी भी अन्य सबडोमेन को भी गिनता है।",
+        "title": "सभी सबडोमेन"
+      },
+      "rootAndWww": {
+        "description": "HTTP और HTTPS में {domains} को गिनता है। अन्य सबडोमेन अलग रहते हैं।",
+        "title": "प्राइमरी डोमेन + www"
+      },
+      "urlPrefix": {
+        "description": "केवल किसी खास पाथ के अंतर्गत आने वाले पेज गिनता है, जैसे {example}।",
+        "title": "केवल URL प्रीफ़िक्स"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "प्रोवाइडर लागत का अनुमान",
+      "monthlyLine": "{schedule, select, manual {टॉप {depth, number} पर मैन्युअल चेक} paused {टॉप {depth, number} पर चेक रुके हुए} custom {टॉप {depth, number} पर कस्टम क्रॉन शेड्यूल शामिल नहीं} other {टॉप {depth, number} पर ≈ {pages, plural, one {# रिज़ल्ट पेज/माह} other {# रिज़ल्ट पेज/माह}}}}",
+      "perRun": "प्रति रन अधिकतम {pages, plural, one {# रिज़ल्ट पेज} other {# रिज़ल्ट पेज}} · {markets, plural, one {# मार्केट} other {# मार्केट}}"
+    },
+    "keywords": {
+      "approachingLimit": "500 कीवर्ड की इंपोर्ट सीमा के करीब",
+      "description": "कीवर्ड पेस्ट करें या जिन डेटा सोर्स को आपने कनेक्ट किया है, उनसे सुझाव इंपोर्ट करें।",
+      "empty": "कम से कम एक कीवर्ड जोड़ें।",
+      "import": {
+        "added": "{count, plural, one {# क्वेरी जोड़ी गई} other {# क्वेरी जोड़ी गईं}}",
+        "choose": "क्वेरी चुनें",
+        "drawer": {
+          "add": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}} जोड़ें",
+          "cancel": "रद्द करें",
+          "clear": "साफ़ करें",
+          "clicks": "क्लिक",
+          "description": "फ़िल्टर की गई Search Console क्वेरी। जिन्हें ट्रैक करना हो, उन्हें चुनें।",
+          "filterAria": "सुझाव फ़िल्टर करें",
+          "filterPlaceholder": "क्वेरी फ़िल्टर करें",
+          "hidden": "{count, plural, one {# कम गुणवत्ता वाली क्वेरी छिपाई गई।} other {# कम गुणवत्ता वाली क्वेरी छिपाई गईं।}}",
+          "hide": "छिपाएं",
+          "impressions": "इंप्र.",
+          "inDraft": "ड्राफ़्ट में",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# कीवर्ड} other {# कीवर्ड}} = +{checks, plural, one {# चेक} other {# चेक}}/माह",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# कीवर्ड} other {# कीवर्ड}} = +{checks, plural, one {# चेक} other {# चेक}}/माह ~ < {minimum, number, ::currency/USD}/माह",
+          "monthlyChecksCost": "+{count, plural, one {# कीवर्ड} other {# कीवर्ड}} = +{checks, plural, one {# चेक} other {# चेक}}/माह ~ {cost, number, ::currency/USD}/माह",
+          "query": "क्वेरी",
+          "selected": "{count, plural, one {# चुना गया} other {# चुने गए}}",
+          "selectionCount": "+{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+          "selectAll": "सभी चुनें",
+          "show": "फिर भी दिखाएं",
+          "title": "Search Console से इंपोर्ट करें",
+          "top": "क्लिक के अनुसार शीर्ष {count, number}",
+          "tracked": "ट्रैक किए गए",
+          "use": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}} उपयोग करें"
+        },
+        "empty": "अभी तक कोई क्वेरी नहीं दिखी - नई Search Console प्रॉपर्टी में कुछ दिन लग सकते हैं।",
+        "expiredAuthorization": "Google अनुमति की समय सीमा खत्म हो गई है।",
+        "import": "Search Console से शीर्ष क्वेरी इंपोर्ट करें",
+        "importing": "शीर्ष क्वेरी इंपोर्ट हो रही हैं...",
+        "loadError": "क्वेरी लोड नहीं हो सकीं। फिर कोशिश करें।",
+        "noSource": "कोई एनालिटिक्स सोर्स कनेक्ट नहीं है।",
+        "rateLimited": "Search Console व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।",
+        "reconnect": "अपना Google खाता फिर से कनेक्ट करें"
+      },
+      "limit": "प्रति इंपोर्ट अधिकतम {maximum, plural, one {# कीवर्ड} other {# कीवर्ड}} जोड़ें।",
+      "marketRequired": "आगे बढ़ने के लिए कम से कम एक मार्केट जोड़ें।",
+      "ranked": {
+        "added": "{count, plural, one {# कीवर्ड जोड़ा गया} other {# कीवर्ड जोड़े गए}}",
+        "add": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}} जोड़ें",
+        "alreadyTracked": "पहले से ट्रैक हो रहा है",
+        "aboutPage": "(लगभग {cost, number, ::currency/USD}/पेज)",
+        "budgetExhausted": "मासिक रैंक चेक बजट पूरा हो गया।",
+        "cancel": "रद्द करें",
+        "choose": "कीवर्ड चुनें",
+        "clear": "साफ़ करें",
+        "connection": "कनेक्शन",
+        "connectionLabel": "DataForSEO कनेक्शन",
+        "description": "इसके लिए आपका DataForSEO अकाउंट इस्तेमाल होता है। कैश किए गए नतीजे कैश की अवधि खत्म होने तक मुफ़्त में दोबारा खोले जा सकते हैं।",
+        "drawerDescription": "वे कीवर्ड जिन पर आपकी साइट पहले से रैंक करती है, अनुमानित ट्रैफ़िक के क्रम में।",
+        "drawerTitle": "DataForSEO से इंपोर्ट करें",
+        "estimatedTraffic": "अनुमानित ट्रैफ़िक",
+        "import": "DataForSEO से इंपोर्ट करें",
+        "importFor": "{domain} जिन कीवर्ड पर रैंक करता है, उन्हें इंपोर्ट करें",
+        "inDraft": "ड्राफ़्ट में",
+        "keyword": "कीवर्ड",
+        "load": "अगले 100 लोड करें",
+        "lookupFailed": "रैंक वाले कीवर्ड का लुकअप विफल रहा। फिर कोशिश करें।",
+        "needsReauth": "DataForSEO अनुमति की समय सीमा खत्म हो गई है।",
+        "noDomain": "रैंक वाले कीवर्ड खोजने से पहले प्रोजेक्ट का मान्य डोमेन जोड़ें।",
+        "noSource": "कोई योग्य DataForSEO कनेक्शन उपलब्ध नहीं है।",
+        "position": "पोज़िशन",
+        "rateLimited": "प्रोवाइडर की रेट लिमिट पूरी हो गई। थोड़ी देर बाद फिर कोशिश करें।",
+        "raiseBudget": "बजट बढ़ाएं",
+        "reconnect": "DataForSEO फिर से कनेक्ट करें",
+        "remaining": "चुने गए: {available, number} में से {selected, number}",
+        "select": "{keyword} चुनें",
+        "selectAll": "सभी चुनें",
+        "selectKeyword": "कीवर्ड चुनें",
+        "spent": "इस सेशन में खर्च: {cost, number, ::currency/USD}{cached, select, yes {। पेज {page, number} कैश किया गया।} other {}}",
+        "table": "रैंक वाले कीवर्ड के सुझाव",
+        "top": "ट्रैफ़िक के अनुसार शीर्ष 3",
+        "tracked": "पहले से ट्रैक हो रहा है",
+        "unsupportedLocation": "DataForSEO पर इस लोकेशन के लिए रैंक वाले कीवर्ड का लुकअप उपलब्ध नहीं है।",
+        "use": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}} उपयोग करें",
+        "variants": "+{count, plural, one {# वेरिएंट} other {# वेरिएंट}}",
+        "volume": "वॉल्यूम"
+      },
+      "placeholder": "हर लाइन में एक कीवर्ड",
+      "saveError": "कीवर्ड सहेजे नहीं जा सके। फिर कोशिश करें।",
+      "summary": "{keywords, plural, one {# यूनिक कीवर्ड} other {# यूनिक कीवर्ड}}{duplicates, plural, =0 {} one { · # डुप्लिकेट लाइन अनदेखी की गई} other { · # डुप्लिकेट लाइनें अनदेखी की गईं}}",
+      "tooLong": "{count, plural, one {# लाइन में कीवर्ड तय सीमा से लंबा है।} other {# लाइनों में कीवर्ड तय सीमा से लंबे हैं।}} कीवर्ड की अधिकतम लंबाई {maximum, plural, one {# अक्षर} other {# अक्षर}} है।",
+      "skip": "कीवर्ड जोड़ना छोड़ें और पहला चेक खोलें",
+      "skipLabel": "अभी छोड़ें",
+      "title": "कीवर्ड",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "लॉग आउट करें",
+    "navigation": {
+      "back": "वापस",
+      "continue": "जारी रखें",
+      "savingKeywords": "कीवर्ड सहेजे जा रहे हैं...",
+      "viewDashboard": "डैशबोर्ड देखें"
+    },
+    "metadata": {
+      "description": "bisibility प्रोजेक्ट सेट अप करें।",
+      "title": "ऑनबोर्डिंग"
+    },
+    "markets": {
+      "add": "मार्केट जोड़ें",
+      "another": "एक और मार्केट",
+      "drawer": {
+        "active": "{market} पहले से सक्रिय है।",
+        "allLanguages": "सभी भाषाएं",
+        "archived": "{market} आर्काइव किया गया था। उपयोग करने से पहले इसे \"मार्केट\" सेक्शन से बहाल करें।",
+        "cancel": "रद्द करें",
+        "country": "देश",
+        "create": "मार्केट बनाएं",
+        "createFailed": "मार्केट नहीं बनाया जा सका।",
+        "customName": "कस्टम नाम (वैकल्पिक)",
+        "description": "एक लोकेशन और एक भाषा, जिन्हें आप साथ ट्रैक करते हैं।",
+        "language": "भाषा",
+        "location": "लोकेशन",
+        "locationHint": "डिफ़ॉल्ट रूप से पूरा देश चुना जाता है। इसके बजाय किसी शहर या क्षेत्र को ट्रैक करने के लिए खोजें।",
+        "marketDefinition": "मार्केट परिभाषा",
+        "marketName": "मार्केट का नाम",
+        "newMarket": "नया मार्केट",
+        "newSchedule": "नया शेड्यूल",
+        "noLocationResults": "कोई मेल खाता क्षेत्र या शहर नहीं मिला। कोई और नाम आज़माएं या पूरा देश चुनें।",
+        "searchAllLanguages": "सभी भाषाओं में खोजें",
+        "searchLocations": "क्षेत्र और शहर खोजें",
+        "searchingLocations": "क्षेत्र और शहर खोजे जा रहे हैं...",
+        "suggested": "सुझाए गए",
+        "backToMarket": "मार्केट पर वापस जाएं"
+      },
+      "errors": {
+        "createProjectFirst": "मार्केट जोड़ने से पहले प्रोजेक्ट बनाएं।"
+      },
+      "maximum": "अधिकतम {count, plural, one {# मार्केट चुना गया है} other {# मार्केट चुने गए हैं}}।",
+      "remove": "{market} / {language} हटाएं",
+      "title": "मार्केट"
+    },
+    "page": {
+      "description": "अपनी वेबसाइट को ट्रैक करना शुरू करने के कुछ आसान चरण।",
+      "title": "अपना प्रोजेक्ट सेट अप करें",
+      "backToProjects": "प्रोजेक्ट पर वापस जाएं"
+    },
+    "projectOptions": {
+      "importError": "इंपोर्ट प्रोजेक्ट नहीं खोला जा सका।",
+      "openingImport": "इंपोर्ट खोला जा रहा है...",
+      "restoreProject": "प्रोजेक्ट बहाल करें",
+      "restoreProjectTooltip": "किसी दूसरे bisibility इंस्टेंस से प्रोजेक्ट पैकेज इंपोर्ट करें। हम एक लोकल प्रोजेक्ट बनाएंगे और उसका डेटा बहाल करेंगे। प्रोवाइडर क्रेडेंशियल और API कुंजियां शामिल नहीं हैं।",
+      "sampleProject": "सैंपल प्रोजेक्ट लोड करें",
+      "sampleHelp": "एक अस्थायी सैंपल प्रोजेक्ट लोड करता है और बाकी सेटअप छोड़ देता है।",
+      "moreOptions": "और"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "एफ़िलिएट लिंक",
+        "balance": "बैलेंस: {balance, number}",
+        "dataforseo": {
+          "capability": "कीवर्ड रिसर्च और डिफ़िकल्टी को भी सपोर्ट करता है।",
+          "costCaption": "प्रति चेक भुगतान - ~$0.004 से ~$0.008 तक",
+          "costDetail": "आपकी कॉन्फ़िगर की गई डेप्थ के हिसाब से USD में बिलिंग होती है। टॉप 10 पर लागत लगभग $0.004 से $0.008 तक और टॉप 100 पर लगभग $0.022 से $0.044 तक होती है, क्योंकि चेक के नतीजे बदले हुए दिखें तो उन्हें एक बार और पढ़ा जाता है। प्रति चेक सिर्फ़ एक पेज पढ़ने के लिए आप प्रोजेक्ट की सेटिंग्स में बहाल किए गए नतीजों का विकल्प बंद कर सकते हैं। नए अकाउंट को $1 का ट्रायल क्रेडिट मिलता है। टॉप-अप $50 से शुरू होते हैं और यह कोई मासिक शुल्क नहीं है।",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "API क्रेडेंशियल पाएं",
+        "group": "SERP प्रोवाइडर",
+        "label": "अपना प्रोवाइडर चुनें",
+        "notice": "कनेक्शन प्रति प्रोवाइडर सहेजे जाते हैं - बदलने पर डिस्कनेक्ट नहीं होता।",
+        "serpapi": {
+          "capability": "केवल रैंक चेक।",
+          "costCaption": "प्लान आधारित - मासिक सर्च कोटा, 250 सर्च/माह मुफ़्त",
+          "costDetail": "प्लान में मासिक सर्च शामिल हैं; मुफ़्त प्लान में 250 हैं। टॉप-N चेक हर 10 नतीजों पर अधिकतम एक सर्च का उपयोग करता है, और मैच जल्दी मिल जाने पर अक्सर कम।",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "कनेक्टेड",
+          "dirty": "बिना सहेजे बदलाव",
+          "failed": "टेस्ट विफल",
+          "idle": "कनेक्ट नहीं है",
+          "tested": "सत्यापित"
+        },
+        "tooltip": "लाइव रैंकिंग किसी सपोर्टेड डेटा प्रोवाइडर से आती है। \"प्रोवाइडर\" में चुनें कि इसका उपयोग कैसे करना है। आप पहले कीवर्ड जोड़ सकते हैं और सोर्स बाद में चुन सकते हैं।"
+      },
+      "credentials": {
+        "connected": "{provider} कनेक्टेड",
+        "fields": {
+          "apiKey": "API कुंजी",
+          "apiLogin": "API लॉगिन",
+          "apiPassword": "API पासवर्ड",
+          "apiPasswordDescription": "अपने अकाउंट का पासवर्ड नहीं, अपना API पासवर्ड इस्तेमाल करें।",
+          "apiPasswordPlaceholder": "API पासवर्ड",
+          "apiKeyPlaceholder": "आपकी निजी API कुंजी",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "सहेजा गया और एन्क्रिप्टेड। मौजूदा मान रखने के लिए खाली छोड़ें, या बदलने के लिए नया मान दर्ज करें।",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "सहेजा गया कनेक्शन रखने के लिए क्रेडेंशियल खाली छोड़ें।",
+        "save": "कनेक्शन सहेजें",
+        "saveHint": "क्रेडेंशियल टेस्ट करें और सहेजें।",
+        "test": "कनेक्शन टेस्ट करें",
+        "failed": "कनेक्शन टेस्ट विफल रहा। क्रेडेंशियल जांचें और फिर कोशिश करें।",
+        "title": "API क्रेडेंशियल",
+        "verified": "{provider} सत्यापित"
+      },
+      "errors": {
+        "costPrecision": "अधिकतम 4 दशमलव स्थान उपयोग करें।",
+        "credentialTooLong": "क्रेडेंशियल अधिकतम {maximum, plural, one {# अक्षर} other {# अक्षरों}} के होने चाहिए।",
+        "loginRequired": "अपना API लॉगिन दर्ज करें।",
+        "save": "प्रोवाइडर कनेक्शन सहेजा नहीं जा सका। फिर कोशिश करें।",
+        "saveBeforeContinue": "आगे बढ़ने से पहले प्रोवाइडर सहेजें।",
+        "secretRequired": "अपना API पासवर्ड दर्ज करें।",
+        "test": "प्रोवाइडर कनेक्शन टेस्ट नहीं हो सका। फिर कोशिश करें।",
+        "testBeforeConnect": "{provider} को कनेक्ट करने से पहले टेस्ट करें।"
+      },
+      "modal": {
+        "cancel": "रद्द करें",
+        "save": "कनेक्शन सहेजें",
+        "title": "प्रोवाइडर कनेक्ट करें"
+      },
+      "searchConsole": {
+        "label": "Search Console · वैकल्पिक",
+        "tooltip": "Search Console वे क्वेरी दिखाता है जिन पर आपकी साइट पहले से रैंक करती है। कीवर्ड सुझावों के लिए मुफ़्त इंपोर्ट; यह रैंकिंग चेक नहीं कर सकता।"
+      },
+      "title": "रैंक डेटा",
+      "skip": "प्रोवाइडर कनेक्शन छोड़ें और कीवर्ड को रुकी हुई स्थिति में जोड़ें",
+      "skipLabel": "अभी छोड़ें",
+      "video": {
+        "dataforseo": {
+          "description": "खाता बनाएं, अपने API क्रेडेंशियल ढूंढें और अपना खाता सत्यापित करें।",
+          "title": "DataForSEO खाता सेटअप"
+        },
+        "serpapi": {
+          "description": "अकाउंट बनाएं और अपनी API कुंजी ढूंढें।",
+          "title": "SerpApi खाता सेटअप"
+        },
+        "watch": "सेटअप गाइड देखें"
+      },
+      "description": "चुनें कि आपके रैंक चेक किससे चलेंगे। आप इसे बाद में \"प्रोवाइडर\" में बदल सकते हैं।"
+    },
+    "residency": {
+      "message": "आपका डेटा {region} में संग्रहीत और प्रोसेस किया जाता है।"
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "प्रॉपर्टी बदलें",
+        "connect": "कनेक्ट करें",
+        "connecting": "कनेक्ट हो रहा है...",
+        "loading": "प्रॉपर्टी लोड हो रही हैं...",
+        "otherAccount": "दूसरा खाता उपयोग करें",
+        "select": "प्रॉपर्टी चुनें",
+        "useSelected": "चुनी गई प्रॉपर्टी उपयोग करें"
+      },
+      "description": "मुफ़्त - असली क्वेरी, क्लिक और इंप्रेशन इंपोर्ट करें। किसी API कुंजी की ज़रूरत नहीं।",
+      "drawer": {
+        "description": "अपने कनेक्ट किए गए Google अकाउंट से मिली कोई प्रॉपर्टी चुनें।",
+        "noProperties": "इस अकाउंट में कोई सत्यापित Search Console प्रॉपर्टी नहीं है। किसी प्रॉपर्टी को सत्यापित करें या कोई दूसरा Google अकाउंट कनेक्ट करें।",
+        "property": "Search Console प्रॉपर्टी",
+        "title": "Search Console प्रॉपर्टी चुनें"
+      },
+      "errors": {
+        "connectionFailed": "Search Console कनेक्शन विफल रहा।",
+        "propertiesLoad": "प्रॉपर्टी लोड नहीं हो सकीं। फिर कोशिश करें या खाता फिर से कनेक्ट करें।",
+        "reconnect": "प्रॉपर्टी बदलने के लिए Google खाता फिर से कनेक्ट करें।",
+        "selectionUnavailable": "प्रॉपर्टी चयन उपलब्ध नहीं है।"
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "इन्हें बनाने के तरीके के लिए।",
+        "before": "इस इंस्टेंस पर Search Console OAuth कॉन्फ़िगर नहीं है। सेट करें",
+        "guide": "सेटअप गाइड",
+        "guideBefore": "देखें:",
+        "message": "इस इंस्टेंस पर Search Console OAuth कॉन्फ़िगर नहीं है। <clientId>GOOGLE_CLIENT_ID</clientId> और <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> सेट करें। इन्हें बनाने का तरीका जानने के लिए <guide>सेटअप गाइड</guide> देखें।"
+      },
+      "status": {
+        "connected": "कनेक्टेड",
+        "ready": "कनेक्ट करने के लिए तैयार"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "इसे चलाएं और अपना डैशबोर्ड खोलें",
+        "title": "पहला चेक"
+      },
+      "keywords": {
+        "description": "कीवर्ड और ट्रैकिंग डिफ़ॉल्ट",
+        "title": "कीवर्ड"
+      },
+      "provider": {
+        "description": "रैंक चेक और Search Insights",
+        "title": "रैंक डेटा"
+      },
+      "website": {
+        "description": "नाम और डोमेन",
+        "title": "वेबसाइट"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "डोमेन सत्यापित करें",
+        "description": "वैकल्पिक - अपनी निःशुल्क जांच अनलॉक करें"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, पूरा हुआ",
+      "steps": "ऑनबोर्डिंग के चरण",
+      "progress": "ऑनबोर्डिंग की प्रगति",
+      "stepCount": "चरण {currentStep, number} / {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "सेटअप",
+      "watchProviderSetup": "प्रोवाइडर सेटअप देखें",
+      "watchSetup": "सेटअप वीडियो देखें"
+    },
+    "tracking": {
+      "bothDevices": "डेस्कटॉप, मोबाइल",
+      "depth": "SERP डेप्थ",
+      "depthHelp": "पहले {depth, number} परिणाम जांचता है। इससे नीचे की रैंकिंग \"नहीं मिली\" के रूप में दिखती है और अलर्ट ट्रिगर नहीं करती। {visibilityDepth, plural, =0 {} one {विज़िबिलिटी अपडेट करने के लिए टॉप # या उससे ज़्यादा चुनें।} other {विज़िबिलिटी अपडेट करने के लिए टॉप # या उससे ज़्यादा चुनें।}}",
+      "depthOption": "टॉप {depth, number}",
+      "description": "ये इन कीवर्ड पर लागू होंगे। आप हर कीवर्ड को बाद में बदल सकते हैं।",
+      "devices": "डिवाइस",
+      "frequency": "फ़्रीक्वेंसी",
+      "moreChecks": "ज़्यादा लोकेशन या डिवाइस होने पर प्रोवाइडर चेक ज़्यादा होते हैं।",
+      "title": "ट्रैकिंग डिफ़ॉल्ट",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "वेबसाइट जांची जा रही है...",
+      "description": "वह वेबसाइट दर्ज करें जिसे आप ट्रैक करना चाहते हैं।",
+      "errors": {
+        "projectLimit": "इस अकाउंट की सीमा {limit, plural, one {# प्रोजेक्ट} other {# प्रोजेक्ट}} है। नया प्रोजेक्ट बनाने से पहले कोई प्रोजेक्ट हटाएं।",
+        "invalid": "example.com जैसी वेबसाइट दर्ज करें।",
+        "required": "अपनी वेबसाइट दर्ज करें।",
+        "tooLong": "छोटा वेबसाइट URL दर्ज करें।",
+        "updateUnavailable": "वेबसाइट में बदलाव अभी उपलब्ध नहीं हैं। फिर से कोशिश करें।"
+      },
+      "label": "आपकी वेबसाइट",
+      "matchingHint": "www और आपके डोमेन का हर सबडोमेन आपका माना जाता है। मैचिंग अभी तय है, स्कोप के अनुसार नियंत्रण रोडमैप में है।",
+      "placeholder": "https://example.com",
+      "projectName": "प्रोजेक्ट का नाम: {name}",
+      "projectNameFallback": "हम वेबसाइट को ही प्रोजेक्ट का नाम बनाएंगे।",
+      "saving": "प्रोजेक्ट सहेजा जा रहा है...",
+      "trackingStarted": "{domain} को {date} से ट्रैक किया जा रहा है",
+      "trackingStartedDescription": "इस वेबसाइट के रैंक चेक हो चुके हैं। किसी दूसरी वेबसाइट को ट्रैक करने के लिए नया प्रोजेक्ट बनाएं।",
+      "title": "वेबसाइट",
+      "freeCheckHint": "अगले चरण में डोमेन स्वामित्व की पुष्टि करें और 25 कीवर्ड तक के लिए 1 निःशुल्क जांच ($0) अनलॉक करें।"
+    },
+    "verifyDomain": {
+      "title": "डोमेन स्वामित्व सत्यापित करें",
+      "optionalBadge": "वैकल्पिक",
+      "description": "पुष्टि करें कि यह वेबसाइट आपकी है ताकि आप 25 कीवर्ड तक 1 निःशुल्क रैंक जांच ($0, पेज 1) अनलॉक कर सकें। आप बाद में प्रोजेक्ट सेटिंग्स में भी सत्यापन कर सकते हैं।",
+      "verifiedBanner": "डोमेन सत्यापित हो गया - अधिकतम 25 कीवर्ड की आपकी निःशुल्क जांच ($0) अनलॉक है। कीवर्ड जोड़ने के लिए आगे बढ़ें।",
+      "gscTitle": "सबसे तेज़: Google Search Console",
+      "gscDescription": "यदि आपका Google खाता पहले से इस प्रॉपर्टी का स्वामी है, तो 1-क्लिक में सत्यापन और अगले चरण में शीर्ष क्वेरी सुझाव पाएं।",
+      "dnsTitle": "या DNS TXT रिकॉर्ड से सत्यापित करें",
+      "dnsDescription": "अपने DNS प्रदाता के पास एक TXT रिकॉर्ड जोड़ें और यहीं सत्यापन जांचें।",
+      "haveOwnKey": "क्या आपके पास अपनी SERP API कुंजी है?",
+      "connectOwnKey": "API कुंजी कनेक्ट करें",
+      "skipForNow": "अभी छोड़ें",
+      "backToVerifyPrompt": "क्या आप पहले अधिकतम 25 कीवर्ड की अपनी निःशुल्क जांच ($0) चाहते हैं?",
+      "backToVerify": "इसके बजाय डोमेन सत्यापित करें",
+      "freeCheckBadge": "1 निःशुल्क जांच · अधिकतम 25 कीवर्ड · $0",
+      "gscBadge": "सबसे तेज़",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "प्रोजेक्ट बनाएं",
+      "description": "अपनी वेबसाइट का URL दर्ज करें — बाकी सब आप बाद में ऐप के अंदर सेट कर सकते हैं।",
+      "submit": "प्रोजेक्ट बनाएं",
+      "freeCheckNote": "प्रोजेक्ट बनाने के बाद, अधिकतम 25 कीवर्ड की 1 निःशुल्क जांच ($0) अनलॉक करने के लिए शुरुआत में अपना डोमेन सत्यापित करें।"
+    }
+  }
+}

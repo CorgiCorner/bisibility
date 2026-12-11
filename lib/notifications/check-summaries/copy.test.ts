@@ -17,16 +17,19 @@ const manualTitles = {
 };
 
 describe("CN-4 localized check summary copy", () => {
-  it.each(localeValues)("renders both types and every count in %s at read time", async (locale) => {
-    const render = await checkSummaryCopyRenderer(locale);
-    expect(render("manual_run_summary", summaryPayload).title).toBe(manualTitles[locale]);
-    for (const type of ["manual_run_summary", "scheduled_window_summary"] as const) {
-      const copy = render(type, summaryPayload);
-      expect(copy.title).not.toContain("shell.notifications");
-      expect(copy.body.match(/\d/g)).toEqual(["1", "2", "3", "4", "5", "6"]);
-      if (type === "scheduled_window_summary") expect(copy.title).toContain("00:00–01:00 UTC");
-    }
-  });
+  it.each(Object.keys(manualTitles) as (keyof typeof manualTitles)[])(
+    "renders both types and every count in %s at read time",
+    async (locale) => {
+      const render = await checkSummaryCopyRenderer(locale);
+      expect(render("manual_run_summary", summaryPayload).title).toBe(manualTitles[locale]);
+      for (const type of ["manual_run_summary", "scheduled_window_summary"] as const) {
+        const copy = render(type, summaryPayload);
+        expect(copy.title).not.toContain("shell.notifications");
+        expect(copy.body.match(/\d/g)).toEqual(["1", "2", "3", "4", "5", "6"]);
+        if (type === "scheduled_window_summary") expect(copy.title).toContain("00:00–01:00 UTC");
+      }
+    },
+  );
   it.each(localeValues)(
     "links incidents without repeating their review wording in %s",
     async (locale) => {

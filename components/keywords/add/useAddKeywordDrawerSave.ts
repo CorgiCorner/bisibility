@@ -13,6 +13,7 @@ import type { ExistingKeyword } from "@/components/keywords/AddKeywordCsvReviewM
 import { hasActionWarning } from "@/components/keywords/action-utils";
 import type { LocationFieldValue } from "@/components/keywords/LocationField";
 import { presentSafeActionError } from "@/components/keywords/safe-action-error";
+import { useToast } from "@/components/ui/toast-context";
 import { addKeywordsMatrix as addKeywordsMatrixCapacityAction } from "@/lib/actions/keyword";
 import type { AddKeywordDrawerForm, AddKeywordTab } from "@/lib/keywords/add-keyword-drawer-shared";
 import type { SerpDevice } from "@/lib/serp/constants";
@@ -61,6 +62,7 @@ export function useAddKeywordDrawerSave({
   const review = useScheduleSpendReview(projectId);
   const router = useRouter();
   const sharedErrors = useSharedErrorMessages();
+  const { showToast } = useToast();
   const t = useTranslations("projectRankTracker.keywordImport.management.add");
   const save = useCallback(
     async (values: AddKeywordDrawerForm) => {
@@ -88,11 +90,28 @@ export function useAddKeywordDrawerSave({
             : capacityActionClient(addKeywordsAction)({ ...input, review: submission }),
         );
         const addedKeywords = addedKeywordResult(result);
+        const raw =
+          result && typeof result === "object"
+            ? (result as { created?: number; skippedDuplicates?: number })
+            : null;
+        const created = typeof raw?.created === "number" ? raw.created : addedKeywords.length;
+        const skipped = typeof raw?.skippedDuplicates === "number" ? raw.skippedDuplicates : 0;
         if (hasActionWarning(result)) {
           setActionWarning(t("locationDegraded"));
           onAdded?.(addedKeywords, { locationKeys });
           router.refresh();
           return;
+        }
+        if (created > 0 || skipped > 0) {
+          showToast(
+            skipped > 0
+              ? t("addedWithSkippedToast", {
+                  created: String(created),
+                  skipped: String(skipped),
+                })
+              : t("addedToast", { created: String(created) }),
+            { severity: "success" },
+          );
         }
         onAdded?.(addedKeywords, { locationKeys });
         onClose();
@@ -120,6 +139,7 @@ export function useAddKeywordDrawerSave({
       setActionError,
       setActionWarning,
       sharedErrors,
+      showToast,
       t,
     ],
   );

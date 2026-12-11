@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Keyword",
+      "pages": "Pagine",
+      "rule": "Regola",
+      "tag": "Tag",
+      "actions": "Azioni",
+      "usedIn": "Usato in"
+    },
+    "delete": {
+      "cancel": "Annulla",
+      "confirm": "Rimuovi tag",
+      "error": "Non è stato possibile rimuovere il tag.",
+      "title": "Vuoi rimuovere {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} keyword e {segmentCount, plural, one {# segmento lo usano.} many {# segmenti lo usano.} other {# segmenti lo usano.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 keyword e # segmento lo usano.} many {1 keyword e # segmenti lo usano.} other {1 keyword e # segmenti lo usano.}}",
+      "usageKeywordOnly": "{count, plural, one {# keyword lo usa.} many {# keyword lo usano.} other {# keyword lo usano.}}",
+      "usageSegmentOnly": "{count, plural, one {# segmento lo usa.} many {# segmenti lo usano.} other {# segmenti lo usano.}}"
+    },
+    "empty": "Ancora nessun tag.",
+    "lead": "Un solo insieme di tag per tutto il progetto, usato su pagine e keyword.",
+    "menu": "Altre azioni per {name}",
+    "menuDelete": "Elimina",
+    "menuEdit": "Modifica regola",
+    "menuMerge": "Unisci in...",
+    "menuRename": "Rinomina",
+    "merge": {
+      "alerts": "{count, plural, one {# avviso} many {# avvisi} other {# avvisi}}",
+      "cancel": "Annulla",
+      "choose": "Tag",
+      "confirm": "Unisci",
+      "error": "Non è stato possibile unire il tag.",
+      "keywordSegments": "{count, plural, one {# segmento di keyword} many {# segmenti di keyword} other {# segmenti di keyword}}",
+      "keywords": "{count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+      "none": "Nient’altro usa questo tag. Verrà eliminato.",
+      "pages": "{count, plural, one {# pagina} many {# pagine} other {# pagine}}",
+      "rule": "La regola delle pagine si sposta perché {target} non ne ha.",
+      "savedViews": "{count, plural, one {# vista salvata} many {# viste salvate} other {# viste salvate}}",
+      "summary": "Lo spostamento verso {target} comprende {counts}.",
+      "title": "Unisci {name} in"
+    },
+    "new": "Nuovo tag",
+    "rename": {
+      "cancel": "Annulla",
+      "confirm": "Rinomina",
+      "error": "Non è stato possibile rinominare il tag.",
+      "exists": "{name} esiste già. Unisci invece il tag in quello esistente.",
+      "label": "Nuovo nome",
+      "required": "Inserisci un nome per il tag.",
+      "title": "Rinomina {name}",
+      "tooLong": "I nomi dei tag possono avere al massimo 48 caratteri."
+    },
+    "rule": {
+      "hand": "a mano",
+      "none": "-",
+      "sitemap": "Sitemap",
+      "urls": "{count, plural, one {# URL} many {# URL} other {# URL}}"
+    },
+    "ruleLead": "Una regola tiene il tag sulle pagine corrispondenti, anche su quelle aggiunte dopo.",
+    "tableLabel": "Tag del progetto",
+    "usage": {
+      "alert": "{count, plural, one {# avviso} many {# avvisi} other {# avvisi}}",
+      "keywordSegment": "{count, plural, one {# segmento di keyword} many {# segmenti di keyword} other {# segmenti di keyword}}",
+      "none": "non ancora usato",
+      "savedView": "{count, plural, one {# vista salvata} many {# viste salvate} other {# viste salvate}}",
+      "tooltipAlerts": "Avvisi: {names}",
+      "tooltipKeywordSegments": "Segmenti di keyword: {names}",
+      "tooltipSavedViews": "Viste salvate: {names}"
+    },
+    "where": {
+      "body": "Filtro in «Pagine», «Per tag» e «Confronta». Filtro di Rank Tracker e viste salvate. Target della regola di avviso. Filtro «Tutti i tag» della dashboard.",
+      "title": "Dove funzionano i tag"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanalen",
+      "description": "Waar een alert naartoe gaat zodra die wordt geactiveerd. Alertvoorwaarden stel je in op het scherm „Alerts”.",
+      "eventsAndChannels": "Gebeurtenissen en kanalen",
+      "event": "Gebeurtenis",
+      "inApp": "In de app",
+      "email": "E-mail",
+      "alertFired": "Alert afgegaan",
+      "checkComplete": "Positiecheckmeldingen",
+      "importFinished": "Import voltooid",
+      "invite": "Uitnodiging",
+      "weeklyReport": "Wekelijks rapport",
+      "unavailable": "{label} is niet beschikbaar",
+      "unavailableHelp": "Een streepje betekent dat het kanaal voor die gebeurtenis niet bestaat. Het wekelijkse rapport wordt maar één keer per week per e-mail verstuurd. Uitnodigingsmails zijn transactioneel en gaan naar de genodigde. Deze voorkeuren hebben daar geen invloed op.",
+      "saveError": "De opslagstatus kon niet worden bevestigd. De opgeslagen voorkeuren worden getoond.",
+      "providerIncident": "Providerincidenten"
+    },
+    "delivery": {
+      "title": "Ontvangstadres",
+      "description": "Het adres dat meldingsmails ontvangt.",
+      "manageEmail": "E-mail beheren",
+      "deliveredTo": "Meldingen gaan naar <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Positiecheckmeldingen",
+      "modes": {
+        "all": "Alles",
+        "important": "Belangrijk",
+        "none": "Geen"
+      },
+      "descriptions": {
+        "all": "Handmatige samenvattingen en elk ingepland venster voor positiechecks.",
+        "important": "Handmatige samenvattingen, significante veranderingen en mislukte checks.",
+        "none": "Geen samenvattingen van positiechecks. Providerincidenten hebben een aparte schakelaar."
+      },
+      "checkNotificationTopN": "Nieuw in of weggevallen uit de top-N",
+      "checkNotificationPositionMove": "Minimale positieverschuiving",
+      "thresholdError": "Voer een geheel getal in van 1 tot 100.",
+      "significantChange": "Significante wijziging",
+      "positions": "posities",
+      "optionDescriptions": {
+        "all": "Elke checksamenvatting",
+        "important": "Significante veranderingen en mislukte checks",
+        "none": "Checksamenvattingen uit"
+      }
+    }
+  }
+}

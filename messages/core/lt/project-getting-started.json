@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Paruoškite projektą",
+      "progress": "{settled, number} iš {total, number} {total, plural, one {žingsnio} few {žingsnių} many {žingsnių} other {žingsnių}}"
+    },
+    "steps": {
+      "create_project": "Sukurti savo projektą",
+      "connect_source": "Prijungti duomenų šaltinį",
+      "add_keywords": "Sekti pirmuosius raktinius žodžius",
+      "first_check": "Atlikti pirmąją pozicijų patikrą",
+      "confirm_competitors": "Patvirtinti konkurentus"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# atlikta pozicijų patikra} few {# atliktos pozicijų patikros} many {# atliktos pozicijų patikros} other {# atliktų pozicijų patikrų}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {ir dar # konkurentas} few {ir dar # konkurentai} many {ir dar # konkurento} other {ir dar # konkurentų}}",
+        "keywords": "{count, plural, one {ir dar # raktinis žodis} few {ir dar # raktiniai žodžiai} many {ir dar # raktinio žodžio} other {ir dar # raktinių žodžių}}",
+        "sources": "{count, plural, one {ir dar # duomenų šaltinis} few {ir dar # duomenų šaltiniai} many {ir dar # duomenų šaltinio} other {ir dar # duomenų šaltinių}}"
+      }
+    },
+    "cta": {
+      "create_project": "Sukurti projektą",
+      "connect_source": "Prijungti duomenų šaltinį",
+      "add_keywords": "Pridėti raktinių žodžių",
+      "run_first_check": "Atlikti pirmąją patikrą",
+      "run_first_check_now": "Vykdyti dabar"
+    },
+    "state": {
+      "needs_data_source": "Pirmiausia reikia duomenų šaltinio",
+      "needs_keywords": "Pirmiausia reikia raktinių žodžių",
+      "needs_first_check": "Reikia pirmosios patikros rezultatų",
+      "running": "Vykdoma - patikrinta {completed, number} iš {total, plural, one {#} few {#} many {#} other {#}}",
+      "scheduledToday": "Suplanuota - šiandien vykdoma {time} ({timezone})",
+      "scheduledTomorrow": "Suplanuota - rytoj vykdoma {time} ({timezone})",
+      "scheduledInDays": "Suplanuota. Vykdymas po {days, number} {days, plural, one {dienos} few {dienų} many {dienos} other {dienų}}, {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Pavadinkite projektą, kurį norite sekti. Jo duomenis galėsite atnaujinti vėliau projekto nustatymuose.",
+        "done": "Sukūrus projektą buvo nustatytas vienas domenas, kuriam taikomos visos patikros ir importai. Pavadinimas ir domenas saugomi projekto nustatymuose."
+      },
+      "add_keywords": {
+        "active": "Įrašykite arba įklijuokite raktinius žodžius po vieną į eilutę. Dublikatus, sutampančius su jau sekamais, pašaliname automatiškai.",
+        "done": "Šis žingsnis atliktas pridėjus pirmuosius raktinius žodžius. Kiekvienas raktinis žodis turi savo rinką ir įrenginį - juos galite redaguoti to žodžio eilutėje skiltyje „Rank Tracker“."
+      },
+      "connect_source": {
+        "active": "Search Console suteikia nemokamus srauto duomenis. Pasirinkite pozicijų duomenų šaltinį, kad patikros rodytų realias pozicijas.",
+        "done": "Jūsų pozicijų duomenų šaltinis sukonfigūruotas. Jo šaltinio ir naudojimo nustatymus galite peržiūrėti skiltyje „Tiekėjai“."
+      },
+      "first_check": {
+        "active": "Atlikite pirmąją patikrą, kad surinktumėte sekamų raktinių žodžių pozicijas. Patikrų nustatymai yra projekto sekimo nustatymuose.",
+        "done": "Pirmoji atlikta patikra išsaugojo tikslinių raktinių žodžių pozicijas ir URL. Nauji raktiniai žodžiai lieka tikrinami rankiniu būdu, kol jiems skiltyje „Vykdymai“ → „Grafikai“ nebus priskirtas grafikas.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Pasiūlymai parengiami pagal jūsų atliktas pozicijų patikras. Šis žingsnis atsivers po pirmosios patikros.",
+      "ready": "Pasirinkite konkurentus, kuriuos norite sekti. Vėliau tai galite pakeisti skiltyje „Nustatymai“.",
+      "skipped": "Praleista. Joks domenas nesekamas kaip konkurentas, o balso dalis išlieka išjungta, kol nepatvirtinsite jų sąrašo.",
+      "confirmed": "Patvirtinta. Pasirinkti konkurentai dabar sekami.",
+      "none": "Pasiūlymų dar nėra. Pridėkite konkurentą arba atlikite tai vėliau skiltyje „Nustatymai“.",
+      "review": "Peržiūrėti konkurentus",
+      "addOwn": "Pridėti savo",
+      "skip": "Kol kas praleisti",
+      "modalAdd": "Pridėti konkurentą",
+      "modalReview": "Peržiūrėti konkurentus",
+      "trackSelected": "Sekti pasirinktus",
+      "trackCount": "Sekti {count, number} {count, plural, one {konkurentą} few {konkurentus} many {konkurento} other {konkurentų}}",
+      "saving": "Įrašoma...",
+      "select": "Pasirinkite domenus, kuriuos norite sekti.",
+      "noneLeft": "Pasiūlymų neliko. Galite pridėti savo konkurentą.",
+      "back": "Atgal",
+      "cancel": "Atsisakyti",
+      "confirmError": "Nepavyko patvirtinti visų pasirinktų konkurentų. Pabandykite dar kartą.",
+      "dismissError": "Konkurento nepavyko pašalinti.",
+      "skipError": "Konkurentų paruošimo žingsnio nepavyko praleisti.",
+      "manual": {
+        "domain": "Domenas",
+        "domainError": "Įveskite domeną.",
+        "domainInvalid": "Įveskite tinkamą konkurento domeną.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Prekės ženklo variantai (nebūtina)",
+        "aliasesPlaceholder": "Prekės ženklų pavadinimai, atskirti kableliais",
+        "aliasesHelp": "Kiti prekės ženklo pavadinimai, atpažįstami citavimuose, atskiriami kableliais.",
+        "adding": "Pridedama...",
+        "add": "Pridėti konkurentą",
+        "addError": "Konkurento nepavyko pridėti."
+      },
+      "suggestions": {
+        "suggestedTitle": "Siūlomi konkurentai",
+        "suggestedDescription": "Rodomi pagal mažiausiai du skirtingus bendrinius raktinius žodžius.",
+        "otherTitle": "Kiti domenai rezultatuose",
+        "otherDescription": "Patys rezultatai dar neįrodo konkurencijos. Pridėkite domeną tik tada, jei jis konkuruoja su jūsų svetaine.",
+        "evidence": "aptiktas pagal {seenOn, number} iš {of, plural, one {# raktinio žodžio} few {# raktinių žodžių} many {# raktinio žodžio} other {# raktinių žodžių}} / geriausia #{bestPosition, number}",
+        "platform": "{coverage} - Platforma ar katalogas",
+        "limited": "{coverage} - Riboti duomenys",
+        "remove": "Pašalinti"
+      }
+    },
+    "completion": {
+      "allComplete": "Visi sąrankos žingsniai atlikti",
+      "heading": "Kas toliau",
+      "acknowledged": "Jūsų sąranka baigta. Galite bet kada grįžti čia ir prisiminti, kaip projektas prijungtas prie duomenų šaltinių.",
+      "helper": "Patvirtinkite sąranką, kai būsite pasirengę. Projekte išliks esami duomenys ir nustatymai.",
+      "finish": "Užbaigti sąranką",
+      "checklistError": "Prieš užbaigdami atlikite visus sąrankos žingsnius.",
+      "writeError": "Nepavyko įrašyti sąrankos užbaigimo. Pabandykite dar kartą."
+    },
+    "goFurther": {
+      "heading": "Kiti žingsniai",
+      "ai": {
+        "title": "Prijungti AI asistentą",
+        "description": "Galite prijungti Claude, ChatGPT ar bet kurį MCP klientą."
+      },
+      "github": {
+        "title": "Pažymėti bisibility žvaigždute GitHub platformoje",
+        "description": "Nemokama ir atvirojo kodo - žvaigždutė padeda."
+      },
+      "team": {
+        "title": "Pakviesti komandos narius",
+        "description": "Pakvieskite komandos narius ir priskirkite jiems roles."
+      }
+    },
+    "video": {
+      "aria": "Vaizdo pristatymas",
+      "heading": "Vaizdo pristatymai",
+      "description": "Kiekvienas žingsnis atsidaro su rašytine savo versija. Vaizdo įrašai čia atsiras, kai tik bus paskelbti."
+    }
+  }
+}

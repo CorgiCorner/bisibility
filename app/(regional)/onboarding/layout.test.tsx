@@ -59,6 +59,13 @@ vi.mock("@/i18n/catalog-loader.server", () => ({ loadCoreMessages: mocks.loadCor
 vi.mock("@/components/i18n/FeatureMessagesProvider", () => ({
   FeatureMessagesProvider: ({ children }: { children: ReactNode }) => children,
 }));
+vi.mock("@/components/dates/DateFormatProvider", () => ({
+  DateFormatProvider: ({ children }: { children: ReactNode }) => children,
+  DateDisplayProvider: ({ children }: { children: ReactNode }) => children,
+}));
+vi.mock("@/lib/dates/request", () => ({
+  getResolvedDateFormat: vi.fn().mockResolvedValue({ preference: "auto", resolved: "en-US" }),
+}));
 vi.mock("@/lib/app-extensions", () => ({
   appExtensions: {
     guardAccountSurface: vi.fn().mockResolvedValue(undefined),

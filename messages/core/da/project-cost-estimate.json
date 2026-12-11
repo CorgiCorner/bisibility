@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Forbrug utilgængeligt",
+      "headerUsageUnknown": "Forbrug ukendt",
+      "headerCapTooltip": "Åbn »Forbrug« for at se provider-grænser og detaljer.",
+      "headerNoCap": "Intet budget · Angiv et",
+      "headerNoCapAria": "Intet budget, angiv et",
+      "headerUsed": "{percent} % brugt",
+      "headerAtLeastUsed": "Mindst {percent} % brugt",
+      "headerUnderOne": "Under 1 % brugt",
+      "headerAtLeastUnderOne": "Noget forbrug registreret",
+      "headerExceeded": "Budget overskredet",
+      "headerUsageAria": "Budgetforbrug: {status}. Se detaljer",
+      "headerNoLimit": "Ingen grænse",
+      "headerWarning": "Budgetadvarsel",
+      "headerDetailsTitle": "Projektforbrug",
+      "headerCredits": "Kreditter",
+      "headerOwnKeys": "Dine nøgler",
+      "headerProject": "Projektbudget",
+      "headerPartialDetail": "Noget forbrug er ubekræftet.",
+      "headerReviewRequired": "Forbrug skal gennemgås"
+    },
+    "status": {
+      "unavailable": "Estimat utilgængeligt.",
+      "retry": "Prøv igen",
+      "updating": "Opdaterer estimat..."
+    },
+    "spendInfo": {
+      "aria": "Om providerforbrug",
+      "description": "Din månedlige providergrænse og det aktuelle forbrug.",
+      "session": "{spent} i denne session",
+      "details": "Detaljer",
+      "setBudget": "Angiv budget"
+    }
+  }
+}

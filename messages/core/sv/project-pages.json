@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Tagga valda",
+      "choose": "Tagg",
+      "check": "Kontrollera Core Web Vitals",
+      "clear": "Rensa",
+      "remove": "Ta bort tagg",
+      "selected": "{count, plural, one {# vald} other {# valda}}"
+    },
+    "byTag": {
+      "addToPages": "Lägg till på sidor",
+      "cancel": "Avbryt",
+      "columns": {
+        "actions": "Åtgärder",
+        "existing": "Befintliga",
+        "keywords": "Sökord",
+        "new": "Nya",
+        "removed": "Borttagna",
+        "pages": "Sidor",
+        "rule": "Regel",
+        "tag": "Tagg",
+        "type": "Typ"
+      },
+      "edit": "Redigera regel",
+      "empty": "Inga taggar finns på sidor än.",
+      "hide": "Dölj",
+      "keywordOnly": "{count, plural, one {# tagg till finns bara på sökord: {names}} other {# taggar till finns bara på sökord: {names}}}",
+      "kind": {
+        "manual": "Manuell",
+        "path_pattern": "Sökvägsmönster",
+        "sitemap": "Sitemap",
+        "url_list": "URL-lista"
+      },
+      "lead": "En uppsättning taggar för hela projektet: samma tagg kan användas för både sidor och sökord.",
+      "manage": "Hantera taggar i inställningarna",
+      "remove": "Ta bort från sidor",
+      "removeBody": "Taggen finns kvar på sökorden. Kopplingarna till sidor och sidregeln tas bort.",
+      "removeConfirm": "Ta bort från sidor",
+      "removeTitle": "Ta bort {name} från sidor",
+      "ruleHand": "tillagd manuellt",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL:er}}",
+      "show": "Visa",
+      "tableLabel": "Taggar på sidor"
+    },
+    "columns": {
+      "aiCitations": "AI-citeringar",
+      "clicks": "Klick",
+      "conversions": "Konv.",
+      "conversionsConnect": "Anslut webbanalys",
+      "conversionsEmpty": "Inga konverteringar för sidan under perioden.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Visn.",
+      "index": "Index",
+      "keywords": "Sökord",
+      "openUrl": "Öppna {path}",
+      "page": "Sida",
+      "position": "Pos.",
+      "sessions": "Sessioner",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Taggar",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Lägg till en anteckning",
+      "annotationLabel": "Tidpunkt för ändringen",
+      "annotationOption": "Anteckning · {date} · {title}",
+      "caveat": "Det här visar en riktning, inte ett bevis. Andra händelser, som Google-uppdateringar, påverkar båda grupperna. Se G-markörerna.",
+      "changed": "Ändrade",
+      "chartLabel": "Indexerad förändring",
+      "chooseAnnotation": "Välj en anteckning",
+      "dayOf": "Dag {day, number} av 28. Procentuell förändring i {metric} jämfört med {day, plural, one {dagen} other {de # dagarna}} före ändringen.",
+      "differenceLabel": "Skillnad",
+      "emptyAnnotations": "Inga anteckningar än.",
+      "emptyAnnotationsAction": "Lägg till en anteckning",
+      "emptyOverlap": "Dessa taggar täcker samma sidor, så det finns ingen oförändrad grupp.",
+      "emptyTags": "Inga taggar på sidor än.",
+      "emptyTagsAction": "Tagga sidor",
+      "finished": "Klar",
+      "forecastLabel": "Förväntat hittills",
+      "forecastUnavailable": "Prognos finns inte i den här versionen",
+      "groupDetail": "{count, plural, one {# sida} other {# sidor}}, {metric} jämfört med tidigare",
+      "madeToday": "Ändringen gjordes idag. Resultaten visas från och med imorgon.",
+      "metric": {
+        "clicks": "Klick",
+        "impressions": "Visningar",
+        "sessions": "Sessioner"
+      },
+      "metricLabel": "Mätvärde",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Bevakas",
+      "notEnough": "För lite data",
+      "notEnoughClicks": "För lite klickdata – prova visningar",
+      "overlap": "{count, plural, one {# sida har båda taggarna och utesluts ur båda grupperna.} other {# sidor har båda taggarna och utesluts ur båda grupperna.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} p mot oförändrade sidor} negative {{points, number} p mot oförändrade sidor} other {0 p mot oförändrade sidor}}",
+      "seriesChanged": "Ändrade sidor",
+      "seriesUnchanged": "Oförändrade sidor",
+      "source": {
+        "analytics": "primär analyskälla",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tagg: {name} · {pages, plural, one {# sida} other {# sidor}}",
+      "unchanged": "Oförändrade",
+      "unconnected": "Anslut {source} för att använda det här mätvärdet",
+      "waiting": "Väntar"
+    },
+    "cwv": {
+      "checked": "Kontrollerade {count, plural, one {# sida} other {# sidor}}.",
+      "error": {
+        "invalid_key": "API-nyckeln för PageSpeed Insights avvisades.",
+        "no_sample": "Välj sidor som hör till det här projektet.",
+        "not_connected": "Anslut PageSpeed Insights innan du kontrollerar.",
+        "quota": "Kvoten för PageSpeed Insights har uppnåtts. Försök igen senare."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Behöver förbättras",
+      "none": "-",
+      "pass": "Godkänt",
+      "poor": "Dåligt",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Fältdata från verkliga användare",
+        "lab": "Labbuppskattning",
+        "origin": "Fältdata på origin-nivå"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Sidor som läggs till senare ingår automatiskt",
+      "cancel": "Avbryt",
+      "errors": {
+        "exclude_invalid": "Ange ett exkluderingsmönster som börjar med /.",
+        "invalid_url": "Ange en sökväg eller URL på den här webbplatsen.",
+        "must_start_with_slash": "Ett mönster måste börja med /.",
+        "required": "Ange ett mönster.",
+        "sitemap_required": "Välj en sitemap.",
+        "tag_required": "Ange ett taggnamn.",
+        "too_long": "Det mönstret är för långt.",
+        "too_many_urls": "En regel kan innehålla högst 2 000 URL:er.",
+        "too_many_wildcards": "Ett mönster kan innehålla högst 16 jokertecken."
+      },
+      "exclude": "Exkludera",
+      "excludeAdd": "Lägg till",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Ta bort {pattern}",
+      "handNote": "Ingen regel matchar sidor. Lägg till den här taggen på sidor manuellt.",
+      "keywordHint": "{name} finns redan på {count, plural, one {# sökord} other {# sökord}}",
+      "pattern": "Mönster",
+      "patternHint": "'{slug}' = ett sökvägssegment. * = vad som helst.",
+      "preview": "Matchar {count, plural, one {# sida} other {# sidor}}",
+      "previewFailed": "Förhandsvisningen kunde inte läsas in.",
+      "previewMore": "och {count, number} till",
+      "rule": "Regel",
+      "save": "Spara tagg",
+      "saveFailed": "Taggen kunde inte sparas.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Välj en sitemap",
+      "sitemapEmpty": "Ingen sitemap-URL är känd än.",
+      "tag": "Tagg",
+      "tagHint": "Välj en befintlig tagg eller skriv en ny.",
+      "tagKeywords": "Tagga även sökord som har de här sidorna som mål",
+      "titleEdit": "Redigera {name}",
+      "titleNew": "Ny tagg",
+      "urls": "URL-lista",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "En sida hamnar här när en källa ser dess URL. De här källorna kan leverera sidor.",
+      "filtered": "Inga sidor matchar de här filtren.",
+      "title": "Inga sidor än"
+    },
+    "existing": {
+      "allTags": "Alla taggar",
+      "columns": {
+        "existing": "Befintliga",
+        "existingMetric": "Befintliga {metric}",
+        "fresh": "Nya",
+        "freshMetric": "Nya {metric}",
+        "share": "Andel från nya",
+        "tag": "Tagg"
+      },
+      "disabled": "{source} är inte ansluten",
+      "disabledConversions": "Anslut webbanalys för att visa konverteringar i diagrammet",
+      "emptyBody": "Ett snapshot är datumet och listan med de URL:er som fanns den dagen. Mätvärdena ligger kvar hos respektive källa, så vilket mätvärde som helst kan delas upp i sidor som fanns den dag snapshotet togs och sidor som lagts till senare.",
+      "emptyTitle": "Inget snapshot av sidor än",
+      "metric": {
+        "ai_cites": "AI-citeringar",
+        "clicks": "Klick",
+        "conversions": "Konverteringar",
+        "option": "{metric} · {source}",
+        "sessions": "Sessioner"
+      },
+      "metricLabel": "Mätvärde",
+      "noSource": "Anslut Search Console, webbanalys eller AI Visibility för att jämföra sidor som fanns den dag snapshotet togs med sidor som lagts till senare.",
+      "rolling": "Sessioner använder det senaste rullande 28-dagarsfönstret, inte en daglig summa.",
+      "series": {
+        "existing": "Befintliga sidor",
+        "fresh": "Nya sidor",
+        "removed": "Borttagna sidor"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Senaste 28 dagarna",
+        "since": "Sedan snapshotet"
+      },
+      "spanLabel": "Period",
+      "summaryExisting": "Befintliga sidor {total, number} · {pages, number} av {snapshot, plural, one {# sida} other {# sidor}}",
+      "summaryFresh": "Nya sidor {total, number} · {pages, plural, one {# sida tillagd} other {# sidor tillagda}} efter snapshotet",
+      "summaryRemoved": "Borttagna {total, number} · {pages, plural, one {# sida} other {# sidor}} har lämnat sitemapen",
+      "tableLabel": "Befintliga och nya sidor per tagg",
+      "title": "{metric} sammanlagt sedan snapshotet"
+    },
+    "filters": {
+      "any": "Alla",
+      "clear": "Rensa filter",
+      "index": "Index",
+      "label": "Filter",
+      "sitemap": "Sitemap",
+      "source": "Källa",
+      "title": "Filter",
+      "coverage": "Täckningsstatus",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Ej kontrollerad",
+        "needs_work": "Behöver förbättras",
+        "pass": "Godkänt",
+        "poor": "Dåligt"
+      },
+      "clearCoverage": "Rensa täckningsstatus {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexerad",
+      "inspection_failed": "Kontrollen misslyckades",
+      "not_checked": "Ej kontrollerad",
+      "not_indexed": "Ej indexerad"
+    },
+    "columnNotConnected": "{source} är inte ansluten",
+    "keywordsLink": "Sökord för {path}",
+    "loadFailed": "Sidlistan kunde inte läsas in.",
+    "missing": "Ingen data från {source} för den här sidan.",
+    "paste": {
+      "added": "{count, plural, one {# tillagd} other {# tillagda}}",
+      "cancel": "Avbryt",
+      "description": "En URL eller sökväg per rad, högst 500 rader.",
+      "existing": "{count, plural, one {# redan listad} other {# redan listade}}",
+      "label": "URL:er",
+      "line": "Rad {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Avvisade rader",
+      "submit": "Lägg till sidor",
+      "title": "Klistra in URL:er"
+    },
+    "plausibleWindow": "Plausible använder ett rullande 28-dagarsfönster.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Den här URL:en finns på en annan webbplats.",
+      "invalid": "Ange en URL eller en sökväg på den här webbplatsen.",
+      "missingDomain": "Det här projektet har ingen webbplatsdomän.",
+      "tooMany": "Högst 50 000 URL:er kan läggas till i en uppdatering.",
+      "tooManyLines": "Klistra in högst 500 rader."
+    },
+    "refresh": {
+      "done": "Sidorna har uppdaterats ({count, number}).",
+      "failed": "Sidorna kunde inte uppdateras."
+    },
+    "search": {
+      "label": "Sök på sökväg",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Alla",
+      "inSnapshot": "I snapshot",
+      "listed": "I sitemapen",
+      "new": "Nya",
+      "notListed": "Ej i sitemapen",
+      "removed": "Borttagna"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# sida} other {# sidor}}",
+      "bannerRegistry": "Det här projektet hade ingen sitemap, så snapshotet listar varje sida i registret. Mätvärdena kopieras inte. Varje källa behåller sin egen dagliga historik.",
+      "bannerSitemap": "Mätvärdena kopieras inte. Varje källa behåller sin egen dagliga historik, så vilket mätvärde som helst kan delas upp i sidor som fanns den här dagen och sidor som lagts till senare.",
+      "bannerTitle": "{label}-snapshot · {date}",
+      "button": "Spara snapshot av sidor",
+      "cancel": "Avbryt",
+      "confirmBody": "Det nya snapshotet blir jämförelsebaslinjen. Det nuvarande arkiveras men tas inte bort.",
+      "confirmTitle": "Spara ett nytt snapshot av sidorna?",
+      "dateLabel": "Baslinje {date}",
+      "failed": "Snapshotet kunde inte sparas.",
+      "openAnnotations": "Öppna i Anteckningar",
+      "replace": "Spara nytt snapshot",
+      "taken": "Snapshot av sidor sparat ({count, plural, one {# sida} other {# sidor}}).",
+      "results": "Se resultat sedan det här snapshotet"
+    },
+    "status": {
+      "gone": "Borta · dag {day, number}",
+      "in_snapshot": "I snapshot",
+      "new": "Ny · dag {day, number}",
+      "redirected": "Omdirigerad · dag {day, number}",
+      "removed": "Borttagen · dag {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Listad",
+      "notListed": "Ej listad",
+      "notChecked": "Sitemap ej kontrollerad",
+      "notCheckedCell": "Ej kontrollerad",
+      "notCheckedHint": "Tillgängligt efter att projektets sitemap har lästs av dess sitemapövervakning.",
+      "lastRead": "Senaste lyckade läsning: {date} UTC",
+      "freshnessHint": "Sitemapstatusen baseras på lyckade läsningar från de senaste 48 timmarna. Sidor som först sågs efter en sitemapläsning förblir ej kontrollerade tills alla sitemaps har lästs igen.",
+      "absenceNotChecked": "Ej i sitemap: ej kontrollerad"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-citeringar",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Konverteringar",
+      "manual": "Manuell",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Lägg till källa",
+      "connect": "Anslut",
+      "hint": "Primär källa för Sessioner och Konv. Klicka för att ändra.",
+      "label": "Kolumner från",
+      "paste": "Klistra in URL:er",
+      "refresh": "Uppdatera nu",
+      "refreshing": "Uppdaterar",
+      "state": {
+        "beta": "Beta",
+        "connected": "Ansluten",
+        "not_connected": "Ej ansluten"
+      }
+    },
+    "tableLabel": "Projektsidor",
+    "tabs": {
+      "all": "Alla sidor",
+      "byTag": "Per tagg",
+      "compare": "Jämför",
+      "existingVsNew": "Befintliga vs nya",
+      "navigation": "Vyer för sidor"
+    },
+    "tags": {
+      "all": "Alla taggar",
+      "new": "Ny tagg"
+    },
+    "export": {
+      "csv": "Exportera CSV",
+      "hint": "Exportera alla matchande rader och synliga kolumner, upp till 5 000 rader. Taggar avgränsas med mellanslag, lodrätt streck och mellanslag ( | ).",
+      "empty": "Inga matchande sidor att exportera.",
+      "tooLarge": "Den här vyn har fler än {count, number} sidor. Förfina sökningen eller filtren och exportera igen. Ingen fil hämtades.",
+      "failed": "Sidorna kunde inte exporteras. Försök igen."
+    }
+  }
+}

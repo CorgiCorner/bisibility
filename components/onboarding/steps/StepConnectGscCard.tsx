@@ -1,10 +1,13 @@
 "use client";
 
+import {
+  type GscVerifyPresentation,
+  StepConnectGscHeader,
+} from "@/components/onboarding/steps/StepConnectGscHeader";
 import { AppDrawer } from "@/components/ui/AppDrawer";
 import { Button } from "@/components/ui/Button";
 import { InlineCallout, InlineCode } from "@/components/ui/InlineCallout";
 import { MenuSelect } from "@/components/ui/MenuSelect";
-import { StatusPill } from "@/components/ui/StatusPill";
 import type { CapacityFailure } from "@/lib/capacity/action";
 import { capacityActionClient } from "@/lib/capacity/action";
 import { googlePropertyOauthFailureMessage } from "@/lib/integrations/google-property-failure";
@@ -43,6 +46,7 @@ type StepConnectGscCardProps = {
     property: string;
     provider: "gsc";
   }) => Promise<GooglePropertySaveResult | CapacityFailure>;
+  verifyPresentation?: GscVerifyPresentation;
 };
 
 export function StepConnectGscSetupNotice({ configured }: Readonly<{ configured: boolean }>) {
@@ -78,6 +82,7 @@ export function StepConnectGscCard({
   projectId,
   returnPath,
   saveStoredProperty,
+  verifyPresentation,
 }: Readonly<StepConnectGscCardProps>) {
   const t = useTranslations("onboarding.searchConsole");
   const oauthT = useTranslations("projectIntegrations.oauth");
@@ -169,22 +174,20 @@ export function StepConnectGscCard({
   return (
     <section
       data-analytics-block
-      className="flex h-full w-full flex-col rounded-card border border-border-strong bg-transparent p-4"
+      className={
+        verifyPresentation
+          ? `flex h-full w-full flex-col rounded-card border ${connected ? "border-border" : "border-accent/30"} bg-bg-subtle p-4`
+          : "flex h-full w-full flex-col rounded-card border border-border-strong bg-transparent p-4"
+      }
     >
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="flex flex-col items-start gap-2">
-            <span className="text-sm font-semibold text-fg">{t("name")}</span>
-            {connected || configured ? (
-              <StatusPill
-                label={connected ? t("status.connected") : t("status.ready")}
-                size="sm"
-                status={connected ? "connected" : "ready"}
-              />
-            ) : null}
-          </span>
-        </div>
-        <p className="m-0 mt-2 text-[13px] leading-[1.5] text-fg-muted">{t("description")}</p>
+        <StepConnectGscHeader
+          connected={connected}
+          defaultDescription={t("description")}
+          defaultTitle={t("name")}
+          statusLabel={t("status.connected")}
+          verifyPresentation={verifyPresentation}
+        />
       </div>
       {setup || (connected && loadStoredProperties) || href ? (
         <div className="mt-4 flex flex-none justify-end">
@@ -209,7 +212,11 @@ export function StepConnectGscCard({
               {t("actions.change")}
             </Button>
           ) : (
-            <Button className="w-full sm:w-auto" href={href ?? undefined} variant="secondary">
+            <Button
+              className="w-full sm:w-auto"
+              href={href ?? undefined}
+              variant={verifyPresentation && configured && !connected ? "primary" : "secondary"}
+            >
               {connected ? t("actions.change") : t("actions.connect")}
             </Button>
           )}

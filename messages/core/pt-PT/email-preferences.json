@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Preferências de e-mail"
+    },
+    "page": {
+      "back": "Voltar ao bisibility",
+      "docsLink": "Ainda sem conseguir? Lê a documentação",
+      "invalidDescription": "Não foi possível verificar a ligação. Responde ao e-mail e atualizamos a preferência por ti.",
+      "invalidTitle": "Esta ligação para anular a subscrição é inválida",
+      "kicker": "Preferências de e-mail",
+      "successDescription": "Não te vamos enviar e-mails de seguimento das boas-vindas nem outros e-mails de marketing. As mensagens de conta e de serviço não são afetadas.",
+      "successTitle": "Subscrição anulada",
+      "validDescription": "Vais deixar de receber as mensagens do fundador e outros e-mails de marketing. As mensagens de conta e de serviço continuam a chegar.",
+      "validTitle": "Parar as mensagens do fundador?",
+      "notificationTitle": "Parar estes e-mails do projeto?",
+      "notificationDescription": "Vais deixar de receber este tipo de e-mail deste projeto. As outras preferências de e-mail mantêm-se.",
+      "notificationSuccess": "Já não vais receber este tipo de e-mail deste projeto."
+    },
+    "button": {
+      "error": "Não foi possível atualizar a tua preferência. Tenta novamente.",
+      "idle": "Anular subscrição",
+      "pending": "A atualizar..."
+    }
+  }
+}

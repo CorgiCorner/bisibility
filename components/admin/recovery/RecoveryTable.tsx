@@ -1,6 +1,7 @@
 "use client";
 import { useAdminTableGroup, useAdminTableSort } from "@/components/admin/AdminTableState";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import type {
@@ -218,7 +219,7 @@ export function RecoveryTable({
     [t, onSelect, onDetails, showAccounting],
   );
   return (
-    <div className="grid min-w-0 gap-3">
+    <Card size="lg" className="grid min-w-0 gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <MenuSelect
           ariaLabel={t("groupBy")}
@@ -249,6 +250,6 @@ export function RecoveryTable({
         )}
         emptyState={<p className="p-8 text-center text-sm text-fg-muted">{t("empty")}</p>}
       />
-    </div>
+    </Card>
   );
 }

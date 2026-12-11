@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Du gennemførte Google-login, mens du var logget ind på en anden bisibility-konto. Log ind igen på den konto, der startede forbindelsen, og prøv igen.",
+        "credentialsDecrypt": "Google-login virkede, men den gemte forbindelse kunne ikke færdiggøres. Fjern appadgangen i din Google-konto, og forbind igen.",
+        "denied": "Google oplyste, at forbindelsen blev afvist.",
+        "generic": "Google-forbindelsen blev ikke gennemført. Prøv igen med den konto, der ejer ejendommen.",
+        "noRefreshToken": "Google returnerede ikke et refresh token. Fjern appadgangen, og forbind igen.",
+        "stateExpired": "Login-forløbet udløb eller blev genstartet. Prøv igen én gang, i en enkelt fane.",
+        "storeFailed": "Google-login virkede, men vores server kunne ikke færdiggøre forbindelsen. Fejlen ligger hos os - prøv igen, og kontakt os, hvis det sker igen."
+      },
+      "searchConsoleSync": "Search Console-synkroniseringen blev ikke færdig. Det kan tage et øjeblik, før observerede data vises. Du kan prøve igen under Providere."
+    },
+    "firstCheck": {
+      "back": "Tilbage",
+      "connect": "Forbind",
+      "completion": {
+        "manual": "Du har {keywords, plural, one {# keyword} other {# keywords}} klar. Intet kører - og intet koster - før du siger til: kør {objectPronoun} når som helst fra <tracker>Rank Tracker</tracker>, eller skift til en tidsplan under <schedules>Tidsplaner</schedules> for automatisk overvågning.",
+        "paused": "Du har {keywords, plural, one {# keyword} other {# keywords}} på pause. Ingen planlagte tjek kører, før du genoptager overvågning under <schedules>Tidsplaner</schedules>. Du kan stadig køre {objectPronoun} fra <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {# keyword kører} other {# keywords kører}} automatisk på din tidsplan ({frequency}){nextRun, select, none {} other { - næste kørsel {nextRun}}}. Eller kør {objectPronoun} når som helst fra <tracker>Rank Tracker</tracker>.",
+        "it": "det",
+        "them": "dem"
+      },
+      "dataSource": "Datakilde",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Dine første resultater er klar.",
+        "manual": "Alt er klar. Kør dit første check, når du vil - intet kører, før du starter det.",
+        "noKeywords": "Ingen keywords er tilføjet endnu. Gå tilbage for at tilføje keywords, eller åbn appen og tilføj dem senere.",
+        "noProvider": "Dine keywords er klar. Vælg en datakilde, når du er klar til at køre checks.",
+        "paused": "Alt er klar. Checks er på pause, indtil du genoptager tidsplanen.",
+        "scheduled": "Din tidsplan er sat til {frequency}. Du kan også køre et stikprøvetjek nu."
+      },
+      "errors": {
+        "complete": "Onboarding kunne ikke gennemføres. Prøv igen.",
+        "keyword": "Keywordet i eksemplet kunne ikke indlæses. Prøv igen.",
+        "preview": "Tjekket i eksemplet kunne ikke startes. Prøv igen.",
+        "previewUnavailable": "Forhåndsvisning af første check findes ikke i dette build.",
+        "retryKeyword": "Indlæs keyword igen",
+        "sampleProject": "Eksempelprojekter kører ikke rigtige checks.",
+        "selectKeyword": "Vælg ét keyword til stikprøvetjekkene.",
+        "statusUnavailable": "Status for tjekket kunne ikke opdateres. Opdateringen forsøges igen automatisk. Du kan åbne appen imens.",
+        "timezone": "Tidszonen kunne ikke gemmes. Prøv igen.",
+        "unavailableKeyword": "Dette keyword er ikke længere tilgængeligt. Gå tilbage for at vælge et keyword.",
+        "waitingForProvider": "Vælg en datakilde, før du kører checks."
+      },
+      "footer": {
+        "hint": "Valgfrit: kør check af 1 keyword nu. Din tidsplan ændres ikke.",
+        "openApp": "Åbn app",
+        "queued": "I kø",
+        "run": "Kør check",
+        "running": "{count, plural, one {Kører # stikprøvetjek} other {Kører # stikprøvetjek}}",
+        "viewDashboard": "Se dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Brugerdefineret cron",
+        "daily": "Dagligt",
+        "manual": "Manuelt",
+        "monthly": "Månedligt",
+        "paused": "På pause",
+        "weekly": "Ugentligt"
+      },
+      "matrix": "1 keyword · {markets, plural, one {# marked} other {# markeder}} · {devices} · {checks, plural, one {# check} other {# checks}}",
+      "notConnected": "Ikke forbundet",
+      "queue": {
+        "completed": "Stikprøve{checks, plural, one {tjekket er færdigt} other {tjekkene er færdige}}. Føj keywords til en tidsplan for automatiske tjek.",
+        "completedWithFailures": "{checks, plural, one {Tjekket i stikprøven blev afsluttet, men der opstod et problem} other {Tjekkene i stikprøven blev afsluttet, men der opstod et problem}}. Du kan køre {checks, plural, one {det mislykkede tjek} other {de mislykkede tjek}} igen nedenfor.",
+        "initial": "{checks, plural, one {# check kører én gang nu, så du kan se, at det virker.} other {# checks kører én gang nu, så du kan se, at de virker.}} Intet andet kører automatisk.",
+        "manual": "Checks kører kun, når du starter dem.",
+        "queued": "Tjekkene i eksemplet ligger i kø. Du kan åbne dashboardet, mens baggrundsprocessen starter dem.",
+        "running": "Tjekkene i eksemplet kører. Du kan åbne dashboardet imens.",
+        "sample": "Eksempelprojekter beholder deres syntetiske placeringshistorik."
+      },
+      "results": {
+        "checking": "Tjekker...",
+        "completed": "{completed, number} af {total, number} {total, plural, one {check} other {checks}} · ${cost, number, ::.0000} registreret omkostning",
+        "completedUnavailable": "{completed, number} af {total, number} {total, plural, one {check} other {checks}} · Registreret omkostning utilgængelig",
+        "completedWithOutcomes": "{completed, number} af {total, number} {total, plural, one {check} other {checks}} gennemført. Gennemgå de resterende resultatstatusser.",
+        "device": "{device}-enhed",
+        "failed": "{failed, plural, =1 {Tjekket i eksemplet mislykkedes. Prøv igen nedenfor.} other {# af {total, number} tjek mislykkedes. Vellykkede resultater beholdes.}}",
+        "failure": {
+          "budgetExhausted": "Det månedlige budget for rank checks er nået.",
+          "blocked": "Dette check er blokeret.",
+          "cancelled": "Dette check blev annulleret.",
+          "client": "Tjekket i eksemplet kunne ikke startes. Prøv igen.",
+          "deferred": "Dette check blev udskudt.",
+          "failed": "Vi kunne ikke køre dette check. Prøv igen om et øjeblik.",
+          "noProvider": "Vælg en datakilde, før du kører checks.",
+          "projectReadOnly": "Dette projekt er skrivebeskyttet lige nu.",
+          "rateLimited": "Providerens rate limit er nået. Prøv igen om lidt.",
+          "sampleProject": "Eksempelprojekter kører ikke rigtige checks.",
+          "sendUnconfirmed": "Vi kunne ikke bekræfte, at tjekket blev sendt. Derfor forsøgte vi ikke igen. Kør det igen, hvis du har brug for det.",
+          "skipped": "Dette check blev sprunget over.",
+          "unexpected": "Tjekket mislykkedes hos os. Prøv igen om et øjeblik.",
+          "measurementPolicy": "Konfigurer målepolitik, før du kører nye checks."
+        },
+        "live": "Live-checks er normalt færdige inden for et minut.",
+        "notChecked": "Ikke kørt endnu",
+        "notRanked": "Ikke i top {depth, number}",
+        "queued": "I kø",
+        "queuedNote": "Checks i kø starter, når workeren tager kørslen.",
+        "retry": "Prøv mislykkede igen",
+        "retryNote": "Kør et stikprøvetjek for de resterende mål, når du er klar.",
+        "coverageUnknown": "Dækning ukendt"
+      },
+      "review": {
+        "dataSourceWaiting": "Checks starter, når en provider er forbundet.",
+        "bothDevices": "begge enheder",
+        "devices": "{count, plural, one {# enhed} other {# enheder}}",
+        "manual": "Manuelt - checks kører, når du starter dem",
+        "paused": "På pause - ingen checks er planlagt",
+        "projectTimezone": "Projektets tidszone",
+        "schedule": "Tidsplan",
+        "searchTimezone": "By eller region",
+        "tracking": "Tracking",
+        "trackingSummary": "{keywords, plural, one {# keyword} other {# keywords}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Første check",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Ikke dig?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Tæller også docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} og alle andre subdomæner.",
+        "title": "Alle subdomæner"
+      },
+      "rootAndWww": {
+        "description": "Tæller {domains} via HTTP og HTTPS. Andre subdomæner holdes adskilt.",
+        "title": "Primært domæne + www"
+      },
+      "urlPrefix": {
+        "description": "Tæller kun sider under en bestemt sti, for eksempel {example}.",
+        "title": "Kun URL-præfiks"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Estimér provider-omkostning",
+      "monthlyLine": "{schedule, select, manual {Manuelle checks ved Top {depth, number}} paused {Checks på pause ved Top {depth, number}} custom {uden brugerdefineret cron-tidsplan ved Top {depth, number}} other {≈ {pages, plural, one {# resultatside/md.} other {# resultatsider/md.}} ved Top {depth, number}}}",
+      "perRun": "Op til {pages, plural, one {# resultatside} other {# resultatsider}} pr. kørsel · {markets, plural, one {# marked} other {# markeder}}"
+    },
+    "keywords": {
+      "approachingLimit": "tæt på importgrænsen på 500 keywords",
+      "description": "Indsæt keywords, eller importér forslag fra de datakilder, du har forbundet.",
+      "empty": "Tilføj mindst ét keyword.",
+      "import": {
+        "added": "{count, plural, one {# forespørgsel tilføjet} other {# forespørgsler tilføjet}}",
+        "choose": "Vælg forespørgsler",
+        "drawer": {
+          "add": "Tilføj {count, plural, one {# keyword} other {# keywords}}",
+          "cancel": "Annuller",
+          "clear": "Ryd",
+          "clicks": "Klik",
+          "description": "Rensede forespørgsler fra Search Console. Vælg dem, du vil tracke.",
+          "filterAria": "Filtrér forslag",
+          "filterPlaceholder": "Filtrér forespørgsler",
+          "hidden": "{count, plural, one {# forespørgsel af lav kvalitet er skjult.} other {# forespørgsler af lav kvalitet er skjulte.}}",
+          "hide": "Skjul",
+          "impressions": "Visn.",
+          "inDraft": "I kladde",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/md.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/md. ~ < {minimum, number, ::currency/USD}/md.",
+          "monthlyChecksCost": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/md. ~ {cost, number, ::currency/USD}/md.",
+          "query": "Forespørgsel",
+          "selected": "{count, plural, one {# valgt} other {# valgt}}",
+          "selectionCount": "+{count, plural, one {# keyword} other {# keywords}}",
+          "selectAll": "Vælg alle",
+          "show": "Vis alligevel",
+          "title": "Importér fra Search Console",
+          "top": "Top {count, number} efter klik",
+          "tracked": "Tracket",
+          "use": "Brug {count, plural, one {# keyword} other {# keywords}}"
+        },
+        "empty": "Ingen forespørgsler observeret endnu - nye Search Console-ejendomme kan tage et par dage.",
+        "expiredAuthorization": "Google-godkendelsen er udløbet.",
+        "import": "Importér topforespørgsler fra Search Console",
+        "importing": "Importerer topforespørgsler...",
+        "loadError": "Forespørgsler kunne ikke indlæses. Prøv igen.",
+        "noSource": "Ingen analysekilde er forbundet.",
+        "rateLimited": "Search Console er optaget. Prøv igen om lidt.",
+        "reconnect": "Forbind din Google-konto igen"
+      },
+      "limit": "Tilføj op til {maximum, plural, one {# keyword} other {# keywords}} pr. import.",
+      "marketRequired": "Tilføj mindst ét marked for at fortsætte.",
+      "ranked": {
+        "added": "{count, plural, one {# keyword tilføjet} other {# keywords tilføjet}}",
+        "add": "Tilføj {count, plural, one {# keyword} other {# keywords}}",
+        "alreadyTracked": "Allerede tracket",
+        "aboutPage": "(ca. {cost, number, ::currency/USD}/side)",
+        "budgetExhausted": "Det månedlige budget for rank checks er nået.",
+        "cancel": "Annuller",
+        "choose": "Vælg keywords",
+        "clear": "Ryd",
+        "connection": "Forbindelse",
+        "connectionLabel": "DataForSEO-forbindelse",
+        "description": "Bruger din DataForSEO-konto. Cachede resultater kan åbnes gratis igen, indtil de udløber.",
+        "drawerDescription": "Keywords, som dit website allerede rangerer på, sorteret efter estimeret trafik.",
+        "drawerTitle": "Importér fra DataForSEO",
+        "estimatedTraffic": "Est. trafik",
+        "import": "Importér fra DataForSEO",
+        "importFor": "Importér keywords, som {domain} rangerer på",
+        "inDraft": "I kladde",
+        "keyword": "Keyword",
+        "load": "Indlæs næste 100",
+        "lookupFailed": "Opslag på rangerede keywords mislykkedes. Prøv igen.",
+        "needsReauth": "DataForSEO-godkendelsen er udløbet.",
+        "noDomain": "Tilføj et gyldigt projektdomæne, før du slår rangerede keywords op.",
+        "noSource": "Ingen egnet DataForSEO-forbindelse er tilgængelig.",
+        "position": "Placering",
+        "rateLimited": "Providerens rate limit er nået. Prøv igen om lidt.",
+        "raiseBudget": "Hæv budgettet",
+        "reconnect": "Forbind DataForSEO igen",
+        "remaining": "{selected, number} af {available, number} valgt",
+        "select": "Vælg {keyword}",
+        "selectAll": "Vælg alle",
+        "selectKeyword": "Vælg keyword",
+        "spent": "Brugt i denne session: {cost, number, ::currency/USD}{cached, select, yes {. Side {page, number} er cachet.} other {}}",
+        "table": "Forslag til rangerede keywords",
+        "top": "Top 3 efter trafik",
+        "tracked": "Allerede tracket",
+        "unsupportedLocation": "Opslag på rangerede keywords er ikke tilgængeligt for denne lokation hos DataForSEO.",
+        "use": "Brug {count, plural, one {# keyword} other {# keywords}}",
+        "variants": "+{count, plural, one {# variant} other {# varianter}}",
+        "volume": "Søgevolumen"
+      },
+      "placeholder": "Ét keyword pr. linje",
+      "saveError": "Keywords kunne ikke gemmes. Prøv igen.",
+      "summary": "{keywords, plural, one {# unikt keyword} other {# unikke keywords}}{duplicates, plural, =0 {} one { · # dubletlinje ignoreret} other { · # dubletlinjer ignoreret}}",
+      "tooLong": "{count, plural, one {# linje overskrider} other {# linjer overskrider}} grænsen på {maximum, plural, one {# tegn} other {# tegn}} pr. keyword.",
+      "skip": "Spring keywords over, og åbn første check",
+      "skipLabel": "Spring over for nu",
+      "title": "Keywords",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Log ud",
+    "navigation": {
+      "back": "Tilbage",
+      "continue": "Fortsæt",
+      "savingKeywords": "Gemmer keywords...",
+      "viewDashboard": "Se dashboard"
+    },
+    "metadata": {
+      "description": "Opsæt et bisibility-projekt.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Tilføj marked",
+      "another": "Endnu et marked",
+      "drawer": {
+        "active": "{market} er allerede aktivt.",
+        "allLanguages": "Alle sprog",
+        "archived": "{market} blev arkiveret. Gendan det under Markeder, før du bruger det.",
+        "cancel": "Annuller",
+        "country": "Land",
+        "create": "Opret marked",
+        "createFailed": "Markedet kunne ikke oprettes.",
+        "customName": "Eget navn (valgfrit)",
+        "description": "En lokation og et sprog, du tracker sammen.",
+        "language": "Sprog",
+        "location": "Lokation",
+        "locationHint": "Hele landet er valgt som standard. Søg for at tracke en by eller region i stedet.",
+        "marketDefinition": "Markedsdefinition",
+        "marketName": "Markedsnavn",
+        "newMarket": "Nyt marked",
+        "newSchedule": "Ny tidsplan",
+        "noLocationResults": "Ingen matchende region eller by. Prøv et andet navn, eller vælg hele landet.",
+        "searchAllLanguages": "Søg i alle sprog",
+        "searchLocations": "Søg efter regioner og byer",
+        "searchingLocations": "Søger efter regioner og byer...",
+        "suggested": "Foreslået",
+        "backToMarket": "Tilbage til marked"
+      },
+      "errors": {
+        "createProjectFirst": "Opret projektet, før du tilføjer markeder."
+      },
+      "maximum": "Maksimum på {count, plural, one {# marked} other {# markeder}} er nået.",
+      "remove": "Fjern {market} / {language}",
+      "title": "Markeder"
+    },
+    "page": {
+      "description": "Et par hurtige trin for at begynde at tracke dit website.",
+      "title": "Opsæt dit projekt",
+      "backToProjects": "Tilbage til projekter"
+    },
+    "projectOptions": {
+      "importError": "Projektimporten kunne ikke åbnes.",
+      "openingImport": "Åbner import...",
+      "restoreProject": "Gendan projekt",
+      "restoreProjectTooltip": "Importér en projektpakke fra en anden bisibility-instans. Vi opretter ét lokalt projekt og gendanner dets data. Provider-oplysninger og API-nøgler er ikke med.",
+      "sampleProject": "Indlæs eksempelprojekt",
+      "sampleHelp": "Indlæser et midlertidigt eksempelprojekt og springer resten af opsætningen over.",
+      "moreOptions": "Mere"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "affiliatelink",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Dækker også keyword research og sværhedsgrad.",
+          "costCaption": "Betal pr. check - fra ca. $0,004 op til ca. $0,008",
+          "costDetail": "Faktureres i USD ud fra den valgte dybde - fra ca. $0,004 op til $0,008 ved Top 10 og ca. $0,022 op til $0,044 ved Top 100, fordi et tjek, der ser ændret ud, læses én gang til. Et projekt kan slå gendannede resultater fra i indstillingerne, så hvert tjek kun omfatter én side. Nye konti får $1 i prøvekredit. Opladninger starter ved $50 og er ikke et månedligt gebyr.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Hent API-oplysninger",
+        "group": "SERP-provider",
+        "label": "Vælg din provider",
+        "notice": "Forbindelser gemmes pr. provider - et skift afbryder ikke.",
+        "serpapi": {
+          "capability": "Kun rank checks.",
+          "costCaption": "Planbaseret - månedlig søgekvote, 250 søgninger/md. gratis",
+          "costDetail": "Planer inkluderer månedlige søgninger. Den gratis plan har 250. Et Top-N-check bruger op til én søgning pr. 10 resultater, ofte færre, når et match findes tidligt.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Forbundet",
+          "dirty": "Ikke-gemte ændringer",
+          "failed": "Test mislykkedes",
+          "idle": "Ikke forbundet",
+          "tested": "Verificeret"
+        },
+        "tooltip": "Live-placeringer kommer fra en understøttet dataprovider. Vælg, hvordan du bruger den, under Providere. Du kan tilføje keywords først og vælge en kilde senere."
+      },
+      "credentials": {
+        "connected": "{provider} forbundet",
+        "fields": {
+          "apiKey": "API-nøgle",
+          "apiLogin": "API-login",
+          "apiPassword": "API-adgangskode",
+          "apiPasswordDescription": "Brug din API-adgangskode, ikke kontoens adgangskode.",
+          "apiPasswordPlaceholder": "API-adgangskode",
+          "apiKeyPlaceholder": "Din private API-nøgle",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Gemt og krypteret. Lad feltet stå tomt for at beholde den nuværende værdi, eller indtast en ny for at erstatte den.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Lad felterne med adgangsoplysninger stå tomme for at beholde den gemte forbindelse.",
+        "save": "Gem forbindelse",
+        "saveHint": "Test oplysningerne, og gem.",
+        "test": "Test forbindelse",
+        "failed": "Forbindelsestesten mislykkedes. Tjek oplysningerne, og prøv igen.",
+        "title": "API-oplysninger",
+        "verified": "{provider} verificeret"
+      },
+      "errors": {
+        "costPrecision": "Brug højst 4 decimaler.",
+        "credentialTooLong": "Oplysningerne må højst være på {maximum, plural, one {# tegn} other {# tegn}}.",
+        "loginRequired": "Indtast dit API-login.",
+        "save": "Provider-forbindelsen kunne ikke gemmes. Prøv igen.",
+        "saveBeforeContinue": "Gem en provider, før du fortsætter.",
+        "secretRequired": "Indtast din API-adgangskode.",
+        "test": "Provider-forbindelsen kunne ikke testes. Prøv igen.",
+        "testBeforeConnect": "Test {provider}, før du forbinder den."
+      },
+      "modal": {
+        "cancel": "Annuller",
+        "save": "Gem forbindelse",
+        "title": "Forbind en provider"
+      },
+      "searchConsole": {
+        "label": "Search Console · Valgfrit",
+        "tooltip": "Search Console viser de forespørgsler, dit website allerede rangerer på. Du kan importere dem gratis som keyword-forslag, men Search Console kan ikke tjekke placeringer."
+      },
+      "title": "Rank-data",
+      "skip": "Spring provider-forbindelse over, og tilføj keywords på pause",
+      "skipLabel": "Spring over for nu",
+      "video": {
+        "dataforseo": {
+          "description": "Opret en konto, find dine API-oplysninger, og verificer kontoen.",
+          "title": "Opsætning af DataForSEO-konto"
+        },
+        "serpapi": {
+          "description": "Opret en konto, og find din API-nøgle.",
+          "title": "Opsætning af SerpApi-konto"
+        },
+        "watch": "Se opsætningsguide"
+      },
+      "description": "Vælg, hvordan dine rank checks skal køres. Du kan ændre det senere under Providere."
+    },
+    "residency": {
+      "message": "Dine data gemmes og behandles i {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Skift ejendom",
+        "connect": "Forbind",
+        "connecting": "Forbinder...",
+        "loading": "Indlæser ejendomme...",
+        "otherAccount": "Brug en anden konto",
+        "select": "Vælg ejendom",
+        "useSelected": "Brug den valgte ejendom"
+      },
+      "description": "Gratis - importér rigtige forespørgsler, klik og visninger. Ingen API-nøgle kræves.",
+      "drawer": {
+        "description": "Vælg en ejendom fra din forbundne Google-konto.",
+        "noProperties": "Denne konto har ingen verificerede Search Console-ejendomme. Verificer en, eller forbind en anden Google-konto.",
+        "property": "Search Console-ejendom",
+        "title": "Vælg en Search Console-ejendom"
+      },
+      "errors": {
+        "connectionFailed": "Search Console-forbindelsen mislykkedes.",
+        "propertiesLoad": "Ejendomme kunne ikke indlæses. Prøv igen, eller forbind kontoen igen.",
+        "reconnect": "Forbind Google-kontoen igen for at skifte ejendom.",
+        "selectionUnavailable": "Valg af ejendom er ikke tilgængeligt."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "for at se, hvordan du opretter dem.",
+        "before": "Search Console OAuth er ikke konfigureret på denne instans. Angiv",
+        "guide": "opsætningsguiden",
+        "guideBefore": "Se",
+        "message": "Search Console OAuth er ikke konfigureret på denne instans. Angiv <clientId>GOOGLE_CLIENT_ID</clientId> og <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Se i <guide>opsætningsguiden</guide>, hvordan du opretter dem."
+      },
+      "status": {
+        "connected": "Forbundet",
+        "ready": "Klar til at forbinde"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Kør det, og åbn dit dashboard",
+        "title": "Første check"
+      },
+      "keywords": {
+        "description": "Keywords og standarder for tracking",
+        "title": "Keywords"
+      },
+      "provider": {
+        "description": "Rank checks og søgeindsigt",
+        "title": "Rank-data"
+      },
+      "website": {
+        "description": "Navn og domæne",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Bekræft domæne",
+        "description": "Valgfrit - lås dit gratis tjek op"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, gennemført",
+      "steps": "Onboarding-trin",
+      "progress": "Onboarding-fremdrift",
+      "stepCount": "Trin {currentStep, number} af {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Opsætning",
+      "watchProviderSetup": "Se opsætning af provider",
+      "watchSetup": "Se opsætningsvideo"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, mobil",
+      "depth": "SERP-dybde",
+      "depthHelp": "Tjekker de første {depth, number} resultater. Lavere placeringer rapporteres som ikke fundet og udløser ikke alerts. {visibilityDepth, plural, =0 {} other {Vælg Top # eller dybere for at opdatere synlighed.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Gælder for disse keywords. Du kan ændre hvert keyword senere.",
+      "devices": "Enheder",
+      "frequency": "Frekvens",
+      "moreChecks": "Flere lokationer eller enheder giver flere provider-checks.",
+      "title": "Standarder for tracking",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Tjekker website...",
+      "description": "Indtast det website, du vil tracke.",
+      "errors": {
+        "projectLimit": "Denne konto er begrænset til {limit, plural, one {# projekt} other {# projekter}}. Slet et projekt, før du opretter et nyt.",
+        "invalid": "Indtast et website som example.com.",
+        "required": "Indtast dit website.",
+        "tooLong": "Indtast en kortere website-URL.",
+        "updateUnavailable": "Ændringer af websitet er ikke tilgængelige. Prøv igen."
+      },
+      "label": "Dit website",
+      "matchingHint": "www og alle subdomæner af dit domæne tæller som dine - matchningen ligger fast i dag, og styring pr. omfang er planlagt.",
+      "placeholder": "https://example.com",
+      "projectName": "Projektnavn: {name}",
+      "projectNameFallback": "Vi bruger websitet som projektnavn.",
+      "saving": "Gemmer projekt...",
+      "trackingStarted": "Tracker {domain} siden {date}",
+      "trackingStartedDescription": "Dette website har rank checks. Opret et nyt projekt, hvis du vil tracke et andet website.",
+      "title": "Website",
+      "freeCheckHint": "Bekræft domæneejerskab i næste trin for at låse 1 gratis tjek op for op til 25 søgeord (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Bekræft domæneejerskab",
+      "optionalBadge": "Valgfrit",
+      "description": "Bekræft, at du ejer dette website, for at låse 1 gratis placeringstjek op for op til 25 søgeord (0 USD, side 1). Du kan også bekræfte senere i projektindstillingerne.",
+      "verifiedBanner": "Domæne bekræftet - dit gratis tjek af op til 25 søgeord (0 USD) er låst op. Fortsæt for at tilføje søgeord.",
+      "gscTitle": "Hurtigst: Google Search Console",
+      "gscDescription": "1-kliks bekræftelse, hvis din Google-konto allerede ejer denne ejendom, plus foreslåede søgninger i næste trin.",
+      "dnsTitle": "Eller bekræft med en DNS TXT-post",
+      "dnsDescription": "Tilføj én TXT-post hos din DNS-udbyder og tjek bekræftelsen her.",
+      "haveOwnKey": "Har du din egen SERP API-nøgle?",
+      "connectOwnKey": "Forbind API-nøgle",
+      "skipForNow": "Spring over nu",
+      "backToVerifyPrompt": "Vil du først bruge dit gratis tjek af op til 25 søgeord (0 USD)?",
+      "backToVerify": "Bekræft domæne i stedet",
+      "freeCheckBadge": "1 gratis tjek · op til 25 søgeord · 0 USD",
+      "gscBadge": "Hurtigst",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Opret projekt",
+      "description": "Indtast adressen på dit website — alt andet kan du sætte op senere i appen.",
+      "submit": "Opret projekt",
+      "freeCheckNote": "Når projektet er oprettet, kan du bekræfte dit domæne under Kom i gang for at låse op for 1 gratis tjek af op til 25 søgeord (0 USD)."
+    }
+  }
+}

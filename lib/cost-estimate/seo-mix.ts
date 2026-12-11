@@ -204,6 +204,9 @@ export function estimateSeoMix(
   let totalMonthlyCents: string | null = null;
   let usageMonthlyCents: string | null = null;
   let maxMonthlyTotalCents: string | null = null;
+  let includedCreditCents: string | null = null;
+  let appliedCreditCents: string | null = null;
+  let netUsageMonthlyCents: string | null = null;
   if (parsed.success) {
     const inputs = parsed.data;
     try {
@@ -231,8 +234,12 @@ export function estimateSeoMix(
         !["not_started", "pending", "enforced"].includes(access.state)
       )
         throw new Error("Missing access policy");
-      const monthly = decimalTicks(access.monthlyCents[inputs.fundingMode]);
-      const annual = decimalTicks(access.annualCents[inputs.fundingMode]);
+      const accessMonthly = decimalTicks(access.monthlyCents[inputs.fundingMode]);
+      const accessAnnual = decimalTicks(access.annualCents[inputs.fundingMode]);
+      const selectedPlan = snapshot.plans?.find((plan) => plan.code === inputs.subscriptionPlan);
+      if (snapshot.plans?.length && !selectedPlan) throw new Error("Unsupported plan");
+      const monthly = selectedPlan ? decimalTicks(selectedPlan.monthlyCents) : accessMonthly;
+      const annual = selectedPlan ? decimalTicks(selectedPlan.annualCents) : accessAnnual;
       const accessUnits =
         access.state !== "enforced"
           ? 0n
@@ -240,6 +247,10 @@ export function estimateSeoMix(
             ? (annual + 60_000n) / 120_000n
             : roundedUnits(monthly);
       accessCents = fixedCents(accessUnits);
+      const includedCreditUnits =
+        access.state === "enforced" && selectedPlan && inputs.fundingMode === "credits"
+          ? roundedUnits(decimalTicks(selectedPlan.includedCreditCents))
+          : 0n;
       if (Object.values(operations).every((operation) => operation.status === "available")) {
         const rankUsageCents = operations.rank.usageCostCents;
         if (rankUsageCents === null) throw new Error("Missing rank usage cost");
@@ -248,16 +259,25 @@ export function estimateSeoMix(
           if (operation.usageCostCents === null) throw new Error("Missing operation cost");
           return sum + roundedUnits(decimalTicks(operation.usageCostCents));
         }, 0n);
+        const appliedCreditUnits = usage < includedCreditUnits ? usage : includedCreditUnits;
+        const netUsageUnits = usage - appliedCreditUnits;
         usageMonthlyCents = fixedCents(usage);
-        totalMonthlyCents = fixedCents(usage + accessUnits);
+        includedCreditCents = fixedCents(includedCreditUnits);
+        appliedCreditCents = fixedCents(appliedCreditUnits);
+        netUsageMonthlyCents = fixedCents(netUsageUnits);
+        totalMonthlyCents = fixedCents(netUsageUnits + accessUnits);
         // A DataForSEO check may be read twice, so the most a month can cost is the one-read
         // total plus the rank usage priced at its per-check maximum, the same range the
         // per-check price shows. The per-check cost already carries the fixed surcharge.
         const maxReads = rankCheckMaxReads({ hosted: true, provider: inputs.providerId });
-        maxMonthlyTotalCents =
-          maxReads > 1
-            ? fixedCents(usage + accessUnits + rankUsageUnits * BigInt(maxReads - 1))
-            : totalMonthlyCents;
+        if (maxReads > 1) {
+          const maxGrossUsage = usage + rankUsageUnits * BigInt(maxReads - 1);
+          const maxAppliedCredit =
+            maxGrossUsage < includedCreditUnits ? maxGrossUsage : includedCreditUnits;
+          maxMonthlyTotalCents = fixedCents(maxGrossUsage - maxAppliedCredit + accessUnits);
+        } else {
+          maxMonthlyTotalCents = totalMonthlyCents;
+        }
       }
     } catch {
       /* Never substitute a free subscription for missing access policy. */
@@ -269,6 +289,9 @@ export function estimateSeoMix(
     rank,
     accessCents,
     usageMonthlyCents,
+    includedCreditCents,
+    appliedCreditCents,
+    netUsageMonthlyCents,
     totalMonthlyCents,
     maxMonthlyTotalCents,
   };

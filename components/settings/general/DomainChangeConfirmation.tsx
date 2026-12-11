@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { useZodForm } from "@/lib/forms/use-zod-form";
@@ -112,11 +113,25 @@ export function DomainChangeConfirmation({
       title={t("title")}
     >
       <form
-        className="space-y-4"
+        className="flex flex-col gap-4"
         id="domain-change-confirmation-form"
         onSubmit={form.handleSubmit(submit)}
       >
         <p className="m-0 text-[12.5px] leading-[1.55] text-fg-muted">{t("description")}</p>
+        <div
+          className="rounded-control border border-border-strong bg-bg-subtle px-3.5 py-3"
+          data-domain-change-recommendation=""
+        >
+          <p className="m-0 text-[12.5px] font-medium text-fg">{t("recommendNewProjectTitle")}</p>
+          <p className="m-0 mt-1 text-[12px] leading-[1.55] text-fg-muted">
+            {t("recommendNewProjectBody")}
+          </p>
+          <div className="mt-2.5">
+            <Button href="/onboarding?new=1" size="input" variant="outline">
+              {t("createNewProject")}
+            </Button>
+          </div>
+        </div>
         <div>
           <label className={labelClass} htmlFor="domain-change-next-domain">
             {t("newDomain")}
@@ -171,6 +186,12 @@ export function DomainChangeConfirmation({
           <p className="m-0 mt-1 text-[12px] leading-[1.55] text-fg-muted">
             {t("competitorHistory")}
           </p>
+          <ExternalLink
+            className="mt-2 text-[12px] font-medium text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-fg"
+            href="/docs/guides/project-domain"
+          >
+            {t("learnMoreDocs")}
+          </ExternalLink>
         </div>
       </form>
     </Modal>

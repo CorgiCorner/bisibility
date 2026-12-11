@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-postpreferanser"
+    },
+    "page": {
+      "back": "Tilbake til bisibility",
+      "docsLink": "Står du fast? Les dokumentasjonen",
+      "invalidDescription": "Lenken kunne ikke bekreftes. Svar på e-posten, så oppdaterer vi preferansen for deg.",
+      "invalidTitle": "Denne avmeldingslenken er ugyldig",
+      "kicker": "E-POSTPREFERANSER",
+      "successDescription": "Vi sender deg ikke velkomstoppfølginger eller annen markedsførings-e-post. Konto- og tjenestemeldinger påvirkes ikke.",
+      "successTitle": "Du er avmeldt",
+      "validDescription": "Du slutter å få oppfølging fra grunnleggeren og annen markedsførings-e-post. Konto- og tjenestemeldinger kommer fortsatt.",
+      "validTitle": "Stoppe oppfølging fra grunnleggeren?",
+      "notificationTitle": "Stoppe disse prosjekt-e-postene?",
+      "notificationDescription": "Du slutter å motta denne typen e-post for dette prosjektet. Andre e-postpreferanser forblir uendret.",
+      "notificationSuccess": "Du mottar ikke lenger denne typen e-post for dette prosjektet."
+    },
+    "button": {
+      "error": "Vi kunne ikke oppdatere preferansen din. Prøv igjen.",
+      "idle": "Meld deg av",
+      "pending": "Oppdaterer…"
+    }
+  }
+}

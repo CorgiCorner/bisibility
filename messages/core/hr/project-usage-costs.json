@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plan, proračuni pružatelja i ukupan trošak SEO-a za Vas.",
+    "lifetimeHint": "Doživotni se trošak raspodjeljuje na 36 mjeseci. Djelomični mjeseci razmjerno se obračunavaju.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO trošak ovaj mjesec",
+      "seoHint": "Udio ovog projekta",
+      "provider": "Operacije pružatelja",
+      "providerHint": "Provjere pozicija, istraživanja i AI pokretanja",
+      "subscriptions": "Pretplate",
+      "subscriptionsHint": "Alati s ponavljajućom naplatom",
+      "custom": "Prilagođene stavke",
+      "customHint": "Jednokratne stavke",
+      "empty": "Ništa nije zabilježeno za ovaj mjesec."
+    },
+    "card": {
+      "title": "Pretplate",
+      "description": "Iznosi koje plaćate Vi, a ne cjenik dobavljača.",
+      "add": "Dodaj trošak",
+      "emptyTitle": "Pratite koliko Vas SEO stoji",
+      "emptyDescription": "Dodajte alate koje plaćate kako bi izvješća mogla prikazati trošak uz rezultate. Potrošnja povezanih pružatelja prati se automatski.",
+      "menu": "Radnje za {name}",
+      "edit": "Uredi",
+      "end": "Završi",
+      "delete": "Izbriši",
+      "deleteTitle": "Izbrisati ovaj trošak?",
+      "deleteBody": "Time se {name} uklanja iz Vaših SEO troškova.",
+      "cancel": "Odustani",
+      "columns": {
+        "item": "Stavka",
+        "type": "Vrsta",
+        "plan": "Plan",
+        "perMonth": "Mjesečni trošak",
+        "actions": "Radnje",
+        "project": "Udio ovog projekta"
+      },
+      "deleteShared": "Ovu stavku koristi još {count, plural, one {# drugi projekt} few {# druga projekta} other {# drugih projekata}}. Brisanje je uklanja iz svakog projekta."
+    },
+    "kinds": {
+      "seo_tool": "SEO alat",
+      "ai": "AI",
+      "analytics": "Analitika",
+      "custom": "Prilagođeno"
+    },
+    "billing": {
+      "monthly": "Mjesečno",
+      "yearly": "Godišnje",
+      "lifetime": "Doživotno",
+      "one_off": "Jednokratno"
+    },
+    "notes": {
+      "trialUntil": "probno razdoblje do {date}",
+      "discountUntil": "-{percent, number}% do {date}"
+    },
+    "drawer": {
+      "addTitle": "Dodaj trošak",
+      "editTitle": "Uredi trošak",
+      "tool": "Alat",
+      "name": "Prilagođeni alat",
+      "suggest": "Nije na popisu? Predložite ga",
+      "plan": "Plan",
+      "planHint": "Upišite naziv plana ili odaberite uobičajeni.",
+      "billing": "Naplata",
+      "amount": "Iznos",
+      "currency": "Valuta",
+      "priceChanges": "Probno razdoblje i popusti",
+      "trialUntil": "Besplatno probno razdoblje do",
+      "discount": "Popust",
+      "percent": "Postotak",
+      "money": "Iznos",
+      "forMonths": "Određeni broj mjeseci",
+      "untilDate": "Do datuma",
+      "months": "Mjeseci",
+      "none": "Nema",
+      "partial": "Samo dio ovog troška pripada ovom projektu",
+      "partialHint": "U ovaj se projekt uračunava samo odabrani udio.",
+      "lands": "{amount} mjesečno pripada ovom projektu",
+      "landsOnce": "{amount} pripada ovom projektu",
+      "started": "Počelo",
+      "footnote": "Iznos koji plaćate Vi, a ne cjenik dobavljača",
+      "cancel": "Odustani",
+      "submit": "Dodaj trošak",
+      "save": "Spremi",
+      "then": "zatim",
+      "until": "do",
+      "aMonth": "mjesečno",
+      "saveError": "Ovaj trošak nije bilo moguće spremiti.",
+      "errors": {
+        "amount": "Unesite iznos.",
+        "name": "Unesite naziv.",
+        "projects": "Uključite ovaj projekt.",
+        "percent": "Unesite postotak od 0 do 100, s najviše dvije decimale.",
+        "trial": "Probno razdoblje mora završiti na datum početka ili kasnije.",
+        "discount": "Unesite popust i datum završetka.",
+        "date": "Unesite stvaran datum.",
+        "customType": "Unesite najviše 80 znakova."
+      },
+      "nameHint": "Vaš naziv za ovaj alat, prikazan na popisu pretplata.",
+      "description": "Pratite troškove projekta radi jasnijeg pregleda.",
+      "customType": "Prilagođena vrsta",
+      "customTypeHint": "Na primjer, hosting, CRM ili dizajn."
+    }
+  }
+}

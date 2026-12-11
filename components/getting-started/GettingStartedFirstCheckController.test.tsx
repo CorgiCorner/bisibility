@@ -185,4 +185,12 @@ describe("GettingStartedFirstCheckController", () => {
       rankCheckIds: [CHECK_ID],
     });
   });
+
+  it("suppresses the ordinary run_first_check preflight flow when hideOrdinaryRunCta is true", async () => {
+    firstCheckPreflight.request.mockClear();
+    const { runCheckNowAction, user } = setup({ hideOrdinaryRunCta: true });
+    await user.click(screen.getByRole("button", { name: "Run first check" }));
+    expect(firstCheckPreflight.request).not.toHaveBeenCalled();
+    expect(runCheckNowAction).not.toHaveBeenCalled();
+  });
 });

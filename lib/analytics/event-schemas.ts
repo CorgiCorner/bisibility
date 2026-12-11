@@ -4,7 +4,17 @@ import {
   type AnalyticsControlId,
   type AnalyticsControlModule,
 } from "@/lib/analytics/controls";
-import { PRODUCT_MODULES } from "@/lib/analytics/product-interaction-contract";
+import {
+  acquisitionCampaignSchema,
+  acquisitionMediumSchema,
+  acquisitionSourceSchema,
+  billingPlanCodeSchema,
+} from "@/lib/analytics/event-contract-extension";
+import {
+  MARKETING_CTA_ACTIONS,
+  MARKETING_CTA_PAGES,
+  PRODUCT_MODULES,
+} from "@/lib/analytics/product-interaction-contract";
 import { WINDOW_PRESETS } from "@/lib/search-insights/constants";
 import { z } from "zod";
 import { SEO_COST_VOLUME_BUCKETS } from "./seo-cost-calculator";
@@ -14,11 +24,18 @@ export const FORBIDDEN_PROPERTY_KEYS = [
   "credentials",
   "domain",
   "email",
+  "fbclid",
+  "gbraid",
+  "gclid",
   "hostname",
   "keyword",
   "keywords",
+  "li_fat_id",
   "login",
+  "msclkid",
   "password",
+  "ttclid",
+  "wbraid",
   "website",
 ] as const;
 
@@ -29,6 +46,30 @@ const surface = z.enum(["getting_started", "onboarding", "settings"]);
 const setupStep = z.enum(["add_keywords", "connect_source", "create_project", "first_check"]);
 const frequency = z.enum(["custom_cron", "daily", "manual", "monthly", "paused", "weekly"]);
 const requestTrigger = z.enum(["manual", "scheduled", "api", "unknown"]);
+const channel = z.enum(["organic", "paid"]);
+const planCode = billingPlanCodeSchema;
+const billingInterval = z.enum(["monthly", "annual"]);
+const cents = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+
+export const FREE_CHECK_REFUSAL_REASONS = [
+  "account_already_used",
+  "budget_exhausted",
+  "disabled",
+  "disposable_email_domain",
+  "domain_already_used",
+  "domain_not_verified",
+  "email_not_verified",
+  "human_verification_failed",
+  "ip_rate_limited",
+  "no_keywords",
+  "not_free_plan",
+  "not_project_owner",
+  "paid_coverage_history",
+  "provider_unavailable",
+  "untrusted_ip",
+  "user_inactive",
+] as const;
+export type FreeCheckRefusalReason = (typeof FREE_CHECK_REFUSAL_REASONS)[number];
 
 export type UiOptionSelectedProps = {
   control: AnalyticsControlId;
@@ -96,6 +137,9 @@ export const analyticsEventSchemas = {
     cta: z.enum(["accelerate", "go_further", "primary"]),
     step: setupStep,
   }),
+  free_check_offered: z.object({}).strict(),
+  free_check_granted: z.strictObject({ keywords: z.number().int().min(1).max(25) }),
+  free_check_refused: z.strictObject({ reason: z.enum(FREE_CHECK_REFUSAL_REASONS) }),
   free_request_used: z.object({
     provider: z.literal("ahrefs"),
     feature: z.literal("domain_rating"),
@@ -115,40 +159,8 @@ export const analyticsEventSchemas = {
     to: activeLocale,
   }),
   marketing_cta_clicked: z.object({
-    page: z.enum([
-      "ai-tracking",
-      "ai-research",
-      "project-context",
-      "agent-reports",
-      "site-audit",
-      "features-hub",
-      "rank-tracking",
-      "serp-history",
-      "keyword-research",
-      "domain-overview",
-      "backlinks",
-      "search-console",
-      "mcp-server",
-      "api",
-      "integrations",
-      "chrome",
-      "home",
-      "credits",
-      "byok",
-      "self-host",
-      "pricing",
-    ]),
-    cta: z.enum([
-      "signup",
-      "signup_form",
-      "demo",
-      "self_host",
-      "docs",
-      "calculator",
-      "pricing",
-      "features",
-      "copy_command",
-    ]),
+    page: z.enum(MARKETING_CTA_PAGES),
+    cta: z.enum(MARKETING_CTA_ACTIONS),
     slot: z.enum(["hero", "inline", "strip", "closing", "sticky", "menu_featured", "nav"]),
     page_version: z.enum(["legacy", "outcomes_v2"]).optional(),
   }),
@@ -219,18 +231,31 @@ export const analyticsEventSchemas = {
   search_insights_track_clicked: z.object({ source: z.enum(["drawer", "row"]) }),
   setup_video_opened: z.object({ step: setupStep }),
   ui_option_selected: uiOptionSelectedSchema,
-  account_offer_viewed: z
-    .object({
-      channel: z.enum(["organic", "paid"]),
-      interval: z.enum(["monthly", "annual"]).optional(),
-    })
-    .strict(),
-  account_offer_checkout_started: z
-    .object({ channel: z.enum(["organic", "paid"]), interval: z.enum(["monthly", "annual"]) })
-    .strict(),
-  user_signed_up: z.object({
+  account_offer_viewed: z.strictObject({ channel, interval: billingInterval.optional() }),
+  account_offer_checkout_started: z.strictObject({ channel, interval: billingInterval }),
+  billing_checkout_started: z.strictObject({
+    kind: z.enum(["topup", "subscription", "trial_card"]),
+    plan_code: planCode.optional(),
+    interval: billingInterval.optional(),
+    currency: z.literal("usd"),
+    amount_cents: cents.optional(),
+    principal_cents: cents.optional(),
+  }),
+  billing_trial_started: z.strictObject({
+    kind: z.literal("subscription"),
+    plan_code: planCode.optional(),
+    interval: billingInterval.optional(),
+    currency: z.literal("usd"),
+  }),
+  domain_verified: z.strictObject({ method: z.enum(["dns_txt", "search_console"]) }),
+  mcp_connected: z.strictObject({}),
+  setup_claim_completed: z.strictObject({ channel }),
+  user_signed_up: z.strictObject({
     method: z.enum(["apple", "github", "google", "otp"]),
-    channel: z.enum(["organic", "paid"]).optional(),
+    channel: channel.optional(),
+    source: acquisitionSourceSchema.optional(),
+    medium: acquisitionMediumSchema.optional(),
+    campaign: acquisitionCampaignSchema.optional(),
   }),
 } as const;
 

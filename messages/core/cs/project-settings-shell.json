@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Uložit",
+      "saved": "Uloženo"
+    },
+    "mobileSectionLabel": "Část nastavení",
+    "navigationLabel": "Části nastavení",
+    "search": {
+      "empty": "Žádné nastavení se nenašlo. Zkuste časové pásmo, API klíč nebo rozpočet.",
+      "label": "Hledat v nastavení",
+      "placeholder": "Hledat v nastavení...",
+      "results": "{count, plural, one {# nalezené nastavení} few {# nalezená nastavení} many {# nalezeného nastavení} other {# nalezených nastavení}}",
+      "resultsLabel": "Odpovídající nastavení",
+      "sections": {
+        "providerConnections": "Poskytovatelé / Připojení",
+        "providerUsage": "Poskytovatelé / Využití"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API klíče",
+          "keywords": "api klíč token přístup přihlašovací údaje"
+        },
+        "applicationPlan": {
+          "label": "Tarif aplikace",
+          "keywords": "fakturace cena předplatné cloud self-hosting"
+        },
+        "checkFrequency": {
+          "label": "Frekvence kontrol",
+          "keywords": "rozvrh ručně denně týdně měsíčně cron automaticky"
+        },
+        "competitors": {
+          "label": "Konkurenti a aliasy značky",
+          "keywords": "konkurence zmínky citace"
+        },
+        "defaultDevice": {
+          "label": "Výchozí zařízení",
+          "keywords": "mobil počítač"
+        },
+        "defaultLocation": {
+          "label": "Výchozí lokalita",
+          "keywords": "země město trh region jazyk"
+        },
+        "defaultSerpDepth": {
+          "label": "Výchozí hloubka SERP",
+          "keywords": "top 10 20 50 100 kontrola pozic výsledky"
+        },
+        "deployWebhooks": {
+          "label": "Webhooky nasazení",
+          "keywords": "endpoint koncový bod secret tajný klíč token nasazení webhook"
+        },
+        "domainMatching": {
+          "label": "Shoda domény",
+          "keywords": "subdoména přesná kořen url rozsah"
+        },
+        "experimentalFeatures": {
+          "label": "Experimentální funkce",
+          "keywords": "moduly náhled beta alpha funkce"
+        },
+        "members": {
+          "label": "Členové a pozvánky",
+          "keywords": "uživatelé pozvánka role přístup oprávnění"
+        },
+        "notificationChannels": {
+          "label": "Kanály oznámení",
+          "keywords": "e-mail slack webhook upozornění souhrn"
+        },
+        "projectManagement": {
+          "label": "Správa projektu",
+          "keywords": "záloha export migrace self-hosting smazat projekt audit historie"
+        },
+        "projectName": {
+          "label": "Název projektu",
+          "keywords": "přejmenovat projekt pracovní prostor"
+        },
+        "providerBudgets": {
+          "label": "Rozpočty a využití poskytovatelů",
+          "keywords": "přidělení útrata náklady zůstatek kvóta kredity hledání limit"
+        },
+        "providerConnections": {
+          "label": "Připojení poskytovatelů",
+          "keywords": "připojit odpojit přihlašovací údaje dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Časové pásmo rozvrhu",
+          "keywords": "časové pásmo hodiny utc"
+        },
+        "searchDataSync": {
+          "label": "Synchronizace dat vyhledávání",
+          "keywords": "gsc uchování měsíce import pauza tempo"
+        },
+        "stopOnMatch": {
+          "label": "Zastavit kontroly při první shodě",
+          "keywords": "doména první výsledek hloubka náklady"
+        },
+        "tagsAndSegments": {
+          "label": "Štítky",
+          "keywords": "uspořádat stránky klíčová slova popisky pravidla sloučit segmenty"
+        },
+        "conversions": {
+          "label": "Konverze",
+          "keywords": "konverze cíl primární zdroj klíčové události tržby"
+        },
+        "urlInspectionLimit": {
+          "label": "Limit kontroly URL",
+          "keywords": "denní kvóta indexace google search console"
+        },
+        "websiteDomain": {
+          "label": "Doména webu",
+          "keywords": "web url změna doména"
+        },
+        "projectContext": {
+          "label": "Kontext projektu",
+          "keywords": "firma publikum produkty cíle agenti kontext"
+        },
+        "businessLocations": {
+          "label": "Firemní lokality",
+          "keywords": "firma pobočka lokalita cid place id místní subjekt"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Pokročilé",
+      "billing": "Fakturace",
+      "usage": "Využití",
+      "competitors": "Konkurenti",
+      "dataSources": "Zdroje dat",
+      "conversions": "Konverze",
+      "developers": "Vývojáři",
+      "experimental": "Experimentální",
+      "general": "Obecné",
+      "tags": "Štítky",
+      "notifications": "Oznámení",
+      "team": "Tým",
+      "tracking": "Sledování",
+      "context": "Kontext projektu",
+      "businessLocations": "Firemní lokality"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Měření",
+      "team": "Tým a fakturace",
+      "administration": "Administrace"
+    }
+  }
+}

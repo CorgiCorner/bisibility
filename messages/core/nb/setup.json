@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Denne instansen har ingen kontoer ennå. Opprett administratorkontoen for å fullføre oppsettet.",
+      "email": "E-postadresse",
+      "name": "Navnet ditt",
+      "notice": "Den første kontoen blir administrator for instansen. Alle andre logger inn som vanlig etter oppsettet.",
+      "sendCode": "Fortsett",
+      "sendingCode": "Sender kode…",
+      "title": "Velkommen til bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Administratoroppsettet er allerede fullført. Logg inn for å fortsette.",
+      "complete": "Vi kunne ikke fullføre oppsettet. Prøv igjen.",
+      "expiredCode": "Koden er feil eller utløpt. Be om en ny kode, og prøv igjen.",
+      "requestCode": "Vi kunne ikke sende en kode. Sjekk e-postkonfigurasjonen på serveren, og prøv igjen."
+    },
+    "frame": {
+      "version": "selvhostet · v{version}"
+    },
+    "metadata": {
+      "description": "Opprett administratorkontoen for denne bisibility-installasjonen.",
+      "title": "Sett opp bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] innloggingskode for {email}: ******",
+      "description": "E-postutsending er ikke konfigurert ennå, så vi skrev koden din i serverloggene. At du finner den der, bekrefter at du kontrollerer denne serveren.",
+      "title": "Hent koden fra loggene"
+    },
+    "recovery": {
+      "complete": "Fullfør oppsett",
+      "completing": "Fullfører oppsett"
+    },
+    "status": {
+      "administratorExists": "Denne instansen har allerede en administrator. Trenger du administratortilgang, kan du spørre vedkommende. En serveroperatør kan også tildele rollen på nytt fra kommandolinjen.",
+      "complete": "Oppsettet er fullført",
+      "finish": "Fullfør administratoroppsett",
+      "goToApp": "Gå til appen",
+      "pending": "Denne instansen har ingen administrator. Kontoen du er logget inn med, kan fullføre oppsettet nå.",
+      "switchAccount": "Bytt konto",
+      "switchAccountAria": "Logg ut og bytt konto"
+    },
+    "stepper": {
+      "label": "Instansoppsett",
+      "progress": "Fremdrift for oppsett"
+    },
+    "success": {
+      "adminPanel": "Åpne administratorpanelet",
+      "continue": "Gå til prosjektet ditt",
+      "description": "Oppsettet er fullført. Nå er det du som driver instansen. Koble til en dataleverandør, og legg til de første søkeordene.",
+      "emailDescription": "Innloggingskoder for andre brukere krever en fungerende e-postleverandør. Legg til en i serverkonfigurasjonen før du inviterer noen.",
+      "emailTitle": "Neste: konfigurer e-postutsending.",
+      "title": "Du er administrator"
+    },
+    "verify": {
+      "changeEmail": "Bruk en annen e-post",
+      "description": "Vi sendte en 6-sifret kode til <recipient>{email}</recipient>. Skriv den inn for å bekrefte adressen.",
+      "resend": "Send kode på nytt",
+      "submit": "Bekreft og opprett konto",
+      "submitting": "Oppretter administratorkonto…",
+      "title": "Sjekk innboksen"
+    },
+    "validation": {
+      "email": "Skriv inn en gyldig e-postadresse.",
+      "nameLong": "Hold navnet under 100 tegn.",
+      "nameRequired": "Skriv inn navnet ditt.",
+      "otp": "Skriv inn den 6-sifrede koden."
+    }
+  }
+}

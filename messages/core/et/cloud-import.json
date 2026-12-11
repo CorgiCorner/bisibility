@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Loo ühekordne migreerimistoken, mis lubab isemajutatud paigaldusel saata oma andmed sellesse majutatud projekti.",
+      "cloudLayoutDescription": "Cloud: peamised seadistus- ja imporditoimingud sinu projektile.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Paigalduse import",
+      "instanceDescription": "Loo ühekordne migreerimistoken, mis lubab teisel bisibility instantsil saata oma andmed sellesse projekti.",
+      "instanceTitle": "Impordi teisest paigaldusest"
+    },
+    "screen": {
+      "backToSetup": "Tagasi seadistusse",
+      "cloudSubtitle": "Loo ühekordne token, mis lubab isemajutatud instantsil saata oma andmed sellesse projekti.",
+      "cloudTitle": "Impordi isemajutatud paigaldusest",
+      "instanceSubtitle": "Loo ühekordne token, mis lubab teisel instantsil saata oma andmed sellesse projekti.",
+      "instanceTitle": "Impordi teisest instantsist",
+      "onboardSubtitle": "Sellest saab sinu uus majutatud projekt.",
+      "onboardTitle": "Impordi oma isemajutatud andmed",
+      "settings": "Seaded"
+    },
+    "source": {
+      "instance": "lähtepaigaldus",
+      "selfHost": "isemajutatud instants"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Samm {current, number} / {total, number}"
+    },
+    "token": {
+      "activeDescription": "Selle väärtus on peidetud. Kui pead väärtuse kopeerima, uuenda token.",
+      "activeTitle": "Aktiivne token on olemas",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Annab õiguse saata eksport projekti <workspace>{project}</workspace> (allikas: {source}).",
+      "copy": "Kopeeri {label}",
+      "createdBy": "Lõi {email}",
+      "createdTitle": "Token on loodud",
+      "create": "Loo migreerimistoken",
+      "creating": "Tokeni loomine",
+      "defaultSource": "isemajutatud instants",
+      "destinationUrl": "Siht-URL",
+      "error": {
+        "create": "Tokenit ei õnnestunud luua",
+        "generic": "Migreerimistokeni toiming ebaõnnestus. Proovi uuesti.",
+        "notActive": "See migreerimistoken pole enam aktiivne. Jätkamiseks loo uus token.",
+        "rateLimited": "Liiga palju migreerimistokeni päringuid. Proovi varsti uuesti.",
+        "regenerate": "Tokenit ei õnnestunud uuesti luua",
+        "revoke": "Tokenit ei õnnestunud tühistada",
+        "tokenUsed": "See migreerimistoken on juba kasutatud. Jätkamiseks loo uus token.",
+        "writeLocked": "Migreerimistokeni juhtelemendid pole saadaval, kuni projekt on kirjutuskaitserežiimis. Naase jaotisse „Migreerimise seaded“, et migreerimine esmalt lõpule viia või tühistada."
+      },
+      "expires": "Aegub",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Aegub kohe} one {Aegub # minuti pärast} other {Aegub # minuti pärast}}",
+      "header": "Migreerimistoken",
+      "noneDescription": "Impordi alustamiseks loo token. Seda näidatakse üks kord, see aegub 60 minuti pärast ja muutub pärast edukat importi kehtetuks.",
+      "noneTitle": "Aktiivset tokenit pole",
+      "noTokenIssued": "Tokenit ei väljastatud. Midagi ei avaldatud.",
+      "readOnlyRole": "Migreerimise juhtelemendid on saadaval projekti administraatoritele ja omanikele.",
+      "regenerating": "Tokeni uuendamine",
+      "remaining": "{count, plural, =0 {aegub kohe} one {# minut jäänud} other {# minutit jäänud}}",
+      "reusable": "Korduvkasutatav",
+      "reusableDetails": "korduvkasutatav",
+      "revoke": "Tühista token",
+      "revoking": "Tühistamine",
+      "roll": "Uuenda token",
+      "scope": "Ulatus: {scope}",
+      "scopeFull": "Kogu projekt",
+      "scopeKeywords": "Märksõnad",
+      "security": {
+        "cloud": "Token annab impordiõiguse ainult sellele projektile, mitte kunagi sinu teenusepakkujatele ega arveldusele. See aegub automaatselt ja selle saab enne kasutamist igal ajal tühistada.",
+        "instance": "Token annab impordiõiguse ainult sellele projektile, mitte kunagi teenusepakkuja juurdepääsuandmetele. See aegub automaatselt ja selle saab enne kasutamist igal ajal tühistada."
+      },
+      "singleUse": "Ühekordne",
+      "singleUseDetails": "ühekordne",
+      "scopeLabel": "Ulatus",
+      "targetProject": "Sihtprojekt",
+      "tryAgain": "Proovi uuesti",
+      "valueHidden": "Kopeeri see token kohe. Turvalisuse huvides ei kuvata seda enam pärast lehe värskendamist või sellelt lahkumist."
+    },
+    "reachability": {
+      "copy": "Kopeeri käsk",
+      "destinationFollowUp": "Kasuta loodud HTTPS-URL-i lähtepaigalduses siht-URL-ina ja jäta käsk tööle, kuni ülekanne lõpeb. <learnMore>Loe lähemalt</learnMore>.",
+      "intro": "See aadress on kättesaadav ainult selles arvutis. Avalda see ajutiselt Quick Tunneliga.",
+      "runningLocal": "Töötab lokaalselt?",
+      "sourceFollowUp": "Kleebi loodud HTTPS URL siia ja käivita ühilduvuskontroll uuesti. <learnMore>Loe lähemalt</learnMore>.",
+      "unreachable": "Kui sihtkoht pole sellest paigaldusest kättesaadav, kasuta ajutist Cloudflare Tunnelit või impordi selle asemel ZIP-pakett."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Ülekanne on lõppenud. {visibility, select, none {} other {{visibility} }}Kontrollide jätkamiseks ühenda teenusepakkujad uuesti.",
+        "imported": "Imporditud: {items}. {visibility, select, none {} other {{visibility} }}Kontrollide jätkamiseks ühenda teenusepakkujad uuesti.",
+        "importedWithSkipped": "Imporditud: {items}. Vahele jäetud: {skipped}. {visibility, select, none {} other {{visibility} }}Kontrollide jätkamiseks ühenda teenusepakkujad uuesti.",
+        "visibilityNote": "{count, plural, one {# vastuvõetud ajaloorida on teadmata sügavusega.} other {# vastuvõetud ajaloorida on teadmata sügavusega.}} Teadmata sügavusega kontrollid ei uuenda nähtavust. Mõjutatud märksõnad lähevad siiski selle katvuse kogusummas arvesse."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# märguandereegel} other {# märguandereeglit}}",
+        "alertRulesSkipped": "{count, plural, one {# märguandereegel} other {# märguandereeglit}}",
+        "competitors": "{count, plural, one {# konkurent} other {# konkurenti}}",
+        "competitorsSkipped": "{count, plural, one {# konkurent} other {# konkurenti}}",
+        "history": "{count, plural, one {# ajaloorida} other {# ajaloorida}}",
+        "historySkipped": "{count, plural, one {# ajaloorida} other {# ajaloorida}}",
+        "historyUnknownDepth": "{count, plural, one {# teadmata sügavusega vastuvõetud ajaloorida} other {# teadmata sügavusega vastuvõetud ajaloorida}}",
+        "keywords": "{count, plural, one {# märksõna} other {# märksõna}}",
+        "keywordsCreated": "{count, plural, one {# uus märksõna} other {# uut märksõna}}",
+        "keywordsSkipped": "{count, plural, one {# märksõna} other {# märksõna}}",
+        "notificationPreferences": "{count, plural, one {# teavituseelistus} other {# teavituseelistust}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# teavituseelistus} other {# teavituseelistust}}",
+        "savedViews": "{count, plural, one {# salvestatud vaade} other {# salvestatud vaadet}}",
+        "savedViewsSkipped": "{count, plural, one {# salvestatud vaade} other {# salvestatud vaadet}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# imporditud märguandereegel} other {# imporditud märguandereeglit}}",
+        "alertRulesSkipped": "{count, plural, one {# märguandereegel vahele jäetud} other {# märguandereeglit vahele jäetud}}",
+        "competitors": "{count, plural, one {# imporditud konkurent} other {# imporditud konkurenti}}",
+        "competitorsSkipped": "{count, plural, one {# konkurent vahele jäetud} other {# konkurenti vahele jäetud}}",
+        "history": "{count, plural, one {# imporditud ajaloorida} other {# imporditud ajaloorida}}",
+        "historySkipped": "{count, plural, one {# ajaloorida vahele jäetud} other {# ajaloorida vahele jäetud}}",
+        "historyUnknownDepth": "{count, plural, one {# teadmata sügavusega vastuvõetud ajaloorida} other {# teadmata sügavusega vastuvõetud ajaloorida}}",
+        "keywords": "{count, plural, one {# imporditud märksõna} other {# imporditud märksõna}}",
+        "keywordsCreated": "{count, plural, one {# uus märksõna loodud} other {# uut märksõna loodud}}",
+        "keywordsSkipped": "{count, plural, one {# märksõna vahele jäetud} other {# märksõna vahele jäetud}}",
+        "notificationPreferences": "{count, plural, one {# imporditud teavituseelistus} other {# imporditud teavituseelistust}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# teavituseelistus vahele jäetud} other {# teavituseelistust vahele jäetud}}",
+        "savedViews": "{count, plural, one {# imporditud salvestatud vaade} other {# imporditud salvestatud vaadet}}",
+        "savedViewsSkipped": "{count, plural, one {# salvestatud vaade vahele jäetud} other {# salvestatud vaadet vahele jäetud}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Laadi vealogi alla",
+      "failed": {
+        "fallback": "Importi ei õnnestunud lõpetada. Loo uus token ja saada andmed uuesti.",
+        "followUp": "Kõik juba imporditud andmed jäävad sellesse projekti alles.",
+        "stopped": "Ülekanne peatus {progress, number}% juures.",
+        "timedOut": "Import aegus. Loo uus token ja saada andmed uuesti."
+      },
+      "importingDescription": "Märksõnade, positsioonide ajaloo, siltide ja märguandereeglite ülekandmine sellesse projekti.",
+      "importingPill": "Ülekandmine",
+      "importingTitle": "Ülekanne on pooleli",
+      "importJob": "Imporditöö",
+      "newToken": "Uus token",
+      "notesPill": "Märkused",
+      "notesTitle": "Taastatud märkustega",
+      "openProject": "Ava projekt",
+      "pending": "ootel",
+      "readyDescription": "Ülekande alustamiseks jaga ühekordset tokenit lähteinstantsiga.",
+      "readyPill": "Valmis",
+      "readyTitle": "Valmis vastu võtma",
+      "receivingDescription": "Ekspordipaketi vastuvõtmine allikast: {source}.",
+      "receivingPill": "Vastuvõtmine",
+      "receivingTitle": "Paketi vastuvõtmine",
+      "retryFromSource": "Seejärel saada andmed allikast uuesti.",
+      "successPill": "Valmis",
+      "successTitle": "Ülekanne on lõppenud",
+      "failedPill": "Ebaõnnestus",
+      "failedTitle": "Ülekanne ebaõnnestus"
+    }
+  }
+}

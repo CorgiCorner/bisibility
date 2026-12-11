@@ -364,4 +364,24 @@ describe("NotificationBellClient", () => {
     expect(screen.getByRole("button", { name: "Mark all read" })).toBeDisabled();
     expect(screen.queryByRole("link", { name: /View audit log/ })).not.toBeInTheDocument();
   });
+
+  it("renders the project name label when showProjectName is enabled", () => {
+    render(
+      <NotificationBellClient
+        defaultOpen
+        feed={{
+          items: [{ ...checkFailedItem, projectName: "Acme Store" }],
+          unreadCount: 1,
+        }}
+        markAllNotificationsRead={vi.fn(async () => ({ updated: 0 }))}
+        markNotificationRead={vi.fn(async () => ({ updated: 1 }))}
+        projectRef="prj_1"
+        refreshNotificationFeed={vi.fn(async () => ({ items: [], unreadCount: 0 }))}
+        showProjectName
+        transport="polling"
+      />,
+    );
+
+    expect(screen.getByText("Acme Store")).toBeInTheDocument();
+  });
 });

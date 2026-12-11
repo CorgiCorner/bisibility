@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Canaux",
+      "description": "Où est envoyée une alerte une fois déclenchée. Les conditions d’alerte se configurent sur l’écran « Alertes ».",
+      "eventsAndChannels": "Événements et canaux",
+      "event": "Événement",
+      "inApp": "Dans l’application",
+      "email": "E-mail",
+      "alertFired": "Alerte déclenchée",
+      "checkComplete": "Notifications de vérification",
+      "importFinished": "Import terminé",
+      "invite": "Invitation",
+      "weeklyReport": "Rapport hebdomadaire",
+      "unavailable": "{label} n’est pas disponible",
+      "unavailableHelp": "Un tiret signifie que le canal n’existe pas pour cet événement : le rapport hebdomadaire est un e-mail et n’est envoyé qu’une fois par semaine. Les e-mails d’invitation sont transactionnels et envoyés à la personne invitée ; ces préférences ne les contrôlent pas.",
+      "saveError": "L’enregistrement n’a pas pu être confirmé. Affichage des préférences enregistrées.",
+      "providerIncident": "Incidents fournisseur"
+    },
+    "delivery": {
+      "title": "Adresse de réception",
+      "description": "L’adresse qui reçoit les e-mails de notification.",
+      "manageEmail": "Gérer l’e-mail",
+      "deliveredTo": "Les notifications sont envoyées à <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notifications de vérification",
+      "modes": {
+        "all": "Toutes",
+        "important": "Importantes",
+        "none": "Aucune"
+      },
+      "descriptions": {
+        "all": "Résumés manuels et chaque créneau de vérification planifié.",
+        "important": "Résumés manuels, changements importants et échecs.",
+        "none": "Aucun résumé de vérification. Les incidents fournisseur disposent d’une option distincte."
+      },
+      "checkNotificationTopN": "Entrée ou sortie du top N",
+      "checkNotificationPositionMove": "Écart minimal de position",
+      "thresholdError": "Saisis un nombre entier de 1 à 100.",
+      "significantChange": "Changement important",
+      "positions": "positions",
+      "optionDescriptions": {
+        "all": "Tous les résumés de vérification",
+        "important": "Changements importants et échecs",
+        "none": "Résumés de vérification désactivés"
+      }
+    }
+  }
+}

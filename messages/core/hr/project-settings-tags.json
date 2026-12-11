@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Ključne riječi",
+      "pages": "Stranice",
+      "rule": "Pravilo",
+      "tag": "Oznaka",
+      "actions": "Radnje",
+      "usedIn": "Koristi se u"
+    },
+    "delete": {
+      "cancel": "Odustani",
+      "confirm": "Ukloni oznaku",
+      "error": "Oznaku nije bilo moguće ukloniti.",
+      "title": "Ukloniti {name}?",
+      "usageBothManyKeywords": "Oznaka se koristi za ključne riječi ({keywordCount, number}) i {segmentCount, plural, one {# segment.} few {# segmenta.} other {# segmenata.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 ključna riječ i # segment koriste je.} few {1 ključna riječ i # segmenta koriste je.} other {1 ključna riječ i # segmenata koriste je.}}",
+      "usageKeywordOnly": "{count, plural, one {Koristi je # ključna riječ.} few {Koriste je # ključne riječi.} other {Koristi je # ključnih riječi.}}",
+      "usageSegmentOnly": "{count, plural, one {Koristi je # segment.} few {Koriste je # segmenta.} other {Koristi je # segmenata.}}"
+    },
+    "empty": "Još nema oznaka.",
+    "lead": "Jedan skup oznaka za cijeli projekt, koristi se na stranicama i ključnim riječima.",
+    "menu": "Više radnji za {name}",
+    "menuDelete": "Izbriši",
+    "menuEdit": "Uredi pravilo",
+    "menuMerge": "Spoji s...",
+    "menuRename": "Preimenuj",
+    "merge": {
+      "alerts": "{count, plural, one {# upozorenje} few {# upozorenja} other {# upozorenja}}",
+      "cancel": "Odustani",
+      "choose": "Oznaka",
+      "confirm": "Spoji",
+      "error": "Oznaku nije bilo moguće spojiti.",
+      "keywordSegments": "{count, plural, one {# segment ključnih riječi} few {# segmenta ključnih riječi} other {# segmenata ključnih riječi}}",
+      "keywords": "{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}}",
+      "none": "Ništa drugo ne koristi ovu oznaku. Bit će izbrisana.",
+      "pages": "{count, plural, one {# stranica} few {# stranice} other {# stranica}}",
+      "rule": "Pravilo za stranice prenosi se jer oznaka {target} nema nijedno pravilo.",
+      "savedViews": "{count, plural, one {# spremljeni prikaz} few {# spremljena prikaza} other {# spremljenih prikaza}}",
+      "summary": "{counts} prelaze na oznaku {target}.",
+      "title": "Spoji {name} s"
+    },
+    "new": "Nova oznaka",
+    "rename": {
+      "cancel": "Odustani",
+      "confirm": "Preimenuj",
+      "error": "Oznaku nije bilo moguće preimenovati.",
+      "exists": "{name} već postoji. Spojite s njom umjesto toga.",
+      "label": "Novi naziv",
+      "required": "Unesite naziv oznake.",
+      "title": "Preimenuj {name}",
+      "tooLong": "Naziv oznake može imati najviše 48 znakova."
+    },
+    "rule": {
+      "hand": "ručno",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} few {# URL-a} other {# URL-ova}}"
+    },
+    "ruleLead": "Pravilo zadržava oznaku na odgovarajućim stranicama, uključujući one dodane kasnije.",
+    "tableLabel": "Oznake projekta",
+    "usage": {
+      "alert": "{count, plural, one {# upozorenje} few {# upozorenja} other {# upozorenja}}",
+      "keywordSegment": "{count, plural, one {# segment ključnih riječi} few {# segmenta ključnih riječi} other {# segmenata ključnih riječi}}",
+      "none": "još se ne koristi",
+      "savedView": "{count, plural, one {# spremljeni prikaz} few {# spremljena prikaza} other {# spremljenih prikaza}}",
+      "tooltipAlerts": "Upozorenja: {names}",
+      "tooltipKeywordSegments": "Segmenti ključnih riječi: {names}",
+      "tooltipSavedViews": "Spremljeni prikazi: {names}"
+    },
+    "where": {
+      "body": "Filtar stranica, „Po oznaci” i „Usporedi”. Filtar u Rank Trackeru i spremljeni prikazi. Cilj pravila upozorenja. Filtar „Sve oznake” na dashboardu.",
+      "title": "Gdje se oznake primjenjuju"
+    }
+  }
+}

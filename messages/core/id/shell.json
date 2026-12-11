@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Tindakan",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Tambah keyword",
+        "exportKeywords": "Rank Tracker: Ekspor keyword",
+        "importCsv": "Rank Tracker: Impor CSV",
+        "signOut": "Keluar",
+        "toggleTheme": "Ganti tema",
+        "newProject": "New project"
+      },
+      "close": "tutup",
+      "closeAriaLabel": "Tutup command palette",
+      "dialogAriaLabel": "Command palette",
+      "groups": {
+        "keywords": "Keyword",
+        "markets": "Market",
+        "navigate": "Navigasi",
+        "onThisPage": "Di halaman ini",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Akun",
+        "downloadFile": "Unduh file",
+        "goTo": "Buka",
+        "keyword": "Keyword",
+        "market": "Market",
+        "newKeyword": "Keyword baru",
+        "theme": "Tema",
+        "uploadFile": "Unggah file",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} di {market}",
+      "navigation": {
+        "docs": "Dokumentasi dan self-host"
+      },
+      "noMatches": "Tidak ada yang cocok",
+      "open": "buka",
+      "placeholder": "Cari keyword, tampilan dan tindakan...",
+      "search": "Cari",
+      "searchTooltip": "Cari ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Ciutkan sidebar",
+      "expandSidebar": "Perluas sidebar",
+      "badges": {
+        "experimental": "Eksperimental",
+        "new": "baru"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Lacak peringkat dan riset keyword, situs, backlink serta kesehatan situs."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "Lacak visibilitas brand di jawaban AI."
+        },
+        "reports": {
+          "label": "Data & laporan",
+          "tag": "DATA",
+          "tooltip": "Tinjau data pencarian yang terhubung dan laporan tersimpan."
+        },
+        "project": {
+          "label": "Proyek",
+          "tag": "PROYEK",
+          "tooltip": "Konfigurasi proyek dan operasi bersama."
+        }
+      },
+      "items": {
+        "alerts": "Peringatan",
+        "backlinks": "Backlinks",
+        "competitors": "Kompetitor",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Instal",
+        "integrations": "Provider",
+        "keywordResearch": "Riset keyword",
+        "markets": "Market",
+        "rankTracker": "Rank Tracker",
+        "runs": "Run",
+        "schedules": "Jadwal",
+        "usage": "Penggunaan",
+        "pages": "Halaman",
+        "searchConsole": "Search Console",
+        "annotations": "Anotasi",
+        "settings": "Pengaturan",
+        "aiVisibility": "Visibilitas brand",
+        "promptResearch": "Riset prompt",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Konteks proyek",
+        "agentReports": "Laporan",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai search",
+          "promptTracker": "prompt tracker",
+          "promptResearch": "riset prompt",
+          "brandVisibility": "visibilitas brand"
+        },
+        "modelPlayground": {
+          "promptPlayground": "playground prompt",
+          "compareModels": "bandingkan model",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "laporan agen"
+        }
+      },
+      "menu": "Menu"
+    },
+    "notifications": {
+      "empty": "Tidak ada notifikasi",
+      "markAllRead": "Tandai semua dibaca",
+      "markReadError": "Tidak bisa menandai notifikasi sebagai dibaca. Coba lagi.",
+      "title": "Notifikasi",
+      "incident": {
+        "title": "Peninjauan bukti provider",
+        "resolved": "Peninjauan bukti provider selesai.",
+        "noRepeat": "Kami tidak mengulangi pengecekan ini secara otomatis.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, other {# hasil dalam peninjauan}}",
+        "resultRecoveredCount": "{count, plural, other {# hasil dipulihkan}}",
+        "resultPartialCount": "{count, plural, other {# hasil parsial}}",
+        "resultProviderErrorCount": "{count, plural, other {# error provider}}",
+        "resultMissingCount": "{count, plural, other {# hasil hilang}}",
+        "costMeasuredCount": "{count, plural, other {biaya terukur untuk # pengecekan}}",
+        "costUnknownCount": "{count, plural, other {biaya tidak diketahui untuk # pengecekan}}",
+        "costUnderReviewCount": "{count, plural, other {biaya dalam peninjauan untuk # pengecekan}}",
+        "costConflictCount": "{count, plural, other {konflik biaya untuk # pengecekan}}"
+      },
+      "summary": {
+        "manualTitle": "Ringkasan pengecekan manual",
+        "scheduledTitle": "Pengecekan terjadwal: {window} UTC",
+        "down": "{count, plural, other {# turun}}",
+        "up": "{count, plural, other {# naik}}",
+        "failed": "{count, plural, other {# gagal}}",
+        "under_review": "{count, plural, other {# dalam peninjauan}}",
+        "unchanged": "{count, plural, other {# tidak berubah}}",
+        "new": "{count, plural, other {# baru}}",
+        "linkedIncidents": "{count, plural, other {# insiden terkait}}",
+        "clientScheduledTitle": "Pengecekan terjadwal: {window} ({timeZone})",
+        "viewRuns": "Lihat run",
+        "viewIncident": "Lihat insiden"
+      },
+      "openIncidents": "Insiden terbuka",
+      "allNotifications": "Semua notifikasi",
+      "filterError": "Tidak bisa memuat insiden terbuka.",
+      "allTab": "Semua",
+      "incidentsTab": "Insiden",
+      "accountBlock": {
+        "title": "Koneksi {provider} dijeda",
+        "body": "Periksa akun provider di Provider. Jadwal yang sudah ada tetap tersimpan.",
+        "resolvedTitle": "Akun {provider} terverifikasi",
+        "resolvedBody": "Pengecekan berikutnya bisa memakai koneksi ini, bergantung pada pembatasan tagihan yang masih berlaku. Pengecekan yang terlewat tidak diulangi secara otomatis.",
+        "billing": "Periksa pembayaran akun provider atau kapasitas yang tersedia di Provider.",
+        "credentials": "Minta pemilik proyek memperbarui kredensial provider di Provider.",
+        "restricted": "Periksa izin akun provider di bagian \"Provider\"."
+      }
+    },
+    "operations": {
+      "actionError": "Tidak bisa memperbarui operasi ini. Muat ulang dan coba lagi.",
+      "activity": "Aktivitas",
+      "closeActivity": "Tutup aktivitas",
+      "gsc": {
+        "states": {
+          "completed": "Selesai",
+          "delayed": "Tertunda",
+          "failed": "Gagal",
+          "importing": "Mengimpor",
+          "paused": "Dijeda",
+          "queued": "Mengantre",
+          "reconnectRequired": "Perlu sambung ulang",
+          "statusUnavailable": "Status tidak tersedia",
+          "waitingForData": "Menunggu data",
+          "waitingForGoogle": "Menunggu Google"
+        },
+        "title": "Impor Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Biaya provider yang dilaporkan bulan ini (UTC): {spent}. Batas anggaran bulanan proyek: {cap}. Tinjau penggunaan untuk batas terkini dan pencatatan biaya yang belum selesai.",
+          "budgetWithoutAmounts": "Penggunaan perlu ditinjau. Periksa anggaran dan pencatatan biaya yang belum selesai sebelum mencoba lagi.",
+          "keywordArchived": "Keyword ini diarsipkan sebelum pengecekan dimulai, sehingga pengecekan dihentikan sebelum menimbulkan biaya.",
+          "marketInactive": "Market keyword ini dijeda, sehingga pengecekan dihentikan sebelum menimbulkan biaya.",
+          "noProvider": "Tinjau sumber data yang dipilih di Provider untuk memulai run ini.",
+          "providerUnavailable": "Provider saat ini tidak bisa dihubungi. Run akan mulai sendiri setelah tersambung kembali.",
+          "waiting": "Run ini menunggu untuk dimulai. Run akan berlanjut otomatis saat sudah bisa.",
+          "workerCloud": "Background worker saat ini tidak bisa dihubungi. Run akan mulai sendiri setelah tersambung kembali.",
+          "workerSelfHost": "Background worker tidak berjalan. Mulai ulang worker dan run akan mulai sendiri."
+        },
+        "keywordCount": "{count, plural, other {# keyword}}",
+        "scope": "{keywords} berdasarkan {selection}",
+        "selectionKinds": {
+          "all": "semua keyword terlacak",
+          "filter": "filter",
+          "legacy_schedule": "jadwal",
+          "rerun": "pilihan rerun",
+          "retry_failed": "target gagal",
+          "scheduled_due": "keyword terjadwal yang waktunya berjalan",
+          "selected": "keyword terpilih",
+          "single": "satu keyword"
+        },
+        "targetUnit": "{count, plural, other {target}}",
+        "titles": {
+          "api": "Run API",
+          "manual": "Run manual",
+          "retry": "Run ulang",
+          "scheduled": "Run terjadwal"
+        }
+      },
+      "emptyDescription": "Tidak ada pengecekan peringkat atau impor yang sedang berjalan. Pengecekan peringkat yang selesai tetap tercatat di Run, impor di Search Console.",
+      "emptyTitle": "Tidak ada yang berjalan",
+      "pillAria": "{count, plural, =0 {Tidak ada operasi} other {# operasi {state}, buka aktivitas}}",
+      "pillTitle": "{count, plural, =0 {Tidak ada operasi} other {# operasi {state}}}",
+      "runs": "Run",
+      "stale": "Pembaruan langsung tidak tersedia. Menampilkan operasi terakhir yang diketahui.",
+      "states": {
+        "blocked": "diblokir",
+        "failed": "gagal",
+        "running": "berjalan",
+        "waiting": "menunggu"
+      },
+      "viewAll": "Lihat semua run",
+      "recent": {
+        "title": "Run terbaru",
+        "pill": "terbaru",
+        "dismiss": "Tutup",
+        "counts": "{completed, plural, other {# selesai}} · {up, plural, other {# naik}} · {down, plural, other {# turun}} · {failed, plural, other {# gagal}}",
+        "underReview": "{count, number} dalam peninjauan",
+        "incident": "Lihat insiden",
+        "outcomes": {
+          "succeeded": "Selesai",
+          "partial": "Sebagian selesai",
+          "failed": "Gagal",
+          "deferred": "Ditunda",
+          "unconfirmed": "Tidak terkonfirmasi"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Trial",
+      "trialDaysShort": "{days, plural, other {Trial · # hari}}",
+      "trialDays": "{days, plural, other {Trial · # hari tersisa}}",
+      "free": "Free",
+      "freeTitle": "Paket Free. Pengaturanmu tersimpan dan tidak ada pengecekan yang berjalan. Aktifkan paket berbayar untuk menjalankannya."
+    },
+    "userMenu": {
+      "accountMenu": "Menu akun",
+      "accountSettings": "Pengaturan akun",
+      "discord": "Discord",
+      "docs": "Dokumentasi dan self-host",
+      "feedback": "Kirim masukan",
+      "homepage": "Beranda",
+      "github": "GitHub",
+      "roleInProject": "{role} di {project}",
+      "roles": {
+        "admin": "Admin",
+        "auditor": "Auditor",
+        "member": "Anggota",
+        "owner": "Pemilik",
+        "viewer": "Viewer"
+      },
+      "signOut": "Keluar",
+      "signOutError": "Tidak bisa keluar. Coba lagi.",
+      "fallbackName": "Akunmu",
+      "opensInNewTab": "{label} (terbuka di tab baru)",
+      "activity": "Aktivitas & lencana"
+    },
+    "market": {
+      "add": "Tambah market",
+      "all": "Semua market aktif",
+      "count": "{count, plural, =0 {kosong} other {# keyword}}",
+      "dialog": "Ganti market",
+      "empty": "Tambah market pertamamu untuk memilih di mana dan dalam bahasa apa keyword dilacak.",
+      "find": "Cari market",
+      "findPlaceholder": "Cari market...",
+      "list": "Market",
+      "noMatches": "Tidak ada market yang cocok.",
+      "noMarkets": "Tidak ada market",
+      "paused": "Dijeda"
+    },
+    "header": {
+      "toolbar": "Kontrol header",
+      "changeContext": "Ganti konteks",
+      "copyRunId": "Salin ID run",
+      "gettingStartedProgress": "Selesaikan penyiapan, {settled} dari {total, plural, other {# langkah}} selesai",
+      "noMarkets": "Tidak ada market",
+      "subtitles": {
+        "account": "Kelola pengguna bisibility-mu, terpisah dari pengaturan proyek.",
+        "alerts": "Dapatkan notifikasi saat peringkat berubah.",
+        "audit": "Tinjau perubahan proyek dan peristiwa keamanan.",
+        "backlinks": "Lihat siapa yang menautkan ke sebuah situs, apa yang berubah, dan biayanya sebelum setiap run.",
+        "competitors": "Bandingkan kompetitor pada keyword yang kamu lacak.",
+        "docs": "Instal, konfigurasi dan self-host bisibility.",
+        "domainOverview": "Analisis estimasi visibilitas organik untuk domain apa pun.",
+        "gettingStartedComplete": "Selesai. Semua di bawah ini opsional.",
+        "gettingStartedIncomplete": "Empat langkah menuju posisi pertamamu.",
+        "integrations": "Hubungkan provider data dan sumber analitik.",
+        "install": "Izinkan agen AI, editor, atau skripmu memakai data yang sama dengan yang kamu lihat di sini.",
+        "importFromAnotherInstance": "Pindahkan data ke proyek ini dengan token migrasi sekali pakai.",
+        "instanceAdministration": "Pertumbuhan, konsumsi dan administrasi akun.",
+        "instanceAdministrationAudit": "Aktivitas dan hasil administrator instance.",
+        "instanceAdministrationOverview": "Kesehatan worker dan diagnostik operator.",
+        "keywordResearch": "Temukan frasa yang layak dilacak, dengan biaya yang terlihat sebelum setiap pencarian.",
+        "markets": "Kelola lokasi, default keyword, dan siklus hidup market.",
+        "preferences": "Tema dan default pribadi.",
+        "runs": "Pengecekan peringkat, Prompt Tracker, dan impor Search Console untuk proyek ini.",
+        "pages": "URL proyek yang diketahui, masing-masing satu baris.",
+        "searchConsole": "Apa yang dilaporkan Google, apa yang ditahannya, dan apa yang tetap kamu simpan.",
+        "security": "Kata sandi, sesi dan perlindungan akun.",
+        "timeline": "Catatanmu plus pembaruan Google, deploy, konten dan perubahan sitemap.",
+        "annotations": "Catatanmu plus pembaruan Google, deploy, konten dan perubahan sitemap.",
+        "aiVisibility": "Sebutan dan sitasi brand dari observasi provider yang tersedia.",
+        "promptResearch": "Temukan pertanyaan dari dataset yang ditanyakan orang ke AI tentang market-mu serta situs yang dikutip dalam jawabannya.",
+        "promptExplorer": "Satu pertanyaan, beberapa model. Bandingkan siapa yang mereka sebut dan halaman mana yang mereka kutip.",
+        "siteAudit": "Crawl situs proyekmu dan periksa masalah per URL.",
+        "projectContext": "Bisnis, audiens, produk dan tujuan untuk agenmu.",
+        "agentReports": "Analisis tersimpan yang dibagikan ke anggota proyek ini.",
+        "aiTracking": "Pantau jawaban AI, sebutan brand dan sumber yang dikutip seiring waktu."
+      },
+      "titles": {
+        "account": "Pengaturan akun",
+        "alerts": "Peringatan",
+        "audit": "Log audit",
+        "backlinks": "Backlinks",
+        "competitors": "Kompetitor",
+        "dashboard": "Dashboard",
+        "docs": "Dokumentasi",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Memulai",
+        "integrations": "Provider",
+        "install": "Instal",
+        "importFromAnotherInstance": "Impor dari instance lain",
+        "instanceAdministration": "Administrasi instance",
+        "keywordDetails": "Detail keyword",
+        "keywordResearch": "Riset keyword",
+        "markets": "Market",
+        "overview": "Ringkasan",
+        "preferences": "Preferensi",
+        "rankTracker": "Rank Tracker",
+        "run": "Run",
+        "runs": "Run",
+        "schedules": "Jadwal",
+        "usage": "Penggunaan",
+        "pages": "Halaman",
+        "searchConsole": "Search Console",
+        "security": "Keamanan",
+        "settings": "Pengaturan",
+        "timeline": "Anotasi",
+        "annotations": "Anotasi",
+        "aiVisibility": "Visibilitas brand",
+        "promptResearch": "Riset prompt",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Konteks proyek",
+        "agentReports": "Laporan",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Admin instance",
+        "manualMode": "Admin instance · Mode manual",
+        "schemaDrift": "Admin instance · Schema drift",
+        "workerDifferentQueues": "Admin instance · Worker dengan antrean berbeda",
+        "workerDown": "Admin instance · Worker mati",
+        "workerStatusUnknown": "Admin instance · Status worker tidak diketahui"
+      },
+      "privacyChoices": "Pilihan privasi"
+    },
+    "workspace": {
+      "create": "Buat proyek",
+      "createDescription": "Berkolaborasi dengan orang lain di proyek baru",
+      "empty": "Proyek yang kamu buat atau ikuti muncul di sini agar kamu bisa berpindah konteks dengan cepat.",
+      "find": "Cari proyek",
+      "findPlaceholder": "Cari proyek...",
+      "newProject": "Proyek baru",
+      "noData": "{count, number} mengantre - belum ada data",
+      "project": "Proyek",
+      "projects": "Proyek",
+      "sample": "Contoh",
+      "switch": "Ganti proyek",
+      "keywordCount": "{count, plural, =0 {# keyword} other {# keyword}}",
+      "defaultProject": {
+        "error": "Tidak bisa memperbarui proyek default-mu. Coba lagi.",
+        "isDefault": "Proyek default",
+        "isDefaultDescription": "Pilih untuk berhenti membuka proyek ini lebih dulu.",
+        "label": "Proyek default: {name}",
+        "makeDefault": "Jadikan proyek default",
+        "makeDefaultDescription": "Dibuka lebih dulu saat kamu masuk."
+      },
+      "limitReached": "Batas {limit, plural, other {# proyek}} tercapai",
+      "limitHelp": "Akunmu bisa memiliki hingga {limit, plural, other {# proyek}}. Klik untuk menghubungi support dan menaikkan batas, atau hapus proyek yang sudah tidak kamu pakai.",
+      "limitSupportMessage": "Halo, saya ingin menaikkan batas proyek saya. Akun saya bisa memiliki hingga {limit, plural, other {# proyek}}.",
+      "allProjects": "Semua proyek"
+    },
+    "writeMode": {
+      "migrationSettings": "Pengaturan migrasi",
+      "reasons": {
+        "migrated": "Proyek dimigrasikan dan dinonaktifkan",
+        "migrationHold": "Hanya baca selama penahanan migrasi"
+      },
+      "migrated": {
+        "detail": "Proyek ini dipindahkan ke instance bisibility lain. Penulisan dan pengecekan peringkat tetap nonaktif hingga kamu mengaktifkannya kembali di pengaturan.",
+        "title": "Proyek dimigrasikan - dinonaktifkan di instance ini."
+      },
+      "migrationHold": {
+        "detail": "Pembacaan tetap berfungsi. Penulisan, impor, perubahan provider, dan pengecekan peringkat baru dijeda. Batalkan migrasinya di pengaturan untuk melanjutkan penulisan. Bagian Advanced menampilkan kapan penahanan migrasi siap dicabut otomatis; worker per jam mencabutnya segera setelahnya.",
+        "title": "Proyek read-only - migrasi sedang berlangsung."
+      }
+    },
+    "demo": {
+      "createAccount": "Buat akunmu",
+      "editableOwner": {
+        "message": "Perubahan yang kamu buat di sini terlihat oleh pengunjung demo.",
+        "title": "Workspace demo."
+      },
+      "editableViewer": {
+        "message": "Jelajahi data tersimpan secara read-only. Perubahan dan pengecekan baru dinonaktifkan."
+      },
+      "legacy": {
+        "message": "Jelajahi peringkat tersimpan. Perubahan dan pengecekan baru dinonaktifkan."
+      },
+      "readOnlyTitle": "Demo read-only.",
+      "snapshot": "Snapshot: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Batal",
+      "duration": "Biasanya kurang dari satu menit",
+      "errors": {
+        "keywordLimit": "Paket ini bisa memuat hingga {limit, plural, other {# keyword}}.",
+        "rankCheckLimit": "Paket ini bisa memuat hingga {limit, plural, other {# pengecekan peringkat}} per keyword.",
+        "unsupportedHistory": "Paket ini memuat riwayat yang tidak bisa diekspor."
+      },
+      "exportError": "Ekspor paket impor instance gagal.",
+      "exporting": "Mengekspor...",
+      "exportPackage": "Ekspor paket",
+      "included": "Termasuk",
+      "lastExport": {
+        "days": "Ekspor terakhir {count, number} hari lalu",
+        "hours": "Ekspor terakhir {count, number} jam lalu",
+        "justNow": "Ekspor terakhir baru saja",
+        "minutes": "Ekspor terakhir {count, number} menit lalu",
+        "never": "Belum pernah diekspor",
+        "yesterday": "Ekspor terakhir kemarin"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Ambang batas, target dan kanal pengiriman",
+          "label": "Aturan peringatan"
+        },
+        "competitors": {
+          "description": "Domain yang dilacak dan labelnya",
+          "label": "Kompetitor"
+        },
+        "keywords": {
+          "description": "Nama, tag dan URL target",
+          "label": "Keyword dan tag"
+        },
+        "notification_preferences": {
+          "description": "Pilihan notifikasi proyek",
+          "label": "Preferensi notifikasi"
+        },
+        "projects": {
+          "description": "Nama, domain dan metadata impor",
+          "label": "Detail proyek"
+        },
+        "rank_checks": {
+          "description": "Setiap posisi dan URL berperingkat yang masih tersimpan",
+          "label": "Riwayat peringkat"
+        },
+        "saved_views": {
+          "description": "Nama dan konfigurasi filter proyek",
+          "label": "Tampilan tersimpan"
+        }
+      },
+      "subtitle": "Salinan lengkap {projectName} yang bisa kamu pulihkan ke self-host",
+      "success": "Paket diekspor dan diunduh.",
+      "title": "Ekspor data proyek"
+    },
+    "announcements": {
+      "learnMore": "Pelajari lebih lanjut"
+    },
+    "realtime": {
+      "live": "Langsung",
+      "reconnecting": "Menyambung ulang",
+      "connecting": "Menyambungkan"
+    },
+    "activation": {
+      "action": "Aktifkan paket"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Dibekukan"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Tindakan proyek",
+        "runCheck": "Jalankan pemeriksaan…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Proyek ini dibekukan. <verify>Verifikasi kepemilikan situs web Anda</verify> untuk mengaktifkannya.",
+      "quickCheck": {
+        "title": "Jalankan pemeriksaan",
+        "description": "Pilih apa yang ingin Anda periksa untuk proyek ini.",
+        "rankCheckTitle": "Pemeriksaan peringkat",
+        "rankCheckDescription": "{count, plural, other {Periksa seluruh # kata kunci terpantau dan tinjau biayanya sebelum memulai.}}",
+        "rankCheckEmpty": "Belum ada kata kunci terpantau. Buka Rank Tracker untuk menambahkannya.",
+        "siteAuditTitle": "Audit situs",
+        "siteAuditDescription": "Telusuri halaman untuk memeriksa kesehatan teknis dan masalah SEO.",
+        "domainOverviewTitle": "Ikhtisar domain",
+        "domainOverviewDescription": "Tinjau trafik organik, kata kunci, dan riwayat domain.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Tinjau Domain Rating, domain perujuk, dan profil tautan.",
+        "allKeywordsTitle": "Periksa semua kata kunci ({count})",
+        "sampleProjectNotice": "Proyek contoh tidak menjalankan pemeriksaan nyata. Pilih atau buat proyek Anda sendiri untuk menjalankan pemeriksaan langsung.",
+        "paymentUnavailableError": "Harga tidak tersedia untuk koneksi penyedia proyek ini saat ini. Periksa Penyedia atau coba lagi.",
+        "activationRequiredError": "Verifikasi domain Anda atau aktifkan paket Anda sebelum menjalankan pemeriksaan langsung.",
+        "subscriptionRequiredError": "Paket berbayar diperlukan untuk menjalankan pemeriksaan ini.",
+        "contextLoadError": "Tidak dapat memuat pengaturan peluncuran. Coba lagi."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

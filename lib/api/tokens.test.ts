@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { AuthorizationError } from "@/lib/auth/authorize";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { exchangeOauthToken, revokeToken } from "./tokens";
 
@@ -108,6 +109,26 @@ describe("OAuth personal-token exchange", () => {
     expect(mocks.issuePersonalToken).not.toHaveBeenCalled();
   });
 
+  it("returns 403 when token issuance is forbidden for a locked demo account", async () => {
+    oauthAccessToken("registered-client", ["openid", "tokens:write"]);
+    mocks.issuePersonalToken.mockRejectedValueOnce(
+      new AuthorizationError("forbidden", "Account settings are locked in this demo."),
+    );
+
+    const response = await exchangeOauthToken(
+      request("opaque-oauth-token", { expires_in_days: 30, name: "CLI", scope: "read" }),
+      new URL("https://example.com"),
+      { headers: new Headers(), instance: "urn:test" },
+    );
+
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toMatchObject({
+      detail: "Account settings are locked in this demo.",
+      status: 403,
+      title: "Forbidden",
+    });
+  });
+
   it.each(["stored", "refreshed"])(
     "rejects an older %s ChatGPT opaque token before it can issue an admin personal token",
     async (kind) => {
@@ -199,6 +220,26 @@ describe("OAuth personal-token exchange", () => {
     );
     expect(response.status).toBe(403);
     expect(mocks.issuePersonalToken).not.toHaveBeenCalled();
+  });
+
+  it("returns 403 when token issuance is forbidden for a locked demo account", async () => {
+    oauthAccessToken("registered-client", ["openid", "tokens:write"]);
+    mocks.issuePersonalToken.mockRejectedValueOnce(
+      new AuthorizationError("forbidden", "Account settings are locked in this demo."),
+    );
+
+    const response = await exchangeOauthToken(
+      request("opaque-oauth-token", { expires_in_days: 30, name: "CLI", scope: "read" }),
+      new URL("https://example.com"),
+      { headers: new Headers(), instance: "urn:test" },
+    );
+
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toMatchObject({
+      detail: "Account settings are locked in this demo.",
+      status: 403,
+      title: "Forbidden",
+    });
   });
 
   it("revokes the authenticated token by its public ID for DELETE current", async () => {

@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-pasta iestatījumi"
+    },
+    "page": {
+      "back": "Atgriezties platformā bisibility",
+      "docsLink": "Joprojām neizdodas? Lasiet dokumentāciju",
+      "invalidDescription": "Saiti neizdevās verificēt. Atbildiet uz e-pastu, un mēs atjaunināsim iestatījumus Jūsu vietā.",
+      "invalidTitle": "Šī abonēšanas atcelšanas saite nav derīga",
+      "kicker": "E-pasta iestatījumi",
+      "successDescription": "Mēs nesūtīsim Jums sagaidīšanas e-pastus vai citus mārketinga e-pastus. Konta un pakalpojuma paziņojumi netiek ietekmēti.",
+      "successTitle": "Jūs esat atteicies no abonēšanas",
+      "validDescription": "Jūs vairs nesaņemsiet dibinātāja ziņas un citus mārketinga e-pastus. Konta un pakalpojuma paziņojumus joprojām saņemsiet.",
+      "validTitle": "Apturēt dibinātāja ziņas?",
+      "notificationTitle": "Atcelt šī projekta e-pastus?",
+      "notificationDescription": "Jūs vairs nesaņemsiet šī tipa e-pastus par šo projektu. Pārējie e-pasta iestatījumi paliek nemainīgi.",
+      "notificationSuccess": "Jūs vairs nesaņemsiet šī tipa e-pastus par šo projektu."
+    },
+    "button": {
+      "error": "Iestatījumu neizdevās atjaunināt. Lūdzu, mēģiniet vēlreiz.",
+      "idle": "Atteikties no abonēšanas",
+      "pending": "Atjaunina..."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {Žádné předvolby nejsou uložené} one {# předvolba uložena} few {# předvolby uloženy} many {# předvolby uloženo} other {# předvoleb uloženo}}"
+    }
+  }
+}

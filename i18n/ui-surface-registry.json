@@ -1961,6 +1961,7 @@
       "app/(regional)/onboarding/initial-first-check-candidates.ts",
       "app/(regional)/onboarding/onboarding-data-source.ts",
       "app/(regional)/onboarding/onboarding-location-state.ts",
+      "app/(regional)/onboarding/onboarding-page-params.ts",
       "app/(regional)/onboarding/onboarding-provider-state.ts",
       "app/(regional)/onboarding/update-project.ts",
       "app/(regional)/setup/actions.ts",
@@ -2092,6 +2093,7 @@
       "components/getting-started/getting-started-header-progress.ts",
       "components/getting-started/go-further-cards.ts",
       "components/getting-started/schedule-phrase.ts",
+      "components/getting-started/use-checklist-reorder-animation.ts",
       "components/getting-started/walkthrough-copy.ts",
       "components/i18n/useSharedErrorMessages.ts",
       "components/install/install-catalog.ts",
@@ -2228,6 +2230,7 @@
       "components/project-runs/project-runs-status-menu.ts",
       "components/project-runs/project-runs-table-copy.ts",
       "components/project-runs/run-status-copy.ts",
+      "components/projects/sparkline-scale.ts",
       "components/provider-management/allocation-labels.ts",
       "components/provider-management/provider-ui-fixtures.ts",
       "components/provider-management/use-allocation-form.ts",
@@ -3185,6 +3188,16 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/projects/layout.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/projects/page.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/workspace-shell.tsx",
       "status": "migrated"
     },
@@ -3505,6 +3518,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "app/(regional)/onboarding/onboarding-page-params.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
       "path": "app/(regional)/onboarding/onboarding-provider-state.ts",
       "status": "migrated"
     },
@@ -3512,6 +3530,11 @@
       "kind": "render",
       "path": "app/(regional)/onboarding/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/onboarding/quick-create.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -4071,6 +4094,16 @@
     {
       "kind": "render",
       "path": "components/admin/InstanceUsagePeriodSelect.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/admin/OverviewRefreshCostStrip.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/admin/OverviewRefreshPolicyCard.tsx",
       "status": "pending"
     },
     {
@@ -6733,6 +6766,11 @@
       "status": "migrated"
     },
     {
+      "kind": "ui-data",
+      "path": "components/getting-started/use-checklist-reorder-animation.ts",
+      "status": "pending"
+    },
+    {
       "kind": "render",
       "path": "components/getting-started/VideoWalkthrough.tsx",
       "status": "migrated"
@@ -8807,6 +8845,16 @@
     },
     {
       "kind": "render",
+      "path": "components/onboarding/first-check-offer-context.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/onboarding/FirstCheckOfferExtension.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/onboarding/MatchingScopeFields.tsx",
       "status": "migrated"
     },
@@ -8882,6 +8930,11 @@
     },
     {
       "kind": "render",
+      "path": "components/onboarding/OnboardingWizardFooter.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/onboarding/OnboardingWizardSkipAction.tsx",
       "status": "migrated"
     },
@@ -8894,6 +8947,11 @@
       "kind": "render",
       "path": "components/onboarding/OnboardingWizardVideoAction.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/onboarding/QuickCreateProjectCard.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -8948,6 +9006,11 @@
     {
       "kind": "render",
       "path": "components/onboarding/steps/FirstCheckResults.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/onboarding/steps/FreeCheckRowCounter.tsx",
       "status": "migrated"
     },
     {
@@ -9081,6 +9144,11 @@
       "status": "migrated"
     },
     {
+      "kind": "render",
+      "path": "components/onboarding/steps/StepConnectGscHeader.tsx",
+      "status": "pending"
+    },
+    {
       "kind": "ui-data",
       "path": "components/onboarding/steps/StepConnectProvider.fields.ts",
       "status": "excluded"
@@ -9168,6 +9236,11 @@
     {
       "kind": "render",
       "path": "components/onboarding/steps/StepScheduleFields.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/onboarding/steps/StepVerifyDomain.tsx",
       "status": "migrated"
     },
     {
@@ -9389,6 +9462,11 @@
       "kind": "render",
       "path": "components/overview/ProjectDashboardMessages.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/overview/ProjectDashboardPulse.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -9656,6 +9734,61 @@
       "status": "excluded"
     },
     {
+      "kind": "render",
+      "path": "components/projects/ProjectMetricVisuals.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectOverviewCard.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectOverviewPanels.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectOverviewScheduleModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectQuickBacklinksModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectQuickCheckModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectQuickDomainOverviewModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectQuickSiteAuditModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectsOverviewClient.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectSparkline.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/projects/sparkline-scale.ts",
+      "status": "pending"
+    },
+    {
       "kind": "ui-data",
       "path": "components/provider-management/allocation-labels.ts",
       "status": "pending"
@@ -9869,6 +10002,16 @@
       "kind": "render",
       "path": "components/rank-tracker/RankTrackerFeatureBoundary.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/rank-tracker/RankTrackerFreeCheckExtension.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/rank-tracker/RankTrackerSummaryStrip.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -10917,6 +11060,11 @@
     },
     {
       "kind": "render",
+      "path": "components/settings/advanced/DataCacheSettings.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/settings/advanced/DeleteProjectCard.tsx",
       "status": "migrated"
     },
@@ -11072,11 +11220,6 @@
     },
     {
       "kind": "render",
-      "path": "components/settings/general/DataCacheSettings.tsx",
-      "status": "migrated"
-    },
-    {
-      "kind": "render",
       "path": "components/settings/general/DomainChangeConfirmation.tsx",
       "status": "migrated"
     },
@@ -11084,6 +11227,16 @@
       "kind": "render",
       "path": "components/settings/general/DomainVerificationCard.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/settings/general/DomainVerificationModal.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/settings/general/DomainVerificationPanels.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -11868,6 +12021,11 @@
     {
       "kind": "render",
       "path": "components/site-audit/SiteAuditForm.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditHealthStrip.tsx",
       "status": "pending"
     },
     {

@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Komandas locekļi",
+      "description": "Visi, kuriem ir piekļuve {domain}.",
+      "thisProject": "šim projektam",
+      "accessSince": "Piekļuve projektam kopš {date}.",
+      "you": "Jūs",
+      "updatingRole": "Loma tiek atjaunināta...",
+      "inviteMember": "Uzaicināt komandas locekli",
+      "viewerAudit": "Skatītājs / audits",
+      "role": {
+        "admin": "Administrators",
+        "editor": "Redaktors",
+        "owner": "Īpašnieks",
+        "viewer": "Skatītājs"
+      },
+      "roleDescription": {
+        "admin": "Iestatījumi, komandas locekļi un atslēgas",
+        "editor": "Atslēgvārdi, brīdinājumi un skati",
+        "viewer": "Pārskata paneļi un eksporti"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Darbības: {name}",
+      "auditExplanation": "Skatītājs / audits ir pārvaldīta audita loma, un to nevar attēlot kā parastu piešķiramu lomu.",
+      "changeRole": "Mainīt lomu",
+      "transferOwnership": "Nodot īpašnieka tiesības",
+      "removeFromProject": "Noņemt no projekta",
+      "backToActions": "Atpakaļ pie darbībām"
+    },
+    "invite": {
+      "done": "Gatavs",
+      "cancel": "Atcelt",
+      "sending": "Nosūta",
+      "send": "Nosūtīt uzaicinājumu",
+      "title": "Uzaicināt komandas locekli",
+      "description": "Uzaicinātajam būs piekļuve {domain}.",
+      "sentTitle": "Uzaicinājums nosūtīts",
+      "sentDescription": "Uzaicinājums tika nosūtīts uz {email}. Varat arī nodot šo saiti tieši.",
+      "copyLink": "Kopēt uzaicinājuma saiti",
+      "email": "E-pasta adrese",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Ievadiet komandas locekļa e-pasta adresi.",
+      "role": "Loma",
+      "roleDescription": {
+        "admin": "Var pārvaldīt iestatījumus, komandas locekļus un atslēgas.",
+        "editor": "Var pārvaldīt atslēgvārdus, birkas un brīdinājuma noteikumus.",
+        "viewer": "Var skatīt pārskata paneļus, eksportus un atskaites."
+      }
+    },
+    "pending": {
+      "title": "Neapstiprinātie uzaicinājumi",
+      "description": "Nosūtīti un vēl nav pieņemti.",
+      "empty": "Nav neapstiprinātu uzaicinājumu.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Uzaicināja {inviter}",
+      "expired": "Beidzies",
+      "resend": "Nosūtīt vēlreiz",
+      "revokeFor": "Atsaukt uzaicinājumu {email}",
+      "resendSuccess": "Uz {email} tika nosūtīts jauns uzaicinājums.",
+      "expiresIn": "{unit, select, hour {derīgums beigsies pēc {count, plural, one {# stundas} zero {# stundām} other {# stundām}}} day {derīgums beigsies pēc {count, plural, one {# dienas} zero {# dienām} other {# dienām}}} other {derīgums drīz beigsies}}",
+      "expiredAgo": "{unit, select, hour {beidzās pirms {count, plural, one {# stundas} zero {# stundām} other {# stundām}}} day {beidzās pirms {count, plural, one {# dienas} zero {# dienām} other {# dienām}}} other {beidzās}}",
+      "invitedAgo": "{unit, select, hour {uzaicināts pirms {count, plural, one {# stundas} zero {# stundām} other {# stundām}}} day {uzaicināts pirms {count, plural, one {# dienas} zero {# dienām} other {# dienām}}} other {uzaicināts}}",
+      "invitedNow": "tikko uzaicināts"
+    },
+    "roles": {
+      "title": "Lomas un piekļuve",
+      "description": "Ko katra loma var darīt; lomu maina locekļa rindā.",
+      "capability": "Iespēja",
+      "view": "Skatīt pārskata paneļus, atslēgvārdus un eksportus",
+      "edit": "Pievienot un rediģēt atslēgvārdus, brīdinājumus, skatus",
+      "delete": "Dzēst atslēgvārdus, brīdinājumus, konkurentus",
+      "keys": "Izveidot un atsaukt API atslēgas un webhook",
+      "manage": "Uzaicināt un pārvaldīt komandas locekļus",
+      "audit": "Lasīt audita žurnālu",
+      "billing": "Norēķini",
+      "ownership": "Nodot īpašnieka tiesības, dzēst projektu",
+      "permission": "{role}: {capability}: {allowed, select, true {atļauts} other {nav atļauts}}",
+      "footnote": "Projektam var būt tikai viens īpašnieks, un viņš var nodot īpašnieka tiesības. Katra lomas maiņa tiek ierakstīta audita žurnālā. Esošie audita piešķīrumi tiek rādīti komandas locekļu rindās, un šeit tos piešķirt nevar."
+    },
+    "errors": {
+      "teamChange": "Neizdevās veikt izmaiņas komandā.",
+      "roleChange": "Lomu neizdevās nomainīt.",
+      "inviteSend": "Uzaicinājumu neizdevās nosūtīt.",
+      "inviteUnavailable": "Šim projektam uzaicinājumi nav pieejami.",
+      "inviteMailer": "E-pasta piegāde komandas uzaicinājumiem nav konfigurēta.",
+      "memberExists": "Šis lietotājs jau ir komandas loceklis.",
+      "memberNotEditable": "Šo komandas locekli nevar rediģēt.",
+      "inviteNotFound": "Uzaicinājums nav atrasts.",
+      "lastManager": "Projektā jāpaliek vismaz vienam administratoram vai īpašniekam.",
+      "chooseNewOwner": "Izvēlieties citu projekta locekli, kas kļūs par īpašnieku.",
+      "inviteTemporarilyUnavailable": "Uzaicinājumi ir īslaicīgi nepieejami. Mēģiniet vēlreiz pēc brīža.",
+      "inviteRateLimitedSeconds": "Ir nosūtīts pārāk daudz uzaicinājumu. Mēģiniet vēlreiz pēc {count, plural, one {# sekundes} zero {# sekundēm} other {# sekundēm}}.",
+      "inviteRateLimitedMinutes": "Ir nosūtīts pārāk daudz uzaicinājumu. Mēģiniet vēlreiz pēc {count, plural, one {# minūtes} zero {# minūtēm} other {# minūtēm}}.",
+      "inviteRecentlySentSeconds": "Šis uzaicinājums tika nosūtīts nesen. Mēģiniet vēlreiz pēc {count, plural, one {# sekundes} zero {# sekundēm} other {# sekundēm}}.",
+      "inviteRecentlySentMinutes": "Šis uzaicinājums tika nosūtīts nesen. Mēģiniet vēlreiz pēc {count, plural, one {# minūtes} zero {# minūtēm} other {# minūtēm}}.",
+      "action": "Neizdevās veikt komandas darbību."
+    }
+  }
+}

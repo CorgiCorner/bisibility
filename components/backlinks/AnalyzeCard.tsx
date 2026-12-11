@@ -94,10 +94,10 @@ export function AnalyzeCard({
   return (
     <Card className="min-w-0 p-4 sm:p-5" size="md">
       <form className="grid gap-3" onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex flex-col gap-3 md:flex-row md:items-start">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
           <div
             data-input-shell
-            className={`flex ${inputCompoundControlSizeClassName} flex-1 items-center gap-2 rounded-control border border-border-control bg-transparent focus-within:border-accent md:min-w-[240px]`}
+            className={`flex ${inputCompoundControlSizeClassName} min-w-0 flex-1 items-center gap-2 rounded-control border border-border-control bg-transparent focus-within:border-accent sm:min-w-[220px]`}
           >
             <GlobeSimple
               weight="regular"
@@ -154,7 +154,7 @@ export function AnalyzeCard({
             ariaLabel={t("limitAria")}
             onChange={(value) => onLimitChange(Number(value) as BacklinksLimit)}
             options={limitOptions}
-            triggerClassName="w-auto justify-between lg:w-36"
+            triggerClassName="w-auto justify-between lg:min-w-36"
             value={String(resultLimit)}
           />
           {providers.length > 1 && onProviderChange ? (

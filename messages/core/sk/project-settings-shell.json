@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Uložiť",
+      "saved": "Uložené"
+    },
+    "mobileSectionLabel": "Sekcia nastavení",
+    "navigationLabel": "Sekcie nastavení",
+    "search": {
+      "empty": "Nenašli sa žiadne nastavenia. Skús časové pásmo, API kľúč alebo rozpočet.",
+      "label": "Hľadať v nastaveniach",
+      "placeholder": "Hľadať v nastaveniach...",
+      "results": "{count, plural, one {# nájdené nastavenie} few {# nájdené nastavenia} many {# nájdeného nastavenia} other {# nájdených nastavení}}",
+      "resultsLabel": "Zodpovedajúce nastavenia",
+      "sections": {
+        "providerConnections": "Poskytovatelia / Pripojenia",
+        "providerUsage": "Poskytovatelia / Spotreba"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API kľúče",
+          "keywords": "api kľúč token prístup prístupové údaje"
+        },
+        "applicationPlan": {
+          "label": "Plán aplikácie",
+          "keywords": "fakturácia cena predplatné cloud self hosted"
+        },
+        "checkFrequency": {
+          "label": "Frekvencia kontrol",
+          "keywords": "harmonogram manuálne denne týždenne mesačne cron automaticky"
+        },
+        "competitors": {
+          "label": "Konkurenti a aliasy značiek",
+          "keywords": "konkurencia zmienky citácie"
+        },
+        "defaultDevice": {
+          "label": "Predvolené zariadenie",
+          "keywords": "mobil desktop"
+        },
+        "defaultLocation": {
+          "label": "Predvolená lokalita",
+          "keywords": "krajina mesto trh región jazyk"
+        },
+        "defaultSerpDepth": {
+          "label": "Predvolená hĺbka SERP",
+          "keywords": "top 10 20 50 100 kontrola pozície výsledky"
+        },
+        "deployWebhooks": {
+          "label": "Webhooky nasadenia",
+          "keywords": "endpoint tajný kľúč nasadenie webhook"
+        },
+        "domainMatching": {
+          "label": "Zhoda domény",
+          "keywords": "subdoména presná root url rozsah"
+        },
+        "experimentalFeatures": {
+          "label": "Experimentálne funkcie",
+          "keywords": "moduly náhľad beta alpha funkcie"
+        },
+        "members": {
+          "label": "Členovia a pozvánky",
+          "keywords": "používatelia pozvánka rola prístup oprávnenia"
+        },
+        "notificationChannels": {
+          "label": "Kanály oznámení",
+          "keywords": "e-mail slack webhook upozornenia súhrn"
+        },
+        "projectManagement": {
+          "label": "Správa projektu",
+          "keywords": "záloha export migrácia self host odstrániť projekt audit história"
+        },
+        "projectName": {
+          "label": "Názov projektu",
+          "keywords": "premenovať projekt pracovný priestor"
+        },
+        "providerBudgets": {
+          "label": "Rozpočty a spotreba poskytovateľov",
+          "keywords": "alokácia výdavky náklady zostatok kvóta kredity vyhľadávania limit"
+        },
+        "providerConnections": {
+          "label": "Pripojenia poskytovateľov",
+          "keywords": "pripojiť odpojiť prístupové údaje dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Časové pásmo harmonogramu",
+          "keywords": "časové pásmo hodiny utc"
+        },
+        "searchDataSync": {
+          "label": "Synchronizácia údajov vyhľadávania",
+          "keywords": "gsc uchovávanie mesiace import pauza tempo"
+        },
+        "stopOnMatch": {
+          "label": "Zastaviť kontroly pri prvej zhode",
+          "keywords": "doména prvý výsledok hĺbka náklady"
+        },
+        "tagsAndSegments": {
+          "label": "Štítky",
+          "keywords": "organizovať stránky kľúčové slová štítky pravidlá zlúčiť segmenty"
+        },
+        "conversions": {
+          "label": "Konverzie",
+          "keywords": "konverzia cieľ primárny zdroj kľúčové udalosti tržby"
+        },
+        "urlInspectionLimit": {
+          "label": "Limit kontroly URL",
+          "keywords": "denná kvóta indexovanie google search console"
+        },
+        "websiteDomain": {
+          "label": "Doména webu",
+          "keywords": "web url zmena doména"
+        },
+        "projectContext": {
+          "label": "Kontext projektu",
+          "keywords": "podnikanie publikum produkty ciele agenti kontext"
+        },
+        "businessLocations": {
+          "label": "Lokality podniku",
+          "keywords": "podnik pobočka lokalita cid place id miestny subjekt"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Pokročilé",
+      "billing": "Fakturácia",
+      "usage": "Spotreba",
+      "competitors": "Konkurenti",
+      "dataSources": "Zdroje údajov",
+      "conversions": "Konverzie",
+      "developers": "Vývojári",
+      "experimental": "Experimentálne",
+      "general": "Všeobecné",
+      "tags": "Štítky",
+      "notifications": "Oznámenia",
+      "team": "Tím",
+      "tracking": "Sledovanie",
+      "context": "Kontext projektu",
+      "businessLocations": "Lokality podniku"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Merania",
+      "team": "Tím a fakturácia",
+      "administration": "Administrácia"
+    }
+  }
+}

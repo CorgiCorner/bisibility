@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Dejanja",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: dodajte ključno besedo",
+        "exportKeywords": "Rank Tracker: izvozite ključne besede",
+        "importCsv": "Rank Tracker: uvozite CSV",
+        "signOut": "Odjava",
+        "toggleTheme": "Preklopite temo",
+        "newProject": "New project"
+      },
+      "close": "zapri",
+      "closeAriaLabel": "Zaprite ukazno paleto",
+      "dialogAriaLabel": "Ukazna paleta",
+      "groups": {
+        "keywords": "Ključne besede",
+        "markets": "Trgi",
+        "navigate": "Navigacija",
+        "onThisPage": "Na tej strani",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Uporabniški račun",
+        "downloadFile": "Prenos datoteke",
+        "goTo": "Pojdite na",
+        "keyword": "Ključna beseda",
+        "market": "Trg",
+        "newKeyword": "Nova ključna beseda",
+        "theme": "Tema",
+        "uploadFile": "Nalaganje datoteke",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} za trg {market}",
+      "navigation": {
+        "docs": "Dokumentacija in lastno gostovanje"
+      },
+      "noMatches": "Ni zadetkov",
+      "open": "odpri",
+      "placeholder": "Iščite ključne besede, poglede in dejanja…",
+      "search": "Iskanje",
+      "searchTooltip": "Iskanje ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Strnite stransko vrstico",
+      "expandSidebar": "Razširite stransko vrstico",
+      "badges": {
+        "experimental": "Eksperimentalno",
+        "new": "novo"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Spremljajte pozicije ter raziskujte ključne besede, spletna mesta, povratne povezave in tehnično stanje spletnega mesta."
+        },
+        "ai": {
+          "label": "Vidnost v AI",
+          "tag": "AI",
+          "tooltip": "Spremljajte vidnost blagovne znamke v odgovorih AI."
+        },
+        "reports": {
+          "label": "Podatki in poročila",
+          "tag": "PODATKI",
+          "tooltip": "Preglejte povezane podatke iskanja in shranjena poročila."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Konfiguracija projekta in skupne operacije."
+        }
+      },
+      "items": {
+        "alerts": "Opozorila",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Nadzorna plošča",
+        "domainOverview": "Domain Overview",
+        "install": "Namestitev",
+        "integrations": "Ponudniki",
+        "keywordResearch": "Raziskovanje ključnih besed",
+        "markets": "Trgi",
+        "rankTracker": "Rank Tracker",
+        "runs": "Zagoni",
+        "schedules": "Urniki",
+        "usage": "Poraba",
+        "pages": "Strani",
+        "searchConsole": "Search Console",
+        "annotations": "Opombe",
+        "settings": "Nastavitve",
+        "aiVisibility": "Vidnost blagovne znamke",
+        "promptResearch": "Raziskovanje promptov",
+        "promptExplorer": "Preizkuševalnik modelov",
+        "siteAudit": "Site Audit",
+        "projectContext": "Kontekst projekta",
+        "agentReports": "Poročila",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Preizkuševalnik SERP"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "iskanje ai",
+          "promptTracker": "sledilnik promptov",
+          "promptResearch": "raziskovanje promptov",
+          "brandVisibility": "vidnost blagovne znamke"
+        },
+        "modelPlayground": {
+          "promptPlayground": "preizkuševalnik promptov",
+          "compareModels": "primerjava modelov",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "poročila agentov"
+        }
+      },
+      "menu": "Meni"
+    },
+    "notifications": {
+      "empty": "Ni obvestil",
+      "markAllRead": "Označite vse kot prebrano",
+      "markReadError": "Obvestil ni bilo mogoče označiti kot prebranih. Poskusite znova.",
+      "title": "Obvestila",
+      "incident": {
+        "title": "Pregled dokazil ponudnika",
+        "resolved": "Pregled dokazil ponudnika je zaključen.",
+        "noRepeat": "Teh preverjanj nismo samodejno ponovili.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# rezultat v pregledu} two {# rezultata v pregledu} few {# rezultati v pregledu} other {# rezultatov v pregledu}}",
+        "resultRecoveredCount": "{count, plural, one {# obnovljen rezultat} two {# obnovljena rezultata} few {# obnovljeni rezultati} other {# obnovljenih rezultatov}}",
+        "resultPartialCount": "{count, plural, one {# delni rezultat} two {# delna rezultata} few {# delni rezultati} other {# delnih rezultatov}}",
+        "resultProviderErrorCount": "{count, plural, one {# napaka ponudnika} two {# napaki ponudnika} few {# napake ponudnika} other {# napak ponudnika}}",
+        "resultMissingCount": "{count, plural, one {# manjkajoči rezultat} two {# manjkajoča rezultata} few {# manjkajoči rezultati} other {# manjkajočih rezultatov}}",
+        "costMeasuredCount": "{count, plural, one {strošek izmerjen za # preverjanje} two {strošek izmerjen za # preverjanji} few {strošek izmerjen za # preverjanja} other {strošek izmerjen za # preverjanj}}",
+        "costUnknownCount": "{count, plural, one {neznan strošek za # preverjanje} two {neznan strošek za # preverjanji} few {neznan strošek za # preverjanja} other {neznan strošek za # preverjanj}}",
+        "costUnderReviewCount": "{count, plural, one {strošek v pregledu za # preverjanje} two {strošek v pregledu za # preverjanji} few {strošek v pregledu za # preverjanja} other {strošek v pregledu za # preverjanj}}",
+        "costConflictCount": "{count, plural, one {neskladje stroška za # preverjanje} two {neskladje stroška za # preverjanji} few {neskladje stroška za # preverjanja} other {neskladje stroška za # preverjanj}}"
+      },
+      "summary": {
+        "manualTitle": "Povzetek ročnega preverjanja",
+        "scheduledTitle": "Načrtovana preverjanja: {window} UTC",
+        "down": "{count, plural, one {# navzdol} two {# navzdol} few {# navzdol} other {# navzdol}}",
+        "up": "{count, plural, one {# navzgor} two {# navzgor} few {# navzgor} other {# navzgor}}",
+        "failed": "{count, plural, one {# neuspešno} two {# neuspešni} few {# neuspešna} other {# neuspešnih}}",
+        "under_review": "{count, plural, one {# v pregledu} two {# v pregledu} few {# v pregledu} other {# v pregledu}}",
+        "unchanged": "{count, plural, one {# brez spremembe} two {# brez spremembe} few {# brez spremembe} other {# brez spremembe}}",
+        "new": "{count, plural, one {# novo} two {# novi} few {# nova} other {# novih}}",
+        "linkedIncidents": "{count, plural, one {# povezan incident} two {# povezana incidenta} few {# povezani incidenti} other {# povezanih incidentov}}",
+        "clientScheduledTitle": "Načrtovana preverjanja: {window} ({timeZone})",
+        "viewRuns": "Prikažite zagone",
+        "viewIncident": "Prikažite incident"
+      },
+      "openIncidents": "Odprti incidenti",
+      "allNotifications": "Vsa obvestila",
+      "filterError": "Odprtih incidentov ni bilo mogoče naložiti.",
+      "allTab": "Vse",
+      "incidentsTab": "Incidenti",
+      "accountBlock": {
+        "title": "Povezava {provider} je začasno ustavljena",
+        "body": "Preverite račun pri ponudniku v razdelku Ponudniki. Vaš obstoječi urnik je shranjen.",
+        "resolvedTitle": "Račun {provider} je potrjen",
+        "resolvedBody": "Prihodnja preverjanja lahko uporabljajo to povezavo, razen če še velja kakšno obračunsko zadržanje. Zamujena preverjanja se ne ponovijo samodejno.",
+        "billing": "Preverite plačilo ali razpoložljivo zmogljivost računa pri ponudniku v razdelku Ponudniki.",
+        "credentials": "Prosite lastnika projekta, da posodobi poverilnice ponudnika v razdelku Ponudniki.",
+        "restricted": "Preverite dovoljenja računa pri ponudniku v razdelku Ponudniki."
+      }
+    },
+    "operations": {
+      "actionError": "Te operacije ni bilo mogoče posodobiti. Osvežite stran in poskusite znova.",
+      "activity": "Dejavnost",
+      "closeActivity": "Zaprite dejavnost",
+      "gsc": {
+        "states": {
+          "completed": "Dokončano",
+          "delayed": "Zakasnjeno",
+          "failed": "Neuspešno",
+          "importing": "Uvažanje",
+          "paused": "Začasno ustavljeno",
+          "queued": "V čakalni vrsti",
+          "reconnectRequired": "Potrebna je ponovna povezava",
+          "statusUnavailable": "Stanje ni na voljo",
+          "waitingForData": "Čakanje na podatke",
+          "waitingForGoogle": "Čakanje na Google"
+        },
+        "title": "Uvoz iz Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Sporočeni strošek ponudnika ta mesec (UTC): {spent}. Mesečna omejitev proračuna projekta: {cap}. Za trenutne omejitve in morebitne nerazrešene obračune preglejte porabo.",
+          "budgetWithoutAmounts": "Porabo je treba pregledati. Pred ponovnim poskusom preverite proračun in nerazrešene obračune.",
+          "keywordArchived": "Ta ključna beseda je bila arhivirana pred začetkom preverjanja, zato je bilo preverjanje ustavljeno, preden bi nastal strošek.",
+          "marketInactive": "Trg te ključne besede je začasno ustavljen, zato je bilo preverjanje ustavljeno, preden bi nastal strošek.",
+          "noProvider": "Če želite sprožiti ta zagon, preglejte izbrani vir podatkov v razdelku Ponudniki.",
+          "providerUnavailable": "Ponudnik trenutno ni dosegljiv. Zagon se bo samodejno začel, ko bo povezava spet vzpostavljena.",
+          "waiting": "Ta zagon je na čakanju. Samodejno se bo sprožil, ko bo mogoče.",
+          "workerCloud": "Delovni proces v ozadju trenutno ni dosegljiv. Zagon se bo samodejno začel, ko bo povezava spet vzpostavljena.",
+          "workerSelfHost": "Delovni proces v ozadju ne teče. Znova ga zaženite in zagon se bo samodejno začel."
+        },
+        "keywordCount": "{count, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+        "scope": "{keywords}, izbor: {selection}",
+        "selectionKinds": {
+          "all": "vse spremljane ključne besede",
+          "filter": "filter",
+          "legacy_schedule": "urnik",
+          "rerun": "izbor za ponovni zagon",
+          "retry_failed": "neuspešni cilji",
+          "scheduled_due": "predvideni vnosi urnika",
+          "selected": "izbrane ključne besede",
+          "single": "ena ključna beseda"
+        },
+        "targetUnit": "{count, plural, one {cilj} two {cilja} few {cilji} other {ciljev}}",
+        "titles": {
+          "api": "Zagon prek API-ja",
+          "manual": "Ročni zagon",
+          "retry": "Ponovni zagon",
+          "scheduled": "Načrtovani zagon"
+        }
+      },
+      "emptyDescription": "Trenutno ne poteka nobeno preverjanje pozicij ali uvoz. Dokončana preverjanja pozicij ostanejo zabeležena v razdelku Zagoni, uvozi pa v razdelku Search Console.",
+      "emptyTitle": "Ni aktivnih operacij",
+      "pillAria": "{count, plural, =0 {Ni operacij} one {# operacija ({state}), odprite dejavnost} two {# operaciji ({state}), odprite dejavnost} few {# operacije ({state}), odprite dejavnost} other {# operacij ({state}), odprite dejavnost}}",
+      "pillTitle": "{count, plural, =0 {Ni operacij} one {# operacija ({state})} two {# operaciji ({state})} few {# operacije ({state})} other {# operacij ({state})}}",
+      "runs": "Zagoni",
+      "stale": "Posodobitve v živo niso na voljo. Prikazane so zadnje znane operacije.",
+      "states": {
+        "blocked": "blokirano",
+        "failed": "neuspešno",
+        "running": "v teku",
+        "waiting": "na čakanju"
+      },
+      "viewAll": "Prikažite vse zagone",
+      "recent": {
+        "title": "Nedavni zagoni",
+        "pill": "nedavno",
+        "dismiss": "Opusti",
+        "counts": "{completed, plural, one {# dokončano} two {# dokončani} few {# dokončana} other {# dokončanih}} · {up, plural, one {# navzgor} two {# navzgor} few {# navzgor} other {# navzgor}} · {down, plural, one {# navzdol} two {# navzdol} few {# navzdol} other {# navzdol}} · {failed, plural, one {# neuspešno} two {# neuspešni} few {# neuspešna} other {# neuspešnih}}",
+        "underReview": "{count, number} v pregledu",
+        "incident": "Prikažite incident",
+        "outcomes": {
+          "succeeded": "Dokončano",
+          "partial": "Delno dokončano",
+          "failed": "Neuspešno",
+          "deferred": "Preloženo",
+          "unconfirmed": "Nepotrjeno"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Preizkus",
+      "trialDaysShort": "{days, plural, one {Preizkus · # dan} two {Preizkus · # dneva} few {Preizkus · # dnevi} other {Preizkus · # dni}}",
+      "trialDays": "{days, plural, one {Preizkus · še # dan} two {Preizkus · še # dneva} few {Preizkus · še # dnevi} other {Preizkus · še # dni}}",
+      "free": "Free",
+      "freeTitle": "Paket Free. Vaše nastavitve so shranjene, preverjanja pa se ne izvajajo. Za njihovo izvajanje aktivirajte plačljivi paket."
+    },
+    "userMenu": {
+      "accountMenu": "Meni uporabniškega računa",
+      "accountSettings": "Nastavitve uporabniškega računa",
+      "discord": "Discord",
+      "docs": "Dokumentacija in lastno gostovanje",
+      "feedback": "Pošljite povratne informacije",
+      "homepage": "Domača stran",
+      "github": "GitHub",
+      "roleInProject": "{role} v projektu {project}",
+      "roles": {
+        "admin": "Skrbnik",
+        "auditor": "Revizor",
+        "member": "Član",
+        "owner": "Lastnik",
+        "viewer": "Opazovalec"
+      },
+      "signOut": "Odjava",
+      "signOutError": "Odjava ni uspela. Poskusite znova.",
+      "fallbackName": "Vaš uporabniški račun",
+      "opensInNewTab": "{label} (odpre se v novem zavihku)",
+      "activity": "Dejavnost in značke"
+    },
+    "market": {
+      "add": "Dodajte trg",
+      "all": "Vsi aktivni trgi",
+      "count": "{count, plural, =0 {prazno} one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+      "dialog": "Zamenjajte trg",
+      "empty": "Dodajte prvi trg, da izberete, kje in v katerem jeziku želite spremljati ključne besede.",
+      "find": "Poiščite trg",
+      "findPlaceholder": "Poiščite trg…",
+      "list": "Trgi",
+      "noMatches": "Noben trg se ne ujema z iskanjem.",
+      "noMarkets": "Ni trgov",
+      "paused": "Začasno ustavljeno"
+    },
+    "header": {
+      "toolbar": "Kontrolniki glave",
+      "changeContext": "Spremenite kontekst",
+      "copyRunId": "Kopirajte ID zagona",
+      "gettingStartedProgress": "Prvi koraki, dokončano: {settled} od {total, plural, one {# koraka} two {# korakov} few {# korakov} other {# korakov}}",
+      "noMarkets": "Ni trgov",
+      "subtitles": {
+        "account": "Upravljajte svojega uporabnika bisibility, ločeno od nastavitev projekta.",
+        "alerts": "Prejemajte obvestila, ko se pozicije spremenijo.",
+        "audit": "Preglejte spremembe projekta in varnostne dogodke.",
+        "backlinks": "Preverite, kdo ima povezave na spletno mesto, kaj se je spremenilo in kakšen je strošek pred vsakim zagonom.",
+        "competitors": "Primerjajte konkurente pri vaših spremljanih ključnih besedah.",
+        "docs": "Namestite, konfigurirajte in uporabljajte bisibility z lastnim gostovanjem.",
+        "domainOverview": "Analizirajte ocenjeno organsko vidnost za katero koli domeno.",
+        "gettingStartedComplete": "Končano. Vse spodaj je izbirno.",
+        "gettingStartedIncomplete": "Štirje koraki do vaših prvih pozicij.",
+        "integrations": "Povežite ponudnike podatkov in vire analitike.",
+        "install": "Omogočite svojemu agentu AI, urejevalniku ali skriptam uporabo istih podatkov, ki jih vidite tukaj.",
+        "importFromAnotherInstance": "Prenesite podatke v ta projekt z enkratnim migracijskim žetonom.",
+        "instanceAdministration": "Rast, poraba in upravljanje uporabniških računov.",
+        "instanceAdministrationAudit": "Dejavnost skrbnikov instance in rezultati.",
+        "instanceAdministrationOverview": "Stanje delovnega procesa in diagnostika za operaterje.",
+        "keywordResearch": "Poiščite fraze, ki jih je vredno spremljati, pri čemer je strošek viden pred vsakim poizvedovanjem.",
+        "markets": "Upravljajte lokacije, privzete nastavitve ključnih besed in življenjski cikel trga.",
+        "preferences": "Tema in osebne privzete nastavitve.",
+        "runs": "Preverjanja pozicij, Prompt Tracker in uvozi iz Search Console za ta projekt.",
+        "pages": "Znani naslovi URL projekta, po eden v vsaki vrstici.",
+        "searchConsole": "Kaj je Google poročal, kaj je zadržal in kaj ohranite vi.",
+        "security": "Geslo, seje in zaščita uporabniškega računa.",
+        "timeline": "Vaše beležke ter Googlove posodobitve, namestitve, spremembe vsebine in zemljevida spletnega mesta.",
+        "annotations": "Vaše beležke ter Googlove posodobitve, namestitve, spremembe vsebine in zemljevida spletnega mesta.",
+        "aiVisibility": "Omembe in navedki blagovne znamke iz razpoložljivih opažanj ponudnikov.",
+        "promptResearch": "Poiščite vprašanja iz naborov podatkov, ki jih ljudje zastavljajo AI o vašem trgu, ter spletna mesta, ki jih odgovori navajajo.",
+        "promptExplorer": "Eno vprašanje, več modelov. Primerjajte, koga omenijo in katere strani navedejo.",
+        "siteAudit": "Izvedite pajkanje spletnega mesta projekta in preglejte težave po posameznem naslovu URL.",
+        "projectContext": "Podjetje, občinstvo, izdelki in cilji za vaše agente.",
+        "agentReports": "Shranjene analize, deljene s člani tega projekta.",
+        "aiTracking": "Spremljajte odgovore AI, omembe blagovne znamke in navedene vire skozi čas."
+      },
+      "titles": {
+        "account": "Nastavitve uporabniškega računa",
+        "alerts": "Opozorila",
+        "audit": "Revizijska sled",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Nadzorna plošča",
+        "docs": "Dokumentacija",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Prvi koraki",
+        "integrations": "Ponudniki",
+        "install": "Namestitev",
+        "importFromAnotherInstance": "Uvoz iz druge instance",
+        "instanceAdministration": "Upravljanje instance",
+        "keywordDetails": "Podrobnosti ključne besede",
+        "keywordResearch": "Raziskovanje ključnih besed",
+        "markets": "Trgi",
+        "overview": "Pregled",
+        "preferences": "Osebne nastavitve",
+        "rankTracker": "Rank Tracker",
+        "run": "Zagon",
+        "runs": "Zagoni",
+        "schedules": "Urniki",
+        "usage": "Poraba",
+        "pages": "Strani",
+        "searchConsole": "Search Console",
+        "security": "Varnost",
+        "settings": "Nastavitve",
+        "timeline": "Opombe",
+        "annotations": "Opombe",
+        "aiVisibility": "Vidnost blagovne znamke",
+        "promptResearch": "Raziskovanje promptov",
+        "promptExplorer": "Preizkuševalnik modelov",
+        "siteAudit": "Site Audit",
+        "projectContext": "Kontekst projekta",
+        "agentReports": "Poročila",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Preizkuševalnik SERP"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Skrbnik instance",
+        "manualMode": "Skrbnik instance · Ročni način",
+        "schemaDrift": "Skrbnik instance · Odstopanje sheme",
+        "workerDifferentQueues": "Skrbnik instance · Delovni proces v drugih čakalnih vrstah",
+        "workerDown": "Skrbnik instance · Delovni proces ne deluje",
+        "workerStatusUnknown": "Skrbnik instance · Stanje delovnega procesa neznano"
+      },
+      "privacyChoices": "Nastavitve zasebnosti"
+    },
+    "workspace": {
+      "create": "Ustvarite projekt",
+      "createDescription": "Sodelujte z drugimi v novem projektu",
+      "empty": "Projekti, ki jih ustvarite ali se jim pridružite, se prikažejo tukaj za hitro preklapljanje konteksta.",
+      "find": "Poiščite projekt",
+      "findPlaceholder": "Poiščite projekt…",
+      "newProject": "Nov projekt",
+      "noData": "{count, number} v čakalni vrsti - brez podatkov",
+      "project": "Projekt",
+      "projects": "Projekti",
+      "sample": "Vzorec",
+      "switch": "Zamenjajte projekt",
+      "keywordCount": "{count, plural, =0 {# ključnih besed} one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+      "defaultProject": {
+        "error": "Privzetega projekta ni bilo mogoče posodobiti. Poskusite znova.",
+        "isDefault": "Privzeti projekt",
+        "isDefaultDescription": "Izberite, če ne želite več, da se ta projekt odpre prvi.",
+        "label": "Privzeti projekt: {name}",
+        "makeDefault": "Nastavite kot privzeti projekt",
+        "makeDefaultDescription": "Odpre se prvi ob prijavi."
+      },
+      "limitReached": "Dosežena omejitev: {limit, plural, one {# projekt} two {# projekta} few {# projekti} other {# projektov}}",
+      "limitHelp": "Vaš uporabniški račun ima lahko v lasti največ {limit, plural, one {# projekt} two {# projekta} few {# projekte} other {# projektov}}. Kliknite za stik s podporo, če želite zvišati omejitev, ali izbrišite projekt, ki ga ne potrebujete več.",
+      "limitSupportMessage": "Pozdravljeni, prosim za zvišanje omejitve projektov. Moj uporabniški račun ima lahko v lasti največ {limit, plural, one {# projekt} two {# projekta} few {# projekte} other {# projektov}}.",
+      "allProjects": "Vsi projekti"
+    },
+    "writeMode": {
+      "migrationSettings": "Nastavitve migracije",
+      "reasons": {
+        "migrated": "Projekt je bil migriran in onemogočen",
+        "migrationHold": "Samo za branje med zadržanjem zaradi migracije"
+      },
+      "migrated": {
+        "detail": "Ta projekt je bil prenesen na drugo instanco bisibility. Pisanje in preverjanja pozicij ostanejo izklopljeni, dokler ga znova ne aktivirate v nastavitvah.",
+        "title": "Projekt je bil migriran - na tej instanci je onemogočen."
+      },
+      "migrationHold": {
+        "detail": "Branje še vedno deluje. Pisanje, uvozi, spremembe ponudnikov in zagoni preverjanj pozicij so začasno ustavljeni. Za nadaljevanje pisanja prekličite migracijo v nastavitvah. Razdelek Napredno prikazuje, kdaj zadržanje izpolni pogoje za samodejno sprostitev; urni delovni proces ga sprosti kmalu zatem.",
+        "title": "Projekt je samo za branje - poteka migracija."
+      }
+    },
+    "demo": {
+      "createAccount": "Ustvarite svoj uporabniški račun",
+      "editableOwner": {
+        "message": "Spremembe, ki jih naredite tukaj, so vidne obiskovalcem predstavitve.",
+        "title": "Predstavitveni delovni prostor."
+      },
+      "editableViewer": {
+        "message": "Brskajte po shranjenih podatkih samo za branje. Spremembe in nova preverjanja so onemogočena."
+      },
+      "legacy": {
+        "message": "Raziščite shranjene pozicije. Spremembe in nova preverjanja so onemogočena."
+      },
+      "readOnlyTitle": "Predstavitev samo za branje.",
+      "snapshot": "Posnetek stanja: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Prekliči",
+      "duration": "Običajno manj kot minuto",
+      "errors": {
+        "keywordLimit": "Ta paket lahko vključuje do {limit, plural, one {# ključne besede} two {# ključnih besed} few {# ključnih besed} other {# ključnih besed}}.",
+        "rankCheckLimit": "Ta paket lahko vključuje do {limit, plural, one {# preverjanja pozicij} two {# preverjanj pozicij} few {# preverjanj pozicij} other {# preverjanj pozicij}} na ključno besedo.",
+        "unsupportedHistory": "Ta paket vsebuje zgodovino, ki je ni mogoče izvoziti."
+      },
+      "exportError": "Izvoz uvoznega paketa instance ni uspel.",
+      "exporting": "Izvažanje…",
+      "exportPackage": "Izvozite paket",
+      "included": "Vključeno",
+      "lastExport": {
+        "days": "Zadnji izvoz pred {count, number} d",
+        "hours": "Zadnji izvoz pred {count, number} h",
+        "justNow": "Zadnji izvoz pravkar",
+        "minutes": "Zadnji izvoz pred {count, number} min",
+        "never": "Še nikoli izvoženo",
+        "yesterday": "Zadnji izvoz včeraj"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Pragovi, cilji in kanali dostave",
+          "label": "Pravila opozoril"
+        },
+        "competitors": {
+          "description": "Spremljane domene in njihove oznake",
+          "label": "Konkurenti"
+        },
+        "keywords": {
+          "description": "Imena, oznake in ciljni naslovi URL",
+          "label": "Ključne besede in oznake"
+        },
+        "notification_preferences": {
+          "description": "Nastavitve obvestil projekta",
+          "label": "Nastavitve obvestil"
+        },
+        "projects": {
+          "description": "Ime, domena in metapodatki uvoza",
+          "label": "Podrobnosti projekta"
+        },
+        "rank_checks": {
+          "description": "Vsaka ohranjena pozicija in uvrščeni URL",
+          "label": "Zgodovina pozicij"
+        },
+        "saved_views": {
+          "description": "Imena in konfiguracije filtrov projekta",
+          "label": "Shranjeni pogledi"
+        }
+      },
+      "subtitle": "Popolna kopija projekta {projectName}, ki jo lahko obnovite v lastnem gostovanju",
+      "success": "Paket je izvožen in prenesen.",
+      "title": "Izvoz podatkov projekta"
+    },
+    "announcements": {
+      "learnMore": "Preberite več"
+    },
+    "realtime": {
+      "live": "V živo",
+      "reconnecting": "Ponovno vzpostavljanje povezave",
+      "connecting": "Vzpostavljanje povezave"
+    },
+    "activation": {
+      "action": "Aktivirajte paket"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Zamrznjen"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Dejanja projekta",
+        "runCheck": "Zaženi preverjanje…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Ta projekt je zamrznjen. <verify>Potrdite lastništvo svojega spletnega mesta</verify>, da ga aktivirate.",
+      "quickCheck": {
+        "title": "Zaženi preverjanje",
+        "description": "Izberite, kaj želite preveriti za ta projekt.",
+        "rankCheckTitle": "Preverjanje uvrstitev",
+        "rankCheckDescription": "{count, plural, one {Preverite # sledeno ključno besedo in preglejte strošek pred začetkom.} two {Preverite # sledeni ključni besedi in preglejte strošek pred začetkom.} few {Preverite # sledene ključne besede in preglejte strošek pred začetkom.} other {Preverite vseh # sledenih ključnih besed in preglejte strošek pred začetkom.}}",
+        "rankCheckEmpty": "Še ni sledenih ključnih besed. Odprite Rank Tracker za dodajanje.",
+        "siteAuditTitle": "Pregled spletnega mesta",
+        "siteAuditDescription": "Preglejte strani za tehnično stanje in težave s SEO.",
+        "domainOverviewTitle": "Pregled domene",
+        "domainOverviewDescription": "Preverite organski promet, ključne besede in zgodovino domene.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Preverite Domain Rating, napotitvene domene in profil povezav.",
+        "allKeywordsTitle": "Preveri vse ključne besede ({count})",
+        "sampleProjectNotice": "Vzorčni projekti ne izvajajo resničnih preverjanj. Izberite ali ustvarite svoj projekt za zagon preverjanj v živo.",
+        "paymentUnavailableError": "Cenik za povezavo ponudnika tega projekta trenutno ni na voljo. Preverite Ponudnike ali poskusite znova.",
+        "activationRequiredError": "Pred izvajanjem preverjanj v živo potrdite svojo domeno ali aktivirajte paket.",
+        "subscriptionRequiredError": "Za zagon tega preverjanja je potreben plačljiv paket.",
+        "contextLoadError": "Nastavitev zagona ni bilo mogoče naložiti. Poskusite znova."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

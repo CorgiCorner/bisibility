@@ -13,7 +13,7 @@ describe("locale handoff", () => {
   });
 
   it("rejects an invalid selection and refuses an off-origin target", () => {
-    expect(resolveLocaleHandoff({ locale: "de", next: "/login" })).toBeNull();
+    expect(resolveLocaleHandoff({ locale: "zh-CN", next: "/login" })).toBeNull();
     expect(resolveLocaleHandoff({ locale: "ja", next: "https://evil.example" })).toEqual({
       locale: "ja",
       next: "/login",

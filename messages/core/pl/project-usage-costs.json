@@ -1,7 +1,7 @@
 {
   "projectUsageCosts": {
     "lead": "Plan, budżety dostawców i łączny koszt SEO.",
-    "lifetimeHint": "Koszt dożywotni rozkładamy na 36 miesięcy. Niepełne miesiące liczymy proporcjonalnie.",
+    "lifetimeHint": "Koszt licencji dożywotniej rozkładamy na 36 miesięcy. Niepełne miesiące liczymy proporcjonalnie.",
     "dash": "-",
     "tiles": {
       "seo": "Koszt SEO w tym miesiącu",
@@ -9,7 +9,7 @@
       "provider": "Operacje dostawców",
       "providerHint": "Sprawdzenia pozycji, badania i uruchomienia AI",
       "subscriptions": "Subskrypcje",
-      "subscriptionsHint": "Narzędzia cykliczne",
+      "subscriptionsHint": "Narzędzia abonamentowe",
       "custom": "Pozycje własne",
       "customHint": "Pozycje jednorazowe",
       "empty": "Brak danych w tym miesiącu."
@@ -19,23 +19,23 @@
       "description": "Kwoty, które płacisz, a nie cennik dostawcy.",
       "add": "Dodaj koszt",
       "emptyTitle": "Zapisuj, ile kosztuje Cię SEO",
-      "emptyDescription": "Dodaj narzędzia, za które płacisz, żeby raporty pokazywały koszt obok wyników. Zużycie połączonych dostawców jest liczone automatycznie.",
+      "emptyDescription": "Dodaj narzędzia, za które płacisz, żeby raporty pokazywały koszt obok wyników. Zużycie u podłączonych dostawców jest liczone automatycznie.",
       "menu": "Działania dla {name}",
       "edit": "Edytuj",
       "end": "Zakończ",
       "delete": "Usuń",
       "deleteTitle": "Usunąć ten koszt?",
-      "deleteBody": "To usuwa {name} z kosztów SEO.",
+      "deleteBody": "Pozycja {name} zostanie usunięta z kosztów SEO.",
       "cancel": "Anuluj",
       "columns": {
         "item": "Pozycja",
         "type": "Typ",
         "plan": "Plan",
         "perMonth": "Koszt miesięczny",
-        "actions": "Akcje",
+        "actions": "Działania",
         "project": "Udział tego projektu"
       },
-      "deleteShared": "Z tego kosztu korzysta też {count, plural, one {# inny projekt} few {# inne projekty} many {# innych projektów} other {# innego projektu}}. Usunięcie obejmie wszystkie projekty."
+      "deleteShared": "Ta pozycja dotyczy też {count, plural, one {# innego projektu} few {# innych projektów} many {# innych projektów} other {# innego projektu}}. Usunięcie obejmie wszystkie projekty."
     },
     "kinds": {
       "seo_tool": "Narzędzie SEO",
@@ -69,14 +69,14 @@
       "discount": "Rabat",
       "percent": "Procent",
       "money": "Kwota",
-      "forMonths": "Przez miesiące",
+      "forMonths": "Przez określoną liczbę miesięcy",
       "untilDate": "Do daty",
       "months": "Miesiące",
       "none": "Brak",
-      "partial": "Tylko część tego kosztu należy do tego projektu",
+      "partial": "Tylko część tego kosztu dotyczy tego projektu",
       "partialHint": "Do projektu wliczamy tylko wybraną część kosztu.",
-      "lands": "{amount} miesięcznie trafia do tego projektu",
-      "landsOnce": "{amount} trafia do tego projektu",
+      "lands": "{amount} miesięcznie przypada na ten projekt",
+      "landsOnce": "{amount} przypada na ten projekt",
       "started": "Data rozpoczęcia",
       "footnote": "Kwota, którą płacisz, a nie cennik dostawcy",
       "cancel": "Anuluj",
@@ -92,8 +92,8 @@
         "projects": "Uwzględnij ten projekt.",
         "percent": "Wpisz procent od 0 do 100, z maksymalnie dwoma miejscami po przecinku.",
         "trial": "Okres próbny musi kończyć się w dniu rozpoczęcia lub później.",
-        "discount": "Podaj rabat i termin jego końca.",
-        "date": "Podaj prawdziwą datę.",
+        "discount": "Podaj rabat i datę jego zakończenia.",
+        "date": "Podaj prawidłową datę.",
         "customType": "Wpisz maksymalnie 80 znaków."
       },
       "nameHint": "Twoja nazwa narzędzia, widoczna na liście subskrypcji.",

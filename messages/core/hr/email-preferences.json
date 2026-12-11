@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Postavke e-pošte"
+    },
+    "page": {
+      "back": "Natrag na bisibility",
+      "docsLink": "I dalje trebate pomoć? Pročitajte dokumentaciju",
+      "invalidDescription": "Poveznicu nije bilo moguće potvrditi. Odgovorite na e-poruku i ažurirat ćemo postavku umjesto Vas.",
+      "invalidTitle": "Ova poveznica za odjavu nije valjana",
+      "kicker": "POSTAVKE E-POŠTE",
+      "successDescription": "Nećemo Vam slati naknadne poruke dobrodošlice ni druge marketinške e-poruke. Poruke vezane uz račun i uslugu ostaju nepromijenjene.",
+      "successTitle": "Odjavljeni ste",
+      "validDescription": "Više nećete primati poruke osnivača ni druge marketinške e-poruke. Poruke vezane uz račun i uslugu i dalje će stizati.",
+      "validTitle": "Prekinuti primanje poruka osnivača?",
+      "notificationTitle": "Prekinuti primanje ovih e-poruka projekta?",
+      "notificationDescription": "Više nećete primati ovu vrstu e-poruka za ovaj projekt. Ostale postavke e-pošte ostaju nepromijenjene.",
+      "notificationSuccess": "Više nećete primati ovu vrstu e-poruka za ovaj projekt."
+    },
+    "button": {
+      "error": "Vašu postavku nije bilo moguće ažurirati. Pokušajte ponovno.",
+      "idle": "Odjavi se",
+      "pending": "Ažuriranje..."
+    }
+  }
+}

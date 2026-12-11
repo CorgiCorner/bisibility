@@ -111,16 +111,46 @@ export default async function BacklinksPage({
   ]);
   const { publicId } = await resolveProjectAccess(project);
   const context = await getBacklinksPageContext(publicId);
-  const initialTarget = first(query.target)?.trim() ?? "";
+  const explicitTarget = first(query.target)?.trim() ?? "";
+  const autoCachedRecent =
+    !explicitTarget && context.defaultTarget
+      ? (context.recentTargets.find(
+          (item) =>
+            new Date(item.cachedUntil).getTime() > Date.now() &&
+            (item.target.toLowerCase() === context.defaultTarget.toLowerCase() ||
+              context.defaultTarget.toLowerCase().endsWith(`.${item.target.toLowerCase()}`)),
+        ) ?? null)
+      : null;
+  const initialTarget = explicitTarget || autoCachedRecent?.target || "";
+  const initialSnapshotOutcome =
+    !explicitTarget && autoCachedRecent
+      ? await analyzeBacklinksAction({
+          estimateOnly: false,
+          fresh: false,
+          includeSubdomains: autoCachedRecent.includeSubdomains,
+          maxCostCents: 0,
+          mode: "as_is",
+          projectId: publicId,
+          ...(autoCachedRecent.provider ? { provider: autoCachedRecent.provider } : {}),
+          resultLimit: autoCachedRecent.resultLimit,
+          target: autoCachedRecent.target,
+          targetScope: autoCachedRecent.targetScope,
+        }).catch(() => null)
+      : null;
+  const initialSnapshot =
+    initialSnapshotOutcome?.ok && "summary" in initialSnapshotOutcome
+      ? initialSnapshotOutcome
+      : null;
   const initialEstimateOutcome = initialTarget
     ? await analyzeBacklinksAction({
         estimateOnly: true,
-        includeSubdomains: true,
+        includeSubdomains: autoCachedRecent?.includeSubdomains ?? true,
         mode: "as_is",
         projectId: publicId,
-        resultLimit: 100,
+        ...(autoCachedRecent?.provider ? { provider: autoCachedRecent.provider } : {}),
+        resultLimit: autoCachedRecent?.resultLimit ?? 100,
         target: initialTarget,
-        targetScope: "site",
+        targetScope: autoCachedRecent?.targetScope ?? "site",
       }).catch(() => null)
     : null;
   const initialEstimateCents =
@@ -157,6 +187,7 @@ export default async function BacklinksPage({
                   }
                 : undefined
             }
+            initialSnapshot={initialSnapshot}
             initialTarget={initialTarget}
             loadMoreAction={loadMoreBacklinkRowsAction}
             projectId={publicId}

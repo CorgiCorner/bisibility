@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Kom i gang",
+      "progress": "{settled, number} av {total, number} {total, plural, one {trinn} other {trinn}}"
+    },
+    "steps": {
+      "create_project": "Opprett prosjektet ditt",
+      "connect_source": "Koble til en datakilde",
+      "add_keywords": "Spor de første søkeordene dine",
+      "first_check": "Kjør den første posisjonssjekken din",
+      "confirm_competitors": "Bekreft konkurrenter"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# fullført posisjonssjekk} other {# fullførte posisjonssjekker}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {og # konkurrent til} other {og # konkurrenter til}}",
+        "keywords": "{count, plural, one {og # søkeord til} other {og # søkeord til}}",
+        "sources": "{count, plural, one {og # datakilde til} other {og # datakilder til}}"
+      }
+    },
+    "cta": {
+      "create_project": "Opprett prosjekt",
+      "connect_source": "Koble til datakilde",
+      "add_keywords": "Legg til søkeord",
+      "run_first_check": "Kjør første sjekk",
+      "run_first_check_now": "Kjør den nå i stedet"
+    },
+    "state": {
+      "needs_data_source": "Trenger en datakilde først",
+      "needs_keywords": "Trenger søkeord først",
+      "needs_first_check": "Trenger resultater fra første sjekk",
+      "running": "Kjører - {completed, number} av {total, plural, one {#} other {#}} sjekket",
+      "scheduledToday": "Planlagt - kjøres i dag kl. {time} ({timezone})",
+      "scheduledTomorrow": "Planlagt - kjøres i morgen kl. {time} ({timezone})",
+      "scheduledInDays": "Planlagt - kjøres om {days, number} {days, plural, one {dag} other {dager}} kl. {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Gi prosjektet du vil spore et navn. Du kan oppdatere detaljene senere i prosjektinnstillingene.",
+        "done": "Dette skjedde da du opprettet prosjektet: ett domene, og alle sjekker og importer er avgrenset til det. Navnet og domenet ligger i prosjektinnstillingene."
+      },
+      "add_keywords": {
+        "active": "Skriv eller lim inn søkeordene dine, ett per linje. Vi fjerner duplikater mot det du allerede sporer.",
+        "done": "Dette skjedde da du la til de første søkeordene. Hvert søkeord har sitt eget marked og sin egen enhet. Rediger dem på raden til søkeordet i Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console gir gratis trafikkdata. Velg en datakilde for rangering til de direkte posisjonssjekkene.",
+        "done": "Datakilden for rangering er satt opp. Se gjennom innstillingene for kilde og forbruk under «Leverandører»."
+      },
+      "first_check": {
+        "active": "Kjør den første sjekken for å hente posisjoner for søkeordene som spores. Innstillingene for sjekken ligger i prosjektets sporingsinnstillinger.",
+        "done": "Den første fullførte sjekken lagret posisjoner og rangerte URL-er for målene sine. Nye søkeord forblir manuelle til de knyttes til en tidsplan under Kjøringer → Tidsplaner.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Forslagene bruker de fullførte posisjonssjekkene dine. Dette trinnet åpnes etter den første sjekken.",
+      "ready": "Velg konkurrenter du vil spore. Du kan endre dette senere i innstillingene.",
+      "skipped": "Hoppet over. Ingenting spores som konkurrent, og share of voice forblir av til du bekrefter et utvalg.",
+      "confirmed": "Bekreftet. De valgte konkurrentene spores nå.",
+      "none": "Ingen forslag ennå. Legg til en konkurrent, eller gjør dette senere i innstillingene.",
+      "review": "Se gjennom konkurrenter",
+      "addOwn": "Legg til din egen",
+      "skip": "Hopp over foreløpig",
+      "modalAdd": "Legg til konkurrent",
+      "modalReview": "Se gjennom konkurrenter",
+      "trackSelected": "Spor valgte",
+      "trackCount": "Spor {count, number} {count, plural, one {konkurrent} other {konkurrenter}}",
+      "saving": "Lagrer…",
+      "select": "Velg domenene du vil spore.",
+      "noneLeft": "Ingen forslag igjen. Du kan legge til din egen konkurrent.",
+      "back": "Tilbake",
+      "cancel": "Avbryt",
+      "confirmError": "Kunne ikke bekrefte alle de valgte konkurrentene. Prøv igjen.",
+      "dismissError": "Kunne ikke fjerne konkurrenten.",
+      "skipError": "Kunne ikke hoppe over oppsettet av konkurrenter.",
+      "manual": {
+        "domain": "Domene",
+        "domainError": "Skriv inn et domene.",
+        "domainInvalid": "Skriv inn et gyldig konkurrentdomene.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Merkevarealiaser (valgfritt)",
+        "aliasesPlaceholder": "Merkevarenavn, kommaseparert",
+        "aliasesHelp": "Andre merkevarenavn som skal gjenkjennes i siteringer, atskilt med komma.",
+        "adding": "Legger til…",
+        "add": "Legg til konkurrent",
+        "addError": "Kunne ikke legge til konkurrenten."
+      },
+      "suggestions": {
+        "suggestedTitle": "Foreslåtte konkurrenter",
+        "suggestedDescription": "Vises på minst to ulike søkeord uten merkevarenavn.",
+        "otherTitle": "Andre domener i resultatene",
+        "otherDescription": "Disse resultatene alene viser ikke konkurranse. Legg bare til et domene hvis det konkurrerer med nettstedet ditt.",
+        "evidence": "Sett på {seenOn, number} av {of, plural, one {# søkeord} other {# søkeord}} / beste #{bestPosition, number}",
+        "platform": "{coverage} - Plattform eller katalog",
+        "limited": "{coverage} - Begrenset grunnlag",
+        "remove": "Fjern"
+      }
+    },
+    "completion": {
+      "allComplete": "Alle oppsettstrinn fullført",
+      "heading": "Neste steg",
+      "acknowledged": "Oppsettet er fullført. Du kan komme tilbake hit når du trenger en påminnelse om hvordan prosjektet er koblet til.",
+      "helper": "Bekreft oppsettet når du er klar. Prosjektet beholder eksisterende data og innstillinger.",
+      "finish": "Fullfør oppsett",
+      "checklistError": "Fullfør alle oppsettstrinnene før du avslutter.",
+      "writeError": "Kunne ikke lagre at oppsettet er fullført. Prøv igjen."
+    },
+    "goFurther": {
+      "heading": "Gå videre",
+      "ai": {
+        "title": "Koble til en AI-assistent",
+        "description": "Koble til Claude, ChatGPT eller en hvilken som helst MCP-klient."
+      },
+      "github": {
+        "title": "Gi bisibility en stjerne på GitHub",
+        "description": "Gratis og med åpen kildekode - en stjerne hjelper."
+      },
+      "team": {
+        "title": "Inviter teammedlemmer",
+        "description": "Inviter teammedlemmer og tildel roller."
+      }
+    },
+    "video": {
+      "aria": "Videogjennomgang",
+      "heading": "Videogjennomganger",
+      "description": "Hvert trinn åpnes med tekstversjonen sin. Klipp vises her etter hvert som de publiseres."
+    }
+  }
+}

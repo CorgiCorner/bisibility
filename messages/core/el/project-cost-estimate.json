@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Η χρήση δεν είναι διαθέσιμη",
+      "headerUsageUnknown": "Άγνωστη χρήση",
+      "headerCapTooltip": "Άνοιξε την ενότητα «Χρήση» για όρια και λεπτομέρειες παρόχων.",
+      "headerNoCap": "Χωρίς προϋπολογισμό · Ορισμός",
+      "headerNoCapAria": "Χωρίς προϋπολογισμό, όρισέ τον",
+      "headerUsed": "Χρήση {percent}%",
+      "headerAtLeastUsed": "Χρήση τουλάχιστον {percent}%",
+      "headerUnderOne": "Χρήση κάτω από 1%",
+      "headerAtLeastUnderOne": "Τουλάχιστον κάποια χρήση",
+      "headerExceeded": "Υπέρβαση προϋπολογισμού",
+      "headerUsageAria": "Χρήση προϋπολογισμού: {status}. Προβολή λεπτομερειών",
+      "headerNoLimit": "Χωρίς όριο",
+      "headerWarning": "Προειδοποίηση προϋπολογισμού",
+      "headerDetailsTitle": "Δαπάνη έργου",
+      "headerCredits": "Πιστώσεις",
+      "headerOwnKeys": "Τα κλειδιά σου",
+      "headerProject": "Προϋπολογισμός έργου",
+      "headerPartialDetail": "Μέρος της χρήσης δεν είναι επιβεβαιωμένο.",
+      "headerReviewRequired": "Η χρήση χρειάζεται έλεγχο"
+    },
+    "status": {
+      "unavailable": "Η εκτίμηση δεν είναι διαθέσιμη.",
+      "retry": "Επαναπροσπάθεια",
+      "updating": "Ενημέρωση εκτίμησης..."
+    },
+    "spendInfo": {
+      "aria": "Σχετικά με τη δαπάνη παρόχων",
+      "description": "Το μηνιαίο όριο παρόχων σου και η τρέχουσα χρήση.",
+      "session": "{spent} σε αυτή τη συνεδρία",
+      "details": "Λεπτομέρειες",
+      "setBudget": "Ορισμός προϋπολογισμού"
+    }
+  }
+}

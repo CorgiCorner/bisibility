@@ -26,6 +26,7 @@ describe("RankTrackerFeatureBoundary", () => {
     expect(renderToStaticMarkup(boundary)).toContain("Tracked");
     expect(mocks.loadCoreMessages).toHaveBeenCalledExactlyOnceWith("en", [
       "shared",
+      "shell",
       "projectMarkets",
       "projectRankTracker",
       "projectRuns",

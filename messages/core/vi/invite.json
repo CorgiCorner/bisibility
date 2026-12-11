@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Chấp nhận lời mời",
+    "alreadyUsed": "Lời mời này đã được sử dụng",
+    "alreadyUsedBody": "Lời mời đã được chấp nhận hoặc đã được thay bằng lời mời mới hơn.",
+    "expires": "Hết hạn",
+    "expired": "Lời mời này đã hết hạn",
+    "expiredBody": "Hãy nhờ quản trị viên dự án gửi lời mời mới.",
+    "goToSignIn": "Đến trang đăng nhập",
+    "invalid": "Không tìm thấy lời mời",
+    "invalidBody": "Hãy kiểm tra liên kết hoặc nhờ người gửi gửi lại lời mời.",
+    "invitedEmail": "Email được mời",
+    "join": "Tham gia {project}",
+    "metadataDescription": "Chấp nhận lời mời tham gia dự án bisibility.",
+    "mismatchedAccount": "Bạn đang đăng nhập bằng {current}. Hãy đăng nhập bằng {invited} để chấp nhận lời mời này.",
+    "oneTimeCodeSent": "Chúng tôi đã gửi mã dùng một lần đến <address>{email}</address>.",
+    "role": "Vai trò",
+    "roles": {
+      "admin": "Quản trị viên",
+      "member": "Người chỉnh sửa",
+      "viewer": "Người xem"
+    },
+    "sendSignInCode": "Gửi mã đăng nhập",
+    "signInCode": "Mã đăng nhập",
+    "signOut": "Đăng xuất",
+    "teamInvite": "Lời mời vào nhóm",
+    "validEmail": "Nhập địa chỉ email hợp lệ.",
+    "verifyAndReturn": "Xác minh và quay lại lời mời",
+    "verifyCode": "Nhập mã gồm 6 chữ số.",
+    "verifyFailed": "Đã xảy ra lỗi. Hãy thử lại.",
+    "capacityReached": "Tài khoản này không thể thêm thành viên nhóm nữa. Hãy nhờ chủ sở hữu dự án xem lại gói dịch vụ của họ."
+  }
+}

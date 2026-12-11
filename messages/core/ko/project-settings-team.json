@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "멤버",
+      "description": "{domain}에 접근할 수 있는 모든 사용자예요.",
+      "thisProject": "이 프로젝트",
+      "accessSince": "{date}부터 프로젝트에 접근할 수 있어요.",
+      "you": "나",
+      "updatingRole": "역할 변경 중...",
+      "inviteMember": "멤버 초대",
+      "viewerAudit": "뷰어 / 감사",
+      "role": {
+        "admin": "관리자",
+        "editor": "편집자",
+        "owner": "소유자",
+        "viewer": "뷰어"
+      },
+      "roleDescription": {
+        "admin": "설정, 멤버, 키",
+        "editor": "키워드, 알럿, 보기",
+        "viewer": "대시보드, 내보내기"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "{name}님 관리 작업",
+      "auditExplanation": "뷰어 / 감사는 관리형 감사 역할이라 일반 역할로 지정할 수 없어요.",
+      "changeRole": "역할 변경",
+      "transferOwnership": "소유권 이전",
+      "removeFromProject": "프로젝트에서 제거",
+      "backToActions": "작업으로 돌아가기"
+    },
+    "invite": {
+      "done": "완료",
+      "cancel": "취소",
+      "sending": "보내는 중",
+      "send": "초대 보내기",
+      "title": "팀원 초대",
+      "description": "초대받은 팀원은 {domain}에 접근할 수 있어요.",
+      "sentTitle": "초대를 보냈어요",
+      "sentDescription": "{email} 주소로 초대 이메일을 보냈어요. 이 링크를 직접 공유할 수도 있어요.",
+      "copyLink": "초대 링크 복사",
+      "email": "이메일 주소",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "팀원의 이메일을 입력하세요.",
+      "role": "역할",
+      "roleDescription": {
+        "admin": "설정, 팀원, 키를 관리할 수 있어요.",
+        "editor": "키워드, 태그, 알럿 규칙을 관리할 수 있어요.",
+        "viewer": "대시보드, 내보내기, 리포트를 볼 수 있어요."
+      }
+    },
+    "pending": {
+      "title": "대기 중인 초대",
+      "description": "보냈지만 아직 수락되지 않은 초대예요.",
+      "empty": "대기 중인 초대가 없어요.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "{inviter}님이 초대함",
+      "expired": "만료됨",
+      "resend": "다시 보내기",
+      "revokeFor": "{email} 초대 취소",
+      "resendSuccess": "{email} 주소로 새 초대를 보냈어요.",
+      "expiresIn": "{unit, select, hour {{count, plural, other {#시간 후 만료}}} day {{count, plural, other {#일 후 만료}}} other {곧 만료}}",
+      "expiredAgo": "{unit, select, hour {{count, plural, other {#시간 전에 만료}}} day {{count, plural, other {#일 전에 만료}}} other {만료됨}}",
+      "invitedAgo": "{unit, select, hour {{count, plural, other {#시간 전에 초대}}} day {{count, plural, other {#일 전에 초대}}} other {초대함}}",
+      "invitedNow": "방금 초대함"
+    },
+    "roles": {
+      "title": "역할과 접근 권한",
+      "description": "역할별로 할 수 있는 작업이에요. 역할은 멤버 행에서 변경해요.",
+      "capability": "권한",
+      "view": "대시보드, 키워드, 내보내기 보기",
+      "edit": "키워드, 알럿, 보기 추가 및 편집",
+      "delete": "키워드, 알럿, 경쟁사 삭제",
+      "keys": "API 키와 훅 생성 및 해지",
+      "manage": "멤버 초대 및 관리",
+      "audit": "감사 로그 보기",
+      "billing": "결제",
+      "ownership": "소유권 이전, 프로젝트 삭제",
+      "permission": "{role}: {capability}: {allowed, select, true {허용} other {허용 안 됨}}",
+      "footnote": "소유자는 한 명뿐이며 소유권을 이전할 수 있어요. 모든 역할 변경은 감사 로그에 기록돼요. 기존 감사 권한은 멤버 행에 표시되며 여기서 지정할 수 없어요."
+    },
+    "errors": {
+      "teamChange": "팀 변경에 실패했어요.",
+      "roleChange": "역할을 변경하지 못했어요.",
+      "inviteSend": "초대를 보내지 못했어요.",
+      "inviteUnavailable": "이 프로젝트에서는 초대를 사용할 수 없어요.",
+      "inviteMailer": "팀 초대용 이메일 발송이 설정되지 않았어요.",
+      "memberExists": "이미 멤버로 등록된 사용자예요.",
+      "memberNotEditable": "이 멤버는 편집할 수 없어요.",
+      "inviteNotFound": "초대를 찾을 수 없어요.",
+      "lastManager": "프로젝트에는 관리자 또는 소유자가 한 명 이상 있어야 해요.",
+      "chooseNewOwner": "소유자가 될 다른 프로젝트 멤버를 선택하세요.",
+      "inviteTemporarilyUnavailable": "초대를 일시적으로 사용할 수 없어요. 잠시 후 다시 시도하세요.",
+      "inviteRateLimitedSeconds": "초대를 너무 많이 보냈어요. {count, plural, other {#초}} 후에 다시 시도하세요.",
+      "inviteRateLimitedMinutes": "초대를 너무 많이 보냈어요. {count, plural, other {#분}} 후에 다시 시도하세요.",
+      "inviteRecentlySentSeconds": "이 초대는 최근에 보냈어요. {count, plural, other {#초}} 후에 다시 시도하세요.",
+      "inviteRecentlySentMinutes": "이 초대는 최근에 보냈어요. {count, plural, other {#분}} 후에 다시 시도하세요.",
+      "action": "팀 작업을 완료하지 못했어요."
+    }
+  }
+}

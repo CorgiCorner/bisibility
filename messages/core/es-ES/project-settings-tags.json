@@ -10,9 +10,9 @@
     },
     "delete": {
       "cancel": "Cancelar",
-      "confirm": "Quitar etiqueta",
-      "error": "No se ha podido quitar la etiqueta.",
-      "title": "¿Quitar {name}?",
+      "confirm": "Eliminar etiqueta",
+      "error": "No se ha podido eliminar la etiqueta.",
+      "title": "¿Eliminar {name}?",
       "usageBothManyKeywords": "{keywordCount, number} palabras clave y {segmentCount, plural, one {# segmento la usan.} other {# segmentos la usan.}}",
       "usageBothOneKeyword": "{segmentCount, plural, one {1 palabra clave y # segmento la usan.} other {1 palabra clave y # segmentos la usan.}}",
       "usageKeywordOnly": "{count, plural, one {# palabra clave la usa.} other {# palabras clave la usan.}}",
@@ -23,7 +23,7 @@
     "menu": "Más acciones para {name}",
     "menuDelete": "Eliminar",
     "menuEdit": "Editar regla",
-    "menuMerge": "Fusionar en...",
+    "menuMerge": "Fusionar en…",
     "menuRename": "Cambiar nombre",
     "merge": {
       "alerts": "{count, plural, one {# alerta} other {# alertas}}",
@@ -33,7 +33,7 @@
       "error": "No se ha podido fusionar la etiqueta.",
       "keywordSegments": "{count, plural, one {# segmento de palabras clave} other {# segmentos de palabras clave}}",
       "keywords": "{count, plural, one {# palabra clave} other {# palabras clave}}",
-      "none": "Nada más usa esta etiqueta. Se eliminará.",
+      "none": "Ningún otro elemento usa esta etiqueta. Se eliminará.",
       "pages": "{count, plural, one {# página} other {# páginas}}",
       "rule": "La regla de páginas se mueve porque {target} no tiene ninguna.",
       "savedViews": "{count, plural, one {# vista guardada} other {# vistas guardadas}}",
@@ -45,8 +45,8 @@
       "cancel": "Cancelar",
       "confirm": "Cambiar nombre",
       "error": "No se ha podido cambiar el nombre de la etiqueta.",
-      "exists": "{name} ya existe. Fusiónala en su lugar.",
-      "label": "Nombre nuevo",
+      "exists": "{name} ya existe. Fusiónala con ella en su lugar.",
+      "label": "Nuevo nombre",
       "required": "Escribe un nombre de etiqueta.",
       "title": "Cambiar el nombre de {name}",
       "tooLong": "El nombre de una etiqueta puede tener como máximo 48 caracteres."
@@ -69,7 +69,7 @@
       "tooltipSavedViews": "Vistas guardadas: {names}"
     },
     "where": {
-      "body": "Filtro de páginas, Por etiqueta y Comparar. Filtro y vistas guardadas del Rank Tracker. Objetivo de una regla de alertas. Filtro Todas las etiquetas del panel.",
+      "body": "Filtro de páginas, «Por etiqueta» y «Comparar». Filtro y vistas guardadas de Rank Tracker. Objetivo de una regla de alertas. Filtro «Todas las etiquetas» del panel.",
       "title": "Dónde funcionan las etiquetas"
     }
   }

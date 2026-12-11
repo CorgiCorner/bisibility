@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Ai finalizat conectarea cu Google în timp ce erai conectat la un alt cont bisibility. Reconectează-te la contul care a pornit conectarea, apoi încearcă din nou.",
+        "credentialsDecrypt": "Conectarea cu Google a reușit, dar nu am putut finaliza conexiunea salvată. Elimină accesul aplicației din contul tău Google și reconectează-te.",
+        "denied": "Potrivit Google, conexiunea a fost refuzată.",
+        "generic": "Conectarea cu Google nu s-a finalizat. Încearcă din nou cu contul care deține proprietatea.",
+        "noRefreshToken": "Google nu a returnat un refresh token. Elimină accesul aplicației și reconectează-te.",
+        "stateExpired": "Fluxul de conectare a expirat sau a fost repornit. Încearcă din nou o singură dată, într-o singură filă.",
+        "storeFailed": "Conectarea cu Google a reușit, dar serverul nostru nu a putut finaliza conexiunea. Problema este la noi - reîncearcă și contactează-ne dacă se repetă."
+      },
+      "searchConsoleSync": "Sincronizarea cu Search Console nu s-a finalizat. Datele observate pot întârzia puțin. Poți reîncerca din „Furnizori”."
+    },
+    "firstCheck": {
+      "back": "Înapoi",
+      "connect": "Conectează",
+      "completion": {
+        "manual": "{keywords, plural, one {# cuvânt-cheie este} few {# cuvinte-cheie sunt} other {# de cuvinte-cheie sunt}} gata. Nimic nu rulează - și nu costă - până nu spui tu: {objectPronoun} poți rula oricând din <tracker>Rank Tracker</tracker> sau poți trece pe o programare în <schedules>Programări</schedules> pentru monitorizare automată.",
+        "paused": "{keywords, plural, one {# cuvânt-cheie este} few {# cuvinte-cheie sunt} other {# de cuvinte-cheie sunt}} în pauză. Nicio verificare programată nu rulează până nu reiei monitorizarea în <schedules>Programări</schedules>. Tot {objectPronoun} poți rula din <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {# cuvânt-cheie rulează} few {# cuvinte-cheie rulează} other {# de cuvinte-cheie rulează}} automat conform programării: {frequency}{nextRun, select, none {} other { - următoarea rulare: {nextRun}}}. Sau {objectPronoun} poți rula oricând din <tracker>Rank Tracker</tracker>.",
+        "it": "îl",
+        "them": "le"
+      },
+      "dataSource": "Sursă de date",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Primele tale rezultate sunt gata.",
+        "manual": "Totul este gata. Rulează prima verificare oricând vrei - nimic nu rulează până nu o pornești tu.",
+        "noKeywords": "Nu ai adăugat încă niciun cuvânt-cheie. Întoarce-te pentru a adăuga cuvinte-cheie sau deschide aplicația și adaugă-le mai târziu.",
+        "noProvider": "Cuvintele-cheie sunt gata. Alege o sursă de date oricând ești pregătit să rulezi verificări.",
+        "paused": "Totul este gata. Verificările sunt în pauză până când reiei programarea.",
+        "scheduled": "Programarea este {frequency}. Poți rula și o verificare de probă acum."
+      },
+      "errors": {
+        "complete": "Onboarding-ul nu a putut fi finalizat. Încearcă din nou.",
+        "keyword": "Cuvântul-cheie de probă nu a putut fi încărcat. Încearcă din nou.",
+        "preview": "Verificarea de probă nu a putut fi pornită. Încearcă din nou.",
+        "previewUnavailable": "Previzualizarea primei verificări nu este disponibilă în această versiune.",
+        "retryKeyword": "Reîncearcă încărcarea cuvântului-cheie",
+        "sampleProject": "Proiectele de probă nu rulează verificări reale.",
+        "selectKeyword": "Selectează un cuvânt-cheie pentru verificările de probă.",
+        "statusUnavailable": "Starea verificării nu a putut fi actualizată. Se reîncearcă automat. Poți deschide aplicația până se finalizează.",
+        "timezone": "Fusul orar nu a putut fi salvat. Încearcă din nou.",
+        "unavailableKeyword": "Acest cuvânt-cheie nu mai este disponibil. Întoarce-te și alege alt cuvânt-cheie.",
+        "waitingForProvider": "Alege o sursă de date înainte de a rula verificări."
+      },
+      "footer": {
+        "hint": "Opțional: verifică acum 1 cuvânt-cheie. Programarea rămâne neschimbată.",
+        "openApp": "Deschide aplicația",
+        "queued": "În coadă",
+        "run": "Rulează verificarea",
+        "running": "{count, plural, one {Se rulează # verificare de probă} few {Se rulează # verificări de probă} other {Se rulează # de verificări de probă}}",
+        "viewDashboard": "Vezi dashboardul",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Cron personalizat",
+        "daily": "Zilnic",
+        "manual": "Manual",
+        "monthly": "Lunar",
+        "paused": "În pauză",
+        "weekly": "Săptămânal"
+      },
+      "matrix": "1 cuvânt-cheie · {markets, plural, one {# piață} few {# piețe} other {# de piețe}} · {devices} · {checks, plural, one {# verificare} few {# verificări} other {# de verificări}}",
+      "notConnected": "Neconectat",
+      "queue": {
+        "completed": "{checks, plural, one {Verificarea de probă s-a încheiat.} few {Verificările de probă s-au încheiat.} other {Verificările de probă s-au încheiat.}} Adaugă cuvintele-cheie la o programare pentru verificări automate.",
+        "completedWithFailures": "{checks, plural, one {Verificarea de probă s-a încheiat cu o problemă.} few {Verificările de probă s-au încheiat cu o problemă.} other {Verificările de probă s-au încheiat cu o problemă.}} Poți reîncerca {checks, plural, one {verificarea eșuată} few {verificările eșuate} other {verificările eșuate}} mai jos.",
+        "initial": "{checks, plural, one {# verificare rulează acum o singură dată, ca să vezi cum funcționează.} few {# verificări rulează acum o singură dată, ca să vezi cum funcționează.} other {# de verificări rulează acum o singură dată, ca să vezi cum funcționează.}} Nimic altceva nu rulează automat.",
+        "manual": "Verificările rulează doar când le pornești tu.",
+        "queued": "Verificările de probă sunt în coadă. Poți deschide dashboardul până le pornește worker-ul.",
+        "running": "Verificările de probă rulează. Poți deschide dashboardul până se finalizează.",
+        "sample": "Proiectele de probă păstrează istoricul sintetic de poziții."
+      },
+      "results": {
+        "checking": "Se verifică...",
+        "completed": "{completed, number} din {total, number} {total, plural, one {verificare} few {verificări} other {de verificări}} · cost înregistrat ${cost, number, ::.0000}",
+        "completedUnavailable": "{completed, number} din {total, number} {total, plural, one {verificare} few {verificări} other {de verificări}} · Costul înregistrat nu este disponibil",
+        "completedWithOutcomes": "{completed, number} din {total, number} {total, plural, one {verificare finalizată} few {verificări finalizate} other {de verificări finalizate}}. Verifică stările rezultatelor rămase.",
+        "device": "dispozitiv {device}",
+        "failed": "{failed, plural, =1 {Verificarea de probă a eșuat. Reîncearc-o mai jos.} few {# verificări din {total, number} au eșuat. Rezultatele reușite sunt păstrate.} other {# de verificări din {total, number} au eșuat. Rezultatele reușite sunt păstrate.}}",
+        "failure": {
+          "budgetExhausted": "Bugetul lunar de verificări de poziții a fost atins.",
+          "blocked": "Această verificare este blocată.",
+          "cancelled": "Această verificare a fost anulată.",
+          "client": "Verificarea de probă nu a putut fi pornită. Încearcă din nou.",
+          "deferred": "Această verificare a fost amânată.",
+          "failed": "Nu am putut rula această verificare. Reîncearcă în scurt timp.",
+          "noProvider": "Alege o sursă de date înainte de a rula verificări.",
+          "projectReadOnly": "Momentan acest proiect este disponibil doar pentru citire.",
+          "rateLimited": "Limita de cereri a furnizorului a fost atinsă. Reîncearcă în scurt timp.",
+          "sampleProject": "Proiectele de probă nu rulează verificări reale.",
+          "sendUnconfirmed": "Nu am putut confirma că această verificare a fost trimisă, deci nu s-a reîncercat. Ruleaz-o din nou dacă ai nevoie.",
+          "skipped": "Această verificare a fost omisă.",
+          "unexpected": "Verificarea a eșuat din cauza unei probleme la noi. Reîncearcă în scurt timp.",
+          "measurementPolicy": "Configurează politica de măsurare înainte de a rula verificări noi."
+        },
+        "live": "Verificările live se termină de obicei în mai puțin de un minut.",
+        "notChecked": "Nu s-a verificat încă",
+        "notRanked": "Nu apare în Top {depth, number}",
+        "queued": "În coadă",
+        "queuedNote": "Verificările din coadă pornesc când worker-ul preia rularea.",
+        "retry": "Reîncearcă cele eșuate",
+        "retryNote": "Rulează o verificare de probă pentru țintele rămase oricând ești pregătit.",
+        "coverageUnknown": "Acoperire necunoscută"
+      },
+      "review": {
+        "dataSourceWaiting": "Verificările pornesc după ce un furnizor este conectat.",
+        "bothDevices": "ambele dispozitive",
+        "devices": "{count, plural, one {# dispozitiv} few {# dispozitive} other {# de dispozitive}}",
+        "manual": "Manual - verificările rulează când le pornești tu",
+        "paused": "În pauză - nicio verificare programată",
+        "projectTimezone": "Fus orar al proiectului",
+        "schedule": "Programare",
+        "searchTimezone": "Oraș sau regiune",
+        "tracking": "Monitorizare",
+        "trackingSummary": "{keywords, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Prima verificare",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Nu ești tu?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Include și docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} și orice alt subdomeniu.",
+        "title": "Toate subdomeniile"
+      },
+      "rootAndWww": {
+        "description": "Include {domains} atât pe HTTP, cât și pe HTTPS. Restul subdomeniilor rămân separate.",
+        "title": "Domeniu principal + www"
+      },
+      "urlPrefix": {
+        "description": "Include doar paginile de sub o anumită cale, de exemplu {example}.",
+        "title": "Doar prefix URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Estimează costul furnizorului",
+      "monthlyLine": "{schedule, select, manual {Verificări manuale la Top {depth, number}} paused {Verificări în pauză la Top {depth, number}} custom {exclude programarea cron personalizată la Top {depth, number}} other {≈ {pages, plural, one {# pagină de rezultate/lună} few {# pagini de rezultate/lună} other {# de pagini de rezultate/lună}} la Top {depth, number}}}",
+      "perRun": "Până la {pages, plural, one {# pagină de rezultate} few {# pagini de rezultate} other {# de pagini de rezultate}} per rulare · {markets, plural, one {# piață} few {# piețe} other {# de piețe}}"
+    },
+    "keywords": {
+      "approachingLimit": "te apropii de limita de import de 500 de cuvinte-cheie",
+      "description": "Lipește cuvinte-cheie sau importă sugestii din sursele de date pe care le-ai conectat.",
+      "empty": "Adaugă cel puțin un cuvânt-cheie.",
+      "import": {
+        "added": "{count, plural, one {# interogare adăugată} few {# interogări adăugate} other {# de interogări adăugate}}",
+        "choose": "Alege interogări",
+        "drawer": {
+          "add": "Adaugă {count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+          "cancel": "Anulează",
+          "clear": "Golește",
+          "clicks": "Clicuri",
+          "description": "Interogări Search Console curățate. Alege-le pe cele pe care vrei să le monitorizezi.",
+          "filterAria": "Filtrează sugestiile",
+          "filterPlaceholder": "Filtrează interogările",
+          "hidden": "{count, plural, one {# interogare de calitate scăzută ascunsă.} few {# interogări de calitate scăzută ascunse.} other {# de interogări de calitate scăzută ascunse.}}",
+          "hide": "Ascunde",
+          "impressions": "Impr.",
+          "inDraft": "În ciornă",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} = +{checks, plural, one {# verificare} few {# verificări} other {# de verificări}}/lună",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} = +{checks, plural, one {# verificare} few {# verificări} other {# de verificări}}/lună ~ < {minimum, number, ::currency/USD}/lună",
+          "monthlyChecksCost": "+{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} = +{checks, plural, one {# verificare} few {# verificări} other {# de verificări}}/lună ~ {cost, number, ::currency/USD}/lună",
+          "query": "Interogare",
+          "selected": "{count, plural, one {# selectată} few {# selectate} other {# selectate}}",
+          "selectionCount": "+{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+          "selectAll": "Selectează tot",
+          "show": "Arată oricum",
+          "title": "Importă din Search Console",
+          "top": "Top {count, number} după clicuri",
+          "tracked": "Monitorizate",
+          "use": "Folosește {count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}"
+        },
+        "empty": "Nu există încă interogări observate - proprietățile noi din Search Console pot avea nevoie de câteva zile.",
+        "expiredAuthorization": "Autorizarea Google a expirat.",
+        "import": "Importă interogările de top din Search Console",
+        "importing": "Se importă interogările de top...",
+        "loadError": "Interogările nu au putut fi încărcate. Încearcă din nou.",
+        "noSource": "Nicio sursă de analytics conectată.",
+        "rateLimited": "Search Console este ocupat. Reîncearcă în scurt timp.",
+        "reconnect": "Reconectează contul Google"
+      },
+      "limit": "Adaugă până la {maximum, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} per import.",
+      "marketRequired": "Adaugă cel puțin o piață pentru a continua.",
+      "ranked": {
+        "added": "{count, plural, one {# cuvânt-cheie adăugat} few {# cuvinte-cheie adăugate} other {# de cuvinte-cheie adăugate}}",
+        "add": "Adaugă {count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+        "alreadyTracked": "Deja monitorizate",
+        "aboutPage": "(aprox. {cost, number, ::currency/USD}/pagină)",
+        "budgetExhausted": "Bugetul lunar de verificări de poziții a fost atins.",
+        "cancel": "Anulează",
+        "choose": "Alege cuvinte-cheie",
+        "clear": "Golește",
+        "connection": "Conexiune",
+        "connectionLabel": "Conexiune DataForSEO",
+        "description": "Folosește contul tău DataForSEO. Rezultatele din cache pot fi redeschise gratuit până expiră.",
+        "drawerDescription": "Cuvinte-cheie pentru care site-ul tău are deja poziții, ordonate după traficul estimat.",
+        "drawerTitle": "Importă din DataForSEO",
+        "estimatedTraffic": "Trafic estimat",
+        "import": "Importă din DataForSEO",
+        "importFor": "Importă cuvintele-cheie pentru care {domain} are poziții",
+        "inDraft": "În ciornă",
+        "keyword": "Cuvânt-cheie",
+        "load": "Încarcă următoarele 100",
+        "lookupFailed": "Căutarea cuvintelor-cheie cu poziții a eșuat. Încearcă din nou.",
+        "needsReauth": "Autorizarea DataForSEO a expirat.",
+        "noDomain": "Adaugă un domeniu de proiect valid înainte de a căuta cuvinte-cheie cu poziții.",
+        "noSource": "Nu este disponibilă nicio conexiune DataForSEO eligibilă.",
+        "position": "Poziție",
+        "rateLimited": "Limita de cereri a furnizorului a fost atinsă. Reîncearcă în scurt timp.",
+        "raiseBudget": "Crește bugetul",
+        "reconnect": "Reconectează DataForSEO",
+        "remaining": "{selected, number} din {available, number} selectate",
+        "select": "Selectează {keyword}",
+        "selectAll": "Selectează tot",
+        "selectKeyword": "Selectează cuvântul-cheie",
+        "spent": "Cheltuit în această sesiune: {cost, number, ::currency/USD}{cached, select, yes {. Pagina {page, number} este în cache.} other {}}",
+        "table": "Sugestii de cuvinte-cheie cu poziții",
+        "top": "Top 3 după trafic",
+        "tracked": "Deja monitorizat",
+        "unsupportedLocation": "Căutarea cuvintelor-cheie cu poziții nu este disponibilă pentru această locație pe DataForSEO.",
+        "use": "Folosește {count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+        "variants": "+{count, plural, one {# variantă} few {# variante} other {# de variante}}",
+        "volume": "Volum"
+      },
+      "placeholder": "Un cuvânt-cheie pe linie",
+      "saveError": "Cuvintele-cheie nu au putut fi salvate. Încearcă din nou.",
+      "summary": "{keywords, plural, one {# cuvânt-cheie unic} few {# cuvinte-cheie unice} other {# de cuvinte-cheie unice}}{duplicates, plural, =0 {} one { · # linie duplicată ignorată} few { · # linii duplicate ignorate} other { · # de linii duplicate ignorate}}",
+      "tooLong": "{count, plural, one {# linie depășește} few {# linii depășesc} other {# de linii depășesc}} limita de {maximum, plural, one {# caracter} few {# caractere} other {# de caractere}} per cuvânt-cheie.",
+      "skip": "Omite adăugarea cuvintelor-cheie și deschide prima verificare",
+      "skipLabel": "Omite deocamdată",
+      "title": "Cuvinte-cheie",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Deconectează-te",
+    "navigation": {
+      "back": "Înapoi",
+      "continue": "Continuă",
+      "savingKeywords": "Se salvează cuvintele-cheie...",
+      "viewDashboard": "Vezi dashboardul"
+    },
+    "metadata": {
+      "description": "Configurează un proiect bisibility.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Adaugă piață",
+      "another": "Încă o piață",
+      "drawer": {
+        "active": "{market} este deja activă.",
+        "allLanguages": "Toate limbile",
+        "archived": "{market} a fost arhivată. Restaureaz-o din „Piețe” înainte de a o folosi.",
+        "cancel": "Anulează",
+        "country": "Țară",
+        "create": "Creează piața",
+        "createFailed": "Piața nu a putut fi creată.",
+        "customName": "Nume personalizat (opțional)",
+        "description": "O locație și o limbă pe care le monitorizezi împreună.",
+        "language": "Limbă",
+        "location": "Locație",
+        "locationHint": "Este selectată toată țara în mod implicit. Caută dacă vrei să monitorizezi un oraș sau o regiune.",
+        "marketDefinition": "Definirea pieței",
+        "marketName": "Numele pieței",
+        "newMarket": "Piață nouă",
+        "newSchedule": "Programare nouă",
+        "noLocationResults": "Nu există regiuni sau orașe care să corespundă. Încearcă alt nume sau selectează toată țara.",
+        "searchAllLanguages": "Caută în toate limbile",
+        "searchLocations": "Caută regiuni și orașe",
+        "searchingLocations": "Se caută regiuni și orașe...",
+        "suggested": "Sugerate",
+        "backToMarket": "Înapoi la piață"
+      },
+      "errors": {
+        "createProjectFirst": "Creează proiectul înainte de a adăuga piețe."
+      },
+      "maximum": "Maximum {count, plural, one {# piață selectată} few {# piețe selectate} other {# de piețe selectate}}.",
+      "remove": "Elimină {market} / {language}",
+      "title": "Piețe"
+    },
+    "page": {
+      "description": "Câțiva pași rapizi pentru a începe monitorizarea site-ului tău.",
+      "title": "Configurează-ți proiectul",
+      "backToProjects": "Înapoi la proiecte"
+    },
+    "projectOptions": {
+      "importError": "Importul de proiect nu a putut fi deschis.",
+      "openingImport": "Se deschide importul...",
+      "restoreProject": "Restaurează proiectul",
+      "restoreProjectTooltip": "Importă un pachet de proiect din altă instanță bisibility. Vom crea un proiect local și îi vom restabili datele. Credențialele furnizorilor și cheile API nu sunt incluse.",
+      "sampleProject": "Încarcă proiect de probă",
+      "sampleHelp": "Încarcă un proiect de probă temporar și sare peste restul configurării.",
+      "moreOptions": "Mai multe"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "link de afiliere",
+        "balance": "Sold: {balance, number}",
+        "dataforseo": {
+          "capability": "Asigură și cercetarea cuvintelor-cheie și dificultatea lor.",
+          "costCaption": "Plătești per verificare - de la ~$0,004 până la ~$0,008",
+          "costDetail": "Facturat în USD la adâncimea configurată - de la aproximativ $0,004 până la $0,008 la Top 10 și de la aproximativ $0,022 până la $0,044 la Top 100, deoarece o verificare care pare alterată este citită încă o dată. Un proiect poate dezactiva rezultatele restaurate din setări, pentru o singură pagină per verificare. Conturile noi primesc un credit de încercare de $1; reîncărcările pornesc de la $50 și nu reprezintă un abonament lunar.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Obține date de autentificare pentru API",
+        "group": "Furnizor SERP",
+        "label": "Alege furnizorul",
+        "notice": "Conexiunile se salvează per furnizor - comutarea nu deconectează.",
+        "serpapi": {
+          "capability": "Doar verificări de poziții.",
+          "costCaption": "Bazat pe planuri - cotă lunară de căutări, 250 de căutări/lună gratuit",
+          "costDetail": "Planurile includ căutări lunare, iar planul gratuit include 250. O verificare Top-N folosește cel mult o căutare la 10 rezultate, adesea mai puține dacă găsește rapid o potrivire.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Conectat",
+          "dirty": "Modificări nesalvate",
+          "failed": "Testul a eșuat",
+          "idle": "Neconectat",
+          "tested": "Verificat"
+        },
+        "tooltip": "Pozițiile live vin de la un furnizor de date compatibil. Alege cum îl folosești în „Furnizori”. Poți adăuga întâi cuvintele-cheie și să alegi sursa mai târziu."
+      },
+      "credentials": {
+        "connected": "{provider} conectat",
+        "fields": {
+          "apiKey": "Cheie API",
+          "apiLogin": "Login API",
+          "apiPassword": "Parolă API",
+          "apiPasswordDescription": "Folosește parola API, nu parola contului.",
+          "apiPasswordPlaceholder": "Parolă API",
+          "apiKeyPlaceholder": "Cheia ta privată API",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Salvat și criptat. Lasă gol pentru a păstra valoarea curentă sau introdu una nouă pentru a o înlocui.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Lasă necompletate câmpurile pentru datele de autentificare ca să păstrezi conexiunea salvată.",
+        "save": "Salvează conexiunea",
+        "saveHint": "Testează datele de autentificare și salvează.",
+        "test": "Testează conexiunea",
+        "failed": "Testul conexiunii a eșuat. Verifică datele de autentificare și încearcă din nou.",
+        "title": "Credențiale API",
+        "verified": "{provider} verificat"
+      },
+      "errors": {
+        "costPrecision": "Folosește maximum 4 zecimale.",
+        "credentialTooLong": "Credențialele trebuie să aibă cel mult {maximum, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+        "loginRequired": "Introdu loginul API.",
+        "save": "Conexiunea la furnizor nu a putut fi salvată. Încearcă din nou.",
+        "saveBeforeContinue": "Salvează un furnizor înainte de a continua.",
+        "secretRequired": "Introdu parola API.",
+        "test": "Conexiunea la furnizor nu a putut fi testată. Încearcă din nou.",
+        "testBeforeConnect": "Testează {provider} înainte de a-l conecta."
+      },
+      "modal": {
+        "cancel": "Anulează",
+        "save": "Salvează conexiunea",
+        "title": "Conectează un furnizor"
+      },
+      "searchConsole": {
+        "label": "Search Console · Opțional",
+        "tooltip": "Search Console arată interogările pentru care site-ul tău are deja poziții. Import gratuit pentru sugestii de cuvinte-cheie; nu poate verifica pozițiile."
+      },
+      "title": "Date de poziții",
+      "skip": "Omite conectarea furnizorului și adaugă cuvintele-cheie în pauză",
+      "skipLabel": "Omite deocamdată",
+      "video": {
+        "dataforseo": {
+          "description": "Creează un cont, găsește-ți datele de autentificare API și verifică-ți contul.",
+          "title": "Configurare cont DataForSEO"
+        },
+        "serpapi": {
+          "description": "Creează un cont și găsește-ți cheia API.",
+          "title": "Configurare cont SerpApi"
+        },
+        "watch": "Vezi ghidul de configurare"
+      },
+      "description": "Alege cum rulezi verificările de poziții. Poți schimba asta mai târziu din „Furnizori”."
+    },
+    "residency": {
+      "message": "Datele tale sunt stocate și procesate în {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Schimbă proprietatea",
+        "connect": "Conectează",
+        "connecting": "Se conectează...",
+        "loading": "Se încarcă proprietățile...",
+        "otherAccount": "Folosește alt cont",
+        "select": "Selectează proprietatea",
+        "useSelected": "Folosește proprietatea selectată"
+      },
+      "description": "Gratuit - importă interogări reale, clicuri și impresii. Nu ai nevoie de cheie API.",
+      "drawer": {
+        "description": "Alege o proprietate returnată de contul tău Google conectat.",
+        "noProperties": "Acest cont nu are proprietăți Search Console verificate. Verifică una sau conectează un alt cont Google.",
+        "property": "Proprietate Search Console",
+        "title": "Selectează o proprietate Search Console"
+      },
+      "errors": {
+        "connectionFailed": "Conectarea la Search Console a eșuat.",
+        "propertiesLoad": "Proprietățile nu au putut fi încărcate. Încearcă din nou sau reconectează contul.",
+        "reconnect": "Reconectează contul Google pentru a-i schimba proprietatea.",
+        "selectionUnavailable": "Selectarea proprietății nu este disponibilă."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "pentru a vedea cum să le creezi.",
+        "before": "OAuth pentru Search Console nu este configurat pe această instanță. Setează",
+        "guide": "ghidul de configurare",
+        "guideBefore": "Vezi",
+        "message": "OAuth pentru Search Console nu este configurat pe această instanță. Setează <clientId>GOOGLE_CLIENT_ID</clientId> și <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Vezi <guide>ghidul de configurare</guide> pentru a vedea cum să le creezi."
+      },
+      "status": {
+        "connected": "Conectat",
+        "ready": "Gata de conectare"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Ruleaz-o și deschide-ți dashboardul",
+        "title": "Prima verificare"
+      },
+      "keywords": {
+        "description": "Cuvinte-cheie și setări implicite de monitorizare",
+        "title": "Cuvinte-cheie"
+      },
+      "provider": {
+        "description": "Verificări de poziții și insights de căutare",
+        "title": "Date de poziții"
+      },
+      "website": {
+        "description": "Nume și domeniu",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Verifică domeniul",
+        "description": "Opțional - deblochează verificarea gratuită"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, finalizat",
+      "steps": "Pași de onboarding",
+      "progress": "Progres onboarding",
+      "stepCount": "Pasul {currentStep, number} din {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Configurare",
+      "watchProviderSetup": "Vezi configurarea furnizorului",
+      "watchSetup": "Vezi videoclipul de configurare"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, mobil",
+      "depth": "Adâncime SERP",
+      "depthHelp": "Verifică rezultatele din Top {depth, number}. Pozițiile dincolo de această adâncime sunt raportate ca negăsite și nu declanșează alerte. {visibilityDepth, plural, =0 {} other {Alege Top # sau mai adânc pentru a actualiza Vizibilitatea.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Se aplică acestor cuvinte-cheie. Poți schimba fiecare cuvânt-cheie mai târziu.",
+      "devices": "Dispozitive",
+      "frequency": "Frecvență",
+      "moreChecks": "Mai multe locații sau dispozitive generează mai multe verificări la furnizor.",
+      "title": "Setări implicite de monitorizare",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Se verifică site-ul...",
+      "description": "Introdu site-ul pe care vrei să-l monitorizezi.",
+      "errors": {
+        "projectLimit": "Acest cont este limitat la {limit, plural, one {# proiect} few {# proiecte} other {# de proiecte}}. Șterge un proiect înainte de a crea altul.",
+        "invalid": "Introdu un site precum example.com.",
+        "required": "Introdu site-ul tău.",
+        "tooLong": "Introdu un URL de site mai scurt.",
+        "updateUnavailable": "Modificările site-ului nu sunt disponibile. Încearcă din nou."
+      },
+      "label": "Site-ul tău",
+      "matchingHint": "www și orice subdomeniu al domeniului tău sunt considerate ale tale - potrivirea este momentan fixă, iar controlul pe domenii și căi este planificat pentru viitor.",
+      "placeholder": "https://example.com",
+      "projectName": "Numele proiectului: {name}",
+      "projectNameFallback": "Vom folosi site-ul ca nume al proiectului.",
+      "saving": "Se salvează proiectul...",
+      "trackingStarted": "Se monitorizează {domain} din {date}",
+      "trackingStartedDescription": "Acest site are verificări de poziții. Pentru a monitoriza un alt site, creează un proiect nou.",
+      "title": "Website",
+      "freeCheckHint": "Confirmă deținerea domeniului în pasul următor pentru a debloca 1 verificare gratuită pentru până la 25 de cuvinte cheie (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Confirmă deținerea domeniului",
+      "optionalBadge": "Opțional",
+      "description": "Confirmă că deții acest site pentru a debloca 1 verificare gratuită a pozițiilor pentru până la 25 de cuvinte cheie (0 USD, pagina 1). Poți verifica și mai târziu în setările proiectului.",
+      "verifiedBanner": "Domeniu verificat - verificarea gratuită pentru până la 25 de cuvinte cheie (0 USD) este deblocată. Continuă pentru a adăuga cuvinte cheie.",
+      "gscTitle": "Cel mai rapid: Google Search Console",
+      "gscDescription": "Verificare cu 1 clic dacă contul tău Google gestionează deja această proprietate, plus sugestii de căutări în pasul următor.",
+      "dnsTitle": "Sau verifică printr-o înregistrare DNS TXT",
+      "dnsDescription": "Adaugă o înregistrare TXT la furnizorul tău DNS și verifică aici.",
+      "haveOwnKey": "Ai propria cheie API SERP?",
+      "connectOwnKey": "Conectează cheia API",
+      "skipForNow": "Omite momentan",
+      "backToVerifyPrompt": "Preferi mai întâi verificarea gratuită pentru până la 25 de cuvinte cheie (0 USD)?",
+      "backToVerify": "Verifică domeniul",
+      "freeCheckBadge": "1 verificare gratuită · până la 25 de cuvinte cheie · 0 USD",
+      "gscBadge": "Cel mai rapid",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Creează un proiect",
+      "description": "Introdu adresa site-ului tău — poți configura tot restul mai târziu în aplicație.",
+      "submit": "Creează proiectul",
+      "freeCheckNote": "După creare, confirmă domeniul în Primii pași pentru a debloca 1 verificare gratuită pentru până la 25 de cuvinte cheie (0 USD)."
+    }
+  }
+}

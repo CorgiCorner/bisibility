@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "संसाधन",
+    "projects": "प्रोजेक्ट",
+    "scheduledKeywords": "शेड्यूल किए गए कीवर्ड",
+    "scheduleFrequencies": "शेड्यूल फ़्रीक्वेंसी",
+    "trackedPrompts": "ट्रैक किए गए प्रॉम्प्ट",
+    "promptSchedules": "प्रॉम्प्ट शेड्यूल फ़्रीक्वेंसी",
+    "competitorsPerProject": "प्रति प्रोजेक्ट प्रतिस्पर्धी",
+    "alertRulesAndWebhooks": "अलर्ट नियम और वेबहुक",
+    "usage": "{limit} में से {used} उपयोग किए गए। अनुरोधित: {requested}।",
+    "crawlPagesPerCrawl": "प्रति क्रॉल पेज",
+    "concurrentCrawls": "एक साथ चलने वाले क्रॉल",
+    "teamMembers": "टीम सदस्य"
+  }
+}

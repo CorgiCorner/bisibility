@@ -278,6 +278,7 @@ export function AddKeywordDrawer({
           csvParseError={csvParseError}
           domain={domain}
           errors={errors}
+          existingKeywords={existingKeywords}
           onAppendTag={appendTag}
           onCsvReviewEdit={() => setCsvReviewOpen(false)}
           onCsvTextChange={handleCsvTextChange}

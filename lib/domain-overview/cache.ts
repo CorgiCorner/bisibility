@@ -74,6 +74,8 @@ export function withDomainOverviewCache<T>(input: {
   fresh?: boolean;
   key: string;
   load: () => Promise<T>;
+  persist?: boolean;
+  read?: () => Promise<T | null | undefined>;
 }) {
   return withProviderLookupCache({ ...input, ttlSeconds: domainOverviewCacheTtlSeconds() });
 }

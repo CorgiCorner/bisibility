@@ -107,7 +107,7 @@ export function DataSourcePanel({ checkHealth, health }: Readonly<DataSourcePane
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <SectionTitle>{t("title")}</SectionTitle>
-          <span>{t("description")}</span>
+          <span className="mt-0.5 block text-[11px] text-fg-muted">{t("description")}</span>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           {checkHealth?.budget.exhausted ? (

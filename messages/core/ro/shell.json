@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Acțiuni",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Adaugă cuvânt-cheie",
+        "exportKeywords": "Rank Tracker: Exportă cuvinte-cheie",
+        "importCsv": "Rank Tracker: Importă CSV",
+        "signOut": "Deconectează-te",
+        "toggleTheme": "Comută tema",
+        "newProject": "New project"
+      },
+      "close": "închide",
+      "closeAriaLabel": "Închide paleta de comenzi",
+      "dialogAriaLabel": "Paleta de comenzi",
+      "groups": {
+        "keywords": "Cuvinte-cheie",
+        "markets": "Piețe",
+        "navigate": "Navigare",
+        "onThisPage": "Pe această pagină",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Cont",
+        "downloadFile": "Descarcă fișierul",
+        "goTo": "Mergi la",
+        "keyword": "Cuvânt-cheie",
+        "market": "Piață",
+        "newKeyword": "Cuvânt-cheie nou",
+        "theme": "Temă",
+        "uploadFile": "Încarcă fișierul",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} în {market}",
+      "navigation": {
+        "docs": "Documentație și self-hosting"
+      },
+      "noMatches": "Nicio potrivire",
+      "open": "deschide",
+      "placeholder": "Caută cuvinte-cheie, vizualizări și acțiuni...",
+      "search": "Caută",
+      "searchTooltip": "Caută ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Restrânge bara laterală",
+      "expandSidebar": "Extinde bara laterală",
+      "badges": {
+        "experimental": "Experimental",
+        "new": "nou"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Monitorizează pozițiile, verifică starea site-ului și cercetează cuvinte-cheie, site-uri și backlink-uri."
+        },
+        "ai": {
+          "label": "Vizibilitate AI",
+          "tag": "AI",
+          "tooltip": "Monitorizează vizibilitatea brandului în răspunsurile AI."
+        },
+        "reports": {
+          "label": "Date și rapoarte",
+          "tag": "DATE",
+          "tooltip": "Consultă datele de căutare conectate și rapoartele salvate."
+        },
+        "project": {
+          "label": "Proiect",
+          "tag": "PROIECT",
+          "tooltip": "Configurarea proiectului și operațiuni partajate."
+        }
+      },
+      "items": {
+        "alerts": "Alerte",
+        "backlinks": "Backlinks",
+        "competitors": "Competitori",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Instalare",
+        "integrations": "Furnizori",
+        "keywordResearch": "Cercetare cuvinte-cheie",
+        "markets": "Piețe",
+        "rankTracker": "Rank Tracker",
+        "runs": "Rulări",
+        "schedules": "Programări",
+        "usage": "Utilizare",
+        "pages": "Pagini",
+        "searchConsole": "Search Console",
+        "annotations": "Adnotări",
+        "settings": "Setări",
+        "aiVisibility": "Vizibilitate brand",
+        "promptResearch": "Cercetare prompt-uri",
+        "promptExplorer": "Playground de modele",
+        "siteAudit": "Site Audit",
+        "projectContext": "Context de proiect",
+        "agentReports": "Rapoarte",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Playground SERP"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "căutare ai",
+          "promptTracker": "monitorizare prompt-uri",
+          "promptResearch": "cercetare prompt-uri",
+          "brandVisibility": "vizibilitate brand"
+        },
+        "modelPlayground": {
+          "promptPlayground": "playground de prompt-uri",
+          "compareModels": "compară modele",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "rapoarte de agenți"
+        }
+      },
+      "menu": "Meniu"
+    },
+    "notifications": {
+      "empty": "Nicio notificare",
+      "markAllRead": "Marchează totul ca citit",
+      "markReadError": "Notificările nu au putut fi marcate ca citite. Te rugăm să încerci din nou.",
+      "title": "Notificări",
+      "incident": {
+        "title": "Verificarea dovezilor furnizorului",
+        "resolved": "Verificarea dovezilor furnizorului a fost finalizată.",
+        "noRepeat": "Nu am reîncercat automat aceste verificări.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# rezultat în verificare} few {# rezultate în verificare} other {# de rezultate în verificare}}",
+        "resultRecoveredCount": "{count, plural, one {# rezultat recuperat} few {# rezultate recuperate} other {# de rezultate recuperate}}",
+        "resultPartialCount": "{count, plural, one {# rezultat parțial} few {# rezultate parțiale} other {# de rezultate parțiale}}",
+        "resultProviderErrorCount": "{count, plural, one {# eroare de furnizor} few {# erori de furnizor} other {# de erori de furnizor}}",
+        "resultMissingCount": "{count, plural, one {# rezultat lipsă} few {# rezultate lipsă} other {# de rezultate lipsă}}",
+        "costMeasuredCount": "{count, plural, one {cost măsurat pentru # verificare} few {cost măsurat pentru # verificări} other {cost măsurat pentru # de verificări}}",
+        "costUnknownCount": "{count, plural, one {cost necunoscut pentru # verificare} few {cost necunoscut pentru # verificări} other {cost necunoscut pentru # de verificări}}",
+        "costUnderReviewCount": "{count, plural, one {cost în analiză pentru # verificare} few {cost în analiză pentru # verificări} other {cost în analiză pentru # de verificări}}",
+        "costConflictCount": "{count, plural, one {conflict de cost pentru # verificare} few {conflicte de cost pentru # verificări} other {conflicte de cost pentru # de verificări}}"
+      },
+      "summary": {
+        "manualTitle": "Rezumatul verificării manuale",
+        "scheduledTitle": "Verificări programate: {window} UTC",
+        "down": "{count, plural, one {# în scădere} few {# în scădere} other {# în scădere}}",
+        "up": "{count, plural, one {# în creștere} few {# în creștere} other {# în creștere}}",
+        "failed": "{count, plural, one {# eșuat} few {# eșuate} other {# eșuate}}",
+        "under_review": "{count, plural, one {# în verificare} few {# în verificare} other {# în verificare}}",
+        "unchanged": "{count, plural, one {# neschimbat} few {# neschimbate} other {# neschimbate}}",
+        "new": "{count, plural, one {# nou} few {# noi} other {# noi}}",
+        "linkedIncidents": "{count, plural, one {# incident asociat} few {# incidente asociate} other {# de incidente asociate}}",
+        "clientScheduledTitle": "Verificări programate: {window} ({timeZone})",
+        "viewRuns": "Vezi rulările",
+        "viewIncident": "Vezi incidentul"
+      },
+      "openIncidents": "Incidente deschise",
+      "allNotifications": "Toate notificările",
+      "filterError": "Incidentele deschise nu au putut fi încărcate.",
+      "allTab": "Toate",
+      "incidentsTab": "Incidente",
+      "accountBlock": {
+        "title": "Conexiunea {provider} este în pauză",
+        "body": "Verifică contul furnizorului în „Furnizori”. Programarea existentă este salvată.",
+        "resolvedTitle": "Contul {provider} a fost verificat",
+        "resolvedBody": "Verificările viitoare pot folosi această conexiune, cu condiția să nu existe alte blocaje de decontare. Verificările ratate nu se reîncearcă automat.",
+        "billing": "Verifică plata contului furnizorului sau capacitatea disponibilă în „Furnizori”.",
+        "credentials": "Cere unui proprietar de proiect să actualizeze datele de autentificare ale furnizorului în „Furnizori”.",
+        "restricted": "Verifică permisiunile contului furnizorului în „Furnizori”."
+      }
+    },
+    "operations": {
+      "actionError": "Operațiunea nu a putut fi actualizată. Reîmprospătează și încearcă din nou.",
+      "activity": "Activitate",
+      "closeActivity": "Închide activitatea",
+      "gsc": {
+        "states": {
+          "completed": "Finalizat",
+          "delayed": "Întârziat",
+          "failed": "Eșuat",
+          "importing": "Se importă",
+          "paused": "În pauză",
+          "queued": "În coadă",
+          "reconnectRequired": "Reconectare necesară",
+          "statusUnavailable": "Stare indisponibilă",
+          "waitingForData": "Se așteaptă datele",
+          "waitingForGoogle": "Se așteaptă Google"
+        },
+        "title": "Import din Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Costul furnizorului raportat luna aceasta (UTC): {spent}. Limita bugetului lunar al proiectului: {cap}. Verifică utilizarea pentru limitele curente și eventualele decontări nerezolvate.",
+          "budgetWithoutAmounts": "Utilizarea trebuie verificată. Verifică bugetul și decontările nerezolvate înainte de a încerca din nou.",
+          "keywordArchived": "Acest cuvânt-cheie a fost arhivat înainte de începerea verificării, deci a fost oprit înainte de a genera costuri.",
+          "marketInactive": "Piața acestui cuvânt-cheie este în pauză, deci verificarea a fost oprită înainte de a genera costuri.",
+          "noProvider": "Pentru a porni această rulare, verifică în „Furnizori” sursa de date selectată.",
+          "providerUnavailable": "Furnizorul nu este momentan accesibil. Rularea pornește singură după reconectare.",
+          "waiting": "Această rulare așteaptă să pornească. Va continua automat când va fi posibil.",
+          "workerCloud": "Workerul din fundal nu este momentan accesibil. Rularea pornește singură după reconectare.",
+          "workerSelfHost": "Workerul din fundal nu rulează. Repornește-l și rularea pornește singură."
+        },
+        "keywordCount": "{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+        "scope": "{keywords} după {selection}",
+        "selectionKinds": {
+          "all": "toate cuvintele-cheie urmărite",
+          "filter": "filtru",
+          "legacy_schedule": "programare",
+          "rerun": "selecția pentru rerulare",
+          "retry_failed": "țintele eșuate",
+          "scheduled_due": "elementele programate la termen",
+          "selected": "cuvintele-cheie selectate",
+          "single": "un cuvânt-cheie"
+        },
+        "targetUnit": "{count, plural, one {țintă} few {ținte} other {de ținte}}",
+        "titles": {
+          "api": "Rulare API",
+          "manual": "Rulare manuală",
+          "retry": "Rulare de reîncercare",
+          "scheduled": "Rulare programată"
+        }
+      },
+      "emptyDescription": "Nu există nicio verificare de poziții și niciun import în curs. Verificările de poziții finalizate rămân înregistrate în „Rulări”, iar importurile în „Search Console”.",
+      "emptyTitle": "Nimic în curs de rulare",
+      "pillAria": "{count, plural, =0 {Nicio operațiune} one {# operațiune {state}, deschide activitatea} few {# operațiuni {state}, deschide activitatea} other {# de operațiuni {state}, deschide activitatea}}",
+      "pillTitle": "{count, plural, =0 {Nicio operațiune} one {# operațiune {state}} few {# operațiuni {state}} other {# de operațiuni {state}}}",
+      "runs": "Rulări",
+      "stale": "Actualizările în timp real sunt indisponibile. Se afișează ultimele operațiuni cunoscute.",
+      "states": {
+        "blocked": "cu blocaj",
+        "failed": "cu eșec",
+        "running": "în curs",
+        "waiting": "în așteptare"
+      },
+      "viewAll": "Vezi toate rulările",
+      "recent": {
+        "title": "Rulări recente",
+        "pill": "recent",
+        "dismiss": "Ascunde",
+        "counts": "{completed, plural, one {# finalizat} few {# finalizate} other {# finalizate}} · {up, plural, one {# în creștere} few {# în creștere} other {# în creștere}} · {down, plural, one {# în scădere} few {# în scădere} other {# în scădere}} · {failed, plural, one {# eșuat} few {# eșuate} other {# eșuate}}",
+        "underReview": "{count, number} în verificare",
+        "incident": "Vezi incidentul",
+        "outcomes": {
+          "succeeded": "Finalizat",
+          "partial": "Parțial finalizat",
+          "failed": "Eșuat",
+          "deferred": "Amânat",
+          "unconfirmed": "Neconfirmat"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Trial",
+      "trialDaysShort": "{days, plural, one {Trial · # zi} few {Trial · # zile} other {Trial · # de zile}}",
+      "trialDays": "{days, plural, one {Trial · # zi rămasă} few {Trial · # zile rămase} other {Trial · # de zile rămase}}",
+      "free": "Free",
+      "freeTitle": "Planul Free. Configurarea ta este salvată și nu rulează nicio verificare. Activează un plan cu plată pentru a le rula."
+    },
+    "userMenu": {
+      "accountMenu": "Meniu cont",
+      "accountSettings": "Setări cont",
+      "discord": "Discord",
+      "docs": "Documentație și self-hosting",
+      "feedback": "Trimite feedback",
+      "homepage": "Pagina principală",
+      "github": "GitHub",
+      "roleInProject": "{role} în {project}",
+      "roles": {
+        "admin": "Administrator",
+        "auditor": "Auditor",
+        "member": "Membru",
+        "owner": "Proprietar",
+        "viewer": "Vizualizator"
+      },
+      "signOut": "Deconectează-te",
+      "signOutError": "Deconectarea nu a reușit. Te rugăm să încerci din nou.",
+      "fallbackName": "Contul tău",
+      "opensInNewTab": "{label} (se deschide într-o filă nouă)",
+      "activity": "Activitate și insigne"
+    },
+    "market": {
+      "add": "Adaugă piață",
+      "all": "Toate piețele active",
+      "count": "{count, plural, =0 {gol} one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+      "dialog": "Schimbă piața",
+      "empty": "Adaugă prima piață pentru a alege unde și în ce limbă să monitorizezi cuvinte-cheie.",
+      "find": "Caută piața",
+      "findPlaceholder": "Caută piața...",
+      "list": "Piețe",
+      "noMatches": "Nicio piață nu corespunde.",
+      "noMarkets": "Nicio piață",
+      "paused": "În pauză"
+    },
+    "header": {
+      "toolbar": "Controale antet",
+      "changeContext": "Schimbă contextul",
+      "copyRunId": "Copiază ID-ul rulării",
+      "gettingStartedProgress": "Pregătește-ți contul: {settled} din {total, plural, one {# pas} few {# pași} other {# de pași}} finalizați",
+      "noMarkets": "Nicio piață",
+      "subtitles": {
+        "account": "Gestionează utilizatorul tău bisibility, separat de setările proiectului.",
+        "alerts": "Primești notificări când se schimbă pozițiile.",
+        "audit": "Verifică schimbările proiectului și evenimentele de securitate.",
+        "backlinks": "Vezi cine trimite linkuri către un site, ce s-a schimbat și costul înainte de fiecare rulare.",
+        "competitors": "Compară competitorii pe cuvintele-cheie urmărite.",
+        "docs": "Instalează, configurează și rulează bisibility în regim self-hosting.",
+        "domainOverview": "Analizează vizibilitatea organică estimată pentru orice domeniu.",
+        "gettingStartedComplete": "Gata. Tot ce urmează este opțional.",
+        "gettingStartedIncomplete": "Patru pași până la primele tale poziții.",
+        "integrations": "Conectează furnizori de date și surse de analytics.",
+        "install": "Lasă agentul tău AI, editorul sau scripturile să folosească aceleași date pe care le vezi aici.",
+        "importFromAnotherInstance": "Mută date în acest proiect cu un token de migrare unic.",
+        "instanceAdministration": "Creștere, consum și administrarea conturilor.",
+        "instanceAdministrationAudit": "Activitatea și rezultatele administratorului de instanță.",
+        "instanceAdministrationOverview": "Starea workerului și diagnosticare pentru operatori.",
+        "keywordResearch": "Găsește expresii care merită urmărite, cu costul vizibil înainte de fiecare căutare.",
+        "markets": "Gestionează locațiile, valorile implicite pentru cuvinte-cheie și ciclul de viață al piețelor.",
+        "preferences": "Temă și setări implicite personale.",
+        "runs": "Verificări de poziții, Prompt Tracker și importuri din Search Console pentru acest proiect.",
+        "pages": "URL-urile cunoscute ale proiectului, câte un rând fiecare.",
+        "searchConsole": "Ce a raportat Google, ce a reținut și ce rămâne la tine.",
+        "security": "Parolă, sesiuni și protecția contului.",
+        "timeline": "Notele tale plus actualizări Google, deploy-uri, schimbări de conținut și sitemap.",
+        "annotations": "Notele tale plus actualizări Google, deploy-uri, schimbări de conținut și sitemap.",
+        "aiVisibility": "Mențiuni de brand și citate din observațiile disponibile ale furnizorilor.",
+        "promptResearch": "Găsește întrebările din setul de date pe care oamenii le pun AI-ului despre piața ta și site-urile citate în răspunsuri.",
+        "promptExplorer": "O întrebare, mai multe modele. Compară pe cine numesc și ce pagini citează.",
+        "siteAudit": "Rulează crawl pe site-ul proiectului și analizează problemele pe URL.",
+        "projectContext": "Afacere, audiență, produse și obiective pentru agenții tăi.",
+        "agentReports": "Analize salvate și partajate cu membrii acestui proiect.",
+        "aiTracking": "Monitorizează în timp răspunsurile AI, mențiunile de brand și sursele citate."
+      },
+      "titles": {
+        "account": "Setări cont",
+        "alerts": "Alerte",
+        "audit": "Jurnal de audit",
+        "backlinks": "Backlinks",
+        "competitors": "Competitori",
+        "dashboard": "Dashboard",
+        "docs": "Documentație",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Pregătește-ți contul",
+        "integrations": "Furnizori",
+        "install": "Instalare",
+        "importFromAnotherInstance": "Import din altă instanță",
+        "instanceAdministration": "Administrare instanță",
+        "keywordDetails": "Detalii cuvânt-cheie",
+        "keywordResearch": "Cercetare cuvinte-cheie",
+        "markets": "Piețe",
+        "overview": "Prezentare generală",
+        "preferences": "Preferințe",
+        "rankTracker": "Rank Tracker",
+        "run": "Rulare",
+        "runs": "Rulări",
+        "schedules": "Programări",
+        "usage": "Utilizare",
+        "pages": "Pagini",
+        "searchConsole": "Search Console",
+        "security": "Securitate",
+        "settings": "Setări",
+        "timeline": "Adnotări",
+        "annotations": "Adnotări",
+        "aiVisibility": "Vizibilitate brand",
+        "promptResearch": "Cercetare prompt-uri",
+        "promptExplorer": "Playground de modele",
+        "siteAudit": "Site Audit",
+        "projectContext": "Context de proiect",
+        "agentReports": "Rapoarte",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Playground SERP"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Administrator de instanță",
+        "manualMode": "Administrator de instanță · Mod manual",
+        "schemaDrift": "Administrator de instanță · Deviație de schemă",
+        "workerDifferentQueues": "Administrator de instanță · Worker pe cozi diferite",
+        "workerDown": "Administrator de instanță · Worker oprit",
+        "workerStatusUnknown": "Administrator de instanță · Starea worker-ului necunoscută"
+      },
+      "privacyChoices": "Opțiuni de confidențialitate"
+    },
+    "workspace": {
+      "create": "Creează proiect",
+      "createDescription": "Colaborează cu alții într-un proiect nou",
+      "empty": "Proiectele create de tine și cele la care te alături apar aici pentru comutarea rapidă între contexte.",
+      "find": "Caută proiectul",
+      "findPlaceholder": "Caută proiectul...",
+      "newProject": "Proiect nou",
+      "noData": "{count, number} în coadă - fără date",
+      "project": "Proiect",
+      "projects": "Proiecte",
+      "sample": "Exemplu",
+      "switch": "Schimbă proiectul",
+      "keywordCount": "{count, plural, =0 {# cuvinte-cheie} one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+      "defaultProject": {
+        "error": "Proiectul implicit nu a putut fi actualizat. Te rugăm să încerci din nou.",
+        "isDefault": "Proiect implicit",
+        "isDefaultDescription": "Selectează pentru a nu mai deschide acest proiect primul.",
+        "label": "Proiect implicit: {name}",
+        "makeDefault": "Setează ca proiect implicit",
+        "makeDefaultDescription": "Se deschide primul când te conectezi."
+      },
+      "limitReached": "Limita de {limit, plural, one {# proiect} few {# proiecte} other {# de proiecte}} a fost atinsă",
+      "limitHelp": "Contul tău poate deține până la {limit, plural, one {# proiect} few {# proiecte} other {# de proiecte}}. Dă clic pentru a contacta suportul și a crește limita, sau șterge un proiect de care nu mai ai nevoie.",
+      "limitSupportMessage": "Salut, aș vrea să îmi măriți limita de proiecte. Contul meu poate deține până la {limit, plural, one {# proiect} few {# proiecte} other {# de proiecte}}.",
+      "allProjects": "Toate proiectele"
+    },
+    "writeMode": {
+      "migrationSettings": "Setări de migrare",
+      "reasons": {
+        "migrated": "Proiect migrat și dezactivat",
+        "migrationHold": "Doar citire în timpul pauzei de migrare"
+      },
+      "migrated": {
+        "detail": "Acest proiect s-a mutat pe altă instanță bisibility. Scrierile și verificările de poziții rămân oprite până îl reactivezi în setări.",
+        "title": "Proiect migrat - dezactivat pe această instanță."
+      },
+      "migrationHold": {
+        "detail": "Citirile funcționează în continuare. Scrierile, importurile, modificările de furnizori și pornirile verificărilor de poziții sunt în pauză. Anulează migrarea în setări pentru a relua scrierile. În secțiunea „Avansat” vezi când blocarea poate fi ridicată automat; workerul orar o ridică la scurt timp după aceea.",
+        "title": "Proiectul este doar pentru citire - migrare în curs."
+      }
+    },
+    "demo": {
+      "createAccount": "Creează-ți contul",
+      "editableOwner": {
+        "message": "Schimbările pe care le faci aici sunt vizibile pentru vizitatorii demo-ului.",
+        "title": "Spațiu de lucru demo."
+      },
+      "editableViewer": {
+        "message": "Răsfoiește datele salvate, doar pentru citire. Schimbările și verificările noi sunt dezactivate."
+      },
+      "legacy": {
+        "message": "Explorează pozițiile salvate. Schimbările și verificările noi sunt dezactivate."
+      },
+      "readOnlyTitle": "Demo doar pentru citire.",
+      "snapshot": "Snapshot: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Anulează",
+      "duration": "De obicei sub un minut",
+      "errors": {
+        "keywordLimit": "Acest pachet poate include până la {limit, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}.",
+        "rankCheckLimit": "Acest pachet poate include până la {limit, plural, one {# verificare de poziții} few {# verificări de poziții} other {# de verificări de poziții}} per cuvânt-cheie.",
+        "unsupportedHistory": "Acest pachet conține istoric care nu poate fi exportat."
+      },
+      "exportError": "Exportul pachetului de import al instanței a eșuat.",
+      "exporting": "Se exportă...",
+      "exportPackage": "Exportă pachetul",
+      "included": "Inclus",
+      "lastExport": {
+        "days": "Ultimul export acum {count, number} z",
+        "hours": "Ultimul export acum {count, number} h",
+        "justNow": "Ultimul export chiar acum",
+        "minutes": "Ultimul export acum {count, number} min",
+        "never": "Nu a fost niciodată exportat",
+        "yesterday": "Ultimul export ieri"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Praguri, ținte și canale de livrare",
+          "label": "Reguli de alertă"
+        },
+        "competitors": {
+          "description": "Domenii urmărite și etichetele lor",
+          "label": "Competitori"
+        },
+        "keywords": {
+          "description": "Nume, etichete și URL-uri țintă",
+          "label": "Cuvinte-cheie și etichete"
+        },
+        "notification_preferences": {
+          "description": "Preferințele de notificare ale proiectului",
+          "label": "Preferințe de notificare"
+        },
+        "projects": {
+          "description": "Nume, domeniu și metadate de import",
+          "label": "Detalii proiect"
+        },
+        "rank_checks": {
+          "description": "Fiecare poziție păstrată și URL-ul clasat",
+          "label": "Istoric poziții"
+        },
+        "saved_views": {
+          "description": "Nume și configurații de filtre pentru proiect",
+          "label": "Vizualizări salvate"
+        }
+      },
+      "subtitle": "O copie completă a proiectului {projectName}, pe care o poți restaura în self-hosting",
+      "success": "Pachetul a fost exportat și descărcat.",
+      "title": "Exportă datele proiectului"
+    },
+    "announcements": {
+      "learnMore": "Află mai multe"
+    },
+    "realtime": {
+      "live": "Live",
+      "reconnecting": "Se reconectează",
+      "connecting": "Se conectează"
+    },
+    "activation": {
+      "action": "Activează un plan"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Înghețat"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Acțiuni proiect",
+        "runCheck": "Rulează verificare…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Acest proiect este înghețat. <verify>Verifică proprietatea site-ului tău</verify> pentru a-l activa.",
+      "quickCheck": {
+        "title": "Rulează verificare",
+        "description": "Alege ce vrei să verifici pentru acest proiect.",
+        "rankCheckTitle": "Verificare poziții",
+        "rankCheckDescription": "{count, plural, one {Verifică # cuvânt cheie urmărit și vezi costul înainte de pornire.} few {Verifică cele # cuvinte cheie urmărite și vezi costul înainte de pornire.} other {Verifică toate cele # de cuvinte cheie urmărite și vezi costul înainte de pornire.}}",
+        "rankCheckEmpty": "Nu există cuvinte cheie urmărite încă. Deschide Rank Tracker pentru a adăuga.",
+        "siteAuditTitle": "Audit site",
+        "siteAuditDescription": "Scanează paginile pentru sănătate tehnică și probleme SEO.",
+        "domainOverviewTitle": "Prezentare domeniu",
+        "domainOverviewDescription": "Inspectează traficul organic, cuvintele cheie și istoricul domeniului.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Verifică Domain Rating, domeniile de referință și profilul de linkuri.",
+        "allKeywordsTitle": "Verifică toate cuvintele cheie ({count})",
+        "sampleProjectNotice": "Proiectele exemplu nu rulează verificări reale. Selectați sau creați propriul proiect pentru a rula verificări live.",
+        "paymentUnavailableError": "Prețurile nu sunt disponibile momentan pentru conexiunea furnizorului acestui proiect. Verificați Furnizori sau încercați din nou.",
+        "activationRequiredError": "Verificați domeniul sau activați planul înainte de a rula verificări live.",
+        "subscriptionRequiredError": "Este necesar un plan plătit pentru a rula această verificare.",
+        "contextLoadError": "Nu s-au putut încărca setările de lansare. Încercați din nou."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

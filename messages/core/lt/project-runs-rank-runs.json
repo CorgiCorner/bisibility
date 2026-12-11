@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Visi vykdymai",
+      "alphabeticalByKeyword": "Abėcėlės tvarka pagal raktinį žodį.",
+      "alphabetical": "Abėcėlės tvarka",
+      "allTargets": "Visi",
+      "api": "API",
+      "archived": "Archyvuoti",
+      "cancel": "Atsisakyti",
+      "cancelling": "Atšaukiama",
+      "cancelRun": "Atšaukti vykdymą",
+      "copyParentRunId": "Kopijuoti pirminio vykdymo ID",
+      "copyRunId": "Kopijuoti vykdymo ID {id}",
+      "cost": "Kaina",
+      "duration": "Trukmė",
+      "emptyDescription": "Vykdymai čia atsiras pradėjus vykdymą rankiniu būdu, pagal grafiką arba per API.",
+      "emptyTitle": "Vykdymų dar nėra",
+      "firstCheck": "Pirma patikra {relative}",
+      "firstCheckIn": "Pirma patikra po",
+      "filterTargets": "Filtruoti objektus",
+      "from": "nuo",
+      "history": "Istorija",
+      "inProgress": "Vykdoma",
+      "keepRun": "Palikti vykdymą",
+      "keyword": "Raktinis žodis",
+      "launchedBy": "Paleido",
+      "loadMore": "Įkelti daugiau",
+      "loadTwentyMore": "Įkelti dar 20",
+      "loadingTargets": "Nepavyko įkelti daugiau taikinių. Bandykite dar kartą.",
+      "manualRun": "Rankinis vykdymas",
+      "manageSchedules": "Valdyti grafikus",
+      "newRunsWhileReading": "{count, plural, few {pradėti # vykdymai, kol skaitėte} many {pradėta # vykdymo, kol skaitėte} one {pradėtas # vykdymas, kol skaitėte} other {pradėta # vykdymų, kol skaitėte}}",
+      "newestFirst": "Naujausi viršuje",
+      "newestFirstActive": "Naujausi viršuje, kol šis vykdymas aktyvus.",
+      "nextCheck": "Kita patikra {relative}",
+      "nextSevenDays": "Artimiausios 7 dienos · artimiausi viršuje",
+      "noScheduledRuns": "Per artimiausias 7 dienas numatytų vykdymų nėra.",
+      "notStarted": "Nepradėtas",
+      "nothingBilled": "mokestis nenuskaičiuotas",
+      "nothingSent": "Nieko neišsiųsta.",
+      "planned": "Suplanuotas",
+      "plannedRun": "Suplanuotas vykdymas",
+      "plannedRunCount": "{count, plural, few {# suplanuoti vykdymai} many {# suplanuoto vykdymo} one {# suplanuotas vykdymas} other {# suplanuotų vykdymų}}",
+      "progress": "Eiga",
+      "progressAria": "Vykdymo eiga: {progress}",
+      "provider": "Tiekėjas",
+      "aTeamMember": "komandos narys",
+      "durationMinutes": "{count, plural, few {# min} many {# min} one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, few {# s} many {# s} one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} few {{minutes, number} min. {seconds, number} s} many {{minutes, number} min. {seconds, number} s} one {{minutes, number} min. {seconds, number} s} other {{minutes, number} min. {seconds, number} s}}} few {# val. {minutes, number} min. {seconds, number} s} many {# val. {minutes, number} min. {seconds, number} s} one {# val. {minutes, number} min. {seconds, number} s} other {# val. {minutes, number} min. {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, few {# raktiniai žodžiai} many {# raktinio žodžio} one {# raktinis žodis} other {# raktinių žodžių}} · {targets, plural, few {# objektai} many {# objekto} one {# objektas} other {# objektų}}",
+      "keywordsSlashTargets": "{keywords, plural, few {# raktiniai žodžiai} many {# raktinio žodžio} one {# raktinis žodis} other {# raktinių žodžių}} / {targets, plural, few {# taikiniai} many {# taikinio} one {# taikinys} other {# taikinių}}",
+      "relative": {
+        "days": "po {count, number} d.",
+        "dueNow": "terminas suėjęs",
+        "hours": "po {count, number} val.",
+        "minutes": "po {count, number} min.",
+        "notScheduled": "Be grafiko",
+        "shortDays": "{count, number} d.",
+        "shortHours": "{count, number} val.",
+        "shortMinutes": "{count, number} min."
+      },
+      "selectionKinds": {
+        "all": "Visi sekami raktiniai žodžiai",
+        "filter": "Filtruoti raktiniai žodžiai",
+        "legacy_schedule": "Grafike numatyti raktiniai žodžiai",
+        "rerun": "Pakartotinio vykdymo atranka",
+        "retry_failed": "Nesėkmingi taikiniai",
+        "scheduled_due": "Suplanuoti grafiko įrašai",
+        "selected": "Pasirinkti raktiniai žodžiai",
+        "single": "Vienas raktinis žodis"
+      },
+      "remaining": "Liko",
+      "retry": "Pakartoti",
+      "retryDeferred": "Pakartoti {count, number} {count, plural, one {atidėtą objektą} few {atidėtus objektus} many {atidėto objekto} other {atidėtų objektų}}",
+      "retryFailed": "Pakartoti {count, number} {count, plural, one {nepavykusį objektą} few {nepavykusius objektus} many {nepavykusio objekto} other {nepavykusių objektų}}",
+      "retryRun": "Pakartoti vykdymą",
+      "retryNow": "Pakartoti dabar",
+      "run": "Vykdymas",
+      "runCount": "{count, plural, few {# vykdymai} many {# vykdymo} one {# vykdymas} other {# vykdymų}}",
+      "runCounters": "Vykdymo skaitikliai",
+      "runInProgress": "Vykdoma",
+      "runNotices": "Vykdymo pranešimai",
+      "runOptions": "Vykdymo parinktys",
+      "runScope": "Vykdymo apimtis",
+      "runTargetFilters": "Filtruoti taikinius",
+      "runTargets": "Šio vykdymo objektai",
+      "runs": "Vykdymai",
+      "runsCouldNotLoad": "Nepavyko įkelti vykdymų. Bandykite dar kartą.",
+      "runsRefreshFailed": "Nepavyko atnaujinti užbaigtų vykdymų. Bandykite dar kartą.",
+      "scheduled": "Pagal grafiką",
+      "scheduleActor": "Grafikas",
+      "scheduledRun": "Vykdymas pagal grafiką",
+      "selection": "Atranka",
+      "show": "Rodyti",
+      "showingMore": "Rodoma {count, number} - yra daugiau",
+      "skipOnce": "Praleisti vieną kartą",
+      "skipped": "Praleista",
+      "startRun": "Vykdyti dabar",
+      "started": "Pradėta",
+      "status": "Būsena",
+      "target": "{count, plural, one {# taikinys} few {# taikiniai} many {# taikinio} other {# taikinių}}",
+      "targets": "{count, plural, one {# taikinys} few {# taikiniai} many {# taikinio} other {# taikinių}}",
+      "targetsInRun": "Šio vykdymo taikiniai",
+      "unavailable": "-",
+      "unknownDate": "nežinoma data",
+      "updateFailed": "Nepavyko atnaujinti vykdymo. Bandykite dar kartą.",
+      "you": "Jūs",
+      "actions": {
+        "editBudget": "Redaguoti biudžetą",
+        "connectionSettings": "Ryšio nustatymai",
+        "workerStatus": "Foninio proceso būsena",
+        "reviewUsage": "Peržiūrėti naudojimą"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Šį mėnesį (UTC) užregistruotos tiekėjo išlaidos: {spent}. Projekto mėnesio biudžeto riba: {cap}. } other {}}Peržiūrėkite naudojimą, kad patikrintumėte dabartinius limitus ir nepatvirtintus apskaitos įrašus.",
+        "budgetReached": "Biudžeto riba pasiekta",
+        "guidance": "Užblokuoto vykdymo paaiškinimas",
+        "keywordArchived": "Raktinis žodis archyvuotas",
+        "keywordArchivedDescription": "Šis raktinis žodis buvo archyvuotas iki patikros pradžios, todėl patikra buvo sustabdyta, kol dar nebuvo jokių išlaidų.",
+        "locationLanguageUnavailable": "Kataloge nesanti kalbos ir vietos pora",
+        "marketInactive": "Rinka neaktyvi",
+        "marketInactiveDescription": "Šio raktinio žodžio rinka pristabdyta, todėl patikra buvo sustabdyta, kol dar nebuvo jokių išlaidų.",
+        "noProvider": "Nėra veikiančio tiekėjo",
+        "noProviderDescription": "Peržiūrėkite pasirinktą duomenų šaltinį skiltyje „Tiekėjai“, kad paleistumėte šį vykdymą.",
+        "providerUnavailable": "Tiekėjas nepasiekiamas",
+        "providerUnavailableDescription": "Šiuo metu tiekėjo nepavyksta pasiekti. Vykdymas prasidės automatiškai, kai ryšys bus atkurtas.",
+        "targetPaused": "Pristabdytas taikinys - tęsis, kai jį vėl paleisite",
+        "waiting": "Laukiama, kol prasidės",
+        "waitingDescription": "Peržiūrėkite, kas neleidžia šiam vykdymui prasidėti.",
+        "workerCloudDescription": "Šiuo metu nepavyksta pasiekti foninio proceso. Vykdymas prasidės automatiškai, kai ryšys bus atkurtas.",
+        "workerSelfHostDescription": "Foninis procesas neveikia. Paleiskite jį iš naujo, ir vykdymas prasidės automatiškai.",
+        "workerWaiting": "Laukiama foninio proceso",
+        "reviewUsage": "Peržiūrėti biudžetą ir naudojimą",
+        "reviewUsageDescription": "Šis vykdymas užblokuotas. Prieš bandydami dar kartą, peržiūrėkite naudojimą ir nepatvirtintus apskaitos įrašus. Mėnesinio limito atnaujinimas gali neišspręsti problemos.",
+        "usageUnconfirmed": "Naudojimą reikia patvirtinti",
+        "usageUnconfirmedDescription": "Ankstesnis naudojimas dar nepatvirtintas. Prieš bandydami dar kartą, peržiūrėkite naudojimą.",
+        "planRequired": "Užblokuota: reikalingas planas",
+        "verifyProvider": "Užblokuota: patvirtinkite tiekėją",
+        "reason": "Užblokuota: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Atšaukimas paveiks tik šį vykdymą. Jis nekeičia grafiko ir nepašalina užbaigtų rezultatų.",
+        "completedKept": "Užbaigti taikiniai ir jų rezultatai išlieka.",
+        "outcome": "Atšaukimo pasekmės",
+        "providerFinishes": "Tiekėjui jau perduoti objektai bus užbaigti ir už juos bus nuskaičiuotas mokestis.",
+        "stateLine": "{count, plural, one {Tiekėjas dar gali būti nebaigęs # objekto patikros.} few {Tiekėjas dar gali būti nebaigęs # objektų patikrų.} many {Tiekėjas dar gali būti nebaigęs # objekto patikros.} other {Tiekėjas dar gali būti nebaigęs # objektų patikrų.}}",
+        "title": "Atšaukti šį vykdymą?",
+        "unsentStop": "Neišsiųsti taikiniai nedelsiant sustabdomi."
+      },
+      "counters": {
+        "cancelledNote": "sustabdyta iki išsiuntimo",
+        "completedNote": "patikros atliktos",
+        "deferredNote": "pakartojimas kitame vykdyme",
+        "failedNote": "pozicija neįrašyta",
+        "notTerminal": "laukia arba vyksta",
+        "skippedBeforeStart": "{count, plural, one {# praleistas iki pradžios} few {# praleisti iki pradžios} many {# praleisto iki pradžios} other {# praleistų iki pradžios}}",
+        "showReviewTargets": "{count, plural, one {Rodyti # tikslą, kurį reikia peržiūrėti} few {Rodyti # tikslus, kuriuos reikia peržiūrėti} many {Rodyti # tikslo, kuriuos reikia peržiūrėti} other {Rodyti # tikslų, kuriuos reikia peržiūrėti}}",
+        "unconfirmedTargets": "{count, plural, one {# nepatvirtintas objektas} few {# nepatvirtinti objektai} many {# nepatvirtinto objekto} other {# nepatvirtintų objektų}}",
+        "checkedRanked": "Patikrinta: {checked, number}, su pozicija: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Biudžeto riba buvo pasiekta dar iki šios patikros įkainojimo.",
+          "label": "Biudžeto riba pasiekta"
+        },
+        "budget_missing": {
+          "detail": "Šiam projektui nesukonfigūruotas mėnesinis biudžetas.",
+          "label": "Nėra biudžeto"
+        },
+        "credentials_unavailable": {
+          "detail": "Tiekėjo prisijungimo duomenys šiai patikrai nepasiekiami.",
+          "label": "Prisijungimo duomenys neprieinami"
+        },
+        "credits_exhausted": {
+          "detail": "Lėšų likutis baigėsi iki šios patikros pradžios.",
+          "label": "Kreditai išeikvoti"
+        },
+        "dispatcher_disabled": {
+          "detail": "Pozicijų patikrų dispečeris šiame diegime išjungtas.",
+          "label": "Dispečeris išjungtas"
+        },
+        "keyword_archived": {
+          "detail": "Raktinis žodis buvo suarchyvuotas iki šios patikros pradžios.",
+          "label": "Raktinis žodis archyvuotas"
+        },
+        "market_inactive": {
+          "detail": "Šio raktinio žodžio rinka nebeaktyvi.",
+          "label": "Rinka neaktyvi"
+        },
+        "migration_hold": {
+          "detail": "Patikros pristabdytos, kol šiam projektui taikomas pristabdymas dėl migracijos.",
+          "label": "Pristabdymas dėl migracijos"
+        },
+        "no_provider": {
+          "detail": "Šiai patikrai nebuvo prieinamas joks tiekėjas.",
+          "label": "Nėra tiekėjo"
+        },
+        "openIntegrations": "Atidaryti skiltį „Tiekėjai“",
+        "primary_provider_not_dataforseo": {
+          "detail": "Suplanuotos eilėje esančios patikros vykdomos tik tada, kai pagrindinis tiekėjas yra DataForSEO.",
+          "label": "Eilės patikroms reikia DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Šis projektas negali atlikti suplanuotų pozicijų patikrų.",
+          "label": "Projektas negali vykdyti patikrų"
+        },
+        "provider_account_blocked": {
+          "detail": "Ši patikra nebuvo išsiųsta, nes tiekėjo paskyrai reikia skirti dėmesio.",
+          "label": "Tiekėjo paskyrai reikia dėmesio"
+        },
+        "project_read_only": {
+          "detail": "Projektas yra tik skaitymo režimu, todėl patikra buvo atidėta.",
+          "label": "Projektas tik skaitymo režimu"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Suplanuotos DataForSEO patikros šiame diegime išjungtos.",
+          "label": "Suplanuotos patikros išjungtos"
+        },
+        "queued_submission_disabled": {
+          "detail": "Eilėje esančių pozicijų patikrų pateikimas esamu planuoklio režimu išjungtas.",
+          "label": "Pateikimas išjungtas"
+        },
+        "quote_unavailable": {
+          "detail": "Tiekėjo kaina buvo nepasiekiama. Per kitą vykdymą vėl bus bandoma patikrinti šį objektą.",
+          "label": "Kaina neprieinama"
+        },
+        "rate_limited": {
+          "detail": "Tiekėjo užklausų limitas atidėjo šią patikrą iki kito vykdymo.",
+          "label": "Viršytas užklausų limitas"
+        },
+        "reviewBudget": "Peržiūrėti biudžetą",
+        "schedule_ineligible": {
+          "detail": "Šio raktinio žodžio grafikas nebeleidžia automatinės patikros.",
+          "label": "Grafikas nėra automatinis"
+        },
+        "unknown": {
+          "detail": "Ši patikra buvo atidėta ir bus pakartota kitame vykdyme.",
+          "label": "Atidėta"
+        },
+        "usage_unconfirmed": {
+          "detail": "Tiekėjo naudojimas nėra visiškai patvirtintas, todėl ši patikra buvo atidėta.",
+          "label": "Naudojimas nepatvirtintas"
+        }
+      },
+      "facts": {
+        "actual": "faktinė",
+        "blockedSince": "Užblokuota nuo",
+        "chosenAtLaunch": "pasirinkta paleidimo metu",
+        "cost": "Kaina",
+        "deferredBeforeProvider": "atidėta nepasirinkus tiekėjo",
+        "elapsed": "Praėjo",
+        "estimated": "Kainos įvertis",
+        "estimate": "įvertis",
+        "estimateWithCost": "įvertis {cost}",
+        "finished": "Baigta {time}",
+        "firstCheck": "Pirma patikra po",
+        "noRateYet": "kainos dar nėra",
+        "notChosen": "nepasirinkta",
+        "notChosenYet": "kol kas nepasirinkta",
+        "notFinished": "Nebaigta",
+        "nothingBilled": "mokestis nenuskaičiuotas",
+        "scheduledOccurrence": "suplanuotas kartas",
+        "selection": "Pasirinkimas",
+        "setWhenPlanned": "nustatoma planuojant",
+        "spreadAcrossDay": "paskirstoma per visą dieną",
+        "spreadAcrossInterval": "paskirstoma per visą intervalą",
+        "spent": "Išleista iki šiol",
+        "started": "Pradėta {time}",
+        "startsAtScheduledTime": "pradedama suplanuotu laiku",
+        "startsIn": "Prasideda po",
+        "startsWithinMinutes": "pradedama per {count, number} min. nuo suplanuoto laiko",
+        "waitingToStart": "Laukiama pradžios",
+        "waitingForWorker": "Laukiama vykdytojo",
+        "executedBy": "Vykdęs tiekėjas"
+      },
+      "filters": {
+        "all": "Visi",
+        "targets": "{count, plural, one {# taikinys} few {# taikiniai} many {# taikinio} other {# taikinių}}"
+      },
+      "notices": {
+        "budgetReached": "Taikiniai pristabdyti, nes biudžetas buvo pasiektas.",
+        "checksRunning": "Vykdomos pozicijų patikros.",
+        "dismiss": "Slėpti",
+        "dismissAria": "Slėpti šį pranešimą",
+        "editBudget": "Redaguoti biudžetą",
+        "failedTargets": "{count, plural, one {Per pastarąsias 24 val. nepavyko patikrinti # objekto.} few {Per pastarąsias 24 val. nepavyko patikrinti # objektų.} many {Per pastarąsias 24 val. nepavyko patikrinti # objekto.} other {Per pastarąsias 24 val. nepavyko patikrinti # objektų.}}",
+        "keywordDetail": "Pozicijų duomenys pasirodys baigus tikrinti vykdomus objektus.",
+        "resume": "Pakeiskite biudžetą, kad sekami objektai vėl būtų tikrinami.",
+        "retry": "Pakartoti",
+        "retryAria": "Pakartoti nepavykusius taikinius",
+        "viewRuns": "Peržiūrėti vykdymus"
+      },
+      "plannedSection": {
+        "budgetReached": "Sekami objektai pristabdyti, nes pasiektas biudžeto limitas.",
+        "editBudget": "Redaguoti biudžetą",
+        "runNow": "Vykdyti dabar",
+        "running": "Vykdoma",
+        "scheduled": "Suplanuota"
+      },
+      "summary": {
+        "matched": "Pradėta {started, number} iš {total, number} pasirinktų taikinių",
+        "processed": "Apdorota {processed, number} iš {total, number} taikinių",
+        "selected": "{count, plural, one {Pasirinktas # taikinys} few {Pasirinkti # taikiniai} many {Pasirinkta # taikinio} other {Pasirinkta # taikinių}}",
+        "skippedBy": "Praleido {name}, {date}",
+        "skippedExplanation": "Praleisti taikiniai niekada nepasiekia tiekėjo ir nieko nekainuoja.",
+        "resultNotConfirmed": "Rezultatas nepatvirtintas",
+        "viewCheckLog": "Peržiūrėti patikros žurnalą",
+        "unconfirmedPosition": "Šioms patikroms neįrašyta jokia patvirtinta pozicija. Norint nustatyti naują poziciją, reikėtų atlikti atskirą patikrą.",
+        "unconfirmedResults": "{count, plural, one {Nepavyko patvirtinti tiekėjo rezultatų (patikrų: #). Patikros nekartotos, kad naudojimas nesidubliuotų.} few {Nepavyko patvirtinti tiekėjo rezultatų (patikrų: #). Patikros nekartotos, kad naudojimas nesidubliuotų.} many {Nepavyko patvirtinti tiekėjo rezultatų (patikrų: #). Patikros nekartotos, kad naudojimas nesidubliuotų.} other {Nepavyko patvirtinti tiekėjo rezultatų (patikrų: #). Patikros nekartotos, kad naudojimas nesidubliuotų.}}"
+      },
+      "table": {
+        "actual": "faktinė",
+        "archived": "Archyvuota",
+        "cost": "Kaina",
+        "device": "Įrenginys",
+        "keyword": "Raktinis žodis",
+        "market": "Rinka",
+        "next": "Kitas",
+        "perRun": "per vykdymą",
+        "position": "Pozicija",
+        "progress": "Eiga",
+        "progressValue": "Objektai: {processed, number} / {total, number}",
+        "run": "Vykdymas",
+        "scheduledBy": "Praleista: {name} · niekada neišsiųsta",
+        "selection": "Pasirinkimas",
+        "started": "Pradėta",
+        "status": "Būsena"
+      },
+      "targetPresentation": {
+        "note": "Pastaba",
+        "providerAuth": "Reikia iš naujo patvirtinti tiekėjo prisijungimo duomenis.",
+        "providerBilling": "Tiekėjo paskyrai reikia lėšų, kad ši patikra galėtų būti atlikta.",
+        "providerRateLimited": "Tiekėjo užklausų limitas laikinai viršytas.",
+        "providerRestricted": "Tiekėjas apribojo šią paskyrą.",
+        "providerTransient": "Tiekėjas laikinai neprieinamas.",
+        "providerUnknown": "Tiekėjui nepavyko atlikti šios patikros.",
+        "skippedBeforeStart": "Praleista prieš pradžią",
+        "sendUnconfirmed": "Nekartojama, kad naudojimas nesidubliuotų.",
+        "stoppedAfterStart": "Sustabdyta po pradžios",
+        "providerCapacityUnavailable": "Šio tiekėjo patikros laikinai neprieinamos. Mokestis nebuvo nuskaičiuotas. Pabandykite vėliau arba prijunkite savo tiekėjo raktus.",
+        "costNotRecorded": "Kaina neužfiksuota",
+        "scheduleChanged": "Grafikas pakeistas. Atšaukta iki pradžios.",
+        "organicDepthNotCovered": "Grąžinti organiniai rezultatai neapėmė reikalaujamo gylio, todėl pozicijos arba jos nebuvimo nustatyti nepavyko.",
+        "waiting": "Laukiama",
+        "notInTop": "Nėra tarp {depth, number} geriausių",
+        "fallback": "{failed} nepavyko ({detail}), užbaigta su {completed}",
+        "coverageUnknown": "Aprėptis nežinoma"
+      },
+      "operations": "Operacijos",
+      "usageNotRecorded": "Neužfiksuota",
+      "estimatedOperations": "įvertis {count}",
+      "needsReview": "Reikia peržiūrėti",
+      "retryReview": {
+        "title": "Atidėtų patikrų peržiūra",
+        "cancel": "Atsisakyti",
+        "confirm": "Pakartoti šias patikras",
+        "warning": "Kiekvienas pakartojimas yra naujas mokamas bandymas ir priklauso nuo dabartinės tiekėjo paskyros būsenos. Jei ryšys užblokuotas, patikros gali būti vėl atidėtos.",
+        "targets": "{count, plural, one {Reikia pakartoti # patikrą} few {Reikia pakartoti # patikras} many {Reikia pakartoti # patikros} other {Reikia pakartoti # patikrų}}",
+        "loadFailed": "Nepavyko įkelti patikrų. Uždarykite šį dialogą ir pabandykite dar kartą.",
+        "desktop": "Kompiuteris",
+        "mobile": "Mobilusis"
+      },
+      "verifyConnection": "Patikrinkite ryšį su {provider}",
+      "connectionVerified": "Ryšys patikrintas. Šios patikros lieka atidėtos. Kitas suplanuotas vykdymas galės naudoti šį ryšį.",
+      "sealedAccountPaused": "Patvirtintas tiekėjas yra pristabdytas. Pradėkite naują vykdymą ir peržiūrėkite atnaujintą kainos įvertį prieš mokėdami už dar vieną bandymą.",
+      "startNewRun": "Pradėti naują vykdymą",
+      "accountBlock": {
+        "provider_billing": "{provider}: neišsiųsta, nes atsiskaitymas ar pajėgumai reikalauja dėmesio.",
+        "provider_auth": "{provider}: neišsiųsta, nes prisijungimo duomenys buvo atmesti.",
+        "provider_account_restricted": "{provider}: neišsiųsta, nes prieiga buvo apribota.",
+        "not_verified": "{provider}: neišsiųsta, nes paskyra nebuvo patvirtinta.",
+        "accounting_review": "{provider}: neišsiųsta, kol laukiama apskaitos peržiūros."
+      },
+      "retryLinks": "Susiję vykdymai",
+      "retryOf": "Vykdymo {id} pakartojimas",
+      "retriedIn": "Pakartota vykdyme {id}"
+    }
+  }
+}

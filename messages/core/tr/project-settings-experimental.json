@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Deneysel modüller",
+    "description": "Bu proje için deneysel bir modülü etkinleştirin. Devre dışı modüller gezinme menüsünde görünmez.",
+    "module": {
+      "competitors": "Rakipler"
+    },
+    "saveError": "Deneysel modüller kaydedilemedi."
+  }
+}

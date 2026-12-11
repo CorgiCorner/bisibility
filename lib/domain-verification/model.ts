@@ -64,3 +64,36 @@ export function nextVerificationState(
   const failures = Math.min(previous.failures + 1, 3);
   return { failures, verifiedAt: failures >= 3 ? null : previous.verifiedAt };
 }
+
+export function matchesSearchProperty(
+  domain: string,
+  property: {
+    propertyKey: string;
+    status: string;
+    permissionLevel: string | null;
+  },
+  host = domain,
+): boolean {
+  if (
+    property.status !== "active" ||
+    !["siteOwner", "siteFullUser"].includes(property.permissionLevel ?? "")
+  )
+    return false;
+  if (property.propertyKey.startsWith("sc-domain:"))
+    return property.propertyKey.slice(10).toLowerCase() === domain;
+  try {
+    const url = new URL(property.propertyKey);
+    return (
+      ["https:", "http:"].includes(url.protocol) &&
+      url.hostname.toLowerCase() === host &&
+      url.pathname === "/" &&
+      !url.port &&
+      !url.username &&
+      !url.password &&
+      !url.search &&
+      !url.hash
+    );
+  } catch {
+    return false;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Aplikacija nije mogla prikazati ovu stranicu. Osvježite ju i pokušajte ponovno.",
+      "retry": "Ponovno učitaj aplikaciju",
+      "title": "Došlo je do pogreške"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Natrag u aplikaciju",
+        "description": "Ovaj zahtjev nije bilo moguće dovršiti. Pokušajte ponovno ili se vratite u aplikaciju dok ova stranica ponovno ne proradi.",
+        "retry": "Pokušaj ponovno",
+        "status": "500 - pogreška poslužitelja",
+        "title": "Pogreška u aplikaciji"
+      },
+      "notFound": {
+        "backToApp": "Natrag u aplikaciju",
+        "description": "Moguće je da je ova stranica premještena ili da nikad nije postojala.",
+        "status": "404 - nije pronađeno",
+        "title": "Ova stranica nije dostupna"
+      }
+    }
+  }
+}

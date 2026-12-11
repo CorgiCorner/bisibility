@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "După ce confirmi",
+      "cancel": "Anulează",
+      "competitorHistory": "Rezultatele vechi ale competitorilor rămân legate de vechiul domeniu; cele noi compară cu cel nou.",
+      "confirmationFirst": "Lasă câmpul de confirmare gol pentru a seta primul domeniu",
+      "confirmationFirstError": "Lasă câmpul de confirmare gol pentru a seta primul domeniu al acestui proiect.",
+      "confirmationMustMatch": "Confirmarea trebuie să coincidă cu {domain}.",
+      "confirmationWithDomain": "Tastează {domain} pentru a confirma",
+      "confirm": "Confirmă schimbarea domeniului",
+      "confirming": "Se confirmă",
+      "description": "Schimbă domeniul urmărit de acest proiect în verificările noi.",
+      "error": "Domeniul nu a putut fi schimbat.",
+      "futureChecks": "Verificările trecute rămân neschimbate. Cele noi folosesc noul domeniu și subdomeniile lui.",
+      "newDomain": "Domeniu nou",
+      "title": "Confirmă un nou domeniu al proiectului",
+      "recommendNewProjectTitle": "Cel mai potrivit pentru proiecte fără date",
+      "recommendNewProjectBody": "Dacă proiectul are deja istoric, creează un proiect nou ca să nu amesteci datele domeniului vechi și nou.",
+      "createNewProject": "Creează un proiect nou",
+      "learnMoreDocs": "Cum afectează schimbarea domeniului istoricul"
+    },
+    "projectDetails": {
+      "changeDomain": "Schimbă domeniul",
+      "copyProjectId": "Copiază ID-ul proiectului",
+      "description": "Numele, domeniul și ID-ul acestui proiect.",
+      "domain": "Domeniu",
+      "domainHelp": "O verificare consideră un rezultat ca fiind al tău când acest domeniu apare în el. Schimbarea lui necesită o confirmare.",
+      "name": "Numele proiectului",
+      "nameRequired": "Introdu un nume de proiect.",
+      "nameTooLong": "Numele proiectelor pot avea cel mult 120 de caractere.",
+      "projectId": "ID-ul proiectului",
+      "saveError": "Detaliile proiectului nu au putut fi salvate.",
+      "title": "Detalii proiect"
+    },
+    "validation": {
+      "confirmationTooLong": "Confirmarea poate avea cel mult 253 de caractere.",
+      "domainTooLong": "Domeniile pot avea cel mult 253 de caractere.",
+      "invalidDomain": "Introdu un domeniu precum example.com."
+    },
+    "domainVerification": {
+      "title": "Verificare domeniu",
+      "description": "Verifică proprietatea pentru a debloca funcții pentru domeniul tău.",
+      "verifiedDns": "Verificat prin DNS",
+      "verifiedSearch": "Verificat prin Search Console",
+      "unverified": "Neverificat",
+      "recordHost": "Host-ul înregistrării TXT",
+      "recordValue": "Valoarea înregistrării TXT",
+      "copy": "Copiază valoarea",
+      "startDns": "Folosește DNS TXT",
+      "startSearch": "Folosește Search Console",
+      "check": "Verifică acum",
+      "error": "Verificarea domeniului nu a putut fi actualizată. Încearcă din nou.",
+      "copied": "Copiat.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Adaugă înregistrarea TXT de mai sus în Cloudflare DNS cu starea Proxy setată la Doar DNS (TTL Auto), apoi apasă Verifică acum.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Conectează o proprietate Google Search Console verificată pentru acest domeniu, apoi apasă Verifică acum.",
+      "searchConsoleConnect": "Conectează Google Search Console",
+      "notFound": "Dovada de verificare nu a fost găsită încă. Adaugă înregistrarea sau conectează Search Console și încearcă din nou.",
+      "recordFullHost": "Gazdă completă"
+    }
+  }
+}

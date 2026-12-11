@@ -79,7 +79,21 @@ vi.mock("@/lib/actions/instance-admin-pages", () => ({ lookupOssAdminAccount: re
 vi.mock("@/lib/challenge-report/feature", () => ({
   projectSeoChallengeEnabled: async () => false,
 }));
+vi.mock("@/lib/deployment/deployment", async (original) => ({
+  ...(await original<typeof import("@/lib/deployment/deployment")>()),
+  isCloud: false,
+  isSelfHost: true,
+}));
+vi.mock("@/lib/domain-verification/feature", () => ({
+  domainVerificationEnabled: async () => false,
+}));
+vi.mock("@/lib/project-overview-refresh/policy", async () => ({
+  readOverviewRefreshPolicy: async () =>
+    (await import("@/lib/project-overview-refresh/schema")).DEFAULT_OVERVIEW_REFRESH_POLICY,
+}));
 vi.mock("@/lib/actions/instance-features", () => ({
+  saveOverviewRefreshPolicy: vi.fn(),
+  setDomainVerificationEnabled: vi.fn(),
   setProjectSeoChallengeEnabled: vi.fn(),
 }));
 vi.mock("@/lib/actions/assistant-kill-switch", () => ({

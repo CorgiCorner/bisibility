@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Denna instans har inga konton än. Skapa administratörskontot för att slutföra installationen.",
+      "email": "E-postadress",
+      "name": "Ditt namn",
+      "notice": "Det första kontot blir instansens administratör. Alla andra loggar in som vanligt efter installationen.",
+      "sendCode": "Fortsätt",
+      "sendingCode": "Skickar kod...",
+      "title": "Välkommen till bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Administratörsinstallationen är redan klar. Logga in för att fortsätta.",
+      "complete": "Vi kunde inte slutföra installationen. Försök igen.",
+      "expiredCode": "Koden är felaktig eller har upphört att gälla. Begär en ny kod och försök igen.",
+      "requestCode": "Vi kunde inte skicka en kod. Kontrollera serverns e-postkonfiguration och försök igen."
+    },
+    "frame": {
+      "version": "self-hostad · v{version}"
+    },
+    "metadata": {
+      "description": "Skapa administratörskontot för denna bisibility-installation.",
+      "title": "Konfigurera bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] inloggnings-OTP för {email}: ******",
+      "description": "E-postutskick har inte konfigurerats ännu, så vi skrev din kod i serverloggarna. Att du kan läsa den där visar att du har kontroll över servern.",
+      "title": "Hämta koden från dina loggar"
+    },
+    "recovery": {
+      "complete": "Slutför installationen",
+      "completing": "Slutför installation..."
+    },
+    "status": {
+      "administratorExists": "Den här instansen har redan en administratör. Om du behöver administratörsåtkomst, kontakta administratören – annars kan en serveroperatör flytta rollen via kommandoraden.",
+      "complete": "Installationen är klar",
+      "finish": "Slutför administratörsinstallationen",
+      "goToApp": "Gå till appen",
+      "pending": "Den här instansen har ingen administratör. Ditt inloggade konto kan slutföra installationen nu.",
+      "switchAccount": "Byt konto",
+      "switchAccountAria": "Logga ut och byt konto"
+    },
+    "stepper": {
+      "label": "Instansinstallation",
+      "progress": "Installationsförlopp"
+    },
+    "success": {
+      "adminPanel": "Öppna adminpanelen",
+      "continue": "Gå till ditt projekt",
+      "description": "Installationen är klar. Den här instansen är nu redo för dig – anslut en dataleverantör och lägg till dina första sökord.",
+      "emailDescription": "Inloggningskoder för andra användare kräver en fungerande e-postleverantör - lägg till en i serverns konfiguration innan du bjuder in någon.",
+      "emailTitle": "Nästa steg: konfigurera e-postleverans.",
+      "title": "Du är administratören"
+    },
+    "verify": {
+      "changeEmail": "Använd en annan e-postadress",
+      "description": "Vi skickade en sexsiffrig kod till <recipient>{email}</recipient>. Ange den för att verifiera adressen.",
+      "resend": "Skicka koden igen",
+      "submit": "Verifiera och skapa konto",
+      "submitting": "Skapar administratörskonto...",
+      "title": "Kontrollera din inkorg"
+    },
+    "validation": {
+      "email": "Ange en giltig e-postadress.",
+      "nameLong": "Namnet måste vara kortare än 100 tecken.",
+      "nameRequired": "Ange ditt namn.",
+      "otp": "Ange den sexsiffriga koden."
+    }
+  }
+}

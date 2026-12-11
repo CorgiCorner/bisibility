@@ -4,6 +4,8 @@ import {
   resolveSetupProgress,
   SETUP_STEP_DEFINITIONS,
   type SetupContext,
+  setupChecklistSteps,
+  sortChecklistSteps,
 } from "./setup-steps";
 
 const scheduledAt = new Date("2026-09-01T06:00:00.000Z");
@@ -266,5 +268,80 @@ describe("setup step definitions", () => {
       ),
     ].join(" ");
     expect(authored).not.toContain("\u2014");
+  });
+
+  it("omits connect_source and unblocks first_check when freeFirstCheckAvailable is active", () => {
+    const progress = resolveSetupProgress(
+      context({
+        freeFirstCheckAvailable: true,
+        keywordCount: 10,
+        providerExists: false,
+      }),
+    );
+
+    expect(progress.steps.map((step) => step.definition.id)).toEqual([
+      "create_project",
+      "add_keywords",
+      "first_check",
+      "confirm_competitors",
+    ]);
+    expect(progress.steps.find((step) => step.definition.id === "first_check")?.state).toEqual({
+      family: "ready",
+    });
+    expect(progress.totalCount).toBe(4);
+  });
+
+  it("requires keywords before ready when freeFirstCheckAvailable is active with zero keywords", () => {
+    const progress = resolveSetupProgress(
+      context({
+        freeFirstCheckAvailable: true,
+        keywordCount: 0,
+        providerExists: false,
+      }),
+    );
+
+    expect(progress.steps.find((step) => step.definition.id === "first_check")?.state).toEqual({
+      family: "blocked",
+      reason: "needs_keywords",
+      unblockedBy: "add_keywords",
+    });
+  });
+
+  it("sorts settled steps before incomplete steps while keeping canonical order in each group", () => {
+    const ctx = context({
+      completedCheckCount: 84,
+      competitorSetupOutcome: null,
+      keywordCount: 42,
+      providerExists: false,
+    });
+    const raw = setupChecklistSteps(ctx, resolveSetupProgress(ctx).steps);
+    const sorted = sortChecklistSteps(raw);
+
+    expect(sorted.map((step) => step.definition.id)).toEqual([
+      "create_project",
+      "add_keywords",
+      "first_check",
+      "connect_source",
+      "confirm_competitors",
+    ]);
+  });
+
+  it("treats skipped steps as settled in sortChecklistSteps", () => {
+    const ctx = context({
+      completedCheckCount: 1,
+      competitorSetupOutcome: "skipped",
+      keywordCount: 0,
+      providerExists: false,
+    });
+    const raw = setupChecklistSteps(ctx, resolveSetupProgress(ctx).steps);
+    const sorted = sortChecklistSteps(raw);
+
+    expect(sorted.map((step) => step.definition.id)).toEqual([
+      "create_project",
+      "first_check",
+      "confirm_competitors",
+      "connect_source",
+      "add_keywords",
+    ]);
   });
 });

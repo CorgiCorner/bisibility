@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Lõpetasid Google’i sisselogimise, olles samal ajal sisse logitud teise bisibility kontoga. Logi uuesti sisse kontoga, millega ühendamist alustasid, ja proovi siis uuesti.",
+        "credentialsDecrypt": "Google’i sisselogimine õnnestus, kuid salvestatud ühenduse loomist ei õnnestunud lõpule viia. Eemalda rakenduse juurdepääs oma Google’i kontolt ja ühenda uuesti.",
+        "denied": "Google teatas, et ühendus lükati tagasi.",
+        "generic": "Google’iga ühendamine jäi pooleli. Proovi uuesti kontoga, millele see vara kuulub.",
+        "noRefreshToken": "Google ei tagastanud värskendustokenit. Eemalda rakenduse juurdepääs ja ühenda uuesti.",
+        "stateExpired": "Sisselogimine aegus või alustati seda uuesti. Proovi ühe korra uuesti ühel brauserikaardil.",
+        "storeFailed": "Google’i sisselogimine õnnestus, kuid meie server ei suutnud ühendamist lõpule viia. See on meie viga – proovi uuesti ja võta meiega ühendust, kui see kordub."
+      },
+      "searchConsoleSync": "Search Console’i sünkroonimine jäi pooleli. Andmete ilmumine võib veidi aega võtta. Saad jaotisest „Teenusepakkujad“ uuesti proovida."
+    },
+    "firstCheck": {
+      "back": "Tagasi",
+      "connect": "Ühenda",
+      "completion": {
+        "manual": "Sinu {keywords, plural, one {# märksõna on} other {# märksõna on}} valmis. Midagi ei käivitu ega kulu enne, kui sa seda soovid: käivita {objectPronoun} igal ajal jaotises <tracker>Rank Tracker</tracker> või vali ajakava jaotises <schedules>Ajakavad</schedules>, et jälgimine käiks iseenesest.",
+        "paused": "Sinu {keywords, plural, one {# märksõna on} other {# märksõna on}} peatatud. Ükski ajastatud kontroll ei käivitu, kuni taastad jälgimise jaotises <schedules>Ajakavad</schedules>. Käivita {objectPronoun} soovi korral jaotises <tracker>Rank Tracker</tracker>.",
+        "scheduled": "Sinu {keywords, plural, one {# märksõna käivitub} other {# märksõna käivitub}} automaatselt sinu ajakava ({frequency}) järgi{nextRun, select, none {} other { – järgmine käivitus {nextRun}}}. Või käivita {objectPronoun} igal ajal jaotises <tracker>Rank Tracker</tracker>.",
+        "it": "see",
+        "them": "need"
+      },
+      "dataSource": "Andmeallikas",
+      "device": {
+        "desktop": "Lauaarvuti",
+        "mobile": "Mobiil"
+      },
+      "description": {
+        "completed": "Sinu esimesed tulemused on valmis.",
+        "manual": "Kõik on valmis. Käivita oma esimene kontroll, millal soovid – midagi ei käivitu enne, kui sa ise alustad.",
+        "noKeywords": "Märksõnu pole veel lisatud. Mine tagasi ja lisa märksõnu või ava rakendus ja lisa need hiljem.",
+        "noProvider": "Sinu märksõnad on valmis. Vali andmeallikas, kui oled valmis kontrolle käivitama.",
+        "paused": "Kõik on valmis. Kontrollid on peatatud, kuni sa ajakava taastad.",
+        "scheduled": "Sinu ajakavaks on {frequency}. Soovi korral käivita kohe näidiskontroll."
+      },
+      "errors": {
+        "complete": "Esmast seadistust ei õnnestunud lõpetada. Proovi uuesti.",
+        "keyword": "Näidismärksõna laadimine ei õnnestunud. Proovi uuesti.",
+        "preview": "Näidiskontrolli ei õnnestunud käivitada. Proovi uuesti.",
+        "previewUnavailable": "Esmase kontrolli eelvaade pole selles versioonis saadaval.",
+        "retryKeyword": "Proovi märksõna uuesti laadida",
+        "sampleProject": "Näidisprojektid ei käivita päris kontrolle.",
+        "selectKeyword": "Vali näidiskontrollide jaoks üks märksõna.",
+        "statusUnavailable": "Kontrolli oleku värskendamine ei õnnestunud. Proovime automaatselt uuesti. Seni võid rakenduse avada.",
+        "timezone": "Ajavööndit ei õnnestunud salvestada. Proovi uuesti.",
+        "unavailableKeyword": "See märksõna pole enam saadaval. Mine tagasi ja vali teine märksõna.",
+        "waitingForProvider": "Vali enne kontrollide käivitamist andmeallikas."
+      },
+      "footer": {
+        "hint": "Valikuline: kontrolli kohe 1 märksõna. Sinu ajakava jääb muutmata.",
+        "openApp": "Ava rakendus",
+        "queued": "Järjekorras",
+        "run": "Käivita kontroll",
+        "running": "{count, plural, one {# näidiskontroll käib} other {# näidiskontrolli käib}}",
+        "viewDashboard": "Vaata töölauda",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Kohandatud cron",
+        "daily": "Igapäevane",
+        "manual": "Käsitsi",
+        "monthly": "Igakuine",
+        "paused": "Peatatud",
+        "weekly": "Iganädalane"
+      },
+      "matrix": "1 märksõna · {markets, plural, one {# turg} other {# turgu}} · {devices} · {checks, plural, one {# kontroll} other {# kontrolli}}",
+      "notConnected": "Pole ühendatud",
+      "queue": {
+        "completed": "Näidis{checks, plural, one {kontroll} other {kontrollid}} on lõpetatud. Lisa märksõnad ajakavasse, et kontrollid käiksid automaatselt.",
+        "completedWithFailures": "Näidis{checks, plural, one {kontroll lõppes} other {kontrollid lõppesid}} probleemiga. Nurjunud {checks, plural, one {kontrolli} other {kontrolle}} saad allpool uuesti proovida.",
+        "initial": "{checks, plural, one {# kontroll käivitub nüüd üks kord, et näeksid, kuidas see töötab.} other {# kontrolli käivituvad nüüd üks kord, et näeksid, kuidas need töötavad.}} Midagi muud ei käivitu automaatselt.",
+        "manual": "Kontrollid käivituvad ainult siis, kui sa need ise käivitad.",
+        "queued": "Näidiskontrollid on järjekorras. Võid töölaua avada, kuni taustaprotsess need käivitab.",
+        "running": "Näidiskontrollid käivad. Võid töölaua avada, kuni need valmis saavad.",
+        "sample": "Näidisprojektid säilitavad oma sünteetilise positsioonide ajaloo."
+      },
+      "results": {
+        "checking": "Kontrollin...",
+        "completed": "{completed, number} / {total, number} {total, plural, one {kontroll} other {kontrolli}} · salvestatud kulu {cost, number, ::.0000} $",
+        "completedUnavailable": "{completed, number} / {total, number} {total, plural, one {kontroll} other {kontrolli}} · salvestatud kulu pole teada",
+        "completedWithOutcomes": "{completed, number} / {total, number} {total, plural, one {kontroll} other {kontrolli}} on tehtud. Vaata üle ülejäänud tulemuste olekud.",
+        "device": "Seade: {device}",
+        "failed": "{failed, plural, =1 {Näidiskontroll nurjus. Proovi allpool uuesti.} other {{total, number} kontrollist nurjus #. Õnnestunud tulemused jäävad alles.}}",
+        "failure": {
+          "budgetExhausted": "Igakuine positsioonikontrollide eelarve on täis.",
+          "blocked": "See kontroll on blokeeritud.",
+          "cancelled": "See kontroll tühistati.",
+          "client": "Näidiskontrolli ei õnnestunud käivitada. Proovi uuesti.",
+          "deferred": "See kontroll lükati edasi.",
+          "failed": "Seda kontrolli ei õnnestunud käivitada. Proovi hetke pärast uuesti.",
+          "noProvider": "Vali enne kontrollide käivitamist andmeallikas.",
+          "projectReadOnly": "See projekt on praegu kirjutuskaitstud.",
+          "rateLimited": "Teenusepakkuja päringute limiit on täis. Proovi varsti uuesti.",
+          "sampleProject": "Näidisprojektid ei käivita päris kontrolle.",
+          "sendUnconfirmed": "Me ei saanud kinnitada, et see kontroll saadeti, seetõttu seda uuesti ei proovitud. Käivita see vajadusel uuesti.",
+          "skipped": "See kontroll jäeti vahele.",
+          "unexpected": "Kontroll nurjus meie süsteemi vea tõttu. Proovi hetke pärast uuesti.",
+          "measurementPolicy": "Seadista enne uute kontrollide käivitamist mõõtmispoliitika."
+        },
+        "live": "Reaalajas kontrollid annavad tulemuse tavaliselt minuti jooksul.",
+        "notChecked": "Pole veel kontrollitud",
+        "notRanked": "Pole top {depth, number} sees",
+        "queued": "Järjekorras",
+        "queuedNote": "Järjekorras kontrollid käivituvad, kui taustaprotsess käivituse üle võtab.",
+        "retry": "Proovi nurjunud uuesti",
+        "retryNote": "Käivita soovi korral näidiskontroll ülejäänud sihtobjektide jaoks.",
+        "coverageUnknown": "Katvus teadmata"
+      },
+      "review": {
+        "dataSourceWaiting": "Kontrollid käivituvad pärast teenusepakkuja ühendamist.",
+        "bothDevices": "mõlemad seadmed",
+        "devices": "{count, plural, one {# seade} other {# seadet}}",
+        "manual": "Käsitsi – kontrollid käivituvad sinu algatusel",
+        "paused": "Peatatud – ühtegi kontrolli pole ajakavas",
+        "projectTimezone": "Projekti ajavöönd",
+        "schedule": "Ajakava",
+        "searchTimezone": "Linn või piirkond",
+        "tracking": "Jälgimine",
+        "trackingSummary": "{keywords, plural, one {# märksõna} other {# märksõna}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Esimene kontroll",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Pole sina?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Loeb kaasa ka docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} ja kõik teised alamdomeenid.",
+        "title": "Kõik alamdomeenid"
+      },
+      "rootAndWww": {
+        "description": "Loeb kokku {domains} nii HTTP kui ka HTTPS-i puhul. Ülejäänud alamdomeenid jäävad eraldi.",
+        "title": "Peamine domeen + www"
+      },
+      "urlPrefix": {
+        "description": "Loeb ainult kindla tee all olevaid lehti, näiteks {example}.",
+        "title": "Ainult URL-i prefiks"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Hinnang teenusepakkuja kulule",
+      "monthlyLine": "{schedule, select, manual {Käsitsi kontrollid top {depth, number}} paused {Kontrollid peatatud, top {depth, number}} custom {ei hõlma kohandatud croni ajakava, top {depth, number}} other {≈ {pages, plural, one {# tulemusleht/kuu} other {# tulemuslehte/kuu}} top {depth, number}}}",
+      "perRun": "Käivitusel kuni {pages, plural, one {# tulemusleht} other {# tulemuslehte}} · {markets, plural, one {# turg} other {# turgu}}"
+    },
+    "keywords": {
+      "approachingLimit": "lähenemas 500 märksõna impordipiirile",
+      "description": "Kleebi märksõnad või impordi soovitused andmeallikatest, mille ühendasid.",
+      "empty": "Lisa vähemalt üks märksõna.",
+      "import": {
+        "added": "{count, plural, one {# päring lisatud} other {# päringut lisatud}}",
+        "choose": "Vali päringud",
+        "drawer": {
+          "add": "Lisa {count, plural, one {# märksõna} other {# märksõna}}",
+          "cancel": "Tühista",
+          "clear": "Tühjenda",
+          "clicks": "Klikid",
+          "description": "Puhastatud Search Console’i päringud. Vali need, mida soovid jälgida.",
+          "filterAria": "Filtreeri soovitusi",
+          "filterPlaceholder": "Filtreeri päringuid",
+          "hidden": "{count, plural, one {# madala kvaliteediga päring peidetud.} other {# madala kvaliteediga päringut peidetud.}}",
+          "hide": "Peida",
+          "impressions": "Näitam.",
+          "inDraft": "Mustandis",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# märksõna} other {# märksõna}} = +{checks, plural, one {# kontroll} other {# kontrolli}}/kuu",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# märksõna} other {# märksõna}} = +{checks, plural, one {# kontroll} other {# kontrolli}}/kuu ~ < {minimum, number, ::currency/USD}/kuu",
+          "monthlyChecksCost": "+{count, plural, one {# märksõna} other {# märksõna}} = +{checks, plural, one {# kontroll} other {# kontrolli}}/kuu ~ {cost, number, ::currency/USD}/kuu",
+          "query": "Päring",
+          "selected": "{count, plural, one {# valitud} other {# valitud}}",
+          "selectionCount": "+{count, plural, one {# märksõna} other {# märksõna}}",
+          "selectAll": "Vali kõik",
+          "show": "Näita siiski",
+          "title": "Impordi Search Console’ist",
+          "top": "Top {count, number} klikkide järgi",
+          "tracked": "Jälgitakse",
+          "use": "Kasuta {count, plural, one {# märksõna} other {# märksõna}}"
+        },
+        "empty": "Päringuid pole veel nähtud – uute Search Console’i saitide puhul võib see mõne päeva võtta.",
+        "expiredAuthorization": "Google’i autoriseerimine on aegunud.",
+        "import": "Impordi peamised päringud Search Console’ist",
+        "importing": "Top-päringute importimine...",
+        "loadError": "Päringuid ei õnnestunud laadida. Proovi uuesti.",
+        "noSource": "Analüütika allikat pole ühendatud.",
+        "rateLimited": "Search Console on hõivatud. Proovi varsti uuesti.",
+        "reconnect": "Ühenda oma Google’i konto uuesti"
+      },
+      "limit": "Lisa ühe impordi kohta kuni {maximum, plural, one {# märksõna} other {# märksõna}}.",
+      "marketRequired": "Jätkamiseks lisa vähemalt üks turg.",
+      "ranked": {
+        "added": "{count, plural, one {# märksõna lisatud} other {# märksõna lisatud}}",
+        "add": "Lisa {count, plural, one {# märksõna} other {# märksõna}}",
+        "alreadyTracked": "Juba jälgitakse",
+        "aboutPage": "(umbes {cost, number, ::currency/USD}/leht)",
+        "budgetExhausted": "Kuu positsioonikontrollide eelarve on ammendatud.",
+        "cancel": "Tühista",
+        "choose": "Vali märksõnad",
+        "clear": "Tühjenda",
+        "connection": "Ühendus",
+        "connectionLabel": "DataForSEO ühendus",
+        "description": "Kasutab sinu DataForSEO kontot. Vahemällu salvestatud tulemusi saab kuni aegumiseni tasuta uuesti avada.",
+        "drawerDescription": "Märksõnad, millel sinu sait juba positsioonil on, järjestatud hinnangulise liikluse järgi.",
+        "drawerTitle": "Impordi DataForSEO-st",
+        "estimatedTraffic": "Hinnang. liiklus",
+        "import": "Impordi DataForSEO-st",
+        "importFor": "Impordi märksõnad, millel {domain} juba positsioonil on",
+        "inDraft": "Mustandis",
+        "keyword": "Märksõna",
+        "load": "Laadi järgmised 100",
+        "lookupFailed": "Positsioonidel olevate märksõnade otsing nurjus. Proovi uuesti.",
+        "needsReauth": "DataForSEO autoriseerimine on aegunud.",
+        "noDomain": "Enne positsioonidel olevate märksõnade otsimist lisa kehtiv projekti domeen.",
+        "noSource": "Sobivat DataForSEO ühendust pole saadaval.",
+        "position": "Positsioon",
+        "rateLimited": "Teenusepakkuja päringute limiit on täis. Proovi varsti uuesti.",
+        "raiseBudget": "Suurenda eelarvet",
+        "reconnect": "Ühenda DataForSEO uuesti",
+        "remaining": "Valitud {selected, number} / {available, number}",
+        "select": "Vali {keyword}",
+        "selectAll": "Vali kõik",
+        "selectKeyword": "Vali märksõna",
+        "spent": "Kulunud selles sessioonis: {cost, number, ::currency/USD}{cached, select, yes {. Leht {page, number} on vahemälus.} other {}}",
+        "table": "Positsioonidel olevate märksõnade soovitused",
+        "top": "Top 3 liikluse järgi",
+        "tracked": "Juba jälgitakse",
+        "unsupportedLocation": "Positsioonidel olevate märksõnade otsing pole DataForSEO-s selles asukohas saadaval.",
+        "use": "Kasuta {count, plural, one {# märksõna} other {# märksõna}}",
+        "variants": "+{count, plural, one {# variant} other {# varianti}}",
+        "volume": "Maht"
+      },
+      "placeholder": "Üks märksõna rea kohta",
+      "saveError": "Märksõnu ei õnnestunud salvestada. Proovi uuesti.",
+      "summary": "{keywords, plural, one {# kordumatu märksõna} other {# kordumatut märksõna}}{duplicates, plural, =0 {} one { · # duplikaatrida jäeti vahele} other { · # duplikaatrida jäeti vahele}}",
+      "tooLong": "{count, plural, one {# rida ületab} other {# rida ületavad}} märksõna pikkuse piiri ({maximum, plural, one {# tähemärk} other {# tähemärki}}).",
+      "skip": "Jäta märksõnade lisamine vahele ja ava esimene positsioonikontroll",
+      "skipLabel": "Jäta praegu vahele",
+      "title": "Märksõnad",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Logi välja",
+    "navigation": {
+      "back": "Tagasi",
+      "continue": "Jätka",
+      "savingKeywords": "Märksõnade salvestamine...",
+      "viewDashboard": "Ava töölaud"
+    },
+    "metadata": {
+      "description": "Seadista bisibility projekt.",
+      "title": "Esmane seadistus"
+    },
+    "markets": {
+      "add": "Lisa turg",
+      "another": "Teine turg",
+      "drawer": {
+        "active": "{market} on juba aktiivne.",
+        "allLanguages": "Kõik keeled",
+        "archived": "{market} on arhiveeritud. Taasta see enne kasutamist jaotisest „Turud“.",
+        "cancel": "Tühista",
+        "country": "Riik",
+        "create": "Loo turg",
+        "createFailed": "Turgu ei õnnestunud luua.",
+        "customName": "Kohandatud nimi (valikuline)",
+        "description": "Asukoht ja keel, mida koos jälgid.",
+        "language": "Keel",
+        "location": "Asukoht",
+        "locationHint": "Vaikimisi on valitud kogu riik. Linna või piirkonna jälgimiseks otsi see üles.",
+        "marketDefinition": "Turu määratlus",
+        "marketName": "Turu nimi",
+        "newMarket": "Uus turg",
+        "newSchedule": "Uus ajakava",
+        "noLocationResults": "Sobivat piirkonda ega linna ei leitud. Proovi teist nime või vali kogu riik.",
+        "searchAllLanguages": "Otsi kõigist keeltest",
+        "searchLocations": "Otsi piirkondi ja linnu",
+        "searchingLocations": "Piirkondade ja linnade otsimine...",
+        "suggested": "Soovitatud",
+        "backToMarket": "Tagasi turu juurde"
+      },
+      "errors": {
+        "createProjectFirst": "Enne turgude lisamist loo projekt."
+      },
+      "maximum": "Valitud on maksimaalselt {count, plural, one {# turg} other {# turgu}}.",
+      "remove": "Eemalda {market} / {language}",
+      "title": "Turud"
+    },
+    "page": {
+      "description": "Mõned kiired sammud, millega alustad oma veebilehe jälgimist.",
+      "title": "Seadista oma projekt",
+      "backToProjects": "Tagasi projektide juurde"
+    },
+    "projectOptions": {
+      "importError": "Projekti importimist ei õnnestunud avada.",
+      "openingImport": "Impordi avamine...",
+      "restoreProject": "Taasta projekt",
+      "restoreProjectTooltip": "Impordi teisest bisibility paigaldusest pärit projektipakett. Loome ühe kohaliku projekti ja taastame selle andmed. Teenusepakkuja juurdepääsuandmed ja API-võtmed pole kaasatud.",
+      "sampleProject": "Laadi näidisprojekt",
+      "sampleHelp": "Laadib ajutise näidisprojekti ja jätab ülejäänud seadistuse vahele.",
+      "moreOptions": "Rohkem"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "affiliate-link",
+        "balance": "Jääk: {balance, number}",
+        "dataforseo": {
+          "capability": "Kasutatakse ka märksõnauuringus ja raskusastme hindamisel.",
+          "costCaption": "Maksa kontrollide eest – alates ~0,004 $ kuni ~0,008 $",
+          "costDetail": "Arveldus toimub USA dollarites sinu valitud sügavuse järgi – Top 10 korral umbes 0,004–0,008 $ ja Top 100 korral umbes 0,022–0,044 $, sest kui tulemused näivad olevat muudetud, loetakse need veel kord. Projekti seadetes saab taastatud tulemused välja lülitada, nii et iga kontroll loeb ainult ühe lehe. Uued kontod saavad 1 $ väärtuses proovikrediiti. Krediiti saab täiendada alates 50 $-st ja see pole kuutasu.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Hanki API juurdepääsuandmed",
+        "group": "SERP-i teenusepakkuja",
+        "label": "Vali oma teenusepakkuja",
+        "notice": "Ühendused salvestatakse teenusepakkujate kaupa – pakkuja vahetamine ei katkesta ühendust.",
+        "serpapi": {
+          "capability": "Ainult positsioonikontrollid.",
+          "costCaption": "Paketipõhine – igakuine otsingukvoot, 250 otsingut kuus tasuta",
+          "costDetail": "Paketid sisaldavad igakuiseid otsinguid; tasuta pakett sisaldab 250 otsingut. Top-N kontroll kulutab kuni ühe otsingu iga 10 tulemuse kohta – sageli vähem, kui vaste leitakse juba varakult.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Ühendatud",
+          "dirty": "Salvestamata muudatused",
+          "failed": "Test ebaõnnestus",
+          "idle": "Pole ühendatud",
+          "tested": "Kinnitatud"
+        },
+        "tooltip": "Reaalajas positsioonid tulevad toetatud andmepakkujalt. Vali kasutusviis jaotises „Teenusepakkujad“. Märksõnu saad lisada kohe ja allika valida hiljem."
+      },
+      "credentials": {
+        "connected": "{provider} on ühendatud",
+        "fields": {
+          "apiKey": "API-võti",
+          "apiLogin": "API-kasutajanimi",
+          "apiPassword": "API-parool",
+          "apiPasswordDescription": "Kasuta API-parooli, mitte oma konto parooli.",
+          "apiPasswordPlaceholder": "API parool",
+          "apiKeyPlaceholder": "Sinu privaatne API-võti",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Salvestatud ja krüptitud. Jäta tühjaks, et säilitada praegune väärtus, või sisesta uus, et see asendada.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Jäta andmed tühjaks, et säilitada salvestatud ühendus.",
+        "save": "Salvesta ühendus",
+        "saveHint": "Testi andmeid ja salvesta.",
+        "test": "Testi ühendust",
+        "failed": "Ühenduse test ebaõnnestus. Kontrolli andmeid ja proovi uuesti.",
+        "title": "API-andmed",
+        "verified": "{provider} on kinnitatud"
+      },
+      "errors": {
+        "costPrecision": "Kasuta kuni 4 kümnendkohta.",
+        "credentialTooLong": "Andmed võivad olla kuni {maximum, plural, one {# tähemärgi} other {# tähemärgi}} pikkused.",
+        "loginRequired": "Sisesta oma API-kasutajanimi.",
+        "save": "Teenusepakkuja ühendust ei saanud salvestada. Proovi uuesti.",
+        "saveBeforeContinue": "Salvesta teenusepakkuja enne jätkamist.",
+        "secretRequired": "Sisesta oma API-parool.",
+        "test": "Teenusepakkuja ühendust ei saanud testida. Proovi uuesti.",
+        "testBeforeConnect": "Testi teenusepakkujat {provider} enne ühendamist."
+      },
+      "modal": {
+        "cancel": "Tühista",
+        "save": "Salvesta ühendus",
+        "title": "Ühenda teenusepakkuja"
+      },
+      "searchConsole": {
+        "label": "Search Console · Valikuline",
+        "tooltip": "Search Console näitab päringuid, millega sinu sait juba positsioonil on. Tasuta import märksõnasoovituste jaoks; positsioone see ei kontrolli."
+      },
+      "title": "Positsiooniandmed",
+      "skip": "Jäta teenusepakkuja ühendamata ja lisa märksõnad peatatuna",
+      "skipLabel": "Jäta praegu vahele",
+      "video": {
+        "dataforseo": {
+          "description": "Loo konto, leia oma API-andmed ja kinnita konto.",
+          "title": "DataForSEO konto seadistamine"
+        },
+        "serpapi": {
+          "description": "Loo konto ja leia oma API-võti.",
+          "title": "SerpApi konto seadistamine"
+        },
+        "watch": "Vaata seadistusjuhendit"
+      },
+      "description": "Vali, kust sinu positsioonikontrollid andmeid saavad. Seda saad hiljem muuta jaotises „Teenusepakkujad“."
+    },
+    "residency": {
+      "message": "Sinu andmeid säilitatakse ja töödeldakse piirkonnas {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Muuda vara",
+        "connect": "Ühenda",
+        "connecting": "Ühendan...",
+        "loading": "Varade laadimine...",
+        "otherAccount": "Kasuta teist kontot",
+        "select": "Vali vara",
+        "useSelected": "Kasuta valitud atribuuti"
+      },
+      "description": "Tasuta – impordi päris päringud, klikid ja näitamised. API-võtit pole vaja.",
+      "drawer": {
+        "description": "Vali ühendatud Google’i konto kaudu saadaolev vara.",
+        "noProperties": "Sellel kontol pole kinnitatud Search Console’i varasid. Kinnita üks või ühenda teine Google’i konto.",
+        "property": "Search Console’i vara",
+        "title": "Vali Search Console’i vara"
+      },
+      "errors": {
+        "connectionFailed": "Search Console’i ühendamine ebaõnnestus.",
+        "propertiesLoad": "Atribuute ei saanud laadida. Proovi uuesti või ühenda konto uuesti.",
+        "reconnect": "Ühenda Google’i konto uuesti, et muuta selle atribuuti.",
+        "selectionUnavailable": "Atribuudi valimine pole saadaval."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "nende loomise kohta.",
+        "before": "Search Console OAuth pole sellel instantsil seadistatud. Määra",
+        "guide": "seadistusjuhendit",
+        "guideBefore": "Vaata",
+        "message": "Search Console OAuth pole sellel instantsil seadistatud. Määra <clientId>GOOGLE_CLIENT_ID</clientId> ja <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Vaata <guide>seadistusjuhendit</guide> nende loomise kohta."
+      },
+      "status": {
+        "connected": "Ühendatud",
+        "ready": "Valmis ühendamiseks"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Käivita see ja ava oma töölaud",
+        "title": "Esimene kontroll"
+      },
+      "keywords": {
+        "description": "Märksõnad ja jälgimise vaikeseaded",
+        "title": "Märksõnad"
+      },
+      "provider": {
+        "description": "Positsioonikontrollid ja otsinguülevaated",
+        "title": "Positsiooniandmed"
+      },
+      "website": {
+        "description": "Nimi ja domeen",
+        "title": "Veebileht"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Kinnita domeen",
+        "description": "Valikuline - ava tasuta kontroll"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, lõpetatud",
+      "steps": "Esmase seadistuse sammud",
+      "progress": "Esmase seadistuse edenemine",
+      "stepCount": "Samm {currentStep, number} / {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Seadistus",
+      "watchProviderSetup": "Vaata teenusepakkuja seadistamist",
+      "watchSetup": "Vaata seadistusvideot"
+    },
+    "tracking": {
+      "bothDevices": "Lauaarvuti, mobiil",
+      "depth": "SERP-i sügavus",
+      "depthHelp": "Kontrollib {depth, number} esimest tulemust. Madalamad positsioonid märgitakse leidmatuks ning need ei käivita märguandeid. {visibilityDepth, plural, =0 {} other {Vali Top # või sügavam, et nähtavust uuendada.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Rakendub neile märksõnadele. Iga märksõna saad hiljem muuta.",
+      "devices": "Seadmed",
+      "frequency": "Sagedus",
+      "moreChecks": "Rohkem asukohti või seadmeid tähendab rohkem teenusepakkuja kontrolle.",
+      "title": "Jälgimise vaikeseaded",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Kontrollin veebilehte...",
+      "description": "Sisesta veebileht, mida soovid jälgida.",
+      "errors": {
+        "projectLimit": "Sellel kontol võib olla kuni {limit, plural, one {# projekt} other {# projekti}}. Kustuta projekt, enne kui lood uue.",
+        "invalid": "Sisesta veebileht kujul example.com.",
+        "required": "Sisesta oma veebileht.",
+        "tooLong": "Sisesta lühem veebilehe URL.",
+        "updateUnavailable": "Veebilehe muutmine pole praegu võimalik. Proovi uuesti."
+      },
+      "label": "Sinu veebileht",
+      "matchingHint": "www ja kõik sinu domeeni alamdomeenid loetakse sinu omaks – sobitamine on praegu fikseeritud, ulatusepõhine juhtimine on arendusplaanis.",
+      "placeholder": "https://example.com",
+      "projectName": "Projekti nimi: {name}",
+      "projectNameFallback": "Kasutame projekti nimena veebilehte.",
+      "saving": "Salvestan projekti...",
+      "trackingStarted": "Jälgime saiti {domain} alates {date}",
+      "trackingStartedDescription": "Sellel veebilehel on positsioonikontrollid. Teise veebilehe jälgimiseks loo uus projekt.",
+      "title": "Veebileht",
+      "freeCheckHint": "Kinnita järgmises sammus domeeni omandiõigus, et avada 1 tasuta kontroll kuni 25 märksõnale (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Kinnita domeeni omandiõigus",
+      "optionalBadge": "Valikuline",
+      "description": "Kinnita, et see veebisait kuulub sulle, et avada 1 tasuta positsioonikontroll kuni 25 märksõnale (0 USD, 1. leht). Saad kinnitada ka hiljem projekti seadetes.",
+      "verifiedBanner": "Domeen kinnitatud - tasuta kuni 25 märksõna kontroll (0 USD) on avatud. Jätka märksõnade lisamisega.",
+      "gscTitle": "Kiireim: Google Search Console",
+      "gscDescription": "Ühe klõpsuga kinnitamine, kui su Google konto haldab seda vara, pluss parimate päringute soovitused järgmises sammus.",
+      "dnsTitle": "Või kinnita DNS TXT-kirjega",
+      "dnsDescription": "Lisa oma DNS-teenusepakkuja juures üks TXT-kirje ja kontrolli kinnitust siinsamas.",
+      "haveOwnKey": "Sul on oma SERP API-võti?",
+      "connectOwnKey": "Ühenda API-võti",
+      "skipForNow": "Jäta praegu vahele",
+      "backToVerifyPrompt": "Eelistad esmalt tasuta kuni 25 märksõna kontrolli (0 USD)?",
+      "backToVerify": "Kinnita domeen",
+      "freeCheckBadge": "1 tasuta kontroll · kuni 25 märksõna · 0 USD",
+      "gscBadge": "Kiireim",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Loo projekt",
+      "description": "Sisesta oma veebisaidi aadress — kõike muud saad rakenduses hiljem seadistada.",
+      "submit": "Loo projekt",
+      "freeCheckNote": "Pärast loomist kinnita oma domeen Alustamise lehel, et avada 1 tasuta kontroll kuni 25 märksõnale (0 USD)."
+    }
+  }
+}

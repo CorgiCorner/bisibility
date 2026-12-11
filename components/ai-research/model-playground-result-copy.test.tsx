@@ -121,7 +121,7 @@ describe("model playground result copy", () => {
 
 const localeCases = [
   ["es-ES", esMessages, "Respuesta de la API", "estimado a partir del uso"],
-  ["ja", jaMessages, "API の応答", "使用量に基づく推定"],
+  ["ja", jaMessages, "APIの応答", "使用量に基づく推定"],
   ["pl", plMessages, "Odpowiedź API", "oszacowano na podstawie zużycia"],
 ] as const;
 
@@ -199,7 +199,7 @@ it("lets a locale reorder the entire cost summary", () => {
 it.each([
   ["en", aiMessages, ["0 tokens", "1 token", "2 tokens", "5 tokens", "22 tokens"]],
   ["es-ES", esMessages, ["0 tokens", "1 token", "2 tokens", "5 tokens", "22 tokens"]],
-  ["ja", jaMessages, ["0 トークン", "1 トークン", "2 トークン", "5 トークン", "22 トークン"]],
+  ["ja", jaMessages, ["0トークン", "1トークン", "2トークン", "5トークン", "22トークン"]],
   ["pl", plMessages, ["0 tokenów", "1 token", "2 tokeny", "5 tokenów", "22 tokeny"]],
 ] as const)("renders token counts in %s", (locale, messages, expected) => {
   for (const [index, count] of [0, 1, 2, 5, 22].entries()) {

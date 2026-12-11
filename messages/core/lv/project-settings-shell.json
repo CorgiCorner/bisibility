@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Saglabāt",
+      "saved": "Saglabāts"
+    },
+    "mobileSectionLabel": "Iestatījumu sadaļa",
+    "navigationLabel": "Iestatījumu sadaļas",
+    "search": {
+      "empty": "Iestatījumi nav atrasti. Mēģiniet ievadīt laika joslu, API atslēgu vai budžetu.",
+      "label": "Meklēt iestatījumos",
+      "placeholder": "Meklēt iestatījumus...",
+      "results": "{count, plural, zero {Atrasts # iestatījumu} one {Atrasts # iestatījums} other {Atrasti # iestatījumi}}",
+      "resultsLabel": "Atbilstošie iestatījumi",
+      "sections": {
+        "providerConnections": "Pakalpojumu sniedzēji / Savienojumi",
+        "providerUsage": "Pakalpojumu sniedzēji / Lietojums"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API atslēgas",
+          "keywords": "api atslēga tokens piekļuves dati piekļuve"
+        },
+        "applicationPlan": {
+          "label": "Lietotnes plāns",
+          "keywords": "norēķini cena abonements mākonis pašizvietošana"
+        },
+        "checkFrequency": {
+          "label": "Pārbaudes biežums",
+          "keywords": "grafiks manuāli katru dienu katru nedēļu katru mēnesi cron automātiski"
+        },
+        "competitors": {
+          "label": "Konkurenti un zīmolu alternatīvie nosaukumi",
+          "keywords": "konkurence pieminējumi citāti"
+        },
+        "defaultDevice": {
+          "label": "Noklusējuma ierīce",
+          "keywords": "mobilā ierīce dators"
+        },
+        "defaultLocation": {
+          "label": "Noklusējuma atrašanās vieta",
+          "keywords": "valsts pilsēta tirgus reģions valoda"
+        },
+        "defaultSerpDepth": {
+          "label": "Noklusējuma SERP dziļums",
+          "keywords": "top 10 20 50 100 pozīciju pārbaude rezultāti"
+        },
+        "deployWebhooks": {
+          "label": "Izvietošanas webhooki",
+          "keywords": "galapunkts slepenā atslēga izvietojums webhook"
+        },
+        "domainMatching": {
+          "label": "Domēnu atbilstība",
+          "keywords": "apakšdomēns precīza sakne url tvērums"
+        },
+        "experimentalFeatures": {
+          "label": "Eksperimentālas funkcijas",
+          "keywords": "moduļi priekšskatījums beta alfa funkcijas"
+        },
+        "members": {
+          "label": "Komandas locekļi un uzaicinājumi",
+          "keywords": "lietotāji uzaicināt loma piekļuve atļaujas"
+        },
+        "notificationChannels": {
+          "label": "Paziņojumu kanāli",
+          "keywords": "e-pasts slack webhook brīdinājumi kopsavilkums"
+        },
+        "projectManagement": {
+          "label": "Projektu pārvaldība",
+          "keywords": "rezerves kopija eksportēt migrācija pašizvietošana dzēst projektu audits vēsture"
+        },
+        "projectName": {
+          "label": "Projekta nosaukums",
+          "keywords": "pārsaukt projekts darbtelpa"
+        },
+        "providerBudgets": {
+          "label": "Pakalpojumu sniedzēju budžeti un lietojums",
+          "keywords": "piešķīrums izdevumi tēriņi izmaksas atlikums kvota kredīti meklējumi ierobežojums"
+        },
+        "providerConnections": {
+          "label": "Pakalpojumu sniedzēju savienojumi",
+          "keywords": "savienot atvienot piekļuves dati dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Grafika laika josla",
+          "keywords": "laika josla pulkstenis utc"
+        },
+        "searchDataSync": {
+          "label": "Meklēšanas datu sinhronizācija",
+          "keywords": "gsc saglabāšanas termiņš mēneši imports pauze temps"
+        },
+        "stopOnMatch": {
+          "label": "Apturēt pārbaudes pie pirmās atbilstības",
+          "keywords": "domēns pirmais rezultāts dziļums izmaksas"
+        },
+        "tagsAndSegments": {
+          "label": "Birkas",
+          "keywords": "organizēt lapas atslēgvārdi birkas noteikumi apvienot segmenti"
+        },
+        "conversions": {
+          "label": "Konversijas",
+          "keywords": "konversija mērķis primārais avots galvenie notikumi ieņēmumi"
+        },
+        "urlInspectionLimit": {
+          "label": "URL pārbaudes ierobežojums",
+          "keywords": "dienas kvota indeksēšana google search console"
+        },
+        "websiteDomain": {
+          "label": "Vietnes domēns",
+          "keywords": "vietne url mainīt domēnu"
+        },
+        "projectContext": {
+          "label": "Projekta konteksts",
+          "keywords": "uzņēmums auditorija produkti mērķi aģenti konteksts"
+        },
+        "businessLocations": {
+          "label": "Uzņēmuma atrašanās vietas",
+          "keywords": "uzņēmums filiāle atrašanās vieta cid place id vietējais temats"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Papildu",
+      "billing": "Norēķini",
+      "usage": "Lietojums",
+      "competitors": "Konkurenti",
+      "dataSources": "Datu avoti",
+      "conversions": "Konversijas",
+      "developers": "Izstrādātāji",
+      "experimental": "Eksperimentāli",
+      "general": "Vispārīgi",
+      "tags": "Birkas",
+      "notifications": "Paziņojumi",
+      "team": "Komanda",
+      "tracking": "Izsekošana",
+      "context": "Projekta konteksts",
+      "businessLocations": "Uzņēmuma atrašanās vietas"
+    },
+    "groups": {
+      "project": "Projekts",
+      "measurement": "Mērījumi",
+      "team": "Komanda un norēķini",
+      "administration": "Administrēšana"
+    }
+  }
+}

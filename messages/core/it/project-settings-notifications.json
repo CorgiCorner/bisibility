@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Canali",
+      "description": "Dove va un avviso quando scatta. Le condizioni degli avvisi si configurano nella schermata «Avvisi».",
+      "eventsAndChannels": "Eventi e canali",
+      "event": "Evento",
+      "inApp": "Nell’app",
+      "email": "Email",
+      "alertFired": "Avviso scattato",
+      "checkComplete": "Notifiche dei controlli",
+      "importFinished": "Importazione completata",
+      "invite": "Invito",
+      "weeklyReport": "Report settimanale",
+      "unavailable": "{label} non è disponibile",
+      "unavailableHelp": "Un trattino indica che il canale non esiste per quell’evento - il report settimanale è un’email e viene inviato solo una volta a settimana. Le email di invito sono transazionali e vanno a chi è invitato; queste preferenze non le controllano.",
+      "saveError": "Non è stato possibile confermare lo stato del salvataggio. Sono mostrate le preferenze salvate.",
+      "providerIncident": "Incidenti del provider"
+    },
+    "delivery": {
+      "title": "Indirizzo di recapito",
+      "description": "L’indirizzo che riceve le email di notifica.",
+      "manageEmail": "Gestisci email",
+      "deliveredTo": "Le notifiche vengono inviate a <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notifiche dei controlli",
+      "modes": {
+        "all": "Tutte",
+        "important": "Importanti",
+        "none": "Nessuna"
+      },
+      "descriptions": {
+        "all": "Riepiloghi manuali e ogni finestra di controlli pianificati.",
+        "important": "Riepiloghi manuali, cambiamenti significativi e controlli non riusciti.",
+        "none": "Nessun riepilogo dei controlli. Gli incidenti del provider hanno un interruttore separato."
+      },
+      "checkNotificationTopN": "Entrata o uscita dalla Top-N",
+      "checkNotificationPositionMove": "Spostamento minimo di posizione",
+      "thresholdError": "Inserisci un numero intero da 1 a 100.",
+      "significantChange": "Cambiamento significativo",
+      "positions": "posizioni",
+      "optionDescriptions": {
+        "all": "Ogni riepilogo dei controlli",
+        "important": "Cambiamenti significativi e controlli non riusciti",
+        "none": "Riepiloghi dei controlli disattivati"
+      }
+    }
+  }
+}

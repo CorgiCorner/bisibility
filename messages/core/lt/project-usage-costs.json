@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Planas, tiekėjų biudžetai ir kiek SEO jums kainuoja iš viso.",
+    "lifetimeHint": "Neterminuotos licencijos (visam laikui) kaina paskirstoma per 36 mėnesius. Nepilni mėnesiai apskaičiuojami proporcingai.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO išlaidos šį mėnesį",
+      "seoHint": "Šio projekto dalis",
+      "provider": "Tiekėjų operacijos",
+      "providerHint": "Pozicijų patikros, analizė ir AI vykdymai",
+      "subscriptions": "Prenumeratos",
+      "subscriptionsHint": "Periodiniai įrankiai",
+      "custom": "Individualūs įrašai",
+      "customHint": "Vienkartiniai įrašai",
+      "empty": "Šiam mėnesiui nieko neužregistruota."
+    },
+    "card": {
+      "title": "Prenumeratos",
+      "description": "Sumos, kurias mokate jūs, o ne tiekėjų kainos.",
+      "add": "Pridėti išlaidas",
+      "emptyTitle": "Sekite, kiek jums kainuoja SEO",
+      "emptyDescription": "Pridėkite įrankius, už kuriuos mokate, kad ataskaitose išlaidos būtų rodomos šalia rezultatų. Prijungtų tiekėjų naudojimas sekamas automatiškai.",
+      "menu": "Veiksmai: {name}",
+      "edit": "Redaguoti",
+      "end": "Baigti",
+      "delete": "Ištrinti",
+      "deleteTitle": "Ištrinti šias išlaidas?",
+      "deleteBody": "Tai pašalins {name} iš jūsų SEO išlaidų.",
+      "cancel": "Atsisakyti",
+      "columns": {
+        "item": "Įrašas",
+        "type": "Tipas",
+        "plan": "Planas",
+        "perMonth": "Mėnesio išlaidos",
+        "actions": "Veiksmai",
+        "project": "Šio projekto dalis"
+      },
+      "deleteShared": "Šį įrašą naudoja ir {count, plural, one {# kitas projektas} few {# kiti projektai} many {# kito projekto} other {# kitų projektų}}. Jį ištrynus, įrašas bus pašalintas iš visų projektų."
+    },
+    "kinds": {
+      "seo_tool": "SEO įrankis",
+      "ai": "AI",
+      "analytics": "Analitika",
+      "custom": "Individualus"
+    },
+    "billing": {
+      "monthly": "Kas mėnesį",
+      "yearly": "Kas metus",
+      "lifetime": "Visam laikui",
+      "one_off": "Vienkartinis"
+    },
+    "notes": {
+      "trialUntil": "bandomasis laikotarpis iki {date}",
+      "discountUntil": "-{percent, number}% iki {date}"
+    },
+    "drawer": {
+      "addTitle": "Pridėti išlaidas",
+      "editTitle": "Redaguoti išlaidas",
+      "tool": "Įrankis",
+      "name": "Individualus įrankis",
+      "suggest": "Nėra sąraše? Pasiūlyti",
+      "plan": "Planas",
+      "planHint": "Įveskite plano pavadinimą arba pasirinkite įprastą.",
+      "billing": "Atsiskaitymas",
+      "amount": "Suma",
+      "currency": "Valiuta",
+      "priceChanges": "Bandomasis laikotarpis ir nuolaidos",
+      "trialUntil": "Nemokamas bandymas iki",
+      "discount": "Nuolaida",
+      "percent": "Procentai",
+      "money": "Suma",
+      "forMonths": "Mėnesių",
+      "untilDate": "Iki datos",
+      "months": "Mėnesiai",
+      "none": "Nėra",
+      "partial": "Tik dalis šių išlaidų priklauso šiam projektui",
+      "partialHint": "Į šį projektą įskaitoma tik pasirinkta dalis.",
+      "lands": "Šiam projektui kas mėnesį tenka {amount}",
+      "landsOnce": "Šiam projektui tenka {amount}",
+      "started": "Pradėta",
+      "footnote": "Suma, kurią mokate jūs, o ne tiekėjo kaina",
+      "cancel": "Atsisakyti",
+      "submit": "Pridėti išlaidas",
+      "save": "Įrašyti",
+      "then": "tada",
+      "until": "iki",
+      "aMonth": "per mėnesį",
+      "saveError": "Nepavyko įrašyti šių išlaidų.",
+      "errors": {
+        "amount": "Įveskite sumą.",
+        "name": "Įveskite pavadinimą.",
+        "projects": "Įtraukite šį projektą.",
+        "percent": "Įveskite procentinę reikšmę nuo 0 iki 100, su ne daugiau kaip dviem skaitmenimis po kablelio.",
+        "trial": "Bandomasis laikotarpis turi baigtis pradžios dieną arba vėliau.",
+        "discount": "Įveskite nuolaidą ir jos pabaigos datą.",
+        "date": "Įveskite tinkamą datą.",
+        "customType": "Įveskite ne daugiau kaip 80 simbolių."
+      },
+      "nameHint": "Jūsų suteiktas įrankio pavadinimas, rodomas prenumeratų sąraše.",
+      "description": "Sekite projekto išlaidas, kad išlaidų apžvalga būtų aiškesnė.",
+      "customType": "Individualus tipas",
+      "customTypeHint": "Pavyzdžiui, hostingas, CRM ar dizainas."
+    }
+  }
+}

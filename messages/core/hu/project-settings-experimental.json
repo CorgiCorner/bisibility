@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Kísérleti modulok",
+    "description": "Engedélyezz egy kísérleti modult ehhez a projekthez. A letiltott modulok nem érhetők el a navigációban.",
+    "module": {
+      "competitors": "Versenytársak"
+    },
+    "saveError": "A kísérleti modulok mentése nem sikerült."
+  }
+}

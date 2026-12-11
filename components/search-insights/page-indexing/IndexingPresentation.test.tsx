@@ -245,7 +245,7 @@ it.each([
   ["en", en, ["1 page", "2 pages", "5 pages"], "1 check"],
   ["pl", pl, ["1 strona", "2 strony", "5 stron"], "1 sprawdzenie"],
   ["es-ES", es, ["1 página", "2 páginas", "5 páginas"], "1 comprobación"],
-  ["ja", ja, ["1 ページ", "2 ページ", "5 ページ"], "1 回の検査"],
+  ["ja", ja, ["1ページ", "2ページ", "5ページ"], "1回の検査"],
 ] as const)("uses locale plurals in %s", (locale, catalog, expected, singular) => {
   const t = createTranslator({
     locale,

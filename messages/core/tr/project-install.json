@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI agent’ları",
+      "description": "Aracınızı seçin, tek bir komutu kopyalayın, terminalinize yapıştırın. Kurulumun tamamı bu.",
+      "copyCommand": "{agent} komutunu kopyala",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Ardından oturum açmak için Claude Code içinde /mcp çalıştırın."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex, aynı OAuth akışıyla oturum açar."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "editör",
+        "note": "Ayarlar, MCP, ardından mcp.json içine yapıştırın."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Uygulama",
+        "note": "ChatGPT Plugins’i açın, “+” simgesini seçin, ardından “Add custom MCP server” seçeneğine tıklayın. MCP URL’sini ve OAuth’u kullanın.",
+        "caveat": "Erişim çalışma alanı politikanıza bağlıdır. Bu bisibility bağlantısı salt okunur erişim ister."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asistan",
+        "note": "Bunu bir Grok Bot sohbetine yapıştırın, özel MCP sunucusunun eklenmesini onaylayın, sonra bağlantı kartından oturum açın. bisibility onay ekranı istemciyi Cursor diye adlandırıp otomatik kaydedildiğini söyleyebilir; Grok Bot için bu normaldir.",
+        "caveat": "Sıralama kontrolleri ve backlink analizi gibi ücretli işlemler yazma araçlarıyla yapılır. Ücret, projenizin ödeme kaynağından alınır. Bu işlemleri çalıştırmadan önce bottan maliyeti onaylamasını isteyin."
+      },
+      "claude-desktop": {
+        "label": "Claude (web ve masaüstü)",
+        "hint": "bağlayıcı",
+        "note": "Özelleştir, Bağlayıcılar, Özel bağlayıcı ekle yolunu izleyin, URL’yi yapıştırın ve oturum açmayı onaylayın.",
+        "caveat": "Claude her aracı kullanıma sunar. Her yazma aracını ilk kez kullanmadan önce izin ister. “Her zaman izin ver” seçeneğini yalnızca gözetimsiz çalıştırılmasına güvendiğiniz araçlar için kullanın. “Research” modu, araçları izin istemeden çalıştırır. Bu modda yazma araçlarını kapatın."
+      },
+      "other": {
+        "label": "Herhangi bir MCP istemcisi",
+        "hint": "manuel",
+        "note": "OAuth ile oturum açılan Streamable HTTP. URL’de anahtar yok."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP uç noktası",
+      "description": "Listede olmayan bir araç mı kullanıyorsunuz? Bu adresi ona yapıştırın ve bisibility hesabınızla oturum açın.",
+      "copy": "MCP URL’sini kopyala",
+      "selfHosted": "Kendi sunucunuzda mı barındırıyorsunuz? Bunun yerine kendi adresinizi kullanın: '<your-instance>'/api/mcp",
+      "toolScope": "Salt okunur olarak işaretlenen araçlar: {readOnly} / {total}. İstemciler ve onaylanan kapsamlar araç kullanılabilirliğini kısıtlayabilir. Sıralama kontrolleri ve backlink analizi gibi ücretli işlemler yazma araçlarıyla yapılır. Kayıtlı raporlar ve maliyet tahminleri salt okunurdur."
+    },
+    "apiKey": {
+      "heading": "API anahtarı",
+      "scope": "kapsam: {scope}",
+      "scopeRead": "Salt okunur",
+      "scopeWrite": "Okuma ve yazma",
+      "scopeAdmin": "Tam erişim",
+      "description": "Her gece çalışan bir betik gibi siz olmadan çalışması gereken işler için kullanın.{created, select, none {} other { {created}.}}",
+      "created": "{date} tarihinde oluşturuldu",
+      "manage": "“Ayarlar → Geliştiriciler” bölümünde yönet",
+      "none": "Henüz API anahtarı yok. Proje yöneticileri “Ayarlar → Geliştiriciler” bölümünden yeni bir anahtar oluşturabilir.",
+      "copyCurl": "curl örneğini kopyala"
+    },
+    "skills": {
+      "heading": "Beceriler",
+      "planned": "planlanan",
+      "description": "Claude Code, Codex, Cursor ve diğer Agent Skills istemcileri için tüm Bisibility becerilerini kurar.",
+      "footer": "Tek bir beceri komutunu kopyalayın veya listelenen arşivi indirin.",
+      "copyCommand": "Kurulum komutunu kopyala",
+      "copySkill": "{skill} kurulum komutunu kopyala",
+      "archiveDownload": "Arşivi indir",
+      "keyword-import": "Toplu ekle, yinelenenleri ayıkla",
+      "provider-setup": "Bağla, anahtarları doğrula",
+      "weekly-report": "Hareket özeti",
+      "keyword-clustering": "Niyete göre grupla",
+      "seo-audit": "Öncelikli SEO düzeltmeleri",
+      "availableCount": "{count, plural, one {# kullanılabilir} other {# kullanılabilir}}",
+      "domain-onboarding": "İlk domain kurulumu",
+      "bisibility": "Doğru beceriyi bul",
+      "ai-visibility-audit": "Brand Visibility’yi kontrol et",
+      "keyword-opportunity-research": "Anahtar kelime fırsatlarını bul",
+      "rank-tracking-report": "Sıralama değişikliklerini incele",
+      "alert-triage": "Sıralama uyarılarını incele",
+      "backlink-profile-analysis": "Backlink kalitesini değerlendir",
+      "team-api-governance": "Ekip API erişimini yönet",
+      "self-host-health": "Sunucu sağlığını kontrol et",
+      "competitor-analysis": "Rakip performansını karşılaştır",
+      "competitive-landscape": "Rekabet ortamını çıkar",
+      "ai-prompt-research": "Takip edilecek soruları seç",
+      "local-seo": "Yerel harita görünürlüğünü incele",
+      "project-setup": "Proje bağlamını ve takip kurulumunu kaydet",
+      "seo-coach": "Sonraki SEO becerisini seç",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI görünürlüğü",
+        "setup-admin": "Kurulum ve yönetim"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Simge URL’sini kopyala",
+      "description": "bisibility’yi özel bir MCP uygulaması olarak eklerken bu simgeyi kullanın.",
+      "download": "PNG’yi indir",
+      "heading": "MCP uygulama simgesi",
+      "imageAlt": "bisibility uygulama simgesi",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bayt} other {# bayt}}) · 10 KB altında"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "ChatGPT MCP URL’sini kopyala",
+        "description": "Eklentiyi aşağıdaki MCP URL’si ile oluşturun, OAuth’u seçin ve bisibility’de oturum açın. Oluşan eklentiyi kurun.",
+        "title": "2. bisibility’yi ekleyin"
+      },
+      "description": "bisibility’yi ChatGPT’ye bağlayın.",
+      "developerMode": {
+        "description": "ChatGPT Plugins’i açın. Çalışma alanınız özel MCP sunucularına izin vermelidir.",
+        "title": "1. Plugins’i açın"
+      },
+      "dismiss": "“Nasıl başlanır” bölümünü gizle",
+      "firstChat": {
+        "description": "Yeni bir sohbette @ yazın ve bisibility’yi seçin. Şunu deneyin: “{prompt}”",
+        "prompt": {
+          "withChecks": "Bu hafta hangi anahtar kelimeler pozisyon kaybetti?",
+          "withoutChecks": "Hangi projeleri ve anahtar kelimeleri görebilirim?"
+        },
+        "title": "3. Bir sohbet başlatın"
+      },
+      "guideLink": "ChatGPT kurulum rehberi",
+      "heading": "Nasıl başlanır",
+      "note": "Çalışma alanı yöneticinizin özel MCP sunucularına izin vermesi gerekebilir.",
+      "show": "“Nasıl başlanır” bölümünü göster",
+      "clientSwitcher": "AI asistanı",
+      "accessTitle": "Salt okunur erişim",
+      "accessDescription": "Bu ChatGPT bağlantısı proje ve sıralama verisini okuyabilir. Projeleri değiştiremez veya silemez, üyeleri yönetemez ve API anahtarı oluşturamaz.",
+      "claude": {
+        "description": "bisibility’yi Claude’a bağlayın.",
+        "accessTitle": "Okuma ve yazma erişimi",
+        "accessDescription": "Claude, onayladığınız kapsamlar ve mevcut proje izinleriniz dahilinde veriyi okuyabilir ve kullanılabilir yazma araçlarını kullanabilir.",
+        "developerMode": {
+          "title": "1. Bağlayıcıları açın",
+          "description": "Claude’da “Ayarlar → Bağlayıcılar” bölümünü açın ve “Özel bağlayıcı ekle” seçeneğine tıklayın."
+        },
+        "addApp": {
+          "title": "2. bisibility’yi ekleyin",
+          "description": "Adını bisibility koyun ve aşağıdaki MCP URL’sini yapıştırın. Bağlayıcıyı ekleyin, ardından Bağlan’ı seçin ve erişimi gözden geçirmek için bisibility’de oturum açın.",
+          "copyMcpUrl": "Claude MCP URL’sini kopyala"
+        },
+        "firstChat": {
+          "description": "Yeni bir sohbette + menüsünü açın, Bağlayıcılar’ı seçin ve bisibility’yi etkinleştirin. Şunu deneyin: “{prompt}”"
+        },
+        "note": "Çalışma alanı yöneticinizin özel bağlayıcıları eklemesi veya etkinleştirmesi gerekebilir.",
+        "guideLink": "Claude kurulum rehberi"
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Běhy",
+      "runsSections": "Sekce běhů",
+      "schedules": "Rozvrhy"
+    },
+    "filters": {
+      "active": "Aktivní",
+      "all": "Vše",
+      "allSources": "Všechny zdroje",
+      "allStatuses": "Všechny stavy",
+      "finished": "Dokončené",
+      "needsAttention": "Vyžaduje pozornost",
+      "rankChecks": "Kontroly pozic",
+      "runSource": "Zdroj běhu",
+      "runStatus": "Stav běhu",
+      "searchConsole": "Search Console",
+      "source": "Zdroj:",
+      "status": "Stav:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Prohlédněte si historii běhů, nebo zvolte jiný stav a zobrazte dokončené úlohy.",
+      "activeTitle": "Žádné probíhající běhy",
+      "clearFilters": "Vymazat filtry",
+      "filteredDescription": "Změňte nebo vymažte filtry, aby se zobrazily další běhy.",
+      "filteredTitle": "Žádné odpovídající běhy",
+      "historyDescription": "Tady se zobrazí kontroly pozic, běhy Prompt Trackeru a importy ze Search Console.",
+      "historyTitle": "Zatím žádné běhy",
+      "loadError": "Běhy se nepodařilo načíst",
+      "manageSchedules": "Spravovat rozvrhy",
+      "nextPage": "Další stránka",
+      "openSearchConsole": "Otevřít Search Console",
+      "plannedDescription": "Naplánované kontroly pozic se tady zobrazí, než začnou.",
+      "plannedSearchConsoleDescription": "Importy ze Search Console nemají rozvrhy.",
+      "plannedSearchConsoleTitle": "Žádné nadcházející běhy Search Console",
+      "plannedTitle": "Žádné nadcházející běhy",
+      "returnToFirstPage": "Zpět na první stránku",
+      "runCount": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+      "runs": "Běhy",
+      "searchConsoleDescription": "Importujte data ze Search Console, aby se tady uchovávala historie jejích běhů.",
+      "searchConsoleTitle": "Zatím žádné běhy Search Console",
+      "staleDescription": "Uložená pozice v seznamu už těmto filtrům neodpovídá. Pokračujte návratem na první stránku.",
+      "staleTitle": "Tato stránka běhů je zastaralá",
+      "tryAgainDescription": "Zkuste to znovu. Pokud problém přetrvá, vraťte se na první stránku.",
+      "upcomingRuns": "Nadcházející běhy",
+      "viewHistory": "Zobrazit historii běhů"
+    },
+    "table": {
+      "actions": "Akce",
+      "actual": "skutečné",
+      "cost": "Náklady",
+      "finalizedDays": "Uzavřené dny",
+      "notAvailable": "Není k dispozici",
+      "notStarted": "Nespuštěno",
+      "operation": "Úloha",
+      "plannedUpdateFailed": "Naplánovaný běh se nepodařilo aktualizovat. Zkuste to znovu.",
+      "progress": "Průběh",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Běhy projektu",
+      "rankCheck": "Kontrola pozic",
+      "rankCheckApi": "Kontrola pozic přes API",
+      "rankCheckManual": "Ruční kontrola pozic",
+      "rankCheckRetry": "Opakovaná kontrola pozic",
+      "rankCheckScheduled": "Naplánovaná kontrola pozic",
+      "scope": "Rozsah",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Import ze Search Console",
+      "started": "Spuštěno",
+      "status": "Stav",
+      "statusLegend": "Význam stavů",
+      "submitted": "Odesláno",
+      "targets": "Cíle",
+      "type": "Typ",
+      "unit": "Jednotka",
+      "updatingPlannedRun": "Aktualizace naplánovaného běhu",
+      "keywordCount": "{count, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+      "reviewIssue": "Zkontrolovat problém",
+      "reviewUsage": "Zkontrolovat rozpočet a využití",
+      "usageUnconfirmed": "Využití je třeba potvrdit",
+      "connectProvider": "Připojit odpovídajícího poskytovatele",
+      "providerUnavailable": "Poskytovatel není dostupný",
+      "workerUnavailable": "Úloha na pozadí není dostupná",
+      "marketPaused": "Trh je pozastavený",
+      "noActiveKeywords": "Žádná aktivní klíčová slova",
+      "reviewBlocker": "Zkontrolovat, co tento běh blokuje",
+      "targetProgress": "{completed, number} / {total, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# uzavřený den} few {# uzavřené dny} many {# uzavřeného dne} other {# uzavřených dnů}}",
+      "aiTrackingRun": "Měření Prompt Trackeru",
+      "sampleCount": "Vzorky: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# vzorek} few {# vzorky} many {# vzorku} other {# vzorků}}",
+      "costUnknown": "Náklady nepotvrzeny",
+      "knownCost": "Známé náklady {cost} + nepotvrzené",
+      "actualCost": "Náklady {cost}",
+      "planRequired": "Zablokováno: nutný tarif",
+      "verifyProvider": "Zablokováno: ověřte poskytovatele",
+      "blockReason": "Zablokováno: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Akce pro {title}",
+      "deleteRun": "Smazat běh",
+      "plannedUpdateFailed": "Naplánovaný běh se nepodařilo aktualizovat. Zkuste to znovu.",
+      "runNow": "Spustit teď",
+      "skipOnce": "Přeskočit jednou",
+      "viewDetails": "Zobrazit podrobnosti"
+    },
+    "timeline": {
+      "all": "Vše",
+      "active": "Probíhá",
+      "upcoming": "Čeká na spuštění",
+      "history": "Historie",
+      "sections": "Časová osa běhů",
+      "activeHint": "Od nejdříve spuštěných",
+      "upcomingHint": "Od nejbližších.",
+      "historyHint": "Od naposledy dokončených",
+      "noActiveKeywords": "Žádná aktivní klíčová slova",
+      "when": "Kdy",
+      "finishedAt": "Dokončeno",
+      "plannedFor": "Naplánováno na",
+      "retryFrom": "Opakovat od",
+      "readyFrom": "Připraveno od",
+      "parallelWorkers": "Úlohy na pozadí mohou běžet souběžně.",
+      "oldestFirst": "Od nejstarších",
+      "newestFirst": "Od nejnovějších",
+      "waiting": "Čeká na spuštění",
+      "waitingHint": "Čekající běhy. Datumy jsou uvedené tak, jak byly zaznamenány.",
+      "due": "Čas spuštění uplynul",
+      "dueHint": "Čekající úlohy, u kterých už uplynul zaznamenaný čas spuštění nebo opakování.",
+      "later": "Naplánováno později",
+      "laterHint": "Čeká se na budoucí naplánovaný čas.",
+      "pastFailuresHint": "Dřívější běhy, které skončily problémem. Nejde o aktuálně čekající běhy.",
+      "attention": "Vyžaduje pozornost",
+      "pastScheduled": "Po naplánovaném čase",
+      "pastScheduledDays": "Nespuštěno · {count, plural, one {# den po naplánovaném čase} few {# dny po naplánovaném čase} many {# dne po naplánovaném čase} other {# dní po naplánovaném čase}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Naplánováno",
+        "description": "Měření AI čeká na spuštění."
+      },
+      "running": {
+        "label": "Běží",
+        "description": "Zpracovávají se vzorky měření AI."
+      },
+      "completed": {
+        "label": "Dokončeno",
+        "description": "Měření AI skončilo."
+      },
+      "partial": {
+        "label": "Částečné",
+        "description": "Úspěšně se dokončila jen část měření AI."
+      },
+      "blocked": {
+        "label": "Zablokováno",
+        "description": "Měření AI nemohlo pokračovat."
+      },
+      "failed": {
+        "label": "Selhalo",
+        "description": "Měření AI selhalo."
+      },
+      "cancelled": {
+        "label": "Zrušeno",
+        "description": "Měření AI bylo zrušeno."
+      },
+      "skipped": {
+        "label": "Přeskočeno",
+        "description": "Měření AI bylo přeskočeno. Zkontrolujte důvod."
+      },
+      "cost_limit_exceeded": {
+        "label": "Překročen limit nákladů",
+        "description": "Měření AI bylo přeskočeno, protože byl překročen jeho limit nákladů."
+      },
+      "status_unavailable": {
+        "label": "Stav není k dispozici",
+        "description": "Stav měření AI se nepodařilo určit."
+      }
+    },
+    "aiResults": {
+      "title": "Výsledky Prompt Trackeru",
+      "back": "Zpět na běhy",
+      "next": "Další vzorky",
+      "empty": "Pro tento běh se neuchovaly žádné vzorky.",
+      "answer": "Uchovaná odpověď",
+      "citations": "Citované stránky",
+      "observed": "Zjištěno",
+      "model": "Model",
+      "measurement": "Měření",
+      "measurements": {
+        "answer_present": "Odpověď je k dispozici",
+        "aio_not_present": "Bez AI Overview",
+        "partial": "Částečný výsledek",
+        "unavailable": "Není k dispozici",
+        "failed": "Selhalo",
+        "unknown": "Neznámé"
+      }
+    },
+    "summary": {
+      "title": "Souhrn kontroly",
+      "withdrawn": "Tento souhrn byl stažen.",
+      "down": "Pokles",
+      "up": "Nárůst",
+      "failed": "Selhalo",
+      "under_review": "V kontrole",
+      "quiet": "Beze změny / nové",
+      "unavailable": "Nedostupná kontrola",
+      "openRuns": "Otevřít na stránce běhů",
+      "thresholds": "Top {topN}; posun o {positionMove}+ pozic",
+      "version": "Verze souhrnu {version}",
+      "keyword": "Klíčové slovo",
+      "market": "Trh",
+      "positions": "Předchozí → aktuální",
+      "incident": "{count, plural, one {# související incident} few {# související incidenty} many {# souvisejícího incidentu} other {# souvisejících incidentů}}",
+      "run": "Běh {run}",
+      "classification": "Klasifikace v okamžiku čtení: {classification}",
+      "noResult": "Žádný výsledek"
+    }
+  }
+}

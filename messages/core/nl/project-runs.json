@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Runs",
+      "runsSections": "Onderdelen van Runs",
+      "schedules": "Planningen"
+    },
+    "filters": {
+      "active": "Actief",
+      "all": "Alle",
+      "allSources": "Alle bronnen",
+      "allStatuses": "Alle statussen",
+      "finished": "Afgerond",
+      "needsAttention": "Aandacht nodig",
+      "rankChecks": "Positiechecks",
+      "runSource": "Runbron",
+      "runStatus": "Runstatus",
+      "searchConsole": "Search Console",
+      "source": "Bron:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Bekijk de runhistorie of kies een andere status om afgerond werk te vinden.",
+      "activeTitle": "Geen lopende runs",
+      "clearFilters": "Filters wissen",
+      "filteredDescription": "Wijzig of wis de filters om andere runs te zien.",
+      "filteredTitle": "Geen overeenkomende runs",
+      "historyDescription": "Positiechecks, runs van Prompt Tracker en Search Console-imports verschijnen hier.",
+      "historyTitle": "Nog geen runs",
+      "loadError": "Runs konden niet worden geladen",
+      "manageSchedules": "Planningen beheren",
+      "nextPage": "Volgende pagina",
+      "openSearchConsole": "Search Console openen",
+      "plannedDescription": "Geplande positiechecks verschijnen hier voordat ze starten.",
+      "plannedSearchConsoleDescription": "Search Console-imports hebben geen planningen.",
+      "plannedSearchConsoleTitle": "Geen aankomende Search Console-runs",
+      "plannedTitle": "Geen aankomende runs",
+      "returnToFirstPage": "Terug naar de eerste pagina",
+      "runCount": "{count, plural, one {# run} other {# runs}}",
+      "runs": "Runs",
+      "searchConsoleDescription": "Importeer Search Console-gegevens om de runhistorie hier bij te houden.",
+      "searchConsoleTitle": "Nog geen Search Console-runs",
+      "staleDescription": "Deze pagina hoort niet meer bij deze filters. Ga terug naar de eerste pagina om verder te gaan.",
+      "staleTitle": "Deze pagina van Runs is verouderd",
+      "tryAgainDescription": "Probeer het opnieuw. Ga terug naar de eerste pagina als het probleem aanhoudt.",
+      "upcomingRuns": "Aankomende runs",
+      "viewHistory": "Runhistorie bekijken"
+    },
+    "table": {
+      "actions": "Acties",
+      "actual": "werkelijk",
+      "cost": "Kosten",
+      "finalizedDays": "Definitieve dagen",
+      "notAvailable": "Niet beschikbaar",
+      "notStarted": "Niet gestart",
+      "operation": "Taak",
+      "plannedUpdateFailed": "De geplande run kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "progress": "Voortgang",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projectruns",
+      "rankCheck": "Positiecheck",
+      "rankCheckApi": "API-positiecheck",
+      "rankCheckManual": "Handmatige positiecheck",
+      "rankCheckRetry": "Herhaalde positiecheck",
+      "rankCheckScheduled": "Geplande positiecheck",
+      "scope": "Bereik",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console-import",
+      "started": "Gestart",
+      "status": "Status",
+      "statusLegend": "Betekenis van de statussen",
+      "submitted": "Ingediend",
+      "targets": "Doelen",
+      "type": "Type",
+      "unit": "Eenheid",
+      "updatingPlannedRun": "Geplande run bijwerken",
+      "keywordCount": "{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+      "reviewIssue": "Probleem beoordelen",
+      "reviewUsage": "Budget en verbruik bekijken",
+      "usageUnconfirmed": "Verbruik moet worden bevestigd",
+      "connectProvider": "Een ondersteunende provider koppelen",
+      "providerUnavailable": "Provider niet beschikbaar",
+      "workerUnavailable": "Worker niet beschikbaar",
+      "marketPaused": "Markt is gepauzeerd",
+      "noActiveKeywords": "Geen actieve zoekwoorden",
+      "reviewBlocker": "Bekijken wat deze run blokkeert",
+      "targetProgress": "{completed, number} / {total, plural, one {# doel} other {# doelen}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# definitieve dag} other {# definitieve dagen}}",
+      "aiTrackingRun": "Meting van Prompt Tracker",
+      "sampleCount": "Steekproeven: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# steekproef} other {# steekproeven}}",
+      "costUnknown": "Kosten niet bevestigd",
+      "knownCost": "Bekende kosten {cost} + niet bevestigd",
+      "actualCost": "Kosten {cost}",
+      "planRequired": "Geblokkeerd: plan vereist",
+      "verifyProvider": "Geblokkeerd: provider controleren",
+      "blockReason": "Geblokkeerd: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Acties voor {title}",
+      "deleteRun": "Run verwijderen",
+      "plannedUpdateFailed": "De geplande run kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "runNow": "Nu uitvoeren",
+      "skipOnce": "Eenmalig overslaan",
+      "viewDetails": "Details bekijken"
+    },
+    "timeline": {
+      "all": "Alle",
+      "active": "In uitvoering",
+      "upcoming": "Wacht op start",
+      "history": "Historie",
+      "sections": "Tijdlijn van runs",
+      "activeHint": "Eerst gestart",
+      "upcomingHint": "Vroegste eerst.",
+      "historyHint": "Laatst afgerond eerst",
+      "noActiveKeywords": "Geen actieve zoekwoorden",
+      "when": "Wanneer",
+      "finishedAt": "Afgerond",
+      "plannedFor": "Gepland voor",
+      "retryFrom": "Opnieuw vanaf",
+      "readyFrom": "Gereed vanaf",
+      "parallelWorkers": "Workers kunnen parallel draaien.",
+      "oldestFirst": "Oudste eerst",
+      "newestFirst": "Nieuwste eerst",
+      "waiting": "Wacht op start",
+      "waitingHint": "Runs die wachten. Datums worden getoond zoals vastgelegd.",
+      "due": "Starttijd verstreken",
+      "dueHint": "Wachtend werk waarvan het vastgelegde start- of herhaalmoment is verstreken.",
+      "later": "Gepland voor later",
+      "laterHint": "Wacht op een toekomstig gepland tijdstip.",
+      "pastFailuresHint": "Eerdere runs die met een probleem zijn geëindigd. Dit zijn geen runs die nu wachten.",
+      "attention": "Aandacht nodig",
+      "pastScheduled": "Geplande tijd verstreken",
+      "pastScheduledDays": "Niet gestart · {count, plural, one {# dag na de geplande tijd} other {# dagen na de geplande tijd}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Gepland",
+        "description": "De AI-meting wacht op de start."
+      },
+      "running": {
+        "label": "Bezig",
+        "description": "Steekproeven van de AI-meting worden verwerkt."
+      },
+      "completed": {
+        "label": "Voltooid",
+        "description": "De AI-meting is afgerond."
+      },
+      "partial": {
+        "label": "Gedeeltelijk",
+        "description": "Slechts een deel van de AI-meting is geslaagd."
+      },
+      "blocked": {
+        "label": "Geblokkeerd",
+        "description": "De AI-meting kon niet doorgaan."
+      },
+      "failed": {
+        "label": "Mislukt",
+        "description": "De AI-meting is mislukt."
+      },
+      "cancelled": {
+        "label": "Geannuleerd",
+        "description": "De AI-meting is geannuleerd."
+      },
+      "skipped": {
+        "label": "Overgeslagen",
+        "description": "De AI-meting is overgeslagen. Bekijk de reden."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kostenlimiet overschreden",
+        "description": "De AI-meting is overgeslagen omdat de kostenlimiet is overschreden."
+      },
+      "status_unavailable": {
+        "label": "Status niet beschikbaar",
+        "description": "De status van de AI-meting kon niet worden vastgesteld."
+      }
+    },
+    "aiResults": {
+      "title": "Resultaten van Prompt Tracker",
+      "back": "Terug naar Runs",
+      "next": "Volgende steekproeven",
+      "empty": "Voor deze run zijn geen steekproeven bewaard.",
+      "answer": "Bewaard antwoord",
+      "citations": "Geciteerde pagina’s",
+      "observed": "Waargenomen op",
+      "model": "Model",
+      "measurement": "Meting",
+      "measurements": {
+        "answer_present": "Antwoord beschikbaar",
+        "aio_not_present": "AI Overview afwezig",
+        "partial": "Gedeeltelijk resultaat",
+        "unavailable": "Niet beschikbaar",
+        "failed": "Mislukt",
+        "unknown": "Onbekend"
+      }
+    },
+    "summary": {
+      "title": "Samenvatting van de check",
+      "withdrawn": "Deze samenvatting is ingetrokken.",
+      "down": "Gedaald",
+      "up": "Gestegen",
+      "failed": "Mislukt",
+      "under_review": "In beoordeling",
+      "quiet": "Ongewijzigd / nieuw",
+      "unavailable": "Check niet beschikbaar",
+      "openRuns": "Openen op de pagina Runs",
+      "thresholds": "Top {topN}; verschuiving van {positionMove}+ posities",
+      "version": "Versie {version} van de samenvatting",
+      "keyword": "Zoekwoord",
+      "market": "Markt",
+      "positions": "Vorige → huidige",
+      "incident": "{count, plural, one {# gekoppeld incident} other {# gekoppelde incidenten}}",
+      "run": "Run {run}",
+      "classification": "Classificatie op het moment van lezen: {classification}",
+      "noResult": "Geen resultaat"
+    }
+  }
+}

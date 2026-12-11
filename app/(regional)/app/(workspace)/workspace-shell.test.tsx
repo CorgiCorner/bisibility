@@ -50,22 +50,28 @@ vi.mock("@/components/shell/AppFooter", () => ({
 vi.mock("@/components/shell/AppHeader", () => ({
   AppHeader: ({
     actions,
+    allProjects,
     context,
     setupDoneCount,
     setupTotalCount,
     showHostedLinks,
+    utilityActions,
   }: {
     actions: ReactNode;
+    allProjects?: boolean;
     context?: ReactNode;
     setupDoneCount: number;
     setupTotalCount: number;
     showHostedLinks: boolean;
+    utilityActions?: ReactNode;
   }) => (
     <header
+      data-all-projects={allProjects ? "true" : "false"}
       data-header-setup={`${setupDoneCount}/${setupTotalCount}`}
       data-hosted-links={showHostedLinks}
     >
       {actions}
+      {utilityActions}
       {context}
     </header>
   ),
@@ -663,6 +669,28 @@ describe("workspace layout", () => {
     expect(mocks.paletteProps).toHaveBeenCalledWith(
       expect.objectContaining({
         markets: [{ label: "Malaga / Spanish", ref: "pmkt_malaga00000000000000000" }],
+      }),
+    );
+  });
+
+  it("hides spend and assistant chrome and forwards workspaces in allProjects mode", async () => {
+    const projectRef = "prj_f00000000000000000000000";
+    const result = await WorkspaceShell({
+      activeProjectId: "project_1",
+      allProjects: true,
+      children: <div>All projects content</div>,
+      projectRef,
+      showOperationsTray: false,
+    });
+    const markup = renderToStaticMarkup(result);
+
+    expect(markup).toContain('data-all-projects="true"');
+    expect(markup).not.toContain("header-budget-loading");
+    expect(markup).not.toContain("Ask assistant");
+    expect(mocks.paletteProps).toHaveBeenCalledWith(
+      expect.objectContaining({
+        allProjects: true,
+        workspaces: [{ domain: "example.com", name: "Example", publicId: projectRef }],
       }),
     );
   });

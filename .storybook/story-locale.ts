@@ -1,5 +1,6 @@
-import type { AppLocale } from "@/i18n/config";
-export function storyLocale(value: unknown): AppLocale {
+/** Storybook keeps the four locales its fixtures and toolbar cover. */
+export type StoryLocale = "en" | "pl" | "ja" | "es-ES";
+export function storyLocale(value: unknown): StoryLocale {
   return value === "pl" || value === "ja" || value === "es-ES" ? value : "en";
 }
 

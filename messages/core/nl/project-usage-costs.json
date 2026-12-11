@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plan, providerbudgetten en wat SEO je in totaal kost.",
+    "lifetimeHint": "Kosten voor lifetime-licenties worden over 36 maanden verdeeld. Onvolledige maanden worden naar rato berekend.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO-kosten deze maand",
+      "seoHint": "Aandeel van dit project",
+      "provider": "Provideroperaties",
+      "providerHint": "Positiechecks, onderzoek en AI-runs",
+      "subscriptions": "Abonnementen",
+      "subscriptionsHint": "Doorlopende tools",
+      "custom": "Aangepaste items",
+      "customHint": "Eenmalige items",
+      "empty": "Niets vastgelegd voor deze maand."
+    },
+    "card": {
+      "title": "Abonnementen",
+      "description": "Bedragen die je betaalt, niet de prijs van de leverancier.",
+      "add": "Kosten toevoegen",
+      "emptyTitle": "Houd bij wat SEO je kost",
+      "emptyDescription": "Voeg de tools toe waarvoor je betaalt, zodat rapporten de kosten naast de resultaten kunnen tonen. Verbruik van gekoppelde providers wordt automatisch bijgehouden.",
+      "menu": "Acties voor {name}",
+      "edit": "Bewerken",
+      "end": "Beëindigen",
+      "delete": "Verwijderen",
+      "deleteTitle": "Deze kosten verwijderen?",
+      "deleteBody": "Hiermee haal je {name} uit je SEO-kosten.",
+      "cancel": "Annuleren",
+      "columns": {
+        "item": "Item",
+        "type": "Type",
+        "plan": "Plan",
+        "perMonth": "Maandkosten",
+        "actions": "Acties",
+        "project": "Aandeel van dit project"
+      },
+      "deleteShared": "Dit item wordt ook gebruikt door {count, plural, one {# ander project} other {# andere projecten}}. Verwijderen haalt het uit elk project."
+    },
+    "kinds": {
+      "seo_tool": "SEO-tool",
+      "ai": "AI",
+      "analytics": "Analytics",
+      "custom": "Aangepast"
+    },
+    "billing": {
+      "monthly": "Maandelijks",
+      "yearly": "Jaarlijks",
+      "lifetime": "Lifetime",
+      "one_off": "Eenmalig"
+    },
+    "notes": {
+      "trialUntil": "proefperiode tot {date}",
+      "discountUntil": "-{percent, number}% tot {date}"
+    },
+    "drawer": {
+      "addTitle": "Kosten toevoegen",
+      "editTitle": "Kosten bewerken",
+      "tool": "Tool",
+      "name": "Aangepaste tool",
+      "suggest": "Staat je tool er niet bij? Stel deze voor",
+      "plan": "Plan",
+      "planHint": "Typ een plannaam, of kies een gangbare.",
+      "billing": "Facturering",
+      "amount": "Bedrag",
+      "currency": "Valuta",
+      "priceChanges": "Proefperiode en kortingen",
+      "trialUntil": "Gratis proefperiode tot",
+      "discount": "Korting",
+      "percent": "Procent",
+      "money": "Bedrag",
+      "forMonths": "Aantal maanden",
+      "untilDate": "Tot datum",
+      "months": "Maanden",
+      "none": "Geen",
+      "partial": "Alleen een deel van deze kosten hoort bij dit project",
+      "partialHint": "Alleen het gekozen aandeel telt mee voor dit project.",
+      "lands": "{amount} per maand wordt aan dit project toegerekend",
+      "landsOnce": "{amount} wordt aan dit project toegerekend",
+      "started": "Gestart",
+      "footnote": "Bedrag dat je betaalt, niet de prijs van de leverancier",
+      "cancel": "Annuleren",
+      "submit": "Kosten toevoegen",
+      "save": "Opslaan",
+      "then": "daarna",
+      "until": "tot",
+      "aMonth": "per maand",
+      "saveError": "Deze kosten konden niet worden opgeslagen.",
+      "errors": {
+        "amount": "Vul een bedrag in.",
+        "name": "Vul een naam in.",
+        "projects": "Selecteer ook dit project.",
+        "percent": "Vul een percentage van 0 tot 100 in, met maximaal twee cijfers achter de komma.",
+        "trial": "De proefperiode moet eindigen op of na de startdatum.",
+        "discount": "Vul een korting in en geef aan wanneer die eindigt.",
+        "date": "Vul een geldige datum in.",
+        "customType": "Vul maximaal 80 tekens in."
+      },
+      "nameHint": "Je naam voor deze tool, getoond in de lijst met abonnementen.",
+      "description": "Houd projectuitgaven bij voor een duidelijker kostenoverzicht.",
+      "customType": "Aangepast type",
+      "customTypeHint": "Bijvoorbeeld hosting, CRM of design."
+    }
+  }
+}

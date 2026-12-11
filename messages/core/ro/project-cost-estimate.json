@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Utilizare indisponibilă",
+      "headerUsageUnknown": "Utilizare necunoscută",
+      "headerCapTooltip": "Deschide Utilizare pentru limitele și detaliile furnizorilor.",
+      "headerNoCap": "Fără buget · Stabilește unul",
+      "headerNoCapAria": "Fără buget, stabilește unul",
+      "headerUsed": "{percent}% utilizat",
+      "headerAtLeastUsed": "Cel puțin {percent}% utilizat",
+      "headerUnderOne": "Mai puțin de 1% utilizat",
+      "headerAtLeastUnderOne": "Cel puțin o utilizare minimă",
+      "headerExceeded": "Buget depășit",
+      "headerUsageAria": "Utilizarea bugetului: {status}. Vezi detaliile",
+      "headerNoLimit": "Fără limită",
+      "headerWarning": "Avertisment de buget",
+      "headerDetailsTitle": "Cheltuieli de proiect",
+      "headerCredits": "Credite",
+      "headerOwnKeys": "Cheile tale",
+      "headerProject": "Buget de proiect",
+      "headerPartialDetail": "O parte din utilizare este neconfirmată.",
+      "headerReviewRequired": "Utilizarea necesită verificare"
+    },
+    "status": {
+      "unavailable": "Estimarea nu este disponibilă.",
+      "retry": "Reîncearcă",
+      "updating": "Se actualizează estimarea..."
+    },
+    "spendInfo": {
+      "aria": "Despre cheltuielile cu furnizorii",
+      "description": "Limita ta lunară pentru furnizori și utilizarea curentă.",
+      "session": "{spent} în sesiunea curentă",
+      "details": "Detalii",
+      "setBudget": "Stabilește bugetul"
+    }
+  }
+}

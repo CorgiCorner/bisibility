@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Lietotne nevarēja atveidot šo lapu. Pārlādējiet, lai mēģinātu vēlreiz.",
+      "retry": "Pārlādēt lietotni",
+      "title": "Kaut kas nogāja greizi"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Atpakaļ uz lietotni",
+        "description": "Izsekotājs nevarēja pabeigt šo pieprasījumu. Mēģiniet vēlreiz vai atgriezieties lietotnē, kamēr šī lapa atjaunojas.",
+        "retry": "Mēģināt vēlreiz",
+        "status": "500 - servera kļūda",
+        "title": "Izsekotājā radās kļūda"
+      },
+      "notFound": {
+        "backToApp": "Atpakaļ uz lietotni",
+        "description": "Šī lapa, iespējams, ir pārcelta vai nekad nav pastāvējusi.",
+        "status": "404 - nav atrasts",
+        "title": "Šī lapa nav pieejama"
+      }
+    }
+  }
+}

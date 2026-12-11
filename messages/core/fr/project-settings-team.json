@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Membres",
+      "description": "Toutes les personnes qui ont accès à {domain}.",
+      "thisProject": "ce projet",
+      "accessSince": "Accès au projet depuis le {date}.",
+      "you": "toi",
+      "updatingRole": "Mise à jour du rôle…",
+      "inviteMember": "Inviter un membre",
+      "viewerAudit": "Lecteur / audit",
+      "role": {
+        "admin": "Administrateur",
+        "editor": "Éditeur",
+        "owner": "Propriétaire",
+        "viewer": "Lecteur"
+      },
+      "roleDescription": {
+        "admin": "Paramètres, membres et clés",
+        "editor": "Mots-clés, alertes et vues",
+        "viewer": "Tableaux de bord et exportations"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Actions pour {name}",
+      "auditExplanation": "« Lecteur / audit » est un rôle d’audit géré et ne peut pas être attribué comme un rôle standard.",
+      "changeRole": "Changer le rôle",
+      "transferOwnership": "Transférer la propriété",
+      "removeFromProject": "Retirer du projet",
+      "backToActions": "Revenir aux actions"
+    },
+    "invite": {
+      "done": "Terminer",
+      "cancel": "Annuler",
+      "sending": "Envoi en cours",
+      "send": "Envoyer l’invitation",
+      "title": "Inviter un membre de l’équipe",
+      "description": "Cette personne aura accès à {domain}.",
+      "sentTitle": "Invitation envoyée",
+      "sentDescription": "Un e-mail d’invitation a été envoyé à {email}. Tu peux aussi partager ce lien directement.",
+      "copyLink": "Copier le lien d’invitation",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Saisis l’adresse e-mail d’un membre de l’équipe.",
+      "role": "Rôle",
+      "roleDescription": {
+        "admin": "Peut gérer les paramètres, les membres de l’équipe et les clés.",
+        "editor": "Peut gérer les mots-clés, les étiquettes et les règles d’alerte.",
+        "viewer": "Peut consulter les tableaux de bord, les exportations et les rapports."
+      }
+    },
+    "pending": {
+      "title": "Invitations en attente",
+      "description": "Envoyées et pas encore acceptées.",
+      "empty": "Aucune invitation en attente.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Invitation envoyée par {inviter}",
+      "expired": "Expirée",
+      "resend": "Renvoyer",
+      "revokeFor": "Révoquer l’invitation pour {email}",
+      "resendSuccess": "Une nouvelle invitation a été envoyée à {email}.",
+      "expiresIn": "{unit, select, hour {expire dans {count, plural, one {# heure} many {# heures} other {# heures}}} day {expire dans {count, plural, one {# jour} many {# jours} other {# jours}}} other {expire bientôt}}",
+      "expiredAgo": "{unit, select, hour {expirée il y a {count, plural, one {# heure} many {# heures} other {# heures}}} day {expirée il y a {count, plural, one {# jour} many {# jours} other {# jours}}} other {expirée}}",
+      "invitedAgo": "{unit, select, hour {envoyée il y a {count, plural, one {# heure} many {# heures} other {# heures}}} day {envoyée il y a {count, plural, one {# jour} many {# jours} other {# jours}}} other {envoyée}}",
+      "invitedNow": "envoyée à l’instant"
+    },
+    "roles": {
+      "title": "Rôles et accès",
+      "description": "Voici ce que permet chaque rôle. Pour modifier un rôle, utilise la ligne du membre concerné.",
+      "capability": "Autorisation",
+      "view": "Consulter les tableaux de bord, les mots-clés et les exportations",
+      "edit": "Ajouter et modifier des mots-clés, des alertes et des vues",
+      "delete": "Supprimer des mots-clés, des alertes et des concurrents",
+      "keys": "Créer et révoquer des clés API et des webhooks",
+      "manage": "Inviter et gérer les membres",
+      "audit": "Lire le journal d’audit",
+      "billing": "Facturation",
+      "ownership": "Transférer la propriété, supprimer le projet",
+      "permission": "{role} : {capability} : {allowed, select, true {autorisé} other {non autorisé}}",
+      "footnote": "Il n’y a qu’un seul propriétaire, qui peut transférer la propriété. Chaque changement de rôle est inscrit dans le journal d’audit. Les droits d’audit existants s’affichent sur les lignes des membres et ne peuvent pas être attribués ici."
+    },
+    "errors": {
+      "teamChange": "La modification de l’équipe a échoué.",
+      "roleChange": "Le rôle n’a pas pu être modifié.",
+      "inviteSend": "L’invitation n’a pas pu être envoyée.",
+      "inviteUnavailable": "Les invitations sont indisponibles pour ce projet.",
+      "inviteMailer": "L’envoi d’e-mails n’est pas configuré pour les invitations d’équipe.",
+      "memberExists": "Cet utilisateur est déjà membre.",
+      "memberNotEditable": "Ce membre ne peut pas être modifié.",
+      "inviteNotFound": "Invitation introuvable.",
+      "lastManager": "Au moins un administrateur ou un propriétaire doit rester sur le projet.",
+      "chooseNewOwner": "Choisis un autre membre du projet comme propriétaire.",
+      "inviteTemporarilyUnavailable": "Les invitations sont temporairement indisponibles. Réessaie dans un instant.",
+      "inviteRateLimitedSeconds": "Trop d’invitations ont été envoyées. Réessaie dans {count, plural, one {# seconde} many {# secondes} other {# secondes}}.",
+      "inviteRateLimitedMinutes": "Trop d’invitations ont été envoyées. Réessaie dans {count, plural, one {# minute} many {# minutes} other {# minutes}}.",
+      "inviteRecentlySentSeconds": "Cette invitation a été envoyée récemment. Réessaie dans {count, plural, one {# seconde} many {# secondes} other {# secondes}}.",
+      "inviteRecentlySentMinutes": "Cette invitation a été envoyée récemment. Réessaie dans {count, plural, one {# minute} many {# minutes} other {# minutes}}.",
+      "action": "L’action sur l’équipe n’a pas pu être effectuée."
+    }
+  }
+}

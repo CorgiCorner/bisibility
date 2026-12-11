@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Használat nem elérhető",
+      "headerUsageUnknown": "Használat ismeretlen",
+      "headerCapTooltip": "Nyisd meg a „Használat” oldalt a szolgáltatói limitekért és részletekért.",
+      "headerNoCap": "Nincs költségkeret · Beállítás",
+      "headerNoCapAria": "Nincs költségkeret, állíts be egyet",
+      "headerUsed": "{percent} % felhasználva",
+      "headerAtLeastUsed": "Legalább {percent} % felhasználva",
+      "headerUnderOne": "Kevesebb mint 1 % felhasználva",
+      "headerAtLeastUnderOne": "Már történt használat",
+      "headerExceeded": "Költségkeret túllépve",
+      "headerUsageAria": "Költségkeret-használat: {status}. Részletek megtekintése",
+      "headerNoLimit": "Nincs limit",
+      "headerWarning": "Költségkeret-figyelmeztetés",
+      "headerDetailsTitle": "Projektkiadások",
+      "headerCredits": "Kreditek",
+      "headerOwnKeys": "Saját kulcsok",
+      "headerProject": "Projektköltségkeret",
+      "headerPartialDetail": "A használat egy része nincs megerősítve.",
+      "headerReviewRequired": "A használat ellenőrzést igényel"
+    },
+    "status": {
+      "unavailable": "A költségbecslés nem elérhető.",
+      "retry": "Újrapróbálás",
+      "updating": "Költségbecslés frissítése..."
+    },
+    "spendInfo": {
+      "aria": "A szolgáltatói költésről",
+      "description": "A havi szolgáltatói limit és az aktuális használat.",
+      "session": "{spent} ebben a munkamenetben",
+      "details": "Részletek",
+      "setBudget": "Költségkeret beállítása"
+    }
+  }
+}

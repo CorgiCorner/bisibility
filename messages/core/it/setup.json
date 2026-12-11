@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Questa istanza non ha ancora account. Crea l’account amministratore per completare la configurazione.",
+      "email": "Indirizzo email",
+      "name": "Il tuo nome",
+      "notice": "Il primo account diventa l’amministratore dell’istanza. Gli altri accedono normalmente al termine della configurazione.",
+      "sendCode": "Continua",
+      "sendingCode": "Invio del codice...",
+      "title": "Ti diamo il benvenuto in bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "La configurazione dell’amministratore è già completata. Accedi per continuare.",
+      "complete": "Impossibile completare la configurazione. Riprova.",
+      "expiredCode": "Il codice non è corretto o è scaduto. Richiedine uno nuovo e riprova.",
+      "requestCode": "Impossibile inviare il codice. Controlla la configurazione email del server e riprova."
+    },
+    "frame": {
+      "version": "self-hosted · v{version}"
+    },
+    "metadata": {
+      "description": "Crea l’account amministratore per questa installazione di bisibility.",
+      "title": "Configura bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] OTP di accesso per {email}: ******",
+      "description": "La consegna delle email non è ancora configurata, quindi il codice compare nei log del server. Leggerlo lì conferma che hai il controllo di questo server.",
+      "title": "Prendi il codice dai log"
+    },
+    "recovery": {
+      "complete": "Completa la configurazione",
+      "completing": "Completamento della configurazione"
+    },
+    "status": {
+      "administratorExists": "Questa istanza ha già un amministratore. Se ti serve l’accesso da amministratore, chiedilo a chi la gestisce - oppure un operatore del server può riassegnare il ruolo dalla riga di comando.",
+      "complete": "Configurazione completata",
+      "finish": "Completa la configurazione dell’amministratore",
+      "goToApp": "Vai all’app",
+      "pending": "Questa istanza non ha un amministratore. L’account attualmente connesso può completare la configurazione.",
+      "switchAccount": "Cambia account",
+      "switchAccountAria": "Esci e cambia account"
+    },
+    "stepper": {
+      "label": "Configurazione dell’istanza",
+      "progress": "Avanzamento della configurazione"
+    },
+    "success": {
+      "adminPanel": "Apri il pannello di amministrazione",
+      "continue": "Vai al tuo progetto",
+      "description": "Configurazione completata. Ora gestisci tu questa istanza: collega un provider di dati e aggiungi le prime keyword.",
+      "emailDescription": "I codici di accesso per gli altri utenti richiedono un provider email funzionante. Aggiungilo alla configurazione del server prima di invitare qualcuno.",
+      "emailTitle": "Prossimo passo: configura la consegna delle email.",
+      "title": "Sei l’amministratore"
+    },
+    "verify": {
+      "changeEmail": "Usa un’altra email",
+      "description": "Abbiamo inviato un codice di 6 cifre a <recipient>{email}</recipient>. Inseriscilo per verificare l’indirizzo.",
+      "resend": "Reinvia il codice",
+      "submit": "Verifica e crea l’account",
+      "submitting": "Creazione dell’account amministratore in corso...",
+      "title": "Controlla la posta"
+    },
+    "validation": {
+      "email": "Inserisci un indirizzo email valido.",
+      "nameLong": "Il nome deve restare entro 100 caratteri.",
+      "nameRequired": "Inserisci il tuo nome.",
+      "otp": "Inserisci il codice di 6 cifre."
+    }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Додати тег до вибраних",
+      "choose": "Тег",
+      "check": "Перевірити Core Web Vitals",
+      "clear": "Очистити",
+      "remove": "Видалити тег",
+      "selected": "{count, plural, one {Вибрано: #} few {Вибрано: #} many {Вибрано: #} other {Вибрано: #}}"
+    },
+    "byTag": {
+      "addToPages": "Додати до сторінок",
+      "cancel": "Скасувати",
+      "columns": {
+        "actions": "Дії",
+        "existing": "Наявні",
+        "keywords": "Ключові слова",
+        "new": "Нові",
+        "removed": "Видалені",
+        "pages": "Сторінки",
+        "rule": "Правило",
+        "tag": "Тег",
+        "type": "Тип"
+      },
+      "edit": "Редагувати правило",
+      "empty": "На сторінках ще немає тегів.",
+      "hide": "Приховати",
+      "keywordOnly": "{count, plural, one {Ще # тег призначено лише ключовим словам: {names}} few {Ще # теги призначено лише ключовим словам: {names}} many {Ще # тегів призначено лише ключовим словам: {names}} other {Ще # тегу призначено лише ключовим словам: {names}}}",
+      "kind": {
+        "manual": "Вручну",
+        "path_pattern": "Шаблон шляху",
+        "sitemap": "Sitemap",
+        "url_list": "Список URL"
+      },
+      "lead": "Один набір тегів для всього проєкту: той самий тег можна призначити й сторінкам, і ключовим словам.",
+      "manage": "Керувати тегами в налаштуваннях",
+      "remove": "Видалити зі сторінок",
+      "removeBody": "Тег залишиться на ключових словах. Прив’язки до сторінок і правило для сторінок буде видалено.",
+      "removeConfirm": "Видалити зі сторінок",
+      "removeTitle": "Видалити {name} зі сторінок",
+      "ruleHand": "додано вручну",
+      "ruleUrls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}",
+      "show": "Показати",
+      "tableLabel": "Теги на сторінках"
+    },
+    "columns": {
+      "aiCitations": "Цитування ШІ",
+      "clicks": "Кліки",
+      "conversions": "Конв.",
+      "conversionsConnect": "Підключити аналітику",
+      "conversionsEmpty": "Для цієї сторінки немає конверсій за період.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Покази",
+      "index": "Індекс",
+      "keywords": "Ключові слова",
+      "openUrl": "Відкрити {path}",
+      "page": "Сторінка",
+      "position": "Поз.",
+      "sessions": "Сесії",
+      "sitemap": "Sitemap",
+      "status": "Статус",
+      "tags": "Теги",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Додати нотатку",
+      "annotationLabel": "Момент зміни",
+      "annotationOption": "Анотація · {date} · {title}",
+      "caveat": "Це показує тенденцію, а не підтвердження. Інші події, як-от оновлення Google, впливають на обидві групи. Див. маркери G.",
+      "changed": "Змінені",
+      "chartLabel": "Індексована зміна",
+      "chooseAnnotation": "Оберіть анотацію",
+      "dayOf": "День {day, number} з 28. Зміна метрики «{metric}» у відсотках порівняно з {day, plural, one {# днем} few {# днями} many {# днями} other {# дня}} до зміни.",
+      "differenceLabel": "Різниця",
+      "emptyAnnotations": "Анотацій ще немає.",
+      "emptyAnnotationsAction": "Додати нотатку",
+      "emptyOverlap": "Ці теги охоплюють ті самі сторінки, тому групи без змін немає.",
+      "emptyTags": "Тегів сторінок ще немає.",
+      "emptyTagsAction": "Додати теги до сторінок",
+      "finished": "Завершено",
+      "forecastLabel": "Очікувано на цей момент",
+      "forecastUnavailable": "Прогноз недоступний у цій версії",
+      "groupDetail": "{count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}, {metric} порівняно з попереднім періодом",
+      "madeToday": "Зміну внесено сьогодні. Результати почнуть з’являтися завтра.",
+      "metric": {
+        "clicks": "Кліки",
+        "impressions": "Покази",
+        "sessions": "Сесії"
+      },
+      "metricLabel": "Метрика",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Моніторинг",
+      "notEnough": "Недостатньо даних",
+      "notEnoughClicks": "Недостатньо даних про кліки, спробуйте переглянути покази",
+      "overlap": "{count, plural, one {# сторінка має обидва теги й не входить до жодної з груп.} few {# сторінки мають обидва теги й не входять до жодної з груп.} many {# сторінок мають обидва теги й не входять до жодної з груп.} other {# сторінки мають обидва теги й не входять до жодної з груп.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} п. порівняно зі сторінками без змін} negative {{points, number} п. порівняно зі сторінками без змін} other {0 п. порівняно зі сторінками без змін}}",
+      "seriesChanged": "Змінені сторінки",
+      "seriesUnchanged": "Сторінки без змін",
+      "source": {
+        "analytics": "основна аналітика",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Тег: {name} · {pages, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}",
+      "unchanged": "Без змін",
+      "unconnected": "Підключіть {source}, щоб використовувати цю метрику",
+      "waiting": "Очікування"
+    },
+    "cwv": {
+      "checked": "Перевірено {count, plural, one {# сторінку} few {# сторінки} many {# сторінок} other {# сторінки}}.",
+      "error": {
+        "invalid_key": "API-ключ PageSpeed Insights відхилено.",
+        "no_sample": "Виберіть сторінки, що належать до цього проєкту.",
+        "not_connected": "Підключіть PageSpeed Insights перед перевіркою.",
+        "quota": "Вичерпано квоту PageSpeed Insights. Спробуйте пізніше."
+      },
+      "milliseconds": "{value} мс",
+      "needsWork": "Потребує покращення",
+      "none": "-",
+      "pass": "Добре",
+      "poor": "Погано",
+      "seconds": "{value} с",
+      "source": {
+        "field": "Польові дані від реальних користувачів",
+        "lab": "Лабораторна оцінка",
+        "origin": "Польові дані на рівні домену"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Сторінки, що з’являться пізніше, додаються автоматично",
+      "cancel": "Скасувати",
+      "errors": {
+        "exclude_invalid": "Введіть шаблон виключення, що починається з /.",
+        "invalid_url": "Введіть шлях або URL на цьому сайті.",
+        "must_start_with_slash": "Шаблон має починатися з /.",
+        "required": "Введіть шаблон.",
+        "sitemap_required": "Оберіть sitemap.",
+        "tag_required": "Введіть назву тегу.",
+        "too_long": "Цей шаблон задовгий.",
+        "too_many_urls": "Правило може містити не більше 2 000 URL.",
+        "too_many_wildcards": "Шаблон може містити не більше 16 символів підстановки."
+      },
+      "exclude": "Виключити",
+      "excludeAdd": "Додати",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Видалити {pattern}",
+      "handNote": "Правило для автоматичного підбору сторінок не задано. Додайте цей тег до сторінок вручну.",
+      "keywordHint": "{name} уже додано до {count, plural, one {# ключового слова} few {# ключових слів} many {# ключових слів} other {# ключового слова}}",
+      "pattern": "Шаблон",
+      "patternHint": "'{slug}' = один сегмент шляху. * = будь-що.",
+      "preview": "{count, plural, one {Відповідає # сторінка} few {Відповідають # сторінки} many {Відповідає # сторінок} other {Відповідає # сторінки}}",
+      "previewFailed": "Не вдалося завантажити попередній перегляд.",
+      "previewMore": "і ще {count, number}",
+      "rule": "Правило",
+      "save": "Зберегти тег",
+      "saveFailed": "Не вдалося зберегти тег.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Оберіть sitemap",
+      "sitemapEmpty": "URL-адреса файлу sitemap поки невідома.",
+      "tag": "Тег",
+      "tagHint": "Оберіть наявний тег або введіть новий.",
+      "tagKeywords": "Також додати тег до ключових слів, для яких ці сторінки є цільовими",
+      "titleEdit": "Редагувати {name}",
+      "titleNew": "Новий тег",
+      "urls": "Список URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Сторінка з’являється тут, щойно джерело виявляє її URL-адресу. Ці джерела можуть передавати дані про сторінки.",
+      "filtered": "Жодна сторінка не відповідає цим фільтрам.",
+      "title": "Сторінок ще немає"
+    },
+    "existing": {
+      "allTags": "Усі теги",
+      "columns": {
+        "existing": "Наявні",
+        "existingMetric": "{metric}: наявні",
+        "fresh": "Нові",
+        "freshMetric": "{metric}: нові",
+        "share": "Частка нових",
+        "tag": "Тег"
+      },
+      "disabled": "{source} не підключено",
+      "disabledConversions": "Підключіть аналітику, щоб показати конверсії на графіку",
+      "emptyBody": "Знімок – це дата та список URL, які існували того дня. Метрики залишаються в кожному джерелі, тому будь-яку метрику можна розділити на сторінки, що існували в день знімка, і сторінки, додані пізніше.",
+      "emptyTitle": "Знімка сторінок ще немає",
+      "metric": {
+        "ai_cites": "Цитування ШІ",
+        "clicks": "Кліки",
+        "conversions": "Конверсії",
+        "option": "{metric} · {source}",
+        "sessions": "Сесії"
+      },
+      "metricLabel": "Метрика",
+      "noSource": "Підключіть Search Console, аналітику або видимість у ШІ, щоб порівняти сторінки, що існували в день знімка, зі сторінками, доданими пізніше.",
+      "rolling": "Для сесій використовується останнє ковзне 28-денне вікно, а не денний підсумок.",
+      "series": {
+        "existing": "Наявні сторінки",
+        "fresh": "Нові сторінки",
+        "removed": "Видалені сторінки"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Останні 28 днів",
+        "since": "Від знімка"
+      },
+      "spanLabel": "Період",
+      "summaryExisting": "Наявні сторінки: {total, number} · {pages, number} з {snapshot, plural, one {# сторінки} few {# сторінок} many {# сторінок} other {# сторінки}}",
+      "summaryFresh": "Нові сторінки: {total, number} · {pages, plural, one {# сторінку додано} few {# сторінки додано} many {# сторінок додано} other {# сторінки додано}} після знімка",
+      "summaryRemoved": "Видалені: {total, number} · {pages, plural, one {# сторінка зникла} few {# сторінки зникли} many {# сторінок зникли} other {# сторінки зникло}} із sitemap",
+      "tableLabel": "Наявні та нові сторінки за тегами",
+      "title": "{metric}: сума від моменту знімка"
+    },
+    "filters": {
+      "any": "Будь-який",
+      "clear": "Очистити фільтри",
+      "index": "Індекс",
+      "label": "Фільтри",
+      "sitemap": "Sitemap",
+      "source": "Джерело",
+      "title": "Фільтри",
+      "coverage": "Стан покриття",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Не перевірено",
+        "needs_work": "Потребує покращення",
+        "pass": "Добре",
+        "poor": "Погано"
+      },
+      "clearCoverage": "Очистити стан покриття {reason}"
+    },
+    "indexGroup": {
+      "indexed": "В індексі",
+      "inspection_failed": "Помилка перевірки",
+      "not_checked": "Не перевірено",
+      "not_indexed": "Не в індексі"
+    },
+    "columnNotConnected": "{source} не підключено",
+    "keywordsLink": "Ключові слова для {path}",
+    "loadFailed": "Не вдалося завантажити список сторінок.",
+    "missing": "Немає даних {source} для цієї сторінки.",
+    "paste": {
+      "added": "{count, plural, one {Додано: #} few {Додано: #} many {Додано: #} other {Додано: #}}",
+      "cancel": "Скасувати",
+      "description": "Одна URL-адреса або шлях на рядок, не більше 500 рядків.",
+      "existing": "{count, plural, one {Уже в списку: #} few {Уже в списку: #} many {Уже в списку: #} other {Уже в списку: #}}",
+      "label": "URL",
+      "line": "Рядок {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Відхилені рядки",
+      "submit": "Додати сторінки",
+      "title": "Вставити URL"
+    },
+    "plausibleWindow": "Plausible зберігає ковзне вікно 28 днів.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Ця URL-адреса належить іншому сайту.",
+      "invalid": "Введіть URL або шлях на цьому сайті.",
+      "missingDomain": "У цього проєкту немає домену сайту.",
+      "tooMany": "За одне оновлення можна додати не більше 50 000 URL.",
+      "tooManyLines": "Вставте не більше 500 рядків."
+    },
+    "refresh": {
+      "done": "Сторінки оновлено ({count, number}).",
+      "failed": "Не вдалося оновити сторінки."
+    },
+    "search": {
+      "label": "Пошук за шляхом",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Усі",
+      "inSnapshot": "У знімку",
+      "listed": "У sitemap",
+      "new": "Нові",
+      "notListed": "Немає в sitemap",
+      "removed": "Видалені"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}",
+      "bannerRegistry": "У цього проєкту не було sitemap, тому знімок містить усі сторінки з реєстру. Метрики не копіюються. Кожне джерело зберігає власну щоденну історію.",
+      "bannerSitemap": "Метрики не копіюються. Кожне джерело зберігає власну щоденну історію, тому будь-яку метрику можна розділити на сторінки, що існували цього дня, і сторінки, додані пізніше.",
+      "bannerTitle": "Знімок {label} · {date}",
+      "button": "Зберегти знімок сторінок",
+      "cancel": "Скасувати",
+      "confirmBody": "Новий знімок стане базою для порівняння. Поточний буде заархівовано, а не видалено.",
+      "confirmTitle": "Зберегти новий знімок сторінок?",
+      "dateLabel": "База: {date}",
+      "failed": "Не вдалося зберегти знімок.",
+      "openAnnotations": "Відкрити в анотаціях",
+      "replace": "Зберегти новий знімок",
+      "taken": "Знімок сторінок збережено ({count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}).",
+      "results": "Переглянути результати від цього знімка"
+    },
+    "status": {
+      "gone": "Зникла · День {day, number}",
+      "in_snapshot": "У знімку",
+      "new": "Нова · День {day, number}",
+      "redirected": "Переспрямована · День {day, number}",
+      "removed": "Видалена · День {day, number}"
+    },
+    "sitemapState": {
+      "listed": "У списку",
+      "notListed": "Немає в списку",
+      "notChecked": "Sitemap не перевірено",
+      "notCheckedCell": "Не перевірено",
+      "notCheckedHint": "Стане доступно після того, як система моніторингу зчитає файл sitemap проєкту.",
+      "lastRead": "Останнє успішне зчитування: {date} UTC",
+      "freshnessHint": "Належність до sitemap визначається на основі успішних зчитувань за останні 48 годин. Сторінки, вперше виявлені після зчитування sitemap, залишаються неперевіреними, доки всі файли sitemap не буде зчитано знову.",
+      "absenceNotChecked": "Відсутність у sitemap: не перевірено"
+    },
+    "sourceKind": {
+      "ai_citation": "Цитування ШІ",
+      "ai_visibility": "Видимість у ШІ",
+      "analytics": "Аналітика",
+      "analyticsConversions": "Аналітика / Конверсії",
+      "manual": "Вручну",
+      "page_indexing": "Індекс",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Додати джерело",
+      "connect": "Підключити",
+      "hint": "Основне джерело для сесій і конверсій. Натисніть, щоб змінити.",
+      "label": "Колонки з",
+      "paste": "Вставити URL",
+      "refresh": "Оновити зараз",
+      "refreshing": "Оновлення",
+      "state": {
+        "beta": "Бета",
+        "connected": "Підключено",
+        "not_connected": "Не підключено"
+      }
+    },
+    "tableLabel": "Сторінки проєкту",
+    "tabs": {
+      "all": "Усі сторінки",
+      "byTag": "За тегами",
+      "compare": "Порівняння",
+      "existingVsNew": "Наявні та нові",
+      "navigation": "Подання сторінок"
+    },
+    "tags": {
+      "all": "Усі теги",
+      "new": "Новий тег"
+    },
+    "export": {
+      "csv": "Експортувати CSV",
+      "hint": "Експортуються всі відповідні рядки та видимі колонки, до 5 000 рядків. Теги розділяються пробілом, вертикальною рискою та пробілом ( | ).",
+      "empty": "Немає відповідних сторінок для експорту.",
+      "tooLarge": "У цьому поданні понад {count, number} сторінок. Звузьте пошук або фільтри й експортуйте знову. Файл не завантажено.",
+      "failed": "Не вдалося експортувати сторінки. Спробуйте ще раз."
+    }
+  }
+}

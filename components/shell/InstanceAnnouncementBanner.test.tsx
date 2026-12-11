@@ -1,10 +1,41 @@
 import { renderWithSharedMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { InstanceAnnouncementBanner } from "./InstanceAnnouncementBanner";
 
 describe("instance announcement banner", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("sets data-scroll based on measured overflow without rendering a pause button", () => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(240);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(640);
+    const { rerender } = render(
+      <InstanceAnnouncementBanner
+        announcement={{
+          title: "Issue",
+          message: "Very long announcement copy",
+          href: "",
+          linkLabel: "",
+        }}
+        defaultLinkLabel="Details"
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveAttribute("data-scroll", "true");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(120);
+    rerender(
+      <InstanceAnnouncementBanner
+        announcement={{ title: "Issue", message: "Short", href: "", linkLabel: "" }}
+        defaultLinkLabel="Details"
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveAttribute("data-scroll", "false");
+  });
+
   it("lets keyboard users focus the message region before its controls", async () => {
     const user = userEvent.setup();
     render(
@@ -16,28 +47,14 @@ describe("instance announcement banner", () => {
     await user.tab();
     expect(screen.getByRole("region", { name: "Issue" })).toHaveFocus();
   });
-  it("pauses and resumes scrolling through an accessible button", async () => {
-    const user = userEvent.setup();
+  it("does not render a pause or resume scrolling button", () => {
     render(
       <InstanceAnnouncementBanner
         announcement={{ title: "Issue", message: "Investigating", href: "", linkLabel: "" }}
         defaultLinkLabel="Details"
       />,
     );
-    const pause = screen.getByRole("button", { name: "Pause scrolling" });
-    expect(pause).toHaveAttribute("aria-pressed", "false");
-    await user.click(pause);
-    expect(screen.getByRole("button", { name: "Resume scrolling" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(screen.getByRole("status")).toHaveAttribute("data-paused", "true");
-    await user.click(screen.getByRole("button", { name: "Resume scrolling" }));
-    expect(screen.getByRole("button", { name: "Pause scrolling" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    expect(screen.getByRole("status")).not.toHaveAttribute("data-paused");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
   it("renders administrator text as escaped content and supplies a localized link fallback", () => {
     const { container } = render(

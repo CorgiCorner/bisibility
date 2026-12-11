@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
       type: "provider_connection",
     });
 
-    await assertRequestAccess(project.id);
+    await assertRequestAccess(project.id, { provider: query.provider });
 
     const install = {
       actorId: actor.id,

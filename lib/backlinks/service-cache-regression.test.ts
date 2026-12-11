@@ -10,6 +10,7 @@ const fixtures = vi.hoisted(() => ({
   prisma: {
     project: { findFirst: vi.fn() },
     backlinkSnapshot: { findFirst: vi.fn() },
+    providerLookupCache: { deleteMany: vi.fn() },
     $transaction: vi.fn(),
   },
   provider: {
@@ -77,6 +78,7 @@ describe("failed summary with real cache control flow", () => {
       ],
     });
     fixtures.prisma.backlinkSnapshot.findFirst.mockResolvedValue(null);
+    fixtures.prisma.providerLookupCache.deleteMany.mockResolvedValue({ count: 0 });
     fixtures.provider.fetchBacklinksSummary.mockResolvedValue({ costCents: 2, summary });
     fixtures.provider.fetchBacklinksHistory.mockRejectedValue(
       new ProviderUsagePersistenceError({
@@ -162,7 +164,7 @@ describe("failed summary with real cache control flow", () => {
     expect(larger).toMatchObject({ ok: true, fetchedRowCount: 1000, cached: false });
     expect(fixtures.provider.fetchBacklinksRows).toHaveBeenCalledTimes(2);
   });
-  it("evicts every cached sample reference when its snapshot advances", async () => {
+  it("evicts any legacy cached sample reference when its snapshot advances", async () => {
     const scope = {
       includeSubdomains: true,
       mode: "as_is" as const,
@@ -171,13 +173,15 @@ describe("failed summary with real cache control flow", () => {
       scope: "site" as const,
       target: "example.org",
     };
-    for (const limit of [100, 300, 500, 1000])
-      fixtures.values.set(
-        `bl:v3:fixture_project:dataforseo:example.org:site:1:as_is:${limit}`,
-        "old-reference",
-      );
+    const expectedKeys = [100, 300, 500, 1000].map(
+      (limit) => `bl:v3:fixture_project:dataforseo:example.org:site:1:as_is:${limit}`,
+    );
     await invalidateBacklinksCache(scope);
-    expect(fixtures.values.size).toBe(0);
-    expect(fixtures.redis.del).toHaveBeenCalledTimes(4);
+    expect(fixtures.prisma.providerLookupCache.deleteMany).toHaveBeenCalledTimes(4);
+    for (const key of expectedKeys) {
+      expect(fixtures.prisma.providerLookupCache.deleteMany).toHaveBeenCalledWith({
+        where: { key },
+      });
+    }
   });
 });

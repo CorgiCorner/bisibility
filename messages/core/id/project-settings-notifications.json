@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Saluran",
+      "description": "Tujuan pengiriman peringatan saat terpicu. Kondisi peringatan dikonfigurasi di halaman \"Peringatan\".",
+      "eventsAndChannels": "Event dan saluran",
+      "event": "Event",
+      "inApp": "Di aplikasi",
+      "email": "Email",
+      "alertFired": "Peringatan terpicu",
+      "checkComplete": "Notifikasi pengecekan",
+      "importFinished": "Impor selesai",
+      "invite": "Undangan",
+      "weeklyReport": "Laporan mingguan",
+      "unavailable": "{label} tidak tersedia",
+      "unavailableHelp": "Tanda strip berarti saluran tidak tersedia untuk event tersebut - laporan mingguan dikirim sebagai email dan hanya sekali sepekan. Email undangan bersifat transaksional dan dikirim ke penerima undangan; preferensi ini tidak mengaturnya.",
+      "saveError": "Status penyimpanan tidak bisa dikonfirmasi. Menampilkan preferensi yang tersimpan.",
+      "providerIncident": "Insiden provider"
+    },
+    "delivery": {
+      "title": "Alamat pengiriman",
+      "description": "Alamat yang menerima email notifikasi.",
+      "manageEmail": "Kelola email",
+      "deliveredTo": "Notifikasi dikirim ke <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notifikasi pengecekan",
+      "modes": {
+        "all": "Semua",
+        "important": "Penting",
+        "none": "Tidak ada"
+      },
+      "descriptions": {
+        "all": "Ringkasan manual dan setiap periode pengecekan terjadwal.",
+        "important": "Ringkasan manual, perubahan signifikan, dan kegagalan.",
+        "none": "Tanpa ringkasan pengecekan. Insiden provider diatur lewat toggle terpisah."
+      },
+      "checkNotificationTopN": "Masuk atau keluar dari top N",
+      "checkNotificationPositionMove": "Perubahan posisi minimum",
+      "thresholdError": "Masukkan bilangan bulat dari 1 sampai 100.",
+      "significantChange": "Perubahan signifikan",
+      "positions": "posisi",
+      "optionDescriptions": {
+        "all": "Semua ringkasan pengecekan",
+        "important": "Perubahan signifikan dan kegagalan",
+        "none": "Ringkasan pengecekan nonaktif"
+      }
+    }
+  }
+}

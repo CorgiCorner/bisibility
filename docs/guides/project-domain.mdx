@@ -1,0 +1,29 @@
+---
+title: "Project domain and history"
+description: "Understand when to change a project's domain versus creating a new project, and how past and future checks behave."
+---
+
+A project uses its configured domain (and its subdomains) to identify matching results in rank checks and to anchor competitor comparisons.
+
+```mermaid
+flowchart LR
+  A["Checks before change<br/>Match old-domain.com<br/>Competitors vs old-domain.com"] --> B["Domain changed to<br/>new-domain.com"]
+  B --> C["Checks after change<br/>Match new-domain.com (+ subdomains)<br/>Competitors vs new-domain.com"]
+```
+
+## When to create a new project instead
+
+Change the domain only when setting up a project before it has collected ranking history or reports—for example, to fix a typo or move a brand to its new primary domain.
+
+If the project already has collected data and you want to track a different website, **create a new project** instead. Keeping each website in its own project prevents historical charts, tracked keywords, and competitor comparisons from mixing two unrelated domains.
+
+## What stays the same
+
+- **Existing checks and saved reports**: Checks that already ran keep their original matched results and ranks as recorded at the time.
+- **Competitor history**: Historical competitor comparisons stay tied to the domain that was configured when those checks ran—past snapshots are not recalculated retroactively.
+
+## What changes for future checks
+
+- **New domain matching**: All checks triggered after you confirm match the new domain and its subdomains as your project's own results.
+- **New competitor comparisons**: Future checks compare configured competitors against the new project domain.
+- **Verification**: Domain ownership verification applies to the active domain, so you will need to verify the new domain if you switch to a different one.

@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "सहेजें",
+      "saved": "सहेजा गया"
+    },
+    "mobileSectionLabel": "सेटिंग्स सेक्शन",
+    "navigationLabel": "सेटिंग्स सेक्शन",
+    "search": {
+      "empty": "कोई सेटिंग नहीं मिली। टाइमज़ोन, API कुंजी या बजट आज़माएं।",
+      "label": "सेटिंग्स खोजें",
+      "placeholder": "सेटिंग्स खोजें...",
+      "results": "{count, plural, one {# सेटिंग मिली} other {# सेटिंग्स मिलीं}}",
+      "resultsLabel": "मेल खाती सेटिंग्स",
+      "sections": {
+        "providerConnections": "प्रोवाइडर / कनेक्शन",
+        "providerUsage": "प्रोवाइडर / उपयोग"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API कुंजियां",
+          "keywords": "api कुंजी टोकन एक्सेस क्रेडेंशियल"
+        },
+        "applicationPlan": {
+          "label": "एप्लिकेशन प्लान",
+          "keywords": "बिलिंग कीमत सब्सक्रिप्शन Cloud सेल्फ़-होस्ट"
+        },
+        "checkFrequency": {
+          "label": "चेक की फ़्रीक्वेंसी",
+          "keywords": "शेड्यूल मैन्युअल दैनिक साप्ताहिक मासिक cron ऑटोमैटिक"
+        },
+        "competitors": {
+          "label": "प्रतिस्पर्धी और ब्रांड के वैकल्पिक नाम",
+          "keywords": "प्रतिस्पर्धा मेंशन साइटेशन"
+        },
+        "defaultDevice": {
+          "label": "डिफ़ॉल्ट डिवाइस",
+          "keywords": "मोबाइल डेस्कटॉप"
+        },
+        "defaultLocation": {
+          "label": "डिफ़ॉल्ट लोकेशन",
+          "keywords": "देश शहर मार्केट क्षेत्र भाषा"
+        },
+        "defaultSerpDepth": {
+          "label": "डिफ़ॉल्ट SERP डेप्थ",
+          "keywords": "टॉप 10 20 50 100 रैंक चेक परिणाम"
+        },
+        "deployWebhooks": {
+          "label": "डिप्लॉय वेबहुक",
+          "keywords": "एंडपॉइंट सीक्रेट डिप्लॉय हुक"
+        },
+        "domainMatching": {
+          "label": "डोमेन मैचिंग",
+          "keywords": "सबडोमेन सटीक रूट url स्कोप"
+        },
+        "experimentalFeatures": {
+          "label": "प्रायोगिक सुविधाएं",
+          "keywords": "मॉड्यूल प्रीव्यू बीटा अल्फ़ा सुविधाएं"
+        },
+        "members": {
+          "label": "सदस्य और आमंत्रण",
+          "keywords": "उपयोगकर्ता आमंत्रित करें भूमिका एक्सेस अनुमतियां"
+        },
+        "notificationChannels": {
+          "label": "सूचना चैनल",
+          "keywords": "ईमेल slack वेबहुक अलर्ट डाइजेस्ट"
+        },
+        "projectManagement": {
+          "label": "प्रोजेक्ट प्रबंधन",
+          "keywords": "बैकअप एक्सपोर्ट माइग्रेशन सेल्फ़-होस्ट प्रोजेक्ट हटाएं ऑडिट इतिहास"
+        },
+        "projectName": {
+          "label": "प्रोजेक्ट का नाम",
+          "keywords": "प्रोजेक्ट का नाम बदलें वर्कस्पेस"
+        },
+        "providerBudgets": {
+          "label": "प्रोवाइडर बजट और उपयोग",
+          "keywords": "आवंटन खर्च लागत बैलेंस कोटा क्रेडिट खोज सीमा"
+        },
+        "providerConnections": {
+          "label": "प्रोवाइडर कनेक्शन",
+          "keywords": "कनेक्ट डिस्कनेक्ट क्रेडेंशियल dataforseo serpapi google search console एनालिटिक्स"
+        },
+        "scheduleTimezone": {
+          "label": "शेड्यूल टाइमज़ोन",
+          "keywords": "टाइम ज़ोन घड़ी utc"
+        },
+        "searchDataSync": {
+          "label": "सर्च डेटा सिंक",
+          "keywords": "gsc रिटेंशन महीने इंपोर्ट रोकें गति"
+        },
+        "stopOnMatch": {
+          "label": "पहले मैच पर चेक रोकें",
+          "keywords": "डोमेन पहला परिणाम डेप्थ लागत"
+        },
+        "tagsAndSegments": {
+          "label": "टैग",
+          "keywords": "व्यवस्थित करें पेज कीवर्ड लेबल नियम मर्ज सेगमेंट"
+        },
+        "conversions": {
+          "label": "कन्वर्ज़न",
+          "keywords": "कन्वर्ज़न लक्ष्य प्राथमिक सोर्स प्रमुख इवेंट राजस्व"
+        },
+        "urlInspectionLimit": {
+          "label": "URL इंस्पेक्शन सीमा",
+          "keywords": "दैनिक कोटा इंडेक्सिंग google search console"
+        },
+        "websiteDomain": {
+          "label": "वेबसाइट डोमेन",
+          "keywords": "वेबसाइट url डोमेन बदलें"
+        },
+        "projectContext": {
+          "label": "Project Context",
+          "keywords": "बिज़नेस ऑडियंस प्रोडक्ट लक्ष्य एजेंट कॉन्टेक्स्ट"
+        },
+        "businessLocations": {
+          "label": "बिज़नेस लोकेशन",
+          "keywords": "बिज़नेस ब्रांच लोकेशन cid प्लेस id लोकल विषय"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "एडवांस्ड",
+      "billing": "बिलिंग",
+      "usage": "उपयोग",
+      "competitors": "प्रतिस्पर्धी",
+      "dataSources": "डेटा सोर्स",
+      "conversions": "कन्वर्ज़न",
+      "developers": "डेवलपर",
+      "experimental": "प्रायोगिक",
+      "general": "सामान्य",
+      "tags": "टैग",
+      "notifications": "सूचनाएं",
+      "team": "टीम",
+      "tracking": "ट्रैकिंग",
+      "context": "Project Context",
+      "businessLocations": "बिज़नेस लोकेशन"
+    },
+    "groups": {
+      "project": "प्रोजेक्ट",
+      "measurement": "मेज़रमेंट",
+      "team": "टीम और बिलिंग",
+      "administration": "प्रशासन"
+    }
+  }
+}

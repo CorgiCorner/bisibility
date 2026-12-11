@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { ButtonGroup } from "@/components/ui/ButtonGroup";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import { Switch } from "@/components/ui/Switch";
 import type { DashboardTranslator, ResolvedWidget, WidgetSpan } from "@/lib/dashboard-layout/types";
@@ -45,64 +46,68 @@ export function DashboardWidgetRow({
 }: Props) {
   const id = useId();
   const title = t(definition.labelKey);
+  const widthLabel = t("span", { title });
+  const fixedSpan = definition.spans.length === 1 ? definition.spans[0] : undefined;
   return (
     <li
       data-widget-id={selection.id}
       data-reason={reason ?? undefined}
       className={cn(
-        "relative grid grid-cols-[2.25rem_minmax(0,1fr)_2.75rem] items-start gap-x-2 rounded-control border border-border p-1.5 sm:gap-x-3 sm:p-2 xl:grid-cols-[34px_1.5rem_minmax(0,1fr)_auto_34px] xl:items-center xl:py-0.75",
-        selection.visible ? "bg-bg-elev" : "bg-bg-inset",
-        dragging && "border-accent bg-accent-soft",
+        "relative flex flex-wrap items-center gap-x-2.5 gap-y-2 rounded-card border px-2.5 py-2 transition-colors sm:flex-nowrap",
+        selection.visible
+          ? "border-border bg-bg-elev hover:border-border-control"
+          : "border-border/70 bg-bg-inset/60 opacity-75 hover:opacity-100",
+        dragging && "border-accent bg-accent-soft opacity-100 shadow-sm",
         dropEdge === "before" &&
-          "before:absolute before:inset-x-0 before:-top-0.75 before:h-0.5 before:bg-accent-solid",
+          "before:absolute before:inset-x-1 before:-top-1 before:h-0.5 before:rounded-full before:bg-accent-solid",
         dropEdge === "after" &&
-          "after:absolute after:inset-x-0 after:-bottom-0.75 after:h-0.5 after:bg-accent-solid",
+          "after:absolute after:inset-x-1 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-accent-solid",
       )}
     >
-      <Button
-        variant="ghost"
-        className="h-9 min-h-9 w-9 min-w-9 cursor-grab p-0 active:cursor-grabbing xl:h-[34px] xl:min-h-[34px] xl:w-[34px] xl:min-w-[34px]"
-        {...handleProps}
-        disabled={saving}
-        aria-label={t("reorder", { title })}
-        aria-describedby={hintId}
-        ref={controlRef("handle")}
-        onKeyDown={(event) => {
-          const target =
-            event.key === "ArrowUp"
-              ? index - 1
-              : event.key === "ArrowDown"
-                ? index + 1
-                : event.key === "Home"
-                  ? 0
-                  : event.key === "End"
-                    ? count - 1
-                    : null;
-          if (target === null) return;
-          event.preventDefault();
-          if (target >= 0 && target < count) onMove(target, "handle");
-        }}
-      >
-        <DotsSixVerticalIcon weight="regular" aria-hidden size={18} />
-      </Button>
-      <span
-        aria-hidden
-        className="hidden text-right text-[13px] leading-5 tabular-nums text-fg-muted xl:block"
-      >
-        {index + 1}
-      </span>
-      <div className="min-w-0 xl:py-0">
-        <div className="flex min-h-9 items-center gap-1.5 xl:min-h-[34px]">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-[34px] min-w-0 shrink-0 cursor-grab text-fg-muted hover:text-fg active:cursor-grabbing"
+          {...handleProps}
+          disabled={saving}
+          aria-label={t("reorder", { title })}
+          aria-describedby={hintId}
+          ref={controlRef("handle")}
+          onKeyDown={(event) => {
+            const target =
+              event.key === "ArrowUp"
+                ? index - 1
+                : event.key === "ArrowDown"
+                  ? index + 1
+                  : event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? count - 1
+                      : null;
+            if (target === null) return;
+            event.preventDefault();
+            if (target >= 0 && target < count) onMove(target, "handle");
+          }}
+        >
+          <DotsSixVerticalIcon weight="regular" aria-hidden size={16} />
+        </Button>
+        <span
+          aria-hidden
+          className="hidden h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bg-inset text-[11px] font-medium tabular-nums text-fg-muted sm:inline-flex"
+        >
+          {index + 1}
+        </span>
+        <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <h3
             id={`${id}-title`}
             className={cn(
               "m-0 min-w-0 break-words text-sm font-medium leading-5",
-              !selection.visible && "text-fg-muted",
+              selection.visible ? "text-fg" : "text-fg-muted",
             )}
           >
             {title}
           </h3>
-
           <DashboardViewHelp
             warning={Boolean(reason)}
             label={t("widgetHelp", { title })}
@@ -114,51 +119,45 @@ export function DashboardWidgetRow({
           />
         </div>
       </div>
-      <div className="col-start-1 col-end-4 flex items-center justify-between min-[360px]:col-start-2 gap-1 xl:col-start-4 xl:col-end-5 xl:row-start-1 xl:mt-0">
-        {definition.spans.length > 1 ? (
-          <MenuSelect
-            ariaLabel={t("span", { title })}
-            compact
-            disabled={saving}
-            value={selection.span}
-            triggerClassName="min-h-9 w-auto min-w-24 px-2 xl:min-h-7"
-            options={definition.spans.map((span) => ({ value: span, label: t(`spans.${span}`) }))}
-            onChange={(span) => {
-              if (span === "standard" || span === "wide") onSpan(span);
-            }}
-          />
-        ) : (
-          <span className="min-w-20 px-2 text-xs text-fg-muted">
-            {t(`spans.${selection.span}`)}
-          </span>
-        )}
-        <div className="ml-auto flex items-center">
+      <div className="flex w-full shrink-0 items-center justify-end gap-2 sm:w-auto">
+        <MenuSelect
+          ariaLabel={fixedSpan ? `${widthLabel} (${t(`spans.${fixedSpan}`)})` : widthLabel}
+          disabled={saving || Boolean(fixedSpan)}
+          value={fixedSpan ?? selection.span}
+          triggerClassName="w-[6.5rem] min-w-0"
+          options={definition.spans.map((span) => ({ value: span, label: t(`spans.${span}`) }))}
+          onChange={(span) => {
+            if (span === "standard" || span === "wide") onSpan(span);
+          }}
+        />
+        <ButtonGroup variant="secondary" className="shrink-0">
           {(["up", "down"] as const).map((direction) => (
             <Button
               key={direction}
-              variant="ghost"
-              className="h-9 min-h-9 w-11 min-w-11 p-0 xl:h-[34px] xl:min-h-[34px] xl:w-[34px] xl:min-w-[34px]"
+              variant="outline"
+              size="sm"
+              className="min-w-0"
               disabled={saving || (direction === "up" ? index === 0 : index === count - 1)}
               aria-label={t(direction === "up" ? "moveUp" : "moveDown", { title })}
               ref={controlRef(direction)}
               onClick={() => onMove(index + (direction === "up" ? -1 : 1), direction)}
             >
               {direction === "up" ? (
-                <CaretUpIcon weight="regular" aria-hidden size={16} />
+                <CaretUpIcon weight="regular" aria-hidden size={14} />
               ) : (
-                <CaretDownIcon weight="regular" aria-hidden size={16} />
+                <CaretDownIcon weight="regular" aria-hidden size={14} />
               )}
             </Button>
           ))}
-        </div>
+        </ButtonGroup>
+        <Switch
+          className="shrink-0 border-0 bg-transparent"
+          checked={selection.visible}
+          disabled={saving}
+          aria-labelledby={`${id}-title`}
+          onChange={(event) => onVisible(event.currentTarget.checked)}
+        />
       </div>
-      <Switch
-        className="col-start-3 row-start-1 min-h-9 w-11 justify-center border-0 bg-transparent p-0 xl:col-start-5 xl:min-h-[34px] xl:w-[34px]"
-        checked={selection.visible}
-        disabled={saving}
-        aria-labelledby={`${id}-title`}
-        onChange={(event) => onVisible(event.currentTarget.checked)}
-      />
     </li>
   );
 }

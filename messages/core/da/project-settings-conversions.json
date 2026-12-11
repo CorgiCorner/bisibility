@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverteringer defineres én gang for dette projekt. Hver forbundet analysekilde beholder sine egne daglige tal, og den primære kilde er standardvisningen.",
+    "sources": {
+      "title": "Kilder",
+      "description": "Vælg den primære kilde til standardvisningen. Skifter du den, bevares alle kilders data, og der tilføjes en note i diagrammet.",
+      "connected": "Forbundet",
+      "notConnected": "Ikke forbundet",
+      "connect": "Forbind",
+      "primary": "Primær",
+      "primaryFor": "Primær kilde: {source}",
+      "last28": "{count} i de seneste 28 dage",
+      "lastDay": "Seneste dag med data: {date}",
+      "noData": "Ingen konverteringsdata endnu",
+      "ga4Together": "GA4 rapporterer alle vigtige hændelser samlet.",
+      "plausibleOrganic": "Målkonverteringer fra organisk søgning, ét dagligt tal pr. landingsside.",
+      "syncNow": "Synkronisér nu",
+      "syncing": "Synkroniserer...",
+      "syncError": "Kilden kunne ikke synkroniseres.",
+      "syncActivation": "Synkronisering af denne kilde kræver en betalt plan. Aktivér en betalt plan for at synkronisere den. Data, der allerede er importeret, forbliver tilgængelige.",
+      "confirmTitle": "Skift den primære konverteringskilde?",
+      "confirmBody": "Diagrammer bruger {source} som standardvisning. Eksisterende data bevares, og der tilføjes en note, så et spring har en forklaring.",
+      "confirmAction": "Skift primær kilde",
+      "cancel": "Annuller",
+      "error": "Den primære kilde kunne ikke gemmes."
+    },
+    "comparison": {
+      "title": "Alle kilder side om side",
+      "description": "Aktiverede konverteringer i de seneste 28 dage, én kolonne pr. forbundet kilde.",
+      "goal": "Konvertering",
+      "primary": "Primær",
+      "notReported": "Ikke rapporteret",
+      "empty": "Ingen aktiverede konverteringer i de seneste 28 dage.",
+      "tableLabel": "Konverteringer pr. kilde"
+    },
+    "goals": {
+      "title": "Konverteringer",
+      "description": "Omdøb en konvertering for dette projekt, eller udelad den fra optællingen. Navnet i værktøjet forbliver, som kilden rapporterer det.",
+      "emptyTitle": "Ingen konverteringer endnu",
+      "emptyDescription": "Når en forbundet kilde rapporterer en konvertering, vises den her.",
+      "sourceName": "Navn i værktøjet",
+      "displayNameLabel": "Visningsnavn for {name}",
+      "enabled": "Aktiveret",
+      "countsRevenue": "Tæller omsætning",
+      "last28": "Seneste 28 dage",
+      "error": "Konverteringen kunne ikke gemmes."
+    }
+  }
+}

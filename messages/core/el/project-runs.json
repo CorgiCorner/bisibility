@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Εκτελέσεις",
+      "runsSections": "Ενότητες εκτελέσεων",
+      "schedules": "Προγραμματισμοί"
+    },
+    "filters": {
+      "active": "Ενεργές",
+      "all": "Όλες",
+      "allSources": "Όλες οι πηγές",
+      "allStatuses": "Όλες οι καταστάσεις",
+      "finished": "Ολοκληρωμένες",
+      "needsAttention": "Χρειάζονται προσοχή",
+      "rankChecks": "Έλεγχοι θέσεων",
+      "runSource": "Πηγή εκτέλεσης",
+      "runStatus": "Κατάσταση εκτέλεσης",
+      "searchConsole": "Search Console",
+      "source": "Πηγή:",
+      "status": "Κατάσταση:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Έλεγξε το ιστορικό εκτελέσεων ή επίλεξε άλλη κατάσταση για να βρεις ολοκληρωμένες εργασίες.",
+      "activeTitle": "Καμία εκτέλεση σε εξέλιξη",
+      "clearFilters": "Καθαρισμός φίλτρων",
+      "filteredDescription": "Άλλαξε ή καθάρισε τα φίλτρα για να δεις άλλες εκτελέσεις.",
+      "filteredTitle": "Καμία εκτέλεση που να ταιριάζει",
+      "historyDescription": "Οι έλεγχοι θέσεων, οι εκτελέσεις Prompt Tracker και οι εισαγωγές Search Console θα εμφανίζονται εδώ.",
+      "historyTitle": "Καμία εκτέλεση ακόμα",
+      "loadError": "Δεν ήταν δυνατή η φόρτωση των εκτελέσεων",
+      "manageSchedules": "Διαχείριση προγραμματισμών",
+      "nextPage": "Επόμενη σελίδα",
+      "openSearchConsole": "Άνοιγμα Search Console",
+      "plannedDescription": "Οι προγραμματισμένοι έλεγχοι θέσεων εμφανίζονται εδώ πριν ξεκινήσουν.",
+      "plannedSearchConsoleDescription": "Οι εισαγωγές Search Console δεν έχουν προγραμματισμούς.",
+      "plannedSearchConsoleTitle": "Καμία επερχόμενη εκτέλεση Search Console",
+      "plannedTitle": "Καμία επερχόμενη εκτέλεση",
+      "returnToFirstPage": "Επιστροφή στην πρώτη σελίδα",
+      "runCount": "{count, plural, one {# εκτέλεση} other {# εκτελέσεις}}",
+      "runs": "Εκτελέσεις",
+      "searchConsoleDescription": "Κάνε εισαγωγή δεδομένων Search Console για να διατηρείται εδώ το ιστορικό εκτελέσεων.",
+      "searchConsoleTitle": "Καμία εκτέλεση Search Console ακόμα",
+      "staleDescription": "Ο δείκτης σελίδας δεν αντιστοιχεί πλέον σε αυτά τα φίλτρα. Επίστρεψε στην πρώτη σελίδα για να συνεχίσεις.",
+      "staleTitle": "Αυτή η σελίδα «Εκτελέσεις» δεν είναι πλέον ενημερωμένη",
+      "tryAgainDescription": "Δοκίμασε ξανά. Αν το πρόβλημα επιμένει, επίστρεψε στην πρώτη σελίδα.",
+      "upcomingRuns": "Επερχόμενες εκτελέσεις",
+      "viewHistory": "Προβολή ιστορικού εκτελέσεων"
+    },
+    "table": {
+      "actions": "Ενέργειες",
+      "actual": "πραγματικό",
+      "cost": "Κόστος",
+      "finalizedDays": "Οριστικοποιημένες ημέρες",
+      "notAvailable": "Μη διαθέσιμο",
+      "notStarted": "Δεν έχει ξεκινήσει",
+      "operation": "Εργασία",
+      "plannedUpdateFailed": "Η προγραμματισμένη εκτέλεση δεν ενημερώθηκε. Δοκίμασε ξανά.",
+      "progress": "Πρόοδος",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Εκτελέσεις έργου",
+      "rankCheck": "Έλεγχος θέσεων",
+      "rankCheckApi": "Έλεγχος θέσεων μέσω API",
+      "rankCheckManual": "Χειροκίνητος έλεγχος θέσεων",
+      "rankCheckRetry": "Επανάληψη ελέγχου θέσεων",
+      "rankCheckScheduled": "Προγραμματισμένος έλεγχος θέσεων",
+      "scope": "Εύρος",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Εισαγωγή Search Console",
+      "started": "Ξεκίνησε",
+      "status": "Κατάσταση",
+      "statusLegend": "Επεξήγηση καταστάσεων",
+      "submitted": "Υποβλήθηκε",
+      "targets": "Στόχοι",
+      "type": "Τύπος",
+      "unit": "Μονάδα",
+      "updatingPlannedRun": "Ενημέρωση προγραμματισμένης εκτέλεσης",
+      "keywordCount": "{count, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+      "reviewIssue": "Έλεγχος προβλήματος",
+      "reviewUsage": "Έλεγχος προϋπολογισμού και χρήσης",
+      "usageUnconfirmed": "Η χρήση χρειάζεται επιβεβαίωση",
+      "connectProvider": "Σύνδεση υποστηριζόμενου παρόχου",
+      "providerUnavailable": "Μη διαθέσιμος πάροχος",
+      "workerUnavailable": "Μη διαθέσιμος worker",
+      "marketPaused": "Η αγορά είναι σε παύση",
+      "noActiveKeywords": "Καμία ενεργή λέξη-κλειδί",
+      "reviewBlocker": "Έλεγξε τι εμποδίζει αυτή την εκτέλεση",
+      "targetProgress": "{completed, number} / {total, plural, one {# στόχος} other {# στόχοι}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# οριστικοποιημένη ημέρα} other {# οριστικοποιημένες ημέρες}}",
+      "aiTrackingRun": "Μέτρηση Prompt Tracker",
+      "sampleCount": "Δείγματα: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# δείγμα} other {# δείγματα}}",
+      "costUnknown": "Το κόστος δεν έχει επιβεβαιωθεί",
+      "knownCost": "Γνωστό κόστος {cost} + ανεπιβεβαίωτο",
+      "actualCost": "Κόστος {cost}",
+      "planRequired": "Αποκλεισμένη: απαιτείται πλάνο",
+      "verifyProvider": "Αποκλεισμένη: επιβεβαίωση παρόχου",
+      "blockReason": "Αποκλεισμένη: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Ενέργειες για {title}",
+      "deleteRun": "Διαγραφή εκτέλεσης",
+      "plannedUpdateFailed": "Η προγραμματισμένη εκτέλεση δεν ενημερώθηκε. Δοκίμασε ξανά.",
+      "runNow": "Εκτέλεση τώρα",
+      "skipOnce": "Παράλειψη μιας φοράς",
+      "viewDetails": "Προβολή λεπτομερειών"
+    },
+    "timeline": {
+      "all": "Όλα",
+      "active": "Σε εξέλιξη",
+      "upcoming": "Σε αναμονή εκκίνησης",
+      "history": "Ιστορικό",
+      "sections": "Χρονολόγιο εκτελέσεων",
+      "activeHint": "Με σειρά εκκίνησης",
+      "upcomingHint": "Πρώτα οι αμέσως επόμενες.",
+      "historyHint": "Πρώτα οι πρόσφατα ολοκληρωμένες",
+      "noActiveKeywords": "Καμία ενεργή λέξη-κλειδί",
+      "when": "Πότε",
+      "finishedAt": "Ολοκληρώθηκε",
+      "plannedFor": "Προγραμματισμένη για",
+      "retryFrom": "Επανάληψη από",
+      "readyFrom": "Έτοιμη από",
+      "parallelWorkers": "Οι workers μπορούν να τρέχουν παράλληλα.",
+      "oldestFirst": "Πρώτα οι παλαιότερες",
+      "newestFirst": "Πρώτα οι νεότερες",
+      "waiting": "Σε αναμονή εκκίνησης",
+      "waitingHint": "Εκτελέσεις σε αναμονή. Οι ημερομηνίες εμφανίζονται όπως καταγράφηκαν.",
+      "due": "Η ώρα εκκίνησης έχει περάσει",
+      "dueHint": "Εργασίες σε αναμονή των οποίων η καταγεγραμμένη ώρα εκκίνησης ή επανάληψης έχει περάσει.",
+      "later": "Προγραμματισμένες αργότερα",
+      "laterHint": "Σε αναμονή μελλοντικής προγραμματισμένης ώρας.",
+      "pastFailuresHint": "Παλιότερες εκτελέσεις που κατέληξαν σε πρόβλημα. Δεν είναι τρέχουσες εκτελέσεις σε αναμονή.",
+      "attention": "Χρειάζεται προσοχή",
+      "pastScheduled": "Μετά την προγραμματισμένη ώρα",
+      "pastScheduledDays": "Δεν ξεκίνησε · {count, plural, one {# ημέρα μετά την προγραμματισμένη ώρα} other {# ημέρες μετά την προγραμματισμένη ώρα}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Προγραμματισμένη",
+        "description": "Η μέτρηση AI περιμένει να ξεκινήσει."
+      },
+      "running": {
+        "label": "Σε εξέλιξη",
+        "description": "Γίνεται επεξεργασία των δειγμάτων της μέτρησης AI."
+      },
+      "completed": {
+        "label": "Ολοκληρώθηκε",
+        "description": "Η μέτρηση AI ολοκληρώθηκε."
+      },
+      "partial": {
+        "label": "Μερική",
+        "description": "Ολοκληρώθηκε μόνο μέρος της μέτρησης AI."
+      },
+      "blocked": {
+        "label": "Αποκλεισμένη",
+        "description": "Η μέτρηση AI δεν μπόρεσε να συνεχίσει."
+      },
+      "failed": {
+        "label": "Απέτυχε",
+        "description": "Η μέτρηση AI απέτυχε."
+      },
+      "cancelled": {
+        "label": "Ακυρώθηκε",
+        "description": "Η μέτρηση AI ακυρώθηκε."
+      },
+      "skipped": {
+        "label": "Παραλείφθηκε",
+        "description": "Η μέτρηση AI παραλείφθηκε. Έλεγξε τον λόγο."
+      },
+      "cost_limit_exceeded": {
+        "label": "Υπέρβαση ορίου κόστους",
+        "description": "Η μέτρηση AI παραλείφθηκε επειδή έγινε υπέρβαση του ορίου κόστους της."
+      },
+      "status_unavailable": {
+        "label": "Μη διαθέσιμη κατάσταση",
+        "description": "Δεν ήταν δυνατός ο προσδιορισμός της κατάστασης της μέτρησης AI."
+      }
+    },
+    "aiResults": {
+      "title": "Αποτελέσματα Prompt Tracker",
+      "back": "Επιστροφή στις Εκτελέσεις",
+      "next": "Επόμενα δείγματα",
+      "empty": "Δεν διατηρήθηκαν δείγματα για αυτή την εκτέλεση.",
+      "answer": "Διατηρημένη απάντηση",
+      "citations": "Σελίδες με παραπομπή",
+      "observed": "Παρατηρήθηκε",
+      "model": "Μοντέλο",
+      "measurement": "Μέτρηση",
+      "measurements": {
+        "answer_present": "Διαθέσιμη απάντηση",
+        "aio_not_present": "Χωρίς AI Overview",
+        "partial": "Μερικό αποτέλεσμα",
+        "unavailable": "Μη διαθέσιμο",
+        "failed": "Απέτυχε",
+        "unknown": "Άγνωστο"
+      }
+    },
+    "summary": {
+      "title": "Σύνοψη ελέγχου",
+      "withdrawn": "Αυτή η σύνοψη αποσύρθηκε.",
+      "down": "Πτώση",
+      "up": "Άνοδος",
+      "failed": "Αποτυχία",
+      "under_review": "Υπό έλεγχο",
+      "quiet": "Αμετάβλητη / νέα",
+      "unavailable": "Μη διαθέσιμος έλεγχος",
+      "openRuns": "Άνοιγμα στη σελίδα εκτελέσεων",
+      "thresholds": "Top {topN} · μεταβολή θέσης: {positionMove}+",
+      "version": "Έκδοση σύνοψης {version}",
+      "keyword": "Λέξη-κλειδί",
+      "market": "Αγορά",
+      "positions": "Προηγούμενη → τρέχουσα",
+      "incident": "{count, plural, one {# συνδεδεμένο συμβάν} other {# συνδεδεμένα συμβάντα}}",
+      "run": "Εκτέλεση {run}",
+      "classification": "Κατάταξη κατά την ώρα ανάγνωσης: {classification}",
+      "noResult": "Χωρίς αποτέλεσμα"
+    }
+  }
+}

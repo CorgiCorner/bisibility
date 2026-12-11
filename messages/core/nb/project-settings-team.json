@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Medlemmer",
+      "description": "Alle med tilgang til {domain}.",
+      "thisProject": "dette prosjektet",
+      "accessSince": "Prosjekttilgang siden {date}.",
+      "you": "deg",
+      "updatingRole": "Oppdaterer rollen…",
+      "inviteMember": "Inviter medlem",
+      "viewerAudit": "Leser / revisjon",
+      "role": {
+        "admin": "Administrator",
+        "editor": "Redaktør",
+        "owner": "Eier",
+        "viewer": "Leser"
+      },
+      "roleDescription": {
+        "admin": "Innstillinger, medlemmer og nøkler",
+        "editor": "Søkeord, varsler og visninger",
+        "viewer": "Dashbord og eksport"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Handlinger for {name}",
+      "auditExplanation": "Leser / revisjon er en administrert revisjonsrolle og kan ikke vises som en vanlig rolle som kan tildeles.",
+      "changeRole": "Endre rolle",
+      "transferOwnership": "Overfør eierskap",
+      "removeFromProject": "Fjern fra prosjektet",
+      "backToActions": "Tilbake til handlinger"
+    },
+    "invite": {
+      "done": "Ferdig",
+      "cancel": "Avbryt",
+      "sending": "Sender",
+      "send": "Send invitasjon",
+      "title": "Inviter teammedlem",
+      "description": "De får tilgang til {domain}.",
+      "sentTitle": "Invitasjon sendt",
+      "sentDescription": "Vi sendte en invitasjon på e-post til {email}. Du kan også dele denne lenken direkte.",
+      "copyLink": "Kopier invitasjonslenke",
+      "email": "E-postadresse",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Skriv inn e-postadressen til et teammedlem.",
+      "role": "Rolle",
+      "roleDescription": {
+        "admin": "Kan administrere innstillinger, teammedlemmer og nøkler.",
+        "editor": "Kan administrere søkeord, tagger og varselregler.",
+        "viewer": "Kan se dashbord, eksport og rapporter."
+      }
+    },
+    "pending": {
+      "title": "Ventende invitasjoner",
+      "description": "Sendt og ikke godtatt ennå.",
+      "empty": "Ingen ventende invitasjoner.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Invitert av {inviter}",
+      "expired": "Utløpt",
+      "resend": "Send på nytt",
+      "revokeFor": "Trekk tilbake invitasjon for {email}",
+      "resendSuccess": "En ny invitasjon ble sendt til {email}.",
+      "expiresIn": "{unit, select, hour {utløper om {count, plural, one {# time} other {# timer}}} day {utløper om {count, plural, one {# dag} other {# dager}}} other {utløper snart}}",
+      "expiredAgo": "{unit, select, hour {utløp for {count, plural, one {# time} other {# timer}} siden} day {utløp for {count, plural, one {# dag} other {# dager}} siden} other {utløpt}}",
+      "invitedAgo": "{unit, select, hour {invitert for {count, plural, one {# time} other {# timer}} siden} day {invitert for {count, plural, one {# dag} other {# dager}} siden} other {invitert}}",
+      "invitedNow": "invitert akkurat nå"
+    },
+    "roles": {
+      "title": "Roller og tilgang",
+      "description": "Hva hver rolle kan gjøre. Rollen endres på raden til medlemmet.",
+      "capability": "Rettighet",
+      "view": "Se dashbord, søkeord og eksport",
+      "edit": "Legge til og redigere søkeord, varsler og visninger",
+      "delete": "Slette søkeord, varsler og konkurrenter",
+      "keys": "Opprette og tilbakekalle API-nøkler og webhooks",
+      "manage": "Invitere og administrere medlemmer",
+      "audit": "Lese revisjonsloggen",
+      "billing": "Fakturering",
+      "ownership": "Overføre eierskap, slette prosjekt",
+      "permission": "{role}: {capability}: {allowed, select, true {tillatt} other {ikke tillatt}}",
+      "footnote": "Det er bare én eier, og eieren kan overføre eierskapet. Hver rolleendring skrives til revisjonsloggen. Eksisterende revisjonsrettigheter vises på medlemsradene og kan ikke tildeles her."
+    },
+    "errors": {
+      "teamChange": "Teamendringen mislyktes.",
+      "roleChange": "Rollen kunne ikke endres.",
+      "inviteSend": "Invitasjonen kunne ikke sendes.",
+      "inviteUnavailable": "Invitasjoner er ikke tilgjengelige for dette prosjektet.",
+      "inviteMailer": "E-postutsending er ikke konfigurert for teaminvitasjoner.",
+      "memberExists": "Denne brukeren er allerede medlem.",
+      "memberNotEditable": "Dette medlemmet kan ikke redigeres.",
+      "inviteNotFound": "Fant ikke invitasjonen.",
+      "lastManager": "Minst én administrator eller eier må bli igjen i prosjektet.",
+      "chooseNewOwner": "Velg et annet prosjektmedlem som skal bli eier.",
+      "inviteTemporarilyUnavailable": "Invitasjoner er midlertidig utilgjengelige. Prøv igjen om litt.",
+      "inviteRateLimitedSeconds": "For mange invitasjoner er sendt. Prøv igjen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRateLimitedMinutes": "For mange invitasjoner er sendt. Prøv igjen om {count, plural, one {# minutt} other {# minutter}}.",
+      "inviteRecentlySentSeconds": "Denne invitasjonen ble sendt nylig. Prøv igjen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRecentlySentMinutes": "Denne invitasjonen ble sendt nylig. Prøv igjen om {count, plural, one {# minutt} other {# minutter}}.",
+      "action": "Teamhandlingen kunne ikke fullføres."
+    }
+  }
+}

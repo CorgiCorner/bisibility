@@ -1,6 +1,9 @@
 "use client";
 
-import type { CsvKeywordReviewItem } from "@/components/keywords/AddKeywordCsvReviewModel";
+import type {
+  CsvKeywordReviewItem,
+  ExistingKeyword,
+} from "@/components/keywords/AddKeywordCsvReviewModel";
 import { ScheduleAssignment } from "@/components/markets/blocks/ScheduleAssignment";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import {
@@ -34,6 +37,7 @@ type AddKeywordDrawerPanelsProps = {
   csvText: string;
   domain?: string;
   errors: FieldErrors<AddKeywordDrawerForm>;
+  existingKeywords?: readonly ExistingKeyword[];
   onAppendTag: (tag: string) => void;
   onCsvReviewEdit: () => void;
   onCsvTextChange: (value: string) => void;
@@ -58,6 +62,7 @@ export function AddKeywordDrawerPanels({
   csvText,
   domain,
   errors,
+  existingKeywords,
   onAppendTag,
   onCsvReviewEdit,
   onCsvTextChange,
@@ -98,7 +103,10 @@ export function AddKeywordDrawerPanels({
           count={count}
           domain={domain}
           errors={errors}
+          existingKeywords={existingKeywords}
+          keywordsValue={currentKeywords}
           onAppendTag={onAppendTag}
+          onLoadFileKeywords={onAppendQueries}
           onTagsChange={onTagsChange}
           register={register}
           tagSuggestions={tagSuggestions}

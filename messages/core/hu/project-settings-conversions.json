@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "A konverziókat ebben a projektben egyszer kell megadni. Minden csatlakoztatott analitikai forrás megtartja a saját napi értékeit, és az elsődleges forrás az alapértelmezett nézet.",
+    "sources": {
+      "title": "Források",
+      "description": "Válaszd ki az elsődleges forrást az alapértelmezett nézethez. A módosítás minden forrás adatait megtartja, és jegyzetet ad a diagramhoz.",
+      "connected": "Csatlakoztatva",
+      "notConnected": "Nincs csatlakoztatva",
+      "connect": "Csatlakoztatás",
+      "primary": "Elsődleges",
+      "primaryFor": "Elsődleges forrás: {source}",
+      "last28": "{count} az elmúlt 28 napban",
+      "lastDay": "Utolsó nap, amelyről van adat: {date}",
+      "noData": "Még nincsenek konverziós adatok",
+      "ga4Together": "A GA4 minden kulcseseményt egyben rögzít.",
+      "plausibleOrganic": "Organikus keresési célkonverziók, céloldalanként napi egy érték.",
+      "syncNow": "Szinkronizálás most",
+      "syncing": "Szinkronizálás...",
+      "syncError": "A forrás szinkronizálása nem sikerült.",
+      "syncActivation": "Ennek a forrásnak a szinkronizálásához fizetős csomag szükséges. Aktiválj fizetős csomagot a szinkronizáláshoz. A már importált adatok elérhetők maradnak.",
+      "confirmTitle": "Módosítod az elsődleges konverziós forrást?",
+      "confirmBody": "A diagramok a(z) {source} forrást fogják alapértelmezett nézetként használni. A meglévő adatok megmaradnak, és egy jegyzet jelzi az esetleges ugrás okát.",
+      "confirmAction": "Elsődleges forrás módosítása",
+      "cancel": "Mégse",
+      "error": "Az elsődleges forrás mentése nem sikerült."
+    },
+    "comparison": {
+      "title": "Minden forrás egymás mellett",
+      "description": "Az engedélyezett konverziók az elmúlt 28 napban, csatlakoztatott forrásonként egy oszlop.",
+      "goal": "Konverzió",
+      "primary": "Elsődleges",
+      "notReported": "Nem szerepel",
+      "empty": "Nincsenek engedélyezett konverziók az elmúlt 28 napban.",
+      "tableLabel": "Konverziók forrásonként"
+    },
+    "goals": {
+      "title": "Konverziók",
+      "description": "Nevezz át egy konverziót ebben a projektben, vagy állítsd le a számlálását. Az eszközben szereplő név változatlan marad, a forrás szerinti formában.",
+      "emptyTitle": "Még nincsenek konverziók",
+      "emptyDescription": "Amikor egy csatlakoztatott forrás konverziót jelent, itt jelenik meg.",
+      "sourceName": "Név az eszközben",
+      "displayNameLabel": "Megjelenített név ehhez: {name}",
+      "enabled": "Engedélyezve",
+      "countsRevenue": "Bevételt számol",
+      "last28": "Elmúlt 28 nap",
+      "error": "A konverzió mentése nem sikerült."
+    }
+  }
+}

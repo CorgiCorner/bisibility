@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Tagg valgte",
+      "choose": "Tagg",
+      "check": "Sjekk Core Web Vitals",
+      "clear": "Tøm",
+      "remove": "Fjern tagg",
+      "selected": "{count, plural, one {# valgt} other {# valgte}}"
+    },
+    "byTag": {
+      "addToPages": "Legg til på sider",
+      "cancel": "Avbryt",
+      "columns": {
+        "actions": "Handlinger",
+        "existing": "Eksisterende",
+        "keywords": "Søkeord",
+        "new": "Nye",
+        "removed": "Fjernet",
+        "pages": "Sider",
+        "rule": "Regel",
+        "tag": "Tagg",
+        "type": "Type"
+      },
+      "edit": "Rediger regel",
+      "empty": "Ingen tagger på sider ennå.",
+      "hide": "Skjul",
+      "keywordOnly": "{count, plural, one {# tagg til er bare på søkeord: {names}} other {# tagger til er bare på søkeord: {names}}}",
+      "kind": {
+        "manual": "For hånd",
+        "path_pattern": "Stimønster",
+        "sitemap": "Sitemap",
+        "url_list": "URL-liste"
+      },
+      "lead": "Ett sett tagger for hele prosjektet: samme tagg kan ligge på sider og på søkeord.",
+      "manage": "Administrer tagger i Innstillinger",
+      "remove": "Fjern fra sider",
+      "removeBody": "Taggen blir værende på søkeord. Sidelenker og sideregelen fjernes.",
+      "removeConfirm": "Fjern fra sider",
+      "removeTitle": "Fjern {name} fra sider",
+      "ruleHand": "lagt til for hånd",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL-er}}",
+      "show": "Vis",
+      "tableLabel": "Tagger på sider"
+    },
+    "columns": {
+      "aiCitations": "AI-siteringer",
+      "clicks": "Klikk",
+      "conversions": "Konv.",
+      "conversionsConnect": "Koble til analyse",
+      "conversionsEmpty": "Ingen konverteringer for denne siden i perioden.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Eksp.",
+      "index": "Indeks",
+      "keywords": "Søkeord",
+      "openUrl": "Åpne {path}",
+      "page": "Side",
+      "position": "Pos.",
+      "sessions": "Økter",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tagger",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Legg til notat",
+      "annotationLabel": "Endringstidspunkt",
+      "annotationOption": "Merknad · {date} · {title}",
+      "caveat": "Dette viser en retning, ikke et bevis. Andre hendelser, som Google-oppdateringer, påvirker begge gruppene. Se G-markørene.",
+      "changed": "Endret",
+      "chartLabel": "Indeksert endring",
+      "chooseAnnotation": "Velg en merknad",
+      "dayOf": "Dag {day, number} av 28. Prosentendring i {metric} sammenlignet med {day, plural, one {dagen} other {de # dagene}} før endringen.",
+      "differenceLabel": "Differanse",
+      "emptyAnnotations": "Ingen merknader ennå.",
+      "emptyAnnotationsAction": "Legg til notat",
+      "emptyOverlap": "Disse taggene dekker de samme sidene, så det finnes ingen uendret gruppe.",
+      "emptyTags": "Ingen sidetagger ennå.",
+      "emptyTagsAction": "Tagg sider",
+      "finished": "Ferdig",
+      "forecastLabel": "Forventet nå",
+      "forecastUnavailable": "Prognose er ikke tilgjengelig i denne versjonen",
+      "groupDetail": "{count, plural, one {# side} other {# sider}}, {metric} mot før",
+      "madeToday": "Endringen ble gjort i dag. Resultatene starter i morgen.",
+      "metric": {
+        "clicks": "Klikk",
+        "impressions": "Eksponeringer",
+        "sessions": "Økter"
+      },
+      "metricLabel": "Måling",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Overvåking",
+      "notEnough": "Ikke nok data",
+      "notEnoughClicks": "Ikke nok data for klikk, prøv eksponeringer",
+      "overlap": "{count, plural, one {# side har begge taggene og holdes utenfor begge gruppene.} other {# sider har begge taggene og holdes utenfor begge gruppene.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} poeng mot uendrede sider} negative {{points, number} poeng mot uendrede sider} other {0 poeng mot uendrede sider}}",
+      "seriesChanged": "Endrede sider",
+      "seriesUnchanged": "Uendrede sider",
+      "source": {
+        "analytics": "primæranalyse",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tagg: {name} · {pages, plural, one {# side} other {# sider}}",
+      "unchanged": "Uendret",
+      "unconnected": "Koble til {source} for å bruke denne målingen",
+      "waiting": "Venter"
+    },
+    "cwv": {
+      "checked": "Sjekket {count, plural, one {# side} other {# sider}}.",
+      "error": {
+        "invalid_key": "API-nøkkelen for PageSpeed Insights ble avvist.",
+        "no_sample": "Velg sider som tilhører dette prosjektet.",
+        "not_connected": "Koble til PageSpeed Insights før du sjekker.",
+        "quota": "Kvoten for PageSpeed Insights er nådd. Prøv igjen senere."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Trenger forbedring",
+      "none": "-",
+      "pass": "Bestått",
+      "poor": "Dårlig",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Feltdata fra ekte brukere",
+        "lab": "Lab-estimat",
+        "origin": "Feltdata på domenenivå"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Sider som legges til senere, blir med automatisk",
+      "cancel": "Avbryt",
+      "errors": {
+        "exclude_invalid": "Skriv inn et utelukkingsmønster som starter med /.",
+        "invalid_url": "Skriv inn en sti eller URL på dette nettstedet.",
+        "must_start_with_slash": "Et mønster må starte med /.",
+        "required": "Skriv inn et mønster.",
+        "sitemap_required": "Velg et sitemap.",
+        "tag_required": "Skriv inn et taggnavn.",
+        "too_long": "Mønsteret er for langt.",
+        "too_many_urls": "En regel kan inneholde høyst 2 000 URL-er.",
+        "too_many_wildcards": "Et mønster kan bruke høyst 16 jokertegn."
+      },
+      "exclude": "Utelat",
+      "excludeAdd": "Legg til",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Fjern {pattern}",
+      "handNote": "Ingen regel treffer sider. Legg til denne taggen på sider for hånd.",
+      "keywordHint": "{name} er allerede på {count, plural, one {# søkeord} other {# søkeord}}",
+      "pattern": "Mønster",
+      "patternHint": "'{slug}' = ett stisegment. * = hva som helst.",
+      "preview": "Treffer {count, plural, one {# side} other {# sider}}",
+      "previewFailed": "Forhåndsvisningen kunne ikke lastes inn.",
+      "previewMore": "og {count, number} til",
+      "rule": "Regel",
+      "save": "Lagre tagg",
+      "saveFailed": "Taggen kunne ikke lagres.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Velg et sitemap",
+      "sitemapEmpty": "Ingen sitemap-URL er kjent ennå.",
+      "tag": "Tagg",
+      "tagHint": "Velg en eksisterende tagg, eller skriv inn en ny.",
+      "tagKeywords": "Tagg også søkeord som peker til disse sidene",
+      "titleEdit": "Rediger {name}",
+      "titleNew": "Ny tagg",
+      "urls": "URL-liste",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "En side vises her når en kilde ser URL-en. Disse kildene kan levere sider.",
+      "filtered": "Ingen sider samsvarer med disse filtrene.",
+      "title": "Ingen sider ennå"
+    },
+    "existing": {
+      "allTags": "Alle tagger",
+      "columns": {
+        "existing": "Eksisterende",
+        "existingMetric": "Eksisterende {metric}",
+        "fresh": "Nye",
+        "freshMetric": "Nye {metric}",
+        "share": "Andel fra nye",
+        "tag": "Tagg"
+      },
+      "disabled": "{source} er ikke tilkoblet",
+      "disabledConversions": "Koble til analyse for å vise konverteringer",
+      "emptyBody": "Et øyeblikksbilde er datoen og listen over URL-er som fantes den dagen. Målingene blir værende hos hver kilde, så enhver måling kan deles i sider som fantes på øyeblikksbildedagen, og sider som ble lagt til senere.",
+      "emptyTitle": "Ikke noe sideøyeblikksbilde ennå",
+      "metric": {
+        "ai_cites": "AI-siteringer",
+        "clicks": "Klikk",
+        "conversions": "Konverteringer",
+        "option": "{metric} · {source}",
+        "sessions": "Økter"
+      },
+      "metricLabel": "Måling",
+      "noSource": "Koble til Search Console, analyse eller AI Visibility for å sammenligne sider som fantes på øyeblikksbildedagen, med sider som ble lagt til senere.",
+      "rolling": "Økter bruker det siste rullerende 28-dagersvinduet, ikke en daglig sum.",
+      "series": {
+        "existing": "Eksisterende sider",
+        "fresh": "Nye sider",
+        "removed": "Fjernede sider"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Siste 28 dager",
+        "since": "Siden øyeblikksbildet"
+      },
+      "spanLabel": "Periode",
+      "summaryExisting": "Eksisterende sider {total, number} · {pages, number} av {snapshot, plural, one {# side} other {# sider}}",
+      "summaryFresh": "Nye sider {total, number} · {pages, plural, one {# side} other {# sider}} lagt til etter øyeblikksbildet",
+      "summaryRemoved": "Fjernet {total, number} · {pages, plural, one {# side} other {# sider}} er ikke lenger med i nettstedskartet",
+      "tableLabel": "Eksisterende og nye sider etter tagg",
+      "title": "{metric} summert siden øyeblikksbildet"
+    },
+    "filters": {
+      "any": "Alle",
+      "clear": "Nullstill filtre",
+      "index": "Indeks",
+      "label": "Filtre",
+      "sitemap": "Sitemap",
+      "source": "Kilde",
+      "title": "Filtre",
+      "coverage": "Dekningsstatus",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Ikke sjekket",
+        "needs_work": "Trenger forbedring",
+        "pass": "Bestått",
+        "poor": "Dårlig"
+      },
+      "clearCoverage": "Nullstill dekningsstatus {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indeksert",
+      "inspection_failed": "Inspeksjon mislyktes",
+      "not_checked": "Ikke sjekket",
+      "not_indexed": "Ikke indeksert"
+    },
+    "columnNotConnected": "{source} er ikke tilkoblet",
+    "keywordsLink": "Søkeord for {path}",
+    "loadFailed": "Sidelisten kunne ikke lastes inn.",
+    "missing": "Ingen {source}-data for denne siden.",
+    "paste": {
+      "added": "{count, plural, one {# lagt til} other {# lagt til}}",
+      "cancel": "Avbryt",
+      "description": "Én URL eller sti per linje, opptil 500 linjer.",
+      "existing": "{count, plural, one {# allerede oppført} other {# allerede oppført}}",
+      "label": "URL-er",
+      "line": "Linje {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Avviste linjer",
+      "submit": "Legg til sider",
+      "title": "Lim inn URL-er"
+    },
+    "plausibleWindow": "Plausible bruker et rullerende 28-dagersvindu.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Denne URL-en er på et annet nettsted.",
+      "invalid": "Skriv inn en URL eller en sti på dette nettstedet.",
+      "missingDomain": "Dette prosjektet har ikke et nettstedsdomene.",
+      "tooMany": "Bare 50 000 URL-er kan legges til i én oppdatering.",
+      "tooManyLines": "Lim inn høyst 500 linjer."
+    },
+    "refresh": {
+      "done": "Sider oppdatert ({count, number}).",
+      "failed": "Sidene kunne ikke oppdateres."
+    },
+    "search": {
+      "label": "Søk etter sti",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Alle",
+      "inSnapshot": "I øyeblikksbildet",
+      "listed": "I sitemap",
+      "new": "Nye",
+      "notListed": "Ikke i sitemap",
+      "removed": "Fjernet"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# side} other {# sider}}",
+      "bannerRegistry": "Dette prosjektet hadde ikke noe sitemap, så øyeblikksbildet lister alle sider i registeret. Målinger kopieres ikke. Hver kilde beholder sin egen daglige historikk.",
+      "bannerSitemap": "Målinger kopieres ikke. Hver kilde beholder sin egen daglige historikk, så enhver måling kan deles i sider som fantes denne dagen, og sider som ble lagt til senere.",
+      "bannerTitle": "{label} øyeblikksbilde · {date}",
+      "button": "Lagre sideøyeblikksbilde",
+      "cancel": "Avbryt",
+      "confirmBody": "Det nye øyeblikksbildet blir sammenligningsgrunnlaget. Det gjeldende arkiveres og slettes ikke.",
+      "confirmTitle": "Lagre et nytt sideøyeblikksbilde?",
+      "dateLabel": "Grunnlinje {date}",
+      "failed": "Øyeblikksbildet kunne ikke lagres.",
+      "openAnnotations": "Åpne i Merknader",
+      "replace": "Lagre nytt øyeblikksbilde",
+      "taken": "Sideøyeblikksbilde lagret ({count, plural, one {# side} other {# sider}}).",
+      "results": "Se resultater siden dette øyeblikksbildet"
+    },
+    "status": {
+      "gone": "Borte · Dag {day, number}",
+      "in_snapshot": "I øyeblikksbildet",
+      "new": "Ny · Dag {day, number}",
+      "redirected": "Omdirigert · Dag {day, number}",
+      "removed": "Fjernet · Dag {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Oppført",
+      "notListed": "Ikke oppført",
+      "notChecked": "Sitemap ikke sjekket",
+      "notCheckedCell": "Ikke sjekket",
+      "notCheckedHint": "Tilgjengelig etter at prosjektets sitemap er lest av sitemap-overvåkingen.",
+      "lastRead": "Siste vellykkede lesing: {date} UTC",
+      "freshnessHint": "Hvilke sider som er med, bygger på vellykkede lesinger fra de siste 48 timene. Sider som først ble sett etter en sitemap-lesing, forblir «Ikke sjekket» til alle sitemap-er er lest på nytt.",
+      "absenceNotChecked": "Ikke i sitemap: ikke sjekket"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-siteringer",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analyse",
+      "analyticsConversions": "Analyse / konverteringer",
+      "manual": "Manuell",
+      "page_indexing": "Indeks",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Legg til kilde",
+      "connect": "Koble til",
+      "hint": "Primærkilde for «Økter» og «Konv.». Klikk for å endre.",
+      "label": "Kolonner fra",
+      "paste": "Lim inn URL-er",
+      "refresh": "Oppdater nå",
+      "refreshing": "Oppdaterer",
+      "state": {
+        "beta": "Beta",
+        "connected": "Tilkoblet",
+        "not_connected": "Ikke tilkoblet"
+      }
+    },
+    "tableLabel": "Prosjektsider",
+    "tabs": {
+      "all": "Alle sider",
+      "byTag": "Etter tagg",
+      "compare": "Sammenlign",
+      "existingVsNew": "Eksisterende mot nye",
+      "navigation": "Visninger i «Sider»"
+    },
+    "tags": {
+      "all": "Alle tagger",
+      "new": "Ny tagg"
+    },
+    "export": {
+      "csv": "Eksporter CSV",
+      "hint": "Eksporter alle samsvarende rader og synlige kolonner, opptil 5 000 rader. Tagger bruker mellomrom, loddrett strek og mellomrom som skilletegn ( | ).",
+      "empty": "Ingen samsvarende sider å eksportere.",
+      "tooLarge": "Denne visningen har flere sider enn {count, number}. Avgrens søket eller filtrene, og eksporter på nytt. Ingen fil ble lastet ned.",
+      "failed": "Kunne ikke eksportere sider. Prøv igjen."
+    }
+  }
+}

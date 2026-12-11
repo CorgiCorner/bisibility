@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Pregled stroškov",
+      "description": "Pred začetkom preverite ceno.",
+      "confirm": "Začni",
+      "cancel": "Prekliči",
+      "payer": "Način plačila",
+      "byok": "Vaš račun pri ponudniku",
+      "platform": "Krediti",
+      "wallet": "Na voljo: {amount}",
+      "freeUntil": "Brezplačno iz predpomnilnika do {date}",
+      "cacheWindow": "Ponovno odpiranje rezultata ostane brezplačno ({duration})",
+      "changeCache": "Spremeni",
+      "refreshEstimate": "Osvežite oceno",
+      "addCredits": "Dodajte kredite",
+      "loading": "Preverjanje cene…",
+      "unavailable": "Podatki o plačilu niso na voljo",
+      "expired": "Ta cena je potekla. Osvežite za preverjanje trenutnega stroška.",
+      "blocked": "Ta možnost ni na voljo. Izberite drugo ali preverite svoj uporabniški račun.",
+      "pending": "Bremenitev v teku",
+      "unknown": "Bremenitev ni potrjena",
+      "byokRoute": "Prek vašega ključa {provider}",
+      "maximum": "Največ: {amount}",
+      "total": "Skupaj",
+      "originalCharge": "Prvotna poizvedba:",
+      "reviewPrice": "Preglejte ceno",
+      "insufficientCredits": "Premalo kreditov.",
+      "refreshPrice": "Osvežite ceno",
+      "forecast": "Napoved",
+      "forecastRisk": "Dejanski stroški ponudnika lahko presežejo to napoved.",
+      "estimateSettlement": "Znesek je ocena. Končna bremenitev se obračuna po odzivu ponudnika, je lahko višja ali nižja in se prikaže z zamikom.",
+      "requestUnconfirmed": "Pred ponovnim začetkom preverite prejšnjo zahtevo."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Sprejmite vse",
+        "rejectAll": "Zavrnite vse",
+        "save": "Shrani",
+        "settings": "Nastavitve"
+      },
+      "banner": {
+        "ariaLabel": "Soglasje za analitiko",
+        "body": "Obiske in dejanja v izdelku, kot so registracije in koraki nastavitve, štejemo brez piškotkov, trajnega profila ali povezave z vašim uporabniškim računom. Izbirni analitični piškotki in anonimizirani posnetki sej nam pomagajo izboljševati bisibility.",
+        "saveError": "Vaše izbire ni bilo mogoče shraniti. Možnosti, ki ste jih izklopili, ostajajo izklopljene. Poskusite znova.",
+        "update": "Anonimizirani posnetki sej lahko vključujejo zaslone aplikacije. Preglejte svojo izbiro. Nastavitve analitike ostajajo nespremenjene."
+      },
+      "modal": {
+        "alwaysOn": "Vedno vklopljeno",
+        "essential": {
+          "body": "Potrebni za prijavo, varnost in vaše shranjene nastavitve.",
+          "title": "Nujni"
+        },
+        "footer": "Sprejete izbire se shranijo za 6 mesecev, zavrnitev obeh pa za 7 dni. Izbiro lahko kadar koli spremenite v razdelku Nastavitve zasebnosti v nogi strani.",
+        "intro": "Analitiko in anonimizirane posnetke sej lahko izberete ločeno. Nujni piškotki ostanejo vklopljeni.",
+        "privacyPolicy": "Pravilnik o zasebnosti",
+        "replay": {
+          "body": "Neobvezni posnetki nam pomagajo izboljšati spletno mesto in postopek nastavitve. V aplikaciji lahko posnetki vključujejo prvo preverjanje in Rank Tracker. Vnosi in podatki projekta so zakriti. Zasloni za prijavo, uporabniški račun in obračun, poverilnice ter Googlovi podatki so izključeni.",
+          "title": "Anonimizirani posnetki sej"
+        },
+        "saveError": "Vaših sprememb ni bilo mogoče shraniti. Možnosti, ki ste jih izklopili, ostajajo izklopljene. Poskusite znova.",
+        "usage": {
+          "body": "Strani in koraki nastavitve, ki jih uporabljate, povezani med obiski z analitičnim piškotkom.",
+          "title": "Analitika uporabe"
+        },
+        "visitCounts": "Če zavrnete izbirno analitiko, še vedno štejemo obiske in dejanja v izdelku, kot so registracije in koraki nastavitve, brez piškotkov, trajnega profila ali povezave z vašim uporabniškim računom."
+      },
+      "title": "Nastavitve zasebnosti"
+    },
+    "appError": {
+      "cloudMessage": "Aplikacija še naprej deluje, zato so vaši podatki varni. Poskusite znova naložiti pogled - če napaka ne izgine, pošljite referenco napake <support>podpori</support>.",
+      "copied": "Kopirano",
+      "copyUrl": "Kopirajte URL",
+      "diagnostics": {
+        "copied": "Kopirano",
+        "copyDetails": "Kopirajte podrobnosti",
+        "hideTrace": "Skrijte sled",
+        "noReference": "brez reference",
+        "publicReview": "Te podrobnosti lahko vključujejo pot do vašega projekta. Pred javno objavo jih preglejte.",
+        "showTrace": "Prikažite sled",
+        "stackTrace": "Sled sklada"
+      },
+      "goToOverview": "Pojdite na Pregled",
+      "retrying": "Ponovni poskus",
+      "selfHostMessage": "Aplikacija še naprej deluje, zato so vaši podatki varni. Poskusite znova naložiti pogled - če napaka ne izgine, kopirajte podrobnosti in <issue>prijavite težavo</issue>.",
+      "title": "Ta pogled se ne upodablja več",
+      "tryAgain": "Poskusite znova",
+      "urlCopied": "URL je kopiran",
+      "viewError": "Napaka pogleda"
+    },
+    "appNotFound": {
+      "backToProjects": "Nazaj na vaše projekte",
+      "description": "Ta projekt ne obstaja ali pa vaš uporabniški račun ni njegov član.",
+      "descriptionSignedIn": "Prijavljeni ste kot {email}. Ta projekt ne obstaja ali pa ta uporabniški račun ni njegov član. Če vam je povezavo poslal član ekipe, morda uporablja drug uporabniški račun kot vi tukaj.",
+      "footnote": "404 - Ni najdeno",
+      "pageTitle": "Ta stran ni na voljo",
+      "signInDifferentAccount": "Prijavite se z drugim uporabniškim računom",
+      "title": "Stran ni na voljo"
+    },
+    "businessLocations": {
+      "locations": "Poslovne lokacije",
+      "locationsHelp": "Poslovalnice ohranijo ločene identitete, tudi če si delijo spletno mesto. Izbira poslovalnice tukaj ne dodeli subjekta.",
+      "locationVisibility": "Prikaz lokacij",
+      "noLocations": "V tem stanju ni lokacij.",
+      "readOnly": "Te lokacije si lahko ogledate. Urejanje ni na voljo.",
+      "createLocation": "Dodajte poslovno lokacijo",
+      "editIdentity": "Uredite identiteto",
+      "archive": "Arhiviraj",
+      "restore": "Obnovi",
+      "identityRevision": "Revizija identitete {revision}",
+      "identityVersionHelp": "Shranjevanje ustvari novo revizijo identitete. Zgodovinske zaznave ostanejo nespremenjene.",
+      "identityHelp": "CID in Place ID ohranite kot besedilo. Spletno mesto je šibek signal, ne identifikator poslovalnice. URL-ji storitve Maps se ne pridobivajo.",
+      "save": "Shranite identiteto",
+      "cancel": "Prekliči",
+      "saving": "Shranjevanje…",
+      "saved": "Shranjeno.",
+      "conflict": "Pri shranjevanju je prišlo do spora. Pred nadaljevanjem preglejte trenutne podatke; vaš osnutek je ohranjen.",
+      "saveError": "Shranjevanje ni uspelo. Vaš osnutek je ohranjen; poskusite znova.",
+      "selectionChanged": "Izbrani vir se je spremenil. Zaprite ta urejevalnik in odprite trenutni izbor.",
+      "currentUnavailable": "Trenutni podatki niso na voljo. Pred pregledom spora zahtevajte pooblaščeno osvežitev.",
+      "reviewCurrent": "Preglejte trenutne podatke",
+      "reviewChangedFields": "Primerjajte trenutne vrednosti s svojim osnutkom. Ohranitev sprememb osveži tudi nespremenjena polja.",
+      "current": "Trenutno",
+      "yourDraft": "Vaš osnutek",
+      "notProvided": "Ni navedeno",
+      "keepChangedFields": "Ohranite svoja spremenjena polja",
+      "useCurrent": "Uporabite trenutne vrednosti",
+      "editConflictingIdentity": "Preglejte in uredite sporno identiteto",
+      "unavailableBranch": "Nedostopna poslovalnica",
+      "archiveHelp": "Arhiviranje ohrani identiteto in zgodovino ujemanj. Arhivirani subjekti postanejo nedostopni; obnovitev znova preveri aktivne zahteve po identifikatorjih.",
+      "archiveConfirmation": "Potrjujem pregled vpliva na dodeljene subjekte.",
+      "currentState": "Trenutno stanje: {state}; različica {version}.",
+      "reviewState": "Uporabite pregledano različico stanja",
+      "confirmAction": "Potrdite spremembo stanja",
+      "assignSubject": "Dodelite lokalni subjekt",
+      "assignmentHelp": "Za to ključno besedo ali trg izrecno izberite aktivno poslovalnico subjekta in njeno trenutno revizijo identitete. Nobena poslovalnica ni izbrana samodejno.",
+      "staleAssignment": "Ta identiteta subjekta je arhivirana ali ni več aktualna. Izberite ustrezno revizijo poslovalnice ali počistite dodelitev.",
+      "subject": "Poslovalnica subjekta",
+      "noSubject": "Brez dodeljenega subjekta",
+      "saveSubject": "Shranite dodelitev subjekta",
+      "currentAssignment": "Trenutni subjekt: {name}; revizija dodelitve {revision}.",
+      "reviewAssignmentKeepChoice": "Uporabite pregledano revizijo dodelitve in ohranite svojo izbiro",
+      "reviewCandidate": "Preglejte kandidata",
+      "candidateBranch": "Poslovalnica: {name}",
+      "candidateItem": "Zaznano podjetje",
+      "candidateDomain": "Zaznano spletno mesto",
+      "surface": "Googlov iskalni kanal",
+      "matchStatus": "Stanje ujemanja",
+      "matchReason": "Razlog ujemanja",
+      "observedAt": "Zaznano ob",
+      "promotion": "Dokazi o promociji",
+      "sourceSlot": "Prvotno mesto",
+      "sourcePage": "Prvotna stran",
+      "sourceOrdinal": "Prvotna zaporedna številka elementa",
+      "confirmationBlocked": "Tega elementa ni mogoče ročno potrditi kot šibkega kandidata. Resna navzkrižja še niso odpravljena, manjkajo pa tudi podatki za pregled.",
+      "reviewOnlyThisItem": "Potrditev velja samo za ta shranjeni element. Nikoli ne potrjuje prihodnjih rezultatov in ne pretvarja neznanih ali promoviranih elementov v organske rezultate.",
+      "reviewAction": "Dejanje pregleda",
+      "confirmCandidate": "Potrdite tega kandidata",
+      "rejectCandidate": "Zavrnite ta element",
+      "candidateConfirmation": "Potrjujem pregled te poslovalnice in tega konkretnega zaznanega elementa.",
+      "saveReview": "Shranite pregled elementa",
+      "candidateConflictHelp": "Odločitev ali identiteta se je spremenila. Osvežite ali ponovno preverite ujemanje shranjenih dokazov, nato preglejte novo odločitev.",
+      "reviewLatestDecision": "Preglejte najnovejšo odločitev",
+      "rematch": "Ponovno preverite ujemanje shranjenih rezultatov",
+      "rematchHelp": "To dejanje ponovno ovrednoti samo izbrano shranjeno opazovanje in točno določene trenutno veljavne različice odločitev. Pri tem ne pošlje zahteve ponudniku in ne spremeni prejšnjih odločitev.",
+      "missingRetainedEvidence": "Zahtevani shranjeni dokazi niso na voljo. Ponovno preverjanje ujemanja je blokirano.",
+      "rematchConfirmation": "Potrjujem pregled izbrane shranjene zaznave in aktualnih odločitev.",
+      "confirmRematch": "Ponovno preverite ujemanje shranjene zaznave",
+      "fields": {
+        "name": "Ime poslovalnice",
+        "address": "Naslov",
+        "domain": "Domena spletnega mesta",
+        "cid": "Google CID (besedilo)",
+        "placeId": "Google Place ID (besedilo)",
+        "mapsUrl": "URL za Google Maps",
+        "latitude": "Zemljepisna širina",
+        "longitude": "Zemljepisna dolžina",
+        "reason": "Razlog",
+        "role": "Vloga podjetja"
+      },
+      "roles": {
+        "subject": "Subjekt",
+        "competitor": "Konkurent"
+      },
+      "states": {
+        "active": "Aktivno",
+        "archived": "Arhivirano"
+      },
+      "surfaces": {
+        "web_serp": "Googlovi spletni rezultati",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Potrjeno",
+        "candidate": "Kandidat",
+        "rejected": "Zavrnjeno",
+        "unresolved": "Nerešeno"
+      },
+      "promotions": {
+        "organic": "Organsko",
+        "promoted": "Promovirano",
+        "unknown": "Neznano"
+      },
+      "validation": {
+        "name": "Vnesite veljavno ime poslovalnice.",
+        "address": "Naslov ima lahko največ 500 znakov.",
+        "domain": "Vnesite veljavno domeno spletnega mesta.",
+        "cid": "Vnesite CID kot števke v besedilu; nikoli ne uporabljajte številske pretvorbe.",
+        "placeId": "Vnesite veljaven niz Place ID brez presledkov.",
+        "mapsUrl": "Uporabite podprt URL HTTPS za Google Maps brez poverilnic.",
+        "coordinates": "Vnesite obe končni koordinati: zemljepisna širina od −90 do 90, zemljepisna dolžina od −180 do 180.",
+        "reason": "Vnesite razlog dolžine 1–500 znakov.",
+        "confirmed": "Preglejte in potrdite to dejanje.",
+        "noChange": "Pred shranjevanjem revizije spremenite vsaj eno polje identitete."
+      },
+      "reasons": {
+        "exact_identifier": "Enak stabilen identifikator",
+        "stable_identifier_conflict": "Nasprotujoč si stabilen identifikator",
+        "contradictory_identifiers": "Nasprotujoči si identifikatorji",
+        "ambiguous_exact_items": "Več natančnih elementov",
+        "ambiguous_registry_identity": "Najdenih je več ustreznih poslovalnic",
+        "invalid_identifier": "Nepravilno oblikovan identifikator",
+        "unsafe_numeric_identifier": "Nevaren številski identifikator",
+        "invalid_ordinals": "Neveljavne prvotne pozicije",
+        "duplicate_observation_identity": "Podvojena identiteta zaznave",
+        "weak_name": "Podobno ime",
+        "weak_domain": "Skupno spletno mesto",
+        "weak_name_and_domain": "Podobno ime in skupno spletno mesto",
+        "insufficient_evidence": "Nezadostni dokazi",
+        "manually_confirmed_item": "Ta element je bil potrjen ročno",
+        "manually_rejected_item": "Ta element je bil zavrnjen ročno"
+      },
+      "chooseAssignmentScope": "Izberite ključno besedo ali trg",
+      "assignmentScopeKind": "Obseg dodelitve",
+      "keywordScope": "Ključna beseda",
+      "marketScope": "Trg",
+      "searchScope": "Iskanje",
+      "noScopes": "Ni ustreznih aktivnih ključnih besed ali trgov.",
+      "nextScopes": "Naslednji rezultati",
+      "scopeSelectionHelp": "Poiščite in izrecno izberite obseg. Izbira lokacije zgoraj je še ne dodeli.",
+      "readError": "Trenutnih podatkov ni bilo mogoče prebrati. Vaš izbor je ohranjen.",
+      "loading": "Nalaganje…",
+      "devices": {
+        "desktop": "Namizni računalnik",
+        "mobile": "Mobilni telefon"
+      },
+      "retainedMatches": "Shranjena ujemanja",
+      "chooseRetainedObservation": "Izberite obstoječo zaznavo za pregled te poslovalnice. Branje ali ponovno preverjanje ujemanja uporablja shranjene podatke.",
+      "readObservations": "Preberite shranjene zaznave",
+      "recordedAt": "Zabeleženo",
+      "noRetainedObservations": "Shranjene lokalne zaznave niso na voljo.",
+      "retainedBatch": "Pregled normaliziranih elementov v tem sklopu: {included} od {total}.",
+      "noMatchDecisions": "Za ta sklop ni odločitev o ujemanju. Za vrednotenje ponovno preverite ujemanje shranjenih dokazov.",
+      "identityHistory": "Zgodovina identitete",
+      "identityHistoryHelp": "Prejšnje identitete ostanejo zabeležene. Branje revizije ne spremeni razlage njenih zaznav.",
+      "readIdentityHistory": "Preberite zgodovino identitete",
+      "identityEffectiveFrom": "Velja od",
+      "identifierClaimed": "Ta CID ali PlaceID že uporablja druga aktivna poslovalnica. Popravite identifikatorje ali razrešite to uporabo pred ponovnim poskusom.",
+      "mapsIdentifierConflict": "URL za Google Maps se ne ujema s CID-jem ali PlaceID-jem te identitete. Pred shranjevanjem preglejte oba.",
+      "invalidMapsIdentifier": "URL za Google Maps vsebuje neveljavne ali nasprotujoče si identifikatorje. Uporabite podprt izrecni URL za Maps.",
+      "idempotencyConflict": "Ta ključ ukaza je bil uporabljen za drugo zahtevo. Zaprite ta pregled in začnite novo dejanje.",
+      "decisionSource": "Vir odločitve",
+      "decisionRecordedAt": "Odločitev zabeležena",
+      "matcherVersion": "Različica algoritma ujemanja",
+      "sourceGroup": "Prvotna skupina Maps",
+      "sourceScale": "Prvotna lestvica pozicij",
+      "reviewSnapshotAt": "Posnetek pregleda",
+      "previousCandidates": "Prejšnji sklop kandidatov",
+      "nextCandidates": "Naslednji sklop kandidatov",
+      "decisionSources": {
+        "automatic": "Prvotno samodejno ujemanje",
+        "manual": "Ročni pregled",
+        "rematch": "Izvedeno ponovno ujemanje"
+      },
+      "locationsSummary": "Upravljajte identitete poslovalnic in arhivirane lokacije.",
+      "scopeSelectionSummary": "Izberite, kam želite dodeliti poslovalnico subjekta.",
+      "identitySummary": "Podatki te poslovalnice naj bodo vedno ažurni.",
+      "assignmentSummary": "Izberite poslovalnico za to ključno besedo ali trg.",
+      "helpLabel": "O razdelku {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Ponudnik te zahteve ni mogel zaračunati. To se lahko zgodi, ko na uporabniškem računu ni več sredstev ali iskanj.",
+      "capacityUnavailable": "Za zagon preverjanja ni bilo prostih zmogljivosti pri ponudniku.",
+      "credentialsRejected": "Ponudnik je zavrnil poverilnice za to zahtevo.",
+      "accountRestricted": "Ponudnik je omejil dostop za ta uporabniški račun.",
+      "requestLimit": "Ponudnik je prejel več zahtev, kot jih dovoljuje njegova omejitev hitrosti.",
+      "temporaryFailure": "Bisibility je napako uvrstil med začasne. Shranjeno sporočilo ponudnika lahko navede natančnejši vzrok.",
+      "usageUnconfirmed": "Izida ali stroška zahteve pri ponudniku ni bilo mogoče preveriti.",
+      "resultUnconfirmed": "Rezultata ni bilo mogoče potrditi. Bisibility se je izognil samodejni ponovitvi, da prepreči podvojeno porabo.",
+      "unresolvedRedirects": "Ponudnik je vrnil povezave, katerih končnih ciljev ni bilo mogoče razrešiti.",
+      "unusableResult": "Bisibility odgovora ni mogel uporabiti za določitev pozicije.",
+      "incompleteDepth": "Rezultati so zajeli manj kot zahtevano globino iskanja.",
+      "unclassifiedResult": "Bisibility ni mogel razvrstiti rezultata, ki ga je vrnil ponudnik.",
+      "checkDeferred": "Bisibility je preverjanje preložil, ker je neki pogoj preprečil njegov začetek ali dokončanje.",
+      "searchEngineError": "DataForSEO je zahtevo poslal iskalniku. Iskalnik je vrnil napako, zato rezultati uvrstitev niso bili na voljo.",
+      "noSearchResults": "Iskalnik za te parametre iskanja ni vrnil nobenih rezultatov.",
+      "taskFailed": "Ponudnik tega opravila ni mogel dokončati.",
+      "verifyAccount": "Ponudnik zahteva potrditev uporabniškega računa, preden dovoli zahtevke API.",
+      "taskDeleted": "Opravilo je bilo izbrisano in njegov rezultat ni na voljo.",
+      "partialResults": "Ponudnik je pridobil le nekatere od zahtevanih strani.",
+      "costLimit": "Uporabniški račun je dosegel nastavljeno omejitev porabe.",
+      "concurrencyLimit": "Uporabniški račun je dosegel omejitev hkratnih zahtev.",
+      "insufficientFunds": "Uporabniški račun pri ponudniku ni imel dovolj sredstev za obdelavo te zahteve.",
+      "resourceMissing": "Ponudnik ni mogel najti zahtevanega vira.",
+      "resultsExpired": "Shranjeni rezultati iskanja so potekli in jih ni več mogoče pridobiti.",
+      "invalidRequest": "Ponudnik zahteve ni mogel obdelati. Parameter morda manjka ali ni veljaven.",
+      "providerServerError": "Pri obdelavi zahteve je na strežniku ponudnika prišlo do napake.",
+      "upstreamUnavailable": "Vir podatkov, ki ga uporablja ponudnik, ni bil na voljo ali je vrnil napako.",
+      "providerTimeout": "Ponudnik obdelave zahteve ni dokončal v svojem časovnem okviru.",
+      "permissionDenied": "Uporabniški račun pri ponudniku nima dovoljenja za izvedbo te zahteve.",
+      "serpApiRequestLimit": "Uporabniški račun je dosegel urno omejitev zahtev ali nima več iskanj.",
+      "matchedFromMessage": "Ujemanje iz shranjenega sporočila"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Opustite opozorilo"
+      },
+      "confirmation": {
+        "cancel": "Prekliči",
+        "failure": "Dejanja ni bilo mogoče dokončati. Poskusite znova.",
+        "typeToConfirm": "Za potrditev vnesite <strong>{word}</strong>",
+        "working": "Obdelovanje…",
+        "clearTargetUrlsBody": "S tem odstranite nastavljeni ciljni URL pri izbranih ključnih besedah. To ne vpliva na zgodovino pozicij.",
+        "clearTargetUrlsDangerLabel": "Počistite ciljne URL-je",
+        "clearTargetUrlsTitle": "Čiščenje ciljnih URL-jev",
+        "clearTargetUrlsToastMessage": "Ciljni URL-ji so počiščeni",
+        "deactivateAccountBody": "Deaktivacija bo blokirala prijavo in preklicala vse seje. Načrtovana preverjanja v lasti tega uporabniškega računa bodo začasno ustavljena. Vsi osebni žetoni za dostop, ki mu pripadajo, bodo trajno preklicani. Skrbniki primerka so zaščiteni.",
+        "deactivateAccountDangerLabel": "Deaktivirajte uporabniški račun",
+        "deactivateAccountTitle": "Deaktivacija uporabniškega računa",
+        "deactivateAccountToastMessage": "Dejanje za uporabniški račun je bilo zahtevano",
+        "deleteAccountBody": "S tem trajno izbrišete svoj uporabniški račun, svoje projekte in vse podatke, ki jih spremljate v njih. Tega dejanja ni mogoče razveljaviti.",
+        "deleteAccountDangerLabel": "Izbrišite uporabniški račun",
+        "deleteAccountTitle": "Izbris uporabniškega računa",
+        "deleteAccountToastMessage": "Uporabniški račun je izbrisan",
+        "deleteBulkBody": "Odstranite izbrane ključne besede in njihovo zgodovino. Tega dejanja ni mogoče razveljaviti.",
+        "deleteBulkDangerLabel": "Izbrišite ključne besede",
+        "deleteBulkTitle": "Izbris izbranih ključnih besed",
+        "deleteBulkToastMessage": "Izbrane ključne besede so izbrisane",
+        "deleteKeywordBody": "Ustavite spremljanje te ključne besede in odstranite njeno zgodovino pozicij. Tega dejanja ni mogoče razveljaviti.",
+        "deleteKeywordDangerLabel": "Izbrišite ključno besedo",
+        "deleteKeywordTitle": "Izbris ključne besede",
+        "deleteKeywordToastMessage": "Ključna beseda je izbrisana",
+        "deleteProjectBody": "S tem trajno izbrišete ta projekt ter vse spremljane ključne besede, zgodovino in API-ključe. Tega dejanja ni mogoče razveljaviti.",
+        "deleteProjectDangerLabel": "Izbrišite projekt",
+        "deleteProjectTitle": "Izbris projekta",
+        "deleteProjectToastMessage": "Projekt je izbrisan",
+        "deleteRunBody": "Želite izbrisati ta zagon iz zgodovine? Pozicije ključnih besed in zabeleženi stroški ponudnika ostanejo shranjeni. Tega dejanja ni mogoče razveljaviti.",
+        "deleteRunDangerLabel": "Izbrišite zagon",
+        "deleteRunTitle": "Izbris zagona",
+        "deleteRunToastMessage": "Zagon je izbrisan",
+        "deleteAlertRuleBody": "Izbris tega pravila izbriše tudi njegovo zgodovino opozoril. Tega dejanja ni mogoče razveljaviti.",
+        "deleteAlertRuleDangerLabel": "Izbrišite pravilo",
+        "deleteAlertRuleTitle": "Izbris pravila za opozorila",
+        "deleteAlertRuleToastMessage": "Pravilo za opozorila je izbrisano",
+        "deleteWebhookEndpointBody": "Ustavite prihodnja pošiljanja na to končno točko in odstranite povezavo z njeno zgodovino dostav. Tega dejanja ni mogoče razveljaviti.",
+        "deleteWebhookEndpointDangerLabel": "Izbrišite končno točko",
+        "deleteWebhookEndpointTitle": "Izbris končne točke webhooka",
+        "deleteWebhookEndpointToastMessage": "Končna točka webhooka je izbrisana",
+        "reactivateAccountBody": "Znova omogočite prijavo. Prej preklicani osebni žetoni za dostop ostanejo preklicani in jih je treba ustvariti znova. Načrtovana preverjanja se bodo znova uskladila prek usklajevalnika urnikov.",
+        "reactivateAccountDangerLabel": "Ponovno aktivirajte uporabniški račun",
+        "reactivateAccountTitle": "Ponovna aktivacija uporabniškega računa",
+        "reactivateAccountToastMessage": "Dejanje za uporabniški račun je bilo zahtevano",
+        "removeIntegrationBody": "S tem odstranite to povezavo s ponudnikom in shranjene poverilnice. Preverjanja se lahko nadaljujejo samo prek drugega omogočenega vira.",
+        "removeIntegrationDangerLabel": "Prekinite povezavo s ponudnikom",
+        "removeIntegrationTitle": "Prekinitev povezave s ponudnikom",
+        "removeIntegrationToastMessage": "Povezava s ponudnikom je prekinjena",
+        "removeSampleDataBody": "S tem izbrišete vzorčni projekt in njegove ustvarjene predstavitvene podatke. To ne vpliva na vaše druge projekte.",
+        "removeSampleDataDangerLabel": "Odstranite vzorčne podatke",
+        "removeSampleDataTitle": "Odstranitev vzorčnih podatkov",
+        "removeSampleDataToastMessage": "Vzorčni podatki so odstranjeni",
+        "removeSearchConsoleConnectionBody": "S tem iz tega projekta odstranite shranjeno povezavo in žetone za avtorizacijo. Že uvožene metrike iz Search Console ostanejo na voljo.",
+        "removeSearchConsoleConnectionDangerLabel": "Prekinite povezavo s Search Console",
+        "removeSearchConsoleConnectionTitle": "Prekinitev povezave s Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Povezava s Search Console je prekinjena",
+        "removeTeamMemberBody": "Odstranite tega člana iz projekta. To ne vpliva na njegov uporabniški račun in dostop do drugih projektov.",
+        "removeTeamMemberDangerLabel": "Odstranite člana",
+        "removeTeamMemberTitle": "Odstranitev člana projekta",
+        "removeTeamMemberToastMessage": "Član projekta je odstranjen",
+        "resetAccountLimitsBody": "Počistite omejitve hitrosti za ta uporabniški račun.",
+        "resetAccountLimitsDangerLabel": "Ponastavite omejitve hitrosti",
+        "resetAccountLimitsTitle": "Ponastavitev omejitev hitrosti",
+        "resetAccountLimitsToastMessage": "Zahtevana je ponastavitev omejitev hitrosti",
+        "revokeKeyBody": "Vsaka aplikacija ali skripta, ki uporablja ta ključ, bo takoj prenehala delovati. Za ponovno vzpostavitev dostopa ustvarite nov ključ.",
+        "revokeKeyDangerLabel": "Prekličite ključ",
+        "revokeKeyTitle": "Preklic API-ključa",
+        "revokeKeyToastMessage": "API-ključ je preklican",
+        "revokeMigrationTokenBody": "S tem razveljavite trenutni žeton. Noben prenos, ki ga uporablja, ne bo več deloval.",
+        "revokeMigrationTokenDangerLabel": "Prekličite žeton",
+        "revokeMigrationTokenTitle": "Preklic žetona za selitev",
+        "revokeMigrationTokenToastMessage": "Žeton za selitev je preklican",
+        "rollMigrationTokenBody": "S tem razveljavite trenutni žeton. Noben prenos, ki ga uporablja, ne bo več deloval.",
+        "rollMigrationTokenDangerLabel": "Zamenjajte žeton",
+        "rollMigrationTokenTitle": "Zamenjava žetona",
+        "rollMigrationTokenToastMessage": "Žeton je zamenjan",
+        "transferProjectOwnershipBody": "Določite tega člana za lastnika projekta. Vaša vloga v projektu se spremeni v skrbnika in samo novi lastnik lahko znova prenese lastništvo.",
+        "transferProjectOwnershipDangerLabel": "Prenesite lastništvo",
+        "transferProjectOwnershipTitle": "Prenos lastništva projekta",
+        "transferProjectOwnershipToastMessage": "Lastništvo projekta je preneseno",
+        "deleteTimelineNoteBody": "Želite izbrisati to opombo? Tega dejanja ni mogoče razveljaviti.",
+        "deleteTimelineNoteDangerLabel": "Izbrišite opombo",
+        "deleteTimelineNoteTitle": "Želite izbrisati to opombo?",
+        "deleteTimelineNoteToastMessage": "Opomba je izbrisana.",
+        "removeProviderKeyTitle": "Želite odstraniti shranjeni ključ?",
+        "removeProviderKeyBody": "S tem odstranite shranjeni ključ in prekinete povezavo s tem ponudnikom. Za nadaljnjo uporabo izberite drug vir.",
+        "removeProviderKeyDangerLabel": "Odstranite ključ",
+        "removeProviderKeyToastMessage": "Ključ je odstranjen"
+      },
+      "copy": {
+        "action": "Kopiraj",
+        "copied": "Kopirano",
+        "failed": "Kopiranje ni uspelo",
+        "id": "Kopirajte ID"
+      },
+      "calendar": {
+        "april": "april",
+        "august": "avgust",
+        "chooseDate": "Izberite datum",
+        "december": "december",
+        "february": "februar",
+        "friday": "pe",
+        "january": "januar",
+        "july": "julij",
+        "june": "junij",
+        "march": "marec",
+        "may": "maj",
+        "monthYear": "{month} {year}",
+        "monday": "po",
+        "nextMonth": "Naslednji mesec",
+        "november": "november",
+        "october": "oktober",
+        "previousMonth": "Prejšnji mesec",
+        "saturday": "so",
+        "september": "september",
+        "sunday": "ne",
+        "thursday": "če",
+        "tuesday": "to",
+        "wednesday": "sr"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (vaš čas)"
+      },
+      "checkStatus": {
+        "completed": "Dokončano",
+        "failed": "Neuspešno",
+        "pending": "Na čakanju",
+        "running": "V teku"
+      },
+      "countrySelect": {
+        "catalog": "Vse države",
+        "noResults": "Nobena država ne ustreza temu iskanju.",
+        "searchPlaceholder": "Iskanje držav",
+        "tracked": "Spremljane države"
+      },
+      "dataTable": {
+        "clearSort": "Počistite razvrščanje stolpca {column}",
+        "column": "Stolpec",
+        "columns": "Stolpci",
+        "compact": "Kompaktno",
+        "comfortable": "Prostorno",
+        "density": "Gostota tabele",
+        "hideColumn": "Skrijte stolpec {column}",
+        "nextPage": "Naslednja stran",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} od {total, number}",
+        "previousPage": "Prejšnja stran",
+        "reorderColumn": "Premaknite stolpec {column}",
+        "reorderListInstructions": "Povlecite za spremembo vrstnega reda. Na tipkovnici uporabite Alt + puščico gor ali dol.",
+        "reorderInstructions": "Povlecite za spremembo vrstnega reda. Na tipkovnici uporabite Alt + puščico levo ali desno.",
+        "columnMoved": "Stolpec {column} je premaknjen na mesto {position, number}.",
+        "resizeColumn": "Spremenite širino stolpca {column}",
+        "resizeInstructions": "Povlecite za spremembo velikosti. Dvokliknite za ponastavitev.",
+        "resetLayout": "Ponastavite postavitev",
+        "rows": "Vrstice",
+        "rowsPerPage": "Vrstic na stran",
+        "selectRow": "Izberite {row}",
+        "selectVisibleRows": "Izberite vidne vrstice",
+        "collapseRow": "Strnite {row}",
+        "expandRow": "Razširite {row}",
+        "showColumn": "Prikažite stolpec {column}",
+        "sortAscending": "Razvrstite stolpec {column} naraščajoče",
+        "sortDescending": "Razvrstite stolpec {column} padajoče",
+        "standard": "Standardno",
+        "toggleColumns": "Prikažite ali skrijte stolpce"
+      },
+      "drawer": {
+        "close": "Zaprite stransko podokno"
+      },
+      "emailCapture": {
+        "emailAddress": "E-poštni naslov",
+        "joining": "Pridruževanje…",
+        "submitFailed": "Trenutno se ni mogoče pridružiti.",
+        "validation": {
+          "emailInvalid": "Vnesite veljaven e-poštni naslov.",
+          "emailTooLong": "Vnesite e-poštni naslov, krajši od {maximum, plural, one {# znaka} two {# znakov} few {# znakov} other {# znakov}}.",
+          "workEmail": "Uporabite svoj službeni e-poštni naslov."
+        }
+      },
+      "expandableCard": {
+        "expand": "Razširi",
+        "expandNamed": "Razširite {title}"
+      },
+      "expiryChoice": {
+        "label": "Poteče"
+      },
+      "menuMultiSelect": {
+        "noResults": "Ni rezultatov",
+        "searchPlaceholder": "Iskanje…",
+        "selected": "{count, plural, one {# izbran} two {# izbrana} few {# izbrani} other {# izbranih}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Na voljo je več možnosti. Za iskanje začnite tipkati.",
+        "noResults": "Ni rezultatov",
+        "searchPlaceholder": "Iskanje…"
+      },
+      "modal": {
+        "close": "Zaprite pogovorno okno"
+      },
+      "password": {
+        "hide": "Skrijte geslo",
+        "show": "Prikažite geslo"
+      },
+      "sheet": {
+        "close": "Zaprite podokno"
+      },
+      "status": {
+        "blocked": "Blokirano",
+        "cancelled": "Preklicano",
+        "cancelling": "Preklicevanje",
+        "completed": "Dokončano",
+        "deferred": "Odloženo",
+        "fallback": "Stanje",
+        "notConfirmed": "Nepotrjeno",
+        "partial": "Delno",
+        "primary": "Primarno",
+        "queued": "V čakalni vrsti",
+        "running": "V teku",
+        "skipped": "Preskočeno",
+        "succeeded": "Uspelo",
+        "connected": "Povezano",
+        "needsReauth": "Potrebna je ponovna povezava",
+        "ready": "Pripravljeno",
+        "planned": "Načrtovano",
+        "optional": "Izbirno",
+        "success": "Uspešno",
+        "failed": "Neuspešno",
+        "matches": "Ujema se",
+        "wrongUrl": "Napačen URL",
+        "disabled": "Onemogočeno",
+        "create": "Ustvarjanje",
+        "update": "Posodobitev",
+        "delete": "Izbris",
+        "import": "Uvoz",
+        "export": "Izvoz",
+        "login": "Prijava"
+      },
+      "tagAdder": {
+        "action": "Dodajte oznako",
+        "cancel": "Prekličite dodajanje oznake",
+        "enter": "Enter",
+        "input": "Ime nove oznake",
+        "validation": {
+          "required": "Vnesite ime oznake.",
+          "tooLong": "Imena oznak imajo lahko največ {maximum, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}."
+        }
+      },
+      "theme": {
+        "dark": "Temna",
+        "label": "Tema",
+        "light": "Svetla",
+        "system": "Sistemska"
+      },
+      "toast": {
+        "undo": "Razveljavi",
+        "undoFailed": "Razveljavitev ni uspela. Poskusite znova."
+      },
+      "toolbarSearch": {
+        "clear": "Počistite {label}"
+      },
+      "noticeMotion": {
+        "pause": "Začasno ustavite drsenje",
+        "resume": "Nadaljujte drsenje"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Primerjava konkurentov",
+      "choose": "Izberite shranjeno primerjavo",
+      "remember": "Zapomnite si to primerjavo",
+      "clear": "Počistite zapomnjeno primerjavo",
+      "saved": "Primerjava je shranjena. Vaša privzeta nastavitev nadzorne plošče ostaja nespremenjena.",
+      "cleared": "Zapomnjena primerjava je počiščena.",
+      "conflict": "Nastavitve so se spremenile. Pred shranjevanjem te reference ponovno naložite stran.",
+      "saveError": "Primerjave ni bilo mogoče shraniti. Vaša obstoječa nastavitev je ohranjena.",
+      "desktop": "Namizni računalnik",
+      "mobile": "Mobilni telefon",
+      "title": "Delež glasu konkurentov",
+      "unknown": "Neznano",
+      "domain": "Domena",
+      "current": "Trenutno",
+      "baseline": "Izhodišče",
+      "change": "Sprememba",
+      "percentagePoints": "{value} o. t.",
+      "fixedCohort": "Enak nabor izbranih ciljev ({count}) in zamrznjene uteži volumna v obeh obdobjih.",
+      "comparisonCoverage": "Primerljivi cilji: {comparable} / {expected}. Spremembe niso na voljo, če ni mogoče primerjati celotnega izbranega nabora.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Določeno: {measured} / {expected}. Zaznana pokritost: {observed}. Ažurna pokritost: {fresh}.",
+      "asOf": "Poročilo na dan:",
+      "baselineAsOf": "Zahtevana izhodiščna časovna oznaka:",
+      "providerConnected": "Ponudnik za spremljanje pozicij je povezan. Ta ogled ne sproži preverjanj.",
+      "providerMissing": "Noben vir podatkov o pozicijah ni nastavljen. Shranjene zaznave ostajajo na voljo za branje.",
+      "state": {
+        "missing": "Izberite shranjeno primerjavo za ogled njenih rezultatov.",
+        "invalid": "Ta povezava do primerjave ni veljavna. Izberite shranjeno primerjavo.",
+        "unavailable": "Ta shranjena primerjava ni na voljo. Izberite drugo primerjavo.",
+        "capacity": "Ta primerjava vsebuje preveč ciljev. Izberite manjšo shranjeno primerjavo."
+      },
+      "reloadRevision": "Preglejte trenutno revizijo nastavitev",
+      "reloadUnavailable": "Novejša združljiva nastavitev ni na voljo. Ponovno naložite stran za pregled njenega obsega.",
+      "reviewRevision": "Revizija {revision} je naložena. Preglejte izbrano primerjavo ter za izrecno shranjevanje izberite »Zapomnite si to primerjavo« ali »Počistite zapomnjeno primerjavo«.",
+      "emptyTitle": "Ni shranjenih primerjav",
+      "emptyDescription": "Nastavite in shranite primerjavo na strani Konkurenti, da jo lahko uporabite tukaj.",
+      "configureComparison": "Nastavite primerjavo"
+    },
+    "conversions": {
+      "connect": "Povežite analitiko",
+      "primary": "Glavni",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Vir konverzij"
+    },
+    "dashboardLayout": {
+      "title": "Prilagodite nadzorno ploščo",
+      "presentationOnly": "Samo osebni prikaz. Urniki in plačljiva preverjanja se ne spremenijo.",
+      "preset": "Prednastavitev nadzorne plošče",
+      "resetPreset": "Ponastavite na prednastavitev",
+      "show": "Prikažite {title}",
+      "hide": "Skrijte {title}",
+      "moveUp": "Premaknite {title} navzgor",
+      "moveDown": "Premaknite {title} navzdol",
+      "reorder": "Spremenite vrstni red: {title}",
+      "reorderHint": "Za spremembo vrstnega reda povlecite ročico ali uporabite puščične tipke ter tipki Home in End.",
+      "widgetHelp": "O razdelku {title}",
+      "save": "Shrani",
+      "cancel": "Prekliči",
+      "saving": "Shranjevanje nastavitev prikaza.",
+      "conflict": "Nastavitve so se spremenile drugje. Vaš osnutek je ohranjen; pred shranjevanjem preglejte trenutno postavitev.",
+      "saveError": "Shranjevanje ni uspelo. Vaš osnutek in prejšnja privzeta nastavitev sta ohranjena.",
+      "saved": "Nastavitve prikaza so shranjene.",
+      "moved": "Razdelek {title} je premaknjen na mesto {position}.",
+      "shellUnavailable": "Kontekst ni na voljo. To ne pomeni vrednosti nič.",
+      "widgetUnavailable": "Shranjeno poročilo za ta razdelek ni na voljo.",
+      "widgetNoData": "Ni podatkov za prikaz",
+      "widgetLoading": "Nalaganje shranjenega poročila.",
+      "widgetError": "Tega razdelka ni bilo mogoče prebrati. Drugi razdelki ostajajo na voljo.",
+      "span": "Širina razdelka {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organske metrike",
+          "description": "Branje shranjenih organskih metrik z njihovo različico, pokritostjo in primerljivim naborom."
+        },
+        "position_trend": {
+          "label": "Zgodovina pozicij",
+          "description": "Branje prvotnih datumov zaznav in združljivih pozitivnih pozicij z ohranjenimi vrzelmi."
+        },
+        "position_distribution": {
+          "label": "Porazdelitev pozicij",
+          "description": "Združevanje potrjenih organskih pozicij; neznani rezultati niso umetne pozicije."
+        },
+        "recent_targets": {
+          "label": "Nedavni cilji",
+          "description": "Prikaz nedavno dodanih ciljev v razrešenem obsegu iskanja."
+        },
+        "data_source": {
+          "label": "Vir podatkov",
+          "description": "Branje shranjenih podatkov o povezavi in ponudniku; prikaz ne sproži preverjanja."
+        },
+        "by_market": {
+          "label": "Po trgih",
+          "description": "Branje ločenih poročil po trgih znotraj skupnega obdobja in filtrov."
+        },
+        "movers": {
+          "label": "Premiki",
+          "description": "Branje primerljivih sprememb ter ločenih stanj vstopa, izstopa in neznanega stanja."
+        },
+        "local_business_results": {
+          "label": "Lokalni Googlovi rezultati",
+          "description": "Podjetja z zemljevidom v običajnih Googlovih rezultatih za izrecno izbrano potrjeno poslovalnico."
+        },
+        "competitor_comparison": {
+          "label": "Primerjava konkurentov",
+          "description": "Branje izrecno izbranega obsega skupine konkurentov; to ne predstavlja celotnega trga."
+        },
+        "visibility_history": {
+          "label": "Zgodovina vidnosti",
+          "description": "Branje shranjene zgodovine vidnosti po različicah, kadar je na voljo združljivo poročilo."
+        },
+        "contributors": {
+          "label": "Prispevki",
+          "description": "Branje prispevkov ciljev iz verodostojnega poročila, ne iz izračuna na strani odjemalca."
+        },
+        "quality_history": {
+          "label": "Zgodovina kakovosti",
+          "description": "Ločeno branje števila zaznanih, ažurnih in primerljivih podatkov iz shranjenih poročil o kakovosti."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Dnevna zgodovina avtoritete povratnih povezav za domeno projekta. Nastavitve prikaza ne spremenijo zbiranja podatkov."
+        },
+        "organic_conversions": {
+          "label": "Organske konverzije",
+          "description": "Konverzije za obdobje nadzorne plošče z dnevnim trendom in najuspešnejšimi stranmi."
+        },
+        "seo_cost": {
+          "label": "Stroški SEO",
+          "description": "Delež projekta v tem mesecu pri operacijah ponudnikov, naročninah in enkratnih stroških."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Zahtevan je bralni dostop do projekta.",
+        "preset_mismatch": "Za uporabo tega razdelka izberite ustrezno prednastavitev nadzorne plošče.",
+        "missing_competitors_access": "Zahtevan je bralni dostop do konkurentov.",
+        "missing_local_subject": "Izberite izrecno revizijo identitete podjetja za lokalni SEO.",
+        "foreign_local_subject": "Izbrano podjetje ne pripada temu projektu.",
+        "missing_competitor_scope": "Izberite izrecni obseg primerjave konkurentov.",
+        "foreign_competitor_scope": "Obseg konkurentov ne pripada temu projektu.",
+        "missing_capability": "Ta razdelek za ta projekt še ni na voljo."
+      },
+      "shell": {
+        "scope": "Skupni obseg iskanja",
+        "mode": "Način projekta",
+        "health": "Stanje preverjanj",
+        "budget": "Stanje proračuna",
+        "coverage": "Pokritost podatkov"
+      },
+      "presets": {
+        "general": "Splošno",
+        "local": "Lokalni SEO",
+        "competitors": "Konkurenti"
+      },
+      "spans": {
+        "standard": "Standardno",
+        "wide": "Široko"
+      },
+      "setDefault": "Nastavite kot privzeto",
+      "defaultSaved": "Vaša privzeta nadzorna plošča je shranjena.",
+      "reviewCurrent": "Preglejte trenutno shranjeno postavitev",
+      "keepDraft": "Obdržite svoj osnutek",
+      "useCurrent": "Uporabite trenutno postavitev",
+      "readOnly": "Projekt je samo za branje. Nastavitve prikaza ostanejo osebne.",
+      "healthClear": "V zadnjih 24 urah ni bilo neuspešnih preverjanj.",
+      "budgetBlocked": "Plačljiva preverjanja so blokirana zaradi trenutnega proračuna.",
+      "budgetReadOnly": "Ogled shranjenih poročil ne sproži plačljivega preverjanja.",
+      "coverageSummary": "Rezultati so na voljo za {measured} od {expected} ključnih besed.",
+      "coverageEmpty": "Dodajte ključne besede za prikaz vaših pozicij.",
+      "coverageFilteredEmpty": "Temu pogledu ne ustreza nobena ključna beseda.",
+      "rankingEmptyTitle": "Podatkov o pozicijah še ni",
+      "rankingEmptyWaiting": "Pozicije bodo prikazane tukaj, ko preverjanje vrne uporabne rezultate.",
+      "rankingEmptyFailed": "Prvo preverjanje pozicij ni uspelo, zato za ta pogled ni rezultatov za prikaz.",
+      "rankingEmptyRunDetails": "Oglejte si podrobnosti preverjanja",
+      "rankingEmptyFailedRuns": "Oglejte si neuspele zagone",
+      "freshnessUnknown": "Pokritost svežih podatkov ni znana.",
+      "freshCoverage": "Sveži razrešeni cilji: {count}.",
+      "invalidPreset": "Ta prednastavitev nadzorne plošče ni na voljo. Izberite razpoložljivo prednastavitev.",
+      "scopeNotMeasured": "Ta obseg ni razrešen. Izračunana ni bila nobena metrika pozicij.",
+      "widgetLoadOnSave": "Shranite to postavitev za nalaganje podatkov razdelka.",
+      "healthUnknown": "Stanje preverjanj ni na voljo. To ne pomeni, da ni bilo napak.",
+      "budgetUnknown": "Stanje proračuna ni znano. Ta pogled ne sproži plačljivih preverjanj.",
+      "preferenceUnavailable": "Shranjena postavitev nadzorne plošče v tej različici ni na voljo.",
+      "preferencePreserved": "Vaša shranjena postavitev in osnutek sta ohranjena. Shranjevanje je blokirano, dokler ne pregledate združljive trenutne revizije.",
+      "reloadPreference": "Znova naložite shranjeno postavitev",
+      "preferenceReloadFailed": "Shranjene postavitve ni bilo mogoče znova naložiti. Vaš osnutek je ohranjen.",
+      "preferenceRevision": "Trenutna revizija postavitve: {revision}",
+      "unsavedDraft": "Neshranjen osnutek postavitve. Shranjena postavitev se ni spremenila.",
+      "viewDetails": "O tem pogledu",
+      "viewHelp": "Ta pogled prikazuje shranjene rezultate. Ne izvaja preverjanj.",
+      "viewHelpClose": "Zapri"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minuta} two {# minuti} few {# minute} other {# minut}}",
+      "hours": "{count, plural, one {# ura} two {# uri} few {# ure} other {# ur}}",
+      "days": "{count, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}}",
+      "weeks": "{count, plural, one {# teden} two {# tedna} few {# tedni} other {# tednov}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Nazaj v aplikacijo",
+        "description": "Sledilnik ni mogel dokončati te zahteve. Poskusite znova ali se vrnite v aplikacijo, dokler se ta pot ne obnovi.",
+        "retry": "Poskusite znova",
+        "status": "500 - napaka strežnika",
+        "title": "V sledilniku je prišlo do napake"
+      },
+      "notFound": {
+        "backToApp": "Nazaj v aplikacijo",
+        "description": "Ta stran je bila morda premaknjena ali pa nikoli ni obstajala.",
+        "status": "404 - ni najdeno",
+        "title": "Ta stran ni na voljo"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Proračun porabe te namestitve je izčrpan.",
+      "budgetMissing": "Proračun porabe projekta manjka. Prosite lastnika projekta, naj nastavi mesečni proračun v Nastavitve > Poraba.",
+      "genericFallback": "Dejanja ni bilo mogoče dokončati.",
+      "rateLimited": "Preveč zahtev. Poskusite znova pozneje.",
+      "serverComponentDigest": "Preverjanje ni uspelo na naši strani (ref {digest}). Poskusite znova čez trenutek.",
+      "staleDeployment": "bisibility je bil posodobljen, medtem ko je bila ta stran odprta. Za nadaljevanje osvežite aplikacijo. Neshranjene spremembe bodo izgubljene.",
+      "verificationFailed": "Preverjanje ni uspelo. Poskusite znova.",
+      "usageReconciliationRequired": "Poraba pri ponudniku ni v celoti potrjena. Preglejte in uskladite zgodovino porabe, preden zaženete novo plačljivo zahtevo."
+    },
+    "firstCheck": {
+      "action": "Zaženite prvo preverjanje",
+      "cancel": "Prekliči",
+      "confirm": "Potrdite in zaženite",
+      "loading": "Nalaganje podrobnosti zagona…",
+      "manualRunDescription": "Ta ročni zagon sproži preverjanja takoj, izven urnika.",
+      "providerOrder": "Vrstni red nadomestnih ponudnikov",
+      "providerOrderAriaLabel": "Vrstni red nadomestnih ponudnikov SERP",
+      "retry": "Ponovi",
+      "starting": "Zaganjanje…",
+      "title": "Zagon prvega preverjanja",
+      "unavailable": "Podrobnosti zagona niso na voljo.",
+      "errors": {
+        "checkInProgress": "Preverjanje pozicij za to ključno besedo že poteka.",
+        "keywordArchived": "Ta ključna beseda ni več na voljo za preverjanje pozicij.",
+        "loadPlan": "Podrobnosti zagona ni bilo mogoče naložiti.",
+        "marketInactive": "Ta trg je neaktiven in ne more izvajati preverjanj pozicij.",
+        "start": "Prvega preverjanja pozicij ni bilo mogoče zagnati."
+      },
+      "notices": {
+        "budgetExhausted": "Mesečni proračun za preverjanje pozicij je dosežen.",
+        "noneReady": "Nobena ključna beseda ni pripravljena za prvo preverjanje.",
+        "providerMissing": "Pred zagonom preverjanj izberite vir podatkov.",
+        "raiseBudget": "Povečajte proračun",
+        "sampleProject": "Vzorčni projekti ne izvajajo dejanskih preverjanj.",
+        "reviewUsage": "Preglejte porabo"
+      },
+      "scope": {
+        "allReady": "Vse pripravljene ({count, number})",
+        "budget": "Proračun",
+        "depth": "Globina",
+        "depthValue": "Top {value, number}",
+        "desktop": "Namizni računalnik",
+        "device": "Naprava",
+        "engine": "Iskalnik",
+        "google": "Google",
+        "firstKeyword": "Prva ključna beseda",
+        "frequency": "Pogostost",
+        "location": "Lokacija",
+        "mobile": "Mobilni telefon",
+        "runAriaLabel": "Obseg zagona - {count, number} {count, plural, one {ključna beseda pripravljena} two {ključni besedi pripravljeni} few {ključne besede pripravljene} other {ključnih besed pripravljenih}}",
+        "title": "Obseg preverjanja",
+        "queueDetail": "Prva ključna beseda se zažene takoj; {count, number} {count, plural, one {preostala ključna beseda se uvrsti} two {preostali ključni besedi se uvrstita} few {preostale ključne besede se uvrstijo} other {preostalih ključnih besed se uvrsti}} v čakalno vrsto za preverjanje."
+      },
+      "frequency": {
+        "custom_cron": "Cron po meri",
+        "daily": "Dnevno",
+        "manual": "Ročno",
+        "monthly": "Mesečno",
+        "paused": "Začasno ustavljeno",
+        "weekly": "Tedensko"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} od {cap}",
+        "budgetWithoutCap": "{spent} ta mesec",
+        "estimated": "Ocenjeni strošek",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Aplikacija ni mogla prikazati te strani. Znova jo naložite in poskusite znova.",
+      "retry": "Znova naložite aplikacijo",
+      "title": "Prišlo je do napake"
+    },
+    "humanVerification": {
+      "ariaLabel": "Preverjanje človeškega uporabnika",
+      "complete": "Preverjanje je končano.",
+      "expired": "Preverjanje je poteklo. Opravite ga znova.",
+      "failed": "Preverjanje ni uspelo. Poskusite znova.",
+      "unavailable": "Preverjanje človeškega uporabnika trenutno ni na voljo."
+    },
+    "language": {
+      "english": "Angleščina",
+      "label": "Jezik"
+    },
+    "localMonitors": {
+      "title": "Lokalni monitorji",
+      "create": "Ustvarite monitor",
+      "edit": "Uredite monitor",
+      "definition": "Konfiguracija monitorja",
+      "subject": "Poslovna lokacija",
+      "manageSubjects": "Upravljajte poslovne lokacije",
+      "reviewIntegrations": "Preglejte ponudnike",
+      "setupOnly": "Shranjevanje monitorja shrani njegovo konfiguracijo. Ne sproži preverjanj in ne ustvari stroškov.",
+      "noSubjects": "Najprej dodajte aktivno poslovno lokacijo, nato pa jo izrecno izberite.",
+      "moreSubjects": "Več poslovnih lokacij",
+      "useCurrentIdentity": "Uporabite trenutno identiteto lokacije",
+      "keywords": "Ključne besede",
+      "searchKeywords": "Iskanje obstoječih ključnih besed",
+      "search": "Išči",
+      "selectedKeywords": "Izbrano: {count} (največ 20)",
+      "noKeywords": "Na tej strani ni ključnih besed. Poskusite z drugim iskanjem.",
+      "moreKeywords": "Več ključnih besed",
+      "targetCount": "Kombinacije ključnih besed in točk: {count} (največ 100)",
+      "validation": "Preverite ime, lokacijo, ključne besede, koordinate, podprti jezik, operacijski sistem, povečavo zemljevida in omejitev največ 100 ciljev.",
+      "save": "Shranite konfiguracijo",
+      "saving": "Shranjevanje…",
+      "cancel": "Prekliči",
+      "status": "Stanje",
+      "points": "Točke",
+      "revision": "Revizija",
+      "visibility": "Vidnost monitorjev",
+      "activeOnly": "Aktivni monitorji",
+      "includingArchived": "Vključno z arhiviranimi monitorji",
+      "moreMonitors": "Več monitorjev",
+      "empty": "Monitorjev še ni. Ustvarite novega z obstoječo poslovno lokacijo.",
+      "readOnly": "To konfiguracijo si lahko ogledate. Spremeni jo lahko urednik projekta.",
+      "readError": "Shranjenih podatkov ni bilo mogoče naložiti. Poskusite znova.",
+      "back": "Nazaj na monitorje",
+      "archive": "Arhiviraj",
+      "archiveConfirm": "Želite arhivirati ta monitor? Njegova konfiguracija in zgodovina bosta ohranjeni.",
+      "confirmArchive": "Potrdite arhiviranje",
+      "mode": "Shranjeni načrt urnika",
+      "launchUnavailable": "Zaganjanje preverjanj iz tega monitorja še ni na voljo. Razpoložljivost ponudnikov preverite v razdelku Ponudniki.",
+      "configuredPoints": "Nastavljene točke",
+      "pointHelp": "To so shranjene koordinate vzorčenja. Rezultati niso na voljo, dokler zagon ni izrecno povezan s to revizijo monitorja.",
+      "point": "Točka",
+      "row": "Vrstica",
+      "column": "Stolpec",
+      "result": "Zabeleženi rezultat",
+      "resultUnavailable": "Ni na voljo",
+      "definitionHistory": "Zgodovina konfiguracije",
+      "revisionNumber": "Revizija {revision}",
+      "showHistory": "Prikažite shranjene revizije",
+      "moreHistory": "Prejšnje revizije",
+      "axesHelp": "Izberite operacijski sistem in povečavo zemljevida za Google Maps. Shranjevanje spremenjenih možnosti ustvari novo revizijo; pred zagonom preverjanj preglejte strošek in znova potrdite.",
+      "fields": {
+        "name": "Ime",
+        "latitude": "Zemljepisna širina središča",
+        "longitude": "Zemljepisna dolžina središča",
+        "language": "Koda jezika iskanja",
+        "spacing": "Razmik med točkami (metri)",
+        "cutoff": "Največje število rezultatov na točko",
+        "surface": "Iskalni kanal",
+        "device": "Naprava",
+        "grid": "Velikost mreže",
+        "subjectReference": "Referenca poslovne lokacije",
+        "identityRevision": "Revizija identitete lokacije",
+        "engine": "Iskalnik",
+        "resultKind": "Vrsta rezultata",
+        "rankScale": "Lestvica pozicij",
+        "operatingSystem": "Operacijski sistem",
+        "zoom": "Povečava zemljevida",
+        "calendarReference": "Referenca koledarja",
+        "calendarEpoch": "Različica koledarja",
+        "frequency": "Pogostost",
+        "cron": "Izraz cron",
+        "timeOfDay": "Čas dneva",
+        "timezone": "Časovni pas koledarja",
+        "jitter": "Časovni zamik urnika",
+        "configuredDepth": "Nastavljena globina koledarja",
+        "providerPolicy": "Nastavljena politika ponudnikov",
+        "retainedGrid": "7 × 7 (ohranjena zgodovina)",
+        "gridPilotHelp": "Pilotna različica podpira mreže 1 × 1, 3 × 3 in 5 × 5. Večje mreže zahtevajo ločeno odobritev obsega in proračuna."
+      },
+      "surfaces": {
+        "maps": "Rezultati Google Maps",
+        "local_finder": "Rezultati Local Finder"
+      },
+      "devices": {
+        "desktop": "Namizni računalnik",
+        "mobile": "Mobilni telefon",
+        "unknown": "Neznana naprava"
+      },
+      "states": {
+        "active": "Aktiven",
+        "archived": "Arhiviran"
+      },
+      "modes": {
+        "archived": "Arhiviran urnik",
+        "manual": "Ročno",
+        "paused": "Začasno ustavljeno",
+        "scheduled": "Načrtovani urnik",
+        "unknown": "Neznano"
+      },
+      "readiness": {
+        "archived": "Ta monitor je arhiviran.",
+        "subject_changed": "Poslovna lokacija se je spremenila. Preglejte in shranite novo revizijo.",
+        "keyword_changed": "Izbrana ključna beseda se je spremenila ali ni na voljo. Preglejte izbor.",
+        "manual": "Ponavljajoče se izvajanje ni omogočeno.",
+        "paused": "Shranjeni načrt urnika je začasno ustavljen.",
+        "schedule_archived": "Shranjeni urnik je arhiviran. Ročna preverjanja še vedno uporabljajo ta monitor.",
+        "definition_changed": "Urnik se nanaša na prejšnjo konfiguracijo.",
+        "calendar_changed": "Koledar se je spremenil ali ni na voljo. Preglejte ga pred načrtovanjem."
+      },
+      "errors": {
+        "conflict": "Shranjena konfiguracija se je spremenila. Znova jo naložite in preglejte, preden znova shranite.",
+        "invalid": "Nekatera polja konfiguracije niso veljavna. Preglejte obrazec.",
+        "forbidden": "Nimate več dovoljenja za spreminjanje tega projekta.",
+        "unavailable": "Zahtevana lokacija ali monitor ni na voljo. Znova naložite in poskusite znova."
+      },
+      "reload": "Znova naložite trenutno konfiguracijo",
+      "capturedScope": "Shranjeni obseg merjenja",
+      "capturedCalendar": "Shranjeni koledar",
+      "noSavedCalendar": "Za ta načrt ni shranjen noben koledar.",
+      "unrestricted": "Brez omejitev",
+      "notSet": "Ni nastavljeno",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Lokalni sklop",
+        "map_listing": "Vnos v Google Maps",
+        "listing": "Vnos v storitvi Local Finder"
+      },
+      "rankScales": {
+        "pack_slot": "Mesto v lokalnem sklopu",
+        "maps_organic": "Organska pozicija v Google Maps",
+        "finder_organic": "Organska pozicija v storitvi Local Finder",
+        "finder_group": "Skupina vnosov v storitvi Local Finder (vključuje oglasna mesta)"
+      },
+      "frequencies": {
+        "daily": "Dnevno",
+        "weekly": "Tedensko",
+        "monthly": "Mesečno",
+        "custom_cron": "Cron po meri"
+      },
+      "manual": {
+        "title": "Zagon tega monitorja",
+        "help": "Izberite povezavo, preglejte skupno število opravil in strošek ponudnika ter potrdite. Odpiranje te plošče ali osveževanje shranjenega stanja ne vzpostavi stika s ponudnikom.",
+        "connection": "Povezava ponudnika",
+        "chooseConnection": "Izberite povezavo",
+        "noConnection": "Za zagon tega monitorja povežite podprtega ponudnika v razdelku Ponudniki.",
+        "preview": "Preglejte zagon",
+        "consent": "Potrdite strošek ponudnika",
+        "taskCount": "Število opravil (ključna beseda - točka), ki jih pošlje ta zagon: {count}.",
+        "expires": "Predračun poteče: {time}",
+        "consentHelp": "Potrditev odobri samo ta zagon. Ne omogoči urnika.",
+        "confirmLaunch": "Potrdite in zaženite",
+        "refreshRecorded": "Osvežite shranjeno stanje",
+        "noRun": "Še ni shranjenega zagona.",
+        "recordedRun": "Zadnji shranjeni zagon",
+        "progress": "Dokončana opravila: {complete} od {total}",
+        "receiptHelp": "Neznan sprejem ostane nerazrešen. Osveževanje nikoli znova ne pošlje opravila in ne prevzame rezultatov ponudnika.",
+        "keyword": "Ključna beseda",
+        "point": "Točka",
+        "coordinate": "Koordinate",
+        "status": "Shranjeno stanje",
+        "pointNumber": "Točka {number}",
+        "unknown": "Neznano",
+        "nativeCents": "Ameriški centi",
+        "errors": {
+          "forbidden": "Tega monitorja ne morete zagnati.",
+          "invalid": "Preverite izbrane nastavitve zagona.",
+          "conflict": "Monitor ali njegova povezava se je spremenila. Preglejte nov zagon.",
+          "expired": "Predračun je potekel. Preglejte nov zagon.",
+          "unavailable": "Ta zagon trenutno ni na voljo. Pred ponovnim poskusom osvežite shranjeno stanje."
+        },
+        "unavailable": {
+          "capability_unregistered": "Ta zmogljivost lokalnega iskanja ni registrirana. Izberite podprto konfiguracijo.",
+          "connection_unavailable": "Ta povezava ni na voljo. Preglejte jo v razdelku Ponudniki.",
+          "unsupported": "Ponudnik ne podpira te konfiguracije monitorja. Uredite njegove nastavitve iskanja.",
+          "pricing_unavailable": "Celotni strošek ponudnika ni znan. Plačljivega zagona ni mogoče sprožiti.",
+          "worker_unavailable": "Izvajalski proces je onemogočen. Preden zagon uvrstite v čakalno vrsto, ga omogočite."
+        },
+        "states": {
+          "awaiting_dispatch": "Čaka na začetek",
+          "cancelled": "Preklicano",
+          "needs_provider_evidence": "Sprejem pri ponudniku ni znan",
+          "pending_reconciliation": "Dokazila zahtevajo pregled",
+          "accounting_pending": "Potrjevanje stroška ponudnika",
+          "awaiting_collection": "Sprejeto; rezultati so na čakanju",
+          "owner_release_pending": "Zaključevanje shranjenega rezultata",
+          "complete": "Dokončano",
+          "unavailable": "Ni na voljo"
+        },
+        "queue": {
+          "queued": "Zagon je v čakalni vrsti. Delovni proces bo pred začetkom znova preveril odobreni obseg in ceno.",
+          "running": "Izvajalski proces obdeluje ta zagon.",
+          "blocked": "Ta zagon zahteva pregled. Njegovi shranjeni rezultati in nerazrešeni stroški so ohranjeni.",
+          "complete": "Izvajalski proces je dokončal ta zagon."
+        },
+        "loadingRecorded": "Nalaganje shranjenega stanja…",
+        "activationRequired": "Za izvedbo tega dejanja aktivirajte plačljivi paket."
+      },
+      "recurring": {
+        "title": "Ponavljajoče se lokalne meritve",
+        "loading": "Nalaganje shranjenega urnika…",
+        "unavailable": "Urnika ni bilo mogoče pregledati. Znova naložite in preverite dostop, spremembe virov ali konfiguracijo izvajalskega procesa.",
+        "disabled": "Samodejno izvajanje lokalnih meritev je v tej namestitvi onemogočeno. Operater mora pred odobritvijo izrecno omogočiti obstoječi izvajalski proces. Shranjeni zagoni ostanejo berljivi.",
+        "calendar": "Koledar",
+        "chooseCalendar": "Izberite obstoječi koledar",
+        "projectTimezone": "Časovni pas projekta",
+        "connection": "Povezava z lastnim ključem",
+        "chooseConnection": "Izberite povezavo",
+        "perOccurrence": "Največ na meritev (USD)",
+        "total": "Skupna zgornja meja izdanih predračunov (USD)",
+        "maximumOccurrences": "Največje število meritev",
+        "validUntil": "Konec odobritve (vaš lokalni čas)",
+        "invalid": "Preglejte obvezna polja in omejitve.",
+        "policy": "Odobrite točno to mrežo in koledar. Vsaka zapadla meritev dobi nov predračun glede na zajeto različico cenika in zgornjo mejo. Zamujeni celotni intervali se preskočijo; opravila z neznanim sprejemom preprečijo ponovni nakup. Izdani predračuni se konservativno štejejo v skupno zgornjo mejo, tudi če ni poslano nobeno opravilo.",
+        "review": "Preglejte ponavljajočo se odobritev",
+        "next": "Naslednja nastavljena izvedba",
+        "validThrough": "Odobritev velja do",
+        "issuedCeiling": "Pooblastilo za izdajo predračunov",
+        "status": "Shranjeno stanje",
+        "noApproval": "Za ta načrt urnika ni aktivna nobena plačljiva ponavljajoča se odobritev.",
+        "tooManyChoices": "Število izbir presega mejo tega obrazca. Pred pregledom zožite ali arhivirajte koledarje oziroma povezave.",
+        "pause": "Začasno ustavite prihodnje meritve",
+        "reviewNotice": "Ta potrditev odobri prihodnje meritve do izbranega konca in znotraj izbranih omejitev. Zdaj ne izvede nobene zahteve pri ponudniku.",
+        "capturedCalendar": "Koledar: {frequency}, {timezone}",
+        "quoted": "Trenutni natančni predračun",
+        "approve": "Odobrite ponavljajoče se meritve",
+        "cancel": "Prekliči",
+        "states": {
+          "active": "Aktivno pooblastilo",
+          "blocked": "Blokirano; preglejte znova",
+          "finished": "Pooblastilo je končano"
+        },
+        "frequencies": {
+          "daily": "dnevno",
+          "weekly": "tedensko",
+          "monthly": "mesečno",
+          "custom_cron": "koledar po meri"
+        },
+        "activationRequired": "Za izvedbo tega dejanja aktivirajte plačljivi paket."
+      },
+      "results": {
+        "title": "Rezultati zagona",
+        "history": "Zgodovina zagonov",
+        "rank": "Kvalificirana pozicija podjetja",
+        "unknown": "Neznano",
+        "evidence": "Dokazila",
+        "freshness": "Svežina",
+        "observedAt": "Opazovano ob",
+        "receipt": "Stanje potrdila",
+        "points": "Izmerjene točke",
+        "grid": "Mreža vzorčnih točk",
+        "business": "Podjetje",
+        "nativeGroup": "Izvorna skupinska pozicija",
+        "nativeAbsolute": "Izvorna absolutna pozicija",
+        "promotion": "Promocija",
+        "identityMatch": "Ujemanje identitete",
+        "pointEvidence": "Ohranjeni vnosi točke",
+        "scope": "Zajeti obseg",
+        "reason": "Razlog ocene kakovosti",
+        "none": "Brez",
+        "observedRank": "Opazovana pozicija pred kvalifikacijo obsega",
+        "loading": "Nalaganje ohranjenih dokazil…",
+        "seedHelp": "Koordinate so izhodiščne točke poizvedbe, ki jih potrdi ponudnik, ne pa dokaz natančne geografske lokacije opazovalca. Manjkajoča potrditev ostane neznana.",
+        "unavailable": "Ta shranjeni zagon ni na voljo za izbrani projekt, monitor ali čas.",
+        "empty": "Še ni shranjenih zagonov. Zagon zahteva izrecen predogled in potrditev stroškov.",
+        "asOf": "Poročilo na datum",
+        "accountingHelp": "Dokazila so izbrana glede na čas poročila. Stanja potrdil in obračunavanja prikazujejo svoje trenutno stanje.",
+        "topN": "Opazovani Top {n}",
+        "observedCoverage": "Opazovana pokritost",
+        "dataCoverage": "Pokritost svežih podatkov",
+        "bounds": "Meje vzorca",
+        "comparisonHelp": "Ažurnost uporablja trenutno politiko projekta in prvotni shranjeni načrt monitorja. Primerjava zahteva združljiva zajeta obsega.",
+        "exportCsv": "Izvozite lokalni CSV v1",
+        "exportJson": "Izvozite lokalni JSON v1",
+        "pointHistory": "Zgodovina točke",
+        "pointHistoryHelp": "Shranjeni poskusi za točno to točko, ključno besedo, identiteto in politiko v izbranem intervalu. Spremenjeni obseg začne ločeno zgodovino.",
+        "pointHistoryMore": "Naložite prejšnje poskuse",
+        "evidenceStates": {
+          "positive": "Potrjena pozitivna pozicija",
+          "known_absent": "Dokazano odsotno",
+          "unknown": "Neznano",
+          "unsupported": "Nepodprto",
+          "not_observed": "Ni opazovano"
+        },
+        "freshnessStates": {
+          "fresh": "Sveže",
+          "stale": "Zastarelo",
+          "unknown": "Neznano"
+        },
+        "matchStates": {
+          "confirmed": "Potrjeno",
+          "candidate": "Kandidat",
+          "rejected": "Zavrnjeno",
+          "unavailable": "Ni na voljo"
+        },
+        "promotionStates": {
+          "organic": "Organsko",
+          "promoted": "Promovirano",
+          "unknown": "Neznano"
+        },
+        "reasonStates": {
+          "not_completed": "Ni dokončano",
+          "unsupported": "Nepodprt obseg",
+          "missing_scope": "Manjka dokazilo obsega",
+          "scope_mismatch": "Obseg se razlikuje",
+          "missing_normalization": "Manjka dokazilo normalizatorja",
+          "invalid_position": "Neveljavna izvorna pozicija",
+          "insufficient_depth": "Globina zajema je premajhna",
+          "current_scope_unavailable": "Trenutni obseg ni na voljo",
+          "unproven_absence": "Odsotnost ni dokazana",
+          "future_observation": "Prihodnje opazovanje",
+          "missing_observation_time": "Manjka čas opazovanja"
+        },
+        "historyWindow": "Obdobje zgodovine",
+        "allHistory": "Vsa ohranjena zgodovina",
+        "historyDays": "Zadnje obdobje (v dneh): {days}",
+        "customHistory": "Interval po meri",
+        "historyWindowHelp": "Obdobja se končajo ob shranjenem času poročila in uporabljajo pretekle 24-urne dneve. Datumi uporabljajo vaš časovni pas poročila. Branje zgodovine ne sproži pregleda.",
+        "historyBounds": "Od {from} do {to}",
+        "historyCount": "{count, plural, one {# shranjen zagon v tem intervalu} two {# shranjena zagona v tem intervalu} few {# shranjeni zagoni v tem intervalu} other {# shranjenih zagonov v tem intervalu}}",
+        "matcherVersionMixed": "Ta pregled uporablja različna pravila ujemanja. Rezultati posameznih točk ostanejo na voljo; združena metrika pozicij ni na voljo."
+      },
+      "retry": {
+        "title": "Ponovni poskus izbranih neuspešnih točk",
+        "help": "Izberite samo prvotna opravila, ki so bila dokazano zavrnjena ali nikoli poslana. To je nov plačljivi zagon z novim predračunom. Sprejeta ali nerazrešena opravila morajo dokončati zbiranje ali uskladitev v svojem prvotnem zagonu.",
+        "parentCount": "Število ciljev prvotnega zagona: {count}.",
+        "childScope": "Izbrani ponovni poskus: {selected} od {parent} prvotnih ciljev. Pokritost opisuje samo ta izbor.",
+        "selection": "Prvotne točke",
+        "point": "Točka {point}",
+        "confirm": "Potrdite plačljivi ponovni poskus podnabora",
+        "queued": "Ponovni poskus v čakalni vrsti: {id}",
+        "reasons": {
+          "eligible_rejected": "Dokazano zavrnjeno",
+          "eligible_unsent": "Dokazano nikoli poslano",
+          "accepted_original": "Sprejeto: prevzemite prvotno opravilo",
+          "unknown_acceptance": "Sprejem ni razrešen: uskladite prvotno opravilo",
+          "in_progress": "Prvotno opravilo je v teku",
+          "accounting_pending": "Obračunavanje je na čakanju",
+          "reconciliation_pending": "Uskladitev je na čakanju",
+          "owner_retained": "Prvotni lastnik je ohranjen",
+          "proof_unavailable": "Izvorno končno dokazilo ni na voljo"
+        }
+      },
+      "center": {
+        "title": "Središče merjenja",
+        "help": "Izberite shranjeno lokacijo za kopiranje njenih koordinat. Spremljano podjetje ostane enako.",
+        "choose": "Izberite shranjeno lokacijo",
+        "search": "Iskanje imena ali naslova",
+        "missingCoordinates": "Ni shranjenih koordinat",
+        "empty": "Še ni shranjenih koordinat. Dodajte jih poslovni lokaciji ali jih vnesite spodaj.",
+        "manual": "Napredno: vnesite koordinate",
+        "previewEmpty": "Izberite središče za predogled merilnih točk.",
+        "preview": "{count, plural, one {# načrtovana točka} two {# načrtovani točki} few {# načrtovane točke} other {# načrtovanih točk}}",
+        "previewSpacing": "Razmik med točkami: {metres} m",
+        "previewHelp": "Razporeditev točk, sever je zgoraj. Rezultati še niso bili izmerjeni.",
+        "showPoints": "Prikažite koordinate točk",
+        "previewInvalid": "S temi nastavitvami ni mogoče ustvariti mreže. Preverite koordinate in razmik med točkami."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Izberite trg",
+      "paused": "Začasno ustavljen",
+      "add": "Dodajte {count, plural, one {trg} two {# trga} few {# trge} other {# trgov}}",
+      "addMarkets": "Dodajte trge",
+      "allLanguages": "Vsi jeziki",
+      "cancel": "Prekliči",
+      "catalog": "Katalog",
+      "desktop": "Namizni računalnik",
+      "estimateProviderCost": "Ocenite strošek ponudnika",
+      "languages": "Jeziki",
+      "location": "Lokacija",
+      "locationCity": "Mesto",
+      "locationClearSearch": "Počistite iskanje lokacij",
+      "locationCountries": "Države",
+      "locationNoMatching": "Ni ustreznih lokacij. Poskusite z drugim imenom ali izberite državo.",
+      "locationRegion": "Regija",
+      "locationRegionsAndCities": "Regije in mesta",
+      "locationSearching": "Iskanje lokacij…",
+      "markets": "Trgi",
+      "mobile": "Mobilni telefon",
+      "moreLanguages": "Več jezikov",
+      "newMarket": "Nov trg",
+      "noMatchingLanguages": "Temu iskanju ne ustreza noben podprt jezik.",
+      "noVolume": "brez volumna/težavnosti",
+      "researchUnavailable": "{language}: za ta trg ni podatkov o volumnu iskanja ali težavnosti - pozicije se spremljajo normalno.",
+      "searchAllLanguages": "Iskanje med vsemi podprtimi jeziki",
+      "searchMarkets": "Iskanje trgov…",
+      "searchMoreLanguages": "Iskanje dodatnih jezikov",
+      "selected": "{count, plural, one {# izbran trg} two {# izbrana trga} few {# izbrani trgi} other {# izbranih trgov}}",
+      "suggestedLanguages": "Predlagani jeziki",
+      "suggestedOnly": "Samo predlagani",
+      "tracked": "Spremljano",
+      "trackedMarkets": "Spremljani trgi"
+    },
+    "measurementHelp": {
+      "explain": "Razlaga: {title}",
+      "close": "Zapri",
+      "glossary": "Celotna razlaga: {title}",
+      "unknownVersion": "Podrobna opredelitev za to različico ni na voljo.",
+      "neutralDefinition": "To poročilo določa meritev, vendar njena podrobna opredelitev ni na voljo.",
+      "contextLoading": "Kontekst poročila se nalaga. Opredelitev ostaja na voljo.",
+      "contextError": "Kontekst poročila ni na voljo. To ne pomeni ničelnega rezultata.",
+      "unknownValue": "Neznano",
+      "counts": {
+        "expected": "Pričakovani cilji",
+        "measured": "Določeni opazovani cilji",
+        "ranked": "Uvrščeni cilji",
+        "knownAbsent": "Potrjeno odsotni",
+        "unknown": "Neznani rezultati",
+        "neverChecked": "Nikoli opazovani",
+        "failed": "Neuspešni poskusi",
+        "stale": "Zastarela opazovanja",
+        "unsupported": "Nepodprto",
+        "freshDeterminate": "Sveži določeni cilji",
+        "comparable": "Primerljivi parni cilji",
+        "metricEligible": "Cilji, ustrezni za metriko",
+        "unknownFreshness": "Cilji z neznano svežino"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organska vidnost",
+          "versions": {
+            "v1": {
+              "definition": "Verzioniran indeks organskih rezultatov na prvih 20 pozicijah.",
+              "interpretation": "Indeks berite skupaj z opazovano pokritostjo, številom svežih določenih ciljev in primerljivimi cilji.",
+              "limitation": "To ni promet ali povpraševanje. Neznani rezultati ne pomenijo potrjene odsotnosti; sama sprememba pokritosti ne dokazuje izboljšanja."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Delež v organskih Top 10",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Delež ustreznih določenih ciljev, potrjenih v organskih Top 10.",
+              "interpretation": "Delež berite skupaj s številom pričakovanih, izmerjenih in uvrščenih ciljev v istem obsegu.",
+              "limitation": "Neznani cilji niso niti uvrščeni niti odsotni. Isti odstotek lahko opisuje različno pokritost; primerjave zahtevajo primerljivo kohorto."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organska pozicija",
+          "versions": {
+            "help-v1": {
+              "definition": "Potrjena pozicija organske povezave na njeni navedeni lestvici pozicij.",
+              "interpretation": "Pozicije primerjajte samo znotraj združljivega obsega iskanja in metodologije.",
+              "limitation": "Mesto podjetja, vnos v Google Maps ali prisotnost elementa iskanja ni organska pozicija. Neznani ali odsotni rezultati nimajo umetne pozicije."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Prisotnost elementov iskanja",
+          "versions": {
+            "help-v1": {
+              "definition": "Ali je bil opazovan blok v rezultatih iskanja, na primer lokalni rezultati iskalnika Google: podjetja z zemljevidom v običajnih rezultatih iskalnika Google.",
+              "interpretation": "Viden blok in potrjen cilj znotraj tega bloka sta ločeni opazovanji.",
+              "limitation": "Neopazovan blok, nepotrjeno podjetje, neznana identiteta in nepodprta meritev pomenijo različne stvari."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokalni rezultati iskalnika Google",
+          "versions": {
+            "help-v1": {
+              "definition": "Podjetja z zemljevidom v običajnih rezultatih Google; mesto podjetja se nanaša na izrecno potrjeno poslovalnico.",
+              "interpretation": "Stabilna identiteta poslovalnice ter prvotni blok, stran in mesto določajo opazovanje.",
+              "limitation": "Skupna domena ali podobno ime je le kandidat. Promovirani rezultati ali rezultati z neznano promocijo niso upravičeni do organske pozicije; Google Maps in Local Finder uporabljata ločeni lestvici."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Pozicija v Google Maps",
+          "versions": {
+            "help-v1": {
+              "definition": "Potrjena pozicija vnosa v storitvi Google Maps, na njeni lastni lestvici pozicij.",
+              "interpretation": "Opazovanja v storitvi Google Maps ločite od običajnih rezultatov iskalnika Google in storitve Local Finder.",
+              "limitation": "Ta razlaga ne pomeni, da je merjenje v Google Maps na voljo. Nepodprta meritev ne pomeni manjkajočega podjetja ali pozicije nič."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Pozicija v storitvi Local Finder",
+          "versions": {
+            "help-v1": {
+              "definition": "Potrjena pozicija vnosa v razširjenem pogledu lokalnih rezultatov Google, na njegovi lastni lestvici.",
+              "interpretation": "Opazovanja v storitvi Local Finder ločite od mest za podjetja v običajnih rezultatih in od opazovanj v storitvi Google Maps.",
+              "limitation": "Ta razlaga ne omogoča merjenja v storitvi Local Finder. Neznana ali nepodprta opazovanja ne dokazujejo odsotnosti."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Povprečna pozicija uvrščenih ciljev",
+          "versions": {
+            "help-v1": {
+              "definition": "Povprečna pozicija med cilji s potrjeno pozitivno pozicijo v enem združljivem obsegu in na eni lestvici pozicij.",
+              "interpretation": "Poleg povprečja berite tudi število uvrščenih ciljev in pokritost.",
+              "limitation": "Odsotni in neznani cilji ne prejmejo pozicije nič ali 101. Sama izguba opazovanj ne dokazuje izboljšanja."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Čas opazovanja",
+          "versions": {
+            "help-v1": {
+              "definition": "Kdaj je bil rezultat iskanja opazovan, ne kdaj je bilo prebrano poročilo ali predpomnilnik.",
+              "interpretation": "Zahtevani čas, zabeleženi čas, čas opazovanja in čas preseka poročila imajo različne pomene.",
+              "limitation": "Branje rezultata iz predpomnilnika ne ustvari novega opazovanja in starih podatkov ne naredi svežih. Manjkajoči zgodovinski časovni žigi ostanejo neznani."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Kakovost in pokritost podatkov",
+          "versions": {
+            "help-v1": {
+              "definition": "Opazovana pokritost upošteva shranjena opazovanja z znanim izidom. Ažurna pokritost zahteva tudi izrecno določena pravila ažurnosti.",
+              "interpretation": "Število pričakovanih, opazovanih, svežih določenih, neznanih in primerljivih ciljev berite ločeno. Število primerljivih opisuje parne cilje, ne pokritosti.",
+              "limitation": "Neznana svežina ni sveža. Neuspešen poskus lahko obstaja hkrati z ohranjenim uspešnim opazovanjem; števci kakovosti niso nujno ločeni."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Primerljiva sprememba",
+          "versions": {
+            "help-v1": {
+              "definition": "Sprememba med opazovanji z združljivim obsegom, metodologijo, identiteto in dokazili.",
+              "interpretation": "Berite število primerljivih parnih ciljev in prvotne datume opazovanj. Sprememba v odstotnih točkah se razlikuje od relativne odstotne spremembe.",
+              "limitation": "Manjkajoča izhodiščna vrednost, spremenjen obseg, vstop, izstop ali ponovni vstop ni običajen številski premik. Sama sprememba sestave nabora ne dokazuje izboljšanja."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Opazovani in želeni URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Opazovani URL je stran, ki je bila dejansko najdena v tistem opazovanju; želeni URL je nastavljeni cilj.",
+              "interpretation": "Pri branju rezultata vsakega zgodovinskega preverjanja uporabite njegov opazovani URL.",
+              "limitation": "Današnji URL ali želeni URL ne more nadomestiti manjkajočega zgodovinskega opazovanega URL-ja. Manjkajoča dokazila niso na voljo."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Poraba in strošek ponudnika",
+          "versions": {
+            "help-v1": {
+              "definition": "Ocena pred izvedbo se razlikuje od potrjene porabe ali stroška ponudnika po poravnavi.",
+              "interpretation": "Zneske berite v njihovi izvorni enoti. Strošek ponudnika, bremenitev stranke in krediti aplikacije so ločene mere.",
+              "limitation": "Iskalna kvota ni USD. Neznan strošek ni enak nič; predpomnjeno branje ni nova plačljiva zahteva. Pomoč ne pridobiva trenutnih cen in ne izvaja preverjanj."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Globina rezultatov",
+          "versions": {
+            "help-v1": {
+              "definition": "Zahtevani doseg rezultatov se razlikuje od dosega, katerega popolnost je dokazalo opazovanje.",
+              "interpretation": "Manjkajoči cilj razlagajte glede na opazovani obseg, vrsto rezultatov, lestvico pozicij in dokaze o popolnosti.",
+              "limitation": "Sama zahtevana globina ne dokazuje odsotnosti. Neznana popolnost ostane neznana; popolnost organskih rezultatov ne dokazuje popolnosti lokalnega bloka."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Lokacija iskanja",
+          "versions": {
+            "help-v1": {
+              "definition": "Kraj, kjer se simulira iskanje; to se razlikuje od naslova podjetja ali identitete poslovalnice.",
+              "interpretation": "Kadar ponudnik zamenja lokacijo, preverite nastavljeni in dejanski obseg iskanja.",
+              "limitation": "Eno opazovanje za mesto ne zajema vseh točk v njem. Nadomestni podatki na ravni države niso dokaz za zahtevano mesto."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Urnik in osveževanje",
+          "versions": {
+            "help-v1": {
+              "definition": "Urnik zahteva nova opazovanja. Osvežitev pogleda prebere shranjene podatke poročila.",
+              "interpretation": "Prvotni čas opazovanja in izrecni pravilnik svežine berite neodvisno od časa osvežitve pogleda.",
+              "limitation": "Odpiranje pomoči ali branje gradnika ne sproži preverjanja pri ponudniku, ne spremeni urnika in ne spremeni predpomnjenega opazovanja v novo."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organska vidnost",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Verzioniran indeks organskih rezultatov na prvih 20 pozicijah.",
+              "interpretation": "Indeks berite skupaj z opazovano pokritostjo, številom ciljev z ažurnim in nedvoumnim rezultatom ter primerljivimi cilji.",
+              "limitation": "To niso obiski ali povpraševanja. Neznani rezultati niso potrjena odsotnost; sama sprememba pokritosti ne dokazuje izboljšanja."
+            },
+            "visibility-top20-v2": {
+              "definition": "Moč pozicij med prvimi 20 rezultati na Googlu, utežena z volumnom iskanja.",
+              "interpretation": "100 % pomeni, da je vsaka izmerjena ključna beseda na prvem mestu. Štejejo tudi potrjene pozicije iz preverjanj prvih 10 rezultatov.",
+              "limitation": "Manjkajoči rezultati ostanejo neznani, razen če pokritost dokaže odsotnost do 20. pozicije. Skupaj s to oceno preverite tudi pokritost."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Delež glasu konkurentov",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Delež izbrane domene v skupnem seštevku z volumnom uteženih linearnih ocen prvih 10 pozicij med izbranimi domenami.",
+              "interpretation": "Vse domene uporabljajo isto skupino ustreznih ključnih besed in iste uteži. Poleg odstotka preverite opazovano in svežo pokritost.",
+              "limitation": "To je relativni indeks izbranih domen, ne tržni delež, promet ali povpraševanja. Neznana in zastarela opazovanja so izključena. Če je skupna ocena nič, se odstotek ne izračuna. Različica 2 spreminja nekdanjo obravnavo manjkajočih volumnov in nepopolnih opazovanj."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Nastavitve merjenja",
+      "displayHelp": "Urejanje, branje ali skrivanje tega pogleda ne sproži meritve in ne spremeni urnika.",
+      "readOnly": "Nastavitve lahko pregledate. Spremembe merjenja in urnika niso na voljo.",
+      "manualOnly": "Samo ročne meritve; tukaj se ne ustvari noben urnik.",
+      "enabled": "Omogočeno",
+      "paused": "Začasno ustavljeno",
+      "unavailable": "Možnost ni na voljo",
+      "invalidSettings": "Preglejte označene nastavitve. Uporabite podprt čas, časovni pas, izbiro koledarja in naključni zamik od 0 do 120 minut.",
+      "preview": "Preglejte predračun meritve",
+      "cancel": "Prekliči",
+      "selectionChanged": "Izbrani obseg se je spremenil. Zaprite in znova odprite te nastavitve.",
+      "quoteReview": "Pregled predračuna in obsega",
+      "scopeReview": "Nastavljeni in dejanski obseg",
+      "configured": "Nastavljeni obseg",
+      "effective": "Dejanski obseg",
+      "effectiveUnknown": "Dejanski obseg ni znan; nastavljeni obseg ni dokaz o geolokaciji ponudnika.",
+      "geoHelp": "Mesto ali točka določa en obseg poizvedbe, ne pokritosti celotnega območja. Naslov poslovalnice in lokacija iskanja sta ločena.",
+      "counts": "Ključne besede: {keywords}; cilji: {targets}; upravičeni cilji: {eligible}.",
+      "overlaps": "Število drugih aktivnih zagonov, ki se prekrivajo s tem izborom: {count}.",
+      "manualEstimate": "Ocenjena poraba za en ročni zagon",
+      "amountUnknown": "Neznan znesek",
+      "estimateHelp": "To so ocene v izvorni enoti posameznega ponudnika, ne potrjena poraba. Delni zneski zajemajo samo znane cilje; neznano nikoli ne pomeni nič. Valute in enote se ne seštevajo.",
+      "scheduleForecast": "Napoved urnika",
+      "calendarWindow": "Število načrtovanih izvedb od {start} do {end} ({timezone}): {count} (po strežniškem koledarju).",
+      "nextRun": "Naslednja načrtovana izvedba: {time} ({timezone}).",
+      "nextRunUnknown": "Naslednja izvedba ni bila določena.",
+      "noScheduleForecast": "Napoved urnika ni na voljo.",
+      "quoteMetadata": "Zmogljivost {capability}; tarifa {rate}; predračun poteče {expiry}.",
+      "budgetRecheck": "Preverjanja proračuna in izvedbe se ponovijo ob zagonu. Predračun ni rezervacija ali obračunan znesek.",
+      "scheduleDraft": "Prihodnji urnik",
+      "scheduleHelp": "Urejanje tega osnutka ne spremeni trenutnega urnika. Shranjevanje spremeni prihodnje izvedbe in nikoli ne sproži takojšnjega preverjanja.",
+      "manualLaunch": "Zaženite ročno meritev",
+      "manualConsent": "Potrjujem pregled tega natančnega obsega in ocene v izvorni enoti ter zahtevam en ročni zagon.",
+      "launch": "Zahtevajte ročni zagon",
+      "saveSchedule": "Shranite načrt prihodnjega urnika",
+      "scheduleConsent": "Potrjujem pregled koledarja in ocen ter uveljavitev te spremembe za prihodnje izvedbe.",
+      "saveScheduleButton": "Shranite prihodnji urnik",
+      "recoverLaunch": "Obnovite isti zahtevek za zagon",
+      "recoverSchedule": "Obnovite isto shranjevanje urnika",
+      "actionFailed": "Dejanja ni bilo mogoče potrditi. Vaš osnutek je ohranjen.",
+      "revisionConflict": "Revizija nastavitev se je spremenila: osnutek {base}, trenutna {current}.",
+      "reviewConflictHelp": "Primerjajte trenutne nastavitve in svoj osnutek. Če obdržite osnutek, prevzamete pregledano revizijo in potrebujete nov predračun.",
+      "reviewCurrent": "Osvežite trenutne nastavitve",
+      "keepDraftNewRevision": "Obdržite osnutek s pregledano revizijo",
+      "current": "Trenutno",
+      "yourDraft": "Vaš osnutek",
+      "fields": {
+        "provider": "Ponudnik",
+        "surface": "Rezultati Google",
+        "geo": "Lokacija iskanja",
+        "language": "Jezik iskanja",
+        "device": "Naprava",
+        "depth": "Zahtevana globina",
+        "enabled": "Omogočite prihodnje načrtovane meritve",
+        "frequency": "Pogostost",
+        "timezone": "Časovni pas urnika",
+        "timeOfDay": "Lokalni čas (HH:mm)",
+        "jitter": "Naključni zamik (minute)",
+        "weekday": "Dan v tednu",
+        "dayOfMonth": "Dan v mesecu",
+        "cron": "Izraz cron po meri"
+      },
+      "devices": {
+        "desktop": "Namizni računalnik",
+        "mobile": "Mobilni telefon"
+      },
+      "surfaces": {
+        "web_serp": "Spletni rezultati iskalnika Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Država",
+        "region": "Regija",
+        "city": "Mesto",
+        "point": "Točka"
+      },
+      "cadences": {
+        "daily": "Dnevno",
+        "weekly": "Tedensko",
+        "monthly": "Mesečno",
+        "custom_cron": "Cron po meri"
+      },
+      "weekdays": {
+        "Monday": "ponedeljek",
+        "Tuesday": "torek",
+        "Wednesday": "sreda",
+        "Thursday": "četrtek",
+        "Friday": "petek",
+        "Saturday": "sobota",
+        "Sunday": "nedelja"
+      },
+      "units": {
+        "cents": "centi",
+        "searches": "iskanja",
+        "test": "testne enote"
+      },
+      "certainty": {
+        "estimate": "Ocena",
+        "partial": "Znan vmesni seštevek; število neznanih ciljev: {count}",
+        "unknown": "Ocena ni znana; število ciljev: {count}"
+      },
+      "sources": {
+        "project": "Podedovano iz projekta",
+        "schedule": "Podedovano iz urnika",
+        "keyword": "Podedovano iz ključne besede",
+        "explicit": "Izrecna preglasitev",
+        "unknown": "Vir ni znan"
+      },
+      "basis": {
+        "resolved_request": "Dejanske možnosti opisujejo načrtovano razrešeno zahtevo, ne potrjene geolokacije iskalnika Google.",
+        "retained_observation": "Dejanski obseg se nanaša na shranjene dokaze iz opazovanj, ne na dokaz za naslednji zagon.",
+        "unknown": "Dokazi o dejanskem obsegu niso na voljo."
+      },
+      "effectiveAt": "Dokazi o obsegu zabeleženi ob {time}.",
+      "degradation": {
+        "none": "Nobeno zmanjšanje natančnosti obsega ni bilo sporočeno. To ne zagotavlja popolnosti prihodnjih rezultatov.",
+        "location_coarsened": "Dejanska lokacija je bila širša od nastavljene; ni primerljiva z nastavljenim mestom ali točko.",
+        "location_unverified": "Lokacija ponudnika ni bila preverjena.",
+        "language_unverified": "Dejanski jezik iskanja ni bil preverjen.",
+        "device_unverified": "Dejanska naprava ni bila preverjena.",
+        "point_unverified": "Dejanska točka ni bila dokazana; ne sklepajte o natančni pokritosti točke.",
+        "scope_unknown": "Dejanski obseg ni znan."
+      },
+      "phases": {
+        "previewing": "Branje predračuna…",
+        "launching": "Zahtevanje zagona…",
+        "saving_schedule": "Shranjevanje načrta urnika…",
+        "launch_unknown": "Izid zagona ni znan. Ohranite ta zahtevek in ga obnovite z istim ključem. Ne ustvarjajte nove plačljive zahteve.",
+        "schedule_unknown": "Izid shranjevanja ni znan. Ohranite ta zahtevek in ga obnovite, preden znova shranite.",
+        "started": "Zagon je zahtevan; to še ni potrjena poraba pri ponudniku.",
+        "saved": "Prihodnji urnik je shranjen; ročno preverjanje ni bilo sproženo.",
+        "error": "Predračuna ni bilo mogoče prebrati. Vaš osnutek je ohranjen.",
+        "conflict": "Navzkrižje nastavitev zahteva pregled trenutnih podatkov.",
+        "blocked": "Dejanje je blokirano.",
+        "saving_intent": "Shranjevanje prihodnjih privzetih nastavitev…",
+        "intent_unknown": "Shranjevanja ni bilo mogoče potrditi. Pred spremembo obsega obnovite isto operacijo."
+      },
+      "blocks": {
+        "no_provider": "Na voljo ni nobenega povezanega ponudnika.",
+        "provider_disabled": "Nastavljena povezava je onemogočena.",
+        "needs_reauth": "Nastavljena povezava potrebuje avtorizacijo.",
+        "unsupported_surface": "Ta implementirani vmesnik ne podpira izbranega iskalnega kanala.",
+        "capability_changed": "Različica zmogljivosti se je spremenila; izrecno preglejte ponudnika in iskalni kanal ter znova odprite predogled.",
+        "unsupported_device": "Izbrana naprava ni podprta.",
+        "unsupported_geo": "Izbrana lokacija ni podprta.",
+        "unsupported_language": "Izbrani jezik iskanja ni podprt.",
+        "unsupported_depth": "Izbrana globina ni podprta.",
+        "ambiguous_capability": "Dokazi o zmogljivosti so dvoumni; nobena možnost ni izbrana samodejno.",
+        "settings_conflict": "Nastavitve so se spremenile; preglejte trenutno revizijo in znova pridobite predračun.",
+        "preview_required": "Najprej zahtevajte in preglejte veljaven predračun.",
+        "invalid_quote": "Predračun nima veljavnih dokazov o obsegu, stroških ali koledarju. Znova odprite predogled.",
+        "preview_expired": "Predračun je potekel. Znova odprite predogled.",
+        "preview_mismatch": "Obseg ali cena se je spremenila. Znova odprite predogled.",
+        "rate_changed": "Različica tarife se je spremenila. Znova odprite predogled.",
+        "rate_unavailable": "Trenutna različica tarife ni na voljo. Cena ni predpostavljena.",
+        "budget_missing": "Manjka zahtevani proračun.",
+        "budget_exhausted": "Trenutni proračun je izčrpan.",
+        "usage_reconciliation_required": "Pred plačljivim delom je potrebna uskladitev porabe.",
+        "duplicate": "Ta izbor je že zajet v aktivnem zagonu.",
+        "budget_blocked": "Proračun preprečuje ta zagon.",
+        "nothing_eligible": "Za ta ročni zagon ni upravičenih ciljev.",
+        "payment_already_executed": "To plačilo je bilo že uporabljeno za zagon.",
+        "payment_unavailable": "Podatki o plačilu za tega ponudnika niso na voljo. Preverite vir plačila v razdelku Poraba.",
+        "cost_limit_exceeded": "Ocenjena operacija presega omejitev stroškov.",
+        "sample_project": "Vzorčni projekti ne morejo sprožiti plačljivih meritev.",
+        "preview_failed": "Predračuna ni bilo mogoče prebrati. Vaš osnutek je ohranjen.",
+        "action_failed": "Dejanja ni bilo mogoče potrditi.",
+        "invalid_settings": "Strežnik je zavrnil te nastavitve, ne da bi jih shranil.",
+        "forbidden": "Nimate pooblastila za spreminjanje teh nastavitev.",
+        "unsupported_capability": "Strežnik je zavrnil nepodprto zmogljivost.",
+        "measurement_policy_unconfigured": "Pred izvajanjem novih preverjanj nastavite pravilnik merjenja.",
+        "measurement_policy_unsupported": "Pravilnik merjenja se ne ujema več s trenutnimi vmesniki. Preglejte ga in znova nastavite.",
+        "save_intent_first": "Najprej shranite privzete nastavitve lokacije, jezika ali naprave, nato znova preglejte urnik.",
+        "scheduler_calendar_unavailable": "Napoved za trenutni način razporejevalnika ni na voljo. Ročni zagoni in izrecna zaustavitev urnika ostajajo na voljo."
+      },
+      "recoverIntent": "Obnovite isto shranjevanje privzetih nastavitev",
+      "hostSchedule": "Urnik za pregled",
+      "intentConsent": "Potrjujem pregled prihodnjih privzetih nastavitev in morebitnih neznanih ocen.",
+      "scheduleScope": "Celoten urnik: ključne besede ({keywords}), cilji ({targets}), lokacije ({locations}), jeziki ({languages}) in naprave ({devices}).",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Pred pregledom zagona nastavite pravilnik merjenja.",
+        "measurement_policy_unsupported": "Shranjeni pravilnik je treba pregledati za trenutni vmesnik ponudnika.",
+        "source_unavailable": "Trenutne nastavitve ciljev ali ponudnika niso na voljo.",
+        "settings_revision_unavailable": "Trenutne revizije nastavitev ni mogoče prikazati s temi kontrolniki.",
+        "default_geo_unavailable": "Privzeta geografska lokacija ni na voljo na aktivnem trgu.",
+        "defaults_missing": "Privzete nastavitve projekta še niso bile nastavljene.",
+        "needs_reauth": "Povezava s ponudnikom zahteva ponovno avtentikacijo.",
+        "provider_disabled": "Povezave s ponudniki so onemogočene.",
+        "provider_disconnected": "Nobena povezava s ponudnikom ni pripravljena.",
+        "provider_missing": "Nobena povezava s ponudnikom ni nastavljena.",
+        "unsupported_capability": "Izbrana zmogljivost vmesnika ni na voljo."
+      },
+      "intentScopeHelp": "Ta sprememba ne ustvari in ne preusmeri nobenega obstoječega cilja. Število obstoječih ciljev, ki podedujejo globino projekta: {count}.",
+      "intentHelp": "Lokacija, jezik in naprava veljajo za nove cilje. Globina velja tam, kjer se podeduje. Shranjevanje ohrani identiteto obstoječih ciljev in ne sproži preverjanja. Izbira ponudnika pripada ročnemu zagonu ali izbranemu urniku.",
+      "existingCalendar": "Faza obstoječega urnika",
+      "intentForecastUnknown": "Prihodnja ponavljajoča se poraba zaradi spremembe podedovane globine ni znana. Predračuna za ročni zagon in izbrani urnik sta ločena.",
+      "readFailed": "Trenutnih nastavitev ni bilo mogoče naložiti. Vaš osnutek je ohranjen.",
+      "configurePolicy": "Nastavite pravilnik merjenja",
+      "saveIntent": "Shranite privzete nastavitve projekta",
+      "quoteExpires": "Predračun velja do {expiry}.",
+      "saveIntentButton": "Shranite privzete nastavitve",
+      "defaultDepthReview": "Trenutna globina projekta: {current}. Ob shranjevanju teh privzetih nastavitev se uporabi {chosen}.",
+      "capabilityEvidence": {
+        "title": "Kaj lahko ta vmesnik ohrani",
+        "retained_provider_ids": "Stabilni identifikatorji ponudnika so na voljo samo, če so prisotni v ohranjenih rezultatih.",
+        "unavailable": "Ta vmesnik ne zagotavlja stabilnih identifikatorjev lokacij.",
+        "organic_group_and_provider_axes_when_retained": "Osi pozicije organske skupine in pozicije pri ponudniku ostanejo ločene, kadar so ohranjene.",
+        "organic_group": "Ta vmesnik zagotavlja pozicijo organske skupine.",
+        "coverage": "Pokritost se za vsako vrsto rezultatov dokazuje ločeno z zajetimi metapodatki opazovanja.",
+        "pagination": "Za potrditev odsotnosti je treba zajeti celoten začetni del rezultatov. Zgolj zahtevana globina ne zadošča.",
+        "freshness": "Svežina zahteva zajet pravilnik in čas ponudnika. Manjkajoči dokazi ostanejo neznani."
+      },
+      "excluded": {
+        "paused": "Začasno ustavljen urnik",
+        "manual": "Samo ročni urnik",
+        "in_progress": "Že v teku",
+        "no_provider": "Ni razpoložljivega ponudnika",
+        "other_project": "Zunaj tega projekta",
+        "keyword_archived": "Arhivirana ključna beseda",
+        "market_inactive": "Neaktiven trg"
+      },
+      "excludedTitle": "Izključeni cilji",
+      "impact": {
+        "scope_changed": "Spremembe lokacije, jezika, naprave ali iskalnega kanala zahtevajo neodvisen dokaz definicije pred zgodovinsko primerjavo. Stara opazovanja ostanejo ohranjena.",
+        "policy_changed": "Pravilnik globine ali ponudnika se je spremenil. Primerljivost je odvisna od ohranjenih definicij in se ne sklepa iz tega predogleda.",
+        "cadence_only": "Spremenila se je samo pogostost. Obseg ciljev ostane ohranjen; zgodovinska kakovost še vedno izhaja iz zajetih definicij.",
+        "unchanged": "Izbrani obseg in pogostost se ujemata z izhodiščem. Zgodovinska kakovost še vedno izhaja iz zajetih definicij."
+      },
+      "recovery": {
+        "provider": "Preglejte povezavo s ponudnikom",
+        "market": "Preglejte aktivne trge",
+        "defaults": "Preglejte privzete nastavitve projekta",
+        "policy": "Nastavite pravilnik merjenja",
+        "review": "Znova naložite trenutne nastavitve"
+      },
+      "runAccepted": "Zagon je ohranjen za izbrane ključne besede ({keywords}) in cilje ({targets}).",
+      "runReceipt": "Potrdilo ohranjenega zagona",
+      "runReceiptHelp": "Delo v čakalni vrsti ni dokončano opazovanje. Odprite shranjeni zagon, da si ogledate izide za sprejete, blokirane ali preložene elemente.",
+      "runStatuses": {
+        "planned": "Načrtovano",
+        "blocked": "Blokirano",
+        "queued": "V čakalni vrsti",
+        "running": "V teku",
+        "cancelling": "Zahtevan preklic",
+        "completed": "Dokončano",
+        "cancelled": "Preklicano"
+      },
+      "viewRun": "Odprite izide zagona"
+    },
+    "nativeUsage": {
+      "estimated": "Ocenjena poraba",
+      "usage": "Poraba",
+      "monthly": "Mesečna poraba",
+      "unknown": "Neznano",
+      "operations": "{count, plural, one {# operacija} two {# operaciji} few {# operacije} other {# operacij}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Ocenjena mesečna poraba: {usage}",
+      "delta": "Sprememba mesečne porabe: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {dan} two {dneva} few {dnevi} other {dni}}",
+      "actions": {
+        "cancel": {
+          "label": "Prekliči",
+          "tip": "Ustavi preverjanja, ki še niso bila poslana. Preverjanja, ki so že pri ponudniku, se dokončajo in obračunajo."
+        },
+        "pause": {
+          "label": "Začasno ustavi",
+          "tip": "Zaustavi uvoz po trenutnem mesecu. Nič že uvoženega se ne zavrže."
+        },
+        "reconnect": {
+          "label": "Znova povežite",
+          "tip": "Znova povežite Search Console za to znamko."
+        },
+        "resume": {
+          "label": "Nadaljuj",
+          "tip": "Vrne ta uvoz v njegovo shranjeno čakalno vrsto."
+        },
+        "retry": {
+          "label": "Ponovi",
+          "tip": "Ponovi točno to operacijo iz njenega shranjenega stanja."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min do konca} two {# min do konca} few {# min do konca} other {# min do konca}}",
+      "etaSeconds": "~{count, plural, one {# s do konca} two {# s do konca} few {# s do konca} other {# s do konca}}",
+      "items": "elementi",
+      "nextCheck": "{kind} preverjanje {when}",
+      "nextCheckFirst": "Prvo",
+      "nextCheckNext": "Naslednje",
+      "provider": "Ponudnik",
+      "relative": {
+        "dueNow": "na vrsti zdaj",
+        "inDays": "čez {count, plural, one {# dan} two {# dneva} few {# dni} other {# dni}}",
+        "inHours": "čez {count, plural, one {# uro} two {# uri} few {# ure} other {# ur}}",
+        "inMinutes": "čez {count, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}"
+      },
+      "progress": "{title}: obdelano {processed, number} od {total, number} ({unit}), dokončano: {completed, number}, neuspelo: {failed, number}, preloženo: {deferred, number}",
+      "states": {
+        "budget": "Mesečna omejitev je dosežena{hasResumeDate, select, no { - preostali elementi so preskočeni.} other { - preostanek je preskočen do {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Preklicano - kar se je že dokončalo, ostane ohranjeno.} other {Preklicano ({actor}) - kar se je že dokončalo, ostane ohranjeno.}}",
+        "cancelling": "Preklicevanje - preverjanja, ki so že bila poslana ponudniku, se bodo še dokončala.",
+        "deferred": "Preloženo zaradi omejitve števila zahtev pri ponudniku - ponovni poskus sledi ob naslednjem načrtovanem zagonu.",
+        "failed": "Nič se ni dokončalo - ponudnik {provider} je zavrnil vse zahteve.",
+        "notConfirmed": "Zagon se je končal, vendar njegov izid ni bil potrjen.",
+        "partial": "Končano ({failed, plural, one {# napaka} two {# napaki} few {# napake} other {# napak}}) - ponovni poskus pošlje samo neuspela preverjanja.",
+        "queued": "Čakanje na začetek prvega preverjanja.",
+        "quota": "Kvota ponudnika {provider} je dosežena. Uvoz se samodejno nadaljuje, ko bo mogoče.",
+        "retrying": "Ponovni poskus neuspelih preverjanj{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} vrača rezultate{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Vsi elementi so dokončani.",
+        "worker": "Stanje delovnega procesa za uvoz zamuja. Osvežite za ponovni pregled."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Najnovejša revizija",
+      "openLatest": "Odprite najnovejši pogled v novem zavihku",
+      "reloadLatest": "Znova naložite najnovejšo revizijo",
+      "reviewLatest": "Obdržite osnutek in uporabite najnovejšo revizijo",
+      "cancel": "Prekliči",
+      "conflict": "Ta pogled se je spremenil. Pred shranjevanjem preglejte najnovejšo različico.",
+      "delete": "Izbrišite pogled",
+      "discard": "Zavrzite spremembe",
+      "failed": "Pogleda ni bilo mogoče shraniti. Vaše spremembe ostajajo na voljo.",
+      "general": "Splošno",
+      "modified": "Neshranjene spremembe",
+      "name": "Ime",
+      "personal": "Osebno",
+      "project": "Projekt",
+      "save": "Shrani",
+      "saveAs": "Shranite kot",
+      "saved": "Shranjeno",
+      "saveChanges": "Shranite spremembe",
+      "saving": "Shranjevanje",
+      "setDefault": "Nastavite kot privzeto",
+      "unavailableDefault": "Vaš shranjeni privzeti pogled ni na voljo. Prikazan je pogled Splošno.",
+      "unavailableView": "Ta pogled ni na voljo. Za spremembo obsega izrecno izberite Splošno.",
+      "visibility": "Vidnost",
+      "unavailable_scope": "Ta obseg ni na voljo. Izberite drug pogled ali odstranite nedostopen filter.",
+      "invalid_url": "Povezava vsebuje neveljavne filtre. Popravite povezavo ali izberite Splošno.",
+      "unavailable_view": "Ta pogled ni na voljo. Za spremembo obsega izrecno izberite Splošno.",
+      "columnOrder": "Vrstni red stolpcev",
+      "moveUp": "Premaknite gor",
+      "moveDown": "Premaknite dol",
+      "privateUnavailable": "Zasebni pogledi še niso na voljo.",
+      "privateSharing": "Za deljenje tega pogleda s projektom izberite Projekt."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Nazaj na vaše projekte",
+      "description": "Ta projekt je odprt, vendar stran, na katero kaže povezava, ni njegov del. Element je bil morda izbrisan ali pa je naslov zastarel.",
+      "footnote": "404 - Ni najdeno",
+      "pageTitle": "Te strani nismo našli",
+      "title": "Stran ni najdena"
+    },
+    "providerAccess": {
+      "connect": "Za uporabo teh polj izberite vir podatkov.",
+      "supported": "Podprti ponudniki: {providers}.",
+      "unavailable": "Za začetek odprite razdelek »Ponudniki« in preverite povezave.",
+      "action": "Odprite razdelek Ponudniki",
+      "reconnect": "Za uporabo teh polj znova povežite izbrani vir podatkov.",
+      "reconnectAction": "Znova povežite ponudnika",
+      "emptyTitle": "Izberite vir podatkov",
+      "reconnectTitle": "Znova povežite izbrani vir podatkov",
+      "emptyDescription": "Za zagon iskanja izberite podprt vir podatkov v razdelku Ponudniki.",
+      "reconnectDescription": "Pred novim iskanjem znova povežite izbrani vir podatkov v razdelku Ponudniki.",
+      "connectAction": "Izberite vir podatkov",
+      "askAdmin": "Pred začetkom preverjanj prosite skrbnika projekta, naj izbere vir podatkov.",
+      "unavailableTitle": "Izberite vir podatkov"
+    },
+    "rankEvidence": {
+      "position": "Pozicija {position, number}",
+      "partialNoMatch": "Brez ujemanja v nepopolnih rezultatih",
+      "noMatch": "Brez ujemanja",
+      "partialUnknownDepth": "Nepopolni rezultati; preverjena globina ni znana",
+      "partialDepth": "Nepopolno · do #{depth, number}",
+      "originalTime": "Prvotno preverjanje: {date}",
+      "costUnknown": "Strošek ostaja neznan",
+      "recovered": "Obnovljeno"
+    },
+    "rankPreflight": {
+      "budget": "Proračun",
+      "budgetBlocked": "Ta zagon je začasno ustavljen, ker je bil proračun dosežen.",
+      "cancel": "Prekliči",
+      "configuredProvider": "{provider} je nastavljen kot primarni ponudnik.",
+      "couldNotLoad": "Ocene zagona ni bilo mogoče naložiti. Poskusite znova.",
+      "couldNotRefresh": "Ocene ni bilo mogoče posodobiti. Poskusite znova.",
+      "couldNotStart": "Tega zagona ni bilo mogoče sprožiti. Poskusite znova.",
+      "depth": "Globina",
+      "depthAria": "Globina rezultatov",
+      "devices": "{count, plural, one {# naprava} two {# napravi} few {# naprave} other {# naprav}}",
+      "duplicate": "Vsako izbrano ključno besedo trenutno preverja drug zagon, zato ni ničesar za zagon.",
+      "editBudget": "Uredite proračun",
+      "noProvider": "Brez ponudnika",
+      "noProviderBlocked": "Pred izvajanjem teh preverjanj izberite vir podatkov v razdelku Ponudniki.",
+      "openIntegrations": "Odprite razdelek Ponudniki",
+      "openRun": "Odprite zagon",
+      "pricePerTarget": "cena na cilj",
+      "primaryProvider": "Primarni ponudnik",
+      "primaryProviderAria": "Primarni ponudnik",
+      "paymentUnavailable": "Podatki o plačilu za tega ponudnika niso na voljo. Preverite vir plačila v razdelku Poraba.",
+      "previewChanged": "Podrobnosti zagona so se spremenile. Osvežite za pregled trenutne ocene.",
+      "runInProgress": "Zagon v teku",
+      "runOptions": "Možnosti zagona",
+      "runScope": "Obseg zagona",
+      "markets": "{count, plural, one {# trg} two {# trga} few {# trgi} other {# trgov}}",
+      "startRun": "Sprožite zagon",
+      "sampleProject": "Vzorčni projekti ne izvajajo resničnih preverjanj.",
+      "scopeDescription": "Ponudniku se nič ne pošlje, dokler ne začnete.",
+      "scopeEquation": "{keywords, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}} · {market} · {devices} = {targets, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "scopeMany": "Preverite {count, plural, one {# izbrano ključno besedo} two {# izbrani ključni besedi} few {# izbrane ključne besede} other {# izbranih ključnih besed}} na trgu {market}",
+      "scopeOne": "Preverite {keyword} na trgu {market}",
+      "scopeSubtitle": "Pred začetkom preglejte obseg.",
+      "starting": "Začenjanje…",
+      "topDepth": "Prvih {depth, number}",
+      "alreadyScheduled": "Že načrtovano",
+      "cancelRun": "Prekličite zagon",
+      "cancellingRun": "Preklicevanje…",
+      "couldNotCancel": "Tega zagona ni bilo mogoče preklicati. Poskusite znova.",
+      "overlapCancelHint": "Prekličite ta zagon ali obdržite oba in za te pozicije plačajte dvakrat.",
+      "overlapKeepHint": "Če sprožite ta zagon, boste za te pozicije plačali dvakrat.",
+      "overlapMessage": "{count, plural, one {# od teh ključnih besed je} two {# od teh ključnih besed sta} few {# od teh ključnih besed so} other {# od teh ključnih besed je}} tudi v zagonu, ki je {status, select, planned {načrtovan za {time}} running {v teku} cancelling {v preklicevanju} blocked {blokiran} other {v čakalni vrsti}}.",
+      "overlapMore": "+{count, plural, one {# dodaten zagon} two {# dodatna zagona} few {# dodatni zagoni} other {# dodatnih zagonov}}",
+      "runMarket": "Zaženite preverjanja za celoten trg",
+      "scopeMarket": "Preverite vse ključne besede na trgu {market}",
+      "marketDescription": "Vključuje vse spremljane ključne besede in naprave na tem trgu, ne glede na filtre tabele ali stran. Vaš urnik spremljanja ostane nespremenjen.",
+      "runCounts": "{keywords, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}} · {targets, plural, one {# preverjanje} two {# preverjanji} few {# preverjanja} other {# preverjanj}}",
+      "nothingToCheck": "V tem obsegu ni ključnih besed za preverjanje.",
+      "startUnconfirmed": "Odgovor na zahtevo za zagon se je izgubil. Poskusite znova, da obnovite isti zagon, ne da bi ga sprožili dvakrat.",
+      "refreshEstimate": "Osvežite oceno",
+      "maximumCost": "To je največ, kolikor lahko zagon stane. Ključna beseda, ki je bila prej uvrščena in zdaj manjka ali pri kateri branje ni vrnilo rezultatov, se prebere še enkrat; večina preverjanj stane polovico.",
+      "marketInactive": "Ta trg ni več aktiven. Pred začetkom preverjanja ga znova aktivirajte.",
+      "keywordsArchived": "Te ključne besede so bile arhivirane. Osvežite stran, da izberete drug obseg.",
+      "measurementPolicy": "Pravilnik merjenja",
+      "configureMeasurementPolicy": "Nastavite pravilnik",
+      "measurementPolicyUnconfigured": "Pred izvajanjem novih preverjanj nastavite pravilnik merjenja.",
+      "measurementPolicyUnsupported": "Pravilnik merjenja se ne ujema več s trenutnimi vmesniki. Preglejte ga in znova nastavite.",
+      "nextScheduledCheck": "Naslednje načrtovano preverjanje",
+      "futureScheduledCheck": "{count, plural, one {# od teh ključnih besed ima} two {# od teh ključnih besed imata} few {# od teh ključnih besed imajo} other {# od teh ključnih besed ima}} načrtovano preverjanje za {time}. Preverite lahko tudi zdaj."
+    },
+    "realtime": {
+      "newResults": "Novi rezultati",
+      "show": "Prikaži"
+    },
+    "reviewedDefaults": {
+      "title": "Preglejte prihodnje privzete nastavitve",
+      "scope": "{place}, {language}, {device}; globina {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; naključni zamik: {jitter} min.",
+      "impact": "Noben obstoječi cilj ni preusmerjen ali na novo ustvarjen. Število obstoječih ciljev, ki podedujejo globino projekta: {count}.",
+      "estimateUnknown": "Prihodnja ponavljajoča se poraba zaradi te spremembe globine ni znana. Vsak plačljivi zagon preglejte ločeno.",
+      "estimateUnchanged": "Poraba za podedovano globino ostaja nespremenjena. To shranjevanje ne sproži nobene meritve.",
+      "policyUnknown": "Pravilnik merjenja ni na voljo. Shranjevanje prihodnjega načrta ga ne nastavi in ne omogoči plačljivega izvajanja.",
+      "expiry": "Ta pregled poteče ob {time}.",
+      "consent": "Potrjujem pregled teh natančnih prihodnjih privzetih nastavitev in morebitne neznane porabe.",
+      "recover": "Izid shranjevanja ni potrjen. Pred urejanjem obnovite isti ukaz.",
+      "retry": "Obnovite isto shranjevanje",
+      "review": "Preglejte spremembe",
+      "confirmSave": "Potrdite pregledano shranjevanje",
+      "stopAtMatch": "Ustavite, ko je cilj najden.",
+      "scanFullDepth": "Nadaljujte do celotne pregledane globine."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Zagon čaka na načrtovani čas."
+        },
+        "blocked": {
+          "description": "Težava, kot je izčrpan proračun ali manjkajoči ponudnik, ustavi zagon."
+        },
+        "queued": {
+          "description": "Zagon je sprejet in čaka na prvo preverjanje."
+        },
+        "running": {
+          "description": "Zagon preverja svoje cilje."
+        },
+        "cancelling": {
+          "description": "Zagon se ustavi, ko se končajo že zagnana preverjanja."
+        },
+        "succeeded": {
+          "description": "Vsak cilj je prejel rezultat."
+        },
+        "partial": {
+          "description": "Nekateri cilji so prejeli rezultat, drugi pa ne."
+        },
+        "deferred": {
+          "description": "Zagon je preložil svoje cilje in zanje ni zaračunal ničesar."
+        },
+        "failed": {
+          "description": "Noben cilj ni prejel rezultata, ker so preverjanja spodletela ali bila preskočena."
+        },
+        "cancelled": {
+          "description": "Zagon se je ustavil na zahtevo in ohranil že pridobljene rezultate."
+        },
+        "not_confirmed": {
+          "description": "Zagon se je končal, vendar nima zabeleženega rezultata."
+        },
+        "skipped": {
+          "description": "Ni aktivnih ključnih besed"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "V čakalni vrsti",
+          "description": "Uvoz čaka na začetek."
+        },
+        "importing": {
+          "label": "Uvažanje",
+          "description": "Uvoz pridobiva podatke o iskanju iz Googla."
+        },
+        "paused": {
+          "label": "Začasno ustavljeno",
+          "description": "Uporabnik je začasno ustavil uvoz. Uvoz miruje, dokler ga kdo ne nadaljuje."
+        },
+        "waiting_for_google": {
+          "label": "Čakanje na Google",
+          "description": "Google omejuje zahteve, uvoz pa se samodejno nadaljuje, ko je to mogoče."
+        },
+        "reconnect_required": {
+          "label": "Potrebna ponovna povezava",
+          "description": "Za uvoz morate znova povezati Search Console."
+        },
+        "waiting_for_data": {
+          "label": "Čakanje na podatke",
+          "description": "Google še nima končnih podatkov o iskanju za to znamko."
+        },
+        "delayed": {
+          "label": "Z zamudo",
+          "description": "Uvoz se ne more nadaljevati, ker njegov delovni proces ni na voljo."
+        },
+        "failed": {
+          "label": "Neuspelo",
+          "description": "Zadnji poskus uvoza ni uspel in ga je treba ponoviti."
+        },
+        "completed": {
+          "label": "Dokončano",
+          "description": "Uvoz je končan."
+        },
+        "status_unavailable": {
+          "label": "Stanje ni na voljo",
+          "description": "Aplikacija trenutno ne more prebrati stanja uvoza."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Po meri · {expression}",
+      "daily": "Dnevno {time}",
+      "monthly": "Mesečno · {day} {time}",
+      "noFixedTime": "Brez določenega časa",
+      "weekly": "Tedensko · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# ključna beseda potrebuje pregled urnika} two {# ključni besedi potrebujeta pregled urnika} few {# ključne besede potrebujejo pregled urnika} other {# ključnih besed potrebuje pregled urnika}}",
+      "detail": "Samodejna preverjanja so za te ključne besede začasno ustavljena. Izberite urnik zanje v razdelku Urniki. Druge ključne besede se še naprej preverjajo po nastavitvah.",
+      "review": "Prikažite zadevne ključne besede",
+      "schedules": "Odprite urnike",
+      "affected": "Zadevne ključne besede",
+      "detailShort": "Samodejna preverjanja so zaustavljena, dokler ne izberete urnika.",
+      "reviewShort": "Prikažite ključne besede"
+    },
+    "setupVideo": {
+      "fallback": "Vaš brskalnik ne podpira videoposnetkov.",
+      "open": "Odprite video"
+    },
+    "siteNotFound": {
+      "backToApp": "Nazaj v aplikacijo",
+      "description": "Spremljali smo vse URL-je, ki smo jih našli, vendar se ta ni uvrstil. Morda je bil premaknjen ali pa nikoli ni obstajal.",
+      "docsLink": "Še vedno potrebujete pomoč? Preberite dokumentacijo",
+      "goToHomepage": "Pojdite na domačo stran",
+      "goToSignIn": "Pojdite na prijavo",
+      "kicker": "404 - NI NAJDENO",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "namesto tega poskusite nekaj od tega",
+      "title": "Ta stran ni v indeksu"
+    },
+    "tokens": {
+      "githubRepository": "Repozitorij GitHub",
+      "githubStars": "{count, plural, one {# zvezdica} two {# zvezdici} few {# zvezdice} other {# zvezdic}} na GitHubu",
+      "remove": "Odstranite {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Stanje na",
+        "title": "Poraba",
+        "customerCharges": "Bremenitve strank",
+        "loading": "Nalaganje povzetka porabe.",
+        "empty": "V tem obdobju ni porabe.",
+        "forbidden": "Za ta obseg si ne morete ogledati porabe.",
+        "failed": "Povzetek porabe trenutno ni na voljo.",
+        "incomplete": "Povzetek ni mogel zajeti celotnega obdobja. Omejite obdobje in poskusite znova.",
+        "unknownOperations": "Operacije z neznanimi meritvami"
+      },
+      "cost": {
+        "asOf": "Stanje na",
+        "title": "Strošek ponudnika",
+        "description": "Stroški ponudnika za spremljano porabo v tem obdobju.",
+        "loading": "Nalaganje povzetka stroškov.",
+        "empty": "V tem obdobju ni zabeleženih stroškov.",
+        "forbidden": "Stroškov za ta obseg si ne morete ogledati.",
+        "failed": "Povzetek stroškov trenutno ni na voljo.",
+        "incomplete": "Celotnega obdobja ni bilo mogoče povzeti. Strošek ni na voljo.",
+        "byok": "Lastni ključ",
+        "platform": "Krije platforma",
+        "costOwner": "Nosilec stroškov",
+        "funding": "Po viru financiranja"
+      },
+      "table": {
+        "title": "Podrobnosti porabe",
+        "funding": "Vir financiranja",
+        "byok": "Lastni ključ",
+        "platform": "Krije platforma",
+        "cost": "Strošek",
+        "customerCharges": "Bremenitve stranke",
+        "cents": "centi",
+        "certainty": "Zanesljivost",
+        "unknownOperations": "Neznane operacije",
+        "measured": "Izmerjeno",
+        "estimated": "Ocenjeno",
+        "unknown": "Neznano",
+        "unavailable": "Ni na voljo",
+        "loading": "Nalaganje porabe.",
+        "empty": "V tem obdobju ni porabe.",
+        "forbidden": "Porabe za ta obseg si ne morete ogledati.",
+        "failed": "Poraba trenutno ni na voljo.",
+        "next": "Naslednja stran",
+        "first": "Prva stran"
+      },
+      "exceptions": {
+        "title": "Zahteva pozornost",
+        "next": "Naslednja stran",
+        "first": "Prva stran",
+        "operation": "Operacija",
+        "provider": "Ponudnik",
+        "principal": "Subjekt",
+        "kind": "Izjema",
+        "state": "Stanje",
+        "age": "Starost",
+        "reservation_expired": "Rezervacija je potekla",
+        "lease_expired": "Zakup je potekel",
+        "pending": "Čakanje na dokazilo",
+        "loading": "Nalaganje izjem.",
+        "empty": "V tem obdobju ni izjem.",
+        "forbidden": "Operacij za ta obseg si ne morete ogledati.",
+        "failed": "Izjeme trenutno niso na voljo."
+      },
+      "budget": {
+        "used": "Porabljeno",
+        "reserved": "Rezervirano",
+        "remaining": "Preostalo",
+        "limit": "Omejitev",
+        "hardLimit": "Stroga omejitev",
+        "alert": "Opozorilo",
+        "resets": "Ponastavitev",
+        "noReset": "Brez ponastavitve",
+        "unlimited": "Neomejeno",
+        "unavailable": "Ni na voljo",
+        "unknown": "Neznano",
+        "redacted": "Velja ta skupni proračun, vendar so njegovi zneski za vas skriti.",
+        "block": "Blokira pri omejitvi",
+        "allow": "Dovoli prekoračitev",
+        "ok": "Znotraj proračuna",
+        "warning": "Opozorilo",
+        "exceeded": "Presežena omejitev",
+        "loading": "Nalaganje proračunov.",
+        "empty": "Noben proračun ne velja.",
+        "forbidden": "Teh proračunov si ne morete ogledati.",
+        "failed": "Proračuni trenutno niso na voljo.",
+        "noLimit": "Brez omejitve",
+        "setLimit": "Nastavite omejitev",
+        "perMonth": "/ mesec",
+        "overBy": "Preseženo za {amount}",
+        "reservedHint": "Zadržano za tekoča ali čakajoča preverjanja. Posodablja se samodejno; urejanje ni mogoče.",
+        "reservedInfo": "O rezervirani porabi"
+      },
+      "overview": {
+        "unknown": "Neznana poraba",
+        "empty": "Povezav še ni.",
+        "ok": "Znotraj proračuna",
+        "warning": "Blizu omejitve",
+        "exceeded": "Presežena omejitev",
+        "partial": "Merjenje še poteka",
+        "loading": "Nalaganje porabe."
+      },
+      "measurement": {
+        "measured": "Izmerjeno",
+        "estimated": "Ocenjeno",
+        "unknown": "Neznano",
+        "unavailable": "Ni na voljo",
+        "cents": "centi"
+      },
+      "units": {
+        "cents": "centi",
+        "customer_cents": "Krediti",
+        "units": "Obračunske enote",
+        "searches": "Iskanja",
+        "apiUnits": "Enote API",
+        "requests": "Zahtevki",
+        "budget_cents": "centi",
+        "paid_attempts": "Plačani poskusi"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {obračunska enota} two {obračunski enoti} few {obračunske enote} other {obračunskih enot}}",
+        "searches": "{count, plural, one {iskanje} two {iskanji} few {iskanja} other {iskanj}}",
+        "apiUnits": "{count, plural, one {enota API} two {enoti API} few {enote API} other {enot API}}"
+      },
+      "dimensions": {
+        "connection": "Povezava",
+        "provider": "Ponudnik",
+        "surface": "Vmesnik",
+        "source": "Vir"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Ohranjena povezava",
+        "app": "Aplikacija in urniki",
+        "programmatic": "API in agenti",
+        "any": "Ves promet",
+        "rank_check": "Preverjanje pozicij",
+        "operation": "Druga operacija",
+        "worker": "Načrtovani delovni proces",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Posrednik"
+      },
+      "states": {
+        "reserved": "Rezervirana operacija",
+        "dispatch_intended": "Predvideno pošiljanje",
+        "pending": "Na čakanju",
+        "settled": "Poravnano",
+        "released": "Sproščeno"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Moč vašega profila povratnih povezav na logaritemski lestvici od 0 do 100.",
+      "attribution": "Domain Rating ponudnika Ahrefs",
+      "chartLabel": "Zgodovina ocene Domain Rating za {domain}",
+      "daily": "Eno preverjanje na dan",
+      "own": "Vaš ključ Ahrefs",
+      "hosted": "Upravljana povezava",
+      "noSource": "Brez povezave Ahrefs",
+      "connect": "Povežite Ahrefs",
+      "manageConnection": "Upravljajte povezavo",
+      "settings": "Nastavitve spremljanja",
+      "empty": "Tukaj se začne vaša zgodovina ocene Domain Rating",
+      "emptyHelp": "Povežite Ahrefs, da zabeležite prvo meritev. Dnevna preverjanja bodo samodejno gradila vašo zgodovino.",
+      "waiting": "Čakanje na prvo dnevno preverjanje. Vaša povezava je pripravljena.",
+      "paused": "Spremljanje je začasno ustavljeno",
+      "noDomain": "Dodajte domeno projekta za začetek spremljanja.",
+      "failure": "Zadnje preverjanje ni uspelo. Vaša zgodovina je ohranjena; naslednje preverjanje se izvede jutri.",
+      "latest": "Zadnja ocena",
+      "change": "{value} v tem obdobju",
+      "unchanged": "Brez spremembe v tem obdobju",
+      "single": "Prva meritev",
+      "noValue": "Meritve še ni",
+      "range": "Obdobje zgodovine",
+      "days": "Število dni: {count}",
+      "trackingTitle": "Spremljanje ocene Domain Rating",
+      "trackingHelp": "Vsak dan (UTC) se za domeno tega projekta zabeleži ena meritev Ahrefs Domain Rating. Če to izklopite, se vaša zgodovina ohrani.",
+      "enable": "Dnevno spremljajte Domain Rating",
+      "save": "Shrani",
+      "saved": "Nastavitve spremljanja so shranjene.",
+      "saveError": "Nastavitev spremljanja ni bilo mogoče shraniti. Poskusite znova.",
+      "lastSuccess": "Zadnje uspešno preverjanje: {date}",
+      "unknown": "Nobeno preverjanje še ni bilo dokončano",
+      "missing": "Brez meritve",
+      "history": "Zgodovina meritev",
+      "date": "Datum",
+      "rating": "Ocena"
+    },
+    "chartMarkers": {
+      "note": "Beležka",
+      "deploy": "Namestitev",
+      "content": "Vsebina",
+      "sitemap": "Zemljevid spletnega mesta",
+      "searchEngine": "Posodobitev iskalnika Google",
+      "fromAnnotations": "Oznake prihajajo iz razdelka Opombe.",
+      "openAnnotations": "Odprite opombe",
+      "hideMarkers": "Skrijte oznake",
+      "showMarkers": "Prikažite oznake",
+      "legendAria": "Oznake opomb",
+      "markers": "Oznake",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# opomba} two {# opombi} few {# opombe} other {# opomb}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# opomba} two {# opombi} few {# opombe} other {# opomb}}",
+      "clusterMore": "še {count, number}",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# opomba} two {# opombi} few {# opombe} other {# opomb}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Vsebina je posodobljena",
+      "deindexedTitle": "URL je odstranjen iz indeksa",
+      "deployFallback": "Namestitev",
+      "noteFallback": "Beležka",
+      "sitemapTitle": "Zemljevid spletnega mesta: dodano {added, plural, one {#} two {#} few {#} other {#}}, odstranjeno {removed, plural, one {#} two {#} few {#} other {#}}",
+      "primaryConversion": "Glavni vir konverzij je bil spremenjen iz {from} v {to}",
+      "conversionSource": {
+        "none": "brez",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Pregled stroškov urnika",
+      "description": "Ocenjeni strošek ponudnika za naslednjih 30 dni.",
+      "before": "Prej",
+      "after": "Potem",
+      "unknown": "Neznano",
+      "cancel": "Prekliči",
+      "confirm": "Potrdi",
+      "changed": "Strošek se je spremenil. Pred potrditvijo preglejte posodobljeno oceno.",
+      "emptyScheduleCreated": "Prazen urnik je bil ustvarjen. Če prekličete, ostane prazen, te ključne besede pa ohranijo svoje trenutne urnike.",
+      "capacity": "Ta sprememba presega omejitev vašega paketa. Če potrdite, bo shranjevanje zavrnjeno, razen če vaš paket to dovoljuje.",
+      "capacityDetail": "{dimension}: predvideno {projected}, omejitev {limit}.",
+      "reasons": {
+        "cost_increase": "Ocenjeni ponavljajoči se strošek se poveča.",
+        "manual_to_scheduled": "Za ročne ključne besede se bodo izvajala samodejna preverjanja.",
+        "provider_route_change": "Ponudnik, ki se uporablja za preverjanja, se spremeni.",
+        "price_unknown": "Nekatere cene ponudnikov niso znane. Končni strošek se lahko razlikuje."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Načrtovane ključne besede",
+        "scheduleFrequencies": "Preverjanja na teden",
+        "promptSchedules": "Preverjanja promptov na teden"
+      },
+      "previewFailed": "Predogleda te spremembe ni bilo mogoče pripraviti. Poskusite znova."
+    }
+  }
+}

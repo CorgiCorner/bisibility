@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Az alkalmazás nem tudta megjeleníteni ezt az oldalt. Töltsd újra, és próbáld meg ismét.",
+      "retry": "Alkalmazás újratöltése",
+      "title": "Valami hiba történt"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Vissza az alkalmazásba",
+        "description": "A pozíciókövető nem tudta befejezni ezt a kérést. Próbáld újra, vagy térj vissza az alkalmazásba, amíg ez az oldal helyreáll.",
+        "retry": "Újrapróbálás",
+        "status": "500 - szerverhiba",
+        "title": "A pozíciókövető hibába ütközött"
+      },
+      "notFound": {
+        "backToApp": "Vissza az alkalmazásba",
+        "description": "Ezt az oldalt áthelyezhették, vagy lehet, hogy sosem létezett.",
+        "status": "404 - nem található",
+        "title": "Ez az oldal nem érhető el"
+      }
+    }
+  }
+}

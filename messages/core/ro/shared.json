@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Verifică costul",
+      "description": "Verifică prețul înainte de a începe.",
+      "confirm": "Începe",
+      "cancel": "Anulează",
+      "payer": "Plătește cu",
+      "byok": "Contul tău de furnizor",
+      "platform": "Credite",
+      "wallet": "Disponibil: {amount}",
+      "freeUntil": "Gratuit din cache până la {date}",
+      "cacheWindow": "Rezultatul poate fi redeschis gratuit timp de {duration}",
+      "changeCache": "Schimbă",
+      "refreshEstimate": "Actualizează estimarea",
+      "addCredits": "Adaugă credite",
+      "loading": "Se verifică prețul…",
+      "unavailable": "Detaliile de plată nu sunt disponibile",
+      "expired": "Acest preț a expirat. Reîmprospătează pentru a verifica costul curent.",
+      "blocked": "Această opțiune nu este disponibilă. Alege alta sau verifică-ți contul.",
+      "pending": "Debitare în așteptare",
+      "unknown": "Debitare neconfirmată",
+      "byokRoute": "Cu cheia ta {provider}",
+      "maximum": "Maxim: {amount}",
+      "total": "Total",
+      "originalCharge": "Interogare inițială:",
+      "reviewPrice": "Verifică prețul",
+      "insufficientCredits": "Credite insuficiente.",
+      "refreshPrice": "Actualizează prețul",
+      "forecast": "Prognoză",
+      "forecastRisk": "Costurile reale la furnizor pot depăși această prognoză.",
+      "estimateSettlement": "Suma este o estimare. Debitarea finală se înregistrează după ce răspunde furnizorul, poate fi mai mare sau mai mică și apare cu întârziere.",
+      "requestUnconfirmed": "Verifică cererea anterioară înainte de a începe din nou."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Acceptă tot",
+        "rejectAll": "Respinge tot",
+        "save": "Salvează",
+        "settings": "Setări"
+      },
+      "banner": {
+        "ariaLabel": "Consimțământ pentru analize",
+        "body": "Contorizăm vizitele și acțiunile din produs, precum crearea conturilor și pașii de configurare, fără cookie-uri, fără un profil persistent și fără o legătură cu contul tău. Cookie-urile analitice opționale și înregistrările mascate ne ajută să îmbunătățim bisibility.",
+        "saveError": "Alegerea ta nu a putut fi salvată. Opțiunile pe care le-ai dezactivat rămân dezactivate. Încearcă din nou.",
+        "update": "Înregistrările mascate pot include ecrane din aplicație. Verifică-ți alegerea. Analizele rămân neschimbate."
+      },
+      "modal": {
+        "alwaysOn": "Mereu activ",
+        "essential": {
+          "body": "Necesare pentru conectare, securitate și setările tale salvate.",
+          "title": "Esențiale"
+        },
+        "footer": "Alegerile acceptate se salvează pentru 6 luni; respingerea ambelor se salvează pentru 7 zile. Poți schimba alegerea oricând din „Alegeri de confidențialitate”, din subsol.",
+        "intro": "Alege analizele și înregistrările mascate separat. Cookie-urile esențiale rămân activate.",
+        "privacyPolicy": "Politica de confidențialitate",
+        "replay": {
+          "body": "Înregistrările opționale ne ajută să îmbunătățim site-ul și configurarea. În aplicație, înregistrările pot include prima verificare și instrumentul de monitorizare a pozițiilor. Datele introduse și datele proiectului sunt mascate. Ecranele de conectare, de cont și de facturare, precum și datele de autentificare și datele Google sunt excluse.",
+          "title": "Înregistrări mascate"
+        },
+        "saveError": "Modificările tale nu au putut fi salvate. Opțiunile pe care le-ai dezactivat rămân dezactivate. Încearcă din nou.",
+        "usage": {
+          "body": "Paginile și pașii de configurare pe care îi folosești, legați între vizite printr-un cookie analitic.",
+          "title": "Analize de utilizare"
+        },
+        "visitCounts": "Dacă respingi analizele opționale, contorizăm în continuare vizitele și acțiunile din produs, precum crearea conturilor și pașii de configurare, fără cookie-uri, fără un profil persistent și fără o legătură cu contul tău."
+      },
+      "title": "Alegeri de confidențialitate"
+    },
+    "appError": {
+      "cloudMessage": "Aplicația a continuat să funcționeze, deci datele tale sunt în siguranță. Încearcă din nou - dacă problema persistă, trimite referința erorii la <support>suport</support>.",
+      "copied": "Copiat",
+      "copyUrl": "Copiază URL-ul",
+      "diagnostics": {
+        "copied": "Copiat",
+        "copyDetails": "Copiază detaliile",
+        "hideTrace": "Ascunde stack trace-ul",
+        "noReference": "fără referință",
+        "publicReview": "Aceste detalii pot include calea proiectului tău. Verifică-le înainte de a le publica.",
+        "showTrace": "Arată stack trace-ul",
+        "stackTrace": "Stack trace"
+      },
+      "goToOverview": "Mergi la Prezentare generală",
+      "retrying": "Se reîncearcă",
+      "selfHostMessage": "Aplicația a continuat să funcționeze, deci datele tale sunt în siguranță. Încearcă din nou - dacă problema persistă, copiază detaliile și <issue>deschide un issue</issue>.",
+      "title": "Această vizualizare nu se mai afișează",
+      "tryAgain": "Încearcă din nou",
+      "urlCopied": "URL copiat",
+      "viewError": "Vezi eroarea"
+    },
+    "appNotFound": {
+      "backToProjects": "Înapoi la proiectele tale",
+      "description": "Acest proiect nu există sau contul tău nu face parte din acesta.",
+      "descriptionSignedIn": "Ești conectat ca {email}. Acest proiect nu există sau acel cont nu face parte din acesta. Dacă un coleg ți-a trimis linkul, este posibil să fie conectat cu un cont diferit de cel pe care îl folosești aici.",
+      "footnote": "404 - Nu a fost găsit",
+      "pageTitle": "Această pagină nu este disponibilă",
+      "signInDifferentAccount": "Conectează-te cu un alt cont",
+      "title": "Pagină indisponibilă"
+    },
+    "businessLocations": {
+      "locations": "Locații de business",
+      "locationsHelp": "Filialele păstrează identități separate chiar și când partajează același site. Selectarea unei filiale aici nu atribuie un subiect.",
+      "locationVisibility": "Arată locațiile",
+      "noLocations": "Nicio locație în această stare.",
+      "readOnly": "Poți vedea aceste locații. Editarea nu este disponibilă.",
+      "createLocation": "Adaugă o locație de business",
+      "editIdentity": "Editează identitatea",
+      "archive": "Arhivează",
+      "restore": "Restaurează",
+      "identityRevision": "Revizie de identitate {revision}",
+      "identityVersionHelp": "Salvarea creează o nouă revizie de identitate. Observațiile istorice rămân neschimbate.",
+      "identityHelp": "Păstrează CID și Place ID ca text. Un site este un semnal slab, nu un identificator de filială. URL-urile Maps nu sunt accesate.",
+      "save": "Salvează identitatea",
+      "cancel": "Anulează",
+      "saving": "Se salvează…",
+      "saved": "Salvat.",
+      "conflict": "A apărut un conflict la salvare. Verifică datele curente înainte de a continua; ciorna ta este păstrată.",
+      "saveError": "Salvarea a eșuat. Ciorna ta este păstrată; încearcă din nou.",
+      "selectionChanged": "Resursa selectată s-a schimbat. Închide acest editor și deschide selecția curentă.",
+      "currentUnavailable": "Datele curente nu sunt disponibile. Solicită o actualizare autorizată înainte de a verifica conflictul.",
+      "reviewCurrent": "Verifică datele curente",
+      "reviewChangedFields": "Compară valorile curente cu ciorna ta. Păstrarea modificărilor actualizează și câmpurile nemodificate.",
+      "current": "Curent",
+      "yourDraft": "Ciorna ta",
+      "notProvided": "Nefurnizat",
+      "keepChangedFields": "Păstrează câmpurile modificate de mine",
+      "useCurrent": "Folosește valorile curente",
+      "editConflictingIdentity": "Verifică și editează identitatea aflată în conflict",
+      "unavailableBranch": "Filială indisponibilă",
+      "archiveHelp": "Arhivarea păstrează identitatea și istoricul potrivirilor. Subiectele arhivate devin indisponibile; restaurarea reverifică revendicările active de identificatori.",
+      "archiveConfirmation": "Am verificat efectul asupra subiectelor atribuite.",
+      "currentState": "Starea curentă: {state}; versiunea {version}.",
+      "reviewState": "Folosește versiunea de stare verificată",
+      "confirmAction": "Confirmă schimbarea stării",
+      "assignSubject": "Atribuie un subiect local",
+      "assignmentHelp": "Alege explicit o filială-subiect activă și revizia ei curentă de identitate pentru acest cuvânt-cheie sau această piață. Nicio filială nu se selectează automat.",
+      "staleAssignment": "Această identitate a subiectului este arhivată sau nu mai este cea curentă. Selectează o versiune eligibilă a filialei sau elimină atribuirea.",
+      "subject": "Filiala analizată",
+      "noSubject": "Niciun subiect atribuit",
+      "saveSubject": "Salvează atribuirea subiectului",
+      "currentAssignment": "Subiect curent: {name}; revizia atribuirii {revision}.",
+      "reviewAssignmentKeepChoice": "Folosește revizia verificată a atribuirii și păstrează-mi alegerea",
+      "reviewCandidate": "Verifică candidatul",
+      "candidateBranch": "Filială: {name}",
+      "candidateItem": "Business observat",
+      "candidateDomain": "Site observat",
+      "surface": "Canal de rezultate Google",
+      "matchStatus": "Starea potrivirii",
+      "matchReason": "Motivul potrivirii",
+      "observedAt": "Observat la",
+      "promotion": "Dovadă de promovare",
+      "sourceSlot": "Slot original",
+      "sourcePage": "Pagină originală",
+      "sourceOrdinal": "Numărul de ordine inițial al elementului",
+      "confirmationBlocked": "Acest element nu poate fi confirmat manual ca candidat slab. Conflictele majore și detaliile de verificare lipsă rămân nerezolvate.",
+      "reviewOnlyThisItem": "Confirmarea se aplică doar acestui element păstrat. Nu confirmă niciodată rezultatele viitoare și nu transformă elementele necunoscute/promovate în rezultate organice.",
+      "reviewAction": "Acțiune de verificare",
+      "confirmCandidate": "Confirmă acest candidat",
+      "rejectCandidate": "Respinge acest element",
+      "candidateConfirmation": "Am verificat această filială și exact acest element observat.",
+      "saveReview": "Salvează verificarea elementului",
+      "candidateConflictHelp": "Decizia sau identitatea s-a schimbat. Actualizează sau refă potrivirea dovezilor păstrate, apoi verifică noua decizie.",
+      "reviewLatestDecision": "Verifică ultima decizie",
+      "rematch": "Refă potrivirea pentru rezultatele păstrate",
+      "rematchHelp": "Reevaluează doar observația păstrată selectată și reviziile exacte curente ale deciziilor. Nu trimite nicio cerere către furnizor și nu modifică deciziile anterioare.",
+      "missingRetainedEvidence": "Dovada păstrată necesară nu este disponibilă. Refacerea potrivirii este blocată.",
+      "rematchConfirmation": "Am verificat observația păstrată selectată și reviziile deciziilor.",
+      "confirmRematch": "Refă potrivirea pentru observația păstrată",
+      "fields": {
+        "name": "Numele filialei",
+        "address": "Adresă",
+        "domain": "Domeniul site-ului",
+        "cid": "Google CID (text)",
+        "placeId": "Google Place ID (text)",
+        "mapsUrl": "URL Google Maps",
+        "latitude": "Latitudine",
+        "longitude": "Longitudine",
+        "reason": "Motiv",
+        "role": "Rol de business"
+      },
+      "roles": {
+        "subject": "Subiect",
+        "competitor": "Competitor"
+      },
+      "states": {
+        "active": "Activ",
+        "archived": "Arhivat"
+      },
+      "surfaces": {
+        "web_serp": "Rezultate web Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Confirmat",
+        "candidate": "Candidat",
+        "rejected": "Respins",
+        "unresolved": "Nerezolvat"
+      },
+      "promotions": {
+        "organic": "Organic",
+        "promoted": "Promovat",
+        "unknown": "Necunoscut"
+      },
+      "validation": {
+        "name": "Introdu un nume valid de filială.",
+        "address": "Folosește maximum 500 de caractere pentru adresă.",
+        "domain": "Introdu un domeniu valid de site.",
+        "cid": "Introdu CID-ul ca șir de cifre (text), nu ca valoare numerică.",
+        "placeId": "Introdu un Place ID valid, opac, fără spații.",
+        "mapsUrl": "Folosește un URL Google Maps HTTPS acceptat, fără date de autentificare.",
+        "coordinates": "Introdu ambele coordonate finite: latitudine între −90 și 90, longitudine între −180 și 180.",
+        "reason": "Introdu un motiv de 1–500 de caractere.",
+        "confirmed": "Verifică și confirmă această acțiune.",
+        "noChange": "Modifică un câmp de identitate înainte de a salva o revizie."
+      },
+      "reasons": {
+        "exact_identifier": "Identificator stabil identic",
+        "stable_identifier_conflict": "Identificator stabil aflat în conflict",
+        "contradictory_identifiers": "Identificatori contradictorii",
+        "ambiguous_exact_items": "Elemente exacte multiple",
+        "ambiguous_registry_identity": "Mai multe filiale corespunzătoare",
+        "invalid_identifier": "Identificator cu format invalid",
+        "unsafe_numeric_identifier": "Identificator numeric nesigur",
+        "invalid_ordinals": "Poziții originale invalide",
+        "duplicate_observation_identity": "Identitate de observație duplicată",
+        "weak_name": "Nume asemănător",
+        "weak_domain": "Site partajat",
+        "weak_name_and_domain": "Nume asemănător și site partajat",
+        "insufficient_evidence": "Dovezi insuficiente",
+        "manually_confirmed_item": "Acest element a fost confirmat manual",
+        "manually_rejected_item": "Acest element a fost respins manual"
+      },
+      "chooseAssignmentScope": "Alege un cuvânt-cheie sau o piață",
+      "assignmentScopeKind": "Perimetru de atribuire",
+      "keywordScope": "Cuvânt-cheie",
+      "marketScope": "Piață",
+      "searchScope": "Căutare",
+      "noScopes": "Nu există cuvinte-cheie sau piețe active care să corespundă.",
+      "nextScopes": "Rezultatele următoare",
+      "scopeSelectionHelp": "Caută și alege explicit un perimetru. Selectarea unei locații mai sus nu o atribuie.",
+      "readError": "Datele curente nu au putut fi citite. Selecția ta este păstrată.",
+      "loading": "Se încarcă…",
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Potriviri păstrate",
+      "chooseRetainedObservation": "Alege o observație existentă pentru a verifica această filială. Citirea sau repotrivirea folosește datele păstrate.",
+      "readObservations": "Citește observațiile salvate",
+      "recordedAt": "Înregistrat",
+      "noRetainedObservations": "Nu sunt disponibile observații locale salvate.",
+      "retainedBatch": "Se verifică {included} din {total} elemente normalizate în acest lot.",
+      "noMatchDecisions": "Nu există decizii de potrivire pentru acest lot. Refă potrivirea dovezilor păstrate pentru a-l evalua.",
+      "identityHistory": "Istoricul identității",
+      "identityHistoryHelp": "Identitățile anterioare rămân înregistrate. Citirea unei revizii nu reinterpretează observațiile ei.",
+      "readIdentityHistory": "Citește istoricul identității",
+      "identityEffectiveFrom": "Valabil de la",
+      "identifierClaimed": "O altă filială activă revendică deja acest CID sau PlaceID. Corectează identificatorii sau rezolvă acea revendicare înainte de a reîncerca.",
+      "mapsIdentifierConflict": "URL-ul Maps nu corespunde cu CID-ul sau PlaceID-ul acestei identități. Verifică-le pe ambele înainte de a salva.",
+      "invalidMapsIdentifier": "URL-ul Maps conține identificatori invalizi sau în conflict. Folosește un URL Maps explicit, acceptat.",
+      "idempotencyConflict": "Această cheie de comandă a fost folosită pentru o altă cerere. Închide această verificare și începe o acțiune nouă.",
+      "decisionSource": "Sursa deciziei",
+      "decisionRecordedAt": "Decizie înregistrată",
+      "matcherVersion": "Versiune matcher",
+      "sourceGroup": "Grup Maps original",
+      "sourceScale": "Scară originală de poziții",
+      "reviewSnapshotAt": "Snapshot de verificare",
+      "previousCandidates": "Lotul anterior de candidați",
+      "nextCandidates": "Lotul următor de candidați",
+      "decisionSources": {
+        "automatic": "Potrivire automată originală",
+        "manual": "Verificare manuală",
+        "rematch": "Repotrivire derivată"
+      },
+      "locationsSummary": "Gestionează identitățile filialelor și locațiile arhivate.",
+      "scopeSelectionSummary": "Alege unde atribui o filială-subiect.",
+      "identitySummary": "Menține la zi detaliile pentru această filială.",
+      "assignmentSummary": "Alege o filială pentru acest cuvânt-cheie sau această piață.",
+      "helpLabel": "Despre {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Furnizorul nu a putut factura această solicitare. Se poate întâmpla când contul nu mai are fonduri sau căutări disponibile.",
+      "capacityUnavailable": "Nu a existat capacitate disponibilă la furnizor pentru a porni verificarea.",
+      "credentialsRejected": "Furnizorul a respins datele de autentificare pentru această solicitare.",
+      "accountRestricted": "Furnizorul a restricționat accesul pentru acest cont.",
+      "requestLimit": "Furnizorul a primit mai multe solicitări decât permite limita sa de cereri.",
+      "temporaryFailure": "Bisibility a clasificat eșecul ca temporar. Mesajul salvat al furnizorului poate oferi un motiv mai specific.",
+      "usageUnconfirmed": "Rezultatul sau costul solicitării către furnizor nu a putut fi verificat.",
+      "resultUnconfirmed": "Rezultatul nu a putut fi confirmat. Bisibility a evitat o reîncercare automată, pentru a preveni utilizarea duplicată.",
+      "unresolvedRedirects": "Furnizorul a returnat linkuri ale căror destinații finale nu au putut fi determinate.",
+      "unusableResult": "Bisibility nu a putut folosi răspunsul pentru a determina o poziție.",
+      "incompleteDepth": "Rezultatele au acoperit mai puțin decât adâncimea de căutare solicitată.",
+      "unclassifiedResult": "Bisibility nu a putut clasifica un rezultat returnat de furnizor.",
+      "checkDeferred": "Bisibility a amânat verificarea deoarece o condiție a împiedicat pornirea sau finalizarea ei.",
+      "searchEngineError": "DataForSEO a trimis solicitarea către motorul de căutare. Motorul de căutare a returnat o eroare, așa că nu au fost disponibile rezultate de poziționare.",
+      "noSearchResults": "Motorul de căutare nu a returnat niciun rezultat pentru acești parametri de căutare.",
+      "taskFailed": "Furnizorul nu a putut finaliza această sarcină.",
+      "verifyAccount": "Furnizorul cere verificarea contului înainte de a permite solicitări API.",
+      "taskDeleted": "Sarcina a fost ștearsă, iar rezultatul ei nu este disponibil.",
+      "partialResults": "Furnizorul a preluat doar o parte dintre paginile solicitate.",
+      "costLimit": "Contul a atins limita de cheltuieli configurată.",
+      "concurrencyLimit": "Contul a atins limita de solicitări simultane.",
+      "insufficientFunds": "Contul furnizorului nu a avut suficiente fonduri pentru a procesa această solicitare.",
+      "resourceMissing": "Furnizorul nu a găsit resursa solicitată.",
+      "resultsExpired": "Rezultatele de căutare stocate au expirat și nu mai pot fi preluate.",
+      "invalidRequest": "Furnizorul nu a putut procesa solicitarea. Este posibil ca un parametru să lipsească sau să fie invalid.",
+      "providerServerError": "Serverul furnizorului a întâmpinat o eroare la procesarea solicitării.",
+      "upstreamUnavailable": "O sursă de date folosită de furnizor nu a fost disponibilă sau a returnat o eroare.",
+      "providerTimeout": "Furnizorul nu a terminat procesarea solicitării în limita sa de timp.",
+      "permissionDenied": "Contul furnizorului nu are permisiunea de a rula această solicitare.",
+      "serpApiRequestLimit": "Contul a atins limita orară de solicitări sau nu mai are căutări disponibile.",
+      "matchedFromMessage": "Identificat din mesajul salvat"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Închide alerta"
+      },
+      "confirmation": {
+        "cancel": "Anulează",
+        "failure": "Acțiunea nu a putut fi finalizată. Încearcă din nou.",
+        "typeToConfirm": "Tastează <strong>{word}</strong> pentru a confirma",
+        "working": "Se procesează...",
+        "clearTargetUrlsBody": "Elimină URL-ul țintă configurat pentru cuvintele-cheie selectate. Istoricul pozițiilor nu este afectat.",
+        "clearTargetUrlsDangerLabel": "Șterge URL-urile țintă",
+        "clearTargetUrlsTitle": "Șterge URL-urile țintă",
+        "clearTargetUrlsToastMessage": "URL-uri țintă șterse",
+        "deactivateAccountBody": "Dezactivarea va bloca conectarea și va revoca toate sesiunile. Va pune pe pauză verificările programate care aparțin acestui cont. Fiecare token de acces personal care îi aparține va fi revocat permanent. Administratorii de instanță sunt protejați.",
+        "deactivateAccountDangerLabel": "Dezactivează contul",
+        "deactivateAccountTitle": "Dezactivează contul",
+        "deactivateAccountToastMessage": "Acțiune de cont solicitată",
+        "deleteAccountBody": "Această acțiune șterge permanent contul tău, proiectele tale și tot ce este monitorizat în ele. Nu poate fi anulată.",
+        "deleteAccountDangerLabel": "Șterge contul",
+        "deleteAccountTitle": "Șterge contul",
+        "deleteAccountToastMessage": "Cont șters",
+        "deleteBulkBody": "Elimină cuvintele-cheie selectate și istoricul lor. Această acțiune nu poate fi anulată.",
+        "deleteBulkDangerLabel": "Șterge cuvintele-cheie",
+        "deleteBulkTitle": "Șterge cuvintele-cheie selectate",
+        "deleteBulkToastMessage": "Cuvintele-cheie selectate au fost șterse",
+        "deleteKeywordBody": "Oprește urmărirea acestui cuvânt-cheie și elimină istoricul pozițiilor. Această acțiune nu poate fi anulată.",
+        "deleteKeywordDangerLabel": "Șterge cuvântul-cheie",
+        "deleteKeywordTitle": "Șterge cuvântul-cheie",
+        "deleteKeywordToastMessage": "Cuvânt-cheie șters",
+        "deleteProjectBody": "Această acțiune șterge permanent acest proiect și toate cuvintele-cheie monitorizate, istoricul și cheile API. Nu poate fi anulată.",
+        "deleteProjectDangerLabel": "Șterge proiectul",
+        "deleteProjectTitle": "Șterge proiectul",
+        "deleteProjectToastMessage": "Proiect șters",
+        "deleteRunBody": "Ștergi această rulare din istoric? Pozițiile cuvintelor-cheie și cheltuiala înregistrată la furnizor sunt păstrate. Această acțiune nu poate fi anulată.",
+        "deleteRunDangerLabel": "Șterge rularea",
+        "deleteRunTitle": "Șterge rularea",
+        "deleteRunToastMessage": "Rulare ștearsă",
+        "deleteAlertRuleBody": "Ștergerea acestei reguli șterge și istoricul alertelor ei. Această acțiune nu poate fi anulată.",
+        "deleteAlertRuleDangerLabel": "Șterge regula",
+        "deleteAlertRuleTitle": "Șterge regula de alertă",
+        "deleteAlertRuleToastMessage": "Regulă de alertă ștearsă",
+        "deleteWebhookEndpointBody": "Oprește livrările viitoare către acest endpoint și elimină asocierea cu istoricul de livrări. Această acțiune nu poate fi anulată.",
+        "deleteWebhookEndpointDangerLabel": "Șterge endpoint-ul",
+        "deleteWebhookEndpointTitle": "Șterge endpoint-ul de webhook",
+        "deleteWebhookEndpointToastMessage": "Endpoint de webhook șters",
+        "reactivateAccountBody": "Permite din nou conectarea. Token-urile de acces personale revocate anterior rămân revocate și trebuie recreate. Verificările programate vor fi realiniate de reconciliatorul de programări.",
+        "reactivateAccountDangerLabel": "Reactivează contul",
+        "reactivateAccountTitle": "Reactivează contul",
+        "reactivateAccountToastMessage": "Acțiune de cont solicitată",
+        "removeIntegrationBody": "Această acțiune elimină conexiunea cu acest furnizor și datele de autentificare stocate. Verificările pot continua doar printr-o altă sursă activată.",
+        "removeIntegrationDangerLabel": "Deconectează furnizorul",
+        "removeIntegrationTitle": "Deconectează furnizorul",
+        "removeIntegrationToastMessage": "Furnizor deconectat",
+        "removeSampleDataBody": "Această acțiune șterge proiectul de exemplu și datele demo generate. Celelalte proiecte ale tale nu sunt afectate.",
+        "removeSampleDataDangerLabel": "Elimină datele de exemplu",
+        "removeSampleDataTitle": "Elimină datele de exemplu",
+        "removeSampleDataToastMessage": "Date de exemplu eliminate",
+        "removeSearchConsoleConnectionBody": "Această acțiune elimină din acest proiect conexiunea salvată și token-urile de autorizare. Metricile Search Console deja importate rămân disponibile.",
+        "removeSearchConsoleConnectionDangerLabel": "Deconectează Search Console",
+        "removeSearchConsoleConnectionTitle": "Deconectează Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console deconectat",
+        "removeTeamMemberBody": "Elimină acest membru din proiect. Contul lui și accesul la celelalte proiecte nu sunt afectate.",
+        "removeTeamMemberDangerLabel": "Elimină membrul",
+        "removeTeamMemberTitle": "Elimină membrul din proiect",
+        "removeTeamMemberToastMessage": "Membru eliminat din proiect",
+        "resetAccountLimitsBody": "Resetează contoarele pentru limita de cereri a acestui cont.",
+        "resetAccountLimitsDangerLabel": "Resetează limitele de cereri",
+        "resetAccountLimitsTitle": "Resetează limitele de cereri",
+        "resetAccountLimitsToastMessage": "Resetarea limitelor de cereri a fost solicitată",
+        "revokeKeyBody": "Orice aplicație sau script care folosește această cheie se va opri imediat. Generează o cheie nouă pentru a restabili accesul.",
+        "revokeKeyDangerLabel": "Revoacă cheia",
+        "revokeKeyTitle": "Revoacă cheia API",
+        "revokeKeyToastMessage": "Cheie API revocată",
+        "revokeMigrationTokenBody": "Această acțiune invalidează token-ul curent. Orice transfer care îl folosește nu va mai funcționa.",
+        "revokeMigrationTokenDangerLabel": "Revoacă token-ul",
+        "revokeMigrationTokenTitle": "Revoacă token-ul de migrare",
+        "revokeMigrationTokenToastMessage": "Token de migrare revocat",
+        "rollMigrationTokenBody": "Această acțiune invalidează token-ul curent. Orice transfer care îl folosește nu va mai funcționa.",
+        "rollMigrationTokenDangerLabel": "Regenerează token-ul",
+        "rollMigrationTokenTitle": "Regenerează token-ul",
+        "rollMigrationTokenToastMessage": "Token regenerat",
+        "transferProjectOwnershipBody": "Acest membru va deveni proprietarul proiectului. Rolul tău în proiect devine administrator, iar doar noul proprietar poate transfera din nou proprietatea.",
+        "transferProjectOwnershipDangerLabel": "Transferă proprietatea",
+        "transferProjectOwnershipTitle": "Transferă proprietatea proiectului",
+        "transferProjectOwnershipToastMessage": "Proprietatea proiectului a fost transferată",
+        "deleteTimelineNoteBody": "Ștergi această notă? Această acțiune nu poate fi anulată.",
+        "deleteTimelineNoteDangerLabel": "Șterge nota",
+        "deleteTimelineNoteTitle": "Ștergi această notă?",
+        "deleteTimelineNoteToastMessage": "Notă ștearsă.",
+        "removeProviderKeyTitle": "Elimini cheia salvată?",
+        "removeProviderKeyBody": "Această acțiune elimină cheia salvată și deconectează acest furnizor. Alege o altă sursă pentru a continua să îl folosești.",
+        "removeProviderKeyDangerLabel": "Elimină cheia",
+        "removeProviderKeyToastMessage": "Cheie eliminată"
+      },
+      "copy": {
+        "action": "Copiază",
+        "copied": "Copiat",
+        "failed": "Copierea a eșuat",
+        "id": "Copiază ID-ul"
+      },
+      "calendar": {
+        "april": "Aprilie",
+        "august": "August",
+        "chooseDate": "Alege o dată",
+        "december": "Decembrie",
+        "february": "Februarie",
+        "friday": "Vi",
+        "january": "Ianuarie",
+        "july": "Iulie",
+        "june": "Iunie",
+        "march": "Martie",
+        "may": "Mai",
+        "monthYear": "{month} {year}",
+        "monday": "Lu",
+        "nextMonth": "Luna următoare",
+        "november": "Noiembrie",
+        "october": "Octombrie",
+        "previousMonth": "Luna anterioară",
+        "saturday": "Sâ",
+        "september": "Septembrie",
+        "sunday": "Du",
+        "thursday": "Jo",
+        "tuesday": "Ma",
+        "wednesday": "Mi"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (ora ta)"
+      },
+      "checkStatus": {
+        "completed": "Finalizat",
+        "failed": "Eșuat",
+        "pending": "În așteptare",
+        "running": "În curs"
+      },
+      "countrySelect": {
+        "catalog": "Toate țările",
+        "noResults": "Nicio țară nu corespunde acestei căutări.",
+        "searchPlaceholder": "Caută țări",
+        "tracked": "Țări urmărite"
+      },
+      "dataTable": {
+        "clearSort": "Elimină sortarea după {column}",
+        "column": "Coloană",
+        "columns": "Coloane",
+        "compact": "Compactă",
+        "comfortable": "Confortabilă",
+        "density": "Densitatea tabelului",
+        "hideColumn": "Ascunde coloana {column}",
+        "nextPage": "Pagina următoare",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} din {total, number}",
+        "previousPage": "Pagina anterioară",
+        "reorderColumn": "Reordonează coloana {column}",
+        "reorderListInstructions": "Trage pentru a reordona. De la tastatură, folosește Alt + Sus sau Jos.",
+        "reorderInstructions": "Trage pentru a reordona. De la tastatură, folosește Alt + Stânga sau Dreapta.",
+        "columnMoved": "Coloana {column} a fost mutată pe poziția {position, number}.",
+        "resizeColumn": "Redimensionează coloana {column}",
+        "resizeInstructions": "Trage pentru a redimensiona. Dublu-clic pentru a reseta.",
+        "resetLayout": "Resetează aspectul",
+        "rows": "Rânduri",
+        "rowsPerPage": "Rânduri pe pagină",
+        "selectRow": "Selectează {row}",
+        "selectVisibleRows": "Selectează rândurile vizibile",
+        "collapseRow": "Restrânge {row}",
+        "expandRow": "Extinde {row}",
+        "showColumn": "Arată coloana {column}",
+        "sortAscending": "Sortează {column} ascendent",
+        "sortDescending": "Sortează {column} descendent",
+        "standard": "Standard",
+        "toggleColumns": "Comută coloanele"
+      },
+      "drawer": {
+        "close": "Închide panoul lateral"
+      },
+      "emailCapture": {
+        "emailAddress": "Adresă de email",
+        "joining": "Te înscriem...",
+        "submitFailed": "Momentan nu te poți înscrie.",
+        "validation": {
+          "emailInvalid": "Introdu o adresă de email validă.",
+          "emailTooLong": "Introdu o adresă de email cu mai puțin de {maximum, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+          "workEmail": "Folosește adresa ta de email de serviciu."
+        }
+      },
+      "expandableCard": {
+        "expand": "Extinde",
+        "expandNamed": "Extinde {title}"
+      },
+      "expiryChoice": {
+        "label": "Expiră"
+      },
+      "menuMultiSelect": {
+        "noResults": "Niciun rezultat",
+        "searchPlaceholder": "Caută...",
+        "selected": "{count, plural, few {# selectate} one {# selectat} other {# selectate}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Sunt disponibile mai multe opțiuni. Tastează pentru a căuta.",
+        "noResults": "Niciun rezultat",
+        "searchPlaceholder": "Caută..."
+      },
+      "modal": {
+        "close": "Închide fereastra modală"
+      },
+      "password": {
+        "hide": "Ascunde parola",
+        "show": "Arată parola"
+      },
+      "sheet": {
+        "close": "Închide panoul"
+      },
+      "status": {
+        "blocked": "Blocat",
+        "cancelled": "Anulat",
+        "cancelling": "Se anulează",
+        "completed": "Finalizat",
+        "deferred": "Amânat",
+        "fallback": "Stare",
+        "notConfirmed": "Neconfirmat",
+        "partial": "Parțial",
+        "primary": "Principal",
+        "queued": "În coadă",
+        "running": "În curs",
+        "skipped": "Omis",
+        "succeeded": "Reușit",
+        "connected": "Conectat",
+        "needsReauth": "Reconectare necesară",
+        "ready": "Pregătit",
+        "planned": "Planificat",
+        "optional": "Opțional",
+        "success": "Succes",
+        "failed": "Eșuat",
+        "matches": "Se potrivește",
+        "wrongUrl": "URL greșit",
+        "disabled": "Dezactivat",
+        "create": "Creează",
+        "update": "Actualizează",
+        "delete": "Șterge",
+        "import": "Importă",
+        "export": "Exportă",
+        "login": "Autentificare"
+      },
+      "tagAdder": {
+        "action": "Adaugă etichetă",
+        "cancel": "Anulează adăugarea etichetei",
+        "enter": "Enter",
+        "input": "Numele noii etichete",
+        "validation": {
+          "required": "Introdu un nume de etichetă.",
+          "tooLong": "Numele etichetelor pot avea maximum {maximum, plural, one {# caracter} few {# caractere} other {# de caractere}}."
+        }
+      },
+      "theme": {
+        "dark": "Închisă",
+        "label": "Temă",
+        "light": "Deschisă",
+        "system": "Sistem"
+      },
+      "toast": {
+        "undo": "Anulează",
+        "undoFailed": "Anularea a eșuat. Încearcă din nou."
+      },
+      "toolbarSearch": {
+        "clear": "Golește {label}"
+      },
+      "noticeMotion": {
+        "pause": "Pune derularea pe pauză",
+        "resume": "Reia derularea"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Comparație între competitori",
+      "choose": "Alege o comparație salvată",
+      "remember": "Reține această comparație",
+      "clear": "Șterge comparația salvată",
+      "saved": "Comparație salvată. Valoarea implicită a dashboard-ului rămâne neschimbată.",
+      "cleared": "Comparația salvată a fost ștearsă.",
+      "conflict": "Preferințele s-au schimbat. Reîncarcă înainte de a salva această referință.",
+      "saveError": "Comparația nu a putut fi salvată. Preferința ta rămâne neschimbată.",
+      "desktop": "Desktop",
+      "mobile": "Mobil",
+      "title": "Share of voice al competitorilor",
+      "unknown": "Necunoscut",
+      "domain": "Domeniu",
+      "current": "Curent",
+      "baseline": "Baseline",
+      "change": "Schimbare",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "Aceleași {count} ținte selectate și ponderi de volum fixe în ambele perioade.",
+      "comparisonCoverage": "Ținte comparabile: {comparable} / {expected}. Modificările nu sunt disponibile când întregul grup selectat nu poate fi comparat.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Determinat: {measured} / {expected}. Acoperire observată: {observed}. Acoperire actuală: {fresh}.",
+      "asOf": "Raport la data de:",
+      "baselineAsOf": "Marcaj de timp de baseline solicitat:",
+      "providerConnected": "Este conectat un furnizor de date pentru poziții. Această vizualizare nu pornește verificări.",
+      "providerMissing": "Nu este configurată nicio sursă de date pentru poziții. Observațiile stocate rămân disponibile pentru consultare.",
+      "state": {
+        "missing": "Alege o comparație salvată pentru a-i vedea rezultatele.",
+        "invalid": "Acest link de comparație este invalid. Alege o comparație salvată.",
+        "unavailable": "Această comparație salvată nu este disponibilă. Alege altă comparație.",
+        "capacity": "Această comparație are prea multe ținte. Alege o comparație salvată mai mică."
+      },
+      "reloadRevision": "Verifică revizia curentă a preferinței",
+      "reloadUnavailable": "O preferință compatibilă mai nouă nu este disponibilă. Reîncarcă pagina pentru a-i verifica perimetrul.",
+      "reviewRevision": "Revizia {revision} a fost încărcată. Verifică comparația selectată și alege „Reține” sau „Șterge” pentru a salva explicit.",
+      "emptyTitle": "Nicio comparație salvată",
+      "emptyDescription": "Creează și salvează o comparație pe pagina „Competitori” pentru a o folosi aici.",
+      "configureComparison": "Configurează comparația"
+    },
+    "conversions": {
+      "connect": "Conectează analytics",
+      "primary": "Principal",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Sursă de conversii"
+    },
+    "dashboardLayout": {
+      "title": "Personalizează dashboard-ul",
+      "presentationOnly": "Afectează doar afișarea ta. Programările și verificările plătite nu se modifică.",
+      "preset": "Presetare de dashboard",
+      "resetPreset": "Resetează la presetare",
+      "show": "Arată {title}",
+      "hide": "Ascunde {title}",
+      "moveUp": "Mută {title} mai sus",
+      "moveDown": "Mută {title} mai jos",
+      "reorder": "Reordonează {title}",
+      "reorderHint": "Trage de marcajul de mutare sau folosește tastele săgeți, Home și End pentru a reordona.",
+      "widgetHelp": "Despre {title}",
+      "save": "Salvează",
+      "cancel": "Anulează",
+      "saving": "Se salvează preferințele de afișare.",
+      "conflict": "Preferințele s-au schimbat în altă parte. Ciorna ta este păstrată; verifică aspectul curent înainte de a salva.",
+      "saveError": "Salvarea nu a reușit. Ciorna ta și valoarea implicită anterioară sunt păstrate.",
+      "saved": "Preferințele de afișare au fost salvate.",
+      "moved": "Am mutat {title} pe poziția {position}.",
+      "shellUnavailable": "Contextul nu este disponibil. Acest lucru nu înseamnă zero.",
+      "widgetUnavailable": "Raportul stocat al acestei secțiuni nu este disponibil.",
+      "widgetNoData": "Nu există date de afișat",
+      "widgetLoading": "Se încarcă raportul stocat.",
+      "widgetError": "Această secțiune nu a putut fi încărcată. Celelalte secțiuni rămân disponibile.",
+      "span": "Lățimea pentru {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Metrici organice",
+          "description": "Afișează metricile organice stocate împreună cu versiunea, acoperirea și grupul comparabil."
+        },
+        "position_trend": {
+          "label": "Istoricul pozițiilor",
+          "description": "Afișează datele originale de observație și pozițiile pozitive compatibile, păstrând intervalele lipsă."
+        },
+        "position_distribution": {
+          "label": "Distribuția pozițiilor",
+          "description": "Grupează pozițiile organice confirmate; rezultatele necunoscute nu sunt poziții sintetice."
+        },
+        "recent_targets": {
+          "label": "Ținte recente",
+          "description": "Arată țintele adăugate recent în perimetrul de căutare efectiv."
+        },
+        "data_source": {
+          "label": "Sursă de date",
+          "description": "Citește conexiunea stocată și informațiile despre furnizor; afișarea acestora nu lansează nicio verificare."
+        },
+        "by_market": {
+          "label": "Pe piețe",
+          "description": "Citește rapoarte separate pentru fiecare piață, folosind intervalul și filtrele partajate."
+        },
+        "movers": {
+          "label": "Mișcări",
+          "description": "Citește modificările comparabile și separă stările de intrare, de ieșire și necunoscute."
+        },
+        "local_business_results": {
+          "label": "Rezultate Google locale",
+          "description": "Afaceri afișate împreună cu o hartă în rezultatele obișnuite Google, pentru o filială confirmată pe care ai selectat-o explicit."
+        },
+        "competitor_comparison": {
+          "label": "Comparație între competitori",
+          "description": "Citește perimetrul selectat explicit al setului de competitori; acesta nu este întreaga piață."
+        },
+        "visibility_history": {
+          "label": "Istoricul vizibilității",
+          "description": "Citește istoricul stocat și versionat al vizibilității când este disponibil un raport compatibil."
+        },
+        "contributors": {
+          "label": "Contribuitori",
+          "description": "Citește contribuțiile țintelor din raportul de referință, nu dintr-un calcul pe partea de client."
+        },
+        "quality_history": {
+          "label": "Istoricul calității",
+          "description": "Citește separat valorile observate, recente și comparabile din rapoartele de calitate stocate."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Istoric zilnic al autorității backlink-urilor pentru domeniul proiectului. Setările de afișare nu schimbă colectarea."
+        },
+        "organic_conversions": {
+          "label": "Conversii organice",
+          "description": "Conversii pentru perioada dashboard-ului, cu tendința zilnică și paginile de top."
+        },
+        "seo_cost": {
+          "label": "Cost SEO",
+          "description": "Cota proiectului din operațiunile furnizorului, abonamente și costuri unice, pentru luna aceasta."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Este necesar accesul de citire la proiect.",
+        "preset_mismatch": "Alege presetarea de dashboard potrivită pentru a folosi această secțiune.",
+        "missing_competitors_access": "Este necesar accesul de citire la competitori.",
+        "missing_local_subject": "Selectează o revizie explicită a identității companiei pentru SEO local.",
+        "foreign_local_subject": "Business-ul selectat nu aparține acestui proiect.",
+        "missing_competitor_scope": "Selectează explicit un perimetru de comparație între competitori.",
+        "foreign_competitor_scope": "Perimetrul de competitori nu aparține acestui proiect.",
+        "missing_capability": "Această secțiune nu este încă disponibilă pentru acest proiect."
+      },
+      "shell": {
+        "scope": "Perimetru de căutare partajat",
+        "mode": "Mod proiect",
+        "health": "Starea verificărilor",
+        "budget": "Starea bugetului",
+        "coverage": "Acoperirea datelor"
+      },
+      "presets": {
+        "general": "General",
+        "local": "SEO local",
+        "competitors": "Competitori"
+      },
+      "spans": {
+        "standard": "Standard",
+        "wide": "Lat"
+      },
+      "setDefault": "Setează ca implicit",
+      "defaultSaved": "Dashboard-ul implicit a fost salvat.",
+      "reviewCurrent": "Verifică layout-ul curent salvat",
+      "keepDraft": "Păstrează ciorna mea",
+      "useCurrent": "Folosește layout-ul curent",
+      "readOnly": "Proiect doar pentru citire. Preferințele de afișare rămân personale.",
+      "healthClear": "Nicio verificare eșuată în ultimele 24 de ore.",
+      "budgetBlocked": "Verificările plătite sunt blocate de bugetul curent.",
+      "budgetReadOnly": "Vizualizarea rapoartelor salvate nu rulează o verificare plătită.",
+      "coverageSummary": "Rezultate disponibile pentru {measured} din {expected} cuvinte-cheie.",
+      "coverageEmpty": "Adaugă cuvinte-cheie ca să vezi pozițiile aici.",
+      "coverageFilteredEmpty": "Niciun cuvânt-cheie nu corespunde acestei vizualizări.",
+      "rankingEmptyTitle": "Nu există încă date despre poziții",
+      "rankingEmptyWaiting": "Pozițiile vor apărea aici după ce o verificare returnează rezultate utilizabile.",
+      "rankingEmptyFailed": "Prima verificare de poziții a eșuat, așa că nu există rezultate de afișat pentru această vizualizare.",
+      "rankingEmptyRunDetails": "Vezi detaliile verificării",
+      "rankingEmptyFailedRuns": "Vezi rulările eșuate",
+      "freshnessUnknown": "Gradul de actualitate al datelor este necunoscut.",
+      "freshCoverage": "Ținte cu date recente: {count}.",
+      "invalidPreset": "Această presetare de dashboard nu este disponibilă. Alege o presetare disponibilă.",
+      "scopeNotMeasured": "Acest perimetru nu este determinat. Nu a fost calculată nicio metrică de poziții.",
+      "widgetLoadOnSave": "Salvează acest layout pentru a încărca datele secțiunii.",
+      "healthUnknown": "Starea verificărilor nu este disponibilă. Asta nu înseamnă zero eșecuri.",
+      "budgetUnknown": "Starea bugetului este necunoscută. Această vizualizare nu lansează verificări plătite.",
+      "preferenceUnavailable": "Layout-ul de dashboard salvat nu este disponibil în această versiune.",
+      "preferencePreserved": "Layout-ul salvat și ciorna sunt păstrate. Salvarea este blocată până când verifici o revizie curentă compatibilă.",
+      "reloadPreference": "Reîncarcă layout-ul salvat",
+      "preferenceReloadFailed": "Layout-ul salvat nu a putut fi reîncărcat. Ciorna ta este păstrată.",
+      "preferenceRevision": "Revizia curentă a layout-ului: {revision}",
+      "unsavedDraft": "Ciornă de layout nesalvată. Layout-ul salvat nu s-a modificat.",
+      "viewDetails": "Despre această vizualizare",
+      "viewHelp": "Această vizualizare arată rezultate salvate. Nu rulează verificări.",
+      "viewHelpClose": "Închide"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minut} few {# minute} other {# de minute}}",
+      "hours": "{count, plural, one {# oră} few {# ore} other {# de ore}}",
+      "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
+      "weeks": "{count, plural, one {# săptămână} few {# săptămâni} other {# de săptămâni}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Înapoi în aplicație",
+        "description": "Instrumentul de monitorizare a pozițiilor nu a putut finaliza această solicitare. Încearcă din nou sau revino în aplicație cât timp pagina este indisponibilă.",
+        "retry": "Încearcă din nou",
+        "status": "500 - eroare de server",
+        "title": "Instrumentul de monitorizare a pozițiilor a întâmpinat o eroare"
+      },
+      "notFound": {
+        "backToApp": "Înapoi în aplicație",
+        "description": "Este posibil ca această pagină să se fi mutat sau să nu fi existat niciodată.",
+        "status": "404 - negăsit",
+        "title": "Această pagină nu este disponibilă"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Bugetul de cheltuieli al deployment-ului este epuizat.",
+      "budgetMissing": "Bugetul de cheltuieli al proiectului lipsește. Cere proprietarului proiectului să configureze un buget lunar în Setări > Utilizare.",
+      "genericFallback": "Acțiunea nu a putut fi finalizată.",
+      "rateLimited": "Prea multe solicitări. Încearcă din nou mai târziu.",
+      "serverComponentDigest": "Verificarea a eșuat din cauza unei erori interne (ref {digest}). Reîncearcă peste câteva momente.",
+      "staleDeployment": "bisibility a fost actualizat în timp ce această pagină era deschisă. Reîncarcă aplicația pentru a continua. Orice modificări nesalvate se vor pierde.",
+      "verificationFailed": "Verificarea a eșuat. Încearcă din nou.",
+      "usageReconciliationRequired": "Utilizarea furnizorului nu este confirmată complet. Verifică și reconciliază istoricul de utilizare înainte de a începe o altă solicitare plătită."
+    },
+    "firstCheck": {
+      "action": "Rulează prima verificare",
+      "cancel": "Anulează",
+      "confirm": "Confirmă și rulează",
+      "loading": "Se încarcă detaliile rulării...",
+      "manualRunDescription": "Această rulare manuală pornește verificările acum, în afara programării.",
+      "providerOrder": "Ordinea de fallback a furnizorilor",
+      "providerOrderAriaLabel": "Ordinea de fallback a furnizorilor SERP",
+      "retry": "Reîncearcă",
+      "starting": "Se pornește...",
+      "title": "Rulează prima verificare",
+      "unavailable": "Detaliile rulării nu sunt disponibile.",
+      "errors": {
+        "checkInProgress": "O verificare a pozițiilor este deja în curs pentru acest cuvânt-cheie.",
+        "keywordArchived": "Acest cuvânt-cheie nu mai este disponibil pentru o verificare a pozițiilor.",
+        "loadPlan": "Detaliile rulării nu au putut fi încărcate.",
+        "marketInactive": "Această piață este inactivă și nu poate rula verificări ale pozițiilor.",
+        "start": "Prima verificare a pozițiilor nu a putut fi pornită."
+      },
+      "notices": {
+        "budgetExhausted": "Bugetul lunar pentru verificări ale pozițiilor a fost atins.",
+        "noneReady": "Niciun cuvânt-cheie nu este pregătit pentru o primă verificare.",
+        "providerMissing": "Alege o sursă de date înainte de a rula verificările.",
+        "raiseBudget": "Crește bugetul",
+        "sampleProject": "Proiectele exemplu nu rulează verificări reale.",
+        "reviewUsage": "Verifică utilizarea"
+      },
+      "scope": {
+        "allReady": "Toate pregătite ({count, number})",
+        "budget": "Buget",
+        "depth": "Adâncime",
+        "depthValue": "Top {value, number}",
+        "desktop": "Desktop",
+        "device": "Dispozitiv",
+        "engine": "Motor de căutare",
+        "google": "Google",
+        "firstKeyword": "Primul cuvânt-cheie",
+        "frequency": "Frecvență",
+        "location": "Locație",
+        "mobile": "Mobil",
+        "runAriaLabel": "Perimetrul rulării - {count, number} {count, plural, one {cuvânt-cheie pregătit} few {cuvinte-cheie pregătite} other {de cuvinte-cheie pregătite}}",
+        "title": "Perimetrul verificării",
+        "queueDetail": "Primul cuvânt-cheie rulează imediat; restul de {count, number} {count, plural, one {cuvânt-cheie intră} few {cuvinte-cheie intră} other {de cuvinte-cheie intră}} în coada de verificare."
+      },
+      "frequency": {
+        "custom_cron": "Cron personalizat",
+        "daily": "Zilnic",
+        "manual": "Manual",
+        "monthly": "Lunar",
+        "paused": "În pauză",
+        "weekly": "Săptămânal"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} din {cap}",
+        "budgetWithoutCap": "{spent} luna aceasta",
+        "estimated": "Cost estimat",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Aplicația nu a putut afișa această pagină. Reîncarcă pentru a încerca din nou.",
+      "retry": "Reîncarcă aplicația",
+      "title": "Ceva nu a funcționat"
+    },
+    "humanVerification": {
+      "ariaLabel": "Test de verificare umană",
+      "complete": "Verificare finalizată.",
+      "expired": "Verificarea a expirat. Efectueaz-o din nou.",
+      "failed": "Verificarea a eșuat. Încearcă din nou.",
+      "unavailable": "Verificarea umană nu este disponibilă momentan."
+    },
+    "language": {
+      "english": "Engleză",
+      "label": "Limbă"
+    },
+    "localMonitors": {
+      "title": "Local Monitors",
+      "create": "Creează monitorizare",
+      "edit": "Editează monitor",
+      "definition": "Configurarea monitorului",
+      "subject": "Locație de business",
+      "manageSubjects": "Gestionează locațiile de business",
+      "reviewIntegrations": "Verifică furnizorii",
+      "setupOnly": "Salvarea unui monitor îi stochează configurarea. Nu pornește verificări și nu generează costuri.",
+      "noSubjects": "Adaugă mai întâi o locație de business activă, apoi alege-o explicit.",
+      "moreSubjects": "Mai multe locații de business",
+      "useCurrentIdentity": "Folosește identitatea locației curente",
+      "keywords": "Cuvinte-cheie",
+      "searchKeywords": "Caută cuvinte-cheie existente",
+      "search": "Caută",
+      "selectedKeywords": "Selectate: {count} (maximum 20)",
+      "noKeywords": "Niciun cuvânt-cheie pe această pagină. Încearcă altă căutare.",
+      "moreKeywords": "Mai multe cuvinte-cheie",
+      "targetCount": "Combinații de cuvânt-cheie și punct: {count} (maximum 100)",
+      "validation": "Verifică numele, locația, cuvintele-cheie, coordonatele, limba suportată, sistemul de operare, zoom-ul hărții și maximul de 100 de ținte.",
+      "save": "Salvează configurarea",
+      "saving": "Se salvează…",
+      "cancel": "Anulează",
+      "status": "Stare",
+      "points": "Puncte",
+      "revision": "Revizie",
+      "visibility": "Vizibilitatea monitorului",
+      "activeOnly": "Monitorizări active",
+      "includingArchived": "Include monitoarele arhivate",
+      "moreMonitors": "Mai multe monitoare",
+      "empty": "Nicio monitorizare deocamdată. Creează una pentru o locație existentă a afacerii.",
+      "readOnly": "Poți citi această configurare. Un editor de proiect o poate modifica.",
+      "readError": "Datele salvate nu au putut fi încărcate. Încearcă din nou.",
+      "back": "Înapoi la monitoare",
+      "archive": "Arhivează",
+      "archiveConfirm": "Arhivezi această monitorizare? Configurarea și istoricul ei vor fi păstrate.",
+      "confirmArchive": "Confirmă arhivarea",
+      "mode": "Programare planificată salvată",
+      "launchUnavailable": "Rularea verificărilor din această monitorizare nu este disponibilă încă. Vezi disponibilitatea furnizorilor în secțiunea „Furnizori”.",
+      "configuredPoints": "Puncte configurate",
+      "pointHelp": "Acestea sunt coordonatele de eșantionare salvate. Rezultatele nu sunt disponibile până când o rulare nu este asociată explicit acestei revizii a monitorului.",
+      "point": "Punct",
+      "row": "Rând",
+      "column": "Coloană",
+      "result": "Rezultat înregistrat",
+      "resultUnavailable": "Indisponibil",
+      "definitionHistory": "Istoricul configurării",
+      "revisionNumber": "Revizia {revision}",
+      "showHistory": "Arată reviziile salvate",
+      "moreHistory": "Revizii anterioare",
+      "axesHelp": "Alege un sistem de operare și un zoom al hărții pentru Maps. Salvarea opțiunilor modificate creează o revizie; verifică-i costul și confirmă din nou înainte de a rula verificări.",
+      "fields": {
+        "name": "Nume",
+        "latitude": "Latitudinea centrului",
+        "longitude": "Longitudinea centrului",
+        "language": "Codul limbii de căutare",
+        "spacing": "Distanța dintre puncte (metri)",
+        "cutoff": "Număr maxim de rezultate pe punct",
+        "surface": "Canal de căutare",
+        "device": "Dispozitiv",
+        "grid": "Dimensiunea grilei",
+        "subjectReference": "Referința locației de business",
+        "identityRevision": "Revizia identității locației",
+        "engine": "Motor de căutare",
+        "resultKind": "Tipul rezultatului",
+        "rankScale": "Scara de poziții",
+        "operatingSystem": "Sistem de operare",
+        "zoom": "Zoom-ul hărții",
+        "calendarReference": "Referința calendarului",
+        "calendarEpoch": "Versiunea calendarului",
+        "frequency": "Frecvență",
+        "cron": "Expresie cron",
+        "timeOfDay": "Ora din zi",
+        "timezone": "Fusul orar al calendarului",
+        "jitter": "Decalaj aleatoriu al programării",
+        "configuredDepth": "Adâncimea configurată a calendarului",
+        "providerPolicy": "Politica configurată a furnizorului",
+        "retainedGrid": "7 × 7 (istoric păstrat)",
+        "gridPilotHelp": "Programul pilot acceptă grile de 1 × 1, 3 × 3 și 5 × 5. Grilele mai mari necesită aprobare separată a perimetrului și a bugetului."
+      },
+      "surfaces": {
+        "maps": "Rezultate Maps",
+        "local_finder": "Rezultate Local Finder"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil",
+        "unknown": "Dispozitiv necunoscut"
+      },
+      "states": {
+        "active": "Activ",
+        "archived": "Arhivat"
+      },
+      "modes": {
+        "archived": "Programare arhivată",
+        "manual": "Manual",
+        "paused": "În pauză",
+        "scheduled": "Programare planificată",
+        "unknown": "Necunoscut"
+      },
+      "readiness": {
+        "archived": "Acest monitor este arhivat.",
+        "subject_changed": "Locația de business s-a schimbat. Verifică și salvează o revizie nouă.",
+        "keyword_changed": "Un cuvânt-cheie selectat s-a schimbat sau nu este disponibil. Verifică selecția.",
+        "manual": "Nu este activată nicio rulare recurentă.",
+        "paused": "Intenția de programare salvată este în pauză.",
+        "schedule_archived": "Programarea salvată este arhivată. Verificările manuale folosesc în continuare această monitorizare.",
+        "definition_changed": "Programarea se referă la o configurare anterioară.",
+        "calendar_changed": "Calendarul s-a schimbat sau nu este disponibil. Verifică-l înainte de programare."
+      },
+      "errors": {
+        "conflict": "Configurarea salvată s-a schimbat. Reîncarc-o și verific-o înainte de a salva din nou.",
+        "invalid": "Unele câmpuri de configurare sunt invalide. Verifică formularul.",
+        "forbidden": "Nu mai ai permisiunea de a modifica acest proiect.",
+        "unavailable": "Locația sau monitorul solicitat nu este disponibil. Reîncarcă și încearcă din nou."
+      },
+      "reload": "Reîncarcă configurarea curentă",
+      "capturedScope": "Perimetru de măsurare salvat",
+      "capturedCalendar": "Calendar salvat",
+      "noSavedCalendar": "Nu este salvat niciun calendar pentru această programare propusă.",
+      "unrestricted": "Fără restricții",
+      "notSet": "Nesetat",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Listare Maps",
+        "listing": "Listare Local Finder"
+      },
+      "rankScales": {
+        "pack_slot": "Slot local pack",
+        "maps_organic": "Poziție organică în Maps",
+        "finder_organic": "Poziție organică în Local Finder",
+        "finder_group": "Grup de listări Local Finder (include slot-uri de anunțuri)"
+      },
+      "frequencies": {
+        "daily": "Zilnic",
+        "weekly": "Săptămânal",
+        "monthly": "Lunar",
+        "custom_cron": "Cron personalizat"
+      },
+      "manual": {
+        "title": "Rulează această monitorizare",
+        "help": "Alege o conexiune, verifică numărul total de sarcini și costul furnizorului, apoi confirmă. Deschiderea acestui panou sau reîmprospătarea stării salvate nu contactează furnizorul.",
+        "connection": "Conexiune furnizor",
+        "chooseConnection": "Alege o conexiune",
+        "noConnection": "Conectează un furnizor compatibil în secțiunea „Furnizori” pentru a rula această monitorizare.",
+        "preview": "Verifică rularea",
+        "consent": "Confirmă costul furnizorului",
+        "taskCount": "Numărul de sarcini de tip cuvânt-cheie/punct trimise de această rulare: {count}.",
+        "expires": "Oferta expiră: {time}",
+        "consentHelp": "Confirmarea autorizează doar această rulare. Nu activează nicio programare.",
+        "confirmLaunch": "Confirmă și rulează",
+        "refreshRecorded": "Reîmprospătează starea salvată",
+        "noRun": "Nicio rulare salvată deocamdată.",
+        "recordedRun": "Ultima rulare salvată",
+        "progress": "{complete} din {total} sarcini finalizate",
+        "receiptHelp": "Acceptarea necunoscută rămâne nerezolvată. Reîmprospătarea nu retrimite niciodată o sarcină și nu colectează rezultatele furnizorului.",
+        "keyword": "Cuvânt-cheie",
+        "point": "Punct",
+        "coordinate": "Coordonate",
+        "status": "Stare salvată",
+        "pointNumber": "Punctul {number}",
+        "unknown": "Necunoscut",
+        "nativeCents": "Cenți US",
+        "errors": {
+          "forbidden": "Nu poți lansa această monitorizare.",
+          "invalid": "Verifică setările de rulare selectate.",
+          "conflict": "Monitorizarea sau conexiunea ei s-a schimbat. Verifică o rulare nouă.",
+          "expired": "Oferta a expirat. Verifică o rulare nouă.",
+          "unavailable": "Această rulare nu este disponibilă momentan. Reîmprospătează starea salvată înainte de a încerca din nou."
+        },
+        "unavailable": {
+          "capability_unregistered": "Această funcționalitate de căutare locală nu este înregistrată. Alege o configurare compatibilă.",
+          "connection_unavailable": "Această conexiune nu este disponibilă. Verific-o în secțiunea „Furnizori”.",
+          "unsupported": "Furnizorul nu acceptă această configurare a monitorizării. Editează-i setările de căutare.",
+          "pricing_unavailable": "Costul complet al furnizorului este necunoscut. O rulare plătită nu poate porni.",
+          "worker_unavailable": "Worker-ul de execuție este dezactivat. Activează worker-ul înainte de a adăuga o rulare în coadă."
+        },
+        "states": {
+          "awaiting_dispatch": "În așteptarea pornirii",
+          "cancelled": "Anulat",
+          "needs_provider_evidence": "Acceptarea furnizorului este necunoscută",
+          "pending_reconciliation": "Dovezile necesită verificare",
+          "accounting_pending": "Se confirmă costul furnizorului",
+          "awaiting_collection": "Acceptat; rezultate în așteptare",
+          "owner_release_pending": "Se finalizează rezultatul salvat",
+          "complete": "Finalizat",
+          "unavailable": "Indisponibil"
+        },
+        "queue": {
+          "queued": "Rulare adăugată în coadă. Worker-ul va reverifica perimetrul și prețul aprobate înainte de pornire.",
+          "running": "Worker-ul procesează această rulare.",
+          "blocked": "Această rulare necesită verificare. Rezultatele salvate și costurile nerezolvate sunt păstrate.",
+          "complete": "Worker-ul a finalizat această rulare."
+        },
+        "loadingRecorded": "Se încarcă starea salvată…",
+        "activationRequired": "Activează un plan plătit pentru a efectua această acțiune."
+      },
+      "recurring": {
+        "title": "Măsurări locale recurente",
+        "loading": "Se încarcă programarea salvată…",
+        "unavailable": "Programarea nu a putut fi verificată. Reîncarcă și verifică accesul, modificările sursei sau configurarea worker-ului.",
+        "disabled": "Execuția automată locală este dezactivată pe acest deployment. Un operator trebuie să activeze explicit worker-ul existent înainte de aprobare. Rulările salvate rămân accesibile.",
+        "calendar": "Calendar",
+        "chooseCalendar": "Alege un calendar existent",
+        "projectTimezone": "Fusul orar al proiectului",
+        "connection": "Conexiune cu cheie proprie",
+        "chooseConnection": "Alege o conexiune",
+        "perOccurrence": "Maximum pe măsurare (USD)",
+        "total": "Plafonul total de emitere (USD)",
+        "maximumOccurrences": "Numărul maxim de măsurări",
+        "validUntil": "Sfârșitul aprobării (ora ta locală)",
+        "invalid": "Verifică câmpurile obligatorii și limitele.",
+        "policy": "Aprobă exact această grilă și acest calendar. La momentul programat, fiecare măsurare primește o ofertă nouă conform versiunii de preț și plafonului înregistrate. Intervalele complete ratate se omit; operațiunile acceptate cu stare necunoscută împiedică o nouă achiziție. Ofertele emise se contorizează conservator în plafonul total, chiar dacă nu este trimisă nicio sarcină.",
+        "review": "Verifică aprobarea recurentă",
+        "next": "Următoarea măsurare configurată",
+        "validThrough": "Aprobarea se încheie",
+        "issuedCeiling": "Autorizația ofertelor emise",
+        "status": "Stare salvată",
+        "noApproval": "Nu este activă nicio aprobare recurentă plătită pentru această programare planificată.",
+        "tooManyChoices": "Numărul de opțiuni depășește limita acestui formular. Restrânge sau arhivează din calendare sau conexiuni înainte de verificare.",
+        "pause": "Pune pe pauză măsurările viitoare",
+        "reviewNotice": "Această confirmare autorizează măsurările viitoare până la data de încheiere și în limitele alese. Nu efectuează nicio solicitare către furnizor acum.",
+        "capturedCalendar": "Calendar: {frequency}, {timezone}",
+        "quoted": "Oferta exactă curentă",
+        "approve": "Aprobă măsurările recurente",
+        "cancel": "Anulează",
+        "states": {
+          "active": "Autorizație activă",
+          "blocked": "Blocat; verifică din nou",
+          "finished": "Autorizație încheiată"
+        },
+        "frequencies": {
+          "daily": "zilnic",
+          "weekly": "săptămânal",
+          "monthly": "lunar",
+          "custom_cron": "calendar personalizat"
+        },
+        "activationRequired": "Activează un plan plătit pentru a efectua această acțiune."
+      },
+      "results": {
+        "title": "Rezultatele rulării",
+        "history": "Istoricul rulărilor",
+        "rank": "Poziția validată a companiei",
+        "unknown": "Necunoscut",
+        "evidence": "Dovadă",
+        "freshness": "Actualitate",
+        "observedAt": "Observat la",
+        "receipt": "Starea confirmării",
+        "points": "Puncte măsurate",
+        "grid": "Grila de puncte eșantionate",
+        "business": "Companie",
+        "nativeGroup": "Poziție nativă în grup",
+        "nativeAbsolute": "Poziție absolută nativă",
+        "promotion": "Promovare",
+        "identityMatch": "Potrivire de identitate",
+        "pointEvidence": "Listări păstrate pentru acest punct",
+        "scope": "Perimetru capturat",
+        "reason": "Motiv de calitate",
+        "none": "Niciunul",
+        "observedRank": "Poziția observată înainte de calificarea perimetrului",
+        "loading": "Se încarcă dovezile păstrate…",
+        "seedHelp": "Coordonatele sunt puncte de pornire ale interogării confirmate de furnizor, nu dovezi ale locației geografice exacte a observatorului. În lipsa confirmării, starea rămâne necunoscută.",
+        "unavailable": "Această rulare salvată nu este disponibilă pentru proiectul, monitorul sau perioada selectată.",
+        "empty": "Nicio rulare salvată deocamdată. O rulare necesită o previzualizare explicită și confirmarea costului.",
+        "asOf": "Raport la data de",
+        "accountingHelp": "Dovezile sunt selectate la momentul raportului. Stările de confirmare și de contabilitate arată starea lor curentă.",
+        "topN": "Top {n} observat",
+        "observedCoverage": "Acoperire observată",
+        "dataCoverage": "Acoperire cu date recente",
+        "bounds": "Limitele eșantionului",
+        "comparisonHelp": "Actualitatea folosește politica curentă a proiectului și configurația originală salvată a monitorizării. Compararea necesită perimetre salvate compatibile.",
+        "exportCsv": "Exportă Local CSV v1",
+        "exportJson": "Exportă Local JSON v1",
+        "pointHistory": "Istoricul punctului",
+        "pointHistoryHelp": "Încercări salvate pentru exact acest punct, cuvânt-cheie, identitate și politică în intervalul selectat. Un perimetru modificat pornește un istoric separat.",
+        "pointHistoryMore": "Încarcă încercările anterioare",
+        "evidenceStates": {
+          "positive": "Poziție pozitivă confirmată",
+          "known_absent": "Absență dovedită",
+          "unknown": "Necunoscut",
+          "unsupported": "Nesuportat",
+          "not_observed": "Neobservat"
+        },
+        "freshnessStates": {
+          "fresh": "Recent",
+          "stale": "Învechit",
+          "unknown": "Necunoscut"
+        },
+        "matchStates": {
+          "confirmed": "Confirmat",
+          "candidate": "Candidat",
+          "rejected": "Respins",
+          "unavailable": "Indisponibil"
+        },
+        "promotionStates": {
+          "organic": "Organic",
+          "promoted": "Promovat",
+          "unknown": "Necunoscut"
+        },
+        "reasonStates": {
+          "not_completed": "Nefinalizat",
+          "unsupported": "Perimetru nesuportat",
+          "missing_scope": "Dovada perimetrului lipsește",
+          "scope_mismatch": "Perimetru diferit",
+          "missing_normalization": "Dovada normalizării lipsește",
+          "invalid_position": "Poziție nativă invalidă",
+          "insufficient_depth": "Adâncimea de captură prea mică",
+          "current_scope_unavailable": "Perimetrul curent nu este disponibil",
+          "unproven_absence": "Absență nedovedită",
+          "future_observation": "Observație viitoare",
+          "missing_observation_time": "Momentul observației lipsește"
+        },
+        "historyWindow": "Perioada istoricului",
+        "allHistory": "Tot istoricul păstrat",
+        "historyDays": "Perioadă recentă (zile): {days}",
+        "customHistory": "Interval personalizat",
+        "historyWindowHelp": "Perioadele se termină la momentul salvat al raportului și folosesc intervale complete de 24 de ore. Datele folosesc fusul orar al raportului tău. Citirea istoricului nu rulează nicio scanare.",
+        "historyBounds": "De la {from} la {to}",
+        "historyCount": "{count, plural, one {# rulare salvată în acest interval} few {# rulări salvate în acest interval} other {# de rulări salvate în acest interval}}",
+        "matcherVersionMixed": "Această scanare folosește alte reguli de potrivire. Rezultatele individuale pe punct rămân disponibile; metrica combinată de poziții nu este disponibilă."
+      },
+      "retry": {
+        "title": "Reîncearcă punctele selectate eșuate",
+        "help": "Alege doar sarcinile originale confirmate ca respinse sau netrimise. Aceasta este o rulare nouă plătită, cu o ofertă nouă. Sarcinile acceptate sau nerezolvate trebuie să își finalizeze colectarea sau reconcilierea în rularea originală.",
+        "parentCount": "Rularea originală: {count} ținte.",
+        "childScope": "Reîncercarea selectată: {selected} din {parent} ținte originale. Acoperirea descrie doar această selecție.",
+        "selection": "Puncte originale",
+        "point": "Punctul {point}",
+        "confirm": "Confirmă reîncercarea plătită a selecției",
+        "queued": "Reîncercare adăugată în coadă: {id}",
+        "reasons": {
+          "eligible_rejected": "Confirmat ca respins",
+          "eligible_unsent": "Confirmat ca netrimis",
+          "accepted_original": "Acceptat: colectează sarcina originală",
+          "unknown_acceptance": "Acceptare nerezolvată: reconciliază sarcina originală",
+          "in_progress": "Sarcina originală este în curs",
+          "accounting_pending": "Contabilitatea este în așteptare",
+          "reconciliation_pending": "Reconcilierea este în așteptare",
+          "owner_retained": "Proprietarul original este păstrat",
+          "proof_unavailable": "Dovada stării finale de la furnizor nu este disponibilă"
+        }
+      },
+      "center": {
+        "title": "Centrul de măsurare",
+        "help": "Alege o locație salvată pentru a-i copia coordonatele. Business-ul urmărit rămâne același.",
+        "choose": "Alege o locație salvată",
+        "search": "Caută nume sau adresă",
+        "missingCoordinates": "Nicio coordonată salvată",
+        "empty": "Nu există încă coordonate salvate. Adaugă-le la o locație de business sau introdu-le mai jos.",
+        "manual": "Avansat: introdu coordonatele",
+        "previewEmpty": "Alege un centru pentru a previzualiza punctele de măsurare.",
+        "preview": "{count, plural, one {# punct planificat} few {# puncte planificate} other {# de puncte planificate}}",
+        "previewSpacing": "Distanța dintre puncte: {metres} m",
+        "previewHelp": "Aranjamentul punctelor, cu nordul în sus. Niciun rezultat nu a fost măsurat.",
+        "showPoints": "Vezi coordonatele punctelor",
+        "previewInvalid": "Aceste setări nu pot produce o grilă. Verifică coordonatele și distanța dintre puncte."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Alege o piață",
+      "paused": "În pauză",
+      "add": "Adaugă {count, plural, one {piață} few {# piețe} other {# de piețe}}",
+      "addMarkets": "Adaugă piețe",
+      "allLanguages": "Toate limbile",
+      "cancel": "Anulează",
+      "catalog": "Catalog",
+      "desktop": "Desktop",
+      "estimateProviderCost": "Estimează costul furnizorului",
+      "languages": "Limbi",
+      "location": "Locație",
+      "locationCity": "Oraș",
+      "locationClearSearch": "Golește căutarea de locații",
+      "locationCountries": "Țări",
+      "locationNoMatching": "Nicio locație care să corespundă. Încearcă alt nume sau selectează țara.",
+      "locationRegion": "Regiune",
+      "locationRegionsAndCities": "Regiuni și orașe",
+      "locationSearching": "Se caută locații...",
+      "markets": "Piețe",
+      "mobile": "Mobil",
+      "moreLanguages": "Mai multe limbi",
+      "newMarket": "Piață nouă",
+      "noMatchingLanguages": "Nicio limbă suportată nu corespunde acelei căutări.",
+      "noVolume": "fără volum/KD",
+      "researchUnavailable": "{language}: fără date de volum de căutare sau dificultate pentru această piață - pozițiile sunt urmărite în mod normal.",
+      "searchAllLanguages": "Caută în toate limbile suportate",
+      "searchMarkets": "Caută piețe...",
+      "searchMoreLanguages": "Caută mai multe limbi",
+      "selected": "{count, plural, one {# piață selectată} few {# piețe selectate} other {# de piețe selectate}}",
+      "suggestedLanguages": "Limbi sugerate",
+      "suggestedOnly": "Doar sugerate",
+      "tracked": "Urmărite",
+      "trackedMarkets": "Piețe urmărite"
+    },
+    "measurementHelp": {
+      "explain": "Explicație: {title}",
+      "close": "Închide",
+      "glossary": "Explicație completă: {title}",
+      "unknownVersion": "Definiția detaliată nu este disponibilă pentru această versiune.",
+      "neutralDefinition": "Acest raport identifică o măsurătoare, dar definiția ei detaliată nu este disponibilă.",
+      "contextLoading": "Contextul raportului se încarcă. Definiția rămâne disponibilă.",
+      "contextError": "Contextul raportului nu este disponibil. Asta nu înseamnă un rezultat zero.",
+      "unknownValue": "Necunoscut",
+      "counts": {
+        "expected": "Ținte așteptate",
+        "measured": "Ținte observate determinate",
+        "ranked": "Ținte clasate",
+        "knownAbsent": "Ținte confirmate absente",
+        "unknown": "Rezultate necunoscute",
+        "neverChecked": "Neobservate niciodată",
+        "failed": "Încercări eșuate",
+        "stale": "Observații învechite",
+        "unsupported": "Nesuportate",
+        "freshDeterminate": "Ținte determinate recente",
+        "comparable": "Ținte perechi comparabile",
+        "metricEligible": "Ținte eligibile pentru metrici",
+        "unknownFreshness": "Ținte cu actualitate necunoscută"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Vizibilitate organică",
+          "versions": {
+            "v1": {
+              "definition": "Un indice versionat al rezultatelor organice din primele 20 de poziții.",
+              "interpretation": "Citește indexul împreună cu acoperirea observată, numărul de ținte determinate proaspete și țintele comparabile.",
+              "limitation": "Acest indice nu reprezintă trafic sau lead-uri. Rezultatele necunoscute nu înseamnă absență confirmată; modificarea acoperirii, de una singură, nu dovedește o îmbunătățire."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Rată Top 10 organic",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Proporția de ținte determinate eligibile confirmate în Top 10 organic.",
+              "interpretation": "Citește rata împreună cu numărul de ținte așteptate, măsurate și clasate în același perimetru.",
+              "limitation": "Țintele necunoscute nu sunt nici clasate, nici absente. Același procent poate descrie acoperiri diferite; comparările necesită o cohortă comparabilă."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Poziție organică",
+          "versions": {
+            "help-v1": {
+              "definition": "Poziția confirmată a unui link organic pe scala de poziții declarată.",
+              "interpretation": "Compară pozițiile doar în perimetre de căutare și metodologii compatibile.",
+              "limitation": "Un slot de business, o listare Maps sau prezența unei funcții de căutare nu sunt o poziție organică. Rezultatele necunoscute sau absente nu primesc o poziție sintetică."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Prezența funcțiilor de căutare",
+          "versions": {
+            "help-v1": {
+              "definition": "Dacă un bloc de rezultate de căutare a fost observat, precum rezultatele Google locale: companii cu hartă în rezultatele Google obișnuite.",
+              "interpretation": "Un bloc vizibil și o țintă confirmată în acel bloc sunt observații separate.",
+              "limitation": "Bloc neobservat, business neconfirmat, identitate necunoscută și măsurare nesuportată înseamnă lucruri diferite."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Rezultate Google locale",
+          "versions": {
+            "help-v1": {
+              "definition": "Business-uri cu o hartă în rezultatele Google obișnuite; un slot de business se referă la filiala confirmată explicit.",
+              "interpretation": "Identitatea stabilă a filialei și blocul, pagina și slotul originale identifică observația.",
+              "limitation": "Un domeniu partajat sau un nume asemănător este doar un candidat. Rezultatele promovate sau cu promovare necunoscută nu sunt eligibile ca rezultate organice; Maps și Local Finder folosesc scale separate."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Poziție Maps",
+          "versions": {
+            "help-v1": {
+              "definition": "Poziția confirmată a listării în Google Maps, pe propria ei scală de poziții.",
+              "interpretation": "Păstrează observațiile Maps separate de rezultatele Google obișnuite și de Local Finder.",
+              "limitation": "Această explicație nu înseamnă că măsurarea Maps este disponibilă. Măsurarea nesuportată nu înseamnă un business lipsă sau o poziție zero."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Poziție Local Finder",
+          "versions": {
+            "help-v1": {
+              "definition": "Poziția confirmată a listării în vizualizarea extinsă a rezultatelor locale din Google, pe propria ei scală.",
+              "interpretation": "Păstrează observațiile Local Finder separate de slot-urile de business din rezultatele obișnuite și de Maps.",
+              "limitation": "Această explicație nu activează măsurarea Local Finder. Observațiile necunoscute sau nesuportate nu dovedesc absența."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Poziția medie a țintelor clasate",
+          "versions": {
+            "help-v1": {
+              "definition": "Poziția medie pentru țintele cu o poziție pozitivă confirmată într-un singur perimetru și pe o scală de poziții compatibile.",
+              "interpretation": "Citește numărul de ținte clasate și acoperirea împreună cu media.",
+              "limitation": "Țintele absente și necunoscute nu primesc o poziție zero sau 101. Pierderea de observații singură nu dovedește o îmbunătățire."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Momentul observației",
+          "versions": {
+            "help-v1": {
+              "definition": "Când a fost observat rezultatul căutării, nu când a fost citit raportul sau cache-ul.",
+              "interpretation": "Momentul solicitat, momentul înregistrat, momentul observației și momentul raportului au sensuri diferite.",
+              "limitation": "Citirea unui rezultat din cache nu creează o observație nouă și nu face datele vechi proaspete. Marcajele temporale istorice lipsă rămân necunoscute."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Calitatea și acoperirea datelor",
+          "versions": {
+            "help-v1": {
+              "definition": "Acoperirea observată descrie observațiile determinate păstrate; acoperirea cu date recente necesită în plus o politică explicită de actualitate.",
+              "interpretation": "Citește separat numerele de ținte așteptate, observate, determinate proaspete, necunoscute și comparabile. Numărul comparabil descrie țintele perechi, nu acoperirea.",
+              "limitation": "Actualitatea necunoscută nu înseamnă date recente. O încercare eșuată poate coexista cu o observație reușită păstrată; indicatorii numerici de calitate nu sunt neapărat disjuncți."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Modificare comparabilă",
+          "versions": {
+            "help-v1": {
+              "definition": "O modificare între observații cu perimetru, metodologie, identitate și dovezi compatibile.",
+              "interpretation": "Citește numărul comparabil de ținte perechi și datele observațiilor originale. Modificarea în puncte procentuale diferă de modificarea procentuală relativă.",
+              "limitation": "O referință de bază lipsă, un perimetru modificat, o intrare, o ieșire sau o reintrare nu sunt o modificare numerică obișnuită. Modificarea doar a componenței nu dovedește o îmbunătățire."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "URL observat și dorit",
+          "versions": {
+            "help-v1": {
+              "definition": "URL-ul observat este pagina găsită efectiv în acea observație; URL-ul dorit este ținta configurată.",
+              "interpretation": "Folosește URL-ul observat al fiecărei verificări istorice când îi citești rezultatul.",
+              "limitation": "URL-ul de astăzi sau URL-ul dorit nu pot completa un URL istoric observat lipsă. Dovada lipsă rămâne indisponibilă."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Utilizarea și costul furnizorului",
+          "versions": {
+            "help-v1": {
+              "definition": "O estimare înainte de execuție este diferită de utilizarea sau costul furnizorului confirmat după decontare.",
+              "interpretation": "Citește sumele în unitatea lor nativă. Costul la furnizor, debitarea clientului și creditele aplicației sunt mărimi separate.",
+              "limitation": "Cota de căutări nu este în USD. O debitare necunoscută nu este zero; o citire din cache nu este o cerere plătită nouă. Ajutorul nu preia prețurile curente și nu rulează verificări."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Adâncimea rezultatelor",
+          "versions": {
+            "help-v1": {
+              "definition": "Orizontul de rezultate solicitat este diferit de orizontul pe care observația îl dovedește ca fiind complet.",
+              "interpretation": "Interpretează o țintă lipsă pe baza perimetrului observat, a tipului de rezultat, a scării pozițiilor și a dovezilor de completitudine.",
+              "limitation": "Adâncimea solicitată, singură, nu dovedește absența. Completitudinea necunoscută rămâne necunoscută; completitudinea organică nu dovedește completitudinea blocului local."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Locație de căutare",
+          "versions": {
+            "help-v1": {
+              "definition": "Unde este simulată căutarea; este altceva decât adresa de business sau identitatea filialei.",
+              "interpretation": "Citește aria de căutare configurată și pe cea efectivă când un furnizor înlocuiește locația.",
+              "limitation": "O observație pentru un oraș nu acoperă fiecare punct din acel oraș. O rezervă la nivel de țară nu este o dovadă pentru orașul solicitat."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Programare și reîmprospătare",
+          "versions": {
+            "help-v1": {
+              "definition": "Programarea cere observații noi; reîmprospătarea vizualizării citește datele de raport stocate.",
+              "interpretation": "Consultă momentul observației inițiale și politica explicită de actualitate, indiferent când a fost actualizată vizualizarea.",
+              "limitation": "Deschiderea ajutorului sau citirea unui widget nu lansează o verificare la furnizor, nu schimbă programarea și nu transformă o observație din cache într-una nouă."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Vizibilitate organică",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Un indice versionat al rezultatelor organice din primele 20 de poziții.",
+              "interpretation": "Citește indicele împreună cu acoperirea observată, cu numărul de rezultate recente și determinate și cu țintele comparabile.",
+              "limitation": "Acesta nu este trafic sau lead-uri. Rezultatele necunoscute nu sunt o absență confirmată; schimbarea acoperirii, de una singură, nu dovedește o îmbunătățire."
+            },
+            "visibility-top20-v2": {
+              "definition": "Puterea de poziționare ponderată după volumul de căutare, în Top 20 Google.",
+              "interpretation": "100% înseamnă că fiecare cuvânt-cheie măsurat este pe prima poziție. Contează și pozițiile confirmate din verificările Top 10.",
+              "limitation": "Rezultatele lipsă rămân necunoscute, cu excepția cazului în care acoperirea dovedește absența până la poziția 20. Verifică acoperirea împreună cu acest scor."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of voice al competitorilor",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Partea domeniului selectat din scorurile liniare Top 10, ponderate după volumul de căutare, între domeniile selectate.",
+              "interpretation": "Toate domeniile folosesc același set calificat de cuvinte-cheie și aceleași ponderi. Citește acoperirea observată și acoperirea proaspătă împreună cu procentul.",
+              "limitation": "Acesta este un indice relativ al domeniilor selectate, nu cotă de piață, trafic sau lead-uri. Observațiile necunoscute și cele învechite sunt excluse; scorurile totale de zero nu produc un procent. Versiunea 2 schimbă tratarea veche a volumelor de căutare lipsă și a observațiilor incomplete."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Setări de măsurare",
+      "displayHelp": "Editarea, citirea sau ascunderea acestei vizualizări nu lansează o măsurare și nu schimbă o programare.",
+      "readOnly": "Poți verifica setările. Modificările de măsurare și de programare nu sunt disponibile.",
+      "manualOnly": "Doar măsurări manuale; aici nu se creează nicio programare.",
+      "enabled": "Activat",
+      "paused": "În pauză",
+      "unavailable": "Opțiune indisponibilă",
+      "invalidSettings": "Verifică setările marcate. Folosește o oră acceptată, un fus orar, o alegere de calendar și o variație între 0 și 120 de minute.",
+      "preview": "Verifică cotația de măsurare",
+      "cancel": "Anulează",
+      "selectionChanged": "Perimetrul selectat s-a schimbat. Închide și redeschide aceste controale.",
+      "quoteReview": "Verificarea cotației și a perimetrului",
+      "scopeReview": "Arie configurată și efectivă",
+      "configured": "Perimetru configurat",
+      "effective": "Arie efectivă",
+      "effectiveUnknown": "Perimetrul efectiv este necunoscut; perimetrul configurat nu dovedește geolocalizarea furnizorului.",
+      "geoHelp": "Un oraș sau un punct selectează o singură arie de interogare, nu acoperirea întregii zone. Adresa filialei și locația de căutare sunt separate.",
+      "counts": "Cuvinte-cheie: {keywords}; ținte: {targets}; ținte eligibile: {eligible}.",
+      "overlaps": "Alte rulări active care se suprapun peste această selecție: {count}.",
+      "manualEstimate": "Utilizare estimată pentru o rulare manuală",
+      "amountUnknown": "Sumă necunoscută",
+      "estimateHelp": "Acestea sunt estimări în unitatea nativă a fiecărui furnizor, nu utilizare confirmată. Sumele parțiale acoperă doar țintele cunoscute; necunoscut nu înseamnă niciodată zero. Nu se combină monede sau unități.",
+      "scheduleForecast": "Prognoză de programare",
+      "calendarWindow": "Rulări programate de la {start} până la {end} ({timezone}), furnizate de calendarul serverului: {count}.",
+      "nextRun": "Următoarea rulare planificată: {time} ({timezone}).",
+      "nextRunUnknown": "Nu a fost stabilită nicio rulare următoare.",
+      "noScheduleForecast": "Nu este disponibilă nicio prognoză de programare.",
+      "quoteMetadata": "Funcționalitate {capability}; tarif {rate}; cotația expiră la {expiry}.",
+      "budgetRecheck": "Verificările de buget și de execuție se repetă la lansare. O cotație nu este o rezervare și nici o debitare decontată.",
+      "scheduleDraft": "Programare viitoare",
+      "scheduleHelp": "Editarea acestei ciorne lasă programarea curentă neschimbată. Salvarea schimbă rulările viitoare și nu pornește niciodată o scanare imediată.",
+      "manualLaunch": "Pornește o măsurare manuală",
+      "manualConsent": "Am verificat exact această arie și estimarea nativă; solicit o rulare manuală.",
+      "launch": "Solicită rularea manuală",
+      "saveSchedule": "Salvează configurarea programării viitoare",
+      "scheduleConsent": "Am verificat calendarul și estimările; aplică această modificare rulărilor viitoare.",
+      "saveScheduleButton": "Salvează programarea viitoare",
+      "recoverLaunch": "Recuperează aceeași intenție de lansare",
+      "recoverSchedule": "Recuperează aceeași salvare de programare",
+      "actionFailed": "Acțiunea nu a putut fi confirmată. Ciorna ta este păstrată.",
+      "revisionConflict": "Revizia setărilor s-a schimbat: ciornă {base}, curentă {current}.",
+      "reviewConflictHelp": "Compară setările curente cu ciorna ta. Păstrarea ciornei preia revizia verificată și necesită o cotație nouă.",
+      "reviewCurrent": "Reîmprospătează setările curente",
+      "keepDraftNewRevision": "Păstrează ciorna cu revizia verificată",
+      "current": "Curent",
+      "yourDraft": "Ciorna ta",
+      "fields": {
+        "provider": "Furnizor",
+        "surface": "Rezultate Google",
+        "geo": "Locație de căutare",
+        "language": "Limbă de căutare",
+        "device": "Dispozitiv",
+        "depth": "Adâncime solicitată",
+        "enabled": "Activează măsurările programate viitoare",
+        "frequency": "Cadență",
+        "timezone": "Fus orar al programării",
+        "timeOfDay": "Ora locală (HH:mm)",
+        "jitter": "Minute de variație",
+        "weekday": "Ziua săptămânii",
+        "dayOfMonth": "Ziua lunii",
+        "cron": "Expresie cron personalizată"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Rezultate web Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Țară",
+        "region": "Regiune",
+        "city": "Oraș",
+        "point": "Punct"
+      },
+      "cadences": {
+        "daily": "Zilnic",
+        "weekly": "Săptămânal",
+        "monthly": "Lunar",
+        "custom_cron": "Cron personalizat"
+      },
+      "weekdays": {
+        "Monday": "Luni",
+        "Tuesday": "Marți",
+        "Wednesday": "Miercuri",
+        "Thursday": "Joi",
+        "Friday": "Vineri",
+        "Saturday": "Sâmbătă",
+        "Sunday": "Duminică"
+      },
+      "units": {
+        "cents": "cenți",
+        "searches": "căutări",
+        "test": "unități de test"
+      },
+      "certainty": {
+        "estimate": "Estimare",
+        "partial": "Subtotal cunoscut; ținte rămase necunoscute: {count}",
+        "unknown": "Ținte cu estimare necunoscută: {count}"
+      },
+      "sources": {
+        "project": "Moștenit din proiect",
+        "schedule": "Moștenit din programare",
+        "keyword": "Moștenit din cuvântul-cheie",
+        "explicit": "Suprascriere explicită",
+        "unknown": "Sursă necunoscută"
+      },
+      "basis": {
+        "resolved_request": "Opțiunile efective descriu cererea finală planificată, nu o geolocalizare Google deja verificată.",
+        "retained_observation": "Aria efectivă se referă la dovezile din observația păstrată, nu la o dovadă pentru rularea următoare.",
+        "unknown": "Nu sunt disponibile dovezi pentru aria efectivă."
+      },
+      "effectiveAt": "Dovezile ariei au fost observate la {time}.",
+      "degradation": {
+        "none": "Nu a fost raportată nicio degradare specifică a perimetrului. Aceasta nu garantează completitudinea rezultatelor viitoare.",
+        "location_coarsened": "Locația efectivă a fost mai puțin precisă decât cea configurată; nu este comparabilă cu orașul sau punctul configurat.",
+        "location_unverified": "Locația furnizorului nu a fost verificată.",
+        "language_unverified": "Limba de căutare efectivă nu a fost verificată.",
+        "device_unverified": "Dispozitivul efectiv nu a fost verificat.",
+        "point_unverified": "Punctul efectiv nu a fost dovedit; nu deduce o acoperire precisă a punctului.",
+        "scope_unknown": "Aria efectivă este necunoscută."
+      },
+      "phases": {
+        "previewing": "Se citește cotația…",
+        "launching": "Se solicită rularea…",
+        "saving_schedule": "Se salvează intenția de programare…",
+        "launch_unknown": "Rezultatul lansării este necunoscut. Păstrează această intenție și recupereaz-o cu aceeași cheie. Nu crea o altă cerere plătită.",
+        "schedule_unknown": "Rezultatul salvării este necunoscut. Păstrează această intenție și recupereaz-o înainte de a crea o altă salvare.",
+        "started": "Rulare solicitată; aceasta nu este o utilizare confirmată la furnizor.",
+        "saved": "Programare viitoare salvată; nu a pornit nicio scanare manuală.",
+        "error": "Cotația nu a putut fi citită. Ciorna ta este păstrată.",
+        "conflict": "Un conflict de setări cere verificarea datelor curente.",
+        "blocked": "Acțiunea este blocată.",
+        "saving_intent": "Se salvează valorile implicite viitoare…",
+        "intent_unknown": "Salvarea nu a putut fi confirmată. Recuperează aceeași operație înainte de a schimba aria."
+      },
+      "blocks": {
+        "no_provider": "Nu este disponibil niciun furnizor conectat.",
+        "provider_disabled": "Conexiunea configurată este dezactivată.",
+        "needs_reauth": "Conexiunea configurată necesită autorizare.",
+        "unsupported_surface": "Adaptorul implementat nu acceptă canalul de căutare selectat.",
+        "capability_changed": "Versiunea funcționalității s-a schimbat; verifică explicit furnizorul și canalul de căutare, apoi previzualizează din nou.",
+        "unsupported_device": "Dispozitivul selectat nu este acceptat.",
+        "unsupported_geo": "Locația selectată nu este acceptată.",
+        "unsupported_language": "Limba de căutare selectată nu este acceptată.",
+        "unsupported_depth": "Adâncimea selectată nu este acceptată.",
+        "ambiguous_capability": "Dovezile despre funcționalitate sunt ambigue; nu se alege nicio opțiune automat.",
+        "settings_conflict": "Setările s-au schimbat; verifică din nou revizia curentă și cotația.",
+        "preview_required": "Solicită și verifică mai întâi o cotație curentă.",
+        "invalid_quote": "Cotației îi lipsesc dovezi valide pentru arie, cost sau calendar. Previzualizează din nou.",
+        "preview_expired": "Cotația a expirat. Previzualizează din nou.",
+        "preview_mismatch": "Aria sau prețul s-a schimbat. Previzualizează din nou.",
+        "rate_changed": "Versiunea tarifului s-a schimbat. Previzualizează din nou.",
+        "rate_unavailable": "Versiunea curentă a tarifului nu este disponibilă. Nu se presupune niciun preț.",
+        "budget_missing": "Lipsește un buget obligatoriu.",
+        "budget_exhausted": "Bugetul curent este epuizat.",
+        "usage_reconciliation_required": "Reconcilierea utilizării este necesară înainte de rulările plătite.",
+        "duplicate": "O rulare activă acoperă deja această selecție.",
+        "budget_blocked": "Bugetul blochează această lansare.",
+        "nothing_eligible": "Nicio țintă nu este eligibilă pentru această rulare manuală.",
+        "payment_already_executed": "Această plată a fost deja folosită pentru o rulare.",
+        "payment_unavailable": "Detaliile de plată pentru acest furnizor nu sunt disponibile. Verifică sursa de plată în „Utilizare”.",
+        "cost_limit_exceeded": "Operația estimată depășește limita de cost.",
+        "sample_project": "Proiectele demonstrative nu pot lansa măsurări plătite.",
+        "preview_failed": "Cotația nu a putut fi citită. Ciorna ta este păstrată.",
+        "action_failed": "Acțiunea nu a putut fi confirmată.",
+        "invalid_settings": "Serverul a respins aceste setări, fără să le salveze.",
+        "forbidden": "Nu ești autorizat să modifici aceste setări.",
+        "unsupported_capability": "Serverul a respins o funcționalitate neacceptată.",
+        "measurement_policy_unconfigured": "Configurează politica de măsurare înainte de a rula verificări noi.",
+        "measurement_policy_unsupported": "Politica de măsurare nu mai corespunde adaptoarelor curente. Verific-o și configureaz-o din nou.",
+        "save_intent_first": "Salvează mai întâi valorile implicite pentru locație, limbă sau dispozitiv, apoi verifică din nou programarea.",
+        "scheduler_calendar_unavailable": "Nu este disponibilă o prognoză pentru modul curent al planificatorului. Rămân disponibile rulările manuale și o pauză explicită a programării."
+      },
+      "recoverIntent": "Recuperează aceeași salvare de valori implicite",
+      "hostSchedule": "Programare de verificat",
+      "intentConsent": "Am verificat valorile implicite viitoare și orice estimare necunoscută.",
+      "scheduleScope": "Întreaga programare: cuvinte-cheie {keywords}, ținte {targets}, locații {locations}, limbi {languages}, dispozitive {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Configurează politica de măsurare înainte de a verifica o rulare.",
+        "measurement_policy_unsupported": "Politica salvată trebuie verificată pentru adaptorul curent al furnizorului.",
+        "source_unavailable": "Setările curente ale țintei sau ale furnizorului nu sunt disponibile.",
+        "settings_revision_unavailable": "Revizia curentă a setărilor nu poate fi reprezentată de aceste controale.",
+        "default_geo_unavailable": "Zona geografică implicită nu este disponibilă într-o piață activă.",
+        "defaults_missing": "Valorile implicite ale proiectului nu au fost configurate.",
+        "needs_reauth": "Conexiunea la furnizor necesită o nouă autentificare.",
+        "provider_disabled": "Conexiunile la furnizor sunt dezactivate.",
+        "provider_disconnected": "Nicio conexiune la furnizor nu este gata.",
+        "provider_missing": "Nu este configurată nicio conexiune la furnizor.",
+        "unsupported_capability": "Funcționalitatea adaptorului selectat nu este disponibilă."
+      },
+      "intentScopeHelp": "Această modificare nu creează ținte și nu reorientează ținte existente. Ținte existente care moștenesc adâncimea proiectului: {count}.",
+      "intentHelp": "Locația, limba și dispozitivul se aplică țintelor noi. Adâncimea se aplică acolo unde este moștenită. Salvarea păstrează identitatea țintelor existente și nu lansează nicio scanare. Furnizorul se alege în rularea manuală sau în programarea selectată.",
+      "existingCalendar": "Faza programării existente",
+      "intentForecastUnknown": "Utilizarea recurentă viitoare pentru schimbarea adâncimii moștenite este necunoscută. Cotațiile pentru rularea manuală și pentru programarea selectată sunt separate.",
+      "readFailed": "Setările curente nu au putut fi încărcate. Ciorna ta este păstrată.",
+      "configurePolicy": "Configurează politica de măsurare",
+      "saveIntent": "Salvează valorile implicite ale proiectului",
+      "quoteExpires": "Cotație valabilă până la {expiry}.",
+      "saveIntentButton": "Salvează valorile implicite",
+      "defaultDepthReview": "Adâncimea curentă a proiectului: {current}. Salvarea acestor valori implicite va folosi {chosen}.",
+      "capabilityEvidence": {
+        "title": "Ce poate păstra acest adaptor",
+        "retained_provider_ids": "ID-urile stabile de furnizor sunt disponibile doar când sunt prezente în rezultatele păstrate.",
+        "unavailable": "Acest adaptor nu furnizează Place ID-uri stabile.",
+        "organic_group_and_provider_axes_when_retained": "Poziția grupului organic și axele de poziție ale furnizorului rămân distincte când sunt păstrate.",
+        "organic_group": "Acest adaptor furnizează poziția grupului organic.",
+        "coverage": "Acoperirea este dovedită separat, pentru fiecare tip de rezultat, prin metadatele observației capturate.",
+        "pagination": "Absența necesită un prefix complet capturat; adâncimea solicitată, singură, nu este suficientă.",
+        "freshness": "Actualitatea necesită politica înregistrată și ora furnizorului. Dovada lipsă rămâne necunoscută."
+      },
+      "excluded": {
+        "paused": "Programare în pauză",
+        "manual": "Programare doar manuală",
+        "in_progress": "Deja în curs",
+        "no_provider": "Fără furnizor utilizabil",
+        "other_project": "În afara acestui proiect",
+        "keyword_archived": "Cuvânt-cheie arhivat",
+        "market_inactive": "Piață inactivă"
+      },
+      "excludedTitle": "Ținte excluse",
+      "impact": {
+        "scope_changed": "Schimbările de locație, limbă, dispozitiv sau canal de căutare cer o dovadă independentă a definiției înainte de comparația istorică. Observațiile vechi sunt păstrate.",
+        "policy_changed": "Adâncimea sau politica furnizorului s-a schimbat. Comparabilitatea depinde de definițiile păstrate; nu se deduce din această previzualizare.",
+        "cadence_only": "S-a schimbat doar cadența. Perimetrul țintelor este păstrat; calitatea istorică provine în continuare din definițiile capturate.",
+        "unchanged": "Perimetrul și cadența selectate corespund referinței de bază. Calitatea istorică provine în continuare din definițiile capturate."
+      },
+      "recovery": {
+        "provider": "Verifică conexiunea la furnizor",
+        "market": "Verifică piețele active",
+        "defaults": "Verifică valorile implicite ale proiectului",
+        "policy": "Configurează politica de măsurare",
+        "review": "Reîncarcă setările curente"
+      },
+      "runAccepted": "Rulare păstrată: cuvinte-cheie {keywords}, ținte {targets}.",
+      "runReceipt": "Confirmarea rulării păstrate",
+      "runReceiptHelp": "Sarcinile din coadă nu reprezintă o observație finalizată. Deschide rularea păstrată pentru rezultatele elementelor acceptate, blocate sau amânate.",
+      "runStatuses": {
+        "planned": "Planificat",
+        "blocked": "Blocat",
+        "queued": "În coadă",
+        "running": "În curs",
+        "cancelling": "Anulare solicitată",
+        "completed": "Finalizat",
+        "cancelled": "Anulat"
+      },
+      "viewRun": "Deschide rezultatele rulării"
+    },
+    "nativeUsage": {
+      "estimated": "Utilizare estimată",
+      "usage": "Utilizare",
+      "monthly": "Utilizare lunară",
+      "unknown": "Necunoscut",
+      "operations": "{count, plural, one {# operație} few {# operații} other {# de operații}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Utilizare lunară estimată: {usage}",
+      "delta": "Modificarea utilizării lunare: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {zi} few {zile} other {de zile}}",
+      "actions": {
+        "cancel": {
+          "label": "Anulează",
+          "tip": "Oprește verificările care nu au fost încă trimise. Verificările deja ajunse la furnizor se termină și se facturează."
+        },
+        "pause": {
+          "label": "Pune pe pauză",
+          "tip": "Pune importul pe pauză după luna curentă. Nu se elimină nimic din ce a fost deja importat."
+        },
+        "reconnect": {
+          "label": "Reconectează",
+          "tip": "Reconectează Search Console pentru această proprietate."
+        },
+        "resume": {
+          "label": "Reia",
+          "tip": "Readuce acest import în coada salvată."
+        },
+        "retry": {
+          "label": "Reîncearcă",
+          "tip": "Reîncearcă exact această operație din starea ei salvată."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min rămas} few {# min rămase} other {# min rămase}}",
+      "etaSeconds": "~{count, plural, one {# s rămasă} few {# s rămase} other {# s rămase}}",
+      "items": "elemente",
+      "nextCheck": "{kind} verificare {when}",
+      "nextCheckFirst": "Prima",
+      "nextCheckNext": "Următoarea",
+      "provider": "Furnizor",
+      "relative": {
+        "dueNow": "de efectuat acum",
+        "inDays": "peste {count, plural, one {# zi} few {# zile} other {# de zile}}",
+        "inHours": "peste {count, plural, one {# oră} few {# ore} other {# de ore}}",
+        "inMinutes": "peste {count, plural, one {# minut} few {# minute} other {# de minute}}"
+      },
+      "progress": "{title}: prelucrate {processed, number} din {total, number} {unit}; finalizate {completed, number}; eșuate {failed, number}; amânate {deferred, number}",
+      "states": {
+        "budget": "Plafonul lunar a fost atins{hasResumeDate, select, no { - elementele rămase sunt omise.} other { - restul este omis până la {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Anulat - ce s-a finalizat înainte este păstrat.} other {Anulat de {actor} - ce s-a finalizat înainte este păstrat.}}",
+        "cancelling": "Se anulează - verificările deja trimise furnizorului se vor termina oricum.",
+        "deferred": "Amânate de limitele de cereri ale furnizorului - se reîncearcă la următoarea rulare programată.",
+        "failed": "Nimic nu s-a finalizat - {provider} a respins fiecare cerere.",
+        "notConfirmed": "Rularea s-a terminat, dar rezultatul nu a fost confirmat.",
+        "partial": "Finalizat cu {failed, plural, one {# eșec} few {# eșecuri} other {# de eșecuri}} - o reîncercare trimite doar acestea, nimic altceva.",
+        "queued": "Se așteaptă pornirea primei verificări.",
+        "quota": "Cota {provider} a fost atinsă. Importul se reia automat când este permis.",
+        "retrying": "Se reîncearcă verificările eșuate{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} returnează rezultate{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Toate elementele au fost finalizate.",
+        "worker": "Starea procesului de import este întârziată. Reîmprospătează pentru a verifica din nou."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Ultima revizie",
+      "openLatest": "Deschide ultima vizualizare într-o filă nouă",
+      "reloadLatest": "Reîncarcă ultima revizie",
+      "reviewLatest": "Păstrează ciorna și folosește ultima revizie",
+      "cancel": "Anulează",
+      "conflict": "Această vizualizare s-a schimbat. Verifică ultima versiune înainte de a salva.",
+      "delete": "Șterge vizualizarea",
+      "discard": "Renunță la modificări",
+      "failed": "Vizualizarea nu a putut fi salvată. Modificările tale rămân disponibile.",
+      "general": "General",
+      "modified": "Modificări nesalvate",
+      "name": "Nume",
+      "personal": "Personal",
+      "project": "Proiect",
+      "save": "Salvează",
+      "saveAs": "Salvează ca",
+      "saved": "Salvat",
+      "saveChanges": "Salvează modificările",
+      "saving": "Se salvează",
+      "setDefault": "Setează ca implicită pentru mine",
+      "unavailableDefault": "Vizualizarea ta implicită salvată nu este disponibilă. Se afișează „General”.",
+      "unavailableView": "Această vizualizare nu este disponibilă. Alege explicit „General” pentru a schimba perimetrul.",
+      "visibility": "Vizibilitate",
+      "unavailable_scope": "Acest perimetru nu este disponibil. Alege altă vizualizare sau elimină filtrul indisponibil.",
+      "invalid_url": "Linkul conține filtre nevalide. Corectează linkul sau alege General.",
+      "unavailable_view": "Această vizualizare nu este disponibilă. Alege explicit General pentru a schimba aria.",
+      "columnOrder": "Ordinea coloanelor",
+      "moveUp": "Mută în sus",
+      "moveDown": "Mută în jos",
+      "privateUnavailable": "Vizualizările private nu sunt încă disponibile.",
+      "privateSharing": "Alege „Proiect” pentru a partaja această vizualizare cu proiectul."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Înapoi la proiectele tale",
+      "description": "Acest proiect este deschis, dar pagina către care duce linkul nu face parte din el. Elementul poate să fi fost șters, sau adresa poate fi învechită.",
+      "footnote": "404 - Nu a fost găsit",
+      "pageTitle": "Nu am putut găsi pagina",
+      "title": "Pagină negăsită"
+    },
+    "providerAccess": {
+      "connect": "Alege o sursă de date pentru a folosi aceste câmpuri.",
+      "supported": "Furnizori acceptați: {providers}.",
+      "unavailable": "Deschide „Furnizori” pentru a-ți verifica conexiunile și a face primii pași.",
+      "action": "Deschide Furnizori",
+      "reconnect": "Reconectează sursa de date selectată pentru a folosi aceste câmpuri.",
+      "reconnectAction": "Reconectează furnizorul",
+      "emptyTitle": "Alege o sursă de date",
+      "reconnectTitle": "Reconectează sursa de date selectată",
+      "emptyDescription": "Alege o sursă de date acceptată în „Furnizori” pentru a rula o căutare.",
+      "reconnectDescription": "Reconectează sursa de date selectată în „Furnizori” înainte de a rula o altă căutare.",
+      "connectAction": "Alege o sursă de date",
+      "askAdmin": "Cere unui administrator de proiect să aleagă o sursă de date înainte ca verificările să poată începe.",
+      "unavailableTitle": "Alege o sursă de date"
+    },
+    "rankEvidence": {
+      "position": "Poziția {position, number}",
+      "partialNoMatch": "Nicio potrivire în rezultate incomplete",
+      "noMatch": "Nicio potrivire",
+      "partialUnknownDepth": "Rezultate incomplete; adâncimea verificată este necunoscută",
+      "partialDepth": "Incomplet · până la #{depth, number}",
+      "originalTime": "Verificare originală: {date}",
+      "costUnknown": "Costul rămâne necunoscut",
+      "recovered": "Recuperat"
+    },
+    "rankPreflight": {
+      "budget": "Buget",
+      "budgetBlocked": "Această rulare este în pauză pentru că s-a atins bugetul.",
+      "cancel": "Anulează",
+      "configuredProvider": "{provider} este configurat ca furnizor principal.",
+      "couldNotLoad": "Estimarea rulării nu a putut fi încărcată. Încearcă din nou.",
+      "couldNotRefresh": "Estimarea nu a putut fi actualizată. Încearcă din nou.",
+      "couldNotStart": "Această rulare nu a putut fi pornită. Încearcă din nou.",
+      "depth": "Adâncime",
+      "depthAria": "Adâncimea rezultatelor",
+      "devices": "{count, plural, one {# dispozitiv} few {# dispozitive} other {# de dispozitive}}",
+      "duplicate": "Toate cuvintele-cheie selectate sunt verificate chiar acum de o altă rulare, deci nu este nimic de pornit.",
+      "editBudget": "Editează bugetul",
+      "noProvider": "Niciun furnizor",
+      "noProviderBlocked": "Alege o sursă de date în „Furnizori” înainte de a rula aceste verificări.",
+      "openIntegrations": "Deschide Furnizori",
+      "openRun": "Deschide rularea",
+      "pricePerTarget": "preț pe țintă",
+      "primaryProvider": "Furnizor principal",
+      "primaryProviderAria": "Furnizor principal",
+      "paymentUnavailable": "Detaliile de plată pentru acest furnizor nu sunt disponibile. Verifică sursa de plată în „Utilizare”.",
+      "previewChanged": "Detaliile rulării s-au schimbat. Reîmprospătează pentru a verifica estimarea curentă.",
+      "runInProgress": "Rulare în curs",
+      "runOptions": "Opțiuni de rulare",
+      "runScope": "Perimetru de rulare",
+      "markets": "{count, plural, one {# piață} few {# piețe} other {# de piețe}}",
+      "startRun": "Pornește rularea",
+      "sampleProject": "Proiectele demonstrative nu rulează verificări reale.",
+      "scopeDescription": "Nu se trimite nimic furnizorului până nu pornești.",
+      "scopeEquation": "{keywords, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} · {market} · {devices} = {targets, plural, one {# țintă} few {# ținte} other {# de ținte}}",
+      "scopeMany": "Verifică {count, plural, one {# cuvânt-cheie selectat} few {# cuvinte-cheie selectate} other {# de cuvinte-cheie selectate}} în {market}",
+      "scopeOne": "Verifică {keyword} în {market}",
+      "scopeSubtitle": "Verifică perimetrul înainte de a porni.",
+      "starting": "Se pornește...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Deja programat",
+      "cancelRun": "Anulează rularea",
+      "cancellingRun": "Se anulează...",
+      "couldNotCancel": "Acea rulare nu a putut fi anulată. Încearcă din nou.",
+      "overlapCancelHint": "Anulează rularea respectivă, sau păstrează-le pe ambele și plătește de două ori pentru aceste poziții.",
+      "overlapKeepHint": "Dacă pornești această rulare, vei plăti de două ori pentru aceste poziții.",
+      "overlapMessage": "{count, plural, one {# dintre aceste cuvinte-cheie este} few {# dintre aceste cuvinte-cheie sunt} other {# dintre aceste cuvinte-cheie sunt}} și într-o rulare {status, select, planned {planificată pentru {time}} running {în curs} cancelling {în curs de anulare} blocked {blocată} other {în coadă}}.",
+      "overlapMore": "+{count, plural, one {# rulare în plus} few {# rulări în plus} other {# de rulări în plus}}",
+      "runMarket": "Pornește verificări pentru întreaga piață",
+      "scopeMarket": "Verifică toate cuvintele-cheie din {market}",
+      "marketDescription": "Include fiecare cuvânt-cheie monitorizat și fiecare dispozitiv din această piață, indiferent de filtrele tabelului sau de pagină. Programarea ta de monitorizare rămâne aceeași.",
+      "runCounts": "{keywords, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}} · {targets, plural, one {# verificare} few {# verificări} other {# de verificări}}",
+      "nothingToCheck": "Nu există cuvinte-cheie de verificat în această arie.",
+      "startUnconfirmed": "Răspunsul de pornire s-a pierdut. Reîncearcă pentru a recupera aceeași rulare, fără să o pornești de două ori.",
+      "refreshEstimate": "Reîmprospătează estimarea",
+      "maximumCost": "Acesta este costul maxim al rulării. Un cuvânt-cheie care era poziționat înainte și acum lipsește, sau a cărui citire nu a returnat rezultate, este citit încă o dată; majoritatea verificărilor costă jumătate.",
+      "marketInactive": "Această piață nu mai este activă. Reactiveaz-o înainte de a porni o verificare.",
+      "keywordsArchived": "Aceste cuvinte-cheie au fost arhivate. Reîmprospătează pagina pentru a alege altă arie.",
+      "measurementPolicy": "Politică de măsurare",
+      "configureMeasurementPolicy": "Configurează politica",
+      "measurementPolicyUnconfigured": "Configurează politica de măsurare înainte de a rula verificări noi.",
+      "measurementPolicyUnsupported": "Politica de măsurare nu mai corespunde adaptoarelor curente. Verific-o și configureaz-o din nou.",
+      "nextScheduledCheck": "Următoarea verificare programată",
+      "futureScheduledCheck": "{count, plural, one {# dintre aceste cuvinte-cheie are} few {# dintre aceste cuvinte-cheie au} other {# dintre aceste cuvinte-cheie au}} o verificare planificată pentru {time}. Poți verifica și acum."
+    },
+    "realtime": {
+      "newResults": "Rezultate noi",
+      "show": "Arată"
+    },
+    "reviewedDefaults": {
+      "title": "Verifică valorile implicite viitoare",
+      "scope": "{place}, {language}, {device}; adâncime {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; variație {jitter} min.",
+      "impact": "Nu se reorientează ținte existente și nu se creează ținte. Ținte existente care moștenesc adâncimea proiectului: {count}.",
+      "estimateUnknown": "Utilizarea recurentă viitoare pentru această schimbare de adâncime este necunoscută. Verifică separat fiecare rulare plătită.",
+      "estimateUnchanged": "Utilizarea pentru adâncimea moștenită este neschimbată. Această salvare nu lansează nicio măsurare.",
+      "policyUnknown": "Politica de măsurare nu este disponibilă. Salvarea opțiunilor pentru rulări viitoare nu o configurează și nu activează execuția plătită.",
+      "expiry": "Această verificare expiră la {time}.",
+      "consent": "Am verificat exact aceste valori implicite viitoare și orice utilizare necunoscută.",
+      "recover": "Rezultatul salvării nu este confirmat. Recuperează aceeași comandă înainte de a edita.",
+      "retry": "Recuperează aceeași salvare",
+      "review": "Verifică modificările",
+      "confirmSave": "Confirmă salvarea verificată",
+      "stopAtMatch": "Oprește când ținta este găsită.",
+      "scanFullDepth": "Continuă până la capătul adâncimii verificate."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Rularea așteaptă ora programată."
+        },
+        "blocked": {
+          "description": "O problemă, cum ar fi un buget epuizat sau un furnizor lipsă, oprește rularea."
+        },
+        "queued": {
+          "description": "Rularea este acceptată și așteaptă prima verificare."
+        },
+        "running": {
+          "description": "Rularea își verifică țintele."
+        },
+        "cancelling": {
+          "description": "Rularea se oprește când se termină verificările deja începute."
+        },
+        "succeeded": {
+          "description": "Fiecare țintă a primit un rezultat."
+        },
+        "partial": {
+          "description": "Unele ținte au primit un rezultat, altele nu."
+        },
+        "deferred": {
+          "description": "Rularea și-a amânat țintele și nu a debitat nimic pentru ele."
+        },
+        "failed": {
+          "description": "Nicio țintă nu a primit un rezultat, pentru că verificările ei au eșuat sau au fost omise."
+        },
+        "cancelled": {
+          "description": "Rularea s-a oprit la cerere și păstrează rezultatele deja primite."
+        },
+        "not_confirmed": {
+          "description": "Rularea s-a terminat, dar nu are un rezultat înregistrat."
+        },
+        "skipped": {
+          "description": "Niciun cuvânt-cheie activ"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "În coadă",
+          "description": "Importul așteaptă să pornească."
+        },
+        "importing": {
+          "label": "Se importă",
+          "description": "Importul preia date de căutare de la Google."
+        },
+        "paused": {
+          "label": "În pauză",
+          "description": "Un utilizator a pus importul pe pauză până când cineva îl reia."
+        },
+        "waiting_for_google": {
+          "label": "În așteptarea Google",
+          "description": "Google limitează cererile, iar importul se reia singur când poate."
+        },
+        "reconnect_required": {
+          "label": "Reconectare necesară",
+          "description": "Importul are nevoie să reconectezi Search Console."
+        },
+        "waiting_for_data": {
+          "label": "În așteptarea datelor",
+          "description": "Google nu are încă date finale de căutare pentru această proprietate."
+        },
+        "delayed": {
+          "label": "Întârziat",
+          "description": "Importul nu poate continua, pentru că procesul lui nu este disponibil."
+        },
+        "failed": {
+          "label": "Eșuat",
+          "description": "Ultima încercare de import a eșuat și trebuie reluată."
+        },
+        "completed": {
+          "label": "Finalizat",
+          "description": "Importul s-a finalizat."
+        },
+        "status_unavailable": {
+          "label": "Stare indisponibilă",
+          "description": "Aplicația nu poate citi acum starea curentă a importului."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Personalizat · {expression}",
+      "daily": "Zilnic {time}",
+      "monthly": "Lunar · {day} {time}",
+      "noFixedTime": "Fără oră fixă",
+      "weekly": "Săptămânal · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# cuvânt-cheie necesită verificarea programării} few {# cuvinte-cheie necesită verificarea programării} many {# de cuvinte-cheie necesită verificarea programării} other {# de cuvinte-cheie necesită verificarea programării}}",
+      "detail": "Verificările automate sunt în pauză pentru aceste cuvinte-cheie. Alege o programare pentru ele în „Programări”. Celelalte cuvinte-cheie continuă conform configurării.",
+      "review": "Arată cuvintele-cheie afectate",
+      "schedules": "Deschide Programări",
+      "affected": "Cuvinte-cheie afectate",
+      "detailShort": "Verificările automate sunt în pauză până când alegi o programare.",
+      "reviewShort": "Arată cuvintele-cheie"
+    },
+    "setupVideo": {
+      "fallback": "Browserul tău nu acceptă redarea video.",
+      "open": "Deschide videoclipul"
+    },
+    "siteNotFound": {
+      "backToApp": "Înapoi la aplicație",
+      "description": "Am urmărit toate URL-urile pe care le-am găsit, iar acest URL nu are poziție. Poate s-a mutat sau nu a existat niciodată.",
+      "docsLink": "Ai nevoie de ajutor? Citește documentația",
+      "goToHomepage": "Mergi la pagina principală",
+      "goToSignIn": "Mergi la conectare",
+      "kicker": "404 - Nu a fost găsit",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "Încearcă una dintre acestea",
+      "title": "Această pagină nu este în index"
+    },
+    "tokens": {
+      "githubRepository": "Repozitoriu GitHub",
+      "githubStars": "{count, plural, one {# stea} few {# stele} other {# de stele}} pe GitHub",
+      "remove": "Elimină {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "La data de",
+        "title": "Utilizare",
+        "customerCharges": "Costuri pentru client",
+        "loading": "Se încarcă rezumatul utilizării.",
+        "empty": "Nicio utilizare în această perioadă.",
+        "forbidden": "Nu poți vedea utilizarea pentru acest perimetru.",
+        "failed": "Rezumatul utilizării nu este disponibil momentan.",
+        "incomplete": "Rezumatul nu a putut acoperi toată perioada. Restrânge perioada și încearcă din nou.",
+        "unknownOperations": "Operații cu măsurători necunoscute"
+      },
+      "cost": {
+        "asOf": "La data de",
+        "title": "Cost la furnizor",
+        "description": "Costurile la furnizor pentru utilizarea înregistrată în această perioadă.",
+        "loading": "Se încarcă rezumatul costurilor.",
+        "empty": "Nu există costuri înregistrate în această perioadă.",
+        "forbidden": "Nu poți vedea costurile pentru acest perimetru.",
+        "failed": "Rezumatul costurilor este momentan indisponibil.",
+        "incomplete": "Nu a putut fi rezumată întreaga perioadă. Costul este indisponibil.",
+        "byok": "Cheie proprie",
+        "platform": "Finanțat de platformă",
+        "costOwner": "Proprietarul costului",
+        "funding": "După sursa de finanțare"
+      },
+      "table": {
+        "title": "Detalii utilizare",
+        "funding": "Sursa de finanțare",
+        "byok": "Cheie proprie",
+        "platform": "Finanțat de platformă",
+        "cost": "Cost",
+        "customerCharges": "Costuri pentru client",
+        "cents": "cenți",
+        "certainty": "Certitudine",
+        "unknownOperations": "Operațiuni necunoscute",
+        "measured": "Măsurat",
+        "estimated": "Estimat",
+        "unknown": "Necunoscut",
+        "unavailable": "Indisponibil",
+        "loading": "Se încarcă utilizarea.",
+        "empty": "Nicio utilizare în această perioadă.",
+        "forbidden": "Nu poți vedea utilizarea pentru acest perimetru.",
+        "failed": "Utilizarea este momentan indisponibilă.",
+        "next": "Pagina următoare",
+        "first": "Prima pagină"
+      },
+      "exceptions": {
+        "title": "Necesită atenție",
+        "next": "Pagina următoare",
+        "first": "Prima pagină",
+        "operation": "Operațiune",
+        "provider": "Furnizor",
+        "principal": "Entitate",
+        "kind": "Excepție",
+        "state": "Stare",
+        "age": "Vechime",
+        "reservation_expired": "Rezervare expirată",
+        "lease_expired": "Alocare expirată",
+        "pending": "Dovezi în așteptare",
+        "loading": "Se încarcă excepțiile.",
+        "empty": "Nicio excepție în această perioadă.",
+        "forbidden": "Nu poți vedea operațiunile pentru acest perimetru.",
+        "failed": "Excepțiile sunt momentan indisponibile."
+      },
+      "budget": {
+        "used": "Folosit",
+        "reserved": "Rezervat",
+        "remaining": "Rămas",
+        "limit": "Limită",
+        "hardLimit": "Limită strictă",
+        "alert": "Alertă",
+        "resets": "Se resetează",
+        "noReset": "Fără resetare",
+        "unlimited": "Nelimitat",
+        "unavailable": "Indisponibil",
+        "unknown": "Necunoscut",
+        "redacted": "Acest buget partajat se aplică, dar cifrele lui nu sunt vizibile pentru tine.",
+        "block": "Blochează la limită",
+        "allow": "Permite depășirea",
+        "ok": "În limita bugetului",
+        "warning": "Atenție",
+        "exceeded": "Peste limită",
+        "loading": "Se încarcă bugetele.",
+        "empty": "Niciun buget nu se aplică.",
+        "forbidden": "Nu poți vedea aceste bugete.",
+        "failed": "Bugetele sunt momentan indisponibile.",
+        "noLimit": "Fără limită",
+        "setLimit": "Setează limita",
+        "perMonth": "/ lună",
+        "overBy": "Depășit cu {amount}",
+        "reservedHint": "Reținut pentru verificări în curs sau în coadă. Se actualizează automat; nu poate fi modificat.",
+        "reservedInfo": "Despre utilizarea rezervată"
+      },
+      "overview": {
+        "unknown": "Utilizare necunoscută",
+        "empty": "Momentan nu există conexiuni.",
+        "ok": "În limita bugetului",
+        "warning": "Aproape de limită",
+        "exceeded": "Peste limită",
+        "partial": "Încă se măsoară",
+        "loading": "Se încarcă utilizarea."
+      },
+      "measurement": {
+        "measured": "Măsurat",
+        "estimated": "Estimat",
+        "unknown": "Necunoscut",
+        "unavailable": "Indisponibil",
+        "cents": "cenți"
+      },
+      "units": {
+        "cents": "cenți",
+        "customer_cents": "Credite",
+        "units": "Unități de facturare",
+        "searches": "Căutări",
+        "apiUnits": "Unități API",
+        "requests": "Cereri",
+        "budget_cents": "cenți",
+        "paid_attempts": "Încercări plătite"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {unitate de facturare} few {unități de facturare} other {de unități de facturare}}",
+        "searches": "{count, plural, one {căutare} few {căutări} other {de căutări}}",
+        "apiUnits": "{count, plural, one {unitate API} few {unități API} other {de unități API}}"
+      },
+      "dimensions": {
+        "connection": "Conexiune",
+        "provider": "Furnizor",
+        "surface": "Canal",
+        "source": "Sursă"
+      },
+      "other": {
+        "project": "Proiect",
+        "retained": "Conexiune păstrată",
+        "app": "Aplicație și programări",
+        "programmatic": "API și agenți",
+        "any": "Orice trafic",
+        "rank_check": "Verificare poziții",
+        "operation": "Altă operațiune",
+        "worker": "Worker programat",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Operațiune rezervată",
+        "dispatch_intended": "Trimitere planificată",
+        "pending": "În așteptare",
+        "settled": "Decontat",
+        "released": "Eliberat"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Puterea profilului tău de backlink-uri pe o scară logaritmică de la 0 la 100.",
+      "attribution": "Domain Rating de la Ahrefs",
+      "chartLabel": "Istoricul Domain Rating pentru {domain}",
+      "daily": "O verificare pe zi",
+      "own": "Cheia ta Ahrefs",
+      "hosted": "Conexiune gestionată",
+      "noSource": "Nicio conexiune Ahrefs",
+      "connect": "Conectează Ahrefs",
+      "manageConnection": "Gestionează conexiunea",
+      "settings": "Setări de monitorizare",
+      "empty": "Istoricul tău Domain Rating începe aici",
+      "emptyHelp": "Conectează Ahrefs pentru a înregistra prima măsurătoare. Verificările zilnice îți construiesc automat istoricul.",
+      "waiting": "Se așteaptă prima verificare zilnică. Conexiunea ta este pregătită.",
+      "paused": "Monitorizare în pauză",
+      "noDomain": "Adaugă un domeniu de proiect pentru a începe monitorizarea.",
+      "failure": "Ultima verificare a eșuat. Istoricul tău este păstrat; următoarea verificare rulează mâine.",
+      "latest": "Ultimul rating",
+      "change": "{value} în această perioadă",
+      "unchanged": "Nicio schimbare în această perioadă",
+      "single": "Prima observație",
+      "noValue": "Momentan nicio măsurătoare.",
+      "range": "Intervalul istoricului",
+      "days": "{count} z",
+      "trackingTitle": "Monitorizare Domain Rating",
+      "trackingHelp": "Înregistrează câte o măsurătoare Ahrefs Domain Rating pentru acest domeniu de proiect în fiecare zi (UTC). Oprirea acestei opțiuni îți păstrează istoricul.",
+      "enable": "Monitorizează Domain Rating zilnic",
+      "save": "Salvează",
+      "saved": "Setările de monitorizare au fost salvate.",
+      "saveError": "Setările de monitorizare nu au putut fi salvate. Încearcă din nou.",
+      "lastSuccess": "Ultima verificare reușită: {date}",
+      "unknown": "Momentan nicio verificare încheiată.",
+      "missing": "Nicio măsurătoare",
+      "history": "Istoricul măsurătorilor",
+      "date": "Dată",
+      "rating": "Rating"
+    },
+    "chartMarkers": {
+      "note": "Notă",
+      "deploy": "Deploy",
+      "content": "Conținut",
+      "sitemap": "Sitemap",
+      "searchEngine": "Actualizare Google",
+      "fromAnnotations": "Marcatorii provin din „Adnotări”.",
+      "openAnnotations": "Deschide Adnotările",
+      "hideMarkers": "Ascunde marcatorii",
+      "showMarkers": "Afișează marcatorii",
+      "legendAria": "Marcatori de adnotări",
+      "markers": "Marcatori",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# adnotare} few {# adnotări} other {# de adnotări}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# adnotare} few {# adnotări} other {# de adnotări}}",
+      "clusterMore": "+{count, number} în plus",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# adnotare} few {# adnotări} other {# de adnotări}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Conținut actualizat",
+      "deindexedTitle": "URL eliminat din index",
+      "deployFallback": "Deploy",
+      "noteFallback": "Notă",
+      "sitemapTitle": "Sitemap: {added, plural, one {# adăugată} few {# adăugate} other {# adăugate}}, {removed, plural, one {# eliminată} few {# eliminate} other {# eliminate}}",
+      "primaryConversion": "Sursa principală de conversie s-a schimbat din {from} în {to}",
+      "conversionSource": {
+        "none": "niciuna",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Verifică costul programării",
+      "description": "Cost estimat al furnizorului pentru următoarele 30 de zile.",
+      "before": "Înainte",
+      "after": "După",
+      "unknown": "Necunoscut",
+      "cancel": "Anulează",
+      "confirm": "Confirmă",
+      "changed": "Costul s-a schimbat. Verifică estimarea actualizată înainte de a confirma.",
+      "emptyScheduleCreated": "Programarea goală a fost creată. Dacă anulezi, ea rămâne goală, iar aceste cuvinte-cheie își păstrează programările curente.",
+      "capacity": "Această modificare depășește limita planului tău. Dacă confirmi, salvarea va fi refuzată, cu excepția cazului în care planul tău o permite.",
+      "capacityDetail": "{dimension}: estimat {projected}, limită {limit}.",
+      "reasons": {
+        "cost_increase": "Costul recurent estimat crește.",
+        "manual_to_scheduled": "Cuvintele-cheie manuale vor fi verificate automat.",
+        "provider_route_change": "Furnizorul folosit pentru verificări se schimbă.",
+        "price_unknown": "Unele prețuri ale furnizorilor sunt necunoscute. Costul final poate varia."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Cuvinte-cheie programate",
+        "scheduleFrequencies": "Verificări pe săptămână",
+        "promptSchedules": "Verificări de prompt-uri pe săptămână"
+      },
+      "previewFailed": "Această schimbare nu a putut fi previzualizată. Încearcă din nou."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Appen kunne ikke vise denne siden. Last inn på nytt for å prøve igjen.",
+      "retry": "Last inn appen på nytt",
+      "title": "Noe gikk galt"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tilbake til appen",
+        "description": "Rank Tracker kunne ikke fullføre forespørselen. Prøv igjen, eller gå tilbake til appen mens siden gjenopprettes.",
+        "retry": "Prøv igjen",
+        "status": "500 - serverfeil",
+        "title": "Det oppsto en feil i Rank Tracker"
+      },
+      "notFound": {
+        "backToApp": "Tilbake til appen",
+        "description": "Siden kan ha blitt flyttet, eller den har kanskje aldri eksistert.",
+        "status": "404 - ikke funnet",
+        "title": "Denne siden er ikke tilgjengelig"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Module experimentale",
+    "description": "Activează un modul experimental pentru acest proiect. Modulele dezactivate nu sunt disponibile în navigare.",
+    "module": {
+      "competitors": "Competitori"
+    },
+    "saveError": "Modulele experimentale nu au putut fi salvate."
+  }
+}

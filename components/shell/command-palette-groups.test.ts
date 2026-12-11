@@ -18,10 +18,17 @@ const englishCopy = {
     addKeyword: "Rank Tracker: Add keyword",
     exportKeywords: "Rank Tracker: Export keywords",
     importCsv: "Rank Tracker: Import CSV",
+    newProject: "New project",
     signOut: "Sign out",
     toggleTheme: "Toggle theme",
   },
-  groups: { actions: "Actions", keywords: "Keywords", markets: "Markets", navigate: "Navigate" },
+  groups: {
+    actions: "Actions",
+    keywords: "Keywords",
+    markets: "Markets",
+    navigate: "Navigate",
+    projects: "Projects",
+  },
   hints: {
     account: "Account",
     downloadFile: "Download file",
@@ -29,6 +36,7 @@ const englishCopy = {
     keyword: "Keyword",
     market: "Market",
     newKeyword: "New keyword",
+    project: "Project",
     theme: "Theme",
     uploadFile: "Upload file",
   },
@@ -346,4 +354,64 @@ it("matches a translated navigation keyword", () => {
       .flatMap((group) => group.items)
       .map((item) => item.label),
   ).toContain("Widoczność w AI");
+});
+
+describe("commandGroups projects and allProjects mode", () => {
+  const sampleProjects = [
+    { domain: "acme.dev", name: "Acme", publicId: "prj_acme000000000000000001" },
+    { domain: "linear.app", name: "Linear", publicId: "prj_linear0000000000000001" },
+  ];
+
+  it("includes searchable Projects group alongside single-project navigation", () => {
+    const push = vi.fn();
+    const groups = buildCommandGroups(
+      "prj_acme",
+      push,
+      vi.fn(),
+      englishCopy,
+      [],
+      [],
+      undefined,
+      [],
+      {
+        projects: sampleProjects,
+      },
+    );
+    const projectsGroup = groups.find((group) => group.title === "Projects");
+    expect(projectsGroup).toBeDefined();
+    expect(projectsGroup?.items.map((item) => item.label)).toEqual(["Acme", "Linear"]);
+
+    const byDomain = filterGroups(groups, "linear.app").find((group) => group.title === "Projects");
+    expect(byDomain?.items).toHaveLength(1);
+    byDomain?.items[0]?.run();
+    expect(push).toHaveBeenCalledWith("/app/prj_linear0000000000000001/dashboard");
+  });
+
+  it("omits single-project nav, markets, and keyword actions when allProjects is true", () => {
+    const push = vi.fn();
+    const groups = buildCommandGroups(
+      "prj_acme",
+      push,
+      vi.fn(),
+      englishCopy,
+      [{ id: "kw_1", label: "should be ignored" }],
+      [malaga],
+      undefined,
+      [],
+      { allProjects: true, projects: sampleProjects },
+    );
+
+    expect(groups.map((group) => group.title)).toEqual(["Projects", "Navigate", "Actions"]);
+    const navLabels = groups.find((g) => g.title === "Navigate")?.items.map((i) => i.label);
+    expect(navLabels).toEqual(["Docs and self-hosting"]);
+
+    const actionLabels = groups.find((g) => g.title === "Actions")?.items.map((i) => i.label);
+    expect(actionLabels).toEqual(["New project", "Toggle theme", "Sign out"]);
+
+    groups
+      .find((g) => g.title === "Actions")
+      ?.items.find((i) => i.label === "New project")
+      ?.run();
+    expect(push).toHaveBeenCalledWith("/onboarding?new=1");
+  });
 });

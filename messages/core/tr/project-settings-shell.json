@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Kaydet",
+      "saved": "Kaydedildi"
+    },
+    "mobileSectionLabel": "Ayarlar bölümü",
+    "navigationLabel": "Ayarlar bölümleri",
+    "search": {
+      "empty": "Ayar bulunamadı. Saat dilimi, API anahtarı veya bütçe deneyin.",
+      "label": "Ayarlarda ara",
+      "placeholder": "Ayarlarda ara...",
+      "results": "{count, plural, one {# ayar bulundu} other {# ayar bulundu}}",
+      "resultsLabel": "Eşleşen ayarlar",
+      "sections": {
+        "providerConnections": "Sağlayıcılar / Bağlantılar",
+        "providerUsage": "Sağlayıcılar / Kullanım"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API anahtarları",
+          "keywords": "api anahtarı token erişim kimlik bilgileri"
+        },
+        "applicationPlan": {
+          "label": "Uygulama planı",
+          "keywords": "faturalandırma fiyat abonelik bulut kendi sunucusunda barındırma"
+        },
+        "checkFrequency": {
+          "label": "Kontrol sıklığı",
+          "keywords": "zamanlama elle günlük haftalık aylık cron otomatik"
+        },
+        "competitors": {
+          "label": "Rakipler ve marka takma adları",
+          "keywords": "rekabet bahsedilme atıf"
+        },
+        "defaultDevice": {
+          "label": "Varsayılan cihaz",
+          "keywords": "mobil masaüstü"
+        },
+        "defaultLocation": {
+          "label": "Varsayılan konum",
+          "keywords": "ülke şehir pazar bölge dil"
+        },
+        "defaultSerpDepth": {
+          "label": "Varsayılan SERP derinliği",
+          "keywords": "ilk 10 20 50 100 sıralama kontrolü sonuçlar"
+        },
+        "deployWebhooks": {
+          "label": "Dağıtım webhook’ları",
+          "keywords": "uç nokta gizli anahtar dağıtım webhook"
+        },
+        "domainMatching": {
+          "label": "Domain eşleştirme",
+          "keywords": "alt domain tam kök url kapsam"
+        },
+        "experimentalFeatures": {
+          "label": "Deneysel özellikler",
+          "keywords": "modüller önizleme beta alfa özellikler"
+        },
+        "members": {
+          "label": "Üyeler ve davetler",
+          "keywords": "kullanıcılar davet rol erişim izinler"
+        },
+        "notificationChannels": {
+          "label": "Bildirim kanalları",
+          "keywords": "e-posta slack webhook uyarılar özet"
+        },
+        "projectManagement": {
+          "label": "Proje yönetimi",
+          "keywords": "yedek dışa aktarma aktarım kendi sunucusu sil proje denetim geçmiş"
+        },
+        "projectName": {
+          "label": "Proje adı",
+          "keywords": "yeniden adlandır proje çalışma alanı"
+        },
+        "providerBudgets": {
+          "label": "Sağlayıcı bütçeleri ve kullanımı",
+          "keywords": "tahsis harcama masraf maliyet bakiye kota kredi aramalar sınır"
+        },
+        "providerConnections": {
+          "label": "Sağlayıcı bağlantıları",
+          "keywords": "bağla bağlantıyı kes kimlik bilgileri dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Zamanlama saat dilimi",
+          "keywords": "saat dilimi saat utc"
+        },
+        "searchDataSync": {
+          "label": "Arama verisi eşitlemesi",
+          "keywords": "gsc saklama ay içe aktarma duraklat hız"
+        },
+        "stopOnMatch": {
+          "label": "İlk eşleşmede kontrolleri durdur",
+          "keywords": "domain ilk sonuç derinlik maliyet"
+        },
+        "tagsAndSegments": {
+          "label": "Etiketler",
+          "keywords": "düzenle sayfalar anahtar kelimeler etiketler kurallar birleştir segmentler"
+        },
+        "conversions": {
+          "label": "Dönüşümler",
+          "keywords": "dönüşüm hedef birincil kaynak önemli olaylar gelir"
+        },
+        "urlInspectionLimit": {
+          "label": "URL inceleme sınırı",
+          "keywords": "günlük kota dizine ekleme google search console"
+        },
+        "websiteDomain": {
+          "label": "Web sitesi domain’i",
+          "keywords": "web sitesi url domain değiştir"
+        },
+        "projectContext": {
+          "label": "Proje bağlamı",
+          "keywords": "işletme kitle ürünler hedefler agent bağlam"
+        },
+        "businessLocations": {
+          "label": "İşletme konumları",
+          "keywords": "işletme şube konum cid place id yerel konu"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Gelişmiş",
+      "billing": "Faturalandırma",
+      "usage": "Kullanım",
+      "competitors": "Rakipler",
+      "dataSources": "Veri kaynakları",
+      "conversions": "Dönüşümler",
+      "developers": "Geliştiriciler",
+      "experimental": "Deneysel",
+      "general": "Genel",
+      "tags": "Etiketler",
+      "notifications": "Bildirimler",
+      "team": "Ekip",
+      "tracking": "Takip",
+      "context": "Proje bağlamı",
+      "businessLocations": "İşletme konumları"
+    },
+    "groups": {
+      "project": "Proje",
+      "measurement": "Ölçümler",
+      "team": "Ekip ve faturalandırma",
+      "administration": "Yönetim"
+    }
+  }
+}

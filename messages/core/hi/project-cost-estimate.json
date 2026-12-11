@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "उपयोग उपलब्ध नहीं",
+      "headerUsageUnknown": "उपयोग अज्ञात",
+      "headerCapTooltip": "प्रोवाइडर सीमाओं और विवरण के लिए \"उपयोग\" खोलें।",
+      "headerNoCap": "कोई बजट नहीं · सेट करें",
+      "headerNoCapAria": "कोई बजट नहीं, सेट करें",
+      "headerUsed": "{percent}% उपयोग हुआ",
+      "headerAtLeastUsed": "कम से कम {percent}% उपयोग हुआ",
+      "headerUnderOne": "1% से कम उपयोग हुआ",
+      "headerAtLeastUnderOne": "कुछ उपयोग हुआ है",
+      "headerExceeded": "बजट पार हो गया",
+      "headerUsageAria": "बजट उपयोग: {status}। विवरण देखें",
+      "headerNoLimit": "कोई सीमा नहीं",
+      "headerWarning": "बजट चेतावनी",
+      "headerDetailsTitle": "प्रोजेक्ट खर्च",
+      "headerCredits": "क्रेडिट",
+      "headerOwnKeys": "आपकी कुंजियां",
+      "headerProject": "प्रोजेक्ट बजट",
+      "headerPartialDetail": "कुछ उपयोग की पुष्टि नहीं हुई है।",
+      "headerReviewRequired": "उपयोग की समीक्षा ज़रूरी है"
+    },
+    "status": {
+      "unavailable": "अनुमान उपलब्ध नहीं है।",
+      "retry": "फिर कोशिश करें",
+      "updating": "अनुमान अपडेट हो रहा है..."
+    },
+    "spendInfo": {
+      "aria": "प्रोवाइडर खर्च के बारे में",
+      "description": "आपकी मासिक प्रोवाइडर सीमा और मौजूदा उपयोग।",
+      "session": "इस सत्र में {spent}",
+      "details": "विवरण",
+      "setBudget": "बजट सेट करें"
+    }
+  }
+}

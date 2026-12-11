@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Acceptera inbjudan",
+    "alreadyUsed": "Den här inbjudan har redan använts",
+    "alreadyUsedBody": "Inbjudan har redan accepterats eller ersatts av en nyare.",
+    "expires": "Upphör",
+    "expired": "Den här inbjudan har upphört att gälla",
+    "expiredBody": "Be en projektadministratör skicka en ny inbjudan.",
+    "goToSignIn": "Gå till inloggningen",
+    "invalid": "Inbjudan hittades inte",
+    "invalidBody": "Kontrollera länken eller be avsändaren skicka inbjudan igen.",
+    "invitedEmail": "Inbjuden e-postadress",
+    "join": "Gå med i {project}",
+    "metadataDescription": "Acceptera en inbjudan till ett bisibility-projekt.",
+    "mismatchedAccount": "Du är inloggad som {current}. Logga in som {invited} för att acceptera den här inbjudan.",
+    "oneTimeCodeSent": "Vi skickade en engångskod till <address>{email}</address>.",
+    "role": "Roll",
+    "roles": {
+      "admin": "Administratör",
+      "member": "Redaktör",
+      "viewer": "Läsare"
+    },
+    "sendSignInCode": "Skicka inloggningskod",
+    "signInCode": "Inloggningskod",
+    "signOut": "Logga ut",
+    "teamInvite": "Teaminbjudan",
+    "validEmail": "Ange en giltig e-postadress.",
+    "verifyAndReturn": "Verifiera och återvänd till inbjudan",
+    "verifyCode": "Ange den 6-siffriga koden.",
+    "verifyFailed": "Något gick fel. Försök igen.",
+    "capacityReached": "Det här kontot kan inte lägga till ytterligare en teammedlem. Be projektets ägare att se över sin plan."
+  }
+}

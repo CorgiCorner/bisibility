@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Изпълнения",
+      "runsSections": "Раздели за изпълнения",
+      "schedules": "Графици"
+    },
+    "filters": {
+      "active": "Активни",
+      "all": "Всички",
+      "allSources": "Всички източници",
+      "allStatuses": "Всички статуси",
+      "finished": "Завършени",
+      "needsAttention": "Изисква внимание",
+      "rankChecks": "Проверки на позиции",
+      "runSource": "Източник на изпълнението",
+      "runStatus": "Статус на изпълнението",
+      "searchConsole": "Search Console",
+      "source": "Източник:",
+      "status": "Статус:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Прегледайте историята на изпълненията или изберете друг статус, за да видите завършените задачи.",
+      "activeTitle": "Няма изпълнения в ход",
+      "clearFilters": "Изчистете филтрите",
+      "filteredDescription": "Променете или изчистете филтрите, за да видите други изпълнения.",
+      "filteredTitle": "Няма съвпадащи изпълнения",
+      "historyDescription": "Тук ще се появяват проверките на позиции, изпълненията на Prompt Tracker и импортите от Search Console.",
+      "historyTitle": "Все още няма изпълнения",
+      "loadError": "Неуспешно зареждане на изпълненията",
+      "manageSchedules": "Управлявайте графиците",
+      "nextPage": "Следваща страница",
+      "openSearchConsole": "Отворете Search Console",
+      "plannedDescription": "Планираните проверки на позиции се появяват тук, преди да стартират.",
+      "plannedSearchConsoleDescription": "Импортите от Search Console нямат графици.",
+      "plannedSearchConsoleTitle": "Няма предстоящи изпълнения за Search Console",
+      "plannedTitle": "Няма предстоящи изпълнения",
+      "returnToFirstPage": "Върнете се на първата страница",
+      "runCount": "{count, plural, one {# изпълнение} other {# изпълнения}}",
+      "runs": "Изпълнения",
+      "searchConsoleDescription": "Импортирайте данни от Search Console, за да запазвате историята на изпълненията тук.",
+      "searchConsoleTitle": "Все още няма изпълнения за Search Console",
+      "staleDescription": "Курсорът вече не съответства на тези филтри. Върнете се на първата страница, за да продължите.",
+      "staleTitle": "Тази страница „Изпълнения“ е остаряла",
+      "tryAgainDescription": "Опитайте отново. Ако проблемът продължи, върнете се на първата страница.",
+      "upcomingRuns": "Предстоящи изпълнения",
+      "viewHistory": "Вижте историята на изпълненията"
+    },
+    "table": {
+      "actions": "Действия",
+      "actual": "фактически",
+      "cost": "Разход",
+      "finalizedDays": "Финализирани дни",
+      "notAvailable": "Не е налично",
+      "notStarted": "Не е стартирано",
+      "operation": "Задача",
+      "plannedUpdateFailed": "Планираното изпълнение не можа да бъде обновено. Опитайте отново.",
+      "progress": "Напредък",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Изпълнения на проекта",
+      "rankCheck": "Проверка на позиция",
+      "rankCheckApi": "API проверка на позиция",
+      "rankCheckManual": "Ръчна проверка на позиция",
+      "rankCheckRetry": "Повторна проверка на позиция",
+      "rankCheckScheduled": "Планирана проверка на позиция",
+      "scope": "Обхват",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Импорт от Search Console",
+      "started": "Стартирано",
+      "status": "Статус",
+      "statusLegend": "Значения на статусите",
+      "submitted": "Подадено",
+      "targets": "Цели",
+      "type": "Тип",
+      "unit": "Единица",
+      "updatingPlannedRun": "Обновяване на планираното изпълнение",
+      "keywordCount": "{count, plural, one {# ключова дума} other {# ключови думи}}",
+      "reviewIssue": "Прегледайте проблема",
+      "reviewUsage": "Прегледайте бюджета и потреблението",
+      "usageUnconfirmed": "Потреблението изисква потвърждение",
+      "connectProvider": "Свържете поддържан доставчик",
+      "providerUnavailable": "Доставчикът не е наличен",
+      "workerUnavailable": "Работният процес не е наличен",
+      "marketPaused": "Пазарът е на пауза",
+      "noActiveKeywords": "Няма активни ключови думи",
+      "reviewBlocker": "Проверете какво блокира това изпълнение",
+      "targetProgress": "{completed, number} / {total, plural, one {# цел} other {# цели}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# финализиран ден} other {# финализирани дни}}",
+      "aiTrackingRun": "Измерване в Prompt Tracker",
+      "sampleCount": "Извадки: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# извадка} other {# извадки}}",
+      "costUnknown": "Разходът не е потвърден",
+      "knownCost": "Известен разход {cost} + непотвърден",
+      "actualCost": "Разход {cost}",
+      "planRequired": "Блокирано: изисква се план",
+      "verifyProvider": "Блокирано: потвърдете доставчика",
+      "blockReason": "Блокирано: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Действия за {title}",
+      "deleteRun": "Изтрийте изпълнението",
+      "plannedUpdateFailed": "Неуспешно обновяване на планираното изпълнение. Опитайте отново.",
+      "runNow": "Изпълнете сега",
+      "skipOnce": "Пропуснете веднъж",
+      "viewDetails": "Вижте подробности"
+    },
+    "timeline": {
+      "all": "Всички",
+      "active": "В ход",
+      "upcoming": "Чакащи старт",
+      "history": "История",
+      "sections": "Хронология на изпълненията",
+      "activeHint": "Първо най-рано стартиралите",
+      "upcomingHint": "Първо най-скорошните.",
+      "historyHint": "Първо последно завършилите",
+      "noActiveKeywords": "Няма активни ключови думи",
+      "when": "Кога",
+      "finishedAt": "Завършено",
+      "plannedFor": "Планирано за",
+      "retryFrom": "Повторен опит от",
+      "readyFrom": "Готово от",
+      "parallelWorkers": "Работните процеси могат да се изпълняват паралелно.",
+      "oldestFirst": "Първо най-старите",
+      "newestFirst": "Първо най-новите",
+      "waiting": "Чакащи старт",
+      "waitingHint": "Изчакващи изпълнения. Датите се показват както са записани.",
+      "due": "Часът за старт е отминал",
+      "dueHint": "Изчакващи задачи, чийто записан час за старт или повторен опит е отминал.",
+      "later": "Планирани за по-късно",
+      "laterHint": "Изчакват бъдещ планиран час.",
+      "pastFailuresHint": "Минали изпълнения, завършили с проблем. Те не са текущи изчакващи изпълнения.",
+      "attention": "Изисква внимание",
+      "pastScheduled": "След планирания час",
+      "pastScheduledDays": "Не е стартирано · {count, plural, one {# ден след планирания час} other {# дни след планирания час}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Планирано",
+        "description": "AI измерването изчаква старт."
+      },
+      "running": {
+        "label": "Изпълнява се",
+        "description": "Извадките от AI измерването се обработват."
+      },
+      "completed": {
+        "label": "Завършено",
+        "description": "AI измерването завърши."
+      },
+      "partial": {
+        "label": "Частично",
+        "description": "Само част от AI измерването завърши успешно."
+      },
+      "blocked": {
+        "label": "Блокирано",
+        "description": "AI измерването не можа да продължи."
+      },
+      "failed": {
+        "label": "Неуспешно",
+        "description": "AI измерването е неуспешно."
+      },
+      "cancelled": {
+        "label": "Отменено",
+        "description": "AI измерването беше отменено."
+      },
+      "skipped": {
+        "label": "Пропуснато",
+        "description": "AI измерването беше пропуснато. Проверете причината."
+      },
+      "cost_limit_exceeded": {
+        "label": "Превишен лимит на разхода",
+        "description": "AI измерването беше пропуснато, защото лимитът на разхода беше превишен."
+      },
+      "status_unavailable": {
+        "label": "Статусът не е наличен",
+        "description": "Неуспешно определяне на състоянието на AI измерването."
+      }
+    },
+    "aiResults": {
+      "title": "Резултати от Prompt Tracker",
+      "back": "Назад към „Изпълнения“",
+      "next": "Следващи извадки",
+      "empty": "Няма запазени извадки за това изпълнение.",
+      "answer": "Запазен отговор",
+      "citations": "Цитирани страници",
+      "observed": "Отчетено на",
+      "model": "Модел",
+      "measurement": "Измерване",
+      "measurements": {
+        "answer_present": "Наличен отговор",
+        "aio_not_present": "Без AI Overview",
+        "partial": "Частичен резултат",
+        "unavailable": "Неналично",
+        "failed": "Неуспешно",
+        "unknown": "Неизвестно"
+      }
+    },
+    "summary": {
+      "title": "Обобщение на проверката",
+      "withdrawn": "Това обобщение е оттеглено.",
+      "down": "Спад",
+      "up": "Ръст",
+      "failed": "Неуспешно",
+      "under_review": "В процес на преглед",
+      "quiet": "Без промяна / нови",
+      "unavailable": "Неналична проверка",
+      "openRuns": "Отворете в „Изпълнения“",
+      "thresholds": "Топ {topN}; промяна с {positionMove}+ позиции",
+      "version": "Версия на обобщението: {version}",
+      "keyword": "Ключова дума",
+      "market": "Пазар",
+      "positions": "Предишна → текуща",
+      "incident": "{count, plural, one {# свързан инцидент} other {# свързани инцидента}}",
+      "run": "Изпълнение {run}",
+      "classification": "Класификация към момента на прочитане: {classification}",
+      "noResult": "Няма резултат"
+    }
+  }
+}

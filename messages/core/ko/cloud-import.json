@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "셀프 호스팅 인스턴스가 이 호스팅 프로젝트로 데이터를 전송할 수 있도록 일회용 마이그레이션 토큰을 만드세요.",
+      "cloudLayoutDescription": "Cloud: 프로젝트의 설정 및 가져오기 작업을 집중해서 처리해요.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "인스턴스 가져오기",
+      "instanceDescription": "다른 bisibility 인스턴스가 이 프로젝트로 데이터를 전송할 수 있도록 일회용 마이그레이션 토큰을 만드세요.",
+      "instanceTitle": "다른 인스턴스에서 가져오기"
+    },
+    "screen": {
+      "backToSetup": "설정으로 돌아가기",
+      "cloudSubtitle": "셀프 호스팅 인스턴스가 이 프로젝트로 데이터를 전송할 수 있도록 일회용 토큰을 만드세요.",
+      "cloudTitle": "셀프 호스팅에서 가져오기",
+      "instanceSubtitle": "다른 인스턴스가 이 프로젝트로 데이터를 전송할 수 있도록 일회용 토큰을 만드세요.",
+      "instanceTitle": "다른 인스턴스에서 가져오기",
+      "onboardSubtitle": "이 프로젝트가 새 호스팅 프로젝트가 돼요.",
+      "onboardTitle": "셀프 호스팅 데이터 가져오기",
+      "settings": "설정"
+    },
+    "source": {
+      "instance": "원본 인스턴스",
+      "selfHost": "셀프 호스팅 인스턴스"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "프로젝트",
+      "setupProgress": "{total, number}단계 중 {current, number}단계"
+    },
+    "token": {
+      "activeDescription": "토큰 값은 숨겨져 있어요. 복사가 필요하면 토큰을 재발급하세요.",
+      "activeTitle": "활성 토큰이 있어요",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "{source} 1곳이 내보낸 데이터를 <workspace>{project}</workspace> 프로젝트로 전송할 수 있도록 승인해요.",
+      "copy": "{label} 복사",
+      "createdBy": "생성자: {email}",
+      "createdTitle": "토큰 생성됨",
+      "create": "마이그레이션 토큰 만들기",
+      "creating": "토큰 생성 중",
+      "defaultSource": "셀프 호스팅 인스턴스",
+      "destinationUrl": "대상 URL",
+      "error": {
+        "create": "토큰을 만들지 못했어요",
+        "generic": "마이그레이션 토큰 작업에 실패했어요. 다시 시도하세요.",
+        "notActive": "이 마이그레이션 토큰은 더 이상 활성 상태가 아니에요. 계속하려면 새 토큰을 만드세요.",
+        "rateLimited": "마이그레이션 토큰 요청이 너무 많아요. 잠시 후 다시 시도하세요.",
+        "regenerate": "토큰을 재발급하지 못했어요",
+        "revoke": "토큰을 폐기하지 못했어요",
+        "tokenUsed": "이 마이그레이션 토큰은 이미 사용되었어요. 계속하려면 새 토큰을 만드세요.",
+        "writeLocked": "이 프로젝트가 읽기 전용 상태일 때는 마이그레이션 토큰을 제어할 수 없어요. 먼저 마이그레이션 설정으로 돌아가 마이그레이션을 완료하거나 취소하세요."
+      },
+      "expires": "만료",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {지금 만료됨} other {#분 후 만료}}",
+      "header": "마이그레이션 토큰",
+      "noneDescription": "가져오기를 시작하려면 토큰을 만드세요. 토큰은 한 번만 표시되고 60분 후 만료되며, 가져오기가 완료되면 소진돼요.",
+      "noneTitle": "활성 토큰 없음",
+      "noTokenIssued": "토큰이 발급되지 않았고 노출된 정보도 없어요.",
+      "readOnlyRole": "마이그레이션 제어는 프로젝트 관리자와 소유자만 사용할 수 있어요.",
+      "regenerating": "토큰 재발급 중",
+      "remaining": "{count, plural, =0 {지금 만료} other {#분 남음}}",
+      "reusable": "재사용 가능",
+      "reusableDetails": "재사용 가능",
+      "revoke": "토큰 폐기",
+      "revoking": "폐기 중",
+      "roll": "토큰 재발급",
+      "scope": "권한 범위: {scope}",
+      "scopeFull": "전체 프로젝트",
+      "scopeKeywords": "키워드",
+      "security": {
+        "cloud": "이 토큰은 이 프로젝트의 가져오기 권한만 부여하며, 프로바이더나 결제 정보에는 접근하지 않아요. 자동으로 만료되며 사용 전 언제든 폐기할 수 있어요.",
+        "instance": "이 토큰은 이 프로젝트의 가져오기 권한만 부여하며, 프로바이더 자격 증명에는 접근하지 않아요. 자동으로 만료되며 사용 전 언제든 폐기할 수 있어요."
+      },
+      "singleUse": "일회용",
+      "singleUseDetails": "일회용",
+      "scopeLabel": "권한 범위",
+      "targetProject": "대상 프로젝트",
+      "tryAgain": "다시 시도",
+      "valueHidden": "이 토큰을 지금 복사하세요. 보안을 위해 페이지를 새로고침하거나 벗어나면 다시 표시되지 않아요."
+    },
+    "reachability": {
+      "copy": "명령어 복사",
+      "destinationFollowUp": "생성된 HTTPS URL을 원본의 대상 URL로 입력하고, 전송이 끝날 때까지 명령어를 계속 실행해 두세요. <learnMore>자세히 알아보기</learnMore>.",
+      "intro": "이 주소는 현재 기기에서만 접근할 수 있어요. Quick Tunnel로 임시 공개하세요.",
+      "runningLocal": "로컬에서 실행 중인가요?",
+      "sourceFollowUp": "생성된 HTTPS URL을 여기에 붙여넣은 뒤 호환성 검사를 다시 실행하세요. <learnMore>자세히 알아보기</learnMore>.",
+      "unreachable": "이 인스턴스에서 대상에 접근할 수 없다면 임시 Cloudflare Tunnel을 사용하거나 ZIP 패키지를 대신 가져오세요."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "전송이 완료되었어요. {visibility, select, none {} other {{visibility} }}조회를 재개하려면 프로바이더를 다시 연결하세요.",
+        "imported": "가져온 항목: {items}. {visibility, select, none {} other {{visibility} }}조회를 재개하려면 프로바이더를 다시 연결하세요.",
+        "importedWithSkipped": "가져온 항목: {items}. 건너뛴 항목: {skipped}. {visibility, select, none {} other {{visibility} }}조회를 재개하려면 프로바이더를 다시 연결하세요.",
+        "visibilityNote": "{count, plural, other {받은 이력 중 조회 범위를 알 수 없는 항목이 #건 있어요.}} 조회 범위를 알 수 없는 결과는 가시성 업데이트에 반영하지 않아요. 해당 키워드는 전체 커버리지 집계에는 계속 포함돼요."
+      },
+      "counts": {
+        "alertRules": "{count, plural, other {알럿 규칙 #개}}",
+        "alertRulesSkipped": "{count, plural, other {알럿 규칙 #개}}",
+        "competitors": "{count, plural, other {경쟁사 #개}}",
+        "competitorsSkipped": "{count, plural, other {경쟁사 #개}}",
+        "history": "{count, plural, other {이력 행 #건}}",
+        "historySkipped": "{count, plural, other {이력 행 #건}}",
+        "historyUnknownDepth": "{count, plural, other {받은 이력 중 조회 범위를 알 수 없는 항목 #건}}",
+        "keywords": "{count, plural, other {키워드 #개}}",
+        "keywordsCreated": "{count, plural, other {새 키워드 #개}}",
+        "keywordsSkipped": "{count, plural, other {키워드 #개}}",
+        "notificationPreferences": "{count, plural, other {알림 설정 #개}}",
+        "notificationPreferencesSkipped": "{count, plural, other {알림 설정 #개}}",
+        "savedViews": "{count, plural, other {저장된 보기 #개}}",
+        "savedViewsSkipped": "{count, plural, other {저장된 보기 #개}}",
+        "unknown": "{key} {count, number}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, other {가져온 알럿 규칙 #개}}",
+        "alertRulesSkipped": "{count, plural, other {건너뛴 알럿 규칙 #개}}",
+        "competitors": "{count, plural, other {가져온 경쟁사 #개}}",
+        "competitorsSkipped": "{count, plural, other {건너뛴 경쟁사 #개}}",
+        "history": "{count, plural, other {가져온 이력 행 #건}}",
+        "historySkipped": "{count, plural, other {건너뛴 이력 행 #건}}",
+        "historyUnknownDepth": "{count, plural, other {받은 이력 중 조회 범위를 알 수 없는 항목 #건}}",
+        "keywords": "{count, plural, other {가져온 키워드 #개}}",
+        "keywordsCreated": "{count, plural, other {새로 생성된 키워드 #개}}",
+        "keywordsSkipped": "{count, plural, other {건너뛴 키워드 #개}}",
+        "notificationPreferences": "{count, plural, other {가져온 알림 설정 #개}}",
+        "notificationPreferencesSkipped": "{count, plural, other {건너뛴 알림 설정 #개}}",
+        "savedViews": "{count, plural, other {가져온 저장된 보기 #개}}",
+        "savedViewsSkipped": "{count, plural, other {건너뛴 저장된 보기 #개}}",
+        "unknown": "{key} {count, number}"
+      },
+      "downloadErrorLog": "오류 로그 다운로드",
+      "failed": {
+        "fallback": "가져오기를 완료하지 못했어요. 새 토큰을 생성하고 다시 전송하세요.",
+        "followUp": "이미 가져온 데이터는 이 프로젝트에 그대로 유지돼요.",
+        "stopped": "{progress, number}%에서 전송이 중단되었어요.",
+        "timedOut": "가져오기 시간이 초과되었어요. 새 토큰을 생성하고 다시 전송하세요."
+      },
+      "importingDescription": "키워드, 순위 이력, 태그, 알럿 규칙을 이 프로젝트로 전송하고 있어요.",
+      "importingPill": "전송 중",
+      "importingTitle": "전송 진행 중",
+      "importJob": "가져오기 작업",
+      "newToken": "새 토큰",
+      "notesPill": "참고",
+      "notesTitle": "참고 사항과 함께 복원됨",
+      "openProject": "프로젝트 열기",
+      "pending": "대기 중",
+      "readyDescription": "전송을 시작하려면 원본 인스턴스에 일회용 토큰을 공유하세요.",
+      "readyPill": "준비됨",
+      "readyTitle": "수신 준비 완료",
+      "receivingDescription": "{source}에서 내보내기 패키지를 수신하고 있어요.",
+      "receivingPill": "수신 중",
+      "receivingTitle": "패키지 수신 중",
+      "retryFromSource": "그런 다음 원본에서 다시 전송하세요.",
+      "successPill": "완료",
+      "successTitle": "전송 완료",
+      "failedPill": "실패",
+      "failedTitle": "전송 실패"
+    }
+  }
+}

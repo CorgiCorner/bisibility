@@ -673,6 +673,7 @@ model Project {
   modelPlaygroundPresets ModelPlaygroundPreset[]
   seoChallenges ProjectSeoChallenge[]
   providerResponseCaptures ProviderResponseCapture[]
+  providerLookupCacheEntries ProviderLookupCache[]
   domainVerifications ProjectDomainVerification[]
   providerComparisonPreviews ProviderComparisonPreview[]
   providerComparisonRuns ProviderComparisonRun[]
@@ -734,6 +735,8 @@ model Project {
   checkSchedules                   CheckSchedule[]
   backlinkSnapshots                BacklinkSnapshot[]
   domainOverviewSnapshots          DomainOverviewSnapshot[]
+  overviewSchedule                 ProjectOverviewSchedule?
+  overviewMetricPoints             ProjectOverviewMetricPoint[]
   keywordResearchSnapshots         KeywordResearchSnapshot[]
   researchHistoryPins              ResearchHistoryPin[]
   context                          ProjectContext?

@@ -34,6 +34,29 @@ function lookupFailure(error: unknown) {
   return error instanceof ProviderLookupSignal ? error.outcome : null;
 }
 
+function paymentItems(
+  scope: "site" | "page",
+  resultLimit: number,
+  freeUntil: string | undefined,
+  costs: { history: number; rows: number; summary: number } | null,
+) {
+  const cached = costs === null || Boolean(freeUntil);
+  return [
+    { key: "summary" as const, costCents: costs?.summary ?? 0, quantity: 1, cached, freeUntil },
+    ...(scope === "site"
+      ? [
+          {
+            key: "history" as const,
+            costCents: costs?.history ?? 0,
+            quantity: BACKLINK_HISTORY_MONTHS,
+            cached,
+          },
+        ]
+      : []),
+    { key: "rows" as const, costCents: costs?.rows ?? 0, quantity: resultLimit, cached },
+  ];
+}
+
 function normalizedInput(options: AnalyzeBacklinksOptions) {
   const normalized = normalizeBacklinksTarget(options.target, options.targetScope);
   return {
@@ -107,26 +130,7 @@ async function analyzeBacklinksImpl(
                 project,
                 source,
                 [input, options.fresh ?? false],
-                [
-                  {
-                    key: "summary",
-                    costCents: 0,
-                    quantity: 1,
-                    cached: true,
-                    freeUntil: cached.expiresAt.toISOString(),
-                  },
-                  ...(input.scope === "site"
-                    ? [
-                        {
-                          key: "history",
-                          costCents: 0,
-                          quantity: BACKLINK_HISTORY_MONTHS,
-                          cached: true,
-                        },
-                      ]
-                    : []),
-                  { key: "rows", costCents: 0, quantity: input.resultLimit, cached: true },
-                ],
+                paymentItems(input.scope, input.resultLimit, cached.expiresAt.toISOString(), null),
               );
               return {
                 ...snapshotEnvelope(cached, { cached: true, costCents: 0, now }),
@@ -151,31 +155,12 @@ async function analyzeBacklinksImpl(
           project,
           source,
           [input, options.fresh ?? false],
-          [
-            {
-              key: "summary",
-              costCents: estimate.summary,
-              quantity: 1,
-              cached: Boolean(cachedSnapshot),
-              freeUntil: cachedSnapshot?.expiresAt.toISOString(),
-            },
-            ...(input.scope === "site"
-              ? [
-                  {
-                    key: "history",
-                    costCents: estimate.history,
-                    quantity: BACKLINK_HISTORY_MONTHS,
-                    cached: Boolean(cachedSnapshot),
-                  },
-                ]
-              : []),
-            {
-              key: "rows",
-              costCents: estimate.rows,
-              quantity: input.resultLimit,
-              cached: Boolean(cachedSnapshot),
-            },
-          ],
+          paymentItems(
+            input.scope,
+            input.resultLimit,
+            cachedSnapshot?.expiresAt.toISOString(),
+            estimate,
+          ),
         );
         if (options.estimateOnly) {
           return {
@@ -206,6 +191,18 @@ async function analyzeBacklinksImpl(
           const lookup = await withBacklinksCache({
             fresh: options.fresh,
             key,
+            read: async () => {
+              const found = await findBacklinksSnapshot({
+                ...input,
+                minRows: input.resultLimit,
+                now: new Date(),
+                projectId: project.id,
+                provider: source.provider.id,
+              });
+              return found
+                ? snapshotEnvelope(found, { cached: true, costCents: 0, now: new Date() })
+                : null;
+            },
             load: async () => {
               assertBacklinksMaxCost(estimate.total, options.maxCostCents);
               const result = await fetchBacklinksAnalysis({

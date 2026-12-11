@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanály",
+      "description": "Kam sa upozornenie pošle, keď sa spustí. Podmienky upozornení nastavuješ na obrazovke „Upozornenia“.",
+      "eventsAndChannels": "Udalosti a kanály",
+      "event": "Udalosť",
+      "inApp": "V aplikácii",
+      "email": "E-mail",
+      "alertFired": "Spustenie upozornenia",
+      "checkComplete": "Oznámenia z kontrol",
+      "importFinished": "Dokončenie importu",
+      "invite": "Pozvánka",
+      "weeklyReport": "Týždenný report",
+      "unavailable": "{label} nie je k dispozícii",
+      "unavailableHelp": "Pomlčka znamená, že pre danú udalosť kanál neexistuje - týždenný report je e-mail a posiela sa vždy raz za týždeň. E-maily s pozvánkou sú transakčné a posielajú sa pozvanému; tieto predvoľby ich neovplyvňujú.",
+      "saveError": "Stav uloženia sa nepodarilo potvrdiť. Zobrazujú sa uložené predvoľby.",
+      "providerIncident": "Incidenty poskytovateľov"
+    },
+    "delivery": {
+      "title": "Doručovacia adresa",
+      "description": "Adresa, na ktorú prichádzajú e-maily s oznámeniami.",
+      "manageEmail": "Spravovať e-mail",
+      "deliveredTo": "Oznámenia sa doručujú na <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Oznámenia z kontrol",
+      "modes": {
+        "all": "Všetky",
+        "important": "Dôležité",
+        "none": "Žiadne"
+      },
+      "descriptions": {
+        "all": "Manuálne súhrny a každé naplánované okno kontroly.",
+        "important": "Manuálne súhrny, významné zmeny a zlyhania.",
+        "none": "Žiadne súhrny kontrol. Incidenty poskytovateľov majú samostatný prepínač."
+      },
+      "checkNotificationTopN": "Vstup do Top-N alebo výstup z neho",
+      "checkNotificationPositionMove": "Minimálny posun pozície",
+      "thresholdError": "Zadaj celé číslo od 1 do 100.",
+      "significantChange": "Významná zmena",
+      "positions": "pozícií",
+      "optionDescriptions": {
+        "all": "Súhrn každej kontroly",
+        "important": "Významné zmeny a zlyhania",
+        "none": "Súhrny kontrol vypnuté"
+      }
+    }
+  }
+}

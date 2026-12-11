@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Aplicar tag",
+      "choose": "Tag",
+      "check": "Verificar Core Web Vitals",
+      "clear": "Limpar",
+      "remove": "Remover tag",
+      "selected": "{count, plural, one {# selecionada} many {# selecionadas} other {# selecionadas}}"
+    },
+    "byTag": {
+      "addToPages": "Adicionar às páginas",
+      "cancel": "Cancelar",
+      "columns": {
+        "actions": "Ações",
+        "existing": "Existentes",
+        "keywords": "Palavras-chave",
+        "new": "Novas",
+        "removed": "Removidas",
+        "pages": "Páginas",
+        "rule": "Regra",
+        "tag": "Tag",
+        "type": "Tipo"
+      },
+      "edit": "Editar regra",
+      "empty": "Ainda não há tags nas páginas.",
+      "hide": "Ocultar",
+      "keywordOnly": "{count, plural, one {Mais # tag está só em palavras-chave: {names}} many {Mais # tags estão só em palavras-chave: {names}} other {Mais # tags estão só em palavras-chave: {names}}}",
+      "kind": {
+        "manual": "Manual",
+        "path_pattern": "Padrão de caminho",
+        "sitemap": "Sitemap",
+        "url_list": "Lista de URLs"
+      },
+      "lead": "Um conjunto de tags para o projeto inteiro: a mesma tag pode estar em páginas e em palavras-chave.",
+      "manage": "Gerenciar tags em Configurações",
+      "remove": "Remover das páginas",
+      "removeBody": "A tag continua nas palavras-chave. Os vínculos com as páginas e a regra da página são removidos.",
+      "removeConfirm": "Remover das páginas",
+      "removeTitle": "Remover {name} das páginas",
+      "ruleHand": "adicionada manualmente",
+      "ruleUrls": "{count, plural, one {# URL} many {# URLs} other {# URLs}}",
+      "show": "Mostrar",
+      "tableLabel": "Tags nas páginas"
+    },
+    "columns": {
+      "aiCitations": "Citações de IA",
+      "clicks": "Cliques",
+      "conversions": "Conv.",
+      "conversionsConnect": "Conectar analytics",
+      "conversionsEmpty": "Nenhuma conversão desta página no período.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Impr.",
+      "index": "Indexação",
+      "keywords": "Palavras-chave",
+      "openUrl": "Abrir {path}",
+      "page": "Página",
+      "position": "Pos.",
+      "sessions": "Sessões",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tags",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Adicionar uma nota",
+      "annotationLabel": "Momento da mudança",
+      "annotationOption": "Anotação · {date} · {title}",
+      "caveat": "Isso indica uma direção, não uma prova. Outros eventos, como atualizações do Google, afetam os dois grupos. Veja os marcadores G.",
+      "changed": "Alteradas",
+      "chartLabel": "Variação indexada",
+      "chooseAnnotation": "Escolher uma anotação",
+      "dayOf": "Dia {day, number} de 28. Variação percentual de {metric} comparada com {day, plural, one {o dia anterior} many {os # dias anteriores} other {os # dias anteriores}} à mudança.",
+      "differenceLabel": "Diferença",
+      "emptyAnnotations": "Ainda sem anotações.",
+      "emptyAnnotationsAction": "Adicionar uma nota",
+      "emptyOverlap": "Estas tags cobrem as mesmas páginas, então não há grupo inalterado.",
+      "emptyTags": "Ainda sem tags de página.",
+      "emptyTagsAction": "Aplicar tags",
+      "finished": "Concluído",
+      "forecastLabel": "Esperado até agora",
+      "forecastUnavailable": "Previsão indisponível nesta versão",
+      "groupDetail": "{count, plural, one {# página} many {# páginas} other {# páginas}}, {metric} vs antes",
+      "madeToday": "A mudança foi feita hoje. Os resultados começam amanhã.",
+      "metric": {
+        "clicks": "Cliques",
+        "impressions": "Impressões",
+        "sessions": "Sessões"
+      },
+      "metricLabel": "Métrica",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Monitorando",
+      "notEnough": "Dados insuficientes",
+      "notEnoughClicks": "Dados insuficientes para cliques, tente impressões",
+      "overlap": "{count, plural, one {# página está nas duas tags e fica de fora dos dois grupos.} many {# páginas estão nas duas tags e ficam de fora dos dois grupos.} other {# páginas estão nas duas tags e ficam de fora dos dois grupos.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} pts vs páginas inalteradas} negative {{points, number} pts vs páginas inalteradas} other {0 pts vs páginas inalteradas}}",
+      "seriesChanged": "Páginas alteradas",
+      "seriesUnchanged": "Páginas inalteradas",
+      "source": {
+        "analytics": "analytics principal",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tag: {name} · {pages, plural, one {# página} many {# páginas} other {# páginas}}",
+      "unchanged": "Inalteradas",
+      "unconnected": "Conecte {source} para usar esta métrica",
+      "waiting": "Aguardando"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# página verificada} many {# páginas verificadas} other {# páginas verificadas}}.",
+      "error": {
+        "invalid_key": "A chave de API do PageSpeed Insights foi rejeitada.",
+        "no_sample": "Selecione páginas que pertençam a este projeto.",
+        "not_connected": "Conecte o PageSpeed Insights antes de verificar.",
+        "quota": "A cota do PageSpeed Insights foi atingida. Tente novamente mais tarde."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Precisa melhorar",
+      "none": "-",
+      "pass": "Aprovado",
+      "poor": "Ruim",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Dados de campo de usuários reais",
+        "lab": "Estimativa de laboratório",
+        "origin": "Dados de campo no nível da origem"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Páginas adicionadas depois entram automaticamente",
+      "cancel": "Cancelar",
+      "errors": {
+        "exclude_invalid": "Informe um padrão de exclusão que comece com /.",
+        "invalid_url": "Informe um caminho ou uma URL deste site.",
+        "must_start_with_slash": "O padrão deve começar com /.",
+        "required": "Informe um padrão.",
+        "sitemap_required": "Escolha um sitemap.",
+        "tag_required": "Informe um nome de tag.",
+        "too_long": "Esse padrão é longo demais.",
+        "too_many_urls": "Uma regra pode listar no máximo 2.000 URLs.",
+        "too_many_wildcards": "Um padrão pode usar no máximo 16 curingas."
+      },
+      "exclude": "Exclusões",
+      "excludeAdd": "Adicionar",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Remover {pattern}",
+      "handNote": "Nenhuma regra corresponde a páginas. Adicione esta tag às páginas manualmente.",
+      "keywordHint": "{name} já está em {count, plural, one {# palavra-chave} many {# palavras-chave} other {# palavras-chave}}",
+      "pattern": "Padrão",
+      "patternHint": "'{slug}' = um segmento de caminho. * = qualquer coisa.",
+      "preview": "Corresponde a {count, plural, one {# página} many {# páginas} other {# páginas}}",
+      "previewFailed": "Não foi possível carregar a prévia.",
+      "previewMore": "e mais {count, number}",
+      "rule": "Regra",
+      "save": "Salvar tag",
+      "saveFailed": "Não foi possível salvar a tag.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Escolher um sitemap",
+      "sitemapEmpty": "Ainda não há URL de sitemap conhecida.",
+      "tag": "Tag",
+      "tagHint": "Escolha uma tag existente ou digite uma nova.",
+      "tagKeywords": "Também marcar palavras-chave que apontam para estas páginas",
+      "titleEdit": "Editar {name}",
+      "titleNew": "Nova tag",
+      "urls": "Lista de URLs",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Uma página aparece aqui quando uma fonte encontra a URL dela. Estas fontes podem alimentar a lista.",
+      "filtered": "Nenhuma página corresponde a estes filtros.",
+      "title": "Ainda sem páginas"
+    },
+    "existing": {
+      "allTags": "Todas as tags",
+      "columns": {
+        "existing": "Existentes",
+        "existingMetric": "Existentes · {metric}",
+        "fresh": "Novas",
+        "freshMetric": "Novas · {metric}",
+        "share": "Parcela das novas",
+        "tag": "Tag"
+      },
+      "disabled": "Sem conexão com {source}",
+      "disabledConversions": "Conecte o analytics para ver as conversões no gráfico",
+      "emptyBody": "Um snapshot reúne a data e a lista de URLs que existiam naquele dia. As métricas continuam vinculadas às respectivas fontes. Assim, você pode separar os dados de qualquer métrica entre as páginas que já existiam na data do snapshot e as que foram adicionadas depois.",
+      "emptyTitle": "Ainda sem snapshot de páginas",
+      "metric": {
+        "ai_cites": "Citações de IA",
+        "clicks": "Cliques",
+        "conversions": "Conversões",
+        "option": "{metric} · {source}",
+        "sessions": "Sessões"
+      },
+      "metricLabel": "Métrica",
+      "noSource": "Conecte o Search Console, o analytics ou a visibilidade de IA para comparar páginas que existiam no dia do snapshot com páginas adicionadas depois.",
+      "rolling": "As sessões usam a janela móvel dos últimos 28 dias, não um total diário.",
+      "series": {
+        "existing": "Páginas existentes",
+        "fresh": "Páginas novas",
+        "removed": "Páginas removidas"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Últimos 28 dias",
+        "since": "Desde o snapshot"
+      },
+      "spanLabel": "Período",
+      "summaryExisting": "Páginas existentes {total, number} · {pages, number} de {snapshot, plural, one {# página} many {# páginas} other {# páginas}}",
+      "summaryFresh": "Páginas novas: {total, number} · {pages, plural, one {# página adicionada} many {# páginas adicionadas} other {# páginas adicionadas}} depois do snapshot",
+      "summaryRemoved": "Removidas {total, number} · {pages, plural, one {# página saiu} many {# páginas saíram} other {# páginas saíram}} do sitemap",
+      "tableLabel": "Páginas existentes e novas por tag",
+      "title": "Soma de {metric} desde o snapshot"
+    },
+    "filters": {
+      "any": "Qualquer",
+      "clear": "Limpar filtros",
+      "index": "Indexação",
+      "label": "Filtros",
+      "sitemap": "Sitemap",
+      "source": "Fonte",
+      "title": "Filtros",
+      "coverage": "Estado de cobertura",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Não verificada",
+        "needs_work": "Precisa melhorar",
+        "pass": "Aprovado",
+        "poor": "Ruim"
+      },
+      "clearCoverage": "Limpar estado de cobertura {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexada",
+      "inspection_failed": "Falha na inspeção",
+      "not_checked": "Não verificada",
+      "not_indexed": "Não indexada"
+    },
+    "columnNotConnected": "Sem conexão com {source}",
+    "keywordsLink": "Palavras-chave de {path}",
+    "loadFailed": "Não foi possível carregar a lista de páginas.",
+    "missing": "Sem dados de {source} para esta página.",
+    "paste": {
+      "added": "{count, plural, one {# adicionada} many {# adicionadas} other {# adicionadas}}",
+      "cancel": "Cancelar",
+      "description": "Uma URL ou um caminho por linha, até 500 linhas.",
+      "existing": "{count, plural, one {# já listada} many {# já listadas} other {# já listadas}}",
+      "label": "URLs",
+      "line": "Linha {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Linhas rejeitadas",
+      "submit": "Adicionar páginas",
+      "title": "Colar URLs"
+    },
+    "plausibleWindow": "O Plausible mantém uma janela móvel de 28 dias.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Esta URL é de outro site.",
+      "invalid": "Informe uma URL ou um caminho deste site.",
+      "missingDomain": "Este projeto não tem domínio de site.",
+      "tooMany": "Só é possível adicionar 50.000 URLs em uma atualização.",
+      "tooManyLines": "Cole no máximo 500 linhas."
+    },
+    "refresh": {
+      "done": "Páginas atualizadas ({count, number}).",
+      "failed": "Não foi possível atualizar as páginas."
+    },
+    "search": {
+      "label": "Pesquisar por caminho",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Todas",
+      "inSnapshot": "No snapshot",
+      "listed": "No sitemap",
+      "new": "Novas",
+      "notListed": "Fora do sitemap",
+      "removed": "Removidas"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# página} many {# páginas} other {# páginas}}",
+      "bannerRegistry": "Este projeto não tinha sitemap, então o snapshot lista todas as páginas do registro. As métricas não são copiadas. Cada fonte mantém o próprio histórico diário.",
+      "bannerSitemap": "As métricas não são copiadas. Cada fonte mantém o próprio histórico diário, então qualquer métrica pode ser dividida entre páginas que existiam neste dia e páginas adicionadas depois.",
+      "bannerTitle": "Instantâneo de {label} · {date}",
+      "button": "Salvar snapshot de páginas",
+      "cancel": "Cancelar",
+      "confirmBody": "O novo snapshot passa a ser a referência de comparação. O atual é arquivado, não excluído.",
+      "confirmTitle": "Salvar um novo snapshot de páginas?",
+      "dateLabel": "Linha de base {date}",
+      "failed": "Não foi possível salvar o snapshot.",
+      "openAnnotations": "Abrir em Anotações",
+      "replace": "Salvar novo snapshot",
+      "taken": "Instantâneo de páginas salvo ({count, plural, one {# página} many {# páginas} other {# páginas}}).",
+      "results": "Ver resultados desde este snapshot"
+    },
+    "status": {
+      "gone": "Ausente · Dia {day, number}",
+      "in_snapshot": "No snapshot",
+      "new": "Nova · Dia {day, number}",
+      "redirected": "Redirecionada · Dia {day, number}",
+      "removed": "Removida · Dia {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Listada",
+      "notListed": "Não listada",
+      "notChecked": "Sitemap não verificado",
+      "notCheckedCell": "Não verificada",
+      "notCheckedHint": "Disponível depois que o monitor de sitemap ler o sitemap do projeto.",
+      "lastRead": "Última leitura bem-sucedida: {date} UTC",
+      "freshnessHint": "A verificação de presença no sitemap usa leituras bem-sucedidas das últimas 48 horas. Páginas detectadas pela primeira vez após uma leitura continuam como não verificadas até que todos os sitemaps sejam lidos novamente.",
+      "absenceNotChecked": "Fora do sitemap: não verificada"
+    },
+    "sourceKind": {
+      "ai_citation": "Citações de IA",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversões",
+      "manual": "Manual",
+      "page_indexing": "Indexação",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Adicionar fonte",
+      "connect": "Conectar",
+      "hint": "Fonte principal de Sessões e Conv. Clique para alterar.",
+      "label": "Colunas de",
+      "paste": "Colar URLs",
+      "refresh": "Atualizar agora",
+      "refreshing": "Atualizando",
+      "state": {
+        "beta": "Beta",
+        "connected": "Conectado",
+        "not_connected": "Não conectado"
+      }
+    },
+    "tableLabel": "Páginas do projeto",
+    "tabs": {
+      "all": "Todas as páginas",
+      "byTag": "Por tag",
+      "compare": "Comparar",
+      "existingVsNew": "Existentes vs novas",
+      "navigation": "Visualizações de páginas"
+    },
+    "tags": {
+      "all": "Todas as tags",
+      "new": "Nova tag"
+    },
+    "export": {
+      "csv": "Exportar CSV",
+      "hint": "Exporta todas as linhas correspondentes e as colunas visíveis, até 5.000 linhas. As tags usam espaço, barra vertical e espaço como separador ( | ).",
+      "empty": "Nenhuma página correspondente para exportar.",
+      "tooLarge": "Esta visualização tem mais de {count, number} páginas. Refine a pesquisa ou os filtros e exporte novamente. Nenhum arquivo foi baixado.",
+      "failed": "Não foi possível exportar as páginas. Tente novamente."
+    }
+  }
+}

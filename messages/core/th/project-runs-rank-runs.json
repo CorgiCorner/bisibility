@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "ทุกรอบ",
+      "alphabeticalByKeyword": "เรียงตามตัวอักษรของคีย์เวิร์ด",
+      "alphabetical": "ตามตัวอักษร",
+      "allTargets": "ทั้งหมด",
+      "api": "API",
+      "archived": "เก็บถาวรแล้ว",
+      "cancel": "ยกเลิก",
+      "cancelling": "กำลังยกเลิก",
+      "cancelRun": "ยกเลิกรอบการตรวจสอบ",
+      "copyParentRunId": "คัดลอก ID รอบการตรวจสอบหลัก",
+      "copyRunId": "คัดลอก ID รอบ {id}",
+      "cost": "ค่าใช้จ่าย",
+      "duration": "ระยะเวลา",
+      "emptyDescription": "รอบการตรวจสอบจะแสดงที่นี่เมื่อเริ่มทำงาน ไม่ว่าจะด้วยตนเอง จากกำหนดเวลา หรือผ่าน API",
+      "emptyTitle": "ยังไม่มีรอบการตรวจสอบ",
+      "firstCheck": "ตรวจสอบครั้งแรก {relative}",
+      "firstCheckIn": "ตรวจสอบครั้งแรกใน",
+      "filterTargets": "กรองเป้าหมาย",
+      "from": "จาก",
+      "history": "ประวัติ",
+      "inProgress": "กำลังดำเนินการ",
+      "keepRun": "คงรอบไว้",
+      "keyword": "คีย์เวิร์ด",
+      "launchedBy": "เริ่มโดย",
+      "loadMore": "โหลดเพิ่ม",
+      "loadTwentyMore": "โหลดเพิ่ม 20 รายการ",
+      "loadingTargets": "โหลดเป้าหมายเพิ่มไม่สำเร็จ ลองอีกครั้ง",
+      "manualRun": "รันด้วยตนเอง",
+      "manageSchedules": "จัดการกำหนดเวลา",
+      "newRunsWhileReading": "{count, plural, other {มีรอบการตรวจสอบเริ่มทำงาน # รอบขณะที่คุณกำลังดูอยู่}}",
+      "newestFirst": "ใหม่สุดก่อน",
+      "newestFirstActive": "ใหม่สุดก่อนขณะที่รอบนี้ทำงานอยู่",
+      "nextCheck": "ตรวจสอบครั้งถัดไป {relative}",
+      "nextSevenDays": "7 วันข้างหน้า · ใกล้ที่สุดก่อน",
+      "noScheduledRuns": "ไม่มีรอบการตรวจสอบที่ถึงกำหนดใน 7 วันข้างหน้า",
+      "notStarted": "ยังไม่เริ่ม",
+      "nothingBilled": "ไม่มีการเรียกเก็บเงิน",
+      "nothingSent": "ไม่มีการส่งอะไรออกไป",
+      "planned": "วางแผนไว้",
+      "plannedRun": "รอบที่วางแผนไว้",
+      "plannedRunCount": "{count, plural, other {# รอบที่วางแผนไว้}}",
+      "progress": "ความคืบหน้า",
+      "progressAria": "ความคืบหน้าของรอบ: {progress}",
+      "provider": "ผู้ให้บริการ",
+      "aTeamMember": "สมาชิกในทีม",
+      "durationMinutes": "{count, plural, other {# นาที}}",
+      "durationSeconds": "{count, plural, other {# วินาที}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} วินาที} other {{minutes, number} นาที {seconds, number} วินาที}}} other {# ชม. {minutes, number} นาที {seconds, number} วินาที}}",
+      "keywordsAndTargets": "{keywords, plural, other {# คีย์เวิร์ด}} · {targets, plural, other {# เป้าหมาย}}",
+      "keywordsSlashTargets": "{keywords, plural, other {# คีย์เวิร์ด}} / {targets, plural, other {# เป้าหมาย}}",
+      "relative": {
+        "days": "ใน {count, number} วัน",
+        "dueNow": "ถึงกำหนดแล้ว",
+        "hours": "ใน {count, number} ชม.",
+        "minutes": "ใน {count, number} นาที",
+        "notScheduled": "ไม่ได้กำหนดเวลา",
+        "shortDays": "{count, number} วัน",
+        "shortHours": "{count, number} ชม.",
+        "shortMinutes": "{count, number} นาที"
+      },
+      "selectionKinds": {
+        "all": "คีย์เวิร์ดที่ติดตามทั้งหมด",
+        "filter": "คีย์เวิร์ดที่กรองแล้ว",
+        "legacy_schedule": "คีย์เวิร์ดตามกำหนดเวลา",
+        "rerun": "รายการที่เลือกสำหรับรันซ้ำ",
+        "retry_failed": "เป้าหมายที่ล้มเหลว",
+        "scheduled_due": "รายการในกำหนดเวลาที่ถึงรอบตรวจสอบ",
+        "selected": "คีย์เวิร์ดที่เลือก",
+        "single": "1 คีย์เวิร์ด"
+      },
+      "remaining": "คงเหลือ",
+      "retry": "ลองอีกครั้ง",
+      "retryDeferred": "ตรวจสอบเป้าหมายซ้ำ {count, number} {count, plural, other {รายการที่เลื่อนออกไป}}",
+      "retryFailed": "ตรวจสอบเป้าหมายซ้ำ {count, number} {count, plural, other {รายการที่ตรวจสอบไม่สำเร็จ}}",
+      "retryRun": "เริ่มรอบการตรวจสอบนี้อีกครั้ง",
+      "retryNow": "ลองอีกครั้งเลย",
+      "run": "รอบการตรวจสอบ",
+      "runCount": "{count, plural, other {# รอบ}}",
+      "runCounters": "ตัวนับของรอบ",
+      "runInProgress": "รอบที่กำลังดำเนินการ",
+      "runNotices": "การแจ้งเตือนของรอบ",
+      "runOptions": "ตัวเลือกรอบการตรวจสอบ",
+      "runScope": "ขอบเขตของรอบ",
+      "runTargetFilters": "กรองเป้าหมาย",
+      "runTargets": "เป้าหมายในรอบนี้",
+      "runs": "รอบการตรวจสอบ",
+      "runsCouldNotLoad": "โหลดรอบการตรวจสอบไม่สำเร็จ ลองอีกครั้ง",
+      "runsRefreshFailed": "รีเฟรชรอบที่เสร็จสิ้นไม่สำเร็จ ลองอีกครั้ง",
+      "scheduled": "ตามกำหนดเวลา",
+      "scheduleActor": "กำหนดเวลา",
+      "scheduledRun": "รอบตามกำหนดเวลา",
+      "selection": "ตัวเลือก",
+      "show": "แสดง",
+      "showingMore": "แสดง {count, number} รายการ - ยังมีเพิ่มเติม",
+      "skipOnce": "ข้ามหนึ่งครั้ง",
+      "skipped": "ข้ามแล้ว",
+      "startRun": "รันเลย",
+      "started": "เริ่มแล้ว",
+      "status": "สถานะ",
+      "target": "{count, plural, other {# เป้าหมาย}}",
+      "targets": "{count, plural, other {# เป้าหมาย}}",
+      "targetsInRun": "เป้าหมายในรอบนี้",
+      "unavailable": "-",
+      "unknownDate": "ไม่ทราบวันที่",
+      "updateFailed": "อัปเดตรอบการตรวจสอบไม่สำเร็จ ลองอีกครั้ง",
+      "you": "คุณ",
+      "actions": {
+        "editBudget": "แก้ไขงบประมาณ",
+        "connectionSettings": "การตั้งค่าการเชื่อมต่อ",
+        "workerStatus": "สถานะ Worker",
+        "reviewUsage": "ตรวจสอบการใช้งาน"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {ค่าใช้จ่ายที่ผู้ให้บริการรายงานเดือนนี้ (UTC): {spent} ขีดจำกัดงบประมาณรายเดือนของโปรเจกต์: {cap} } other {}}ตรวจสอบการใช้งานเพื่อดูขีดจำกัดปัจจุบันและรายการบัญชีที่ยังไม่เรียบร้อย",
+        "budgetReached": "ถึงงบประมาณแล้ว",
+        "guidance": "คำแนะนำรอบที่ถูกบล็อก",
+        "keywordArchived": "คีย์เวิร์ดถูกเก็บถาวรแล้ว",
+        "keywordArchivedDescription": "คีย์เวิร์ดนี้ถูกเก็บถาวรก่อนเริ่มการตรวจสอบ จึงหยุดก่อนที่จะมีค่าใช้จ่าย",
+        "locationLanguageUnavailable": "คู่ภาษาและตำแหน่งที่ตั้งนอกแคตตาล็อก",
+        "marketInactive": "ตลาดเป้าหมายไม่ได้ใช้งาน",
+        "marketInactiveDescription": "ตลาดเป้าหมายของคีย์เวิร์ดนี้หยุดชั่วคราว จึงหยุดการตรวจสอบก่อนที่จะมีค่าใช้จ่าย",
+        "noProvider": "ไม่มีผู้ให้บริการที่ใช้งานได้",
+        "noProviderDescription": "ตรวจสอบแหล่งข้อมูลที่เลือกในหน้า \"ผู้ให้บริการ\" เพื่อเริ่มรอบการตรวจสอบนี้",
+        "providerUnavailable": "ผู้ให้บริการไม่พร้อมใช้งาน",
+        "providerUnavailableDescription": "ขณะนี้เข้าถึงผู้ให้บริการไม่ได้ รอบนี้จะเริ่มเองเมื่อเชื่อมต่อกลับมา",
+        "targetPaused": "เป้าหมายที่หยุดชั่วคราว - จะกลับมาทำงานต่อเมื่อคุณเปิดใช้งานต่อ",
+        "waiting": "รอเริ่มต้น",
+        "waitingDescription": "ตรวจสอบสิ่งที่ทำให้รอบนี้เริ่มไม่ได้",
+        "workerCloudDescription": "ขณะนี้เข้าถึง Worker เบื้องหลังไม่ได้ รอบนี้จะเริ่มเองเมื่อเชื่อมต่อกลับมา",
+        "workerSelfHostDescription": "Worker เบื้องหลังไม่ได้ทำงานอยู่ เมื่อรีสตาร์ตแล้ว รอบการตรวจสอบนี้จะเริ่มทำงานโดยอัตโนมัติ",
+        "workerWaiting": "กำลังรอ Worker เบื้องหลัง",
+        "reviewUsage": "ตรวจสอบงบประมาณและการใช้งาน",
+        "reviewUsageDescription": "รอบนี้ถูกบล็อก ตรวจสอบการใช้งานและรายการบัญชีที่ยังไม่เรียบร้อยก่อนลองอีกครั้ง การรีเซ็ตรายเดือนอาจไม่แก้ปัญหานี้",
+        "usageUnconfirmed": "การใช้งานต้องได้รับการยืนยัน",
+        "usageUnconfirmedDescription": "การใช้งานก่อนหน้ายังไม่ได้รับการยืนยัน ตรวจสอบการใช้งานก่อนลองอีกครั้ง",
+        "planRequired": "ถูกบล็อก: ต้องมีแพ็กเกจ",
+        "verifyProvider": "ถูกบล็อก: ยืนยันผู้ให้บริการ",
+        "reason": "ถูกบล็อก: {reason}"
+      },
+      "cancelDialog": {
+        "body": "การยกเลิกมีผลกับรอบนี้เท่านั้น ไม่เปลี่ยนกำหนดเวลาและไม่ลบผลลัพธ์ที่เสร็จสิ้นแล้ว",
+        "completedKept": "เป้าหมายที่เสร็จสิ้นและผลลัพธ์ของเป้าหมายเหล่านั้นจะยังคงอยู่",
+        "outcome": "ผลของการยกเลิก",
+        "providerFinishes": "เป้าหมายที่อยู่กับผู้ให้บริการแล้วจะดำเนินการจนเสร็จและถูกเรียกเก็บเงิน",
+        "stateLine": "{count, plural, other {เป้าหมาย # รายการอาจยังอยู่กับผู้ให้บริการ}}",
+        "title": "ยกเลิกรอบนี้หรือไม่",
+        "unsentStop": "เป้าหมายที่ยังไม่ได้ส่งจะหยุดทันที"
+      },
+      "counters": {
+        "cancelledNote": "หยุดก่อนส่ง",
+        "completedNote": "การตรวจสอบที่เสร็จสิ้น",
+        "deferredNote": "ลองใหม่ในรอบถัดไป",
+        "failedNote": "ไม่ได้บันทึกอันดับ",
+        "notTerminal": "กำลังรอหรือกำลังทำงาน",
+        "skippedBeforeStart": "{count, plural, other {ข้ามก่อนเริ่ม # รายการ}}",
+        "showReviewTargets": "{count, plural, other {แสดงเป้าหมายที่ต้องตรวจสอบ # รายการ}}",
+        "unconfirmedTargets": "{count, plural, other {# เป้าหมายที่ยังไม่ได้รับการยืนยัน}}",
+        "checkedRanked": "ตรวจสอบแล้ว {checked, number} ติดอันดับ {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "ถึงงบประมาณแล้วก่อนที่จะคิดราคาการตรวจสอบนี้",
+          "label": "ถึงงบประมาณแล้ว"
+        },
+        "budget_missing": {
+          "detail": "ยังไม่ได้ตั้งงบประมาณรายเดือนสำหรับโปรเจกต์นี้",
+          "label": "ไม่มีงบประมาณ"
+        },
+        "credentials_unavailable": {
+          "detail": "ไม่สามารถใช้ข้อมูลรับรองของผู้ให้บริการสำหรับการตรวจสอบนี้ได้",
+          "label": "ไม่สามารถใช้ข้อมูลรับรองได้"
+        },
+        "credits_exhausted": {
+          "detail": "ยอดเงินคงเหลือหมดก่อนที่จะเริ่มการตรวจสอบนี้",
+          "label": "เครดิตหมด"
+        },
+        "dispatcher_disabled": {
+          "detail": "ตัวจ่ายงานการตรวจสอบอันดับถูกปิดใช้งานในระบบที่ติดตั้งนี้",
+          "label": "ปิดตัวจ่ายงาน"
+        },
+        "keyword_archived": {
+          "detail": "คีย์เวิร์ดถูกเก็บถาวรก่อนที่การตรวจสอบนี้จะเริ่มได้",
+          "label": "คีย์เวิร์ดถูกเก็บถาวรแล้ว"
+        },
+        "market_inactive": {
+          "detail": "ตลาดเป้าหมายของคีย์เวิร์ดนี้ไม่ได้ใช้งานอีกต่อไป",
+          "label": "ตลาดเป้าหมายไม่ได้ใช้งาน"
+        },
+        "migration_hold": {
+          "detail": "การตรวจสอบหยุดชั่วคราวขณะที่โปรเจกต์นี้อยู่ระหว่างการระงับเพื่อย้ายข้อมูล",
+          "label": "พักการย้ายข้อมูล"
+        },
+        "no_provider": {
+          "detail": "ไม่มีผู้ให้บริการสำหรับการตรวจสอบนี้",
+          "label": "ไม่มีผู้ให้บริการ"
+        },
+        "openIntegrations": "เปิดหน้า \"ผู้ให้บริการ\"",
+        "primary_provider_not_dataforseo": {
+          "detail": "การตรวจสอบตามกำหนดเวลาที่อยู่ในคิวจะรันเฉพาะเมื่อ DataForSEO เป็นผู้ให้บริการหลัก",
+          "label": "การตรวจสอบที่อยู่ในคิวต้องใช้ DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "โปรเจกต์นี้ไม่รองรับการตรวจสอบอันดับตามกำหนดเวลา",
+          "label": "โปรเจกต์รันการตรวจสอบไม่ได้"
+        },
+        "provider_account_blocked": {
+          "detail": "ไม่ได้ส่งการตรวจสอบนี้เพราะบัญชีผู้ให้บริการต้องได้รับการตรวจสอบ",
+          "label": "บัญชีผู้ให้บริการต้องได้รับการตรวจสอบ"
+        },
+        "project_read_only": {
+          "detail": "โปรเจกต์นี้เป็นแบบอ่านอย่างเดียว จึงเลื่อนการตรวจสอบออกไป",
+          "label": "โปรเจกต์เป็นแบบอ่านอย่างเดียว"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "การตรวจสอบ DataForSEO ตามกำหนดเวลาถูกปิดใช้งานในระบบที่ติดตั้งนี้",
+          "label": "ปิดการตรวจสอบตามกำหนดเวลา"
+        },
+        "queued_submission_disabled": {
+          "detail": "การส่งคำขอตรวจสอบอันดับแบบเข้าคิวถูกปิดใช้งานสำหรับโหมดตัวจัดกำหนดการปัจจุบัน",
+          "label": "ปิดการส่งคำขอ"
+        },
+        "quote_unavailable": {
+          "detail": "ยังไม่มีข้อมูลราคาจากผู้ให้บริการ เป้าหมายนี้จะถูกตรวจสอบซ้ำในรอบการตรวจสอบถัดไป",
+          "label": "ยังไม่มีข้อมูลราคา"
+        },
+        "rate_limited": {
+          "detail": "ขีดจำกัดจำนวนคำขอของผู้ให้บริการทำให้ต้องเลื่อนการตรวจสอบนี้ไปจนถึงรอบการตรวจสอบถัดไป",
+          "label": "ถูกจำกัดจำนวนคำขอ"
+        },
+        "reviewBudget": "ตรวจสอบงบประมาณ",
+        "schedule_ineligible": {
+          "detail": "กำหนดเวลาของคีย์เวิร์ดนี้ไม่อนุญาตให้ตรวจสอบอัตโนมัติอีกต่อไป",
+          "label": "กำหนดเวลาไม่ใช่แบบอัตโนมัติ"
+        },
+        "unknown": {
+          "detail": "การตรวจสอบนี้ถูกเลื่อนและจะลองใหม่ในรอบถัดไป",
+          "label": "เลื่อนออกไป"
+        },
+        "usage_unconfirmed": {
+          "detail": "การใช้งานผู้ให้บริการยังไม่ได้รับการยืนยันครบถ้วน จึงเลื่อนการตรวจสอบนี้ออกไป",
+          "label": "ยังไม่ยืนยันการใช้งาน"
+        }
+      },
+      "facts": {
+        "actual": "ตามจริง",
+        "blockedSince": "ถูกบล็อกตั้งแต่",
+        "chosenAtLaunch": "เลือกตอนเริ่มรัน",
+        "cost": "ค่าใช้จ่าย",
+        "deferredBeforeProvider": "เลื่อนออกไปก่อนเลือกผู้ให้บริการ",
+        "elapsed": "เวลาที่ผ่านไป",
+        "estimated": "ประมาณการค่าใช้จ่าย",
+        "estimate": "ประมาณการ",
+        "estimateWithCost": "ประมาณการ {cost}",
+        "finished": "เสร็จสิ้นเมื่อ {time}",
+        "firstCheck": "ตรวจสอบครั้งแรกใน",
+        "noRateYet": "ยังไม่มีอัตราค่าบริการ",
+        "notChosen": "ไม่ได้เลือก",
+        "notChosenYet": "ยังไม่ได้เลือก",
+        "notFinished": "ยังไม่เสร็จสิ้น",
+        "nothingBilled": "ไม่มีการเรียกเก็บเงิน",
+        "scheduledOccurrence": "รอบตามกำหนดเวลา",
+        "selection": "ตัวเลือก",
+        "setWhenPlanned": "กำหนดเมื่อวางแผน",
+        "spreadAcrossDay": "กระจายตลอดทั้งวัน",
+        "spreadAcrossInterval": "กระจายตลอดช่วงเวลา",
+        "spent": "ใช้ไปแล้ว",
+        "started": "เริ่มเมื่อ {time}",
+        "startsAtScheduledTime": "เริ่มตามเวลาที่กำหนด",
+        "startsIn": "เริ่มใน",
+        "startsWithinMinutes": "เริ่มภายใน {count, number} นาทีจากเวลาที่กำหนด",
+        "waitingToStart": "รอเริ่มต้น",
+        "waitingForWorker": "รอ Worker",
+        "executedBy": "ผู้ให้บริการที่ดำเนินการ"
+      },
+      "filters": {
+        "all": "ทั้งหมด",
+        "targets": "{count, plural, other {# เป้าหมาย}}"
+      },
+      "notices": {
+        "budgetReached": "เป้าหมายหยุดชั่วคราวเพราะถึงงบประมาณแล้ว",
+        "checksRunning": "กำลังตรวจสอบอันดับเป้าหมาย",
+        "dismiss": "ปิด",
+        "dismissAria": "ปิดการแจ้งเตือนนี้",
+        "editBudget": "แก้ไขงบประมาณ",
+        "failedTargets": "{count, plural, other {เป้าหมายล้มเหลว # รายการใน 24 ชั่วโมงที่ผ่านมา}}",
+        "keywordDetail": "ข้อมูลอันดับจะแสดงเมื่อการตรวจสอบเป้าหมายที่กำลังดำเนินอยู่เสร็จสิ้น",
+        "resume": "แก้ไขงบประมาณเพื่อให้เป้าหมายกลับมาทำงานต่อ",
+        "retry": "ลองอีกครั้ง",
+        "retryAria": "ตรวจสอบเป้าหมายที่ล้มเหลวอีกครั้ง",
+        "viewRuns": "ดูรอบการตรวจสอบ"
+      },
+      "plannedSection": {
+        "budgetReached": "เป้าหมายหยุดชั่วคราวเพราะถึงงบประมาณแล้ว",
+        "editBudget": "แก้ไขงบประมาณ",
+        "runNow": "รันเลย",
+        "running": "กำลังทำงาน",
+        "scheduled": "ตามกำหนดเวลา"
+      },
+      "summary": {
+        "matched": "เริ่มแล้ว {started, number} จาก {total, number} เป้าหมายที่เลือก",
+        "processed": "ประมวลผลแล้ว {processed, number} จาก {total, number} เป้าหมาย",
+        "selected": "{count, plural, other {เลือก # เป้าหมาย}}",
+        "skippedBy": "ข้ามโดย {name} เมื่อ {date}",
+        "skippedExplanation": "เป้าหมายที่ข้ามจะไม่ถูกส่งไปยังผู้ให้บริการและไม่มีค่าใช้จ่าย",
+        "resultNotConfirmed": "ยังไม่ยืนยันผลลัพธ์",
+        "viewCheckLog": "ดูบันทึกการตรวจสอบ",
+        "unconfirmedPosition": "ไม่ได้บันทึกอันดับที่ยืนยันแล้วสำหรับการตรวจสอบที่ได้รับผลกระทบ ต้องมีการตรวจสอบแยกต่างหากเพื่อหาอันดับใหม่",
+        "unconfirmedResults": "{count, plural, other {เรายืนยันผลลัพธ์จากผู้ให้บริการของการตรวจสอบบางรายการไม่ได้ จึงไม่ได้ตรวจสอบรายการเหล่านั้นซ้ำเพื่อหลีกเลี่ยงการใช้งานซ้ำซ้อน}}"
+      },
+      "table": {
+        "actual": "ตามจริง",
+        "archived": "เก็บถาวรแล้ว",
+        "cost": "ค่าใช้จ่าย",
+        "device": "อุปกรณ์",
+        "keyword": "คีย์เวิร์ด",
+        "market": "ตลาดเป้าหมาย",
+        "next": "ถัดไป",
+        "perRun": "ต่อรอบ",
+        "position": "อันดับ",
+        "progress": "ความคืบหน้า",
+        "progressValue": "{processed, number} / {total, number} เป้าหมาย",
+        "run": "รอบ",
+        "scheduledBy": "ข้ามโดย {name} · ไม่ได้ส่ง",
+        "selection": "ตัวเลือก",
+        "started": "เริ่มเมื่อ",
+        "status": "สถานะ"
+      },
+      "targetPresentation": {
+        "note": "หมายเหตุ",
+        "providerAuth": "ต้องเชื่อมต่อบัญชีผู้ให้บริการใหม่อีกครั้ง",
+        "providerBilling": "บัญชีผู้ให้บริการต้องมียอดเงินก่อนจึงจะรันการตรวจสอบนี้ได้",
+        "providerRateLimited": "ผู้ให้บริการถูกจำกัดจำนวนคำขอชั่วคราว",
+        "providerRestricted": "ผู้ให้บริการจำกัดบัญชีนี้",
+        "providerTransient": "ผู้ให้บริการไม่พร้อมใช้งานชั่วคราว",
+        "providerUnknown": "ผู้ให้บริการทำการตรวจสอบนี้ไม่สำเร็จ",
+        "skippedBeforeStart": "ข้ามก่อนเริ่ม",
+        "sendUnconfirmed": "ไม่ลองใหม่เพื่อหลีกเลี่ยงการใช้งานซ้ำซ้อน",
+        "stoppedAfterStart": "หยุดหลังเริ่มแล้ว",
+        "providerCapacityUnavailable": "ไม่สามารถตรวจสอบกับผู้ให้บริการรายนี้ได้ชั่วคราว คุณไม่ถูกเรียกเก็บเงิน ลองอีกครั้งภายหลัง หรือเชื่อมต่อคีย์ผู้ให้บริการของคุณเอง",
+        "costNotRecorded": "ไม่ได้บันทึกค่าใช้จ่าย",
+        "scheduleChanged": "กำหนดเวลาเปลี่ยนแปลง ยกเลิกก่อนเริ่ม",
+        "organicDepthNotCovered": "ผลลัพธ์ออร์แกนิกที่ส่งกลับมาไม่ครอบคลุมความลึกที่ร้องขอ จึงไม่สามารถระบุอันดับหรือยืนยันว่าไม่พบได้",
+        "waiting": "กำลังรอ",
+        "notInTop": "ไม่อยู่ใน {depth, number} อันดับแรก",
+        "fallback": "{failed} ล้มเหลว ({detail}) สำเร็จด้วย {completed}",
+        "coverageUnknown": "ไม่ทราบความครอบคลุม"
+      },
+      "operations": "การดำเนินการ",
+      "usageNotRecorded": "ไม่ได้บันทึก",
+      "estimatedOperations": "ประมาณการ {count}",
+      "needsReview": "ต้องตรวจสอบ",
+      "retryReview": {
+        "title": "ตรวจสอบรายการที่เลื่อนออกไป",
+        "cancel": "ยกเลิก",
+        "confirm": "ตรวจสอบรายการเหล่านี้ซ้ำ",
+        "warning": "การตรวจสอบซ้ำแต่ละครั้งถือเป็นคำขอใหม่ที่มีค่าใช้จ่าย และขึ้นอยู่กับสถานะบัญชีผู้ให้บริการปัจจุบัน หากการเชื่อมต่อถูกบล็อก การตรวจสอบอาจถูกเลื่อนออกไปอีก",
+        "targets": "{count, plural, other {รายการที่จะตรวจสอบซ้ำ # รายการ}}",
+        "loadFailed": "โหลดการตรวจสอบไม่สำเร็จ ปิดกล่องโต้ตอบนี้แล้วลองอีกครั้ง",
+        "desktop": "เดสก์ท็อป",
+        "mobile": "มือถือ"
+      },
+      "verifyConnection": "ยืนยันการเชื่อมต่อ {provider} ของคุณ",
+      "connectionVerified": "ยืนยันการเชื่อมต่อแล้ว การตรวจสอบเหล่านี้ยังคงเลื่อนอยู่ รอบตามกำหนดเวลาถัดไปจะใช้การเชื่อมต่อนี้ได้",
+      "sealedAccountPaused": "ผู้ให้บริการที่อนุมัติไว้หยุดชั่วคราว เริ่มรอบการตรวจสอบใหม่เพื่อดูประมาณการค่าใช้จ่ายล่าสุดก่อนชำระเงินสำหรับการตรวจสอบอีกครั้ง",
+      "startNewRun": "เริ่มรอบการตรวจสอบใหม่",
+      "accountBlock": {
+        "provider_billing": "{provider}: ไม่ได้ส่งเพราะการเรียกเก็บเงินหรือโควตาการใช้งานต้องได้รับการตรวจสอบ",
+        "provider_auth": "{provider}: ไม่ได้ส่งเพราะข้อมูลรับรองถูกปฏิเสธ",
+        "provider_account_restricted": "{provider}: ไม่ได้ส่งเพราะการเข้าถึงถูกจำกัด",
+        "not_verified": "{provider}: ไม่ได้ส่งเพราะบัญชียังไม่ได้รับการยืนยัน",
+        "accounting_review": "{provider}: ไม่ได้ส่งระหว่างรอการตรวจสอบบัญชี"
+      },
+      "retryLinks": "รอบที่เกี่ยวข้อง",
+      "retryOf": "ตรวจสอบซ้ำจาก {id}",
+      "retriedIn": "ตรวจสอบซ้ำใน {id}"
+    }
+  }
+}

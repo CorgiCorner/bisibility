@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Sumber daya",
+    "projects": "proyek",
+    "scheduledKeywords": "keyword terjadwal",
+    "scheduleFrequencies": "frekuensi jadwal",
+    "trackedPrompts": "prompt terlacak",
+    "promptSchedules": "frekuensi jadwal prompt",
+    "competitorsPerProject": "kompetitor per proyek",
+    "alertRulesAndWebhooks": "aturan peringatan dan webhook",
+    "usage": "{used} terpakai dari {limit}. Diminta: {requested}.",
+    "crawlPagesPerCrawl": "halaman per crawl",
+    "concurrentCrawls": "crawl serentak",
+    "teamMembers": "anggota tim"
+  }
+}

@@ -1,3 +1,4 @@
+import { recordKeywordsSavedMilestone } from "@/lib/activity/account-milestone-extension";
 import { assertKeywordCapacity, lockKeywordCapacity } from "@/lib/api/resource-limits";
 import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -204,9 +205,11 @@ export async function createKeywordBatchSet(
   const existingKeys = new Set(
     existing.map((keyword) => keywordTupleKey(keyword.text, keyword.locationId, keyword.device)),
   );
+  const batchCreatedAtMs = Date.now();
   const candidates = canonicalRows
     .filter((row) => !existingKeys.has(rowKey(row)))
-    .map((row) => ({
+    .map((row, index) => ({
+      createdAt: new Date(batchCreatedAtMs + index),
       device: row.device,
       intent: row.intent ?? null,
       location: row.location,
@@ -279,6 +282,7 @@ export async function createKeywordBatchSet(
     return { created, keyword, restored, row };
   });
   await capacity.check();
+  if (created.length > 0) recordKeywordsSavedMilestone({ projectId, surface: "keywords" });
   return { accepted, created, restored };
 }
 

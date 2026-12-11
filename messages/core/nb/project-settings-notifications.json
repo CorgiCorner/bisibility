@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanaler",
+      "description": "Dit et varsel sendes når det utløses. Varselvilkår settes opp under «Varsler».",
+      "eventsAndChannels": "Hendelser og kanaler",
+      "event": "Hendelse",
+      "inApp": "I appen",
+      "email": "E-post",
+      "alertFired": "Varsel utløst",
+      "checkComplete": "Sjekkvarslinger",
+      "importFinished": "Import fullført",
+      "invite": "Invitasjon",
+      "weeklyReport": "Ukesrapport",
+      "unavailable": "{label} er ikke tilgjengelig",
+      "unavailableHelp": "En strek betyr at kanalen ikke finnes for den hendelsen. Ukesrapporten er en e-post og sendes bare én gang i uken. Invitasjons-e-poster er transaksjonsmeldinger og sendes til den inviterte. Disse preferansene styrer dem ikke.",
+      "saveError": "Lagringsstatusen kunne ikke bekreftes. Viser de lagrede preferansene.",
+      "providerIncident": "Leverandørhendelser"
+    },
+    "delivery": {
+      "title": "Leveringsadresse",
+      "description": "Adressen som mottar e-postvarsler.",
+      "manageEmail": "Administrer e-post",
+      "deliveredTo": "Varslinger leveres til <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Sjekkvarslinger",
+      "modes": {
+        "all": "Alle",
+        "important": "Viktige",
+        "none": "Ingen"
+      },
+      "descriptions": {
+        "all": "Manuelle sammendrag og hvert planlagte sjekkvindu.",
+        "important": "Manuelle sammendrag, vesentlige endringer og feil.",
+        "none": "Ingen sjekksammendrag. Leverandørhendelser har en egen bryter."
+      },
+      "checkNotificationTopN": "Inn eller ut av topp N",
+      "checkNotificationPositionMove": "Minste posisjonsendring",
+      "thresholdError": "Skriv inn et heltall fra 1 til 100.",
+      "significantChange": "Vesentlig endring",
+      "positions": "posisjoner",
+      "optionDescriptions": {
+        "all": "Alle sjekksammendrag",
+        "important": "Vesentlige endringer og feil",
+        "none": "Sjekksammendrag av"
+      }
+    }
+  }
+}

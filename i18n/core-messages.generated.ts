@@ -674,10 +674,11 @@ export type CoreMessages = {
     };
     readonly login: {
       readonly brand: {
+        readonly creditsOrKeys: "Credits or own keys";
         readonly description: "Daily Google positions for every keyword that matters, in a dashboard your whole team can read.";
         readonly kicker: "Open-source SEO platform";
         readonly ownKeys: "Bring your own keys";
-        readonly stars: "{count, number} stars";
+        readonly stars: "{count, plural, one {# star} other {# stars}}";
         readonly title: "Know exactly where you rank, and why.";
       };
       readonly dataResidency: "Your data is stored and processed in the {region}.";
@@ -905,7 +906,7 @@ export type CoreMessages = {
       readonly title: "How to record a day";
       readonly visit: "Opening the project records one check-in for that day.";
     };
-    readonly clickBuckets: "Clicks per {days, number}-day group";
+    readonly clickBuckets: "Clicks per {days, plural, one {#-day} other {#-day}} group";
     readonly clickCount: "{count, plural, one {# click} other {# clicks}}";
     readonly clickCountCompact: "{count} clicks";
     readonly clicks: "Clicks";
@@ -986,8 +987,8 @@ export type CoreMessages = {
       readonly workTitle: "Build a steady SEO habit that never resets";
     };
     readonly journeyCreate: "Create challenge report";
-    readonly journeyFrame: "{workDays, number} work days · {calendarDays, number} calendar days";
-    readonly journeyFrameCheckIns: "{checkIns, number} of {calendarDays, number} days checked in";
+    readonly journeyFrame: "{workDays, plural, one {# work day} other {# work days}} · {calendarDays, plural, one {# calendar day} other {# calendar days}}";
+    readonly journeyFrameCheckIns: "{checkIns, number} of {calendarDays, plural, one {# day} other {# days}} checked in";
     readonly journeyName: "30 days of SEO";
     readonly journeyTitle: "30 days of SEO: {domain}";
     readonly legend: "Chart series";
@@ -1722,7 +1723,7 @@ export type CoreMessages = {
       readonly justNow: "just now";
       readonly lastSeen: "last seen {time}";
       readonly minutesAgo: "{count, plural, one {#m ago} other {#m ago}}";
-      readonly moreClasses: "and {count, number} more classes";
+      readonly moreClasses: "and {count, plural, one {# more class} other {# more classes}}";
       readonly projectCount: "{count, plural, one {# project} other {# projects}}";
       readonly unavailable: "-";
     };
@@ -1755,7 +1756,46 @@ export type CoreMessages = {
       };
       readonly challenge: "30 days of SEO";
       readonly challengeDescription: "Let project members start the 30-day SEO challenge from Pages. Turning this off hides the challenge and stops check-ins. Existing challenge dates and recorded days are kept.";
+      readonly domainVerification: "Domain verification";
+      readonly domainVerificationDescription: "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.";
       readonly failed: "Could not save the setting.";
+      readonly overviewRefresh: {
+        readonly allowProjectOptIn: "Allow per-project opt-in schedules";
+        readonly allowProjectOptInDescription: "Let project members schedule paid provider refreshes or automated Site Audits.";
+        readonly cadences: {
+          readonly daily: "Daily";
+          readonly monthly: "Monthly";
+          readonly off: "Off";
+          readonly weekly: "Weekly";
+        };
+        readonly cloudFreeVerifiedCadence: "Cloud Free verified cadence";
+        readonly cloudOwnerDailyCap: "Daily verified domain snapshots per owner";
+        readonly cloudPaidVerifiedCadence: "Cloud Paid verified cadence";
+        readonly costAuditHint: "Local crawler · {pages, number} pages";
+        readonly costAuditLabel: "Site Audit crawler";
+        readonly costDailyCapLabel: "Owner daily pool cap";
+        readonly costFieldCap: "Up to {daily}/day · {monthly}/mo";
+        readonly costFieldMonthly: "Est. {amount} / project / mo";
+        readonly costFreeLabel: "Cloud Free / project";
+        readonly costMonthlyCapHint: "Up to {amount}/mo · $0.012 / run";
+        readonly costPaidLabel: "Cloud Paid / project";
+        readonly costPaused: "Schedules paused";
+        readonly costPerDay: "{amount}/day";
+        readonly costPerMonth: "{amount}/mo";
+        readonly costRunsPerMonth: "{runs, plural, one {# run / mo} other {# runs / mo}}";
+        readonly costZero: "$0.00";
+        readonly defaultSiteAuditMaxPages: "Default scheduled Site Audit pages";
+        readonly description: "Configure default plan-included Domain Overview refreshes and optional per-project schedules.";
+        readonly enabled: "Enable scheduled project card refreshes";
+        readonly enabledDescription: "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.";
+        readonly failed: "Could not save schedule policy.";
+        readonly save: "Save schedule policy";
+        readonly saved: "Schedule policy saved.";
+        readonly saving: "Saving…";
+        readonly statusDisabled: "Paused";
+        readonly statusEnabled: "Active";
+        readonly title: "Project cards refresh schedule";
+      };
       readonly saved: "Setting saved.";
       readonly saving: "Saving…";
       readonly title: "Optional features";
@@ -1983,11 +2023,11 @@ export type CoreMessages = {
         readonly resume_queued_run: "Resume original queued run";
       };
       readonly allProviders: "All providers";
-      readonly approvedExposure: "Approved maximum: {cents} USD cents, {targets, number} targets, {attempts, number} attempt per target.";
-      readonly approvedScope: "{targets, number} targets, {attempts, number} attempt per target.";
+      readonly approvedExposure: "Approved maximum: {cents} USD cents, {targets, plural, one {# target} other {# targets}}, {attempts, plural, one {# attempt} other {# attempts}} per target.";
+      readonly approvedScope: "{targets, plural, one {# target} other {# targets}}, {attempts, plural, one {# attempt} other {# attempts}} per target.";
       readonly assign: "Assign to me";
       readonly attempts: "Recovery attempts: {count, number}";
-      readonly batchLimit: "Up to {count, number} cases per command";
+      readonly batchLimit: "Up to {count, plural, one {# case} other {# cases}} per command";
       readonly blocked: {
         readonly already_claimed: "Another worker holds this work.";
         readonly authorization_required: "A new paid attempt needs project spending authority and normal admission.";
@@ -2000,7 +2040,7 @@ export type CoreMessages = {
         readonly result_expired: "The retained result has expired.";
         readonly wallet_coordination_required: "No verified original platform proof is available for coordinated settlement.";
       };
-      readonly blockedScopes: "Spending blocked by uncertainty: {projects, number} projects, {connections, number} connections.";
+      readonly blockedScopes: "Spending blocked by uncertainty: {projects, plural, one {# project} other {# projects}}, {connections, plural, one {# connection} other {# connections}}.";
       readonly categories: {
         readonly accounting: "Accounting uncertainty";
         readonly all: "All cases";
@@ -2133,7 +2173,7 @@ export type CoreMessages = {
       };
       readonly heading: "Task recovery";
       readonly historical: "Historical accounting";
-      readonly hours: "{count, number} hours from now";
+      readonly hours: "{count, plural, one {# hour} other {# hours}} from now";
       readonly lastActivityAt: "Worker last made progress";
       readonly lastCleanAt: "Last fully clean scan";
       readonly lastCompletedAt: "Last complete scan";
@@ -2148,7 +2188,7 @@ export type CoreMessages = {
       readonly noSpend: "Checks saved evidence and restores results without new provider requests. Original costs may still be unknown.";
       readonly noSpendShort: "Recovery checks existing evidence before taking action.";
       readonly openIncidents: "Recovery cases";
-      readonly originalRunSpend: "Resume {count, number} original, unstarted runs under the owner’s retained authorization. Normal provider admission may send paid requests and use the existing run budget. No new run or duplicate paid attempt is created.";
+      readonly originalRunSpend: "Resume {count, plural, one {# original, unstarted run} other {# original, unstarted runs}} under the owner’s retained authorization. Normal provider admission may send paid requests and use the existing run budget. No new run or duplicate paid attempt is created.";
       readonly outcomes: "Recovered: {recovered, number}. Original runs queued: {queued, number}. Unchanged: {unchanged, number}. Failed: {failed, number}. Changed or skipped: {skipped, number}.";
       readonly pageGrouping: "Grouping applies to this page. Filters and next page cover the full backlog.";
       readonly preview: "Review recovery";
@@ -2189,13 +2229,13 @@ export type CoreMessages = {
       readonly taskOnly: {
         readonly accountingState: "Accounting state";
         readonly authorizationRequired: "A new attempt requires project member authorization and normal admission.";
-        readonly blockedScopes: "Recovery restricted by uncertainty: {projects, number} projects, {connections, number} connections.";
+        readonly blockedScopes: "Recovery restricted by uncertainty: {projects, plural, one {# project} other {# projects}}, {connections, plural, one {# connection} other {# connections}}.";
         readonly closedUnknown: "Closed, accounting unknown";
         readonly closedUnknownNote: "Closed by an operator. Accounting is still unknown; history is kept and recovery will not run again.";
         readonly connectionBlocked: "Connection actions are restricted by unresolved accounting.";
         readonly newAttemptNote: "If there is no retained result and no positive proof that sending never began, ask a project member to create a new run through the normal preview and authorization checks.";
         readonly noSpend: "Restores saved results without new provider requests. Accounting may remain unknown.";
-        readonly originalRun: "Resume {count, number} original, unstarted runs under the owner’s retained authorization. Normal provider admission still applies. No new run or duplicate attempt is created.";
+        readonly originalRun: "Resume {count, plural, one {# original, unstarted run} other {# original, unstarted runs}} under the owner’s retained authorization. Normal provider admission still applies. No new run or duplicate attempt is created.";
         readonly projectBlocked: "Project actions are restricted by unresolved accounting.";
         readonly triageNote: "Follow-up status, assignment and waiting do not settle accounting or lift action restrictions. A changed case or expired waiting period reopens the case.";
         readonly unknown: "Unknown";
@@ -2259,7 +2299,7 @@ export type CoreMessages = {
       readonly summary: "Summary";
       readonly survey: "Survey";
       readonly tasks: "Tasks";
-      readonly title: "Instance administration";
+      readonly title: "Administration";
       readonly trials: "Trials";
       readonly viewNavigation: "{tab} views";
       readonly worker: "Worker";
@@ -2408,7 +2448,12 @@ export type CoreMessages = {
         readonly queued: "Queued";
         readonly run: "Run check";
         readonly running: "{count, plural, one {Running # sample check} other {Running # sample checks}}";
+        readonly skipToApp: "Skip for now - open app";
         readonly viewDashboard: "View dashboard";
+      };
+      readonly freeOffer: {
+        readonly connectOwnKey: "Connect a provider";
+        readonly haveOwnKey: "Have your own API key?";
       };
       readonly frequency: {
         readonly customCron: "Custom cron";
@@ -2436,7 +2481,7 @@ export type CoreMessages = {
         readonly completedWithOutcomes: "{completed, number} of {total, number} {total, plural, one {check} other {checks}} completed. Review the remaining result statuses.";
         readonly coverageUnknown: "Coverage unknown";
         readonly device: "{device} device";
-        readonly failed: "{failed, plural, one {The sample check failed. Retry it below.} other {# of {total, number} checks failed. Successful results are kept.}}";
+        readonly failed: "{failed, plural, =1 {The sample check failed. Retry it below.} other {# of {total, number} checks failed. Successful results are kept.}}";
         readonly failure: {
           readonly blocked: "This check is blocked.";
           readonly budgetExhausted: "Monthly rank-check budget reached.";
@@ -2479,6 +2524,11 @@ export type CoreMessages = {
       readonly approachingLimit: "approaching the 500-keyword import limit";
       readonly description: "Paste keywords or import suggestions from the data sources you connected.";
       readonly empty: "Add at least one keyword.";
+      readonly freeCheck: {
+        readonly empty: "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.";
+        readonly overflow: "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.";
+        readonly withinLimit: "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost.";
+      };
       readonly import: {
         readonly added: "{count, plural, one {# query added} other {# queries added}}";
         readonly choose: "Choose queries";
@@ -2496,9 +2546,9 @@ export type CoreMessages = {
           readonly inDraft: "In draft";
           readonly metric: "{value, number}";
           readonly metricUnavailable: "-";
-          readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo";
-          readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ {cost, number, ::currency/USD}/mo";
-          readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ < {minimum, number, ::currency/USD}/mo";
+          readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo";
+          readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ {cost, number, ::currency/USD}/mo";
+          readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ < {minimum, number, ::currency/USD}/mo";
           readonly query: "Query";
           readonly selectAll: "Select all";
           readonly selected: "{count, plural, one {# selected} other {# selected}}";
@@ -2518,7 +2568,7 @@ export type CoreMessages = {
         readonly rateLimited: "Search Console is busy. Try again shortly.";
         readonly reconnect: "Reconnect your Google account";
       };
-      readonly limit: "Add up to {maximum, number} keywords per import.";
+      readonly limit: "Add up to {maximum, plural, one {# keyword} other {# keywords}} per import.";
       readonly marketRequired: "Add at least one market to continue.";
       readonly placeholder: "One keyword per line";
       readonly ranked: {
@@ -2559,7 +2609,7 @@ export type CoreMessages = {
         readonly tracked: "Already tracked";
         readonly unsupportedLocation: "Ranked-keyword lookup is not available for this location on DataForSEO.";
         readonly use: "Use {count, plural, one {# keyword} other {# keywords}}";
-        readonly variants: "+{count, number} variants";
+        readonly variants: "+{count, plural, one {# variant} other {# variants}}";
         readonly volume: "Volume";
       };
       readonly saveError: "Keywords could not be saved. Try again.";
@@ -2567,7 +2617,7 @@ export type CoreMessages = {
       readonly skipLabel: "Skip for now";
       readonly summary: "{keywords, plural, one {# unique keyword} other {# unique keywords}}{duplicates, plural, =0 {} one { · # duplicate line ignored} other { · # duplicate lines ignored}}";
       readonly title: "Keywords";
-      readonly tooLong: "{count, plural, one {# line exceeds} other {# lines exceed}} the {maximum, number}-character keyword limit.";
+      readonly tooLong: "{count, plural, one {# line exceeds} other {# lines exceed}} the {maximum, plural, one {#-character} other {#-character}} keyword limit.";
     };
     readonly keywordSummary: {
       readonly estimate: "Estimate provider cost";
@@ -2609,7 +2659,7 @@ export type CoreMessages = {
       readonly errors: {
         readonly createProjectFirst: "Create the project before adding markets.";
       };
-      readonly maximum: "Maximum {count, number} markets selected.";
+      readonly maximum: "Maximum {count, plural, one {# market} other {# markets}} selected.";
       readonly remove: "Remove {market} / {language}";
       readonly title: "Markets";
     };
@@ -2644,6 +2694,7 @@ export type CoreMessages = {
     };
     readonly projectOptions: {
       readonly importError: "Import project could not be opened.";
+      readonly moreOptions: "More";
       readonly openingImport: "Opening import...";
       readonly restoreProject: "Restore project";
       readonly restoreProjectTooltip: "Import a project package from another bisibility instance. We'll create one local project and restore its data. Provider credentials and API keys are not included.";
@@ -2703,7 +2754,7 @@ export type CoreMessages = {
       readonly description: "Choose how to power your rank checks. You can change this later in Providers.";
       readonly errors: {
         readonly costPrecision: "Use up to 4 decimals.";
-        readonly credentialTooLong: "Credentials must be {maximum, number} characters or fewer.";
+        readonly credentialTooLong: "Credentials must be {maximum, plural, one {# character} other {# characters}} or fewer.";
         readonly loginRequired: "Enter your API login.";
         readonly save: "The provider connection could not be saved. Try again.";
         readonly saveBeforeContinue: "Save a provider before continuing.";
@@ -2734,6 +2785,12 @@ export type CoreMessages = {
         };
         readonly watch: "Watch setup guide";
       };
+    };
+    readonly quickCreate: {
+      readonly description: "Enter your website URL — you can configure everything else later inside the app.";
+      readonly freeCheckNote: "After creating your project, verify your domain in Getting started to unlock 1 free check for up to 25 keywords ($0).";
+      readonly submit: "Create project";
+      readonly title: "Create a project";
     };
     readonly residency: {
       readonly message: "Your data is stored and processed in the {region}.";
@@ -2793,6 +2850,14 @@ export type CoreMessages = {
         readonly description: "Rank checks and search insights";
         readonly title: "Rank data";
       };
+      readonly verifyAndRun: {
+        readonly description: "Confirm domain and run free check";
+        readonly title: "Verify & run";
+      };
+      readonly verifyDomain: {
+        readonly description: "Optional - unlock your free check";
+        readonly title: "Verify domain";
+      };
       readonly website: {
         readonly description: "Name and domain";
         readonly title: "Website";
@@ -2800,14 +2865,34 @@ export type CoreMessages = {
     };
     readonly tracking: {
       readonly bothDevices: "Desktop, Mobile";
+      readonly changeDefaults: "Change defaults";
       readonly depth: "SERP depth";
       readonly depthHelp: "Checks the first {depth, number} results. Lower rankings are reported as not found and do not trigger alerts. {visibilityDepth, plural, =0 {} other {Choose Top # or deeper to update Visibility.}}";
       readonly depthOption: "Top {depth, number}";
       readonly description: "Applied to these keywords. You can change each keyword later.";
       readonly devices: "Devices";
       readonly frequency: "Frequency";
+      readonly hideDefaults: "Hide defaults";
       readonly moreChecks: "More locations or devices create more provider checks.";
       readonly title: "Tracking defaults";
+    };
+    readonly verifyDomain: {
+      readonly backToVerify: "Verify domain instead";
+      readonly backToVerifyPrompt: "Prefer your free check for up to 25 keywords ($0) first?";
+      readonly connectOwnKey: "Connect API key";
+      readonly description: "Confirm you own this website to unlock 1 free rank check for up to 25 keywords ($0, page 1). You can also verify later in Project settings.";
+      readonly dnsDescription: "Add one TXT record at your DNS host and check verification right here.";
+      readonly dnsTitle: "Or verify with a DNS TXT record";
+      readonly freeCheckBadge: "1 free check · up to 25 keywords · $0";
+      readonly gscBadge: "Fastest";
+      readonly gscCardTitle: "Google Search Console";
+      readonly gscDescription: "1-click verification when your Google account already owns this property, plus top-query suggestions in the next step.";
+      readonly gscTitle: "Fastest: Google Search Console";
+      readonly haveOwnKey: "Have your own SERP API key?";
+      readonly optionalBadge: "Optional";
+      readonly skipForNow: "Skip for now";
+      readonly title: "Verify domain ownership";
+      readonly verifiedBanner: "Domain verified - your free check for up to 25 keywords ($0) is unlocked. Continue to add keywords.";
     };
     readonly video: {
       readonly fallbackTitle: "Setup";
@@ -2824,6 +2909,7 @@ export type CoreMessages = {
         readonly tooLong: "Enter a shorter website URL.";
         readonly updateUnavailable: "Website changes are unavailable. Try again.";
       };
+      readonly freeCheckHint: "Confirm domain ownership in the next step to unlock 1 free check for up to 25 keywords ($0).";
       readonly label: "Your website";
       readonly matchingHint: "www and every subdomain of your domain count as yours - matching is fixed today, per-scope control is on the roadmap.";
       readonly placeholder: "https://example.com";
@@ -2972,7 +3058,7 @@ export type CoreMessages = {
       readonly notNamed: "not named";
       readonly notStarted: "Not started. Refresh the estimate and try again.";
       readonly observedWorkspace: "Workspace: {workspace}";
-      readonly omittedUnknown: "{retained, number} retained; omitted count unknown";
+      readonly omittedUnknown: "{retained, plural, one {# retained} other {# retained}}; omitted count unknown";
       readonly outputTokens: "Output tokens";
       readonly payWith: "Pay with";
       readonly payWithPending: "The payment options appear with the price.";
@@ -3034,7 +3120,7 @@ export type CoreMessages = {
       readonly reportTotalCost: "Total reported cost: {cost}";
       readonly reportUnknownCost: "Combined cost unknown";
       readonly retainedAnswer: "Full retained answer";
-      readonly retentionCounts: "{retained, number} retained; {omitted, number} omitted";
+      readonly retentionCounts: "{retained, plural, one {# retained} other {# retained}}; {omitted, plural, one {# omitted} other {# omitted}}";
       readonly routingViolation: "The reported provider is outside the allowed set. Answer and usage evidence retained.";
       readonly run: "Run";
       readonly runCost: "Run cost";
@@ -3129,14 +3215,14 @@ export type CoreMessages = {
     readonly restoreLegacyPreset: "Use quick check with mini and nano";
     readonly resultsLabel: "Answers and citations";
     readonly runAnalysis: "Get answers";
-    readonly sample: "Showing a bounded sample of {total, number} results. Counts describe the fetched answers only.";
+    readonly sample: "Showing a bounded sample of {total, plural, one {# result} other {# results}}. Counts describe the fetched answers only.";
     readonly searchCountry: "Country for web results";
     readonly searchCountryHint: "Suggest a country for web results. This does not show what people in that country see.";
     readonly searchFor: "Search for";
     readonly secondModel: "Compare with another model (optional)";
     readonly showUnavailableModels: "Show unavailable models";
     readonly sourceRetry: "Try again";
-    readonly summary: "{answers, number} answers · {mentions, number} brand mentions · {citations, number} domain citations";
+    readonly summary: "{answers, plural, one {# answer} other {# answers}} · {mentions, plural, one {# brand mention} other {# brand mentions}} · {citations, plural, one {# domain citation} other {# domain citations}}";
     readonly syntheticTest: "Answers to your test question";
     readonly tokenBounds: "Choose {min, number} to {max, number} tokens. Tokens are short pieces of text; longer answers may cost more.";
     readonly unavailableModels: "Unavailable models";
@@ -3203,11 +3289,11 @@ export type CoreMessages = {
     readonly cancel: "Cancel";
     readonly cancelFailed: "Cancel failed.";
     readonly capabilitiesUnavailable: "Model capabilities are unavailable. Review the provider connection.";
-    readonly citationAnswers: "{count, number} citing answers";
-    readonly citationScope: "Run {run}: {loaded, number} of {expected, number} expected samples loaded.";
+    readonly citationAnswers: "{count, plural, one {# citing answer} other {# citing answers}}";
+    readonly citationScope: "Run {run}: {loaded, plural, one {#} other {#}} of {expected, plural, one {# expected sample} other {# expected samples}} loaded.";
     readonly citationScopeIncomplete: "Counts cover loaded evidence only. Load the remaining samples before treating these counts as a complete run.";
     readonly citationScopeMethod: "Each URL is counted once per citing sample. These are retained citations, not source popularity or market share.";
-    readonly citationUrls: "{count, number} URLs";
+    readonly citationUrls: "{count, plural, one {# URL} other {# URLs}}";
     readonly citedSources: "Cited sources";
     readonly comparableCoverage: "Comparable coverage";
     readonly comparative: "Comparative";
@@ -3270,14 +3356,14 @@ export type CoreMessages = {
       readonly unavailable: "Not available yet";
     };
     readonly everyTextEditCreatesANewImmutableRevision: "Every text edit creates a new immutable revision. Existing evidence keeps the exact text it measured.";
-    readonly evidenceLoaded: "{loaded, number} of {expected, number} expected samples loaded";
+    readonly evidenceLoaded: "{loaded, plural, one {#} other {#}} of {expected, plural, one {# expected sample} other {# expected samples}} loaded";
     readonly exactProviderModelIdentifier: "Exact provider model identifier";
     readonly exactRevisionRetained: "Exact revision retained";
     readonly explicitCostConsentRequired: "Explicit cost consent required";
-    readonly exportCompleted: "Downloaded {count, number} samples. This export segment is complete.";
+    readonly exportCompleted: "Downloaded {count, plural, one {# sample} other {# samples}}. This export segment is complete.";
     readonly exportContinue: "Download next segment";
     readonly exportCsv: "Export CSV";
-    readonly exportIncomplete: "Downloaded {count, number} samples. This file is incomplete: the 1,000-sample download bound was reached. Continue to download the remaining evidence.";
+    readonly exportIncomplete: "Downloaded {count, plural, one {# sample} other {# samples}}. This file is incomplete: the 1,000-sample download bound was reached. Continue to download the remaining evidence.";
     readonly exportJson: "Export JSON";
     readonly filterByTopic: "Filter by topic";
     readonly findPromptsInPromptResearch: "Find prompts in Prompt Research";
@@ -3381,8 +3467,8 @@ export type CoreMessages = {
       readonly filteredEmpty: "No answers match these filters.";
       readonly insightBuilt: "{engines} {engineCount, plural, one {cites} other {cite}} {domains} in {answers, plural, one {# unbranded answer} other {# unbranded answers}} that do not name you.";
       readonly insightDismiss: "Dismiss";
-      readonly insightLinksNone: "{totalLinks, plural, one {The link does not point} other {None of the # links point}} to {domain}.";
-      readonly insightLinksNoneSite: "{totalLinks, plural, one {The link does not point} other {None of the # links point}} to your site.";
+      readonly insightLinksNone: "{totalLinks, plural, =1 {The link does not point} other {None of the # links point}} to {domain}.";
+      readonly insightLinksNoneSite: "{totalLinks, plural, =1 {The link does not point} other {None of the # links point}} to your site.";
       readonly insightLinksSome: "{ownLinks, number} of {totalLinks, plural, one {# link points} other {# links point}} to {domain}.";
       readonly insightLinksSomeSite: "{ownLinks, number} of {totalLinks, plural, one {# link points} other {# links point}} to your site.";
       readonly insightNoDomains: "{answers, plural, one {# unbranded answer does} other {# unbranded answers do}} not name you, and no other site is cited.";
@@ -3422,7 +3508,7 @@ export type CoreMessages = {
       readonly trendEmpty: "Starts after the second day of answers.";
       readonly trendLegend: "Chart series";
       readonly trendTitle: "Visibility over time";
-      readonly truncated: "These numbers use the newest {count, number} answers. Older answers in this view are not included.";
+      readonly truncated: "These numbers use the newest {count, plural, one {# answer} other {# answers}}. Older answers in this view are not included.";
       readonly unknownCount: "-";
       readonly unknownProvider: "Unknown";
       readonly you: "You";
@@ -3431,15 +3517,15 @@ export type CoreMessages = {
     readonly pause: "Pause";
     readonly popularityUnknown: "Popularity unknown";
     readonly previewConfigurationAndCost: "Preview configuration and cost";
-    readonly previewDescription: "{count, number} active prompts. Preview checks configuration and cost without submitting tasks.";
+    readonly previewDescription: "{count, plural, one {# active prompt} other {# active prompts}}. Preview checks configuration and cost without submitting tasks.";
     readonly previewRun: "Preview run";
     readonly previewUnavailable: "Preview unavailable.";
     readonly previousRun: "Previous run";
-    readonly projectTrackingMeta: "{domain} · {count, number} active prompts · schedules disabled by default";
+    readonly projectTrackingMeta: "{domain} · {count, plural, one {# active prompt} other {# active prompts}} · schedules disabled by default";
     readonly prompt: "Prompt";
     readonly promptAddedToPromptTracker: "Prompt added to Prompt Tracker.";
     readonly promptCategory: "Prompt category";
-    readonly promptCount: "{count, number} prompts";
+    readonly promptCount: "{count, plural, one {# prompt} other {# prompts}}";
     readonly promptResearchDescription: "Find dataset questions about your market and the sites ChatGPT answers cite.";
     readonly prompts: "Prompts";
     readonly promptsTab: {
@@ -3504,7 +3590,7 @@ export type CoreMessages = {
     readonly research: {
       readonly activationRequired: "Activate a paid plan to run this action.";
       readonly added: "{count} prompts added · Open Prompt Tracker";
-      readonly addedSkipped: "{added, number} added, {skipped, number} skipped";
+      readonly addedSkipped: "{added, plural, one {# added} other {# added}}, {skipped, plural, one {# skipped} other {# skipped}}";
       readonly backToQuestions: "Questions";
       readonly brandLookup: "Brand lookup";
       readonly brandLookupHint: "Brand and domain mentions stay in this lookup. The question list uses the keyword dataset.";
@@ -3613,7 +3699,7 @@ export type CoreMessages = {
     readonly runFailed: "Run failed.";
     readonly runHistory: "Run history";
     readonly sampleEvidence: "Sample evidence";
-    readonly savedConfigurationReview: "{count, number} saved prompts. The saved source, model, market and approval remain unchanged until you review a replacement.";
+    readonly savedConfigurationReview: "{count, plural, one {# saved prompt} other {# saved prompts}}. The saved source, model, market and approval remain unchanged until you review a replacement.";
     readonly saveRevision: "Save revision";
     readonly saveSchedule: "Save schedule";
     readonly saveTopic: "Save topic";
@@ -3669,7 +3755,7 @@ export type CoreMessages = {
       readonly tileYourSiteAll: "{links, plural, one {# link all in an answer that already names you} other {# links all in answers that already name you}}";
       readonly tileYourSiteMixed: "{links, plural, one {# link} other {# links}}, {unnamed, plural, one {# is in an answer that does not name you} other {# are in answers that do not name you}}";
       readonly tileYourSiteNone: "No links to your site in these answers";
-      readonly truncated: "Showing the latest {count, number} answers. Older answers in this view are not included.";
+      readonly truncated: "Showing the latest {count, plural, one {# answer} other {# answers}}. Older answers in this view are not included.";
       readonly type: {
         readonly all: "All";
         readonly community: "Community";
@@ -3839,10 +3925,10 @@ export type CoreMessages = {
       readonly ctaSetTargetUrl: "Set target URL";
       readonly ctaSetWinnerUrl: "Set winner URL";
       readonly ctaViewSerp: "View SERP";
-      readonly daysAgo: "{count, number}d ago";
+      readonly daysAgo: "{count, plural, other {#d ago}}";
       readonly deletedEndpoint: "Deleted endpoint";
       readonly delivery: "Delivery: {state}";
-      readonly deliveryCounts: "{accepted, number}/{total, number} accepted ({failed, number} failed, {unknown, number} unknown)";
+      readonly deliveryCounts: "{accepted, plural, one {#} other {#}}/{total, number} accepted ({failed, plural, one {# failed} other {# failed}}, {unknown, plural, one {# unknown} other {# unknown}})";
       readonly deviceDesktop: "Desktop";
       readonly deviceMobile: "Mobile";
       readonly empty: "No alerts match this filter.";
@@ -3870,7 +3956,7 @@ export type CoreMessages = {
       readonly hoursAgo: "{count, number}h ago";
       readonly justNow: "just now";
       readonly last48Hours: "last 48h";
-      readonly loaded: "{count, number} loaded";
+      readonly loaded: "{count, plural, one {# loaded} other {# loaded}}";
       readonly loadMore: "Load 20 more";
       readonly markAllRead: "Acknowledge all";
       readonly markReadError: "Could not acknowledge alerts. Try again.";
@@ -4065,7 +4151,7 @@ export type CoreMessages = {
       readonly statusFailed: "Failed";
       readonly statusSuccess: "Success";
       readonly totalCount: "{count, number} {count, plural, one {event} other {events}}";
-      readonly truncatedCount: "{count} / showing newest {total, number} {total, plural, one {event} other {events}}";
+      readonly truncatedCount: "{count} / showing newest {total, plural, one {# event} other {# events}}";
     };
     readonly log: {
       readonly appendOnly: "Append-only / retained {retentionDays, number} days";
@@ -4163,7 +4249,7 @@ export type CoreMessages = {
         readonly costItemEnded: "Cost item ended";
         readonly costItemUpdated: "Cost item updated";
         readonly creationDenied: "Creation denied";
-        readonly dataCacheSettingsUpdated: "Data cache settings updated";
+        readonly dataCacheSettingsUpdated: "Result reuse settings updated";
         readonly deletionDenied: "Deletion denied";
         readonly deployHookCreated: "Deploy hook created";
         readonly deployHookDeleted: "Deploy hook deleted";
@@ -4176,6 +4262,7 @@ export type CoreMessages = {
         readonly entityRematched: "Business matched again";
         readonly experimentalModulesUpdated: "Experimental modules updated";
         readonly firstRankCheckQueued: "First rank check queued";
+        readonly freeFirstCheckGranted: "Free first rank check granted";
         readonly inspectionBudgetUpdated: "Inspection budget updated";
         readonly inviteAccepted: "Invitation accepted";
         readonly inviteResent: "Invitation resent";
@@ -4239,6 +4326,7 @@ export type CoreMessages = {
         readonly migrationTokenRevoked: "Migration token revoked";
         readonly migrationTokenUsed: "Migration token used";
         readonly notificationPreferencesUpdated: "Notification preferences updated";
+        readonly overviewScheduleUpdated: "Overview refresh schedule updated";
         readonly ownershipTransferred: "Project ownership transferred";
         readonly pageSnapshotTaken: "Day 1 snapshot saved";
         readonly pageVitalsChecked: "Checked Core Web Vitals";
@@ -4369,7 +4457,7 @@ export type CoreMessages = {
         readonly subdomainsHelp: "Counts links to blog.acme-store.com and other subdomains as part of the profile. Does not change the price.";
         readonly targetLabel: "Backlinks target";
         readonly targetPlaceholder: "Enter a domain or URL";
-        readonly topLinks: "Top {count, number} links";
+        readonly topLinks: "Top {count, plural, one {# link} other {# links}}";
         readonly wholeSite: "Whole site";
       };
       readonly aria: "Backlinks";
@@ -4462,7 +4550,7 @@ export type CoreMessages = {
         readonly refreshEstimateUnderCent: "~{sign}< {amount}";
         readonly refreshing: "Refreshing...";
         readonly relative: {
-          readonly daysAgo: "{count, number}d ago";
+          readonly daysAgo: "{count, plural, other {#d ago}}";
           readonly hoursAgo: "{count, number}h ago";
           readonly justNow: "just now";
           readonly minutesAgo: "{count, number}m ago";
@@ -4514,11 +4602,11 @@ export type CoreMessages = {
         readonly backlinks: "Backlinks";
         readonly broken: "Broken";
         readonly coverage: "Coverage";
-        readonly coverageReferringDomains: "{count, number} referring domains";
-        readonly coverageTargetPages: "{count, number} target pages";
+        readonly coverageReferringDomains: "{count, plural, one {# referring domain} other {# referring domains}}";
+        readonly coverageTargetPages: "{count, plural, one {# target page} other {# target pages}}";
         readonly domainAuthority: "Domain authority";
         readonly domains: "{count, plural, one {domain} other {domains}}";
-        readonly fetched: "Fetched {fetched, number} of {total, number} links";
+        readonly fetched: "Fetched {fetched, plural, one {#} other {#}} of {total, plural, one {# link} other {# links}}";
         readonly filterAria: "{label} {count, number} {domains}";
         readonly filters: "Filters";
         readonly filtersAria: "Filters {count, number}";
@@ -4548,9 +4636,9 @@ export type CoreMessages = {
         readonly referringDomains: "Referring domains";
         readonly referringDomainsHint: "One row per linking domain with aggregate metrics";
         readonly rowGroupingAria: "Backlink row grouping";
-        readonly sameFooterLink: "{count, number} more pages carry the same footer link";
+        readonly sameFooterLink: "{count, plural, one {# more page carries} other {# more pages carry}} the same footer link";
         readonly showAll: "Show all";
-        readonly showing: "Showing {shown, number} of {total, number} domains";
+        readonly showing: "Showing {shown, number} of {total, plural, one {# domain} other {# domains}}";
         readonly source: "Source";
         readonly spam: "Spam";
         readonly topPage: "Top page";
@@ -4622,10 +4710,10 @@ export type CoreMessages = {
       readonly headToHeadEmpty: "No competitor rankings have been observed for this market yet.";
       readonly headToHeadFilteredEmpty: "No completed rank checks match the current filters.";
       readonly headToHeadNoChecks: "Run at least one rank check for this market to populate head-to-head rows.";
-      readonly headToHeadScope: "{location} / {language} / {device} · {shared, number} shared of {tracked, number} tracked";
+      readonly headToHeadScope: "{location} / {language} / {device} · {shared, plural, one {# shared} other {# shared}} of {tracked, number} tracked";
       readonly includeAll: "Include all";
       readonly included: "Included";
-      readonly includedExcluded: "{included, number} included · {excluded, number} excluded";
+      readonly includedExcluded: "{included, plural, one {# included} other {# included}} · {excluded, plural, one {# excluded} other {# excluded}}";
       readonly inMarkets: "In markets";
       readonly invalidField: "Check this field and try again.";
       readonly keyword: "Keyword";
@@ -4685,7 +4773,7 @@ export type CoreMessages = {
       readonly sharedKeywordsHeadToHead: "Shared keywords · head-to-head";
       readonly sharedKeywordsPercent: "{count, number} kw · {percent, number}%";
       readonly shareOfVoice: "Share of voice";
-      readonly showingKeywords: "Showing {count, number} of {total, number} keywords";
+      readonly showingKeywords: "Showing {count, plural, one {#} other {#}} of {total, plural, one {# keyword} other {# keywords}}";
       readonly showMore: "Show {count, number} more";
       readonly showMorePositive: "+{count, number} more";
       readonly showTopCompetitors: "Show top competitors";
@@ -4701,7 +4789,7 @@ export type CoreMessages = {
       readonly sovScope: "Visibility across {tracked, number} tracked {tracked, plural, one {keyword} other {keywords}} / {location} / {language} / {device}{partial, select, true { · Partial data} other {}}";
       readonly sovScopeHint: "Compare the selected market and device.";
       readonly suggestedEvidence: "Suggested from persisted evidence.";
-      readonly suggestedEvidenceDetail: "seen on {seenOn, number} of {of, number} keywords / best #{bestPosition, number}";
+      readonly suggestedEvidenceDetail: "seen on {seenOn, number} of {of, plural, one {# keyword} other {# keywords}} / best #{bestPosition, number}";
       readonly trackDeviceKeywords: "Track {device} keywords in this market before using it for SOV.";
       readonly tracked: "Tracked";
       readonly unsavedChanges: "Unsaved changes";
@@ -4823,7 +4911,7 @@ export type CoreMessages = {
       readonly providerNeedsAttention: "Needs attention";
       readonly providerNotConnected: "Not connected";
       readonly relativeDaysFuture: "in {value, number}d";
-      readonly relativeDaysPast: "{value, number}d ago";
+      readonly relativeDaysPast: "{value, plural, other {#d ago}}";
       readonly relativeDueNow: "due now";
       readonly relativeHoursFuture: "in {value, number}h";
       readonly relativeHoursPast: "{value, number}h ago";
@@ -4882,9 +4970,9 @@ export type CoreMessages = {
           readonly inDraft: "In draft";
           readonly metric: "{value, number}";
           readonly metricUnavailable: "-";
-          readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo";
-          readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ {cost, number, ::currency/USD}/mo";
-          readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ < {minimum, number, ::currency/USD}/mo";
+          readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo";
+          readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ {cost, number, ::currency/USD}/mo";
+          readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ < {minimum, number, ::currency/USD}/mo";
           readonly query: "Query";
           readonly selectAll: "Select all";
           readonly selected: "{count, plural, one {# selected} other {# selected}}";
@@ -4959,7 +5047,7 @@ export type CoreMessages = {
       readonly recentlyAddedNotRanked: "Added {age} · Checked - not in top 100";
       readonly recentlyAddedRankingUrl: "Added {age} · {url}";
       readonly recentlyAddedTitle: "Recently added";
-      readonly relativeDays: "{value, number}d ago";
+      readonly relativeDays: "{value, plural, other {#d ago}}";
       readonly relativeHours: "{value, number}h ago";
       readonly relativeJustNow: "just now";
       readonly relativeMinutes: "{value, number}m ago";
@@ -4983,7 +5071,7 @@ export type CoreMessages = {
       readonly trackedKeywords: "Tracked keywords";
       readonly visibility: "Visibility";
       readonly visibilityDescription: "Visibility measures volume-weighted ranking strength in Google's Top 20. 100 means every measured keyword ranks #1. Rankings below #20 do not add Visibility. Shallow or failed checks are not treated as lost rankings.";
-      readonly visibilityDetail: "{measured, number} of {total, number}{limited, select, true { newest} other {}} keywords measured";
+      readonly visibilityDetail: "{measured, plural, one {#} other {#}} of {total, plural, one {# {limited, select, true {newest } other {}}keyword} other {# {limited, select, true {newest } other {}}keywords}} measured";
       readonly visibilityPercentage: "{value, number}%";
     };
     readonly localReport: {
@@ -5036,7 +5124,7 @@ export type CoreMessages = {
       readonly activeMarkets: "{count, number} active {count, plural, one {market} other {markets}} / paused markets excluded";
       readonly change: "Change";
       readonly coverageUnknown: "Coverage unknown";
-      readonly determinateTargetsDescription: "{measured, number} determinate targets out of {expected, number} expected targets. Unknown observations are excluded from the top-10 denominator.";
+      readonly determinateTargetsDescription: "{measured, plural, one {# determinate target} other {# determinate targets}} out of {expected, plural, one {# expected target} other {# expected targets}}. Unknown observations are excluded from the top-10 denominator.";
       readonly freshCoverage: "Fresh data coverage";
       readonly market: "Market";
       readonly noComparison: "No comparison";
@@ -5056,8 +5144,8 @@ export type CoreMessages = {
       readonly top10: "In top 10";
       readonly top10Detail: "{top10, number} of {targets, number} in top 10";
       readonly top10Share: "{value, number}%";
-      readonly top10ShareAriaLabel: "Top-10 share for {market} over the last {days, number} {days, plural, one {day} other {days}}: {trend}";
-      readonly top10Tooltip: "Top-10 share {direction, select, positive {+{change, number}pp} negative {-{change, number}pp} other {{change, number}pp}} vs {start} - {end}, the previous {days, number} {days, plural, one {day} other {days}}.";
+      readonly top10ShareAriaLabel: "Top-10 share for {market} over the last {days, plural, one {# day} other {# days}}: {trend}";
+      readonly top10Tooltip: "Top-10 share {direction, select, positive {+{change, number}pp} negative {-{change, number}pp} other {{change, number}pp}} vs {start} - {end}, the previous {days, plural, one {# day} other {# days}}.";
       readonly top10TooltipDetail: "Targets of this market currently ranking in positions 1 to 10, out of {count, number} active {count, plural, one {target} other {targets}}.";
       readonly trend: "Trend";
       readonly unknownObservation: "Unknown observation";
@@ -5106,7 +5194,7 @@ export type CoreMessages = {
       readonly definition: "See which pages turn unpaid search traffic into sign-ups, purchases, or other goals.";
       readonly deltaNew: "new";
       readonly deltaUnchanged: "unchanged";
-      readonly deltaVersus: "{value} vs previous {days, number} {days, plural, one {day} other {days}}";
+      readonly deltaVersus: "{value} vs previous {days, plural, one {# day} other {# days}}";
       readonly openSearchConsole: "Open Search Console";
       readonly title: "Organic conversions";
       readonly topPages: "Top pages";
@@ -5121,12 +5209,12 @@ export type CoreMessages = {
       readonly now: "now";
       readonly singlePointDescription: "complete one more check to compare positions";
       readonly singlePointTitle: "Trend appears after the next check";
-      readonly takeawayImprovedFirst: "Average position improved {value, number} in the first {days, number} {days, plural, one {day} other {days}} of tracking.";
-      readonly takeawayImprovedLast: "Average position improved {value, number} in the last {days, number} {days, plural, one {day} other {days}}, led by {leader}.";
-      readonly takeawaySlippedFirst: "Average position slipped {value, number} in the first {days, number} {days, plural, one {day} other {days}} of tracking.";
-      readonly takeawaySlippedLast: "Average position slipped {value, number} in the last {days, number} {days, plural, one {day} other {days}}. Biggest drop: {leader}.";
-      readonly takeawaySteadyFirst: "Average position held steady over the first {days, number} {days, plural, one {day} other {days}} of tracking.";
-      readonly takeawaySteadyLast: "Average position held steady over the last {days, number} {days, plural, one {day} other {days}}.";
+      readonly takeawayImprovedFirst: "Average position improved {value, number} in the first {days, plural, one {# day} other {# days}} of tracking.";
+      readonly takeawayImprovedLast: "Average position improved {value, number} in the last {days, plural, one {# day} other {# days}}, led by {leader}.";
+      readonly takeawaySlippedFirst: "Average position slipped {value, number} in the first {days, plural, one {# day} other {# days}} of tracking.";
+      readonly takeawaySlippedLast: "Average position slipped {value, number} in the last {days, plural, one {# day} other {# days}}. Biggest drop: {leader}.";
+      readonly takeawaySteadyFirst: "Average position held steady over the first {days, plural, one {# day} other {# days}} of tracking.";
+      readonly takeawaySteadyLast: "Average position held steady over the last {days, plural, one {# day} other {# days}}.";
       readonly title: "Position trend";
       readonly tooltipAverage: "Average position {position, number, ::.#}";
       readonly tooltipKeyword: "{keyword}: #{position, number, ::.#}";
@@ -5307,7 +5395,7 @@ export type CoreMessages = {
         readonly exportSummary: "Export CSV";
         readonly exportSummaryAria: "Export domain overview summary as CSV";
         readonly fetched: "fetched {relative}";
-        readonly fetchedRows: "{fetched, number} fetched {rows} · {total, select, unknown {total unavailable · remaining unknown · provider requests remaining unknown} other {{totalValue, number} total · {remaining, number} remaining · {requests, number} provider {requests, plural, one {request} other {requests}} remaining at up to 100 rows}}";
+        readonly fetchedRows: "{fetched, number} fetched {rows} · {total, select, unknown {total unavailable · remaining unknown · provider requests remaining unknown} other {{totalValue, number} total · {remaining, number} remaining · {requests, plural, one {# provider request} other {# provider requests}} remaining at up to 100 rows}}";
         readonly freeCached: "free, cached";
         readonly historyCacheHint: "History is cached for {duration}. Switching metrics and ranges after loading is free.";
         readonly historyLoadFailed: "History could not be loaded. The overview report is still available.";
@@ -5322,7 +5410,7 @@ export type CoreMessages = {
         readonly keywordMovements: "Keyword movements";
         readonly keywordRowsMissing: "Keyword rows were not collected with this saved result.";
         readonly keywordRowsTitle: "Keyword rows not collected";
-        readonly keywordsByPosition: "{count, number} keywords by organic position · Estimated";
+        readonly keywordsByPosition: "{count, plural, one {# keyword} other {# keywords}} by organic position · Estimated";
         readonly kpiCompared: "Estimated from the DataForSEO index snapshot of {current}, compared with {previous}. Not tracked ranking data.";
         readonly kpiEstimatedTraffic: "Est. traffic";
         readonly kpiEstimatedValue: "Est. value";
@@ -5337,10 +5425,10 @@ export type CoreMessages = {
         readonly loading: "Domain Overview loading";
         readonly loadKeywords: "Load top organic keywords";
         readonly loadMonthlyHistory: "Load monthly organic history";
-        readonly loadNextKeywords: "Load next {count, number} keywords";
-        readonly loadNextPages: "Load next {count, number} pages";
+        readonly loadNextKeywords: "Load next {count, plural, one {# keyword} other {# keywords}}";
+        readonly loadNextPages: "Load next {count, plural, one {# page} other {# pages}}";
         readonly loadPages: "Load top pages";
-        readonly lostCount: "−{count, number} lost";
+        readonly lostCount: "−{count, plural, one {# lost} other {# lost}}";
         readonly metricKeywords: "Keywords";
         readonly metricTopTen: "Top 10";
         readonly metricTraffic: "Est. traffic";
@@ -5444,7 +5532,7 @@ export type CoreMessages = {
       readonly skipError: "Competitor setup could not be skipped.";
       readonly skipped: "Skipped. Nothing is tracked as a competitor, and share of voice stays off until you confirm a set.";
       readonly suggestions: {
-        readonly evidence: "seen on {seenOn, number} of {of, number} keywords / best #{bestPosition, number}";
+        readonly evidence: "seen on {seenOn, number} of {of, plural, one {# keyword} other {# keywords}} / best #{bestPosition, number}";
         readonly limited: "{coverage} - Limited evidence";
         readonly otherDescription: "These results alone do not establish competition. Add a domain only if it competes with your site.";
         readonly otherTitle: "Other domains in results";
@@ -5504,7 +5592,7 @@ export type CoreMessages = {
       readonly needs_data_source: "Needs a data source first";
       readonly needs_first_check: "Needs first check results";
       readonly needs_keywords: "Needs keywords first";
-      readonly running: "Running - {completed, number} of {total, number} checked";
+      readonly running: "Running - {completed, number} of {total, plural, one {#} other {#}} checked";
       readonly scheduledInDays: "Scheduled - runs in {days, number} {days, plural, one {day} other {days}} at {time} ({timezone})";
       readonly scheduledToday: "Scheduled - runs today at {time} ({timezone})";
       readonly scheduledTomorrow: "Scheduled - runs tomorrow at {time} ({timezone})";
@@ -5537,6 +5625,7 @@ export type CoreMessages = {
       readonly first_check: {
         readonly active: "Run the first check to collect positions for the tracked keywords. Check settings live in the project's tracking settings.";
         readonly done: "Your first completed check saved positions and ranking URLs for its targets. New keywords stay manual until assigned to a schedule in Runs → Schedules.";
+        readonly ready: "Verify your domain in the card above to run your first rank check free.";
       };
     };
   };
@@ -5602,7 +5691,7 @@ export type CoreMessages = {
       readonly download: "Download PNG";
       readonly heading: "MCP app icon";
       readonly imageAlt: "bisibility app icon";
-      readonly meta: "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, number} bytes) · under 10 KB";
+      readonly meta: "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# bytes}}) · under 10 KB";
     };
     readonly endpoint: {
       readonly copy: "Copy MCP URL";
@@ -5946,7 +6035,7 @@ export type CoreMessages = {
       readonly trafficFinished: "Traffic sync finished.";
       readonly trafficKeywordFinished: "Keyword traffic sync finished.";
       readonly trafficNoSource: "No analytics source completed. Check the provider credentials and worker logs.";
-      readonly trafficUpdated: "{keywords, number} keyword and {pages, number} page snapshots updated.";
+      readonly trafficUpdated: "{keywords, plural, one {# keyword} other {# keyword}} and {pages, plural, one {# page} other {# page}} snapshots updated.";
       readonly unknownTime: "unknown time";
     };
     readonly providerManagement: {
@@ -6034,7 +6123,7 @@ export type CoreMessages = {
       readonly internalDescription: "There is a problem on our side. Our team is reviewing it before monitoring resumes. Your provider account does not need to be reconnected.";
       readonly internalHeading: "We could not start this check safely";
       readonly keyword: "Keyword";
-      readonly loaded: "{count, number} of {total, number} checks loaded";
+      readonly loaded: "{count, number} of {total, plural, one {# check} other {# checks}} loaded";
       readonly loadFailed: "Could not load more checks. Your loaded checks are still available.";
       readonly loading: "Loading more checks…";
       readonly loadMore: "Load more";
@@ -6125,10 +6214,10 @@ export type CoreMessages = {
     readonly defaultDevices: "Default devices for future keywords";
     readonly defaultsForFutureKeywords: "Defaults for future keywords";
     readonly desktop: "Desktop";
-    readonly deviceCountNote: "{count, plural, one {One check a run per keyword. You can add the other device later.} other {Each keyword is checked on both, so it bills two checks a run.}}";
+    readonly deviceCountNote: "{count, plural, =1 {One check a run per keyword. You can add the other device later.} other {Each keyword is checked on both, so it bills two checks a run.}}";
     readonly devices: "Devices";
     readonly deviceTracking: {
-      readonly added: "Added tracking for {count, number} keywords.";
+      readonly added: "Added tracking for {count, plural, one {# keyword} other {# keywords}}.";
       readonly confirm: "Add {device} tracking ({count, number})";
       readonly costNotice: "Adding is free. Checks use credits or your provider account.";
       readonly description: "Add missing device variants to this market.";
@@ -6150,7 +6239,7 @@ export type CoreMessages = {
       readonly selectAll: "Select all";
       readonly selectedCount: "{count, number} of {total, number}";
       readonly selectionLimit: "Select up to 500 keywords.";
-      readonly skipped: "Skipped: {existing, number} tracked, {archived, number} archived.";
+      readonly skipped: "Skipped: {existing, plural, one {# tracked} other {# tracked}}, {archived, plural, one {# archived} other {# archived}}.";
       readonly title: "Add device tracking";
     };
     readonly edit: "Edit market";
@@ -6358,7 +6447,7 @@ export type CoreMessages = {
       readonly waiting: "Waiting";
     };
     readonly cwv: {
-      readonly checked: "Checked {count, number} pages.";
+      readonly checked: "Checked {count, plural, one {# page} other {# pages}}.";
       readonly error: {
         readonly invalid_key: "The PageSpeed Insights API key was rejected.";
         readonly no_sample: "Select pages that belong to this project.";
@@ -6457,9 +6546,9 @@ export type CoreMessages = {
         readonly since: "Since snapshot";
       };
       readonly spanLabel: "Period";
-      readonly summaryExisting: "Existing pages {total, number} · {pages, number} of {snapshot, number} pages";
-      readonly summaryFresh: "New pages {total, number} · {pages, number} pages added after the snapshot";
-      readonly summaryRemoved: "Removed {total, number} · {pages, number} pages left the sitemap";
+      readonly summaryExisting: "Existing pages {total, number} · {pages, number} of {snapshot, plural, one {# page} other {# pages}}";
+      readonly summaryFresh: "New pages {total, number} · {pages, plural, one {# page} other {# pages}} added after the snapshot";
+      readonly summaryRemoved: "Removed {total, number} · {pages, plural, one {# page} other {# pages}} left the sitemap";
       readonly tableLabel: "Existing and new pages by tag";
       readonly title: "{metric} added up since the snapshot";
     };
@@ -6498,10 +6587,10 @@ export type CoreMessages = {
     readonly loadFailed: "The page list could not be loaded.";
     readonly missing: "No {source} data for this page.";
     readonly paste: {
-      readonly added: "{count, number} added";
+      readonly added: "{count, plural, one {# added} other {# added}}";
       readonly cancel: "Cancel";
       readonly description: "One URL or path per line, up to 500 lines.";
-      readonly existing: "{count, number} already listed";
+      readonly existing: "{count, plural, one {# already listed} other {# already listed}}";
       readonly label: "URLs";
       readonly line: "Line {line, number}: {value} - {reason}";
       readonly placeholder: "/docs";
@@ -6548,7 +6637,7 @@ export type CoreMessages = {
       readonly notListed: "Not listed";
     };
     readonly snapshot: {
-      readonly bannerCount: "{count, number} pages";
+      readonly bannerCount: "{count, plural, one {# page} other {# pages}}";
       readonly bannerRegistry: "This project had no sitemap, so the snapshot lists every page in the registry. Metrics are not copied. Each source keeps its own daily history.";
       readonly bannerSitemap: "Metrics are not copied. Each source keeps its own daily history, so any metric can be split into pages that existed on this day and pages added later.";
       readonly bannerTitle: "{label} snapshot · {date}";
@@ -6561,7 +6650,7 @@ export type CoreMessages = {
       readonly openAnnotations: "Open in Annotations";
       readonly replace: "Save new snapshot";
       readonly results: "See results since this snapshot";
-      readonly taken: "Page snapshot saved ({count, number} pages).";
+      readonly taken: "Page snapshot saved ({count, plural, one {# page} other {# pages}}).";
     };
     readonly sourceKind: {
       readonly ai_citation: "AI cites";
@@ -6794,7 +6883,7 @@ export type CoreMessages = {
       readonly rateLimitedCount: "{count, number} rate-limited";
       readonly rateLimitedDescription: "Every provider was rate-limited - these retry at the next scheduled run.";
       readonly rateLimitedLower: "rate-limited";
-      readonly rateLimitSummary: "{affected, number} checks hit rate limits {window} - {fallback, number} fallback completions, {skipped, number} skipped; they retry on schedule.";
+      readonly rateLimitSummary: "{affected, plural, one {# check} other {# checks}} hit rate limits {window} - {fallback, plural, one {# fallback completion} other {# fallback completions}}, {skipped, plural, one {# skipped} other {# skipped}}; they retry on schedule.";
       readonly refreshError: "Checks could not be refreshed. Try again.";
       readonly researchMetricsUnavailable: "no volume/KD";
       readonly researchMetricsUnavailableAria: "no volume/KD: {tooltip}";
@@ -6839,7 +6928,7 @@ export type CoreMessages = {
       readonly viaBackup: "via backup ({attemptProvider}) - {primaryProvider} {reason}{position}";
       readonly viewTimeline: "View timeline";
       readonly when: "When";
-      readonly willNeverRun: "{count, number} will never run";
+      readonly willNeverRun: "{count, plural, one {# will never run} other {# will never run}}";
       readonly yesterday: "yesterday";
       readonly yourResult: "Your result at #{position, number}";
     };
@@ -6899,20 +6988,20 @@ export type CoreMessages = {
         readonly droppedOut: "Dropped out";
         readonly droppedOutTip: "No longer in positions 1-{overlap, number}. {boundReason}";
         readonly earlierCompact: "The earlier check kept only its top {count, number}, so its titles, URLs and page features below that are gone.";
-        readonly earlierRetrieved: "The earlier check retrieved only {count, number} positions.";
+        readonly earlierRetrieved: "The earlier check retrieved only {count, plural, one {# position} other {# positions}}.";
         readonly earlierStopped: "The earlier check stopped at your result, so deeper positions were not retrieved.";
         readonly entered: "Entered";
         readonly enteredTip: "Was not in positions 1-{overlap, number} at the earlier check.";
         readonly fullOnly: "Comparison stays available between checks that both hold full detail.";
         readonly insufficientOverlap: "The two checks overlap over fewer than three positions, so there is nothing to compare.";
         readonly laterCompact: "The later check kept only its top {count, number}, so its titles, URLs and page features below that are gone.";
-        readonly laterRetrieved: "The later check retrieved only {count, number} positions.";
+        readonly laterRetrieved: "The later check retrieved only {count, plural, one {# position} other {# positions}}.";
         readonly laterStopped: "The later check stopped at your result, so deeper positions were not retrieved.";
         readonly movedDown: "Moved down";
-        readonly movedDownTip: "Moved down {count, number} positions.";
+        readonly movedDownTip: "Moved down {count, plural, one {# position} other {# positions}}.";
         readonly movedUp: "Moved up";
         readonly movedUpLimited: "You moved up from #{from, number} to #{to, number}. The later check stopped there, so the positions you passed were not retrieved again and their movement cannot be shown.";
-        readonly movedUpTip: "Moved up {count, number} positions.";
+        readonly movedUpTip: "Moved up {count, plural, one {# position} other {# positions}}.";
         readonly noStored: "The {date} check has no stored results at all, so there is nothing to line up against the other one.";
         readonly notComparable: "COMPARISON NOT POSSIBLE";
         readonly positionChange: "#{from, number} -> #{to, number}";
@@ -6975,7 +7064,7 @@ export type CoreMessages = {
         readonly metricsUnavailable: "Keyword metrics unavailable from this provider.";
         readonly nextCheck: "Next check: {date}";
         readonly nextCheckLabel: "Next check";
-        readonly noChecksDays: "No checks in the last {days, number} days.";
+        readonly noChecksDays: "No checks in the last {days, plural, one {# day} other {# days}}.";
         readonly noChecksRange: "No checks in this range";
         readonly noRankingUrl: "No ranking URL observed yet";
         readonly notAvailable: "Not available";
@@ -6991,7 +7080,7 @@ export type CoreMessages = {
         readonly positionHistoryChart: "Position history empty chart";
         readonly positionHistoryRange: "Position history range";
         readonly rankingUrl: "Ranking URL";
-        readonly reportingLag: "Search Console data arrives with an approximately {days, number}-day reporting lag.";
+        readonly reportingLag: "Search Console data arrives with an approximately {days, plural, one {#-day} other {#-day}} reporting lag.";
         readonly runCheck: "Run check";
         readonly searchConsole: "Search Console";
         readonly searchPerformance: "Search performance";
@@ -7006,8 +7095,8 @@ export type CoreMessages = {
         readonly targetMismatch: "Target mismatch";
         readonly top: "Top {depth, number}";
         readonly trackedSince: "Tracked since {date}";
-        readonly trailingDays: "Trailing {days, number} days";
-        readonly urlsRanking: "{count, number} URLs ranking";
+        readonly trailingDays: "Trailing {days, plural, one {# day} other {# days}}";
+        readonly urlsRanking: "{count, plural, one {# URL} other {# URLs}} ranking";
         readonly volume: "Volume";
         readonly whatChanged: "What changed";
       };
@@ -7157,9 +7246,9 @@ export type CoreMessages = {
         readonly latestUnavailable: "Latest unavailable";
         readonly marketPosition: "{market} #{position, number}";
         readonly markets: "{count, plural, one {# market} other {# markets}}";
-        readonly moreMarkets: "+{count, number} more markets - filter in the grid to compare them";
+        readonly moreMarkets: "+{count, plural, one {# more market} other {# more markets}} - filter in the grid to compare them";
         readonly nextCheckLabel: "Next check";
-        readonly noChecks: "No checks in the last {days, number} days.";
+        readonly noChecks: "No checks in the last {days, plural, one {# day} other {# days}}.";
         readonly normalization: "Checks with different depths or ranking methods are shown separately.";
         readonly notApplicable: "n/a";
         readonly notEnough: "Not enough history to chart yet.";
@@ -7170,7 +7259,7 @@ export type CoreMessages = {
         readonly positionSeries: "Position";
         readonly positionUnavailable: "position unavailable";
         readonly range: "Position history range";
-        readonly rangeDays: "{count, number} days";
+        readonly rangeDays: "{count, plural, one {# day} other {# days}}";
         readonly recordedPosition: "Recorded position";
         readonly scope: "Position history scope";
         readonly target: "TARGET #{target, number}";
@@ -7226,7 +7315,7 @@ export type CoreMessages = {
       readonly quality: {
         readonly asOf: "Data as of";
         readonly baseline: "Baseline";
-        readonly bestCount: "{count, number} confirmed checks";
+        readonly bestCount: "{count, plural, one {# confirmed check} other {# confirmed checks}}";
         readonly bestCurrentDefinition: "Best #{position, number} for the current definition";
         readonly bestLastKnownDefinition: "Best #{position, number} for the last known definition";
         readonly bestSummary: "Best recorded: #{position, number}";
@@ -7478,7 +7567,7 @@ export type CoreMessages = {
         readonly countryLevelRunTooltip: "Fallback provider does not support city-level locations. This check ran at country level, so the position may not be comparable with your city history.";
         readonly countryLevelShort: "country-level";
         readonly countryLevelTooltip: "The provider could not retrieve city-level results for this check, so the position may not be comparable with city history.";
-        readonly daysAgo: "{days, number} days ago";
+        readonly daysAgo: "{days, plural, one {# day} other {# days}} ago";
         readonly description: "What Google returned around your result, kept from the moment each check ran.";
         readonly downloadCsv: "Download CSV";
         readonly downloadJson: "Download JSON";
@@ -7486,7 +7575,7 @@ export type CoreMessages = {
         readonly earlierThanFrom: "earlier than From";
         readonly extension: {
           readonly action: "Fetch next 10 results";
-          readonly added: "{count, number} added · {duplicates, number} duplicates skipped";
+          readonly added: "{count, plural, one {# added} other {# added}} · {duplicates, plural, one {# duplicate skipped} other {# duplicates skipped}}";
           readonly addedTitle: "Results added after the check";
           readonly cancel: "Cancel";
           readonly complete: "No more pages are available, or this snapshot has reached the top 100.";
@@ -7595,7 +7684,7 @@ export type CoreMessages = {
         readonly gapPositions: "Positions {start, number}-{end, number}";
         readonly gapStopped: "Stopped after finding your domain. The remaining positions have no saved results; this does not mean they were empty.";
         readonly gapUnknown: "These positions were not retrieved for this check. They are unknown, not empty.";
-        readonly hostedRetention: "Full detail is kept for {days, number} days on hosted workspaces.";
+        readonly hostedRetention: "Full detail is kept for {days, plural, one {# day} other {# days}} on hosted workspaces.";
         readonly jumpToDate: "Jump to date";
         readonly jumpToResult: "Jump to your result";
         readonly ladderAria: "Retrieved results";
@@ -7634,7 +7723,7 @@ export type CoreMessages = {
           readonly load: "Load overview";
           readonly maximum: "Maximum cost";
           readonly notLoaded: "Detected, content not loaded";
-          readonly quantity: "{count, number} SerpApi searches";
+          readonly quantity: "{count, plural, one {# SerpApi search} other {# SerpApi searches}}";
           readonly refetch: "Fetch a fresh overview";
           readonly running: "Fetching the overview. You can leave this page.";
           readonly saved: "Saved overview from {date}. Shown again at no cost.";
@@ -7653,9 +7742,9 @@ export type CoreMessages = {
         readonly resultIndeterminate: "Rank indeterminate: requested depth not covered";
         readonly retained: "top {count, number} kept";
         readonly retentionTip: "Hosted workspaces keep full detail for a fixed window. Self hosted instances keep it for as long as you keep the database.";
-        readonly retrieved: "{retrieved, number}{requested, select, empty {} other { of {requested}}} retrieved";
+        readonly retrieved: "{retrieved, plural, one {#} other {#}}{requested, select, empty {} other { of {requested}}} retrieved";
         readonly samePosition: "Same position";
-        readonly savedResults: "{count, number} results saved · requested Top {depth, number}";
+        readonly savedResults: "{count, plural, one {# result} other {# results}} saved · requested Top {depth, number}";
         readonly selected: "selected";
         readonly selectedAsFrom: "selected as From";
         readonly selectedAsTo: "selected as To";
@@ -7698,13 +7787,13 @@ export type CoreMessages = {
         readonly landingEmpty: "No stored page data for {path}. Fetch analytics to check the connected sources.";
         readonly landingNeedsUrl: "Set a target URL or complete a rank check that finds a ranking URL to match landing-page analytics.";
         readonly landingPerformance: "Landing page performance";
-        readonly lastDays: "last {days, number} days";
+        readonly lastDays: "last {days, plural, one {# day} other {# days}}";
         readonly minutesSeconds: "{minutes, number}m {seconds, number}s";
         readonly noData: "No data";
         readonly pageviews: "Pageviews";
         readonly scrollDepth: "Scroll depth";
         readonly searchPerformance: "Search performance";
-        readonly searchPerformanceHelp: "Google Search Console reports clicks, impressions, click-through rate, and average position for this keyword over {days, number} days.";
+        readonly searchPerformanceHelp: "Google Search Console reports clicks, impressions, click-through rate, and average position for this keyword over {days, plural, one {# day} other {# days}}.";
         readonly seconds: "{seconds, number}s";
         readonly sessions: "Sessions";
         readonly sync: {
@@ -7742,7 +7831,7 @@ export type CoreMessages = {
         readonly csvUnsupportedDelimiter: "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.";
         readonly downloadTemplate: "Download template.csv";
         readonly dropzone: {
-          readonly accept: "CSV or XLSX";
+          readonly accept: "CSV, TSV, TXT, or XLSX";
           readonly drop: "Drop CSV or XLSX here";
           readonly inMemory: "Files are parsed in memory for import and never stored.";
           readonly parsed: "{count, plural, one {# keyword parsed} other {# keywords parsed}}";
@@ -7797,7 +7886,7 @@ export type CoreMessages = {
           readonly upload: "Upload";
         };
         readonly subtitle: "Bulk-add keywords from CSV or XLSX.";
-        readonly summary: "{created, number} added, {skipped, number} skipped, {failed, number} failed.";
+        readonly summary: "{created, plural, one {# added} other {# added}}, {skipped, plural, one {# skipped} other {# skipped}}, {failed, plural, one {# failed} other {# failed}}.";
         readonly table: {
           readonly city: "City";
           readonly country: "Country";
@@ -7827,10 +7916,13 @@ export type CoreMessages = {
       };
       readonly management: {
         readonly add: {
+          readonly addedToast: "{created} keyword(s) added";
+          readonly addedWithSkippedToast: "{created} added, {skipped} already tracked";
           readonly addFailed: "Keywords could not be added. Try again.";
           readonly adding: "Adding...";
           readonly addKeywords: "Add keywords";
           readonly addPausedKeywords: "Add paused keywords";
+          readonly alreadyTracked: "{count} already tracked";
           readonly alreadyTrackedRows: "All parsed keywords are already tracked for their location and device.";
           readonly api: "API";
           readonly apiDescription: "Batch-add keywords from your own scripts or CI. Authenticate with a project API key.";
@@ -7855,6 +7947,7 @@ export type CoreMessages = {
           readonly drawerDescription: "Track new keywords in Google.";
           readonly drawerDescriptionForDomain: "Track where {domain} ranks in Google.";
           readonly drawerTitle: "Add keywords";
+          readonly duplicateLines: "{count} duplicate(s) in list";
           readonly editCsv: "Edit CSV";
           readonly inProject: "In project";
           readonly intent: "Intent";
@@ -7878,7 +7971,7 @@ export type CoreMessages = {
           readonly marketArchived: "Market {market} is not tracked by this project. Add it in Markets first.";
           readonly marketDrawerBack: "Back to keyword";
           readonly marketDrawerCancel: "Cancel";
-          readonly marketDrawerChecksPerRun: "{markets, plural, one {# market} other {# markets}} x {devices, plural, one {# device} other {# devices}} = {checks, number} checks per run";
+          readonly marketDrawerChecksPerRun: "{markets, plural, one {# market} other {# markets}} x {devices, plural, one {# device} other {# devices}} = {checks, plural, one {# check} other {# checks}} per run";
           readonly marketDrawerDelta: "{direction, select, positive {+} other {}}{count, number} {count, plural, one {check} other {checks}} per run.";
           readonly marketDrawerDescription: "The market is added to the project and selected for these keywords.";
           readonly marketDrawerKeywordDescription: "This keyword is tracked for every selected market and device.";
@@ -7893,7 +7986,7 @@ export type CoreMessages = {
           readonly marketDrawerTitle: "Markets and devices";
           readonly marketDrawerUpdated: "Updated markets and devices";
           readonly marketDrawerUpdateFailed: "Markets and devices could not be updated.";
-          readonly marketLimit: "This project can track up to {count, number} markets.";
+          readonly marketLimit: "This project can track up to {count, plural, one {# market} other {# markets}}.";
           readonly marketPaused: "Paused";
           readonly markets: "Markets";
           readonly marketsAddFailed: "Markets could not be added.";
@@ -7913,6 +8006,7 @@ export type CoreMessages = {
           readonly pausedMarketsHint: "You can prepare keywords in paused markets. They will not be checked until those markets are resumed. Schedule estimates show the cost after resuming.";
           readonly perLineTargetMarkets: "Per-line target URLs cannot be combined with multiple markets.";
           readonly projectDefaultSchedule: "Project default, {frequency}";
+          readonly quotaCount: "{count} / {max}";
           readonly required: "Required";
           readonly reviewKeywords: "Review keywords";
           readonly reviewMore: "+{count, number} more";
@@ -7934,10 +8028,12 @@ export type CoreMessages = {
           readonly targetHint: "This URL applies to all keywords. You can overwrite it above with | URL.";
           readonly targetPathPlaceholder: "/page";
           readonly targetUrl: "Target URL";
+          readonly tooLongLines: "{count} over {max} chars";
           readonly topic: "Topic";
           readonly topicPlaceholder: "e.g. Product";
           readonly tracking: "Tracking";
           readonly trackingHint: "You pay your SERP provider per check. Optionally narrow to a city, or duplicate after adding for more devices and locations.";
+          readonly uploadFile: "CSV or TXT";
           readonly validKeywords: "{count, number} valid {count, plural, one {keyword} other {keywords}}";
         };
         readonly bulk: {
@@ -8152,7 +8248,7 @@ export type CoreMessages = {
           readonly coverageUnknown: "Coverage unknown";
           readonly currentPage: "Current page: {summary}";
           readonly currentView: "the current view";
-          readonly daysAgo: "{count, number}d ago";
+          readonly daysAgo: "{count, plural, other {#d ago}}";
           readonly deleteFailed: "The keyword could not be deleted.";
           readonly deviceDesktop: "Desktop";
           readonly deviceMobile: "Mobile";
@@ -8474,7 +8570,7 @@ export type CoreMessages = {
           readonly previousPage: "Previous page";
           readonly range: "{start, number}-{end, number} of {total, number}";
           readonly relative: {
-            readonly daysAgo: "{count, number}d ago";
+            readonly daysAgo: "{count, plural, other {#d ago}}";
             readonly hoursAgo: "{count, number}h ago";
             readonly justNow: "just now";
             readonly minutesAgo: "{count, number}m ago";
@@ -8516,7 +8612,7 @@ export type CoreMessages = {
           readonly trackingUnavailable: "tracking all {count, number} has an unavailable estimate at daily checks";
           readonly trackNow: "Track now";
           readonly trend: "Trend";
-          readonly variants: "+{count, number} variants";
+          readonly variants: "+{count, plural, one {# variant} other {# variants}}";
           readonly volume: "Volume";
           readonly volumeTrend: "Monthly volume trend for {keyword}";
         };
@@ -8673,7 +8769,7 @@ export type CoreMessages = {
         readonly top: "Top 3 by traffic";
         readonly tracked: "Already tracked";
         readonly use: "Use {count, plural, one {# keyword} other {# keywords}}";
-        readonly variants: "+{count, number} variants";
+        readonly variants: "+{count, plural, one {# variant} other {# variants}}";
         readonly volume: "Volume";
       };
       readonly sources: {
@@ -8703,9 +8799,9 @@ export type CoreMessages = {
         readonly inDraft: "In draft";
         readonly metric: "{value, number}";
         readonly metricUnavailable: "-";
-        readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo";
-        readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ {cost, number, ::currency/USD}/mo";
-        readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ < {minimum, number, ::currency/USD}/mo";
+        readonly monthlyChecks: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo";
+        readonly monthlyChecksCost: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ {cost, number, ::currency/USD}/mo";
+        readonly monthlyChecksCostBelowCent: "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ < {minimum, number, ::currency/USD}/mo";
         readonly query: "Query";
         readonly selectAll: "Select all";
         readonly selected: "{count, plural, one {# selected} other {# selected}}";
@@ -8900,7 +8996,7 @@ export type CoreMessages = {
       readonly estimatedTotal: "Estimated total";
       readonly freshSearch: "Run a fresh search";
       readonly history: "Recent searches";
-      readonly historyCount: "{count, number} searches";
+      readonly historyCount: "{count, plural, one {# search} other {# searches}}";
       readonly historyEmpty: "No matching searches";
       readonly historyFailed: "Could not load this search. Try again.";
       readonly historyLoading: "Loading searches…";
@@ -8993,7 +9089,7 @@ export type CoreMessages = {
       readonly backlinks: "Backlinks";
       readonly collected: "Collected {date}";
       readonly domainOverview: "Domain Overview";
-      readonly freshFor: "Fresh for {days, number} days";
+      readonly freshFor: "Fresh for {days, plural, one {# day} other {# days}}";
       readonly keywordResearch: "Keyword Research";
       readonly newLookup: "New lookup";
       readonly noSavedResults: "No saved {module} results";
@@ -9127,7 +9223,7 @@ export type CoreMessages = {
       readonly savedCount: "Saved {count, number} {count, plural, one {keyword} other {keywords}}";
       readonly savedLink: "Saved / view in Keywords";
       readonly tracked: "Tracked";
-      readonly variants: "+{count, number} variants";
+      readonly variants: "+{count, plural, one {# variant} other {# variants}}";
       readonly viewSaved: "View in Keywords / Saved";
     };
     readonly search: {
@@ -9146,7 +9242,7 @@ export type CoreMessages = {
       readonly noSeedHint: "Enter a seed keyword first - the price appears here";
       readonly pricing: "How is this priced?";
       readonly removeSeed: "Remove {seed}";
-      readonly resultLimit: "{count, number} results";
+      readonly resultLimit: "{count, plural, one {# result} other {# results}}";
       readonly resultsLimitAria: "Results limit";
       readonly seedAria: "Seed keyword";
       readonly seedHelp: "Press Enter or comma after each keyword. Up to 5 keywords.";
@@ -9781,11 +9877,11 @@ export type CoreMessages = {
         readonly clearSelection: "Clear selection ({count, number})";
         readonly listScope: "List scope";
         readonly manual: "Manual";
-        readonly matches: "Matches {count, number} now. New keywords will not join automatically.";
+        readonly matches: "Matches {count, plural, one {#} other {#}} now. New keywords will not join automatically.";
         readonly noMatches: "No keywords match.";
         readonly onSchedule: "on {name}";
         readonly schedule: "Schedule";
-        readonly selectAll: "Select all {count, number} matching";
+        readonly selectAll: "Select all {count, plural, one {#} other {#}} matching";
         readonly selected: "{count, plural, one {# selected} other {# selected}}";
         readonly submitFailed: "Could not add keywords to this schedule. Try again.";
         readonly toSchedule: "to {name}";
@@ -9794,7 +9890,7 @@ export type CoreMessages = {
         readonly always: "Always {label}";
         readonly cancel: "Cancel";
         readonly cronExpression: "Cron expression";
-        readonly cronTooLong: "Cron expressions are {maximum, number} characters or fewer.";
+        readonly cronTooLong: "Cron expressions are {maximum, plural, one {# character} other {# characters}} or fewer.";
         readonly customCron: "Custom cron";
         readonly customPreview: "Custom cron schedule.";
         readonly depth: "Depth";
@@ -9840,7 +9936,7 @@ export type CoreMessages = {
         readonly saving: "Saving...";
         readonly schedule: "Schedule";
         readonly scheduleName: "Enter a schedule name.";
-        readonly scheduleNameTooLong: "Schedule names are {maximum, number} characters or fewer.";
+        readonly scheduleNameTooLong: "Schedule names are {maximum, plural, one {# character} other {# characters}} or fewer.";
         readonly startWindow: "Start window";
         readonly startWindowHelp: "Spreads the start so schedules firing at the same time do not hit the provider at once.";
         readonly thirtyMinuteSteps: "Use :00 or :30, e.g. 09:00 or 09:30.";
@@ -10037,7 +10133,7 @@ export type CoreMessages = {
       readonly connectProvider: "Connect a supporting provider";
       readonly cost: "Cost";
       readonly costUnknown: "Cost not confirmed";
-      readonly dayProgress: "{completed, number} / {total, number} {total, plural, one {finalized day} other {finalized days}}";
+      readonly dayProgress: "{completed, number} / {total, plural, one {# finalized day} other {# finalized days}}";
       readonly finalizedDays: "Finalized days";
       readonly keywordCount: "{count, plural, one {# keyword} other {# keywords}}";
       readonly knownCost: "Known cost {cost} + unconfirmed";
@@ -10061,7 +10157,7 @@ export type CoreMessages = {
       readonly reviewIssue: "Review issue";
       readonly reviewUsage: "Review budget and usage";
       readonly sampleCount: "Samples: {count, number}";
-      readonly sampleProgress: "{completed, number} / {total, number} samples";
+      readonly sampleProgress: "{completed, number} / {total, plural, one {# sample} other {# samples}}";
       readonly scope: "Scope";
       readonly searchConsole: "Search Console";
       readonly searchConsoleImport: "Search Console import";
@@ -10069,7 +10165,7 @@ export type CoreMessages = {
       readonly status: "Status";
       readonly statusLegend: "Status meanings";
       readonly submitted: "Submitted";
-      readonly targetProgress: "{completed, number} / {total, number} {total, plural, one {target} other {targets}}";
+      readonly targetProgress: "{completed, number} / {total, plural, one {# target} other {# targets}}";
       readonly targets: "Targets";
       readonly type: "Type";
       readonly unit: "Unit";
@@ -10124,7 +10220,7 @@ export type CoreMessages = {
       readonly archivedPropertyMatchesProject: "Matches this project";
       readonly averagePosition: "Avg pos";
       readonly avgPositionTip: "Average position in Google's results over the selected window, weighted by impressions. Decimals because it is an average, not a single rank.";
-      readonly backfillSyncTitle: "The {months, number}-month import is still running. A manual sync queues behind it and would spend load quota twice.";
+      readonly backfillSyncTitle: "The {months, plural, one {#-month} other {#-month}} import is still running. A manual sync queues behind it and would spend load quota twice.";
       readonly cancel: "Cancel";
       readonly chooseProperty: "Choose a property";
       readonly clicks: "Clicks";
@@ -10169,8 +10265,8 @@ export type CoreMessages = {
       readonly drawerClickCount: "{count, number} {count, plural, one {click} other {clicks}}";
       readonly drawerClicksPerDay: "Clicks per day";
       readonly drawerFinalizedDay: "{count, number} finalized {count, plural, one {day} other {days}}";
-      readonly drawerListTitleBand: "{count, number} queries ranking below the top three";
-      readonly drawerListTitleOverlap: "{count, number} queries answered by more than one page";
+      readonly drawerListTitleBand: "{count, plural, one {# query} other {# queries}} ranking below the top three";
+      readonly drawerListTitleOverlap: "{count, plural, one {# query} other {# queries}} answered by more than one page";
       readonly drawerLoading: "Reading your stored rows";
       readonly drawerNoClicksMany: "No clicks on any of these {days, number} days. The impressions above are views without a click.";
       readonly drawerNoClicksOne: "No clicks on this 1 day. The impressions above are views without a click.";
@@ -10201,7 +10297,7 @@ export type CoreMessages = {
       readonly drawerTracked: "Tracked in Rank Tracker";
       readonly engagement: "Engagement";
       readonly engagementRateTip: "imported before engagement and key events were tracked";
-      readonly exportCsv: "Export CSV ({count, number} rows)";
+      readonly exportCsv: "Export CSV ({count, plural, one {# row} other {# rows}})";
       readonly exportFailed: "The export could not be built. Try again.";
       readonly exportTruncated: "The file carries the {count, number} busiest queries of this window. Choose a shorter window for the rest.";
       readonly firstLook: "First look";
@@ -10331,8 +10427,8 @@ export type CoreMessages = {
       readonly refreshAriaLabel: "Refresh stored insights";
       readonly retentionFullCloud: "Kept in your workspace past Google's 16-month window, yours to export any time";
       readonly retentionFullSelfHost: "Kept in your database past Google's 16-month window";
-      readonly retentionPlannedCloud: "Keeping the planned {months, number} months in your workspace, yours to export any time";
-      readonly retentionPlannedSelfHost: "Keeping the planned {months, number} months in your database";
+      readonly retentionPlannedCloud: "Keeping the planned {months, plural, one {# month} other {# months}} in your workspace, yours to export any time";
+      readonly retentionPlannedSelfHost: "Keeping the planned {months, plural, one {# month} other {# months}} in your database";
       readonly retry: "Retry";
       readonly retrying: "Retrying…";
       readonly rowsFailed: "More rows could not be loaded. Try again.";
@@ -10386,8 +10482,8 @@ export type CoreMessages = {
       readonly syncPausedRetry: "Retry the history import before fetching new finalized data.";
       readonly syncPausedUser: "Resume the history import before fetching new finalized data.";
       readonly syncPauseTooltip: "Pausing longer than Google's 16-month window permanently loses the oldest unimported days.";
-      readonly syncPreflightDays: "Importing {months, number} months takes about {requests, number} requests to Google, spread over {days, number} days.";
-      readonly syncPreflightHours: "Importing {months, number} months takes about {requests, number} requests to Google, spread over about {hours, number} hours.";
+      readonly syncPreflightDays: "Importing {months, plural, one {# month} other {# months}} takes about {requests, plural, one {# request} other {# requests}} to Google, spread over {days, plural, one {# day} other {# days}}.";
+      readonly syncPreflightHours: "Importing {months, plural, one {# month} other {# months}} takes about {requests, plural, one {# request} other {# requests}} to Google, spread over about {hours, plural, one {# hour} other {# hours}}.";
       readonly syncReady: "Fetch anything Google has finalized since the last run.";
       readonly syncRequiresProperty: "Connect a Search Console property first.";
       readonly syncStatusCompleted: "Completed";
@@ -10411,7 +10507,7 @@ export type CoreMessages = {
       readonly syncSupportingRuntimeUnavailable: "Current runtime facts are unavailable. Refresh to check again.";
       readonly syncSupportingWaitingForData: "Google has not reported finalized search data for this property yet.";
       readonly syncSupportingWorkerUnavailable: "The active worker is unavailable or does not match this import.";
-      readonly syncTitleBackfill: "The {months, number}-month import is still running. A manual sync queues behind it and would spend load quota twice.";
+      readonly syncTitleBackfill: "The {months, plural, one {#-month} other {#-month}} import is still running. A manual sync queues behind it and would spend load quota twice.";
       readonly syncTitleCooldown: "Finalized days change once a day, so a second sync inside the cooldown would return the same rows.";
       readonly syncTitlePausedProvider: "The provider limit must reset before finalized data can be fetched. The import resumes automatically.";
       readonly syncTitlePausedReauth: "Reconnect Search Console before fetching new finalized data.";
@@ -10477,14 +10573,14 @@ export type CoreMessages = {
       readonly trackToastScheduled: "Tracked {frequency} in Rank Tracker.";
       readonly trustCoverage: "Coverage";
       readonly trustCoverageSummary: "Query text on <clicksValue>{clicks, number}%</clicksValue> of clicks · <impressionsValue>{impressions, number}%</impressionsValue> of impressions{capHit}";
-      readonly trustDeepHistory: "{completed, number} of {total, number} months";
+      readonly trustDeepHistory: "{completed, number} of {total, plural, one {# month} other {# months}}";
       readonly trustFreshness: "Freshness";
       readonly trustRetention: "Retention";
       readonly tryConnectingAgain: "Try connecting again";
       readonly urlPrefixProperty: "URL-prefix property";
       readonly useThisProperty: "Use this property";
       readonly waitingForFirstData: "Google has not reported any search data for this property yet. We check daily and will import automatically when it appears.";
-      readonly yearOverYearNeeds: "Needs {required, number} months of history - {imported, number} of {target, number} imported";
+      readonly yearOverYearNeeds: "Needs {required, plural, one {# month} other {# months}} of history - {imported, number} of {target, number} imported";
     };
     readonly indexing: {
       readonly allChanges: "All changes";
@@ -10503,8 +10599,8 @@ export type CoreMessages = {
       readonly changes: "Changes";
       readonly changeTransition: "{previous} -> {next}";
       readonly checkedAt: "Last inspected";
-      readonly checksBreakdown: "{indexed, number} indexed, {notIndexed, number} not indexed, {failed, number} failed inspections, {notChecked, number} not checked";
-      readonly checksIndexed: "{indexed, number} of {total, number} indexed";
+      readonly checksBreakdown: "{indexed, plural, one {# indexed} other {# indexed}}, {notIndexed, plural, one {# not indexed} other {# not indexed}}, {failed, plural, one {# failed inspection} other {# failed inspections}}, {notChecked, plural, one {# not checked} other {# not checked}}";
+      readonly checksIndexed: "{indexed, number} of {total, plural, one {#} other {#}} indexed";
       readonly checksToday: "{count, plural, one {# check} other {# checks}} (estimate)";
       readonly coverageState: "Indexing state";
       readonly crawledAs: "Crawled as";
@@ -10709,13 +10805,13 @@ export type CoreMessages = {
       readonly previous: "Previous";
       readonly progress: {
         readonly availableQuota: "Uses the quota Google leaves available.";
-        readonly checked: "Checked {checked, number} of {total, number} URLs";
+        readonly checked: "Checked {checked, plural, one {#} other {#}} of {total, plural, one {# URL} other {# URLs}}";
         readonly daysLeft: "About {days, plural, one {# day} other {# days}} left";
         readonly limitZero: "The daily limit is 0, so nothing is checked.";
         readonly meter: "Checked URLs";
         readonly off: "Checking is off.";
-        readonly perDay: "{count, number} URLs a day. Next batch at {time}.";
-        readonly perDayNoTime: "{count, number} URLs a day. The next batch time is not available.";
+        readonly perDay: "{count, plural, one {# URL} other {# URLs}} a day. Next batch at {time}.";
+        readonly perDayNoTime: "{count, plural, one {# URL} other {# URLs}} a day. The next batch time is not available.";
         readonly settings: "Indexing settings";
         readonly sources: "Sitemap {sitemap, number} · Rank Tracker targets {targets, number} · Added by hand {manual, number}";
         readonly tooltip: "Checks use the URL Inspection API. The daily quota is shared by the whole Search Console property and resets at midnight Pacific.";
@@ -10737,7 +10833,7 @@ export type CoreMessages = {
         readonly empty: "No not-indexed URLs with a coverage state.";
         readonly export: "Export CSV";
         readonly exportFailed: "The export could not be created.";
-        readonly exportTruncated: "The export includes the first {rows, number} URLs.";
+        readonly exportTruncated: "The export includes the first {rows, plural, one {# URL} other {# URLs}}.";
         readonly genericDocs: "Google's indexing documentation";
         readonly openInPages: "Open in Pages";
         readonly title: "Not indexed, by reason";
@@ -10755,7 +10851,7 @@ export type CoreMessages = {
       readonly sitemap: "Sitemap";
       readonly sitemapChild: "In index";
       readonly sitemapErrors: "{count, plural, one {# error} other {# errors}}";
-      readonly sitemapIndex: "Index of {count, number}";
+      readonly sitemapIndex: "Index of {count, plural, one {#} other {#}}";
       readonly sitemapNextRun: "Next background run: {date}, your time.";
       readonly sitemapOk: "OK";
       readonly sitemapPending: "Pending";
@@ -10786,14 +10882,14 @@ export type CoreMessages = {
       readonly source: "Source";
       readonly sourceManual: "On demand";
       readonly sourceTracked: "Sitemap or keyword target";
-      readonly stillChecking: "Still checking: {remaining, number} of {total, number} URLs not checked yet";
+      readonly stillChecking: "Still checking: {remaining, number} of {total, plural, one {# URL} other {# URLs}} not checked yet";
       readonly stops: {
         readonly off: "No inspections: mode off";
         readonly quota: "Daily quota reached";
       };
       readonly storedDescription: "Google's stored indexed state, not a live test. Opening this drawer makes no Google request.";
       readonly storedState: "Results reflect Google's last known indexing state.";
-      readonly stripSummary: "{start} to {end}: {indexed, number} indexed days, {notIndexed, number} not indexed days, {notChecked, number} not checked days.";
+      readonly stripSummary: "{start} to {end}: {indexed, plural, one {# indexed day} other {# indexed days}}, {notIndexed, plural, one {# not indexed day} other {# not indexed days}}, {notChecked, plural, one {# not checked day} other {# not checked days}}.";
       readonly tiles: {
         readonly indexedShare: "{percent} of checked";
         readonly names: {
@@ -10811,7 +10907,7 @@ export type CoreMessages = {
       readonly title: "Page indexing";
       readonly todayLabel: "Today";
       readonly trendCaption: "Counts are from our inspections, so early days cover fewer URLs.";
-      readonly trendChecked: "Checked {checked, number} of {total, number} URLs";
+      readonly trendChecked: "Checked {checked, plural, one {#} other {#}} of {total, plural, one {# URL} other {# URLs}}";
       readonly trendEmpty: "Nothing inspected yet. History starts with the first inspection; there is no backfill.";
       readonly trendTitle: "Page indexing over time";
       readonly unspecifiedReason: "Unspecified";
@@ -10829,7 +10925,7 @@ export type CoreMessages = {
       readonly domainBadge: "DOMAIN";
       readonly domainCoverage: "covers every subdomain";
       readonly gentle: "gentle";
-      readonly importPlan: "Import {months, number} months of data at {pace} pace ({days, number} days). About {requests, number} requests to Google, estimated duration: {duration, number} {durationUnit, select, hours {hours} days {days} other {days}}.";
+      readonly importPlan: "Import {months, plural, one {# month} other {# months}} of data at {pace} pace ({days, plural, one {# day} other {# days}}). About {requests, plural, one {# request} other {# requests}} to Google, estimated duration: {durationUnit, select, hours {{duration, plural, one {# hour} other {# hours}}} days {{duration, plural, one {# day} other {# days}}} other {{duration, plural, one {# day} other {# days}}}}.";
       readonly normal: "normal";
       readonly permissionFull: "Full user";
       readonly permissionOwner: "Owner";
@@ -10950,7 +11046,7 @@ export type CoreMessages = {
         readonly costItemEnded: "Cost item ended";
         readonly costItemUpdated: "Cost item updated";
         readonly creationDenied: "Creation denied";
-        readonly dataCacheSettingsUpdated: "Data cache settings updated";
+        readonly dataCacheSettingsUpdated: "Result reuse settings updated";
         readonly deletionDenied: "Deletion denied";
         readonly deployHookCreated: "Deploy hook created";
         readonly deployHookDeleted: "Deploy hook deleted";
@@ -10963,6 +11059,7 @@ export type CoreMessages = {
         readonly entityRematched: "Business matched again";
         readonly experimentalModulesUpdated: "Experimental modules updated";
         readonly firstRankCheckQueued: "First rank check queued";
+        readonly freeFirstCheckGranted: "Free first rank check granted";
         readonly inspectionBudgetUpdated: "Inspection budget updated";
         readonly inviteAccepted: "Invitation accepted";
         readonly inviteResent: "Invitation resent";
@@ -11026,6 +11123,7 @@ export type CoreMessages = {
         readonly migrationTokenRevoked: "Migration token revoked";
         readonly migrationTokenUsed: "Migration token used";
         readonly notificationPreferencesUpdated: "Notification preferences updated";
+        readonly overviewScheduleUpdated: "Overview refresh schedule updated";
         readonly ownershipTransferred: "Project ownership transferred";
         readonly pageSnapshotTaken: "Day 1 snapshot saved";
         readonly pageVitalsChecked: "Checked Core Web Vitals";
@@ -11179,6 +11277,62 @@ export type CoreMessages = {
       readonly title: "Danger zone";
       readonly typeToConfirm: "Type {expected} to confirm deletion";
       readonly unavailable: "Delete stays unavailable until the text matches.";
+    };
+    readonly dataCache: {
+      readonly back: "First page";
+      readonly busy: "This result is being refreshed. Wait until the search finishes, then try again.";
+      readonly conflict: "Settings changed in another tab. Refresh the list before saving again.";
+      readonly days: "{count, plural, one {# day} other {# days}}";
+      readonly default: "Default";
+      readonly delete: "Remove";
+      readonly description: "Within this window, repeat checks return the saved result for $0 instead of running a new provider request.";
+      readonly empty: "No cached results on this page.";
+      readonly error: "The change could not be saved. Try again.";
+      readonly expires: "Expires {date}";
+      readonly help: "Shared across this project’s modules. Shorter windows also apply to existing results; longer windows apply to newly fetched results. Saved reports, measurement history, and payment receipts are kept.";
+      readonly hours: "{count, plural, one {# hour} other {# hours}}";
+      readonly lifetime: "Reuse results for";
+      readonly list: "Cached results";
+      readonly loadError: "Cached results could not be loaded. Try again.";
+      readonly module: {
+        readonly ai_visibility: "Brand visibility";
+        readonly backlinks: "Backlinks";
+        readonly domain_overview: "Domain overview";
+        readonly keyword_metrics: "Keyword metrics";
+        readonly keyword_research: "Keyword research";
+        readonly prompt_explorer: "Model Playground";
+        readonly prompt_research: "Prompt research";
+        readonly ranked_keywords: "Ranked keywords";
+        readonly site_audit: "Site audit";
+      };
+      readonly next: "Next page";
+      readonly notice: "Removing a result does not run a search. A later search may need a new paid request.";
+      readonly partial: "Some cached results could not be loaded. Available results are shown below.";
+      readonly readOnly: "Project editors can change this setting and remove cached results.";
+      readonly refresh: "Refresh";
+      readonly refreshHelp: "Reloads saved results. No new searches.";
+      readonly retry: "Retry loading";
+      readonly save: "Save";
+      readonly saved: "Saved";
+      readonly source: {
+        readonly ai_visibility: "Brand visibility";
+        readonly backlinks: "Backlinks";
+        readonly history: "History";
+        readonly idea: "Ideas";
+        readonly keywords: "Keywords";
+        readonly metrics: "Metrics";
+        readonly overview: "Overview";
+        readonly pages: "Pages";
+        readonly prompt_explorer: "Model Playground";
+        readonly prompt_research: "Prompt research";
+        readonly related: "Related";
+        readonly site_audit: "Site audit";
+        readonly suggestion: "Suggestions";
+      };
+      readonly title: "Result reuse";
+      readonly unavailable: "Cached results are unavailable. Retry loading the list.";
+      readonly unknownKeyword: "Keyword metrics";
+      readonly weeks: "{count, plural, one {# week} other {# weeks}}";
     };
     readonly selfHost: {
       readonly continue: "Continue transfer";
@@ -11391,85 +11545,48 @@ export type CoreMessages = {
     readonly title: "Experimental modules";
   };
   readonly projectSettingsGeneral: {
-    readonly dataCache: {
-      readonly back: "First page";
-      readonly busy: "This result is being refreshed. Wait until the search finishes, then try again.";
-      readonly conflict: "Settings changed in another tab. Refresh the list before saving again.";
-      readonly days: "{count, plural, one {# day} other {# days}}";
-      readonly default: "Default";
-      readonly delete: "Remove";
-      readonly empty: "No cached results on this page.";
-      readonly error: "The change could not be saved. Try again.";
-      readonly expires: "Expires {date}";
-      readonly help: "Shared across this project’s modules. Shorter lifetimes also limit existing results; longer lifetimes apply to newly fetched results. Saved reports, measurement history and payment receipts are kept.";
-      readonly hours: "{count, plural, one {# hour} other {# hours}}";
-      readonly lifetime: "Reuse results for";
-      readonly list: "Cached results";
-      readonly loadError: "Cached results could not be loaded. Try again.";
-      readonly module: {
-        readonly ai_visibility: "Brand visibility";
-        readonly backlinks: "Backlinks";
-        readonly domain_overview: "Domain overview";
-        readonly keyword_metrics: "Keyword metrics";
-        readonly keyword_research: "Keyword research";
-        readonly prompt_explorer: "Model Playground";
-        readonly prompt_research: "Prompt research";
-        readonly ranked_keywords: "Ranked keywords";
-        readonly site_audit: "Site audit";
-      };
-      readonly next: "Next page";
-      readonly notice: "Removing a result does not run a search. A later search may need a new paid request.";
-      readonly partial: "Some cached results could not be loaded. Available results are shown below.";
-      readonly readOnly: "Project editors can change this setting and remove cached results.";
-      readonly refresh: "Refresh";
-      readonly refreshHelp: "Reloads saved results. No new searches.";
-      readonly retry: "Retry loading";
-      readonly save: "Save";
-      readonly saved: "Saved";
-      readonly source: {
-        readonly ai_visibility: "Brand visibility";
-        readonly backlinks: "Backlinks";
-        readonly history: "History";
-        readonly idea: "Ideas";
-        readonly keywords: "Keywords";
-        readonly metrics: "Metrics";
-        readonly overview: "Overview";
-        readonly pages: "Pages";
-        readonly prompt_explorer: "Model Playground";
-        readonly prompt_research: "Prompt research";
-        readonly related: "Related";
-        readonly site_audit: "Site audit";
-        readonly suggestion: "Suggestions";
-      };
-      readonly title: "Data cache";
-      readonly unavailable: "Cached results are unavailable. Retry loading the list.";
-      readonly unknownKeyword: "Keyword metrics";
-      readonly weeks: "{count, plural, one {# week} other {# weeks}}";
-    };
     readonly domainChange: {
       readonly afterConfirmation: "After you confirm";
       readonly cancel: "Cancel";
-      readonly competitorHistory: "Competitor history stays tied to the domain that was used when each check ran.";
+      readonly competitorHistory: "Past competitor results stay tied to the old domain; new checks compare against the new one.";
       readonly confirm: "Confirm domain change";
       readonly confirmationFirst: "Leave confirmation blank to set the first domain";
       readonly confirmationFirstError: "Leave the confirmation blank to set this project's first domain.";
       readonly confirmationMustMatch: "The confirmation must match {domain}.";
       readonly confirmationWithDomain: "Type {domain} to confirm";
       readonly confirming: "Confirming";
-      readonly description: "Change the domain this project uses to identify its matching results.";
+      readonly createNewProject: "Create a new project";
+      readonly description: "Updates which domain this project tracks in new checks.";
       readonly error: "The domain could not be changed.";
-      readonly futureChecks: "Existing checks keep their original results. Future checks use the new domain and its subdomains to identify project matches.";
+      readonly futureChecks: "Past checks stay unchanged. New checks match the new domain and its subdomains.";
+      readonly learnMoreDocs: "How domain changes affect history";
       readonly newDomain: "New domain";
+      readonly recommendNewProjectBody: "If this project already has history, create a new project instead so old and new domains don't mix.";
+      readonly recommendNewProjectTitle: "Best for projects without data yet";
       readonly title: "Confirm a new project domain";
     };
     readonly domainVerification: {
       readonly check: "Check now";
+      readonly cloudflareDescription: "Add the TXT record above in Cloudflare DNS with Proxy status set to DNS only (TTL Auto), then click Check now.";
+      readonly cloudflareDetectedHint: "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.";
+      readonly cloudflareMeta: "Type: TXT · Name: {name} · TTL: Auto";
+      readonly cloudflareOpen: "Open Cloudflare DNS";
+      readonly cloudflareTitle: "Cloudflare DNS detected";
       readonly copied: "Copied.";
       readonly copy: "Copy value";
+      readonly copyName: "Copy {name}";
       readonly description: "Verify ownership to unlock features for your domain.";
+      readonly domainConnectButton: "Connect with {provider}";
+      readonly domainConnectConnecting: "Connecting to {provider}...";
+      readonly domainConnectHint: "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.";
+      readonly domainConnectReturnedChecking: "Returned from DNS provider — checking verification record...";
       readonly error: "Could not update domain verification. Try again.";
+      readonly notFound: "Verification proof not found yet. Add the record or connect Search Console, then try again.";
+      readonly recordFullHost: "Full host";
       readonly recordHost: "TXT record host";
       readonly recordValue: "TXT record value";
+      readonly searchConsoleConnect: "Connect Google Search Console";
+      readonly searchConsoleHint: "Connect a verified Google Search Console property for this domain, then click Check now.";
       readonly startDns: "Use DNS TXT";
       readonly startSearch: "Use Search Console";
       readonly title: "Domain verification";
@@ -12254,7 +12371,7 @@ export type CoreMessages = {
     readonly searchSync: {
       readonly actionError: "Search data sync action failed. Refresh the page and try again.";
       readonly activationRequired: "Syncing needs a paid plan. Activate a paid plan to sync. Data already imported stays available.";
-      readonly configuredPace: "Import rate: {count, number} request sets/hour";
+      readonly configuredPace: "Import rate: {count, plural, one {# request set} other {# request sets}}/hour";
       readonly control: {
         readonly actionAria: "{action} Search Console sync";
         readonly allPlannedRunning: "All planned days are imported. Import is still running.";
@@ -12295,10 +12412,10 @@ export type CoreMessages = {
       readonly historyClamped: "This property's Google history starts {date} - deeper retention has nothing more to import.";
       readonly importDepth: "Import depth";
       readonly importSpeed: "Import speed";
-      readonly months: "{count, number} months";
+      readonly months: "{count, plural, one {# month} other {# months}}";
       readonly pauseError: "Search data sync could not be paused. Refresh the page and try again.";
       readonly plannedRemaining: "Planned remaining: {count, number}";
-      readonly preflightEstimate: "Importing {months, number} months takes about {requests, number} requests to Google. First view in ~{firstViewMinutes, number} min; full history in ~{duration, number} {durationUnit, select, hours {hr} days {days} other {hr}} at {pace} speed.";
+      readonly preflightEstimate: "Importing {months, plural, one {# month} other {# months}} takes about {requests, plural, one {# request} other {# requests}} to Google. First view in ~{firstViewMinutes, number} min; full history in ~{durationUnit, select, hours {{duration, plural, one {# hr} other {# hr}}} days {{duration, plural, one {# day} other {# days}}} other {{duration, plural, one {# hr} other {# hr}}}} at {pace} speed.";
       readonly quota: "Google's quota is shared with other tools.";
       readonly readOnly: "Read-only";
       readonly reduced: "Reduced";
@@ -12493,18 +12610,18 @@ export type CoreMessages = {
   };
   readonly projectSiteAudit: {
     readonly allowance: {
-      readonly active: "{count, number} audits are active. Wait for one to finish.";
+      readonly active: "{count, plural, one {# audit is} other {# audits are}} active. Wait for one to finish.";
       readonly askAdmin: "Ask a project admin to verify the domain.";
-      readonly available: "Up to {limit, number} pages per audit";
+      readonly available: "Up to {limit, plural, one {# page} other {# pages}} per audit";
       readonly compare: "Compare plans";
       readonly loadingActive: "Loading active audits…";
       readonly noVisibleActive: "No active audits in projects you can access.";
-      readonly remaining: "{count, number} pages left this month";
+      readonly remaining: "{count, plural, one {# page} other {# pages}} left this month";
       readonly resets: "Pool renews on {date} UTC.";
       readonly trialEnds: "Trial ends on {date} UTC.";
-      readonly trialRemaining: "{count, number} pages left in the trial";
+      readonly trialRemaining: "{count, plural, one {# page} other {# pages}} left in the trial";
       readonly unverified: "Domain unverified";
-      readonly upgrade: "{plan} includes {pages, number} pages per audit and {pool, number} pages per month.";
+      readonly upgrade: "{plan} includes {pages, plural, one {# page} other {# pages}} per audit and {pool, plural, one {# page} other {# pages}} per month.";
       readonly verified: "Domain verified";
       readonly verify: "Verify domain";
       readonly viewActive: "View active audits";
@@ -12534,7 +12651,7 @@ export type CoreMessages = {
     readonly emptyTitle: "Find technical issues on your site";
     readonly errorLoad: "Report could not be loaded.";
     readonly errorRun: "Site audit could not be completed. Try again.";
-    readonly external: "{count, number} external";
+    readonly external: "{count, plural, one {# external} other {# external}}";
     readonly fetchReasons: {
       readonly dns: "The public hostname could not be resolved. Check the domain and its DNS records.";
       readonly network: "The connection to the page failed. Try again later.";
@@ -12550,7 +12667,7 @@ export type CoreMessages = {
     readonly findings: {
       readonly affected: "Affected URLs ({count, number})";
       readonly backToPages: "Back to affected URLs";
-      readonly coverage: "{fetched, number} fetched · {blocked, number} blocked by robots.txt · {unavailable, number} not fetched";
+      readonly coverage: "{fetched, plural, one {# fetched} other {# fetched}} · {blocked, plural, one {# blocked by robots.txt} other {# blocked by robots.txt}} · {unavailable, plural, one {# not fetched} other {# not fetched}}";
       readonly currentReport: "Open now";
       readonly guidance: {
         readonly broken_internal_link: "Edit the link on the source page to point to an address that works.";
@@ -12599,16 +12716,22 @@ export type CoreMessages = {
       readonly whatToCheck: "What to check";
     };
     readonly heading: "Site audit";
+    readonly healthStrip: {
+      readonly crawledPages: "Crawled pages";
+      readonly errors: "Errors";
+      readonly healthScore: "Health Score";
+      readonly warnings: "Warnings";
+    };
     readonly history: "Audit history";
-    readonly images: "{count, number} images";
-    readonly internal: "{count, number} internal";
+    readonly images: "{count, plural, one {# image} other {# images}}";
+    readonly internal: "{count, plural, one {# internal} other {# internal}}";
     readonly issues: {
-      readonly broken_internal_link: "{count, number} sampled internal links returned HTTP errors.";
+      readonly broken_internal_link: "{count, plural, one {# sampled internal link} other {# sampled internal links}} returned HTTP errors.";
       readonly fetch_failed: "Page could not be fetched within the safe crawl limits.";
-      readonly h1_count: "{count, number} H1 headings; expected one.";
+      readonly h1_count: "{count, plural, one {# H1 heading} other {# H1 headings}}; expected one.";
       readonly http_error: "HTTP {count, number}";
       readonly missing_description: "Meta description is missing.";
-      readonly missing_image_alt: "{count, number} images have no alt attribute.";
+      readonly missing_image_alt: "{count, plural, one {# image has} other {# images have}} no alt attribute.";
       readonly missing_title: "Title is missing.";
       readonly noindex: "Robots directives disallow indexing.";
       readonly non_html: "Response is not HTML; on-page checks are unavailable.";
@@ -12628,7 +12751,7 @@ export type CoreMessages = {
     readonly noTitle: "No title";
     readonly notMeasured: "Not measured";
     readonly pageLimit: "Pages to check";
-    readonly pageLimitError: "You can check up to {limit, number} pages per audit right now.";
+    readonly pageLimitError: "You can check up to {limit, plural, one {# page} other {# pages}} per audit right now.";
     readonly partial: "Incomplete audit: reached the {reason}. Results cover only the pages fetched.";
     readonly partialUnavailable: "Incomplete audit: some pages or robots.txt could not be fetched. Unavailable pages have no measured SEO results.";
     readonly passed: "Passed";
@@ -12647,7 +12770,7 @@ export type CoreMessages = {
     readonly robotsLabel: "Robots";
     readonly run: "Run audit";
     readonly running: "Crawling site";
-    readonly runProgress: "{state} · {pages, number} of {budget, number} pages";
+    readonly runProgress: "{state} · {pages, number} of {budget, plural, one {# page} other {# pages}}";
     readonly runStates: {
       readonly cancelled: "Cancelled";
       readonly complete: "Complete";
@@ -12678,8 +12801,8 @@ export type CoreMessages = {
       readonly time_limit: "time limit";
     };
     readonly stored: " · Stored result";
-    readonly summary: "{pages, number} pages fetched · {errors, number} errors · {warnings, number} warnings · {indexable, number} confirmed indexable";
-    readonly unavailableSummary: "{pages, number} pages fetched · {unavailable, number} not fetched · {errors, number} errors · {warnings, number} warnings · {indexable, number} confirmed indexable";
+    readonly summary: "{pages, plural, one {# page} other {# pages}} fetched · {errors, plural, one {# error} other {# errors}} · {warnings, plural, one {# warning} other {# warnings}} · {indexable, number} confirmed indexable";
+    readonly unavailableSummary: "{pages, plural, one {# page} other {# pages}} fetched · {unavailable, plural, one {# not fetched} other {# not fetched}} · {errors, plural, one {# error} other {# errors}} · {warnings, plural, one {# warning} other {# warnings}} · {indexable, number} confirmed indexable";
     readonly unknown: "Unknown";
     readonly urlIssues: "URL issues";
     readonly verifyDomain: "Verify this domain to crawl more pages.";
@@ -12706,7 +12829,7 @@ export type CoreMessages = {
       readonly mobile: "Mobile";
       readonly noSample: "Run a site audit to choose the pages to check.";
       readonly notChecked: "Not checked yet.";
-      readonly passCount: "{pass, number} of {sample, number} pages pass on {strategy}";
+      readonly passCount: "{pass, plural, one {# of {sample, plural, one {# page} other {# pages}} passes} other {# of {sample, plural, one {# page} other {# pages}} pass}} on {strategy}";
       readonly seconds: "{value} s";
       readonly source: {
         readonly field: "Field data from real users";
@@ -12784,7 +12907,7 @@ export type CoreMessages = {
       readonly showAutomatic: "Show automatic";
       readonly sitemapSource: "Sitemap changes";
       readonly sitemapSourceDetail: "Sitemap monitor · already running";
-      readonly sitemapTitle: "Sitemap: {added, number} added, {removed, number} removed";
+      readonly sitemapTitle: "Sitemap: {added, plural, one {# added} other {# added}}, {removed, plural, one {# removed} other {# removed}}";
       readonly source: {
         readonly content: "Content";
         readonly deploy: "Deploy";
@@ -13407,7 +13530,7 @@ export type CoreMessages = {
       readonly yourDraft: "Your draft";
     };
     readonly chartMarkers: {
-      readonly clusterHeading: "{date} · {count, number} annotations";
+      readonly clusterHeading: "{date} · {count, plural, one {# annotation} other {# annotations}}";
       readonly clusterMore: "+{count, number} more";
       readonly content: "Content";
       readonly contentFallback: "Content updated";
@@ -13426,15 +13549,15 @@ export type CoreMessages = {
       readonly note: "Note";
       readonly noteFallback: "Note";
       readonly openAnnotations: "Open Annotations";
-      readonly pinClusterLabel: "{count, number} annotations, {date}";
-      readonly pinClusterName: "{count, number} annotations, {date}. {titles}";
+      readonly pinClusterLabel: "{count, plural, one {# annotation} other {# annotations}}, {date}";
+      readonly pinClusterName: "{count, plural, one {# annotation} other {# annotations}}, {date}. {titles}";
       readonly pinLabel: "{type}, {date}";
       readonly pinName: "{title}, {date}";
       readonly primaryConversion: "Primary conversion source changed from {from} to {to}";
       readonly searchEngine: "Google update";
       readonly showMarkers: "Show markers";
       readonly sitemap: "Sitemap";
-      readonly sitemapTitle: "Sitemap: {added, number} added, {removed, number} removed";
+      readonly sitemapTitle: "Sitemap: {added, plural, one {# added} other {# added}}, {removed, plural, one {# removed} other {# removed}}";
       readonly sourceLine: "{type} · {source}";
       readonly tooltipHeading: "{type} · {date}";
       readonly tooltipItem: "{letter} {title}";
@@ -13649,7 +13772,7 @@ export type CoreMessages = {
         readonly submitFailed: "Unable to join right now.";
         readonly validation: {
           readonly emailInvalid: "Enter a valid email address.";
-          readonly emailTooLong: "Enter an email address under {maximum, number} characters.";
+          readonly emailTooLong: "Enter an email address under {maximum, plural, one {# character} other {# characters}}.";
           readonly workEmail: "Use your work email.";
         };
       };
@@ -13722,7 +13845,7 @@ export type CoreMessages = {
         readonly input: "New tag name";
         readonly validation: {
           readonly required: "Enter a tag name.";
-          readonly tooLong: "Tag names are up to {maximum, number} characters.";
+          readonly tooLong: "Tag names are up to {maximum, plural, one {# character} other {# characters}}.";
         };
       };
       readonly theme: {
@@ -14945,7 +15068,7 @@ export type CoreMessages = {
       readonly estimated: "Estimated usage";
       readonly monthly: "Monthly usage";
       readonly monthlyEstimate: "Estimated monthly usage: {usage}";
-      readonly operations: "{count, number} operations";
+      readonly operations: "{count, plural, one {# operation} other {# operations}}";
       readonly unknown: "Unknown";
       readonly usage: "Usage";
     };
@@ -15289,7 +15412,7 @@ export type CoreMessages = {
     };
     readonly tokens: {
       readonly githubRepository: "GitHub repository";
-      readonly githubStars: "{count, number} stars on GitHub";
+      readonly githubStars: "{count, plural, one {# star} other {# stars}} on GitHub";
       readonly remove: "Remove {value}";
     };
     readonly usageViews: {
@@ -15458,8 +15581,8 @@ export type CoreMessages = {
       readonly cancel: "Cancel";
       readonly duration: "Usually under a minute";
       readonly errors: {
-        readonly keywordLimit: "This package can include up to {limit, number} keywords.";
-        readonly rankCheckLimit: "This package can include up to {limit, number} rank checks per keyword.";
+        readonly keywordLimit: "This package can include up to {limit, plural, one {# keyword} other {# keywords}}.";
+        readonly rankCheckLimit: "This package can include up to {limit, plural, one {# rank check} other {# rank checks}} per keyword.";
         readonly unsupportedHistory: "This package contains history that cannot be exported.";
       };
       readonly exportError: "Instance import package export failed.";
@@ -15513,6 +15636,7 @@ export type CoreMessages = {
         readonly addKeyword: "Rank Tracker: Add keyword";
         readonly exportKeywords: "Rank Tracker: Export keywords";
         readonly importCsv: "Rank Tracker: Import CSV";
+        readonly newProject: "New project";
         readonly signOut: "Sign out";
         readonly toggleTheme: "Toggle theme";
       };
@@ -15525,6 +15649,7 @@ export type CoreMessages = {
         readonly markets: "Markets";
         readonly navigate: "Navigate";
         readonly onThisPage: "On this page";
+        readonly projects: "Projects";
       };
       readonly hints: {
         readonly account: "Account";
@@ -15533,6 +15658,7 @@ export type CoreMessages = {
         readonly keyword: "Keyword";
         readonly market: "Market";
         readonly newKeyword: "New keyword";
+        readonly project: "Project";
         readonly theme: "Theme";
         readonly uploadFile: "Upload file";
       };
@@ -15543,6 +15669,7 @@ export type CoreMessages = {
       readonly noMatches: "No matches";
       readonly open: "open";
       readonly placeholder: "Search keywords, views and actions...";
+      readonly placeholderAllProjects: "Search projects and actions...";
       readonly search: "Search";
       readonly searchTooltip: "Search ({shortcut})";
     };
@@ -15568,6 +15695,7 @@ export type CoreMessages = {
         readonly schemaDrift: "Instance admin · Schema drift";
         readonly workerDifferentQueues: "Instance admin · Worker on different queues";
         readonly workerDown: "Instance admin · Worker down";
+        readonly workerStatusUnknown: "Instance admin · Worker status unknown";
       };
       readonly privacyChoices: "Privacy choices";
     };
@@ -15884,6 +16012,118 @@ export type CoreMessages = {
       readonly trialDays: "{days, plural, one {Trial · # day left} other {Trial · # days left}}";
       readonly trialDaysShort: "{days, plural, one {Trial · # day} other {Trial · # days}}";
     };
+    readonly projectsOverview: {
+      readonly actions: {
+        readonly addKeywords: "Add keywords";
+        readonly connectGsc: "Connect Search Console";
+        readonly gettingStarted: "Getting started";
+        readonly menu: "Project actions";
+        readonly open: "Open";
+        readonly openRankTracker: "Open Rank Tracker";
+        readonly refreshSchedule: "Refresh schedule";
+        readonly runAudit: "Run audit";
+        readonly runCheck: "Run check…";
+        readonly settings: "Project settings";
+        readonly verifyDomain: "Verify domain";
+      };
+      readonly columns: {
+        readonly domainRating: "Domain Rating";
+        readonly healthScore: "Health Score";
+        readonly organicKeywords: "Organic keywords";
+        readonly organicTraffic: "Organic traffic";
+        readonly referringDomains: "Referring domains";
+        readonly trackedKeywords: "Tracked keywords";
+      };
+      readonly frozenPrompt: "This project is frozen. <verify>Verify ownership of your website</verify> to activate it.";
+      readonly gscPrompt: "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.";
+      readonly meta: {
+        readonly avgPosition: "Avg. position";
+        readonly clicks: "Clicks (28d)";
+        readonly crawled: "{count, number} crawled";
+        readonly ctr: "CTR";
+        readonly errors: "{count, number} errors";
+        readonly impressions: "Impressions (28d)";
+        readonly noData: "No data";
+        readonly pos21Plus: "#21+";
+        readonly top10: "#4-10";
+        readonly top20: "#11-20";
+        readonly top3: "#1-3";
+        readonly warnings: "{count, number} warnings";
+      };
+      readonly newProject: "New project";
+      readonly noMatches: "No projects match this filter.";
+      readonly quickCheck: {
+        readonly activationRequiredError: "Verify your domain or activate your plan before running live checks.";
+        readonly allKeywordsTitle: "Check all keywords ({count})";
+        readonly backlinksDescription: "Review Domain Rating, referring domains, and link profile.";
+        readonly backlinksTitle: "Backlinks";
+        readonly contextLoadError: "Could not load launch settings. Try again.";
+        readonly description: "Choose what to check for this project.";
+        readonly domainOverviewDescription: "Inspect organic traffic, ranking keywords, and domain history.";
+        readonly domainOverviewTitle: "Domain Overview";
+        readonly paymentUnavailableError: "Pricing is not available for this project's provider connection right now. Check Providers or try again.";
+        readonly rankCheckDescription: "{count, plural, one {Check # tracked keyword and review cost before starting.} other {Check all # tracked keywords and review cost before starting.}}";
+        readonly rankCheckEmpty: "No tracked keywords yet. Open Rank Tracker to add keywords.";
+        readonly rankCheckTitle: "Rank check";
+        readonly sampleProjectNotice: "Sample projects don't run real checks. Select or create your own project to run live checks.";
+        readonly siteAuditDescription: "Crawl pages to check technical health and SEO issues.";
+        readonly siteAuditTitle: "Site Audit";
+        readonly subscriptionRequiredError: "A paid plan is required to run this check.";
+        readonly title: "Run check";
+      };
+      readonly schedule: {
+        readonly backlinksHint: "Optional monthly snapshot via your project provider.";
+        readonly backlinksLabel: "Backlinks";
+        readonly cadences: {
+          readonly daily: "Daily";
+          readonly monthly: "Monthly";
+          readonly off: "Off";
+          readonly weekly: "Weekly";
+        };
+        readonly cancel: "Cancel";
+        readonly costEstimateMonthly: "~{amount} / mo";
+        readonly costZero: "$0.00 / mo";
+        readonly description: "Set automatic background refreshes for {domain}.";
+        readonly disabledByAdmin: "Scheduled refreshes are currently disabled by the instance administrator.";
+        readonly domainOverviewInheritIncluded: "Default ({cadence}, included in plan)";
+        readonly domainOverviewInheritOff: "Default (Off)";
+        readonly domainOverviewLabel: "Domain Overview";
+        readonly estimatedMonthlyCost: "Estimated monthly cost";
+        readonly fundingIncluded: "Included in plan ($0.00) using verified domain snapshots.";
+        readonly fundingOff: "Automatic Domain Overview refreshes are off.";
+        readonly fundingProjectProvider: "Runs via your connected project provider.";
+        readonly loadFailed: "Could not load the project refresh schedule.";
+        readonly optInDisabledError: "Optional paid schedules are disabled by the instance administrator.";
+        readonly save: "Save schedule";
+        readonly saveFailed: "Could not save the refresh schedule.";
+        readonly saving: "Saving…";
+        readonly siteAuditLabel: "Site Audit";
+        readonly siteAuditMaxPagesLabel: "Pages per audit";
+        readonly siteAuditWorkerHint: "Requires background crawler worker to execute automatically.";
+        readonly title: "Refresh schedule";
+      };
+      readonly searchPlaceholder: "Filter projects...";
+      readonly sort: {
+        readonly keywords: "Most keywords";
+        readonly name: "A to Z";
+        readonly newest: "Newest first";
+        readonly oldest: "Oldest first";
+      };
+      readonly sortLabel: "Sort projects";
+      readonly status: {
+        readonly frozen: "Frozen";
+        readonly unverified: "Unverified";
+        readonly verificationNeeded: "Verification needed";
+        readonly verified: "Verified";
+      };
+      readonly tabs: {
+        readonly overview: "Overview";
+        readonly rankTracker: "Rank Tracker";
+        readonly searchConsole: "Search Console";
+      };
+      readonly title: "Projects";
+      readonly verifyPrompt: "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.";
+    };
     readonly realtime: {
       readonly connecting: "Connecting";
       readonly live: "Live";
@@ -15912,6 +16152,7 @@ export type CoreMessages = {
       readonly signOutError: "Could not sign out. Please try again.";
     };
     readonly workspace: {
+      readonly allProjects: "All projects";
       readonly create: "Create project";
       readonly createDescription: "Collaborate with others in a new project";
       readonly defaultProject: {

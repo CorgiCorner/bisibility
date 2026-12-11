@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Peržiūrėti kainą",
+      "description": "Prieš pradėdami patikrinkite kainą.",
+      "confirm": "Pradėti",
+      "cancel": "Atsisakyti",
+      "payer": "Mokėjimo būdas",
+      "byok": "Jūsų tiekėjo paskyra",
+      "platform": "Kreditai",
+      "wallet": "Likutis: {amount}",
+      "freeUntil": "Nemokamai iš podėlio iki {date}",
+      "cacheWindow": "Rezultatą galima nemokamai atverti pakartotinai ({duration})",
+      "changeCache": "Keisti",
+      "refreshEstimate": "Atnaujinti įvertį",
+      "addCredits": "Papildyti kreditus",
+      "loading": "Tikrinama kaina…",
+      "unavailable": "Mokėjimo informacija nepasiekiama",
+      "expired": "Ši kaina nebegalioja. Atnaujinkite, kad patikrintumėte dabartinę kainą.",
+      "blocked": "Ši parinktis negalima. Pasirinkite kitą arba patikrinkite savo paskyrą.",
+      "pending": "Laukiama nuskaitymo",
+      "unknown": "Nuskaitymas nepatvirtintas",
+      "byokRoute": "Naudojant jūsų {provider} raktą",
+      "maximum": "Daugiausia: {amount}",
+      "total": "Iš viso",
+      "originalCharge": "Pradinė užklausa:",
+      "reviewPrice": "Peržiūrėti kainą",
+      "insufficientCredits": "Nepakanka kreditų.",
+      "refreshPrice": "Atnaujinti kainą",
+      "forecast": "Prognozė",
+      "forecastRisk": "Faktinės tiekėjo išlaidos gali viršyti šią prognozę.",
+      "estimateSettlement": "Ši suma yra orientacinė. Galutinis mokestis apskaičiuojamas gavus tiekėjo atsakymą, gali būti didesnis arba mažesnis ir pasirodo pavėluotai.",
+      "requestUnconfirmed": "Prieš pradėdami iš naujo, patikrinkite ankstesnę užklausą."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Priimti visus",
+        "rejectAll": "Atmesti visus",
+        "save": "Įrašyti",
+        "settings": "Nustatymai"
+      },
+      "banner": {
+        "ariaLabel": "Sutikimas dėl analitikos",
+        "body": "Skaičiuojame apsilankymus ir produkto veiksmus, pavyzdžiui, registracijas ir sąrankos žingsnius, be slapukų, nuolatinio profilio ar susiejimo su jūsų paskyra. Pasirenkami analitikos slapukai ir nuasmeninti seansų įrašai padeda mums tobulinti bisibility.",
+        "saveError": "Nepavyko įrašyti jūsų pasirinkimo. Išjungtos parinktys lieka išjungtos. Bandykite dar kartą.",
+        "update": "Seansų įrašuose su paslėptais duomenimis gali būti matomi programos ekranai. Peržiūrėkite savo pasirinkimą. Analitikos nustatymai lieka nepakitę."
+      },
+      "modal": {
+        "alwaysOn": "Visada įjungta",
+        "essential": {
+          "body": "Būtini prisijungimui, saugumui ir įrašytiems nustatymams.",
+          "title": "Būtinieji"
+        },
+        "footer": "Sutikimo pasirinkimai saugomi 6 mėnesius; abiejų parinkčių atsisakymas saugomas 7 dienas. Pasirinkimą bet kada galite pakeisti poraštėje atvėrę skiltį „Privatumo nustatymai“.",
+        "intro": "Analitiką ir nuasmenintus seansų įrašus galite pasirinkti atskirai. Būtinieji slapukai lieka įjungti.",
+        "privacyPolicy": "Privatumo politika",
+        "replay": {
+          "body": "Pasirenkami įrašai padeda mums tobulinti svetainę ir sąranką. Programoje įrašai gali apimti pirmąją patikrą ir pozicijų sekimo įrankį. Įvedami duomenys ir projektų informacija paslepiami. Prisijungimo, paskyros ir atsiskaitymo ekranai, prisijungimo duomenys bei Google duomenys nėra įrašomi.",
+          "title": "Nuasmeninti seansų įrašai"
+        },
+        "saveError": "Nepavyko įrašyti jūsų pakeitimų. Išjungtos parinktys lieka išjungtos. Bandykite dar kartą.",
+        "usage": {
+          "body": "Puslapiai ir sąrankos žingsniai, kuriais naudojatės, susieti tarp apsilankymų naudojant analitikos slapuką.",
+          "title": "Naudojimo analitika"
+        },
+        "visitCounts": "Jei atmesite pasirenkamą analitiką, vis tiek skaičiuosime apsilankymus ir produkto veiksmus, pavyzdžiui, registracijas ir sąrankos žingsnius, be slapukų, nuolatinio profilio ar susiejimo su jūsų paskyra."
+      },
+      "title": "Privatumo nustatymai"
+    },
+    "appError": {
+      "cloudMessage": "Programa toliau veikia, todėl jūsų duomenys saugūs. Pabandykite atverti rodinį dar kartą - jei klaida kartojasi, perduokite klaidos kodą <support>pagalbos komandai</support>.",
+      "copied": "Nukopijuota",
+      "copyUrl": "Kopijuoti URL",
+      "diagnostics": {
+        "copied": "Nukopijuota",
+        "copyDetails": "Kopijuoti informaciją",
+        "hideTrace": "Slėpti iškvietimų seką",
+        "noReference": "nėra kodo",
+        "publicReview": "Šioje informacijoje gali būti jūsų projekto kelias. Peržiūrėkite ją prieš skelbdami viešai.",
+        "showTrace": "Rodyti iškvietimų seką",
+        "stackTrace": "Iškvietimų seka"
+      },
+      "goToOverview": "Eiti į apžvalgą",
+      "retrying": "Bandoma dar kartą",
+      "selfHostMessage": "Programa toliau veikia, todėl jūsų duomenys saugūs. Pabandykite atverti rodinį dar kartą - jei klaida kartojasi, nukopijuokite informaciją ir <issue>praneškite apie problemą</issue>.",
+      "title": "Šio rodinio nepavyko atvaizduoti",
+      "tryAgain": "Bandyti dar kartą",
+      "urlCopied": "URL nukopijuotas",
+      "viewError": "Rodinio klaida"
+    },
+    "appNotFound": {
+      "backToProjects": "Grįžti į projektus",
+      "description": "Šis projektas neegzistuoja arba jūsų paskyra nėra jo narė.",
+      "descriptionSignedIn": "Prisijungta kaip {email}. Šis projektas neegzistuoja arba ši paskyra nėra jo narė. Jei nuorodą atsiuntė komandos narys, gali būti, kad ji skirta kitai paskyrai nei ta, kuria šiuo metu naudojatės.",
+      "footnote": "404 - Nerasta",
+      "pageTitle": "Šis puslapis nepasiekiamas",
+      "signInDifferentAccount": "Prisijungti su kita paskyra",
+      "title": "Puslapis nepasiekiamas"
+    },
+    "businessLocations": {
+      "locations": "Verslo vietos",
+      "locationsHelp": "Padaliniai išlaiko atskiras tapatybes, net jei naudoja tą pačią svetainę. Padalinio pasirinkimas čia nepriskiria objekto.",
+      "locationVisibility": "Rodyti vietas",
+      "noLocations": "Šios būsenos vietų nėra.",
+      "readOnly": "Šias vietas galite tik peržiūrėti. Redaguoti negalima.",
+      "createLocation": "Pridėti verslo vietą",
+      "editIdentity": "Redaguoti tapatybę",
+      "archive": "Archyvuoti",
+      "restore": "Atkurti",
+      "identityRevision": "Tapatybės redakcija {revision}",
+      "identityVersionHelp": "Įrašius sukuriama nauja tapatybės redakcija. Istoriniai stebėjimai lieka nepakitę.",
+      "identityHelp": "CID ir Place ID saugokite kaip tekstą. Svetainė yra silpnas signalas, o ne padalinio identifikatorius. Maps URL nėra nuskaitomi.",
+      "save": "Įrašyti tapatybę",
+      "cancel": "Atsisakyti",
+      "saving": "Įrašoma…",
+      "saved": "Įrašyta.",
+      "conflict": "Įrašant kilo konfliktas. Prieš tęsdami peržiūrėkite dabartinius duomenis; jūsų juodraštis išsaugotas.",
+      "saveError": "Nepavyko įrašyti. Jūsų juodraštis išsaugotas; bandykite dar kartą.",
+      "selectionChanged": "Pasirinktas išteklius pasikeitė. Uždarykite šį redaktorių ir atverkite dabartinį pasirinkimą.",
+      "currentUnavailable": "Dabartiniai duomenys nepasiekiami. Prieš peržiūrėdami konfliktą, paprašykite autorizuoto atnaujinimo.",
+      "reviewCurrent": "Peržiūrėti dabartinius duomenis",
+      "reviewChangedFields": "Palyginkite dabartines reikšmes su savo juodraščiu. Palikus pakeitimus, atnaujinami ir nekeisti laukai.",
+      "current": "Dabartinė",
+      "yourDraft": "Jūsų juodraštis",
+      "notProvided": "Nenurodyta",
+      "keepChangedFields": "Palikti mano pakeistus laukus",
+      "useCurrent": "Naudoti dabartines reikšmes",
+      "editConflictingIdentity": "Peržiūrėti ir redaguoti konfliktuojančią tapatybę",
+      "unavailableBranch": "Nepasiekiamas padalinys",
+      "archiveHelp": "Archyvavimas išsaugo tapatybės ir atitikmenų istoriją. Suarchyvuoti objektai tampa nepasiekiami; atkūrus iš naujo patikrinami aktyvūs identifikatorių priskyrimai.",
+      "archiveConfirmation": "Peržiūrėjau poveikį priskirtiems objektams.",
+      "currentState": "Dabartinė būsena: {state}; versija {version}.",
+      "reviewState": "Naudoti peržiūrėtą būsenos versiją",
+      "confirmAction": "Patvirtinti būsenos keitimą",
+      "assignSubject": "Priskirti vietinį objektą",
+      "assignmentHelp": "Aiškiai pasirinkite aktyvų objekto padalinį ir jo dabartinę tapatybės redakciją šiam raktiniam žodžiui arba rinkai. Joks padalinys nepasirenkamas automatiškai.",
+      "staleAssignment": "Šio objekto tapatybė yra suarchyvuota arba nebeaktuali. Pasirinkite tinkamą padalinio redakciją arba išvalykite priskyrimą.",
+      "subject": "Objekto padalinys",
+      "noSubject": "Nepriskirtas joks objektas",
+      "saveSubject": "Įrašyti objekto priskyrimą",
+      "currentAssignment": "Dabartinis objektas: {name}; priskyrimo redakcija {revision}.",
+      "reviewAssignmentKeepChoice": "Naudoti peržiūrėtą priskyrimo redakciją ir palikti mano pasirinkimą",
+      "reviewCandidate": "Peržiūrėti kandidatą",
+      "candidateBranch": "Padalinys: {name}",
+      "candidateItem": "Užfiksuota įmonė",
+      "candidateDomain": "Stebėta svetainė",
+      "surface": "Google rezultatų sritis",
+      "matchStatus": "Atitikimo būsena",
+      "matchReason": "Atitikimo priežastis",
+      "observedAt": "Stebėta",
+      "promotion": "Reklamos požymiai",
+      "sourceSlot": "Pradinė vieta",
+      "sourcePage": "Pradinis puslapis",
+      "sourceOrdinal": "Pradinis įrašo eilės numeris",
+      "confirmationBlocked": "Šio įrašo negalima rankiniu būdu patvirtinti kaip silpno kandidato. Kritiniai konfliktai ir trūkstami peržiūros duomenys lieka neišspręsti.",
+      "reviewOnlyThisItem": "Patvirtinimas taikomas tik šiam išsaugotam įrašui. Jis nepatvirtina būsimų rezultatų ir nepaverčia nežinomų ar reklamuojamų įrašų organiniais rezultatais.",
+      "reviewAction": "Peržiūros veiksmas",
+      "confirmCandidate": "Patvirtinti šį kandidatą",
+      "rejectCandidate": "Atmesti šį įrašą",
+      "candidateConfirmation": "Peržiūrėjau šį padalinį ir šį konkretų stebėtą įrašą.",
+      "saveReview": "Įrašyti įrašo peržiūrą",
+      "candidateConflictHelp": "Sprendimas arba tapatybė pasikeitė. Atnaujinkite arba pakartotinai susiekite išsaugotus duomenis, tada peržiūrėkite naują sprendimą.",
+      "reviewLatestDecision": "Peržiūrėti naujausią sprendimą",
+      "rematch": "Pakartotinai susieti išsaugotus rezultatus",
+      "rematchHelp": "Iš naujo vertinami tik pasirinktas išsaugotas stebėjimo įrašas ir konkrečios tuo metu galiojančios sprendimų versijos. Tiekėjui užklausa nesiunčiama, ankstesni sprendimai nekeičiami.",
+      "missingRetainedEvidence": "Būtini išsaugoti duomenys nepasiekiami. Pakartotinis susiejimas užblokuotas.",
+      "rematchConfirmation": "Peržiūrėjau pasirinktą išsaugotą stebėjimą ir sprendimų versijas.",
+      "confirmRematch": "Pakartotinai susieti išsaugotą stebėjimą",
+      "fields": {
+        "name": "Padalinio pavadinimas",
+        "address": "Adresas",
+        "domain": "Svetainės domenas",
+        "cid": "Google CID (tekstas)",
+        "placeId": "Google Place ID (tekstas)",
+        "mapsUrl": "Google Maps URL",
+        "latitude": "Platuma",
+        "longitude": "Ilguma",
+        "reason": "Priežastis",
+        "role": "Įmonės vaidmuo"
+      },
+      "roles": {
+        "subject": "Objektas",
+        "competitor": "Konkurentas"
+      },
+      "states": {
+        "active": "Aktyvus",
+        "archived": "Suarchyvuotas"
+      },
+      "surfaces": {
+        "web_serp": "Google žiniatinklio rezultatai",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Patvirtintas",
+        "candidate": "Kandidatas",
+        "rejected": "Atmestas",
+        "unresolved": "Neišspręstas"
+      },
+      "promotions": {
+        "organic": "Organinis",
+        "promoted": "Reklamuojamas",
+        "unknown": "Nežinoma"
+      },
+      "validation": {
+        "name": "Įveskite tinkamą padalinio pavadinimą.",
+        "address": "Adresas negali viršyti 500 simbolių.",
+        "domain": "Įveskite tinkamą svetainės domeną.",
+        "cid": "Įveskite CID kaip skaitmenis tekstu, be skaitinio konvertavimo.",
+        "placeId": "Įveskite tinkamą Place ID be tarpų.",
+        "mapsUrl": "Naudokite palaikomą HTTPS Google Maps URL be prisijungimo duomenų.",
+        "coordinates": "Įveskite abi baigtines koordinates: platumą nuo −90 iki 90, ilgumą nuo −180 iki 180.",
+        "reason": "Įveskite 1–500 simbolių priežastį.",
+        "confirmed": "Peržiūrėkite ir patvirtinkite šį veiksmą.",
+        "noChange": "Prieš įrašydami redakciją pakeiskite bent vieną tapatybės lauką."
+      },
+      "reasons": {
+        "exact_identifier": "Sutampantis stabilus identifikatorius",
+        "stable_identifier_conflict": "Konfliktuojantis stabilus identifikatorius",
+        "contradictory_identifiers": "Prieštaringi identifikatoriai",
+        "ambiguous_exact_items": "Keli tikslūs įrašai",
+        "ambiguous_registry_identity": "Keli atitinkantys padaliniai",
+        "invalid_identifier": "Netinkamo formato identifikatorius",
+        "unsafe_numeric_identifier": "Nesaugus skaitinis identifikatorius",
+        "invalid_ordinals": "Neteisingos pradinės pozicijos",
+        "duplicate_observation_identity": "Pasikartojanti stebėjimo tapatybė",
+        "weak_name": "Panašus pavadinimas",
+        "weak_domain": "Bendra svetainė",
+        "weak_name_and_domain": "Panašus pavadinimas ir bendra svetainė",
+        "insufficient_evidence": "Nepakanka įrodymų",
+        "manually_confirmed_item": "Šis įrašas buvo patvirtintas rankiniu būdu",
+        "manually_rejected_item": "Šis įrašas buvo atmestas rankiniu būdu"
+      },
+      "chooseAssignmentScope": "Pasirinkite raktinį žodį arba rinką",
+      "assignmentScopeKind": "Priskyrimo apimtis",
+      "keywordScope": "Raktinis žodis",
+      "marketScope": "Rinka",
+      "searchScope": "Ieškoti",
+      "noScopes": "Nėra atitinkančių aktyvių raktinių žodžių ar rinkų.",
+      "nextScopes": "Kiti rezultatai",
+      "scopeSelectionHelp": "Ieškokite ir konkrečiai pasirinkite sritį. Pasirinkus vietą viršuje, ji nepriskiriama.",
+      "readError": "Nepavyko nuskaityti dabartinių duomenų. Jūsų pasirinkimas išsaugotas.",
+      "loading": "Įkeliama…",
+      "devices": {
+        "desktop": "Kompiuteris",
+        "mobile": "Mobilusis"
+      },
+      "retainedMatches": "Išsaugoti atitikmenys",
+      "chooseRetainedObservation": "Pasirinkite esamą stebėjimą šiam padaliniui peržiūrėti. Peržiūrint arba pakartotinai susiejant naudojami išsaugoti duomenys.",
+      "readObservations": "Peržiūrėti išsaugotus stebėjimus",
+      "recordedAt": "Užfiksuota",
+      "noRetainedObservations": "Išsaugotų vietinių stebėjimų nėra.",
+      "retainedBatch": "Šiame pakete peržiūrima normalizuotų įrašų: {included} iš {total}.",
+      "noMatchDecisions": "Šiam paketui nėra atitikimo sprendimų. Pakartotinai susiekite išsaugotus duomenis, kad jį įvertintumėte.",
+      "identityHistory": "Tapatybės istorija",
+      "identityHistoryHelp": "Ankstesnės tapatybės lieka išsaugotos. Peržiūrint versiją, joje užfiksuoti stebėjimai neinterpretuojami iš naujo.",
+      "readIdentityHistory": "Peržiūrėti tapatybės istoriją",
+      "identityEffectiveFrom": "Galioja nuo",
+      "identifierClaimed": "Šį CID arba PlaceID jau naudoja kitas aktyvus padalinys. Prieš bandydami dar kartą, pataisykite identifikatorius arba išspręskite tą priskyrimą.",
+      "mapsIdentifierConflict": "Maps URL nesutampa su šios tapatybės CID arba PlaceID. Prieš įrašydami peržiūrėkite abu.",
+      "invalidMapsIdentifier": "Maps URL turi neteisingų arba konfliktuojančių identifikatorių. Naudokite palaikomą aiškų Maps URL.",
+      "idempotencyConflict": "Šis komandos raktas jau buvo panaudotas kitai užklausai. Uždarykite šią peržiūrą ir pradėkite naują veiksmą.",
+      "decisionSource": "Sprendimo šaltinis",
+      "decisionRecordedAt": "Sprendimas užfiksuotas",
+      "matcherVersion": "Atitikimo mechanizmo versija",
+      "sourceGroup": "Pradinė Maps grupė",
+      "sourceScale": "Pradinė pozicijų skalė",
+      "reviewSnapshotAt": "Peržiūros momentinė kopija",
+      "previousCandidates": "Ankstesnis kandidatų paketas",
+      "nextCandidates": "Kitas kandidatų paketas",
+      "decisionSources": {
+        "automatic": "Pradinis automatinis atitikimas",
+        "manual": "Rankinė peržiūra",
+        "rematch": "Išvestinis pakartotinis susiejimas"
+      },
+      "locationsSummary": "Padalinių tapatybių ir suarchyvuotų vietų tvarkymas.",
+      "scopeSelectionSummary": "Pasirinkite, kur priskirti objekto padalinį.",
+      "identitySummary": "Užtikrinkite, kad šio padalinio informacija būtų aktuali.",
+      "assignmentSummary": "Pasirinkite padalinį šiam raktiniam žodžiui arba rinkai.",
+      "helpLabel": "Apie: {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Tiekėjas negalėjo apmokestinti šios užklausos. Taip gali nutikti, kai paskyroje nebėra lėšų ar paieškų.",
+      "capacityUnavailable": "Patikrai pradėti nebuvo laisvų tiekėjo pajėgumų.",
+      "credentialsRejected": "Tiekėjas atmetė šios užklausos prisijungimo duomenis.",
+      "accountRestricted": "Tiekėjas apribojo šios paskyros prieigą.",
+      "requestLimit": "Tiekėjas gavo daugiau užklausų, nei leidžia jo užklausų dažnio limitas.",
+      "temporaryFailure": "Bisibility šią klaidą priskyrė laikinoms. Įrašytame tiekėjo pranešime gali būti nurodyta tikslesnė priežastis.",
+      "usageUnconfirmed": "Nepavyko patikrinti tiekėjo užklausos rezultato ar kainos.",
+      "resultUnconfirmed": "Nepavyko patvirtinti rezultato. Bisibility nekartojo užklausos automatiškai, kad naudojimas nesidubliuotų.",
+      "unresolvedRedirects": "Tiekėjas grąžino nuorodas, kurių galutinių paskirties adresų nepavyko nustatyti.",
+      "unusableResult": "Bisibility negalėjo panaudoti atsakymo pozicijai nustatyti.",
+      "incompleteDepth": "Rezultatai apėmė mažesnį paieškos gylį, nei buvo prašyta.",
+      "unclassifiedResult": "Bisibility nepavyko klasifikuoti tiekėjo grąžinto rezultato.",
+      "checkDeferred": "Bisibility atidėjo patikrą, nes tam tikra sąlyga neleido jos pradėti ar užbaigti.",
+      "searchEngineError": "DataForSEO išsiuntė užklausą paieškos sistemai. Paieškos sistema grąžino klaidą, todėl pozicijų rezultatų nėra.",
+      "noSearchResults": "Paieškos sistema negrąžino jokių rezultatų pagal šiuos paieškos parametrus.",
+      "taskFailed": "Tiekėjas negalėjo užbaigti šios užduoties.",
+      "verifyAccount": "Tiekėjas reikalauja patvirtinti paskyrą, kad leistų API užklausas.",
+      "taskDeleted": "Užduotis buvo ištrinta, todėl jos rezultatas nepasiekiamas.",
+      "partialResults": "Tiekėjas gavo tik dalį užklaustų puslapių.",
+      "costLimit": "Paskyra pasiekė nustatytą išlaidų limitą.",
+      "concurrencyLimit": "Paskyra pasiekė vienu metu vykdomų užklausų limitą.",
+      "insufficientFunds": "Tiekėjo paskyroje nepakako lėšų šiai užklausai apdoroti.",
+      "resourceMissing": "Tiekėjas nerado užklausto ištekliaus.",
+      "resultsExpired": "Saugomų paieškos rezultatų galiojimas baigėsi, todėl jų nebegalima gauti.",
+      "invalidRequest": "Tiekėjas negalėjo apdoroti užklausos. Gali trūkti parametro arba jis gali būti netinkamas.",
+      "providerServerError": "Apdorojant užklausą tiekėjo serveryje įvyko klaida.",
+      "upstreamUnavailable": "Tiekėjo naudojamas duomenų šaltinis buvo nepasiekiamas arba grąžino klaidą.",
+      "providerTimeout": "Tiekėjas neapdorojo užklausos per nustatytą laiko limitą.",
+      "permissionDenied": "Tiekėjo paskyra neturi leidimo vykdyti šios užklausos.",
+      "serpApiRequestLimit": "Paskyra pasiekė valandinį užklausų limitą arba joje nebeliko paieškų.",
+      "matchedFromMessage": "Nustatyta pagal įrašytą pranešimą"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Uždaryti įspėjimą"
+      },
+      "confirmation": {
+        "cancel": "Atsisakyti",
+        "failure": "Veiksmo atlikti nepavyko. Bandykite dar kartą.",
+        "typeToConfirm": "Norėdami patvirtinti, įveskite <strong>{word}</strong>",
+        "working": "Vykdoma...",
+        "clearTargetUrlsBody": "Pašalinamas nustatytas tikslinis URL iš pasirinktų raktinių žodžių. Pozicijų istorija nepakis.",
+        "clearTargetUrlsDangerLabel": "Išvalyti tikslinius URL",
+        "clearTargetUrlsTitle": "Išvalyti tikslinius URL",
+        "clearTargetUrlsToastMessage": "Tiksliniai URL išvalyti",
+        "deactivateAccountBody": "Deaktyvinimas užblokuos prisijungimą ir atšauks visus seansus. Bus pristabdytos šiai paskyrai priklausančios suplanuotos patikros. Visi jai priklausantys asmeniniai prieigos raktai bus negrįžtamai atšaukti. Egzemplioriaus administratoriai yra apsaugoti.",
+        "deactivateAccountDangerLabel": "Deaktyvinti paskyrą",
+        "deactivateAccountTitle": "Deaktyvinti paskyrą",
+        "deactivateAccountToastMessage": "Paskyros veiksmas inicijuotas",
+        "deleteAccountBody": "Tai negrįžtamai ištrins jūsų paskyrą, projektus ir visus juose sekamus duomenis. Šio veiksmo negalima atšaukti.",
+        "deleteAccountDangerLabel": "Ištrinti paskyrą",
+        "deleteAccountTitle": "Ištrinti paskyrą",
+        "deleteAccountToastMessage": "Paskyra ištrinta",
+        "deleteBulkBody": "Pašalinami pasirinkti raktiniai žodžiai ir jų istorija. Šio veiksmo negalima atšaukti.",
+        "deleteBulkDangerLabel": "Ištrinti raktinius žodžius",
+        "deleteBulkTitle": "Ištrinti pasirinktus raktinius žodžius",
+        "deleteBulkToastMessage": "Pasirinkti raktiniai žodžiai ištrinti",
+        "deleteKeywordBody": "Nutraukiamas šio raktinio žodžio sekimas ir pašalinama jo pozicijų istorija. Šio veiksmo negalima atšaukti.",
+        "deleteKeywordDangerLabel": "Ištrinti raktinį žodį",
+        "deleteKeywordTitle": "Ištrinti raktinį žodį",
+        "deleteKeywordToastMessage": "Raktinis žodis ištrintas",
+        "deleteProjectBody": "Tai negrįžtamai ištrins šį projektą ir visus sekamus raktinius žodžius, istoriją bei API raktus. Šio veiksmo negalima atšaukti.",
+        "deleteProjectDangerLabel": "Ištrinti projektą",
+        "deleteProjectTitle": "Ištrinti projektą",
+        "deleteProjectToastMessage": "Projektas ištrintas",
+        "deleteRunBody": "Ištrinti šį vykdymą iš istorijos? Raktinių žodžių pozicijos ir užfiksuotos tiekėjo išlaidos išsaugomos. Šio veiksmo negalima atšaukti.",
+        "deleteRunDangerLabel": "Ištrinti vykdymą",
+        "deleteRunTitle": "Ištrinti vykdymą",
+        "deleteRunToastMessage": "Vykdymas ištrintas",
+        "deleteAlertRuleBody": "Ištrynus šią taisyklę, ištrinama ir jos įspėjimų istorija. Šio veiksmo negalima atšaukti.",
+        "deleteAlertRuleDangerLabel": "Ištrinti taisyklę",
+        "deleteAlertRuleTitle": "Ištrinti įspėjimo taisyklę",
+        "deleteAlertRuleToastMessage": "Įspėjimo taisyklė ištrinta",
+        "deleteWebhookEndpointBody": "Sustabdomas būsimas duomenų siuntimas į šį galinį tašką ir pašalinama sąsaja su siuntimo istorija. Šio veiksmo negalima atšaukti.",
+        "deleteWebhookEndpointDangerLabel": "Ištrinti galinį tašką",
+        "deleteWebhookEndpointTitle": "Ištrinti webhook galinį tašką",
+        "deleteWebhookEndpointToastMessage": "Webhook galinis taškas ištrintas",
+        "reactivateAccountBody": "Vėl leidžiama prisijungti. Anksčiau atšaukti asmeniniai prieigos raktai lieka atšaukti ir turi būti sukurti iš naujo. Suplanuotos patikros bus vėl suderintos per grafiko derintuvą.",
+        "reactivateAccountDangerLabel": "Iš naujo aktyvinti paskyrą",
+        "reactivateAccountTitle": "Iš naujo aktyvinti paskyrą",
+        "reactivateAccountToastMessage": "Paskyros veiksmas inicijuotas",
+        "removeIntegrationBody": "Bus pašalintas ryšys su šiuo tiekėju ir ištrinti įrašyti prisijungimo duomenys. Patikros galės vykti tik per kitą įjungtą šaltinį.",
+        "removeIntegrationDangerLabel": "Atjungti tiekėją",
+        "removeIntegrationTitle": "Atjungti tiekėją",
+        "removeIntegrationToastMessage": "Tiekėjas atjungtas",
+        "removeSampleDataBody": "Ištrinamas pavyzdinis projektas ir sugeneruoti demonstraciniai duomenys. Kitiems jūsų projektams tai neturės įtakos.",
+        "removeSampleDataDangerLabel": "Pašalinti pavyzdinius duomenis",
+        "removeSampleDataTitle": "Pašalinti pavyzdinius duomenis",
+        "removeSampleDataToastMessage": "Pavyzdiniai duomenys pašalinti",
+        "removeSearchConsoleConnectionBody": "Iš šio projekto bus pašalinti įrašytas ryšys ir autorizavimo raktai. Jau importuoti Search Console rodikliai lieka pasiekiami.",
+        "removeSearchConsoleConnectionDangerLabel": "Atjungti Search Console",
+        "removeSearchConsoleConnectionTitle": "Atjungti Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console atjungta",
+        "removeTeamMemberBody": "Pašalinamas šis narys iš projekto. Jo paskyrai ir prieigai prie kitų projektų tai neturės įtakos.",
+        "removeTeamMemberDangerLabel": "Pašalinti narį",
+        "removeTeamMemberTitle": "Pašalinti projekto narį",
+        "removeTeamMemberToastMessage": "Projekto narys pašalintas",
+        "resetAccountLimitsBody": "Išvalomi šios paskyros užklausų dažnio ribojimo skaitikliai.",
+        "resetAccountLimitsDangerLabel": "Nustatyti dažnio ribas iš naujo",
+        "resetAccountLimitsTitle": "Nustatyti dažnio ribas iš naujo",
+        "resetAccountLimitsToastMessage": "Inicijuotas dažnio ribų nustatymas iš naujo",
+        "revokeKeyBody": "Bet kuri programa ar scenarijus, naudojantis šį raktą, iš karto nustos veikti. Norėdami atkurti prieigą, sugeneruokite naują raktą.",
+        "revokeKeyDangerLabel": "Atšaukti raktą",
+        "revokeKeyTitle": "Atšaukti API raktą",
+        "revokeKeyToastMessage": "API raktas atšauktas",
+        "revokeMigrationTokenBody": "Dabartinis prieigos raktas tampa negaliojantis. Bet koks jį naudojantis perkėlimas nebeveiks.",
+        "revokeMigrationTokenDangerLabel": "Atšaukti prieigos raktą",
+        "revokeMigrationTokenTitle": "Atšaukti perkėlimo raktą",
+        "revokeMigrationTokenToastMessage": "Perkėlimo raktas atšauktas",
+        "rollMigrationTokenBody": "Dabartinis prieigos raktas tampa negaliojantis. Bet koks jį naudojantis perkėlimas nebeveiks.",
+        "rollMigrationTokenDangerLabel": "Pakeisti raktą",
+        "rollMigrationTokenTitle": "Pakeisti raktą",
+        "rollMigrationTokenToastMessage": "Raktas pakeistas",
+        "transferProjectOwnershipBody": "Šis narys taps projekto savininku. Jūsų vaidmuo projekte pasikeis į administratoriaus, o nuosavybę dar kartą galės perduoti tik naujasis savininkas.",
+        "transferProjectOwnershipDangerLabel": "Perduoti nuosavybę",
+        "transferProjectOwnershipTitle": "Perduoti projekto nuosavybę",
+        "transferProjectOwnershipToastMessage": "Projekto nuosavybė perduota",
+        "deleteTimelineNoteBody": "Ištrinti šią pastabą? Šio veiksmo negalima atšaukti.",
+        "deleteTimelineNoteDangerLabel": "Ištrinti pastabą",
+        "deleteTimelineNoteTitle": "Ištrinti šią pastabą?",
+        "deleteTimelineNoteToastMessage": "Pastaba ištrinta.",
+        "removeProviderKeyTitle": "Pašalinti išsaugotą raktą?",
+        "removeProviderKeyBody": "Pašalinamas įrašytas raktas ir atjungiamas šis tiekėjas. Norėdami tęsti, pasirinkite kitą šaltinį.",
+        "removeProviderKeyDangerLabel": "Pašalinti raktą",
+        "removeProviderKeyToastMessage": "Raktas pašalintas"
+      },
+      "copy": {
+        "action": "Kopijuoti",
+        "copied": "Nukopijuota",
+        "failed": "Nepavyko nukopijuoti",
+        "id": "Kopijuoti ID"
+      },
+      "calendar": {
+        "april": "Balandis",
+        "august": "Rugpjūtis",
+        "chooseDate": "Pasirinkti datą",
+        "december": "Gruodis",
+        "february": "Vasaris",
+        "friday": "Pn",
+        "january": "Sausis",
+        "july": "Liepa",
+        "june": "Birželis",
+        "march": "Kovas",
+        "may": "Gegužė",
+        "monthYear": "{month} {year}",
+        "monday": "Pr",
+        "nextMonth": "Kitas mėnuo",
+        "november": "Lapkritis",
+        "october": "Spalis",
+        "previousMonth": "Ankstesnis mėnuo",
+        "saturday": "Št",
+        "september": "Rugsėjis",
+        "sunday": "Sk",
+        "thursday": "Kt",
+        "tuesday": "An",
+        "wednesday": "Tr"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (jūsų laiku)"
+      },
+      "checkStatus": {
+        "completed": "Baigta",
+        "failed": "Nepavyko",
+        "pending": "Laukiama",
+        "running": "Vykdoma"
+      },
+      "countrySelect": {
+        "catalog": "Visos šalys",
+        "noResults": "Pagal šią paiešką šalių nerasta.",
+        "searchPlaceholder": "Ieškoti šalių",
+        "tracked": "Sekamos šalys"
+      },
+      "dataTable": {
+        "clearSort": "Išvalyti stulpelio „{column}“ rikiavimą",
+        "column": "Stulpelis",
+        "columns": "Stulpeliai",
+        "compact": "Kompaktiškas",
+        "comfortable": "Erdvus",
+        "density": "Lentelės tankis",
+        "hideColumn": "Slėpti stulpelį „{column}“",
+        "nextPage": "Kitas puslapis",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} iš {total, number}",
+        "previousPage": "Ankstesnis puslapis",
+        "reorderColumn": "Keisti stulpelio {column} vietą",
+        "reorderListInstructions": "Vilkite, kad pakeistumėte tvarką. Klaviatūra naudokite Alt + rodyklę aukštyn arba žemyn.",
+        "reorderInstructions": "Vilkite, kad pakeistumėte tvarką. Klaviatūra naudokite Alt + rodyklę kairėn arba dešinėn.",
+        "columnMoved": "Stulpelis „{column}“ perkeltas į poziciją Nr. {position, number}.",
+        "resizeColumn": "Keisti stulpelio „{column}“ plotį",
+        "resizeInstructions": "Vilkite, kad pakeistumėte dydį. Dukart spustelėkite, kad atkurtumėte.",
+        "resetLayout": "Atkurti išdėstymą",
+        "rows": "Eilutės",
+        "rowsPerPage": "Eilučių puslapyje",
+        "selectRow": "Pasirinkti: {row}",
+        "selectVisibleRows": "Pasirinkti matomas eilutes",
+        "collapseRow": "Suskleisti: {row}",
+        "expandRow": "Išskleisti: {row}",
+        "showColumn": "Rodyti stulpelį „{column}“",
+        "sortAscending": "Rikiuoti stulpelį „{column}“ didėjimo tvarka",
+        "sortDescending": "Rikiuoti stulpelį „{column}“ mažėjimo tvarka",
+        "standard": "Standartinis",
+        "toggleColumns": "Perjungti stulpelius"
+      },
+      "drawer": {
+        "close": "Uždaryti šoninį skydelį"
+      },
+      "emailCapture": {
+        "emailAddress": "El. pašto adresas",
+        "joining": "Prisijungiama...",
+        "submitFailed": "Šiuo metu nepavyko prisijungti.",
+        "validation": {
+          "emailInvalid": "Įveskite tinkamą el. pašto adresą.",
+          "emailTooLong": "Įveskite el. pašto adresą, kuriame būtų mažiau nei {maximum, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+          "workEmail": "Naudokite darbo el. pašto adresą."
+        }
+      },
+      "expandableCard": {
+        "expand": "Išskleisti",
+        "expandNamed": "Išskleisti: {title}"
+      },
+      "expiryChoice": {
+        "label": "Galioja iki"
+      },
+      "menuMultiSelect": {
+        "noResults": "Rezultatų nėra",
+        "searchPlaceholder": "Ieškoti...",
+        "selected": "{count, plural, one {Pasirinkta: #} few {Pasirinkta: #} many {Pasirinkta: #} other {Pasirinkta: #}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Yra daugiau parinkčių. Pradėkite rašyti, kad ieškotumėte.",
+        "noResults": "Rezultatų nėra",
+        "searchPlaceholder": "Ieškoti..."
+      },
+      "modal": {
+        "close": "Uždaryti langą"
+      },
+      "password": {
+        "hide": "Slėpti slaptažodį",
+        "show": "Rodyti slaptažodį"
+      },
+      "sheet": {
+        "close": "Uždaryti skydelį"
+      },
+      "status": {
+        "blocked": "Užblokuota",
+        "cancelled": "Atšaukta",
+        "cancelling": "Atšaukiama",
+        "completed": "Baigta",
+        "deferred": "Atidėta",
+        "fallback": "Būsena",
+        "notConfirmed": "Nepatvirtinta",
+        "partial": "Dalinė",
+        "primary": "Pagrindinis",
+        "queued": "Eilėje",
+        "running": "Vykdoma",
+        "skipped": "Praleista",
+        "succeeded": "Pavyko",
+        "connected": "Prijungta",
+        "needsReauth": "Reikia prijungti iš naujo",
+        "ready": "Paruošta",
+        "planned": "Suplanuota",
+        "optional": "Pasirenkama",
+        "success": "Sėkmingai",
+        "failed": "Nepavyko",
+        "matches": "Atitinka",
+        "wrongUrl": "Neteisingas URL",
+        "disabled": "Išjungta",
+        "create": "Sukūrimas",
+        "update": "Atnaujinimas",
+        "delete": "Ištrynimas",
+        "import": "Importavimas",
+        "export": "Eksportavimas",
+        "login": "Prisijungimas"
+      },
+      "tagAdder": {
+        "action": "Pridėti žymą",
+        "cancel": "Atsisakyti žymos pridėjimo",
+        "enter": "Enter",
+        "input": "Naujos žymos pavadinimas",
+        "validation": {
+          "required": "Įveskite žymos pavadinimą.",
+          "tooLong": "Žymos pavadinimas gali būti iki {maximum, plural, one {# simbolio} few {# simbolių} many {# simbolio} other {# simbolių}} ilgio."
+        }
+      },
+      "theme": {
+        "dark": "Tamsi",
+        "label": "Tema",
+        "light": "Šviesi",
+        "system": "Sistemos"
+      },
+      "toast": {
+        "undo": "Atšaukti",
+        "undoFailed": "Nepavyko atšaukti. Bandykite dar kartą."
+      },
+      "toolbarSearch": {
+        "clear": "Išvalyti: {label}"
+      },
+      "noticeMotion": {
+        "pause": "Pristabdyti slinkimą",
+        "resume": "Tęsti slinkimą"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Konkurentų palyginimas",
+      "choose": "Pasirinkite įrašytą palyginimą",
+      "remember": "Įsiminti šį palyginimą",
+      "clear": "Išvalyti įsimintą palyginimą",
+      "saved": "Palyginimas įsimintas. Numatytieji skydelio nustatymai nepakeisti.",
+      "cleared": "Įsimintas palyginimas išvalytas.",
+      "conflict": "Nuostatos pasikeitė. Prieš įrašydami šią nuorodą, įkelkite iš naujo.",
+      "saveError": "Nepavyko įsiminti palyginimo. Esama nuostata išsaugota.",
+      "desktop": "Kompiuteris",
+      "mobile": "Mobilusis",
+      "title": "Konkurentų balso dalis",
+      "unknown": "Nežinoma",
+      "domain": "Domenas",
+      "current": "Dabartinė",
+      "baseline": "Bazinė",
+      "change": "Pokytis",
+      "percentagePoints": "{value} proc. p.",
+      "fixedCohort": "Abiem laikotarpiais naudojami tie patys pasirinkti sekami objektai ({count}) ir fiksuoti paieškos apimties svoriai.",
+      "comparisonCoverage": "Palyginami tikslai: {comparable} / {expected}. Pokyčiai nerodomi, kai negalima palyginti visos pasirinktos grupės.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Nustatyta: {measured} / {expected}. Stebėta aprėptis: {observed}. Nauja aprėptis: {fresh}.",
+      "asOf": "Ataskaitos data:",
+      "baselineAsOf": "Pasirinkta bazinė atskaitos riba:",
+      "providerConnected": "Pozicijų tiekėjas prijungtas. Ši peržiūra nepaleidžia patikrų.",
+      "providerMissing": "Nesukonfigūruotas joks pozicijų duomenų šaltinis. Išsaugotus stebėjimus vis tiek galima peržiūrėti.",
+      "state": {
+        "missing": "Pasirinkite įrašytą palyginimą, kad matytumėte jo rezultatus.",
+        "invalid": "Ši palyginimo nuoroda negaliojanti. Pasirinkite įrašytą palyginimą.",
+        "unavailable": "Šis įrašytas palyginimas nepasiekiamas. Pasirinkite kitą palyginimą.",
+        "capacity": "Šiame palyginime per daug tikslų. Pasirinkite mažesnį išsaugotą palyginimą."
+      },
+      "reloadRevision": "Peržiūrėti dabartinę nuostatų redakciją",
+      "reloadUnavailable": "Naujesnė suderinama nuostata nepasiekiama. Įkelkite puslapį iš naujo, kad peržiūrėtumėte jos apimtį.",
+      "reviewRevision": "Įkelta versija {revision}. Peržiūrėkite pasirinktą palyginimą. Įrašymą patvirtinkite pasirinkdami „Įsiminti“ arba „Išvalyti“.",
+      "emptyTitle": "Įrašytų palyginimų nėra",
+      "emptyDescription": "Norėdami naudoti palyginimą čia, sukurkite ir įrašykite jį puslapyje „Konkurentai“.",
+      "configureComparison": "Sukurti palyginimą"
+    },
+    "conversions": {
+      "connect": "Prijungti analitiką",
+      "primary": "Pagrindinis",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konversijų šaltinis"
+    },
+    "dashboardLayout": {
+      "title": "Tinkinti skydelį",
+      "presentationOnly": "Taikoma tik jūsų rodiniui. Grafikai ir mokamos patikros nesikeičia.",
+      "preset": "Skydelio šablonas",
+      "resetPreset": "Atkurti pagal šabloną",
+      "show": "Rodyti: {title}",
+      "hide": "Slėpti: {title}",
+      "moveUp": "Perkelti aukštyn: {title}",
+      "moveDown": "Perkelti žemyn: {title}",
+      "reorder": "Keisti tvarką: {title}",
+      "reorderHint": "Vilkite rankenėlę arba naudokite rodyklių, Home ir End klavišus tvarkai keisti.",
+      "widgetHelp": "Apie: {title}",
+      "save": "Įrašyti",
+      "cancel": "Atsisakyti",
+      "saving": "Įrašomos rodymo nuostatos.",
+      "conflict": "Nuostatos buvo pakeistos kitur. Jūsų juodraštis išsaugotas; prieš įrašydami peržiūrėkite dabartinį išdėstymą.",
+      "saveError": "Nepavyko įrašyti. Jūsų juodraštis ir ankstesnis numatytasis išdėstymas išsaugoti.",
+      "saved": "Rodymo nuostatos įrašytos.",
+      "moved": "„{title}“ perkelta į {position}. poziciją.",
+      "shellUnavailable": "Kontekstas nepasiekiamas. Tai nereiškia nulio.",
+      "widgetUnavailable": "Šios skilties išsaugota ataskaita nepasiekiama.",
+      "widgetNoData": "Nėra rodytinų duomenų",
+      "widgetLoading": "Įkeliama išsaugota ataskaita.",
+      "widgetError": "Šios skilties nepavyko nuskaityti. Kitos skiltys lieka pasiekiamos.",
+      "span": "Plotis: {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organiniai rodikliai",
+          "description": "Išsaugoti organiniai rodikliai su jų versija, aprėptimi ir palyginamąja grupe."
+        },
+        "position_trend": {
+          "label": "Pozicijų istorija",
+          "description": "Peržiūrėkite pradines stebėjimų datas ir suderinamus teigiamus pozicijų numerius. Duomenų spragos paliekamos."
+        },
+        "position_distribution": {
+          "label": "Pozicijų pasiskirstymas",
+          "description": "Patvirtintų organinių pozicijų grupavimas; nežinomi rezultatai neprilyginami dirbtinėms pozicijoms."
+        },
+        "recent_targets": {
+          "label": "Naujausi tikslai",
+          "description": "Neseniai pridėti sekami objektai nustatytoje paieškos srityje."
+        },
+        "data_source": {
+          "label": "Duomenų šaltinis",
+          "description": "Išsaugota ryšio ir tiekėjo informacija; jos rodymas nepaleidžia patikros."
+        },
+        "by_market": {
+          "label": "Pagal rinką",
+          "description": "Atskiros rinkų ataskaitos tame pačiame laikotarpyje ir su tais pačiais filtrais."
+        },
+        "movers": {
+          "label": "Didžiausi pokyčiai",
+          "description": "Palyginami pokyčiai ir atskirai pateikiamos patekimo, iškritimo bei nežinomos būsenos."
+        },
+        "local_business_results": {
+          "label": "Vietiniai Google rezultatai",
+          "description": "Įmonės su žemėlapiu įprastuose Google rezultatuose konkrečiai pasirinktam patvirtintam padaliniui."
+        },
+        "competitor_comparison": {
+          "label": "Konkurentų palyginimas",
+          "description": "Konkrečiai pasirinkto konkurentų rinkinio sritis; tai nėra visa rinka."
+        },
+        "visibility_history": {
+          "label": "Matomumo istorija",
+          "description": "Versijuota išsaugota matomumo istorija, kai yra suderinama ataskaita."
+        },
+        "contributors": {
+          "label": "Tikslų indėlis",
+          "description": "Tikslų indėlis iš oficialios ataskaitos, o ne kliento skaičiavimo."
+        },
+        "quality_history": {
+          "label": "Kokybės istorija",
+          "description": "Stebėti, nauji ir palyginami skaičiai atskirai iš išsaugotų kokybės ataskaitų."
+        },
+        "domain_rating": {
+          "label": "Domeno reitingas",
+          "description": "Kasdienė projekto domeno backlinkų autoriteto istorija. Rodymo nustatymai nekeičia duomenų rinkimo."
+        },
+        "organic_conversions": {
+          "label": "Organinės konversijos",
+          "description": "Skydelio laikotarpio konversijos su kasdiene tendencija ir populiariausiais puslapiais."
+        },
+        "seo_cost": {
+          "label": "SEO išlaidos",
+          "description": "Šio mėnesio projektui tenkanti tiekėjo operacijų, prenumeratų ir vienkartinių išlaidų dalis."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Reikalinga projekto skaitymo prieiga.",
+        "preset_mismatch": "Norėdami naudoti šią skiltį, pasirinkite atitinkamą skydelio šabloną.",
+        "missing_competitors_access": "Reikalinga konkurentų duomenų skaitymo prieiga.",
+        "missing_local_subject": "Pasirinkite konkrečią įmonės tapatybės redakciją vietiniam SEO.",
+        "foreign_local_subject": "Pasirinkta įmonė nepriklauso šiam projektui.",
+        "missing_competitor_scope": "Pasirinkite konkrečią konkurentų palyginimo sritį.",
+        "foreign_competitor_scope": "Konkurentų apimtis nepriklauso šiam projektui.",
+        "missing_capability": "Ši skiltis šiam projektui dar nepasiekiama."
+      },
+      "shell": {
+        "scope": "Bendra paieškos aprėptis",
+        "mode": "Projekto režimas",
+        "health": "Patikrų būklė",
+        "budget": "Biudžeto būsena",
+        "coverage": "Duomenų aprėptis"
+      },
+      "presets": {
+        "general": "Bendras",
+        "local": "Vietinis SEO",
+        "competitors": "Konkurentai"
+      },
+      "spans": {
+        "standard": "Standartinis",
+        "wide": "Platus"
+      },
+      "setDefault": "Nustatyti kaip numatytąjį",
+      "defaultSaved": "Numatytasis skydelis įrašytas.",
+      "reviewCurrent": "Peržiūrėti dabartinį įrašytą išdėstymą",
+      "keepDraft": "Palikti juodraštį",
+      "useCurrent": "Naudoti dabartinį išdėstymą",
+      "readOnly": "Projektas skirtas tik skaitymui. Rodymo nuostatos išlieka asmeninės.",
+      "healthClear": "Per pastarąsias 24 valandas nepavykusių patikrų nebuvo.",
+      "budgetBlocked": "Mokamas patikras blokuoja dabartinis biudžetas.",
+      "budgetReadOnly": "Įrašytų ataskaitų peržiūra nepaleidžia mokamos patikros.",
+      "coverageSummary": "Raktinių žodžių su rezultatais: {measured} iš {expected}.",
+      "coverageEmpty": "Pridėkite raktinių žodžių, kad čia matytumėte pozicijas.",
+      "coverageFilteredEmpty": "Nė vienas raktinis žodis neatitinka šio rodinio.",
+      "rankingEmptyTitle": "Pozicijų duomenų dar nėra",
+      "rankingEmptyWaiting": "Pozicijos atsiras čia, kai patikra grąžins tinkamus naudoti rezultatus.",
+      "rankingEmptyFailed": "Pirmoji pozicijų patikra nepavyko, todėl šiame rodinyje nėra rezultatų.",
+      "rankingEmptyRunDetails": "Peržiūrėti patikros informaciją",
+      "rankingEmptyFailedRuns": "Peržiūrėti nepavykusius vykdymus",
+      "freshnessUnknown": "Duomenų aktualumo aprėptis nežinoma.",
+      "freshCoverage": "Aktualūs nustatyti tikslai: {count}.",
+      "invalidPreset": "Šis skydelio šablonas nepasiekiamas. Pasirinkite kitą pasiekiamą šabloną.",
+      "scopeNotMeasured": "Ši aprėptis nenustatyta. Pozicijų metrika neapskaičiuota.",
+      "widgetLoadOnSave": "Įrašykite šį išdėstymą, kad būtų įkelti skilties duomenys.",
+      "healthUnknown": "Patikrų būklė nepasiekiama. Tai nereiškia, kad klaidų nebuvo.",
+      "budgetUnknown": "Biudžeto būsena nežinoma. Šis rodinys nepaleidžia jokių mokamų patikrų.",
+      "preferenceUnavailable": "Įrašytas skydelio išdėstymas šioje versijoje nepasiekiamas.",
+      "preferencePreserved": "Įrašytas išdėstymas ir juodraštis išsaugoti. Įrašyti galima tik peržiūrėjus suderinamą dabartinę versiją.",
+      "reloadPreference": "Iš naujo įkelti įrašytą išdėstymą",
+      "preferenceReloadFailed": "Nepavyko iš naujo įkelti įrašyto išdėstymo. Juodraštis išsaugotas.",
+      "preferenceRevision": "Dabartinė išdėstymo redakcija: {revision}",
+      "unsavedDraft": "Neįrašytas išdėstymo juodraštis. Įrašytas išdėstymas nepasikeitė.",
+      "viewDetails": "Apie šį rodinį",
+      "viewHelp": "Šiame rodinyje pateikiami įrašyti rezultatai. Patikros nepaleidžiamos.",
+      "viewHelpClose": "Uždaryti"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minutė} few {# minutės} many {# minutės} other {# minučių}}",
+      "hours": "{count, plural, one {# valanda} few {# valandos} many {# valandos} other {# valandų}}",
+      "days": "{count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}",
+      "weeks": "{count, plural, one {# savaitė} few {# savaitės} many {# savaitės} other {# savaičių}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Grįžti į programą",
+        "description": "Pozicijų sekimo įrankiui nepavyko užbaigti šios užklausos. Bandykite dar kartą arba grįžkite į programą, kol šis puslapis vėl pradės veikti.",
+        "retry": "Bandyti dar kartą",
+        "status": "500 - serverio klaida",
+        "title": "Pozicijų sekimo įrankyje įvyko klaida"
+      },
+      "notFound": {
+        "backToApp": "Grįžti į programą",
+        "description": "Šis puslapis galėjo būti perkeltas arba niekada neegzistavo.",
+        "status": "404 - nerasta",
+        "title": "Šis puslapis nepasiekiamas"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Diegimo išlaidų biudžetas išnaudotas.",
+      "budgetMissing": "Nenustatytas projekto išlaidų biudžetas. Paprašykite projekto savininko sukonfigūruoti mėnesio biudžetą skiltyje Nustatymai > Naudojimas.",
+      "genericFallback": "Veiksmo atlikti nepavyko.",
+      "rateLimited": "Per daug užklausų. Bandykite dar kartą vėliau.",
+      "serverComponentDigest": "Patikra nepavyko mūsų sistemoje (kodas {digest}). Bandykite dar kartą po akimirkos.",
+      "staleDeployment": "bisibility buvo atnaujinta, kol šis puslapis buvo atidarytas. Norėdami tęsti, atnaujinkite programą. Neįrašyti pakeitimai bus prarasti.",
+      "verificationFailed": "Patvirtinimas nepavyko. Bandykite dar kartą.",
+      "usageReconciliationRequired": "Tiekėjo naudojimas nėra visiškai patvirtintas. Prieš pradėdami naują mokamą užklausą, peržiūrėkite ir suderinkite naudojimo istoriją."
+    },
+    "firstCheck": {
+      "action": "Paleisti pirmą patikrą",
+      "cancel": "Atsisakyti",
+      "confirm": "Patvirtinti ir paleisti",
+      "loading": "Įkeliama vykdymo informacija...",
+      "manualRunDescription": "Šis rankinis vykdymas paleidžia patikras dabar, ne pagal grafiką.",
+      "providerOrder": "Atsarginių tiekėjų tvarka",
+      "providerOrderAriaLabel": "SERP atsarginių tiekėjų tvarka",
+      "retry": "Bandyti dar kartą",
+      "starting": "Paleidžiama...",
+      "title": "Paleisti pirmą patikrą",
+      "unavailable": "Vykdymo informacija nepasiekiama.",
+      "errors": {
+        "checkInProgress": "Šiam raktiniam žodžiui pozicijų patikra jau vykdoma.",
+        "keywordArchived": "Šis raktinis žodis nebepasiekiamas pozicijų patikrai.",
+        "loadPlan": "Nepavyko įkelti vykdymo informacijos.",
+        "marketInactive": "Ši rinka neaktyvi, todėl joje negalima vykdyti pozicijų patikrų.",
+        "start": "Nepavyko paleisti pirmosios pozicijų patikros."
+      },
+      "notices": {
+        "budgetExhausted": "Pasiektas mėnesio pozicijų patikrų biudžetas.",
+        "noneReady": "Nėra raktinių žodžių, paruoštų pirmajai patikrai.",
+        "providerMissing": "Prieš vykdydami patikras pasirinkite duomenų šaltinį.",
+        "raiseBudget": "Padidinti biudžetą",
+        "sampleProject": "Pavyzdiniuose projektuose tikros patikros nevykdomos.",
+        "reviewUsage": "Peržiūrėti naudojimą"
+      },
+      "scope": {
+        "allReady": "Visi paruošti ({count, number})",
+        "budget": "Biudžetas",
+        "depth": "Gylis",
+        "depthValue": "Top {value, number}",
+        "desktop": "Kompiuteris",
+        "device": "Įrenginys",
+        "engine": "Paieškos sistema",
+        "google": "Google",
+        "firstKeyword": "Pirmasis raktinis žodis",
+        "frequency": "Dažnis",
+        "location": "Vieta",
+        "mobile": "Mobilusis",
+        "runAriaLabel": "Vykdymo aprėptis - {count, number} {count, plural, one {raktinis žodis paruoštas} few {raktiniai žodžiai paruošti} many {raktinio žodžio paruošta} other {raktinių žodžių paruošta}}",
+        "title": "Patikros aprėptis",
+        "queueDetail": "Pirmasis raktinis žodis tikrinamas iš karto, o į patikros eilę patenka {count, number} {count, plural, one {likęs raktinis žodis} few {likę raktiniai žodžiai} many {likusio raktinio žodžio} other {likusių raktinių žodžių}}."
+      },
+      "frequency": {
+        "custom_cron": "Pasirinktinis cron",
+        "daily": "Kasdien",
+        "manual": "Rankinis",
+        "monthly": "Kas mėnesį",
+        "paused": "Pristabdyta",
+        "weekly": "Kas savaitę"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} iš {cap}",
+        "budgetWithoutCap": "{spent} šį mėnesį",
+        "estimated": "Kainos įvertis",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Programai nepavyko atvaizduoti šio puslapio. Įkelkite iš naujo ir bandykite dar kartą.",
+      "retry": "Iš naujo įkelti programą",
+      "title": "Įvyko klaida"
+    },
+    "humanVerification": {
+      "ariaLabel": "Patikros, ar esate žmogus, užduotis",
+      "complete": "Patvirtinimas baigtas.",
+      "expired": "Patvirtinimo laikas baigėsi. Atlikite jį dar kartą.",
+      "failed": "Patvirtinimas nepavyko. Bandykite dar kartą.",
+      "unavailable": "Patikra, ar esate žmogus, šiuo metu nepasiekiama."
+    },
+    "language": {
+      "english": "Anglų",
+      "label": "Kalba"
+    },
+    "localMonitors": {
+      "title": "Local Monitors",
+      "create": "Sukurti stebėjimą",
+      "edit": "Redaguoti stebėjimą",
+      "definition": "Stebėjimo konfigūracija",
+      "subject": "Įmonės vieta",
+      "manageSubjects": "Tvarkyti įmonės vietas",
+      "reviewIntegrations": "Peržiūrėti tiekėjus",
+      "setupOnly": "Įrašius stebėjimą, išsaugoma tik jo konfigūracija. Patikros nepaleidžiamos ir mokesčiai neskaičiuojami.",
+      "noSubjects": "Pirmiausia pridėkite aktyvią įmonės vietą, tada konkrečiai ją pasirinkite.",
+      "moreSubjects": "Daugiau įmonės vietų",
+      "useCurrentIdentity": "Naudoti dabartinę vietos tapatybę",
+      "keywords": "Raktiniai žodžiai",
+      "searchKeywords": "Ieškoti esamų raktinių žodžių",
+      "search": "Ieškoti",
+      "selectedKeywords": "Pasirinkta: {count} (daugiausia 20)",
+      "noKeywords": "Šiame puslapyje raktinių žodžių nėra. Bandykite kitą paiešką.",
+      "moreKeywords": "Daugiau raktinių žodžių",
+      "targetCount": "Raktinių žodžių ir taškų derinių: {count} (daugiausia 100)",
+      "validation": "Patikrinkite pavadinimą, vietą, raktinius žodžius, koordinates, palaikomą kalbą, operacinę sistemą ir žemėlapio mastelį. Sekamų objektų skaičius negali viršyti 100.",
+      "save": "Įrašyti konfigūraciją",
+      "saving": "Įrašoma…",
+      "cancel": "Atsisakyti",
+      "status": "Būsena",
+      "points": "Taškai",
+      "revision": "Redakcija",
+      "visibility": "Monitorių rodymas",
+      "activeOnly": "Aktyvūs stebėjimai",
+      "includingArchived": "Įtraukti archyvuotus monitorius",
+      "moreMonitors": "Daugiau monitorių",
+      "empty": "Stebėjimų dar nėra. Sukurkite jį naudodami esamą įmonės vietą.",
+      "readOnly": "Šią konfigūraciją galite tik peržiūrėti. Ją gali keisti projekto redaktorius.",
+      "readError": "Nepavyko įkelti įrašytų duomenų. Bandykite dar kartą.",
+      "back": "Grįžti prie stebėjimų",
+      "archive": "Archyvuoti",
+      "archiveConfirm": "Archyvuoti šį stebėjimą? Jo konfigūracija ir istorija bus išsaugotos.",
+      "confirmArchive": "Patvirtinti archyvavimą",
+      "mode": "Įrašyta grafiko nuostata",
+      "launchUnavailable": "Patikrų paleidimas iš šio stebėjimo dar nepasiekiamas. Tiekėjų pasiekiamumą peržiūrėkite skiltyje „Tiekėjai“.",
+      "configuredPoints": "Sukonfigūruoti taškai",
+      "pointHelp": "Tai įrašytos matavimo taškų koordinatės. Rezultatai nepasiekiami, kol vykdymas nėra tiesiogiai susietas su šia stebėjimo redakcija.",
+      "point": "Taškas",
+      "row": "Eilutė",
+      "column": "Stulpelis",
+      "result": "Užfiksuotas rezultatas",
+      "resultUnavailable": "Nepasiekiama",
+      "definitionHistory": "Konfigūracijos istorija",
+      "revisionNumber": "Redakcija {revision}",
+      "showHistory": "Rodyti įrašytas redakcijas",
+      "moreHistory": "Ankstesnės redakcijos",
+      "axesHelp": "Pasirinkite operacinę sistemą ir žemėlapio mastelį Maps paieškai. Įrašius pakeistas parinktis sukuriama nauja konfigūracijos versija. Prieš paleisdami patikras peržiūrėkite kainą ir patvirtinkite dar kartą.",
+      "fields": {
+        "name": "Pavadinimas",
+        "latitude": "Centro platuma",
+        "longitude": "Centro ilguma",
+        "language": "Paieškos kalbos kodas",
+        "spacing": "Atstumas tarp taškų (metrais)",
+        "cutoff": "Didžiausias rezultatų skaičius taškui",
+        "surface": "Paieškos aplinka",
+        "device": "Įrenginys",
+        "grid": "Tinklelio dydis",
+        "subjectReference": "Įmonės vietos nuoroda",
+        "identityRevision": "Vietos tapatybės redakcija",
+        "engine": "Paieškos sistema",
+        "resultKind": "Rezultato tipas",
+        "rankScale": "Pozicijų skalė",
+        "operatingSystem": "Operacinė sistema",
+        "zoom": "Žemėlapio mastelis",
+        "calendarReference": "Kalendoriaus nuoroda",
+        "calendarEpoch": "Kalendoriaus versija",
+        "frequency": "Dažnis",
+        "cron": "Cron išraiška",
+        "timeOfDay": "Paros laikas",
+        "timezone": "Kalendoriaus laiko juosta",
+        "jitter": "Grafiko laiko svyravimas",
+        "configuredDepth": "Sukonfigūruotas kalendoriaus gylis",
+        "providerPolicy": "Sukonfigūruota tiekėjo politika",
+        "retainedGrid": "7 × 7 (išsaugota istorija)",
+        "gridPilotHelp": "Bandomoji versija palaiko 1 × 1, 3 × 3 ir 5 × 5 tinklelius. Didesniems tinkleliams reikalingas atskiras aprėpties ir biudžeto patvirtinimas."
+      },
+      "surfaces": {
+        "maps": "Maps rezultatai",
+        "local_finder": "Local Finder rezultatai"
+      },
+      "devices": {
+        "desktop": "Kompiuteris",
+        "mobile": "Mobilusis",
+        "unknown": "Nežinomas įrenginys"
+      },
+      "states": {
+        "active": "Aktyvus",
+        "archived": "Archyvuotas"
+      },
+      "modes": {
+        "archived": "Archyvuotas grafikas",
+        "manual": "Rankinis",
+        "paused": "Pristabdytas",
+        "scheduled": "Suplanuota nuostata",
+        "unknown": "Nežinomas"
+      },
+      "readiness": {
+        "archived": "Šis monitorius archyvuotas.",
+        "subject_changed": "Įmonės vieta pasikeitė. Peržiūrėkite ir įrašykite naują versiją.",
+        "keyword_changed": "Pasirinktas raktinis žodis pasikeitė arba nepasiekiamas. Peržiūrėkite pasirinkimą.",
+        "manual": "Pasikartojantis vykdymas neįjungtas.",
+        "paused": "Įrašyta grafiko nuostata pristabdyta.",
+        "schedule_archived": "Įrašytas grafikas archyvuotas. Rankinės patikros vis tiek naudoja šį monitorių.",
+        "definition_changed": "Grafikas nurodo ankstesnę konfigūraciją.",
+        "calendar_changed": "Kalendorius pasikeitė arba nepasiekiamas. Prieš planuodami jį peržiūrėkite."
+      },
+      "errors": {
+        "conflict": "Įrašyta konfigūracija pasikeitė. Prieš įrašydami dar kartą, įkelkite ją iš naujo ir peržiūrėkite.",
+        "invalid": "Kai kurie konfigūracijos laukai neteisingi. Peržiūrėkite formą.",
+        "forbidden": "Nebeturite leidimo keisti šio projekto.",
+        "unavailable": "Pasirinkta vieta arba stebėjimas nepasiekiami. Įkelkite puslapį iš naujo ir bandykite dar kartą."
+      },
+      "reload": "Iš naujo įkelti dabartinę konfigūraciją",
+      "capturedScope": "Įrašyta matavimo aprėptis",
+      "capturedCalendar": "Įrašytas kalendorius",
+      "noSavedCalendar": "Šiai nuostatai kalendorius neįrašytas.",
+      "unrestricted": "Neribota",
+      "notSet": "Nenustatyta",
+      "metres": "{count} m",
+      "minutes": "{count} min.",
+      "resultKinds": {
+        "local_pack": "Vietinių rezultatų blokas",
+        "map_listing": "Maps įrašas",
+        "listing": "Local Finder įrašas"
+      },
+      "rankScales": {
+        "pack_slot": "Vietinių rezultatų bloko vieta",
+        "maps_organic": "Organinė Maps pozicija",
+        "finder_organic": "Organinė Local Finder pozicija",
+        "finder_group": "Local Finder įrašų grupė (įskaitant reklamų vietas)"
+      },
+      "frequencies": {
+        "daily": "Kasdien",
+        "weekly": "Kas savaitę",
+        "monthly": "Kas mėnesį",
+        "custom_cron": "Pasirinktinis cron"
+      },
+      "manual": {
+        "title": "Paleisti šį stebėjimą",
+        "help": "Pasirinkite jungtį, peržiūrėkite visą užduočių skaičių bei tiekėjo mokestį ir patvirtinkite. Šios skilties atidarymas ar įrašytos būsenos atnaujinimas nesikreipia į tiekėją.",
+        "connection": "Tiekėjo jungtis",
+        "chooseConnection": "Pasirinkti jungtį",
+        "noConnection": "Norėdami paleisti šį stebėjimą, skiltyje „Tiekėjai“ prijunkite palaikomą tiekėją.",
+        "preview": "Peržiūrėti vykdymą",
+        "consent": "Patvirtinti tiekėjo mokestį",
+        "taskCount": "Šiuo vykdymu pateikiamų raktinio žodžio ir taško užduočių skaičius: {count}.",
+        "expires": "Kainos pasiūlymas galioja iki: {time}",
+        "consentHelp": "Patvirtinimas suteikia leidimą tik šiam vykdymui. Grafikas neįjungiamas.",
+        "confirmLaunch": "Patvirtinti ir paleisti",
+        "refreshRecorded": "Atnaujinti įrašytą būseną",
+        "noRun": "Įrašytų vykdymų dar nėra.",
+        "recordedRun": "Naujausias įrašytas vykdymas",
+        "progress": "Atlikta užduočių: {complete} iš {total}",
+        "receiptHelp": "Nežinoma priėmimo būsena lieka neišspręsta. Atnaujinus būseną, užduotis niekada nepateikiama iš naujo ir tiekėjo rezultatai nerenkami.",
+        "keyword": "Raktinis žodis",
+        "point": "Taškas",
+        "coordinate": "Koordinatės",
+        "status": "Įrašyta būsena",
+        "pointNumber": "Taškas {number}",
+        "unknown": "Nežinoma",
+        "nativeCents": "JAV centai",
+        "errors": {
+          "forbidden": "Negalite paleisti šio monitoriaus.",
+          "invalid": "Patikrinkite pasirinktus vykdymo nustatymus.",
+          "conflict": "Stebėjimas arba jo jungtis pasikeitė. Peržiūrėkite naują vykdymą.",
+          "expired": "Kainos pasiūlymas nebegalioja. Peržiūrėkite naują vykdymą.",
+          "unavailable": "Šis vykdymas šiuo metu nepasiekiamas. Prieš bandydami dar kartą, atnaujinkite įrašytą būseną."
+        },
+        "unavailable": {
+          "capability_unregistered": "Ši vietinės paieškos funkcija neregistruota. Pasirinkite palaikomą konfigūraciją.",
+          "connection_unavailable": "Ši jungtis nepasiekiama. Peržiūrėkite ją skiltyje „Tiekėjai“.",
+          "unsupported": "Tiekėjas nepalaiko šios monitoriaus konfigūracijos. Redaguokite jos paieškos nustatymus.",
+          "pricing_unavailable": "Tikslus tiekėjo mokestis nežinomas. Mokamas vykdymas negali būti pradėtas.",
+          "worker_unavailable": "Vykdymo procesas išjungtas. Prieš įtraukdami vykdymą į eilę, įjunkite vykdymo procesą."
+        },
+        "states": {
+          "awaiting_dispatch": "Laukiama paleidimo",
+          "cancelled": "Atšaukta",
+          "needs_provider_evidence": "Tiekėjo priėmimo būsena nežinoma",
+          "pending_reconciliation": "Įrodymus reikia peržiūrėti",
+          "accounting_pending": "Tvirtinamas tiekėjo mokestis",
+          "awaiting_collection": "Priimta; laukiama rezultatų",
+          "owner_release_pending": "Užbaigiamas rezultato įrašymas",
+          "complete": "Baigta",
+          "unavailable": "Nepasiekiama"
+        },
+        "queue": {
+          "queued": "Vykdymas įtrauktas į eilę. Prieš pradėdamas, vykdymo procesas dar kartą patikrins patvirtintą aprėptį ir kainą.",
+          "running": "Vykdymo procesas apdoroja šį vykdymą.",
+          "blocked": "Šį vykdymą reikia peržiūrėti. Jo įrašyti rezultatai ir neišspręsti mokesčiai išsaugomi.",
+          "complete": "Vykdymo procesas baigė šį vykdymą."
+        },
+        "loadingRecorded": "Įkeliama įrašyta būsena…",
+        "activationRequired": "Norėdami atlikti šį veiksmą, aktyvuokite mokamą planą."
+      },
+      "recurring": {
+        "title": "Pasikartojantys vietinės paieškos matavimai",
+        "loading": "Įkeliamas įrašytas grafikas…",
+        "unavailable": "Nepavyko peržiūrėti grafiko. Įkelkite iš naujo ir patikrinkite prieigą, šaltinio pakeitimus arba vykdymo proceso konfigūraciją.",
+        "disabled": "Automatinis vietinės paieškos vykdymas šiame diegime išjungtas. Prieš patvirtinimą operatorius turi tiesiogiai įjungti esamą foninį procesą. Įrašytus vykdymus galima peržiūrėti.",
+        "calendar": "Kalendorius",
+        "chooseCalendar": "Pasirinkti esamą kalendorių",
+        "projectTimezone": "Projekto laiko juosta",
+        "connection": "Savo rakto jungtis",
+        "chooseConnection": "Pasirinkti jungtį",
+        "perOccurrence": "Didžiausia suma vienam matavimui (USD)",
+        "total": "Bendra leidžiama suma (USD)",
+        "maximumOccurrences": "Didžiausias matavimų skaičius",
+        "validUntil": "Patvirtinimo pabaiga (jūsų vietos laiku)",
+        "invalid": "Peržiūrėkite privalomus laukus ir ribas.",
+        "policy": "Patvirtinkite tiksliai šį tinklelį ir kalendorių. Kiekvienam numatytam matavimui parengiamas naujas kainos pasiūlymas pagal užfiksuotą kainos versiją ir ribą. Praleisti visiškai pasibaigę intervalai nevykdomi; jei priimtos užduoties būsena nežinoma, pakartotinis pirkimas blokuojamas. Parengti kainos pasiūlymai į bendrą ribą įskaičiuojami su atsarga, net jei jokia užduotis neišsiunčiama.",
+        "review": "Peržiūrėti pasikartojantį patvirtinimą",
+        "next": "Kitas sukonfigūruotas vykdymas",
+        "validThrough": "Patvirtinimas baigiasi",
+        "issuedCeiling": "Patvirtintų kainos pasiūlymų limitas",
+        "status": "Įrašyta būsena",
+        "noApproval": "Šiai grafiko nuostatai nėra aktyvaus mokamo pasikartojančio patvirtinimo.",
+        "tooManyChoices": "Parinkčių skaičius viršija šios formos ribas. Prieš peržiūrą sumažinkite kalendorių ar jungčių skaičių arba juos archyvuokite.",
+        "pause": "Pristabdyti būsimus matavimus",
+        "reviewNotice": "Šis patvirtinimas suteikia leidimą būsimiems matavimams iki pasirinktos pabaigos ir nustatytų ribų. Dabar jokia užklausa tiekėjui nesiunčiama.",
+        "capturedCalendar": "Kalendorius: {frequency}, {timezone}",
+        "quoted": "Dabartinis tikslus kainos pasiūlymas",
+        "approve": "Patvirtinti pasikartojančius matavimus",
+        "cancel": "Atsisakyti",
+        "states": {
+          "active": "Aktyvus įgaliojimas",
+          "blocked": "Užblokuota; reikia peržiūrėti dar kartą",
+          "finished": "Įgaliojimas pasibaigė"
+        },
+        "frequencies": {
+          "daily": "kasdien",
+          "weekly": "kas savaitę",
+          "monthly": "kas mėnesį",
+          "custom_cron": "pasirinktinis kalendorius"
+        },
+        "activationRequired": "Norėdami atlikti šį veiksmą, aktyvuokite mokamą planą."
+      },
+      "results": {
+        "title": "Vykdymo rezultatai",
+        "history": "Vykdymų istorija",
+        "rank": "Patvirtinta įmonės pozicija",
+        "unknown": "Nežinoma",
+        "evidence": "Įrodymai",
+        "freshness": "Aktualumas",
+        "observedAt": "Stebėjimo laikas",
+        "receipt": "Priėmimo būsena",
+        "points": "Išmatuoti taškai",
+        "grid": "Matavimo taškų tinklelis",
+        "business": "Įmonė",
+        "nativeGroup": "Pradinė grupės pozicija",
+        "nativeAbsolute": "Pradinė absoliuti pozicija",
+        "promotion": "Reklama",
+        "identityMatch": "Tapatybės atitiktis",
+        "pointEvidence": "Išsaugoti taško įrašai",
+        "scope": "Užfiksuota aprėptis",
+        "reason": "Kokybės priežastis",
+        "none": "Nėra",
+        "observedRank": "Stebėta pozicija prieš srities patikrą",
+        "loading": "Įkeliami išsaugoti duomenys…",
+        "seedHelp": "Koordinatės yra tiekėjo patvirtinti užklausos pradžios taškai, o ne tikslios stebėtojo geografijos įrodymas. Nesant patvirtinimo, reikšmė lieka nežinoma.",
+        "unavailable": "Šis įrašytas vykdymas nepasiekiamas pasirinktam projektui, monitoriui arba laikui.",
+        "empty": "Įrašytų vykdymų dar nėra. Norėdami pradėti vykdymą, turite atskirai inicijuoti peržiūrą ir patvirtinti kainą.",
+        "asOf": "Ataskaitos data",
+        "accountingHelp": "Įrodymai parenkami pagal ataskaitos laiką. Priėmimo ir apskaitos būsenos rodo dabartinę jų būklę.",
+        "topN": "Stebėtas Top {n}",
+        "observedCoverage": "Stebėta aprėptis",
+        "dataCoverage": "Aktualių duomenų aprėptis",
+        "bounds": "Imties ribos",
+        "comparisonHelp": "Aktualumui taikoma dabartinė projekto politika ir pradinė įrašyta monitoriaus nuostata. Palyginimui reikalingos suderinamos užfiksuotos aprėptys.",
+        "exportCsv": "Eksportuoti vietinės paieškos CSV v1",
+        "exportJson": "Eksportuoti vietinės paieškos JSON v1",
+        "pointHistory": "Taško istorija",
+        "pointHistoryHelp": "Įrašyti bandymai šiam konkrečiam taškui, raktiniam žodžiui, tapatybei ir politikai pasirinktame intervale. Pakeitus aprėptį pradedama atskira istorija.",
+        "pointHistoryMore": "Įkelti ankstesnius bandymus",
+        "evidenceStates": {
+          "positive": "Patvirtinta teigiama pozicija",
+          "known_absent": "Įrodyta, kad nėra",
+          "unknown": "Nežinoma",
+          "unsupported": "Nepalaikoma",
+          "not_observed": "Nestebėta"
+        },
+        "freshnessStates": {
+          "fresh": "Aktualu",
+          "stale": "Pasenę",
+          "unknown": "Nežinoma"
+        },
+        "matchStates": {
+          "confirmed": "Patvirtinta",
+          "candidate": "Kandidatas",
+          "rejected": "Atmesta",
+          "unavailable": "Nepasiekiama"
+        },
+        "promotionStates": {
+          "organic": "Organinis",
+          "promoted": "Reklamuojamas",
+          "unknown": "Nežinoma"
+        },
+        "reasonStates": {
+          "not_completed": "Nebaigta",
+          "unsupported": "Nepalaikoma aprėptis",
+          "missing_scope": "Trūksta aprėpties įrodymo",
+          "scope_mismatch": "Aprėptis skiriasi",
+          "missing_normalization": "Trūksta normalizavimo įrodymo",
+          "invalid_position": "Netinkama pradinė pozicija",
+          "insufficient_depth": "Per mažas fiksavimo gylis",
+          "current_scope_unavailable": "Dabartinė aprėptis nepasiekiama",
+          "unproven_absence": "Nebuvimas neįrodytas",
+          "future_observation": "Stebėjimas ateityje",
+          "missing_observation_time": "Trūksta stebėjimo laiko"
+        },
+        "historyWindow": "Istorijos laikotarpis",
+        "allHistory": "Visa išsaugota istorija",
+        "historyDays": "Pastarasis laikotarpis ({days} d.)",
+        "customHistory": "Pasirinktinis intervalas",
+        "historyWindowHelp": "Laikotarpiai baigiasi įrašytu ataskaitos laiku ir skaičiuojami praėjusiomis 24 valandų paromis. Datos pateikiamos pagal jūsų ataskaitos laiko juostą. Istorijos peržiūra nepaleidžia nuskaitymo.",
+        "historyBounds": "Nuo {from} iki {to}",
+        "historyCount": "{count, plural, one {# įrašytas vykdymas šiame intervale} few {# įrašyti vykdymai šiame intervale} many {# įrašyto vykdymo šiame intervale} other {# įrašytų vykdymų šiame intervale}}",
+        "matcherVersionMixed": "Šiame nuskaityme naudojamos skirtingos atitikimo taisyklės. Atskirų taškų rezultatai išlieka pasiekiami, tačiau bendra pozicijų metrika nepasiekiama."
+      },
+      "retry": {
+        "title": "Pakartoti pasirinktų nepavykusių taškų patikrą",
+        "help": "Pasirinkite tik pradines užduotis, kurių atmetimas arba neišsiuntimas patvirtintas. Tai naujas mokamas vykdymas su nauju kainos pasiūlymu. Priimtų arba neišspręstų užduočių rezultatų surinkimas ar suderinimas turi būti užbaigtas pradiniame vykdyme.",
+        "parentCount": "Pradinio vykdymo tikslų: {count}.",
+        "childScope": "Pasirinkta kartoti: {selected} iš {parent} pradinių tikslų. Aprėptis apibūdina tik šią atranką.",
+        "selection": "Pradiniai taškai",
+        "point": "Taškas {point}",
+        "confirm": "Patvirtinti mokamą dalies kartojimą",
+        "queued": "Pakartojimas įtrauktas į eilę: {id}",
+        "reasons": {
+          "eligible_rejected": "Patvirtinta, kad atmesta",
+          "eligible_unsent": "Patvirtinta, kad neišsiųsta",
+          "accepted_original": "Priimta: surinkti pradinės užduoties rezultatus",
+          "unknown_acceptance": "Priėmimo būsena neišspręsta: suderinti pradinę užduotį",
+          "in_progress": "Pradinė užduotis vykdoma",
+          "accounting_pending": "Laukiama apskaitos",
+          "reconciliation_pending": "Laukiama suderinimo",
+          "owner_retained": "Išsaugotas pradinis savininkas",
+          "proof_unavailable": "Pradinis galutinės būsenos įrodymas nepasiekiamas"
+        }
+      },
+      "center": {
+        "title": "Matavimo centras",
+        "help": "Pasirinkite įrašytą vietą, kad nukopijuotumėte jos koordinates. Sekama įmonė nesikeičia.",
+        "choose": "Pasirinkti įrašytą vietą",
+        "search": "Ieškoti pagal pavadinimą arba adresą",
+        "missingCoordinates": "Nėra įrašytų koordinačių",
+        "empty": "Įrašytų koordinačių dar nėra. Pridėkite jas prie įmonės vietos arba įveskite žemiau.",
+        "manual": "Išplėstiniai nustatymai: įvesti koordinates",
+        "previewEmpty": "Pasirinkite centrą, kad galėtumėte peržiūrėti matavimo taškus.",
+        "preview": "{count, plural, one {# suplanuotas taškas} few {# suplanuoti taškai} many {# suplanuoto taško} other {# suplanuotų taškų}}",
+        "previewSpacing": "Atstumas tarp taškų: {metres} m",
+        "previewHelp": "Taškų išdėstymas, šiaurė viršuje. Rezultatai dar neišmatuoti.",
+        "showPoints": "Peržiūrėti taškų koordinates",
+        "previewInvalid": "Pagal šiuos nustatymus negalima sukurti tinklelio. Patikrinkite koordinates ir atstumą tarp taškų."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Pasirinkite rinką",
+      "paused": "Pristabdyta",
+      "add": "Pridėti {count, plural, one {# rinką} few {# rinkas} many {# rinkos} other {# rinkų}}",
+      "addMarkets": "Pridėti rinkas",
+      "allLanguages": "Visos kalbos",
+      "cancel": "Atsisakyti",
+      "catalog": "Katalogas",
+      "desktop": "Kompiuteris",
+      "estimateProviderCost": "Įvertinti tiekėjo kainą",
+      "languages": "Kalbos",
+      "location": "Vieta",
+      "locationCity": "Miestas",
+      "locationClearSearch": "Išvalyti vietos paiešką",
+      "locationCountries": "Šalys",
+      "locationNoMatching": "Paiešką atitinkančių vietų nerasta. Bandykite kitą pavadinimą arba pasirinkite šalį.",
+      "locationRegion": "Regionas",
+      "locationRegionsAndCities": "Regionai ir miestai",
+      "locationSearching": "Ieškoma vietų...",
+      "markets": "Rinkos",
+      "mobile": "Mobilusis",
+      "moreLanguages": "Daugiau kalbų",
+      "newMarket": "Nauja rinka",
+      "noMatchingLanguages": "Nė viena palaikoma kalba neatitinka šios paieškos.",
+      "noVolume": "nėra apimties / KD",
+      "researchUnavailable": "{language}: šiai rinkai nėra paieškos apimties ar sudėtingumo duomenų - pozicijos sekamos įprastai.",
+      "searchAllLanguages": "Ieškoti tarp visų palaikomų kalbų",
+      "searchMarkets": "Ieškoti rinkų...",
+      "searchMoreLanguages": "Ieškoti daugiau kalbų",
+      "selected": "{count, plural, one {Pasirinkta # rinka} few {Pasirinktos # rinkos} many {Pasirinkta # rinkos} other {Pasirinkta # rinkų}}",
+      "suggestedLanguages": "Siūlomos kalbos",
+      "suggestedOnly": "Tik siūlomos",
+      "tracked": "Sekama",
+      "trackedMarkets": "Sekamos rinkos"
+    },
+    "measurementHelp": {
+      "explain": "Paaiškinimas: {title}",
+      "close": "Uždaryti",
+      "glossary": "Išsamus paaiškinimas: {title}",
+      "unknownVersion": "Išsamus apibrėžimas šiai versijai nepasiekiamas.",
+      "neutralDefinition": "Šioje ataskaitoje nurodytas matavimas, tačiau jo išsamus apibrėžimas nepasiekiamas.",
+      "contextLoading": "Įkeliamas ataskaitos kontekstas. Apibrėžimas lieka pasiekiamas.",
+      "contextError": "Ataskaitos kontekstas nepasiekiamas. Tai nereiškia nulinio rezultato.",
+      "unknownValue": "Nežinoma",
+      "counts": {
+        "expected": "Numatyti tikslai",
+        "measured": "Vienareikšmiai stebėti tikslai",
+        "ranked": "Reitinguoti tikslai",
+        "knownAbsent": "Patvirtinta, kad nėra",
+        "unknown": "Nežinomi rezultatai",
+        "neverChecked": "Niekada nestebėti",
+        "failed": "Nepavykę bandymai",
+        "stale": "Pasenę stebėjimai",
+        "unsupported": "Nepalaikomi",
+        "freshDeterminate": "Aktualūs vienareikšmiai tikslai",
+        "comparable": "Palyginami suporuoti tikslai",
+        "metricEligible": "Metrikai tinkami tikslai",
+        "unknownFreshness": "Tikslai su nežinomu aktualumu"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organinis matomumas",
+          "versions": {
+            "v1": {
+              "definition": "Versijuotas organinių rezultatų pirmosiose 20 pozicijų indeksas.",
+              "interpretation": "Indeksą vertinkite kartu su stebėta aprėptimi, aktualių vienareikšmių tikslų skaičiumi ir palyginamais tikslais.",
+              "limitation": "Tai nėra srautas ar potencialūs klientai. Nežinomi rezultatai nėra patvirtintas nebuvimas; vien aprėpties pokytis neįrodo pagerėjimo."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organinio Top 10 dalis",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Tinkamų vienareikšmių tikslų, patvirtintų organiniame Top 10, dalis.",
+              "interpretation": "Šį rodiklį vertinkite kartu su numatytų, išmatuotų ir reitinguotų tikslų skaičiumi toje pačioje aprėptyje.",
+              "limitation": "Nežinomi tikslai nėra nei reitinguoti, nei nesantys. Tas pats procentas gali atspindėti skirtingą aprėptį; palyginimams reikalinga palyginama grupė."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organinė pozicija",
+          "versions": {
+            "help-v1": {
+              "definition": "Patvirtinta organinės nuorodos pozicija jos deklaruotoje pozicijų skalėje.",
+              "interpretation": "Pozicijas lyginkite tik suderinamos paieškos aprėpties ir metodologijos ribose.",
+              "limitation": "Įmonės vieta, Maps įrašas ar paieškos elemento buvimas nėra organinė pozicija. Nežinomi arba nesantys rezultatai neturi dirbtinės pozicijos."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Paieškos elemento buvimas",
+          "versions": {
+            "help-v1": {
+              "definition": "Ar buvo stebėtas paieškos rezultatų blokas, pavyzdžiui, vietiniai Google rezultatai: įmonės su žemėlapiu įprastuose Google rezultatuose.",
+              "interpretation": "Matomas blokas ir patvirtintas tikslas tame bloke yra atskiri stebėjimai.",
+              "limitation": "Nestebėtas blokas, nepatvirtinta įmonė, nežinoma tapatybė ir nepalaikomas matavimas reiškia skirtingus dalykus."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Vietiniai Google rezultatai",
+          "versions": {
+            "help-v1": {
+              "definition": "Įmonės su žemėlapiu įprastuose Google rezultatuose; įmonės vieta nurodo konkrečiai patvirtintą padalinį.",
+              "interpretation": "Stebėjimą identifikuoja pastovi padalinio tapatybė bei pradinis blokas, puslapis ir vieta.",
+              "limitation": "Bendras domenas ar panašus pavadinimas yra tik kandidatas. Reklamuojami arba nežinomo reklaminio statuso rezultatai netinka organiniams rodikliams; Maps ir Local Finder naudoja atskiras skales."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps pozicija",
+          "versions": {
+            "help-v1": {
+              "definition": "Patvirtinta įrašo pozicija Google Maps aplinkoje, atskiroje pozicijų skalėje.",
+              "interpretation": "Maps stebėjimus vertinkite atskirai nuo įprastų Google rezultatų ir Local Finder.",
+              "limitation": "Šis paaiškinimas nereiškia, kad Maps matavimas yra pasiekiamas. Nepalaikomas matavimas nėra nesanti įmonė ar nulinė pozicija."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder pozicija",
+          "versions": {
+            "help-v1": {
+              "definition": "Patvirtinta įrašo pozicija išplėstame Google vietinių rezultatų rodinyje, atskiroje skalėje.",
+              "interpretation": "Local Finder stebėjimus vertinkite atskirai nuo įmonių vietų įprastuose rezultatuose ir nuo Maps.",
+              "limitation": "Šis paaiškinimas neįjungia Local Finder matavimo. Nežinomi arba nepalaikomi stebėjimai neįrodo nebuvimo."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Vidutinė užimta pozicija",
+          "versions": {
+            "help-v1": {
+              "definition": "Vidutinė pozicija tarp tikslų, turinčių patvirtintą teigiamą poziciją vienoje suderinamoje aprėptyje ir pozicijų skalėje.",
+              "interpretation": "Kartu su vidurkiu vertinkite reitinguotų tikslų skaičių ir aprėptį.",
+              "limitation": "Nesantiems ir nežinomiems tikslams nepriskiriama nulinė ar 101 pozicija. Vien stebėjimų praradimas neįrodo pagerėjimo."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Stebėjimo laikas",
+          "versions": {
+            "help-v1": {
+              "definition": "Laikas, kada buvo stebėtas paieškos rezultatas, o ne kada buvo peržiūrėta ataskaita ar podėlis.",
+              "interpretation": "Užklausos laikas, įrašymo laikas, stebėjimo laikas ir ataskaitos fiksavimo laikas turi skirtingas reikšmes.",
+              "limitation": "Podėlyje esančio rezultato peržiūra nesukuria naujo stebėjimo ir nepadaro senų duomenų aktualių. Trūkstamos istorinės laiko žymos lieka nežinomos."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Duomenų kokybė ir aprėptis",
+          "versions": {
+            "help-v1": {
+              "definition": "Stebėta aprėptis apibūdina vienareikšmius išsaugotus stebėjimus; aktuali aprėptis papildomai reikalauja konkrečios aktualumo politikos.",
+              "interpretation": "Numatytų, stebėtų, aktualių vienareikšmių, nežinomų ir palyginamų tikslų skaičius vertinkite atskirai. Palyginamų tikslų skaičius apibūdina suporuotus tikslus, o ne aprėptį.",
+              "limitation": "Nežinomas aktualumas nereiškia, kad duomenys aktualūs. Nepavykęs bandymas gali egzistuoti kartu su išsaugotu sėkmingu stebėjimu; kokybės skaičiai nebūtinai yra nesikertantys."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Palyginamas pokytis",
+          "versions": {
+            "help-v1": {
+              "definition": "Pokytis tarp stebėjimų, turinčių suderinamą aprėptį, metodologiją, tapatybę ir įrodymus.",
+              "interpretation": "Vertinkite suporuotų palyginamų tikslų skaičių ir pradines stebėjimo datas. Procentinių punktų pokytis skiriasi nuo santykinio procentinio pokyčio.",
+              "limitation": "Trūkstamas bazinis rodiklis, pasikeitusi aprėptis, atsiradimas, išnykimas ar sugrįžimas nėra įprastas skaitinis pokytis. Vien sudėties pasikeitimas neįrodo pagerėjimo."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Stebėtas ir pageidaujamas URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Stebėtas URL yra puslapis, faktiškai rastas tame stebėjime; pageidaujamas URL yra sukonfigūruotas tikslas.",
+              "interpretation": "Vertindami kiekvienos istorinės patikros rezultatą, remkitės jos stebėtu URL.",
+              "limitation": "Šiandien užfiksuotas ar numatytas URL negali pakeisti trūkstamo ankstesnės patikros URL. Trūkstami duomenys lieka neprieinami."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Tiekėjo naudojimas ir kaina",
+          "versions": {
+            "help-v1": {
+              "definition": "Įvertis prieš vykdymą skiriasi nuo patvirtinto tiekėjo naudojimo ar kainos po atsiskaitymo.",
+              "interpretation": "Sumas vertinkite jų pradiniu vienetu. Tiekėjo kaina, mokestis klientui ir programos kreditai yra atskiri rodikliai.",
+              "limitation": "Paieškos kvota nėra USD. Nežinomas mokestis nėra nulis, o skaitymas iš podėlio nėra nauja mokama užklausa. Žinynas negauna dabartinių kainų ir nevykdo patikrų."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Rezultatų gylis",
+          "versions": {
+            "help-v1": {
+              "definition": "Užsakytas rezultatų gylis skiriasi nuo gylio, kurio išsamumą patvirtino stebėjimas.",
+              "interpretation": "Nerastą tikslą vertinkite atsižvelgdami į stebėtą apimtį, rezultatų tipą, pozicijų skalę ir išsamumo įrodymus.",
+              "limitation": "Vien užsakytas gylis neįrodo, kad rezultato nėra. Nežinomas išsamumas lieka nežinomas, o organinių rezultatų išsamumas neįrodo vietinio bloko išsamumo."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Paieškos vieta",
+          "versions": {
+            "help-v1": {
+              "definition": "Vieta, iš kurios imituojama paieška; ji skiriasi nuo įmonės adreso ar padalinio tapatybės.",
+              "interpretation": "Kai tiekėjas pakeičia vietą, peržiūrėkite ir sukonfigūruotą, ir faktinę paieškos sritį.",
+              "limitation": "Vienas miesto stebėjimas neapima kiekvieno to miesto taško. Atsarginis šalies pasirinkimas nėra užsakyto miesto įrodymas."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Grafikas ir atnaujinimas",
+          "versions": {
+            "help-v1": {
+              "definition": "Grafikas užsako naujus stebėjimus, o rodinio atnaujinimas nuskaito išsaugotus ataskaitos duomenis.",
+              "interpretation": "Pradinį stebėjimo laiką ir konkrečią aktualumo politiką vertinkite nepriklausomai nuo to, kada rodinys buvo atnaujintas.",
+              "limitation": "Žinyno atidarymas ar valdiklio peržiūra nepaleidžia tiekėjo patikros, nekeičia grafiko ir nepaverčia podėlyje esančio stebėjimo nauju."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organinis matomumas",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Versijuotas organinių rezultatų pirmosiose 20 pozicijų indeksas.",
+              "interpretation": "Indeksą vertinkite kartu su stebėta aprėptimi, aktualių vienareikšmių sekamų objektų skaičiumi ir palyginamais objektais.",
+              "limitation": "Tai nėra srautas ar potencialūs klientai. Nežinomi rezultatai nėra patvirtintas nebuvimas, o vien pasikeitusi aprėptis neįrodo pagerėjimo."
+            },
+            "visibility-top20-v2": {
+              "definition": "Pagal paieškos apimtį svertinė pozicijų stiprumo reikšmė pirmosiose 20 Google pozicijų.",
+              "interpretation": "100% reiškia, kad kiekvienas išmatuotas raktinis žodis užima pirmąją poziciją. Patvirtintos pozicijos iš Top 10 patikrų taip pat įskaitomos.",
+              "limitation": "Trūkstami rezultatai lieka nežinomi, nebent aprėptis įrodo nebuvimą iki 20 pozicijos imtinai. Kartu su šiuo rodikliu tikrinkite aprėptį."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Konkurentų balso dalis",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Pasirinkto domeno tiesinių Top 10 balų, svertų pagal paieškos apimtį, dalis bendroje visų pasirinktų domenų balų sumoje.",
+              "interpretation": "Visiems domenams taikoma ta pati tinkamų raktinių žodžių grupė ir svoriai. Kartu su procentine reikšme vertinkite stebėtą ir aktualią aprėptį.",
+              "limitation": "Tai yra santykinis pasirinktų domenų indeksas, o ne rinkos dalis, srautas ar potencialūs klientai. Nežinomi ir pasenę stebėjimai neįtraukiami; jei bendras balas lygus nuliui, procentas neskaičiuojamas. 2 versija keičia ankstesnį trūkstamų apimčių ir neišsamių stebėjimų apdorojimą."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Matavimo nustatymai",
+      "displayHelp": "Šio rodinio redagavimas, peržiūra ar slėpimas nepaleidžia matavimo ir nekeičia grafiko.",
+      "readOnly": "Galite peržiūrėti nustatymus. Matavimo ir grafiko keitimai negalimi.",
+      "manualOnly": "Tik rankiniai matavimai; grafikas čia nekuriamas.",
+      "enabled": "Įjungta",
+      "paused": "Pristabdyta",
+      "unavailable": "Nepasiekiama parinktis",
+      "invalidSettings": "Peržiūrėkite pažymėtus nustatymus. Naudokite palaikomą laiką, laiko juostą, kalendoriaus pasirinkimą ir atsitiktinę delsą nuo 0 iki 120 minučių.",
+      "preview": "Peržiūrėti matavimo įvertį",
+      "cancel": "Atsisakyti",
+      "selectionChanged": "Pasirinkta apimtis pasikeitė. Uždarykite ir vėl atidarykite šiuos valdiklius.",
+      "quoteReview": "Įverčio ir apimties peržiūra",
+      "scopeReview": "Sukonfigūruota ir faktinė apimtis",
+      "configured": "Sukonfigūruota apimtis",
+      "effective": "Faktinė apimtis",
+      "effectiveUnknown": "Faktinė apimtis nežinoma; sukonfigūruota apimtis neįrodo tiekėjo geografinės vietos.",
+      "geoHelp": "Miestas ar taškas nurodo vienos užklausos apimtį, o ne visos teritorijos aprėptį. Padalinio adresas ir paieškos vieta yra atskiri dalykai.",
+      "counts": "Raktinių žodžių: {keywords}; tikslų: {targets}; tinkamų tikslų: {eligible}.",
+      "overlaps": "Su šiuo pasirinkimu sutampančių kitų aktyvių vykdymų: {count}.",
+      "manualEstimate": "Numatomas vieno rankinio vykdymo naudojimas",
+      "amountUnknown": "Nežinoma suma",
+      "estimateHelp": "Tai yra įverčiai kiekvieno tiekėjo pradiniu vienetu, o ne patvirtintas naudojimas. Dalinės sumos apima tik žinomus sekamus objektus; nežinoma reikšmė niekada nėra nulis. Valiutos ir vienetai nesumuojami.",
+      "scheduleForecast": "Grafiko prognozė",
+      "calendarWindow": "Suplanuotų vykdymų nuo {start} iki {end} ({timezone}): {count}, pagal serverio kalendorių.",
+      "nextRun": "Kitas suplanuotas vykdymas: {time} ({timezone}).",
+      "nextRunUnknown": "Kitas vykdymas nenustatytas.",
+      "noScheduleForecast": "Grafiko prognozė nepasiekiama.",
+      "quoteMetadata": "Galimybė: {capability}; tarifas: {rate}; įvertis galioja iki {expiry}.",
+      "budgetRecheck": "Biudžeto ir vykdymo patikros pakartojamos paleidimo metu. Įvertis nėra lėšų rezervavimas ar galutinis mokestis.",
+      "scheduleDraft": "Būsimas grafikas",
+      "scheduleHelp": "Redaguojant šį juodraštį dabartinis grafikas nesikeičia. Įrašymas pakeičia tik būsimus vykdymus ir niekada nepaleidžia nuskaitymo iš karto.",
+      "manualLaunch": "Paleisti rankinį matavimą",
+      "manualConsent": "Peržiūrėjau šią tikslią sritį ir pradinį įvertį ir užsakau vieną rankinį vykdymą.",
+      "launch": "Užsakyti rankinį vykdymą",
+      "saveSchedule": "Įrašyti būsimo grafiko nuostatą",
+      "scheduleConsent": "Peržiūrėjau kalendorių ir įverčius ir sutinku taikyti šį pakeitimą būsimiems vykdymams.",
+      "saveScheduleButton": "Įrašyti būsimą grafiką",
+      "recoverLaunch": "Atkurti tą patį paleidimo užsakymą",
+      "recoverSchedule": "Atkurti tą patį grafiko įrašymą",
+      "actionFailed": "Veiksmo patvirtinti nepavyko. Jūsų juodraštis išsaugotas.",
+      "revisionConflict": "Nustatymų versija pasikeitė: juodraštis {base}, dabartinė {current}.",
+      "reviewConflictHelp": "Palyginkite dabartinius nustatymus ir savo juodraštį. Palikus juodraštį, pritaikoma peržiūrėta versija ir reikalingas naujas įvertis.",
+      "reviewCurrent": "Atnaujinti dabartinius nustatymus",
+      "keepDraftNewRevision": "Palikti juodraštį su peržiūrėta versija",
+      "current": "Dabartiniai",
+      "yourDraft": "Jūsų juodraštis",
+      "fields": {
+        "provider": "Tiekėjas",
+        "surface": "Google rezultatai",
+        "geo": "Paieškos vieta",
+        "language": "Paieškos kalba",
+        "device": "Įrenginys",
+        "depth": "Užsakytas gylis",
+        "enabled": "Įjungti būsimus suplanuotus matavimus",
+        "frequency": "Dažnumas",
+        "timezone": "Grafiko laiko juosta",
+        "timeOfDay": "Vietos laikas (HH:mm)",
+        "jitter": "Atsitiktinė delsa (min.)",
+        "weekday": "Savaitės diena",
+        "dayOfMonth": "Mėnesio diena",
+        "cron": "Pasirinktinė cron išraiška"
+      },
+      "devices": {
+        "desktop": "Kompiuteris",
+        "mobile": "Mobilusis"
+      },
+      "surfaces": {
+        "web_serp": "Google žiniatinklio rezultatai",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Šalis",
+        "region": "Regionas",
+        "city": "Miestas",
+        "point": "Taškas"
+      },
+      "cadences": {
+        "daily": "Kasdien",
+        "weekly": "Kas savaitę",
+        "monthly": "Kas mėnesį",
+        "custom_cron": "Pasirinktinis cron"
+      },
+      "weekdays": {
+        "Monday": "Pirmadienis",
+        "Tuesday": "Antradienis",
+        "Wednesday": "Trečiadienis",
+        "Thursday": "Ketvirtadienis",
+        "Friday": "Penktadienis",
+        "Saturday": "Šeštadienis",
+        "Sunday": "Sekmadienis"
+      },
+      "units": {
+        "cents": "centai",
+        "searches": "paieškos",
+        "test": "bandomieji vienetai"
+      },
+      "certainty": {
+        "estimate": "Įvertis",
+        "partial": "Žinoma tarpinė suma; nežinomų tikslų: {count}",
+        "unknown": "Nežinomas įvertis; tikslų: {count}"
+      },
+      "sources": {
+        "project": "Paveldėta iš projekto",
+        "schedule": "Paveldėta iš grafiko",
+        "keyword": "Paveldėta iš raktinio žodžio",
+        "explicit": "Tiesioginis pakeitimas",
+        "unknown": "Šaltinis nežinomas"
+      },
+      "basis": {
+        "resolved_request": "Faktinės parinktys apibūdina suplanuotą apdorotą užklausą, o ne patvirtintą Google geografinę vietą.",
+        "retained_observation": "Faktinė sritis nustatoma pagal išsaugotus stebėjimo duomenis. Šie duomenys nepatvirtina kito vykdymo srities.",
+        "unknown": "Faktinės apimties įrodymų nėra."
+      },
+      "effectiveAt": "Srities duomenys užfiksuoti {time}.",
+      "degradation": {
+        "none": "Apie jokį apimties pablogėjimą nepranešta. Tai nepatvirtina būsimų rezultatų išsamumo.",
+        "location_coarsened": "Faktinė vieta buvo mažiau tiksli nei sukonfigūruota; ji nepalyginama su sukonfigūruotu miestu ar tašku.",
+        "location_unverified": "Tiekėjo vieta nepatvirtinta.",
+        "language_unverified": "Faktinė paieškos kalba nepatvirtinta.",
+        "device_unverified": "Faktinis įrenginys nepatvirtintas.",
+        "point_unverified": "Faktinis taškas neįrodytas; nelaikykite, kad apimtas tikslus taškas.",
+        "scope_unknown": "Faktinė apimtis nežinoma."
+      },
+      "phases": {
+        "previewing": "Gaunamas įvertis…",
+        "launching": "Užsakomas vykdymas…",
+        "saving_schedule": "Įrašoma grafiko nuostata…",
+        "launch_unknown": "Paleidimo rezultatas nežinomas. Išsaugokite šį užsakymą ir atkurkite jį su tuo pačiu raktu. Nekurkite naujos mokamos užklausos.",
+        "schedule_unknown": "Įrašymo rezultatas nežinomas. Išsaugokite šią operaciją ir atkurkite ją prieš atlikdami naują įrašymą.",
+        "started": "Vykdymas užsakytas; tai nėra patvirtintas tiekėjo naudojimas.",
+        "saved": "Būsimas grafikas įrašytas; rankinis nuskaitymas nebuvo pradėtas.",
+        "error": "Nepavyko nuskaityti įverčio. Jūsų juodraštis išsaugotas.",
+        "conflict": "Dėl nustatymų konflikto reikia peržiūrėti dabartinius duomenis.",
+        "blocked": "Veiksmas užblokuotas.",
+        "saving_intent": "Įrašomi būsimi numatytieji nustatymai…",
+        "intent_unknown": "Įrašymo patvirtinti nepavyko. Prieš keisdami apimtį atkurkite tą pačią operaciją."
+      },
+      "blocks": {
+        "no_provider": "Nėra prijungto tiekėjo.",
+        "provider_disabled": "Sukonfigūruotas ryšys išjungtas.",
+        "needs_reauth": "Sukonfigūruotam ryšiui reikalingas autorizavimas.",
+        "unsupported_surface": "Šis įdiegtas adapteris nepalaiko pasirinktos rezultatų srities.",
+        "capability_changed": "Galimybės versija pasikeitė; iš naujo patikrinkite tiekėją bei rezultatų sritį ir dar kartą peržiūrėkite įvertį.",
+        "unsupported_device": "Pasirinktas įrenginys nepalaikomas.",
+        "unsupported_geo": "Pasirinkta vieta nepalaikoma.",
+        "unsupported_language": "Pasirinkta paieškos kalba nepalaikoma.",
+        "unsupported_depth": "Pasirinktas gylis nepalaikomas.",
+        "ambiguous_capability": "Duomenys apie galimybę nevienareikšmiai, todėl parinktis automatiškai nepasirenkama.",
+        "settings_conflict": "Nustatymai pasikeitė; peržiūrėkite dabartinę versiją ir vėl gaukite įvertį.",
+        "preview_required": "Pirmiausia užsakykite ir peržiūrėkite dabartinį įvertį.",
+        "invalid_quote": "Įvertyje trūksta tinkamų duomenų apie matavimo sritį, kainą ar kalendorių. Peržiūrėkite iš naujo.",
+        "preview_expired": "Įvertis nebegalioja. Peržiūrėkite iš naujo.",
+        "preview_mismatch": "Matavimo sritis arba kaina pasikeitė. Peržiūrėkite iš naujo.",
+        "rate_changed": "Tarifo versija pasikeitė. Peržiūrėkite iš naujo.",
+        "rate_unavailable": "Dabartinė tarifo versija nepasiekiama. Kaina laikoma nežinoma.",
+        "budget_missing": "Trūksta privalomo biudžeto.",
+        "budget_exhausted": "Dabartinis biudžetas išnaudotas.",
+        "usage_reconciliation_required": "Prieš mokamą vykdymą būtina sutikrinti naudojimą.",
+        "duplicate": "Aktyvus vykdymas jau apima šį pasirinkimą.",
+        "budget_blocked": "Biudžetas blokuoja šį paleidimą.",
+        "nothing_eligible": "Šiam rankiniam vykdymui nėra tinkamų tikslų.",
+        "payment_already_executed": "Šis mokėjimas jau buvo panaudotas vykdymui.",
+        "payment_unavailable": "Šio tiekėjo mokėjimo informacija nepasiekiama. Patikrinkite mokėjimo šaltinį skiltyje „Naudojimas“.",
+        "cost_limit_exceeded": "Numatoma operacija viršija nustatytą kainos ribą.",
+        "sample_project": "Pavyzdiniuose projektuose negalima paleisti mokamų matavimų.",
+        "preview_failed": "Nepavyko nuskaityti įverčio. Jūsų juodraštis išsaugotas.",
+        "action_failed": "Veiksmo patvirtinti nepavyko.",
+        "invalid_settings": "Serveris atmetė šiuos nustatymus jų neįrašęs.",
+        "forbidden": "Neturite teisių keisti šių nustatymų.",
+        "unsupported_capability": "Serveris atmetė nepalaikomą galimybę.",
+        "measurement_policy_unconfigured": "Prieš vykdydami naujas patikras sukonfigūruokite matavimo politiką.",
+        "measurement_policy_unsupported": "Matavimo politika nebeatitinka dabartinių adapterių. Peržiūrėkite ir sukonfigūruokite ją iš naujo.",
+        "save_intent_first": "Pirmiausia įrašykite vietos, kalbos arba įrenginio numatytuosius nustatymus, tada dar kartą peržiūrėkite grafiką.",
+        "scheduler_calendar_unavailable": "Dabartinio planuoklio režimo prognozė nepasiekiama. Rankiniai vykdymai ir tiesioginis grafiko pristabdymas išlieka pasiekiami."
+      },
+      "recoverIntent": "Atkurti tą patį numatytųjų nustatymų įrašymą",
+      "hostSchedule": "Peržiūrimas grafikas",
+      "intentConsent": "Peržiūrėjau būsimus numatytuosius nustatymus ir galimus nežinomus įverčius.",
+      "scheduleScope": "Visas grafikas - raktinių žodžių: {keywords}, tikslų: {targets}, vietų: {locations}, kalbų: {languages}, įrenginių: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Prieš peržiūrėdami vykdymą sukonfigūruokite matavimo politiką.",
+        "measurement_policy_unsupported": "Įrašytą politiką reikia peržiūrėti pagal dabartinį tiekėjo adapterį.",
+        "source_unavailable": "Dabartiniai tikslo arba tiekėjo nustatymai nepasiekiami.",
+        "settings_revision_unavailable": "Šie valdikliai negali atvaizduoti dabartinės nustatymų versijos.",
+        "default_geo_unavailable": "Numatytoji geografinė vieta nepasiekiama aktyvioje rinkoje.",
+        "defaults_missing": "Numatytieji projekto nustatymai nesukonfigūruoti.",
+        "needs_reauth": "Tiekėjo ryšiui reikalingas pakartotinis autentifikavimas.",
+        "provider_disabled": "Tiekėjo ryšiai išjungti.",
+        "provider_disconnected": "Nėra paruošto tiekėjo ryšio.",
+        "provider_missing": "Nėra sukonfigūruoto tiekėjo ryšio.",
+        "unsupported_capability": "Pasirinkta adapterio galimybė nepasiekiama."
+      },
+      "intentScopeHelp": "Šis pakeitimas nesukuria naujų ir nekeičia esamų tikslų. Esamų tikslų, paveldinčių projekto gylį: {count}.",
+      "intentHelp": "Vieta, kalba ir įrenginys taikomi naujiems tikslams. Gylis taikomas ten, kur paveldimas. Įrašymas išsaugo esamų tikslų tapatybę ir nepradeda nuskaitymo. Tiekėjas pasirenkamas rankiniam vykdymui arba pasirinktam grafikui.",
+      "existingCalendar": "Esamo grafiko fazė",
+      "intentForecastUnknown": "Būsimas pasikartojantis naudojimas dėl paveldimo gylio pakeitimo nežinomas. Rankinio vykdymo ir pasirinkto grafiko įverčiai yra atskiri.",
+      "readFailed": "Nepavyko įkelti dabartinių nustatymų. Jūsų juodraštis išsaugotas.",
+      "configurePolicy": "Konfigūruoti matavimo politiką",
+      "saveIntent": "Įrašyti numatytuosius projekto nustatymus",
+      "quoteExpires": "Įvertis galioja iki {expiry}.",
+      "saveIntentButton": "Įrašyti numatytuosius",
+      "defaultDepthReview": "Dabartinis projekto gylis: {current}. Įrašius šiuos numatytuosius nustatymus bus naudojama: {chosen}.",
+      "capabilityEvidence": {
+        "title": "Ką šis adapteris gali išsaugoti",
+        "retained_provider_ids": "Stabilūs tiekėjo ID pasiekiami tik tada, kai yra išsaugotuose rezultatuose.",
+        "unavailable": "Šis adapteris nepateikia stabilių vietos ID.",
+        "organic_group_and_provider_axes_when_retained": "Organinės grupės pozicijos ir tiekėjo pozicijos ašys išlieka atskiros, kai yra išsaugotos.",
+        "organic_group": "Šis adapteris pateikia organinės grupės poziciją.",
+        "coverage": "Aprėptis įrodoma atskirai kiekvienam rezultatų tipui pagal užfiksuotus stebėjimo metaduomenis.",
+        "pagination": "Nebuvimui įrodyti reikalingas užfiksuotas visas pradžios ruožas; vien užsakyto gylio nepakanka.",
+        "freshness": "Duomenų aktualumui nustatyti reikia užfiksuotos politikos ir tiekėjo laiko žymos. Jei šių duomenų trūksta, aktualumas lieka nežinomas."
+      },
+      "excluded": {
+        "paused": "Pristabdytas grafikas",
+        "manual": "Tik rankinis grafikas",
+        "in_progress": "Jau vykdoma",
+        "no_provider": "Nėra vykdymui tinkamo tiekėjo",
+        "other_project": "Už šio projekto ribų",
+        "keyword_archived": "Suarchyvuotas raktinis žodis",
+        "market_inactive": "Neaktyvi rinka"
+      },
+      "excludedTitle": "Neįtraukti tikslai",
+      "impact": {
+        "scope_changed": "Pakeitus vietą, kalbą, įrenginį arba rezultatų sritį, prieš lyginant su istorija reikalingas atskiras apibrėžties įrodymas. Seni stebėjimai išsaugomi.",
+        "policy_changed": "Pasikeitė gylio arba tiekėjo politika. Palyginamumas priklauso nuo išsaugotų apibrėžčių ir nėra numanomas iš šios peržiūros.",
+        "cadence_only": "Pasikeitė tik dažnumas. Tikslo apimtis išsaugota; istorinių duomenų kokybė vis tiek priklauso nuo užfiksuotų apibrėžčių.",
+        "unchanged": "Pasirinkta apimtis ir dažnumas atitinka bazinius. Istorinių duomenų kokybė vis tiek priklauso nuo užfiksuotų apibrėžčių."
+      },
+      "recovery": {
+        "provider": "Peržiūrėti tiekėjo ryšį",
+        "market": "Peržiūrėti aktyvias rinkas",
+        "defaults": "Peržiūrėti numatytuosius projekto nustatymus",
+        "policy": "Konfigūruoti matavimo politiką",
+        "review": "Iš naujo įkelti dabartinius nustatymus"
+      },
+      "runAccepted": "Vykdymas išsaugotas (raktinių žodžių: {keywords}, sekamų objektų: {targets}).",
+      "runReceipt": "Išsaugoto vykdymo patvirtinimas",
+      "runReceiptHelp": "Eilėje esantis darbas nėra užbaigtas stebėjimas. Atidarykite išsaugotą vykdymą, kad peržiūrėtumėte priimtų, užblokuotų ar atidėtų elementų rezultatus.",
+      "runStatuses": {
+        "planned": "Suplanuota",
+        "blocked": "Užblokuota",
+        "queued": "Eilėje",
+        "running": "Vykdoma",
+        "cancelling": "Pateikta atšaukimo užklausa",
+        "completed": "Baigta",
+        "cancelled": "Atšaukta"
+      },
+      "viewRun": "Atidaryti vykdymo rezultatus"
+    },
+    "nativeUsage": {
+      "estimated": "Numatomas naudojimas",
+      "usage": "Naudojimas",
+      "monthly": "Mėnesinis naudojimas",
+      "unknown": "Nežinoma",
+      "operations": "{count, plural, one {# operacija} few {# operacijos} many {# operacijos} other {# operacijų}}",
+      "belowCent": "< 0,01 USD",
+      "monthlyEstimate": "Numatomas mėnesinis naudojimas: {usage}",
+      "delta": "Mėnesinio naudojimo pokytis: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {diena} few {dienos} many {dienos} other {dienų}}",
+      "actions": {
+        "cancel": {
+          "label": "Atšaukti",
+          "tip": "Sustabdo dar neišsiųstas patikras. Tiekėjui jau išsiųstos patikros užbaigiamos ir apmokestinamos."
+        },
+        "pause": {
+          "label": "Pristabdyti",
+          "tip": "Pristabdo importavimą po dabartinio mėnesio. Jau importuoti duomenys neištrinami."
+        },
+        "reconnect": {
+          "label": "Prijungti iš naujo",
+          "tip": "Iš naujo prijungti Search Console prie šios nuosavybės."
+        },
+        "resume": {
+          "label": "Tęsti",
+          "tip": "Grąžina šį importavimą į išsaugotą eilę."
+        },
+        "retry": {
+          "label": "Bandyti dar kartą",
+          "tip": "Pakartoja šią operaciją nuo išsaugotos būsenos."
+        }
+      },
+      "etaMinutes": "{count, plural, one {liko ~# min.} few {liko ~# min.} many {liko ~# min.} other {liko ~# min.}}",
+      "etaSeconds": "{count, plural, one {liko ~# s} few {liko ~# s} many {liko ~# s} other {liko ~# s}}",
+      "items": "elementai",
+      "nextCheck": "{kind} patikra {when}",
+      "nextCheckFirst": "Pirmoji",
+      "nextCheckNext": "Kita",
+      "provider": "Tiekėjas",
+      "relative": {
+        "dueNow": "numatyta dabar",
+        "inDays": "po {count, plural, one {# dienos} few {# dienų} many {# dienos} other {# dienų}}",
+        "inHours": "po {count, plural, one {# valandos} few {# valandų} many {# valandos} other {# valandų}}",
+        "inMinutes": "po {count, plural, one {# minutės} few {# minučių} many {# minutės} other {# minučių}}"
+      },
+      "progress": "{title}: apdorota {processed, number} iš {total, number} ({unit}), baigta: {completed, number}, nepavyko: {failed, number}, atidėta: {deferred, number}",
+      "states": {
+        "budget": "Pasiekta mėnesio riba{hasResumeDate, select, no { - likę elementai praleidžiami.} other { - likę elementai praleidžiami iki {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Atšaukta - iki atšaukimo gauti rezultatai išsaugoti.} other {Atšaukė {actor} - iki atšaukimo gauti rezultatai išsaugoti.}}",
+        "cancelling": "Atšaukiama - tiekėjui jau išsiųstos patikros dar bus užbaigtos.",
+        "deferred": "Atidėta dėl tiekėjo užklausų ribojimo - bus pakartota per kitą suplanuotą vykdymą.",
+        "failed": "Nieko neužbaigta - {provider} atmetė visas užklausas.",
+        "notConfirmed": "Vykdymas baigėsi, tačiau jo rezultatas nebuvo patvirtintas.",
+        "partial": "Baigta su {failed, plural, one {# klaida} few {# klaidomis} many {# klaidos} other {# klaidų}} - pakartojus bus išsiųstos tik šios užklausos.",
+        "queued": "Laukiama, kol prasidės pirmoji patikra.",
+        "quota": "Pasiekta {provider} kvota. Importavimas bus tęsiamas automatiškai, kai tik bus galima.",
+        "retrying": "Kartojamos nepavykusios patikros{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} grąžina rezultatus{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Visi elementai užbaigti.",
+        "worker": "Importavimo foninio proceso būsenos atnaujinimas vėluoja. Atnaujinkite puslapį, kad patikrintumėte dar kartą."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Naujausia versija",
+      "openLatest": "Atidaryti naujausią rodinį naujame skirtuke",
+      "reloadLatest": "Iš naujo įkelti naujausią versiją",
+      "reviewLatest": "Palikti juodraštį ir naudoti naujausią versiją",
+      "cancel": "Atsisakyti",
+      "conflict": "Šis rodinys pasikeitė. Prieš įrašydami peržiūrėkite naujausią versiją.",
+      "delete": "Ištrinti rodinį",
+      "discard": "Atmesti pakeitimus",
+      "failed": "Nepavyko įrašyti rodinio. Pakeitimai tebėra prieinami.",
+      "general": "Bendrasis",
+      "modified": "Neįrašyti pakeitimai",
+      "name": "Pavadinimas",
+      "personal": "Asmeninis",
+      "project": "Projektas",
+      "save": "Įrašyti",
+      "saveAs": "Įrašyti kaip",
+      "saved": "Įrašyta",
+      "saveChanges": "Įrašyti pakeitimus",
+      "saving": "Įrašoma",
+      "setDefault": "Nustatyti kaip numatytąjį",
+      "unavailableDefault": "Jūsų įrašytas numatytasis rodinys nepasiekiamas. Rodomas „Bendrasis“.",
+      "unavailableView": "Šis rodinys nepasiekiamas. Norėdami pakeisti sritį, tiesiogiai pasirinkite „Bendrasis“.",
+      "visibility": "Matomumas",
+      "unavailable_scope": "Ši apimtis nepasiekiama. Pasirinkite kitą rodinį arba pašalinkite nepasiekiamą filtrą.",
+      "invalid_url": "Nuorodoje yra netinkamų filtrų. Pataisykite nuorodą arba pasirinkite „Bendrasis“.",
+      "unavailable_view": "Šis rodinys nepasiekiamas. Norėdami pakeisti sritį, tiesiogiai pasirinkite „Bendrasis“.",
+      "columnOrder": "Stulpelių tvarka",
+      "moveUp": "Perkelti aukštyn",
+      "moveDown": "Perkelti žemyn",
+      "privateUnavailable": "Privatūs rodiniai dar nepasiekiami.",
+      "privateSharing": "Pasirinkite „Projektas“, kad bendrintumėte šį rodinį su projektu."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Grįžti į projektus",
+      "description": "Šis projektas atidarytas, tačiau puslapis, į kurį veda nuoroda, jam nepriklauso. Elementas galėjo būti ištrintas arba adresas pasenęs.",
+      "footnote": "404 - Nerasta",
+      "pageTitle": "Šio puslapio rasti nepavyko",
+      "title": "Puslapis nerastas"
+    },
+    "providerAccess": {
+      "connect": "Norėdami naudoti šiuos laukus, pasirinkite duomenų šaltinį.",
+      "supported": "Palaikomi tiekėjai: {providers}.",
+      "unavailable": "Atidarykite skiltį „Tiekėjai“, kad patikrintumėte ryšius ir pradėtumėte.",
+      "action": "Atidaryti skiltį „Tiekėjai“",
+      "reconnect": "Norėdami naudoti šiuos laukus, iš naujo prijunkite pasirinktą duomenų šaltinį.",
+      "reconnectAction": "Iš naujo prijungti tiekėją",
+      "emptyTitle": "Pasirinkite duomenų šaltinį",
+      "reconnectTitle": "Iš naujo prijunkite pasirinktą duomenų šaltinį",
+      "emptyDescription": "Norėdami vykdyti paiešką, skiltyje „Tiekėjai“ pasirinkite palaikomą duomenų šaltinį.",
+      "reconnectDescription": "Prieš vykdydami naują paiešką, skiltyje „Tiekėjai“ iš naujo prijunkite pasirinktą duomenų šaltinį.",
+      "connectAction": "Pasirinkti duomenų šaltinį",
+      "askAdmin": "Prieš pradedant patikras paprašykite projekto administratoriaus pasirinkti duomenų šaltinį.",
+      "unavailableTitle": "Pasirinkite duomenų šaltinį"
+    },
+    "rankEvidence": {
+      "position": "Pozicija {position, number}",
+      "partialNoMatch": "Neišsamiuose rezultatuose nerasta",
+      "noMatch": "Nerasta",
+      "partialUnknownDepth": "Neišsamūs rezultatai; patikrintas gylis nežinomas",
+      "partialDepth": "Neišsamu · iki #{depth, number}",
+      "originalTime": "Pradinė patikra: {date}",
+      "costUnknown": "Kaina lieka nežinoma",
+      "recovered": "Atkurta"
+    },
+    "rankPreflight": {
+      "budget": "Biudžetas",
+      "budgetBlocked": "Šis vykdymas pristabdytas, nes pasiekta biudžeto riba.",
+      "cancel": "Atsisakyti",
+      "configuredProvider": "{provider} nustatytas kaip pagrindinis tiekėjas.",
+      "couldNotLoad": "Nepavyko įkelti vykdymo įverčio. Bandykite dar kartą.",
+      "couldNotRefresh": "Nepavyko atnaujinti įverčio. Bandykite dar kartą.",
+      "couldNotStart": "Nepavyko pradėti šio vykdymo. Bandykite dar kartą.",
+      "depth": "Gylis",
+      "depthAria": "Rezultatų gylis",
+      "devices": "{count, plural, one {# įrenginys} few {# įrenginiai} many {# įrenginio} other {# įrenginių}}",
+      "duplicate": "Visus pasirinktus raktinius žodžius šiuo metu tikrina kitas vykdymas, todėl nėra ko pradėti.",
+      "editBudget": "Redaguoti biudžetą",
+      "noProvider": "Nėra tiekėjo",
+      "noProviderBlocked": "Prieš vykdydami šias patikras, skiltyje „Tiekėjai“ pasirinkite duomenų šaltinį.",
+      "openIntegrations": "Atidaryti skiltį „Tiekėjai“",
+      "openRun": "Atidaryti vykdymą",
+      "pricePerTarget": "kaina už tikslą",
+      "primaryProvider": "Pagrindinis tiekėjas",
+      "primaryProviderAria": "Pagrindinis tiekėjas",
+      "paymentUnavailable": "Šio tiekėjo mokėjimo informacija nepasiekiama. Patikrinkite mokėjimo šaltinį skiltyje „Naudojimas“.",
+      "previewChanged": "Vykdymo informacija pasikeitė. Atnaujinkite, kad peržiūrėtumėte dabartinį įvertį.",
+      "runInProgress": "Šiuo metu vykdoma",
+      "runOptions": "Vykdymo parinktys",
+      "runScope": "Vykdymo apimtis",
+      "markets": "{count, plural, one {# rinka} few {# rinkos} many {# rinkos} other {# rinkų}}",
+      "startRun": "Pradėti vykdymą",
+      "sampleProject": "Pavyzdiniuose projektuose tikros patikros nevykdomos.",
+      "scopeDescription": "Kol nepradėsite, tiekėjui niekas nesiunčiama.",
+      "scopeEquation": "{keywords, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} · {market} · {devices} = {targets, plural, one {# tikslas} few {# tikslai} many {# tikslo} other {# tikslų}}",
+      "scopeMany": "Patikrinti {count, plural, one {# pasirinktą raktinį žodį} few {# pasirinktus raktinius žodžius} many {# pasirinkto raktinio žodžio} other {# pasirinktų raktinių žodžių}} rinkoje {market}",
+      "scopeOne": "Patikrinti „{keyword}“ rinkoje {market}",
+      "scopeSubtitle": "Prieš pradėdami peržiūrėkite apimtį.",
+      "starting": "Pradedama...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Jau suplanuota",
+      "cancelRun": "Atšaukti vykdymą",
+      "cancellingRun": "Atšaukiama...",
+      "couldNotCancel": "Nepavyko atšaukti šio vykdymo. Bandykite dar kartą.",
+      "overlapCancelHint": "Atšaukite tą vykdymą arba palikite abu ir už šias pozicijas sumokėsite dukart.",
+      "overlapKeepHint": "Pradėjus šį vykdymą už šias pozicijas bus mokama dukart.",
+      "overlapMessage": "{count, plural, one {# iš šių raktinių žodžių taip pat įtrauktas į vykdymą} few {# iš šių raktinių žodžių taip pat įtraukti į vykdymą} many {# iš šių raktinių žodžių taip pat įtraukta į vykdymą} other {# iš šių raktinių žodžių taip pat įtraukta į vykdymą}}, kuris {status, select, planned {suplanuotas {time}} running {šiuo metu vykdomas} cancelling {atšaukiamas} blocked {užblokuotas} other {laukia eilėje}}.",
+      "overlapMore": "+{count, plural, one {# kitas vykdymas} few {# kiti vykdymai} many {# kito vykdymo} other {# kitų vykdymų}}",
+      "runMarket": "Vykdyti patikras visai rinkai",
+      "scopeMarket": "Patikrinti visus raktinius žodžius rinkoje {market}",
+      "marketDescription": "Apima visus šioje rinkoje sekamus raktinius žodžius ir įrenginius, neatsižvelgiant į lentelės filtrus ar puslapį. Jūsų sekimo grafikas nesikeičia.",
+      "runCounts": "{keywords, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} · {targets, plural, one {# patikra} few {# patikros} many {# patikros} other {# patikrų}}",
+      "nothingToCheck": "Šioje srityje nėra raktinių žodžių, kuriuos būtų galima patikrinti.",
+      "startUnconfirmed": "Paleidimo atsakymas prarastas. Bandykite dar kartą, kad atkurtumėte tą patį vykdymą nepaleisdami jo dukart.",
+      "refreshEstimate": "Atnaujinti įvertį",
+      "maximumCost": "Tai didžiausia galima vykdymo kaina. Raktinis žodis, kuris anksčiau turėjo poziciją, o dabar dingo, arba kurio nuskaitymas negrąžino rezultatų, nuskaitomas dar kartą; dauguma patikrų kainuoja perpus mažiau.",
+      "marketInactive": "Ši rinka nebėra aktyvi. Prieš pradėdami patikrą ją vėl įjunkite.",
+      "keywordsArchived": "Šie raktiniai žodžiai suarchyvuoti. Atnaujinkite puslapį, kad pasirinktumėte kitą apimtį.",
+      "measurementPolicy": "Matavimo politika",
+      "configureMeasurementPolicy": "Konfigūruoti politiką",
+      "measurementPolicyUnconfigured": "Prieš vykdydami naujas patikras sukonfigūruokite matavimo politiką.",
+      "measurementPolicyUnsupported": "Matavimo politika nebeatitinka dabartinių adapterių. Peržiūrėkite ir sukonfigūruokite ją iš naujo.",
+      "nextScheduledCheck": "Kita suplanuota patikra",
+      "futureScheduledCheck": "{count, plural, one {# iš šių raktinių žodžių turi} few {# iš šių raktinių žodžių turi} many {# iš šių raktinių žodžių turi} other {# iš šių raktinių žodžių turi}} suplanuotą patikrą {time}. Taip pat galite patikrinti dabar."
+    },
+    "realtime": {
+      "newResults": "Nauji rezultatai",
+      "show": "Rodyti"
+    },
+    "reviewedDefaults": {
+      "title": "Peržiūrėti būsimus numatytuosius nustatymus",
+      "scope": "{place}, {language}, {device}; gylis: {depth}.",
+      "cadence": "{frequency}; {timezone}; cron: {cron}; atsitiktinė delsa: {jitter} min.",
+      "impact": "Esami tikslai nekeičiami ir nauji nekuriami. Esamų tikslų, paveldinčių projekto gylį: {count}.",
+      "estimateUnknown": "Būsimas pasikartojantis naudojimas dėl šio gylio pakeitimo nežinomas. Kiekvieną mokamą vykdymą peržiūrėkite atskirai.",
+      "estimateUnchanged": "Paveldimo gylio naudojimas nesikeičia. Šis įrašymas nepaleidžia jokio matavimo.",
+      "policyUnknown": "Matavimo politika nepasiekiama. Būsimų numatytųjų nustatymų įrašymas jos nesukonfigūruoja ir neįjungia mokamo vykdymo.",
+      "expiry": "Ši peržiūra galioja iki {time}.",
+      "consent": "Peržiūrėjau šiuos tikslius būsimus numatytuosius nustatymus ir galimą nežinomą naudojimą.",
+      "recover": "Įrašymo rezultatas nepatvirtintas. Prieš redaguodami atkurkite tą pačią komandą.",
+      "retry": "Atkurti tą patį įrašymą",
+      "review": "Peržiūrėti pakeitimus",
+      "confirmSave": "Patvirtinti peržiūrėtą įrašymą",
+      "stopAtMatch": "Sustoti radus tikslą.",
+      "scanFullDepth": "Tikrinti iki viso peržiūrėto gylio."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Vykdymas laukia suplanuoto laiko."
+        },
+        "blocked": {
+          "description": "Vykdymą stabdo problema, pavyzdžiui, išnaudotas biudžetas arba nesukonfigūruotas tiekėjas."
+        },
+        "queued": {
+          "description": "Vykdymas priimtas ir laukia pirmosios patikros."
+        },
+        "running": {
+          "description": "Vykdymo metu tikrinami sekami objektai."
+        },
+        "cancelling": {
+          "description": "Vykdymas sustos, kai baigsis jau pradėtos patikros."
+        },
+        "succeeded": {
+          "description": "Visi tikslai gavo rezultatus."
+        },
+        "partial": {
+          "description": "Dalis tikslų gavo rezultatus, o kiti jų negavo."
+        },
+        "deferred": {
+          "description": "Vykdymo sekami objektai atidėti ir mokestis už juos nebuvo skaičiuojamas."
+        },
+        "failed": {
+          "description": "Nė vienas tikslas negavo rezultato, nes patikros nepavyko arba buvo praleistos."
+        },
+        "cancelled": {
+          "description": "Vykdymas buvo sustabdytas pagal prašymą ir išsaugojo jau gautus rezultatus."
+        },
+        "not_confirmed": {
+          "description": "Vykdymas baigėsi, tačiau jo rezultatas nebuvo užfiksuotas."
+        },
+        "skipped": {
+          "description": "Nėra aktyvių raktinių žodžių"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Eilėje",
+          "description": "Importavimas laukia pradžios."
+        },
+        "importing": {
+          "label": "Importuojama",
+          "description": "Iš Google importuojami paieškos duomenys."
+        },
+        "paused": {
+          "label": "Pristabdyta",
+          "description": "Naudotojas pristabdė importavimą, kol kas nors jo neatnaujins."
+        },
+        "waiting_for_google": {
+          "label": "Laukiama Google",
+          "description": "Google riboja užklausas, o importavimas bus tęsiamas automatiškai, kai tik bus galima."
+        },
+        "reconnect_required": {
+          "label": "Reikia prijungti iš naujo",
+          "description": "Kad importavimas tęstųsi, reikia iš naujo prijungti Search Console."
+        },
+        "waiting_for_data": {
+          "label": "Laukiama duomenų",
+          "description": "Google dar neturi galutinių šios nuosavybės paieškos duomenų."
+        },
+        "delayed": {
+          "label": "Vėluoja",
+          "description": "Importavimo negalima tęsti, nes nepasiekiamas foninis procesas."
+        },
+        "failed": {
+          "label": "Nepavyko",
+          "description": "Paskutinis importavimo bandymas nepavyko, todėl jį reikia pakartoti."
+        },
+        "completed": {
+          "label": "Baigta",
+          "description": "Importavimas baigtas."
+        },
+        "status_unavailable": {
+          "label": "Būsena nepasiekiama",
+          "description": "Programa šiuo metu negali nuskaityti dabartinės importavimo būsenos."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Pasirinktinis · {expression}",
+      "daily": "Kasdien {time}",
+      "monthly": "Kas mėnesį · {day} {time}",
+      "noFixedTime": "Be fiksuoto laiko",
+      "weekly": "Kas savaitę · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {Reikia peržiūrėti # raktinio žodžio grafiką} few {Reikia peržiūrėti # raktinių žodžių grafiką} many {Reikia peržiūrėti # raktinio žodžio grafiką} other {Reikia peržiūrėti # raktinių žodžių grafiką}}",
+      "detail": "Automatinės šių raktinių žodžių patikros pristabdytos. Pasirinkite jiems grafiką skiltyje „Grafikai“. Kiti raktiniai žodžiai tikrinami toliau, kaip sukonfigūruota.",
+      "review": "Rodyti paveiktus raktinius žodžius",
+      "schedules": "Atidaryti skiltį „Grafikai“",
+      "affected": "Paveikti raktiniai žodžiai",
+      "detailShort": "Automatinės patikros pristabdytos, kol nepasirinksite grafiko.",
+      "reviewShort": "Rodyti raktinius žodžius"
+    },
+    "setupVideo": {
+      "fallback": "Jūsų naršyklė nepalaiko vaizdo įrašų.",
+      "open": "Atidaryti vaizdo įrašą"
+    },
+    "siteNotFound": {
+      "backToApp": "Grįžti į programą",
+      "description": "Patikrinome visus rastus URL, bet šio neradome. Jis galėjo būti perkeltas arba niekada neegzistavo.",
+      "docsLink": "Vis dar nerandate? Skaityti dokumentaciją",
+      "goToHomepage": "Eiti į pagrindinį puslapį",
+      "goToSignIn": "Eiti į prisijungimą",
+      "kicker": "404 - NERASTA",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "vietoj to išbandykite vieną iš šių",
+      "title": "Šio puslapio indekse nėra"
+    },
+    "tokens": {
+      "githubRepository": "GitHub saugykla",
+      "githubStars": "{count, plural, one {# žvaigždutė} few {# žvaigždutės} many {# žvaigždutės} other {# žvaigždučių}} platformoje GitHub",
+      "remove": "Pašalinti {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Duomenys iki",
+        "title": "Naudojimas",
+        "customerCharges": "Mokesčiai klientui",
+        "loading": "Įkeliama naudojimo suvestinė.",
+        "empty": "Šiuo laikotarpiu naudojimo nėra.",
+        "forbidden": "Neturite teisės peržiūrėti šios srities naudojimo duomenų.",
+        "failed": "Naudojimo suvestinė šiuo metu nepasiekiama.",
+        "incomplete": "Suvestinėje nepavyko apimti viso laikotarpio. Pasirinkite trumpesnį laikotarpį ir bandykite dar kartą.",
+        "unknownOperations": "Operacijos su nežinomais matavimais"
+      },
+      "cost": {
+        "asOf": "Duomenys iki",
+        "title": "Tiekėjo kaina",
+        "description": "Tiekėjo mokesčiai už sekamą naudojimą šiuo laikotarpiu.",
+        "loading": "Įkeliama išlaidų suvestinė.",
+        "empty": "Per šį laikotarpį neužfiksuota jokių išlaidų.",
+        "forbidden": "Neturite teisės peržiūrėti šios srities išlaidų.",
+        "failed": "Išlaidų suvestinė šiuo metu nepasiekiama.",
+        "incomplete": "Nepavyko apibendrinti viso laikotarpio. Išlaidų duomenys nepasiekiami.",
+        "byok": "Savas raktas",
+        "platform": "Finansuojama platformos",
+        "costOwner": "Išlaidų mokėtojas",
+        "funding": "Pagal finansavimo šaltinį"
+      },
+      "table": {
+        "title": "Išsami naudojimo informacija",
+        "funding": "Finansavimo šaltinis",
+        "byok": "Savas raktas",
+        "platform": "Finansuojama platformos",
+        "cost": "Išlaidos",
+        "customerCharges": "Kliento mokesčiai",
+        "cents": "centai",
+        "certainty": "Tikslumas",
+        "unknownOperations": "Nežinomos operacijos",
+        "measured": "Išmatuota",
+        "estimated": "Įvertinta",
+        "unknown": "Nežinoma",
+        "unavailable": "Nepasiekiama",
+        "loading": "Įkeliami naudojimo duomenys.",
+        "empty": "Per šį laikotarpį naudojimo nebuvo.",
+        "forbidden": "Neturite teisės peržiūrėti šios srities naudojimo duomenų.",
+        "failed": "Naudojimo duomenys šiuo metu nepasiekiami.",
+        "next": "Kitas puslapis",
+        "first": "Pirmas puslapis"
+      },
+      "exceptions": {
+        "title": "Reikia dėmesio",
+        "next": "Kitas puslapis",
+        "first": "Pirmas puslapis",
+        "operation": "Operacija",
+        "provider": "Tiekėjas",
+        "principal": "Subjektas",
+        "kind": "Išimtis",
+        "state": "Būsena",
+        "age": "Trukmė",
+        "reservation_expired": "Rezervacija baigėsi",
+        "lease_expired": "Užrakto galiojimas baigėsi",
+        "pending": "Laukiama patvirtinimo duomenų",
+        "loading": "Įkeliamos išimtys.",
+        "empty": "Per šį laikotarpį išimčių nebuvo.",
+        "forbidden": "Neturite teisės peržiūrėti šios srities operacijų.",
+        "failed": "Išimtys šiuo metu nepasiekiamos."
+      },
+      "budget": {
+        "used": "Panaudota",
+        "reserved": "Rezervuota",
+        "remaining": "Liko",
+        "limit": "Limitas",
+        "hardLimit": "Griežtas limitas",
+        "alert": "Įspėjimas",
+        "resets": "Atsinaujina",
+        "noReset": "Neatsinaujina",
+        "unlimited": "Neribota",
+        "unavailable": "Nepasiekiama",
+        "unknown": "Nežinoma",
+        "redacted": "Taikomas šis bendras biudžetas, tačiau jo sumos jums nerodomos.",
+        "block": "Blokuojama pasiekus limitą",
+        "allow": "Leidžiamas viršijimas",
+        "ok": "Neviršija biudžeto",
+        "warning": "Įspėjimas",
+        "exceeded": "Viršytas limitas",
+        "loading": "Įkeliami biudžetai.",
+        "empty": "Netaikomas joks biudžetas.",
+        "forbidden": "Neturite teisės peržiūrėti šių biudžetų.",
+        "failed": "Biudžetai šiuo metu nepasiekiami.",
+        "noLimit": "Be limito",
+        "setLimit": "Nustatyti limitą",
+        "perMonth": "/ mėn.",
+        "overBy": "Viršyta {amount}",
+        "reservedHint": "Rezervuota vykdomoms arba eilėje laukiančioms patikroms. Atnaujinama automatiškai; redaguoti negalima.",
+        "reservedInfo": "Apie rezervuotą naudojimą"
+      },
+      "overview": {
+        "unknown": "Naudojimas nežinomas",
+        "empty": "Ryšių dar nėra.",
+        "ok": "Neviršija biudžeto",
+        "warning": "Artėja prie limito",
+        "exceeded": "Viršytas limitas",
+        "partial": "Dar matuojama",
+        "loading": "Įkeliami naudojimo duomenys."
+      },
+      "measurement": {
+        "measured": "Išmatuota",
+        "estimated": "Įvertinta",
+        "unknown": "Nežinoma",
+        "unavailable": "Nepasiekiama",
+        "cents": "centai"
+      },
+      "units": {
+        "cents": "centai",
+        "customer_cents": "Kreditai",
+        "units": "Atsiskaitymo vienetai",
+        "searches": "Paieškos",
+        "apiUnits": "API vienetai",
+        "requests": "Užklausos",
+        "budget_cents": "centai",
+        "paid_attempts": "Mokami bandymai"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {atsiskaitymo vienetas} few {atsiskaitymo vienetai} many {atsiskaitymo vieneto} other {atsiskaitymo vienetų}}",
+        "searches": "{count, plural, one {paieška} few {paieškos} many {paieškos} other {paieškų}}",
+        "apiUnits": "{count, plural, one {API vienetas} few {API vienetai} many {API vieneto} other {API vienetų}}"
+      },
+      "dimensions": {
+        "connection": "Ryšys",
+        "provider": "Tiekėjas",
+        "surface": "Sąsaja",
+        "source": "Šaltinis"
+      },
+      "other": {
+        "project": "Projektas",
+        "retained": "Išsaugotas ryšys",
+        "app": "Programa ir grafikai",
+        "programmatic": "API ir agentai",
+        "any": "Visas srautas",
+        "rank_check": "Pozicijų patikra",
+        "operation": "Kita operacija",
+        "worker": "Suplanuotas procesas",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Tarpinis serveris"
+      },
+      "states": {
+        "reserved": "Rezervuota operacija",
+        "dispatch_intended": "Numatyta išsiųsti",
+        "pending": "Laukiama",
+        "settled": "Užskaityta",
+        "released": "Atlaisvinta"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Jūsų backlinkų profilio stiprumas logaritminėje skalėje nuo 0 iki 100.",
+      "attribution": "Domain Rating teikia Ahrefs",
+      "chartLabel": "Domeno {domain} Domain Rating istorija",
+      "daily": "Viena patikra per dieną",
+      "own": "Jūsų Ahrefs raktas",
+      "hosted": "Valdomas ryšys",
+      "noSource": "Nėra Ahrefs ryšio",
+      "connect": "Prijungti Ahrefs",
+      "manageConnection": "Tvarkyti ryšį",
+      "settings": "Sekimo nustatymai",
+      "empty": "Čia prasideda jūsų Domain Rating istorija",
+      "emptyHelp": "Prijunkite Ahrefs, kad užfiksuotumėte pirmąjį matavimą. Kasdienės patikros automatiškai kaupia jūsų istoriją.",
+      "waiting": "Laukiama pirmosios kasdienės patikros. Ryšys paruoštas.",
+      "paused": "Sekimas pristabdytas",
+      "noDomain": "Norėdami pradėti sekimą, pridėkite projekto domeną.",
+      "failure": "Paskutinė patikra nepavyko. Istorija išsaugota; kita patikra bus atlikta rytoj.",
+      "latest": "Naujausias įvertinimas",
+      "change": "{value} per šį laikotarpį",
+      "unchanged": "Per šį laikotarpį nepakito",
+      "single": "Pirmasis stebėjimas",
+      "noValue": "Matavimo dar nėra",
+      "range": "Istorijos laikotarpis",
+      "days": "{count} d.",
+      "trackingTitle": "Domain Rating sekimas",
+      "trackingHelp": "Kasdien (UTC) užfiksuojamas vienas šio projekto domeno Ahrefs Domain Rating matavimas. Išjungus sekimą, istorija išsaugoma.",
+      "enable": "Sekti Domain Rating kasdien",
+      "save": "Įrašyti",
+      "saved": "Sekimo nustatymai įrašyti.",
+      "saveError": "Nepavyko įrašyti sekimo nustatymų. Bandykite dar kartą.",
+      "lastSuccess": "Paskutinė sėkminga patikra: {date}",
+      "unknown": "Patikra dar neatlikta",
+      "missing": "Nėra matavimo",
+      "history": "Matavimų istorija",
+      "date": "Data",
+      "rating": "Įvertinimas"
+    },
+    "chartMarkers": {
+      "note": "Pastaba",
+      "deploy": "Diegimas",
+      "content": "Turinys",
+      "sitemap": "Svetainės schema",
+      "searchEngine": "Google atnaujinimas",
+      "fromAnnotations": "Žymekliai imami iš skilties „Anotacijos“.",
+      "openAnnotations": "Atidaryti anotacijas",
+      "hideMarkers": "Slėpti žymeklius",
+      "showMarkers": "Rodyti žymeklius",
+      "legendAria": "Anotacijų žymekliai",
+      "markers": "Žymekliai",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# anotacija} few {# anotacijos} many {# anotacijos} other {# anotacijų}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# anotacija} few {# anotacijos} many {# anotacijos} other {# anotacijų}}",
+      "clusterMore": "Dar +{count, number}",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# anotacija} few {# anotacijos} many {# anotacijos} other {# anotacijų}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Turinys atnaujintas",
+      "deindexedTitle": "URL pašalintas iš indekso",
+      "deployFallback": "Diegimas",
+      "noteFallback": "Pastaba",
+      "sitemapTitle": "Svetainės schema: pridėta {added, plural, one {#} few {#} many {#} other {#}}, pašalinta {removed, plural, one {#} few {#} many {#} other {#}}",
+      "primaryConversion": "Pagrindinis konversijų šaltinis pakeistas (buvo: {from}, dabar: {to})",
+      "conversionSource": {
+        "none": "nėra",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Grafiko kainos peržiūra",
+      "description": "Numatoma tiekėjo kaina per ateinančias 30 dienų.",
+      "before": "Prieš",
+      "after": "Po",
+      "unknown": "Nežinoma",
+      "cancel": "Atsisakyti",
+      "confirm": "Patvirtinti",
+      "changed": "Kaina pasikeitė. Prieš patvirtindami peržiūrėkite atnaujintą kainos įvertį.",
+      "emptyScheduleCreated": "Tuščias grafikas sukurtas. Jei atsisakysite, jis liks tuščias, o šie raktiniai žodžiai išlaikys dabartinius grafikus.",
+      "capacity": "Šis pakeitimas viršija jūsų plano limitą. Jei patvirtinsite, įrašymas bus atmestas, nebent jūsų planas tai leidžia.",
+      "capacityDetail": "{dimension}: numatoma {projected}, limitas {limit}.",
+      "reasons": {
+        "cost_increase": "Didėja numatomos pasikartojančios išlaidos.",
+        "manual_to_scheduled": "Rankiniams raktiniams žodžiams bus taikomos automatinės patikros.",
+        "provider_route_change": "Keičiasi patikroms naudojamas tiekėjas.",
+        "price_unknown": "Kai kurių tiekėjų kainos nežinomos. Galutinė kaina gali skirtis."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Suplanuoti raktiniai žodžiai",
+        "scheduleFrequencies": "Patikros per savaitę",
+        "promptSchedules": "Promptų patikros per savaitę"
+      },
+      "previewFailed": "Nepavyko peržiūrėti šio pakeitimo. Bandykite dar kartą."
+    }
+  }
+}

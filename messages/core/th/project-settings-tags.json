@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "คีย์เวิร์ด",
+      "pages": "หน้า",
+      "rule": "กฎ",
+      "tag": "แท็ก",
+      "actions": "การดำเนินการ",
+      "usedIn": "ใช้ใน"
+    },
+    "delete": {
+      "cancel": "ยกเลิก",
+      "confirm": "นำแท็กออก",
+      "error": "ไม่สามารถนำแท็กออกได้",
+      "title": "นำ {name} ออกหรือไม่",
+      "usageBothManyKeywords": "{keywordCount, number} คีย์เวิร์ดและ {segmentCount, plural, other {# เซกเมนต์ใช้แท็กนี้}}",
+      "usageBothOneKeyword": "{segmentCount, plural, other {1 คีย์เวิร์ดและ # เซกเมนต์ใช้แท็กนี้}}",
+      "usageKeywordOnly": "{count, plural, other {# คีย์เวิร์ดใช้แท็กนี้}}",
+      "usageSegmentOnly": "{count, plural, other {# เซกเมนต์ใช้แท็กนี้}}"
+    },
+    "empty": "ยังไม่มีแท็ก",
+    "lead": "ชุดแท็กเดียวสำหรับทั้งโปรเจกต์ ใช้กับหน้าและคีย์เวิร์ด",
+    "menu": "การดำเนินการเพิ่มเติมสำหรับ {name}",
+    "menuDelete": "ลบ",
+    "menuEdit": "แก้ไขกฎ",
+    "menuMerge": "รวมเข้ากับ...",
+    "menuRename": "เปลี่ยนชื่อ",
+    "merge": {
+      "alerts": "{count, plural, other {# การเตือน}}",
+      "cancel": "ยกเลิก",
+      "choose": "แท็ก",
+      "confirm": "รวม",
+      "error": "ไม่สามารถรวมแท็กได้",
+      "keywordSegments": "{count, plural, other {# เซกเมนต์คีย์เวิร์ด}}",
+      "keywords": "{count, plural, other {# คีย์เวิร์ด}}",
+      "none": "ไม่มีรายการอื่นใช้แท็กนี้ แท็กนี้จะถูกลบ",
+      "pages": "{count, plural, other {# หน้า}}",
+      "rule": "กฎของหน้าจะย้ายไปด้วยเพราะ {target} ไม่มีกฎ",
+      "savedViews": "{count, plural, other {# มุมมองที่บันทึกไว้}}",
+      "summary": "{counts} จะย้ายไปที่ {target}",
+      "title": "รวม {name} เข้ากับ"
+    },
+    "new": "แท็กใหม่",
+    "rename": {
+      "cancel": "ยกเลิก",
+      "confirm": "เปลี่ยนชื่อ",
+      "error": "ไม่สามารถเปลี่ยนชื่อแท็กได้",
+      "exists": "มี {name} อยู่แล้ว ให้รวมเข้ากับแท็กนั้นแทน",
+      "label": "ชื่อใหม่",
+      "required": "ป้อนชื่อแท็ก",
+      "title": "เปลี่ยนชื่อ {name}",
+      "tooLong": "ชื่อแท็กยาวได้ไม่เกิน 48 อักขระ"
+    },
+    "rule": {
+      "hand": "ด้วยตนเอง",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, other {# URL}}"
+    },
+    "ruleLead": "กฎจะคงแท็กไว้บนหน้าที่ตรงกัน รวมถึงหน้าที่เพิ่มภายหลัง",
+    "tableLabel": "แท็กของโปรเจกต์",
+    "usage": {
+      "alert": "{count, plural, other {# การเตือน}}",
+      "keywordSegment": "{count, plural, other {# เซกเมนต์คีย์เวิร์ด}}",
+      "none": "ยังไม่ได้ใช้",
+      "savedView": "{count, plural, other {# มุมมองที่บันทึกไว้}}",
+      "tooltipAlerts": "การเตือน: {names}",
+      "tooltipKeywordSegments": "เซกเมนต์คีย์เวิร์ด: {names}",
+      "tooltipSavedViews": "มุมมองที่บันทึกไว้: {names}"
+    },
+    "where": {
+      "body": "ตัวกรองหน้าเพจ, \"ตามแท็ก\" และ \"เปรียบเทียบ\" ตัวกรองและมุมมองที่บันทึกไว้ของ Rank Tracker เป้าหมายของกฎการเตือน ตัวกรอง \"แท็กทั้งหมด\" ของแดชบอร์ด",
+      "title": "แท็กใช้ได้ที่ไหนบ้าง"
+    }
+  }
+}

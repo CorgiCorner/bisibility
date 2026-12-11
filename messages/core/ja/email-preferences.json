@@ -4,7 +4,7 @@
       "title": "メール配信設定"
     },
     "page": {
-      "back": "bisibility に戻る",
+      "back": "bisibilityに戻る",
       "docsLink": "解決しない場合はドキュメントをご覧ください",
       "invalidDescription": "リンクを確認できませんでした。メールに返信していただければ、こちらで設定を更新します。",
       "invalidTitle": "この配信停止リンクは無効です",

@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Označi odabrano",
+      "choose": "Oznaka",
+      "check": "Provjeri Core Web Vitals",
+      "clear": "Očisti",
+      "remove": "Ukloni oznaku",
+      "selected": "{count, plural, one {# odabrana} few {# odabrane} other {# odabranih}}"
+    },
+    "byTag": {
+      "addToPages": "Dodaj na stranice",
+      "cancel": "Odustani",
+      "columns": {
+        "actions": "Radnje",
+        "existing": "Postojeće",
+        "keywords": "Ključne riječi",
+        "new": "Nove",
+        "removed": "Uklonjene",
+        "pages": "Stranice",
+        "rule": "Pravilo",
+        "tag": "Oznaka",
+        "type": "Vrsta"
+      },
+      "edit": "Uredi pravilo",
+      "empty": "Još nema oznaka na stranicama.",
+      "hide": "Sakrij",
+      "keywordOnly": "{count, plural, one {Još # oznaka nalazi se samo na ključnim riječima: {names}} few {Još # oznake nalaze se samo na ključnim riječima: {names}} other {Još # oznaka nalazi se samo na ključnim riječima: {names}}}",
+      "kind": {
+        "manual": "Ručno",
+        "path_pattern": "Uzorak putanje",
+        "sitemap": "Sitemap",
+        "url_list": "Popis URL-ova"
+      },
+      "lead": "Jedan skup oznaka za cijeli projekt: ista oznaka može biti na stranicama i na ključnim riječima.",
+      "manage": "Upravljaj oznakama u Postavkama",
+      "remove": "Ukloni sa stranica",
+      "removeBody": "Oznaka ostaje na ključnim riječima. Povezivanja sa stranicama i pravilo za stranice bit će uklonjeni.",
+      "removeConfirm": "Ukloni sa stranica",
+      "removeTitle": "Ukloni {name} sa stranica",
+      "ruleHand": "dodano ručno",
+      "ruleUrls": "{count, plural, one {# URL} few {# URL-a} other {# URL-ova}}",
+      "show": "Prikaži",
+      "tableLabel": "Oznake na stranicama"
+    },
+    "columns": {
+      "aiCitations": "AI citati",
+      "clicks": "Klikovi",
+      "conversions": "Konv.",
+      "conversionsConnect": "Poveži analitiku",
+      "conversionsEmpty": "Nema konverzija za ovu stranicu u tom razdoblju.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Prik.",
+      "index": "Indeks",
+      "keywords": "Ključne riječi",
+      "openUrl": "Otvori {path}",
+      "page": "Stranica",
+      "position": "Poz.",
+      "sessions": "Sesije",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Oznake",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Dodaj bilješku",
+      "annotationLabel": "Trenutak promjene",
+      "annotationOption": "Bilješka · {date} · {title}",
+      "caveat": "Ovo pokazuje smjer, a ne dokaz. Drugi događaji, poput Google ažuriranja, utječu na obje skupine. Pogledajte oznake G.",
+      "changed": "Promijenjene",
+      "chartLabel": "Indeksirana promjena",
+      "chooseAnnotation": "Odaberite bilješku",
+      "dayOf": "Dan {day, number} od 28. Postotna promjena ({metric}) u odnosu na {day, plural, one {# dan} few {# dana} other {# dana}} prije promjene.",
+      "differenceLabel": "Razlika",
+      "emptyAnnotations": "Još nema bilješki.",
+      "emptyAnnotationsAction": "Dodaj bilješku",
+      "emptyOverlap": "Ove oznake obuhvaćaju iste stranice, pa ne postoji nepromijenjena skupina.",
+      "emptyTags": "Još nema oznaka stranica.",
+      "emptyTagsAction": "Označi stranice",
+      "finished": "Završeno",
+      "forecastLabel": "Očekivano do sada",
+      "forecastUnavailable": "Prognoza nije dostupna u ovoj verziji",
+      "groupDetail": "{count, plural, one {# stranica} few {# stranice} other {# stranica}}, {metric} u odnosu na prije",
+      "madeToday": "Promjena je napravljena danas. Rezultati počinju sutra.",
+      "metric": {
+        "clicks": "Klikovi",
+        "impressions": "Prikazi",
+        "sessions": "Sesije"
+      },
+      "metricLabel": "Metrika",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "U praćenju",
+      "notEnough": "Nedovoljno podataka",
+      "notEnoughClicks": "Nedovoljno podataka za klikove, pokušajte s prikazima",
+      "overlap": "{count, plural, one {# stranica ima obje oznake i izostavljena je iz obje skupine.} few {# stranice imaju obje oznake i izostavljene su iz obje skupine.} other {# stranica ima obje oznake i izostavljeno je iz obje skupine.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} bod. u odnosu na nepromijenjene stranice} negative {{points, number} bod. u odnosu na nepromijenjene stranice} other {0 bod. u odnosu na nepromijenjene stranice}}",
+      "seriesChanged": "Promijenjene stranice",
+      "seriesUnchanged": "Nepromijenjene stranice",
+      "source": {
+        "analytics": "primarna analitika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Oznaka: {name} · {pages, plural, one {# stranica} few {# stranice} other {# stranica}}",
+      "unchanged": "Nepromijenjene",
+      "unconnected": "Povežite {source} za korištenje ove metrike",
+      "waiting": "Na čekanju"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {Provjerena je # stranica.} few {Provjerene su # stranice.} other {Provjereno je # stranica.}}",
+      "error": {
+        "invalid_key": "PageSpeed Insights API ključ je odbijen.",
+        "no_sample": "Odaberite stranice koje pripadaju ovom projektu.",
+        "not_connected": "Povežite PageSpeed Insights prije provjere.",
+        "quota": "Dosegnuta je kvota za PageSpeed Insights. Pokušajte ponovno kasnije."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Potrebno poboljšanje",
+      "none": "-",
+      "pass": "Zadovoljava",
+      "poor": "Loše",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Terenski podaci stvarnih korisnika",
+        "lab": "Laboratorijska procjena",
+        "origin": "Terenski podaci na razini izvora"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Naknadno dodane stranice pridružuju se automatski",
+      "cancel": "Odustani",
+      "errors": {
+        "exclude_invalid": "Unesite uzorak za izuzimanje koji počinje sa /.",
+        "invalid_url": "Unesite putanju ili URL na ovoj web-stranici.",
+        "must_start_with_slash": "Uzorak mora počinjati sa /.",
+        "required": "Unesite uzorak.",
+        "sitemap_required": "Odaberite sitemap.",
+        "tag_required": "Unesite naziv oznake.",
+        "too_long": "Taj uzorak je predug.",
+        "too_many_urls": "Pravilo može sadržavati najviše 2.000 URL-ova.",
+        "too_many_wildcards": "Uzorak može sadržavati najviše 16 zamjenskih znakova."
+      },
+      "exclude": "Izuzmi",
+      "excludeAdd": "Dodaj",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Ukloni {pattern}",
+      "handNote": "Nijedno pravilo ne odgovara stranicama. Dodajte ovu oznaku na stranice ručno.",
+      "keywordHint": "{name} se već nalazi na {count, plural, one {# ključnoj riječi} few {# ključne riječi} other {# ključnih riječi}}",
+      "pattern": "Uzorak",
+      "patternHint": "'{slug}' = jedan segment putanje. * = bilo što.",
+      "preview": "Obuhvaća {count, plural, one {# stranicu} few {# stranice} other {# stranica}}",
+      "previewFailed": "Pregled se nije mogao učitati.",
+      "previewMore": "i još {count, number}",
+      "rule": "Pravilo",
+      "save": "Spremi oznaku",
+      "saveFailed": "Oznaka se nije mogla spremiti.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Odaberite sitemap",
+      "sitemapEmpty": "URL sitemapa još nije poznat.",
+      "tag": "Oznaka",
+      "tagHint": "Odaberite postojeću oznaku ili upišite novu.",
+      "tagKeywords": "Označi i ključne riječi koje ciljaju ove stranice",
+      "titleEdit": "Uredi {name}",
+      "titleNew": "Nova oznaka",
+      "urls": "Popis URL-ova",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Stranica se ovdje prikazuje kada izvor otkrije njezin URL. Ovi izvori mogu unositi stranice.",
+      "filtered": "Nijedna stranica ne odgovara ovim filtrima.",
+      "title": "Još nema stranica"
+    },
+    "existing": {
+      "allTags": "Sve oznake",
+      "columns": {
+        "existing": "Postojeće",
+        "existingMetric": "Postojeće ({metric})",
+        "fresh": "Nove",
+        "freshMetric": "Nove ({metric})",
+        "share": "Udio novih",
+        "tag": "Oznaka"
+      },
+      "disabled": "{source} nije povezan",
+      "disabledConversions": "Povežite analitiku za prikaz konverzija na grafikonu",
+      "emptyBody": "Snimka sadrži datum i popis URL-ova koji su postojali tog dana. Metrike ostaju kod svakog izvora, pa se svaka metrika može podijeliti na stranice koje su postojale na dan snimke i stranice dodane kasnije.",
+      "emptyTitle": "Još nema snimke stranica",
+      "metric": {
+        "ai_cites": "AI citati",
+        "clicks": "Klikovi",
+        "conversions": "Konverzije",
+        "option": "{metric} · {source}",
+        "sessions": "Sesije"
+      },
+      "metricLabel": "Metrika",
+      "noSource": "Povežite Search Console, analitiku ili AI Visibility kako biste usporedili stranice koje su postojale na dan snimke sa stranicama dodanima kasnije.",
+      "rolling": "Sesije koriste najnovije klizno 28-dnevno razdoblje, a ne dnevni zbroj.",
+      "series": {
+        "existing": "Postojeće stranice",
+        "fresh": "Nove stranice",
+        "removed": "Uklonjene stranice"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Posljednjih 28 dana",
+        "since": "Od snimke"
+      },
+      "spanLabel": "Razdoblje",
+      "summaryExisting": "Postojeće stranice {total, number} · {pages, number} od {snapshot, plural, one {# stranice} few {# stranice} other {# stranica}}",
+      "summaryFresh": "Nove stranice {total, number} · {pages, plural, one {# stranica dodana} few {# stranice dodane} other {# stranica dodano}} nakon snimke",
+      "summaryRemoved": "Uklonjene {total, number} · {pages, plural, one {# stranica uklonjena} few {# stranice uklonjene} other {# stranica uklonjeno}} iz sitemapa",
+      "tableLabel": "Postojeće i nove stranice po oznaci",
+      "title": "{metric} ukupno od snimke"
+    },
+    "filters": {
+      "any": "Bilo koje",
+      "clear": "Očisti filtre",
+      "index": "Indeks",
+      "label": "Filtri",
+      "sitemap": "Sitemap",
+      "source": "Izvor",
+      "title": "Filtri",
+      "coverage": "Status pokrivenosti",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Nije provjereno",
+        "needs_work": "Potrebno poboljšanje",
+        "pass": "Zadovoljava",
+        "poor": "Loše"
+      },
+      "clearCoverage": "Očisti status pokrivenosti: {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indeksirano",
+      "inspection_failed": "Provjera nije uspjela",
+      "not_checked": "Nije provjereno",
+      "not_indexed": "Nije indeksirano"
+    },
+    "columnNotConnected": "{source} nije povezan",
+    "keywordsLink": "Ključne riječi za {path}",
+    "loadFailed": "Popis stranica se nije mogao učitati.",
+    "missing": "Nema podataka za ovu stranicu ({source}).",
+    "paste": {
+      "added": "Dodano: {count, plural, one {#} few {#} other {#}}",
+      "cancel": "Odustani",
+      "description": "Jedan URL ili putanja po retku, najviše 500 redaka.",
+      "existing": "Već na popisu: {count, plural, one {#} few {#} other {#}}",
+      "label": "URL-ovi",
+      "line": "Redak {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Odbijeni retci",
+      "submit": "Dodaj stranice",
+      "title": "Zalijepi URL-ove"
+    },
+    "plausibleWindow": "Plausible čuva klizno 28-dnevno razdoblje.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Ovaj URL se nalazi na drugoj web-stranici.",
+      "invalid": "Unesite URL ili putanju na ovoj web-stranici.",
+      "missingDomain": "Ovaj projekt nema domenu web-stranice.",
+      "tooMany": "U jednom ažuriranju može se dodati najviše 50.000 URL-ova.",
+      "tooManyLines": "Zalijepite najviše 500 redaka."
+    },
+    "refresh": {
+      "done": "Stranice su osvježene ({count, number}).",
+      "failed": "Stranice se nisu mogle osvježiti."
+    },
+    "search": {
+      "label": "Pretraži po putanji",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Sve",
+      "inSnapshot": "U snimci",
+      "listed": "U sitemapu",
+      "new": "Nove",
+      "notListed": "Nije u sitemapu",
+      "removed": "Uklonjene"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# stranica} few {# stranice} other {# stranica}}",
+      "bannerRegistry": "Ovaj projekt nije imao sitemap, pa snimka sadrži sve stranice iz registra. Metrike se ne kopiraju. Svaki izvor čuva vlastitu dnevnu povijest.",
+      "bannerSitemap": "Metrike se ne kopiraju. Svaki izvor čuva vlastitu dnevnu povijest, pa se svaka metrika može podijeliti na stranice koje su postojale tog dana i stranice dodane kasnije.",
+      "bannerTitle": "Snimka ({label}) · {date}",
+      "button": "Spremi snimku stranica",
+      "cancel": "Odustani",
+      "confirmBody": "Nova snimka postaje osnova za usporedbu. Trenutačna se arhivira, a ne briše.",
+      "confirmTitle": "Spremiti novu snimku stranica?",
+      "dateLabel": "Osnova {date}",
+      "failed": "Snimka se nije mogla spremiti.",
+      "openAnnotations": "Otvori u Bilješkama",
+      "replace": "Spremi novu snimku stanja",
+      "taken": "Snimka stranica je spremljena ({count, plural, one {# stranica} few {# stranice} other {# stranica}}).",
+      "results": "Prikaži rezultate od ove snimke"
+    },
+    "status": {
+      "gone": "Nestalo · Dan {day, number}",
+      "in_snapshot": "U snimci",
+      "new": "Novo · Dan {day, number}",
+      "redirected": "Preusmjereno · Dan {day, number}",
+      "removed": "Uklonjeno · Dan {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Na popisu",
+      "notListed": "Nije na popisu",
+      "notChecked": "Sitemap nije provjeren",
+      "notCheckedCell": "Nije provjereno",
+      "notCheckedHint": "Dostupno nakon što monitor sitemapa očita sitemap projekta.",
+      "lastRead": "Posljednje uspješno očitavanje: {date} UTC",
+      "freshnessHint": "Pripadnost koristi uspješna očitavanja iz posljednjih 48 sati. Stranice prvi put viđene nakon očitavanja sitemapa ostaju neprovjerene dok se svi sitemapovi ponovno ne očitaju.",
+      "absenceNotChecked": "Nije u sitemapu: nije provjereno"
+    },
+    "sourceKind": {
+      "ai_citation": "AI citati",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analitika",
+      "analyticsConversions": "Analitika / Konverzije",
+      "manual": "Ručno",
+      "page_indexing": "Indeks",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Dodaj izvor",
+      "connect": "Poveži",
+      "hint": "Primarni izvor za Sesije i Konv. Kliknite za promjenu.",
+      "label": "Stupci iz",
+      "paste": "Zalijepi URL-ove",
+      "refresh": "Osvježi sada",
+      "refreshing": "Osvježavanje",
+      "state": {
+        "beta": "Beta",
+        "connected": "Povezano",
+        "not_connected": "Nije povezano"
+      }
+    },
+    "tableLabel": "Stranice projekta",
+    "tabs": {
+      "all": "Sve stranice",
+      "byTag": "Po oznaci",
+      "compare": "Usporedba",
+      "existingVsNew": "Postojeće i nove",
+      "navigation": "Prikazi stranica"
+    },
+    "tags": {
+      "all": "Sve oznake",
+      "new": "Nova oznaka"
+    },
+    "export": {
+      "csv": "Izvezi CSV",
+      "hint": "Izvezite sve odgovarajuće retke i vidljive stupce, do 5.000 redaka. Kao razdjelnik oznaka koristi se okomita crta s razmacima ( | ).",
+      "empty": "Nema odgovarajućih stranica za izvoz.",
+      "tooLarge": "Broj stranica u ovom prikazu premašuje ograničenje od {count, number}. Suzite pretraživanje ili prilagodite filtre pa ponovno pokrenite izvoz. Nijedna datoteka nije preuzeta.",
+      "failed": "Stranice se nisu mogle izvesti. Pokušajte ponovno."
+    }
+  }
+}

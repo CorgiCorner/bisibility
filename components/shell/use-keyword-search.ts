@@ -9,7 +9,7 @@ const MIN_LENGTH = 2;
 /**
  * Request versioning drops stale results; server-side search enforces project authorization.
  */
-export function useKeywordSearch(projectId: string) {
+export function useKeywordSearch(projectId: string, enabled = true) {
   const [keywordHits, setKeywordHits] = useState<KeywordHit[]>([]);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestRef = useRef(0);
@@ -17,6 +17,10 @@ export function useKeywordSearch(projectId: string) {
   function search(value: string) {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
+    }
+    if (!enabled) {
+      setKeywordHits([]);
+      return;
     }
     const term = value.trim();
     if (term.length < MIN_LENGTH) {

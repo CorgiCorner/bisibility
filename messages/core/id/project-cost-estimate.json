@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Penggunaan tidak tersedia",
+      "headerUsageUnknown": "Penggunaan tidak diketahui",
+      "headerCapTooltip": "Buka Penggunaan untuk batas dan detail provider.",
+      "headerNoCap": "Tanpa anggaran · Atur",
+      "headerNoCapAria": "Tidak ada anggaran, atur dulu",
+      "headerUsed": "{percent}% terpakai",
+      "headerAtLeastUsed": "Minimal {percent}% terpakai",
+      "headerUnderOne": "Kurang dari 1% terpakai",
+      "headerAtLeastUnderOne": "Setidaknya ada penggunaan",
+      "headerExceeded": "Anggaran terlampaui",
+      "headerUsageAria": "Penggunaan anggaran: {status}. Lihat detail",
+      "headerNoLimit": "Tanpa batas",
+      "headerWarning": "Peringatan anggaran",
+      "headerDetailsTitle": "Pengeluaran proyek",
+      "headerCredits": "Kredit",
+      "headerOwnKeys": "Kuncimu",
+      "headerProject": "Anggaran proyek",
+      "headerPartialDetail": "Sebagian penggunaan belum dikonfirmasi.",
+      "headerReviewRequired": "Penggunaan perlu ditinjau"
+    },
+    "status": {
+      "unavailable": "Estimasi tidak tersedia.",
+      "retry": "Coba lagi",
+      "updating": "Memperbarui estimasi..."
+    },
+    "spendInfo": {
+      "aria": "Tentang pengeluaran provider",
+      "description": "Batas bulanan provider kamu dan penggunaan saat ini.",
+      "session": "{spent} sesi ini",
+      "details": "Detail",
+      "setBudget": "Atur anggaran"
+    }
+  }
+}

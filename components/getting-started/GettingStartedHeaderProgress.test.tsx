@@ -114,7 +114,7 @@ describe("GettingStartedHeaderProgress", () => {
     ).toHaveAttribute("stroke-dasharray", "50.3 50.3");
   });
 
-  it("keeps user-visible copy free of U+2014", () => {
+  it("keeps user-visible copy free of U+2014 and middle-dot separators", () => {
     const progress = resolveSetupProgress(context({ keywordCount: 2 }));
     const { container } = render(
       <GettingStartedHeaderProgress
@@ -124,5 +124,6 @@ describe("GettingStartedHeaderProgress", () => {
       />,
     );
     expect(container.textContent).not.toContain("\u2014");
+    expect(container.textContent).not.toContain("\u00b7");
   });
 });

@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Ressurss",
+    "projects": "projektid",
+    "scheduledKeywords": "ajastatud märksõnad",
+    "scheduleFrequencies": "ajakava sagedus",
+    "trackedPrompts": "jälgitavad promptid",
+    "promptSchedules": "promptide ajakava sagedus",
+    "competitorsPerProject": "konkurendid projekti kohta",
+    "alertRulesAndWebhooks": "märguannete reeglid ja webhookid",
+    "usage": "Kasutatud {used} / {limit}. Taotletud: {requested}.",
+    "crawlPagesPerCrawl": "lehti roomamise kohta",
+    "concurrentCrawls": "samaaegsed roomamised",
+    "teamMembers": "meeskonnaliikmed"
+  }
+}

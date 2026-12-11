@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Run",
+      "runsSections": "Bagian Run",
+      "schedules": "Jadwal"
+    },
+    "filters": {
+      "active": "Aktif",
+      "all": "Semua",
+      "allSources": "Semua sumber",
+      "allStatuses": "Semua status",
+      "finished": "Selesai",
+      "needsAttention": "Perlu perhatian",
+      "rankChecks": "Pengecekan peringkat",
+      "runSource": "Sumber run",
+      "runStatus": "Status run",
+      "searchConsole": "Search Console",
+      "source": "Sumber:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Tinjau riwayat run atau pilih status lain untuk menemukan run yang sudah selesai.",
+      "activeTitle": "Tidak ada run berjalan",
+      "clearFilters": "Hapus filter",
+      "filteredDescription": "Ubah atau hapus filternya untuk melihat run lain.",
+      "filteredTitle": "Tidak ada run yang cocok",
+      "historyDescription": "Pengecekan peringkat, run Prompt Tracker, dan impor Search Console akan muncul di sini.",
+      "historyTitle": "Belum ada run",
+      "loadError": "Run tidak bisa dimuat",
+      "manageSchedules": "Kelola jadwal",
+      "nextPage": "Halaman berikutnya",
+      "openSearchConsole": "Buka Search Console",
+      "plannedDescription": "Pengecekan peringkat terjadwal muncul di sini sebelum dimulai.",
+      "plannedSearchConsoleDescription": "Impor Search Console tidak memiliki jadwal.",
+      "plannedSearchConsoleTitle": "Tidak ada run Search Console mendatang",
+      "plannedTitle": "Tidak ada run mendatang",
+      "returnToFirstPage": "Kembali ke halaman pertama",
+      "runCount": "{count, plural, other {# run}}",
+      "runs": "Run",
+      "searchConsoleDescription": "Impor data Search Console agar riwayat run-nya tetap ada di sini.",
+      "searchConsoleTitle": "Belum ada run Search Console",
+      "staleDescription": "Kursor tidak lagi cocok dengan filter ini. Kembali ke halaman pertama untuk melanjutkan.",
+      "staleTitle": "Halaman Run ini sudah kedaluwarsa",
+      "tryAgainDescription": "Coba lagi. Jika masalah berlanjut, kembali ke halaman pertama.",
+      "upcomingRuns": "Run mendatang",
+      "viewHistory": "Lihat riwayat run"
+    },
+    "table": {
+      "actions": "Tindakan",
+      "actual": "aktual",
+      "cost": "Biaya",
+      "finalizedDays": "Hari difinalisasi",
+      "notAvailable": "Tidak tersedia",
+      "notStarted": "Belum dimulai",
+      "operation": "Tugas",
+      "plannedUpdateFailed": "Run yang direncanakan tidak bisa diperbarui. Coba lagi.",
+      "progress": "Progres",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Run proyek",
+      "rankCheck": "Pengecekan peringkat",
+      "rankCheckApi": "Pengecekan peringkat API",
+      "rankCheckManual": "Pengecekan peringkat manual",
+      "rankCheckRetry": "Pengecekan peringkat ulang",
+      "rankCheckScheduled": "Pengecekan peringkat terjadwal",
+      "scope": "Cakupan",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Impor Search Console",
+      "started": "Dimulai",
+      "status": "Status",
+      "statusLegend": "Arti status",
+      "submitted": "Dikirim",
+      "targets": "Target",
+      "type": "Tipe",
+      "unit": "Satuan",
+      "updatingPlannedRun": "Memperbarui run terencana",
+      "keywordCount": "{count, plural, other {# keyword}}",
+      "reviewIssue": "Tinjau masalah",
+      "reviewUsage": "Tinjau anggaran dan penggunaan",
+      "usageUnconfirmed": "Penggunaan perlu konfirmasi",
+      "connectProvider": "Hubungkan provider yang mendukung",
+      "providerUnavailable": "Provider tidak tersedia",
+      "workerUnavailable": "Worker tidak tersedia",
+      "marketPaused": "Market dijeda",
+      "noActiveKeywords": "Tidak ada keyword aktif",
+      "reviewBlocker": "Tinjau penyebab run ini diblokir",
+      "targetProgress": "{completed, number} / {total, plural, other {# target}}",
+      "dayProgress": "{completed, number} / {total, plural, other {# hari difinalisasi}}",
+      "aiTrackingRun": "Pengukuran Prompt Tracker",
+      "sampleCount": "Sampel: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, other {# sampel}}",
+      "costUnknown": "Biaya belum dikonfirmasi",
+      "knownCost": "Biaya diketahui {cost} + belum dikonfirmasi",
+      "actualCost": "Biaya {cost}",
+      "planRequired": "Diblokir: perlu paket",
+      "verifyProvider": "Diblokir: verifikasi provider",
+      "blockReason": "Diblokir: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Tindakan untuk {title}",
+      "deleteRun": "Hapus run",
+      "plannedUpdateFailed": "Run yang direncanakan tidak bisa diperbarui. Coba lagi.",
+      "runNow": "Jalankan sekarang",
+      "skipOnce": "Lewati sekali",
+      "viewDetails": "Lihat detail"
+    },
+    "timeline": {
+      "all": "Semua",
+      "active": "Sedang berjalan",
+      "upcoming": "Menunggu dimulai",
+      "history": "Riwayat",
+      "sections": "Linimasa run",
+      "activeHint": "Paling awal dimulai",
+      "upcomingHint": "Paling awal dulu.",
+      "historyHint": "Paling baru selesai dulu",
+      "noActiveKeywords": "Tidak ada keyword aktif",
+      "when": "Kapan",
+      "finishedAt": "Selesai",
+      "plannedFor": "Direncanakan pada",
+      "retryFrom": "Dicoba ulang mulai",
+      "readyFrom": "Siap mulai",
+      "parallelWorkers": "Worker bisa berjalan paralel.",
+      "oldestFirst": "Terlama dulu",
+      "newestFirst": "Terbaru dulu",
+      "waiting": "Menunggu dimulai",
+      "waitingHint": "Run yang menunggu. Tanggal ditampilkan sesuai catatan.",
+      "due": "Waktu mulai terlewat",
+      "dueHint": "Run yang menunggu dengan waktu mulai atau jadwal coba ulang yang sudah terlewat.",
+      "later": "Terjadwal nanti",
+      "laterHint": "Menunggu waktu terjadwal di masa mendatang.",
+      "pastFailuresHint": "Run sebelumnya yang berakhir dengan masalah. Ini bukan run yang sedang menunggu saat ini.",
+      "attention": "Perlu perhatian",
+      "pastScheduled": "Waktu terjadwal terlewat",
+      "pastScheduledDays": "Belum dimulai · {count, plural, other {# hari melewati waktu terjadwal}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Direncanakan",
+        "description": "Pengukuran AI menunggu untuk dimulai."
+      },
+      "running": {
+        "label": "Berjalan",
+        "description": "Sampel pengukuran AI sedang diproses."
+      },
+      "completed": {
+        "label": "Selesai",
+        "description": "Pengukuran AI selesai."
+      },
+      "partial": {
+        "label": "Sebagian",
+        "description": "Hanya sebagian pengukuran AI yang berhasil diselesaikan."
+      },
+      "blocked": {
+        "label": "Diblokir",
+        "description": "Pengukuran AI tidak bisa dilanjutkan."
+      },
+      "failed": {
+        "label": "Gagal",
+        "description": "Pengukuran AI gagal."
+      },
+      "cancelled": {
+        "label": "Dibatalkan",
+        "description": "Pengukuran AI dibatalkan."
+      },
+      "skipped": {
+        "label": "Dilewati",
+        "description": "Pengukuran AI dilewati. Tinjau alasannya."
+      },
+      "cost_limit_exceeded": {
+        "label": "Batas biaya terlampaui",
+        "description": "Pengukuran AI dilewati karena batas biayanya terlampaui."
+      },
+      "status_unavailable": {
+        "label": "Status tidak tersedia",
+        "description": "Status pengukuran AI tidak bisa diidentifikasi."
+      }
+    },
+    "aiResults": {
+      "title": "Hasil Prompt Tracker",
+      "back": "Kembali ke Run",
+      "next": "Sampel berikutnya",
+      "empty": "Tidak ada sampel yang disimpan untuk run ini.",
+      "answer": "Jawaban tersimpan",
+      "citations": "Halaman yang disitasi",
+      "observed": "Diamati pada",
+      "model": "Model",
+      "measurement": "Pengukuran",
+      "measurements": {
+        "answer_present": "Jawaban tersedia",
+        "aio_not_present": "AI Overview tidak ada",
+        "partial": "Hasil sebagian",
+        "unavailable": "Tidak tersedia",
+        "failed": "Gagal",
+        "unknown": "Tidak diketahui"
+      }
+    },
+    "summary": {
+      "title": "Ringkasan pengecekan",
+      "withdrawn": "Ringkasan ini telah ditarik.",
+      "down": "Turun",
+      "up": "Naik",
+      "failed": "Gagal",
+      "under_review": "Sedang ditinjau",
+      "quiet": "Tidak berubah / baru",
+      "unavailable": "Pengecekan tidak tersedia",
+      "openRuns": "Buka di halaman Run",
+      "thresholds": "Top {topN}; pergeseran {positionMove}+ posisi",
+      "version": "Versi ringkasan {version}",
+      "keyword": "Keyword",
+      "market": "Market",
+      "positions": "Sebelumnya → sekarang",
+      "incident": "{count, plural, other {# insiden terkait}}",
+      "run": "Run {run}",
+      "classification": "Klasifikasi saat dibaca: {classification}",
+      "noResult": "Tidak ada hasil"
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "การดำเนินการ",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: เพิ่มคีย์เวิร์ด",
+        "exportKeywords": "Rank Tracker: ส่งออกคีย์เวิร์ด",
+        "importCsv": "Rank Tracker: นำเข้า CSV",
+        "signOut": "ออกจากระบบ",
+        "toggleTheme": "สลับธีม",
+        "newProject": "New project"
+      },
+      "close": "ปิด",
+      "closeAriaLabel": "ปิดพาเลตคำสั่ง",
+      "dialogAriaLabel": "พาเลตคำสั่ง",
+      "groups": {
+        "keywords": "คีย์เวิร์ด",
+        "markets": "ตลาดเป้าหมาย",
+        "navigate": "ไปที่",
+        "onThisPage": "ในหน้านี้",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "บัญชี",
+        "downloadFile": "ดาวน์โหลดไฟล์",
+        "goTo": "ไปที่",
+        "keyword": "คีย์เวิร์ด",
+        "market": "ตลาดเป้าหมาย",
+        "newKeyword": "คีย์เวิร์ดใหม่",
+        "theme": "ธีม",
+        "uploadFile": "อัปโหลดไฟล์",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} ใน {market}",
+      "navigation": {
+        "docs": "เอกสารและการโฮสต์เอง"
+      },
+      "noMatches": "ไม่พบรายการที่ตรงกัน",
+      "open": "เปิด",
+      "placeholder": "ค้นหาคีย์เวิร์ด มุมมอง และการดำเนินการ...",
+      "search": "ค้นหา",
+      "searchTooltip": "ค้นหา ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "ย่อแถบด้านข้าง",
+      "expandSidebar": "ขยายแถบด้านข้าง",
+      "badges": {
+        "experimental": "ทดลอง",
+        "new": "ใหม่"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "ติดตามอันดับ วิจัยคีย์เวิร์ด และวิเคราะห์เว็บไซต์ แบ็กลิงก์ รวมถึงความสมบูรณ์ของเว็บไซต์"
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "ติดตามการมองเห็นแบรนด์ในคำตอบจาก AI"
+        },
+        "reports": {
+          "label": "ข้อมูลและรายงาน",
+          "tag": "ข้อมูล",
+          "tooltip": "ตรวจสอบข้อมูลการค้นหาที่เชื่อมต่อและรายงานที่บันทึกไว้"
+        },
+        "project": {
+          "label": "โปรเจกต์",
+          "tag": "โปรเจกต์",
+          "tooltip": "การกำหนดค่าโปรเจกต์และการดำเนินการที่ใช้ร่วมกัน"
+        }
+      },
+      "items": {
+        "alerts": "การเตือน",
+        "backlinks": "Backlinks",
+        "competitors": "คู่แข่ง",
+        "dashboard": "แดชบอร์ด",
+        "domainOverview": "Domain Overview",
+        "install": "ติดตั้ง",
+        "integrations": "ผู้ให้บริการ",
+        "keywordResearch": "การวิจัยคีย์เวิร์ด",
+        "markets": "ตลาดเป้าหมาย",
+        "rankTracker": "Rank Tracker",
+        "runs": "รอบการตรวจสอบ",
+        "schedules": "กำหนดเวลา",
+        "usage": "การใช้งาน",
+        "pages": "หน้าเว็บ",
+        "searchConsole": "Search Console",
+        "annotations": "คำอธิบายประกอบ",
+        "settings": "การตั้งค่า",
+        "aiVisibility": "การมองเห็นแบรนด์",
+        "promptResearch": "การวิจัยพรอมต์",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "บริบทของโปรเจกต์",
+        "agentReports": "รายงาน",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai search",
+          "promptTracker": "ติดตามพรอมต์",
+          "promptResearch": "วิจัยพรอมต์",
+          "brandVisibility": "การมองเห็นแบรนด์"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt playground",
+          "compareModels": "เปรียบเทียบโมเดล",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "รายงานเอเจนต์"
+        }
+      },
+      "menu": "เมนู"
+    },
+    "notifications": {
+      "empty": "ไม่มีการแจ้งเตือน",
+      "markAllRead": "ทำเครื่องหมายทั้งหมดว่าอ่านแล้ว",
+      "markReadError": "ทำเครื่องหมายการแจ้งเตือนว่าอ่านแล้วไม่ได้ ลองอีกครั้ง",
+      "title": "การแจ้งเตือน",
+      "incident": {
+        "title": "การตรวจสอบหลักฐานของผู้ให้บริการ",
+        "resolved": "การตรวจสอบหลักฐานของผู้ให้บริการเสร็จสิ้นแล้ว",
+        "noRepeat": "เราไม่ได้ทำการตรวจสอบเหล่านี้ซ้ำโดยอัตโนมัติ",
+        "counts": "{results}, {costs}",
+        "resultUnderReviewCount": "{count, plural, other {# ผลลัพธ์ที่กำลังตรวจสอบ}}",
+        "resultRecoveredCount": "{count, plural, other {# ผลลัพธ์ที่กู้คืนแล้ว}}",
+        "resultPartialCount": "{count, plural, other {# ผลลัพธ์ที่ไม่ครบถ้วน}}",
+        "resultProviderErrorCount": "{count, plural, other {# ข้อผิดพลาดจากผู้ให้บริการ}}",
+        "resultMissingCount": "{count, plural, other {# ผลลัพธ์ที่ขาดหายไป}}",
+        "costMeasuredCount": "{count, plural, other {วัดค่าใช้จ่ายของการตรวจสอบ # รายการแล้ว}}",
+        "costUnknownCount": "{count, plural, other {ไม่ทราบค่าใช้จ่ายของการตรวจสอบ # รายการ}}",
+        "costUnderReviewCount": "{count, plural, other {กำลังตรวจสอบค่าใช้จ่ายของการตรวจสอบ # รายการ}}",
+        "costConflictCount": "{count, plural, other {ค่าใช้จ่ายของการตรวจสอบ # รายการขัดแย้งกัน}}"
+      },
+      "summary": {
+        "manualTitle": "สรุปการตรวจสอบด้วยตนเอง",
+        "scheduledTitle": "การตรวจสอบตามกำหนดเวลา: {window} UTC",
+        "down": "{count, plural, other {ลดลง #}}",
+        "up": "{count, plural, other {เพิ่มขึ้น #}}",
+        "failed": "{count, plural, other {ล้มเหลว #}}",
+        "under_review": "{count, plural, other {กำลังตรวจสอบ #}}",
+        "unchanged": "{count, plural, other {ไม่เปลี่ยนแปลง #}}",
+        "new": "{count, plural, other {ใหม่ #}}",
+        "linkedIncidents": "{count, plural, other {# เหตุการณ์ที่เชื่อมโยง}}",
+        "clientScheduledTitle": "การตรวจสอบตามกำหนดเวลา: {window} ({timeZone})",
+        "viewRuns": "ดูรอบการตรวจสอบ",
+        "viewIncident": "ดูเหตุการณ์"
+      },
+      "openIncidents": "เหตุการณ์ที่ยังไม่ปิด",
+      "allNotifications": "การแจ้งเตือนทั้งหมด",
+      "filterError": "โหลดเหตุการณ์ที่ยังไม่ปิดไม่ได้",
+      "allTab": "ทั้งหมด",
+      "incidentsTab": "เหตุการณ์",
+      "accountBlock": {
+        "title": "การเชื่อมต่อ {provider} หยุดชั่วคราว",
+        "body": "ตรวจสอบบัญชีผู้ให้บริการในหน้าผู้ให้บริการ กำหนดเวลาเดิมของคุณบันทึกไว้แล้ว",
+        "resolvedTitle": "ยืนยันบัญชี {provider} แล้ว",
+        "resolvedBody": "การตรวจสอบในอนาคตสามารถใช้การเชื่อมต่อนี้ได้ หากไม่มีการระงับทางบัญชีค้างอยู่ การตรวจสอบที่ข้ามไปจะไม่ถูกทำซ้ำโดยอัตโนมัติ",
+        "billing": "ตรวจสอบการชำระเงินหรือโควตาคงเหลือของบัญชีผู้ให้บริการในหน้าผู้ให้บริการ",
+        "credentials": "ขอให้เจ้าของโปรเจกต์อัปเดตข้อมูลรับรองของผู้ให้บริการในหน้าผู้ให้บริการ",
+        "restricted": "ตรวจสอบสิทธิ์ของบัญชีผู้ให้บริการในหน้าผู้ให้บริการ"
+      }
+    },
+    "operations": {
+      "actionError": "อัปเดตการดำเนินการนี้ไม่ได้ รีเฟรชแล้วลองอีกครั้ง",
+      "activity": "กิจกรรม",
+      "closeActivity": "ปิดกิจกรรม",
+      "gsc": {
+        "states": {
+          "completed": "เสร็จสมบูรณ์",
+          "delayed": "ล่าช้า",
+          "failed": "ล้มเหลว",
+          "importing": "กำลังนำเข้า",
+          "paused": "หยุดชั่วคราว",
+          "queued": "อยู่ในคิว",
+          "reconnectRequired": "ต้องเชื่อมต่อใหม่",
+          "statusUnavailable": "ไม่พร้อมแสดงสถานะ",
+          "waitingForData": "กำลังรอข้อมูล",
+          "waitingForGoogle": "กำลังรอ Google"
+        },
+        "title": "การนำเข้า Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "ค่าใช้จ่ายของผู้ให้บริการที่รายงานในเดือนนี้ (UTC): {spent} ขีดจำกัดงบประมาณรายเดือนของโปรเจกต์: {cap} ตรวจสอบการใช้งานเพื่อดูขีดจำกัดปัจจุบันและรายการบัญชีที่ยังไม่สรุปยอด",
+          "budgetWithoutAmounts": "ต้องตรวจสอบการใช้งาน ตรวจสอบงบประมาณและรายการบัญชีที่ยังไม่สรุปยอดก่อนลองอีกครั้ง",
+          "keywordArchived": "คีย์เวิร์ดนี้ถูกเก็บถาวรก่อนเริ่มการตรวจสอบ จึงหยุดก่อนที่จะมีค่าใช้จ่าย",
+          "marketInactive": "ตลาดเป้าหมายของคีย์เวิร์ดนี้หยุดชั่วคราว จึงหยุดการตรวจสอบก่อนที่จะมีค่าใช้จ่าย",
+          "noProvider": "ตรวจสอบแหล่งข้อมูลที่เลือกในหน้าผู้ให้บริการเพื่อเริ่มรอบการตรวจสอบนี้",
+          "providerUnavailable": "ตอนนี้เข้าถึงผู้ให้บริการไม่ได้ รอบการตรวจสอบจะเริ่มเองเมื่อเชื่อมต่อได้อีกครั้ง",
+          "waiting": "รอบการตรวจสอบนี้กำลังรอเริ่มต้น และจะดำเนินการต่ออัตโนมัติเมื่อทำได้",
+          "workerCloud": "ตอนนี้เข้าถึงเวิร์กเกอร์เบื้องหลังไม่ได้ รอบการตรวจสอบจะเริ่มเองเมื่อเชื่อมต่อได้อีกครั้ง",
+          "workerSelfHost": "เวิร์กเกอร์เบื้องหลังไม่ได้ทำงานอยู่ รีสตาร์ตแล้วรอบการตรวจสอบจะเริ่มเอง"
+        },
+        "keywordCount": "{count, plural, other {# คีย์เวิร์ด}}",
+        "scope": "{keywords} จาก{selection}",
+        "selectionKinds": {
+          "all": "คีย์เวิร์ดที่ติดตามทั้งหมด",
+          "filter": "ตัวกรอง",
+          "legacy_schedule": "กำหนดเวลา",
+          "rerun": "การเลือกสำหรับรันซ้ำ",
+          "retry_failed": "เป้าหมายที่ล้มเหลว",
+          "scheduled_due": "รายการในกำหนดเวลาที่ถึงรอบ",
+          "selected": "คีย์เวิร์ดที่เลือก",
+          "single": "คีย์เวิร์ดเดียว"
+        },
+        "targetUnit": "{count, plural, other {เป้าหมาย}}",
+        "titles": {
+          "api": "รอบการตรวจสอบผ่าน API",
+          "manual": "รอบการตรวจสอบด้วยตนเอง",
+          "retry": "รอบการตรวจสอบที่ลองซ้ำ",
+          "scheduled": "รอบการตรวจสอบตามกำหนดเวลา"
+        }
+      },
+      "emptyDescription": "ไม่มีการตรวจสอบอันดับหรือการนำเข้าที่กำลังทำงาน การตรวจสอบอันดับที่เสร็จแล้วเก็บบันทึกไว้ในหน้ารอบการตรวจสอบ และการนำเข้าอยู่ใน Search Console",
+      "emptyTitle": "ไม่มีรายการที่กำลังทำงาน",
+      "pillAria": "{count, plural, =0 {ไม่มีการดำเนินการ} other {การดำเนินการที่{state} # รายการ เปิดกิจกรรม}}",
+      "pillTitle": "{count, plural, =0 {ไม่มีการดำเนินการ} other {# การดำเนินการที่{state}}}",
+      "runs": "รอบการตรวจสอบ",
+      "stale": "การอัปเดตแบบเรียลไทม์ไม่พร้อมใช้งาน กำลังแสดงการดำเนินการล่าสุดที่มีข้อมูล",
+      "states": {
+        "blocked": "ถูกบล็อก",
+        "failed": "ล้มเหลว",
+        "running": "กำลังทำงาน",
+        "waiting": "กำลังรอ"
+      },
+      "viewAll": "ดูรอบการตรวจสอบทั้งหมด",
+      "recent": {
+        "title": "รอบการตรวจสอบล่าสุด",
+        "pill": "ล่าสุด",
+        "dismiss": "ปิด",
+        "counts": "{completed, plural, other {เสร็จสมบูรณ์ #}} · {up, plural, other {เพิ่มขึ้น #}} · {down, plural, other {ลดลง #}} · {failed, plural, other {ล้มเหลว #}}",
+        "underReview": "กำลังตรวจสอบ {count, number}",
+        "incident": "ดูเหตุการณ์",
+        "outcomes": {
+          "succeeded": "เสร็จสมบูรณ์",
+          "partial": "เสร็จสมบูรณ์บางส่วน",
+          "failed": "ล้มเหลว",
+          "deferred": "เลื่อนออกไป",
+          "unconfirmed": "ยังไม่ยืนยัน"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "ทดลองใช้",
+      "trialDaysShort": "{days, plural, other {ทดลองใช้ · # วัน}}",
+      "trialDays": "{days, plural, other {ทดลองใช้ · เหลือ # วัน}}",
+      "free": "Free",
+      "freeTitle": "แพ็กเกจ Free ระบบบันทึกการตั้งค่าของคุณไว้และจะไม่มีการตรวจสอบทำงาน เปิดใช้แพ็กเกจแบบชำระเงินเพื่อเริ่มการตรวจสอบ"
+    },
+    "userMenu": {
+      "accountMenu": "เมนูบัญชี",
+      "accountSettings": "การตั้งค่าบัญชี",
+      "discord": "Discord",
+      "docs": "เอกสารและการโฮสต์เอง",
+      "feedback": "ส่งความคิดเห็น",
+      "homepage": "หน้าแรก",
+      "github": "GitHub",
+      "roleInProject": "{role} ใน {project}",
+      "roles": {
+        "admin": "ผู้ดูแล",
+        "auditor": "ผู้ตรวจสอบ",
+        "member": "สมาชิก",
+        "owner": "เจ้าของ",
+        "viewer": "ผู้ดู"
+      },
+      "signOut": "ออกจากระบบ",
+      "signOutError": "ออกจากระบบไม่ได้ ลองอีกครั้ง",
+      "fallbackName": "บัญชีของคุณ",
+      "opensInNewTab": "{label} (เปิดในแท็บใหม่)",
+      "activity": "กิจกรรมและเหรียญตรา"
+    },
+    "market": {
+      "add": "เพิ่มตลาดเป้าหมาย",
+      "all": "ตลาดเป้าหมายที่ใช้งานอยู่ทั้งหมด",
+      "count": "{count, plural, =0 {ว่าง} other {# คีย์เวิร์ด}}",
+      "dialog": "สลับตลาดเป้าหมาย",
+      "empty": "เพิ่มตลาดเป้าหมายแรกของคุณเพื่อเลือกว่าจะติดตามคีย์เวิร์ดที่ใดและในภาษาใด",
+      "find": "ค้นหาตลาดเป้าหมาย",
+      "findPlaceholder": "ค้นหาตลาดเป้าหมาย...",
+      "list": "ตลาดเป้าหมาย",
+      "noMatches": "ไม่พบตลาดเป้าหมายที่ตรงกัน",
+      "noMarkets": "ไม่มีตลาดเป้าหมาย",
+      "paused": "หยุดชั่วคราว"
+    },
+    "header": {
+      "toolbar": "ตัวควบคุมส่วนหัว",
+      "changeContext": "เปลี่ยนบริบท",
+      "copyRunId": "คัดลอก ID ของรอบการตรวจสอบ",
+      "gettingStartedProgress": "เริ่มต้นใช้งาน เสร็จแล้ว {settled} จาก {total, plural, other {# ขั้นตอน}}",
+      "noMarkets": "ไม่มีตลาดเป้าหมาย",
+      "subtitles": {
+        "account": "จัดการผู้ใช้ bisibility ของคุณ แยกจากการตั้งค่าโปรเจกต์",
+        "alerts": "รับการแจ้งเตือนเมื่ออันดับเปลี่ยน",
+        "audit": "ตรวจสอบการเปลี่ยนแปลงของโปรเจกต์และเหตุการณ์ด้านความปลอดภัย",
+        "backlinks": "ดูว่าใครลิงก์ไปยังเว็บไซต์ มีอะไรเปลี่ยนไป และค่าใช้จ่ายก่อนรันทุกครั้ง",
+        "competitors": "เปรียบเทียบคู่แข่งบนคีย์เวิร์ดที่คุณติดตาม",
+        "docs": "ติดตั้ง กำหนดค่า และโฮสต์ bisibility เอง",
+        "domainOverview": "วิเคราะห์การมองเห็นแบบออร์แกนิกโดยประมาณของโดเมนใดก็ได้",
+        "gettingStartedComplete": "เสร็จแล้ว ทุกอย่างด้านล่างเป็นตัวเลือกเสริม",
+        "gettingStartedIncomplete": "สี่ขั้นตอนสู่อันดับแรกของคุณ",
+        "integrations": "เชื่อมต่อผู้ให้บริการข้อมูลและแหล่งข้อมูลวิเคราะห์",
+        "install": "ให้เอเจนต์ AI ตัวแก้ไขโค้ด หรือสคริปต์ของคุณใช้ข้อมูลเดียวกับที่คุณเห็นที่นี่",
+        "importFromAnotherInstance": "ย้ายข้อมูลเข้าโปรเจกต์นี้ด้วยโทเคนการย้ายแบบใช้ครั้งเดียว",
+        "instanceAdministration": "การเติบโต การใช้งาน และการดูแลบัญชี",
+        "instanceAdministrationAudit": "กิจกรรมและผลลัพธ์ของผู้ดูแลอินสแตนซ์",
+        "instanceAdministrationOverview": "สถานะของเวิร์กเกอร์และข้อมูลวินิจฉัยสำหรับผู้ดูแลระบบ",
+        "keywordResearch": "ค้นหาวลีที่ควรติดตาม พร้อมเห็นค่าใช้จ่ายก่อนค้นหาทุกครั้ง",
+        "markets": "จัดการตำแหน่งที่ตั้ง ค่าเริ่มต้นของคีย์เวิร์ด และสถานะการใช้งานของตลาดเป้าหมาย",
+        "preferences": "ธีมและค่าเริ่มต้นส่วนตัว",
+        "runs": "การตรวจสอบอันดับ Prompt Tracker และการนำเข้า Search Console ของโปรเจกต์นี้",
+        "pages": "URL ทั้งหมดที่พบในโปรเจกต์ แสดงแถวละ 1 URL",
+        "searchConsole": "สิ่งที่ Google รายงาน สิ่งที่ไม่ได้เปิดเผย และสิ่งที่คุณเก็บไว้",
+        "security": "รหัสผ่าน เซสชัน และการปกป้องบัญชี",
+        "timeline": "บันทึกของคุณ รวมถึงการอัปเดตของ Google การดีพลอย เนื้อหา และการเปลี่ยนแปลงไซต์แมป",
+        "annotations": "บันทึกของคุณ รวมถึงการอัปเดตของ Google การดีพลอย เนื้อหา และการเปลี่ยนแปลงไซต์แมป",
+        "aiVisibility": "การกล่าวถึงและการอ้างอิงแบรนด์จากผลการตรวจสอบที่ผู้ให้บริการมีให้",
+        "promptResearch": "ค้นหาคำถามในชุดข้อมูลที่ผู้คนถาม AI เกี่ยวกับตลาดของคุณ และไซต์ที่คำตอบอ้างอิง",
+        "promptExplorer": "หนึ่งคำถาม หลายโมเดล เปรียบเทียบว่าแต่ละโมเดลกล่าวถึงใครและอ้างอิงหน้าใด",
+        "siteAudit": "Crawl เว็บไซต์ของโปรเจกต์และตรวจสอบปัญหาตาม URL",
+        "projectContext": "ธุรกิจ กลุ่มเป้าหมาย ผลิตภัณฑ์ และเป้าหมายสำหรับเอเจนต์ของคุณ",
+        "agentReports": "การวิเคราะห์ที่บันทึกไว้และแชร์กับสมาชิกของโปรเจกต์นี้",
+        "aiTracking": "ติดตามคำตอบจาก AI การกล่าวถึงแบรนด์ และแหล่งที่อ้างอิงตลอดช่วงเวลา"
+      },
+      "titles": {
+        "account": "การตั้งค่าบัญชี",
+        "alerts": "การเตือน",
+        "audit": "บันทึกการตรวจสอบ",
+        "backlinks": "Backlinks",
+        "competitors": "คู่แข่ง",
+        "dashboard": "แดชบอร์ด",
+        "docs": "เอกสาร",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "เริ่มต้นใช้งาน",
+        "integrations": "ผู้ให้บริการ",
+        "install": "ติดตั้ง",
+        "importFromAnotherInstance": "นำเข้าจากอินสแตนซ์อื่น",
+        "instanceAdministration": "การดูแลอินสแตนซ์",
+        "keywordDetails": "รายละเอียดคีย์เวิร์ด",
+        "keywordResearch": "การวิจัยคีย์เวิร์ด",
+        "markets": "ตลาดเป้าหมาย",
+        "overview": "ภาพรวม",
+        "preferences": "การกำหนดค่าส่วนตัว",
+        "rankTracker": "Rank Tracker",
+        "run": "รอบการตรวจสอบ",
+        "runs": "รอบการตรวจสอบ",
+        "schedules": "กำหนดเวลา",
+        "usage": "การใช้งาน",
+        "pages": "หน้าเว็บ",
+        "searchConsole": "Search Console",
+        "security": "ความปลอดภัย",
+        "settings": "การตั้งค่า",
+        "timeline": "คำอธิบายประกอบ",
+        "annotations": "คำอธิบายประกอบ",
+        "aiVisibility": "การมองเห็นแบรนด์",
+        "promptResearch": "การวิจัยพรอมต์",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "บริบทของโปรเจกต์",
+        "agentReports": "รายงาน",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "ผู้ดูแลอินสแตนซ์",
+        "manualMode": "ผู้ดูแลอินสแตนซ์ · โหมดแมนนวล",
+        "schemaDrift": "ผู้ดูแลอินสแตนซ์ · สคีมาไม่ตรงกัน",
+        "workerDifferentQueues": "ผู้ดูแลอินสแตนซ์ · เวิร์กเกอร์อยู่คนละคิว",
+        "workerDown": "ผู้ดูแลอินสแตนซ์ · เวิร์กเกอร์หยุดทำงาน",
+        "workerStatusUnknown": "ผู้ดูแลอินสแตนซ์ · ไม่ทราบสถานะเวิร์กเกอร์"
+      },
+      "privacyChoices": "ตัวเลือกความเป็นส่วนตัว"
+    },
+    "workspace": {
+      "create": "สร้างโปรเจกต์",
+      "createDescription": "ทำงานร่วมกับผู้อื่นในโปรเจกต์ใหม่",
+      "empty": "โปรเจกต์ที่คุณสร้างและเข้าร่วมจะแสดงที่นี่เพื่อสลับบริบทได้อย่างรวดเร็ว",
+      "find": "ค้นหาโปรเจกต์",
+      "findPlaceholder": "ค้นหาโปรเจกต์...",
+      "newProject": "โปรเจกต์ใหม่",
+      "noData": "อยู่ในคิว {count, number} รายการ - ไม่มีข้อมูล",
+      "project": "โปรเจกต์",
+      "projects": "โปรเจกต์",
+      "sample": "ตัวอย่าง",
+      "switch": "สลับโปรเจกต์",
+      "keywordCount": "{count, plural, =0 {# คีย์เวิร์ด} other {# คีย์เวิร์ด}}",
+      "defaultProject": {
+        "error": "อัปเดตโปรเจกต์เริ่มต้นของคุณไม่ได้ ลองอีกครั้ง",
+        "isDefault": "โปรเจกต์เริ่มต้น",
+        "isDefaultDescription": "เลือกเพื่อเลิกเปิดโปรเจกต์นี้เป็นอันดับแรก",
+        "label": "โปรเจกต์เริ่มต้น: {name}",
+        "makeDefault": "ตั้งเป็นโปรเจกต์เริ่มต้น",
+        "makeDefaultDescription": "เปิดเป็นอันดับแรกเมื่อคุณเข้าสู่ระบบ"
+      },
+      "limitReached": "ถึงขีดจำกัด {limit, plural, other {# โปรเจกต์}} แล้ว",
+      "limitHelp": "บัญชีของคุณเป็นเจ้าของได้สูงสุด {limit, plural, other {# โปรเจกต์}} คลิกเพื่อติดต่อฝ่ายสนับสนุนและขอเพิ่มขีดจำกัด หรือลบโปรเจกต์ที่คุณไม่ต้องการแล้ว",
+      "limitSupportMessage": "สวัสดี ฉันต้องการขอเพิ่มขีดจำกัดโปรเจกต์ บัญชีของฉันเป็นเจ้าของได้สูงสุด {limit, plural, other {# โปรเจกต์}}",
+      "allProjects": "โปรเจกต์ทั้งหมด"
+    },
+    "writeMode": {
+      "migrationSettings": "การตั้งค่าการย้ายข้อมูล",
+      "reasons": {
+        "migrated": "ย้ายโปรเจกต์แล้วและปิดใช้งาน",
+        "migrationHold": "อ่านได้อย่างเดียวระหว่างการระงับแก้ไขเพื่อย้ายข้อมูล"
+      },
+      "migrated": {
+        "detail": "โปรเจกต์นี้ย้ายไปยังอินสแตนซ์ bisibility อื่นแล้ว การเขียนข้อมูลและการตรวจสอบอันดับจะปิดอยู่จนกว่าคุณจะเปิดใช้งานอีกครั้งในการตั้งค่า",
+        "title": "ย้ายโปรเจกต์แล้ว - ปิดใช้งานในอินสแตนซ์นี้"
+      },
+      "migrationHold": {
+        "detail": "ยังอ่านข้อมูลได้ แต่การเขียนข้อมูล การนำเข้า การเปลี่ยนผู้ให้บริการ และการเริ่มตรวจสอบอันดับจะถูกหยุดชั่วคราว ยกเลิกการย้ายข้อมูลในการตั้งค่าเพื่อกลับมาแก้ไขข้อมูลได้ ส่วน \"ขั้นสูง\" จะแสดงเวลาที่การระงับพร้อมปลดล็อกอัตโนมัติ โดยเวิร์กเกอร์รายชั่วโมงจะปลดล็อกให้หลังจากนั้นไม่นาน",
+        "title": "โปรเจกต์อ่านได้อย่างเดียว - กำลังย้ายข้อมูล"
+      }
+    },
+    "demo": {
+      "createAccount": "สร้างบัญชีของคุณ",
+      "editableOwner": {
+        "message": "การเปลี่ยนแปลงที่คุณทำที่นี่ผู้เยี่ยมชมเดโมมองเห็นได้",
+        "title": "พื้นที่ทำงานเดโม"
+      },
+      "editableViewer": {
+        "message": "เรียกดูข้อมูลที่บันทึกไว้แบบอ่านอย่างเดียว ปิดการเปลี่ยนแปลงและการตรวจสอบใหม่"
+      },
+      "legacy": {
+        "message": "สำรวจอันดับที่บันทึกไว้ ปิดการเปลี่ยนแปลงและการตรวจสอบใหม่"
+      },
+      "readOnlyTitle": "เดโมแบบอ่านอย่างเดียว",
+      "snapshot": "สแนปชอต: {date} UTC"
+    },
+    "backup": {
+      "cancel": "ยกเลิก",
+      "duration": "ปกติใช้เวลาไม่ถึงหนึ่งนาที",
+      "errors": {
+        "keywordLimit": "แพ็กเกจนี้รวมคีย์เวิร์ดได้สูงสุด {limit, plural, other {# คีย์เวิร์ด}}",
+        "rankCheckLimit": "แพ็กเกจนี้รวมการตรวจสอบอันดับได้สูงสุด {limit, plural, other {# ครั้ง}}ต่อคีย์เวิร์ด",
+        "unsupportedHistory": "แพ็กเกจนี้มีประวัติที่ส่งออกไม่ได้"
+      },
+      "exportError": "ส่งออกแพ็กเกจนำเข้าอินสแตนซ์ไม่สำเร็จ",
+      "exporting": "กำลังส่งออก...",
+      "exportPackage": "ส่งออกแพ็กเกจ",
+      "included": "รวมอยู่",
+      "lastExport": {
+        "days": "ส่งออกล่าสุดเมื่อ {count, number} วันที่แล้ว",
+        "hours": "ส่งออกล่าสุดเมื่อ {count, number} ชั่วโมงที่แล้ว",
+        "justNow": "ส่งออกล่าสุดเมื่อสักครู่",
+        "minutes": "ส่งออกล่าสุดเมื่อ {count, number} นาทีที่แล้ว",
+        "never": "ยังไม่เคยส่งออก",
+        "yesterday": "ส่งออกล่าสุดเมื่อวาน"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "เกณฑ์ เป้าหมาย และช่องทางการส่ง",
+          "label": "กฎการเตือน"
+        },
+        "competitors": {
+          "description": "โดเมนที่ติดตามและป้ายกำกับ",
+          "label": "คู่แข่ง"
+        },
+        "keywords": {
+          "description": "ชื่อ แท็ก และ URL เป้าหมาย",
+          "label": "คีย์เวิร์ดและแท็ก"
+        },
+        "notification_preferences": {
+          "description": "ตัวเลือกการแจ้งเตือนของโปรเจกต์",
+          "label": "การกำหนดค่าการแจ้งเตือน"
+        },
+        "projects": {
+          "description": "ชื่อ โดเมน และเมทาดาทาการนำเข้า",
+          "label": "รายละเอียดโปรเจกต์"
+        },
+        "rank_checks": {
+          "description": "ทุกอันดับและ URL ที่ติดอันดับที่เก็บไว้",
+          "label": "ประวัติอันดับ"
+        },
+        "saved_views": {
+          "description": "ชื่อและการกำหนดค่าตัวกรองของโปรเจกต์",
+          "label": "มุมมองที่บันทึกไว้"
+        }
+      },
+      "subtitle": "สำเนาฉบับเต็มของ {projectName} ที่คุณกู้คืนลงในระบบที่โฮสต์เองได้",
+      "success": "ส่งออกและดาวน์โหลดแพ็กเกจแล้ว",
+      "title": "ส่งออกข้อมูลโปรเจกต์"
+    },
+    "announcements": {
+      "learnMore": "ดูเพิ่มเติม"
+    },
+    "realtime": {
+      "live": "เรียลไทม์",
+      "reconnecting": "กำลังเชื่อมต่อใหม่",
+      "connecting": "กำลังเชื่อมต่อ"
+    },
+    "activation": {
+      "action": "เปิดใช้แพ็กเกจ"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "ถูกระงับชั่วคราว"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "การดำเนินการของโปรเจกต์",
+        "runCheck": "เรียกใช้การตรวจสอบ…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "โปรเจกต์นี้ถูกระงับชั่วคราว <verify>ยืนยันความเป็นเจ้าของเว็บไซต์ของคุณ</verify> เพื่อเปิดใช้งาน",
+      "quickCheck": {
+        "title": "เรียกใช้การตรวจสอบ",
+        "description": "เลือกสิ่งที่คุณต้องการตรวจสอบสำหรับโปรเจกต์นี้",
+        "rankCheckTitle": "ตรวจสอบอันดับ",
+        "rankCheckDescription": "{count, plural, other {ตรวจสอบคีย์เวิร์ดที่ติดตามทั้งหมด # รายการ และดูค่าใช้จ่ายก่อนเริ่ม}}",
+        "rankCheckEmpty": "ยังไม่มีคีย์เวิร์ดที่ติดตาม เปิด Rank Tracker เพื่อเพิ่มคีย์เวิร์ด",
+        "siteAuditTitle": "ตรวจสอบเว็บไซต์",
+        "siteAuditDescription": "รวบรวมข้อมูลหน้าเว็บเพื่อตรวจสุขภาพทางเทคนิคและปัญหา SEO",
+        "domainOverviewTitle": "ภาพรวมโดเมน",
+        "domainOverviewDescription": "ดูทราฟฟิกออร์แกนิก คีย์เวิร์ดที่ติดอันดับ และประวัติโดเมน",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "ดู Domain Rating โดเมนอ้างอิง และโปรไฟล์ลิงก์",
+        "allKeywordsTitle": "ตรวจสอบคีย์เวิร์ดทั้งหมด ({count})",
+        "sampleProjectNotice": "โปรเจกต์ตัวอย่างไม่รองรับการตรวจสอบจริง โปรดเลือกหรือสร้างโปรเจกต์ของคุณเองเพื่อเริ่มการตรวจสอบ",
+        "paymentUnavailableError": "ขณะนี้ไม่สามารถดูราคาสำหรับการเชื่อมต่อผู้ให้บริการของโปรเจกต์นี้ได้ โปรดตรวจสอบผู้ให้บริการหรือลองอีกครั้ง",
+        "activationRequiredError": "โปรดยืนยันโดเมนของคุณหรือเปิดใช้งานแพ็กเกจก่อนเริ่มการตรวจสอบจริง",
+        "subscriptionRequiredError": "ต้องใช้แพ็กเกจแบบชำระเงินเพื่อเริ่มการตรวจสอบนี้",
+        "contextLoadError": "ไม่สามารถโหลดการตั้งค่าการเริ่มต้นได้ โปรดลองอีกครั้ง"
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

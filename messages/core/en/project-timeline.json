@@ -144,7 +144,7 @@
       "detailNote": "Manual note.",
       "detailSitemap": "From the sitemap monitor. Added and removed URLs become annotations.",
       "noteFallback": "Note",
-      "sitemapTitle": "Sitemap: {added, number} added, {removed, number} removed",
+      "sitemapTitle": "Sitemap: {added, plural, one {# added} other {# added}}, {removed, plural, one {# removed} other {# removed}}",
       "primaryConversion": "Primary conversion source changed from {from} to {to}",
       "conversionSource": {
         "none": "none",

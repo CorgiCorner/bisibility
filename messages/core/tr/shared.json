@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Maliyet incelemesi",
+      "description": "Başlamadan önce fiyatı kontrol edin.",
+      "confirm": "Başlat",
+      "cancel": "İptal",
+      "payer": "Ödeme kaynağı",
+      "byok": "Sağlayıcı hesabınız",
+      "platform": "Kredi",
+      "wallet": "Kullanılabilir: {amount}",
+      "freeUntil": "{date} tarihine kadar önbellekten ücretsiz",
+      "cacheWindow": "Sonuç {duration} boyunca ücretsiz yeniden açılabilir",
+      "changeCache": "Değiştir",
+      "refreshEstimate": "Tahmini yenile",
+      "addCredits": "Kredi ekle",
+      "loading": "Fiyat kontrol ediliyor…",
+      "unavailable": "Ödeme ayrıntıları kullanılamıyor",
+      "expired": "Bu fiyatın süresi doldu. Güncel maliyeti görmek için yenileyin.",
+      "blocked": "Bu seçenek kullanılamıyor. Başka birini seçin veya hesabınızı kontrol edin.",
+      "pending": "Ücret beklemede",
+      "unknown": "Ücret doğrulanmadı",
+      "byokRoute": "{provider} anahtarınız üzerinden",
+      "maximum": "Maksimum: {amount}",
+      "total": "Toplam",
+      "originalCharge": "Asıl sorgu:",
+      "reviewPrice": "Fiyatı incele",
+      "insufficientCredits": "Yeterli kredi yok.",
+      "refreshPrice": "Fiyatı yenile",
+      "forecast": "Öngörü",
+      "forecastRisk": "Gerçek sağlayıcı maliyetleri bu öngörüyü aşabilir.",
+      "estimateSettlement": "Tutar bir tahmindir. Son ücret, sağlayıcı yanıt verdikten sonra kesinleşir; daha yüksek veya daha düşük olabilir ve gecikmeyle görünür.",
+      "requestUnconfirmed": "Yeniden denemeden önce önceki isteği kontrol edin."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Tümünü kabul et",
+        "rejectAll": "Tümünü reddet",
+        "save": "Kaydet",
+        "settings": "Ayarlar"
+      },
+      "banner": {
+        "ariaLabel": "Analitik onayı",
+        "body": "Ziyaretleri ve kaydolma ile kurulum adımları gibi ürün işlemlerini çerez, kalıcı profil veya hesabınıza bağlantı olmadan sayarız. İsteğe bağlı analitik çerezleri ve maskelenmiş oturum kayıtları bisibility’yi iyileştirmemize yardımcı olur.",
+        "saveError": "Seçiminiz kaydedilemedi. Kapattığınız seçenekler kapalı kalır. Yeniden deneyin.",
+        "update": "Maskelenmiş oturum kayıtları uygulama ekranlarını içerebilir. Seçiminizi gözden geçirin. Analitik ayarınız değişmez."
+      },
+      "modal": {
+        "alwaysOn": "Her zaman açık",
+        "essential": {
+          "body": "Oturum açma, güvenlik ve kayıtlı ayarlarınız için gereklidir.",
+          "title": "Zorunlu"
+        },
+        "footer": "Kabul edilen seçimler 6 ay, ikisini birden reddetme seçiminiz ise 7 gün saklanır. Seçiminizi istediğiniz zaman alt bilgideki “Gizlilik seçenekleri” bölümünden değiştirebilirsiniz.",
+        "intro": "Analitiği ve maskelenmiş oturum kayıtlarını ayrı ayrı seçin. Zorunlu çerezler açık kalır.",
+        "privacyPolicy": "Gizlilik politikası",
+        "replay": {
+          "body": "İsteğe bağlı oturum kayıtları web sitesini ve kurulumu iyileştirmemize yardımcı olur. Uygulamada kayıtlar ilk kontrolü ve Rank Tracker’ı içerebilir. Girilen değerler ve proje verileri maskelenir. Oturum açma, hesap ve faturalandırma ekranları, kimlik bilgileri ve Google verileri hariç tutulur.",
+          "title": "Maskelenmiş oturum kayıtları"
+        },
+        "saveError": "Değişiklikleriniz kaydedilemedi. Kapattığınız seçenekler kapalı kalır. Yeniden deneyin.",
+        "usage": {
+          "body": "Kullandığınız sayfalar ve kurulum adımları, ziyaretler arasında bir analitik çereziyle ilişkilendirilir.",
+          "title": "Kullanım analitiği"
+        },
+        "visitCounts": "İsteğe bağlı analitiği reddetseniz bile ziyaretleri ve kaydolma ile kurulum adımları gibi ürün işlemlerini çerez, kalıcı profil veya hesabınıza bağlantı olmadan saymayı sürdürürüz."
+      },
+      "title": "Gizlilik seçenekleri"
+    },
+    "appError": {
+      "cloudMessage": "Uygulama çalışmaya devam etti. Verileriniz güvende. Görünümü yeniden açmayı deneyin. Sorun devam ederse hata referansını <support>destek</support> ekibiyle paylaşın.",
+      "copied": "Kopyalandı",
+      "copyUrl": "URL’yi kopyala",
+      "diagnostics": {
+        "copied": "Kopyalandı",
+        "copyDetails": "Ayrıntıları kopyala",
+        "hideTrace": "İzi gizle",
+        "noReference": "referans yok",
+        "publicReview": "Bu ayrıntılar proje yolunuzu içerebilir. Herkese açık paylaşmadan önce inceleyin.",
+        "showTrace": "İzi göster",
+        "stackTrace": "Yığın izi"
+      },
+      "goToOverview": "Genel bakışa git",
+      "retrying": "Yeniden deneniyor",
+      "selfHostMessage": "Uygulama çalışmaya devam ettiği için verileriniz güvende. Görünümü yeniden açmayı deneyin. Sorun devam ederse ayrıntıları kopyalayıp <issue>sorun bildirin</issue>.",
+      "title": "Bu görünüm yüklenemedi",
+      "tryAgain": "Yeniden dene",
+      "urlCopied": "URL kopyalandı",
+      "viewError": "Görünüm hatası"
+    },
+    "appNotFound": {
+      "backToProjects": "Projelerinize dönün",
+      "description": "Bu proje yok veya hesabınız bu projenin üyesi değil.",
+      "descriptionSignedIn": "{email} olarak oturum açtınız. Bu proje yok veya bu hesap projenin üyesi değil. Bağlantıyı bir ekip arkadaşınız gönderdiyse, o kişi burada kullandığınız hesaptan farklı bir hesapta olabilir.",
+      "footnote": "404 - Bulunamadı",
+      "pageTitle": "Bu sayfa kullanılamıyor",
+      "signInDifferentAccount": "Farklı bir hesapla oturum açın",
+      "title": "Sayfa kullanılamıyor"
+    },
+    "businessLocations": {
+      "locations": "İşletme konumları",
+      "locationsHelp": "Şubeler aynı web sitesini paylaşsalar bile ayrı kimliklerini korur. Burada bir şube seçmek hedef ataması yapmaz.",
+      "locationVisibility": "Konumları göster",
+      "noLocations": "Bu duruma uyan konum yok.",
+      "readOnly": "Bu konumları görüntüleyebilirsiniz. Düzenleme kullanılamıyor.",
+      "createLocation": "İşletme konumu ekle",
+      "editIdentity": "Kimliği düzenle",
+      "archive": "Arşivle",
+      "restore": "Geri yükle",
+      "identityRevision": "Kimlik revizyonu {revision}",
+      "identityVersionHelp": "Kaydetmek yeni bir kimlik revizyonu oluşturur. Geçmiş gözlemler değişmeden kalır.",
+      "identityHelp": "CID ve Place ID değerlerini metin olarak saklayın. Web sitesi zayıf bir sinyaldir, şube tanımlayıcısı değildir. Maps URL’lerine erişilmez.",
+      "save": "Kimliği kaydet",
+      "cancel": "İptal",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi.",
+      "conflict": "Kayıt çakıştı. Devam etmeden önce güncel verileri inceleyin; taslağınız korunur.",
+      "saveError": "Kaydedilemedi. Taslağınız korunur; yeniden deneyin.",
+      "selectionChanged": "Seçili kaynak değişti. Bu düzenleyiciyi kapatıp güncel seçimi açın.",
+      "currentUnavailable": "Güncel veriler kullanılamıyor. Çakışmayı incelemeden önce yetkili bir yenileme isteyin.",
+      "reviewCurrent": "Güncel verileri incele",
+      "reviewChangedFields": "Güncel değerleri taslağınızla karşılaştırın. Değişiklikleri korumak, dokunulmamış alanları da yeniler.",
+      "current": "Güncel",
+      "yourDraft": "Taslağınız",
+      "notProvided": "Belirtilmedi",
+      "keepChangedFields": "Değiştirdiğim alanları koru",
+      "useCurrent": "Güncel değerleri kullan",
+      "editConflictingIdentity": "Çakışan kimliği inceleyip düzenleyin",
+      "unavailableBranch": "Kullanılamayan şube",
+      "archiveHelp": "Arşivleme, kimliği ve eşleşme geçmişini korur. Arşivlenen hedefler kullanılamaz hale gelir; geri yükleme sırasında etkin tanımlayıcı atamaları yeniden kontrol edilir.",
+      "archiveConfirmation": "Atanmış hedefler üzerindeki etkiyi inceledim.",
+      "currentState": "Güncel durum: {state}; sürüm {version}.",
+      "reviewState": "İncelenen durum sürümünü kullan",
+      "confirmAction": "Durum değişikliğini onayla",
+      "assignSubject": "Yerel hedef ata",
+      "assignmentHelp": "Bu anahtar kelime veya pazar için etkin bir hedef şube seçin ve şubenin güncel kimlik revizyonunu belirtin. Hiçbir şube otomatik olarak seçilmez.",
+      "staleAssignment": "Bu hedefin kimliği arşivlenmiş veya artık güncel değil. Uygun bir şube revizyonu seçin veya atamayı kaldırın.",
+      "subject": "Hedef şube",
+      "noSubject": "Atanmış hedef yok",
+      "saveSubject": "Özne atamasını kaydet",
+      "currentAssignment": "Güncel hedef: {name}; atama revizyonu {revision}.",
+      "reviewAssignmentKeepChoice": "İncelenen atama revizyonunu kullan ve seçimimi koru",
+      "reviewCandidate": "Adayı incele",
+      "candidateBranch": "Şube: {name}",
+      "candidateItem": "Gözlemlenen işletme",
+      "candidateDomain": "Gözlemlenen web sitesi",
+      "surface": "Google sonuç yüzeyi",
+      "matchStatus": "Eşleşme durumu",
+      "matchReason": "Eşleşme nedeni",
+      "observedAt": "Gözlem zamanı",
+      "promotion": "Sponsorlu sonuç kanıtı",
+      "sourceSlot": "Asıl sıra",
+      "sourcePage": "Asıl sayfa",
+      "sourceOrdinal": "Asıl öğe numarası",
+      "confirmationBlocked": "Bu öğe zayıf bir aday olarak elle onaylanamaz. Kesin çakışmalar ve eksik inceleme ayrıntıları hâlâ çözülmedi.",
+      "reviewOnlyThisItem": "Onay yalnızca bu saklanan öğe için geçerlidir. Gelecekteki sonuçları asla onaylamaz; bilinmeyen veya sponsorlu öğeleri organik sonuçlara dönüştürmez.",
+      "reviewAction": "İnceleme işlemi",
+      "confirmCandidate": "Bu adayı onayla",
+      "rejectCandidate": "Bu öğeyi reddet",
+      "candidateConfirmation": "Bu şubeyi ve gözlemlenen bu belirli öğeyi inceledim.",
+      "saveReview": "Öğe incelemesini kaydet",
+      "candidateConflictHelp": "Karar veya kimlik değişti. Saklanan kanıtı yenileyin veya yeniden eşleştirin, ardından yeni kararı inceleyin.",
+      "reviewLatestDecision": "Son kararı incele",
+      "rematch": "Saklanan sonuçları yeniden eşleştir",
+      "rematchHelp": "Yalnızca seçili saklanan gözlemi ve en güncel karar kayıtlarını yeniden değerlendirin. Bu işlem bir sağlayıcı isteği göndermez ve önceki kararları değiştirmez.",
+      "missingRetainedEvidence": "Gerekli saklanan kanıt kullanılamıyor. Yeniden eşleştirme engellendi.",
+      "rematchConfirmation": "Seçili saklanan gözlemi ve güncel karar kayıtlarını inceledim.",
+      "confirmRematch": "Saklanan gözlemi yeniden eşleştir",
+      "fields": {
+        "name": "Şube adı",
+        "address": "Adres",
+        "domain": "Web sitesi domain’i",
+        "cid": "Google CID (metin)",
+        "placeId": "Google Place ID (metin)",
+        "mapsUrl": "Google Maps URL’si",
+        "latitude": "Enlem",
+        "longitude": "Boylam",
+        "reason": "Neden",
+        "role": "İşletme amacı"
+      },
+      "roles": {
+        "subject": "Hedef",
+        "competitor": "Rakip"
+      },
+      "states": {
+        "active": "Etkin",
+        "archived": "Arşivlenmiş"
+      },
+      "surfaces": {
+        "web_serp": "Google web sonuçları",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Onaylandı",
+        "candidate": "Aday",
+        "rejected": "Reddedildi",
+        "unresolved": "Çözülmedi"
+      },
+      "promotions": {
+        "organic": "Organik",
+        "promoted": "Sponsorlu",
+        "unknown": "Bilinmiyor"
+      },
+      "validation": {
+        "name": "Geçerli bir şube adı girin.",
+        "address": "Adres için en fazla 500 karakter kullanın.",
+        "domain": "Geçerli bir web sitesi domain’i girin.",
+        "cid": "CID’yi metin içinde rakam olarak girin; sayıya dönüştürmeyin.",
+        "placeId": "Boşluk içermeyen geçerli bir Place ID girin.",
+        "mapsUrl": "Kimlik bilgisi içermeyen, desteklenen bir HTTPS Google Maps URL’si kullanın.",
+        "coordinates": "Her iki koordinatı da geçerli aralıkta girin: enlem −90 ile 90, boylam −180 ile 180 arasında.",
+        "reason": "1-500 karakter uzunluğunda bir neden girin.",
+        "confirmed": "Bu işlemi inceleyip onaylayın.",
+        "noChange": "Revizyon kaydetmeden önce bir kimlik alanını değiştirin."
+      },
+      "reasons": {
+        "exact_identifier": "Aynı kalıcı tanımlayıcı",
+        "stable_identifier_conflict": "Çakışan kalıcı tanımlayıcı",
+        "contradictory_identifiers": "Çelişen tanımlayıcılar",
+        "ambiguous_exact_items": "Birden fazla birebir öğe",
+        "ambiguous_registry_identity": "Birden fazla eşleşen şube",
+        "invalid_identifier": "Biçimi bozuk tanımlayıcı",
+        "unsafe_numeric_identifier": "Güvenli olmayan sayısal tanımlayıcı",
+        "invalid_ordinals": "Geçersiz asıl pozisyonlar",
+        "duplicate_observation_identity": "Yinelenen gözlem kimliği",
+        "weak_name": "Benzer ad",
+        "weak_domain": "Paylaşılan web sitesi",
+        "weak_name_and_domain": "Benzer ad ve paylaşılan web sitesi",
+        "insufficient_evidence": "Yetersiz kanıt",
+        "manually_confirmed_item": "Bu öğe elle onaylandı",
+        "manually_rejected_item": "Bu öğe elle reddedildi"
+      },
+      "chooseAssignmentScope": "Bir anahtar kelime veya pazar seçin",
+      "assignmentScopeKind": "Atama kapsamı",
+      "keywordScope": "Anahtar kelime",
+      "marketScope": "Pazar",
+      "searchScope": "Arama",
+      "noScopes": "Eşleşen etkin anahtar kelime veya pazar yok.",
+      "nextScopes": "Sonraki sonuçlar",
+      "scopeSelectionHelp": "Bir kapsam arayıp açıkça seçin. Yukarıdan bir konum seçmeniz atama yapmaz.",
+      "readError": "Güncel veriler okunamadı. Seçiminiz korunur.",
+      "loading": "Yükleniyor…",
+      "devices": {
+        "desktop": "Masaüstü",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Saklanan eşleşmeler",
+      "chooseRetainedObservation": "Bu şubeyi incelemek için mevcut bir gözlem seçin. Okuma ve yeniden eşleştirme saklanan verileri kullanır.",
+      "readObservations": "Kayıtlı gözlemleri oku",
+      "recordedAt": "Kayıt",
+      "noRetainedObservations": "Kayıtlı yerel gözlem yok.",
+      "retainedBatch": "Bu grupta {total} normalleştirilmiş öğeden {included} tanesi inceleniyor.",
+      "noMatchDecisions": "Bu grup için eşleşme kararı yok. Değerlendirmek için saklanan kanıtı yeniden eşleştirin.",
+      "identityHistory": "Kimlik geçmişi",
+      "identityHistoryHelp": "Önceki kimlikler kayıtlı kalır. Bir revizyonu okumak, gözlemlerini yeniden yorumlamaz.",
+      "readIdentityHistory": "Kimlik geçmişini oku",
+      "identityEffectiveFrom": "Geçerlilik başlangıcı",
+      "identifierClaimed": "Başka bir etkin şube bu CID veya PlaceID değerini zaten kullanıyor. Yeniden denemeden önce tanımlayıcıları düzeltin veya bu çakışmayı çözün.",
+      "mapsIdentifierConflict": "Maps URL’si bu kimliğin CID veya PlaceID değeriyle uyuşmuyor. Kaydetmeden önce ikisini de inceleyin.",
+      "invalidMapsIdentifier": "Maps URL’si geçersiz veya çakışan tanımlayıcılar içeriyor. Desteklenen açık bir Maps URL’si kullanın.",
+      "idempotencyConflict": "Bu komut anahtarı farklı bir istek için kullanıldı. Bu incelemeyi kapatıp yeni bir işlem başlatın.",
+      "decisionSource": "Karar kaynağı",
+      "decisionRecordedAt": "Karar kaydı",
+      "matcherVersion": "Eşleştirici sürümü",
+      "sourceGroup": "Asıl Maps grubu",
+      "sourceScale": "Asıl sıralama ölçeği",
+      "reviewSnapshotAt": "İnceleme anlık görüntüsü",
+      "previousCandidates": "Önceki aday grubu",
+      "nextCandidates": "Sonraki aday grubu",
+      "decisionSources": {
+        "automatic": "Asıl otomatik eşleşme",
+        "manual": "Elle inceleme",
+        "rematch": "Türetilmiş yeniden eşleşme"
+      },
+      "locationsSummary": "Şube kimliklerini ve arşivlenmiş konumları yönetin.",
+      "scopeSelectionSummary": "Hedef şubeyi nereye atayacağınızı seçin.",
+      "identitySummary": "Bu şubenin ayrıntılarını güncel tutun.",
+      "assignmentSummary": "Bu anahtar kelime veya pazar için bir şube seçin.",
+      "helpLabel": "{section} hakkında"
+    },
+    "checkErrors": {
+      "providerBilling": "Sağlayıcı bu isteği faturalandıramadı. Bu, hesapta bakiye veya arama hakkı kalmadığında olabilir.",
+      "capacityUnavailable": "Kontrolü başlatmak için kullanılabilir sağlayıcı kapasitesi yoktu.",
+      "credentialsRejected": "Sağlayıcı bu isteğin kimlik bilgilerini reddetti.",
+      "accountRestricted": "Sağlayıcı bu hesabın erişimini kısıtladı.",
+      "requestLimit": "Sağlayıcı, hız sınırının izin verdiğinden fazla istek aldı.",
+      "temporaryFailure": "Bisibility bu hatayı geçici olarak sınıflandırdı. Kayıtlı sağlayıcı mesajı daha ayrıntılı bir neden gösterebilir.",
+      "usageUnconfirmed": "Sağlayıcı isteğinin sonucu veya maliyeti doğrulanamadı.",
+      "resultUnconfirmed": "Sonuç doğrulanamadı. Bisibility, çift kullanımı önlemek için otomatik olarak yeniden denemedi.",
+      "unresolvedRedirects": "Sağlayıcı, nihai hedefleri çözümlenemeyen bağlantılar döndürdü.",
+      "unusableResult": "Bisibility, yanıtı bir pozisyon belirlemek için kullanamadı.",
+      "incompleteDepth": "Sonuçlar istenen arama derinliğinden daha azını kapsadı.",
+      "unclassifiedResult": "Bisibility, sağlayıcının döndürdüğü bir sonucu sınıflandıramadı.",
+      "checkDeferred": "Bir koşul kontrolün başlamasını veya bitmesini engellediği için Bisibility kontrolü erteledi.",
+      "searchEngineError": "DataForSEO isteği arama motoruna gönderdi. Arama motoru bir hata döndürdüğü için sıralama sonucu alınamadı.",
+      "noSearchResults": "Arama motoru bu arama parametreleri için sonuç döndürmedi.",
+      "taskFailed": "Sağlayıcı bu görevi tamamlayamadı.",
+      "verifyAccount": "Sağlayıcı, API isteklerine izin vermeden önce hesap doğrulaması istiyor.",
+      "taskDeleted": "Görev silindi ve sonucu kullanılamıyor.",
+      "partialResults": "Sağlayıcı istenen sayfaların yalnızca bir kısmını alabildi.",
+      "costLimit": "Hesap, yapılandırılmış harcama sınırına ulaştı.",
+      "concurrencyLimit": "Hesap, eşzamanlı istek sınırına ulaştı.",
+      "insufficientFunds": "Sağlayıcı hesabında bu isteği işlemek için yeterli bakiye yoktu.",
+      "resourceMissing": "Sağlayıcı istenen kaynağı bulamadı.",
+      "resultsExpired": "Saklanan arama sonuçlarının süresi doldu ve artık alınamıyor.",
+      "invalidRequest": "Sağlayıcı isteği işleyemedi. Bir parametre eksik veya geçersiz olabilir.",
+      "providerServerError": "Sağlayıcının sunucusu isteği işlerken bir hatayla karşılaştı.",
+      "upstreamUnavailable": "Sağlayıcının kullandığı bir veri kaynağı kullanılamıyordu veya hata döndürdü.",
+      "providerTimeout": "Sağlayıcı isteği süre sınırı içinde tamamlayamadı.",
+      "permissionDenied": "Sağlayıcı hesabının bu isteği çalıştırma izni yok.",
+      "serpApiRequestLimit": "Hesap saatlik istek sınırına ulaştı veya arama hakkı kalmadı.",
+      "matchedFromMessage": "Kayıtlı mesajdan eşleştirildi"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Uyarıyı kapat"
+      },
+      "confirmation": {
+        "cancel": "İptal",
+        "failure": "İşlem tamamlanamadı. Yeniden deneyin.",
+        "typeToConfirm": "Onaylamak için <strong>{word}</strong> yazın",
+        "working": "İşleniyor...",
+        "clearTargetUrlsBody": "Yapılandırılmış hedef URL’yi seçili anahtar kelimelerden kaldırın. Sıralama geçmişi etkilenmez.",
+        "clearTargetUrlsDangerLabel": "Hedef URL’leri temizle",
+        "clearTargetUrlsTitle": "Hedef URL’leri temizle",
+        "clearTargetUrlsToastMessage": "Hedef URL’ler temizlendi",
+        "deactivateAccountBody": "Devre dışı bırakma, oturum açmayı engeller ve tüm oturumları iptal eder. Bu hesaba ait zamanlanmış kontroller duraklatılır. Bu hesaba ait tüm kişisel erişim token’ları kalıcı olarak iptal edilir. Kurulum yöneticileri korunur.",
+        "deactivateAccountDangerLabel": "Hesabı devre dışı bırak",
+        "deactivateAccountTitle": "Hesabı devre dışı bırak",
+        "deactivateAccountToastMessage": "Hesap işlemi istendi",
+        "deleteAccountBody": "Bu işlem hesabınızı, projelerinizi ve içlerinde takip edilen her şeyi kalıcı olarak siler. Bu işlem geri alınamaz.",
+        "deleteAccountDangerLabel": "Hesabı sil",
+        "deleteAccountTitle": "Hesabı sil",
+        "deleteAccountToastMessage": "Hesap silindi",
+        "deleteBulkBody": "Seçili anahtar kelimeleri ve geçmişlerini kaldırın. Bu işlem geri alınamaz.",
+        "deleteBulkDangerLabel": "Anahtar kelimeleri sil",
+        "deleteBulkTitle": "Seçili anahtar kelimeleri sil",
+        "deleteBulkToastMessage": "Seçili anahtar kelimeler silindi",
+        "deleteKeywordBody": "Bu anahtar kelimenin takibini durdurun ve pozisyon geçmişini kaldırın. Bu geri alınamaz.",
+        "deleteKeywordDangerLabel": "Anahtar kelimeyi sil",
+        "deleteKeywordTitle": "Anahtar kelimeyi sil",
+        "deleteKeywordToastMessage": "Anahtar kelime silindi",
+        "deleteProjectBody": "Bu proje ile takip edilen tüm anahtar kelimeler, geçmiş ve API anahtarları kalıcı olarak silinir. Bu işlem geri alınamaz.",
+        "deleteProjectDangerLabel": "Projeyi sil",
+        "deleteProjectTitle": "Projeyi sil",
+        "deleteProjectToastMessage": "Proje silindi",
+        "deleteRunBody": "Bu çalıştırma geçmişten silinsin mi? Anahtar kelime pozisyonları ve kaydedilen sağlayıcı harcaması korunur. Bu geri alınamaz.",
+        "deleteRunDangerLabel": "Çalıştırmayı sil",
+        "deleteRunTitle": "Çalıştırmayı sil",
+        "deleteRunToastMessage": "Çalıştırma silindi",
+        "deleteAlertRuleBody": "Bu kuralı silmek uyarı geçmişini de siler. Bu işlem geri alınamaz.",
+        "deleteAlertRuleDangerLabel": "Kuralı sil",
+        "deleteAlertRuleTitle": "Uyarı kuralını sil",
+        "deleteAlertRuleToastMessage": "Uyarı kuralı silindi",
+        "deleteWebhookEndpointBody": "Bu uç noktaya yapılacak iletimleri durdurun ve iletim geçmişi bağlantısını kaldırın. Bu işlem geri alınamaz.",
+        "deleteWebhookEndpointDangerLabel": "Uç noktayı sil",
+        "deleteWebhookEndpointTitle": "Webhook uç noktasını sil",
+        "deleteWebhookEndpointToastMessage": "Webhook uç noktası silindi",
+        "reactivateAccountBody": "Oturum açmaya yeniden izin verin. Daha önce iptal edilen kişisel erişim token’ları iptal edilmiş durumda kalır; yeniden oluşturmanız gerekir. Zamanlanmış kontroller, zamanlayıcı tarafından otomatik olarak yeniden düzenlenir.",
+        "reactivateAccountDangerLabel": "Hesabı yeniden etkinleştir",
+        "reactivateAccountTitle": "Hesabı yeniden etkinleştir",
+        "reactivateAccountToastMessage": "Hesap işlemi istendi",
+        "removeIntegrationBody": "Bu işlem bu sağlayıcı bağlantısını ve kayıtlı kimlik bilgilerini kaldırır. Kontroller yalnızca başka bir etkin kaynak üzerinden sürdürülebilir.",
+        "removeIntegrationDangerLabel": "Sağlayıcı bağlantısını kes",
+        "removeIntegrationTitle": "Sağlayıcı bağlantısını kes",
+        "removeIntegrationToastMessage": "Sağlayıcı bağlantısı kesildi",
+        "removeSampleDataBody": "Bu işlem örnek projeyi ve üretilen demo verilerini siler. Diğer projeleriniz etkilenmez.",
+        "removeSampleDataDangerLabel": "Örnek verileri kaldır",
+        "removeSampleDataTitle": "Örnek verileri kaldır",
+        "removeSampleDataToastMessage": "Örnek veriler kaldırıldı",
+        "removeSearchConsoleConnectionBody": "Bu işlem kayıtlı bağlantıyı ve yetkilendirme token’larını bu projeden kaldırır. Daha önce içe aktarılan Search Console metriklerine erişmeye devam edebilirsiniz.",
+        "removeSearchConsoleConnectionDangerLabel": "Search Console bağlantısını kes",
+        "removeSearchConsoleConnectionTitle": "Search Console bağlantısını kes",
+        "removeSearchConsoleConnectionToastMessage": "Search Console bağlantısı kesildi",
+        "removeTeamMemberBody": "Bu üyeyi projeden kaldırın. Hesabı ve diğer projelere erişimi etkilenmez.",
+        "removeTeamMemberDangerLabel": "Üyeyi kaldır",
+        "removeTeamMemberTitle": "Proje üyesini kaldır",
+        "removeTeamMemberToastMessage": "Proje üyesi kaldırıldı",
+        "resetAccountLimitsBody": "Bu hesabın hız sınırı sayaçlarını temizleyin.",
+        "resetAccountLimitsDangerLabel": "Hız sınırlarını sıfırla",
+        "resetAccountLimitsTitle": "Hız sınırlarını sıfırla",
+        "resetAccountLimitsToastMessage": "Hız sınırı sıfırlaması istendi",
+        "revokeKeyBody": "Bu anahtarı kullanan her uygulama veya betik hemen çalışmayı durdurur. Erişimi geri yüklemek için yeni bir anahtar oluşturun.",
+        "revokeKeyDangerLabel": "Anahtarı iptal et",
+        "revokeKeyTitle": "API anahtarını iptal et",
+        "revokeKeyToastMessage": "API anahtarı iptal edildi",
+        "revokeMigrationTokenBody": "Bu işlem mevcut token’ı geçersiz kılar. Bu token’ı kullanan aktarımlar artık çalışmaz.",
+        "revokeMigrationTokenDangerLabel": "Belirteci iptal et",
+        "revokeMigrationTokenTitle": "Taşıma belirtecini iptal et",
+        "revokeMigrationTokenToastMessage": "Taşıma belirteci iptal edildi",
+        "rollMigrationTokenBody": "Bu işlem mevcut token’ı geçersiz kılar. Bu token’ı kullanan aktarımlar artık çalışmaz.",
+        "rollMigrationTokenDangerLabel": "Token’ı yenile",
+        "rollMigrationTokenTitle": "Token’ı yenile",
+        "rollMigrationTokenToastMessage": "Token yenilendi",
+        "transferProjectOwnershipBody": "Bu üyeyi proje sahibi yapın. Projedeki rolünüz yönetici olur ve sahipliği yeniden yalnızca yeni sahip aktarabilir.",
+        "transferProjectOwnershipDangerLabel": "Sahipliği aktar",
+        "transferProjectOwnershipTitle": "Proje sahipliğini aktar",
+        "transferProjectOwnershipToastMessage": "Proje sahipliği aktarıldı",
+        "deleteTimelineNoteBody": "Bu not silinsin mi? Bu geri alınamaz.",
+        "deleteTimelineNoteDangerLabel": "Notu sil",
+        "deleteTimelineNoteTitle": "Bu not silinsin mi?",
+        "deleteTimelineNoteToastMessage": "Not silindi.",
+        "removeProviderKeyTitle": "Kayıtlı anahtar kaldırılsın mı?",
+        "removeProviderKeyBody": "Bu işlem kayıtlı anahtarı kaldırır ve bu sağlayıcının bağlantısını keser. Bu sağlayıcıyı kullanmaya devam etmek için başka bir kaynak seçin.",
+        "removeProviderKeyDangerLabel": "Anahtarı kaldır",
+        "removeProviderKeyToastMessage": "Anahtar kaldırıldı"
+      },
+      "copy": {
+        "action": "Kopyala",
+        "copied": "Kopyalandı",
+        "failed": "Kopyalanamadı",
+        "id": "ID’yi kopyala"
+      },
+      "calendar": {
+        "april": "Nisan",
+        "august": "Ağustos",
+        "chooseDate": "Bir tarih seçin",
+        "december": "Aralık",
+        "february": "Şubat",
+        "friday": "Cum",
+        "january": "Ocak",
+        "july": "Temmuz",
+        "june": "Haziran",
+        "march": "Mart",
+        "may": "Mayıs",
+        "monthYear": "{month} {year}",
+        "monday": "Pzt",
+        "nextMonth": "Sonraki ay",
+        "november": "Kasım",
+        "october": "Ekim",
+        "previousMonth": "Önceki ay",
+        "saturday": "Cmt",
+        "september": "Eylül",
+        "sunday": "Paz",
+        "thursday": "Per",
+        "tuesday": "Sal",
+        "wednesday": "Çar"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (yerel saatiniz)"
+      },
+      "checkStatus": {
+        "completed": "Tamamlandı",
+        "failed": "Başarısız",
+        "pending": "Beklemede",
+        "running": "Çalışıyor"
+      },
+      "countrySelect": {
+        "catalog": "Tüm ülkeler",
+        "noResults": "Bu aramayla eşleşen ülke yok.",
+        "searchPlaceholder": "Ülke ara",
+        "tracked": "Takip edilen ülkeler"
+      },
+      "dataTable": {
+        "clearSort": "{column} sıralamasını temizle",
+        "column": "Sütun",
+        "columns": "Sütunlar",
+        "compact": "Sıkı",
+        "comfortable": "Rahat",
+        "density": "Tablo yoğunluğu",
+        "hideColumn": "{column} sütununu gizle",
+        "nextPage": "Sonraki sayfa",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} / {total, number}",
+        "previousPage": "Önceki sayfa",
+        "reorderColumn": "{column} sütununu yeniden sırala",
+        "reorderListInstructions": "Yeniden sıralamak için sürükleyin. Klavyede Alt + Yukarı veya Aşağı tuşlarını kullanın.",
+        "reorderInstructions": "Yeniden sıralamak için sürükleyin. Klavyede Alt + Sol veya Sağ tuşlarını kullanın.",
+        "columnMoved": "{column}, {position, number}. sıraya taşındı.",
+        "resizeColumn": "{column} sütununu yeniden boyutlandır",
+        "resizeInstructions": "Boyutlandırmak için sürükleyin. Sıfırlamak için çift tıklayın.",
+        "resetLayout": "Yerleşimi sıfırla",
+        "rows": "Satırlar",
+        "rowsPerPage": "Sayfa başına satır",
+        "selectRow": "Seç: {row}",
+        "selectVisibleRows": "Görünür satırları seç",
+        "collapseRow": "{row} daralt",
+        "expandRow": "{row} genişlet",
+        "showColumn": "{column} sütununu göster",
+        "sortAscending": "{column} sütununu artan sırala",
+        "sortDescending": "{column} sütununu azalan sırala",
+        "standard": "Standart",
+        "toggleColumns": "Sütunları aç/kapat"
+      },
+      "drawer": {
+        "close": "Paneli kapat"
+      },
+      "emailCapture": {
+        "emailAddress": "E-posta adresi",
+        "joining": "Katılım sağlanıyor...",
+        "submitFailed": "Şu anda katılamıyorsunuz.",
+        "validation": {
+          "emailInvalid": "Geçerli bir e-posta adresi girin.",
+          "emailTooLong": "{maximum, plural, one {# karakterden} other {# karakterden}} kısa bir e-posta adresi girin.",
+          "workEmail": "İş e-postanızı kullanın."
+        }
+      },
+      "expandableCard": {
+        "expand": "Genişlet",
+        "expandNamed": "Genişlet: {title}"
+      },
+      "expiryChoice": {
+        "label": "Bitiş"
+      },
+      "menuMultiSelect": {
+        "noResults": "Sonuç yok",
+        "searchPlaceholder": "Ara...",
+        "selected": "{count, plural, one {# seçili} other {# seçili}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Başka seçenekler var. Aramak için yazın.",
+        "noResults": "Sonuç yok",
+        "searchPlaceholder": "Ara..."
+      },
+      "modal": {
+        "close": "İletişim kutusunu kapat"
+      },
+      "password": {
+        "hide": "Parolayı gizle",
+        "show": "Parolayı göster"
+      },
+      "sheet": {
+        "close": "Alt paneli kapat"
+      },
+      "status": {
+        "blocked": "Engellendi",
+        "cancelled": "İptal edildi",
+        "cancelling": "İptal ediliyor",
+        "completed": "Tamamlandı",
+        "deferred": "Ertelendi",
+        "fallback": "Durum",
+        "notConfirmed": "Doğrulanmadı",
+        "partial": "Kısmi",
+        "primary": "Birincil",
+        "queued": "Kuyrukta",
+        "running": "Çalışıyor",
+        "skipped": "Atlandı",
+        "succeeded": "Başarılı",
+        "connected": "Bağlı",
+        "needsReauth": "Yeniden bağlantı gerekli",
+        "ready": "Hazır",
+        "planned": "Planlandı",
+        "optional": "İsteğe bağlı",
+        "success": "Başarılı",
+        "failed": "Başarısız",
+        "matches": "Eşleşiyor",
+        "wrongUrl": "Yanlış URL",
+        "disabled": "Devre dışı",
+        "create": "Oluştur",
+        "update": "Güncelle",
+        "delete": "Sil",
+        "import": "İçe aktar",
+        "export": "Dışa aktar",
+        "login": "Oturum aç"
+      },
+      "tagAdder": {
+        "action": "Etiket ekle",
+        "cancel": "Etiket eklemeyi iptal et",
+        "enter": "Enter",
+        "input": "Yeni etiket adı",
+        "validation": {
+          "required": "Bir etiket adı girin.",
+          "tooLong": "Etiket adları en fazla {maximum, plural, one {# karakter} other {# karakter}} olabilir."
+        }
+      },
+      "theme": {
+        "dark": "Koyu",
+        "label": "Tema",
+        "light": "Açık",
+        "system": "Sistem"
+      },
+      "toast": {
+        "undo": "Geri al",
+        "undoFailed": "Geri alınamadı. Yeniden deneyin."
+      },
+      "toolbarSearch": {
+        "clear": "Temizle: {label}"
+      },
+      "noticeMotion": {
+        "pause": "Kaydırmayı duraklat",
+        "resume": "Kaydırmayı sürdür"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Rakip karşılaştırması",
+      "choose": "Kayıtlı bir karşılaştırma seçin",
+      "remember": "Bu karşılaştırmayı hatırla",
+      "clear": "Hatırlanan karşılaştırmayı temizle",
+      "saved": "Karşılaştırma hatırlandı. Dashboard varsayılanınız değişmedi.",
+      "cleared": "Hatırlanan karşılaştırma temizlendi.",
+      "conflict": "Tercihler değişti. Bu referansı kaydetmeden önce yeniden yükleyin.",
+      "saveError": "Karşılaştırma hatırlanamadı. Mevcut tercihiniz korunur.",
+      "desktop": "Masaüstü",
+      "mobile": "Mobil",
+      "title": "Rakip ses payı",
+      "unknown": "Bilinmiyor",
+      "domain": "Domain",
+      "current": "Güncel",
+      "baseline": "Taban",
+      "change": "Değişim",
+      "percentagePoints": "{value} puan",
+      "fixedCohort": "Her iki dönemde de aynı {count} seçili hedef ve dondurulmuş arama hacmi ağırlıkları.",
+      "comparisonCoverage": "Karşılaştırılabilir hedefler: {comparable} / {expected}. Seçili grubun tamamı karşılaştırılamadığında değişimler kullanılamaz.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Kesinleşmiş: {measured} / {expected}. Gözlemlenen kapsam: {observed}. Güncel kapsam: {fresh}.",
+      "asOf": "Rapor tarihi:",
+      "baselineAsOf": "İstenen taban zaman damgası:",
+      "providerConnected": "Bir sıralama sağlayıcısı bağlı. Bu görüntüleme kontrol başlatmaz.",
+      "providerMissing": "Sıralama veri kaynağı yapılandırılmamış. Kayıtlı gözlemler okunabilir kalır.",
+      "state": {
+        "missing": "Sonuçları görmek için kayıtlı bir karşılaştırma seçin.",
+        "invalid": "Bu karşılaştırma bağlantısı geçersiz. Kayıtlı bir karşılaştırma seçin.",
+        "unavailable": "Bu kayıtlı karşılaştırma kullanılamıyor. Başka bir karşılaştırma seçin.",
+        "capacity": "Bu karşılaştırmada çok fazla hedef var. Daha küçük bir kayıtlı karşılaştırma seçin."
+      },
+      "reloadRevision": "Güncel tercih revizyonunu incele",
+      "reloadUnavailable": "Daha yeni uyumlu bir tercih kullanılamıyor. Kapsamını incelemek için sayfayı yeniden yükleyin.",
+      "reviewRevision": "Revizyon {revision} yüklendi. Seçili karşılaştırmanızı inceleyin ve açıkça kaydetmek için “Hatırla” veya “Temizle” düğmesini seçin.",
+      "emptyTitle": "Kayıtlı karşılaştırma yok",
+      "emptyDescription": "Burada kullanmak için “Rakipler” sayfasında bir karşılaştırma oluşturup kaydedin.",
+      "configureComparison": "Karşılaştırma oluştur"
+    },
+    "conversions": {
+      "connect": "Analitiği bağla",
+      "primary": "Birincil",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Dönüşüm kaynağı"
+    },
+    "dashboardLayout": {
+      "title": "Dashboard’u özelleştir",
+      "presentationOnly": "Yalnızca kişisel görünüm. Zamanlamalar ve ücretli kontroller değişmez.",
+      "preset": "Dashboard ön ayarı",
+      "resetPreset": "Ön ayara sıfırla",
+      "show": "Göster: {title}",
+      "hide": "{title} gizle",
+      "moveUp": "Yukarı taşı: {title}",
+      "moveDown": "{title} aşağı taşı",
+      "reorder": "{title} yeniden sırala",
+      "reorderHint": "Yeniden sıralamak için tutamacı sürükleyin veya ok tuşlarını, Home ve End tuşlarını kullanın.",
+      "widgetHelp": "{title} hakkında",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "saving": "Görüntüleme tercihleri kaydediliyor.",
+      "conflict": "Tercihler başka bir yerde değişti. Taslağınız korundu. Kaydetmeden önce güncel düzeni inceleyin.",
+      "saveError": "Kaydedilemedi. Taslağınız ve önceki varsayılan korunur.",
+      "saved": "Görüntüleme tercihleri kaydedildi.",
+      "moved": "{title}, {position}. sıraya taşındı.",
+      "shellUnavailable": "Bağlam kullanılamıyor. Bu, sıfır anlamına gelmez.",
+      "widgetUnavailable": "Bu bölümün kayıtlı raporu kullanılamıyor.",
+      "widgetNoData": "Gösterilecek veri yok",
+      "widgetLoading": "Kayıtlı rapor yükleniyor.",
+      "widgetError": "Bu bölüm yüklenemedi. Diğer bölümlere erişmeye devam edebilirsiniz.",
+      "span": "{title} genişliği",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organik metrikler",
+          "description": "Kayıtlı organik metrikleri sürüm, kapsam ve karşılaştırılabilir gruplarıyla görüntüleyin."
+        },
+        "position_trend": {
+          "label": "Pozisyon geçmişi",
+          "description": "Boşluklar korunarak asıl gözlem tarihlerini ve uyumlu pozitif pozisyonları okuyun."
+        },
+        "position_distribution": {
+          "label": "Pozisyon dağılımı",
+          "description": "Onaylanmış organik pozisyonları gruplayın; bilinmeyen sonuçlar yapay pozisyon sayılmaz."
+        },
+        "recent_targets": {
+          "label": "Son hedefler",
+          "description": "Çözümlenmiş arama kapsamında yeni eklenen hedefleri gösterin."
+        },
+        "data_source": {
+          "label": "Veri kaynağı",
+          "description": "Kayıtlı bağlantı ve sağlayıcı bilgilerini okuyun; görüntülemek kontrol başlatmaz."
+        },
+        "by_market": {
+          "label": "Pazara göre",
+          "description": "Paylaşılan aralık ve filtreler içinde ayrı pazar raporlarını okuyun."
+        },
+        "movers": {
+          "label": "En çok değişenler",
+          "description": "Karşılaştırılabilir değişimleri ve giriş, çıkış ile bilinmeyen durumları ayrı okuyun."
+        },
+        "local_business_results": {
+          "label": "Yerel Google sonuçları",
+          "description": "Açıkça seçilmiş onaylı bir şube için, normal Google sonuçlarında haritası olan işletmeler."
+        },
+        "competitor_comparison": {
+          "label": "Rakip karşılaştırması",
+          "description": "Açıkça seçilmiş rakip kümesi kapsamını görüntüleyin; bu, pazarın tamamı değildir."
+        },
+        "visibility_history": {
+          "label": "Görünürlük geçmişi",
+          "description": "Uyumlu bir rapor varsa sürümlü kayıtlı görünürlük geçmişini okuyun."
+        },
+        "contributors": {
+          "label": "Katkıda bulunanlar",
+          "description": "Hedef katkılarını istemci hesaplamasından değil, asıl rapordan görüntüleyin."
+        },
+        "quality_history": {
+          "label": "Kalite geçmişi",
+          "description": "Gözlemlenen, güncel ve karşılaştırılabilir sayıları kayıtlı kalite raporlarından ayrı ayrı görüntüleyin."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Proje domain’inin günlük backlink otoritesi geçmişi. Görüntüleme ayarları veri toplamayı değiştirmez."
+        },
+        "organic_conversions": {
+          "label": "Organik dönüşümler",
+          "description": "Dashboard dönemindeki dönüşümler, günlük eğilim ve en iyi sayfalar."
+        },
+        "seo_cost": {
+          "label": "SEO maliyeti",
+          "description": "Sağlayıcı işlemlerinin, aboneliklerin ve tek seferlik maliyetlerin bu aydaki proje payı."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Proje okuma erişimi gerekir.",
+        "preset_mismatch": "Bu bölümü kullanmak için eşleşen dashboard ön ayarını seçin.",
+        "missing_competitors_access": "Rakip okuma erişimi gerekir.",
+        "missing_local_subject": "Yerel SEO için açık bir işletme kimliği revizyonu seçin.",
+        "foreign_local_subject": "Seçili işletme bu projeye ait değil.",
+        "missing_competitor_scope": "Açık bir rakip karşılaştırma kapsamı seçin.",
+        "foreign_competitor_scope": "Rakip kapsamı bu projeye ait değil.",
+        "missing_capability": "Bu bölüm bu proje için henüz kullanılamıyor."
+      },
+      "shell": {
+        "scope": "Paylaşılan arama kapsamı",
+        "mode": "Proje modu",
+        "health": "Kontrol sağlığı",
+        "budget": "Bütçe durumu",
+        "coverage": "Veri kapsamı"
+      },
+      "presets": {
+        "general": "Genel",
+        "local": "Yerel SEO",
+        "competitors": "Rakipler"
+      },
+      "spans": {
+        "standard": "Standart",
+        "wide": "Geniş"
+      },
+      "setDefault": "Varsayılanım olarak ayarla",
+      "defaultSaved": "Varsayılan dashboard’unuz kaydedildi.",
+      "reviewCurrent": "Kayıtlı güncel düzeni inceleyin",
+      "keepDraft": "Taslağımı koru",
+      "useCurrent": "Güncel düzeni kullan",
+      "readOnly": "Salt okunur proje. Görüntüleme tercihleri kişisel kalır.",
+      "healthClear": "Son 24 saatte başarısız kontrol yok.",
+      "budgetBlocked": "Mevcut bütçe ücretli kontrolleri engelliyor.",
+      "budgetReadOnly": "Kayıtlı raporları görüntülemek ücretli bir kontrol çalıştırmaz.",
+      "coverageSummary": "{expected} anahtar kelimeden {measured} tanesi için sonuç var.",
+      "coverageEmpty": "Sıralamalarınızı burada görmek için anahtar kelime ekleyin.",
+      "coverageFilteredEmpty": "Bu görünümle eşleşen anahtar kelime yok.",
+      "rankingEmptyTitle": "Henüz sıralama verisi yok",
+      "rankingEmptyWaiting": "Bir kontrol kullanılabilir sonuçlar döndürdükten sonra sıralamalar burada görünür.",
+      "rankingEmptyFailed": "İlk sıralama kontrolü başarısız olduğu için bu görünümde gösterilecek sonuç yok.",
+      "rankingEmptyRunDetails": "Kontrol ayrıntılarını görüntüle",
+      "rankingEmptyFailedRuns": "Başarısız çalıştırmaları görüntüle",
+      "freshnessUnknown": "Güncellik kapsamı bilinmiyor.",
+      "freshCoverage": "Güncel çözümlenen hedefler: {count}.",
+      "invalidPreset": "Bu dashboard ön ayarı kullanılamıyor. Kullanılabilir bir ön ayar seçin.",
+      "scopeNotMeasured": "Bu kapsam çözümlenmedi. Sıralama metriği hesaplanmadı.",
+      "widgetLoadOnSave": "Bölüm verilerini yüklemek için bu düzeni kaydedin.",
+      "healthUnknown": "Kontrol sağlığı bilgisi mevcut değil. Bu, hiç başarısız kontrol olmadığı anlamına gelmez.",
+      "budgetUnknown": "Bütçe durumu bilinmiyor. Bu görünüm ücretli kontrol başlatmaz.",
+      "preferenceUnavailable": "Saklanan dashboard düzeni bu sürümde kullanılamıyor.",
+      "preferencePreserved": "Saklanan düzeniniz ve taslağınız korunuyor. Uyumlu güncel bir revizyon incelenene kadar kaydetme engellidir.",
+      "reloadPreference": "Saklanan düzeni yeniden yükle",
+      "preferenceReloadFailed": "Saklanan düzen yeniden yüklenemedi. Taslağınız korundu.",
+      "preferenceRevision": "Güncel düzen revizyonu: {revision}",
+      "unsavedDraft": "Kaydedilmemiş düzen taslağı. Saklanan düzen değişmedi.",
+      "viewDetails": "Bu görünüm hakkında",
+      "viewHelp": "Bu görünüm kayıtlı sonuçları gösterir. Kontrol çalıştırmaz.",
+      "viewHelpClose": "Kapat"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# dakika} other {# dakika}}",
+      "hours": "{count, plural, one {# saat} other {# saat}}",
+      "days": "{count, plural, one {# gün} other {# gün}}",
+      "weeks": "{count, plural, one {# hafta} other {# hafta}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Uygulamaya dön",
+        "description": "Rank Tracker bu isteği tamamlayamadı. Yeniden deneyin veya sorun giderilene kadar uygulamaya dönün.",
+        "retry": "Yeniden dene",
+        "status": "500 - sunucu hatası",
+        "title": "Rank Tracker bir hatayla karşılaştı"
+      },
+      "notFound": {
+        "backToApp": "Uygulamaya dön",
+        "description": "Bu sayfa taşınmış olabilir veya hiç var olmamış olabilir.",
+        "status": "404 - bulunamadı",
+        "title": "Bu sayfa kullanılamıyor"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Dağıtım harcama bütçesi tükendi.",
+      "budgetMissing": "Proje harcama bütçesi eksik. Proje sahibinden “Ayarlar > Kullanım” bölümünde aylık bütçe yapılandırmasını isteyin.",
+      "genericFallback": "İşlem tamamlanamadı.",
+      "rateLimited": "Çok fazla istek. Daha sonra yeniden deneyin.",
+      "serverComponentDigest": "Kontrol bizim tarafımızda başarısız oldu (referans: {digest}). Kısa süre sonra yeniden deneyin.",
+      "staleDeployment": "Bu sayfa açıkken bisibility güncellendi. Devam etmek için uygulamayı yenileyin. Kaydedilmemiş değişiklikler kaybolur.",
+      "verificationFailed": "Doğrulama başarısız oldu. Yeniden deneyin.",
+      "usageReconciliationRequired": "Sağlayıcı kullanımı tam olarak doğrulanmadı. Başka bir ücretli istekten önce kullanım geçmişini inceleyin ve mutabakatını yapın."
+    },
+    "firstCheck": {
+      "action": "İlk kontrolü çalıştır",
+      "cancel": "İptal",
+      "confirm": "Onayla ve çalıştır",
+      "loading": "Çalıştırma ayrıntıları yükleniyor...",
+      "manualRunDescription": "Bu manuel çalıştırma, kontrolleri zamanlama dışında hemen başlatır.",
+      "providerOrder": "Yedek sağlayıcı sırası",
+      "providerOrderAriaLabel": "SERP yedek sağlayıcı sırası",
+      "retry": "Yeniden dene",
+      "starting": "Başlatılıyor...",
+      "title": "İlk kontrolü çalıştır",
+      "unavailable": "Çalıştırma ayrıntıları kullanılamıyor.",
+      "errors": {
+        "checkInProgress": "Bu anahtar kelime için bir sıralama kontrolü zaten sürüyor.",
+        "keywordArchived": "Bu anahtar kelime artık sıralama kontrolü için kullanılamıyor.",
+        "loadPlan": "Çalıştırma ayrıntıları yüklenemedi.",
+        "marketInactive": "Bu pazar etkin değil; bu pazarda sıralama kontrolü çalıştırılamaz.",
+        "start": "İlk sıralama kontrolü başlatılamadı."
+      },
+      "notices": {
+        "budgetExhausted": "Aylık sıralama kontrolü bütçesine ulaşıldı.",
+        "noneReady": "İlk kontrol için hazır anahtar kelime yok.",
+        "providerMissing": "Kontrol çalıştırmadan önce bir veri kaynağı seçin.",
+        "raiseBudget": "Bütçeyi yükselt",
+        "sampleProject": "Örnek projeler gerçek kontrol çalıştırmaz.",
+        "reviewUsage": "Kullanımı incele"
+      },
+      "scope": {
+        "allReady": "Hazır olanların tümü ({count, number})",
+        "budget": "Bütçe",
+        "depth": "Derinlik",
+        "depthValue": "İlk {value, number}",
+        "desktop": "Masaüstü",
+        "device": "Cihaz",
+        "engine": "Motor",
+        "google": "Google",
+        "firstKeyword": "İlk anahtar kelime",
+        "frequency": "Sıklık",
+        "location": "Konum",
+        "mobile": "Mobil",
+        "runAriaLabel": "Çalıştırma kapsamı - {count, number} {count, plural, one {anahtar kelime} other {anahtar kelime}} hazır",
+        "title": "Kontrol kapsamı",
+        "queueDetail": "İlk anahtar kelime hemen kontrol edilir; kalan {count, number} {count, plural, one {anahtar kelime} other {anahtar kelime}} kontrol kuyruğuna alınır."
+      },
+      "frequency": {
+        "custom_cron": "Özel cron",
+        "daily": "Günlük",
+        "manual": "Manuel",
+        "monthly": "Aylık",
+        "paused": "Duraklatıldı",
+        "weekly": "Haftalık"
+      },
+      "cost": {
+        "budgetWithCap": "{cap} içinden {spent}",
+        "budgetWithoutCap": "Bu ay {spent}",
+        "estimated": "Tahmini maliyet",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Uygulama bu sayfayı görüntüleyemedi. Tekrar denemek için sayfayı yenileyin.",
+      "retry": "Uygulamayı yenile",
+      "title": "Bir şeyler ters gitti"
+    },
+    "humanVerification": {
+      "ariaLabel": "İnsan doğrulaması",
+      "complete": "Doğrulama tamamlandı.",
+      "expired": "Doğrulamanın süresi doldu. Tekrar doğrulayın.",
+      "failed": "Doğrulama başarısız oldu. Yeniden deneyin.",
+      "unavailable": "İnsan doğrulaması şu anda kullanılamıyor."
+    },
+    "language": {
+      "english": "İngilizce",
+      "label": "Dil"
+    },
+    "localMonitors": {
+      "title": "Yerel izleyiciler",
+      "create": "İzleyici oluştur",
+      "edit": "İzleyiciyi düzenle",
+      "definition": "İzleyici yapılandırması",
+      "subject": "İşletme konumu",
+      "manageSubjects": "İşletme konumlarını yönet",
+      "reviewIntegrations": "Sağlayıcıları incele",
+      "setupOnly": "Bir izleyiciyi kaydetmek yapılandırmasını saklar. Kontrol başlatmaz ve ücret oluşturmaz.",
+      "noSubjects": "Önce etkin bir işletme konumu ekleyin, ardından bu konumu seçin.",
+      "moreSubjects": "Daha fazla işletme konumu",
+      "useCurrentIdentity": "Geçerli konum kimliğini kullan",
+      "keywords": "Anahtar kelimeler",
+      "searchKeywords": "Mevcut anahtar kelimeleri ara",
+      "search": "Ara",
+      "selectedKeywords": "{count} seçildi (en fazla 20)",
+      "noKeywords": "Bu sayfada anahtar kelime yok. Başka bir arama deneyin.",
+      "moreKeywords": "Daha fazla anahtar kelime",
+      "targetCount": "{count} anahtar kelime ve nokta kombinasyonu (en fazla 100)",
+      "validation": "Adı, konumu, anahtar kelimeleri, koordinatları, desteklenen dili, işletim sistemini, harita yakınlaştırmasını ve en fazla 100 hedef sınırını kontrol edin.",
+      "save": "Yapılandırmayı kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "İptal",
+      "status": "Durum",
+      "points": "Noktalar",
+      "revision": "Revizyon",
+      "visibility": "İzleyici görünürlüğü",
+      "activeOnly": "Etkin izleyiciler",
+      "includingArchived": "Arşivlenen izleyicileri dahil et",
+      "moreMonitors": "Daha fazla izleyici",
+      "empty": "Henüz izleyici yok. Mevcut bir işletme konumuyla yeni bir izleyici oluşturun.",
+      "readOnly": "Bu yapılandırmayı görüntüleyebilirsiniz. Değişiklikleri bir proje düzenleyicisi yapabilir.",
+      "readError": "Kayıtlı veriler yüklenemedi. Yeniden deneyin.",
+      "back": "İzleyicilere dön",
+      "archive": "Arşivle",
+      "archiveConfirm": "Bu izleyici arşivlensin mi? Yapılandırması ve geçmişi korunur.",
+      "confirmArchive": "Arşivlemeyi onayla",
+      "mode": "Kayıtlı zamanlama planı",
+      "launchUnavailable": "Bu izleyiciden kontrol çalıştırma henüz desteklenmiyor. Uygun sağlayıcıları görmek için “Sağlayıcılar” bölümünü inceleyin.",
+      "configuredPoints": "Yapılandırılmış noktalar",
+      "pointHelp": "Bunlar kayıtlı örnekleme koordinatlarıdır. Bir çalıştırma bu izleyici sürümüyle açıkça ilişkilendirilene kadar sonuçlar mevcut değildir.",
+      "point": "Nokta",
+      "row": "Satır",
+      "column": "Sütun",
+      "result": "Kaydedilen sonuç",
+      "resultUnavailable": "Kullanılamıyor",
+      "definitionHistory": "Yapılandırma geçmişi",
+      "revisionNumber": "Revizyon {revision}",
+      "showHistory": "Kayıtlı revizyonları göster",
+      "moreHistory": "Önceki revizyonlar",
+      "axesHelp": "Maps için bir işletim sistemi ve harita yakınlaştırması seçin. Değişen seçenekleri kaydetmek bir revizyon oluşturur. Kontrolleri çalıştırmadan önce maliyetini inceleyip yeniden onaylayın.",
+      "fields": {
+        "name": "Ad",
+        "latitude": "Merkez enlemi",
+        "longitude": "Merkez boylamı",
+        "language": "Arama dili kodu",
+        "spacing": "Nokta aralığı (metre)",
+        "cutoff": "Nokta başına en fazla sonuç",
+        "surface": "Arama yüzeyi",
+        "device": "Cihaz",
+        "grid": "Izgara boyutu",
+        "subjectReference": "İşletme konumu referansı",
+        "identityRevision": "Konum kimliği revizyonu",
+        "engine": "Arama motoru",
+        "resultKind": "Sonuç türü",
+        "rankScale": "Pozisyon ölçeği",
+        "operatingSystem": "İşletim sistemi",
+        "zoom": "Harita yakınlaştırması",
+        "calendarReference": "Takvim referansı",
+        "calendarEpoch": "Takvim sürümü",
+        "frequency": "Sıklık",
+        "cron": "Cron ifadesi",
+        "timeOfDay": "Günün saati",
+        "timezone": "Takvim saat dilimi",
+        "jitter": "Zamanlama sapması",
+        "configuredDepth": "Yapılandırılan takvim derinliği",
+        "providerPolicy": "Yapılandırılan sağlayıcı ilkesi",
+        "retainedGrid": "7 × 7 (saklanan geçmiş)",
+        "gridPilotHelp": "Pilot sürüm 1 × 1, 3 × 3 ve 5 × 5 ızgaraları destekler. Daha büyük ızgaralar ayrı kapsam ve bütçe onayı gerektirir."
+      },
+      "surfaces": {
+        "maps": "Maps sonuçları",
+        "local_finder": "Local Finder sonuçları"
+      },
+      "devices": {
+        "desktop": "Masaüstü",
+        "mobile": "Mobil",
+        "unknown": "Bilinmeyen cihaz"
+      },
+      "states": {
+        "active": "Etkin",
+        "archived": "Arşivlendi"
+      },
+      "modes": {
+        "archived": "Arşivlenen zamanlama",
+        "manual": "Manuel",
+        "paused": "Duraklatıldı",
+        "scheduled": "Planlanan zamanlama",
+        "unknown": "Bilinmiyor"
+      },
+      "readiness": {
+        "archived": "Bu izleyici arşivlendi.",
+        "subject_changed": "İşletme konumu değişti. İnceleyip yeni bir revizyon kaydedin.",
+        "keyword_changed": "Seçili bir anahtar kelime değişti veya kullanılamıyor. Seçimi inceleyin.",
+        "manual": "Düzenli çalıştırma etkin değil.",
+        "paused": "Kayıtlı zamanlama planı duraklatıldı.",
+        "schedule_archived": "Kayıtlı zamanlama arşivlendi. Manuel kontroller bu izleyiciyi kullanmaya devam eder.",
+        "definition_changed": "Zamanlama daha eski bir yapılandırmaya dayanıyor.",
+        "calendar_changed": "Takvim değişti veya kullanılamıyor. Zamanlamadan önce inceleyin."
+      },
+      "errors": {
+        "conflict": "Kayıtlı yapılandırma değişti. Yeniden kaydetmeden önce yükleyip inceleyin.",
+        "invalid": "Bazı yapılandırma alanları geçersiz. Formu inceleyin.",
+        "forbidden": "Bu projeyi değiştirme izniniz kalmadı.",
+        "unavailable": "İstenen konum veya izleyici kullanılamıyor. Yeniden yükleyip deneyin."
+      },
+      "reload": "Güncel yapılandırmayı yeniden yükle",
+      "capturedScope": "Kayıtlı ölçüm kapsamı",
+      "capturedCalendar": "Kayıtlı takvim",
+      "noSavedCalendar": "Bu zamanlama planı için kayıtlı takvim yok.",
+      "unrestricted": "Kısıtlamasız",
+      "notSet": "Ayarlanmadı",
+      "metres": "{count} m",
+      "minutes": "{count} dk",
+      "resultKinds": {
+        "local_pack": "Yerel paket",
+        "map_listing": "Maps kaydı",
+        "listing": "Local Finder kaydı"
+      },
+      "rankScales": {
+        "pack_slot": "Yerel paket sırası",
+        "maps_organic": "Maps’te organik pozisyon",
+        "finder_organic": "Local Finder’da organik pozisyon",
+        "finder_group": "Local Finder kayıt grubu (reklam alanlarını içerir)"
+      },
+      "frequencies": {
+        "daily": "Günlük",
+        "weekly": "Haftalık",
+        "monthly": "Aylık",
+        "custom_cron": "Özel cron"
+      },
+      "manual": {
+        "title": "Bu izleyiciyi çalıştır",
+        "help": "Bir bağlantı seçin, toplam görev sayısını ve sağlayıcı ücretini inceleyin, sonra onaylayın. Bu paneli açmak veya kayıtlı durumu yenilemek sağlayıcıya istek göndermez.",
+        "connection": "Sağlayıcı bağlantısı",
+        "chooseConnection": "Bir bağlantı seçin",
+        "noConnection": "Bu izleyiciyi çalıştırmak için “Sağlayıcılar” bölümünde desteklenen bir sağlayıcı bağlayın.",
+        "preview": "Çalıştırmayı incele",
+        "consent": "Sağlayıcı ücretini onayla",
+        "taskCount": "Bu çalıştırma {count} anahtar kelime–nokta görevi gönderir.",
+        "expires": "Teklifin bitişi: {time}",
+        "consentHelp": "Onay yalnızca bu çalıştırmayı yetkilendirir. Bir zamanlamayı etkinleştirmez.",
+        "confirmLaunch": "Onayla ve çalıştır",
+        "refreshRecorded": "Kayıtlı durumu yenile",
+        "noRun": "Henüz kayıtlı çalıştırma yok.",
+        "recordedRun": "Son kayıtlı çalıştırma",
+        "progress": "{total} görevden {complete} tanesi tamamlandı",
+        "receiptHelp": "Kabul durumu bilinmeyen işlemler çözümlenmeden kalır. Yenilemek bir görevi yeniden göndermez ve sağlayıcı sonuçlarını almaz.",
+        "keyword": "Anahtar kelime",
+        "point": "Nokta",
+        "coordinate": "Koordinatlar",
+        "status": "Kayıtlı durum",
+        "pointNumber": "Nokta {number}",
+        "unknown": "Bilinmiyor",
+        "nativeCents": "ABD senti",
+        "errors": {
+          "forbidden": "Bu izleyiciyi başlatamazsınız.",
+          "invalid": "Seçili çalıştırma ayarlarını kontrol edin.",
+          "conflict": "İzleyici veya bağlantısı değişti. Güncel bir çalıştırmayı inceleyin.",
+          "expired": "Teklifin süresi doldu. Güncel bir çalıştırmayı inceleyin.",
+          "unavailable": "Bu çalıştırma şu anda kullanılamıyor. Yeniden denemeden önce kayıtlı durumu yenileyin."
+        },
+        "unavailable": {
+          "capability_unregistered": "Bu yerel arama yeteneği kayıtlı değil. Desteklenen bir yapılandırma seçin.",
+          "connection_unavailable": "Bu bağlantı kullanılamıyor. “Sağlayıcılar” bölümünde inceleyin.",
+          "unsupported": "Sağlayıcı bu izleyici yapılandırmasını desteklemiyor. Arama ayarlarını düzenleyin.",
+          "pricing_unavailable": "Sağlayıcı ücretinin tamamı bilinmiyor. Ücretli bir çalıştırma başlayamaz.",
+          "worker_unavailable": "Yürütme worker’ı devre dışı. Çalıştırmayı kuyruğa almadan önce worker’ı etkinleştirin."
+        },
+        "states": {
+          "awaiting_dispatch": "Başlamayı bekliyor",
+          "cancelled": "İptal edildi",
+          "needs_provider_evidence": "Sağlayıcı onayı bilinmiyor",
+          "pending_reconciliation": "Kanıt incelenmeli",
+          "accounting_pending": "Sağlayıcı ücreti doğrulanıyor",
+          "awaiting_collection": "Kabul edildi; sonuçlar bekleniyor",
+          "owner_release_pending": "Kayıtlı sonuç kesinleştiriliyor",
+          "complete": "Tamamlandı",
+          "unavailable": "Kullanılamıyor"
+        },
+        "queue": {
+          "queued": "Çalıştırma kuyruğa alındı. Worker, başlamadan önce onaylanan kapsamı ve fiyatı yeniden kontrol eder.",
+          "running": "Worker bu çalıştırmayı işliyor.",
+          "blocked": "Bu çalıştırmanın incelenmesi gerekiyor. Kayıtlı sonuçları ve çözümlenmemiş ücretleri korunur.",
+          "complete": "Worker bu çalıştırmayı bitirdi."
+        },
+        "loadingRecorded": "Kayıtlı durum yükleniyor…",
+        "activationRequired": "Bu işlemi yapmak için ücretli bir planı etkinleştirin."
+      },
+      "recurring": {
+        "title": "Düzenli yerel ölçümler",
+        "loading": "Saklanan zamanlama yükleniyor…",
+        "unavailable": "Zamanlama incelenemedi. Yeniden yükleyin ve erişimi, kaynak değişikliklerini veya worker yapılandırmasını kontrol edin.",
+        "disabled": "Otomatik yerel çalıştırma bu dağıtımda devre dışı. Onaydan önce bir operatörün mevcut worker’ı açıkça etkinleştirmesi gerekir. Saklanan çalıştırmalar görüntülenebilir olmaya devam eder.",
+        "calendar": "Takvim",
+        "chooseCalendar": "Mevcut bir takvim seçin",
+        "projectTimezone": "Proje saat dilimi",
+        "connection": "Kendi anahtarınızla bağlantı",
+        "chooseConnection": "Bir bağlantı seçin",
+        "perOccurrence": "Ölçüm başına üst sınır (USD)",
+        "total": "Toplam teklif tavanı (USD)",
+        "maximumOccurrences": "En fazla ölçüm sayısı",
+        "validUntil": "Onay bitişi (yerel saatiniz)",
+        "invalid": "Zorunlu alanları ve sınırları inceleyin.",
+        "policy": "Bu ızgarayı ve takvimi olduğu gibi onaylayın. Zamanı gelen her ölçüm, kaydedilen fiyat sürümü ve tavan dahilinde yeni bir teklif alır. Kaçırılan tam aralıklar atlanır; onayı bilinmeyen görevler yeniden satın almayı engeller. Oluşturulan teklifler, hiç görev gönderilmese bile toplam tavan hesabına dahil edilir.",
+        "review": "Düzenli ölçüm onayını incele",
+        "next": "Sonraki planlanan ölçüm",
+        "validThrough": "Onay bitişi",
+        "issuedCeiling": "Teklifin izin verdiği harcama üst sınırı",
+        "status": "Saklanan durum",
+        "noApproval": "Bu zamanlama planı için etkin bir ücretli düzenli ölçüm onayı yok.",
+        "tooManyChoices": "Seçenekler bu formun sınırını aşıyor. İncelemeden önce takvimleri veya bağlantıları azaltın ya da arşivleyin.",
+        "pause": "Gelecekteki ölçümleri duraklat",
+        "reviewNotice": "Bu onay, gelecekteki ölçümlerin seçtiğiniz bitiş tarihine kadar ve belirlediğiniz sınırlar içinde yapılmasına izin verir. Şu anda sağlayıcıya istek gönderilmez.",
+        "capturedCalendar": "Takvim: {frequency}, {timezone}",
+        "quoted": "Güncel kesin teklif",
+        "approve": "Düzenli ölçümleri onayla",
+        "cancel": "İptal",
+        "states": {
+          "active": "Etkin yetki",
+          "blocked": "Engellendi; yeniden inceleyin",
+          "finished": "Yetki sona erdi"
+        },
+        "frequencies": {
+          "daily": "günlük",
+          "weekly": "haftalık",
+          "monthly": "aylık",
+          "custom_cron": "özel takvim"
+        },
+        "activationRequired": "Bu işlemi yapmak için ücretli bir planı etkinleştirin."
+      },
+      "results": {
+        "title": "Çalıştırma sonuçları",
+        "history": "Çalıştırma geçmişi",
+        "rank": "Nitelikli işletme pozisyonu",
+        "unknown": "Bilinmiyor",
+        "evidence": "Kanıt",
+        "freshness": "Güncellik",
+        "observedAt": "Gözlem zamanı",
+        "receipt": "Makbuz durumu",
+        "points": "Ölçülen noktalar",
+        "grid": "Örneklenen nokta ızgarası",
+        "business": "İşletme",
+        "nativeGroup": "Özgün grup pozisyonu",
+        "nativeAbsolute": "Özgün mutlak pozisyon",
+        "promotion": "Sponsorluk durumu",
+        "identityMatch": "Kimlik eşleşmesi",
+        "pointEvidence": "Saklanan nokta kayıtları",
+        "scope": "Kayda alınan kapsam",
+        "reason": "Kalite nedeni",
+        "none": "Yok",
+        "observedRank": "Kapsam nitelendirmesinden önceki gözlenen pozisyon",
+        "loading": "Saklanan kanıt yükleniyor…",
+        "seedHelp": "Koordinatlar, sağlayıcının teyit ettiği sorgu girdileridir. Gözlemcinin kesin coğrafi konumunu kanıtlamaz. Teyit yoksa durum belirsiz kalır.",
+        "unavailable": "Bu kayıtlı çalıştırma, seçilen proje, izleyici veya zaman için kullanılamıyor.",
+        "empty": "Henüz kayıtlı çalıştırma yok. Bir çalıştırma, açık bir önizleme ve maliyet onayı gerektirir.",
+        "asOf": "Rapor zamanı",
+        "accountingHelp": "Kanıt, rapor zamanı itibarıyla seçilir. Makbuz ve muhasebe durumları güncel durumlarını gösterir.",
+        "topN": "Gözlenen ilk {n}",
+        "observedCoverage": "Gözlenen kapsam",
+        "dataCoverage": "Güncel veri kapsamı",
+        "bounds": "Örnek sınırları",
+        "comparisonHelp": "Güncellik, mevcut proje ilkesini ve izleyicinin kayıtlı ilk planını temel alır. Karşılaştırma için uyumlu kaydedilen kapsamlar gerekir.",
+        "exportCsv": "Yerel CSV v1 olarak dışa aktar",
+        "exportJson": "Yerel JSON v1 olarak dışa aktar",
+        "pointHistory": "Nokta geçmişi",
+        "pointHistoryHelp": "Seçilen aralıkta, tam olarak bu nokta, anahtar kelime, kimlik ve ilke için kayıtlı denemeler. Kapsam değişirse ayrı bir geçmiş başlar.",
+        "pointHistoryMore": "Önceki denemeleri yükle",
+        "evidenceStates": {
+          "positive": "Doğrulanmış pozitif pozisyon",
+          "known_absent": "Yokluğu kanıtlandı",
+          "unknown": "Bilinmiyor",
+          "unsupported": "Desteklenmiyor",
+          "not_observed": "Gözlenmedi"
+        },
+        "freshnessStates": {
+          "fresh": "Güncel",
+          "stale": "Eskimiş",
+          "unknown": "Bilinmiyor"
+        },
+        "matchStates": {
+          "confirmed": "Doğrulandı",
+          "candidate": "Aday",
+          "rejected": "Reddedildi",
+          "unavailable": "Kullanılamıyor"
+        },
+        "promotionStates": {
+          "organic": "Organik",
+          "promoted": "Sponsorlu",
+          "unknown": "Bilinmiyor"
+        },
+        "reasonStates": {
+          "not_completed": "Tamamlanmadı",
+          "unsupported": "Desteklenmeyen kapsam",
+          "missing_scope": "Kapsam kanıtı eksik",
+          "scope_mismatch": "Kapsam farklı",
+          "missing_normalization": "Normalleştirme kanıtı eksik",
+          "invalid_position": "Geçersiz özgün pozisyon",
+          "insufficient_depth": "Yakalama derinliği çok düşük",
+          "current_scope_unavailable": "Güncel kapsam kullanılamıyor",
+          "unproven_absence": "Yokluk kanıtlanmadı",
+          "future_observation": "Gelecekteki gözlem",
+          "missing_observation_time": "Gözlem zamanı eksik"
+        },
+        "historyWindow": "Geçmiş dönemi",
+        "allHistory": "Saklanan tüm geçmiş",
+        "historyDays": "Son {days} gün",
+        "customHistory": "Özel aralık",
+        "historyWindowHelp": "Dönemler kayıtlı rapor zamanında biter ve geçen 24 saatlik günleri kullanır. Tarihler rapor saat diliminizi kullanır. Geçmişi görüntülemek tarama başlatmaz.",
+        "historyBounds": "{from} ile {to} arası",
+        "historyCount": "{count, plural, one {Bu aralıkta # kayıtlı çalıştırma} other {Bu aralıkta # kayıtlı çalıştırma}}",
+        "matcherVersionMixed": "Bu tarama farklı eşleştirme kuralları kullanır. Nokta sonuçları tek tek kullanılabilir; birleşik sıralama metriği kullanılamaz."
+      },
+      "retry": {
+        "title": "Seçilen başarısız noktaları yeniden dene",
+        "help": "Yalnızca reddedildiği veya hiç gönderilmediği kanıtlanan asıl görevleri seçin. Bu, yeni bir teklifle başlatılan yeni bir ücretli çalıştırmadır. Kabul edilen veya çözümlenmemiş görevler, sonuç alma ya da eşitleme sürecini asıl çalıştırmalarında tamamlamalıdır.",
+        "parentCount": "Asıl çalıştırma: {count} hedef.",
+        "childScope": "Seçilen yeniden deneme: {parent} özgün hedeften {selected} tanesi. Kapsam yalnızca bu seçimi anlatır.",
+        "selection": "Asıl noktalar",
+        "point": "Nokta {point}",
+        "confirm": "Ücretli alt küme yeniden denemesini onayla",
+        "queued": "Yeniden deneme kuyruğa alındı: {id}",
+        "reasons": {
+          "eligible_rejected": "Reddedildiği kanıtlandı",
+          "eligible_unsent": "Hiç gönderilmediği kanıtlandı",
+          "accepted_original": "Kabul edildi: asıl görevin sonuçlarını alın",
+          "unknown_acceptance": "Kabul durumu belirsiz: asıl görevin durumunu eşitleyin",
+          "in_progress": "Asıl görev sürüyor",
+          "accounting_pending": "Muhasebe bekliyor",
+          "reconciliation_pending": "Mutabakat bekliyor",
+          "owner_retained": "Özgün sahip korunuyor",
+          "proof_unavailable": "Özgün son durum kanıtı kullanılamıyor"
+        }
+      },
+      "center": {
+        "title": "Ölçüm merkezi",
+        "help": "Koordinatlarını kopyalamak için kayıtlı bir konum seçin. Takip edilen işletme aynı kalır.",
+        "choose": "Kayıtlı bir konum seçin",
+        "search": "Ad veya adres ara",
+        "missingCoordinates": "Kayıtlı koordinat yok",
+        "empty": "Henüz kayıtlı koordinat yok. Bunları bir işletme konumuna ekleyin veya aşağıya girin.",
+        "manual": "Gelişmiş: koordinat girin",
+        "previewEmpty": "Ölçüm noktalarını önizlemek için bir merkez seçin.",
+        "preview": "{count, plural, one {planlanan # nokta} other {planlanan # nokta}}",
+        "previewSpacing": "Nokta aralığı: {metres} m",
+        "previewHelp": "Nokta yerleşimi, kuzey üstte. Henüz sonuç ölçülmedi.",
+        "showPoints": "Nokta koordinatlarını görüntüle",
+        "previewInvalid": "Bu ayarlar bir ızgara oluşturamıyor. Koordinatları ve nokta aralığını kontrol edin."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Bir pazar seçin",
+      "paused": "Duraklatıldı",
+      "add": "{count, plural, one {Pazar ekle} other {# pazar ekle}}",
+      "addMarkets": "Pazar ekle",
+      "allLanguages": "Tüm diller",
+      "cancel": "İptal",
+      "catalog": "Katalog",
+      "desktop": "Masaüstü",
+      "estimateProviderCost": "Sağlayıcı maliyetini tahmin et",
+      "languages": "Diller",
+      "location": "Konum",
+      "locationCity": "Şehir",
+      "locationClearSearch": "Konum aramasını temizle",
+      "locationCountries": "Ülkeler",
+      "locationNoMatching": "Eşleşen konum yok. Başka bir ad deneyin veya ülkeyi seçin.",
+      "locationRegion": "Bölge",
+      "locationRegionsAndCities": "Bölgeler ve şehirler",
+      "locationSearching": "Konumlar aranıyor...",
+      "markets": "Pazarlar",
+      "mobile": "Mobil",
+      "moreLanguages": "Diğer diller",
+      "newMarket": "Yeni pazar",
+      "noMatchingLanguages": "Bu aramayla eşleşen desteklenen dil yok.",
+      "noVolume": "hacim/KD yok",
+      "researchUnavailable": "{language}: bu pazar için arama hacmi veya zorluk verisi yok - pozisyonlar normal şekilde takip edilir.",
+      "searchAllLanguages": "Desteklenen tüm dilleri ara",
+      "searchMarkets": "Pazar ara...",
+      "searchMoreLanguages": "Diğer dilleri ara",
+      "selected": "{count, plural, one {# pazar seçildi} other {# pazar seçildi}}",
+      "suggestedLanguages": "Önerilen diller",
+      "suggestedOnly": "Yalnızca önerilenler",
+      "tracked": "Takip edilen",
+      "trackedMarkets": "Takip edilen pazarlar"
+    },
+    "measurementHelp": {
+      "explain": "Açıkla: {title}",
+      "close": "Kapat",
+      "glossary": "Tam açıklama: {title}",
+      "unknownVersion": "Bu sürüm için ayrıntılı tanım kullanılamıyor.",
+      "neutralDefinition": "Bu rapor bir ölçümü belirtiyor, ancak ayrıntılı tanımı kullanılamıyor.",
+      "contextLoading": "Rapor bağlamı yükleniyor. Tanım yine de görüntülenebilir.",
+      "contextError": "Rapor bağlamı kullanılamıyor. Bu, sıfır sonuç anlamına gelmez.",
+      "unknownValue": "Bilinmiyor",
+      "counts": {
+        "expected": "Beklenen hedefler",
+        "measured": "Kesinleşmiş gözlenen hedefler",
+        "ranked": "Sıralanan hedefler",
+        "knownAbsent": "Yokluğu doğrulanan",
+        "unknown": "Bilinmeyen sonuçlar",
+        "neverChecked": "Hiç gözlenmedi",
+        "failed": "Başarısız denemeler",
+        "stale": "Eskimiş gözlemler",
+        "unsupported": "Desteklenmiyor",
+        "freshDeterminate": "Güncel kesinleşmiş hedefler",
+        "comparable": "Karşılaştırılabilir eşlenmiş hedefler",
+        "metricEligible": "Metriğe uygun hedefler",
+        "unknownFreshness": "Güncelliği bilinmeyen hedefler"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organik görünürlük",
+          "versions": {
+            "v1": {
+              "definition": "İlk 20 pozisyondaki organik sonuçların sürümlü bir endeksi.",
+              "interpretation": "Endeksi; gözlenen kapsam, güncel kesinleşmiş sayılar ve karşılaştırılabilir hedeflerle birlikte inceleyin.",
+              "limitation": "Bu, trafik veya potansiyel müşteri değildir. Bilinmeyen sonuçlar doğrulanmış yokluk değildir; yalnızca kapsamın değişmesi iyileşmeyi kanıtlamaz."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organik ilk 10 oranı",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Organik ilk 10’da doğrulanan, uygun ve kesinleşmiş hedeflerin payı.",
+              "interpretation": "Oranı, aynı kapsamdaki beklenen, ölçülen ve sıralanan sayılarla birlikte okuyun.",
+              "limitation": "Bilinmeyen hedefler sıralama almış veya bulunmuyor olarak kabul edilmez. Aynı yüzde farklı kapsamları gösterebilir; karşılaştırma için karşılaştırılabilir bir küme gerekir."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organik pozisyon",
+          "versions": {
+            "help-v1": {
+              "definition": "Organik bir bağlantının, bildirilen pozisyon ölçeğindeki doğrulanmış pozisyonu.",
+              "interpretation": "Pozisyonları yalnızca uyumlu arama kapsamı ve yöntemi içinde karşılaştırın.",
+              "limitation": "Bir işletme kaydı alanı, Maps kaydı veya arama özelliği varlığı organik pozisyon değildir. Bilinmeyen veya bulunmayan sonuçların yapay bir pozisyonu yoktur."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Arama özelliği varlığı",
+          "versions": {
+            "help-v1": {
+              "definition": "Yerel Google sonuçları gibi bir arama sonuçları bloğunun gözlenip gözlenmediği: normal Google sonuçlarında haritası bulunan işletmeler.",
+              "interpretation": "Görünen bir blok ile o bloktaki doğrulanmış hedef ayrı gözlemlerdir.",
+              "limitation": "Gözlenen bloğun olmaması, doğrulanmış işletmenin olmaması, bilinmeyen kimlik ve desteklenmeyen ölçüm farklı anlamlara gelir."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Yerel Google sonuçları",
+          "versions": {
+            "help-v1": {
+              "definition": "Normal Google sonuçlarında haritası bulunan işletmeler. İşletme slot’u, açıkça doğrulanan şubeyi belirtir.",
+              "interpretation": "Gözlemi, şubenin kararlı kimliği ile özgün blok, sayfa ve slot belirler.",
+              "limitation": "Aynı domain’i kullanan veya benzer bir ad taşıyan bir sonuç yalnızca olası bir eşleşmedir. Sponsorlu sonuçlar ve sponsorluk durumu bilinmeyen sonuçlar organik sonuç sayılmaz. Maps ve Local Finder için ayrı ölçekler kullanılır."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps pozisyonu",
+          "versions": {
+            "help-v1": {
+              "definition": "Google Maps’te, kendi pozisyon ölçeğindeki doğrulanmış işletme kaydı pozisyonu.",
+              "interpretation": "Maps gözlemlerini normal Google sonuçlarından ve Local Finder’dan ayrı tutun.",
+              "limitation": "Bu açıklama, Maps ölçümünün kullanılabilir olduğu anlamına gelmez. Desteklenmeyen ölçüm, eksik bir işletme veya sıfır pozisyon değildir."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder pozisyonu",
+          "versions": {
+            "help-v1": {
+              "definition": "Google’ın genişletilmiş yerel sonuç görünümünde, kendi ölçeğindeki doğrulanmış kayıt pozisyonu.",
+              "interpretation": "Local Finder gözlemlerini, normal sonuçlardaki işletme slot’larından ve Maps’tan ayrı tutun.",
+              "limitation": "Bu açıklama Local Finder ölçümünü etkinleştirmez. Bilinmeyen veya desteklenmeyen gözlemler yokluğu kanıtlamaz."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Sıralananların ortalama pozisyonu",
+          "versions": {
+            "help-v1": {
+              "definition": "Tek bir uyumlu kapsam ve pozisyon ölçeğinde, doğrulanmış pozitif pozisyonu olan hedeflerin ortalama pozisyonu.",
+              "interpretation": "Ortalamayla birlikte sıralanan sayıyı ve kapsamı okuyun.",
+              "limitation": "Bulunmayan veya bilinmeyen hedeflere sıfır ya da 101 pozisyonu atanmaz. Yalnızca gözlemlerin azalması iyileşmeyi kanıtlamaz."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Gözlem zamanı",
+          "versions": {
+            "help-v1": {
+              "definition": "Arama sonucunun gözlendiği andır; raporun veya önbelleğin okunduğu an değil.",
+              "interpretation": "İstenen zaman, kaydedilen zaman, gözlem zamanı ve rapor anının anlamları farklıdır.",
+              "limitation": "Önbellekteki bir sonucu okumak yeni bir gözlem oluşturmaz ve eski veriyi güncel hale getirmez. Eksik geçmiş zaman damgaları bilinmiyor olarak kalır."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Veri kalitesi ve kapsam",
+          "versions": {
+            "help-v1": {
+              "definition": "Gözlenen kapsam, saklanan kesinleşmiş gözlemleri ifade eder. Güncel kapsam ayrıca açık bir güncellik ilkesi gerektirir.",
+              "interpretation": "Beklenen, gözlenen, güncel belirli, bilinmeyen ve karşılaştırılabilir sayıları ayrı okuyun. Karşılaştırılabilir sayı, kapsamı değil eşlenmiş hedefleri anlatır.",
+              "limitation": "Bilinmeyen güncellik, güncel değildir. Başarısız bir deneme, tutulan başarılı bir gözlemle birlikte bulunabilir. Kalite sayıları birbirinden ayrık olmak zorunda değildir."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Karşılaştırılabilir değişim",
+          "versions": {
+            "help-v1": {
+              "definition": "Kapsamı, yöntemi, kimliği ve kanıtı uyumlu gözlemler arasındaki bir değişim.",
+              "interpretation": "Eşlenmiş karşılaştırılabilir sayıyı ve özgün gözlem tarihlerini okuyun. Yüzde puanlık değişim, göreli yüzde değişiminden farklıdır.",
+              "limitation": "Başlangıç verisinin eksik olması, kapsamın değişmesi ya da bir hedefin kümeye girmesi, kümeden çıkması veya yeniden girmesi, sayı olarak ifade edilen olağan bir pozisyon değişikliği sayılmaz. Yalnızca kümedeki hedeflerin değişmesi iyileşmeyi kanıtlamaz."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Gözlenen ve istenen URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Gözlenen URL, o gözlemde gerçekten bulunan sayfadır. İstenen URL, yapılandırılan hedeftir.",
+              "interpretation": "Bir geçmiş kontrolün sonucunu okurken o kontrolün gözlenen URL’sini kullanın.",
+              "limitation": "Bugünün URL’si ya da istenen URL, eksik bir geçmiş gözlenen URL’nin yerini dolduramaz. Eksik kanıta erişilemez."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Sağlayıcı kullanımı ve maliyet",
+          "versions": {
+            "help-v1": {
+              "definition": "Yürütmeden önceki tahmin, kesinleşmeden sonraki doğrulanmış sağlayıcı kullanımından veya maliyetinden ayrıdır.",
+              "interpretation": "Tutarları kendi birimlerinde okuyun. Sağlayıcı maliyeti, müşteri ücreti ve uygulama kredileri ayrı ölçülerdir.",
+              "limitation": "Arama kotası USD değildir. Bilinmeyen bir ücret sıfır değildir. Önbellekten okuma, yeni bir ücretli istek değildir. Yardım güncel fiyatları çekmez ve kontrol çalıştırmaz."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Sonuç derinliği",
+          "versions": {
+            "help-v1": {
+              "definition": "İstenen sonuç derinliği, gözlemin eksiksiz olduğunu kanıtladığı derinlikten farklıdır.",
+              "interpretation": "Eksik bir hedefi gözlemlenen kapsam, sonuç türü, pozisyon ölçeği ve eksiksizlik kanıtına göre yorumlayın.",
+              "limitation": "İstenen derinlik tek başına yokluğu kanıtlamaz. Bilinmeyen eksiksizlik durumu belirsiz kalır; organik eksiksizlik yerel blok eksiksizliğini kanıtlamaz."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Arama konumu",
+          "versions": {
+            "help-v1": {
+              "definition": "Aramanın simüle edildiği yerdir; işletme adresinden ve şube kimliğinden farklıdır.",
+              "interpretation": "Sağlayıcı bir konumu değiştirdiğinde yapılandırılan ve uygulanan arama kapsamını okuyun.",
+              "limitation": "Tek bir şehir gözlemi o şehirdeki her noktayı kapsamaz. Ülke düzeyine geri dönüş, istenen şehir için kanıt değildir."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Zamanlama ve yenileme",
+          "versions": {
+            "help-v1": {
+              "definition": "Zamanlama yeni gözlem ister; görünümü yenilemek saklanan rapor verisini okur.",
+              "interpretation": "Özgün gözlem zamanını ve açıkça belirtilen güncellik politikasını, görünümün yenilendiği andan bağımsız okuyun.",
+              "limitation": "Yardımı açmak veya bir bileşeni okumak sağlayıcı kontrolü başlatmaz, zamanlamayı değiştirmez ve önbellekteki gözlemi yeni bir gözleme çevirmez."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organik görünürlük",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "İlk 20 pozisyondaki organik sonuçların sürümlü endeksi.",
+              "interpretation": "Endeksi; gözlenen kapsam, güncel kesinleşmiş sayılar ve karşılaştırılabilir hedeflerle birlikte inceleyin.",
+              "limitation": "Bu, trafik veya potansiyel müşteri değildir. Bilinmeyen sonuçlar doğrulanmış yokluk sayılmaz; yalnızca kapsamın değişmesi iyileşmeyi kanıtlamaz."
+            },
+            "visibility-top20-v2": {
+              "definition": "Google’ın ilk 20’sinde hacim ağırlıklı sıralama gücü.",
+              "interpretation": "%100, ölçülen her anahtar kelimenin birinci sırada olduğu anlamına gelir. İlk 10 kontrollerinde doğrulanan pozisyonlar da sayılır.",
+              "limitation": "Kapsam 20. pozisyona kadar yokluğu kanıtlamadıkça eksik sonuçlar belirsiz kalır. Bu puanın yanında kapsamı da kontrol edin."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Rakip ses payı",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Seçilen domain’in, seçilen domain’ler genelindeki hacim ağırlıklı doğrusal ilk 10 puanlarından aldığı pay.",
+              "interpretation": "Tüm domain’ler için aynı geçerli anahtar kelime kümesi ve aynı ağırlıklar kullanılır. Yüzdeyi gözlenen kapsam ve güncel kapsamla birlikte değerlendirin.",
+              "limitation": "Bu, seçilen domain’lerin göreli bir endeksidir; pazar payı, trafik veya potansiyel müşteri değildir. Bilinmeyen ve eskimiş gözlemler hariç tutulur; toplam puan sıfırsa yüzde üretilmez. Sürüm 2, eksik arama hacimlerinin ve tamamlanmamış gözlemlerin eski işlenişini değiştirir."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Ölçüm ayarları",
+      "displayHelp": "Bu görünümü düzenlemek, okumak veya gizlemek ölçüm başlatmaz ve zamanlamayı değiştirmez.",
+      "readOnly": "Ayarları inceleyebilirsiniz. Ölçüm ve zamanlama değişiklikleri kullanılamaz.",
+      "manualOnly": "Yalnızca manuel ölçüm; burada zamanlama oluşturulmaz.",
+      "enabled": "Etkin",
+      "paused": "Duraklatıldı",
+      "unavailable": "Kullanılamayan seçenek",
+      "invalidSettings": "İşaretli ayarları inceleyin. Desteklenen bir saat, saat dilimi ve takvim seçimi kullanın. Sapma 0 ile 120 dakika arasında olmalıdır.",
+      "preview": "Ölçüm teklifini incele",
+      "cancel": "İptal",
+      "selectionChanged": "Seçilen kapsam değişti. Bu denetimleri kapatıp yeniden açın.",
+      "quoteReview": "Teklif ve kapsam incelemesi",
+      "scopeReview": "Yapılandırılan ve uygulanan kapsam",
+      "configured": "Yapılandırılan kapsam",
+      "effective": "Uygulanan kapsam",
+      "effectiveUnknown": "Uygulanan kapsam bilinmiyor. Yapılandırılan kapsam, sağlayıcının coğrafi konumunu kanıtlamaz.",
+      "geoHelp": "Şehir veya nokta, alanın tamamının kapsamını değil tek bir sorgu kapsamını seçer. Şube adresi ile arama konumu ayrıdır.",
+      "counts": "{keywords} anahtar kelime; {targets} hedef; {eligible} uygun hedef.",
+      "overlaps": "Bu seçimle çakışan {count} başka etkin çalıştırma var.",
+      "manualEstimate": "Bir manuel çalıştırma için tahmini kullanım",
+      "amountUnknown": "Bilinmeyen tutar",
+      "estimateHelp": "Bunlar her sağlayıcının kendi birimindeki tahminlerdir, onaylanmış kullanım değildir. Kısmi tutarlar yalnızca bilinen hedefleri kapsar. Bilinmeyen asla sıfır sayılmaz. Para birimleri ve birimler birleştirilmez.",
+      "scheduleForecast": "Zamanlama öngörüsü",
+      "calendarWindow": "Sunucu takvimine göre {start} ile {end} arasında ({timezone}) planlanan {count} çalıştırma.",
+      "nextRun": "Sonraki planlı çalıştırma: {time} ({timezone}).",
+      "nextRunUnknown": "Sonraki çalıştırma belirlenmedi.",
+      "noScheduleForecast": "Zamanlama öngörüsü yok.",
+      "quoteMetadata": "Özellik {capability}; tarife {rate}; teklifin geçerlilik sonu {expiry}.",
+      "budgetRecheck": "Bütçe ve yürütme kontrolleri başlatırken yeniden yapılır. Teklif bir rezervasyon veya tahsil edilmiş ücret değildir.",
+      "scheduleDraft": "Gelecek zamanlama",
+      "scheduleHelp": "Bu taslağı düzenlemek güncel zamanlamayı olduğu gibi bırakır. Kaydetmek gelecek çalıştırmaları değiştirir ve hemen tarama başlatmaz.",
+      "manualLaunch": "Manuel ölçüm başlat",
+      "manualConsent": "Tam olarak bu kapsamı ve kendi birimindeki tahmini inceledim; bir manuel çalıştırma talep ediyorum.",
+      "launch": "Manuel çalıştırma iste",
+      "saveSchedule": "Gelecek zamanlama isteğini kaydet",
+      "scheduleConsent": "Takvimi ve tahminleri inceledim; bu değişiklik gelecek çalıştırmalara uygulansın.",
+      "saveScheduleButton": "Gelecek zamanlamayı kaydet",
+      "recoverLaunch": "Aynı başlatma isteğini kurtar",
+      "recoverSchedule": "Aynı zamanlama kaydını kurtar",
+      "actionFailed": "İşlem onaylanamadı. Taslağınız saklandı.",
+      "revisionConflict": "Ayar revizyonu değişti: taslak {base}, güncel {current}.",
+      "reviewConflictHelp": "Güncel ayarları taslağınızla karşılaştırın. Taslağı korursanız incelenen revizyon temel alınır ve yeni bir teklif gerekir.",
+      "reviewCurrent": "Güncel ayarları yenile",
+      "keepDraftNewRevision": "Taslağı incelenen revizyonla koru",
+      "current": "Güncel",
+      "yourDraft": "Taslağınız",
+      "fields": {
+        "provider": "Sağlayıcı",
+        "surface": "Google sonuçları",
+        "geo": "Arama konumu",
+        "language": "Arama dili",
+        "device": "Cihaz",
+        "depth": "İstenen derinlik",
+        "enabled": "Gelecek zamanlanmış ölçümleri etkinleştir",
+        "frequency": "Sıklık",
+        "timezone": "Zamanlama saat dilimi",
+        "timeOfDay": "Yerel saat (HH:mm)",
+        "jitter": "Zaman sapması (dakika)",
+        "weekday": "Haftanın günü",
+        "dayOfMonth": "Ayın günü",
+        "cron": "Özel cron ifadesi"
+      },
+      "devices": {
+        "desktop": "Masaüstü",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Google web sonuçları",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Ülke",
+        "region": "Bölge",
+        "city": "Şehir",
+        "point": "Nokta"
+      },
+      "cadences": {
+        "daily": "Günlük",
+        "weekly": "Haftalık",
+        "monthly": "Aylık",
+        "custom_cron": "Özel cron"
+      },
+      "weekdays": {
+        "Monday": "Pazartesi",
+        "Tuesday": "Salı",
+        "Wednesday": "Çarşamba",
+        "Thursday": "Perşembe",
+        "Friday": "Cuma",
+        "Saturday": "Cumartesi",
+        "Sunday": "Pazar"
+      },
+      "units": {
+        "cents": "sent",
+        "searches": "arama",
+        "test": "test birimi"
+      },
+      "certainty": {
+        "estimate": "Tahmin",
+        "partial": "Bilinen alt toplam; {count} hedef bilinmiyor",
+        "unknown": "{count} hedef için tahmin bilinmiyor"
+      },
+      "sources": {
+        "project": "Projeden devralındı",
+        "schedule": "Zamanlamadan devralındı",
+        "keyword": "Anahtar kelimeden devralındı",
+        "explicit": "Doğrudan geçersiz kılma",
+        "unknown": "Kaynak bilinmiyor"
+      },
+      "basis": {
+        "resolved_request": "Uygulanan seçenekler, planlanan çözümlenmiş isteği tanımlar. Doğrulanmış Google coğrafi konumu değildir.",
+        "retained_observation": "Uygulanan kapsam, saklanan gözlem kanıtını gösterir. Sonraki çalıştırmanın kanıtı değildir.",
+        "unknown": "Uygulanan kapsama ait kanıt yok."
+      },
+      "effectiveAt": "Kapsam kanıtı {time} itibarıyla gözlemlendi.",
+      "degradation": {
+        "none": "Tanımlı bir kapsam daralması bildirilmedi. Bu, ileride sonuçların eksiksiz olacağını göstermez.",
+        "location_coarsened": "Uygulanan konum, yapılandırılandan daha geniş ölçekliydi. Yapılandırılan şehir veya nokta ile karşılaştırılamaz.",
+        "location_unverified": "Sağlayıcı konumu doğrulanmadı.",
+        "language_unverified": "Uygulanan arama dili doğrulanmadı.",
+        "device_unverified": "Uygulanan cihaz doğrulanmadı.",
+        "point_unverified": "Uygulanan nokta doğrulanmadı. Kesin bir nokta kapsamı olduğu sonucunu çıkarmayın.",
+        "scope_unknown": "Uygulanan kapsam bilinmiyor."
+      },
+      "phases": {
+        "previewing": "Teklif alınıyor…",
+        "launching": "Çalıştırma isteniyor…",
+        "saving_schedule": "Zamanlama isteği kaydediliyor…",
+        "launch_unknown": "Başlatma sonucu bilinmiyor. Bu isteği saklayın ve aynı anahtarla kurtarın. Başka bir ücretli istek oluşturmayın.",
+        "schedule_unknown": "Kayıt sonucu bilinmiyor. Bu isteği saklayın ve başka bir kayıt oluşturmadan önce kurtarın.",
+        "started": "Çalıştırma istendi. Bu, onaylanmış sağlayıcı kullanımı değildir.",
+        "saved": "Gelecek zamanlama kaydedildi. Manuel tarama başlatılmadı.",
+        "error": "Teklif alınamadı. Taslağınız saklandı.",
+        "conflict": "Ayar çakışması var. Güncel verileri incelemeniz gerekiyor.",
+        "blocked": "İşlem engellendi.",
+        "saving_intent": "İleriye dönük varsayılanlar kaydediliyor…",
+        "intent_unknown": "Kayıt onaylanamadı. Kapsamı değiştirmeden önce aynı işlemi kurtarın."
+      },
+      "blocks": {
+        "no_provider": "Bağlı bir sağlayıcı yok.",
+        "provider_disabled": "Yapılandırılan bağlantı devre dışı.",
+        "needs_reauth": "Yapılandırılan bağlantının yetkilendirilmesi gerekiyor.",
+        "unsupported_surface": "Kullanılan bu adaptör seçilen sonuç türünü desteklemiyor.",
+        "capability_changed": "Özellik sürümü değişti. Sağlayıcıyı ve sonuç türünü açıkça inceleyip yeniden önizleyin.",
+        "unsupported_device": "Seçilen cihaz desteklenmiyor.",
+        "unsupported_geo": "Seçilen konum desteklenmiyor.",
+        "unsupported_language": "Seçilen arama dili desteklenmiyor.",
+        "unsupported_depth": "Seçilen derinlik desteklenmiyor.",
+        "ambiguous_capability": "Özellik kanıtı belirsiz. Hiçbir seçenek kendiliğinden seçilmez.",
+        "settings_conflict": "Ayarlar değişti. Güncel revizyonu inceleyip teklifi yeniden alın.",
+        "preview_required": "Önce güncel bir teklif alıp inceleyin.",
+        "invalid_quote": "Teklifte geçerli kapsam, maliyet veya takvim kanıtı yok. Yeniden önizleyin.",
+        "preview_expired": "Teklifin süresi doldu. Yeniden önizleyin.",
+        "preview_mismatch": "Kapsam veya fiyat değişti. Yeniden önizleyin.",
+        "rate_changed": "Tarife sürümü değişti. Yeniden önizleyin.",
+        "rate_unavailable": "Güncel tarife sürümü kullanılamıyor. Fiyat varsayılmaz.",
+        "budget_missing": "Gerekli bir bütçe eksik.",
+        "budget_exhausted": "Güncel bütçe tükendi.",
+        "usage_reconciliation_required": "Ücretli işlemlerden önce kullanım eşitlemesi gerekir.",
+        "duplicate": "Bu seçimi kapsayan etkin bir çalıştırma zaten var.",
+        "budget_blocked": "Bütçe bu başlatmayı engelliyor.",
+        "nothing_eligible": "Bu manuel çalıştırma için uygun hedef yok.",
+        "payment_already_executed": "Bu ödeme bir çalıştırma için zaten kullanıldı.",
+        "payment_unavailable": "Bu sağlayıcının ödeme ayrıntıları kullanılamıyor. Ödeme kaynağını Kullanım bölümünde kontrol edin.",
+        "cost_limit_exceeded": "Tahmini işlem, maliyet limitini aşıyor.",
+        "sample_project": "Örnek projeler ücretli ölçüm başlatamaz.",
+        "preview_failed": "Teklif alınamadı. Taslağınız saklandı.",
+        "action_failed": "İşlem onaylanamadı.",
+        "invalid_settings": "Sunucu bu ayarları kaydetmeden reddetti.",
+        "forbidden": "Bu ayarları değiştirme yetkiniz yok.",
+        "unsupported_capability": "Sunucu, desteklenmeyen bir özelliği reddetti.",
+        "measurement_policy_unconfigured": "Yeni kontrollerden önce ölçüm politikasını yapılandırın.",
+        "measurement_policy_unsupported": "Ölçüm politikası güncel adaptörlerle artık uyuşmuyor. Yeniden inceleyip yapılandırın.",
+        "save_intent_first": "Önce konum, dil veya cihaz varsayılanlarını kaydedin, sonra zamanlamayı yeniden inceleyin.",
+        "scheduler_calendar_unavailable": "Geçerli zamanlayıcı modu için öngörü yok. Manuel çalıştırmalar ve zamanlamayı açıkça duraklatma kullanılabilir."
+      },
+      "recoverIntent": "Aynı varsayılan kaydını kurtar",
+      "hostSchedule": "İncelenecek zamanlama",
+      "intentConsent": "İleriye dönük varsayılanları ve varsa bilinmeyen tahmini inceledim.",
+      "scheduleScope": "Tüm zamanlama: {keywords} anahtar kelime ve {targets} hedef; {locations} konum, {languages} dil ve {devices} cihaz.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Çalıştırmayı incelemeden önce ölçüm politikasını yapılandırın.",
+        "measurement_policy_unsupported": "Kayıtlı politikanın, güncel sağlayıcı adaptörü için incelenmesi gerekiyor.",
+        "source_unavailable": "Güncel hedef veya sağlayıcı ayarları kullanılamıyor.",
+        "settings_revision_unavailable": "Güncel ayar revizyonu bu denetimlerle gösterilemiyor.",
+        "default_geo_unavailable": "Varsayılan konum etkin bir pazarda bulunmuyor.",
+        "defaults_missing": "Proje varsayılanları henüz yapılandırılmadı.",
+        "needs_reauth": "Sağlayıcı bağlantısı için yeniden kimlik doğrulaması gerekiyor.",
+        "provider_disabled": "Sağlayıcı bağlantıları devre dışı.",
+        "provider_disconnected": "Hazır sağlayıcı bağlantısı yok.",
+        "provider_missing": "Yapılandırılmış sağlayıcı bağlantısı yok.",
+        "unsupported_capability": "Seçilen adaptör özelliği kullanılamıyor."
+      },
+      "intentScopeHelp": "Bu değişiklik yeni hedef oluşturmaz ve mevcut hedefleri yeniden hedeflemez. {count} mevcut hedef, proje derinliğini devralır.",
+      "intentHelp": "Konum, dil ve cihaz yeni hedeflere uygulanır. Derinlik, devralındığı yerde geçerlidir. Kaydetmek mevcut hedef kimliğini korur ve tarama başlatmaz. Sağlayıcı, manuel çalıştırmada veya seçilen zamanlamada seçilir.",
+      "existingCalendar": "Mevcut zamanlama aşaması",
+      "intentForecastUnknown": "Devralınan derinlik değişikliğinin gelecekteki yinelenen kullanımı bilinmiyor. Manuel teklif ile seçilen zamanlamanın teklifi ayrıdır.",
+      "readFailed": "Güncel ayarlar yüklenemedi. Taslağınız saklandı.",
+      "configurePolicy": "Ölçüm politikasını yapılandır",
+      "saveIntent": "Proje varsayılanlarını kaydet",
+      "quoteExpires": "Teklif {expiry} tarihine kadar geçerli.",
+      "saveIntentButton": "Varsayılanları kaydet",
+      "defaultDepthReview": "Güncel proje derinliği: {current}. Bu varsayılanlar kaydedilince {chosen} kullanılır.",
+      "capabilityEvidence": {
+        "title": "Bu adaptörün saklayabildikleri",
+        "retained_provider_ids": "Kararlı sağlayıcı kimlikleri yalnızca saklanan sonuçlarda varsa kullanılabilir.",
+        "unavailable": "Bu adaptör kararlı yer kimliği sağlamaz.",
+        "organic_group_and_provider_axes_when_retained": "Saklandığında organik grup sırası ile sağlayıcı pozisyon ekseni ayrı kalır.",
+        "organic_group": "Bu adaptör organik grup sırası sağlar.",
+        "coverage": "Kapsam, kaydedilen gözlem meta verisiyle her sonuç türü için ayrı kanıtlanır.",
+        "pagination": "Yokluk için kaydedilmiş eksiksiz bir önek gerekir. İstenen derinlik tek başına yetmez.",
+        "freshness": "Güncellik için kaydedilmiş politika ve sağlayıcı zamanı gerekir. Kanıt yoksa sonuç belirsiz kalır."
+      },
+      "excluded": {
+        "paused": "Duraklatılmış zamanlama",
+        "manual": "Yalnızca manuel zamanlama",
+        "in_progress": "Zaten sürüyor",
+        "no_provider": "Çalıştırılabilir sağlayıcı yok",
+        "other_project": "Bu projenin dışında",
+        "keyword_archived": "Arşivlenmiş anahtar kelime",
+        "market_inactive": "Etkin olmayan pazar"
+      },
+      "excludedTitle": "Hariç tutulan hedefler",
+      "impact": {
+        "scope_changed": "Konum, dil, cihaz veya sonuç türü değiştiyse geçmişle karşılaştırma öncesinde ayrı tanım kanıtı gerekir. Eski gözlemler saklanır.",
+        "policy_changed": "Derinlik veya sağlayıcı politikası değişti. Karşılaştırılabilirlik saklanan tanımlara bağlıdır. Bu önizlemeden çıkarılmaz.",
+        "cadence_only": "Yalnızca sıklık değişti. Hedef kapsamı korunur. Geçmiş veri kalitesi yine kaydedilen tanımlara dayanır.",
+        "unchanged": "Seçilen kapsam ve sıklık başlangıç değeriyle aynı. Geçmiş veri kalitesi yine kaydedilen tanımlara dayanır."
+      },
+      "recovery": {
+        "provider": "Sağlayıcı bağlantısını incele",
+        "market": "Etkin pazarları incele",
+        "defaults": "Proje varsayılanlarını incele",
+        "policy": "Ölçüm politikasını yapılandır",
+        "review": "Güncel ayarları yeniden yükle"
+      },
+      "runAccepted": "{keywords} anahtar kelime ve {targets} hedef için çalıştırma saklandı.",
+      "runReceipt": "Saklanan çalıştırma kaydı",
+      "runReceiptHelp": "Kuyruğa alınan iş, tamamlanmış bir gözlem değildir. Kabul edilen, engellenen veya ertelenen öğelerin sonucu için saklanan çalıştırmayı açın.",
+      "runStatuses": {
+        "planned": "Planlandı",
+        "blocked": "Engellendi",
+        "queued": "Kuyrukta",
+        "running": "Çalışıyor",
+        "cancelling": "İptal istendi",
+        "completed": "Tamamlandı",
+        "cancelled": "İptal edildi"
+      },
+      "viewRun": "Çalıştırma sonuçlarını aç"
+    },
+    "nativeUsage": {
+      "estimated": "Tahmini kullanım",
+      "usage": "Kullanım",
+      "monthly": "Aylık kullanım",
+      "unknown": "Bilinmiyor",
+      "operations": "{count, plural, one {# işlem} other {# işlem}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Tahmini aylık kullanım: {usage}",
+      "delta": "Aylık kullanım değişimi: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {gün} other {gün}}",
+      "actions": {
+        "cancel": {
+          "label": "İptal",
+          "tip": "Henüz gönderilmemiş kontrolleri durdurur. Sağlayıcıya ulaşmış kontroller tamamlanır ve ücretlendirilir."
+        },
+        "pause": {
+          "label": "Duraklat",
+          "tip": "İçe aktarmayı geçerli aydan sonra duraklatır. Daha önce içe aktarılanlar silinmez."
+        },
+        "reconnect": {
+          "label": "Yeniden bağla",
+          "tip": "Bu mülk için Search Console’u yeniden bağlayın."
+        },
+        "resume": {
+          "label": "Sürdür",
+          "tip": "Bu içe aktarmayı kayıtlı kuyruğuna döndürür."
+        },
+        "retry": {
+          "label": "Yeniden dene",
+          "tip": "Tam olarak bu işlemi kayıtlı durumundan yeniden dener."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# dk kaldı} other {# dk kaldı}}",
+      "etaSeconds": "~{count, plural, one {# sn kaldı} other {# sn kaldı}}",
+      "items": "öğe",
+      "nextCheck": "{kind} kontrol ({when})",
+      "nextCheckFirst": "İlk",
+      "nextCheckNext": "Sonraki",
+      "provider": "Sağlayıcı",
+      "relative": {
+        "dueNow": "zamanı geldi",
+        "inDays": "{count, plural, one {# gün sonra} other {# gün sonra}}",
+        "inHours": "{count, plural, one {# saat sonra} other {# saat sonra}}",
+        "inMinutes": "{count, plural, one {# dakika sonra} other {# dakika sonra}}"
+      },
+      "progress": "{title}: {processed, number} / {total, number} {unit} işlendi, {completed, number} tamamlandı, {failed, number} başarısız, {deferred, number} ertelendi",
+      "states": {
+        "budget": "Aylık üst sınıra ulaşıldı{hasResumeDate, select, no { - kalan öğeler atlanır.} other { - gerisi {resumeDate} tarihine kadar atlanır.}}",
+        "cancelled": "{hasActor, select, no {İptal edildi - o ana kadar tamamlananlar saklanır.} other {{actor} tarafından iptal edildi - o ana kadar tamamlananlar saklanır.}}",
+        "cancelling": "İptal ediliyor - sağlayıcıya gönderilmiş kontroller yine de tamamlanır.",
+        "deferred": "Sağlayıcı hız sınırı nedeniyle ertelendi - sonraki zamanlanmış çalıştırmada yeniden denenir.",
+        "failed": "Hiçbiri tamamlanmadı - {provider} her isteği reddetti.",
+        "notConfirmed": "Çalıştırma bitti, ancak sonucu onaylanmadı.",
+        "partial": "{failed, plural, one {# hatayla} other {# hatayla}} bitti - yeniden deneme yalnızca bunları gönderir.",
+        "queued": "İlk kontrolün başlaması bekleniyor.",
+        "quota": "{provider} kotasına ulaşıldı. İçe aktarma, izin verildiğinde otomatik olarak devam eder.",
+        "retrying": "Başarısız kontroller yeniden deneniyor{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} sonuç döndürüyor{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Her öğe tamamlandı.",
+        "worker": "İçe aktarma işleyicisinin durumu gecikti. Yeniden kontrol etmek için yenileyin."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "En son revizyon",
+      "openLatest": "En son görünümü yeni sekmede aç",
+      "reloadLatest": "En son revizyonu yeniden yükle",
+      "reviewLatest": "Taslağı koru ve en son revizyonu kullan",
+      "cancel": "İptal",
+      "conflict": "Bu görünüm değişti. Kaydetmeden önce en son sürümü inceleyin.",
+      "delete": "Görünümü sil",
+      "discard": "Değişiklikleri at",
+      "failed": "Görünüm kaydedilemedi. Değişiklikleriniz duruyor.",
+      "general": "Genel",
+      "modified": "Kaydedilmemiş değişiklikler",
+      "name": "Ad",
+      "personal": "Kişisel",
+      "project": "Proje",
+      "save": "Kaydet",
+      "saveAs": "Farklı kaydet",
+      "saved": "Kaydedildi",
+      "saveChanges": "Değişiklikleri kaydet",
+      "saving": "Kaydediliyor",
+      "setDefault": "Varsayılan olarak ayarla",
+      "unavailableDefault": "Kayıtlı varsayılan görünümünüz kullanılamıyor. “Genel” görünümü gösteriliyor.",
+      "unavailableView": "Bu görünüm kullanılamıyor. Kapsamı değiştirmek için “Genel” görünümünü doğrudan seçin.",
+      "visibility": "Görünürlük",
+      "unavailable_scope": "Bu kapsam kullanılamıyor. Başka bir görünüm seçin veya kullanılamayan filtreyi kaldırın.",
+      "invalid_url": "Bağlantıda geçersiz filtreler var. Bağlantıyı düzeltin veya “Genel” görünümünü seçin.",
+      "unavailable_view": "Bu görünüm kullanılamıyor. Kapsamı değiştirmek için “Genel” görünümünü doğrudan seçin.",
+      "columnOrder": "Sütun sırası",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "privateUnavailable": "Özel görünümler henüz kullanılamıyor.",
+      "privateSharing": "Bu görünümü projeyle paylaşmak için “Proje”yi seçin."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Projelerinize dönün",
+      "description": "Bu proje açık, ancak bağlantının gösterdiği sayfa bu projeye ait değil. Öğe silinmiş veya adres güncel olmayabilir.",
+      "footnote": "404 - Bulunamadı",
+      "pageTitle": "Aradığınız sayfa bulunamadı",
+      "title": "Sayfa bulunamadı"
+    },
+    "providerAccess": {
+      "connect": "Bu alanları kullanmak için bir veri kaynağı seçin.",
+      "supported": "Desteklenen sağlayıcılar: {providers}.",
+      "unavailable": "Bağlantılarınızı kontrol edip başlamak için “Sağlayıcılar” bölümünü açın.",
+      "action": "Sağlayıcıları aç",
+      "reconnect": "Bu alanları kullanmak için seçilen veri kaynağını yeniden bağlayın.",
+      "reconnectAction": "Sağlayıcıyı yeniden bağla",
+      "emptyTitle": "Veri kaynağı seçin",
+      "reconnectTitle": "Seçilen veri kaynağını yeniden bağlayın",
+      "emptyDescription": "Arama çalıştırmak için Sağlayıcılar bölümünde desteklenen bir veri kaynağı seçin.",
+      "reconnectDescription": "Başka bir arama çalıştırmadan önce seçilen veri kaynağını Sağlayıcılar bölümünde yeniden bağlayın.",
+      "connectAction": "Veri kaynağı seçin",
+      "askAdmin": "Kontrollerin başlayabilmesi için bir proje yöneticisinden veri kaynağı seçmesini isteyin.",
+      "unavailableTitle": "Veri kaynağı seçin"
+    },
+    "rankEvidence": {
+      "position": "Pozisyon {position, number}",
+      "partialNoMatch": "Eksik sonuçlarda eşleşme yok",
+      "noMatch": "Eşleşme yok",
+      "partialUnknownDepth": "Eksik sonuçlar; kontrol edilen derinlik bilinmiyor",
+      "partialDepth": "Eksik · #{depth, number} sırasına kadar",
+      "originalTime": "Asıl kontrol: {date}",
+      "costUnknown": "Maliyet belirsiz kalır",
+      "recovered": "Kurtarıldı"
+    },
+    "rankPreflight": {
+      "budget": "Bütçe",
+      "budgetBlocked": "Bütçeye ulaşıldığı için bu çalıştırma duraklatıldı.",
+      "cancel": "İptal",
+      "configuredProvider": "{provider} birincil sağlayıcı olarak ayarlı.",
+      "couldNotLoad": "Çalıştırma tahmini yüklenemedi. Yeniden deneyin.",
+      "couldNotRefresh": "Tahmin güncellenemedi. Yeniden deneyin.",
+      "couldNotStart": "Bu çalıştırma başlatılamadı. Yeniden deneyin.",
+      "depth": "Derinlik",
+      "depthAria": "Sonuç derinliği",
+      "devices": "{count, plural, one {# cihaz} other {# cihaz}}",
+      "duplicate": "Seçili her anahtar kelime şu anda başka bir çalıştırmada kontrol ediliyor, bu nedenle başlatılacak bir şey yok.",
+      "editBudget": "Bütçeyi düzenle",
+      "noProvider": "Sağlayıcı yok",
+      "noProviderBlocked": "Bu kontrolleri çalıştırmadan önce Sağlayıcılar bölümünde bir veri kaynağı seçin.",
+      "openIntegrations": "Sağlayıcıları aç",
+      "openRun": "Çalıştırmayı aç",
+      "pricePerTarget": "Hedef başına fiyat",
+      "primaryProvider": "Birincil sağlayıcı",
+      "primaryProviderAria": "Birincil sağlayıcı",
+      "paymentUnavailable": "Bu sağlayıcının ödeme ayrıntıları kullanılamıyor. Ödeme kaynağını Kullanım bölümünde kontrol edin.",
+      "previewChanged": "Çalıştırma ayrıntıları değişti. Güncel tahmini incelemek için yenileyin.",
+      "runInProgress": "Çalıştırma sürüyor",
+      "runOptions": "Çalıştırma seçenekleri",
+      "runScope": "Çalıştırma kapsamı",
+      "markets": "{count, plural, one {# pazar} other {# pazar}}",
+      "startRun": "Çalıştırmayı başlat",
+      "sampleProject": "Örnek projeler gerçek kontrol çalıştırmaz.",
+      "scopeDescription": "Siz başlatana kadar sağlayıcıya hiçbir şey gönderilmez.",
+      "scopeEquation": "{keywords, plural, one {# anahtar kelime} other {# anahtar kelime}} · {market} · {devices} = {targets, plural, one {# hedef} other {# hedef}}",
+      "scopeMany": "{market} içinde {count, plural, one {# seçili anahtar kelimeyi} other {# seçili anahtar kelimeyi}} kontrol edin",
+      "scopeOne": "{market} pazarında “{keyword}” anahtar kelimesini kontrol edin",
+      "scopeSubtitle": "Başlamadan önce kapsamı inceleyin.",
+      "starting": "Başlatılıyor...",
+      "topDepth": "İlk {depth, number}",
+      "alreadyScheduled": "Zaten zamanlanmış",
+      "cancelRun": "Çalıştırmayı iptal et",
+      "cancellingRun": "İptal ediliyor...",
+      "couldNotCancel": "Bu çalıştırma iptal edilemedi. Yeniden deneyin.",
+      "overlapCancelHint": "O çalıştırmayı iptal edin ya da ikisini de tutup bu pozisyonlar için iki kez ödeme yapın.",
+      "overlapKeepHint": "Bu çalıştırmayı başlatırsanız bu pozisyonlar için iki kez ücretlendirilirsiniz.",
+      "overlapMessage": "{count, plural, one {Bu anahtar kelimelerden # tanesi} other {Bu anahtar kelimelerden # tanesi}}, {status, select, planned {{time} için planlanan} running {devam eden} cancelling {iptali süren} blocked {engellenen} other {kuyruktaki}} bir çalıştırmada da yer alıyor.",
+      "overlapMore": "+{count, plural, one {# çalıştırma daha} other {# çalıştırma daha}}",
+      "runMarket": "Tüm pazar için kontrolleri çalıştırın",
+      "scopeMarket": "{market} içindeki tüm anahtar kelimeleri kontrol edin",
+      "marketDescription": "Tablo filtreleri ve sayfa ne olursa olsun, bu pazardaki izlenen her anahtar kelimeyi ve cihazı kapsar. Sıralama takibi zamanlamanız aynı kalır.",
+      "runCounts": "{keywords, plural, one {# anahtar kelime} other {# anahtar kelime}} · {targets, plural, one {# kontrol} other {# kontrol}}",
+      "nothingToCheck": "Bu kapsamda kontrol edilecek anahtar kelime yok.",
+      "startUnconfirmed": "Başlatma yanıtı kayboldu. Aynı çalıştırmayı ikinci kez başlatmadan kurtarmak için yeniden deneyin.",
+      "refreshEstimate": "Tahmini yenile",
+      "maximumCost": "Bu, çalıştırmanın en yüksek maliyetidir. Daha önce sıralamada olup artık görünmeyen veya sorgusu sonuç döndürmeyen bir anahtar kelime bir kez daha kontrol edilir; çoğu kontrol bunun yarısına mal olur.",
+      "marketInactive": "Bu pazar artık etkin değil. Kontrol başlatmadan önce yeniden etkinleştirin.",
+      "keywordsArchived": "Bu anahtar kelimeler arşivlendi. Başka bir kapsam seçmek için sayfayı yenileyin.",
+      "measurementPolicy": "Ölçüm politikası",
+      "configureMeasurementPolicy": "Politikayı yapılandır",
+      "measurementPolicyUnconfigured": "Yeni kontrollerden önce ölçüm politikasını yapılandırın.",
+      "measurementPolicyUnsupported": "Ölçüm politikası güncel adaptörlerle artık uyuşmuyor. Yeniden inceleyip yapılandırın.",
+      "nextScheduledCheck": "Sonraki zamanlanmış kontrol",
+      "futureScheduledCheck": "{count, plural, one {Bu anahtar kelimelerden # tanesinin} other {Bu anahtar kelimelerden # tanesinin}} {time} için planlanmış bir kontrolü var. Şimdi de kontrol edebilirsiniz."
+    },
+    "realtime": {
+      "newResults": "Yeni sonuçlar",
+      "show": "Göster"
+    },
+    "reviewedDefaults": {
+      "title": "İleriye dönük varsayılanları inceleyin",
+      "scope": "{place}, {language}, {device}; derinlik {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; sapma {jitter} dakika.",
+      "impact": "Mevcut hedefler yeniden hedeflenmez ve yeni hedef oluşturulmaz. {count} mevcut hedef proje derinliğini devralır.",
+      "estimateUnknown": "Bu derinlik değişikliğinin gelecekteki yinelenen kullanımı bilinmiyor. Her ücretli çalıştırmayı ayrı inceleyin.",
+      "estimateUnchanged": "Devralınan derinlik kullanımı değişmedi. Bu kayıt ölçüm başlatmaz.",
+      "policyUnknown": "Ölçüm politikası kullanılamıyor. İleriye dönük ayarları kaydetmek politikayı yapılandırmaz ve ücretli çalıştırmayı etkinleştirmez.",
+      "expiry": "Bu incelemenin süresi {time} itibarıyla dolar.",
+      "consent": "Tam olarak bu ileriye dönük varsayılanları ve varsa bilinmeyen kullanımı inceledim.",
+      "recover": "Kayıt sonucu onaylanmadı. Düzenlemeden önce aynı komutu kurtarın.",
+      "retry": "Aynı kaydı kurtar",
+      "review": "Değişiklikleri incele",
+      "confirmSave": "İncelenen kaydı onayla",
+      "stopAtMatch": "Hedef bulunduğunda durur.",
+      "scanFullDepth": "İncelenen derinliğin sonuna kadar devam eder."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Çalıştırma, zamanlanmış saatini bekliyor."
+        },
+        "blocked": {
+          "description": "Tükenmiş bir bütçe veya eksik bir sağlayıcı gibi bir sorun çalıştırmayı durdurur."
+        },
+        "queued": {
+          "description": "Çalıştırma kabul edildi ve ilk kontrolünü bekliyor."
+        },
+        "running": {
+          "description": "Çalıştırma hedeflerini kontrol ediyor."
+        },
+        "cancelling": {
+          "description": "Başlamış kontroller bitince çalıştırma durur."
+        },
+        "succeeded": {
+          "description": "Her hedef için sonuç alındı."
+        },
+        "partial": {
+          "description": "Bazı hedefler için sonuç alındı, bazıları için alınmadı."
+        },
+        "deferred": {
+          "description": "Çalıştırma hedeflerini erteledi ve bunlar için ücret almadı."
+        },
+        "failed": {
+          "description": "Kontroller başarısız olduğu veya atlandığı için hiçbir hedef için sonuç alınamadı."
+        },
+        "cancelled": {
+          "description": "Çalıştırma istek üzerine durdu ve aldığı sonuçları saklıyor."
+        },
+        "not_confirmed": {
+          "description": "Çalıştırma bitti, ancak kayıtlı bir sonucu yok."
+        },
+        "skipped": {
+          "description": "Etkin anahtar kelime yok"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Kuyrukta",
+          "description": "İçe aktarma başlamayı bekliyor."
+        },
+        "importing": {
+          "label": "İçe aktarılıyor",
+          "description": "İçe aktarma Google’dan arama verisi alıyor."
+        },
+        "paused": {
+          "label": "Duraklatıldı",
+          "description": "Bir kullanıcı içe aktarmayı duraklattı; devam ettirilene kadar bekler."
+        },
+        "waiting_for_google": {
+          "label": "Google bekleniyor",
+          "description": "Google istekleri sınırlıyor. İçe aktarma, mümkün olduğunda otomatik olarak devam eder."
+        },
+        "reconnect_required": {
+          "label": "Yeniden bağlama gerekli",
+          "description": "İçe aktarma için Search Console’u yeniden bağlamanız gerekiyor."
+        },
+        "waiting_for_data": {
+          "label": "Veri bekleniyor",
+          "description": "Google’ın bu mülk için henüz kesin arama verisi yok."
+        },
+        "delayed": {
+          "label": "Gecikti",
+          "description": "İşleyicisi kullanılamadığı için içe aktarma devam edemiyor."
+        },
+        "failed": {
+          "label": "Başarısız",
+          "description": "Son içe aktarma denemesi başarısız oldu ve yeniden denenmesi gerekiyor."
+        },
+        "completed": {
+          "label": "Tamamlandı",
+          "description": "İçe aktarma bitti."
+        },
+        "status_unavailable": {
+          "label": "Durum kullanılamıyor",
+          "description": "Uygulama şu anda güncel içe aktarma durumunu okuyamıyor."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Özel · {expression}",
+      "daily": "Günlük {time}",
+      "monthly": "Aylık · {day} {time}",
+      "noFixedTime": "Sabit saat yok",
+      "weekly": "Haftalık · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# anahtar kelimenin zamanlaması incelenmeli} other {# anahtar kelimenin zamanlaması incelenmeli}}",
+      "detail": "Bu anahtar kelimeler için otomatik kontroller duraklatıldı. “Zamanlamalar” bölümünde bunlar için bir zamanlama seçin. Diğer anahtar kelimeler yapılandırıldığı şekilde devam eder.",
+      "review": "Etkilenen anahtar kelimeleri göster",
+      "schedules": "“Zamanlamalar” bölümünü aç",
+      "affected": "Etkilenen anahtar kelimeler",
+      "detailShort": "Siz bir zamanlama seçene kadar otomatik kontroller duraklatılır.",
+      "reviewShort": "Anahtar kelimeleri göster"
+    },
+    "setupVideo": {
+      "fallback": "Tarayıcınız videoyu desteklemiyor.",
+      "open": "Videoyu aç"
+    },
+    "siteNotFound": {
+      "backToApp": "Uygulamaya dön",
+      "description": "Bulabildiğimiz her URL’yi izledik ve bu sayfa sıralamaya girmedi. Taşınmış veya hiç var olmamış olabilir.",
+      "docsLink": "Hâlâ çözemediniz mi? Belgeleri okuyun",
+      "goToHomepage": "Ana sayfaya git",
+      "goToSignIn": "Oturum açma sayfasına git",
+      "kicker": "404 - Bulunamadı",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "Bunun yerine şunlardan birini deneyin",
+      "title": "Bu sayfa dizinde yok"
+    },
+    "tokens": {
+      "githubRepository": "GitHub deposu",
+      "githubStars": "GitHub’da {count, plural, one {# yıldız} other {# yıldız}}",
+      "remove": "{value} öğesini kaldır"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Veri zamanı",
+        "title": "Kullanım",
+        "customerCharges": "Müşteri ücretleri",
+        "loading": "Kullanım özeti yükleniyor.",
+        "empty": "Bu dönemde kullanım yok.",
+        "forbidden": "Bu kapsam için kullanımı görüntüleyemezsiniz.",
+        "failed": "Kullanım özeti şu anda kullanılamıyor.",
+        "incomplete": "Özet dönemin tamamını kapsayamadı. Dönemi daraltıp yeniden deneyin.",
+        "unknownOperations": "Ölçümü bilinmeyen işlemler"
+      },
+      "cost": {
+        "asOf": "Veri zamanı",
+        "title": "Sağlayıcı maliyeti",
+        "description": "Bu dönemde izlenen kullanıma ait sağlayıcı ücretleri.",
+        "loading": "Maliyet özeti yükleniyor.",
+        "empty": "Bu dönemde takip edilen maliyet yok.",
+        "forbidden": "Bu kapsamın maliyetlerini görüntüleyemezsiniz.",
+        "failed": "Maliyet özeti şu anda kullanılamıyor.",
+        "incomplete": "Dönemin tamamı özetlenemedi. Maliyet bilgisi mevcut değil.",
+        "byok": "Kendi anahtarınız",
+        "platform": "Platform tarafından karşılanan",
+        "costOwner": "Maliyet sahibi",
+        "funding": "Finansman kaynağına göre"
+      },
+      "table": {
+        "title": "Kullanım ayrıntısı",
+        "funding": "Finansman kaynağı",
+        "byok": "Kendi anahtarınız",
+        "platform": "Platform tarafından karşılanan",
+        "cost": "Maliyet",
+        "customerCharges": "Müşteri ücretleri",
+        "cents": "sent",
+        "certainty": "Kesinlik",
+        "unknownOperations": "Bilinmeyen işlemler",
+        "measured": "Ölçülen",
+        "estimated": "Tahmini",
+        "unknown": "Bilinmiyor",
+        "unavailable": "Kullanılamıyor",
+        "loading": "Kullanım yükleniyor.",
+        "empty": "Bu dönemde kullanım yok.",
+        "forbidden": "Bu kapsamın kullanımını görüntüleyemezsiniz.",
+        "failed": "Kullanım şu anda kullanılamıyor.",
+        "next": "Sonraki sayfa",
+        "first": "İlk sayfa"
+      },
+      "exceptions": {
+        "title": "Dikkat gerekiyor",
+        "next": "Sonraki sayfa",
+        "first": "İlk sayfa",
+        "operation": "İşlem",
+        "provider": "Sağlayıcı",
+        "principal": "Sorumlu",
+        "kind": "İstisna",
+        "state": "Durum",
+        "age": "Süre",
+        "reservation_expired": "Rezervasyon süresi doldu",
+        "lease_expired": "İşlem tahsis süresi doldu",
+        "pending": "Kanıt bekleniyor",
+        "loading": "İstisnalar yükleniyor.",
+        "empty": "Bu dönemde istisna yok.",
+        "forbidden": "Bu kapsamın işlemlerini görüntüleyemezsiniz.",
+        "failed": "İstisnalar şu anda kullanılamıyor."
+      },
+      "budget": {
+        "used": "Kullanılan",
+        "reserved": "Ayrılan",
+        "remaining": "Kalan",
+        "limit": "Sınır",
+        "hardLimit": "Katı sınır",
+        "alert": "Uyarı",
+        "resets": "Sıfırlanır",
+        "noReset": "Sıfırlama yok",
+        "unlimited": "Sınırsız",
+        "unavailable": "Kullanılamıyor",
+        "unknown": "Bilinmiyor",
+        "redacted": "Bu paylaşılan bütçe geçerlidir, ancak tutarları sizin için gizlenmiştir.",
+        "block": "Sınırda durdurur",
+        "allow": "Aşıma izin verir",
+        "ok": "Bütçe içinde",
+        "warning": "Uyarı",
+        "exceeded": "Sınır aşıldı",
+        "loading": "Bütçeler yükleniyor.",
+        "empty": "Geçerli bütçe yok.",
+        "forbidden": "Bu bütçeleri görüntüleyemezsiniz.",
+        "failed": "Bütçeler şu anda kullanılamıyor.",
+        "noLimit": "Sınır yok",
+        "setLimit": "Sınır belirle",
+        "perMonth": "/ ay",
+        "overBy": "{amount} aşıldı",
+        "reservedHint": "Çalışan veya kuyruktaki kontroller için ayrılır. Otomatik güncellenir; düzenlenemez.",
+        "reservedInfo": "Ayrılan kullanım hakkında"
+      },
+      "overview": {
+        "unknown": "Kullanım bilinmiyor",
+        "empty": "Henüz bağlantı yok.",
+        "ok": "Bütçe içinde",
+        "warning": "Sınıra yakın",
+        "exceeded": "Sınır aşıldı",
+        "partial": "Ölçüm sürüyor",
+        "loading": "Kullanım yükleniyor."
+      },
+      "measurement": {
+        "measured": "Ölçülen",
+        "estimated": "Tahmini",
+        "unknown": "Bilinmiyor",
+        "unavailable": "Kullanılamıyor",
+        "cents": "sent"
+      },
+      "units": {
+        "cents": "sent",
+        "customer_cents": "Kredi",
+        "units": "Faturalandırma birimleri",
+        "searches": "Aramalar",
+        "apiUnits": "API birimleri",
+        "requests": "İstekler",
+        "budget_cents": "sent",
+        "paid_attempts": "Ücretli denemeler"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {faturalandırma birimi} other {faturalandırma birimi}}",
+        "searches": "{count, plural, one {arama} other {arama}}",
+        "apiUnits": "{count, plural, one {API birimi} other {API birimi}}"
+      },
+      "dimensions": {
+        "connection": "Bağlantı",
+        "provider": "Sağlayıcı",
+        "surface": "Sonuç türü",
+        "source": "Kaynak"
+      },
+      "other": {
+        "project": "Proje",
+        "retained": "Saklanan bağlantı",
+        "app": "Uygulama ve zamanlamalar",
+        "programmatic": "API ve agent’lar",
+        "any": "Tüm trafik",
+        "rank_check": "Sıralama kontrolü",
+        "operation": "Diğer işlem",
+        "worker": "Zamanlanmış işleyici",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Ayrılmış işlem",
+        "dispatch_intended": "Gönderim planlandı",
+        "pending": "Beklemede",
+        "settled": "Kesinleşti",
+        "released": "Serbest bırakıldı"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Backlink profilinizin 0 ile 100 arası logaritmik ölçekteki gücü.",
+      "attribution": "Ahrefs Domain Rating",
+      "chartLabel": "{domain} için Domain Rating geçmişi",
+      "daily": "Günde bir kontrol",
+      "own": "Ahrefs anahtarınız",
+      "hosted": "Yönetilen bağlantı",
+      "noSource": "Ahrefs bağlantısı yok",
+      "connect": "Ahrefs’i bağla",
+      "manageConnection": "Bağlantıyı yönet",
+      "settings": "Takip ayarları",
+      "empty": "Domain Rating geçmişiniz burada başlar",
+      "emptyHelp": "İlk ölçümü kaydetmek için Ahrefs’i bağlayın. Günlük kontroller geçmişinizi otomatik olarak oluşturur.",
+      "waiting": "İlk günlük kontrol bekleniyor. Bağlantınız hazır.",
+      "paused": "Takip duraklatıldı",
+      "noDomain": "Takibe başlamak için projeye bir domain ekleyin.",
+      "failure": "Son kontrol başarısız oldu. Geçmişiniz korunuyor. Sonraki kontrol yarın yapılacak.",
+      "latest": "Son puan",
+      "change": "Bu dönemde {value}",
+      "unchanged": "Bu dönemde değişiklik yok",
+      "single": "İlk gözlem",
+      "noValue": "Henüz ölçüm yok",
+      "range": "Geçmiş aralığı",
+      "days": "{count} gün",
+      "trackingTitle": "Domain Rating takibi",
+      "trackingHelp": "Bu projedeki domain için her gün (UTC) bir Ahrefs Domain Rating ölçümü kaydedilir. Bunu kapatmak geçmişinizi korur.",
+      "enable": "Domain Rating’i her gün takip et",
+      "save": "Kaydet",
+      "saved": "Takip ayarları kaydedildi.",
+      "saveError": "Takip ayarları kaydedilemedi. Yeniden deneyin.",
+      "lastSuccess": "Son başarılı kontrol: {date}",
+      "unknown": "Henüz tamamlanan kontrol yok",
+      "missing": "Ölçüm yok",
+      "history": "Ölçüm geçmişi",
+      "date": "Tarih",
+      "rating": "Puan"
+    },
+    "chartMarkers": {
+      "note": "Not",
+      "deploy": "Dağıtım",
+      "content": "İçerik",
+      "sitemap": "Site haritası",
+      "searchEngine": "Google güncellemesi",
+      "fromAnnotations": "İşaretler “Açıklamalar” bölümünden gelir.",
+      "openAnnotations": "“Açıklamalar” bölümünü aç",
+      "hideMarkers": "İşaretleri gizle",
+      "showMarkers": "İşaretleri göster",
+      "legendAria": "Açıklama işaretleri",
+      "markers": "İşaretler",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# açıklama} other {# açıklama}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# açıklama} other {# açıklama}}",
+      "clusterMore": "+{count, number} daha",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# açıklama} other {# açıklama}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "İçerik güncellendi",
+      "deindexedTitle": "URL dizinden kaldırıldı",
+      "deployFallback": "Dağıtım",
+      "noteFallback": "Not",
+      "sitemapTitle": "Site haritası: {added, plural, one {# eklendi} other {# eklendi}}, {removed, plural, one {# kaldırıldı} other {# kaldırıldı}}",
+      "primaryConversion": "Birincil dönüşüm kaynağı {from} iken artık {to}",
+      "conversionSource": {
+        "none": "yok",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Zamanlama maliyetini incele",
+      "description": "Sonraki 30 gün için tahmini sağlayıcı maliyeti.",
+      "before": "Önce",
+      "after": "Sonra",
+      "unknown": "Bilinmiyor",
+      "cancel": "İptal",
+      "confirm": "Onayla",
+      "changed": "Maliyet değişti. Onaylamadan önce güncel tahmini inceleyin.",
+      "emptyScheduleCreated": "Boş zamanlama oluşturuldu. İptal ederseniz boş kalır ve bu anahtar kelimeler mevcut zamanlamalarını korur.",
+      "capacity": "Bu değişiklik plan sınırınızı aşıyor. Onaylarsanız kayıt, planınız izin vermedikçe reddedilir.",
+      "capacityDetail": "{dimension}: öngörülen {projected}, sınır {limit}.",
+      "reasons": {
+        "cost_increase": "Tahmini yinelenen maliyet artıyor.",
+        "manual_to_scheduled": "Manuel anahtar kelimeler otomatik olarak kontrol edilecek.",
+        "provider_route_change": "Kontroller için kullanılan sağlayıcı değişiyor.",
+        "price_unknown": "Bazı sağlayıcı fiyatları bilinmiyor. Nihai maliyet değişebilir."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Zamanlanmış anahtar kelimeler",
+        "scheduleFrequencies": "Haftalık kontroller",
+        "promptSchedules": "Haftalık prompt kontrolleri"
+      },
+      "previewFailed": "Bu değişiklik önizlenemedi. Yeniden deneyin."
+    }
+  }
+}

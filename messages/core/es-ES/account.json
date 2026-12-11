@@ -7,8 +7,8 @@
       "connected": "Conectado",
       "connectedDetail": "Conectado a {provider}",
       "connecting": "Conectando",
-      "description": "Vincula un proveedor para iniciar sesión con un clic. Ahora se inicia sesión con el código de acceso por correo; OAuth es opcional.",
-      "notConnectedDetail": "Sin conectar. Ahora se inicia sesión con el código de acceso por correo.",
+      "description": "Vincula un proveedor para iniciar sesión con un clic. Actualmente el inicio de sesión se realiza mediante código por correo; OAuth es opcional.",
+      "notConnectedDetail": "Sin conectar. Actualmente el inicio de sesión se realiza mediante código por correo.",
       "providerUnavailable": "El inicio de sesión con {provider} no está configurado.",
       "title": "Cuentas conectadas"
     },
@@ -21,7 +21,7 @@
     },
     "demo": {
       "description": "Esta cuenta compartida es de solo lectura. No se pueden cambiar el correo, el perfil ni los ajustes de seguridad.",
-      "title": "Cuenta de demostración"
+      "title": "Cuenta demo"
     },
     "email": {
       "codeSent": "Si esta dirección se puede usar, recibirás un código de verificación.",
@@ -37,7 +37,7 @@
         "verificationCodeInvalidOrExpired": "El código de verificación no es válido o ha caducado. Solicita uno nuevo."
       },
       "invalidCode": "Introduce el código de verificación de 6 dígitos.",
-      "invalidEmail": "Introduce un correo de cuenta válido.",
+      "invalidEmail": "Introduce una dirección de correo válida para la cuenta.",
       "label": "Correo de la cuenta",
       "sendCode": "Enviar código",
       "sendError": "No se ha podido enviar el código de verificación.",
@@ -70,7 +70,7 @@
     },
     "profile": {
       "copyUserId": "Copiar el ID de usuario",
-      "description": "Así apareces en bisibility. Tu correo es tu identidad de inicio de sesión.",
+      "description": "Así apareces en bisibility. Tu correo es tu identificador de acceso.",
       "displayName": "Nombre visible",
       "email": "Correo electrónico",
       "nameRequired": "El nombre es obligatorio.",
@@ -86,7 +86,7 @@
     },
     "privacy": {
       "action": "Revisar preferencias",
-      "description": "Revisa o cambia en este navegador tus preferencias opcionales de analítica y de grabaciones de la configuración inicial.",
+      "description": "Revisa o cambia las preferencias opcionales de analítica y de grabación de la configuración inicial guardadas en este navegador.",
       "title": "Opciones de privacidad"
     },
     "security": {
@@ -134,19 +134,19 @@
         "working": "Procesando",
         "manage": {
           "backup": {
-            "description": "Verifica un factor actual antes de sustituir todos los códigos de recuperación existentes.",
+            "description": "Verifica un método actual antes de sustituir todos los códigos de recuperación existentes.",
             "label": "Generar códigos nuevos"
           },
           "disable": {
-            "description": "Verifica un factor actual antes de desactivar la verificación en dos pasos. Se cerrará la sesión en todos tus dispositivos.",
+            "description": "Verifica un método actual antes de desactivar la verificación en dos pasos. Se cerrará la sesión en todos tus dispositivos.",
             "label": "Desactivar la verificación en dos pasos"
           },
           "replace": {
-            "description": "Verifica un factor actual antes de sustituir la aplicación de autenticación.",
+            "description": "Verifica un método actual antes de sustituir la aplicación de autenticación.",
             "label": "Continuar"
           },
           "setup": {
-            "description": "Por seguridad, el registro inicial requiere que hayas iniciado sesión en los últimos cinco minutos.",
+            "description": "Por seguridad, la configuración inicial requiere que hayas iniciado sesión en los últimos cinco minutos.",
             "label": "Continuar"
           }
         },
@@ -199,15 +199,15 @@
             "label": "Administración"
           },
           "read": {
-            "description": "Leer los proyectos y sus datos.",
+            "description": "Consultar los proyectos y sus datos.",
             "label": "Lectura"
           },
           "write": {
-            "description": "Leer y modificar los datos de los proyectos.",
+            "description": "Consultar y modificar los datos de los proyectos.",
             "label": "Escritura"
           }
         },
-        "scopeLabel": "Ámbito",
+        "scopeLabel": "Alcance",
         "storedPrefix": "Guardado como {prefix}",
         "title": "Tokens de acceso personal"
       },
@@ -256,13 +256,13 @@
         "manageTokens": "Gestionar tokens personales",
         "cancel": "Cancelar",
         "revoking": "Revocando",
-        "error": "No se pudo revocar el acceso. Inténtalo de nuevo.",
+        "error": "No se ha podido revocar el acceso. Inténtalo de nuevo.",
         "scopes": {
           "identity": "Confirmar tu identidad",
-          "profile": "Leer tu perfil",
-          "email": "Leer tu correo electrónico",
+          "profile": "Consultar tu perfil",
+          "email": "Consultar tu correo electrónico",
           "renew": "Renovar el acceso",
-          "read": "Leer datos de proyectos",
+          "read": "Consultar datos de proyectos",
           "write": "Modificar datos de proyectos",
           "admin": "Gestionar proyectos y accesos",
           "tokens": "Crear tokens de API",
@@ -287,14 +287,14 @@
       "description": "Son tuyas y <emphasis>se aplican en todos los dispositivos desde los que inicias sesión.</emphasis>",
       "landing": {
         "ariaLabel": "Página de inicio predeterminada",
-        "ai-visibility": "Visibilidad en IA",
+        "ai-visibility": "AI Visibility",
         "backlinks": "Backlinks",
         "competitors": "Competidores",
         "dashboard": "Panel",
-        "domain-overview": "Visión general del dominio",
+        "domain-overview": "Domain Overview",
         "keyword-research": "Investigación de palabras clave",
         "label": "Página de inicio predeterminada",
-        "rank-tracker": "Seguimiento de posiciones",
+        "rank-tracker": "Rank Tracker",
         "pages": "Páginas",
         "search-console": "Search Console",
         "annotations": "Anotaciones"
@@ -328,19 +328,19 @@
       "next": "Tu próxima visita inicia el día 1.",
       "milestone": "{count} de 7 días",
       "today": "Hoy",
-      "help": "Cada día cuenta una vez, en {zone}. Una pausa reinicia la racha actual; las insignias se conservan.",
-      "criteria": "Las visitas cuentan cuando la aplicación está visible. Las búsquedas, auditorías, informes guardados y solicitudes personales admitidas cuentan como práctica. Las tareas automáticas, estimaciones y errores no cuentan.",
+      "help": "Cada día cuenta una vez, según {zone}. Si fallas un día, la racha actual se reinicia; las insignias obtenidas se conservan.",
+      "criteria": "Las visitas cuentan cuando la aplicación está visible. Las búsquedas completadas, las auditorías, la apertura de informes guardados y las solicitudes personales de API admitidas cuentan como práctica. Las tareas automáticas, las estimaciones y las solicitudes fallidas no cuentan.",
       "settings": "Tus preferencias",
       "participate": "Registrar mi actividad",
       "showHeader": "Mostrar mi racha en la cabecera",
       "email": "Avisarme por correo al obtener una insignia",
-      "zone": "Límite del día",
+      "zone": "Cambio de día",
       "restart": "Reiniciar mis rachas en la zona horaria seleccionada",
       "restartHelp": "Cambiar la zona inicia un calendario nuevo. Se conservan las insignias y las mejores rachas.",
       "save": "Guardar",
       "saved": "Guardado",
-      "error": "No se pudo cargar el progreso. Inténtalo de nuevo.",
-      "conflict": "Las preferencias cambiaron. Actualiza e inténtalo de nuevo.",
+      "error": "No se ha podido cargar el progreso. Inténtalo de nuevo.",
+      "conflict": "Las preferencias han cambiado en otro dispositivo o pestaña. Actualiza e inténtalo de nuevo.",
       "restartRequired": "Confirma el reinicio del calendario para cambiar de zona.",
       "refresh": "Actualizar",
       "disabled": "Las insignias están desactivadas en esta instalación.",
@@ -365,37 +365,37 @@
       "completedDay": "Actividad registrada",
       "emptyDay": "Sin actividad registrada",
       "calendarLabel": "Tus últimos siete días",
-      "shareError": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+      "shareError": "No se ha podido guardar el cambio de uso compartido. Inténtalo de nuevo.",
       "badgeOptions": "Opciones de la insignia",
       "thirtyTitle": "30 días de SEO",
       "thirtyDescription": "Un hábito diario con una insignia que puedes publicar. Únete cuando quieras.",
       "thirtyStart": "Empezar mis 30 días",
       "thirtyDayLabel": "Día {day, number}",
       "thirtyStarted": "de {goal, number} · empezó el {date}",
-      "thirtyPause": "¿Faltó un día? La racha se pausa, no se reinicia.",
+      "thirtyPause": "¿Te has saltado un día? La racha se pausa, no se reinicia.",
       "thirtyHow": "Cómo funciona",
       "thirtyStep1Title": "Empieza cualquier día",
-      "thirtyStep1Body": "Tu día 1 es el día en que te unes. Abre la instantánea del día 1 del proyecto que elijas. Es la referencia para más adelante.",
+      "thirtyStep1Body": "Tu día 1 es el día en que te unes. Abre la captura del día 1 del proyecto que elijas. Es la referencia para más adelante.",
       "thirtyStep2Title": "Cuentan los días de práctica",
       "thirtyStep2Body": "La racha cuenta lo que haces, no el tráfico, así que puedes terminarla antes de que se vean los resultados.",
       "thirtyStep3Title": "Los resultados llegan después",
-      "thirtyStep3Body": "El SEO es lento. Un día perdido pausa el conteo. La insignia se obtiene el día 30 de práctica.",
-      "thirtySnapshotLabel": "Proyecto para la instantánea del día 1",
-      "thirtySnapshotOpen": "Abrir páginas",
-      "thirtySnapshotEmpty": "Crea un proyecto para guardar la instantánea del día 1 en Páginas.",
+      "thirtyStep3Body": "El SEO es lento. Si fallas un día, el recuento se pausa. La insignia se obtiene el día 30 de práctica.",
+      "thirtySnapshotLabel": "Proyecto para la captura del día 1",
+      "thirtySnapshotOpen": "Abrir Páginas",
+      "thirtySnapshotEmpty": "Crea un proyecto para guardar la captura del día 1 desde «Páginas».",
       "thirtyLeave": "Abandonar los 30 días",
       "thirtyLeaveTitle": "¿Abandonar los 30 días?",
-      "thirtyLeaveBody": "El conteo se pausa. Los días completados se conservan. Puedes unirte de nuevo sin empezar de cero.",
+      "thirtyLeaveBody": "El recuento se pausa. Los días completados se conservan. Puedes volver a unirte sin empezar de cero.",
       "thirtyLeaveConfirm": "Abandonar",
       "thirtyCancel": "Cancelar",
-      "thirtyLeft": "En pausa desde el {date}. Los días completados se conservan. Unirte de nuevo continúa el mismo reto.",
+      "thirtyLeft": "En pausa desde el {date}. Los días completados se conservan. Si vuelves a unirte, continuarás con el mismo reto.",
       "thirtyOverflow": "{count, plural, one {# día anterior no se muestra} other {# días anteriores no se muestran}}",
       "thirtyCalendarLabel": "30 días de SEO",
       "thirtySlotDone": "Hecho",
       "thirtySlotSkipped": "Omitido",
       "thirtySlotToday": "Hoy",
       "thirtySlotUpcoming": "Próximo",
-      "thirtyError": "No se pudo actualizar el reto de 30 días. Inténtalo de nuevo.",
+      "thirtyError": "No se ha podido actualizar el reto de 30 días. Inténtalo de nuevo.",
       "thirtyTrackingOff": "Activa «Registrar mi actividad» para unirte."
     }
   }

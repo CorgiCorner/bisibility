@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Esta instância ainda não tem contas. Cria a conta de administrador para concluir a configuração.",
+      "email": "Endereço de e-mail",
+      "name": "O teu nome",
+      "notice": "A primeira conta passa a administrador da instância. As outras pessoas iniciam sessão normalmente depois da configuração.",
+      "sendCode": "Continuar",
+      "sendingCode": "A enviar o código...",
+      "title": "Boas-vindas ao bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "A configuração de administrador já está concluída. Inicia sessão para continuar.",
+      "complete": "Não foi possível concluir a configuração. Tenta novamente.",
+      "expiredCode": "Esse código está incorreto ou expirou. Pede um código novo e tenta novamente.",
+      "requestCode": "Não foi possível enviar um código. Verifica a configuração de e-mail do servidor e tenta novamente."
+    },
+    "frame": {
+      "version": "self-hosted · v{version}"
+    },
+    "metadata": {
+      "description": "Cria a conta de administrador para esta instalação do bisibility.",
+      "title": "Configurar o bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "A entrega de e-mail ainda não está configurada, por isso imprimimos o código nos registos do servidor. Ler o código aí confirma que controlas este servidor.",
+      "title": "Copia o código dos registos"
+    },
+    "recovery": {
+      "complete": "Concluir a configuração",
+      "completing": "A concluir a configuração"
+    },
+    "status": {
+      "administratorExists": "Esta instância já tem um administrador. Se precisares de acesso de administrador, pede-lhe, ou um operador do servidor pode reatribuir a função na linha de comandos.",
+      "complete": "A configuração está concluída",
+      "finish": "Concluir a configuração de administrador",
+      "goToApp": "Ir para a aplicação",
+      "pending": "Esta instância não tem administrador. A conta com sessão iniciada pode concluir a configuração agora.",
+      "switchAccount": "Mudar de conta",
+      "switchAccountAria": "Terminar sessão e mudar de conta"
+    },
+    "stepper": {
+      "label": "Configuração da instância",
+      "progress": "Progresso da configuração"
+    },
+    "success": {
+      "adminPanel": "Abrir o painel de administração",
+      "continue": "Ir para o teu projeto",
+      "description": "A configuração está concluída. Esta instância é tua. A seguir, liga um fornecedor de dados e adiciona as primeiras palavras-chave.",
+      "emailDescription": "Os códigos de início de sessão dos outros utilizadores precisam de um fornecedor de e-mail a funcionar. Adiciona um à configuração do servidor antes de convidares alguém.",
+      "emailTitle": "A seguir: configurar a entrega de e-mail.",
+      "title": "És o administrador"
+    },
+    "verify": {
+      "changeEmail": "Usar outro e-mail",
+      "description": "Enviámos um código de 6 dígitos para <recipient>{email}</recipient>. Introduz o código para verificares o endereço.",
+      "resend": "Reenviar código",
+      "submit": "Verificar e criar conta",
+      "submitting": "A criar a conta de administrador...",
+      "title": "Consulta a tua caixa de entrada"
+    },
+    "validation": {
+      "email": "Introduz um endereço de e-mail válido.",
+      "nameLong": "Mantém o nome com menos de 100 caracteres.",
+      "nameRequired": "Introduz o teu nome.",
+      "otp": "Introduz o código de 6 dígitos."
+    }
+  }
+}

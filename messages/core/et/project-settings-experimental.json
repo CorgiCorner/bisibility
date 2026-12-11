@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Katselised moodulid",
+    "description": "Luba selle projekti jaoks katseline moodul. Keelatud moodulid pole navigatsioonis saadaval.",
+    "module": {
+      "competitors": "Konkurendid"
+    },
+    "saveError": "Katselisi mooduleid ei õnnestunud salvestada."
+  }
+}

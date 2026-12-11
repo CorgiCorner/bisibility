@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Etichetează selecția",
+      "choose": "Etichetă",
+      "check": "Verifică Core Web Vitals",
+      "clear": "Deselectează",
+      "remove": "Elimină eticheta",
+      "selected": "{count, plural, one {# selectată} few {# selectate} other {# selectate}}"
+    },
+    "byTag": {
+      "addToPages": "Adaugă la pagini",
+      "cancel": "Anulează",
+      "columns": {
+        "actions": "Acțiuni",
+        "existing": "Existente",
+        "keywords": "Cuvinte-cheie",
+        "new": "Noi",
+        "removed": "Eliminate",
+        "pages": "Pagini",
+        "rule": "Regulă",
+        "tag": "Etichetă",
+        "type": "Tip"
+      },
+      "edit": "Editează regula",
+      "empty": "Nu există încă etichete pe pagini.",
+      "hide": "Ascunde",
+      "keywordOnly": "{count, plural, few {# etichete în plus sunt doar pe cuvinte-cheie: {names}} one {# etichetă în plus este doar pe cuvinte-cheie: {names}} other {# de etichete în plus sunt doar pe cuvinte-cheie: {names}}}",
+      "kind": {
+        "manual": "Manual",
+        "path_pattern": "Tipar de cale",
+        "sitemap": "Sitemap",
+        "url_list": "Listă de URL-uri"
+      },
+      "lead": "Un singur set de etichete pentru tot proiectul: aceeași etichetă poate fi aplicată atât paginilor, cât și cuvintelor-cheie.",
+      "manage": "Gestionează etichetele în Setări",
+      "remove": "Elimină din pagini",
+      "removeBody": "Eticheta rămâne pe cuvinte-cheie. Asocierile cu paginile și regula de pagină sunt eliminate.",
+      "removeConfirm": "Elimină din pagini",
+      "removeTitle": "Elimină {name} din pagini",
+      "ruleHand": "adăugată manual",
+      "ruleUrls": "{count, plural, few {# URL-uri} one {# URL} other {# de URL-uri}}",
+      "show": "Afișează",
+      "tableLabel": "Etichete pe pagini"
+    },
+    "columns": {
+      "aiCitations": "Citate AI",
+      "clicks": "Clicuri",
+      "conversions": "Conv.",
+      "conversionsConnect": "Conectează analytics",
+      "conversionsEmpty": "Nu există conversii pentru această pagină în această perioadă.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Impr.",
+      "index": "Index",
+      "keywords": "Cuvinte-cheie",
+      "openUrl": "Deschide {path}",
+      "page": "Pagină",
+      "position": "Poz.",
+      "sessions": "Sesiuni",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Etichete",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Adaugă o notă",
+      "annotationLabel": "Momentul schimbării",
+      "annotationOption": "Adnotare · {date} · {title}",
+      "caveat": "Acest lucru arată o direcție, nu o dovadă. Alte evenimente, precum actualizările Google, afectează ambele grupuri. Vezi marcajele G.",
+      "changed": "Schimbate",
+      "chartLabel": "Evoluție indexată",
+      "chooseAnnotation": "Alege o adnotare",
+      "dayOf": "Ziua {day, number} din 28. Variație procentuală pentru {metric} față de {day, plural, one {ziua} few {cele # zile} other {cele # de zile}} dinaintea schimbării.",
+      "differenceLabel": "Diferență",
+      "emptyAnnotations": "Nu există încă adnotări.",
+      "emptyAnnotationsAction": "Adaugă o notă",
+      "emptyOverlap": "Aceste etichete acoperă aceleași pagini, deci nu există un grup neschimbat.",
+      "emptyTags": "Nu există încă etichete pe pagini.",
+      "emptyTagsAction": "Etichetează pagini",
+      "finished": "Finalizat",
+      "forecastLabel": "Estimat până acum",
+      "forecastUnavailable": "Prognoza nu este disponibilă în această versiune",
+      "groupDetail": "{count, plural, few {# pagini} one {# pagină} other {# de pagini}}, {metric} vs anterior",
+      "madeToday": "Schimbarea a fost făcută astăzi. Rezultatele încep mâine.",
+      "metric": {
+        "clicks": "Clicuri",
+        "impressions": "Impresii",
+        "sessions": "Sesiuni"
+      },
+      "metricLabel": "Metrică",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Monitorizare",
+      "notEnough": "Date insuficiente",
+      "notEnoughClicks": "Nu sunt suficiente date pentru clicuri. Încearcă „Impresii”.",
+      "overlap": "{count, plural, few {# pagini se află în ambele etichete și sunt excluse din ambele grupuri.} one {# pagină se află în ambele etichete și este exclusă din ambele grupuri.} other {# de pagini se află în ambele etichete și sunt excluse din ambele grupuri.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} pct. față de paginile neschimbate} negative {{points, number} pct. față de paginile neschimbate} other {0 pct. față de paginile neschimbate}}",
+      "seriesChanged": "Pagini schimbate",
+      "seriesUnchanged": "Pagini neschimbate",
+      "source": {
+        "analytics": "analytics principal",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Etichetă: {name} · {pages, plural, few {# pagini} one {# pagină} other {# de pagini}}",
+      "unchanged": "Neschimbate",
+      "unconnected": "Conectează {source} pentru a folosi această metrică",
+      "waiting": "În așteptare"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {A fost verificată # pagină} few {Au fost verificate # pagini} other {Au fost verificate # de pagini}}.",
+      "error": {
+        "invalid_key": "Cheia API PageSpeed Insights a fost respinsă.",
+        "no_sample": "Selectează pagini care aparțin acestui proiect.",
+        "not_connected": "Conectează PageSpeed Insights înainte de verificare.",
+        "quota": "Cota PageSpeed Insights a fost atinsă. Încearcă din nou mai târziu."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Necesită îmbunătățiri",
+      "none": "-",
+      "pass": "Bun",
+      "poor": "Slab",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Date reale de la utilizatori",
+        "lab": "Estimare de laborator",
+        "origin": "Date reale la nivel de origine"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Paginile adăugate ulterior sunt incluse automat",
+      "cancel": "Anulează",
+      "errors": {
+        "exclude_invalid": "Introdu un tipar de excludere care începe cu /.",
+        "invalid_url": "Introdu o cale sau un URL de pe acest site.",
+        "must_start_with_slash": "Un tipar trebuie să înceapă cu /.",
+        "required": "Introdu un tipar.",
+        "sitemap_required": "Alege un sitemap.",
+        "tag_required": "Introdu un nume de etichetă.",
+        "too_long": "Tiparul acesta este prea lung.",
+        "too_many_urls": "O regulă poate lista cel mult 2.000 de URL-uri.",
+        "too_many_wildcards": "Un tipar poate folosi cel mult 16 wildcard-uri."
+      },
+      "exclude": "Exclude",
+      "excludeAdd": "Adaugă",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Elimină {pattern}",
+      "handNote": "Nicio regulă nu se potrivește cu paginile. Adaugă această etichetă pe pagini manual.",
+      "keywordHint": "{name} este deja pe {count, plural, few {# cuvinte-cheie} one {# cuvânt-cheie} other {# de cuvinte-cheie}}",
+      "pattern": "Tipar",
+      "patternHint": "'{slug}' = un segment de cale. * = orice.",
+      "preview": "Se potrivește cu {count, plural, few {# pagini} one {# pagină} other {# de pagini}}",
+      "previewFailed": "Previzualizarea nu a putut fi încărcată.",
+      "previewMore": "și încă {count, number}",
+      "rule": "Regulă",
+      "save": "Salvează eticheta",
+      "saveFailed": "Eticheta nu a putut fi salvată.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Alege un sitemap",
+      "sitemapEmpty": "Nu se cunoaște încă niciun URL de sitemap.",
+      "tag": "Etichetă",
+      "tagHint": "Alege o etichetă existentă sau scrie una nouă.",
+      "tagKeywords": "Etichetează și cuvintele-cheie care vizează aceste pagini",
+      "titleEdit": "Editează {name}",
+      "titleNew": "Etichetă nouă",
+      "urls": "Listă de URL-uri",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "O pagină apare aici când o sursă îi detectează URL-ul. Aceste surse pot furniza pagini.",
+      "filtered": "Nicio pagină nu se potrivește cu aceste filtre.",
+      "title": "Nu există încă pagini"
+    },
+    "existing": {
+      "allTags": "Toate etichetele",
+      "columns": {
+        "existing": "Existente",
+        "existingMetric": "{metric} existente",
+        "fresh": "Noi",
+        "freshMetric": "{metric} noi",
+        "share": "Pondere din cele noi",
+        "tag": "Etichetă"
+      },
+      "disabled": "{source} nu este conectat",
+      "disabledConversions": "Conectează analytics pentru a afișa conversiile în grafic",
+      "emptyBody": "Un instantaneu este data și lista URL-urilor care existau în ziua respectivă. Metricile rămân la fiecare sursă, deci orice metrică poate fi împărțită între paginile care existau în ziua instantaneului și paginile adăugate ulterior.",
+      "emptyTitle": "Nu există încă un instantaneu de pagini",
+      "metric": {
+        "ai_cites": "Citate AI",
+        "clicks": "Clicuri",
+        "conversions": "Conversii",
+        "option": "{metric} · {source}",
+        "sessions": "Sesiuni"
+      },
+      "metricLabel": "Metrică",
+      "noSource": "Conectează Search Console, analytics sau vizibilitatea AI pentru a compara paginile care existau în ziua instantaneului cu paginile adăugate ulterior.",
+      "rolling": "Sesiunile folosesc cel mai recent interval mobil de 28 de zile, nu un total zilnic.",
+      "series": {
+        "existing": "Pagini existente",
+        "fresh": "Pagini noi",
+        "removed": "Pagini eliminate"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Ultimele 28 de zile",
+        "since": "De la instantaneu"
+      },
+      "spanLabel": "Perioadă",
+      "summaryExisting": "Pagini existente {total, number} · {pages, number} din {snapshot, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+      "summaryFresh": "Pagini noi {total, number} · {pages, plural, one {# pagină adăugată} few {# pagini adăugate} other {# de pagini adăugate}} după instantaneu",
+      "summaryRemoved": "Eliminate {total, number} · {pages, plural, one {# pagină nu mai este în} few {# pagini nu mai sunt în} other {# de pagini nu mai sunt în}} sitemap",
+      "tableLabel": "Pagini existente și noi după etichetă",
+      "title": "{metric} cumulate de la instantaneu"
+    },
+    "filters": {
+      "any": "Oricare",
+      "clear": "Șterge filtrele",
+      "index": "Index",
+      "label": "Filtre",
+      "sitemap": "Sitemap",
+      "source": "Sursă",
+      "title": "Filtre",
+      "coverage": "Starea de acoperire",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Neverificat",
+        "needs_work": "Necesită îmbunătățiri",
+        "pass": "Bun",
+        "poor": "Slab"
+      },
+      "clearCoverage": "Șterge starea de acoperire {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexate",
+      "inspection_failed": "Inspecție eșuată",
+      "not_checked": "Neverificate",
+      "not_indexed": "Neindexate"
+    },
+    "columnNotConnected": "{source} nu este conectat",
+    "keywordsLink": "Cuvinte-cheie pentru {path}",
+    "loadFailed": "Lista de pagini nu a putut fi încărcată.",
+    "missing": "Nu există date din {source} pentru această pagină.",
+    "paste": {
+      "added": "{count, plural, one {# adăugat} few {# adăugate} other {# adăugate}}",
+      "cancel": "Anulează",
+      "description": "Un URL sau o cale pe linie, maximum 500 de linii.",
+      "existing": "{count, plural, one {# deja listat} few {# deja listate} other {# deja listate}}",
+      "label": "URL-uri",
+      "line": "Linia {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Linii respinse",
+      "submit": "Adaugă pagini",
+      "title": "Lipește URL-uri"
+    },
+    "plausibleWindow": "Plausible păstrează un interval mobil de 28 de zile.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Acest URL se află pe alt site.",
+      "invalid": "Introdu un URL sau o cale de pe acest site.",
+      "missingDomain": "Acest proiect nu are un domeniu de site.",
+      "tooMany": "Pot fi adăugate doar 50.000 de URL-uri într-o singură actualizare.",
+      "tooManyLines": "Lipește maximum 500 de linii."
+    },
+    "refresh": {
+      "done": "Pagini actualizate ({count, number}).",
+      "failed": "Paginile nu au putut fi actualizate."
+    },
+    "search": {
+      "label": "Caută după cale",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Toate",
+      "inSnapshot": "În instantaneu",
+      "listed": "În sitemap",
+      "new": "Noi",
+      "notListed": "În afara sitemap-ului",
+      "removed": "Eliminate"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+      "bannerRegistry": "Acest proiect nu avea sitemap, deci instantaneul listează fiecare pagină din registru. Metricile nu sunt copiate. Fiecare sursă își păstrează propriul istoric zilnic.",
+      "bannerSitemap": "Metricile nu sunt copiate. Fiecare sursă își păstrează propriul istoric zilnic, deci orice metrică poate fi împărțită între paginile care existau în ziua respectivă și paginile adăugate ulterior.",
+      "bannerTitle": "Instantaneu {label} · {date}",
+      "button": "Salvează instantaneul de pagini",
+      "cancel": "Anulează",
+      "confirmBody": "Noul instantaneu devine referința pentru comparații. Cel actual este arhivat, nu șters.",
+      "confirmTitle": "Salvezi un nou instantaneu de pagini?",
+      "dateLabel": "Referință {date}",
+      "failed": "Instantaneul nu a putut fi salvat.",
+      "openAnnotations": "Deschide în Adnotări",
+      "replace": "Salvează noul instantaneu",
+      "taken": "Instantaneu de pagini salvat ({count, plural, one {# pagină} few {# pagini} other {# de pagini}}).",
+      "results": "Vezi rezultatele de la acest instantaneu"
+    },
+    "status": {
+      "gone": "Dispărută · Ziua {day, number}",
+      "in_snapshot": "În instantaneu",
+      "new": "Nouă · Ziua {day, number}",
+      "redirected": "Redirecționată · Ziua {day, number}",
+      "removed": "Eliminată · Ziua {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Listată",
+      "notListed": "Nelistată",
+      "notChecked": "Sitemap neverificat",
+      "notCheckedCell": "Neverificată",
+      "notCheckedHint": "Disponibil după ce monitorul de sitemap a citit sitemap-ul proiectului.",
+      "lastRead": "Ultima citire reușită: {date} UTC",
+      "freshnessHint": "Apartenența folosește citirile reușite din ultimele 48 de ore. Paginile văzute prima dată după o citire de sitemap rămân neverificate până când fiecare sitemap este citit din nou.",
+      "absenceNotChecked": "Nu este în sitemap: neverificat"
+    },
+    "sourceKind": {
+      "ai_citation": "Citate AI",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversii",
+      "manual": "Manual",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Adaugă sursă",
+      "connect": "Conectează",
+      "hint": "Sursa principală pentru Sesiuni și Conv. Dă clic pentru a schimba.",
+      "label": "Coloane din",
+      "paste": "Lipește URL-uri",
+      "refresh": "Actualizează acum",
+      "refreshing": "Se actualizează",
+      "state": {
+        "beta": "Beta",
+        "connected": "Conectat",
+        "not_connected": "Neconectat"
+      }
+    },
+    "tableLabel": "Paginile proiectului",
+    "tabs": {
+      "all": "Toate paginile",
+      "byTag": "După etichetă",
+      "compare": "Compară",
+      "existingVsNew": "Existente vs noi",
+      "navigation": "Vizualizări de pagini"
+    },
+    "tags": {
+      "all": "Toate etichetele",
+      "new": "Etichetă nouă"
+    },
+    "export": {
+      "csv": "Exportă CSV",
+      "hint": "Exportă toate rândurile care se potrivesc și coloanele vizibile, până la 5.000 de rânduri. Etichetele folosesc separatorul spațiu-bară-verticală-spațiu ( | ).",
+      "empty": "Nu există pagini corespunzătoare de exportat.",
+      "tooLarge": "Această vizualizare depășește limita de pagini pentru export ({count, number}). Restrânge căutarea sau filtrele, apoi exportă din nou. Niciun fișier nu a fost descărcat.",
+      "failed": "Paginile nu au putut fi exportate. Încearcă din nou."
+    }
+  }
+}

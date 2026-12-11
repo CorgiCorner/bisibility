@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Selesaikan setup",
+      "progress": "{settled, number} dari {total, number} {total, plural, other {langkah}}"
+    },
+    "steps": {
+      "create_project": "Buat proyekmu",
+      "connect_source": "Hubungkan sumber data",
+      "add_keywords": "Lacak keyword pertamamu",
+      "first_check": "Jalankan pengecekan peringkat pertamamu",
+      "confirm_competitors": "Konfirmasi kompetitor"
+    },
+    "result": {
+      "completedChecks": "{count, plural, other {# pengecekan peringkat selesai}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, other {dan # kompetitor lainnya}}",
+        "keywords": "{count, plural, other {dan # keyword lainnya}}",
+        "sources": "{count, plural, other {dan # sumber data lainnya}}"
+      }
+    },
+    "cta": {
+      "create_project": "Buat proyek",
+      "connect_source": "Hubungkan sumber data",
+      "add_keywords": "Tambah keyword",
+      "run_first_check": "Jalankan pengecekan pertama",
+      "run_first_check_now": "Jalankan sekarang saja"
+    },
+    "state": {
+      "needs_data_source": "Butuh sumber data dulu",
+      "needs_keywords": "Butuh keyword dulu",
+      "needs_first_check": "Butuh hasil pengecekan pertama",
+      "running": "Berjalan - {completed, number} dari {total, plural, other {#}} sudah dicek",
+      "scheduledToday": "Terjadwal - dijalankan hari ini pukul {time} ({timezone})",
+      "scheduledTomorrow": "Terjadwal - dijalankan besok pukul {time} ({timezone})",
+      "scheduledInDays": "Terjadwal - dijalankan dalam {days, number} {days, plural, other {hari}} pukul {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Beri nama proyek yang ingin kamu lacak. Kamu bisa memperbarui detailnya nanti di Pengaturan proyek.",
+        "done": "Ini yang terjadi saat kamu membuat proyek: satu domain, dengan setiap pengecekan dan impor terikat pada domain itu. Nama dan domainnya ada di Pengaturan proyek."
+      },
+      "add_keywords": {
+        "active": "Ketik atau tempel keywordmu, satu per baris. Duplikat dari yang sudah kamu lacak akan dihapus.",
+        "done": "Ini yang terjadi saat kamu menambahkan keyword pertamamu. Tiap keyword memiliki market dan perangkatnya sendiri - edit di baris keyword pada Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console menambahkan data trafik gratis. Pilih sumber data peringkat untuk pengecekan posisi live.",
+        "done": "Sumber data peringkatmu sudah siap. Tinjau pengaturan sumber dan penggunaannya di Provider."
+      },
+      "first_check": {
+        "active": "Jalankan pengecekan pertama untuk mengumpulkan posisi keyword yang dilacak. Pengaturan pengecekan ada di pengaturan pelacakan proyek.",
+        "done": "Pengecekan pertama yang selesai menyimpan posisi dan URL berperingkat untuk targetnya. Keyword baru tetap manual sampai dimasukkan ke jadwal di Run → Jadwal.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Saran memakai pengecekan peringkat yang sudah selesai. Langkah ini terbuka setelah pengecekan pertamamu.",
+      "ready": "Pilih kompetitor yang ingin dilacak. Kamu bisa mengubahnya nanti di Pengaturan.",
+      "skipped": "Dilewati. Tidak ada yang dilacak sebagai kompetitor, dan share of voice tetap nonaktif sampai kamu mengonfirmasi daftar kompetitor.",
+      "confirmed": "Terkonfirmasi. Kompetitor yang kamu pilih sekarang dilacak.",
+      "none": "Belum ada saran. Tambahkan kompetitor atau lakukan nanti di Pengaturan.",
+      "review": "Tinjau kompetitor",
+      "addOwn": "Tambah sendiri",
+      "skip": "Lewati dulu",
+      "modalAdd": "Tambah kompetitor",
+      "modalReview": "Tinjau kompetitor",
+      "trackSelected": "Lacak yang dipilih",
+      "trackCount": "Lacak {count, number} {count, plural, other {kompetitor}}",
+      "saving": "Menyimpan...",
+      "select": "Pilih domain yang ingin kamu lacak.",
+      "noneLeft": "Tidak ada saran tersisa. Kamu bisa menambahkan kompetitormu sendiri.",
+      "back": "Kembali",
+      "cancel": "Batal",
+      "confirmError": "Tidak semua kompetitor terpilih dapat dikonfirmasi. Coba lagi.",
+      "dismissError": "Kompetitor tidak dapat dihapus.",
+      "skipError": "Setup kompetitor tidak dapat dilewati.",
+      "manual": {
+        "domain": "Domain",
+        "domainError": "Masukkan domain.",
+        "domainInvalid": "Masukkan domain kompetitor yang valid.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Alias merek (opsional)",
+        "aliasesPlaceholder": "Nama merek, dipisah koma",
+        "aliasesHelp": "Nama merek lain yang dicocokkan dalam sitasi, dipisahkan koma.",
+        "adding": "Menambahkan...",
+        "add": "Tambah kompetitor",
+        "addError": "Kompetitor tidak dapat ditambahkan."
+      },
+      "suggestions": {
+        "suggestedTitle": "Kompetitor yang disarankan",
+        "suggestedDescription": "Muncul di setidaknya dua keyword non-brand yang berbeda.",
+        "otherTitle": "Domain lain dalam hasil",
+        "otherDescription": "Hasil ini saja belum membuktikan bahwa domain tersebut adalah kompetitor. Tambahkan domain hanya jika benar-benar bersaing dengan situsmu.",
+        "evidence": "muncul di {seenOn, number} dari {of, plural, other {# keyword}} / terbaik #{bestPosition, number}",
+        "platform": "{coverage} - Platform atau direktori",
+        "limited": "{coverage} - Data terbatas",
+        "remove": "Hapus"
+      }
+    },
+    "completion": {
+      "allComplete": "Semua langkah setup selesai",
+      "heading": "Selanjutnya",
+      "acknowledged": "Setup-mu selesai. Kamu bisa kembali ke sini kapan pun butuh pengingat bagaimana proyek ini terhubung.",
+      "helper": "Konfirmasi setup saat kamu sudah siap. Proyekmu tetap memakai data dan pengaturan yang ada.",
+      "finish": "Selesaikan setup",
+      "checklistError": "Lengkapi semua langkah penyiapan sebelum mengakhiri proses.",
+      "writeError": "Penyelesaian setup tidak dapat disimpan. Coba lagi."
+    },
+    "goFurther": {
+      "heading": "Langkah selanjutnya",
+      "ai": {
+        "title": "Hubungkan asisten AI",
+        "description": "Hubungkan Claude, ChatGPT, atau klien MCP apa pun."
+      },
+      "github": {
+        "title": "Beri star ke bisibility di GitHub",
+        "description": "Gratis dan open source - star-mu sangat membantu."
+      },
+      "team": {
+        "title": "Undang rekan tim",
+        "description": "Undang rekan tim dan tetapkan peran."
+      }
+    },
+    "video": {
+      "aria": "Video panduan",
+      "heading": "Video panduan",
+      "description": "Tiap langkah dibuka dengan versi tertulisnya. Klip akan muncul di sini setelah dipublikasikan."
+    }
+  }
+}

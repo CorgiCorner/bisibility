@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Semua run",
+      "alphabeticalByKeyword": "Alfabetis berdasarkan keyword.",
+      "alphabetical": "Alfabetis",
+      "allTargets": "Semua",
+      "api": "API",
+      "archived": "Diarsipkan",
+      "cancel": "Batal",
+      "cancelling": "Membatalkan",
+      "cancelRun": "Batalkan run",
+      "copyParentRunId": "Salin ID run induk",
+      "copyRunId": "Salin ID run {id}",
+      "cost": "Biaya",
+      "duration": "Durasi",
+      "emptyDescription": "Run muncul di sini saat sebuah run dimulai - secara manual, dari jadwal, atau melalui API.",
+      "emptyTitle": "Belum ada run",
+      "firstCheck": "Pengecekan pertama {relative}",
+      "firstCheckIn": "Pengecekan pertama dalam",
+      "filterTargets": "Filter target",
+      "from": "dari",
+      "history": "Riwayat",
+      "inProgress": "Sedang berjalan",
+      "keepRun": "Pertahankan run",
+      "keyword": "Keyword",
+      "launchedBy": "Dijalankan oleh",
+      "loadMore": "Muat lebih banyak",
+      "loadTwentyMore": "Muat 20 lagi",
+      "loadingTargets": "Target lainnya tidak dapat dimuat. Coba lagi.",
+      "manualRun": "Run manual",
+      "manageSchedules": "Kelola jadwal",
+      "newRunsWhileReading": "{count, plural, other {# run dimulai saat kamu membaca}}",
+      "newestFirst": "Terbaru dulu",
+      "newestFirstActive": "Terbaru dulu selama run ini aktif.",
+      "nextCheck": "Pengecekan berikutnya {relative}",
+      "nextSevenDays": "7 hari ke depan · paling cepat dulu",
+      "noScheduledRuns": "Tidak ada run terjadwal dalam 7 hari ke depan.",
+      "notStarted": "Belum dimulai",
+      "nothingBilled": "tidak ada yang ditagih",
+      "nothingSent": "Tidak ada yang dikirim.",
+      "planned": "Direncanakan",
+      "plannedRun": "Run terencana",
+      "plannedRunCount": "{count, plural, other {# run terencana}}",
+      "progress": "Progres",
+      "progressAria": "Progres run: {progress}",
+      "provider": "Provider",
+      "aTeamMember": "anggota tim",
+      "durationMinutes": "{count, plural, other {#m}}",
+      "durationSeconds": "{count, plural, other {# dtk}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} dtk} other {{minutes, number} mnt {seconds, number} dtk}}} other {# jam {minutes, number} mnt {seconds, number} dtk}}",
+      "keywordsAndTargets": "{keywords, plural, other {# keyword}} · {targets, plural, other {# target}}",
+      "keywordsSlashTargets": "{keywords, plural, other {# keyword}} / {targets, plural, other {# target}}",
+      "relative": {
+        "days": "dalam {count, number} hr",
+        "dueNow": "waktunya berjalan sekarang",
+        "hours": "dalam {count, number} j",
+        "minutes": "dalam {count, number} mnt",
+        "notScheduled": "Tidak terjadwal",
+        "shortDays": "{count, number} hr",
+        "shortHours": "{count, number} j",
+        "shortMinutes": "{count, number} mnt"
+      },
+      "selectionKinds": {
+        "all": "Semua keyword terlacak",
+        "filter": "Keyword terfilter",
+        "legacy_schedule": "Keyword terjadwal",
+        "rerun": "Pilihan run ulang",
+        "retry_failed": "Target yang gagal",
+        "scheduled_due": "Target jadwal yang waktunya berjalan",
+        "selected": "Keyword terpilih",
+        "single": "Satu keyword"
+      },
+      "remaining": "Tersisa",
+      "retry": "Coba lagi",
+      "retryDeferred": "Coba lagi {count, number} {count, plural, other {target}} yang ditunda",
+      "retryFailed": "Coba lagi {count, number} {count, plural, other {target}} yang gagal",
+      "retryRun": "Ulangi run",
+      "retryNow": "Coba lagi sekarang",
+      "run": "Run",
+      "runCount": "{count, plural, other {# run}}",
+      "runCounters": "Penghitung run",
+      "runInProgress": "Run sedang berjalan",
+      "runNotices": "Pemberitahuan run",
+      "runOptions": "Opsi run",
+      "runScope": "Cakupan run",
+      "runTargetFilters": "Filter target",
+      "runTargets": "Target dalam run ini",
+      "runs": "Run",
+      "runsCouldNotLoad": "Run tidak dapat dimuat. Coba lagi.",
+      "runsRefreshFailed": "Run yang selesai tidak dapat dimuat ulang. Coba lagi.",
+      "scheduled": "Terjadwal",
+      "scheduleActor": "Jadwal",
+      "scheduledRun": "Run terjadwal",
+      "selection": "Pilihan",
+      "show": "Tampilkan",
+      "showingMore": "Menampilkan {count, number} - masih ada lagi",
+      "skipOnce": "Lewati sekali",
+      "skipped": "Dilewati",
+      "startRun": "Jalankan sekarang",
+      "started": "Dimulai",
+      "status": "Status",
+      "target": "{count, plural, other {# target}}",
+      "targets": "{count, plural, other {# target}}",
+      "targetsInRun": "Target dalam run ini",
+      "unavailable": "-",
+      "unknownDate": "tanggal yang tidak diketahui",
+      "updateFailed": "Run tidak dapat diperbarui. Coba lagi.",
+      "you": "Kamu",
+      "actions": {
+        "editBudget": "Edit anggaran",
+        "connectionSettings": "Pengaturan koneksi",
+        "workerStatus": "Status worker",
+        "reviewUsage": "Tinjau penggunaan"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Biaya provider yang dilaporkan bulan ini (UTC): {spent}. Batas anggaran bulanan proyek: {cap}. } other {}}Tinjau penggunaan untuk batas saat ini dan pencatatan biaya yang belum terselesaikan.",
+        "budgetReached": "Batas anggaran tercapai",
+        "guidance": "Panduan run yang diblokir",
+        "keywordArchived": "Keyword diarsipkan",
+        "keywordArchivedDescription": "Keyword ini diarsipkan sebelum pengecekan dimulai, jadi dihentikan sebelum menimbulkan biaya.",
+        "locationLanguageUnavailable": "Pasangan bahasa dan lokasi di luar katalog",
+        "marketInactive": "Market tidak aktif",
+        "marketInactiveDescription": "Market keyword ini dijeda, jadi pengecekan dihentikan sebelum menimbulkan biaya.",
+        "noProvider": "Tidak ada provider yang berfungsi",
+        "noProviderDescription": "Tinjau sumber data yang dipilih di Provider untuk memulai run ini.",
+        "providerUnavailable": "Provider tidak tersedia",
+        "providerUnavailableDescription": "Provider tidak bisa dijangkau saat ini. Run akan berjalan otomatis begitu koneksi terhubung kembali.",
+        "targetPaused": "Target dijeda - berjalan lagi setelah kamu lanjutkan",
+        "waiting": "Menunggu untuk dimulai",
+        "waitingDescription": "Tinjau penyebab run ini belum bisa dimulai.",
+        "workerCloudDescription": "Background worker tidak bisa dijangkau saat ini. Run akan berjalan otomatis begitu koneksi terhubung kembali.",
+        "workerSelfHostDescription": "Background worker tidak berjalan. Mulai ulang worker agar run berjalan otomatis.",
+        "workerWaiting": "Menunggu background worker",
+        "reviewUsage": "Tinjau anggaran dan penggunaan",
+        "reviewUsageDescription": "Run ini diblokir. Tinjau penggunaan dan pencatatan biaya yang belum terselesaikan sebelum mencoba lagi. Reset bulanan mungkin tidak menyelesaikan masalah.",
+        "usageUnconfirmed": "Penggunaan perlu konfirmasi",
+        "usageUnconfirmedDescription": "Penggunaan sebelumnya belum dikonfirmasi. Tinjau penggunaan sebelum mencoba lagi.",
+        "planRequired": "Diblokir: perlu paket",
+        "verifyProvider": "Diblokir: verifikasi provider",
+        "reason": "Diblokir: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Pembatalan hanya memengaruhi run ini. Tidak mengubah jadwal atau menghapus hasil yang sudah selesai.",
+        "completedKept": "Target yang selesai beserta hasilnya tetap disimpan.",
+        "outcome": "Hasil pembatalan",
+        "providerFinishes": "Target yang sudah dikirim ke provider tetap selesai dan ditagih.",
+        "stateLine": "{count, plural, other {# target mungkin masih ada di provider.}}",
+        "title": "Batalkan run ini?",
+        "unsentStop": "Target yang belum dikirim langsung dihentikan."
+      },
+      "counters": {
+        "cancelledNote": "dihentikan sebelum dikirim",
+        "completedNote": "pengecekan selesai",
+        "deferredNote": "dicoba lagi di run berikutnya",
+        "failedNote": "tidak ada posisi yang dicatat",
+        "notTerminal": "menunggu atau berjalan",
+        "skippedBeforeStart": "{count, plural, other {# dilewati sebelum dimulai}}",
+        "showReviewTargets": "{count, plural, other {Tampilkan # target yang perlu ditinjau}}",
+        "unconfirmedTargets": "{count, plural, other {# target belum terkonfirmasi}}",
+        "checkedRanked": "{checked, number} dicek, {ranked, number} berperingkat"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Batas anggaran tercapai sebelum pengecekan ini dihitung biayanya.",
+          "label": "Batas anggaran tercapai"
+        },
+        "budget_missing": {
+          "detail": "Anggaran bulanan belum dikonfigurasi untuk proyek ini.",
+          "label": "Anggaran belum diatur"
+        },
+        "credentials_unavailable": {
+          "detail": "Kredensial provider untuk pengecekan ini tidak tersedia.",
+          "label": "Kredensial tidak tersedia"
+        },
+        "credits_exhausted": {
+          "detail": "Saldo pembayaran habis sebelum pengecekan ini berjalan.",
+          "label": "Kredit habis"
+        },
+        "dispatcher_disabled": {
+          "detail": "Dispatcher pengecekan peringkat dimatikan di instalasi ini.",
+          "label": "Dispatcher nonaktif"
+        },
+        "keyword_archived": {
+          "detail": "Keyword diarsipkan sebelum pengecekan ini bisa dimulai.",
+          "label": "Keyword diarsipkan"
+        },
+        "market_inactive": {
+          "detail": "Market untuk keyword ini sudah tidak aktif.",
+          "label": "Market nonaktif"
+        },
+        "migration_hold": {
+          "detail": "Pengecekan dijeda selama proyek ini ditahan untuk migrasi.",
+          "label": "Ditahan untuk migrasi"
+        },
+        "no_provider": {
+          "detail": "Tidak ada provider yang tersedia untuk pengecekan ini.",
+          "label": "Tidak ada provider"
+        },
+        "openIntegrations": "Buka Provider",
+        "primary_provider_not_dataforseo": {
+          "detail": "Pengecekan antrean terjadwal hanya berjalan saat DataForSEO adalah provider utama.",
+          "label": "Pengecekan antrean butuh DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Proyek ini tidak memenuhi syarat untuk pengecekan peringkat terjadwal.",
+          "label": "Proyek tidak bisa menjalankan pengecekan"
+        },
+        "provider_account_blocked": {
+          "detail": "Pengecekan ini tidak dikirim karena akun provider perlu perhatian.",
+          "label": "Akun provider perlu perhatian"
+        },
+        "project_read_only": {
+          "detail": "Proyek ini hanya-baca, jadi pengecekan ini ditunda.",
+          "label": "Proyek hanya-baca"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Pengecekan DataForSEO terjadwal dimatikan di instalasi ini.",
+          "label": "Pengecekan terjadwal nonaktif"
+        },
+        "queued_submission_disabled": {
+          "detail": "Pengiriman pengecekan peringkat lewat antrean dimatikan untuk mode scheduler saat ini.",
+          "label": "Pengiriman dimatikan"
+        },
+        "quote_unavailable": {
+          "detail": "Harga provider tidak tersedia. Target ini dicoba lagi di run berikutnya.",
+          "label": "Harga tidak tersedia"
+        },
+        "rate_limited": {
+          "detail": "Rate limit provider menunda pengecekan ini sampai run berikutnya.",
+          "label": "Terkena rate limit"
+        },
+        "reviewBudget": "Tinjau anggaran",
+        "schedule_ineligible": {
+          "detail": "Jadwal keyword ini sudah tidak mengizinkan pengecekan otomatis.",
+          "label": "Jadwal tidak otomatis"
+        },
+        "unknown": {
+          "detail": "Pengecekan ini ditunda dan akan dicoba lagi di run berikutnya.",
+          "label": "Ditunda"
+        },
+        "usage_unconfirmed": {
+          "detail": "Penggunaan provider belum sepenuhnya dikonfirmasi, jadi pengecekan ini ditunda.",
+          "label": "Penggunaan belum dikonfirmasi"
+        }
+      },
+      "facts": {
+        "actual": "aktual",
+        "blockedSince": "Diblokir sejak",
+        "chosenAtLaunch": "dipilih saat dijalankan",
+        "cost": "Biaya",
+        "deferredBeforeProvider": "ditunda sebelum provider dipilih",
+        "elapsed": "Waktu berjalan",
+        "estimated": "Estimasi biaya",
+        "estimate": "estimasi",
+        "estimateWithCost": "estimasi {cost}",
+        "finished": "Selesai {time}",
+        "firstCheck": "Pengecekan pertama dalam",
+        "noRateYet": "belum ada tarif",
+        "notChosen": "belum dipilih",
+        "notChosenYet": "belum dipilih",
+        "notFinished": "Belum selesai",
+        "nothingBilled": "tidak ada yang ditagih",
+        "scheduledOccurrence": "eksekusi terjadwal",
+        "selection": "Pilihan",
+        "setWhenPlanned": "diatur saat direncanakan",
+        "spreadAcrossDay": "disebar sepanjang hari",
+        "spreadAcrossInterval": "disebar sepanjang interval",
+        "spent": "Terpakai sejauh ini",
+        "started": "Dimulai {time}",
+        "startsAtScheduledTime": "dimulai pada waktu terjadwal",
+        "startsIn": "Dimulai dalam",
+        "startsWithinMinutes": "dimulai maksimal {count, number} menit dari waktu terjadwal",
+        "waitingToStart": "Menunggu untuk dimulai",
+        "waitingForWorker": "Menunggu worker",
+        "executedBy": "Provider pelaksana"
+      },
+      "filters": {
+        "all": "Semua",
+        "targets": "{count, plural, other {# target}}"
+      },
+      "notices": {
+        "budgetReached": "Target dijeda karena batas anggaran tercapai.",
+        "checksRunning": "Target peringkat sedang berjalan.",
+        "dismiss": "Abaikan",
+        "dismissAria": "Abaikan pemberitahuan ini",
+        "editBudget": "Edit anggaran",
+        "failedTargets": "{count, plural, other {# target gagal dalam 24 jam terakhir.}}",
+        "keywordDetail": "Data peringkat akan muncul setelah target yang berjalan selesai.",
+        "resume": "Edit anggaran untuk melanjutkan target.",
+        "retry": "Coba lagi",
+        "retryAria": "Coba lagi target yang gagal",
+        "viewRuns": "Lihat run"
+      },
+      "plannedSection": {
+        "budgetReached": "Target dijeda karena batas anggaran tercapai.",
+        "editBudget": "Edit anggaran",
+        "runNow": "Jalankan sekarang",
+        "running": "Berjalan",
+        "scheduled": "Terjadwal"
+      },
+      "summary": {
+        "matched": "{started, number} dari {total, number} target terpilih dimulai",
+        "processed": "{processed, number} dari {total, number} target diproses",
+        "selected": "{count, plural, other {# target terpilih}}",
+        "skippedBy": "Dilewati oleh {name} pada {date}",
+        "skippedExplanation": "Target yang dilewati tidak pernah sampai ke provider dan tidak menimbulkan biaya.",
+        "resultNotConfirmed": "Hasil belum terkonfirmasi",
+        "viewCheckLog": "Lihat log pengecekan",
+        "unconfirmedPosition": "Tidak ada posisi terkonfirmasi yang disimpan untuk pengecekan yang terdampak. Pengecekan terpisah diperlukan untuk mencari posisi baru.",
+        "unconfirmedResults": "{count, plural, other {Kami tidak dapat mengonfirmasi hasil dari provider untuk pengecekan ini. Pengecekan tidak diulang agar penggunaan tidak ganda.}}"
+      },
+      "table": {
+        "actual": "aktual",
+        "archived": "Diarsipkan",
+        "cost": "Biaya",
+        "device": "Perangkat",
+        "keyword": "Keyword",
+        "market": "Market",
+        "next": "Berikutnya",
+        "perRun": "per run",
+        "position": "Posisi",
+        "progress": "Progres",
+        "progressValue": "{processed, number} / {total, number} target",
+        "run": "Run",
+        "scheduledBy": "Dilewati oleh {name} · tidak pernah dikirim",
+        "selection": "Pilihan",
+        "started": "Dimulai",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Catatan",
+        "providerAuth": "Kredensial provider perlu disambungkan ulang.",
+        "providerBilling": "Akun provider perlu ditambah dana sebelum pengecekan ini bisa berjalan.",
+        "providerRateLimited": "Provider sementara mengalami rate limit.",
+        "providerRestricted": "Provider telah membatasi akun ini.",
+        "providerTransient": "Provider sementara tidak tersedia.",
+        "providerUnknown": "Provider tidak dapat menyelesaikan pengecekan ini.",
+        "skippedBeforeStart": "Dilewati sebelum dimulai",
+        "sendUnconfirmed": "Tidak dicoba ulang untuk menghindari penggunaan ganda.",
+        "stoppedAfterStart": "Dihentikan setelah dimulai",
+        "providerCapacityUnavailable": "Pengecekan sementara tidak tersedia untuk provider ini. Kamu tidak dikenakan biaya. Coba lagi nanti, atau sambungkan kunci provider milikmu sendiri.",
+        "costNotRecorded": "Biaya tidak tercatat",
+        "scheduleChanged": "Jadwal berubah. Dibatalkan sebelum dimulai.",
+        "organicDepthNotCovered": "Hasil organik yang diterima tidak mencakup kedalaman yang diminta, jadi posisi maupun ada tidaknya peringkat tidak bisa dipastikan.",
+        "waiting": "Menunggu",
+        "notInTop": "Tidak ada di top {depth, number}",
+        "fallback": "{failed} gagal ({detail}), selesai dengan {completed}",
+        "coverageUnknown": "Cakupan tidak diketahui"
+      },
+      "operations": "Operasi",
+      "usageNotRecorded": "Tidak tercatat",
+      "estimatedOperations": "estimasi {count}",
+      "needsReview": "Perlu ditinjau",
+      "retryReview": {
+        "title": "Tinjau pengecekan yang ditunda",
+        "cancel": "Batal",
+        "confirm": "Coba lagi pengecekan ini",
+        "warning": "Setiap percobaan ulang adalah percobaan berbayar baru dan mengikuti kondisi akun provider saat ini. Koneksi yang diblokir bisa menyebabkan pengecekan tertunda lagi.",
+        "targets": "{count, plural, other {# pengecekan untuk dicoba lagi}}",
+        "loadFailed": "Pengecekan tidak dapat dimuat. Tutup dialog ini dan coba lagi.",
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "verifyConnection": "Verifikasi koneksi {provider} kamu",
+      "connectionVerified": "Koneksi terverifikasi. Pengecekan ini tetap ditunda. Run terjadwal berikutnya bisa memakai koneksi ini.",
+      "sealedAccountPaused": "Provider yang disetujui dijeda. Mulai run baru untuk melihat pratinjau biaya terbaru sebelum membayar percobaan lain.",
+      "startNewRun": "Mulai run baru",
+      "accountBlock": {
+        "provider_billing": "{provider}: tidak dikirim karena tagihan atau kapasitas perlu perhatian.",
+        "provider_auth": "{provider}: tidak dikirim karena kredensial ditolak.",
+        "provider_account_restricted": "{provider}: tidak dikirim karena akses dibatasi.",
+        "not_verified": "{provider}: tidak dikirim karena akun belum diverifikasi.",
+        "accounting_review": "{provider}: tidak dikirim karena menunggu tinjauan pencatatan biaya."
+      },
+      "retryLinks": "Run terkait",
+      "retryOf": "Percobaan ulang dari {id}",
+      "retriedIn": "Dicoba ulang di {id}"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Thành viên",
+      "description": "Tất cả những người có quyền truy cập {domain}.",
+      "thisProject": "dự án này",
+      "accessSince": "Có quyền truy cập dự án từ {date}.",
+      "you": "bạn",
+      "updatingRole": "Đang cập nhật vai trò...",
+      "inviteMember": "Mời thành viên",
+      "viewerAudit": "Người xem / rà soát",
+      "role": {
+        "admin": "Quản trị viên",
+        "editor": "Người chỉnh sửa",
+        "owner": "Chủ sở hữu",
+        "viewer": "Người xem"
+      },
+      "roleDescription": {
+        "admin": "Cài đặt, thành viên và khóa",
+        "editor": "Từ khóa, cảnh báo và chế độ xem",
+        "viewer": "Bảng điều khiển và dữ liệu xuất"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Thao tác cho {name}",
+      "auditExplanation": "Người xem / rà soát là vai trò rà soát được quản lý và không thể gán như một vai trò thông thường.",
+      "changeRole": "Đổi vai trò",
+      "transferOwnership": "Chuyển quyền sở hữu",
+      "removeFromProject": "Xóa khỏi dự án",
+      "backToActions": "Quay lại thao tác"
+    },
+    "invite": {
+      "done": "Xong",
+      "cancel": "Hủy",
+      "sending": "Đang gửi",
+      "send": "Gửi lời mời",
+      "title": "Mời thành viên nhóm",
+      "description": "Họ sẽ có quyền truy cập {domain}.",
+      "sentTitle": "Đã gửi lời mời",
+      "sentDescription": "Chúng tôi đã gửi lời mời qua email tới {email}. Bạn cũng có thể chia sẻ trực tiếp liên kết này.",
+      "copyLink": "Sao chép liên kết mời",
+      "email": "Địa chỉ email",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Nhập email của thành viên nhóm.",
+      "role": "Vai trò",
+      "roleDescription": {
+        "admin": "Có thể quản lý cài đặt, thành viên nhóm và khóa.",
+        "editor": "Có thể quản lý từ khóa, thẻ và quy tắc cảnh báo.",
+        "viewer": "Có thể xem bảng điều khiển, dữ liệu xuất và báo cáo."
+      }
+    },
+    "pending": {
+      "title": "Lời mời đang chờ",
+      "description": "Đã gửi và chưa được chấp nhận.",
+      "empty": "Không có lời mời nào đang chờ.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Được mời bởi {inviter}",
+      "expired": "Đã hết hạn",
+      "resend": "Gửi lại",
+      "revokeFor": "Thu hồi lời mời cho {email}",
+      "resendSuccess": "Đã gửi lời mời mới tới {email}.",
+      "expiresIn": "{unit, select, hour {hết hạn sau {count, plural, other {# giờ}}} day {hết hạn sau {count, plural, other {# ngày}}} other {sắp hết hạn}}",
+      "expiredAgo": "{unit, select, hour {đã hết hạn {count, plural, other {# giờ}} trước} day {đã hết hạn {count, plural, other {# ngày}} trước} other {đã hết hạn}}",
+      "invitedAgo": "{unit, select, hour {được mời {count, plural, other {# giờ}} trước} day {được mời {count, plural, other {# ngày}} trước} other {đã được mời}}",
+      "invitedNow": "vừa được mời"
+    },
+    "roles": {
+      "title": "Vai trò và quyền truy cập",
+      "description": "Quyền hạn của từng vai trò; bạn có thể đổi vai trò ngay tại dòng của thành viên.",
+      "capability": "Quyền hạn",
+      "view": "Xem bảng điều khiển, từ khóa và dữ liệu xuất",
+      "edit": "Thêm và sửa từ khóa, cảnh báo, chế độ xem",
+      "delete": "Xóa từ khóa, cảnh báo, đối thủ cạnh tranh",
+      "keys": "Tạo và thu hồi khóa API và hook",
+      "manage": "Mời và quản lý thành viên",
+      "audit": "Xem nhật ký hoạt động",
+      "billing": "Thanh toán",
+      "ownership": "Chuyển quyền sở hữu, xóa dự án",
+      "permission": "{role}: {capability}: {allowed, select, true {được phép} other {không được phép}}",
+      "footnote": "Chủ sở hữu là duy nhất và có thể chuyển quyền sở hữu. Mọi thay đổi vai trò đều được ghi vào nhật ký hoạt động. Các quyền rà soát hiện có được hiển thị ở dòng thành viên và không thể gán tại đây."
+    },
+    "errors": {
+      "teamChange": "Thay đổi nhóm không thành công.",
+      "roleChange": "Không thể đổi vai trò.",
+      "inviteSend": "Không thể gửi lời mời.",
+      "inviteUnavailable": "Không thể mời thành viên cho dự án này.",
+      "inviteMailer": "Chưa cấu hình gửi email cho lời mời nhóm.",
+      "memberExists": "Người dùng này đã là thành viên.",
+      "memberNotEditable": "Không thể chỉnh sửa thành viên này.",
+      "inviteNotFound": "Không tìm thấy lời mời.",
+      "lastManager": "Dự án phải còn ít nhất một quản trị viên hoặc chủ sở hữu.",
+      "chooseNewOwner": "Chọn một thành viên khác của dự án để làm chủ sở hữu.",
+      "inviteTemporarilyUnavailable": "Tạm thời không thể gửi lời mời. Hãy thử lại sau ít phút.",
+      "inviteRateLimitedSeconds": "Đã gửi quá nhiều lời mời. Hãy thử lại sau {count, plural, other {# giây}}.",
+      "inviteRateLimitedMinutes": "Đã gửi quá nhiều lời mời. Hãy thử lại sau {count, plural, other {# phút}}.",
+      "inviteRecentlySentSeconds": "Lời mời này vừa được gửi gần đây. Hãy thử lại sau {count, plural, other {# giây}}.",
+      "inviteRecentlySentMinutes": "Lời mời này vừa được gửi gần đây. Hãy thử lại sau {count, plural, other {# phút}}.",
+      "action": "Không thể hoàn tất thao tác với nhóm."
+    }
+  }
+}

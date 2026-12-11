@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "O aplicativo não conseguiu exibir esta página. Recarregue para tentar novamente.",
+      "retry": "Recarregar o aplicativo",
+      "title": "Algo deu errado"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Voltar ao aplicativo",
+        "description": "O monitor de posições não conseguiu concluir esta solicitação. Tente novamente ou volte ao aplicativo enquanto esta rota se restabelece.",
+        "retry": "Tentar novamente",
+        "status": "500 - erro do servidor",
+        "title": "O monitor de posições encontrou um erro"
+      },
+      "notFound": {
+        "backToApp": "Voltar ao aplicativo",
+        "description": "Esta página pode ter sido movida ou pode nunca ter existido.",
+        "status": "404 - não encontrado",
+        "title": "Esta página não está disponível"
+      }
+    }
+  }
+}

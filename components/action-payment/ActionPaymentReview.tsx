@@ -231,7 +231,7 @@ function CacheWindowLine({
   }
   const settingsHref =
     canEditProject && projectRef
-      ? `${appPath(projectRef, "settings", "general")}#data-cache`
+      ? `${appPath(projectRef, "settings", "advanced")}#data-cache`
       : null;
   return (
     <span className="text-[12px] text-fg-muted">

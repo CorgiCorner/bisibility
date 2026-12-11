@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "초기 설정",
+      "progress": "{total, number}{total, plural, other {단계}} 중 {settled, number}단계 완료"
+    },
+    "steps": {
+      "create_project": "프로젝트 만들기",
+      "connect_source": "데이터 소스 연결",
+      "add_keywords": "첫 키워드 추적하기",
+      "first_check": "첫 순위 조회 실행",
+      "confirm_competitors": "경쟁사 확인"
+    },
+    "result": {
+      "completedChecks": "{count, plural, other {완료된 순위 조회 #건}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, other {외 경쟁사 #개}}",
+        "keywords": "{count, plural, other {외 키워드 #개}}",
+        "sources": "{count, plural, other {외 데이터 소스 #개}}"
+      }
+    },
+    "cta": {
+      "create_project": "프로젝트 만들기",
+      "connect_source": "데이터 소스 연결",
+      "add_keywords": "키워드 추가",
+      "run_first_check": "첫 조회 실행",
+      "run_first_check_now": "지금 바로 실행"
+    },
+    "state": {
+      "needs_data_source": "먼저 데이터 소스가 필요해요",
+      "needs_keywords": "먼저 키워드가 필요해요",
+      "needs_first_check": "첫 조회 결과가 필요해요",
+      "running": "실행 중 - {total, plural, other {#개}} 중 {completed, number}개 조회됨",
+      "scheduledToday": "예약됨 - 오늘 {time}에 실행 ({timezone})",
+      "scheduledTomorrow": "예약됨 - 내일 {time}에 실행 ({timezone})",
+      "scheduledInDays": "예약됨 - {days, number}{days, plural, other {일}} 후 {time}에 실행 ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "추적할 프로젝트의 이름을 정하세요. 자세한 내용은 나중에 프로젝트 설정에서 바꿀 수 있어요.",
+        "done": "프로젝트를 만들 때 이미 완료된 단계예요. 도메인 하나가 지정되며 모든 조회와 가져오기가 그 도메인 기준으로 실행돼요. 이름과 도메인은 프로젝트 설정에서 확인하세요."
+      },
+      "add_keywords": {
+        "active": "키워드를 한 줄에 하나씩 입력하거나 붙여넣으세요. 이미 추적 중인 키워드는 중복 제거해요.",
+        "done": "첫 키워드를 추가할 때 이미 완료된 단계예요. 키워드마다 마켓과 기기가 따로 있으며 Rank Tracker의 키워드 행에서 수정할 수 있어요."
+      },
+      "connect_source": {
+        "active": "Search Console을 연결하면 무료 트래픽 데이터를 추가할 수 있어요. 실시간 순위 조회에 사용할 순위 데이터 소스를 선택하세요.",
+        "done": "순위 데이터 소스 설정이 끝났어요. 소스와 사용량 설정은 '프로바이더'에서 확인하세요."
+      },
+      "first_check": {
+        "active": "첫 조회를 실행해 추적 중인 키워드의 순위를 수집하세요. 조회 설정은 프로젝트의 추적 설정에 있어요.",
+        "done": "첫 조회가 완료되어 대상의 순위와 순위 URL이 저장됐어요. 새 키워드는 '실행 → 스케줄'에서 스케줄을 지정하기 전까지 수동으로 유지돼요.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "추천은 완료된 순위 조회를 바탕으로 해요. 첫 조회가 끝나면 이 단계가 열려요.",
+      "ready": "추적할 경쟁사를 선택하세요. 나중에 설정에서 바꿀 수 있어요.",
+      "skipped": "건너뛰었어요. 경쟁사로 추적되는 항목이 없으며 노출 점유율은 경쟁사를 확정하기 전까지 꺼져 있어요.",
+      "confirmed": "확정했어요. 선택한 경쟁사를 이제 추적해요.",
+      "none": "아직 추천이 없어요. 경쟁사를 추가하거나 나중에 설정에서 진행하세요.",
+      "review": "경쟁사 검토",
+      "addOwn": "직접 추가",
+      "skip": "나중에 하기",
+      "modalAdd": "경쟁사 추가",
+      "modalReview": "경쟁사 검토",
+      "trackSelected": "선택 항목 추적",
+      "trackCount": "경쟁사 {count, number}{count, plural, other {개}} 추적",
+      "saving": "저장 중...",
+      "select": "추적할 도메인을 선택하세요.",
+      "noneLeft": "남은 추천이 없어요. 경쟁사를 직접 추가할 수 있어요.",
+      "back": "뒤로",
+      "cancel": "취소",
+      "confirmError": "선택한 경쟁사를 모두 확정하지 못했어요. 다시 시도하세요.",
+      "dismissError": "경쟁사를 제거하지 못했어요.",
+      "skipError": "경쟁사 설정을 건너뛰지 못했어요.",
+      "manual": {
+        "domain": "도메인",
+        "domainError": "도메인을 입력하세요.",
+        "domainInvalid": "올바른 경쟁사 도메인을 입력하세요.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "브랜드 별칭 (선택)",
+        "aliasesPlaceholder": "브랜드 이름, 쉼표로 구분",
+        "aliasesHelp": "인용에서 일치시킬 다른 브랜드 이름을 쉼표로 구분해 입력하세요.",
+        "adding": "추가 중...",
+        "add": "경쟁사 추가",
+        "addError": "경쟁사를 추가하지 못했어요."
+      },
+      "suggestions": {
+        "suggestedTitle": "추천 경쟁사",
+        "suggestedDescription": "브랜드와 무관한 서로 다른 키워드 2개 이상에서 노출돼요.",
+        "otherTitle": "결과에 나타난 다른 도메인",
+        "otherDescription": "이 결과만으로는 경쟁 관계를 확정할 수 없어요. 내 사이트와 경쟁하는 도메인만 추가하세요.",
+        "evidence": "키워드 {of, plural, other {#개}} 중 {seenOn, number}개에서 확인 / 최고 {bestPosition, number}위",
+        "platform": "{coverage} - 플랫폼 또는 디렉터리",
+        "limited": "{coverage} - 근거 제한적",
+        "remove": "제거"
+      }
+    },
+    "completion": {
+      "allComplete": "모든 설정 단계 완료",
+      "heading": "다음 단계",
+      "acknowledged": "설정이 완료됐어요. 프로젝트가 어떻게 연결되어 있는지 다시 보고 싶을 때 언제든 이곳으로 돌아오세요.",
+      "helper": "준비가 되면 설정을 확정하세요. 프로젝트의 기존 데이터와 설정은 그대로 유지돼요.",
+      "finish": "설정 완료",
+      "checklistError": "모든 설정 단계를 마친 뒤에 완료하세요.",
+      "writeError": "설정 완료를 저장하지 못했어요. 다시 시도하세요."
+    },
+    "goFurther": {
+      "heading": "더 활용하기",
+      "ai": {
+        "title": "AI 어시스턴트 연결",
+        "description": "Claude, ChatGPT 또는 원하는 MCP 클라이언트를 연결하세요."
+      },
+      "github": {
+        "title": "GitHub에서 bisibility에 별 달기",
+        "description": "무료 오픈소스예요. 별 하나가 큰 힘이 돼요."
+      },
+      "team": {
+        "title": "팀원 초대",
+        "description": "팀원을 초대하고 역할을 지정하세요."
+      }
+    },
+    "video": {
+      "aria": "영상 안내",
+      "heading": "영상 안내",
+      "description": "각 단계는 텍스트 안내와 함께 시작돼요. 영상은 공개되는 대로 여기에 추가돼요."
+    }
+  }
+}

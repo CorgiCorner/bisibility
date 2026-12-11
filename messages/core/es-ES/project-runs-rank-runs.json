@@ -53,7 +53,7 @@
       "keywordsSlashTargets": "{keywords, plural, one {# palabra clave} other {# palabras clave}} / {targets, plural, one {# objetivo} other {# objetivos}}",
       "relative": {
         "days": "dentro de {count, number} d",
-        "dueNow": "toca ahora",
+        "dueNow": "prevista ahora",
         "hours": "dentro de {count, number} h",
         "minutes": "dentro de {count, number} min",
         "notScheduled": "Sin programar",
@@ -110,11 +110,11 @@
       "actions": {
         "editBudget": "Editar el presupuesto",
         "connectionSettings": "Ajustes de conexión",
-        "workerStatus": "Estado del proceso en segundo plano",
+        "workerStatus": "Estado del worker",
         "reviewUsage": "Revisar uso"
       },
       "blocked": {
-        "budgetDescription": "{withBudget, select, yes {Coste registrado del proveedor este mes (UTC): {spent}. Límite mensual del presupuesto del proyecto: {cap}. } other {}}Revisa los límites actuales y las operaciones sin conciliar en Uso.",
+        "budgetDescription": "{withBudget, select, yes {Coste registrado del proveedor este mes (UTC): {spent}. Límite mensual del presupuesto del proyecto: {cap}. } other {}}Revisa los límites actuales y las operaciones sin conciliar en «Uso».",
         "budgetReached": "Presupuesto agotado",
         "guidance": "Información sobre la ejecución bloqueada",
         "keywordArchived": "Palabra clave archivada",
@@ -123,22 +123,22 @@
         "marketInactive": "Mercado inactivo",
         "marketInactiveDescription": "El mercado de esta palabra clave está en pausa, así que la comprobación se ha detenido sin generar ningún coste.",
         "noProvider": "Sin proveedor operativo",
-        "noProviderDescription": "Revisa la fuente de datos seleccionada en Proveedores para iniciar esta ejecución.",
+        "noProviderDescription": "Revisa la fuente de datos seleccionada en «Proveedores» para iniciar esta ejecución.",
         "providerUnavailable": "Proveedor no disponible",
         "providerUnavailableDescription": "Ahora mismo no se puede contactar con el proveedor. La ejecución se iniciará sola en cuanto se restablezca la conexión.",
         "targetPaused": "Objetivo en pausa: se reanudará cuando lo reactives",
         "waiting": "Esperando para empezar",
         "waitingDescription": "Revisa qué impide iniciar esta ejecución.",
-        "workerCloudDescription": "Ahora mismo no se puede contactar con el proceso en segundo plano. La ejecución se iniciará sola en cuanto se restablezca la conexión.",
-        "workerSelfHostDescription": "El proceso en segundo plano no se está ejecutando. Reinícialo y la ejecución se iniciará sola.",
-        "workerWaiting": "Esperando al proceso en segundo plano",
+        "workerCloudDescription": "Ahora mismo no se puede contactar con el worker. La ejecución se iniciará sola en cuanto se restablezca la conexión.",
+        "workerSelfHostDescription": "El worker no se está ejecutando. Reinícialo y la ejecución se iniciará sola.",
+        "workerWaiting": "Esperando al worker",
         "reviewUsage": "Revisar presupuesto y uso",
         "reviewUsageDescription": "Esta ejecución está bloqueada. Revisa el uso y las operaciones sin conciliar antes de reintentarlo. El reinicio mensual puede no resolver el problema.",
         "usageUnconfirmed": "Uso pendiente de confirmación",
         "usageUnconfirmedDescription": "El uso anterior no se ha confirmado. Revísalo antes de reintentarlo.",
-        "planRequired": "Blocked: plan required",
-        "verifyProvider": "Blocked: verify provider",
-        "reason": "Blocked: {reason}"
+        "planRequired": "Bloqueada: requiere un plan",
+        "verifyProvider": "Bloqueada: verifica el proveedor",
+        "reason": "Bloqueada: {reason}"
       },
       "cancelDialog": {
         "body": "Cancelar afecta solo a esta ejecución. No modifica la programación ni elimina los resultados ya completados.",
@@ -158,11 +158,11 @@
         "skippedBeforeStart": "{count, plural, one {# omitido antes de empezar} other {# omitidos antes de empezar}}",
         "showReviewTargets": "{count, plural, one {Mostrar # objetivo por revisar} other {Mostrar # objetivos por revisar}}",
         "unconfirmedTargets": "{count, plural, one {# objetivo sin confirmar} other {# objetivos sin confirmar}}",
-        "checkedRanked": "{checked, number} comprobados, {ranked, number} posicionados"
+        "checkedRanked": "Comprobados: {checked, number} · Posicionados: {ranked, number}"
       },
       "deferral": {
         "budget_exhausted": {
-          "detail": "Se alcanzó el presupuesto antes de calcular el precio de esta comprobación.",
+          "detail": "Se ha alcanzado el presupuesto antes de calcular el precio de esta comprobación.",
           "label": "Presupuesto alcanzado"
         },
         "budget_missing": {
@@ -174,15 +174,15 @@
           "label": "Credenciales no disponibles"
         },
         "credits_exhausted": {
-          "detail": "El saldo de pago se agotó antes de ejecutar esta comprobación.",
+          "detail": "El saldo de pago se ha agotado antes de ejecutar esta comprobación.",
           "label": "Créditos agotados"
         },
         "dispatcher_disabled": {
-          "detail": "El dispatcher de comprobaciones de posición está desactivado en esta instalación.",
-          "label": "Dispatcher desactivado"
+          "detail": "El gestor de envíos de comprobaciones de posiciones está desactivado en esta instalación.",
+          "label": "Gestor de envíos desactivado"
         },
         "keyword_archived": {
-          "detail": "La palabra clave se archivó antes de que pudiera empezar esta comprobación.",
+          "detail": "La palabra clave se ha archivado antes de que pudiera empezar esta comprobación.",
           "label": "Palabra clave archivada"
         },
         "market_inactive": {
@@ -190,8 +190,8 @@
           "label": "Mercado inactivo"
         },
         "migration_hold": {
-          "detail": "Las comprobaciones están en pausa mientras este proyecto está en una retención de migración.",
-          "label": "Retención por migración"
+          "detail": "Las comprobaciones están en pausa mientras este proyecto tiene un bloqueo por migración.",
+          "label": "Bloqueo por migración"
         },
         "no_provider": {
           "detail": "No había un proveedor disponible para esta comprobación.",
@@ -203,15 +203,15 @@
           "label": "Las comprobaciones en cola requieren DataForSEO"
         },
         "project_ineligible": {
-          "detail": "Este proyecto no puede ejecutar comprobaciones de posición programadas.",
+          "detail": "Este proyecto no puede ejecutar comprobaciones de posiciones programadas.",
           "label": "El proyecto no puede ejecutar comprobaciones"
         },
         "provider_account_blocked": {
-          "detail": "Esta comprobación no se envió porque la cuenta del proveedor requiere atención.",
+          "detail": "Esta comprobación no se ha enviado porque la cuenta del proveedor requiere atención.",
           "label": "La cuenta del proveedor requiere atención"
         },
         "project_read_only": {
-          "detail": "Este proyecto es de solo lectura, así que la comprobación se aplazó.",
+          "detail": "Este proyecto es de solo lectura, así que la comprobación se ha aplazado.",
           "label": "Proyecto de solo lectura"
         },
         "queued_dataforseo_disabled": {
@@ -227,8 +227,8 @@
           "label": "Precio no disponible"
         },
         "rate_limited": {
-          "detail": "El límite de frecuencia del proveedor aplazó esta comprobación hasta la próxima ejecución.",
-          "label": "Límite de frecuencia"
+          "detail": "El límite de peticiones del proveedor ha aplazado esta comprobación hasta la próxima ejecución.",
+          "label": "Límite de peticiones"
         },
         "reviewBudget": "Revisar el presupuesto",
         "schedule_ineligible": {
@@ -236,11 +236,11 @@
           "label": "La programación no es automática"
         },
         "unknown": {
-          "detail": "Esta comprobación se aplazó y se reintentará en la próxima ejecución.",
+          "detail": "Esta comprobación se ha aplazado y se reintentará en la próxima ejecución.",
           "label": "Aplazada"
         },
         "usage_unconfirmed": {
-          "detail": "El uso del proveedor no está del todo confirmado, así que esta comprobación se aplazó.",
+          "detail": "El uso del proveedor no está del todo confirmado, así que esta comprobación se ha aplazado.",
           "label": "Uso sin confirmar"
         }
       },
@@ -272,8 +272,8 @@
         "startsIn": "Empieza dentro de",
         "startsWithinMinutes": "empieza en un margen de {count, number} min respecto a la hora programada",
         "waitingToStart": "Esperando para empezar",
-        "waitingForWorker": "Esperando al proceso en segundo plano",
-        "executedBy": "Proveedor que ejecutó las comprobaciones"
+        "waitingForWorker": "Esperando al worker",
+        "executedBy": "Proveedor que ha ejecutado las comprobaciones"
       },
       "filters": {
         "all": "Todos",
@@ -307,8 +307,8 @@
         "skippedExplanation": "Los objetivos omitidos no llegan a ningún proveedor y no generan ningún coste.",
         "resultNotConfirmed": "Resultado sin confirmar",
         "viewCheckLog": "Ver registro de comprobaciones",
-        "unconfirmedPosition": "No se guardó ninguna posición confirmada para las comprobaciones afectadas. Haría falta otra comprobación para buscar una nueva posición.",
-        "unconfirmedResults": "{count, plural, one {No pudimos confirmar el resultado del proveedor para una comprobación. No se repitió para evitar duplicar el consumo.} other {No pudimos confirmar los resultados del proveedor para varias comprobaciones. No se repitieron para evitar duplicar el consumo.}}"
+        "unconfirmedPosition": "No se ha guardado ninguna posición confirmada para las comprobaciones afectadas. Haría falta otra comprobación para obtener una nueva posición.",
+        "unconfirmedResults": "{count, plural, one {No hemos podido confirmar el resultado del proveedor para una comprobación. No se ha repetido para evitar duplicar el consumo.} other {No hemos podido confirmar los resultados del proveedor para varias comprobaciones. No se han repetido para evitar duplicar el consumo.}}"
       },
       "table": {
         "actual": "real",
@@ -341,11 +341,11 @@
         "stoppedAfterStart": "Detenido después de empezar",
         "providerCapacityUnavailable": "Las comprobaciones no están disponibles temporalmente para este proveedor. No se te ha cobrado. Inténtalo más tarde o conecta tus propias claves del proveedor.",
         "costNotRecorded": "Coste no registrado",
-        "scheduleChanged": "La programación ha cambiado. Cancelada antes de empezar.",
-        "organicDepthNotCovered": "Los resultados orgánicos devueltos no cubrieron la profundidad solicitada, por lo que no se pudo establecer una posición ni confirmar su ausencia.",
+        "scheduleChanged": "La programación ha cambiado. Cancelado antes de empezar.",
+        "organicDepthNotCovered": "Los resultados orgánicos devueltos no han cubierto la profundidad solicitada, por lo que no se ha podido establecer una posición ni confirmar su ausencia.",
         "waiting": "En espera",
         "notInTop": "Fuera de los primeros {depth, number}",
-        "fallback": "{failed} falló ({detail}), completado con {completed}",
+        "fallback": "{failed} ha fallado ({detail}), completado con {completed}",
         "coverageUnknown": "Cobertura desconocida"
       },
       "operations": "Operaciones",
@@ -356,22 +356,22 @@
         "title": "Revisar comprobaciones aplazadas",
         "cancel": "Cancelar",
         "confirm": "Reintentar estas comprobaciones",
-        "warning": "Cada reintento es un nuevo intento de pago sujeto al estado actual de la cuenta del proveedor. Una conexión bloqueada puede aplazarlo de nuevo.",
+        "warning": "Cada reintento es un nuevo intento con coste sujeto al estado actual de la cuenta del proveedor. Una conexión bloqueada puede aplazarlo de nuevo.",
         "targets": "{count, plural, one {# comprobación para reintentar} other {# comprobaciones para reintentar}}",
-        "loadFailed": "No se pudieron cargar las comprobaciones. Cierra el diálogo y vuelve a intentarlo.",
+        "loadFailed": "No se han podido cargar las comprobaciones. Cierra esta ventana e inténtalo de nuevo.",
         "desktop": "Ordenador",
         "mobile": "Móvil"
       },
       "verifyConnection": "Verifica tu conexión con {provider}",
       "connectionVerified": "Conexión verificada. Estas comprobaciones siguen aplazadas. La próxima ejecución programada puede usar esta conexión.",
-      "sealedAccountPaused": "El proveedor aprobado está pausado. Inicia una nueva ejecución para revisar una nueva estimación del coste antes de pagar otro intento.",
+      "sealedAccountPaused": "El proveedor aprobado está en pausa. Inicia una nueva ejecución para revisar una estimación actualizada del coste antes de pagar otro intento.",
       "startNewRun": "Iniciar una nueva ejecución",
       "accountBlock": {
-        "provider_billing": "{provider}: no se envió por un problema de pago o capacidad.",
-        "provider_auth": "{provider}: no se envió porque se rechazaron las credenciales.",
-        "provider_account_restricted": "{provider}: no se envió por una restricción de acceso.",
-        "not_verified": "{provider}: no se envió porque la cuenta no estaba verificada.",
-        "accounting_review": "{provider}: no se envió a la espera de revisión contable."
+        "provider_billing": "{provider}: no se ha enviado por un problema de pago o capacidad.",
+        "provider_auth": "{provider}: no se ha enviado porque se han rechazado las credenciales.",
+        "provider_account_restricted": "{provider}: no se ha enviado por una restricción de acceso.",
+        "not_verified": "{provider}: no se ha enviado porque la cuenta no estaba verificada.",
+        "accounting_review": "{provider}: no se ha enviado a la espera de revisión contable."
       },
       "retryLinks": "Ejecuciones relacionadas",
       "retryOf": "Reintento de {id}",

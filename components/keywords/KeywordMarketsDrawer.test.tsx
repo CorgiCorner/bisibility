@@ -163,7 +163,7 @@ describe("KeywordMarketsDrawer", () => {
     expect(screen.queryByText("Schedule")).not.toBeInTheDocument();
     keepNetherlandsMobile();
     expect(screen.getByLabelText("Keyword target change")).toHaveTextContent(
-      "1 market x 1 device = 1 checks per run",
+      "1 market x 1 device = 1 check per run",
     );
     fireEvent.click(screen.getByRole("button", { name: "Save markets and devices" }));
 

@@ -56,7 +56,11 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
   // fetch. A trusted owning project is required; without one there is no
   // owner to resolve and the caller proceeds as before.
   if (input.projectId) {
-    await assertOperationAccess(input.projectId);
+    if (input.rankCheckId) {
+      await assertOperationAccess(input.projectId, { rankCheckId: input.rankCheckId });
+    } else {
+      await assertOperationAccess(input.projectId);
+    }
   }
   const provider = input.provider ?? getSerpProvider(input.connection.provider);
   const requestedDepth = input.depth ?? DEFAULT_SERP_DEPTH;

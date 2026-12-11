@@ -11,6 +11,7 @@ import { docsNavItem, type NavContext, navItems } from "@/lib/nav/nav-items";
 import { appPath, appSectionPath, type MarketRef, marketPath } from "@/lib/routing/app-path";
 import type { ExperimentalModuleKey } from "@/lib/settings/experimental-modules";
 import { DownloadSimpleIcon as DownloadSimple } from "@phosphor-icons/react/dist/csr/DownloadSimple";
+import { GlobeIcon as Globe } from "@phosphor-icons/react/dist/csr/Globe";
 import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { PaletteIcon as Palette } from "@phosphor-icons/react/dist/csr/Palette";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
@@ -38,10 +39,17 @@ export type CommandPaletteCopy = {
     addKeyword: string;
     exportKeywords: string;
     importCsv: string;
+    newProject: string;
     signOut: string;
     toggleTheme: string;
   };
-  groups: { actions: string; keywords: string; markets: string; navigate: string };
+  groups: {
+    actions: string;
+    keywords: string;
+    markets: string;
+    navigate: string;
+    projects: string;
+  };
   hints: {
     account: string;
     downloadFile: string;
@@ -49,6 +57,7 @@ export type CommandPaletteCopy = {
     keyword: string;
     market: string;
     newKeyword: string;
+    project: string;
     theme: string;
     uploadFile: string;
   };
@@ -58,12 +67,55 @@ export type CommandPaletteCopy = {
   navigationKeywords?: Readonly<Record<string, readonly string[]>>;
 };
 
+export type PaletteProject = { domain: string; name: string; publicId: string };
+export type CommandGroupsOptions = {
+  allProjects?: boolean;
+  projects?: readonly PaletteProject[];
+};
+
 /**
  * A market the palette may offer, already carrying the name the reader sees elsewhere. The
  * palette composes the sentence and holds no opinion about how a market is labelled, so a
  * later change to that naming cannot leave a second copy of the rule here.
  */
 export type PaletteMarket = { label: string; ref: MarketRef };
+
+function navItemCommand(
+  item: ReturnType<typeof navItems>[number] | typeof docsNavItem,
+  push: (href: string) => void,
+  copy: CommandPaletteCopy,
+): CommandItem {
+  return {
+    icon: item.icon,
+    keywords:
+      copy.navigationKeywords?.[item.label] ?? ("keywords" in item ? item.keywords : undefined),
+    label: navigationLabel(copy, item.label),
+    hint: copy.hints.goTo,
+    run: item.external
+      ? () => {
+          window.open(item.href, "_blank", "noopener,noreferrer");
+        }
+      : () => {
+          trackModuleNavigation(item.href, "command_palette");
+          push(item.href);
+        },
+  };
+}
+
+function projectItems(
+  projects: readonly PaletteProject[],
+  push: (href: string) => void,
+  copy: CommandPaletteCopy,
+): CommandItem[] {
+  return projects.map((project) => ({
+    icon: Globe,
+    id: `project:${project.publicId}`,
+    keywords: [project.name, project.domain, project.publicId],
+    label: project.name,
+    hint: project.domain || copy.hints.project,
+    run: () => push(appPath(project.publicId, "dashboard")),
+  }));
+}
 
 export function commandGroups(
   projectRef: string,
@@ -74,23 +126,30 @@ export function commandGroups(
   markets: readonly PaletteMarket[] = [],
   context?: NavContext,
   enabledExperimentalModules: readonly ExperimentalModuleKey[] = [],
+  options?: CommandGroupsOptions,
 ): CommandGroup[] {
-  const navigate = [...navItems(projectRef, context, enabledExperimentalModules), docsNavItem].map(
-    (item) => ({
-      icon: item.icon,
-      keywords:
-        copy.navigationKeywords?.[item.label] ?? ("keywords" in item ? item.keywords : undefined),
-      label: navigationLabel(copy, item.label),
-      hint: copy.hints.goTo,
-      run: item.external
-        ? () => {
-            window.open(item.href, "_blank", "noopener,noreferrer");
-          }
-        : () => {
-            trackModuleNavigation(item.href, "command_palette");
-            push(item.href);
+  const projectRows = options?.projects?.length ? projectItems(options.projects, push, copy) : [];
+  if (options?.allProjects) {
+    return [
+      ...(projectRows.length > 0 ? [{ title: copy.groups.projects, items: projectRows }] : []),
+      { title: copy.groups.navigate, items: [navItemCommand(docsNavItem, push, copy)] },
+      {
+        title: copy.groups.actions,
+        items: [
+          {
+            icon: Plus,
+            label: copy.actionItems.newProject,
+            hint: copy.hints.project,
+            run: () => push("/onboarding?new=1"),
           },
-    }),
+          ...globalActionItems(setMode, copy),
+        ],
+      },
+    ];
+  }
+
+  const navigate = [...navItems(projectRef, context, enabledExperimentalModules), docsNavItem].map(
+    (item) => navItemCommand(item, push, copy),
   );
 
   const keywords = keywordHits.map((hit) => ({
@@ -108,6 +167,7 @@ export function commandGroups(
     // a project that tracks none sees exactly the palette it saw before.
     ...(marketRows.length > 0 ? [{ title: copy.groups.markets, items: marketRows }] : []),
     { title: copy.groups.navigate, items: navigate },
+    ...(projectRows.length > 0 ? [{ title: copy.groups.projects, items: projectRows }] : []),
     { title: copy.groups.keywords, items: keywords },
     { title: copy.groups.actions, items: actionItems(projectRef, push, setMode, copy) },
   ];
@@ -203,6 +263,15 @@ function actionItems(
         push(rankTrackerActionHref(projectRef, "export"));
       },
     },
+    ...globalActionItems(setMode, copy),
+  ];
+}
+
+function globalActionItems(
+  setMode: (mode: "dark" | "light") => void,
+  copy: CommandPaletteCopy,
+): CommandItem[] {
+  return [
     {
       icon: Palette,
       label: copy.actionItems.toggleTheme,

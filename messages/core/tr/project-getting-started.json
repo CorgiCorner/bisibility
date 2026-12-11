@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Kurulumu tamamlayın",
+      "progress": "{total, number} {total, plural, one {adımdan} other {adımdan}} {settled, number} tanesi"
+    },
+    "steps": {
+      "create_project": "Projenizi oluşturun",
+      "connect_source": "Bir veri kaynağı bağlayın",
+      "add_keywords": "İlk anahtar kelimelerinizi takip edin",
+      "first_check": "İlk sıralama kontrolünüzü çalıştırın",
+      "confirm_competitors": "Rakipleri onaylayın"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {tamamlanmış # sıralama kontrolü} other {tamamlanmış # sıralama kontrolü}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {ve # rakip daha} other {ve # rakip daha}}",
+        "keywords": "{count, plural, one {ve # anahtar kelime daha} other {ve # anahtar kelime daha}}",
+        "sources": "{count, plural, one {ve # veri kaynağı daha} other {ve # veri kaynağı daha}}"
+      }
+    },
+    "cta": {
+      "create_project": "Proje oluştur",
+      "connect_source": "Veri kaynağı bağla",
+      "add_keywords": "Anahtar kelime ekle",
+      "run_first_check": "İlk kontrolü çalıştır",
+      "run_first_check_now": "Bunun yerine şimdi çalıştır"
+    },
+    "state": {
+      "needs_data_source": "Önce bir veri kaynağı gerekir",
+      "needs_keywords": "Önce anahtar kelimeler gerekir",
+      "needs_first_check": "Önce ilk kontrol sonuçları gerekir",
+      "running": "Çalışıyor - {completed, number} / {total, plural, one {#} other {#}} kontrol edildi",
+      "scheduledToday": "Zamanlandı - bugün {time} ({timezone}) saatinde çalışır",
+      "scheduledTomorrow": "Zamanlandı - yarın {time} ({timezone}) saatinde çalışır",
+      "scheduledInDays": "Zamanlandı - {days, number} {days, plural, one {gün} other {gün}} sonra {time} ({timezone}) saatinde çalışır"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Takip etmek istediğiniz projeyi adlandırın. Ayrıntılarını daha sonra “Proje ayarları” bölümünden güncelleyebilirsiniz.",
+        "done": "Projenizi oluşturduğunuzda bu adım tamamlandı: tek bir domain; her kontrol ve içe aktarma bu domain ile sınırlıdır. Ad ve domain “Proje ayarları” bölümünde yer alır."
+      },
+      "add_keywords": {
+        "active": "Anahtar kelimelerinizi satır satır yazın veya yapıştırın. Zaten takip ettiklerinizle yinelenenleri ayıklarız.",
+        "done": "İlk anahtar kelimelerinizi eklediğinizde bu adım tamamlandı. Her anahtar kelimenin kendi pazarı ve cihazı vardır; bunları Rank Tracker’da anahtar kelimenin satırından düzenleyin."
+      },
+      "connect_source": {
+        "active": "Search Console ücretsiz trafik verisi ekler. Canlı pozisyon kontrolleri için bir sıralama veri kaynağı seçin.",
+        "done": "Sıralama veri kaynağınız hazır. Kaynağını ve kullanım ayarlarını Sağlayıcılar bölümünde gözden geçirin."
+      },
+      "first_check": {
+        "active": "Takip edilen anahtar kelimelerin pozisyonlarını toplamak için ilk kontrolü çalıştırın. Kontrol ayarları projenin takip ayarlarındadır.",
+        "done": "İlk tamamlanan kontrol, hedeflerinin pozisyonlarını ve sıralama URL’lerini kaydetti. Yeni anahtar kelimeler, “Çalıştırmalar → Zamanlamalar” bölümünde bir zamanlamaya atanana kadar manuel kalır.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Öneriler tamamlanan sıralama kontrollerinizi kullanır. Bu adım ilk kontrolünüzden sonra açılır.",
+      "ready": "Takip edilecek rakipleri seçin. Bunu daha sonra “Ayarlar” bölümünden değiştirebilirsiniz.",
+      "skipped": "Atlandı. Hiçbir rakip takip edilmiyor. Bir rakip kümesi onaylayana kadar ses payı kapalı kalır.",
+      "confirmed": "Onaylandı. Seçtiğiniz rakipler artık takip ediliyor.",
+      "none": "Henüz öneri yok. Bir rakip ekleyin veya bunu daha sonra “Ayarlar” bölümünden yapın.",
+      "review": "Rakipleri incele",
+      "addOwn": "Kendi rakibinizi ekleyin",
+      "skip": "Şimdilik atla",
+      "modalAdd": "Rakip ekle",
+      "modalReview": "Rakipleri incele",
+      "trackSelected": "Seçilenleri takip et",
+      "trackCount": "{count, number} {count, plural, one {rakip} other {rakip}} takip et",
+      "saving": "Kaydediliyor...",
+      "select": "Takip etmek istediğiniz domain’leri seçin.",
+      "noneLeft": "Öneri kalmadı. Kendi rakibinizi ekleyebilirsiniz.",
+      "back": "Geri",
+      "cancel": "İptal",
+      "confirmError": "Seçilen rakiplerin tümü onaylanamadı. Yeniden deneyin.",
+      "dismissError": "Rakip kaldırılamadı.",
+      "skipError": "Rakip kurulumu atlanamadı.",
+      "manual": {
+        "domain": "Domain",
+        "domainError": "Bir domain girin.",
+        "domainInvalid": "Geçerli bir rakip domain’i girin.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Marka takma adları (isteğe bağlı)",
+        "aliasesPlaceholder": "Virgülle ayrılmış marka adları",
+        "aliasesHelp": "Atıflarda eşleştirilecek diğer marka adlarını virgülle ayırarak yazın.",
+        "adding": "Ekleniyor...",
+        "add": "Rakip ekle",
+        "addError": "Rakip eklenemedi."
+      },
+      "suggestions": {
+        "suggestedTitle": "Önerilen rakipler",
+        "suggestedDescription": "En az iki farklı, marka adı içermeyen anahtar kelimede görünür.",
+        "otherTitle": "Sonuçlardaki diğer domain’ler",
+        "otherDescription": "Bu sonuçlar tek başına rekabeti göstermez. Bir domain’i yalnızca sitenizle rekabet ediyorsa ekleyin.",
+        "evidence": "{of, plural, one {# anahtar kelimeden} other {# anahtar kelimeden}} {seenOn, number} tanesinde görüldü / en iyi #{bestPosition, number}",
+        "platform": "{coverage} - Platform veya dizin",
+        "limited": "{coverage} - Sınırlı kanıt",
+        "remove": "Kaldır"
+      }
+    },
+    "completion": {
+      "allComplete": "Tüm kurulum adımları tamamlandı",
+      "heading": "Sırada ne var",
+      "acknowledged": "Kurulumunuz tamamlandı. Projenin nasıl bağlandığını hatırlamanız gerektiğinde buraya dönebilirsiniz.",
+      "helper": "Hazır olduğunuzda kurulumu onaylayın. Projeniz mevcut verilerini ve ayarlarını korur.",
+      "finish": "Kurulumu bitir",
+      "checklistError": "Bitirmeden önce her kurulum adımını tamamlayın.",
+      "writeError": "Kurulumun tamamlandığı kaydedilemedi. Yeniden deneyin."
+    },
+    "goFurther": {
+      "heading": "Daha fazlası",
+      "ai": {
+        "title": "Bir AI asistanı bağlayın",
+        "description": "Claude, ChatGPT veya herhangi bir MCP istemcisini bağlayın."
+      },
+      "github": {
+        "title": "GitHub’da bisibility’ye yıldız verin",
+        "description": "Ücretsiz ve açık kaynak - bir yıldız yardımcı olur."
+      },
+      "team": {
+        "title": "Ekip üyelerini davet edin",
+        "description": "Ekip üyelerini davet edin ve roller atayın."
+      }
+    },
+    "video": {
+      "aria": "Video anlatımı",
+      "heading": "Video anlatımları",
+      "description": "Her adım yazılı sürümüyle açılır. Klipler yayımlandıkça burada görünür."
+    }
+  }
+}

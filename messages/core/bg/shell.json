@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Действия",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Добавете ключова дума",
+        "exportKeywords": "Rank Tracker: Експортирайте ключовите думи",
+        "importCsv": "Rank Tracker: Импортирайте CSV",
+        "signOut": "Изход",
+        "toggleTheme": "Сменете темата",
+        "newProject": "New project"
+      },
+      "close": "затваряне",
+      "closeAriaLabel": "Затворете командната палитра",
+      "dialogAriaLabel": "Командна палитра",
+      "groups": {
+        "keywords": "Ключови думи",
+        "markets": "Пазари",
+        "navigate": "Навигация",
+        "onThisPage": "На тази страница",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Акаунт",
+        "downloadFile": "Изтеглете файла",
+        "goTo": "Отидете на",
+        "keyword": "Ключова дума",
+        "market": "Пазар",
+        "newKeyword": "Нова ключова дума",
+        "theme": "Тема",
+        "uploadFile": "Качете файл",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} в {market}",
+      "navigation": {
+        "docs": "Документация и самостоятелно хостване"
+      },
+      "noMatches": "Няма съвпадения",
+      "open": "отваряне",
+      "placeholder": "Търсете ключови думи, изгледи и действия...",
+      "search": "Търсене",
+      "searchTooltip": "Търсене ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Свийте страничната лента",
+      "expandSidebar": "Разгънете страничната лента",
+      "badges": {
+        "experimental": "Експериментално",
+        "new": "ново"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Проследявайте класирания и проучвайте ключови думи, сайтове, беклинкове и състоянието на сайта."
+        },
+        "ai": {
+          "label": "AI видимост",
+          "tag": "AI",
+          "tooltip": "Проследявайте видимостта на бранда в AI отговорите."
+        },
+        "reports": {
+          "label": "Данни и отчети",
+          "tag": "Данни",
+          "tooltip": "Преглеждайте свързаните данни от търсенето и запазените отчети."
+        },
+        "project": {
+          "label": "Проект",
+          "tag": "Проект",
+          "tooltip": "Конфигурация на проекта и споделени операции."
+        }
+      },
+      "items": {
+        "alerts": "Сигнали",
+        "backlinks": "Backlinks",
+        "competitors": "Конкуренти",
+        "dashboard": "Табло",
+        "domainOverview": "Domain Overview",
+        "install": "Инсталиране",
+        "integrations": "Доставчици",
+        "keywordResearch": "Проучване на ключови думи",
+        "markets": "Пазари",
+        "rankTracker": "Rank Tracker",
+        "runs": "Изпълнения",
+        "schedules": "Графици",
+        "usage": "Потребление",
+        "pages": "Страници",
+        "searchConsole": "Search Console",
+        "annotations": "Анотации",
+        "settings": "Настройки",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Контекст на проекта",
+        "agentReports": "Отчети",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai търсене",
+          "promptTracker": "Prompt Tracker",
+          "promptResearch": "Prompt Research",
+          "brandVisibility": "видимост на бранда"
+        },
+        "modelPlayground": {
+          "promptPlayground": "тестова среда за промптове",
+          "compareModels": "сравнение на модели",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "отчети на агенти"
+        }
+      },
+      "menu": "Меню"
+    },
+    "notifications": {
+      "empty": "Няма известия",
+      "markAllRead": "Маркирайте всички като прочетени",
+      "markReadError": "Не успяхме да маркираме известията като прочетени. Моля, опитайте отново.",
+      "title": "Известия",
+      "incident": {
+        "title": "Преглед на доказателствата от доставчика",
+        "resolved": "Прегледът на доказателствата от доставчика е приключен.",
+        "noRepeat": "Не повторихме тези проверки автоматично.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# резултат в процес на преглед} other {# резултата в процес на преглед}}",
+        "resultRecoveredCount": "{count, plural, one {# възстановен резултат} other {# възстановени резултата}}",
+        "resultPartialCount": "{count, plural, one {# частичен резултат} other {# частични резултата}}",
+        "resultProviderErrorCount": "{count, plural, one {# грешка от доставчик} other {# грешки от доставчик}}",
+        "resultMissingCount": "{count, plural, one {# липсващ резултат} other {# липсващи резултата}}",
+        "costMeasuredCount": "{count, plural, one {измерен разход за # проверка} other {измерен разход за # проверки}}",
+        "costUnknownCount": "{count, plural, one {неизвестен разход за # проверка} other {неизвестен разход за # проверки}}",
+        "costUnderReviewCount": "{count, plural, one {разход в преглед за # проверка} other {разход в преглед за # проверки}}",
+        "costConflictCount": "{count, plural, one {конфликтен разход за # проверка} other {конфликтен разход за # проверки}}"
+      },
+      "summary": {
+        "manualTitle": "Обобщение на ръчните проверки",
+        "scheduledTitle": "Проверки по график: {window} UTC",
+        "down": "{count, plural, one {# понижена} other {# понижени}}",
+        "up": "{count, plural, one {# повишена} other {# повишени}}",
+        "failed": "{count, plural, one {# неуспешна} other {# неуспешни}}",
+        "under_review": "{count, plural, one {# в преглед} other {# в преглед}}",
+        "unchanged": "{count, plural, one {# без промяна} other {# без промяна}}",
+        "new": "{count, plural, one {# нова} other {# нови}}",
+        "linkedIncidents": "{count, plural, one {# свързан инцидент} other {# свързани инцидента}}",
+        "clientScheduledTitle": "Проверки по график: {window} ({timeZone})",
+        "viewRuns": "Вижте изпълненията",
+        "viewIncident": "Вижте инцидента"
+      },
+      "openIncidents": "Отворени инциденти",
+      "allNotifications": "Всички известия",
+      "filterError": "Отворените инциденти не можаха да бъдат заредени.",
+      "allTab": "Всички",
+      "incidentsTab": "Инциденти",
+      "accountBlock": {
+        "title": "Връзката с {provider} е на пауза",
+        "body": "Проверете акаунта на доставчика в раздел „Доставчици“. Съществуващият Ви график е запазен.",
+        "resolvedTitle": "Акаунтът {provider} е потвърден",
+        "resolvedBody": "Бъдещите проверки могат да използват тази връзка, освен ако не е останало задържане в отчитането. Пропуснатите проверки не се повтарят автоматично.",
+        "billing": "Проверете плащането или наличния капацитет на акаунта на доставчика в „Доставчици“.",
+        "credentials": "Помолете собственика на проекта да актуализира идентификационните данни на доставчика в „Доставчици“.",
+        "restricted": "Проверете правата на акаунта на доставчика в „Доставчици“."
+      }
+    },
+    "operations": {
+      "actionError": "Операцията не можа да бъде обновена. Презаредете и опитайте отново.",
+      "activity": "Дейност",
+      "closeActivity": "Затворете „Дейност“",
+      "gsc": {
+        "states": {
+          "completed": "Приключено",
+          "delayed": "Отложено",
+          "failed": "Неуспешно",
+          "importing": "Импортиране",
+          "paused": "На пауза",
+          "queued": "В опашка",
+          "reconnectRequired": "Изисква повторно свързване",
+          "statusUnavailable": "Статусът не е наличен",
+          "waitingForData": "Изчакване на данни",
+          "waitingForGoogle": "Изчакване на Google"
+        },
+        "title": "Импортиране от Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Разход за доставчик, отчетен този месец (UTC): {spent}. Месечен лимит на бюджета на проекта: {cap}. Прегледайте потреблението за текущите лимити и евентуално неуредено отчитане.",
+          "budgetWithoutAmounts": "Потреблението изисква преглед. Проверете бюджета и неуреденото отчитане, преди да опитате отново.",
+          "keywordArchived": "Тази ключова дума бе архивирана преди започването на проверката, така че бе спряна, преди да възникне разход.",
+          "marketInactive": "Пазарът на тази ключова дума е на пауза, така че проверката бе спряна, преди да възникне разход.",
+          "noProvider": "Прегледайте избрания източник на данни в „Доставчици“, за да стартирате това изпълнение.",
+          "providerUnavailable": "Доставчикът в момента не е достъпен. Изпълнението ще стартира само, щом връзката се възстанови.",
+          "waiting": "Това изпълнение изчаква да започне. Ще продължи автоматично, когато е възможно.",
+          "workerCloud": "Фоновият worker в момента не е достъпен. Изпълнението ще стартира само, щом той се свърже отново.",
+          "workerSelfHost": "Фоновият worker не работи. Рестартирайте го и изпълнението ще стартира само."
+        },
+        "keywordCount": "{count, plural, one {# ключова дума} other {# ключови думи}}",
+        "scope": "{keywords} по {selection}",
+        "selectionKinds": {
+          "all": "всички проследявани ключови думи",
+          "filter": "филтър",
+          "legacy_schedule": "график",
+          "rerun": "селекция за повторно изпълнение",
+          "retry_failed": "неуспешни цели",
+          "scheduled_due": "елементи от графика за изпълнение",
+          "selected": "избрани ключови думи",
+          "single": "една ключова дума"
+        },
+        "targetUnit": "{count, plural, one {цел} other {цели}}",
+        "titles": {
+          "api": "API изпълнение",
+          "manual": "Ръчно изпълнение",
+          "retry": "Повторно изпълнение",
+          "scheduled": "Изпълнение по график"
+        }
+      },
+      "emptyDescription": "В момента няма активна проверка на позиции или импортиране. Приключилите проверки на позиции се запазват в „Изпълнения“, а импортиранията - в „Search Console“.",
+      "emptyTitle": "Нищо не се изпълнява",
+      "pillAria": "{count, plural, =0 {Няма операции} one {# {state} операция, отворете „Дейност“} other {# операции (статус: {state}), отворете „Дейност“}}",
+      "pillTitle": "{count, plural, =0 {Няма операции} one {# {state} операция} other {# операции (статус: {state})}}",
+      "runs": "Изпълнения",
+      "stale": "Актуализациите в реално време не са налични. Показват се последните известни операции.",
+      "states": {
+        "blocked": "блокирана",
+        "failed": "неуспешна",
+        "running": "активна",
+        "waiting": "чакаща"
+      },
+      "viewAll": "Вижте всички изпълнения",
+      "recent": {
+        "title": "Последни изпълнения",
+        "pill": "скорошни",
+        "dismiss": "Скрийте",
+        "counts": "{completed, plural, one {# приключена} other {# приключени}} · {up, plural, one {# повишена} other {# повишени}} · {down, plural, one {# понижена} other {# понижени}} · {failed, plural, one {# неуспешна} other {# неуспешни}}",
+        "underReview": "{count, number} в преглед",
+        "incident": "Вижте инцидента",
+        "outcomes": {
+          "succeeded": "Приключено",
+          "partial": "Частично приключено",
+          "failed": "Неуспешно",
+          "deferred": "Отложено",
+          "unconfirmed": "Непотвърдено"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Пробен период",
+      "trialDaysShort": "{days, plural, one {Пробен период · # ден} other {Пробен период · # дни}}",
+      "trialDays": "{days, plural, one {Пробен период · остава # ден} other {Пробен период · остават # дни}}",
+      "free": "Free",
+      "freeTitle": "План Free. Вашата настройка е запазена и проверки не се изпълняват. Активирайте платен план, за да ги изпълните."
+    },
+    "userMenu": {
+      "accountMenu": "Меню на акаунта",
+      "accountSettings": "Настройки на акаунта",
+      "discord": "Discord",
+      "docs": "Документация и самостоятелно хостване",
+      "feedback": "Изпратете обратна връзка",
+      "homepage": "Начална страница",
+      "github": "GitHub",
+      "roleInProject": "{role} в {project}",
+      "roles": {
+        "admin": "Админ",
+        "auditor": "Одитор",
+        "member": "Член",
+        "owner": "Собственик",
+        "viewer": "Наблюдател"
+      },
+      "signOut": "Изход",
+      "signOutError": "Изходът не бе успешен. Моля, опитайте отново.",
+      "fallbackName": "Вашият акаунт",
+      "opensInNewTab": "{label} (отваря се в нов раздел)",
+      "activity": "Дейност и значки"
+    },
+    "market": {
+      "add": "Добавете пазар",
+      "all": "Всички активни пазари",
+      "count": "{count, plural, =0 {празно} one {# ключова дума} other {# ключови думи}}",
+      "dialog": "Смяна на пазар",
+      "empty": "Добавете първия си пазар, за да изберете къде и на кой език да проследявате ключови думи.",
+      "find": "Намерете пазар",
+      "findPlaceholder": "Намерете пазар...",
+      "list": "Пазари",
+      "noMatches": "Няма съвпадащи пазари.",
+      "noMarkets": "Няма пазари",
+      "paused": "На пауза"
+    },
+    "header": {
+      "toolbar": "Контроли в заглавката",
+      "changeContext": "Смяна на контекста",
+      "copyRunId": "Копирайте ID на изпълнението",
+      "gettingStartedProgress": "Първи стъпки, {settled} от {total, plural, one {# стъпка} other {# стъпки}} завършени",
+      "noMarkets": "Няма пазари",
+      "subtitles": {
+        "account": "Управлявайте Вашия потребител в bisibility, отделно от настройките на проекта.",
+        "alerts": "Получавайте известия при промяна в класиранията.",
+        "audit": "Преглеждайте промените по проекта и събитията, свързани със сигурността.",
+        "backlinks": "Вижте кой поставя линкове към даден сайт, какво се е променило и какъв е разходът преди всяко изпълнение.",
+        "competitors": "Сравнявайте конкурентите по Вашите проследявани ключови думи.",
+        "docs": "Инсталиране, конфигуриране и самостоятелно хостване на bisibility.",
+        "domainOverview": "Анализирайте приблизителната органична видимост на всеки домейн.",
+        "gettingStartedComplete": "Готово. Всичко по-долу е по желание.",
+        "gettingStartedIncomplete": "Четири стъпки до Вашите първи позиции.",
+        "integrations": "Свързвайте доставчици на данни и източници за анализи.",
+        "install": "Дайте на Вашия AI агент, редактор или скриптове достъп до същите данни, които виждате тук.",
+        "importFromAnotherInstance": "Прехвърлете данни в този проект с еднократен токен за миграция.",
+        "instanceAdministration": "Растеж, потребление и администриране на акаунти.",
+        "instanceAdministrationAudit": "Дейност и резултати от администраторите на инстанцията.",
+        "instanceAdministrationOverview": "Състояние на worker и диагностика за оператори.",
+        "keywordResearch": "Намирайте фрази, които си струва да проследявате, с видим разход преди всяко търсене.",
+        "markets": "Управлявайте локации, настройки по подразбиране за ключовите думи и жизнения цикъл на пазарите.",
+        "preferences": "Тема и лични настройки по подразбиране.",
+        "runs": "Проверки на позиции, Prompt Tracker и импортирания от Search Console за този проект.",
+        "pages": "Известните URL адреси на проекта, по един ред за всеки.",
+        "searchConsole": "Какво е отчел Google, какво е задържал и какво запазвате.",
+        "security": "Парола, сесии и защита на акаунта.",
+        "timeline": "Вашите бележки плюс актуализации на Google, внедрявания, промени в съдържанието и картата на сайта.",
+        "annotations": "Вашите бележки плюс актуализации на Google, внедрявания, промени в съдържанието и картата на сайта.",
+        "aiVisibility": "Споменавания на бранда и цитати от наличните наблюдения на доставчиците.",
+        "promptResearch": "Намирайте въпроси от набори от данни, които хората задават на AI за Вашия пазар, и сайтовете, цитирани в отговорите.",
+        "promptExplorer": "Един въпрос, няколко модела. Сравнете кои имена споменават и кои страници цитират.",
+        "siteAudit": "Обходете сайта на проекта и прегледайте проблемите по URL.",
+        "projectContext": "Бизнес, аудитория, продукти и цели за Вашите агенти.",
+        "agentReports": "Запазени анализи, споделени с членовете на този проект.",
+        "aiTracking": "Наблюдавайте AI отговорите, споменаванията на бранда и цитираните източници във времето."
+      },
+      "titles": {
+        "account": "Настройки на акаунта",
+        "alerts": "Сигнали",
+        "audit": "Одитен дневник",
+        "backlinks": "Backlinks",
+        "competitors": "Конкуренти",
+        "dashboard": "Табло",
+        "docs": "Документация",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Първи стъпки",
+        "integrations": "Доставчици",
+        "install": "Инсталиране",
+        "importFromAnotherInstance": "Импортиране от друга инстанция",
+        "instanceAdministration": "Администриране на инстанцията",
+        "keywordDetails": "Детайли за ключовата дума",
+        "keywordResearch": "Проучване на ключови думи",
+        "markets": "Пазари",
+        "overview": "Обзор",
+        "preferences": "Предпочитания",
+        "rankTracker": "Rank Tracker",
+        "run": "Изпълнение",
+        "runs": "Изпълнения",
+        "schedules": "Графици",
+        "usage": "Потребление",
+        "pages": "Страници",
+        "searchConsole": "Search Console",
+        "security": "Сигурност",
+        "settings": "Настройки",
+        "timeline": "Анотации",
+        "annotations": "Анотации",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Контекст на проекта",
+        "agentReports": "Доклади",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Админ на инстанцията",
+        "manualMode": "Админ на инстанцията · Ръчен режим",
+        "schemaDrift": "Админ на инстанцията · Отклонение в схемата",
+        "workerDifferentQueues": "Админ на инстанцията · Worker на други опашки",
+        "workerDown": "Админ на инстанцията · Worker не работи",
+        "workerStatusUnknown": "Админ на инстанцията · Статусът на worker е неизвестен"
+      },
+      "privacyChoices": "Настройки за поверителност"
+    },
+    "workspace": {
+      "create": "Създайте проект",
+      "createDescription": "Сътрудничете с други в нов проект",
+      "empty": "Проектите, които създавате и към които се присъединявате, се показват тук за бърза смяна на контекста.",
+      "find": "Намерете проект",
+      "findPlaceholder": "Намерете проект...",
+      "newProject": "Нов проект",
+      "noData": "{count, number} в опашка - няма данни",
+      "project": "Проект",
+      "projects": "Проекти",
+      "sample": "Примерен",
+      "switch": "Смяна на проект",
+      "keywordCount": "{count, plural, =0 {# ключови думи} one {# ключова дума} other {# ключови думи}}",
+      "defaultProject": {
+        "error": "Проектът по подразбиране не можа да бъде обновен. Моля, опитайте отново.",
+        "isDefault": "Проект по подразбиране",
+        "isDefaultDescription": "Изберете, за да не се отваря този проект пръв.",
+        "label": "Проект по подразбиране: {name}",
+        "makeDefault": "Задайте като проект по подразбиране",
+        "makeDefaultDescription": "Отваря се пръв, когато влезете."
+      },
+      "limitReached": "Достигнат лимит от {limit, plural, one {# проект} other {# проекта}}",
+      "limitHelp": "Вашият акаунт може да притежава до {limit, plural, one {# проект} other {# проекта}}. Натиснете, за да се свържете с поддръжката и да повишите лимита, или изтрийте проект, който вече не Ви е нужен.",
+      "limitSupportMessage": "Здравейте, искам да повиша лимита си за проекти. Акаунтът ми може да притежава до {limit, plural, one {# проект} other {# проекта}}.",
+      "allProjects": "Всички проекти"
+    },
+    "writeMode": {
+      "migrationSettings": "Настройки на миграцията",
+      "reasons": {
+        "migrated": "Проектът е мигриран и деактивиран",
+        "migrationHold": "Само за четене по време на задържането за миграция"
+      },
+      "migrated": {
+        "detail": "Този проект е преместен в друга инстанция на bisibility. Операциите за запис и проверките на позиции остават изключени, докато не го активирате отново в настройките.",
+        "title": "Проектът е мигриран - деактивиран на тази инстанция."
+      },
+      "migrationHold": {
+        "detail": "Все още можете да преглеждате данните. Операциите за запис, импортирането, промените по доставчици и стартирането на проверки на позиции са временно спрени. Отменете миграцията в настройките, за да възобновите операциите за запис. В „Разширено“ ще видите кога блокирането може да се премахне автоматично. Фоновият процес се изпълнява на всеки час и премахва блокирането малко след посочения час.",
+        "title": "Проектът е само за четене - миграцията е в ход."
+      }
+    },
+    "demo": {
+      "createAccount": "Създайте акаунт",
+      "editableOwner": {
+        "message": "Промените, които правите тук, се виждат от посетителите на демото.",
+        "title": "Демо работно пространство."
+      },
+      "editableViewer": {
+        "message": "Разглеждайте запазени данни само за четене. Промените и новите проверки са деактивирани."
+      },
+      "legacy": {
+        "message": "Разгледайте запазените класирания. Промените и новите проверки са деактивирани."
+      },
+      "readOnlyTitle": "Демо само за четене.",
+      "snapshot": "Моментна снимка: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Отказ",
+      "duration": "Обикновено под минута",
+      "errors": {
+        "keywordLimit": "Този пакет може да включва до {limit, plural, one {# ключова дума} other {# ключови думи}}.",
+        "rankCheckLimit": "Този пакет може да включва до {limit, plural, one {# проверка на позиция} other {# проверки на позиция}} на ключова дума.",
+        "unsupportedHistory": "Този пакет съдържа история, която не може да бъде експортирана."
+      },
+      "exportError": "Експортирането на пакета за импортиране на инстанция не бе успешно.",
+      "exporting": "Експортиране...",
+      "exportPackage": "Експортирайте пакета",
+      "included": "Включено",
+      "lastExport": {
+        "days": "Последно експортиране преди {count, number} д",
+        "hours": "Последно експортиране преди {count, number} ч",
+        "justNow": "Последно експортиране току-що",
+        "minutes": "Последно експортиране преди {count, number} мин",
+        "never": "Никога не е експортирано",
+        "yesterday": "Последно експортиране вчера"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Прагове, цели и канали за уведомяване",
+          "label": "Правила за сигнали"
+        },
+        "competitors": {
+          "description": "Проследявани домейни и техните етикети",
+          "label": "Конкуренти"
+        },
+        "keywords": {
+          "description": "Имена, тагове и целеви URL адреси",
+          "label": "Ключови думи и тагове"
+        },
+        "notification_preferences": {
+          "description": "Настройки за известията на проекта",
+          "label": "Предпочитания за известия"
+        },
+        "projects": {
+          "description": "Име, домейн и метаданни за импортиране",
+          "label": "Детайли за проекта"
+        },
+        "rank_checks": {
+          "description": "Всяка запазена позиция и класиран URL адрес",
+          "label": "История на позициите"
+        },
+        "saved_views": {
+          "description": "Имена и конфигурации на филтрите на проекта",
+          "label": "Запазени изгледи"
+        }
+      },
+      "subtitle": "Пълно копие на {projectName}, което можете да възстановите в самостоятелно хоствана инстанция",
+      "success": "Пакетът е експортиран и изтеглен.",
+      "title": "Експортиране на данните на проекта"
+    },
+    "announcements": {
+      "learnMore": "Научете повече"
+    },
+    "realtime": {
+      "live": "На живо",
+      "reconnecting": "Повторно свързване",
+      "connecting": "Свързване"
+    },
+    "activation": {
+      "action": "Активирайте план"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Замразен"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Действия за проекта",
+        "runCheck": "Пусни проверка…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Този проект е замразен. <verify>Потвърдете собствеността на уебсайта си</verify>, за да го активирате.",
+      "quickCheck": {
+        "title": "Пусни проверка",
+        "description": "Изберете какво искате да проверите за този проект.",
+        "rankCheckTitle": "Проверка на позиции",
+        "rankCheckDescription": "{count, plural, one {Проверете # проследена ключова дума и вижте цената преди стартиране.} other {Проверете всички # проследени ключови думи и вижте цената преди стартиране.}}",
+        "rankCheckEmpty": "Все още няма проследени ключови думи. Отворете Rank Tracker, за да добавите.",
+        "siteAuditTitle": "Одит на сайта",
+        "siteAuditDescription": "Обходете страниците за техническо здраве и SEO проблеми.",
+        "domainOverviewTitle": "Преглед на домейна",
+        "domainOverviewDescription": "Прегледайте органичния трафик, класираните думи и историята на домейна.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Прегледайте Domain Rating, препращащите домейни и профила на връзките.",
+        "allKeywordsTitle": "Проверка на всички ключови думи ({count})",
+        "sampleProjectNotice": "Примерните проекти не изпълняват реални проверки. Изберете или създайте свой проект, за да пуснете проверка на живо.",
+        "paymentUnavailableError": "Ценообразуването за връзката с доставчика в този проект в момента не е налично. Проверете Доставчици или опитайте отново.",
+        "activationRequiredError": "Потвърдете домейна си или активирайте плана си, преди да пускате проверки на живо.",
+        "subscriptionRequiredError": "За изпълнението на тази проверка е необходим платен план.",
+        "contextLoadError": "Неуспешно зареждане на настройките за стартиране. Опитайте отново."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Instance ini belum memiliki akun. Buat akun administrator untuk menyelesaikan penyiapannya.",
+      "email": "Alamat email",
+      "name": "Namamu",
+      "notice": "Akun pertama menjadi administrator instance. Setelah penyiapan, orang lain cukup masuk seperti biasa.",
+      "sendCode": "Lanjut",
+      "sendingCode": "Mengirim kode...",
+      "title": "Selamat datang di bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Penyiapan administrator sudah selesai. Masuk untuk melanjutkan.",
+      "complete": "Kami tidak bisa menyelesaikan penyiapan. Coba lagi.",
+      "expiredCode": "Kode itu salah atau sudah kedaluwarsa. Minta kode baru dan coba lagi.",
+      "requestCode": "Kami tidak bisa mengirim kode. Periksa konfigurasi email di servermu dan coba lagi."
+    },
+    "frame": {
+      "version": "self-hosted · v{version}"
+    },
+    "metadata": {
+      "description": "Buat akun administrator untuk instalasi bisibility ini.",
+      "title": "Siapkan bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] OTP masuk untuk {email}: ******",
+      "description": "Pengiriman email belum dikonfigurasi, jadi kami menampilkan kodemu di log server. Membacanya di sana membuktikan bahwa kamu mengendalikan server ini.",
+      "title": "Ambil kode dari log server"
+    },
+    "recovery": {
+      "complete": "Selesaikan penyiapan",
+      "completing": "Menyelesaikan penyiapan"
+    },
+    "status": {
+      "administratorExists": "Instance ini sudah memiliki administrator. Jika kamu butuh akses admin, minta langsung ke administratornya - atau operator server bisa menetapkan ulang peran ini dari command line.",
+      "complete": "Penyiapan selesai",
+      "finish": "Selesaikan penyiapan administrator",
+      "goToApp": "Buka aplikasi",
+      "pending": "Instance ini belum memiliki administrator. Akun yang sedang masuk bisa menyelesaikan penyiapan sekarang.",
+      "switchAccount": "Ganti akun",
+      "switchAccountAria": "Keluar dan ganti akun"
+    },
+    "stepper": {
+      "label": "Penyiapan instance",
+      "progress": "Progres penyiapan"
+    },
+    "success": {
+      "adminPanel": "Buka panel admin",
+      "continue": "Buka proyekmu",
+      "description": "Penyiapan selesai. Instance ini sepenuhnya milikmu untuk dijalankan - hubungkan provider data, lalu tambahkan keyword pertamamu.",
+      "emailDescription": "Kode masuk untuk pengguna lain membutuhkan provider email yang berfungsi - tambahkan ke konfigurasi servermu sebelum mengundang siapa pun.",
+      "emailTitle": "Berikutnya: konfigurasikan pengiriman email.",
+      "title": "Kamu administrator"
+    },
+    "verify": {
+      "changeEmail": "Gunakan email lain",
+      "description": "Kami mengirim kode 6 digit ke <recipient>{email}</recipient>. Masukkan untuk memverifikasi alamat tersebut.",
+      "resend": "Kirim ulang kode",
+      "submit": "Verifikasi dan buat akun",
+      "submitting": "Membuat akun administrator...",
+      "title": "Cek kotak masukmu"
+    },
+    "validation": {
+      "email": "Masukkan alamat email yang valid.",
+      "nameLong": "Gunakan nama di bawah 100 karakter.",
+      "nameRequired": "Masukkan namamu.",
+      "otp": "Masukkan kode 6 digit."
+    }
+  }
+}

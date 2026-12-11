@@ -2,7 +2,7 @@
   "projectSettingsDevelopers": {
     "apiKeys": {
       "title": "Claves de API",
-      "description": "Claves para la API de bisibility, cada una con un ámbito y una fecha de caducidad.",
+      "description": "Claves para la API de bisibility, cada una con un alcance y una fecha de caducidad.",
       "docsQuickstart": "Guía de inicio rápido",
       "create": "Crear clave",
       "roll": "Rotar clave",
@@ -26,9 +26,9 @@
       "access": "Acceso",
       "scope": {
         "read": "Solo lectura",
-        "readDescription": "Permite leer posiciones, palabras clave y metadatos del proyecto.",
+        "readDescription": "Permite consultar posiciones, palabras clave y metadatos del proyecto.",
         "write": "Lectura y escritura",
-        "writeDescription": "Permite leer y actualizar palabras clave, comprobaciones, etiquetas y exportaciones.",
+        "writeDescription": "Permite consultar y actualizar palabras clave, comprobaciones, etiquetas y exportaciones.",
         "admin": "Acceso total",
         "adminDescription": "Acceso total a la API del proyecto, incluidas las operaciones de administración."
       },
@@ -72,12 +72,12 @@
         "action": "No se ha podido completar la acción sobre la clave de API."
       },
       "spendThisMonth": "Gasto de este mes: {amount}",
-      "spendTooltip": "Cuenta contra el presupuesto de API, MCP y SDK"
+      "spendTooltip": "Se descuenta del presupuesto de API, MCP y SDK"
     },
     "webhooks": {
       "title": "Webhooks de despliegue",
       "inbound": "Entrantes: tu CI llama a bisibility después de un despliegue y esa llamada se convierte en una señal de la cronología.",
-      "outbound": "El webhook saliente es el canal de alertas de Alertas, no este.",
+      "outbound": "El webhook saliente es el canal de alertas de «Alertas», no este.",
       "add": "Añadir hook de despliegue",
       "disabledDescription": "Desactivado: la fila y el token se conservan.",
       "sendTestDescription": "«Enviar prueba» publica una señal real y enlaza con ella.",

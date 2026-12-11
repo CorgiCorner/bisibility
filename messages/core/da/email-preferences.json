@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-mailpræferencer"
+    },
+    "page": {
+      "back": "Tilbage til bisibility",
+      "docsLink": "Kommer du ikke videre? Læs dokumentationen",
+      "invalidDescription": "Linket kunne ikke bekræftes. Svar på e-mailen, så opdaterer vi præferencen for dig.",
+      "invalidTitle": "Dette afmeldingslink er ugyldigt",
+      "kicker": "E-MAILPRÆFERENCER",
+      "successDescription": "Vi sender dig ikke opfølgende velkomstmails eller andre marketingmails. Meddelelser om konto og service påvirkes ikke.",
+      "successTitle": "Du er afmeldt",
+      "validDescription": "Du holder op med at modtage opfølgninger fra stifteren og andre marketingmails. Meddelelser om konto og service kommer stadig.",
+      "validTitle": "Stop opfølgninger fra stifteren?",
+      "notificationTitle": "Stop disse projekt-e-mails?",
+      "notificationDescription": "Du holder op med at modtage denne type e-mail for dette projekt. Andre e-mailpræferencer forbliver uændrede.",
+      "notificationSuccess": "Du modtager ikke længere denne type e-mail for dette projekt."
+    },
+    "button": {
+      "error": "Din præference kunne ikke opdateres. Prøv igen.",
+      "idle": "Afmeld",
+      "pending": "Opdaterer..."
+    }
+  }
+}

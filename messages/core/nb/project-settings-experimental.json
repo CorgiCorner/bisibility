@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Eksperimentelle moduler",
+    "description": "Aktiver en eksperimentell modul for dette prosjektet. Deaktiverte moduler er ikke tilgjengelige i navigasjonen.",
+    "module": {
+      "competitors": "Konkurrenter"
+    },
+    "saveError": "Eksperimentelle moduler kunne ikke lagres."
+  }
+}

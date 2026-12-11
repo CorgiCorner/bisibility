@@ -205,6 +205,37 @@ describe("authorize", () => {
       }),
     );
   });
+
+  it.each(["viewer", "auditor", null] as const)(
+    "denies project creation for global role %s even when ownerId matches actor.id",
+    (role) => {
+      const actor = { id: "user_1", memberships: [], role };
+
+      expect(() => authorize(actor, "create", { requiredRole: "member", type: "project" })).toThrow(
+        AuthorizationError,
+      );
+      expect(() =>
+        authorize(actor, "create", {
+          ownerId: actor.id,
+          requiredRole: "member",
+          type: "project",
+        }),
+      ).toThrow(AuthorizationError);
+    },
+  );
+
+  it.each(["member", "admin", "owner"] as const)(
+    "allows project creation for global role %s",
+    (role) => {
+      const actor = { id: "user_1", memberships: [], role };
+
+      expect(authorize(actor, "create", { requiredRole: "member", type: "project" })).toEqual({
+        actorId: "user_1",
+        projectId: undefined,
+        role,
+      });
+    },
+  );
 });
 
 describe("canManageWorkspace", () => {

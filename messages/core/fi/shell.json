@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Toiminnot",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: lisää avainsana",
+        "exportKeywords": "Rank Tracker: vie avainsanat",
+        "importCsv": "Rank Tracker: tuo CSV",
+        "signOut": "Kirjaudu ulos",
+        "toggleTheme": "Vaihda teemaa",
+        "newProject": "New project"
+      },
+      "close": "Sulje",
+      "closeAriaLabel": "Sulje komentopaletti",
+      "dialogAriaLabel": "Komentopaletti",
+      "groups": {
+        "keywords": "Avainsanat",
+        "markets": "Markkinat",
+        "navigate": "Siirtyminen",
+        "onThisPage": "Tällä sivulla",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Tili",
+        "downloadFile": "Lataa tiedosto",
+        "goTo": "Siirry",
+        "keyword": "Avainsana",
+        "market": "Markkina",
+        "newKeyword": "Uusi avainsana",
+        "theme": "Teema",
+        "uploadFile": "Lähetä tiedosto",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} markkinassa {market}",
+      "navigation": {
+        "docs": "Dokumentaatio ja self-hostaus"
+      },
+      "noMatches": "Ei osumia",
+      "open": "Avaa",
+      "placeholder": "Hae avainsanoja, näkymiä ja toimintoja...",
+      "search": "Haku",
+      "searchTooltip": "Haku ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Pienennä sivupalkki",
+      "expandSidebar": "Laajenna sivupalkki",
+      "badges": {
+        "experimental": "Kokeellinen",
+        "new": "Uusi"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Seuraa sijoituksia ja tutki avainsanoja, sivustoja, backlinkejä ja sivuston kuntoa."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "Seuraa brändin näkyvyyttä AI-vastauksissa."
+        },
+        "reports": {
+          "label": "Data ja raportit",
+          "tag": "DATA",
+          "tooltip": "Tarkastele yhdistettyä hakudataa ja tallennettuja raportteja."
+        },
+        "project": {
+          "label": "Projekti",
+          "tag": "PROJEKTI",
+          "tooltip": "Projektin määritys ja jaetut toiminnot."
+        }
+      },
+      "items": {
+        "alerts": "Hälytykset",
+        "backlinks": "Backlinks",
+        "competitors": "Kilpailijat",
+        "dashboard": "Kojelauta",
+        "domainOverview": "Domain Overview",
+        "install": "Asennus",
+        "integrations": "Palveluntarjoajat",
+        "keywordResearch": "Avainsanatutkimus",
+        "markets": "Markkinat",
+        "rankTracker": "Rank Tracker",
+        "runs": "Ajot",
+        "schedules": "Ajastukset",
+        "usage": "Käyttö",
+        "pages": "Sivut",
+        "searchConsole": "Search Console",
+        "annotations": "Merkinnät",
+        "settings": "Asetukset",
+        "aiVisibility": "Brändinäkyvyys",
+        "promptResearch": "Promptitutkimus",
+        "promptExplorer": "Mallien kokeiluympäristö",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektikonteksti",
+        "agentReports": "Raportit",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-kokeiluympäristö"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai-haku",
+          "promptTracker": "promptiseuranta",
+          "promptResearch": "promptitutkimus",
+          "brandVisibility": "brändinäkyvyys"
+        },
+        "modelPlayground": {
+          "promptPlayground": "kokeiluympäristö",
+          "compareModels": "vertaile malleja",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agenttiraportit"
+        }
+      },
+      "menu": "Valikko"
+    },
+    "notifications": {
+      "empty": "Ei ilmoituksia",
+      "markAllRead": "Merkitse kaikki luetuiksi",
+      "markReadError": "Ilmoituksia ei voitu merkitä luetuiksi. Yritä uudelleen.",
+      "title": "Ilmoitukset",
+      "incident": {
+        "title": "Palveluntarjoajan vahvistustietojen tarkistus",
+        "resolved": "Palveluntarjoajan vahvistustietojen tarkistus on valmis.",
+        "noRepeat": "Näitä tarkistuksia ei yritetty automaattisesti uudelleen.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# tulos tarkistettavana} other {# tulosta tarkistettavana}}",
+        "resultRecoveredCount": "{count, plural, one {# palautettu tulos} other {# palautettua tulosta}}",
+        "resultPartialCount": "{count, plural, one {# osittainen tulos} other {# osittaista tulosta}}",
+        "resultProviderErrorCount": "{count, plural, one {# palveluntarjoajan virhe} other {# palveluntarjoajan virhettä}}",
+        "resultMissingCount": "{count, plural, one {# puuttuva tulos} other {# puuttuvaa tulosta}}",
+        "costMeasuredCount": "{count, plural, one {# tarkistuksen kustannus mitattu} other {# tarkistuksen kustannus mitattu}}",
+        "costUnknownCount": "{count, plural, one {# tarkistuksen kustannus tuntematon} other {# tarkistuksen kustannus tuntematon}}",
+        "costUnderReviewCount": "{count, plural, one {# tarkistuksen kustannus tarkistettavana} other {# tarkistuksen kustannus tarkistettavana}}",
+        "costConflictCount": "{count, plural, one {# tarkistuksen kustannusristiriita} other {# tarkistuksen kustannusristiriita}}"
+      },
+      "summary": {
+        "manualTitle": "Manuaalisen tarkistuksen yhteenveto",
+        "scheduledTitle": "Ajastetut tarkistukset: {window} UTC",
+        "down": "{count, plural, one {# laskussa} other {# laskussa}}",
+        "up": "{count, plural, one {# nousussa} other {# nousussa}}",
+        "failed": "{count, plural, one {# epäonnistunut} other {# epäonnistunutta}}",
+        "under_review": "{count, plural, one {# tarkistettavana} other {# tarkistettavana}}",
+        "unchanged": "{count, plural, one {# ennallaan} other {# ennallaan}}",
+        "new": "{count, plural, one {# uusi} other {# uutta}}",
+        "linkedIncidents": "{count, plural, one {# liitetty häiriö} other {# liitettyä häiriötä}}",
+        "clientScheduledTitle": "Ajastetut tarkistukset: {window} ({timeZone})",
+        "viewRuns": "Näytä ajot",
+        "viewIncident": "Näytä häiriö"
+      },
+      "openIncidents": "Avoimet häiriöt",
+      "allNotifications": "Kaikki ilmoitukset",
+      "filterError": "Avoimia häiriöitä ei voitu ladata.",
+      "allTab": "Kaikki",
+      "incidentsTab": "Häiriöt",
+      "accountBlock": {
+        "title": "{provider}: yhteys tauolla",
+        "body": "Tarkista palveluntarjoajan tili Palveluntarjoajat-sivulla. Nykyinen ajastus on tallessa.",
+        "resolvedTitle": "{provider}: tili vahvistettu",
+        "resolvedBody": "Tulevat tarkistukset voivat käyttää tätä yhteyttä, ellei kirjanpidon esto ole yhä voimassa. Väliin jääneitä tarkistuksia ei ajeta automaattisesti uudelleen.",
+        "billing": "Tarkista Palveluntarjoajat-sivulta tilin maksu tai käytettävissä oleva kapasiteetti.",
+        "credentials": "Pyydä projektin omistajaa päivittämään palveluntarjoajan tunnukset Palveluntarjoajat-sivulla.",
+        "restricted": "Tarkista palveluntarjoajan tilin oikeudet Palveluntarjoajat-sivulla."
+      }
+    },
+    "operations": {
+      "actionError": "Tätä toimintoa ei voitu päivittää. Lataa näkymä uudelleen ja yritä uudestaan.",
+      "activity": "Tapahtumat",
+      "closeActivity": "Sulje tapahtumat",
+      "gsc": {
+        "states": {
+          "completed": "Valmis",
+          "delayed": "Viivästynyt",
+          "failed": "Epäonnistui",
+          "importing": "Tuodaan",
+          "paused": "Tauolla",
+          "queued": "Jonossa",
+          "reconnectRequired": "Uudelleenyhdistäminen vaaditaan",
+          "statusUnavailable": "Tila ei saatavilla",
+          "waitingForData": "Odottaa dataa",
+          "waitingForGoogle": "Odottaa Googlea"
+        },
+        "title": "Search Console -tuonti"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Palveluntarjoajan kustannus tässä kuussa (UTC): {spent}. Projektin kuukausibudjetin raja: {cap}. Tarkista nykyiset rajat ja selvittämätön kirjanpito Käyttö-näkymässä.",
+          "budgetWithoutAmounts": "Käyttö vaatii tarkistuksen. Tarkista budjetti ja selvittämätön kirjanpito ennen uutta yritystä.",
+          "keywordArchived": "Tämä avainsana arkistoitiin ennen tarkistuksen alkua, joten tarkistus keskeytettiin ennen kulujen syntymistä.",
+          "marketInactive": "Tämän avainsanan markkina on tauolla, joten tarkistus keskeytettiin ennen kulujen syntymistä.",
+          "noProvider": "Tarkista valittu tietolähde Palveluntarjoajat-sivulla, jotta ajo voidaan käynnistää.",
+          "providerUnavailable": "Palveluntarjoajaan ei juuri nyt saada yhteyttä. Ajo käynnistyy itsestään, kun yhteys palautuu.",
+          "waiting": "Tämä ajo odottaa käynnistystä. Se jatkaa automaattisesti, kun se on mahdollista.",
+          "workerCloud": "Taustaprosessiin ei juuri nyt saada yhteyttä. Ajo käynnistyy itsestään, kun yhteys palautuu.",
+          "workerSelfHost": "Taustaprosessi ei ole käynnissä. Käynnistä se uudelleen, niin ajo käynnistyy itsestään."
+        },
+        "keywordCount": "{count, plural, one {# avainsana} other {# avainsanaa}}",
+        "scope": "{keywords} · {selection}",
+        "selectionKinds": {
+          "all": "kaikki seuratut avainsanat",
+          "filter": "suodatin",
+          "legacy_schedule": "ajastus",
+          "rerun": "uusittava valinta",
+          "retry_failed": "epäonnistuneet kohteet",
+          "scheduled_due": "vuorossa olevat ajastetut kohteet",
+          "selected": "valitut avainsanat",
+          "single": "yksi avainsana"
+        },
+        "targetUnit": "{count, plural, one {kohde} other {kohdetta}}",
+        "titles": {
+          "api": "API-ajo",
+          "manual": "Manuaalinen ajo",
+          "retry": "Uusinta-ajo",
+          "scheduled": "Ajastettu ajo"
+        }
+      },
+      "emptyDescription": "Yhtään sijoitustarkistusta tai tuontia ei ole kesken. Valmiit sijoitustarkistukset jäävät Ajoihin ja tuonnit Search Consoleen.",
+      "emptyTitle": "Mikään ei ole käynnissä",
+      "pillAria": "{count, plural, =0 {Ei toimintoja} one {# toiminto: {state}, avaa tapahtumat} other {# toimintoa: {state}, avaa tapahtumat}}",
+      "pillTitle": "{count, plural, =0 {Ei toimintoja} one {# toiminto: {state}} other {# toimintoa: {state}}}",
+      "runs": "Ajot",
+      "stale": "Reaaliaikaiset päivitykset eivät ole saatavilla. Näytetään viimeksi tunnetut toiminnot.",
+      "states": {
+        "blocked": "estetty",
+        "failed": "epäonnistunut",
+        "running": "käynnissä",
+        "waiting": "odottaa"
+      },
+      "viewAll": "Näytä kaikki ajot",
+      "recent": {
+        "title": "Viimeisimmät ajot",
+        "pill": "viimeisimmät",
+        "dismiss": "Hylkää",
+        "counts": "{completed, plural, one {# valmis} other {# valmista}} · {up, plural, one {# nousussa} other {# nousussa}} · {down, plural, one {# laskussa} other {# laskussa}} · {failed, plural, one {# epäonnistunut} other {# epäonnistunutta}}",
+        "underReview": "{count, number} tarkistettavana",
+        "incident": "Näytä häiriö",
+        "outcomes": {
+          "succeeded": "Valmis",
+          "partial": "Osittain valmis",
+          "failed": "Epäonnistui",
+          "deferred": "Lykätty",
+          "unconfirmed": "Vahvistamatta"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Kokeilu",
+      "trialDaysShort": "{days, plural, one {Kokeilu · # päivä} other {Kokeilu · # päivää}}",
+      "trialDays": "{days, plural, one {Kokeilu · # päivä jäljellä} other {Kokeilu · # päivää jäljellä}}",
+      "free": "Free",
+      "freeTitle": "Free-paketti. Asetuksesi säilyvät, eikä tarkistuksia ajeta. Aktivoi maksullinen paketti, jotta ne käynnistyvät."
+    },
+    "userMenu": {
+      "accountMenu": "Tilivalikko",
+      "accountSettings": "Tilin asetukset",
+      "discord": "Discord",
+      "docs": "Dokumentaatio ja self-hostaus",
+      "feedback": "Lähetä palautetta",
+      "homepage": "Etusivu",
+      "github": "GitHub",
+      "roleInProject": "{role} projektissa {project}",
+      "roles": {
+        "admin": "Ylläpitäjä",
+        "auditor": "Tarkastaja",
+        "member": "Jäsen",
+        "owner": "Omistaja",
+        "viewer": "Katselija"
+      },
+      "signOut": "Kirjaudu ulos",
+      "signOutError": "Uloskirjautuminen ei onnistunut. Yritä uudelleen.",
+      "fallbackName": "Tilisi",
+      "opensInNewTab": "{label} (avautuu uuteen välilehteen)",
+      "activity": "Toiminta ja merkit"
+    },
+    "market": {
+      "add": "Lisää markkina",
+      "all": "Kaikki aktiiviset markkinat",
+      "count": "{count, plural, =0 {tyhjä} one {# avainsana} other {# avainsanaa}}",
+      "dialog": "Vaihda markkinaa",
+      "empty": "Lisää ensimmäinen markkina ja valitse, missä ja millä kielellä avainsanoja seurataan.",
+      "find": "Etsi markkina",
+      "findPlaceholder": "Etsi markkinaa...",
+      "list": "Markkinat",
+      "noMatches": "Yksikään markkina ei täsmää.",
+      "noMarkets": "Ei markkinoita",
+      "paused": "Tauolla"
+    },
+    "header": {
+      "toolbar": "Yläpalkin säätimet",
+      "changeContext": "Vaihda kontekstia",
+      "copyRunId": "Kopioi ajon ID",
+      "gettingStartedProgress": "Käyttöönotto, {settled}/{total, plural, one {# vaihe} other {# vaihetta}} valmis",
+      "noMarkets": "Ei markkinoita",
+      "subtitles": {
+        "account": "Hallitse bisibility-käyttäjääsi erillään projektin asetuksista.",
+        "alerts": "Saat ilmoituksen, kun sijoitukset muuttuvat.",
+        "audit": "Tarkastele projektin muutoksia ja tietoturvatapahtumia.",
+        "backlinks": "Katso, mistä sivustolle linkitetään ja mikä on muuttunut. Näet kustannuksen ennen jokaista ajoa.",
+        "competitors": "Vertaile kilpailijoita seuratuilla avainsanoilla.",
+        "docs": "Asenna, määritä ja self-hostaa bisibility.",
+        "domainOverview": "Analysoi minkä tahansa domainin arvioitu orgaaninen näkyvyys.",
+        "gettingStartedComplete": "Valmis. Kaikki alla on valinnaista.",
+        "gettingStartedIncomplete": "Neljä vaihetta ensimmäisiin sijoituksiin.",
+        "integrations": "Yhdistä datan palveluntarjoajat ja analytiikkalähteet.",
+        "install": "Anna AI-agentin, editorin tai skriptien käyttää samaa dataa, joka näkyy täällä.",
+        "importFromAnotherInstance": "Siirrä data tähän projektiin kertaluonteisella migraatiotunnuksella.",
+        "instanceAdministration": "Kasvu, kulutus ja tilien hallinta.",
+        "instanceAdministrationAudit": "Instanssin ylläpitäjän toiminta ja tulokset.",
+        "instanceAdministrationOverview": "Taustaprosessin kunto ja operaattorin diagnostiikka.",
+        "keywordResearch": "Etsi seurattavia ilmauksia. Kulu näkyy ennen jokaista hakua.",
+        "markets": "Hallitse sijainteja, avainsanojen oletuksia ja markkinan elinkaarta.",
+        "preferences": "Teema ja henkilökohtaiset oletukset.",
+        "runs": "Tämän projektin sijoitustarkistukset, Prompt Tracker ja Search Console -tuonnit.",
+        "pages": "Projektin tunnetut URL-osoitteet, kukin omalla rivillään.",
+        "searchConsole": "Mitä Google raportoi, mitä se jätti näyttämättä ja mitä jää talteen.",
+        "security": "Salasana, istunnot ja tilin suojaus.",
+        "timeline": "Omat muistiinpanot sekä Google-päivitykset, julkaisut, sisältömuutokset ja sivustokartan muutokset.",
+        "annotations": "Omat muistiinpanot sekä Google-päivitykset, julkaisut, sisältömuutokset ja sivustokartan muutokset.",
+        "aiVisibility": "Brändimaininnat ja viittaukset saatavilla olevista palveluntarjoajan havainnoista.",
+        "promptResearch": "Etsi aineistosta kysymyksiä, joita AI:lta kysytään markkinastasi, sekä sivustoja, joihin vastaukset viittaavat.",
+        "promptExplorer": "Yksi kysymys, useita malleja. Vertaile, mitkä toimijat ne mainitsevat ja mihin sivuihin ne viittaavat.",
+        "siteAudit": "Aja crawlaus projektin sivustolle ja tarkastele ongelmia URL-osoitteittain.",
+        "projectContext": "Liiketoiminta, kohderyhmä, tuotteet ja tavoitteet agenteillesi.",
+        "agentReports": "Tallennetut analyysit, jotka on jaettu tämän projektin jäsenille.",
+        "aiTracking": "Seuraa AI-vastauksia, brändimainintoja ja viitattuja lähteitä ajan mittaan."
+      },
+      "titles": {
+        "account": "Tilin asetukset",
+        "alerts": "Hälytykset",
+        "audit": "Tarkastusloki",
+        "backlinks": "Backlinks",
+        "competitors": "Kilpailijat",
+        "dashboard": "Kojelauta",
+        "docs": "Dokumentaatio",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Käyttöönotto",
+        "integrations": "Palveluntarjoajat",
+        "install": "Asennus",
+        "importFromAnotherInstance": "Tuo toisesta instanssista",
+        "instanceAdministration": "Instanssin hallinta",
+        "keywordDetails": "Avainsanan tiedot",
+        "keywordResearch": "Avainsanatutkimus",
+        "markets": "Markkinat",
+        "overview": "Yleiskatsaus",
+        "preferences": "Omat asetukset",
+        "rankTracker": "Rank Tracker",
+        "run": "Ajo",
+        "runs": "Ajot",
+        "schedules": "Ajastukset",
+        "usage": "Käyttö",
+        "pages": "Sivut",
+        "searchConsole": "Search Console",
+        "security": "Tietoturva",
+        "settings": "Asetukset",
+        "timeline": "Merkinnät",
+        "annotations": "Merkinnät",
+        "aiVisibility": "Brändinäkyvyys",
+        "promptResearch": "Promptitutkimus",
+        "promptExplorer": "Mallien kokeiluympäristö",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektikonteksti",
+        "agentReports": "Raportit",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-kokeiluympäristö"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instanssin hallinta",
+        "manualMode": "Instanssin hallinta · Manuaalitila",
+        "schemaDrift": "Instanssin hallinta · Skeemapoikkeama",
+        "workerDifferentQueues": "Instanssin hallinta · Taustaprosessi eri jonoissa",
+        "workerDown": "Instanssin hallinta · Taustaprosessi pysähtynyt",
+        "workerStatusUnknown": "Instanssin hallinta · Taustaprosessin tila tuntematon"
+      },
+      "privacyChoices": "Tietosuojavalinnat"
+    },
+    "workspace": {
+      "create": "Luo projekti",
+      "createDescription": "Tee yhteistyötä muiden kanssa uudessa projektissa",
+      "empty": "Projektit, jotka olet luonut tai joihin olet liittynyt, näkyvät tässä nopeaa kontekstin vaihtoa varten.",
+      "find": "Etsi projekti",
+      "findPlaceholder": "Etsi projektia...",
+      "newProject": "Uusi projekti",
+      "noData": "{count, number} jonossa - ei dataa",
+      "project": "Projekti",
+      "projects": "Projektit",
+      "sample": "Esimerkki",
+      "switch": "Vaihda projektia",
+      "keywordCount": "{count, plural, =0 {# avainsanaa} one {# avainsana} other {# avainsanaa}}",
+      "defaultProject": {
+        "error": "Oletusprojektia ei voitu päivittää. Yritä uudelleen.",
+        "isDefault": "Oletusprojekti",
+        "isDefaultDescription": "Valitse, jos et halua avata tätä projektia ensimmäisenä.",
+        "label": "Oletusprojekti: {name}",
+        "makeDefault": "Aseta oletusprojektiksi",
+        "makeDefaultDescription": "Avautuu ensimmäisenä kirjautuessasi."
+      },
+      "limitReached": "{limit, plural, one {# projektin raja täynnä} other {# projektin raja täynnä}}",
+      "limitHelp": "Tilisi voi omistaa enintään {limit, plural, one {# projektin} other {# projektia}}. Ota yhteyttä tukeen klikkaamalla, jos haluat nostaa rajaa, tai poista projekti, jota et enää tarvitse.",
+      "limitSupportMessage": "Hei, haluaisin nostaa projektirajaani. Tilini voi omistaa enintään {limit, plural, one {# projektin} other {# projektia}}.",
+      "allProjects": "Kaikki projektit"
+    },
+    "writeMode": {
+      "migrationSettings": "Migraatioasetukset",
+      "reasons": {
+        "migrated": "Projekti siirretty ja poistettu käytöstä",
+        "migrationHold": "Vain luettavissa migraatiotauon ajan"
+      },
+      "migrated": {
+        "detail": "Tämä projekti on siirretty toiseen bisibility-instanssiin. Kirjoitukset ja sijoitustarkistukset pysyvät poissa käytöstä, kunnes aktivoit sen uudelleen asetuksissa.",
+        "title": "Projekti siirretty - poistettu käytöstä tässä instanssissa."
+      },
+      "migrationHold": {
+        "detail": "Luku toimii yhä. Kirjoitustoiminnot, tuonnit, palveluntarjoajan muutokset ja sijoitustarkistusten käynnistykset ovat tauolla. Peruuta migraatio asetuksissa, niin kirjoitustoiminnot jatkuvat. Lisäasetuksissa näkyy, milloin tauko voidaan poistaa automaattisesti. Tunnin välein ajettava taustaprosessi poistaa sen pian sen jälkeen.",
+        "title": "Projekti on vain luettavissa - migraatio käynnissä."
+      }
+    },
+    "demo": {
+      "createAccount": "Luo tili",
+      "editableOwner": {
+        "message": "Täällä tekemäsi muutokset näkyvät demokävijöille.",
+        "title": "Demotyötila."
+      },
+      "editableViewer": {
+        "message": "Selaa tallennettua dataa vain luku -tilassa. Muutokset ja uudet tarkistukset on poistettu käytöstä."
+      },
+      "legacy": {
+        "message": "Tutki tallennettuja sijoituksia. Muutokset ja uudet tarkistukset on poistettu käytöstä."
+      },
+      "readOnlyTitle": "Vain luku -demo.",
+      "snapshot": "Tilannekuva: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Peruuta",
+      "duration": "Yleensä alle minuutti",
+      "errors": {
+        "keywordLimit": "Tähän pakettiin mahtuu enintään {limit, plural, one {# avainsana} other {# avainsanaa}}.",
+        "rankCheckLimit": "Tähän pakettiin mahtuu enintään {limit, plural, one {# sijoitustarkistus} other {# sijoitustarkistusta}} avainsanaa kohden.",
+        "unsupportedHistory": "Tämä paketti sisältää historiaa, jota ei voi viedä."
+      },
+      "exportError": "Instanssin tuontipaketin vienti epäonnistui.",
+      "exporting": "Viedään...",
+      "exportPackage": "Vie paketti",
+      "included": "Mukana",
+      "lastExport": {
+        "days": "Viimeisin vienti {count, number} pv sitten",
+        "hours": "Viimeisin vienti {count, number} h sitten",
+        "justNow": "Viimeisin vienti juuri nyt",
+        "minutes": "Viimeisin vienti {count, number} min sitten",
+        "never": "Ei viety kertaakaan",
+        "yesterday": "Viimeisin vienti eilen"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Kynnykset, kohteet ja toimituskanavat",
+          "label": "Hälytyssäännöt"
+        },
+        "competitors": {
+          "description": "Seuratut domainit ja niiden nimet",
+          "label": "Kilpailijat"
+        },
+        "keywords": {
+          "description": "Nimet, tagit ja kohde-URL:t",
+          "label": "Avainsanat ja tagit"
+        },
+        "notification_preferences": {
+          "description": "Projektin ilmoitusvalinnat",
+          "label": "Ilmoitusasetukset"
+        },
+        "projects": {
+          "description": "Nimi, domain ja tuonnin metatiedot",
+          "label": "Projektin tiedot"
+        },
+        "rank_checks": {
+          "description": "Jokainen säilytetty sijoitus ja sijoittuva URL",
+          "label": "Sijoitushistoria"
+        },
+        "saved_views": {
+          "description": "Nimet ja projektin suodatinmääritykset",
+          "label": "Tallennetut näkymät"
+        }
+      },
+      "subtitle": "Täydellinen kopio projektista {projectName}, jonka voit palauttaa self-hostaukseen",
+      "success": "Paketti viety ja ladattu.",
+      "title": "Vie projektin data"
+    },
+    "announcements": {
+      "learnMore": "Lue lisää"
+    },
+    "realtime": {
+      "live": "Reaaliaika",
+      "reconnecting": "Yhdistetään uudelleen",
+      "connecting": "Yhdistetään"
+    },
+    "activation": {
+      "action": "Aktivoi paketti"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Jäädytetty"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projektin toiminnot",
+        "runCheck": "Suorita tarkistus…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Tämä projekti on jäädytetty. <verify>Vahvista verkkosivustosi omistajuus</verify> aktivoidaksesi sen.",
+      "quickCheck": {
+        "title": "Suorita tarkistus",
+        "description": "Valitse, mitä haluat tarkistaa tälle projektille.",
+        "rankCheckTitle": "Sijoitustarkistus",
+        "rankCheckDescription": "{count, plural, one {Tarkista # seurattu avainsana ja näe hinta ennen aloitusta.} other {Tarkista kaikki # seurattua avainsanaa ja näe hinta ennen aloitusta.}}",
+        "rankCheckEmpty": "Ei vielä seurattuja avainsanoja. Avaa Rank Tracker lisätäksesi niitä.",
+        "siteAuditTitle": "Sivuston auditointi",
+        "siteAuditDescription": "Indeksoi sivut teknisen kunnon ja SEO-virheiden tarkistamiseksi.",
+        "domainOverviewTitle": "Verkkotunnuksen yleiskatsaus",
+        "domainOverviewDescription": "Tutki orgaanista liikennettä, avainsanoja ja verkkotunnuksen historiaa.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Tarkista Domain Rating, viittaavat verkkotunnukset ja linkkiprofiili.",
+        "allKeywordsTitle": "Tarkista kaikki avainsanat ({count})",
+        "sampleProjectNotice": "Esimerkkiprojektit eivät suorita oikeita tarkistuksia. Valitse tai luo oma projekti tehdäksesi oikeita tarkistuksia.",
+        "paymentUnavailableError": "Hinnoittelu ei ole juuri nyt saatavilla tämän projektin palveluntarjoajayhteydelle. Tarkista Palveluntarjoajat tai yritä uudelleen.",
+        "activationRequiredError": "Vahvista verkkotunnuksesi tai aktivoi tilauksesi ennen oikeiden tarkistusten suorittamista.",
+        "subscriptionRequiredError": "Tämän tarkistuksen suorittaminen vaatii maksullisen tilauksen.",
+        "contextLoadError": "Käynnistysasetusten lataaminen epäonnistui. Yritä uudelleen."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

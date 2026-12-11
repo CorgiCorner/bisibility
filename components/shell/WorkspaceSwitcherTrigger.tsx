@@ -4,6 +4,7 @@ import { WorkspaceTile } from "@/components/shell/WorkspaceTile";
 import { truncateProjectName } from "@/components/shell/workspace-labels";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { CaretUpDownIcon as CaretUpDown } from "@phosphor-icons/react/dist/csr/CaretUpDown";
+import { StackIcon as Stack } from "@phosphor-icons/react/dist/csr/Stack";
 import { useTranslations } from "next-intl";
 import type { MouseEvent } from "react";
 
@@ -23,6 +24,7 @@ const VARIANT_FILL: Record<WorkspaceTriggerVariant, string> = {
 };
 
 export type WorkspaceSwitcherTriggerProps = {
+  allProjects?: boolean;
   collapsed: boolean;
   /** Header switchers use the navigation icon axis rather than the standard row inset. */
   compact?: boolean;
@@ -36,6 +38,7 @@ export type WorkspaceSwitcherTriggerProps = {
 };
 
 export function WorkspaceSwitcherTrigger({
+  allProjects = false,
   collapsed,
   compact = false,
   domain,
@@ -53,7 +56,11 @@ export function WorkspaceSwitcherTrigger({
   // height, so the icon keeps the same vertical position and its hover surface simply grows
   // into the project label.
   const shell = collapsed
-    ? "ml-5.5 size-9 justify-center p-0 border-transparent bg-transparent"
+    ? [
+        "ml-5.5 size-9 justify-center p-0 border-transparent",
+        open ? "bg-bg-sunken" : "bg-transparent hover:bg-bg-sunken",
+        "active:bg-bg-inset",
+      ].join(" ")
     : [
         compact ? "h-9 w-full gap-2.5 px-[5px]" : "h-9 w-full gap-2.5 px-[11px]",
         VARIANT_BORDER[variant],
@@ -82,17 +89,16 @@ export function WorkspaceSwitcherTrigger({
         onClick={onOpen}
         type="button"
       >
-        <WorkspaceTile
-          // Collapsed the hover fill lands on the tile, not on the row: a filled 36px row
-          // inside an 80px rail reads as the item growing. The tile already rests on
-          // --bg-sunken, which is the open state the expanded row paints on itself.
-          className={collapsed ? "group-hover:bg-bg-sunken group-active:bg-bg-inset" : ""}
-          domain={domain}
-          // One radius in both states. The tile is the same 28px square either way, so a
-          // different corner collapsed made the same object look like two objects.
-          radius={6}
-          size={20}
-        />
+        {allProjects ? (
+          <span
+            aria-hidden
+            className="grid h-5 w-5 flex-none place-items-center rounded-[6px] border border-border-control bg-bg-elev text-fg"
+          >
+            <Stack aria-hidden size={13} weight="regular" />
+          </span>
+        ) : (
+          <WorkspaceTile domain={domain} radius={6} size={20} />
+        )}
         {collapsed ? null : (
           <>
             <span className="min-w-0 flex-1">

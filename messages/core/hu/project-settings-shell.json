@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Mentés",
+      "saved": "Mentve"
+    },
+    "mobileSectionLabel": "Beállítási szakasz",
+    "navigationLabel": "Beállítási szakaszok",
+    "search": {
+      "empty": "Nem található beállítás. Próbálj rákeresni erre: időzóna, API-kulcs vagy költségkeret.",
+      "label": "Beállítások keresése",
+      "placeholder": "Beállítások keresése...",
+      "results": "{count, plural, one {# beállítás található} other {# beállítás található}}",
+      "resultsLabel": "Egyező beállítások",
+      "sections": {
+        "providerConnections": "Szolgáltatók / Kapcsolatok",
+        "providerUsage": "Szolgáltatók / Használat"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-kulcsok",
+          "keywords": "api-kulcs token hozzáférés hitelesítő adatok"
+        },
+        "applicationPlan": {
+          "label": "Alkalmazáscsomag",
+          "keywords": "számlázás ár előfizetés felhő saját üzemeltetés"
+        },
+        "checkFrequency": {
+          "label": "Ellenőrzés gyakorisága",
+          "keywords": "ütemezés kézi napi heti havi cron automatikus"
+        },
+        "competitors": {
+          "label": "Versenytársak és alternatív márkanevek",
+          "keywords": "verseny említések hivatkozások"
+        },
+        "defaultDevice": {
+          "label": "Alapértelmezett eszköz",
+          "keywords": "mobil asztali"
+        },
+        "defaultLocation": {
+          "label": "Alapértelmezett helyszín",
+          "keywords": "ország város piac régió nyelv"
+        },
+        "defaultSerpDepth": {
+          "label": "Alapértelmezett SERP-mélység",
+          "keywords": "top 10 20 50 100 pozícióellenőrzés találatok"
+        },
+        "deployWebhooks": {
+          "label": "Deploy webhookok",
+          "keywords": "végpont titkos kulcs deploy hook"
+        },
+        "domainMatching": {
+          "label": "Domain-illesztés",
+          "keywords": "aldomain pontos gyökér url hatókör"
+        },
+        "experimentalFeatures": {
+          "label": "Kísérleti funkciók",
+          "keywords": "modulok előnézet béta alfa funkciók"
+        },
+        "members": {
+          "label": "Tagok és meghívások",
+          "keywords": "felhasználók meghívás szerep hozzáférés jogosultságok"
+        },
+        "notificationChannels": {
+          "label": "Értesítési csatornák",
+          "keywords": "e-mail slack webhook riasztások összefoglaló"
+        },
+        "projectManagement": {
+          "label": "Projektkezelés",
+          "keywords": "biztonsági mentés exportálás migráció saját üzemeltetés törlés projekt auditnapló előzmények"
+        },
+        "projectName": {
+          "label": "Projektnév",
+          "keywords": "átnevezés projekt munkaterület"
+        },
+        "providerBudgets": {
+          "label": "Szolgáltatói költségkeretek és használat",
+          "keywords": "keret elosztás költés költség egyenleg kvóta kreditek keresések limit"
+        },
+        "providerConnections": {
+          "label": "Szolgáltatói kapcsolatok",
+          "keywords": "csatlakoztatás leválasztás hitelesítő adatok dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Ütemezés időzónája",
+          "keywords": "időzóna óra utc"
+        },
+        "searchDataSync": {
+          "label": "Keresési adatok szinkronizálása",
+          "keywords": "gsc megőrzés hónapok importálás szünet ütem"
+        },
+        "stopOnMatch": {
+          "label": "Leállítás az első találatnál",
+          "keywords": "domain első találat mélység költség"
+        },
+        "tagsAndSegments": {
+          "label": "Címkék",
+          "keywords": "rendszerezés oldalak kulcsszavak feliratok szabályok egyesítés szegmensek"
+        },
+        "conversions": {
+          "label": "Konverziók",
+          "keywords": "konverzió cél elsődleges forrás kulcsesemények bevétel"
+        },
+        "urlInspectionLimit": {
+          "label": "URL-vizsgálati limit",
+          "keywords": "napi kvóta indexelés google search console"
+        },
+        "websiteDomain": {
+          "label": "Weboldal-domain",
+          "keywords": "weboldal url domain csere"
+        },
+        "projectContext": {
+          "label": "Projektkontextus",
+          "keywords": "üzlet közönség termékek célok ágensek kontextus"
+        },
+        "businessLocations": {
+          "label": "Telephelyek",
+          "keywords": "vállalkozás fióktelep telephely helyszín cid place id célfióktelep"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Haladó",
+      "billing": "Számlázás",
+      "usage": "Használat",
+      "competitors": "Versenytársak",
+      "dataSources": "Adatforrások",
+      "conversions": "Konverziók",
+      "developers": "Fejlesztők",
+      "experimental": "Kísérleti",
+      "general": "Általános",
+      "tags": "Címkék",
+      "notifications": "Értesítések",
+      "team": "Csapat",
+      "tracking": "Követés",
+      "context": "Projektkontextus",
+      "businessLocations": "Telephelyek"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Mérések",
+      "team": "Csapat és számlázás",
+      "administration": "Adminisztráció"
+    }
+  }
+}

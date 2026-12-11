@@ -16,13 +16,20 @@ import { useState } from "react";
 
 type Props = {
   context: SetupContext;
+  hideOrdinaryRunCta?: boolean;
   now: Date;
   providerRate?: CostRateInfo;
   rows: KeywordRow[];
   runCheckNowAction: (input: unknown) => Promise<RunCheckNowResult>;
 };
 
-function FirstCheckController({ context, now, providerRate, rows }: Readonly<Props>) {
+function FirstCheckController({
+  context,
+  hideOrdinaryRunCta = false,
+  now,
+  providerRate,
+  rows,
+}: Readonly<Props>) {
   const router = useRouter();
   const initialBatch = context.inFlightBatch;
   const [activeIds, setActiveIds] = useState<
@@ -58,6 +65,7 @@ function FirstCheckController({ context, now, providerRate, rows }: Readonly<Pro
 
   function handleCta(cta: SetupCta) {
     if (cta.id === "run_first_check") {
+      if (hideOrdinaryRunCta) return;
       const keywordIds = context.keywordIds.filter((id): id is PublicIdForPrefix<"kw"> =>
         isPublicIdOfType(id, "kw"),
       );
@@ -93,6 +101,7 @@ function FirstCheckController({ context, now, providerRate, rows }: Readonly<Pro
           skipCompetitorSetup,
         }}
         context={liveContext}
+        hideOrdinaryRunCta={hideOrdinaryRunCta}
         now={now}
         onCta={handleCta}
       />

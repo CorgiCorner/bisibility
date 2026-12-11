@@ -13,6 +13,7 @@ export const allowedOssSections: Record<string, readonly string[]> = {
   Accounts: ["oss-accounts", "oss-account-lookup"],
   "Sending today": ["admin-email-allowance"],
   Settings: ["oss-mail-warning", "oss-mail", "oss-mail-settings"],
+  Features: ["instance-features", "overview-refresh-policy-card"],
   Audit: ["oss-audit"],
 };
 // PAY, CRED, MKT, USAGE and INFRA, including portal-only copy.

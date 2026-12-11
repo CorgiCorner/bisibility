@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Leden",
+      "description": "Iedereen met toegang tot {domain}.",
+      "thisProject": "dit project",
+      "accessSince": "Projecttoegang sinds {date}.",
+      "you": "jij",
+      "updatingRole": "Rol wordt bijgewerkt...",
+      "inviteMember": "Teamlid uitnodigen",
+      "viewerAudit": "Lezer / audit",
+      "role": {
+        "admin": "Beheerder",
+        "editor": "Bewerker",
+        "owner": "Eigenaar",
+        "viewer": "Lezer"
+      },
+      "roleDescription": {
+        "admin": "Instellingen, leden en sleutels",
+        "editor": "Zoekwoorden, alerts en weergaven",
+        "viewer": "Dashboards en exporten"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Acties voor {name}",
+      "auditExplanation": "Lezer / audit is een beheerde auditrol en kan niet als gewone toewijsbare rol worden weergegeven.",
+      "changeRole": "Rol wijzigen",
+      "transferOwnership": "Eigendom overdragen",
+      "removeFromProject": "Uit project verwijderen",
+      "backToActions": "Terug naar acties"
+    },
+    "invite": {
+      "done": "Klaar",
+      "cancel": "Annuleren",
+      "sending": "Bezig met verzenden",
+      "send": "Uitnodiging verzenden",
+      "title": "Teamlid uitnodigen",
+      "description": "Die persoon krijgt toegang tot {domain}.",
+      "sentTitle": "Uitnodiging verzonden",
+      "sentDescription": "We hebben een uitnodiging per e-mail naar {email} gestuurd. Je kunt deze link ook rechtstreeks delen.",
+      "copyLink": "Uitnodigingslink kopiëren",
+      "email": "E-mailadres",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Vul het e-mailadres van een teamlid in.",
+      "role": "Rol",
+      "roleDescription": {
+        "admin": "Kan instellingen, teamleden en sleutels beheren.",
+        "editor": "Kan zoekwoorden, tags en alertregels beheren.",
+        "viewer": "Kan dashboards, exporten en rapporten bekijken."
+      }
+    },
+    "pending": {
+      "title": "Openstaande uitnodigingen",
+      "description": "Verzonden en nog niet geaccepteerd.",
+      "empty": "Geen openstaande uitnodigingen.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Uitgenodigd door {inviter}",
+      "expired": "Verlopen",
+      "resend": "Opnieuw verzenden",
+      "revokeFor": "Uitnodiging voor {email} intrekken",
+      "resendSuccess": "Er is een nieuwe uitnodiging naar {email} gestuurd.",
+      "expiresIn": "{unit, select, hour {verloopt over {count, plural, one {# uur} other {# uur}}} day {verloopt over {count, plural, one {# dag} other {# dagen}}} other {verloopt binnenkort}}",
+      "expiredAgo": "{unit, select, hour {{count, plural, one {# uur} other {# uur}} geleden verlopen} day {{count, plural, one {# dag} other {# dagen}} geleden verlopen} other {verlopen}}",
+      "invitedAgo": "{unit, select, hour {{count, plural, one {# uur} other {# uur}} geleden uitgenodigd} day {{count, plural, one {# dag} other {# dagen}} geleden uitgenodigd} other {uitgenodigd}}",
+      "invitedNow": "zojuist uitgenodigd"
+    },
+    "roles": {
+      "title": "Rollen en toegang",
+      "description": "Wat elke rol kan doen; een rol wijzig je op de rij van het teamlid.",
+      "capability": "Bevoegdheid",
+      "view": "Dashboards, zoekwoorden en exporten bekijken",
+      "edit": "Zoekwoorden, alerts en weergaven toevoegen en bewerken",
+      "delete": "Zoekwoorden, alerts en concurrenten verwijderen",
+      "keys": "API-sleutels en webhooks aanmaken en intrekken",
+      "manage": "Leden uitnodigen en beheren",
+      "audit": "Het auditlog lezen",
+      "billing": "Facturering",
+      "ownership": "Eigendom overdragen, project verwijderen",
+      "permission": "{role}: {capability}: {allowed, select, true {toegestaan} other {niet toegestaan}}",
+      "footnote": "De eigenaar is uniek en kan het eigendom overdragen. Elke rolwijziging wordt in het auditlog vastgelegd. Bestaande auditrechten staan op de rij van het teamlid en kunnen hier niet worden toegewezen."
+    },
+    "errors": {
+      "teamChange": "Teamwijziging mislukt.",
+      "roleChange": "De rol kon niet worden gewijzigd.",
+      "inviteSend": "De uitnodiging kon niet worden verzonden.",
+      "inviteUnavailable": "Uitnodigingen zijn niet beschikbaar voor dit project.",
+      "inviteMailer": "E-mailverzending is niet ingesteld voor teamuitnodigingen.",
+      "memberExists": "Deze gebruiker is al teamlid.",
+      "memberNotEditable": "Dit teamlid kan niet worden bewerkt.",
+      "inviteNotFound": "Uitnodiging niet gevonden.",
+      "lastManager": "Er moet minstens één beheerder of eigenaar bij het project blijven.",
+      "chooseNewOwner": "Kies een ander projectlid als eigenaar.",
+      "inviteTemporarilyUnavailable": "Uitnodigingen zijn tijdelijk niet beschikbaar. Probeer het zo opnieuw.",
+      "inviteRateLimitedSeconds": "Er zijn te veel uitnodigingen verzonden. Probeer het over {count, plural, one {# seconde} other {# seconden}} opnieuw.",
+      "inviteRateLimitedMinutes": "Er zijn te veel uitnodigingen verzonden. Probeer het over {count, plural, one {# minuut} other {# minuten}} opnieuw.",
+      "inviteRecentlySentSeconds": "Deze uitnodiging is onlangs verzonden. Probeer het over {count, plural, one {# seconde} other {# seconden}} opnieuw.",
+      "inviteRecentlySentMinutes": "Deze uitnodiging is onlangs verzonden. Probeer het over {count, plural, one {# minuut} other {# minuten}} opnieuw.",
+      "action": "De teamactie kon niet worden voltooid."
+    }
+  }
+}

@@ -2,25 +2,25 @@
   "onboarding": {
     "errors": {
       "google": {
-        "actorMismatch": "別の bisibility アカウントにサインインした状態で Google のサインインを完了しました。接続を開始したアカウントでサインインし直してから、再試行してください。",
-        "credentialsDecrypt": "Google のサインインは成功しましたが、保存された接続を完了できませんでした。Google アカウントでアプリのアクセス権を削除してから再接続してください。",
-        "denied": "Google から接続が拒否されたと報告されました。",
-        "generic": "Google の接続が完了しませんでした。プロパティを所有するアカウントで再試行してください。",
-        "noRefreshToken": "Google がリフレッシュトークンを返しませんでした。アプリのアクセス権を削除してから再接続してください。",
-        "stateExpired": "サインインフローの有効期限が切れたか、やり直されました。1つのタブで一度だけ再試行してください。",
-        "storeFailed": "Google のサインインは成功しましたが、サーバー側で接続を完了できませんでした。こちらの問題です。再試行し、繰り返す場合はお問い合わせください。"
+        "actorMismatch": "別のbisibilityアカウントにサインインした状態でGoogleのサインインを完了しました。連携を開始したアカウントでサインインし直してから、再試行してください。",
+        "credentialsDecrypt": "Googleのサインインは成功しましたが、保存された連携を完了できませんでした。Googleアカウントでアプリのアクセス権を削除してから再連携してください。",
+        "denied": "Google側で連携が拒否されました。",
+        "generic": "Googleの連携が完了しませんでした。プロパティを所有するアカウントで再試行してください。",
+        "noRefreshToken": "Googleがリフレッシュトークンを返しませんでした。アプリのアクセス権を削除してから再連携してください。",
+        "stateExpired": "サインイン手続きの有効期限が切れたか、別の操作で中断されました。1つのタブで一度だけ再試行してください。",
+        "storeFailed": "Googleのサインインは成功しましたが、サーバー側で連携を完了できませんでした。サービス側の不具合によるものです。再試行しても解決しない場合はお問い合わせください。"
       },
-      "searchConsoleSync": "Search Console の同期が完了しませんでした。実測データの反映には少し時間がかかる場合があります。プロバイダーから再試行できます。"
+      "searchConsoleSync": "Search Consoleの同期が完了しませんでした。実測データの反映には少し時間がかかる場合があります。「プロバイダー」から再試行できます。"
     },
     "firstCheck": {
       "back": "戻る",
-      "connect": "接続",
+      "connect": "連携",
       "completion": {
-        "manual": "{keywords, plural, other {キーワード#件}}の準備が完了しました。指示するまでは実行も課金もされません。<tracker>順位トラッカー</tracker>からいつでも{objectPronoun}を実行できます。手放しで追跡したい場合は<schedules>スケジュール</schedules>から定期実行に切り替えてください。",
-        "paused": "{keywords, plural, other {キーワード#件}}が一時停止中です。<schedules>スケジュール</schedules>で追跡を再開するまで、定期チェックは実行されません。<tracker>順位トラッカー</tracker>から{objectPronoun}を手動で実行することはできます。",
-        "scheduled": "{keywords, plural, other {キーワード#件}}が{frequency}のスケジュールで自動的に実行されます{nextRun, select, none {} other {。次回の実行は {nextRun}}}。<tracker>順位トラッカー</tracker>からいつでも{objectPronoun}を実行することもできます。",
-        "it": "それ",
-        "them": "それら"
+        "manual": "{keywords, plural, other {キーワード#件}}の準備が完了しました。指示するまでは実行も課金もされません。<tracker>Rank Tracker</tracker>からいつでも{objectPronoun}を実行できます。自動でトラッキングしたい場合は<schedules>スケジュール</schedules>から定期実行に切り替えてください。",
+        "paused": "{keywords, plural, other {キーワード#件}}が一時停止中です。<schedules>スケジュール</schedules>でトラッキングを再開するまで、定期チェックは実行されません。<tracker>Rank Tracker</tracker>から{objectPronoun}を手動で実行することはできます。",
+        "scheduled": "{keywords, plural, other {キーワード#件}}が{frequency}のスケジュールで自動的に実行されます{nextRun, select, none {} other {。次回の実行は{nextRun}}}。<tracker>Rank Tracker</tracker>からいつでも{objectPronoun}を実行することもできます。",
+        "it": "チェック",
+        "them": "チェック"
       },
       "dataSource": "データソース",
       "device": {
@@ -49,39 +49,40 @@
         "waitingForProvider": "チェックを実行する前にデータソースを選択してください。"
       },
       "footer": {
-        "hint": "任意: 今すぐキーワード1件をチェックできます。スケジュールは変更されません。",
+        "hint": "必要に応じて、今すぐキーワード1件をチェックできます。スケジュールは変更されません。",
         "openApp": "アプリを開く",
-        "queued": "キュー済み",
+        "queued": "待機中",
         "run": "チェックを実行",
         "running": "{count, plural, other {サンプルチェック#件を実行中}}",
-        "viewDashboard": "ダッシュボードを表示"
+        "viewDashboard": "ダッシュボードを表示",
+        "skipToApp": "Skip for now - open app"
       },
       "frequency": {
-        "customCron": "カスタム cron",
+        "customCron": "カスタムcron",
         "daily": "毎日",
         "manual": "手動",
         "monthly": "毎月",
         "paused": "一時停止",
         "weekly": "毎週"
       },
-      "matrix": "キーワード1件 · {markets, plural, other {市場#件}} · {devices} · {checks, plural, other {チェック#件}}",
-      "notConnected": "未接続",
+      "matrix": "キーワード1件 · {markets, plural, other {#市場}} · {devices} · {checks, plural, other {チェック#件}}",
+      "notConnected": "未連携",
       "queue": {
         "completed": "{checks, plural, one {サンプルチェックが完了しました。} other {サンプルチェックが完了しました。}}自動チェックするには、キーワードをスケジュールに追加してください。",
         "completedWithFailures": "{checks, plural, one {サンプルチェックで問題が発生しました。} other {サンプルチェックで問題が発生しました。}}失敗した{checks, plural, one {チェック} other {チェック}}は下から再試行できます。",
-        "initial": "{checks, plural, one {#件のチェックを今だけ実行します。} other {#件のチェックを今だけ実行します。}}その他のチェックは自動で実行されません。",
+        "initial": "{checks, plural, one {動作確認のため、チェックを#件だけ実行します。} other {動作確認のため、チェックを#件だけ実行します。}}その他のチェックは自動で実行されません。",
         "manual": "チェックは開始したときだけ実行されます。",
         "queued": "サンプルチェックをキューに追加しました。ワーカーが開始する間、ダッシュボードを開いても問題ありません。",
         "running": "サンプルチェックを実行中です。完了を待つ間、ダッシュボードを開いても問題ありません。",
-        "sample": "サンプルプロジェクトは合成された順位データの履歴を保持します。"
+        "sample": "サンプルプロジェクトでは、デモ用の順位履歴データが使用されます。"
       },
       "results": {
         "checking": "チェック中...",
-        "completed": "{total, number}件中{completed, number}件の{total, plural, other {チェック}} · 記録された費用 ${cost, number, ::.0000}",
+        "completed": "{total, number}件中{completed, number}件の{total, plural, other {チェック}} · 記録された費用：${cost, number, ::.0000}",
         "completedUnavailable": "{total, number}件中{completed, number}件の{total, plural, other {チェック}} · 記録された費用は利用できません",
         "completedWithOutcomes": "{total, number}件中{completed, number}件の{total, plural, other {チェック}}が完了しました。残りの結果ステータスを確認してください。",
         "device": "{device}デバイス",
-        "failed": "{failed, plural, other {チェック{total, number}件中#件が失敗しました。成功した結果は保持されます。}}",
+        "failed": "{failed, plural, =1 {サンプルチェックが失敗しました。下から再試行してください。} other {チェック{total, number}件中#件が失敗しました。成功した結果は保持されます。}}",
         "failure": {
           "budgetExhausted": "月間の順位チェック予算に達しました。",
           "blocked": "このチェックはブロックされています。",
@@ -101,48 +102,52 @@
         "live": "ライブチェックは通常1分以内に結果が返ります。",
         "notChecked": "未チェック",
         "notRanked": "上位{depth, number}位圏外",
-        "queued": "キュー済み",
-        "queuedNote": "キュー済みのチェックは、ワーカーが実行を引き受けた時点で開始されます。",
+        "queued": "待機中",
+        "queuedNote": "待機中のチェックは、ワーカーが実行を引き受けた時点で開始されます。",
         "retry": "失敗分を再試行",
         "retryNote": "残りの対象のサンプルチェックは、準備ができ次第いつでも実行できます。",
         "coverageUnknown": "取得範囲が不明"
       },
       "review": {
-        "dataSourceWaiting": "プロバイダーを接続するとチェックが始まります。",
+        "dataSourceWaiting": "プロバイダーを連携するとチェックが始まります。",
         "bothDevices": "両方のデバイス",
-        "devices": "{count, plural, other {デバイス#件}}",
-        "manual": "手動: 開始したときにチェックが実行されます",
-        "paused": "一時停止中: 定期チェックは予定されていません",
+        "devices": "{count, plural, other {#つのデバイス}}",
+        "manual": "手動：開始したときにチェックが実行されます",
+        "paused": "一時停止中：定期チェックは設定されていません",
         "projectTimezone": "プロジェクトのタイムゾーン",
         "schedule": "スケジュール",
         "searchTimezone": "都市または地域",
-        "tracking": "追跡",
+        "tracking": "トラッキング",
         "trackingSummary": "{keywords, plural, other {キーワード#件}} · {engine} · {markets} · {devices}"
       },
-      "title": "最初のチェック"
+      "title": "最初のチェック",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
     },
     "layout": {
       "copyright": "© 2026 bisibility",
-      "notYou": "本人ではありませんか？"
+      "notYou": "別のアカウントですか？"
     },
     "matchingScope": {
       "includeSubdomains": {
-        "description": "docs.{rootDomain}、app.{rootDomain}、blog.{rootDomain} など、その他のサブドメインもすべて対象になります。",
+        "description": "docs.{rootDomain}、app.{rootDomain}、blog.{rootDomain}など、その他のサブドメインもすべて対象になります。",
         "title": "すべてのサブドメイン"
       },
       "rootAndWww": {
-        "description": "HTTP と HTTPS の両方で {domains} を対象にします。その他のサブドメインは別として扱われます。",
+        "description": "HTTPとHTTPSの両方で{domains}を対象にします。その他のサブドメインは別として扱われます。",
         "title": "メインドメイン + www"
       },
       "urlPrefix": {
-        "description": "特定のパス配下のページのみを対象にします（例: {example}）。",
-        "title": "URL プレフィックスのみ"
+        "description": "特定のパス配下のページのみを対象にします（例：{example}）。",
+        "title": "URLプレフィックスのみ"
       }
     },
     "keywordSummary": {
       "estimate": "プロバイダー費用を試算",
-      "monthlyLine": "{schedule, select, manual {上位{depth, number}位で手動チェック} paused {上位{depth, number}位でチェックを一時停止中} custom {上位{depth, number}位のカスタム cron スケジュールは除外} other {上位{depth, number}位で{pages, plural, other {月あたり結果ページ約#件}}}}",
-      "perRun": "1回の実行あたり最大で結果ページ{pages, plural, other {#件}} · {markets, plural, other {市場#件}}"
+      "monthlyLine": "{schedule, select, manual {上位{depth, number}位で手動チェック} paused {上位{depth, number}位でチェックを一時停止中} custom {上位{depth, number}位のカスタムcronスケジュールは除外} other {上位{depth, number}位で{pages, plural, other {月あたり結果約#ページ}}}}",
+      "perRun": "1回の実行あたり結果最大{pages, plural, other {#ページ}} · {markets, plural, other {#市場}}"
     },
     "keywords": {
       "approachingLimit": "キーワード500件のインポート上限に近づいています。",
@@ -156,87 +161,92 @@
           "cancel": "キャンセル",
           "clear": "クリア",
           "clicks": "クリック数",
-          "description": "サニタイズ済みの Search Console クエリです。追跡するものを選択してください。",
+          "description": "整理済みのSearch Consoleクエリです。トラッキングするものを選択してください。",
           "filterAria": "候補をフィルター",
           "filterPlaceholder": "クエリをフィルター",
           "hidden": "{count, plural, other {低品質なクエリ#件を非表示にしました。}}",
           "hide": "非表示",
-          "impressions": "表示",
+          "impressions": "表示回数",
           "inDraft": "下書き",
           "metric": "{value, number}",
           "metricUnavailable": "-",
-          "monthlyChecks": "+{count, plural, other {キーワード#件}} = チェック +{checks, number}件/月",
-          "monthlyChecksCostBelowCent": "+{count, plural, other {キーワード#件}} = チェック +{checks, number}件/月 ~ < {minimum, number, ::currency/USD}/月",
-          "monthlyChecksCost": "+{count, plural, other {キーワード#件}} = チェック +{checks, number}件/月 ~ {cost, number, ::currency/USD}/月",
+          "monthlyChecks": "+{count, plural, other {#件のキーワード}} = +{checks, plural, other {#件のチェック}}/月",
+          "monthlyChecksCostBelowCent": "+{count, plural, other {#件のキーワード}} = +{checks, plural, other {#件のチェック}}/月（{minimum, number, ::currency/USD}未満/月）",
+          "monthlyChecksCost": "+{count, plural, other {#件のキーワード}} = +{checks, plural, other {#件のチェック}}/月（約{cost, number, ::currency/USD}/月）",
           "query": "クエリ",
           "selected": "{count, plural, other {#件を選択中}}",
-          "selectionCount": "+{count, plural, other {キーワード#件}}",
+          "selectionCount": "+{count, plural, other {#件のキーワード}}",
           "selectAll": "すべて選択",
           "show": "それでも表示",
-          "title": "Search Console からインポート",
+          "title": "Search Consoleからインポート",
           "top": "クリック数の上位{count, number}件",
-          "tracked": "追跡中",
+          "tracked": "トラッキング中",
           "use": "{count, plural, other {キーワード#件}}を使用"
         },
-        "empty": "まだクエリが計測されていません。新しい Search Console プロパティでは数日かかることがあります。",
-        "expiredAuthorization": "Google の認可の有効期限が切れました。",
-        "import": "Search Console から上位クエリをインポート",
+        "empty": "まだクエリが計測されていません。新しいSearch Consoleプロパティでは数日かかることがあります。",
+        "expiredAuthorization": "Googleの認可の有効期限が切れました。",
+        "import": "Search Consoleから上位クエリをインポート",
         "importing": "上位クエリをインポート中...",
         "loadError": "クエリを読み込めませんでした。再試行してください。",
-        "noSource": "分析データソースが接続されていません。",
-        "rateLimited": "Search Console が混み合っています。しばらくしてから再試行してください。",
-        "reconnect": "Google アカウントを再接続"
+        "noSource": "アナリティクスソースが連携されていません。",
+        "rateLimited": "Search Consoleが混み合っています。しばらくしてから再試行してください。",
+        "reconnect": "Googleアカウントを再連携"
       },
-      "limit": "1回のインポートで追加できるキーワードは{maximum, number}件までです。",
-      "marketRequired": "続行するには市場を1件以上追加してください。",
+      "limit": "1回のインポートで追加できるキーワードは{maximum, plural, other {#件}}までです。",
+      "marketRequired": "続行するには市場を1つ以上追加してください。",
       "ranked": {
         "added": "{count, plural, other {キーワード#件を追加しました}}",
         "add": "{count, plural, other {キーワード#件}}を追加",
-        "alreadyTracked": "追跡中",
-        "aboutPage": "（1ページあたり約 {cost, number, ::currency/USD}）",
+        "alreadyTracked": "トラッキング中",
+        "aboutPage": "（1ページあたり約{cost, number, ::currency/USD}）",
         "budgetExhausted": "月間の順位チェック予算に達しました。",
         "cancel": "キャンセル",
         "choose": "キーワードを選択",
         "clear": "クリア",
         "connection": "接続",
-        "connectionLabel": "DataForSEO の接続",
-        "description": "ご自身の DataForSEO アカウントを使用します。キャッシュの有効期限内は、保存済みの結果を無料で再表示できます。",
-        "drawerDescription": "サイトがすでに順位を獲得しているキーワードを、推定トラフィック順に表示します。",
-        "drawerTitle": "DataForSEO からインポート",
+        "connectionLabel": "DataForSEOの接続",
+        "description": "ご自身のDataForSEOアカウントを使用します。キャッシュの有効期限内は、保存済みの結果を無料で再表示できます。",
+        "drawerDescription": "サイトがすでにランクインしているキーワードを、推定トラフィック順に表示します。",
+        "drawerTitle": "DataForSEOからインポート",
         "estimatedTraffic": "推定トラフィック",
-        "import": "DataForSEO からインポート",
-        "importFor": "{domain} が順位を獲得しているキーワードをインポート",
+        "import": "DataForSEOからインポート",
+        "importFor": "{domain}がランクインしているキーワードをインポート",
         "inDraft": "下書き",
         "keyword": "キーワード",
         "load": "次の100件を読み込む",
         "lookupFailed": "順位獲得キーワードを取得できませんでした。再試行してください。",
-        "needsReauth": "DataForSEO の認可の有効期限が切れました。",
+        "needsReauth": "DataForSEOの認可の有効期限が切れました。",
         "noDomain": "順位獲得キーワードを検索する前に、有効なプロジェクトドメインを追加してください。",
-        "noSource": "利用可能な DataForSEO の接続がありません。",
+        "noSource": "利用可能なDataForSEOの接続がありません。",
         "position": "順位",
         "rateLimited": "プロバイダーのレート制限に達しました。しばらくしてから再試行してください。",
         "raiseBudget": "予算を引き上げ",
-        "reconnect": "DataForSEO を再接続",
+        "reconnect": "DataForSEOを再接続",
         "remaining": "{available, number}件中{selected, number}件を選択中",
-        "select": "{keyword} を選択",
+        "select": "{keyword}を選択",
         "selectAll": "すべて選択",
         "selectKeyword": "キーワードを選択",
-        "spent": "このセッションの利用額: {cost, number, ::currency/USD}{cached, select, yes {。{page, number}ページ目はキャッシュ済みです。} other {}}",
+        "spent": "このセッションの利用額：{cost, number, ::currency/USD}{cached, select, yes {。{page, number}ページ目はキャッシュ済みです。} other {}}",
         "table": "順位獲得キーワードの候補",
         "top": "トラフィックの上位3件",
-        "tracked": "追跡中",
-        "unsupportedLocation": "DataForSEO ではこのロケーションの順位獲得キーワード検索を利用できません。",
+        "tracked": "トラッキング中",
+        "unsupportedLocation": "DataForSEOではこのロケーションの順位獲得キーワード検索を利用できません。",
         "use": "{count, plural, other {キーワード#件}}を使用",
-        "variants": "+{count, number}件のバリエーション",
+        "variants": "+{count, plural, other {#件のバリエーション}}",
         "volume": "ボリューム"
       },
       "placeholder": "1行に1キーワード",
       "saveError": "キーワードを保存できませんでした。再試行してください。",
       "summary": "{keywords, plural, other {重複のないキーワード#件}}{duplicates, plural, =0 {} other { · 重複行#件を無視}}",
-      "tooLong": "{count, plural, other {#行}}がキーワードの{maximum, number}文字上限を超えています。",
+      "tooLong": "{count, plural, other {#行}}がキーワードの{maximum, plural, other {#文字}}上限を超えています。",
       "skip": "キーワードの追加をスキップして最初のチェックを開く",
       "skipLabel": "今はスキップ",
-      "title": "キーワード"
+      "title": "キーワード",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
     },
     "logout": "サインアウト",
     "navigation": {
@@ -246,25 +256,25 @@
       "viewDashboard": "ダッシュボードを表示"
     },
     "metadata": {
-      "description": "bisibility プロジェクトをセットアップします。",
+      "description": "bisibilityプロジェクトをセットアップします。",
       "title": "オンボーディング"
     },
     "markets": {
       "add": "市場を追加",
       "another": "別の市場",
       "drawer": {
-        "active": "{market} はすでに有効です。",
+        "active": "{market}はすでに有効です。",
         "allLanguages": "すべての言語",
-        "archived": "{market} はアーカイブ済みです。使用する前に市場から復元してください。",
+        "archived": "{market}はアーカイブ済みです。使用する前に「市場」から復元してください。",
         "cancel": "キャンセル",
         "country": "国",
         "create": "市場を作成",
         "createFailed": "市場を作成できませんでした。",
         "customName": "カスタム名（任意）",
-        "description": "一緒に追跡するロケーションと言語の組み合わせです。",
+        "description": "一緒にトラッキングするロケーションと言語の組み合わせです。",
         "language": "言語",
         "location": "ロケーション",
-        "locationHint": "既定では国全体が選択されます。都市や地域を追跡するには検索してください。",
+        "locationHint": "デフォルトでは国全体が選択されます。都市や地域をトラッキングするには検索してください。",
         "marketDefinition": "市場の定義",
         "marketName": "市場名",
         "newMarket": "新しい市場",
@@ -279,41 +289,42 @@
       "errors": {
         "createProjectFirst": "市場を追加する前にプロジェクトを作成してください。"
       },
-      "maximum": "選択できる市場は最大{count, number}件です。",
-      "remove": "{market} / {language} を削除",
+      "maximum": "選択できる市場は最大{count, plural, other {#つ}}です。",
+      "remove": "{market} / {language}を削除",
       "title": "市場"
     },
     "page": {
-      "description": "数ステップでウェブサイトの追跡を開始できます。",
+      "description": "数ステップでウェブサイトのトラッキングを開始できます。",
       "title": "プロジェクトをセットアップ",
       "backToProjects": "プロジェクトに戻る"
     },
     "projectOptions": {
       "importError": "プロジェクトのインポートを開けませんでした。",
-      "openingImport": "インポートを起動中...",
+      "openingImport": "インポート画面を開いています...",
       "restoreProject": "プロジェクトを復元",
-      "restoreProjectTooltip": "別の bisibility インスタンスからプロジェクトパッケージをインポートします。ローカルにプロジェクトを1つ作成してデータを復元します。プロバイダーの認証情報と API キーは含まれません。",
+      "restoreProjectTooltip": "別のbisibilityインスタンスからプロジェクトパッケージをインポートします。ローカルにプロジェクトを1つ作成してデータを復元します。プロバイダーの認証情報とAPIキーは含まれません。",
       "sampleProject": "サンプルプロジェクトを読み込む",
-      "sampleHelp": "一時的なサンプルプロジェクトを読み込み、残りのセットアップをスキップします。"
+      "sampleHelp": "一時的なサンプルプロジェクトを読み込み、残りのセットアップをスキップします。",
+      "moreOptions": "その他"
     },
     "provider": {
       "cards": {
         "affiliate": "アフィリエイトリンク",
-        "balance": "残高: {balance, number}",
+        "balance": "残高：{balance, number}",
         "dataforseo": {
           "capability": "キーワードリサーチと難易度にも対応します。",
-          "costCaption": "チェックごとの従量課金 · 約 $0.004 から最大約 $0.008 まで",
-          "costDetail": "設定した取得深度に応じて USD で課金されます。上位10位は約 $0.004から最大$0.008まで、上位100位は約 $0.022から最大$0.044までです。改変が疑われるチェックはもう1度読み直されるためです。プロジェクト設定で復元を無効にすると、1回につき1ページの支払いになります。新規アカウントには $1 のトライアルクレジットが付き、チャージは $50 から、月額料金ではありません。",
+          "costCaption": "チェックごとの従量課金 · 約$0.004から最大約$0.008まで",
+          "costDetail": "設定した取得深度に応じてUSDで課金されます。上位10位は$0.004〜$0.008程度、上位100位は$0.022〜$0.044程度です（結果の異常が疑われる場合に再取得が行われるためです）。プロジェクト設定で結果の復元を無効にすると、1回のチェックにつき1ページ分の課金になります。新規アカウントには$1のトライアルクレジットが付き、チャージは$50からで月額料金はかかりません。",
           "label": "DataForSEO"
         },
-        "getCredentials": "API 認証情報を取得",
-        "group": "SERP プロバイダー",
+        "getCredentials": "API認証情報を取得",
+        "group": "SERPプロバイダー",
         "label": "プロバイダーを選択",
         "notice": "接続はプロバイダーごとに保存されます。切り替えても切断されません。",
         "serpapi": {
           "capability": "順位チェックのみ対応します。",
-          "costCaption": "プラン制 · 月間の検索クォータ、無料枠は月250検索",
-          "costDetail": "各プランには月間の検索回数が含まれ、無料プランは250回です。上位 N 位のチェックは結果10件ごとに最大1検索を消費し、早く一致が見つかった場合はより少なくなります。",
+          "costCaption": "プラン制 · 月間の検索上限あり、無料枠は月250回",
+          "costDetail": "各プランには月間の検索回数が含まれ、無料プランは250回です。上位N位のチェックは結果10件ごとに最大1回の検索を消費し、早く一致が見つかった場合はより少なくなります。",
           "label": "SerpApi"
         },
         "status": {
@@ -323,17 +334,17 @@
           "idle": "未接続",
           "tested": "確認済み"
         },
-        "tooltip": "最新の順位は対応するデータプロバイダーから取得します。プロバイダーで利用方法を選択してください。先にキーワードを追加し、後でソースを選択することもできます。"
+        "tooltip": "最新の順位は対応するデータプロバイダーから取得します。「プロバイダー」で利用方法を選択してください。先にキーワードを追加し、後でソースを選択することもできます。"
       },
       "credentials": {
-        "connected": "{provider} を接続しました",
+        "connected": "{provider}を接続しました",
         "fields": {
-          "apiKey": "API キー",
-          "apiLogin": "API ログイン",
-          "apiPassword": "API パスワード",
-          "apiPasswordDescription": "アカウントのパスワードではなく、API パスワードを入力してください。",
-          "apiPasswordPlaceholder": "API パスワード",
-          "apiKeyPlaceholder": "プライベート API キー",
+          "apiKey": "APIキー",
+          "apiLogin": "APIログイン",
+          "apiPassword": "APIパスワード",
+          "apiPasswordDescription": "アカウントのパスワードではなく、APIパスワードを入力してください。",
+          "apiPasswordPlaceholder": "APIパスワード",
+          "apiKeyPlaceholder": "プライベートAPIキー",
           "loginPlaceholder": "you@company.com",
           "savedDescription": "保存済みで暗号化されています。現在の値を保持するには空欄のままにし、置き換えるには新しい値を入力してください。",
           "savedPlaceholder": "••••••••"
@@ -343,18 +354,18 @@
         "saveHint": "認証情報をテストして保存してください。",
         "test": "接続をテスト",
         "failed": "接続テストに失敗しました。認証情報を確認して再試行してください。",
-        "title": "API 認証情報",
-        "verified": "{provider} を確認しました"
+        "title": "API認証情報",
+        "verified": "{provider}を確認しました"
       },
       "errors": {
         "costPrecision": "小数点以下4桁まで入力できます。",
-        "credentialTooLong": "認証情報は{maximum, number}文字以内で入力してください。",
-        "loginRequired": "API ログインを入力してください。",
+        "credentialTooLong": "認証情報は{maximum, plural, other {#文字}}以内で入力してください。",
+        "loginRequired": "APIログインを入力してください。",
         "save": "プロバイダーの接続を保存できませんでした。再試行してください。",
         "saveBeforeContinue": "続行する前にプロバイダーを保存してください。",
-        "secretRequired": "API パスワードを入力してください。",
+        "secretRequired": "APIパスワードを入力してください。",
         "test": "プロバイダーの接続をテストできませんでした。再試行してください。",
-        "testBeforeConnect": "接続する前に {provider} をテストしてください。"
+        "testBeforeConnect": "接続する前に{provider}をテストしてください。"
       },
       "modal": {
         "cancel": "キャンセル",
@@ -363,61 +374,61 @@
       },
       "searchConsole": {
         "label": "Search Console · 任意",
-        "tooltip": "Search Console では、サイトがすでに順位を獲得しているクエリを確認できます。キーワード候補を無料でインポートできますが、順位のチェックはできません。"
+        "tooltip": "Search Consoleでは、サイトがすでにランクインしているクエリを確認できます。キーワード候補を無料でインポートできますが、順位のチェックはできません。"
       },
       "title": "順位データ",
       "skip": "プロバイダーの接続をスキップしてキーワードを一時停止状態で追加",
       "skipLabel": "今はスキップ",
       "video": {
         "dataforseo": {
-          "description": "アカウントを作成し、API 認証情報を確認して、アカウントを認証します。",
-          "title": "DataForSEO アカウントの設定"
+          "description": "アカウントを作成し、API認証情報を確認して、アカウントを認証します。",
+          "title": "DataForSEOアカウントの設定"
         },
         "serpapi": {
-          "description": "アカウントを作成し、API キーを確認します。",
-          "title": "SerpApi アカウントの設定"
+          "description": "アカウントを作成し、APIキーを確認します。",
+          "title": "SerpApiアカウントの設定"
         },
         "watch": "設定ガイドを見る"
       },
-      "description": "順位チェックのデータ取得方法を選択します。後からプロバイダーで変更できます。"
+      "description": "順位チェックのデータ取得方法を選択します。後から「プロバイダー」で変更できます。"
     },
     "residency": {
-      "message": "データは {region} で保存・処理されます。"
+      "message": "データは{region}で保存・処理されます。"
     },
     "searchConsole": {
       "actions": {
         "change": "プロパティを変更",
-        "connect": "接続",
-        "connecting": "接続中...",
+        "connect": "連携",
+        "connecting": "連携中...",
         "loading": "プロパティを読み込み中...",
         "otherAccount": "別のアカウントを使用",
         "select": "プロパティを選択",
         "useSelected": "選択したプロパティを使用"
       },
-      "description": "無料で実際のクエリ、クリック数、表示回数をインポートできます。API キーは不要です。",
+      "description": "無料で実際のクエリ、クリック数、表示回数をインポートできます。APIキーは不要です。",
       "drawer": {
-        "description": "接続済みの Google アカウントで取得したプロパティを選択してください。",
-        "noProperties": "このアカウントには確認済みの Search Console プロパティがありません。プロパティを確認するか、別の Google アカウントを接続してください。",
-        "property": "Search Console プロパティ",
-        "title": "Search Console プロパティを選択"
+        "description": "連携済みのGoogleアカウントで取得したプロパティを選択してください。",
+        "noProperties": "このアカウントには所有権が確認済みのSearch Consoleプロパティがありません。所有権を確認するか、別のGoogleアカウントを連携してください。",
+        "property": "Search Consoleプロパティ",
+        "title": "Search Consoleプロパティを選択"
       },
       "errors": {
-        "connectionFailed": "Search Console に接続できませんでした。",
-        "propertiesLoad": "プロパティを読み込めませんでした。再試行するか、アカウントを再接続してください。",
-        "reconnect": "プロパティを変更するには Google アカウントを再接続してください。",
+        "connectionFailed": "Search Consoleと連携できませんでした。",
+        "propertiesLoad": "プロパティを読み込めませんでした。再試行するか、アカウントを再連携してください。",
+        "reconnect": "プロパティを変更するにはGoogleアカウントを再連携してください。",
         "selectionUnavailable": "プロパティの選択は利用できません。"
       },
       "name": "Search Console",
       "notConfigured": {
         "after": "をご覧ください。",
-        "before": "このインスタンスでは Search Console の OAuth が設定されていません。次を設定してください:",
+        "before": "このインスタンスではSearch ConsoleのOAuthが設定されていません。次を設定してください：",
         "guide": "設定ガイド",
         "guideBefore": "作成方法については",
-        "message": "このインスタンスでは Search Console の OAuth が設定されていません。<clientId>GOOGLE_CLIENT_ID</clientId> と <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> を設定してください。作成方法については <guide>設定ガイド</guide> をご覧ください。"
+        "message": "このインスタンスではSearch ConsoleのOAuthが設定されていません。<clientId>GOOGLE_CLIENT_ID</clientId>と<clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>を設定してください。作成方法については<guide>設定ガイド</guide>をご覧ください。"
       },
       "status": {
-        "connected": "接続済み",
-        "ready": "接続の準備完了"
+        "connected": "連携済み",
+        "ready": "連携の準備完了"
       }
     },
     "steps": {
@@ -426,7 +437,7 @@
         "title": "最初のチェック"
       },
       "keywords": {
-        "description": "キーワードと追跡の既定値",
+        "description": "キーワードとトラッキングのデフォルト設定",
         "title": "キーワード"
       },
       "provider": {
@@ -436,6 +447,14 @@
       "website": {
         "description": "名前とドメイン",
         "title": "ウェブサイト"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "ドメインを確認",
+        "description": "任意 - 無料チェックを解除"
       }
     },
     "stepper": {
@@ -451,34 +470,61 @@
     },
     "tracking": {
       "bothDevices": "デスクトップ、モバイル",
-      "depth": "SERP の取得深度",
-      "depthHelp": "上位{depth, number}件の結果をチェックします。それより下の順位は未検出として扱われ、アラートは発生しません。{visibilityDepth, plural, =0 {} other {可視性を更新するには上位#位以上の深度を選択してください。}}",
+      "depth": "SERPの取得深度",
+      "depthHelp": "上位{depth, number}件の結果をチェックします。それより下の順位は未検出として扱われ、アラートは発生しません。{visibilityDepth, plural, =0 {} other {可視性を更新するには、上位#位（またはそれより広い範囲）の取得深度を選択してください。}}",
       "depthOption": "上位{depth, number}位",
       "description": "これらのキーワードに適用されます。各キーワードの設定は後から変更できます。",
       "devices": "デバイス",
       "frequency": "頻度",
       "moreChecks": "ロケーションやデバイスを増やすと、プロバイダーへのチェック数も増えます。",
-      "title": "追跡の既定値"
+      "title": "トラッキングのデフォルト設定",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
     },
     "website": {
       "checking": "ウェブサイトを確認中...",
-      "description": "追跡するウェブサイトを入力してください。",
+      "description": "トラッキングするウェブサイトを入力してください。",
       "errors": {
-        "projectLimit": "このアカウントで作成できるプロジェクトは最大{limit, plural, other {# 件}}です。新しいプロジェクトを作成する前に、既存のプロジェクトを削除してください。",
-        "invalid": "example.com のような形式でウェブサイトを入力してください。",
+        "projectLimit": "このアカウントで作成できるプロジェクトは最大{limit, plural, other {#件}}です。新しいプロジェクトを作成する前に、既存のプロジェクトを削除してください。",
+        "invalid": "example.comのような形式でウェブサイトを入力してください。",
         "required": "ウェブサイトを入力してください。",
-        "tooLong": "より短いウェブサイトの URL を入力してください。",
+        "tooLong": "より短いウェブサイトのURLを入力してください。",
         "updateUnavailable": "ウェブサイトの変更は利用できません。再試行してください。"
       },
       "label": "ウェブサイト",
-      "matchingHint": "www とドメインのすべてのサブドメインが自サイトとして扱われます。現在この照合ルールは固定で、スコープごとの設定は今後の予定です。",
+      "matchingHint": "wwwとドメインのすべてのサブドメインが自サイトとして扱われます。現在この照合ルールは固定で、スコープごとの設定は今後の予定です。",
       "placeholder": "https://example.com",
-      "projectName": "プロジェクト名: {name}",
+      "projectName": "プロジェクト名：{name}",
       "projectNameFallback": "ウェブサイトをプロジェクト名として使用します。",
       "saving": "プロジェクトを保存中...",
-      "trackingStarted": "{date} から {domain} を追跡中",
-      "trackingStartedDescription": "このウェブサイトには順位チェックがあります。別のウェブサイトを追跡するには、新しいプロジェクトを作成してください。",
-      "title": "ウェブサイト"
+      "trackingStarted": "{date}から{domain}をトラッキング中",
+      "trackingStartedDescription": "このウェブサイトには順位チェックがあります。別のウェブサイトをトラッキングするには、新しいプロジェクトを作成してください。",
+      "title": "ウェブサイト",
+      "freeCheckHint": "次のステップでドメインの所有権を確認すると、最大25キーワードの無料チェック1回（$0）が利用できます。"
+    },
+    "verifyDomain": {
+      "title": "ドメイン所有権の確認",
+      "optionalBadge": "任意",
+      "description": "このWebサイトの所有者であることを確認すると、最大25キーワード（$0・1ページ目）の無料順位チェックを1回利用できます。後からプロジェクト設定で確認することも可能です。",
+      "verifiedBanner": "ドメインを確認しました - 最大25キーワードの無料チェック（$0）が解除されました。キーワードを追加して進みましょう。",
+      "gscTitle": "最速: Google Search Console",
+      "gscDescription": "Googleアカウントでこのプロパティを管理している場合、ワンクリックで確認でき、次のステップで上位クエリの提案も利用できます。",
+      "dnsTitle": "またはDNS TXTレコードで確認",
+      "dnsDescription": "DNSプロバイダーにTXTレコードを1件追加し、この画面で確認を実行してください。",
+      "haveOwnKey": "独自のSERP APIキーをお持ちですか？",
+      "connectOwnKey": "APIキーを接続",
+      "skipForNow": "今はスキップ",
+      "backToVerifyPrompt": "先に最大25キーワードの無料チェック（$0）を使いますか？",
+      "backToVerify": "ドメイン確認に戻る",
+      "freeCheckBadge": "無料チェック1回 · 最大25キーワード · $0",
+      "gscBadge": "最速",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "プロジェクトを作成",
+      "description": "WebサイトのURLを入力してください。その他の設定はアプリ内で後から行えます。",
+      "submit": "プロジェクトを作成",
+      "freeCheckNote": "作成後、「はじめに」でドメインを確認すると、最大25キーワードの無料チェック1回（$0）が利用できます。"
     }
   }
 }

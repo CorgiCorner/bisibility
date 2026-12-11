@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Medlemmer",
+      "description": "Alle med adgang til {domain}.",
+      "thisProject": "dette projekt",
+      "accessSince": "Projektadgang siden {date}.",
+      "you": "dig",
+      "updatingRole": "Opdaterer rollen...",
+      "inviteMember": "Inviter medlem",
+      "viewerAudit": "Læser / audit",
+      "role": {
+        "admin": "Admin",
+        "editor": "Redaktør",
+        "owner": "Ejer",
+        "viewer": "Læser"
+      },
+      "roleDescription": {
+        "admin": "Indstillinger, medlemmer og nøgler",
+        "editor": "Keywords, alerts og visninger",
+        "viewer": "Dashboards og eksporter"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Handlinger for {name}",
+      "auditExplanation": "Læser / audit er en administreret auditrolle og kan ikke vises som en almindelig rolle, der kan tildeles.",
+      "changeRole": "Skift rolle",
+      "transferOwnership": "Overdrag ejerskab",
+      "removeFromProject": "Fjern fra projekt",
+      "backToActions": "Tilbage til handlinger"
+    },
+    "invite": {
+      "done": "Færdig",
+      "cancel": "Annuller",
+      "sending": "Sender",
+      "send": "Send invitation",
+      "title": "Inviter teammedlem",
+      "description": "Personen får adgang til {domain}.",
+      "sentTitle": "Invitation sendt",
+      "sentDescription": "Vi har sendt en invitation til {email}. Du kan også dele dette link direkte.",
+      "copyLink": "Kopiér invitationslink",
+      "email": "E-mailadresse",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Angiv teammedlemmets e-mailadresse.",
+      "role": "Rolle",
+      "roleDescription": {
+        "admin": "Kan administrere indstillinger, teammedlemmer og nøgler.",
+        "editor": "Kan administrere keywords, tags og alert-regler.",
+        "viewer": "Kan se dashboards, eksporter og rapporter."
+      }
+    },
+    "pending": {
+      "title": "Afventende invitationer",
+      "description": "Sendt og endnu ikke accepteret.",
+      "empty": "Ingen afventende invitationer.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Inviteret af {inviter}",
+      "expired": "Udløbet",
+      "resend": "Gensend",
+      "revokeFor": "Tilbagekald invitation til {email}",
+      "resendSuccess": "En ny invitation blev sendt til {email}.",
+      "expiresIn": "{unit, select, hour {udløber om {count, plural, one {# time} other {# timer}}} day {udløber om {count, plural, one {# dag} other {# dage}}} other {udløber snart}}",
+      "expiredAgo": "{unit, select, hour {udløb for {count, plural, one {# time} other {# timer}} siden} day {udløb for {count, plural, one {# dag} other {# dage}} siden} other {udløbet}}",
+      "invitedAgo": "{unit, select, hour {inviteret for {count, plural, one {# time} other {# timer}} siden} day {inviteret for {count, plural, one {# dag} other {# dage}} siden} other {inviteret}}",
+      "invitedNow": "inviteret lige nu"
+    },
+    "roles": {
+      "title": "Roller og adgang",
+      "description": "Hvad hver rolle kan gøre. Rollen ændres på medlemmets række.",
+      "capability": "Funktion",
+      "view": "Se dashboards, keywords og eksporter",
+      "edit": "Tilføj og rediger keywords, alerts og visninger",
+      "delete": "Slet keywords, alerts og konkurrenter",
+      "keys": "Opret og tilbagekald API-nøgler og webhooks",
+      "manage": "Inviter og administrer medlemmer",
+      "audit": "Læs auditloggen",
+      "billing": "Fakturering",
+      "ownership": "Overdrag ejerskab, slet projekt",
+      "permission": "{role}: {capability}: {allowed, select, true {tilladt} other {ikke tilladt}}",
+      "footnote": "Ejerrollen er unik, og ejeren kan overdrage ejerskabet. Hver rolleændring skrives til auditloggen. Eksisterende audittilladelser vises på medlemmets række og kan ikke tildeles her."
+    },
+    "errors": {
+      "teamChange": "Ændringen af teamet mislykkedes.",
+      "roleChange": "Rollen kunne ikke ændres.",
+      "inviteSend": "Invitationen kunne ikke sendes.",
+      "inviteUnavailable": "Invitationer er ikke tilgængelige for dette projekt.",
+      "inviteMailer": "Afsendelse af e-mail er ikke konfigureret til teaminvitationer.",
+      "memberExists": "Denne bruger er allerede medlem.",
+      "memberNotEditable": "Dette medlem kan ikke redigeres.",
+      "inviteNotFound": "Invitationen blev ikke fundet.",
+      "lastManager": "Mindst én admin eller ejer skal forblive på projektet.",
+      "chooseNewOwner": "Vælg et andet projektmedlem, der skal være ejer.",
+      "inviteTemporarilyUnavailable": "Invitationer er midlertidigt utilgængelige. Prøv igen om lidt.",
+      "inviteRateLimitedSeconds": "Der er sendt for mange invitationer. Prøv igen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRateLimitedMinutes": "Der er sendt for mange invitationer. Prøv igen om {count, plural, one {# minut} other {# minutter}}.",
+      "inviteRecentlySentSeconds": "Denne invitation blev sendt for nylig. Prøv igen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRecentlySentMinutes": "Denne invitation blev sendt for nylig. Prøv igen om {count, plural, one {# minut} other {# minutter}}.",
+      "action": "Teamhandlingen kunne ikke gennemføres."
+    }
+  }
+}

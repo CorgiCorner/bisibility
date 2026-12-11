@@ -4,6 +4,7 @@ import type {
 } from "@/components/rank-check/FirstCheckBannerAction";
 import type { BudgetDenialReason } from "@/lib/metering/budget-denial";
 import type { ProjectRef } from "@/lib/routing/app-path";
+import type { ReactNode } from "react";
 import { ByMarketRollup } from "./ByMarketRollup";
 import { OverviewBudgetNotice } from "./OverviewBudgetNotice";
 import { DataSourceNoDataPanel } from "./OverviewNoDataBottom";
@@ -16,6 +17,7 @@ export type OverviewNoDataProps = {
   canCreateKeyword?: boolean;
   canManageProviders?: boolean;
   canRunChecks?: boolean;
+  freeCheckBanner?: ReactNode;
   getFirstCheckRunPlanAction: GetFirstCheckRunPlanAction;
   projectId: string;
   projectRef: ProjectRef;
@@ -30,6 +32,7 @@ export function OverviewNoData({
   canCreateKeyword = true,
   canManageProviders = true,
   canRunChecks = true,
+  freeCheckBanner,
   getFirstCheckRunPlanAction,
   overview,
   projectId,
@@ -54,12 +57,18 @@ export function OverviewNoData({
     !budgetExhausted &&
     !overview.hasEverChecked;
 
+  const suppressProviderPrompt = Boolean(freeCheckBanner) && bannerState === "missing";
+
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {budgetExhausted && overview.serpProviderState === "ready" && !overview.projectReadOnly ? (
+      {freeCheckBanner}
+      {!suppressProviderPrompt &&
+      budgetExhausted &&
+      overview.serpProviderState === "ready" &&
+      !overview.projectReadOnly ? (
         <OverviewBudgetNotice reason={budgetReason} projectRef={projectRef} />
       ) : null}
-      {bannerState !== "ready" || showFirstCheckIntro ? (
+      {!suppressProviderPrompt && (bannerState !== "ready" || showFirstCheckIntro) ? (
         <NoDataBanner
           canCreateKeyword={canCreateKeyword}
           canManageProviders={canManageProviders}

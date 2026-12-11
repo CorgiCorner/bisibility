@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Exécutions",
+      "runsSections": "Sections des exécutions",
+      "schedules": "Planifications"
+    },
+    "filters": {
+      "active": "Actif",
+      "all": "Tout",
+      "allSources": "Toutes les sources",
+      "allStatuses": "Tous les statuts",
+      "finished": "Terminé",
+      "needsAttention": "À examiner",
+      "rankChecks": "Vérifications de positionnement",
+      "runSource": "Source de l’exécution",
+      "runStatus": "Statut de l’exécution",
+      "searchConsole": "Search Console",
+      "source": "Source :",
+      "status": "Statut :",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Consulte l’historique des exécutions ou choisis un autre statut pour afficher les tâches terminées.",
+      "activeTitle": "Aucune exécution en cours",
+      "clearFilters": "Effacer les filtres",
+      "filteredDescription": "Modifie ou efface les filtres pour voir d’autres exécutions.",
+      "filteredTitle": "Aucune exécution correspondante",
+      "historyDescription": "Les vérifications de positionnement, les exécutions Prompt Tracker et les imports Search Console apparaîtront ici.",
+      "historyTitle": "Aucune exécution pour le moment",
+      "loadError": "Les exécutions n’ont pas pu être chargées",
+      "manageSchedules": "Gérer les planifications",
+      "nextPage": "Page suivante",
+      "openSearchConsole": "Ouvrir Search Console",
+      "plannedDescription": "Les vérifications de positionnement planifiées apparaissent ici avant de démarrer.",
+      "plannedSearchConsoleDescription": "Les imports Search Console n’ont pas de planification.",
+      "plannedSearchConsoleTitle": "Aucune exécution Search Console à venir",
+      "plannedTitle": "Aucune exécution à venir",
+      "returnToFirstPage": "Revenir à la première page",
+      "runCount": "{count, plural, one {# exécution} many {# exécutions} other {# exécutions}}",
+      "runs": "Exécutions",
+      "searchConsoleDescription": "Importe les données Search Console pour conserver ici l’historique de ses exécutions.",
+      "searchConsoleTitle": "Aucune exécution Search Console pour le moment",
+      "staleDescription": "Le curseur ne correspond plus à ces filtres. Reviens à la première page pour continuer.",
+      "staleTitle": "Cette page « Exécutions » n’est plus à jour",
+      "tryAgainDescription": "Réessaie. Si le problème persiste, reviens à la première page.",
+      "upcomingRuns": "Exécutions à venir",
+      "viewHistory": "Voir l’historique des exécutions"
+    },
+    "table": {
+      "actions": "Actions",
+      "actual": "réel",
+      "cost": "Coût",
+      "finalizedDays": "Jours finalisés",
+      "notAvailable": "Non disponible",
+      "notStarted": "Non démarré",
+      "operation": "Tâche",
+      "plannedUpdateFailed": "L’exécution planifiée n’a pas pu être mise à jour. Réessaie.",
+      "progress": "Progression",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Exécutions du projet",
+      "rankCheck": "Vérification de positionnement",
+      "rankCheckApi": "Vérification de positionnement via l’API",
+      "rankCheckManual": "Vérification de positionnement manuelle",
+      "rankCheckRetry": "Relance de vérification de positionnement",
+      "rankCheckScheduled": "Vérification de positionnement planifiée",
+      "scope": "Périmètre",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Import Search Console",
+      "started": "Démarré",
+      "status": "Statut",
+      "statusLegend": "Signification des statuts",
+      "submitted": "Soumis",
+      "targets": "Cibles",
+      "type": "Type",
+      "unit": "Unité",
+      "updatingPlannedRun": "Mise à jour de l’exécution planifiée",
+      "keywordCount": "{count, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}}",
+      "reviewIssue": "Examiner le problème",
+      "reviewUsage": "Examiner le budget et l’utilisation",
+      "usageUnconfirmed": "Utilisation à confirmer",
+      "connectProvider": "Connecter un fournisseur compatible",
+      "providerUnavailable": "Fournisseur indisponible",
+      "workerUnavailable": "Processus d’arrière-plan indisponible",
+      "marketPaused": "Le marché est en pause",
+      "noActiveKeywords": "Aucun mot-clé actif",
+      "reviewBlocker": "Examiner ce qui bloque cette exécution",
+      "targetProgress": "{completed, number} / {total, plural, one {# cible} many {# cibles} other {# cibles}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# jour finalisé} many {# jours finalisés} other {# jours finalisés}}",
+      "aiTrackingRun": "Mesure Prompt Tracker",
+      "sampleCount": "Échantillons : {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# échantillon} many {# échantillons} other {# échantillons}}",
+      "costUnknown": "Coût non confirmé",
+      "knownCost": "Coût connu {cost} + non confirmé",
+      "actualCost": "Coût {cost}",
+      "planRequired": "Bloqué : offre requise",
+      "verifyProvider": "Bloqué : vérifier le fournisseur",
+      "blockReason": "Bloqué : {reason}"
+    },
+    "actions": {
+      "actionsFor": "Actions pour {title}",
+      "deleteRun": "Supprimer l’exécution",
+      "plannedUpdateFailed": "L’exécution planifiée n’a pas pu être mise à jour. Réessaie.",
+      "runNow": "Lancer maintenant",
+      "skipOnce": "Ignorer une fois",
+      "viewDetails": "Voir les détails"
+    },
+    "timeline": {
+      "all": "Tout",
+      "active": "En cours",
+      "upcoming": "En attente de démarrage",
+      "history": "Historique",
+      "sections": "Chronologie des exécutions",
+      "activeHint": "Démarrées en premier",
+      "upcomingHint": "Les plus proches d’abord.",
+      "historyHint": "Les plus récemment terminées d’abord",
+      "noActiveKeywords": "Aucun mot-clé actif",
+      "when": "Quand",
+      "finishedAt": "Terminé",
+      "plannedFor": "Prévu pour",
+      "retryFrom": "Nouvelle tentative à partir de",
+      "readyFrom": "Prêt à partir de",
+      "parallelWorkers": "Les processus d’arrière-plan peuvent s’exécuter en parallèle.",
+      "oldestFirst": "Plus anciennes d’abord",
+      "newestFirst": "Plus récentes d’abord",
+      "waiting": "En attente de démarrage",
+      "waitingHint": "Exécutions en attente. Les dates sont affichées telles qu’enregistrées.",
+      "due": "Heure de démarrage dépassée",
+      "dueHint": "Tâches en attente dont l’heure de démarrage ou de relance enregistrée est dépassée.",
+      "later": "Planifié plus tard",
+      "laterHint": "En attente d’une heure planifiée à venir.",
+      "pastFailuresHint": "Exécutions passées qui se sont terminées avec un problème. Il ne s’agit pas d’exécutions actuellement en attente.",
+      "attention": "À examiner",
+      "pastScheduled": "Après l’heure planifiée",
+      "pastScheduledDays": "Non démarré · {count, plural, one {# jour après l’heure planifiée} many {# jours après l’heure planifiée} other {# jours après l’heure planifiée}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planifié",
+        "description": "La mesure IA est en attente de démarrage."
+      },
+      "running": {
+        "label": "En cours",
+        "description": "Les échantillons de la mesure IA sont en cours de traitement."
+      },
+      "completed": {
+        "label": "Terminé",
+        "description": "La mesure IA est terminée."
+      },
+      "partial": {
+        "label": "Partiel",
+        "description": "Seule une partie de la mesure IA s’est terminée correctement."
+      },
+      "blocked": {
+        "label": "Bloqué",
+        "description": "La mesure IA n’a pas pu continuer."
+      },
+      "failed": {
+        "label": "Échec",
+        "description": "La mesure IA a échoué."
+      },
+      "cancelled": {
+        "label": "Annulé",
+        "description": "La mesure IA a été annulée."
+      },
+      "skipped": {
+        "label": "Ignoré",
+        "description": "La mesure IA a été ignorée. Examine le motif."
+      },
+      "cost_limit_exceeded": {
+        "label": "Plafond de coût dépassé",
+        "description": "La mesure IA a été ignorée, car son plafond de coût était dépassé."
+      },
+      "status_unavailable": {
+        "label": "Statut indisponible",
+        "description": "L’état de la mesure IA n’a pas pu être identifié."
+      }
+    },
+    "aiResults": {
+      "title": "Résultats Prompt Tracker",
+      "back": "Retour aux exécutions",
+      "next": "Échantillons suivants",
+      "empty": "Aucun échantillon n’a été conservé pour cette exécution.",
+      "answer": "Réponse conservée",
+      "citations": "Pages citées",
+      "observed": "Date d’observation",
+      "model": "Modèle",
+      "measurement": "Mesure",
+      "measurements": {
+        "answer_present": "Réponse disponible",
+        "aio_not_present": "AI Overview absent",
+        "partial": "Résultat partiel",
+        "unavailable": "Indisponible",
+        "failed": "Échec",
+        "unknown": "Inconnu"
+      }
+    },
+    "summary": {
+      "title": "Résumé de la vérification",
+      "withdrawn": "Ce résumé a été retiré.",
+      "down": "Baisse",
+      "up": "Hausse",
+      "failed": "Échec",
+      "under_review": "En cours d’examen",
+      "quiet": "Inchangé / nouveau",
+      "unavailable": "Vérification indisponible",
+      "openRuns": "Ouvrir sur la page des exécutions",
+      "thresholds": "Top {topN} ; mouvement de {positionMove}+ positions",
+      "version": "Version {version} du résumé",
+      "keyword": "Mot-clé",
+      "market": "Marché",
+      "positions": "Précédente → actuelle",
+      "incident": "{count, plural, one {# incident lié} many {# incidents liés} other {# incidents liés}}",
+      "run": "Exécution {run}",
+      "classification": "Classification à la lecture : {classification}",
+      "noResult": "Aucun résultat"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Resurss",
+    "projects": "projekti",
+    "scheduledKeywords": "atslēgvārdi grafikā",
+    "scheduleFrequencies": "grafika biežums",
+    "trackedPrompts": "izsekotie prompti",
+    "promptSchedules": "promptu grafika biežums",
+    "competitorsPerProject": "konkurenti projektā",
+    "alertRulesAndWebhooks": "brīdinājuma noteikumi un webhook",
+    "usage": "Izmantots {used} no {limit}. Pieprasīts: {requested}.",
+    "crawlPagesPerCrawl": "lapas vienā pārmeklēšanā",
+    "concurrentCrawls": "vienlaicīgas pārmeklēšanas",
+    "teamMembers": "komandas locekļi"
+  }
+}

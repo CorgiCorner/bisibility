@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Seçilenleri etiketle",
+      "choose": "Etiket",
+      "check": "Core Web Vitals’ı kontrol edin",
+      "clear": "Temizle",
+      "remove": "Etiketi kaldır",
+      "selected": "{count, plural, one {# seçildi} other {# seçildi}}"
+    },
+    "byTag": {
+      "addToPages": "Sayfalara ekle",
+      "cancel": "İptal",
+      "columns": {
+        "actions": "İşlemler",
+        "existing": "Mevcut",
+        "keywords": "Anahtar kelimeler",
+        "new": "Yeni",
+        "removed": "Kaldırılan",
+        "pages": "Sayfalar",
+        "rule": "Kural",
+        "tag": "Etiket",
+        "type": "Tür"
+      },
+      "edit": "Kuralı düzenle",
+      "empty": "Sayfalarda henüz etiket yok.",
+      "hide": "Gizle",
+      "keywordOnly": "{count, plural, one {# etiket daha yalnızca anahtar kelimelerde kullanılıyor: {names}} other {# etiket daha yalnızca anahtar kelimelerde kullanılıyor: {names}}}",
+      "kind": {
+        "manual": "Elle",
+        "path_pattern": "Yol kalıbı",
+        "sitemap": "Site haritası",
+        "url_list": "URL listesi"
+      },
+      "lead": "Tüm proje için tek etiket kümesi: aynı etiket hem sayfalarda hem de anahtar kelimelerde kullanılabilir.",
+      "manage": "Etiketleri “Ayarlar” bölümünde yönetin",
+      "remove": "Sayfalardan kaldır",
+      "removeBody": "Etiket anahtar kelimelerde kalır. Sayfa bağlantıları ve sayfa kuralı kaldırılır.",
+      "removeConfirm": "Sayfalardan kaldır",
+      "removeTitle": "{name} etiketini sayfalardan kaldır",
+      "ruleHand": "elle eklendi",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL}}",
+      "show": "Göster",
+      "tableLabel": "Sayfalardaki etiketler"
+    },
+    "columns": {
+      "aiCitations": "AI atıfları",
+      "clicks": "Tıklamalar",
+      "conversions": "Dön.",
+      "conversionsConnect": "Analitiği bağlayın",
+      "conversionsEmpty": "Bu dönemde bu sayfa için dönüşüm yok.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Göst.",
+      "index": "Dizin",
+      "keywords": "Anahtar kelimeler",
+      "openUrl": "{path} yolunu aç",
+      "page": "Sayfa",
+      "position": "Poz.",
+      "sessions": "Oturumlar",
+      "sitemap": "Site haritası",
+      "status": "Durum",
+      "tags": "Etiketler",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Not ekle",
+      "annotationLabel": "Değişiklik anı",
+      "annotationOption": "Not · {date} · {title}",
+      "caveat": "Bu bir yön gösterir, kanıt değildir. Google güncellemeleri gibi başka olaylar her iki grubu da etkiler. G işaretlerine bakın.",
+      "changed": "Değişen",
+      "chartLabel": "Endeksli değişim",
+      "chooseAnnotation": "Bir not seçin",
+      "dayOf": "28 günün {day, number}. günü. Değişiklikten {day, plural, one {bir gün öncesine} other {# gün öncesine}} kıyasla {metric} için yüzde değişim.",
+      "differenceLabel": "Fark",
+      "emptyAnnotations": "Henüz not yok.",
+      "emptyAnnotationsAction": "Not ekle",
+      "emptyOverlap": "Bu etiketler aynı sayfaları kapsıyor, bu yüzden değişmeyen bir grup yok.",
+      "emptyTags": "Henüz sayfa etiketi yok.",
+      "emptyTagsAction": "Sayfaları etiketle",
+      "finished": "Tamamlandı",
+      "forecastLabel": "Şu ana kadar beklenen",
+      "forecastUnavailable": "Bu sürümde tahmin kullanılamıyor",
+      "groupDetail": "{count, plural, one {# sayfa} other {# sayfa}}, öncesine kıyasla {metric}",
+      "madeToday": "Değişiklik bugün yapıldı. Sonuçlar yarın başlar.",
+      "metric": {
+        "clicks": "Tıklamalar",
+        "impressions": "Gösterimler",
+        "sessions": "Oturumlar"
+      },
+      "metricLabel": "Metrik",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "İzleniyor",
+      "notEnough": "Yeterli veri yok",
+      "notEnoughClicks": "Tıklamalar için yeterli veri yok, gösterimleri deneyin",
+      "overlap": "{count, plural, one {# sayfa her iki etikette de var ve her iki gruptan da çıkarıldı.} other {# sayfa her iki etikette de var ve her iki gruptan da çıkarıldı.}}",
+      "percent": "{direction, select, positive {+%{percent, number}} negative {%{percent, number}} other {%0}}",
+      "points": "{direction, select, positive {+{points, number} puan, değişmeyen sayfalara göre} negative {{points, number} puan, değişmeyen sayfalara göre} other {0 puan, değişmeyen sayfalara göre}}",
+      "seriesChanged": "Değişen sayfalar",
+      "seriesUnchanged": "Değişmeyen sayfalar",
+      "source": {
+        "analytics": "birincil analitik",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Etiket: {name} · {pages, plural, one {# sayfa} other {# sayfa}}",
+      "unchanged": "Değişmeyen",
+      "unconnected": "Bu metriği kullanmak için {source} bağlayın",
+      "waiting": "Bekleniyor"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# sayfa} other {# sayfa}} kontrol edildi.",
+      "error": {
+        "invalid_key": "PageSpeed Insights API anahtarı reddedildi.",
+        "no_sample": "Bu projeye ait sayfaları seçin.",
+        "not_connected": "Kontrolden önce PageSpeed Insights’ı bağlayın.",
+        "quota": "PageSpeed Insights kotası doldu. Daha sonra yeniden deneyin."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "İyileştirme gerekli",
+      "none": "-",
+      "pass": "Geçti",
+      "poor": "Zayıf",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Gerçek kullanıcılardan saha verisi",
+        "lab": "Laboratuvar tahmini",
+        "origin": "Kaynak düzeyinde saha verisi"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Sonradan eklenen sayfalar otomatik olarak dahil edilir",
+      "cancel": "İptal",
+      "errors": {
+        "exclude_invalid": "/ ile başlayan bir hariç tutma kalıbı girin.",
+        "invalid_url": "Bu siteye ait bir yol veya URL girin.",
+        "must_start_with_slash": "Kalıp / ile başlamalıdır.",
+        "required": "Bir kalıp girin.",
+        "sitemap_required": "Bir site haritası seçin.",
+        "tag_required": "Bir etiket adı girin.",
+        "too_long": "Bu kalıp çok uzun.",
+        "too_many_urls": "Bir kural en fazla 2.000 URL listeleyebilir.",
+        "too_many_wildcards": "Bir kalıp en fazla 16 joker karakter kullanabilir."
+      },
+      "exclude": "Hariç tut",
+      "excludeAdd": "Ekle",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "{pattern} kalıbını kaldır",
+      "handNote": "Sayfalarla eşleşen bir kural yok. Bu etiketi sayfalara elle ekleyin.",
+      "keywordHint": "{name} zaten {count, plural, one {# anahtar kelimede kullanılıyor} other {# anahtar kelimede kullanılıyor}}",
+      "pattern": "Kalıp",
+      "patternHint": "'{slug}' = bir yol parçası. * = herhangi bir şey.",
+      "preview": "{count, plural, one {# sayfayla eşleşir} other {# sayfayla eşleşir}}",
+      "previewFailed": "Önizleme yüklenemedi.",
+      "previewMore": "ve {count, number} tane daha",
+      "rule": "Kural",
+      "save": "Etiketi kaydet",
+      "saveFailed": "Etiket kaydedilemedi.",
+      "sitemap": "Site haritası",
+      "sitemapChoose": "Site haritası seçin",
+      "sitemapEmpty": "Henüz bilinen bir site haritası URL’si yok.",
+      "tag": "Etiket",
+      "tagHint": "Mevcut bir etiket seçin veya yenisini yazın.",
+      "tagKeywords": "Bu sayfaları hedefleyen anahtar kelimeleri de etiketleyin",
+      "titleEdit": "{name} etiketini düzenle",
+      "titleNew": "Yeni etiket",
+      "urls": "URL listesi",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Bir kaynak bir sayfanın URL’sini algıladığında o sayfa burada görünür. Bu kaynaklar buraya sayfa aktarabilir.",
+      "filtered": "Bu filtrelerle eşleşen sayfa yok.",
+      "title": "Henüz sayfa yok"
+    },
+    "existing": {
+      "allTags": "Tüm etiketler",
+      "columns": {
+        "existing": "Mevcut",
+        "existingMetric": "Mevcut {metric}",
+        "fresh": "Yeni",
+        "freshMetric": "Yeni {metric}",
+        "share": "Yeni sayfa payı",
+        "tag": "Etiket"
+      },
+      "disabled": "{source} bağlı değil",
+      "disabledConversions": "Dönüşüm grafiği için analitiği bağlayın",
+      "emptyBody": "Anlık görüntü, bir tarih ve o gün var olan URL listesidir. Metrikler kendi kaynaklarında kalır; bu yüzden herhangi bir metrik, anlık görüntü gününde var olan sayfalar ve daha sonra eklenen sayfalar olarak ayrılabilir.",
+      "emptyTitle": "Henüz sayfa anlık görüntüsü yok",
+      "metric": {
+        "ai_cites": "AI atıfları",
+        "clicks": "Tıklamalar",
+        "conversions": "Dönüşümler",
+        "option": "{metric} · {source}",
+        "sessions": "Oturumlar"
+      },
+      "metricLabel": "Metrik",
+      "noSource": "Anlık görüntü gününde var olan sayfaları sonradan eklenenlerle karşılaştırmak için Search Console’u, analitiği veya AI Visibility’yi bağlayın.",
+      "rolling": "Oturumlar günlük toplamı değil, son 28 günlük kayan pencereyi kullanır.",
+      "series": {
+        "existing": "Mevcut sayfalar",
+        "fresh": "Yeni sayfalar",
+        "removed": "Kaldırılan sayfalar"
+      },
+      "share": "%{share, number}",
+      "span": {
+        "28": "Son 28 gün",
+        "since": "Anlık görüntüden beri"
+      },
+      "spanLabel": "Dönem",
+      "summaryExisting": "Mevcut sayfalar {total, number} · {snapshot, plural, one {# sayfadan} other {# sayfadan}} {pages, number} tanesi",
+      "summaryFresh": "Yeni sayfalar {total, number} · anlık görüntüden sonra eklenen {pages, plural, one {# sayfa} other {# sayfa}}",
+      "summaryRemoved": "Kaldırılan {total, number} · site haritasından çıkan {pages, plural, one {# sayfa} other {# sayfa}}",
+      "tableLabel": "Etikete göre mevcut ve yeni sayfalar",
+      "title": "Anlık görüntüden beri toplam {metric}"
+    },
+    "filters": {
+      "any": "Tümü",
+      "clear": "Filtreleri temizle",
+      "index": "Dizin",
+      "label": "Filtreler",
+      "sitemap": "Site haritası",
+      "source": "Kaynak",
+      "title": "Filtreler",
+      "coverage": "Kapsam durumu",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Kontrol edilmedi",
+        "needs_work": "İyileştirme gerekli",
+        "pass": "Geçti",
+        "poor": "Zayıf"
+      },
+      "clearCoverage": "Kapsam durumunu temizle {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Dizinde",
+      "inspection_failed": "Denetim başarısız",
+      "not_checked": "Kontrol edilmedi",
+      "not_indexed": "Dizinde değil"
+    },
+    "columnNotConnected": "{source} bağlı değil",
+    "keywordsLink": "{path} için anahtar kelimeler",
+    "loadFailed": "Sayfa listesi yüklenemedi.",
+    "missing": "Bu sayfa için {source} verisi yok.",
+    "paste": {
+      "added": "{count, plural, one {# eklendi} other {# eklendi}}",
+      "cancel": "İptal",
+      "description": "Satır başına bir URL veya yol, en fazla 500 satır.",
+      "existing": "{count, plural, one {# zaten listede} other {# zaten listede}}",
+      "label": "URL’ler",
+      "line": "Satır {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Reddedilen satırlar",
+      "submit": "Sayfa ekle",
+      "title": "URL yapıştır"
+    },
+    "plausibleWindow": "Plausible, 28 günlük kayan bir pencere tutar.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Bu URL başka bir sitede.",
+      "invalid": "Bu siteye ait bir URL veya yol girin.",
+      "missingDomain": "Bu projenin site domain’i yok.",
+      "tooMany": "Tek bir güncellemede en fazla 50.000 URL eklenebilir.",
+      "tooManyLines": "En fazla 500 satır yapıştırın."
+    },
+    "refresh": {
+      "done": "Sayfalar yenilendi ({count, number}).",
+      "failed": "Sayfalar yenilenemedi."
+    },
+    "search": {
+      "label": "Yola göre ara",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Tümü",
+      "inSnapshot": "Anlık görüntüde",
+      "listed": "Site haritasında",
+      "new": "Yeni",
+      "notListed": "Site haritasında değil",
+      "removed": "Kaldırılan"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# sayfa} other {# sayfa}}",
+      "bannerRegistry": "Bu projede site haritası yoktu, bu yüzden anlık görüntü sayfa kaydındaki her sayfayı listeler. Metrikler kopyalanmaz. Her kaynak kendi günlük geçmişini tutar.",
+      "bannerSitemap": "Metrikler kopyalanmaz. Her kaynak kendi günlük geçmişini tutar; bu yüzden herhangi bir metrik, bu gün var olan sayfalar ve daha sonra eklenen sayfalar olarak ayrılabilir.",
+      "bannerTitle": "{label} anlık görüntüsü · {date}",
+      "button": "Sayfa anlık görüntüsünü kaydet",
+      "cancel": "İptal",
+      "confirmBody": "Yeni anlık görüntü karşılaştırma referansı olur. Mevcut olan silinmez, arşivlenir.",
+      "confirmTitle": "Yeni bir sayfa anlık görüntüsü kaydedilsin mi?",
+      "dateLabel": "Referans {date}",
+      "failed": "Anlık görüntü kaydedilemedi.",
+      "openAnnotations": "“Notlar” bölümünde aç",
+      "replace": "Yeni anlık görüntüyü kaydet",
+      "taken": "Sayfa anlık görüntüsü kaydedildi ({count, plural, one {# sayfa} other {# sayfa}}).",
+      "results": "Bu anlık görüntüden sonraki sonuçları görün"
+    },
+    "status": {
+      "gone": "Artık yok · {day, number}. gün",
+      "in_snapshot": "Anlık görüntüde",
+      "new": "Yeni · {day, number}. gün",
+      "redirected": "Yönlendirildi · {day, number}. gün",
+      "removed": "Kaldırıldı · {day, number}. gün"
+    },
+    "sitemapState": {
+      "listed": "Listede",
+      "notListed": "Listede değil",
+      "notChecked": "Site haritası kontrol edilmedi",
+      "notCheckedCell": "Kontrol edilmedi",
+      "notCheckedHint": "Proje site haritası, site haritası izleyicisi tarafından okunduktan sonra kullanılabilir.",
+      "lastRead": "Son başarılı okuma: {date} UTC",
+      "freshnessHint": "Listelenme durumu son 48 saatteki başarılı okumaları kullanır. Bir site haritası okumasından sonra ilk kez görülen sayfalar, tüm site haritaları yeniden okunana kadar “Kontrol edilmedi” durumunda kalır.",
+      "absenceNotChecked": "Site haritasında değil: kontrol edilmedi"
+    },
+    "sourceKind": {
+      "ai_citation": "AI atıfları",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analitik",
+      "analyticsConversions": "Analitik / Dönüşümler",
+      "manual": "Manuel",
+      "page_indexing": "Dizin",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Site haritası"
+    },
+    "sourcesLine": {
+      "add": "Kaynak ekle",
+      "connect": "Bağla",
+      "hint": "Oturumlar ve Dön. için birincil kaynak. Değiştirmek için tıklayın.",
+      "label": "Sütun kaynağı",
+      "paste": "URL yapıştır",
+      "refresh": "Şimdi yenile",
+      "refreshing": "Yenileniyor",
+      "state": {
+        "beta": "Beta",
+        "connected": "Bağlı",
+        "not_connected": "Bağlı değil"
+      }
+    },
+    "tableLabel": "Proje sayfaları",
+    "tabs": {
+      "all": "Tüm sayfalar",
+      "byTag": "Etikete göre",
+      "compare": "Karşılaştır",
+      "existingVsNew": "Mevcut ve yeni",
+      "navigation": "Sayfa görünümleri"
+    },
+    "tags": {
+      "all": "Tüm etiketler",
+      "new": "Yeni etiket"
+    },
+    "export": {
+      "csv": "CSV dışa aktar",
+      "hint": "Eşleşen tüm satırları (en fazla 5.000 satır) ve görünür sütunları dışa aktarır. Etiketler boşluklu dikey çizgi ( | ) ile ayrılır.",
+      "empty": "Dışa aktarılacak eşleşen sayfa yok.",
+      "tooLarge": "Bu görünümde {count, number} sayfadan fazla kayıt var. Aramayı veya filtreleri daraltıp yeniden dışa aktarın. Dosya indirilmedi.",
+      "failed": "Sayfalar dışa aktarılamadı. Yeniden deneyin."
+    }
+  }
+}

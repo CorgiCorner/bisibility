@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI aģenti",
+      "description": "Izvēlieties rīku, nokopējiet vienu komandu un ielīmējiet to terminālī. Tā arī ir visa iestatīšana.",
+      "copyCommand": "Kopēt {agent} komandu",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Pēc tam izpildiet /mcp programmā Claude Code, lai pierakstītos."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex pierakstās, izmantojot to pašu OAuth plūsmu."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "redaktors",
+        "note": "Iestatījumi, MCP, pēc tam ielīmējiet mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Lietotne",
+        "note": "Atveriet ChatGPT Plugins, atlasiet + un pēc tam Add custom MCP server. Izmantojiet MCP URL un OAuth.",
+        "caveat": "Pieeja atkarīga no Jūsu darbtelpas politikas. Šis bisibility savienojums pieprasa piekļuvi tikai lasīšanai."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asistents",
+        "note": "Ielīmējiet to Grok Bot tērzēšanā, apstipriniet pielāgota MCP servera pievienošanu un pierakstieties no savienošanas kartītes. bisibility piekrišanas ekrānā kā klients var parādīties Cursor ar norādi, ka tas reģistrēts automātiski; Grok Bot gadījumā tā ir paredzēta rīcība.",
+        "caveat": "Maksas darbības, piemēram, pozīciju pārbaudes un atpakaļsaišu analīze, ir rakstīšanas rīki, un par tām tiek iekasēta maksa no projekta maksājumu avota. Pirms to palaišanas palūdziet botam apstiprināt izmaksas."
+      },
+      "claude-desktop": {
+        "label": "Claude (tīmeklis un dators)",
+        "hint": "konektors",
+        "note": "Customize, Connectors, Add custom connector, ielīmējiet URL un pēc tam apstipriniet pierakstīšanos.",
+        "caveat": "Claude padara pieejamus visus rīkus. Pirmo reizi tas vaicā pirms katra rakstīšanas rīka; Allow always izmantojiet tikai tiem rīkiem, kuriem ļaujat darboties bez uzraudzības. Režīmā Research rīki tiek izpildīti bez vaicāšanas, tāpēc tur atspējojiet rakstīšanas rīkus."
+      },
+      "other": {
+        "label": "Jebkurš MCP klients",
+        "hint": "manuāli",
+        "note": "Streamable HTTP ar OAuth pierakstīšanos. URL atslēga netiek iekļauta."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP galapunkts",
+      "description": "Izmantojat rīku, kura nav sarakstā? Ielīmējiet šo adresi tajā un pierakstieties ar savu bisibility kontu.",
+      "copy": "Kopēt MCP URL",
+      "selfHosted": "Pašizvietošana? Tā vietā izmantojiet savu adresi: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} no {total} rīkiem ir atzīmēti kā tikai lasāmi. Klienti un apstiprinātie tvērumi var ierobežot rīku pieejamību. Maksas darbības, piemēram, pozīciju pārbaudes un atpakaļsaišu analīze, ir rakstīšanas rīki. Saglabātās atskaites un izmaksu novērtējumi ir tikai lasāmi."
+    },
+    "apiKey": {
+      "heading": "API atslēga",
+      "scope": "tvērums: {scope}",
+      "scopeRead": "Tikai lasīšana",
+      "scopeWrite": "Lasīšana un rakstīšana",
+      "scopeAdmin": "Pilna piekļuve",
+      "description": "Izmantojiet šo atslēgu, kad kaut kas jāpalaiž bez Jums, piemēram, nakts skripts.{created, select, none {} other { {created}.}}",
+      "created": "Izveidota {date}",
+      "manage": "Pārvaldīt sadaļas „Iestatījumi“ apakšsadaļā „Izstrādātāji“",
+      "none": "Vēl nav API atslēgas. Projekta administratori var to izveidot sadaļā „Iestatījumi → Izstrādātāji“.",
+      "copyCurl": "Kopēt curl piemēru"
+    },
+    "skills": {
+      "heading": "Prasmes",
+      "planned": "plānots",
+      "description": "Instalē visas Bisibility prasmes lietotnēm Claude Code, Codex, Cursor un citiem Agent Skills klientiem.",
+      "footer": "Nokopējiet vienas prasmes komandu vai lejupielādējiet arhīvu tur, kur tas ir norādīts.",
+      "copyCommand": "Kopēt instalēšanas komandu",
+      "copySkill": "Kopēt {skill} instalēšanas komandu",
+      "archiveDownload": "Lejupielādēt arhīvu",
+      "keyword-import": "Masveida pievienošana, dedublēšana",
+      "provider-setup": "Savienot, pārbaudīt atslēgas",
+      "weekly-report": "Izmaiņu apkopojums",
+      "keyword-clustering": "Grupēšana pēc nodoma",
+      "seo-audit": "Prioritizēti SEO labojumi",
+      "availableCount": "{count, plural, one {# pieejama} zero {# pieejamas} other {# pieejamas}}",
+      "domain-onboarding": "Pirmā domēna iestatīšana",
+      "bisibility": "Atrast piemērotāko prasmi",
+      "ai-visibility-audit": "Pārbaudīt zīmola redzamību",
+      "keyword-opportunity-research": "Atrast atslēgvārdu iespējas",
+      "rank-tracking-report": "Pārskatīt pozīciju izmaiņas",
+      "alert-triage": "Izpētīt pozīciju brīdinājumus",
+      "backlink-profile-analysis": "Novērtēt atpakaļsaišu kvalitāti",
+      "team-api-governance": "Pārvaldīt komandas API piekļuvi",
+      "self-host-health": "Pārbaudīt instances stāvokli",
+      "competitor-analysis": "Salīdzināt konkurentu sniegumu",
+      "competitive-landscape": "Kartēt konkurenci",
+      "ai-prompt-research": "Izvēlēties izsekojamos jautājumus",
+      "local-seo": "Izpētīt lokālo karšu redzamību",
+      "project-setup": "Saglabāt projekta kontekstu un izsekošanas iestatījumus",
+      "seo-coach": "Izvēlēties nākamo SEO prasmi",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI redzamība",
+        "setup-admin": "Iestatīšana un pārvaldība"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopēt ikonas URL",
+      "description": "Izmantojiet šo ikonu, pievienojot bisibility kā pielāgotu MCP lietotni.",
+      "download": "Lejupielādēt PNG",
+      "heading": "MCP lietotnes ikona",
+      "imageAlt": "bisibility lietotnes ikona",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, zero {# baitu} one {# baits} other {# baiti}}) · mazāk par 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopēt ChatGPT MCP URL",
+        "description": "Izveidojiet spraudni, izmantojot tālāk norādīto MCP URL, atlasiet OAuth un pierakstieties platformā bisibility. Instalējiet izveidoto spraudni.",
+        "title": "2. Pievienojiet bisibility"
+      },
+      "description": "Savienojiet bisibility ar ChatGPT.",
+      "developerMode": {
+        "description": "Atveriet ChatGPT Plugins. Jūsu darbtelpai jāatļauj pielāgoti MCP serveri.",
+        "title": "1. Atveriet Plugins"
+      },
+      "dismiss": "Aizvērt norādījumus darba sākšanai",
+      "firstChat": {
+        "description": "Jaunā tērzēšanā ierakstiet @ un atlasiet bisibility. Pamēģiniet: „{prompt}“",
+        "prompt": {
+          "withChecks": "Kuri atslēgvārdi šonedēļ zaudēja pozīcijas?",
+          "withoutChecks": "Kādus projektus un atslēgvārdus varu skatīt?"
+        },
+        "title": "3. Sāciet sarunu"
+      },
+      "guideLink": "ChatGPT iestatīšanas rokasgrāmata",
+      "heading": "Kā sākt",
+      "note": "Iespējams, Jūsu darbtelpas administratoram būs jāatļauj pielāgoti MCP serveri.",
+      "show": "Rādīt norādījumus darba sākšanai",
+      "clientSwitcher": "AI asistents",
+      "accessTitle": "Piekļuve tikai lasīšanai",
+      "accessDescription": "Šis ChatGPT savienojums var lasīt projektu un pozīciju datus. Tas nevar mainīt vai dzēst projektus, pārvaldīt komandas locekļus vai izveidot API atslēgas.",
+      "claude": {
+        "description": "Savienojiet bisibility ar Claude.",
+        "accessTitle": "Piekļuve lasīšanai un rakstīšanai",
+        "accessDescription": "Claude var lasīt datus un izmantot pieejamos rakstīšanas rīkus, ievērojot Jūsu apstiprinātos tvērumus un esošās projekta atļaujas.",
+        "developerMode": {
+          "title": "1. Atveriet konektorus",
+          "description": "Programmā Claude atveriet Settings → Connectors un atlasiet Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Pievienojiet bisibility",
+          "description": "Piešķiriet tam nosaukumu bisibility un ielīmējiet tālāk norādīto MCP URL. Pievienojiet konektoru, pēc tam atlasiet „Connect“ un pierakstieties platformā bisibility, lai pārskatītu piekļuvi.",
+          "copyMcpUrl": "Kopēt Claude MCP URL"
+        },
+        "firstChat": {
+          "description": "Jaunā tērzēšanā atveriet izvēlni +, izvēlieties Connectors un iespējojiet bisibility. Pamēģiniet: „{prompt}“"
+        },
+        "note": "Iespējams, Jūsu darbtelpas administratoram būs jāpievieno vai jāiespējo pielāgoti konektori.",
+        "guideLink": "Claude iestatīšanas rokasgrāmata"
+      }
+    }
+  }
+}

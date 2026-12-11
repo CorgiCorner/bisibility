@@ -2,7 +2,7 @@
   "projectSettingsNotifications": {
     "channels": {
       "title": "Kanały",
-      "description": "Dokąd trafia alert po wywołaniu. Warunki alertów ustawiasz w sekcji Alerty.",
+      "description": "Dokąd trafia alert po wywołaniu. Warunki alertów ustawiasz w sekcji „Alerty”.",
       "eventsAndChannels": "Zdarzenia i kanały",
       "event": "Zdarzenie",
       "inApp": "W aplikacji",
@@ -13,12 +13,12 @@
       "invite": "Zaproszenie",
       "weeklyReport": "Raport tygodniowy",
       "unavailable": "{label} – niedostępne",
-      "unavailableHelp": "Kreska oznacza, że dany kanał nie istnieje dla tego zdarzenia – raport tygodniowy to e-mail wysyłany tylko raz w tygodniu. Wiadomości z zaproszeniami są transakcyjne i trafiają do zapraszanej osoby; te preferencje ich nie kontrolują.",
+      "unavailableHelp": "Kreska oznacza, że dany kanał nie jest dostępny dla tego zdarzenia – raport tygodniowy to e-mail wysyłany tylko raz w tygodniu. Wiadomości z zaproszeniami są transakcyjne i trafiają do zapraszanej osoby; te ustawienia nie mają na nie wpływu.",
       "saveError": "Nie udało się potwierdzić zapisu. Pokazujemy zapisane preferencje.",
       "providerIncident": "Incydenty dostawcy"
     },
     "delivery": {
-      "title": "Adres dostarczania",
+      "title": "Adres e-mail do powiadomień",
       "description": "Adres, na który trafiają e-maile z powiadomieniami.",
       "manageEmail": "Zarządzaj adresem",
       "deliveredTo": "Powiadomienia są dostarczane na adres <address>{email}</address>."
@@ -31,11 +31,11 @@
         "none": "Brak"
       },
       "descriptions": {
-        "all": "Podsumowania ręczne i każde okno zaplanowanych sprawdzeń.",
+        "all": "Podsumowania ręczne i każdy okres zaplanowanych sprawdzeń.",
         "important": "Podsumowania ręczne, istotne zmiany i błędy.",
         "none": "Bez podsumowań sprawdzeń. Incydenty mają osobny przełącznik."
       },
-      "checkNotificationTopN": "Wejście lub wyjście z top N",
+      "checkNotificationTopN": "Wejście do top N lub wyjście z top N",
       "checkNotificationPositionMove": "Minimalna zmiana pozycji",
       "thresholdError": "Podaj liczbę całkowitą od 1 do 100.",
       "significantChange": "Istotna zmiana",

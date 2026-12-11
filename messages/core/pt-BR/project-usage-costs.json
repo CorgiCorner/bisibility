@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plano, orçamentos dos provedores e quanto o SEO custa no total.",
+    "lifetimeHint": "O custo vitalício é distribuído em 36 meses. Meses parciais são calculados proporcionalmente.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Custo de SEO neste mês",
+      "seoHint": "Parte deste projeto",
+      "provider": "Operações de provedores",
+      "providerHint": "Verificações de posição, pesquisa e execuções de IA",
+      "subscriptions": "Assinaturas",
+      "subscriptionsHint": "Ferramentas recorrentes",
+      "custom": "Itens personalizados",
+      "customHint": "Itens avulsos",
+      "empty": "Nada registrado neste mês."
+    },
+    "card": {
+      "title": "Assinaturas",
+      "description": "Valores que você paga, não o preço do fornecedor.",
+      "add": "Adicionar um custo",
+      "emptyTitle": "Acompanhe quanto o SEO custa",
+      "emptyDescription": "Adicione as ferramentas que você paga, para os relatórios mostrarem o custo ao lado dos resultados. O uso dos provedores conectados é acompanhado automaticamente.",
+      "menu": "Ações para {name}",
+      "edit": "Editar",
+      "end": "Encerrar",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir este custo?",
+      "deleteBody": "Isso remove {name} dos seus custos de SEO.",
+      "cancel": "Cancelar",
+      "columns": {
+        "item": "Item",
+        "type": "Tipo",
+        "plan": "Plano",
+        "perMonth": "Custo mensal",
+        "actions": "Ações",
+        "project": "Parte deste projeto"
+      },
+      "deleteShared": "Este item também é usado por {count, plural, one {# outro projeto} many {# outros projetos} other {# outros projetos}}. Excluí-lo remove o item de todos os projetos."
+    },
+    "kinds": {
+      "seo_tool": "Ferramenta de SEO",
+      "ai": "IA",
+      "analytics": "Analytics",
+      "custom": "Personalizado"
+    },
+    "billing": {
+      "monthly": "Mensal",
+      "yearly": "Anual",
+      "lifetime": "Vitalício",
+      "one_off": "Avulso"
+    },
+    "notes": {
+      "trialUntil": "teste até {date}",
+      "discountUntil": "-{percent, number}% até {date}"
+    },
+    "drawer": {
+      "addTitle": "Adicionar custo",
+      "editTitle": "Editar custo",
+      "tool": "Ferramenta",
+      "name": "Ferramenta personalizada",
+      "suggest": "Não está na lista? Sugira",
+      "plan": "Plano",
+      "planHint": "Digite o nome de um plano ou escolha uma opção comum.",
+      "billing": "Faturamento",
+      "amount": "Valor",
+      "currency": "Moeda",
+      "priceChanges": "Teste e descontos",
+      "trialUntil": "Teste gratuito até",
+      "discount": "Desconto",
+      "percent": "Porcentagem",
+      "money": "Valor",
+      "forMonths": "Por meses",
+      "untilDate": "Até a data",
+      "months": "Meses",
+      "none": "Nenhum",
+      "partial": "Só parte deste custo pertence a este projeto",
+      "partialHint": "Só a parte selecionada conta para este projeto.",
+      "lands": "{amount} por mês fica neste projeto",
+      "landsOnce": "{amount} fica neste projeto",
+      "started": "Início",
+      "footnote": "Valor que você paga, não o preço do fornecedor",
+      "cancel": "Cancelar",
+      "submit": "Adicionar custo",
+      "save": "Salvar",
+      "then": "depois",
+      "until": "até",
+      "aMonth": "por mês",
+      "saveError": "Não foi possível salvar este custo.",
+      "errors": {
+        "amount": "Informe um valor.",
+        "name": "Informe um nome.",
+        "projects": "Inclua este projeto.",
+        "percent": "Informe uma porcentagem de 0 a 100, com até duas casas decimais.",
+        "trial": "O teste deve terminar na data de início ou depois dela.",
+        "discount": "Informe um desconto e quando ele termina.",
+        "date": "Use uma data válida.",
+        "customType": "Informe até 80 caracteres."
+      },
+      "nameHint": "Seu nome para esta ferramenta, exibido na lista de assinaturas.",
+      "description": "Acompanhe as despesas do projeto para uma visão de custos mais clara.",
+      "customType": "Tipo personalizado",
+      "customTypeHint": "Por exemplo, hospedagem, CRM ou design."
+    }
+  }
+}

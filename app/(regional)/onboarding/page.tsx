@@ -40,13 +40,12 @@ import {
   updateDefaultRankCheckSettings,
 } from "@/lib/capacity/client-actions";
 import { explicitDeploymentDataRegionLabel } from "@/lib/deployment/deployment";
-import { googleOAuthErrorKey } from "@/lib/integrations/google-oauth-copy";
 import { DEFAULT_MONTHLY_COST_CAP_CENTS } from "@/lib/metering/project-budget-bootstrap";
 import { rankCheckBudgetCapCents } from "@/lib/metering/rank-check-budget-read";
 import { MAX_ONBOARDING_WEBSITE_LENGTH } from "@/lib/onboarding/website";
 import { isGoogleOAuthConfigured } from "@/lib/providers/analytics/google-client";
 import { getPendingGoogleOAuthSetup } from "@/lib/providers/analytics/google-oauth-pending";
-import { requireReadableProject } from "@/lib/queries/_auth";
+import { getQuerySession, requireReadableProject } from "@/lib/queries/_auth";
 import {
   getOnboardingGscPropertyLabel,
   getOnboardingKeywordCount,
@@ -65,49 +64,22 @@ import { createOnboardingProject } from "./capacity-actions";
 import { initialFirstCheckCandidates } from "./initial-first-check-candidates";
 import { renderOnboardingDataSourceExtension } from "./onboarding-data-source";
 import { resolveOnboardingLocations } from "./onboarding-location-state";
+import {
+  googleOAuthErrorMessage,
+  gscCallbackSucceeded,
+  type OnboardingSearchParamValue,
+  paramValue,
+  paramValues,
+} from "./onboarding-page-params";
 import { getOnboardingProviderState } from "./onboarding-provider-state";
+import { renderQuickCreateOnboarding } from "./quick-create";
 import { updateOnboardingProject } from "./update-project";
 
 // Restore ownership matching with issue #863:
 // import { saveMatchingScope } from "./actions";
 type OnboardingPageProps = {
-  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+  searchParams?: Promise<Record<string, OnboardingSearchParamValue>>;
 };
-type SearchParamValue = string | string[] | undefined;
-function paramValue(value: SearchParamValue) {
-  return Array.isArray(value) ? value[0] : value;
-}
-function paramValues(value: SearchParamValue) {
-  return value ? (Array.isArray(value) ? value : [value]) : [];
-}
-
-function gscCallbackSucceeded(params: Record<string, string | string[] | undefined> | undefined) {
-  return paramValue(params?.google) === "connected" && paramValue(params?.provider) === "gsc";
-}
-
-function googleOAuthErrorMessage(
-  t: Awaited<ReturnType<typeof onboardingTranslator>>,
-  reason: string | null | undefined,
-) {
-  switch (googleOAuthErrorKey(reason)) {
-    case "actor_mismatch":
-      return t("onboarding.errors.google.actorMismatch");
-    case "credentials_decrypt":
-      return t("onboarding.errors.google.credentialsDecrypt");
-    case "google_denied":
-      return t("onboarding.errors.google.denied");
-    case "no_refresh_token":
-      return t("onboarding.errors.google.noRefreshToken");
-    case "state_cookie_mismatch":
-    case "state_expired":
-      return t("onboarding.errors.google.stateExpired");
-    case "store_failed":
-    case "token_exchange":
-      return t("onboarding.errors.google.storeFailed");
-    case "generic":
-      return t("onboarding.errors.google.generic");
-  }
-}
 
 async function onboardingTranslator(
   runtime?: Awaited<ReturnType<typeof resolveRegionalDocumentLocale>>,
@@ -128,6 +100,25 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
   const requestedStep = paramValue(params?.step);
   const currentStep = normalizeOnboardingStep(params?.step);
   const workspaces = await listWorkspaces();
+  const isChallenge = paramValue(params?.challenge) === "1";
+  const isExplicitWizardStep =
+    requestedStep === "2" || requestedStep === "3" || requestedStep === "4";
+
+  if (!isExplicitWizardStep) {
+    return renderQuickCreateOnboarding({
+      backLabel: t("onboarding.page.backToProjects"),
+      challenge: isChallenge,
+      dataResidencyMessage: dataRegion
+        ? t("onboarding.residency.message", { region: dataRegion })
+        : "",
+      description: t("onboarding.quickCreate.description"),
+      existingProjectCount: workspaces.length,
+      initialWebsite: websitePrefill,
+      locale: runtime.locale,
+      title: t("onboarding.quickCreate.title"),
+    });
+  }
+
   // Use a project URL directly: /app can return unfinished accounts to onboarding.
   const returnWorkspace =
     workspaces.find((workspace) => workspace.isDefault) ??
@@ -140,7 +131,11 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
   const activeProjectRef = isNewWorkspace
     ? null
     : (requestedProjectId ?? workspaces[0]?.publicId ?? null);
-  const projectScope = activeProjectRef ? await requireReadableProject(activeProjectRef) : null;
+  const [projectScope, session] = await Promise.all([
+    activeProjectRef ? requireReadableProject(activeProjectRef) : Promise.resolve(null),
+    activeProjectRef ? Promise.resolve(null) : getQuerySession().catch(() => null),
+  ]);
+  const actorId = projectScope?.actor.id ?? session?.user.id ?? null;
   const project = projectScope?.project ?? null;
   const projectId = project?.publicId ?? null;
   const googleStatus = paramValue(params?.google);
@@ -217,7 +212,7 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
     : null;
 
   // A workspace row can exist before the user names a domain. Skipping to
-  // Connect data would hide the required website field.
+  // Connect data / Verify domain would hide the required website field.
   if (project?.domain && currentStep === 1 && !requestedStep) {
     redirect(buildOnboardingStepHref(2, flowState));
   }
@@ -314,5 +309,11 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
       />
     </>,
     projectScope,
+    {
+      actorId,
+      locale: runtime.locale,
+      providerConnected: providerState.providerConnected,
+      returnPath: buildOnboardingStepHref(currentStep === 2 ? 2 : 4, flowState),
+    },
   );
 }

@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Hành động",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Thêm từ khóa",
+        "exportKeywords": "Rank Tracker: Xuất từ khóa",
+        "importCsv": "Rank Tracker: Nhập CSV",
+        "signOut": "Đăng xuất",
+        "toggleTheme": "Đổi giao diện",
+        "newProject": "New project"
+      },
+      "close": "đóng",
+      "closeAriaLabel": "Đóng bảng lệnh",
+      "dialogAriaLabel": "Bảng lệnh",
+      "groups": {
+        "keywords": "Từ khóa",
+        "markets": "Thị trường",
+        "navigate": "Điều hướng",
+        "onThisPage": "Trên trang này",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Tài khoản",
+        "downloadFile": "Tải tệp xuống",
+        "goTo": "Đi tới",
+        "keyword": "Từ khóa",
+        "market": "Thị trường",
+        "newKeyword": "Từ khóa mới",
+        "theme": "Giao diện",
+        "uploadFile": "Tải tệp lên",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} tại {market}",
+      "navigation": {
+        "docs": "Tài liệu và self-host"
+      },
+      "noMatches": "Không có kết quả khớp",
+      "open": "mở",
+      "placeholder": "Tìm từ khóa, chế độ xem và hành động...",
+      "search": "Tìm kiếm",
+      "searchTooltip": "Tìm kiếm ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Thu gọn thanh bên",
+      "expandSidebar": "Mở rộng thanh bên",
+      "badges": {
+        "experimental": "Thử nghiệm",
+        "new": "mới"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Theo dõi thứ hạng và nghiên cứu từ khóa, trang web, backlink và tình trạng trang."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "Theo dõi mức độ hiển thị thương hiệu trong câu trả lời AI."
+        },
+        "reports": {
+          "label": "Dữ liệu và báo cáo",
+          "tag": "DỮ LIỆU",
+          "tooltip": "Xem dữ liệu tìm kiếm đã kết nối và các báo cáo đã lưu."
+        },
+        "project": {
+          "label": "Dự án",
+          "tag": "DỰ ÁN",
+          "tooltip": "Cấu hình dự án và các thao tác dùng chung."
+        }
+      },
+      "items": {
+        "alerts": "Cảnh báo",
+        "backlinks": "Backlinks",
+        "competitors": "Đối thủ cạnh tranh",
+        "dashboard": "Bảng điều khiển",
+        "domainOverview": "Domain Overview",
+        "install": "Cài đặt",
+        "integrations": "Nhà cung cấp",
+        "keywordResearch": "Nghiên cứu từ khóa",
+        "markets": "Thị trường",
+        "rankTracker": "Rank Tracker",
+        "runs": "Lần chạy",
+        "schedules": "Lịch trình",
+        "usage": "Mức sử dụng",
+        "pages": "Trang",
+        "searchConsole": "Search Console",
+        "annotations": "Chú thích",
+        "settings": "Cài đặt",
+        "aiVisibility": "Mức độ hiển thị thương hiệu",
+        "promptResearch": "Nghiên cứu prompt",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Ngữ cảnh dự án",
+        "agentReports": "Báo cáo",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "tìm kiếm ai",
+          "promptTracker": "trình theo dõi prompt",
+          "promptResearch": "nghiên cứu prompt",
+          "brandVisibility": "mức độ hiển thị thương hiệu"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt playground",
+          "compareModels": "so sánh mô hình",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "báo cáo agent"
+        }
+      },
+      "menu": "Menu"
+    },
+    "notifications": {
+      "empty": "Không có thông báo",
+      "markAllRead": "Đánh dấu tất cả đã đọc",
+      "markReadError": "Không thể đánh dấu thông báo là đã đọc. Vui lòng thử lại.",
+      "title": "Thông báo",
+      "incident": {
+        "title": "Rà soát dữ liệu xác nhận từ nhà cung cấp",
+        "resolved": "Đã hoàn tất rà soát dữ liệu xác nhận từ nhà cung cấp.",
+        "noRepeat": "Chúng tôi không tự động thử lại các lần kiểm tra này.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, other {# kết quả đang xem xét}}",
+        "resultRecoveredCount": "{count, plural, other {# kết quả đã khôi phục}}",
+        "resultPartialCount": "{count, plural, other {# kết quả một phần}}",
+        "resultProviderErrorCount": "{count, plural, other {# lỗi nhà cung cấp}}",
+        "resultMissingCount": "{count, plural, other {# kết quả bị thiếu}}",
+        "costMeasuredCount": "{count, plural, other {đã đo chi phí cho # lần kiểm tra}}",
+        "costUnknownCount": "{count, plural, other {chưa rõ chi phí của # lần kiểm tra}}",
+        "costUnderReviewCount": "{count, plural, other {đang xem xét chi phí của # lần kiểm tra}}",
+        "costConflictCount": "{count, plural, other {xung đột chi phí ở # lần kiểm tra}}"
+      },
+      "summary": {
+        "manualTitle": "Tóm tắt kiểm tra thủ công",
+        "scheduledTitle": "Kiểm tra theo lịch: {window} UTC",
+        "down": "{count, plural, other {# giảm}}",
+        "up": "{count, plural, other {# tăng}}",
+        "failed": "{count, plural, other {# thất bại}}",
+        "under_review": "{count, plural, other {# đang xem xét}}",
+        "unchanged": "{count, plural, other {# không đổi}}",
+        "new": "{count, plural, other {# mới}}",
+        "linkedIncidents": "{count, plural, other {# sự cố liên kết}}",
+        "clientScheduledTitle": "Kiểm tra theo lịch: {window} ({timeZone})",
+        "viewRuns": "Xem các lần chạy",
+        "viewIncident": "Xem sự cố"
+      },
+      "openIncidents": "Sự cố đang mở",
+      "allNotifications": "Tất cả thông báo",
+      "filterError": "Không thể tải các sự cố đang mở.",
+      "allTab": "Tất cả",
+      "incidentsTab": "Sự cố",
+      "accountBlock": {
+        "title": "Kết nối {provider} đã tạm dừng",
+        "body": "Hãy kiểm tra tài khoản nhà cung cấp trong mục \"Nhà cung cấp\". Lịch trình hiện có của bạn đã được lưu.",
+        "resolvedTitle": "Đã xác minh tài khoản {provider}",
+        "resolvedBody": "Các lần kiểm tra trong tương lai có thể dùng kết nối này, tùy thuộc vào các lệnh tạm khóa đối soát chi phí còn lại. Các lần kiểm tra bị bỏ lỡ sẽ không được tự động thử lại.",
+        "billing": "Hãy kiểm tra thanh toán hoặc hạn mức khả dụng của tài khoản nhà cung cấp trong mục \"Nhà cung cấp\".",
+        "credentials": "Hãy nhờ chủ sở hữu dự án cập nhật thông tin xác thực của nhà cung cấp trong Nhà cung cấp.",
+        "restricted": "Hãy kiểm tra quyền của tài khoản nhà cung cấp trong Nhà cung cấp."
+      }
+    },
+    "operations": {
+      "actionError": "Không thể cập nhật thao tác này. Hãy làm mới và thử lại.",
+      "activity": "Hoạt động",
+      "closeActivity": "Đóng hoạt động",
+      "gsc": {
+        "states": {
+          "completed": "Hoàn tất",
+          "delayed": "Bị chậm",
+          "failed": "Thất bại",
+          "importing": "Đang nhập",
+          "paused": "Đã tạm dừng",
+          "queued": "Trong hàng đợi",
+          "reconnectRequired": "Cần kết nối lại",
+          "statusUnavailable": "Không có trạng thái",
+          "waitingForData": "Đang chờ dữ liệu",
+          "waitingForGoogle": "Đang chờ Google"
+        },
+        "title": "Nhập từ Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Chi phí nhà cung cấp đã báo cáo tháng này (UTC): {spent}. Giới hạn ngân sách hằng tháng của dự án: {cap}. Hãy xem mức sử dụng để biết các giới hạn hiện tại và mọi khoản đối soát chi phí chưa xử lý.",
+          "budgetWithoutAmounts": "Cần xem lại mức sử dụng. Hãy kiểm tra ngân sách và các khoản chi phí chưa đối soát xong trước khi thử lại.",
+          "keywordArchived": "Từ khóa này đã được lưu trữ trước khi lần kiểm tra bắt đầu, nên hệ thống đã dừng lần kiểm tra mà không phát sinh chi phí.",
+          "marketInactive": "Thị trường của từ khóa này đang tạm dừng, nên lần kiểm tra đã bị dừng trước khi tốn chi phí.",
+          "noProvider": "Hãy xem lại nguồn dữ liệu đã chọn trong mục \"Nhà cung cấp\" để bắt đầu lần chạy này.",
+          "providerUnavailable": "Hiện không thể kết nối với nhà cung cấp. Lần chạy sẽ tự bắt đầu khi kết nối lại.",
+          "waiting": "Lần chạy này đang chờ bắt đầu. Nó sẽ tự động tiếp tục khi có thể.",
+          "workerCloud": "Hiện không thể kết nối với worker nền. Lần chạy sẽ tự bắt đầu khi kết nối lại.",
+          "workerSelfHost": "Worker nền chưa chạy. Hãy khởi động lại worker để lần chạy tự bắt đầu."
+        },
+        "keywordCount": "{count, plural, other {# từ khóa}}",
+        "scope": "{keywords} theo {selection}",
+        "selectionKinds": {
+          "all": "tất cả từ khóa đang theo dõi",
+          "filter": "bộ lọc",
+          "legacy_schedule": "lịch trình",
+          "rerun": "lựa chọn chạy lại",
+          "retry_failed": "mục tiêu thất bại",
+          "scheduled_due": "các mục đến hạn theo lịch trình",
+          "selected": "từ khóa đã chọn",
+          "single": "một từ khóa"
+        },
+        "targetUnit": "{count, plural, other {mục tiêu}}",
+        "titles": {
+          "api": "Lần chạy qua API",
+          "manual": "Lần chạy thủ công",
+          "retry": "Lần chạy thử lại",
+          "scheduled": "Lần chạy theo lịch"
+        }
+      },
+      "emptyDescription": "Không có lần kiểm tra thứ hạng hoặc lần nhập nào đang diễn ra. Các lần kiểm tra thứ hạng đã xong được lưu trong mục \"Lần chạy\", còn các lần nhập lưu trong mục \"Search Console\".",
+      "emptyTitle": "Không có gì đang chạy",
+      "pillAria": "{count, plural, =0 {Không có thao tác} other {# thao tác {state}, mở hoạt động}}",
+      "pillTitle": "{count, plural, =0 {Không có thao tác} other {# thao tác {state}}}",
+      "runs": "Lần chạy",
+      "stale": "Không có cập nhật trực tiếp. Đang hiển thị các thao tác đã biết gần nhất.",
+      "states": {
+        "blocked": "bị chặn",
+        "failed": "thất bại",
+        "running": "đang chạy",
+        "waiting": "đang chờ"
+      },
+      "viewAll": "Xem tất cả lần chạy",
+      "recent": {
+        "title": "Lần chạy gần đây",
+        "pill": "gần đây",
+        "dismiss": "Bỏ qua",
+        "counts": "{completed, plural, other {# hoàn tất}} · {up, plural, other {# tăng}} · {down, plural, other {# giảm}} · {failed, plural, other {# thất bại}}",
+        "underReview": "{count, number} đang xem xét",
+        "incident": "Xem sự cố",
+        "outcomes": {
+          "succeeded": "Hoàn tất",
+          "partial": "Hoàn tất một phần",
+          "failed": "Thất bại",
+          "deferred": "Bị hoãn",
+          "unconfirmed": "Chưa xác nhận"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Dùng thử",
+      "trialDaysShort": "{days, plural, other {Dùng thử · # ngày}}",
+      "trialDays": "{days, plural, other {Dùng thử · còn # ngày}}",
+      "free": "Free",
+      "freeTitle": "Gói Free. Thiết lập của bạn được lưu nhưng hệ thống không thực hiện lần kiểm tra nào. Hãy kích hoạt gói trả phí để bắt đầu kiểm tra."
+    },
+    "userMenu": {
+      "accountMenu": "Menu tài khoản",
+      "accountSettings": "Cài đặt tài khoản",
+      "discord": "Discord",
+      "docs": "Tài liệu và self-host",
+      "feedback": "Gửi phản hồi",
+      "homepage": "Trang chủ",
+      "github": "GitHub",
+      "roleInProject": "{role} trong {project}",
+      "roles": {
+        "admin": "Quản trị viên",
+        "auditor": "Kiểm toán viên",
+        "member": "Thành viên",
+        "owner": "Chủ sở hữu",
+        "viewer": "Người xem"
+      },
+      "signOut": "Đăng xuất",
+      "signOutError": "Không thể đăng xuất. Vui lòng thử lại.",
+      "fallbackName": "Tài khoản của bạn",
+      "opensInNewTab": "{label} (mở trong tab mới)",
+      "activity": "Hoạt động và huy hiệu"
+    },
+    "market": {
+      "add": "Thêm thị trường",
+      "all": "Tất cả thị trường đang hoạt động",
+      "count": "{count, plural, =0 {trống} other {# từ khóa}}",
+      "dialog": "Chuyển thị trường",
+      "empty": "Hãy thêm thị trường đầu tiên để chọn nơi và ngôn ngữ theo dõi từ khóa.",
+      "find": "Tìm thị trường",
+      "findPlaceholder": "Tìm thị trường...",
+      "list": "Thị trường",
+      "noMatches": "Không có thị trường nào khớp.",
+      "noMarkets": "Chưa có thị trường",
+      "paused": "Đã tạm dừng"
+    },
+    "header": {
+      "toolbar": "Điều khiển đầu trang",
+      "changeContext": "Đổi ngữ cảnh",
+      "copyRunId": "Sao chép ID lần chạy",
+      "gettingStartedProgress": "Thiết lập ban đầu, hoàn tất {settled} trên {total, plural, other {# bước}}",
+      "noMarkets": "Chưa có thị trường",
+      "subtitles": {
+        "account": "Quản lý tài khoản bisibility của bạn, tách biệt với cài đặt dự án.",
+        "alerts": "Nhận thông báo khi thứ hạng thay đổi.",
+        "audit": "Xem lại các thay đổi của dự án và sự kiện bảo mật.",
+        "backlinks": "Xem ai liên kết đến một trang web, điều gì đã thay đổi và chi phí trước mỗi lần chạy.",
+        "competitors": "So sánh đối thủ cạnh tranh trên các từ khóa bạn theo dõi.",
+        "docs": "Cài đặt, cấu hình và self-host bisibility.",
+        "domainOverview": "Phân tích mức độ hiển thị tự nhiên ước tính của bất kỳ tên miền nào.",
+        "gettingStartedComplete": "Xong. Mọi thứ bên dưới đều là tùy chọn.",
+        "gettingStartedIncomplete": "Bốn bước để có những vị trí đầu tiên.",
+        "integrations": "Kết nối nhà cung cấp dữ liệu và nguồn phân tích.",
+        "install": "Cho phép AI agent, trình soạn thảo hoặc tập lệnh của bạn dùng chung dữ liệu bạn thấy ở đây.",
+        "importFromAnotherInstance": "Chuyển dữ liệu vào dự án này bằng token chuyển dữ liệu dùng một lần.",
+        "instanceAdministration": "Tăng trưởng, mức tiêu thụ và quản trị tài khoản.",
+        "instanceAdministrationAudit": "Hoạt động và kết quả của quản trị viên instance.",
+        "instanceAdministrationOverview": "Tình trạng worker và chẩn đoán dành cho người vận hành.",
+        "keywordResearch": "Tìm các cụm từ đáng theo dõi, với chi phí hiển thị trước mỗi lần tra cứu.",
+        "markets": "Quản lý địa điểm, mặc định của từ khóa và vòng đời thị trường.",
+        "preferences": "Giao diện và các mặc định cá nhân.",
+        "runs": "Kiểm tra thứ hạng, Prompt Tracker và nhập từ Search Console cho dự án này.",
+        "pages": "Các URL đã biết của dự án, mỗi URL một hàng.",
+        "searchConsole": "Những gì Google báo cáo, những gì Google giữ lại và những gì bạn giữ.",
+        "security": "Mật khẩu, phiên đăng nhập và bảo vệ tài khoản.",
+        "timeline": "Ghi chú của bạn cùng các bản cập nhật Google, lần triển khai, thay đổi nội dung và sitemap.",
+        "annotations": "Ghi chú của bạn cùng các bản cập nhật Google, lần triển khai, thay đổi nội dung và sitemap.",
+        "aiVisibility": "Lượt đề cập và trích dẫn thương hiệu từ dữ liệu ghi nhận hiện có của nhà cung cấp.",
+        "promptResearch": "Tìm các câu hỏi trong bộ dữ liệu mà mọi người hỏi AI về thị trường của bạn và các trang mà câu trả lời trích dẫn.",
+        "promptExplorer": "Một câu hỏi, nhiều mô hình. So sánh mô hình nào nêu tên ai và trích dẫn những trang nào.",
+        "siteAudit": "Thu thập dữ liệu trang web dự án của bạn và kiểm tra các vấn đề theo URL.",
+        "projectContext": "Doanh nghiệp, đối tượng khách hàng, sản phẩm và mục tiêu cho các agent của bạn.",
+        "agentReports": "Các phân tích đã lưu được chia sẻ với thành viên của dự án này.",
+        "aiTracking": "Theo dõi câu trả lời AI, lượt đề cập thương hiệu và nguồn được trích dẫn theo thời gian."
+      },
+      "titles": {
+        "account": "Cài đặt tài khoản",
+        "alerts": "Cảnh báo",
+        "audit": "Nhật ký kiểm tra",
+        "backlinks": "Backlinks",
+        "competitors": "Đối thủ cạnh tranh",
+        "dashboard": "Bảng điều khiển",
+        "docs": "Tài liệu",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Thiết lập ban đầu",
+        "integrations": "Nhà cung cấp",
+        "install": "Cài đặt",
+        "importFromAnotherInstance": "Nhập từ instance khác",
+        "instanceAdministration": "Quản trị instance",
+        "keywordDetails": "Chi tiết từ khóa",
+        "keywordResearch": "Nghiên cứu từ khóa",
+        "markets": "Thị trường",
+        "overview": "Tổng quan",
+        "preferences": "Tùy chọn",
+        "rankTracker": "Rank Tracker",
+        "run": "Lần chạy",
+        "runs": "Lần chạy",
+        "schedules": "Lịch trình",
+        "usage": "Mức sử dụng",
+        "pages": "Trang",
+        "searchConsole": "Search Console",
+        "security": "Bảo mật",
+        "settings": "Cài đặt",
+        "timeline": "Chú thích",
+        "annotations": "Chú thích",
+        "aiVisibility": "Mức độ hiển thị thương hiệu",
+        "promptResearch": "Nghiên cứu prompt",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Ngữ cảnh dự án",
+        "agentReports": "Báo cáo",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Quản trị instance",
+        "manualMode": "Quản trị instance · Chế độ thủ công",
+        "schemaDrift": "Quản trị instance · Lệch schema",
+        "workerDifferentQueues": "Quản trị instance · Worker ở hàng đợi khác",
+        "workerDown": "Quản trị instance · Worker ngừng hoạt động",
+        "workerStatusUnknown": "Quản trị instance · Không rõ trạng thái worker"
+      },
+      "privacyChoices": "Lựa chọn quyền riêng tư"
+    },
+    "workspace": {
+      "create": "Tạo dự án",
+      "createDescription": "Cộng tác với người khác trong một dự án mới",
+      "empty": "Các dự án bạn tạo và tham gia sẽ xuất hiện ở đây để chuyển ngữ cảnh nhanh.",
+      "find": "Tìm dự án",
+      "findPlaceholder": "Tìm dự án...",
+      "newProject": "Dự án mới",
+      "noData": "{count, number} trong hàng đợi - chưa có dữ liệu",
+      "project": "Dự án",
+      "projects": "Dự án",
+      "sample": "Mẫu",
+      "switch": "Chuyển dự án",
+      "keywordCount": "{count, plural, =0 {# từ khóa} other {# từ khóa}}",
+      "defaultProject": {
+        "error": "Không thể cập nhật dự án mặc định của bạn. Vui lòng thử lại.",
+        "isDefault": "Dự án mặc định",
+        "isDefaultDescription": "Chọn để không mở dự án này đầu tiên nữa.",
+        "label": "Dự án mặc định: {name}",
+        "makeDefault": "Đặt làm dự án mặc định",
+        "makeDefaultDescription": "Mở đầu tiên khi bạn đăng nhập."
+      },
+      "limitReached": "Đã đạt giới hạn {limit, plural, other {# dự án}}",
+      "limitHelp": "Tài khoản của bạn có thể sở hữu tối đa {limit, plural, other {# dự án}}. Nhấp để liên hệ bộ phận hỗ trợ nhằm nâng giới hạn, hoặc xóa một dự án bạn không còn cần.",
+      "limitSupportMessage": "Xin chào, tôi muốn nâng giới hạn dự án. Tài khoản của tôi có thể sở hữu tối đa {limit, plural, other {# dự án}}.",
+      "allProjects": "Tất cả dự án"
+    },
+    "writeMode": {
+      "migrationSettings": "Cài đặt chuyển dữ liệu",
+      "reasons": {
+        "migrated": "Đã chuyển dữ liệu và vô hiệu hóa dự án",
+        "migrationHold": "Chỉ đọc trong thời gian tạm khóa chuyển dữ liệu"
+      },
+      "migrated": {
+        "detail": "Dự án này đã chuyển sang một instance bisibility khác. Thao tác ghi và kiểm tra thứ hạng vẫn tắt cho đến khi bạn kích hoạt lại trong cài đặt.",
+        "title": "Đã chuyển dữ liệu dự án. Dự án đã bị vô hiệu hóa trên hệ thống này."
+      },
+      "migrationHold": {
+        "detail": "Vẫn có thể đọc. Thao tác ghi, nhập, thay đổi nhà cung cấp và bắt đầu kiểm tra thứ hạng đang tạm dừng. Hãy hủy quá trình chuyển dữ liệu trong cài đặt để tiếp tục ghi. Mục \"Nâng cao\" cho biết khi nào trạng thái tạm khóa đủ điều kiện tự động gỡ; worker chạy hằng giờ sẽ gỡ ngay sau đó.",
+        "title": "Dự án ở chế độ chỉ đọc - đang chuyển dữ liệu."
+      }
+    },
+    "demo": {
+      "createAccount": "Tạo tài khoản của bạn",
+      "editableOwner": {
+        "message": "Các thay đổi bạn thực hiện ở đây sẽ hiển thị với khách truy cập bản demo.",
+        "title": "Không gian làm việc demo."
+      },
+      "editableViewer": {
+        "message": "Duyệt dữ liệu đã lưu ở chế độ chỉ đọc. Thay đổi và các lần kiểm tra mới bị tắt."
+      },
+      "legacy": {
+        "message": "Khám phá các thứ hạng đã lưu. Thay đổi và các lần kiểm tra mới bị tắt."
+      },
+      "readOnlyTitle": "Bản demo chỉ đọc.",
+      "snapshot": "Bản chụp: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Hủy",
+      "duration": "Thường dưới một phút",
+      "errors": {
+        "keywordLimit": "Gói này có thể chứa tối đa {limit, plural, other {# từ khóa}}.",
+        "rankCheckLimit": "Gói này có thể chứa tối đa {limit, plural, other {# lần kiểm tra thứ hạng}} cho mỗi từ khóa.",
+        "unsupportedHistory": "Gói này chứa lịch sử không thể xuất."
+      },
+      "exportError": "Không thể xuất gói dữ liệu để nhập vào hệ thống.",
+      "exporting": "Đang xuất...",
+      "exportPackage": "Xuất gói",
+      "included": "Bao gồm",
+      "lastExport": {
+        "days": "Lần xuất gần nhất: {count, number} ngày trước",
+        "hours": "Lần xuất gần nhất: {count, number} giờ trước",
+        "justNow": "Lần xuất gần nhất: vừa xong",
+        "minutes": "Lần xuất gần nhất: {count, number} phút trước",
+        "never": "Chưa từng xuất",
+        "yesterday": "Lần xuất gần nhất: hôm qua"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Ngưỡng, mục tiêu và kênh gửi",
+          "label": "Quy tắc cảnh báo"
+        },
+        "competitors": {
+          "description": "Các tên miền đang được theo dõi và nhãn tương ứng",
+          "label": "Đối thủ cạnh tranh"
+        },
+        "keywords": {
+          "description": "Tên, thẻ và URL mục tiêu",
+          "label": "Từ khóa và thẻ"
+        },
+        "notification_preferences": {
+          "description": "Lựa chọn thông báo của dự án",
+          "label": "Tùy chọn thông báo"
+        },
+        "projects": {
+          "description": "Tên, tên miền và siêu dữ liệu nhập",
+          "label": "Chi tiết dự án"
+        },
+        "rank_checks": {
+          "description": "Mọi vị trí và URL xếp hạng đã lưu giữ",
+          "label": "Lịch sử thứ hạng"
+        },
+        "saved_views": {
+          "description": "Tên và cấu hình bộ lọc của dự án",
+          "label": "Chế độ xem đã lưu"
+        }
+      },
+      "subtitle": "Bản sao đầy đủ của {projectName} mà bạn có thể khôi phục vào bản self-host",
+      "success": "Đã xuất và tải gói xuống.",
+      "title": "Xuất dữ liệu dự án"
+    },
+    "announcements": {
+      "learnMore": "Tìm hiểu thêm"
+    },
+    "realtime": {
+      "live": "Trực tiếp",
+      "reconnecting": "Đang kết nối lại",
+      "connecting": "Đang kết nối"
+    },
+    "activation": {
+      "action": "Kích hoạt gói dịch vụ"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Đã đóng băng"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Tác vụ dự án",
+        "runCheck": "Chạy kiểm tra…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Dự án này đã bị đóng băng. <verify>Xác minh quyền sở hữu trang web của bạn</verify> để kích hoạt.",
+      "quickCheck": {
+        "title": "Chạy kiểm tra",
+        "description": "Chọn nội dung bạn muốn kiểm tra cho dự án này.",
+        "rankCheckTitle": "Kiểm tra thứ hạng",
+        "rankCheckDescription": "{count, plural, other {Kiểm tra toàn bộ # từ khóa đang theo dõi và xem chi phí trước khi bắt đầu.}}",
+        "rankCheckEmpty": "Chưa có từ khóa nào được theo dõi. Mở Rank Tracker để thêm.",
+        "siteAuditTitle": "Kiểm tra trang web",
+        "siteAuditDescription": "Thu thập dữ liệu trang để kiểm tra kỹ thuật và lỗi SEO.",
+        "domainOverviewTitle": "Tổng quan tên miền",
+        "domainOverviewDescription": "Xem lưu lượng tự nhiên, từ khóa xếp hạng và lịch sử tên miền.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Xem Domain Rating, tên miền giới thiệu và hồ sơ liên kết.",
+        "allKeywordsTitle": "Kiểm tra tất cả từ khóa ({count})",
+        "sampleProjectNotice": "Dự án mẫu không chạy kiểm tra thực tế. Hãy chọn hoặc tạo dự án của riêng bạn để chạy kiểm tra trực tiếp.",
+        "paymentUnavailableError": "Hiện không có thông tin giá cho kết nối nhà cung cấp của dự án này. Hãy kiểm tra Nhà cung cấp hoặc thử lại.",
+        "activationRequiredError": "Xác minh tên miền hoặc kích hoạt gói của bạn trước khi chạy kiểm tra trực tiếp.",
+        "subscriptionRequiredError": "Cần có gói trả phí để chạy kiểm tra này.",
+        "contextLoadError": "Không thể tải cài đặt khởi chạy. Vui lòng thử lại."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

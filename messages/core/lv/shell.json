@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Darbības",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Pievienot atslēgvārdu",
+        "exportKeywords": "Rank Tracker: Eksportēt atslēgvārdus",
+        "importCsv": "Rank Tracker: Importēt CSV",
+        "signOut": "Izrakstīties",
+        "toggleTheme": "Pārslēgt motīvu",
+        "newProject": "New project"
+      },
+      "close": "aizvērt",
+      "closeAriaLabel": "Aizvērt komandu paleti",
+      "dialogAriaLabel": "Komandu palete",
+      "groups": {
+        "keywords": "Atslēgvārdi",
+        "markets": "Tirgi",
+        "navigate": "Navigācija",
+        "onThisPage": "Šajā lapā",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Konts",
+        "downloadFile": "Lejupielādēt failu",
+        "goTo": "Pāriet uz",
+        "keyword": "Atslēgvārds",
+        "market": "Tirgus",
+        "newKeyword": "Jauns atslēgvārds",
+        "theme": "Motīvs",
+        "uploadFile": "Augšupielādēt failu",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} ({market})",
+      "navigation": {
+        "docs": "Dokumentācija un pašizvietošana"
+      },
+      "noMatches": "Nav atbilstību",
+      "open": "atvērt",
+      "placeholder": "Meklēt atslēgvārdus, skatus un darbības...",
+      "search": "Meklēt",
+      "searchTooltip": "Meklēt ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Sakļaut sānjoslu",
+      "expandSidebar": "Izvērst sānjoslu",
+      "badges": {
+        "experimental": "Eksperimentāls",
+        "new": "jauns"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Izsekojiet pozīcijas un pētiet atslēgvārdus, tīmekļa vietnes, atpakaļsaites un vietnes tehnisko stāvokli."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "Izsekojiet zīmola redzamību AI atbildēs."
+        },
+        "reports": {
+          "label": "Dati un pārskati",
+          "tag": "Dati",
+          "tooltip": "Pārskatiet pievienotos meklēšanas datus un saglabātos pārskatus."
+        },
+        "project": {
+          "label": "Projekts",
+          "tag": "Projekts",
+          "tooltip": "Projekta konfigurācija un kopīgās darbības."
+        }
+      },
+      "items": {
+        "alerts": "Brīdinājumi",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Pārskata panelis",
+        "domainOverview": "Domain Overview",
+        "install": "Instalēt",
+        "integrations": "Pakalpojumu sniedzēji",
+        "keywordResearch": "Atslēgvārdu izpēte",
+        "markets": "Tirgi",
+        "rankTracker": "Rank Tracker",
+        "runs": "Izpildes",
+        "schedules": "Grafiki",
+        "usage": "Lietojums",
+        "pages": "Lapas",
+        "searchConsole": "Search Console",
+        "annotations": "Anotācijas",
+        "settings": "Iestatījumi",
+        "aiVisibility": "Zīmola redzamība",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekta konteksts",
+        "agentReports": "Pārskati",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai meklēšana",
+          "promptTracker": "Prompt Tracker",
+          "promptResearch": "prompt izpēte",
+          "brandVisibility": "zīmola redzamība"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt playground",
+          "compareModels": "modeļu salīdzināšana",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "aģentu pārskati"
+        }
+      },
+      "menu": "Izvēlne"
+    },
+    "notifications": {
+      "empty": "Nav paziņojumu",
+      "markAllRead": "Atzīmēt visus kā izlasītus",
+      "markReadError": "Neizdevās atzīmēt paziņojumus kā izlasītus. Mēģiniet vēlreiz.",
+      "title": "Paziņojumi",
+      "incident": {
+        "title": "Pakalpojumu sniedzēja datu pārbaude",
+        "resolved": "Pakalpojumu sniedzēja datu pārbaude pabeigta.",
+        "noRepeat": "Šīs pārbaudes netika atkārtotas automātiski.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# rezultāts izskatīšanā} zero {# rezultātu izskatīšanā} other {# rezultāti izskatīšanā}}",
+        "resultRecoveredCount": "{count, plural, one {# atjaunots rezultāts} zero {# atjaunotu rezultātu} other {# atjaunoti rezultāti}}",
+        "resultPartialCount": "{count, plural, one {# daļējs rezultāts} zero {# daļēju rezultātu} other {# daļēji rezultāti}}",
+        "resultProviderErrorCount": "{count, plural, one {# pakalpojumu sniedzēja kļūda} zero {# pakalpojumu sniedzēja kļūdu} other {# pakalpojumu sniedzēja kļūdas}}",
+        "resultMissingCount": "{count, plural, one {# trūkstošs rezultāts} zero {# trūkstošu rezultātu} other {# trūkstoši rezultāti}}",
+        "costMeasuredCount": "{count, plural, one {izmaksas noteiktas # pārbaudei} zero {izmaksas noteiktas # pārbaudēm} other {izmaksas noteiktas # pārbaudēm}}",
+        "costUnknownCount": "{count, plural, one {izmaksas nezināmas # pārbaudei} zero {izmaksas nezināmas # pārbaudēm} other {izmaksas nezināmas # pārbaudēm}}",
+        "costUnderReviewCount": "{count, plural, one {izmaksas izskatīšanā # pārbaudei} zero {izmaksas izskatīšanā # pārbaudēm} other {izmaksas izskatīšanā # pārbaudēm}}",
+        "costConflictCount": "{count, plural, one {izmaksu neatbilstība # pārbaudei} zero {izmaksu neatbilstība # pārbaudēm} other {izmaksu neatbilstība # pārbaudēm}}"
+      },
+      "summary": {
+        "manualTitle": "Manuālo pārbaužu kopsavilkums",
+        "scheduledTitle": "Plānotās pārbaudes: {window} UTC",
+        "down": "{count, plural, one {# pazeminājās} zero {# pazeminājās} other {# pazeminājās}}",
+        "up": "{count, plural, one {# paaugstinājās} zero {# paaugstinājās} other {# paaugstinājās}}",
+        "failed": "{count, plural, one {# neizdevās} zero {# neizdevās} other {# neizdevās}}",
+        "under_review": "{count, plural, one {# izskatīšanā} zero {# izskatīšanā} other {# izskatīšanā}}",
+        "unchanged": "{count, plural, one {# bez izmaiņām} zero {# bez izmaiņām} other {# bez izmaiņām}}",
+        "new": "{count, plural, one {# jauns} zero {# jaunu} other {# jauni}}",
+        "linkedIncidents": "{count, plural, one {# saistīts incidents} zero {# saistītu incidentu} other {# saistīti incidenti}}",
+        "clientScheduledTitle": "Plānotās pārbaudes: {window} ({timeZone})",
+        "viewRuns": "Skatīt izpildes",
+        "viewIncident": "Skatīt incidentu"
+      },
+      "openIncidents": "Aktīvie incidenti",
+      "allNotifications": "Visi paziņojumi",
+      "filterError": "Neizdevās ielādēt aktīvos incidentus.",
+      "allTab": "Visi",
+      "incidentsTab": "Incidenti",
+      "accountBlock": {
+        "title": "{provider} savienojums ir apturēts",
+        "body": "Pārbaudiet pakalpojumu sniedzēja kontu sadaļā „Pakalpojumu sniedzēji“. Esošais grafiks ir saglabāts.",
+        "resolvedTitle": "{provider} konts ir apstiprināts",
+        "resolvedBody": "Turpmākās pārbaudes var izmantot šo savienojumu, ja vien nav spēkā norēķinu apturējums. Izlaistās pārbaudes netiek atkārtotas automātiski.",
+        "billing": "Pārbaudiet pakalpojumu sniedzēja konta maksājumu vai pieejamo kapacitāti sadaļā „Pakalpojumu sniedzēji“.",
+        "credentials": "Lūdziet projekta īpašniekam atjaunināt pakalpojumu sniedzēja piekļuves datus sadaļā „Pakalpojumu sniedzēji“.",
+        "restricted": "Pārbaudiet pakalpojumu sniedzēja konta atļaujas sadaļā „Pakalpojumu sniedzēji“."
+      }
+    },
+    "operations": {
+      "actionError": "Neizdevās atjaunināt šo operāciju. Atsvaidziniet lapu un mēģiniet vēlreiz.",
+      "activity": "Aktivitāte",
+      "closeActivity": "Aizvērt aktivitāti",
+      "gsc": {
+        "states": {
+          "completed": "Pabeigts",
+          "delayed": "Aizkavēts",
+          "failed": "Neizdevās",
+          "importing": "Importē",
+          "paused": "Pauzēts",
+          "queued": "Rindā",
+          "reconnectRequired": "Nepieciešama atkārtota pieslēgšanās",
+          "statusUnavailable": "Statuss nav pieejams",
+          "waitingForData": "Gaida datus",
+          "waitingForGoogle": "Gaida Google"
+        },
+        "title": "Search Console importēšana"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Pakalpojumu sniedzēja izmaksas šajā mēnesī (UTC): {spent}. Mēneša projekta budžeta limits: {cap}. Pārskatiet lietojumu, lai redzētu pašreizējos limitus un pārbaudītu neatrisinātos norēķinu jautājumus.",
+          "budgetWithoutAmounts": "Lietojums ir jāpārskata. Pārbaudiet budžetu un neatrisinātos norēķinu jautājumus, pirms mēģināt vēlreiz.",
+          "keywordArchived": "Šis atslēgvārds tika arhivēts pirms pārbaudes sākuma, tāpēc pārbaude tika apturēta, pirms radās izmaksas.",
+          "marketInactive": "Šī atslēgvārda tirgus ir apturēts, tāpēc pārbaude tika apturēta, pirms radās izmaksas.",
+          "noProvider": "Pārskatiet atlasīto datu avotu sadaļā „Pakalpojumu sniedzēji“, lai sāktu šo izpildi.",
+          "providerUnavailable": "Pakalpojumu sniedzējs pašlaik nav sasniedzams. Izpilde sāksies pati, tiklīdz savienojums tiks atjaunots.",
+          "waiting": "Šī izpilde gaida sākšanos. Tā tiks automātiski turpināta, kad tas būs iespējams.",
+          "workerCloud": "Fona process pašlaik nav sasniedzams. Izpilde sāksies pati, tiklīdz savienojums tiks atjaunots.",
+          "workerSelfHost": "Fona process nedarbojas. Restartējiet to, un izpilde sāksies pati."
+        },
+        "keywordCount": "{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "visi izsekotie atslēgvārdi",
+          "filter": "filtrs",
+          "legacy_schedule": "grafiks",
+          "rerun": "atkārtota izvēle",
+          "retry_failed": "neveiksmīgie mērķi",
+          "scheduled_due": "plānotie grafika vienumi",
+          "selected": "izvēlētie atslēgvārdi",
+          "single": "viens atslēgvārds"
+        },
+        "targetUnit": "{count, plural, zero {mērķu} one {mērķis} other {mērķi}}",
+        "titles": {
+          "api": "API izpilde",
+          "manual": "Manuāla izpilde",
+          "retry": "Atkārtota izpilde",
+          "scheduled": "Ieplānotā izpilde"
+        }
+      },
+      "emptyDescription": "Pašlaik nenotiek ne pozīciju pārbaude, ne imports. Pabeigtās pozīciju pārbaudes saglabājas sadaļā „Izpildes“, bet importi ir pieejami sadaļā „Search Console“.",
+      "emptyTitle": "Nekas nedarbojas",
+      "pillAria": "{count, plural, =0 {Nav operāciju} zero {# operāciju ({state}), atvērt aktivitāti} one {# {state} operācija, atvērt aktivitāti} other {# operācijas ({state}), atvērt aktivitāti}}",
+      "pillTitle": "{count, plural, =0 {Nav operāciju} zero {# operāciju ({state})} one {# {state} operācija} other {# operācijas ({state})}}",
+      "runs": "Izpildes",
+      "stale": "Reāllaika atjauninājumi nav pieejami. Tiek rādītas pēdējās zināmās operācijas.",
+      "states": {
+        "blocked": "bloķēta",
+        "failed": "neizdevusies",
+        "running": "notiekoša",
+        "waiting": "gaidoša"
+      },
+      "viewAll": "Skatīt visas izpildes",
+      "recent": {
+        "title": "Nesenās izpildes",
+        "pill": "nesenas",
+        "dismiss": "Aizvērt",
+        "counts": "{completed, plural, zero {# pabeigtu} one {# pabeigta} other {# pabeigtas}} · {up, plural, zero {# augšup} one {# augšup} other {# augšup}} · {down, plural, zero {# lejup} one {# lejup} other {# lejup}} · {failed, plural, zero {# neveiksmīgu} one {# neveiksmīga} other {# neveiksmīgas}}",
+        "underReview": "{count, number} izskatīšanā",
+        "incident": "Skatīt incidentu",
+        "outcomes": {
+          "succeeded": "Pabeigts",
+          "partial": "Daļēji pabeigts",
+          "failed": "Neveiksmīgs",
+          "deferred": "Atlikts",
+          "unconfirmed": "Neapstiprināts"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Izmēģinājums",
+      "trialDaysShort": "{days, plural, zero {Izmēģinājums · # dienu} one {Izmēģinājums · # diena} other {Izmēģinājums · # dienu}}",
+      "trialDays": "{days, plural, zero {Izmēģinājums · vēl # dienu} one {Izmēģinājums · vēl # diena} other {Izmēģinājums · vēl # dienu}}",
+      "free": "Free",
+      "freeTitle": "Plāns Free. Jūsu iestatījumi ir saglabāti, un pārbaudes netiek veiktas. Lai tās palaistu, aktivizējiet maksas plānu."
+    },
+    "userMenu": {
+      "accountMenu": "Konta izvēlne",
+      "accountSettings": "Konta iestatījumi",
+      "discord": "Discord",
+      "docs": "Dokumentācija un pašizvietošana",
+      "feedback": "Nosūtīt atsauksmi",
+      "homepage": "Mājaslapa",
+      "github": "GitHub",
+      "roleInProject": "{role} projektā {project}",
+      "roles": {
+        "admin": "Administrators",
+        "auditor": "Auditors",
+        "member": "Dalībnieks",
+        "owner": "Īpašnieks",
+        "viewer": "Skatītājs"
+      },
+      "signOut": "Izrakstīties",
+      "signOutError": "Neizdevās izrakstīties. Mēģiniet vēlreiz.",
+      "fallbackName": "Jūsu konts",
+      "opensInNewTab": "{label} (atveras jaunā cilnē)",
+      "activity": "Darbība un nozīmītes"
+    },
+    "market": {
+      "add": "Pievienot tirgu",
+      "all": "Visi aktīvie tirgi",
+      "count": "{count, plural, =0 {tukšs} zero {# atslēgvārdu} one {# atslēgvārds} other {# atslēgvārdi}}",
+      "dialog": "Pārslēgt tirgu",
+      "empty": "Pievienojiet pirmo tirgu, lai izvēlētos, kur un kādā valodā izsekot atslēgvārdus.",
+      "find": "Meklēt tirgu",
+      "findPlaceholder": "Meklēt tirgu...",
+      "list": "Tirgi",
+      "noMatches": "Neviens tirgs neatbilst.",
+      "noMarkets": "Nav tirgu",
+      "paused": "Pauzēts"
+    },
+    "header": {
+      "toolbar": "Galvenes vadīklas",
+      "changeContext": "Mainīt kontekstu",
+      "copyRunId": "Kopēt izpildes ID",
+      "gettingStartedProgress": "Darba sākšana - pabeigti: {settled} no {total, plural, zero {# soļiem} one {# soļa} other {# soļiem}}",
+      "noMarkets": "Nav tirgu",
+      "subtitles": {
+        "account": "Pārvaldiet savu bisibility lietotāju atsevišķi no projekta iestatījumiem.",
+        "alerts": "Saņemiet paziņojumus, kad mainās pozīcijas.",
+        "audit": "Pārskatiet projekta izmaiņas un drošības notikumus.",
+        "backlinks": "Skatiet, kas veido saites uz vietni, kas ir mainījies, un izmaksas pirms katras izpildes.",
+        "competitors": "Salīdziniet konkurentus savos izsekotajos atslēgvārdos.",
+        "docs": "Instalējiet, konfigurējiet un pašizvietojiet bisibility.",
+        "domainOverview": "Analizējiet aptuveno organisko redzamību jebkuram domēnam.",
+        "gettingStartedComplete": "Gatavs. Viss zemāk ir neobligāts.",
+        "gettingStartedIncomplete": "Četri soļi līdz pirmajām pozīcijām.",
+        "integrations": "Pieslēdziet datu pakalpojumu sniedzējus un analītikas avotus.",
+        "install": "Ļaujiet AI aģentam, redaktoram vai skriptiem izmantot tos pašus datus, ko redzat šeit.",
+        "importFromAnotherInstance": "Pārvietojiet datus uz šo projektu, izmantojot vienreizēju migrācijas marķieri.",
+        "instanceAdministration": "Izaugsme, patēriņš un kontu pārvaldība.",
+        "instanceAdministrationAudit": "Administratoru darbības un rezultāti instancē.",
+        "instanceAdministrationOverview": "Worker darbības stāvoklis un operatora diagnostika.",
+        "keywordResearch": "Atrodiet izsekošanas vērtas frāzes, redzot izmaksas jau pirms katra meklējuma.",
+        "markets": "Pārvaldiet atrašanās vietas, atslēgvārdu noklusējumus un tirgu dzīves ciklu.",
+        "preferences": "Motīvs un personīgie noklusējumi.",
+        "runs": "Pozīciju pārbaudes, Prompt Tracker un Search Console importi šim projektam.",
+        "pages": "Zināmās projekta URL adreses, katra savā rindā.",
+        "searchConsole": "Ko Google ziņoja, ko paturēja pie sevis un kas paliek Jums.",
+        "security": "Parole, sesijas un konta aizsardzība.",
+        "timeline": "Jūsu piezīmes, kā arī Google atjauninājumi, izvietojumi, satura un vietnes kartes izmaiņas.",
+        "annotations": "Jūsu piezīmes, kā arī Google atjauninājumi, izvietojumi, satura un vietnes kartes izmaiņas.",
+        "aiVisibility": "Zīmola pieminējumi un citāti no pieejamajiem pakalpojumu sniedzēju novērojumiem.",
+        "promptResearch": "Atrodiet datu kopas jautājumus, ko cilvēki uzdod AI par Jūsu tirgu, un vietnes, kas tiek citētas atbildēs.",
+        "promptExplorer": "Viens jautājums, vairāki modeļi. Salīdziniet, ko tie min un kuras lapas citē.",
+        "siteAudit": "Pārmeklējiet projekta vietni un pārskatiet problēmas pa URL.",
+        "projectContext": "Uzņēmums, auditorija, produkti un mērķi Jūsu aģentiem.",
+        "agentReports": "Saglabātas analīzes, kas koplietotas ar šī projekta dalībniekiem.",
+        "aiTracking": "Izsekojiet AI atbildes, zīmola pieminējumus un citētos avotus laika gaitā."
+      },
+      "titles": {
+        "account": "Konta iestatījumi",
+        "alerts": "Brīdinājumi",
+        "audit": "Audita žurnāls",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Pārskata panelis",
+        "docs": "Dokumentācija",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Darba sākšana",
+        "integrations": "Pakalpojumu sniedzēji",
+        "install": "Instalēšana",
+        "importFromAnotherInstance": "Importēšana no citas instances",
+        "instanceAdministration": "Instances administrēšana",
+        "keywordDetails": "Atslēgvārda detaļas",
+        "keywordResearch": "Atslēgvārdu izpēte",
+        "markets": "Tirgi",
+        "overview": "Pārskats",
+        "preferences": "Preferences",
+        "rankTracker": "Rank Tracker",
+        "run": "Izpilde",
+        "runs": "Izpildes",
+        "schedules": "Grafiki",
+        "usage": "Lietojums",
+        "pages": "Lapas",
+        "searchConsole": "Search Console",
+        "security": "Drošība",
+        "settings": "Iestatījumi",
+        "timeline": "Anotācijas",
+        "annotations": "Anotācijas",
+        "aiVisibility": "Zīmola redzamība",
+        "promptResearch": "Prompt Research",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekta konteksts",
+        "agentReports": "Pārskati",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instances administrators",
+        "manualMode": "Instances administrators · Manuālais režīms",
+        "schemaDrift": "Instances administrators · Shēmas novirze",
+        "workerDifferentQueues": "Instances administrators · Worker citās rindās",
+        "workerDown": "Instances administrators · Worker nedarbojas",
+        "workerStatusUnknown": "Instances administrators · Worker statuss nav zināms"
+      },
+      "privacyChoices": "Privātuma izvēles"
+    },
+    "workspace": {
+      "create": "Izveidot projektu",
+      "createDescription": "Sadarbojieties ar citiem jaunā projektā",
+      "empty": "Projekti, ko izveidojat un kuriem pievienojaties, parādās šeit ātrai konteksta pārslēgšanai.",
+      "find": "Meklēt projektu",
+      "findPlaceholder": "Meklēt projektu...",
+      "newProject": "Jauns projekts",
+      "noData": "{count, number} rindā - nav datu",
+      "project": "Projekts",
+      "projects": "Projekti",
+      "sample": "Parauga",
+      "switch": "Pārslēgt projektu",
+      "keywordCount": "{count, plural, =0 {# atslēgvārdu} zero {# atslēgvārdu} one {# atslēgvārds} other {# atslēgvārdi}}",
+      "defaultProject": {
+        "error": "Neizdevās atjaunināt noklusējuma projektu. Mēģiniet vēlreiz.",
+        "isDefault": "Noklusējuma projekts",
+        "isDefaultDescription": "Atzīmējiet, lai šis projekts neatvērtos pirmais.",
+        "label": "Noklusējuma projekts: {name}",
+        "makeDefault": "Iestatīt kā noklusējuma projektu",
+        "makeDefaultDescription": "Atveras pirmais pēc pierakstīšanās."
+      },
+      "limitReached": "Projektu limits sasniegts: {limit, plural, one {# projekts} zero {# projektu} other {# projekti}}",
+      "limitHelp": "Jūsu kontam var piederēt līdz {limit, plural, one {# projektam} zero {# projektiem} other {# projektiem}}. Noklikšķiniet, lai sazinātos ar atbalsta komandu un paaugstinātu limitu, vai dzēsiet projektu, kas vairs nav vajadzīgs.",
+      "limitSupportMessage": "Sveiki, vēlos paaugstināt savu projektu limitu. Manam kontam var piederēt līdz {limit, plural, one {# projektam} zero {# projektiem} other {# projektiem}}.",
+      "allProjects": "Visi projekti"
+    },
+    "writeMode": {
+      "migrationSettings": "Migrācijas iestatījumi",
+      "reasons": {
+        "migrated": "Projekts migrēts un atspējots",
+        "migrationHold": "Tikai lasāms migrācijas apturēšanas laikā"
+      },
+      "migrated": {
+        "detail": "Šis projekts ir pārcelts uz citu bisibility instanci. Rakstīšana un pozīciju pārbaudes ir izslēgtas, līdz atkārtoti aktivizēsiet projektu iestatījumos.",
+        "title": "Projekts migrēts - atspējots šajā instancē."
+      },
+      "migrationHold": {
+        "detail": "Lasīšana joprojām darbojas. Rakstīšana, importēšana, pakalpojumu sniedzēju maiņa un pozīciju pārbaužu palaišana ir apturēta. Lai atsāktu rakstīšanu, atceliet migrāciju iestatījumos. Sadaļā „Papildu“ redzēsiet, kad apturēšanu varēs automātiski atcelt; ik stundu palaistais fona process to drīz pēc tam atceļ.",
+        "title": "Projekts ir tikai lasīšanas režīmā - notiek migrācija."
+      }
+    },
+    "demo": {
+      "createAccount": "Izveidojiet savu kontu",
+      "editableOwner": {
+        "message": "Izmaiņas, ko šeit veicat, ir redzamas demo apmeklētājiem.",
+        "title": "Demo darbtelpa."
+      },
+      "editableViewer": {
+        "message": "Pārlūkojiet tikai lasāmus saglabātos datus. Izmaiņas un jaunas pārbaudes ir atspējotas."
+      },
+      "legacy": {
+        "message": "Iepazīstieties ar saglabātajām pozīcijām. Izmaiņas un jaunas pārbaudes ir atspējotas."
+      },
+      "readOnlyTitle": "Tikai lasāms demo.",
+      "snapshot": "Momentuzņēmums: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Atcelt",
+      "duration": "Parasti mazāk par minūti",
+      "errors": {
+        "keywordLimit": "Šī pakotne var ietvert līdz {limit, plural, zero {# atslēgvārdiem} one {# atslēgvārdam} other {# atslēgvārdiem}}.",
+        "rankCheckLimit": "Šī pakotne var ietvert līdz {limit, plural, zero {# pozīciju pārbaudēm} one {# pozīciju pārbaudei} other {# pozīciju pārbaudēm}} katram atslēgvārdam.",
+        "unsupportedHistory": "Šī pakotne satur vēsturi, kuru nevar eksportēt."
+      },
+      "exportError": "Neizdevās eksportēt instances importēšanas pakotni.",
+      "exporting": "Eksportē...",
+      "exportPackage": "Eksportēt pakotni",
+      "included": "Iekļauts",
+      "lastExport": {
+        "days": "Pēdējais eksports pirms {count, number} d",
+        "hours": "Pēdējais eksports pirms {count, number} h",
+        "justNow": "Pēdējais eksports tikko veikts",
+        "minutes": "Pēdējais eksports pirms {count, number} min",
+        "never": "Nekad nav eksportēts",
+        "yesterday": "Pēdējais eksports vakar"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Sliekšņi, mērķi un piegādes kanāli",
+          "label": "Brīdinājuma noteikumi"
+        },
+        "competitors": {
+          "description": "Izsekotie domēni un to etiķetes",
+          "label": "Konkurenti"
+        },
+        "keywords": {
+          "description": "Nosaukumi, birkas un mērķa URL",
+          "label": "Atslēgvārdi un birkas"
+        },
+        "notification_preferences": {
+          "description": "Projekta paziņojumu izvēles",
+          "label": "Paziņojumu preferences"
+        },
+        "projects": {
+          "description": "Nosaukums, domēns un importēšanas metadati",
+          "label": "Projekta detaļas"
+        },
+        "rank_checks": {
+          "description": "Visas saglabātās pozīcijas un pozīcijās esošie URL",
+          "label": "Pozīciju vēsture"
+        },
+        "saved_views": {
+          "description": "Nosaukumi un projektu filtru konfigurācijas",
+          "label": "Saglabātie skati"
+        }
+      },
+      "subtitle": "Pilna {projectName} kopija, kuru varat atjaunot pašizvietošanas vidē",
+      "success": "Pakotne eksportēta un lejupielādēta.",
+      "title": "Eksportēt projekta datus"
+    },
+    "announcements": {
+      "learnMore": "Uzzināt vairāk"
+    },
+    "realtime": {
+      "live": "Reāllaikā",
+      "reconnecting": "Pieslēdzas atkārtoti",
+      "connecting": "Pieslēdzas"
+    },
+    "activation": {
+      "action": "Aktivizēt plānu"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Iesaldēts"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projekta darbības",
+        "runCheck": "Palaist pārbaudi…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Šis projekts ir iesaldēts. <verify>Apstipriniet savas vietnes īpašumtiesības</verify>, lai to aktivizētu.",
+      "quickCheck": {
+        "title": "Palaist pārbaudi",
+        "description": "Izvēlieties, ko vēlaties pārbaudīt šim projektam.",
+        "rankCheckTitle": "Pozīciju pārbaude",
+        "rankCheckDescription": "{count, plural, zero {Pārbaudiet # izsekojamu atslēgvārdu un apskatiet izmaksas pirms sākšanas.} one {Pārbaudiet # izsekojamu atslēgvārdu un apskatiet izmaksas pirms sākšanas.} other {Pārbaudiet visus # izsekojamos atslēgvārdus un apskatiet izmaksas pirms sākšanas.}}",
+        "rankCheckEmpty": "Vēl nav izsekojamu atslēgvārdu. Atveriet Rank Tracker, lai pievienotu.",
+        "siteAuditTitle": "Vietnes audits",
+        "siteAuditDescription": "Pārmeklējiet lapas tehniskajam stāvoklim un SEO problēmām.",
+        "domainOverviewTitle": "Domēna pārskats",
+        "domainOverviewDescription": "Skatiet organisko datplūsmu, atslēgvārdus un domēna vēsturi.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Apskatiet Domain Rating, atsauces domēnus un saišu profilu.",
+        "allKeywordsTitle": "Pārbaudīt visus atslēgvārdus ({count})",
+        "sampleProjectNotice": "Paraugprojekti neveic īstas pārbaudes. Izvēlieties vai izveidojiet savu projektu, lai palaistu reālas pārbaudes.",
+        "paymentUnavailableError": "Šī projekta pakalpojumu sniedzēja savienojumam pašlaik nav pieejamas cenas. Pārbaudiet Pakalpojumu sniedzējus vai mēģiniet vēlreiz.",
+        "activationRequiredError": "Pirms reālu pārbaužu palaišanas verificējiet savu domēnu vai aktivizējiet plānu.",
+        "subscriptionRequiredError": "Šīs pārbaudes palaišanai nepieciešams maksas plāns.",
+        "contextLoadError": "Neizdevās ielādēt palaišanas iestatījumus. Mēģiniet vēlreiz."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

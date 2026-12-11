@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konversijos šiam projektui apibrėžiamos vieną kartą. Kiekvienas prijungtas analitikos šaltinis saugo savo kasdienius skaičius, o pirminis šaltinis yra numatytasis rodinys.",
+    "sources": {
+      "title": "Šaltiniai",
+      "description": "Pasirinkite pirminį šaltinį numatytajam rodiniui. Pakeitus jį, kiekvieno šaltinio duomenys išlieka ir prie diagramos pridedama pastaba.",
+      "connected": "Prijungta",
+      "notConnected": "Neprijungta",
+      "connect": "Prijungti",
+      "primary": "Pirminis",
+      "primaryFor": "Pirminis šaltinis: {source}",
+      "last28": "{count} per pastarąsias 28 dienas",
+      "lastDay": "Paskutinė diena su duomenimis: {date}",
+      "noData": "Kol kas nėra konversijų duomenų",
+      "ga4Together": "GA4 visus pagrindinius įvykius pateikia kartu.",
+      "plausibleOrganic": "Organinės paieškos tikslų konversijos, po vieną kasdienį skaičių kiekvienam tiksliniam puslapiui.",
+      "syncNow": "Sinchronizuoti dabar",
+      "syncing": "Sinchronizuojama...",
+      "syncError": "Šaltinio nepavyko sinchronizuoti.",
+      "syncActivation": "Šio šaltinio sinchronizavimui reikia mokamo plano. Aktyvavę mokamą planą galėsite jį sinchronizuoti. Jau importuoti duomenys lieka prieinami.",
+      "confirmTitle": "Pakeisti pirminį konversijų šaltinį?",
+      "confirmBody": "Diagramose kaip numatytasis rodinys bus naudojamas {source}. Esami duomenys išlieka, o pridėta pastaba paaiškins, kodėl atsirado pokytis.",
+      "confirmAction": "Keisti pirminį šaltinį",
+      "cancel": "Atsisakyti",
+      "error": "Pirminio šaltinio nepavyko įrašyti."
+    },
+    "comparison": {
+      "title": "Visi šaltiniai vienas šalia kito",
+      "description": "Įjungtos konversijos per pastarąsias 28 dienas, po vieną stulpelį kiekvienam prijungtam šaltiniui.",
+      "goal": "Konversija",
+      "primary": "Pirminis",
+      "notReported": "Nepateikta",
+      "empty": "Per pastarąsias 28 dienas nėra įjungtų konversijų.",
+      "tableLabel": "Konversijos pagal šaltinį"
+    },
+    "goals": {
+      "title": "Konversijos",
+      "description": "Galite pervadinti konversiją šiame projekte arba sustabdyti jos skaičiavimą. Įrankyje rodomas pavadinimas išlieka toks, kokį pateikia šaltinis.",
+      "emptyTitle": "Kol kas nėra konversijų",
+      "emptyDescription": "Kai prijungtas šaltinis praneš apie konversiją, ji bus rodoma čia.",
+      "sourceName": "Pavadinimas įrankyje",
+      "displayNameLabel": "Rodomas {name} pavadinimas",
+      "enabled": "Įjungta",
+      "countsRevenue": "Skaičiuoja pajamas",
+      "last28": "Pastarosios 28 dienos",
+      "error": "Konversijos nepavyko įrašyti."
+    }
+  }
+}

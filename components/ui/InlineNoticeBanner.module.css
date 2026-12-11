@@ -1,3 +1,12 @@
+@keyframes notice-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .viewport {
   flex: 1;
   min-width: 0;
@@ -8,26 +17,9 @@
   display: none;
 }
 
-.viewport:focus {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.viewport:focus .track {
-  animation: none;
-}
-
-.viewport:focus .duplicate {
-  display: none;
-}
-
 .track {
   display: flex;
   width: max-content;
-}
-
-.banner .track {
-  animation-duration: var(--notice-scroll-duration, 14s);
 }
 
 .copy {
@@ -39,12 +31,70 @@
   color: var(--fg-muted);
 }
 
-.banner[data-paused="true"] .track {
-  animation-play-state: paused;
+.measure {
+  display: inline-block;
 }
 
-.motionToggle {
-  flex-shrink: 0;
+.duplicate {
+  display: block;
+}
+
+.banner .track {
+  animation: notice-scroll var(--notice-scroll-duration, 14s) linear infinite;
+}
+
+@media (min-width: 640px) {
+  .banner:not([data-scroll]) .viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .banner:not([data-scroll]) .track {
+    animation: none;
+  }
+
+  .banner:not([data-scroll]) .copy {
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  .banner:not([data-scroll]) .duplicate {
+    display: none;
+  }
+}
+
+.banner[data-scroll="false"] .viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.banner[data-scroll="false"] .track {
+  animation: none;
+}
+
+.banner[data-scroll="false"] .copy {
+  min-width: 0;
+  padding-right: 0;
+}
+
+.banner[data-scroll="false"] .duplicate {
+  display: none;
+}
+
+.banner[data-scroll="true"] .viewport {
+  overflow: hidden;
+}
+
+.banner[data-scroll="true"] .track {
+  animation: notice-scroll var(--notice-scroll-duration, 14s) linear infinite;
+}
+
+.banner[data-scroll="true"] .copy {
+  padding-right: 3rem;
+}
+
+.banner[data-scroll="true"] .duplicate {
+  display: block;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -53,52 +103,40 @@
   }
 }
 
-@media (min-width: 640px) {
-  .viewport {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+.banner .viewport:focus-visible {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
 
-  .banner .track {
-    width: max-content;
-    animation: none;
-  }
+.banner .viewport:focus-visible .track {
+  animation: none;
+}
 
-  .copy {
-    min-width: 0;
-    padding-right: 0;
-  }
-
-  .duplicate {
-    display: none;
-  }
-
-  .motionToggle {
-    display: none;
-  }
+.banner .viewport:focus-visible .duplicate {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .viewport {
+  .banner[data-scroll="true"] .viewport,
+  .banner:not([data-scroll]) .viewport {
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .banner .track {
+  .banner[data-scroll="true"] .track,
+  .banner:not([data-scroll]) .track {
     width: max-content;
     animation: none;
   }
 
-  .copy {
+  .banner[data-scroll="true"] .copy,
+  .banner:not([data-scroll]) .copy {
     padding-right: 0;
     overflow: visible;
   }
 
-  .duplicate {
-    display: none;
-  }
-
-  .motionToggle {
+  .banner[data-scroll="true"] .duplicate,
+  .banner:not([data-scroll]) .duplicate {
     display: none;
   }
 }

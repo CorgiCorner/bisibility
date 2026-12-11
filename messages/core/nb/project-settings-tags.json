@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Søkeord",
+      "pages": "Sider",
+      "rule": "Regel",
+      "tag": "Tagg",
+      "actions": "Handlinger",
+      "usedIn": "Brukt i"
+    },
+    "delete": {
+      "cancel": "Avbryt",
+      "confirm": "Fjern tagg",
+      "error": "Taggen kunne ikke fjernes.",
+      "title": "Fjerne {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} søkeord og {segmentCount, plural, one {# segment bruker den.} other {# segmenter bruker den.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 søkeord og # segment bruker den.} other {1 søkeord og # segmenter bruker den.}}",
+      "usageKeywordOnly": "{count, plural, one {# søkeord bruker den.} other {# søkeord bruker den.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment bruker den.} other {# segmenter bruker den.}}"
+    },
+    "empty": "Ingen tagger ennå.",
+    "lead": "Ett sett tagger for hele prosjektet, brukt på sider og søkeord.",
+    "menu": "Flere handlinger for {name}",
+    "menuDelete": "Slett",
+    "menuEdit": "Rediger regel",
+    "menuMerge": "Slå sammen med…",
+    "menuRename": "Gi nytt navn",
+    "merge": {
+      "alerts": "{count, plural, one {# varsel} other {# varsler}}",
+      "cancel": "Avbryt",
+      "choose": "Tagg",
+      "confirm": "Slå sammen",
+      "error": "Taggen kunne ikke slås sammen.",
+      "keywordSegments": "{count, plural, one {# søkeordsegment} other {# søkeordsegmenter}}",
+      "keywords": "{count, plural, one {# søkeord} other {# søkeord}}",
+      "none": "Ingenting annet bruker denne taggen. Den blir slettet.",
+      "pages": "{count, plural, one {# side} other {# sider}}",
+      "rule": "Sideregelen flyttes fordi {target} ikke har noen.",
+      "savedViews": "{count, plural, one {# lagret visning} other {# lagrede visninger}}",
+      "summary": "{counts} flyttes til {target}.",
+      "title": "Slå {name} sammen med"
+    },
+    "new": "Ny tagg",
+    "rename": {
+      "cancel": "Avbryt",
+      "confirm": "Gi nytt navn",
+      "error": "Taggen kunne ikke få nytt navn.",
+      "exists": "{name} finnes allerede. Slå sammen med den i stedet.",
+      "label": "Nytt navn",
+      "required": "Skriv inn et taggnavn.",
+      "title": "Gi {name} nytt navn",
+      "tooLong": "Taggnavn kan ha høyst 48 tegn."
+    },
+    "rule": {
+      "hand": "for hånd",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} other {# URL-er}}"
+    },
+    "ruleLead": "En regel beholder taggen på sider som treffer, også sider som legges til senere.",
+    "tableLabel": "Prosjekttagger",
+    "usage": {
+      "alert": "{count, plural, one {# varsel} other {# varsler}}",
+      "keywordSegment": "{count, plural, one {# søkeordsegment} other {# søkeordsegmenter}}",
+      "none": "ikke brukt ennå",
+      "savedView": "{count, plural, one {# lagret visning} other {# lagrede visninger}}",
+      "tooltipAlerts": "Varsler: {names}",
+      "tooltipKeywordSegments": "Søkeordsegmenter: {names}",
+      "tooltipSavedViews": "Lagrede visninger: {names}"
+    },
+    "where": {
+      "body": "Filter på «Sider», «Etter tagg» og «Sammenlign». Filter og lagrede visninger i Rank Tracker. Mål for varselregel. Filteret «Alle tagger» på «Dashbord».",
+      "title": "Hvor tagger brukes"
+    }
+  }
+}

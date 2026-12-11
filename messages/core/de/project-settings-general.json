@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Nach deiner Bestätigung",
+      "cancel": "Abbrechen",
+      "competitorHistory": "Frühere Wettbewerberdaten gehören zur alten Domain; neue Prüfungen vergleichen mit der neuen.",
+      "confirmationFirst": "Bestätigung leer lassen, um die erste Domain festzulegen",
+      "confirmationFirstError": "Lass die Bestätigung leer, um die erste Domain dieses Projekts festzulegen.",
+      "confirmationMustMatch": "Die Bestätigung muss mit {domain} übereinstimmen.",
+      "confirmationWithDomain": "Zur Bestätigung {domain} eingeben",
+      "confirm": "Domainänderung bestätigen",
+      "confirming": "Wird bestätigt",
+      "description": "Ändert die Domain, die dieses Projekt bei neuen Prüfungen verfolgt.",
+      "error": "Die Domain konnte nicht geändert werden.",
+      "futureChecks": "Bisherige Prüfungen bleiben unverändert. Neue Prüfungen erfassen die neue Domain und ihre Subdomains.",
+      "newDomain": "Neue Domain",
+      "title": "Neue Projektdomain bestätigen",
+      "recommendNewProjectTitle": "Ideal für Projekte ohne bisherige Daten",
+      "recommendNewProjectBody": "Wenn dieses Projekt bereits Daten hat, erstellen Sie ein neues Projekt, damit sich alte und neue Domain nicht vermischen.",
+      "createNewProject": "Neues Projekt erstellen",
+      "learnMoreDocs": "Wie sich Domainänderungen auf den Verlauf auswirken"
+    },
+    "projectDetails": {
+      "changeDomain": "Domain ändern",
+      "copyProjectId": "Projekt-ID kopieren",
+      "description": "Name, Domain und ID dieses Projekts.",
+      "domain": "Domain",
+      "domainHelp": "Ein Check ordnet dir ein Ergebnis zu, wenn diese Domain darin vorkommt. Eine Änderung erfordert eine Bestätigung.",
+      "name": "Projektname",
+      "nameRequired": "Gib einen Projektnamen ein.",
+      "nameTooLong": "Projektnamen dürfen höchstens 120 Zeichen lang sein.",
+      "projectId": "Projekt-ID",
+      "saveError": "Die Projektdetails konnten nicht gespeichert werden.",
+      "title": "Projektdetails"
+    },
+    "validation": {
+      "confirmationTooLong": "Die Bestätigung darf höchstens 253 Zeichen lang sein.",
+      "domainTooLong": "Domains dürfen höchstens 253 Zeichen lang sein.",
+      "invalidDomain": "Gib eine Domain wie example.com ein."
+    },
+    "domainVerification": {
+      "title": "Domain-Bestätigung",
+      "description": "Bestätige die Inhaberschaft, um Funktionen für deine Domain freizuschalten.",
+      "verifiedDns": "Über DNS bestätigt",
+      "verifiedSearch": "Über Search Console bestätigt",
+      "unverified": "Nicht bestätigt",
+      "recordHost": "Host des TXT-Eintrags",
+      "recordValue": "Wert des TXT-Eintrags",
+      "copy": "Wert kopieren",
+      "startDns": "DNS-TXT verwenden",
+      "startSearch": "Search Console verwenden",
+      "check": "Jetzt prüfen",
+      "error": "Die Domain-Bestätigung konnte nicht aktualisiert werden. Versuche es erneut.",
+      "copied": "Kopiert.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Fügen Sie den obigen TXT-Eintrag in Cloudflare DNS mit Proxy-Status „Nur DNS“ (TTL Auto) hinzu und klicken Sie dann auf Jetzt prüfen.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Verbinden Sie eine bestätigte Google Search Console-Property für diese Domain und klicken Sie dann auf Jetzt prüfen.",
+      "searchConsoleConnect": "Google Search Console verbinden",
+      "notFound": "Bestätigungsnachweis noch nicht gefunden. Fügen Sie den Eintrag hinzu oder verbinden Sie die Search Console und versuchen Sie es erneut.",
+      "recordFullHost": "Vollständiger Host"
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "작업",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: 키워드 추가",
+        "exportKeywords": "Rank Tracker: 키워드 내보내기",
+        "importCsv": "Rank Tracker: CSV 가져오기",
+        "signOut": "로그아웃",
+        "toggleTheme": "테마 전환",
+        "newProject": "New project"
+      },
+      "close": "닫기",
+      "closeAriaLabel": "명령 팔레트 닫기",
+      "dialogAriaLabel": "명령 팔레트",
+      "groups": {
+        "keywords": "키워드",
+        "markets": "마켓",
+        "navigate": "이동",
+        "onThisPage": "현재 페이지",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "계정",
+        "downloadFile": "파일 다운로드",
+        "goTo": "이동",
+        "keyword": "키워드",
+        "market": "마켓",
+        "newKeyword": "새 키워드",
+        "theme": "테마",
+        "uploadFile": "파일 업로드",
+        "project": "Project"
+      },
+      "marketNavigation": "{market}의 {section}",
+      "navigation": {
+        "docs": "문서 및 셀프 호스팅"
+      },
+      "noMatches": "일치하는 항목 없음",
+      "open": "열기",
+      "placeholder": "키워드, 화면, 작업 검색...",
+      "search": "검색",
+      "searchTooltip": "검색 ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "사이드바 접기",
+      "expandSidebar": "사이드바 펼치기",
+      "badges": {
+        "experimental": "실험 기능",
+        "new": "신규"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "순위를 추적하고 키워드, 웹사이트, 백링크, 사이트 상태를 분석해요."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "AI 답변에서 브랜드 가시성을 추적해요."
+        },
+        "reports": {
+          "label": "데이터 및 리포트",
+          "tag": "데이터",
+          "tooltip": "연결된 검색 데이터와 저장된 리포트를 확인해요."
+        },
+        "project": {
+          "label": "프로젝트",
+          "tag": "프로젝트",
+          "tooltip": "프로젝트 설정과 공유 작업을 관리해요."
+        }
+      },
+      "items": {
+        "alerts": "알럿",
+        "backlinks": "Backlinks",
+        "competitors": "경쟁사",
+        "dashboard": "대시보드",
+        "domainOverview": "Domain Overview",
+        "install": "설치",
+        "integrations": "프로바이더",
+        "keywordResearch": "키워드 리서치",
+        "markets": "마켓",
+        "rankTracker": "Rank Tracker",
+        "runs": "실행",
+        "schedules": "스케줄",
+        "usage": "사용량",
+        "pages": "페이지",
+        "searchConsole": "Search Console",
+        "annotations": "주석",
+        "settings": "설정",
+        "aiVisibility": "브랜드 가시성",
+        "promptResearch": "프롬프트 리서치",
+        "promptExplorer": "모델 플레이그라운드",
+        "siteAudit": "Site Audit",
+        "projectContext": "프로젝트 컨텍스트",
+        "agentReports": "리포트",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP 플레이그라운드"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "AI 검색",
+          "promptTracker": "Prompt Tracker",
+          "promptResearch": "프롬프트 리서치",
+          "brandVisibility": "브랜드 가시성"
+        },
+        "modelPlayground": {
+          "promptPlayground": "프롬프트 플레이그라운드",
+          "compareModels": "모델 비교",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "에이전트 리포트"
+        }
+      },
+      "menu": "메뉴"
+    },
+    "notifications": {
+      "empty": "알림이 없어요",
+      "markAllRead": "모두 읽음으로 표시",
+      "markReadError": "알림을 읽음으로 표시하지 못했어요. 다시 시도해 주세요.",
+      "title": "알림",
+      "incident": {
+        "title": "프로바이더 증빙 검토",
+        "resolved": "프로바이더 증빙 검토가 완료됐어요.",
+        "noRepeat": "이 조회는 자동으로 재시도하지 않았어요.",
+        "counts": "{results}, {costs}.",
+        "resultUnderReviewCount": "{count, plural, other {검토 중인 결과 #건}}",
+        "resultRecoveredCount": "{count, plural, other {복구된 결과 #건}}",
+        "resultPartialCount": "{count, plural, other {부분 결과 #건}}",
+        "resultProviderErrorCount": "{count, plural, other {프로바이더 오류 #건}}",
+        "resultMissingCount": "{count, plural, other {누락된 결과 #건}}",
+        "costMeasuredCount": "{count, plural, other {조회 #건 비용 실측}}",
+        "costUnknownCount": "{count, plural, other {조회 #건 비용 알 수 없음}}",
+        "costUnderReviewCount": "{count, plural, other {조회 #건 비용 검토 중}}",
+        "costConflictCount": "{count, plural, other {조회 #건 비용 충돌}}"
+      },
+      "summary": {
+        "manualTitle": "수동 조회 요약",
+        "scheduledTitle": "예약 조회: {window} UTC",
+        "down": "{count, plural, other {하락 #건}}",
+        "up": "{count, plural, other {상승 #건}}",
+        "failed": "{count, plural, other {실패 #건}}",
+        "under_review": "{count, plural, other {검토 중 #건}}",
+        "unchanged": "{count, plural, other {변동 없음 #건}}",
+        "new": "{count, plural, other {신규 #건}}",
+        "linkedIncidents": "{count, plural, other {연결된 인시던트 #건}}",
+        "clientScheduledTitle": "예약 조회: {window} ({timeZone})",
+        "viewRuns": "실행 보기",
+        "viewIncident": "인시던트 보기"
+      },
+      "openIncidents": "미해결 인시던트",
+      "allNotifications": "모든 알림",
+      "filterError": "미해결 인시던트를 불러오지 못했어요.",
+      "allTab": "전체",
+      "incidentsTab": "인시던트",
+      "accountBlock": {
+        "title": "{provider} 연결 일시 중지됨",
+        "body": "프로바이더 메뉴에서 계정을 확인하세요. 기존 스케줄은 그대로 유지돼요.",
+        "resolvedTitle": "{provider} 계정 확인 완료",
+        "resolvedBody": "남은 정산 보류 건이 없다면 이후 조회에 이 연결을 사용할 수 있어요. 누락된 조회는 자동으로 재시도되지 않아요.",
+        "billing": "프로바이더 메뉴에서 계정 결제 상태나 잔여 한도를 확인하세요.",
+        "credentials": "프로젝트 소유자에게 프로바이더 메뉴에서 인증 정보를 업데이트해 달라고 요청하세요.",
+        "restricted": "프로바이더 메뉴에서 계정 권한을 확인하세요."
+      }
+    },
+    "operations": {
+      "actionError": "이 작업을 업데이트하지 못했어요. 새로고침 후 다시 시도해 주세요.",
+      "activity": "활동",
+      "closeActivity": "활동 닫기",
+      "gsc": {
+        "states": {
+          "completed": "완료",
+          "delayed": "지연됨",
+          "failed": "실패",
+          "importing": "가져오는 중",
+          "paused": "일시 중지됨",
+          "queued": "대기 중",
+          "reconnectRequired": "다시 연결 필요",
+          "statusUnavailable": "상태 확인 불가",
+          "waitingForData": "데이터 대기 중",
+          "waitingForGoogle": "Google 응답 대기 중"
+        },
+        "title": "Search Console 가져오기"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "이번 달(UTC 기준) 보고된 프로바이더 비용: {spent} / 월간 프로젝트 예산 한도: {cap}. 사용량에서 현재 한도와 미정산 내역을 확인하세요.",
+          "budgetWithoutAmounts": "사용량 확인이 필요해요. 예산과 미정산 내역을 확인한 뒤 다시 시도해 주세요.",
+          "keywordArchived": "조회가 시작되기 전에 이 키워드가 보관되어 비용이 발생하기 전에 중단됐어요.",
+          "marketInactive": "이 키워드의 마켓이 일시 중지되어 비용이 발생하기 전에 조회가 중단됐어요.",
+          "noProvider": "이 실행을 시작하려면 프로바이더 메뉴에서 선택한 데이터 소스를 확인하세요.",
+          "providerUnavailable": "지금은 프로바이더에 연결할 수 없어요. 다시 연결되면 실행이 자동으로 시작돼요.",
+          "waiting": "이 실행은 시작 대기 중이에요. 준비되면 자동으로 이어서 진행돼요.",
+          "workerCloud": "지금은 백그라운드 워커에 연결할 수 없어요. 다시 연결되면 실행이 자동으로 시작돼요.",
+          "workerSelfHost": "백그라운드 워커가 실행 중이 아니에요. 워커를 재시작하면 실행이 자동으로 시작돼요."
+        },
+        "keywordCount": "{count, plural, other {키워드 #개}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "추적 중인 모든 키워드",
+          "filter": "필터",
+          "legacy_schedule": "스케줄",
+          "rerun": "재실행 선택",
+          "retry_failed": "실패한 대상",
+          "scheduled_due": "예정된 스케줄 항목",
+          "selected": "선택한 키워드",
+          "single": "단일 키워드"
+        },
+        "targetUnit": "{count, plural, other {대상}}",
+        "titles": {
+          "api": "API 실행",
+          "manual": "수동 실행",
+          "retry": "재시도 실행",
+          "scheduled": "예약 실행"
+        }
+      },
+      "emptyDescription": "진행 중인 순위 조회나 가져오기가 없어요. 완료된 순위 조회 기록은 '실행'에서, 가져오기 기록은 'Search Console'에서 확인할 수 있어요.",
+      "emptyTitle": "실행 중인 작업 없음",
+      "pillAria": "{count, plural, =0 {작업 없음} other {작업 #건({state}), 활동 열기}}",
+      "pillTitle": "{count, plural, =0 {작업 없음} other {작업 #건({state})}}",
+      "runs": "실행",
+      "stale": "실시간 업데이트를 사용할 수 없어 마지막으로 확인된 작업을 표시하고 있어요.",
+      "states": {
+        "blocked": "차단됨",
+        "failed": "실패",
+        "running": "실행 중",
+        "waiting": "대기 중"
+      },
+      "viewAll": "모든 실행 보기",
+      "recent": {
+        "title": "최근 실행",
+        "pill": "최근",
+        "dismiss": "닫기",
+        "counts": "{completed, plural, other {완료 #건}} · {up, plural, other {상승 #건}} · {down, plural, other {하락 #건}} · {failed, plural, other {실패 #건}}",
+        "underReview": "검토 중 {count, number}건",
+        "incident": "인시던트 보기",
+        "outcomes": {
+          "succeeded": "완료",
+          "partial": "부분 완료",
+          "failed": "실패",
+          "deferred": "보류됨",
+          "unconfirmed": "미확인"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "체험판",
+      "trialDaysShort": "{days, plural, other {체험판 · #일}}",
+      "trialDays": "{days, plural, other {체험판 · #일 남음}}",
+      "free": "Free",
+      "freeTitle": "Free 요금제예요. 설정은 저장되지만 조회는 실행되지 않아요. 조회를 실행하려면 유료 요금제를 활성화하세요."
+    },
+    "userMenu": {
+      "accountMenu": "계정 메뉴",
+      "accountSettings": "계정 설정",
+      "discord": "Discord",
+      "docs": "문서 및 셀프 호스팅",
+      "feedback": "피드백 보내기",
+      "homepage": "홈페이지",
+      "github": "GitHub",
+      "roleInProject": "{project}의 {role}",
+      "roles": {
+        "admin": "관리자",
+        "auditor": "감사자",
+        "member": "멤버",
+        "owner": "소유자",
+        "viewer": "뷰어"
+      },
+      "signOut": "로그아웃",
+      "signOutError": "로그아웃하지 못했어요. 다시 시도해 주세요.",
+      "fallbackName": "내 계정",
+      "opensInNewTab": "{label} (새 탭에서 열림)",
+      "activity": "활동 및 배지"
+    },
+    "market": {
+      "add": "마켓 추가",
+      "all": "모든 활성 마켓",
+      "count": "{count, plural, =0 {비어 있음} other {키워드 #개}}",
+      "dialog": "마켓 전환",
+      "empty": "첫 마켓을 추가해 키워드를 추적할 지역과 언어를 선택하세요.",
+      "find": "마켓 찾기",
+      "findPlaceholder": "마켓 찾기...",
+      "list": "마켓",
+      "noMatches": "일치하는 마켓이 없어요.",
+      "noMarkets": "마켓 없음",
+      "paused": "일시 중지됨"
+    },
+    "header": {
+      "toolbar": "헤더 컨트롤",
+      "changeContext": "컨텍스트 변경",
+      "copyRunId": "실행 ID 복사",
+      "gettingStartedProgress": "초기 설정, {total, plural, other {#단계}} 중 {settled}단계 완료",
+      "noMarkets": "마켓 없음",
+      "subtitles": {
+        "account": "프로젝트 설정과 별도로 bisibility 계정을 관리해요.",
+        "alerts": "순위가 변동되면 알림을 받아요.",
+        "audit": "프로젝트 변경 이력과 보안 이벤트를 확인해요.",
+        "backlinks": "사이트에 연결된 백링크와 변동 사항, 실행 전 예상 비용을 확인해요.",
+        "competitors": "추적 중인 키워드를 기준으로 경쟁사를 비교 분석해요.",
+        "docs": "bisibility를 설치하고 구성하며 셀프 호스팅하는 방법을 확인해요.",
+        "domainOverview": "원하는 도메인의 예상 자연 검색 가시성을 분석해요.",
+        "gettingStartedComplete": "완료됐어요. 아래 항목은 모두 선택 사항이에요.",
+        "gettingStartedIncomplete": "첫 순위 확인까지 4단계예요.",
+        "integrations": "데이터 프로바이더와 분석 소스를 연결해요.",
+        "install": "AI 에이전트, 에디터, 스크립트에서도 이곳과 동일한 데이터를 그대로 사용할 수 있어요.",
+        "importFromAnotherInstance": "일회용 마이그레이션 토큰으로 이 프로젝트에 데이터를 이전해요.",
+        "instanceAdministration": "성장 지표, 사용량, 계정을 관리해요.",
+        "instanceAdministrationAudit": "인스턴스 관리자 활동과 결과를 확인해요.",
+        "instanceAdministrationOverview": "워커 상태와 운영 진단을 확인해요.",
+        "keywordResearch": "조회 전 비용을 미리 확인하면서 추적할 가치가 있는 검색어를 찾아요.",
+        "markets": "위치, 키워드 기본값, 마켓 상태를 관리해요.",
+        "preferences": "테마와 개인 기본 설정을 관리해요.",
+        "runs": "이 프로젝트의 순위 조회, Prompt Tracker, Search Console 가져오기 기록이에요.",
+        "pages": "프로젝트에 등록된 URL을 한 행씩 표시해요.",
+        "searchConsole": "Google이 보고한 데이터, 비공개한 항목, 보관 중인 데이터를 확인해요.",
+        "security": "비밀번호, 세션, 계정 보호를 관리해요.",
+        "timeline": "메모와 함께 Google 업데이트, 배포, 콘텐츠, 사이트맵 변경 이력을 확인해요.",
+        "annotations": "메모와 함께 Google 업데이트, 배포, 콘텐츠, 사이트맵 변경 이력을 확인해요.",
+        "aiVisibility": "사용 가능한 프로바이더 관측 데이터에서 브랜드 언급과 인용을 확인해요.",
+        "promptResearch": "해당 마켓에 대해 사람들이 AI에 묻는 질문과 답변에 인용된 사이트를 찾아요.",
+        "promptExplorer": "하나의 질문으로 여러 모델을 비교해 어떤 브랜드가 언급되고 어떤 페이지가 인용되는지 확인해요.",
+        "siteAudit": "프로젝트 사이트를 크롤링하고 URL별로 이슈를 점검해요.",
+        "projectContext": "에이전트가 참고할 비즈니스, 대상 고객, 제품, 목표를 설정해요.",
+        "agentReports": "저장해 두고 이 프로젝트 멤버와 공유하는 분석 리포트예요.",
+        "aiTracking": "시간에 따른 AI 답변, 브랜드 언급, 인용 출처 변화를 모니터링해요."
+      },
+      "titles": {
+        "account": "계정 설정",
+        "alerts": "알럿",
+        "audit": "감사 로그",
+        "backlinks": "Backlinks",
+        "competitors": "경쟁사",
+        "dashboard": "대시보드",
+        "docs": "문서",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "초기 설정",
+        "integrations": "프로바이더",
+        "install": "설치",
+        "importFromAnotherInstance": "다른 인스턴스에서 가져오기",
+        "instanceAdministration": "인스턴스 관리",
+        "keywordDetails": "키워드 상세",
+        "keywordResearch": "키워드 리서치",
+        "markets": "마켓",
+        "overview": "개요",
+        "preferences": "환경설정",
+        "rankTracker": "Rank Tracker",
+        "run": "실행",
+        "runs": "실행",
+        "schedules": "스케줄",
+        "usage": "사용량",
+        "pages": "페이지",
+        "searchConsole": "Search Console",
+        "security": "보안",
+        "settings": "설정",
+        "timeline": "주석",
+        "annotations": "주석",
+        "aiVisibility": "브랜드 가시성",
+        "promptResearch": "프롬프트 리서치",
+        "promptExplorer": "모델 플레이그라운드",
+        "siteAudit": "Site Audit",
+        "projectContext": "프로젝트 컨텍스트",
+        "agentReports": "리포트",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP 플레이그라운드"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "인스턴스 관리",
+        "manualMode": "인스턴스 관리 · 수동 모드",
+        "schemaDrift": "인스턴스 관리 · 스키마 불일치",
+        "workerDifferentQueues": "인스턴스 관리 · 워커 큐 불일치",
+        "workerDown": "인스턴스 관리 · 워커 중단",
+        "workerStatusUnknown": "인스턴스 관리 · 워커 상태 알 수 없음"
+      },
+      "privacyChoices": "개인정보 설정"
+    },
+    "workspace": {
+      "create": "프로젝트 만들기",
+      "createDescription": "새 프로젝트에서 팀원과 협업",
+      "empty": "만들거나 참여한 프로젝트가 여기에 표시되어 빠르게 전환할 수 있어요.",
+      "find": "프로젝트 찾기",
+      "findPlaceholder": "프로젝트 찾기...",
+      "newProject": "새 프로젝트",
+      "noData": "{count, number}개 대기 중 - 데이터 없음",
+      "project": "프로젝트",
+      "projects": "프로젝트",
+      "sample": "샘플",
+      "switch": "프로젝트 전환",
+      "keywordCount": "{count, plural, =0 {키워드 #개} other {키워드 #개}}",
+      "defaultProject": {
+        "error": "기본 프로젝트를 변경하지 못했어요. 다시 시도해 주세요.",
+        "isDefault": "기본 프로젝트",
+        "isDefaultDescription": "선택하면 로그인 시 이 프로젝트가 먼저 열리지 않아요.",
+        "label": "기본 프로젝트: {name}",
+        "makeDefault": "기본 프로젝트로 설정",
+        "makeDefaultDescription": "로그인할 때 가장 먼저 열려요."
+      },
+      "limitReached": "{limit, plural, other {프로젝트 #개}} 한도 도달",
+      "limitHelp": "계정당 소유할 수 있는 프로젝트는 최대 {limit, plural, other {#개}}예요. 클릭해서 고객지원에 한도 상향을 문의하거나 더 이상 필요 없는 프로젝트를 삭제하세요.",
+      "limitSupportMessage": "안녕하세요. 프로젝트 한도를 높이고 싶어요. 현재 계정에서 소유할 수 있는 프로젝트는 최대 {limit, plural, other {#개}}예요.",
+      "allProjects": "모든 프로젝트"
+    },
+    "writeMode": {
+      "migrationSettings": "마이그레이션 설정",
+      "reasons": {
+        "migrated": "프로젝트 마이그레이션 완료 및 비활성화됨",
+        "migrationHold": "마이그레이션 보류 중 읽기 전용"
+      },
+      "migrated": {
+        "detail": "이 프로젝트는 다른 bisibility 인스턴스로 이전됐어요. 설정에서 다시 활성화할 때까지 쓰기와 순위 조회가 중지돼요.",
+        "title": "프로젝트 이전 완료 - 이 인스턴스에서는 비활성화됐어요."
+      },
+      "migrationHold": {
+        "detail": "읽기는 계속 가능해요. 쓰기, 가져오기, 프로바이더 변경, 순위 조회 시작은 일시 중지돼요. 쓰기를 재개하려면 설정에서 마이그레이션을 취소하세요. 고급 설정에서 보류 자동 해제 가능 시각을 확인할 수 있으며, 이후 매시간 실행되는 워커가 곧 해제해요.",
+        "title": "프로젝트가 읽기 전용이에요 - 마이그레이션 진행 중."
+      }
+    },
+    "demo": {
+      "createAccount": "계정 만들기",
+      "editableOwner": {
+        "message": "여기에서 변경한 내용은 데모 방문자에게 표시돼요.",
+        "title": "데모 워크스페이스예요."
+      },
+      "editableViewer": {
+        "message": "저장된 데이터를 읽기 전용으로 둘러볼 수 있어요. 변경과 새 조회는 비활성화되어 있어요."
+      },
+      "legacy": {
+        "message": "저장된 순위를 둘러보세요. 변경과 새 조회는 비활성화되어 있어요."
+      },
+      "readOnlyTitle": "읽기 전용 데모예요.",
+      "snapshot": "스냅샷: {date} UTC"
+    },
+    "backup": {
+      "cancel": "취소",
+      "duration": "보통 1분 이내 소요",
+      "errors": {
+        "keywordLimit": "이 패키지에는 키워드를 최대 {limit, plural, other {#개}}까지 포함할 수 있어요.",
+        "rankCheckLimit": "이 패키지에는 키워드당 순위 조회를 최대 {limit, plural, other {#건}}까지 포함할 수 있어요.",
+        "unsupportedHistory": "이 패키지에 내보낼 수 없는 기록이 포함되어 있어요."
+      },
+      "exportError": "인스턴스 가져오기 패키지 내보내기에 실패했어요.",
+      "exporting": "내보내는 중...",
+      "exportPackage": "패키지 내보내기",
+      "included": "포함됨",
+      "lastExport": {
+        "days": "마지막 내보내기: {count, number}일 전",
+        "hours": "마지막 내보내기: {count, number}시간 전",
+        "justNow": "마지막 내보내기: 방금 전",
+        "minutes": "마지막 내보내기: {count, number}분 전",
+        "never": "내보내기 기록 없음",
+        "yesterday": "마지막 내보내기: 어제"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "임계값, 대상, 전송 채널",
+          "label": "알럿 규칙"
+        },
+        "competitors": {
+          "description": "추적 중인 도메인 및 라벨",
+          "label": "경쟁사"
+        },
+        "keywords": {
+          "description": "키워드명, 태그, 타깃 URL",
+          "label": "키워드 및 태그"
+        },
+        "notification_preferences": {
+          "description": "프로젝트 알림 설정",
+          "label": "알림 설정"
+        },
+        "projects": {
+          "description": "이름, 도메인, 가져오기 메타데이터",
+          "label": "프로젝트 정보"
+        },
+        "rank_checks": {
+          "description": "보존된 모든 순위 및 노출 URL",
+          "label": "순위 기록"
+        },
+        "saved_views": {
+          "description": "이름 및 프로젝트 필터 구성",
+          "label": "저장된 뷰"
+        }
+      },
+      "subtitle": "셀프 호스팅 환경에 복원할 수 있는 {projectName}의 전체 사본",
+      "success": "패키지를 내보내고 다운로드했어요.",
+      "title": "프로젝트 데이터 내보내기"
+    },
+    "announcements": {
+      "learnMore": "자세히 보기"
+    },
+    "realtime": {
+      "live": "실시간",
+      "reconnecting": "다시 연결 중",
+      "connecting": "연결 중"
+    },
+    "activation": {
+      "action": "요금제 활성화"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "동결됨"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "프로젝트 작업",
+        "runCheck": "확인 실행…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "이 프로젝트는 동결되었습니다. 활성화하려면 <verify>웹사이트 소유권을 확인</verify>하세요.",
+      "quickCheck": {
+        "title": "확인 실행",
+        "description": "이 프로젝트에서 확인할 항목을 선택하세요.",
+        "rankCheckTitle": "순위 확인",
+        "rankCheckDescription": "{count, plural, other {추적 중인 키워드 #개를 확인하고 시작 전에 비용을 검토합니다.}}",
+        "rankCheckEmpty": "추적 중인 키워드가 없습니다. Rank Tracker를 열어 추가하세요.",
+        "siteAuditTitle": "사이트 감사",
+        "siteAuditDescription": "페이지를 크롤링해 기술 상태와 SEO 문제를 점검합니다.",
+        "domainOverviewTitle": "도메인 개요",
+        "domainOverviewDescription": "오가닉 트래픽, 순위 키워드 및 도메인 기록을 확인합니다.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating, 참조 도메인 및 링크 프로필을 검토합니다.",
+        "allKeywordsTitle": "모든 키워드 확인 ({count})",
+        "sampleProjectNotice": "샘플 프로젝트에서는 실제 검사를 실행할 수 없습니다. 실시간 검사를 실행하려면 본인 프로젝트를 선택하거나 생성하세요.",
+        "paymentUnavailableError": "현재 이 프로젝트의 공급자 연결에 대한 요금 정보를 불러올 수 없습니다. 공급자 설정을 확인하거나 다시 시도해 주세요.",
+        "activationRequiredError": "실시간 검사를 실행하기 전에 도메인을 인증하거나 요금제를 활성화하세요.",
+        "subscriptionRequiredError": "이 검사를 실행하려면 유료 요금제가 필요합니다.",
+        "contextLoadError": "실행 설정을 불러오지 못했습니다. 다시 시도해 주세요."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

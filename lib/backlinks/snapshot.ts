@@ -2,6 +2,7 @@ import "server-only";
 import type { ActionPaymentReceipt } from "@/lib/action-payment/contract";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { recordOverviewMetricPoint } from "@/lib/project-overview-refresh/metric-points";
 import {
   instanceLookupTtl,
   projectCacheFreshness,
@@ -109,7 +110,7 @@ export async function persistBacklinksSnapshot(input: {
   totalRowsAvailable: number;
 }) {
   const expiresAt = new Date(backlinksCachedUntil(input.fetchedAt));
-  return prisma.$transaction((tx) =>
+  const created = await prisma.$transaction((tx) =>
     tx.backlinkSnapshot.create({
       data: {
         costCents: input.costCents,
@@ -136,6 +137,14 @@ export async function persistBacklinksSnapshot(input: {
       include: { rows: true },
     }),
   );
+  await recordOverviewMetricPoint({
+    projectId: input.projectId,
+    source: "backlinks",
+    capturedAt: input.fetchedAt,
+    domainRating: input.summary.domainRank,
+    referringDomains: input.summary.referringDomainsTotal,
+  });
+  return created;
 }
 
 export function findCurrentBacklinksSnapshot(input: {

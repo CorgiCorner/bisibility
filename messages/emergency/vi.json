@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Ứng dụng không thể hiển thị trang này. Hãy tải lại để thử lại.",
+      "retry": "Tải lại ứng dụng",
+      "title": "Đã xảy ra lỗi"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Quay lại ứng dụng",
+        "description": "Trình theo dõi không thể hoàn tất yêu cầu này. Hãy thử lại, hoặc quay lại ứng dụng trong lúc trang này đang được khôi phục.",
+        "retry": "Thử lại",
+        "status": "500 - lỗi máy chủ",
+        "title": "Trình theo dõi gặp lỗi"
+      },
+      "notFound": {
+        "backToApp": "Quay lại ứng dụng",
+        "description": "Trang này có thể đã được chuyển đi, hoặc chưa từng tồn tại.",
+        "status": "404 - không tìm thấy",
+        "title": "Trang này không khả dụng"
+      }
+    }
+  }
+}

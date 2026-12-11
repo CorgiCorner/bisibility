@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Minden futás",
+      "alphabeticalByKeyword": "Betűrendben, kulcsszó szerint.",
+      "alphabetical": "Betűrend",
+      "allTargets": "Összes",
+      "api": "API",
+      "archived": "Archivált",
+      "cancel": "Mégse",
+      "cancelling": "Megszakítás alatt",
+      "cancelRun": "Futás megszakítása",
+      "copyParentRunId": "Szülő futásazonosító másolása",
+      "copyRunId": "Futásazonosító másolása: {id}",
+      "cost": "Költség",
+      "duration": "Időtartam",
+      "emptyDescription": "A futások itt jelennek meg, ha egy futás elindul - kézzel, ütemezésből vagy az API-n keresztül.",
+      "emptyTitle": "Még nincs futás",
+      "firstCheck": "Első ellenőrzés: {relative}",
+      "firstCheckIn": "Első ellenőrzés",
+      "filterTargets": "Követési célok szűrése",
+      "from": "ettől",
+      "history": "Előzmények",
+      "inProgress": "Folyamatban",
+      "keepRun": "Futás megtartása",
+      "keyword": "Kulcsszó",
+      "launchedBy": "Indította",
+      "loadMore": "Továbbiak betöltése",
+      "loadTwentyMore": "További 20 betöltése",
+      "loadingTargets": "A további követési célokat nem sikerült betölteni. Próbáld újra.",
+      "manualRun": "Manuális futás",
+      "manageSchedules": "Ütemezések kezelése",
+      "newRunsWhileReading": "{count, plural, one {# futás indult el, amíg ezt nézted} other {# futás indult el, amíg ezt nézted}}",
+      "newestFirst": "Legújabb először",
+      "newestFirstActive": "Legújabb először, amíg ez a futás aktív.",
+      "nextCheck": "Következő ellenőrzés: {relative}",
+      "nextSevenDays": "Következő 7 nap · a legkorábbi elöl",
+      "noScheduledRuns": "A következő 7 napban nincs esedékes ütemezett futás.",
+      "notStarted": "Nem indult el",
+      "nothingBilled": "nincs számlázva",
+      "nothingSent": "Semmit nem küldtünk el.",
+      "planned": "Tervezett",
+      "plannedRun": "Tervezett futás",
+      "plannedRunCount": "{count, plural, one {# tervezett futás} other {# tervezett futás}}",
+      "progress": "Haladás",
+      "progressAria": "A futás haladása: {progress}",
+      "provider": "Szolgáltató",
+      "aTeamMember": "egy csapattag",
+      "durationMinutes": "{count, plural, one {# perc} other {# perc}}",
+      "durationSeconds": "{count, plural, one {# mp} other {# mp}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} mp} other {{minutes, number} perc {seconds, number} mp}}} other {# óra {minutes, number} perc {seconds, number} mp}}",
+      "keywordsAndTargets": "{keywords, plural, one {# kulcsszó} other {# kulcsszó}} · {targets, plural, one {# követési cél} other {# követési cél}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# kulcsszó} other {# kulcsszó}} / {targets, plural, one {# követési cél} other {# követési cél}}",
+      "relative": {
+        "days": "{count, number} nap múlva",
+        "dueNow": "most esedékes",
+        "hours": "{count, number} óra múlva",
+        "minutes": "{count, number} perc múlva",
+        "notScheduled": "Nincs ütemezve",
+        "shortDays": "{count, number} nap",
+        "shortHours": "{count, number} óra",
+        "shortMinutes": "{count, number} perc"
+      },
+      "selectionKinds": {
+        "all": "Minden követett kulcsszó",
+        "filter": "Szűrt kulcsszavak",
+        "legacy_schedule": "Ütemezett kulcsszavak",
+        "rerun": "Újrafuttatott kijelölés",
+        "retry_failed": "Követési célok sikertelen ellenőrzéssel",
+        "scheduled_due": "Az ütemezés esedékes elemei",
+        "selected": "Kiválasztott kulcsszavak",
+        "single": "Egy kulcsszó"
+      },
+      "remaining": "Hátralévő",
+      "retry": "Újrapróbálás",
+      "retryDeferred": "{count, number} elhalasztott {count, plural, one {követési cél} other {követési cél}} újbóli ellenőrzése",
+      "retryFailed": "{count, number} sikertelen {count, plural, one {követési cél} other {követési cél}} újrapróbálása",
+      "retryRun": "Futás újrapróbálása",
+      "retryNow": "Újrapróbálás most",
+      "run": "Futás",
+      "runCount": "{count, plural, one {# futás} other {# futás}}",
+      "runCounters": "Futásszámlálók",
+      "runInProgress": "Futás folyamatban",
+      "runNotices": "Futásértesítések",
+      "runOptions": "Futás beállításai",
+      "runScope": "Futás hatóköre",
+      "runTargetFilters": "Célpontok szűrése",
+      "runTargets": "Követési célok ebben a futásban",
+      "runs": "Futások",
+      "runsCouldNotLoad": "A futásokat nem sikerült betölteni. Próbáld újra.",
+      "runsRefreshFailed": "A befejezett futásokat nem sikerült frissíteni. Próbáld újra.",
+      "scheduled": "Ütemezett",
+      "scheduleActor": "Ütemezés",
+      "scheduledRun": "Ütemezett futás",
+      "selection": "Kiválasztás",
+      "show": "Megjelenítés",
+      "showingMore": "{count, number} megjelenítve - van még",
+      "skipOnce": "Egyszeri kihagyás",
+      "skipped": "Kihagyva",
+      "startRun": "Futtatás most",
+      "started": "Elindult",
+      "status": "Állapot",
+      "target": "{count, plural, one {# követési cél} other {# követési cél}}",
+      "targets": "{count, plural, one {# követési cél} other {# követési cél}}",
+      "targetsInRun": "Célpontok ebben a futásban",
+      "unavailable": "-",
+      "unknownDate": "ismeretlen dátum",
+      "updateFailed": "A futást nem sikerült frissíteni. Próbáld újra.",
+      "you": "Te",
+      "actions": {
+        "editBudget": "Költségkeret szerkesztése",
+        "connectionSettings": "Kapcsolat beállításai",
+        "workerStatus": "Worker állapota",
+        "reviewUsage": "Használat áttekintése"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Az e hónapban (UTC) jelentett szolgáltatói költség: {spent}. A projekt havi költségkerete: {cap}. } other {}}Nézd át a használatot az aktuális limitek és a rendezetlen elszámolások megtekintéséhez.",
+        "budgetReached": "Költségkeret elérve",
+        "guidance": "Útmutató a blokkolt futáshoz",
+        "keywordArchived": "Kulcsszó archiválva",
+        "keywordArchivedDescription": "Ezt a kulcsszót az ellenőrzés kezdete előtt archiváltuk, így az ellenőrzés leállt, mielőtt költség keletkezett volna.",
+        "locationLanguageUnavailable": "Katalóguson kívüli nyelv-helyszín pár",
+        "marketInactive": "A piac nem aktív",
+        "marketInactiveDescription": "A kulcsszó piaca szünetel, így az ellenőrzés leállt, mielőtt költség keletkezett volna.",
+        "noProvider": "Nincs működő szolgáltató",
+        "noProviderDescription": "A futás indításához nézd át a kiválasztott adatforrást a „Szolgáltatók” oldalon.",
+        "providerUnavailable": "A szolgáltató nem elérhető",
+        "providerUnavailableDescription": "A szolgáltató jelenleg nem elérhető. Amint újracsatlakozik, a futás magától elindul.",
+        "targetPaused": "Szüneteltetett követési cél - a szünet feloldásakor folytatódik",
+        "waiting": "Várakozás az indulásra",
+        "waitingDescription": "Nézd át, mi akadályozza ennek a futásnak az indulását.",
+        "workerCloudDescription": "A háttérben futó worker jelenleg nem elérhető. Amint újracsatlakozik, a futás magától elindul.",
+        "workerSelfHostDescription": "A háttérben futó worker nem fut. Indítsd újra, és a futás magától elindul.",
+        "workerWaiting": "Várakozás a háttérben futó workerre",
+        "reviewUsage": "Költségkeret és használat áttekintése",
+        "reviewUsageDescription": "Ez a futás blokkolva van. Újrapróbálás előtt nézd át a használatot és a rendezetlen elszámolásokat. A havi visszaállítás nem biztos, hogy megoldja a problémát.",
+        "usageUnconfirmed": "A használat megerősítésre vár",
+        "usageUnconfirmedDescription": "A korábbi használat nincs megerősítve. Újrapróbálás előtt nézd át a használatot.",
+        "planRequired": "Blokkolva: csomag szükséges",
+        "verifyProvider": "Blokkolva: szolgáltató ellenőrzése",
+        "reason": "Blokkolva: {reason}"
+      },
+      "cancelDialog": {
+        "body": "A megszakítás csak ezt a futást érinti. Az ütemezést nem módosítja, és a befejezett eredményeket nem törli.",
+        "completedKept": "Megmaradnak a már ellenőrzött követési célok és az eredményeik.",
+        "outcome": "A megszakítás eredménye",
+        "providerFinishes": "A már a szolgáltatónál lévő követési célok lefutnak, és kiszámlázzák őket.",
+        "stateLine": "{count, plural, one {Még # követési célhoz tartozó kérés lehet a szolgáltatónál.} other {Még # követési célhoz tartozó kérés lehet a szolgáltatónál.}}",
+        "title": "Megszakítod ezt a futást?",
+        "unsentStop": "Azonnal leáll azoknak a követési céloknak az ellenőrzése, amelyekhez még nem küldtünk kérést."
+      },
+      "counters": {
+        "cancelledNote": "elküldés előtt leállítva",
+        "completedNote": "befejezett ellenőrzések",
+        "deferredNote": "újrapróbálás a következő futásban",
+        "failedNote": "nincs rögzített pozíció",
+        "notTerminal": "várakozik vagy fut",
+        "skippedBeforeStart": "{count, plural, one {# indulás előtt kihagyva} other {# indulás előtt kihagyva}}",
+        "showReviewTargets": "{count, plural, one {# átnézendő cél megjelenítése} other {# átnézendő cél megjelenítése}}",
+        "unconfirmedTargets": "{count, plural, one {# meg nem erősített cél} other {# meg nem erősített cél}}",
+        "checkedRanked": "{checked, number} ellenőrizve, {ranked, number} rangsorolva"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "A költségkeret még az ellenőrzés árának meghatározása előtt betelt.",
+          "label": "Költségkeret elérve"
+        },
+        "budget_missing": {
+          "detail": "Ehhez a projekthez nincs beállítva havi költségkeret.",
+          "label": "Hiányzó költségkeret"
+        },
+        "credentials_unavailable": {
+          "detail": "Ehhez az ellenőrzéshez nem érhetők el a szolgáltatói hitelesítő adatok.",
+          "label": "A hitelesítő adatok nem elérhetők"
+        },
+        "credits_exhausted": {
+          "detail": "A fizetési egyenleg még az ellenőrzés előtt kimerült.",
+          "label": "Kimerült kreditek"
+        },
+        "dispatcher_disabled": {
+          "detail": "A pozícióellenőrzések elosztója ki van kapcsolva ezen a telepítésen.",
+          "label": "Elosztó kikapcsolva"
+        },
+        "keyword_archived": {
+          "detail": "A kulcsszót még az ellenőrzés indulása előtt archiváltuk.",
+          "label": "Kulcsszó archiválva"
+        },
+        "market_inactive": {
+          "detail": "A kulcsszó piaca már nem aktív.",
+          "label": "Inaktív piac"
+        },
+        "migration_hold": {
+          "detail": "Az ellenőrzések szünetelnek, amíg a projekten migrációs zárolás van érvényben.",
+          "label": "Migrációs zárolás"
+        },
+        "no_provider": {
+          "detail": "Ehhez az ellenőrzéshez nem volt elérhető szolgáltató.",
+          "label": "Nincs szolgáltató"
+        },
+        "openIntegrations": "Szolgáltatók megnyitása",
+        "primary_provider_not_dataforseo": {
+          "detail": "Az ütemezett, sorban álló ellenőrzések csak akkor futnak, ha a DataForSEO az elsődleges szolgáltató.",
+          "label": "A sorban álló ellenőrzésekhez DataForSEO kell"
+        },
+        "project_ineligible": {
+          "detail": "Ez a projekt nem jogosult ütemezett pozícióellenőrzésre.",
+          "label": "A projekt nem futtathat ellenőrzéseket"
+        },
+        "provider_account_blocked": {
+          "detail": "Az ellenőrzést nem küldtük el, mert a szolgáltatói fiók figyelmet igényel.",
+          "label": "A szolgáltatói fiók figyelmet igényel"
+        },
+        "project_read_only": {
+          "detail": "Ez a projekt csak olvasható, ezért ezt az ellenőrzést elhalasztottuk.",
+          "label": "A projekt csak olvasható"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Az ütemezett DataForSEO-ellenőrzések ki vannak kapcsolva ezen a telepítésen.",
+          "label": "Ütemezett ellenőrzések kikapcsolva"
+        },
+        "queued_submission_disabled": {
+          "detail": "A sorban álló pozícióellenőrzések beküldése ki van kapcsolva a jelenlegi ütemezési módban.",
+          "label": "Beküldés kikapcsolva"
+        },
+        "quote_unavailable": {
+          "detail": "A szolgáltatói ár nem volt elérhető. Ezt a követési célt a következő futásban újra megpróbáljuk.",
+          "label": "Az ár nem elérhető"
+        },
+        "rate_limited": {
+          "detail": "A szolgáltató sebességkorlátja miatt ezt az ellenőrzést a következő futásig elhalasztottuk.",
+          "label": "Sebességkorlátozva"
+        },
+        "reviewBudget": "Költségkeret áttekintése",
+        "schedule_ineligible": {
+          "detail": "Ennek a kulcsszónak az ütemezése már nem enged automatikus ellenőrzést.",
+          "label": "Az ütemezés nem automatikus"
+        },
+        "unknown": {
+          "detail": "Ezt az ellenőrzést elhalasztottuk, és a következő futásban újra megpróbáljuk.",
+          "label": "Elhalasztva"
+        },
+        "usage_unconfirmed": {
+          "detail": "A szolgáltatói használat még nincs teljesen megerősítve, ezért ezt az ellenőrzést elhalasztottuk.",
+          "label": "A használat nincs megerősítve"
+        }
+      },
+      "facts": {
+        "actual": "tényleges",
+        "blockedSince": "Blokkolva ettől",
+        "chosenAtLaunch": "induláskor választva",
+        "cost": "Költség",
+        "deferredBeforeProvider": "szolgáltató választása előtt elhalasztva",
+        "elapsed": "Eltelt idő",
+        "estimated": "Becsült költség",
+        "estimate": "becslés",
+        "estimateWithCost": "becslés {cost}",
+        "finished": "Befejezve: {time}",
+        "firstCheck": "Első ellenőrzés",
+        "noRateYet": "még nincs tarifa",
+        "notChosen": "nincs választva",
+        "notChosenYet": "még nincs választva",
+        "notFinished": "Nincs befejezve",
+        "nothingBilled": "nincs számlázva",
+        "scheduledOccurrence": "ütemezett alkalom",
+        "selection": "Kiválasztás",
+        "setWhenPlanned": "tervezéskor megadva",
+        "spreadAcrossDay": "a nap folyamán elosztva",
+        "spreadAcrossInterval": "az intervallum alatt elosztva",
+        "spent": "Eddigi költés",
+        "started": "Elindult: {time}",
+        "startsAtScheduledTime": "az ütemezett időpontban indul",
+        "startsIn": "Indulás",
+        "startsWithinMinutes": "az ütemezett időpont körül {count, number} percen belül indul",
+        "waitingToStart": "Várakozás az indulásra",
+        "waitingForWorker": "Várakozás a workerre",
+        "executedBy": "Végrehajtó szolgáltató"
+      },
+      "filters": {
+        "all": "Összes",
+        "targets": "{count, plural, one {# követési cél} other {# követési cél}}"
+      },
+      "notices": {
+        "budgetReached": "A követési célok szünetelnek, mert a költségkeret kimerült.",
+        "checksRunning": "A követési célok ellenőrzése fut.",
+        "dismiss": "Elvetés",
+        "dismissAria": "Értesítés elvetése",
+        "editBudget": "Költségkeret szerkesztése",
+        "failedTargets": "{count, plural, one {# követési cél sikertelen volt az elmúlt 24 órában.} other {# követési cél sikertelen volt az elmúlt 24 órában.}}",
+        "keywordDetail": "A pozícióadatok a futó követési célok ellenőrzése után jelennek meg.",
+        "resume": "A követési célok folytatásához módosítsd a költségkeretet.",
+        "retry": "Újrapróbálás",
+        "retryAria": "A sikertelenül ellenőrzött követési célok újraellenőrzése",
+        "viewRuns": "Futások megtekintése"
+      },
+      "plannedSection": {
+        "budgetReached": "Kimerült a költségkeret, ezért a követési célok ellenőrzése szünetel.",
+        "editBudget": "Költségkeret szerkesztése",
+        "runNow": "Futtatás most",
+        "running": "Fut",
+        "scheduled": "Ütemezett"
+      },
+      "summary": {
+        "matched": "A(z) {total, number} kiválasztott követési cél közül {started, number} esetében elindult az ellenőrzés",
+        "processed": "A(z) {total, number} követési cél közül {processed, number} esetében befejeződött a feldolgozás",
+        "selected": "{count, plural, one {# kiválasztott követési cél} other {# kiválasztott követési cél}}",
+        "skippedBy": "Kihagyás: {name}, {date}",
+        "skippedExplanation": "A kihagyott követési célok nem jutnak el szolgáltatóhoz, és nincs költségük.",
+        "resultNotConfirmed": "Az eredmény nincs megerősítve",
+        "viewCheckLog": "Ellenőrzési napló megtekintése",
+        "unconfirmedPosition": "Az érintett ellenőrzéseknél nem mentettünk megerősített pozíciót. Új pozíció lekérdezéséhez külön ellenőrzés szükséges.",
+        "unconfirmedResults": "{count, plural, one {Nem tudtuk megerősíteni a szolgáltató eredményét egy ellenőrzésnél. A dupla használat elkerülése érdekében nem próbáltuk újra.} other {Nem tudtuk megerősíteni a szolgáltató eredményeit több ellenőrzésnél. A dupla használat elkerülése érdekében ezeket nem próbáltuk újra.}}"
+      },
+      "table": {
+        "actual": "tényleges",
+        "archived": "Archivált",
+        "cost": "Költség",
+        "device": "Eszköz",
+        "keyword": "Kulcsszó",
+        "market": "Piac",
+        "next": "Következő",
+        "perRun": "futásonként",
+        "position": "Pozíció",
+        "progress": "Haladás",
+        "progressValue": "{processed, number} / {total, number} követési cél",
+        "run": "Futás",
+        "scheduledBy": "Kihagyás: {name} · nem küldtük el",
+        "selection": "Kiválasztás",
+        "started": "Elindult",
+        "status": "Állapot"
+      },
+      "targetPresentation": {
+        "note": "Megjegyzés",
+        "providerAuth": "A szolgáltatói kapcsolatot újra kell hitelesíteni.",
+        "providerBilling": "A szolgáltatói fiókon egyenleg szükséges az ellenőrzés futtatásához.",
+        "providerRateLimited": "A szolgáltató átmenetileg sebességkorlátozás alatt van.",
+        "providerRestricted": "A szolgáltató korlátozta ezt a fiókot.",
+        "providerTransient": "A szolgáltató átmenetileg nem elérhető.",
+        "providerUnknown": "A szolgáltató nem tudta befejezni ezt az ellenőrzést.",
+        "skippedBeforeStart": "Indulás előtt kihagyva",
+        "sendUnconfirmed": "A dupla használat elkerülése érdekében nincs újrapróbálás.",
+        "stoppedAfterStart": "Indulás után leállítva",
+        "providerCapacityUnavailable": "Az ellenőrzések ennél a szolgáltatónál átmenetileg nem érhetők el. Nem számoltunk fel díjat. Próbáld újra később, vagy csatlakoztasd a saját szolgáltatói kulcsaidat.",
+        "costNotRecorded": "A költség nincs rögzítve",
+        "scheduleChanged": "Az ütemezés megváltozott. Indulás előtt megszakítva.",
+        "organicDepthNotCovered": "A visszakapott organikus találatok nem fedték le a kért mélységet, ezért sem a pozíció, sem a hiány nem állapítható meg.",
+        "waiting": "Várakozás",
+        "notInTop": "Nincs a top {depth, number} között",
+        "fallback": "{failed} sikertelen ({detail}), befejezve ezzel: {completed}",
+        "coverageUnknown": "A lefedettség ismeretlen"
+      },
+      "operations": "Műveletek",
+      "usageNotRecorded": "Nincs rögzítve",
+      "estimatedOperations": "becslés {count}",
+      "needsReview": "Átnézést igényel",
+      "retryReview": {
+        "title": "Elhalasztott ellenőrzések áttekintése",
+        "cancel": "Mégse",
+        "confirm": "Ellenőrzések újrafuttatása",
+        "warning": "Minden újrapróbálás új, fizetős kísérlet, és a szolgáltatói fiók aktuális állapotától függ. A blokkolt kapcsolat újra elhalaszthatja.",
+        "targets": "{count, plural, one {# újrapróbálandó ellenőrzés} other {# újrapróbálandó ellenőrzés}}",
+        "loadFailed": "Az ellenőrzéseket nem sikerült betölteni. Zárd be ezt az ablakot, és próbáld újra.",
+        "desktop": "Asztali",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Ellenőrizd a(z) {provider}-kapcsolatod",
+      "connectionVerified": "A kapcsolat ellenőrizve. Ezek az ellenőrzések elhalasztva maradnak. A következő ütemezett futás használhatja ezt a kapcsolatot.",
+      "sealedAccountPaused": "A jóváhagyott szolgáltató szünetel. Indíts új futást, hogy friss költségbecslést láss, mielőtt egy újabb kísérletért fizetsz.",
+      "startNewRun": "Új futás indítása",
+      "accountBlock": {
+        "provider_billing": "{provider}: nincs elküldve, mert a számlázás vagy a kapacitás figyelmet igényel.",
+        "provider_auth": "{provider}: nincs elküldve, mert a hitelesítő adatokat elutasították.",
+        "provider_account_restricted": "{provider}: nincs elküldve, mert a hozzáférést korlátozták.",
+        "not_verified": "{provider}: nincs elküldve, mert a fiók még nincs hitelesítve.",
+        "accounting_review": "{provider}: nincs elküldve, elszámolási áttekintésre vár."
+      },
+      "retryLinks": "Kapcsolódó futások",
+      "retryOf": "{id} újrapróbálása",
+      "retriedIn": "Újrapróbálva ebben: {id}"
+    }
+  }
+}

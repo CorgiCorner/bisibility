@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Eylemler",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Anahtar kelime ekle",
+        "exportKeywords": "Rank Tracker: Anahtar kelimeleri dışa aktar",
+        "importCsv": "Rank Tracker: CSV içe aktar",
+        "signOut": "Oturumu kapat",
+        "toggleTheme": "Temayı değiştir",
+        "newProject": "New project"
+      },
+      "close": "kapat",
+      "closeAriaLabel": "Komut paletini kapat",
+      "dialogAriaLabel": "Komut paleti",
+      "groups": {
+        "keywords": "Anahtar kelimeler",
+        "markets": "Pazarlar",
+        "navigate": "Gezinme",
+        "onThisPage": "Bu sayfada",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Hesap",
+        "downloadFile": "Dosyayı indir",
+        "goTo": "Git",
+        "keyword": "Anahtar kelime",
+        "market": "Pazar",
+        "newKeyword": "Yeni anahtar kelime",
+        "theme": "Tema",
+        "uploadFile": "Dosya yükle",
+        "project": "Project"
+      },
+      "marketNavigation": "{market} pazarında {section}",
+      "navigation": {
+        "docs": "Belgeler ve kendi sunucusunda barındırma"
+      },
+      "noMatches": "Eşleşme yok",
+      "open": "aç",
+      "placeholder": "Anahtar kelime, görünüm ve eylem ara…",
+      "search": "Ara",
+      "searchTooltip": "Ara ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Kenar çubuğunu daralt",
+      "expandSidebar": "Kenar çubuğunu genişlet",
+      "badges": {
+        "experimental": "Deneysel",
+        "new": "yeni"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Sıralamaları takip edin; anahtar kelimeleri, web sitelerini, backlink’leri ve site sağlığını araştırın."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "AI cevaplarında marka görünürlüğünü takip edin."
+        },
+        "reports": {
+          "label": "Veri ve raporlar",
+          "tag": "Veri",
+          "tooltip": "Bağladığınız arama verilerini ve kayıtlı raporları inceleyin."
+        },
+        "project": {
+          "label": "Proje",
+          "tag": "Proje",
+          "tooltip": "Proje yapılandırması ve paylaşılan işlemler."
+        }
+      },
+      "items": {
+        "alerts": "Uyarılar",
+        "backlinks": "Backlinks",
+        "competitors": "Rakipler",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Kurulum",
+        "integrations": "Sağlayıcılar",
+        "keywordResearch": "Anahtar kelime araştırması",
+        "markets": "Pazarlar",
+        "rankTracker": "Rank Tracker",
+        "runs": "Çalıştırmalar",
+        "schedules": "Zamanlamalar",
+        "usage": "Kullanım",
+        "pages": "Sayfalar",
+        "searchConsole": "Search Console",
+        "annotations": "Açıklamalar",
+        "settings": "Ayarlar",
+        "aiVisibility": "Marka görünürlüğü",
+        "promptResearch": "Prompt araştırması",
+        "promptExplorer": "Model deneme alanı",
+        "siteAudit": "Site Audit",
+        "projectContext": "Proje bağlamı",
+        "agentReports": "Raporlar",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP deneme alanı"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai arama",
+          "promptTracker": "prompt tracker",
+          "promptResearch": "prompt araştırması",
+          "brandVisibility": "marka görünürlüğü"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt deneme alanı",
+          "compareModels": "modelleri karşılaştır",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agent reports"
+        }
+      },
+      "menu": "Menü"
+    },
+    "notifications": {
+      "empty": "Bildirim yok",
+      "markAllRead": "Tümünü okundu olarak işaretle",
+      "markReadError": "Bildirimler okundu olarak işaretlenemedi. Yeniden deneyin.",
+      "title": "Bildirimler",
+      "incident": {
+        "title": "Sağlayıcı kanıt incelemesi",
+        "resolved": "Sağlayıcı kanıt incelemesi çözüldü.",
+        "noRepeat": "Bu kontroller otomatik olarak yeniden denenmedi.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# sonuç incelemede} other {# sonuç incelemede}}",
+        "resultRecoveredCount": "{count, plural, one {# kurtarılan sonuç} other {# kurtarılan sonuç}}",
+        "resultPartialCount": "{count, plural, one {# kısmi sonuç} other {# kısmi sonuç}}",
+        "resultProviderErrorCount": "{count, plural, one {# sağlayıcı hatası} other {# sağlayıcı hatası}}",
+        "resultMissingCount": "{count, plural, one {# eksik sonuç} other {# eksik sonuç}}",
+        "costMeasuredCount": "{count, plural, one {# kontrol için maliyet ölçüldü} other {# kontrol için maliyet ölçüldü}}",
+        "costUnknownCount": "{count, plural, one {# kontrol için maliyet bilinmiyor} other {# kontrol için maliyet bilinmiyor}}",
+        "costUnderReviewCount": "{count, plural, one {# kontrol için maliyet incelemede} other {# kontrol için maliyet incelemede}}",
+        "costConflictCount": "{count, plural, one {# kontrol için maliyet çakışması} other {# kontrol için maliyet çakışması}}"
+      },
+      "summary": {
+        "manualTitle": "Manuel kontrol özeti",
+        "scheduledTitle": "Zamanlanmış kontroller: {window} UTC",
+        "down": "{count, plural, one {# düştü} other {# düştü}}",
+        "up": "{count, plural, one {# yükseldi} other {# yükseldi}}",
+        "failed": "{count, plural, one {# başarısız} other {# başarısız}}",
+        "under_review": "{count, plural, one {# incelemede} other {# incelemede}}",
+        "unchanged": "{count, plural, one {# değişmedi} other {# değişmedi}}",
+        "new": "{count, plural, one {# yeni} other {# yeni}}",
+        "linkedIncidents": "{count, plural, one {# bağlantılı olay} other {# bağlantılı olay}}",
+        "clientScheduledTitle": "Zamanlanmış kontroller: {window} ({timeZone})",
+        "viewRuns": "Çalıştırmaları görüntüle",
+        "viewIncident": "Olayı görüntüle"
+      },
+      "openIncidents": "Açık olaylar",
+      "allNotifications": "Tüm bildirimler",
+      "filterError": "Açık olaylar yüklenemedi.",
+      "allTab": "Tümü",
+      "incidentsTab": "Olaylar",
+      "accountBlock": {
+        "title": "{provider} bağlantısı duraklatıldı",
+        "body": "Sağlayıcı hesabını Sağlayıcılar’da kontrol edin. Mevcut zamanlamanız kayıtlı.",
+        "resolvedTitle": "{provider} hesabı doğrulandı",
+        "resolvedBody": "Gelecekteki kontroller, devam eden bir hesap bekletmesi olmadığı sürece bu bağlantıyı kullanabilir. Yapılamayan kontroller otomatik olarak yeniden denenmez.",
+        "billing": "Sağlayıcı hesabının ödemesini veya kullanılabilir kapasitesini Sağlayıcılar’da kontrol edin.",
+        "credentials": "Bir proje sahibinden sağlayıcı kimlik bilgilerini “Sağlayıcılar” bölümünde güncellemesini isteyin.",
+        "restricted": "Sağlayıcı hesabının izinlerini Sağlayıcılar’da kontrol edin."
+      }
+    },
+    "operations": {
+      "actionError": "Bu işlem güncellenemedi. Yenileyip yeniden deneyin.",
+      "activity": "Etkinlik",
+      "closeActivity": "Etkinliği kapat",
+      "gsc": {
+        "states": {
+          "completed": "Tamamlandı",
+          "delayed": "Gecikti",
+          "failed": "Başarısız",
+          "importing": "İçe aktarılıyor",
+          "paused": "Duraklatıldı",
+          "queued": "Kuyrukta",
+          "reconnectRequired": "Yeniden bağlantı gerekli",
+          "statusUnavailable": "Durum kullanılamıyor",
+          "waitingForData": "Veri bekleniyor",
+          "waitingForGoogle": "Google bekleniyor"
+        },
+        "title": "Search Console içe aktarma"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Bu ay bildirilen sağlayıcı maliyeti (UTC): {spent}. Aylık proje bütçe sınırı: {cap}. Güncel sınırlar ve kesinleşmemiş hesap kayıtları için kullanımı inceleyin.",
+          "budgetWithoutAmounts": "Kullanımın incelenmesi gerekiyor. Yeniden denemeden önce bütçeyi ve kesinleşmemiş hesap kayıtlarını kontrol edin.",
+          "keywordArchived": "Bu anahtar kelime, kontrol başlamadan arşivlendiği için ücret oluşmadan durduruldu.",
+          "marketInactive": "Bu anahtar kelimenin pazarı duraklatıldığı için kontrol, ücret oluşmadan durduruldu.",
+          "noProvider": "Bu çalıştırmayı başlatmak için seçili veri kaynağını Sağlayıcılar’da inceleyin.",
+          "providerUnavailable": "Sağlayıcıya şu anda ulaşılamıyor. Yeniden bağlanınca çalıştırma kendiliğinden başlar.",
+          "waiting": "Bu çalıştırma başlamayı bekliyor. Mümkün olunca otomatik olarak devam eder.",
+          "workerCloud": "Arka plan işleyicisine şu anda ulaşılamıyor. Yeniden bağlanınca çalıştırma kendiliğinden başlar.",
+          "workerSelfHost": "Arka plan işleyicisi çalışmıyor. Yeniden başlatın; çalıştırma kendiliğinden başlar."
+        },
+        "keywordCount": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+        "scope": "{keywords} · {selection}",
+        "selectionKinds": {
+          "all": "tüm takip edilen anahtar kelimeler",
+          "filter": "filtre",
+          "legacy_schedule": "zamanlama",
+          "rerun": "yeniden çalıştırma seçimi",
+          "retry_failed": "başarısız hedefler",
+          "scheduled_due": "zamanı gelen zamanlama öğeleri",
+          "selected": "seçili anahtar kelimeler",
+          "single": "bir anahtar kelime"
+        },
+        "targetUnit": "{count, plural, one {hedef} other {hedef}}",
+        "titles": {
+          "api": "API çalıştırması",
+          "manual": "Manuel çalıştırma",
+          "retry": "Yeniden deneme çalıştırması",
+          "scheduled": "Zamanlanmış çalıştırma"
+        }
+      },
+      "emptyDescription": "Devam eden sıralama kontrolü veya içe aktarma yok. Tamamlanan sıralama kontrollerinin kaydı Çalıştırmalar’da, içe aktarmaların kaydı Search Console’da kalır.",
+      "emptyTitle": "Çalışan işlem yok",
+      "pillAria": "{count, plural, =0 {İşlem yok} one {# {state} işlem, etkinliği aç} other {# {state} işlem, etkinliği aç}}",
+      "pillTitle": "{count, plural, =0 {İşlem yok} one {# {state} işlem} other {# {state} işlem}}",
+      "runs": "Çalıştırmalar",
+      "stale": "Canlı güncellemeler kullanılamıyor. Bilinen son işlemler gösteriliyor.",
+      "states": {
+        "blocked": "engellenen",
+        "failed": "başarısız",
+        "running": "çalışan",
+        "waiting": "bekleyen"
+      },
+      "viewAll": "Tüm çalıştırmaları görüntüle",
+      "recent": {
+        "title": "Son çalıştırmalar",
+        "pill": "son",
+        "dismiss": "Gizle",
+        "counts": "{completed, plural, one {# tamamlandı} other {# tamamlandı}} · {up, plural, one {# yükseldi} other {# yükseldi}} · {down, plural, one {# düştü} other {# düştü}} · {failed, plural, one {# başarısız} other {# başarısız}}",
+        "underReview": "{count, number} incelemede",
+        "incident": "Olayı görüntüle",
+        "outcomes": {
+          "succeeded": "Tamamlandı",
+          "partial": "Kısmen tamamlandı",
+          "failed": "Başarısız",
+          "deferred": "Ertelendi",
+          "unconfirmed": "Doğrulanmadı"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Deneme",
+      "trialDaysShort": "{days, plural, one {Deneme · # gün} other {Deneme · # gün}}",
+      "trialDays": "{days, plural, one {Deneme · # gün kaldı} other {Deneme · # gün kaldı}}",
+      "free": "Free",
+      "freeTitle": "Free planı. Kurulumunuz kayıtlı ve hiçbir kontrol çalışmıyor. Kontrolleri çalıştırmak için ücretli bir planı etkinleştirin."
+    },
+    "userMenu": {
+      "accountMenu": "Hesap menüsü",
+      "accountSettings": "Hesap ayarları",
+      "discord": "Discord",
+      "docs": "Belgeler ve kendi sunucusunda barındırma",
+      "feedback": "Geri bildirim gönder",
+      "homepage": "Ana sayfa",
+      "github": "GitHub",
+      "roleInProject": "{project} projesinde {role}",
+      "roles": {
+        "admin": "Yönetici",
+        "auditor": "Denetçi",
+        "member": "Üye",
+        "owner": "Sahip",
+        "viewer": "Görüntüleyici"
+      },
+      "signOut": "Oturumu kapat",
+      "signOutError": "Oturum kapatılamadı. Yeniden deneyin.",
+      "fallbackName": "Hesabınız",
+      "opensInNewTab": "{label} (yeni sekmede açılır)",
+      "activity": "Etkinlik ve rozetler"
+    },
+    "market": {
+      "add": "Pazar ekle",
+      "all": "Tüm etkin pazarlar",
+      "count": "{count, plural, =0 {boş} one {# anahtar kelime} other {# anahtar kelime}}",
+      "dialog": "Pazar değiştir",
+      "empty": "Anahtar kelimeleri nerede ve hangi dilde takip edeceğinizi seçmek için ilk pazarınızı ekleyin.",
+      "find": "Pazar bul",
+      "findPlaceholder": "Pazar bul…",
+      "list": "Pazarlar",
+      "noMatches": "Eşleşen pazar yok.",
+      "noMarkets": "Pazar yok",
+      "paused": "Duraklatıldı"
+    },
+    "header": {
+      "toolbar": "Üst bilgi denetimleri",
+      "changeContext": "Bağlamı değiştir",
+      "copyRunId": "Çalıştırma kimliğini kopyala",
+      "gettingStartedProgress": "Kuruluma başlayın · {settled} / {total, plural, one {# adım} other {# adım}} tamamlandı",
+      "noMarkets": "Pazar yok",
+      "subtitles": {
+        "account": "bisibility kullanıcınızı proje ayarlarından ayrı yönetin.",
+        "alerts": "Sıralamalar değiştiğinde bildirim alın.",
+        "audit": "Proje değişikliklerini ve güvenlik olaylarını inceleyin.",
+        "backlinks": "Bir siteye kimlerin backlink verdiğini, neyin değiştiğini ve her çalıştırmadan önceki maliyeti görün.",
+        "competitors": "Takip ettiğiniz anahtar kelimelerde rakipleri kıyaslayın.",
+        "docs": "bisibility’yi kurun, yapılandırın ve kendi sunucunuzda barındırın.",
+        "domainOverview": "Herhangi bir domain için tahmini organik görünürlüğü analiz edin.",
+        "gettingStartedComplete": "Bitti. Aşağıdakilerin tümü isteğe bağlı.",
+        "gettingStartedIncomplete": "İlk pozisyonlarınıza dört adım.",
+        "integrations": "Veri sağlayıcılarını ve analitik kaynaklarını bağlayın.",
+        "install": "AI agent’ınızın, düzenleyicinizin veya betiklerinizin burada gördüğünüz verileri kullanmasını sağlayın.",
+        "importFromAnotherInstance": "Tek seferlik bir taşıma belirteciyle verileri bu projeye taşıyın.",
+        "instanceAdministration": "Büyüme, tüketim ve hesap yönetimi.",
+        "instanceAdministrationAudit": "Kurulum yöneticisi etkinliği ve sonuçları.",
+        "instanceAdministrationOverview": "İşleyici durumu ve operatör tanılaması.",
+        "keywordResearch": "Takip etmeye değer ifadeleri bulun; her sorgudan önce maliyet görünür.",
+        "markets": "Konumları, anahtar kelime varsayılanlarını ve pazar yaşam döngüsünü yönetin.",
+        "preferences": "Tema ve kişisel varsayılanlar.",
+        "runs": "Bu proje için sıralama kontrolleri, Prompt Tracker ve Search Console içe aktarmaları.",
+        "pages": "Bilinen proje URL’leri, her biri bir satır.",
+        "searchConsole": "Google’ın bildirdiği, gizlediği ve sizin sakladığınız veriler.",
+        "security": "Parola, oturumlar ve hesap koruması.",
+        "timeline": "Notlarınız ile Google güncellemeleri, dağıtımlar, içerik ve site haritası değişiklikleri.",
+        "annotations": "Notlarınız ile Google güncellemeleri, dağıtımlar, içerik ve site haritası değişiklikleri.",
+        "aiVisibility": "Kullanılabilir sağlayıcı gözlemlerinden marka bahsedilmeleri ve atıflar.",
+        "promptResearch": "İnsanların pazarınız hakkında AI’ya sorduğu veri kümesi sorularını ve cevapların atıf yaptığı siteleri bulun.",
+        "promptExplorer": "Bir soru, birkaç model. Hangi markalardan bahsettiklerini ve hangi sayfalara atıf yaptıklarını karşılaştırın.",
+        "siteAudit": "Proje sitenizi tarayın ve sorunları URL’ye göre inceleyin.",
+        "projectContext": "Agent’larınız için işletme, kitle, ürünler ve hedefler.",
+        "agentReports": "Bu projenin üyeleriyle paylaşılan kayıtlı analizler.",
+        "aiTracking": "AI cevaplarını, marka bahsedilmelerini ve atıf yapılan kaynakları zaman içinde izleyin."
+      },
+      "titles": {
+        "account": "Hesap ayarları",
+        "alerts": "Uyarılar",
+        "audit": "Denetim günlüğü",
+        "backlinks": "Backlinks",
+        "competitors": "Rakipler",
+        "dashboard": "Dashboard",
+        "docs": "Belgeler",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Kuruluma başlayın",
+        "integrations": "Sağlayıcılar",
+        "install": "Kurulum",
+        "importFromAnotherInstance": "Başka bir kurulumdan içe aktar",
+        "instanceAdministration": "Kurulum yönetimi",
+        "keywordDetails": "Anahtar kelime ayrıntıları",
+        "keywordResearch": "Anahtar kelime araştırması",
+        "markets": "Pazarlar",
+        "overview": "Genel bakış",
+        "preferences": "Tercihler",
+        "rankTracker": "Rank Tracker",
+        "run": "Çalıştırma",
+        "runs": "Çalıştırmalar",
+        "schedules": "Zamanlamalar",
+        "usage": "Kullanım",
+        "pages": "Sayfalar",
+        "searchConsole": "Search Console",
+        "security": "Güvenlik",
+        "settings": "Ayarlar",
+        "timeline": "Açıklamalar",
+        "annotations": "Açıklamalar",
+        "aiVisibility": "Marka görünürlüğü",
+        "promptResearch": "Prompt araştırması",
+        "promptExplorer": "Model deneme alanı",
+        "siteAudit": "Site Audit",
+        "projectContext": "Proje bağlamı",
+        "agentReports": "Raporlar",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP deneme alanı"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Kurulum yöneticisi",
+        "manualMode": "Kurulum yöneticisi · Manuel mod",
+        "schemaDrift": "Kurulum yöneticisi · Şema sapması",
+        "workerDifferentQueues": "Kurulum yöneticisi · İşleyici farklı kuyruklarda",
+        "workerDown": "Kurulum yöneticisi · İşleyici çalışmıyor",
+        "workerStatusUnknown": "Kurulum yöneticisi · İşleyici durumu bilinmiyor"
+      },
+      "privacyChoices": "Gizlilik seçenekleri"
+    },
+    "workspace": {
+      "create": "Proje oluştur",
+      "createDescription": "Yeni bir projede başkalarıyla çalışın",
+      "empty": "Oluşturduğunuz ve katıldığınız projeler, bağlamı hızla değiştirmek için burada görünür.",
+      "find": "Proje bul",
+      "findPlaceholder": "Proje bul…",
+      "newProject": "Yeni proje",
+      "noData": "{count, number} kuyrukta - veri yok",
+      "project": "Proje",
+      "projects": "Projeler",
+      "sample": "Örnek",
+      "switch": "Proje değiştir",
+      "keywordCount": "{count, plural, =0 {# anahtar kelime} one {# anahtar kelime} other {# anahtar kelime}}",
+      "defaultProject": {
+        "error": "Varsayılan projeniz güncellenemedi. Yeniden deneyin.",
+        "isDefault": "Varsayılan proje",
+        "isDefaultDescription": "Bu projenin ilk olarak açılmasını kapatmak için seçin.",
+        "label": "Varsayılan proje: {name}",
+        "makeDefault": "Varsayılan proje yap",
+        "makeDefaultDescription": "Oturum açtığınızda ilk bu açılır."
+      },
+      "limitReached": "{limit, plural, one {# proje} other {# proje}} sınırına ulaşıldı",
+      "limitHelp": "Hesabınız en fazla {limit, plural, one {# projeye} other {# projeye}} sahip olabilir. Destekle iletişime geçip sınırı yükseltmek için tıklayın veya artık gerek duymadığınız bir projeyi silin.",
+      "limitSupportMessage": "Merhaba, proje sınırımı yükseltmek istiyorum. Hesabım en fazla {limit, plural, one {# projeye} other {# projeye}} sahip olabiliyor.",
+      "allProjects": "Tüm projeler"
+    },
+    "writeMode": {
+      "migrationSettings": "Taşıma ayarları",
+      "reasons": {
+        "migrated": "Proje taşındı ve devre dışı",
+        "migrationHold": "Taşıma bekletmesinde salt okunur"
+      },
+      "migrated": {
+        "detail": "Bu proje başka bir bisibility kurulumuna taşındı. Ayarlardan yeniden etkinleştirene kadar yazma ve sıralama kontrolleri kapalı kalır.",
+        "title": "Proje taşındı ve bu kurulumda devre dışı."
+      },
+      "migrationHold": {
+        "detail": "Okuma işlemleri devam eder. Yazma, içe aktarma, sağlayıcı değişiklikleri ve sıralama kontrolü başlatma duraklatıldı. Yazma işlemlerine devam etmek için taşımayı ayarlardan iptal edin. “Gelişmiş” bölümü, bekletmenin otomatik kaldırılmaya ne zaman uygun olacağını gösterir; saatlik işleyici bunu kısa süre sonra kaldırır.",
+        "title": "Proje salt okunur - taşıma sürüyor."
+      }
+    },
+    "demo": {
+      "createAccount": "Hesabınızı oluşturun",
+      "editableOwner": {
+        "message": "Burada yaptığınız değişiklikler demo ziyaretçilerine görünür.",
+        "title": "Demo çalışma alanı."
+      },
+      "editableViewer": {
+        "message": "Kayıtlı verileri salt okunur olarak inceleyin. Değişiklikler ve yeni kontroller kapalı."
+      },
+      "legacy": {
+        "message": "Kayıtlı sıralamaları inceleyin. Değişiklikler ve yeni kontroller kapalı."
+      },
+      "readOnlyTitle": "Salt okunur demo.",
+      "snapshot": "Anlık görüntü: {date} UTC"
+    },
+    "backup": {
+      "cancel": "İptal",
+      "duration": "Genellikle bir dakikadan kısa",
+      "errors": {
+        "keywordLimit": "Bu paket en fazla {limit, plural, one {# anahtar kelime} other {# anahtar kelime}} içerebilir.",
+        "rankCheckLimit": "Bu paket, anahtar kelime başına en fazla {limit, plural, one {# sıralama kontrolü} other {# sıralama kontrolü}} içerebilir.",
+        "unsupportedHistory": "Bu paket dışa aktarılamayan geçmiş içeriyor."
+      },
+      "exportError": "Örnek aktarım paketi dışa aktarılamadı.",
+      "exporting": "Dışa aktarılıyor…",
+      "exportPackage": "Paketi dışa aktar",
+      "included": "Dahil",
+      "lastExport": {
+        "days": "Son dışa aktarma {count, number} gün önce",
+        "hours": "Son dışa aktarma {count, number} sa önce",
+        "justNow": "Son dışa aktarma az önce",
+        "minutes": "Son dışa aktarma {count, number} dk önce",
+        "never": "Hiç dışa aktarılmadı",
+        "yesterday": "Son dışa aktarma dün"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Eşikler, hedefler ve iletim kanalları",
+          "label": "Uyarı kuralları"
+        },
+        "competitors": {
+          "description": "Takip edilen domain’ler ve etiketleri",
+          "label": "Rakipler"
+        },
+        "keywords": {
+          "description": "Adlar, etiketler ve hedef URL’ler",
+          "label": "Anahtar kelimeler ve etiketler"
+        },
+        "notification_preferences": {
+          "description": "Proje bildirim seçimleri",
+          "label": "Bildirim tercihleri"
+        },
+        "projects": {
+          "description": "Ad, domain ve içe aktarma meta verileri",
+          "label": "Proje ayrıntıları"
+        },
+        "rank_checks": {
+          "description": "Saklanan her pozisyon ve sıralama URL’si",
+          "label": "Sıralama geçmişi"
+        },
+        "saved_views": {
+          "description": "Adlar ve proje filtre yapılandırmaları",
+          "label": "Kayıtlı görünümler"
+        }
+      },
+      "subtitle": "Kendi sunucunuzda barındırdığınız kuruluma geri yükleyebileceğiniz tam {projectName} kopyası",
+      "success": "Paket dışa aktarıldı ve indirildi.",
+      "title": "Proje verilerini dışa aktar"
+    },
+    "announcements": {
+      "learnMore": "Daha fazla bilgi"
+    },
+    "realtime": {
+      "live": "Canlı",
+      "reconnecting": "Yeniden bağlanıyor",
+      "connecting": "Bağlanıyor"
+    },
+    "activation": {
+      "action": "Planı etkinleştir"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Donduruldu"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Proje işlemleri",
+        "runCheck": "Kontrol çalıştır…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Bu proje donduruldu. Etkinleştirmek için <verify>web sitenizin sahipliğini doğrulayın</verify>.",
+      "quickCheck": {
+        "title": "Kontrol çalıştır",
+        "description": "Bu proje için neyi kontrol etmek istediğinizi seçin.",
+        "rankCheckTitle": "Sıralama kontrolü",
+        "rankCheckDescription": "{count, plural, one {İzlenen # anahtar kelimeyi kontrol edin ve başlamadan önce maliyeti görün.} other {İzlenen tüm # anahtar kelimeyi kontrol edin ve başlamadan önce maliyeti görün.}}",
+        "rankCheckEmpty": "Henüz izlenen anahtar kelime yok. Eklemek için Rank Tracker’ı açın.",
+        "siteAuditTitle": "Site Denetimi",
+        "siteAuditDescription": "Teknik sağlık ve SEO sorunları için sayfaları tarayın.",
+        "domainOverviewTitle": "Alan Adı Özeti",
+        "domainOverviewDescription": "Organik trafiği, sıralanan anahtar kelimeleri ve geçmişi inceleyin.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating, yönlendiren alan adları ve bağlantı profilini görün.",
+        "allKeywordsTitle": "Tüm anahtar kelimeleri kontrol et ({count})",
+        "sampleProjectNotice": "Örnek projeler gerçek kontroller çalıştırmaz. Canlı kontroller çalıştırmak için kendi projenizi seçin veya oluşturun.",
+        "paymentUnavailableError": "Bu projenin sağlayıcı bağlantısı için fiyatlandırma şu anda kullanılamıyor. Sağlayıcıları kontrol edin veya tekrar deneyin.",
+        "activationRequiredError": "Canlı kontroller çalıştırmadan önce alan adınızı doğrulayın veya planınızı etkinleştirin.",
+        "subscriptionRequiredError": "Bu kontrolü çalıştırmak için ücretli bir plan gereklidir.",
+        "contextLoadError": "Başlatma ayarları yüklenemedi. Tekrar deneyin."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

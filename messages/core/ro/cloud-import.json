@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Creează un token de migrare de unică folosință care autorizează o instanță self-hosted să își trimită datele în acest proiect găzduit.",
+      "cloudLayoutDescription": "Cloud: configurare și sarcini de import dedicate proiectului tău.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Import de instanță",
+      "instanceDescription": "Creează un token de migrare de unică folosință care autorizează o altă instanță bisibility să își trimită datele în acest proiect.",
+      "instanceTitle": "Import din altă instanță"
+    },
+    "screen": {
+      "backToSetup": "Înapoi la configurare",
+      "cloudSubtitle": "Creează un token de unică folosință care permite unei instanțe self-hosted să își trimită datele în acest proiect.",
+      "cloudTitle": "Import din self-hosting",
+      "instanceSubtitle": "Creează un token de unică folosință care permite altei instanțe să își trimită datele în acest proiect.",
+      "instanceTitle": "Import din altă instanță",
+      "onboardSubtitle": "Acesta devine noul tău proiect găzduit.",
+      "onboardTitle": "Importă-ți datele din self-hosting",
+      "settings": "Setări"
+    },
+    "source": {
+      "instance": "instanță sursă",
+      "selfHost": "instanță self-hosted"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Proiect",
+      "setupProgress": "Pasul {current, number} din {total, number}"
+    },
+    "token": {
+      "activeDescription": "Valoarea lui este ascunsă. Regenerează tokenul dacă ai nevoie să îl copiezi.",
+      "activeTitle": "Există un token activ",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Autorizează o {source} să își trimită exportul în <workspace>{project}</workspace>.",
+      "copy": "Copiază {label}",
+      "createdBy": "Creat de {email}",
+      "createdTitle": "Token creat",
+      "create": "Creează tokenul de migrare",
+      "creating": "Se creează tokenul",
+      "defaultSource": "instanță self-hosted",
+      "destinationUrl": "URL de destinație",
+      "error": {
+        "create": "Tokenul nu a putut fi creat",
+        "generic": "Operațiunea cu tokenul de migrare a eșuat. Încearcă din nou.",
+        "notActive": "Acest token de migrare nu mai este activ. Creează un token nou pentru a continua.",
+        "rateLimited": "Prea multe cereri de token de migrare. Încearcă din nou în scurt timp.",
+        "regenerate": "Tokenul nu a putut fi regenerat",
+        "revoke": "Tokenul nu a putut fi revocat",
+        "tokenUsed": "Acest token de migrare a fost deja folosit. Creează un token nou pentru a continua.",
+        "writeLocked": "Comenzile tokenului de migrare nu sunt disponibile cât timp acest proiect este doar pentru citire. Revino la setările de migrare pentru a finaliza sau anula întâi migrarea."
+      },
+      "expires": "Expiră",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Expiră acum} one {Expiră în # minut} few {Expiră în # minute} other {Expiră în # de minute}}",
+      "header": "Token de migrare",
+      "noneDescription": "Creează un token pentru a începe un import. Este afișat o singură dată, expiră în 60 de minute și este consumat după un import reușit.",
+      "noneTitle": "Niciun token activ",
+      "noTokenIssued": "Niciun token nu a fost emis. Nimic nu a fost expus.",
+      "readOnlyRole": "Comenzile de migrare sunt disponibile pentru administratorii și proprietarii proiectului.",
+      "regenerating": "Se regenerează tokenul",
+      "remaining": "{count, plural, =0 {expiră acum} one {# minut rămas} few {# minute rămase} other {# de minute rămase}}",
+      "reusable": "Reutilizabil",
+      "reusableDetails": "reutilizabil",
+      "revoke": "Revoacă tokenul",
+      "revoking": "Se revocă",
+      "roll": "Regenerează tokenul",
+      "scope": "Perimetru: {scope}",
+      "scopeFull": "Tot proiectul",
+      "scopeKeywords": "Cuvinte-cheie",
+      "security": {
+        "cloud": "Tokenul acordă acces de import doar la acest proiect, niciodată la furnizorii sau facturarea ta. Expiră automat și poate fi revocat oricând înainte de folosire.",
+        "instance": "Tokenul îți dă acces doar la importul acestui proiect, nu și la datele de autentificare ale furnizorilor. Expiră automat și poate fi revocat oricând înainte de folosire."
+      },
+      "singleUse": "De unică folosință",
+      "singleUseDetails": "de unică folosință",
+      "scopeLabel": "Nivel de acces",
+      "targetProject": "Proiectul de destinație",
+      "tryAgain": "Încearcă din nou",
+      "valueHidden": "Copiază acest token acum. Din motive de securitate, nu poate fi afișat din nou după ce reîmprospătezi sau părăsești această pagină."
+    },
+    "reachability": {
+      "copy": "Copiază comanda",
+      "destinationFollowUp": "Folosește URL-ul HTTPS generat ca URL de destinație pe sursă și menține comanda în execuție până se termină transferul. <learnMore>Află mai multe</learnMore>.",
+      "intro": "Această adresă este accesibilă doar pe acest computer. Public-o temporar cu un Quick Tunnel.",
+      "runningLocal": "Rulezi local?",
+      "sourceFollowUp": "Lipește aici URL-ul HTTPS generat, apoi rulează din nou verificarea de compatibilitate. <learnMore>Află mai multe</learnMore>.",
+      "unreachable": "Dacă destinația nu este accesibilă din această instanță, folosește un Cloudflare Tunnel temporar sau importă un pachet ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Transfer finalizat. {visibility, select, none {} other {{visibility} }}Reconectează furnizorii pentru a relua verificările.",
+        "imported": "S-au importat {items}. {visibility, select, none {} other {{visibility} }}Reconectează furnizorii pentru a relua verificările.",
+        "importedWithSkipped": "S-au importat {items}. S-au omis {skipped}. {visibility, select, none {} other {{visibility} }}Reconectează furnizorii pentru a relua verificările.",
+        "visibilityNote": "{count, plural, one {# rând de istoric primit are o adâncime necunoscută.} few {# rânduri de istoric primite au o adâncime necunoscută.} other {# de rânduri de istoric primite au o adâncime necunoscută.}} Verificările cu adâncime necunoscută nu actualizează Vizibilitatea. Cuvintele-cheie afectate sunt incluse în continuare în totalul de acoperire."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# regulă de alertă} few {# reguli de alertă} other {# de reguli de alertă}}",
+        "alertRulesSkipped": "{count, plural, one {# regulă de alertă} few {# reguli de alertă} other {# de reguli de alertă}}",
+        "competitors": "{count, plural, one {# competitor} few {# competitori} other {# de competitori}}",
+        "competitorsSkipped": "{count, plural, one {# competitor} few {# competitori} other {# de competitori}}",
+        "history": "{count, plural, one {# rând de istoric} few {# rânduri de istoric} other {# de rânduri de istoric}}",
+        "historySkipped": "{count, plural, one {# rând de istoric} few {# rânduri de istoric} other {# de rânduri de istoric}}",
+        "historyUnknownDepth": "{count, plural, one {# rând de istoric primit cu adâncime necunoscută} few {# rânduri de istoric primite cu adâncime necunoscută} other {# de rânduri de istoric primite cu adâncime necunoscută}}",
+        "keywords": "{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+        "keywordsCreated": "{count, plural, one {# cuvânt-cheie nou} few {# cuvinte-cheie noi} other {# de cuvinte-cheie noi}}",
+        "keywordsSkipped": "{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+        "notificationPreferences": "{count, plural, one {# preferință de notificare} few {# preferințe de notificare} other {# de preferințe de notificare}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preferință de notificare} few {# preferințe de notificare} other {# de preferințe de notificare}}",
+        "savedViews": "{count, plural, one {# vizualizare salvată} few {# vizualizări salvate} other {# de vizualizări salvate}}",
+        "savedViewsSkipped": "{count, plural, one {# vizualizare salvată} few {# vizualizări salvate} other {# de vizualizări salvate}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# regulă de alertă importată} few {# reguli de alertă importate} other {# de reguli de alertă importate}}",
+        "alertRulesSkipped": "{count, plural, one {# regulă de alertă omisă} few {# reguli de alertă omise} other {# de reguli de alertă omise}}",
+        "competitors": "{count, plural, one {# competitor importat} few {# competitori importați} other {# de competitori importați}}",
+        "competitorsSkipped": "{count, plural, one {# competitor omis} few {# competitori omiși} other {# de competitori omiși}}",
+        "history": "{count, plural, one {# rând de istoric importat} few {# rânduri de istoric importate} other {# de rânduri de istoric importate}}",
+        "historySkipped": "{count, plural, one {# rând de istoric omis} few {# rânduri de istoric omise} other {# de rânduri de istoric omise}}",
+        "historyUnknownDepth": "{count, plural, one {# rând de istoric primit cu adâncime necunoscută} few {# rânduri de istoric primite cu adâncime necunoscută} other {# de rânduri de istoric primite cu adâncime necunoscută}}",
+        "keywords": "{count, plural, one {# cuvânt-cheie importat} few {# cuvinte-cheie importate} other {# de cuvinte-cheie importate}}",
+        "keywordsCreated": "{count, plural, one {# cuvânt-cheie nou creat} few {# cuvinte-cheie noi create} other {# de cuvinte-cheie noi create}}",
+        "keywordsSkipped": "{count, plural, one {# cuvânt-cheie omis} few {# cuvinte-cheie omise} other {# de cuvinte-cheie omise}}",
+        "notificationPreferences": "{count, plural, one {# preferință de notificare importată} few {# preferințe de notificare importate} other {# de preferințe de notificare importate}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preferință de notificare omisă} few {# preferințe de notificare omise} other {# de preferințe de notificare omise}}",
+        "savedViews": "{count, plural, one {# vizualizare salvată importată} few {# vizualizări salvate importate} other {# de vizualizări salvate importate}}",
+        "savedViewsSkipped": "{count, plural, one {# vizualizare salvată omisă} few {# vizualizări salvate omise} other {# de vizualizări salvate omise}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Descarcă jurnalul de erori",
+      "failed": {
+        "fallback": "Importul nu a putut fi finalizat. Generează un token nou și trimite din nou.",
+        "followUp": "Tot ce s-a importat deja rămâne în acest proiect.",
+        "stopped": "Transferul s-a oprit la {progress, number}%.",
+        "timedOut": "Importul a expirat. Generează un token nou și trimite din nou."
+      },
+      "importingDescription": "Se transferă cuvinte-cheie, istoric de poziții, etichete și reguli de alertă în acest proiect.",
+      "importingPill": "Se transferă",
+      "importingTitle": "Transfer în curs",
+      "importJob": "Sarcină de import",
+      "newToken": "Token nou",
+      "notesPill": "Note",
+      "notesTitle": "Restaurate cu note",
+      "openProject": "Deschide proiectul",
+      "pending": "în așteptare",
+      "readyDescription": "Partajează tokenul de unică folosință cu instanța sursă pentru a începe transferul.",
+      "readyPill": "Pregătit",
+      "readyTitle": "Pregătit pentru primire",
+      "receivingDescription": "Se primește pachetul de export de la {source}.",
+      "receivingPill": "Se primește",
+      "receivingTitle": "Se primește pachetul",
+      "retryFromSource": "Apoi trimite din nou din sursă.",
+      "successPill": "Gata",
+      "successTitle": "Transfer finalizat",
+      "failedPill": "Eșuat",
+      "failedTitle": "Transfer eșuat"
+    }
+  }
+}

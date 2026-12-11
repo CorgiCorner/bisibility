@@ -1,19 +1,113 @@
-export const localeValues = ["en", "es-ES", "ja", "pl"] as const;
+export const localeValues = [
+  "en",
+  "bg",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es-ES",
+  "et",
+  "fi",
+  "fr",
+  "hi",
+  "hr",
+  "hu",
+  "id",
+  "it",
+  "ja",
+  "ko",
+  "lt",
+  "lv",
+  "nb",
+  "nl",
+  "pl",
+  "pt-BR",
+  "pt-PT",
+  "ro",
+  "sk",
+  "sl",
+  "sv",
+  "th",
+  "tr",
+  "uk",
+  "vi",
+] as const;
 export type AppLocale = (typeof localeValues)[number];
 
 /** Native language names are display data, never a locale activation switch. */
 export const localeAutonyms: Record<AppLocale, string> = {
   en: "English",
+  bg: "Български",
+  cs: "Čeština",
+  da: "Dansk",
+  de: "Deutsch",
+  el: "Ελληνικά",
   "es-ES": "Español (España)",
+  et: "Eesti",
+  fi: "Suomi",
+  fr: "Français",
+  hi: "हिन्दी",
+  hr: "Hrvatski",
+  hu: "Magyar",
+  id: "Bahasa Indonesia",
+  it: "Italiano",
   ja: "日本語",
+  ko: "한국어",
+  lt: "Lietuvių",
+  lv: "Latviešu",
+  nb: "Norsk bokmål",
+  nl: "Nederlands",
   pl: "Polski",
+  "pt-BR": "Português (Brasil)",
+  "pt-PT": "Português (Portugal)",
+  ro: "Română",
+  sk: "Slovenčina",
+  sl: "Slovenščina",
+  sv: "Svenska",
+  th: "ไทย",
+  tr: "Türkçe",
+  uk: "Українська",
+  vi: "Tiếng Việt",
 };
 
 // Activation requires a complete, parity-checked catalog for every listed locale.
 // Keeping the supported set separate prevents a partial catalog from being
 // selected at runtime, so a new language stays out of this list until it passes
 // `npm run check:i18n-catalogs`.
-export const activeLocaleValues = ["en", "es-ES", "ja", "pl"] as const;
+export const activeLocaleValues = [
+  "en",
+  "bg",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es-ES",
+  "et",
+  "fi",
+  "fr",
+  "hi",
+  "hr",
+  "hu",
+  "id",
+  "it",
+  "ja",
+  "ko",
+  "lt",
+  "lv",
+  "nb",
+  "nl",
+  "pl",
+  "pt-BR",
+  "pt-PT",
+  "ro",
+  "sk",
+  "sl",
+  "sv",
+  "th",
+  "tr",
+  "uk",
+  "vi",
+] as const;
 export type ActiveLocale = (typeof activeLocaleValues)[number];
 
 // Declared as its literal type: callers derive "every locale except the default"
@@ -23,9 +117,37 @@ export const UI_LOCALE_COOKIE = "bisibility_locale";
 
 const intlLocales: Record<AppLocale, string> = {
   en: "en-US",
+  bg: "bg-BG",
+  cs: "cs-CZ",
+  da: "da-DK",
+  de: "de-DE",
+  el: "el-GR",
   "es-ES": "es-ES",
+  et: "et-EE",
+  fi: "fi-FI",
+  fr: "fr-FR",
+  hi: "hi-IN",
+  hr: "hr-HR",
+  hu: "hu-HU",
+  id: "id-ID",
+  it: "it-IT",
   ja: "ja-JP",
+  ko: "ko-KR",
+  lt: "lt-LT",
+  lv: "lv-LV",
+  nb: "nb-NO",
+  nl: "nl-NL",
   pl: "pl-PL",
+  "pt-BR": "pt-BR",
+  "pt-PT": "pt-PT",
+  ro: "ro-RO",
+  sk: "sk-SK",
+  sl: "sl-SI",
+  sv: "sv-SE",
+  th: "th-TH",
+  tr: "tr-TR",
+  uk: "uk-UA",
+  vi: "vi-VN",
 };
 
 export type LocaleResolutionSource = "cookie" | "default" | "header" | "pending" | "persisted";
@@ -60,9 +182,37 @@ export function assertActiveLocale(value: unknown): ActiveLocale {
  */
 const localeUrlSegments: Record<AppLocale, string> = {
   en: "en",
+  bg: "bg",
+  cs: "cs",
+  da: "da",
+  de: "de",
+  el: "el",
   "es-ES": "es",
+  et: "et",
+  fi: "fi",
+  fr: "fr",
+  hi: "hi",
+  hr: "hr",
+  hu: "hu",
+  id: "id",
+  it: "it",
   ja: "ja",
+  ko: "ko",
+  lt: "lt",
+  lv: "lv",
+  nb: "nb",
+  nl: "nl",
   pl: "pl",
+  "pt-BR": "pt-br",
+  "pt-PT": "pt-pt",
+  ro: "ro",
+  sk: "sk",
+  sl: "sl",
+  sv: "sv",
+  th: "th",
+  tr: "tr",
+  uk: "uk",
+  vi: "vi",
 };
 
 export function localeUrlSegment(locale: AppLocale): string {
@@ -106,13 +256,26 @@ export function htmlLanguage(locale: AppLocale): AppLocale {
   return locale;
 }
 
+const localeByLowercaseTag = new Map<string, AppLocale>(
+  localeValues.map((locale) => [locale.toLowerCase(), locale]),
+);
+
+// A bare language picks the variant most readers of it expect: Spanish from Spain, Brazilian
+// Portuguese, and Norwegian Bokmal for every Norwegian tag.
+const localeByLanguage: Record<string, AppLocale> = {
+  es: "es-ES",
+  pt: "pt-BR",
+  no: "nb",
+  nn: "nb",
+};
+
 function localeFromLanguageRange(value: string): AppLocale | undefined {
-  const language = value.toLowerCase().split("-", 1)[0];
-  if (language === "es") return "es-ES";
-  if (language === "en") return "en";
-  if (language === "ja") return "ja";
-  if (language === "pl") return "pl";
-  return undefined;
+  const tag = value.trim().toLowerCase();
+  const exact = localeByLowercaseTag.get(tag);
+  if (exact) return exact;
+  const language = tag.split("-", 1)[0];
+  if (tag === "pt-pt" || tag.startsWith("pt-pt-")) return "pt-PT";
+  return localeByLanguage[language] ?? localeByLowercaseTag.get(language);
 }
 
 function acceptedLocale(header: string | null | undefined): AppLocale | undefined {

@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Palavras-chave",
+      "pages": "Páginas",
+      "rule": "Regra",
+      "tag": "Tag",
+      "actions": "Ações",
+      "usedIn": "Usada em"
+    },
+    "delete": {
+      "cancel": "Cancelar",
+      "confirm": "Remover tag",
+      "error": "Não foi possível remover a tag.",
+      "title": "Remover {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} palavras-chave e {segmentCount, plural, one {# segmento usam esta tag.} many {# segmentos usam esta tag.} other {# segmentos usam esta tag.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 palavra-chave e # segmento usam esta tag.} many {1 palavra-chave e # segmentos usam esta tag.} other {1 palavra-chave e # segmentos usam esta tag.}}",
+      "usageKeywordOnly": "{count, plural, one {# palavra-chave usa esta tag.} many {# palavras-chave usam esta tag.} other {# palavras-chave usam esta tag.}}",
+      "usageSegmentOnly": "{count, plural, one {# segmento usa esta tag.} many {# segmentos usam esta tag.} other {# segmentos usam esta tag.}}"
+    },
+    "empty": "Nenhuma tag ainda.",
+    "lead": "Um conjunto de tags para o projeto inteiro, usado em páginas e palavras-chave.",
+    "menu": "Mais ações para {name}",
+    "menuDelete": "Excluir",
+    "menuEdit": "Editar regra",
+    "menuMerge": "Mesclar em...",
+    "menuRename": "Renomear",
+    "merge": {
+      "alerts": "{count, plural, one {# alerta} many {# alertas} other {# alertas}}",
+      "cancel": "Cancelar",
+      "choose": "Tag",
+      "confirm": "Mesclar",
+      "error": "Não foi possível mesclar a tag.",
+      "keywordSegments": "{count, plural, one {# segmento de palavras-chave} many {# segmentos de palavras-chave} other {# segmentos de palavras-chave}}",
+      "keywords": "{count, plural, one {# palavra-chave} many {# palavras-chave} other {# palavras-chave}}",
+      "none": "Nada mais usa esta tag. Ela será excluída.",
+      "pages": "{count, plural, one {# página} many {# páginas} other {# páginas}}",
+      "rule": "A regra de página vai junto porque {target} não tem nenhuma.",
+      "savedViews": "{count, plural, one {# visualização salva} many {# visualizações salvas} other {# visualizações salvas}}",
+      "summary": "{counts} vão para {target}.",
+      "title": "Mesclar {name} em"
+    },
+    "new": "Nova tag",
+    "rename": {
+      "cancel": "Cancelar",
+      "confirm": "Renomear",
+      "error": "Não foi possível renomear a tag.",
+      "exists": "{name} já existe. Em vez disso, mescle com ela.",
+      "label": "Novo nome",
+      "required": "Informe um nome de tag.",
+      "title": "Renomear {name}",
+      "tooLong": "Nomes de tag têm no máximo 48 caracteres."
+    },
+    "rule": {
+      "hand": "manual",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} many {# URLs} other {# URLs}}"
+    },
+    "ruleLead": "Uma regra mantém a tag nas páginas correspondentes, inclusive nas páginas adicionadas depois.",
+    "tableLabel": "Tags do projeto",
+    "usage": {
+      "alert": "{count, plural, one {# alerta} many {# alertas} other {# alertas}}",
+      "keywordSegment": "{count, plural, one {# segmento de palavras-chave} many {# segmentos de palavras-chave} other {# segmentos de palavras-chave}}",
+      "none": "ainda não usada",
+      "savedView": "{count, plural, one {# visualização salva} many {# visualizações salvas} other {# visualizações salvas}}",
+      "tooltipAlerts": "Alertas: {names}",
+      "tooltipKeywordSegments": "Segmentos de palavras-chave: {names}",
+      "tooltipSavedViews": "Visualizações salvas: {names}"
+    },
+    "where": {
+      "body": "Filtro de páginas, “Por tag” e “Comparar”. Filtro do Rank Tracker e visualizações salvas. Alvo da regra de alerta. Filtro “Todas as tags” do dashboard.",
+      "title": "Onde as tags funcionam"
+    }
+  }
+}

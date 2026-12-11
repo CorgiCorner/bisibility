@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Selectie taggen",
+      "choose": "Tag",
+      "check": "Core Web Vitals controleren",
+      "clear": "Wissen",
+      "remove": "Tag verwijderen",
+      "selected": "{count, plural, one {# geselecteerd} other {# geselecteerd}}"
+    },
+    "byTag": {
+      "addToPages": "Aan pagina’s toevoegen",
+      "cancel": "Annuleren",
+      "columns": {
+        "actions": "Acties",
+        "existing": "Bestaand",
+        "keywords": "Zoekwoorden",
+        "new": "Nieuw",
+        "removed": "Verwijderd",
+        "pages": "Pagina’s",
+        "rule": "Regel",
+        "tag": "Tag",
+        "type": "Type"
+      },
+      "edit": "Regel bewerken",
+      "empty": "Er staan nog geen tags op pagina’s.",
+      "hide": "Verbergen",
+      "keywordOnly": "{count, plural, one {Nog # tag staat alleen op zoekwoorden: {names}} other {Nog # tags staan alleen op zoekwoorden: {names}}}",
+      "kind": {
+        "manual": "Handmatig",
+        "path_pattern": "Padpatroon",
+        "sitemap": "Sitemap",
+        "url_list": "URL-lijst"
+      },
+      "lead": "Eén set tags voor het hele project: dezelfde tag kan op pagina’s en op zoekwoorden staan.",
+      "manage": "Tags beheren in instellingen",
+      "remove": "Van pagina’s verwijderen",
+      "removeBody": "De tag blijft op zoekwoorden staan. De koppelingen met pagina’s en de paginaregel worden verwijderd.",
+      "removeConfirm": "Van pagina’s verwijderen",
+      "removeTitle": "{name} van pagina’s verwijderen",
+      "ruleHand": "handmatig toegevoegd",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL’s}}",
+      "show": "Tonen",
+      "tableLabel": "Tags op pagina’s"
+    },
+    "columns": {
+      "aiCitations": "AI-citaties",
+      "clicks": "Klikken",
+      "conversions": "Conv.",
+      "conversionsConnect": "Analytics koppelen",
+      "conversionsEmpty": "Geen conversies voor deze pagina in deze periode.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Vert.",
+      "index": "Index",
+      "keywords": "Zoekwoorden",
+      "openUrl": "{path} openen",
+      "page": "Pagina",
+      "position": "Pos.",
+      "sessions": "Sessies",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tags",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Notitie toevoegen",
+      "annotationLabel": "Moment van wijziging",
+      "annotationOption": "Annotatie · {date} · {title}",
+      "caveat": "Dit toont een richting, geen bewijs. Andere gebeurtenissen, zoals updates van Google, raken beide groepen. Zie de G-markeringen.",
+      "changed": "Gewijzigd",
+      "chartLabel": "Geïndexeerde verandering",
+      "chooseAnnotation": "Kies een annotatie",
+      "dayOf": "Dag {day, number} van 28. Procentuele verandering in {metric} vergeleken met {day, plural, one {de dag} other {de # dagen}} vóór de wijziging.",
+      "differenceLabel": "Verschil",
+      "emptyAnnotations": "Nog geen annotaties.",
+      "emptyAnnotationsAction": "Notitie toevoegen",
+      "emptyOverlap": "Deze tags omvatten dezelfde pagina’s, dus er is geen ongewijzigde groep.",
+      "emptyTags": "Nog geen paginatags.",
+      "emptyTagsAction": "Pagina’s taggen",
+      "finished": "Afgerond",
+      "forecastLabel": "Verwacht tot nu toe",
+      "forecastUnavailable": "Prognose is niet beschikbaar in deze versie",
+      "groupDetail": "{count, plural, one {# pagina} other {# pagina’s}}, {metric} t.o.v. ervoor",
+      "madeToday": "De wijziging is vandaag aangebracht. De resultaten zijn vanaf morgen zichtbaar.",
+      "metric": {
+        "clicks": "Klikken",
+        "impressions": "Vertoningen",
+        "sessions": "Sessies"
+      },
+      "metricLabel": "Statistiek",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Monitoren",
+      "notEnough": "Onvoldoende gegevens",
+      "notEnoughClicks": "Onvoldoende gegevens voor klikken, probeer vertoningen",
+      "overlap": "{count, plural, one {# pagina heeft beide tags en valt buiten beide groepen.} other {# pagina’s hebben beide tags en vallen buiten beide groepen.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} pt t.o.v. ongewijzigde pagina’s} negative {{points, number} pt t.o.v. ongewijzigde pagina’s} other {0 pt t.o.v. ongewijzigde pagina’s}}",
+      "seriesChanged": "Gewijzigde pagina’s",
+      "seriesUnchanged": "Ongewijzigde pagina’s",
+      "source": {
+        "analytics": "primaire analytics",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tag: {name} · {pages, plural, one {# pagina} other {# pagina’s}}",
+      "unchanged": "Ongewijzigd",
+      "unconnected": "Koppel {source} om deze statistiek te gebruiken",
+      "waiting": "Wachten"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# pagina} other {# pagina’s}} gecontroleerd.",
+      "error": {
+        "invalid_key": "De API-sleutel van PageSpeed Insights is geweigerd.",
+        "no_sample": "Selecteer pagina’s die bij dit project horen.",
+        "not_connected": "Koppel PageSpeed Insights voordat je controleert.",
+        "quota": "Het quotum van PageSpeed Insights is bereikt. Probeer het later opnieuw."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Aandacht nodig",
+      "none": "-",
+      "pass": "Geslaagd",
+      "poor": "Slecht",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Veldgegevens van echte gebruikers",
+        "lab": "Labschatting",
+        "origin": "Veldgegevens op origin-niveau"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Later toegevoegde pagina’s worden automatisch meegenomen",
+      "cancel": "Annuleren",
+      "errors": {
+        "exclude_invalid": "Voer een uitsluitpatroon in dat met / begint.",
+        "invalid_url": "Voer een pad of URL op deze site in.",
+        "must_start_with_slash": "Een patroon moet met / beginnen.",
+        "required": "Voer een patroon in.",
+        "sitemap_required": "Kies een sitemap.",
+        "tag_required": "Voer een tagnaam in.",
+        "too_long": "Dat patroon is te lang.",
+        "too_many_urls": "Een regel kan maximaal 2.000 URL’s bevatten.",
+        "too_many_wildcards": "Een patroon kan maximaal 16 jokertekens bevatten."
+      },
+      "exclude": "Uitsluiten",
+      "excludeAdd": "Toevoegen",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "{pattern} verwijderen",
+      "handNote": "Er is geen regel die pagina’s koppelt. Voeg deze tag handmatig aan pagina’s toe.",
+      "keywordHint": "{name} staat al op {count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+      "pattern": "Patroon",
+      "patternHint": "'{slug}' = één padsegment. * = alles.",
+      "preview": "Komt overeen met {count, plural, one {# pagina} other {# pagina’s}}",
+      "previewFailed": "Het voorbeeld kon niet worden geladen.",
+      "previewMore": "en nog {count, number}",
+      "rule": "Regel",
+      "save": "Tag opslaan",
+      "saveFailed": "De tag kon niet worden opgeslagen.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Kies een sitemap",
+      "sitemapEmpty": "Er is nog geen sitemap-URL bekend.",
+      "tag": "Tag",
+      "tagHint": "Kies een bestaande tag of typ een nieuwe.",
+      "tagKeywords": "Ook zoekwoorden taggen die deze pagina’s als doel hebben",
+      "titleEdit": "{name} bewerken",
+      "titleNew": "Nieuwe tag",
+      "urls": "URL-lijst",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Een pagina verschijnt hier wanneer een bron de URL ziet. Deze bronnen kunnen pagina’s aanleveren.",
+      "filtered": "Er zijn geen pagina’s die aan deze filters voldoen.",
+      "title": "Nog geen pagina’s"
+    },
+    "existing": {
+      "allTags": "Alle tags",
+      "columns": {
+        "existing": "Bestaand",
+        "existingMetric": "{metric} (bestaand)",
+        "fresh": "Nieuw",
+        "freshMetric": "{metric} (nieuw)",
+        "share": "Aandeel van nieuw",
+        "tag": "Tag"
+      },
+      "disabled": "{source} is niet gekoppeld",
+      "disabledConversions": "Koppel analytics om conversies in een grafiek te tonen",
+      "emptyBody": "Een momentopname is de datum en de lijst met URL’s die die dag bestonden. Statistieken blijven bij elke bron, zodat je elke statistiek kunt splitsen in pagina’s die op de dag van de momentopname bestonden en pagina’s die later zijn toegevoegd.",
+      "emptyTitle": "Nog geen paginamomentopname",
+      "metric": {
+        "ai_cites": "AI-citaties",
+        "clicks": "Klikken",
+        "conversions": "Conversies",
+        "option": "{metric} · {source}",
+        "sessions": "Sessies"
+      },
+      "metricLabel": "Statistiek",
+      "noSource": "Koppel Search Console, analytics of AI Visibility om pagina’s van de dag van de momentopname te vergelijken met later toegevoegde pagina’s.",
+      "rolling": "Sessies gebruiken de laatste voortschrijdende periode van 28 dagen, geen dagtotaal.",
+      "series": {
+        "existing": "Bestaande pagina’s",
+        "fresh": "Nieuwe pagina’s",
+        "removed": "Verwijderde pagina’s"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Afgelopen 28 dagen",
+        "since": "Sinds momentopname"
+      },
+      "spanLabel": "Periode",
+      "summaryExisting": "Bestaande pagina’s {total, number} · {pages, number} van {snapshot, plural, one {# pagina} other {# pagina’s}}",
+      "summaryFresh": "Nieuwe pagina’s {total, number} · {pages, plural, one {# pagina} other {# pagina’s}} toegevoegd na de momentopname",
+      "summaryRemoved": "Verwijderd {total, number} · {pages, plural, one {# pagina} other {# pagina’s}} uit de sitemap verdwenen",
+      "tableLabel": "Bestaande en nieuwe pagina’s per tag",
+      "title": "{metric} in totaal sinds de momentopname"
+    },
+    "filters": {
+      "any": "Alle",
+      "clear": "Filters wissen",
+      "index": "Index",
+      "label": "Filters",
+      "sitemap": "Sitemap",
+      "source": "Bron",
+      "title": "Filters",
+      "coverage": "Dekkingsstatus",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Niet gecontroleerd",
+        "needs_work": "Aandacht nodig",
+        "pass": "Geslaagd",
+        "poor": "Slecht"
+      },
+      "clearCoverage": "Dekkingsstatus {reason} wissen"
+    },
+    "indexGroup": {
+      "indexed": "Geïndexeerd",
+      "inspection_failed": "Inspectie mislukt",
+      "not_checked": "Niet gecontroleerd",
+      "not_indexed": "Niet geïndexeerd"
+    },
+    "columnNotConnected": "{source} is niet gekoppeld",
+    "keywordsLink": "Zoekwoorden voor {path}",
+    "loadFailed": "De paginalijst kon niet worden geladen.",
+    "missing": "Geen gegevens van {source} voor deze pagina.",
+    "paste": {
+      "added": "{count, plural, one {# toegevoegd} other {# toegevoegd}}",
+      "cancel": "Annuleren",
+      "description": "Eén URL of pad per regel, maximaal 500 regels.",
+      "existing": "{count, plural, one {# al vermeld} other {# al vermeld}}",
+      "label": "URL’s",
+      "line": "Regel {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Afgewezen regels",
+      "submit": "Pagina’s toevoegen",
+      "title": "URL’s plakken"
+    },
+    "plausibleWindow": "Plausible houdt een voortschrijdende periode van 28 dagen aan.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Deze URL hoort bij een andere site.",
+      "invalid": "Voer een URL of een pad op deze site in.",
+      "missingDomain": "Dit project heeft geen sitedomein.",
+      "tooMany": "Je kunt maximaal 50.000 URL’s in één update toevoegen.",
+      "tooManyLines": "Plak maximaal 500 regels."
+    },
+    "refresh": {
+      "done": "Pagina’s vernieuwd ({count, number}).",
+      "failed": "Pagina’s konden niet worden vernieuwd."
+    },
+    "search": {
+      "label": "Zoeken op pad",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Alles",
+      "inSnapshot": "In momentopname",
+      "listed": "In sitemap",
+      "new": "Nieuw",
+      "notListed": "Niet in sitemap",
+      "removed": "Verwijderd"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+      "bannerRegistry": "Dit project had geen sitemap, dus de momentopname vermeldt elke pagina in het register. Statistieken worden niet gekopieerd. Elke bron houdt de eigen dagelijkse geschiedenis bij.",
+      "bannerSitemap": "Statistieken worden niet gekopieerd. Elke bron houdt de eigen dagelijkse geschiedenis bij, zodat je elke statistiek kunt splitsen in pagina’s die op deze dag bestonden en pagina’s die later zijn toegevoegd.",
+      "bannerTitle": "{label}-momentopname · {date}",
+      "button": "Paginamomentopname opslaan",
+      "cancel": "Annuleren",
+      "confirmBody": "De nieuwe momentopname wordt de nulmeting. De huidige wordt gearchiveerd, niet verwijderd.",
+      "confirmTitle": "Nieuwe paginamomentopname opslaan?",
+      "dateLabel": "Nulmeting {date}",
+      "failed": "De momentopname kon niet worden opgeslagen.",
+      "openAnnotations": "Openen in Annotaties",
+      "replace": "Nieuwe momentopname opslaan",
+      "taken": "Paginamomentopname opgeslagen ({count, plural, one {# pagina} other {# pagina’s}}).",
+      "results": "Resultaten sinds deze momentopname bekijken"
+    },
+    "status": {
+      "gone": "Verdwenen · Dag {day, number}",
+      "in_snapshot": "In momentopname",
+      "new": "Nieuw · Dag {day, number}",
+      "redirected": "Omgeleid · Dag {day, number}",
+      "removed": "Verwijderd · Dag {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Vermeld",
+      "notListed": "Niet vermeld",
+      "notChecked": "Sitemap niet gecontroleerd",
+      "notCheckedCell": "Niet gecontroleerd",
+      "notCheckedHint": "Beschikbaar nadat de sitemapmonitor de sitemap van het project heeft gelezen.",
+      "lastRead": "Laatst succesvol uitgelezen: {date} UTC",
+      "freshnessHint": "Of een pagina in de sitemap staat, volgt uit sitemaps die de afgelopen 48 uur succesvol zijn uitgelezen. Pagina’s die daarna voor het eerst zijn gezien, blijven niet gecontroleerd totdat elke sitemap opnieuw is uitgelezen.",
+      "absenceNotChecked": "Niet in sitemap: niet gecontroleerd"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-citaties",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversies",
+      "manual": "Handmatig",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Bron toevoegen",
+      "connect": "Koppelen",
+      "hint": "Primaire bron voor Sessies en Conv. Klik om te wijzigen.",
+      "label": "Kolommen van",
+      "paste": "URL’s plakken",
+      "refresh": "Nu vernieuwen",
+      "refreshing": "Bezig met vernieuwen",
+      "state": {
+        "beta": "Bèta",
+        "connected": "Gekoppeld",
+        "not_connected": "Niet gekoppeld"
+      }
+    },
+    "tableLabel": "Projectpagina’s",
+    "tabs": {
+      "all": "Alle pagina’s",
+      "byTag": "Per tag",
+      "compare": "Vergelijken",
+      "existingVsNew": "Bestaand vs. nieuw",
+      "navigation": "Paginaweergaven"
+    },
+    "tags": {
+      "all": "Alle tags",
+      "new": "Nieuwe tag"
+    },
+    "export": {
+      "csv": "CSV exporteren",
+      "hint": "Exporteer alle overeenkomende rijen en zichtbare kolommen, tot 5.000 rijen. Tags gebruiken het scheidingsteken spatie-pipe-spatie ( | ).",
+      "empty": "Geen overeenkomende pagina’s om te exporteren.",
+      "tooLarge": "Deze weergave bevat meer dan {count, number} pagina’s. Verfijn de zoekopdracht of de filters en exporteer opnieuw. Er is geen bestand gedownload.",
+      "failed": "Pagina’s konden niet worden geëxporteerd. Probeer het opnieuw."
+    }
+  }
+}

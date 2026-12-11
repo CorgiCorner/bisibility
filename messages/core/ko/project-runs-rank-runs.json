@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "모든 실행",
+      "alphabeticalByKeyword": "키워드 가나다순이에요.",
+      "alphabetical": "가나다순",
+      "allTargets": "전체",
+      "api": "API",
+      "archived": "보관됨",
+      "cancel": "취소",
+      "cancelling": "취소하는 중",
+      "cancelRun": "실행 취소",
+      "copyParentRunId": "상위 실행 ID 복사",
+      "copyRunId": "실행 ID {id} 복사",
+      "cost": "비용",
+      "duration": "소요 시간",
+      "emptyDescription": "수동, 스케줄, API로 실행이 시작되면 여기에 표시돼요.",
+      "emptyTitle": "아직 실행이 없어요",
+      "firstCheck": "첫 조회 {relative}",
+      "firstCheckIn": "첫 조회까지",
+      "filterTargets": "타깃 필터",
+      "from": "출처",
+      "history": "기록",
+      "inProgress": "진행 중",
+      "keepRun": "실행 유지",
+      "keyword": "키워드",
+      "launchedBy": "실행한 사람",
+      "loadMore": "더 불러오기",
+      "loadTwentyMore": "20개 더 불러오기",
+      "loadingTargets": "타깃을 더 불러오지 못했어요. 다시 시도하세요.",
+      "manualRun": "수동 실행",
+      "manageSchedules": "스케줄 관리",
+      "newRunsWhileReading": "{count, plural, other {화면을 보는 동안 실행 #개가 시작됐어요}}",
+      "newestFirst": "최신순",
+      "newestFirstActive": "이 실행이 진행 중인 동안에는 최신순으로 표시돼요.",
+      "nextCheck": "다음 조회 {relative}",
+      "nextSevenDays": "향후 7일 · 가까운 순",
+      "noScheduledRuns": "향후 7일 안에 예정된 스케줄 실행이 없어요.",
+      "notStarted": "시작 전",
+      "nothingBilled": "청구 없음",
+      "nothingSent": "전송된 항목이 없어요.",
+      "planned": "예정",
+      "plannedRun": "예정된 실행",
+      "plannedRunCount": "{count, plural, other {예정된 실행 #개}}",
+      "progress": "진행률",
+      "progressAria": "실행 진행률: {progress}",
+      "provider": "프로바이더",
+      "aTeamMember": "팀원",
+      "durationMinutes": "{count, plural, other {#분}}",
+      "durationSeconds": "{count, plural, other {#초}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number}초} other {{minutes, number}분 {seconds, number}초}}} other {#시간 {minutes, number}분 {seconds, number}초}}",
+      "keywordsAndTargets": "{keywords, plural, other {키워드 #개}} · {targets, plural, other {타깃 #개}}",
+      "keywordsSlashTargets": "{keywords, plural, other {키워드 #개}} / {targets, plural, other {타깃 #개}}",
+      "relative": {
+        "days": "{count, number}일 후",
+        "dueNow": "지금 예정",
+        "hours": "{count, number}시간 후",
+        "minutes": "{count, number}분 후",
+        "notScheduled": "스케줄 없음",
+        "shortDays": "{count, number}일",
+        "shortHours": "{count, number}시간",
+        "shortMinutes": "{count, number}분"
+      },
+      "selectionKinds": {
+        "all": "추적 중인 모든 키워드",
+        "filter": "필터링된 키워드",
+        "legacy_schedule": "예약된 키워드",
+        "rerun": "재실행 대상",
+        "retry_failed": "실패한 타깃",
+        "scheduled_due": "실행 시점이 된 스케줄 항목",
+        "selected": "선택한 키워드",
+        "single": "키워드 1개"
+      },
+      "remaining": "남음",
+      "retry": "다시 시도",
+      "retryDeferred": "보류된 타깃 {count, number}{count, plural, other {개}} 다시 시도",
+      "retryFailed": "실패한 타깃 {count, number}{count, plural, other {개}} 다시 시도",
+      "retryRun": "실행 다시 시도",
+      "retryNow": "지금 다시 시도",
+      "run": "실행",
+      "runCount": "{count, plural, other {실행 #개}}",
+      "runCounters": "실행 카운터",
+      "runInProgress": "실행 진행 중",
+      "runNotices": "실행 알림",
+      "runOptions": "실행 옵션",
+      "runScope": "실행 범위",
+      "runTargetFilters": "타깃 필터",
+      "runTargets": "이 실행의 타깃",
+      "runs": "실행",
+      "runsCouldNotLoad": "실행을 불러오지 못했어요. 다시 시도하세요.",
+      "runsRefreshFailed": "완료된 실행을 새로고침하지 못했어요. 다시 시도하세요.",
+      "scheduled": "예약됨",
+      "scheduleActor": "스케줄",
+      "scheduledRun": "스케줄 실행",
+      "selection": "선택 항목",
+      "show": "보기",
+      "showingMore": "{count, number}개 표시 중 - 더 불러올 수 있어요",
+      "skipOnce": "한 번 건너뛰기",
+      "skipped": "건너뜀",
+      "startRun": "지금 실행",
+      "started": "시작됨",
+      "status": "상태",
+      "target": "{count, plural, other {타깃 #개}}",
+      "targets": "{count, plural, other {타깃 #개}}",
+      "targetsInRun": "이 실행의 타깃",
+      "unavailable": "-",
+      "unknownDate": "알 수 없는 날짜",
+      "updateFailed": "실행을 업데이트하지 못했어요. 다시 시도하세요.",
+      "you": "나",
+      "actions": {
+        "editBudget": "예산 수정",
+        "connectionSettings": "연결 설정",
+        "workerStatus": "워커 상태",
+        "reviewUsage": "사용량 확인"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {이번 달(UTC) 프로바이더 보고 비용: {spent}. 월 프로젝트 예산 한도: {cap}. } other {}}현재 한도와 확인되지 않은 정산 내역은 사용량에서 확인하세요.",
+        "budgetReached": "예산 도달",
+        "guidance": "차단된 실행 안내",
+        "keywordArchived": "키워드 보관됨",
+        "keywordArchivedDescription": "조회가 시작되기 전에 이 키워드가 보관돼서 비용이 발생하기 전에 중단됐어요.",
+        "locationLanguageUnavailable": "지원 목록에 없는 언어와 위치 조합",
+        "marketInactive": "마켓이 활성 상태가 아니에요",
+        "marketInactiveDescription": "이 키워드의 마켓이 일시중지돼서 비용이 발생하기 전에 조회가 중단됐어요.",
+        "noProvider": "사용 가능한 프로바이더 없음",
+        "noProviderDescription": "이 실행을 시작하려면 '프로바이더'에서 선택한 데이터 소스를 확인하세요.",
+        "providerUnavailable": "프로바이더를 사용할 수 없어요",
+        "providerUnavailableDescription": "지금은 프로바이더에 연결할 수 없어요. 다시 연결되면 실행이 자동으로 시작돼요.",
+        "targetPaused": "일시중지된 타깃 - 재개하면 다시 실행돼요",
+        "waiting": "시작 대기 중",
+        "waitingDescription": "이 실행이 시작되지 못하는 이유를 확인하세요.",
+        "workerCloudDescription": "지금은 백그라운드 워커에 연결할 수 없어요. 다시 연결되면 실행이 자동으로 시작돼요.",
+        "workerSelfHostDescription": "백그라운드 워커가 실행되고 있지 않아요. 워커를 다시 시작하면 실행이 자동으로 시작돼요.",
+        "workerWaiting": "백그라운드 워커 대기 중",
+        "reviewUsage": "예산 및 사용량 확인",
+        "reviewUsageDescription": "이 실행이 차단됐어요. 다시 시도하기 전에 사용량과 확인되지 않은 정산 내역을 확인하세요. 월 초기화로는 해결되지 않을 수 있어요.",
+        "usageUnconfirmed": "사용량 확인이 필요해요",
+        "usageUnconfirmedDescription": "이전 사용량이 확인되지 않았어요. 다시 시도하기 전에 사용량을 확인하세요.",
+        "planRequired": "차단됨: 요금제 필요",
+        "verifyProvider": "차단됨: 프로바이더 확인 필요",
+        "reason": "차단됨: {reason}"
+      },
+      "cancelDialog": {
+        "body": "취소해도 이 실행에만 영향을 줘요. 스케줄은 바뀌지 않고 완료된 결과도 삭제되지 않아요.",
+        "completedKept": "완료된 타깃과 그 결과는 유지돼요.",
+        "outcome": "취소 결과",
+        "providerFinishes": "이미 프로바이더에 전달된 타깃은 끝까지 진행되고 비용이 청구돼요.",
+        "stateLine": "{count, plural, other {타깃 #개가 아직 프로바이더에서 처리 중일 수 있어요.}}",
+        "title": "이 실행을 취소할까요?",
+        "unsentStop": "아직 전송되지 않은 타깃은 즉시 중단돼요."
+      },
+      "counters": {
+        "cancelledNote": "전송 전에 중단됨",
+        "completedNote": "조회 완료",
+        "deferredNote": "다음 실행에서 다시 시도",
+        "failedNote": "순위가 기록되지 않음",
+        "notTerminal": "대기 중 또는 실행 중",
+        "skippedBeforeStart": "{count, plural, other {시작 전에 #개 건너뜀}}",
+        "showReviewTargets": "{count, plural, other {검토가 필요한 타깃 #개 보기}}",
+        "unconfirmedTargets": "{count, plural, other {확인되지 않은 타깃 #개}}",
+        "checkedRanked": "{checked, number}개 조회, {ranked, number}개 순위 확인"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "이 조회의 비용을 산정하기 전에 예산에 도달했어요.",
+          "label": "예산 도달"
+        },
+        "budget_missing": {
+          "detail": "이 프로젝트에는 월 예산이 설정되어 있지 않아요.",
+          "label": "예산 없음"
+        },
+        "credentials_unavailable": {
+          "detail": "이 조회에 필요한 프로바이더 자격 증명을 사용할 수 없어요.",
+          "label": "자격 증명 사용 불가"
+        },
+        "credits_exhausted": {
+          "detail": "이 조회가 실행되기 전에 결제 잔액이 소진됐어요.",
+          "label": "크레딧 소진"
+        },
+        "dispatcher_disabled": {
+          "detail": "이 설치 환경에서는 순위 조회 디스패처가 꺼져 있어요.",
+          "label": "디스패처 꺼짐"
+        },
+        "keyword_archived": {
+          "detail": "이 조회가 시작되기 전에 키워드가 보관됐어요.",
+          "label": "키워드 보관됨"
+        },
+        "market_inactive": {
+          "detail": "이 키워드의 마켓이 더 이상 활성 상태가 아니에요.",
+          "label": "마켓 비활성"
+        },
+        "migration_hold": {
+          "detail": "이 프로젝트가 마이그레이션 보류 상태인 동안 조회가 일시중지돼요.",
+          "label": "마이그레이션 보류"
+        },
+        "no_provider": {
+          "detail": "이 조회에 사용할 수 있는 프로바이더가 없었어요.",
+          "label": "프로바이더 없음"
+        },
+        "openIntegrations": "프로바이더 열기",
+        "primary_provider_not_dataforseo": {
+          "detail": "대기열에 있는 예약 조회는 DataForSEO가 기본 프로바이더일 때만 실행돼요.",
+          "label": "대기 중인 조회에 DataForSEO 필요"
+        },
+        "project_ineligible": {
+          "detail": "이 프로젝트는 예약 순위 조회를 사용할 수 없어요.",
+          "label": "프로젝트에서 조회를 실행할 수 없음"
+        },
+        "provider_account_blocked": {
+          "detail": "프로바이더 계정 확인이 필요해서 이 조회를 전송하지 않았어요.",
+          "label": "프로바이더 계정 확인 필요"
+        },
+        "project_read_only": {
+          "detail": "이 프로젝트는 읽기 전용이라서 조회가 보류됐어요.",
+          "label": "프로젝트가 읽기 전용"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "이 설치 환경에서는 예약 DataForSEO 조회가 꺼져 있어요.",
+          "label": "예약 조회 꺼짐"
+        },
+        "queued_submission_disabled": {
+          "detail": "현재 스케줄러 모드에서는 대기열 순위 조회 제출이 꺼져 있어요.",
+          "label": "제출 꺼짐"
+        },
+        "quote_unavailable": {
+          "detail": "프로바이더 가격을 확인할 수 없었어요. 이 타깃은 다음 실행에서 다시 시도해요.",
+          "label": "가격 확인 불가"
+        },
+        "rate_limited": {
+          "detail": "프로바이더 요청 제한으로 이 조회가 다음 실행으로 보류됐어요.",
+          "label": "요청 제한"
+        },
+        "reviewBudget": "예산 확인",
+        "schedule_ineligible": {
+          "detail": "이 키워드 스케줄은 더 이상 자동 조회를 허용하지 않아요.",
+          "label": "자동 스케줄이 아님"
+        },
+        "unknown": {
+          "detail": "이 조회가 보류됐어요. 다음 실행에서 다시 시도해요.",
+          "label": "보류됨"
+        },
+        "usage_unconfirmed": {
+          "detail": "프로바이더 사용량이 완전히 확인되지 않아서 이 조회가 보류됐어요.",
+          "label": "사용량 미확인"
+        }
+      },
+      "facts": {
+        "actual": "실제",
+        "blockedSince": "차단 시작",
+        "chosenAtLaunch": "실행 시점에 선택됨",
+        "cost": "비용",
+        "deferredBeforeProvider": "프로바이더 선택 전에 보류됨",
+        "elapsed": "경과 시간",
+        "estimated": "예상 비용",
+        "estimate": "예상",
+        "estimateWithCost": "예상 {cost}",
+        "finished": "종료 {time}",
+        "firstCheck": "첫 조회까지",
+        "noRateYet": "아직 단가 없음",
+        "notChosen": "선택되지 않음",
+        "notChosenYet": "아직 선택되지 않음",
+        "notFinished": "종료되지 않음",
+        "nothingBilled": "청구 없음",
+        "scheduledOccurrence": "예약된 회차",
+        "selection": "선택 항목",
+        "setWhenPlanned": "계획 시 설정됨",
+        "spreadAcrossDay": "하루에 걸쳐 분산",
+        "spreadAcrossInterval": "주기 전체에 분산",
+        "spent": "지금까지 사용",
+        "started": "시작 {time}",
+        "startsAtScheduledTime": "예약된 시각에 시작",
+        "startsIn": "시작까지",
+        "startsWithinMinutes": "예약된 시각으로부터 {count, number}분 이내에 시작",
+        "waitingToStart": "시작 대기 중",
+        "waitingForWorker": "워커 대기 중",
+        "executedBy": "실행한 프로바이더"
+      },
+      "filters": {
+        "all": "전체",
+        "targets": "{count, plural, other {타깃 #개}}"
+      },
+      "notices": {
+        "budgetReached": "예산에 도달해서 타깃이 일시중지됐어요.",
+        "checksRunning": "순위 타깃을 실행하는 중이에요.",
+        "dismiss": "닫기",
+        "dismissAria": "이 알림 닫기",
+        "editBudget": "예산 수정",
+        "failedTargets": "{count, plural, other {최근 24시간 동안 타깃 #개가 실패했어요.}}",
+        "keywordDetail": "실행 중인 타깃이 끝나면 순위 데이터가 표시돼요.",
+        "resume": "타깃을 재개하려면 예산을 수정하세요.",
+        "retry": "다시 시도",
+        "retryAria": "실패한 타깃 다시 시도",
+        "viewRuns": "실행 보기"
+      },
+      "plannedSection": {
+        "budgetReached": "예산에 도달해서 타깃이 일시중지됐어요.",
+        "editBudget": "예산 수정",
+        "runNow": "지금 실행",
+        "running": "실행 중",
+        "scheduled": "예약됨"
+      },
+      "summary": {
+        "matched": "선택한 타깃 {total, number}개 중 {started, number}개 시작됨",
+        "processed": "타깃 {total, number}개 중 {processed, number}개 처리됨",
+        "selected": "{count, plural, other {타깃 #개 선택됨}}",
+        "skippedBy": "건너뜀: {name}, {date}",
+        "skippedExplanation": "건너뛴 타깃은 프로바이더에 전달되지 않으며 비용이 발생하지 않아요.",
+        "resultNotConfirmed": "결과 미확인",
+        "viewCheckLog": "조회 로그 보기",
+        "unconfirmedPosition": "영향받은 조회에는 확인된 순위가 저장되지 않았어요. 새 순위를 확인하려면 별도의 조회가 필요해요.",
+        "unconfirmedResults": "{count, plural, other {조회 #건에 대한 프로바이더 결과를 확인하지 못했어요. 중복 사용을 막으려고 해당 조회는 다시 시도하지 않았어요.}}"
+      },
+      "table": {
+        "actual": "실제",
+        "archived": "보관됨",
+        "cost": "비용",
+        "device": "기기",
+        "keyword": "키워드",
+        "market": "마켓",
+        "next": "다음",
+        "perRun": "실행당",
+        "position": "순위",
+        "progress": "진행률",
+        "progressValue": "타깃 {processed, number} / {total, number}개",
+        "run": "실행",
+        "scheduledBy": "건너뜀: {name} · 전송되지 않음",
+        "selection": "선택 항목",
+        "started": "시작",
+        "status": "상태"
+      },
+      "targetPresentation": {
+        "note": "메모",
+        "providerAuth": "프로바이더 자격 증명을 다시 연결해야 해요.",
+        "providerBilling": "이 조회를 실행하려면 프로바이더 계정에 잔액이 필요해요.",
+        "providerRateLimited": "프로바이더가 일시적으로 요청을 제한하고 있어요.",
+        "providerRestricted": "프로바이더가 이 계정을 제한했어요.",
+        "providerTransient": "프로바이더를 일시적으로 사용할 수 없어요.",
+        "providerUnknown": "프로바이더가 이 조회를 완료하지 못했어요.",
+        "skippedBeforeStart": "시작 전에 건너뜀",
+        "sendUnconfirmed": "중복 사용을 막으려고 다시 시도하지 않아요.",
+        "stoppedAfterStart": "시작 후 중단됨",
+        "providerCapacityUnavailable": "이 프로바이더에서는 일시적으로 조회를 사용할 수 없어요. 비용은 청구되지 않았어요. 나중에 다시 시도하거나 자체 프로바이더 키를 연결하세요.",
+        "costNotRecorded": "비용이 기록되지 않음",
+        "scheduleChanged": "스케줄이 변경됐어요. 시작 전에 취소됐어요.",
+        "organicDepthNotCovered": "반환된 자연 검색 결과가 요청한 조회 범위에 미치지 못해 순위나 미노출 여부를 확인할 수 없었어요.",
+        "waiting": "대기 중",
+        "notInTop": "상위 {depth, number}위 안에 없음",
+        "fallback": "{failed} 실패 ({detail}), 완료한 프로바이더: {completed}",
+        "coverageUnknown": "범위 알 수 없음"
+      },
+      "operations": "작업",
+      "usageNotRecorded": "기록되지 않음",
+      "estimatedOperations": "예상 {count}",
+      "needsReview": "검토 필요",
+      "retryReview": {
+        "title": "보류된 조회 검토",
+        "cancel": "취소",
+        "confirm": "이 조회 다시 시도",
+        "warning": "다시 시도할 때마다 새로운 유료 시도가 되며 현재 프로바이더 계정 상태의 영향을 받아요. 차단된 연결은 다시 보류될 수 있어요.",
+        "targets": "{count, plural, other {다시 시도할 조회 #건}}",
+        "loadFailed": "조회를 불러오지 못했어요. 이 대화상자를 닫고 다시 시도하세요.",
+        "desktop": "데스크톱",
+        "mobile": "모바일"
+      },
+      "verifyConnection": "{provider} 연결 확인",
+      "connectionVerified": "연결을 확인했어요. 이 조회는 계속 보류 상태예요. 다음 예약 실행에서 이 연결을 사용할 수 있어요.",
+      "sealedAccountPaused": "승인된 프로바이더가 일시 중지됐어요. 재시도 비용이 발생하기 전에 새 실행을 시작해 최신 예상 비용을 확인하세요.",
+      "startNewRun": "새 실행 시작",
+      "accountBlock": {
+        "provider_billing": "{provider}: 결제 또는 용량 확인이 필요해서 전송하지 않았어요.",
+        "provider_auth": "{provider}: 자격 증명이 거부돼서 전송하지 않았어요.",
+        "provider_account_restricted": "{provider}: 접근이 제한돼서 전송하지 않았어요.",
+        "not_verified": "{provider}: 계정이 인증되지 않아서 전송하지 않았어요.",
+        "accounting_review": "{provider}: 정산 검토 대기 중이라 전송하지 않았어요."
+      },
+      "retryLinks": "관련 실행",
+      "retryOf": "{id} 재시도",
+      "retriedIn": "{id}에서 재시도됨"
+    }
+  }
+}

@@ -39,6 +39,7 @@ export async function authenticateAppOAuthToken(raw: string): Promise<PersonalTo
           memberships: { select: { projectId: true, role: true } },
           name: true,
           publicId: true,
+          role: true,
         },
       },
     },
@@ -65,6 +66,12 @@ export async function authenticateAppOAuthToken(raw: string): Promise<PersonalTo
       scopes,
       userId: user.id,
     },
-    user: { email: user.email, id: user.id, name: user.name, publicId: user.publicId },
+    user: {
+      email: user.email,
+      id: user.id,
+      name: user.name,
+      publicId: user.publicId,
+      role: user.role,
+    },
   };
 }

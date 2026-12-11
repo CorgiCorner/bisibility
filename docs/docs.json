@@ -44,6 +44,7 @@
             "group": "Set up your project",
             "pages": [
               "integrations",
+              "guides/project-domain",
               "guides/manage-markets",
               "markets",
               "guides/choose-first-keywords"

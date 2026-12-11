@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "A app não conseguiu mostrar esta página. Recarrega para tentar outra vez.",
+      "retry": "Recarregar a app",
+      "title": "Algo correu mal"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Voltar à app",
+        "description": "O monitor de rankings não conseguiu concluir este pedido. Tenta outra vez ou volta à app enquanto esta rota recupera.",
+        "retry": "Tentar novamente",
+        "status": "500 - erro de servidor",
+        "title": "O monitor de rankings encontrou um erro"
+      },
+      "notFound": {
+        "backToApp": "Voltar à app",
+        "description": "Esta página pode ter sido movida ou pode nunca ter existido.",
+        "status": "404 - não encontrado",
+        "title": "Esta página não está disponível"
+      }
+    }
+  }
+}

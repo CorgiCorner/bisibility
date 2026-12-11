@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Anggota",
+      "description": "Semua yang punya akses ke {domain}.",
+      "thisProject": "proyek ini",
+      "accessSince": "Akses proyek sejak {date}.",
+      "you": "kamu",
+      "updatingRole": "Memperbarui peran...",
+      "inviteMember": "Undang anggota",
+      "viewerAudit": "Viewer / audit",
+      "role": {
+        "admin": "Admin",
+        "editor": "Editor",
+        "owner": "Pemilik",
+        "viewer": "Viewer"
+      },
+      "roleDescription": {
+        "admin": "Pengaturan, anggota dan kunci",
+        "editor": "Keyword, peringatan dan tampilan",
+        "viewer": "Dashboard dan ekspor"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Tindakan untuk {name}",
+      "auditExplanation": "Viewer / audit adalah peran audit terkelola dan tidak bisa ditampilkan sebagai peran biasa yang bisa ditetapkan.",
+      "changeRole": "Ubah peran",
+      "transferOwnership": "Transfer kepemilikan",
+      "removeFromProject": "Keluarkan dari proyek",
+      "backToActions": "Kembali ke tindakan"
+    },
+    "invite": {
+      "done": "Selesai",
+      "cancel": "Batal",
+      "sending": "Mengirim",
+      "send": "Kirim undangan",
+      "title": "Undang rekan tim",
+      "description": "Dia akan mendapat akses ke {domain}.",
+      "sentTitle": "Undangan terkirim",
+      "sentDescription": "Kami mengirim undangan ke {email}. Kamu juga bisa membagikan tautan ini langsung.",
+      "copyLink": "Salin tautan undangan",
+      "email": "Alamat email",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Masukkan email rekan tim.",
+      "role": "Peran",
+      "roleDescription": {
+        "admin": "Bisa mengelola pengaturan, anggota tim dan kunci.",
+        "editor": "Bisa mengelola keyword, tag dan aturan peringatan.",
+        "viewer": "Bisa melihat dashboard, ekspor dan laporan."
+      }
+    },
+    "pending": {
+      "title": "Undangan tertunda",
+      "description": "Terkirim dan belum diterima.",
+      "empty": "Tidak ada undangan tertunda.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Diundang oleh {inviter}",
+      "expired": "Kedaluwarsa",
+      "resend": "Kirim ulang",
+      "revokeFor": "Cabut undangan untuk {email}",
+      "resendSuccess": "Undangan baru telah dikirim ke {email}.",
+      "expiresIn": "{unit, select, hour {kedaluwarsa dalam {count, plural, other {# jam}}} day {kedaluwarsa dalam {count, plural, other {# hari}}} other {segera kedaluwarsa}}",
+      "expiredAgo": "{unit, select, hour {kedaluwarsa {count, plural, other {# jam}} yang lalu} day {kedaluwarsa {count, plural, other {# hari}} yang lalu} other {kedaluwarsa}}",
+      "invitedAgo": "{unit, select, hour {diundang {count, plural, other {# jam}} yang lalu} day {diundang {count, plural, other {# hari}} yang lalu} other {diundang}}",
+      "invitedNow": "baru saja diundang"
+    },
+    "roles": {
+      "title": "Peran dan akses",
+      "description": "Hak akses tiap peran. Peran diubah di baris anggota.",
+      "capability": "Kemampuan",
+      "view": "Melihat dashboard, keyword dan ekspor",
+      "edit": "Menambah dan mengedit keyword, peringatan, tampilan",
+      "delete": "Menghapus keyword, peringatan, kompetitor",
+      "keys": "Membuat dan mencabut kunci API dan hook",
+      "manage": "Mengundang dan mengelola anggota",
+      "audit": "Membaca log audit",
+      "billing": "Tagihan",
+      "ownership": "Transfer kepemilikan, hapus proyek",
+      "permission": "{role}: {capability}: {allowed, select, true {diizinkan} other {tidak diizinkan}}",
+      "footnote": "Hanya ada satu pemilik dan ia bisa mentransfer kepemilikan. Setiap perubahan peran dicatat ke log audit. Izin audit yang sudah ada ditampilkan di baris anggota dan tidak bisa ditetapkan di sini."
+    },
+    "errors": {
+      "teamChange": "Perubahan tim gagal.",
+      "roleChange": "Peran tidak bisa diubah.",
+      "inviteSend": "Undangan tidak bisa dikirim.",
+      "inviteUnavailable": "Undangan tidak tersedia untuk proyek ini.",
+      "inviteMailer": "Pengiriman email belum dikonfigurasi untuk undangan tim.",
+      "memberExists": "Pengguna ini sudah menjadi anggota.",
+      "memberNotEditable": "Anggota ini tidak bisa diedit.",
+      "inviteNotFound": "Undangan tidak ditemukan.",
+      "lastManager": "Minimal satu admin atau pemilik harus tetap ada di proyek.",
+      "chooseNewOwner": "Pilih anggota proyek lain untuk menjadi pemilik.",
+      "inviteTemporarilyUnavailable": "Undangan sementara tidak tersedia. Coba beberapa saat lagi.",
+      "inviteRateLimitedSeconds": "Terlalu banyak undangan telah dikirim. Coba lagi dalam {count, plural, other {# detik}}.",
+      "inviteRateLimitedMinutes": "Terlalu banyak undangan telah dikirim. Coba lagi dalam {count, plural, other {# menit}}.",
+      "inviteRecentlySentSeconds": "Undangan ini baru saja dikirim. Coba lagi dalam {count, plural, other {# detik}}.",
+      "inviteRecentlySentMinutes": "Undangan ini baru saja dikirim. Coba lagi dalam {count, plural, other {# menit}}.",
+      "action": "Tindakan tim tidak bisa diselesaikan."
+    }
+  }
+}

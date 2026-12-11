@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "सभी रन",
+      "alphabeticalByKeyword": "कीवर्ड के अनुसार वर्णानुक्रम में।",
+      "alphabetical": "वर्णानुक्रम",
+      "allTargets": "सभी",
+      "api": "API",
+      "archived": "आर्काइव किए गए",
+      "cancel": "रद्द करें",
+      "cancelling": "रद्द किया जा रहा है",
+      "cancelRun": "रन रद्द करें",
+      "copyParentRunId": "पैरेंट रन ID कॉपी करें",
+      "copyRunId": "रन ID {id} कॉपी करें",
+      "cost": "लागत",
+      "duration": "अवधि",
+      "emptyDescription": "रन शुरू होने पर यहां दिखाई देते हैं - मैन्युअल रूप से, शेड्यूल से या API के ज़रिए।",
+      "emptyTitle": "अभी कोई रन नहीं",
+      "firstCheck": "पहला चेक {relative}",
+      "firstCheckIn": "पहला चेक",
+      "filterTargets": "टारगेट फ़िल्टर करें",
+      "from": "से",
+      "history": "हिस्ट्री",
+      "inProgress": "जारी है",
+      "keepRun": "रन जारी रखें",
+      "keyword": "कीवर्ड",
+      "launchedBy": "शुरू करने वाले",
+      "loadMore": "और लोड करें",
+      "loadTwentyMore": "20 और लोड करें",
+      "loadingTargets": "और टारगेट लोड नहीं हो सके। फिर से कोशिश करें।",
+      "manualRun": "मैन्युअल रन",
+      "manageSchedules": "शेड्यूल प्रबंधित करें",
+      "newRunsWhileReading": "{count, plural, one {आपके पढ़ते समय # रन शुरू हुआ} other {आपके पढ़ते समय # रन शुरू हुए}}",
+      "newestFirst": "सबसे नया पहले",
+      "newestFirstActive": "यह रन सक्रिय रहने तक सबसे नया पहले।",
+      "nextCheck": "अगला चेक {relative}",
+      "nextSevenDays": "अगले 7 दिन · सबसे नज़दीकी पहले",
+      "noScheduledRuns": "अगले 7 दिनों में कोई शेड्यूल किया गया रन नहीं है।",
+      "notStarted": "शुरू नहीं हुआ",
+      "nothingBilled": "कुछ बिल नहीं हुआ",
+      "nothingSent": "कुछ भेजा नहीं गया।",
+      "planned": "नियोजित",
+      "plannedRun": "नियोजित रन",
+      "plannedRunCount": "{count, plural, one {# नियोजित रन} other {# नियोजित रन}}",
+      "progress": "प्रगति",
+      "progressAria": "रन की प्रगति: {progress}",
+      "provider": "प्रोवाइडर",
+      "aTeamMember": "एक टीम सदस्य",
+      "durationMinutes": "{count, plural, one {# मिनट} other {# मिनट}}",
+      "durationSeconds": "{count, plural, one {# सेकंड} other {# सेकंड}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} सेकंड} one {{minutes, number} मि. {seconds, number} से.} other {{minutes, number} मि. {seconds, number} से.}}} one {# घं. {minutes, number} मि. {seconds, number} से.} other {# घं. {minutes, number} मि. {seconds, number} से.}}",
+      "keywordsAndTargets": "{keywords, plural, one {# कीवर्ड} other {# कीवर्ड}} · {targets, plural, one {# टारगेट} other {# टारगेट}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# कीवर्ड} other {# कीवर्ड}} / {targets, plural, one {# टारगेट} other {# टारगेट}}",
+      "relative": {
+        "days": "{count, number} दिन में",
+        "dueNow": "अभी होना है",
+        "hours": "{count, number} घंटे में",
+        "minutes": "{count, number} मिनट में",
+        "notScheduled": "शेड्यूल नहीं किया गया",
+        "shortDays": "{count, number} दिन",
+        "shortHours": "{count, number} घं.",
+        "shortMinutes": "{count, number} मिनट"
+      },
+      "selectionKinds": {
+        "all": "सभी ट्रैक किए गए कीवर्ड",
+        "filter": "फ़िल्टर किए गए कीवर्ड",
+        "legacy_schedule": "शेड्यूल किए गए कीवर्ड",
+        "rerun": "रीरन चयन",
+        "retry_failed": "विफल टारगेट",
+        "scheduled_due": "निर्धारित समय वाले शेड्यूल सदस्य",
+        "selected": "चुने गए कीवर्ड",
+        "single": "एक कीवर्ड"
+      },
+      "remaining": "शेष",
+      "retry": "फिर कोशिश करें",
+      "retryDeferred": "{count, number} स्थगित {count, plural, one {टारगेट} other {टारगेट}} फिर चलाएं",
+      "retryFailed": "{count, number} विफल {count, plural, one {टारगेट} other {टारगेट}} फिर चलाएं",
+      "retryRun": "रन फिर चलाएं",
+      "retryNow": "अभी फिर कोशिश करें",
+      "run": "रन",
+      "runCount": "{count, plural, one {# रन} other {# रन}}",
+      "runCounters": "रन काउंटर",
+      "runInProgress": "रन जारी है",
+      "runNotices": "रन की सूचनाएं",
+      "runOptions": "रन के विकल्प",
+      "runScope": "रन का दायरा",
+      "runTargetFilters": "टारगेट फ़िल्टर करें",
+      "runTargets": "इस रन के टारगेट",
+      "runs": "रन",
+      "runsCouldNotLoad": "रन लोड नहीं हो सके। फिर से कोशिश करें।",
+      "runsRefreshFailed": "पूरे हो चुके रन रिफ़्रेश नहीं हो सके। फिर से कोशिश करें।",
+      "scheduled": "शेड्यूल किया गया",
+      "scheduleActor": "शेड्यूल",
+      "scheduledRun": "शेड्यूल किया गया रन",
+      "selection": "चयन",
+      "show": "दिखाएं",
+      "showingMore": "अभी दिख रहे रन: {count, number} - और भी उपलब्ध हैं",
+      "skipOnce": "एक बार छोड़ें",
+      "skipped": "छोड़ा गया",
+      "startRun": "अभी चलाएं",
+      "started": "शुरू हुआ",
+      "status": "स्थिति",
+      "target": "{count, plural, one {# टारगेट} other {# टारगेट}}",
+      "targets": "{count, plural, one {# टारगेट} other {# टारगेट}}",
+      "targetsInRun": "इस रन के टारगेट",
+      "unavailable": "-",
+      "unknownDate": "अज्ञात तारीख",
+      "updateFailed": "रन अपडेट नहीं हो सका। फिर से कोशिश करें।",
+      "you": "आप",
+      "actions": {
+        "editBudget": "बजट एडिट करें",
+        "connectionSettings": "कनेक्शन सेटिंग्स",
+        "workerStatus": "वर्कर की स्थिति",
+        "reviewUsage": "उपयोग देखें"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {इस महीने (UTC) प्रोवाइडर की रिपोर्ट की गई लागत: {spent}। मासिक प्रोजेक्ट बजट सीमा: {cap}। } other {}}मौजूदा सीमाओं और किसी भी अनसुलझे हिसाब के लिए उपयोग देखें।",
+        "budgetReached": "बजट पूरा हो गया",
+        "guidance": "रुके हुए रन का मार्गदर्शन",
+        "keywordArchived": "कीवर्ड आर्काइव किया गया",
+        "keywordArchivedDescription": "चेक शुरू होने से पहले यह कीवर्ड आर्काइव कर दिया गया था, इसलिए इसे बिना किसी लागत के रोक दिया गया।",
+        "locationLanguageUnavailable": "कैटलॉग से बाहर की भाषा और लोकेशन जोड़ी",
+        "marketInactive": "मार्केट सक्रिय नहीं है",
+        "marketInactiveDescription": "इस कीवर्ड का मार्केट रोका गया है, इसलिए चेक को बिना किसी लागत के रोक दिया गया।",
+        "noProvider": "कोई काम करने वाला प्रोवाइडर नहीं",
+        "noProviderDescription": "यह रन शुरू करने के लिए \"प्रोवाइडर\" में चुना गया डेटा स्रोत जांचें।",
+        "providerUnavailable": "प्रोवाइडर उपलब्ध नहीं",
+        "providerUnavailableDescription": "प्रोवाइडर अभी पहुंच में नहीं है। दोबारा कनेक्ट होते ही रन अपने आप शुरू हो जाएगा।",
+        "targetPaused": "रोका गया टारगेट - रोक हटाने पर फिर शुरू होगा",
+        "waiting": "शुरू होने की प्रतीक्षा में",
+        "waitingDescription": "देखें कि इस रन को शुरू होने से क्या रोक रहा है।",
+        "workerCloudDescription": "बैकग्राउंड वर्कर अभी पहुंच में नहीं है। दोबारा कनेक्ट होते ही रन अपने आप शुरू हो जाएगा।",
+        "workerSelfHostDescription": "बैकग्राउंड वर्कर नहीं चल रहा है। इसे रीस्टार्ट करें और रन अपने आप शुरू हो जाएगा।",
+        "workerWaiting": "बैकग्राउंड वर्कर की प्रतीक्षा में",
+        "reviewUsage": "बजट और उपयोग देखें",
+        "reviewUsageDescription": "यह रन ब्लॉक है। फिर कोशिश करने से पहले उपयोग और किसी भी अनसुलझे हिसाब की समीक्षा करें। हो सकता है कि मासिक रीसेट से यह समस्या हल न हो।",
+        "usageUnconfirmed": "उपयोग की पुष्टि ज़रूरी है",
+        "usageUnconfirmedDescription": "पहले के उपयोग की पुष्टि नहीं हुई है। फिर कोशिश करने से पहले उपयोग देखें।",
+        "planRequired": "रुका हुआ: प्लान ज़रूरी है",
+        "verifyProvider": "रुका हुआ: प्रोवाइडर सत्यापित करें",
+        "reason": "रुका हुआ: {reason}"
+      },
+      "cancelDialog": {
+        "body": "रद्द करने का असर केवल इस रन पर पड़ता है। इससे शेड्यूल नहीं बदलता और पूरे हो चुके परिणाम नहीं हटते।",
+        "completedKept": "पूरे हो चुके टारगेट और उनके परिणाम बने रहते हैं।",
+        "outcome": "रद्द करने का नतीजा",
+        "providerFinishes": "जो टारगेट पहले से प्रोवाइडर के पास हैं, वे पूरे होते हैं और उनका बिल बनता है।",
+        "stateLine": "{count, plural, one {# टारगेट अभी भी प्रोवाइडर के पास हो सकता है।} other {# टारगेट अभी भी प्रोवाइडर के पास हो सकते हैं।}}",
+        "title": "यह रन रद्द करें?",
+        "unsentStop": "जो टारगेट अभी भेजे नहीं गए हैं, वे तुरंत रुक जाते हैं।"
+      },
+      "counters": {
+        "cancelledNote": "भेजने से पहले रोके गए",
+        "completedNote": "चेक पूरे हुए",
+        "deferredNote": "अगले रन में फिर कोशिश",
+        "failedNote": "कोई पोज़िशन दर्ज नहीं हुई",
+        "notTerminal": "प्रतीक्षा में या चल रहे",
+        "skippedBeforeStart": "{count, plural, one {शुरू होने से पहले # छोड़ा गया} other {शुरू होने से पहले # छोड़े गए}}",
+        "showReviewTargets": "{count, plural, one {समीक्षा के लिए # टारगेट दिखाएं} other {समीक्षा के लिए # टारगेट दिखाएं}}",
+        "unconfirmedTargets": "{count, plural, one {बिना पुष्टि का # टारगेट} other {बिना पुष्टि के # टारगेट}}",
+        "checkedRanked": "चेक हुए: {checked, number}, रैंक हुए: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "इस चेक की कीमत तय होने से पहले ही बजट पूरा हो गया।",
+          "label": "बजट पूरा हो गया"
+        },
+        "budget_missing": {
+          "detail": "इस प्रोजेक्ट के लिए मासिक बजट सेट नहीं है।",
+          "label": "बजट सेट नहीं है"
+        },
+        "credentials_unavailable": {
+          "detail": "इस चेक के लिए प्रोवाइडर के क्रेडेंशियल उपलब्ध नहीं हैं।",
+          "label": "क्रेडेंशियल उपलब्ध नहीं"
+        },
+        "credits_exhausted": {
+          "detail": "इस चेक के चलने से पहले भुगतान बैलेंस खत्म हो गया।",
+          "label": "क्रेडिट खत्म हो गए"
+        },
+        "dispatcher_disabled": {
+          "detail": "इस इंस्टॉलेशन पर रैंक-चेक डिस्पैचर बंद है।",
+          "label": "डिस्पैचर बंद है"
+        },
+        "keyword_archived": {
+          "detail": "इस चेक के शुरू होने से पहले कीवर्ड आर्काइव कर दिया गया था।",
+          "label": "कीवर्ड आर्काइव किया गया"
+        },
+        "market_inactive": {
+          "detail": "इस कीवर्ड का मार्केट अब सक्रिय नहीं है।",
+          "label": "मार्केट निष्क्रिय है"
+        },
+        "migration_hold": {
+          "detail": "यह प्रोजेक्ट माइग्रेशन होल्ड पर है, इसलिए चेक रुके हुए हैं।",
+          "label": "माइग्रेशन होल्ड"
+        },
+        "no_provider": {
+          "detail": "इस चेक के लिए कोई प्रोवाइडर उपलब्ध नहीं था।",
+          "label": "कोई प्रोवाइडर नहीं"
+        },
+        "openIntegrations": "प्रोवाइडर खोलें",
+        "primary_provider_not_dataforseo": {
+          "detail": "क्यू में लगे शेड्यूल चेक केवल तब चलते हैं जब DataForSEO प्राथमिक प्रोवाइडर हो।",
+          "label": "क्यू किए गए चेक के लिए DataForSEO ज़रूरी है"
+        },
+        "project_ineligible": {
+          "detail": "यह प्रोजेक्ट शेड्यूल किए गए रैंक चेक के योग्य नहीं है।",
+          "label": "प्रोजेक्ट चेक नहीं चला सकता"
+        },
+        "provider_account_blocked": {
+          "detail": "यह चेक नहीं भेजा गया क्योंकि प्रोवाइडर अकाउंट पर ध्यान देना ज़रूरी है।",
+          "label": "प्रोवाइडर अकाउंट पर ध्यान देना ज़रूरी है"
+        },
+        "project_read_only": {
+          "detail": "यह प्रोजेक्ट केवल पढ़ने के लिए है, इसलिए चेक स्थगित कर दिया गया।",
+          "label": "प्रोजेक्ट केवल पढ़ने के लिए है"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "इस इंस्टॉलेशन पर शेड्यूल किए गए DataForSEO चेक बंद हैं।",
+          "label": "शेड्यूल किए गए चेक बंद हैं"
+        },
+        "queued_submission_disabled": {
+          "detail": "मौजूदा शेड्यूलर मोड के लिए क्यू किए गए रैंक-चेक का सबमिशन बंद है।",
+          "label": "सबमिशन बंद है"
+        },
+        "quote_unavailable": {
+          "detail": "प्रोवाइडर की कीमत उपलब्ध नहीं थी। इस टारगेट को अगले रन में फिर आज़माया जाएगा।",
+          "label": "कीमत उपलब्ध नहीं"
+        },
+        "rate_limited": {
+          "detail": "प्रोवाइडर की रेट लिमिट ने इस चेक को अगले रन तक स्थगित कर दिया।",
+          "label": "रेट लिमिट लगी"
+        },
+        "reviewBudget": "बजट की समीक्षा करें",
+        "schedule_ineligible": {
+          "detail": "इस कीवर्ड का शेड्यूल अब ऑटोमैटिक चेक की अनुमति नहीं देता।",
+          "label": "शेड्यूल ऑटोमैटिक नहीं है"
+        },
+        "unknown": {
+          "detail": "यह चेक स्थगित किया गया था और अगले रन में फिर आज़माया जाएगा।",
+          "label": "स्थगित"
+        },
+        "usage_unconfirmed": {
+          "detail": "प्रोवाइडर के उपयोग की पूरी पुष्टि नहीं हुई है, इसलिए यह चेक स्थगित कर दिया गया।",
+          "label": "उपयोग की पुष्टि नहीं हुई"
+        }
+      },
+      "facts": {
+        "actual": "वास्तविक",
+        "blockedSince": "कब से रुका हुआ",
+        "chosenAtLaunch": "शुरू करते समय चुना गया",
+        "cost": "लागत",
+        "deferredBeforeProvider": "प्रोवाइडर चुने जाने से पहले स्थगित",
+        "elapsed": "बीता समय",
+        "estimated": "अनुमानित लागत",
+        "estimate": "अनुमान",
+        "estimateWithCost": "अनुमान {cost}",
+        "finished": "पूरा हुआ: {time}",
+        "firstCheck": "पहला चेक",
+        "noRateYet": "अभी कोई दर नहीं",
+        "notChosen": "चुना नहीं गया",
+        "notChosenYet": "अभी चुना नहीं गया",
+        "notFinished": "पूरा नहीं हुआ",
+        "nothingBilled": "कुछ बिल नहीं हुआ",
+        "scheduledOccurrence": "निर्धारित रन",
+        "selection": "चयन",
+        "setWhenPlanned": "नियोजित होने पर सेट होता है",
+        "spreadAcrossDay": "पूरे दिन में फैला हुआ",
+        "spreadAcrossInterval": "पूरे अंतराल में फैला हुआ",
+        "spent": "अब तक खर्च",
+        "started": "शुरू हुआ: {time}",
+        "startsAtScheduledTime": "शेड्यूल किए गए समय पर शुरू होता है",
+        "startsIn": "शुरू होगा",
+        "startsWithinMinutes": "शेड्यूल किए गए समय के {count, number} मिनट के भीतर शुरू होता है",
+        "waitingToStart": "शुरू होने की प्रतीक्षा में",
+        "waitingForWorker": "वर्कर की प्रतीक्षा में",
+        "executedBy": "चलाने वाला प्रोवाइडर"
+      },
+      "filters": {
+        "all": "सभी",
+        "targets": "{count, plural, one {# टारगेट} other {# टारगेट}}"
+      },
+      "notices": {
+        "budgetReached": "बजट पूरा होने के कारण टारगेट रोके गए हैं।",
+        "checksRunning": "रैंक टारगेट चल रहे हैं।",
+        "dismiss": "बंद करें",
+        "dismissAria": "इस सूचना को बंद करें",
+        "editBudget": "बजट एडिट करें",
+        "failedTargets": "{count, plural, one {पिछले 24 घंटों में # टारगेट विफल रहा।} other {पिछले 24 घंटों में # टारगेट विफल रहे।}}",
+        "keywordDetail": "चल रहे टारगेट पूरे होने के बाद रैंकिंग डेटा दिखाई देगा।",
+        "resume": "टारगेट फिर शुरू करने के लिए बजट एडिट करें।",
+        "retry": "फिर कोशिश करें",
+        "retryAria": "विफल टारगेट फिर चलाएं",
+        "viewRuns": "रन देखें"
+      },
+      "plannedSection": {
+        "budgetReached": "बजट पूरा होने के कारण टारगेट रोके गए हैं।",
+        "editBudget": "बजट एडिट करें",
+        "runNow": "अभी चलाएं",
+        "running": "चल रहा है",
+        "scheduled": "शेड्यूल किया गया"
+      },
+      "summary": {
+        "matched": "चुने गए {total, number} टारगेट में से {started, number} शुरू हुए",
+        "processed": "{total, number} में से {processed, number} टारगेट प्रोसेस हुए",
+        "selected": "{count, plural, one {# टारगेट चुना गया} other {# टारगेट चुने गए}}",
+        "skippedBy": "{name} ने {date} को छोड़ा",
+        "skippedExplanation": "छोड़े गए टारगेट कभी प्रोवाइडर तक नहीं पहुंचते और इनकी कोई लागत नहीं लगती।",
+        "resultNotConfirmed": "परिणाम की पुष्टि नहीं हुई",
+        "viewCheckLog": "चेक लॉग देखें",
+        "unconfirmedPosition": "प्रभावित चेक के लिए कोई कन्फ़र्म पोज़िशन सहेजी नहीं गई। नई पोज़िशन देखने के लिए एक अलग चेक की ज़रूरत होगी।",
+        "unconfirmedResults": "{count, plural, one {हम एक चेक के लिए प्रोवाइडर के परिणाम की पुष्टि नहीं कर सके। डुप्लिकेट उपयोग से बचने के लिए चेक दोबारा नहीं चलाया गया।} other {हम कई चेक के लिए प्रोवाइडर के परिणामों की पुष्टि नहीं कर सके। डुप्लिकेट उपयोग से बचने के लिए वे चेक दोबारा नहीं चलाए गए।}}"
+      },
+      "table": {
+        "actual": "वास्तविक",
+        "archived": "आर्काइव किए गए",
+        "cost": "लागत",
+        "device": "डिवाइस",
+        "keyword": "कीवर्ड",
+        "market": "मार्केट",
+        "next": "अगला",
+        "perRun": "प्रति रन",
+        "position": "पोज़िशन",
+        "progress": "प्रगति",
+        "progressValue": "{processed, number} / {total, number} टारगेट",
+        "run": "रन",
+        "scheduledBy": "{name} ने छोड़ा · कभी भेजा नहीं गया",
+        "selection": "चयन",
+        "started": "शुरू हुआ",
+        "status": "स्थिति"
+      },
+      "targetPresentation": {
+        "note": "नोट",
+        "providerAuth": "प्रोवाइडर के क्रेडेंशियल फिर से कनेक्ट करने होंगे।",
+        "providerBilling": "यह चेक चलने से पहले प्रोवाइडर अकाउंट में राशि होना ज़रूरी है।",
+        "providerRateLimited": "प्रोवाइडर पर अस्थायी रूप से रेट लिमिट लगी है।",
+        "providerRestricted": "प्रोवाइडर ने इस अकाउंट को प्रतिबंधित कर दिया है।",
+        "providerTransient": "प्रोवाइडर अस्थायी रूप से उपलब्ध नहीं है।",
+        "providerUnknown": "प्रोवाइडर यह चेक पूरा नहीं कर सका।",
+        "skippedBeforeStart": "शुरू होने से पहले छोड़ा गया",
+        "sendUnconfirmed": "डुप्लिकेट उपयोग से बचने के लिए फिर कोशिश नहीं की जाती।",
+        "stoppedAfterStart": "शुरू होने के बाद रोका गया",
+        "providerCapacityUnavailable": "इस प्रोवाइडर के लिए चेक अस्थायी रूप से उपलब्ध नहीं हैं। आपसे शुल्क नहीं लिया गया। बाद में फिर कोशिश करें, या अपनी प्रोवाइडर कुंजियां कनेक्ट करें।",
+        "costNotRecorded": "लागत दर्ज नहीं हुई",
+        "scheduleChanged": "शेड्यूल बदल गया। शुरू होने से पहले रद्द किया गया।",
+        "organicDepthNotCovered": "लौटाए गए ऑर्गेनिक परिणाम मांगी गई डेप्थ को कवर नहीं करते थे, इसलिए न तो कोई पोज़िशन और न ही अनुपस्थिति तय की जा सकी।",
+        "waiting": "प्रतीक्षा में",
+        "notInTop": "टॉप {depth, number} में नहीं",
+        "fallback": "{failed} विफल रहा ({detail}), {completed} से पूरा हुआ",
+        "coverageUnknown": "कवरेज अज्ञात"
+      },
+      "operations": "ऑपरेशन",
+      "usageNotRecorded": "दर्ज नहीं हुआ",
+      "estimatedOperations": "अनुमान {count}",
+      "needsReview": "समीक्षा ज़रूरी है",
+      "retryReview": {
+        "title": "स्थगित चेक की समीक्षा करें",
+        "cancel": "रद्द करें",
+        "confirm": "ये चेक फिर चलाएं",
+        "warning": "हर रीट्राई एक नया पेड प्रयास होता है और प्रोवाइडर अकाउंट की मौजूदा स्थिति पर निर्भर करता है। कनेक्शन ब्लॉक होने पर रीट्राई फिर टल सकता है।",
+        "targets": "{count, plural, one {# चेक फिर चलाना है} other {# चेक फिर चलाने हैं}}",
+        "loadFailed": "चेक लोड नहीं हो सके। यह डायलॉग बंद करें और फिर कोशिश करें।",
+        "desktop": "डेस्कटॉप",
+        "mobile": "मोबाइल"
+      },
+      "verifyConnection": "अपना {provider} कनेक्शन सत्यापित करें",
+      "connectionVerified": "कनेक्शन सत्यापित हो गया। ये चेक अभी भी स्थगित हैं। अगला शेड्यूल किया गया रन इस कनेक्शन का उपयोग कर सकता है।",
+      "sealedAccountPaused": "स्वीकृत प्रोवाइडर रोका गया है। एक और प्रयास का भुगतान करने से पहले लागत का नया प्रीव्यू देखने के लिए नया रन शुरू करें।",
+      "startNewRun": "नया रन शुरू करें",
+      "accountBlock": {
+        "provider_billing": "{provider}: नहीं भेजा गया क्योंकि बिलिंग या क्षमता पर ध्यान देना ज़रूरी है।",
+        "provider_auth": "{provider}: नहीं भेजा गया क्योंकि क्रेडेंशियल अस्वीकार कर दिए गए।",
+        "provider_account_restricted": "{provider}: नहीं भेजा गया क्योंकि एक्सेस प्रतिबंधित कर दी गई।",
+        "not_verified": "{provider}: नहीं भेजा गया क्योंकि खाता सत्यापित नहीं था।",
+        "accounting_review": "{provider}: हिसाब की समीक्षा लंबित होने के कारण नहीं भेजा गया।"
+      },
+      "retryLinks": "संबंधित रन",
+      "retryOf": "{id} का रीट्राई",
+      "retriedIn": "{id} में दोबारा चलाया गया"
+    }
+  }
+}

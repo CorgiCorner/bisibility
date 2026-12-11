@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Stvorite jednokratni migracijski token koji ovlašćuje self-hosted instancu za prijenos podataka u ovaj hostani projekt.",
+      "cloudLayoutDescription": "Cloud: usmjereni zadaci postavljanja i uvoza za Vaš projekt.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Uvoz instance",
+      "instanceDescription": "Stvorite jednokratni migracijski token koji drugoj instanci alata bisibility dopušta prijenos podataka u ovaj projekt.",
+      "instanceTitle": "Uvoz iz druge instance"
+    },
+    "screen": {
+      "backToSetup": "Natrag na postavljanje",
+      "cloudSubtitle": "Stvorite jednokratni token koji omogućuje self-hosted instanci prijenos podataka u ovaj projekt.",
+      "cloudTitle": "Uvoz sa self-host instance",
+      "instanceSubtitle": "Stvorite jednokratni token koji omogućuje drugoj instanci prijenos podataka u ovaj projekt.",
+      "instanceTitle": "Uvoz iz druge instance",
+      "onboardSubtitle": "Ovo postaje Vaš novi hostani projekt.",
+      "onboardTitle": "Uvezite svoje self-hosted podatke",
+      "settings": "Postavke"
+    },
+    "source": {
+      "instance": "izvorna instanca",
+      "selfHost": "self-hosted instanca"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Korak {current, number} od {total, number}"
+    },
+    "token": {
+      "activeDescription": "Njegova je vrijednost skrivena. Zamijenite token ako trebate kopirati novi.",
+      "activeTitle": "Postoji aktivan token",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Daje ovlaštenje da jedna {source} pošalje svoj izvoz u projekt <workspace>{project}</workspace>.",
+      "copy": "Kopiraj {label}",
+      "createdBy": "Autor tokena: {email}",
+      "createdTitle": "Token je stvoren",
+      "create": "Stvori migracijski token",
+      "creating": "Stvaranje tokena",
+      "defaultSource": "self-hosted instanca",
+      "destinationUrl": "Odredišni URL",
+      "error": {
+        "create": "Token nije bilo moguće stvoriti",
+        "generic": "Radnja s migracijskim tokenom nije uspjela. Pokušajte ponovno.",
+        "notActive": "Ovaj migracijski token više nije aktivan. Stvorite novi token za nastavak.",
+        "rateLimited": "Previše zahtjeva za migracijski token. Pokušajte ponovno za kratko vrijeme.",
+        "regenerate": "Token nije bilo moguće ponovno generirati",
+        "revoke": "Token nije bilo moguće opozvati",
+        "tokenUsed": "Ovaj je migracijski token već iskorišten. Stvorite novi token za nastavak.",
+        "writeLocked": "Kontrole migracijskog tokena nisu dostupne dok je ovaj projekt samo za čitanje. Vratite se u postavke migracije kako biste prvo dovršili ili otkazali migraciju."
+      },
+      "expires": "Istječe",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Istječe sada} one {Istječe za # minutu} few {Istječe za # minute} other {Istječe za # minuta}}",
+      "header": "Migracijski token",
+      "noneDescription": "Stvorite token za pokretanje uvoza. Prikazuje se jednom, istječe za 60 minuta i troši se nakon uspješnog uvoza.",
+      "noneTitle": "Nema aktivnog tokena",
+      "noTokenIssued": "Nijedan token nije izdan. Ništa nije otkriveno.",
+      "readOnlyRole": "Kontrole migracije dostupne su administratorima i vlasnicima projekta.",
+      "regenerating": "Zamjena tokena",
+      "remaining": "{count, plural, =0 {istječe sada} one {preostala # minuta} few {preostale # minute} other {preostalo # minuta}}",
+      "reusable": "Višekratni",
+      "reusableDetails": "višekratni",
+      "revoke": "Opozovi token",
+      "revoking": "Opozivanje",
+      "roll": "Zamijeni token",
+      "scope": "Opseg: {scope}",
+      "scopeFull": "Cijeli projekt",
+      "scopeKeywords": "Ključne riječi",
+      "security": {
+        "cloud": "Token daje pristup za uvoz samo u ovaj projekt, nikada Vašim pružateljima ni naplati. Automatski istječe i može se opozvati u bilo kojem trenutku prije upotrebe.",
+        "instance": "Token daje pristup za uvoz samo u ovaj projekt, nikada vjerodajnicama pružatelja. Automatski istječe i može se opozvati u bilo kojem trenutku prije upotrebe."
+      },
+      "singleUse": "Jednokratni",
+      "singleUseDetails": "jednokratni",
+      "scopeLabel": "Opseg",
+      "targetProject": "Ciljni projekt",
+      "tryAgain": "Pokušaj ponovno",
+      "valueHidden": "Kopirajte ovaj token sada. Radi sigurnosti više se ne može prikazati nakon što osvježite ili napustite ovu stranicu."
+    },
+    "reachability": {
+      "copy": "Kopiraj naredbu",
+      "destinationFollowUp": "Upotrijebite generirani HTTPS URL kao odredišni URL na izvoru i ostavite naredbu pokrenutu dok prijenos ne završi. <learnMore>Saznajte više</learnMore>.",
+      "intro": "Ova je adresa dostupna samo na ovom računalu. Privremeno je objavite pomoću značajke Quick Tunnel.",
+      "runningLocal": "Pokrećete lokalno?",
+      "sourceFollowUp": "Zalijepite generirani HTTPS URL ovdje, zatim ponovno pokrenite provjeru kompatibilnosti. <learnMore>Saznajte više</learnMore>.",
+      "unreachable": "Ako odredište nije dostupno iz ove instance, upotrijebite privremeni Cloudflare Tunnel ili umjesto toga uvezite ZIP paket."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Prijenos je dovršen. {visibility, select, none {} other {{visibility} }}Ponovno povežite pružatelje kako biste nastavili s provjerama.",
+        "imported": "Uvezeno: {items}. {visibility, select, none {} other {{visibility} }}Ponovno povežite pružatelje kako biste nastavili s provjerama.",
+        "importedWithSkipped": "Uvezeno: {items}. Preskočeno: {skipped}. {visibility, select, none {} other {{visibility} }}Ponovno povežite pružatelje kako biste nastavili s provjerama.",
+        "visibilityNote": "{count, plural, one {# primljeni redak povijesti ima nepoznatu dubinu.} few {# primljena retka povijesti imaju nepoznatu dubinu.} other {# primljenih redaka povijesti ima nepoznatu dubinu.}} Provjere nepoznate dubine ne ažuriraju Vidljivost. Zahvaćene ključne riječi i dalje se ubrajaju u ukupnu pokrivenost."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# pravilo upozorenja} few {# pravila upozorenja} other {# pravila upozorenja}}",
+        "alertRulesSkipped": "{count, plural, one {# pravilo upozorenja} few {# pravila upozorenja} other {# pravila upozorenja}}",
+        "competitors": "{count, plural, one {# konkurent} few {# konkurenta} other {# konkurenata}}",
+        "competitorsSkipped": "{count, plural, one {# konkurent} few {# konkurenta} other {# konkurenata}}",
+        "history": "{count, plural, one {# redak povijesti} few {# retka povijesti} other {# redaka povijesti}}",
+        "historySkipped": "{count, plural, one {# redak povijesti} few {# retka povijesti} other {# redaka povijesti}}",
+        "historyUnknownDepth": "{count, plural, one {# primljeni redak povijesti nepoznate dubine} few {# primljena retka povijesti nepoznate dubine} other {# primljenih redaka povijesti nepoznate dubine}}",
+        "keywords": "{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}}",
+        "keywordsCreated": "{count, plural, one {# nova ključna riječ} few {# nove ključne riječi} other {# novih ključnih riječi}}",
+        "keywordsSkipped": "{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}}",
+        "notificationPreferences": "{count, plural, one {# postavka obavijesti} few {# postavke obavijesti} other {# postavki obavijesti}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# postavka obavijesti} few {# postavke obavijesti} other {# postavki obavijesti}}",
+        "savedViews": "{count, plural, one {# spremljeni prikaz} few {# spremljena prikaza} other {# spremljenih prikaza}}",
+        "savedViewsSkipped": "{count, plural, one {# spremljeni prikaz} few {# spremljena prikaza} other {# spremljenih prikaza}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# uvezeno pravilo upozorenja} few {# uvezena pravila upozorenja} other {# uvezenih pravila upozorenja}}",
+        "alertRulesSkipped": "{count, plural, one {# preskočeno pravilo upozorenja} few {# preskočena pravila upozorenja} other {# preskočenih pravila upozorenja}}",
+        "competitors": "{count, plural, one {# uvezeni konkurent} few {# uvezena konkurenta} other {# uvezenih konkurenata}}",
+        "competitorsSkipped": "{count, plural, one {# preskočeni konkurent} few {# preskočena konkurenta} other {# preskočenih konkurenata}}",
+        "history": "{count, plural, one {# uvezeni redak povijesti} few {# uvezena retka povijesti} other {# uvezenih redaka povijesti}}",
+        "historySkipped": "{count, plural, one {# preskočeni redak povijesti} few {# preskočena retka povijesti} other {# preskočenih redaka povijesti}}",
+        "historyUnknownDepth": "{count, plural, one {# primljeni redak povijesti nepoznate dubine} few {# primljena retka povijesti nepoznate dubine} other {# primljenih redaka povijesti nepoznate dubine}}",
+        "keywords": "{count, plural, one {# uvezena ključna riječ} few {# uvezene ključne riječi} other {# uvezenih ključnih riječi}}",
+        "keywordsCreated": "{count, plural, one {# nova ključna riječ stvorena} few {# nove ključne riječi stvorene} other {# novih ključnih riječi stvoreno}}",
+        "keywordsSkipped": "{count, plural, one {# preskočena ključna riječ} few {# preskočene ključne riječi} other {# preskočenih ključnih riječi}}",
+        "notificationPreferences": "{count, plural, one {# uvezena postavka obavijesti} few {# uvezene postavke obavijesti} other {# uvezenih postavki obavijesti}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preskočena postavka obavijesti} few {# preskočene postavke obavijesti} other {# preskočenih postavki obavijesti}}",
+        "savedViews": "{count, plural, one {# uvezeni spremljeni prikaz} few {# uvezena spremljena prikaza} other {# uvezenih spremljenih prikaza}}",
+        "savedViewsSkipped": "{count, plural, one {# preskočeni spremljeni prikaz} few {# preskočena spremljena prikaza} other {# preskočenih spremljenih prikaza}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Preuzmi zapisnik pogrešaka",
+      "failed": {
+        "fallback": "Uvoz nije bilo moguće dovršiti. Generirajte novi token i ponovno pošaljite podatke.",
+        "followUp": "Sve što je već uvezeno ostaje u ovom projektu.",
+        "stopped": "Prijenos je zaustavljen na {progress, number} %.",
+        "timedOut": "Vrijeme za uvoz je isteklo. Generirajte novi token i ponovno pošaljite podatke."
+      },
+      "importingDescription": "Prijenos ključnih riječi, povijesti pozicija, oznaka i pravila upozorenja u ovaj projekt.",
+      "importingPill": "Prijenos",
+      "importingTitle": "Prijenos u tijeku",
+      "importJob": "Zadatak uvoza",
+      "newToken": "Novi token",
+      "notesPill": "Napomene",
+      "notesTitle": "Vraćeno uz napomene",
+      "openProject": "Otvori projekt",
+      "pending": "na čekanju",
+      "readyDescription": "Podijelite jednokratni token s izvornom instancom kako biste pokrenuli prijenos.",
+      "readyPill": "Spremno",
+      "readyTitle": "Spremno za primanje",
+      "receivingDescription": "Primanje izvoznog paketa. Izvor: {source}.",
+      "receivingPill": "Primanje",
+      "receivingTitle": "Primanje paketa",
+      "retryFromSource": "Zatim ponovno pošaljite podatke s izvora.",
+      "successPill": "Dovršeno",
+      "successTitle": "Prijenos dovršen",
+      "failedPill": "Neuspjelo",
+      "failedTitle": "Prijenos nije uspio"
+    }
+  }
+}

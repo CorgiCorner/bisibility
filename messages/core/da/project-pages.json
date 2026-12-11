@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Sæt tag på valgte",
+      "choose": "Tag",
+      "check": "Tjek Core Web Vitals",
+      "clear": "Ryd",
+      "remove": "Fjern tag",
+      "selected": "{count, plural, one {# valgt} other {# valgte}}"
+    },
+    "byTag": {
+      "addToPages": "Føj til sider",
+      "cancel": "Annuller",
+      "columns": {
+        "actions": "Handlinger",
+        "existing": "Eksisterende",
+        "keywords": "Keywords",
+        "new": "Nye",
+        "removed": "Fjernede",
+        "pages": "Sider",
+        "rule": "Regel",
+        "tag": "Tag",
+        "type": "Type"
+      },
+      "edit": "Rediger regel",
+      "empty": "Ingen sider har tags endnu.",
+      "hide": "Skjul",
+      "keywordOnly": "{count, plural, one {# yderligere tag bruges kun på keywords: {names}} other {# yderligere tags bruges kun på keywords: {names}}}",
+      "kind": {
+        "manual": "Manuelt",
+        "path_pattern": "Stimønster",
+        "sitemap": "Sitemap",
+        "url_list": "URL-liste"
+      },
+      "lead": "Ét sæt tags til hele projektet: Det samme tag kan bruges på både sider og keywords.",
+      "manage": "Administrer tags i »Indstillinger«",
+      "remove": "Fjern fra sider",
+      "removeBody": "Tagget bliver på keywords. Tilknytningen til sider og sidereglen fjernes.",
+      "removeConfirm": "Fjern fra sider",
+      "removeTitle": "Fjern {name} fra sider",
+      "ruleHand": "tilføjet manuelt",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL'er}}",
+      "show": "Vis",
+      "tableLabel": "Tags på sider"
+    },
+    "columns": {
+      "aiCitations": "AI-citater",
+      "clicks": "Klik",
+      "conversions": "Konv.",
+      "conversionsConnect": "Forbind et analyseværktøj",
+      "conversionsEmpty": "Ingen konverteringer for denne side i perioden.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Visn.",
+      "index": "Indeks",
+      "keywords": "Keywords",
+      "openUrl": "Åbn {path}",
+      "page": "Side",
+      "position": "Plac.",
+      "sessions": "Sessioner",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tags",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Tilføj en note",
+      "annotationLabel": "Ændringstidspunkt",
+      "annotationOption": "Annotation · {date} · {title}",
+      "caveat": "Dette viser en retning, ikke et bevis. Andre hændelser, f.eks. Google-opdateringer, påvirker begge grupper. Se G-markørerne.",
+      "changed": "Ændret",
+      "chartLabel": "Indekseret ændring",
+      "chooseAnnotation": "Vælg en annotation",
+      "dayOf": "Dag {day, number} af 28. Procentændring i {metric} sammenlignet med {day, plural, one {dagen} other {de # dage}} før ændringen.",
+      "differenceLabel": "Forskel",
+      "emptyAnnotations": "Ingen annotationer endnu.",
+      "emptyAnnotationsAction": "Tilføj en note",
+      "emptyOverlap": "Disse tags dækker de samme sider, så der er ingen uændret gruppe.",
+      "emptyTags": "Ingen sidetags endnu.",
+      "emptyTagsAction": "Sæt tags",
+      "finished": "Afsluttet",
+      "forecastLabel": "Forventet nu",
+      "forecastUnavailable": "Prognosen er ikke tilgængelig i denne version",
+      "groupDetail": "{count, plural, one {# side} other {# sider}}, {metric} ift. før",
+      "madeToday": "Ændringen blev foretaget i dag. De første resultater vises i morgen.",
+      "metric": {
+        "clicks": "Klik",
+        "impressions": "Visninger",
+        "sessions": "Sessioner"
+      },
+      "metricLabel": "Metrik",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Overvågning",
+      "notEnough": "Ikke nok data",
+      "notEnoughClicks": "Ikke nok data for klik. Prøv visninger",
+      "overlap": "{count, plural, one {# side har begge tags og udelades fra begge grupper.} other {# sider har begge tags og udelades fra begge grupper.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} point ift. uændrede sider} negative {{points, number} point ift. uændrede sider} other {0 point ift. uændrede sider}}",
+      "seriesChanged": "Ændrede sider",
+      "seriesUnchanged": "Uændrede sider",
+      "source": {
+        "analytics": "primær analysekilde",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tag: {name} · {pages, plural, one {# side} other {# sider}}",
+      "unchanged": "Uændret",
+      "unconnected": "Forbind {source} for at bruge denne metrik",
+      "waiting": "Venter"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# side} other {# sider}} blev tjekket.",
+      "error": {
+        "invalid_key": "PageSpeed Insights-API-nøglen blev afvist.",
+        "no_sample": "Vælg sider, der hører til dette projekt.",
+        "not_connected": "Forbind PageSpeed Insights, før du tjekker.",
+        "quota": "PageSpeed Insights-kvoten er opbrugt. Prøv igen senere."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Bør forbedres",
+      "none": "-",
+      "pass": "Bestået",
+      "poor": "Dårlig",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Feltdata fra rigtige brugere",
+        "lab": "Laboratorieestimat",
+        "origin": "Feltdata på origin-niveau"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Sider, der tilføjes senere, kommer med automatisk",
+      "cancel": "Annuller",
+      "errors": {
+        "exclude_invalid": "Indtast et udeladelsesmønster, der starter med /.",
+        "invalid_url": "Indtast en sti eller en URL på dette site.",
+        "must_start_with_slash": "Et mønster skal starte med /.",
+        "required": "Indtast et mønster.",
+        "sitemap_required": "Vælg et sitemap.",
+        "tag_required": "Indtast et tagnavn.",
+        "too_long": "Mønsteret er for langt.",
+        "too_many_urls": "En regel kan højst indeholde 2.000 URL'er.",
+        "too_many_wildcards": "Et mønster kan højst bruge 16 jokertegn."
+      },
+      "exclude": "Udelad",
+      "excludeAdd": "Tilføj",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Fjern {pattern}",
+      "handNote": "Ingen regel matcher sider. Sæt dette tag på sider manuelt.",
+      "keywordHint": "{name} er allerede på {count, plural, one {# keyword} other {# keywords}}",
+      "pattern": "Mønster",
+      "patternHint": "'{slug}' = ét stisegment. * = hvad som helst.",
+      "preview": "Matcher {count, plural, one {# side} other {# sider}}",
+      "previewFailed": "Forhåndsvisningen kunne ikke indlæses.",
+      "previewMore": "og {count, number} flere",
+      "rule": "Regel",
+      "save": "Gem tag",
+      "saveFailed": "Tagget kunne ikke gemmes.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Vælg et sitemap",
+      "sitemapEmpty": "Der findes endnu ingen sitemap-URL.",
+      "tag": "Tag",
+      "tagHint": "Vælg et eksisterende tag, eller skriv et nyt.",
+      "tagKeywords": "Sæt også tag på keywords, der peger på disse sider",
+      "titleEdit": "Rediger {name}",
+      "titleNew": "Nyt tag",
+      "urls": "URL-liste",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "En side vises her, når en kilde ser dens URL. Disse kilder kan levere sider.",
+      "filtered": "Ingen sider matcher disse filtre.",
+      "title": "Ingen sider endnu"
+    },
+    "existing": {
+      "allTags": "Alle tags",
+      "columns": {
+        "existing": "Eksisterende",
+        "existingMetric": "Eksisterende {metric}",
+        "fresh": "Nye",
+        "freshMetric": "Nye {metric}",
+        "share": "Andel fra nye",
+        "tag": "Tag"
+      },
+      "disabled": "{source} er ikke forbundet",
+      "disabledConversions": "Forbind et analyseværktøj for at vise konverteringer",
+      "emptyBody": "Et snapshot er datoen og listen over URL'er, der fandtes den dag. Nøgletal bliver hos hver kilde, så ethvert nøgletal kan opdeles mellem sider, der fandtes på snapshot-dagen, og sider, der er tilføjet senere.",
+      "emptyTitle": "Intet sidesnapshot endnu",
+      "metric": {
+        "ai_cites": "AI-citater",
+        "clicks": "Klik",
+        "conversions": "Konverteringer",
+        "option": "{metric} · {source}",
+        "sessions": "Sessioner"
+      },
+      "metricLabel": "Metrik",
+      "noSource": "Forbind Search Console, et analyseværktøj eller AI Visibility for at sammenligne sider, der fandtes på snapshot-dagen, med sider, der er tilføjet senere.",
+      "rolling": "Sessioner bruger det seneste rullende vindue på 28 dage, ikke en daglig total.",
+      "series": {
+        "existing": "Eksisterende sider",
+        "fresh": "Nye sider",
+        "removed": "Fjernede sider"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Seneste 28 dage",
+        "since": "Siden snapshot"
+      },
+      "spanLabel": "Periode",
+      "summaryExisting": "Eksisterende sider {total, number} · {pages, number} af {snapshot, plural, one {# side} other {# sider}}",
+      "summaryFresh": "Nye sider {total, number} · {pages, plural, one {# side} other {# sider}} tilføjet efter snapshottet",
+      "summaryRemoved": "Fjernet {total, number} · {pages, plural, one {# side} other {# sider}} er ikke længere i sitemappet",
+      "tableLabel": "Eksisterende og nye sider efter tag",
+      "title": "{metric} summeret siden snapshottet"
+    },
+    "filters": {
+      "any": "Alle",
+      "clear": "Ryd filtre",
+      "index": "Indeks",
+      "label": "Filtre",
+      "sitemap": "Sitemap",
+      "source": "Kilde",
+      "title": "Filtre",
+      "coverage": "Dækningstilstand",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Ikke tjekket",
+        "needs_work": "Bør forbedres",
+        "pass": "Bestået",
+        "poor": "Dårlig"
+      },
+      "clearCoverage": "Ryd dækningstilstand {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indekseret",
+      "inspection_failed": "Inspektion mislykkedes",
+      "not_checked": "Ikke tjekket",
+      "not_indexed": "Ikke indekseret"
+    },
+    "columnNotConnected": "{source} er ikke forbundet",
+    "keywordsLink": "Keywords for {path}",
+    "loadFailed": "Sidelisten kunne ikke indlæses.",
+    "missing": "Ingen {source}-data for denne side.",
+    "paste": {
+      "added": "{count, plural, one {# tilføjet} other {# tilføjet}}",
+      "cancel": "Annuller",
+      "description": "Én URL eller sti pr. linje, højst 500 linjer.",
+      "existing": "{count, plural, one {# allerede på listen} other {# allerede på listen}}",
+      "label": "URL'er",
+      "line": "Linje {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Afviste linjer",
+      "submit": "Tilføj sider",
+      "title": "Indsæt URL'er"
+    },
+    "plausibleWindow": "Plausible bruger et rullende vindue på 28 dage.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Denne URL er på et andet site.",
+      "invalid": "Indtast en URL eller en sti på dette site.",
+      "missingDomain": "Dette projekt har ikke et sitedomæne.",
+      "tooMany": "Der kan højst tilføjes 50.000 URL'er i én opdatering.",
+      "tooManyLines": "Indsæt højst 500 linjer."
+    },
+    "refresh": {
+      "done": "Sider opdateret ({count, number}).",
+      "failed": "Siderne kunne ikke opdateres."
+    },
+    "search": {
+      "label": "Søg efter sti",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Alle",
+      "inSnapshot": "I snapshot",
+      "listed": "I sitemap",
+      "new": "Nye",
+      "notListed": "Ikke i sitemap",
+      "removed": "Fjernede"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# side} other {# sider}}",
+      "bannerRegistry": "Dette projekt havde intet sitemap, så snapshottet viser alle sider i registret. Metrikker kopieres ikke. Hver kilde beholder sin egen daglige historik.",
+      "bannerSitemap": "Metrikker kopieres ikke. Hver kilde beholder sin egen daglige historik, så enhver metrik kan opdeles i sider, der fandtes denne dag, og sider, der er tilføjet senere.",
+      "bannerTitle": "{label}-snapshot · {date}",
+      "button": "Gem sidesnapshot",
+      "cancel": "Annuller",
+      "confirmBody": "Det nye snapshot bliver sammenligningsgrundlaget. Det nuværende arkiveres, men slettes ikke.",
+      "confirmTitle": "Gem et nyt sidesnapshot?",
+      "dateLabel": "Udgangspunkt {date}",
+      "failed": "Snapshottet kunne ikke gemmes.",
+      "openAnnotations": "Åbn i Annotationer",
+      "replace": "Gem nyt snapshot",
+      "taken": "Sidesnapshot gemt ({count, plural, one {# side} other {# sider}}).",
+      "results": "Se resultater siden dette snapshot"
+    },
+    "status": {
+      "gone": "Udgået · Dag {day, number}",
+      "in_snapshot": "I snapshot",
+      "new": "Ny · Dag {day, number}",
+      "redirected": "Omdirigeret · Dag {day, number}",
+      "removed": "Fjernet · Dag {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Opført",
+      "notListed": "Ikke opført",
+      "notChecked": "Sitemap ikke tjekket",
+      "notCheckedCell": "Ikke tjekket",
+      "notCheckedHint": "Tilgængelig, efter at projektets sitemap er læst af sitemap-overvågningen.",
+      "lastRead": "Seneste vellykkede læsning: {date} UTC",
+      "freshnessHint": "Tilknytning til sitemap bygger på vellykkede læsninger fra de seneste 48 timer. Sider, der først er registreret efter en sitemap-læsning, forbliver »Ikke tjekket«, indtil alle sitemaps er læst igen.",
+      "absenceNotChecked": "Ikke i sitemap: ikke tjekket"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-citater",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Konverteringer",
+      "manual": "Manuel",
+      "page_indexing": "Indeks",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Tilføj kilde",
+      "connect": "Forbind",
+      "hint": "Primær kilde til Sessioner og Konv. Klik for at skifte.",
+      "label": "Kolonner fra",
+      "paste": "Indsæt URL'er",
+      "refresh": "Opdater nu",
+      "refreshing": "Opdaterer",
+      "state": {
+        "beta": "Beta",
+        "connected": "Forbundet",
+        "not_connected": "Ikke forbundet"
+      }
+    },
+    "tableLabel": "Projektsider",
+    "tabs": {
+      "all": "Alle sider",
+      "byTag": "Efter tag",
+      "compare": "Sammenligning",
+      "existingVsNew": "Eksisterende mod nye",
+      "navigation": "Visninger for sider"
+    },
+    "tags": {
+      "all": "Alle tags",
+      "new": "Nyt tag"
+    },
+    "export": {
+      "csv": "Eksportér CSV",
+      "hint": "Eksportér alle matchende rækker og synlige kolonner, op til 5.000 rækker. Tags bruger mellemrum, lodret streg og mellemrum som separator ( | ).",
+      "empty": "Ingen matchende sider at eksportere.",
+      "tooLarge": "Denne visning har mere end {count, number} sider. Indsnævr søgningen eller filtrene, og eksportér igen. Ingen fil blev downloadet.",
+      "failed": "Siderne kunne ikke eksporteres. Prøv igen."
+    }
+  }
+}

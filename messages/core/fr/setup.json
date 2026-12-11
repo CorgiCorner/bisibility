@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Cette instance n’a encore aucun compte. Crée le compte administrateur pour terminer la configuration.",
+      "email": "Adresse e-mail",
+      "name": "Ton nom",
+      "notice": "Le premier compte devient administrateur de l’instance. Les autres se connectent normalement une fois la configuration terminée.",
+      "sendCode": "Continuer",
+      "sendingCode": "Envoi du code…",
+      "title": "Bienvenue sur bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "La configuration administrateur est déjà terminée. Connecte-toi pour continuer.",
+      "complete": "Impossible de terminer la configuration. Réessaie.",
+      "expiredCode": "Ce code est incorrect ou a expiré. Demande un nouveau code et réessaie.",
+      "requestCode": "Impossible d’envoyer un code. Vérifie la configuration e-mail du serveur et réessaie."
+    },
+    "frame": {
+      "version": "auto-hébergé · v{version}"
+    },
+    "metadata": {
+      "description": "Crée le compte administrateur de cette installation bisibility.",
+      "title": "Configurer bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] OTP de connexion pour {email} : ******",
+      "description": "L’envoi d’e-mails n’est pas encore configuré, le code a donc été écrit dans les journaux du serveur. Le lire à cet endroit confirme que tu contrôles ce serveur.",
+      "title": "Récupère le code dans les journaux"
+    },
+    "recovery": {
+      "complete": "Terminer la configuration",
+      "completing": "Finalisation de la configuration"
+    },
+    "status": {
+      "administratorExists": "Cette instance a déjà un administrateur. Si tu as besoin d’un accès administrateur, demande-le-lui, ou un opérateur du serveur peut réattribuer le rôle en ligne de commande.",
+      "complete": "Configuration terminée",
+      "finish": "Terminer la configuration administrateur",
+      "goToApp": "Aller à l’application",
+      "pending": "Cette instance n’a pas d’administrateur. Le compte connecté peut terminer la configuration maintenant.",
+      "switchAccount": "Changer de compte",
+      "switchAccountAria": "Se déconnecter et changer de compte"
+    },
+    "stepper": {
+      "label": "Configuration de l’instance",
+      "progress": "Progression de la configuration"
+    },
+    "success": {
+      "adminPanel": "Ouvrir le panneau d’administration",
+      "continue": "Ouvrir ton projet",
+      "description": "La configuration est terminée. Cette instance est à toi. Connecte ensuite un fournisseur de données et ajoute tes premiers mots-clés.",
+      "emailDescription": "Les codes de connexion des autres utilisateurs exigent un fournisseur d’e-mail opérationnel. Ajoute-en un à la configuration du serveur avant d’inviter quelqu’un.",
+      "emailTitle": "Ensuite : configurer l’envoi des e-mails.",
+      "title": "Tu es l’administrateur"
+    },
+    "verify": {
+      "changeEmail": "Utiliser une autre adresse e-mail",
+      "description": "Nous avons envoyé un code à 6 chiffres à <recipient>{email}</recipient>. Saisis-le pour vérifier l’adresse.",
+      "resend": "Renvoyer le code",
+      "submit": "Vérifier et créer le compte",
+      "submitting": "Création du compte administrateur…",
+      "title": "Vérifie ta boîte de réception"
+    },
+    "validation": {
+      "email": "Saisis une adresse e-mail valide.",
+      "nameLong": "Le nom doit faire moins de 100 caractères.",
+      "nameRequired": "Saisis ton nom.",
+      "otp": "Saisis le code à 6 chiffres."
+    }
+  }
+}

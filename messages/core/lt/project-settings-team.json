@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Nariai",
+      "description": "Visi, turintys prieigą prie {domain}.",
+      "thisProject": "šio projekto",
+      "accessSince": "Prieiga prie projekto nuo {date}.",
+      "you": "jūs",
+      "updatingRole": "Atnaujinamas vaidmuo...",
+      "inviteMember": "Pakviesti narį",
+      "viewerAudit": "Peržiūrėtojas / auditas",
+      "role": {
+        "admin": "Administratorius",
+        "editor": "Redaktorius",
+        "owner": "Savininkas",
+        "viewer": "Peržiūrėtojas"
+      },
+      "roleDescription": {
+        "admin": "Nustatymai, nariai ir raktai",
+        "editor": "Raktiniai žodžiai, įspėjimai ir rodiniai",
+        "viewer": "Skydeliai ir eksportas"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Veiksmai su {name}",
+      "auditExplanation": "„Peržiūrėtojas / auditas“ yra valdomas audito vaidmuo. Jo negalima rodyti kaip įprasto priskiriamo vaidmens.",
+      "changeRole": "Keisti vaidmenį",
+      "transferOwnership": "Perduoti nuosavybę",
+      "removeFromProject": "Pašalinti iš projekto",
+      "backToActions": "Grįžti prie veiksmų"
+    },
+    "invite": {
+      "done": "Atlikta",
+      "cancel": "Atsisakyti",
+      "sending": "Siunčiama",
+      "send": "Siųsti pakvietimą",
+      "title": "Pakviesti komandos narį",
+      "description": "Bus suteikta prieiga prie {domain}.",
+      "sentTitle": "Pakvietimas išsiųstas",
+      "sentDescription": "Pakvietimą išsiuntėme adresu {email}. Taip pat galite tiesiogiai pasidalinti šia nuoroda.",
+      "copyLink": "Kopijuoti pakvietimo nuorodą",
+      "email": "El. pašto adresas",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Įveskite komandos nario el. pašto adresą.",
+      "role": "Vaidmuo",
+      "roleDescription": {
+        "admin": "Gali valdyti nustatymus, komandos narius ir raktus.",
+        "editor": "Gali valdyti raktinius žodžius, žymas ir įspėjimų taisykles.",
+        "viewer": "Gali peržiūrėti skydelius, eksportus ir ataskaitas."
+      }
+    },
+    "pending": {
+      "title": "Laukiantys pakvietimai",
+      "description": "Išsiųsti ir dar nepriimti.",
+      "empty": "Kol kas nėra laukiančių pakvietimų.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Pakvietė {inviter}",
+      "expired": "Pasibaigęs",
+      "resend": "Siųsti iš naujo",
+      "revokeFor": "Atšaukti {email} pakvietimą",
+      "resendSuccess": "Naujas pakvietimas išsiųstas adresu {email}.",
+      "expiresIn": "{unit, select, hour {baigsis po {count, plural, one {# valandos} few {# valandų} many {# valandos} other {# valandų}}} day {baigsis po {count, plural, one {# dienos} few {# dienų} many {# dienos} other {# dienų}}} other {baigsis greitai}}",
+      "expiredAgo": "{unit, select, hour {baigėsi prieš {count, plural, one {# valandą} few {# valandas} many {# valandos} other {# valandų}}} day {baigėsi prieš {count, plural, one {# dieną} few {# dienas} many {# dienos} other {# dienų}}} other {baigėsi}}",
+      "invitedAgo": "{unit, select, hour {pakviesta prieš {count, plural, one {# valandą} few {# valandas} many {# valandos} other {# valandų}}} day {pakviesta prieš {count, plural, one {# dieną} few {# dienas} many {# dienos} other {# dienų}}} other {pakviesta}}",
+      "invitedNow": "pakviesta ką tik"
+    },
+    "roles": {
+      "title": "Vaidmenys ir prieiga",
+      "description": "Ką gali kiekvienas vaidmuo; vaidmuo keičiamas nario eilutėje.",
+      "capability": "Galimybė",
+      "view": "Peržiūrėti skydelius, raktinius žodžius ir eksportus",
+      "edit": "Pridėti ir redaguoti raktinius žodžius, įspėjimus, rodinius",
+      "delete": "Ištrinti raktinius žodžius, įspėjimus, konkurentus",
+      "keys": "Kurti ir atšaukti API raktus ir webhookus",
+      "manage": "Kviesti ir valdyti narius",
+      "audit": "Skaityti audito žurnalą",
+      "billing": "Atsiskaitymas",
+      "ownership": "Perduoti nuosavybę, ištrinti projektą",
+      "permission": "{role}: {capability}: {allowed, select, true {leidžiama} other {neleidžiama}}",
+      "footnote": "Yra tik vienas savininkas ir jis gali perduoti nuosavybės teises. Kiekvienas vaidmens pakeitimas įrašomas į audito žurnalą. Esamos audito teisės rodomos narių eilutėse ir čia jų priskirti negalima."
+    },
+    "errors": {
+      "teamChange": "Komandos pakeitimas nepavyko.",
+      "roleChange": "Nepavyko pakeisti vaidmens.",
+      "inviteSend": "Nepavyko išsiųsti pakvietimo.",
+      "inviteUnavailable": "Pakvietimai šiam projektui neprieinami.",
+      "inviteMailer": "El. laiškų siuntimas komandos pakvietimams nesukonfigūruotas.",
+      "memberExists": "Šis naudotojas jau yra narys.",
+      "memberNotEditable": "Šio nario redaguoti negalima.",
+      "inviteNotFound": "Pakvietimas nerastas.",
+      "lastManager": "Projekte turi likti bent vienas administratorius arba savininkas.",
+      "chooseNewOwner": "Pasirinkite kitą projekto narį, kuris taptų savininku.",
+      "inviteTemporarilyUnavailable": "Pakvietimai laikinai neprieinami. Bandykite dar kartą netrukus.",
+      "inviteRateLimitedSeconds": "Išsiųsta per daug pakvietimų. Bandykite dar kartą po {count, plural, one {# sekundės} few {# sekundžių} many {# sekundės} other {# sekundžių}}.",
+      "inviteRateLimitedMinutes": "Išsiųsta per daug pakvietimų. Bandykite dar kartą po {count, plural, one {# minutės} few {# minučių} many {# minutės} other {# minučių}}.",
+      "inviteRecentlySentSeconds": "Šis pakvietimas buvo išsiųstas neseniai. Bandykite dar kartą po {count, plural, one {# sekundės} few {# sekundžių} many {# sekundės} other {# sekundžių}}.",
+      "inviteRecentlySentMinutes": "Šis pakvietimas buvo išsiųstas neseniai. Bandykite dar kartą po {count, plural, one {# minutės} few {# minučių} many {# minutės} other {# minučių}}.",
+      "action": "Nepavyko atlikti komandos veiksmo."
+    }
+  }
+}

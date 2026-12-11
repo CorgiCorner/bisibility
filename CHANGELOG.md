@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.52.0] - 2026-12-10
+
+### Added
+
+- Added 28 interface languages, bringing the total to 32.
+
+### Fixed
+
+- Refined Polish, Spanish and Japanese wording and corrected plural forms and day counts across languages.
+- Enforced viewer and auditor project creation limits in the app, REST API and MCP. Locked demo token exchanges return HTTP 403.
+- Unified dashboard customization controls, improved sparkline scaling, and fixed the admin mode indicator while Redis connects.
+- Updated DOMPurify to 3.5.1 and cross-spawn to 7.1.1 to address GHSA-hrxw-jjj6-2g2j and GHSA-w3gc-668g-rf8f.
+
 ## [0.51.0] - 2026-12-01
 
 ### Added

@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Beállítás",
+      "progress": "{settled, number} / {total, number} {total, plural, one {lépés} other {lépés}}"
+    },
+    "steps": {
+      "create_project": "Projekt létrehozása",
+      "connect_source": "Adatforrás csatlakoztatása",
+      "add_keywords": "Első kulcsszavak követése",
+      "first_check": "Első pozícióellenőrzés futtatása",
+      "confirm_competitors": "Versenytársak megerősítése"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# befejezett pozícióellenőrzés} other {# befejezett pozícióellenőrzés}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {és még # versenytárs} other {és még # versenytárs}}",
+        "keywords": "{count, plural, one {és még # kulcsszó} other {és még # kulcsszó}}",
+        "sources": "{count, plural, one {és még # adatforrás} other {és még # adatforrás}}"
+      }
+    },
+    "cta": {
+      "create_project": "Projekt létrehozása",
+      "connect_source": "Adatforrás csatlakoztatása",
+      "add_keywords": "Kulcsszavak hozzáadása",
+      "run_first_check": "Első ellenőrzés futtatása",
+      "run_first_check_now": "Inkább futtasd most"
+    },
+    "state": {
+      "needs_data_source": "Előbb adatforrás kell",
+      "needs_keywords": "Előbb kulcsszavak kellenek",
+      "needs_first_check": "Előbb az első ellenőrzés eredményei kellenek",
+      "running": "Folyamatban - {completed, number} / {total, plural, one {#} other {#}} ellenőrizve",
+      "scheduledToday": "Ütemezve - ma fut {time}-kor ({timezone})",
+      "scheduledTomorrow": "Ütemezve - holnap fut {time}-kor ({timezone})",
+      "scheduledInDays": "Ütemezve - {days, number} {days, plural, one {nap} other {nap}} múlva fut {time}-kor ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Nevezd el a követni kívánt projektet. A részleteit később a Projektbeállításokban frissítheted.",
+        "done": "A projekt létrehozásakor ez történt: a projektet egyetlen domainhez rendeltük, és minden ellenőrzés és import erre a domainre vonatkozik. A név és a domain a „Projektbeállítások” oldalon található."
+      },
+      "add_keywords": {
+        "active": "Írd be vagy illeszd be a kulcsszavakat, soronként egyet. A már követett kulcsszavaid alapján kiszűrjük a duplikátumokat.",
+        "done": "Ez történt, amikor hozzáadtad az első kulcsszavaidat. Minden kulcsszónak saját piaca és eszköze van - ezeket a Rank Trackerben, a kulcsszó sorában szerkesztheted."
+      },
+      "connect_source": {
+        "active": "A Search Console ingyenes forgalmi adatokat ad. Válassz pozícióadatforrást az élő pozícióellenőrzésekhez.",
+        "done": "A pozícióadatforrásod készen áll. Tekintsd át a forrás- és a használati beállításait a „Szolgáltatók” oldalon."
+      },
+      "first_check": {
+        "active": "Futtasd le az első ellenőrzést, hogy összegyűjtsd a követett kulcsszavak pozícióit. Az ellenőrzés beállításai a projekt követési beállításaiban találhatók.",
+        "done": "Az első befejezett ellenőrzés elmentette a követési célok pozícióit és rangsorolt URL-jeit. Az új kulcsszavak manuálisak maradnak, amíg a „Futások” → „Ütemezések” menüpontban hozzá nem rendeled őket egy ütemezéshez.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "A javaslatok a befejezett pozícióellenőrzéseiden alapulnak. Ez a lépés az első ellenőrzés után nyílik meg.",
+      "ready": "Válaszd ki a követendő versenytársakat. Ezt később a Beállításokban módosíthatod.",
+      "skipped": "Kihagyva. Egyetlen domaint sem követünk versenytársként, és a share of voice kikapcsolva marad, amíg meg nem erősíted a versenytársak listáját.",
+      "confirmed": "Megerősítve. A kiválasztott versenytársakat mostantól követjük.",
+      "none": "Még nincsenek javaslatok. Adj hozzá versenytársat, vagy tedd meg ezt később a Beállításokban.",
+      "review": "Versenytársak áttekintése",
+      "addOwn": "Saját hozzáadása",
+      "skip": "Kihagyás egyelőre",
+      "modalAdd": "Versenytárs hozzáadása",
+      "modalReview": "Versenytársak áttekintése",
+      "trackSelected": "Kijelöltek követése",
+      "trackCount": "{count, number} {count, plural, one {versenytárs} other {versenytárs}} követése",
+      "saving": "Mentés...",
+      "select": "Válaszd ki a követni kívánt domaineket.",
+      "noneLeft": "Nincs több javaslat. Hozzáadhatsz saját versenytársat.",
+      "back": "Vissza",
+      "cancel": "Mégse",
+      "confirmError": "Nem sikerült minden kijelölt versenytársat megerősíteni. Próbáld újra.",
+      "dismissError": "A versenytársat nem sikerült eltávolítani.",
+      "skipError": "A versenytárs-beállítást nem sikerült kihagyni.",
+      "manual": {
+        "domain": "Domain",
+        "domainError": "Adj meg egy domaint.",
+        "domainInvalid": "Adj meg egy érvényes versenytárs-domaint.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Alternatív márkanevek (opcionális)",
+        "aliasesPlaceholder": "Márkanevek, vesszővel elválasztva",
+        "aliasesHelp": "További márkanevek, amelyeket a hivatkozásokban keresünk, vesszővel elválasztva.",
+        "adding": "Hozzáadás...",
+        "add": "Versenytárs hozzáadása",
+        "addError": "A versenytársat nem sikerült hozzáadni."
+      },
+      "suggestions": {
+        "suggestedTitle": "Javasolt versenytársak",
+        "suggestedDescription": "Legalább két különböző, nem márkaneves kulcsszón jelennek meg.",
+        "otherTitle": "Egyéb domainek a találatokban",
+        "otherDescription": "Ezek a találatok önmagukban nem jelentik azt, hogy versenytársról van szó. Csak akkor adj hozzá domaint, ha valóban versenyez a webhelyeddel.",
+        "evidence": "{seenOn, number} / {of, plural, one {# kulcsszón} other {# kulcsszón}} látható / legjobb #{bestPosition, number}",
+        "platform": "{coverage} - Platform vagy katalógus",
+        "limited": "{coverage} - Korlátozott adat",
+        "remove": "Eltávolítás"
+      }
+    },
+    "completion": {
+      "allComplete": "Minden beállítási lépés kész",
+      "heading": "Mi jön ezután",
+      "acknowledged": "A beállításod elkészült. Bármikor visszatérhetsz ide, ha újra át szeretnéd nézni, hogyan csatlakozik a projekt.",
+      "helper": "Hagyd jóvá a beállítást, amikor készen állsz. A projekt megőrzi a meglévő adatait és beállításait.",
+      "finish": "Beállítás befejezése",
+      "checklistError": "A befejezés előtt végezd el az összes beállítási lépést.",
+      "writeError": "A beállítás befejezését nem sikerült menteni. Próbáld újra."
+    },
+    "goFurther": {
+      "heading": "Lépj tovább",
+      "ai": {
+        "title": "AI-asszisztens csatlakoztatása",
+        "description": "Csatlakoztasd a Claude-ot, a ChatGPT-t vagy bármilyen MCP-klienst."
+      },
+      "github": {
+        "title": "Csillagozd meg a bisibility-t a GitHubon",
+        "description": "Ingyenes és nyílt forráskódú - egy csillag sokat segít."
+      },
+      "team": {
+        "title": "Csapattagok meghívása",
+        "description": "Hívd meg a csapattagokat, és rendelj hozzájuk szerepköröket."
+      }
+    },
+    "video": {
+      "aria": "Videós bemutató",
+      "heading": "Videós bemutatók",
+      "description": "Minden lépés a hozzá tartozó írott változattal együtt nyílik meg. A klipek a közzétételük után itt jelennek meg."
+    }
+  }
+}

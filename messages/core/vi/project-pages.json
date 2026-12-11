@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Gắn thẻ cho mục đã chọn",
+      "choose": "Thẻ",
+      "check": "Kiểm tra Core Web Vitals",
+      "clear": "Bỏ chọn",
+      "remove": "Gỡ thẻ",
+      "selected": "Đã chọn {count, plural, other {#}}"
+    },
+    "byTag": {
+      "addToPages": "Thêm vào trang",
+      "cancel": "Hủy",
+      "columns": {
+        "actions": "Thao tác",
+        "existing": "Hiện có",
+        "keywords": "Từ khóa",
+        "new": "Mới",
+        "removed": "Đã gỡ",
+        "pages": "Trang",
+        "rule": "Quy tắc",
+        "tag": "Thẻ",
+        "type": "Loại"
+      },
+      "edit": "Sửa quy tắc",
+      "empty": "Chưa có thẻ nào được gắn cho trang.",
+      "hide": "Ẩn",
+      "keywordOnly": "{count, plural, other {# thẻ khác chỉ gắn cho từ khóa: {names}}}",
+      "kind": {
+        "manual": "Thủ công",
+        "path_pattern": "Mẫu đường dẫn",
+        "sitemap": "Sitemap",
+        "url_list": "Danh sách URL"
+      },
+      "lead": "Một bộ thẻ dùng chung cho cả dự án: cùng một thẻ có thể gắn cho cả trang và từ khóa.",
+      "manage": "Quản lý thẻ trong mục \"Cài đặt\"",
+      "remove": "Gỡ khỏi trang",
+      "removeBody": "Thẻ vẫn được giữ trên từ khóa. Liên kết với trang và quy tắc trang sẽ bị gỡ.",
+      "removeConfirm": "Gỡ khỏi trang",
+      "removeTitle": "Gỡ {name} khỏi trang",
+      "ruleHand": "thêm thủ công",
+      "ruleUrls": "{count, plural, other {# URL}}",
+      "show": "Hiện",
+      "tableLabel": "Thẻ trên trang"
+    },
+    "columns": {
+      "aiCitations": "Trích dẫn AI",
+      "clicks": "Lượt nhấp",
+      "conversions": "Chuyển đổi",
+      "conversionsConnect": "Kết nối công cụ phân tích",
+      "conversionsEmpty": "Không có chuyển đổi nào cho trang này trong kỳ.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Hiển thị",
+      "index": "Lập chỉ mục",
+      "keywords": "Từ khóa",
+      "openUrl": "Mở {path}",
+      "page": "Trang",
+      "position": "Vị trí",
+      "sessions": "Phiên",
+      "sitemap": "Sitemap",
+      "status": "Trạng thái",
+      "tags": "Thẻ",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Thêm ghi chú",
+      "annotationLabel": "Thời điểm thay đổi",
+      "annotationOption": "Chú thích · {date} · {title}",
+      "caveat": "Biểu đồ chỉ cho thấy xu hướng, chưa đủ để kết luận. Các sự kiện khác, như bản cập nhật của Google, ảnh hưởng đến cả hai nhóm. Xem các dấu G.",
+      "changed": "Đã thay đổi",
+      "chartLabel": "Mức thay đổi so với mốc gốc",
+      "chooseAnnotation": "Chọn chú thích",
+      "dayOf": "Ngày {day, number} trên 28. Phần trăm thay đổi của {metric} so với {day, plural, other {# ngày}} trước khi thay đổi.",
+      "differenceLabel": "Chênh lệch",
+      "emptyAnnotations": "Chưa có chú thích nào.",
+      "emptyAnnotationsAction": "Thêm ghi chú",
+      "emptyOverlap": "Các thẻ này áp dụng cho cùng một tập trang, nên không có nhóm không đổi.",
+      "emptyTags": "Chưa có thẻ trang nào.",
+      "emptyTagsAction": "Gắn thẻ cho trang",
+      "finished": "Đã hoàn tất",
+      "forecastLabel": "Dự kiến đến nay",
+      "forecastUnavailable": "Dự báo không khả dụng trong phiên bản này",
+      "groupDetail": "{count, plural, other {# trang}}, {metric} so với trước",
+      "madeToday": "Thay đổi được thực hiện hôm nay. Kết quả bắt đầu từ ngày mai.",
+      "metric": {
+        "clicks": "Lượt nhấp",
+        "impressions": "Lượt hiển thị",
+        "sessions": "Phiên"
+      },
+      "metricLabel": "Chỉ số",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Đang theo dõi",
+      "notEnough": "Chưa đủ dữ liệu",
+      "notEnoughClicks": "Chưa đủ dữ liệu về lượt nhấp, hãy thử lượt hiển thị",
+      "overlap": "{count, plural, other {# trang nằm trong cả hai thẻ và bị loại khỏi cả hai nhóm.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} điểm so với trang không đổi} negative {{points, number} điểm so với trang không đổi} other {0 điểm so với trang không đổi}}",
+      "seriesChanged": "Trang đã thay đổi",
+      "seriesUnchanged": "Trang không đổi",
+      "source": {
+        "analytics": "công cụ phân tích chính",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Thẻ: {name} · {pages, plural, other {# trang}}",
+      "unchanged": "Không đổi",
+      "unconnected": "Kết nối {source} để dùng chỉ số này",
+      "waiting": "Đang chờ"
+    },
+    "cwv": {
+      "checked": "Đã kiểm tra {count, plural, other {# trang}}.",
+      "error": {
+        "invalid_key": "Khóa API PageSpeed Insights bị từ chối.",
+        "no_sample": "Hãy chọn các trang thuộc dự án này.",
+        "not_connected": "Hãy kết nối PageSpeed Insights trước khi kiểm tra.",
+        "quota": "Đã hết hạn mức PageSpeed Insights. Vui lòng thử lại sau."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Cần cải thiện",
+      "none": "-",
+      "pass": "Đạt",
+      "poor": "Kém",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Dữ liệu thực tế từ người dùng thật",
+        "lab": "Ước tính mô phỏng",
+        "origin": "Dữ liệu thực tế cấp origin"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Các trang thêm sau sẽ tự động được thêm vào",
+      "cancel": "Hủy",
+      "errors": {
+        "exclude_invalid": "Nhập mẫu loại trừ bắt đầu bằng /.",
+        "invalid_url": "Nhập đường dẫn hoặc URL thuộc trang web này.",
+        "must_start_with_slash": "Mẫu phải bắt đầu bằng /.",
+        "required": "Nhập một mẫu.",
+        "sitemap_required": "Chọn một sitemap.",
+        "tag_required": "Nhập tên thẻ.",
+        "too_long": "Mẫu này quá dài.",
+        "too_many_urls": "Một quy tắc chỉ có thể liệt kê tối đa 2.000 URL.",
+        "too_many_wildcards": "Một mẫu chỉ có thể dùng tối đa 16 ký tự đại diện."
+      },
+      "exclude": "Loại trừ",
+      "excludeAdd": "Thêm",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Gỡ {pattern}",
+      "handNote": "Không có quy tắc nào khớp với trang. Hãy thêm thẻ này cho trang theo cách thủ công.",
+      "keywordHint": "{name} đã gắn cho {count, plural, other {# từ khóa}}",
+      "pattern": "Mẫu",
+      "patternHint": "'{slug}' = một đoạn đường dẫn. * = bất kỳ nội dung nào.",
+      "preview": "Khớp với {count, plural, other {# trang}}",
+      "previewFailed": "Không thể tải bản xem trước.",
+      "previewMore": "và {count, number} mục nữa",
+      "rule": "Quy tắc",
+      "save": "Lưu thẻ",
+      "saveFailed": "Không thể lưu thẻ.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Chọn một sitemap",
+      "sitemapEmpty": "Chưa có URL sitemap nào.",
+      "tag": "Thẻ",
+      "tagHint": "Chọn thẻ có sẵn hoặc nhập thẻ mới.",
+      "tagKeywords": "Gắn thẻ cả cho các từ khóa nhắm đến những trang này",
+      "titleEdit": "Sửa {name}",
+      "titleNew": "Thẻ mới",
+      "urls": "Danh sách URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Một trang sẽ xuất hiện ở đây khi có nguồn ghi nhận URL của trang đó. Các nguồn này có thể cung cấp dữ liệu trang.",
+      "filtered": "Không có trang nào khớp với các bộ lọc này.",
+      "title": "Chưa có trang nào"
+    },
+    "existing": {
+      "allTags": "Tất cả thẻ",
+      "columns": {
+        "existing": "Hiện có",
+        "existingMetric": "{metric} hiện có",
+        "fresh": "Mới",
+        "freshMetric": "{metric} mới",
+        "share": "Tỷ lệ từ trang mới",
+        "tag": "Thẻ"
+      },
+      "disabled": "{source} chưa được kết nối",
+      "disabledConversions": "Kết nối công cụ phân tích để vẽ biểu đồ chuyển đổi",
+      "emptyBody": "Bản chụp gồm ngày và danh sách các URL tồn tại vào ngày đó. Mỗi nguồn vẫn giữ các chỉ số riêng, nên bạn có thể xem từng chỉ số theo hai nhóm trang: đã có vào ngày chụp và được thêm sau đó.",
+      "emptyTitle": "Chưa có bản chụp nhanh trang",
+      "metric": {
+        "ai_cites": "Trích dẫn AI",
+        "clicks": "Lượt nhấp",
+        "conversions": "Chuyển đổi",
+        "option": "{metric} · {source}",
+        "sessions": "Phiên"
+      },
+      "metricLabel": "Chỉ số",
+      "noSource": "Kết nối Search Console, công cụ phân tích hoặc AI Visibility để so sánh các trang đã có vào ngày chụp với các trang thêm sau.",
+      "rolling": "Phiên dùng khoảng 28 ngày gần nhất theo kiểu cuốn chiếu, không phải tổng theo ngày.",
+      "series": {
+        "existing": "Trang hiện có",
+        "fresh": "Trang mới",
+        "removed": "Trang đã gỡ"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "28 ngày qua",
+        "since": "Từ bản chụp nhanh"
+      },
+      "spanLabel": "Khoảng thời gian",
+      "summaryExisting": "Trang hiện có {total, number} · {pages, number} trên {snapshot, plural, other {# trang}}",
+      "summaryFresh": "Trang mới {total, number} · {pages, plural, other {# trang}} thêm sau bản chụp nhanh",
+      "summaryRemoved": "Đã gỡ {total, number} · {pages, plural, other {# trang}} không còn trong sitemap",
+      "tableLabel": "Trang hiện có và trang mới theo thẻ",
+      "title": "{metric} cộng dồn từ bản chụp nhanh"
+    },
+    "filters": {
+      "any": "Bất kỳ",
+      "clear": "Xóa bộ lọc",
+      "index": "Lập chỉ mục",
+      "label": "Bộ lọc",
+      "sitemap": "Sitemap",
+      "source": "Nguồn",
+      "title": "Bộ lọc",
+      "coverage": "Trạng thái độ phủ lập chỉ mục",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Chưa kiểm tra",
+        "needs_work": "Cần cải thiện",
+        "pass": "Đạt",
+        "poor": "Kém"
+      },
+      "clearCoverage": "Bỏ bộ lọc trạng thái độ phủ lập chỉ mục {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Đã lập chỉ mục",
+      "inspection_failed": "Kiểm tra thất bại",
+      "not_checked": "Chưa kiểm tra",
+      "not_indexed": "Chưa lập chỉ mục"
+    },
+    "columnNotConnected": "{source} chưa được kết nối",
+    "keywordsLink": "Từ khóa cho {path}",
+    "loadFailed": "Không thể tải danh sách trang.",
+    "missing": "Không có dữ liệu {source} cho trang này.",
+    "paste": {
+      "added": "{count, plural, other {Đã thêm #}}",
+      "cancel": "Hủy",
+      "description": "Mỗi dòng một URL hoặc đường dẫn, tối đa 500 dòng.",
+      "existing": "{count, plural, other {# đã có trong danh sách}}",
+      "label": "URL",
+      "line": "Dòng {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Các dòng bị từ chối",
+      "submit": "Thêm trang",
+      "title": "Dán URL"
+    },
+    "plausibleWindow": "Plausible dùng khoảng 28 ngày gần nhất theo kiểu cuốn chiếu.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "URL này thuộc một trang web khác.",
+      "invalid": "Nhập URL hoặc đường dẫn thuộc trang web này.",
+      "missingDomain": "Dự án này chưa có tên miền trang web.",
+      "tooMany": "Mỗi lần cập nhật chỉ có thể thêm tối đa 50.000 URL.",
+      "tooManyLines": "Chỉ dán tối đa 500 dòng."
+    },
+    "refresh": {
+      "done": "Đã làm mới trang ({count, number}).",
+      "failed": "Không thể làm mới các trang."
+    },
+    "search": {
+      "label": "Tìm theo đường dẫn",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Tất cả",
+      "inSnapshot": "Trong bản chụp nhanh",
+      "listed": "Trong sitemap",
+      "new": "Mới",
+      "notListed": "Không có trong sitemap",
+      "removed": "Đã gỡ"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, other {# trang}}",
+      "bannerRegistry": "Dự án này chưa có sitemap, nên bản chụp liệt kê mọi trang trong danh sách quản lý. Các chỉ số không được sao chép. Mỗi nguồn lưu lịch sử theo ngày riêng.",
+      "bannerSitemap": "Các chỉ số không được sao chép. Mỗi nguồn lưu lịch sử riêng theo ngày, nên bạn có thể xem từng chỉ số theo hai nhóm trang: các trang đã có vào ngày đó và các trang được thêm sau.",
+      "bannerTitle": "Bản chụp nhanh {label} · {date}",
+      "button": "Lưu bản chụp nhanh trang",
+      "cancel": "Hủy",
+      "confirmBody": "Bản chụp mới sẽ trở thành mốc so sánh. Bản hiện tại được lưu trữ, không bị xóa.",
+      "confirmTitle": "Lưu bản chụp nhanh trang mới?",
+      "dateLabel": "Mốc {date}",
+      "failed": "Không thể lưu bản chụp nhanh.",
+      "openAnnotations": "Mở trong Chú thích",
+      "replace": "Lưu bản chụp nhanh mới",
+      "taken": "Đã lưu bản chụp nhanh trang ({count, plural, other {# trang}}).",
+      "results": "Xem kết quả từ bản chụp nhanh này"
+    },
+    "status": {
+      "gone": "Đã mất · Ngày {day, number}",
+      "in_snapshot": "Trong bản chụp nhanh",
+      "new": "Mới · Ngày {day, number}",
+      "redirected": "Đã chuyển hướng · Ngày {day, number}",
+      "removed": "Đã gỡ · Ngày {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Có trong sitemap",
+      "notListed": "Không có trong sitemap",
+      "notChecked": "Chưa kiểm tra sitemap",
+      "notCheckedCell": "Chưa kiểm tra",
+      "notCheckedHint": "Có sau khi trình theo dõi sitemap đọc sitemap của dự án.",
+      "lastRead": "Lần đọc thành công gần nhất: {date} UTC",
+      "freshnessHint": "Trạng thái có trong sitemap dựa trên các lần đọc thành công trong 48 giờ qua. Các trang được phát hiện lần đầu sau một lần đọc sitemap sẽ giữ trạng thái chưa kiểm tra cho đến khi mọi sitemap được đọc lại.",
+      "absenceNotChecked": "Không có trong sitemap: chưa kiểm tra"
+    },
+    "sourceKind": {
+      "ai_citation": "Trích dẫn AI",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Chuyển đổi",
+      "manual": "Thủ công",
+      "page_indexing": "Lập chỉ mục",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Thêm nguồn",
+      "connect": "Kết nối",
+      "hint": "Nguồn chính cho \"Phiên\" và \"Chuyển đổi\". Nhấp để thay đổi.",
+      "label": "Cột lấy từ",
+      "paste": "Dán URL",
+      "refresh": "Làm mới ngay",
+      "refreshing": "Đang làm mới",
+      "state": {
+        "beta": "Beta",
+        "connected": "Đã kết nối",
+        "not_connected": "Chưa kết nối"
+      }
+    },
+    "tableLabel": "Trang của dự án",
+    "tabs": {
+      "all": "Tất cả trang",
+      "byTag": "Theo thẻ",
+      "compare": "So sánh",
+      "existingVsNew": "Hiện có và mới",
+      "navigation": "Chế độ xem trang"
+    },
+    "tags": {
+      "all": "Tất cả thẻ",
+      "new": "Thẻ mới"
+    },
+    "export": {
+      "csv": "Xuất CSV",
+      "hint": "Xuất mọi hàng khớp và các cột đang hiển thị, tối đa 5.000 hàng. Các thẻ được phân tách bằng dấu cách, dấu gạch đứng, dấu cách ( | ).",
+      "empty": "Không có trang nào khớp điều kiện để xuất.",
+      "tooLarge": "Chế độ xem này có hơn {count, number} trang. Hãy thu hẹp tìm kiếm hoặc bộ lọc rồi xuất lại. Chưa có tệp nào được tải xuống.",
+      "failed": "Không thể xuất các trang. Vui lòng thử lại."
+    }
+  }
+}

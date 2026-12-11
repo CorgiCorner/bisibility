@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Hyväksy kutsu",
+    "alreadyUsed": "Tämä kutsu on jo käytetty",
+    "alreadyUsedBody": "Kutsu on jo hyväksytty tai korvattu uudemmalla.",
+    "expires": "Vanhenee",
+    "expired": "Tämä kutsu on vanhentunut",
+    "expiredBody": "Pyydä projektin ylläpitäjää lähettämään uusi kutsu.",
+    "goToSignIn": "Siirry kirjautumiseen",
+    "invalid": "Kutsua ei löydy",
+    "invalidBody": "Tarkista linkki tai pyydä lähettäjää lähettämään kutsu uudelleen.",
+    "invitedEmail": "Kutsuttu sähköpostiosoite",
+    "join": "Liity projektiin {project}",
+    "metadataDescription": "Hyväksy kutsu bisibility-projektiin.",
+    "mismatchedAccount": "Olet kirjautunut tunnuksella {current}. Kirjaudu tunnuksella {invited}, jotta voit hyväksyä tämän kutsun.",
+    "oneTimeCodeSent": "Lähetimme kertakoodin osoitteeseen <address>{email}</address>.",
+    "role": "Rooli",
+    "roles": {
+      "admin": "Ylläpitäjä",
+      "member": "Muokkaaja",
+      "viewer": "Katselija"
+    },
+    "sendSignInCode": "Lähetä kirjautumiskoodi",
+    "signInCode": "Kirjautumiskoodi",
+    "signOut": "Kirjaudu ulos",
+    "teamInvite": "Tiimikutsu",
+    "validEmail": "Anna kelvollinen sähköpostiosoite.",
+    "verifyAndReturn": "Vahvista ja palaa kutsuun",
+    "verifyCode": "Anna 6-numeroinen koodi.",
+    "verifyFailed": "Jokin meni vikaan. Yritä uudelleen.",
+    "capacityReached": "Tälle tilille ei voi lisätä uutta tiimin jäsentä. Pyydä projektin omistajaa tarkistamaan pakettinsa."
+  }
+}

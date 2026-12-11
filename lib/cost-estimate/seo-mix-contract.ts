@@ -6,6 +6,15 @@ import {
 } from "./calculator-bounds";
 import type { ProviderRate } from "./estimate";
 
+export const SEO_MIX_PLANS = ["solo", "pro", "agency"] as const;
+export type SeoMixPlanCode = (typeof SEO_MIX_PLANS)[number];
+export type SeoMixPlanOption = {
+  code: SeoMixPlanCode;
+  label: string;
+  monthlyCents: string;
+  annualCents: string;
+  includedCreditCents: string;
+};
 export const SEO_MIX_FIELDS = [
   "keywordCount",
   "researchCount",
@@ -37,10 +46,11 @@ export const seoMixSchema = z.strictObject({
   depth: z.union([z.literal(10), z.literal(20), z.literal(50), z.literal(100)]),
   devices: z.enum(["desktop", "mobile", "both"]),
   locationCount: z.number().int().min(CALCULATOR_LOCATION_MIN).max(CALCULATOR_LOCATION_MAX),
+  subscriptionPlan: z.enum(SEO_MIX_PLANS).default("solo"),
 });
 export type SeoMixInputs = z.infer<typeof seoMixSchema>;
 export const SEO_MIX_DEFAULTS: SeoMixInputs = {
-  keywordCount: 100,
+  keywordCount: 50,
   researchCount: 50,
   domainCount: 10,
   backlinkCount: 5,
@@ -52,10 +62,11 @@ export const SEO_MIX_DEFAULTS: SeoMixInputs = {
   depth: 20,
   devices: "both",
   locationCount: 1,
+  subscriptionPlan: "solo",
 };
 export const SEO_MIX_PRESETS = {
-  light: [100, 50, 10, 5],
-  steady: [500, 100, 25, 15],
+  light: [50, 50, 10, 5],
+  steady: [250, 50, 12, 8],
   busy: [1000, 300, 100, 50],
 } as const;
 export type SeoMixPreset = keyof typeof SEO_MIX_PRESETS;
@@ -80,6 +91,7 @@ export type SeoMixSnapshot = {
   operations: Record<Exclude<SeoMixOperation, "rank">, SeoMixComponent[]>;
   policies: Record<SeoMixOperation, SeoMixPolicy>;
   access: SeoMixAccess;
+  plans?: readonly SeoMixPlanOption[];
   assumptions: {
     researchLimit: number;
     researchMode: "auto";

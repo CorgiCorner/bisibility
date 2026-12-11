@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Membri",
+      "description": "Chi ha accesso a {domain}.",
+      "thisProject": "questo progetto",
+      "accessSince": "Accesso al progetto dal {date}.",
+      "you": "tu",
+      "updatingRole": "Aggiornamento del ruolo...",
+      "inviteMember": "Invita membro",
+      "viewerAudit": "Lettore / audit",
+      "role": {
+        "admin": "Amministratore",
+        "editor": "Editor",
+        "owner": "Proprietario",
+        "viewer": "Lettore"
+      },
+      "roleDescription": {
+        "admin": "Impostazioni, membri e chiavi",
+        "editor": "Keyword, avvisi e viste",
+        "viewer": "Dashboard ed esportazioni"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Azioni per {name}",
+      "auditExplanation": "Lettore / audit è un ruolo di audit gestito e non si può rappresentare come un ruolo assegnabile normale.",
+      "changeRole": "Cambia ruolo",
+      "transferOwnership": "Trasferisci la proprietà",
+      "removeFromProject": "Rimuovi dal progetto",
+      "backToActions": "Torna alle azioni"
+    },
+    "invite": {
+      "done": "Fatto",
+      "cancel": "Annulla",
+      "sending": "Invio",
+      "send": "Invia invito",
+      "title": "Invita un collega",
+      "description": "Avrà accesso a {domain}.",
+      "sentTitle": "Invito inviato",
+      "sentDescription": "Abbiamo inviato un invito via email a {email}. Puoi anche condividere questo link direttamente.",
+      "copyLink": "Copia il link di invito",
+      "email": "Indirizzo email",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Inserisci l’email di un collega.",
+      "role": "Ruolo",
+      "roleDescription": {
+        "admin": "Può gestire impostazioni, membri del team e chiavi.",
+        "editor": "Può gestire keyword, tag e regole di avviso.",
+        "viewer": "Può vedere dashboard, esportazioni e report."
+      }
+    },
+    "pending": {
+      "title": "Inviti in sospeso",
+      "description": "Inviati e non ancora accettati.",
+      "empty": "Nessun invito in sospeso.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Invitato da {inviter}",
+      "expired": "Scaduto",
+      "resend": "Reinvia",
+      "revokeFor": "Revoca l’invito per {email}",
+      "resendSuccess": "Un nuovo invito è stato inviato a {email}.",
+      "expiresIn": "{unit, select, hour {scade tra {count, plural, one {# ora} many {# ore} other {# ore}}} day {scade tra {count, plural, one {# giorno} many {# giorni} other {# giorni}}} other {scade a breve}}",
+      "expiredAgo": "{unit, select, hour {scaduto {count, plural, one {# ora} many {# ore} other {# ore}} fa} day {scaduto {count, plural, one {# giorno} many {# giorni} other {# giorni}} fa} other {scaduto}}",
+      "invitedAgo": "{unit, select, hour {invitato {count, plural, one {# ora} many {# ore} other {# ore}} fa} day {invitato {count, plural, one {# giorno} many {# giorni} other {# giorni}} fa} other {invitato}}",
+      "invitedNow": "invitato proprio ora"
+    },
+    "roles": {
+      "title": "Ruoli e accesso",
+      "description": "Cosa può fare ogni ruolo; il ruolo si cambia nella riga del membro.",
+      "capability": "Permesso",
+      "view": "Vedere dashboard, keyword ed esportazioni",
+      "edit": "Aggiungere e modificare keyword, avvisi e viste",
+      "delete": "Eliminare keyword, avvisi e competitor",
+      "keys": "Creare e revocare chiavi API e webhook",
+      "manage": "Invitare e gestire i membri",
+      "audit": "Leggere il registro di audit",
+      "billing": "Fatturazione",
+      "ownership": "Trasferire la proprietà, eliminare il progetto",
+      "permission": "{role}: {capability}: {allowed, select, true {consentito} other {non consentito}}",
+      "footnote": "Il proprietario è unico e può trasferire la proprietà. Ogni cambio di ruolo viene scritto nel registro di audit. Le autorizzazioni di audit esistenti compaiono nelle righe dei membri e non si possono assegnare qui."
+    },
+    "errors": {
+      "teamChange": "Modifica del team non riuscita.",
+      "roleChange": "Non è stato possibile cambiare il ruolo.",
+      "inviteSend": "Non è stato possibile inviare l’invito.",
+      "inviteUnavailable": "Gli inviti non sono disponibili per questo progetto.",
+      "inviteMailer": "L’invio email non è configurato per gli inviti del team.",
+      "memberExists": "Questo utente è già un membro.",
+      "memberNotEditable": "Questo membro non si può modificare.",
+      "inviteNotFound": "Invito non trovato.",
+      "lastManager": "Nel progetto deve restare almeno un amministratore o un proprietario.",
+      "chooseNewOwner": "Scegli un altro membro del progetto come proprietario.",
+      "inviteTemporarilyUnavailable": "Gli inviti sono temporaneamente non disponibili. Riprova tra poco.",
+      "inviteRateLimitedSeconds": "Sono stati inviati troppi inviti. Riprova tra {count, plural, one {# secondo} many {# secondi} other {# secondi}}.",
+      "inviteRateLimitedMinutes": "Sono stati inviati troppi inviti. Riprova tra {count, plural, one {# minuto} many {# minuti} other {# minuti}}.",
+      "inviteRecentlySentSeconds": "Questo invito è stato inviato di recente. Riprova tra {count, plural, one {# secondo} many {# secondi} other {# secondi}}.",
+      "inviteRecentlySentMinutes": "Questo invito è stato inviato di recente. Riprova tra {count, plural, one {# minuto} many {# minuti} other {# minuti}}.",
+      "action": "Non è stato possibile completare l’azione sul team."
+    }
+  }
+}

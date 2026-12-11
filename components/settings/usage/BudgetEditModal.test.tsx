@@ -344,7 +344,7 @@ it("localizes exact unit and money figures in Polish allocation rows", async () 
     ),
   ).toHaveLength(2);
   expect(within(modal).getAllByText(`${copy.perMonth} (USD)`)).toHaveLength(2);
-  expect(within(modal).getAllByText(`${copy.perMonth} (Credits)`)).toHaveLength(4);
+  expect(within(modal).getAllByText(`${copy.perMonth} (Kredyty)`)).toHaveLength(4);
   expect(within(modal).getAllByText("9 007 199 254 740 993 wyszukiwania")).toHaveLength(2);
   expect(within(modal).getAllByText("9 007 199 254 741,00 USD")).toHaveLength(2);
   // 900,719,925,474,099.5 reserved cents are 9,007,199,254,740,995 credits, past Number precision.

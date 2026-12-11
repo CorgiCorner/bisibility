@@ -1,5 +1,6 @@
 import "server-only";
 
+import { recordKeywordsSavedMilestone } from "@/lib/activity/account-milestone-extension";
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import { prisma } from "@/lib/db/prisma";
@@ -140,6 +141,13 @@ export async function saveSavedKeywordRows(
   }
   const { createdRows, result } = saved;
   if (result.count > 0) onCommitted?.();
+  if (result.count > 0) {
+    recordKeywordsSavedMilestone({
+      projectId: scope.projectId,
+      userId: scope.actorId,
+      surface: "saved_keywords",
+    });
+  }
   const createdIds = new Set(createdRows.map((row) => row.publicId));
   const results = candidates.map((row) => ({
     keyword: row.text,

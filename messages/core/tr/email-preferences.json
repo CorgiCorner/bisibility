@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-posta tercihleri"
+    },
+    "page": {
+      "back": "bisibility’ye dön",
+      "docsLink": "Hâlâ takıldınız mı? Belgeleri okuyun",
+      "invalidDescription": "Bağlantı doğrulanamadı. E-postayı yanıtlayın, tercihi sizin için güncelleyelim.",
+      "invalidTitle": "Bu abonelikten çıkma bağlantısı geçersiz",
+      "kicker": "E-posta tercihleri",
+      "successDescription": "Karşılama takip e-postaları ve diğer pazarlama e-postaları gönderilmeyecek. Hesap ve hizmet iletileri bundan etkilenmez.",
+      "successTitle": "Abonelikten çıktınız",
+      "validDescription": "Kurucu takip mesajları ve diğer pazarlama e-postaları artık gönderilmez. Hesap ve hizmet iletileri gelmeye devam eder.",
+      "validTitle": "Kurucu takip mesajları durdurulsun mu?",
+      "notificationTitle": "Bu proje e-postaları durdurulsun mu?",
+      "notificationDescription": "Bu proje için bu tür e-postalar artık gönderilmez. Diğer e-posta tercihleri değişmez.",
+      "notificationSuccess": "Bu proje için bu tür e-postaları artık almayacaksınız."
+    },
+    "button": {
+      "error": "Tercihiniz güncellenemedi. Yeniden deneyin.",
+      "idle": "Abonelikten çık",
+      "pending": "Güncelleniyor..."
+    }
+  }
+}

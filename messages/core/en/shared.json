@@ -494,7 +494,7 @@
         "submitFailed": "Unable to join right now.",
         "validation": {
           "emailInvalid": "Enter a valid email address.",
-          "emailTooLong": "Enter an email address under {maximum, number} characters.",
+          "emailTooLong": "Enter an email address under {maximum, plural, one {# character} other {# characters}}.",
           "workEmail": "Use your work email."
         }
       },
@@ -563,7 +563,7 @@
         "input": "New tag name",
         "validation": {
           "required": "Enter a tag name.",
-          "tooLong": "Tag names are up to {maximum, number} characters."
+          "tooLong": "Tag names are up to {maximum, plural, one {# character} other {# characters}}."
         }
       },
       "theme": {
@@ -1746,7 +1746,7 @@
       "usage": "Usage",
       "monthly": "Monthly usage",
       "unknown": "Unknown",
-      "operations": "{count, number} operations",
+      "operations": "{count, plural, one {# operation} other {# operations}}",
       "belowCent": "< $0.01",
       "monthlyEstimate": "Estimated monthly usage: {usage}",
       "delta": "Monthly usage change: {usage}"
@@ -2066,7 +2066,7 @@
     },
     "tokens": {
       "githubRepository": "GitHub repository",
-      "githubStars": "{count, number} stars on GitHub",
+      "githubStars": "{count, plural, one {# star} other {# stars}} on GitHub",
       "remove": "Remove {value}"
     },
     "usageViews": {
@@ -2274,19 +2274,19 @@
       "legendAria": "Annotation markers",
       "markers": "Markers",
       "pinLabel": "{type}, {date}",
-      "pinClusterLabel": "{count, number} annotations, {date}",
+      "pinClusterLabel": "{count, plural, one {# annotation} other {# annotations}}, {date}",
       "tooltipHeading": "{type} · {date}",
-      "clusterHeading": "{date} · {count, number} annotations",
+      "clusterHeading": "{date} · {count, plural, one {# annotation} other {# annotations}}",
       "clusterMore": "+{count, number} more",
       "sourceLine": "{type} · {source}",
       "pinName": "{title}, {date}",
-      "pinClusterName": "{count, number} annotations, {date}. {titles}",
+      "pinClusterName": "{count, plural, one {# annotation} other {# annotations}}, {date}. {titles}",
       "tooltipItem": "{letter} {title}",
       "contentFallback": "Content updated",
       "deindexedTitle": "URL removed from the index",
       "deployFallback": "Deploy",
       "noteFallback": "Note",
-      "sitemapTitle": "Sitemap: {added, number} added, {removed, number} removed",
+      "sitemapTitle": "Sitemap: {added, plural, one {# added} other {# added}}, {removed, plural, one {# removed} other {# removed}}",
       "primaryConversion": "Primary conversion source changed from {from} to {to}",
       "conversionSource": {
         "none": "none",

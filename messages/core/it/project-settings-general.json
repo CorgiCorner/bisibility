@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Dopo la conferma",
+      "cancel": "Annulla",
+      "competitorHistory": "I risultati passati dei concorrenti restano legati al vecchio dominio; i nuovi confrontano con quello nuovo.",
+      "confirmationFirst": "Lascia vuota la conferma per impostare il primo dominio",
+      "confirmationFirstError": "Lascia vuota la conferma per impostare il primo dominio di questo progetto.",
+      "confirmationMustMatch": "La conferma deve corrispondere a {domain}.",
+      "confirmationWithDomain": "Digita {domain} per confermare",
+      "confirm": "Conferma cambio dominio",
+      "confirming": "Conferma in corso",
+      "description": "Aggiorna il dominio monitorato da questo progetto nei nuovi controlli.",
+      "error": "Non è stato possibile cambiare il dominio.",
+      "futureChecks": "I controlli passati restano invariati. I nuovi riconoscono il nuovo dominio e i suoi sottodomini.",
+      "newDomain": "Nuovo dominio",
+      "title": "Conferma un nuovo dominio del progetto",
+      "recommendNewProjectTitle": "Ideale per progetti ancora senza dati",
+      "recommendNewProjectBody": "Se il progetto ha già una cronologia, crea un nuovo progetto per non mescolare i dati del vecchio e nuovo dominio.",
+      "createNewProject": "Crea un nuovo progetto",
+      "learnMoreDocs": "Come il cambio di dominio influisce sulla cronologia"
+    },
+    "projectDetails": {
+      "changeDomain": "Cambia dominio",
+      "copyProjectId": "Copia ID progetto",
+      "description": "Nome, dominio e ID di questo progetto.",
+      "domain": "Dominio",
+      "domainHelp": "Un controllo considera un risultato come tuo quando vi compare questo dominio. Per cambiarlo serve una conferma.",
+      "name": "Nome del progetto",
+      "nameRequired": "Inserisci un nome per il progetto.",
+      "nameTooLong": "I nomi dei progetti possono avere al massimo 120 caratteri.",
+      "projectId": "ID progetto",
+      "saveError": "Non è stato possibile salvare i dettagli del progetto.",
+      "title": "Dettagli del progetto"
+    },
+    "validation": {
+      "confirmationTooLong": "La conferma può avere al massimo 253 caratteri.",
+      "domainTooLong": "I domini possono avere al massimo 253 caratteri.",
+      "invalidDomain": "Inserisci un dominio come example.com."
+    },
+    "domainVerification": {
+      "title": "Verifica del dominio",
+      "description": "Verifica la proprietà per sbloccare le funzioni del tuo dominio.",
+      "verifiedDns": "Verificato con DNS",
+      "verifiedSearch": "Verificato con Search Console",
+      "unverified": "Non verificato",
+      "recordHost": "Host del record TXT",
+      "recordValue": "Valore del record TXT",
+      "copy": "Copia valore",
+      "startDns": "Usa DNS TXT",
+      "startSearch": "Usa Search Console",
+      "check": "Controlla ora",
+      "error": "Non è stato possibile aggiornare la verifica del dominio. Riprova.",
+      "copied": "Copiato.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Aggiungi il record TXT sopra in Cloudflare DNS con stato Proxy su Solo DNS (TTL Auto), quindi fai clic su Controlla ora.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Collega una proprietà Google Search Console verificata per questo dominio, quindi fai clic su Controlla ora.",
+      "searchConsoleConnect": "Collega Google Search Console",
+      "notFound": "Prova di verifica non ancora trovata. Aggiungi il record o collega Search Console, poi riprova.",
+      "recordFullHost": "Host completo"
+    }
+  }
+}

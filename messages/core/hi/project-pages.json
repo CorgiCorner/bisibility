@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "चयनित को टैग करें",
+      "choose": "टैग",
+      "check": "Core Web Vitals जांचें",
+      "clear": "साफ़ करें",
+      "remove": "टैग हटाएं",
+      "selected": "{count, plural, one {# चयनित} other {# चयनित}}"
+    },
+    "byTag": {
+      "addToPages": "पेजों में जोड़ें",
+      "cancel": "रद्द करें",
+      "columns": {
+        "actions": "एक्शन",
+        "existing": "मौजूदा",
+        "keywords": "कीवर्ड",
+        "new": "नए",
+        "removed": "हटाए गए",
+        "pages": "पेज",
+        "rule": "नियम",
+        "tag": "टैग",
+        "type": "प्रकार"
+      },
+      "edit": "नियम एडिट करें",
+      "empty": "अभी किसी पेज पर कोई टैग नहीं है।",
+      "hide": "छिपाएं",
+      "keywordOnly": "{count, plural, one {# और टैग केवल कीवर्ड पर है: {names}} other {# और टैग केवल कीवर्ड पर हैं: {names}}}",
+      "kind": {
+        "manual": "मैन्युअल",
+        "path_pattern": "पाथ पैटर्न",
+        "sitemap": "साइटमैप",
+        "url_list": "URL सूची"
+      },
+      "lead": "पूरे प्रोजेक्ट के लिए टैग का एक ही सेट: एक ही टैग पेजों और कीवर्ड दोनों पर लग सकता है।",
+      "manage": "सेटिंग्स में टैग प्रबंधित करें",
+      "remove": "पेजों से हटाएं",
+      "removeBody": "टैग कीवर्ड पर बना रहेगा। पेज लिंक और पेज नियम हटा दिए जाएंगे।",
+      "removeConfirm": "पेजों से हटाएं",
+      "removeTitle": "{name} को पेजों से हटाएं",
+      "ruleHand": "मैन्युअल रूप से जोड़ा गया",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL}}",
+      "show": "दिखाएं",
+      "tableLabel": "पेजों पर टैग"
+    },
+    "columns": {
+      "aiCitations": "AI साइटेशन",
+      "clicks": "क्लिक",
+      "conversions": "कन्वर्ज़न",
+      "conversionsConnect": "एनालिटिक्स कनेक्ट करें",
+      "conversionsEmpty": "इस अवधि में इस पेज के लिए कोई कन्वर्ज़न नहीं है।",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "इंप्रेशन",
+      "index": "इंडेक्स",
+      "keywords": "कीवर्ड",
+      "openUrl": "{path} खोलें",
+      "page": "पेज",
+      "position": "पोज़िशन",
+      "sessions": "सेशन",
+      "sitemap": "साइटमैप",
+      "status": "स्थिति",
+      "tags": "टैग",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "नोट जोड़ें",
+      "annotationLabel": "बदलाव का समय",
+      "annotationOption": "एनोटेशन · {date} · {title}",
+      "caveat": "यह एक दिशा दिखाता है, प्रमाण नहीं। Google अपडेट जैसी अन्य घटनाएं दोनों समूहों को प्रभावित करती हैं। G मार्कर देखें।",
+      "changed": "बदले गए",
+      "chartLabel": "इंडेक्स आधारित बदलाव",
+      "chooseAnnotation": "एनोटेशन चुनें",
+      "dayOf": "28 में से दिन {day, number}। बदलाव से पहले के {day, plural, one {दिन} other {# दिनों}} की तुलना में {metric} में प्रतिशत बदलाव।",
+      "differenceLabel": "अंतर",
+      "emptyAnnotations": "अभी कोई एनोटेशन नहीं है।",
+      "emptyAnnotationsAction": "नोट जोड़ें",
+      "emptyOverlap": "इन टैग में वही पेज शामिल हैं, इसलिए कोई अपरिवर्तित समूह नहीं है।",
+      "emptyTags": "अभी कोई पेज टैग नहीं है।",
+      "emptyTagsAction": "पेजों को टैग करें",
+      "finished": "पूर्ण",
+      "forecastLabel": "अब तक अपेक्षित",
+      "forecastUnavailable": "इस वर्ज़न में फ़ोरकास्ट उपलब्ध नहीं है",
+      "groupDetail": "{count, plural, one {# पेज} other {# पेज}}, पहले की तुलना में {metric}",
+      "madeToday": "बदलाव आज किया गया था। नतीजे कल से शुरू होंगे।",
+      "metric": {
+        "clicks": "क्लिक",
+        "impressions": "इंप्रेशन",
+        "sessions": "सेशन"
+      },
+      "metricLabel": "मेट्रिक",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "निगरानी जारी",
+      "notEnough": "पर्याप्त डेटा नहीं है",
+      "notEnoughClicks": "क्लिक के लिए पर्याप्त डेटा नहीं है, इंप्रेशन आज़माएं",
+      "overlap": "{count, plural, one {# पेज दोनों टैग में है और दोनों समूहों से बाहर रखा गया है।} other {# पेज दोनों टैग में हैं और दोनों समूहों से बाहर रखे गए हैं।}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {अपरिवर्तित पेजों की तुलना में +{points, number} पॉइंट} negative {अपरिवर्तित पेजों की तुलना में {points, number} पॉइंट} other {अपरिवर्तित पेजों की तुलना में 0 पॉइंट}}",
+      "seriesChanged": "बदले गए पेज",
+      "seriesUnchanged": "अपरिवर्तित पेज",
+      "source": {
+        "analytics": "प्राथमिक एनालिटिक्स",
+        "search_console": "Search Console"
+      },
+      "tagOption": "टैग: {name} · {pages, plural, one {# पेज} other {# पेज}}",
+      "unchanged": "अपरिवर्तित",
+      "unconnected": "इस मेट्रिक का उपयोग करने के लिए {source} कनेक्ट करें",
+      "waiting": "प्रतीक्षा में"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# पेज जांचा गया} other {# पेज जांचे गए}}।",
+      "error": {
+        "invalid_key": "PageSpeed Insights API कुंजी अस्वीकार कर दी गई।",
+        "no_sample": "इस प्रोजेक्ट के पेज चुनें।",
+        "not_connected": "जांचने से पहले PageSpeed Insights कनेक्ट करें।",
+        "quota": "PageSpeed Insights कोटा पूरा हो गया। बाद में फिर कोशिश करें।"
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "सुधार चाहिए",
+      "none": "-",
+      "pass": "पास",
+      "poor": "खराब",
+      "seconds": "{value} s",
+      "source": {
+        "field": "असली उपयोगकर्ताओं का फ़ील्ड डेटा",
+        "lab": "लैब अनुमान",
+        "origin": "ओरिजिन-स्तर का फ़ील्ड डेटा"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}। {source}"
+    },
+    "drawer": {
+      "autoJoin": "बाद में जोड़े गए पेज अपने आप शामिल हो जाते हैं",
+      "cancel": "रद्द करें",
+      "errors": {
+        "exclude_invalid": "/ से शुरू होने वाला बाहर रखने का पैटर्न दर्ज करें।",
+        "invalid_url": "इस साइट का पाथ या URL दर्ज करें।",
+        "must_start_with_slash": "पैटर्न / से शुरू होना चाहिए।",
+        "required": "पैटर्न दर्ज करें।",
+        "sitemap_required": "साइटमैप चुनें।",
+        "tag_required": "टैग का नाम दर्ज करें।",
+        "too_long": "यह पैटर्न बहुत लंबा है।",
+        "too_many_urls": "एक नियम में अधिकतम 2,000 URL हो सकते हैं।",
+        "too_many_wildcards": "एक पैटर्न में अधिकतम 16 वाइल्डकार्ड हो सकते हैं।"
+      },
+      "exclude": "बाहर रखें",
+      "excludeAdd": "जोड़ें",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "{pattern} हटाएं",
+      "handNote": "पेजों से मिलान के लिए कोई नियम नहीं है। इस टैग को पेजों में मैन्युअल रूप से जोड़ें।",
+      "keywordHint": "{name} पहले से {count, plural, one {# कीवर्ड} other {# कीवर्ड}} पर है",
+      "pattern": "पैटर्न",
+      "patternHint": "'{slug}' = एक पाथ सेगमेंट। * = कुछ भी।",
+      "preview": "{count, plural, one {# पेज} other {# पेज}} से मेल खाता है",
+      "previewFailed": "प्रीव्यू लोड नहीं हो सका।",
+      "previewMore": "और {count, number} अन्य",
+      "rule": "नियम",
+      "save": "टैग सहेजें",
+      "saveFailed": "टैग सहेजा नहीं जा सका।",
+      "sitemap": "साइटमैप",
+      "sitemapChoose": "साइटमैप चुनें",
+      "sitemapEmpty": "अभी कोई साइटमैप URL ज्ञात नहीं है।",
+      "tag": "टैग",
+      "tagHint": "मौजूदा टैग चुनें या नया टाइप करें।",
+      "tagKeywords": "इन पेजों को टारगेट करने वाले कीवर्ड को भी टैग करें",
+      "titleEdit": "{name} एडिट करें",
+      "titleNew": "नया टैग",
+      "urls": "URL सूची",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "जब किसी स्रोत को किसी पेज का URL मिलता है, तो वह पेज यहां दिखता है। ये स्रोत पेज जोड़ सकते हैं।",
+      "filtered": "इन फ़िल्टर से कोई पेज मेल नहीं खाता।",
+      "title": "अभी कोई पेज नहीं"
+    },
+    "existing": {
+      "allTags": "सभी टैग",
+      "columns": {
+        "existing": "मौजूदा",
+        "existingMetric": "मौजूदा {metric}",
+        "fresh": "नए",
+        "freshMetric": "नए {metric}",
+        "share": "नए पेजों का हिस्सा",
+        "tag": "टैग"
+      },
+      "disabled": "{source} कनेक्ट नहीं है",
+      "disabledConversions": "कन्वर्ज़न का चार्ट देखने के लिए एनालिटिक्स कनेक्ट करें",
+      "emptyBody": "स्नैपशॉट एक तारीख और उस दिन मौजूद URL की सूची होता है। मेट्रिक हर स्रोत के पास ही रहती हैं, इसलिए किसी भी मेट्रिक को स्नैपशॉट के दिन मौजूद पेजों और बाद में जोड़े गए पेजों में बांटा जा सकता है।",
+      "emptyTitle": "अभी कोई पेज स्नैपशॉट नहीं",
+      "metric": {
+        "ai_cites": "AI साइटेशन",
+        "clicks": "क्लिक",
+        "conversions": "कन्वर्ज़न",
+        "option": "{metric} · {source}",
+        "sessions": "सेशन"
+      },
+      "metricLabel": "मेट्रिक",
+      "noSource": "स्नैपशॉट के दिन मौजूद पेजों की तुलना बाद में जोड़े गए पेजों से करने के लिए Search Console, एनालिटिक्स या AI Visibility कनेक्ट करें।",
+      "rolling": "सेशन में 28 दिनों की नवीनतम रोलिंग अवधि का उपयोग होता है, रोज़ाना के कुल आंकड़े का नहीं।",
+      "series": {
+        "existing": "मौजूदा पेज",
+        "fresh": "नए पेज",
+        "removed": "हटाए गए पेज"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "पिछले 28 दिन",
+        "since": "स्नैपशॉट के बाद से"
+      },
+      "spanLabel": "अवधि",
+      "summaryExisting": "मौजूदा पेज {total, number} · {snapshot, plural, one {# पेज} other {# पेजों}} में से {pages, number}",
+      "summaryFresh": "नए पेज {total, number} · स्नैपशॉट के बाद {pages, plural, one {# पेज जोड़ा गया} other {# पेज जोड़े गए}}",
+      "summaryRemoved": "हटाए गए {total, number} · {pages, plural, one {# पेज साइटमैप से बाहर हुआ} other {# पेज साइटमैप से बाहर हुए}}",
+      "tableLabel": "टैग के अनुसार मौजूदा और नए पेज",
+      "title": "स्नैपशॉट के बाद से कुल {metric}"
+    },
+    "filters": {
+      "any": "कोई भी",
+      "clear": "फ़िल्टर साफ़ करें",
+      "index": "इंडेक्स",
+      "label": "फ़िल्टर",
+      "sitemap": "साइटमैप",
+      "source": "स्रोत",
+      "title": "फ़िल्टर",
+      "coverage": "कवरेज स्थिति",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "जांचा नहीं गया",
+        "needs_work": "सुधार चाहिए",
+        "pass": "पास",
+        "poor": "खराब"
+      },
+      "clearCoverage": "कवरेज स्थिति {reason} साफ़ करें"
+    },
+    "indexGroup": {
+      "indexed": "इंडेक्स हुए",
+      "inspection_failed": "निरीक्षण विफल",
+      "not_checked": "जांचे नहीं गए",
+      "not_indexed": "इंडेक्स नहीं हुए"
+    },
+    "columnNotConnected": "{source} कनेक्ट नहीं है",
+    "keywordsLink": "{path} के कीवर्ड",
+    "loadFailed": "पेज सूची लोड नहीं हो सकी।",
+    "missing": "इस पेज के लिए {source} डेटा नहीं है।",
+    "paste": {
+      "added": "{count, plural, one {# जोड़ा गया} other {# जोड़े गए}}",
+      "cancel": "रद्द करें",
+      "description": "हर लाइन में एक URL या पाथ, अधिकतम 500 लाइनें।",
+      "existing": "{count, plural, one {# पहले से सूची में है} other {# पहले से सूची में हैं}}",
+      "label": "URL",
+      "line": "लाइन {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "अस्वीकृत लाइनें",
+      "submit": "पेज जोड़ें",
+      "title": "URL पेस्ट करें"
+    },
+    "plausibleWindow": "Plausible रोलिंग 28 दिनों की अवधि रखता है।",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "यह URL किसी अन्य साइट का है।",
+      "invalid": "इस साइट का URL या पाथ दर्ज करें।",
+      "missingDomain": "इस प्रोजेक्ट में कोई साइट डोमेन नहीं है।",
+      "tooMany": "एक अपडेट में केवल 50,000 URL जोड़े जा सकते हैं।",
+      "tooManyLines": "अधिकतम 500 लाइनें पेस्ट करें।"
+    },
+    "refresh": {
+      "done": "पेज रीफ़्रेश हुए ({count, number})।",
+      "failed": "पेज रीफ़्रेश नहीं हो सके।"
+    },
+    "search": {
+      "label": "पाथ से खोजें",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "सभी",
+      "inSnapshot": "स्नैपशॉट में",
+      "listed": "साइटमैप में",
+      "new": "नए",
+      "notListed": "साइटमैप में नहीं",
+      "removed": "हटाए गए"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# पेज} other {# पेज}}",
+      "bannerRegistry": "इस प्रोजेक्ट में साइटमैप नहीं था, इसलिए स्नैपशॉट में रजिस्ट्री के सभी पेज सूचीबद्ध हैं। मेट्रिक कॉपी नहीं की जातीं। हर स्रोत अपना दैनिक इतिहास खुद रखता है।",
+      "bannerSitemap": "मेट्रिक कॉपी नहीं की जातीं। हर स्रोत अपना दैनिक इतिहास खुद रखता है, इसलिए किसी भी मेट्रिक को इस दिन मौजूद पेजों और बाद में जोड़े गए पेजों में बांटा जा सकता है।",
+      "bannerTitle": "{label} स्नैपशॉट · {date}",
+      "button": "पेज स्नैपशॉट सहेजें",
+      "cancel": "रद्द करें",
+      "confirmBody": "नया स्नैपशॉट तुलना का आधार बन जाएगा। मौजूदा स्नैपशॉट आर्काइव किया जाएगा, हटाया नहीं जाएगा।",
+      "confirmTitle": "नया पेज स्नैपशॉट सहेजें?",
+      "dateLabel": "आधार {date}",
+      "failed": "स्नैपशॉट सहेजा नहीं जा सका।",
+      "openAnnotations": "एनोटेशन में खोलें",
+      "replace": "नया स्नैपशॉट सहेजें",
+      "taken": "पेज स्नैपशॉट सहेजा गया ({count, plural, one {# पेज} other {# पेज}})।",
+      "results": "इस स्नैपशॉट के बाद के नतीजे देखें"
+    },
+    "status": {
+      "gone": "गायब · दिन {day, number}",
+      "in_snapshot": "स्नैपशॉट में",
+      "new": "नया · दिन {day, number}",
+      "redirected": "रीडायरेक्ट · दिन {day, number}",
+      "removed": "हटाया गया · दिन {day, number}"
+    },
+    "sitemapState": {
+      "listed": "सूची में",
+      "notListed": "सूची में नहीं",
+      "notChecked": "साइटमैप जांचा नहीं गया",
+      "notCheckedCell": "जांचा नहीं गया",
+      "notCheckedHint": "प्रोजेक्ट साइटमैप को उसके साइटमैप मॉनिटर द्वारा पढ़े जाने के बाद उपलब्ध होगा।",
+      "lastRead": "अंतिम सफल रीड: {date} UTC",
+      "freshnessHint": "साइटमैप में शामिल होने की स्थिति पिछले 48 घंटों के सफल रीड से तय होती है। साइटमैप रीड के बाद पहली बार दिखे पेज तब तक \"जांचा नहीं गया\" स्थिति में रहते हैं, जब तक हर साइटमैप दोबारा नहीं पढ़ा जाता।",
+      "absenceNotChecked": "साइटमैप में नहीं: जांचा नहीं गया"
+    },
+    "sourceKind": {
+      "ai_citation": "AI साइटेशन",
+      "ai_visibility": "AI Visibility",
+      "analytics": "एनालिटिक्स",
+      "analyticsConversions": "एनालिटिक्स / कन्वर्ज़न",
+      "manual": "मैन्युअल",
+      "page_indexing": "इंडेक्स",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "साइटमैप"
+    },
+    "sourcesLine": {
+      "add": "स्रोत जोड़ें",
+      "connect": "कनेक्ट करें",
+      "hint": "सेशन और कन्वर्ज़न का प्राथमिक स्रोत। बदलने के लिए क्लिक करें।",
+      "label": "कॉलम का स्रोत",
+      "paste": "URL पेस्ट करें",
+      "refresh": "अभी रीफ़्रेश करें",
+      "refreshing": "रीफ़्रेश हो रहा है",
+      "state": {
+        "beta": "बीटा",
+        "connected": "कनेक्टेड",
+        "not_connected": "कनेक्ट नहीं है"
+      }
+    },
+    "tableLabel": "प्रोजेक्ट पेज",
+    "tabs": {
+      "all": "सभी पेज",
+      "byTag": "टैग के अनुसार",
+      "compare": "तुलना",
+      "existingVsNew": "मौजूदा बनाम नए",
+      "navigation": "पेज व्यू"
+    },
+    "tags": {
+      "all": "सभी टैग",
+      "new": "नया टैग"
+    },
+    "export": {
+      "csv": "CSV एक्सपोर्ट करें",
+      "hint": "अधिकतम 5,000 मेल खाती रो और दिखने वाले कॉलम एक्सपोर्ट करें। टैग के बीच स्पेस-पाइप-स्पेस सेपरेटर ( | ) रहता है।",
+      "empty": "एक्सपोर्ट करने के लिए कोई मेल खाता पेज नहीं है।",
+      "tooLarge": "इस व्यू में {count, number} से अधिक पेज हैं। खोज या फ़िल्टर सीमित करें, फिर दोबारा एक्सपोर्ट करें। कोई फ़ाइल डाउनलोड नहीं हुई।",
+      "failed": "पेज एक्सपोर्ट नहीं हो सके। फिर कोशिश करें।"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Naudojimas neprieinamas",
+      "headerUsageUnknown": "Naudojimas nežinomas",
+      "headerCapTooltip": "Atidarykite skyrių „Naudojimas“, kad pamatytumėte tiekėjo limitus ir išsamią informaciją.",
+      "headerNoCap": "Biudžeto nėra · Nustatyti",
+      "headerNoCapAria": "Biudžeto nėra, nustatyti",
+      "headerUsed": "Sunaudota {percent}%",
+      "headerAtLeastUsed": "Sunaudota bent {percent}%",
+      "headerUnderOne": "Sunaudota mažiau nei 1%",
+      "headerAtLeastUnderOne": "Yra minimalus naudojimas",
+      "headerExceeded": "Biudžetas viršytas",
+      "headerUsageAria": "Biudžeto naudojimas: {status}. Peržiūrėti išsamią informaciją",
+      "headerNoLimit": "Nėra limito",
+      "headerWarning": "Biudžeto įspėjimas",
+      "headerDetailsTitle": "Projekto išlaidos",
+      "headerCredits": "Kreditai",
+      "headerOwnKeys": "Jūsų raktai",
+      "headerProject": "Projekto biudžetas",
+      "headerPartialDetail": "Dalies naudojimo duomenys nepatvirtinti.",
+      "headerReviewRequired": "Naudojimą reikia peržiūrėti"
+    },
+    "status": {
+      "unavailable": "Kainos įvertis neprieinamas.",
+      "retry": "Pakartoti",
+      "updating": "Atnaujinamas kainos įvertis..."
+    },
+    "spendInfo": {
+      "aria": "Apie išlaidas tiekėjui",
+      "description": "Jūsų mėnesinis tiekėjo limitas ir dabartinis naudojimas.",
+      "session": "{spent} šioje sesijoje",
+      "details": "Išsami informacija",
+      "setBudget": "Nustatyti biudžetą"
+    }
+  }
+}

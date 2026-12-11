@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Završite postavljanje",
+      "progress": "{settled, number} od {total, number} {total, plural, one {koraka} few {koraka} other {koraka}}"
+    },
+    "steps": {
+      "create_project": "Stvorite svoj projekt",
+      "connect_source": "Povežite izvor podataka",
+      "add_keywords": "Pratite svoje prve ključne riječi",
+      "first_check": "Pokrenite svoju prvu provjeru pozicija",
+      "confirm_competitors": "Potvrdite konkurente"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# dovršena provjera pozicije} few {# dovršene provjere pozicije} other {# dovršenih provjera pozicije}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {i još # konkurent} few {i još # konkurenta} other {i još # konkurenata}}",
+        "keywords": "{count, plural, one {i još # ključna riječ} few {i još # ključne riječi} other {i još # ključnih riječi}}",
+        "sources": "{count, plural, one {i još # izvor podataka} few {i još # izvora podataka} other {i još # izvora podataka}}"
+      }
+    },
+    "cta": {
+      "create_project": "Stvori projekt",
+      "connect_source": "Poveži izvor podataka",
+      "add_keywords": "Dodaj ključne riječi",
+      "run_first_check": "Pokreni prvu provjeru",
+      "run_first_check_now": "Radije pokreni sada"
+    },
+    "state": {
+      "needs_data_source": "Prvo treba izvor podataka",
+      "needs_keywords": "Prvo treba ključne riječi",
+      "needs_first_check": "Trebaju rezultati prve provjere",
+      "running": "U tijeku - provjereno {completed, number} od {total, plural, one {#} few {#} other {#}}",
+      "scheduledToday": "Zakazano - pokreće se danas u {time} ({timezone})",
+      "scheduledTomorrow": "Zakazano - pokreće se sutra u {time} ({timezone})",
+      "scheduledInDays": "Zakazano - pokreće se za {days, number} {days, plural, one {dan} few {dana} other {dana}} u {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Dajte naziv projektu koji želite pratiti. Detalje možete ažurirati kasnije u postavkama projekta.",
+        "done": "Ovo se dogodilo kada ste stvorili projekt: jedna domena, a sve provjere i uvozi ograničeni su na nju. Naziv i domena nalaze se u postavkama projekta."
+      },
+      "add_keywords": {
+        "active": "Upišite ili zalijepite svoje ključne riječi, po jednu po retku. Uklanjamo duplikate prema onome što već pratite.",
+        "done": "Ovo se dogodilo kada ste dodali svoje prve ključne riječi. Svaka ključna riječ ima svoje tržište i uređaj - uredite ih u retku ključne riječi u Rank Trackeru."
+      },
+      "connect_source": {
+        "active": "Search Console donosi besplatne podatke o prometu. Odaberite izvor podataka o pozicijama za provjere u stvarnom vremenu.",
+        "done": "Vaš izvor podataka o pozicijama je postavljen. Pregledajte njegov izvor i postavke potrošnje u odjeljku „Pružatelji”."
+      },
+      "first_check": {
+        "active": "Pokrenite prvu provjeru da biste prikupili pozicije za praćene ključne riječi. Postavke provjere nalaze se u postavkama praćenja projekta.",
+        "done": "Vaša prva dovršena provjera spremila je pozicije i rangirane URL-ove za svoje ciljeve. Nove ključne riječi provjeravaju se ručno dok im se ne dodijeli raspored u odjeljku „Pokretanja → Rasporedi”.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Prijedlozi koriste Vaše dovršene provjere pozicija. Ovaj korak otvara se nakon Vaše prve provjere.",
+      "ready": "Odaberite konkurente za praćenje. To možete promijeniti kasnije u odjeljku „Postavke”.",
+      "skipped": "Preskočeno. Ništa se ne prati kao konkurent, a share of voice ostaje isključen dok ne potvrdite skup.",
+      "confirmed": "Potvrđeno. Vaši odabrani konkurenti sada se prate.",
+      "none": "Još nema prijedloga. Dodajte konkurenta ili to učinite kasnije u odjeljku „Postavke”.",
+      "review": "Pregledaj konkurente",
+      "addOwn": "Dodaj vlastitog",
+      "skip": "Preskoči za sada",
+      "modalAdd": "Dodaj konkurenta",
+      "modalReview": "Pregledaj konkurente",
+      "trackSelected": "Prati odabrane",
+      "trackCount": "Prati {count, number} {count, plural, one {konkurenta} few {konkurenta} other {konkurenata}}",
+      "saving": "Spremanje...",
+      "select": "Odaberite domene koje želite pratiti.",
+      "noneLeft": "Više nema prijedloga. Možete dodati vlastitog konkurenta.",
+      "back": "Natrag",
+      "cancel": "Odustani",
+      "confirmError": "Nije bilo moguće potvrditi svakog odabranog konkurenta. Pokušajte ponovno.",
+      "dismissError": "Konkurenta nije bilo moguće ukloniti.",
+      "skipError": "Postavljanje konkurenata nije bilo moguće preskočiti.",
+      "manual": {
+        "domain": "Domena",
+        "domainError": "Unesite domenu.",
+        "domainInvalid": "Unesite valjanu domenu konkurenta.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Aliasi brenda (neobavezno)",
+        "aliasesPlaceholder": "Nazivi brendova, odvojeni zarezima",
+        "aliasesHelp": "Drugi nazivi brenda za prepoznavanje u citatima, odvojeni zarezima.",
+        "adding": "Dodavanje...",
+        "add": "Dodaj konkurenta",
+        "addError": "Konkurenta nije bilo moguće dodati."
+      },
+      "suggestions": {
+        "suggestedTitle": "Predloženi konkurenti",
+        "suggestedDescription": "Pojavljuju se na najmanje dvije različite nebrandirane ključne riječi.",
+        "otherTitle": "Ostale domene u rezultatima",
+        "otherDescription": "Ovi rezultati sami po sebi ne dokazuju konkurenciju. Dodajte domenu samo ako se natječe s Vašom stranicom.",
+        "evidence": "viđena na {seenOn, number} od {of, plural, one {# ključne riječi} few {# ključne riječi} other {# ključnih riječi}} / najbolja #{bestPosition, number}",
+        "platform": "{coverage} - Platforma ili imenik",
+        "limited": "{coverage} - Ograničeni podaci",
+        "remove": "Ukloni"
+      }
+    },
+    "completion": {
+      "allComplete": "Svi koraci postavljanja dovršeni",
+      "heading": "Što dalje",
+      "acknowledged": "Vaše postavljanje je dovršeno. Ovdje se možete vratiti kad god Vam treba podsjetnik na to kako je projekt povezan.",
+      "helper": "Potvrdite postavljanje kada ste spremni. Vaš projekt zadržava postojeće podatke i postavke.",
+      "finish": "Završi postavljanje",
+      "checklistError": "Dovršite svaki korak postavljanja prije završetka.",
+      "writeError": "Dovršenje postavljanja nije bilo moguće spremiti. Pokušajte ponovno."
+    },
+    "goFurther": {
+      "heading": "Krenite dalje",
+      "ai": {
+        "title": "Povežite AI pomoćnika",
+        "description": "Povežite Claude, ChatGPT ili bilo koji MCP klijent."
+      },
+      "github": {
+        "title": "Označite bisibility zvjezdicom na GitHubu",
+        "description": "Besplatan i otvorenog koda - zvjezdica pomaže."
+      },
+      "team": {
+        "title": "Pozovite članove tima",
+        "description": "Pozovite članove tima i dodijelite im uloge."
+      }
+    },
+    "video": {
+      "aria": "Video vodič",
+      "heading": "Video vodiči",
+      "description": "Svaki se korak otvara sa svojom tekstualnom verzijom. Videoisječci se ovdje pojavljuju kako budu objavljeni."
+    }
+  }
+}

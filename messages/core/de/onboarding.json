@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Du hast die Anmeldung bei Google abgeschlossen, warst dabei aber bei einem anderen bisibility-Konto angemeldet. Melde dich wieder bei dem Konto an, das die Verbindung gestartet hat, und versuch es erneut.",
+        "credentialsDecrypt": "Die Anmeldung bei Google hat geklappt, die gespeicherte Verbindung ließ sich aber nicht abschließen. Entferne den App-Zugriff in deinem Google-Konto und verbinde dich erneut.",
+        "denied": "Google meldet, dass die Verbindung abgelehnt wurde.",
+        "generic": "Die Verbindung mit Google wurde nicht abgeschlossen. Versuche es erneut mit dem Konto, dem die Property gehört.",
+        "noRefreshToken": "Google hat kein Refresh-Token zurückgegeben. Entferne den App-Zugriff und verbinde dich erneut.",
+        "stateExpired": "Der Anmeldevorgang ist abgelaufen oder wurde neu gestartet. Versuche es noch einmal in einem einzigen Tab.",
+        "storeFailed": "Die Anmeldung bei Google hat geklappt, unser Server konnte die Verbindung aber nicht abschließen. Das liegt bei uns - versuch es erneut und sag uns Bescheid, wenn es wieder passiert."
+      },
+      "searchConsoleSync": "Die Synchronisierung mit der Search Console wurde nicht abgeschlossen. Es kann einen Moment dauern, bis die erfassten Daten erscheinen. Du kannst es unter „Anbieter“ erneut versuchen."
+    },
+    "firstCheck": {
+      "back": "Zurück",
+      "connect": "Verbinden",
+      "completion": {
+        "manual": "{keywords, plural, one {# Keyword ist} other {Deine # Keywords sind}} bereit. Es läuft nichts und es kostet nichts, bis du es startest: Prüfe {objectPronoun} jederzeit im <tracker>Rank Tracker</tracker> oder wechsle unter <schedules>Zeitpläne</schedules> zu einem Zeitplan für automatisches Tracking.",
+        "paused": "{keywords, plural, one {# Keyword ist} other {Deine # Keywords sind}} pausiert. Geplante Rank-Checks laufen nicht, bis du das Tracking unter <schedules>Zeitpläne</schedules> fortsetzt. Du kannst {objectPronoun} weiterhin im <tracker>Rank Tracker</tracker> prüfen.",
+        "scheduled": "{keywords, plural, one {# Keyword läuft} other {Deine # Keywords laufen}} automatisch ({frequency}){nextRun, select, none {} other { - nächster Durchlauf {nextRun}}}. Oder prüfe {objectPronoun} jederzeit im <tracker>Rank Tracker</tracker>.",
+        "it": "es",
+        "them": "sie"
+      },
+      "dataSource": "Datenquelle",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Deine ersten Ergebnisse sind bereit.",
+        "manual": "Alles ist bereit. Starte deinen ersten Rank-Check, wann du willst - vorher läuft nichts.",
+        "noKeywords": "Noch keine Keywords hinzugefügt. Gehe zurück und füge Keywords hinzu, oder öffne die App und ergänze sie später.",
+        "noProvider": "Deine Keywords sind bereit. Wähle eine Datenquelle, sobald du Rank-Checks starten willst.",
+        "paused": "Alles ist bereit. Die Rank-Checks sind pausiert, bis du den Zeitplan fortsetzt.",
+        "scheduled": "Dein Zeitplan steht auf {frequency}. Du kannst auch jetzt einen Probe-Check starten."
+      },
+      "errors": {
+        "complete": "Das Onboarding konnte nicht abgeschlossen werden. Versuche es erneut.",
+        "keyword": "Das Probe-Keyword konnte nicht geladen werden. Versuche es erneut.",
+        "preview": "Der Probe-Check konnte nicht gestartet werden. Versuche es erneut.",
+        "previewUnavailable": "Die Vorschau des ersten Checks ist in dieser Version nicht verfügbar.",
+        "retryKeyword": "Keyword erneut laden",
+        "sampleProject": "Beispielprojekte führen keine echten Rank-Checks aus.",
+        "selectKeyword": "Wähle ein Keyword für die Probe-Checks.",
+        "statusUnavailable": "Der Status des Rank-Checks konnte nicht aktualisiert werden. Ein erneuter Versuch läuft automatisch. Du kannst die App öffnen, während der Vorgang abgeschlossen wird.",
+        "timezone": "Die Zeitzone konnte nicht gespeichert werden. Versuche es erneut.",
+        "unavailableKeyword": "Dieses Keyword ist nicht mehr verfügbar. Gehe zurück und wähle ein Keyword.",
+        "waitingForProvider": "Wähle eine Datenquelle, bevor du Rank-Checks startest."
+      },
+      "footer": {
+        "hint": "Optional: jetzt 1 Keyword prüfen. Dein Zeitplan bleibt unverändert.",
+        "openApp": "App öffnen",
+        "queued": "Eingereiht",
+        "run": "Rank-Check starten",
+        "running": "{count, plural, one {# Probe-Check läuft} other {# Probe-Checks laufen}}",
+        "viewDashboard": "Dashboard anzeigen",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Eigener Cron",
+        "daily": "Täglich",
+        "manual": "Manuell",
+        "monthly": "Monatlich",
+        "paused": "Pausiert",
+        "weekly": "Wöchentlich"
+      },
+      "matrix": "1 Keyword · {markets, plural, one {# Markt} other {# Märkte}} · {devices} · {checks, plural, one {# Rank-Check} other {# Rank-Checks}}",
+      "notConnected": "Nicht verbunden",
+      "queue": {
+        "completed": "{checks, plural, one {Der Probe-Check ist abgeschlossen.} other {Die Probe-Checks sind abgeschlossen.}} Füge Keywords einem Zeitplan hinzu, damit die Rank-Checks automatisch laufen.",
+        "completedWithFailures": "{checks, plural, one {Der Probe-Check ist mit einem Problem abgeschlossen.} other {Die Probe-Checks sind mit einem Problem abgeschlossen.}} Du kannst {checks, plural, one {den fehlgeschlagenen Rank-Check} other {die fehlgeschlagenen Rank-Checks}} unten erneut starten.",
+        "initial": "{checks, plural, one {# Rank-Check läuft jetzt einmal, damit du siehst, dass er funktioniert.} other {# Rank-Checks laufen jetzt einmal, damit du siehst, dass sie funktionieren.}} Sonst läuft nichts automatisch.",
+        "manual": "Rank-Checks laufen nur, wenn du sie startest.",
+        "queued": "Die Probe-Checks sind eingereiht. Du kannst das Dashboard öffnen, während der Hintergrunddienst sie startet.",
+        "running": "Die Probe-Checks laufen. Du kannst das Dashboard öffnen, während sie abgeschlossen werden.",
+        "sample": "Beispielprojekte behalten ihren synthetischen Positionsverlauf."
+      },
+      "results": {
+        "checking": "Wird geprüft...",
+        "completed": "{completed, number} von {total, number} {total, plural, one {Rank-Check} other {Rank-Checks}} · erfasste Kosten {cost, number, ::.0000} $",
+        "completedUnavailable": "{completed, number} von {total, number} {total, plural, one {Rank-Check} other {Rank-Checks}} · Erfasste Kosten nicht verfügbar",
+        "completedWithOutcomes": "{completed, number} von {total, number} {total, plural, one {Rank-Check} other {Rank-Checks}} abgeschlossen. Prüfe die Status der übrigen Ergebnisse.",
+        "device": "Gerät {device}",
+        "failed": "{failed, plural, =1 {Der Probe-Check ist fehlgeschlagen. Starte ihn unten erneut.} other {# von {total, number} Rank-Checks sind fehlgeschlagen. Erfolgreiche Ergebnisse bleiben erhalten.}}",
+        "failure": {
+          "budgetExhausted": "Das monatliche Rank-Check-Budget ist erreicht.",
+          "blocked": "Dieser Rank-Check ist blockiert.",
+          "cancelled": "Dieser Rank-Check wurde abgebrochen.",
+          "client": "Der Probe-Check konnte nicht gestartet werden. Versuche es erneut.",
+          "deferred": "Dieser Rank-Check wurde zurückgestellt.",
+          "failed": "Dieser Rank-Check konnte nicht ausgeführt werden. Versuche es in Kürze erneut.",
+          "noProvider": "Wähle eine Datenquelle, bevor du Rank-Checks startest.",
+          "projectReadOnly": "Dieses Projekt ist derzeit schreibgeschützt.",
+          "rateLimited": "Das Anfragelimit des Anbieters ist erreicht. Versuch es in Kürze erneut.",
+          "sampleProject": "Beispielprojekte führen keine echten Rank-Checks aus.",
+          "sendUnconfirmed": "Wir konnten nicht bestätigen, dass dieser Rank-Check gesendet wurde. Er wurde deshalb nicht wiederholt. Führe ihn erneut aus, wenn du ihn brauchst.",
+          "skipped": "Dieser Rank-Check wurde übersprungen.",
+          "unexpected": "Der Rank-Check ist bei uns fehlgeschlagen. Versuche es in Kürze erneut.",
+          "measurementPolicy": "Lege die Messrichtlinie fest, bevor du neue Rank-Checks startest."
+        },
+        "live": "Rank-Checks in Echtzeit sind meist innerhalb einer Minute da.",
+        "notChecked": "Noch nicht geprüft",
+        "notRanked": "Nicht in den Top {depth, number}",
+        "queued": "Eingereiht",
+        "queuedNote": "Eingereihte Rank-Checks starten, wenn der Hintergrunddienst den Durchlauf übernimmt.",
+        "retry": "Fehlgeschlagene wiederholen",
+        "retryNote": "Starte einen Probe-Check für die übrigen Ziele, sobald du so weit bist.",
+        "coverageUnknown": "Abdeckung unbekannt"
+      },
+      "review": {
+        "dataSourceWaiting": "Rank-Checks starten, sobald ein Anbieter verbunden ist.",
+        "bothDevices": "beide Geräte",
+        "devices": "{count, plural, one {# Gerät} other {# Geräte}}",
+        "manual": "Manuell - Rank-Checks laufen, wenn du sie startest",
+        "paused": "Pausiert - keine Rank-Checks geplant",
+        "projectTimezone": "Projektzeitzone",
+        "schedule": "Zeitplan",
+        "searchTimezone": "Stadt oder Region",
+        "tracking": "Tracking",
+        "trackingSummary": "{keywords, plural, one {# Keyword} other {# Keywords}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Erster Check",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Nicht du?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Zählt auch docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} und jede andere Subdomain.",
+        "title": "Alle Subdomains"
+      },
+      "rootAndWww": {
+        "description": "Zählt {domains} über HTTP und HTTPS. Andere Subdomains bleiben getrennt.",
+        "title": "Primäre Domain + www"
+      },
+      "urlPrefix": {
+        "description": "Zählt nur Seiten unter einem bestimmten Pfad, zum Beispiel {example}.",
+        "title": "Nur URL-Präfix"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Anbieterkosten schätzen",
+      "monthlyLine": "{schedule, select, manual {Manuelle Rank-Checks bei Top {depth, number}} paused {Rank-Checks pausiert bei Top {depth, number}} custom {schließt eigenen Cron aus, bei Top {depth, number}} other {≈ {pages, plural, one {# Ergebnisseite/Monat} other {# Ergebnisseiten/Monat}} bei Top {depth, number}}}",
+      "perRun": "Bis zu {pages, plural, one {# Ergebnisseite} other {# Ergebnisseiten}} pro Durchlauf · {markets, plural, one {# Markt} other {# Märkte}}"
+    },
+    "keywords": {
+      "approachingLimit": "nähert sich dem Importlimit von 500 Keywords",
+      "description": "Füge Keywords ein oder importiere Vorschläge aus den verbundenen Datenquellen.",
+      "empty": "Füge mindestens ein Keyword hinzu.",
+      "import": {
+        "added": "{count, plural, one {# Suchanfrage hinzugefügt} other {# Suchanfragen hinzugefügt}}",
+        "choose": "Suchanfragen wählen",
+        "drawer": {
+          "add": "{count, plural, one {# Keyword hinzufügen} other {# Keywords hinzufügen}}",
+          "cancel": "Abbrechen",
+          "clear": "Auswahl aufheben",
+          "clicks": "Klicks",
+          "description": "Aufbereitete Suchanfragen aus Search Console. Wähle aus, welche du tracken willst.",
+          "filterAria": "Vorschläge filtern",
+          "filterPlaceholder": "Suchanfragen filtern",
+          "hidden": "{count, plural, one {# Suchanfrage niedriger Qualität ausgeblendet.} other {# Suchanfragen niedriger Qualität ausgeblendet.}}",
+          "hide": "Ausblenden",
+          "impressions": "Impr.",
+          "inDraft": "Im Entwurf",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# Keyword} other {# Keywords}} = +{checks, plural, one {# Rank-Check} other {# Rank-Checks}}/Mon.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# Keyword} other {# Keywords}} = +{checks, plural, one {# Rank-Check} other {# Rank-Checks}}/Mon. ~ < {minimum, number, ::currency/USD}/Mon.",
+          "monthlyChecksCost": "+{count, plural, one {# Keyword} other {# Keywords}} = +{checks, plural, one {# Rank-Check} other {# Rank-Checks}}/Mon. ~ {cost, number, ::currency/USD}/Mon.",
+          "query": "Suchanfrage",
+          "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+          "selectionCount": "+{count, plural, one {# Keyword} other {# Keywords}}",
+          "selectAll": "Alle auswählen",
+          "show": "Trotzdem anzeigen",
+          "title": "Import aus Search Console",
+          "top": "Top {count, number} nach Klicks",
+          "tracked": "Im Tracking",
+          "use": "{count, plural, one {# Keyword übernehmen} other {# Keywords übernehmen}}"
+        },
+        "empty": "Noch keine Suchanfragen erfasst - bei neuen Properties in der Search Console kann es ein paar Tage dauern.",
+        "expiredAuthorization": "Die Autorisierung bei Google ist abgelaufen.",
+        "import": "Top-Suchanfragen aus Search Console importieren",
+        "importing": "Top-Suchanfragen werden importiert...",
+        "loadError": "Suchanfragen konnten nicht geladen werden. Versuche es erneut.",
+        "noSource": "Keine Analytics-Quelle verbunden.",
+        "rateLimited": "Search Console ist ausgelastet. Versuch es in Kürze erneut.",
+        "reconnect": "Google-Konto erneut verbinden"
+      },
+      "limit": "Füge bis zu {maximum, plural, one {# Keyword} other {# Keywords}} pro Import hinzu.",
+      "marketRequired": "Füge mindestens einen Markt hinzu, um fortzufahren.",
+      "ranked": {
+        "added": "{count, plural, one {# Keyword hinzugefügt} other {# Keywords hinzugefügt}}",
+        "add": "{count, plural, one {# Keyword hinzufügen} other {# Keywords hinzufügen}}",
+        "alreadyTracked": "Bereits im Tracking",
+        "aboutPage": "(etwa {cost, number, ::currency/USD}/Seite)",
+        "budgetExhausted": "Das monatliche Rank-Check-Budget ist erreicht.",
+        "cancel": "Abbrechen",
+        "choose": "Keywords wählen",
+        "clear": "Auswahl aufheben",
+        "connection": "Verbindung",
+        "connectionLabel": "DataForSEO-Verbindung",
+        "description": "Nutzt dein DataForSEO-Konto. Zwischengespeicherte Ergebnisse lassen sich bis zum Ablauf kostenlos wieder öffnen.",
+        "drawerDescription": "Keywords, für die deine Website bereits rankt, sortiert nach geschätztem Traffic.",
+        "drawerTitle": "Import aus DataForSEO",
+        "estimatedTraffic": "Gesch. Traffic",
+        "import": "Aus DataForSEO importieren",
+        "importFor": "Keywords importieren, für die {domain} rankt",
+        "inDraft": "Im Entwurf",
+        "keyword": "Keyword",
+        "load": "Nächste 100 laden",
+        "lookupFailed": "Die Abfrage der rankenden Keywords ist fehlgeschlagen. Versuche es erneut.",
+        "needsReauth": "Die Autorisierung bei DataForSEO ist abgelaufen.",
+        "noDomain": "Hinterlege eine gültige Projekt-Domain, bevor du rankende Keywords abfragst.",
+        "noSource": "Keine passende DataForSEO-Verbindung verfügbar.",
+        "position": "Position",
+        "rateLimited": "Das Anfragelimit des Anbieters ist erreicht. Versuch es in Kürze erneut.",
+        "raiseBudget": "Budget erhöhen",
+        "reconnect": "DataForSEO erneut verbinden",
+        "remaining": "{selected, number} von {available, number} ausgewählt",
+        "select": "{keyword} auswählen",
+        "selectAll": "Alle auswählen",
+        "selectKeyword": "Keyword auswählen",
+        "spent": "In dieser Sitzung ausgegeben: {cost, number, ::currency/USD}{cached, select, yes {. Seite {page, number} zwischengespeichert.} other {}}",
+        "table": "Vorschläge für rankende Keywords",
+        "top": "Top 3 nach Traffic",
+        "tracked": "Bereits im Tracking",
+        "unsupportedLocation": "Die Abfrage rankender Keywords ist für diesen Standort bei DataForSEO nicht verfügbar.",
+        "use": "{count, plural, one {# Keyword übernehmen} other {# Keywords übernehmen}}",
+        "variants": "+{count, plural, one {# Variante} other {# Varianten}}",
+        "volume": "Suchvolumen"
+      },
+      "placeholder": "Ein Keyword pro Zeile",
+      "saveError": "Die Keywords konnten nicht gespeichert werden. Versuche es erneut.",
+      "summary": "{keywords, plural, one {# Keyword} other {# verschiedene Keywords}}{duplicates, plural, =0 {} one { · # doppelte Zeile ignoriert} other { · # doppelte Zeilen ignoriert}}",
+      "tooLong": "{count, plural, one {# Zeile überschreitet} other {# Zeilen überschreiten}} das Limit von {maximum, plural, one {# Zeichen} other {# Zeichen}} pro Keyword.",
+      "skip": "Keywords überspringen und ersten Check öffnen",
+      "skipLabel": "Vorerst überspringen",
+      "title": "Keywords",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Abmelden",
+    "navigation": {
+      "back": "Zurück",
+      "continue": "Weiter",
+      "savingKeywords": "Keywords werden gespeichert...",
+      "viewDashboard": "Dashboard anzeigen"
+    },
+    "metadata": {
+      "description": "Richte ein bisibility-Projekt ein.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Markt hinzufügen",
+      "another": "Weiterer Markt",
+      "drawer": {
+        "active": "{market} ist bereits aktiv.",
+        "allLanguages": "Alle Sprachen",
+        "archived": "{market} wurde archiviert. Stelle ihn unter „Märkte“ wieder her, bevor du ihn nutzt.",
+        "cancel": "Abbrechen",
+        "country": "Land",
+        "create": "Markt erstellen",
+        "createFailed": "Der Markt konnte nicht erstellt werden.",
+        "customName": "Eigener Name (optional)",
+        "description": "Ein Standort und eine Sprache, die du zusammen trackst.",
+        "language": "Sprache",
+        "location": "Standort",
+        "locationHint": "Standardmäßig ist das ganze Land ausgewählt. Suche nach einer Stadt oder Region, um stattdessen gezielt lokal zu tracken.",
+        "marketDefinition": "Marktdefinition",
+        "marketName": "Marktname",
+        "newMarket": "Neuer Markt",
+        "newSchedule": "Neuer Zeitplan",
+        "noLocationResults": "Keine passende Region oder Stadt. Versuch einen anderen Namen oder wähle das ganze Land.",
+        "searchAllLanguages": "Alle Sprachen durchsuchen",
+        "searchLocations": "Regionen und Städte suchen",
+        "searchingLocations": "Regionen und Städte werden gesucht...",
+        "suggested": "Vorgeschlagen",
+        "backToMarket": "Zurück zum Markt"
+      },
+      "errors": {
+        "createProjectFirst": "Erstelle das Projekt, bevor du Märkte hinzufügst."
+      },
+      "maximum": "Maximum erreicht: {count, plural, one {# Markt} other {# Märkte}} ausgewählt.",
+      "remove": "{market} / {language} entfernen",
+      "title": "Märkte"
+    },
+    "page": {
+      "description": "Ein paar kurze Schritte, um deine Website zu tracken.",
+      "title": "Projekt einrichten",
+      "backToProjects": "Zurück zu den Projekten"
+    },
+    "projectOptions": {
+      "importError": "Der Projektimport konnte nicht geöffnet werden.",
+      "openingImport": "Import wird geöffnet...",
+      "restoreProject": "Projekt wiederherstellen",
+      "restoreProjectTooltip": "Importiere ein Projektpaket aus einer anderen bisibility-Instanz. Wir legen ein lokales Projekt an und stellen seine Daten wieder her. Zugangsdaten der Anbieter und API-Schlüssel sind nicht enthalten.",
+      "sampleProject": "Beispielprojekt laden",
+      "sampleHelp": "Lädt ein temporäres Beispielprojekt und überspringt den Rest der Einrichtung.",
+      "moreOptions": "Mehr"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "Affiliate-Link",
+        "balance": "Guthaben: {balance, number}",
+        "dataforseo": {
+          "capability": "Liefert auch Daten für Keyword-Recherche und Keyword-Schwierigkeit.",
+          "costCaption": "Zahlung pro Check, von ~0,004 $ bis ~0,008 $",
+          "costDetail": "Abrechnung in USD bei der eingestellten Tiefe: etwa 0,004 $ bis 0,008 $ bei Top 10 und etwa 0,022 $ bis 0,044 $ bei Top 100. Wirkt das Ergebnis eines Rank-Checks verändert, wird es erneut abgerufen. In den Projekteinstellungen kannst du wiederhergestellte Ergebnisse deaktivieren. Dann fällt eine Seite pro Rank-Check an. Neue Konten erhalten 1 $ Testguthaben. Aufladungen sind einmalige Zahlungen ab 50 $.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "API-Zugangsdaten holen",
+        "group": "SERP-Anbieter",
+        "label": "Anbieter wählen",
+        "notice": "Verbindungen werden pro Anbieter gespeichert - ein Wechsel trennt sie nicht.",
+        "serpapi": {
+          "capability": "Nur Rank-Checks.",
+          "costCaption": "Tarifbasiert - monatliches Suchkontingent, 250 Suchen/Mon. kostenlos",
+          "costDetail": "Tarife enthalten monatliche Suchen. Der kostenlose Tarif umfasst 250 Suchen. Ein Top-N-Check verbraucht höchstens eine Suche pro 10 Ergebnisse, oft weniger, wenn früh ein Treffer gefunden wird.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Verbunden",
+          "dirty": "Ungespeicherte Änderungen",
+          "failed": "Test fehlgeschlagen",
+          "idle": "Nicht verbunden",
+          "tested": "Verifiziert"
+        },
+        "tooltip": "Aktuelle Positionen kommen von einem unterstützten Datenanbieter. Unter „Anbieter“ legst du fest, wie du ihn nutzt. Du kannst zuerst Keywords hinzufügen und die Quelle später wählen."
+      },
+      "credentials": {
+        "connected": "{provider} verbunden",
+        "fields": {
+          "apiKey": "API-Schlüssel",
+          "apiLogin": "API-Login",
+          "apiPassword": "API-Passwort",
+          "apiPasswordDescription": "Nutze das API-Passwort, nicht das Passwort deines Kontos.",
+          "apiPasswordPlaceholder": "API-Passwort",
+          "apiKeyPlaceholder": "Dein privater API-Schlüssel",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Gespeichert und verschlüsselt. Leer lassen, um den aktuellen Wert zu behalten, oder einen neuen eingeben, um ihn zu ersetzen.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Lass die Zugangsdaten leer, um die gespeicherte Verbindung zu behalten.",
+        "save": "Verbindung speichern",
+        "saveHint": "Zugangsdaten testen und speichern.",
+        "test": "Verbindung testen",
+        "failed": "Der Verbindungstest ist fehlgeschlagen. Prüfe die Zugangsdaten und versuch es erneut.",
+        "title": "API-Zugangsdaten",
+        "verified": "{provider} verifiziert"
+      },
+      "errors": {
+        "costPrecision": "Gib höchstens 4 Nachkommastellen an.",
+        "credentialTooLong": "Zugangsdaten dürfen höchstens {maximum, plural, one {# Zeichen} other {# Zeichen}} lang sein.",
+        "loginRequired": "Gib dein API-Login ein.",
+        "save": "Die Verbindung zum Anbieter konnte nicht gespeichert werden. Versuche es erneut.",
+        "saveBeforeContinue": "Speichere einen Anbieter, bevor du fortfährst.",
+        "secretRequired": "Gib dein API-Passwort ein.",
+        "test": "Die Verbindung zum Anbieter konnte nicht getestet werden. Versuche es erneut.",
+        "testBeforeConnect": "Teste {provider}, bevor du die Verbindung herstellst."
+      },
+      "modal": {
+        "cancel": "Abbrechen",
+        "save": "Verbindung speichern",
+        "title": "Anbieter verbinden"
+      },
+      "searchConsole": {
+        "label": "Search Console · optional",
+        "tooltip": "Search Console zeigt die Suchanfragen, für die deine Website bereits rankt. Der Import für Keyword-Vorschläge ist kostenlos. Positionen kann Search Console nicht prüfen."
+      },
+      "title": "Rank-Daten",
+      "skip": "Anbieterverbindung überspringen und Keywords pausiert hinzufügen",
+      "skipLabel": "Vorerst überspringen",
+      "video": {
+        "dataforseo": {
+          "description": "Lege ein Konto an, finde die API-Zugangsdaten und bestätige das Konto.",
+          "title": "DataForSEO-Konto einrichten"
+        },
+        "serpapi": {
+          "description": "Lege ein Konto an und finde den API-Schlüssel.",
+          "title": "SerpApi-Konto einrichten"
+        },
+        "watch": "Einrichtungsanleitung ansehen"
+      },
+      "description": "Wähle die Quelle für deine Rank-Checks. Das kannst du später unter „Anbieter“ ändern."
+    },
+    "residency": {
+      "message": "Deine Daten werden in {region} gespeichert und verarbeitet."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Property wechseln",
+        "connect": "Verbinden",
+        "connecting": "Wird verbunden...",
+        "loading": "Properties werden geladen...",
+        "otherAccount": "Anderes Konto verwenden",
+        "select": "Property auswählen",
+        "useSelected": "Ausgewählte Property verwenden"
+      },
+      "description": "Kostenlos - importiere echte Suchanfragen, Klicks und Impressionen. Kein API-Schlüssel nötig.",
+      "drawer": {
+        "description": "Wähle eine Property aus deinem verbundenen Google-Konto.",
+        "noProperties": "Dieses Konto hat keine verifizierten Properties in Search Console. Verifiziere eine oder verbinde ein anderes Google-Konto.",
+        "property": "Search-Console-Property",
+        "title": "Search-Console-Property auswählen"
+      },
+      "errors": {
+        "connectionFailed": "Die Verbindung mit Search Console ist fehlgeschlagen.",
+        "propertiesLoad": "Die Properties konnten nicht geladen werden. Versuche es erneut oder verbinde das Konto neu.",
+        "reconnect": "Verbinde das Google-Konto erneut, um die Property zu wechseln.",
+        "selectionUnavailable": "Die Auswahl der Property ist nicht verfügbar."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "nach, wie du sie anlegst.",
+        "before": "Search Console OAuth ist auf dieser Instanz nicht eingerichtet. Setze",
+        "guide": "Einrichtungsanleitung",
+        "guideBefore": "Sieh in der",
+        "message": "Search Console OAuth ist auf dieser Instanz nicht eingerichtet. Setze <clientId>GOOGLE_CLIENT_ID</clientId> und <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Sieh in der <guide>Einrichtungsanleitung</guide> nach, wie du sie anlegst."
+      },
+      "status": {
+        "connected": "Verbunden",
+        "ready": "Bereit zum Verbinden"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Starten und Dashboard öffnen",
+        "title": "Erster Check"
+      },
+      "keywords": {
+        "description": "Keywords und Tracking-Vorgaben",
+        "title": "Keywords"
+      },
+      "provider": {
+        "description": "Rank-Checks und Such-Insights",
+        "title": "Rank-Daten"
+      },
+      "website": {
+        "description": "Name und Domain",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Domain bestätigen",
+        "description": "Optional - kostenlosen Check freischalten"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, abgeschlossen",
+      "steps": "Onboarding-Schritte",
+      "progress": "Onboarding-Fortschritt",
+      "stepCount": "Schritt {currentStep, number} von {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Einrichtung",
+      "watchProviderSetup": "Einrichtung des Anbieters ansehen",
+      "watchSetup": "Einrichtungsvideo ansehen"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, Mobil",
+      "depth": "SERP-Tiefe",
+      "depthHelp": "Prüft die ersten {depth, number} Ergebnisse. Positionen darunter werden als nicht gefunden gemeldet und lösen keine Alerts aus. {visibilityDepth, plural, =0 {} other {Wähle Top # oder tiefer, damit die Sichtbarkeit aktualisiert wird.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Gilt für diese Keywords. Jedes Keyword kannst du später ändern.",
+      "devices": "Geräte",
+      "frequency": "Häufigkeit",
+      "moreChecks": "Mehr Standorte oder Geräte erzeugen mehr Rank-Checks beim Anbieter.",
+      "title": "Tracking-Vorgaben",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Website wird geprüft...",
+      "description": "Gib die Website ein, die du tracken willst.",
+      "errors": {
+        "projectLimit": "Dieses Konto ist auf {limit, plural, one {# Projekt} other {# Projekte}} begrenzt. Lösche ein Projekt, bevor du ein weiteres anlegst.",
+        "invalid": "Gib eine Website wie example.com ein.",
+        "required": "Gib deine Website ein.",
+        "tooLong": "Gib eine kürzere Website-URL ein.",
+        "updateUnavailable": "Änderungen an der Website sind nicht verfügbar. Versuche es erneut."
+      },
+      "label": "Deine Website",
+      "matchingHint": "www und jede Subdomain deiner Domain werden mitgezählt - die Zuordnung ist derzeit fest vorgegeben, eine Steuerung pro Bereich ist geplant.",
+      "placeholder": "https://example.com",
+      "projectName": "Projektname: {name}",
+      "projectNameFallback": "Wir verwenden die Website als Projektnamen.",
+      "saving": "Projekt wird gespeichert...",
+      "trackingStarted": "Tracking für {domain} seit {date}",
+      "trackingStartedDescription": "Für diese Website gibt es Rank-Checks. Um eine andere Website zu tracken, lege ein neues Projekt an.",
+      "title": "Website",
+      "freeCheckHint": "Bestätige im nächsten Schritt die Domain-Inhaberschaft, um 1 kostenlosen Check für bis zu 25 Keywords (0 USD) freizuschalten."
+    },
+    "verifyDomain": {
+      "title": "Domain-Inhaberschaft bestätigen",
+      "optionalBadge": "Optional",
+      "description": "Bestätige, dass dir diese Website gehört, um 1 kostenlosen Ranking-Check für bis zu 25 Keywords (0 USD, Seite 1) freizuschalten. Du kannst dies auch später in den Projekteinstellungen tun.",
+      "verifiedBanner": "Domain bestätigt - dein kostenloser Check für bis zu 25 Keywords (0 USD) ist freigeschaltet. Fahre fort, um Keywords hinzuzufügen.",
+      "gscTitle": "Am schnellsten: Google Search Console",
+      "gscDescription": "1-Klick-Bestätigung, wenn dein Google-Konto diese Property bereits verwaltet, plus Top-Suchanfragen im nächsten Schritt.",
+      "dnsTitle": "Oder per DNS-TXT-Eintrag bestätigen",
+      "dnsDescription": "Füge bei deinem DNS-Anbieter einen TXT-Eintrag hinzu und prüfe hier die Bestätigung.",
+      "haveOwnKey": "Du hast einen eigenen SERP-API-Key?",
+      "connectOwnKey": "API-Key verbinden",
+      "skipForNow": "Vorerst überspringen",
+      "backToVerifyPrompt": "Lieber zuerst den kostenlosen Check für bis zu 25 Keywords (0 USD) nutzen?",
+      "backToVerify": "Stattdessen Domain bestätigen",
+      "freeCheckBadge": "1 kostenloser Check · bis zu 25 Keywords · 0 USD",
+      "gscBadge": "Am schnellsten",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Projekt erstellen",
+      "description": "Gib deine Website-URL ein — alles Weitere kannst du später in der App einrichten.",
+      "submit": "Projekt erstellen",
+      "freeCheckNote": "Bestätige nach dem Erstellen deine Domain unter Erste Schritte, um 1 kostenlosen Check für bis zu 25 Keywords (0 USD) freizuschalten."
+    }
+  }
+}

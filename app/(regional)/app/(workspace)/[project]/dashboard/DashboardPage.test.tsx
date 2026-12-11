@@ -56,6 +56,7 @@ describe("DashboardPage translation boundary", () => {
     expect(mocks.resolveRegionalDocumentLocale).toHaveBeenCalledOnce();
     expect(mocks.loadCoreMessages).toHaveBeenCalledWith("en", [
       "shared",
+      "shell",
       "projectDashboard",
       "projectUsageCosts",
     ]);

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { identifyProjectCacheKey } from "./key";
+import { identifyProjectCacheKey, lookupCacheScope } from "./key";
 
 const hash = "a".repeat(64);
 it.each([
@@ -58,4 +58,27 @@ it("rejects engine cache keys for other research kinds", () => {
   expect(
     identifyProjectCacheKey(`ai:v3-engines:projectA:c:ai_visibility:${hash}`, "projectA"),
   ).toBeNull();
+});
+
+it("resolves Postgres lookupCacheScope for project, catalog, and global cache keys", () => {
+  expect(lookupCacheScope(`kr:v2:projectA:c:seed:Poland:pl:related:100:0`)).toEqual({
+    projectId: "projectA",
+    module: "keyword_research",
+  });
+  expect(lookupCacheScope("ai-catalog:v1:projectA:conn_1:hash")).toEqual({
+    projectId: "projectA",
+    module: "ai_catalog",
+  });
+  expect(lookupCacheScope(`ai:prompt-research-v2:${hash}`)).toEqual({
+    projectId: null,
+    module: "prompt_research_shared",
+  });
+  expect(lookupCacheScope("provider-availability:v1:conn_1:2026-10-01")).toEqual({
+    projectId: null,
+    module: "provider_availability",
+  });
+  expect(lookupCacheScope("unknown:key")).toEqual({
+    projectId: null,
+    module: null,
+  });
 });

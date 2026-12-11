@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Salvează",
+      "saved": "Salvat"
+    },
+    "mobileSectionLabel": "Secțiune de setări",
+    "navigationLabel": "Secțiuni de setări",
+    "search": {
+      "empty": "Nicio setare găsită. Încearcă fus orar, cheie API sau buget.",
+      "label": "Caută în setări",
+      "placeholder": "Caută în setări...",
+      "results": "{count, plural, one {# setare găsită} few {# setări găsite} other {# de setări găsite}}",
+      "resultsLabel": "Setări corespunzătoare",
+      "sections": {
+        "providerConnections": "Furnizori / Conexiuni",
+        "providerUsage": "Furnizori / Utilizare"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "Chei API",
+          "keywords": "cheie api token acces date de autentificare"
+        },
+        "applicationPlan": {
+          "label": "Plan de aplicație",
+          "keywords": "facturare preț abonament cloud self hosted"
+        },
+        "checkFrequency": {
+          "label": "Frecvența verificărilor",
+          "keywords": "programare manual zilnic săptămânal lunar cron automat"
+        },
+        "competitors": {
+          "label": "Competitori și aliasuri de brand",
+          "keywords": "competiție mențiuni citate"
+        },
+        "defaultDevice": {
+          "label": "Dispozitiv implicit",
+          "keywords": "mobil desktop"
+        },
+        "defaultLocation": {
+          "label": "Locație implicită",
+          "keywords": "țară oraș piață regiune limbă"
+        },
+        "defaultSerpDepth": {
+          "label": "Adâncime SERP implicită",
+          "keywords": "top 10 20 50 100 poziții verificare rezultate"
+        },
+        "deployWebhooks": {
+          "label": "Webhook-uri de deploy",
+          "keywords": "endpoint secret deploy hook"
+        },
+        "domainMatching": {
+          "label": "Potrivire domeniu",
+          "keywords": "subdomeniu exact rădăcină url scop"
+        },
+        "experimentalFeatures": {
+          "label": "Funcții experimentale",
+          "keywords": "module previzualizare beta alpha funcții"
+        },
+        "members": {
+          "label": "Membri și invitații",
+          "keywords": "utilizatori invitație rol acces permisiuni"
+        },
+        "notificationChannels": {
+          "label": "Canale de notificări",
+          "keywords": "email slack webhook alerte rezumat"
+        },
+        "projectManagement": {
+          "label": "Administrare proiect",
+          "keywords": "backup export migrare self host șterge proiect audit istoric"
+        },
+        "projectName": {
+          "label": "Numele proiectului",
+          "keywords": "redenumire proiect spațiu de lucru"
+        },
+        "providerBudgets": {
+          "label": "Bugete și utilizare furnizori",
+          "keywords": "alocare cheltuială cheltuieli cost sold cotă credite căutări limită"
+        },
+        "providerConnections": {
+          "label": "Conexiuni furnizori",
+          "keywords": "conectare deconectare date de autentificare dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Fus orar pentru programări",
+          "keywords": "fus orar ceas utc"
+        },
+        "searchDataSync": {
+          "label": "Sincronizare date de căutare",
+          "keywords": "gsc retenție luni import pauză ritm"
+        },
+        "stopOnMatch": {
+          "label": "Oprește verificările la prima potrivire",
+          "keywords": "domeniu prim rezultat adâncime cost"
+        },
+        "tagsAndSegments": {
+          "label": "Etichete",
+          "keywords": "organizare pagini cuvinte-cheie etichete reguli combinare segmente"
+        },
+        "conversions": {
+          "label": "Conversii",
+          "keywords": "conversie obiectiv principal sursă evenimente cheie venituri"
+        },
+        "urlInspectionLimit": {
+          "label": "Limită de inspecție URL",
+          "keywords": "cotă zilnică indexare google search console"
+        },
+        "websiteDomain": {
+          "label": "Domeniul site-ului",
+          "keywords": "site url schimbare domeniu"
+        },
+        "projectContext": {
+          "label": "Context de proiect",
+          "keywords": "business audiență produse obiective agenți context"
+        },
+        "businessLocations": {
+          "label": "Locațiile afacerii",
+          "keywords": "business filială locație cid place id local subiect"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Avansat",
+      "billing": "Facturare",
+      "usage": "Utilizare",
+      "competitors": "Competitori",
+      "dataSources": "Surse de date",
+      "conversions": "Conversii",
+      "developers": "Dezvoltatori",
+      "experimental": "Experimental",
+      "general": "General",
+      "tags": "Etichete",
+      "notifications": "Notificări",
+      "team": "Echipă",
+      "tracking": "Monitorizare",
+      "context": "Context de proiect",
+      "businessLocations": "Locații de afacere"
+    },
+    "groups": {
+      "project": "Proiect",
+      "measurement": "Măsurători",
+      "team": "Echipă și facturare",
+      "administration": "Administrare"
+    }
+  }
+}

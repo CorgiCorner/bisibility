@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Preferências de e-mail"
+    },
+    "page": {
+      "back": "Voltar ao bisibility",
+      "docsLink": "Ainda com dúvida? Leia a documentação",
+      "invalidDescription": "Não foi possível verificar o link. Responda ao e-mail e atualizaremos a preferência para você.",
+      "invalidTitle": "Este link de descadastro é inválido",
+      "kicker": "PREFERÊNCIAS DE E-MAIL",
+      "successDescription": "Não enviaremos e-mails de acompanhamento de boas-vindas nem outros e-mails de marketing. Mensagens da conta e do serviço continuam sendo enviadas.",
+      "successTitle": "Inscrição cancelada",
+      "validDescription": "Você deixará de receber os acompanhamentos do fundador e outros e-mails de marketing. Mensagens da conta e do serviço continuarão chegando.",
+      "validTitle": "Deixar de receber e-mails do fundador?",
+      "notificationTitle": "Deixar de receber estes e-mails do projeto?",
+      "notificationDescription": "Você deixará de receber este tipo de e-mail deste projeto. As outras preferências de e-mail permanecem iguais.",
+      "notificationSuccess": "Você não receberá mais este tipo de e-mail deste projeto."
+    },
+    "button": {
+      "error": "Não foi possível atualizar sua preferência. Tente novamente.",
+      "idle": "Descadastrar",
+      "pending": "Atualizando..."
+    }
+  }
+}

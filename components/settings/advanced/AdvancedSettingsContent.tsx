@@ -8,6 +8,7 @@ import {
   type BackupExportAction,
   BackupExportCard,
 } from "@/components/settings/advanced/BackupExportCard";
+import { DataCacheSettings } from "@/components/settings/advanced/DataCacheSettings";
 import {
   type DeleteProjectAction,
   DeleteProjectCard,
@@ -17,6 +18,7 @@ import {
   type ProjectMigrationAction,
   SelfHostMigrationCard,
 } from "@/components/settings/advanced/SelfHostMigrationCard";
+import type { DataCachePage } from "@/lib/project-data-cache/schema";
 import type { AuditEntry } from "@/lib/queries/audit";
 
 type AdvancedProject = {
@@ -41,8 +43,10 @@ export type AdvancedSettingsContentProps = {
   actions: AdvancedSettingsActions;
   auditEntries: readonly AuditEntry[] | null;
   canDeleteProject: boolean;
+  canEditDataCache?: boolean;
   canManageMigration: boolean;
   canRestoreAlteredResults?: boolean;
+  dataCache?: { ttlSeconds: number | null; page: DataCachePage } | null;
   updateAlteredResults?: UpdateAlteredResults;
   defaultMigrationTargetOrigin?: string;
   deployment: "cloud" | "self-host";
@@ -53,8 +57,10 @@ export function AdvancedSettingsContent({
   actions,
   auditEntries,
   canDeleteProject,
+  canEditDataCache = false,
   canManageMigration,
   canRestoreAlteredResults = false,
+  dataCache,
   updateAlteredResults,
   defaultMigrationTargetOrigin = "",
   deployment,
@@ -68,6 +74,13 @@ export function AdvancedSettingsContent({
         restoreAlteredSerpResults={project.restoreAlteredSerpResults !== false}
         updateAlteredResults={updateAlteredResults}
       />
+      {dataCache !== undefined ? (
+        <DataCacheSettings
+          canEdit={canEditDataCache}
+          initial={dataCache}
+          projectId={project.projectId}
+        />
+      ) : null}
       {auditEntries ? (
         <RecentAuditCard entries={auditEntries} projectId={project.projectId} />
       ) : null}

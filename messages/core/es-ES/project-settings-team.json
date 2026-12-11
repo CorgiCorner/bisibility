@@ -23,10 +23,10 @@
     },
     "memberActions": {
       "actionsFor": "Acciones para {name}",
-      "auditExplanation": "«Lector / auditoría» es un rol de auditoría gestionado y no se puede representar como un rol asignable normal.",
+      "auditExplanation": "«Lector / auditoría» es un rol de auditoría gestionado y no se puede mostrar como un rol asignable normal.",
       "changeRole": "Cambiar el rol",
       "transferOwnership": "Transferir la propiedad",
-      "removeFromProject": "Quitar del proyecto",
+      "removeFromProject": "Eliminar del proyecto",
       "backToActions": "Volver a las acciones"
     },
     "invite": {
@@ -73,7 +73,7 @@
       "delete": "Eliminar palabras clave, alertas y competidores",
       "keys": "Crear y revocar claves de API y webhooks",
       "manage": "Invitar y gestionar miembros",
-      "audit": "Leer el registro de auditoría",
+      "audit": "Consultar el registro de auditoría",
       "billing": "Facturación",
       "ownership": "Transferir la propiedad, eliminar el proyecto",
       "permission": "{role}: {capability}: {allowed, select, true {permitido} other {no permitido}}",

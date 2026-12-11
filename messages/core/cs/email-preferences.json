@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Předvolby e-mailu"
+    },
+    "page": {
+      "back": "Zpět do bisibility",
+      "docsLink": "Pořád to nejde? Přečtěte si dokumentaci",
+      "invalidDescription": "Odkaz se nepodařilo ověřit. Odpovězte na e-mail a předvolbu za vás upravíme.",
+      "invalidTitle": "Tento odkaz pro odhlášení je neplatný",
+      "kicker": "PŘEDVOLBY E-MAILU",
+      "successDescription": "Nebudeme vám posílat navazující uvítací zprávy ani jiné marketingové e-maily. Zprávy k účtu a o provozu služby se nemění.",
+      "successTitle": "Jste odhlášeni",
+      "validDescription": "Přestanete dostávat zprávy od zakladatele a další marketingové e-maily. Zprávy k účtu a o provozu služby budou dál chodit.",
+      "validTitle": "Vypnout zprávy od zakladatele?",
+      "notificationTitle": "Vypnout tyto projektové e-maily?",
+      "notificationDescription": "Tento typ e-mailu k tomuto projektu přestanete dostávat. Ostatní předvolby e-mailu zůstanou stejné.",
+      "notificationSuccess": "Tento typ e-mailu k tomuto projektu už dostávat nebudete."
+    },
+    "button": {
+      "error": "Předvolbu se nepodařilo aktualizovat. Zkuste to znovu.",
+      "idle": "Odhlásit odběr",
+      "pending": "Aktualizace..."
+    }
+  }
+}

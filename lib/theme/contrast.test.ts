@@ -515,7 +515,7 @@ describe("theme contrast contract", () => {
     expect(colorSchemes.dark["code-bg"]).toBe(colorSchemes.dark["bg-inset"]);
     expect(colorSchemes.light["code-bg"]).toBe("#1A1A1A");
     const css = readFileSync("app/styles/theme-tokens.css", "utf8");
-    expect(css).toContain("--code-bg: #1c1c1c;");
+    expect(css).toContain("--code-bg: #0e0e0e;");
     expect(css).toContain("--code-bg: #1a1a1a;");
     for (const scheme of ["light", "dark"] as const) {
       for (const foreground of ["code-fg", "code-faint", "blue"] as const) {

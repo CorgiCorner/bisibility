@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "초대 수락",
+    "alreadyUsed": "이미 사용된 초대예요",
+    "alreadyUsedBody": "이 초대는 이미 수락되었거나 새 초대로 대체되었어요.",
+    "expires": "만료",
+    "expired": "만료된 초대예요",
+    "expiredBody": "프로젝트 관리자에게 새 초대를 요청하세요.",
+    "goToSignIn": "로그인으로 이동",
+    "invalid": "초대를 찾을 수 없어요",
+    "invalidBody": "링크를 확인하거나 보낸 사람에게 초대를 다시 보내 달라고 요청하세요.",
+    "invitedEmail": "초대된 이메일",
+    "join": "{project} 프로젝트 참여하기",
+    "metadataDescription": "bisibility 프로젝트 초대를 수락하세요.",
+    "mismatchedAccount": "현재 {current} 계정으로 로그인되어 있어요. 이 초대를 수락하려면 {invited} 계정으로 로그인하세요.",
+    "oneTimeCodeSent": "<address>{email}</address> 주소로 일회용 코드를 보냈어요.",
+    "role": "역할",
+    "roles": {
+      "admin": "관리자",
+      "member": "편집자",
+      "viewer": "뷰어"
+    },
+    "sendSignInCode": "로그인 코드 보내기",
+    "signInCode": "로그인 코드",
+    "signOut": "로그아웃",
+    "teamInvite": "팀 초대",
+    "validEmail": "올바른 이메일 주소를 입력하세요.",
+    "verifyAndReturn": "인증하고 초대로 돌아가기",
+    "verifyCode": "6자리 코드를 입력하세요.",
+    "verifyFailed": "문제가 발생했어요. 다시 시도하세요.",
+    "capacityReached": "이 계정에는 팀원을 더 추가할 수 없어요. 프로젝트 소유자에게 요금제 확인을 요청하세요."
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Dovršili ste Google prijavu dok ste bili prijavljeni u drugi bisibility račun. Prijavite se ponovno u račun koji je pokrenuo vezu, a zatim pokušajte ponovno.",
+        "credentialsDecrypt": "Google prijava uspjela je, ali spremljenu vezu nismo mogli dovršiti. Uklonite pristup aplikacije u svom Google računu i ponovno se povežite.",
+        "denied": "Google je prijavio da je veza odbijena.",
+        "generic": "Povezivanje s Googleom nije dovršeno. Pokušajte ponovno s računom koji je vlasnik svojstva.",
+        "noRefreshToken": "Google nije vratio refresh token. Uklonite pristup aplikacije i ponovno se povežite.",
+        "stateExpired": "Tijek prijave istekao je ili je ponovno pokrenut. Pokušajte još jednom, u jednoj kartici.",
+        "storeFailed": "Google prijava uspjela je, ali naš poslužitelj nije mogao dovršiti vezu. To je naša pogreška - pokušajte ponovno i javite nam se ako se ponovi."
+      },
+      "searchConsoleSync": "Sinkronizacija sa Search Consoleom nije dovršena. Prikaz podataka može potrajati. Pokušajte ponovno u odjeljku „Pružatelji”."
+    },
+    "firstCheck": {
+      "back": "Natrag",
+      "connect": "Poveži",
+      "completion": {
+        "manual": "{keywords, plural, one {Spremna je Vaša # ključna riječ} few {Spremne su Vaše # ključne riječi} other {Spremno je Vaših # ključnih riječi}}. Provjere se ne pokreću i nema troškova dok to sami ne zatražite. Pokrenite {objectPronoun} kad god želite u alatu <tracker>Rank Tracker</tracker> ili postavite raspored u odjeljku <schedules>Rasporedi</schedules> za automatsko praćenje.",
+        "paused": "{keywords, plural, one {Vaša # ključna riječ je pauzirana} few {Vaše # ključne riječi su pauzirane} other {Vaših # ključnih riječi je pauzirano}}. Provjere po rasporedu ne pokreću se dok ne nastavite praćenje u <schedules>Rasporedima</schedules>. Ipak {objectPronoun} možete pokrenuti iz <tracker>Rank Trackera</tracker>.",
+        "scheduled": "{keywords, plural, one {Vaša # ključna riječ pokreće se} few {Vaše # ključne riječi pokreću se} other {Vaših # ključnih riječi pokreće se}} automatski prema Vašem rasporedu ({frequency}){nextRun, select, none {} other { - sljedeće pokretanje {nextRun}}}. Ili pokrenite {objectPronoun} kad god želite iz <tracker>Rank Trackera</tracker>.",
+        "it": "je",
+        "them": "ih"
+      },
+      "dataSource": "Izvor podataka",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "description": {
+        "completed": "Vaši prvi rezultati su spremni.",
+        "manual": "Sve je spremno. Pokrenite prvu provjeru kad god želite - ništa se ne pokreće dok je sami ne pokrenete.",
+        "noKeywords": "Još nema dodanih ključnih riječi. Vratite se natrag da ih dodate ili otvorite aplikaciju i dodajte ih kasnije.",
+        "noProvider": "Vaše ključne riječi su spremne. Izvor podataka odaberite kad god budete spremni za pokretanje provjera.",
+        "paused": "Sve je spremno. Provjere su pauzirane dok ne nastavite raspored.",
+        "scheduled": "Vaš raspored je postavljen na {frequency}. Možete odmah pokrenuti i probnu provjeru."
+      },
+      "errors": {
+        "complete": "Onboarding nije moguće dovršiti. Pokušajte ponovno.",
+        "keyword": "Probnu ključnu riječ nije moguće učitati. Pokušajte ponovno.",
+        "preview": "Probnu provjeru nije moguće pokrenuti. Pokušajte ponovno.",
+        "previewUnavailable": "Pretpregled prve provjere nije dostupan u ovoj verziji.",
+        "retryKeyword": "Ponovi učitavanje ključne riječi",
+        "sampleProject": "Probni projekti ne pokreću stvarne provjere.",
+        "selectKeyword": "Odaberite jednu ključnu riječ za probne provjere.",
+        "statusUnavailable": "Nije moguće osvježiti status provjere. Automatski pokušavamo ponovno. Možete otvoriti aplikaciju dok se provjera ne završi.",
+        "timezone": "Vremensku zonu nije moguće spremiti. Pokušajte ponovno.",
+        "unavailableKeyword": "Ova ključna riječ više nije dostupna. Vratite se natrag i odaberite drugu.",
+        "waitingForProvider": "Odaberite izvor podataka prije pokretanja provjera."
+      },
+      "footer": {
+        "hint": "Neobavezno: odmah provjerite 1 ključnu riječ. Vaš raspored ostaje nepromijenjen.",
+        "openApp": "Otvori aplikaciju",
+        "queued": "U redu čekanja",
+        "run": "Pokreni provjeru",
+        "running": "{count, plural, one {Pokreće se # probna provjera} few {Pokreću se # probne provjere} other {Pokreće se # probnih provjera}}",
+        "viewDashboard": "Otvori dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Prilagođeni cron",
+        "daily": "Dnevno",
+        "manual": "Ručno",
+        "monthly": "Mjesečno",
+        "paused": "Pauzirano",
+        "weekly": "Tjedno"
+      },
+      "matrix": "1 ključna riječ · {markets, plural, one {# tržište} few {# tržišta} other {# tržišta}} · {devices} · {checks, plural, one {# provjera} few {# provjere} other {# provjera}}",
+      "notConnected": "Nije povezano",
+      "queue": {
+        "completed": "{checks, plural, one {Probna provjera je dovršena} few {Probne provjere su dovršene} other {Probne provjere su dovršene}}. Dodajte ključne riječi u raspored za automatske provjere.",
+        "completedWithFailures": "{checks, plural, one {Probna provjera dovršena je s problemom.} few {Probne provjere dovršene su s problemom.} other {Probne provjere dovršene su s problemom.}} {checks, plural, one {Neuspjelu provjeru možete ponovno pokrenuti u nastavku.} few {Neuspjele provjere možete ponovno pokrenuti u nastavku.} other {Neuspjele provjere možete ponovno pokrenuti u nastavku.}}",
+        "initial": "{checks, plural, one {# provjera sada se pokreće jednom da vidite kako radi.} few {# provjere sada se pokreću jednom da vidite kako rade.} other {# provjera sada se pokreće jednom da vidite kako rade.}} Ništa se drugo ne pokreće automatski.",
+        "manual": "Provjere se pokreću samo kad ih sami pokrenete.",
+        "queued": "Probne provjere su u redu čekanja. Možete otvoriti dashboard dok ih worker ne pokrene.",
+        "running": "Probne provjere su u tijeku. Možete otvoriti dashboard dok se ne završe.",
+        "sample": "Probni projekti zadržavaju svoju sintetičku povijest pozicija."
+      },
+      "results": {
+        "checking": "Provjera...",
+        "completed": "{completed, number} od {total, number} {total, plural, one {provjere} few {provjere} other {provjera}} · zabilježeni trošak {cost, number, ::.0000} $",
+        "completedUnavailable": "{completed, number} od {total, number} {total, plural, one {provjere} few {provjere} other {provjera}} · Zabilježeni trošak nedostupan",
+        "completedWithOutcomes": "Dovršeno: {completed, number} od {total, number} {total, plural, one {provjere} few {provjere} other {provjera}}. Pregledajte preostale statuse rezultata.",
+        "device": "Uređaj: {device}",
+        "failed": "{failed, plural, =1 {Ogledna provjera nije uspjela. Ponovno ju pokrenite u nastavku.} one {Neuspjele provjere: # od {total, number}. Uspješni rezultati su zadržani.} few {Neuspjele provjere: # od {total, number}. Uspješni rezultati su zadržani.} other {Neuspjele provjere: # od {total, number}. Uspješni rezultati su zadržani.}}",
+        "failure": {
+          "budgetExhausted": "Dosegnut je mjesečni proračun za provjere pozicije.",
+          "blocked": "Ova provjera je blokirana.",
+          "cancelled": "Ova provjera je otkazana.",
+          "client": "Probnu provjeru nije moguće pokrenuti. Pokušajte ponovno.",
+          "deferred": "Ova provjera je odgođena.",
+          "failed": "Nismo mogli pokrenuti ovu provjeru. Pokušajte za koji trenutak.",
+          "noProvider": "Odaberite izvor podataka prije pokretanja provjera.",
+          "projectReadOnly": "Ovaj projekt je trenutno samo za čitanje.",
+          "rateLimited": "Dosegnuto je ograničenje broja zahtjeva pružatelja. Pokušajte uskoro ponovno.",
+          "sampleProject": "Probni projekti ne pokreću stvarne provjere.",
+          "sendUnconfirmed": "Nismo mogli potvrditi da je ova provjera poslana, pa je nismo ponovno pokretali. Pokrenite je ponovno ako Vam je potrebna.",
+          "skipped": "Ova provjera je preskočena.",
+          "unexpected": "Provjera nije uspjela zbog pogreške na našoj strani. Pokušajte ponovno za koji trenutak.",
+          "measurementPolicy": "Konfigurirajte pravila mjerenja prije pokretanja novih provjera."
+        },
+        "live": "Stvarne provjere obično završe u roku od jedne minute.",
+        "notChecked": "Još nije provjereno",
+        "notRanked": "Nije u top {depth, number}",
+        "queued": "U redu čekanja",
+        "queuedNote": "Provjere u redu čekanja pokreću se kad worker preuzme pokretanje.",
+        "retry": "Ponovi neuspjele",
+        "retryNote": "Probnu provjeru za preostale ciljeve pokrenite kad god budete spremni.",
+        "coverageUnknown": "Pokrivenost nepoznata"
+      },
+      "review": {
+        "dataSourceWaiting": "Provjere počinju čim povežete pružatelja.",
+        "bothDevices": "oba uređaja",
+        "devices": "{count, plural, one {# uređaj} few {# uređaja} other {# uređaja}}",
+        "manual": "Ručno - provjere se pokreću kad ih sami pokrenete",
+        "paused": "Pauzirano - nema zakazanih provjera",
+        "projectTimezone": "Vremenska zona projekta",
+        "schedule": "Raspored",
+        "searchTimezone": "Grad ili regija",
+        "tracking": "Praćenje",
+        "trackingSummary": "{keywords, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Prva provjera",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Niste to Vi?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Broji i docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} i sve ostale poddomene.",
+        "title": "Sve poddomene"
+      },
+      "rootAndWww": {
+        "description": "Broji {domains} i preko HTTP-a i preko HTTPS-a. Ostale poddomene ostaju odvojene.",
+        "title": "Primarna domena + www"
+      },
+      "urlPrefix": {
+        "description": "Broji samo stranice pod određenom putanjom, primjerice {example}.",
+        "title": "Samo URL prefiks"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Procijeni trošak pružatelja",
+      "monthlyLine": "{schedule, select, manual {Ručne provjere za Top {depth, number}} paused {Provjere pauzirane za Top {depth, number}} custom {isključuje raspored s prilagođenim cronom za Top {depth, number}} other {≈ {pages, plural, one {# stranica rezultata/mj.} few {# stranice rezultata/mj.} other {# stranica rezultata/mj.}} za Top {depth, number}}}",
+      "perRun": "Najviše {pages, plural, one {# stranica rezultata} few {# stranice rezultata} other {# stranica rezultata}} po pokretanju · {markets, plural, one {# tržište} few {# tržišta} other {# tržišta}}"
+    },
+    "keywords": {
+      "approachingLimit": "približavate se ograničenju uvoza od 500 ključnih riječi",
+      "description": "Zalijepite ključne riječi ili uvezite prijedloge iz izvora podataka koje ste povezali.",
+      "empty": "Dodajte barem jednu ključnu riječ.",
+      "import": {
+        "added": "{count, plural, one {# upit dodan} few {# upita dodana} other {# upita dodano}}",
+        "choose": "Odaberi upite",
+        "drawer": {
+          "add": "Dodaj {count, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}}",
+          "cancel": "Odustani",
+          "clear": "Očisti",
+          "clicks": "Klikovi",
+          "description": "Pročišćeni upiti iz Search Consolea. Odaberite one koje želite pratiti.",
+          "filterAria": "Filtriraj prijedloge",
+          "filterPlaceholder": "Filtriraj upite",
+          "hidden": "{count, plural, one {# upit niske kvalitete skriven je.} few {# upita niske kvalitete skrivena su.} other {# upita niske kvalitete skriveno je.}}",
+          "hide": "Sakrij",
+          "impressions": "Prik.",
+          "inDraft": "U skici",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}} = +{checks, plural, one {# provjera} few {# provjere} other {# provjera}}/mj.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}} = +{checks, plural, one {# provjera} few {# provjere} other {# provjera}}/mj. ~ < {minimum, number, ::currency/USD}/mj.",
+          "monthlyChecksCost": "+{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}} = +{checks, plural, one {# provjera} few {# provjere} other {# provjera}}/mj. ~ {cost, number, ::currency/USD}/mj.",
+          "query": "Upit",
+          "selected": "{count, plural, one {# odabran} few {# odabrana} other {# odabranih}}",
+          "selectionCount": "+{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}}",
+          "selectAll": "Odaberi sve",
+          "show": "Prikaži ipak",
+          "title": "Uvoz iz Search Consolea",
+          "top": "Top {count, number} po klikovima",
+          "tracked": "Praćeno",
+          "use": "Upotrijebi {count, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}}"
+        },
+        "empty": "Još nema zabilježenih upita. Za nova svojstva u Search Consoleu može proći nekoliko dana prije nego što se upiti pojave.",
+        "expiredAuthorization": "Google autorizacija je istekla.",
+        "import": "Uvezi najbolje upite iz Search Consolea",
+        "importing": "Uvoz najboljih upita...",
+        "loadError": "Upite nije moguće učitati. Pokušajte ponovno.",
+        "noSource": "Nije povezan nijedan izvor analitike.",
+        "rateLimited": "Search Console je zauzet. Pokušajte uskoro ponovno.",
+        "reconnect": "Ponovno povežite svoj Google račun"
+      },
+      "limit": "Dodajte najviše {maximum, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}} po uvozu.",
+      "marketRequired": "Za nastavak dodajte barem jedno tržište.",
+      "ranked": {
+        "added": "{count, plural, one {# ključna riječ dodana} few {# ključne riječi dodane} other {# ključnih riječi dodano}}",
+        "add": "Dodaj {count, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}}",
+        "alreadyTracked": "Već se prati",
+        "aboutPage": "(oko {cost, number, ::currency/USD} po stranici)",
+        "budgetExhausted": "Dosegnut je mjesečni proračun za provjere pozicije.",
+        "cancel": "Odustani",
+        "choose": "Odaberi ključne riječi",
+        "clear": "Očisti",
+        "connection": "Veza",
+        "connectionLabel": "Veza s DataForSEO-om",
+        "description": "Koristi Vaš DataForSEO račun. Rezultate iz predmemorije možete besplatno ponovno otvoriti dok ne isteknu.",
+        "drawerDescription": "Ključne riječi za koje se Vaša stranica već nalazi u rezultatima, poredane po procijenjenom prometu.",
+        "drawerTitle": "Uvoz iz DataForSEO-a",
+        "estimatedTraffic": "Proc. promet",
+        "import": "Uvezi iz DataForSEO",
+        "importFor": "Uvezi ključne riječi za koje {domain} ima pozicije",
+        "inDraft": "U skici",
+        "keyword": "Ključna riječ",
+        "load": "Učitaj sljedećih 100",
+        "lookupFailed": "Dohvat ključnih riječi s pozicijama nije uspio. Pokušajte ponovno.",
+        "needsReauth": "DataForSEO autorizacija je istekla.",
+        "noDomain": "Prije traženja ključnih riječi s pozicijama dodajte valjanu domenu projekta.",
+        "noSource": "Nema dostupne prikladne DataForSEO veze.",
+        "position": "Pozicija",
+        "rateLimited": "Dosegnuto je ograničenje broja zahtjeva pružatelja. Pokušajte uskoro ponovno.",
+        "raiseBudget": "Povećaj proračun",
+        "reconnect": "Ponovno poveži DataForSEO",
+        "remaining": "{selected, number} od {available, number} odabrano",
+        "select": "Odaberi {keyword}",
+        "selectAll": "Odaberi sve",
+        "selectKeyword": "Odaberi ključnu riječ",
+        "spent": "Potrošeno u ovoj sesiji: {cost, number, ::currency/USD}{cached, select, yes {. Stranica {page, number} je u predmemoriji.} other {}}",
+        "table": "Prijedlozi ključnih riječi s pozicijama",
+        "top": "Top 3 po prometu",
+        "tracked": "Već se prati",
+        "unsupportedLocation": "Dohvat ključnih riječi s pozicijama nije dostupan za ovu lokaciju u DataForSEO-u.",
+        "use": "Upotrijebi {count, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}}",
+        "variants": "+{count, plural, one {# varijanta} few {# varijante} other {# varijanti}}",
+        "volume": "Volumen"
+      },
+      "placeholder": "Jedna ključna riječ po retku",
+      "saveError": "Ključne riječi nije moguće spremiti. Pokušajte ponovno.",
+      "summary": "{keywords, plural, one {# jedinstvena ključna riječ} few {# jedinstvene ključne riječi} other {# jedinstvenih ključnih riječi}}{duplicates, plural, =0 {} one { · # duplicirani redak zanemaren} few { · # duplicirana retka zanemarena} other { · # dupliciranih redaka zanemareno}}",
+      "tooLong": "{count, plural, one {# redak premašuje} few {# retka premašuju} other {# redaka premašuje}} ograničenje od {maximum, plural, one {# znaka} few {# znaka} other {# znakova}} po ključnoj riječi.",
+      "skip": "Preskoči dodavanje ključnih riječi i otvori prvu provjeru",
+      "skipLabel": "Preskoči za sada",
+      "title": "Ključne riječi",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Odjava",
+    "navigation": {
+      "back": "Natrag",
+      "continue": "Nastavi",
+      "savingKeywords": "Spremanje ključnih riječi...",
+      "viewDashboard": "Otvori dashboard"
+    },
+    "metadata": {
+      "description": "Postavite bisibility projekt.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Dodaj tržište",
+      "another": "Drugo tržište",
+      "drawer": {
+        "active": "Tržište {market} je već aktivno.",
+        "allLanguages": "Svi jezici",
+        "archived": "Tržište {market} je arhivirano. Vratite ga iz odjeljka „Tržišta” prije upotrebe.",
+        "cancel": "Odustani",
+        "country": "Država",
+        "create": "Stvori tržište",
+        "createFailed": "Tržište nije moguće stvoriti.",
+        "customName": "Prilagođeni naziv (neobavezno)",
+        "description": "Lokacija i jezik koje pratite zajedno.",
+        "language": "Jezik",
+        "location": "Lokacija",
+        "locationHint": "Prema zadanim postavkama odabrana je cijela država. Pretražite da biste umjesto nje pratili grad ili regiju.",
+        "marketDefinition": "Definicija tržišta",
+        "marketName": "Naziv tržišta",
+        "newMarket": "Novo tržište",
+        "newSchedule": "Novi raspored",
+        "noLocationResults": "Nema odgovarajuće regije ili grada. Pokušajte s drugim nazivom ili odaberite cijelu državu.",
+        "searchAllLanguages": "Pretraži sve jezike",
+        "searchLocations": "Pretraži regije i gradove",
+        "searchingLocations": "Pretraživanje regija i gradova...",
+        "suggested": "Predloženo",
+        "backToMarket": "Natrag na tržište"
+      },
+      "errors": {
+        "createProjectFirst": "Stvorite projekt prije dodavanja tržišta."
+      },
+      "maximum": "{count, plural, one {Dosegnut je maksimum: # tržište.} few {Dosegnut je maksimum: # tržišta.} other {Dosegnut je maksimum: # tržišta.}}",
+      "remove": "Ukloni {market} / {language}",
+      "title": "Tržišta"
+    },
+    "page": {
+      "description": "Nekoliko brzih koraka za početak praćenja Vaše web-stranice.",
+      "title": "Postavite svoj projekt",
+      "backToProjects": "Natrag na projekte"
+    },
+    "projectOptions": {
+      "importError": "Uvoz projekta nije moguće otvoriti.",
+      "openingImport": "Otvaranje uvoza...",
+      "restoreProject": "Vrati projekt",
+      "restoreProjectTooltip": "Uvezite paket projekta iz druge instance alata bisibility. Stvorit ćemo jedan lokalni projekt i vratiti njegove podatke. Vjerodajnice pružatelja i API ključevi nisu uključeni.",
+      "sampleProject": "Učitaj probni projekt",
+      "sampleHelp": "Učitava privremeni probni projekt i preskače ostatak postavljanja.",
+      "moreOptions": "Više"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "affiliate poveznica",
+        "balance": "Stanje: {balance, number}",
+        "dataforseo": {
+          "capability": "Pokreće i istraživanje ključnih riječi i njihovu težinu.",
+          "costCaption": "Plaćanje po provjeri - od ~0,004 $ do ~0,008 $",
+          "costDetail": "Naplata u USD prema dubini koju ste postavili - od oko 0,004 $ do 0,008 $ za Top 10 i od oko 0,022 $ do 0,044 $ za Top 100, jer se rezultat provjere ponovno očitava ako izgleda izmijenjeno. U postavkama projekta možete isključiti obnovu rezultata kako bi se po provjeri očitala samo jedna stranica. Novi računi dobivaju 1 $ probnog kredita. Dopune su dostupne od 50 $ i ne naplaćuju se mjesečno.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Nabavi API vjerodajnice",
+        "group": "SERP pružatelj",
+        "label": "Odaberite pružatelja",
+        "notice": "Veze se spremaju zasebno za svakog pružatelja - prebacivanje ne prekida vezu.",
+        "serpapi": {
+          "capability": "Samo provjere pozicija.",
+          "costCaption": "Po planu - mjesečna kvota pretraživanja, 250 pretraživanja/mj besplatno",
+          "costDetail": "Planovi uključuju mjesečna pretraživanja; besplatni plan ima 250. Top-N provjera koristi najviše jedno pretraživanje na svakih 10 rezultata, često manje ako se rano pronađe podudaranje.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Povezano",
+          "dirty": "Nespremljene promjene",
+          "failed": "Test nije uspio",
+          "idle": "Nije povezano",
+          "tested": "Provjereno"
+        },
+        "tooltip": "Stvarne pozicije dolaze od podržanog pružatelja podataka. Način upotrebe odaberite u odjeljku „Pružatelji”. Ključne riječi možete dodati odmah, a izvor odabrati kasnije."
+      },
+      "credentials": {
+        "connected": "{provider} je povezan",
+        "fields": {
+          "apiKey": "API ključ",
+          "apiLogin": "API login",
+          "apiPassword": "API lozinka",
+          "apiPasswordDescription": "Upotrijebite svoju API lozinku, a ne lozinku računa.",
+          "apiPasswordPlaceholder": "API lozinka",
+          "apiKeyPlaceholder": "Vaš privatni API ključ",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Spremljeno i šifrirano. Ostavite prazno da zadržite trenutnu vrijednost ili unesite novu za zamjenu.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Ostavite vjerodajnice prazne da zadržite spremljenu vezu.",
+        "save": "Spremi vezu",
+        "saveHint": "Testirajte vjerodajnice i spremite.",
+        "test": "Testiraj vezu",
+        "failed": "Test veze nije uspio. Provjerite vjerodajnice i pokušajte ponovno.",
+        "title": "API vjerodajnice",
+        "verified": "{provider} je provjeren"
+      },
+      "errors": {
+        "costPrecision": "Upotrijebite najviše 4 decimale.",
+        "credentialTooLong": "Vjerodajnice mogu imati najviše {maximum, plural, one {# znak} few {# znaka} other {# znakova}}.",
+        "loginRequired": "Unesite svoj API login.",
+        "save": "Vezu s pružateljem nije moguće spremiti. Pokušajte ponovno.",
+        "saveBeforeContinue": "Prije nastavka spremite pružatelja.",
+        "secretRequired": "Unesite svoju API lozinku.",
+        "test": "Vezu s pružateljem nije moguće testirati. Pokušajte ponovno.",
+        "testBeforeConnect": "Testirajte {provider} prije povezivanja."
+      },
+      "modal": {
+        "cancel": "Odustani",
+        "save": "Spremi vezu",
+        "title": "Poveži pružatelja"
+      },
+      "searchConsole": {
+        "label": "Search Console · Neobavezno",
+        "tooltip": "Search Console prikazuje upite za koje se Vaša stranica već nalazi u rezultatima. Besplatan uvoz upita kao prijedloga ključnih riječi; pozicije ne može provjeravati."
+      },
+      "title": "Podaci o pozicijama",
+      "skip": "Preskoči povezivanje pružatelja i dodaj ključne riječi kao pauzirane",
+      "skipLabel": "Preskoči za sada",
+      "video": {
+        "dataforseo": {
+          "description": "Stvorite račun, pronađite svoje API vjerodajnice i potvrdite račun.",
+          "title": "Postavljanje DataForSEO računa"
+        },
+        "serpapi": {
+          "description": "Stvorite račun i pronađite svoj API ključ.",
+          "title": "Postavljanje SerpApi računa"
+        },
+        "watch": "Pogledajte vodič za postavljanje"
+      },
+      "description": "Odaberite kako će se pokretati Vaše provjere pozicija. Kasnije to možete promijeniti u odjeljku „Pružatelji”."
+    },
+    "residency": {
+      "message": "Vaši podaci pohranjuju se i obrađuju u regiji {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Promijeni svojstvo",
+        "connect": "Poveži",
+        "connecting": "Povezivanje...",
+        "loading": "Učitavanje svojstava...",
+        "otherAccount": "Upotrijebi drugi račun",
+        "select": "Odaberi svojstvo",
+        "useSelected": "Upotrijebi odabranu nekretninu"
+      },
+      "description": "Besplatno - uvoz stvarnih upita, klikova i prikaza. API ključ nije potreban.",
+      "drawer": {
+        "description": "Odaberite svojstvo iz Vašeg povezanog Google računa.",
+        "noProperties": "Ovaj račun nema potvrđenih svojstava u Search Consoleu. Potvrdite jedno ili povežite drugi Google račun.",
+        "property": "Search Console nekretnina",
+        "title": "Odaberite svojstvo u Search Consoleu"
+      },
+      "errors": {
+        "connectionFailed": "Veza sa Search Consoleom nije uspjela.",
+        "propertiesLoad": "Svojstva nije moguće učitati. Pokušajte ponovno ili ponovno povežite račun.",
+        "reconnect": "Ponovno povežite Google račun da biste promijenili nekretninu.",
+        "selectionUnavailable": "Odabir nekretnine nije dostupan."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "i saznajte kako ih stvoriti.",
+        "before": "Search Console OAuth nije konfiguriran na ovoj instanci. Postavite",
+        "guide": "vodič za postavljanje",
+        "guideBefore": "Pogledajte",
+        "message": "Search Console OAuth nije konfiguriran na ovoj instanci. Postavite <clientId>GOOGLE_CLIENT_ID</clientId> i <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Pogledajte <guide>vodič za postavljanje</guide> i saznajte kako ih stvoriti."
+      },
+      "status": {
+        "connected": "Povezano",
+        "ready": "Spremno za povezivanje"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Pokrenite je i otvorite svoj dashboard",
+        "title": "Prva provjera"
+      },
+      "keywords": {
+        "description": "Ključne riječi i zadane postavke praćenja",
+        "title": "Ključne riječi"
+      },
+      "provider": {
+        "description": "Provjere pozicija i uvidi u pretraživanje",
+        "title": "Podaci o pozicijama"
+      },
+      "website": {
+        "description": "Naziv i domena",
+        "title": "Web stranica"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Potvrdi domenu",
+        "description": "Neobavezno - otključaj besplatnu provjeru"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, dovršeno",
+      "steps": "Koraci onboardinga",
+      "progress": "Napredak onboardinga",
+      "stepCount": "Korak {currentStep, number} od {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Postavljanje",
+      "watchProviderSetup": "Pogledajte postavljanje pružatelja",
+      "watchSetup": "Pogledajte video o postavljanju"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, Mobile",
+      "depth": "Dubina SERP-a",
+      "depthHelp": "Provjerava prvih {depth, number} rezultata. Pozicije ispod te dubine prijavljuju se kao nepronađene i ne pokreću upozorenja. {visibilityDepth, plural, =0 {} other {Odaberite Top # ili dublje za ažuriranje vidljivosti.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Primjenjuje se na ove ključne riječi. Svaku ključnu riječ možete kasnije promijeniti.",
+      "devices": "Uređaji",
+      "frequency": "Učestalost",
+      "moreChecks": "Više lokacija ili uređaja stvara više provjera kod pružatelja.",
+      "title": "Zadane postavke praćenja",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Provjera web stranice...",
+      "description": "Unesite web stranicu koju želite pratiti.",
+      "errors": {
+        "projectLimit": "Ovaj račun ograničen je na {limit, plural, one {# projekt} few {# projekta} other {# projekata}}. Prije stvaranja novog izbrišite jedan projekt.",
+        "invalid": "Unesite web stranicu poput example.com.",
+        "required": "Unesite svoju web stranicu.",
+        "tooLong": "Unesite kraći URL web stranice.",
+        "updateUnavailable": "Promjene web stranice trenutno nisu dostupne. Pokušajte ponovno."
+      },
+      "label": "Vaša web stranica",
+      "matchingHint": "www i sve poddomene Vaše domene računaju se kao Vaše - podudaranje je zasad fiksno, kontrola po opsegu planira se za kasnije.",
+      "placeholder": "https://example.com",
+      "projectName": "Naziv projekta: {name}",
+      "projectNameFallback": "Kao naziv projekta upotrijebit ćemo web stranicu.",
+      "saving": "Spremanje projekta...",
+      "trackingStarted": "Praćenje domene {domain} od {date}",
+      "trackingStartedDescription": "Ova web stranica već ima provjere pozicija. Za praćenje druge web stranice stvorite novi projekt.",
+      "title": "Web stranica",
+      "freeCheckHint": "Potvrdite vlasništvo domene u sljedećem koraku kako biste otključali 1 besplatnu provjeru za do 25 ključnih riječi (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Potvrdite vlasništvo domene",
+      "optionalBadge": "Neobavezno",
+      "description": "Potvrdite da posjedujete ovu web-lokaciju kako biste otključali 1 besplatnu provjeru poretka za do 25 ključnih riječi (0 USD, 1. stranica). Možete potvrditi i kasnije u postavkama projekta.",
+      "verifiedBanner": "Domena potvrđena - besplatna provjera do 25 ključnih riječi (0 USD) je otključana. Nastavite i dodajte ključne riječi.",
+      "gscTitle": "Najbrže: Google Search Console",
+      "gscDescription": "Potvrda jednim klikom ako vaš Google račun već ima pristup ovoj imovini, plus prijedlozi upita u sljedećem koraku.",
+      "dnsTitle": "Ili potvrdite DNS TXT zapisom",
+      "dnsDescription": "Dodajte jedan TXT zapis kod svog DNS davatelja i provjerite ovdje.",
+      "haveOwnKey": "Imate vlastiti SERP API ključ?",
+      "connectOwnKey": "Poveži API ključ",
+      "skipForNow": "Preskoči zasad",
+      "backToVerifyPrompt": "Želite li prvo besplatnu provjeru do 25 ključnih riječi (0 USD)?",
+      "backToVerify": "Potvrdi domenu",
+      "freeCheckBadge": "1 besplatna provjera · do 25 ključnih riječi · 0 USD",
+      "gscBadge": "Najbrže",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Izradi projekt",
+      "description": "Unesite URL svoje web-stranice — sve ostalo možete postaviti kasnije u aplikaciji.",
+      "submit": "Izradi projekt",
+      "freeCheckNote": "Nakon izrade projekta potvrdite domenu u Početnim koracima kako biste otključali 1 besplatnu provjeru do 25 ključnih riječi (0 USD)."
+    }
+  }
+}

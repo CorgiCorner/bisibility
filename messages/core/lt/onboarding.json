@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Baigėte prisijungimą per Google būdami prisijungę prie kitos bisibility paskyros. Prisijunkite prie paskyros, kurioje pradėjote prijungimą, ir bandykite dar kartą.",
+        "credentialsDecrypt": "Prisijungimas per Google pavyko, tačiau nepavyko užbaigti ryšio sąrankos. Pašalinkite programos prieigą savo Google paskyroje ir prijunkite iš naujo.",
+        "denied": "Google pranešė, kad prijungimas buvo atmestas.",
+        "generic": "Prijungti prie Google nepavyko. Bandykite dar kartą su paskyra, kuriai priklauso nuosavybė.",
+        "noRefreshToken": "Google negrąžino atnaujinimo rakto. Pašalinkite programos prieigą ir prijunkite iš naujo.",
+        "stateExpired": "Prisijungimo eiga baigėsi arba buvo pradėta iš naujo. Pabandykite dar kartą viename skirtuke.",
+        "storeFailed": "Prisijungimas per Google pavyko, bet mūsų serveriui nepavyko užbaigti ryšio. Tai mūsų klaida - bandykite dar kartą, o jei pasikartos, susisiekite su mumis."
+      },
+      "searchConsoleSync": "Search Console sinchronizavimas nebaigtas. Stebimi duomenys gali pasirodyti šiek tiek vėliau. Galite bandyti dar kartą skiltyje „Tiekėjai“."
+    },
+    "firstCheck": {
+      "back": "Atgal",
+      "connect": "Prijungti",
+      "completion": {
+        "manual": "Jūsų {keywords, plural, one {# raktinis žodis yra paruoštas} few {# raktiniai žodžiai yra paruošti} many {# raktinio žodžio yra paruošta} other {# raktinių žodžių yra paruošta}}. Nieko nevykdoma ir lėšos neleidžiamos be jūsų leidimo: paleiskite {objectPronoun} bet kada skiltyje <tracker>Rank Tracker</tracker> arba nustatykite grafiką skiltyje <schedules>Grafikai</schedules>, kad sekimas vyktų automatiškai.",
+        "paused": "Jūsų {keywords, plural, one {# raktinis žodis yra pristabdytas} few {# raktiniai žodžiai yra pristabdyti} many {# raktinio žodžio yra pristabdyta} other {# raktinių žodžių yra pristabdyta}}. Suplanuotos patikros nevykdomos, kol neatnaujinsite sekimo skiltyje <schedules>Grafikai</schedules>. Vis tiek galite paleisti {objectPronoun} skiltyje <tracker>Rank Tracker</tracker>.",
+        "scheduled": "Jūsų {keywords, plural, one {# raktinis žodis tikrinamas} few {# raktiniai žodžiai tikrinami} many {# raktinio žodžio tikrinama} other {# raktinių žodžių tikrinama}} automatiškai pagal grafiką ({frequency}){nextRun, select, none {} other { - kitas vykdymas {nextRun}}}. Arba paleiskite {objectPronoun} bet kada skiltyje <tracker>Rank Tracker</tracker>.",
+        "it": "jį",
+        "them": "juos"
+      },
+      "dataSource": "Duomenų šaltinis",
+      "device": {
+        "desktop": "Kompiuteris",
+        "mobile": "Mobilusis"
+      },
+      "description": {
+        "completed": "Pirmieji rezultatai paruošti.",
+        "manual": "Viskas paruošta. Paleiskite pirmąją patikrą, kai būsite pasiruošę - nieko nevykdoma, kol patys nepaleidžiate.",
+        "noKeywords": "Raktinių žodžių dar nepridėta. Grįžkite atgal ir pridėkite raktinių žodžių arba atidarykite programą ir pridėkite juos vėliau.",
+        "noProvider": "Jūsų raktiniai žodžiai paruošti. Kai būsite pasiruošę vykdyti patikras, pasirinkite duomenų šaltinį.",
+        "paused": "Viskas paruošta. Patikros pristabdytos, kol neatnaujinsite grafiko.",
+        "scheduled": "Jūsų grafikas nustatytas: {frequency}. Taip pat dabar galite paleisti bandomąją patikrą."
+      },
+      "errors": {
+        "complete": "Nepavyko užbaigti supažindinimo. Bandykite dar kartą.",
+        "keyword": "Nepavyko įkelti bandomojo raktinio žodžio. Bandykite dar kartą.",
+        "preview": "Nepavyko paleisti bandomosios patikros. Bandykite dar kartą.",
+        "previewUnavailable": "Pirmosios patikros peržiūra šioje versijoje nepasiekiama.",
+        "retryKeyword": "Bandyti įkelti raktinį žodį dar kartą",
+        "sampleProject": "Pavyzdiniuose projektuose tikros patikros nevykdomos.",
+        "selectKeyword": "Bandomosioms patikroms pasirinkite vieną raktinį žodį.",
+        "statusUnavailable": "Nepavyko atnaujinti patikros būsenos. Bandoma dar kartą automatiškai. Galite atidaryti programą, kol patikra baigsis.",
+        "timezone": "Nepavyko įrašyti laiko juostos. Bandykite dar kartą.",
+        "unavailableKeyword": "Šis raktinis žodis nebepasiekiamas. Grįžkite atgal ir pasirinkite raktinį žodį.",
+        "waitingForProvider": "Prieš vykdydami patikras, pasirinkite duomenų šaltinį."
+      },
+      "footer": {
+        "hint": "Pasirinktinai: patikrinkite 1 raktinį žodį dabar. Jūsų grafikas nesikeis.",
+        "openApp": "Atidaryti programą",
+        "queued": "Eilėje",
+        "run": "Paleisti patikrą",
+        "running": "{count, plural, one {Vykdoma # bandomoji patikra} few {Vykdomos # bandomosios patikros} many {Vykdoma # bandomosios patikros} other {Vykdoma # bandomųjų patikrų}}",
+        "viewDashboard": "Peržiūrėti skydelį",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Pasirinktinis cron",
+        "daily": "Kasdien",
+        "manual": "Rankinis",
+        "monthly": "Kas mėnesį",
+        "paused": "Pristabdytas",
+        "weekly": "Kas savaitę"
+      },
+      "matrix": "1 raktinis žodis · {markets, plural, one {# rinka} few {# rinkos} many {# rinkos} other {# rinkų}} · {devices} · {checks, plural, one {# patikra} few {# patikros} many {# patikros} other {# patikrų}}",
+      "notConnected": "Neprijungta",
+      "queue": {
+        "completed": "{checks, plural, one {Bandomoji patikra baigta.} few {Bandomosios patikros baigtos.} many {Bandomoji patikra baigta.} other {Bandomosios patikros baigtos.}} Pridėkite raktinius žodžius prie grafiko automatinėms patikroms.",
+        "completedWithFailures": "{checks, plural, one {Bandomoji patikra baigėsi} few {Bandomosios patikros baigėsi} many {Bandomoji patikra baigėsi} other {Bandomosios patikros baigėsi}} su problema. Žemiau galite pakartoti {checks, plural, one {nepavykusią patikrą} few {nepavykusias patikras} many {nepavykusią patikrą} other {nepavykusias patikras}}.",
+        "initial": "{checks, plural, one {Dabar vieną kartą paleidžiama # patikra, kad matytumėte, kaip ji veikia.} few {Dabar vieną kartą paleidžiamos # patikros, kad matytumėte, kaip jos veikia.} many {Dabar vieną kartą paleidžiama # patikros, kad matytumėte, kaip ji veikia.} other {Dabar vieną kartą paleidžiama # patikrų, kad matytumėte, kaip jos veikia.}} Nieko daugiau automatiškai nevykdoma.",
+        "manual": "Patikros vykdomos tik tada, kai jas paleidžiate.",
+        "queued": "Bandomosios patikros įtrauktos į eilę. Galite atidaryti skydelį, kol foninis procesas jas pradės.",
+        "running": "Bandomosios patikros vykdomos. Galite atidaryti skydelį, kol jos baigsis.",
+        "sample": "Pavyzdiniuose projektuose išsaugoma sintetinė pozicijų istorija."
+      },
+      "results": {
+        "checking": "Tikrinama...",
+        "completed": "{completed, number} iš {total, number} {total, plural, one {patikros} few {patikrų} many {patikros} other {patikrų}} · užfiksuota kaina: {cost, number, ::.0000} USD",
+        "completedUnavailable": "{completed, number} iš {total, number} {total, plural, one {patikros} few {patikrų} many {patikros} other {patikrų}} · Užfiksuota kaina nepasiekiama",
+        "completedWithOutcomes": "Atlikta {completed, number} iš {total, number} {total, plural, one {patikros} few {patikrų} many {patikros} other {patikrų}}. Peržiūrėkite likusių rezultatų būsenas.",
+        "device": "Įrenginys: {device}",
+        "failed": "{failed, plural, =1 {Pavyzdinė patikra nepavyko. Pakartokite ją žemiau.} one {Nepavykusių patikrų: # iš {total, number}. Sėkmingi rezultatai išsaugoti.} few {Nepavykusių patikrų: # iš {total, number}. Sėkmingi rezultatai išsaugoti.} many {Nepavykusių patikrų: # iš {total, number}. Sėkmingi rezultatai išsaugoti.} other {Nepavykusių patikrų: # iš {total, number}. Sėkmingi rezultatai išsaugoti.}}",
+        "failure": {
+          "budgetExhausted": "Pasiektas mėnesinis pozicijų patikrų biudžetas.",
+          "blocked": "Ši patikra užblokuota.",
+          "cancelled": "Ši patikra atšaukta.",
+          "client": "Nepavyko paleisti bandomosios patikros. Bandykite dar kartą.",
+          "deferred": "Ši patikra atidėta.",
+          "failed": "Nepavyko įvykdyti šios patikros. Netrukus bandykite dar kartą.",
+          "noProvider": "Prieš vykdydami patikras, pasirinkite duomenų šaltinį.",
+          "projectReadOnly": "Šiuo metu šis projektas veikia tik skaitymo režimu.",
+          "rateLimited": "Pasiektas tiekėjo užklausų dažnio limitas. Netrukus bandykite dar kartą.",
+          "sampleProject": "Pavyzdiniuose projektuose tikros patikros nevykdomos.",
+          "sendUnconfirmed": "Nepavyko patvirtinti, kad ši patikra buvo išsiųsta, todėl ji nebuvo pakartota. Jei reikia, paleiskite ją dar kartą.",
+          "skipped": "Ši patikra praleista.",
+          "unexpected": "Patikra nepavyko dėl mūsų klaidos. Netrukus bandykite dar kartą.",
+          "measurementPolicy": "Prieš vykdydami naujas patikras, sukonfigūruokite apskaitos politiką."
+        },
+        "live": "Tiesioginės patikros paprastai grąžina rezultatus per minutę.",
+        "notChecked": "Dar netikrinta",
+        "notRanked": "Nepateko į Top {depth, number}",
+        "queued": "Eilėje",
+        "queuedNote": "Eilėje esančios patikros prasideda, kai foninis procesas perima vykdymą.",
+        "retry": "Pakartoti nepavykusias",
+        "retryNote": "Kai būsite pasiruošę, paleiskite bandomąją patikrą likusiems tikslams.",
+        "coverageUnknown": "Aprėptis nežinoma"
+      },
+      "review": {
+        "dataSourceWaiting": "Patikros prasidės prijungus tiekėją.",
+        "bothDevices": "abu įrenginiai",
+        "devices": "{count, plural, one {# įrenginys} few {# įrenginiai} many {# įrenginio} other {# įrenginių}}",
+        "manual": "Rankinis - patikros vykdomos, kai jas paleidžiate",
+        "paused": "Pristabdytas - patikros nesuplanuotos",
+        "projectTimezone": "Projekto laiko juosta",
+        "schedule": "Grafikas",
+        "searchTimezone": "Miestas arba regionas",
+        "tracking": "Sekimas",
+        "trackingSummary": "{keywords, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Pirmoji patikra",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Ne jūs?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Taip pat įtraukiami docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} ir visi kiti subdomenai.",
+        "title": "Visi subdomenai"
+      },
+      "rootAndWww": {
+        "description": "Įtraukiami {domains} per HTTP ir HTTPS. Kiti subdomenai lieka atskiri.",
+        "title": "Pagrindinis domenas + www"
+      },
+      "urlPrefix": {
+        "description": "Įtraukiami tik puslapiai pagal konkretų kelią, pavyzdžiui, {example}.",
+        "title": "Tik URL priešdėlis"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Apskaičiuoti tiekėjo kainą",
+      "monthlyLine": "{schedule, select, manual {Rankinės patikros (Top {depth, number})} paused {Patikros pristabdytos (Top {depth, number})} custom {neįtraukiant pasirinktinio cron grafiko (Top {depth, number})} other {≈ {pages, plural, one {# rezultatų puslapis / mėn.} few {# rezultatų puslapiai / mėn.} many {# rezultatų puslapio / mėn.} other {# rezultatų puslapių / mėn.}} (Top {depth, number})}}",
+      "perRun": "Iki {pages, plural, one {# rezultatų puslapio} few {# rezultatų puslapių} many {# rezultatų puslapio} other {# rezultatų puslapių}} per vykdymą · {markets, plural, one {# rinka} few {# rinkos} many {# rinkos} other {# rinkų}}"
+    },
+    "keywords": {
+      "approachingLimit": "artėjama prie 500 raktinių žodžių importo limito",
+      "description": "Įklijuokite raktinius žodžius arba importuokite pasiūlymus iš prijungtų duomenų šaltinių.",
+      "empty": "Pridėkite bent vieną raktinį žodį.",
+      "import": {
+        "added": "{count, plural, one {Pridėta # užklausa} few {Pridėtos # užklausos} many {Pridėta # užklausos} other {Pridėta # užklausų}}",
+        "choose": "Pasirinkti užklausas",
+        "drawer": {
+          "add": "Pridėti {count, plural, one {# raktinį žodį} few {# raktinius žodžius} many {# raktinio žodžio} other {# raktinių žodžių}}",
+          "cancel": "Atsisakyti",
+          "clear": "Išvalyti",
+          "clicks": "Spustelėjimai",
+          "description": "Išvalytos Search Console užklausos. Pasirinkite, kurias norite sekti.",
+          "filterAria": "Filtruoti pasiūlymus",
+          "filterPlaceholder": "Filtruoti užklausas",
+          "hidden": "{count, plural, one {Paslėpta # žemos kokybės užklausa.} few {Paslėptos # žemos kokybės užklausos.} many {Paslėpta # žemos kokybės užklausos.} other {Paslėpta # žemos kokybės užklausų.}}",
+          "hide": "Slėpti",
+          "impressions": "Rod.",
+          "inDraft": "Juodraštyje",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} = +{checks, plural, one {# patikra} few {# patikros} many {# patikros} other {# patikrų}}/mėn.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} = +{checks, plural, one {# patikra} few {# patikros} many {# patikros} other {# patikrų}}/mėn. ~ < {minimum, number, ::currency/USD}/mėn.",
+          "monthlyChecksCost": "+{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}} = +{checks, plural, one {# patikra} few {# patikros} many {# patikros} other {# patikrų}}/mėn. ~ {cost, number, ::currency/USD}/mėn.",
+          "query": "Užklausa",
+          "selected": "{count, plural, one {Pasirinkta: #} few {Pasirinkta: #} many {Pasirinkta: #} other {Pasirinkta: #}}",
+          "selectionCount": "+{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+          "selectAll": "Pasirinkti visas",
+          "show": "Vis tiek rodyti",
+          "title": "Importuoti iš Search Console",
+          "top": "Top {count, number} pagal spustelėjimus",
+          "tracked": "Sekama",
+          "use": "Naudoti {count, plural, one {# raktinį žodį} few {# raktinius žodžius} many {# raktinio žodžio} other {# raktinių žodžių}}"
+        },
+        "empty": "Užklausų dar neužfiksuota - naujoms Search Console nuosavybėms gali prireikti kelių dienų.",
+        "expiredAuthorization": "Google autorizacija nebegalioja.",
+        "import": "Importuoti populiariausias užklausas iš Search Console",
+        "importing": "Importuojamos populiariausios užklausos...",
+        "loadError": "Nepavyko įkelti užklausų. Bandykite dar kartą.",
+        "noSource": "Neprijungtas joks analitikos šaltinis.",
+        "rateLimited": "Search Console užimta. Netrukus bandykite dar kartą.",
+        "reconnect": "Iš naujo prijungti Google paskyrą"
+      },
+      "limit": "Vienu importavimu pridėkite iki {maximum, plural, one {# raktinio žodžio} few {# raktinių žodžių} many {# raktinio žodžio} other {# raktinių žodžių}}.",
+      "marketRequired": "Norėdami tęsti, pridėkite bent vieną rinką.",
+      "ranked": {
+        "added": "{count, plural, one {Pridėtas # raktinis žodis} few {Pridėti # raktiniai žodžiai} many {Pridėta # raktinio žodžio} other {Pridėta # raktinių žodžių}}",
+        "add": "Pridėti {count, plural, one {# raktinį žodį} few {# raktinius žodžius} many {# raktinio žodžio} other {# raktinių žodžių}}",
+        "alreadyTracked": "Jau sekamas",
+        "aboutPage": "(apie {cost, number, ::currency/USD} / psl.)",
+        "budgetExhausted": "Pasiektas mėnesinis pozicijų patikrų biudžetas.",
+        "cancel": "Atsisakyti",
+        "choose": "Pasirinkti raktinius žodžius",
+        "clear": "Išvalyti",
+        "connection": "Ryšys",
+        "connectionLabel": "DataForSEO ryšys",
+        "description": "Naudojama jūsų DataForSEO paskyra. Talpykloje išsaugotus rezultatus galima vėl atidaryti nemokamai, kol jie galioja.",
+        "drawerDescription": "Raktiniai žodžiai, pagal kuriuos jūsų svetainė jau reitinguojama, surikiuoti pagal numatomą srautą.",
+        "drawerTitle": "Importuoti iš DataForSEO",
+        "estimatedTraffic": "Num. srautas",
+        "import": "Importuoti iš DataForSEO",
+        "importFor": "Importuoti raktinius žodžius, pagal kuriuos reitinguojamas {domain}",
+        "inDraft": "Juodraštyje",
+        "keyword": "Raktinis žodis",
+        "load": "Įkelti dar 100",
+        "lookupFailed": "Reitinguojamų raktinių žodžių paieška nepavyko. Bandykite dar kartą.",
+        "needsReauth": "DataForSEO autorizacija nebegalioja.",
+        "noDomain": "Prieš ieškodami reitinguojamų raktinių žodžių, pridėkite galiojantį projekto domeną.",
+        "noSource": "Nėra tinkamo DataForSEO ryšio.",
+        "position": "Pozicija",
+        "rateLimited": "Pasiektas tiekėjo užklausų dažnio limitas. Netrukus bandykite dar kartą.",
+        "raiseBudget": "Padidinti biudžetą",
+        "reconnect": "Iš naujo prijungti DataForSEO",
+        "remaining": "Pasirinkta: {selected, number} iš {available, number}",
+        "select": "Pasirinkti {keyword}",
+        "selectAll": "Pasirinkti visus",
+        "selectKeyword": "Pasirinkti raktinį žodį",
+        "spent": "Šios sesijos išlaidos: {cost, number, ::currency/USD}{cached, select, yes {. Puslapis {page, number} įrašytas į podėlį.} other {}}",
+        "table": "Reitinguojamų raktinių žodžių pasiūlymai",
+        "top": "Top 3 pagal srautą",
+        "tracked": "Jau sekamas",
+        "unsupportedLocation": "Reitinguojamų raktinių žodžių paieška šiai vietai su DataForSEO nepasiekiama.",
+        "use": "Naudoti {count, plural, one {# raktinį žodį} few {# raktinius žodžius} many {# raktinio žodžio} other {# raktinių žodžių}}",
+        "variants": "+{count, plural, one {# variantas} few {# variantai} many {# varianto} other {# variantų}}",
+        "volume": "Apimtis"
+      },
+      "placeholder": "Po vieną raktinį žodį eilutėje",
+      "saveError": "Nepavyko įrašyti raktinių žodžių. Bandykite dar kartą.",
+      "summary": "{keywords, plural, one {# unikalus raktinis žodis} few {# unikalūs raktiniai žodžiai} many {# unikalaus raktinio žodžio} other {# unikalių raktinių žodžių}}{duplicates, plural, =0 {} one { · praleista # pasikartojanti eilutė} few { · praleistos # pasikartojančios eilutės} many { · praleista # pasikartojančios eilutės} other { · praleista # pasikartojančių eilučių}}",
+      "tooLong": "{count, plural, one {# eilutė viršija} few {# eilutės viršija} many {# eilutės viršija} other {# eilučių viršija}} {maximum, plural, one {# simbolio} few {# simbolių} many {# simbolio} other {# simbolių}} raktinio žodžio ilgio limitą.",
+      "skip": "Praleisti raktinių žodžių pridėjimą ir pereiti prie pirmosios patikros",
+      "skipLabel": "Praleisti kol kas",
+      "title": "Raktiniai žodžiai",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Atsijungti",
+    "navigation": {
+      "back": "Atgal",
+      "continue": "Tęsti",
+      "savingKeywords": "Įrašomi raktiniai žodžiai...",
+      "viewDashboard": "Peržiūrėti skydelį"
+    },
+    "metadata": {
+      "description": "Paruoškite bisibility projektą.",
+      "title": "Supažindinimas"
+    },
+    "markets": {
+      "add": "Pridėti rinką",
+      "another": "Kita rinka",
+      "drawer": {
+        "active": "Rinka {market} jau aktyvi.",
+        "allLanguages": "Visos kalbos",
+        "archived": "Rinka {market} buvo suarchyvuota. Prieš naudodami, atkurkite ją skiltyje „Rinkos“.",
+        "cancel": "Atsisakyti",
+        "country": "Šalis",
+        "create": "Sukurti rinką",
+        "createFailed": "Nepavyko sukurti rinkos.",
+        "customName": "Pasirinktinis pavadinimas (nebūtina)",
+        "description": "Vieta ir kalba, kurias sekate kartu.",
+        "language": "Kalba",
+        "location": "Vieta",
+        "locationHint": "Pagal numatytuosius nustatymus pasirinkta visa šalis. Jei norite sekti miestą ar regioną, pasinaudokite paieška.",
+        "marketDefinition": "Rinkos apibrėžtis",
+        "marketName": "Rinkos pavadinimas",
+        "newMarket": "Nauja rinka",
+        "newSchedule": "Naujas grafikas",
+        "noLocationResults": "Atitinkančio regiono ar miesto nerasta. Pabandykite kitą pavadinimą arba pasirinkite visą šalį.",
+        "searchAllLanguages": "Ieškoti visose kalbose",
+        "searchLocations": "Ieškoti regionų ir miestų",
+        "searchingLocations": "Ieškoma regionų ir miestų...",
+        "suggested": "Siūlomos",
+        "backToMarket": "Atgal į rinką"
+      },
+      "errors": {
+        "createProjectFirst": "Prieš pridėdami rinkas, sukurkite projektą."
+      },
+      "maximum": "Pasirinktas didžiausias rinkų skaičius ({count, plural, one {# rinka} few {# rinkos} many {# rinkos} other {# rinkų}}).",
+      "remove": "Pašalinti {market} / {language}",
+      "title": "Rinkos"
+    },
+    "page": {
+      "description": "Keli greiti žingsniai, kad pradėtumėte sekti savo svetainę.",
+      "title": "Paruoškite projektą",
+      "backToProjects": "Atgal į projektus"
+    },
+    "projectOptions": {
+      "importError": "Nepavyko atidaryti projekto importavimo.",
+      "openingImport": "Atidaromas importavimas...",
+      "restoreProject": "Atkurti projektą",
+      "restoreProjectTooltip": "Importuokite projekto paketą iš kito bisibility diegimo. Sukursime vieną vietinį projektą ir atkursime jo duomenis. Tiekėjo prisijungimo duomenys ir API raktai neįtraukiami.",
+      "sampleProject": "Įkelti pavyzdinį projektą",
+      "sampleHelp": "Įkeliamas laikinas pavyzdinis projektas ir praleidžiama likusi sąranka.",
+      "moreOptions": "Daugiau"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "partnerystės nuoroda",
+        "balance": "Likutis: {balance, number}",
+        "dataforseo": {
+          "capability": "Taip pat teikia raktinių žodžių analizės ir sudėtingumo duomenis.",
+          "costCaption": "Mokėjimas už patikrą - nuo ~0,004 iki ~0,008 USD",
+          "costDetail": "Apmokestinama USD pagal nustatytą gylį - nuo maždaug 0,004 iki 0,008 USD už Top 10 ir nuo maždaug 0,022 iki 0,044 USD už Top 100, nes patikra, kurios rezultatai atrodo pakeisti, nuskaitoma dar kartą. Projekto nustatymuose atkurtus rezultatus galima išjungti ir mokėti už vieną puslapį per patikrą. Naujos paskyros gauna 1 USD bandomųjų kreditų; papildymas prasideda nuo 50 USD ir nėra mėnesinis mokestis.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Gauti API prisijungimo duomenis",
+        "group": "SERP tiekėjas",
+        "label": "Pasirinkite tiekėją",
+        "notice": "Ryšiai įrašomi kiekvienam tiekėjui atskirai - perjungus tiekėją, ryšys nenutrūksta.",
+        "serpapi": {
+          "capability": "Tik pozicijų patikros.",
+          "costCaption": "Pagal planą - mėnesinė paieškų kvota, 250 paieškų / mėn. nemokamai",
+          "costDetail": "Į planus įtrauktas nustatytas paieškų skaičius per mėnesį. Nemokamame plane jų yra 250. Atliekant Top-N patikrą 10 rezultatų reikia ne daugiau kaip vienos paieškos. Anksčiau radus atitikmenį paieškų dažnai prireikia mažiau.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Prijungta",
+          "dirty": "Neįrašyti pakeitimai",
+          "failed": "Patikrinimas nepavyko",
+          "idle": "Neprijungta",
+          "tested": "Patvirtinta"
+        },
+        "tooltip": "Tiesioginės pozicijos gaunamos iš palaikomo duomenų tiekėjo. Kaip jį naudoti, galite pasirinkti skiltyje „Tiekėjai“. Pirmiausia galite pridėti raktinius žodžius, o šaltinį pasirinkti vėliau."
+      },
+      "credentials": {
+        "connected": "Tiekėjas {provider} prijungtas",
+        "fields": {
+          "apiKey": "API raktas",
+          "apiLogin": "API prisijungimo vardas",
+          "apiPassword": "API slaptažodis",
+          "apiPasswordDescription": "Naudokite savo API slaptažodį, ne paskyros slaptažodį.",
+          "apiPasswordPlaceholder": "API slaptažodis",
+          "apiKeyPlaceholder": "Jūsų privatus API raktas",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Įrašyta ir užšifruota. Palikite tuščią, jei norite išlaikyti dabartinę reikšmę, arba įveskite naują, kad ją pakeistumėte.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Palikite prisijungimo duomenis tuščius, kad išliktų įrašytas ryšys.",
+        "save": "Įrašyti ryšį",
+        "saveHint": "Patikrinkite prisijungimo duomenis ir įrašykite.",
+        "test": "Patikrinti ryšį",
+        "failed": "Ryšio patikrinimas nepavyko. Patikrinkite prisijungimo duomenis ir bandykite dar kartą.",
+        "title": "API prisijungimo duomenys",
+        "verified": "Tiekėjas {provider} patvirtintas"
+      },
+      "errors": {
+        "costPrecision": "Naudokite daugiausia 4 skaitmenis po kablelio.",
+        "credentialTooLong": "Prisijungimo duomenys negali viršyti {maximum, plural, one {# simbolio} few {# simbolių} many {# simbolio} other {# simbolių}}.",
+        "loginRequired": "Įveskite API prisijungimo vardą.",
+        "save": "Nepavyko įrašyti tiekėjo ryšio. Bandykite dar kartą.",
+        "saveBeforeContinue": "Prieš tęsdami įrašykite tiekėją.",
+        "secretRequired": "Įveskite API slaptažodį.",
+        "test": "Nepavyko patikrinti tiekėjo ryšio. Bandykite dar kartą.",
+        "testBeforeConnect": "Prieš prijungdami tiekėją {provider}, patikrinkite ryšį."
+      },
+      "modal": {
+        "cancel": "Atsisakyti",
+        "save": "Įrašyti ryšį",
+        "title": "Prijungti tiekėją"
+      },
+      "searchConsole": {
+        "label": "Search Console · Nebūtina",
+        "tooltip": "Search Console rodo užklausas, pagal kurias jūsų svetainė jau reitinguojama. Raktinių žodžių pasiūlymus galima importuoti nemokamai, tačiau pozicijų tikrinti negalima."
+      },
+      "title": "Pozicijų duomenys",
+      "skip": "Praleisti tiekėjo prijungimą ir pridėti raktinius žodžius kaip pristabdytus",
+      "skipLabel": "Praleisti kol kas",
+      "video": {
+        "dataforseo": {
+          "description": "Sukurkite paskyrą, raskite API prisijungimo duomenis ir patvirtinkite paskyrą.",
+          "title": "DataForSEO paskyros sąranka"
+        },
+        "serpapi": {
+          "description": "Sukurkite paskyrą ir raskite savo API raktą.",
+          "title": "SerpApi paskyros sąranka"
+        },
+        "watch": "Žiūrėti sąrankos vadovą"
+      },
+      "description": "Pasirinkite, iš kur gauti pozicijų patikrų duomenis. Tai galėsite pakeisti vėliau skiltyje „Tiekėjai“."
+    },
+    "residency": {
+      "message": "Jūsų duomenys saugomi ir tvarkomi šiame regione: {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Keisti nuosavybę",
+        "connect": "Prijungti",
+        "connecting": "Jungiama...",
+        "loading": "Įkeliamos nuosavybės...",
+        "otherAccount": "Naudoti kitą paskyrą",
+        "select": "Pasirinkti nuosavybę",
+        "useSelected": "Naudoti pasirinktą nuosavybę"
+      },
+      "description": "Nemokamai - importuokite tikras užklausas, spustelėjimus ir rodymus. API rakto nereikia.",
+      "drawer": {
+        "description": "Pasirinkite nuosavybę iš prijungtos Google paskyros.",
+        "noProperties": "Ši paskyra neturi patvirtintų Search Console nuosavybių. Patvirtinkite nuosavybę arba prijunkite kitą Google paskyrą.",
+        "property": "Search Console nuosavybė",
+        "title": "Pasirinkti Search Console nuosavybę"
+      },
+      "errors": {
+        "connectionFailed": "Nepavyko prisijungti prie Search Console.",
+        "propertiesLoad": "Nepavyko įkelti nuosavybių. Bandykite dar kartą arba iš naujo prijunkite paskyrą.",
+        "reconnect": "Norėdami pakeisti nuosavybę, iš naujo prijunkite Google paskyrą.",
+        "selectionUnavailable": "Nuosavybės pasirinkimas nepasiekiamas."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "ir sužinokite, kaip juos sukurti.",
+        "before": "Šiame diegime nesukonfigūruotas Search Console OAuth. Nustatykite",
+        "guide": "sąrankos vadovą",
+        "guideBefore": "Peržiūrėkite",
+        "message": "Šiame diegime nesukonfigūruotas Search Console OAuth. Nustatykite <clientId>GOOGLE_CLIENT_ID</clientId> ir <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Peržiūrėkite <guide>sąrankos vadovą</guide> ir sužinokite, kaip juos sukurti."
+      },
+      "status": {
+        "connected": "Prijungta",
+        "ready": "Paruošta prijungti"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Paleiskite ir atidarykite skydelį",
+        "title": "Pirmoji patikra"
+      },
+      "keywords": {
+        "description": "Raktiniai žodžiai ir numatytieji sekimo nustatymai",
+        "title": "Raktiniai žodžiai"
+      },
+      "provider": {
+        "description": "Pozicijų patikros ir paieškos įžvalgos",
+        "title": "Pozicijų duomenys"
+      },
+      "website": {
+        "description": "Pavadinimas ir domenas",
+        "title": "Svetainė"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Patvirtinti domeną",
+        "description": "Pasirinktinai - atrakinkite nemokamą patikrą"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, atlikta",
+      "steps": "Supažindinimo žingsniai",
+      "progress": "Supažindinimo eiga",
+      "stepCount": "Žingsnis {currentStep, number} iš {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Sąranka",
+      "watchProviderSetup": "Žiūrėti tiekėjo sąranką",
+      "watchSetup": "Žiūrėti sąrankos vaizdo įrašą"
+    },
+    "tracking": {
+      "bothDevices": "Kompiuteris, mobilusis",
+      "depth": "SERP gylis",
+      "depthHelp": "Tikrinami pirmieji rezultatai (Top {depth, number}). Žemesnės pozicijos rodomos kaip nerastos ir nesukelia įspėjimų. {visibilityDepth, plural, =0 {} one {Pasirinkite Top # arba giliau, kad būtų atnaujinamas matomumas.} few {Pasirinkite Top # arba giliau, kad būtų atnaujinamas matomumas.} many {Pasirinkite Top # arba giliau, kad būtų atnaujinamas matomumas.} other {Pasirinkite Top # arba giliau, kad būtų atnaujinamas matomumas.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Taikoma šiems raktiniams žodžiams. Vėliau kiekvieną raktinį žodį galėsite pakeisti atskirai.",
+      "devices": "Įrenginiai",
+      "frequency": "Dažnis",
+      "moreChecks": "Daugiau vietų ar įrenginių reiškia daugiau tiekėjo patikrų.",
+      "title": "Numatytieji sekimo nustatymai",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Tikrinama svetainė...",
+      "description": "Įveskite svetainę, kurią norite sekti.",
+      "errors": {
+        "projectLimit": "Šios paskyros limitas: {limit, plural, one {# projektas} few {# projektai} many {# projekto} other {# projektų}}. Prieš kurdami naują projektą, vieną ištrinkite.",
+        "invalid": "Įveskite svetainę, pavyzdžiui, example.com.",
+        "required": "Įveskite savo svetainę.",
+        "tooLong": "Įveskite trumpesnį svetainės URL.",
+        "updateUnavailable": "Svetainės pakeisti nepavyko. Bandykite dar kartą."
+      },
+      "label": "Jūsų svetainė",
+      "matchingHint": "www ir visi jūsų domeno subdomenai priskiriami jūsų svetainei - šiuo metu atitikimo taisyklė fiksuota, o pasirinktinis srities valdymas planuojamas ateityje.",
+      "placeholder": "https://example.com",
+      "projectName": "Projekto pavadinimas: {name}",
+      "projectNameFallback": "Kaip projekto pavadinimą naudosime svetainės adresą.",
+      "saving": "Įrašomas projektas...",
+      "trackingStarted": "Domenas {domain} sekamas nuo {date}",
+      "trackingStartedDescription": "Ši svetainė jau turi pozicijų patikrų. Norėdami sekti kitą svetainę, sukurkite naują projektą.",
+      "title": "Svetainė",
+      "freeCheckHint": "Kitame žingsnyje patvirtinkite domeno nuosavybę, kad atrakintumėte 1 nemokamą patikrą iki 25 raktažodžių (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Patvirtinkite domeno nuosavybę",
+      "optionalBadge": "Pasirinktinai",
+      "description": "Patvirtinkite, kad ši svetainė priklauso jums, ir atrakinkite 1 nemokamą pozicijų patikrą iki 25 raktažodžių (0 USD, 1 psl.). Tai galite padaryti ir vėliau projekto nustatymuose.",
+      "verifiedBanner": "Domenas patvirtintas - nemokama iki 25 raktažodžių patikra (0 USD) atrakinta. Tęskite ir pridėkite raktažodžius.",
+      "gscTitle": "Greičiausia: Google Search Console",
+      "gscDescription": "Patvirtinimas 1 spustelėjimu, jei jūsų Google paskyra jau valdo šią nuosavybę, plius populiarių užklausų pasiūlymai kitame žingsnyje.",
+      "dnsTitle": "Arba patvirtinkite per DNS TXT įrašą",
+      "dnsDescription": "Pridėkite vieną TXT įrašą pas savo DNS teikėją ir patikrinkite čia.",
+      "haveOwnKey": "Turite savo SERP API raktą?",
+      "connectOwnKey": "Prijungti API raktą",
+      "skipForNow": "Praleisti dabar",
+      "backToVerifyPrompt": "Norite pirmiausia išbandyti nemokamą iki 25 raktažodžių patikrą (0 USD)?",
+      "backToVerify": "Patvirtinti domeną",
+      "freeCheckBadge": "1 nemokama patikra · iki 25 raktažodžių · 0 USD",
+      "gscBadge": "Greičiausia",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Sukurti projektą",
+      "description": "Įveskite savo svetainės URL — visa kita galėsite sukonfigūruoti vėliau programoje.",
+      "submit": "Sukurti projektą",
+      "freeCheckNote": "Sukūrę projektą, patvirtinkite domeną skiltyje „Darbo pradžia“, kad atrakintumėte 1 nemokamą patikrą iki 25 raktažodžių (0 USD)."
+    }
+  }
+}

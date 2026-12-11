@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "L’app non ha potuto visualizzare questa pagina. Ricarica per riprovare.",
+      "retry": "Ricarica l’app",
+      "title": "Si è verificato un errore"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Torna all’app",
+        "description": "Il rank tracker non ha potuto completare questa richiesta. Riprova, oppure torna all’app mentre questa pagina viene ripristinata.",
+        "retry": "Riprova",
+        "status": "500 - errore del server",
+        "title": "Il rank tracker ha riscontrato un errore"
+      },
+      "notFound": {
+        "backToApp": "Torna all’app",
+        "description": "Questa pagina potrebbe essere stata spostata, oppure non è mai esistita.",
+        "status": "404 - non trovata",
+        "title": "Questa pagina non è disponibile"
+      }
+    }
+  }
+}

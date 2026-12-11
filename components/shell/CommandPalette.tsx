@@ -8,6 +8,7 @@ import {
   commandGroups,
   filterGroups,
   type PaletteMarket,
+  type PaletteProject,
 } from "@/components/shell/command-palette-groups";
 import {
   CommandRegistryProvider,
@@ -65,6 +66,7 @@ export function CommandPaletteTrigger({ variant }: Readonly<CommandPaletteTrigge
 }
 
 export type CommandPaletteProviderProps = {
+  allProjects?: boolean;
   children: ReactNode;
   defaultOpen?: boolean;
   enabledExperimentalModules?: readonly ExperimentalModuleKey[];
@@ -72,17 +74,21 @@ export type CommandPaletteProviderProps = {
   markets?: readonly PaletteMarket[];
   projectId: string;
   projectRef: string;
+  workspaces?: readonly PaletteProject[];
 };
 
 const NO_MARKETS: readonly PaletteMarket[] = [];
+const NO_PROJECTS: readonly PaletteProject[] = [];
 
 export function CommandPaletteProvider({
+  allProjects = false,
   children,
   defaultOpen = false,
   enabledExperimentalModules = [],
   markets = NO_MARKETS,
   projectId,
   projectRef,
+  workspaces = NO_PROJECTS,
 }: Readonly<CommandPaletteProviderProps>) {
   const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
@@ -115,6 +121,7 @@ export function CommandPaletteProvider({
         >
           {children}
           <CommandPalette
+            allProjects={allProjects}
             markets={markets}
             enabledExperimentalModules={enabledExperimentalModules}
             onClose={closePalette}
@@ -123,6 +130,7 @@ export function CommandPaletteProvider({
             projectRef={projectRef}
             query={query}
             setQuery={setQuery}
+            workspaces={workspaces}
           />
         </div>
       </CommandRegistryProvider>
@@ -131,6 +139,7 @@ export function CommandPaletteProvider({
 }
 
 type CommandPaletteProps = {
+  allProjects: boolean;
   markets: readonly PaletteMarket[];
   enabledExperimentalModules: readonly ExperimentalModuleKey[];
   open: boolean;
@@ -139,9 +148,11 @@ type CommandPaletteProps = {
   projectRef: string;
   query: string;
   setQuery: (query: string) => void;
+  workspaces: readonly PaletteProject[];
 };
 
 function CommandPalette({
+  allProjects,
   markets,
   enabledExperimentalModules,
   open,
@@ -150,12 +161,13 @@ function CommandPalette({
   projectRef,
   query,
   setQuery,
+  workspaces,
 }: Readonly<CommandPaletteProps>) {
   const t = useTranslations("shell.commandPalette");
   const navigation = useTranslations("shell.navigation");
   const pathname = usePathname();
   const router = useRouter();
-  const { keywordHits, search } = useKeywordSearch(projectId);
+  const { keywordHits, search } = useKeywordSearch(projectId, !allProjects);
   const registeredCommands = useRegisteredCommands();
 
   const contextual: CommandGroup[] =
@@ -186,6 +198,9 @@ function CommandPalette({
         markets,
         navContextFromPathname(pathname),
         enabledExperimentalModules,
+        ...(allProjects || workspaces.length > 0
+          ? ([{ allProjects, projects: workspaces }] as const)
+          : []),
       ),
     ],
     query,
@@ -236,7 +251,7 @@ function CommandPalette({
               className="min-w-0 flex-1 bg-transparent py-2 text-[16px] font-medium text-fg outline-none placeholder:text-[12px] placeholder:leading-4 focus-visible:outline-none sm:text-[15px]"
               data-cmdk-input
               onChange={(event) => handleQueryChange(event.target.value)}
-              placeholder={t("placeholder")}
+              placeholder={t(allProjects ? "placeholderAllProjects" : "placeholder")}
               ref={(node) => node?.focus()}
               value={query}
             />

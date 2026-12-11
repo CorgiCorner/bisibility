@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Experimentele modules",
+    "description": "Schakel een experimentele module in voor dit project. Uitgeschakelde modules zijn niet beschikbaar in de navigatie.",
+    "module": {
+      "competitors": "Concurrenten"
+    },
+    "saveError": "Experimentele modules konden niet worden opgeslagen."
+  }
+}

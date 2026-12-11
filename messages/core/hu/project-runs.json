@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Futások",
+      "runsSections": "Futások szakaszai",
+      "schedules": "Ütemezések"
+    },
+    "filters": {
+      "active": "Aktív",
+      "all": "Összes",
+      "allSources": "Összes forrás",
+      "allStatuses": "Összes állapot",
+      "finished": "Befejezett",
+      "needsAttention": "Figyelmet igényel",
+      "rankChecks": "Pozícióellenőrzések",
+      "runSource": "Futás forrása",
+      "runStatus": "Futás állapota",
+      "searchConsole": "Search Console",
+      "source": "Forrás:",
+      "status": "Állapot:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Tekintsd át a futáselőzményeket, vagy válassz másik állapotot a befejezett futások megkereséséhez.",
+      "activeTitle": "Nincs folyamatban lévő futás",
+      "clearFilters": "Szűrők törlése",
+      "filteredDescription": "Módosítsd vagy töröld a szűrőket más futások megtekintéséhez.",
+      "filteredTitle": "Nincs egyező futás",
+      "historyDescription": "Itt jelennek meg a pozícióellenőrzések, a Prompt Tracker futásai és a Search Console-importálások.",
+      "historyTitle": "Még nincsenek futások",
+      "loadError": "A futások nem tölthetők be",
+      "manageSchedules": "Ütemezések kezelése",
+      "nextPage": "Következő oldal",
+      "openSearchConsole": "Search Console megnyitása",
+      "plannedDescription": "Az ütemezett pozícióellenőrzések indulás előtt itt jelennek meg.",
+      "plannedSearchConsoleDescription": "A Search Console-importálásoknak nincs ütemezésük.",
+      "plannedSearchConsoleTitle": "Nincs közelgő Search Console-futás",
+      "plannedTitle": "Nincs közelgő futás",
+      "returnToFirstPage": "Vissza az első oldalra",
+      "runCount": "{count, plural, one {# futás} other {# futás}}",
+      "runs": "Futások",
+      "searchConsoleDescription": "Importálj Search Console-adatokat, hogy a futáselőzményei itt jelenjenek meg.",
+      "searchConsoleTitle": "Még nincsenek Search Console-futások",
+      "staleDescription": "A kurzor már nem érvényes ezekhez a szűrőkhöz. A folytatáshoz térj vissza az első oldalra.",
+      "staleTitle": "Ez a „Futások” oldal elavult",
+      "tryAgainDescription": "Próbáld újra. Ha a probléma továbbra is fennáll, térj vissza az első oldalra.",
+      "upcomingRuns": "Közelgő futások",
+      "viewHistory": "Futáselőzmények megtekintése"
+    },
+    "table": {
+      "actions": "Műveletek",
+      "actual": "tényleges",
+      "cost": "Költség",
+      "finalizedDays": "Véglegesített napok",
+      "notAvailable": "Nem elérhető",
+      "notStarted": "Nincs elindítva",
+      "operation": "Feladat",
+      "plannedUpdateFailed": "Nem sikerült frissíteni a tervezett futást. Próbáld újra.",
+      "progress": "Haladás",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projektfutások",
+      "rankCheck": "Pozícióellenőrzés",
+      "rankCheckApi": "API-pozícióellenőrzés",
+      "rankCheckManual": "Kézi pozícióellenőrzés",
+      "rankCheckRetry": "Pozícióellenőrzés újrapróbálása",
+      "rankCheckScheduled": "Ütemezett pozícióellenőrzés",
+      "scope": "Hatókör",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Importálás a Search Console-ból",
+      "started": "Elindítva",
+      "status": "Állapot",
+      "statusLegend": "Állapotok jelentése",
+      "submitted": "Beküldve",
+      "targets": "Célok",
+      "type": "Típus",
+      "unit": "Egység",
+      "updatingPlannedRun": "Tervezett futás frissítése",
+      "keywordCount": "{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+      "reviewIssue": "Probléma áttekintése",
+      "reviewUsage": "Költségkeret és használat áttekintése",
+      "usageUnconfirmed": "A használat megerősítése szükséges",
+      "connectProvider": "Csatlakoztass ezt támogató szolgáltatót",
+      "providerUnavailable": "A szolgáltató nem érhető el",
+      "workerUnavailable": "A worker nem érhető el",
+      "marketPaused": "A piac szüneteltetve",
+      "noActiveKeywords": "Nincsenek aktív kulcsszavak",
+      "reviewBlocker": "Tekintsd át, mi blokkolja ezt a futást",
+      "targetProgress": "{completed, number} / {total, plural, one {# cél} other {# cél}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# véglegesített nap} other {# véglegesített nap}}",
+      "aiTrackingRun": "Prompt Tracker mérés",
+      "sampleCount": "Minták: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# minta} other {# minta}}",
+      "costUnknown": "A költség nincs megerősítve",
+      "knownCost": "Ismert költség {cost} + nem megerősített",
+      "actualCost": "Költség {cost}",
+      "planRequired": "Blokkolva: csomag szükséges",
+      "verifyProvider": "Blokkolva: szolgáltató ellenőrzése szükséges",
+      "blockReason": "Blokkolva: {reason}"
+    },
+    "actions": {
+      "actionsFor": "{title} műveletei",
+      "deleteRun": "Futás törlése",
+      "plannedUpdateFailed": "Nem sikerült frissíteni a tervezett futást. Próbáld újra.",
+      "runNow": "Futtatás most",
+      "skipOnce": "Egyszeri kihagyás",
+      "viewDetails": "Részletek megtekintése"
+    },
+    "timeline": {
+      "all": "Összes",
+      "active": "Folyamatban",
+      "upcoming": "Indításra vár",
+      "history": "Előzmények",
+      "sections": "Futás idővonala",
+      "activeHint": "A korábban indultak elöl",
+      "upcomingHint": "A legkorábbiak elöl.",
+      "historyHint": "A legutóbb befejezettek elöl",
+      "noActiveKeywords": "Nincsenek aktív kulcsszavak",
+      "when": "Mikor",
+      "finishedAt": "Befejezve",
+      "plannedFor": "Tervezett időpont",
+      "retryFrom": "Újrapróbálás ekkortól",
+      "readyFrom": "Elérhető ekkortól",
+      "parallelWorkers": "A workerek párhuzamosan futhatnak.",
+      "oldestFirst": "Legrégebbi elöl",
+      "newestFirst": "Legújabb elöl",
+      "waiting": "Indításra vár",
+      "waitingHint": "Várakozó futások. A dátumok a rögzítésnek megfelelően jelennek meg.",
+      "due": "Az indítási időpont elmúlt",
+      "dueHint": "Várakozó feladatok, amelyek rögzített indítási vagy újrapróbálási időpontja már elmúlt.",
+      "later": "Későbbre ütemezve",
+      "laterHint": "Későbbi ütemezett időpontra vár.",
+      "pastFailuresHint": "Korábbi, problémával végződött futások. Ezek nem jelenlegi várakozó futások.",
+      "attention": "Figyelmet igényel",
+      "pastScheduled": "Lejárt ütemezett időpont",
+      "pastScheduledDays": "Nincs elindítva · {count, plural, one {# napja elmúlt az ütemezett időpont} other {# napja elmúlt az ütemezett időpont}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Tervezve",
+        "description": "Az AI-mérés indításra vár."
+      },
+      "running": {
+        "label": "Fut",
+        "description": "Az AI-mérés mintái feldolgozás alatt állnak."
+      },
+      "completed": {
+        "label": "Befejezve",
+        "description": "Az AI-mérés befejeződött."
+      },
+      "partial": {
+        "label": "Részleges",
+        "description": "Az AI-mérésnek csak egy része fejeződött be sikeresen."
+      },
+      "blocked": {
+        "label": "Blokkolva",
+        "description": "Az AI-mérés nem folytatható."
+      },
+      "failed": {
+        "label": "Sikertelen",
+        "description": "Az AI-mérés sikertelen."
+      },
+      "cancelled": {
+        "label": "Megszakítva",
+        "description": "Az AI-mérést megszakították."
+      },
+      "skipped": {
+        "label": "Kihagyva",
+        "description": "Az AI-mérés kimaradt. Nézd meg az okát."
+      },
+      "cost_limit_exceeded": {
+        "label": "Költségkeret túllépve",
+        "description": "Az AI-mérés a költségkeret túllépése miatt maradt ki."
+      },
+      "status_unavailable": {
+        "label": "Az állapot nem elérhető",
+        "description": "Az AI-mérés állapota nem azonosítható."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker eredmények",
+      "back": "Vissza a Futásokhoz",
+      "next": "Következő minták",
+      "empty": "Ehhez a futáshoz nem maradt meg minta.",
+      "answer": "Megőrzött válasz",
+      "citations": "Hivatkozott oldalak",
+      "observed": "Megfigyelés időpontja",
+      "model": "Modell",
+      "measurement": "Mérés",
+      "measurements": {
+        "answer_present": "Válasz elérhető",
+        "aio_not_present": "AI Overview hiányzik",
+        "partial": "Részleges eredmény",
+        "unavailable": "Nem elérhető",
+        "failed": "Sikertelen",
+        "unknown": "Ismeretlen"
+      }
+    },
+    "summary": {
+      "title": "Ellenőrzés összegzése",
+      "withdrawn": "Ezt az összegzést visszavonták.",
+      "down": "Romlás",
+      "up": "Javulás",
+      "failed": "Sikertelen",
+      "under_review": "Felülvizsgálat alatt",
+      "quiet": "Változatlan / új",
+      "unavailable": "Nem elérhető ellenőrzés",
+      "openRuns": "Megnyitás a „Futások” oldalon",
+      "thresholds": "Top {topN}; {positionMove}+ pozíciós változás",
+      "version": "Összegzés {version}. verzió",
+      "keyword": "Kulcsszó",
+      "market": "Piac",
+      "positions": "Előző → aktuális",
+      "incident": "{count, plural, one {# kapcsolódó incidens} other {# kapcsolódó incidens}}",
+      "run": "Futás: {run}",
+      "classification": "Osztályozás a beolvasás időpontjában: {classification}",
+      "noResult": "Nincs eredmény"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Canais",
+      "description": "Para onde vai um alerta assim que é disparado. As condições de alerta são configuradas no ecrã de Alertas.",
+      "eventsAndChannels": "Eventos e canais",
+      "event": "Evento",
+      "inApp": "Na app",
+      "email": "Email",
+      "alertFired": "Alerta disparado",
+      "checkComplete": "Notificações de verificações",
+      "importFinished": "Importação concluída",
+      "invite": "Convite",
+      "weeklyReport": "Relatório semanal",
+      "unavailable": "{label} não está disponível",
+      "unavailableHelp": "Um traço significa que o canal não existe para esse evento - o relatório semanal é um email e é enviado apenas uma vez por semana. Os emails de convite são transacionais e enviados para o convidado; estas preferências não os controlam.",
+      "saveError": "Não foi possível confirmar se as alterações foram guardadas. A mostrar as preferências guardadas.",
+      "providerIncident": "Incidentes dos fornecedores"
+    },
+    "delivery": {
+      "title": "Endereço de entrega",
+      "description": "O endereço que recebe os emails de notificação.",
+      "manageEmail": "Gerir email",
+      "deliveredTo": "As notificações são enviadas para <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notificações de verificações",
+      "modes": {
+        "all": "Todas",
+        "important": "Importantes",
+        "none": "Nenhumas"
+      },
+      "descriptions": {
+        "all": "Resumos manuais e todas as janelas de verificação agendadas.",
+        "important": "Resumos manuais, alterações significativas e falhas.",
+        "none": "Sem resumos de verificações. Os incidentes de fornecedores têm uma opção separada."
+      },
+      "checkNotificationTopN": "Entrada ou saída do top-N",
+      "checkNotificationPositionMove": "Variação mínima de posição",
+      "thresholdError": "Introduz um número inteiro de 1 a 100.",
+      "significantChange": "Alteração significativa",
+      "positions": "posições",
+      "optionDescriptions": {
+        "all": "Todos os resumos de verificações",
+        "important": "Alterações significativas e falhas",
+        "none": "Resumos de verificações desligados"
+      }
+    }
+  }
+}

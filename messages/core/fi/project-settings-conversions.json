@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konversiot määritetään kerran tässä projektissa. Jokainen yhdistetty analytiikkalähde säilyttää omat päiväkohtaiset lukunsa, ja oletusnäkymä käyttää ensisijaista lähdettä.",
+    "sources": {
+      "title": "Lähteet",
+      "description": "Valitse oletusnäkymän ensisijainen lähde. Vaihto säilyttää jokaisen lähteen datan ja lisää merkinnän kaavioon.",
+      "connected": "Yhdistetty",
+      "notConnected": "Ei yhdistetty",
+      "connect": "Yhdistä",
+      "primary": "Ensisijainen",
+      "primaryFor": "Ensisijainen lähde: {source}",
+      "last28": "{count} viimeisen 28 päivän aikana",
+      "lastDay": "Viimeisin päivä, jolta on dataa: {date}",
+      "noData": "Ei vielä konversiodataa",
+      "ga4Together": "GA4 raportoi kaikki avaintapahtumat yhdessä.",
+      "plausibleOrganic": "Orgaanisen haun tavoitekonversiot, yksi päiväkohtainen luku laskeutumissivua kohden.",
+      "syncNow": "Synkronoi nyt",
+      "syncing": "Synkronoidaan...",
+      "syncError": "Lähdettä ei voitu synkronoida.",
+      "syncActivation": "Tämän lähteen synkronointi vaatii maksullisen paketin. Aktivoi maksullinen paketti synkronointia varten. Jo tuotu data pysyy käytettävissä.",
+      "confirmTitle": "Vaihdetaanko ensisijainen konversiolähde?",
+      "confirmBody": "Kaaviot käyttävät oletusnäkymässä lähdettä {source}. Aiempi data säilyy, ja kaavioon lisätään merkintä, joka selittää mahdollisen poikkeaman lukemissa.",
+      "confirmAction": "Vaihda ensisijainen lähde",
+      "cancel": "Peruuta",
+      "error": "Ensisijaista lähdettä ei voitu tallentaa."
+    },
+    "comparison": {
+      "title": "Kaikki lähteet rinnakkain",
+      "description": "Käytössä olevat konversiot viimeisen 28 päivän ajalta, yksi sarake kutakin yhdistettyä lähdettä kohden.",
+      "goal": "Konversio",
+      "primary": "Ensisijainen",
+      "notReported": "Ei raportoitu",
+      "empty": "Ei käytössä olevia konversioita viimeisen 28 päivän aikana.",
+      "tableLabel": "Konversiot lähteittäin"
+    },
+    "goals": {
+      "title": "Konversiot",
+      "description": "Nimeä konversio uudelleen tässä projektissa tai lopeta sen laskeminen. Nimi työkalussa säilyy sellaisena kuin lähde sen raportoi.",
+      "emptyTitle": "Ei vielä konversioita",
+      "emptyDescription": "Kun yhdistetty lähde raportoi konversion, se näkyy täällä.",
+      "sourceName": "Nimi työkalussa",
+      "displayNameLabel": "Näyttönimi konversiolle {name}",
+      "enabled": "Käytössä",
+      "countsRevenue": "Laskee tuoton",
+      "last28": "Viimeiset 28 päivää",
+      "error": "Konversiota ei voitu tallentaa."
+    }
+  }
+}

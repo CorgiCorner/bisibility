@@ -17,6 +17,7 @@ import {
   type SetupStepId,
   type SetupStepState,
   setupChecklistSteps,
+  sortChecklistSteps,
 } from "@/lib/getting-started/setup-steps";
 import { useMediaQuery } from "@/lib/ui/use-media-query";
 import { CaretRightIcon as CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight";
@@ -24,6 +25,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { StepGlyph } from "./StepGlyph";
 import { StepStateMeta } from "./StepStateMeta";
+import { useChecklistReorderAnimation } from "./use-checklist-reorder-animation";
 import { VideoWalkthrough } from "./VideoWalkthrough";
 import { Walkthrough } from "./Walkthrough";
 
@@ -32,6 +34,7 @@ type GettingStartedChecklistProps =
   | {
       competitorActions: CompetitorSetupActions;
       context: SetupContext;
+      hideOrdinaryRunCta?: boolean;
       now: Date;
       onCta: (cta: SetupCta) => void;
       readOnly?: false;
@@ -66,9 +69,13 @@ function StepResultBadge({ id, result }: Readonly<{ id: string; result: SetupCom
 export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistProps>) {
   const interactive = props.readOnly ? null : props;
   const t = useTranslations("projectGettingStarted");
-  const steps = props.readOnly
+  const rawSteps = props.readOnly
     ? props.steps
     : setupChecklistSteps(props.context, resolveSetupProgress(props.context).steps);
+  const steps = sortChecklistSteps(rawSteps);
+  const { listRef, registerItem } = useChecklistReorderAnimation(
+    steps.map(({ definition }) => definition.id),
+  );
   const initialId =
     steps.find(({ state }) => state.family !== "done" && state.family !== "skipped")?.definition
       .id ?? steps[0]?.definition.id;
@@ -103,6 +110,7 @@ export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistP
     return (
       <Walkthrough
         expanded={expanded}
+        hideRunCta={interactive.hideOrdinaryRunCta}
         id={id}
         onCta={(cta) => recordCta(id, cta, "primary")}
         state={state}
@@ -110,13 +118,18 @@ export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistP
     );
   }
 
+  const showVideoColumn =
+    interactive &&
+    selected &&
+    !(interactive.hideOrdinaryRunCta && selected.definition.id === "first_check");
+
   return (
     <Card className="overflow-hidden p-0" radius="card">
       <div
-        className={`grid min-w-0 ${interactive ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : ""}`}
+        className={`grid min-w-0 ${showVideoColumn ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : ""}`}
       >
         <section aria-label={t("header.label")} className="min-w-0">
-          <ol className="m-0 list-none p-0">
+          <ol ref={listRef} className="m-0 list-none p-0">
             {steps.map(({ definition, result, state }, index) => {
               const titleId = `setup-step-${definition.id}-title`;
               const metaId = `setup-step-${definition.id}-meta`;
@@ -125,7 +138,12 @@ export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistP
               const expanded =
                 interactive !== null && (isDesktop ? selectedId : mobileOpenId) === definition.id;
               return (
-                <li className={index === 0 ? "" : "border-t border-border"} key={definition.id}>
+                <li
+                  ref={registerItem(definition.id)}
+                  className={index === 0 ? "" : "border-t border-border"}
+                  data-step-id={definition.id}
+                  key={definition.id}
+                >
                   <div
                     className={`relative flex items-center gap-3 px-5 pt-3.5 ${expanded ? "pb-1.5" : "pb-3.5"}`}
                   >
@@ -157,6 +175,7 @@ export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistP
                       </span>
                       {interactive && hasMeta ? (
                         <StepStateMeta
+                          hideRunCta={interactive.hideOrdinaryRunCta}
                           id={metaId}
                           now={interactive.now}
                           onCta={(cta) => recordCta(definition.id, cta, "accelerate")}
@@ -192,7 +211,7 @@ export function GettingStartedChecklist(props: Readonly<GettingStartedChecklistP
             })}
           </ol>
         </section>
-        {interactive && selected ? (
+        {showVideoColumn ? (
           <section className="hidden min-w-0 self-start p-5 lg:flex">
             <VideoWalkthrough
               step={selected.definition.id}

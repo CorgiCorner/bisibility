@@ -124,6 +124,7 @@ export async function authenticateMcpOAuthRequest(req: Request): Promise<OAuthAu
           memberships: { select: { projectId: true, role: true } },
           name: true,
           publicId: true,
+          role: true,
         },
         where: { id: userId },
       }),
@@ -151,6 +152,7 @@ export async function authenticateMcpOAuthRequest(req: Request): Promise<OAuthAu
         id: user.id,
         name: user.name,
         publicId: user.publicId,
+        role: user.role,
       },
     },
   };

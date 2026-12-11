@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Aktionen",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Keyword hinzufügen",
+        "exportKeywords": "Rank Tracker: Keywords exportieren",
+        "importCsv": "Rank Tracker: CSV importieren",
+        "signOut": "Abmelden",
+        "toggleTheme": "Design wechseln",
+        "newProject": "New project"
+      },
+      "close": "Schließen",
+      "closeAriaLabel": "Befehlspalette schließen",
+      "dialogAriaLabel": "Befehlspalette",
+      "groups": {
+        "keywords": "Keywords",
+        "markets": "Märkte",
+        "navigate": "Navigation",
+        "onThisPage": "Auf dieser Seite",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Konto",
+        "downloadFile": "Datei herunterladen",
+        "goTo": "Wechseln zu",
+        "keyword": "Keyword",
+        "market": "Markt",
+        "newKeyword": "Neues Keyword",
+        "theme": "Design",
+        "uploadFile": "Datei hochladen",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} in {market}",
+      "navigation": {
+        "docs": "Dokumentation und Self-Hosting"
+      },
+      "noMatches": "Keine Treffer",
+      "open": "Öffnen",
+      "placeholder": "Keywords, Ansichten und Aktionen suchen...",
+      "search": "Suche",
+      "searchTooltip": "Suche ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Seitenleiste einklappen",
+      "expandSidebar": "Seitenleiste ausklappen",
+      "badges": {
+        "experimental": "Experimentell",
+        "new": "neu"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Verfolge Rankings, recherchiere Keywords und prüfe Websites, Backlinks sowie den Zustand der Website."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "KI",
+          "tooltip": "Verfolge die Markensichtbarkeit in KI-Antworten."
+        },
+        "reports": {
+          "label": "Daten und Berichte",
+          "tag": "DATEN",
+          "tooltip": "Prüfe verbundene Suchdaten und gespeicherte Berichte."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Projektkonfiguration und gemeinsame Vorgänge."
+        }
+      },
+      "items": {
+        "alerts": "Alerts",
+        "backlinks": "Backlinks",
+        "competitors": "Wettbewerber",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Installation",
+        "integrations": "Anbieter",
+        "keywordResearch": "Keyword-Recherche",
+        "markets": "Märkte",
+        "rankTracker": "Rank Tracker",
+        "runs": "Durchläufe",
+        "schedules": "Zeitpläne",
+        "usage": "Nutzung",
+        "pages": "Seiten",
+        "searchConsole": "Search Console",
+        "annotations": "Annotationen",
+        "settings": "Einstellungen",
+        "aiVisibility": "Markensichtbarkeit",
+        "promptResearch": "Prompt-Recherche",
+        "promptExplorer": "Modell-Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontext",
+        "agentReports": "Berichte",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ki-suche",
+          "promptTracker": "prompt-tracker",
+          "promptResearch": "prompt-recherche",
+          "brandVisibility": "markensichtbarkeit"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt-playground",
+          "compareModels": "modelle vergleichen",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agent-berichte"
+        }
+      },
+      "menu": "Menü"
+    },
+    "notifications": {
+      "empty": "Keine Benachrichtigungen",
+      "markAllRead": "Alle als gelesen markieren",
+      "markReadError": "Benachrichtigungen konnten nicht als gelesen markiert werden. Versuche es erneut.",
+      "title": "Benachrichtigungen",
+      "incident": {
+        "title": "Prüfung der Anbieternachweise",
+        "resolved": "Prüfung der Anbieternachweise abgeschlossen.",
+        "noRepeat": "Diese Checks wurden nicht automatisch wiederholt.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# Ergebnis in Prüfung} other {# Ergebnisse in Prüfung}}",
+        "resultRecoveredCount": "{count, plural, one {# wiederhergestelltes Ergebnis} other {# wiederhergestellte Ergebnisse}}",
+        "resultPartialCount": "{count, plural, one {# Teilergebnis} other {# Teilergebnisse}}",
+        "resultProviderErrorCount": "{count, plural, one {# Anbieterfehler} other {# Anbieterfehler}}",
+        "resultMissingCount": "{count, plural, one {# fehlendes Ergebnis} other {# fehlende Ergebnisse}}",
+        "costMeasuredCount": "{count, plural, one {Kosten für # Check gemessen} other {Kosten für # Checks gemessen}}",
+        "costUnknownCount": "{count, plural, one {Kosten für # Check unbekannt} other {Kosten für # Checks unbekannt}}",
+        "costUnderReviewCount": "{count, plural, one {Kosten für # Check in Prüfung} other {Kosten für # Checks in Prüfung}}",
+        "costConflictCount": "{count, plural, one {Kostenkonflikt bei # Check} other {Kostenkonflikt bei # Checks}}"
+      },
+      "summary": {
+        "manualTitle": "Zusammenfassung des manuellen Checks",
+        "scheduledTitle": "Geplante Checks: {window} UTC",
+        "down": "{count, plural, one {# schlechter} other {# schlechter}}",
+        "up": "{count, plural, one {# besser} other {# besser}}",
+        "failed": "{count, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}",
+        "under_review": "{count, plural, one {# in Prüfung} other {# in Prüfung}}",
+        "unchanged": "{count, plural, one {# unverändert} other {# unverändert}}",
+        "new": "{count, plural, one {# neu} other {# neu}}",
+        "linkedIncidents": "{count, plural, one {# verknüpfter Vorfall} other {# verknüpfte Vorfälle}}",
+        "clientScheduledTitle": "Geplante Checks: {window} ({timeZone})",
+        "viewRuns": "Durchläufe anzeigen",
+        "viewIncident": "Vorfall anzeigen"
+      },
+      "openIncidents": "Offene Vorfälle",
+      "allNotifications": "Alle Benachrichtigungen",
+      "filterError": "Offene Vorfälle konnten nicht geladen werden.",
+      "allTab": "Alle",
+      "incidentsTab": "Vorfälle",
+      "accountBlock": {
+        "title": "Verbindung mit {provider} pausiert",
+        "body": "Prüfe das Anbieterkonto unter „Anbieter“. Dein bestehender Zeitplan bleibt gespeichert.",
+        "resolvedTitle": "{provider}-Konto bestätigt",
+        "resolvedBody": "Künftige Checks können diese Verbindung nutzen, eine verbleibende Abrechnungssperre gilt aber weiter. Verpasste Checks werden nicht automatisch wiederholt.",
+        "billing": "Prüfe unter „Anbieter“ die Zahlung oder die verfügbare Kapazität des Anbieterkontos.",
+        "credentials": "Bitte den Projektinhaber, die Zugangsdaten des Anbieters unter „Anbieter“ zu aktualisieren.",
+        "restricted": "Prüfe die Berechtigungen des Anbieterkontos unter „Anbieter“."
+      }
+    },
+    "operations": {
+      "actionError": "Dieser Vorgang konnte nicht aktualisiert werden. Aktualisiere die Seite und versuche es erneut.",
+      "activity": "Aktivität",
+      "closeActivity": "Aktivität schließen",
+      "gsc": {
+        "states": {
+          "completed": "Abgeschlossen",
+          "delayed": "Verzögert",
+          "failed": "Fehlgeschlagen",
+          "importing": "Wird importiert",
+          "paused": "Pausiert",
+          "queued": "In der Warteschlange",
+          "reconnectRequired": "Neuverbindung erforderlich",
+          "statusUnavailable": "Status nicht verfügbar",
+          "waitingForData": "Warten auf Daten",
+          "waitingForGoogle": "Warten auf Google"
+        },
+        "title": "Search-Console-Import"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Gemeldete Anbieterkosten in diesem Monat (UTC): {spent}. Monatliches Budgetlimit des Projekts: {cap}. Prüfe die Nutzung auf aktuelle Limits und offene Abrechnungen.",
+          "budgetWithoutAmounts": "Die Nutzung muss geprüft werden. Prüfe Budget und offene Abrechnung, bevor du es erneut versuchst.",
+          "keywordArchived": "Dieses Keyword wurde vor dem Start des Rank-Checks archiviert, deshalb wurde der Check gestoppt, bevor Kosten entstanden.",
+          "marketInactive": "Der Markt dieses Keywords ist pausiert, deshalb wurde der Rank-Check gestoppt, bevor Kosten entstanden.",
+          "noProvider": "Prüfe die gewählte Datenquelle unter „Anbieter“, um diesen Durchlauf zu starten.",
+          "providerUnavailable": "Der Anbieter ist gerade nicht erreichbar. Der Durchlauf startet von selbst, sobald die Verbindung wieder steht.",
+          "waiting": "Dieser Durchlauf wartet auf den Start. Er wird automatisch fortgesetzt, sobald das möglich ist.",
+          "workerCloud": "Der Hintergrund-Worker ist gerade nicht erreichbar. Der Durchlauf startet von selbst, sobald die Verbindung wieder steht.",
+          "workerSelfHost": "Der Hintergrund-Worker läuft nicht. Starte ihn neu, dann startet der Durchlauf von selbst."
+        },
+        "keywordCount": "{count, plural, one {# Keyword} other {# Keywords}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "alle getrackten Keywords",
+          "filter": "Filter",
+          "legacy_schedule": "Zeitplan",
+          "rerun": "Auswahl für erneuten Durchlauf",
+          "retry_failed": "fehlgeschlagene Ziele",
+          "scheduled_due": "fällige Zeitplaneinträge",
+          "selected": "ausgewählte Keywords",
+          "single": "ein Keyword"
+        },
+        "targetUnit": "{count, plural, one {Ziel} other {Ziele}}",
+        "titles": {
+          "api": "API-Durchlauf",
+          "manual": "Manueller Durchlauf",
+          "retry": "Erneuter Durchlauf",
+          "scheduled": "Geplanter Durchlauf"
+        }
+      },
+      "emptyDescription": "Gerade läuft kein Rank-Check und kein Import. Abgeschlossene Rank-Checks bleiben unter Durchläufe verzeichnet, Importe unter Search Console.",
+      "emptyTitle": "Aktuell läuft nichts",
+      "pillAria": "{count, plural, =0 {Keine Vorgänge} one {# Vorgang ({state}), Aktivität öffnen} other {# Vorgänge ({state}), Aktivität öffnen}}",
+      "pillTitle": "{count, plural, =0 {Keine Vorgänge} one {# Vorgang ({state})} other {# Vorgänge ({state})}}",
+      "runs": "Durchläufe",
+      "stale": "Live-Updates sind nicht verfügbar. Es werden die zuletzt bekannten Vorgänge angezeigt.",
+      "states": {
+        "blocked": "blockiert",
+        "failed": "fehlgeschlagen",
+        "running": "läuft",
+        "waiting": "wartet"
+      },
+      "viewAll": "Alle Durchläufe anzeigen",
+      "recent": {
+        "title": "Letzte Durchläufe",
+        "pill": "kürzlich",
+        "dismiss": "Ausblenden",
+        "counts": "{completed, plural, one {# abgeschlossen} other {# abgeschlossen}} · {up, plural, one {# besser} other {# besser}} · {down, plural, one {# schlechter} other {# schlechter}} · {failed, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}",
+        "underReview": "{count, number} in Prüfung",
+        "incident": "Vorfall anzeigen",
+        "outcomes": {
+          "succeeded": "Abgeschlossen",
+          "partial": "Teilweise abgeschlossen",
+          "failed": "Fehlgeschlagen",
+          "deferred": "Zurückgestellt",
+          "unconfirmed": "Unbestätigt"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Testphase",
+      "trialDaysShort": "{days, plural, one {Testphase · # Tag} other {Testphase · # Tage}}",
+      "trialDays": "{days, plural, one {Testphase · noch # Tag} other {Testphase · noch # Tage}}",
+      "free": "Free",
+      "freeTitle": "Free-Tarif. Deine Einrichtung bleibt gespeichert und es laufen keine Checks. Aktiviere einen kostenpflichtigen Tarif, um sie zu starten."
+    },
+    "userMenu": {
+      "accountMenu": "Kontomenü",
+      "accountSettings": "Kontoeinstellungen",
+      "discord": "Discord",
+      "docs": "Dokumentation und Self-Hosting",
+      "feedback": "Feedback senden",
+      "homepage": "Startseite",
+      "github": "GitHub",
+      "roleInProject": "{role} in {project}",
+      "roles": {
+        "admin": "Admin",
+        "auditor": "Auditor",
+        "member": "Mitglied",
+        "owner": "Inhaber",
+        "viewer": "Betrachter"
+      },
+      "signOut": "Abmelden",
+      "signOutError": "Abmelden ist fehlgeschlagen. Versuche es erneut.",
+      "fallbackName": "Dein Konto",
+      "opensInNewTab": "{label} (öffnet in einem neuen Tab)",
+      "activity": "Aktivität und Abzeichen"
+    },
+    "market": {
+      "add": "Markt hinzufügen",
+      "all": "Alle aktiven Märkte",
+      "count": "{count, plural, =0 {leer} one {# Keyword} other {# Keywords}}",
+      "dialog": "Markt wechseln",
+      "empty": "Füge deinen ersten Markt hinzu, um festzulegen, wo und in welcher Sprache Keywords getrackt werden.",
+      "find": "Markt suchen",
+      "findPlaceholder": "Markt suchen...",
+      "list": "Märkte",
+      "noMatches": "Dazu passt kein Markt.",
+      "noMarkets": "Keine Märkte",
+      "paused": "Pausiert"
+    },
+    "header": {
+      "toolbar": "Steuerelemente der Kopfzeile",
+      "changeContext": "Kontext ändern",
+      "copyRunId": "Durchlauf-ID kopieren",
+      "gettingStartedProgress": "Erste Schritte, {settled} von {total, plural, one {# Schritt} other {# Schritten}} erledigt",
+      "noMarkets": "Keine Märkte",
+      "subtitles": {
+        "account": "Verwalte deinen bisibility-Nutzer, getrennt von den Projekteinstellungen.",
+        "alerts": "Lass dich benachrichtigen, wenn sich Rankings ändern.",
+        "audit": "Prüfe Änderungen am Projekt und Sicherheitsereignisse.",
+        "backlinks": "Sieh dir an, wer auf eine Website verlinkt und was sich geändert hat. Die Kosten siehst du vor jedem Durchlauf.",
+        "competitors": "Vergleiche Wettbewerber anhand deiner getrackten Keywords.",
+        "docs": "bisibility installieren, konfigurieren und im Self-Hosting betreiben.",
+        "domainOverview": "Analysiere die geschätzte organische Sichtbarkeit einer beliebigen Domain.",
+        "gettingStartedComplete": "Fertig. Alles darunter ist optional.",
+        "gettingStartedIncomplete": "Vier Schritte bis zu deinen ersten Positionen.",
+        "integrations": "Verbinde Datenanbieter und Analytics-Quellen.",
+        "install": "Lass deinen KI-Agenten, deinen Editor oder deine Skripte dieselben Daten nutzen, die du hier siehst.",
+        "importFromAnotherInstance": "Übertrage Daten in dieses Projekt mit einem einmaligen Migrations-Token.",
+        "instanceAdministration": "Wachstum, Verbrauch und Kontoverwaltung.",
+        "instanceAdministrationAudit": "Aktivitäten und Ergebnisse der Instanzadministration.",
+        "instanceAdministrationOverview": "Zustand des Workers und Diagnose für den Betrieb.",
+        "keywordResearch": "Finde Begriffe, für die sich das Tracking lohnt - die Kosten siehst du vor jeder Abfrage.",
+        "markets": "Verwalte Standorte, Keyword-Voreinstellungen und den Lebenszyklus der Märkte.",
+        "preferences": "Design und persönliche Voreinstellungen.",
+        "runs": "Rank-Checks, Prompt Tracker und Importe aus der Search Console für dieses Projekt.",
+        "pages": "Bekannte URLs des Projekts, jeweils eine Zeile.",
+        "searchConsole": "Was Google gemeldet hat, was es zurückgehalten hat und was du behältst.",
+        "security": "Passwort, Sitzungen und Kontoschutz.",
+        "timeline": "Deine Notizen sowie Google-Updates, Deploys, Inhalts- und Sitemap-Änderungen.",
+        "annotations": "Deine Notizen sowie Google-Updates, Deploys, Inhalts- und Sitemap-Änderungen.",
+        "aiVisibility": "Markenerwähnungen und Zitationen aus verfügbaren Anbieterbeobachtungen.",
+        "promptResearch": "Finde Datensatzfragen, die Menschen der KI zu deinem Markt stellen, und die Websites, die in den Antworten zitiert werden.",
+        "promptExplorer": "Eine Frage, mehrere Modelle. Vergleiche, wen sie nennen und welche Seiten sie zitieren.",
+        "siteAudit": "Crawle die Website des Projekts und prüfe Probleme nach URL.",
+        "projectContext": "Unternehmen, Zielgruppe, Produkte und Ziele für deine Agenten.",
+        "agentReports": "Gespeicherte Analysen, geteilt mit den Mitgliedern dieses Projekts.",
+        "aiTracking": "Beobachte KI-Antworten, Markenerwähnungen und zitierte Quellen im Zeitverlauf."
+      },
+      "titles": {
+        "account": "Kontoeinstellungen",
+        "alerts": "Alerts",
+        "audit": "Audit-Protokoll",
+        "backlinks": "Backlinks",
+        "competitors": "Wettbewerber",
+        "dashboard": "Dashboard",
+        "docs": "Dokumentation",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Erste Schritte",
+        "integrations": "Anbieter",
+        "install": "Installation",
+        "importFromAnotherInstance": "Import aus einer anderen Instanz",
+        "instanceAdministration": "Instanzadministration",
+        "keywordDetails": "Keyword-Details",
+        "keywordResearch": "Keyword-Recherche",
+        "markets": "Märkte",
+        "overview": "Übersicht",
+        "preferences": "Voreinstellungen",
+        "rankTracker": "Rank Tracker",
+        "run": "Durchlauf",
+        "runs": "Durchläufe",
+        "schedules": "Zeitpläne",
+        "usage": "Nutzung",
+        "pages": "Seiten",
+        "searchConsole": "Search Console",
+        "security": "Sicherheit",
+        "settings": "Einstellungen",
+        "timeline": "Annotationen",
+        "annotations": "Annotationen",
+        "aiVisibility": "Markensichtbarkeit",
+        "promptResearch": "Prompt-Recherche",
+        "promptExplorer": "Modell-Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontext",
+        "agentReports": "Berichte",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instanz-Admin",
+        "manualMode": "Instanz-Admin · Manueller Modus",
+        "schemaDrift": "Instanz-Admin · Schema-Drift",
+        "workerDifferentQueues": "Instanz-Admin · Worker verarbeitet andere Warteschlangen",
+        "workerDown": "Instanz-Admin · Worker ausgefallen",
+        "workerStatusUnknown": "Instanz-Admin · Worker-Status unbekannt"
+      },
+      "privacyChoices": "Datenschutzoptionen"
+    },
+    "workspace": {
+      "create": "Projekt erstellen",
+      "createDescription": "Mit anderen in einem neuen Projekt zusammenarbeiten",
+      "empty": "Projekte, die du erstellst oder denen du beitrittst, erscheinen hier zum schnellen Wechseln.",
+      "find": "Projekt suchen",
+      "findPlaceholder": "Projekt suchen...",
+      "newProject": "Neues Projekt",
+      "noData": "{count, number} in der Warteschlange - keine Daten",
+      "project": "Projekt",
+      "projects": "Projekte",
+      "sample": "Beispiel",
+      "switch": "Projekt wechseln",
+      "keywordCount": "{count, plural, =0 {# Keywords} one {# Keyword} other {# Keywords}}",
+      "defaultProject": {
+        "error": "Dein Standardprojekt konnte nicht aktualisiert werden. Versuche es erneut.",
+        "isDefault": "Standardprojekt",
+        "isDefaultDescription": "Auswählen, damit dieses Projekt nicht mehr zuerst geöffnet wird.",
+        "label": "Standardprojekt: {name}",
+        "makeDefault": "Als Standardprojekt festlegen",
+        "makeDefaultDescription": "Wird beim Anmelden zuerst geöffnet."
+      },
+      "limitReached": "{limit, plural, one {Limit von # Projekt erreicht} other {Limit von # Projekten erreicht}}",
+      "limitHelp": "Dein Konto kann bis zu {limit, plural, one {# Projekt} other {# Projekte}} besitzen. Klicke, um den Support zu kontaktieren und das Limit anzuheben, oder lösche ein Projekt, das du nicht mehr brauchst.",
+      "limitSupportMessage": "Hallo, ich möchte mein Projektlimit erhöhen. Mein Konto kann bis zu {limit, plural, one {# Projekt} other {# Projekte}} besitzen.",
+      "allProjects": "Alle Projekte"
+    },
+    "writeMode": {
+      "migrationSettings": "Migrationseinstellungen",
+      "reasons": {
+        "migrated": "Projekt migriert und deaktiviert",
+        "migrationHold": "Nur-Lese-Modus während der Migrationssperre"
+      },
+      "migrated": {
+        "detail": "Dieses Projekt wurde auf eine andere bisibility-Instanz verschoben. Schreibvorgänge und Rank-Checks bleiben deaktiviert, bis du es in den Einstellungen wieder aktivierst.",
+        "title": "Projekt migriert - auf dieser Instanz deaktiviert."
+      },
+      "migrationHold": {
+        "detail": "Lesezugriffe funktionieren weiter. Schreibvorgänge, Importe, Änderungen an Anbietern und das Starten von Rank-Checks sind pausiert. Brich die Migration in den Einstellungen ab, damit wieder geschrieben werden kann. Unter „Erweitert“ siehst du, ab wann die Sperre automatisch aufgehoben werden kann; der stündliche Worker hebt sie kurz danach auf.",
+        "title": "Projekt ist schreibgeschützt - Migration läuft."
+      }
+    },
+    "demo": {
+      "createAccount": "Konto erstellen",
+      "editableOwner": {
+        "message": "Änderungen, die du hier vornimmst, sind für Demo-Besuchende sichtbar.",
+        "title": "Demo-Workspace."
+      },
+      "editableViewer": {
+        "message": "Sieh dir gespeicherte Daten im Lesemodus an. Änderungen und neue Checks sind deaktiviert."
+      },
+      "legacy": {
+        "message": "Sieh dir gespeicherte Rankings an. Änderungen und neue Checks sind deaktiviert."
+      },
+      "readOnlyTitle": "Schreibgeschützte Demo.",
+      "snapshot": "Snapshot: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Abbrechen",
+      "duration": "Meist unter einer Minute",
+      "errors": {
+        "keywordLimit": "Dieses Paket kann bis zu {limit, plural, one {# Keyword} other {# Keywords}} enthalten.",
+        "rankCheckLimit": "Dieses Paket kann bis zu {limit, plural, one {# Rank-Check} other {# Rank-Checks}} pro Keyword enthalten.",
+        "unsupportedHistory": "Dieses Paket enthält einen Verlauf, der nicht exportiert werden kann."
+      },
+      "exportError": "Export des Instanz-Importpakets ist fehlgeschlagen.",
+      "exporting": "Wird exportiert...",
+      "exportPackage": "Paket exportieren",
+      "included": "Enthalten",
+      "lastExport": {
+        "days": "Letzter Export vor {count, number} Tg.",
+        "hours": "Letzter Export vor {count, number} Std.",
+        "justNow": "Letzter Export gerade eben",
+        "minutes": "Letzter Export vor {count, number} Min.",
+        "never": "Nie exportiert",
+        "yesterday": "Letzter Export gestern"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Schwellenwerte, Ziele und Zustellkanäle",
+          "label": "Alert-Regeln"
+        },
+        "competitors": {
+          "description": "Getrackte Domains und ihre Bezeichnungen",
+          "label": "Wettbewerber"
+        },
+        "keywords": {
+          "description": "Namen, Tags und Ziel-URLs",
+          "label": "Keywords und Tags"
+        },
+        "notification_preferences": {
+          "description": "Auswahl der Projektbenachrichtigungen",
+          "label": "Benachrichtigungseinstellungen"
+        },
+        "projects": {
+          "description": "Name, Domain und Import-Metadaten",
+          "label": "Projektdetails"
+        },
+        "rank_checks": {
+          "description": "Jede aufbewahrte Position und Ranking-URL",
+          "label": "Rank-Verlauf"
+        },
+        "saved_views": {
+          "description": "Namen und Filterkonfigurationen des Projekts",
+          "label": "Gespeicherte Ansichten"
+        }
+      },
+      "subtitle": "Eine vollständige Kopie von {projectName}, die du im Self-Hosting wiederherstellen kannst",
+      "success": "Paket exportiert und heruntergeladen.",
+      "title": "Projektdaten exportieren"
+    },
+    "announcements": {
+      "learnMore": "Mehr erfahren"
+    },
+    "realtime": {
+      "live": "Live",
+      "reconnecting": "Verbindung wird wiederhergestellt",
+      "connecting": "Wird verbunden"
+    },
+    "activation": {
+      "action": "Tarif aktivieren"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Eingefroren"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projektaktionen",
+        "runCheck": "Prüfung starten…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Dieses Projekt ist eingefroren. <verify>Bestätigen Sie die Inhaberschaft Ihrer Website</verify>, um es zu aktivieren.",
+      "quickCheck": {
+        "title": "Prüfung starten",
+        "description": "Wählen Sie aus, was Sie für dieses Projekt prüfen möchten.",
+        "rankCheckTitle": "Ranking-Prüfung",
+        "rankCheckDescription": "{count, plural, one {# verfolgtes Keyword prüfen und Kosten vorab ansehen.} other {Alle # verfolgten Keywords prüfen und Kosten vorab ansehen.}}",
+        "rankCheckEmpty": "Noch keine verfolgten Keywords. Öffnen Sie den Rank Tracker, um welche hinzuzufügen.",
+        "siteAuditTitle": "Site Audit",
+        "siteAuditDescription": "Seiten auf technische Gesundheit und SEO-Probleme crawlen.",
+        "domainOverviewTitle": "Domain-Übersicht",
+        "domainOverviewDescription": "Organischen Traffic, rankende Keywords und Domain-Verlauf prüfen.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating, verweisende Domains und Linkprofil prüfen.",
+        "allKeywordsTitle": "Alle Keywords prüfen ({count})",
+        "sampleProjectNotice": "Beispielprojekte führen keine echten Prüfungen aus. Wähle oder erstelle ein eigenes Projekt, um Live-Prüfungen zu starten.",
+        "paymentUnavailableError": "Die Preisberechnung für diese Anbieterverbindung ist derzeit nicht verfügbar. Prüfe die Anbieter oder versuche es erneut.",
+        "activationRequiredError": "Verifiziere deine Domain oder aktiviere deinen Tarif, bevor du Live-Prüfungen startest.",
+        "subscriptionRequiredError": "Für diese Prüfung ist ein kostenpflichtiger Tarif erforderlich.",
+        "contextLoadError": "Starteinstellungen konnten nicht geladen werden. Bitte erneut versuchen."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

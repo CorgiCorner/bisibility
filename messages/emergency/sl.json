@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Aplikacija ni mogla prikazati te strani. Znova jo naložite in poskusite znova.",
+      "retry": "Znova naložite aplikacijo",
+      "title": "Prišlo je do napake"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Nazaj v aplikacijo",
+        "description": "Sledilnik ni mogel dokončati te zahteve. Poskusite znova ali se vrnite v aplikacijo, dokler se ta pot ne obnovi.",
+        "retry": "Poskusite znova",
+        "status": "500 - napaka strežnika",
+        "title": "V sledilniku je prišlo do napake"
+      },
+      "notFound": {
+        "backToApp": "Nazaj v aplikacijo",
+        "description": "Ta stran je bila morda premaknjena ali pa nikoli ni obstajala.",
+        "status": "404 - ni najdeno",
+        "title": "Ta stran ni na voljo"
+      }
+    }
+  }
+}

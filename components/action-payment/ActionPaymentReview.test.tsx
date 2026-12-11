@@ -172,7 +172,7 @@ describe("action payment presentation", () => {
     );
     expect(screen.getByText("Result stays free to reopen for 12 hours")).toBeInTheDocument();
     const link = screen.getByRole("link", { name: "Change" });
-    expect(link).toHaveAttribute("href", `/app/${projectRef}/settings/general#data-cache`);
+    expect(link).toHaveAttribute("href", `/app/${projectRef}/settings/advanced#data-cache`);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");
     fireEvent.click(screen.getByRole("button", { name: "Refresh estimate" }));

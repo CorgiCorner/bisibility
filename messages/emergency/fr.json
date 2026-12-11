@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "L’application n’a pas pu afficher cette page. Recharge pour réessayer.",
+      "retry": "Recharger l’application",
+      "title": "Un problème est survenu"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Revenir à l’application",
+        "description": "L’outil de suivi de positionnement n’a pas pu terminer cette requête. Réessaie, ou reviens à l’application le temps que cette page se rétablisse.",
+        "retry": "Réessayer",
+        "status": "500 - erreur serveur",
+        "title": "L’outil de suivi de positionnement a rencontré une erreur"
+      },
+      "notFound": {
+        "backToApp": "Revenir à l’application",
+        "description": "Cette page a peut-être été déplacée, ou elle n’a jamais existé.",
+        "status": "404 - introuvable",
+        "title": "Cette page n’est pas disponible"
+      }
+    }
+  }
+}

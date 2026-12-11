@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Ressource",
+    "projects": "projets",
+    "scheduledKeywords": "mots-clés planifiés",
+    "scheduleFrequencies": "fréquence de planification",
+    "trackedPrompts": "prompts suivis",
+    "promptSchedules": "fréquence de planification des prompts",
+    "competitorsPerProject": "concurrents par projet",
+    "alertRulesAndWebhooks": "règles d’alerte et webhooks",
+    "usage": "Utilisé : {used} sur {limit}. Demandé : {requested}.",
+    "crawlPagesPerCrawl": "pages par crawl",
+    "concurrentCrawls": "crawls simultanés",
+    "teamMembers": "membres de l’équipe"
+  }
+}

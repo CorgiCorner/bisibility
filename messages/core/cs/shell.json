@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Akce",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Přidat klíčové slovo",
+        "exportKeywords": "Rank Tracker: Exportovat klíčová slova",
+        "importCsv": "Rank Tracker: Importovat CSV",
+        "signOut": "Odhlásit se",
+        "toggleTheme": "Přepnout motiv",
+        "newProject": "New project"
+      },
+      "close": "zavřít",
+      "closeAriaLabel": "Zavřít paletu příkazů",
+      "dialogAriaLabel": "Paleta příkazů",
+      "groups": {
+        "keywords": "Klíčová slova",
+        "markets": "Trhy",
+        "navigate": "Navigace",
+        "onThisPage": "Na této stránce",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Účet",
+        "downloadFile": "Stáhnout soubor",
+        "goTo": "Přejít na",
+        "keyword": "Klíčové slovo",
+        "market": "Trh",
+        "newKeyword": "Nové klíčové slovo",
+        "theme": "Motiv",
+        "uploadFile": "Nahrát soubor",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} pro trh {market}",
+      "navigation": {
+        "docs": "Dokumentace a self-hosting"
+      },
+      "noMatches": "Žádné výsledky",
+      "open": "otevřít",
+      "placeholder": "Hledat klíčová slova, zobrazení a akce...",
+      "search": "Hledat",
+      "searchTooltip": "Hledat ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Sbalit postranní panel",
+      "expandSidebar": "Rozbalit postranní panel",
+      "badges": {
+        "experimental": "Experimentální",
+        "new": "nové"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Sledujte pozice a analyzujte klíčová slova, weby, zpětné odkazy a stav webu."
+        },
+        "ai": {
+          "label": "Viditelnost AI",
+          "tag": "AI",
+          "tooltip": "Sledujte viditelnost značky v odpovědích AI."
+        },
+        "reports": {
+          "label": "Data a reporty",
+          "tag": "DATA",
+          "tooltip": "Prohlížejte připojená data vyhledávání a uložené reporty."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Nastavení projektu a sdílené operace."
+        }
+      },
+      "items": {
+        "alerts": "Upozornění",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Přehled",
+        "domainOverview": "Domain Overview",
+        "install": "Instalace",
+        "integrations": "Poskytovatelé",
+        "keywordResearch": "Analýza klíčových slov",
+        "markets": "Trhy",
+        "rankTracker": "Rank Tracker",
+        "runs": "Běhy",
+        "schedules": "Rozvrhy",
+        "usage": "Využití",
+        "pages": "Stránky",
+        "searchConsole": "Search Console",
+        "annotations": "Anotace",
+        "settings": "Nastavení",
+        "aiVisibility": "Viditelnost značky",
+        "promptResearch": "Analýza promptů",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Kontext projektu",
+        "agentReports": "Reporty",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "vyhledávání ai",
+          "promptTracker": "sledování promptů",
+          "promptResearch": "analýza promptů",
+          "brandVisibility": "viditelnost značky"
+        },
+        "modelPlayground": {
+          "promptPlayground": "zkušebna promptů",
+          "compareModels": "porovnání modelů",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "reporty agentů"
+        }
+      },
+      "menu": "Nabídka"
+    },
+    "notifications": {
+      "empty": "Žádné oznámení",
+      "markAllRead": "Označit vše jako přečtené",
+      "markReadError": "Oznámení se nepodařilo označit jako přečtená. Zkuste to znovu.",
+      "title": "Oznámení",
+      "incident": {
+        "title": "Kontrola podkladů poskytovatele",
+        "resolved": "Kontrola podkladů poskytovatele je vyřešená.",
+        "noRepeat": "Tyto kontroly se automaticky neopakovaly.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# výsledek ke kontrole} few {# výsledky ke kontrole} many {# výsledku ke kontrole} other {# výsledků ke kontrole}}",
+        "resultRecoveredCount": "{count, plural, one {# obnovený výsledek} few {# obnovené výsledky} many {# obnoveného výsledku} other {# obnovených výsledků}}",
+        "resultPartialCount": "{count, plural, one {# částečný výsledek} few {# částečné výsledky} many {# částečného výsledku} other {# částečných výsledků}}",
+        "resultProviderErrorCount": "{count, plural, one {# chyba poskytovatele} few {# chyby poskytovatele} many {# chyby poskytovatele} other {# chyb poskytovatele}}",
+        "resultMissingCount": "{count, plural, one {# chybějící výsledek} few {# chybějící výsledky} many {# chybějícího výsledku} other {# chybějících výsledků}}",
+        "costMeasuredCount": "{count, plural, one {náklady změřeny pro # kontrolu} few {náklady změřeny pro # kontroly} many {náklady změřeny pro # kontroly} other {náklady změřeny pro # kontrol}}",
+        "costUnknownCount": "{count, plural, one {neznámé náklady pro # kontrolu} few {neznámé náklady pro # kontroly} many {neznámé náklady pro # kontroly} other {neznámé náklady pro # kontrol}}",
+        "costUnderReviewCount": "{count, plural, one {náklady k ověření pro # kontrolu} few {náklady k ověření pro # kontroly} many {náklady k ověření pro # kontroly} other {náklady k ověření pro # kontrol}}",
+        "costConflictCount": "{count, plural, one {rozpor v nákladech pro # kontrolu} few {rozpor v nákladech pro # kontroly} many {rozpor v nákladech pro # kontroly} other {rozpor v nákladech pro # kontrol}}"
+      },
+      "summary": {
+        "manualTitle": "Souhrn ruční kontroly",
+        "scheduledTitle": "Naplánované kontroly: {window} UTC",
+        "down": "{count, plural, one {# dolů} few {# dolů} many {# dolů} other {# dolů}}",
+        "up": "{count, plural, one {# nahoru} few {# nahoru} many {# nahoru} other {# nahoru}}",
+        "failed": "{count, plural, one {# selhání} few {# selhání} many {# selhání} other {# selhání}}",
+        "under_review": "{count, plural, one {# ke kontrole} few {# ke kontrole} many {# ke kontrole} other {# ke kontrole}}",
+        "unchanged": "{count, plural, one {# beze změny} few {# beze změny} many {# beze změny} other {# beze změny}}",
+        "new": "{count, plural, one {# nové} few {# nová} many {# nového} other {# nových}}",
+        "linkedIncidents": "{count, plural, one {# související incident} few {# související incidenty} many {# souvisejícího incidentu} other {# souvisejících incidentů}}",
+        "clientScheduledTitle": "Naplánované kontroly: {window} ({timeZone})",
+        "viewRuns": "Zobrazit běhy",
+        "viewIncident": "Zobrazit incident"
+      },
+      "openIncidents": "Otevřené incidenty",
+      "allNotifications": "Všechna oznámení",
+      "filterError": "Otevřené incidenty se nepodařilo načíst.",
+      "allTab": "Vše",
+      "incidentsTab": "Incidenty",
+      "accountBlock": {
+        "title": "Připojení {provider} je pozastavené",
+        "body": "Zkontrolujte účet poskytovatele v sekci „Poskytovatelé“. Stávající rozvrh zůstává uložený.",
+        "resolvedTitle": "Účet {provider} je ověřený",
+        "resolvedBody": "Další kontroly mohou toto připojení použít, pokud tomu nebrání zbývající účetní blokace. Zmeškané kontroly se automaticky neopakují.",
+        "billing": "V sekci „Poskytovatelé“ zkontrolujte platbu účtu poskytovatele nebo dostupnou kapacitu.",
+        "credentials": "Požádejte vlastníka projektu o aktualizaci přihlašovacích údajů poskytovatele v sekci „Poskytovatelé“.",
+        "restricted": "V sekci „Poskytovatelé“ zkontrolujte oprávnění účtu poskytovatele."
+      }
+    },
+    "operations": {
+      "actionError": "Tuto operaci se nepodařilo aktualizovat. Obnovte stránku a zkuste to znovu.",
+      "activity": "Aktivita",
+      "closeActivity": "Zavřít aktivitu",
+      "gsc": {
+        "states": {
+          "completed": "Dokončeno",
+          "delayed": "Zpožděno",
+          "failed": "Selhalo",
+          "importing": "Probíhá import",
+          "paused": "Pozastaveno",
+          "queued": "Ve frontě",
+          "reconnectRequired": "Nutné znovu připojit",
+          "statusUnavailable": "Stav není k dispozici",
+          "waitingForData": "Čeká na data",
+          "waitingForGoogle": "Čeká na Google"
+        },
+        "title": "Import ze Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Nahlášené náklady poskytovatele za tento měsíc (UTC): {spent}. Měsíční limit rozpočtu projektu: {cap}. V části Využití zkontrolujte aktuální limity a případné nevyřešené účtování.",
+          "budgetWithoutAmounts": "Využití je třeba zkontrolovat. Než to zkusíte znovu, ověřte rozpočet a nevyřešené účtování.",
+          "keywordArchived": "Toto klíčové slovo bylo archivováno ještě před zahájením kontroly, a ta se proto zastavila dříve, než vznikly náklady.",
+          "marketInactive": "Trh tohoto klíčového slova je pozastavený, takže se kontrola zastavila dříve, než vznikly náklady.",
+          "noProvider": "Aby se tento běh spustil, zkontrolujte vybraný zdroj dat v sekci „Poskytovatelé“.",
+          "providerUnavailable": "Poskytovatel teď není dostupný. Běh se spustí sám, jakmile bude poskytovatel znovu dostupný.",
+          "waiting": "Tento běh čeká na spuštění. Bude automaticky pokračovat, jakmile to bude možné.",
+          "workerCloud": "Proces na pozadí teď není dostupný. Běh se spustí sám, jakmile bude proces znovu dostupný.",
+          "workerSelfHost": "Proces na pozadí neběží. Restartujte ho a běh se spustí sám."
+        },
+        "keywordCount": "{count, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+        "scope": "{keywords} · {selection}",
+        "selectionKinds": {
+          "all": "všechna sledovaná klíčová slova",
+          "filter": "filtr",
+          "legacy_schedule": "rozvrh",
+          "rerun": "výběr k opakování",
+          "retry_failed": "neúspěšné cíle",
+          "scheduled_due": "položky rozvrhu k provedení",
+          "selected": "vybraná klíčová slova",
+          "single": "jedno klíčové slovo"
+        },
+        "targetUnit": "{count, plural, one {cíl} few {cíle} many {cíle} other {cílů}}",
+        "titles": {
+          "api": "Běh API",
+          "manual": "Ruční běh",
+          "retry": "Opakovaný běh",
+          "scheduled": "Naplánovaný běh"
+        }
+      },
+      "emptyDescription": "Neprobíhá žádná kontrola pozic ani import. Dokončené kontroly pozic zůstávají v sekci „Běhy“, importy v Search Console.",
+      "emptyTitle": "Nic neběží",
+      "pillAria": "{count, plural, =0 {Žádné operace} one {# operace ({state}), otevřít aktivitu} few {# operace ({state}), otevřít aktivitu} many {# operace ({state}), otevřít aktivitu} other {# operací ({state}), otevřít aktivitu}}",
+      "pillTitle": "{count, plural, =0 {Žádné operace} one {# operace ({state})} few {# operace ({state})} many {# operace ({state})} other {# operací ({state})}}",
+      "runs": "Běhy",
+      "stale": "Živé aktualizace nejsou k dispozici. Zobrazují se poslední známé operace.",
+      "states": {
+        "blocked": "blokováno",
+        "failed": "selhalo",
+        "running": "běží",
+        "waiting": "čeká"
+      },
+      "viewAll": "Zobrazit všechny běhy",
+      "recent": {
+        "title": "Nedávné běhy",
+        "pill": "nedávné",
+        "dismiss": "Skrýt",
+        "counts": "{completed, plural, one {# dokončeno} few {# dokončeno} many {# dokončeno} other {# dokončeno}} · {up, plural, one {# nahoru} few {# nahoru} many {# nahoru} other {# nahoru}} · {down, plural, one {# dolů} few {# dolů} many {# dolů} other {# dolů}} · {failed, plural, one {# selhání} few {# selhání} many {# selhání} other {# selhání}}",
+        "underReview": "{count, number} ke kontrole",
+        "incident": "Zobrazit incident",
+        "outcomes": {
+          "succeeded": "Dokončeno",
+          "partial": "Částečně dokončeno",
+          "failed": "Selhalo",
+          "deferred": "Odloženo",
+          "unconfirmed": "Nepotvrzeno"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Zkušební období",
+      "trialDaysShort": "{days, plural, one {Zkušební období · # den} few {Zkušební období · # dny} many {Zkušební období · # dne} other {Zkušební období · # dní}}",
+      "trialDays": "{days, plural, one {Zkušební období · zbývá # den} few {Zkušební období · zbývají # dny} many {Zkušební období · zbývá # dne} other {Zkušební období · zbývá # dní}}",
+      "free": "Free",
+      "freeTitle": "Tarif Free. Nastavení zůstává uložené a kontroly neběží. Aktivujte placený tarif, aby se spouštěly."
+    },
+    "userMenu": {
+      "accountMenu": "Nabídka účtu",
+      "accountSettings": "Nastavení účtu",
+      "discord": "Discord",
+      "docs": "Dokumentace a self-hosting",
+      "feedback": "Odeslat zpětnou vazbu",
+      "homepage": "Hlavní stránka",
+      "github": "GitHub",
+      "roleInProject": "{role} v projektu {project}",
+      "roles": {
+        "admin": "Správce",
+        "auditor": "Auditor",
+        "member": "Člen",
+        "owner": "Vlastník",
+        "viewer": "Čtenář"
+      },
+      "signOut": "Odhlásit se",
+      "signOutError": "Odhlášení se nezdařilo. Zkuste to znovu.",
+      "fallbackName": "Váš účet",
+      "opensInNewTab": "{label} (otevře se na nové kartě)",
+      "activity": "Aktivita a odznaky"
+    },
+    "market": {
+      "add": "Přidat trh",
+      "all": "Všechny aktivní trhy",
+      "count": "{count, plural, =0 {prázdný} one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+      "dialog": "Přepnout trh",
+      "empty": "Přidejte první trh a zvolte, kde a v jakém jazyce se mají klíčová slova sledovat.",
+      "find": "Najít trh",
+      "findPlaceholder": "Najít trh...",
+      "list": "Trhy",
+      "noMatches": "Tomu neodpovídá žádný trh.",
+      "noMarkets": "Žádné trhy",
+      "paused": "Pozastaveno"
+    },
+    "header": {
+      "toolbar": "Ovládací prvky záhlaví",
+      "changeContext": "Změnit kontext",
+      "copyRunId": "Kopírovat ID běhu",
+      "gettingStartedProgress": "Začínáme, dokončeno {settled} z {total, plural, one {# kroku} few {# kroků} many {# kroku} other {# kroků}}",
+      "noMarkets": "Žádné trhy",
+      "subtitles": {
+        "account": "Spravujte svůj účet bisibility odděleně od nastavení projektu.",
+        "alerts": "Dostávejte upozornění, když se změní pozice.",
+        "audit": "Prohlížejte změny v projektu a bezpečnostní události.",
+        "backlinks": "Zjistěte, kdo na web odkazuje, co se změnilo a jaké jsou náklady před každým během.",
+        "competitors": "Porovnejte konkurenty na sledovaných klíčových slovech.",
+        "docs": "Instalace, nastavení a self-hosting bisibility.",
+        "domainOverview": "Analyzujte odhadovanou organickou viditelnost libovolné domény.",
+        "gettingStartedComplete": "Hotovo. Vše níže je volitelné.",
+        "gettingStartedIncomplete": "Čtyři kroky k prvním pozicím.",
+        "integrations": "Připojte poskytovatele dat a analytické zdroje.",
+        "install": "Umožněte agentovi AI, editoru nebo skriptům používat stejná data, která vidíte tady.",
+        "importFromAnotherInstance": "Přeneste data do tohoto projektu jednorázovým migračním tokenem.",
+        "instanceAdministration": "Růst, spotřeba a správa účtů.",
+        "instanceAdministrationAudit": "Aktivita správce instance a její výsledky.",
+        "instanceAdministrationOverview": "Stav procesu na pozadí a diagnostika pro operátora.",
+        "keywordResearch": "Najděte fráze, které stojí za sledování, a náklady uvidíte před každým vyhledáním.",
+        "markets": "Spravujte lokality, výchozí nastavení klíčových slov a životní cyklus trhů.",
+        "preferences": "Motiv a osobní výchozí nastavení.",
+        "runs": "Kontroly pozic, Prompt Tracker a importy ze Search Console pro tento projekt.",
+        "pages": "Známé URL projektu, každá na vlastním řádku.",
+        "searchConsole": "Co Google vykázal, co skryl a co si uchováte.",
+        "security": "Heslo, relace a ochrana účtu.",
+        "timeline": "Vaše poznámky spolu s aktualizacemi Google, nasazeními a změnami obsahu a sitemap.",
+        "annotations": "Vaše poznámky spolu s aktualizacemi Google, nasazeními a změnami obsahu a sitemap.",
+        "aiVisibility": "Zmínky o značce a citace z dostupných záznamů poskytovatele.",
+        "promptResearch": "Najděte v datové sadě otázky, které lidé pokládají AI o vašem trhu, a weby citované v odpovědích.",
+        "promptExplorer": "Jedna otázka, několik modelů. Porovnejte, koho jmenují a které stránky citují.",
+        "siteAudit": "Spusťte crawl webu projektu a prohlédněte si problémy podle URL.",
+        "projectContext": "Firma, cílová skupina, produkty a cíle pro vaše agenty.",
+        "agentReports": "Uložené analýzy sdílené s členy tohoto projektu.",
+        "aiTracking": "Sledujte odpovědi AI, zmínky značky a citované zdroje v čase."
+      },
+      "titles": {
+        "account": "Nastavení účtu",
+        "alerts": "Upozornění",
+        "audit": "Protokol auditu",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurenti",
+        "dashboard": "Přehled",
+        "docs": "Dokumentace",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Začínáme",
+        "integrations": "Poskytovatelé",
+        "install": "Instalace",
+        "importFromAnotherInstance": "Import z jiné instance",
+        "instanceAdministration": "Správa instance",
+        "keywordDetails": "Detail klíčového slova",
+        "keywordResearch": "Analýza klíčových slov",
+        "markets": "Trhy",
+        "overview": "Přehled",
+        "preferences": "Předvolby",
+        "rankTracker": "Rank Tracker",
+        "run": "Běh",
+        "runs": "Běhy",
+        "schedules": "Rozvrhy",
+        "usage": "Využití",
+        "pages": "Stránky",
+        "searchConsole": "Search Console",
+        "security": "Zabezpečení",
+        "settings": "Nastavení",
+        "timeline": "Anotace",
+        "annotations": "Anotace",
+        "aiVisibility": "Viditelnost značky",
+        "promptResearch": "Analýza promptů",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Kontext projektu",
+        "agentReports": "Reporty",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Správa instance",
+        "manualMode": "Správa instance · Ruční režim",
+        "schemaDrift": "Správa instance · Odchylka schématu",
+        "workerDifferentQueues": "Správa instance · Proces na jiných frontách",
+        "workerDown": "Správa instance · Proces neběží",
+        "workerStatusUnknown": "Správa instance · Stav procesu nelze zjistit"
+      },
+      "privacyChoices": "Volby soukromí"
+    },
+    "workspace": {
+      "create": "Vytvořit projekt",
+      "createDescription": "Spolupracujte s ostatními v novém projektu",
+      "empty": "Projekty, které vytvoříte nebo do kterých se přidáte, se tady zobrazí pro rychlé přepínání kontextu.",
+      "find": "Najít projekt",
+      "findPlaceholder": "Najít projekt...",
+      "newProject": "Nový projekt",
+      "noData": "{count, number} ve frontě - bez dat",
+      "project": "Projekt",
+      "projects": "Projekty",
+      "sample": "Ukázka",
+      "switch": "Přepnout projekt",
+      "keywordCount": "{count, plural, =0 {# klíčových slov} one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+      "defaultProject": {
+        "error": "Výchozí projekt se nepodařilo aktualizovat. Zkuste to znovu.",
+        "isDefault": "Výchozí projekt",
+        "isDefaultDescription": "Vyberte, pokud se tento projekt nemá otevírat jako první.",
+        "label": "Výchozí projekt: {name}",
+        "makeDefault": "Nastavit jako výchozí projekt",
+        "makeDefaultDescription": "Po přihlášení se otevře jako první."
+      },
+      "limitReached": "Dosažen limit {limit, plural, one {# projektu} few {# projektů} many {# projektu} other {# projektů}}",
+      "limitHelp": "Váš účet může vlastnit nejvýše {limit, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektů}}. Kliknutím kontaktujte podporu se žádostí o zvýšení limitu, nebo smažte projekt, který už nepotřebujete.",
+      "limitSupportMessage": "Dobrý den, prosím o zvýšení limitu projektů. Účet může vlastnit nejvýše {limit, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektů}}.",
+      "allProjects": "Všechny projekty"
+    },
+    "writeMode": {
+      "migrationSettings": "Nastavení migrace",
+      "reasons": {
+        "migrated": "Projekt je migrovaný a vypnutý",
+        "migrationHold": "Jen ke čtení během blokace při migraci"
+      },
+      "migrated": {
+        "detail": "Tento projekt se přesunul na jinou instanci bisibility. Zápis a kontroly pozic zůstanou vypnuté, dokud ho v nastavení znovu neaktivujete.",
+        "title": "Projekt je migrovaný - na této instanci vypnutý."
+      },
+      "migrationHold": {
+        "detail": "Čtení dál funguje. Zápis, importy, změny poskytovatelů a spouštění kontrol pozic jsou pozastavené. Chcete-li zápis obnovit, zrušte migraci v nastavení. V sekci „Rozšířené“ uvidíte, kdy bude možné blokaci automaticky uvolnit. Proces, který běží každou hodinu, ji krátce nato uvolní.",
+        "title": "Projekt je jen ke čtení - migrace probíhá."
+      }
+    },
+    "demo": {
+      "createAccount": "Vytvořit účet",
+      "editableOwner": {
+        "message": "Změny, které tady uděláte, uvidí návštěvníci dema.",
+        "title": "Ukázkový pracovní prostor."
+      },
+      "editableViewer": {
+        "message": "Prohlížejte uložená data jen ke čtení. Změny a nové kontroly jsou vypnuté."
+      },
+      "legacy": {
+        "message": "Prohlédněte si uložené pozice. Změny a nové kontroly jsou vypnuté."
+      },
+      "readOnlyTitle": "Demo jen ke čtení.",
+      "snapshot": "Snímek: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Zrušit",
+      "duration": "Obvykle do minuty",
+      "errors": {
+        "keywordLimit": "Tento balíček může obsahovat nejvýše {limit, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}.",
+        "rankCheckLimit": "Tento balíček může obsahovat nejvýše {limit, plural, one {# kontrolu pozic} few {# kontroly pozic} many {# kontroly pozic} other {# kontrol pozic}} na klíčové slovo.",
+        "unsupportedHistory": "Tento balíček obsahuje historii, kterou nelze exportovat."
+      },
+      "exportError": "Export balíčku pro import instance se nezdařil.",
+      "exporting": "Exportuje se...",
+      "exportPackage": "Exportovat balíček",
+      "included": "Zahrnuto",
+      "lastExport": {
+        "days": "Poslední export před {count, number} d",
+        "hours": "Poslední export před {count, number} h",
+        "justNow": "Poslední export právě teď",
+        "minutes": "Poslední export před {count, number} min",
+        "never": "Zatím neexportováno",
+        "yesterday": "Poslední export včera"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Prahové hodnoty, cíle a kanály doručení",
+          "label": "Pravidla upozornění"
+        },
+        "competitors": {
+          "description": "Sledované domény a jejich popisky",
+          "label": "Konkurenti"
+        },
+        "keywords": {
+          "description": "Názvy, štítky a cílové URL",
+          "label": "Klíčová slova a štítky"
+        },
+        "notification_preferences": {
+          "description": "Volby oznámení projektu",
+          "label": "Předvolby oznámení"
+        },
+        "projects": {
+          "description": "Název, doména a metadata importu",
+          "label": "Údaje o projektu"
+        },
+        "rank_checks": {
+          "description": "Všechny uchované pozice a URL ve výsledcích",
+          "label": "Historie pozic"
+        },
+        "saved_views": {
+          "description": "Názvy a nastavení filtrů projektu",
+          "label": "Uložená zobrazení"
+        }
+      },
+      "subtitle": "Úplná kopie projektu {projectName} pro obnovení v self-hostingu",
+      "success": "Balíček je exportovaný a stažený.",
+      "title": "Export dat projektu"
+    },
+    "announcements": {
+      "learnMore": "Zjistit více"
+    },
+    "realtime": {
+      "live": "Živě",
+      "reconnecting": "Znovu se připojuje",
+      "connecting": "Připojuje se"
+    },
+    "activation": {
+      "action": "Aktivovat tarif"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Zmrazený"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Akce projektu",
+        "runCheck": "Spustit kontrolu…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Tento projekt je zmrazený. <verify>Ověřte vlastnictví svého webu</verify>, abyste ho aktivovali.",
+      "quickCheck": {
+        "title": "Spustit kontrolu",
+        "description": "Vyberte, co chcete pro tento projekt zkontrolovat.",
+        "rankCheckTitle": "Kontrola pozic",
+        "rankCheckDescription": "{count, plural, one {Zkontrolujte # sledované klíčové slovo a zobrazte si cenu před spuštěním.} few {Zkontrolujte všechny # sledované klíčové výrazy a zobrazte si cenu před spuštěním.} many {Zkontrolujte všech # sledovaných klíčových slov a zobrazte si cenu před spuštěním.} other {Zkontrolujte všech # sledovaných klíčových slov a zobrazte si cenu před spuštěním.}}",
+        "rankCheckEmpty": "Zatím žádná sledovaná klíčová slova. Přidejte je v Rank Trackeru.",
+        "siteAuditTitle": "Audit webu",
+        "siteAuditDescription": "Projděte stránky a zkontrolujte technický stav i SEO chyby.",
+        "domainOverviewTitle": "Přehled domény",
+        "domainOverviewDescription": "Prozkoumejte organickou návštěvnost, viditelná slova a historii domény.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Zkontrolujte Domain Rating, odkazující domény a profil odkazů.",
+        "allKeywordsTitle": "Zkontrolovat všechna klíčová slova ({count})",
+        "sampleProjectNotice": "Ukázkové projekty nespouštějí skutečné kontroly. Vyberte nebo vytvořte vlastní projekt a spusťte živou kontrolu.",
+        "paymentUnavailableError": "Ceník pro připojení poskytovatele tohoto projektu momentálně není k dispozici. Zkontrolujte Poskytovatele nebo to zkuste znovu.",
+        "activationRequiredError": "Před spuštěním živých kontrol ověřte svou doménu nebo aktivujte svůj plán.",
+        "subscriptionRequiredError": "Ke spuštění této kontroly je vyžadován placený plán.",
+        "contextLoadError": "Nepodařilo se načíst nastavení spuštění. Zkuste to znovu."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

@@ -24,6 +24,43 @@ export const PRODUCT_MODULES = [
   "timeline",
 ] as const;
 
+export const MARKETING_CTA_PAGES = [
+  "ai-tracking",
+  "ai-research",
+  "project-context",
+  "agent-reports",
+  "site-audit",
+  "features-hub",
+  "rank-tracking",
+  "serp-history",
+  "keyword-research",
+  "domain-overview",
+  "backlinks",
+  "search-console",
+  "mcp-server",
+  "api",
+  "integrations",
+  "chrome",
+  "home",
+  "credits",
+  "byok",
+  "self-host",
+  "pricing",
+  "agency",
+] as const;
+
+export const MARKETING_CTA_ACTIONS = [
+  "signup",
+  "signup_form",
+  "demo",
+  "self_host",
+  "docs",
+  "calculator",
+  "pricing",
+  "features",
+  "copy_command",
+] as const;
+
 export type ProductModule = (typeof PRODUCT_MODULES)[number];
 export type NavigationClickSource = "sidebar" | "command_palette" | "getting_started_nav";
 

@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "หลังจากที่คุณยืนยัน",
+      "cancel": "ยกเลิก",
+      "competitorHistory": "ผลลัพธ์คู่แข่งเดิมยังคงผูกกับโดเมนเก่า ส่วนการตรวจสอบใหม่จะเทียบกับโดเมนใหม่",
+      "confirmationFirst": "เว้นช่องยืนยันว่างไว้เพื่อตั้งโดเมนแรก",
+      "confirmationFirstError": "เว้นช่องยืนยันว่างไว้เพื่อตั้งโดเมนแรกของโปรเจกต์นี้",
+      "confirmationMustMatch": "ข้อความยืนยันต้องตรงกับ {domain}",
+      "confirmationWithDomain": "พิมพ์ {domain} เพื่อยืนยัน",
+      "confirm": "ยืนยันการเปลี่ยนโดเมน",
+      "confirming": "กำลังยืนยัน",
+      "description": "เปลี่ยนโดเมนที่โปรเจกต์นี้ติดตามในการตรวจสอบครั้งใหม่",
+      "error": "ไม่สามารถเปลี่ยนโดเมนได้",
+      "futureChecks": "การตรวจสอบที่ผ่านมาจะไม่เปลี่ยนแปลง การตรวจสอบใหม่จะจับคู่โดเมนใหม่และซับโดเมน",
+      "newDomain": "โดเมนใหม่",
+      "title": "ยืนยันโดเมนใหม่ของโปรเจกต์",
+      "recommendNewProjectTitle": "เหมาะที่สุดสำหรับโปรเจกต์ที่ยังไม่มีข้อมูล",
+      "recommendNewProjectBody": "หากโปรเจกต์มีประวัติอยู่แล้ว ควรสร้างโปรเจกต์ใหม่เพื่อไม่ให้ข้อมูลของโดเมนเก่าและใหม่ปะปนกัน",
+      "createNewProject": "สร้างโปรเจกต์ใหม่",
+      "learnMoreDocs": "การเปลี่ยนโดเมนส่งผลต่อประวัติอย่างไร"
+    },
+    "projectDetails": {
+      "changeDomain": "เปลี่ยนโดเมน",
+      "copyProjectId": "คัดลอก ID โปรเจกต์",
+      "description": "ชื่อ โดเมน และ ID ของโปรเจกต์นี้",
+      "domain": "โดเมน",
+      "domainHelp": "การตรวจสอบจะนับผลลัพธ์ว่าเป็นของคุณเมื่อโดเมนนี้ปรากฏอยู่ในผลลัพธ์ การเปลี่ยนโดเมนต้องมีการยืนยัน",
+      "name": "ชื่อโปรเจกต์",
+      "nameRequired": "ป้อนชื่อโปรเจกต์",
+      "nameTooLong": "ชื่อโปรเจกต์ยาวได้ไม่เกิน 120 อักขระ",
+      "projectId": "ID โปรเจกต์",
+      "saveError": "ไม่สามารถบันทึกรายละเอียดโปรเจกต์ได้",
+      "title": "รายละเอียดโปรเจกต์"
+    },
+    "validation": {
+      "confirmationTooLong": "ข้อความยืนยันยาวได้ไม่เกิน 253 อักขระ",
+      "domainTooLong": "โดเมนยาวได้ไม่เกิน 253 อักขระ",
+      "invalidDomain": "ป้อนโดเมน เช่น example.com"
+    },
+    "domainVerification": {
+      "title": "การยืนยันโดเมน",
+      "description": "ยืนยันความเป็นเจ้าของเพื่อปลดล็อกฟีเจอร์สำหรับโดเมนของคุณ",
+      "verifiedDns": "ยืนยันด้วย DNS แล้ว",
+      "verifiedSearch": "ยืนยันด้วย Search Console แล้ว",
+      "unverified": "ยังไม่ได้ยืนยัน",
+      "recordHost": "โฮสต์ของเรคคอร์ด TXT",
+      "recordValue": "ค่าของเรคคอร์ด TXT",
+      "copy": "คัดลอกค่า",
+      "startDns": "ใช้ DNS TXT",
+      "startSearch": "ใช้ Search Console",
+      "check": "ตรวจสอบตอนนี้",
+      "error": "ไม่สามารถอัปเดตการยืนยันโดเมนได้ ลองอีกครั้ง",
+      "copied": "คัดลอกแล้ว",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "เพิ่มระเบียน TXT ด้านบนใน Cloudflare DNS โดยตั้งสถานะพร็อกซีเป็น DNS เท่านั้น (TTL Auto) แล้วคลิกตรวจสอบตอนนี้",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "เชื่อมต่อพร็อพเพอร์ตี้ Google Search Console ที่ยืนยันแล้วสำหรับโดเมนนี้ จากนั้นคลิกตรวจสอบตอนนี้",
+      "searchConsoleConnect": "เชื่อมต่อ Google Search Console",
+      "notFound": "ยังไม่พบหลักฐานการยืนยัน เพิ่มระเบียนหรือเชื่อมต่อ Search Console แล้วลองอีกครั้ง",
+      "recordFullHost": "โฮสต์เต็ม"
+    }
+  }
+}

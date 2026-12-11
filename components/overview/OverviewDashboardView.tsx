@@ -14,9 +14,11 @@ import { getFirstCheckRunPlan } from "@/lib/actions/rank-check-preview";
 import { runCheckNow } from "@/lib/actions/rankCheck";
 import type { OverviewCompetitorComparison } from "@/lib/competitors/overview-comparison";
 import type { CheckHealth } from "@/lib/queries/check-health";
+import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
 import type { ReactNode } from "react";
 import { OverviewCompetitorsCard } from "./OverviewCompetitorsCard";
 import { OverviewHealthUnavailable } from "./OverviewHealthUnavailable";
+import { ProjectDashboardPulse } from "./ProjectDashboardPulse";
 
 function OverviewSections({
   banner,
@@ -57,8 +59,10 @@ function OverviewSections({
         <OverviewKpiGrid
           kpis={kpis}
           projectRef={projectRef}
-          visibilityCoverage={overview.visibilityCoverage}
           qualityReport={overview.qualityReport}
+          reportHistory={overview.reportHistory}
+          trend={trend}
+          visibilityCoverage={overview.visibilityCoverage}
         />
         <PositionTrendCard
           data={trend}
@@ -105,9 +109,12 @@ export type OverviewDashboardViewProps = {
   canManageProviders?: boolean;
   canRunChecks?: boolean;
   checkHealth: CheckHealth | null;
+  freeCheckBanner?: ReactNode;
+  isCloud?: boolean;
   isSample: boolean;
   competitors?: OverviewCompetitorComparison | null;
   overview: OverviewView;
+  projectSnapshot?: ProjectOverviewItem | null;
 };
 
 export function OverviewDashboardView({
@@ -116,27 +123,39 @@ export function OverviewDashboardView({
   canRunChecks = true,
   checkHealth,
   competitors,
+  freeCheckBanner,
+  isCloud = false,
   isSample,
   overview,
+  projectSnapshot = null,
 }: Readonly<OverviewDashboardViewProps>) {
+  const pulse = projectSnapshot ? (
+    <div className="mb-4">
+      <ProjectDashboardPulse isCloud={isCloud} project={projectSnapshot} />
+    </div>
+  ) : null;
   const sampleBanner = isSample ? (
     <SampleProjectBanner projectId={overview.publicId} projectRef={overview.publicId} />
   ) : null;
 
   if (!checkHealth)
     return (
-      <OverviewSections
-        canCreateKeyword={canCreateKeyword}
-        banner={sampleBanner}
-        checkHealth={null}
-        competitors={competitors}
-        overview={overview}
-        projectRef={overview.publicId}
-      />
+      <>
+        {pulse}
+        <OverviewSections
+          canCreateKeyword={canCreateKeyword}
+          banner={sampleBanner}
+          checkHealth={null}
+          competitors={competitors}
+          overview={overview}
+          projectRef={overview.publicId}
+        />
+      </>
     );
   if (isSample || overview.state !== "populated") {
     return (
       <>
+        {pulse}
         {overview.toolbar.marketOptions.length > 0 ? (
           <OverviewToolbar
             canCreateKeyword={canCreateKeyword}
@@ -152,6 +171,7 @@ export function OverviewDashboardView({
             canCreateKeyword={canCreateKeyword}
             canManageProviders={canManageProviders}
             canRunChecks={canRunChecks}
+            freeCheckBanner={freeCheckBanner}
             getFirstCheckRunPlanAction={getFirstCheckRunPlan}
             overview={overview}
             projectId={overview.publicId}
@@ -165,13 +185,16 @@ export function OverviewDashboardView({
   }
 
   return (
-    <OverviewSections
-      canCreateKeyword={canCreateKeyword}
-      banner={sampleBanner}
-      checkHealth={checkHealth}
-      competitors={competitors}
-      overview={overview}
-      projectRef={overview.publicId}
-    />
+    <>
+      {pulse}
+      <OverviewSections
+        canCreateKeyword={canCreateKeyword}
+        banner={sampleBanner}
+        checkHealth={checkHealth}
+        competitors={competitors}
+        overview={overview}
+        projectRef={overview.publicId}
+      />
+    </>
   );
 }

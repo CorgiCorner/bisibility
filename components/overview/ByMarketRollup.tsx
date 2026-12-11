@@ -77,7 +77,9 @@ export function ByMarketRollup({ device, projectRef, rows }: Readonly<ByMarketRo
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3.5 pt-4.5">
         <div className="min-w-0">
           <SectionTitle>{t("title")}</SectionTitle>
-          <span className="block">{t("activeMarkets", { count: rows.length })}</span>
+          <span className="mt-0.5 block text-[11px] text-fg-muted">
+            {t("activeMarkets", { count: rows.length })}
+          </span>
         </div>
         <MenuSelect
           ariaLabel={t("sortAriaLabel")}

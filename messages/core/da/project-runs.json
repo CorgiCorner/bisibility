@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Kørsler",
+      "runsSections": "Sektioner under Kørsler",
+      "schedules": "Tidsplaner"
+    },
+    "filters": {
+      "active": "Aktiv",
+      "all": "Alle",
+      "allSources": "Alle kilder",
+      "allStatuses": "Alle statusser",
+      "finished": "Afsluttet",
+      "needsAttention": "Kræver opmærksomhed",
+      "rankChecks": "Rank checks",
+      "runSource": "Kilde til kørsel",
+      "runStatus": "Status for kørsel",
+      "searchConsole": "Search Console",
+      "source": "Kilde:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Gennemgå kørselshistorikken, eller vælg en anden status for at finde afsluttet arbejde.",
+      "activeTitle": "Ingen kørsler i gang",
+      "clearFilters": "Ryd filtre",
+      "filteredDescription": "Skift eller ryd filtrene for at se andre kørsler.",
+      "filteredTitle": "Ingen matchende kørsler",
+      "historyDescription": "Rank checks, kørsler fra Prompt Tracker og Search Console-importer vises her.",
+      "historyTitle": "Ingen kørsler endnu",
+      "loadError": "Kørsler kunne ikke indlæses",
+      "manageSchedules": "Administrer tidsplaner",
+      "nextPage": "Næste side",
+      "openSearchConsole": "Åbn Search Console",
+      "plannedDescription": "Planlagte rank checks vises her, før de starter.",
+      "plannedSearchConsoleDescription": "Search Console-importer har ingen tidsplaner.",
+      "plannedSearchConsoleTitle": "Ingen kommende Search Console-kørsler",
+      "plannedTitle": "Ingen kommende kørsler",
+      "returnToFirstPage": "Tilbage til første side",
+      "runCount": "{count, plural, one {# kørsel} other {# kørsler}}",
+      "runs": "Kørsler",
+      "searchConsoleDescription": "Importér Search Console-data for at bevare kørselshistorikken her.",
+      "searchConsoleTitle": "Ingen Search Console-kørsler endnu",
+      "staleDescription": "Placeringen i listen matcher ikke længere disse filtre. Gå tilbage til første side for at fortsætte.",
+      "staleTitle": "Denne side i Kørsler er forældet",
+      "tryAgainDescription": "Prøv igen. Hvis problemet fortsætter, skal du gå tilbage til første side.",
+      "upcomingRuns": "Kommende kørsler",
+      "viewHistory": "Vis kørselshistorik"
+    },
+    "table": {
+      "actions": "Handlinger",
+      "actual": "faktisk",
+      "cost": "Omkostning",
+      "finalizedDays": "Afsluttede dage",
+      "notAvailable": "Ikke tilgængelig",
+      "notStarted": "Ikke startet",
+      "operation": "Opgave",
+      "plannedUpdateFailed": "Den planlagte kørsel kunne ikke opdateres. Prøv igen.",
+      "progress": "Fremdrift",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projektkørsler",
+      "rankCheck": "Rank check",
+      "rankCheckApi": "Rank check via API",
+      "rankCheckManual": "Manuelt rank check",
+      "rankCheckRetry": "Genkørsel af rank check",
+      "rankCheckScheduled": "Planlagt rank check",
+      "scope": "Omfang",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console-import",
+      "started": "Startet",
+      "status": "Status",
+      "statusLegend": "Statusforklaringer",
+      "submitted": "Indsendt",
+      "targets": "Mål",
+      "type": "Type",
+      "unit": "Enhed",
+      "updatingPlannedRun": "Opdaterer planlagt kørsel",
+      "keywordCount": "{count, plural, one {# keyword} other {# keywords}}",
+      "reviewIssue": "Gennemgå problem",
+      "reviewUsage": "Gennemgå budget og forbrug",
+      "usageUnconfirmed": "Forbrug skal bekræftes",
+      "connectProvider": "Forbind en understøttet provider",
+      "providerUnavailable": "Provider ikke tilgængelig",
+      "workerUnavailable": "Worker ikke tilgængelig",
+      "marketPaused": "Markedet er på pause",
+      "noActiveKeywords": "Ingen aktive keywords",
+      "reviewBlocker": "Gennemgå det, der blokerer denne kørsel",
+      "targetProgress": "{completed, number} / {total, plural, one {# mål} other {# mål}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# afsluttet dag} other {# afsluttede dage}}",
+      "aiTrackingRun": "Prompt Tracker-måling",
+      "sampleCount": "Stikprøver: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# stikprøve} other {# stikprøver}}",
+      "costUnknown": "Omkostning ikke bekræftet",
+      "knownCost": "Kendt omkostning {cost} + ubekræftet",
+      "actualCost": "Omkostning {cost}",
+      "planRequired": "Blokeret: plan kræves",
+      "verifyProvider": "Blokeret: verificer provider",
+      "blockReason": "Blokeret: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Handlinger for {title}",
+      "deleteRun": "Slet kørsel",
+      "plannedUpdateFailed": "Den planlagte kørsel kunne ikke opdateres. Prøv igen.",
+      "runNow": "Kør nu",
+      "skipOnce": "Spring over én gang",
+      "viewDetails": "Vis detaljer"
+    },
+    "timeline": {
+      "all": "Alle",
+      "active": "I gang",
+      "upcoming": "Venter på start",
+      "history": "Historik",
+      "sections": "Tidslinje for kørsler",
+      "activeHint": "Startet først",
+      "upcomingHint": "Tidligste først.",
+      "historyHint": "Senest afsluttet først",
+      "noActiveKeywords": "Ingen aktive keywords",
+      "when": "Tidspunkt",
+      "finishedAt": "Afsluttet",
+      "plannedFor": "Planlagt til",
+      "retryFrom": "Nyt forsøg fra",
+      "readyFrom": "Klar fra",
+      "parallelWorkers": "Workers kan køre parallelt.",
+      "oldestFirst": "Ældste først",
+      "newestFirst": "Nyeste først",
+      "waiting": "Venter på start",
+      "waitingHint": "Ventende kørsler. Datoer vises, som de er registreret.",
+      "due": "Starttidspunktet er passeret",
+      "dueHint": "Ventende kørsler, hvis registrerede start- eller gentagelsestidspunkt er passeret.",
+      "later": "Planlagt til senere",
+      "laterHint": "Venter på et fremtidigt planlagt tidspunkt.",
+      "pastFailuresHint": "Tidligere kørsler, der sluttede med et problem. Det er ikke aktuelle ventende kørsler.",
+      "attention": "Kræver opmærksomhed",
+      "pastScheduled": "Planlagt tidspunkt passeret",
+      "pastScheduledDays": "Ikke startet · {count, plural, one {# dag efter planlagt tidspunkt} other {# dage efter planlagt tidspunkt}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planlagt",
+        "description": "AI-målingen venter på at starte."
+      },
+      "running": {
+        "label": "Kører",
+        "description": "Stikprøver fra AI-målingen behandles."
+      },
+      "completed": {
+        "label": "Fuldført",
+        "description": "AI-målingen er fuldført."
+      },
+      "partial": {
+        "label": "Delvis",
+        "description": "Kun en del af AI-målingen blev fuldført."
+      },
+      "blocked": {
+        "label": "Blokeret",
+        "description": "AI-målingen kunne ikke fortsætte."
+      },
+      "failed": {
+        "label": "Mislykket",
+        "description": "AI-målingen mislykkedes."
+      },
+      "cancelled": {
+        "label": "Annulleret",
+        "description": "AI-målingen blev annulleret."
+      },
+      "skipped": {
+        "label": "Sprunget over",
+        "description": "AI-målingen blev sprunget over. Gennemgå årsagen."
+      },
+      "cost_limit_exceeded": {
+        "label": "Omkostningsgrænse overskredet",
+        "description": "AI-målingen blev sprunget over, fordi omkostningsgrænsen blev overskredet."
+      },
+      "status_unavailable": {
+        "label": "Status ikke tilgængelig",
+        "description": "Tilstanden for AI-målingen kunne ikke fastslås."
+      }
+    },
+    "aiResults": {
+      "title": "Resultater fra Prompt Tracker",
+      "back": "Tilbage til Kørsler",
+      "next": "Næste stikprøver",
+      "empty": "Ingen stikprøver blev gemt for denne kørsel.",
+      "answer": "Gemt svar",
+      "citations": "Citerede sider",
+      "observed": "Observeret",
+      "model": "Model",
+      "measurement": "Måling",
+      "measurements": {
+        "answer_present": "Svar tilgængeligt",
+        "aio_not_present": "AI Overview mangler",
+        "partial": "Delvist resultat",
+        "unavailable": "Ikke tilgængelig",
+        "failed": "Mislykket",
+        "unknown": "Ukendt"
+      }
+    },
+    "summary": {
+      "title": "Oversigt over tjek",
+      "withdrawn": "Denne oversigt blev trukket tilbage.",
+      "down": "Ned",
+      "up": "Op",
+      "failed": "Mislykket",
+      "under_review": "Under gennemgang",
+      "quiet": "Uændret / ny",
+      "unavailable": "Utilgængeligt tjek",
+      "openRuns": "Åbn på siden Kørsler",
+      "thresholds": "Top {topN}; ændring på {positionMove}+ placeringer",
+      "version": "Oversigtsversion {version}",
+      "keyword": "Keyword",
+      "market": "Marked",
+      "positions": "Forrige → nuværende",
+      "incident": "{count, plural, one {# tilknyttet hændelse} other {# tilknyttede hændelser}}",
+      "run": "Kørsel {run}",
+      "classification": "Klassificering ved indlæsning: {classification}",
+      "noResult": "Intet resultat"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 "use client";
+import { useFirstCheckOfferSlot } from "@/components/onboarding/first-check-offer-context";
 import { buildOnboardingStepHref } from "@/components/onboarding/onboarding-fixtures";
 import { displayProvider, onboardingFormId } from "@/components/onboarding/onboarding-form-utils";
 import { Button } from "@/components/ui/Button";
@@ -41,6 +42,7 @@ export function StepFirstCheck({
   testProviderConnectionAction,
 }: Readonly<StepFirstCheckProps>) {
   const t = useTranslations("onboarding.firstCheck");
+  const freeCheckOfferSlot = useFirstCheckOfferSlot();
   const projectId = flowState?.projectId ?? defaults?.projectId ?? null;
   const hasProject = Boolean(projectId);
   const navigationProjectId = project?.publicId ?? projectId;
@@ -83,7 +85,8 @@ export function StepFirstCheck({
     initialFirstCheckCandidates?.filter((candidate) => candidate.text === sampleKeyword),
     projectId,
   );
-  const canPreview = hasKeywords && (providerReady || sampleProject);
+  const freeOfferMode = Boolean(freeCheckOfferSlot) && !providerReady;
+  const canPreview = !freeCheckOfferSlot && hasKeywords && (providerReady || sampleProject);
   const previewDisabled =
     state.status === "running" ||
     state.status === "queued" ||
@@ -165,15 +168,11 @@ export function StepFirstCheck({
           : t("description.manual");
   return (
     <form id={onboardingFormId} onSubmit={onSubmit}>
-      <h2 className="m-0 text-lg font-semibold tracking-[-0.4px]">{t("title")}</h2>
-      <div className="mt-1 text-[13px] text-fg-muted">{reviewDescription}</div>
-      <StepFirstCheckReview
-        devices={devices}
-        keywordCount={keywordCount}
-        markets={markets}
-        providerLabel={providerLabel}
-        providerAction={
-          !providerReady ? (
+      {freeOfferMode ? (
+        <>
+          <div>{freeCheckOfferSlot}</div>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-fg-muted">
+            <span>{t("freeOffer.haveOwnKey")}</span>
             <Button
               aria-expanded={providerExpanded}
               aria-haspopup="dialog"
@@ -181,24 +180,59 @@ export function StepFirstCheck({
               ref={providerToggleRef}
               size="xs"
               type="button"
-              variant="secondary"
+              variant="ghost"
             >
-              {t("connect")}
+              {t("freeOffer.connectOwnKey")}
             </Button>
-          ) : undefined
-        }
-        providerReady={providerReady}
-      />
-      <FirstCheckErrors
-        keywordError={
-          hasKeywords
-            ? (keywordError ?? (!sampleKeyword && providerReady ? t("errors.keyword") : null))
-            : null
-        }
-        onRetryKeyword={retryKeyword}
-        submitError={submitError}
-        timezoneError={null}
-      />
+          </div>
+          {submitError ? (
+            <FirstCheckErrors
+              keywordError={null}
+              onRetryKeyword={retryKeyword}
+              submitError={submitError}
+              timezoneError={null}
+            />
+          ) : null}
+        </>
+      ) : (
+        <>
+          <h2 className="m-0 text-lg font-semibold tracking-[-0.4px]">{t("title")}</h2>
+          <div className="mt-1 text-[13px] text-fg-muted">{reviewDescription}</div>
+          <StepFirstCheckReview
+            devices={devices}
+            keywordCount={keywordCount}
+            markets={markets}
+            providerLabel={providerLabel}
+            providerAction={
+              !providerReady ? (
+                <Button
+                  aria-expanded={providerExpanded}
+                  aria-haspopup="dialog"
+                  onClick={openProvider}
+                  ref={providerToggleRef}
+                  size="xs"
+                  type="button"
+                  variant="secondary"
+                >
+                  {t("connect")}
+                </Button>
+              ) : undefined
+            }
+            providerReady={providerReady}
+          />
+          <FirstCheckErrors
+            keywordError={
+              hasKeywords
+                ? (keywordError ?? (!sampleKeyword && providerReady ? t("errors.keyword") : null))
+                : null
+            }
+            onRetryKeyword={retryKeyword}
+            submitError={submitError}
+            timezoneError={null}
+          />
+          {freeCheckOfferSlot ? <div className="mt-4">{freeCheckOfferSlot}</div> : null}
+        </>
+      )}
       {!providerReady ? (
         <InlineProviderSetup
           connectProviderAction={connectProviderAction}
@@ -231,6 +265,7 @@ export function StepFirstCheck({
       <StepFirstCheckFooter
         backAction={backAction}
         canPreview={canPreview}
+        freeOfferMode={freeOfferMode}
         matrixLabel={matrixLabel}
         onPreview={onPreviewClick}
         runButtonRef={focusRunWhenMounted}

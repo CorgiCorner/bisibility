@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {Keine Präferenzen gespeichert} one {# Präferenz gespeichert} other {# Präferenzen gespeichert}}"
+    }
+  }
+}

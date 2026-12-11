@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "ติดแท็กรายการที่เลือก",
+      "choose": "แท็ก",
+      "check": "ตรวจสอบ Core Web Vitals",
+      "clear": "ล้าง",
+      "remove": "ลบแท็ก",
+      "selected": "{count, plural, other {เลือกแล้ว # รายการ}}"
+    },
+    "byTag": {
+      "addToPages": "เพิ่มลงในหน้า",
+      "cancel": "ยกเลิก",
+      "columns": {
+        "actions": "การดำเนินการ",
+        "existing": "ที่มีอยู่เดิม",
+        "keywords": "คีย์เวิร์ด",
+        "new": "ใหม่",
+        "removed": "ที่ถูกลบ",
+        "pages": "หน้า",
+        "rule": "กฎ",
+        "tag": "แท็ก",
+        "type": "ประเภท"
+      },
+      "edit": "แก้ไขกฎ",
+      "empty": "ยังไม่มีแท็กในหน้าใด",
+      "hide": "ซ่อน",
+      "keywordOnly": "{count, plural, other {มีอีก # แท็กที่ใช้กับคีย์เวิร์ดเท่านั้น: {names}}}",
+      "kind": {
+        "manual": "ด้วยตนเอง",
+        "path_pattern": "รูปแบบพาธ",
+        "sitemap": "Sitemap",
+        "url_list": "รายการ URL"
+      },
+      "lead": "ชุดแท็กเดียวสำหรับทั้งโปรเจกต์: แท็กเดียวกันใช้ได้ทั้งกับหน้าและกับคีย์เวิร์ด",
+      "manage": "จัดการแท็กในการตั้งค่า",
+      "remove": "ลบออกจากหน้า",
+      "removeBody": "แท็กจะยังอยู่กับคีย์เวิร์ด การเชื่อมโยงกับหน้าและกฎของหน้าจะถูกลบออก",
+      "removeConfirm": "ลบออกจากหน้า",
+      "removeTitle": "ลบ {name} ออกจากหน้า",
+      "ruleHand": "เพิ่มด้วยตนเอง",
+      "ruleUrls": "{count, plural, other {# URL}}",
+      "show": "แสดง",
+      "tableLabel": "แท็กในหน้า"
+    },
+    "columns": {
+      "aiCitations": "AI อ้างอิง",
+      "clicks": "คลิก",
+      "conversions": "Conv.",
+      "conversionsConnect": "เชื่อมต่อ Analytics",
+      "conversionsEmpty": "ไม่มี Conversion ของหน้านี้ในช่วงเวลานี้",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "การแสดงผล",
+      "index": "Index",
+      "keywords": "คีย์เวิร์ด",
+      "openUrl": "เปิด {path}",
+      "page": "หน้า",
+      "position": "อันดับ",
+      "sessions": "เซสชัน",
+      "sitemap": "Sitemap",
+      "status": "สถานะ",
+      "tags": "แท็ก",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "เพิ่มบันทึก",
+      "annotationLabel": "ช่วงเวลาที่เปลี่ยนแปลง",
+      "annotationOption": "หมายเหตุ · {date} · {title}",
+      "caveat": "ข้อมูลนี้แสดงเพียงแนวโน้ม ไม่ใช่หลักฐานยืนยัน เหตุการณ์อื่น เช่น การอัปเดตของ Google ส่งผลต่อทั้งสองกลุ่ม ดูเครื่องหมาย G",
+      "changed": "เปลี่ยนแปลงแล้ว",
+      "chartLabel": "การเปลี่ยนแปลงแบบดัชนี",
+      "chooseAnnotation": "เลือกหมายเหตุ",
+      "dayOf": "วันที่ {day, number} จาก 28 เปอร์เซ็นต์การเปลี่ยนแปลงของ{metric}เทียบกับ {day, plural, other {# วัน}}ก่อนการเปลี่ยนแปลง",
+      "differenceLabel": "ผลต่าง",
+      "emptyAnnotations": "ยังไม่มีหมายเหตุ",
+      "emptyAnnotationsAction": "เพิ่มบันทึก",
+      "emptyOverlap": "แท็กเหล่านี้ครอบคลุมหน้าเดียวกัน จึงไม่มีกลุ่มที่ไม่เปลี่ยนแปลง",
+      "emptyTags": "ยังไม่มีแท็กหน้า",
+      "emptyTagsAction": "ติดแท็กหน้า",
+      "finished": "เสร็จสิ้น",
+      "forecastLabel": "ที่คาดไว้ ณ ตอนนี้",
+      "forecastUnavailable": "เวอร์ชันนี้ยังไม่มีการพยากรณ์",
+      "groupDetail": "{count, plural, other {# หน้า}}, {metric} เทียบกับก่อนหน้า",
+      "madeToday": "เพิ่งทำการเปลี่ยนแปลงในวันนี้ ผลลัพธ์จะเริ่มแสดงพรุ่งนี้",
+      "metric": {
+        "clicks": "คลิก",
+        "impressions": "การแสดงผล",
+        "sessions": "เซสชัน"
+      },
+      "metricLabel": "เมตริก",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "กำลังติดตาม",
+      "notEnough": "ข้อมูลไม่เพียงพอ",
+      "notEnoughClicks": "ข้อมูลคลิกไม่เพียงพอ ลองใช้การแสดงผลแทน",
+      "overlap": "{count, plural, other {มี # หน้าที่อยู่ในทั้งสองแท็ก จึงถูกตัดออกจากทั้งสองกลุ่ม}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} จุด เทียบกับหน้าที่ไม่เปลี่ยนแปลง} negative {{points, number} จุด เทียบกับหน้าที่ไม่เปลี่ยนแปลง} other {0 จุด เทียบกับหน้าที่ไม่เปลี่ยนแปลง}}",
+      "seriesChanged": "หน้าที่เปลี่ยนแปลง",
+      "seriesUnchanged": "หน้าที่ไม่เปลี่ยนแปลง",
+      "source": {
+        "analytics": "Analytics หลัก",
+        "search_console": "Search Console"
+      },
+      "tagOption": "แท็ก: {name} · {pages, plural, other {# หน้า}}",
+      "unchanged": "ไม่เปลี่ยนแปลง",
+      "unconnected": "เชื่อมต่อ {source} เพื่อใช้เมตริกนี้",
+      "waiting": "รอดำเนินการ"
+    },
+    "cwv": {
+      "checked": "ตรวจสอบแล้ว {count, plural, other {# หน้า}}",
+      "error": {
+        "invalid_key": "คีย์ API ของ PageSpeed Insights ถูกปฏิเสธ",
+        "no_sample": "เลือกหน้าที่อยู่ในโปรเจกต์นี้",
+        "not_connected": "เชื่อมต่อ PageSpeed Insights ก่อนตรวจสอบ",
+        "quota": "โควตา PageSpeed Insights เต็มแล้ว ลองอีกครั้งภายหลัง"
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "ต้องปรับปรุง",
+      "none": "-",
+      "pass": "ผ่าน",
+      "poor": "แย่",
+      "seconds": "{value} s",
+      "source": {
+        "field": "ข้อมูลภาคสนามจากผู้ใช้จริง",
+        "lab": "ค่าประมาณจากห้องทดลอง",
+        "origin": "ข้อมูลภาคสนามระดับ Origin"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "หน้าที่เพิ่มภายหลังจะถูกเพิ่มเข้าโดยอัตโนมัติ",
+      "cancel": "ยกเลิก",
+      "errors": {
+        "exclude_invalid": "ป้อนรูปแบบที่ยกเว้นซึ่งขึ้นต้นด้วย /",
+        "invalid_url": "ป้อนพาธหรือ URL ในเว็บไซต์นี้",
+        "must_start_with_slash": "รูปแบบต้องขึ้นต้นด้วย /",
+        "required": "ป้อนรูปแบบ",
+        "sitemap_required": "เลือก Sitemap",
+        "tag_required": "ป้อนชื่อแท็ก",
+        "too_long": "รูปแบบยาวเกินไป",
+        "too_many_urls": "กฎหนึ่งข้อระบุ URL ได้สูงสุด 2,000 รายการ",
+        "too_many_wildcards": "รูปแบบหนึ่งใช้ไวลด์การ์ดได้สูงสุด 16 ตัว"
+      },
+      "exclude": "ยกเว้น",
+      "excludeAdd": "เพิ่ม",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "ลบ {pattern}",
+      "handNote": "ไม่มีกฎที่จับคู่หน้า เพิ่มแท็กนี้ให้หน้าด้วยตนเอง",
+      "keywordHint": "{name} อยู่กับ {count, plural, other {# คีย์เวิร์ด}} แล้ว",
+      "pattern": "รูปแบบ",
+      "patternHint": "'{slug}' = หนึ่งส่วนของพาธ * = อะไรก็ได้",
+      "preview": "ตรงกับ {count, plural, other {# หน้า}}",
+      "previewFailed": "ไม่สามารถโหลดตัวอย่างได้",
+      "previewMore": "และอีก {count, number}",
+      "rule": "กฎ",
+      "save": "บันทึกแท็ก",
+      "saveFailed": "ไม่สามารถบันทึกแท็กได้",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "เลือก Sitemap",
+      "sitemapEmpty": "ยังไม่ทราบ URL ของ Sitemap",
+      "tag": "แท็ก",
+      "tagHint": "เลือกแท็กที่มีอยู่หรือพิมพ์แท็กใหม่",
+      "tagKeywords": "ติดแท็กคีย์เวิร์ดที่กำหนดเป้าหมายไปยังหน้าเหล่านี้ด้วย",
+      "titleEdit": "แก้ไข {name}",
+      "titleNew": "แท็กใหม่",
+      "urls": "รายการ URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "หน้าจะปรากฏที่นี่เมื่อแหล่งข้อมูลพบ URL ของหน้านั้น แหล่งข้อมูลเหล่านี้สามารถส่งรายการหน้าเว็บเข้ามาได้",
+      "filtered": "ไม่มีหน้าที่ตรงกับตัวกรองเหล่านี้",
+      "title": "ยังไม่มีหน้า"
+    },
+    "existing": {
+      "allTags": "ทุกแท็ก",
+      "columns": {
+        "existing": "ที่มีอยู่เดิม",
+        "existingMetric": "{metric} ที่มีอยู่เดิม",
+        "fresh": "ใหม่",
+        "freshMetric": "{metric} ใหม่",
+        "share": "สัดส่วนจากหน้าใหม่",
+        "tag": "แท็ก"
+      },
+      "disabled": "ยังไม่ได้เชื่อมต่อ {source}",
+      "disabledConversions": "เชื่อมต่อ Analytics เพื่อแสดง Conversion ในแผนภูมิ",
+      "emptyBody": "Snapshot คือวันที่และรายการ URL ที่มีอยู่ในวันนั้น เมตริกจะอยู่กับแต่ละแหล่งข้อมูล จึงแยกเมตริกใดก็ได้เป็นหน้าที่มีอยู่ในวัน Snapshot และหน้าที่เพิ่มภายหลัง",
+      "emptyTitle": "ยังไม่มี Snapshot ของหน้า",
+      "metric": {
+        "ai_cites": "AI อ้างอิง",
+        "clicks": "คลิก",
+        "conversions": "Conversion",
+        "option": "{metric} · {source}",
+        "sessions": "เซสชัน"
+      },
+      "metricLabel": "เมตริก",
+      "noSource": "เชื่อมต่อ Search Console, Analytics หรือ AI Visibility เพื่อเปรียบเทียบหน้าที่มีอยู่ ณ วันที่บันทึกสแนปชอตกับหน้าที่เพิ่มภายหลัง",
+      "rolling": "เซสชันใช้ช่วง 28 วันล่าสุดแบบต่อเนื่อง ไม่ใช่ยอดรวมรายวัน",
+      "series": {
+        "existing": "หน้าที่มีอยู่เดิม",
+        "fresh": "หน้าใหม่",
+        "removed": "หน้าที่ถูกลบ"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "28 วันล่าสุด",
+        "since": "ตั้งแต่ Snapshot"
+      },
+      "spanLabel": "ช่วงเวลา",
+      "summaryExisting": "หน้าที่มีอยู่เดิม {total, number} · {pages, number} จาก {snapshot, plural, other {# หน้า}}",
+      "summaryFresh": "หน้าใหม่ {total, number} · เพิ่ม {pages, plural, other {# หน้า}} หลัง Snapshot",
+      "summaryRemoved": "ที่ถูกลบ {total, number} · {pages, plural, other {# หน้า}}หายไปจาก Sitemap",
+      "tableLabel": "หน้าที่มีอยู่เดิมและหน้าใหม่ตามแท็ก",
+      "title": "{metric} สะสมตั้งแต่ Snapshot"
+    },
+    "filters": {
+      "any": "ทั้งหมด",
+      "clear": "ล้างตัวกรอง",
+      "index": "Index",
+      "label": "ตัวกรอง",
+      "sitemap": "Sitemap",
+      "source": "แหล่งข้อมูล",
+      "title": "ตัวกรอง",
+      "coverage": "สถานะ Coverage",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "ยังไม่ได้ตรวจสอบ",
+        "needs_work": "ต้องปรับปรุง",
+        "pass": "ผ่าน",
+        "poor": "แย่"
+      },
+      "clearCoverage": "ล้างสถานะ Coverage {reason}"
+    },
+    "indexGroup": {
+      "indexed": "ทำดัชนีแล้ว",
+      "inspection_failed": "การตรวจสอบล้มเหลว",
+      "not_checked": "ยังไม่ได้ตรวจสอบ",
+      "not_indexed": "ยังไม่ได้ทำดัชนี"
+    },
+    "columnNotConnected": "ยังไม่ได้เชื่อมต่อ {source}",
+    "keywordsLink": "คีย์เวิร์ดของ {path}",
+    "loadFailed": "ไม่สามารถโหลดรายการหน้าได้",
+    "missing": "ไม่มีข้อมูล {source} สำหรับหน้านี้",
+    "paste": {
+      "added": "เพิ่มแล้ว {count, plural, other {# รายการ}}",
+      "cancel": "ยกเลิก",
+      "description": "หนึ่ง URL หรือพาธต่อบรรทัด สูงสุด 500 บรรทัด",
+      "existing": "มีอยู่ในรายการแล้ว {count, plural, other {# รายการ}}",
+      "label": "URL",
+      "line": "บรรทัด {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "บรรทัดที่ถูกปฏิเสธ",
+      "submit": "เพิ่มหน้า",
+      "title": "วาง URL"
+    },
+    "plausibleWindow": "Plausible เก็บข้อมูลช่วง 28 วันแบบต่อเนื่อง",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "URL นี้อยู่ในเว็บไซต์อื่น",
+      "invalid": "ป้อน URL หรือพาธในเว็บไซต์นี้",
+      "missingDomain": "โปรเจกต์นี้ไม่มีโดเมนเว็บไซต์",
+      "tooMany": "เพิ่ม URL ได้สูงสุด 50,000 รายการต่อการอัปเดตหนึ่งครั้ง",
+      "tooManyLines": "วางได้สูงสุด 500 บรรทัด"
+    },
+    "refresh": {
+      "done": "รีเฟรชหน้าแล้ว ({count, number})",
+      "failed": "ไม่สามารถรีเฟรชหน้าได้"
+    },
+    "search": {
+      "label": "ค้นหาตามพาธ",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "ทั้งหมด",
+      "inSnapshot": "ใน Snapshot",
+      "listed": "ใน Sitemap",
+      "new": "ใหม่",
+      "notListed": "ไม่อยู่ใน Sitemap",
+      "removed": "ถูกลบ"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, other {# หน้า}}",
+      "bannerRegistry": "โปรเจกต์นี้ไม่มี Sitemap ดังนั้น Snapshot จึงแสดงทุกหน้าในรายการ เมตริกไม่ถูกคัดลอก แต่ละแหล่งข้อมูลเก็บประวัติรายวันของตัวเอง",
+      "bannerSitemap": "เมตริกไม่ถูกคัดลอก แต่ละแหล่งข้อมูลเก็บประวัติรายวันของตัวเอง จึงแยกเมตริกใดก็ได้เป็นหน้าที่มีอยู่ในวันนี้และหน้าที่เพิ่มภายหลัง",
+      "bannerTitle": "Snapshot {label} · {date}",
+      "button": "บันทึก Snapshot ของหน้า",
+      "cancel": "ยกเลิก",
+      "confirmBody": "Snapshot ใหม่จะเป็นฐานเปรียบเทียบ ส่วนอันปัจจุบันจะถูกเก็บถาวร ไม่ถูกลบ",
+      "confirmTitle": "บันทึก Snapshot ใหม่ของหน้าหรือไม่",
+      "dateLabel": "ฐานเปรียบเทียบ {date}",
+      "failed": "ไม่สามารถบันทึก Snapshot ได้",
+      "openAnnotations": "เปิดใน \"หมายเหตุ\"",
+      "replace": "บันทึก Snapshot ใหม่",
+      "taken": "บันทึก Snapshot ของหน้าแล้ว ({count, plural, other {# หน้า}})",
+      "results": "ดูผลลัพธ์ตั้งแต่ Snapshot นี้"
+    },
+    "status": {
+      "gone": "หายไป · วันที่ {day, number}",
+      "in_snapshot": "ใน Snapshot",
+      "new": "ใหม่ · วันที่ {day, number}",
+      "redirected": "เปลี่ยนเส้นทาง · วันที่ {day, number}",
+      "removed": "ถูกลบ · วันที่ {day, number}"
+    },
+    "sitemapState": {
+      "listed": "อยู่ในรายการ",
+      "notListed": "ไม่อยู่ในรายการ",
+      "notChecked": "ยังไม่ได้ตรวจสอบ Sitemap",
+      "notCheckedCell": "ยังไม่ได้ตรวจสอบ",
+      "notCheckedHint": "ใช้ได้หลังจากตัวติดตาม Sitemap อ่าน Sitemap ของโปรเจกต์แล้ว",
+      "lastRead": "อ่านสำเร็จล่าสุด: {date} UTC",
+      "freshnessHint": "สถานะการอยู่ใน Sitemap ใช้ข้อมูลจากการอ่านที่สำเร็จในช่วง 48 ชั่วโมงล่าสุด หน้าที่พบครั้งแรกหลังการอ่าน Sitemap จะยังคงมีสถานะ \"ยังไม่ได้ตรวจสอบ\" จนกว่าจะอ่านทุก Sitemap อีกครั้ง",
+      "absenceNotChecked": "ไม่อยู่ใน Sitemap: ยังไม่ได้ตรวจสอบ"
+    },
+    "sourceKind": {
+      "ai_citation": "AI อ้างอิง",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversion",
+      "manual": "ด้วยตนเอง",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "เพิ่มแหล่งข้อมูล",
+      "connect": "เชื่อมต่อ",
+      "hint": "แหล่งข้อมูลหลักสำหรับเซสชันและ Conv. คลิกเพื่อเปลี่ยน",
+      "label": "คอลัมน์จาก",
+      "paste": "วาง URL",
+      "refresh": "รีเฟรชเลย",
+      "refreshing": "กำลังรีเฟรช",
+      "state": {
+        "beta": "เบต้า",
+        "connected": "เชื่อมต่อแล้ว",
+        "not_connected": "ยังไม่ได้เชื่อมต่อ"
+      }
+    },
+    "tableLabel": "หน้าของโปรเจกต์",
+    "tabs": {
+      "all": "ทุกหน้า",
+      "byTag": "ตามแท็ก",
+      "compare": "เปรียบเทียบ",
+      "existingVsNew": "เดิมกับใหม่",
+      "navigation": "มุมมองหน้า"
+    },
+    "tags": {
+      "all": "ทุกแท็ก",
+      "new": "แท็กใหม่"
+    },
+    "export": {
+      "csv": "ส่งออก CSV",
+      "hint": "ส่งออกทุกแถวที่ตรงเงื่อนไขและคอลัมน์ที่แสดง สูงสุด 5,000 แถว แท็กคั่นด้วยเว้นวรรค-ขีดตั้ง-เว้นวรรค ( | )",
+      "empty": "ไม่มีหน้าที่ตรงเงื่อนไขให้ส่งออก",
+      "tooLarge": "มุมมองนี้มีมากกว่า {count, number} หน้า ลดขอบเขตการค้นหาหรือตัวกรอง แล้วส่งออกอีกครั้ง ยังไม่มีการดาวน์โหลดไฟล์",
+      "failed": "ไม่สามารถส่งออกหน้าได้ ลองอีกครั้ง"
+    }
+  }
+}

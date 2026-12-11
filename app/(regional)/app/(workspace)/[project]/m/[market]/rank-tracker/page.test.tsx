@@ -6,7 +6,7 @@ import { generalPreference } from "@/lib/project-surface-preferences/model";
 import { asMarketRef, asProjectRef, marketPath } from "@/lib/routing/app-path";
 import { permanentRedirect, redirect, setNavigationState } from "@/tests/next-navigation";
 import { render, screen } from "@testing-library/react";
-import { cloneElement, type ReactElement } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -156,14 +156,22 @@ async function renderMarketRankTrackerRoute() {
   setNavigationState({ pathname: marketPath(PROJECT, MARKET, "rank-tracker") });
   const page = await MarketRankTrackerPage({ params, searchParams: Promise.resolve({}) });
   const pageWithBoundary = page as ReactElement<{ children: ReactElement }>;
-  const boundary = pageWithBoundary.props.children as ReactElement<
-    Parameters<typeof RankTrackerFeatureBoundary>[0]
-  >;
-  expect(boundary.type).toBe(RankTrackerFeatureBoundary);
+  const layout = pageWithBoundary.props.children as ReactElement<{ children: ReactNode }>;
+  const children = Children.toArray(layout.props.children);
+  const boundary = children.find(
+    (child): child is ReactElement<Parameters<typeof RankTrackerFeatureBoundary>[0]> =>
+      isValidElement(child) && child.type === RankTrackerFeatureBoundary,
+  );
+  if (!boundary) throw new Error("Expected the rank tracker feature boundary");
+  const resolvedBoundary = await RankTrackerFeatureBoundary(boundary.props);
   const resolvedPage = cloneElement(
     pageWithBoundary,
     undefined,
-    await RankTrackerFeatureBoundary(boundary.props),
+    cloneElement(
+      layout,
+      undefined,
+      ...children.map((child) => (child === boundary ? resolvedBoundary : child)),
+    ),
   );
   const marketLayout = await MarketLayout({ children: resolvedPage, params });
   const context = await HeaderContextRoute({

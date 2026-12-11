@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Tagok",
+      "description": "Mindenki, aki hozzáfér ehhez: {domain}.",
+      "thisProject": "ez a projekt",
+      "accessSince": "Hozzáférés a projekthez {date} óta.",
+      "you": "te",
+      "updatingRole": "Szerepkör frissítése...",
+      "inviteMember": "Tag meghívása",
+      "viewerAudit": "Megtekintő / audit",
+      "role": {
+        "admin": "Admin",
+        "editor": "Szerkesztő",
+        "owner": "Tulajdonos",
+        "viewer": "Megtekintő"
+      },
+      "roleDescription": {
+        "admin": "Beállítások, tagok és kulcsok",
+        "editor": "Kulcsszavak, riasztások és nézetek",
+        "viewer": "Dashboardok és exportok"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "{name} műveletei",
+      "auditExplanation": "A „Megtekintő / audit” kezelt auditszerepkör, ezért nem használható normál, kiosztható szerepkörként.",
+      "changeRole": "Szerepkör módosítása",
+      "transferOwnership": "Tulajdonjog átadása",
+      "removeFromProject": "Eltávolítás a projektből",
+      "backToActions": "Vissza a műveletekhez"
+    },
+    "invite": {
+      "done": "Kész",
+      "cancel": "Mégse",
+      "sending": "Küldés",
+      "send": "Meghívás elküldése",
+      "title": "Csapattag meghívása",
+      "description": "Hozzáférést kap ehhez: {domain}.",
+      "sentTitle": "Meghívó elküldve",
+      "sentDescription": "Elküldtük a meghívót erre a címre: {email}. A linket közvetlenül is megoszthatod.",
+      "copyLink": "Meghívólink másolása",
+      "email": "E-mail-cím",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Adj meg egy csapattag e-mail-címét.",
+      "role": "Szerepkör",
+      "roleDescription": {
+        "admin": "Kezelheti a beállításokat, a csapattagokat és a kulcsokat.",
+        "editor": "Kezelheti a kulcsszavakat, a címkéket és a riasztási szabályokat.",
+        "viewer": "Megtekintheti a dashboardokat, az exportokat és a jelentéseket."
+      }
+    },
+    "pending": {
+      "title": "Függőben lévő meghívók",
+      "description": "Elküldve, elfogadásra vár.",
+      "empty": "Nincs függőben lévő meghívó.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Meghívta: {inviter}",
+      "expired": "Lejárt",
+      "resend": "Újraküldés",
+      "revokeFor": "Meghívó visszavonása: {email}",
+      "resendSuccess": "Új meghívót küldtünk erre a címre: {email}.",
+      "expiresIn": "{unit, select, hour {lejár {count, plural, one {# óra} other {# óra}} múlva} day {lejár {count, plural, one {# nap} other {# nap}} múlva} other {hamarosan lejár}}",
+      "expiredAgo": "{unit, select, hour {lejárt {count, plural, one {# órája} other {# órája}}} day {lejárt {count, plural, one {# napja} other {# napja}}} other {lejárt}}",
+      "invitedAgo": "{unit, select, hour {meghívva {count, plural, one {# órája} other {# órája}}} day {meghívva {count, plural, one {# napja} other {# napja}}} other {meghívva}}",
+      "invitedNow": "az imént meghívva"
+    },
+    "roles": {
+      "title": "Szerepkörök és hozzáférés",
+      "description": "Az egyes szerepkörök jogosultságai; a szerepkör a tag sorában módosítható.",
+      "capability": "Jogosultság",
+      "view": "Dashboardok, kulcsszavak és exportok megtekintése",
+      "edit": "Kulcsszavak, riasztások és nézetek hozzáadása és szerkesztése",
+      "delete": "Kulcsszavak, riasztások és versenytársak törlése",
+      "keys": "API-kulcsok és webhookok létrehozása és visszavonása",
+      "manage": "Tagok meghívása és kezelése",
+      "audit": "Auditnapló olvasása",
+      "billing": "Számlázás",
+      "ownership": "Tulajdonjog átadása, projekt törlése",
+      "permission": "{role}: {capability}: {allowed, select, true {engedélyezett} other {nem engedélyezett}}",
+      "footnote": "Csak egy tulajdonos lehet, aki átadhatja a tulajdonjogot. Minden szerepkör-módosítás bekerül az auditnaplóba. A meglévő auditjogosultságok a tagok sorában jelennek meg, és itt nem oszthatók ki."
+    },
+    "errors": {
+      "teamChange": "A csapatmódosítás nem sikerült.",
+      "roleChange": "A szerepkört nem sikerült módosítani.",
+      "inviteSend": "A meghívót nem sikerült elküldeni.",
+      "inviteUnavailable": "Ebben a projektben nem érhetők el a meghívók.",
+      "inviteMailer": "A csapattagok meghívásához nincs beállítva e-mail-kézbesítés.",
+      "memberExists": "Ez a felhasználó már tag.",
+      "memberNotEditable": "Ez a tag nem szerkeszthető.",
+      "inviteNotFound": "A meghívó nem található.",
+      "lastManager": "A projektben legalább egy adminnak vagy tulajdonosnak meg kell maradnia.",
+      "chooseNewOwner": "Válassz másik projekttagot, aki tulajdonos lesz.",
+      "inviteTemporarilyUnavailable": "A meghívók átmenetileg nem érhetők el. Próbáld újra hamarosan.",
+      "inviteRateLimitedSeconds": "Túl sok meghívót küldtél. Próbáld újra {count, plural, one {# másodperc} other {# másodperc}} múlva.",
+      "inviteRateLimitedMinutes": "Túl sok meghívót küldtél. Próbáld újra {count, plural, one {# perc} other {# perc}} múlva.",
+      "inviteRecentlySentSeconds": "Ezt a meghívót nemrég küldtük el. Próbáld újra {count, plural, one {# másodperc} other {# másodperc}} múlva.",
+      "inviteRecentlySentMinutes": "Ezt a meghívót nemrég küldtük el. Próbáld újra {count, plural, one {# perc} other {# perc}} múlva.",
+      "action": "A csapatműveletet nem sikerült végrehajtani."
+    }
+  }
+}

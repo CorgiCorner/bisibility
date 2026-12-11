@@ -1,11 +1,10 @@
 import "./real-page-mocks.test-fixture";
-import type { AppLocale } from "@/i18n/config";
 import { ossAdminRoutes } from "@/lib/instance-admin/routes";
 import { expect, it, vi } from "vitest";
 import { renderRealPage } from "./real-page-render.test-fixture";
 import { prepareRealScenario } from "./real-page-scenario.test-fixture";
 
-for (const locale of ["en", "pl", "ja", "es-ES"] as AppLocale[]) {
+for (const locale of ["en", "pl", "ja", "es-ES"] as const) {
   it.each(ossAdminRoutes)(
     `renders real $href with complete ${locale} messages and a page question`,
     async ({ view, questionKey }) => {

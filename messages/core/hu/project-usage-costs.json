@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Csomag, szolgáltatói költségkeretek és az SEO összköltsége.",
+    "lifetimeHint": "Az örökös csomag költsége 36 hónapra elosztva jelenik meg. A töredékhónapokat időarányosan számoljuk el.",
+    "dash": "-",
+    "tiles": {
+      "seo": "E havi SEO-költség",
+      "seoHint": "A projekt hányada",
+      "provider": "Szolgáltatói műveletek",
+      "providerHint": "Pozícióellenőrzések, kutatás és AI-futások",
+      "subscriptions": "Előfizetések",
+      "subscriptionsHint": "Rendszeres díjú eszközök",
+      "custom": "Egyedi tételek",
+      "customHint": "Egyszeri tételek",
+      "empty": "Ehhez a hónaphoz nincs rögzítve semmi."
+    },
+    "card": {
+      "title": "Előfizetések",
+      "description": "Az általad fizetett összegek, nem a szolgáltató listaárai.",
+      "add": "Költség hozzáadása",
+      "emptyTitle": "Kövesd nyomon, mibe kerül az SEO",
+      "emptyDescription": "Add hozzá azokat az eszközöket, amelyekért fizetsz, hogy a jelentések a költséget az eredmények mellett mutathassák. A csatlakoztatott szolgáltatók használatát automatikusan követjük.",
+      "menu": "{name} műveletei",
+      "edit": "Szerkesztés",
+      "end": "Befejezés",
+      "delete": "Törlés",
+      "deleteTitle": "Törlöd ezt a költséget?",
+      "deleteBody": "Ezzel törlöd a(z) {name} tételt az SEO-költségeid közül.",
+      "cancel": "Mégse",
+      "columns": {
+        "item": "Tétel",
+        "type": "Típus",
+        "plan": "Csomag",
+        "perMonth": "Havi költség",
+        "actions": "Műveletek",
+        "project": "A projekt hányada"
+      },
+      "deleteShared": "Ezt a tételt {count, plural, one {# másik projekt} other {# másik projekt}} is használja. A törlés minden projektből eltávolítja."
+    },
+    "kinds": {
+      "seo_tool": "SEO-eszköz",
+      "ai": "AI",
+      "analytics": "Analitika",
+      "custom": "Egyedi"
+    },
+    "billing": {
+      "monthly": "Havi",
+      "yearly": "Éves",
+      "lifetime": "Örökös",
+      "one_off": "Egyszeri"
+    },
+    "notes": {
+      "trialUntil": "próbaidőszak vége: {date}",
+      "discountUntil": "-{percent, number} % eddig: {date}"
+    },
+    "drawer": {
+      "addTitle": "Költség hozzáadása",
+      "editTitle": "Költség módosítása",
+      "tool": "Eszköz",
+      "name": "Egyedi eszköz",
+      "suggest": "Nincs a listában? Javasold",
+      "plan": "Csomag",
+      "planHint": "Írj be egy csomagnevet, vagy válassz egy gyakori csomagot.",
+      "billing": "Számlázás",
+      "amount": "Összeg",
+      "currency": "Pénznem",
+      "priceChanges": "Próbaidőszak és kedvezmények",
+      "trialUntil": "Ingyenes próbaidőszak vége",
+      "discount": "Kedvezmény",
+      "percent": "Százalék",
+      "money": "Összeg",
+      "forMonths": "Hónapok száma",
+      "untilDate": "Végdátum",
+      "months": "Hónapok",
+      "none": "Nincs",
+      "partial": "A költség csak egy része tartozik ehhez a projekthez",
+      "partialHint": "Csak a kiválasztott hányad terheli ezt a projektet.",
+      "lands": "Havi {amount} jut erre a projektre",
+      "landsOnce": "{amount} jut erre a projektre",
+      "started": "Kezdete",
+      "footnote": "Az általad fizetett összeg, nem a szolgáltató listaára",
+      "cancel": "Mégse",
+      "submit": "Költség hozzáadása",
+      "save": "Mentés",
+      "then": "majd",
+      "until": "eddig",
+      "aMonth": "havonta",
+      "saveError": "Ezt a költséget nem sikerült menteni.",
+      "errors": {
+        "amount": "Adj meg egy összeget.",
+        "name": "Adj meg egy nevet.",
+        "projects": "Jelöld ki ezt a projektet is.",
+        "percent": "Adj meg 0 és 100 közötti százalékot, legfeljebb két tizedesjeggyel.",
+        "trial": "A próbaidőszak vége nem lehet korábbi a kezdőnapnál.",
+        "discount": "Adj meg egy kedvezményt és a lejárati dátumát.",
+        "date": "Adj meg érvényes dátumot.",
+        "customType": "Adj meg legfeljebb 80 karaktert."
+      },
+      "nameHint": "Az eszköz általad adott neve; az előfizetési listában jelenik meg.",
+      "description": "Kövesd nyomon a projekt kiadásait, hogy átláthatóbb legyen a költségkép.",
+      "customType": "Egyedi típus",
+      "customTypeHint": "Például hosting, CRM vagy design."
+    }
+  }
+}

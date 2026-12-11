@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "As conversões são definidas uma vez para este projeto. Cada fonte de análise conectada mantém suas próprias contagens diárias, e a fonte principal é a visualização padrão.",
+    "sources": {
+      "title": "Fontes",
+      "description": "Escolha a fonte principal para a visualização padrão. A alteração mantém os dados de cada fonte e adiciona uma nota ao gráfico.",
+      "connected": "Conectada",
+      "notConnected": "Não conectada",
+      "connect": "Conectar",
+      "primary": "Principal",
+      "primaryFor": "Fonte principal: {source}",
+      "last28": "{count} nos últimos 28 dias",
+      "lastDay": "Último dia com dados: {date}",
+      "noData": "Nenhum dado de conversão ainda",
+      "ga4Together": "O GA4 informa todos os eventos principais juntos.",
+      "plausibleOrganic": "Conversões de metas de pesquisa orgânica, uma contagem diária por landing page.",
+      "syncNow": "Sincronizar agora",
+      "syncing": "Sincronizando...",
+      "syncError": "Não foi possível sincronizar a fonte.",
+      "syncActivation": "Sincronizar esta fonte exige um plano pago. Ative um plano pago para sincronizá-la. Os dados já importados permanecem disponíveis.",
+      "confirmTitle": "Alterar a fonte principal de conversão?",
+      "confirmBody": "Os gráficos vão usar {source} como visualização padrão. Os dados existentes permanecem, e uma nota é adicionada para explicar qualquer salto nos números.",
+      "confirmAction": "Alterar fonte principal",
+      "cancel": "Cancelar",
+      "error": "Não foi possível salvar a fonte principal."
+    },
+    "comparison": {
+      "title": "Todas as fontes lado a lado",
+      "description": "Conversões ativadas nos últimos 28 dias, uma coluna por fonte conectada.",
+      "goal": "Conversão",
+      "primary": "Principal",
+      "notReported": "Não informado",
+      "empty": "Nenhuma conversão ativada nos últimos 28 dias.",
+      "tableLabel": "Conversões por fonte"
+    },
+    "goals": {
+      "title": "Conversões",
+      "description": "Renomeie uma conversão neste projeto ou deixe de contabilizá-la. O nome na ferramenta continua igual ao informado pela fonte.",
+      "emptyTitle": "Nenhuma conversão ainda",
+      "emptyDescription": "Quando uma fonte conectada informa uma conversão, ela aparece aqui.",
+      "sourceName": "Nome na ferramenta",
+      "displayNameLabel": "Nome de exibição para {name}",
+      "enabled": "Ativada",
+      "countsRevenue": "Contabiliza receita",
+      "last28": "Últimos 28 dias",
+      "error": "Não foi possível salvar a conversão."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konversioonid määratakse selle projekti jaoks üks kord. Iga ühendatud analüütikaallikas peab oma päevast arvestust ja peamine allikas on vaikevaade.",
+    "sources": {
+      "title": "Allikad",
+      "description": "Vali vaikevaate jaoks peamine allikas. Muutmisel säilivad kõigi allikate andmed ja graafikule lisatakse märkus.",
+      "connected": "Ühendatud",
+      "notConnected": "Pole ühendatud",
+      "connect": "Ühenda",
+      "primary": "Peamine",
+      "primaryFor": "Peamine allikas: {source}",
+      "last28": "{count} viimase 28 päeva jooksul",
+      "lastDay": "Viimane andmetega päev: {date}",
+      "noData": "Konversiooniandmeid veel pole",
+      "ga4Together": "GA4 esitab kõik põhisündmused koos.",
+      "plausibleOrganic": "Orgaanilise otsingu eesmärgikonversioonid, üks päevane arv sihtlehe kohta.",
+      "syncNow": "Sünkrooni kohe",
+      "syncing": "Sünkroonimine...",
+      "syncError": "Allikat ei õnnestunud sünkroonida.",
+      "syncActivation": "Selle allika sünkroonimiseks on vaja tasulist paketti. Sünkroonimiseks aktiveeri tasuline pakett. Juba imporditud andmed jäävad kättesaadavaks.",
+      "confirmTitle": "Kas muuta peamist konversiooniallikat?",
+      "confirmBody": "Graafikud kasutavad vaikevaatena allikat {source}. Olemasolevad andmed jäävad alles ja graafikule lisatakse märge, et järsk muutus oleks selgitatud.",
+      "confirmAction": "Muuda peamist allikat",
+      "cancel": "Tühista",
+      "error": "Peamist allikat ei õnnestunud salvestada."
+    },
+    "comparison": {
+      "title": "Kõik allikad kõrvuti",
+      "description": "Lubatud konversioonid viimase 28 päeva jooksul, üks veerg iga ühendatud allika kohta.",
+      "goal": "Konversioon",
+      "primary": "Peamine",
+      "notReported": "Pole esitatud",
+      "empty": "Viimase 28 päeva jooksul pole lubatud konversioone.",
+      "tableLabel": "Konversioonid allikate kaupa"
+    },
+    "goals": {
+      "title": "Konversioonid",
+      "description": "Nimeta konversioon selle projekti jaoks ümber või lõpeta selle loendamine. Tööriistas jääb nimi selliseks, nagu allikas selle esitab.",
+      "emptyTitle": "Konversioone veel pole",
+      "emptyDescription": "Kui ühendatud allikas esitab konversiooni, ilmub see siia.",
+      "sourceName": "Nimi tööriistas",
+      "displayNameLabel": "Kuvatav nimi: {name}",
+      "enabled": "Lubatud",
+      "countsRevenue": "Arvestab tulu",
+      "last28": "Viimased 28 päeva",
+      "error": "Konversiooni ei õnnestunud salvestada."
+    }
+  }
+}

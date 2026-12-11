@@ -159,6 +159,16 @@ describe("AppFooter", () => {
     expect(container.querySelector('[style*="var(--fg-muted)"]')).toBeInTheDocument();
   });
 
+  it("does not call an unreadable heartbeat manual mode", () => {
+    const { container } = render(
+      <AppFooter schemaStatus="unknown" showInstanceAdmin workerStatus="unreadable" />,
+    );
+
+    expectAdminLink("Instance admin · Worker status unknown");
+    expect(screen.queryByText(/Manual mode/)).not.toBeInTheDocument();
+    expect(container.querySelector('[style*="var(--fg-muted)"]')).toBeInTheDocument();
+  });
+
   it("shows a healthy worker with a green status", () => {
     render(<AppFooter schemaStatus="ok" showInstanceAdmin workerStatus="ok" />);
 

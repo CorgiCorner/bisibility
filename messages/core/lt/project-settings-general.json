@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Po jūsų patvirtinimo",
+      "cancel": "Atsisakyti",
+      "competitorHistory": "Ankstesni konkurentų rezultatai lieka susieti su senu domenu; nauji lygina su nauju.",
+      "confirmationFirst": "Palikite patvirtinimą tuščią, kad nustatytumėte pirmąjį domeną",
+      "confirmationFirstError": "Palikite patvirtinimą tuščią, kad nustatytumėte pirmąjį šio projekto domeną.",
+      "confirmationMustMatch": "Patvirtinimas turi sutapti su {domain}.",
+      "confirmationWithDomain": "Įrašykite {domain}, kad patvirtintumėte",
+      "confirm": "Patvirtinti domeno keitimą",
+      "confirming": "Patvirtinama",
+      "description": "Keičia domeną, kurį šis projektas seka naujuose patikrinimuose.",
+      "error": "Domeno pakeisti nepavyko.",
+      "futureChecks": "Ankstesni patikrinimai lieka nepakitę. Nauji apima naują domeną ir jo subdomenus.",
+      "newDomain": "Naujas domenas",
+      "title": "Patvirtinkite naują projekto domeną",
+      "recommendNewProjectTitle": "Geriausia projektams be duomenų",
+      "recommendNewProjectBody": "Jei projektas jau turi istoriją, sukurkite naują projektą, kad seno ir naujo domeno duomenys nesusimaišytų.",
+      "createNewProject": "Sukurti naują projektą",
+      "learnMoreDocs": "Kaip domeno keitimas veikia istoriją"
+    },
+    "projectDetails": {
+      "changeDomain": "Keisti domeną",
+      "copyProjectId": "Kopijuoti projekto ID",
+      "description": "Projekto pavadinimas, domenas ir ID.",
+      "domain": "Domenas",
+      "domainHelp": "Patikra rezultatą priskiria jums, kai jame yra šis domenas. Pakeitimui reikia patvirtinimo.",
+      "name": "Projekto pavadinimas",
+      "nameRequired": "Įrašykite projekto pavadinimą.",
+      "nameTooLong": "Projekto pavadinimas gali būti iki 120 simbolių.",
+      "projectId": "Projekto ID",
+      "saveError": "Projekto duomenų įrašyti nepavyko.",
+      "title": "Projekto informacija"
+    },
+    "validation": {
+      "confirmationTooLong": "Patvirtinimas gali būti iki 253 simbolių.",
+      "domainTooLong": "Domenas gali būti iki 253 simbolių.",
+      "invalidDomain": "Įrašykite domeną, pavyzdžiui, example.com."
+    },
+    "domainVerification": {
+      "title": "Domeno patvirtinimas",
+      "description": "Patvirtinkite nuosavybę, kad atrakintumėte funkcijas savo domenui.",
+      "verifiedDns": "Patvirtinta per DNS",
+      "verifiedSearch": "Patvirtinta per Search Console",
+      "unverified": "Nepatvirtinta",
+      "recordHost": "TXT įrašo vardas",
+      "recordValue": "TXT įrašo reikšmė",
+      "copy": "Kopijuoti reikšmę",
+      "startDns": "Naudoti DNS TXT",
+      "startSearch": "Naudoti Search Console",
+      "check": "Patikrinti dabar",
+      "error": "Domeno patvirtinimo atnaujinti nepavyko. Bandykite dar kartą.",
+      "copied": "Nukopijuota.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Pridėkite aukščiau pateiktą TXT įrašą „Cloudflare DNS“ su būsena Tik DNS (TTL Auto), tada spustelėkite Tikrinti dabar.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Prijunkite patvirtintą „Google Search Console“ nuosavybę šiam domenui, tada spustelėkite Tikrinti dabar.",
+      "searchConsoleConnect": "Prijungti „Google Search Console“",
+      "notFound": "Nuosavybės patvirtinimas dar nerastas. Pridėkite įrašą arba prijunkite „Search Console“ ir bandykite dar kartą.",
+      "recordFullHost": "Visas pagrindinis kompiuteris"
+    }
+  }
+}

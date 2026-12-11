@@ -1,11 +1,10 @@
 import "server-only";
 
-import { assertMessageCatalog, mergeMessageCatalogs } from "./catalog-contract";
-import type { CoreFragmentFile, CoreFragmentLoaders } from "./catalog-fragments/contract";
-import { coreFragments as coreFragmentsEn } from "./catalog-fragments/en";
-import { coreFragments as coreFragmentsEsEs } from "./catalog-fragments/es-ES";
-import { coreFragments as coreFragmentsJa } from "./catalog-fragments/ja";
-import { coreFragments as coreFragmentsPl } from "./catalog-fragments/pl";
+// The worker's Node loader (lib/temporal/loader.mjs) treats `.server` in a relative specifier as
+// a file extension, so this import goes through the alias it resolves.
+import { readMessageCatalog } from "@/i18n/catalog-files.server";
+import { mergeMessageCatalogs } from "./catalog-contract";
+import type { CoreFragmentFile } from "./catalog-fragments/contract";
 import { type ActiveLocale, assertActiveLocale } from "./config";
 import type { CoreMessages } from "./core-messages.generated";
 
@@ -61,8 +60,8 @@ export const coreNamespaces = [
 ] as const;
 export type CoreNamespace = (typeof coreNamespaces)[number];
 
-// Every active locale ships the same fragment file names, so the namespace registry
-// is declared once and each locale contributes only its own static import map.
+// Every active locale ships the same fragment file names, so the namespace registry is declared
+// once and each locale reads `messages/core/<locale>/<fragment>.json` from disk.
 const coreNamespaceFragments = {
   assistant: ["assistant"],
   resourceCapacity: ["resource-capacity"],
@@ -118,26 +117,16 @@ const coreNamespaceFragments = {
   shared: ["shared"],
 } as const satisfies Record<CoreNamespace, readonly CoreFragmentFile[]>;
 
-const coreCatalogLoaders: Record<ActiveLocale, CoreFragmentLoaders> = {
-  en: coreFragmentsEn,
-  "es-ES": coreFragmentsEsEs,
-  ja: coreFragmentsJa,
-  pl: coreFragmentsPl,
-};
-
 async function loadCoreNamespace<Namespace extends CoreNamespace>(
   locale: ActiveLocale,
   namespace: Namespace,
 ): Promise<Pick<CoreMessages, Namespace>> {
-  const loaders = coreCatalogLoaders[locale];
   const fragments = await Promise.all(
-    coreNamespaceFragments[namespace].map(async (fragment) => {
-      const catalog = (await loaders[fragment]()).default;
-      assertMessageCatalog(catalog);
-      return catalog;
-    }),
+    coreNamespaceFragments[namespace].map((fragment) =>
+      readMessageCatalog(`core/${locale}/${fragment}.json`),
+    ),
   );
-  // The catalog checker generates CoreMessages from these same static JSON fragments.
+  // The catalog checker generates CoreMessages from these same JSON fragments.
   return mergeMessageCatalogs(...fragments) as Pick<CoreMessages, Namespace>;
 }
 

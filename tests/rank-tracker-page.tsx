@@ -152,6 +152,12 @@ vi.mock("@/lib/markets/market-context", () => ({
   resolveLegacyMarketRef: mocks.resolveLegacyMarketRef,
 }));
 vi.mock("@/lib/queries/project-markets", () => ({ getProjectMarkets: mocks.getProjectMarkets }));
+vi.mock("@/lib/queries/projects-overview", () => ({
+  getProjectOverviewSnapshot: vi.fn(async () => null),
+}));
+vi.mock("@/i18n/document-locale.server", () => ({
+  resolveRegionalDocumentLocale: vi.fn(async () => ({ locale: "en", timeZone: "UTC" })),
+}));
 vi.mock("@/lib/queries/saved-keywords", () => ({
   listSavedKeywords: mocks.listSavedKeywords,
   savedKeywordCount: mocks.savedKeywordCount,

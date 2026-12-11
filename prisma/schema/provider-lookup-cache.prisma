@@ -1,0 +1,15 @@
+// Durable provider lookup cache (replaces Redis value storage while keeping Redis optional for singleflight locks).
+model ProviderLookupCache {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  module    String?
+  value     Json
+  storedAt  DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([projectId, expiresAt])
+  @@index([expiresAt])
+  @@map("provider_lookup_cache")
+}

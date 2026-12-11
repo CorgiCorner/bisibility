@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "KI-Agenten",
+      "description": "Wähle dein Tool, kopiere einen Befehl und füge ihn in dein Terminal ein. Damit ist die Einrichtung erledigt.",
+      "copyCommand": "Befehl für {agent} kopieren",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Führe danach /mcp in Claude Code aus, um dich anzumelden."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex meldet sich über denselben OAuth-Ablauf an."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "Editor",
+        "note": "Einstellungen, MCP, dann in mcp.json einfügen."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "App",
+        "note": "Öffne ChatGPT-Plugins, wähle + und dann „Benutzerdefinierten MCP-Server hinzufügen“. Verwende die MCP-URL und OAuth.",
+        "caveat": "Der Zugriff hängt von der Richtlinie deines Workspaces ab. Diese bisibility-Verbindung fordert reinen Lesezugriff an."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Assistent",
+        "note": "Füge das in einen Chat mit Grok Bot ein, bestätige das Hinzufügen des benutzerdefinierten MCP-Servers und melde dich über die Karte „Verbinden“ an. Der Einwilligungsbildschirm von bisibility kann den Client als Cursor benennen und angeben, dass er automatisch registriert wurde; das ist bei Grok Bot zu erwarten.",
+        "caveat": "Kostenpflichtige Vorgänge wie Rank-Checks und Backlink-Analysen sind Schreib-Tools und werden über die Zahlungsquelle deines Projekts abgerechnet. Bitte den Bot, die Kosten vor der Ausführung zu bestätigen."
+      },
+      "claude-desktop": {
+        "label": "Claude (Web und Desktop)",
+        "hint": "Konnektor",
+        "note": "„Anpassen“, „Konnektoren“, „Benutzerdefinierten Konnektor hinzufügen“, dann die URL einfügen und die Anmeldung bestätigen.",
+        "caveat": "Claude stellt jedes Tool bereit. Vor jedem Schreib-Tool fragt es beim ersten Mal nach; verwende „Immer zulassen“ nur für Tools, denen du genug vertraust, um sie unbeaufsichtigt laufen zu lassen. Research führt Tools ohne Rückfrage aus, deaktiviere Schreib-Tools dort also."
+      },
+      "other": {
+        "label": "Beliebiger MCP-Client",
+        "hint": "manuell",
+        "note": "Streamable HTTP mit OAuth-Anmeldung. Kein Schlüssel in der URL."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-Endpunkt",
+      "description": "Du nutzt ein Tool, das nicht auf der Liste steht? Füge diese Adresse ein und melde dich mit deinem bisibility-Konto an.",
+      "copy": "MCP-URL kopieren",
+      "selfHosted": "Self-Hosting? Verwende stattdessen deine eigene Adresse: '<your-instance>'/api/mcp",
+      "toolScope": "Als reine Lese-Tools gekennzeichnet: {readOnly} von {total} Tools. Clients und genehmigte Scopes können die Verfügbarkeit von Tools einschränken. Kostenpflichtige Vorgänge wie Rank-Checks und Backlink-Analysen sind Schreib-Tools. Für gespeicherte Berichte und Kostenschätzungen ist nur Lesezugriff möglich."
+    },
+    "apiKey": {
+      "heading": "API-Schlüssel",
+      "scope": "Scope: {scope}",
+      "scopeRead": "Nur lesen",
+      "scopeWrite": "Lesen und schreiben",
+      "scopeAdmin": "Vollzugriff",
+      "description": "Nutze diesen Schlüssel, wenn etwas ohne dich laufen muss, wie ein nächtliches Skript.{created, select, none {} other { {created}.}}",
+      "created": "Erstellt am {date}",
+      "manage": "Unter „Einstellungen → Entwickler“ verwalten",
+      "none": "Noch kein API-Schlüssel. Projektadmins können unter „Einstellungen“ → „Entwickler“ einen erstellen.",
+      "copyCurl": "curl-Beispiel kopieren"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "geplant",
+      "description": "Installiert alle Bisibility-Skills für Claude Code, Codex, Cursor und andere Agent-Skills-Clients.",
+      "footer": "Kopiere den Befehl für einen einzelnen Skill oder lade das Archiv herunter, falls eines verfügbar ist.",
+      "copyCommand": "Installationsbefehl kopieren",
+      "copySkill": "Installationsbefehl für {skill} kopieren",
+      "archiveDownload": "Archiv herunterladen",
+      "keyword-import": "Mehrere hinzufügen, Duplikate entfernen",
+      "provider-setup": "Verbinden, Schlüssel prüfen",
+      "weekly-report": "Bewegungen im Überblick",
+      "keyword-clustering": "Nach Suchintention gruppieren",
+      "seo-audit": "Priorisierte SEO-Korrekturen",
+      "availableCount": "{count, plural, one {# verfügbar} other {# verfügbar}}",
+      "domain-onboarding": "Erste Domain einrichten",
+      "bisibility": "Passenden Skill finden",
+      "ai-visibility-audit": "Markensichtbarkeit prüfen",
+      "keyword-opportunity-research": "Keyword-Chancen finden",
+      "rank-tracking-report": "Positionsänderungen prüfen",
+      "alert-triage": "Ranking-Alerts untersuchen",
+      "backlink-profile-analysis": "Backlink-Qualität bewerten",
+      "team-api-governance": "API-Zugriff im Team verwalten",
+      "self-host-health": "Instanzzustand prüfen",
+      "competitor-analysis": "Leistung der Wettbewerber vergleichen",
+      "competitive-landscape": "Wettbewerb abbilden",
+      "ai-prompt-research": "Fragen zum Tracking auswählen",
+      "local-seo": "Lokale Maps-Sichtbarkeit auswerten",
+      "project-setup": "Projektkontext und Tracking-Einrichtung speichern",
+      "seo-coach": "Nächsten SEO-Skill wählen",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI Visibility",
+        "setup-admin": "Einrichtung und Verwaltung"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Icon-URL kopieren",
+      "description": "Verwende dieses Icon, wenn du bisibility als benutzerdefinierte MCP-App hinzufügst.",
+      "download": "PNG herunterladen",
+      "heading": "Icon der MCP-App",
+      "imageAlt": "bisibility-App-Icon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# Byte} other {# Bytes}}) · unter 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "ChatGPT-MCP-URL kopieren",
+        "description": "Erstelle das Plugin mit der MCP-URL unten, wähle OAuth und melde dich bei bisibility an. Installiere das entstandene Plugin.",
+        "title": "2. bisibility hinzufügen"
+      },
+      "description": "Verbinde bisibility mit ChatGPT.",
+      "developerMode": {
+        "description": "Öffne ChatGPT-Plugins. Dein Workspace muss benutzerdefinierte MCP-Server erlauben.",
+        "title": "1. Plugins öffnen"
+      },
+      "dismiss": "Startanleitung ausblenden",
+      "firstChat": {
+        "description": "Gib in einem neuen Chat @ ein und wähle bisibility. Probiere: „{prompt}“",
+        "prompt": {
+          "withChecks": "Welche Keywords haben diese Woche Positionen verloren?",
+          "withoutChecks": "Welche Projekte und Keywords kann ich sehen?"
+        },
+        "title": "3. Gespräch starten"
+      },
+      "guideLink": "ChatGPT-Einrichtungsanleitung",
+      "heading": "Startanleitung",
+      "note": "Die Administration deines Workspace muss benutzerdefinierte MCP-Server möglicherweise erlauben.",
+      "show": "Startanleitung anzeigen",
+      "clientSwitcher": "KI-Assistent",
+      "accessTitle": "Reiner Lesezugriff",
+      "accessDescription": "Diese ChatGPT-Verbindung kann Projektdaten und Ranking-Daten lesen. Sie kann keine Projekte ändern oder löschen, keine Teammitglieder verwalten und keine API-Schlüssel erstellen.",
+      "claude": {
+        "description": "Verbinde bisibility mit Claude.",
+        "accessTitle": "Lese- und Schreibzugriff",
+        "accessDescription": "Claude kann Daten lesen und verfügbare Schreib-Tools nutzen, im Rahmen der Scopes, die du genehmigst, und deiner bestehenden Projektberechtigungen.",
+        "developerMode": {
+          "title": "1. Konnektoren öffnen",
+          "description": "Öffne in Claude Einstellungen → Konnektoren und wähle „Benutzerdefinierten Konnektor hinzufügen“."
+        },
+        "addApp": {
+          "title": "2. bisibility hinzufügen",
+          "description": "Gib als Namen bisibility ein und füge die MCP-URL unten ein. Füge den Konnektor hinzu, wähle dann „Verbinden“ und melde dich bei bisibility an, um den Zugriff zu prüfen.",
+          "copyMcpUrl": "Claude-MCP-URL kopieren"
+        },
+        "firstChat": {
+          "description": "Öffne in einem neuen Chat das Menü „+“, wähle „Konnektoren“ und aktiviere bisibility. Probiere: „{prompt}“"
+        },
+        "note": "Die Administration deines Workspace muss benutzerdefinierte Konnektoren möglicherweise hinzufügen oder aktivieren.",
+        "guideLink": "Claude-Einrichtungsanleitung"
+      }
+    }
+  }
+}

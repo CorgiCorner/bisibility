@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "L’offre, les budgets fournisseur et ce que le SEO te coûte au total.",
+    "lifetimeHint": "Le coût à vie est réparti sur 36 mois. Les mois partiels sont calculés au prorata.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Coût SEO ce mois-ci",
+      "seoHint": "Part de ce projet",
+      "provider": "Opérations fournisseur",
+      "providerHint": "Vérifications de positionnement, recherche et exécutions IA",
+      "subscriptions": "Abonnements",
+      "subscriptionsHint": "Outils récurrents",
+      "custom": "Éléments personnalisés",
+      "customHint": "Éléments ponctuels",
+      "empty": "Rien d’enregistré pour ce mois-ci."
+    },
+    "card": {
+      "title": "Abonnements",
+      "description": "Les montants que tu paies, pas les prix publics.",
+      "add": "Ajouter un coût",
+      "emptyTitle": "Suivre ce que le SEO te coûte",
+      "emptyDescription": "Ajoute les outils que tu paies, pour que les rapports affichent le coût à côté des résultats. L’utilisation des fournisseurs connectés est suivie automatiquement.",
+      "menu": "Actions pour {name}",
+      "edit": "Modifier",
+      "end": "Clôturer",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce coût ?",
+      "deleteBody": "Cela retire {name} de tes coûts SEO.",
+      "cancel": "Annuler",
+      "columns": {
+        "item": "Élément",
+        "type": "Type",
+        "plan": "Offre",
+        "perMonth": "Coût mensuel",
+        "actions": "Actions",
+        "project": "Part de ce projet"
+      },
+      "deleteShared": "Cet élément est aussi utilisé par {count, plural, one {# autre projet} many {# autres projets} other {# autres projets}}. Sa suppression le retire de tous les projets."
+    },
+    "kinds": {
+      "seo_tool": "Outil SEO",
+      "ai": "IA",
+      "analytics": "Analytics",
+      "custom": "Personnalisé"
+    },
+    "billing": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "lifetime": "À vie",
+      "one_off": "Ponctuel"
+    },
+    "notes": {
+      "trialUntil": "essai jusqu’au {date}",
+      "discountUntil": "-{percent, number} % jusqu’au {date}"
+    },
+    "drawer": {
+      "addTitle": "Ajouter un coût",
+      "editTitle": "Modifier le coût",
+      "tool": "Outil",
+      "name": "Outil personnalisé",
+      "suggest": "Pas dans la liste ? Propose-le",
+      "plan": "Offre",
+      "planHint": "Saisis un nom d’offre, ou choisis une offre courante.",
+      "billing": "Facturation",
+      "amount": "Montant",
+      "currency": "Devise",
+      "priceChanges": "Essai et réductions",
+      "trialUntil": "Essai gratuit jusqu’au",
+      "discount": "Réduction",
+      "percent": "Pourcentage",
+      "money": "Montant",
+      "forMonths": "Durée en mois",
+      "untilDate": "Jusqu’à une date",
+      "months": "Mois",
+      "none": "Aucune",
+      "partial": "Seule une partie de ce coût concerne ce projet",
+      "partialHint": "Seule la part choisie compte pour ce projet.",
+      "lands": "{amount} par mois pour ce projet",
+      "landsOnce": "{amount} pour ce projet",
+      "started": "Début",
+      "footnote": "Montant que tu paies, pas le prix public",
+      "cancel": "Annuler",
+      "submit": "Ajouter un coût",
+      "save": "Enregistrer",
+      "then": "puis",
+      "until": "jusqu’au",
+      "aMonth": "par mois",
+      "saveError": "Ce coût n’a pas pu être enregistré.",
+      "errors": {
+        "amount": "Saisis un montant.",
+        "name": "Saisis un nom.",
+        "projects": "Inclus ce projet.",
+        "percent": "Saisis un pourcentage de 0 à 100, avec au plus deux chiffres après la virgule.",
+        "trial": "L’essai doit se terminer à la date de début ou après.",
+        "discount": "Saisis une réduction et sa date de fin.",
+        "date": "Saisis une date valide.",
+        "customType": "Saisis au plus 80 caractères."
+      },
+      "nameHint": "Le nom que tu donnes à cet outil, affiché dans la liste des abonnements.",
+      "description": "Suis les dépenses du projet pour une vue des coûts plus claire.",
+      "customType": "Type personnalisé",
+      "customTypeHint": "Par exemple, hébergement, CRM ou design."
+    }
+  }
+}

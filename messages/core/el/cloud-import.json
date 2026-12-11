@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Δημιούργησε ένα token μεταφοράς μιας χρήσης που εξουσιοδοτεί μια self-hosted εγκατάσταση να μεταφέρει τα δεδομένα της σε αυτό το έργο στο cloud.",
+      "cloudLayoutDescription": "Cloud: στοχευμένες εργασίες ρύθμισης και εισαγωγής για το έργο σου.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Εισαγωγή εγκατάστασης",
+      "instanceDescription": "Δημιούργησε ένα token μεταφοράς μιας χρήσης που εξουσιοδοτεί μια άλλη εγκατάσταση του bisibility να μεταφέρει τα δεδομένα της σε αυτό το έργο.",
+      "instanceTitle": "Εισαγωγή από άλλη εγκατάσταση"
+    },
+    "screen": {
+      "backToSetup": "Επιστροφή στη ρύθμιση",
+      "cloudSubtitle": "Δημιούργησε ένα token μιας χρήσης που επιτρέπει σε μια self-hosted εγκατάσταση να μεταφέρει τα δεδομένα της σε αυτό το έργο.",
+      "cloudTitle": "Εισαγωγή από self-hosting",
+      "instanceSubtitle": "Δημιούργησε ένα token μιας χρήσης που επιτρέπει σε ένα άλλο instance να μεταφέρει τα δεδομένα του σε αυτό το έργο.",
+      "instanceTitle": "Εισαγωγή από άλλη εγκατάσταση",
+      "onboardSubtitle": "Αυτό γίνεται το νέο σου έργο στο cloud.",
+      "onboardTitle": "Εισαγωγή των self-hosted δεδομένων σου",
+      "settings": "Ρυθμίσεις"
+    },
+    "source": {
+      "instance": "instance πηγής",
+      "selfHost": "self-hosted instance"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Έργο",
+      "setupProgress": "Βήμα {current, number} από {total, number}"
+    },
+    "token": {
+      "activeDescription": "Η τιμή του είναι κρυφή. Ανανέωσε το token αν χρειάζεται να αντιγράψεις κάποιο.",
+      "activeTitle": "Υπάρχει ενεργό token",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Εξουσιοδοτεί ένα {source} να μεταφέρει την εξαγωγή του στο <workspace>{project}</workspace>.",
+      "copy": "Αντιγραφή {label}",
+      "createdBy": "Δημιουργήθηκε από {email}",
+      "createdTitle": "Το token δημιουργήθηκε",
+      "create": "Δημιουργία token μεταφοράς",
+      "creating": "Γίνεται δημιουργία token",
+      "defaultSource": "self-hosted instance",
+      "destinationUrl": "URL προορισμού",
+      "error": {
+        "create": "Δεν ήταν δυνατή η δημιουργία token",
+        "generic": "Η ενέργεια στο token μεταφοράς απέτυχε. Δοκίμασε ξανά.",
+        "notActive": "Αυτό το token μεταφοράς δεν είναι πια ενεργό. Δημιούργησε νέο token για να συνεχίσεις.",
+        "rateLimited": "Υπερβολικά πολλά αιτήματα token μεταφοράς. Δοκίμασε ξανά σε λίγο.",
+        "regenerate": "Δεν ήταν δυνατή η ανανέωση του token",
+        "revoke": "Δεν ήταν δυνατή η ανάκληση του token",
+        "tokenUsed": "Αυτό το token μεταφοράς έχει ήδη χρησιμοποιηθεί. Δημιούργησε νέο token για να συνεχίσεις.",
+        "writeLocked": "Οι επιλογές διαχείρισης του token μεταφοράς δεν είναι διαθέσιμες όσο αυτό το έργο είναι μόνο για ανάγνωση. Επίστρεψε στις «Ρυθμίσεις μεταφοράς» για να ολοκληρώσεις ή να ακυρώσεις πρώτα τη μεταφορά."
+      },
+      "expires": "Λήξη",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Λήγει τώρα} one {Λήγει σε # λεπτό} other {Λήγει σε # λεπτά}}",
+      "header": "Token μεταφοράς",
+      "noneDescription": "Δημιούργησε ένα token για να ξεκινήσεις μια εισαγωγή. Εμφανίζεται μία φορά, λήγει σε 60 λεπτά και καταναλώνεται μετά από μια επιτυχή εισαγωγή.",
+      "noneTitle": "Δεν υπάρχει ενεργό token",
+      "noTokenIssued": "Δεν εκδόθηκε κανένα token. Δεν εκτέθηκε τίποτα.",
+      "readOnlyRole": "Οι επιλογές διαχείρισης μεταφοράς είναι διαθέσιμες στους διαχειριστές και τους ιδιοκτήτες του έργου.",
+      "regenerating": "Γίνεται ανανέωση του token",
+      "remaining": "{count, plural, =0 {λήγει τώρα} one {απομένει # λεπτό} other {απομένουν # λεπτά}}",
+      "reusable": "Επαναχρησιμοποιήσιμο",
+      "reusableDetails": "επαναχρησιμοποιήσιμο",
+      "revoke": "Ανάκληση token",
+      "revoking": "Γίνεται ανάκληση",
+      "roll": "Ανανέωση token",
+      "scope": "Εύρος {scope}",
+      "scopeFull": "Ολόκληρο το έργο",
+      "scopeKeywords": "Λέξεις-κλειδιά",
+      "security": {
+        "cloud": "Το token παρέχει πρόσβαση εισαγωγής μόνο σε αυτό το έργο, ποτέ στους παρόχους ή τη χρέωσή σου. Λήγει αυτόματα και μπορεί να ανακληθεί ανά πάσα στιγμή πριν χρησιμοποιηθεί.",
+        "instance": "Το token παρέχει πρόσβαση εισαγωγής μόνο σε αυτό το έργο, ποτέ σε διαπιστευτήρια παρόχων. Λήγει αυτόματα και μπορεί να ανακληθεί ανά πάσα στιγμή πριν χρησιμοποιηθεί."
+      },
+      "singleUse": "Μίας χρήσης",
+      "singleUseDetails": "μίας χρήσης",
+      "scopeLabel": "Εύρος",
+      "targetProject": "Έργο προορισμού",
+      "tryAgain": "Επανάληψη",
+      "valueHidden": "Αντίγραψε αυτό το token τώρα. Για λόγους ασφαλείας, δεν μπορεί να εμφανιστεί ξανά αφού ανανεώσεις τη σελίδα ή φύγεις από αυτή."
+    },
+    "reachability": {
+      "copy": "Αντιγραφή εντολής",
+      "destinationFollowUp": "Χρησιμοποίησε το URL HTTPS που δημιουργήθηκε στο πεδίο «URL προορισμού» της εγκατάστασης προέλευσης και άφησε την εντολή να εκτελείται μέχρι να ολοκληρωθεί η μεταφορά. <learnMore>Περισσότερες πληροφορίες</learnMore>.",
+      "intro": "Αυτή η διεύθυνση είναι προσβάσιμη μόνο σε αυτό το μηχάνημα. Δημοσίευσέ την προσωρινά με ένα Quick Tunnel.",
+      "runningLocal": "Τοπική εκτέλεση;",
+      "sourceFollowUp": "Επικόλλησε εδώ το URL HTTPS που δημιουργήθηκε και τρέξε ξανά τον έλεγχο συμβατότητας. <learnMore>Μάθε περισσότερα</learnMore>.",
+      "unreachable": "Αν ο προορισμός δεν είναι προσβάσιμος από αυτή την εγκατάσταση, χρησιμοποίησε ένα προσωρινό Cloudflare Tunnel ή κάνε εισαγωγή ενός πακέτου ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Η μεταφορά ολοκληρώθηκε. {visibility, select, none {} other {{visibility} }}Σύνδεσε ξανά τους παρόχους για να συνεχιστούν οι έλεγχοι.",
+        "imported": "Έγινε εισαγωγή: {items}. {visibility, select, none {} other {{visibility} }}Σύνδεσε ξανά τους παρόχους για να συνεχιστούν οι έλεγχοι.",
+        "importedWithSkipped": "Έγινε εισαγωγή: {items}. Παραλείφθηκαν: {skipped}. {visibility, select, none {} other {{visibility} }}Σύνδεσε ξανά τους παρόχους για να συνεχιστούν οι έλεγχοι.",
+        "visibilityNote": "{count, plural, one {# γραμμή ιστορικού που ελήφθη έχει άγνωστο βάθος.} other {# γραμμές ιστορικού που ελήφθησαν έχουν άγνωστο βάθος.}} Οι έλεγχοι με άγνωστο βάθος δεν ενημερώνουν την Ορατότητα. Οι επηρεασμένες λέξεις-κλειδιά εξακολουθούν να μετράνε στο σύνολο κάλυψής της."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# κανόνας προειδοποίησης} other {# κανόνες προειδοποίησης}}",
+        "alertRulesSkipped": "{count, plural, one {# κανόνας προειδοποίησης} other {# κανόνες προειδοποίησης}}",
+        "competitors": "{count, plural, one {# ανταγωνιστής} other {# ανταγωνιστές}}",
+        "competitorsSkipped": "{count, plural, one {# ανταγωνιστής} other {# ανταγωνιστές}}",
+        "history": "{count, plural, one {# γραμμή ιστορικού} other {# γραμμές ιστορικού}}",
+        "historySkipped": "{count, plural, one {# γραμμή ιστορικού} other {# γραμμές ιστορικού}}",
+        "historyUnknownDepth": "{count, plural, one {# γραμμή ιστορικού που ελήφθη με άγνωστο βάθος} other {# γραμμές ιστορικού που ελήφθησαν με άγνωστο βάθος}}",
+        "keywords": "{count, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+        "keywordsCreated": "{count, plural, one {# νέα λέξη-κλειδί} other {# νέες λέξεις-κλειδιά}}",
+        "keywordsSkipped": "{count, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+        "notificationPreferences": "{count, plural, one {# προτίμηση ειδοποιήσεων} other {# προτιμήσεις ειδοποιήσεων}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# προτίμηση ειδοποιήσεων} other {# προτιμήσεις ειδοποιήσεων}}",
+        "savedViews": "{count, plural, one {# αποθηκευμένη προβολή} other {# αποθηκευμένες προβολές}}",
+        "savedViewsSkipped": "{count, plural, one {# αποθηκευμένη προβολή} other {# αποθηκευμένες προβολές}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# κανόνας προειδοποίησης εισήχθη} other {# κανόνες προειδοποίησης εισήχθησαν}}",
+        "alertRulesSkipped": "{count, plural, one {# κανόνας προειδοποίησης παραλείφθηκε} other {# κανόνες προειδοποίησης παραλείφθηκαν}}",
+        "competitors": "{count, plural, one {# ανταγωνιστής εισήχθη} other {# ανταγωνιστές εισήχθησαν}}",
+        "competitorsSkipped": "{count, plural, one {# ανταγωνιστής παραλείφθηκε} other {# ανταγωνιστές παραλείφθηκαν}}",
+        "history": "{count, plural, one {# γραμμή ιστορικού εισήχθη} other {# γραμμές ιστορικού εισήχθησαν}}",
+        "historySkipped": "{count, plural, one {# γραμμή ιστορικού παραλείφθηκε} other {# γραμμές ιστορικού παραλείφθηκαν}}",
+        "historyUnknownDepth": "{count, plural, one {# γραμμή ιστορικού που ελήφθη με άγνωστο βάθος} other {# γραμμές ιστορικού που ελήφθησαν με άγνωστο βάθος}}",
+        "keywords": "{count, plural, one {# λέξη-κλειδί εισήχθη} other {# λέξεις-κλειδιά εισήχθησαν}}",
+        "keywordsCreated": "{count, plural, one {# νέα λέξη-κλειδί δημιουργήθηκε} other {# νέες λέξεις-κλειδιά δημιουργήθηκαν}}",
+        "keywordsSkipped": "{count, plural, one {# λέξη-κλειδί παραλείφθηκε} other {# λέξεις-κλειδιά παραλείφθηκαν}}",
+        "notificationPreferences": "{count, plural, one {# προτίμηση ειδοποιήσεων εισήχθη} other {# προτιμήσεις ειδοποιήσεων εισήχθησαν}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# προτίμηση ειδοποιήσεων παραλείφθηκε} other {# προτιμήσεις ειδοποιήσεων παραλείφθηκαν}}",
+        "savedViews": "{count, plural, one {Εισήχθη # αποθηκευμένη προβολή} other {Εισήχθησαν # αποθηκευμένες προβολές}}",
+        "savedViewsSkipped": "{count, plural, one {# αποθηκευμένη προβολή παραλείφθηκε} other {# αποθηκευμένες προβολές παραλείφθηκαν}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Λήψη log σφαλμάτων",
+      "failed": {
+        "fallback": "Δεν ήταν δυνατή η ολοκλήρωση της εισαγωγής. Δημιούργησε νέο token και στείλε ξανά τα δεδομένα.",
+        "followUp": "Ό,τι έχει ήδη εισαχθεί μένει σε αυτό το έργο.",
+        "stopped": "Η μεταφορά σταμάτησε στο {progress, number}%.",
+        "timedOut": "Η εισαγωγή ξεπέρασε το χρονικό όριο. Δημιούργησε νέο token και στείλε ξανά τα δεδομένα."
+      },
+      "importingDescription": "Μεταφορά λέξεων-κλειδιών, ιστορικού θέσεων, ετικετών και κανόνων προειδοποίησης σε αυτό το έργο.",
+      "importingPill": "Γίνεται μεταφορά",
+      "importingTitle": "Μεταφορά σε εξέλιξη",
+      "importJob": "Εργασία εισαγωγής",
+      "newToken": "Νέο token",
+      "notesPill": "Σημειώσεις",
+      "notesTitle": "Επαναφέρθηκε με σημειώσεις",
+      "openProject": "Άνοιγμα έργου",
+      "pending": "σε εκκρεμότητα",
+      "readyDescription": "Δώσε το token μιας χρήσης στην εγκατάσταση προέλευσης για να ξεκινήσει η μεταφορά.",
+      "readyPill": "Έτοιμο",
+      "readyTitle": "Έτοιμο για λήψη",
+      "receivingDescription": "Γίνεται λήψη του πακέτου εξαγωγής από το {source}.",
+      "receivingPill": "Λήψη",
+      "receivingTitle": "Λήψη πακέτου",
+      "retryFromSource": "Έπειτα στείλε ξανά τα δεδομένα από την πηγή.",
+      "successPill": "Ολοκληρώθηκε",
+      "successTitle": "Η μεταφορά ολοκληρώθηκε",
+      "failedPill": "Απέτυχε",
+      "failedTitle": "Η μεταφορά απέτυχε"
+    }
+  }
+}

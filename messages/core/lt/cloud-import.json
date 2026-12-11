@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Sukurkite vienkartinį perkėlimo raktą, suteikiantį savarankiškai talpinamam diegimui leidimą perkelti savo duomenis į šį debesyje talpinamą projektą.",
+      "cloudLayoutDescription": "Cloud: tikslinės jūsų projekto sąrankos ir importavimo užduotys.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Diegimo importavimas",
+      "instanceDescription": "Sukurkite vienkartinį perkėlimo raktą, suteikiantį kitam bisibility egzemplioriui leidimą perkelti savo duomenis į šį projektą.",
+      "instanceTitle": "Importuoti iš kito diegimo"
+    },
+    "screen": {
+      "backToSetup": "Grįžti į sąranką",
+      "cloudSubtitle": "Sukurkite vienkartinį raktą, leidžiantį savarankiškai talpinamam diegimui perkelti savo duomenis į šį projektą.",
+      "cloudTitle": "Importuoti iš savarankiško talpinimo",
+      "instanceSubtitle": "Sukurkite vienkartinį raktą, leidžiantį kitam egzemplioriui perkelti savo duomenis į šį projektą.",
+      "instanceTitle": "Importuoti iš kito diegimo",
+      "onboardSubtitle": "Tai taps jūsų naujuoju debesyje talpinamu projektu.",
+      "onboardTitle": "Importuoti savarankiškai talpinamus duomenis",
+      "settings": "Nustatymai"
+    },
+    "source": {
+      "instance": "šaltinio diegimas",
+      "selfHost": "savarankiškai talpinamas diegimas"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projektas",
+      "setupProgress": "Žingsnis {current, number} iš {total, number}"
+    },
+    "token": {
+      "activeDescription": "Jo reikšmė paslėpta. Jei reikia nukopijuoti raktą, atnaujinkite jį.",
+      "activeTitle": "Yra aktyvus raktas",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Suteikia leidimą vienam šaltiniui ({source}) perkelti savo eksportą į <workspace>{project}</workspace>.",
+      "copy": "Kopijuoti: {label}",
+      "createdBy": "Sukūrė {email}",
+      "createdTitle": "Raktas sukurtas",
+      "create": "Sukurti perkėlimo raktą",
+      "creating": "Kuriamas raktas",
+      "defaultSource": "savarankiškai talpinamas egzempliorius",
+      "destinationUrl": "Paskirties URL",
+      "error": {
+        "create": "Nepavyko sukurti rakto",
+        "generic": "Perkėlimo rakto veiksmas nepavyko. Bandykite dar kartą.",
+        "notActive": "Šis perkėlimo raktas nebėra aktyvus. Norėdami tęsti, sukurkite naują raktą.",
+        "rateLimited": "Per daug perkėlimo rakto užklausų. Netrukus bandykite dar kartą.",
+        "regenerate": "Nepavyko sugeneruoti naujo rakto",
+        "revoke": "Nepavyko atšaukti rakto",
+        "tokenUsed": "Šis perkėlimo raktas jau panaudotas. Norėdami tęsti, sukurkite naują raktą.",
+        "writeLocked": "Perkėlimo rakto valdikliai nepasiekiami, kol šis projektas skirtas tik skaitymui. Pirmiausia grįžkite į skiltį „Perkėlimo nustatymai“ ir užbaikite arba atšaukite perkėlimą."
+      },
+      "expires": "Galioja iki",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Baigia galioti dabar} one {Baigs galioti po # minutės} few {Baigs galioti po # minučių} many {Baigs galioti po # minutės} other {Baigs galioti po # minučių}}",
+      "header": "Perkėlimo raktas",
+      "noneDescription": "Sukurkite prieigos raktą, kad galėtumėte pradėti importavimą. Jis parodomas vieną kartą, galioja 60 minučių ir po sėkmingo importavimo nebegalioja.",
+      "noneTitle": "Nėra aktyvaus rakto",
+      "noTokenIssued": "Raktas nebuvo išduotas. Jokie duomenys nebuvo atskleisti.",
+      "readOnlyRole": "Perkėlimo valdikliai pasiekiami tik projekto administratoriams ir savininkams.",
+      "regenerating": "Atnaujinamas raktas",
+      "remaining": "{count, plural, =0 {baigia galioti dabar} one {liko # minutė} few {liko # minutės} many {liko # minutės} other {liko # minučių}}",
+      "reusable": "Daugkartinis",
+      "reusableDetails": "daugkartinis",
+      "revoke": "Atšaukti raktą",
+      "revoking": "Atšaukiama",
+      "roll": "Atnaujinti raktą",
+      "scope": "Apimtis: {scope}",
+      "scopeFull": "Visas projektas",
+      "scopeKeywords": "Raktiniai žodžiai",
+      "security": {
+        "cloud": "Raktas suteikia importavimo prieigą tik prie šio projekto, o ne prie jūsų tiekėjų ar atsiskaitymo. Jis baigia galioti automatiškai ir gali būti atšauktas bet kuriuo metu prieš panaudojimą.",
+        "instance": "Prieigos raktas suteikia teisę importuoti tik šį projektą. Juo negalima pasiekti tiekėjų prisijungimo duomenų. Jis baigia galioti automatiškai ir gali būti atšauktas bet kuriuo metu iki panaudojimo."
+      },
+      "singleUse": "Vienkartinis",
+      "singleUseDetails": "vienkartinis",
+      "scopeLabel": "Apimtis",
+      "targetProject": "Tikslinis projektas",
+      "tryAgain": "Bandyti dar kartą",
+      "valueHidden": "Nukopijuokite šį raktą dabar. Saugumo sumetimais atnaujinus arba palikus šį puslapį jis daugiau nebebus rodomas."
+    },
+    "reachability": {
+      "copy": "Kopijuoti komandą",
+      "destinationFollowUp": "Sugeneruotą HTTPS URL naudokite kaip paskirties URL šaltinyje ir palikite komandą veikti, kol perkėlimas bus baigtas. <learnMore>Sužinoti daugiau</learnMore>.",
+      "intro": "Šis adresas pasiekiamas tik šiame įrenginyje. Laikinai paskelbkite jį naudodami Quick Tunnel.",
+      "runningLocal": "Veikia lokaliai?",
+      "sourceFollowUp": "Įklijuokite sugeneruotą HTTPS URL čia, tada dar kartą paleiskite suderinamumo patikrą. <learnMore>Sužinoti daugiau</learnMore>.",
+      "unreachable": "Jei paskirties vieta nepasiekiama iš šio diegimo, naudokite laikiną Cloudflare Tunnel arba importuokite ZIP paketą."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Perkėlimas baigtas. {visibility, select, none {} other {{visibility} }}Iš naujo prijunkite tiekėjus, kad atnaujintumėte patikras.",
+        "imported": "Importuota: {items}. {visibility, select, none {} other {{visibility} }}Iš naujo prijunkite tiekėjus, kad atnaujintumėte patikras.",
+        "importedWithSkipped": "Importuota: {items}. Praleista: {skipped}. {visibility, select, none {} other {{visibility} }}Iš naujo prijunkite tiekėjus, kad atnaujintumėte patikras.",
+        "visibilityNote": "{count, plural, one {# gautos istorijos eilutės gylis nežinomas.} few {# gautų istorijos eilučių gylis nežinomas.} many {# gautos istorijos eilutės gylis nežinomas.} other {# gautų istorijos eilučių gylis nežinomas.}} Patikros, kurių gylis nežinomas, neatnaujina matomumo. Šie raktiniai žodžiai vis tiek įskaičiuojami į bendrą aprėptį."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# įspėjimo taisyklė} few {# įspėjimo taisyklės} many {# įspėjimo taisyklės} other {# įspėjimo taisyklių}}",
+        "alertRulesSkipped": "{count, plural, one {# įspėjimo taisyklė} few {# įspėjimo taisyklės} many {# įspėjimo taisyklės} other {# įspėjimo taisyklių}}",
+        "competitors": "{count, plural, one {# konkurentas} few {# konkurentai} many {# konkurento} other {# konkurentų}}",
+        "competitorsSkipped": "{count, plural, one {# konkurentas} few {# konkurentai} many {# konkurento} other {# konkurentų}}",
+        "history": "{count, plural, one {# istorijos eilutė} few {# istorijos eilutės} many {# istorijos eilutės} other {# istorijos eilučių}}",
+        "historySkipped": "{count, plural, one {# istorijos eilutė} few {# istorijos eilutės} many {# istorijos eilutės} other {# istorijos eilučių}}",
+        "historyUnknownDepth": "{count, plural, one {# gauta istorijos eilutė su nežinomu gyliu} few {# gautos istorijos eilutės su nežinomu gyliu} many {# gautos istorijos eilutės su nežinomu gyliu} other {# gautų istorijos eilučių su nežinomu gyliu}}",
+        "keywords": "{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+        "keywordsCreated": "{count, plural, one {# naujas raktinis žodis} few {# nauji raktiniai žodžiai} many {# naujo raktinio žodžio} other {# naujų raktinių žodžių}}",
+        "keywordsSkipped": "{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+        "notificationPreferences": "{count, plural, one {# pranešimų nuostata} few {# pranešimų nuostatos} many {# pranešimų nuostatos} other {# pranešimų nuostatų}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# pranešimų nuostata} few {# pranešimų nuostatos} many {# pranešimų nuostatos} other {# pranešimų nuostatų}}",
+        "savedViews": "{count, plural, one {# įrašytas rodinys} few {# įrašyti rodiniai} many {# įrašyto rodinio} other {# įrašytų rodinių}}",
+        "savedViewsSkipped": "{count, plural, one {# įrašytas rodinys} few {# įrašyti rodiniai} many {# įrašyto rodinio} other {# įrašytų rodinių}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importuota įspėjimo taisyklė} few {# importuotos įspėjimo taisyklės} many {# importuotos įspėjimo taisyklės} other {# importuotų įspėjimo taisyklių}}",
+        "alertRulesSkipped": "{count, plural, one {# praleista įspėjimo taisyklė} few {# praleistos įspėjimo taisyklės} many {# praleistos įspėjimo taisyklės} other {# praleistų įspėjimo taisyklių}}",
+        "competitors": "{count, plural, one {# importuotas konkurentas} few {# importuoti konkurentai} many {# importuoto konkurento} other {# importuotų konkurentų}}",
+        "competitorsSkipped": "{count, plural, one {# praleistas konkurentas} few {# praleisti konkurentai} many {# praleisto konkurento} other {# praleistų konkurentų}}",
+        "history": "{count, plural, one {# importuota istorijos eilutė} few {# importuotos istorijos eilutės} many {# importuotos istorijos eilutės} other {# importuotų istorijos eilučių}}",
+        "historySkipped": "{count, plural, one {# praleista istorijos eilutė} few {# praleistos istorijos eilutės} many {# praleistos istorijos eilutės} other {# praleistų istorijos eilučių}}",
+        "historyUnknownDepth": "{count, plural, one {# gauta istorijos eilutė su nežinomu gyliu} few {# gautos istorijos eilutės su nežinomu gyliu} many {# gautos istorijos eilutės su nežinomu gyliu} other {# gautų istorijos eilučių su nežinomu gyliu}}",
+        "keywords": "{count, plural, one {# importuotas raktinis žodis} few {# importuoti raktiniai žodžiai} many {# importuoto raktinio žodžio} other {# importuotų raktinių žodžių}}",
+        "keywordsCreated": "{count, plural, one {# sukurtas naujas raktinis žodis} few {# sukurti nauji raktiniai žodžiai} many {# sukurto naujo raktinio žodžio} other {# sukurtų naujų raktinių žodžių}}",
+        "keywordsSkipped": "{count, plural, one {# praleistas raktinis žodis} few {# praleisti raktiniai žodžiai} many {# praleisto raktinio žodžio} other {# praleistų raktinių žodžių}}",
+        "notificationPreferences": "{count, plural, one {# importuota pranešimų nuostata} few {# importuotos pranešimų nuostatos} many {# importuotos pranešimų nuostatos} other {# importuotų pranešimų nuostatų}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# praleista pranešimų nuostata} few {# praleistos pranešimų nuostatos} many {# praleistos pranešimų nuostatos} other {# praleistų pranešimų nuostatų}}",
+        "savedViews": "{count, plural, one {# importuotas įrašytas rodinys} few {# importuoti įrašyti rodiniai} many {# importuoto įrašyto rodinio} other {# importuotų įrašytų rodinių}}",
+        "savedViewsSkipped": "{count, plural, one {# praleistas įrašytas rodinys} few {# praleisti įrašyti rodiniai} many {# praleisto įrašyto rodinio} other {# praleistų įrašytų rodinių}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Atsisiųsti klaidų žurnalą",
+      "failed": {
+        "fallback": "Nepavyko užbaigti importavimo. Sugeneruokite naują raktą ir siųskite dar kartą.",
+        "followUp": "Viskas, kas jau importuota, lieka šiame projekte.",
+        "stopped": "Perkėlimas sustojo ties {progress, number}%.",
+        "timedOut": "Baigėsi importavimui skirtas laikas. Sugeneruokite naują raktą ir siųskite dar kartą."
+      },
+      "importingDescription": "Į šį projektą perkeliami raktiniai žodžiai, pozicijų istorija, žymos ir įspėjimo taisyklės.",
+      "importingPill": "Perkeliama",
+      "importingTitle": "Vyksta perkėlimas",
+      "importJob": "Importavimo užduotis",
+      "newToken": "Naujas raktas",
+      "notesPill": "Pastabos",
+      "notesTitle": "Atkurta su pastabomis",
+      "openProject": "Atidaryti projektą",
+      "pending": "laukiama",
+      "readyDescription": "Pateikite vienkartinį raktą šaltinio egzemplioriui, kad pradėtumėte perkėlimą.",
+      "readyPill": "Paruošta",
+      "readyTitle": "Paruošta priimti",
+      "receivingDescription": "Gaunamas eksporto paketas (šaltinis: {source}).",
+      "receivingPill": "Gaunama",
+      "receivingTitle": "Gaunamas paketas",
+      "retryFromSource": "Tada dar kartą išsiųskite iš šaltinio.",
+      "successPill": "Atlikta",
+      "successTitle": "Perkėlimas baigtas",
+      "failedPill": "Nepavyko",
+      "failedTitle": "Perkėlimas nepavyko"
+    }
+  }
+}

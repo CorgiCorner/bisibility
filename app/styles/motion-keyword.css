@@ -13,3 +13,13 @@
   animation: bvmarquee 14s linear infinite;
   will-change: transform;
 }
+
+.bv-marquee-track:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bv-marquee-track:hover {
+    animation-play-state: paused;
+  }
+}

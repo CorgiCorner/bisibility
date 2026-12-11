@@ -8,14 +8,15 @@ import { PrivacyChoicesLink } from "@/components/analytics/PrivacyChoicesLink";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ThemeSegments } from "@/components/ui/ThemeSegments";
 import { instanceAdminNavItem } from "@/lib/nav/nav-items";
+import type { FooterSchemaStatus, FooterWorkerStatus } from "@/lib/ops/instance-footer-status";
 import { useTranslations } from "next-intl";
 
 type AppFooterProps = {
-  schemaStatus?: "drift" | "ok" | "unknown";
+  schemaStatus?: FooterSchemaStatus;
   showInstanceAdmin: boolean;
   temporalIdentityDetail?: string;
   temporalIdentityStatus?: "match" | "mismatch" | "unknown";
-  workerStatus?: "ok" | "stale" | "unknown";
+  workerStatus?: FooterWorkerStatus;
 };
 
 type InstanceAdminStatus = Required<Pick<AppFooterProps, "schemaStatus" | "workerStatus">> &
@@ -49,6 +50,13 @@ function footerStatus(
       color: "var(--yellow)",
       detail: null,
       label: t("instanceStatus.workerDown"),
+    };
+  }
+  if (workerStatus === "unreadable") {
+    return {
+      color: "var(--fg-muted)",
+      detail: null,
+      label: t("instanceStatus.workerStatusUnknown"),
     };
   }
   if (workerStatus === "unknown") {

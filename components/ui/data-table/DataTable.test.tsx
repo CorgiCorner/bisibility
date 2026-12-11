@@ -55,7 +55,12 @@ describe("DataTable", () => {
     view.unmount();
     renderTable({ bordered: false });
     expect(screen.getByRole("table")).not.toHaveClass("rounded-card");
-    expect(screen.getByRole("table")).toHaveClass("border-0");
+    expect(screen.getByRole("table")).toHaveClass("border-0", "overflow-x-auto");
+  });
+
+  it("keeps overflow-x-auto on borderless empty tables so wide headers do not overflow the frame", () => {
+    renderTable({ bordered: false, rows: [], emptyState: <p>Empty</p> });
+    expect(screen.getByRole("table")).toHaveClass("overflow-x-auto");
   });
 
   it("renders accessible mixed rows and toggles groups without hiding section children", () => {

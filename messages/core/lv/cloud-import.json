@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Izveidojiet vienreizēju migrācijas marķieri, kas pilnvaro pašizvietotu instanci pārsūtīt savus datus uz šo mitināto projektu.",
+      "cloudLayoutDescription": "Cloud: projekta iestatīšanas un importēšanas uzdevumi.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Instances importēšana",
+      "instanceDescription": "Izveidojiet vienreizēju migrācijas marķieri, kas pilnvaro citu bisibility instanci pārsūtīt savus datus uz šo projektu.",
+      "instanceTitle": "Importēšana no citas instances"
+    },
+    "screen": {
+      "backToSetup": "Atpakaļ uz iestatīšanu",
+      "cloudSubtitle": "Izveidojiet vienreizēju token, kas ļauj pašizvietotai instancei pārsūtīt savus datus uz šo projektu.",
+      "cloudTitle": "Importēšana no pašizvietotas instances",
+      "instanceSubtitle": "Izveidojiet vienreizēju token, kas ļauj citai instancei pārsūtīt savus datus uz šo projektu.",
+      "instanceTitle": "Importēšana no citas instances",
+      "onboardSubtitle": "Tas kļūs par Jūsu jauno mākoņa projektu.",
+      "onboardTitle": "Importējiet savus pašizvietotos datus",
+      "settings": "Iestatījumi"
+    },
+    "source": {
+      "instance": "avota instance",
+      "selfHost": "pašizvietota instance"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekts",
+      "setupProgress": "Solis {current, number} no {total, number}"
+    },
+    "token": {
+      "activeDescription": "Tā vērtība ir slēpta. Nomainiet marķieri, ja vēlaties to nokopēt.",
+      "activeTitle": "Ir aktīvs tokens",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Ar tokenu tiek pilnvarota tikai viena {source} pārsūtīt savu eksportu uz <workspace>{project}</workspace>.",
+      "copy": "Kopēt {label}",
+      "createdBy": "Izveidoja {email}",
+      "createdTitle": "Tokens izveidots",
+      "create": "Izveidot migrācijas token",
+      "creating": "Izveido token",
+      "defaultSource": "pašizvietota instance",
+      "destinationUrl": "Galamērķa URL",
+      "error": {
+        "create": "Neizdevās izveidot token",
+        "generic": "Migrācijas tokena darbība neizdevās. Mēģiniet vēlreiz.",
+        "notActive": "Šis migrācijas marķieris vairs nav aktīvs. Lai turpinātu, izveidojiet jaunu marķieri.",
+        "rateLimited": "Pārāk daudz migrācijas token pieprasījumu. Pēc brīža mēģiniet vēlreiz.",
+        "regenerate": "Neizdevās nomainīt token",
+        "revoke": "Neizdevās atsaukt token",
+        "tokenUsed": "Šis migrācijas tokens jau ir izmantots. Lai turpinātu, izveidojiet jaunu token.",
+        "writeLocked": "Kamēr projekts ir tikai lasīšanas režīmā, migrācijas marķiera vadīklas nav pieejamas. Vispirms atgriezieties migrācijas iestatījumos un pabeidziet vai atceliet migrāciju."
+      },
+      "expires": "Beidzas",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Beidzas tagad} zero {Beidzas pēc # minūtēm} one {Beidzas pēc # minūtes} other {Beidzas pēc # minūtēm}}",
+      "header": "Migrācijas tokens",
+      "noneDescription": "Izveidojiet marķieri, lai sāktu importēšanu. Tas tiek parādīts vienu reizi, ir derīgs 60 minūtes un pēc veiksmīgas importēšanas tiek izlietots.",
+      "noneTitle": "Nav aktīva tokena",
+      "noTokenIssued": "Marķieris netika izsniegts. Nekas netika izpausts.",
+      "readOnlyRole": "Migrācijas vadīklas ir pieejamas projekta administratoriem un īpašniekiem.",
+      "regenerating": "Maina token",
+      "remaining": "{count, plural, =0 {beidzas tagad} zero {atlicis # minūšu} one {atlikusi # minūte} other {atlikušas # minūtes}}",
+      "reusable": "Atkārtoti izmantojams",
+      "reusableDetails": "atkārtoti izmantojams",
+      "revoke": "Atsaukt token",
+      "revoking": "Atsauc",
+      "roll": "Nomainīt token",
+      "scope": "Darbības joma {scope}",
+      "scopeFull": "Viss projekts",
+      "scopeKeywords": "Atslēgvārdi",
+      "security": {
+        "cloud": "Marķieris piešķir importēšanas piekļuvi tikai šim projektam, nevis Jūsu pakalpojumu sniedzējiem vai norēķiniem. Tā derīguma termiņš beidzas automātiski, un to var atsaukt jebkurā laikā pirms lietošanas.",
+        "instance": "Marķieris piešķir importēšanas piekļuvi tikai šim projektam, nevis pakalpojumu sniedzēju piekļuves datiem. Tā derīguma termiņš beidzas automātiski, un to var atsaukt jebkurā laikā pirms lietošanas."
+      },
+      "singleUse": "Vienreizējs",
+      "singleUseDetails": "vienreizēja izmantošana",
+      "scopeLabel": "Darbības joma",
+      "targetProject": "Mērķa projekts",
+      "tryAgain": "Mēģināt vēlreiz",
+      "valueHidden": "Nokopējiet šo token tagad. Drošības dēļ pēc lapas atsvaidzināšanas vai aiziešanas no tās to vairs nevarēs parādīt."
+    },
+    "reachability": {
+      "copy": "Kopēt komandu",
+      "destinationFollowUp": "Izmantojiet ģenerēto HTTPS URL kā „Galamērķa URL“ avotā un turpiniet darbināt komandu, līdz pārnešana tiek pabeigta. <learnMore>Uzzināt vairāk</learnMore>.",
+      "intro": "Šī adrese ir sasniedzama tikai no šī datora. Publicējiet to uz laiku ar Quick Tunnel.",
+      "runningLocal": "Darbojas lokāli?",
+      "sourceFollowUp": "Ielīmējiet šeit ģenerēto HTTPS URL un vēlreiz palaidiet saderības pārbaudi. <learnMore>Uzziniet vairāk</learnMore>.",
+      "unreachable": "Ja galamērķis nav sasniedzams no šīs instances, izmantojiet pagaidu Cloudflare Tunnel vai importējiet ZIP pakotni."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Pārnešana pabeigta. {visibility, select, none {} other {{visibility} }}Atkārtoti pieslēdziet pakalpojumu sniedzējus, lai atsāktu pārbaudes.",
+        "imported": "Importēts: {items}. {visibility, select, none {} other {{visibility} }}Atkārtoti pieslēdziet pakalpojumu sniedzējus, lai atsāktu pārbaudes.",
+        "importedWithSkipped": "Importēts: {items}. Izlaists: {skipped}. {visibility, select, none {} other {{visibility} }}Atkārtoti pieslēdziet pakalpojumu sniedzējus, lai atsāktu pārbaudes.",
+        "visibilityNote": "{count, plural, one {# saņemtajai vēstures rindai ir nezināms dziļums.} zero {# saņemtajām vēstures rindām ir nezināms dziļums.} other {# saņemtajām vēstures rindām ir nezināms dziļums.}} Pārbaudes ar nezināmu dziļumu neatjaunina redzamību. Ietekmētie atslēgvārdi joprojām tiek ieskaitīti tās seguma kopsummā."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# brīdinājuma noteikums} zero {# brīdinājuma noteikumu} other {# brīdinājuma noteikumi}}",
+        "alertRulesSkipped": "{count, plural, one {# brīdinājuma noteikums} zero {# brīdinājuma noteikumu} other {# brīdinājuma noteikumi}}",
+        "competitors": "{count, plural, one {# konkurents} zero {# konkurentu} other {# konkurenti}}",
+        "competitorsSkipped": "{count, plural, one {# konkurents} zero {# konkurentu} other {# konkurenti}}",
+        "history": "{count, plural, one {# vēstures rinda} zero {# vēstures rindu} other {# vēstures rindas}}",
+        "historySkipped": "{count, plural, one {# vēstures rinda} zero {# vēstures rindu} other {# vēstures rindas}}",
+        "historyUnknownDepth": "{count, plural, one {# saņemta vēstures rinda ar nezināmu dziļumu} zero {# saņemtu vēstures rindu ar nezināmu dziļumu} other {# saņemtas vēstures rindas ar nezināmu dziļumu}}",
+        "keywords": "{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+        "keywordsCreated": "{count, plural, one {# jauns atslēgvārds} zero {# jaunu atslēgvārdu} other {# jauni atslēgvārdi}}",
+        "keywordsSkipped": "{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+        "notificationPreferences": "{count, plural, one {# paziņojumu iestatījums} zero {# paziņojumu iestatījumu} other {# paziņojumu iestatījumi}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# paziņojumu iestatījums} zero {# paziņojumu iestatījumu} other {# paziņojumu iestatījumi}}",
+        "savedViews": "{count, plural, one {# saglabāts skats} zero {# saglabātu skatu} other {# saglabāti skati}}",
+        "savedViewsSkipped": "{count, plural, one {# saglabāts skats} zero {# saglabātu skatu} other {# saglabāti skati}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {importēts # brīdinājuma noteikums} zero {importēts # brīdinājuma noteikumu} other {importēti # brīdinājuma noteikumi}}",
+        "alertRulesSkipped": "{count, plural, one {izlaists # brīdinājuma noteikums} zero {izlaists # brīdinājuma noteikumu} other {izlaisti # brīdinājuma noteikumi}}",
+        "competitors": "{count, plural, one {# importēts konkurents} zero {# importētu konkurentu} other {# importēti konkurenti}}",
+        "competitorsSkipped": "{count, plural, one {izlaists # konkurents} zero {izlaisti # konkurentu} other {izlaisti # konkurenti}}",
+        "history": "{count, plural, one {# importēta vēstures rinda} zero {# importētu vēstures rindu} other {# importētas vēstures rindas}}",
+        "historySkipped": "{count, plural, one {izlaista # vēstures rinda} zero {izlaistas # vēstures rindu} other {izlaistas # vēstures rindas}}",
+        "historyUnknownDepth": "{count, plural, one {# saņemta vēstures rinda ar nezināmu dziļumu} zero {# saņemtu vēstures rindu ar nezināmu dziļumu} other {# saņemtas vēstures rindas ar nezināmu dziļumu}}",
+        "keywords": "{count, plural, one {# importēts atslēgvārds} zero {# importētu atslēgvārdu} other {# importēti atslēgvārdi}}",
+        "keywordsCreated": "{count, plural, one {izveidots # jauns atslēgvārds} zero {izveidoti # jaunu atslēgvārdu} other {izveidoti # jauni atslēgvārdi}}",
+        "keywordsSkipped": "{count, plural, one {izlaists # atslēgvārds} zero {izlaisti # atslēgvārdu} other {izlaisti # atslēgvārdi}}",
+        "notificationPreferences": "{count, plural, one {# importēts paziņojumu iestatījums} zero {# importētu paziņojumu iestatījumu} other {# importēti paziņojumu iestatījumi}}",
+        "notificationPreferencesSkipped": "{count, plural, one {izlaists # paziņojumu iestatījums} zero {izlaisti # paziņojumu iestatījumu} other {izlaisti # paziņojumu iestatījumi}}",
+        "savedViews": "{count, plural, one {# importēts saglabāts skats} zero {# importētu saglabātu skatu} other {# importēti saglabāti skati}}",
+        "savedViewsSkipped": "{count, plural, one {izlaists # saglabāts skats} zero {izlaisti # saglabātu skatu} other {izlaisti # saglabāti skati}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Lejupielādēt kļūdu žurnālu",
+      "failed": {
+        "fallback": "Importēšanu neizdevās pabeigt. Izveidojiet jaunu token un veiciet pārsūtīšanu vēlreiz.",
+        "followUp": "Viss, kas jau ir importēts, paliek šajā projektā.",
+        "stopped": "Pārsūtīšana apstājās pie {progress, number} %.",
+        "timedOut": "Importēšanai iestājās noilgums. Izveidojiet jaunu token un veiciet pārsūtīšanu vēlreiz."
+      },
+      "importingDescription": "Uz šo projektu pārnes atslēgvārdus, pozīciju vēsturi, birkas un brīdinājuma noteikumus.",
+      "importingPill": "Pārsūta",
+      "importingTitle": "Notiek pārsūtīšana",
+      "importJob": "Importēšanas uzdevums",
+      "newToken": "Jauns tokens",
+      "notesPill": "Piezīmes",
+      "notesTitle": "Atjaunots ar piezīmēm",
+      "openProject": "Atvērt projektu",
+      "pending": "gaida",
+      "readyDescription": "Kopīgojiet vienreizējo token ar avota instanci, lai sāktu pārsūtīšanu.",
+      "readyPill": "Gatavs",
+      "readyTitle": "Gatavs saņemšanai",
+      "receivingDescription": "Notiek eksporta pakotnes saņemšana no {source}.",
+      "receivingPill": "Saņem",
+      "receivingTitle": "Pakotnes saņemšana",
+      "retryFromSource": "Pēc tam nosūtiet vēlreiz no avota.",
+      "successPill": "Pabeigts",
+      "successTitle": "Pārsūtīšana pabeigta",
+      "failedPill": "Neizdevās",
+      "failedTitle": "Pārsūtīšana neizdevās"
+    }
+  }
+}

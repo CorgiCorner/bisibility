@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plāns, pakalpojumu sniedzēju budžeti un kopējās SEO izmaksas.",
+    "lifetimeHint": "Mūža licences izmaksas tiek sadalītas 36 mēnešu periodā. Nepilnie mēneši tiek aprēķināti proporcionāli.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO izmaksas šajā mēnesī",
+      "seoHint": "Šī projekta daļa",
+      "provider": "Pakalpojumu sniedzēju darbības",
+      "providerHint": "Pozīciju pārbaudes, izpēte un AI izpildes",
+      "subscriptions": "Abonementi",
+      "subscriptionsHint": "Regulārie rīki",
+      "custom": "Pielāgoti vienumi",
+      "customHint": "Vienreizējās pozīcijas",
+      "empty": "Šajā mēnesī nekas nav reģistrēts."
+    },
+    "card": {
+      "title": "Abonementi",
+      "description": "Summas, ko maksājat Jūs, nevis pakalpojumu sniedzēju cenrādis.",
+      "add": "Pievienot izmaksas",
+      "emptyTitle": "Izsekojiet savas SEO izmaksas",
+      "emptyDescription": "Pievienojiet rīkus, par kuriem maksājat, lai pārskatos izmaksas tiktu rādītas līdzās rezultātiem. Savienoto pakalpojumu sniedzēju lietojums tiek izsekots automātiski.",
+      "menu": "Darbības: {name}",
+      "edit": "Rediģēt",
+      "end": "Pārtraukt",
+      "delete": "Dzēst",
+      "deleteTitle": "Dzēst šīs izmaksas?",
+      "deleteBody": "Tas no Jūsu SEO izmaksām noņems vienumu {name}.",
+      "cancel": "Atcelt",
+      "columns": {
+        "item": "Vienums",
+        "type": "Tips",
+        "plan": "Plāns",
+        "perMonth": "Ikmēneša izmaksas",
+        "actions": "Darbības",
+        "project": "Šī projekta daļa"
+      },
+      "deleteShared": "Šo vienumu izmanto arī {count, plural, one {# cits projekts} zero {# citu projektu} other {# citi projekti}}. Dzēšot tas tiks noņemts no visiem projektiem."
+    },
+    "kinds": {
+      "seo_tool": "SEO rīks",
+      "ai": "AI",
+      "analytics": "Analītika",
+      "custom": "Pielāgots"
+    },
+    "billing": {
+      "monthly": "Reizi mēnesī",
+      "yearly": "Reizi gadā",
+      "lifetime": "Mūža licence",
+      "one_off": "Vienreizējs"
+    },
+    "notes": {
+      "trialUntil": "izmēģinājums līdz {date}",
+      "discountUntil": "-{percent, number} % līdz {date}"
+    },
+    "drawer": {
+      "addTitle": "Pievienot izmaksas",
+      "editTitle": "Rediģēt izmaksas",
+      "tool": "Rīks",
+      "name": "Pielāgots rīks",
+      "suggest": "Nav sarakstā? Ierosiniet",
+      "plan": "Plāns",
+      "planHint": "Ierakstiet plāna nosaukumu vai izvēlieties tipisku.",
+      "billing": "Norēķini",
+      "amount": "Summa",
+      "currency": "Valūta",
+      "priceChanges": "Izmēģinājums un atlaides",
+      "trialUntil": "Bezmaksas izmēģinājums līdz",
+      "discount": "Atlaide",
+      "percent": "Procenti",
+      "money": "Summa",
+      "forMonths": "Noteiktu mēnešu skaitu",
+      "untilDate": "Līdz datumam",
+      "months": "Mēneši",
+      "none": "Nav",
+      "partial": "Uz šo projektu attiecas tikai daļa no šīm izmaksām",
+      "partialHint": "Šim projektam tiek ieskaitīta tikai atlasītā daļa.",
+      "lands": "{amount} mēnesī tiek attiecināts uz šo projektu",
+      "landsOnce": "{amount} tiek attiecināts uz šo projektu",
+      "started": "Sākts",
+      "footnote": "Summa, ko maksājat Jūs, nevis pārdevēja cena",
+      "cancel": "Atcelt",
+      "submit": "Pievienot izmaksas",
+      "save": "Saglabāt",
+      "then": "tad",
+      "until": "līdz",
+      "aMonth": "mēnesī",
+      "saveError": "Neizdevās saglabāt šīs izmaksas.",
+      "errors": {
+        "amount": "Ievadiet summu.",
+        "name": "Ievadiet nosaukumu.",
+        "projects": "Iekļaujiet šo projektu.",
+        "percent": "Ievadiet procentu vērtību no 0 līdz 100 ar ne vairāk kā diviem cipariem aiz komata.",
+        "trial": "Izmēģinājumam jābeidzas sākuma datumā vai pēc tā.",
+        "discount": "Ievadiet atlaidi un tās beigu datumu.",
+        "date": "Ievadiet derīgu datumu.",
+        "customType": "Ievadiet ne vairāk par 80 rakstzīmēm."
+      },
+      "nameHint": "Jūsu nosaukums šim rīkam, kas tiek rādīts abonementu sarakstā.",
+      "description": "Izsekojiet projekta izdevumus, lai izmaksu pārskats būtu skaidrāks.",
+      "customType": "Pielāgots tips",
+      "customTypeHint": "Piemēram, hostings, CRM vai dizains."
+    }
+  }
+}

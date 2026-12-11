@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Chuyển đổi được định nghĩa một lần cho dự án này. Mỗi nguồn phân tích đã kết nối giữ số liệu hằng ngày riêng, và nguồn chính là chế độ xem mặc định.",
+    "sources": {
+      "title": "Nguồn",
+      "description": "Chọn nguồn chính cho chế độ xem mặc định. Việc đổi nguồn vẫn giữ dữ liệu của mọi nguồn và thêm một ghi chú vào biểu đồ.",
+      "connected": "Đã kết nối",
+      "notConnected": "Chưa kết nối",
+      "connect": "Kết nối",
+      "primary": "Chính",
+      "primaryFor": "Nguồn chính: {source}",
+      "last28": "{count} trong 28 ngày qua",
+      "lastDay": "Ngày gần nhất có dữ liệu: {date}",
+      "noData": "Chưa có dữ liệu chuyển đổi",
+      "ga4Together": "GA4 báo cáo gộp tất cả sự kiện chính.",
+      "plausibleOrganic": "Chuyển đổi mục tiêu từ tìm kiếm tự nhiên, mỗi trang đích một số liệu mỗi ngày.",
+      "syncNow": "Đồng bộ ngay",
+      "syncing": "Đang đồng bộ...",
+      "syncError": "Không thể đồng bộ nguồn.",
+      "syncActivation": "Đồng bộ nguồn này cần gói dịch vụ trả phí. Hãy kích hoạt gói trả phí để đồng bộ. Dữ liệu đã nhập vẫn được giữ lại.",
+      "confirmTitle": "Đổi nguồn chuyển đổi chính?",
+      "confirmBody": "Biểu đồ sẽ dùng {source} làm chế độ xem mặc định. Dữ liệu hiện có vẫn được giữ, và một ghi chú sẽ được thêm để giải thích cho mọi biến động đột ngột.",
+      "confirmAction": "Đổi nguồn chính",
+      "cancel": "Hủy",
+      "error": "Không thể lưu nguồn chính."
+    },
+    "comparison": {
+      "title": "So sánh tất cả nguồn",
+      "description": "Các chuyển đổi đã bật trong 28 ngày qua, mỗi nguồn đã kết nối một cột.",
+      "goal": "Chuyển đổi",
+      "primary": "Chính",
+      "notReported": "Không có báo cáo",
+      "empty": "Không có chuyển đổi nào được bật trong 28 ngày qua.",
+      "tableLabel": "Chuyển đổi theo nguồn"
+    },
+    "goals": {
+      "title": "Chuyển đổi",
+      "description": "Đổi tên một chuyển đổi cho dự án này, hoặc ngừng tính chuyển đổi này. Tên trong công cụ vẫn giữ nguyên như nguồn báo cáo.",
+      "emptyTitle": "Chưa có chuyển đổi",
+      "emptyDescription": "Khi một nguồn đã kết nối báo cáo chuyển đổi, chuyển đổi đó sẽ hiển thị ở đây.",
+      "sourceName": "Tên trong công cụ",
+      "displayNameLabel": "Tên hiển thị cho {name}",
+      "enabled": "Đã bật",
+      "countsRevenue": "Tính doanh thu",
+      "last28": "28 ngày qua",
+      "error": "Không thể lưu chuyển đổi."
+    }
+  }
+}

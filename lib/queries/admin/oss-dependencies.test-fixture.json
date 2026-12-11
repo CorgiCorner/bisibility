@@ -139,9 +139,11 @@
   "lib/rank-check/stale-window.ts": [],
   "lib/ops/rank-failure-summary.ts": [],
   "lib/ops/instance-admin-health.ts": [],
+  "lib/ops/liveness-deadline.ts": [],
   "lib/ops/liveness.ts": [
     "lib/db/migration-state.ts",
     "lib/deployment/runtime-env.generated.ts",
+    "lib/ops/liveness-deadline.ts",
     "lib/rank-check/scheduler-mode.ts",
     "lib/redis/redis.ts",
     "lib/scheduler/driver.ts",

@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Predvoľby e-mailu"
+    },
+    "page": {
+      "back": "Späť do bisibility",
+      "docsLink": "Stále to nejde? Prečítaj si dokumentáciu",
+      "invalidDescription": "Odkaz sa nepodarilo overiť. Odpovedz na e-mail a predvoľbu upravíme za teba.",
+      "invalidTitle": "Tento odkaz na zrušenie odberu je neplatný",
+      "kicker": "Predvoľby e-mailu",
+      "successDescription": "Nebudeme ti posielať následné uvítacie e-maily ani iný marketing. Správy o účte a službe ostanú bez zmeny.",
+      "successTitle": "Odber je zrušený",
+      "validDescription": "Prestaneš dostávať správy od zakladateľa a iné marketingové e-maily. Správy o účte a službe budú chodiť ďalej.",
+      "validTitle": "Zastaviť správy od zakladateľa?",
+      "notificationTitle": "Zastaviť tieto e-maily projektu?",
+      "notificationDescription": "Tento typ e-mailu pre tento projekt ti prestane chodiť. Ostatné predvoľby e-mailu ostanú bez zmeny.",
+      "notificationSuccess": "Tento typ e-mailu pre tento projekt už dostávať nebudeš."
+    },
+    "button": {
+      "error": "Predvoľbu sa nepodarilo aktualizovať. Skús to znova.",
+      "idle": "Zrušiť odber",
+      "pending": "Aktualizuje sa..."
+    }
+  }
+}

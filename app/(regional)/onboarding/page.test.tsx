@@ -38,6 +38,7 @@ const mocks = vi.hoisted(() => ({
   },
   requireReadableProject: vi.fn(),
   listEligibleRankedKeywordConnections: vi.fn(),
+  quickCreate: vi.fn((_props: unknown) => null),
   wizard: vi.fn((_props: unknown) => null),
 }));
 
@@ -51,6 +52,9 @@ vi.mock("@/components/settings/AccountDataSourceExtension", () => ({
 }));
 vi.mock("@/lib/demo/config", () => ({ readDemoConfig: mocks.demo }));
 
+vi.mock("@/components/onboarding/QuickCreateProjectCard", () => ({
+  QuickCreateProjectCard: (props: unknown) => mocks.quickCreate(props),
+}));
 vi.mock("@/components/onboarding/OnboardingWizard", () => ({
   OnboardingWizard: (props: unknown) => mocks.wizard(props),
 }));
@@ -96,6 +100,7 @@ vi.mock("@/lib/providers/crypto", () => ({
   decryptProviderCredentials: () => ({ login: "sc-domain:example.com" }),
 }));
 vi.mock("@/lib/queries/_auth", () => ({
+  getQuerySession: vi.fn().mockResolvedValue(null),
   requireReadableProject: mocks.requireReadableProject,
 }));
 vi.mock("@/lib/queries/cost-calculator", () => ({
@@ -229,11 +234,11 @@ describe("OnboardingPage", () => {
     async (isAdmin) => {
       mocks.getInstanceAdminSession.mockResolvedValue(isAdmin ? { user: { id: "user_1" } } : null);
       render(await OnboardingPage({ searchParams: Promise.resolve({ new: "1" }) }));
-      const props = mocks.wizard.mock.calls[0][0] as {
-        actions: { installSampleDataAction?: unknown };
+      const props = mocks.quickCreate.mock.calls[0][0] as {
+        installSampleDataAction?: unknown;
       };
-      if (isAdmin) expect(props.actions.installSampleDataAction).toBeTypeOf("function");
-      else expect(props.actions.installSampleDataAction).toBeUndefined();
+      if (isAdmin) expect(props.installSampleDataAction).toBeTypeOf("function");
+      else expect(props.installSampleDataAction).toBeUndefined();
     },
   );
   beforeEach(() => {
@@ -266,25 +271,22 @@ describe("OnboardingPage", () => {
         { publicId: "prj_draft", onboardingCompletedAt: null },
         { publicId: "prj_default", onboardingCompletedAt: null, isDefault: true },
       ],
-      "/app/prj_default/dashboard",
+      "/app/projects",
     ],
     [
       [
         { publicId: "prj_draft", onboardingCompletedAt: null },
         { publicId: "prj_ready", onboardingCompletedAt: new Date() },
       ],
-      "/app/prj_ready/dashboard",
+      "/app/projects",
     ],
-    [[{ publicId: "prj_draft", onboardingCompletedAt: null }], "/app/prj_draft/dashboard"],
-  ])(
-    "links back to an accessible project without the onboarding entry redirect",
-    async (workspaces, href) => {
-      mocks.listWorkspaces.mockResolvedValue(workspaces);
-      render(await OnboardingPage({ searchParams: Promise.resolve({ new: "1" }) }));
-      expect(screen.getByRole("link", { name: "Back to projects" })).toHaveAttribute("href", href);
-      expect(mocks.completeProjectOnboarding).not.toHaveBeenCalled();
-    },
-  );
+    [[{ publicId: "prj_draft", onboardingCompletedAt: null }], "/app/projects"],
+  ])("links back to /app/projects when workspaces exist", async (workspaces, href) => {
+    mocks.listWorkspaces.mockResolvedValue(workspaces);
+    render(await OnboardingPage({ searchParams: Promise.resolve({ new: "1" }) }));
+    expect(screen.getByRole("link", { name: "Back to projects" })).toHaveAttribute("href", href);
+    expect(mocks.completeProjectOnboarding).not.toHaveBeenCalled();
+  });
 
   it("omits project navigation when there is no project to return to", async () => {
     mocks.listWorkspaces.mockResolvedValue([]);
@@ -392,7 +394,7 @@ describe("OnboardingPage", () => {
     expect(mocks.requireReadableProject).toHaveBeenCalledWith("prj_1");
   });
 
-  it("starts at step 1 for a fresh project even when the actor already has one", async () => {
+  it("starts with 1-step QuickCreateProjectCard even when the actor already has a project", async () => {
     const page = await OnboardingPage({
       searchParams: Promise.resolve({ new: "1" }),
     });
@@ -400,17 +402,15 @@ describe("OnboardingPage", () => {
 
     expect(redirect).not.toHaveBeenCalled();
     expect(mocks.requireReadableProject).not.toHaveBeenCalled();
-    expect(mocks.wizard).toHaveBeenCalledWith(
+    expect(mocks.quickCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        initialFlowState: expect.objectContaining({ locations: ["US"] }),
-        initialProject: null,
-        initialStep: 1,
+        existingProjectCount: 1,
       }),
     );
     expect(mocks.getOnboardingProjectMarketKeys).not.toHaveBeenCalled();
   });
 
-  it("starts a fresh flow and passes the first website through with only the safety cap", async () => {
+  it("starts a fresh 1-step flow and passes the first website through with only the safety cap", async () => {
     const firstWebsite = `not valid & still raw ${"x".repeat(2_100)}`;
     const page = await OnboardingPage({
       searchParams: Promise.resolve({ website: [firstWebsite, "ignored.example"] }),
@@ -418,15 +418,14 @@ describe("OnboardingPage", () => {
     render(page);
 
     expect(mocks.requireReadableProject).not.toHaveBeenCalled();
-    expect(mocks.wizard).toHaveBeenCalledWith(
+    expect(mocks.quickCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        initialProject: null,
         initialWebsite: firstWebsite.slice(0, 2_048),
       }),
     );
   });
 
-  it("stays on create-project when the first workspace has no domain yet", async () => {
+  it("renders QuickCreateProjectCard on /onboarding without step even when an existing project has no domain", async () => {
     mocks.requireReadableProject.mockResolvedValue({
       actor: { id: "owner" },
       project: { ...project, domain: null },
@@ -439,12 +438,7 @@ describe("OnboardingPage", () => {
     render(page);
 
     expect(redirect).not.toHaveBeenCalled();
-    expect(mocks.wizard).toHaveBeenCalledWith(
-      expect.objectContaining({
-        initialProject: expect.objectContaining({ domain: null }),
-        initialStep: 1,
-      }),
-    );
+    expect(mocks.quickCreate).toHaveBeenCalledOnce();
   });
 
   it("sends a domain-less project back to create-project from later steps", async () => {

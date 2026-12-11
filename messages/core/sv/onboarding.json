@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Du slutförde Google-inloggningen medan du var inloggad på ett annat bisibility-konto. Logga in igen på kontot som startade anslutningen och försök sedan igen.",
+        "credentialsDecrypt": "Google-inloggningen fungerade, men vi kunde inte slutföra den sparade anslutningen. Ta bort appens åtkomst i ditt Google-konto och anslut igen.",
+        "denied": "Google rapporterade att anslutningen avvisades.",
+        "generic": "Google-anslutningen slutfördes inte. Försök igen med kontot som äger egendomen.",
+        "noRefreshToken": "Google returnerade ingen refresh-token. Ta bort appens åtkomst och anslut igen.",
+        "stateExpired": "Inloggningsflödet har gått ut eller startades om. Försök igen en gång, i en enda flik.",
+        "storeFailed": "Google-inloggningen fungerade, men vår server kunde inte slutföra anslutningen. Felet är vårt - försök igen och kontakta oss om det upprepas."
+      },
+      "searchConsoleSync": "Search Console-synkningen slutfördes inte. Observerade data kan dröja en stund. Du kan försöka igen under Leverantörer."
+    },
+    "firstCheck": {
+      "back": "Tillbaka",
+      "connect": "Anslut",
+      "completion": {
+        "manual": "Nu är {keywords, plural, one {# sökord klart} other {# sökord klara}}. Inget körs - och inget kostar - förrän du säger till: kör {objectPronoun} när som helst från <tracker>Rank Tracker</tracker>, eller byt till ett schema i <schedules>Scheman</schedules> för spårning utan manuellt arbete.",
+        "paused": "Nu är {keywords, plural, one {# sökord pausat} other {# sökord pausade}}. Inga schemalagda kontroller körs förrän du återupptar spårningen i <schedules>”Scheman”</schedules>. Du kan fortfarande kontrollera {objectPronoun} manuellt i <tracker>Rank Tracker</tracker>.",
+        "scheduled": "Nu körs {keywords, plural, one {# sökord} other {# sökord}} automatiskt enligt schemat {frequency}{nextRun, select, none {} other { - nästa körning {nextRun}}}. Eller kör {objectPronoun} när som helst från <tracker>Rank Tracker</tracker>.",
+        "it": "det",
+        "them": "dem"
+      },
+      "dataSource": "Datakälla",
+      "device": {
+        "desktop": "Dator",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Dina första resultat är klara.",
+        "manual": "Allt är klart. Kör din första kontroll när du vill - inget körs förrän du startar den.",
+        "noKeywords": "Inga sökord har lagts till än. Gå tillbaka för att lägga till sökord, eller öppna appen och lägg till dem senare.",
+        "noProvider": "Dina sökord är klara. Välj en datakälla när du är redo att köra kontroller.",
+        "paused": "Allt är klart. Kontrollerna är pausade tills du återupptar schemat.",
+        "scheduled": "Ditt schema är inställt på {frequency}. Du kan också köra en exempelkontroll nu."
+      },
+      "errors": {
+        "complete": "Onboardingen kunde inte slutföras. Försök igen.",
+        "keyword": "Exempelsökordet kunde inte laddas. Försök igen.",
+        "preview": "Exempelkontrollen kunde inte startas. Försök igen.",
+        "previewUnavailable": "Förhandsvisningen av första kontrollen är inte tillgänglig i den här versionen.",
+        "retryKeyword": "Försök ladda sökordet igen",
+        "sampleProject": "Exempelprojekt kör inga riktiga kontroller.",
+        "selectKeyword": "Välj ett sökord för exempelkontrollerna.",
+        "statusUnavailable": "Kunde inte uppdatera kontrollstatusen. Försöker igen automatiskt. Du kan öppna appen medan den slutförs.",
+        "timezone": "Tidszonen kunde inte sparas. Försök igen.",
+        "unavailableKeyword": "Det här sökordet är inte längre tillgängligt. Gå tillbaka och välj ett sökord.",
+        "waitingForProvider": "Välj en datakälla innan du kör kontroller."
+      },
+      "footer": {
+        "hint": "Valfritt: kontrollera 1 sökord nu. Ditt schema ändras inte.",
+        "openApp": "Öppna appen",
+        "queued": "I kö",
+        "run": "Kör kontroll",
+        "running": "{count, plural, one {Kör # exempelkontroll} other {Kör # exempelkontroller}}",
+        "viewDashboard": "Visa dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Anpassad cron",
+        "daily": "Dagligen",
+        "manual": "Manuell",
+        "monthly": "Månadsvis",
+        "paused": "Pausad",
+        "weekly": "Veckovis"
+      },
+      "matrix": "1 sökord · {markets, plural, one {# marknad} other {# marknader}} · {devices} · {checks, plural, one {# kontroll} other {# kontroller}}",
+      "notConnected": "Inte ansluten",
+      "queue": {
+        "completed": "{checks, plural, one {Exempelkontrollen är klar.} other {Exempelkontrollerna är klara.}} Lägg till sökord i ett schema för automatiska kontroller.",
+        "completedWithFailures": "{checks, plural, one {Exempelkontrollen slutfördes med ett problem.} other {Exempelkontrollerna slutfördes med ett problem.}} Du kan försöka igen med {checks, plural, one {den misslyckade kontrollen} other {de misslyckade kontrollerna}} nedan.",
+        "initial": "{checks, plural, one {# kontroll körs en gång nu så att du ser att den fungerar.} other {# kontroller körs en gång nu så att du ser att de fungerar.}} Inget annat körs automatiskt.",
+        "manual": "Kontroller körs bara när du startar dem.",
+        "queued": "Exempelkontrollerna står i kö. Du kan öppna dashboarden medan workern startar dem.",
+        "running": "Exempelkontrollerna körs. Du kan öppna dashboarden medan de slutförs.",
+        "sample": "Exempelprojekt behåller sin syntetiska rankningshistorik."
+      },
+      "results": {
+        "checking": "Kontrollerar...",
+        "completed": "{completed, number} av {total, number} {total, plural, one {kontroll} other {kontroller}} · ${cost, number, ::.0000} registrerad kostnad",
+        "completedUnavailable": "{completed, number} av {total, number} {total, plural, one {kontroll} other {kontroller}} · Registrerad kostnad inte tillgänglig",
+        "completedWithOutcomes": "{completed, number} av {total, number} {total, plural, one {kontroll} other {kontroller}} har slutförts. Granska statusen för de återstående resultaten.",
+        "device": "{device}",
+        "failed": "{failed, plural, =1 {Exempelkontrollen misslyckades. Försök igen nedan.} other {# av {total, number} kontroller misslyckades. Lyckade resultat behålls.}}",
+        "failure": {
+          "budgetExhausted": "Månadsbudgeten för rankningskontroller är nådd.",
+          "blocked": "Den här kontrollen är blockerad.",
+          "cancelled": "Den här kontrollen avbröts.",
+          "client": "Exempelkontrollen kunde inte startas. Försök igen.",
+          "deferred": "Den här kontrollen sköts upp.",
+          "failed": "Vi kunde inte köra den här kontrollen. Försök igen om en stund.",
+          "noProvider": "Välj en datakälla innan du kör kontroller.",
+          "projectReadOnly": "Det här projektet är skrivskyddat just nu.",
+          "rateLimited": "Leverantörens hastighetsbegränsning har nåtts. Försök igen om en stund.",
+          "sampleProject": "Exempelprojekt kör inga riktiga kontroller.",
+          "sendUnconfirmed": "Vi kunde inte bekräfta att den här kontrollen skickades, så den kördes inte igen. Kör den igen om du behöver den.",
+          "skipped": "Den här kontrollen hoppades över.",
+          "unexpected": "Kontrollen misslyckades hos oss. Försök igen om en stund.",
+          "measurementPolicy": "Konfigurera mätpolicyn innan du kör nya kontroller."
+        },
+        "live": "Live-kontroller ger vanligtvis resultat inom en minut.",
+        "notChecked": "Inte kontrollerad än",
+        "notRanked": "Inte i topp {depth, number}",
+        "queued": "I kö",
+        "queuedNote": "Kontroller i kö startar när workern hämtar körningen.",
+        "retry": "Kör om misslyckade",
+        "retryNote": "Kör en exempelkontroll för de återstående målen när du är redo.",
+        "coverageUnknown": "Täckning okänd"
+      },
+      "review": {
+        "dataSourceWaiting": "Kontrollerna startar så snart en leverantör är ansluten.",
+        "bothDevices": "båda enheterna",
+        "devices": "{count, plural, one {# enhet} other {# enheter}}",
+        "manual": "Manuell - kontroller körs när du startar dem",
+        "paused": "Pausad - inga kontroller är schemalagda",
+        "projectTimezone": "Projektets tidszon",
+        "schedule": "Schema",
+        "searchTimezone": "Stad eller region",
+        "tracking": "Spårning",
+        "trackingSummary": "{keywords, plural, one {# sökord} other {# sökord}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Första kontrollen",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Inte du?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Räknar även docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} och alla andra underdomäner.",
+        "title": "Alla underdomäner"
+      },
+      "rootAndWww": {
+        "description": "Räknar {domains} över HTTP och HTTPS. Andra underdomäner hålls separata.",
+        "title": "Primär domän + www"
+      },
+      "urlPrefix": {
+        "description": "Räknar bara sidor under en specifik sökväg, till exempel {example}.",
+        "title": "Endast URL-prefix"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Uppskatta leverantörskostnad",
+      "monthlyLine": "{schedule, select, manual {Manuella kontroller för topp {depth, number}} paused {Kontroller pausade för topp {depth, number}} custom {exkluderar anpassat cron-schema för topp {depth, number}} other {≈ {pages, plural, one {# resultatsida/månad} other {# resultatsidor/månad}} för topp {depth, number}}}",
+      "perRun": "Upp till {pages, plural, one {# resultatsida} other {# resultatsidor}} per körning · {markets, plural, one {# marknad} other {# marknader}}"
+    },
+    "keywords": {
+      "approachingLimit": "närmar sig gränsen på 500 sökord per import",
+      "description": "Klistra in sökord eller importera förslag från de datakällor du har anslutit.",
+      "empty": "Lägg till minst ett sökord.",
+      "import": {
+        "added": "{count, plural, one {# sökfråga tillagd} other {# sökfrågor tillagda}}",
+        "choose": "Välj sökfrågor",
+        "drawer": {
+          "add": "Lägg till {count, plural, one {# sökord} other {# sökord}}",
+          "cancel": "Avbryt",
+          "clear": "Rensa",
+          "clicks": "Klick",
+          "description": "Rensade sökfrågor från Search Console. Välj de du vill spåra.",
+          "filterAria": "Filtrera förslag",
+          "filterPlaceholder": "Filtrera sökfrågor",
+          "hidden": "{count, plural, one {# sökfråga av låg kvalitet är dold.} other {# sökfrågor av låg kvalitet är dolda.}}",
+          "hide": "Dölj",
+          "impressions": "Visn.",
+          "inDraft": "I utkast",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# sökord} other {# sökord}} = +{checks, plural, one {# kontroll} other {# kontroller}}/mån",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# sökord} other {# sökord}} = +{checks, plural, one {# kontroll} other {# kontroller}}/mån ~ < {minimum, number, ::currency/USD}/mån",
+          "monthlyChecksCost": "+{count, plural, one {# sökord} other {# sökord}} = +{checks, plural, one {# kontroll} other {# kontroller}}/mån ~ {cost, number, ::currency/USD}/mån",
+          "query": "Sökfråga",
+          "selected": "{count, plural, one {# vald} other {# valda}}",
+          "selectionCount": "+{count, plural, one {# sökord} other {# sökord}}",
+          "selectAll": "Välj alla",
+          "show": "Visa ändå",
+          "title": "Importera från Search Console",
+          "top": "Topp {count, number} efter klick",
+          "tracked": "Spåras",
+          "use": "Använd {count, plural, one {# sökord} other {# sökord}}"
+        },
+        "empty": "Inga sökfrågor har registrerats än. För nya egendomar i Search Console kan det ta några dagar innan sökfrågorna visas.",
+        "expiredAuthorization": "Google-auktoriseringen har gått ut.",
+        "import": "Importera de vanligaste sökfrågorna från Search Console",
+        "importing": "Importerar de vanligaste sökfrågorna...",
+        "loadError": "Sökfrågorna kunde inte laddas. Försök igen.",
+        "noSource": "Ingen analyskälla är ansluten.",
+        "rateLimited": "Search Console är upptagen. Försök igen om en stund.",
+        "reconnect": "Anslut ditt Google-konto igen"
+      },
+      "limit": "Lägg till upp till {maximum, plural, one {# sökord} other {# sökord}} per import.",
+      "marketRequired": "Lägg till minst en marknad för att fortsätta.",
+      "ranked": {
+        "added": "{count, plural, one {# sökord tillagt} other {# sökord tillagda}}",
+        "add": "Lägg till {count, plural, one {# sökord} other {# sökord}}",
+        "alreadyTracked": "Spåras redan",
+        "aboutPage": "(ca {cost, number, ::currency/USD}/sida)",
+        "budgetExhausted": "Månadsbudgeten för rankningskontroller är nådd.",
+        "cancel": "Avbryt",
+        "choose": "Välj sökord",
+        "clear": "Rensa",
+        "connection": "Anslutning",
+        "connectionLabel": "DataForSEO-anslutning",
+        "description": "Använder ditt DataForSEO-konto. Cachade resultat kan öppnas gratis tills de går ut.",
+        "drawerDescription": "Sökord som din webbplats redan rankas på, sorterade efter uppskattad trafik.",
+        "drawerTitle": "Importera från DataForSEO",
+        "estimatedTraffic": "Uppsk. trafik",
+        "import": "Importera från DataForSEO",
+        "importFor": "Importera sökord som {domain} rankas på",
+        "inDraft": "I utkast",
+        "keyword": "Sökord",
+        "load": "Ladda nästa 100",
+        "lookupFailed": "Uppslagning av rankade sökord misslyckades. Försök igen.",
+        "needsReauth": "DataForSEO-auktoriseringen har gått ut.",
+        "noDomain": "Lägg till en giltig projektdomän innan du slår upp rankade sökord.",
+        "noSource": "Ingen giltig DataForSEO-anslutning är tillgänglig.",
+        "position": "Position",
+        "rateLimited": "Leverantörens hastighetsbegränsning har nåtts. Försök igen om en stund.",
+        "raiseBudget": "Höj budgeten",
+        "reconnect": "Anslut DataForSEO igen",
+        "remaining": "{selected, number} av {available, number} valda",
+        "select": "Välj {keyword}",
+        "selectAll": "Välj alla",
+        "selectKeyword": "Välj sökord",
+        "spent": "Kostnad för den här sessionen: {cost, number, ::currency/USD}{cached, select, yes {. Sida {page, number} cachad.} other {}}",
+        "table": "Förslag på rankade sökord",
+        "top": "Topp 3 efter trafik",
+        "tracked": "Spåras redan",
+        "unsupportedLocation": "Uppslagning av rankade sökord är inte tillgänglig för den här platsen på DataForSEO.",
+        "use": "Använd {count, plural, one {# sökord} other {# sökord}}",
+        "variants": "+{count, plural, one {# variant} other {# varianter}}",
+        "volume": "Volym"
+      },
+      "placeholder": "Ett sökord per rad",
+      "saveError": "Sökorden kunde inte sparas. Försök igen.",
+      "summary": "{keywords, plural, one {# unikt sökord} other {# unika sökord}}{duplicates, plural, =0 {} one { · # dubblettrad ignorerad} other { · # dubblettrader ignorerade}}",
+      "tooLong": "{count, plural, one {# rad överskrider} other {# rader överskrider}} sökordsgränsen på {maximum, plural, one {# tecken} other {# tecken}}.",
+      "skip": "Hoppa över sökord och öppna första kontrollen",
+      "skipLabel": "Hoppa över tills vidare",
+      "title": "Sökord",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Logga ut",
+    "navigation": {
+      "back": "Tillbaka",
+      "continue": "Fortsätt",
+      "savingKeywords": "Sparar sökord...",
+      "viewDashboard": "Visa dashboard"
+    },
+    "metadata": {
+      "description": "Konfigurera ett bisibility-projekt.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Lägg till marknad",
+      "another": "En marknad till",
+      "drawer": {
+        "active": "{market} är redan aktiv.",
+        "allLanguages": "Alla språk",
+        "archived": "{market} har arkiverats. Återställ den under Marknader innan du använder den.",
+        "cancel": "Avbryt",
+        "country": "Land",
+        "create": "Skapa marknad",
+        "createFailed": "Marknaden kunde inte skapas.",
+        "customName": "Eget namn (valfritt)",
+        "description": "En plats och ett språk som du spårar tillsammans.",
+        "language": "Språk",
+        "location": "Plats",
+        "locationHint": "Hela landet är valt som standard. Sök om du vill spåra en stad eller region istället.",
+        "marketDefinition": "Marknadsdefinition",
+        "marketName": "Marknadsnamn",
+        "newMarket": "Ny marknad",
+        "newSchedule": "Nytt schema",
+        "noLocationResults": "Ingen matchande region eller stad. Prova ett annat namn eller välj hela landet.",
+        "searchAllLanguages": "Sök i alla språk",
+        "searchLocations": "Sök regioner och städer",
+        "searchingLocations": "Söker regioner och städer...",
+        "suggested": "Föreslagna",
+        "backToMarket": "Tillbaka till marknaden"
+      },
+      "errors": {
+        "createProjectFirst": "Skapa projektet innan du lägger till marknader."
+      },
+      "maximum": "Maximalt {count, plural, one {# marknad vald} other {# marknader valda}}.",
+      "remove": "Ta bort {market} / {language}",
+      "title": "Marknader"
+    },
+    "page": {
+      "description": "Några snabba steg för att börja spåra din webbplats.",
+      "title": "Konfigurera ditt projekt",
+      "backToProjects": "Tillbaka till projekten"
+    },
+    "projectOptions": {
+      "importError": "Projektimporten kunde inte öppnas.",
+      "openingImport": "Öppnar import...",
+      "restoreProject": "Återställ projekt",
+      "restoreProjectTooltip": "Importera ett projektpaket från en annan bisibility-instans. Vi skapar ett lokalt projekt och återställer dess data. Leverantörens autentiseringsuppgifter och API-nycklar ingår inte.",
+      "sampleProject": "Ladda exempelprojekt",
+      "sampleHelp": "Laddar ett tillfälligt exempelprojekt och hoppar över resten av konfigurationen.",
+      "moreOptions": "Mer"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "affiliatelänk",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Stöder även sökordsanalys och svårighetsgrad.",
+          "costCaption": "Betala per kontroll - från ca 0,004 USD upp till ca 0,008 USD",
+          "costDetail": "Debiteras i USD utifrån inställt kontrolldjup: från cirka 0,004 USD upp till 0,008 USD för topp 10 och från cirka 0,022 USD upp till 0,044 USD för topp 100. Priset varierar eftersom resultatet läses av en gång till om det verkar ha ändrats. Ett projekt kan stänga av återställda resultat i inställningarna för att få en sida per kontroll. Nya konton får 1 USD i testkrediter. Påfyllningar börjar på 50 USD och är ingen månadsavgift.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Hämta API-uppgifter",
+        "group": "SERP-leverantör",
+        "label": "Välj din leverantör",
+        "notice": "Anslutningar sparas per leverantör - att byta kopplar inte ned någon anslutning.",
+        "serpapi": {
+          "capability": "Endast rankningskontroller.",
+          "costCaption": "Planbaserad - månadsvis sökkvot, 250 sökningar/mån gratis",
+          "costDetail": "Planerna innehåller månatliga sökningar; gratisplanen har 250. En topp-N-kontroll använder högst en sökning per 10 resultat, ofta färre när en träff hittas tidigt.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Ansluten",
+          "dirty": "Osparade ändringar",
+          "failed": "Testet misslyckades",
+          "idle": "Inte ansluten",
+          "tested": "Verifierad"
+        },
+        "tooltip": "Live-rankningar kommer från en dataleverantör som stöds. Välj hur den ska användas under Leverantörer. Du kan lägga till sökord först och välja en källa senare."
+      },
+      "credentials": {
+        "connected": "{provider} ansluten",
+        "fields": {
+          "apiKey": "API-nyckel",
+          "apiLogin": "API-användarnamn",
+          "apiPassword": "API-lösenord",
+          "apiPasswordDescription": "Använd ditt API-lösenord, inte lösenordet till ditt konto.",
+          "apiPasswordPlaceholder": "API-lösenord",
+          "apiKeyPlaceholder": "Din privata API-nyckel",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Sparad och krypterad. Lämna tomt för att behålla det aktuella värdet, eller ange ett nytt för att ersätta det.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Lämna uppgifterna tomma för att behålla den lagrade anslutningen.",
+        "save": "Spara anslutning",
+        "saveHint": "Testa uppgifterna och spara.",
+        "test": "Testa anslutning",
+        "failed": "Anslutningstestet misslyckades. Kontrollera uppgifterna och försök igen.",
+        "title": "API-uppgifter",
+        "verified": "{provider} verifierad"
+      },
+      "errors": {
+        "costPrecision": "Använd högst 4 decimaler.",
+        "credentialTooLong": "Uppgifterna måste vara {maximum, plural, one {# tecken} other {# tecken}} eller färre.",
+        "loginRequired": "Ange din API-inloggning.",
+        "save": "Leverantörsanslutningen kunde inte sparas. Försök igen.",
+        "saveBeforeContinue": "Spara en leverantör innan du fortsätter.",
+        "secretRequired": "Ange ditt API-lösenord.",
+        "test": "Leverantörsanslutningen kunde inte testas. Försök igen.",
+        "testBeforeConnect": "Testa {provider} innan du ansluter den."
+      },
+      "modal": {
+        "cancel": "Avbryt",
+        "save": "Spara anslutning",
+        "title": "Anslut en leverantör"
+      },
+      "searchConsole": {
+        "label": "Search Console · Valfritt",
+        "tooltip": "Search Console visar sökfrågorna din webbplats redan rankas på. Gratis import av sökordsförslag; den kan inte kontrollera rankningar."
+      },
+      "title": "Rankningsdata",
+      "skip": "Hoppa över leverantörsanslutning och lägg till sökord som pausade",
+      "skipLabel": "Hoppa över tills vidare",
+      "video": {
+        "dataforseo": {
+          "description": "Skapa ett konto, hitta dina API-uppgifter och verifiera kontot.",
+          "title": "Konfigurera DataForSEO-konto"
+        },
+        "serpapi": {
+          "description": "Skapa ett konto och hitta din API-nyckel.",
+          "title": "Konfigurera SerpApi-konto"
+        },
+        "watch": "Se konfigurationsguiden"
+      },
+      "description": "Välj leverantör för dina rankningskontroller. Du kan ändra det senare under ”Leverantörer”."
+    },
+    "residency": {
+      "message": "Dina data lagras och bearbetas i {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Byt egendom",
+        "connect": "Anslut",
+        "connecting": "Ansluter...",
+        "loading": "Laddar egendomar...",
+        "otherAccount": "Använd ett annat konto",
+        "select": "Välj property",
+        "useSelected": "Använd vald property"
+      },
+      "description": "Gratis - importera riktiga sökfrågor, klick och visningar. Ingen API-nyckel behövs.",
+      "drawer": {
+        "description": "Välj en property som returnerats av ditt anslutna Google-konto.",
+        "noProperties": "Det här kontot har inga verifierade Search Console-properties. Verifiera en eller anslut ett annat Google-konto.",
+        "property": "Search Console-property",
+        "title": "Välj en Search Console-egendom"
+      },
+      "errors": {
+        "connectionFailed": "Search Console-anslutningen misslyckades.",
+        "propertiesLoad": "Properties kunde inte laddas. Försök igen eller anslut kontot igen.",
+        "reconnect": "Anslut Google-kontot igen för att byta property.",
+        "selectionUnavailable": "Val av egendom är inte tillgängligt."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "för hur du skapar dem.",
+        "before": "Search Console OAuth är inte konfigurerat på den här instansen. Ange",
+        "guide": "konfigurationsguiden",
+        "guideBefore": "Se",
+        "message": "Search Console OAuth är inte konfigurerat på den här instansen. Ange <clientId>GOOGLE_CLIENT_ID</clientId> och <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Läs i <guide>konfigurationsguiden</guide> hur du skapar dem."
+      },
+      "status": {
+        "connected": "Ansluten",
+        "ready": "Redo att anslutas"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Kör den och öppna din dashboard",
+        "title": "Första kontrollen"
+      },
+      "keywords": {
+        "description": "Sökord och standardinställningar för spårning",
+        "title": "Sökord"
+      },
+      "provider": {
+        "description": "Rankningskontroller och sökinsikter",
+        "title": "Rankningsdata"
+      },
+      "website": {
+        "description": "Namn och domän",
+        "title": "Webbplats"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Verifiera domän",
+        "description": "Valfritt - lås upp din kostnadsfria kontroll"
+      }
+    },
+    "stepper": {
+      "completed": "Steget {title} är slutfört",
+      "steps": "Onboarding-steg",
+      "progress": "Onboarding-förlopp",
+      "stepCount": "Steg {currentStep, number} av {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Konfiguration",
+      "watchProviderSetup": "Se leverantörskonfigurationen",
+      "watchSetup": "Se konfigurationsvideon"
+    },
+    "tracking": {
+      "bothDevices": "Dator, Mobil",
+      "depth": "SERP-djup",
+      "depthHelp": "Kontrollerar de första {depth, number} resultaten. Lägre rankningar rapporteras som ej hittade och utlöser inga bevakningar. {visibilityDepth, plural, =0 {} other {Välj topp # eller djupare för att uppdatera synligheten.}}",
+      "depthOption": "Topp {depth, number}",
+      "description": "Gäller dessa sökord. Du kan ändra varje sökord senare.",
+      "devices": "Enheter",
+      "frequency": "Frekvens",
+      "moreChecks": "Fler platser eller enheter ger fler leverantörskontroller.",
+      "title": "Standardinställningar för spårning",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Kontrollerar webbplatsen...",
+      "description": "Ange den webbplats du vill spåra.",
+      "errors": {
+        "projectLimit": "Det här kontot är begränsat till {limit, plural, one {# projekt} other {# projekt}}. Ta bort ett projekt innan du skapar ett annat.",
+        "invalid": "Ange en webbplats som example.com.",
+        "required": "Ange din webbplats.",
+        "tooLong": "Ange en kortare URL för webbplatsen.",
+        "updateUnavailable": "Webbplatsändringar är inte tillgängliga. Försök igen."
+      },
+      "label": "Din webbplats",
+      "matchingHint": "www och alla underdomäner på din domän räknas som dina - matchningen är fast idag, kontroll per omfattning är planerad.",
+      "placeholder": "https://example.com",
+      "projectName": "Projektnamn: {name}",
+      "projectNameFallback": "Vi använder webbplatsen som projektnamn.",
+      "saving": "Sparar projekt...",
+      "trackingStarted": "Spårar {domain} sedan {date}",
+      "trackingStartedDescription": "Den här webbplatsen har rankningskontroller. Skapa ett nytt projekt för att spåra en annan webbplats.",
+      "title": "Webbplats",
+      "freeCheckHint": "Bekräfta domänägarskap i nästa steg för att låsa upp 1 kostnadsfri kontroll för upp till 25 sökord (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Verifiera domänägarskap",
+      "optionalBadge": "Valfritt",
+      "description": "Bekräfta att du äger webbplatsen för att låsa upp 1 kostnadsfri rankningskontroll för upp till 25 sökord (0 USD, sida 1). Du kan även verifiera senare i projektinställningarna.",
+      "verifiedBanner": "Domän verifierad - din kostnadsfria kontroll av upp till 25 sökord (0 USD) är upplåst. Fortsätt för att lägga till sökord.",
+      "gscTitle": "Snabbast: Google Search Console",
+      "gscDescription": "1-klicksverifiering när ditt Google-konto redan äger egendomen, plus toppförslag i nästa steg.",
+      "dnsTitle": "Eller verifiera med en DNS TXT-post",
+      "dnsDescription": "Lägg till en TXT-post hos din DNS-leverantör och kontrollera verifieringen här.",
+      "haveOwnKey": "Har du en egen SERP API-nyckel?",
+      "connectOwnKey": "Anslut API-nyckel",
+      "skipForNow": "Hoppa över nu",
+      "backToVerifyPrompt": "Vill du hellre köra din kostnadsfria kontroll av upp till 25 sökord (0 USD) först?",
+      "backToVerify": "Verifiera domän i stället",
+      "freeCheckBadge": "1 kostnadsfri kontroll · upp till 25 sökord · 0 USD",
+      "gscBadge": "Snabbast",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Skapa projekt",
+      "description": "Ange webbplatsens URL — allt annat kan du konfigurera senare i appen.",
+      "submit": "Skapa projekt",
+      "freeCheckNote": "När du har skapat projektet, verifiera din domän under Kom igång för att låsa upp 1 kostnadsfri kontroll av upp till 25 sökord (0 USD)."
+    }
+  }
+}

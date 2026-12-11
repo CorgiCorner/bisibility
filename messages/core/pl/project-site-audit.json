@@ -1,11 +1,11 @@
 {
   "projectSiteAudit": {
-    "heading": "Audyt witryny",
+    "heading": "Site Audit",
     "description": "Sprawdź HTTP, metadane, nagłówki, indeksowalność, linki i tekst alternatywny obrazów dla {domain}.",
     "budgetEmpty": "W tej chwili nie ma stron dostępnych do audytu.",
     "maxAction": "Maks.",
     "pageLimit": "Strony do sprawdzenia",
-    "pageLimitError": "Teraz możesz sprawdzić do {limit, number} stron w jednym audycie.",
+    "pageLimitError": "Teraz możesz sprawdzić do {limit, plural, one {# strony} few {# stron} many {# stron} other {# strony}} w jednym audycie.",
     "run": "Uruchom audyt",
     "running": "Skanowanie witryny",
     "cost": "Do 15 sekund · Bez kredytów dostawcy · Wyniki wykorzystywane ponownie zgodnie z ustawieniami pamięci podręcznej projektu",
@@ -17,13 +17,13 @@
     "saved": "Zapisano {time}{stored}",
     "stored": " · Zapisany wynik",
     "emptyTitle": "Znajdź problemy techniczne witryny",
-    "emptyDescription": "Uruchom ograniczone skanowanie domeny projektu. Każdy audyt jest zapisywany, aby zespół i agenci mogli później przejrzeć problemy z adresami URL.",
+    "emptyDescription": "Uruchom ograniczone skanowanie domeny projektu. Każdy audyt jest zapisywany, abyś Ty i Twoi agenci mogli później przejrzeć problemy z adresami URL.",
     "bullets": {
       "0": "Status HTTP, tytuł i opis meta",
       "1": "Struktura nagłówków, dyrektywy robots i tekst alt",
       "2": "Linki wewnętrzne i historia skanowania"
     },
-    "summary": "Pobrano {pages, number} stron · {errors, number} błędów · {warnings, number} ostrzeżeń · {indexable, number} z potwierdzoną indeksowalnością",
+    "summary": "Pobrano {pages, plural, one {# stronę} few {# strony} many {# stron} other {# strony}} · {errors, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}} · {warnings, plural, one {# ostrzeżenie} few {# ostrzeżenia} many {# ostrzeżeń} other {# ostrzeżenia}} · {indexable, number} z potwierdzoną indeksowalnością",
     "partial": "Niepełny audyt: osiągnięto {reason}. Wyniki dotyczą tylko pobranych stron.",
     "stopReasons": {
       "finished": "zakończono",
@@ -43,9 +43,9 @@
     "skipped": "Pominięto",
     "yes": "Tak",
     "no": "Nie",
-    "internal": "{count, number} wewnętrznych",
-    "external": "{count, number} zewnętrznych",
-    "images": "{count, number} obrazów",
+    "internal": "{count, plural, one {# wewnętrzny} few {# wewnętrzne} many {# wewnętrznych} other {# wewnętrznego}}",
+    "external": "{count, plural, one {# zewnętrzny} few {# zewnętrzne} many {# zewnętrznych} other {# zewnętrznego}}",
+    "images": "{count, plural, one {# obraz} few {# obrazy} many {# obrazów} other {# obrazu}}",
     "passed": "Poprawna",
     "details": "Szczegóły strony",
     "descriptionLabel": "Opis meta",
@@ -58,17 +58,17 @@
       "http_error": "HTTP {count, number}",
       "missing_title": "Brak tytułu.",
       "missing_description": "Brak opisu meta.",
-      "h1_count": "Nagłówki H1: {count, number}; oczekiwany jeden.",
-      "missing_image_alt": "Obrazy bez atrybutu alt: {count, number}.",
+      "h1_count": "{count, plural, one {# nagłówek H1} few {# nagłówki H1} many {# nagłówków H1} other {# nagłówka H1}}; oczekiwany jeden.",
+      "missing_image_alt": "{count, plural, one {# obraz} few {# obrazy} many {# obrazów} other {# obrazu}} bez atrybutu alt.",
       "noindex": "Dyrektywy robots blokują indeksowanie.",
       "non_html": "Odpowiedź nie zawiera HTML; analiza treści jest niedostępna.",
       "robots_disallowed": "Adres pominięto zgodnie z robots.txt.",
       "fetch_failed": "Nie udało się pobrać strony w granicach bezpiecznego skanowania.",
-      "broken_internal_link": "Wewnętrzne linki w próbce zwróciły błędy HTTP: {count, number}."
+      "broken_internal_link": "{count, plural, one {# wewnętrzny link w próbce zwrócił błąd HTTP} few {# wewnętrzne linki w próbce zwróciły błędy HTTP} many {# wewnętrznych linków w próbce zwróciło błędy HTTP} other {# wewnętrznego linku w próbce zwróciło błędy HTTP}}."
     },
     "errorRun": "Nie udało się ukończyć audytu. Spróbuj ponownie.",
     "errorLoad": "Nie udało się wczytać raportu.",
-    "unavailableSummary": "Pobrano {pages, number} stron · Nie pobrano {unavailable, number} · {errors, number} błędów · {warnings, number} ostrzeżeń · {indexable, number} z potwierdzoną indeksowalnością",
+    "unavailableSummary": "Pobrano {pages, plural, one {# stronę} few {# strony} many {# stron} other {# strony}} · Nie pobrano {unavailable, plural, one {#} few {#} many {#} other {#}} · {errors, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}} · {warnings, plural, one {# ostrzeżenie} few {# ostrzeżenia} many {# ostrzeżeń} other {# ostrzeżenia}} · {indexable, number} z potwierdzoną indeksowalnością",
     "partialUnavailable": "Niepełny audyt: nie udało się pobrać niektórych stron lub robots.txt. Dla niedostępnych stron nie wykonano pomiarów SEO.",
     "notAssessed": "Nie oceniono",
     "notMeasured": "Nie zmierzono",
@@ -79,8 +79,8 @@
       "dns": "Nie udało się rozwiązać publicznej nazwy hosta. Sprawdź domenę i rekordy DNS.",
       "tls": "Nie udało się zweryfikować bezpiecznego połączenia. Sprawdź certyfikat witryny.",
       "network": "Połączenie ze stroną nie powiodło się. Spróbuj ponownie później.",
-      "public_network": "Adres nie przeszedł kontroli bezpieczeństwa sieci publicznej. Sprawdź, czy domena wskazuje wyłącznie adresy publiczne.",
-      "redirect": "Przekierowanie prowadzi poza origin projektu lub do zablokowanego adresu. Sprawdź domenę projektu i cel przekierowania.",
+      "public_network": "Adres nie przeszedł kontroli bezpieczeństwa sieci publicznej. Sprawdź, czy domena wskazuje wyłącznie na adresy publiczne.",
+      "redirect": "Przekierowanie prowadzi poza domenę projektu lub do zablokowanego adresu. Sprawdź domenę projektu i cel przekierowania.",
       "redirect_limit": "Strona przekroczyła limit trzech przekierowań. Sprawdź ich łańcuch.",
       "size_limit": "Odpowiedź przekroczyła limit 512 KiB. Nie oceniono tej strony.",
       "request_limit": "Osiągnięto limit żądań przed pobraniem tej strony.",
@@ -89,7 +89,7 @@
     "savedPages": "Zapisane strony",
     "savedDetails": "Szczegóły zapisanego raportu",
     "workerCost": "Działa w tle · Bez kredytów dostawcy",
-    "runProgress": "{state} · {pages, number} z {budget, number} stron",
+    "runProgress": "{state} · {pages, number} z {budget, plural, one {# strony} few {# stron} many {# stron} other {# strony}}",
     "verifyDomain": "Zweryfikuj tę domenę, aby skanować więcej stron.",
     "cancelRun": "Anuluj audyt",
     "resumeRun": "Wznów audyt",
@@ -106,7 +106,7 @@
       "unknown": "Nieznany"
     },
     "vitals": {
-      "check": "Sprawdź podstawowe wskaźniki",
+      "check": "Sprawdź Core Web Vitals",
       "columns": {
         "cls": "CLS",
         "inp": "INP",
@@ -114,13 +114,13 @@
         "page": "Strona",
         "status": "Status"
       },
-      "connect": "Połącz PageSpeed Insights",
-      "connectBody": "Połącz PageSpeed Insights, aby zobaczyć dane terenowe stron z tego audytu.",
+      "connect": "Podłącz PageSpeed Insights",
+      "connectBody": "Podłącz PageSpeed Insights, aby zobaczyć dane od rzeczywistych użytkowników dla stron z tego audytu.",
       "desktop": "Komputer",
       "error": {
         "invalid_key": "Klucz API PageSpeed Insights został odrzucony.",
         "no_sample": "Uruchom audyt witryny, aby wybrać strony do sprawdzenia.",
-        "not_connected": "Połącz PageSpeed Insights przed sprawdzeniem.",
+        "not_connected": "Podłącz PageSpeed Insights przed sprawdzeniem.",
         "quota": "Wyczerpano limit PageSpeed Insights. Spróbuj ponownie później."
       },
       "goodHint": "Dobrze: LCP poniżej 2,5 s, INP poniżej 200 ms, CLS poniżej 0,1",
@@ -128,12 +128,12 @@
       "mobile": "Telefon",
       "noSample": "Uruchom audyt witryny, aby wybrać strony do sprawdzenia.",
       "notChecked": "Jeszcze nie sprawdzono.",
-      "passCount": "{pass, number} z {sample, number} stron spełnia próg na {strategy}",
+      "passCount": "{pass, plural, one {# z {sample, plural, one {# strony} few {# stron} many {# stron} other {# strony}} spełnia} few {# z {sample, plural, one {# strony} few {# stron} many {# stron} other {# strony}} spełniają} many {# z {sample, plural, one {# strony} few {# stron} many {# stron} other {# strony}} spełnia} other {# z {sample, plural, one {# strony} few {# stron} many {# stron} other {# strony}} spełnia}} wymagania ({strategy})",
       "seconds": "{value} s",
       "source": {
-        "field": "Dane terenowe od prawdziwych użytkowników",
-        "lab": "Szacunek laboratoryjny",
-        "origin": "Dane terenowe domeny"
+        "field": "Dane od rzeczywistych użytkowników",
+        "lab": "Oszacowanie laboratoryjne",
+        "origin": "Dane od rzeczywistych użytkowników dla całej domeny"
       },
       "status": {
         "good": "Dobrze",
@@ -141,8 +141,8 @@
         "poor": "Słabo",
         "unknown": "Nieznany"
       },
-      "strategy": "Strategia",
-      "title": "Podstawowe wskaźniki internetowe"
+      "strategy": "Urządzenie",
+      "title": "Core Web Vitals"
     },
     "findings": {
       "newAudit": "Nowy audyt",
@@ -154,12 +154,12 @@
       "openReport": "Otwórz raport",
       "noHistory": "Brak wcześniejszych audytów.",
       "pending": "Liczba problemów będzie dostępna po zakończeniu audytu.",
-      "loading": "Wczytywanie ustaleń",
+      "loading": "Wczytywanie wyników",
       "none": "Na sprawdzonych stronach nie znaleziono problemów.",
       "noCoverage": "Brak stron, które można było ocenić.",
       "noEvidence": "Brak danych o adresach dla tego problemu.",
       "affected": "Adresy ({count, number})",
-      "coverage": "Pobrano {fetched, number} · Zablokowane przez robots.txt {blocked, number} · Nie pobrano {unavailable, number}",
+      "coverage": "Pobrano {fetched, plural, one {#} few {#} many {#} other {#}} · Zablokowane przez robots.txt {blocked, plural, one {#} few {#} many {#} other {#}} · Nie pobrano {unavailable, plural, one {#} few {#} many {#} other {#}}",
       "backToPages": "Wróć do listy adresów",
       "observed": "Co znaleziono",
       "whatToCheck": "Co sprawdzić",
@@ -172,12 +172,12 @@
         "fetch_failed": "Strony, których nie udało się pobrać",
         "missing_title": "Brakujące tytuły",
         "missing_description": "Brakujące opisy meta",
-        "h1_count": "Nieoczekiwana liczba H1",
+        "h1_count": "Nieprawidłowa liczba nagłówków H1",
         "missing_image_alt": "Obrazy bez tekstu alternatywnego",
         "noindex": "Strony z noindex",
         "non_html": "Odpowiedzi inne niż HTML",
         "robots_disallowed": "Zablokowane przez robots.txt",
-        "other": "Inne ustalenia"
+        "other": "Inne wyniki"
       },
       "guidance": {
         "http_5xx": "Jeśli strona ma działać, sprawdź logi aplikacji i serwera dla tego żądania.",
@@ -188,35 +188,35 @@
         "missing_title": "Dodaj opisowy tytuł HTML strony.",
         "missing_description": "Dodaj opis meta, jeśli jest potrzebny na tej stronie.",
         "h1_count": "Sprawdź, czy główny nagłówek odpowiada treści strony.",
-        "missing_image_alt": "Dodaj opis obrazów niosących treść. Przy obrazach dekoracyjnych użyj pustego atrybutu alt.",
+        "missing_image_alt": "Dodaj tekst alternatywny do obrazów niosących treść. Przy obrazach dekoracyjnych użyj pustego atrybutu alt.",
         "noindex": "Zostaw noindex, jeśli strona ma pozostać poza wynikami wyszukiwania. W pozostałych przypadkach zmień dyrektywę robots.",
         "non_html": "Sprawdź typ treści odpowiedzi, jeśli pod tym adresem powinna być strona WWW.",
         "robots_disallowed": "Sprawdź regułę robots.txt, jeśli roboty powinny mieć dostęp do tego adresu.",
-        "other": "Sprawdź zapisane ustalenie dla tego adresu."
+        "other": "Sprawdź zapisany wynik dla tego adresu."
       }
     },
     "allowance": {
-      "available": "Do {limit, number} stron na audyt",
-      "remaining": "W tym miesiącu pozostało {count, number} stron",
-      "trialRemaining": "W okresie próbnym pozostało {count, number} stron",
+      "available": "Do {limit, plural, one {# strony} few {# stron} many {# stron} other {# strony}} na audyt",
+      "remaining": "W tym miesiącu {count, plural, one {pozostała # strona} few {pozostały # strony} many {pozostało # stron} other {pozostało # strony}}",
+      "trialRemaining": "W okresie próbnym {count, plural, one {pozostała # strona} few {pozostały # strony} many {pozostało # stron} other {pozostało # strony}}",
       "verified": "Domena zweryfikowana",
       "unverified": "Domena niezweryfikowana",
       "verify": "Zweryfikuj domenę",
       "askAdmin": "Poproś administratora projektu o weryfikację domeny.",
       "resets": "Pula odnowi się {date} UTC.",
       "trialEnds": "Okres próbny kończy się {date} UTC.",
-      "active": "Aktywne audyty: {count, number}. Poczekaj na zakończenie jednego z nich.",
+      "active": "{count, plural, one {# audyt jest aktywny} few {# audyty są aktywne} many {# audytów jest aktywnych} other {# audytu jest aktywnego}}. Poczekaj na zakończenie jednego z nich.",
       "viewActive": "Zobacz aktywne audyty",
       "loadingActive": "Ładowanie aktywnych audytów…",
       "noVisibleActive": "Brak aktywnych audytów w projektach, do których masz dostęp.",
-      "upgrade": "Plan {plan} obejmuje {pages, number} stron na audyt i {pool, number} stron miesięcznie.",
+      "upgrade": "Plan {plan} obejmuje {pages, plural, one {# stronę} few {# strony} many {# stron} other {# strony}} na audyt i {pool, plural, one {# stronę} few {# strony} many {# stron} other {# strony}} miesięcznie.",
       "compare": "Porównaj plany"
     },
     "runStopReasons": {
       "page_budget": "Audyt osiągnął limit stron.",
       "monthly_pool": "Konto wykorzystało pulę skanowania.",
       "unverified_cap": "Audyt osiągnął limit dla niezweryfikowanej domeny.",
-      "unverified_origin_window": "Wyczerpano limit żądań dla niezweryfikowanej domeny w ostatnich 24 godzinach. Potwierdź domenę lub wznów audyt później.",
+      "unverified_origin_window": "Wyczerpano limit żądań dla niezweryfikowanej domeny w ostatnich 24 godzinach. Zweryfikuj domenę lub wznów audyt później.",
       "origin_throttled": "Witryna ogranicza liczbę żądań. Wznów audyt później.",
       "time_limit": "Audyt osiągnął limit czasu.",
       "error": "Błąd przerwał audyt."
@@ -231,6 +231,12 @@
     },
     "detailsExpired": "Szczegóły stron wygasły {date}. Liczniki problemów i historia audytów są nadal dostępne.",
     "resumeExpired": "Minęło 7 dni na wznowienie. Uruchom nowy audyt, aby ponownie sprawdzić witrynę.",
-    "discoveryLimited": "Osiągnięto limit odkrywania adresów URL. Audyt może nie obejmować wszystkich dostępnych stron."
+    "discoveryLimited": "Osiągnięto limit wykrywania adresów URL. Audyt może nie obejmować wszystkich dostępnych stron.",
+    "healthStrip": {
+      "healthScore": "Zdrowie strony",
+      "crawledPages": "Przeskanowane strony",
+      "errors": "Błędy",
+      "warnings": "Ostrzeżenia"
+    }
   }
 }

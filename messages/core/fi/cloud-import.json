@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Luo kertakäyttöinen siirtotunnus, jolla self-hostattu instanssi saa lähettää datansa tähän isännöityyn projektiin.",
+      "cloudLayoutDescription": "Cloud: projektin käyttöönotto- ja tuontitehtävät.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Tuonti instanssista",
+      "instanceDescription": "Luo kertakäyttöinen siirtotunnus, jolla toinen bisibility-instanssi saa lähettää datansa tähän projektiin.",
+      "instanceTitle": "Tuonti toisesta instanssista"
+    },
+    "screen": {
+      "backToSetup": "Takaisin käyttöönottoon",
+      "cloudSubtitle": "Luo kertakäyttöinen tunnus, jolla self-hostattu instanssi voi lähettää datansa tähän projektiin.",
+      "cloudTitle": "Tuonti self-hostauksesta",
+      "instanceSubtitle": "Luo kertakäyttöinen tunnus, jolla toinen instanssi voi lähettää datansa tähän projektiin.",
+      "instanceTitle": "Tuonti toisesta instanssista",
+      "onboardSubtitle": "Tästä tulee uusi isännöity projektisi.",
+      "onboardTitle": "Tuo self-hostattu data",
+      "settings": "Asetukset"
+    },
+    "source": {
+      "instance": "lähdeinstanssi",
+      "selfHost": "self-hostattu instanssi"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekti",
+      "setupProgress": "Vaihe {current, number}/{total, number}"
+    },
+    "token": {
+      "activeDescription": "Arvo on piilotettu. Uudista tunnus, jos tarvitset kopion.",
+      "activeTitle": "Aktiivinen tunnus on olemassa",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Yksi {source} saa lähettää vientinsä projektiin <workspace>{project}</workspace>.",
+      "copy": "Kopioi {label}",
+      "createdBy": "Luonut {email}",
+      "createdTitle": "Tunnus luotu",
+      "create": "Luo siirtotunnus",
+      "creating": "Luodaan tunnusta",
+      "defaultSource": "self-hostattu instanssi",
+      "destinationUrl": "Kohde-URL",
+      "error": {
+        "create": "Tunnusta ei voitu luoda",
+        "generic": "Siirtotunnuksen toiminto epäonnistui. Yritä uudelleen.",
+        "notActive": "Tämä siirtotunnus ei ole enää aktiivinen. Luo uusi tunnus jatkaaksesi.",
+        "rateLimited": "Liian monta siirtotunnuspyyntöä. Yritä hetken kuluttua uudelleen.",
+        "regenerate": "Tunnusta ei voitu uudistaa",
+        "revoke": "Tunnusta ei voitu kumota",
+        "tokenUsed": "Tämä siirtotunnus on jo käytetty. Luo uusi tunnus jatkaaksesi.",
+        "writeLocked": "Siirtotunnuksen hallinta ei ole käytettävissä, kun projekti on vain luku -tilassa. Palaa siirron asetuksiin ja viimeistele tai peruuta siirto ensin."
+      },
+      "expires": "Vanhenee",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Vanhenee nyt} one {Vanhenee # minuutin kuluttua} other {Vanhenee # minuutin kuluttua}}",
+      "header": "Siirtotunnus",
+      "noneDescription": "Luo tunnus tuonnin aloittamiseksi. Se näytetään kerran, vanhenee 60 minuutin kuluttua ja mitätöityy onnistuneen tuonnin jälkeen.",
+      "noneTitle": "Ei aktiivista tunnusta",
+      "noTokenIssued": "Tunnusta ei myönnetty. Mitään ei paljastunut.",
+      "readOnlyRole": "Siirron hallinta on projektin ylläpitäjien ja omistajien käytettävissä.",
+      "regenerating": "Uudistetaan tunnusta",
+      "remaining": "{count, plural, =0 {vanhenee nyt} one {# minuutti jäljellä} other {# minuuttia jäljellä}}",
+      "reusable": "Uudelleenkäytettävä",
+      "reusableDetails": "uudelleenkäytettävä",
+      "revoke": "Kumoa tunnus",
+      "revoking": "Kumotaan",
+      "roll": "Uudista tunnus",
+      "scope": "Laajuus {scope}",
+      "scopeFull": "Koko projekti",
+      "scopeKeywords": "Avainsanat",
+      "security": {
+        "cloud": "Tunnus antaa tuontioikeuden vain tähän projektiin, ei palveluntarjoajiisi eikä laskutukseen. Se vanhenee automaattisesti, ja sen voi kumota milloin tahansa ennen käyttöä.",
+        "instance": "Tunnus antaa tuontioikeuden vain tähän projektiin, ei palveluntarjoajan kirjautumistietoihin. Se vanhenee automaattisesti, ja sen voi kumota milloin tahansa ennen käyttöä."
+      },
+      "singleUse": "Kertakäyttöinen",
+      "singleUseDetails": "kertakäyttöinen",
+      "scopeLabel": "Laajuus",
+      "targetProject": "Kohdeprojekti",
+      "tryAgain": "Yritä uudelleen",
+      "valueHidden": "Kopioi tämä tunnus nyt. Turvallisuussyistä sitä ei näytetä enää, kun päivität sivun tai poistut siltä."
+    },
+    "reachability": {
+      "copy": "Kopioi komento",
+      "destinationFollowUp": "Käytä luotua HTTPS-URL:ää lähteen kohde-URL:nä ja pidä komento käynnissä, kunnes siirto valmistuu. <learnMore>Lue lisää</learnMore>.",
+      "intro": "Tämä osoite on tavoitettavissa vain tällä koneella. Julkaise se tilapäisesti Quick Tunnelilla.",
+      "runningLocal": "Käynnissä paikallisesti?",
+      "sourceFollowUp": "Liitä luotu HTTPS-URL tähän ja aja yhteensopivuustarkistus uudelleen. <learnMore>Lue lisää</learnMore>.",
+      "unreachable": "Jos kohde ei ole tavoitettavissa tästä instanssista, käytä tilapäistä Cloudflare Tunnelia tai tuo ZIP-paketti."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Siirto valmis. {visibility, select, none {} other {{visibility} }}Yhdistä palveluntarjoajat uudelleen, jotta sijoitustarkistukset jatkuvat.",
+        "imported": "Tuotu {items}. {visibility, select, none {} other {{visibility} }}Yhdistä palveluntarjoajat uudelleen, jotta sijoitustarkistukset jatkuvat.",
+        "importedWithSkipped": "Tuotu {items}. Ohitettu {skipped}. {visibility, select, none {} other {{visibility} }}Yhdistä palveluntarjoajat uudelleen, jotta sijoitustarkistukset jatkuvat.",
+        "visibilityNote": "{count, plural, one {# vastaanotetulla historiarivillä on tuntematon syvyys.} other {# vastaanotetulla historiarivillä on tuntematon syvyys.}} Tarkistukset, joiden syvyys on tuntematon, eivät päivitä näkyvyyttä. Kyseiset avainsanat lasketaan silti näkyvyyden kattavuuteen."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# hälytyssääntö} other {# hälytyssääntöä}}",
+        "alertRulesSkipped": "{count, plural, one {# hälytyssääntö} other {# hälytyssääntöä}}",
+        "competitors": "{count, plural, one {# kilpailija} other {# kilpailijaa}}",
+        "competitorsSkipped": "{count, plural, one {# kilpailija} other {# kilpailijaa}}",
+        "history": "{count, plural, one {# historiarivi} other {# historiariviä}}",
+        "historySkipped": "{count, plural, one {# historiarivi} other {# historiariviä}}",
+        "historyUnknownDepth": "{count, plural, one {# vastaanotettu historiarivi tuntemattomalla syvyydellä} other {# vastaanotettua historiariviä tuntemattomalla syvyydellä}}",
+        "keywords": "{count, plural, one {# avainsana} other {# avainsanaa}}",
+        "keywordsCreated": "{count, plural, one {# uusi avainsana} other {# uutta avainsanaa}}",
+        "keywordsSkipped": "{count, plural, one {# avainsana} other {# avainsanaa}}",
+        "notificationPreferences": "{count, plural, one {# ilmoitusasetus} other {# ilmoitusasetusta}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# ilmoitusasetus} other {# ilmoitusasetusta}}",
+        "savedViews": "{count, plural, one {# tallennettu näkymä} other {# tallennettua näkymää}}",
+        "savedViewsSkipped": "{count, plural, one {# tallennettu näkymä} other {# tallennettua näkymää}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# tuotu hälytyssääntö} other {# tuotua hälytyssääntöä}}",
+        "alertRulesSkipped": "{count, plural, one {# ohitettu hälytyssääntö} other {# ohitettua hälytyssääntöä}}",
+        "competitors": "{count, plural, one {# tuotu kilpailija} other {# tuotua kilpailijaa}}",
+        "competitorsSkipped": "{count, plural, one {# ohitettu kilpailija} other {# ohitettua kilpailijaa}}",
+        "history": "{count, plural, one {# tuotu historiarivi} other {# tuotua historiariviä}}",
+        "historySkipped": "{count, plural, one {# ohitettu historiarivi} other {# ohitettua historiariviä}}",
+        "historyUnknownDepth": "{count, plural, one {# vastaanotettu historiarivi tuntemattomalla syvyydellä} other {# vastaanotettua historiariviä tuntemattomalla syvyydellä}}",
+        "keywords": "{count, plural, one {# tuotu avainsana} other {# tuotua avainsanaa}}",
+        "keywordsCreated": "{count, plural, one {# uusi avainsana luotu} other {# uutta avainsanaa luotu}}",
+        "keywordsSkipped": "{count, plural, one {# ohitettu avainsana} other {# ohitettua avainsanaa}}",
+        "notificationPreferences": "{count, plural, one {# tuotu ilmoitusasetus} other {# tuotua ilmoitusasetusta}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# ohitettu ilmoitusasetus} other {# ohitettua ilmoitusasetusta}}",
+        "savedViews": "{count, plural, one {# tuotu tallennettu näkymä} other {# tuotua tallennettua näkymää}}",
+        "savedViewsSkipped": "{count, plural, one {# ohitettu tallennettu näkymä} other {# ohitettua tallennettua näkymää}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Lataa virheloki",
+      "failed": {
+        "fallback": "Tuontia ei voitu suorittaa. Luo uusi tunnus ja lähetä uudelleen.",
+        "followUp": "Jo tuotu data jää tähän projektiin.",
+        "stopped": "Siirto pysähtyi {progress, number} %:iin.",
+        "timedOut": "Tuonti aikakatkaistiin. Luo uusi tunnus ja lähetä uudelleen."
+      },
+      "importingDescription": "Siirretään avainsanoja, sijoitushistoriaa, tageja ja hälytyssääntöjä tähän projektiin.",
+      "importingPill": "Siirretään",
+      "importingTitle": "Siirto käynnissä",
+      "importJob": "Tuontityö",
+      "newToken": "Uusi tunnus",
+      "notesPill": "Huomiot",
+      "notesTitle": "Palautettu huomioilla",
+      "openProject": "Avaa projekti",
+      "pending": "odottaa",
+      "readyDescription": "Jaa kertakäyttöinen tunnus lähdeinstanssille, jotta siirto alkaa.",
+      "readyPill": "Valmiina",
+      "readyTitle": "Valmis vastaanottamaan",
+      "receivingDescription": "Vastaanotetaan vientipakettia lähteestä: {source}.",
+      "receivingPill": "Vastaanotetaan",
+      "receivingTitle": "Pakettia vastaanotetaan",
+      "retryFromSource": "Lähetä sitten uudelleen lähteestä.",
+      "successPill": "Valmis",
+      "successTitle": "Siirto valmis",
+      "failedPill": "Epäonnistui",
+      "failedTitle": "Siirto epäonnistui"
+    }
+  }
+}

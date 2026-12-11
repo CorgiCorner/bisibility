@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Simpan",
+      "saved": "Tersimpan"
+    },
+    "mobileSectionLabel": "Bagian pengaturan",
+    "navigationLabel": "Bagian pengaturan",
+    "search": {
+      "empty": "Tidak ada pengaturan yang ditemukan. Coba zona waktu, kunci API, atau anggaran.",
+      "label": "Cari pengaturan",
+      "placeholder": "Cari pengaturan...",
+      "results": "{count, plural, other {# pengaturan ditemukan}}",
+      "resultsLabel": "Pengaturan yang cocok",
+      "sections": {
+        "providerConnections": "Provider / Koneksi",
+        "providerUsage": "Provider / Penggunaan"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "Kunci API",
+          "keywords": "kunci api token akses kredensial"
+        },
+        "applicationPlan": {
+          "label": "Paket aplikasi",
+          "keywords": "tagihan harga langganan cloud self hosted"
+        },
+        "checkFrequency": {
+          "label": "Frekuensi pengecekan",
+          "keywords": "jadwal manual harian mingguan bulanan cron otomatis"
+        },
+        "competitors": {
+          "label": "Kompetitor dan alias brand",
+          "keywords": "kompetisi sebutan sitasi"
+        },
+        "defaultDevice": {
+          "label": "Perangkat default",
+          "keywords": "mobile desktop"
+        },
+        "defaultLocation": {
+          "label": "Lokasi default",
+          "keywords": "negara kota market wilayah bahasa"
+        },
+        "defaultSerpDepth": {
+          "label": "Kedalaman SERP default",
+          "keywords": "top 10 20 50 100 pengecekan peringkat hasil"
+        },
+        "deployWebhooks": {
+          "label": "Webhook deploy",
+          "keywords": "endpoint secret deploy hook"
+        },
+        "domainMatching": {
+          "label": "Pencocokan domain",
+          "keywords": "subdomain persis root url cakupan"
+        },
+        "experimentalFeatures": {
+          "label": "Fitur eksperimental",
+          "keywords": "modul pratinjau beta alpha fitur"
+        },
+        "members": {
+          "label": "Anggota dan undangan",
+          "keywords": "pengguna undang peran akses izin"
+        },
+        "notificationChannels": {
+          "label": "Saluran notifikasi",
+          "keywords": "email slack webhook peringatan ringkasan"
+        },
+        "projectManagement": {
+          "label": "Pengelolaan proyek",
+          "keywords": "cadangan ekspor migrasi self host hapus proyek audit riwayat"
+        },
+        "projectName": {
+          "label": "Nama proyek",
+          "keywords": "ganti nama proyek workspace"
+        },
+        "providerBudgets": {
+          "label": "Anggaran dan penggunaan provider",
+          "keywords": "alokasi pengeluaran biaya saldo kuota kredit pencarian batas"
+        },
+        "providerConnections": {
+          "label": "Koneksi provider",
+          "keywords": "sambung putus kredensial dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Zona waktu jadwal",
+          "keywords": "zona waktu jam utc"
+        },
+        "searchDataSync": {
+          "label": "Sinkronisasi data pencarian",
+          "keywords": "gsc retensi bulan impor jeda kecepatan"
+        },
+        "stopOnMatch": {
+          "label": "Hentikan pengecekan pada kecocokan pertama",
+          "keywords": "domain pertama hasil kedalaman biaya"
+        },
+        "tagsAndSegments": {
+          "label": "Tag",
+          "keywords": "atur halaman keyword label aturan gabung segmen"
+        },
+        "conversions": {
+          "label": "Konversi",
+          "keywords": "konversi tujuan utama sumber event kunci pendapatan"
+        },
+        "urlInspectionLimit": {
+          "label": "Batas inspeksi URL",
+          "keywords": "kuota harian pengindeksan google search console"
+        },
+        "websiteDomain": {
+          "label": "Domain website",
+          "keywords": "website url ganti domain"
+        },
+        "projectContext": {
+          "label": "Konteks proyek",
+          "keywords": "bisnis audiens produk tujuan agen konteks"
+        },
+        "businessLocations": {
+          "label": "Lokasi bisnis",
+          "keywords": "bisnis cabang lokasi cid place id lokal subjek"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Lanjutan",
+      "billing": "Tagihan",
+      "usage": "Penggunaan",
+      "competitors": "Kompetitor",
+      "dataSources": "Sumber data",
+      "conversions": "Konversi",
+      "developers": "Developer",
+      "experimental": "Eksperimental",
+      "general": "Umum",
+      "tags": "Tag",
+      "notifications": "Notifikasi",
+      "team": "Tim",
+      "tracking": "Pelacakan",
+      "context": "Konteks proyek",
+      "businessLocations": "Lokasi bisnis"
+    },
+    "groups": {
+      "project": "Proyek",
+      "measurement": "Pengukuran",
+      "team": "Tim dan tagihan",
+      "administration": "Administrasi"
+    }
+  }
+}

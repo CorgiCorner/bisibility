@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanavat",
+      "description": "Minne hälytys toimitetaan, kun se laukeaa. Hälytysten ehdot asetetaan Hälytykset-näkymässä.",
+      "eventsAndChannels": "Tapahtumat ja kanavat",
+      "event": "Tapahtuma",
+      "inApp": "Sovelluksessa",
+      "email": "Sähköposti",
+      "alertFired": "Hälytys lauennut",
+      "checkComplete": "Tarkistusilmoitukset",
+      "importFinished": "Tuonti valmis",
+      "invite": "Kutsu",
+      "weeklyReport": "Viikkoraportti",
+      "unavailable": "{label} ei ole käytettävissä",
+      "unavailableHelp": "Viiva tarkoittaa, ettei kanavaa ole kyseiselle tapahtumalle. Viikkoraportti lähetetään sähköpostitse vain kerran viikossa. Kutsusähköpostit ovat tapahtumaviestejä, jotka lähetetään kutsutulle. Nämä asetukset eivät ohjaa niitä.",
+      "saveError": "Tallennusta ei voitu vahvistaa. Näytetään tallennetut asetukset.",
+      "providerIncident": "Palveluntarjoajan häiriöt"
+    },
+    "delivery": {
+      "title": "Vastaanotto-osoite",
+      "description": "Osoite, johon ilmoitussähköpostit toimitetaan.",
+      "manageEmail": "Hallitse sähköpostia",
+      "deliveredTo": "Ilmoitukset toimitetaan osoitteeseen <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Tarkistusilmoitukset",
+      "modes": {
+        "all": "Kaikki",
+        "important": "Tärkeät",
+        "none": "Ei mitään"
+      },
+      "descriptions": {
+        "all": "Manuaaliset yhteenvedot ja jokainen ajastettu tarkistusikkuna.",
+        "important": "Manuaaliset yhteenvedot, merkittävät muutokset ja epäonnistumiset.",
+        "none": "Ei tarkistusyhteenvetoja. Palveluntarjoajan häiriöillä on erillinen kytkin."
+      },
+      "checkNotificationTopN": "Top-N-nousu tai -poistuminen",
+      "checkNotificationPositionMove": "Pienin sijoitusmuutos",
+      "thresholdError": "Anna kokonaisluku väliltä 1-100.",
+      "significantChange": "Merkittävä muutos",
+      "positions": "sijaa",
+      "optionDescriptions": {
+        "all": "Jokainen tarkistusyhteenveto",
+        "important": "Merkittävät muutokset ja epäonnistumiset",
+        "none": "Tarkistusyhteenvedot pois käytöstä"
+      }
+    }
+  }
+}

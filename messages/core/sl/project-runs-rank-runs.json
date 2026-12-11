@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Vsi zagoni",
+      "alphabeticalByKeyword": "Po abecedi glede na ključno besedo.",
+      "alphabetical": "Po abecedi",
+      "allTargets": "Vsi",
+      "api": "API",
+      "archived": "Arhivirano",
+      "cancel": "Prekliči",
+      "cancelling": "Preklicevanje",
+      "cancelRun": "Prekličite zagon",
+      "copyParentRunId": "Kopirajte ID nadrejenega zagona",
+      "copyRunId": "Kopirajte ID zagona {id}",
+      "cost": "Strošek",
+      "duration": "Trajanje",
+      "emptyDescription": "Zagoni se prikažejo tukaj, ko se začnejo - ročno, po urniku ali prek API-ja.",
+      "emptyTitle": "Še ni zagonov",
+      "firstCheck": "Prvo preverjanje {relative}",
+      "firstCheckIn": "Prvo preverjanje čez",
+      "filterTargets": "Filtrirajte cilje",
+      "from": "iz",
+      "history": "Zgodovina",
+      "inProgress": "V teku",
+      "keepRun": "Ohranite zagon",
+      "keyword": "Ključna beseda",
+      "launchedBy": "Sprožitelj",
+      "loadMore": "Naložite več",
+      "loadTwentyMore": "Naložite še 20",
+      "loadingTargets": "Dodatnih ciljev ni bilo mogoče naložiti. Poskusite znova.",
+      "manualRun": "Ročni zagon",
+      "manageSchedules": "Upravljajte urnike",
+      "newRunsWhileReading": "{count, plural, one {Med branjem se je začel # zagon} two {Med branjem sta se začela # zagona} few {Med branjem so se začeli # zagoni} other {Med branjem se je začelo # zagonov}}",
+      "newestFirst": "Najnovejši najprej",
+      "newestFirstActive": "Najnovejši najprej, dokler je ta zagon aktiven.",
+      "nextCheck": "Naslednje preverjanje {relative}",
+      "nextSevenDays": "Naslednjih 7 dni · najbližji najprej",
+      "noScheduledRuns": "V naslednjih 7 dneh ni načrtovanih zagonov.",
+      "notStarted": "Ni sprožen",
+      "nothingBilled": "brez obračuna",
+      "nothingSent": "Nič ni bilo poslano.",
+      "planned": "Načrtovano",
+      "plannedRun": "Načrtovani zagon",
+      "plannedRunCount": "{count, plural, one {# načrtovani zagon} two {# načrtovana zagona} few {# načrtovani zagoni} other {# načrtovanih zagonov}}",
+      "progress": "Napredek",
+      "progressAria": "Napredek zagona: {progress}",
+      "provider": "Ponudnik",
+      "aTeamMember": "član ekipe",
+      "durationMinutes": "{count, plural, one {# min} two {# min} few {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} two {# s} few {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}} · {targets, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}} / {targets, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "relative": {
+        "days": "čez {count, number} d",
+        "dueNow": "na vrsti zdaj",
+        "hours": "čez {count, number} h",
+        "minutes": "čez {count, number} min",
+        "notScheduled": "Ni načrtovano",
+        "shortDays": "{count, number} d",
+        "shortHours": "{count, number} h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Vse spremljane ključne besede",
+        "filter": "Filtrirane ključne besede",
+        "legacy_schedule": "Načrtovane ključne besede",
+        "rerun": "Ponovni zagon izbora",
+        "retry_failed": "Neuspeli cilji",
+        "scheduled_due": "Cilji urnika na vrsti",
+        "selected": "Izbrane ključne besede",
+        "single": "Ena ključna beseda"
+      },
+      "remaining": "Preostalo",
+      "retry": "Ponovi",
+      "retryDeferred": "Ponovite {count, number} {count, plural, one {odložen cilj} two {odložena cilja} few {odložene cilje} other {odloženih ciljev}}",
+      "retryFailed": "Ponovite {count, number} {count, plural, one {neuspel cilj} two {neuspela cilja} few {neuspele cilje} other {neuspelih ciljev}}",
+      "retryRun": "Ponovite zagon",
+      "retryNow": "Ponovite zdaj",
+      "run": "Zagon",
+      "runCount": "{count, plural, one {# zagon} two {# zagona} few {# zagoni} other {# zagonov}}",
+      "runCounters": "Števci zagona",
+      "runInProgress": "Zagon v teku",
+      "runNotices": "Obvestila zagona",
+      "runOptions": "Možnosti zagona",
+      "runScope": "Obseg zagona",
+      "runTargetFilters": "Filtriranje ciljev",
+      "runTargets": "Cilji v tem zagonu",
+      "runs": "Zagoni",
+      "runsCouldNotLoad": "Zagonov ni bilo mogoče naložiti. Poskusite znova.",
+      "runsRefreshFailed": "Zaključenih zagonov ni bilo mogoče osvežiti. Poskusite znova.",
+      "scheduled": "Načrtovano",
+      "scheduleActor": "Urnik",
+      "scheduledRun": "Načrtovani zagon",
+      "selection": "Izbor",
+      "show": "Prikaži",
+      "showingMore": "Prikazano: {count, number} - na voljo je več",
+      "skipOnce": "Preskočite enkrat",
+      "skipped": "Preskočeno",
+      "startRun": "Zaženite zdaj",
+      "started": "Začeto",
+      "status": "Stanje",
+      "target": "{count, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "targets": "{count, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}",
+      "targetsInRun": "Cilji v tem zagonu",
+      "unavailable": "-",
+      "unknownDate": "neznan datum",
+      "updateFailed": "Zagona ni bilo mogoče posodobiti. Poskusite znova.",
+      "you": "Vi",
+      "actions": {
+        "editBudget": "Uredite proračun",
+        "connectionSettings": "Nastavitve povezave",
+        "workerStatus": "Stanje delovnega procesa",
+        "reviewUsage": "Preglejte porabo"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Strošek ponudnika, zabeležen ta mesec (UTC): {spent}. Mesečna omejitev proračuna projekta: {cap}. } other {}}Preglejte porabo za trenutne omejitve in morebitne neusklajene obračune.",
+        "budgetReached": "Proračun je dosežen",
+        "guidance": "Navodila za blokirani zagon",
+        "keywordArchived": "Ključna beseda je arhivirana",
+        "keywordArchivedDescription": "Ta ključna beseda je bila arhivirana pred začetkom preverjanja, zato je bilo ustavljeno brez stroškov.",
+        "locationLanguageUnavailable": "Par jezika in lokacije ni v katalogu",
+        "marketInactive": "Trg ni aktiven",
+        "marketInactiveDescription": "Trg te ključne besede je začasno ustavljen, zato je bilo preverjanje ustavljeno brez stroškov.",
+        "noProvider": "Ni delujočega ponudnika",
+        "noProviderDescription": "Če želite sprožiti ta zagon, preglejte izbrani vir podatkov v razdelku »Ponudniki«.",
+        "providerUnavailable": "Ponudnik ni na voljo",
+        "providerUnavailableDescription": "Ponudnik trenutno ni dosegljiv. Zagon se bo samodejno začel, ko bo povezava znova vzpostavljena.",
+        "targetPaused": "Cilj je začasno ustavljen - nadaljuje se, ko ga znova zaženete",
+        "waiting": "Čaka na začetek",
+        "waitingDescription": "Preverite, kaj preprečuje sprožitev tega zagona.",
+        "workerCloudDescription": "Delovni proces trenutno ni dosegljiv. Zagon se bo samodejno začel, ko bo povezava znova vzpostavljena.",
+        "workerSelfHostDescription": "Delovni proces se ne izvaja. Znova ga zaženite in zagon se bo samodejno začel.",
+        "workerWaiting": "Čakanje na delovni proces",
+        "reviewUsage": "Preglejte proračun in porabo",
+        "reviewUsageDescription": "Ta zagon je blokiran. Pred ponovnim poskusom preglejte porabo in morebitne neusklajene obračune. Mesečna ponastavitev morda ne bo odpravila težave.",
+        "usageUnconfirmed": "Porabo je treba potrditi",
+        "usageUnconfirmedDescription": "Prejšnja poraba ni bila potrjena. Pred ponovnim poskusom preglejte porabo.",
+        "planRequired": "Blokirano: potreben je paket",
+        "verifyProvider": "Blokirano: potrdite ponudnika",
+        "reason": "Blokirano: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Preklic vpliva samo na ta zagon. Ne spremeni urnika in ne odstrani zaključenih rezultatov.",
+        "completedKept": "Zaključeni cilji in njihovi rezultati se ohranijo.",
+        "outcome": "Izid preklica",
+        "providerFinishes": "Cilji, ki so že pri ponudniku, se dokončajo in obračunajo.",
+        "stateLine": "{count, plural, one {# cilj je morda še pri ponudniku.} two {# cilja sta morda še pri ponudniku.} few {# cilji so morda še pri ponudniku.} other {# ciljev je morda še pri ponudniku.}}",
+        "title": "Želite preklicati ta zagon?",
+        "unsentStop": "Cilji, ki še niso bili poslani, se takoj ustavijo."
+      },
+      "counters": {
+        "cancelledNote": "ustavljeno pred pošiljanjem",
+        "completedNote": "zaključena preverjanja",
+        "deferredNote": "ponovitev ob naslednjem zagonu",
+        "failedNote": "pozicija ni zabeležena",
+        "notTerminal": "čaka ali teče",
+        "skippedBeforeStart": "{count, plural, one {# preskočen pred začetkom} two {# preskočena pred začetkom} few {# preskočeni pred začetkom} other {# preskočenih pred začetkom}}",
+        "showReviewTargets": "{count, plural, one {Pokaži # cilj, ki ga je treba pregledati} two {Pokaži # cilja, ki ju je treba pregledati} few {Pokaži # cilje, ki jih je treba pregledati} other {Pokaži # ciljev, ki jih je treba pregledati}}",
+        "unconfirmedTargets": "{count, plural, one {# nepotrjen cilj} two {# nepotrjena cilja} few {# nepotrjeni cilji} other {# nepotrjenih ciljev}}",
+        "checkedRanked": "Preverjeno: {checked, number}, uvrščeno: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Proračun je bil dosežen, preden je bila za to preverjanje izračunana cena.",
+          "label": "Proračun je dosežen"
+        },
+        "budget_missing": {
+          "detail": "Za ta projekt mesečni proračun ni nastavljen.",
+          "label": "Manjka proračun"
+        },
+        "credentials_unavailable": {
+          "detail": "Poverilnice ponudnika za to preverjanje niso na voljo.",
+          "label": "Poverilnice niso na voljo"
+        },
+        "credits_exhausted": {
+          "detail": "Dobroimetje je bilo izčrpano pred izvedbo tega preverjanja.",
+          "label": "Krediti so porabljeni"
+        },
+        "dispatcher_disabled": {
+          "detail": "Razpošiljalnik preverjanj pozicij je v tej namestitvi izklopljen.",
+          "label": "Razpošiljalnik izklopljen"
+        },
+        "keyword_archived": {
+          "detail": "Ključna beseda je bila arhivirana, preden se je to preverjanje lahko začelo.",
+          "label": "Ključna beseda arhivirana"
+        },
+        "market_inactive": {
+          "detail": "Trg za to ključno besedo ni več aktiven.",
+          "label": "Trg neaktiven"
+        },
+        "migration_hold": {
+          "detail": "Preverjanja so začasno ustavljena, dokler je ta projekt zadržan zaradi migracije.",
+          "label": "Zadržano zaradi migracije"
+        },
+        "no_provider": {
+          "detail": "Za to preverjanje ni bil na voljo noben ponudnik.",
+          "label": "Ni ponudnika"
+        },
+        "openIntegrations": "Odprite razdelek »Ponudniki«",
+        "primary_provider_not_dataforseo": {
+          "detail": "Načrtovana preverjanja v čakalni vrsti se izvajajo samo, kadar je DataForSEO primarni ponudnik.",
+          "label": "Čakalna vrsta zahteva DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Ta projekt ni upravičen do načrtovanih preverjanj pozicij.",
+          "label": "Projekt ne more izvajati preverjanj"
+        },
+        "provider_account_blocked": {
+          "detail": "To preverjanje ni bilo poslano, ker račun pri ponudniku zahteva ukrepanje.",
+          "label": "Račun pri ponudniku zahteva ukrepanje"
+        },
+        "project_read_only": {
+          "detail": "Ta projekt je samo za branje, zato je bilo preverjanje odloženo.",
+          "label": "Projekt je samo za branje"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Načrtovana preverjanja DataForSEO so v tej namestitvi izklopljena.",
+          "label": "Načrtovana preverjanja izklopljena"
+        },
+        "queued_submission_disabled": {
+          "detail": "Oddaja preverjanj pozicij v čakalno vrsto je v trenutnem načinu razporejevalnika izklopljena.",
+          "label": "Oddaja izklopljena"
+        },
+        "quote_unavailable": {
+          "detail": "Cena ponudnika ni bila na voljo. Preverjanje tega cilja se bo ponovilo ob naslednjem zagonu.",
+          "label": "Cena ni na voljo"
+        },
+        "rate_limited": {
+          "detail": "Omejitev hitrosti ponudnika je to preverjanje odložila do naslednjega zagona.",
+          "label": "Omejitev hitrosti"
+        },
+        "reviewBudget": "Preglejte proračun",
+        "schedule_ineligible": {
+          "detail": "Urnik te ključne besede ne dovoljuje več samodejnega preverjanja.",
+          "label": "Urnik ni samodejen"
+        },
+        "unknown": {
+          "detail": "To preverjanje je bilo odloženo in se bo ponovilo ob naslednjem zagonu.",
+          "label": "Odloženo"
+        },
+        "usage_unconfirmed": {
+          "detail": "Poraba pri ponudniku ni v celoti potrjena, zato je bilo to preverjanje odloženo.",
+          "label": "Poraba ni potrjena"
+        }
+      },
+      "facts": {
+        "actual": "dejansko",
+        "blockedSince": "Blokirano od",
+        "chosenAtLaunch": "izbrano ob zagonu",
+        "cost": "Strošek",
+        "deferredBeforeProvider": "odloženo pred izbiro ponudnika",
+        "elapsed": "Pretekli čas",
+        "estimated": "Ocenjeni strošek",
+        "estimate": "ocena",
+        "estimateWithCost": "ocena {cost}",
+        "finished": "Zaključeno {time}",
+        "firstCheck": "Prvo preverjanje čez",
+        "noRateYet": "še brez tarife",
+        "notChosen": "ni izbrano",
+        "notChosenYet": "še ni izbrano",
+        "notFinished": "Ni zaključeno",
+        "nothingBilled": "brez obračuna",
+        "scheduledOccurrence": "načrtovana izvedba",
+        "selection": "Izbor",
+        "setWhenPlanned": "nastavljeno ob načrtovanju",
+        "spreadAcrossDay": "porazdeljeno čez dan",
+        "spreadAcrossInterval": "porazdeljeno čez interval",
+        "spent": "Porabljeno doslej",
+        "started": "Začeto {time}",
+        "startsAtScheduledTime": "začne se ob načrtovanem času",
+        "startsIn": "Začne se čez",
+        "startsWithinMinutes": "začne se v {count, number} min od načrtovanega časa",
+        "waitingToStart": "Čaka na začetek",
+        "waitingForWorker": "Čakanje na delovni proces",
+        "executedBy": "Izvajalni ponudnik"
+      },
+      "filters": {
+        "all": "Vsi",
+        "targets": "{count, plural, one {# cilj} two {# cilja} few {# cilji} other {# ciljev}}"
+      },
+      "notices": {
+        "budgetReached": "Cilji so začasno ustavljeni, ker je bil dosežen proračun.",
+        "checksRunning": "Cilji za preverjanje pozicij se izvajajo.",
+        "dismiss": "Opusti",
+        "dismissAria": "Opustite to obvestilo",
+        "editBudget": "Uredite proračun",
+        "failedTargets": "{count, plural, one {V zadnjih 24 urah ni uspel # cilj.} two {V zadnjih 24 urah nista uspela # cilja.} few {V zadnjih 24 urah niso uspeli # cilji.} other {V zadnjih 24 urah ni uspelo # ciljev.}}",
+        "keywordDetail": "Podatki o pozicijah se bodo prikazali po zaključku aktivnih ciljev.",
+        "resume": "Za nadaljevanje preverjanja ciljev uredite proračun.",
+        "retry": "Ponovi",
+        "retryAria": "Ponovite neuspele cilje",
+        "viewRuns": "Oglejte si zagone"
+      },
+      "plannedSection": {
+        "budgetReached": "Cilji so začasno ustavljeni, ker je bil dosežen proračun.",
+        "editBudget": "Uredite proračun",
+        "runNow": "Zaženite zdaj",
+        "running": "V teku",
+        "scheduled": "Načrtovano"
+      },
+      "summary": {
+        "matched": "Začetih izbranih ciljev: {started, number} od {total, number}",
+        "processed": "Obdelanih ciljev: {processed, number} od {total, number}",
+        "selected": "{count, plural, one {Izbran # cilj} two {Izbrana # cilja} few {Izbrani # cilji} other {Izbranih # ciljev}}",
+        "skippedBy": "Preskočeno: {name}, {date}",
+        "skippedExplanation": "Preskočeni cilji nikoli ne dosežejo ponudnika in ne povzročijo stroškov.",
+        "resultNotConfirmed": "Rezultat ni potrjen",
+        "viewCheckLog": "Oglejte si dnevnik preverjanja",
+        "unconfirmedPosition": "Za zadevna preverjanja ni bila shranjena nobena potrjena pozicija. Za pridobitev nove pozicije bi bilo potrebno ločeno preverjanje.",
+        "unconfirmedResults": "{count, plural, one {Rezultata ponudnika za # preverjanje nismo mogli potrditi. Preverjanje ni bilo ponovljeno, da se prepreči podvojena poraba.} two {Rezultatov ponudnika za # preverjanji nismo mogli potrditi. Preverjanji nista bili ponovljeni, da se prepreči podvojena poraba.} few {Rezultatov ponudnika za # preverjanja nismo mogli potrditi. Ta preverjanja niso bila ponovljena, da se prepreči podvojena poraba.} other {Rezultatov ponudnika za # preverjanj nismo mogli potrditi. Ta preverjanja niso bila ponovljena, da se prepreči podvojena poraba.}}"
+      },
+      "table": {
+        "actual": "dejansko",
+        "archived": "Arhivirano",
+        "cost": "Strošek",
+        "device": "Naprava",
+        "keyword": "Ključna beseda",
+        "market": "Trg",
+        "next": "Naslednji",
+        "perRun": "na zagon",
+        "position": "Pozicija",
+        "progress": "Napredek",
+        "progressValue": "Cilji: {processed, number} / {total, number}",
+        "run": "Zagon",
+        "scheduledBy": "Preskočeno: {name} · nikoli poslano",
+        "selection": "Izbor",
+        "started": "Začeto",
+        "status": "Stanje"
+      },
+      "targetPresentation": {
+        "note": "Opomba",
+        "providerAuth": "Poverilnice ponudnika je treba znova povezati.",
+        "providerBilling": "Račun ponudnika potrebuje sredstva, preden se to preverjanje lahko izvede.",
+        "providerRateLimited": "Pri ponudniku je začasno dosežena omejitev hitrosti.",
+        "providerRestricted": "Ponudnik je omejil ta račun.",
+        "providerTransient": "Ponudnik začasno ni na voljo.",
+        "providerUnknown": "Ponudnik ni mogel dokončati tega preverjanja.",
+        "skippedBeforeStart": "Preskočeno pred začetkom",
+        "sendUnconfirmed": "Brez ponovitve, da se prepreči podvojena poraba.",
+        "stoppedAfterStart": "Ustavljeno po začetku",
+        "providerCapacityUnavailable": "Preverjanja za tega ponudnika začasno niso na voljo. Nič vam ni bilo zaračunano. Poskusite znova pozneje ali povežite svoje ključe ponudnika.",
+        "costNotRecorded": "Strošek ni zabeležen",
+        "scheduleChanged": "Urnik je bil spremenjen. Preklicano pred začetkom.",
+        "organicDepthNotCovered": "Vrnjeni organski rezultati niso pokrili zahtevane globine, zato pozicije ali odsotnosti ni bilo mogoče ugotoviti.",
+        "waiting": "Čaka",
+        "notInTop": "Ni v top {depth, number}",
+        "fallback": "Ponudnik {failed} ni uspel ({detail}), dokončano s ponudnikom {completed}",
+        "coverageUnknown": "Pokritost ni znana"
+      },
+      "operations": "Operacije",
+      "usageNotRecorded": "Ni zabeleženo",
+      "estimatedOperations": "ocena {count}",
+      "needsReview": "Potreben pregled",
+      "retryReview": {
+        "title": "Pregled odloženih preverjanj",
+        "cancel": "Prekliči",
+        "confirm": "Ponovite ta preverjanja",
+        "warning": "Vsak ponovni poskus je nov plačljiv poskus in je odvisen od trenutnega stanja računa ponudnika. Blokirana povezava lahko znova odloži preverjanje.",
+        "targets": "{count, plural, one {# preverjanje za ponovitev} two {# preverjanji za ponovitev} few {# preverjanja za ponovitev} other {# preverjanj za ponovitev}}",
+        "loadFailed": "Preverjanj ni bilo mogoče naložiti. Zaprite to pogovorno okno in poskusite znova.",
+        "desktop": "Namizni računalnik",
+        "mobile": "Mobilni telefon"
+      },
+      "verifyConnection": "Potrdite povezavo za {provider}",
+      "connectionVerified": "Povezava je potrjena. Ta preverjanja ostanejo odložena. Naslednji načrtovani zagon bo lahko uporabil to povezavo.",
+      "sealedAccountPaused": "Odobreni ponudnik je začasno ustavljen. Začnite nov zagon, da pred plačilom novega poskusa pregledate posodobljen predogled stroškov.",
+      "startNewRun": "Začnite nov zagon",
+      "accountBlock": {
+        "provider_billing": "{provider}: ni poslano, ker je treba preveriti obračun ali zmogljivost.",
+        "provider_auth": "{provider}: ni poslano, ker so bile poverilnice zavrnjene.",
+        "provider_account_restricted": "{provider}: ni poslano, ker je bil dostop omejen.",
+        "not_verified": "{provider}: ni poslano, ker račun ni bil potrjen.",
+        "accounting_review": "{provider}: ni poslano, ker čaka na obračunski pregled."
+      },
+      "retryLinks": "Povezani zagoni",
+      "retryOf": "Ponovitev zagona {id}",
+      "retriedIn": "Ponovljeno v zagonu {id}"
+    }
+  }
+}

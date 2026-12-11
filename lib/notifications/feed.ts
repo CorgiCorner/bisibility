@@ -12,7 +12,11 @@ import { appPath, appRootPath } from "@/lib/routing/app-path";
 import { checkSummaryCopyRenderer } from "./check-summaries/copy";
 import { notificationDisplay, relativeTimeLabel } from "./format";
 import { incidentCopyRenderer } from "./incident-copy";
-import { notificationFeedWhere } from "./scope";
+import {
+  ALL_PROJECTS_NOTIFICATION_SCOPE,
+  type NotificationProjectScope,
+  notificationFeedWhere,
+} from "./scope";
 
 const DEFAULT_NOTIFICATION_LIMIT = 10;
 const MAX_NOTIFICATION_LIMIT = 50;
@@ -33,7 +37,7 @@ const notificationSelect = {
 type NotificationRow = Prisma.NotificationGetPayload<{ select: typeof notificationSelect }>;
 
 export type NotificationFeedScope = {
-  activeProjectId: string | null;
+  activeProjectId: NotificationProjectScope;
   userId: string;
 };
 
@@ -103,6 +107,7 @@ function mapNotification(
         : row.payload,
     ) as Prisma.JsonValue | null,
     projectId: row.project?.publicId ?? null,
+    projectName: row.project?.name ?? row.project?.domain ?? null,
     readAt: row.readAt?.toISOString() ?? null,
     time: relativeTimeLabel(row.createdAt, now, dateFormat),
     title: copy.title,
@@ -124,10 +129,13 @@ export async function listNotificationsForScope(
 ) {
   const take = clampLimit(limit);
   if (openIncidents) {
+    const isAll = scope.activeProjectId === ALL_PROJECTS_NOTIFICATION_SCOPE;
+    const projectFilter =
+      isAll || !scope.activeProjectId ? {} : { projectId: scope.activeProjectId };
     const incidents = scope.activeProjectId
       ? await prisma.providerIncident.findMany({
           where: {
-            projectId: scope.activeProjectId,
+            ...projectFilter,
             state: "open",
             project: {
               OR: [{ ownerId: scope.userId }, { members: { some: { userId: scope.userId } } }],
@@ -141,7 +149,7 @@ export async function listNotificationsForScope(
           where: {
             resolvedAt: null,
             connection: {
-              projectId: scope.activeProjectId,
+              ...projectFilter,
               project: {
                 OR: [{ ownerId: scope.userId }, { members: { some: { userId: scope.userId } } }],
               },
@@ -158,8 +166,8 @@ export async function listNotificationsForScope(
     const rows = await prisma.notification.findMany({
       where: {
         ...notificationFeedWhere(scope.userId, scope.activeProjectId),
+        ...projectFilter,
         type: "provider_incident",
-        projectId: scope.activeProjectId,
         idempotencyKey: {
           in: [
             ...incidents.map(({ id }) => `provider-incident:${id}`),

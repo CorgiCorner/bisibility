@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Використання недоступне",
+      "headerUsageUnknown": "Використання невідоме",
+      "headerCapTooltip": "Відкрийте «Використання», щоб переглянути ліміти провайдерів і деталі.",
+      "headerNoCap": "Немає бюджету · Встановити",
+      "headerNoCapAria": "Немає бюджету, встановіть його",
+      "headerUsed": "Використано {percent}%",
+      "headerAtLeastUsed": "Використано щонайменше {percent}%",
+      "headerUnderOne": "Використано менше 1%",
+      "headerAtLeastUnderOne": "Зафіксовано використання",
+      "headerExceeded": "Бюджет перевищено",
+      "headerUsageAria": "Використання бюджету: {status}. Переглянути деталі",
+      "headerNoLimit": "Без ліміту",
+      "headerWarning": "Попередження про бюджет",
+      "headerDetailsTitle": "Витрати проєкту",
+      "headerCredits": "Кредити",
+      "headerOwnKeys": "Ваші ключі",
+      "headerProject": "Бюджет проєкту",
+      "headerPartialDetail": "Дані про використання підтверджено не повністю.",
+      "headerReviewRequired": "Використання потребує перевірки"
+    },
+    "status": {
+      "unavailable": "Оцінка недоступна.",
+      "retry": "Повторити",
+      "updating": "Оновлення оцінки..."
+    },
+    "spendInfo": {
+      "aria": "Про витрати на провайдерів",
+      "description": "Ваш місячний ліміт провайдера та поточне використання.",
+      "session": "{spent} за цю сесію",
+      "details": "Деталі",
+      "setBudget": "Встановити бюджет"
+    }
+  }
+}

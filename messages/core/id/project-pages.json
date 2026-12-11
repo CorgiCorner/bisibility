@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Beri tag pada pilihan",
+      "choose": "Beri tag",
+      "check": "Cek Core Web Vitals",
+      "clear": "Bersihkan",
+      "remove": "Hapus tag",
+      "selected": "{count, plural, other {# terpilih}}"
+    },
+    "byTag": {
+      "addToPages": "Tambahkan ke halaman",
+      "cancel": "Batal",
+      "columns": {
+        "actions": "Tindakan",
+        "existing": "Lama",
+        "keywords": "Keyword",
+        "new": "Baru",
+        "removed": "Terhapus",
+        "pages": "Halaman",
+        "rule": "Aturan",
+        "tag": "Tag",
+        "type": "Tipe"
+      },
+      "edit": "Edit aturan",
+      "empty": "Belum ada tag di halaman.",
+      "hide": "Sembunyikan",
+      "keywordOnly": "{count, plural, other {# tag lain hanya ada di keyword: {names}}}",
+      "kind": {
+        "manual": "Manual",
+        "path_pattern": "Pola path",
+        "sitemap": "Sitemap",
+        "url_list": "Daftar URL"
+      },
+      "lead": "Satu set tag untuk seluruh proyek: tag yang sama bisa dipasang di halaman dan di keyword.",
+      "manage": "Kelola tag di Pengaturan",
+      "remove": "Hapus dari halaman",
+      "removeBody": "Tag tetap ada di keyword. Kaitan dengan halaman dan aturan halamannya dihapus.",
+      "removeConfirm": "Hapus dari halaman",
+      "removeTitle": "Hapus {name} dari halaman",
+      "ruleHand": "ditambahkan manual",
+      "ruleUrls": "{count, plural, other {# URL}}",
+      "show": "Tampilkan",
+      "tableLabel": "Tag di halaman"
+    },
+    "columns": {
+      "aiCitations": "Sitasi AI",
+      "clicks": "Klik",
+      "conversions": "Konv.",
+      "conversionsConnect": "Hubungkan analitik",
+      "conversionsEmpty": "Tidak ada konversi untuk halaman ini dalam periode tersebut.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Tay.",
+      "index": "Indeks",
+      "keywords": "Keyword",
+      "openUrl": "Buka {path}",
+      "page": "Halaman",
+      "position": "Pos.",
+      "sessions": "Sesi",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tag",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Tambah catatan",
+      "annotationLabel": "Momen perubahan",
+      "annotationOption": "Anotasi · {date} · {title}",
+      "caveat": "Ini menunjukkan arah, bukan bukti. Peristiwa lain, seperti update Google, memengaruhi kedua grup. Lihat penanda G.",
+      "changed": "Berubah",
+      "chartLabel": "Perubahan terindeks",
+      "chooseAnnotation": "Pilih anotasi",
+      "dayOf": "Hari {day, number} dari 28. Persentase perubahan {metric} dibandingkan {day, plural, other {# hari}} sebelum perubahan.",
+      "differenceLabel": "Selisih",
+      "emptyAnnotations": "Belum ada anotasi.",
+      "emptyAnnotationsAction": "Tambah catatan",
+      "emptyOverlap": "Tag ini mencakup halaman yang sama, jadi tidak ada grup yang tidak berubah.",
+      "emptyTags": "Belum ada tag halaman.",
+      "emptyTagsAction": "Beri tag halaman",
+      "finished": "Selesai",
+      "forecastLabel": "Perkiraan saat ini",
+      "forecastUnavailable": "Prakiraan tidak tersedia di versi ini",
+      "groupDetail": "{count, plural, other {# halaman}}, {metric} vs sebelumnya",
+      "madeToday": "Perubahan dibuat hari ini. Hasil mulai besok.",
+      "metric": {
+        "clicks": "Klik",
+        "impressions": "Tayangan",
+        "sessions": "Sesi"
+      },
+      "metricLabel": "Metrik",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Pemantauan",
+      "notEnough": "Data belum cukup",
+      "notEnoughClicks": "Data klik belum cukup, coba tayangan",
+      "overlap": "{count, plural, other {# halaman ada di kedua tag dan dikeluarkan dari kedua grup.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} poin vs halaman yang tidak berubah} negative {{points, number} poin vs halaman yang tidak berubah} other {0 poin vs halaman yang tidak berubah}}",
+      "seriesChanged": "Halaman yang berubah",
+      "seriesUnchanged": "Halaman yang tidak berubah",
+      "source": {
+        "analytics": "analitik utama",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tag: {name} · {pages, plural, other {# halaman}}",
+      "unchanged": "Tidak berubah",
+      "unconnected": "Hubungkan {source} untuk memakai metrik ini",
+      "waiting": "Menunggu"
+    },
+    "cwv": {
+      "checked": "Sudah mengecek {count, plural, other {# halaman}}.",
+      "error": {
+        "invalid_key": "Kunci API PageSpeed Insights ditolak.",
+        "no_sample": "Pilih halaman yang termasuk dalam proyek ini.",
+        "not_connected": "Hubungkan PageSpeed Insights sebelum mengecek.",
+        "quota": "Kuota PageSpeed Insights sudah habis. Coba lagi nanti."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Perlu perbaikan",
+      "none": "-",
+      "pass": "Lolos",
+      "poor": "Buruk",
+      "seconds": "{value} dtk",
+      "source": {
+        "field": "Data lapangan dari pengguna nyata",
+        "lab": "Estimasi lab",
+        "origin": "Data lapangan tingkat origin"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Halaman yang ditambahkan nanti otomatis masuk",
+      "cancel": "Batal",
+      "errors": {
+        "exclude_invalid": "Masukkan pola pengecualian yang diawali /.",
+        "invalid_url": "Masukkan path atau URL di situs ini.",
+        "must_start_with_slash": "Pola harus diawali /.",
+        "required": "Masukkan pola.",
+        "sitemap_required": "Pilih sitemap.",
+        "tag_required": "Masukkan nama tag.",
+        "too_long": "Pola itu terlalu panjang.",
+        "too_many_urls": "Aturan bisa berisi maksimal 2.000 URL.",
+        "too_many_wildcards": "Pola bisa memakai maksimal 16 wildcard."
+      },
+      "exclude": "Kecualikan",
+      "excludeAdd": "Tambah",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Hapus {pattern}",
+      "handNote": "Tidak ada aturan yang cocok dengan halaman. Tambahkan tag ini ke halaman secara manual.",
+      "keywordHint": "{name} sudah ada di {count, plural, other {# keyword}}",
+      "pattern": "Pola",
+      "patternHint": "'{slug}' = satu segmen path. * = apa saja.",
+      "preview": "Cocok dengan {count, plural, other {# halaman}}",
+      "previewFailed": "Pratinjau tidak bisa dimuat.",
+      "previewMore": "dan {count, number} lainnya",
+      "rule": "Aturan",
+      "save": "Simpan tag",
+      "saveFailed": "Tag tidak bisa disimpan.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Pilih sitemap",
+      "sitemapEmpty": "Belum ada URL sitemap yang diketahui.",
+      "tag": "Tag",
+      "tagHint": "Pilih tag yang sudah ada atau ketik tag baru.",
+      "tagKeywords": "Beri tag juga keyword yang menargetkan halaman ini",
+      "titleEdit": "Edit {name}",
+      "titleNew": "Tag baru",
+      "urls": "Daftar URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Halaman muncul di sini saat suatu sumber menemukan URL-nya. Sumber berikut bisa mengisi daftar halaman.",
+      "filtered": "Tidak ada halaman yang cocok dengan filter ini.",
+      "title": "Belum ada halaman"
+    },
+    "existing": {
+      "allTags": "Semua tag",
+      "columns": {
+        "existing": "Lama",
+        "existingMetric": "{metric} lama",
+        "fresh": "Baru",
+        "freshMetric": "{metric} baru",
+        "share": "Porsi halaman baru",
+        "tag": "Tag"
+      },
+      "disabled": "{source} belum terhubung",
+      "disabledConversions": "Hubungkan analitik untuk membuat grafik konversi",
+      "emptyBody": "Snapshot adalah tanggal dan daftar URL yang ada pada hari itu. Metrik tetap berada di masing-masing sumber, jadi metrik apa pun bisa dipecah antara halaman yang sudah ada pada hari snapshot dan halaman yang ditambahkan belakangan.",
+      "emptyTitle": "Belum ada snapshot halaman",
+      "metric": {
+        "ai_cites": "Sitasi AI",
+        "clicks": "Klik",
+        "conversions": "Konversi",
+        "option": "{metric} · {source}",
+        "sessions": "Sesi"
+      },
+      "metricLabel": "Metrik",
+      "noSource": "Hubungkan Search Console, analitik, atau AI Visibility untuk membandingkan halaman yang sudah ada pada hari snapshot dengan halaman yang ditambahkan belakangan.",
+      "rolling": "Sesi memakai rentang 28 hari berjalan, bukan total harian.",
+      "series": {
+        "existing": "Halaman lama",
+        "fresh": "Halaman baru",
+        "removed": "Halaman terhapus"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "28 hari terakhir",
+        "since": "Sejak snapshot"
+      },
+      "spanLabel": "Periode",
+      "summaryExisting": "Halaman lama {total, number} · {pages, number} dari {snapshot, plural, other {# halaman}}",
+      "summaryFresh": "Halaman baru {total, number} · {pages, plural, other {# halaman}} ditambahkan setelah snapshot",
+      "summaryRemoved": "Terhapus {total, number} · {pages, plural, other {# halaman}} keluar dari sitemap",
+      "tableLabel": "Halaman lama dan baru per tag",
+      "title": "Total {metric} sejak snapshot"
+    },
+    "filters": {
+      "any": "Semua",
+      "clear": "Hapus filter",
+      "index": "Indeks",
+      "label": "Filter",
+      "sitemap": "Sitemap",
+      "source": "Sumber",
+      "title": "Filter",
+      "coverage": "Status cakupan",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Belum dicek",
+        "needs_work": "Perlu perbaikan",
+        "pass": "Lolos",
+        "poor": "Buruk"
+      },
+      "clearCoverage": "Hapus status cakupan {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Terindeks",
+      "inspection_failed": "Inspeksi gagal",
+      "not_checked": "Belum dicek",
+      "not_indexed": "Tidak terindeks"
+    },
+    "columnNotConnected": "{source} belum terhubung",
+    "keywordsLink": "Keyword untuk {path}",
+    "loadFailed": "Daftar halaman tidak bisa dimuat.",
+    "missing": "Tidak ada data {source} untuk halaman ini.",
+    "paste": {
+      "added": "{count, plural, other {# ditambahkan}}",
+      "cancel": "Batal",
+      "description": "Satu URL atau path per baris, maksimal 500 baris.",
+      "existing": "{count, plural, other {# sudah terdaftar}}",
+      "label": "URL",
+      "line": "Baris {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Baris yang ditolak",
+      "submit": "Tambah halaman",
+      "title": "Tempel URL"
+    },
+    "plausibleWindow": "Plausible menyimpan rentang 28 hari berjalan.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "URL ini ada di situs lain.",
+      "invalid": "Masukkan URL atau path di situs ini.",
+      "missingDomain": "Proyek ini tidak memiliki domain situs.",
+      "tooMany": "Hanya 50.000 URL yang bisa ditambahkan dalam satu pembaruan.",
+      "tooManyLines": "Tempel maksimal 500 baris."
+    },
+    "refresh": {
+      "done": "Halaman diperbarui ({count, number}).",
+      "failed": "Halaman tidak bisa diperbarui."
+    },
+    "search": {
+      "label": "Cari berdasarkan path",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Semua",
+      "inSnapshot": "Di snapshot",
+      "listed": "Di sitemap",
+      "new": "Baru",
+      "notListed": "Tidak di sitemap",
+      "removed": "Terhapus"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, other {# halaman}}",
+      "bannerRegistry": "Proyek ini tidak punya sitemap, jadi snapshot mencantumkan setiap halaman di registry. Metrik tidak disalin. Setiap sumber menyimpan riwayat harian masing-masing.",
+      "bannerSitemap": "Metrik tidak disalin. Setiap source menyimpan riwayat harian masing-masing, jadi metrik apa pun bisa dipecah antara halaman yang sudah ada pada hari ini dan halaman yang ditambahkan belakangan.",
+      "bannerTitle": "Snapshot {label} · {date}",
+      "button": "Simpan snapshot halaman",
+      "cancel": "Batal",
+      "confirmBody": "Snapshot baru menjadi dasar perbandingan. Snapshot saat ini diarsipkan, tidak dihapus.",
+      "confirmTitle": "Simpan snapshot halaman baru?",
+      "dateLabel": "Baseline {date}",
+      "failed": "Snapshot tidak bisa disimpan.",
+      "openAnnotations": "Buka di Anotasi",
+      "replace": "Simpan snapshot baru",
+      "taken": "Snapshot halaman disimpan ({count, plural, other {# halaman}}).",
+      "results": "Lihat hasil sejak snapshot ini"
+    },
+    "status": {
+      "gone": "Hilang · Hari {day, number}",
+      "in_snapshot": "Di snapshot",
+      "new": "Baru · Hari {day, number}",
+      "redirected": "Redirect · Hari {day, number}",
+      "removed": "Terhapus · Hari {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Terdaftar",
+      "notListed": "Tidak terdaftar",
+      "notChecked": "Sitemap belum dicek",
+      "notCheckedCell": "Belum dicek",
+      "notCheckedHint": "Tersedia setelah sitemap proyek dibaca oleh monitor sitemap-nya.",
+      "lastRead": "Terakhir berhasil dibaca: {date} UTC",
+      "freshnessHint": "Status di sitemap mengacu pada hasil baca yang berhasil dalam 48 jam terakhir. Halaman yang baru terdeteksi setelah pembacaan sitemap tetap berstatus belum dicek sampai semua sitemap dibaca ulang.",
+      "absenceNotChecked": "Tidak di sitemap: belum dicek"
+    },
+    "sourceKind": {
+      "ai_citation": "Sitasi AI",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analitik",
+      "analyticsConversions": "Analitik / Konversi",
+      "manual": "Manual",
+      "page_indexing": "Indeks",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Tambah sumber",
+      "connect": "Hubungkan",
+      "hint": "Sumber utama untuk Sesi dan Konv. Klik untuk mengubah.",
+      "label": "Kolom dari",
+      "paste": "Tempel URL",
+      "refresh": "Perbarui sekarang",
+      "refreshing": "Memuat ulang",
+      "state": {
+        "beta": "Beta",
+        "connected": "Terhubung",
+        "not_connected": "Belum terhubung"
+      }
+    },
+    "tableLabel": "Halaman proyek",
+    "tabs": {
+      "all": "Semua halaman",
+      "byTag": "Per tag",
+      "compare": "Bandingkan",
+      "existingVsNew": "Lama vs baru",
+      "navigation": "Tampilan halaman"
+    },
+    "tags": {
+      "all": "Semua tag",
+      "new": "Tag baru"
+    },
+    "export": {
+      "csv": "Ekspor CSV",
+      "hint": "Ekspor semua baris yang cocok dan kolom yang terlihat, hingga 5.000 baris. Tag memakai pemisah spasi dan tanda pipe ( | ).",
+      "empty": "Tidak ada halaman yang cocok untuk diekspor.",
+      "tooLarge": "Tampilan ini punya lebih dari {count, number} halaman. Persempit pencarian atau filternya, lalu ekspor lagi. Tidak ada file yang diunduh.",
+      "failed": "Halaman tidak bisa diekspor. Coba lagi."
+    }
+  }
+}

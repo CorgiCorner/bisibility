@@ -1,5 +1,6 @@
 import "server-only";
 
+import { recordMcpConnectedMilestone } from "@/lib/activity/account-milestone-extension";
 import { recordUserActivity } from "@/lib/activity/record-extension";
 import { type ApiAuth, ApiAuthError, authenticateBearer } from "@/lib/api/auth";
 import { checkRateLimit, rateLimitExceeded } from "@/lib/api/ratelimit";
@@ -84,6 +85,17 @@ async function authenticateMcpRequest(req: Request, signal: AbortSignal) {
   if (limit.accountScoped) authorization = auth;
   if (!limit.success) {
     return { response: rateLimitExceeded(limit) };
+  }
+  if (identity.ownerId) {
+    recordMcpConnectedMilestone({
+      userId: identity.ownerId,
+      authKind:
+        auth.kind === "personal_token"
+          ? auth.oauthClientId
+            ? "oauth"
+            : "personal_token"
+          : "project_key",
+    });
   }
 
   return {

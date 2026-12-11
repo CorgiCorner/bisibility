@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Această instanță nu are încă niciun cont. Creează contul de administrator pentru a finaliza configurarea.",
+      "email": "Adresă de email",
+      "name": "Numele tău",
+      "notice": "Primul cont devine administratorul instanței. Toți ceilalți se conectează normal după configurare.",
+      "sendCode": "Continuă",
+      "sendingCode": "Se trimite codul...",
+      "title": "Bine ai venit la bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Configurarea administratorului este deja completă. Conectează-te pentru a continua.",
+      "complete": "Nu am putut finaliza configurarea. Încearcă din nou.",
+      "expiredCode": "Codul este incorect sau a expirat. Cere un cod nou și încearcă din nou.",
+      "requestCode": "Nu am putut trimite codul. Verifică configurația de email a serverului și încearcă din nou."
+    },
+    "frame": {
+      "version": "self-hosted · v{version}"
+    },
+    "metadata": {
+      "description": "Creează contul de administrator pentru această instalare a bisibility.",
+      "title": "Configurează bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] cod OTP de conectare pentru {email}: ******",
+      "description": "Livrarea de e-mail nu este încă configurată, așa că am afișat codul tău în jurnalele serverului. Preluarea lui de acolo confirmă că tu controlezi acest server.",
+      "title": "Preia codul din jurnalele serverului"
+    },
+    "recovery": {
+      "complete": "Finalizează configurarea",
+      "completing": "Se finalizează configurarea"
+    },
+    "status": {
+      "administratorExists": "Această instanță are deja un administrator. Dacă ai nevoie de acces de administrator, ia legătura cu el - sau un operator de server poate reatribui rolul din linia de comandă.",
+      "complete": "Configurarea este completă",
+      "finish": "Finalizează configurarea administratorului",
+      "goToApp": "Mergi la aplicație",
+      "pending": "Această instanță nu are administrator. Contul tău conectat poate finaliza acum configurarea.",
+      "switchAccount": "Schimbă contul",
+      "switchAccountAria": "Deconectează-te și schimbă contul"
+    },
+    "stepper": {
+      "label": "Configurarea instanței",
+      "progress": "Progresul configurării"
+    },
+    "success": {
+      "adminPanel": "Deschide panoul de administrare",
+      "continue": "Mergi la proiectul tău",
+      "description": "Configurarea este completă. Instanța este a ta - conectează apoi un furnizor de date și adaugă primele cuvinte-cheie.",
+      "emailDescription": "Codurile de conectare pentru alți utilizatori au nevoie de un furnizor de email funcțional - adaugă unul în configurația serverului înainte de a invita pe cineva.",
+      "emailTitle": "Urmează: configurează livrarea de email.",
+      "title": "Ești administratorul"
+    },
+    "verify": {
+      "changeEmail": "Folosește alt email",
+      "description": "Am trimis un cod din 6 cifre la <recipient>{email}</recipient>. Introdu-l pentru a verifica adresa.",
+      "resend": "Retrimite codul",
+      "submit": "Verifică și creează contul",
+      "submitting": "Se creează contul de administrator...",
+      "title": "Verifică-ți inboxul"
+    },
+    "validation": {
+      "email": "Introdu o adresă de email validă.",
+      "nameLong": "Numele trebuie să aibă sub 100 de caractere.",
+      "nameRequired": "Introdu-ți numele.",
+      "otp": "Introdu codul din 6 cifre."
+    }
+  }
+}

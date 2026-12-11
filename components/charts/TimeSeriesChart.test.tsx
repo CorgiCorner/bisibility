@@ -259,7 +259,7 @@ describe("TimeSeriesChart markers", () => {
       }
     });
 
-    const cluster = screen.getByRole("button", { name: /adnotacji/ });
+    const cluster = screen.getByRole("button", { name: /adnotacj/ });
     expect(cluster).toHaveAccessibleDescription(/Mapa witryny: dodano 2, usunięto 1/);
     expect(cluster).toHaveAccessibleDescription(/FAQ added/);
     expect(cluster).not.toHaveAccessibleName(/FAQ added/);

@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Táto inštancia zatiaľ nemá žiadne účty. Vytvor účet správcu a nastavenie dokončíš.",
+      "email": "E-mailová adresa",
+      "name": "Tvoje meno",
+      "notice": "Prvý účet sa stane správcom inštancie. Ostatní sa po nastavení prihlásia bežne.",
+      "sendCode": "Pokračovať",
+      "sendingCode": "Odosiela sa kód...",
+      "title": "Vitaj v bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Nastavenie správcu je už dokončené. Prihlás sa a pokračuj.",
+      "complete": "Nastavenie sa nepodarilo dokončiť. Skús to znova.",
+      "expiredCode": "Tento kód je nesprávny alebo jeho platnosť vypršala. Požiadaj o nový kód a skús to znova.",
+      "requestCode": "Kód sa nepodarilo odoslať. Skontroluj nastavenie e-mailu na serveri a skús to znova."
+    },
+    "frame": {
+      "version": "self-hosting · v{version}"
+    },
+    "metadata": {
+      "description": "Vytvor účet správcu pre túto inštaláciu bisibility.",
+      "title": "Nastaviť bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] prihlasovací OTP pre {email}: ******",
+      "description": "Doručovanie e-mailov ešte nie je nastavené, preto sme tvoj kód vypísali do záznamov servera. Keď si ho tam prečítaš, potvrdíš, že tento server ovládaš.",
+      "title": "Kód nájdeš v záznamoch"
+    },
+    "recovery": {
+      "complete": "Dokončiť nastavenie",
+      "completing": "Dokončuje sa nastavenie"
+    },
+    "status": {
+      "administratorExists": "Táto inštancia už má správcu. Ak potrebuješ prístup správcu, požiadaj ho oň. Rolu môže z príkazového riadku priradiť aj prevádzkovateľ servera.",
+      "complete": "Nastavenie je dokončené",
+      "finish": "Dokončiť nastavenie správcu",
+      "goToApp": "Prejsť do aplikácie",
+      "pending": "Táto inštancia nemá správcu. Prihlásený účet môže nastavenie dokončiť teraz.",
+      "switchAccount": "Prepnúť účet",
+      "switchAccountAria": "Odhlásiť sa a prepnúť účet"
+    },
+    "stepper": {
+      "label": "Nastavenie inštancie",
+      "progress": "Priebeh nastavenia"
+    },
+    "success": {
+      "adminPanel": "Otvoriť panel správcu",
+      "continue": "Prejsť do projektu",
+      "description": "Nastavenie je dokončené. Túto inštanciu máš na starosti. Ďalej pripoj poskytovateľa dát a pridaj prvé kľúčové slová.",
+      "emailDescription": "Prihlasovacie kódy pre ostatných používateľov potrebujú funkčného poskytovateľa e-mailu. Pridaj ho do konfigurácie servera skôr, ako niekoho pozveš.",
+      "emailTitle": "Ďalej: nastav doručovanie e-mailov.",
+      "title": "Si správca"
+    },
+    "verify": {
+      "changeEmail": "Použiť iný e-mail",
+      "description": "Na adresu <recipient>{email}</recipient> sme poslali 6-miestny kód. Zadaj ho a adresu overíš.",
+      "resend": "Poslať kód znova",
+      "submit": "Overiť a vytvoriť účet",
+      "submitting": "Vytvára sa účet správcu...",
+      "title": "Skontroluj doručenú poštu"
+    },
+    "validation": {
+      "email": "Zadaj platnú e-mailovú adresu.",
+      "nameLong": "Meno nesmie byť dlhšie ako 100 znakov.",
+      "nameRequired": "Zadaj svoje meno.",
+      "otp": "Zadaj 6-miestny kód."
+    }
+  }
+}

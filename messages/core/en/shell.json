@@ -6,6 +6,7 @@
         "addKeyword": "Rank Tracker: Add keyword",
         "exportKeywords": "Rank Tracker: Export keywords",
         "importCsv": "Rank Tracker: Import CSV",
+        "newProject": "New project",
         "signOut": "Sign out",
         "toggleTheme": "Toggle theme"
       },
@@ -16,7 +17,8 @@
         "keywords": "Keywords",
         "markets": "Markets",
         "navigate": "Navigate",
-        "onThisPage": "On this page"
+        "onThisPage": "On this page",
+        "projects": "Projects"
       },
       "hints": {
         "account": "Account",
@@ -25,6 +27,7 @@
         "keyword": "Keyword",
         "market": "Market",
         "newKeyword": "New keyword",
+        "project": "Project",
         "theme": "Theme",
         "uploadFile": "Upload file"
       },
@@ -35,6 +38,7 @@
       "noMatches": "No matches",
       "open": "open",
       "placeholder": "Search keywords, views and actions...",
+      "placeholderAllProjects": "Search projects and actions...",
       "search": "Search",
       "searchTooltip": "Search ({shortcut})"
     },
@@ -379,7 +383,8 @@
         "manualMode": "Instance admin · Manual mode",
         "schemaDrift": "Instance admin · Schema drift",
         "workerDifferentQueues": "Instance admin · Worker on different queues",
-        "workerDown": "Instance admin · Worker down"
+        "workerDown": "Instance admin · Worker down",
+        "workerStatusUnknown": "Instance admin · Worker status unknown"
       },
       "privacyChoices": "Privacy choices"
     },
@@ -406,7 +411,8 @@
       },
       "limitReached": "{limit, plural, one {# project} other {# projects}} limit reached",
       "limitHelp": "Your account can own up to {limit, plural, one {# project} other {# projects}}. Click to contact support and raise the limit, or delete a project you no longer need.",
-      "limitSupportMessage": "Hi, I'd like to raise my project limit. My account can own up to {limit, plural, one {# project} other {# projects}}."
+      "limitSupportMessage": "Hi, I'd like to raise my project limit. My account can own up to {limit, plural, one {# project} other {# projects}}.",
+      "allProjects": "All projects"
     },
     "writeMode": {
       "migrationSettings": "Migration settings",
@@ -442,8 +448,8 @@
       "cancel": "Cancel",
       "duration": "Usually under a minute",
       "errors": {
-        "keywordLimit": "This package can include up to {limit, number} keywords.",
-        "rankCheckLimit": "This package can include up to {limit, number} rank checks per keyword.",
+        "keywordLimit": "This package can include up to {limit, plural, one {# keyword} other {# keywords}}.",
+        "rankCheckLimit": "This package can include up to {limit, plural, one {# rank check} other {# rank checks}} per keyword.",
         "unsupportedHistory": "This package contains history that cannot be exported."
       },
       "exportError": "Instance import package export failed.",
@@ -502,6 +508,118 @@
     },
     "activation": {
       "action": "Activate a plan"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Frozen"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Project actions",
+        "runCheck": "Run check…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "This project is frozen. <verify>Verify ownership of your website</verify> to activate it.",
+      "quickCheck": {
+        "title": "Run check",
+        "description": "Choose what to check for this project.",
+        "rankCheckTitle": "Rank check",
+        "rankCheckDescription": "{count, plural, one {Check # tracked keyword and review cost before starting.} other {Check all # tracked keywords and review cost before starting.}}",
+        "rankCheckEmpty": "No tracked keywords yet. Open Rank Tracker to add keywords.",
+        "siteAuditTitle": "Site Audit",
+        "siteAuditDescription": "Crawl pages to check technical health and SEO issues.",
+        "domainOverviewTitle": "Domain Overview",
+        "domainOverviewDescription": "Inspect organic traffic, ranking keywords, and domain history.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Review Domain Rating, referring domains, and link profile.",
+        "allKeywordsTitle": "Check all keywords ({count})",
+        "sampleProjectNotice": "Sample projects don't run real checks. Select or create your own project to run live checks.",
+        "paymentUnavailableError": "Pricing is not available for this project's provider connection right now. Check Providers or try again.",
+        "activationRequiredError": "Verify your domain or activate your plan before running live checks.",
+        "subscriptionRequiredError": "A paid plan is required to run this check.",
+        "contextLoadError": "Could not load launch settings. Try again."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Experimentella moduler",
+    "description": "Aktivera en experimentell modul för det här projektet. Inaktiverade moduler visas inte i navigationen.",
+    "module": {
+      "competitors": "Konkurrenter"
+    },
+    "saveError": "Experimentella moduler kunde inte sparas."
+  }
+}

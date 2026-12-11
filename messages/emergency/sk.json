@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Aplikácia nedokázala zobraziť túto stránku. Načítaj ju znova.",
+      "retry": "Znova načítať aplikáciu",
+      "title": "Niečo sa pokazilo"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Späť do aplikácie",
+        "description": "Požiadavku sa nepodarilo dokončiť. Skús to znova alebo sa vráť do aplikácie, kým sa táto stránka neobnoví.",
+        "retry": "Skúsiť znova",
+        "status": "500 - chyba servera",
+        "title": "V aplikácii nastala chyba"
+      },
+      "notFound": {
+        "backToApp": "Späť do aplikácie",
+        "description": "Táto stránka sa mohla presunúť, alebo nikdy neexistovala.",
+        "status": "404 - nenájdené",
+        "title": "Táto stránka nie je k dispozícii"
+      }
+    }
+  }
+}

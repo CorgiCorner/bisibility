@@ -7,12 +7,12 @@
     "steps": {
       "create_project": "Crea tu proyecto",
       "connect_source": "Conecta una fuente de datos",
-      "add_keywords": "Sigue tus primeras palabras clave",
+      "add_keywords": "Monitoriza tus primeras palabras clave",
       "first_check": "Ejecuta tu primera comprobación de posiciones",
       "confirm_competitors": "Confirma los competidores"
     },
     "result": {
-      "completedChecks": "{count, plural, one {# comprobación de posición completada} other {# comprobaciones de posición completadas}}",
+      "completedChecks": "{count, plural, one {# comprobación de posiciones completada} other {# comprobaciones de posiciones completadas}}",
       "moreCount": "+{count, number}",
       "more": {
         "competitors": "{count, plural, one {y # competidor más} other {y # competidores más}}",
@@ -25,50 +25,51 @@
       "connect_source": "Conectar fuente de datos",
       "add_keywords": "Añadir palabras clave",
       "run_first_check": "Ejecutar la comprobación",
-      "run_first_check_now": "Mejor, ejecutarla ahora"
+      "run_first_check_now": "Ejecutarla ahora"
     },
     "state": {
       "needs_data_source": "Antes necesitas una fuente de datos",
       "needs_keywords": "Antes necesitas palabras clave",
       "needs_first_check": "Antes necesitas los resultados de la primera comprobación",
-      "running": "En curso: {completed, number} de {total, number} comprobaciones completadas",
+      "running": "En curso: {completed, number} de {total, plural, one {# comprobación completada} other {# comprobaciones completadas}}",
       "scheduledToday": "Programada: se ejecuta hoy a las {time} ({timezone})",
       "scheduledTomorrow": "Programada: se ejecuta mañana a las {time} ({timezone})",
       "scheduledInDays": "Programada: se ejecuta dentro de {days, number} {days, plural, one {día} other {días}} a las {time} ({timezone})"
     },
     "walkthrough": {
       "create_project": {
-        "active": "Ponle nombre al proyecto que quieres seguir. Puedes actualizar sus datos más adelante en Ajustes del proyecto.",
-        "done": "Esto es lo que ha ocurrido al crear el proyecto: un dominio, con todas las comprobaciones e importaciones acotadas a él. El nombre y el dominio están en Ajustes del proyecto."
+        "active": "Ponle nombre al proyecto que quieres monitorizar. Puedes actualizar sus datos más adelante en «Ajustes del proyecto».",
+        "done": "Esto es lo que ha ocurrido al crear el proyecto: un dominio, con todas las comprobaciones e importaciones acotadas a él. El nombre y el dominio están en «Ajustes del proyecto»."
       },
       "add_keywords": {
-        "active": "Escribe o pega tus palabras clave, una por línea. Descartamos las que ya estás siguiendo.",
-        "done": "Esto es lo que ha ocurrido al añadir tus primeras palabras clave: cada una lleva su propio mercado y dispositivo, y puedes editarlos en su fila en Seguimiento de posiciones."
+        "active": "Escribe o pega tus palabras clave, una por línea. Descartamos las que ya monitorizas.",
+        "done": "Esto es lo que ha ocurrido al añadir tus primeras palabras clave: cada una lleva su propio mercado y dispositivo, y puedes editarlos en su fila en Rank Tracker."
       },
       "connect_source": {
         "active": "Search Console añade datos de tráfico gratuitos. Elige una fuente de datos de posiciones para comprobarlas en tiempo real.",
-        "done": "Tu fuente de datos de posiciones está configurada. Revisa su origen y los ajustes de uso en Proveedores."
+        "done": "Tu fuente de datos de posiciones está configurada. Revisa su origen y los ajustes de uso en «Proveedores»."
       },
       "first_check": {
-        "active": "Ejecuta la primera comprobación para recoger las posiciones de las palabras clave que sigues. Los ajustes de las comprobaciones están en los ajustes de seguimiento del proyecto.",
-        "done": "La primera comprobación completada guardó posiciones y URL para sus objetivos. Las palabras clave nuevas siguen en modo manual hasta que las añadas a un horario en Ejecuciones → Horarios."
+        "active": "Ejecuta la primera comprobación para recoger las posiciones de las palabras clave en seguimiento. Los ajustes de las comprobaciones están en los ajustes de seguimiento del proyecto.",
+        "done": "La primera comprobación completada ha guardado posiciones y URL para sus objetivos. Las palabras clave nuevas siguen en modo manual hasta que las añadas a una programación en «Ejecuciones → Programaciones».",
+        "ready": "Verify your domain in the card above to run your first rank check free."
       }
     },
     "competitors": {
       "blocked": "Las sugerencias se basan en tus comprobaciones de posiciones completadas. Este paso se abre después de la primera comprobación.",
-      "ready": "Elige los competidores que quieres seguir. Puedes cambiarlo más adelante en Ajustes.",
-      "skipped": "Paso omitido. No se sigue ningún competidor y la cuota de voz permanece desactivada hasta que confirmes una selección.",
-      "confirmed": "Confirmado. Ya estás siguiendo los competidores que has seleccionado.",
-      "none": "Todavía no hay sugerencias. Añade un competidor o hazlo más adelante en Ajustes.",
+      "ready": "Elige los competidores que quieres monitorizar. Puedes cambiarlo más adelante en «Ajustes».",
+      "skipped": "Paso omitido. No se monitoriza ningún competidor y la cuota de voz permanece desactivada hasta que confirmes una selección.",
+      "confirmed": "Confirmado. Ya estás monitorizando los competidores que has seleccionado.",
+      "none": "Todavía no hay sugerencias. Añade un competidor o hazlo más adelante en «Ajustes».",
       "review": "Revisar competidores",
       "addOwn": "Añadir uno propio",
       "skip": "Omitir por ahora",
       "modalAdd": "Añadir competidor",
       "modalReview": "Revisar competidores",
-      "trackSelected": "Seguir los seleccionados",
-      "trackCount": "Seguir {count, number} {count, plural, one {competidor} other {competidores}}",
+      "trackSelected": "Monitorizar los seleccionados",
+      "trackCount": "Monitorizar {count, number} {count, plural, one {competidor} other {competidores}}",
       "saving": "Guardando…",
-      "select": "Selecciona los dominios que quieres seguir.",
+      "select": "Selecciona los dominios que quieres monitorizar.",
       "noneLeft": "No quedan sugerencias. Puedes añadir tu propio competidor.",
       "back": "Atrás",
       "cancel": "Cancelar",
@@ -89,12 +90,12 @@
       },
       "suggestions": {
         "suggestedTitle": "Competidores sugeridos",
-        "suggestedDescription": "Aparecen en al menos dos palabras clave distintas sin marca.",
+        "suggestedDescription": "Aparecen en al menos dos palabras clave distintas que no son de marca.",
         "otherTitle": "Otros dominios en los resultados",
-        "otherDescription": "Estos resultados por sí solos no demuestran que haya competencia. Añade un dominio solo si compite con tu sitio.",
-        "evidence": "aparece en {seenOn, number} de {of, number} palabras clave / mejor n.º {bestPosition, number}",
+        "otherDescription": "Estos resultados por sí solos no demuestran que haya competencia. Añade un dominio solo si compite con tu sitio web.",
+        "evidence": "aparece en {seenOn, number} de {of, plural, one {# palabra clave} other {# palabras clave}} / mejor n.º {bestPosition, number}",
         "platform": "{coverage}; plataforma o directorio",
-        "limited": "{coverage}; evidencia limitada",
+        "limited": "{coverage}; datos limitados",
         "remove": "Quitar"
       }
     },

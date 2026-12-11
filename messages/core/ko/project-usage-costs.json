@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "요금제, 프로바이더 예산, SEO에 들어가는 총비용을 한눈에 확인하세요.",
+    "lifetimeHint": "평생 이용권 비용은 36개월에 걸쳐 나눠요. 일부만 지난 달은 일할 계산해요.",
+    "dash": "-",
+    "tiles": {
+      "seo": "이번 달 SEO 비용",
+      "seoHint": "이 프로젝트 분담분",
+      "provider": "프로바이더 작업",
+      "providerHint": "순위 조회, 리서치, AI 실행",
+      "subscriptions": "구독",
+      "subscriptionsHint": "정기 결제 도구",
+      "custom": "사용자 지정 항목",
+      "customHint": "일회성 항목",
+      "empty": "이번 달에 기록된 내용이 없어요."
+    },
+    "card": {
+      "title": "구독",
+      "description": "벤더 정가가 아니라 실제로 지불하는 금액이에요.",
+      "add": "비용 추가",
+      "emptyTitle": "SEO에 드는 비용을 기록하세요",
+      "emptyDescription": "결제 중인 도구를 추가하면 리포트에서 결과와 비용을 함께 볼 수 있어요. 연결된 프로바이더의 사용량은 자동으로 기록돼요.",
+      "menu": "{name} 항목 작업",
+      "edit": "편집",
+      "end": "종료",
+      "delete": "삭제",
+      "deleteTitle": "이 비용을 삭제할까요?",
+      "deleteBody": "SEO 비용에서 {name} 항목을 제거해요.",
+      "cancel": "취소",
+      "columns": {
+        "item": "항목",
+        "type": "유형",
+        "plan": "요금제",
+        "perMonth": "월 비용",
+        "actions": "작업",
+        "project": "이 프로젝트 분담분"
+      },
+      "deleteShared": "이 항목은 다른 프로젝트 {count, plural, other {#개}}에서도 사용 중이에요. 삭제하면 모든 프로젝트에서 제거돼요."
+    },
+    "kinds": {
+      "seo_tool": "SEO 도구",
+      "ai": "AI",
+      "analytics": "애널리틱스",
+      "custom": "사용자 지정"
+    },
+    "billing": {
+      "monthly": "월간",
+      "yearly": "연간",
+      "lifetime": "평생",
+      "one_off": "일회성"
+    },
+    "notes": {
+      "trialUntil": "{date}까지 체험",
+      "discountUntil": "{date}까지 -{percent, number}%"
+    },
+    "drawer": {
+      "addTitle": "비용 추가",
+      "editTitle": "비용 편집",
+      "tool": "도구",
+      "name": "사용자 지정 도구",
+      "suggest": "목록에 없나요? 제안해 주세요",
+      "plan": "요금제",
+      "planHint": "요금제 이름을 입력하거나 일반적인 요금제를 선택하세요.",
+      "billing": "결제 주기",
+      "amount": "금액",
+      "currency": "통화",
+      "priceChanges": "체험 및 할인",
+      "trialUntil": "무료 체험 종료일",
+      "discount": "할인",
+      "percent": "퍼센트",
+      "money": "금액",
+      "forMonths": "개월 수 기준",
+      "untilDate": "종료 날짜 기준",
+      "months": "개월",
+      "none": "없음",
+      "partial": "이 비용의 일부만 이 프로젝트에 해당해요",
+      "partialHint": "선택한 분담분만 이 프로젝트 비용으로 계산해요.",
+      "lands": "이 프로젝트 반영 금액: 월 {amount}",
+      "landsOnce": "이 프로젝트 반영 금액: {amount}",
+      "started": "시작일",
+      "footnote": "벤더 정가가 아니라 실제로 지불하는 금액",
+      "cancel": "취소",
+      "submit": "비용 추가",
+      "save": "저장",
+      "then": "이후",
+      "until": "까지",
+      "aMonth": "월",
+      "saveError": "이 비용을 저장하지 못했어요.",
+      "errors": {
+        "amount": "금액을 입력하세요.",
+        "name": "이름을 입력하세요.",
+        "projects": "이 프로젝트를 포함하세요.",
+        "percent": "소수점 둘째 자리까지, 0에서 100 사이의 퍼센트를 입력하세요.",
+        "trial": "체험 종료일은 시작일과 같거나 이후여야 해요.",
+        "discount": "할인과 종료 시점을 입력하세요.",
+        "date": "올바른 날짜를 입력하세요.",
+        "customType": "80자 이내로 입력하세요."
+      },
+      "nameHint": "구독 목록에 표시되는 이 도구의 이름이에요.",
+      "description": "프로젝트 지출을 기록해 비용을 더 명확하게 파악하세요.",
+      "customType": "사용자 지정 유형",
+      "customTypeHint": "예: 호스팅, CRM, 디자인"
+    }
+  }
+}

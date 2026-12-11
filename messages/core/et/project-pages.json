@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Lisa valitutele silt",
+      "choose": "Silt",
+      "check": "Kontrolli Core Web Vitalsit",
+      "clear": "Tühjenda",
+      "remove": "Eemalda silt",
+      "selected": "{count, plural, one {# valitud} other {# valitud}}"
+    },
+    "byTag": {
+      "addToPages": "Lisa lehtedele",
+      "cancel": "Tühista",
+      "columns": {
+        "actions": "Toimingud",
+        "existing": "Olemasolevad",
+        "keywords": "Märksõnad",
+        "new": "Uued",
+        "removed": "Eemaldatud",
+        "pages": "Lehed",
+        "rule": "Reegel",
+        "tag": "Silt",
+        "type": "Tüüp"
+      },
+      "edit": "Muuda reeglit",
+      "empty": "Lehtedel pole veel silte.",
+      "hide": "Peida",
+      "keywordOnly": "{count, plural, one {Veel # silt on ainult märksõnadel: {names}} other {Veel # silti on ainult märksõnadel: {names}}}",
+      "kind": {
+        "manual": "Käsitsi",
+        "path_pattern": "Teekonnamuster",
+        "sitemap": "Saidikaart",
+        "url_list": "URL-ide loend"
+      },
+      "lead": "Üks siltide komplekt kogu projekti jaoks: sama silt võib olla nii lehtedel kui ka märksõnadel.",
+      "manage": "Halda silte seadetes",
+      "remove": "Eemalda lehtedelt",
+      "removeBody": "Silt jääb märksõnadele. Lehtede seosed ja lehereegel eemaldatakse.",
+      "removeConfirm": "Eemalda lehtedelt",
+      "removeTitle": "Eemalda silt {name} lehtedelt",
+      "ruleHand": "lisatud käsitsi",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL-i}}",
+      "show": "Näita",
+      "tableLabel": "Sildid lehtedel"
+    },
+    "columns": {
+      "aiCitations": "AI-viited",
+      "clicks": "Klikid",
+      "conversions": "Konv.",
+      "conversionsConnect": "Ühenda analüütika",
+      "conversionsEmpty": "Sellel lehel pole perioodil konversioone.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Näit.",
+      "index": "Indeks",
+      "keywords": "Märksõnad",
+      "openUrl": "Ava {path}",
+      "page": "Leht",
+      "position": "Pos.",
+      "sessions": "Seansid",
+      "sitemap": "Saidikaart",
+      "status": "Olek",
+      "tags": "Sildid",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Lisa märkus",
+      "annotationLabel": "Muutuse hetk",
+      "annotationOption": "Märkus · {date} · {title}",
+      "caveat": "See näitab suunda, mitte tõendit. Muud sündmused, näiteks Google’i uuendused, mõjutavad mõlemat rühma. Vaata G-markereid.",
+      "changed": "Muudetud",
+      "chartLabel": "Indeksipõhine muutus",
+      "chooseAnnotation": "Vali märkus",
+      "dayOf": "{day, number}. päev 28-st. Mõõdiku {metric} muutus protsentides võrreldes {day, plural, one {päevaga} other {# päevaga}} enne muudatust.",
+      "differenceLabel": "Erinevus",
+      "emptyAnnotations": "Märkmeid veel pole.",
+      "emptyAnnotationsAction": "Lisa märkus",
+      "emptyOverlap": "Need sildid hõlmavad samu lehti, seega muutmata rühma pole.",
+      "emptyTags": "Lehesilte veel pole.",
+      "emptyTagsAction": "Lisa lehtedele silte",
+      "finished": "Lõpetatud",
+      "forecastLabel": "Praeguseks prognoositud",
+      "forecastUnavailable": "Prognoos pole selles versioonis saadaval",
+      "groupDetail": "{count, plural, one {# leht} other {# lehte}}, {metric} võrreldes varasemaga",
+      "madeToday": "Muudatus tehti täna. Tulemused hakkavad tulema homsest.",
+      "metric": {
+        "clicks": "Klikid",
+        "impressions": "Näitamised",
+        "sessions": "Seansid"
+      },
+      "metricLabel": "Mõõdik",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Jälgimisel",
+      "notEnough": "Andmeid pole piisavalt",
+      "notEnoughClicks": "Klikkide kohta pole piisavalt andmeid, proovi näitamisi",
+      "overlap": "{count, plural, one {# lehel on mõlemad sildid ja see jäetakse mõlemast rühmast välja.} other {# lehel on mõlemad sildid ja need jäetakse mõlemast rühmast välja.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} p võrreldes muutmata lehtedega} negative {{points, number} p võrreldes muutmata lehtedega} other {0 p võrreldes muutmata lehtedega}}",
+      "seriesChanged": "Muudetud lehed",
+      "seriesUnchanged": "Muutmata lehed",
+      "source": {
+        "analytics": "peamine analüütika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Silt: {name} · {pages, plural, one {# leht} other {# lehte}}",
+      "unchanged": "Muutmata",
+      "unconnected": "Selle mõõdiku kasutamiseks ühenda {source}",
+      "waiting": "Ootel"
+    },
+    "cwv": {
+      "checked": "Kontrolliti {count, plural, one {# leht} other {# lehte}}.",
+      "error": {
+        "invalid_key": "PageSpeed Insightsi API-võti lükati tagasi.",
+        "no_sample": "Vali lehed, mis kuuluvad sellesse projekti.",
+        "not_connected": "Enne kontrollimist ühenda PageSpeed Insights.",
+        "quota": "PageSpeed Insightsi kvoot on täis. Proovi hiljem uuesti."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Vajab parandamist",
+      "none": "-",
+      "pass": "Korras",
+      "poor": "Halb",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Pärisandmed tegelikelt kasutajatelt",
+        "lab": "Laborihinnang",
+        "origin": "Baasaadressi taseme kasutusandmed"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Hiljem lisatud lehed liituvad automaatselt",
+      "cancel": "Tühista",
+      "errors": {
+        "exclude_invalid": "Sisesta välistusmuster, mis algab märgiga /.",
+        "invalid_url": "Sisesta selle saidi teekond või URL.",
+        "must_start_with_slash": "Muster peab algama märgiga /.",
+        "required": "Sisesta muster.",
+        "sitemap_required": "Vali saidikaart.",
+        "tag_required": "Sisesta sildi nimi.",
+        "too_long": "See muster on liiga pikk.",
+        "too_many_urls": "Reegel võib sisaldada kuni 2000 URL-i.",
+        "too_many_wildcards": "Muster võib kasutada kuni 16 metamärki."
+      },
+      "exclude": "Välista",
+      "excludeAdd": "Lisa",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Eemalda {pattern}",
+      "handNote": "Ükski reegel ei vasta lehtedele. Lisa see silt lehtedele käsitsi.",
+      "keywordHint": "Silt {name} on juba {count, plural, one {# märksõnal} other {# märksõnal}}",
+      "pattern": "Muster",
+      "patternHint": "'{slug}' = üks teekonnasegment. * = mis tahes.",
+      "preview": "Vastab {count, plural, one {# lehele} other {# lehele}}",
+      "previewFailed": "Eelvaadet ei õnnestunud laadida.",
+      "previewMore": "ja veel {count, number}",
+      "rule": "Reegel",
+      "save": "Salvesta silt",
+      "saveFailed": "Silti ei õnnestunud salvestada.",
+      "sitemap": "Saidikaart",
+      "sitemapChoose": "Vali saidikaart",
+      "sitemapEmpty": "Saidikaardi URL-i pole veel teada.",
+      "tag": "Silt",
+      "tagHint": "Vali olemasolev silt või sisesta uus.",
+      "tagKeywords": "Lisa silt ka märksõnadele, mille sihtlehed need on",
+      "titleEdit": "Muuda silti {name}",
+      "titleNew": "Uus silt",
+      "urls": "URL-ide loend",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Leht ilmub siia, kui mõni allikas näeb selle URL-i. Need allikad saavad lehti lisada.",
+      "filtered": "Nende filtritega lehti ei leitud.",
+      "title": "Lehti veel pole"
+    },
+    "existing": {
+      "allTags": "Kõik sildid",
+      "columns": {
+        "existing": "Olemasolevad",
+        "existingMetric": "Olemasolevad: {metric}",
+        "fresh": "Uued",
+        "freshMetric": "Uued: {metric}",
+        "share": "Uute osakaal",
+        "tag": "Silt"
+      },
+      "disabled": "{source} pole ühendatud",
+      "disabledConversions": "Konversioonide graafiku jaoks ühenda analüütika",
+      "emptyBody": "Hetktõmmis on kuupäev ja sel päeval olemas olnud URL-ide loend. Mõõdikud jäävad iga allika juurde, nii et mis tahes mõõdiku saab jagada hetktõmmise päeval olemas olnud lehtedeks ja hiljem lisatud lehtedeks.",
+      "emptyTitle": "Lehtede hetktõmmist veel pole",
+      "metric": {
+        "ai_cites": "AI-viited",
+        "clicks": "Klikid",
+        "conversions": "Konversioonid",
+        "option": "{metric} · {source}",
+        "sessions": "Seansid"
+      },
+      "metricLabel": "Mõõdik",
+      "noSource": "Ühenda Search Console, analüütika või AI Visibility, et võrrelda hetktõmmise päeval olemas olnud lehti hiljem lisatud lehtedega.",
+      "rolling": "Seansid kasutavad viimast libisevat 28 päeva akent, mitte päevast kogusummat.",
+      "series": {
+        "existing": "Olemasolevad lehed",
+        "fresh": "Uued lehed",
+        "removed": "Eemaldatud lehed"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Viimased 28 päeva",
+        "since": "Alates hetktõmmisest"
+      },
+      "spanLabel": "Periood",
+      "summaryExisting": "Olemasolevad lehed {total, number} · {pages, number} / {snapshot, plural, one {# leht} other {# lehte}}",
+      "summaryFresh": "Uued lehed {total, number} · {pages, plural, one {# leht} other {# lehte}} lisatud pärast hetktõmmist",
+      "summaryRemoved": "Eemaldatud {total, number} · {pages, plural, one {# leht} other {# lehte}} kadus saidikaardilt",
+      "tableLabel": "Olemasolevad ja uued lehed siltide kaupa",
+      "title": "{metric} kokku alates hetktõmmisest"
+    },
+    "filters": {
+      "any": "Kõik",
+      "clear": "Tühjenda filtrid",
+      "index": "Indeks",
+      "label": "Filtrid",
+      "sitemap": "Saidikaart",
+      "source": "Allikas",
+      "title": "Filtrid",
+      "coverage": "Katvuse olek",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Kontrollimata",
+        "needs_work": "Vajab parandamist",
+        "pass": "Korras",
+        "poor": "Halb"
+      },
+      "clearCoverage": "Eemalda katvuse olek {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indekseeritud",
+      "inspection_failed": "Kontroll ebaõnnestus",
+      "not_checked": "Kontrollimata",
+      "not_indexed": "Indekseerimata"
+    },
+    "columnNotConnected": "{source} pole ühendatud",
+    "keywordsLink": "Lehe {path} märksõnad",
+    "loadFailed": "Lehtede loendit ei õnnestunud laadida.",
+    "missing": "Selle lehe kohta pole allika {source} andmeid.",
+    "paste": {
+      "added": "{count, plural, one {# lisatud} other {# lisatud}}",
+      "cancel": "Tühista",
+      "description": "Üks URL või teekond rea kohta, kuni 500 rida.",
+      "existing": "{count, plural, one {# juba loendis} other {# juba loendis}}",
+      "label": "URL-id",
+      "line": "Rida {line, number}: {value} – {reason}",
+      "placeholder": "/docs",
+      "rejected": "Tagasi lükatud read",
+      "submit": "Lisa lehed",
+      "title": "Kleebi URL-id"
+    },
+    "plausibleWindow": "Plausible hoiab libisevat 28 päeva akent.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "See URL on teisel saidil.",
+      "invalid": "Sisesta selle saidi URL või teekond.",
+      "missingDomain": "Sellel projektil pole saidi domeeni.",
+      "tooMany": "Ühe uuendusega saab lisada ainult 50 000 URL-i.",
+      "tooManyLines": "Kleebi kuni 500 rida."
+    },
+    "refresh": {
+      "done": "Lehed värskendatud ({count, number}).",
+      "failed": "Lehti ei õnnestunud värskendada."
+    },
+    "search": {
+      "label": "Otsi teekonna järgi",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Kõik",
+      "inSnapshot": "Hetktõmmises",
+      "listed": "Saidikaardis",
+      "new": "Uued",
+      "notListed": "Pole saidikaardis",
+      "removed": "Eemaldatud"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# leht} other {# lehte}}",
+      "bannerRegistry": "Sellel projektil polnud saidikaarti, seega loetleb hetktõmmis kõik registri lehed. Mõõdikuid ei kopeerita. Iga allikas hoiab oma igapäevast ajalugu.",
+      "bannerSitemap": "Mõõdikuid ei kopeerita. Iga allikas hoiab oma igapäevast ajalugu, nii et mis tahes mõõdiku saab jagada sel päeval olemas olnud lehtedeks ja hiljem lisatud lehtedeks.",
+      "bannerTitle": "{label} hetktõmmis · {date}",
+      "button": "Salvesta lehtede hetktõmmis",
+      "cancel": "Tühista",
+      "confirmBody": "Uus hetktõmmis saab võrdluse lähtepunktiks. Praegune arhiveeritakse, mitte ei kustutata.",
+      "confirmTitle": "Kas salvestada lehtede uus hetktõmmis?",
+      "dateLabel": "Lähtepunkt {date}",
+      "failed": "Hetktõmmist ei õnnestunud salvestada.",
+      "openAnnotations": "Ava jaotises „Märkmed“",
+      "replace": "Salvesta uus hetktõmmis",
+      "taken": "Lehtede hetktõmmis salvestatud ({count, plural, one {# leht} other {# lehte}}).",
+      "results": "Vaata tulemusi alates sellest hetktõmmisest"
+    },
+    "status": {
+      "gone": "Kadunud · {day, number}. päev",
+      "in_snapshot": "Hetktõmmises",
+      "new": "Uus · {day, number}. päev",
+      "redirected": "Ümber suunatud · {day, number}. päev",
+      "removed": "Eemaldatud · {day, number}. päev"
+    },
+    "sitemapState": {
+      "listed": "Loendis",
+      "notListed": "Pole loendis",
+      "notChecked": "Saidikaarti pole kontrollitud",
+      "notCheckedCell": "Kontrollimata",
+      "notCheckedHint": "Saadaval pärast seda, kui saidikaardi jälgija on projekti saidikaardi läbi lugenud.",
+      "lastRead": "Viimane edukas lugemine: {date} UTC",
+      "freshnessHint": "Kuuluvus põhineb viimase 48 tunni edukatel lugemistel. Pärast saidikaardi lugemist esmakordselt nähtud lehed jäävad kontrollimata olekusse, kuni kõik saidikaardid on uuesti loetud.",
+      "absenceNotChecked": "Pole saidikaardis: kontrollimata"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-viited",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analüütika",
+      "analyticsConversions": "Analüütika / konversioonid",
+      "manual": "Käsitsi",
+      "page_indexing": "Indeks",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Saidikaart"
+    },
+    "sourcesLine": {
+      "add": "Lisa allikas",
+      "connect": "Ühenda",
+      "hint": "Seansside ja konversioonide peamine allikas. Muutmiseks klõpsa.",
+      "label": "Veerud allikast",
+      "paste": "Kleebi URL-id",
+      "refresh": "Värskenda kohe",
+      "refreshing": "Värskendamine",
+      "state": {
+        "beta": "Beeta",
+        "connected": "Ühendatud",
+        "not_connected": "Ühendamata"
+      }
+    },
+    "tableLabel": "Projekti lehed",
+    "tabs": {
+      "all": "Kõik lehed",
+      "byTag": "Siltide kaupa",
+      "compare": "Võrdle",
+      "existingVsNew": "Olemasolevad vs uued",
+      "navigation": "Lehtede vaated"
+    },
+    "tags": {
+      "all": "Kõik sildid",
+      "new": "Uus silt"
+    },
+    "export": {
+      "csv": "Ekspordi CSV",
+      "hint": "Ekspordi kõik sobivad read ja nähtavad veerud, kuni 5000 rida. Sildid eraldatakse tühikutega ümbritsetud püstkriipsuga ( | ).",
+      "empty": "Eksportimiseks sobivaid lehti pole.",
+      "tooLarge": "Selles vaates on üle {count, number} lehe. Kitsenda otsingut või filtreid ja ekspordi uuesti. Faili ei laaditud alla.",
+      "failed": "Lehti ei õnnestunud eksportida. Proovi uuesti."
+    }
+  }
+}

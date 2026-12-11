@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {Nicio preferință salvată} one {# preferință salvată} few {# preferințe salvate} other {# de preferințe salvate}}"
+    }
+  }
+}

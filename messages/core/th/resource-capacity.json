@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "ทรัพยากร",
+    "projects": "โปรเจกต์",
+    "scheduledKeywords": "คีย์เวิร์ดที่ตั้งกำหนดเวลา",
+    "scheduleFrequencies": "ความถี่ของกำหนดเวลา",
+    "trackedPrompts": "พรอมต์ที่ติดตาม",
+    "promptSchedules": "ความถี่ของกำหนดเวลาพรอมต์",
+    "competitorsPerProject": "คู่แข่งต่อโปรเจกต์",
+    "alertRulesAndWebhooks": "กฎการเตือนและ Webhook",
+    "usage": "ใช้ไป {used} จาก {limit} ที่ขอ: {requested}",
+    "crawlPagesPerCrawl": "หน้าต่อการ Crawl",
+    "concurrentCrawls": "การ Crawl พร้อมกัน",
+    "teamMembers": "สมาชิกในทีม"
+  }
+}

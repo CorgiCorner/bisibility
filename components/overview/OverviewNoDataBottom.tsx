@@ -88,12 +88,11 @@ export function ViewAllKeywordsButton({ projectRef }: Readonly<{ projectRef: str
   const t = useTranslations("projectDashboard.dashboard");
   return (
     <Button
-      className="self-end"
+      className="self-start"
       component="a"
       endIcon={<CaretRight size={15} weight="regular" />}
       href={appPath(projectRef, "rank-tracker")}
       style={{
-        alignSelf: "flex-start",
         "--control-hover-border-color": "var(--accent)",
         "--control-hover-color": "var(--accent-text)",
         gap: "7px",

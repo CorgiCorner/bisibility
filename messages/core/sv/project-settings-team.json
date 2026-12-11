@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Medlemmar",
+      "description": "Alla som har tillgång till {domain}.",
+      "thisProject": "det här projektet",
+      "accessSince": "Projektåtkomst sedan {date}.",
+      "you": "du",
+      "updatingRole": "Uppdaterar rollen...",
+      "inviteMember": "Bjud in medlem",
+      "viewerAudit": "Läsbehörig / granskning",
+      "role": {
+        "admin": "Admin",
+        "editor": "Redaktör",
+        "owner": "Ägare",
+        "viewer": "Läsbehörig"
+      },
+      "roleDescription": {
+        "admin": "Inställningar, medlemmar och nycklar",
+        "editor": "Sökord, bevakningar och vyer",
+        "viewer": "Dashboards och exporter"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Åtgärder för {name}",
+      "auditExplanation": "Läsbehörig / granskning är en hanterad granskningsroll och kan inte användas som en vanlig tilldelningsbar roll.",
+      "changeRole": "Ändra roll",
+      "transferOwnership": "Överlåt ägarskap",
+      "removeFromProject": "Ta bort från projektet",
+      "backToActions": "Tillbaka till åtgärder"
+    },
+    "invite": {
+      "done": "Klar",
+      "cancel": "Avbryt",
+      "sending": "Skickar",
+      "send": "Skicka inbjudan",
+      "title": "Bjud in en teammedlem",
+      "description": "Personen får tillgång till {domain}.",
+      "sentTitle": "Inbjudan har skickats",
+      "sentDescription": "Vi har skickat en inbjudan via e-post till {email}. Du kan också dela länken direkt.",
+      "copyLink": "Kopiera inbjudningslänk",
+      "email": "E-postadress",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Ange en e-postadress till teammedlemmen.",
+      "role": "Roll",
+      "roleDescription": {
+        "admin": "Kan hantera inställningar, teammedlemmar och nycklar.",
+        "editor": "Kan hantera sökord, taggar och bevakningsregler.",
+        "viewer": "Kan visa dashboards, exporter och rapporter."
+      }
+    },
+    "pending": {
+      "title": "Väntande inbjudningar",
+      "description": "Skickade och ännu inte accepterade.",
+      "empty": "Inga väntande inbjudningar.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Inbjuden av {inviter}",
+      "expired": "Utgången",
+      "resend": "Skicka igen",
+      "revokeFor": "Återkalla inbjudan till {email}",
+      "resendSuccess": "En ny inbjudan har skickats till {email}.",
+      "expiresIn": "{unit, select, hour {går ut om {count, plural, one {# timme} other {# timmar}}} day {går ut om {count, plural, one {# dag} other {# dagar}}} other {går ut snart}}",
+      "expiredAgo": "{unit, select, hour {utgick för {count, plural, one {# timme} other {# timmar}} sedan} day {utgick för {count, plural, one {# dag} other {# dagar}} sedan} other {utgången}}",
+      "invitedAgo": "{unit, select, hour {inbjöds för {count, plural, one {# timme} other {# timmar}} sedan} day {inbjöds för {count, plural, one {# dag} other {# dagar}} sedan} other {inbjuden}}",
+      "invitedNow": "inbjöds nyss"
+    },
+    "roles": {
+      "title": "Roller och åtkomst",
+      "description": "Vad varje roll kan göra; rollen ändras på medlemmens rad.",
+      "capability": "Behörighet",
+      "view": "Visa dashboards, sökord och exporter",
+      "edit": "Lägga till och redigera sökord, bevakningar och vyer",
+      "delete": "Ta bort sökord, bevakningar och konkurrenter",
+      "keys": "Skapa och återkalla API-nycklar och hooks",
+      "manage": "Bjuda in och hantera medlemmar",
+      "audit": "Läsa granskningsloggen",
+      "billing": "Fakturering",
+      "ownership": "Överlåta ägarskap och ta bort projektet",
+      "permission": "{role}: {capability}: {allowed, select, true {tillåtet} other {inte tillåtet}}",
+      "footnote": "Ägaren är unik och kan överlåta ägarskapet. Varje rolländring skrivs till granskningsloggen. Befintliga granskningsbehörigheter visas på medlemsraderna och kan inte tilldelas här."
+    },
+    "errors": {
+      "teamChange": "Teamändringen misslyckades.",
+      "roleChange": "Rollen kunde inte ändras.",
+      "inviteSend": "Inbjudan kunde inte skickas.",
+      "inviteUnavailable": "Inbjudningar är inte tillgängliga för det här projektet.",
+      "inviteMailer": "E-postleverans är inte konfigurerad för teaminbjudningar.",
+      "memberExists": "Den här användaren är redan medlem.",
+      "memberNotEditable": "Den här medlemmen kan inte redigeras.",
+      "inviteNotFound": "Inbjudan hittades inte.",
+      "lastManager": "Minst en admin eller ägare måste finnas kvar i projektet.",
+      "chooseNewOwner": "Välj en annan projektmedlem som ska bli ägare.",
+      "inviteTemporarilyUnavailable": "Inbjudningar är tillfälligt inte tillgängliga. Försök igen om en stund.",
+      "inviteRateLimitedSeconds": "För många inbjudningar har skickats. Försök igen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRateLimitedMinutes": "För många inbjudningar har skickats. Försök igen om {count, plural, one {# minut} other {# minuter}}.",
+      "inviteRecentlySentSeconds": "Den här inbjudan skickades nyligen. Försök igen om {count, plural, one {# sekund} other {# sekunder}}.",
+      "inviteRecentlySentMinutes": "Den här inbjudan skickades nyligen. Försök igen om {count, plural, one {# minut} other {# minuter}}.",
+      "action": "Teamåtgärden kunde inte slutföras."
+    }
+  }
+}

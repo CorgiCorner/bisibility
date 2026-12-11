@@ -141,13 +141,25 @@ export async function readCatalogDirectory(directory: string): Promise<MessageCa
   return mergeMessageCatalogs(...fragments);
 }
 
-export async function validateActivatedCatalogs(catalogRoot: string) {
+/**
+ * `optionalNamespaces` lists root namespaces a non-English locale may omit while it serves the
+ * English catalog in their place. A locale that ships one of them still needs full parity.
+ */
+export async function validateActivatedCatalogs(
+  catalogRoot: string,
+  optionalNamespaces: readonly string[] = [],
+) {
   const english = await readCatalogDirectory(resolve(catalogRoot, "en"));
   const issues = validateCatalogParity(english, english);
 
   for (const locale of activeLocaleValues) {
     const catalog = locale === "en" ? english : await readCatalogDirectory(resolve(catalogRoot, locale));
-    issues.push(...validateCatalogParity(english, catalog));
+    const reference = Object.fromEntries(
+      Object.entries(english).filter(
+        ([namespace]) => !optionalNamespaces.includes(namespace) || namespace in catalog,
+      ),
+    );
+    issues.push(...validateCatalogParity(reference, catalog));
   }
 
   return { english, issues };

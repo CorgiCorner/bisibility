@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Käivitused",
+      "runsSections": "Käivituste jaotised",
+      "schedules": "Ajakavad"
+    },
+    "filters": {
+      "active": "Aktiivsed",
+      "all": "Kõik",
+      "allSources": "Kõik allikad",
+      "allStatuses": "Kõik olekud",
+      "finished": "Lõpetatud",
+      "needsAttention": "Vajab tähelepanu",
+      "rankChecks": "Positsioonikontrollid",
+      "runSource": "Käivituse allikas",
+      "runStatus": "Käivituse olek",
+      "searchConsole": "Search Console",
+      "source": "Allikas:",
+      "status": "Olek:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Vaata käivituste ajalugu või vali lõpetatud töö leidmiseks muu olek.",
+      "activeTitle": "Käimasolevaid käivitusi pole",
+      "clearFilters": "Tühjenda filtrid",
+      "filteredDescription": "Teiste käivituste nägemiseks muuda või tühjenda filtrid.",
+      "filteredTitle": "Sobivaid käivitusi pole",
+      "historyDescription": "Siia ilmuvad positsioonikontrollid, Prompt Trackeri käivitused ja Search Console’i impordid.",
+      "historyTitle": "Käivitusi veel pole",
+      "loadError": "Käivitusi ei õnnestunud laadida",
+      "manageSchedules": "Halda ajakavasid",
+      "nextPage": "Järgmine leht",
+      "openSearchConsole": "Ava Search Console",
+      "plannedDescription": "Ajastatud positsioonikontrollid ilmuvad siia enne nende algust.",
+      "plannedSearchConsoleDescription": "Search Console’i importidel pole ajakavasid.",
+      "plannedSearchConsoleTitle": "Tulevasi Search Console’i käivitusi pole",
+      "plannedTitle": "Tulevasi käivitusi pole",
+      "returnToFirstPage": "Tagasi esimesele lehele",
+      "runCount": "{count, plural, one {# käivitus} other {# käivitust}}",
+      "runs": "Käivitused",
+      "searchConsoleDescription": "Impordi Search Console’i andmed, et nende käivituste ajalugu siin hoida.",
+      "searchConsoleTitle": "Search Console’i käivitusi veel pole",
+      "staleDescription": "Kursor ei vasta enam nendele filtritele. Jätkamiseks mine tagasi esimesele lehele.",
+      "staleTitle": "See käivituste leht on aegunud",
+      "tryAgainDescription": "Proovi uuesti. Kui probleem püsib, mine tagasi esimesele lehele.",
+      "upcomingRuns": "Tulevased käivitused",
+      "viewHistory": "Vaata käivituste ajalugu"
+    },
+    "table": {
+      "actions": "Toimingud",
+      "actual": "tegelik",
+      "cost": "Kulu",
+      "finalizedDays": "Kinnitatud päevad",
+      "notAvailable": "Pole saadaval",
+      "notStarted": "Pole alanud",
+      "operation": "Ülesanne",
+      "plannedUpdateFailed": "Planeeritud käivitust ei õnnestunud uuendada. Proovi uuesti.",
+      "progress": "Edenemine",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projekti käivitused",
+      "rankCheck": "Positsioonikontroll",
+      "rankCheckApi": "API positsioonikontroll",
+      "rankCheckManual": "Käsitsi positsioonikontroll",
+      "rankCheckRetry": "Korduv positsioonikontroll",
+      "rankCheckScheduled": "Ajastatud positsioonikontroll",
+      "scope": "Ulatus",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console’i import",
+      "started": "Alanud",
+      "status": "Olek",
+      "statusLegend": "Olekute tähendused",
+      "submitted": "Esitatud",
+      "targets": "Sihtmärgid",
+      "type": "Tüüp",
+      "unit": "Ühik",
+      "updatingPlannedRun": "Planeeritud käivituse uuendamine",
+      "keywordCount": "{count, plural, one {# märksõna} other {# märksõna}}",
+      "reviewIssue": "Vaata probleem üle",
+      "reviewUsage": "Vaata eelarve ja kasutus üle",
+      "usageUnconfirmed": "Kasutus vajab kinnitamist",
+      "connectProvider": "Ühenda toetav teenusepakkuja",
+      "providerUnavailable": "Teenusepakkuja pole saadaval",
+      "workerUnavailable": "Taustaprotsess pole saadaval",
+      "marketPaused": "Turg on peatatud",
+      "noActiveKeywords": "Aktiivseid märksõnu pole",
+      "reviewBlocker": "Vaata üle, mis seda käivitust blokeerib",
+      "targetProgress": "{completed, number} / {total, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# kinnitatud päev} other {# kinnitatud päeva}}",
+      "aiTrackingRun": "Prompt Trackeri mõõtmine",
+      "sampleCount": "Valimeid: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# valim} other {# valimit}}",
+      "costUnknown": "Kulu kinnitamata",
+      "knownCost": "Teadaolev kulu {cost} + kinnitamata",
+      "actualCost": "Kulu {cost}",
+      "planRequired": "Blokeeritud: pakett on nõutav",
+      "verifyProvider": "Blokeeritud: kinnita teenusepakkuja",
+      "blockReason": "Blokeeritud: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Toimingud: {title}",
+      "deleteRun": "Kustuta käivitus",
+      "plannedUpdateFailed": "Planeeritud käivitust ei õnnestunud uuendada. Proovi uuesti.",
+      "runNow": "Käivita kohe",
+      "skipOnce": "Jäta üks kord vahele",
+      "viewDetails": "Vaata üksikasju"
+    },
+    "timeline": {
+      "all": "Kõik",
+      "active": "Käimas",
+      "upcoming": "Ootab alustamist",
+      "history": "Ajalugu",
+      "sections": "Käivituste ajajoon",
+      "activeHint": "Varem alanud eespool",
+      "upcomingHint": "Varaseimad eespool.",
+      "historyHint": "Viimati lõppenud eespool",
+      "noActiveKeywords": "Aktiivseid märksõnu pole",
+      "when": "Millal",
+      "finishedAt": "Lõppes",
+      "plannedFor": "Planeeritud ajaks",
+      "retryFrom": "Uus katse alates",
+      "readyFrom": "Valmis alates",
+      "parallelWorkers": "Taustaprotsessid võivad töötada paralleelselt.",
+      "oldestFirst": "Vanimad eespool",
+      "newestFirst": "Uusimad eespool",
+      "waiting": "Ootab alustamist",
+      "waitingHint": "Ootel käivitused. Kuupäevad on kuvatud salvestatud kujul.",
+      "due": "Alustamise aeg möödunud",
+      "dueHint": "Ootel töö, mille salvestatud alustamise või uue katse aeg on möödunud.",
+      "later": "Ajastatud hilisemaks",
+      "laterHint": "Ootab tulevast ajastatud aega.",
+      "pastFailuresHint": "Varasemad käivitused, mis lõppesid probleemiga. Need pole praegu ootel käivitused.",
+      "attention": "Vajab tähelepanu",
+      "pastScheduled": "Ajastatud aeg möödunud",
+      "pastScheduledDays": "Pole alanud · {count, plural, one {# päev üle ajastatud aja} other {# päeva üle ajastatud aja}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planeeritud",
+        "description": "AI-mõõtmine ootab alustamist."
+      },
+      "running": {
+        "label": "Käimas",
+        "description": "AI-mõõtmise valimeid töödeldakse."
+      },
+      "completed": {
+        "label": "Lõpetatud",
+        "description": "AI-mõõtmine lõppes."
+      },
+      "partial": {
+        "label": "Osaline",
+        "description": "Ainult osa AI-mõõtmisest lõppes edukalt."
+      },
+      "blocked": {
+        "label": "Blokeeritud",
+        "description": "AI-mõõtmine ei saanud jätkuda."
+      },
+      "failed": {
+        "label": "Ebaõnnestus",
+        "description": "AI-mõõtmine ebaõnnestus."
+      },
+      "cancelled": {
+        "label": "Tühistatud",
+        "description": "AI-mõõtmine tühistati."
+      },
+      "skipped": {
+        "label": "Vahele jäetud",
+        "description": "AI-mõõtmine jäeti vahele. Vaata põhjus üle."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kululimiit ületatud",
+        "description": "AI-mõõtmine jäeti vahele, sest selle kululimiit ületati."
+      },
+      "status_unavailable": {
+        "label": "Olek pole saadaval",
+        "description": "AI-mõõtmise olekut ei õnnestunud tuvastada."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Trackeri tulemused",
+      "back": "Tagasi käivituste juurde",
+      "next": "Järgmised valimid",
+      "empty": "Selle käivituse kohta valimeid ei säilitatud.",
+      "answer": "Säilitatud vastus",
+      "citations": "Viidatud lehed",
+      "observed": "Vaadeldud",
+      "model": "Mudel",
+      "measurement": "Mõõtmine",
+      "measurements": {
+        "answer_present": "Vastus olemas",
+        "aio_not_present": "AI Overview puudub",
+        "partial": "Osaline tulemus",
+        "unavailable": "Pole saadaval",
+        "failed": "Ebaõnnestus",
+        "unknown": "Teadmata"
+      }
+    },
+    "summary": {
+      "title": "Kontrolli kokkuvõte",
+      "withdrawn": "See kokkuvõte võeti tagasi.",
+      "down": "Langes",
+      "up": "Tõusis",
+      "failed": "Ebaõnnestus",
+      "under_review": "Ülevaatusel",
+      "quiet": "Muutumata / uus",
+      "unavailable": "Kontroll pole saadaval",
+      "openRuns": "Ava käivituste lehel",
+      "thresholds": "Top {topN}; liikumine {positionMove}+ positsiooni",
+      "version": "Kokkuvõtte versioon {version}",
+      "keyword": "Märksõna",
+      "market": "Turg",
+      "positions": "Eelmine → praegune",
+      "incident": "{count, plural, one {# seotud intsident} other {# seotud intsidenti}}",
+      "run": "Käivitus {run}",
+      "classification": "Klassifikatsioon lugemise ajal: {classification}",
+      "noResult": "Tulemus puudub"
+    }
+  }
+}

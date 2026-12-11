@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {Neįrašyta nė viena nuostata} one {Įrašyta # nuostata} few {Įrašytos # nuostatos} many {Įrašyta # nuostatos} other {Įrašyta # nuostatų}}"
+    }
+  }
+}

@@ -20,7 +20,15 @@ export function SetupProgressRing({ settledCount, size = 22, totalCount }: Setup
 
   return (
     <svg aria-hidden data-progress-ring height={size} viewBox="0 0 20 20" width={size}>
-      <circle cx="10" cy="10" fill="none" r={RADIUS} stroke="var(--bg-inset)" strokeWidth="3" />
+      <circle
+        cx="10"
+        cy="10"
+        data-progress-track
+        fill="none"
+        r={RADIUS}
+        stroke="var(--meter-track)"
+        strokeWidth="3"
+      />
       <circle
         cx="10"
         cy="10"

@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Prihlásenie cez Google sa dokončilo pod iným účtom bisibility. Prihlás sa znova do účtu, ktorý pripojenie začal, a skús to znova.",
+        "credentialsDecrypt": "Prihlásenie cez Google prebehlo, ale uložené pripojenie sa nepodarilo dokončiť. V účte Google odober aplikácii prístup a pripoj ju znova.",
+        "denied": "Google oznámil, že pripojenie bolo odmietnuté.",
+        "generic": "Pripojenie Google sa nedokončilo. Skús to znova s účtom, ktorému vlastníctvo patrí.",
+        "noRefreshToken": "Google nevrátil obnovovací token. Odober aplikácii prístup a pripoj ju znova.",
+        "stateExpired": "Priebeh prihlásenia vypršal alebo sa začal odznova. Skús to ešte raz, v jednej karte.",
+        "storeFailed": "Prihlásenie cez Google prebehlo, ale náš server pripojenie nedokončil. Chyba je na našej strane - skús to znova a ak sa to zopakuje, ozvi sa nám."
+      },
+      "searchConsoleSync": "Synchronizácia Search Console sa nedokončila. Zistené údaje sa môžu objaviť o chvíľu. Zopakovať to môžeš v časti „Poskytovatelia“."
+    },
+    "firstCheck": {
+      "back": "Späť",
+      "connect": "Pripojiť",
+      "completion": {
+        "manual": "{keywords, plural, one {# kľúčové slovo je pripravené} few {# kľúčové slová sú pripravené} many {# kľúčového slova je pripraveného} other {# kľúčových slov je pripravených}}. Nič sa nespustí a nič sa neminie, kým sa tak nerozhodneš: spusti {objectPronoun} kedykoľvek v časti <tracker>Rank Tracker</tracker>, alebo prejdi na harmonogram v časti <schedules>Harmonogramy</schedules> a sleduj bez zásahov.",
+        "paused": "{keywords, plural, one {# kľúčové slovo je pozastavené} few {# kľúčové slová sú pozastavené} many {# kľúčového slova je pozastaveného} other {# kľúčových slov je pozastavených}}. Plánované kontroly sa nespustia, kým sledovanie neobnovíš v časti <schedules>Harmonogramy</schedules>. Stále {objectPronoun} môžeš spustiť v časti <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {# kľúčové slovo beží} few {# kľúčové slová bežia} many {# kľúčového slova beží} other {# kľúčových slov beží}} automaticky, harmonogram: {frequency}{nextRun, select, none {} other { - ďalší beh {nextRun}}}. Alebo {objectPronoun} spusti kedykoľvek v časti <tracker>Rank Tracker</tracker>.",
+        "it": "ho",
+        "them": "ich"
+      },
+      "dataSource": "Zdroj dát",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "description": {
+        "completed": "Prvé výsledky sú pripravené.",
+        "manual": "Všetko je pripravené. Prvú kontrolu spusti, keď budeš chcieť - kým ju nespustíš, nič nebeží.",
+        "noKeywords": "Zatiaľ nemáš žiadne kľúčové slová. Vráť sa a pridaj ich, alebo otvor aplikáciu a pridaj ich neskôr.",
+        "noProvider": "Kľúčové slová sú pripravené. Zdroj dát vyber, keď budeš chcieť spúšťať kontroly.",
+        "paused": "Všetko je pripravené. Kontroly sú pozastavené, kým neobnovíš harmonogram.",
+        "scheduled": "Harmonogram je nastavený takto: {frequency}. Môžeš teraz spustiť aj vzorovú kontrolu."
+      },
+      "errors": {
+        "complete": "Onboarding sa nepodarilo dokončiť. Skús to znova.",
+        "keyword": "Vzorové kľúčové slovo sa nepodarilo načítať. Skús to znova.",
+        "preview": "Vzorovú kontrolu sa nepodarilo spustiť. Skús to znova.",
+        "previewUnavailable": "Ukážka prvej kontroly nie je v tejto verzii dostupná.",
+        "retryKeyword": "Znova načítať kľúčové slovo",
+        "sampleProject": "Vzorové projekty nespúšťajú skutočné kontroly.",
+        "selectKeyword": "Na vzorové kontroly vyber jedno kľúčové slovo.",
+        "statusUnavailable": "Stav kontroly sa nepodarilo obnoviť. Skúša sa to znova automaticky. Kým to dobehne, môžeš otvoriť aplikáciu.",
+        "timezone": "Časové pásmo sa nepodarilo uložiť. Skús to znova.",
+        "unavailableKeyword": "Toto kľúčové slovo už nie je dostupné. Vráť sa a vyber iné.",
+        "waitingForProvider": "Pred spustením kontrol vyber zdroj údajov."
+      },
+      "footer": {
+        "hint": "Voliteľné: skontroluj teraz 1 kľúčové slovo. Harmonogram zostane nezmenený.",
+        "openApp": "Otvoriť aplikáciu",
+        "queued": "Vo fronte",
+        "run": "Spustiť kontrolu",
+        "running": "{count, plural, one {Spúšťa sa # vzorová kontrola} few {Spúšťajú sa # vzorové kontroly} many {Spúšťa sa # vzorovej kontroly} other {Spúšťa sa # vzorových kontrol}}",
+        "viewDashboard": "Zobraziť dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Vlastný cron",
+        "daily": "Denne",
+        "manual": "Manuálne",
+        "monthly": "Mesačne",
+        "paused": "Pozastavené",
+        "weekly": "Týždenne"
+      },
+      "matrix": "1 kľúčové slovo · {markets, plural, one {# trh} few {# trhy} many {# trhu} other {# trhov}} · {devices} · {checks, plural, one {# kontrola} few {# kontroly} many {# kontroly} other {# kontrol}}",
+      "notConnected": "Nepripojené",
+      "queue": {
+        "completed": "{checks, plural, one {Vzorová kontrola sa skončila} few {Vzorové kontroly sa skončili} many {Vzorové kontroly sa skončili} other {Vzorové kontroly sa skončili}}. Ak chceš automatické kontroly, pridaj kľúčové slová do harmonogramu.",
+        "completedWithFailures": "{checks, plural, one {Vzorová kontrola sa skončila s problémom. Neúspešnú kontrolu môžeš zopakovať nižšie.} few {Vzorové kontroly sa skončili s problémom. Neúspešné kontroly môžeš zopakovať nižšie.} many {Vzorové kontroly sa skončili s problémom. Neúspešné kontroly môžeš zopakovať nižšie.} other {Vzorové kontroly sa skončili s problémom. Neúspešné kontroly môžeš zopakovať nižšie.}}",
+        "initial": "{checks, plural, one {# kontrola teraz prebehne raz, nech vidíš, že to funguje.} few {# kontroly teraz prebehnú raz, nech vidíš, že to funguje.} many {# kontroly teraz prebehne raz, nech vidíš, že to funguje.} other {# kontrol teraz prebehne raz, nech vidíš, že to funguje.}} Nič ďalšie sa nespúšťa automaticky.",
+        "manual": "Kontroly prebehnú, len keď ich spustíš.",
+        "queued": "Vzorové kontroly sú vo fronte. Dashboard môžeš otvoriť, kým ich worker spustí.",
+        "running": "Vzorové kontroly prebiehajú. Dashboard môžeš otvoriť, kým sa dokončia.",
+        "sample": "Vzorové projekty si ponechávajú syntetickú históriu pozícií."
+      },
+      "results": {
+        "checking": "Kontroluje sa...",
+        "completed": "{completed, number} z {total, number} {total, plural, one {kontroly} few {kontrol} many {kontroly} other {kontrol}} · zaznamenané náklady ${cost, number, ::.0000}",
+        "completedUnavailable": "{completed, number} z {total, number} {total, plural, one {kontroly} few {kontrol} many {kontroly} other {kontrol}} · Zaznamenané náklady nie sú dostupné",
+        "completedWithOutcomes": "Dokončené: {completed, number} z {total, number} {total, plural, one {kontroly} few {kontrol} many {kontroly} other {kontrol}}. Pozri si zostávajúce stavy výsledkov.",
+        "device": "Zariadenie: {device}",
+        "failed": "{failed, plural, =1 {Vzorová kontrola zlyhala. Zopakuj ju nižšie.} one {# z {total, number} kontrol zlyhala. Úspešné výsledky zostávajú.} few {# z {total, number} kontrol zlyhali. Úspešné výsledky zostávajú.} many {# z {total, number} kontrol zlyhalo. Úspešné výsledky zostávajú.} other {# z {total, number} kontrol zlyhalo. Úspešné výsledky zostávajú.}}",
+        "failure": {
+          "budgetExhausted": "Mesačný rozpočet na kontroly pozícií je vyčerpaný.",
+          "blocked": "Táto kontrola je zablokovaná.",
+          "cancelled": "Táto kontrola bola zrušená.",
+          "client": "Vzorovú kontrolu sa nepodarilo spustiť. Skús to znova.",
+          "deferred": "Táto kontrola bola odložená.",
+          "failed": "Túto kontrolu sa nepodarilo spustiť. Skús to o chvíľu.",
+          "noProvider": "Pred spustením kontrol vyber zdroj údajov.",
+          "projectReadOnly": "Tento projekt je momentálne len na čítanie.",
+          "rateLimited": "Dosiahol sa limit požiadaviek poskytovateľa. Skús to o chvíľu.",
+          "sampleProject": "Vzorové projekty nespúšťajú skutočné kontroly.",
+          "sendUnconfirmed": "Nepodarilo sa potvrdiť odoslanie tejto kontroly, preto sa nezopakovala. Ak ju potrebuješ, spusti ju znova.",
+          "skipped": "Táto kontrola bola preskočená.",
+          "unexpected": "Kontrola zlyhala na našej strane. Skús to o chvíľu.",
+          "measurementPolicy": "Pred novými kontrolami nastav politiku merania."
+        },
+        "live": "Živé kontroly sa zvyčajne dokončia do minúty.",
+        "notChecked": "Zatiaľ nekontrolované",
+        "notRanked": "Nie je v top {depth, number}",
+        "queued": "Vo fronte",
+        "queuedNote": "Kontroly vo fronte sa spustia, keď worker prevezme beh.",
+        "retry": "Zopakovať neúspešné",
+        "retryNote": "Vzorovú kontrolu zostávajúcich cieľov spusti, keď budeš chcieť.",
+        "coverageUnknown": "Pokrytie nie je známe"
+      },
+      "review": {
+        "dataSourceWaiting": "Kontroly sa spustia, keď pripojíš poskytovateľa.",
+        "bothDevices": "obe zariadenia",
+        "devices": "{count, plural, one {# zariadenie} few {# zariadenia} many {# zariadenia} other {# zariadení}}",
+        "manual": "Manuálne - kontroly prebehnú, keď ich spustíš",
+        "paused": "Pozastavené - žiadne kontroly nie sú naplánované",
+        "projectTimezone": "Časové pásmo projektu",
+        "schedule": "Harmonogram",
+        "searchTimezone": "Mesto alebo región",
+        "tracking": "Sledovanie",
+        "trackingSummary": "{keywords, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Prvá kontrola",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Nie si to ty?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Započítava aj docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} a každú ďalšiu subdoménu.",
+        "title": "Všetky subdomény"
+      },
+      "rootAndWww": {
+        "description": "Započítava {domains} pri HTTP aj HTTPS. Ostatné subdomény sa posudzujú samostatne.",
+        "title": "Hlavná doména + www"
+      },
+      "urlPrefix": {
+        "description": "Započítava len stránky pod konkrétnou cestou, napríklad {example}.",
+        "title": "Len prefix URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Odhadnúť náklady poskytovateľa",
+      "monthlyLine": "{schedule, select, manual {Manuálne kontroly pri Top {depth, number}} paused {Kontroly pozastavené pri Top {depth, number}} custom {nepočíta vlastný cron harmonogram pri Top {depth, number}} other {≈ {pages, plural, one {# stránka výsledkov mesačne} few {# stránky výsledkov mesačne} many {# stránky výsledkov mesačne} other {# stránok výsledkov mesačne}} pri Top {depth, number}}}",
+      "perRun": "Najviac {pages, plural, one {# stránka výsledkov} few {# stránky výsledkov} many {# stránky výsledkov} other {# stránok výsledkov}} na beh · {markets, plural, one {# trh} few {# trhy} many {# trhu} other {# trhov}}"
+    },
+    "keywords": {
+      "approachingLimit": "blíži sa limit importu 500 kľúčových slov",
+      "description": "Vlož kľúčové slová alebo importuj návrhy z pripojených zdrojov dát.",
+      "empty": "Pridaj aspoň jedno kľúčové slovo.",
+      "import": {
+        "added": "{count, plural, one {pridaný # dopyt} few {pridané # dopyty} many {pridaného # dopytu} other {pridaných # dopytov}}",
+        "choose": "Vybrať dopyty",
+        "drawer": {
+          "add": "Pridať {count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+          "cancel": "Zrušiť",
+          "clear": "Vyčistiť",
+          "clicks": "Kliknutia",
+          "description": "Vyčistené dopyty zo Search Console. Vyber tie, ktoré chceš sledovať.",
+          "filterAria": "Filtrovať návrhy",
+          "filterPlaceholder": "Filtrovať dopyty",
+          "hidden": "{count, plural, one {Skrytý # nekvalitný dopyt.} few {Skryté # nekvalitné dopyty.} many {Skrytého # nekvalitného dopytu.} other {Skrytých # nekvalitných dopytov.}}",
+          "hide": "Skryť",
+          "impressions": "Zobr.",
+          "inDraft": "V koncepte",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} = +{checks, plural, one {# kontrola} few {# kontroly} many {# kontroly} other {# kontrol}}/mes.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} = +{checks, plural, one {# kontrola} few {# kontroly} many {# kontroly} other {# kontrol}}/mes. ~ < {minimum, number, ::currency/USD}/mes.",
+          "monthlyChecksCost": "+{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} = +{checks, plural, one {# kontrola} few {# kontroly} many {# kontroly} other {# kontrol}}/mes. ~ {cost, number, ::currency/USD}/mes.",
+          "query": "Dopyt",
+          "selected": "{count, plural, one {Vybrané: #} few {Vybrané: #} many {Vybrané: #} other {Vybrané: #}}",
+          "selectionCount": "+{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+          "selectAll": "Vybrať všetko",
+          "show": "Aj tak zobraziť",
+          "title": "Import zo Search Console",
+          "top": "Top {count, number} podľa kliknutí",
+          "tracked": "Sledované",
+          "use": "Použiť {count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}"
+        },
+        "empty": "Zatiaľ žiadne dopyty - nové vlastníctva Search Console môžu potrebovať niekoľko dní.",
+        "expiredAuthorization": "Platnosť autorizácie Google vypršala.",
+        "import": "Importovať top dopyty zo Search Console",
+        "importing": "Importujú sa top dopyty...",
+        "loadError": "Dopyty sa nepodarilo načítať. Skús to znova.",
+        "noSource": "Nie je pripojený žiadny analytický zdroj.",
+        "rateLimited": "Search Console je momentálne vyťažená. Skús to o chvíľu.",
+        "reconnect": "Znova pripojiť účet Google"
+      },
+      "limit": "Pridaj najviac {maximum, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} na jeden import.",
+      "marketRequired": "Ak chceš pokračovať, pridaj aspoň jeden trh.",
+      "ranked": {
+        "added": "{count, plural, one {pridané # kľúčové slovo} few {pridané # kľúčové slová} many {pridaného # kľúčového slova} other {pridaných # kľúčových slov}}",
+        "add": "Pridať {count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+        "alreadyTracked": "Už sledované",
+        "aboutPage": "(približne {cost, number, ::currency/USD}/stránka)",
+        "budgetExhausted": "Mesačný rozpočet na kontroly pozícií je vyčerpaný.",
+        "cancel": "Zrušiť",
+        "choose": "Vybrať kľúčové slová",
+        "clear": "Vyčistiť",
+        "connection": "Pripojenie",
+        "connectionLabel": "Pripojenie DataForSEO",
+        "description": "Používa tvoj účet DataForSEO. Výsledky vo vyrovnávacej pamäti môžeš až do expirácie otvoriť znova zadarmo.",
+        "drawerDescription": "Kľúčové slová, na ktoré sa tvoj web už umiestňuje, zoradené podľa odhadovanej návštevnosti.",
+        "drawerTitle": "Import z DataForSEO",
+        "estimatedTraffic": "Odhad. návštevnosť",
+        "import": "Importovať z DataForSEO",
+        "importFor": "Importovať kľúčové slová, na ktoré sa umiestňuje {domain}",
+        "inDraft": "V koncepte",
+        "keyword": "Kľúčové slovo",
+        "load": "Načítať ďalších 100",
+        "lookupFailed": "Vyhľadanie kľúčových slov s pozíciou zlyhalo. Skús to znova.",
+        "needsReauth": "Platnosť autorizácie DataForSEO vypršala.",
+        "noDomain": "Pred vyhľadaním kľúčových slov s pozíciou pridaj platnú doménu projektu.",
+        "noSource": "Nie je dostupné žiadne vhodné pripojenie DataForSEO.",
+        "position": "Pozícia",
+        "rateLimited": "Dosiahol sa limit požiadaviek poskytovateľa. Skús to o chvíľu.",
+        "raiseBudget": "Zvýšiť rozpočet",
+        "reconnect": "Znova pripojiť DataForSEO",
+        "remaining": "Vybrané: {selected, number} z {available, number}",
+        "select": "Vybrať {keyword}",
+        "selectAll": "Vybrať všetko",
+        "selectKeyword": "Vybrať kľúčové slovo",
+        "spent": "Minuté v tejto relácii: {cost, number, ::currency/USD}{cached, select, yes {. Stránka {page, number} je vo vyrovnávacej pamäti.} other {}}",
+        "table": "Návrhy kľúčových slov s pozíciou",
+        "top": "Top 3 podľa návštevnosti",
+        "tracked": "Už sledované",
+        "unsupportedLocation": "Vyhľadanie kľúčových slov s pozíciou nie je pre túto lokalitu v DataForSEO dostupné.",
+        "use": "Použiť {count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+        "variants": "+{count, plural, one {# variant} few {# varianty} many {# variantu} other {# variantov}}",
+        "volume": "Hľadanosť"
+      },
+      "placeholder": "Jedno kľúčové slovo na riadok",
+      "saveError": "Kľúčové slová sa nepodarilo uložiť. Skús to znova.",
+      "summary": "{keywords, plural, one {# jedinečné kľúčové slovo} few {# jedinečné kľúčové slová} many {# jedinečného kľúčového slova} other {# jedinečných kľúčových slov}}{duplicates, plural, =0 {} one { · # duplicitný riadok sa ignoruje} few { · # duplicitné riadky sa ignorujú} many { · # duplicitného riadku sa ignoruje} other { · # duplicitných riadkov sa ignoruje}}",
+      "tooLong": "{count, plural, one {# riadok prekračuje} few {# riadky prekračujú} many {# riadku prekračuje} other {# riadkov prekračuje}} limit {maximum, plural, one {# znaku} few {# znakov} many {# znaku} other {# znakov}} pre kľúčové slovo.",
+      "skip": "Preskočiť pridanie kľúčových slov a otvoriť prvú kontrolu",
+      "skipLabel": "Zatiaľ preskočiť",
+      "title": "Kľúčové slová",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Odhlásiť sa",
+    "navigation": {
+      "back": "Späť",
+      "continue": "Pokračovať",
+      "savingKeywords": "Ukladajú sa kľúčové slová...",
+      "viewDashboard": "Zobraziť dashboard"
+    },
+    "metadata": {
+      "description": "Nastav projekt v bisibility.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Pridať trh",
+      "another": "Ďalší trh",
+      "drawer": {
+        "active": "{market} už je aktívny.",
+        "allLanguages": "Všetky jazyky",
+        "archived": "{market} je archivovaný. Pred použitím ho obnov v časti „Trhy“.",
+        "cancel": "Zrušiť",
+        "country": "Krajina",
+        "create": "Vytvoriť trh",
+        "createFailed": "Trh sa nepodarilo vytvoriť.",
+        "customName": "Vlastný názov (voliteľné)",
+        "description": "Lokalita a jazyk, ktoré sleduješ spolu.",
+        "language": "Jazyk",
+        "location": "Lokalita",
+        "locationHint": "Predvolene je vybraná celá krajina. Vyhľadaj mesto alebo región, ak ich chceš sledovať namiesto krajiny.",
+        "marketDefinition": "Definícia trhu",
+        "marketName": "Názov trhu",
+        "newMarket": "Nový trh",
+        "newSchedule": "Nový harmonogram",
+        "noLocationResults": "Žiadny zodpovedajúci región ani mesto. Skús iný názov alebo vyber celú krajinu.",
+        "searchAllLanguages": "Hľadať vo všetkých jazykoch",
+        "searchLocations": "Hľadať regióny a mestá",
+        "searchingLocations": "Hľadajú sa regióny a mestá...",
+        "suggested": "Navrhované",
+        "backToMarket": "Späť na trh"
+      },
+      "errors": {
+        "createProjectFirst": "Pred pridaním trhov vytvor projekt."
+      },
+      "maximum": "Dosiahol si maximálny počet vybraných trhov: {count, plural, one {# trh} few {# trhy} many {# trhu} other {# trhov}}.",
+      "remove": "Odstrániť {market} / {language}",
+      "title": "Trhy"
+    },
+    "page": {
+      "description": "Pár rýchlych krokov a začneš sledovať svoj web.",
+      "title": "Nastav si projekt",
+      "backToProjects": "Späť na projekty"
+    },
+    "projectOptions": {
+      "importError": "Import projektu sa nepodarilo otvoriť.",
+      "openingImport": "Otvára sa import...",
+      "restoreProject": "Obnoviť projekt",
+      "restoreProjectTooltip": "Importuj balík projektu z inej inštancie bisibility. Vytvoríme jeden lokálny projekt a obnovíme jeho dáta. Prihlasovacie údaje poskytovateľov ani API kľúče sa neprenesú.",
+      "sampleProject": "Načítať vzorový projekt",
+      "sampleHelp": "Načíta dočasný vzorový projekt a zvyšok nastavenia preskočí.",
+      "moreOptions": "Viac"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "partnerský odkaz",
+        "balance": "Zostatok: {balance, number}",
+        "dataforseo": {
+          "capability": "Zabezpečuje aj analýzu kľúčových slov a ich náročnosť.",
+          "costCaption": "Platba za kontrolu - od ~0,004 $ do ~0,008 $",
+          "costDetail": "Účtuje sa v USD podľa nastavenej hĺbky: približne od 0,004 $ do 0,008 $ pri Top 10 a približne od 0,022 $ do 0,044 $ pri Top 100. Ak výsledky vyzerajú pozmenené, načítajú sa ešte raz. V nastaveniach projektu môžeš vypnúť obnovené výsledky a načítať tak len jednu stránku na kontrolu. Nové účty dostanú skúšobný kredit 1 $. Dobitie je možné od 50 $ a nejde o mesačný poplatok.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Získať prístupové údaje k API",
+        "group": "Poskytovateľ SERP",
+        "label": "Vyber poskytovateľa",
+        "notice": "Pripojenia sa ukladajú podľa poskytovateľa - prepnutie ich neodpojí.",
+        "serpapi": {
+          "capability": "Len kontroly pozícií.",
+          "costCaption": "Podľa plánu - mesačný limit vyhľadávaní, 250/mes. zadarmo",
+          "costDetail": "Plány obsahujú mesačné vyhľadávania. Bezplatný plán ich má 250. Kontrola Top-N spotrebuje najviac jedno vyhľadávanie na 10 výsledkov, často menej, keď sa zhoda nájde skôr.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Pripojené",
+          "dirty": "Neuložené zmeny",
+          "failed": "Test zlyhal",
+          "idle": "Nepripojené",
+          "tested": "Overené"
+        },
+        "tooltip": "Živé pozície dodáva podporovaný poskytovateľ dát. Spôsob použitia zvolíš v časti „Poskytovatelia“. Kľúčové slová môžeš pridať skôr a zdroj vybrať neskôr."
+      },
+      "credentials": {
+        "connected": "{provider} pripojený",
+        "fields": {
+          "apiKey": "API kľúč",
+          "apiLogin": "Prihlasovacie meno k API",
+          "apiPassword": "API heslo",
+          "apiPasswordDescription": "Použi API heslo, nie heslo k účtu.",
+          "apiPasswordPlaceholder": "API heslo",
+          "apiKeyPlaceholder": "Tvoj súkromný API kľúč",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Uložené a zašifrované. Nechaj prázdne, ak chceš ponechať aktuálnu hodnotu. Nová hodnota ju nahradí.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Ak chceš ponechať uložené pripojenie, prihlasovacie údaje nevyplňuj.",
+        "save": "Uložiť pripojenie",
+        "saveHint": "Otestuj prihlasovacie údaje a ulož ich.",
+        "test": "Otestovať pripojenie",
+        "failed": "Test pripojenia zlyhal. Skontroluj prihlasovacie údaje a skús to znova.",
+        "title": "Prístupové údaje k API",
+        "verified": "{provider} overený"
+      },
+      "errors": {
+        "costPrecision": "Použi najviac 4 desatinné miesta.",
+        "credentialTooLong": "Prihlasovacie údaje môžu mať najviac {maximum, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+        "loginRequired": "Zadaj prihlasovacie meno k API.",
+        "save": "Pripojenie poskytovateľa sa nepodarilo uložiť. Skús to znova.",
+        "saveBeforeContinue": "Pred pokračovaním ulož poskytovateľa.",
+        "secretRequired": "Zadaj API heslo.",
+        "test": "Pripojenie poskytovateľa sa nepodarilo otestovať. Skús to znova.",
+        "testBeforeConnect": "Pred pripojením otestuj {provider}."
+      },
+      "modal": {
+        "cancel": "Zrušiť",
+        "save": "Uložiť pripojenie",
+        "title": "Pripojiť poskytovateľa"
+      },
+      "searchConsole": {
+        "label": "Search Console · Voliteľné",
+        "tooltip": "Search Console ukazuje dopyty, na ktoré sa tvoj web už umiestňuje. Údaje môžeš bezplatne importovať a získať tak návrhy kľúčových slov. Integrácia však nedokáže kontrolovať pozície."
+      },
+      "title": "Dáta o pozíciách",
+      "skip": "Preskočiť pripojenie poskytovateľa a pridať kľúčové slová ako pozastavené",
+      "skipLabel": "Zatiaľ preskočiť",
+      "video": {
+        "dataforseo": {
+          "description": "Vytvor si účet, nájdi prístupové údaje k API a účet over.",
+          "title": "Nastavenie účtu DataForSEO"
+        },
+        "serpapi": {
+          "description": "Vytvor si účet a nájdi API kľúč.",
+          "title": "Nastavenie účtu SerpApi"
+        },
+        "watch": "Pozrieť sprievodcu nastavením"
+      },
+      "description": "Vyber zdroj kontrol pozícií. Neskôr to zmeníš v časti „Poskytovatelia“."
+    },
+    "residency": {
+      "message": "Tvoje dáta sa ukladajú a spracúvajú v regióne {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Zmeniť vlastníctvo",
+        "connect": "Pripojiť",
+        "connecting": "Pripája sa...",
+        "loading": "Načítavajú sa vlastníctva...",
+        "otherAccount": "Použiť iný účet",
+        "select": "Vybrať vlastníctvo",
+        "useSelected": "Použiť vybrané vlastníctvo"
+      },
+      "description": "Zadarmo - importuj skutočné dopyty, kliknutia a zobrazenia. API kľúč netreba.",
+      "drawer": {
+        "description": "Vyber vlastníctvo, ktoré vrátil pripojený účet Google.",
+        "noProperties": "Tento účet nemá overené vlastníctva Search Console. Over jedno, alebo pripoj iný účet Google.",
+        "property": "Vlastníctvo Search Console",
+        "title": "Vyber vlastníctvo Search Console"
+      },
+      "errors": {
+        "connectionFailed": "Pripojenie Search Console zlyhalo.",
+        "propertiesLoad": "Vlastníctva sa nepodarilo načítať. Skús to znova alebo účet pripoj znova.",
+        "reconnect": "Ak chceš zmeniť vlastníctvo, znova pripoj účet Google.",
+        "selectionUnavailable": "Výber vlastníctva nie je dostupný."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "a zisti, ako ich vytvoriť.",
+        "before": "Search Console OAuth nie je na tejto inštancii nastavené. Nastav",
+        "guide": "sprievodcu nastavením",
+        "guideBefore": "Pozri si",
+        "message": "Search Console OAuth nie je na tejto inštancii nastavené. Nastav <clientId>GOOGLE_CLIENT_ID</clientId> a <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Pozri si <guide>sprievodcu nastavením</guide>, ako ich vytvoriť."
+      },
+      "status": {
+        "connected": "Pripojené",
+        "ready": "Pripravené na pripojenie"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Spusti ju a otvor dashboard",
+        "title": "Prvá kontrola"
+      },
+      "keywords": {
+        "description": "Kľúčové slová a predvolené sledovanie",
+        "title": "Kľúčové slová"
+      },
+      "provider": {
+        "description": "Kontroly pozícií a prehľady vyhľadávania",
+        "title": "Dáta o pozíciách"
+      },
+      "website": {
+        "description": "Názov a doména",
+        "title": "Web"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Overiť doménu",
+        "description": "Voliteľné - odomknite bezplatnú kontrolu"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, hotovo",
+      "steps": "Kroky onboardingu",
+      "progress": "Priebeh onboardingu",
+      "stepCount": "Krok {currentStep, number} z {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Nastavenie",
+      "watchProviderSetup": "Pozrieť nastavenie poskytovateľa",
+      "watchSetup": "Pozrieť video nastavenia"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, mobil",
+      "depth": "Hĺbka SERP",
+      "depthHelp": "Kontroluje výsledky v rozsahu Top {depth, number}. Nižšie pozície sa označujú ako nenájdené a nespúšťajú upozornenia. {visibilityDepth, plural, =0 {} other {Ak chceš aktualizovať viditeľnosť, vyber „Top #“ alebo väčšiu hĺbku.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Platí pre tieto kľúčové slová. Každé môžeš neskôr zmeniť.",
+      "devices": "Zariadenia",
+      "frequency": "Frekvencia",
+      "moreChecks": "Viac lokalít alebo zariadení znamená viac kontrol u poskytovateľa.",
+      "title": "Predvolené sledovanie",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Kontroluje sa web...",
+      "description": "Zadaj web, ktorý chceš sledovať.",
+      "errors": {
+        "projectLimit": "Tento účet môže mať najviac {limit, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektov}}. Pred vytvorením ďalšieho jeden odstráň.",
+        "invalid": "Zadaj web, napríklad example.com.",
+        "required": "Zadaj svoj web.",
+        "tooLong": "Zadaj kratšiu URL webu.",
+        "updateUnavailable": "Zmeny webu teraz nie sú dostupné. Skús to znova."
+      },
+      "label": "Tvoj web",
+      "matchingHint": "www a každá subdoména tvojej domény sa započítavajú ako tvoje - rozsah zhody je zatiaľ pevný, možnosť vlastného nastavenia rozsahu je v pláne.",
+      "placeholder": "https://example.com",
+      "projectName": "Názov projektu: {name}",
+      "projectNameFallback": "Ako názov projektu použijeme web.",
+      "saving": "Ukladá sa projekt...",
+      "trackingStarted": "Sledovanie {domain} od {date}",
+      "trackingStartedDescription": "Tento web už má kontroly pozícií. Ak chceš sledovať iný web, vytvor nový projekt.",
+      "title": "Web",
+      "freeCheckHint": "V ďalšom kroku potvrďte vlastníctvo domény a odomknite 1 bezplatnú kontrolu až 25 kľúčových slov (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Potvrďte vlastníctvo domény",
+      "optionalBadge": "Voliteľné",
+      "description": "Potvrďte, že web vlastníte, a odomknite 1 bezplatnú kontrolu pozícií až pre 25 kľúčových slov (0 USD, 1. strana). Môžete to urobiť aj neskôr v nastaveniach projektu.",
+      "verifiedBanner": "Doména overená - bezplatná kontrola až 25 kľúčových slov (0 USD) je odomknutá. Pokračujte pridaním kľúčových slov.",
+      "gscTitle": "Najrýchlejšie: Google Search Console",
+      "gscDescription": "Overenie jedným kliknutím, ak tento web už spravujete v účte Google, plus návrhy dopytov v ďalšom kroku.",
+      "dnsTitle": "Alebo overte cez DNS TXT záznam",
+      "dnsDescription": "Pridajte jeden TXT záznam u svojho poskytovateľa DNS a skontrolujte overenie priamo tu.",
+      "haveOwnKey": "Máte vlastný SERP API kľúč?",
+      "connectOwnKey": "Pripojiť API kľúč",
+      "skipForNow": "Zatiaľ preskočiť",
+      "backToVerifyPrompt": "Chcete najprv bezplatnú kontrolu až 25 kľúčových slov (0 USD)?",
+      "backToVerify": "Overiť doménu",
+      "freeCheckBadge": "1 bezplatná kontrola · až 25 kľúčových slov · 0 USD",
+      "gscBadge": "Najrýchlejšie",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Vytvoriť projekt",
+      "description": "Zadajte adresu svojho webu — všetko ostatné môžete nastaviť neskôr v aplikácii.",
+      "submit": "Vytvoriť projekt",
+      "freeCheckNote": "Po vytvorení projektu overte svoju doménu v sekcii Začíname a odomknite 1 bezplatnú kontrolu až 25 kľúčových slov (0 USD)."
+    }
+  }
+}

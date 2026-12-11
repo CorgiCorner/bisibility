@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Crée un jeton de migration à usage unique qui autorise une instance auto-hébergée à transférer ses données vers ce projet hébergé.",
+      "cloudLayoutDescription": "Cloud : tâches ciblées de configuration et d’import pour ton projet.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Import d’instance",
+      "instanceDescription": "Crée un jeton de migration à usage unique qui autorise une autre instance bisibility à transférer ses données vers ce projet.",
+      "instanceTitle": "Import depuis une autre instance"
+    },
+    "screen": {
+      "backToSetup": "Retour à la configuration",
+      "cloudSubtitle": "Crée un jeton à usage unique pour qu’une instance auto-hébergée transfère ses données vers ce projet.",
+      "cloudTitle": "Import depuis l’auto-hébergement",
+      "instanceSubtitle": "Crée un jeton à usage unique pour qu’une autre instance transfère ses données vers ce projet.",
+      "instanceTitle": "Import depuis une autre instance",
+      "onboardSubtitle": "Ceci devient ton nouveau projet hébergé.",
+      "onboardTitle": "Importe tes données auto-hébergées",
+      "settings": "Paramètres"
+    },
+    "source": {
+      "instance": "instance source",
+      "selfHost": "instance auto-hébergée"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projet",
+      "setupProgress": "Étape {current, number} sur {total, number}"
+    },
+    "token": {
+      "activeDescription": "Sa valeur est masquée. Régénère le jeton si tu dois en copier un.",
+      "activeTitle": "Un jeton est déjà actif",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Autorise une {source} à transférer son export vers <workspace>{project}</workspace>.",
+      "copy": "Copier {label}",
+      "createdBy": "Créé par {email}",
+      "createdTitle": "Jeton créé",
+      "create": "Créer un jeton de migration",
+      "creating": "Création du jeton…",
+      "defaultSource": "instance auto-hébergée",
+      "destinationUrl": "URL de destination",
+      "error": {
+        "create": "Impossible de créer le jeton",
+        "generic": "L’action sur le jeton de migration a échoué. Réessaie.",
+        "notActive": "Ce jeton de migration n’est plus actif. Crée un nouveau jeton pour continuer.",
+        "rateLimited": "Trop de demandes de jeton de migration. Réessaie dans un instant.",
+        "regenerate": "Impossible de régénérer le jeton",
+        "revoke": "Impossible de révoquer le jeton",
+        "tokenUsed": "Ce jeton de migration a déjà été utilisé. Crée un nouveau jeton pour continuer.",
+        "writeLocked": "Les commandes du jeton de migration sont indisponibles tant que ce projet est en lecture seule. Retourne d’abord aux paramètres de migration pour terminer ou annuler la migration."
+      },
+      "expires": "Expiration",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Expire maintenant} one {Expire dans # minute} many {Expire dans # minutes} other {Expire dans # minutes}}",
+      "header": "Jeton de migration",
+      "noneDescription": "Crée un jeton pour lancer un import. Il s’affiche une seule fois, expire au bout de 60 minutes et est consommé après un import réussi.",
+      "noneTitle": "Aucun jeton actif",
+      "noTokenIssued": "Aucun jeton n’a été émis. Rien n’a été exposé.",
+      "readOnlyRole": "Les commandes de migration sont réservées aux administrateurs et aux propriétaires du projet.",
+      "regenerating": "Régénération du jeton…",
+      "remaining": "{count, plural, =0 {expire maintenant} one {# minute restante} many {# minutes restantes} other {# minutes restantes}}",
+      "reusable": "Réutilisable",
+      "reusableDetails": "réutilisable",
+      "revoke": "Révoquer le jeton",
+      "revoking": "Révocation…",
+      "roll": "Régénérer le jeton",
+      "scope": "Portée {scope}",
+      "scopeFull": "Projet complet",
+      "scopeKeywords": "Mots-clés",
+      "security": {
+        "cloud": "Le jeton autorise seulement l’import dans ce projet, jamais l’accès à tes fournisseurs ni à la facturation. Il expire automatiquement et peut être révoqué à tout moment avant utilisation.",
+        "instance": "Le jeton autorise seulement l’import dans ce projet, jamais l’accès aux identifiants des fournisseurs. Il expire automatiquement et peut être révoqué à tout moment avant utilisation."
+      },
+      "singleUse": "Usage unique",
+      "singleUseDetails": "usage unique",
+      "scopeLabel": "Portée",
+      "targetProject": "Projet cible",
+      "tryAgain": "Réessayer",
+      "valueHidden": "Copie ce jeton maintenant. Par sécurité, il ne pourra plus s’afficher après une actualisation ou si tu quittes cette page."
+    },
+    "reachability": {
+      "copy": "Copier la commande",
+      "destinationFollowUp": "Utilise l’URL HTTPS générée comme URL de destination sur la source, et laisse la commande tourner jusqu’à la fin du transfert. <learnMore>En savoir plus</learnMore>.",
+      "intro": "Cette adresse n’est accessible que sur cette machine. Publie-la temporairement avec un Quick Tunnel.",
+      "runningLocal": "En local ?",
+      "sourceFollowUp": "Colle ici l’URL HTTPS générée, puis relance la vérification de compatibilité. <learnMore>En savoir plus</learnMore>.",
+      "unreachable": "Si la destination n’est pas accessible depuis cette instance, utilise un Cloudflare Tunnel temporaire ou importe plutôt une archive ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Transfert terminé. {visibility, select, none {} other {{visibility} }}Reconnecte les fournisseurs pour reprendre les vérifications de positionnement.",
+        "imported": "Import effectué : {items}. {visibility, select, none {} other {{visibility} }}Reconnecte les fournisseurs pour reprendre les vérifications de positionnement.",
+        "importedWithSkipped": "Import effectué : {items}. Éléments ignorés : {skipped}. {visibility, select, none {} other {{visibility} }}Reconnecte les fournisseurs pour reprendre les vérifications de positionnement.",
+        "visibilityNote": "{count, plural, one {# ligne d’historique reçue a une profondeur inconnue.} many {# lignes d’historique reçues ont une profondeur inconnue.} other {# lignes d’historique reçues ont une profondeur inconnue.}} Les vérifications de positionnement à profondeur inconnue ne mettent pas à jour la visibilité. Les mots-clés concernés comptent toujours dans son total de couverture."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# règle d’alerte} many {# règles d’alerte} other {# règles d’alerte}}",
+        "alertRulesSkipped": "{count, plural, one {# règle d’alerte} many {# règles d’alerte} other {# règles d’alerte}}",
+        "competitors": "{count, plural, one {# concurrent} many {# concurrents} other {# concurrents}}",
+        "competitorsSkipped": "{count, plural, one {# concurrent} many {# concurrents} other {# concurrents}}",
+        "history": "{count, plural, one {# ligne d’historique} many {# lignes d’historique} other {# lignes d’historique}}",
+        "historySkipped": "{count, plural, one {# ligne d’historique} many {# lignes d’historique} other {# lignes d’historique}}",
+        "historyUnknownDepth": "{count, plural, one {# ligne d’historique reçue avec une profondeur inconnue} many {# lignes d’historique reçues avec une profondeur inconnue} other {# lignes d’historique reçues avec une profondeur inconnue}}",
+        "keywords": "{count, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}}",
+        "keywordsCreated": "{count, plural, one {# nouveau mot-clé} many {# nouveaux mots-clés} other {# nouveaux mots-clés}}",
+        "keywordsSkipped": "{count, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}}",
+        "notificationPreferences": "{count, plural, one {# préférence de notification} many {# préférences de notification} other {# préférences de notification}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# préférence de notification} many {# préférences de notification} other {# préférences de notification}}",
+        "savedViews": "{count, plural, one {# vue enregistrée} many {# vues enregistrées} other {# vues enregistrées}}",
+        "savedViewsSkipped": "{count, plural, one {# vue enregistrée} many {# vues enregistrées} other {# vues enregistrées}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# règle d’alerte importée} many {# règles d’alerte importées} other {# règles d’alerte importées}}",
+        "alertRulesSkipped": "{count, plural, one {# règle d’alerte ignorée} many {# règles d’alerte ignorées} other {# règles d’alerte ignorées}}",
+        "competitors": "{count, plural, one {# concurrent importé} many {# concurrents importés} other {# concurrents importés}}",
+        "competitorsSkipped": "{count, plural, one {# concurrent ignoré} many {# concurrents ignorés} other {# concurrents ignorés}}",
+        "history": "{count, plural, one {# ligne d’historique importée} many {# lignes d’historique importées} other {# lignes d’historique importées}}",
+        "historySkipped": "{count, plural, one {# ligne d’historique ignorée} many {# lignes d’historique ignorées} other {# lignes d’historique ignorées}}",
+        "historyUnknownDepth": "{count, plural, one {# ligne d’historique reçue avec une profondeur inconnue} many {# lignes d’historique reçues avec une profondeur inconnue} other {# lignes d’historique reçues avec une profondeur inconnue}}",
+        "keywords": "{count, plural, one {# mot-clé importé} many {# mots-clés importés} other {# mots-clés importés}}",
+        "keywordsCreated": "{count, plural, one {# nouveau mot-clé créé} many {# nouveaux mots-clés créés} other {# nouveaux mots-clés créés}}",
+        "keywordsSkipped": "{count, plural, one {# mot-clé ignoré} many {# mots-clés ignorés} other {# mots-clés ignorés}}",
+        "notificationPreferences": "{count, plural, one {# préférence de notification importée} many {# préférences de notification importées} other {# préférences de notification importées}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# préférence de notification ignorée} many {# préférences de notification ignorées} other {# préférences de notification ignorées}}",
+        "savedViews": "{count, plural, one {# vue enregistrée importée} many {# vues enregistrées importées} other {# vues enregistrées importées}}",
+        "savedViewsSkipped": "{count, plural, one {# vue enregistrée ignorée} many {# vues enregistrées ignorées} other {# vues enregistrées ignorées}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Télécharger le journal d’erreurs",
+      "failed": {
+        "fallback": "L’import n’a pas pu être terminé. Génère un nouveau jeton et relance le transfert.",
+        "followUp": "Tout ce qui est déjà importé reste dans ce projet.",
+        "stopped": "Transfert arrêté à {progress, number} %.",
+        "timedOut": "L’import a expiré. Génère un nouveau jeton et relance le transfert."
+      },
+      "importingDescription": "Transfert des mots-clés, de l’historique de positionnement, des étiquettes et des règles d’alerte vers ce projet.",
+      "importingPill": "Transfert…",
+      "importingTitle": "Transfert en cours",
+      "importJob": "Tâche d’import",
+      "newToken": "Nouveau jeton",
+      "notesPill": "Notes",
+      "notesTitle": "Restauré avec des notes",
+      "openProject": "Ouvrir le projet",
+      "pending": "en attente",
+      "readyDescription": "Partage le jeton à usage unique avec l’instance source pour lancer le transfert.",
+      "readyPill": "Prêt",
+      "readyTitle": "Prêt à recevoir",
+      "receivingDescription": "Réception du paquet d’export depuis l’{source}.",
+      "receivingPill": "Réception",
+      "receivingTitle": "Réception du paquet",
+      "retryFromSource": "Puis relance le transfert depuis la source.",
+      "successPill": "Terminé",
+      "successTitle": "Transfert terminé",
+      "failedPill": "Échec",
+      "failedTitle": "Échec du transfert"
+    }
+  }
+}

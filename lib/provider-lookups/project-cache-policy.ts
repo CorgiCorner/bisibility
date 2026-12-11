@@ -16,12 +16,18 @@ export function isProjectResultKey(key: string) {
     key,
   );
 }
-export function projectCacheEntryCurrent(key: string, value: unknown, now = Date.now()) {
+export function projectCacheEntryCurrent(
+  key: string,
+  value: unknown,
+  now = Date.now(),
+  fallbackStoredAt?: number,
+) {
   if (!isProjectResultKey(key)) return true;
   const ttl = scope.getStore() ?? instanceLookupTtl(key);
   const fetchedAt = cachedValueTime(value);
-  // Legacy values keep their original Redis expiry when no source timestamp exists.
-  return !Number.isFinite(fetchedAt) || fetchedAt + ttl * 1000 > now;
+  const effectiveTime = Number.isFinite(fetchedAt) ? fetchedAt : (fallbackStoredAt ?? NaN);
+  // Entries without any timestamp keep their stored Postgres expiry.
+  return !Number.isFinite(effectiveTime) || effectiveTime + ttl * 1000 > now;
 }
 
 export function projectCacheFreshness(now: Date, fallback = 43_200, storedExpiry?: "cachedUntil") {

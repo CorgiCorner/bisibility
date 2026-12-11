@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Pakett, teenusepakkujate eelarved ja SEO kogukulu sinu jaoks.",
+    "lifetimeHint": "Eluaegne kulu jaotatakse 36 kuu peale. Osalised kuud arvestatakse proportsionaalselt.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO kulu sel kuul",
+      "seoHint": "Selle projekti osa",
+      "provider": "Teenusepakkuja toimingud",
+      "providerHint": "Positsioonikontrollid, uuringud ja AI-käivitused",
+      "subscriptions": "Tellimused",
+      "subscriptionsHint": "Püsitellimusega tööriistad",
+      "custom": "Kohandatud kirjed",
+      "customHint": "Ühekordsed kirjed",
+      "empty": "Selle kuu kohta pole midagi salvestatud."
+    },
+    "card": {
+      "title": "Tellimused",
+      "description": "Summad, mida maksad, mitte teenusepakkuja hinnad.",
+      "add": "Lisa kulu",
+      "emptyTitle": "Jälgi, kui palju SEO sulle maksma läheb",
+      "emptyDescription": "Lisa tööriistad, mille eest maksad, et aruanded näitaksid kulu tulemuste kõrval. Ühendatud teenusepakkujate kasutust jälgitakse automaatselt.",
+      "menu": "Toimingud: {name}",
+      "edit": "Muuda",
+      "end": "Lõpeta",
+      "delete": "Kustuta",
+      "deleteTitle": "Kas kustutada see kulu?",
+      "deleteBody": "See eemaldab kirje {name} sinu SEO kuludest.",
+      "cancel": "Tühista",
+      "columns": {
+        "item": "Kirje",
+        "type": "Tüüp",
+        "plan": "Pakett",
+        "perMonth": "Kuukulu",
+        "actions": "Toimingud",
+        "project": "Selle projekti osa"
+      },
+      "deleteShared": "Seda kirjet kasutab ka {count, plural, one {# teine projekt} other {# teist projekti}}. Kustutamine eemaldab selle kõigist projektidest."
+    },
+    "kinds": {
+      "seo_tool": "SEO-tööriist",
+      "ai": "AI",
+      "analytics": "Analüütika",
+      "custom": "Kohandatud"
+    },
+    "billing": {
+      "monthly": "Igakuine",
+      "yearly": "Iga-aastane",
+      "lifetime": "Eluaegne",
+      "one_off": "Ühekordne"
+    },
+    "notes": {
+      "trialUntil": "prooviperiood kuni {date}",
+      "discountUntil": "-{percent, number}% kuni {date}"
+    },
+    "drawer": {
+      "addTitle": "Lisa kulu",
+      "editTitle": "Muuda kulu",
+      "tool": "Tööriist",
+      "name": "Kohandatud tööriist",
+      "suggest": "Pole nimekirjas? Paku see välja",
+      "plan": "Pakett",
+      "planHint": "Sisesta paketi nimi või vali levinumate seast.",
+      "billing": "Arveldus",
+      "amount": "Summa",
+      "currency": "Valuuta",
+      "priceChanges": "Prooviperiood ja allahindlused",
+      "trialUntil": "Tasuta prooviperiood kuni",
+      "discount": "Allahindlus",
+      "percent": "Protsent",
+      "money": "Summa",
+      "forMonths": "Kuude arv",
+      "untilDate": "Kuni kuupäevani",
+      "months": "Kuud",
+      "none": "Puudub",
+      "partial": "Selle projektiga on seotud ainult osa sellest kulust",
+      "partialHint": "Selle projekti arvesse läheb ainult valitud osa.",
+      "lands": "Selle projekti arvele läheb {amount} kuus",
+      "landsOnce": "Selle projekti arvele läheb {amount}",
+      "started": "Algus",
+      "footnote": "Sinu makstav summa, mitte teenusepakkuja hinnakiri",
+      "cancel": "Tühista",
+      "submit": "Lisa kulu",
+      "save": "Salvesta",
+      "then": "seejärel",
+      "until": "kuni",
+      "aMonth": "kuus",
+      "saveError": "Seda kulu ei õnnestunud salvestada.",
+      "errors": {
+        "amount": "Sisesta summa.",
+        "name": "Sisesta nimi.",
+        "projects": "Kaasa see projekt.",
+        "percent": "Sisesta protsent vahemikus 0–100, kuni kahe kümnendkohaga.",
+        "trial": "Prooviperiood peab lõppema alguskuupäeval või hiljem.",
+        "discount": "Sisesta allahindlus ja selle lõppkuupäev.",
+        "date": "Kasuta tegelikku kuupäeva.",
+        "customType": "Sisesta kuni 80 tähemärki."
+      },
+      "nameHint": "Sinu nimi sellele tööriistale, kuvatakse tellimuste loendis.",
+      "description": "Jälgi projekti kulusid, et saada selgem kuluülevaade.",
+      "customType": "Kohandatud tüüp",
+      "customTypeHint": "Näiteks majutus, CRM või disain."
+    }
+  }
+}

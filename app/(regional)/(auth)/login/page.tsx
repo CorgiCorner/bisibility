@@ -33,6 +33,7 @@ import { LICENSE } from "@/lib/site/site";
 import { GithubLogoIcon as GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
 import { LockKeyIcon as LockKey } from "@phosphor-icons/react/dist/ssr/LockKey";
 import { ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { SlidersHorizontalIcon as SlidersHorizontal } from "@phosphor-icons/react/dist/ssr/SlidersHorizontal";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -139,7 +140,9 @@ export default async function LoginPage({ searchParams }: Readonly<LoginPageProp
       ? [{ icon: GithubLogo, label: t("auth.login.brand.stars", { count: Number(githubStars) }) }]
       : []),
     { icon: ShieldCheck, label: LICENSE, tone: "text-green-text" },
-    { icon: LockKey, label: t("auth.login.brand.ownKeys") },
+    isCloud
+      ? { icon: SlidersHorizontal, label: t("auth.login.brand.creditsOrKeys") }
+      : { icon: LockKey, label: t("auth.login.brand.ownKeys") },
   ];
 
   return (

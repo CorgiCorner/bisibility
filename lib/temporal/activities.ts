@@ -52,6 +52,7 @@ export { maintainMeteringReservationsActivity } from "./metering-maintenance-act
 export { executeModelPlaygroundActivity } from "./model-playground-activities";
 export type { OpsHeartbeatActivityResult } from "./ops-activities";
 export { opsHeartbeatActivity } from "./ops-activities";
+export { refreshProjectOverviewBatchActivity } from "./project-overview-refresh-activity";
 export { checkProviderAccountsActivity } from "./provider-account-check-activity";
 export { executeProviderComparisonActivity } from "./provider-comparison-activities";
 export type { ProviderUsageReconciliationActivityResult } from "./provider-usage-reconcile-activity";

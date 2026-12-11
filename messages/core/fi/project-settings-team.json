@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Jäsenet",
+      "description": "Kaikki, joilla on käyttöoikeus kohteeseen {domain}.",
+      "thisProject": "tämä projekti",
+      "accessSince": "Projektin käyttöoikeus {date} alkaen.",
+      "you": "sinä",
+      "updatingRole": "Päivitetään roolia...",
+      "inviteMember": "Kutsu jäsen",
+      "viewerAudit": "Katselija / tarkastaja",
+      "role": {
+        "admin": "Ylläpitäjä",
+        "editor": "Muokkaaja",
+        "owner": "Omistaja",
+        "viewer": "Katselija"
+      },
+      "roleDescription": {
+        "admin": "Asetukset, jäsenet ja avaimet",
+        "editor": "Avainsanat, hälytykset ja näkymät",
+        "viewer": "Kojelaudat ja viennit"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Toiminnot: {name}",
+      "auditExplanation": "Katselija / tarkastaja on hallinnoitu tarkastusrooli, eikä sitä voi jakaa tavallisen roolin tapaan.",
+      "changeRole": "Vaihda rooli",
+      "transferOwnership": "Siirrä omistajuus",
+      "removeFromProject": "Poista projektista",
+      "backToActions": "Takaisin toimintoihin"
+    },
+    "invite": {
+      "done": "Valmis",
+      "cancel": "Peruuta",
+      "sending": "Lähetetään",
+      "send": "Lähetä kutsu",
+      "title": "Kutsu tiimin jäsen",
+      "description": "Hän saa pääsyn kohteeseen {domain}.",
+      "sentTitle": "Kutsu lähetetty",
+      "sentDescription": "Lähetimme kutsun osoitteeseen {email}. Voit myös jakaa tämän linkin suoraan.",
+      "copyLink": "Kopioi kutsulinkki",
+      "email": "Sähköpostiosoite",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Anna tiimin jäsenen sähköpostiosoite.",
+      "role": "Rooli",
+      "roleDescription": {
+        "admin": "Voi hallita asetuksia, tiimin jäseniä ja avaimia.",
+        "editor": "Voi hallita avainsanoja, tageja ja hälytyssääntöjä.",
+        "viewer": "Voi tarkastella kojelautoja, vientejä ja raportteja."
+      }
+    },
+    "pending": {
+      "title": "Odottavat kutsut",
+      "description": "Lähetetty, ei vielä hyväksytty.",
+      "empty": "Ei odottavia kutsuja.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Kutsuja: {inviter}",
+      "expired": "Vanhentunut",
+      "resend": "Lähetä uudelleen",
+      "revokeFor": "Kumoa osoitteeseen {email} lähetetty kutsu",
+      "resendSuccess": "Uusi kutsu lähetettiin osoitteeseen {email}.",
+      "expiresIn": "{unit, select, hour {vanhenee {count, plural, one {# tunnin} other {# tunnin}} kuluttua} day {vanhenee {count, plural, one {# päivän} other {# päivän}} kuluttua} other {vanhenee pian}}",
+      "expiredAgo": "{unit, select, hour {vanhentui {count, plural, one {# tunti} other {# tuntia}} sitten} day {vanhentui {count, plural, one {# päivä} other {# päivää}} sitten} other {vanhentunut}}",
+      "invitedAgo": "{unit, select, hour {kutsuttu {count, plural, one {# tunti} other {# tuntia}} sitten} day {kutsuttu {count, plural, one {# päivä} other {# päivää}} sitten} other {kutsuttu}}",
+      "invitedNow": "kutsuttu juuri nyt"
+    },
+    "roles": {
+      "title": "Roolit ja käyttöoikeudet",
+      "description": "Mitä kukin rooli voi tehdä. Rooli vaihdetaan jäsenen rivillä.",
+      "capability": "Toiminto",
+      "view": "Kojelautojen, avainsanojen ja vientien katselu",
+      "edit": "Avainsanojen, hälytysten ja näkymien lisäys ja muokkaus",
+      "delete": "Avainsanojen, hälytysten ja kilpailijoiden poisto",
+      "keys": "API-avaimien ja webhookien luonti ja kumoaminen",
+      "manage": "Jäsenten kutsuminen ja hallinta",
+      "audit": "Tarkastuslokin luku",
+      "billing": "Laskutus",
+      "ownership": "Omistajuuden siirto, projektin poisto",
+      "permission": "{role}: {capability}: {allowed, select, true {sallittu} other {ei sallittu}}",
+      "footnote": "Omistajia on yksi, ja omistaja voi siirtää omistajuuden. Jokainen roolimuutos kirjataan tarkastuslokiin. Olemassa olevat tarkastusoikeudet näkyvät jäsenten riveillä, eikä niitä voi määrittää täällä."
+    },
+    "errors": {
+      "teamChange": "Tiimin muutos epäonnistui.",
+      "roleChange": "Roolia ei voitu vaihtaa.",
+      "inviteSend": "Kutsua ei voitu lähettää.",
+      "inviteUnavailable": "Kutsut eivät ole käytettävissä tässä projektissa.",
+      "inviteMailer": "Sähköpostin lähetystä ei ole määritetty tiimikutsuille.",
+      "memberExists": "Tämä käyttäjä on jo jäsen.",
+      "memberNotEditable": "Tätä jäsentä ei voi muokata.",
+      "inviteNotFound": "Kutsua ei löydy.",
+      "lastManager": "Projektiin on jäätävä vähintään yksi ylläpitäjä tai omistaja.",
+      "chooseNewOwner": "Valitse toinen projektin jäsen uudeksi omistajaksi.",
+      "inviteTemporarilyUnavailable": "Kutsut ovat tilapäisesti poissa käytöstä. Yritä pian uudelleen.",
+      "inviteRateLimitedSeconds": "Kutsuja on lähetetty liikaa. Yritä uudelleen {count, plural, one {# sekunnin} other {# sekunnin}} kuluttua.",
+      "inviteRateLimitedMinutes": "Kutsuja on lähetetty liikaa. Yritä uudelleen {count, plural, one {# minuutin} other {# minuutin}} kuluttua.",
+      "inviteRecentlySentSeconds": "Tämä kutsu lähetettiin äskettäin. Yritä uudelleen {count, plural, one {# sekunnin} other {# sekunnin}} kuluttua.",
+      "inviteRecentlySentMinutes": "Tämä kutsu lähetettiin äskettäin. Yritä uudelleen {count, plural, one {# minuutin} other {# minuutin}} kuluttua.",
+      "action": "Tiimitoimintoa ei voitu suorittaa."
+    }
+  }
+}

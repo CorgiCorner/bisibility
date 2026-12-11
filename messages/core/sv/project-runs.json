@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Körningar",
+      "runsSections": "Körningsavsnitt",
+      "schedules": "Scheman"
+    },
+    "filters": {
+      "active": "Aktiva",
+      "all": "Alla",
+      "allSources": "Alla källor",
+      "allStatuses": "Alla statusar",
+      "finished": "Avslutade",
+      "needsAttention": "Behöver åtgärdas",
+      "rankChecks": "Rankningskontroller",
+      "runSource": "Körningskälla",
+      "runStatus": "Körningsstatus",
+      "searchConsole": "Search Console",
+      "source": "Källa:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Granska körningshistoriken eller välj en annan status för att hitta slutförda körningar.",
+      "activeTitle": "Inga körningar pågår",
+      "clearFilters": "Rensa filter",
+      "filteredDescription": "Ändra eller rensa filtren för att se andra körningar.",
+      "filteredTitle": "Inga matchande körningar",
+      "historyDescription": "Rankningskontroller, Prompt Tracker-körningar och Search Console-importer visas här.",
+      "historyTitle": "Inga körningar än",
+      "loadError": "Körningar kunde inte läsas in",
+      "manageSchedules": "Hantera scheman",
+      "nextPage": "Nästa sida",
+      "openSearchConsole": "Öppna Search Console",
+      "plannedDescription": "Schemalagda rankningskontroller visas här innan de startar.",
+      "plannedSearchConsoleDescription": "Search Console-importer har inga scheman.",
+      "plannedSearchConsoleTitle": "Inga kommande Search Console-körningar",
+      "plannedTitle": "Inga kommande körningar",
+      "returnToFirstPage": "Tillbaka till första sidan",
+      "runCount": "{count, plural, one {# körning} other {# körningar}}",
+      "runs": "Körningar",
+      "searchConsoleDescription": "Importera Search Console-data för att spara körningshistoriken här.",
+      "searchConsoleTitle": "Inga Search Console-körningar än",
+      "staleDescription": "Sidmarkören matchar inte längre de här filtren. Gå tillbaka till första sidan för att fortsätta.",
+      "staleTitle": "Den här sidan under ”Körningar” är inaktuell",
+      "tryAgainDescription": "Försök igen. Om problemet kvarstår går du tillbaka till första sidan.",
+      "upcomingRuns": "Kommande körningar",
+      "viewHistory": "Visa körningshistorik"
+    },
+    "table": {
+      "actions": "Åtgärder",
+      "actual": "faktisk",
+      "cost": "Kostnad",
+      "finalizedDays": "Färdigställda dagar",
+      "notAvailable": "Inte tillgänglig",
+      "notStarted": "Inte startad",
+      "operation": "Uppgift",
+      "plannedUpdateFailed": "Den planerade körningen kunde inte uppdateras. Försök igen.",
+      "progress": "Förlopp",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projektkörningar",
+      "rankCheck": "Rankningskontroll",
+      "rankCheckApi": "API-rankningskontroll",
+      "rankCheckManual": "Manuell rankningskontroll",
+      "rankCheckRetry": "Förnyad rankningskontroll",
+      "rankCheckScheduled": "Schemalagd rankningskontroll",
+      "scope": "Omfattning",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console-import",
+      "started": "Startad",
+      "status": "Status",
+      "statusLegend": "Statusförklaringar",
+      "submitted": "Skickad",
+      "targets": "Mål",
+      "type": "Typ",
+      "unit": "Enhet",
+      "updatingPlannedRun": "Uppdaterar planerad körning",
+      "keywordCount": "{count, plural, one {# sökord} other {# sökord}}",
+      "reviewIssue": "Granska problemet",
+      "reviewUsage": "Granska budget och användning",
+      "usageUnconfirmed": "Användningen behöver bekräftas",
+      "connectProvider": "Anslut en leverantör som stöder det här",
+      "providerUnavailable": "Leverantör otillgänglig",
+      "workerUnavailable": "Worker otillgänglig",
+      "marketPaused": "Marknaden är pausad",
+      "noActiveKeywords": "Inga aktiva sökord",
+      "reviewBlocker": "Granska vad som blockerar den här körningen",
+      "targetProgress": "{completed, number} / {total, plural, one {# mål} other {# mål}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# färdigställd dag} other {# färdigställda dagar}}",
+      "aiTrackingRun": "Prompt Tracker-mätning",
+      "sampleCount": "Stickprov: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# stickprov} other {# stickprov}}",
+      "costUnknown": "Kostnad inte bekräftad",
+      "knownCost": "Känd kostnad {cost} + obekräftad",
+      "actualCost": "Kostnad {cost}",
+      "planRequired": "Blockerad: plan krävs",
+      "verifyProvider": "Blockerad: verifiera leverantören",
+      "blockReason": "Blockerad: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Åtgärder för {title}",
+      "deleteRun": "Ta bort körning",
+      "plannedUpdateFailed": "Den planerade körningen kunde inte uppdateras. Försök igen.",
+      "runNow": "Kör nu",
+      "skipOnce": "Hoppa över en gång",
+      "viewDetails": "Visa detaljer"
+    },
+    "timeline": {
+      "all": "Alla",
+      "active": "Pågår",
+      "upcoming": "Väntar på start",
+      "history": "Historik",
+      "sections": "Körningstidslinje",
+      "activeHint": "Tidigast påbörjade först",
+      "upcomingHint": "Tidigast först.",
+      "historyHint": "Senast avslutade först",
+      "noActiveKeywords": "Inga aktiva sökord",
+      "when": "När",
+      "finishedAt": "Avslutad",
+      "plannedFor": "Planerad till",
+      "retryFrom": "Nytt försök från",
+      "readyFrom": "Klar från",
+      "parallelWorkers": "Workers kan köras parallellt.",
+      "oldestFirst": "Äldst först",
+      "newestFirst": "Nyast först",
+      "waiting": "Väntar på start",
+      "waitingHint": "Väntande körningar. Datum visas så som de registrerades.",
+      "due": "Starttid passerad",
+      "dueHint": "Väntande körningar vars registrerade start- eller omkörningstid har passerat.",
+      "later": "Schemalagd senare",
+      "laterHint": "Väntar på en framtida schemalagd tid.",
+      "pastFailuresHint": "Tidigare körningar som avslutades med ett problem. De är inte aktuella väntande körningar.",
+      "attention": "Behöver åtgärdas",
+      "pastScheduled": "Schemalagd tid passerad",
+      "pastScheduledDays": "Inte startad · {count, plural, one {# dag efter schemalagd tid} other {# dagar efter schemalagd tid}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planerad",
+        "description": "AI-mätningen väntar på att starta."
+      },
+      "running": {
+        "label": "Pågår",
+        "description": "Stickprov för AI-mätningen bearbetas."
+      },
+      "completed": {
+        "label": "Slutförd",
+        "description": "AI-mätningen är avslutad."
+      },
+      "partial": {
+        "label": "Delvis",
+        "description": "Endast en del av AI-mätningen slutfördes."
+      },
+      "blocked": {
+        "label": "Blockerad",
+        "description": "AI-mätningen kunde inte fortsätta."
+      },
+      "failed": {
+        "label": "Misslyckad",
+        "description": "AI-mätningen misslyckades."
+      },
+      "cancelled": {
+        "label": "Avbruten",
+        "description": "AI-mätningen avbröts."
+      },
+      "skipped": {
+        "label": "Överhoppad",
+        "description": "AI-mätningen hoppades över. Granska orsaken."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kostnadsgräns överskriden",
+        "description": "AI-mätningen hoppades över eftersom kostnadsgränsen överskreds."
+      },
+      "status_unavailable": {
+        "label": "Status otillgänglig",
+        "description": "AI-mätningens tillstånd kunde inte identifieras."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker-resultat",
+      "back": "Tillbaka till Körningar",
+      "next": "Nästa stickprov",
+      "empty": "Inga stickprov sparades för den här körningen.",
+      "answer": "Sparat AI-svar",
+      "citations": "Citerade sidor",
+      "observed": "Observerad",
+      "model": "Modell",
+      "measurement": "Mätning",
+      "measurements": {
+        "answer_present": "Svar tillgängligt",
+        "aio_not_present": "AI Overview saknas",
+        "partial": "Ofullständigt resultat",
+        "unavailable": "Otillgänglig",
+        "failed": "Misslyckad",
+        "unknown": "Okänd"
+      }
+    },
+    "summary": {
+      "title": "Kontrollsammanfattning",
+      "withdrawn": "Den här sammanfattningen har dragits tillbaka.",
+      "down": "Ned",
+      "up": "Upp",
+      "failed": "Misslyckad",
+      "under_review": "Under granskning",
+      "quiet": "Oförändrad / ny",
+      "unavailable": "Otillgänglig kontroll",
+      "openRuns": "Öppna på sidan Körningar",
+      "thresholds": "Topp {topN}; förflyttning på {positionMove}+ positioner",
+      "version": "Sammanfattning, version {version}",
+      "keyword": "Sökord",
+      "market": "Marknad",
+      "positions": "Tidigare → nuvarande",
+      "incident": "{count, plural, one {# kopplad incident} other {# kopplade incidenter}}",
+      "run": "Körning {run}",
+      "classification": "Klassificering vid avläsning: {classification}",
+      "noResult": "Inget resultat"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Diese Instanz hat noch keine Konten. Erstelle das Administratorkonto, um die Einrichtung abzuschließen.",
+      "email": "E-Mail-Adresse",
+      "name": "Dein Name",
+      "notice": "Das erste Konto wird Instanzadministrator. Alle anderen melden sich nach der Einrichtung normal an.",
+      "sendCode": "Weiter",
+      "sendingCode": "Code wird gesendet...",
+      "title": "Willkommen bei bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Die Administratoreinrichtung ist bereits abgeschlossen. Melde dich an, um fortzufahren.",
+      "complete": "Die Einrichtung konnte nicht abgeschlossen werden. Versuche es erneut.",
+      "expiredCode": "Dieser Code ist falsch oder abgelaufen. Fordere einen neuen Code an und versuche es erneut.",
+      "requestCode": "Der Code konnte nicht gesendet werden. Prüfe die E-Mail-Konfiguration des Servers und versuche es erneut."
+    },
+    "frame": {
+      "version": "Self-Hosting · v{version}"
+    },
+    "metadata": {
+      "description": "Erstelle das Administratorkonto für diese bisibility-Installation.",
+      "title": "bisibility einrichten"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Der E-Mail-Versand ist noch nicht eingerichtet, deshalb steht dein Code in den Server-Logs. Wenn du ihn dort siehst, ist klar, dass du diesen Server kontrollierst.",
+      "title": "Hole den Code aus den Logs"
+    },
+    "recovery": {
+      "complete": "Einrichtung abschließen",
+      "completing": "Einrichtung wird abgeschlossen"
+    },
+    "status": {
+      "administratorExists": "Diese Instanz hat bereits einen Administrator. Wenn du Admin-Zugriff brauchst, frag diese Person - oder eine Person mit Serverzugriff weist die Rolle über die Befehlszeile neu zu.",
+      "complete": "Einrichtung abgeschlossen",
+      "finish": "Administratoreinrichtung abschließen",
+      "goToApp": "Zur App",
+      "pending": "Diese Instanz hat keinen Administrator. Dein angemeldetes Konto kann die Einrichtung jetzt abschließen.",
+      "switchAccount": "Konto wechseln",
+      "switchAccountAria": "Abmelden und Konto wechseln"
+    },
+    "stepper": {
+      "label": "Instanzeinrichtung",
+      "progress": "Fortschritt der Einrichtung"
+    },
+    "success": {
+      "adminPanel": "Admin-Bereich öffnen",
+      "continue": "Zum Projekt",
+      "description": "Die Einrichtung ist abgeschlossen. Du betreibst diese Instanz - verbinde als Nächstes einen Datenanbieter und füge deine ersten Keywords hinzu.",
+      "emailDescription": "Anmeldecodes für andere Personen brauchen einen funktionierenden E-Mail-Anbieter - trage ihn in der Serverkonfiguration ein, bevor du jemanden einlädst.",
+      "emailTitle": "Als Nächstes: E-Mail-Versand einrichten.",
+      "title": "Du bist der Administrator"
+    },
+    "verify": {
+      "changeEmail": "Andere E-Mail verwenden",
+      "description": "Wir haben einen 6-stelligen Code an <recipient>{email}</recipient> gesendet. Gib ihn ein, um die Adresse zu bestätigen.",
+      "resend": "Code erneut senden",
+      "submit": "Bestätigen und Konto erstellen",
+      "submitting": "Administratorkonto wird erstellt...",
+      "title": "Prüfe dein Postfach"
+    },
+    "validation": {
+      "email": "Gib eine gültige E-Mail-Adresse ein.",
+      "nameLong": "Der Name muss unter 100 Zeichen bleiben.",
+      "nameRequired": "Gib deinen Namen ein.",
+      "otp": "Gib den 6-stelligen Code ein."
+    }
+  }
+}

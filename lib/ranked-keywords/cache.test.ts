@@ -9,11 +9,21 @@ import {
 } from "./cache";
 
 const mocks = vi.hoisted(() => ({
+  findUnique: vi.fn(),
   getRedisClient: vi.fn(),
   redisConfigured: vi.fn(),
+  upsert: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/db/prisma", () => ({
+  prisma: {
+    providerLookupCache: {
+      findUnique: mocks.findUnique,
+      upsert: mocks.upsert,
+    },
+  },
+}));
 vi.mock("@/lib/redis/redis", () => ({
   getRedisClient: mocks.getRedisClient,
   redisConfigured: mocks.redisConfigured,
@@ -62,29 +72,36 @@ describe("ranked-keyword cache", () => {
     await expect(acquireRankedKeywordsLock("rk:key")).resolves.toBeUndefined();
   });
 
-  it("times out an unreachable Redis client and degrades to unavailable", async () => {
+  it("times out an unreachable Redis lock client and degrades lock acquisition to unavailable", async () => {
     vi.useFakeTimers();
     mocks.getRedisClient.mockReturnValue(new Promise(() => undefined));
 
-    const pending = readRankedKeywordsCache("rk:key");
+    const pending = acquireRankedKeywordsLock("rk:key");
     await vi.advanceTimersByTimeAsync(1_000);
 
     await expect(pending).resolves.toBeUndefined();
   });
 
-  it("reads and writes empty pages without surfacing Redis failures", async () => {
-    const redis = {
-      get: vi.fn().mockResolvedValue(JSON.stringify(entry)),
-      set: vi.fn().mockResolvedValue("OK"),
-    };
-    mocks.getRedisClient.mockResolvedValue(redis);
+  it("reads and writes empty pages without surfacing database failures", async () => {
+    const now = Date.now();
+    mocks.findUnique.mockResolvedValue({
+      value: entry,
+      storedAt: new Date(now),
+      expiresAt: new Date(now + 43_200_000),
+    });
+    mocks.upsert.mockResolvedValue({ key: "rk:key" });
 
     await expect(readRankedKeywordsCache("rk:key")).resolves.toEqual(entry);
     await expect(writeRankedKeywordsCache("rk:key", entry)).resolves.toBe(true);
-    expect(redis.set).toHaveBeenCalledWith("rk:key", JSON.stringify(entry), { EX: 43_200 });
+    expect(mocks.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { key: "rk:key" },
+        create: expect.objectContaining({ key: "rk:key", value: entry }),
+      }),
+    );
 
-    redis.get.mockRejectedValue(new Error("offline"));
-    redis.set.mockRejectedValue(new Error("offline"));
+    mocks.findUnique.mockRejectedValue(new Error("offline"));
+    mocks.upsert.mockRejectedValue(new Error("offline"));
     await expect(readRankedKeywordsCache("rk:key")).resolves.toBeUndefined();
     await expect(writeRankedKeywordsCache("rk:key", entry)).resolves.toBe(false);
   });

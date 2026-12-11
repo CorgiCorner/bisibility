@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Verbruik niet beschikbaar",
+      "headerUsageUnknown": "Verbruik onbekend",
+      "headerCapTooltip": "Open Verbruik voor providerlimieten en details.",
+      "headerNoCap": "Geen budget · Instellen",
+      "headerNoCapAria": "Geen budget, budget instellen",
+      "headerUsed": "{percent}% gebruikt",
+      "headerAtLeastUsed": "Minstens {percent}% gebruikt",
+      "headerUnderOne": "Minder dan 1% gebruikt",
+      "headerAtLeastUnderOne": "Minstens iets verbruikt",
+      "headerExceeded": "Budget overschreden",
+      "headerUsageAria": "Budgetverbruik: {status}. Details bekijken",
+      "headerNoLimit": "Geen limiet",
+      "headerWarning": "Budgetwaarschuwing",
+      "headerDetailsTitle": "Projectuitgaven",
+      "headerCredits": "Credits",
+      "headerOwnKeys": "Je sleutels",
+      "headerProject": "Projectbudget",
+      "headerPartialDetail": "Een deel van het verbruik is niet bevestigd.",
+      "headerReviewRequired": "Verbruik moet worden gecontroleerd"
+    },
+    "status": {
+      "unavailable": "Kostenraming niet beschikbaar.",
+      "retry": "Opnieuw proberen",
+      "updating": "Kostenraming wordt bijgewerkt..."
+    },
+    "spendInfo": {
+      "aria": "Over provideruitgaven",
+      "description": "Je maandelijkse providerlimiet en het huidige verbruik.",
+      "session": "{spent} deze sessie",
+      "details": "Details",
+      "setBudget": "Budget instellen"
+    }
+  }
+}

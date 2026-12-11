@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Tài nguyên",
+    "projects": "dự án",
+    "scheduledKeywords": "từ khóa theo lịch",
+    "scheduleFrequencies": "tần suất lịch trình",
+    "trackedPrompts": "prompt được theo dõi",
+    "promptSchedules": "tần suất lịch trình prompt",
+    "competitorsPerProject": "đối thủ cạnh tranh mỗi dự án",
+    "alertRulesAndWebhooks": "quy tắc cảnh báo và webhook",
+    "usage": "Đã dùng {used} / {limit}. Yêu cầu: {requested}.",
+    "crawlPagesPerCrawl": "trang mỗi lần thu thập dữ liệu",
+    "concurrentCrawls": "lần thu thập dữ liệu đồng thời",
+    "teamMembers": "thành viên nhóm"
+  }
+}

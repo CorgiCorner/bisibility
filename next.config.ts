@@ -71,6 +71,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: areTypesCheckedBeforeBuild(process.env),
   },
   experimental: {
+    // Next 16.5 appends upgrade reminders to AGENTS.md unless explicitly disabled.
+    agentUpgrade: false,
     useTypeScriptCli: true,
     // Managed webpack builds release each compiler process before TypeScript starts.
     // Sentry/next-intl add a webpack config, so Next cannot enable this worker by default.
@@ -96,6 +98,7 @@ const nextConfig: NextConfig = {
     root: import.meta.dirname,
   },
   distDir: resolveNextDistDir(process.env.NEXT_DIST_DIR),
+  serverExternalPackages: ["exceljs"],
   webpack(config, { dev }) {
     // Cache serialization can overlap compilation and exceed the managed builder's RAM.
     if (!dev && isNextBuildMemoryCapped(process.env)) {
@@ -116,6 +119,9 @@ const nextConfig: NextConfig = {
       "./lib/serp/generated/shared-location-catalog.json.gz",
       "./prisma/migrations/**/*",
       "./prisma/rds-ca.pem",
+      // Message catalogs are read from disk on first use (i18n/catalog-files.server.ts),
+      // so the tracer cannot find them through an import.
+      "./messages/**/*.json",
     ],
   },
   async headers() {

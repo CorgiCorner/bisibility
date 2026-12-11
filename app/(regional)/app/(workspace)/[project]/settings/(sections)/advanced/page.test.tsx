@@ -1,10 +1,17 @@
 import type { AdvancedSettingsContentProps } from "@/components/settings/advanced/AdvancedSettingsContent";
+import { unstable_rethrow } from "@/tests/next-navigation";
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+afterEach(() => vi.restoreAllMocks());
 
 const mocks = vi.hoisted(() => ({
   advancedContent: vi.fn((props: AdvancedSettingsContentProps) => (
-    <div data-deployment={props.deployment} data-project={props.project.projectId}>
+    <div
+      data-cache-available={String(props.dataCache !== null)}
+      data-deployment={props.deployment}
+      data-project={props.project.projectId}
+    >
       advanced
     </div>
   )),
@@ -14,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   deploymentMode: vi.fn(),
   getAuditLogView: vi.fn(),
   getProjectRole: vi.fn(),
+  readCache: vi.fn(),
   requireReadableProject: vi.fn(),
 }));
 
@@ -29,6 +37,7 @@ vi.mock("@/components/settings/shell/SettingsShell", () => ({
 }));
 vi.mock("@/lib/actions/altered-results", () => ({ setRestoreAlteredSerpResults: vi.fn() }));
 vi.mock("@/lib/actions/cloud", () => ({ exportCloudImportPackage: vi.fn() }));
+vi.mock("@/lib/actions/project-data-cache", () => ({ readProjectDataCache: mocks.readCache }));
 vi.mock("@/lib/actions/project-write-mode", () => ({
   cancelMigration: vi.fn(),
   enableMigrationHold: vi.fn(),
@@ -72,6 +81,10 @@ describe("AdvancedSettingsPage", () => {
     mocks.canProjectAction.mockReturnValue(true);
     mocks.canReadProjectAudit.mockReturnValue(true);
     mocks.getAuditLogView.mockResolvedValue({ authorized: true, entries: [] });
+    mocks.readCache.mockResolvedValue({
+      ttlSeconds: null,
+      page: { available: true, entries: [], cursor: "0" },
+    });
   });
 
   it("loads backup export for a hosted owner without the move-to-self-host contract", async () => {
@@ -135,4 +148,25 @@ describe("AdvancedSettingsPage", () => {
       expect(props.actions.deleteProject).toBeUndefined();
     },
   );
+
+  it("keeps Advanced settings usable when the cache query fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    mocks.deploymentMode.mockReturnValue("cloud");
+    mocks.readCache.mockRejectedValueOnce(new Error("cache database unavailable"));
+    render(await AdvancedSettingsPage({ params: Promise.resolve({ project: "prj_story" }) }));
+    const props = mocks.advancedContent.mock.calls[0]?.[0];
+    expect(props.dataCache).toBeNull();
+    expect(log).toHaveBeenCalledWith("[settings] Project cache unavailable.");
+  });
+
+  it("propagates Next navigation control flow from a cache read", async () => {
+    const redirect = new Error("redirect");
+    mocks.readCache.mockRejectedValueOnce(redirect);
+    unstable_rethrow.mockImplementationOnce((error) => {
+      throw error;
+    });
+    await expect(
+      AdvancedSettingsPage({ params: Promise.resolve({ project: "prj_story" }) }),
+    ).rejects.toBe(redirect);
+  });
 });

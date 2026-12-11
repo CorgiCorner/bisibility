@@ -117,7 +117,7 @@
         "competitorSuggestionDismissed": "Suggested competitor dismissed",
         "competitorUpdated": "Competitor updated",
         "creationDenied": "Creation denied",
-        "dataCacheSettingsUpdated": "Data cache settings updated",
+        "dataCacheSettingsUpdated": "Result reuse settings updated",
         "deletionDenied": "Deletion denied",
         "deployHookCreated": "Deploy hook created",
         "deployHookDeleted": "Deploy hook deleted",
@@ -199,6 +199,7 @@
         "projectCreated": "Project created",
         "domainVerificationGranted": "Domain verification granted",
         "domainVerificationRevoked": "Domain verification revoked",
+        "freeFirstCheckGranted": "Free first rank check granted",
         "projectDefaultViewUpdated": "Project default view updated",
         "projectDefaultsUpdated": "Project defaults updated",
         "projectDeleted": "Project deleted",
@@ -301,7 +302,8 @@
         "reportShareReissued": "Challenge report link reissued",
         "reportShareRevoked": "Challenge report link revoked",
         "reportShareSettingsUpdated": "Challenge report link settings updated",
-        "reportShareUpdated": "Challenge report link updated"
+        "reportShareUpdated": "Challenge report link updated",
+        "overviewScheduleUpdated": "Overview refresh schedule updated"
       }
     },
     "filters": {
@@ -323,7 +325,7 @@
       "exportScope": "Respects the current date and filter selection.",
       "count": "{visible, number} of {total, number} {total, plural, one {event} other {events}}",
       "totalCount": "{count, number} {count, plural, one {event} other {events}}",
-      "truncatedCount": "{count} / showing newest {total, number} {total, plural, one {event} other {events}}",
+      "truncatedCount": "{count} / showing newest {total, plural, one {# event} other {# events}}",
       "date7d": "Last 7 days",
       "date30d": "Last 30 days",
       "date90d": "Last 90 days",

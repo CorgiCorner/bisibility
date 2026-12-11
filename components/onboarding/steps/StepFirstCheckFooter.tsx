@@ -6,6 +6,7 @@ import type { FirstCheckRunState } from "./use-first-check-run";
 type Props = {
   backAction: ReactNode;
   canPreview: boolean;
+  freeOfferMode?: boolean;
   onPreview: () => void;
   previewDisabled: boolean;
   runButtonRef?: RefCallback<HTMLButtonElement>;
@@ -17,6 +18,7 @@ type Props = {
 export function StepFirstCheckFooter({
   backAction,
   canPreview,
+  freeOfferMode = false,
   matrixLabel,
   onPreview,
   previewDisabled,
@@ -27,7 +29,7 @@ export function StepFirstCheckFooter({
 }: Readonly<Props>) {
   const t = useTranslations("onboarding.firstCheck");
   const previewAvailable = canPreview && state.status !== "completed";
-  const dashboardIsPrimary = !previewAvailable || state.status === "completed";
+  const dashboardIsPrimary = !freeOfferMode && (!previewAvailable || state.status === "completed");
 
   return (
     <footer className="-mx-6 mt-7 space-y-3 border-border border-t px-6 pt-5 sm:-mx-7 sm:px-7">
@@ -60,7 +62,11 @@ export function StepFirstCheckFooter({
             type="submit"
             variant={dashboardIsPrimary ? "primary" : "ghost"}
           >
-            {state.status === "completed" ? t("footer.viewDashboard") : t("footer.openApp")}
+            {state.status === "completed"
+              ? t("footer.viewDashboard")
+              : freeOfferMode
+                ? t("footer.skipToApp")
+                : t("footer.openApp")}
           </Button>
           {previewAvailable ? (
             <Button

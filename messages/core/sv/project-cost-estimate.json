@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Användning ej tillgänglig",
+      "headerUsageUnknown": "Okänd användning",
+      "headerCapTooltip": "Öppna Användning för leverantörsgränser och detaljer.",
+      "headerNoCap": "Ingen budget · Ange budget",
+      "headerNoCapAria": "Ingen budget, ange budget",
+      "headerUsed": "{percent} % använt",
+      "headerAtLeastUsed": "Minst {percent} % använt",
+      "headerUnderOne": "Mindre än 1 % använt",
+      "headerAtLeastUnderOne": "Åtminstone viss användning",
+      "headerExceeded": "Budgeten har överskridits",
+      "headerUsageAria": "Budgetanvändning: {status}. Visa detaljer",
+      "headerNoLimit": "Ingen gräns",
+      "headerWarning": "Budgetvarning",
+      "headerDetailsTitle": "Projektutgifter",
+      "headerCredits": "Krediter",
+      "headerOwnKeys": "Dina nycklar",
+      "headerProject": "Projektbudget",
+      "headerPartialDetail": "Viss användning är obekräftad.",
+      "headerReviewRequired": "Användningen behöver granskas"
+    },
+    "status": {
+      "unavailable": "Kostnadsuppskattningen är inte tillgänglig.",
+      "retry": "Försök igen",
+      "updating": "Uppdaterar kostnadsuppskattningen..."
+    },
+    "spendInfo": {
+      "aria": "Om leverantörsförbrukning",
+      "description": "Din månatliga leverantörsgräns och aktuell användning.",
+      "session": "{spent} den här sessionen",
+      "details": "Detaljer",
+      "setBudget": "Ange budget"
+    }
+  }
+}

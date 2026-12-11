@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Preferensi email"
+    },
+    "page": {
+      "back": "Kembali ke bisibility",
+      "docsLink": "Masih bingung? Baca dokumentasi",
+      "invalidDescription": "Tautan tidak bisa diverifikasi. Balas emailnya dan kami akan memperbarui preferensi untuk kamu.",
+      "invalidTitle": "Tautan berhenti berlangganan ini tidak valid",
+      "kicker": "PREFERENSI EMAIL",
+      "successDescription": "Kami tidak akan mengirim email sambutan lanjutan atau email pemasaran lain kepadamu. Pesan akun dan layanan tidak terpengaruh.",
+      "successTitle": "Kamu sudah berhenti berlangganan",
+      "validDescription": "Kamu tidak akan lagi menerima check-in founder dan email pemasaran lainnya. Pesan akun dan layanan tetap dikirim.",
+      "validTitle": "Hentikan check-in founder?",
+      "notificationTitle": "Hentikan email proyek ini?",
+      "notificationDescription": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini. Preferensi email lain tetap tidak berubah.",
+      "notificationSuccess": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini."
+    },
+    "button": {
+      "error": "Kami tidak bisa memperbarui preferensimu. Coba lagi.",
+      "idle": "Berhenti berlangganan",
+      "pending": "Memperbarui..."
+    }
+  }
+}

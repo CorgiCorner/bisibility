@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Įrašyti",
+      "saved": "Įrašyta"
+    },
+    "mobileSectionLabel": "Nustatymų skyrius",
+    "navigationLabel": "Nustatymų skyriai",
+    "search": {
+      "empty": "Nustatymų nerasta. Bandykite ieškoti „laiko juosta“, „API raktas“ arba „biudžetas“.",
+      "label": "Nustatymų paieška",
+      "placeholder": "Ieškoti nustatymų...",
+      "results": "{count, plural, few {Rasti # nustatymai} many {Rasta # nustatymų} one {Rastas # nustatymas} other {Rasta # nustatymų}}",
+      "resultsLabel": "Atitinkantys nustatymai",
+      "sections": {
+        "providerConnections": "Tiekėjai / ryšiai",
+        "providerUsage": "Tiekėjai / naudojimas"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API raktai",
+          "keywords": "api raktas prieigos raktas prieiga prisijungimo duomenys"
+        },
+        "applicationPlan": {
+          "label": "Programos planas",
+          "keywords": "atsiskaitymas kaina prenumerata debesis savarankiškas talpinimas"
+        },
+        "checkFrequency": {
+          "label": "Patikrų dažnumas",
+          "keywords": "grafikas rankinis kasdien kas savaitę kas mėnesį cron automatinis"
+        },
+        "competitors": {
+          "label": "Konkurentai ir prekės ženklo alternatyvūs pavadinimai",
+          "keywords": "konkurentai paminėjimai citavimai"
+        },
+        "defaultDevice": {
+          "label": "Numatytasis įrenginys",
+          "keywords": "mobilusis kompiuteris"
+        },
+        "defaultLocation": {
+          "label": "Numatytoji vieta",
+          "keywords": "šalis miestas rinka regionas kalba"
+        },
+        "defaultSerpDepth": {
+          "label": "Numatytasis SERP gylis",
+          "keywords": "top 10 20 50 100 pozicijų patikra rezultatai"
+        },
+        "deployWebhooks": {
+          "label": "Diegimo webhookai",
+          "keywords": "endpoint slaptažodis diegimas hook"
+        },
+        "domainMatching": {
+          "label": "Domenų atitikimas",
+          "keywords": "subdomenas tikslusis šakninis url apimtis"
+        },
+        "experimentalFeatures": {
+          "label": "Eksperimentinės funkcijos",
+          "keywords": "moduliai peržiūra beta alpha funkcijos"
+        },
+        "members": {
+          "label": "Nariai ir pakvietimai",
+          "keywords": "naudotojai pakvietimas vaidmuo prieiga leidimai"
+        },
+        "notificationChannels": {
+          "label": "Pranešimų kanalai",
+          "keywords": "el. paštas slack webhook įspėjimai santrauka"
+        },
+        "projectManagement": {
+          "label": "Projekto valdymas",
+          "keywords": "atsarginė kopija eksportavimas migracija savarankiškas talpinimas projekto ištrynimas audito istorija"
+        },
+        "projectName": {
+          "label": "Projekto pavadinimas",
+          "keywords": "pervadinti projektas darbo sritis"
+        },
+        "providerBudgets": {
+          "label": "Tiekėjų biudžetai ir naudojimas",
+          "keywords": "paskirstymas išlaidos kaina likutis kvota kreditai paieškos limitas"
+        },
+        "providerConnections": {
+          "label": "Tiekėjų ryšiai",
+          "keywords": "prijungti atjungti prisijungimo duomenys dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Grafiko laiko juosta",
+          "keywords": "laiko juosta laikrodis utc"
+        },
+        "searchDataSync": {
+          "label": "Paieškos duomenų sinchronizavimas",
+          "keywords": "gsc saugojimas mėnesiai importavimas pauzė tempas"
+        },
+        "stopOnMatch": {
+          "label": "Sustabdyti patikras radus pirmą atitikmenį",
+          "keywords": "domenas pirmas rezultatas gylis kaina"
+        },
+        "tagsAndSegments": {
+          "label": "Žymos",
+          "keywords": "organizuoti puslapiai raktiniai žodžiai etiketės taisyklės sujungti segmentai"
+        },
+        "conversions": {
+          "label": "Konversijos",
+          "keywords": "konversija tikslas pagrindinis šaltinis raktiniai įvykiai pajamos"
+        },
+        "urlInspectionLimit": {
+          "label": "URL patikrinimo limitas",
+          "keywords": "dienos kvota indeksavimas google search console"
+        },
+        "websiteDomain": {
+          "label": "Svetainės domenas",
+          "keywords": "svetainė url keisti domenas"
+        },
+        "projectContext": {
+          "label": "Projekto kontekstas",
+          "keywords": "verslas auditorija produktai tikslai agentai kontekstas"
+        },
+        "businessLocations": {
+          "label": "Verslo vietos",
+          "keywords": "verslas filialas vieta cid place id vietinis subjektas"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Išplėstiniai",
+      "billing": "Atsiskaitymas",
+      "usage": "Naudojimas",
+      "competitors": "Konkurentai",
+      "dataSources": "Duomenų šaltiniai",
+      "conversions": "Konversijos",
+      "developers": "Kūrėjai",
+      "experimental": "Eksperimentiniai",
+      "general": "Pagrindiniai",
+      "tags": "Žymos",
+      "notifications": "Pranešimai",
+      "team": "Komanda",
+      "tracking": "Sekimas",
+      "context": "Projekto kontekstas",
+      "businessLocations": "Verslo vietos"
+    },
+    "groups": {
+      "project": "Projektas",
+      "measurement": "Matavimai",
+      "team": "Komanda ir atsiskaitymas",
+      "administration": "Administravimas"
+    }
+  }
+}

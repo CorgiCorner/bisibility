@@ -4261,7 +4261,7 @@
     "capability": "Approved targets",
     "story": "RecoveryPreview",
     "proof": {
-      "text": "1 targets",
+      "text": "1 target",
       "exact": false,
       "scope": "dialog"
     },

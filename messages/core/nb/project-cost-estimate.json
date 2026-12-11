@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Forbruk utilgjengelig",
+      "headerUsageUnknown": "Forbruk ukjent",
+      "headerCapTooltip": "Åpne Forbruk for leverandørgrenser og detaljer.",
+      "headerNoCap": "Uten budsjett · Sett ett",
+      "headerNoCapAria": "Uten budsjett, sett ett",
+      "headerUsed": "{percent} % brukt",
+      "headerAtLeastUsed": "Minst {percent} % brukt",
+      "headerUnderOne": "Mindre enn 1 % brukt",
+      "headerAtLeastUnderOne": "Minst litt forbruk",
+      "headerExceeded": "Budsjett overskredet",
+      "headerUsageAria": "Budsjettforbruk: {status}. Vis detaljer",
+      "headerNoLimit": "Ingen grense",
+      "headerWarning": "Budsjettvarsel",
+      "headerDetailsTitle": "Prosjektforbruk",
+      "headerCredits": "Kreditter",
+      "headerOwnKeys": "Dine nøkler",
+      "headerProject": "Prosjektbudsjett",
+      "headerPartialDetail": "Noe forbruk er ubekreftet.",
+      "headerReviewRequired": "Forbruket må gjennomgås"
+    },
+    "status": {
+      "unavailable": "Estimat utilgjengelig.",
+      "retry": "Prøv igjen",
+      "updating": "Oppdaterer estimat…"
+    },
+    "spendInfo": {
+      "aria": "Om leverandørforbruk",
+      "description": "Den månedlige leverandørgrensen din og gjeldende forbruk.",
+      "session": "{spent} denne økten",
+      "details": "Detaljer",
+      "setBudget": "Sett budsjett"
+    }
+  }
+}

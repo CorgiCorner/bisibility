@@ -42,6 +42,7 @@ import {
   WORKER_LIVENESS_REFRESH_MS,
   WORKER_STALE_AFTER_MS,
 } from "./liveness";
+import { WORKER_LIVENESS_CONNECT_TIMEOUT_MS } from "./liveness-deadline";
 
 describe("worker liveness", () => {
   beforeEach(() => {
@@ -64,13 +65,13 @@ describe("worker liveness", () => {
     vi.useRealTimers();
   });
 
-  it("returns unknown by the configured deadline when Redis never answers", async () => {
+  it("returns unknown by the configured deadline when the heartbeat GET never answers", async () => {
     vi.useFakeTimers();
     vi.stubEnv("WORKER_LIVENESS_TIMEOUT_MS", "75");
-    let rejectRedis: ((error: Error) => void) | undefined;
-    mocks.getRedisClient.mockReturnValue(
+    let rejectGet: ((error: Error) => void) | undefined;
+    mocks.get.mockReturnValue(
       new Promise((_, reject) => {
-        rejectRedis = reject;
+        rejectGet = reject;
       }),
     );
 
@@ -92,8 +93,42 @@ describe("worker liveness", () => {
       heartbeatState: "unreadable",
       status: "unknown",
     });
-    rejectRedis?.(new Error("late Redis failure"));
+    rejectGet?.(new Error("late Redis failure"));
     await Promise.resolve();
+  });
+
+  it("gives a cold Redis connection its own budget instead of the read deadline", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("WORKER_LIVENESS_TIMEOUT_MS", "200");
+    const now = new Date("2000-01-01T00:01:00.000Z");
+    mocks.get.mockResolvedValue("2000-01-01T00:00:00.000Z");
+    let connect: ((client: unknown) => void) | undefined;
+    mocks.getRedisClient.mockReturnValue(
+      new Promise((resolve) => {
+        connect = resolve;
+      }),
+    );
+
+    const pending = getWorkerLivenessDetails(now);
+    // Past the read deadline but within the connect budget: a fresh serverless instance still
+    // opening TLS to Redis must not report the heartbeat as unreadable.
+    await vi.advanceTimersByTimeAsync(800);
+    connect?.({ get: mocks.get, set: mocks.set });
+
+    await expect(pending).resolves.toMatchObject({ heartbeatState: "fresh", status: "ok" });
+  });
+
+  it("gives up on a Redis connection that outlasts the connect budget", async () => {
+    vi.useFakeTimers();
+    mocks.getRedisClient.mockReturnValue(new Promise(() => undefined));
+
+    const pending = getWorkerLivenessDetails();
+    await vi.advanceTimersByTimeAsync(WORKER_LIVENESS_CONNECT_TIMEOUT_MS);
+
+    await expect(pending).resolves.toMatchObject({
+      heartbeatState: "unreadable",
+      status: "unknown",
+    });
   });
 
   it("rejects an invalid liveness deadline before reading Redis", async () => {

@@ -61,6 +61,7 @@ describe("notification feed", () => {
           meta: "Daily check done",
           payload: { keywordId: "[redacted]" },
           projectId: PROJECT_PUBLIC_ID,
+          projectName: "Example",
           readAt: null,
           time: "5m",
           title: "Rank check complete",
