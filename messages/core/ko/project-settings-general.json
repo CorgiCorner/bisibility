@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "확인 후 적용 내용",
+      "cancel": "취소",
+      "competitorHistory": "과거 경쟁사 결과는 이전 도메인에 연결되어 남고, 새 확인은 새 도메인과 비교합니다.",
+      "confirmationFirst": "첫 도메인을 설정하려면 확인 입력란을 비워 두세요",
+      "confirmationFirstError": "이 프로젝트의 첫 도메인을 설정하려면 확인 입력란을 비워 두세요.",
+      "confirmationMustMatch": "확인 입력값이 {domain} 도메인과 일치해야 해요.",
+      "confirmationWithDomain": "확인하려면 다음을 입력하세요: {domain}",
+      "confirm": "도메인 변경 확인",
+      "confirming": "확인하는 중",
+      "description": "새 확인 작업에서 이 프로젝트가 추적하는 도메인을 변경합니다.",
+      "error": "도메인을 변경하지 못했어요.",
+      "futureChecks": "이전 확인 기록은 그대로 유지됩니다. 새 확인은 새 도메인과 하위 도메인을 일치시킵니다.",
+      "newDomain": "새 도메인",
+      "title": "새 프로젝트 도메인 확인",
+      "recommendNewProjectTitle": "데이터가 아직 없는 프로젝트에 적합",
+      "recommendNewProjectBody": "이미 기록이 있는 프로젝트라면 이전 도메인과 새 도메인 데이터가 섞이지 않도록 새 프로젝트를 만드세요.",
+      "createNewProject": "새 프로젝트 만들기",
+      "learnMoreDocs": "도메인 변경이 기록에 미치는 영향"
+    },
+    "projectDetails": {
+      "changeDomain": "도메인 변경",
+      "copyProjectId": "프로젝트 ID 복사",
+      "description": "이 프로젝트의 이름, 도메인, ID예요.",
+      "domain": "도메인",
+      "domainHelp": "결과에 이 도메인이 나타나면 조회에서 내 결과로 집계해요. 변경하려면 확인이 필요해요.",
+      "name": "프로젝트 이름",
+      "nameRequired": "프로젝트 이름을 입력하세요.",
+      "nameTooLong": "프로젝트 이름은 최대 120자까지 입력할 수 있어요.",
+      "projectId": "프로젝트 ID",
+      "saveError": "프로젝트 상세 정보를 저장하지 못했어요.",
+      "title": "프로젝트 상세 정보"
+    },
+    "validation": {
+      "confirmationTooLong": "확인 입력값은 최대 253자까지 입력할 수 있어요.",
+      "domainTooLong": "도메인은 최대 253자까지 입력할 수 있어요.",
+      "invalidDomain": "example.com 같은 도메인을 입력하세요."
+    },
+    "domainVerification": {
+      "title": "도메인 인증",
+      "description": "소유권을 인증하면 내 도메인에서 더 많은 기능을 사용할 수 있어요.",
+      "verifiedDns": "DNS로 인증됨",
+      "verifiedSearch": "Search Console로 인증됨",
+      "unverified": "인증 안 됨",
+      "recordHost": "TXT 레코드 호스트",
+      "recordValue": "TXT 레코드 값",
+      "copy": "값 복사",
+      "startDns": "DNS TXT 사용",
+      "startSearch": "Search Console 사용",
+      "check": "지금 확인",
+      "error": "도메인 인증을 업데이트하지 못했어요. 다시 시도하세요.",
+      "copied": "복사했어요.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Cloudflare DNS에 위 TXT 레코드를 추가하고 프록시 상태를 DNS 전용(TTL Auto)으로 설정한 뒤 지금 확인을 클릭하세요.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "이 도메인에 대해 확인된 Google Search Console 속성을 연결한 다음 지금 확인을 클릭하세요.",
+      "searchConsoleConnect": "Google Search Console 연결",
+      "notFound": "아직 소유권 확인 증명을 찾지 못했습니다. 레코드를 추가하거나 Search Console을 연결한 후 다시 시도하세요.",
+      "recordFullHost": "전체 호스트"
+    }
+  }
+}

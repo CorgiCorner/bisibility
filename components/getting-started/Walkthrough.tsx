@@ -8,18 +8,27 @@ type WalkthroughStepId = Exclude<SetupStepId, "confirm_competitors">;
 
 type WalkthroughProps = {
   expanded?: boolean;
+  hideRunCta?: boolean;
   id: WalkthroughStepId;
   onCta: (cta: SetupCta) => void;
   state: SetupStepState;
 };
 
-function stateCta(state: SetupStepState) {
-  return state.family === "action" ? state.cta : undefined;
+function stateCta(state: SetupStepState, hideRunCta: boolean) {
+  if (state.family !== "action") return undefined;
+  if (hideRunCta && state.cta.id === "run_first_check") return undefined;
+  return state.cta;
 }
 
-export function Walkthrough({ expanded = true, id, onCta, state }: Readonly<WalkthroughProps>) {
+export function Walkthrough({
+  expanded = true,
+  hideRunCta = false,
+  id,
+  onCta,
+  state,
+}: Readonly<WalkthroughProps>) {
   const t = useTranslations("projectGettingStarted");
-  const cta = stateCta(state);
+  const cta = stateCta(state, hideRunCta);
   const copy = t(walkthroughMessageKey(id, state));
   return (
     <div className="max-w-[440px]">

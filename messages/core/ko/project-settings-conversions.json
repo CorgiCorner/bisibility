@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "전환은 프로젝트당 한 번만 정의해요. 연결된 각 분석 소스는 자체 일별 집계를 유지하고, 기본 소스가 기본 보기로 쓰여요.",
+    "sources": {
+      "title": "소스",
+      "description": "기본 보기에 쓸 기본 소스를 선택하세요. 변경해도 모든 소스의 데이터는 유지되고 차트에 메모가 추가돼요.",
+      "connected": "연결됨",
+      "notConnected": "연결 안 됨",
+      "connect": "연결",
+      "primary": "기본",
+      "primaryFor": "기본 소스: {source}",
+      "last28": "최근 28일 {count}건",
+      "lastDay": "데이터가 있는 마지막 날: {date}",
+      "noData": "아직 전환 데이터가 없어요",
+      "ga4Together": "GA4는 모든 주요 이벤트를 합쳐서 보고해요.",
+      "plausibleOrganic": "자연 검색 목표 전환으로, 랜딩 페이지별 일일 합계로 집계해요.",
+      "syncNow": "지금 동기화",
+      "syncing": "동기화하는 중...",
+      "syncError": "소스를 동기화하지 못했어요.",
+      "syncActivation": "이 소스를 동기화하려면 유료 요금제가 필요해요. 유료 요금제를 활성화해 동기화하세요. 이미 가져온 데이터는 그대로 유지돼요.",
+      "confirmTitle": "기본 전환 소스를 변경할까요?",
+      "confirmBody": "차트의 기본 보기가 {source} 기준으로 바뀌어요. 기존 데이터는 유지되고, 수치가 갑자기 달라진 이유를 알 수 있도록 메모가 추가돼요.",
+      "confirmAction": "기본 소스 변경",
+      "cancel": "취소",
+      "error": "기본 소스를 저장하지 못했어요."
+    },
+    "comparison": {
+      "title": "모든 소스 비교",
+      "description": "최근 28일 동안 활성화된 전환을 연결된 소스별로 한 열씩 보여줘요.",
+      "goal": "전환",
+      "primary": "기본",
+      "notReported": "보고 안 됨",
+      "empty": "최근 28일 동안 활성화된 전환이 없어요.",
+      "tableLabel": "소스별 전환"
+    },
+    "goals": {
+      "title": "전환",
+      "description": "이 프로젝트에서 전환 이름을 바꾸거나 집계에서 제외할 수 있어요. 도구 안의 이름은 소스가 보고한 그대로 유지돼요.",
+      "emptyTitle": "아직 전환이 없어요",
+      "emptyDescription": "연결된 소스가 전환을 보고하면 여기에 표시돼요.",
+      "sourceName": "도구 안의 이름",
+      "displayNameLabel": "{name}의 표시 이름",
+      "enabled": "활성화",
+      "countsRevenue": "수익 집계",
+      "last28": "최근 28일",
+      "error": "전환을 저장하지 못했어요."
+    }
+  }
+}

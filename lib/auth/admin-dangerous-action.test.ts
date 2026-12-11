@@ -12,6 +12,7 @@ const session = { user: { id: "admin" } } as never;
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("ADMIN_REQUIRE_TWO_FACTOR", undefined);
+  vi.stubEnv("DEPLOYMENT_ENV", undefined);
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -69,4 +70,41 @@ describe("dangerous admin action gate", () => {
     findUser.mockResolvedValue(null);
     expect(await adminDangerousActionAllowed(session)).toBe(false);
   });
+  it("allows Cloud opt-out only in local development when ADMIN_REQUIRE_TWO_FACTOR is false", async () => {
+    vi.stubEnv("DEPLOYMENT_MODE", "cloud");
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("DEPLOYMENT_ENV", "development");
+    vi.stubEnv("ADMIN_REQUIRE_TWO_FACTOR", "false");
+    expect(await adminDangerousActionAllowed(session)).toBe(true);
+    await expect(
+      requireAdminTwoFactorForDangerousAction(session, "change_announcements"),
+    ).resolves.toBeUndefined();
+    expect(findUser).not.toHaveBeenCalled();
+  });
+  it.each([undefined, "true", "FALSE"])(
+    "keeps Cloud 2FA enforced in local development when flag is %s",
+    async (flag) => {
+      vi.stubEnv("DEPLOYMENT_MODE", "cloud");
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEPLOYMENT_ENV", "development");
+      vi.stubEnv("ADMIN_REQUIRE_TWO_FACTOR", flag);
+      findUser.mockResolvedValue({ twoFactorEnabled: false });
+      await expect(
+        requireAdminTwoFactorForDangerousAction(session, "change_announcements"),
+      ).rejects.toMatchObject({ code: "two_factor_required", action: "change_announcements" });
+    },
+  );
+  it.each(["development", "production"])(
+    "keeps Cloud 2FA enforced in production even with ADMIN_REQUIRE_TWO_FACTOR=false (DEPLOYMENT_ENV=%s)",
+    async (deploymentEnv) => {
+      vi.stubEnv("DEPLOYMENT_MODE", "cloud");
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("DEPLOYMENT_ENV", deploymentEnv);
+      vi.stubEnv("ADMIN_REQUIRE_TWO_FACTOR", "false");
+      findUser.mockResolvedValue({ twoFactorEnabled: false });
+      await expect(
+        requireAdminTwoFactorForDangerousAction(session, "change_announcements"),
+      ).rejects.toMatchObject({ code: "two_factor_required", action: "change_announcements" });
+    },
+  );
 });

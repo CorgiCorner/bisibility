@@ -1,4 +1,3 @@
-import { unstable_rethrow } from "@/tests/next-navigation";
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,7 +9,6 @@ const mocks = vi.hoisted(() => ({
   domainVerificationEnabled: vi.fn(),
   readDomainVerification: vi.fn(),
   verificationResource: vi.fn(),
-  readCache: vi.fn(),
   getSettings: vi.fn(),
   getProjectRole: vi.fn(),
   loadCoreMessages: vi.fn(),
@@ -34,12 +32,6 @@ vi.mock("@/components/settings/general/DomainVerificationCard", async () => {
     },
   };
 });
-vi.mock("@/lib/actions/project-data-cache", () => ({ readProjectDataCache: mocks.readCache }));
-vi.mock("@/components/settings/general/DataCacheSettings", () => ({
-  DataCacheSettings: ({ initial }: { initial: unknown }) => (
-    <div data-testid="data-cache" data-available={initial !== null} />
-  ),
-}));
 vi.mock("@/components/settings/general/GeneralSettingsSection", () => ({
   GeneralSettingsSection: (props: { canEditProject: boolean; project: { name: string } }) => (
     <div
@@ -68,10 +60,6 @@ describe("GeneralSettingsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.domainVerificationEnabled.mockResolvedValue(false);
-    mocks.readCache.mockResolvedValue({
-      ttlSeconds: null,
-      page: { available: true, entries: [], cursor: "0" },
-    });
     mocks.canProjectAction.mockImplementation(
       (role: string | null, action: string) =>
         role === "owner" ||
@@ -220,24 +208,5 @@ describe("GeneralSettingsPage", () => {
     await expect(
       GeneralSettingsPage({ params: Promise.resolve({ project: "prj_unavailable" }) }),
     ).rejects.toThrow("NEXT_NOT_FOUND");
-  });
-
-  it("keeps General settings usable when the cache query fails", async () => {
-    const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    mocks.readCache.mockRejectedValueOnce(new Error("cache database unavailable"));
-    render(await GeneralSettingsPage({ params: Promise.resolve({ project: "prj_resolved" }) }));
-    expect(document.querySelector("[data-general-project-name]")).toBeInTheDocument();
-    expect(screen.getByTestId("data-cache")).toHaveAttribute("data-available", "false");
-    expect(log).toHaveBeenCalledWith("[settings] Project cache unavailable.");
-  });
-  it("propagates Next navigation control flow from a cache read", async () => {
-    const redirect = new Error("redirect");
-    mocks.readCache.mockRejectedValueOnce(redirect);
-    unstable_rethrow.mockImplementationOnce((error) => {
-      throw error;
-    });
-    await expect(
-      GeneralSettingsPage({ params: Promise.resolve({ project: "prj_resolved" }) }),
-    ).rejects.toBe(redirect);
   });
 });

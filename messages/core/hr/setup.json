@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Ova instanca još nema računa. Stvorite administratorski račun kako biste dovršili postavljanje.",
+      "email": "Adresa e-pošte",
+      "name": "Vaše ime",
+      "notice": "Prvi račun postaje administrator instance. Svi ostali korisnici nakon postavljanja prijavljuju se uobičajeno.",
+      "sendCode": "Nastavi",
+      "sendingCode": "Slanje koda...",
+      "title": "Dobro došli u bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Postavljanje administratora već je dovršeno. Prijavite se za nastavak.",
+      "complete": "Postavljanje nije uspjelo. Pokušajte ponovno.",
+      "expiredCode": "Taj je kod netočan ili je istekao. Zatražite novi kod i pokušajte ponovno.",
+      "requestCode": "Slanje koda nije uspjelo. Provjerite postavke e-pošte na poslužitelju i pokušajte ponovno."
+    },
+    "frame": {
+      "version": "self-hosted · v{version}"
+    },
+    "metadata": {
+      "description": "Stvorite administratorski račun za ovu instalaciju aplikacije bisibility.",
+      "title": "Postavite bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Slanje e-pošte još nije konfigurirano pa smo Vaš kod ispisali u zapisnike poslužitelja. Čitanjem koda ondje potvrđujete da upravljate ovim poslužiteljem.",
+      "title": "Preuzmite kod iz zapisnika"
+    },
+    "recovery": {
+      "complete": "Dovrši postavljanje",
+      "completing": "Dovršavanje postavljanja"
+    },
+    "status": {
+      "administratorExists": "Ova instanca već ima administratora. Ako Vam treba administratorski pristup, obratite mu se - ili operator poslužitelja može ponovno dodijeliti ulogu putem naredbenog retka.",
+      "complete": "Postavljanje je dovršeno",
+      "finish": "Dovrši postavljanje administratora",
+      "goToApp": "Idi u aplikaciju",
+      "pending": "Ova instanca nema administratora. Svojim prijavljenim računom sada možete dovršiti postavljanje.",
+      "switchAccount": "Promijeni račun",
+      "switchAccountAria": "Odjavi se i promijeni račun"
+    },
+    "stepper": {
+      "label": "Postavljanje instance",
+      "progress": "Napredak postavljanja"
+    },
+    "success": {
+      "adminPanel": "Otvori administratorsku ploču",
+      "continue": "Idi na projekt",
+      "description": "Postavljanje je dovršeno. Instanca je spremna za rad - sada povežite pružatelja podataka i dodajte prve ključne riječi.",
+      "emailDescription": "Kodovi za prijavu drugih korisnika zahtijevaju aktivnog pružatelja e-pošte - dodajte ga u konfiguraciju poslužitelja prije nego što pošaljete pozivnice.",
+      "emailTitle": "Sljedeće: konfigurirajte slanje e-pošte.",
+      "title": "Vi ste administrator"
+    },
+    "verify": {
+      "changeEmail": "Koristi drugu adresu e-pošte",
+      "description": "Poslali smo 6-znamenkasti kod na adresu <recipient>{email}</recipient>. Unesite ga za potvrdu adrese.",
+      "resend": "Ponovno pošalji kod",
+      "submit": "Potvrdi i stvori račun",
+      "submitting": "Stvaranje administratorskog računa...",
+      "title": "Provjerite pristiglu poštu"
+    },
+    "validation": {
+      "email": "Unesite valjanu adresu e-pošte.",
+      "nameLong": "Ime ne smije imati više od 100 znakova.",
+      "nameRequired": "Unesite svoje ime.",
+      "otp": "Unesite 6-znamenkasti kod."
+    }
+  }
+}

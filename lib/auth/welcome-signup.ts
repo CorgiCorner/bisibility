@@ -45,14 +45,23 @@ export async function handleCreatedUser(
   user: { id: string },
   context: UserCreationContext,
 ): Promise<void> {
-  const { channel } = await onUserCreated(user.id, context);
+  const { channel, firstTouch } = await onUserCreated(user.id, context);
   await classifyCreatedAccount(user.id);
   await wakeCloudWelcomeSequenceWorker();
   const method = signupMethodFromContext(context);
   if (!method) return;
+  const consent = await readConsentFromCookies();
+  const touch =
+    firstTouch && consent.status === "decided" && consent.analytics
+      ? {
+          source: firstTouch.source,
+          medium: firstTouch.medium,
+          campaign: firstTouch.campaign,
+        }
+      : {};
   await trackServerEvent("user_signed_up", {
-    consent: await readConsentFromCookies(),
+    consent,
     userId: user.id,
-    properties: { method, channel },
+    properties: { method, channel, ...touch },
   });
 }

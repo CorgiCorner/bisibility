@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Pārskatīt izmaksas",
+      "description": "Pirms sākšanas pārbaudiet cenu.",
+      "confirm": "Sākt",
+      "cancel": "Atcelt",
+      "payer": "Maksāt ar",
+      "byok": "Jūsu pakalpojumu sniedzēja konts",
+      "platform": "Kredīti",
+      "wallet": "Pieejams: {amount}",
+      "freeUntil": "No kešatmiņas bez maksas līdz {date}",
+      "cacheWindow": "Rezultātu atkārtoti var atvērt bez maksas vēl {duration}",
+      "changeCache": "Mainīt",
+      "refreshEstimate": "Atjaunot novērtējumu",
+      "addCredits": "Papildināt kredītus",
+      "loading": "Notiek cenas pārbaude…",
+      "unavailable": "Maksājuma dati nav pieejami",
+      "expired": "Šīs cenas derīguma termiņš ir beidzies. Atjauniniet, lai pārbaudītu pašreizējās izmaksas.",
+      "blocked": "Šī opcija nav pieejama. Izvēlieties citu vai pārbaudiet savu kontu.",
+      "pending": "Samaksa tiek apstrādāta",
+      "unknown": "Samaksa nav apstiprināta",
+      "byokRoute": "Ar Jūsu {provider} atslēgu",
+      "maximum": "Maksimums: {amount}",
+      "total": "Kopā",
+      "originalCharge": "Sākotnējais vaicājums:",
+      "reviewPrice": "Pārskatīt cenu",
+      "insufficientCredits": "Kredītu nepietiek.",
+      "refreshPrice": "Atjaunot cenu",
+      "forecast": "Prognoze",
+      "forecastRisk": "Pakalpojumu sniedzēja faktiskās izmaksas var pārsniegt šo prognozi.",
+      "estimateSettlement": "Summa ir novērtējums. Gala samaksa tiek aprēķināta pēc pakalpojumu sniedzēja atbildes; tā var būt augstāka vai zemāka un parādās ar aizkavi.",
+      "requestUnconfirmed": "Pārbaudiet iepriekšējo pieprasījumu, pirms sākat vēlreiz."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Pieņemt visu",
+        "rejectAll": "Noraidīt visu",
+        "save": "Saglabāt",
+        "settings": "Iestatījumi"
+      },
+      "banner": {
+        "ariaLabel": "Analītikas piekrišana",
+        "body": "Mēs skaitām apmeklējumus un darbības produktā, piemēram, reģistrēšanos un iestatīšanas soļus, bez sīkdatnēm, pastāvīga profila vai sasaistes ar Jūsu kontu. Neobligātās analītikas sīkdatnes un sesiju atkārtojumi ar aizklātiem datiem palīdz mums uzlabot bisibility.",
+        "saveError": "Jūsu izvēli neizdevās saglabāt. Izvēles, kuras izslēdzāt, paliek izslēgtas. Mēģiniet vēlreiz.",
+        "update": "Anonimizētajos ierakstos var tikt iekļauti lietotnes ekrāni. Pārskatiet savu izvēli. Analītika paliek nemainīga."
+      },
+      "modal": {
+        "alwaysOn": "Vienmēr ieslēgts",
+        "essential": {
+          "body": "Nepieciešams pierakstīšanās funkcionalitātei, drošībai un Jūsu saglabātajiem iestatījumiem.",
+          "title": "Būtiskās"
+        },
+        "footer": "Pieņemtās izvēles tiek saglabātas 6 mēnešus; abu noraidīšana tiek saglabāta 7 dienas. Savu izvēli varat mainīt jebkurā laikā kājenes sadaļā „Privātuma izvēles“.",
+        "intro": "Analītiku un anonimizētos ierakstus izvēlieties atsevišķi. Būtiskās sīkdatnes paliek ieslēgtas.",
+        "privacyPolicy": "Privātuma politika",
+        "replay": {
+          "body": "Neobligātie ieraksti palīdz mums uzlabot vietni un iestatīšanas procesu. Lietotnē ierakstos var būt iekļauta pirmā pārbaude un pozīciju izsekotājs. Ievaddati un projekta dati tiek maskēti. Pierakstīšanās, konta un norēķinu ekrāni, piekļuves dati un Google dati netiek iekļauti.",
+          "title": "Anonimizētie ieraksti"
+        },
+        "saveError": "Izmaiņas neizdevās saglabāt. Izvēles, kuras izslēdzāt, paliek izslēgtas. Mēģiniet vēlreiz.",
+        "usage": {
+          "body": "Lapas un iestatīšanas soļi, ko izmantojat, kas ar analītikas sīkdatni tiek saistīti starp apmeklējumiem.",
+          "title": "Lietojuma analītika"
+        },
+        "visitCounts": "Ja noraidīsiet neobligāto analītiku, mēs tomēr skaitīsim apmeklējumus un darbības produktā, piemēram, reģistrēšanos un iestatīšanas soļus, bez sīkdatnēm, pastāvīga profila vai sasaistes ar Jūsu kontu."
+      },
+      "title": "Privātuma izvēles"
+    },
+    "appError": {
+      "cloudMessage": "Lietotne turpināja darboties, tāpēc Jūsu dati ir drošībā. Mēģiniet atvērt šo skatu vēlreiz; ja tas joprojām nedarbojas, nosūtiet kļūdas atsauci <support>atbalsta komandai</support>.",
+      "copied": "Nokopēts",
+      "copyUrl": "Kopēt URL",
+      "diagnostics": {
+        "copied": "Nokopēts",
+        "copyDetails": "Kopēt detaļas",
+        "hideTrace": "Slēpt izsaukumu steku",
+        "noReference": "nav atsauces",
+        "publicReview": "Šajos datos var būt iekļauts Jūsu projekta ceļš. Pārskatiet tos pirms publiskošanas.",
+        "showTrace": "Rādīt izsaukumu steku",
+        "stackTrace": "Izsaukumu steks"
+      },
+      "goToOverview": "Pāriet uz pārskatu",
+      "retrying": "Mēģina vēlreiz",
+      "selfHostMessage": "Lietotne turpināja darboties, tāpēc Jūsu dati ir drošībā. Mēģiniet atvērt šo skatu vēlreiz; ja tas joprojām nedarbojas, nokopējiet sīkāku informāciju un <issue>izveidojiet problēmas pieteikumu</issue>.",
+      "title": "Šis skats vairs netiek renderēts",
+      "tryAgain": "Mēģināt vēlreiz",
+      "urlCopied": "URL nokopēts",
+      "viewError": "Skata kļūda"
+    },
+    "appNotFound": {
+      "backToProjects": "Atpakaļ uz Jūsu projektiem",
+      "description": "Šāds projekts neeksistē vai arī Jūsu konts nav tā dalībnieks.",
+      "descriptionSignedIn": "Pierakstījāties kā {email}. Šāds projekts neeksistē vai arī šis konts nav tā dalībnieks. Ja saiti nosūtīja komandas loceklis, viņš, iespējams, izmanto citu kontu nekā to, ko izmantojat šeit.",
+      "footnote": "404 - Nav atrasts",
+      "pageTitle": "Šī lapa nav pieejama",
+      "signInDifferentAccount": "Pierakstīties ar citu kontu",
+      "title": "Lapa nav pieejama"
+    },
+    "businessLocations": {
+      "locations": "Uzņēmuma atrašanās vietas",
+      "locationsHelp": "Filiālēm ir atsevišķas identitātes, pat ja tās izmanto vienu un to pašu vietni. Filiāles izvēle šeit nepiešķir subjektu.",
+      "locationVisibility": "Rādīt atrašanās vietas",
+      "noLocations": "Šajā stāvoklī nav atrašanās vietu.",
+      "readOnly": "Šīs atrašanās vietas varat tikai skatīt. Rediģēšana nav pieejama.",
+      "createLocation": "Pievienot uzņēmuma atrašanās vietu",
+      "editIdentity": "Rediģēt identitāti",
+      "archive": "Arhivēt",
+      "restore": "Atjaunot",
+      "identityRevision": "Identitātes versija {revision}",
+      "identityVersionHelp": "Saglabāšana izveido jaunu identitātes versiju. Vēsturiskie novērojumi paliek nemainīgi.",
+      "identityHelp": "Saglabājiet CID un Place ID kā tekstu. Vietne ir vājš signāls, nevis filiāles identifikators. Maps URL netiek iegūti.",
+      "save": "Saglabāt identitāti",
+      "cancel": "Atcelt",
+      "saving": "Notiek saglabāšana…",
+      "saved": "Saglabāts.",
+      "conflict": "Saglabāšanas laikā radās konflikts. Pirms turpināšanas pārskatiet pašreizējos datus. Jūsu melnraksts ir saglabāts.",
+      "saveError": "Izmaiņas neizdevās saglabāt. Jūsu melnraksts ir saglabāts. Mēģiniet vēlreiz.",
+      "selectionChanged": "Izvēlētais resurss ir mainījies. Aizveriet šo redaktoru un atveriet pašreizējo izvēli.",
+      "currentUnavailable": "Pašreizējie dati nav pieejami. Pirms konflikta pārskatīšanas pieprasiet pilnvarotu atsvaidzināšanu.",
+      "reviewCurrent": "Pārskatīt pašreizējos datus",
+      "reviewChangedFields": "Salīdziniet pašreizējās vērtības ar savu melnrakstu. Izmaiņu paturēšana atsvaidzina arī laukus, kas nav mainīti.",
+      "current": "Pašreizējais",
+      "yourDraft": "Jūsu melnraksts",
+      "notProvided": "Nav norādīts",
+      "keepChangedFields": "Paturēt manus mainītos laukus",
+      "useCurrent": "Izmantot pašreizējās vērtības",
+      "editConflictingIdentity": "Pārskatīt un rediģēt identitāti ar konfliktu",
+      "unavailableBranch": "Nepieejama filiāle",
+      "archiveHelp": "Arhivēšana saglabā identitāti un atbilstības vēsturi. Arhivēti subjekti kļūst nepieejami; atjaunošana atkārtoti pārbauda aktīvās identifikatoru piesaistes.",
+      "archiveConfirmation": "Es pārskatīju ietekmi uz piešķirtajiem subjektiem.",
+      "currentState": "Pašreizējais stāvoklis: {state}; versija {version}.",
+      "reviewState": "Izmantot pārskatīto stāvokļa versiju",
+      "confirmAction": "Apstiprināt stāvokļa maiņu",
+      "assignSubject": "Piešķirt vietējo subjektu",
+      "assignmentHelp": "Šim atslēgvārdam vai tirgum tieši norādiet aktīvu subjekta filiāli un tās pašreizējo identitātes versiju. Filiāle netiek izvēlēta automātiski.",
+      "staleAssignment": "Šī subjekta identitāte ir arhivēta vai vairs nav aktuāla. Izvēlieties derīgu filiāles versiju vai noņemiet piešķiri.",
+      "subject": "Subjekta filiāle",
+      "noSubject": "Nav piešķirta subjekta",
+      "saveSubject": "Saglabāt subjekta piešķiri",
+      "currentAssignment": "Pašreizējais subjekts: {name}; piešķires versija {revision}.",
+      "reviewAssignmentKeepChoice": "Izmantot pārskatīto piešķires versiju un saglabāt manu izvēli",
+      "reviewCandidate": "Pārskatīt kandidātu",
+      "candidateBranch": "Filiāle: {name}",
+      "candidateItem": "Novērotais uzņēmums",
+      "candidateDomain": "Novērotā vietne",
+      "surface": "Google rezultātu kanāls",
+      "matchStatus": "Atbilstības stāvoklis",
+      "matchReason": "Atbilstības iemesls",
+      "observedAt": "Novērots",
+      "promotion": "Sponsorējuma pazīmes",
+      "sourceSlot": "Sākotnējā vieta",
+      "sourcePage": "Sākotnējā lapa",
+      "sourceOrdinal": "Sākotnējais vienuma kārtas numurs",
+      "confirmationBlocked": "Šo vienumu nevar manuāli apstiprināt kā vāju kandidātu. Kritiskie konflikti un trūkstošie pārskata dati paliek neatrisināti.",
+      "reviewOnlyThisItem": "Apstiprinājums attiecas tikai uz šo saglabāto vienumu. Tas nekad neapstiprina turpmākos rezultātus un nepārvērš nezināmos vai sponsorētos vienumus par organiskajiem rezultātiem.",
+      "reviewAction": "Pārskatīšanas darbība",
+      "confirmCandidate": "Apstiprināt šo kandidātu",
+      "rejectCandidate": "Noraidīt šo vienumu",
+      "candidateConfirmation": "Es pārskatīju šo filiāli un šo konkrēto novēroto vienumu.",
+      "saveReview": "Saglabāt vienuma pārskatu",
+      "candidateConflictHelp": "Lēmums vai identitāte ir mainījusies. Atjauniniet vai atkārtoti sasaistiet saglabātos datus un pēc tam pārskatiet jauno lēmumu.",
+      "reviewLatestDecision": "Pārskatīt jaunāko lēmumu",
+      "rematch": "Atkārtoti sasaistīt paturētos rezultātus",
+      "rematchHelp": "Pārvērtē tikai izvēlēto saglabāto novērojumu un precīzos aktuālos lēmumus. Tas nesūta pieprasījumu pakalpojumu sniedzējam un nemaina iepriekšējos lēmumus.",
+      "missingRetainedEvidence": "Nepieciešamie saglabātie dati nav pieejami. Atkārtota sasaiste ir bloķēta.",
+      "rematchConfirmation": "Es pārskatīju izvēlēto saglabāto novērojumu un aktuālos lēmumus.",
+      "confirmRematch": "Atkārtoti sasaistīt paturēto novērojumu",
+      "fields": {
+        "name": "Filiāles nosaukums",
+        "address": "Adrese",
+        "domain": "Vietnes domēns",
+        "cid": "Google CID (teksts)",
+        "placeId": "Google Place ID (teksts)",
+        "mapsUrl": "Google Maps URL",
+        "latitude": "Platums",
+        "longitude": "Garums",
+        "reason": "Iemesls",
+        "role": "Uzņēmuma loma"
+      },
+      "roles": {
+        "subject": "Subjekts",
+        "competitor": "Konkurents"
+      },
+      "states": {
+        "active": "Aktīvs",
+        "archived": "Arhivēts"
+      },
+      "surfaces": {
+        "web_serp": "Google tīmekļa rezultāti",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Apstiprināts",
+        "candidate": "Kandidāts",
+        "rejected": "Noraidīts",
+        "unresolved": "Neatrisināts"
+      },
+      "promotions": {
+        "organic": "Organiskais",
+        "promoted": "Sponsorētais",
+        "unknown": "Nezināms"
+      },
+      "validation": {
+        "name": "Ievadiet derīgu filiāles nosaukumu.",
+        "address": "Izmantojiet ne vairāk kā 500 rakstzīmes adresē.",
+        "domain": "Ievadiet derīgu vietnes domēnu.",
+        "cid": "Ievadiet CID kā ciparus teksta formā; nekad kā skaitlisku pārveidojumu.",
+        "placeId": "Ievadiet derīgu Place ID bez atstarpēm.",
+        "mapsUrl": "Izmantojiet atbalstītu HTTPS Google Maps URL bez piekļuves datiem.",
+        "coordinates": "Ievadiet abas derīgās skaitliskās koordinātas: platums no −90 līdz 90, garums no −180 līdz 180.",
+        "reason": "Ievadiet iemeslu no 1 līdz 500 rakstzīmēm.",
+        "confirmed": "Pārskatiet un apstipriniet šo darbību.",
+        "noChange": "Mainiet kādu identitātes lauku, pirms saglabājat labojumu."
+      },
+      "reasons": {
+        "exact_identifier": "Vienāds stabilais identifikators",
+        "stable_identifier_conflict": "Konfliktējošs stabilais identifikators",
+        "contradictory_identifiers": "Pretrunīgi identifikatori",
+        "ambiguous_exact_items": "Vairāki precīzi vienumi",
+        "ambiguous_registry_identity": "Vairākas atbilstošas filiāles",
+        "invalid_identifier": "Nepareizi formatēts identifikators",
+        "unsafe_numeric_identifier": "Nedrošs skaitlisks identifikators",
+        "invalid_ordinals": "Nederīgas sākotnējās pozīcijas",
+        "duplicate_observation_identity": "Dublēta novērojuma identitāte",
+        "weak_name": "Līdzīgs nosaukums",
+        "weak_domain": "Kopīga vietne",
+        "weak_name_and_domain": "Līdzīgs nosaukums un kopīga vietne",
+        "insufficient_evidence": "Nepietiekami pierādījumi",
+        "manually_confirmed_item": "Šis vienums ir apstiprināts manuāli",
+        "manually_rejected_item": "Šis vienums ir noraidīts manuāli"
+      },
+      "chooseAssignmentScope": "Izvēlieties atslēgvārdu vai tirgu",
+      "assignmentScopeKind": "Piešķiršanas tvērums",
+      "keywordScope": "Atslēgvārds",
+      "marketScope": "Tirgus",
+      "searchScope": "Meklēt",
+      "noScopes": "Nav atbilstošu aktīvu atslēgvārdu vai tirgu.",
+      "nextScopes": "Nākamie rezultāti",
+      "scopeSelectionHelp": "Meklējiet un tieši norādiet tvērumu. Atrašanās vietas atlasīšana augstāk to nepiešķir.",
+      "readError": "Neizdevās nolasīt pašreizējos datus. Jūsu atlase ir saglabāta.",
+      "loading": "Notiek ielāde…",
+      "devices": {
+        "desktop": "Dators",
+        "mobile": "Mobilā ierīce"
+      },
+      "retainedMatches": "Paturētās atbilstības",
+      "chooseRetainedObservation": "Izvēlieties esošu novērojumu, lai pārskatītu šo filiāli. Lasīšana vai atkārtota sasaiste izmanto paturētos datus.",
+      "readObservations": "Lasīt saglabātos novērojumus",
+      "recordedAt": "Ierakstīts",
+      "noRetainedObservations": "Nav pieejamu saglabātu vietējo novērojumu.",
+      "retainedBatch": "Tiek pārskatīti {included} no {total} normalizētajiem vienumiem šajā komplektā.",
+      "noMatchDecisions": "Šim komplektam nav atbilstības lēmumu. Atkārtoti sasaistiet paturētos pierādījumus, lai tos izvērtētu.",
+      "identityHistory": "Identitātes vēsture",
+      "identityHistoryHelp": "Iepriekšējās identitātes paliek ierakstītas. Versijas nolasīšana nepārinterpretē tās novērojumus.",
+      "readIdentityHistory": "Lasīt identitātes vēsturi",
+      "identityEffectiveFrom": "Spēkā no",
+      "identifierClaimed": "Cita aktīva filiāle jau izmanto šo CID vai Place ID. Izlabojiet identifikatorus vai atrisiniet šo piesaistes konfliktu un mēģiniet vēlreiz.",
+      "mapsIdentifierConflict": "Maps URL neatbilst šīs identitātes CID vai Place ID. Pārskatiet abus, pirms saglabājat.",
+      "invalidMapsIdentifier": "Maps URL satur nederīgus vai savstarpēji pretrunīgus identifikatorus. Tieši norādiet atbalstītu Maps URL.",
+      "idempotencyConflict": "Šī komandas atslēga jau tika izmantota citam pieprasījumam. Aizveriet šo pārskatu un sāciet jaunu darbību.",
+      "decisionSource": "Lēmuma avots",
+      "decisionRecordedAt": "Lēmums ierakstīts",
+      "matcherVersion": "Sasaistes noteicēja versija",
+      "sourceGroup": "Sākotnējā Maps grupa",
+      "sourceScale": "Sākotnējā pozīciju skala",
+      "reviewSnapshotAt": "Pārskata momentuzņēmums",
+      "previousCandidates": "Iepriekšējais kandidātu komplekts",
+      "nextCandidates": "Nākamais kandidātu komplekts",
+      "decisionSources": {
+        "automatic": "Sākotnējā automātiskā sasaiste",
+        "manual": "Manuāls pārskats",
+        "rematch": "Atvasinātā atkārtotā sasaiste"
+      },
+      "locationsSummary": "Pārvaldiet filiāļu identitātes un arhivētās atrašanās vietas.",
+      "scopeSelectionSummary": "Izvēlieties, kur piešķirt subjekta filiāli.",
+      "identitySummary": "Uzturiet šīs filiāles datus aktuālus.",
+      "assignmentSummary": "Izvēlieties filiāli šim atslēgvārdam vai tirgum.",
+      "helpLabel": "Par sadaļu „{section}“"
+    },
+    "checkErrors": {
+      "providerBilling": "Pakalpojumu sniedzējs nevarēja iekasēt maksu par šo pieprasījumu. Tā var notikt, ja kontā nav līdzekļu vai atlikušo meklējumu.",
+      "capacityUnavailable": "Pārbaudes sākšanai nebija pieejama pakalpojumu sniedzēja kapacitāte.",
+      "credentialsRejected": "Pakalpojumu sniedzējs noraidīja šī pieprasījuma piekļuves datus.",
+      "accountRestricted": "Pakalpojumu sniedzējs ir ierobežojis piekļuvi šim kontam.",
+      "requestLimit": "Pakalpojumu sniedzējs saņēma vairāk pieprasījumu, nekā atļauj tā pieprasījumu biežuma ierobežojums.",
+      "temporaryFailure": "Bisibility klasificēja kļūmi kā īslaicīgu. Saglabātajā pakalpojumu sniedzēja ziņojumā var būt norādīts konkrētāks iemesls.",
+      "usageUnconfirmed": "Pakalpojumu sniedzēja pieprasījuma iznākumu vai izmaksas neizdevās pārbaudīt.",
+      "resultUnconfirmed": "Rezultātu neizdevās apstiprināt. Bisibility neveica automātisku atkārtojumu, lai novērstu dubultu lietojumu.",
+      "unresolvedRedirects": "Pakalpojumu sniedzējs atgrieza saites, kuru galamērķus neizdevās noteikt.",
+      "unusableResult": "Bisibility nevarēja izmantot atbildi, lai noteiktu pozīciju.",
+      "incompleteDepth": "Rezultāti aptvēra mazāku meklēšanas dziļumu nekā pieprasīts.",
+      "unclassifiedResult": "Bisibility nevarēja klasificēt pakalpojumu sniedzēja atgriezto rezultātu.",
+      "checkDeferred": "Bisibility atlika pārbaudi, jo kāds nosacījums neļāva to sākt vai pabeigt.",
+      "searchEngineError": "DataForSEO nosūtīja pieprasījumu meklētājprogrammai. Meklētājprogramma atgrieza kļūdu, tāpēc pozīciju rezultāti nebija pieejami.",
+      "noSearchResults": "Meklētājprogramma neatgrieza rezultātus šiem meklēšanas parametriem.",
+      "taskFailed": "Pakalpojumu sniedzējs nevarēja pabeigt šo uzdevumu.",
+      "verifyAccount": "Pirms API pieprasījumu atļaušanas pakalpojumu sniedzējs pieprasa konta verifikāciju.",
+      "taskDeleted": "Uzdevums tika dzēsts, un tā rezultāts nav pieejams.",
+      "partialResults": "Pakalpojumu sniedzējs ieguva tikai daļu no pieprasītajām lapām.",
+      "costLimit": "Konts sasniedza iestatīto tēriņu limitu.",
+      "concurrencyLimit": "Konts sasniedza vienlaicīgo pieprasījumu limitu.",
+      "insufficientFunds": "Pakalpojumu sniedzēja kontā nepietika līdzekļu šī pieprasījuma apstrādei.",
+      "resourceMissing": "Pakalpojumu sniedzējs nevarēja atrast pieprasīto resursu.",
+      "resultsExpired": "Saglabāto meklēšanas rezultātu derīguma termiņš beidzās, un tos vairs nevar iegūt.",
+      "invalidRequest": "Pakalpojumu sniedzējs nevarēja apstrādāt pieprasījumu. Iespējams, kāds parametrs nav norādīts vai nav derīgs.",
+      "providerServerError": "Pakalpojumu sniedzēja serverī, apstrādājot pieprasījumu, radās kļūda.",
+      "upstreamUnavailable": "Kāds pakalpojumu sniedzēja izmantotais datu avots nebija pieejams vai atgrieza kļūdu.",
+      "providerTimeout": "Pakalpojumu sniedzējs nepabeidza pieprasījuma apstrādi sava laika limita ietvaros.",
+      "permissionDenied": "Pakalpojumu sniedzēja kontam nav atļaujas izpildīt šo pieprasījumu.",
+      "serpApiRequestLimit": "Konts sasniedza stundas pieprasījumu limitu vai tam nav atlikušo meklējumu.",
+      "matchedFromMessage": "Noteikts pēc saglabātā ziņojuma"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Aizvērt brīdinājumu"
+      },
+      "confirmation": {
+        "cancel": "Atcelt",
+        "failure": "Darbību neizdevās pabeigt. Mēģiniet vēlreiz.",
+        "typeToConfirm": "Ierakstiet <strong>{word}</strong>, lai apstiprinātu",
+        "working": "Notiek apstrāde...",
+        "clearTargetUrlsBody": "Noņem konfigurēto mērķa URL no izvēlētajiem atslēgvārdiem. Pozīciju vēsture netiek ietekmēta.",
+        "clearTargetUrlsDangerLabel": "Notīrīt mērķa URL",
+        "clearTargetUrlsTitle": "Mērķa URL notīrīšana",
+        "clearTargetUrlsToastMessage": "Mērķa URL notīrīti",
+        "deactivateAccountBody": "Deaktivizēšana bloķēs pierakstīšanos un atsauks visas sesijas. Tā apturēs šī konta plānotās pārbaudes. Visi tam piederošie personīgās piekļuves marķieri tiks neatgriezeniski atsaukti. Instances administratori ir aizsargāti.",
+        "deactivateAccountDangerLabel": "Deaktivizēt kontu",
+        "deactivateAccountTitle": "Konta deaktivizēšana",
+        "deactivateAccountToastMessage": "Pieprasīta konta darbība",
+        "deleteAccountBody": "Neatgriezeniski dzēš Jūsu kontu, Jūsu projektus un visu, kas tajos tiek izsekots. To nav iespējams atsaukt.",
+        "deleteAccountDangerLabel": "Dzēst kontu",
+        "deleteAccountTitle": "Konta dzēšana",
+        "deleteAccountToastMessage": "Konts izdzēsts",
+        "deleteBulkBody": "Noņem izvēlētos atslēgvārdus un to vēsturi. To nav iespējams atsaukt.",
+        "deleteBulkDangerLabel": "Dzēst atslēgvārdus",
+        "deleteBulkTitle": "Izvēlēto atslēgvārdu dzēšana",
+        "deleteBulkToastMessage": "Izvēlētie atslēgvārdi izdzēsti",
+        "deleteKeywordBody": "Pārtrauc šī atslēgvārda izsekošanu un noņem tā pozīciju vēsturi. To nav iespējams atsaukt.",
+        "deleteKeywordDangerLabel": "Dzēst atslēgvārdu",
+        "deleteKeywordTitle": "Atslēgvārda dzēšana",
+        "deleteKeywordToastMessage": "Atslēgvārds izdzēsts",
+        "deleteProjectBody": "Neatgriezeniski dzēš šo projektu un visus izsekotos atslēgvārdus, vēsturi un API atslēgas. To nav iespējams atsaukt.",
+        "deleteProjectDangerLabel": "Dzēst projektu",
+        "deleteProjectTitle": "Projekta dzēšana",
+        "deleteProjectToastMessage": "Projekts izdzēsts",
+        "deleteRunBody": "Dzēst šo izpildi no vēstures? Atslēgvārdu pozīcijas un reģistrētais pakalpojumu sniedzēja patēriņš tiek saglabāti. Šo darbību nevar atsaukt.",
+        "deleteRunDangerLabel": "Dzēst izpildi",
+        "deleteRunTitle": "Dzēst izpildi",
+        "deleteRunToastMessage": "Izpilde dzēsta",
+        "deleteAlertRuleBody": "Dzēšot šo kārtulu, tiek dzēsta arī tās brīdinājumu vēsture. Šo darbību nevar atsaukt.",
+        "deleteAlertRuleDangerLabel": "Dzēst kārtulu",
+        "deleteAlertRuleTitle": "Dzēst brīdinājuma kārtulu",
+        "deleteAlertRuleToastMessage": "Brīdinājuma noteikums dzēsts",
+        "deleteWebhookEndpointBody": "Pārtrauc turpmākās piegādes uz šo galapunktu un noņem saistību ar tā piegāžu vēsturi. Šo darbību nevar atsaukt.",
+        "deleteWebhookEndpointDangerLabel": "Dzēst galapunktu",
+        "deleteWebhookEndpointTitle": "Dzēst webhook galapunktu",
+        "deleteWebhookEndpointToastMessage": "Webhook galapunkts dzēsts",
+        "reactivateAccountBody": "Atļauj atkārtoti pierakstīties. Iepriekš atsauktie personīgās piekļuves marķieri paliek atsaukti, un tie ir jāizveido no jauna. Ieplānotās pārbaudes tiks automātiski saskaņotas ar grafiku.",
+        "reactivateAccountDangerLabel": "Reaktivizēt kontu",
+        "reactivateAccountTitle": "Reaktivizēt kontu",
+        "reactivateAccountToastMessage": "Konta darbība pieprasīta",
+        "removeIntegrationBody": "Tas noņem šī pakalpojumu sniedzēja savienojumu un tā saglabātos piekļuves datus. Pārbaudes var turpināties tikai ar citu iespējotu avotu.",
+        "removeIntegrationDangerLabel": "Atvienot pakalpojumu sniedzēju",
+        "removeIntegrationTitle": "Atvienot pakalpojumu sniedzēju",
+        "removeIntegrationToastMessage": "Pakalpojumu sniedzējs atvienots",
+        "removeSampleDataBody": "Tas dzēš paraugprojektu un tā ģenerētos demonstrācijas datus. Jūsu pārējie projekti netiek ietekmēti.",
+        "removeSampleDataDangerLabel": "Noņemt parauga datus",
+        "removeSampleDataTitle": "Noņemt parauga datus",
+        "removeSampleDataToastMessage": "Parauga dati noņemti",
+        "removeSearchConsoleConnectionBody": "Tas noņem saglabāto savienojumu un autorizācijas marķierus no šī projekta. Jau importētās Search Console metrikas paliek pieejamas.",
+        "removeSearchConsoleConnectionDangerLabel": "Atvienot Search Console",
+        "removeSearchConsoleConnectionTitle": "Atvienot Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console atvienots",
+        "removeTeamMemberBody": "Noņem šo dalībnieku no projekta. Viņa konts un piekļuve citiem projektiem netiek ietekmēti.",
+        "removeTeamMemberDangerLabel": "Noņemt dalībnieku",
+        "removeTeamMemberTitle": "Noņemt projekta dalībnieku",
+        "removeTeamMemberToastMessage": "Projekta dalībnieks noņemts",
+        "resetAccountLimitsBody": "Notīra šī konta pieprasījumu biežuma ierobežojumu skaitītājus.",
+        "resetAccountLimitsDangerLabel": "Atiestatīt pieprasījumu biežuma ierobežojumus",
+        "resetAccountLimitsTitle": "Atiestatīt pieprasījumu biežuma ierobežojumus",
+        "resetAccountLimitsToastMessage": "Pieprasīta ātruma ierobežojumu atiestatīšana",
+        "revokeKeyBody": "Jebkura lietotne vai skripts, kas izmanto šo atslēgu, tūlīt pārstās darboties. Lai atjaunotu piekļuvi, izveidojiet jaunu atslēgu.",
+        "revokeKeyDangerLabel": "Atsaukt atslēgu",
+        "revokeKeyTitle": "Atsaukt API atslēgu",
+        "revokeKeyToastMessage": "API atslēga atsaukta",
+        "revokeMigrationTokenBody": "Tas padara pašreizējo marķieri nederīgu. Jebkura pārnešana, kas to izmanto, vairs nedarbosies.",
+        "revokeMigrationTokenDangerLabel": "Atsaukt marķieri",
+        "revokeMigrationTokenTitle": "Atsaukt migrācijas marķieri",
+        "revokeMigrationTokenToastMessage": "Migrācijas marķieris atsaukts",
+        "rollMigrationTokenBody": "Tas padara pašreizējo marķieri nederīgu. Jebkura pārnešana, kas to izmanto, vairs nedarbosies.",
+        "rollMigrationTokenDangerLabel": "Nomainīt marķieri",
+        "rollMigrationTokenTitle": "Nomainīt marķieri",
+        "rollMigrationTokenToastMessage": "Marķieris nomainīts",
+        "transferProjectOwnershipBody": "Padara šo dalībnieku par projekta īpašnieku. Jūsu loma projektā mainīsies uz administratoru, un tikai jaunais īpašnieks varēs atkārtoti nodot īpašnieka tiesības.",
+        "transferProjectOwnershipDangerLabel": "Nodot īpašnieka tiesības",
+        "transferProjectOwnershipTitle": "Nodot projekta īpašnieka tiesības",
+        "transferProjectOwnershipToastMessage": "Projekta īpašnieka tiesības nodotas",
+        "deleteTimelineNoteBody": "Dzēst šo piezīmi? Šo darbību nevar atsaukt.",
+        "deleteTimelineNoteDangerLabel": "Dzēst piezīmi",
+        "deleteTimelineNoteTitle": "Dzēst šo piezīmi?",
+        "deleteTimelineNoteToastMessage": "Piezīme dzēsta.",
+        "removeProviderKeyTitle": "Noņemt saglabāto atslēgu?",
+        "removeProviderKeyBody": "Tas noņem saglabāto atslēgu un atvieno šo pakalpojumu sniedzēju. Lai turpinātu to izmantot, izvēlieties citu avotu.",
+        "removeProviderKeyDangerLabel": "Noņemt atslēgu",
+        "removeProviderKeyToastMessage": "Atslēga noņemta"
+      },
+      "copy": {
+        "action": "Kopēt",
+        "copied": "Nokopēts",
+        "failed": "Kopēšana neizdevās",
+        "id": "Kopēt ID"
+      },
+      "calendar": {
+        "april": "Aprīlis",
+        "august": "Augusts",
+        "chooseDate": "Izvēlieties datumu",
+        "december": "Decembris",
+        "february": "Februāris",
+        "friday": "Pk",
+        "january": "Janvāris",
+        "july": "Jūlijs",
+        "june": "Jūnijs",
+        "march": "Marts",
+        "may": "Maijs",
+        "monthYear": "{month} {year}",
+        "monday": "Pr",
+        "nextMonth": "Nākamais mēnesis",
+        "november": "Novembris",
+        "october": "Oktobris",
+        "previousMonth": "Iepriekšējais mēnesis",
+        "saturday": "Se",
+        "september": "Septembris",
+        "sunday": "Sv",
+        "thursday": "Ce",
+        "tuesday": "Ot",
+        "wednesday": "Tr"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (Jūsu laiks)"
+      },
+      "checkStatus": {
+        "completed": "Pabeigts",
+        "failed": "Neizdevās",
+        "pending": "Gaida",
+        "running": "Notiek"
+      },
+      "countrySelect": {
+        "catalog": "Visas valstis",
+        "noResults": "Neviena valsts neatbilst šim meklēšanas vaicājumam.",
+        "searchPlaceholder": "Meklēt valstis",
+        "tracked": "Izsekotās valstis"
+      },
+      "dataTable": {
+        "clearSort": "Notīrīt {column} kārtošanu",
+        "column": "Kolonna",
+        "columns": "Kolonnas",
+        "compact": "Blīvs",
+        "comfortable": "Ērts",
+        "density": "Tabulas blīvums",
+        "hideColumn": "Paslēpt kolonnu {column}",
+        "nextPage": "Nākamā lapa",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} no {total, number}",
+        "previousPage": "Iepriekšējā lapa",
+        "reorderColumn": "Pārkārtot kolonnu {column}",
+        "reorderListInstructions": "Velciet, lai pārkārtotu. Ar tastatūru izmantojiet Alt + augšupvērsto vai lejupvērsto bultiņu.",
+        "reorderInstructions": "Velciet, lai pārkārtotu. Ar tastatūru izmantojiet Alt + kreiso vai labo bultiņu.",
+        "columnMoved": "Kolonna {column} pārvietota uz pozīciju {position, number}.",
+        "resizeColumn": "Mainīt kolonnas {column} izmēru",
+        "resizeInstructions": "Velciet, lai mainītu izmēru. Veiciet dubultklikšķi, lai atiestatītu.",
+        "resetLayout": "Atiestatīt izkārtojumu",
+        "rows": "Rindas",
+        "rowsPerPage": "Rindas lapā",
+        "selectRow": "Atlasīt {row}",
+        "selectVisibleRows": "Atlasīt redzamās rindas",
+        "collapseRow": "Sakļaut {row}",
+        "expandRow": "Izvērst {row}",
+        "showColumn": "Rādīt kolonnu {column}",
+        "sortAscending": "Kārtot {column} augošā secībā",
+        "sortDescending": "Kārtot {column} dilstošā secībā",
+        "standard": "Standarta",
+        "toggleColumns": "Pārslēgt kolonnas"
+      },
+      "drawer": {
+        "close": "Aizvērt sānu paneli"
+      },
+      "emailCapture": {
+        "emailAddress": "E-pasta adrese",
+        "joining": "Pievienojas...",
+        "submitFailed": "Pašlaik neizdevās pievienoties.",
+        "validation": {
+          "emailInvalid": "Ievadiet derīgu e-pasta adresi.",
+          "emailTooLong": "Ievadiet e-pasta adresi, kas ir īsāka par {maximum, plural, zero {# rakstzīmēm} one {# rakstzīmi} other {# rakstzīmēm}}.",
+          "workEmail": "Izmantojiet savu darba e-pasta adresi."
+        }
+      },
+      "expandableCard": {
+        "expand": "Izvērst",
+        "expandNamed": "Izvērst {title}"
+      },
+      "expiryChoice": {
+        "label": "Beidzas"
+      },
+      "menuMultiSelect": {
+        "noResults": "Nav rezultātu",
+        "searchPlaceholder": "Meklēt...",
+        "selected": "{count, plural, zero {# atlasīti} one {# atlasīts} other {# atlasīti}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Pieejamas papildu opcijas. Ierakstiet, lai meklētu.",
+        "noResults": "Nav rezultātu",
+        "searchPlaceholder": "Meklēt..."
+      },
+      "modal": {
+        "close": "Aizvērt modālo logu"
+      },
+      "password": {
+        "hide": "Slēpt paroli",
+        "show": "Rādīt paroli"
+      },
+      "sheet": {
+        "close": "Aizvērt paneli"
+      },
+      "status": {
+        "blocked": "Bloķēts",
+        "cancelled": "Atcelts",
+        "cancelling": "Notiek atcelšana",
+        "completed": "Pabeigts",
+        "deferred": "Atlikts",
+        "fallback": "Statuss",
+        "notConfirmed": "Nav apstiprināts",
+        "partial": "Daļējs",
+        "primary": "Primārs",
+        "queued": "Rindā",
+        "running": "Notiek",
+        "skipped": "Izlaists",
+        "succeeded": "Pabeigts veiksmīgi",
+        "connected": "Pieslēgts",
+        "needsReauth": "Nepieciešama atkārtota pieslēgšanās",
+        "ready": "Gatavs",
+        "planned": "Plānots",
+        "optional": "Neobligāts",
+        "success": "Veiksmīgi",
+        "failed": "Neizdevās",
+        "matches": "Atbilst",
+        "wrongUrl": "Nepareizs URL",
+        "disabled": "Atspējots",
+        "create": "Izveidot",
+        "update": "Atjaunināt",
+        "delete": "Dzēst",
+        "import": "Importēt",
+        "export": "Eksportēt",
+        "login": "Pierakstīties"
+      },
+      "tagAdder": {
+        "action": "Pievienot birku",
+        "cancel": "Atcelt birkas pievienošanu",
+        "enter": "Enter",
+        "input": "Jaunas birkas nosaukums",
+        "validation": {
+          "required": "Ievadiet birkas nosaukumu.",
+          "tooLong": "Birku nosaukumi var būt līdz {maximum, plural, zero {# rakstzīmēm} one {# rakstzīmei} other {# rakstzīmēm}}."
+        }
+      },
+      "theme": {
+        "dark": "Tumšs",
+        "label": "Motīvs",
+        "light": "Gaišs",
+        "system": "Sistēmas"
+      },
+      "toast": {
+        "undo": "Atsaukt",
+        "undoFailed": "Atsaukšana neizdevās. Mēģiniet vēlreiz."
+      },
+      "toolbarSearch": {
+        "clear": "Notīrīt {label}"
+      },
+      "noticeMotion": {
+        "pause": "Pauzēt ritināšanu",
+        "resume": "Turpināt ritināšanu"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Konkurentu salīdzinājums",
+      "choose": "Izvēlieties saglabātu salīdzinājumu",
+      "remember": "Atcerēties šo salīdzinājumu",
+      "clear": "Notīrīt iegaumēto salīdzinājumu",
+      "saved": "Salīdzinājums saglabāts atmiņā. Pārskata paneļa noklusējums nav mainīts.",
+      "cleared": "Iegaumētais salīdzinājums notīrīts.",
+      "conflict": "Iestatījumi ir mainījušies. Pirms šīs atsauces saglabāšanas ielādējiet lapu vēlreiz.",
+      "saveError": "Salīdzinājumu neizdevās saglabāt. Jūsu esošā izvēle ir saglabāta.",
+      "desktop": "Dators",
+      "mobile": "Mobilā ierīce",
+      "title": "Konkurentu share of voice",
+      "unknown": "Nezināms",
+      "domain": "Domēns",
+      "current": "Pašreizējais",
+      "baseline": "Bāzes līmenis",
+      "change": "Izmaiņa",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "Abos periodos tie paši atlasītie mērķi ({count}) un fiksētie apjoma svērumi.",
+      "comparisonCoverage": "Salīdzināmi mērķi: {comparable} / {expected}. Izmaiņas nav pieejamas, ja visu atlasīto izlasi nevar salīdzināt.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Nosakāmi: {measured} / {expected}. Novērotais pārklājums: {observed}. Aktuālais pārklājums: {fresh}.",
+      "asOf": "Pārskata dati uz:",
+      "baselineAsOf": "Pieprasītais bāzes līmeņa moments:",
+      "providerConnected": "Pozīciju datu sniedzējs ir pieslēgts. Šī datu nolasīšana nesāk jaunas pārbaudes.",
+      "providerMissing": "Nav iestatīts neviens pozīciju datu avots. Saglabātie novērojumi joprojām ir pieejami.",
+      "state": {
+        "missing": "Izvēlieties saglabātu salīdzinājumu, lai redzētu tā rezultātus.",
+        "invalid": "Šī salīdzinājuma saite nav derīga. Izvēlieties saglabātu salīdzinājumu.",
+        "unavailable": "Šis saglabātais salīdzinājums nav pieejams. Izvēlieties citu salīdzinājumu.",
+        "capacity": "Šajā salīdzinājumā ir pārāk daudz mērķu. Izvēlieties mazāku saglabātu salīdzinājumu."
+      },
+      "reloadRevision": "Pārskatīt pašreizējo iestatījumu versiju",
+      "reloadUnavailable": "Jaunāka saderīga izvēle nav pieejama. Lai pārskatītu tās darbības jomu, ielādējiet lapu vēlreiz.",
+      "reviewRevision": "Ielādēta versija {revision}. Pārskatiet izvēlēto salīdzinājumu un izvēlieties „Atcerēties“ vai „Notīrīt“, lai apstiprinātu saglabāšanu.",
+      "emptyTitle": "Nav saglabātu salīdzinājumu",
+      "emptyDescription": "Izveidojiet un saglabājiet salīdzinājumu lapā „Konkurenti“, lai izmantotu to šeit.",
+      "configureComparison": "Iestatīt salīdzinājumu"
+    },
+    "conversions": {
+      "connect": "Pieslēgt analītiku",
+      "primary": "Primārais",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konversiju avots"
+    },
+    "dashboardLayout": {
+      "title": "Pielāgot pārskata paneli",
+      "presentationOnly": "Tikai personīgais skats. Grafiki un maksas pārbaudes nemainās.",
+      "preset": "Pārskata paneļa sagatave",
+      "resetPreset": "Atiestatīt uz sagatavi",
+      "show": "Rādīt {title}",
+      "hide": "Paslēpt {title}",
+      "moveUp": "Pārvietot {title} uz augšu",
+      "moveDown": "Pārvietot {title} uz leju",
+      "reorder": "Mainīt {title} secību",
+      "reorderHint": "Velciet aiz turētāja vai izmantojiet bulttaustiņus, Home un End, lai mainītu secību.",
+      "widgetHelp": "Par sadaļu „{title}“",
+      "save": "Saglabāt",
+      "cancel": "Atcelt",
+      "saving": "Notiek attēlošanas iestatījumu saglabāšana.",
+      "conflict": "Iestatījumi mainīti citur. Jūsu melnraksts ir saglabāts; pirms saglabāšanas pārskatiet pašreizējo izkārtojumu.",
+      "saveError": "Neizdevās saglabāt. Jūsu melnraksts un iepriekšējais noklusējums ir saglabāti.",
+      "saved": "Attēlošanas iestatījumi saglabāti.",
+      "moved": "{title} pārvietots uz pozīciju {position}.",
+      "shellUnavailable": "Konteksts nav pieejams. Tas nenozīmē nulles vērtību.",
+      "widgetUnavailable": "Šīs sadaļas saglabātais pārskats nav pieejams.",
+      "widgetNoData": "Nav datu, ko parādīt",
+      "widgetLoading": "Ielādē saglabāto pārskatu.",
+      "widgetError": "Šo sadaļu neizdevās nolasīt. Pārējās sadaļas joprojām ir pieejamas.",
+      "span": "{title} platums",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organiskie rādītāji",
+          "description": "Nolasa saglabātos organiskos rādītājus ar to versiju, pārklājumu un salīdzināmo izlasi."
+        },
+        "position_trend": {
+          "label": "Pozīciju vēsture",
+          "description": "Nolasa sākotnējos novērojumu datumus un saderīgas pozitīvās pozīcijas, saglabājot pārtraukumus."
+        },
+        "position_distribution": {
+          "label": "Pozīciju sadalījums",
+          "description": "Grupē apstiprinātās organiskās pozīcijas; nezināmi rezultāti nav mākslīgi radītas pozīcijas."
+        },
+        "recent_targets": {
+          "label": "Jaunākie mērķi",
+          "description": "Parāda nesen pievienotos mērķus noteiktajā meklēšanas tvērumā."
+        },
+        "data_source": {
+          "label": "Datu avots",
+          "description": "Nolasa saglabāto savienojumu un pakalpojumu sniedzēja informāciju; tās parādīšana nesāk pārbaudi."
+        },
+        "by_market": {
+          "label": "Pa tirgiem",
+          "description": "Nolasa atsevišķus tirgu pārskatus kopīgajā diapazonā un filtros."
+        },
+        "movers": {
+          "label": "Lielākās izmaiņas",
+          "description": "Nolasa salīdzināmās izmaiņas un atsevišķi izšķir stāvokļus: iekļuva, izkrita un nezināms."
+        },
+        "local_business_results": {
+          "label": "Lokālie Google rezultāti",
+          "description": "Uzņēmumi ar karti parastajos Google meklēšanas rezultātos tieši izvēlētai apstiprinātai filiālei."
+        },
+        "competitor_comparison": {
+          "label": "Konkurentu salīdzinājums",
+          "description": "Nolasa tieši izvēlēto konkurentu kopas tvērumu; tas nav viss tirgus."
+        },
+        "visibility_history": {
+          "label": "Redzamības vēsture",
+          "description": "Nolasa saglabāto redzamības vēsturi ar versiju uzskaiti, ja ir pieejams saderīgs pārskats."
+        },
+        "contributors": {
+          "label": "Galvenie virzītāji",
+          "description": "Nolasa mērķu pienesumu no pamatpārskata, nevis no klienta aprēķina."
+        },
+        "quality_history": {
+          "label": "Kvalitātes vēsture",
+          "description": "Atsevišķi nolasa novēroto, aktuālo un salīdzināmo vienību skaitu no saglabātajiem kvalitātes pārskatiem."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Ikdienas atpakaļsaišu autoritātes vēsture projekta domēnam. Attēlošanas iestatījumi nemaina apkopošanu."
+        },
+        "organic_conversions": {
+          "label": "Organiskās konversijas",
+          "description": "Konversijas pārskata paneļa periodam ar ikdienas tendenci un populārākajām lapām."
+        },
+        "seo_cost": {
+          "label": "SEO izmaksas",
+          "description": "Projekta daļa no pakalpojumu sniedzēju darbību izmaksām, abonementiem un vienreizējiem izdevumiem šajā mēnesī."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Nepieciešama lasīšanas piekļuve projektam.",
+        "preset_mismatch": "Izvēlieties atbilstošu pārskata paneļa sagatavi, lai izmantotu šo sadaļu.",
+        "missing_competitors_access": "Nepieciešama lasīšanas piekļuve konkurentiem.",
+        "missing_local_subject": "Izvēlieties konkrētu uzņēmuma identitātes versiju lokālajam SEO.",
+        "foreign_local_subject": "Izvēlētais uzņēmums nav saistīts ar šo projektu.",
+        "missing_competitor_scope": "Izvēlieties konkrētu konkurentu salīdzinājuma tvērumu.",
+        "foreign_competitor_scope": "Konkurentu tvērums nav saistīts ar šo projektu.",
+        "missing_capability": "Šī sadaļa šim projektam vēl nav pieejama."
+      },
+      "shell": {
+        "scope": "Kopīgais meklēšanas tvērums",
+        "mode": "Projekta režīms",
+        "health": "Pārbaužu stāvoklis",
+        "budget": "Budžeta stāvoklis",
+        "coverage": "Datu pārklājums"
+      },
+      "presets": {
+        "general": "Vispārīgais",
+        "local": "Lokālais SEO",
+        "competitors": "Konkurenti"
+      },
+      "spans": {
+        "standard": "Standarta",
+        "wide": "Plašs"
+      },
+      "setDefault": "Iestatīt kā manu noklusējumu",
+      "defaultSaved": "Jūsu noklusējuma pārskata panelis ir saglabāts.",
+      "reviewCurrent": "Pārskatīt pašreizējo saglabāto izkārtojumu",
+      "keepDraft": "Paturēt manu melnrakstu",
+      "useCurrent": "Izmantot pašreizējo izkārtojumu",
+      "readOnly": "Projekts ir tikai lasīšanas režīmā. Attēlošanas iestatījumi joprojām attiecas tikai uz Jums.",
+      "healthClear": "Pēdējo 24 stundu laikā nav neveiksmīgu pārbaužu.",
+      "budgetBlocked": "Maksas pārbaudes ir bloķētas pašreizējā budžeta dēļ.",
+      "budgetReadOnly": "Saglabāto pārskatu skatīšana nesāk maksas pārbaudi.",
+      "coverageSummary": "Rezultāti pieejami {measured} no {expected} atslēgvārdiem.",
+      "coverageEmpty": "Pievienojiet atslēgvārdus, lai šeit redzētu savas pozīcijas.",
+      "coverageFilteredEmpty": "Neviens atslēgvārds neatbilst šim skatam.",
+      "rankingEmptyTitle": "Vēl nav pozīciju datu",
+      "rankingEmptyWaiting": "Pozīcijas šeit parādīsies, kad pārbaude atgriezīs izmantojamus rezultātus.",
+      "rankingEmptyFailed": "Pirmā pozīciju pārbaude neizdevās, tāpēc šajā skatā nav rezultātu, ko parādīt.",
+      "rankingEmptyRunDetails": "Skatīt pārbaudes informāciju",
+      "rankingEmptyFailedRuns": "Skatīt neizdevušās izpildes",
+      "freshnessUnknown": "Datu aktualitātes pārklājums nav zināms.",
+      "freshCoverage": "Aktuāli noteiktie mērķi: {count}.",
+      "invalidPreset": "Šī pārskata paneļa sagatave nav pieejama. Izvēlieties pieejamu sagatavi.",
+      "scopeNotMeasured": "Šis tvērums nav noteikts. Pozīciju rādītāji nav aprēķināti.",
+      "widgetLoadOnSave": "Saglabājiet šo izkārtojumu, lai ielādētu sadaļas datus.",
+      "healthUnknown": "Pārbaužu stāvoklis nav pieejams. Tas nenozīmē, ka nav kļūmju.",
+      "budgetUnknown": "Budžeta stāvoklis nav zināms. Šis skats nepalaiž maksas pārbaudes.",
+      "preferenceUnavailable": "Saglabātais pārskata paneļa izkārtojums šajā versijā nav pieejams.",
+      "preferencePreserved": "Jūsu saglabātais izkārtojums un melnraksts ir saglabāti. Saglabāšana ir bloķēta, līdz tiks pārskatīta saderīga pašreizējā versija.",
+      "reloadPreference": "Ielādēt saglabāto izkārtojumu vēlreiz",
+      "preferenceReloadFailed": "Saglabāto izkārtojumu neizdevās vēlreiz ielādēt. Jūsu melnraksts ir saglabāts.",
+      "preferenceRevision": "Pašreizējā izkārtojuma versija: {revision}",
+      "unsavedDraft": "Nesaglabāts izkārtojuma melnraksts. Saglabātais izkārtojums nav mainīts.",
+      "viewDetails": "Par šo skatu",
+      "viewHelp": "Šis skats rāda saglabātos rezultātus. Tas nepalaiž pārbaudes.",
+      "viewHelpClose": "Aizvērt"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minūte} zero {# minūšu} other {# minūtes}}",
+      "hours": "{count, plural, one {# stunda} zero {# stundu} other {# stundas}}",
+      "days": "{count, plural, one {# diena} zero {# dienu} other {# dienas}}",
+      "weeks": "{count, plural, one {# nedēļa} zero {# nedēļu} other {# nedēļas}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Atpakaļ uz lietotni",
+        "description": "Izsekotājs nevarēja pabeigt šo pieprasījumu. Mēģiniet vēlreiz vai atgriezieties lietotnē, kamēr šī lapa atjaunojas.",
+        "retry": "Mēģināt vēlreiz",
+        "status": "500 - servera kļūda",
+        "title": "Izsekotājā radās kļūda"
+      },
+      "notFound": {
+        "backToApp": "Atpakaļ uz lietotni",
+        "description": "Šī lapa, iespējams, ir pārcelta vai nekad nav pastāvējusi.",
+        "status": "404 - nav atrasts",
+        "title": "Šī lapa nav pieejama"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Izvietojuma izdevumu budžets ir iztērēts.",
+      "budgetMissing": "Projektam nav iestatīts tēriņu budžets. Lūdziet projekta īpašniekam iestatīt mēneša budžetu sadaļā „Iestatījumi“ > „Lietojums“.",
+      "genericFallback": "Darbību neizdevās pabeigt.",
+      "rateLimited": "Pārāk daudz pieprasījumu. Mēģiniet vēlreiz vēlāk.",
+      "serverComponentDigest": "Pārbaude neizdevās kļūdas dēļ mūsu sistēmā (atsauce {digest}). Mēģiniet vēlreiz pēc brīža.",
+      "staleDeployment": "bisibility tika atjaunināts, kamēr šī lapa bija atvērta. Atsvaidziniet lietotni, lai turpinātu. Nesaglabātās izmaiņas tiks zaudētas.",
+      "verificationFailed": "Verifikācija neizdevās. Mēģiniet vēlreiz.",
+      "usageReconciliationRequired": "Pakalpojumu sniedzēja lietojums nav pilnībā apstiprināts. Pārskatiet un saskaņojiet lietojuma vēsturi, pirms sākat vēl vienu maksas pieprasījumu."
+    },
+    "firstCheck": {
+      "action": "Palaist pirmo pārbaudi",
+      "cancel": "Atcelt",
+      "confirm": "Apstiprināt un palaist",
+      "loading": "Ielādē izpildes detaļas...",
+      "manualRunDescription": "Šī manuālā izpilde palaiž pārbaudes nekavējoties, ārpus grafika.",
+      "providerOrder": "Pakalpojumu sniedzēju rezerves secība",
+      "providerOrderAriaLabel": "SERP pakalpojumu sniedzēju rezerves secība",
+      "retry": "Mēģināt vēlreiz",
+      "starting": "Palaiž...",
+      "title": "Palaist pirmo pārbaudi",
+      "unavailable": "Izpildes detaļas nav pieejamas.",
+      "errors": {
+        "checkInProgress": "Šim atslēgvārdam pozīciju pārbaude jau notiek.",
+        "keywordArchived": "Šis atslēgvārds vairs nav pieejams pozīciju pārbaudei.",
+        "loadPlan": "Izpildes detaļas neizdevās ielādēt.",
+        "marketInactive": "Šis tirgus ir neaktīvs, tāpēc tajā nevar palaist pozīciju pārbaudes.",
+        "start": "Pirmo pozīciju pārbaudi neizdevās palaist."
+      },
+      "notices": {
+        "budgetExhausted": "Sasniegts mēneša pozīciju pārbaužu budžets.",
+        "noneReady": "Neviens atslēgvārds nav gatavs pirmajai pārbaudei.",
+        "providerMissing": "Izvēlieties datu avotu, pirms palaižat pārbaudes.",
+        "raiseBudget": "Palielināt budžetu",
+        "sampleProject": "Parauga projektos reālas pārbaudes netiek veiktas.",
+        "reviewUsage": "Pārskatīt lietojumu"
+      },
+      "scope": {
+        "allReady": "Visi gatavie ({count, number})",
+        "budget": "Budžets",
+        "depth": "Dziļums",
+        "depthValue": "Top {value, number}",
+        "desktop": "Dators",
+        "device": "Ierīce",
+        "engine": "Meklētājprogramma",
+        "google": "Google",
+        "firstKeyword": "Pirmais atslēgvārds",
+        "frequency": "Biežums",
+        "location": "Atrašanās vieta",
+        "mobile": "Mobilā ierīce",
+        "runAriaLabel": "Izpildes tvērums - {count, number} {count, plural, one {gatavs atslēgvārds} zero {gatavu atslēgvārdu} other {gatavi atslēgvārdi}}",
+        "title": "Pārbaudes tvērums",
+        "queueDetail": "Pirmais atslēgvārds tiek pārbaudīts nekavējoties; vēl {count, number} {count, plural, one {atslēgvārds pievienojas} zero {atslēgvārdu pievienojas} other {atslēgvārdi pievienojas}} pārbaudes rindai."
+      },
+      "frequency": {
+        "custom_cron": "Pielāgots cron",
+        "daily": "Katru dienu",
+        "manual": "Manuāli",
+        "monthly": "Katru mēnesi",
+        "paused": "Pauzēts",
+        "weekly": "Katru nedēļu"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} no {cap}",
+        "budgetWithoutCap": "{spent} šajā mēnesī",
+        "estimated": "Izmaksu novērtējums",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Lietotne nevarēja atveidot šo lapu. Pārlādējiet, lai mēģinātu vēlreiz.",
+      "retry": "Pārlādēt lietotni",
+      "title": "Kaut kas nogāja greizi"
+    },
+    "humanVerification": {
+      "ariaLabel": "Cilvēka verifikācijas tests",
+      "complete": "Verifikācija pabeigta.",
+      "expired": "Verifikācijas derīguma termiņš ir beidzies. Lūdzu, veiciet to vēlreiz.",
+      "failed": "Verifikācija neizdevās. Mēģiniet vēlreiz.",
+      "unavailable": "Cilvēka verifikācija pašlaik nav pieejama."
+    },
+    "language": {
+      "english": "Angļu",
+      "label": "Valoda"
+    },
+    "localMonitors": {
+      "title": "Vietējie monitori",
+      "create": "Izveidot monitoru",
+      "edit": "Rediģēt monitoru",
+      "definition": "Monitora konfigurācija",
+      "subject": "Uzņēmuma atrašanās vieta",
+      "manageSubjects": "Pārvaldīt uzņēmuma atrašanās vietas",
+      "reviewIntegrations": "Pārskatīt pakalpojumu sniedzējus",
+      "setupOnly": "Saglabājot monitoru, tiek saglabāta tikai tā konfigurācija. Pārbaudes netiek palaistas, un maksa netiek piemērota.",
+      "noSubjects": "Vispirms pievienojiet aktīvu uzņēmuma atrašanās vietu un pēc tam to tieši norādiet.",
+      "moreSubjects": "Vairāk uzņēmuma atrašanās vietu",
+      "useCurrentIdentity": "Izmantot pašreizējās atrašanās vietas identitāti",
+      "keywords": "Atslēgvārdi",
+      "searchKeywords": "Meklēt esošos atslēgvārdus",
+      "search": "Meklēt",
+      "selectedKeywords": "Atlasīti: {count} (ne vairāk par 20)",
+      "noKeywords": "Šajā lapā nav atslēgvārdu. Mēģiniet citu meklējumu.",
+      "moreKeywords": "Vairāk atslēgvārdu",
+      "targetCount": "Atslēgvārdu un punktu kombinācijas: {count} (ne vairāk par 100)",
+      "validation": "Pārbaudiet nosaukumu, atrašanās vietu, atslēgvārdus, koordinātas, atbalstīto valodu, operētājsistēmu, kartes tālummaiņu un 100 mērķu limitu.",
+      "save": "Saglabāt konfigurāciju",
+      "saving": "Saglabā…",
+      "cancel": "Atcelt",
+      "status": "Statuss",
+      "points": "Punkti",
+      "revision": "Revīzija",
+      "visibility": "Monitora redzamība",
+      "activeOnly": "Aktīvie monitori",
+      "includingArchived": "Iekļaut arhivētos monitorus",
+      "moreMonitors": "Vairāk monitoru",
+      "empty": "Vēl nav monitoru. Izveidojiet monitoru, izmantojot esošu uzņēmuma atrašanās vietu.",
+      "readOnly": "Varat lasīt šo konfigurāciju. Projekta redaktors to var mainīt.",
+      "readError": "Saglabātos datus neizdevās ielādēt. Mēģiniet vēlreiz.",
+      "back": "Atpakaļ uz monitoriem",
+      "archive": "Arhivēt",
+      "archiveConfirm": "Arhivēt šo monitoru? Tā konfigurācija un vēsture tiks saglabātas.",
+      "confirmArchive": "Apstiprināt arhivēšanu",
+      "mode": "Saglabātais grafika plāns",
+      "launchUnavailable": "Pārbaužu palaišana no šī monitora vēl nav pieejama. Pārskatiet sadaļu Pakalpojumu sniedzēji, lai uzzinātu par to pieejamību.",
+      "configuredPoints": "Konfigurētie punkti",
+      "pointHelp": "Šīs ir saglabātās mērījumu punktu koordinātas. Rezultāti nav pieejami, kamēr ar šo monitora versiju nav tieši saistīta izpilde.",
+      "point": "Punkts",
+      "row": "Rinda",
+      "column": "Kolonna",
+      "result": "Ierakstītais rezultāts",
+      "resultUnavailable": "Nav pieejams",
+      "definitionHistory": "Konfigurācijas vēsture",
+      "revisionNumber": "Revīzija {revision}",
+      "showHistory": "Rādīt saglabātās versijas",
+      "moreHistory": "Agrākas versijas",
+      "axesHelp": "Izvēlieties operētājsistēmu un kartes tālummaiņu pakalpojumam Maps. Mainīto iestatījumu saglabāšana izveido revīziju; pārskatiet tās izmaksas un apstipriniet vēlreiz, pirms palaidīsiet pārbaudes.",
+      "fields": {
+        "name": "Nosaukums",
+        "latitude": "Centra ģeogrāfiskais platums",
+        "longitude": "Centra ģeogrāfiskais garums",
+        "language": "Meklēšanas valodas kods",
+        "spacing": "Punktu attālums (metros)",
+        "cutoff": "Maksimālais rezultātu skaits vienā punktā",
+        "surface": "Meklēšanas kanāls",
+        "device": "Ierīce",
+        "grid": "Režģa izmērs",
+        "subjectReference": "Uzņēmuma atrašanās vietas atsauce",
+        "identityRevision": "Atrašanās vietas identitātes versija",
+        "engine": "Meklētājprogramma",
+        "resultKind": "Rezultāta veids",
+        "rankScale": "Pozīciju skala",
+        "operatingSystem": "Operētājsistēma",
+        "zoom": "Kartes tālummaiņa",
+        "calendarReference": "Kalendāra atsauce",
+        "calendarEpoch": "Kalendāra versija",
+        "frequency": "Biežums",
+        "cron": "Cron izteiksme",
+        "timeOfDay": "Dienas laiks",
+        "timezone": "Kalendāra laika josla",
+        "jitter": "Grafika svārstības",
+        "configuredDepth": "Konfigurētais kalendāra dziļums",
+        "providerPolicy": "Konfigurētā pakalpojumu sniedzēja politika",
+        "retainedGrid": "7 × 7 (saglabātā vēsture)",
+        "gridPilotHelp": "Pilota režīms atbalsta režģus 1 × 1, 3 × 3 un 5 × 5. Lielākiem režģiem nepieciešama atsevišķa apjoma un budžeta apstiprināšana."
+      },
+      "surfaces": {
+        "maps": "Maps rezultāti",
+        "local_finder": "Local Finder rezultāti"
+      },
+      "devices": {
+        "desktop": "Dators",
+        "mobile": "Mobilā ierīce",
+        "unknown": "Nezināma ierīce"
+      },
+      "states": {
+        "active": "Aktīvs",
+        "archived": "Arhivēts"
+      },
+      "modes": {
+        "archived": "Arhivēts grafiks",
+        "manual": "Manuāls",
+        "paused": "Pauzēts",
+        "scheduled": "Plānotais grafiks",
+        "unknown": "Nezināms"
+      },
+      "readiness": {
+        "archived": "Šis monitors ir arhivēts.",
+        "subject_changed": "Uzņēmuma atrašanās vieta ir mainījusies. Pārskatiet iestatījumus un saglabājiet jaunu revīziju.",
+        "keyword_changed": "Kāds no atlasītajiem atslēgvārdiem ir mainījies vai nav pieejams. Pārskatiet atlasi.",
+        "manual": "Atkārtota izpilde nav iespējota.",
+        "paused": "Saglabātais grafika plāns ir apturēts.",
+        "schedule_archived": "Saglabātais grafiks ir arhivēts. Manuālās pārbaudes joprojām izmanto šo monitoru.",
+        "definition_changed": "Grafiks attiecas uz agrāku konfigurāciju.",
+        "calendar_changed": "Kalendārs ir mainījies vai nav pieejams. Pārskatiet to pirms plānošanas."
+      },
+      "errors": {
+        "conflict": "Saglabātā konfigurācija ir mainījusies. Ielādējiet to vēlreiz un pārskatiet, pirms saglabājat vēlreiz.",
+        "invalid": "Dažos konfigurācijas laukos ir kļūdas. Pārskatiet veidlapu.",
+        "forbidden": "Jums vairs nav atļaujas mainīt šo projektu.",
+        "unavailable": "Pieprasītā atrašanās vieta vai monitors nav pieejams. Ielādējiet vēlreiz un mēģiniet vēlreiz."
+      },
+      "reload": "Ielādēt pašreizējo konfigurāciju",
+      "capturedScope": "Saglabātais mērīšanas apjoms",
+      "capturedCalendar": "Saglabātais kalendārs",
+      "noSavedCalendar": "Šim grafika plānam nav saglabāts kalendārs.",
+      "unrestricted": "Neierobežots",
+      "notSet": "Nav iestatīts",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Maps ieraksts",
+        "listing": "Local Finder ieraksts"
+      },
+      "rankScales": {
+        "pack_slot": "Local pack vieta",
+        "maps_organic": "Organiskā pozīcija Maps",
+        "finder_organic": "Organiskā pozīcija Local Finder",
+        "finder_group": "Local Finder ierakstu grupa (ietver arī reklāmas vietas)"
+      },
+      "frequencies": {
+        "daily": "Katru dienu",
+        "weekly": "Reizi nedēļā",
+        "monthly": "Reizi mēnesī",
+        "custom_cron": "Pielāgots cron"
+      },
+      "manual": {
+        "title": "Palaist šo monitoru",
+        "help": "Izvēlieties savienojumu, pārskatiet pilno uzdevumu skaitu un pakalpojumu sniedzēja maksu, pēc tam apstipriniet. Atverot šo paneli vai atsvaidzinot saglabāto statusu, pieprasījumi pakalpojumu sniedzējam netiek sūtīti.",
+        "connection": "Pakalpojumu sniedzēja savienojums",
+        "chooseConnection": "Izvēlieties savienojumu",
+        "noConnection": "Lai palaistu šo monitoru, sadaļā „Pakalpojumu sniedzēji“ pieslēdziet atbalstītu pakalpojumu sniedzēju.",
+        "preview": "Pārskatīt izpildi",
+        "consent": "Apstiprināt pakalpojumu sniedzēja maksu",
+        "taskCount": "Šajā izpildē iesniedzamo atslēgvārda un punkta uzdevumu skaits: {count}.",
+        "expires": "Izmaksu novērtējums derīgs līdz: {time}",
+        "consentHelp": "Apstiprinājums attiecas tikai uz šo izpildi. Tas neaktivizē grafiku.",
+        "confirmLaunch": "Apstiprināt un palaist",
+        "refreshRecorded": "Atsvaidzināt saglabāto statusu",
+        "noRun": "Vēl nav saglabātas izpildes.",
+        "recordedRun": "Jaunākā saglabātā izpilde",
+        "progress": "Pabeigti uzdevumi: {complete} no {total}",
+        "receiptHelp": "Uzdevumi ar neskaidru pieņemšanas statusu paliek neatrisināti. Atsvaidzinot statusu, uzdevumi netiek iesniegti atkārtoti un rezultāti no pakalpojumu sniedzēja netiek ielādēti.",
+        "keyword": "Atslēgvārds",
+        "point": "Punkts",
+        "coordinate": "Koordinātas",
+        "status": "Saglabātais statuss",
+        "pointNumber": "Punkts {number}",
+        "unknown": "Nezināms",
+        "nativeCents": "ASV centi",
+        "errors": {
+          "forbidden": "Jūs nevarat palaist šo monitoru.",
+          "invalid": "Pārbaudiet atlasītos izpildes iestatījumus.",
+          "conflict": "Monitors vai tā savienojums ir mainījies. Sagatavojiet jaunu izpildi.",
+          "expired": "Izmaksu novērtējuma derīguma termiņš ir beidzies. Sagatavojiet jaunu izpildi.",
+          "unavailable": "Šī izpilde pašlaik nav pieejama. Pirms mēģināt vēlreiz, atsvaidziniet saglabāto statusu."
+        },
+        "unavailable": {
+          "capability_unregistered": "Šī lokālās meklēšanas iespēja nav reģistrēta. Izvēlieties atbalstītu konfigurāciju.",
+          "connection_unavailable": "Šis savienojums nav pieejams. Pārskatiet to sadaļā „Pakalpojumu sniedzēji“.",
+          "unsupported": "Pakalpojumu sniedzējs neatbalsta šo monitora konfigurāciju. Rediģējiet tā meklēšanas iestatījumus.",
+          "pricing_unavailable": "Pilnā pakalpojumu sniedzēja maksa nav zināma. Maksas izpildi nevar sākt.",
+          "worker_unavailable": "Izpildes process ir atspējots. Iespējojiet to, pirms ievietojat izpildi rindā."
+        },
+        "states": {
+          "awaiting_dispatch": "Gaida sākšanu",
+          "cancelled": "Atcelta",
+          "needs_provider_evidence": "Nav zināms, vai pakalpojumu sniedzējs pieņēma uzdevumu",
+          "pending_reconciliation": "Apstiprinājuma datiem nepieciešama pārbaude",
+          "accounting_pending": "Apstiprina pakalpojumu sniedzēja maksu",
+          "awaiting_collection": "Pieņemta; gaida rezultātus",
+          "owner_release_pending": "Tiek pabeigts saglabātais rezultāts",
+          "complete": "Pabeigta",
+          "unavailable": "Nav pieejama"
+        },
+        "queue": {
+          "queued": "Izpilde ir ievietota rindā. Fona process pirms sākšanas vēlreiz pārbaudīs apstiprināto tvērumu un cenu.",
+          "running": "Fona process apstrādā šo izpildi.",
+          "blocked": "Šai izpildei nepieciešama pārbaude. Tās saglabātie rezultāti un neskaidrās maksas tiek saglabātas.",
+          "complete": "Fona process ir pabeidzis šo izpildi."
+        },
+        "loadingRecorded": "Ielādē saglabāto statusu…",
+        "activationRequired": "Lai veiktu šo darbību, aktivizējiet maksas plānu."
+      },
+      "recurring": {
+        "title": "Atkārtoti Local mērījumi",
+        "loading": "Ielādē saglabāto grafiku…",
+        "unavailable": "Grafiku neizdevās pārskatīt. Ielādējiet vēlreiz un pārbaudiet piekļuvi, avota izmaiņas vai darbinieka konfigurāciju.",
+        "disabled": "Automātiska Local izpilde šajā izvietojumā ir atspējota. Operatoram pirms apstiprināšanas ir atsevišķi jāiespējo esošais fona process. Saglabātās izpildes paliek lasāmas.",
+        "calendar": "Kalendārs",
+        "chooseCalendar": "Izvēlieties esošu kalendāru",
+        "projectTimezone": "Projekta laika josla",
+        "connection": "Savienojums ar savu atslēgu",
+        "chooseConnection": "Izvēlieties savienojumu",
+        "perOccurrence": "Maksimums vienā mērījumā (USD)",
+        "total": "Kopējais izdošanas limits (USD)",
+        "maximumOccurrences": "Maksimālais mērījumu skaits",
+        "validUntil": "Apstiprinājuma beigas (Jūsu vietējais laiks)",
+        "invalid": "Pārskatiet obligātos laukus un limitus.",
+        "policy": "Apstipriniet tieši šo režģi un kalendāru. Katram kārtējam mērījumam tiek sagatavots jauns izmaksu novērtējums atbilstoši fiksētajai cenu versijai un limitam. Pilnībā izlaistie intervāli netiek izpildīti; ja iepriekšējā darba pieņemšanas statuss nav zināms, atkārtots pasūtījums tiek bloķēts. Sagatavotie izmaksu novērtējumi tiek piesardzīgi ieskaitīti kopējā limitā, pat ja neviens uzdevums netiek nosūtīts.",
+        "review": "Atkārtotā apstiprinājuma pārskatīšana",
+        "next": "Nākamā plānotā reize",
+        "validThrough": "Apstiprinājums beidzas",
+        "issuedCeiling": "Pilnvara izdotajiem izmaksu novērtējumiem",
+        "status": "Saglabātais statuss",
+        "noApproval": "Šim grafika plānam nav aktīva maksas atkārtotā apstiprinājuma.",
+        "tooManyChoices": "Izvēļu skaits pārsniedz šīs veidlapas limitu. Pirms pārskatīšanas sašauriniet vai arhivējiet kalendārus vai savienojumus.",
+        "pause": "Pauzēt turpmākus mērījumus",
+        "reviewNotice": "Ar šo apstiprinājumu atļaujat veikt turpmākus mērījumus līdz izvēlētajam beigu laikam, ievērojot norādītos limitus. Pašlaik pieprasījums pakalpojumu sniedzējam netiek sūtīts.",
+        "capturedCalendar": "Kalendārs: {frequency}, {timezone}",
+        "quoted": "Pašreizējais precīzais izmaksu novērtējums",
+        "approve": "Apstiprināt atkārtotus mērījumus",
+        "cancel": "Atcelt",
+        "states": {
+          "active": "Aktīva pilnvara",
+          "blocked": "Bloķēts; pārskatiet vēlreiz",
+          "finished": "Pilnvara beigusies"
+        },
+        "frequencies": {
+          "daily": "katru dienu",
+          "weekly": "katru nedēļu",
+          "monthly": "katru mēnesi",
+          "custom_cron": "pielāgots kalendārs"
+        },
+        "activationRequired": "Lai veiktu šo darbību, aktivizējiet maksas plānu."
+      },
+      "results": {
+        "title": "Izpildes rezultāti",
+        "history": "Izpildes vēsture",
+        "rank": "Kvalificētā uzņēmuma pozīcija",
+        "unknown": "Nezināms",
+        "evidence": "Pierādījumi",
+        "freshness": "Atjauninātība",
+        "observedAt": "Novērošanas laiks",
+        "receipt": "Kvīts stāvoklis",
+        "points": "Izmērītie punkti",
+        "grid": "Izlases punktu režģis",
+        "business": "Bizness",
+        "nativeGroup": "Avota grupas pozīcija",
+        "nativeAbsolute": "Avota absolūtā pozīcija",
+        "promotion": "Sponsorēšana",
+        "identityMatch": "Identitātes atbilstība",
+        "pointEvidence": "Saglabātie punktu ieraksti",
+        "scope": "Fiksētais tvērums",
+        "reason": "Kvalitātes iemesls",
+        "none": "Nav",
+        "observedRank": "Novērotā pozīcija pirms tvēruma kvalificēšanas",
+        "loading": "Ielādē saglabātos pierādījumus…",
+        "seedHelp": "Koordinātas ir vaicājuma sākuma punkti, ko apstiprinājis pakalpojumu sniedzējs, nevis pierādījums par novērotāja precīzo atrašanās vietu. Ja apstiprinājuma nav, statuss paliek nezināms.",
+        "unavailable": "Šī saglabātā izpilde nav pieejama izvēlētajam projektam, monitoram vai laikam.",
+        "empty": "Vēl nav saglabātu izpilžu. Izpildei nepieciešama atsevišķa priekšskatīšana un izmaksu apstiprināšana.",
+        "asOf": "Pārskata laiks",
+        "accountingHelp": "Pierādījumi tiek atlasīti atbilstoši pārskata laikam. Kvīts un uzskaites stāvokļi rāda to pašreizējo stāvokli.",
+        "topN": "Novērotie top {n}",
+        "observedCoverage": "Novērotais pārklājums",
+        "dataCoverage": "Aktuālo datu pārklājums",
+        "bounds": "Izlases robežas",
+        "comparisonHelp": "Aktualitāte balstās uz projekta pašreizējo politiku un sākotnējo saglabātā monitora plānu. Salīdzināšanai nepieciešami saderīgi fiksētie tvērumi.",
+        "exportCsv": "Eksportēt Local CSV v1",
+        "exportJson": "Eksportēt Local JSON v1",
+        "pointHistory": "Punkta vēsture",
+        "pointHistoryHelp": "Saglabātie mēģinājumi šim konkrētajam punktam, atslēgvārdam, identitātei un politikai izvēlētajā intervālā. Mainīts tvērums sāk atsevišķu vēsturi.",
+        "pointHistoryMore": "Ielādēt agrākus mēģinājumus",
+        "evidenceStates": {
+          "positive": "Apstiprināta pozitīva pozīcija",
+          "known_absent": "Pierādīta neesamība",
+          "unknown": "Nezināms",
+          "unsupported": "Nav atbalstīts",
+          "not_observed": "Nav novērots"
+        },
+        "freshnessStates": {
+          "fresh": "Atjaunināts",
+          "stale": "Novecojis",
+          "unknown": "Nezināms"
+        },
+        "matchStates": {
+          "confirmed": "Apstiprināts",
+          "candidate": "Kandidāts",
+          "rejected": "Noraidīts",
+          "unavailable": "Nav pieejams"
+        },
+        "promotionStates": {
+          "organic": "Organisks",
+          "promoted": "Sponsorēts",
+          "unknown": "Nezināms"
+        },
+        "reasonStates": {
+          "not_completed": "Nav pabeigts",
+          "unsupported": "Neatbalstīts tvērums",
+          "missing_scope": "Trūkst tvēruma pierādījuma",
+          "scope_mismatch": "Tvērums atšķiras",
+          "missing_normalization": "Trūkst normalizētāja pierādījuma",
+          "invalid_position": "Nederīga avota pozīcija",
+          "insufficient_depth": "Fiksēšanas dziļums pārāk mazs",
+          "current_scope_unavailable": "Pašreizējais tvērums nav pieejams",
+          "unproven_absence": "Neesamība nav pierādīta",
+          "future_observation": "Novērojums nākotnē",
+          "missing_observation_time": "Trūkst novērojuma laika"
+        },
+        "historyWindow": "Vēstures periods",
+        "allHistory": "Viss saglabātais",
+        "historyDays": "Atskats: {days} d",
+        "customHistory": "Pielāgots intervāls",
+        "historyWindowHelp": "Periodi beidzas saglabātajā pārskata laikā un ietver pagājušās pilnās 24 stundu diennaktis. Datumi tiek rādīti Jūsu pārskata laika joslā. Skatot vēsturi, skenēšana netiek palaista.",
+        "historyBounds": "No {from} līdz {to}",
+        "historyCount": "{count, plural, one {# saglabāta izpilde šajā intervālā} zero {# saglabātu izpilžu šajā intervālā} other {# saglabātas izpildes šajā intervālā}}",
+        "matcherVersionMixed": "Šī skenēšana izmanto citus atbilstības noteikumus. Atsevišķo punktu rezultāti joprojām ir pieejami; apvienotā pozīciju metrika nav pieejama."
+      },
+      "retry": {
+        "title": "Atkārtot atlasītos neveiksmīgos punktus",
+        "help": "Izvēlieties tikai tos sākotnējos uzdevumus, par kuriem ir apstiprināts, ka tie ir noraidīti vai nekad netika nosūtīti. Šī ir jauna maksas izpilde ar jaunu izmaksu novērtējumu. Pieņemtajiem vai neatrisinātajiem uzdevumiem rezultātu iegūšana vai saskaņošana jāpabeidz to sākotnējā izpildē.",
+        "parentCount": "Sākotnējā izpilde: mērķu skaits ir {count}.",
+        "childScope": "Atlasītā atkārtotā izpilde: {selected} no {parent} sākotnējiem mērķiem. Segums apraksta tikai šo atlasi.",
+        "selection": "Sākotnējie punkti",
+        "point": "Punkts {point}",
+        "confirm": "Apstiprināt atlasītās daļas atkārtotu maksas izpildi",
+        "queued": "Atkārtota izpilde ierindota: {id}",
+        "reasons": {
+          "eligible_rejected": "Pierādīti noraidīts",
+          "eligible_unsent": "Pierādīti nenosūtīts",
+          "accepted_original": "Pieņemts: jāiegūst sākotnējā uzdevuma rezultāti",
+          "unknown_acceptance": "Pieņemšana neatrisināta: jāsaskaņo sākotnējais uzdevums",
+          "in_progress": "Sākotnējais uzdevums ir apstrādē",
+          "accounting_pending": "Uzskaite vēl notiek",
+          "reconciliation_pending": "Saskaņošana vēl notiek",
+          "owner_retained": "Sākotnējais īpašnieks ir saglabāts",
+          "proof_unavailable": "Avota gala statusa apstiprinājums nav pieejams"
+        }
+      },
+      "center": {
+        "title": "Mērījumu centrs",
+        "help": "Izvēlieties saglabātu atrašanās vietu, lai pārkopētu tās koordinātas. Izsekotais uzņēmums paliek nemainīgs.",
+        "choose": "Izvēlieties saglabātu atrašanās vietu",
+        "search": "Meklēt pēc nosaukuma vai adreses",
+        "missingCoordinates": "Nav saglabātu koordinātu",
+        "empty": "Vēl nav saglabātu koordinātu. Pievienojiet tās uzņēmuma atrašanās vietai vai ievadiet tās zemāk.",
+        "manual": "Papildu: ievadiet koordinātas",
+        "previewEmpty": "Izvēlieties centru, lai priekšskatītu mērījumu punktus.",
+        "preview": "{count, plural, one {# plānots punkts} zero {# plānotu punktu} other {# plānoti punkti}}",
+        "previewSpacing": "Punktu attālums: {metres} m",
+        "previewHelp": "Punktu izkārtojums; ziemeļi augšpusē. Nekādi rezultāti nav mērīti.",
+        "showPoints": "Skatīt punktu koordinātas",
+        "previewInvalid": "Ar šiem iestatījumiem nevar izveidot režģi. Pārbaudiet koordinātas un punktu attālumu."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Izvēlieties tirgu",
+      "paused": "Pauzēts",
+      "add": "Pievienot {count, plural, one {# tirgu} zero {# tirgu} other {# tirgus}}",
+      "addMarkets": "Pievienot tirgus",
+      "allLanguages": "Visas valodas",
+      "cancel": "Atcelt",
+      "catalog": "Katalogs",
+      "desktop": "Dators",
+      "estimateProviderCost": "Novērtēt pakalpojumu sniedzēja izmaksas",
+      "languages": "Valodas",
+      "location": "Atrašanās vieta",
+      "locationCity": "Pilsēta",
+      "locationClearSearch": "Notīrīt atrašanās vietu meklēšanu",
+      "locationCountries": "Valstis",
+      "locationNoMatching": "Nav atbilstošu atrašanās vietu. Izmēģiniet citu nosaukumu vai atlasiet valsti.",
+      "locationRegion": "Reģions",
+      "locationRegionsAndCities": "Reģioni un pilsētas",
+      "locationSearching": "Meklē atrašanās vietas...",
+      "markets": "Tirgi",
+      "mobile": "Mobilā ierīce",
+      "moreLanguages": "Vairāk valodu",
+      "newMarket": "Jauns tirgus",
+      "noMatchingLanguages": "Neviena atbalstītā valoda neatbilst šim meklējumam.",
+      "noVolume": "bez apjoma/KD",
+      "researchUnavailable": "{language}: šim tirgum nav pieejami meklēšanas apjoma un grūtības pakāpes dati - pozīcijas tiek izsekotas kā parasti.",
+      "searchAllLanguages": "Meklēt visas atbalstītās valodas",
+      "searchMarkets": "Meklēt tirgus...",
+      "searchMoreLanguages": "Meklēt vairāk valodu",
+      "selected": "{count, plural, one {# tirgus atlasīts} zero {# tirgu atlasīts} other {# tirgi atlasīti}}",
+      "suggestedLanguages": "Ieteiktās valodas",
+      "suggestedOnly": "Tikai ieteiktās",
+      "tracked": "Izsekots",
+      "trackedMarkets": "Izsekotie tirgi"
+    },
+    "measurementHelp": {
+      "explain": "Paskaidrot: {title}",
+      "close": "Aizvērt",
+      "glossary": "Pilns paskaidrojums: {title}",
+      "unknownVersion": "Detalizēta definīcija šai versijai nav pieejama.",
+      "neutralDefinition": "Šis pārskats identificē mērījumu, bet tā detalizēta definīcija nav pieejama.",
+      "contextLoading": "Pārskata konteksts tiek ielādēts. Definīcija paliek pieejama.",
+      "contextError": "Pārskata konteksts nav pieejams. Tas nenozīmē nulles rezultātu.",
+      "unknownValue": "Nezināms",
+      "counts": {
+        "expected": "Paredzētie mērķi",
+        "measured": "Noteiktie novērotie mērķi",
+        "ranked": "Ierindotie mērķi",
+        "knownAbsent": "Apstiprināti neesoši",
+        "unknown": "Nezināmi rezultāti",
+        "neverChecked": "Nekad nav novēroti",
+        "failed": "Neveiksmīgi mēģinājumi",
+        "stale": "Novecojuši novērojumi",
+        "unsupported": "Neatbalstīti",
+        "freshDeterminate": "Aktuāli noteikti mērķi",
+        "comparable": "Salīdzināmi pāru mērķi",
+        "metricEligible": "Rādītājam atbilstošie mērķi",
+        "unknownFreshness": "Mērķi ar nezināmu aktualitāti"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organiskā redzamība",
+          "versions": {
+            "v1": {
+              "definition": "Versionēts organisko rezultātu indekss pirmajās 20 pozīcijās.",
+              "interpretation": "Indeksu skatiet kopā ar novēroto pārklājumu, aktuālo noteikto mērķu skaitu un salīdzināmiem mērķiem.",
+              "limitation": "Tā nav datplūsma vai potenciālie klienti. Nezināmi rezultāti nav apstiprināta neesamība; pārklājuma izmaiņa pati par sevi nepierāda uzlabojumu."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organiskais Top 10 rādītājs",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Atbilstošo noteikto mērķu, kas apstiprināti organiskajā Top 10, īpatsvars.",
+              "interpretation": "Rādītāju skatiet kopā ar paredzēto, noteikto un ierindoto mērķu skaitu tajā pašā tvērumā.",
+              "limitation": "Nezināmi mērķi nav ne ierindoti, ne neesoši. Tas pats procentuālais rādītājs var aprakstīt dažādu aptveri; salīdzināšanai vajadzīga salīdzināma kohorta."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organiskā pozīcija",
+          "versions": {
+            "help-v1": {
+              "definition": "Apstiprinātā organiskās saites pozīcija tās deklarētajā pozīciju skalā.",
+              "interpretation": "Pozīcijas salīdziniet tikai saderīgā meklēšanas tvērumā un metodoloģijā.",
+              "limitation": "Uzņēmuma vieta, Maps ieraksts vai funkcijas klātbūtne nav organiskā pozīcija. Nezināmiem vai neesošiem rezultātiem nav mākslīgi piešķirtas pozīcijas."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Meklēšanas funkciju klātbūtne",
+          "versions": {
+            "help-v1": {
+              "definition": "Vai meklēšanas rezultātu bloks tika novērots, piemēram, Google vietējie rezultāti: uzņēmumi ar karti parastos Google rezultātos.",
+              "interpretation": "Redzams bloks un apstiprināts mērķis šajā blokā ir atsevišķi novērojumi.",
+              "limitation": "Nenovērots bloks, neapstiprināts uzņēmums, nezināma identitāte un neatbalstīts mērījums nozīmē dažādas lietas."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Google vietējie rezultāti",
+          "versions": {
+            "help-v1": {
+              "definition": "Uzņēmumi ar karti parastos Google rezultātos; uzņēmuma vieta attiecas uz tieši apstiprināto filiāli.",
+              "interpretation": "Filiāles stabilā identitāte, kā arī sākotnējais bloks, lapa un vieta identificē novērojumu.",
+              "limitation": "Kopīgs domēns vai līdzīgs nosaukums norāda tikai uz iespējamu atbilstību. Sponsorētie rezultāti un rezultāti ar nezināmu sponsorēšanas statusu nav ieskaitāmi organiskajos rezultātos; Maps un Local Finder izmanto atsevišķas skalas."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps pozīcija",
+          "versions": {
+            "help-v1": {
+              "definition": "Apstiprinātā ieraksta pozīcija Google Maps kanālā, tā atsevišķajā pozīciju skalā.",
+              "interpretation": "Maps novērojumus turiet atsevišķi no parastajiem Google rezultātiem un Local Finder.",
+              "limitation": "Šis paskaidrojums nenozīmē, ka Maps mērījums ir pieejams. Neatbalstīts mērījums nav trūkstošs uzņēmums vai nulles pozīcija."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder pozīcija",
+          "versions": {
+            "help-v1": {
+              "definition": "Apstiprinātā ieraksta pozīcija Google paplašinātajā vietējo rezultātu skatā, tā atsevišķajā skalā.",
+              "interpretation": "Local Finder novērojumus turiet atsevišķi no uzņēmumu vietām parastos rezultātos un no Maps.",
+              "limitation": "Šis paskaidrojums neiespējo Local Finder mērīšanu. Nezināmi vai neatbalstīti novērojumi nepierāda neesamību."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Vidējā ierindotā pozīcija",
+          "versions": {
+            "help-v1": {
+              "definition": "Vidējā pozīcija starp mērķiem ar apstiprinātu pozitīvu pozīciju vienā saderīgā tvērumā un pozīciju skalā.",
+              "interpretation": "Vidējo vērtību skatiet kopā ar ierindoto mērķu skaitu un aptveri.",
+              "limitation": "Neesošiem un nezināmiem mērķiem netiek piešķirta nulles vai 101. pozīcija. Novērojumu zaudēšana pati par sevi nepierāda uzlabojumu."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Novērojuma laiks",
+          "versions": {
+            "help-v1": {
+              "definition": "Kad meklēšanas rezultāts tika novērots, nevis kad pārskats vai kešatmiņa tika nolasīta.",
+              "interpretation": "Pieprasījuma laikam, reģistrētajam laikam, novērojuma laikam un pārskata atsauces laikam ir atšķirīga nozīme.",
+              "limitation": "Kešatmiņā saglabāta rezultāta nolasīšana neizveido jaunu novērojumu un nepadara vecos datus aktuālus. Trūkstošie vēsturiskie laikspiedogi paliek nezināmi."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datu kvalitāte un aptvere",
+          "versions": {
+            "help-v1": {
+              "definition": "Novērotā aptvere apraksta noteiktos saglabātos novērojumus; svaigai aptverei papildus vajadzīga skaidra svaiguma politika.",
+              "interpretation": "Paredzēto, novēroto, svaigi noteikto, nezināmo un salīdzināmo skaitu skatiet atsevišķi. Salīdzināmais skaits apraksta pāru mērķus, nevis aptveri.",
+              "limitation": "Nezināma aktualitāte nenozīmē aktuālus datus. Neveiksmīgs mēģinājums var pastāvēt līdzās saglabātam veiksmīgam novērojumam; kvalitātes rādītāji ne vienmēr savstarpēji izslēdzas."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Salīdzināma izmaiņa",
+          "versions": {
+            "help-v1": {
+              "definition": "Izmaiņa starp novērojumiem ar saderīgu tvērumu, metodoloģiju, identitāti un mērījumu datiem.",
+              "interpretation": "Skatiet pāru salīdzināmo skaitu un sākotnējos novērojumu datumus. Procentu punktu izmaiņa atšķiras no relatīvās procentu izmaiņas.",
+              "limitation": "Trūkstoša bāzes vērtība, mainīts tvērums, ienākšana, izeja vai atkārtota ienākšana nav parasta skaitliska kustība. Vien sastāva izmaiņa nepierāda uzlabojumu."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Novērotais un vēlamais URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Novērotais URL ir tajā novērojumā faktiski atrastā lapa; vēlamais URL ir iestatītais mērķis.",
+              "interpretation": "Katras vēsturiskās pārbaudes rezultātu skatiet kopā ar tās novēroto URL.",
+              "limitation": "Ja agrāka novērojuma URL nav saglabāts, to nevar aizstāt ar pašreizējo vai vēlamo URL. Trūkstošie mērījumu dati nav pieejami."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Pakalpojumu sniedzēja lietojums un izmaksas",
+          "versions": {
+            "help-v1": {
+              "definition": "Novērtējums pirms izpildes atšķiras no apstiprinātā pakalpojumu sniedzēja lietojuma vai izmaksām pēc norēķināšanās.",
+              "interpretation": "Lasiet summas to pamatvienībā. Pakalpojumu sniedzēja izmaksas, klienta maksa un lietotnes kredīti ir atsevišķi rādītāji.",
+              "limitation": "Meklēšanas kvota nav USD. Nezināma maksa nav nulle; no kešatmiņas nolasīti dati nav jauns maksas pieprasījums. Palīdzības sadaļa neielādē aktuālās cenas un nepalaiž pārbaudes."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Rezultātu dziļums",
+          "versions": {
+            "help-v1": {
+              "definition": "Pieprasītais rezultātu horizonts atšķiras no horizonta, ko novērojums ir pierādījis kā pilnīgu.",
+              "interpretation": "Trūkstošo mērķi interpretējiet, izmantojot novēroto tvērumu, rezultātu veidu, pozīciju skalu un pilnīguma pierādījumus.",
+              "limitation": "Ar pieprasīto dziļumu vien nepietiek, lai apstiprinātu neesamību. Ja nav zināms, vai rezultāti ir pilnīgi, tos nevar uzskatīt par pilnīgiem. Pilnīgi organiskie rezultāti vēl nenozīmē, ka lokālie bloki ir pilnīgi."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Meklēšanas vieta",
+          "versions": {
+            "help-v1": {
+              "definition": "Vieta, kurā tiek simulēta meklēšana; tā atšķiras no uzņēmuma adreses vai filiāles identitātes.",
+              "interpretation": "Kad pakalpojumu sniedzējs aizstāj atrašanās vietu, lasiet konfigurēto un faktisko meklēšanas tvērumu.",
+              "limitation": "Viens pilsētas novērojums neaptver katru punktu šajā pilsētā. Valsts līmeņa rezerves dati nav pierādījums par pieprasīto pilsētu."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Grafiks un atsvaidzināšana",
+          "versions": {
+            "help-v1": {
+              "definition": "Grafiks pieprasa jaunus novērojumus; skata atsvaidzināšana nolasa saglabātos pārskata datus.",
+              "interpretation": "Lasiet sākotnējo novērojuma laiku un skaidri noteikto svaiguma politiku neatkarīgi no tā, kad skats tika atsvaidzināts.",
+              "limitation": "Palīdzības atvēršana vai logrīka nolasīšana nepalaiž pakalpojumu sniedzēja pārbaudi, nemaina grafiku un nepārvērš kešatmiņā glabātu novērojumu par jaunu."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organiskā redzamība",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Versionēts organisko rezultātu indekss pirmajās 20 pozīcijās.",
+              "interpretation": "Lasiet indeksu kopā ar novēroto segumu, svaigajiem noteiktajiem skaitļiem un salīdzināmiem mērķiem.",
+              "limitation": "Tā nav datplūsma vai potenciālie klienti. Nezināmi rezultāti nav apstiprināta neesamība; pārklājuma izmaiņas pašas par sevi nepierāda uzlabojumu."
+            },
+            "visibility-top20-v2": {
+              "definition": "Pēc meklēšanas apjoma svērta pozīciju spēka vērtība Google Top 20.",
+              "interpretation": "100 % nozīmē, ka katrs izmērītais atslēgvārds atrodas pirmajā pozīcijā. Apstiprinātās pozīcijas no Top 10 pārbaudēm arī tiek ieskaitītas.",
+              "limitation": "Trūkstošie rezultāti paliek nezināmi, ja vien segums nepierāda neesamību līdz 20. pozīcijai. Pārbaudiet segumu kopā ar šo rādītāju."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Konkurenta share of voice",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Izvēlētā domēna daļa no pēc meklēšanas apjoma svērtiem lineāriem Top 10 rādītājiem starp izvēlētajiem domēniem.",
+              "interpretation": "Visi domēni izmanto to pašu kvalificēto atslēgvārdu kohortu un svērumus. Lasiet novēroto segumu un svaigo segumu kopā ar procentu.",
+              "limitation": "Šis ir izvēlēto domēnu relatīvs indekss, nevis tirgus daļa, datplūsma vai potenciālie klienti. Nezināmi un novecojuši novērojumi tiek izslēgti; nulles kopsummas neveido procentuālo vērtību. 2. versija maina iepriekšējo pieeju trūkstošu apjomu un nepilnīgu novērojumu apstrādei."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Mērījumu iestatījumi",
+      "displayHelp": "Šā skata rediģēšana, lasīšana vai paslēpšana nepalaiž mērījumu un nemaina grafiku.",
+      "readOnly": "Varat pārskatīt iestatījumus. Mērījumu un grafiku izmaiņas nav pieejamas.",
+      "manualOnly": "Tikai manuāli mērījumi; šeit netiek izveidots grafiks.",
+      "enabled": "Iespējots",
+      "paused": "Pauzēts",
+      "unavailable": "Nepieejama opcija",
+      "invalidSettings": "Pārskatiet atzīmētos iestatījumus. Izmantojiet atbalstītu laiku, laika joslu, kalendāra izvēli un laika nobīdi no 0 līdz 120 minūtēm.",
+      "preview": "Pārskatīt mērījuma novērtējumu",
+      "cancel": "Atcelt",
+      "selectionChanged": "Izvēlētais tvērums mainījās. Aizveriet un atkārtoti atveriet šīs vadīklas.",
+      "quoteReview": "Novērtējuma un tvēruma pārskats",
+      "scopeReview": "Konfigurētais un faktiskais tvērums",
+      "configured": "Konfigurētais tvērums",
+      "effective": "Faktiskais tvērums",
+      "effectiveUnknown": "Faktiskais tvērums nav zināms; konfigurētais tvērums nav pierādījums pakalpojumu sniedzēja ģeolokācijai.",
+      "geoHelp": "Izvēloties pilsētu vai punktu, tiek noteikts viens vaicājuma tvērums, nevis visa apgabala pārklājums. Filiāles adrese un meklēšanas vieta ir atsevišķi jēdzieni.",
+      "counts": "Atslēgvārdi: {keywords}; mērķi: {targets}; piemērotie mērķi: {eligible}.",
+      "overlaps": "Citas aktīvas izpildes, kas pārklājas ar šo atlasi: {count}.",
+      "manualEstimate": "Novērtētais lietojums vienai manuālai izpildei",
+      "amountUnknown": "Nezināma summa",
+      "estimateHelp": "Šie ir novērtējumi katrā pakalpojumu sniedzēja pamatvienībā, nevis apstiprināts lietojums. Daļējās summas attiecas tikai uz zināmiem mērķiem; nezināmais nekad nav nulle. Valūtas un vienības netiek apvienotas.",
+      "scheduleForecast": "Grafika prognoze",
+      "calendarWindow": "Plānoto izpilžu skaits no {start} līdz {end} ({timezone}): {count}, ko sniedz servera kalendārs.",
+      "nextRun": "Nākamā plānotā izpilde: {time} ({timezone}).",
+      "nextRunUnknown": "Nākamā izpilde nav noteikta.",
+      "noScheduleForecast": "Grafika prognoze nav pieejama.",
+      "quoteMetadata": "Iespēja {capability}; likme {rate}; novērtējuma derīguma termiņš: {expiry}.",
+      "budgetRecheck": "Budžeta un izpildes pārbaudes starta brīdī tiek atkārtotas. Novērtējums nav ne rezervācija, ne apstiprināts maksājums.",
+      "scheduleDraft": "Nākamais grafiks",
+      "scheduleHelp": "Šī melnraksta rediģēšana nemaina pašreizējo grafiku. Saglabāšana maina nākamās izpildes un nekad nesāk tūlītēju mērījumu.",
+      "manualLaunch": "Manuāla mērījuma palaišana",
+      "manualConsent": "Pārskatīju tieši šo tvērumu un aplēsi sākotnējās vienībās; pieprasu vienu manuālu izpildi.",
+      "launch": "Pieprasīt manuālu izpildi",
+      "saveSchedule": "Saglabāt turpmākā grafika plānu",
+      "scheduleConsent": "Pārskatīju kalendāru un novērtējumus un piemēroju šo izmaiņu nākamajām izpildēm.",
+      "saveScheduleButton": "Saglabāt nākamo grafiku",
+      "recoverLaunch": "Atgūt to pašu palaišanas pieprasījumu",
+      "recoverSchedule": "Atjaunot to pašu grafika saglabāšanu",
+      "actionFailed": "Darbību neizdevās apstiprināt. Jūsu melnraksts ir saglabāts.",
+      "revisionConflict": "Iestatījumu versija mainījās: melnraksts {base}, pašreizējā {current}.",
+      "reviewConflictHelp": "Salīdziniet pašreizējos iestatījumus ar savu melnrakstu. Paturot melnrakstu, tiek pārņemta pārskatītā versija un nepieciešams jauns novērtējums.",
+      "reviewCurrent": "Atsvaidzināt pašreizējos iestatījumus",
+      "keepDraftNewRevision": "Paturēt melnrakstu ar izskatīto versiju",
+      "current": "Pašreizējais",
+      "yourDraft": "Jūsu melnraksts",
+      "fields": {
+        "provider": "Pakalpojumu sniedzējs",
+        "surface": "Google rezultāti",
+        "geo": "Meklēšanas vieta",
+        "language": "Meklēšanas valoda",
+        "device": "Ierīce",
+        "depth": "Pieprasītais dziļums",
+        "enabled": "Iespējot turpmāk plānotos mērījumus",
+        "frequency": "Biežums",
+        "timezone": "Grafika laika josla",
+        "timeOfDay": "Vietējais laiks (HH:mm)",
+        "jitter": "Laika nobīde (minūtes)",
+        "weekday": "Nedēļas diena",
+        "dayOfMonth": "Mēneša diena",
+        "cron": "Pielāgota cron izteiksme"
+      },
+      "devices": {
+        "desktop": "Dators",
+        "mobile": "Mobilā ierīce"
+      },
+      "surfaces": {
+        "web_serp": "Google tīmekļa rezultāti",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Valsts",
+        "region": "Reģions",
+        "city": "Pilsēta",
+        "point": "Punkts"
+      },
+      "cadences": {
+        "daily": "Katru dienu",
+        "weekly": "Katru nedēļu",
+        "monthly": "Katru mēnesi",
+        "custom_cron": "Pielāgots cron"
+      },
+      "weekdays": {
+        "Monday": "Pirmdiena",
+        "Tuesday": "Otrdiena",
+        "Wednesday": "Trešdiena",
+        "Thursday": "Ceturtdiena",
+        "Friday": "Piektdiena",
+        "Saturday": "Sestdiena",
+        "Sunday": "Svētdiena"
+      },
+      "units": {
+        "cents": "centi",
+        "searches": "meklējumi",
+        "test": "testa vienības"
+      },
+      "certainty": {
+        "estimate": "Novērtējums",
+        "partial": "Zināmā starpsumma; mērķi bez datiem: {count}",
+        "unknown": "Mērķi bez novērtējuma: {count}"
+      },
+      "sources": {
+        "project": "Mantots no projekta",
+        "schedule": "Mantots no grafika",
+        "keyword": "Mantots no atslēgvārda",
+        "explicit": "Manuāls pielāgojums",
+        "unknown": "Avots nezināms"
+      },
+      "basis": {
+        "resolved_request": "Faktiskās opcijas apraksta plānoto izpildes pieprasījumu, nevis pārbaudītu Google ģeolokāciju.",
+        "retained_observation": "Faktiskais tvērums attiecas uz saglabātajiem novērojumu datiem, nevis uz nākamās izpildes apliecinājumu.",
+        "unknown": "Nav pieejamu efektīvā tvēruma pierādījumu."
+      },
+      "effectiveAt": "Tvēruma pierādījums novērots {time}.",
+      "degradation": {
+        "none": "Par konkrētu tvēruma pasliktināšanos nav ziņots. Tas negarantē turpmāko rezultātu pilnību.",
+        "location_coarsened": "Faktiskā atrašanās vieta bija mazāk precīza nekā konfigurētā; tā nav salīdzināma ar konfigurēto pilsētu vai punktu.",
+        "location_unverified": "Pakalpojumu sniedzēja atrašanās vieta nav pārbaudīta.",
+        "language_unverified": "Faktiskā meklēšanas valoda nav pārbaudīta.",
+        "device_unverified": "Efektīvā ierīce nav pārbaudīta.",
+        "point_unverified": "Faktiskais punkts nav apstiprināts; neizdariet secinājumus par precīzu punkta pārklājumu.",
+        "scope_unknown": "Efektīvais tvērums nav zināms."
+      },
+      "phases": {
+        "previewing": "Nolasa cenas aprēķinu…",
+        "launching": "Pieprasa izpildi…",
+        "saving_schedule": "Saglabā grafika plānu…",
+        "launch_unknown": "Izpildes rezultāts nav zināms. Saglabājiet šo pieprasījumu un atgūstiet to ar to pašu atslēgu. Neveidojiet vēl vienu maksas pieprasījumu.",
+        "schedule_unknown": "Saglabāšanas rezultāts nav zināms. Paturiet šo nolūku un atjaunojiet to, pirms veicat jaunu saglabāšanu.",
+        "started": "Izpilde pieprasīta. Tas vēl neapstiprina, ka pakalpojums tika izmantots.",
+        "saved": "Nākotnes grafiks saglabāts; manuāla pārbaude nav uzsākta.",
+        "error": "Neizdevās nolasīt cenas aprēķinu. Jūsu melnrakts ir saglabāts.",
+        "conflict": "Iestatījumu konflikts prasa pārskatīt aktuālos datus.",
+        "blocked": "Darbība ir bloķēta.",
+        "saving_intent": "Saglabā nākotnes noklusējumus…",
+        "intent_unknown": "Saglabāšanu neizdevās apstiprināt. Atjaunojiet to pašu darbību, pirms maināt tvērumu."
+      },
+      "blocks": {
+        "no_provider": "Nav pieejams savienots pakalpojumu sniedzējs.",
+        "provider_disabled": "Konfigurētais savienojums ir atspējots.",
+        "needs_reauth": "Konfigurētajam savienojumam nepieciešama autorizācija.",
+        "unsupported_surface": "Šis adapteris neatbalsta atlasīto meklēšanas kanālu.",
+        "capability_changed": "Iespēju versija ir mainījusies; pārbaudiet, kurš pakalpojumu sniedzējs un meklēšanas kanāls ir izvēlēts, un vēlreiz izveidojiet priekšskatījumu.",
+        "unsupported_device": "Atlasītā ierīce netiek atbalstīta.",
+        "unsupported_geo": "Atlasītā atrašanās vieta netiek atbalstīta.",
+        "unsupported_language": "Atlasītā meklēšanas valoda netiek atbalstīta.",
+        "unsupported_depth": "Atlasītais dziļums netiek atbalstīts.",
+        "ambiguous_capability": "Iespēju dati ir neviennozīmīgi; neviena opcija netiek izvēlēta automātiski.",
+        "settings_conflict": "Iestatījumi ir mainījušies; pārskatiet pašreizējo versiju un veiciet cenas aprēķinu vēlreiz.",
+        "preview_required": "Vispirms pieprasiet un pārskatiet pašreizējo cenas aprēķinu.",
+        "invalid_quote": "Cenas aprēķinam trūkst derīgu tvēruma, izmaksu un kalendāra pierādījumu. Veiciet priekšskatījumu vēlreiz.",
+        "preview_expired": "Cenas aprēķina derīguma termiņš ir beidzies. Veiciet priekšskatījumu vēlreiz.",
+        "preview_mismatch": "Tvērums vai cena ir mainījusies. Veiciet priekšskatījumu vēlreiz.",
+        "rate_changed": "Tarifu versija ir mainījusies. Veiciet priekšskatījumu vēlreiz.",
+        "rate_unavailable": "Pašreizējā tarifu versija nav pieejama. Cena netiek prognozēta.",
+        "budget_missing": "Trūkst nepieciešamā budžeta.",
+        "budget_exhausted": "Pašreizējais budžets ir iztērēts.",
+        "usage_reconciliation_required": "Pirms maksas darbībām ir nepieciešama lietojuma saskaņošana.",
+        "duplicate": "Aktīva izpilde jau aptver šo atlasi.",
+        "budget_blocked": "Budžets bloķē šo palaišanu.",
+        "nothing_eligible": "Nav mērķu, kas ir piemēroti šai manuālajai izpildei.",
+        "payment_already_executed": "Šis maksājums jau tika izmantots izpildei.",
+        "payment_unavailable": "Šī pakalpojumu sniedzēja maksājumu dati nav pieejami. Pārbaudiet maksājuma avotu sadaļā Lietojums.",
+        "cost_limit_exceeded": "Novērtētā darbība pārsniedz savu izmaksu limitu.",
+        "sample_project": "Parauga projektos nevar palaist maksas mērījumus.",
+        "preview_failed": "Neizdevās nolasīt cenas aprēķinu. Jūsu melnrakts ir saglabāts.",
+        "action_failed": "Darbību neizdevās apstiprināt.",
+        "invalid_settings": "Serveris noraidīja šos iestatījumus un tos nesaglabāja.",
+        "forbidden": "Jums nav atļaujas mainīt šos iestatījumus.",
+        "unsupported_capability": "Serveris noraidīja neatbalstītu iespēju.",
+        "measurement_policy_unconfigured": "Konfigurējiet mērīšanas politiku, pirms veicat jaunas pārbaudes.",
+        "measurement_policy_unsupported": "Mērīšanas politika vairs neatbilst pašreizējiem adapteriem. Pārskatiet un konfigurējiet to vēlreiz.",
+        "save_intent_first": "Vispirms saglabājiet atrašanās vietas, valodas vai ierīces noklusējumus, pēc tam vēlreiz pārskatiet grafiku.",
+        "scheduler_calendar_unavailable": "Prognoze pašreizējam plānotāja režīmam nav pieejama. Paliek pieejamas manuālas izpildes un grafika pauzēšana."
+      },
+      "recoverIntent": "Atjaunot to pašu noklusējumu saglabāšanu",
+      "hostSchedule": "Pārskatāmais grafiks",
+      "intentConsent": "Es pārskatīju nākotnes noklusējumus un visus nezināmos novērtējumus.",
+      "scheduleScope": "Viss grafiks - atslēgvārdi: {keywords}, mērķi: {targets}, atrašanās vietas: {locations}, valodas: {languages}, ierīces: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Konfigurējiet mērīšanas politiku, pirms pārskatāt izpildi.",
+        "measurement_policy_unsupported": "Saglabātā politika ir jāpārskata attiecībā uz pašreizējo pakalpojumu sniedzēja adapteri.",
+        "source_unavailable": "Pašreizējie mērķa vai pakalpojumu sniedzēja iestatījumi nav pieejami.",
+        "settings_revision_unavailable": "Pašreizējo iestatījumu versiju nevar attēlot ar šīm vadīklām.",
+        "default_geo_unavailable": "Noklusējuma ģeogrāfija aktīvā tirgū nav pieejama.",
+        "defaults_missing": "Projekta noklusējumi nav konfigurēti.",
+        "needs_reauth": "Pakalpojumu sniedzēja savienojumam atkārtoti nepieciešama autentifikācija.",
+        "provider_disabled": "Pakalpojumu sniedzēju savienojumi ir atspējoti.",
+        "provider_disconnected": "Neviens pakalpojumu sniedzēja savienojums nav gatavs.",
+        "provider_missing": "Nav konfigurēts pakalpojumu sniedzēja savienojums.",
+        "unsupported_capability": "Atlasītā adaptera iespēja nav pieejama."
+      },
+      "intentScopeHelp": "Šī izmaiņa neizveido jaunus mērķus un nepārvirza nevienu esošo mērķi. {count} esošo mērķu gadījumā tiek mantots projekta dziļums.",
+      "intentHelp": "Atrašanās vieta, valoda un ierīce attiecas uz jaunajiem mērķiem. Dziļums tiek piemērots gadījumos, kad tas tiek mantots. Saglabājot iestatījumus, esošo mērķu identitāte nemainās un skenēšana netiek palaista. Pakalpojumu sniedzēju izvēlas manuālajai izpildei vai atlasītajam grafikam.",
+      "existingCalendar": "Esošā grafika fāze",
+      "intentForecastUnknown": "Nākotnes atkārtotais lietojums izmaiņām ar mantoto dziļumu nav zināms. Manuālie un atlasītā grafika cenas aprēķini ir atsevišķi.",
+      "readFailed": "Pašreizējos iestatījumus neizdevās ielādēt. Jūsu melnrakts ir saglabāts.",
+      "configurePolicy": "Konfigurēt mērīšanas politiku",
+      "saveIntent": "Saglabāt projekta noklusējumus",
+      "quoteExpires": "Cenas aprēķins derīgs līdz {expiry}.",
+      "saveIntentButton": "Saglabāt noklusējumus",
+      "defaultDepthReview": "Pašreizējais projekta dziļums: {current}. Saglabājot šos noklusējumus, tiks izmantots {chosen}.",
+      "capabilityEvidence": {
+        "title": "Ko šis adapteris var saglabāt",
+        "retained_provider_ids": "Stabili pakalpojumu sniedzēja ID ir pieejami tikai tad, ja tie ir saglabātajos rezultātos.",
+        "unavailable": "Šis adapteris nesniedz stabilus vietu ID.",
+        "organic_group_and_provider_axes_when_retained": "Organiskās grupas pozīcijas un pakalpojumu sniedzēja pozīcijas asis saglabātajos datos paliek atšķirīgas.",
+        "organic_group": "Šis adapteris sniedz organiskās grupas pozīciju.",
+        "coverage": "Pārklājums tiek pierādīts atsevišķi katram rezultāta veidam ar fiksētiem novērojumu metadatiem.",
+        "pagination": "Rezultātu neesamības pierādīšanai nepieciešams fiksēts pilnīgs sākuma posms; pieprasītais dziļums pats par sevi nav pietiekams.",
+        "freshness": "Aktualitātes noteikšanai nepieciešami fiksēti politikas un pakalpojumu sniedzēja laika dati. Trūkstot apstiprinājumam, tā paliek nezināma."
+      },
+      "excluded": {
+        "paused": "Pauzēts grafiks",
+        "manual": "Tikai manuāls grafiks",
+        "in_progress": "Jau izpildē",
+        "no_provider": "Nav izmantojama pakalpojumu sniedzēja",
+        "other_project": "Ārpus šī projekta",
+        "keyword_archived": "Arhivēts atslēgvārds",
+        "market_inactive": "Neaktīvs tirgus"
+      },
+      "excludedTitle": "Izslēgtie mērķi",
+      "impact": {
+        "scope_changed": "Atrašanās vietas, valodas, ierīces vai meklēšanas kanāla izmaiņām pirms vēsturiska salīdzinājuma nepieciešams neatkarīgs definīciju apstiprinājums. Vecie novērojumi tiek saglabāti.",
+        "policy_changed": "Mainīts dziļums vai pakalpojumu sniedzēja politika. Salīdzināmība ir atkarīga no paturētajām definīcijām; to nevar secināt no šī priekšskatījuma.",
+        "cadence_only": "Mainīts tikai izpildes biežums. Mērķu tvērums nav mainīts, un vēsturisko kvalitāti joprojām nosaka fiksētās definīcijas.",
+        "unchanged": "Izvēlētais tvērums un biežums atbilst sākotnējai bāzes vērtībai. Vēsturiskā kvalitāte joprojām izriet no fiksētajām definīcijām."
+      },
+      "recovery": {
+        "provider": "Pārskatiet pakalpojumu sniedzēja savienojumu",
+        "market": "Pārskatiet aktīvos tirgus",
+        "defaults": "Pārskatiet projekta noklusējuma iestatījumus",
+        "policy": "Konfigurēt mērīšanas politiku",
+        "review": "Pārlādējiet pašreizējos iestatījumus"
+      },
+      "runAccepted": "Izpilde saglabāta {keywords} atslēgvārdiem un {targets} mērķiem.",
+      "runReceipt": "Saglabātās izpildes kvīts",
+      "runReceiptHelp": "Rindā esošs darbs vēl nav pabeigts novērojums. Atveriet saglabāto izpildi, lai redzētu pieņemto, bloķēto vai atlikto vienumu rezultātus.",
+      "runStatuses": {
+        "planned": "Plānota",
+        "blocked": "Bloķēta",
+        "queued": "Rindā",
+        "running": "Notiek",
+        "cancelling": "Pieprasīta atcelšana",
+        "completed": "Pabeigta",
+        "cancelled": "Atcelta"
+      },
+      "viewRun": "Atvērt izpildes rezultātus"
+    },
+    "nativeUsage": {
+      "estimated": "Novērtētais lietojums",
+      "usage": "Lietojums",
+      "monthly": "Mēneša lietojums",
+      "unknown": "Nezināms",
+      "operations": "{count, plural, zero {# operāciju} one {# operācija} other {# operācijas}}",
+      "belowCent": "< 0,01 USD",
+      "monthlyEstimate": "Novērtētais mēneša lietojums: {usage}",
+      "delta": "Mēneša lietojuma izmaiņa: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {diena} zero {dienu} other {dienas}}",
+      "actions": {
+        "cancel": {
+          "label": "Atcelt",
+          "tip": "Aptur pārbaudes, kas vēl nav nosūtītas. Pakalpojumu sniedzējam jau nosūtītās pārbaudes tiks pabeigtas un iekļautas rēķinā."
+        },
+        "pause": {
+          "label": "Pauzēt",
+          "tip": "Aptur importu pēc pašreizējā mēneša. Jau importētie dati netiek dzēsti."
+        },
+        "reconnect": {
+          "label": "Savienot atkārtoti",
+          "tip": "Atkārtoti savieno Search Console šai vietnei."
+        },
+        "resume": {
+          "label": "Atsākt",
+          "tip": "Atgriež šo importu tā saglabātajā rindā."
+        },
+        "retry": {
+          "label": "Mēģināt vēlreiz",
+          "tip": "Atkārto tieši šo operāciju no tās saglabātā stāvokļa."
+        }
+      },
+      "etaMinutes": "{count, plural, one {vēl ~# min} zero {vēl ~# min} other {vēl ~# min}}",
+      "etaSeconds": "{count, plural, one {vēl ~# s} zero {vēl ~# s} other {vēl ~# s}}",
+      "items": "vienumi",
+      "nextCheck": "{kind} pārbaude {when}",
+      "nextCheckFirst": "Pirmā",
+      "nextCheckNext": "Nākamā",
+      "provider": "Pakalpojumu sniedzējs",
+      "relative": {
+        "dueNow": "jāveic tagad",
+        "inDays": "pēc {count, plural, one {# dienas} zero {# dienām} other {# dienām}}",
+        "inHours": "pēc {count, plural, one {# stundas} zero {# stundām} other {# stundām}}",
+        "inMinutes": "pēc {count, plural, one {# minūtes} zero {# minūtēm} other {# minūtēm}}"
+      },
+      "progress": "{title}: apstrādāti {processed, number} / {total, number} {unit}, pabeigti {completed, number}, neizdevušies {failed, number}, atlikti {deferred, number}",
+      "states": {
+        "budget": "Sasniegts mēneša limits{hasResumeDate, select, no { - atlikušie vienumi tiek izlaisti.} other { - pārējie vienumi tiek izlaisti līdz {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Atcelta - viss līdz tam pabeigtais ir saglabāts.} other {Atcēla {actor} - viss līdz tam pabeigtais ir saglabāts.}}",
+        "cancelling": "Notiek atcelšana - pakalpojumu sniedzējam jau nosūtītās pārbaudes tiks pabeigtas.",
+        "deferred": "Atlikta pakalpojumu sniedzēja pieprasījumu ierobežojumu dēļ - atkārtots mēģinājums notiks nākamajā plānotajā izpildē.",
+        "failed": "Nekas nav pabeigts - {provider} noraidīja visus pieprasījumus.",
+        "notConfirmed": "Izpilde beidzās, bet tās rezultāts nav apstiprināts.",
+        "partial": "Pabeigta ar {failed, plural, one {# kļūdu} zero {# kļūdām} other {# kļūdām}} - atkārtota nosūtīšana ietver tikai tās.",
+        "queued": "Gaida, kad sāksies pirmā pārbaude.",
+        "quota": "Pakalpojumu sniedzēja {provider} kvota ir izsmelta. Imports tiks atsākts automātiski, tiklīdz to atkal varēs veikt.",
+        "retrying": "Notiek neveiksmīgo pārbaužu atkārtota nosūtīšana{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} atgriež rezultātus{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Visi vienumi pabeigti.",
+        "worker": "Importa fona procesa statuss ir aizkavējies. Atsvaidziniet, lai pārbaudītu vēlreiz."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Jaunākā versija",
+      "openLatest": "Atvērt jaunāko skatu jaunā cilnē",
+      "reloadLatest": "Pārlādēt jaunāko versiju",
+      "reviewLatest": "Paturēt melnrakstu un izmantot jaunāko versiju",
+      "cancel": "Atcelt",
+      "conflict": "Šis skats ir mainījies. Pirms saglabāšanas pārskatiet jaunāko versiju.",
+      "delete": "Dzēst skatu",
+      "discard": "Atmest izmaiņas",
+      "failed": "Neizdevās saglabāt skatu. Jūsu izmaiņas joprojām ir pieejamas.",
+      "general": "Vispārīgais",
+      "modified": "Nesaglabātas izmaiņas",
+      "name": "Nosaukums",
+      "personal": "Personīgais",
+      "project": "Projekts",
+      "save": "Saglabāt",
+      "saveAs": "Saglabāt kā",
+      "saved": "Saglabāts",
+      "saveChanges": "Saglabāt izmaiņas",
+      "saving": "Saglabā",
+      "setDefault": "Iestatīt kā savu noklusējuma skatu",
+      "unavailableDefault": "Jūsu saglabātais noklusējuma skats nav pieejams. Tiek rādīts skats Vispārīgais.",
+      "unavailableView": "Šis skats nav pieejams. Lai mainītu tvērumu, izvēlieties skatu Vispārīgais.",
+      "visibility": "Redzamība",
+      "unavailable_scope": "Šis tvērums nav pieejams. Izvēlieties citu skatu vai noņemiet nepieejamo filtru.",
+      "invalid_url": "Saitē ir nederīgi filtri. Izlabojiet saiti vai izvēlieties skatu Vispārīgais.",
+      "unavailable_view": "Šis skats nav pieejams. Lai mainītu tvērumu, izvēlieties skatu Vispārīgais.",
+      "columnOrder": "Kolonnu secība",
+      "moveUp": "Pārvietot uz augšu",
+      "moveDown": "Pārvietot uz leju",
+      "privateUnavailable": "Privātie skati vēl nav pieejami.",
+      "privateSharing": "Izvēlieties „Projekts“, lai kopīgotu šo skatu ar projektu."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Atgriezties pie saviem projektiem",
+      "description": "Šis projekts ir atvērts, bet lapa, uz kuru norāda saite, nav tā sastāvdaļa. Vienums, iespējams, ir dzēsts, vai arī adrese ir novecojusi.",
+      "footnote": "404 - Nav atrasts",
+      "pageTitle": "Nevarējām atrast šo lapu",
+      "title": "Lapa nav atrasta"
+    },
+    "providerAccess": {
+      "connect": "Izvēlieties datu avotu, lai izmantotu šos laukus.",
+      "supported": "Atbalstītie pakalpojumu sniedzēji: {providers}.",
+      "unavailable": "Atveriet sadaļu Pakalpojumu sniedzēji, lai pārbaudītu savienojumus un sāktu darbu.",
+      "action": "Atvērt sadaļu „Pakalpojumu sniedzēji“",
+      "reconnect": "Atkārtoti savienojiet izvēlēto datu avotu, lai izmantotu šos laukus.",
+      "reconnectAction": "Atkārtoti savienot pakalpojumu sniedzēju",
+      "emptyTitle": "Izvēlieties datu avotu",
+      "reconnectTitle": "Atkārtoti savienojiet izvēlēto datu avotu",
+      "emptyDescription": "Izvēlieties atbalstītu datu avotu sadaļā „Pakalpojumu sniedzēji“, lai veiktu meklēšanu.",
+      "reconnectDescription": "Pirms nākamās meklēšanas atkārtoti savienojiet izvēlēto datu avotu sadaļā „Pakalpojumu sniedzēji“.",
+      "connectAction": "Izvēlēties datu avotu",
+      "askAdmin": "Pirms pārbaužu sākšanas lūdziet projekta administratoram izvēlēties datu avotu.",
+      "unavailableTitle": "Izvēlieties datu avotu"
+    },
+    "rankEvidence": {
+      "position": "Pozīcija {position, number}",
+      "partialNoMatch": "Nav atbilstības nepilnos rezultātos",
+      "noMatch": "Nav atbilstības",
+      "partialUnknownDepth": "Nepilni rezultāti; pārbaudītais dziļums nav zināms",
+      "partialDepth": "Nepilni · līdz #{depth, number}",
+      "originalTime": "Sākotnējā pārbaude: {date}",
+      "costUnknown": "Izmaksas joprojām nav zināmas",
+      "recovered": "Atgūts"
+    },
+    "rankPreflight": {
+      "budget": "Budžets",
+      "budgetBlocked": "Šī izpilde ir apturēta, jo sasniegts budžeta limits.",
+      "cancel": "Atcelt",
+      "configuredProvider": "{provider} ir iestatīts kā primārais pakalpojumu sniedzējs.",
+      "couldNotLoad": "Neizdevās ielādēt izpildes novērtējumu. Mēģiniet vēlreiz.",
+      "couldNotRefresh": "Neizdevās atjaunināt novērtējumu. Mēģiniet vēlreiz.",
+      "couldNotStart": "Neizdevās sākt šo izpildi. Mēģiniet vēlreiz.",
+      "depth": "Dziļums",
+      "depthAria": "Rezultātu dziļums",
+      "devices": "{count, plural, one {# ierīce} zero {# ierīču} other {# ierīces}}",
+      "duplicate": "Pašlaik katru izvēlēto atslēgvārdu pārbauda cita izpilde, tāpēc nav ko sākt.",
+      "editBudget": "Rediģēt budžetu",
+      "noProvider": "Nav pakalpojumu sniedzēja",
+      "noProviderBlocked": "Pirms šo pārbaužu palaišanas izvēlieties datu avotu sadaļā „Pakalpojumu sniedzēji“.",
+      "openIntegrations": "Atvērt sadaļu „Pakalpojumu sniedzēji“",
+      "openRun": "Atvērt izpildi",
+      "pricePerTarget": "cena par mērķi",
+      "primaryProvider": "Primārais pakalpojumu sniedzējs",
+      "primaryProviderAria": "Primārais pakalpojumu sniedzējs",
+      "paymentUnavailable": "Šī pakalpojumu sniedzēja maksājumu dati nav pieejami. Pārbaudiet maksājuma avotu sadaļā Lietojums.",
+      "previewChanged": "Izpildes dati ir mainījušies. Atjauniniet, lai pārskatītu pašreizējo novērtējumu.",
+      "runInProgress": "Notiek izpilde",
+      "runOptions": "Izpildes iestatījumi",
+      "runScope": "Izpildes tvērums",
+      "markets": "{count, plural, one {# tirgus} zero {# tirgu} other {# tirgi}}",
+      "startRun": "Sākt izpildi",
+      "sampleProject": "Parauga projektos reālas pārbaudes netiek veiktas.",
+      "scopeDescription": "Pirms izpildes sākšanas pakalpojumu sniedzējam nekas netiek nosūtīts.",
+      "scopeEquation": "{keywords, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}} · {market} · {devices} = {targets, plural, one {# mērķis} zero {# mērķu} other {# mērķi}}",
+      "scopeMany": "Pārbaudīt {count, plural, one {# atlasīto atslēgvārdu} zero {# atlasīto atslēgvārdu} other {# atlasītos atslēgvārdus}} tirgū {market}",
+      "scopeOne": "Pārbaudīt atslēgvārdu {keyword} tirgū {market}",
+      "scopeSubtitle": "Pirms sākšanas pārskatiet tvērumu.",
+      "starting": "Sāk...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Jau ieplānots",
+      "cancelRun": "Atcelt izpildi",
+      "cancellingRun": "Atceļ...",
+      "couldNotCancel": "Neizdevās atcelt šo izpildi. Mēģiniet vēlreiz.",
+      "overlapCancelHint": "Atceliet to izpildi vai paturiet abas un par šīm pozīcijām maksājiet divreiz.",
+      "overlapKeepHint": "Sākot šo izpildi, par šīm pozīcijām tiks samaksāts divreiz.",
+      "overlapMessage": "{count, plural, one {# no šiem atslēgvārdiem ir} zero {# no šiem atslēgvārdiem ir} other {# no šiem atslēgvārdiem ir}} arī izpildē, kas {status, select, planned {ir ieplānota {time}} running {notiek} cancelling {tiek atcelta} blocked {ir bloķēta} other {ir rindā}}.",
+      "overlapMore": "+{count, plural, one {# cita izpilde} zero {# citu izpilžu} other {# citas izpildes}}",
+      "runMarket": "Palaist pārbaudes visā tirgū",
+      "scopeMarket": "Pārbaudīt visus atslēgvārdus tirgū {market}",
+      "marketDescription": "Ietver visus izsekotos atslēgvārdus un ierīces šajā tirgū, neatkarīgi no tabulas filtriem vai izvēlētās lapas. Jūsu izsekošanas grafiks paliek nemainīgs.",
+      "runCounts": "{keywords, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}} · {targets, plural, one {# pārbaude} zero {# pārbaužu} other {# pārbaudes}}",
+      "nothingToCheck": "Šajā tvērumā nav neviena atslēgvārda, ko pārbaudīt.",
+      "startUnconfirmed": "Sākuma atbilde ir pazudusi. Atkārtojiet, lai atgūtu to pašu izpildi, nesākot to divreiz.",
+      "refreshEstimate": "Atjaunināt novērtējumu",
+      "maximumCost": "Šīs ir maksimālās izpildes izmaksas. Atslēgvārds, kas iepriekš bija rezultātos, bet tagad nav atrasts, vai kura pārbaude nedeva rezultātus, tiek pārbaudīts vēlreiz; lielākā daļa pārbaužu maksā uz pusi mazāk.",
+      "marketInactive": "Šis tirgus vairs nav aktīvs. Aktivizējiet to no jauna, pirms sākat pārbaudi.",
+      "keywordsArchived": "Šie atslēgvārdi ir arhivēti. Atjauniniet lapu, lai izvēlētos citu tvērumu.",
+      "measurementPolicy": "Mērīšanas politika",
+      "configureMeasurementPolicy": "Konfigurēt politiku",
+      "measurementPolicyUnconfigured": "Konfigurējiet mērīšanas politiku, pirms veicat jaunas pārbaudes.",
+      "measurementPolicyUnsupported": "Mērīšanas politika vairs neatbilst pašreizējiem adapteriem. Pārskatiet to un konfigurējiet vēlreiz.",
+      "nextScheduledCheck": "Nākamā plānotā pārbaude",
+      "futureScheduledCheck": "{count, plural, one {# no šiem atslēgvārdiem ir} zero {# no šiem atslēgvārdiem ir} other {# no šiem atslēgvārdiem ir}} plānota pārbaude {time}. Varat arī pārbaudīt tūlīt."
+    },
+    "realtime": {
+      "newResults": "Jauni rezultāti",
+      "show": "Rādīt"
+    },
+    "reviewedDefaults": {
+      "title": "Pārskatīt turpmākos noklusējumus",
+      "scope": "{place}, {language}, {device}; dziļums {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; novirze {jitter} min.",
+      "impact": "Neviens esošais mērķis netiek pārvirzīts, un netiek izveidoti jauni mērķi. Esošie mērķi, kas manto projekta dziļumu: {count}.",
+      "estimateUnknown": "Turpmākais periodiskais lietojums šīs dziļuma izmaiņas dēļ nav zināms. Pārskatiet katru maksas izpildi atsevišķi.",
+      "estimateUnchanged": "Pārmantotā dziļuma lietojums ir nemainīgs. Šī saglabāšana neuzsāk nekādus mērījumus.",
+      "policyUnknown": "Mērīšanas politika nav pieejama. Turpmāko noklusējuma iestatījumu saglabāšana to nekonfigurē un neiespējo maksas izpildi.",
+      "expiry": "Šis pārskats ir derīgs līdz {time}.",
+      "consent": "Es pārskatīju tieši šos turpmākos noklusējumus un visu nezināmo lietojumu.",
+      "recover": "Saglabāšanas rezultāts nav apstiprināts. Atgūstiet to pašu darbību, pirms veicat izmaiņas.",
+      "retry": "Atgūt to pašu saglabāšanu",
+      "review": "Pārskatīt izmaiņas",
+      "confirmSave": "Apstiprināt pārskatīto saglabāšanu",
+      "stopAtMatch": "Apturēt, kad mērķis ir atrasts.",
+      "scanFullDepth": "Turpināt pārbaudi līdz pārskatīšanā noteiktajam dziļumam."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Izpilde gaida savu plānoto laiku."
+        },
+        "blocked": {
+          "description": "Izpildi aptur problēma, piemēram, iztērēts budžets vai trūkstošs pakalpojumu sniedzējs."
+        },
+        "queued": {
+          "description": "Izpilde ir pieņemta un gaida pirmo pārbaudi."
+        },
+        "running": {
+          "description": "Izpilde pārbauda savus mērķus."
+        },
+        "cancelling": {
+          "description": "Izpilde apstāsies, kad tās uzsāktās pārbaudes būs pabeigtas."
+        },
+        "succeeded": {
+          "description": "Rezultāts iegūts katram mērķim."
+        },
+        "partial": {
+          "description": "Daļa mērķu saņēma rezultātu, citi nē."
+        },
+        "deferred": {
+          "description": "Šīs izpildes mērķi tika atlikti, un par tiem maksa netika ieturēta."
+        },
+        "failed": {
+          "description": "Nevienam mērķim netika iegūts rezultāts, jo pārbaudes neizdevās vai tika izlaistas."
+        },
+        "cancelled": {
+          "description": "Izpilde tika apturēta pēc pieprasījuma un saglabā jau iegūtos rezultātus."
+        },
+        "not_confirmed": {
+          "description": "Izpilde noslēdzās, taču tai nav reģistrēta rezultāta."
+        },
+        "skipped": {
+          "description": "Nav aktīvu atslēgvārdu"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Rindā",
+          "description": "Importēšana gaida sākšanos."
+        },
+        "importing": {
+          "label": "Notiek importēšana",
+          "description": "Importēšana iegūst meklēšanas datus no Google."
+        },
+        "paused": {
+          "label": "Pauzēta",
+          "description": "Lietotājs pauzēja importēšanu, līdz kāds to atsāks."
+        },
+        "waiting_for_google": {
+          "label": "Gaida Google",
+          "description": "Google ierobežo pieprasījumus, un importēšana pati atsāksies, kad tas būs iespējams."
+        },
+        "reconnect_required": {
+          "label": "Nepieciešama atkārtota savienošana",
+          "description": "Importēšanai jāatjauno Search Console savienojums."
+        },
+        "waiting_for_data": {
+          "label": "Gaida datus",
+          "description": "Uzņēmuma Google rīcībā vēl nav galīgo meklēšanas datu par šo īpašumu."
+        },
+        "delayed": {
+          "label": "Aizkavēta",
+          "description": "Importēšana nevar turpināties, jo tās apstrādes process nav pieejams."
+        },
+        "failed": {
+          "label": "Neizdevās",
+          "description": "Pēdējais importēšanas mēģinājums neizdevās, un tas jāatkārto."
+        },
+        "completed": {
+          "label": "Pabeigta",
+          "description": "Importēšana ir pabeigta."
+        },
+        "status_unavailable": {
+          "label": "Statuss nav pieejams",
+          "description": "Lietotne šobrīd nevar nolasīt pašreizējo importēšanas stāvokli."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Pielāgots · {expression}",
+      "daily": "Katru dienu {time}",
+      "monthly": "Katru mēnesi · {day} {time}",
+      "noFixedTime": "Bez fiksēta laika",
+      "weekly": "Katru nedēļu · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# atslēgvārdam jāpārskata grafiks} zero {# atslēgvārdiem jāpārskata grafiks} other {# atslēgvārdiem jāpārskata grafiks}}",
+      "detail": "Automātiskās pārbaudes šiem atslēgvārdiem ir apturētas. Izvēlieties tiem grafiku sadaļā „Grafiki“. Pārējo atslēgvārdu pārbaudes turpināsies atbilstoši konfigurācijai.",
+      "review": "Rādīt skartos atslēgvārdus",
+      "schedules": "Atvērt sadaļu Grafiki",
+      "affected": "Skartie atslēgvārdi",
+      "detailShort": "Automātiskās pārbaudes ir apturētas, līdz izvēlēsities grafiku.",
+      "reviewShort": "Rādīt atslēgvārdus"
+    },
+    "setupVideo": {
+      "fallback": "Jūsu pārlūkprogramma neatbalsta video.",
+      "open": "Atvērt video"
+    },
+    "siteNotFound": {
+      "backToApp": "Atgriezties lietotnē",
+      "description": "Izsekojām visus iespējamos URL, taču šis neieguva nevienu pozīciju. Iespējams, lapa ir pārcelta vai nekad nav pastāvējusi.",
+      "docsLink": "Vajadzīga palīdzība? Izlasiet dokumentāciju",
+      "goToHomepage": "Uz sākumlapu",
+      "goToSignIn": "Uz pierakstīšanos",
+      "kicker": "404 - NAV ATRASTS",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "izmēģiniet kādu no šīm vietām",
+      "title": "Šī lapa nav indeksā"
+    },
+    "tokens": {
+      "githubRepository": "GitHub repozitorijs",
+      "githubStars": "{count, plural, zero {# zvaigžņu} one {# zvaigzne} other {# zvaigznes}} vietnē GitHub",
+      "remove": "Noņemt {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Stāvoklis uz",
+        "title": "Lietojums",
+        "customerCharges": "Klienta maksājumi",
+        "loading": "Ielādē lietojuma kopsavilkumu.",
+        "empty": "Šajā periodā lietojuma nav.",
+        "forbidden": "Jūs nevarat skatīt šī tvēruma lietojumu.",
+        "failed": "Lietojuma kopsavilkums šobrīd nav pieejams.",
+        "incomplete": "Kopsavilkums nevarēja aptvert visu periodu. Sašauriniet periodu un mēģiniet vēlreiz.",
+        "unknownOperations": "Darbības ar nezināmiem mērījumiem"
+      },
+      "cost": {
+        "asOf": "Stāvoklis uz",
+        "title": "Pakalpojumu sniedzēja izmaksas",
+        "description": "Pakalpojumu sniedzēja maksas par izsekoto lietojumu šajā periodā.",
+        "loading": "Ielādē izmaksu kopsavilkumu.",
+        "empty": "Šajā periodā nav izsekotu izmaksu.",
+        "forbidden": "Jūs nevarat skatīt šī tvēruma izmaksas.",
+        "failed": "Izmaksu kopsavilkums pašlaik nav pieejams.",
+        "incomplete": "Neizdevās apkopot visu periodu. Izmaksas nav pieejamas.",
+        "byok": "Sava atslēga",
+        "platform": "Platformas finansēts",
+        "costOwner": "Izmaksu īpašnieks",
+        "funding": "Pēc finansējuma avota"
+      },
+      "table": {
+        "title": "Lietojuma detaļas",
+        "funding": "Finansējuma avots",
+        "byok": "Sava atslēga",
+        "platform": "Platformas finansēts",
+        "cost": "Izmaksas",
+        "customerCharges": "Klienta maksājumi",
+        "cents": "centi",
+        "certainty": "Noteiktība",
+        "unknownOperations": "Nezināmas darbības",
+        "measured": "Izmērīts",
+        "estimated": "Novērtēts",
+        "unknown": "Nezināms",
+        "unavailable": "Nav pieejams",
+        "loading": "Ielādē lietojumu.",
+        "empty": "Šajā periodā nav lietojuma.",
+        "forbidden": "Jūs nevarat skatīt šī tvēruma lietojumu.",
+        "failed": "Lietojums pašlaik nav pieejams.",
+        "next": "Nākamā lapa",
+        "first": "Pirmā lapa"
+      },
+      "exceptions": {
+        "title": "Nepieciešama uzmanība",
+        "next": "Nākamā lapa",
+        "first": "Pirmā lapa",
+        "operation": "Darbība",
+        "provider": "Pakalpojumu sniedzējs",
+        "principal": "Subjekts",
+        "kind": "Izņēmums",
+        "state": "Stāvoklis",
+        "age": "Ilgums",
+        "reservation_expired": "Rezervācijas termiņš beidzies",
+        "lease_expired": "Izpildes rezervācijas termiņš beidzies",
+        "pending": "Gaida apliecinājuma datus",
+        "loading": "Ielādē izņēmumus.",
+        "empty": "Šajā periodā nav izņēmumu.",
+        "forbidden": "Jūs nevarat skatīt šī tvēruma darbības.",
+        "failed": "Izņēmumi pašlaik nav pieejami."
+      },
+      "budget": {
+        "used": "Izmantots",
+        "reserved": "Rezervēts",
+        "remaining": "Atlicis",
+        "limit": "Limits",
+        "hardLimit": "Stingrais limits",
+        "alert": "Brīdinājums",
+        "resets": "Atjaunojas",
+        "noReset": "Netiek atiestatīts",
+        "unlimited": "Bez limita",
+        "unavailable": "Nav pieejams",
+        "unknown": "Nezināms",
+        "redacted": "Šis koplietošanas budžets ir spēkā, taču tā summas Jums nav redzamas.",
+        "block": "Aptur pie limita",
+        "allow": "Atļauj pārtēriņu",
+        "ok": "Ietilpst budžetā",
+        "warning": "Brīdinājums",
+        "exceeded": "Virs limita",
+        "loading": "Ielādē budžetus.",
+        "empty": "Neviens budžets nav spēkā.",
+        "forbidden": "Jūs nevarat skatīt šos budžetus.",
+        "failed": "Budžeti pašlaik nav pieejami.",
+        "noLimit": "Nav limita",
+        "setLimit": "Iestatīt limitu",
+        "perMonth": "/ mēnesī",
+        "overBy": "Pārsniegts par {amount}",
+        "reservedHint": "Rezervēts pašlaik notiekošajām vai rindā esošajām pārbaudēm. Tiek atjaunināts automātiski; nav rediģējams.",
+        "reservedInfo": "Par rezervēto lietojumu"
+      },
+      "overview": {
+        "unknown": "Lietojums nezināms",
+        "empty": "Vēl nav savienojumu.",
+        "ok": "Ietilpst budžetā",
+        "warning": "Tuvu limitam",
+        "exceeded": "Virs limita",
+        "partial": "Vēl notiek mērīšana",
+        "loading": "Ielādē lietojumu."
+      },
+      "measurement": {
+        "measured": "Izmērīts",
+        "estimated": "Novērtēts",
+        "unknown": "Nezināms",
+        "unavailable": "Nav pieejams",
+        "cents": "centi"
+      },
+      "units": {
+        "cents": "centi",
+        "customer_cents": "Kredīti",
+        "units": "Norēķinu vienības",
+        "searches": "Meklējumi",
+        "apiUnits": "API vienības",
+        "requests": "Pieprasījumi",
+        "budget_cents": "centi",
+        "paid_attempts": "Maksas mēģinājumi"
+      },
+      "unitCounts": {
+        "units": "{count, plural, zero {norēķinu vienību} one {norēķinu vienība} other {norēķinu vienības}}",
+        "searches": "{count, plural, zero {meklējumu} one {meklējums} other {meklējumi}}",
+        "apiUnits": "{count, plural, zero {API vienību} one {API vienība} other {API vienības}}"
+      },
+      "dimensions": {
+        "connection": "Savienojums",
+        "provider": "Pakalpojumu sniedzējs",
+        "surface": "Meklēšanas kanāls",
+        "source": "Avots"
+      },
+      "other": {
+        "project": "Projekts",
+        "retained": "Saglabātais savienojums",
+        "app": "Lietotne un grafiki",
+        "programmatic": "API un aģenti",
+        "any": "Jebkura datplūsma",
+        "rank_check": "Pozīciju pārbaude",
+        "operation": "Cita darbība",
+        "worker": "Ieplānotais fona process",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Starpniekserveris"
+      },
+      "states": {
+        "reserved": "Rezervēta darbība",
+        "dispatch_intended": "Plānota nosūtīšana",
+        "pending": "Gaida",
+        "settled": "Norēķināts",
+        "released": "Atbrīvots"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Jūsu atpakaļsaišu profila spēks logaritmiskā skalā no 0 līdz 100.",
+      "attribution": "Ahrefs Domain Rating",
+      "chartLabel": "Domain Rating vēsture domēnam {domain}",
+      "daily": "Viena pārbaude dienā",
+      "own": "Jūsu Ahrefs atslēga",
+      "hosted": "Pārvaldīts savienojums",
+      "noSource": "Nav Ahrefs savienojuma",
+      "connect": "Pieslēgt Ahrefs",
+      "manageConnection": "Pārvaldīt savienojumu",
+      "settings": "Izsekošanas iestatījumi",
+      "empty": "Jūsu Domain Rating vēsture sākas šeit",
+      "emptyHelp": "Pieslēdziet Ahrefs, lai reģistrētu pirmo mērījumu. Ikdienas pārbaudes automātiski veido Jūsu vēsturi.",
+      "waiting": "Tiek gaidīta pirmā ikdienas pārbaude. Jūsu savienojums ir gatavs.",
+      "paused": "Izsekošana apturēta",
+      "noDomain": "Pievienojiet projekta domēnu, lai sāktu izsekošanu.",
+      "failure": "Pēdējā pārbaude neizdevās. Jūsu vēsture ir saglabāta; nākamā pārbaude notiks rīt.",
+      "latest": "Jaunākais vērtējums",
+      "change": "{value} šajā periodā",
+      "unchanged": "Šajā periodā bez izmaiņām",
+      "single": "Pirmais novērojums",
+      "noValue": "Vēl nav mērījumu",
+      "range": "Vēstures diapazons",
+      "days": "Dienu skaits: {count}",
+      "trackingTitle": "Domain Rating izsekošana",
+      "trackingHelp": "Katru dienu (pēc UTC) reģistrē vienu Ahrefs Domain Rating mērījumu šim projekta domēnam. Izslēdzot šo opciju, Jūsu vēsture tiks saglabāta.",
+      "enable": "Izsekot Domain Rating katru dienu",
+      "save": "Saglabāt",
+      "saved": "Izsekošanas iestatījumi saglabāti.",
+      "saveError": "Neizdevās saglabāt izsekošanas iestatījumus. Mēģiniet vēlreiz.",
+      "lastSuccess": "Pēdējā veiksmīgā pārbaude: {date}",
+      "unknown": "Vēl nav veikta neviena pārbaude",
+      "missing": "Nav mērījuma",
+      "history": "Mērījumu vēsture",
+      "date": "Datums",
+      "rating": "Vērtējums"
+    },
+    "chartMarkers": {
+      "note": "Piezīme",
+      "deploy": "Izvietošana",
+      "content": "Saturs",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google atjauninājums",
+      "fromAnnotations": "Marķieri tiek ņemti no sadaļas „Anotācijas“.",
+      "openAnnotations": "Atvērt sadaļu „Anotācijas“",
+      "hideMarkers": "Slēpt marķierus",
+      "showMarkers": "Rādīt marķierus",
+      "legendAria": "Anotāciju marķieri",
+      "markers": "Marķieri",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, zero {# anotāciju} one {# anotācija} other {# anotācijas}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, zero {# anotāciju} one {# anotācija} other {# anotācijas}}",
+      "clusterMore": "Vēl +{count, number}",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, zero {# anotāciju} one {# anotācija} other {# anotācijas}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Saturs atjaunināts",
+      "deindexedTitle": "URL izņemts no indeksa",
+      "deployFallback": "Izvietošana",
+      "noteFallback": "Piezīme",
+      "sitemapTitle": "Sitemap: {added, plural, zero {# pievienoti} one {# pievienots} other {# pievienoti}}, {removed, plural, zero {# noņemti} one {# noņemts} other {# noņemti}}",
+      "primaryConversion": "Primārais konversijas avots mainīts no {from} uz {to}",
+      "conversionSource": {
+        "none": "nav",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Grafika izmaksu pārskats",
+      "description": "Pakalpojumu sniedzēja izmaksu novērtējums nākamajām 30 dienām.",
+      "before": "Pirms",
+      "after": "Pēc",
+      "unknown": "Nezināms",
+      "cancel": "Atcelt",
+      "confirm": "Apstiprināt",
+      "changed": "Izmaksas ir mainījušās. Pārskatiet atjaunināto novērtējumu, pirms apstiprināt.",
+      "emptyScheduleCreated": "Tukšs grafiks ir izveidots. Ja atcelsiet, tas paliks tukšs, un šie atslēgvārdi saglabās pašreizējos grafikus.",
+      "capacity": "Šīs izmaiņas pārsniedz Jūsu plāna ierobežojumu. Ja apstiprināsiet, saglabāšana tiks noraidīta, ja vien Jūsu plāns to neļauj.",
+      "capacityDetail": "{dimension}: prognozēts {projected}, ierobežojums {limit}.",
+      "reasons": {
+        "cost_increase": "Novērtētās atkārtotās izmaksas pieaug.",
+        "manual_to_scheduled": "Manuāli pārbaudītajiem atslēgvārdiem tiks ieslēgtas automātiskas pārbaudes.",
+        "provider_route_change": "Mainās pakalpojumu sniedzējs, ko izmanto pārbaudēm.",
+        "price_unknown": "Dažas pakalpojumu sniedzēju cenas nav zināmas. Galīgās izmaksas var atšķirties."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Ieplānotie atslēgvārdi",
+        "scheduleFrequencies": "Pārbaudes nedēļā",
+        "promptSchedules": "Promptu pārbaudes nedēļā"
+      },
+      "previewFailed": "Neizdevās priekšskatīt šīs izmaiņas. Mēģiniet vēlreiz."
+    }
+  }
+}

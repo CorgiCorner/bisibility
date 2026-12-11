@@ -9,6 +9,7 @@ import {
 
 const mocks = vi.hoisted(() => ({
   classifyCreatedAccount: vi.fn(),
+  onUserCreated: vi.fn(),
   publishWorkerIntent: vi.fn(),
   readConsentFromCookies: vi.fn(),
   trackServerEvent: vi.fn(),
@@ -16,6 +17,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/auth/account-classification-extension", () => ({
   classifyCreatedAccount: mocks.classifyCreatedAccount,
+}));
+
+vi.mock("./signup-extension", () => ({
+  onUserCreated: mocks.onUserCreated,
 }));
 
 vi.mock("@/lib/analytics/server", () => ({
@@ -32,6 +37,7 @@ const user = { email: "ada@example.com", id: "user_1", name: "Ada" };
 describe("signup welcome sequence", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.onUserCreated.mockResolvedValue({ channel: "organic" });
     mocks.publishWorkerIntent.mockResolvedValue({ mode: "redis", ok: true });
     mocks.readConsentFromCookies.mockResolvedValue({
       analytics: true,
@@ -106,6 +112,70 @@ describe("signup welcome sequence", () => {
   it("does not emit a signup event without a recognized analytics method", async () => {
     await handleCreatedUser({ id: "new_account" }, null);
     expect(mocks.trackServerEvent).not.toHaveBeenCalled();
+  });
+
+  it("carries first-touch acquisition categories to user_signed_up when consent is granted", async () => {
+    mocks.onUserCreated.mockResolvedValue({
+      channel: "paid",
+      firstTouch: {
+        source: "example_source",
+        medium: "example_medium",
+        campaign: "example_campaign",
+      },
+    });
+
+    await handleCreatedUser({ id: "user_paid" }, { path: "/sign-in/email-otp" });
+
+    expect(mocks.trackServerEvent).toHaveBeenCalledWith("user_signed_up", {
+      consent: { analytics: true, decidedAt: 1, replay: false, status: "decided" },
+      userId: "user_paid",
+      properties: {
+        method: "otp",
+        channel: "paid",
+        source: "example_source",
+        medium: "example_medium",
+        campaign: "example_campaign",
+      },
+    });
+  });
+
+  it("omits first-touch categories when analytics consent is refused or pending", async () => {
+    mocks.onUserCreated.mockResolvedValue({
+      channel: "paid",
+      firstTouch: {
+        source: "example_source",
+        medium: "example_medium",
+        campaign: "example_campaign",
+      },
+    });
+
+    mocks.readConsentFromCookies.mockResolvedValueOnce({
+      analytics: false,
+      decidedAt: 1,
+      replay: false,
+      status: "decided",
+    });
+    await handleCreatedUser({ id: "user_no_consent" }, { path: "/sign-in/email-otp" });
+
+    expect(mocks.trackServerEvent).toHaveBeenLastCalledWith("user_signed_up", {
+      consent: { analytics: false, decidedAt: 1, replay: false, status: "decided" },
+      userId: "user_no_consent",
+      properties: { method: "otp", channel: "paid" },
+    });
+
+    mocks.readConsentFromCookies.mockResolvedValueOnce({
+      analytics: false,
+      decidedAt: null,
+      replay: false,
+      status: "pending",
+    });
+    await handleCreatedUser({ id: "user_pending_consent" }, { path: "/sign-in/email-otp" });
+
+    expect(mocks.trackServerEvent).toHaveBeenLastCalledWith("user_signed_up", {
+      consent: { analytics: false, decidedAt: null, replay: false, status: "pending" },
+      userId: "user_pending_consent",
+      properties: { method: "otp", channel: "paid" },
+    });
   });
 
   it("derives only supported signup methods from auth request context", () => {

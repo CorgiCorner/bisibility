@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konversijas šim projektam tiek definētas vienu reizi. Katrs savienotais analītikas avots glabā savus dienas rādītājus, un primārais avots ir noklusējuma skats.",
+    "sources": {
+      "title": "Avoti",
+      "description": "Izvēlieties primāro avotu noklusējuma skatam. Tā maiņa saglabā visu avotu datus un diagrammai pievieno piezīmi.",
+      "connected": "Savienots",
+      "notConnected": "Nav savienots",
+      "connect": "Savienot",
+      "primary": "Primārais",
+      "primaryFor": "Primārais avots: {source}",
+      "last28": "Pēdējo 28 dienu laikā: {count}",
+      "lastDay": "Pēdējā diena ar datiem: {date}",
+      "noData": "Vēl nav konversiju datu",
+      "ga4Together": "GA4 uzrāda visus galvenos notikumus kopā.",
+      "plausibleOrganic": "Organiskās meklēšanas mērķu konversijas, viens konversiju skaits dienā katrai mērķlapai.",
+      "syncNow": "Sinhronizēt tagad",
+      "syncing": "Notiek sinhronizēšana...",
+      "syncError": "Avotu neizdevās sinhronizēt.",
+      "syncActivation": "Šī avota sinhronizēšanai nepieciešams maksas plāns. Aktivizējiet maksas plānu, lai to sinhronizētu. Jau importētie dati paliek pieejami.",
+      "confirmTitle": "Mainīt primāro konversiju avotu?",
+      "confirmBody": "Diagrammas izmantos {source} kā noklusējuma skatu. Esošie dati paliek, un tiek pievienota piezīme, lai lēcienam būtu pamatojums.",
+      "confirmAction": "Mainīt primāro avotu",
+      "cancel": "Atcelt",
+      "error": "Primāro avotu neizdevās saglabāt."
+    },
+    "comparison": {
+      "title": "Visu avotu salīdzinājums",
+      "description": "Ieslēgtās konversijas pēdējo 28 dienu laikā, viena kolonna katram savienotajam avotam.",
+      "goal": "Konversija",
+      "primary": "Primārais",
+      "notReported": "Nav ziņots",
+      "empty": "Pēdējo 28 dienu laikā nav ieslēgtu konversiju.",
+      "tableLabel": "Konversijas pēc avota"
+    },
+    "goals": {
+      "title": "Konversijas",
+      "description": "Pārdēvējiet konversiju šim projektam vai apturiet tās skaitīšanu. Nosaukums rīkā paliek tāds, kādu uzrāda avots.",
+      "emptyTitle": "Vēl nav konversiju",
+      "emptyDescription": "Kad savienotais avots ziņo par konversiju, tā parādās šeit.",
+      "sourceName": "Nosaukums rīkā",
+      "displayNameLabel": "Parādāmais nosaukums: {name}",
+      "enabled": "Ieslēgta",
+      "countsRevenue": "Uzskaita ieņēmumus",
+      "last28": "Pēdējās 28 dienas",
+      "error": "Konversiju neizdevās saglabāt."
+    }
+  }
+}

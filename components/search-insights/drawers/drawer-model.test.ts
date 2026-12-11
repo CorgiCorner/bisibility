@@ -1,4 +1,4 @@
-import type { AppLocale } from "@/i18n/config";
+import { type AppLocale, intlLocale } from "@/i18n/config";
 import { DRAWER_LIST_CAP, POSITION_BAND } from "@/lib/search-insights/constants";
 import messages from "@/messages/core/en/project-search-insights.json";
 import { createTranslator } from "next-intl";
@@ -28,12 +28,6 @@ import {
 } from "./drawer-story-fixtures";
 
 const counts = { band: 33, overlap: 5 };
-const intlLocales: Record<AppLocale, string> = {
-  en: "en-US",
-  "es-ES": "es-ES",
-  ja: "ja-JP",
-  pl: "pl-PL",
-};
 
 function presentation(
   copy: typeof messages.projectSearchInsights.copy = messages.projectSearchInsights.copy,
@@ -41,7 +35,7 @@ function presentation(
 ): SearchInsightsDrawerPresentation {
   return {
     formatNumber: (value, options) =>
-      new Intl.NumberFormat(intlLocales[locale], options).format(value),
+      new Intl.NumberFormat(intlLocale(locale), options).format(value),
     t: createTranslator({ locale, messages: copy }),
   };
 }

@@ -52,6 +52,8 @@ const sections = [
   },
 ] as const;
 
+const moduleNames = new Set(["Prompt Tracker", "Site Audit", "Rank Tracker", "AI Research"]);
+
 describe.each(locales)("research shell copy in $locale", ({ locale, messages }) => {
   it.each(sections)("localizes the $title header without feature catalogs", (section) => {
     const translator = createTranslator({
@@ -67,7 +69,8 @@ describe.each(locales)("research shell copy in $locale", ({ locale, messages }) 
     expect(localized.title).toBe(messages.shell.header.titles[section.key]);
     expect(localized.subtitle).toBe(messages.shell.header.subtitles[section.key]);
     if (locale !== "en") {
-      expect(localized.title).not.toBe(section.title);
+      // Module names stay in English in every locale (owner decision, 2026-12-01).
+      if (!moduleNames.has(section.title)) expect(localized.title).not.toBe(section.title);
       expect(localized.subtitle).not.toBe(section.subtitle);
     }
   });

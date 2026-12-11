@@ -1,62 +1,63 @@
 /**
- * The catalog fragment files every active locale ships. The names are identical
- * across locales, so a namespace maps to the same fragment list in each of them.
+ * The catalog fragment files every active locale ships under `messages/core/<locale>/`. The
+ * names are identical across locales, so a namespace maps to the same fragment list in each of
+ * them. The loader reads these files from disk, so the contract test checks that every active
+ * locale directory holds exactly this set.
  */
-export type CoreFragmentFile =
-  | "assistant"
-  | "resource-capacity"
-  | "project-ai-research"
-  | "project-ai-tracking"
-  | "project-site-audit"
-  | "agent-workspace"
-  | "challenge-report"
-  | "account-preferences"
-  | "account"
-  | "auth"
-  | "cloud-import"
-  | "email-preferences"
-  | "instance-admin"
-  | "invite"
-  | "onboarding"
-  | "project-alerts"
-  | "project-audit"
-  | "project-backlinks"
-  | "project-competitors"
-  | "project-cost-estimate"
-  | "project-dashboard"
-  | "project-domain-overview"
-  | "project-getting-started"
-  | "project-install"
-  | "project-integrations"
-  | "project-markets"
-  | "project-pages"
-  | "project-rank-tracker-keyword-detail"
-  | "project-rank-tracker-keyword-import"
-  | "project-rank-tracker"
-  | "project-research"
-  | "research-history"
-  | "project-runs-rank-runs"
-  | "project-runs-schedules"
-  | "project-runs"
-  | "project-search-insights"
-  | "project-settings-advanced"
-  | "project-settings-conversions"
-  | "project-settings-developers"
-  | "project-settings-experimental"
-  | "project-settings-general"
-  | "project-settings-migration"
-  | "project-settings-notifications"
-  | "project-settings-shell"
-  | "project-settings-tags"
-  | "project-settings-team"
-  | "project-settings-tracking"
-  | "project-settings-usage"
-  | "project-timeline"
-  | "project-usage-costs"
-  | "setup"
-  | "shared"
-  | "shell";
+export const coreFragmentFiles = [
+  "assistant",
+  "resource-capacity",
+  "project-ai-research",
+  "project-ai-tracking",
+  "project-site-audit",
+  "agent-workspace",
+  "challenge-report",
+  "account-preferences",
+  "account",
+  "auth",
+  "cloud-import",
+  "email-preferences",
+  "instance-admin",
+  "invite",
+  "onboarding",
+  "project-alerts",
+  "project-audit",
+  "project-backlinks",
+  "project-competitors",
+  "project-cost-estimate",
+  "project-dashboard",
+  "project-domain-overview",
+  "project-getting-started",
+  "project-install",
+  "project-integrations",
+  "project-markets",
+  "project-pages",
+  "project-rank-tracker-keyword-detail",
+  "project-rank-tracker-keyword-import",
+  "project-rank-tracker",
+  "project-research",
+  "research-history",
+  "project-runs-rank-runs",
+  "project-runs-schedules",
+  "project-runs",
+  "project-search-insights",
+  "project-settings-advanced",
+  "project-settings-conversions",
+  "project-settings-developers",
+  "project-settings-experimental",
+  "project-settings-general",
+  "project-settings-migration",
+  "project-settings-notifications",
+  "project-settings-shell",
+  "project-settings-tags",
+  "project-settings-team",
+  "project-settings-tracking",
+  "project-settings-usage",
+  "project-timeline",
+  "project-usage-costs",
+  "setup",
+  "shared",
+  "shell",
+] as const;
 
-export type CoreFragmentLoaders = Readonly<
-  Record<CoreFragmentFile, () => Promise<{ default: unknown }>>
->;
+export type CoreFragmentFile = (typeof coreFragmentFiles)[number];

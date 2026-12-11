@@ -51,7 +51,7 @@ it.each(localeValues)(
         expect(item.title).not.toBe(en.items[0]?.title);
         expect(item.body).not.toBe(en.items[0]?.body);
       }
-      if (type === "scheduled_window_summary") expect(item.title).toContain("00:00–01:00 UTC");
+      if (type === "scheduled_window_summary") expect(item.title).toMatch(/00[:.]00–01[:.]00 UTC/);
       expect(stored).toEqual(original);
     }
   },

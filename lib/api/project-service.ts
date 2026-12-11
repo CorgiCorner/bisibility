@@ -5,6 +5,7 @@ import { normalizeSchedule } from "@/lib/actions/_schedule";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id";
+import { assertEditableDemoAccountMutable } from "@/lib/demo/identity";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { ensureProjectSpendingBudget } from "@/lib/metering/project-budget-bootstrap";
 import { meteringNamespace } from "@/lib/metering/runtime";
@@ -39,6 +40,7 @@ export async function createProjectRecordInTransaction(
   data: CreateProjectData,
   ownerId: string,
 ) {
+  await assertEditableDemoAccountMutable(ownerId);
   const schedule = data.defaults ? normalizeSchedule(data.defaults) : null;
   const capacity = await prepareResourceCapacity(tx, {
     ownerId,

@@ -54,7 +54,8 @@
         "queued": "Queued",
         "run": "Run check",
         "running": "{count, plural, one {Running # sample check} other {Running # sample checks}}",
-        "viewDashboard": "View dashboard"
+        "viewDashboard": "View dashboard",
+        "skipToApp": "Skip for now - open app"
       },
       "frequency": {
         "customCron": "Custom cron",
@@ -81,7 +82,7 @@
         "completedUnavailable": "{completed, number} of {total, number} {total, plural, one {check} other {checks}} · Recorded cost unavailable",
         "completedWithOutcomes": "{completed, number} of {total, number} {total, plural, one {check} other {checks}} completed. Review the remaining result statuses.",
         "device": "{device} device",
-        "failed": "{failed, plural, one {The sample check failed. Retry it below.} other {# of {total, number} checks failed. Successful results are kept.}}",
+        "failed": "{failed, plural, =1 {The sample check failed. Retry it below.} other {# of {total, number} checks failed. Successful results are kept.}}",
         "failure": {
           "budgetExhausted": "Monthly rank-check budget reached.",
           "blocked": "This check is blocked.",
@@ -119,7 +120,11 @@
         "tracking": "Tracking",
         "trackingSummary": "{keywords, plural, one {# keyword} other {# keywords}} · {engine} · {markets} · {devices}"
       },
-      "title": "First check"
+      "title": "First check",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
     },
     "layout": {
       "copyright": "© 2026 bisibility",
@@ -165,9 +170,9 @@
           "inDraft": "In draft",
           "metric": "{value, number}",
           "metricUnavailable": "-",
-          "monthlyChecks": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo",
-          "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ < {minimum, number, ::currency/USD}/mo",
-          "monthlyChecksCost": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ {cost, number, ::currency/USD}/mo",
+          "monthlyChecks": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ < {minimum, number, ::currency/USD}/mo",
+          "monthlyChecksCost": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ {cost, number, ::currency/USD}/mo",
           "query": "Query",
           "selected": "{count, plural, one {# selected} other {# selected}}",
           "selectionCount": "+{count, plural, one {# keyword} other {# keywords}}",
@@ -187,7 +192,7 @@
         "rateLimited": "Search Console is busy. Try again shortly.",
         "reconnect": "Reconnect your Google account"
       },
-      "limit": "Add up to {maximum, number} keywords per import.",
+      "limit": "Add up to {maximum, plural, one {# keyword} other {# keywords}} per import.",
       "marketRequired": "Add at least one market to continue.",
       "ranked": {
         "added": "{count, plural, one {# keyword added} other {# keywords added}}",
@@ -227,16 +232,21 @@
         "tracked": "Already tracked",
         "unsupportedLocation": "Ranked-keyword lookup is not available for this location on DataForSEO.",
         "use": "Use {count, plural, one {# keyword} other {# keywords}}",
-        "variants": "+{count, number} variants",
+        "variants": "+{count, plural, one {# variant} other {# variants}}",
         "volume": "Volume"
       },
       "placeholder": "One keyword per line",
       "saveError": "Keywords could not be saved. Try again.",
       "summary": "{keywords, plural, one {# unique keyword} other {# unique keywords}}{duplicates, plural, =0 {} one { · # duplicate line ignored} other { · # duplicate lines ignored}}",
-      "tooLong": "{count, plural, one {# line exceeds} other {# lines exceed}} the {maximum, number}-character keyword limit.",
+      "tooLong": "{count, plural, one {# line exceeds} other {# lines exceed}} the {maximum, plural, one {#-character} other {#-character}} keyword limit.",
       "skip": "Skip adding keywords and open first check",
       "skipLabel": "Skip for now",
-      "title": "Keywords"
+      "title": "Keywords",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
     },
     "logout": "Log out",
     "navigation": {
@@ -279,7 +289,7 @@
       "errors": {
         "createProjectFirst": "Create the project before adding markets."
       },
-      "maximum": "Maximum {count, number} markets selected.",
+      "maximum": "Maximum {count, plural, one {# market} other {# markets}} selected.",
       "remove": "Remove {market} / {language}",
       "title": "Markets"
     },
@@ -294,7 +304,8 @@
       "restoreProject": "Restore project",
       "restoreProjectTooltip": "Import a project package from another bisibility instance. We'll create one local project and restore its data. Provider credentials and API keys are not included.",
       "sampleProject": "Load sample project",
-      "sampleHelp": "Loads a temporary sample project and skips the rest of setup."
+      "sampleHelp": "Loads a temporary sample project and skips the rest of setup.",
+      "moreOptions": "More"
     },
     "provider": {
       "cards": {
@@ -348,7 +359,7 @@
       },
       "errors": {
         "costPrecision": "Use up to 4 decimals.",
-        "credentialTooLong": "Credentials must be {maximum, number} characters or fewer.",
+        "credentialTooLong": "Credentials must be {maximum, plural, one {# character} other {# characters}} or fewer.",
         "loginRequired": "Enter your API login.",
         "save": "The provider connection could not be saved. Try again.",
         "saveBeforeContinue": "Save a provider before continuing.",
@@ -436,6 +447,14 @@
       "website": {
         "description": "Name and domain",
         "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Verify domain",
+        "description": "Optional - unlock your free check"
       }
     },
     "stepper": {
@@ -458,7 +477,9 @@
       "devices": "Devices",
       "frequency": "Frequency",
       "moreChecks": "More locations or devices create more provider checks.",
-      "title": "Tracking defaults"
+      "title": "Tracking defaults",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
     },
     "website": {
       "checking": "Checking website...",
@@ -478,7 +499,32 @@
       "saving": "Saving project...",
       "trackingStarted": "Tracking {domain} since {date}",
       "trackingStartedDescription": "This website has rank checks. To track a different website, create a new project.",
-      "title": "Website"
+      "title": "Website",
+      "freeCheckHint": "Confirm domain ownership in the next step to unlock 1 free check for up to 25 keywords ($0)."
+    },
+    "verifyDomain": {
+      "title": "Verify domain ownership",
+      "optionalBadge": "Optional",
+      "description": "Confirm you own this website to unlock 1 free rank check for up to 25 keywords ($0, page 1). You can also verify later in Project settings.",
+      "verifiedBanner": "Domain verified - your free check for up to 25 keywords ($0) is unlocked. Continue to add keywords.",
+      "gscTitle": "Fastest: Google Search Console",
+      "gscDescription": "1-click verification when your Google account already owns this property, plus top-query suggestions in the next step.",
+      "dnsTitle": "Or verify with a DNS TXT record",
+      "dnsDescription": "Add one TXT record at your DNS host and check verification right here.",
+      "haveOwnKey": "Have your own SERP API key?",
+      "connectOwnKey": "Connect API key",
+      "skipForNow": "Skip for now",
+      "backToVerifyPrompt": "Prefer your free check for up to 25 keywords ($0) first?",
+      "backToVerify": "Verify domain instead",
+      "freeCheckBadge": "1 free check · up to 25 keywords · $0",
+      "gscBadge": "Fastest",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Create a project",
+      "description": "Enter your website URL — you can configure everything else later inside the app.",
+      "submit": "Create project",
+      "freeCheckNote": "After creating your project, verify your domain in Getting started to unlock 1 free check for up to 25 keywords ($0)."
     }
   }
 }

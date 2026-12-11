@@ -1,19 +1,35 @@
 import { APP_REQUEST_ORIGIN } from "@/lib/provider-usage/surface";
 import { beforeEach, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ fetch: vi.fn(), redis: new Map<string, string>() }));
+const mocks = vi.hoisted(() => ({
+  fetch: vi.fn(),
+  cache: new Map<string, { value: unknown; storedAt: Date; expiresAt: Date }>(),
+  upsert: vi.fn(),
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/redis/redis", () => ({
-  redisConfigured: () => true,
-  getRedisClient: async () => ({
-    get: async (key: string) => mocks.redis.get(key) ?? null,
-    set: async (key: string, value: string) => {
-      mocks.redis.set(key, value);
-      return "OK";
+  redisConfigured: () => false,
+  getRedisClient: async () => null,
+}));
+vi.mock("@/lib/db/prisma", () => ({
+  prisma: {
+    providerLookupCache: {
+      findUnique: async ({ where: { key: lookupKey } }: { where: { key: string } }) =>
+        mocks.cache.get(lookupKey) ?? null,
+      upsert: async (args: {
+        where: { key: string };
+        create: { value: unknown; storedAt: Date; expiresAt: Date };
+      }) => {
+        mocks.upsert(args);
+        mocks.cache.set(args.where.key, {
+          value: args.create.value,
+          storedAt: args.create.storedAt,
+          expiresAt: args.create.expiresAt,
+        });
+        return args.create;
+      },
     },
-    ttl: async () => 3600,
-    eval: async () => 1,
-  }),
+  },
 }));
 vi.mock("./context", () => ({
   requireDomainOverviewSource: async () => ({
@@ -47,21 +63,26 @@ const load = () =>
     { target: "example.com", locationCode: 2840, languageCode: "en" },
   );
 beforeEach(() => {
-  mocks.redis.clear();
+  mocks.cache.clear();
   vi.clearAllMocks();
   mocks.fetch.mockResolvedValue({ costCents: 1, rows: [] });
 });
 it("loads history once and stamps fresh raw module values without an envelope", async () => {
   expect(await load()).toMatchObject({ ok: true, cached: false });
-  const saved = JSON.parse(mocks.redis.get(key) ?? "null");
+  const saved = mocks.cache.get(key)?.value ?? null;
   expect(saved).toEqual({ costCents: 1, data: [], fetchedAt: expect.any(String) });
   expect(await load()).toMatchObject({ ok: true, cached: true, data: [], costCents: 0 });
   expect(mocks.fetch).toHaveBeenCalledOnce();
 });
 it("reuses legacy timestamp-less history without another paid call or rewriting its expiry", async () => {
-  const raw = JSON.stringify({ costCents: 1, data: [] });
-  mocks.redis.set(key, raw);
+  const value = { costCents: 1, data: [] };
+  mocks.cache.set(key, {
+    value,
+    storedAt: new Date(),
+    expiresAt: new Date(Date.now() + 3_600_000),
+  });
   expect(await load()).toEqual({ ok: true, cached: true, data: [], costCents: 0, fetchedAt: null });
   expect(mocks.fetch).not.toHaveBeenCalled();
-  expect(mocks.redis.get(key)).toBe(raw);
+  expect(mocks.upsert).not.toHaveBeenCalled();
+  expect(mocks.cache.get(key)?.value).toBe(value);
 });

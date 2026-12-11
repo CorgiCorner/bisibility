@@ -6,6 +6,12 @@ type WalkthroughStepId = Exclude<SetupStepId, "confirm_competitors">;
 export function walkthroughMessageKey(
   id: WalkthroughStepId,
   state: SetupStepState,
-): `walkthrough.${WalkthroughStepId}.active` | `walkthrough.${WalkthroughStepId}.done` {
+):
+  | `walkthrough.${WalkthroughStepId}.active`
+  | `walkthrough.${WalkthroughStepId}.done`
+  | "walkthrough.first_check.ready" {
+  if (id === "first_check" && state.family === "ready") {
+    return "walkthrough.first_check.ready";
+  }
   return `walkthrough.${id}.${state.family === "done" ? "done" : "active"}`;
 }

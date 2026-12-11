@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Handlinger",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Legg til søkeord",
+        "exportKeywords": "Rank Tracker: Eksporter søkeord",
+        "importCsv": "Rank Tracker: Importer CSV",
+        "signOut": "Logg ut",
+        "toggleTheme": "Bytt tema",
+        "newProject": "New project"
+      },
+      "close": "lukk",
+      "closeAriaLabel": "Lukk kommandopalett",
+      "dialogAriaLabel": "Kommandopalett",
+      "groups": {
+        "keywords": "Søkeord",
+        "markets": "Markeder",
+        "navigate": "Navigasjon",
+        "onThisPage": "På denne siden",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Konto",
+        "downloadFile": "Last ned fil",
+        "goTo": "Gå til",
+        "keyword": "Søkeord",
+        "market": "Marked",
+        "newKeyword": "Nytt søkeord",
+        "theme": "Tema",
+        "uploadFile": "Last opp fil",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} i {market}",
+      "navigation": {
+        "docs": "Dokumentasjon og selvhosting"
+      },
+      "noMatches": "Ingen treff",
+      "open": "åpne",
+      "placeholder": "Søk i søkeord, visninger og handlinger…",
+      "search": "Søk",
+      "searchTooltip": "Søk ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Skjul sidepanelet",
+      "expandSidebar": "Utvid sidepanelet",
+      "badges": {
+        "experimental": "Eksperimentell",
+        "new": "ny"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Spor rangeringer og analyser søkeord, nettsteder, backlinker og nettstedshelse."
+        },
+        "ai": {
+          "label": "AI-synlighet",
+          "tag": "AI",
+          "tooltip": "Spor merkevaresynlighet i AI-svar."
+        },
+        "reports": {
+          "label": "Data og rapporter",
+          "tag": "DATA",
+          "tooltip": "Se gjennom tilkoblede søkedata og lagrede rapporter."
+        },
+        "project": {
+          "label": "Prosjekt",
+          "tag": "PROSJEKT",
+          "tooltip": "Prosjektkonfigurasjon og delte operasjoner."
+        }
+      },
+      "items": {
+        "alerts": "Varsler",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurrenter",
+        "dashboard": "Dashbord",
+        "domainOverview": "Domain Overview",
+        "install": "Installasjon",
+        "integrations": "Leverandører",
+        "keywordResearch": "Søkeordanalyse",
+        "markets": "Markeder",
+        "rankTracker": "Rank Tracker",
+        "runs": "Kjøringer",
+        "schedules": "Tidsplaner",
+        "usage": "Forbruk",
+        "pages": "Sider",
+        "searchConsole": "Search Console",
+        "annotations": "Merknader",
+        "settings": "Innstillinger",
+        "aiVisibility": "Merkevaresynlighet",
+        "promptResearch": "Prompt-analyse",
+        "promptExplorer": "Modell-laboratorium",
+        "siteAudit": "Site Audit",
+        "projectContext": "Prosjektkontekst",
+        "agentReports": "Rapporter",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-laboratorium"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai-søk",
+          "promptTracker": "prompt-sporer",
+          "promptResearch": "prompt-analyse",
+          "brandVisibility": "merkevaresynlighet"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt-laboratorium",
+          "compareModels": "sammenlign modeller",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agentrapporter"
+        }
+      },
+      "menu": "Meny"
+    },
+    "notifications": {
+      "empty": "Ingen varslinger",
+      "markAllRead": "Merk alle som lest",
+      "markReadError": "Kunne ikke merke varslingene som lest. Prøv igjen.",
+      "title": "Varslinger",
+      "incident": {
+        "title": "Gjennomgang av leverandørbevis",
+        "resolved": "Gjennomgangen av datagrunnlag fra leverandøren er fullført.",
+        "noRepeat": "Disse sjekkene ble ikke kjørt på nytt automatisk.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# resultat under vurdering} other {# resultater under vurdering}}",
+        "resultRecoveredCount": "{count, plural, one {# gjenopprettet resultat} other {# gjenopprettede resultater}}",
+        "resultPartialCount": "{count, plural, one {# delvis resultat} other {# delvise resultater}}",
+        "resultProviderErrorCount": "{count, plural, one {# leverandørfeil} other {# leverandørfeil}}",
+        "resultMissingCount": "{count, plural, one {# manglende resultat} other {# manglende resultater}}",
+        "costMeasuredCount": "{count, plural, one {kostnad målt for # sjekk} other {kostnad målt for # sjekker}}",
+        "costUnknownCount": "{count, plural, one {ukjent kostnad for # sjekk} other {ukjent kostnad for # sjekker}}",
+        "costUnderReviewCount": "{count, plural, one {kostnad under vurdering for # sjekk} other {kostnad under vurdering for # sjekker}}",
+        "costConflictCount": "{count, plural, one {kostnadskonflikt for # sjekk} other {kostnadskonflikter for # sjekker}}"
+      },
+      "summary": {
+        "manualTitle": "Sammendrag av manuell sjekk",
+        "scheduledTitle": "Planlagte sjekker: {window} UTC",
+        "down": "{count, plural, one {# ned} other {# ned}}",
+        "up": "{count, plural, one {# opp} other {# opp}}",
+        "failed": "{count, plural, one {# feilet} other {# feilet}}",
+        "under_review": "{count, plural, one {# under vurdering} other {# under vurdering}}",
+        "unchanged": "{count, plural, one {# uendret} other {# uendrede}}",
+        "new": "{count, plural, one {# ny} other {# nye}}",
+        "linkedIncidents": "{count, plural, one {# knyttet hendelse} other {# knyttede hendelser}}",
+        "clientScheduledTitle": "Planlagte sjekker: {window} ({timeZone})",
+        "viewRuns": "Vis kjøringer",
+        "viewIncident": "Vis hendelse"
+      },
+      "openIncidents": "Åpne hendelser",
+      "allNotifications": "Alle varslinger",
+      "filterError": "Kunne ikke laste åpne hendelser.",
+      "allTab": "Alle",
+      "incidentsTab": "Hendelser",
+      "accountBlock": {
+        "title": "{provider}-tilkobling på pause",
+        "body": "Sjekk leverandørkontoen under «Leverandører». Tidsplanen din er lagret.",
+        "resolvedTitle": "{provider}-konto bekreftet",
+        "resolvedBody": "Fremtidige sjekker kan bruke denne tilkoblingen, med forbehold om eventuell gjenværende regnskapsmessig sperre. Uteblitte sjekker blir ikke kjørt på nytt automatisk.",
+        "billing": "Sjekk betaling eller ledig kapasitet på leverandørkontoen under «Leverandører».",
+        "credentials": "Be en prosjekteier om å oppdatere tilgangsopplysningene for leverandøren under «Leverandører».",
+        "restricted": "Sjekk tillatelsene på leverandørkontoen under «Leverandører»."
+      }
+    },
+    "operations": {
+      "actionError": "Kunne ikke oppdatere denne operasjonen. Oppdater og prøv igjen.",
+      "activity": "Aktivitet",
+      "closeActivity": "Lukk aktivitet",
+      "gsc": {
+        "states": {
+          "completed": "Fullført",
+          "delayed": "Forsinket",
+          "failed": "Mislykket",
+          "importing": "Importerer",
+          "paused": "På pause",
+          "queued": "I kø",
+          "reconnectRequired": "Krever ny tilkobling",
+          "statusUnavailable": "Status utilgjengelig",
+          "waitingForData": "Venter på data",
+          "waitingForGoogle": "Venter på Google"
+        },
+        "title": "Search Console-import"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Rapportert leverandørkostnad denne måneden (UTC): {spent}. Månedlig budsjettgrense for prosjektet: {cap}. Se gjennom forbruket for gjeldende grenser og eventuelt uavklart regnskap.",
+          "budgetWithoutAmounts": "Forbruket må gjennomgås. Sjekk budsjett og uavklart regnskap før du prøver igjen.",
+          "keywordArchived": "Dette søkeordet ble arkivert før sjekken startet, så det ble stoppet før det kostet noe.",
+          "marketInactive": "Markedet for dette søkeordet er på pause, så sjekken ble stoppet før den kostet noe.",
+          "noProvider": "Se gjennom den valgte datakilden under «Leverandører» for å starte denne kjøringen.",
+          "providerUnavailable": "Leverandøren kan ikke nås akkurat nå. Kjøringen starter av seg selv når leverandøren er tilkoblet igjen.",
+          "waiting": "Denne kjøringen venter på å starte. Den fortsetter automatisk når den kan.",
+          "workerCloud": "Bakgrunnsprosessen kan ikke nås akkurat nå. Kjøringen starter av seg selv når den er tilkoblet igjen.",
+          "workerSelfHost": "Bakgrunnsprosessen kjører ikke. Start den på nytt, så starter kjøringen av seg selv."
+        },
+        "keywordCount": "{count, plural, one {# søkeord} other {# søkeord}}",
+        "scope": "{keywords} etter {selection}",
+        "selectionKinds": {
+          "all": "alle sporede søkeord",
+          "filter": "filter",
+          "legacy_schedule": "tidsplan",
+          "rerun": "utvalg for ny kjøring",
+          "retry_failed": "mislykkede mål",
+          "scheduled_due": "oppføringer i tidsplanen som står for tur",
+          "selected": "valgte søkeord",
+          "single": "ett søkeord"
+        },
+        "targetUnit": "{count, plural, one {mål} other {mål}}",
+        "titles": {
+          "api": "API-kjøring",
+          "manual": "Manuell kjøring",
+          "retry": "Nytt kjøreforsøk",
+          "scheduled": "Planlagt kjøring"
+        }
+      },
+      "emptyDescription": "Ingen posisjonssjekk eller import pågår. Fullførte posisjonssjekker beholdes i Kjøringer, importer i Search Console.",
+      "emptyTitle": "Ingenting kjører",
+      "pillAria": "{count, plural, =0 {Ingen operasjoner} one {# operasjon {state}, åpne aktiviteten} other {# operasjoner {state}, åpne aktiviteten}}",
+      "pillTitle": "{count, plural, =0 {Ingen operasjoner} one {# operasjon {state}} other {# operasjoner {state}}}",
+      "runs": "Kjøringer",
+      "stale": "Sanntidsoppdateringer er utilgjengelige. Viser de sist kjente operasjonene.",
+      "states": {
+        "blocked": "blokkert",
+        "failed": "feilet",
+        "running": "kjører",
+        "waiting": "venter"
+      },
+      "viewAll": "Vis alle kjøringer",
+      "recent": {
+        "title": "Nylige kjøringer",
+        "pill": "nylig",
+        "dismiss": "Lukk",
+        "counts": "{completed, plural, one {# fullført} other {# fullførte}} · {up, plural, one {# opp} other {# opp}} · {down, plural, one {# ned} other {# ned}} · {failed, plural, one {# feilet} other {# feilet}}",
+        "underReview": "{count, number} under vurdering",
+        "incident": "Vis hendelse",
+        "outcomes": {
+          "succeeded": "Fullført",
+          "partial": "Delvis fullført",
+          "failed": "Mislykket",
+          "deferred": "Utsatt",
+          "unconfirmed": "Ubekreftet"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Prøve",
+      "trialDaysShort": "{days, plural, one {Prøve · # dag} other {Prøve · # dager}}",
+      "trialDays": "{days, plural, one {Prøve · # dag igjen} other {Prøve · # dager igjen}}",
+      "free": "Free",
+      "freeTitle": "Free-plan. Oppsettet ditt er lagret, og ingen sjekker kjører. Aktiver en betalt plan for å kjøre dem."
+    },
+    "userMenu": {
+      "accountMenu": "Kontomeny",
+      "accountSettings": "Kontoinnstillinger",
+      "discord": "Discord",
+      "docs": "Dokumentasjon og selvhosting",
+      "feedback": "Send tilbakemelding",
+      "homepage": "Hjemmeside",
+      "github": "GitHub",
+      "roleInProject": "{role} i {project}",
+      "roles": {
+        "admin": "Administrator",
+        "auditor": "Revisor",
+        "member": "Medlem",
+        "owner": "Eier",
+        "viewer": "Leser"
+      },
+      "signOut": "Logg ut",
+      "signOutError": "Kunne ikke logge ut. Prøv igjen.",
+      "fallbackName": "Kontoen din",
+      "opensInNewTab": "{label} (åpnes i en ny fane)",
+      "activity": "Aktivitet og merker"
+    },
+    "market": {
+      "add": "Legg til marked",
+      "all": "Alle aktive markeder",
+      "count": "{count, plural, =0 {tom} one {# søkeord} other {# søkeord}}",
+      "dialog": "Bytt marked",
+      "empty": "Legg til det første markedet for å velge hvor og på hvilket språk du vil spore søkeord.",
+      "find": "Finn marked",
+      "findPlaceholder": "Finn marked…",
+      "list": "Markeder",
+      "noMatches": "Ingen markeder samsvarer med det.",
+      "noMarkets": "Ingen markeder",
+      "paused": "På pause"
+    },
+    "header": {
+      "toolbar": "Kontroller i toppfeltet",
+      "changeContext": "Bytt kontekst",
+      "copyRunId": "Kopier kjørings-ID",
+      "gettingStartedProgress": "Kom i gang, {settled} av {total, plural, one {# steg} other {# steg}} fullført",
+      "noMarkets": "Ingen markeder",
+      "subtitles": {
+        "account": "Administrer bisibility-brukeren din, atskilt fra prosjektinnstillingene.",
+        "alerts": "Få varsel når rangeringene endres.",
+        "audit": "Se gjennom prosjektendringer og sikkerhetshendelser.",
+        "backlinks": "Se hvem som lenker til et nettsted, hva som er endret, og kostnaden før hver kjøring.",
+        "competitors": "Sammenlign konkurrenter på søkeordene du sporer.",
+        "docs": "Installer, konfigurer og selvhost bisibility.",
+        "domainOverview": "Analyser estimert organisk synlighet for et hvilket som helst domene.",
+        "gettingStartedComplete": "Ferdig. Alt nedenfor er valgfritt.",
+        "gettingStartedIncomplete": "Fire steg til de første posisjonene dine.",
+        "integrations": "Koble til dataleverandører og analysekilder.",
+        "install": "La AI-agenten, editoren eller skriptene dine bruke de samme dataene som du ser her.",
+        "importFromAnotherInstance": "Flytt data til dette prosjektet med et engangstoken for migrering.",
+        "instanceAdministration": "Vekst, forbruk og kontoadministrasjon.",
+        "instanceAdministrationAudit": "Aktivitet og utfall for instansadministratorer.",
+        "instanceAdministrationOverview": "Tilstand for bakgrunnsprosessen og diagnostikk for operatører.",
+        "keywordResearch": "Finn fraser som er verdt å spore, med kostnaden synlig før hvert oppslag.",
+        "markets": "Administrer steder, standardinnstillinger for søkeord og markedets livsløp.",
+        "preferences": "Tema og personlige standardinnstillinger.",
+        "runs": "Posisjonssjekker, Prompt Tracker og Search Console-importer for dette prosjektet.",
+        "pages": "Kjente URL-er i prosjektet, én rad hver.",
+        "searchConsole": "Det Google rapporterte, det som ble holdt tilbake, og det du beholder.",
+        "security": "Passord, økter og kontobeskyttelse.",
+        "timeline": "Notatene dine samt Google-oppdateringer, utrullinger, innhold og sitemap-endringer.",
+        "annotations": "Notatene dine samt Google-oppdateringer, utrullinger, innhold og sitemap-endringer.",
+        "aiVisibility": "Merkevareomtaler og siteringer fra tilgjengelige leverandørobservasjoner.",
+        "promptResearch": "Finn spørsmål i datasettet som folk stiller AI om markedet ditt, og nettstedene svarene siterer.",
+        "promptExplorer": "Ett spørsmål, flere modeller. Sammenlign hvem de navngir, og hvilke sider de siterer.",
+        "siteAudit": "Gjennomsøk prosjektnettstedet og undersøk problemer per URL.",
+        "projectContext": "Virksomhet, målgruppe, produkter og mål for agentene dine.",
+        "agentReports": "Lagrede analyser delt med medlemmene i dette prosjektet.",
+        "aiTracking": "Overvåk AI-svar, merkevareomtaler og siterte kilder over tid."
+      },
+      "titles": {
+        "account": "Kontoinnstillinger",
+        "alerts": "Varsler",
+        "audit": "Revisjonslogg",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurrenter",
+        "dashboard": "Dashbord",
+        "docs": "Dokumentasjon",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Kom i gang",
+        "integrations": "Leverandører",
+        "install": "Installasjon",
+        "importFromAnotherInstance": "Importer fra en annen instans",
+        "instanceAdministration": "Instansadministrasjon",
+        "keywordDetails": "Søkeorddetaljer",
+        "keywordResearch": "Søkeordanalyse",
+        "markets": "Markeder",
+        "overview": "Oversikt",
+        "preferences": "Preferanser",
+        "rankTracker": "Rank Tracker",
+        "run": "Kjøring",
+        "runs": "Kjøringer",
+        "schedules": "Tidsplaner",
+        "usage": "Forbruk",
+        "pages": "Sider",
+        "searchConsole": "Search Console",
+        "security": "Sikkerhet",
+        "settings": "Innstillinger",
+        "timeline": "Merknader",
+        "annotations": "Merknader",
+        "aiVisibility": "Merkevaresynlighet",
+        "promptResearch": "Prompt-analyse",
+        "promptExplorer": "Modell-laboratorium",
+        "siteAudit": "Site Audit",
+        "projectContext": "Prosjektkontekst",
+        "agentReports": "Rapporter",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-laboratorium"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instansadmin",
+        "manualMode": "Instansadmin · Manuell modus",
+        "schemaDrift": "Instansadmin · Skjemaavvik",
+        "workerDifferentQueues": "Instansadmin · Bakgrunnsprosess på andre køer",
+        "workerDown": "Instansadmin · Bakgrunnsprosess nede",
+        "workerStatusUnknown": "Instansadmin · Status for bakgrunnsprosess ukjent"
+      },
+      "privacyChoices": "Personvernvalg"
+    },
+    "workspace": {
+      "create": "Opprett prosjekt",
+      "createDescription": "Samarbeid med andre i et nytt prosjekt",
+      "empty": "Prosjekter du oppretter og blir med i, vises her for raskt bytte av kontekst.",
+      "find": "Finn prosjekt",
+      "findPlaceholder": "Finn prosjekt…",
+      "newProject": "Nytt prosjekt",
+      "noData": "{count, number} i kø - ingen data",
+      "project": "Prosjekt",
+      "projects": "Prosjekter",
+      "sample": "Eksempel",
+      "switch": "Bytt prosjekt",
+      "keywordCount": "{count, plural, =0 {# søkeord} one {# søkeord} other {# søkeord}}",
+      "defaultProject": {
+        "error": "Kunne ikke oppdatere standardprosjektet ditt. Prøv igjen.",
+        "isDefault": "Standardprosjekt",
+        "isDefaultDescription": "Velg for å slutte å åpne dette prosjektet først.",
+        "label": "Standardprosjekt: {name}",
+        "makeDefault": "Gjør til standardprosjekt",
+        "makeDefaultDescription": "Åpnes først når du logger inn."
+      },
+      "limitReached": "{limit, plural, one {Grense på # prosjekt nådd} other {Grense på # prosjekter nådd}}",
+      "limitHelp": "Kontoen din kan eie opptil {limit, plural, one {# prosjekt} other {# prosjekter}}. Klikk for å kontakte brukerstøtte og heve grensen, eller slett et prosjekt du ikke lenger trenger.",
+      "limitSupportMessage": "Hei, jeg vil gjerne heve prosjektgrensen min. Kontoen min kan eie opptil {limit, plural, one {# prosjekt} other {# prosjekter}}.",
+      "allProjects": "Alle prosjekter"
+    },
+    "writeMode": {
+      "migrationSettings": "Migreringsinnstillinger",
+      "reasons": {
+        "migrated": "Prosjekt migrert og deaktivert",
+        "migrationHold": "Skrivebeskyttet under migreringssperre"
+      },
+      "migrated": {
+        "detail": "Dette prosjektet er flyttet til en annen bisibility-instans. Skriving og posisjonssjekker forblir slått av til du aktiverer prosjektet igjen i innstillingene.",
+        "title": "Prosjektet er migrert - deaktivert på denne instansen."
+      },
+      "migrationHold": {
+        "detail": "Lesing fungerer fortsatt. Skriving, importer, leverandørendringer og start av posisjonssjekker er satt på pause. Avbryt migreringen i innstillingene for å gjenoppta skriving. Avansert viser når sperren er klar for automatisk oppheving. Bakgrunnsprosessen som kjører hver time, opphever den kort tid etterpå.",
+        "title": "Prosjektet er skrivebeskyttet - migrering pågår."
+      }
+    },
+    "demo": {
+      "createAccount": "Opprett kontoen din",
+      "editableOwner": {
+        "message": "Endringer du gjør her, er synlige for demobesøkende.",
+        "title": "Demoarbeidsområde."
+      },
+      "editableViewer": {
+        "message": "Bla gjennom lagrede data i skrivebeskyttet modus. Endringer og nye sjekker er deaktivert."
+      },
+      "legacy": {
+        "message": "Utforsk lagrede rangeringer. Endringer og nye sjekker er deaktivert."
+      },
+      "readOnlyTitle": "Skrivebeskyttet demo.",
+      "snapshot": "Øyeblikksbilde: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Avbryt",
+      "duration": "Vanligvis under ett minutt",
+      "errors": {
+        "keywordLimit": "Denne pakken kan inneholde opptil {limit, plural, one {# søkeord} other {# søkeord}}.",
+        "rankCheckLimit": "Denne pakken kan inneholde opptil {limit, plural, one {# posisjonssjekk} other {# posisjonssjekker}} per søkeord.",
+        "unsupportedHistory": "Denne pakken inneholder historikk som ikke kan eksporteres."
+      },
+      "exportError": "Eksport av importpakke for instansen mislyktes.",
+      "exporting": "Eksporterer…",
+      "exportPackage": "Eksporter pakke",
+      "included": "Inkludert",
+      "lastExport": {
+        "days": "Siste eksport for {count, number} d siden",
+        "hours": "Siste eksport for {count, number} t siden",
+        "justNow": "Siste eksport akkurat nå",
+        "minutes": "Siste eksport for {count, number} min siden",
+        "never": "Aldri eksportert",
+        "yesterday": "Siste eksport i går"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Terskler, mål og leveringskanaler",
+          "label": "Varselregler"
+        },
+        "competitors": {
+          "description": "Sporede domener og etikettene deres",
+          "label": "Konkurrenter"
+        },
+        "keywords": {
+          "description": "Navn, tagger og mål-URL-er",
+          "label": "Søkeord og tagger"
+        },
+        "notification_preferences": {
+          "description": "Varslingsvalg for prosjektet",
+          "label": "Varslingspreferanser"
+        },
+        "projects": {
+          "description": "Navn, domene og importmetadata",
+          "label": "Prosjektdetaljer"
+        },
+        "rank_checks": {
+          "description": "Alle lagrede posisjoner og rangerings-URL-er",
+          "label": "Posisjonshistorikk"
+        },
+        "saved_views": {
+          "description": "Navn og filteroppsett for prosjektet",
+          "label": "Lagrede visninger"
+        }
+      },
+      "subtitle": "En full kopi av {projectName} som du kan gjenopprette ved selvhosting",
+      "success": "Pakken er eksportert og lastet ned.",
+      "title": "Eksporter prosjektdata"
+    },
+    "announcements": {
+      "learnMore": "Les mer"
+    },
+    "realtime": {
+      "live": "Direkte",
+      "reconnecting": "Kobler til på nytt",
+      "connecting": "Kobler til"
+    },
+    "activation": {
+      "action": "Aktiver en plan"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Frosset"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Prosjekthandlinger",
+        "runCheck": "Kjør sjekk…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Dette prosjektet er frosset. <verify>Bekreft eierskap til nettstedet ditt</verify> for å aktivere det.",
+      "quickCheck": {
+        "title": "Kjør sjekk",
+        "description": "Velg hva du vil sjekke for dette prosjektet.",
+        "rankCheckTitle": "Rangeringssjekk",
+        "rankCheckDescription": "{count, plural, one {Sjekk # sporet søkeord og se kostnaden før start.} other {Sjekk alle # sporede søkeord og se kostnaden før start.}}",
+        "rankCheckEmpty": "Ingen sporede søkeord ennå. Åpne Rank Tracker for å legge til søkeord.",
+        "siteAuditTitle": "Nettstedrevisjon",
+        "siteAuditDescription": "Gjennomgå sider for teknisk helse og SEO-feil.",
+        "domainOverviewTitle": "Domeneoversikt",
+        "domainOverviewDescription": "Se organisk trafikk, rangerende søkeord og domenehistorikk.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Vurder Domain Rating, henvisende domener og lenkeprofil.",
+        "allKeywordsTitle": "Sjekk alle søkeord ({count})",
+        "sampleProjectNotice": "Eksempelprosjekter kjører ikke ekte kontroller. Velg eller opprett ditt eget prosjekt for å kjøre live-kontroller.",
+        "paymentUnavailableError": "Priser er ikke tilgjengelige for dette prosjektets leverandørtilkobling akkurat nå. Sjekk Leverandører eller prøv igjen.",
+        "activationRequiredError": "Bekreft domenet ditt eller aktiver planen din før du kjører live-kontroller.",
+        "subscriptionRequiredError": "Et betalt abonnement kreves for å kjøre denne kontrollen.",
+        "contextLoadError": "Kunne ikke laste inn oppstartsinnstillinger. Prøv igjen."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

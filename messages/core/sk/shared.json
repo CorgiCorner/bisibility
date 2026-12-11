@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Kontrola nákladov",
+      "description": "Skontroluj cenu, kým začneš.",
+      "confirm": "Spustiť",
+      "cancel": "Zrušiť",
+      "payer": "Platba cez",
+      "byok": "Tvoj účet u poskytovateľa",
+      "platform": "Kredity",
+      "wallet": "K dispozícii: {amount}",
+      "freeUntil": "Z cache zadarmo do {date}",
+      "cacheWindow": "Výsledok môžeš počas {duration} znova otvoriť zadarmo.",
+      "changeCache": "Zmeniť",
+      "refreshEstimate": "Obnoviť odhad",
+      "addCredits": "Pridať kredity",
+      "loading": "Kontroluje sa cena…",
+      "unavailable": "Platobné údaje nie sú k dispozícii",
+      "expired": "Platnosť tejto ceny vypršala. Obnov ju a skontroluj aktuálne náklady.",
+      "blocked": "Táto možnosť nie je k dispozícii. Vyber inú, alebo skontroluj svoj účet.",
+      "pending": "Čakajúca platba",
+      "unknown": "Nepotvrdená platba",
+      "byokRoute": "Na tvojom kľúči {provider}",
+      "maximum": "Maximum: {amount}",
+      "total": "Spolu",
+      "originalCharge": "Pôvodné vyhľadanie:",
+      "reviewPrice": "Skontrolovať cenu",
+      "insufficientCredits": "Nedostatok kreditov.",
+      "refreshPrice": "Obnoviť cenu",
+      "forecast": "Prognóza",
+      "forecastRisk": "Skutočné náklady poskytovateľa môžu túto prognózu prekročiť.",
+      "estimateSettlement": "Suma je odhad. Konečná platba sa uzavrie po odpovedi poskytovateľa, môže byť vyššia alebo nižšia a zobrazí sa s oneskorením.",
+      "requestUnconfirmed": "Skontroluj predchádzajúcu požiadavku, kým začneš znova."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Prijať všetko",
+        "rejectAll": "Odmietnuť všetko",
+        "save": "Uložiť",
+        "settings": "Nastavenia"
+      },
+      "banner": {
+        "ariaLabel": "Súhlas s analytikou",
+        "body": "Počítame návštevy a akcie v produkte, napríklad registrácie a kroky nastavenia, bez cookies, bez trvalého profilu a bez prepojenia s tvojím účtom. Voliteľné analytické cookies a anonymizované záznamy nám pomáhajú zlepšovať bisibility.",
+        "saveError": "Tvoju voľbu sa nepodarilo uložiť. Vypnuté voľby zostávajú vypnuté. Skús to znova.",
+        "update": "Anonymizované záznamy môžu obsahovať obrazovky aplikácie. Skontroluj svoju voľbu. Analytika zostáva nezmenená."
+      },
+      "modal": {
+        "alwaysOn": "Vždy zapnuté",
+        "essential": {
+          "body": "Potrebné na prihlásenie, zabezpečenie a tvoje uložené nastavenia.",
+          "title": "Nevyhnutné"
+        },
+        "footer": "Prijaté voľby sa uložia na 6 mesiacov; odmietnutie oboch sa uloží na 7 dní. Voľbu môžeš kedykoľvek zmeniť cez „Možnosti súkromia“ v pätičke.",
+        "intro": "Analytiku a anonymizované záznamy vyberáš samostatne. Nevyhnutné cookies zostávajú zapnuté.",
+        "privacyPolicy": "Zásady ochrany súkromia",
+        "replay": {
+          "body": "Voliteľné nahrávky nám pomáhajú zlepšovať web a nastavenie. V aplikácii môžu nahrávky obsahovať prvú kontrolu a rank tracker. Vstupy a dáta projektu sú maskované. Vylúčené sú obrazovky prihlásenia, účtu a fakturácie, prihlasovacie údaje a dáta Google.",
+          "title": "Anonymizované záznamy"
+        },
+        "saveError": "Tvoje zmeny sa nepodarilo uložiť. Vypnuté voľby zostávajú vypnuté. Skús to znova.",
+        "usage": {
+          "body": "Stránky a kroky nastavenia, ktoré používaš, prepojené naprieč návštevami analytickou cookie.",
+          "title": "Analytika používania"
+        },
+        "visitCounts": "Ak voliteľnú analytiku odmietneš, návštevy a akcie v produkte, napríklad registrácie a kroky nastavenia, stále počítame bez cookies, bez trvalého profilu a bez prepojenia s tvojím účtom."
+      },
+      "title": "Možnosti súkromia"
+    },
+    "appError": {
+      "cloudMessage": "Aplikácia bežala ďalej, takže tvoje dáta sú v bezpečí. Skús zobrazenie znova - ak zlyháva aj naďalej, pošli referenciu chyby na <support>podporu</support>.",
+      "copied": "Skopírované",
+      "copyUrl": "Kopírovať URL",
+      "diagnostics": {
+        "copied": "Skopírované",
+        "copyDetails": "Kopírovať podrobnosti",
+        "hideTrace": "Skryť stack trace",
+        "noReference": "bez referencie",
+        "publicReview": "Tieto podrobnosti môžu obsahovať cestu k tvojmu projektu. Skontroluj ich, kým ich zverejníš.",
+        "showTrace": "Zobraziť stack trace",
+        "stackTrace": "Stack trace"
+      },
+      "goToOverview": "Prejsť na prehľad",
+      "retrying": "Opakuje sa",
+      "selfHostMessage": "Aplikácia bežala ďalej, takže tvoje dáta sú v bezpečí. Skús zobrazenie znova - ak zlyháva aj naďalej, skopíruj podrobnosti a <issue>otvor hlásenie</issue>.",
+      "title": "Toto zobrazenie sa prestalo vykresľovať",
+      "tryAgain": "Skúsiť znova",
+      "urlCopied": "URL skopírovaná",
+      "viewError": "Chyba zobrazenia"
+    },
+    "appNotFound": {
+      "backToProjects": "Späť na tvoje projekty",
+      "description": "Tento projekt buď neexistuje, alebo tvoj účet nie je jeho členom.",
+      "descriptionSignedIn": "Prihlásený ako {email}. Tento projekt buď neexistuje, alebo tento účet nie je jeho členom. Ak ti odkaz poslal niekto z tímu, môže používať iný účet, než aký používaš tu.",
+      "footnote": "404 - Nenájdené",
+      "pageTitle": "Táto stránka nie je k dispozícii",
+      "signInDifferentAccount": "Prihlásiť sa iným účtom",
+      "title": "Stránka nie je k dispozícii"
+    },
+    "businessLocations": {
+      "locations": "Firemné lokality",
+      "locationsHelp": "Pobočky majú samostatné identity, aj keď zdieľajú web. Výber pobočky tu nepriradí subjekt.",
+      "locationVisibility": "Zobraziť lokality",
+      "noLocations": "V tomto stave nie sú žiadne lokality.",
+      "readOnly": "Tieto lokality si môžeš prezrieť. Úpravy nie sú k dispozícii.",
+      "createLocation": "Pridať firemnú lokalitu",
+      "editIdentity": "Upraviť identitu",
+      "archive": "Archivovať",
+      "restore": "Obnoviť",
+      "identityRevision": "Revízia identity {revision}",
+      "identityVersionHelp": "Uložením vznikne nová revízia identity. Historické záznamy zostanú nezmenené.",
+      "identityHelp": "CID a Place ID ponechaj ako text. Web je slabý signál, nie identifikátor pobočky. URL Google Maps sa nesťahujú.",
+      "save": "Uložiť identitu",
+      "cancel": "Zrušiť",
+      "saving": "Ukladá sa…",
+      "saved": "Uložené.",
+      "conflict": "Uloženie narazilo na konflikt. Pred pokračovaním skontroluj aktuálne údaje; tvoj koncept zostáva.",
+      "saveError": "Uloženie zlyhalo. Tvoj koncept zostáva; skús to znova.",
+      "selectionChanged": "Vybraný zdroj sa zmenil. Zavri tento editor a otvor aktuálny výber.",
+      "currentUnavailable": "Aktuálne údaje nie sú k dispozícii. Pred kontrolou konfliktu požiadaj o autorizované obnovenie.",
+      "reviewCurrent": "Skontrolovať aktuálne údaje",
+      "reviewChangedFields": "Porovnaj aktuálne hodnoty so svojím konceptom. Ak zmeny ponecháš, obnovia sa aj nedotknuté polia.",
+      "current": "Aktuálne",
+      "yourDraft": "Tvoj koncept",
+      "notProvided": "Neuvedené",
+      "keepChangedFields": "Ponechať moje zmenené polia",
+      "useCurrent": "Použiť aktuálne hodnoty",
+      "editConflictingIdentity": "Skontrolovať a upraviť rozporné identifikačné údaje",
+      "unavailableBranch": "Nedostupná pobočka",
+      "archiveHelp": "Archivácia zachová identitu a históriu zhôd. Archivované subjekty prestanú byť k dispozícii; obnovenie znova overí aktívne nároky na identifikátory.",
+      "archiveConfirmation": "Skontroloval som vplyv na priradené subjekty.",
+      "currentState": "Aktuálny stav: {state}; verzia {version}.",
+      "reviewState": "Použiť skontrolovanú verziu stavu",
+      "confirmAction": "Potvrdiť zmenu stavu",
+      "assignSubject": "Priradiť lokálny subjekt",
+      "assignmentHelp": "Pre toto kľúčové slovo alebo trh explicitne vyber aktívnu pobočku subjektu a jej aktuálnu revíziu identity. Žiadna pobočka sa nevyberie automaticky.",
+      "staleAssignment": "Táto identita subjektu je archivovaná alebo už nie je aktuálna. Vyber vhodnú revíziu pobočky, alebo priradenie zruš.",
+      "subject": "Pobočka subjektu",
+      "noSubject": "Žiadny priradený subjekt",
+      "saveSubject": "Uložiť priradenie subjektu",
+      "currentAssignment": "Aktuálny subjekt: {name}; revízia priradenia {revision}.",
+      "reviewAssignmentKeepChoice": "Použiť skontrolovanú revíziu priradenia a ponechať moju voľbu",
+      "reviewCandidate": "Skontrolovať kandidáta",
+      "candidateBranch": "Pobočka: {name}",
+      "candidateItem": "Zaznamenaná firma",
+      "candidateDomain": "Zaznamenaný web",
+      "surface": "Zobrazenie vo výsledkoch Google",
+      "matchStatus": "Stav zhody",
+      "matchReason": "Dôvod zhody",
+      "observedAt": "Zaznamenané",
+      "promotion": "Dôkaz o propagácii",
+      "sourceSlot": "Pôvodný slot",
+      "sourcePage": "Pôvodná stránka",
+      "sourceOrdinal": "Pôvodné poradové číslo položky",
+      "confirmationBlocked": "Túto položku nemožno ručne potvrdiť ako slabého kandidáta. Závažné konflikty a chýbajúce podrobnosti kontroly zostávajú nevyriešené.",
+      "reviewOnlyThisItem": "Potvrdenie platí len pre túto uchovanú položku. Nikdy nepotvrdí budúce výsledky ani nepremení neznáme alebo propagované položky na organické výsledky.",
+      "reviewAction": "Akcia kontroly",
+      "confirmCandidate": "Potvrdiť tohto kandidáta",
+      "rejectCandidate": "Odmietnuť túto položku",
+      "candidateConfirmation": "Skontroloval som túto pobočku a túto konkrétnu zaznamenanú položku.",
+      "saveReview": "Uložiť kontrolu položky",
+      "candidateConflictHelp": "Rozhodnutie alebo identita sa zmenili. Obnov uchované podklady alebo ich znova spáruj a potom skontroluj nové rozhodnutie.",
+      "reviewLatestDecision": "Skontrolovať najnovšie rozhodnutie",
+      "rematch": "Znova spárovať uchované výsledky",
+      "rematchHelp": "Znova vyhodnotí len vybraný uchovaný záznam a presný aktuálny stav rozhodnutí. Neodošle požiadavku poskytovateľovi ani nezmení predchádzajúce rozhodnutia.",
+      "missingRetainedEvidence": "Požadované uchované podklady nie sú k dispozícii. Opätovné párovanie je zablokované.",
+      "rematchConfirmation": "Skontroloval som vybraný uchovaný záznam a aktuálny stav rozhodnutí.",
+      "confirmRematch": "Znova spárovať uchovaný záznam",
+      "fields": {
+        "name": "Názov pobočky",
+        "address": "Adresa",
+        "domain": "Doména webu",
+        "cid": "Google CID (ako text)",
+        "placeId": "Google Place ID (ako text)",
+        "mapsUrl": "URL Google Maps",
+        "latitude": "Zemepisná šírka",
+        "longitude": "Zemepisná dĺžka",
+        "reason": "Dôvod",
+        "role": "Účel firmy"
+      },
+      "roles": {
+        "subject": "Subjekt",
+        "competitor": "Konkurent"
+      },
+      "states": {
+        "active": "Aktívna",
+        "archived": "Archivovaná"
+      },
+      "surfaces": {
+        "web_serp": "Webové výsledky Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Potvrdená",
+        "candidate": "Kandidát",
+        "rejected": "Odmietnutá",
+        "unresolved": "Nevyriešená"
+      },
+      "promotions": {
+        "organic": "Organické",
+        "promoted": "Propagované",
+        "unknown": "Neznáme"
+      },
+      "validation": {
+        "name": "Zadaj platný názov pobočky.",
+        "address": "Adresa môže mať najviac 500 znakov.",
+        "domain": "Zadaj platnú doménu webu.",
+        "cid": "Zadaj CID ako číslice v texte, nie ako číselnú konverziu.",
+        "placeId": "Zadaj platné Place ID v pôvodnom tvare bez bielych znakov.",
+        "mapsUrl": "Použi podporovanú HTTPS URL Google Maps bez prihlasovacích údajov.",
+        "coordinates": "Zadaj obe platné číselné súradnice: zemepisná šírka −90 až 90, zemepisná dĺžka −180 až 180.",
+        "reason": "Zadaj dôvod s dĺžkou 1-500 znakov.",
+        "confirmed": "Skontroluj túto akciu a potvrď ju.",
+        "noChange": "Pred uložením revízie zmeň pole identity."
+      },
+      "reasons": {
+        "exact_identifier": "Rovnaký stabilný identifikátor",
+        "stable_identifier_conflict": "Konflikt stabilného identifikátora",
+        "contradictory_identifiers": "Protichodné identifikátory",
+        "ambiguous_exact_items": "Viacero presných položiek",
+        "ambiguous_registry_identity": "Viacero zhodných pobočiek",
+        "invalid_identifier": "Neplatný formát identifikátora",
+        "unsafe_numeric_identifier": "Nebezpečný číselný identifikátor",
+        "invalid_ordinals": "Neplatné pôvodné pozície",
+        "duplicate_observation_identity": "Duplicitná identita záznamu",
+        "weak_name": "Podobný názov",
+        "weak_domain": "Zdieľaný web",
+        "weak_name_and_domain": "Podobný názov a zdieľaný web",
+        "insufficient_evidence": "Nedostatočné podklady",
+        "manually_confirmed_item": "Táto položka bola ručne potvrdená",
+        "manually_rejected_item": "Táto položka bola ručne odmietnutá"
+      },
+      "chooseAssignmentScope": "Vybrať kľúčové slovo alebo trh",
+      "assignmentScopeKind": "Rozsah priradenia",
+      "keywordScope": "Kľúčové slovo",
+      "marketScope": "Trh",
+      "searchScope": "Hľadať",
+      "noScopes": "Žiadne zodpovedajúce aktívne kľúčové slová ani trhy.",
+      "nextScopes": "Ďalšie výsledky",
+      "scopeSelectionHelp": "Rozsah explicitne vyhľadaj a vyber. Výber lokality vyššie ju nepriradí.",
+      "readError": "Aktuálne údaje sa nepodarilo načítať. Tvoj výber zostáva.",
+      "loading": "Načítava sa…",
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Uchované zhody",
+      "chooseRetainedObservation": "Na kontrolu tejto pobočky vyber existujúce pozorovanie. Čítanie aj opätovné párovanie používajú ponechané dáta.",
+      "readObservations": "Načítať uložené záznamy",
+      "recordedAt": "Zaznamenané",
+      "noRetainedObservations": "Nie sú k dispozícii žiadne uložené lokálne pozorovania.",
+      "retainedBatch": "V tejto dávke prebieha kontrola normalizovaných položiek: {included} z {total}.",
+      "noMatchDecisions": "Pre túto dávku nie sú k dispozícii rozhodnutia o zhode. Na vyhodnotenie znova spáruj uchované podklady.",
+      "identityHistory": "História identity",
+      "identityHistoryHelp": "Predchádzajúce identity zostávajú zaznamenané. Načítanie revízie nemení výklad jej záznamov.",
+      "readIdentityHistory": "Načítať históriu identity",
+      "identityEffectiveFrom": "Platné od",
+      "identifierClaimed": "Toto CID alebo PlaceID si už nárokuje iná aktívna pobočka. Pred ďalším pokusom oprav identifikátory alebo vyrieš tento nárok.",
+      "mapsIdentifierConflict": "URL Google Maps nesúhlasí s CID alebo PlaceID tejto identity. Pred uložením skontroluj oboje.",
+      "invalidMapsIdentifier": "URL Google Maps obsahuje neplatné alebo konfliktné identifikátory. Použi podporovanú explicitnú URL Google Maps.",
+      "idempotencyConflict": "Tento kľúč príkazu sa použil pre inú požiadavku. Zavri túto kontrolu a začni novú akciu.",
+      "decisionSource": "Zdroj rozhodnutia",
+      "decisionRecordedAt": "Rozhodnutie zaznamenané",
+      "matcherVersion": "Verzia párovania",
+      "sourceGroup": "Pôvodná skupina Google Maps",
+      "sourceScale": "Pôvodná škála pozícií",
+      "reviewSnapshotAt": "Snímka kontroly",
+      "previousCandidates": "Predchádzajúca dávka kandidátov",
+      "nextCandidates": "Ďalšia dávka kandidátov",
+      "decisionSources": {
+        "automatic": "Pôvodná automatická zhoda",
+        "manual": "Ručná kontrola",
+        "rematch": "Odvodené opätovné párovanie"
+      },
+      "locationsSummary": "Spravuj identity pobočiek a archivované lokality.",
+      "scopeSelectionSummary": "Vyber, kam priradiť pobočku subjektu.",
+      "identitySummary": "Udržuj údaje tejto pobočky aktuálne.",
+      "assignmentSummary": "Vyber pobočku pre toto kľúčové slovo alebo trh.",
+      "helpLabel": "O sekcii „{section}“"
+    },
+    "checkErrors": {
+      "providerBilling": "Poskytovateľ nemohol túto požiadavku vyúčtovať. Môže sa to stať, keď účet nemá prostriedky alebo mu nezostali žiadne vyhľadávania.",
+      "capacityUnavailable": "Na spustenie kontroly nebola k dispozícii žiadna kapacita poskytovateľa.",
+      "credentialsRejected": "Poskytovateľ odmietol prihlasovacie údaje pre túto požiadavku.",
+      "accountRestricted": "Poskytovateľ obmedzil prístup pre tento účet.",
+      "requestLimit": "Poskytovateľ dostal viac požiadaviek, ako dovoľuje jeho limit frekvencie.",
+      "temporaryFailure": "Bisibility vyhodnotilo zlyhanie ako dočasné. Uložená správa poskytovateľa môže uviesť konkrétnejší dôvod.",
+      "usageUnconfirmed": "Výsledok ani náklady požiadavky u poskytovateľa sa nepodarilo overiť.",
+      "resultUnconfirmed": "Výsledok sa nepodarilo potvrdiť. Bisibility kontrolu automaticky nezopakovalo, aby sa spotreba nezdvojila.",
+      "unresolvedRedirects": "Poskytovateľ vrátil odkazy, ktorých konečné ciele sa nepodarilo zistiť.",
+      "unusableResult": "Bisibility nemohlo z odpovede určiť pozíciu.",
+      "incompleteDepth": "Výsledky pokryli menej, ako je požadovaná hĺbka vyhľadávania.",
+      "unclassifiedResult": "Bisibility nedokázalo zaradiť výsledok, ktorý vrátil poskytovateľ.",
+      "checkDeferred": "Bisibility kontrolu odložilo, pretože jej spusteniu alebo dokončeniu bránila určitá podmienka.",
+      "searchEngineError": "DataForSEO odoslalo požiadavku vyhľadávaču. Vyhľadávač vrátil chybu, preto neboli k dispozícii žiadne výsledky pozícií.",
+      "noSearchResults": "Vyhľadávač pre tieto parametre vyhľadávania nevrátil žiadne výsledky.",
+      "taskFailed": "Poskytovateľ nemohol túto úlohu dokončiť.",
+      "verifyAccount": "Poskytovateľ pred povolením požiadaviek API vyžaduje overenie účtu.",
+      "taskDeleted": "Úloha bola odstránená a jej výsledok nie je dostupný.",
+      "partialResults": "Poskytovateľ načítal len niektoré z požadovaných stránok.",
+      "costLimit": "Účet dosiahol nastavený limit výdavkov.",
+      "concurrencyLimit": "Účet dosiahol limit súbežných požiadaviek.",
+      "insufficientFunds": "Účet u poskytovateľa nemal dosť prostriedkov na spracovanie tejto požiadavky.",
+      "resourceMissing": "Poskytovateľ nenašiel požadovaný zdroj.",
+      "resultsExpired": "Platnosť uložených výsledkov vyhľadávania vypršala a už sa nedajú načítať.",
+      "invalidRequest": "Poskytovateľ nemohol požiadavku spracovať. Niektorý parameter môže chýbať alebo byť neplatný.",
+      "providerServerError": "Na serveri poskytovateľa nastala pri spracovaní požiadavky chyba.",
+      "upstreamUnavailable": "Zdroj údajov, ktorý poskytovateľ používa, nebol dostupný alebo vrátil chybu.",
+      "providerTimeout": "Poskytovateľ nedokončil spracovanie požiadavky v rámci svojho časového limitu.",
+      "permissionDenied": "Účet u poskytovateľa nemá oprávnenie na spustenie tejto požiadavky.",
+      "serpApiRequestLimit": "Účet dosiahol hodinový limit požiadaviek alebo mu nezostali žiadne vyhľadávania.",
+      "matchedFromMessage": "Určené podľa uloženej správy"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Zavrieť upozornenie"
+      },
+      "confirmation": {
+        "cancel": "Zrušiť",
+        "failure": "Akciu sa nepodarilo dokončiť. Skús to znova.",
+        "typeToConfirm": "Na potvrdenie napíš <strong>{word}</strong>",
+        "working": "Spracúva sa...",
+        "clearTargetUrlsBody": "Z vybraných kľúčových slov sa odoberie nastavená cieľová URL. História pozícií zostane nedotknutá.",
+        "clearTargetUrlsDangerLabel": "Vymazať cieľové URL",
+        "clearTargetUrlsTitle": "Vymazať cieľové URL",
+        "clearTargetUrlsToastMessage": "Cieľové URL vymazané",
+        "deactivateAccountBody": "Deaktivácia zablokuje prihlásenie a ukončí všetky relácie. Pozastaví naplánované kontroly vo vlastníctve tohto účtu. Každý osobný prístupový token tohto účtu sa natrvalo odvolá. Správcovia inštancie sú chránení.",
+        "deactivateAccountDangerLabel": "Deaktivovať účet",
+        "deactivateAccountTitle": "Deaktivovať účet",
+        "deactivateAccountToastMessage": "Akcia účtu vyžiadaná",
+        "deleteAccountBody": "Týmto natrvalo odstrániš svoj účet, svoje projekty a všetko, čo sa v nich sleduje. Nedá sa to vrátiť.",
+        "deleteAccountDangerLabel": "Odstrániť účet",
+        "deleteAccountTitle": "Odstrániť účet",
+        "deleteAccountToastMessage": "Účet odstránený",
+        "deleteBulkBody": "Odstránia sa vybrané kľúčové slová a ich história. Nedá sa to vrátiť.",
+        "deleteBulkDangerLabel": "Odstrániť kľúčové slová",
+        "deleteBulkTitle": "Odstrániť vybrané kľúčové slová",
+        "deleteBulkToastMessage": "Vybrané kľúčové slová odstránené",
+        "deleteKeywordBody": "Sledovanie tohto kľúčového slova sa zastaví a história jeho pozícií sa odstráni. Nedá sa to vrátiť.",
+        "deleteKeywordDangerLabel": "Odstrániť kľúčové slovo",
+        "deleteKeywordTitle": "Odstrániť kľúčové slovo",
+        "deleteKeywordToastMessage": "Kľúčové slovo odstránené",
+        "deleteProjectBody": "Týmto natrvalo odstrániš tento projekt a všetky sledované kľúčové slová, históriu a API kľúče. Nedá sa to vrátiť.",
+        "deleteProjectDangerLabel": "Odstrániť projekt",
+        "deleteProjectTitle": "Odstrániť projekt",
+        "deleteProjectToastMessage": "Projekt odstránený",
+        "deleteRunBody": "Odstrániť tento beh z histórie? Pozície kľúčových slov a zaznamenané výdavky u poskytovateľa zostanú. Nedá sa to vrátiť.",
+        "deleteRunDangerLabel": "Odstrániť beh",
+        "deleteRunTitle": "Odstrániť beh",
+        "deleteRunToastMessage": "Beh odstránený",
+        "deleteAlertRuleBody": "Odstránením tohto pravidla sa odstráni aj história jeho upozornení. Nedá sa to vrátiť.",
+        "deleteAlertRuleDangerLabel": "Odstrániť pravidlo",
+        "deleteAlertRuleTitle": "Odstrániť pravidlo upozornenia",
+        "deleteAlertRuleToastMessage": "Pravidlo upozornenia odstránené",
+        "deleteWebhookEndpointBody": "Budúce doručenia na tento koncový bod sa zastavia a odstráni sa väzba na históriu doručení. Nedá sa to vrátiť.",
+        "deleteWebhookEndpointDangerLabel": "Odstrániť koncový bod",
+        "deleteWebhookEndpointTitle": "Odstrániť koncový bod webhooku",
+        "deleteWebhookEndpointToastMessage": "Koncový bod webhooku odstránený",
+        "reactivateAccountBody": "Znova povolí prihlásenie. Predtým odvolané osobné prístupové tokeny zostanú odvolané a treba ich vytvoriť znova. Naplánované kontroly znova zosúladí proces správy harmonogramov.",
+        "reactivateAccountDangerLabel": "Znova aktivovať účet",
+        "reactivateAccountTitle": "Znova aktivovať účet",
+        "reactivateAccountToastMessage": "Akcia účtu vyžiadaná",
+        "removeIntegrationBody": "Týmto odstrániš pripojenie tohto poskytovateľa a uložené prihlasovacie údaje. Kontroly môžu pokračovať len cez iný zapnutý zdroj.",
+        "removeIntegrationDangerLabel": "Odpojiť poskytovateľa",
+        "removeIntegrationTitle": "Odpojiť poskytovateľa",
+        "removeIntegrationToastMessage": "Poskytovateľ odpojený",
+        "removeSampleDataBody": "Týmto odstrániš ukážkový projekt a jeho vygenerované demo dáta. Ostatné tvoje projekty sa nezmenia.",
+        "removeSampleDataDangerLabel": "Odstrániť ukážkové dáta",
+        "removeSampleDataTitle": "Odstrániť ukážkové dáta",
+        "removeSampleDataToastMessage": "Ukážkové dáta odstránené",
+        "removeSearchConsoleConnectionBody": "Týmto odstrániš z tohto projektu uložené pripojenie a autorizačné tokeny. Už importované metriky Search Console zostanú k dispozícii.",
+        "removeSearchConsoleConnectionDangerLabel": "Odpojiť Search Console",
+        "removeSearchConsoleConnectionTitle": "Odpojiť Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console odpojená",
+        "removeTeamMemberBody": "Tohto člena odstráni z projektu. Jeho účet a prístup k iným projektom sa nezmenia.",
+        "removeTeamMemberDangerLabel": "Odstrániť člena",
+        "removeTeamMemberTitle": "Odstrániť člena projektu",
+        "removeTeamMemberToastMessage": "Člen projektu odstránený",
+        "resetAccountLimitsBody": "Vynuluje počítadlá obmedzenia rýchlosti tohto účtu.",
+        "resetAccountLimitsDangerLabel": "Vynulovať obmedzenia rýchlosti",
+        "resetAccountLimitsTitle": "Vynulovať obmedzenia rýchlosti",
+        "resetAccountLimitsToastMessage": "Vynulovanie obmedzenia rýchlosti vyžiadané",
+        "revokeKeyBody": "Každá aplikácia alebo každý skript používajúci tento kľúč okamžite prestane fungovať. Na obnovenie prístupu vygeneruj nový kľúč.",
+        "revokeKeyDangerLabel": "Odvolať kľúč",
+        "revokeKeyTitle": "Odvolať API kľúč",
+        "revokeKeyToastMessage": "API kľúč odvolaný",
+        "revokeMigrationTokenBody": "Týmto zneplatníš aktuálny token. Každý prenos, ktorý ho používa, prestane fungovať.",
+        "revokeMigrationTokenDangerLabel": "Odvolať token",
+        "revokeMigrationTokenTitle": "Odvolať migračný token",
+        "revokeMigrationTokenToastMessage": "Migračný token odvolaný",
+        "rollMigrationTokenBody": "Týmto zneplatníš aktuálny token. Každý prenos, ktorý ho používa, prestane fungovať.",
+        "rollMigrationTokenDangerLabel": "Vymeniť token",
+        "rollMigrationTokenTitle": "Vymeniť token",
+        "rollMigrationTokenToastMessage": "Token vymenený",
+        "transferProjectOwnershipBody": "Tento člen sa stane vlastníkom projektu. Tvoja rola v projekte sa zmení na správcu a vlastníctvo môže znova previesť len nový vlastník.",
+        "transferProjectOwnershipDangerLabel": "Previesť vlastníctvo",
+        "transferProjectOwnershipTitle": "Previesť vlastníctvo projektu",
+        "transferProjectOwnershipToastMessage": "Vlastníctvo projektu prevedené",
+        "deleteTimelineNoteBody": "Odstrániť túto poznámku? Nedá sa to vrátiť.",
+        "deleteTimelineNoteDangerLabel": "Odstrániť poznámku",
+        "deleteTimelineNoteTitle": "Odstrániť túto poznámku?",
+        "deleteTimelineNoteToastMessage": "Poznámka odstránená.",
+        "removeProviderKeyTitle": "Odstrániť uložený kľúč?",
+        "removeProviderKeyBody": "Týmto odstrániš uložený kľúč a odpojíš tohto poskytovateľa. Ak ho chceš používať ďalej, vyber iný zdroj.",
+        "removeProviderKeyDangerLabel": "Odstrániť kľúč",
+        "removeProviderKeyToastMessage": "Kľúč odstránený"
+      },
+      "copy": {
+        "action": "Kopírovať",
+        "copied": "Skopírované!",
+        "failed": "Kopírovanie zlyhalo",
+        "id": "Kopírovať ID"
+      },
+      "calendar": {
+        "april": "apríl",
+        "august": "august",
+        "chooseDate": "Vybrať dátum",
+        "december": "december",
+        "february": "február",
+        "friday": "Pi",
+        "january": "január",
+        "july": "júl",
+        "june": "jún",
+        "march": "marec",
+        "may": "máj",
+        "monthYear": "{month} {year}",
+        "monday": "Po",
+        "nextMonth": "Ďalší mesiac",
+        "november": "november",
+        "october": "október",
+        "previousMonth": "Predchádzajúci mesiac",
+        "saturday": "So",
+        "september": "september",
+        "sunday": "Ne",
+        "thursday": "Št",
+        "tuesday": "Ut",
+        "wednesday": "St"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (tvoj čas)"
+      },
+      "checkStatus": {
+        "completed": "Dokončené",
+        "failed": "Zlyhalo",
+        "pending": "Čaká",
+        "running": "Beží"
+      },
+      "countrySelect": {
+        "catalog": "Všetky krajiny",
+        "noResults": "Tomuto vyhľadávaniu nezodpovedá žiadna krajina.",
+        "searchPlaceholder": "Hľadať krajiny",
+        "tracked": "Sledované krajiny"
+      },
+      "dataTable": {
+        "clearSort": "Zrušiť zoradenie stĺpca {column}",
+        "column": "Stĺpec",
+        "columns": "Stĺpce",
+        "compact": "Kompaktná",
+        "comfortable": "Pohodlná",
+        "density": "Hustota tabuľky",
+        "hideColumn": "Skryť stĺpec {column}",
+        "nextPage": "Ďalšia stránka",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} z {total, number}",
+        "previousPage": "Predchádzajúca stránka",
+        "reorderColumn": "Zmeniť poradie stĺpca {column}",
+        "reorderListInstructions": "Poradie zmeníš presunutím. Z klávesnice použi Alt + šípka hore alebo dole.",
+        "reorderInstructions": "Poradie zmeníš presunutím. Z klávesnice použi Alt + šípka doľava alebo doprava.",
+        "columnMoved": "Stĺpec {column} bol presunutý na pozíciu {position, number}.",
+        "resizeColumn": "Zmeniť šírku stĺpca {column}",
+        "resizeInstructions": "Potiahni na zmenu šírky. Dvojklikom obnovíš pôvodnú.",
+        "resetLayout": "Obnoviť rozloženie",
+        "rows": "Riadky",
+        "rowsPerPage": "Riadkov na stránku",
+        "selectRow": "Vybrať {row}",
+        "selectVisibleRows": "Vybrať viditeľné riadky",
+        "collapseRow": "Zbaliť {row}",
+        "expandRow": "Rozbaliť {row}",
+        "showColumn": "Zobraziť stĺpec {column}",
+        "sortAscending": "Zoradiť podľa stĺpca {column} vzostupne",
+        "sortDescending": "Zoradiť podľa stĺpca {column} zostupne",
+        "standard": "Štandardná",
+        "toggleColumns": "Prepnúť stĺpce"
+      },
+      "drawer": {
+        "close": "Zavrieť bočný panel"
+      },
+      "emailCapture": {
+        "emailAddress": "E-mailová adresa",
+        "joining": "Pripája sa...",
+        "submitFailed": "Momentálne sa nepodarilo pripojiť.",
+        "validation": {
+          "emailInvalid": "Zadaj platnú e-mailovú adresu.",
+          "emailTooLong": "Zadaj e-mailovú adresu kratšiu ako {maximum, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+          "workEmail": "Použi pracovný e-mail."
+        }
+      },
+      "expandableCard": {
+        "expand": "Rozbaliť",
+        "expandNamed": "Rozbaliť {title}"
+      },
+      "expiryChoice": {
+        "label": "Vyprší"
+      },
+      "menuMultiSelect": {
+        "noResults": "Žiadne výsledky",
+        "searchPlaceholder": "Hľadať...",
+        "selected": "{count, plural, one {# vybraná} few {# vybrané} many {# vybranej} other {# vybraných}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "K dispozícii sú ďalšie možnosti. Vyhľadávaj písaním.",
+        "noResults": "Žiadne výsledky",
+        "searchPlaceholder": "Hľadať..."
+      },
+      "modal": {
+        "close": "Zavrieť okno"
+      },
+      "password": {
+        "hide": "Skryť heslo",
+        "show": "Zobraziť heslo"
+      },
+      "sheet": {
+        "close": "Zavrieť panel"
+      },
+      "status": {
+        "blocked": "Blokované",
+        "cancelled": "Zrušené",
+        "cancelling": "Ruší sa",
+        "completed": "Dokončené",
+        "deferred": "Odložené",
+        "fallback": "Stav",
+        "notConfirmed": "Nepotvrdené",
+        "partial": "Čiastočné",
+        "primary": "Primárny",
+        "queued": "Vo fronte",
+        "running": "Beží",
+        "skipped": "Preskočené",
+        "succeeded": "Úspešné",
+        "connected": "Pripojené",
+        "needsReauth": "Treba znova pripojiť",
+        "ready": "Pripravené",
+        "planned": "Naplánované",
+        "optional": "Voliteľné",
+        "success": "Úspech",
+        "failed": "Zlyhalo",
+        "matches": "Zhoda",
+        "wrongUrl": "Nesprávna URL",
+        "disabled": "Vypnuté",
+        "create": "Vytvoriť",
+        "update": "Aktualizovať",
+        "delete": "Odstrániť",
+        "import": "Importovať",
+        "export": "Exportovať",
+        "login": "Prihlásiť sa"
+      },
+      "tagAdder": {
+        "action": "Pridať štítok",
+        "cancel": "Zrušiť pridávanie štítka",
+        "enter": "Enter",
+        "input": "Názov nového štítka",
+        "validation": {
+          "required": "Zadaj názov štítka.",
+          "tooLong": "Názvy štítkov môžu mať najviac {maximum, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}."
+        }
+      },
+      "theme": {
+        "dark": "Tmavý",
+        "label": "Motív",
+        "light": "Svetlý",
+        "system": "Systém"
+      },
+      "toast": {
+        "undo": "Vrátiť",
+        "undoFailed": "Vrátenie zlyhalo. Skús to znova."
+      },
+      "toolbarSearch": {
+        "clear": "Vymazať {label}"
+      },
+      "noticeMotion": {
+        "pause": "Pozastaviť posúvanie",
+        "resume": "Pokračovať v posúvaní"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Porovnanie konkurentov",
+      "choose": "Vybrať uložené porovnanie",
+      "remember": "Zapamätať si toto porovnanie",
+      "clear": "Vymazať zapamätané porovnanie",
+      "saved": "Porovnanie je zapamätané. Predvolené nastavenie dashboardu zostáva rovnaké.",
+      "cleared": "Zapamätané porovnanie je vymazané.",
+      "conflict": "Predvoľby sa zmenili. Pred uložením tejto referencie načítaj stránku znova.",
+      "saveError": "Porovnanie sa nepodarilo zapamätať. Tvoja doterajšia predvoľba zostáva.",
+      "desktop": "Desktop",
+      "mobile": "Mobil",
+      "title": "Share of voice konkurentov",
+      "unknown": "Neznáme",
+      "domain": "Doména",
+      "current": "Aktuálne",
+      "baseline": "Základ",
+      "change": "Zmena",
+      "percentagePoints": "{value} p. b.",
+      "fixedCohort": "V oboch obdobiach je rovnaký počet vybraných cieľov ({count}) a zmrazené váhy hľadanosti.",
+      "comparisonCoverage": "Porovnateľné ciele: {comparable} / {expected}. Zmeny nie sú k dispozícii, keď nemožno porovnať celý vybraný súbor.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Určené: {measured} / {expected}. Zaznamenané pokrytie: {observed}. Aktuálne pokrytie: {fresh}.",
+      "asOf": "Report k:",
+      "baselineAsOf": "Požadovaná východisková značka:",
+      "providerConnected": "Poskytovateľ pozícií je pripojený. Toto zobrazenie nespúšťa kontroly.",
+      "providerMissing": "Nie je nastavený zdroj dát o pozíciách. Uložené záznamy zostávajú dostupné.",
+      "state": {
+        "missing": "Na zobrazenie výsledkov vyber uložené porovnanie.",
+        "invalid": "Tento odkaz na porovnanie je neplatný. Vyber uložené porovnanie.",
+        "unavailable": "Toto uložené porovnanie nie je k dispozícii. Vyber iné porovnanie.",
+        "capacity": "Toto porovnanie má príliš veľa cieľov. Vyber menšie uložené porovnanie."
+      },
+      "reloadRevision": "Skontrolovať aktuálnu verziu predvoľby",
+      "reloadUnavailable": "Novšia kompatibilná predvoľba nie je k dispozícii. Znova načítaj stránku a skontroluj jej rozsah.",
+      "reviewRevision": "Načítaná je revízia {revision}. Skontroluj vybrané porovnanie a na explicitné uloženie použi „Zapamätať si“ alebo „Vymazať“.",
+      "emptyTitle": "Žiadne uložené porovnania",
+      "emptyDescription": "Ak chceš porovnanie použiť tu, nastav a ulož ho na stránke „Konkurenti“.",
+      "configureComparison": "Nastaviť porovnanie"
+    },
+    "conversions": {
+      "connect": "Pripojiť analytiku",
+      "primary": "Primárny",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Zdroj konverzií"
+    },
+    "dashboardLayout": {
+      "title": "Prispôsobiť dashboard",
+      "presentationOnly": "Len osobné zobrazenie. Harmonogramy a platené kontroly sa nemenia.",
+      "preset": "Predvoľba dashboardu",
+      "resetPreset": "Vrátiť na predvoľbu",
+      "show": "Zobraziť {title}",
+      "hide": "Skryť {title}",
+      "moveUp": "Posunúť {title} nahor",
+      "moveDown": "Posunúť {title} nadol",
+      "reorder": "Zmeniť poradie {title}",
+      "reorderHint": "Potiahni úchyt, alebo na zmenu poradia použi šípky, Home a End.",
+      "widgetHelp": "O sekcii „{title}“",
+      "save": "Uložiť",
+      "cancel": "Zrušiť",
+      "saving": "Ukladajú sa predvoľby zobrazenia.",
+      "conflict": "Predvoľby sa zmenili inde. Tvoj koncept zostáva; pred uložením skontroluj aktuálne rozloženie.",
+      "saveError": "Nepodarilo sa uložiť. Tvoj koncept aj predchádzajúce predvolené nastavenie zostávajú.",
+      "saved": "Predvoľby zobrazenia sú uložené.",
+      "moved": "Presunuté na pozíciu {position}: {title}.",
+      "shellUnavailable": "Kontext nie je k dispozícii. Neznamená to nulu.",
+      "widgetUnavailable": "Uložený report tejto sekcie nie je k dispozícii.",
+      "widgetNoData": "Žiadne dáta na zobrazenie",
+      "widgetLoading": "Načítava sa uložený report.",
+      "widgetError": "Túto sekciu sa nepodarilo načítať. Ostatné sekcie zostávajú k dispozícii.",
+      "span": "Šírka sekcie „{title}“",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organické metriky",
+          "description": "Načítava uložené organické metriky s verziou, pokrytím a porovnateľným súborom."
+        },
+        "position_trend": {
+          "label": "História pozícií",
+          "description": "Načítava pôvodné dátumy záznamov a kompatibilné kladné pozície so zachovanými medzerami."
+        },
+        "position_distribution": {
+          "label": "Rozloženie pozícií",
+          "description": "Zoskupí potvrdené organické pozície; neznáme výsledky nie sú umelé pozície."
+        },
+        "recent_targets": {
+          "label": "Nedávne ciele",
+          "description": "Zobrazí nedávno pridané ciele v už určenom rozsahu vyhľadávania."
+        },
+        "data_source": {
+          "label": "Zdroj dát",
+          "description": "Načítava uložené informácie o pripojení a poskytovateľovi; ich zobrazenie nespustí kontrolu."
+        },
+        "by_market": {
+          "label": "Podľa trhu",
+          "description": "Načítava samostatné reporty trhov v spoločnom rozsahu a filtroch."
+        },
+        "movers": {
+          "label": "Pohyby",
+          "description": "Prečíta porovnateľné zmeny a oddelí stavy vstupu, výstupu a neznáme."
+        },
+        "local_business_results": {
+          "label": "Lokálne výsledky Google",
+          "description": "Firmy s mapou v bežných výsledkoch Google, pre explicitne vybranú potvrdenú pobočku."
+        },
+        "competitor_comparison": {
+          "label": "Porovnanie konkurentov",
+          "description": "Načítava explicitne vybraný rozsah súboru konkurentov; nejde o celý trh."
+        },
+        "visibility_history": {
+          "label": "História viditeľnosti",
+          "description": "Načítava verziovanú uloženú históriu viditeľnosti, keď je k dispozícii kompatibilný report."
+        },
+        "contributors": {
+          "label": "Podiely cieľov",
+          "description": "Načítava príspevky cieľov z autoritatívneho reportu, nie z výpočtu na strane klienta."
+        },
+        "quality_history": {
+          "label": "História kvality",
+          "description": "Z uložených reportov kvality načítava samostatne zaznamenané, aktuálne a porovnateľné počty."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Denná história autority spätných odkazov pre doménu projektu. Nastavenia zobrazenia nemenia zber dát."
+        },
+        "organic_conversions": {
+          "label": "Organické konverzie",
+          "description": "Konverzie za obdobie dashboardu, s denným trendom a najlepšími stránkami."
+        },
+        "seo_cost": {
+          "label": "Náklady na SEO",
+          "description": "Podiel tohto projektu za aktuálny mesiac na operáciách poskytovateľov, predplatných a jednorazových nákladoch."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Vyžaduje sa prístup na čítanie projektu.",
+        "preset_mismatch": "Na použitie tejto sekcie vyber zodpovedajúcu predvoľbu dashboardu.",
+        "missing_competitors_access": "Vyžaduje sa prístup na čítanie konkurentov.",
+        "missing_local_subject": "Pre lokálne SEO vyber explicitnú revíziu identity firmy.",
+        "foreign_local_subject": "Vybraná firma nepatrí do tohto projektu.",
+        "missing_competitor_scope": "Vyber explicitný rozsah porovnania konkurentov.",
+        "foreign_competitor_scope": "Rozsah konkurentov nepatrí do tohto projektu.",
+        "missing_capability": "Táto sekcia pre tento projekt zatiaľ nie je k dispozícii."
+      },
+      "shell": {
+        "scope": "Spoločný rozsah vyhľadávania",
+        "mode": "Režim projektu",
+        "health": "Stav kontrol",
+        "budget": "Stav rozpočtu",
+        "coverage": "Pokrytie údajov"
+      },
+      "presets": {
+        "general": "Všeobecné",
+        "local": "Lokálne SEO",
+        "competitors": "Konkurenti"
+      },
+      "spans": {
+        "standard": "Štandardné",
+        "wide": "Široké"
+      },
+      "setDefault": "Nastaviť ako moje predvolené",
+      "defaultSaved": "Tvoj predvolený dashboard je uložený.",
+      "reviewCurrent": "Skontrolovať aktuálne uložené rozloženie",
+      "keepDraft": "Ponechať môj koncept",
+      "useCurrent": "Použiť aktuálne rozloženie",
+      "readOnly": "Projekt len na čítanie. Predvoľby zobrazenia zostávajú osobné.",
+      "healthClear": "Za posledných 24 hodín nie sú žiadne neúspešné kontroly.",
+      "budgetBlocked": "Aktuálny rozpočet blokuje platené kontroly.",
+      "budgetReadOnly": "Zobrazenie uložených reportov nespustí platenú kontrolu.",
+      "coverageSummary": "Dostupné výsledky kľúčových slov: {measured} z {expected}.",
+      "coverageEmpty": "Pridaj kľúčové slová, aby sa tu zobrazili pozície.",
+      "coverageFilteredEmpty": "Tomuto zobrazeniu nezodpovedajú žiadne kľúčové slová.",
+      "rankingEmptyTitle": "Zatiaľ žiadne údaje o pozíciách",
+      "rankingEmptyWaiting": "Pozície sa tu zobrazia, keď kontrola vráti použiteľné výsledky.",
+      "rankingEmptyFailed": "Prvá kontrola pozícií zlyhala, preto pre toto zobrazenie nie sú žiadne výsledky.",
+      "rankingEmptyRunDetails": "Zobraziť podrobnosti kontroly",
+      "rankingEmptyFailedRuns": "Zobraziť neúspešné behy",
+      "freshnessUnknown": "Pokrytie aktuálnymi údajmi nie je známe.",
+      "freshCoverage": "Počet aktuálnych určených cieľov: {count}.",
+      "invalidPreset": "Táto predvoľba dashboardu nie je k dispozícii. Vyber dostupnú predvoľbu.",
+      "scopeNotMeasured": "Tento rozsah nie je určený. Žiadna metrika pozícií sa nevypočítala.",
+      "widgetLoadOnSave": "Ulož toto rozloženie, aby sa načítali údaje sekcie.",
+      "healthUnknown": "Stav kontrol nie je k dispozícii. To neznamená nulový počet zlyhaní.",
+      "budgetUnknown": "Stav rozpočtu nie je známy. Toto zobrazenie nespúšťa platené kontroly.",
+      "preferenceUnavailable": "Uložené rozloženie dashboardu nie je v tejto verzii k dispozícii.",
+      "preferencePreserved": "Tvoje uložené rozloženie aj koncept sú zachované. Ukladanie je zablokované, kým sa neskontroluje kompatibilná aktuálna revízia.",
+      "reloadPreference": "Znova načítať uložené rozloženie",
+      "preferenceReloadFailed": "Uložené rozloženie sa nepodarilo znova načítať. Tvoj koncept je zachovaný.",
+      "preferenceRevision": "Aktuálna revízia rozloženia: {revision}",
+      "unsavedDraft": "Neuložený koncept rozloženia. Uložené rozloženie sa nezmenilo.",
+      "viewDetails": "O tomto zobrazení",
+      "viewHelp": "Toto zobrazenie ukazuje uložené výsledky. Nespúšťa kontroly.",
+      "viewHelpClose": "Zavrieť"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minúta} few {# minúty} many {# minúty} other {# minút}}",
+      "hours": "{count, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodín}}",
+      "days": "{count, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+      "weeks": "{count, plural, one {# týždeň} few {# týždne} many {# týždňa} other {# týždňov}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Späť do aplikácie",
+        "description": "Požiadavku sa nepodarilo dokončiť. Skús to znova alebo sa vráť do aplikácie, kým sa táto stránka neobnoví.",
+        "retry": "Skúsiť znova",
+        "status": "500 - chyba servera",
+        "title": "V aplikácii nastala chyba"
+      },
+      "notFound": {
+        "backToApp": "Späť do aplikácie",
+        "description": "Táto stránka sa mohla presunúť, alebo nikdy neexistovala.",
+        "status": "404 - nenájdené",
+        "title": "Táto stránka nie je k dispozícii"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Rozpočet výdavkov nasadenia je vyčerpaný.",
+      "budgetMissing": "Chýba rozpočet výdavkov projektu. Požiadaj vlastníka projektu, aby nastavil mesačný rozpočet v časti „Nastavenia > Spotreba“.",
+      "genericFallback": "Akciu sa nepodarilo dokončiť.",
+      "rateLimited": "Príliš veľa požiadaviek. Skús to neskôr.",
+      "serverComponentDigest": "Kontrola zlyhala na našej strane (ref {digest}). Skús to o chvíľu.",
+      "staleDeployment": "Došlo k aktualizácii bisibility, kým bola táto stránka otvorená. Obnov aplikáciu a pokračuj. Neuložené zmeny sa stratia.",
+      "verificationFailed": "Overenie zlyhalo. Skús to znova.",
+      "usageReconciliationRequired": "Spotreba poskytovateľa nie je úplne potvrdená. Pred ďalšou platenou požiadavkou skontroluj a zosúlaď históriu spotreby."
+    },
+    "firstCheck": {
+      "action": "Spustiť prvú kontrolu",
+      "cancel": "Zrušiť",
+      "confirm": "Potvrdiť a spustiť",
+      "loading": "Načítavajú sa podrobnosti behu...",
+      "manualRunDescription": "Tento ručný beh spustí kontroly hneď, mimo harmonogramu.",
+      "providerOrder": "Záložné poradie poskytovateľov",
+      "providerOrderAriaLabel": "Záložné poradie poskytovateľov SERP",
+      "retry": "Zopakovať",
+      "starting": "Spúšťa sa...",
+      "title": "Spustiť prvú kontrolu",
+      "unavailable": "Podrobnosti behu nie sú k dispozícii.",
+      "errors": {
+        "checkInProgress": "Pre toto kľúčové slovo už prebieha kontrola pozície.",
+        "keywordArchived": "Toto kľúčové slovo už nie je dostupné na kontrolu pozície.",
+        "loadPlan": "Podrobnosti behu sa nepodarilo načítať.",
+        "marketInactive": "Tento trh je neaktívny a kontroly pozícií sa na ňom nedajú spustiť.",
+        "start": "Prvú kontrolu pozície sa nepodarilo spustiť."
+      },
+      "notices": {
+        "budgetExhausted": "Mesačný rozpočet kontrol pozícií je vyčerpaný.",
+        "noneReady": "Na prvú kontrolu nie sú pripravené žiadne kľúčové slová.",
+        "providerMissing": "Pred spustením kontrol vyber zdroj údajov.",
+        "raiseBudget": "Zvýšiť rozpočet",
+        "sampleProject": "Vzorové projekty nespúšťajú skutočné kontroly.",
+        "reviewUsage": "Skontrolovať spotrebu"
+      },
+      "scope": {
+        "allReady": "Všetky pripravené ({count, number})",
+        "budget": "Rozpočet",
+        "depth": "Hĺbka",
+        "depthValue": "Top {value, number}",
+        "desktop": "Desktop",
+        "device": "Zariadenie",
+        "engine": "Vyhľadávač",
+        "google": "Google",
+        "firstKeyword": "Prvé kľúčové slovo",
+        "frequency": "Frekvencia",
+        "location": "Lokalita",
+        "mobile": "Mobil",
+        "runAriaLabel": "Rozsah behu - {count, number} {count, plural, one {pripravené kľúčové slovo} few {pripravené kľúčové slová} many {pripraveného kľúčového slova} other {pripravených kľúčových slov}}",
+        "title": "Rozsah kontroly",
+        "queueDetail": "Prvé kľúčové slovo sa spustí hneď; {count, number} {count, plural, one {zostávajúce kľúčové slovo sa zaradí} few {zostávajúce kľúčové slová sa zaradia} many {zostávajúceho kľúčového slova sa zaradí} other {zostávajúcich kľúčových slov sa zaradí}} do frontu kontrol."
+      },
+      "frequency": {
+        "custom_cron": "Vlastný cron",
+        "daily": "Denne",
+        "manual": "Manuálne",
+        "monthly": "Mesačne",
+        "paused": "Pozastavené",
+        "weekly": "Týždenne"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} z {cap}",
+        "budgetWithoutCap": "{spent} tento mesiac",
+        "estimated": "Odhad nákladov",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Aplikácia nedokázala zobraziť túto stránku. Načítaj ju znova.",
+      "retry": "Znova načítať aplikáciu",
+      "title": "Niečo sa pokazilo"
+    },
+    "humanVerification": {
+      "ariaLabel": "Overenie, že nie si robot",
+      "complete": "Overenie je dokončené.",
+      "expired": "Platnosť overenia vypršala. Vykonaj ho znova.",
+      "failed": "Overenie zlyhalo. Skús to znova.",
+      "unavailable": "Overenie, že nie si robot, teraz nie je k dispozícii."
+    },
+    "language": {
+      "english": "Angličtina",
+      "label": "Jazyk"
+    },
+    "localMonitors": {
+      "title": "Lokálne monitory",
+      "create": "Vytvoriť monitor",
+      "edit": "Upraviť monitor",
+      "definition": "Konfigurácia monitora",
+      "subject": "Lokalita firmy",
+      "manageSubjects": "Spravovať lokality firmy",
+      "reviewIntegrations": "Skontrolovať poskytovateľov",
+      "setupOnly": "Uložením monitora uložíš jeho konfiguráciu. Nespustia sa tým kontroly ani nevzniknú poplatky.",
+      "noSubjects": "Najprv pridaj aktívnu lokalitu firmy a potom ju výslovne vyber.",
+      "moreSubjects": "Ďalšie lokality firmy",
+      "useCurrentIdentity": "Použiť aktuálnu identitu lokality",
+      "keywords": "Kľúčové slová",
+      "searchKeywords": "Hľadať existujúce kľúčové slová",
+      "search": "Hľadať",
+      "selectedKeywords": "Vybrané: {count} (najviac 20)",
+      "noKeywords": "Na tejto stránke nie sú žiadne kľúčové slová. Skús iné hľadanie.",
+      "moreKeywords": "Ďalšie kľúčové slová",
+      "targetCount": "Kombinácie kľúčového slova a bodu: {count} (najviac 100)",
+      "validation": "Skontroluj názov, lokalitu, kľúčové slová, súradnice, podporovaný jazyk, operačný systém a priblíženie mapy. Over, či počet cieľov neprekračuje 100.",
+      "save": "Uložiť konfiguráciu",
+      "saving": "Ukladá sa…",
+      "cancel": "Zrušiť",
+      "status": "Stav",
+      "points": "Body",
+      "revision": "Revízia",
+      "visibility": "Zobrazenie monitorov",
+      "activeOnly": "Aktívne monitory",
+      "includingArchived": "Zahrnúť archivované monitory",
+      "moreMonitors": "Ďalšie monitory",
+      "empty": "Zatiaľ žiadne monitory. Vytvor monitor z existujúcej lokality firmy.",
+      "readOnly": "Túto konfiguráciu môžeš čítať. Zmeniť ju môže editor projektu.",
+      "readError": "Uložené údaje sa nepodarilo načítať. Skús to znova.",
+      "back": "Späť na monitory",
+      "archive": "Archivovať",
+      "archiveConfirm": "Archivovať tento monitor? Jeho konfigurácia a história zostanú zachované.",
+      "confirmArchive": "Potvrdiť archiváciu",
+      "mode": "Uložený zámer harmonogramu",
+      "launchUnavailable": "Spúšťanie kontrol z tohto monitora zatiaľ nie je dostupné. Dostupnosť poskytovateľa skontroluj v časti „Poskytovatelia“.",
+      "configuredPoints": "Nastavené body",
+      "pointHelp": "Toto sú uložené súradnice vzorkovania. Výsledky nie sú k dispozícii, kým sa beh výslovne neprepojí s touto revíziou monitora.",
+      "point": "Bod",
+      "row": "Riadok",
+      "column": "Stĺpec",
+      "result": "Zaznamenaný výsledok",
+      "resultUnavailable": "Nie je k dispozícii",
+      "definitionHistory": "História konfigurácie",
+      "revisionNumber": "Revízia {revision}",
+      "showHistory": "Zobraziť uložené revízie",
+      "moreHistory": "Staršie revízie",
+      "axesHelp": "Pre Maps vyber operačný systém a priblíženie mapy. Uloženie zmenených volieb vytvorí revíziu. Pred spustením kontrol skontroluj jej náklady a znova ich potvrď.",
+      "fields": {
+        "name": "Názov",
+        "latitude": "Zemepisná šírka stredu",
+        "longitude": "Zemepisná dĺžka stredu",
+        "language": "Kód jazyka vyhľadávania",
+        "spacing": "Rozostup bodov (metre)",
+        "cutoff": "Najviac výsledkov na bod",
+        "surface": "Prostredie vyhľadávania",
+        "device": "Zariadenie",
+        "grid": "Veľkosť mriežky",
+        "subjectReference": "Referencia lokality firmy",
+        "identityRevision": "Revízia identity lokality",
+        "engine": "Vyhľadávač",
+        "resultKind": "Typ výsledku",
+        "rankScale": "Stupnica pozícií",
+        "operatingSystem": "Operačný systém",
+        "zoom": "Priblíženie mapy",
+        "calendarReference": "Referencia kalendára",
+        "calendarEpoch": "Verzia kalendára",
+        "frequency": "Frekvencia",
+        "cron": "Výraz cron",
+        "timeOfDay": "Čas dňa",
+        "timezone": "Časové pásmo kalendára",
+        "jitter": "Náhodný posun harmonogramu",
+        "configuredDepth": "Nastavená hĺbka kalendára",
+        "providerPolicy": "Nastavená politika poskytovateľa",
+        "retainedGrid": "7 × 7 (uchovaná história)",
+        "gridPilotHelp": "Pilotná verzia podporuje mriežky 1 × 1, 3 × 3 a 5 × 5. Väčšie mriežky vyžadujú samostatné schválenie rozsahu a rozpočtu."
+      },
+      "surfaces": {
+        "maps": "Výsledky v Maps",
+        "local_finder": "Výsledky v Local Finder"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil",
+        "unknown": "Neznáme zariadenie"
+      },
+      "states": {
+        "active": "Aktívny",
+        "archived": "Archivovaný"
+      },
+      "modes": {
+        "archived": "Archivovaný harmonogram",
+        "manual": "Manuálny",
+        "paused": "Pozastavený",
+        "scheduled": "Naplánovaný zámer",
+        "unknown": "Neznámy"
+      },
+      "readiness": {
+        "archived": "Tento monitor je archivovaný.",
+        "subject_changed": "Lokalita firmy sa zmenila. Skontroluj ju a ulož novú revíziu.",
+        "keyword_changed": "Vybrané kľúčové slovo sa zmenilo alebo nie je dostupné. Skontroluj výber.",
+        "manual": "Opakované spúšťanie nie je zapnuté.",
+        "paused": "Uložený zámer harmonogramu je pozastavený.",
+        "schedule_archived": "Uložený harmonogram je archivovaný. Manuálne kontroly tento monitor naďalej používajú.",
+        "definition_changed": "Harmonogram odkazuje na staršiu konfiguráciu.",
+        "calendar_changed": "Kalendár sa zmenil alebo nie je dostupný. Skontroluj ho pred naplánovaním."
+      },
+      "errors": {
+        "conflict": "Uložená konfigurácia sa zmenila. Pred ďalším uložením ju znova načítaj a skontroluj.",
+        "invalid": "Niektoré polia konfigurácie sú neplatné. Skontroluj formulár.",
+        "forbidden": "Na zmenu tohto projektu už nemáš oprávnenie.",
+        "unavailable": "Požadovaná lokalita alebo monitor nie sú dostupné. Načítaj ich znova a skús to ešte raz."
+      },
+      "reload": "Znova načítať aktuálnu konfiguráciu",
+      "capturedScope": "Uložený rozsah merania",
+      "capturedCalendar": "Uložený kalendár",
+      "noSavedCalendar": "Pre tento zámer nie je uložený kalendár.",
+      "unrestricted": "Bez obmedzenia",
+      "notSet": "Nenastavené",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local Pack",
+        "map_listing": "Záznam v Maps",
+        "listing": "Záznam v Local Finder"
+      },
+      "rankScales": {
+        "pack_slot": "Pozícia v Local Packu",
+        "maps_organic": "Organická pozícia v Maps",
+        "finder_organic": "Organická pozícia v Local Finder",
+        "finder_group": "Skupina záznamov v Local Finder (vrátane reklamných pozícií)"
+      },
+      "frequencies": {
+        "daily": "Denne",
+        "weekly": "Týždenne",
+        "monthly": "Mesačne",
+        "custom_cron": "Vlastný cron"
+      },
+      "manual": {
+        "title": "Spustiť tento monitor",
+        "help": "Vyber pripojenie, skontroluj celkový počet úloh a poplatok poskytovateľa a potom potvrď. Otvorenie tohto panela ani obnovenie uloženého stavu nekontaktuje poskytovateľa.",
+        "connection": "Pripojenie poskytovateľa",
+        "chooseConnection": "Vybrať pripojenie",
+        "noConnection": "Ak chceš spustiť tento monitor, pripoj podporovaného poskytovateľa v časti „Poskytovatelia“.",
+        "preview": "Skontrolovať beh",
+        "consent": "Potvrdiť poplatok poskytovateľa",
+        "taskCount": "Počet úloh (kľúčové slovo a bod) v tomto behu: {count}.",
+        "expires": "Cenová ponuka vyprší: {time}",
+        "consentHelp": "Potvrdenie povolí len tento beh. Nezapne harmonogram.",
+        "confirmLaunch": "Potvrdiť a spustiť",
+        "refreshRecorded": "Obnoviť uložený stav",
+        "noRun": "Zatiaľ nie je uložený žiadny beh.",
+        "recordedRun": "Posledný uložený beh",
+        "progress": "Dokončené úlohy: {complete} z {total}",
+        "receiptHelp": "Neznáme prijatie zostáva nevyriešené. Obnovenie nikdy znova neodošle úlohu ani neprevezme výsledky od poskytovateľa.",
+        "keyword": "Kľúčové slovo",
+        "point": "Bod",
+        "coordinate": "Súradnice",
+        "status": "Uložený stav",
+        "pointNumber": "Bod {number}",
+        "unknown": "Neznáme",
+        "nativeCents": "Americké centy",
+        "errors": {
+          "forbidden": "Tento monitor nemôžeš spustiť.",
+          "invalid": "Skontroluj nastavenia vybraného behu.",
+          "conflict": "Monitor alebo jeho pripojenie sa zmenili. Skontroluj nový beh.",
+          "expired": "Cenová ponuka vypršala. Skontroluj nový beh.",
+          "unavailable": "Tento beh teraz nie je dostupný. Pred ďalším pokusom obnov uložený stav."
+        },
+        "unavailable": {
+          "capability_unregistered": "Táto funkcia lokálneho vyhľadávania nie je zaregistrovaná. Vyber podporovanú konfiguráciu.",
+          "connection_unavailable": "Toto pripojenie nie je dostupné. Skontroluj ho v časti „Poskytovatelia“.",
+          "unsupported": "Poskytovateľ túto konfiguráciu monitora nepodporuje. Uprav jej nastavenia vyhľadávania.",
+          "pricing_unavailable": "Úplný poplatok poskytovateľa nie je známy. Platený beh sa nedá spustiť.",
+          "worker_unavailable": "Vykonávací proces je vypnutý. Zapni ho pred zaradením behu do frontu."
+        },
+        "states": {
+          "awaiting_dispatch": "Čaká na spustenie",
+          "cancelled": "Zrušený",
+          "needs_provider_evidence": "Prijatie poskytovateľom nie je známe",
+          "pending_reconciliation": "Podklady treba skontrolovať",
+          "accounting_pending": "Potvrdzuje sa poplatok poskytovateľa",
+          "awaiting_collection": "Prijatý; čaká sa na výsledky",
+          "owner_release_pending": "Dokončuje sa uložený výsledok",
+          "complete": "Dokončený",
+          "unavailable": "Nedostupný"
+        },
+        "queue": {
+          "queued": "Beh je vo fronte. Vykonávací proces pred spustením znova skontroluje schválený rozsah a cenu.",
+          "running": "Vykonávací proces spracúva tento beh.",
+          "blocked": "Tento beh treba skontrolovať. Jeho uložené výsledky a nevyriešené poplatky zostávajú zachované.",
+          "complete": "Vykonávací proces tento beh dokončil."
+        },
+        "loadingRecorded": "Načítava sa uložený stav…",
+        "activationRequired": "Na spustenie tejto akcie aktivuj platený plán."
+      },
+      "recurring": {
+        "title": "Opakované lokálne merania",
+        "loading": "Načítava sa uložený harmonogram…",
+        "unavailable": "Harmonogram sa nepodarilo skontrolovať. Načítaj ho znova a over prístup, zmeny zdroja alebo konfiguráciu vykonávacieho procesu.",
+        "disabled": "Automatické lokálne vykonávanie je v tomto nasadení vypnuté. Operátor musí pred schválením výslovne zapnúť existujúci vykonávací proces. Uložené behy zostávajú dostupné na čítanie.",
+        "calendar": "Kalendár",
+        "chooseCalendar": "Vybrať existujúci kalendár",
+        "projectTimezone": "Časové pásmo projektu",
+        "connection": "Pripojenie s vlastným kľúčom",
+        "chooseConnection": "Vybrať pripojenie",
+        "perOccurrence": "Najviac na meranie (USD)",
+        "total": "Celkový strop vystavených ponúk (USD)",
+        "maximumOccurrences": "Maximálny počet meraní",
+        "validUntil": "Koniec schválenia (tvoj miestny čas)",
+        "invalid": "Skontroluj povinné polia a limity.",
+        "policy": "Schváľ presne túto mriežku a kalendár. Každé meranie v termíne dostane novú cenovú ponuku v rámci zachytenej verzie ceny a stropu. Zmeškané celé intervaly sa preskočia. Úlohy s neznámym stavom prijatia bránia opätovnému nákupu. Vystavené ponuky sa konzervatívne započítavajú do celkového stropu, aj keď sa neodošle žiadna úloha.",
+        "review": "Skontrolovať schválenie opakovaných behov",
+        "next": "Najbližší nastavený termín",
+        "validThrough": "Schválenie sa končí",
+        "issuedCeiling": "Vystavené oprávnenie na ponuky",
+        "status": "Uložený stav",
+        "noApproval": "Pre tento zámer harmonogramu nie je aktívne žiadne platené opakované schválenie.",
+        "tooManyChoices": "Počet možností presahuje kapacitu tohto formulára. Pred kontrolou zúž výber alebo archivuj kalendáre a pripojenia.",
+        "pause": "Pozastaviť budúce merania",
+        "reviewNotice": "Toto potvrdenie povoľuje budúce merania do zvoleného konca a zvolených limitov. Teraz neodošle žiadnu požiadavku poskytovateľovi.",
+        "capturedCalendar": "Kalendár: {frequency}, {timezone}",
+        "quoted": "Aktuálna presná ponuka",
+        "approve": "Schváliť opakované merania",
+        "cancel": "Zrušiť",
+        "states": {
+          "active": "Aktívne oprávnenie",
+          "blocked": "Zablokované; skontroluj znova",
+          "finished": "Platnosť oprávnenia sa skončila"
+        },
+        "frequencies": {
+          "daily": "denne",
+          "weekly": "týždenne",
+          "monthly": "mesačne",
+          "custom_cron": "vlastný kalendár"
+        },
+        "activationRequired": "Na spustenie tejto akcie aktivuj platený plán."
+      },
+      "results": {
+        "title": "Výsledky behu",
+        "history": "História behov",
+        "rank": "Kvalifikovaná pozícia firmy",
+        "unknown": "Neznáme",
+        "evidence": "Dôkaz",
+        "freshness": "Čerstvosť",
+        "observedAt": "Pozorované",
+        "receipt": "Stav potvrdenia",
+        "points": "Namerané body",
+        "grid": "Vzorkovaná mriežka bodov",
+        "business": "Firma",
+        "nativeGroup": "Pôvodná pozícia v skupine",
+        "nativeAbsolute": "Pôvodná absolútna pozícia",
+        "promotion": "Propagácia",
+        "identityMatch": "Zhoda identity",
+        "pointEvidence": "Uchované záznamy bodu",
+        "scope": "Zachytený rozsah",
+        "reason": "Dôvod kvality",
+        "none": "Žiadny",
+        "observedRank": "Pozorovaná pozícia pred kvalifikáciou rozsahu",
+        "loading": "Načítavajú sa uchované podklady…",
+        "seedHelp": "Súradnice sú východiskové body dopytu, ktoré poskytovateľ potvrdil. Nepreukazujú, z akej presnej polohy sa dopyt vykonal. Bez potvrdenia zostáva stav neznámy.",
+        "unavailable": "Tento uložený beh nie je dostupný pre vybraný projekt, monitor ani čas.",
+        "empty": "Zatiaľ žiadne uložené behy. Beh vyžaduje výslovný náhľad a potvrdenie nákladov.",
+        "asOf": "Prehľad k",
+        "accountingHelp": "Podklady sa vyberajú k času reportu. Potvrdenie a účtovanie zobrazujú svoj aktuálny stav.",
+        "topN": "Pozorovaný Top {n}",
+        "observedCoverage": "Pozorované pokrytie",
+        "dataCoverage": "Pokrytie čerstvých údajov",
+        "bounds": "Hranice vzorky",
+        "comparisonHelp": "Čerstvosť sa riadi aktuálnou politikou projektu a pôvodným uloženým zámerom monitora. Porovnanie vyžaduje kompatibilné zachytené rozsahy.",
+        "exportCsv": "Exportovať Local CSV v1",
+        "exportJson": "Exportovať Local JSON v1",
+        "pointHistory": "História bodu",
+        "pointHistoryHelp": "Uložené pokusy pre tento presný bod, kľúčové slovo, identitu a politiku vo vybranom intervale. Zmenený rozsah začína samostatnú históriu.",
+        "pointHistoryMore": "Načítať staršie pokusy",
+        "evidenceStates": {
+          "positive": "Potvrdená pozícia",
+          "known_absent": "Preukázaná neprítomnosť",
+          "unknown": "Neznáme",
+          "unsupported": "Nepodporované",
+          "not_observed": "Nezaznamenané"
+        },
+        "freshnessStates": {
+          "fresh": "Čerstvé",
+          "stale": "Zastarané",
+          "unknown": "Neznáme"
+        },
+        "matchStates": {
+          "confirmed": "Potvrdené",
+          "candidate": "Kandidát",
+          "rejected": "Zamietnuté",
+          "unavailable": "Nedostupné"
+        },
+        "promotionStates": {
+          "organic": "Organické",
+          "promoted": "Propagované",
+          "unknown": "Neznáme"
+        },
+        "reasonStates": {
+          "not_completed": "Nedokončené",
+          "unsupported": "Nepodporovaný rozsah",
+          "missing_scope": "Chýba potvrdenie rozsahu",
+          "scope_mismatch": "Rozsah sa líši",
+          "missing_normalization": "Chýbajú podklady k normalizácii",
+          "invalid_position": "Neplatná pôvodná pozícia",
+          "insufficient_depth": "Príliš malá hĺbka zachytenia",
+          "current_scope_unavailable": "Aktuálny rozsah nie je dostupný",
+          "unproven_absence": "Neprítomnosť nie je preukázaná",
+          "future_observation": "Budúce pozorovanie",
+          "missing_observation_time": "Chýba čas pozorovania"
+        },
+        "historyWindow": "Obdobie histórie",
+        "allHistory": "Celá uchovaná história",
+        "historyDays": "Posledné dni: {days}",
+        "customHistory": "Vlastný interval",
+        "historyWindowHelp": "Obdobia sa končia v uloženom čase reportu a počítajú sa v uplynutých 24-hodinových dňoch. Dátumy používajú časové pásmo tvojho reportu. Zobrazenie histórie nespúšťa meranie.",
+        "historyBounds": "Od {from} do {to}",
+        "historyCount": "{count, plural, one {# uložený beh v tomto intervale} few {# uložené behy v tomto intervale} many {# uloženého behu v tomto intervale} other {# uložených behov v tomto intervale}}",
+        "matcherVersionMixed": "Toto meranie používa rôzne pravidlá párovania. Výsledky jednotlivých bodov zostávajú dostupné. Spoločná metrika pozícií nie je k dispozícii."
+      },
+      "retry": {
+        "title": "Zopakovať vybrané neúspešné body",
+        "help": "Vyber len pôvodné úlohy, ktoré boli preukázateľne zamietnuté alebo nikdy neodoslané. Ide o nový platený beh s novou cenovou ponukou. Pri prijatých alebo nevyriešených úlohách sa musí dokončiť zber výsledkov alebo zosúladenie v pôvodnom behu.",
+        "parentCount": "Pôvodný beh, počet cieľov: {count}.",
+        "childScope": "Vybrané opakovanie, pôvodné ciele: {selected} z {parent}. Pokrytie opisuje len tento výber.",
+        "selection": "Pôvodné body",
+        "point": "Bod {point}",
+        "confirm": "Potvrdiť platené opakovanie podmnožiny",
+        "queued": "Opakovanie zaradené do frontu: {id}",
+        "reasons": {
+          "eligible_rejected": "Preukázané zamietnutie",
+          "eligible_unsent": "Preukázané neodoslanie",
+          "accepted_original": "Prijaté: prevziať výsledok pôvodnej úlohy",
+          "unknown_acceptance": "Nevyriešené prijatie: zosúladiť pôvodnú úlohu",
+          "in_progress": "Pôvodná úloha prebieha",
+          "accounting_pending": "Čaká sa na účtovanie",
+          "reconciliation_pending": "Čaká sa na zosúladenie",
+          "owner_retained": "Pôvodný vlastník je zachovaný",
+          "proof_unavailable": "Pôvodné podklady ku konečnému stavu nie sú k dispozícii"
+        }
+      },
+      "center": {
+        "title": "Stred merania",
+        "help": "Vyber uloženú lokalitu, ak chceš skopírovať jej súradnice. Sledovaná firma zostáva rovnaká.",
+        "choose": "Vybrať uloženú lokalitu",
+        "search": "Hľadať názov alebo adresu",
+        "missingCoordinates": "Žiadne uložené súradnice",
+        "empty": "Zatiaľ nie sú uložené žiadne súradnice. Pridaj ich k lokalite firmy alebo ich zadaj nižšie.",
+        "manual": "Rozšírené: zadať súradnice",
+        "previewEmpty": "Vyber stred, aby sa zobrazil náhľad meracích bodov.",
+        "preview": "{count, plural, one {# plánovaný bod} few {# plánované body} many {# plánovaného bodu} other {# plánovaných bodov}}",
+        "previewSpacing": "Rozostup bodov: {metres} m",
+        "previewHelp": "Rozloženie bodov, sever hore. Žiadne výsledky sa zatiaľ nemerali.",
+        "showPoints": "Zobraziť súradnice bodov",
+        "previewInvalid": "Z týchto nastavení nevznikne mriežka. Skontroluj súradnice a rozostup bodov."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Vybrať trh",
+      "paused": "Pozastavený",
+      "add": "Pridať {count, plural, one {trh} few {# trhy} many {# trhu} other {# trhov}}",
+      "addMarkets": "Pridať trhy",
+      "allLanguages": "Všetky jazyky",
+      "cancel": "Zrušiť",
+      "catalog": "Katalóg",
+      "desktop": "Desktop",
+      "estimateProviderCost": "Odhadnúť náklady poskytovateľa",
+      "languages": "Jazyky",
+      "location": "Lokalita",
+      "locationCity": "Mesto",
+      "locationClearSearch": "Vymazať hľadanie lokality",
+      "locationCountries": "Krajiny",
+      "locationNoMatching": "Žiadne zodpovedajúce lokality. Skús iný názov alebo vyber krajinu.",
+      "locationRegion": "Región",
+      "locationRegionsAndCities": "Regióny a mestá",
+      "locationSearching": "Hľadajú sa lokality...",
+      "markets": "Trhy",
+      "mobile": "Mobil",
+      "moreLanguages": "Ďalšie jazyky",
+      "newMarket": "Nový trh",
+      "noMatchingLanguages": "Tomuto hľadaniu nezodpovedá žiadny podporovaný jazyk.",
+      "noVolume": "bez hľadanosti/KD",
+      "researchUnavailable": "{language}: pre tento trh nie sú údaje o hľadanosti ani náročnosti - pozície sa sledujú normálne.",
+      "searchAllLanguages": "Hľadať všetky podporované jazyky",
+      "searchMarkets": "Hľadať trhy...",
+      "searchMoreLanguages": "Hľadať ďalšie jazyky",
+      "selected": "{count, plural, one {# vybraný trh} few {# vybrané trhy} many {# vybraného trhu} other {# vybraných trhov}}",
+      "suggestedLanguages": "Navrhované jazyky",
+      "suggestedOnly": "Len navrhované",
+      "tracked": "Sledované",
+      "trackedMarkets": "Sledované trhy"
+    },
+    "measurementHelp": {
+      "explain": "Vysvetliť: {title}",
+      "close": "Zavrieť",
+      "glossary": "Úplné vysvetlenie: {title}",
+      "unknownVersion": "Podrobná definícia nie je pre túto verziu k dispozícii.",
+      "neutralDefinition": "Tento prehľad identifikuje meranie, ale jeho podrobná definícia nie je k dispozícii.",
+      "contextLoading": "Kontext prehľadu sa načítava. Definícia zostáva k dispozícii.",
+      "contextError": "Kontext prehľadu nie je k dispozícii. To neznamená nulový výsledok.",
+      "unknownValue": "Neznáme",
+      "counts": {
+        "expected": "Očakávané ciele",
+        "measured": "Jednoznačne určené zaznamenané ciele",
+        "ranked": "Ciele s pozíciou",
+        "knownAbsent": "Potvrdená neprítomnosť",
+        "unknown": "Neznáme výsledky",
+        "neverChecked": "Nikdy nezaznamenané",
+        "failed": "Neúspešné pokusy",
+        "stale": "Zastarané pozorovania",
+        "unsupported": "Nepodporované",
+        "freshDeterminate": "Čerstvé určené ciele",
+        "comparable": "Porovnateľné spárované ciele",
+        "metricEligible": "Ciele spôsobilé pre metriku",
+        "unknownFreshness": "Ciele s neznámou aktuálnosťou údajov"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organická viditeľnosť",
+          "versions": {
+            "v1": {
+              "definition": "Verziovaný index organických výsledkov na prvých 20 pozíciách.",
+              "interpretation": "Index čítaj spolu s pozorovaným pokrytím, počtami čerstvých určených cieľov a porovnateľnými cieľmi.",
+              "limitation": "Toto nie je návštevnosť ani počet potenciálnych zákazníkov. Neznáme výsledky neznamenajú potvrdenú neprítomnosť. Samotná zmena pokrytia nedokazuje zlepšenie."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Miera organického Top 10",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Podiel spôsobilých určených cieľov potvrdených v organickom Top 10.",
+              "interpretation": "Mieru čítaj spolu s očakávaným počtom, nameraným počtom a počtom cieľov s pozíciou v tom istom rozsahu.",
+              "limitation": "Neznáme ciele nie sú ani umiestnené, ani neprítomné. Rovnaké percento môže opisovať rôzne pokrytie. Porovnanie vyžaduje porovnateľnú skupinu."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organická pozícia",
+          "versions": {
+            "help-v1": {
+              "definition": "Potvrdená pozícia organického odkazu na jeho uvedenej stupnici pozícií.",
+              "interpretation": "Pozície porovnávaj len v rámci kompatibilného rozsahu vyhľadávania a metodiky.",
+              "limitation": "Umiestnenie firmy v miestnych výsledkoch, záznam v Maps ani prítomnosť prvku vo výsledkoch vyhľadávania sa nepovažujú za organickú pozíciu. Neznámym ani chýbajúcim výsledkom sa nepriraďuje náhradná pozícia."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Prítomnosť prvku vo vyhľadávaní",
+          "versions": {
+            "help-v1": {
+              "definition": "Či sa vo výsledkoch vyhľadávania pozoroval blok, napríklad lokálne výsledky Google: firmy s mapou v bežných výsledkoch Google.",
+              "interpretation": "Viditeľný blok a potvrdený cieľ v ňom sú samostatné pozorovania.",
+              "limitation": "Žiadny pozorovaný blok, žiadna potvrdená firma, neznáma identita a nepodporované meranie znamenajú rôzne veci."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokálne výsledky Google",
+          "versions": {
+            "help-v1": {
+              "definition": "Firmy s mapou v bežných výsledkoch Google. Slot firmy označuje výslovne potvrdenú pobočku.",
+              "interpretation": "Pozorovanie určuje stabilná identita pobočky spolu s pôvodným blokom, stránkou a slotom.",
+              "limitation": "Spoločná doména alebo podobný názov je len kandidátom. Propagované výsledky a výsledky s neznámou propagáciou nepatria medzi organické. Maps a Local Finder používajú samostatné stupnice."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Pozícia v Maps",
+          "versions": {
+            "help-v1": {
+              "definition": "Potvrdená pozícia záznamu na ploche Google Maps, na vlastnej stupnici pozícií.",
+              "interpretation": "Záznamy v Maps oddeľuj od bežných výsledkov Google a od Local Finder.",
+              "limitation": "Toto vysvetlenie neznamená, že meranie v Maps je dostupné. Nepodporované meranie nie je chýbajúca firma ani nulová pozícia."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Pozícia v Local Finder",
+          "versions": {
+            "help-v1": {
+              "definition": "Potvrdená pozícia záznamu v rozšírenom zobrazení lokálnych výsledkov Google, na vlastnej stupnici.",
+              "interpretation": "Záznamy v Local Finder oddeľuj od slotov firiem v bežných výsledkoch a od Maps.",
+              "limitation": "Toto vysvetlenie nezapína meranie v Local Finder. Neznáme alebo nepodporované pozorovania nedokazujú neprítomnosť."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Priemerná pozícia umiestnených",
+          "versions": {
+            "help-v1": {
+              "definition": "Priemerná pozícia cieľov s potvrdenou pozíciou v jednom kompatibilnom rozsahu a na jednej stupnici pozícií.",
+              "interpretation": "Spolu s priemerom čítaj počet cieľov s pozíciou a pokrytie.",
+              "limitation": "Neprítomné a neznáme ciele nedostanú pozíciu 0 ani 101. Samotná strata pozorovaní nedokazuje zlepšenie."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Čas pozorovania",
+          "versions": {
+            "help-v1": {
+              "definition": "Čas, keď sa zaznamenal výsledok vyhľadávania, nie čas načítania reportu alebo údajov z vyrovnávacej pamäte.",
+              "interpretation": "Požadovaný čas, zaznamenaný čas, čas pozorovania a čas, ku ktorému sa prehľad vzťahuje, majú rôzny význam.",
+              "limitation": "Načítanie výsledku z vyrovnávacej pamäte nevytvorí nový záznam ani neaktualizuje staré údaje. Chýbajúce historické časové značky zostávajú neznáme."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Kvalita údajov a pokrytie",
+          "versions": {
+            "help-v1": {
+              "definition": "Pozorované pokrytie opisuje určené uchované pozorovania. Čerstvé pokrytie navyše vyžaduje výslovnú politiku čerstvosti.",
+              "interpretation": "Každý z týchto počtov čítaj osobitne: očakávaný, pozorovaný, čerstvý určený, neznámy a porovnateľný. Porovnateľný počet opisuje spárované ciele, nie pokrytie.",
+              "limitation": "Údaje s neznámou aktuálnosťou sa nepovažujú za aktuálne. Aj pri neúspešnom pokuse môže byť k dispozícii uchovaný záznam z úspešnej kontroly. Kategórie kvality sa preto môžu prekrývať."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Porovnateľná zmena",
+          "versions": {
+            "help-v1": {
+              "definition": "Zmena medzi záznamami s kompatibilným rozsahom, metodikou, identitou a podkladmi.",
+              "interpretation": "Čítaj spárovaný porovnateľný počet a pôvodné dátumy pozorovania. Zmena v percentuálnych bodoch sa líši od relatívnej percentuálnej zmeny.",
+              "limitation": "Chýbajúca základná hodnota, zmenený rozsah, vstup, výstup alebo opätovný vstup nepredstavujú bežný číselný posun. Samotná zmena zloženia skupiny nedokazuje zlepšenie."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Pozorovaná a želaná URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Pozorovaná URL je stránka, ktorá sa v danom pozorovaní skutočne našla. Želaná URL je nastavený cieľ.",
+              "interpretation": "Pri čítaní výsledku použi pozorovanú URL danej historickej kontroly.",
+              "limitation": "Dnešná ani požadovaná URL nenahradí chýbajúcu URL z historického záznamu. Chýbajúce podklady zostávajú nedostupné."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Spotreba a náklady poskytovateľa",
+          "versions": {
+            "help-v1": {
+              "definition": "Odhad pred vykonaním sa líši od potvrdenej spotreby alebo nákladov poskytovateľa po vyúčtovaní.",
+              "interpretation": "Sumy čítaj v ich pôvodnej jednotke. Náklady poskytovateľa, poplatok zákazníka a kredity aplikácie sú samostatné veličiny.",
+              "limitation": "Kvóta vyhľadávania nie je v USD. Neznámy poplatok nie je nula. Načítanie z vyrovnávacej pamäte nie je nová platená požiadavka. Pomocník nenačítava aktuálne ceny ani nespúšťa kontroly."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Hĺbka výsledkov",
+          "versions": {
+            "help-v1": {
+              "definition": "Požadovaný dosah výsledkov sa líši od dosahu, ktorý pozorovanie preukázalo ako úplný.",
+              "interpretation": "Pri chýbajúcom cieli zohľadni zaznamenaný rozsah, typ výsledku, stupnicu pozícií a podklady o úplnosti.",
+              "limitation": "Samotná požadovaná hĺbka nedokazuje neprítomnosť. Neznáma úplnosť zostáva neznáma. Úplnosť organických výsledkov nedokazuje úplnosť lokálneho bloku."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Lokalita vyhľadávania",
+          "versions": {
+            "help-v1": {
+              "definition": "Miesto, kde sa vyhľadávanie simuluje. Líši sa od adresy firmy aj od identity pobočky.",
+              "interpretation": "Keď poskytovateľ nahradí lokalitu, čítaj nastavený aj skutočný rozsah vyhľadávania.",
+              "limitation": "Jeden záznam pre mesto nepokrýva všetky body v meste. Náhradné údaje za krajinu nedokladajú výsledky v požadovanom meste."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Harmonogram a obnovenie",
+          "versions": {
+            "help-v1": {
+              "definition": "Podľa harmonogramu sa zadávajú požiadavky na nové merania. Obnovením zobrazenia sa načítajú uložené údaje reportu.",
+              "interpretation": "Pôvodný čas pozorovania a výslovnú politiku čerstvosti čítaj nezávisle od toho, kedy sa zobrazenie obnovilo.",
+              "limitation": "Otvorenie pomocníka alebo zobrazenie sekcie nespustí kontrolu u poskytovateľa, nezmení harmonogram ani zo záznamu vo vyrovnávacej pamäti neurobí nový."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organická viditeľnosť",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Verziovaný index organických výsledkov na prvých 20 pozíciách.",
+              "interpretation": "Index čítaj spolu so zaznamenaným pokrytím, počtami aktuálnych jednoznačne určených cieľov a porovnateľnými cieľmi.",
+              "limitation": "Toto nie je návštevnosť ani počet potenciálnych zákazníkov. Neznáme výsledky neznamenajú potvrdenú neprítomnosť. Samotná zmena pokrytia nedokazuje zlepšenie."
+            },
+            "visibility-top20-v2": {
+              "definition": "Sila poradia vážená hľadanosťou v Top 20 Google.",
+              "interpretation": "100 % znamená, že každé merané kľúčové slovo je na prvej pozícii. Započítavajú sa aj potvrdené pozície z kontrol Top 10.",
+              "limitation": "Chýbajúce výsledky zostávajú neznáme, kým pokrytie nedokáže neprítomnosť až po pozíciu 20. Popri tomto skóre kontroluj pokrytie."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of voice konkurentov",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Podiel vybranej domény na lineárnych skóre Top 10 vážených hľadanosťou medzi vybranými doménami.",
+              "interpretation": "Pre všetky domény sa používa rovnaká skupina platných kľúčových slov a rovnaké váhy. Spolu s percentuálnou hodnotou si pozri zaznamenané aj aktuálne pokrytie.",
+              "limitation": "Toto je relatívny index vybraných domén, nie podiel na trhu, návštevnosť ani počet potenciálnych zákazníkov. Neznáme a zastarané pozorovania sú vylúčené. Nulové súčty skóre nedávajú percento. Verzia 2 mení staršie zaobchádzanie s chýbajúcou hľadanosťou a neúplnými pozorovaniami."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Nastavenia merania",
+      "displayHelp": "Úprava, čítanie ani skrytie tohto zobrazenia nespustí meranie ani nezmení harmonogram.",
+      "readOnly": "Nastavenia si môžeš prezrieť. Zmeny merania a harmonogramu nie sú k dispozícii.",
+      "manualOnly": "Len ručné merania. Harmonogram sa tu nevytvára.",
+      "enabled": "Zapnuté",
+      "paused": "Pozastavené",
+      "unavailable": "Nedostupná voľba",
+      "invalidSettings": "Skontroluj označené nastavenia. Použi podporovaný čas, časové pásmo, voľbu kalendára a náhodný posun od 0 do 120 minút.",
+      "preview": "Skontrolovať cenovú ponuku merania",
+      "cancel": "Zrušiť",
+      "selectionChanged": "Vybraný rozsah sa zmenil. Zavri tieto ovládacie prvky a otvor ich znova.",
+      "quoteReview": "Kontrola cenovej ponuky a rozsahu",
+      "scopeReview": "Nastavený a skutočný rozsah",
+      "configured": "Nastavený rozsah",
+      "effective": "Skutočný rozsah",
+      "effectiveUnknown": "Skutočný rozsah nie je známy. Nastavený rozsah nepotvrdzuje, akú polohu použil poskytovateľ.",
+      "geoHelp": "Mesto alebo bod určuje jeden rozsah dopytu, nie pokrytie celej oblasti. Adresa pobočky a lokalita vyhľadávania sú oddelené.",
+      "counts": "Kľúčové slová: {keywords}; ciele: {targets}; spôsobilé ciele: {eligible}.",
+      "overlaps": "Počet ďalších aktívnych behov, ktoré sa prekrývajú s týmto výberom: {count}.",
+      "manualEstimate": "Odhadovaná spotreba jedného ručného behu",
+      "amountUnknown": "Neznáma suma",
+      "estimateHelp": "Sú to odhady v pôvodnej jednotke každého poskytovateľa, nie potvrdená spotreba. Čiastočné sumy pokrývajú len známe ciele. Neznáma hodnota nikdy nie je nula. Meny ani jednotky sa nespájajú.",
+      "scheduleForecast": "Výhľad harmonogramu",
+      "calendarWindow": "Počet termínov od {start} do {end} ({timezone}): {count}. Dodáva ich kalendár servera.",
+      "nextRun": "Najbližší plánovaný termín: {time} ({timezone}).",
+      "nextRunUnknown": "Ďalší termín sa nepodarilo určiť.",
+      "noScheduleForecast": "Výhľad harmonogramu nie je k dispozícii.",
+      "quoteMetadata": "Funkcia {capability}; sadzba {rate}; cenová ponuka vyprší {expiry}.",
+      "budgetRecheck": "Kontroly rozpočtu a spustenia sa pri štarte opakujú. Cenová ponuka nie je rezervácia ani zúčtovaný poplatok.",
+      "scheduleDraft": "Budúci harmonogram",
+      "scheduleHelp": "Úprava tohto konceptu nemení aktuálny harmonogram. Uloženie mení budúce termíny a nikdy nespustí okamžité meranie.",
+      "manualLaunch": "Spustiť ručné meranie",
+      "manualConsent": "Potvrdzujem kontrolu tohto presného rozsahu a odhadu v pôvodných jednotkách a žiadam o jeden ručný beh.",
+      "launch": "Požiadať o ručný beh",
+      "saveSchedule": "Uložiť zámer budúceho harmonogramu",
+      "scheduleConsent": "Potvrdzujem kontrolu kalendára a odhadov a súhlasím s uplatnením tejto zmeny na budúce termíny.",
+      "saveScheduleButton": "Uložiť budúci harmonogram",
+      "recoverLaunch": "Obnoviť ten istý zámer spustenia",
+      "recoverSchedule": "Obnoviť to isté uloženie harmonogramu",
+      "actionFailed": "Akciu sa nepodarilo potvrdiť. Tvoj koncept zostáva.",
+      "revisionConflict": "Revízia nastavení sa zmenila: koncept {base}, aktuálna {current}.",
+      "reviewConflictHelp": "Porovnaj aktuálne nastavenia so svojím konceptom. Ponechanie konceptu prevezme skontrolovanú revíziu a vyžaduje novú cenovú ponuku.",
+      "reviewCurrent": "Obnoviť aktuálne nastavenia",
+      "keepDraftNewRevision": "Ponechať koncept so skontrolovanou revíziou",
+      "current": "Aktuálne",
+      "yourDraft": "Tvoj koncept",
+      "fields": {
+        "provider": "Poskytovateľ",
+        "surface": "Výsledky Google",
+        "geo": "Lokalita vyhľadávania",
+        "language": "Jazyk vyhľadávania",
+        "device": "Zariadenie",
+        "depth": "Požadovaná hĺbka",
+        "enabled": "Zapnúť budúce plánované merania",
+        "frequency": "Frekvencia",
+        "timezone": "Časové pásmo harmonogramu",
+        "timeOfDay": "Miestny čas (HH:mm)",
+        "jitter": "Minúty náhodného posunu",
+        "weekday": "Deň v týždni",
+        "dayOfMonth": "Deň v mesiaci",
+        "cron": "Vlastný výraz cron"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Webové výsledky Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Krajina",
+        "region": "Región",
+        "city": "Mesto",
+        "point": "Bod"
+      },
+      "cadences": {
+        "daily": "Denne",
+        "weekly": "Týždenne",
+        "monthly": "Mesačne",
+        "custom_cron": "Vlastný cron"
+      },
+      "weekdays": {
+        "Monday": "pondelok",
+        "Tuesday": "utorok",
+        "Wednesday": "streda",
+        "Thursday": "štvrtok",
+        "Friday": "piatok",
+        "Saturday": "sobota",
+        "Sunday": "nedeľa"
+      },
+      "units": {
+        "cents": "centy",
+        "searches": "vyhľadávania",
+        "test": "testovacie jednotky"
+      },
+      "certainty": {
+        "estimate": "Odhad",
+        "partial": "Známy medzisúčet; neznámych cieľov: {count}",
+        "unknown": "Odhad nie je známy. Počet cieľov: {count}"
+      },
+      "sources": {
+        "project": "Zdedené z projektu",
+        "schedule": "Zdedené z harmonogramu",
+        "keyword": "Zdedené z kľúčového slova",
+        "explicit": "Výslovné prepísanie",
+        "unknown": "Neznámy zdroj"
+      },
+      "basis": {
+        "resolved_request": "Skutočné voľby opisujú plánovanú výslednú požiadavku, nie overenú geolokáciu Google.",
+        "retained_observation": "Skutočný rozsah sa vzťahuje na uchované záznamy. Nepotvrdzuje rozsah ďalšieho behu.",
+        "unknown": "Dôkaz o skutočnom rozsahu nie je k dispozícii."
+      },
+      "effectiveAt": "Dôkaz rozsahu pozorovaný {time}.",
+      "degradation": {
+        "none": "Nebolo hlásené žiadne konkrétne zhoršenie rozsahu. Tým sa nepotvrdzuje úplnosť budúcich výsledkov.",
+        "location_coarsened": "Skutočná lokalita bola menej presná než nastavená. Nedá sa porovnávať ako nastavené mesto alebo bod.",
+        "location_unverified": "Lokalita poskytovateľa nebola overená.",
+        "language_unverified": "Skutočný jazyk vyhľadávania nebol overený.",
+        "device_unverified": "Skutočné zariadenie nebolo overené.",
+        "point_unverified": "Skutočný bod nebol preukázaný. Nevyvodzuj z toho presné pokrytie bodu.",
+        "scope_unknown": "Skutočný rozsah nie je známy."
+      },
+      "phases": {
+        "previewing": "Načítava sa cenová ponuka…",
+        "launching": "Odosiela sa žiadosť o beh…",
+        "saving_schedule": "Ukladá sa zámer harmonogramu…",
+        "launch_unknown": "Výsledok spustenia nie je známy. Uchovaj tento zámer a obnov ho pomocou toho istého kľúča. Nevytváraj ďalšiu platenú požiadavku.",
+        "schedule_unknown": "Výsledok uloženia nie je známy. Uchovaj tento zámer a obnov ho skôr, než zadáš novú požiadavku na uloženie.",
+        "started": "Beh je vyžiadaný. Toto nie je potvrdená spotreba u poskytovateľa.",
+        "saved": "Budúci harmonogram je uložený. Ručné prehľadávanie sa nespustilo.",
+        "error": "Cenovú ponuku sa nepodarilo načítať. Tvoj koncept zostáva.",
+        "conflict": "Konflikt nastavení vyžaduje kontrolu aktuálnych údajov.",
+        "blocked": "Akcia je zablokovaná.",
+        "saving_intent": "Ukladajú sa budúce predvoľby…",
+        "intent_unknown": "Uloženie sa nepodarilo potvrdiť. Pred zmenou rozsahu obnov tú istú operáciu."
+      },
+      "blocks": {
+        "no_provider": "Nie je k dispozícii žiadny pripojený poskytovateľ.",
+        "provider_disabled": "Nastavené pripojenie je vypnuté.",
+        "needs_reauth": "Nastavené pripojenie vyžaduje autorizáciu.",
+        "unsupported_surface": "Tento implementovaný adaptér nepodporuje vybranú plochu.",
+        "capability_changed": "Verzia funkcie sa zmenila. Výslovne skontroluj poskytovateľa a plochu a znova načítaj cenovú ponuku.",
+        "unsupported_device": "Vybrané zariadenie nie je podporované.",
+        "unsupported_geo": "Vybraná lokalita nie je podporovaná.",
+        "unsupported_language": "Vybraný jazyk vyhľadávania nie je podporovaný.",
+        "unsupported_depth": "Vybraná hĺbka nie je podporovaná.",
+        "ambiguous_capability": "Podklady k funkcii sú nejednoznačné. Žiadna voľba sa nevyberie automaticky.",
+        "settings_conflict": "Nastavenia sa zmenili. Skontroluj aktuálnu revíziu a znova načítaj cenovú ponuku.",
+        "preview_required": "Najprv vyžiadaj a skontroluj aktuálnu cenovú ponuku.",
+        "invalid_quote": "K cenovej ponuke chýbajú platné podklady k rozsahu, nákladom alebo kalendáru. Znova zobraz náhľad.",
+        "preview_expired": "Cenová ponuka vypršala. Načítaj ju znova.",
+        "preview_mismatch": "Rozsah alebo cena sa zmenili. Načítaj cenovú ponuku znova.",
+        "rate_changed": "Verzia sadzby sa zmenila. Načítaj cenovú ponuku znova.",
+        "rate_unavailable": "Aktuálna verzia sadzby nie je k dispozícii. Žiadna cena sa nepredpokladá.",
+        "budget_missing": "Chýba povinný rozpočet.",
+        "budget_exhausted": "Aktuálny rozpočet je vyčerpaný.",
+        "usage_reconciliation_required": "Pred platenými operáciami treba zosúladiť spotrebu.",
+        "duplicate": "Tento výber už pokrýva aktívny beh.",
+        "budget_blocked": "Rozpočet toto spustenie blokuje.",
+        "nothing_eligible": "Na tento ručný beh nie sú spôsobilé žiadne ciele.",
+        "payment_already_executed": "Táto platba sa už použila na beh.",
+        "payment_unavailable": "Údaje o platbe pre tohto poskytovateľa nie sú k dispozícii. Skontroluj zdroj platby v časti „Spotreba“.",
+        "cost_limit_exceeded": "Odhadovaná operácia prekračuje svoj limit nákladov.",
+        "sample_project": "Vzorové projekty nemôžu spúšťať platené merania.",
+        "preview_failed": "Cenovú ponuku sa nepodarilo načítať. Tvoj koncept zostáva.",
+        "action_failed": "Akciu sa nepodarilo potvrdiť.",
+        "invalid_settings": "Server tieto nastavenia odmietol a neuložil ich.",
+        "forbidden": "Nemáš oprávnenie meniť tieto nastavenia.",
+        "unsupported_capability": "Server odmietol nepodporovanú funkciu.",
+        "measurement_policy_unconfigured": "Pred novými kontrolami nastav politiku merania.",
+        "measurement_policy_unsupported": "Politika merania už nezodpovedá aktuálnym adaptérom. Skontroluj ju a nastav ju znova.",
+        "save_intent_first": "Najprv ulož predvoľby lokality, jazyka alebo zariadenia a potom harmonogram skontroluj znova.",
+        "scheduler_calendar_unavailable": "Výhľad pre aktuálny režim plánovača nie je k dispozícii. Ručné behy a výslovné pozastavenie harmonogramu zostávajú k dispozícii."
+      },
+      "recoverIntent": "Obnoviť to isté uloženie predvolieb",
+      "hostSchedule": "Harmonogram na kontrolu",
+      "intentConsent": "Skontroloval som budúce predvoľby a prípadný neznámy odhad.",
+      "scheduleScope": "Celý harmonogram. Kľúčové slová: {keywords}. Ciele: {targets}. Lokality: {locations}. Jazyky: {languages}. Zariadenia: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Pred kontrolou behu nastav politiku merania.",
+        "measurement_policy_unsupported": "Skontroluj, či je uložená politika vhodná pre aktuálny adaptér poskytovateľa.",
+        "source_unavailable": "Aktuálne nastavenia cieľa alebo poskytovateľa nie sú k dispozícii.",
+        "settings_revision_unavailable": "Aktuálnu revíziu nastavení tieto ovládacie prvky nedokážu zobraziť.",
+        "default_geo_unavailable": "Predvolená geografická oblasť nie je na aktívnom trhu k dispozícii.",
+        "defaults_missing": "Predvoľby projektu nie sú nastavené.",
+        "needs_reauth": "Pripojenie poskytovateľa vyžaduje opätovné overenie.",
+        "provider_disabled": "Pripojenia poskytovateľov sú vypnuté.",
+        "provider_disconnected": "Žiadne pripojenie poskytovateľa nie je pripravené.",
+        "provider_missing": "Nie je nastavené žiadne pripojenie poskytovateľa.",
+        "unsupported_capability": "Vybraná funkcia adaptéra nie je k dispozícii."
+      },
+      "intentScopeHelp": "Táto zmena nevytvára ciele ani nemení zameranie existujúcich. Počet existujúcich cieľov, ktoré zdedia hĺbku projektu: {count}.",
+      "intentHelp": "Lokalita, jazyk a zariadenie platia pre nové ciele. Hĺbka platí tam, kde sa dedí. Uloženie zachová identitu existujúcich cieľov a nespustí prehľadávanie. Výber poskytovateľa patrí k ručnému behu alebo k vybranému harmonogramu.",
+      "existingCalendar": "Fáza existujúceho harmonogramu",
+      "intentForecastUnknown": "Budúca opakovaná spotreba pri zmene zdedenej hĺbky nie je známa. Cenové ponuky ručného behu a vybraného harmonogramu sú samostatné.",
+      "readFailed": "Aktuálne nastavenia sa nepodarilo načítať. Tvoj koncept zostáva.",
+      "configurePolicy": "Nastaviť politiku merania",
+      "saveIntent": "Uložiť predvoľby projektu",
+      "quoteExpires": "Cenová ponuka platí do {expiry}.",
+      "saveIntentButton": "Uložiť predvoľby",
+      "defaultDepthReview": "Aktuálna hĺbka projektu: {current}. Uloženie týchto predvolieb použije {chosen}.",
+      "capabilityEvidence": {
+        "title": "Čo tento adaptér dokáže uchovať",
+        "retained_provider_ids": "Stabilné ID poskytovateľa sú k dispozícii len vtedy, keď sú v uchovaných výsledkoch.",
+        "unavailable": "Tento adaptér neposkytuje stabilné ID miesta.",
+        "organic_group_and_provider_axes_when_retained": "Os poradia organickej skupiny a os pozície poskytovateľa zostávajú po uchovaní oddelené.",
+        "organic_group": "Tento adaptér poskytuje poradie organickej skupiny.",
+        "coverage": "Pokrytie sa pre každý typ výsledku preukazuje osobitne, podľa zachytených metadát pozorovania.",
+        "pagination": "Neprítomnosť vyžaduje zachytený úplný úsek od začiatku. Samotná požadovaná hĺbka nestačí.",
+        "freshness": "Aktuálnosť možno určiť len vtedy, ak sú zaznamenané pravidlá aj čas od poskytovateľa. Bez týchto podkladov zostáva neznáma."
+      },
+      "excluded": {
+        "paused": "Pozastavený harmonogram",
+        "manual": "Len manuálny harmonogram",
+        "in_progress": "Už prebieha",
+        "no_provider": "Žiadny dostupný poskytovateľ",
+        "other_project": "Mimo tohto projektu",
+        "keyword_archived": "Archivované kľúčové slovo",
+        "market_inactive": "Neaktívny trh"
+      },
+      "excludedTitle": "Vylúčené ciele",
+      "impact": {
+        "scope_changed": "Ak sa zmení lokalita, jazyk, zariadenie alebo rozhranie, na porovnanie s históriou potrebuješ nezávislé podklady k definícii. Staršie záznamy sa uchovajú.",
+        "policy_changed": "Zmenila sa hĺbka alebo politika poskytovateľa. Porovnateľnosť závisí od uchovaných definícií a z tohto náhľadu sa nevyvodzuje.",
+        "cadence_only": "Zmenila sa len frekvencia. Rozsah cieľov zostáva uchovaný. Historická kvalita stále vychádza zo zachytených definícií.",
+        "unchanged": "Vybraný rozsah a frekvencia sa zhodujú s východiskovým stavom. Historická kvalita stále vychádza zo zachytených definícií."
+      },
+      "recovery": {
+        "provider": "Skontrolovať pripojenie poskytovateľa",
+        "market": "Skontrolovať aktívne trhy",
+        "defaults": "Skontrolovať predvoľby projektu",
+        "policy": "Nastaviť politiku merania",
+        "review": "Znova načítať aktuálne nastavenia"
+      },
+      "runAccepted": "Beh je uchovaný. Kľúčové slová: {keywords}. Ciele: {targets}.",
+      "runReceipt": "Doklad o uchovanom behu",
+      "runReceiptHelp": "Úlohy zaradené do radu nie sú dokončené záznamy. Otvor uchovaný beh a pozri výsledky prijatých, zablokovaných alebo odložených položiek.",
+      "runStatuses": {
+        "planned": "Naplánované",
+        "blocked": "Zablokované",
+        "queued": "Vo fronte",
+        "running": "Prebieha",
+        "cancelling": "Požiadavka na zrušenie",
+        "completed": "Dokončené",
+        "cancelled": "Zrušené"
+      },
+      "viewRun": "Otvoriť výsledky behu"
+    },
+    "nativeUsage": {
+      "estimated": "Odhadovaná spotreba",
+      "usage": "Spotreba",
+      "monthly": "Mesačná spotreba",
+      "unknown": "Neznáme",
+      "operations": "{count, plural, one {# operácia} few {# operácie} many {# operácie} other {# operácií}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Odhadovaná mesačná spotreba: {usage}",
+      "delta": "Zmena mesačnej spotreby: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {deň} few {dni} many {dňa} other {dní}}",
+      "actions": {
+        "cancel": {
+          "label": "Zrušiť",
+          "tip": "Zastaví kontroly, ktoré ešte neboli odoslané. Kontroly, ktoré už má poskytovateľ, dobehnú a budú sa účtovať."
+        },
+        "pause": {
+          "label": "Pozastaviť",
+          "tip": "Pozastaví import po aktuálnom mesiaci. Nič, čo už bolo importované, sa nezahodí."
+        },
+        "reconnect": {
+          "label": "Znova pripojiť",
+          "tip": "Znova pripoj Search Console pre toto vlastníctvo."
+        },
+        "resume": {
+          "label": "Pokračovať",
+          "tip": "Vráti tento import do uloženého radu."
+        },
+        "retry": {
+          "label": "Skúsiť znova",
+          "tip": "Zopakuje túto presnú operáciu z jej uloženého stavu."
+        }
+      },
+      "etaMinutes": "{count, plural, one {zostáva ~# min} few {zostávajú ~# min} many {zostáva ~# min} other {zostáva ~# min}}",
+      "etaSeconds": "{count, plural, one {zostáva ~# s} few {zostávajú ~# s} many {zostáva ~# s} other {zostáva ~# s}}",
+      "items": "položiek",
+      "nextCheck": "{kind} kontrola {when}",
+      "nextCheckFirst": "Prvá",
+      "nextCheckNext": "Ďalšia",
+      "provider": "Poskytovateľ",
+      "relative": {
+        "dueNow": "teraz",
+        "inDays": "o {count, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+        "inHours": "o {count, plural, one {# hodinu} few {# hodiny} many {# hodiny} other {# hodín}}",
+        "inMinutes": "o {count, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}"
+      },
+      "progress": "{title}: spracované {processed, number} z {total, number} {unit}, dokončené {completed, number}, neúspešné {failed, number}, odložené {deferred, number}",
+      "states": {
+        "budget": "Dosiahnutý mesačný strop{hasResumeDate, select, no { - zvyšné položky sa preskočia.} other { - zvyšok sa preskočí do {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Zrušené - to, čo sa stihlo dokončiť, zostáva.} other {Zrušené používateľom {actor} - to, čo sa stihlo dokončiť, zostáva.}}",
+        "cancelling": "Ruší sa - kontroly už odoslané poskytovateľovi ešte dobehnú.",
+        "deferred": "Odložené pre limity požiadaviek poskytovateľa - zopakujú sa pri ďalšom plánovanom behu.",
+        "failed": "Nič sa nedokončilo - {provider} odmietol každú požiadavku.",
+        "notConfirmed": "Beh sa skončil, ale jeho výsledok nebol potvrdený.",
+        "partial": "Dokončené s {failed, plural, one {# zlyhaním} few {# zlyhaniami} many {# zlyhania} other {# zlyhaniami}} - opakovanie odošle len tie.",
+        "queued": "Čaká sa na spustenie prvej kontroly.",
+        "quota": "Kvóta {provider} je vyčerpaná. Import automaticky pokračuje, keď to bude povolené.",
+        "retrying": "Opakujú sa neúspešné kontroly{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} vracia výsledky{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Všetky položky sú dokončené.",
+        "worker": "Stav procesu importu sa aktualizuje s oneskorením. Obnov zobrazenie a skontroluj to znova."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Najnovšia revízia",
+      "openLatest": "Otvoriť najnovšie zobrazenie na novej karte",
+      "reloadLatest": "Znova načítať najnovšiu revíziu",
+      "reviewLatest": "Ponechať koncept a použiť najnovšiu revíziu",
+      "cancel": "Zrušiť",
+      "conflict": "Toto zobrazenie sa zmenilo. Pred uložením skontroluj najnovšiu verziu.",
+      "delete": "Odstrániť zobrazenie",
+      "discard": "Zahodiť zmeny",
+      "failed": "Zobrazenie sa nepodarilo uložiť. Tvoje zmeny zostávajú k dispozícii.",
+      "general": "Všeobecné",
+      "modified": "Neuložené zmeny",
+      "name": "Názov",
+      "personal": "Osobné",
+      "project": "Projekt",
+      "save": "Uložiť",
+      "saveAs": "Uložiť ako",
+      "saved": "Uložené",
+      "saveChanges": "Uložiť zmeny",
+      "saving": "Ukladá sa",
+      "setDefault": "Nastaviť ako moje predvolené",
+      "unavailableDefault": "Tvoja uložená predvoľba nie je k dispozícii. Zobrazuje sa „Všeobecné“.",
+      "unavailableView": "Toto zobrazenie nie je k dispozícii. Na zmenu rozsahu výslovne vyber Všeobecné.",
+      "visibility": "Viditeľnosť",
+      "unavailable_scope": "Tento rozsah nie je k dispozícii. Vyber iné zobrazenie alebo odstráň nedostupný filter.",
+      "invalid_url": "Odkaz obsahuje neplatné filtre. Oprav odkaz alebo vyber Všeobecné.",
+      "unavailable_view": "Toto zobrazenie nie je k dispozícii. Na zmenu rozsahu výslovne vyber Všeobecné.",
+      "columnOrder": "Poradie stĺpcov",
+      "moveUp": "Posunúť nahor",
+      "moveDown": "Posunúť nadol",
+      "privateUnavailable": "Súkromné zobrazenia zatiaľ nie sú k dispozícii.",
+      "privateSharing": "Ak chceš tento pohľad zdieľať s projektom, vyber „Projekt“."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Späť na tvoje projekty",
+      "description": "Tento projekt je otvorený, ale stránka, na ktorú odkaz smeruje, doň nepatrí. Položka mohla byť odstránená, alebo je adresa zastaraná.",
+      "footnote": "404 - Nenájdené",
+      "pageTitle": "Tú stránku sa nepodarilo nájsť",
+      "title": "Stránka sa nenašla"
+    },
+    "providerAccess": {
+      "connect": "Ak chceš použiť tieto polia, vyber zdroj dát.",
+      "supported": "Podporovaní poskytovatelia: {providers}.",
+      "unavailable": "Otvor časť „Poskytovatelia“, skontroluj pripojenia a začni.",
+      "action": "Otvoriť poskytovateľov",
+      "reconnect": "Ak chceš použiť tieto polia, znova pripoj vybraný zdroj dát.",
+      "reconnectAction": "Znova pripojiť poskytovateľa",
+      "emptyTitle": "Vyber zdroj dát",
+      "reconnectTitle": "Znova pripoj vybraný zdroj dát",
+      "emptyDescription": "Ak chceš spustiť vyhľadávanie, vyber podporovaný zdroj dát v časti „Poskytovatelia“.",
+      "reconnectDescription": "Pred ďalším vyhľadávaním znova pripoj vybraný zdroj dát v časti „Poskytovatelia“.",
+      "connectAction": "Vybrať zdroj dát",
+      "askAdmin": "Požiadaj správcu projektu, aby vybral zdroj dát; až potom sa budú dať spustiť kontroly.",
+      "unavailableTitle": "Vyber zdroj dát"
+    },
+    "rankEvidence": {
+      "position": "Pozícia {position, number}",
+      "partialNoMatch": "Žiadna zhoda v neúplných výsledkoch",
+      "noMatch": "Žiadna zhoda",
+      "partialUnknownDepth": "Neúplné výsledky; skontrolovaná hĺbka nie je známa",
+      "partialDepth": "Neúplné · do #{depth, number}",
+      "originalTime": "Pôvodná kontrola: {date}",
+      "costUnknown": "Náklady zostávajú neznáme",
+      "recovered": "Obnovené"
+    },
+    "rankPreflight": {
+      "budget": "Rozpočet",
+      "budgetBlocked": "Tento beh je pozastavený, lebo sa vyčerpal rozpočet.",
+      "cancel": "Zrušiť",
+      "configuredProvider": "{provider} je nastavený ako primárny poskytovateľ.",
+      "couldNotLoad": "Odhad behu sa nepodarilo načítať. Skús to znova.",
+      "couldNotRefresh": "Odhad sa nepodarilo aktualizovať. Skús to znova.",
+      "couldNotStart": "Tento beh sa nepodarilo spustiť. Skús to znova.",
+      "depth": "Hĺbka",
+      "depthAria": "Hĺbka výsledkov",
+      "devices": "{count, plural, one {# zariadenie} few {# zariadenia} many {# zariadenia} other {# zariadení}}",
+      "duplicate": "Iný beh práve kontroluje každé vybrané kľúčové slovo, takže nie je čo spustiť.",
+      "editBudget": "Upraviť rozpočet",
+      "noProvider": "Žiadny poskytovateľ",
+      "noProviderBlocked": "Pred spustením týchto kontrol vyber zdroj dát v časti „Poskytovatelia“.",
+      "openIntegrations": "Otvoriť poskytovateľov",
+      "openRun": "Otvoriť beh",
+      "pricePerTarget": "Cena za cieľ",
+      "primaryProvider": "Primárny poskytovateľ",
+      "primaryProviderAria": "Primárny poskytovateľ",
+      "paymentUnavailable": "Údaje o platbe pre tohto poskytovateľa nie sú k dispozícii. Skontroluj zdroj platby v časti „Spotreba“.",
+      "previewChanged": "Podrobnosti behu sa zmenili. Obnov zobrazenie a skontroluj aktuálny odhad.",
+      "runInProgress": "Prebiehajúci beh",
+      "runOptions": "Možnosti behu",
+      "runScope": "Rozsah behu",
+      "markets": "{count, plural, one {# trh} few {# trhy} many {# trhu} other {# trhov}}",
+      "startRun": "Spustiť beh",
+      "sampleProject": "Vzorové projekty nespúšťajú skutočné kontroly.",
+      "scopeDescription": "Poskytovateľovi sa nič neodošle, kým beh nespustíš.",
+      "scopeEquation": "{keywords, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} · {market} · {devices} = {targets, plural, one {# cieľ} few {# ciele} many {# cieľa} other {# cieľov}}",
+      "scopeMany": "Skontrolovať {count, plural, one {# vybrané kľúčové slovo} few {# vybrané kľúčové slová} many {# vybraného kľúčového slova} other {# vybraných kľúčových slov}} na trhu {market}",
+      "scopeOne": "Skontrolovať {keyword} na trhu {market}",
+      "scopeSubtitle": "Pred spustením skontroluj rozsah.",
+      "starting": "Spúšťa sa...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Už naplánované",
+      "cancelRun": "Zrušiť beh",
+      "cancellingRun": "Ruší sa...",
+      "couldNotCancel": "Tento beh sa nepodarilo zrušiť. Skús to znova.",
+      "overlapCancelHint": "Zruš ten beh, alebo ponechaj oba a za tieto pozície zaplať dvakrát.",
+      "overlapKeepHint": "Spustením tohto behu za tieto pozície zaplatíš dvakrát.",
+      "overlapMessage": "{count, plural, one {# z týchto kľúčových slov je} few {# z týchto kľúčových slov sú} many {# z týchto kľúčových slov je} other {# z týchto kľúčových slov je}} aj v behu, ktorý {status, select, planned {je naplánovaný na {time}} running {prebieha} cancelling {sa ruší} blocked {je zablokovaný} other {je vo fronte}}.",
+      "overlapMore": "+{count, plural, one {# ďalší beh} few {# ďalšie behy} many {# ďalšieho behu} other {# ďalších behov}}",
+      "runMarket": "Spustiť kontroly pre celý trh",
+      "scopeMarket": "Skontrolovať všetky kľúčové slová na trhu {market}",
+      "marketDescription": "Zahŕňa každé sledované kľúčové slovo a zariadenie na tomto trhu, bez ohľadu na filtre tabuľky a zobrazenú stránku. Tvoj harmonogram sledovania pozícií zostáva rovnaký.",
+      "runCounts": "{keywords, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}} · {targets, plural, one {# kontrola} few {# kontroly} many {# kontroly} other {# kontrol}}",
+      "nothingToCheck": "V tomto rozsahu nie sú na kontrolu k dispozícii žiadne kľúčové slová.",
+      "startUnconfirmed": "Odpoveď na spustenie sa stratila. Skús to znova, aby sa obnovil ten istý beh a nespustil sa dvakrát.",
+      "refreshEstimate": "Obnoviť odhad",
+      "maximumCost": "Toto sú maximálne možné náklady na beh. Kľúčové slovo, ktoré predtým malo pozíciu a teraz chýba alebo pri ktorom načítanie nevrátilo žiadne výsledky, sa načíta ešte raz. Väčšina kontrol stojí polovicu.",
+      "marketInactive": "Tento trh už nie je aktívny. Pred spustením kontroly ho znova aktivuj.",
+      "keywordsArchived": "Tieto kľúčové slová sú archivované. Obnov stránku a vyber iný rozsah.",
+      "measurementPolicy": "Politika merania",
+      "configureMeasurementPolicy": "Nastaviť politiku",
+      "measurementPolicyUnconfigured": "Pred novými kontrolami nastav politiku merania.",
+      "measurementPolicyUnsupported": "Politika merania už nezodpovedá aktuálnym adaptérom. Skontroluj ju a nastav ju znova.",
+      "nextScheduledCheck": "Ďalšia plánovaná kontrola",
+      "futureScheduledCheck": "{count, plural, one {# z týchto kľúčových slov má} few {# z týchto kľúčových slov majú} many {# z týchto kľúčových slov má} other {# z týchto kľúčových slov má}} kontrolu naplánovanú na {time}. Kontrolu môžeš spustiť aj teraz."
+    },
+    "realtime": {
+      "newResults": "Nové výsledky",
+      "show": "Zobraziť"
+    },
+    "reviewedDefaults": {
+      "title": "Kontrola budúcich predvolieb",
+      "scope": "{place}, {language}, {device}; hĺbka {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; náhodný posun {jitter} min.",
+      "impact": "Nevytvárajú sa žiadne ciele a existujúce nemenia zameranie. Počet existujúcich cieľov, ktoré zdedia hĺbku projektu: {count}.",
+      "estimateUnknown": "Budúca opakovaná spotreba pri tejto zmene hĺbky nie je známa. Každý platený beh skontroluj samostatne.",
+      "estimateUnchanged": "Spotreba pri zdedenej hĺbke sa nemení. Toto uloženie nespúšťa meranie.",
+      "policyUnknown": "Politika merania nie je k dispozícii. Uloženie budúceho zámeru ju nenastaví ani nepovolí platené spustenie.",
+      "expiry": "Táto kontrola vyprší {time}.",
+      "consent": "Skontroloval som tieto presné budúce predvoľby a prípadnú neznámu spotrebu.",
+      "recover": "Výsledok uloženia nie je potvrdený. Pred úpravou obnov ten istý príkaz.",
+      "retry": "Obnoviť to isté uloženie",
+      "review": "Skontrolovať zmeny",
+      "confirmSave": "Potvrdiť skontrolované uloženie",
+      "stopAtMatch": "Zastaviť, keď sa cieľ nájde.",
+      "scanFullDepth": "Pokračovať až do celej skontrolovanej hĺbky."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Beh čaká na svoj plánovaný čas."
+        },
+        "blocked": {
+          "description": "Beh sa zastaví pre problém, napríklad vyčerpaný rozpočet alebo chýbajúceho poskytovateľa."
+        },
+        "queued": {
+          "description": "Beh je prijatý a čaká na prvú kontrolu."
+        },
+        "running": {
+          "description": "Beh kontroluje svoje ciele."
+        },
+        "cancelling": {
+          "description": "Beh sa zastaví, keď dobehnú už spustené kontroly."
+        },
+        "succeeded": {
+          "description": "Každý cieľ dostal výsledok."
+        },
+        "partial": {
+          "description": "Niektoré ciele dostali výsledok, iné nie."
+        },
+        "deferred": {
+          "description": "Beh odložil svoje ciele a nič za ne neúčtoval."
+        },
+        "failed": {
+          "description": "Žiadny cieľ nedostal výsledok, lebo jeho kontroly zlyhali alebo boli preskočené."
+        },
+        "cancelled": {
+          "description": "Beh sa na požiadanie zastavil a ponecháva výsledky, ktoré už má."
+        },
+        "not_confirmed": {
+          "description": "Beh sa skončil, ale nemá zaznamenaný výsledok."
+        },
+        "skipped": {
+          "description": "Žiadne aktívne kľúčové slová"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Vo fronte",
+          "description": "Import čaká na spustenie."
+        },
+        "importing": {
+          "label": "Importuje sa",
+          "description": "Import získava údaje vyhľadávania z Google."
+        },
+        "paused": {
+          "label": "Pozastavené",
+          "description": "Používateľ import pozastavil, kým ho niekto znova nespustí."
+        },
+        "waiting_for_google": {
+          "label": "Čaká sa na Google",
+          "description": "Google obmedzuje požiadavky a import sám pokračuje, keď môže."
+        },
+        "reconnect_required": {
+          "label": "Treba znova pripojiť",
+          "description": "Import potrebuje opätovné pripojenie Search Console."
+        },
+        "waiting_for_data": {
+          "label": "Čaká sa na údaje",
+          "description": "Google zatiaľ nemá konečné údaje vyhľadávania pre toto vlastníctvo."
+        },
+        "delayed": {
+          "label": "Oneskorené",
+          "description": "Import nemôže pokračovať, lebo jeho vykonávací proces nie je k dispozícii."
+        },
+        "failed": {
+          "label": "Zlyhalo",
+          "description": "Posledný pokus o import zlyhal a treba ho zopakovať."
+        },
+        "completed": {
+          "label": "Dokončené",
+          "description": "Import sa dokončil."
+        },
+        "status_unavailable": {
+          "label": "Stav nie je k dispozícii",
+          "description": "Aplikácia teraz nedokáže načítať aktuálny stav importu."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Vlastný · {expression}",
+      "daily": "Denne {time}",
+      "monthly": "Mesačne · {day} {time}",
+      "noFixedTime": "Bez pevného času",
+      "weekly": "Týždenne · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# kľúčové slovo vyžaduje kontrolu harmonogramu} few {# kľúčové slová vyžadujú kontrolu harmonogramu} many {# kľúčového slova vyžaduje kontrolu harmonogramu} other {# kľúčových slov vyžaduje kontrolu harmonogramu}}",
+      "detail": "Automatické kontroly týchto kľúčových slov sú pozastavené. Harmonogram im vyber v časti „Harmonogramy“. Ostatné kľúčové slová pokračujú podľa nastavenia.",
+      "review": "Zobraziť dotknuté kľúčové slová",
+      "schedules": "Otvoriť harmonogramy",
+      "affected": "Dotknuté kľúčové slová",
+      "detailShort": "Automatické kontroly sú pozastavené, kým nevyberieš harmonogram.",
+      "reviewShort": "Zobraziť kľúčové slová"
+    },
+    "setupVideo": {
+      "fallback": "Tvoj prehliadač nepodporuje video.",
+      "open": "Otvoriť video"
+    },
+    "siteNotFound": {
+      "backToApp": "Späť do aplikácie",
+      "description": "Prešli sme každú URL, ktorú sa podarilo nájsť, a táto sa neumiestnila. Možno sa presunula, alebo nikdy neexistovala.",
+      "docsLink": "Stále to nejde? Pozri si dokumentáciu",
+      "goToHomepage": "Prejsť na úvod",
+      "goToSignIn": "Prejsť na prihlásenie",
+      "kicker": "404 - NENÁJDENÉ",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "skús niektorú z týchto",
+      "title": "Táto stránka nie je v indexe"
+    },
+    "tokens": {
+      "githubRepository": "Repozitár GitHub",
+      "githubStars": "{count, plural, one {# hviezda} few {# hviezdy} many {# hviezdy} other {# hviezd}} na GitHube",
+      "remove": "Odstrániť {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Stav k",
+        "title": "Spotreba",
+        "customerCharges": "Poplatky zákazníka",
+        "loading": "Načítava sa súhrn spotreby.",
+        "empty": "V tomto období nie je žiadna spotreba.",
+        "forbidden": "Spotrebu v tomto rozsahu si nemôžeš zobraziť.",
+        "failed": "Súhrn spotreby teraz nie je k dispozícii.",
+        "incomplete": "Súhrn nepokryl celé obdobie. Zúž obdobie a skús to znova.",
+        "unknownOperations": "Operácie s neznámymi meraniami"
+      },
+      "cost": {
+        "asOf": "Stav k",
+        "title": "Náklady poskytovateľa",
+        "description": "Poplatky poskytovateľa za sledovanú spotrebu v tomto období.",
+        "loading": "Načítava sa súhrn nákladov.",
+        "empty": "V tomto období nie sú žiadne sledované náklady.",
+        "forbidden": "Náklady tohto rozsahu nemôžeš zobraziť.",
+        "failed": "Súhrn nákladov teraz nie je dostupný.",
+        "incomplete": "Celé obdobie sa nepodarilo zhrnúť. Náklady nie sú dostupné.",
+        "byok": "Vlastný kľúč",
+        "platform": "Hradené platformou",
+        "costOwner": "Vlastník nákladov",
+        "funding": "Podľa zdroja financovania"
+      },
+      "table": {
+        "title": "Detail spotreby",
+        "funding": "Zdroj financovania",
+        "byok": "Vlastný kľúč",
+        "platform": "Hradené platformou",
+        "cost": "Náklady",
+        "customerCharges": "Poplatky zákazníka",
+        "cents": "centy",
+        "certainty": "Istota",
+        "unknownOperations": "Neznáme operácie",
+        "measured": "Namerané",
+        "estimated": "Odhadované",
+        "unknown": "Neznáme",
+        "unavailable": "Nedostupné",
+        "loading": "Načítava sa spotreba.",
+        "empty": "V tomto období nie je žiadna spotreba.",
+        "forbidden": "Spotrebu tohto rozsahu nemôžeš zobraziť.",
+        "failed": "Spotreba teraz nie je dostupná.",
+        "next": "Ďalšia stránka",
+        "first": "Prvá stránka"
+      },
+      "exceptions": {
+        "title": "Vyžaduje pozornosť",
+        "next": "Ďalšia stránka",
+        "first": "Prvá stránka",
+        "operation": "Operácia",
+        "provider": "Poskytovateľ",
+        "principal": "Subjekt",
+        "kind": "Výnimka",
+        "state": "Stav",
+        "age": "Trvanie",
+        "reservation_expired": "Rezervácia vypršala",
+        "lease_expired": "Platnosť zámku vypršala",
+        "pending": "Čaká sa na podklady",
+        "loading": "Načítavajú sa výnimky.",
+        "empty": "V tomto období nie sú žiadne výnimky.",
+        "forbidden": "Operácie tohto rozsahu nemôžeš zobraziť.",
+        "failed": "Výnimky teraz nie sú dostupné."
+      },
+      "budget": {
+        "used": "Využité",
+        "reserved": "Rezervované",
+        "remaining": "Zostáva",
+        "limit": "Limit",
+        "hardLimit": "Pevný limit",
+        "alert": "Upozornenie",
+        "resets": "Obnova",
+        "noReset": "Bez obnovy",
+        "unlimited": "Neobmedzené",
+        "unavailable": "Nedostupné",
+        "unknown": "Neznáme",
+        "redacted": "Tento zdieľaný rozpočet platí, ale jeho hodnoty sú pred tebou skryté.",
+        "block": "Blokuje pri dosiahnutí limitu",
+        "allow": "Povoľuje prekročenie",
+        "ok": "V rámci rozpočtu",
+        "warning": "Varovanie",
+        "exceeded": "Nad limitom",
+        "loading": "Načítavajú sa rozpočty.",
+        "empty": "Neplatí žiadny rozpočet.",
+        "forbidden": "Tieto rozpočty nemôžeš zobraziť.",
+        "failed": "Rozpočty teraz nie sú dostupné.",
+        "noLimit": "Bez limitu",
+        "setLimit": "Nastaviť limit",
+        "perMonth": "/ mesiac",
+        "overBy": "Prekročenie o {amount}",
+        "reservedHint": "Vyhradené pre prebiehajúce alebo zaradené kontroly. Aktualizuje sa automaticky a nedá sa upraviť.",
+        "reservedInfo": "O rezervovanej spotrebe"
+      },
+      "overview": {
+        "unknown": "Neznáma spotreba",
+        "empty": "Zatiaľ žiadne pripojenia.",
+        "ok": "V rámci rozpočtu",
+        "warning": "Blízko limitu",
+        "exceeded": "Nad limitom",
+        "partial": "Meranie ešte prebieha",
+        "loading": "Načítava sa spotreba."
+      },
+      "measurement": {
+        "measured": "Namerané",
+        "estimated": "Odhadované",
+        "unknown": "Neznáme",
+        "unavailable": "Nedostupné",
+        "cents": "centy"
+      },
+      "units": {
+        "cents": "centy",
+        "customer_cents": "Kredity",
+        "units": "Fakturačné jednotky",
+        "searches": "Vyhľadávania",
+        "apiUnits": "API jednotky",
+        "requests": "Požiadavky",
+        "budget_cents": "centy",
+        "paid_attempts": "Platené pokusy"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {fakturačná jednotka} few {fakturačné jednotky} many {fakturačnej jednotky} other {fakturačných jednotiek}}",
+        "searches": "{count, plural, one {vyhľadávanie} few {vyhľadávania} many {vyhľadávania} other {vyhľadávaní}}",
+        "apiUnits": "{count, plural, one {API jednotka} few {API jednotky} many {API jednotky} other {API jednotiek}}"
+      },
+      "dimensions": {
+        "connection": "Pripojenie",
+        "provider": "Poskytovateľ",
+        "surface": "Rozhranie",
+        "source": "Zdroj"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Ponechané pripojenie",
+        "app": "Aplikácia a harmonogramy",
+        "programmatic": "API a agenti",
+        "any": "Ľubovoľná prevádzka",
+        "rank_check": "Kontrola pozície",
+        "operation": "Iná operácia",
+        "worker": "Plánovaný vykonávací proces",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Rezervovaná operácia",
+        "dispatch_intended": "Určené na odoslanie",
+        "pending": "Čaká",
+        "settled": "Zúčtované",
+        "released": "Uvoľnené"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Sila tvojho profilu spätných odkazov na logaritmickej stupnici od 0 do 100.",
+      "attribution": "Domain Rating od Ahrefs",
+      "chartLabel": "História Domain Rating pre {domain}",
+      "daily": "Jedna kontrola denne",
+      "own": "Tvoj kľúč Ahrefs",
+      "hosted": "Spravované pripojenie",
+      "noSource": "Žiadne pripojenie Ahrefs",
+      "connect": "Pripojiť Ahrefs",
+      "manageConnection": "Spravovať pripojenie",
+      "settings": "Nastavenia sledovania",
+      "empty": "Tu sa začína tvoja história Domain Rating",
+      "emptyHelp": "Pripoj Ahrefs, aby sa zaznamenalo prvé meranie. Denné kontroly potom dopĺňajú históriu automaticky.",
+      "waiting": "Čaká sa na prvú dennú kontrolu. Pripojenie je pripravené.",
+      "paused": "Sledovanie je pozastavené",
+      "noDomain": "Ak chceš spustiť sledovanie, pridaj doménu projektu.",
+      "failure": "Posledná kontrola zlyhala. História zostáva zachovaná a ďalšia kontrola prebehne zajtra.",
+      "latest": "Posledné hodnotenie",
+      "change": "{value} za toto obdobie",
+      "unchanged": "Za toto obdobie bez zmeny",
+      "single": "Prvé pozorovanie",
+      "noValue": "Zatiaľ bez merania",
+      "range": "Rozsah histórie",
+      "days": "{count} d.",
+      "trackingTitle": "Sledovanie Domain Rating",
+      "trackingHelp": "Každý deň (UTC) sa pre doménu tohto projektu zaznamená jedno meranie Ahrefs Domain Rating. Vypnutím sa história zachová.",
+      "enable": "Sledovať Domain Rating denne",
+      "save": "Uložiť",
+      "saved": "Nastavenia sledovania sú uložené.",
+      "saveError": "Nastavenia sledovania sa nepodarilo uložiť. Skús to znova.",
+      "lastSuccess": "Posledná úspešná kontrola: {date}",
+      "unknown": "Zatiaľ sa nedokončila žiadna kontrola",
+      "missing": "Bez merania",
+      "history": "História meraní",
+      "date": "Dátum",
+      "rating": "Hodnotenie"
+    },
+    "chartMarkers": {
+      "note": "Poznámka",
+      "deploy": "Nasadenie",
+      "content": "Obsah",
+      "sitemap": "Sitemap",
+      "searchEngine": "Aktualizácia Google",
+      "fromAnnotations": "Značky pochádzajú z anotácií.",
+      "openAnnotations": "Otvoriť anotácie",
+      "hideMarkers": "Skryť značky",
+      "showMarkers": "Zobraziť značky",
+      "legendAria": "Značky anotácií",
+      "markers": "Značky",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# anotácia} few {# anotácie} many {# anotácie} other {# anotácií}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# anotácia} few {# anotácie} many {# anotácie} other {# anotácií}}",
+      "clusterMore": "ešte {count, number}",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# anotácia} few {# anotácie} many {# anotácie} other {# anotácií}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Obsah aktualizovaný",
+      "deindexedTitle": "URL odstránená z indexu",
+      "deployFallback": "Nasadenie",
+      "noteFallback": "Poznámka",
+      "sitemapTitle": "Sitemap: {added, plural, one {# pridaná} few {# pridané} many {# pridanej} other {# pridaných}}, {removed, plural, one {# odstránená} few {# odstránené} many {# odstránenej} other {# odstránených}}",
+      "primaryConversion": "Hlavný zdroj konverzií sa zmenil z „{from}“ na „{to}“.",
+      "conversionSource": {
+        "none": "žiadny",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Kontrola nákladov harmonogramu",
+      "description": "Odhadované náklady poskytovateľa na nasledujúcich 30 dní.",
+      "before": "Pred",
+      "after": "Po",
+      "unknown": "Neznáme",
+      "cancel": "Zrušiť",
+      "confirm": "Potvrdiť",
+      "changed": "Náklady sa zmenili. Pred potvrdením skontroluj aktualizovaný odhad.",
+      "emptyScheduleCreated": "Prázdny harmonogram je vytvorený. Ak to zrušíš, zostane prázdny a tieto kľúčové slová si ponechajú svoje súčasné harmonogramy.",
+      "capacity": "Táto zmena prekračuje limit tvojho plánu. Ak ju potvrdíš, uloženie sa odmietne, ak to tvoj plán nepovoľuje.",
+      "capacityDetail": "{dimension}: predpoklad {projected}, limit {limit}.",
+      "reasons": {
+        "cost_increase": "Odhadované pravidelné náklady sa zvyšujú.",
+        "manual_to_scheduled": "Manuálne kľúčové slová dostanú automatické kontroly.",
+        "provider_route_change": "Poskytovateľ použitý na kontroly sa mení.",
+        "price_unknown": "Niektoré ceny poskytovateľov nie sú známe. Konečné náklady sa môžu líšiť."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Naplánované kľúčové slová",
+        "scheduleFrequencies": "Kontroly za týždeň",
+        "promptSchedules": "Kontroly promptov za týždeň"
+      },
+      "previewFailed": "Náhľad tejto zmeny sa nepodaril. Skús to znova."
+    }
+  }
+}

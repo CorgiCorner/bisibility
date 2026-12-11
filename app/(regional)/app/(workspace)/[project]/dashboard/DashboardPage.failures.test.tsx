@@ -13,9 +13,11 @@ const mocks = vi.hoisted(() => ({
   health: vi.fn(),
   competitors: vi.fn(),
   activation: vi.fn(async () => null),
+  freeCheck: vi.fn(async () => null),
 }));
 vi.mock("@/components/shell/DashboardActivationExtension", () => ({
   renderDashboardActivationExtension: mocks.activation,
+  renderDashboardFreeCheckExtension: mocks.freeCheck,
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/audit", () => ({ writeAuditFailure: vi.fn() }));
@@ -33,6 +35,9 @@ vi.mock("@/lib/queries/overview", () => ({
 vi.mock("@/lib/queries/check-health", () => ({ getCheckHealth: mocks.health }));
 vi.mock("@/lib/queries/overview-competitors", () => ({
   getOverviewCompetitors: mocks.competitors,
+}));
+vi.mock("@/lib/queries/projects-overview", () => ({
+  getProjectOverviewSnapshot: vi.fn(async () => null),
 }));
 vi.mock("@/i18n/catalog-loader.server", () => ({ loadCoreMessages: async () => ({}) }));
 vi.mock("@/i18n/document-locale.server", () => ({

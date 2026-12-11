@@ -1,7 +1,7 @@
 "use client";
 
-import { useDateFormat } from "@/components/dates/DateFormatProvider";
-import { formatDateTime } from "@/lib/dates/format";
+import { useDateDisplay } from "@/components/dates/DateFormatProvider";
+import { formatDisplayDateTime } from "@/lib/dates/format";
 import { appPath } from "@/lib/routing/app-path";
 import { projectSchedulesPath } from "@/lib/routing/project-schedules-path";
 import type { ProjectDefaultsInput } from "@/lib/schemas/project";
@@ -26,7 +26,7 @@ export function StepFirstCheckCompletion({
   timezone,
 }: Readonly<Props>) {
   const t = useTranslations("onboarding.firstCheck");
-  const dateFormat = useDateFormat();
+  const dateDisplay = useDateDisplay();
   const rankTrackerHref = appPath(projectId, "rank-tracker");
   const settingsHref = projectSchedulesPath(projectId);
   const objectPronoun = keywordCount === 1 ? t("completion.it") : t("completion.them");
@@ -56,7 +56,12 @@ export function StepFirstCheckCompletion({
     );
   let nextRun: string | null = null;
   try {
-    nextRun = nextCheckAt ? formatDateTime(new Date(nextCheckAt), dateFormat, timezone) : null;
+    nextRun = nextCheckAt
+      ? formatDisplayDateTime(new Date(nextCheckAt), {
+          ...dateDisplay,
+          timeZone: timezone || dateDisplay.timeZone,
+        })
+      : null;
   } catch {
     nextRun = null;
   }

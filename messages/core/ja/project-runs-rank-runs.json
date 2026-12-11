@@ -1,7 +1,7 @@
 {
   "projectRuns": {
     "rankRuns": {
-      "allRuns": "すべての実行",
+      "allRuns": "すべての実行履歴",
       "alphabeticalByKeyword": "キーワードのアルファベット順で表示します。",
       "alphabetical": "アルファベット順",
       "allTargets": "すべて",
@@ -10,13 +10,13 @@
       "cancel": "キャンセル",
       "cancelling": "キャンセル中",
       "cancelRun": "実行をキャンセル",
-      "copyParentRunId": "親の実行 ID をコピー",
-      "copyRunId": "実行 ID {id} をコピー",
+      "copyParentRunId": "親の実行IDをコピー",
+      "copyRunId": "実行ID {id}をコピー",
       "cost": "費用",
       "duration": "所要時間",
-      "emptyDescription": "手動、スケジュール、API のいずれかで実行が始まると、ここに表示されます。",
-      "emptyTitle": "実行はまだありません",
-      "firstCheck": "最初のチェック: {relative}",
+      "emptyDescription": "手動、スケジュール、APIのいずれかで実行が始まると、ここに表示されます。",
+      "emptyTitle": "実行履歴はまだありません",
+      "firstCheck": "最初のチェック：{relative}",
       "firstCheckIn": "最初のチェックまで",
       "filterTargets": "ターゲットを絞り込み",
       "from": "派生元",
@@ -27,13 +27,13 @@
       "launchedBy": "実行者",
       "loadMore": "さらに読み込む",
       "loadTwentyMore": "さらに20件を読み込む",
-      "loadingTargets": "追加のターゲットを読み込めませんでした。再試行してください。",
+      "loadingTargets": "続きのターゲットを読み込めませんでした。再試行してください。",
       "manualRun": "手動実行",
       "manageSchedules": "スケジュールを管理",
-      "newRunsWhileReading": "{count, plural, other {閲覧中に#件の実行が開始されました}}",
+      "newRunsWhileReading": "{count, plural, other {閲覧中に#回の実行が開始されました}}",
       "newestFirst": "新しい順",
       "newestFirstActive": "この実行の進行中は新しい順で表示します。",
-      "nextCheck": "次回のチェック: {relative}",
+      "nextCheck": "次回のチェック：{relative}",
       "nextSevenDays": "今後7日間 · 近い順",
       "noScheduledRuns": "今後7日間に予定されている実行はありません。",
       "notStarted": "未開始",
@@ -41,9 +41,9 @@
       "nothingSent": "何も送信されませんでした。",
       "planned": "予定",
       "plannedRun": "予定の実行",
-      "plannedRunCount": "{count, plural, other {予定の実行#件}}",
+      "plannedRunCount": "{count, plural, other {予定の実行#回}}",
       "progress": "進捗",
-      "progressAria": "実行の進捗: {progress}",
+      "progressAria": "実行の進捗：{progress}",
       "provider": "プロバイダー",
       "aTeamMember": "チームメンバー",
       "durationMinutes": "{count, plural, other {#分}}",
@@ -53,7 +53,7 @@
       "keywordsSlashTargets": "{keywords, plural, other {キーワード#件}} / {targets, plural, other {ターゲット#件}}",
       "relative": {
         "days": "{count, number}日後",
-        "dueNow": "期限到来",
+        "dueNow": "まもなく実行",
         "hours": "{count, number}時間後",
         "minutes": "{count, number}分後",
         "notScheduled": "予定なし",
@@ -62,12 +62,12 @@
         "shortMinutes": "{count, number}分"
       },
       "selectionKinds": {
-        "all": "追跡中のすべてのキーワード",
+        "all": "トラッキング中のすべてのキーワード",
         "filter": "絞り込んだキーワード",
         "legacy_schedule": "スケジュール対象のキーワード",
         "rerun": "再実行の選択範囲",
         "retry_failed": "失敗したターゲット",
-        "scheduled_due": "期限到来のスケジュール対象",
+        "scheduled_due": "実行予定の対象キーワード",
         "selected": "選択したキーワード",
         "single": "キーワード1件"
       },
@@ -78,7 +78,7 @@
       "retryRun": "実行を再試行",
       "retryNow": "今すぐ再試行",
       "run": "実行",
-      "runCount": "{count, plural, other {#件の実行}}",
+      "runCount": "{count, plural, other {#回の実行}}",
       "runCounters": "実行カウンター",
       "runInProgress": "進行中の実行",
       "runNotices": "実行の通知",
@@ -86,12 +86,12 @@
       "runScope": "実行範囲",
       "runTargetFilters": "ターゲットの絞り込み",
       "runTargets": "この実行のターゲット",
-      "runs": "実行",
-      "runsCouldNotLoad": "実行を読み込めませんでした。再試行してください。",
-      "runsRefreshFailed": "完了した実行を更新できませんでした。再試行してください。",
+      "runs": "実行履歴",
+      "runsCouldNotLoad": "実行履歴を読み込めませんでした。再試行してください。",
+      "runsRefreshFailed": "完了した実行結果を更新できませんでした。再試行してください。",
       "scheduled": "スケジュール済み",
       "scheduleActor": "スケジュール",
-      "scheduledRun": "スケジュール実行",
+      "scheduledRun": "定期実行",
       "selection": "選択範囲",
       "show": "表示",
       "showingMore": "{count, number}件を表示中、さらに読み込めます",
@@ -106,24 +106,24 @@
       "unavailable": "-",
       "unknownDate": "不明な日時",
       "updateFailed": "実行を更新できませんでした。再試行してください。",
-      "you": "自分",
+      "you": "ご自身",
       "actions": {
         "editBudget": "予算を編集",
-        "connectionSettings": "接続設定",
+        "connectionSettings": "連携設定",
         "workerStatus": "ワーカーのステータス",
-        "reviewUsage": "使用量を確認"
+        "reviewUsage": "利用状況を確認"
       },
       "blocked": {
-        "budgetDescription": "{withBudget, select, yes {今月（UTC）の報告されたプロバイダー費用: {spent}。月次プロジェクト予算上限: {cap}。 } other {}}現在の上限と未確定の処理は使用量で確認してください。",
+        "budgetDescription": "{withBudget, select, yes {今月（UTC）に計上されたプロバイダー費用：{spent}。月次プロジェクト予算上限：{cap}。} other {}}現在の上限と未確定の処理は「利用状況」で確認してください。",
         "budgetReached": "予算の上限に到達",
         "guidance": "ブロックされた実行の案内",
         "keywordArchived": "キーワードはアーカイブ済み",
         "keywordArchivedDescription": "このキーワードはチェック開始前にアーカイブされたため、費用が発生する前に停止されました。",
-        "locationLanguageUnavailable": "カタログ外の言語とロケーションの組み合わせ",
+        "locationLanguageUnavailable": "非対応の言語とロケーションの組み合わせ",
         "marketInactive": "市場が無効",
         "marketInactiveDescription": "このキーワードの市場が一時停止中のため、費用が発生する前にチェックが停止されました。",
         "noProvider": "利用可能なプロバイダーなし",
-        "noProviderDescription": "この実行を開始するには、プロバイダーで選択したデータソースを確認してください。",
+        "noProviderDescription": "この実行を開始するには、「プロバイダー」で選択したデータソースを確認してください。",
         "providerUnavailable": "プロバイダー利用不可",
         "providerUnavailableDescription": "現在プロバイダーに接続できません。再接続されると実行は自動的に開始されます。",
         "targetPaused": "一時停止中のターゲットです。再開すると処理が続行されます。",
@@ -132,20 +132,20 @@
         "workerCloudDescription": "現在バックグラウンドワーカーに接続できません。再接続されると実行は自動的に開始されます。",
         "workerSelfHostDescription": "バックグラウンドワーカーが動作していません。再起動すると実行は自動的に開始されます。",
         "workerWaiting": "バックグラウンドワーカーの応答待ち",
-        "reviewUsage": "予算と使用量を確認",
-        "reviewUsageDescription": "この実行はブロックされています。再試行する前に使用量と未確定の処理を確認してください。月次リセットでは解決しない場合があります。",
-        "usageUnconfirmed": "使用量の確認が必要",
-        "usageUnconfirmedDescription": "以前の使用量が確定していません。再試行する前に確認してください。",
-        "planRequired": "Blocked: plan required",
-        "verifyProvider": "Blocked: verify provider",
-        "reason": "Blocked: {reason}"
+        "reviewUsage": "予算と利用状況を確認",
+        "reviewUsageDescription": "この実行はブロックされています。再試行する前に利用状況と未確定の処理を確認してください。月次リセットでは解決しない場合があります。",
+        "usageUnconfirmed": "利用状況の確認が必要",
+        "usageUnconfirmedDescription": "以前の利用状況が確定していません。再試行する前に確認してください。",
+        "planRequired": "ブロック中：プランが必要",
+        "verifyProvider": "ブロック中：プロバイダーの確認が必要",
+        "reason": "ブロック中：{reason}"
       },
       "cancelDialog": {
         "body": "キャンセルはこの実行にのみ影響します。スケジュールの変更や完了済みの結果の削除は行われません。",
         "completedKept": "完了したターゲットとその結果は保持されます。",
         "outcome": "キャンセル後の状態",
         "providerFinishes": "プロバイダーに送信済みのターゲットは完了し、課金されます。",
-        "stateLine": "{count, plural, other {#件のターゲットはプロバイダー側に残っている可能性があります。}}",
+        "stateLine": "{count, plural, other {#件のターゲットはプロバイダー側で処理中の可能性があります。}}",
         "title": "この実行をキャンセルしますか？",
         "unsentStop": "未送信のターゲットは直ちに停止します。"
       },
@@ -156,14 +156,14 @@
         "failedNote": "順位の記録なし",
         "notTerminal": "待機中または実行中",
         "skippedBeforeStart": "{count, plural, other {#件を開始前にスキップ}}",
-        "showReviewTargets": "{count, plural, other {要確認のターゲット（# 件）を表示}}",
-        "unconfirmedTargets": "{count, plural, other {# 件のターゲットが未確認}}",
-        "checkedRanked": "{checked, number} 件確認、{ranked, number} 件ランクイン"
+        "showReviewTargets": "{count, plural, other {要確認のターゲット（#件）を表示}}",
+        "unconfirmedTargets": "{count, plural, other {#件のターゲットが未確認}}",
+        "checkedRanked": "{checked, number}件チェック、{ranked, number}件ランクイン"
       },
       "deferral": {
         "budget_exhausted": {
-          "detail": "このチェックの価格を決める前に、予算に達しました。",
-          "label": "予算に達しました"
+          "detail": "このチェックの料金を算出する前に、予算上限に達しました。",
+          "label": "予算上限に到達"
         },
         "budget_missing": {
           "detail": "このプロジェクトには月間予算が設定されていません。",
@@ -171,7 +171,7 @@
         },
         "credentials_unavailable": {
           "detail": "このチェックのプロバイダー認証情報を利用できません。",
-          "label": "認証情報を利用できません"
+          "label": "認証情報が利用不可"
         },
         "credits_exhausted": {
           "detail": "このチェックを実行する前に、支払い残高がなくなりました。",
@@ -199,32 +199,32 @@
         },
         "openIntegrations": "プロバイダーを開く",
         "primary_provider_not_dataforseo": {
-          "detail": "定期的なキューのチェックは、DataForSEO がプライマリプロバイダーのときだけ実行されます。",
-          "label": "キューのチェックには DataForSEO が必要です"
+          "detail": "定期的なキューチェックは、DataForSEOがプライマリプロバイダーのときだけ実行されます。",
+          "label": "キューチェックにはDataForSEOが必要"
         },
         "project_ineligible": {
-          "detail": "このプロジェクトは定期的な順位チェックの対象ではありません。",
-          "label": "プロジェクトはチェックできません"
+          "detail": "このプロジェクトは定期順位チェックの対象ではありません。",
+          "label": "チェック対象外のプロジェクト"
         },
         "provider_account_blocked": {
           "detail": "プロバイダーアカウントの確認が必要なため、このチェックは送信されませんでした。",
-          "label": "プロバイダーアカウントの確認が必要です"
+          "label": "プロバイダーアカウント要確認"
         },
         "project_read_only": {
           "detail": "このプロジェクトは読み取り専用のため、チェックは延期されました。",
           "label": "プロジェクトは読み取り専用"
         },
         "queued_dataforseo_disabled": {
-          "detail": "この環境では、DataForSEO の定期チェックがオフになっています。",
+          "detail": "この環境では、DataForSEOの定期チェックがオフになっています。",
           "label": "定期チェックはオフ"
         },
         "queued_submission_disabled": {
-          "detail": "現在のスケジューラモードでは、キューに入った順位チェックの送信がオフになっています。",
+          "detail": "現在のスケジューラーモードでは、キューに入った順位チェックの送信がオフになっています。",
           "label": "送信はオフ"
         },
         "quote_unavailable": {
-          "detail": "プロバイダーの価格を取得できませんでした。このターゲットは次回の実行で再試行されます。",
-          "label": "価格を取得できません"
+          "detail": "プロバイダーの料金を取得できませんでした。このターゲットは次回の実行で再試行されます。",
+          "label": "料金取得不可"
         },
         "rate_limited": {
           "detail": "プロバイダーのレート制限により、このチェックは次回の実行まで延期されました。",
@@ -233,15 +233,15 @@
         "reviewBudget": "予算を確認",
         "schedule_ineligible": {
           "detail": "このキーワードのスケジュールでは、自動チェックができなくなりました。",
-          "label": "スケジュールは自動ではありません"
+          "label": "自動スケジュール対象外"
         },
         "unknown": {
           "detail": "このチェックは延期され、次回の実行で再試行されます。",
           "label": "延期"
         },
         "usage_unconfirmed": {
-          "detail": "プロバイダーの使用量が確定していないため、このチェックは延期されました。",
-          "label": "使用量が未確定"
+          "detail": "プロバイダーの利用状況が確定していないため、このチェックは延期されました。",
+          "label": "利用状況が未確定"
         }
       },
       "facts": {
@@ -249,12 +249,12 @@
         "blockedSince": "ブロック開始",
         "chosenAtLaunch": "実行開始時に決定",
         "cost": "費用",
-        "deferredBeforeProvider": "プロバイダーを選ぶ前に延期されました",
+        "deferredBeforeProvider": "プロバイダー選択前に延期",
         "elapsed": "経過時間",
         "estimated": "推定費用",
         "estimate": "推定",
-        "estimateWithCost": "推定 {cost}",
-        "finished": "完了: {time}",
+        "estimateWithCost": "推定{cost}",
+        "finished": "完了：{time}",
         "firstCheck": "最初のチェックまで",
         "noRateYet": "単価は未確定",
         "notChosen": "未選択",
@@ -265,9 +265,9 @@
         "selection": "選択範囲",
         "setWhenPlanned": "予定時に設定",
         "spreadAcrossDay": "1日を通して分散",
-        "spreadAcrossInterval": "間隔全体に分散",
+        "spreadAcrossInterval": "実行間隔に分散",
         "spent": "これまでの利用額",
-        "started": "開始: {time}",
+        "started": "開始：{time}",
         "startsAtScheduledTime": "予定時刻に開始",
         "startsIn": "開始まで",
         "startsWithinMinutes": "予定時刻から{count, number}分以内に開始",
@@ -290,7 +290,7 @@
         "resume": "ターゲットを再開するには予算を編集してください。",
         "retry": "再試行",
         "retryAria": "失敗したターゲットを再試行",
-        "viewRuns": "実行を表示"
+        "viewRuns": "実行履歴を表示"
       },
       "plannedSection": {
         "budgetReached": "予算の上限に達したため、ターゲットは一時停止中です。",
@@ -303,11 +303,11 @@
         "matched": "選択したターゲット{total, number}件のうち{started, number}件が開始しました",
         "processed": "ターゲット{total, number}件のうち{processed, number}件を処理しました",
         "selected": "{count, plural, other {#件のターゲットを選択中}}",
-        "skippedBy": "{name} が {date} にスキップ",
+        "skippedBy": "{name}が{date}にスキップ",
         "skippedExplanation": "スキップしたターゲットはプロバイダーに送信されず、費用も発生しません。",
         "resultNotConfirmed": "結果未確認",
         "viewCheckLog": "チェック履歴を表示",
-        "unconfirmedPosition": "該当するチェックでは、確認済みの順位は保存されませんでした。新しい順位を調べるには、別のチェックが必要です。",
+        "unconfirmedPosition": "該当するチェックでは、確定した順位が保存されていません。新しい順位を取得するには、改めてチェックを実行する必要があります。",
         "unconfirmedResults": "{count, plural, other {プロバイダーのチェック結果を確認できませんでした。利用が重複しないよう、該当するチェックは再試行していません。}}"
       },
       "table": {
@@ -323,59 +323,59 @@
         "progress": "進捗",
         "progressValue": "{processed, number}/{total, number}件",
         "run": "実行",
-        "scheduledBy": "{name} がスキップ · 未送信",
+        "scheduledBy": "{name}がスキップ · 未送信",
         "selection": "選択範囲",
         "started": "開始",
         "status": "ステータス"
       },
       "targetPresentation": {
         "note": "備考",
-        "providerAuth": "プロバイダーの認証情報を再接続する必要があります。",
+        "providerAuth": "プロバイダーの認証情報を再連携する必要があります。",
         "providerBilling": "このチェックを実行するには、プロバイダーのアカウントに残高が必要です。",
         "providerRateLimited": "プロバイダーが一時的にレート制限中です。",
         "providerRestricted": "プロバイダーがこのアカウントを制限しています。",
         "providerTransient": "プロバイダーが一時的に利用できません。",
         "providerUnknown": "プロバイダーはこのチェックを完了できませんでした。",
         "skippedBeforeStart": "開始前にスキップ",
-        "sendUnconfirmed": "利用の重複を避けるため再試行なし。",
+        "sendUnconfirmed": "利用の重複を避けるため、再試行していません。",
         "stoppedAfterStart": "開始後に停止",
-        "providerCapacityUnavailable": "このプロバイダーでのチェックは一時的に利用できません。料金は請求されていません。しばらくしてから再試行するか、ご自身のプロバイダーキーを接続してください。",
-        "costNotRecorded": "コストは記録されていません",
+        "providerCapacityUnavailable": "このプロバイダーでのチェックは一時的に利用できません。料金は請求されていません。しばらくしてから再試行するか、ご自身のプロバイダーキーを連携してください。",
+        "costNotRecorded": "費用は記録されていません",
         "scheduleChanged": "スケジュールが変更されたため、開始前にキャンセルされました。",
-        "organicDepthNotCovered": "返された自然検索結果は指定された深さをカバーしていないため、順位も圏外であることも確認できませんでした。",
+        "organicDepthNotCovered": "返された自然検索結果が指定の取得深度を満たしていなかったため、順位および圏外の判定ができませんでした。",
         "waiting": "待機中",
-        "notInTop": "上位 {depth, number} 件に該当なし",
-        "fallback": "{failed} が失敗（{detail}）、{completed} で完了",
+        "notInTop": "上位{depth, number}位圏外",
+        "fallback": "{failed}が失敗（{detail}）、{completed}で完了",
         "coverageUnknown": "取得範囲は不明"
       },
-      "operations": "操作数",
+      "operations": "処理数",
       "usageNotRecorded": "未記録",
-      "estimatedOperations": "推定 {count}",
+      "estimatedOperations": "推定{count}",
       "needsReview": "要確認",
       "retryReview": {
         "title": "延期されたチェックを確認",
         "cancel": "キャンセル",
         "confirm": "これらのチェックを再試行",
-        "warning": "再試行はそれぞれ新しい有料リクエストとなり、現在のプロバイダーアカウントの状態が適用されます。接続が停止中の場合、再び延期されることがあります。",
-        "targets": "{count, plural, one {再試行するチェック # 件} other {再試行するチェック # 件}}",
+        "warning": "再試行はそれぞれ新しい有料リクエストとなり、現在のプロバイダーアカウントの状態が適用されます。連携が停止中の場合、再び延期されることがあります。",
+        "targets": "{count, plural, one {再試行するチェック#件} other {再試行するチェック#件}}",
         "loadFailed": "チェックを読み込めませんでした。ダイアログを閉じて再試行してください。",
         "desktop": "デスクトップ",
         "mobile": "モバイル"
       },
-      "verifyConnection": "{provider}との接続を確認してください",
-      "connectionVerified": "接続を確認しました。これらのチェックは延期されたままです。次回のスケジュール実行ではこの接続を使用できます。",
+      "verifyConnection": "{provider}との連携を確認してください",
+      "connectionVerified": "連携を確認しました。これらのチェックは延期されたままです。次回の定期実行ではこの連携を使用できます。",
       "sealedAccountPaused": "承認済みのプロバイダーは一時停止中です。新しい実行を開始すると、次の有料リクエストの前に新しい費用見積もりを確認できます。",
       "startNewRun": "新しい実行を開始",
       "accountBlock": {
-        "provider_billing": "{provider}: 支払いまたは利用枠の問題により送信されませんでした。",
-        "provider_auth": "{provider}: 認証情報が拒否されたため送信されませんでした。",
-        "provider_account_restricted": "{provider}: アクセス制限により送信されませんでした。",
-        "not_verified": "{provider}: アカウントが未確認のため送信されませんでした。",
-        "accounting_review": "{provider}: 会計確認待ちのため送信されませんでした。"
+        "provider_billing": "{provider}：支払いまたは利用枠の問題により送信されませんでした。",
+        "provider_auth": "{provider}：認証情報が拒否されたため送信されませんでした。",
+        "provider_account_restricted": "{provider}：アクセス制限により送信されませんでした。",
+        "not_verified": "{provider}：アカウントが未認証のため送信されませんでした。",
+        "accounting_review": "{provider}：利用量の計上確認待ちのため送信されませんでした。"
       },
-      "retryLinks": "関連する実行",
-      "retryOf": "{id} の再試行",
-      "retriedIn": "{id} で再試行"
+      "retryLinks": "関連する実行履歴",
+      "retryOf": "{id}の再試行",
+      "retriedIn": "{id}で再試行"
     }
   }
 }

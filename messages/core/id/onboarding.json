@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Kamu menyelesaikan proses masuk Google saat sedang masuk ke akun bisibility lain. Masuk kembali ke akun yang memulai koneksi, lalu coba lagi.",
+        "credentialsDecrypt": "Masuk dengan Google berhasil, tetapi kami tidak bisa menyelesaikan koneksi tersimpan. Hapus akses aplikasi di akun Google kamu dan sambungkan ulang.",
+        "denied": "Google melaporkan koneksinya ditolak.",
+        "generic": "Koneksi Google tidak selesai. Coba lagi dengan akun pemilik propertinya.",
+        "noRefreshToken": "Google tidak memberikan refresh token. Hapus akses aplikasi dan hubungkan ulang.",
+        "stateExpired": "Alur masuk sudah kedaluwarsa atau dimulai ulang. Coba sekali lagi, dalam satu tab saja.",
+        "storeFailed": "Masuk dengan Google berhasil, tetapi server kami tidak bisa menyelesaikan koneksinya. Ini kesalahan kami - coba lagi, dan hubungi kami jika berulang."
+      },
+      "searchConsoleSync": "Sinkronisasi Search Console tidak selesai. Data hasil observasi bisa memakan waktu. Kamu bisa mencoba lagi dari Provider."
+    },
+    "firstCheck": {
+      "back": "Kembali",
+      "connect": "Hubungkan",
+      "completion": {
+        "manual": "{keywords, plural, other {# keyword-mu sudah siap}}. Tidak ada yang berjalan - atau menghabiskan biaya - sampai kamu memutuskannya: jalankan {objectPronoun} kapan saja dari <tracker>Rank Tracker</tracker>, atau beralih ke jadwal di <schedules>Jadwal</schedules> untuk pelacakan otomatis.",
+        "paused": "{keywords, plural, other {# keyword-mu sedang dijeda}}. Tidak ada pengecekan terjadwal yang berjalan sampai kamu melanjutkan pelacakan di <schedules>Jadwal</schedules>. Kamu tetap bisa menjalankan {objectPronoun} dari <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, other {# keyword-mu berjalan otomatis}} sesuai jadwal {frequency} kamu{nextRun, select, none {} other { - run berikutnya {nextRun}}}. Atau jalankan {objectPronoun} kapan saja dari <tracker>Rank Tracker</tracker>.",
+        "it": "pengecekannya",
+        "them": "semuanya"
+      },
+      "dataSource": "Sumber data",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "description": {
+        "completed": "Hasil pertamamu sudah siap.",
+        "manual": "Semuanya sudah siap. Jalankan pengecekan pertamamu kapan pun kamu mau - tidak ada yang berjalan sebelum kamu memulainya.",
+        "noKeywords": "Belum ada keyword yang ditambahkan. Kembali untuk menambahkan keyword, atau buka aplikasinya dan tambahkan nanti.",
+        "noProvider": "Keyword kamu sudah siap. Pilih sumber data kapan pun kamu siap menjalankan pengecekan.",
+        "paused": "Semuanya sudah siap. Pengecekan dijeda sampai kamu melanjutkan jadwalnya.",
+        "scheduled": "Jadwalmu diatur ke {frequency}. Kamu juga bisa menjalankan contoh pengecekan sekarang."
+      },
+      "errors": {
+        "complete": "Onboarding tidak bisa diselesaikan. Coba lagi.",
+        "keyword": "Keyword contoh tidak bisa dimuat. Coba lagi.",
+        "preview": "Pengecekan contoh tidak bisa dimulai. Coba lagi.",
+        "previewUnavailable": "Pratinjau pengecekan pertama tidak tersedia di build ini.",
+        "retryKeyword": "Muat ulang keyword",
+        "sampleProject": "Proyek contoh tidak menjalankan pengecekan sungguhan.",
+        "selectKeyword": "Pilih satu keyword untuk pengecekan contoh.",
+        "statusUnavailable": "Status pengecekan tidak bisa dimuat ulang. Mencoba lagi otomatis. Kamu bisa membuka aplikasinya sambil menunggu selesai.",
+        "timezone": "Zona waktu tidak bisa disimpan. Coba lagi.",
+        "unavailableKeyword": "Keyword ini tidak tersedia lagi. Kembali untuk memilih keyword lain.",
+        "waitingForProvider": "Pilih sumber data sebelum menjalankan pengecekan."
+      },
+      "footer": {
+        "hint": "Opsional: cek 1 keyword sekarang. Jadwalmu tetap tidak berubah.",
+        "openApp": "Buka aplikasi",
+        "queued": "Dalam antrean",
+        "run": "Jalankan pengecekan",
+        "running": "{count, plural, other {Menjalankan # pengecekan contoh}}",
+        "viewDashboard": "Lihat dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Cron kustom",
+        "daily": "Harian",
+        "manual": "Manual",
+        "monthly": "Bulanan",
+        "paused": "Dijeda",
+        "weekly": "Mingguan"
+      },
+      "matrix": "1 keyword · {markets, plural, other {# market}} · {devices} · {checks, plural, other {# pengecekan}}",
+      "notConnected": "Belum terhubung",
+      "queue": {
+        "completed": "{checks, plural, other {Pengecekan contoh selesai}}. Tambahkan keyword ke jadwal untuk pengecekan otomatis.",
+        "completedWithFailures": "Proses {checks, plural, other {untuk # contoh pengecekan}} sudah selesai, tetapi ada masalah. Di bawah ini, kamu bisa menjalankan ulang pengecekan yang gagal {checks, plural, other {dari total # pengecekan}}.",
+        "initial": "{checks, plural, other {# pengecekan berjalan sekali sekarang supaya kamu bisa melihat cara kerjanya.}} Tidak ada pengecekan lain yang berjalan otomatis.",
+        "manual": "Pengecekan hanya berjalan saat kamu memulainya.",
+        "queued": "Pengecekan contoh sedang dalam antrean. Kamu bisa membuka dashboard sementara worker memulainya.",
+        "running": "Pengecekan contoh sedang berjalan. Kamu bisa membuka dashboard sambil menunggu selesai.",
+        "sample": "Proyek contoh menyimpan riwayat peringkat sintetisnya."
+      },
+      "results": {
+        "checking": "Memeriksa...",
+        "completed": "{completed, number} dari {total, number} {total, plural, other {pengecekan}} · biaya tercatat ${cost, number, ::.0000}",
+        "completedUnavailable": "{completed, number} dari {total, number} {total, plural, other {pengecekan}} · biaya tercatat tidak tersedia",
+        "completedWithOutcomes": "{completed, number} dari {total, number} {total, plural, other {pengecekan}} selesai. Tinjau status hasil sisanya.",
+        "device": "Perangkat {device}",
+        "failed": "{failed, plural, =1 {Pengecekan sampel gagal. Coba lagi di bawah.} other {# dari {total, number} pengecekan gagal. Hasil pengecekan yang berhasil tetap disimpan.}}",
+        "failure": {
+          "budgetExhausted": "Anggaran pengecekan peringkat bulanan sudah habis.",
+          "blocked": "Pengecekan ini diblokir.",
+          "cancelled": "Pengecekan ini dibatalkan.",
+          "client": "Pengecekan contoh tidak bisa dimulai. Coba lagi.",
+          "deferred": "Pengecekan ini ditunda.",
+          "failed": "Kami tidak bisa menjalankan pengecekan ini. Coba beberapa saat lagi.",
+          "noProvider": "Pilih sumber data sebelum menjalankan pengecekan.",
+          "projectReadOnly": "Proyek ini sedang dalam mode hanya baca.",
+          "rateLimited": "Rate limit provider sudah tercapai. Coba beberapa saat lagi.",
+          "sampleProject": "Proyek contoh tidak menjalankan pengecekan sungguhan.",
+          "sendUnconfirmed": "Kami tidak bisa memastikan pengecekan ini terkirim, jadi tidak dijalankan ulang. Jalankan lagi jika kamu butuh.",
+          "skipped": "Pengecekan ini dilewati.",
+          "unexpected": "Pengecekan gagal di sisi kami. Coba beberapa saat lagi.",
+          "measurementPolicy": "Konfigurasikan kebijakan pengukuran sebelum menjalankan pengecekan baru."
+        },
+        "live": "Pengecekan langsung biasanya selesai dalam satu menit.",
+        "notChecked": "Belum dicek",
+        "notRanked": "Tidak masuk top {depth, number}",
+        "queued": "Dalam antrean",
+        "queuedNote": "Pengecekan dalam antrean dimulai saat worker mengambil run tersebut.",
+        "retry": "Ulangi yang gagal",
+        "retryNote": "Jalankan pengecekan contoh untuk target yang tersisa kapan pun kamu siap.",
+        "coverageUnknown": "Cakupan tidak diketahui"
+      },
+      "review": {
+        "dataSourceWaiting": "Pengecekan dimulai setelah provider terhubung.",
+        "bothDevices": "kedua perangkat",
+        "devices": "{count, plural, other {# perangkat}}",
+        "manual": "Manual - pengecekan berjalan saat kamu memulainya",
+        "paused": "Dijeda - tidak ada pengecekan terjadwal",
+        "projectTimezone": "Zona waktu proyek",
+        "schedule": "Jadwal",
+        "searchTimezone": "Kota atau wilayah",
+        "tracking": "Pelacakan",
+        "trackingSummary": "{keywords, plural, other {# keyword}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Pengecekan pertama",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Bukan kamu?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Juga menghitung docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain}, dan subdomain lain apa pun.",
+        "title": "Semua subdomain"
+      },
+      "rootAndWww": {
+        "description": "Menghitung {domains} untuk HTTP dan HTTPS. Subdomain lain tetap terpisah.",
+        "title": "Domain utama + www"
+      },
+      "urlPrefix": {
+        "description": "Hanya menghitung halaman di bawah path tertentu, misalnya {example}.",
+        "title": "Hanya prefix URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Hitung estimasi biaya provider",
+      "monthlyLine": "{schedule, select, manual {Pengecekan manual di Top {depth, number}} paused {Pengecekan dijeda di Top {depth, number}} custom {tidak termasuk jadwal cron kustom di Top {depth, number}} other {≈ {pages, plural, other {# halaman hasil/bulan}} di Top {depth, number}}}",
+      "perRun": "Hingga {pages, plural, other {# halaman hasil}} per run · {markets, plural, other {# market}}"
+    },
+    "keywords": {
+      "approachingLimit": "mendekati batas impor 500 keyword",
+      "description": "Tempel keyword atau impor saran dari sumber data yang sudah kamu hubungkan.",
+      "empty": "Tambahkan setidaknya satu keyword.",
+      "import": {
+        "added": "{count, plural, other {# kueri ditambahkan}}",
+        "choose": "Pilih kueri",
+        "drawer": {
+          "add": "Tambah {count, plural, other {# keyword}}",
+          "cancel": "Batal",
+          "clear": "Bersihkan",
+          "clicks": "Klik",
+          "description": "Kueri Search Console yang sudah disaring. Pilih yang ingin kamu lacak.",
+          "filterAria": "Filter saran",
+          "filterPlaceholder": "Filter kueri",
+          "hidden": "{count, plural, other {# kueri bermutu rendah disembunyikan.}}",
+          "hide": "Sembunyikan",
+          "impressions": "Tay.",
+          "inDraft": "Dalam draf",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, other {# keyword}} = +{checks, plural, other {# pengecekan}}/bulan",
+          "monthlyChecksCostBelowCent": "+{count, plural, other {# keyword}} = +{checks, plural, other {# pengecekan}}/bulan ~ < {minimum, number, ::currency/USD}/bulan",
+          "monthlyChecksCost": "+{count, plural, other {# keyword}} = +{checks, plural, other {# pengecekan}}/bulan ~ {cost, number, ::currency/USD}/bulan",
+          "query": "Kueri",
+          "selected": "{count, plural, other {# dipilih}}",
+          "selectionCount": "+{count, plural, other {# keyword}}",
+          "selectAll": "Pilih semua",
+          "show": "Tetap tampilkan",
+          "title": "Impor dari Search Console",
+          "top": "Top {count, number} berdasarkan klik",
+          "tracked": "Dilacak",
+          "use": "Gunakan {count, plural, other {# keyword}}"
+        },
+        "empty": "Belum ada kueri yang teramati - properti Search Console baru bisa memakan waktu beberapa hari.",
+        "expiredAuthorization": "Otorisasi Google sudah kedaluwarsa.",
+        "import": "Impor kueri teratas dari Search Console",
+        "importing": "Mengimpor kueri teratas...",
+        "loadError": "Kueri tidak bisa dimuat. Coba lagi.",
+        "noSource": "Belum ada sumber analitik yang terhubung.",
+        "rateLimited": "Search Console sedang sibuk. Coba beberapa saat lagi.",
+        "reconnect": "Hubungkan ulang akun Google-mu"
+      },
+      "limit": "Tambahkan hingga {maximum, plural, other {# keyword}} per impor.",
+      "marketRequired": "Tambahkan setidaknya satu market untuk melanjutkan.",
+      "ranked": {
+        "added": "{count, plural, other {# keyword ditambahkan}}",
+        "add": "Tambah {count, plural, other {# keyword}}",
+        "alreadyTracked": "Sudah dilacak",
+        "aboutPage": "(sekitar {cost, number, ::currency/USD}/halaman)",
+        "budgetExhausted": "Anggaran pengecekan peringkat bulanan sudah habis.",
+        "cancel": "Batal",
+        "choose": "Pilih keyword",
+        "clear": "Bersihkan",
+        "connection": "Koneksi",
+        "connectionLabel": "Koneksi DataForSEO",
+        "description": "Memakai akun DataForSEO kamu. Hasil cache bisa dibuka ulang gratis sampai kedaluwarsa.",
+        "drawerDescription": "Keyword yang sudah masuk peringkat untuk website-mu, diurutkan berdasarkan estimasi trafik.",
+        "drawerTitle": "Impor dari DataForSEO",
+        "estimatedTraffic": "Est. traffic",
+        "import": "Impor dari DataForSEO",
+        "importFor": "Impor keyword yang sudah masuk peringkat untuk {domain}",
+        "inDraft": "Dalam draf",
+        "keyword": "Keyword",
+        "load": "Muat 100 berikutnya",
+        "lookupFailed": "Pencarian keyword berperingkat gagal. Coba lagi.",
+        "needsReauth": "Otorisasi DataForSEO sudah kedaluwarsa.",
+        "noDomain": "Tambahkan domain proyek yang valid sebelum mencari keyword berperingkat.",
+        "noSource": "Tidak ada koneksi DataForSEO yang memenuhi syarat.",
+        "position": "Posisi",
+        "rateLimited": "Rate limit provider sudah tercapai. Coba beberapa saat lagi.",
+        "raiseBudget": "Naikkan anggaran",
+        "reconnect": "Hubungkan ulang DataForSEO",
+        "remaining": "{selected, number} dari {available, number} dipilih",
+        "select": "Pilih {keyword}",
+        "selectAll": "Pilih semua",
+        "selectKeyword": "Pilih keyword",
+        "spent": "Pengeluaran sesi ini: {cost, number, ::currency/USD}{cached, select, yes {. Halaman {page, number} di-cache.} other {}}",
+        "table": "Saran keyword berperingkat",
+        "top": "Top 3 berdasarkan traffic",
+        "tracked": "Sudah dilacak",
+        "unsupportedLocation": "Pencarian keyword berperingkat tidak tersedia untuk lokasi ini di DataForSEO.",
+        "use": "Gunakan {count, plural, other {# keyword}}",
+        "variants": "+{count, plural, other {# varian}}",
+        "volume": "Volume"
+      },
+      "placeholder": "Satu keyword per baris",
+      "saveError": "Keyword tidak bisa disimpan. Coba lagi.",
+      "summary": "{keywords, plural, other {# keyword unik}}{duplicates, plural, =0 {} other { · # baris duplikat diabaikan}}",
+      "tooLong": "{count, plural, other {# baris melebihi}} batas {maximum, plural, other {# karakter}} untuk keyword.",
+      "skip": "Lewati penambahan keyword dan buka pengecekan pertama",
+      "skipLabel": "Lewati dulu",
+      "title": "Keyword",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Keluar",
+    "navigation": {
+      "back": "Kembali",
+      "continue": "Lanjutkan",
+      "savingKeywords": "Menyimpan keyword...",
+      "viewDashboard": "Lihat dashboard"
+    },
+    "metadata": {
+      "description": "Siapkan proyek bisibility.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Tambah market",
+      "another": "Market lain",
+      "drawer": {
+        "active": "{market} sudah aktif.",
+        "allLanguages": "Semua bahasa",
+        "archived": "{market} sudah diarsipkan. Pulihkan dari Market sebelum menggunakannya.",
+        "cancel": "Batal",
+        "country": "Negara",
+        "create": "Buat market",
+        "createFailed": "Market tidak bisa dibuat.",
+        "customName": "Nama kustom (opsional)",
+        "description": "Lokasi dan bahasa yang kamu lacak bersama.",
+        "language": "Bahasa",
+        "location": "Lokasi",
+        "locationHint": "Seluruh negara dipilih secara default. Cari jika kamu ingin melacak kota atau wilayah saja.",
+        "marketDefinition": "Definisi market",
+        "marketName": "Nama market",
+        "newMarket": "Market baru",
+        "newSchedule": "Jadwal baru",
+        "noLocationResults": "Tidak ada wilayah atau kota yang cocok. Coba nama lain atau pilih seluruh negara.",
+        "searchAllLanguages": "Cari di semua bahasa",
+        "searchLocations": "Cari wilayah dan kota",
+        "searchingLocations": "Mencari wilayah dan kota...",
+        "suggested": "Disarankan",
+        "backToMarket": "Kembali ke market"
+      },
+      "errors": {
+        "createProjectFirst": "Buat proyeknya sebelum menambahkan market."
+      },
+      "maximum": "Maksimal {count, plural, other {# market}} dipilih.",
+      "remove": "Hapus {market} / {language}",
+      "title": "Market"
+    },
+    "page": {
+      "description": "Beberapa langkah cepat untuk mulai melacak website kamu.",
+      "title": "Siapkan proyekmu",
+      "backToProjects": "Kembali ke proyek"
+    },
+    "projectOptions": {
+      "importError": "Impor proyek tidak bisa dibuka.",
+      "openingImport": "Membuka impor...",
+      "restoreProject": "Pulihkan proyek",
+      "restoreProjectTooltip": "Impor paket proyek dari instance bisibility lain. Kami akan membuat satu proyek lokal dan memulihkan datanya. Kredensial provider dan kunci API tidak termasuk.",
+      "sampleProject": "Muat proyek contoh",
+      "sampleHelp": "Memuat proyek contoh sementara dan melewati sisa pengaturan.",
+      "moreOptions": "Lainnya"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "tautan afiliasi",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Juga mendukung riset keyword dan difficulty.",
+          "costCaption": "Bayar per pengecekan - mulai ~$0.004 hingga ~$0.008",
+          "costDetail": "Biaya ditagihkan dalam USD sesuai kedalaman yang kamu atur, dari sekitar $0,004 hingga $0,008 untuk Top 10 dan dari sekitar $0,022 hingga $0,044 untuk Top 100. Biayanya bisa lebih tinggi karena hasil pengecekan yang tampak berubah dibaca sekali lagi. Nonaktifkan hasil yang dipulihkan di pengaturan proyek agar setiap pengecekan hanya membaca satu halaman. Akun baru mendapat kredit uji coba $1. Top up mulai $50 dan bukan biaya bulanan.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Dapatkan kredensial API",
+        "group": "Provider SERP",
+        "label": "Pilih provider kamu",
+        "notice": "Koneksi disimpan per provider - berpindah tidak memutus koneksi.",
+        "serpapi": {
+          "capability": "Hanya pengecekan peringkat.",
+          "costCaption": "Berbasis paket - kuota pencarian bulanan, 250 pencarian/bulan gratis",
+          "costDetail": "Paket mencakup pencarian bulanan; paket gratis punya 250. Pengecekan Top-N memakai maksimal satu pencarian per 10 hasil, sering lebih sedikit saat kecocokan ditemukan lebih awal.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Terhubung",
+          "dirty": "Perubahan belum disimpan",
+          "failed": "Tes gagal",
+          "idle": "Belum terhubung",
+          "tested": "Terverifikasi"
+        },
+        "tooltip": "Peringkat langsung berasal dari provider data yang didukung. Atur cara memakainya di Provider. Kamu bisa menambahkan keyword dulu dan memilih sumbernya nanti."
+      },
+      "credentials": {
+        "connected": "{provider} terhubung",
+        "fields": {
+          "apiKey": "Kunci API",
+          "apiLogin": "Login API",
+          "apiPassword": "Password API",
+          "apiPasswordDescription": "Gunakan password API kamu, bukan password akun.",
+          "apiPasswordPlaceholder": "Password API",
+          "apiKeyPlaceholder": "Kunci API pribadi kamu",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Sudah disimpan dan dienkripsi. Biarkan kosong untuk mempertahankan nilai saat ini, atau masukkan nilai baru untuk menggantinya.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Biarkan kredensial kosong untuk mempertahankan koneksi tersimpan.",
+        "save": "Simpan koneksi",
+        "saveHint": "Tes kredensial dan simpan.",
+        "test": "Tes koneksi",
+        "failed": "Tes koneksi gagal. Periksa kredensialnya dan coba lagi.",
+        "title": "Kredensial API",
+        "verified": "{provider} terverifikasi"
+      },
+      "errors": {
+        "costPrecision": "Gunakan maksimal 4 angka desimal.",
+        "credentialTooLong": "Kredensial harus {maximum, plural, other {# karakter}} atau kurang.",
+        "loginRequired": "Masukkan login API kamu.",
+        "save": "Koneksi provider tidak bisa disimpan. Coba lagi.",
+        "saveBeforeContinue": "Simpan provider sebelum melanjutkan.",
+        "secretRequired": "Masukkan password API kamu.",
+        "test": "Koneksi provider tidak bisa dites. Coba lagi.",
+        "testBeforeConnect": "Tes {provider} sebelum menghubungkannya."
+      },
+      "modal": {
+        "cancel": "Batal",
+        "save": "Simpan koneksi",
+        "title": "Hubungkan provider"
+      },
+      "searchConsole": {
+        "label": "Search Console · Opsional",
+        "tooltip": "Search Console menampilkan query yang sudah masuk peringkat untuk website-mu. Impor gratis untuk saran keyword; fitur ini tidak bisa mengecek peringkat."
+      },
+      "title": "Data peringkat",
+      "skip": "Lewati koneksi provider dan tambahkan keyword dalam keadaan dijeda",
+      "skipLabel": "Lewati dulu",
+      "video": {
+        "dataforseo": {
+          "description": "Buat akun, temukan kredensial API-mu, lalu verifikasi akunmu.",
+          "title": "Penyiapan akun DataForSEO"
+        },
+        "serpapi": {
+          "description": "Buat akun dan temukan kunci API kamu.",
+          "title": "Penyiapan akun SerpApi"
+        },
+        "watch": "Tonton panduan penyiapan"
+      },
+      "description": "Pilih sumber data untuk pengecekan peringkatmu. Kamu bisa mengubahnya nanti di Provider."
+    },
+    "residency": {
+      "message": "Datamu disimpan dan diproses di {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Ganti properti",
+        "connect": "Hubungkan",
+        "connecting": "Menghubungkan...",
+        "loading": "Memuat properti...",
+        "otherAccount": "Gunakan akun lain",
+        "select": "Pilih properti",
+        "useSelected": "Gunakan properti terpilih"
+      },
+      "description": "Gratis - impor kueri, klik, dan tayangan nyata. Tanpa kunci API.",
+      "drawer": {
+        "description": "Pilih properti dari akun Google-mu yang terhubung.",
+        "noProperties": "Akun ini tidak punya properti Search Console terverifikasi. Verifikasi satu properti atau hubungkan akun Google lain.",
+        "property": "Properti Search Console",
+        "title": "Pilih properti Search Console"
+      },
+      "errors": {
+        "connectionFailed": "Koneksi Search Console gagal.",
+        "propertiesLoad": "Properti tidak bisa dimuat. Coba lagi atau sambungkan ulang akunnya.",
+        "reconnect": "Hubungkan ulang akun Google untuk mengganti propertinya.",
+        "selectionUnavailable": "Pemilihan properti tidak tersedia."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "untuk cara membuatnya.",
+        "before": "OAuth Search Console tidak dikonfigurasi di instance ini. Atur",
+        "guide": "panduan penyiapan",
+        "guideBefore": "Lihat",
+        "message": "OAuth Search Console tidak dikonfigurasi di instance ini. Atur <clientId>GOOGLE_CLIENT_ID</clientId> dan <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Lihat <guide>panduan penyiapan</guide> untuk cara membuatnya."
+      },
+      "status": {
+        "connected": "Terhubung",
+        "ready": "Siap dihubungkan"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Jalankan dan buka dashboard kamu",
+        "title": "Pengecekan pertama"
+      },
+      "keywords": {
+        "description": "Keyword dan default pelacakan",
+        "title": "Keyword"
+      },
+      "provider": {
+        "description": "Pengecekan peringkat dan wawasan pencarian",
+        "title": "Data peringkat"
+      },
+      "website": {
+        "description": "Nama dan domain",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Verifikasi domain",
+        "description": "Opsional - buka pemeriksaan gratis"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, selesai",
+      "steps": "Langkah onboarding",
+      "progress": "Progres onboarding",
+      "stepCount": "Langkah {currentStep, number} dari {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Penyiapan",
+      "watchProviderSetup": "Tonton penyiapan provider",
+      "watchSetup": "Tonton video penyiapan"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, Mobile",
+      "depth": "Kedalaman SERP",
+      "depthHelp": "Mengecek {depth, number} hasil pertama. Peringkat yang lebih rendah dilaporkan sebagai tidak ditemukan dan tidak memicu peringatan. {visibilityDepth, plural, =0 {} other {Pilih Top # atau lebih dalam untuk memperbarui Visibilitas.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Berlaku untuk keyword ini. Kamu bisa mengubah tiap keyword nanti.",
+      "devices": "Perangkat",
+      "frequency": "Frekuensi",
+      "moreChecks": "Semakin banyak lokasi atau perangkat, semakin banyak pula pengecekan provider.",
+      "title": "Default pelacakan",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Memeriksa website...",
+      "description": "Masukkan website yang ingin kamu lacak.",
+      "errors": {
+        "projectLimit": "Akun ini dibatasi hingga {limit, plural, other {# proyek}}. Hapus satu proyek sebelum membuat proyek lain.",
+        "invalid": "Masukkan website seperti example.com.",
+        "required": "Masukkan website kamu.",
+        "tooLong": "Masukkan URL website yang lebih pendek.",
+        "updateUnavailable": "Perubahan website tidak tersedia. Coba lagi."
+      },
+      "label": "Website kamu",
+      "matchingHint": "www dan setiap subdomain dari domainmu dihitung sebagai milikmu - pencocokan bersifat tetap saat ini, kontrol per-scope ada dalam roadmap.",
+      "placeholder": "https://example.com",
+      "projectName": "Nama proyek: {name}",
+      "projectNameFallback": "Kami akan memakai website sebagai nama proyek.",
+      "saving": "Menyimpan proyek...",
+      "trackingStarted": "Melacak {domain} sejak {date}",
+      "trackingStartedDescription": "Website ini memiliki pengecekan peringkat. Untuk melacak website lain, buat proyek baru.",
+      "title": "Website",
+      "freeCheckHint": "Konfirmasi kepemilikan domain di langkah berikutnya untuk membuka 1 pemeriksaan gratis hingga 25 kata kunci ($0)."
+    },
+    "verifyDomain": {
+      "title": "Verifikasi kepemilikan domain",
+      "optionalBadge": "Opsional",
+      "description": "Konfirmasi bahwa Anda memiliki situs ini untuk membuka 1 pemeriksaan peringkat gratis hingga 25 kata kunci ($0, halaman 1). Anda juga bisa memverifikasi nanti di pengaturan proyek.",
+      "verifiedBanner": "Domain terverifikasi - pemeriksaan gratis hingga 25 kata kunci ($0) telah terbuka. Lanjutkan untuk menambahkan kata kunci.",
+      "gscTitle": "Tercepat: Google Search Console",
+      "gscDescription": "Verifikasi 1 klik jika akun Google Anda sudah memiliki properti ini, plus saran kueri teratas di langkah berikutnya.",
+      "dnsTitle": "Atau verifikasi dengan data DNS TXT",
+      "dnsDescription": "Tambahkan satu data TXT di penyedia DNS Anda dan cek verifikasinya di sini.",
+      "haveOwnKey": "Punya kunci API SERP sendiri?",
+      "connectOwnKey": "Hubungkan kunci API",
+      "skipForNow": "Lewati dulu",
+      "backToVerifyPrompt": "Lebih suka pemeriksaan gratis hingga 25 kata kunci ($0) dulu?",
+      "backToVerify": "Verifikasi domain saja",
+      "freeCheckBadge": "1 pemeriksaan gratis · hingga 25 kata kunci · $0",
+      "gscBadge": "Tercepat",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Buat proyek",
+      "description": "Masukkan URL situs web Anda — Anda dapat mengatur lainnya nanti di dalam aplikasi.",
+      "submit": "Buat proyek",
+      "freeCheckNote": "Setelah membuat proyek, verifikasi domain Anda di Memulai untuk membuka 1 pemeriksaan gratis hingga 25 kata kunci ($0)."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanali",
+      "description": "Kam se pošlje sproženo opozorilo. Pogoje opozoril nastavite na zaslonu »Opozorila«.",
+      "eventsAndChannels": "Dogodki in kanali",
+      "event": "Dogodek",
+      "inApp": "V aplikaciji",
+      "email": "E-pošta",
+      "alertFired": "Sproženo opozorilo",
+      "checkComplete": "Obvestila o preverjanjih",
+      "importFinished": "Uvoz končan",
+      "invite": "Povabilo",
+      "weeklyReport": "Tedensko poročilo",
+      "unavailable": "{label} ni na voljo",
+      "unavailableHelp": "Črtica pomeni, da ta kanal za ta dogodek ne obstaja - tedensko poročilo je e-poštno sporočilo in se vedno pošlje le enkrat na teden. Povabila po e-pošti so transakcijska in se pošljejo povabljeni osebi; te nastavitve ne vplivajo nanje.",
+      "saveError": "Stanja shranjevanja ni bilo mogoče potrditi. Prikazane so shranjene nastavitve.",
+      "providerIncident": "Incidenti ponudnikov"
+    },
+    "delivery": {
+      "title": "Naslov za dostavo",
+      "description": "Naslov, na katerega prejemate e-poštna obvestila.",
+      "manageEmail": "Upravljajte e-pošto",
+      "deliveredTo": "Obvestila se pošiljajo na <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Obvestila o preverjanjih",
+      "modes": {
+        "all": "Vsa",
+        "important": "Pomembna",
+        "none": "Brez"
+      },
+      "descriptions": {
+        "all": "Ročni povzetki in vsako načrtovano okno preverjanj.",
+        "important": "Ročni povzetki, pomembne spremembe in napake.",
+        "none": "Brez povzetkov preverjanj. Incidenti ponudnikov imajo ločeno stikalo."
+      },
+      "checkNotificationTopN": "Vstop med prvih N ali izstop iz njih",
+      "checkNotificationPositionMove": "Najmanjši premik pozicije",
+      "thresholdError": "Vnesite celo število od 1 do 100.",
+      "significantChange": "Pomembna sprememba",
+      "positions": "pozicij",
+      "optionDescriptions": {
+        "all": "Vsak povzetek preverjanja",
+        "important": "Pomembne spremembe in napake",
+        "none": "Povzetki preverjanj izklopljeni"
+      }
+    }
+  }
+}

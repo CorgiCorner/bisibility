@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Vytvořte jednorázový migrační token, kterým instance se self-hostingem odešle svá data do tohoto hostovaného projektu.",
+      "cloudLayoutDescription": "Cloud: cílené úlohy pro nastavení a import vašeho projektu.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Import instance",
+      "instanceDescription": "Vytvořte jednorázový migrační token, kterým jiná instance bisibility odešle svá data do tohoto projektu.",
+      "instanceTitle": "Import z jiné instance"
+    },
+    "screen": {
+      "backToSetup": "Zpět k nastavení",
+      "cloudSubtitle": "Vytvořte jednorázový token, kterým instance se self-hostingem odešle svá data do tohoto projektu.",
+      "cloudTitle": "Import ze self-hostingu",
+      "instanceSubtitle": "Vytvořte jednorázový token, kterým jiná instance odešle svá data do tohoto projektu.",
+      "instanceTitle": "Import z jiné instance",
+      "onboardSubtitle": "Toto bude váš nový hostovaný projekt.",
+      "onboardTitle": "Import dat ze self-hostingu",
+      "settings": "Nastavení"
+    },
+    "source": {
+      "instance": "zdrojová instance",
+      "selfHost": "instance se self-hostingem"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Krok {current, number} z {total, number}"
+    },
+    "token": {
+      "activeDescription": "Hodnota je skrytá. Až budete chtít token zkopírovat, vyměňte ho.",
+      "activeTitle": "Aktivní token už existuje",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Jedna {source} může odeslat svůj export do projektu <workspace>{project}</workspace>.",
+      "copy": "Kopírovat {label}",
+      "createdBy": "Vytvořeno uživatelem {email}",
+      "createdTitle": "Token vytvořen",
+      "create": "Vytvořit migrační token",
+      "creating": "Vytváření tokenu",
+      "defaultSource": "instance se self-hostingem",
+      "destinationUrl": "Cílová URL",
+      "error": {
+        "create": "Token se nepodařilo vytvořit",
+        "generic": "Akce s migračním tokenem selhala. Zkuste to znovu.",
+        "notActive": "Tento migrační token už není aktivní. Pro pokračování vytvořte nový.",
+        "rateLimited": "Příliš mnoho požadavků na migrační token. Zkuste to za okamžik znovu.",
+        "regenerate": "Token se nepodařilo vyměnit",
+        "revoke": "Token se nepodařilo odvolat",
+        "tokenUsed": "Tento migrační token už byl použitý. Pro pokračování vytvořte nový.",
+        "writeLocked": "Migrační token nelze spravovat, dokud je projekt v režimu jen pro čtení. Nejprve se vraťte do sekce „Migrace“ v nastavení a migraci dokončete nebo zrušte."
+      },
+      "expires": "Vyprší",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Vyprší teď} one {Vyprší za # minutu} few {Vyprší za # minuty} many {Vyprší za # minuty} other {Vyprší za # minut}}",
+      "header": "Migrační token",
+      "noneDescription": "Vytvořte token pro spuštění importu. Zobrazí se jen jednou, platí 60 minut a po úspěšném importu přestane platit.",
+      "noneTitle": "Žádný aktivní token",
+      "noTokenIssued": "Token nebyl vydán. Nic neuniklo.",
+      "readOnlyRole": "Ovládání migrace mají správci a vlastníci projektu.",
+      "regenerating": "Výměna tokenu",
+      "remaining": "{count, plural, =0 {vyprší teď} one {zbývá # minuta} few {zbývají # minuty} many {zbývá # minuty} other {zbývá # minut}}",
+      "reusable": "Vícenásobný",
+      "reusableDetails": "vícenásobný",
+      "revoke": "Odvolat token",
+      "revoking": "Odvolávání",
+      "roll": "Vyměnit token",
+      "scope": "Rozsah {scope}",
+      "scopeFull": "Celý projekt",
+      "scopeKeywords": "Klíčová slova",
+      "security": {
+        "cloud": "Token dává právo importu jen do tohoto projektu, nikdy k vašim poskytovatelům ani k fakturaci. Vyprší automaticky a před použitím ho můžete kdykoli odvolat.",
+        "instance": "Token dává právo importu jen do tohoto projektu, nikdy k údajům poskytovatele. Vyprší automaticky a před použitím ho můžete kdykoli odvolat."
+      },
+      "singleUse": "Jednorázový",
+      "singleUseDetails": "jednorázový",
+      "scopeLabel": "Rozsah",
+      "targetProject": "Cílový projekt",
+      "tryAgain": "Zkusit znovu",
+      "valueHidden": "Zkopírujte tento token teď. Po obnovení nebo opuštění stránky ho z bezpečnostních důvodů znovu nezobrazíme."
+    },
+    "reachability": {
+      "copy": "Kopírovat příkaz",
+      "destinationFollowUp": "Vygenerovanou HTTPS URL použijte na zdroji jako cílovou URL a nechte příkaz běžet až do konce přenosu. <learnMore>Další informace</learnMore>.",
+      "intro": "Tato adresa je dostupná jen z tohoto počítače. Dočasně ji zveřejněte přes Quick Tunnel.",
+      "runningLocal": "Běží lokálně?",
+      "sourceFollowUp": "Sem vložte vygenerovanou HTTPS URL a kontrolu kompatibility spusťte znovu. <learnMore>Další informace</learnMore>.",
+      "unreachable": "Pokud se z této instance nelze připojit k cílové instanci, použijte dočasný Cloudflare Tunnel nebo importujte balíček ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Přenos dokončen. {visibility, select, none {} other {{visibility} }}Znovu připojte poskytovatele a obnovte kontroly pozic.",
+        "imported": "Importováno {items}. {visibility, select, none {} other {{visibility} }}Znovu připojte poskytovatele a obnovte kontroly pozic.",
+        "importedWithSkipped": "Importováno {items}. Přeskočeno {skipped}. {visibility, select, none {} other {{visibility} }}Znovu připojte poskytovatele a obnovte kontroly pozic.",
+        "visibilityNote": "{count, plural, one {# přijatý řádek historie má neznámou hloubku.} few {# přijaté řádky historie mají neznámou hloubku.} many {# přijatého řádku historie má neznámou hloubku.} other {# přijatých řádků historie má neznámou hloubku.}} Kontroly pozic s neznámou hloubkou neaktualizují viditelnost. Dotčená klíčová slova se dál započítávají do jejího celkového pokrytí."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# pravidlo upozornění} few {# pravidla upozornění} many {# pravidla upozornění} other {# pravidel upozornění}}",
+        "alertRulesSkipped": "{count, plural, one {# pravidlo upozornění} few {# pravidla upozornění} many {# pravidla upozornění} other {# pravidel upozornění}}",
+        "competitors": "{count, plural, one {# konkurent} few {# konkurenti} many {# konkurenta} other {# konkurentů}}",
+        "competitorsSkipped": "{count, plural, one {# konkurent} few {# konkurenti} many {# konkurenta} other {# konkurentů}}",
+        "history": "{count, plural, one {# řádek historie} few {# řádky historie} many {# řádku historie} other {# řádků historie}}",
+        "historySkipped": "{count, plural, one {# řádek historie} few {# řádky historie} many {# řádku historie} other {# řádků historie}}",
+        "historyUnknownDepth": "{count, plural, one {# přijatý řádek historie s neznámou hloubkou} few {# přijaté řádky historie s neznámou hloubkou} many {# přijatého řádku historie s neznámou hloubkou} other {# přijatých řádků historie s neznámou hloubkou}}",
+        "keywords": "{count, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+        "keywordsCreated": "{count, plural, one {# nové klíčové slovo} few {# nová klíčová slova} many {# nového klíčového slova} other {# nových klíčových slov}}",
+        "keywordsSkipped": "{count, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}}",
+        "notificationPreferences": "{count, plural, one {# předvolba oznámení} few {# předvolby oznámení} many {# předvolby oznámení} other {# předvoleb oznámení}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# předvolba oznámení} few {# předvolby oznámení} many {# předvolby oznámení} other {# předvoleb oznámení}}",
+        "savedViews": "{count, plural, one {# uložené zobrazení} few {# uložená zobrazení} many {# uloženého zobrazení} other {# uložených zobrazení}}",
+        "savedViewsSkipped": "{count, plural, one {# uložené zobrazení} few {# uložená zobrazení} many {# uloženého zobrazení} other {# uložených zobrazení}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importované pravidlo upozornění} few {# importovaná pravidla upozornění} many {# importovaného pravidla upozornění} other {# importovaných pravidel upozornění}}",
+        "alertRulesSkipped": "{count, plural, one {# přeskočené pravidlo upozornění} few {# přeskočená pravidla upozornění} many {# přeskočeného pravidla upozornění} other {# přeskočených pravidel upozornění}}",
+        "competitors": "{count, plural, one {# importovaný konkurent} few {# importovaní konkurenti} many {# importovaného konkurenta} other {# importovaných konkurentů}}",
+        "competitorsSkipped": "{count, plural, one {# přeskočený konkurent} few {# přeskočení konkurenti} many {# přeskočeného konkurenta} other {# přeskočených konkurentů}}",
+        "history": "{count, plural, one {# importovaný řádek historie} few {# importované řádky historie} many {# importovaného řádku historie} other {# importovaných řádků historie}}",
+        "historySkipped": "{count, plural, one {# přeskočený řádek historie} few {# přeskočené řádky historie} many {# přeskočeného řádku historie} other {# přeskočených řádků historie}}",
+        "historyUnknownDepth": "{count, plural, one {# přijatý řádek historie s neznámou hloubkou} few {# přijaté řádky historie s neznámou hloubkou} many {# přijatého řádku historie s neznámou hloubkou} other {# přijatých řádků historie s neznámou hloubkou}}",
+        "keywords": "{count, plural, one {# importované klíčové slovo} few {# importovaná klíčová slova} many {# importovaného klíčového slova} other {# importovaných klíčových slov}}",
+        "keywordsCreated": "{count, plural, one {# nově vytvořené klíčové slovo} few {# nově vytvořená klíčová slova} many {# nově vytvořeného klíčového slova} other {# nově vytvořených klíčových slov}}",
+        "keywordsSkipped": "{count, plural, one {# přeskočené klíčové slovo} few {# přeskočená klíčová slova} many {# přeskočeného klíčového slova} other {# přeskočených klíčových slov}}",
+        "notificationPreferences": "{count, plural, one {# importovaná předvolba oznámení} few {# importované předvolby oznámení} many {# importované předvolby oznámení} other {# importovaných předvoleb oznámení}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# přeskočená předvolba oznámení} few {# přeskočené předvolby oznámení} many {# přeskočené předvolby oznámení} other {# přeskočených předvoleb oznámení}}",
+        "savedViews": "{count, plural, one {# importované uložené zobrazení} few {# importovaná uložená zobrazení} many {# importovaného uloženého zobrazení} other {# importovaných uložených zobrazení}}",
+        "savedViewsSkipped": "{count, plural, one {# přeskočené uložené zobrazení} few {# přeskočená uložená zobrazení} many {# přeskočeného uloženého zobrazení} other {# přeskočených uložených zobrazení}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Stáhnout protokol chyb",
+      "failed": {
+        "fallback": "Import se nepodařilo dokončit. Vytvořte nový token a odešlete data znovu.",
+        "followUp": "Co už se importovalo, v projektu zůstává.",
+        "stopped": "Přenos se zastavil na {progress, number} %.",
+        "timedOut": "Časový limit importu vypršel. Vytvořte nový token a odešlete data znovu."
+      },
+      "importingDescription": "Přenášíme klíčová slova, historii pozic, štítky a pravidla upozornění do tohoto projektu.",
+      "importingPill": "Přenášení",
+      "importingTitle": "Přenos probíhá",
+      "importJob": "Úloha importu",
+      "newToken": "Nový token",
+      "notesPill": "Poznámky",
+      "notesTitle": "Obnoveno s poznámkami",
+      "openProject": "Otevřít projekt",
+      "pending": "čeká",
+      "readyDescription": "Jednorázový token sdílejte se zdrojovou instancí. Tím přenos spustíte.",
+      "readyPill": "Připraveno",
+      "readyTitle": "Připraveno k příjmu",
+      "receivingDescription": "Přijímáme exportní balíček, který posílá {source}.",
+      "receivingPill": "Příjem",
+      "receivingTitle": "Příjem balíčku",
+      "retryFromSource": "Potom data znovu odešlete ze zdroje.",
+      "successPill": "Hotovo",
+      "successTitle": "Přenos dokončen",
+      "failedPill": "Selhalo",
+      "failedTitle": "Přenos selhal"
+    }
+  }
+}

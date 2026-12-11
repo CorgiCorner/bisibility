@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Ključne besede",
+      "pages": "Strani",
+      "rule": "Pravilo",
+      "tag": "Oznaka",
+      "actions": "Dejanja",
+      "usedIn": "Uporabljeno v"
+    },
+    "delete": {
+      "cancel": "Prekliči",
+      "confirm": "Odstranite oznako",
+      "error": "Oznake ni bilo mogoče odstraniti.",
+      "title": "Želite odstraniti {name}?",
+      "usageBothManyKeywords": "Oznaka se uporablja pri ključnih besedah ({keywordCount, number}) in {segmentCount, plural, one {# segmentu} two {# segmentih} few {# segmentih} other {# segmentih}}.",
+      "usageBothOneKeyword": "{segmentCount, plural, one {Oznaka se uporablja pri 1 ključni besedi in # segmentu.} two {Oznaka se uporablja pri 1 ključni besedi in # segmentih.} few {Oznaka se uporablja pri 1 ključni besedi in # segmentih.} other {Oznaka se uporablja pri 1 ključni besedi in # segmentih.}}",
+      "usageKeywordOnly": "{count, plural, one {Oznako uporablja # ključna beseda.} two {Oznako uporabljata # ključni besedi.} few {Oznako uporabljajo # ključne besede.} other {Oznako uporablja # ključnih besed.}}",
+      "usageSegmentOnly": "{count, plural, one {Oznako uporablja # segment.} two {Oznako uporabljata # segmenta.} few {Oznako uporabljajo # segmenti.} other {Oznako uporablja # segmentov.}}"
+    },
+    "empty": "Še ni oznak.",
+    "lead": "En nabor oznak za celoten projekt, uporabljen na straneh in ključnih besedah.",
+    "menu": "Več dejanj za {name}",
+    "menuDelete": "Izbriši",
+    "menuEdit": "Uredite pravilo",
+    "menuMerge": "Združite v…",
+    "menuRename": "Preimenuj",
+    "merge": {
+      "alerts": "{count, plural, one {# opozorilo} two {# opozorili} few {# opozorila} other {# opozoril}}",
+      "cancel": "Prekliči",
+      "choose": "Oznaka",
+      "confirm": "Združi",
+      "error": "Oznake ni bilo mogoče združiti.",
+      "keywordSegments": "{count, plural, one {# segment ključnih besed} two {# segmenta ključnih besed} few {# segmenti ključnih besed} other {# segmentov ključnih besed}}",
+      "keywords": "{count, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+      "none": "Te oznake ne uporablja nič drugega. Izbrisana bo.",
+      "pages": "{count, plural, one {# stran} two {# strani} few {# strani} other {# strani}}",
+      "rule": "Pravilo strani se premakne, ker ga oznaka {target} nima.",
+      "savedViews": "{count, plural, one {# shranjen pogled} two {# shranjena pogleda} few {# shranjeni pogledi} other {# shranjenih pogledov}}",
+      "summary": "Prenos v oznako {target}: {counts}.",
+      "title": "Združite {name} v"
+    },
+    "new": "Nova oznaka",
+    "rename": {
+      "cancel": "Prekliči",
+      "confirm": "Preimenuj",
+      "error": "Oznake ni bilo mogoče preimenovati.",
+      "exists": "Oznaka {name} že obstaja. Namesto tega združite trenutno oznako vanjo.",
+      "label": "Novo ime",
+      "required": "Vnesite ime oznake.",
+      "title": "Preimenujte {name}",
+      "tooLong": "Ime oznake ima lahko največ 48 znakov."
+    },
+    "rule": {
+      "hand": "ročno",
+      "none": "-",
+      "sitemap": "zemljevid spletnega mesta",
+      "urls": "{count, plural, one {# URL} two {# URL-ja} few {# URL-ji} other {# URL-jev}}"
+    },
+    "ruleLead": "Pravilo ohranja oznako na straneh, ki ustrezajo njegovim pogojem, tudi na tistih, ki so dodane pozneje.",
+    "tableLabel": "Oznake projekta",
+    "usage": {
+      "alert": "{count, plural, one {# opozorilo} two {# opozorili} few {# opozorila} other {# opozoril}}",
+      "keywordSegment": "{count, plural, one {# segment ključnih besed} two {# segmenta ključnih besed} few {# segmenti ključnih besed} other {# segmentov ključnih besed}}",
+      "none": "še ni uporabljeno",
+      "savedView": "{count, plural, one {# shranjen pogled} two {# shranjena pogleda} few {# shranjeni pogledi} other {# shranjenih pogledov}}",
+      "tooltipAlerts": "Opozorila: {names}",
+      "tooltipKeywordSegments": "Segmenti ključnih besed: {names}",
+      "tooltipSavedViews": "Shranjeni pogledi: {names}"
+    },
+    "where": {
+      "body": "Filter »Strani«, »Po oznaki« in »Primerjaj«. Filter v modulu Rank Tracker in shranjeni pogledi. Cilj pravila opozoril. Filter »Vse oznake« na nadzorni plošči.",
+      "title": "Kje delujejo oznake"
+    }
+  }
+}

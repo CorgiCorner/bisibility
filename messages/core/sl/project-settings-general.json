@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Po potrditvi",
+      "cancel": "Prekliči",
+      "competitorHistory": "Stari rezultati konkurentov ostanejo pri stari domeni; nova preverjanja primerjajo z novo.",
+      "confirmationFirst": "Pustite potrditev prazno za nastavitev prve domene",
+      "confirmationFirstError": "Pustite potrditev prazno, da nastavite prvo domeno tega projekta.",
+      "confirmationMustMatch": "Potrditev se mora ujemati z domeno {domain}.",
+      "confirmationWithDomain": "Za potrditev vnesite {domain}",
+      "confirm": "Potrdite spremembo domene",
+      "confirming": "Potrjevanje",
+      "description": "Spremeni domeno, ki jo ta projekt spremlja pri novih preverjanjih.",
+      "error": "Domene ni bilo mogoče spremeniti.",
+      "futureChecks": "Prejšnja preverjanja ostanejo nespremenjena. Nova spremljajo novo domeno in njene poddomene.",
+      "newDomain": "Nova domena",
+      "title": "Potrdite novo domeno projekta",
+      "recommendNewProjectTitle": "Najboljše za projekte brez podatkov",
+      "recommendNewProjectBody": "Če projekt že ima zgodovino, ustvarite nov projekt, da se podatki stare in nove domene ne pomešajo.",
+      "createNewProject": "Ustvari nov projekt",
+      "learnMoreDocs": "Kako sprememba domene vpliva na zgodovino"
+    },
+    "projectDetails": {
+      "changeDomain": "Spremenite domeno",
+      "copyProjectId": "Kopirajte ID projekta",
+      "description": "Ime, domena in ID tega projekta.",
+      "domain": "Domena",
+      "domainHelp": "Preverjanje šteje rezultat kot vaš, kadar se v njem pojavi ta domena. Sprememba zahteva potrditev.",
+      "name": "Ime projekta",
+      "nameRequired": "Vnesite ime projekta.",
+      "nameTooLong": "Ime projekta ima lahko največ 120 znakov.",
+      "projectId": "ID projekta",
+      "saveError": "Podrobnosti projekta ni bilo mogoče shraniti.",
+      "title": "Podrobnosti projekta"
+    },
+    "validation": {
+      "confirmationTooLong": "Potrditev ima lahko največ 253 znakov.",
+      "domainTooLong": "Domena ima lahko največ 253 znakov.",
+      "invalidDomain": "Vnesite domeno, na primer example.com."
+    },
+    "domainVerification": {
+      "title": "Potrditev domene",
+      "description": "Potrdite lastništvo, da odklenete funkcije za svojo domeno.",
+      "verifiedDns": "Potrjeno prek DNS",
+      "verifiedSearch": "Potrjeno prek Search Console",
+      "unverified": "Nepotrjeno",
+      "recordHost": "Gostitelj zapisa TXT",
+      "recordValue": "Vrednost zapisa TXT",
+      "copy": "Kopirajte vrednost",
+      "startDns": "Uporabite DNS TXT",
+      "startSearch": "Uporabite Search Console",
+      "check": "Preverite zdaj",
+      "error": "Potrditve domene ni bilo mogoče posodobiti. Poskusite znova.",
+      "copied": "Kopirano.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Dodajte zgornji zapis TXT v Cloudflare DNS s stanjem proxyja Samo DNS (TTL Auto) in kliknite Preveri zdaj.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Povežite potrjeno lastnost Google Search Console za to domeno in nato kliknite Preveri zdaj.",
+      "searchConsoleConnect": "Poveži Google Search Console",
+      "notFound": "Dokazilo o lastništvu še ni bilo najdeno. Dodajte zapis ali povežite Search Console in poskusite znova.",
+      "recordFullHost": "Polni gostitelj"
+    }
+  }
+}

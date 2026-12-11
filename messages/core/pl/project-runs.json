@@ -1,8 +1,8 @@
 {
   "projectRuns": {
     "navigation": {
-      "runs": "Przebiegi",
-      "runsSections": "Sekcje przebiegów",
+      "runs": "Uruchomienia",
+      "runsSections": "Sekcje uruchomień",
       "schedules": "Harmonogramy"
     },
     "filters": {
@@ -11,54 +11,54 @@
       "allSources": "Wszystkie źródła",
       "allStatuses": "Wszystkie statusy",
       "finished": "Zakończone",
-      "needsAttention": "Wymaga reakcji",
+      "needsAttention": "Wymaga uwagi",
       "rankChecks": "Sprawdzenia pozycji",
-      "runSource": "Źródło przebiegu",
-      "runStatus": "Status przebiegu",
+      "runSource": "Źródło uruchomienia",
+      "runStatus": "Status uruchomienia",
       "searchConsole": "Search Console",
       "source": "Źródło:",
       "status": "Status:",
-      "aiTracking": "Monitor promptów"
+      "aiTracking": "Prompt Tracker"
     },
     "content": {
-      "activeDescription": "Sprawdź historię przebiegów lub wybierz inny status, aby znaleźć zakończone przebiegi.",
-      "activeTitle": "Brak przebiegów w toku",
+      "activeDescription": "Sprawdź historię uruchomień lub wybierz inny status, aby znaleźć zakończone uruchomienia.",
+      "activeTitle": "Brak uruchomień w toku",
       "clearFilters": "Wyczyść filtry",
-      "filteredDescription": "Zmień lub wyczyść filtry, aby zobaczyć inne przebiegi.",
-      "filteredTitle": "Brak pasujących przebiegów",
-      "historyDescription": "Tutaj pojawią się sprawdzenia pozycji, uruchomienia monitora promptów i importy Search Console.",
-      "historyTitle": "Brak przebiegów",
-      "loadError": "Nie udało się wczytać przebiegów",
+      "filteredDescription": "Zmień lub wyczyść filtry, aby zobaczyć inne uruchomienia.",
+      "filteredTitle": "Brak pasujących uruchomień",
+      "historyDescription": "Tutaj pojawią się sprawdzenia pozycji, uruchomienia Prompt Trackera i importy z Search Console.",
+      "historyTitle": "Brak uruchomień",
+      "loadError": "Nie udało się wczytać uruchomień",
       "manageSchedules": "Zarządzaj harmonogramami",
       "nextPage": "Następna strona",
       "openSearchConsole": "Otwórz Search Console",
       "plannedDescription": "Zaplanowane sprawdzenia pozycji pojawiają się tutaj przed uruchomieniem.",
       "plannedSearchConsoleDescription": "Importy z Search Console nie mają harmonogramów.",
-      "plannedSearchConsoleTitle": "Brak nadchodzących przebiegów Search Console",
-      "plannedTitle": "Brak nadchodzących przebiegów",
+      "plannedSearchConsoleTitle": "Brak nadchodzących uruchomień Search Console",
+      "plannedTitle": "Brak nadchodzących uruchomień",
       "returnToFirstPage": "Wróć na pierwszą stronę",
-      "runCount": "{count, plural, one {# przebieg} few {# przebiegi} many {# przebiegów} other {# przebiegu}}",
-      "runs": "Przebiegi",
-      "searchConsoleDescription": "Zaimportuj dane z Search Console, aby mieć tutaj historię przebiegów.",
-      "searchConsoleTitle": "Brak przebiegów Search Console",
-      "staleDescription": "Kursor nie pasuje już do tych filtrów. Wróć na pierwszą stronę, aby kontynuować.",
-      "staleTitle": "Ta strona przebiegów jest nieaktualna",
+      "runCount": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+      "runs": "Uruchomienia",
+      "searchConsoleDescription": "Zaimportuj dane z Search Console, aby mieć tutaj historię uruchomień.",
+      "searchConsoleTitle": "Brak uruchomień Search Console",
+      "staleDescription": "Bieżąca strona wyników nie pasuje już do tych filtrów. Wróć na pierwszą stronę, aby kontynuować.",
+      "staleTitle": "Ta strona uruchomień jest nieaktualna",
       "tryAgainDescription": "Spróbuj ponownie. Jeśli problem się powtarza, wróć na pierwszą stronę.",
-      "upcomingRuns": "Nadchodzące przebiegi",
-      "viewHistory": "Zobacz historię przebiegów"
+      "upcomingRuns": "Nadchodzące uruchomienia",
+      "viewHistory": "Zobacz historię uruchomień"
     },
     "table": {
       "actions": "Akcje",
       "actual": "rzeczywisty",
       "cost": "Koszt",
-      "finalizedDays": "Dni ostateczne",
+      "finalizedDays": "Zamknięte dni",
       "notAvailable": "Niedostępne",
       "notStarted": "Nie rozpoczęto",
       "operation": "Zadanie",
-      "plannedUpdateFailed": "Nie udało się zaktualizować zaplanowanego przebiegu. Spróbuj ponownie.",
+      "plannedUpdateFailed": "Nie udało się zaktualizować zaplanowanego uruchomienia. Spróbuj ponownie.",
       "progress": "Postęp",
       "progressValue": "{completed, number} / {total, number}",
-      "projectRuns": "Przebiegi projektu",
+      "projectRuns": "Uruchomienia projektu",
       "rankCheck": "Sprawdzenie pozycji",
       "rankCheckApi": "Sprawdzenie pozycji przez API",
       "rankCheckManual": "Ręczne sprawdzenie pozycji",
@@ -74,33 +74,33 @@
       "targets": "Cele",
       "type": "Typ",
       "unit": "Jednostka",
-      "updatingPlannedRun": "Aktualizowanie zaplanowanego przebiegu",
+      "updatingPlannedRun": "Aktualizowanie zaplanowanego uruchomienia",
       "keywordCount": "{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
       "reviewIssue": "Sprawdź problem",
       "reviewUsage": "Sprawdź budżet i zużycie",
       "usageUnconfirmed": "Zużycie wymaga potwierdzenia",
-      "connectProvider": "Podłącz obsługiwanego dostawcę",
+      "connectProvider": "Podłącz odpowiedniego dostawcę",
       "providerUnavailable": "Dostawca jest niedostępny",
       "workerUnavailable": "Worker jest niedostępny",
       "marketPaused": "Rynek jest wstrzymany",
-      "noActiveKeywords": "Brak aktywnych fraz",
+      "noActiveKeywords": "Brak aktywnych słów kluczowych",
       "reviewBlocker": "Sprawdź przyczynę blokady",
-      "targetProgress": "{completed, number} / {total, number} {total, plural, one {cel} few {cele} many {celów} other {celu}}",
-      "dayProgress": "{completed, number} / {total, number} {total, plural, one {dzień z ostatecznymi danymi} few {dni z ostatecznymi danymi} many {dni z ostatecznymi danymi} other {dnia z ostatecznymi danymi}}",
-      "aiTrackingRun": "Pomiar Monitora promptów",
+      "targetProgress": "{completed, number} / {total, plural, one {# cel} few {# cele} many {# celów} other {# celu}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# zamknięty dzień} few {# zamknięte dni} many {# zamkniętych dni} other {# zamkniętego dnia}}",
+      "aiTrackingRun": "Pomiar Prompt Trackera",
       "sampleCount": "Próbki: {count, number}",
-      "sampleProgress": "{completed, number} / {total, number} próbek",
+      "sampleProgress": "{completed, number} / {total, plural, one {# próbka} few {# próbki} many {# próbek} other {# próbki}}",
       "costUnknown": "Koszt niepotwierdzony",
       "knownCost": "Potwierdzony koszt {cost} + niepotwierdzony",
       "actualCost": "Koszt {cost}",
-      "planRequired": "Blocked: plan required",
-      "verifyProvider": "Blocked: verify provider",
-      "blockReason": "Blocked: {reason}"
+      "planRequired": "Zablokowano: wymagany plan",
+      "verifyProvider": "Zablokowano: zweryfikuj dostawcę",
+      "blockReason": "Zablokowano: {reason}"
     },
     "actions": {
       "actionsFor": "Akcje – {title}",
-      "deleteRun": "Usuń przebieg",
-      "plannedUpdateFailed": "Nie udało się zaktualizować zaplanowanego przebiegu. Spróbuj ponownie.",
+      "deleteRun": "Usuń uruchomienie",
+      "plannedUpdateFailed": "Nie udało się zaktualizować zaplanowanego uruchomienia. Spróbuj ponownie.",
       "runNow": "Uruchom teraz",
       "skipOnce": "Pomiń raz",
       "viewDetails": "Zobacz szczegóły"
@@ -110,10 +110,10 @@
       "active": "W toku",
       "upcoming": "Czekają na start",
       "history": "Historia",
-      "sections": "Etapy wykonania",
+      "sections": "Etapy uruchomienia",
       "activeHint": "Od najwcześniej rozpoczętego",
       "upcomingHint": "Najbliższe najpierw.",
-      "historyHint": "Ostatnio zakończone pierwsze",
+      "historyHint": "Od ostatnio zakończonych",
       "noActiveKeywords": "Brak aktywnych słów kluczowych",
       "when": "Kiedy",
       "finishedAt": "Zakończono",
@@ -124,12 +124,12 @@
       "oldestFirst": "Najstarsze najpierw",
       "newestFirst": "Najnowsze najpierw",
       "waiting": "Czekają na start",
-      "waitingHint": "Oczekujące wykonania. Daty zgodne z zapisanym terminem.",
+      "waitingHint": "Oczekujące uruchomienia. Daty są wyświetlane zgodnie z zapisanym terminem.",
       "due": "Termin już minął",
-      "dueHint": "Zadania czekające po zapisanym terminie startu lub ponowienia.",
+      "dueHint": "Oczekujące zadania, których zapisany termin startu lub ponowienia już minął.",
       "later": "Zaplanowane na później",
-      "laterHint": "Czekają na przyszły termin wykonania.",
-      "pastFailuresHint": "Dawne wykonania zakończone problemem. Nie są obecnie oczekującymi zadaniami.",
+      "laterHint": "Czekają na przyszły termin uruchomienia.",
+      "pastFailuresHint": "Wcześniejsze uruchomienia zakończone błędem. Nie są to obecnie oczekujące uruchomienia.",
       "attention": "Wymaga uwagi",
       "pastScheduled": "Po zaplanowanym terminie",
       "pastScheduledDays": "Nie uruchomiono · {count, plural, one {# dzień po terminie} few {# dni po terminie} many {# dni po terminie} other {# dnia po terminie}}"
@@ -137,50 +137,50 @@
     "aiStatuses": {
       "planned": {
         "label": "Zaplanowane",
-        "description": "Pomiar Monitora promptów czeka na rozpoczęcie."
+        "description": "Pomiar Prompt Trackera czeka na rozpoczęcie."
       },
       "running": {
         "label": "W toku",
-        "description": "Przetwarzanie próbek pomiaru Monitora promptów."
+        "description": "Przetwarzanie próbek pomiaru Prompt Trackera."
       },
       "completed": {
         "label": "Zakończone",
-        "description": "Pomiar Monitora promptów został zakończony."
+        "description": "Pomiar Prompt Trackera został zakończony."
       },
       "partial": {
         "label": "Częściowe",
-        "description": "Tylko część pomiaru Monitora promptów zakończyła się powodzeniem."
+        "description": "Tylko część pomiaru Prompt Trackera zakończyła się powodzeniem."
       },
       "blocked": {
         "label": "Zablokowane",
-        "description": "Pomiar Monitora promptów nie mógł być kontynuowany."
+        "description": "Pomiar Prompt Trackera nie mógł być kontynuowany."
       },
       "failed": {
         "label": "Nieudane",
-        "description": "Pomiar Monitora promptów zakończył się błędem."
+        "description": "Pomiar Prompt Trackera zakończył się błędem."
       },
       "cancelled": {
         "label": "Anulowane",
-        "description": "Pomiar Monitora promptów został anulowany."
+        "description": "Pomiar Prompt Trackera został anulowany."
       },
       "skipped": {
         "label": "Pominięte",
-        "description": "Pomiar Monitora promptów został pominięty. Sprawdź przyczynę."
+        "description": "Pomiar Prompt Trackera został pominięty. Sprawdź przyczynę."
       },
       "cost_limit_exceeded": {
         "label": "Przekroczono limit kosztu",
-        "description": "Pomiar Monitora promptów pominięto z powodu przekroczenia limitu kosztu."
+        "description": "Pomiar Prompt Trackera pominięto z powodu przekroczenia limitu kosztu."
       },
       "status_unavailable": {
         "label": "Stan niedostępny",
-        "description": "Nie udało się ustalić stanu pomiaru Monitora promptów."
+        "description": "Nie udało się ustalić stanu pomiaru Prompt Trackera."
       }
     },
     "aiResults": {
-      "title": "Wyniki Monitora promptów",
-      "back": "Wróć do wykonań",
+      "title": "Wyniki Prompt Trackera",
+      "back": "Wróć do uruchomień",
       "next": "Kolejne próbki",
-      "empty": "Dla tego wykonania nie zapisano próbek.",
+      "empty": "Dla tego uruchomienia nie zapisano próbek.",
       "answer": "Zapisana odpowiedź",
       "citations": "Cytowane strony",
       "observed": "Czas obserwacji",
@@ -188,7 +188,7 @@
       "measurement": "Pomiar",
       "measurements": {
         "answer_present": "Odpowiedź dostępna",
-        "aio_not_present": "Brak przeglądu AI",
+        "aio_not_present": "Brak AI Overview",
         "partial": "Częściowy wynik",
         "unavailable": "Niedostępny",
         "failed": "Błąd",
@@ -205,7 +205,7 @@
       "quiet": "Bez zmian / nowe",
       "unavailable": "Sprawdzenie niedostępne",
       "openRuns": "Otwórz na stronie uruchomień",
-      "thresholds": "Top {topN}; zmiana o co najmniej {positionMove} pozycji",
+      "thresholds": "Top {topN}; zmiana pozycji: co najmniej {positionMove}",
       "version": "Wersja podsumowania {version}",
       "keyword": "Słowo kluczowe",
       "market": "Rynek",

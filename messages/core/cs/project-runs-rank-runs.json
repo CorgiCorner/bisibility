@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Všechny běhy",
+      "alphabeticalByKeyword": "Abecedně podle klíčového slova.",
+      "alphabetical": "Abecedně",
+      "allTargets": "Vše",
+      "api": "API",
+      "archived": "Archivováno",
+      "cancel": "Zrušit",
+      "cancelling": "Ruší se",
+      "cancelRun": "Zrušit běh",
+      "copyParentRunId": "Kopírovat ID nadřazeného běhu",
+      "copyRunId": "Kopírovat ID běhu {id}",
+      "cost": "Náklady",
+      "duration": "Trvání",
+      "emptyDescription": "Běhy se zobrazí zde, jakmile se spustí - ručně, z rozvrhu nebo přes API.",
+      "emptyTitle": "Zatím žádné běhy",
+      "firstCheck": "První kontrola {relative}",
+      "firstCheckIn": "První kontrola za",
+      "filterTargets": "Filtrovat cíle",
+      "from": "od",
+      "history": "Historie",
+      "inProgress": "Probíhá",
+      "keepRun": "Ponechat běh",
+      "keyword": "Klíčové slovo",
+      "launchedBy": "Spustil",
+      "loadMore": "Načíst další",
+      "loadTwentyMore": "Načíst dalších 20",
+      "loadingTargets": "Další cíle se nepodařilo načíst. Zkuste to znovu.",
+      "manualRun": "Ruční běh",
+      "manageSchedules": "Spravovat rozvrhy",
+      "newRunsWhileReading": "{count, plural, one {Během prohlížení se spustil # běh} few {Během prohlížení se spustily # běhy} many {Během prohlížení se spustilo # běhu} other {Během prohlížení se spustilo # běhů}}",
+      "newestFirst": "Od nejnovějších",
+      "newestFirstActive": "Od nejnovějších, dokud tento běh probíhá.",
+      "nextCheck": "Další kontrola {relative}",
+      "nextSevenDays": "Příštích 7 dní · nejdříve nejbližší",
+      "noScheduledRuns": "V příštích 7 dnech není k provedení žádný naplánovaný běh.",
+      "notStarted": "Nespuštěno",
+      "nothingBilled": "nic neúčtováno",
+      "nothingSent": "Nic se neodeslalo.",
+      "planned": "Plánováno",
+      "plannedRun": "Plánovaný běh",
+      "plannedRunCount": "{count, plural, one {# plánovaný běh} few {# plánované běhy} many {# plánovaného běhu} other {# plánovaných běhů}}",
+      "progress": "Průběh",
+      "progressAria": "Průběh běhu: {progress}",
+      "provider": "Poskytovatel",
+      "aTeamMember": "člen týmu",
+      "durationMinutes": "{count, plural, one {# min} few {# min} many {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} few {# s} many {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}} · {targets, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# klíčové slovo} few {# klíčová slova} many {# klíčového slova} other {# klíčových slov}} / {targets, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+      "relative": {
+        "days": "za {count, number} d",
+        "dueNow": "právě teď",
+        "hours": "za {count, number} h",
+        "minutes": "za {count, number} min",
+        "notScheduled": "Není naplánováno",
+        "shortDays": "{count, number} d",
+        "shortHours": "{count, number} h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Všechna sledovaná klíčová slova",
+        "filter": "Filtrovaná klíčová slova",
+        "legacy_schedule": "Naplánovaná klíčová slova",
+        "rerun": "Výběr k opakování",
+        "retry_failed": "Neúspěšné cíle",
+        "scheduled_due": "Položky rozvrhu k provedení",
+        "selected": "Vybraná klíčová slova",
+        "single": "Jedno klíčové slovo"
+      },
+      "remaining": "Zbývá",
+      "retry": "Zopakovat",
+      "retryDeferred": "Zopakovat {count, number} {count, plural, one {odložený cíl} few {odložené cíle} many {odloženého cíle} other {odložených cílů}}",
+      "retryFailed": "Zopakovat {count, number} {count, plural, one {neúspěšný cíl} few {neúspěšné cíle} many {neúspěšného cíle} other {neúspěšných cílů}}",
+      "retryRun": "Opakovaný běh",
+      "retryNow": "Zopakovat teď",
+      "run": "Běh",
+      "runCount": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+      "runCounters": "Počítadla běhu",
+      "runInProgress": "Běh probíhá",
+      "runNotices": "Oznámení běhu",
+      "runOptions": "Možnosti běhu",
+      "runScope": "Rozsah běhu",
+      "runTargetFilters": "Filtrovat cíle",
+      "runTargets": "Cíle v tomto běhu",
+      "runs": "Běhy",
+      "runsCouldNotLoad": "Běhy se nepodařilo načíst. Zkuste to znovu.",
+      "runsRefreshFailed": "Dokončené běhy se nepodařilo obnovit. Zkuste to znovu.",
+      "scheduled": "Naplánováno",
+      "scheduleActor": "Rozvrh",
+      "scheduledRun": "Naplánovaný běh",
+      "selection": "Výběr",
+      "show": "Zobrazit",
+      "showingMore": "Zobrazeno {count, number} - další jsou k dispozici",
+      "skipOnce": "Přeskočit jednou",
+      "skipped": "Přeskočeno",
+      "startRun": "Spustit teď",
+      "started": "Spuštěno",
+      "status": "Stav",
+      "target": "{count, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+      "targets": "{count, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+      "targetsInRun": "Cíle v tomto běhu",
+      "unavailable": "-",
+      "unknownDate": "neznámé datum",
+      "updateFailed": "Běh se nepodařilo aktualizovat. Zkuste to znovu.",
+      "you": "Vy",
+      "actions": {
+        "editBudget": "Upravit rozpočet",
+        "connectionSettings": "Nastavení připojení",
+        "workerStatus": "Stav procesu na pozadí",
+        "reviewUsage": "Zkontrolovat využití"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Nahlášené náklady poskytovatele za tento měsíc (UTC): {spent}. Měsíční limit rozpočtu projektu: {cap}. } other {}}V části Využití zkontrolujte aktuální limity a případné nevyřešené účtování.",
+        "budgetReached": "Dosažen limit rozpočtu",
+        "guidance": "Pokyny k zablokovanému běhu",
+        "keywordArchived": "Klíčové slovo archivováno",
+        "keywordArchivedDescription": "Toto klíčové slovo bylo archivováno ještě před zahájením kontroly, a ta se proto zastavila dříve, než vznikly náklady.",
+        "locationLanguageUnavailable": "Dvojice jazyka a lokality mimo katalog",
+        "marketInactive": "Trh není aktivní",
+        "marketInactiveDescription": "Trh tohoto klíčového slova je pozastavený, takže se kontrola zastavila dříve, než vznikly náklady.",
+        "noProvider": "Žádný funkční poskytovatel",
+        "noProviderDescription": "Aby se tento běh spustil, zkontrolujte vybraný zdroj dat v sekci „Poskytovatelé“.",
+        "providerUnavailable": "Poskytovatel nedostupný",
+        "providerUnavailableDescription": "Poskytovatel teď není dostupný. Běh se spustí sám, jakmile bude poskytovatel znovu dostupný.",
+        "targetPaused": "Pozastavený cíl - pokračuje, až ho obnovíte",
+        "waiting": "Čeká na spuštění",
+        "waitingDescription": "Zkontrolujte, co brání spuštění tohoto běhu.",
+        "workerCloudDescription": "Proces na pozadí teď není dostupný. Běh se spustí sám, jakmile bude proces znovu dostupný.",
+        "workerSelfHostDescription": "Proces na pozadí neběží. Restartujte ho a běh se spustí sám.",
+        "workerWaiting": "Čeká na proces na pozadí",
+        "reviewUsage": "Zkontrolovat rozpočet a využití",
+        "reviewUsageDescription": "Tento běh je zablokovaný. Než to zkusíte znovu, zkontrolujte využití a případné nevyřešené účtování. Měsíční reset problém nemusí vyřešit.",
+        "usageUnconfirmed": "Využití je třeba potvrdit",
+        "usageUnconfirmedDescription": "Dřívější využití není potvrzené. Než to zkusíte znovu, zkontrolujte využití.",
+        "planRequired": "Zablokováno: je potřeba tarif",
+        "verifyProvider": "Zablokováno: ověřte poskytovatele",
+        "reason": "Zablokováno: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Zrušení se týká jen tohoto běhu. Rozvrh se nemění a dokončené výsledky se neodstraní.",
+        "completedKept": "Dokončené cíle a jejich výsledky zůstanou zachované.",
+        "outcome": "Výsledek zrušení",
+        "providerFinishes": "Cíle, které už jsou u poskytovatele, doběhnou a budou se účtovat.",
+        "stateLine": "{count, plural, one {U poskytovatele může být ještě # cíl.} few {U poskytovatele mohou být ještě # cíle.} many {U poskytovatele může být ještě # cíle.} other {U poskytovatele může být ještě # cílů.}}",
+        "title": "Zrušit tento běh?",
+        "unsentStop": "Cíle, které ještě nebyly odeslány, se zastaví hned."
+      },
+      "counters": {
+        "cancelledNote": "zastaveno před odesláním",
+        "completedNote": "dokončené kontroly",
+        "deferredNote": "další pokus v příštím běhu",
+        "failedNote": "pozice nezapsána",
+        "notTerminal": "čeká nebo probíhá",
+        "skippedBeforeStart": "{count, plural, one {Přeskočeno před začátkem: #} few {Přeskočeno před začátkem: #} many {Přeskočeno před začátkem: #} other {Přeskočeno před začátkem: #}}",
+        "showReviewTargets": "{count, plural, one {Zobrazit # cíl ke kontrole} few {Zobrazit # cíle ke kontrole} many {Zobrazit # cíle ke kontrole} other {Zobrazit # cílů ke kontrole}}",
+        "unconfirmedTargets": "{count, plural, one {# nepotvrzený cíl} few {# nepotvrzené cíle} many {# nepotvrzeného cíle} other {# nepotvrzených cílů}}",
+        "checkedRanked": "{checked, number} zkontrolováno, {ranked, number} s pozicí"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Limitu rozpočtu bylo dosaženo dříve, než se určila cena této kontroly.",
+          "label": "Dosažen limit rozpočtu"
+        },
+        "budget_missing": {
+          "detail": "Pro tento projekt není nastavený měsíční rozpočet.",
+          "label": "Chybí rozpočet"
+        },
+        "credentials_unavailable": {
+          "detail": "Přihlašovací údaje poskytovatele pro tuto kontrolu nejsou k dispozici.",
+          "label": "Přihlašovací údaje nejsou k dispozici"
+        },
+        "credits_exhausted": {
+          "detail": "Platební zůstatek byl vyčerpán dříve, než tato kontrola proběhla.",
+          "label": "Kredity vyčerpány"
+        },
+        "dispatcher_disabled": {
+          "detail": "Dispečer kontrol pozic je v tomto nasazení vypnutý.",
+          "label": "Dispečer vypnutý"
+        },
+        "keyword_archived": {
+          "detail": "Klíčové slovo bylo archivováno dříve, než se tato kontrola mohla spustit.",
+          "label": "Klíčové slovo archivováno"
+        },
+        "market_inactive": {
+          "detail": "Trh tohoto klíčového slova už není aktivní.",
+          "label": "Trh neaktivní"
+        },
+        "migration_hold": {
+          "detail": "Kontroly jsou pozastavené, dokud je tento projekt v migrační pauze.",
+          "label": "Migrační pauza"
+        },
+        "no_provider": {
+          "detail": "Pro tuto kontrolu nebyl dostupný žádný poskytovatel.",
+          "label": "Žádný poskytovatel"
+        },
+        "openIntegrations": "Otevřít Poskytovatele",
+        "primary_provider_not_dataforseo": {
+          "detail": "Naplánované kontroly ve frontě běží jen tehdy, když je primárním poskytovatelem DataForSEO.",
+          "label": "Kontroly ve frontě vyžadují DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Tento projekt nemůže spouštět naplánované kontroly pozic.",
+          "label": "Projekt nemůže spouštět kontroly"
+        },
+        "provider_account_blocked": {
+          "detail": "Kontrola se neodeslala, protože účet poskytovatele vyžaduje pozornost.",
+          "label": "Účet poskytovatele vyžaduje pozornost"
+        },
+        "project_read_only": {
+          "detail": "Tento projekt je jen pro čtení, takže se kontrola odložila.",
+          "label": "Projekt je jen pro čtení"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Naplánované kontroly DataForSEO jsou v tomto nasazení vypnuté.",
+          "label": "Naplánované kontroly vypnuté"
+        },
+        "queued_submission_disabled": {
+          "detail": "Odesílání kontrol pozic z fronty je pro aktuální režim plánovače vypnuté.",
+          "label": "Odesílání vypnuté"
+        },
+        "quote_unavailable": {
+          "detail": "Cena poskytovatele nebyla k dispozici. Tento cíl se zopakuje v příštím běhu.",
+          "label": "Cena není dostupná"
+        },
+        "rate_limited": {
+          "detail": "Limit počtu požadavků poskytovatele odložil tuto kontrolu na příští běh.",
+          "label": "Limit počtu požadavků"
+        },
+        "reviewBudget": "Zkontrolovat rozpočet",
+        "schedule_ineligible": {
+          "detail": "Rozvrh tohoto klíčového slova už automatickou kontrolu nepovoluje.",
+          "label": "Rozvrh není automatický"
+        },
+        "unknown": {
+          "detail": "Tato kontrola byla odložena a zopakuje se v příštím běhu.",
+          "label": "Odloženo"
+        },
+        "usage_unconfirmed": {
+          "detail": "Využití poskytovatele není plně potvrzené, takže se tato kontrola odložila.",
+          "label": "Využití nepotvrzeno"
+        }
+      },
+      "facts": {
+        "actual": "skutečné",
+        "blockedSince": "Zablokováno od",
+        "chosenAtLaunch": "zvoleno při spuštění",
+        "cost": "Náklady",
+        "deferredBeforeProvider": "odloženo před volbou poskytovatele",
+        "elapsed": "Uplynulo",
+        "estimated": "Odhadované náklady",
+        "estimate": "odhad",
+        "estimateWithCost": "odhad {cost}",
+        "finished": "Dokončeno {time}",
+        "firstCheck": "První kontrola za",
+        "noRateYet": "zatím bez sazby",
+        "notChosen": "nezvoleno",
+        "notChosenYet": "zatím nezvoleno",
+        "notFinished": "Nedokončeno",
+        "nothingBilled": "nic neúčtováno",
+        "scheduledOccurrence": "plánovaný běh",
+        "selection": "Výběr",
+        "setWhenPlanned": "nastaveno při plánování",
+        "spreadAcrossDay": "rozloženo během dne",
+        "spreadAcrossInterval": "rozloženo během intervalu",
+        "spent": "Dosud utraceno",
+        "started": "Spuštěno {time}",
+        "startsAtScheduledTime": "začíná v naplánovaný čas",
+        "startsIn": "Začíná za",
+        "startsWithinMinutes": "začíná do {count, number} min od naplánovaného času",
+        "waitingToStart": "Čeká na spuštění",
+        "waitingForWorker": "Čeká na proces na pozadí",
+        "executedBy": "Použitý poskytovatel"
+      },
+      "filters": {
+        "all": "Vše",
+        "targets": "{count, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}"
+      },
+      "notices": {
+        "budgetReached": "Cíle jsou pozastavené, protože bylo dosaženo limitu rozpočtu.",
+        "checksRunning": "Cíle kontrol pozic právě probíhají.",
+        "dismiss": "Skrýt",
+        "dismissAria": "Skrýt toto oznámení",
+        "editBudget": "Upravit rozpočet",
+        "failedTargets": "{count, plural, one {Za posledních 24 hodin selhal # cíl.} few {Za posledních 24 hodin selhaly # cíle.} many {Za posledních 24 hodin selhalo # cíle.} other {Za posledních 24 hodin selhalo # cílů.}}",
+        "keywordDetail": "Údaje o pozicích se zobrazí, až probíhající cíle doběhnou.",
+        "resume": "Upravte rozpočet, aby se cíle obnovily.",
+        "retry": "Zopakovat",
+        "retryAria": "Zopakovat neúspěšné cíle",
+        "viewRuns": "Zobrazit běhy"
+      },
+      "plannedSection": {
+        "budgetReached": "Cíle jsou pozastavené, protože bylo dosaženo limitu rozpočtu.",
+        "editBudget": "Upravit rozpočet",
+        "runNow": "Spustit teď",
+        "running": "Probíhá",
+        "scheduled": "Naplánováno"
+      },
+      "summary": {
+        "matched": "Spuštěno {started, number} z {total, number} vybraných cílů",
+        "processed": "Zpracováno {processed, number} z {total, number} cílů",
+        "selected": "{count, plural, one {# cíl vybrán} few {# cíle vybrány} many {# cíle vybráno} other {# cílů vybráno}}",
+        "skippedBy": "{name}: přeskočeno dne {date}",
+        "skippedExplanation": "Přeskočené cíle se k poskytovateli vůbec nedostanou a nic nestojí.",
+        "resultNotConfirmed": "Výsledek nepotvrzen",
+        "viewCheckLog": "Zobrazit záznam kontroly",
+        "unconfirmedPosition": "Pro dotčené kontroly se neuložila žádná potvrzená pozice. Novou pozici by bylo nutné zjistit samostatnou kontrolou.",
+        "unconfirmedResults": "{count, plural, one {Výsledek poskytovatele pro kontrolu se nepodařilo potvrdit. Kontrola se neopakovala, aby nevzniklo duplicitní využití.} few {Výsledky poskytovatele pro několik kontrol se nepodařilo potvrdit. Tyto kontroly se neopakovaly, aby nevzniklo duplicitní využití.} many {Výsledky poskytovatele pro několik kontrol se nepodařilo potvrdit. Tyto kontroly se neopakovaly, aby nevzniklo duplicitní využití.} other {Výsledky poskytovatele pro několik kontrol se nepodařilo potvrdit. Tyto kontroly se neopakovaly, aby nevzniklo duplicitní využití.}}"
+      },
+      "table": {
+        "actual": "skutečné",
+        "archived": "Archivováno",
+        "cost": "Náklady",
+        "device": "Zařízení",
+        "keyword": "Klíčové slovo",
+        "market": "Trh",
+        "next": "Další",
+        "perRun": "za běh",
+        "position": "Pozice",
+        "progress": "Průběh",
+        "progressValue": "Cíle: {processed, number} / {total, number}",
+        "run": "Běh",
+        "scheduledBy": "{name}: přeskočeno · neodesláno",
+        "selection": "Výběr",
+        "started": "Spuštěno",
+        "status": "Stav"
+      },
+      "targetPresentation": {
+        "note": "Poznámka",
+        "providerAuth": "Přihlašovací údaje poskytovatele je potřeba znovu připojit.",
+        "providerBilling": "Na účtu poskytovatele je před spuštěním této kontroly potřeba doplnit prostředky.",
+        "providerRateLimited": "Poskytovatel dočasně omezuje počet požadavků.",
+        "providerRestricted": "Poskytovatel tomuto účtu omezil přístup.",
+        "providerTransient": "Poskytovatel je dočasně nedostupný.",
+        "providerUnknown": "Poskytovatel tuto kontrolu nemohl dokončit.",
+        "skippedBeforeStart": "Přeskočeno před začátkem",
+        "sendUnconfirmed": "Bez opakování, aby nevzniklo duplicitní využití.",
+        "stoppedAfterStart": "Zastaveno po spuštění",
+        "providerCapacityUnavailable": "Kontroly jsou u tohoto poskytovatele dočasně nedostupné. Nic vám nebylo účtováno. Zkuste to později, nebo připojte vlastní klíče poskytovatele.",
+        "costNotRecorded": "Náklady nezaznamenány",
+        "scheduleChanged": "Rozvrh se změnil. Zrušeno před spuštěním.",
+        "organicDepthNotCovered": "Vrácené organické výsledky nepokrývaly požadovanou hloubku, takže nešlo určit pozici ani to, že chybí.",
+        "waiting": "Čeká",
+        "notInTop": "Mimo Top {depth, number}",
+        "fallback": "{failed}: selhání ({detail}), dokončeno přes {completed}",
+        "coverageUnknown": "Neznámé pokrytí"
+      },
+      "operations": "Operace",
+      "usageNotRecorded": "Nezaznamenáno",
+      "estimatedOperations": "odhad {count}",
+      "needsReview": "Vyžaduje kontrolu",
+      "retryReview": {
+        "title": "Prověřit odložené kontroly",
+        "cancel": "Zrušit",
+        "confirm": "Zopakovat tyto kontroly",
+        "warning": "Každé opakování je nový placený pokus a řídí se aktuálním stavem účtu poskytovatele. Zablokované připojení může kontroly znovu odložit.",
+        "targets": "{count, plural, one {# kontrola k opakování} few {# kontroly k opakování} many {# kontroly k opakování} other {# kontrol k opakování}}",
+        "loadFailed": "Kontroly se nepodařilo načíst. Zavřete toto okno a zkuste to znovu.",
+        "desktop": "Počítač",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Ověřte připojení {provider}",
+      "connectionVerified": "Připojení je ověřené. Tyto kontroly zůstávají odložené. Příští naplánovaný běh může toto připojení použít.",
+      "sealedAccountPaused": "Schválený poskytovatel je pozastavený. Spusťte nový běh a před dalším placeným pokusem si prohlédněte nový náhled nákladů.",
+      "startNewRun": "Spustit nový běh",
+      "accountBlock": {
+        "provider_billing": "{provider}: neodesláno, protože fakturace nebo kapacita vyžaduje pozornost.",
+        "provider_auth": "{provider}: neodesláno, protože přihlašovací údaje byly odmítnuty.",
+        "provider_account_restricted": "{provider}: neodesláno, protože přístup byl omezen.",
+        "not_verified": "{provider}: neodesláno, protože účet nebyl ověřen.",
+        "accounting_review": "{provider}: neodesláno, čeká se na kontrolu účtování."
+      },
+      "retryLinks": "Související běhy",
+      "retryOf": "Opakování {id}",
+      "retriedIn": "Zopakováno v {id}"
+    }
+  }
+}

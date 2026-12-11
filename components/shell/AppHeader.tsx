@@ -13,6 +13,7 @@ export type AppHeaderProps = {
   accountActions?: ReactNode;
   utilityActions?: ReactNode;
   activeProjectId: string;
+  allProjects?: boolean;
   canCreateWorkspace: boolean;
   /** Set when the account owns as many projects as it may: creation shows as blocked. */
   projectLimit?: WorkspaceProjectLimit | null;
@@ -27,6 +28,7 @@ export type AppHeaderProps = {
   setupTotalCount?: number;
   showGettingStarted?: boolean;
   showHostedLinks?: boolean;
+  showOperationsTray?: boolean;
   user?: ShellUser;
   workspaces: WorkspaceSummary[];
 };
@@ -36,6 +38,7 @@ export function AppHeader({
   accountActions,
   utilityActions,
   activeProjectId,
+  allProjects = false,
   canCreateWorkspace,
   projectLimit = null,
   canSetDefault,
@@ -49,6 +52,7 @@ export function AppHeader({
   setupTotalCount = 4,
   showGettingStarted = false,
   showHostedLinks = false,
+  showOperationsTray = true,
   user,
   workspaces,
 }: Readonly<AppHeaderProps>) {
@@ -63,7 +67,13 @@ export function AppHeader({
       canSetDefault={canSetDefault}
       context={context}
       enabledExperimentalModules={enabledExperimentalModules}
-      notificationControl={<NotificationBell projectId={activeProjectId} projectRef={projectRef} />}
+      notificationControl={
+        <NotificationBell
+          allProjects={allProjects}
+          projectId={activeProjectId}
+          projectRef={projectRef}
+        />
+      }
       planStatus={planStatus}
       projectRef={projectRef}
       setupCompleted={setupCompleted}
@@ -72,6 +82,8 @@ export function AppHeader({
       setupTotalCount={setupTotalCount}
       showGettingStarted={showGettingStarted}
       showHostedLinks={showHostedLinks}
+      showOperationsTray={showOperationsTray}
+      showRealtime={!allProjects}
       user={user}
       version={appVersion()}
       workspaces={workspaces}

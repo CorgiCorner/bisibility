@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Lagre",
+      "saved": "Lagret"
+    },
+    "mobileSectionLabel": "Innstillingsdel",
+    "navigationLabel": "Innstillingsdeler",
+    "search": {
+      "empty": "Ingen innstillinger funnet. Prøv tidssone, API-nøkkel eller budsjett.",
+      "label": "Søk i innstillinger",
+      "placeholder": "Søk i innstillinger…",
+      "results": "{count, plural, one {Fant # innstilling} other {Fant # innstillinger}}",
+      "resultsLabel": "Treff i innstillinger",
+      "sections": {
+        "providerConnections": "Leverandører / Tilkoblinger",
+        "providerUsage": "Leverandører / Forbruk"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-nøkler",
+          "keywords": "api nøkkel api-nøkkel token tilgang legitimasjon"
+        },
+        "applicationPlan": {
+          "label": "Applikasjonsplan",
+          "keywords": "fakturering pris abonnement cloud sky selvhosting selvhostet"
+        },
+        "checkFrequency": {
+          "label": "Sjekkfrekvens",
+          "keywords": "tidsplan manuell daglig ukentlig månedlig cron automatisk"
+        },
+        "competitors": {
+          "label": "Konkurrenter og merkevarealiaser",
+          "keywords": "konkurranse omtaler siteringer"
+        },
+        "defaultDevice": {
+          "label": "Standardenhet",
+          "keywords": "mobil datamaskin"
+        },
+        "defaultLocation": {
+          "label": "Standardsted",
+          "keywords": "land by marked region språk"
+        },
+        "defaultSerpDepth": {
+          "label": "Standard SERP-dybde",
+          "keywords": "topp 10 20 50 100 posisjonssjekk resultater"
+        },
+        "deployWebhooks": {
+          "label": "Deploy-webhooks",
+          "keywords": "endepunkt hemmelighet utrulling webhook"
+        },
+        "domainMatching": {
+          "label": "Domenesamsvar",
+          "keywords": "underdomene eksakt rot url omfang"
+        },
+        "experimentalFeatures": {
+          "label": "Eksperimentelle funksjoner",
+          "keywords": "moduler forhåndsvisning beta alfa funksjoner"
+        },
+        "members": {
+          "label": "Medlemmer og invitasjoner",
+          "keywords": "brukere inviter rolle tilgang tillatelser"
+        },
+        "notificationChannels": {
+          "label": "Varslingskanaler",
+          "keywords": "e-post slack webhook varsler sammendrag"
+        },
+        "projectManagement": {
+          "label": "Prosjektadministrasjon",
+          "keywords": "sikkerhetskopi eksport migrering selvhosting slett prosjekt revisjon historikk"
+        },
+        "projectName": {
+          "label": "Prosjektnavn",
+          "keywords": "endre navn prosjekt arbeidsområde"
+        },
+        "providerBudgets": {
+          "label": "Leverandørbudsjett og forbruk",
+          "keywords": "fordeling forbruk kostnad saldo kvote kreditter søk grense"
+        },
+        "providerConnections": {
+          "label": "Leverandørtilkoblinger",
+          "keywords": "koble til koble fra legitimasjon dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Tidssone for tidsplan",
+          "keywords": "tidssone klokke utc"
+        },
+        "searchDataSync": {
+          "label": "Søkedatasynkronisering",
+          "keywords": "gsc oppbevaring måneder import pause tempo"
+        },
+        "stopOnMatch": {
+          "label": "Stopp sjekker ved første treff",
+          "keywords": "domene første resultat dybde kostnad"
+        },
+        "tagsAndSegments": {
+          "label": "Tagger",
+          "keywords": "organiser sider søkeord etiketter regler slå sammen segmenter"
+        },
+        "conversions": {
+          "label": "Konverteringer",
+          "keywords": "konvertering mål primær kilde viktige hendelser inntekt"
+        },
+        "urlInspectionLimit": {
+          "label": "Grense for URL-inspeksjon",
+          "keywords": "daglig kvote indeksering google search console"
+        },
+        "websiteDomain": {
+          "label": "Nettstedsdomene",
+          "keywords": "nettsted url endre domene"
+        },
+        "projectContext": {
+          "label": "Prosjektkontekst",
+          "keywords": "virksomhet målgruppe produkter mål agenter kontekst"
+        },
+        "businessLocations": {
+          "label": "Forretningssteder",
+          "keywords": "virksomhet filial sted cid place id lokal"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Avansert",
+      "billing": "Fakturering",
+      "usage": "Forbruk",
+      "competitors": "Konkurrenter",
+      "dataSources": "Datakilder",
+      "conversions": "Konverteringer",
+      "developers": "Utviklere",
+      "experimental": "Eksperimentelt",
+      "general": "Generelt",
+      "tags": "Tagger",
+      "notifications": "Varslinger",
+      "team": "Team",
+      "tracking": "Sporing",
+      "context": "Prosjektkontekst",
+      "businessLocations": "Forretningssteder"
+    },
+    "groups": {
+      "project": "Prosjekt",
+      "measurement": "Målinger",
+      "team": "Team og fakturering",
+      "administration": "Administrasjon"
+    }
+  }
+}

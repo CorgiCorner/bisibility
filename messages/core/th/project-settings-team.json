@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "สมาชิก",
+      "description": "ทุกคนที่เข้าถึง {domain} ได้",
+      "thisProject": "โปรเจกต์นี้",
+      "accessSince": "เข้าถึงโปรเจกต์ตั้งแต่ {date}",
+      "you": "คุณ",
+      "updatingRole": "กำลังอัปเดตบทบาท...",
+      "inviteMember": "เชิญสมาชิก",
+      "viewerAudit": "ผู้ดู / ตรวจสอบ",
+      "role": {
+        "admin": "ผู้ดูแล",
+        "editor": "ผู้แก้ไข",
+        "owner": "เจ้าของ",
+        "viewer": "ผู้ดู"
+      },
+      "roleDescription": {
+        "admin": "การตั้งค่า สมาชิก และคีย์",
+        "editor": "คีย์เวิร์ด การเตือน และมุมมอง",
+        "viewer": "แดชบอร์ดและการส่งออก"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "การดำเนินการสำหรับ {name}",
+      "auditExplanation": "ผู้ดู / ตรวจสอบ เป็นบทบาทตรวจสอบที่ระบบจัดการ จึงไม่สามารถกำหนดเป็นบทบาททั่วไปได้",
+      "changeRole": "เปลี่ยนบทบาท",
+      "transferOwnership": "โอนความเป็นเจ้าของ",
+      "removeFromProject": "นำออกจากโปรเจกต์",
+      "backToActions": "กลับไปที่การดำเนินการ"
+    },
+    "invite": {
+      "done": "เสร็จสิ้น",
+      "cancel": "ยกเลิก",
+      "sending": "กำลังส่ง",
+      "send": "ส่งคำเชิญ",
+      "title": "เชิญเพื่อนร่วมทีม",
+      "description": "ผู้รับเชิญจะเข้าถึง {domain} ได้",
+      "sentTitle": "ส่งคำเชิญแล้ว",
+      "sentDescription": "เราส่งคำเชิญไปที่ {email} แล้ว คุณยังแชร์ลิงก์นี้โดยตรงได้ด้วย",
+      "copyLink": "คัดลอกลิงก์คำเชิญ",
+      "email": "ที่อยู่อีเมล",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "ป้อนอีเมลของเพื่อนร่วมทีม",
+      "role": "บทบาท",
+      "roleDescription": {
+        "admin": "จัดการการตั้งค่า สมาชิกในทีม และคีย์ได้",
+        "editor": "จัดการคีย์เวิร์ด แท็ก และกฎการเตือนได้",
+        "viewer": "ดูแดชบอร์ด การส่งออก และรายงานได้"
+      }
+    },
+    "pending": {
+      "title": "คำเชิญที่รอดำเนินการ",
+      "description": "ส่งแล้วแต่ยังไม่ได้รับการตอบรับ",
+      "empty": "ไม่มีคำเชิญที่รอดำเนินการ",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "เชิญโดย {inviter}",
+      "expired": "หมดอายุแล้ว",
+      "resend": "ส่งอีกครั้ง",
+      "revokeFor": "เพิกถอนคำเชิญสำหรับ {email}",
+      "resendSuccess": "ส่งคำเชิญใหม่ไปที่ {email} แล้ว",
+      "expiresIn": "{unit, select, hour {หมดอายุใน {count, plural, other {# ชั่วโมง}}} day {หมดอายุใน {count, plural, other {# วัน}}} other {ใกล้หมดอายุ}}",
+      "expiredAgo": "{unit, select, hour {หมดอายุเมื่อ {count, plural, other {# ชั่วโมง}}ที่แล้ว} day {หมดอายุเมื่อ {count, plural, other {# วัน}}ที่แล้ว} other {หมดอายุแล้ว}}",
+      "invitedAgo": "{unit, select, hour {เชิญเมื่อ {count, plural, other {# ชั่วโมง}}ที่แล้ว} day {เชิญเมื่อ {count, plural, other {# วัน}}ที่แล้ว} other {เชิญแล้ว}}",
+      "invitedNow": "เชิญเมื่อสักครู่"
+    },
+    "roles": {
+      "title": "บทบาทและสิทธิ์การเข้าถึง",
+      "description": "สิ่งที่แต่ละบทบาททำได้ การเปลี่ยนบทบาททำได้ที่แถวของสมาชิก",
+      "capability": "ความสามารถ",
+      "view": "ดูแดชบอร์ด คีย์เวิร์ด และการส่งออก",
+      "edit": "เพิ่มและแก้ไขคีย์เวิร์ด การเตือน มุมมอง",
+      "delete": "ลบคีย์เวิร์ด การเตือน คู่แข่ง",
+      "keys": "สร้างและเพิกถอนคีย์ API และ Hook",
+      "manage": "เชิญและจัดการสมาชิก",
+      "audit": "อ่านบันทึกการตรวจสอบ",
+      "billing": "การเรียกเก็บเงิน",
+      "ownership": "โอนความเป็นเจ้าของ ลบโปรเจกต์",
+      "permission": "{role}: {capability}: {allowed, select, true {อนุญาต} other {ไม่อนุญาต}}",
+      "footnote": "เจ้าของมีได้เพียงคนเดียวและโอนความเป็นเจ้าของได้ ทุกการเปลี่ยนบทบาทจะถูกบันทึกในบันทึกการตรวจสอบ สิทธิ์ตรวจสอบที่มีอยู่แสดงที่แถวของสมาชิกและกำหนดที่นี่ไม่ได้"
+    },
+    "errors": {
+      "teamChange": "เปลี่ยนแปลงทีมไม่สำเร็จ",
+      "roleChange": "เปลี่ยนบทบาทไม่ได้",
+      "inviteSend": "ส่งคำเชิญไม่ได้",
+      "inviteUnavailable": "โปรเจกต์นี้ไม่สามารถส่งคำเชิญได้",
+      "inviteMailer": "ยังไม่ได้ตั้งค่าการส่งอีเมลสำหรับคำเชิญเข้าทีม",
+      "memberExists": "ผู้ใช้นี้เป็นสมาชิกอยู่แล้ว",
+      "memberNotEditable": "แก้ไขสมาชิกคนนี้ไม่ได้",
+      "inviteNotFound": "ไม่พบคำเชิญ",
+      "lastManager": "โปรเจกต์ต้องมีผู้ดูแลหรือเจ้าของอย่างน้อยหนึ่งคน",
+      "chooseNewOwner": "เลือกสมาชิกโปรเจกต์คนอื่นเป็นเจ้าของคนใหม่",
+      "inviteTemporarilyUnavailable": "ขณะนี้ส่งคำเชิญไม่ได้ชั่วคราว ลองอีกครั้งในอีกสักครู่",
+      "inviteRateLimitedSeconds": "ส่งคำเชิญมากเกินไป ลองอีกครั้งใน {count, plural, other {# วินาที}}",
+      "inviteRateLimitedMinutes": "ส่งคำเชิญมากเกินไป ลองอีกครั้งใน {count, plural, other {# นาที}}",
+      "inviteRecentlySentSeconds": "เพิ่งส่งคำเชิญนี้ไปเมื่อไม่นานมานี้ ลองอีกครั้งใน {count, plural, other {# วินาที}}",
+      "inviteRecentlySentMinutes": "เพิ่งส่งคำเชิญนี้ไปเมื่อไม่นานมานี้ ลองอีกครั้งใน {count, plural, other {# นาที}}",
+      "action": "ดำเนินการกับทีมไม่สำเร็จ"
+    }
+  }
+}

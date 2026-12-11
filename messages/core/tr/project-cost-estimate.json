@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Kullanım bilgisi yok",
+      "headerUsageUnknown": "Kullanım bilinmiyor",
+      "headerCapTooltip": "Sağlayıcı sınırları ve ayrıntılar için “Kullanım” bölümünü açın.",
+      "headerNoCap": "Bütçe yok · Belirle",
+      "headerNoCapAria": "Bütçe yok, belirle",
+      "headerUsed": "%{percent} kullanıldı",
+      "headerAtLeastUsed": "En az %{percent} kullanıldı",
+      "headerUnderOne": "%1’den az kullanıldı",
+      "headerAtLeastUnderOne": "Bir miktar kullanım var",
+      "headerExceeded": "Bütçe aşıldı",
+      "headerUsageAria": "Bütçe kullanımı: {status}. Ayrıntıları görüntüle",
+      "headerNoLimit": "Sınır yok",
+      "headerWarning": "Bütçe uyarısı",
+      "headerDetailsTitle": "Proje harcaması",
+      "headerCredits": "Kredi",
+      "headerOwnKeys": "Kendi anahtarlarınız",
+      "headerProject": "Proje bütçesi",
+      "headerPartialDetail": "Kullanımın bir kısmı doğrulanmamış.",
+      "headerReviewRequired": "Kullanım inceleme gerektiriyor"
+    },
+    "status": {
+      "unavailable": "Tahmin kullanılamıyor.",
+      "retry": "Yeniden dene",
+      "updating": "Tahmin güncelleniyor..."
+    },
+    "spendInfo": {
+      "aria": "Sağlayıcı harcaması hakkında",
+      "description": "Aylık sağlayıcı sınırınız ve güncel kullanımınız.",
+      "session": "Bu oturumda {spent}",
+      "details": "Ayrıntılar",
+      "setBudget": "Bütçe belirle"
+    }
+  }
+}

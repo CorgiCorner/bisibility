@@ -161,11 +161,7 @@ export function DataTable<TRow extends DataTableRowBase>({
         bordered && "overflow-hidden rounded-card",
         // Keep the header rule inside the viewport, including clipped card bodies.
         !bordered && "border-0",
-        layout === "fill"
-          ? "flex h-full flex-col overflow-auto"
-          : rowCount > 0
-            ? "overflow-x-auto"
-            : undefined,
+        layout === "fill" ? "flex h-full flex-col overflow-auto" : "overflow-x-auto",
       )}
       data-bordered={bordered}
       data-layout={layout}

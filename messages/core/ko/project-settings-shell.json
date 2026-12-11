@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "저장",
+      "saved": "저장됨"
+    },
+    "mobileSectionLabel": "설정 섹션",
+    "navigationLabel": "설정 섹션",
+    "search": {
+      "empty": "설정을 찾지 못했어요. 시간대, API 키, 예산으로 검색해 보세요.",
+      "label": "설정 검색",
+      "placeholder": "설정 검색...",
+      "results": "{count, plural, other {설정 #개를 찾았어요}}",
+      "resultsLabel": "검색된 설정",
+      "sections": {
+        "providerConnections": "프로바이더 / 연결",
+        "providerUsage": "프로바이더 / 사용량"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API 키",
+          "keywords": "api 키 토큰 접근 권한 인증 정보"
+        },
+        "applicationPlan": {
+          "label": "애플리케이션 요금제",
+          "keywords": "결제 가격 구독 Cloud 셀프 호스팅"
+        },
+        "checkFrequency": {
+          "label": "조회 빈도",
+          "keywords": "스케줄 수동 매일 매주 매월 cron 자동"
+        },
+        "competitors": {
+          "label": "경쟁사 및 브랜드 별칭",
+          "keywords": "경쟁 언급 인용"
+        },
+        "defaultDevice": {
+          "label": "기본 기기",
+          "keywords": "모바일 데스크톱"
+        },
+        "defaultLocation": {
+          "label": "기본 위치",
+          "keywords": "국가 도시 마켓 지역 언어"
+        },
+        "defaultSerpDepth": {
+          "label": "기본 SERP 조회 범위",
+          "keywords": "상위 10 20 50 100 순위 조회 결과"
+        },
+        "deployWebhooks": {
+          "label": "배포 웹훅",
+          "keywords": "엔드포인트 시크릿 배포 훅"
+        },
+        "domainMatching": {
+          "label": "도메인 매칭",
+          "keywords": "서브도메인 정확히 일치 루트 url 범위"
+        },
+        "experimentalFeatures": {
+          "label": "실험 기능",
+          "keywords": "모듈 미리보기 베타 알파 기능"
+        },
+        "members": {
+          "label": "멤버 및 초대",
+          "keywords": "사용자 초대 역할 접근 권한"
+        },
+        "notificationChannels": {
+          "label": "알림 채널",
+          "keywords": "이메일 slack 웹훅 알럿 요약"
+        },
+        "projectManagement": {
+          "label": "프로젝트 관리",
+          "keywords": "백업 내보내기 마이그레이션 셀프 호스팅 프로젝트 삭제 감사 기록"
+        },
+        "projectName": {
+          "label": "프로젝트 이름",
+          "keywords": "이름 변경 프로젝트 워크스페이스"
+        },
+        "providerBudgets": {
+          "label": "프로바이더 예산 및 사용량",
+          "keywords": "할당 지출 비용 잔액 할당량 크레딧 검색 한도"
+        },
+        "providerConnections": {
+          "label": "프로바이더 연결",
+          "keywords": "연결 연결 해제 인증 정보 dataforseo serpapi google search console 애널리틱스"
+        },
+        "scheduleTimezone": {
+          "label": "스케줄 시간대",
+          "keywords": "시간대 시계 utc"
+        },
+        "searchDataSync": {
+          "label": "검색 데이터 동기화",
+          "keywords": "gsc 보관 개월 가져오기 일시중지 속도"
+        },
+        "stopOnMatch": {
+          "label": "첫 일치 시 조회 중단",
+          "keywords": "도메인 첫 결과 조회 범위 비용"
+        },
+        "tagsAndSegments": {
+          "label": "태그",
+          "keywords": "정리 페이지 키워드 라벨 규칙 병합 세그먼트"
+        },
+        "conversions": {
+          "label": "전환",
+          "keywords": "전환 목표 기본 소스 주요 이벤트 수익"
+        },
+        "urlInspectionLimit": {
+          "label": "URL 검사 한도",
+          "keywords": "일일 할당량 색인 google search console"
+        },
+        "websiteDomain": {
+          "label": "웹사이트 도메인",
+          "keywords": "웹사이트 url 도메인 변경"
+        },
+        "projectContext": {
+          "label": "프로젝트 컨텍스트",
+          "keywords": "비즈니스 타깃 고객 제품 목표 에이전트 컨텍스트"
+        },
+        "businessLocations": {
+          "label": "비즈니스 위치",
+          "keywords": "비즈니스 지점 위치 cid place id 로컬 대상"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "고급",
+      "billing": "결제",
+      "usage": "사용량",
+      "competitors": "경쟁사",
+      "dataSources": "데이터 소스",
+      "conversions": "전환",
+      "developers": "개발자",
+      "experimental": "실험",
+      "general": "일반",
+      "tags": "태그",
+      "notifications": "알림",
+      "team": "팀",
+      "tracking": "추적",
+      "context": "프로젝트 컨텍스트",
+      "businessLocations": "비즈니스 위치"
+    },
+    "groups": {
+      "project": "프로젝트",
+      "measurement": "측정",
+      "team": "팀 및 결제",
+      "administration": "관리"
+    }
+  }
+}

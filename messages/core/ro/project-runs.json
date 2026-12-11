@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Rulări",
+      "runsSections": "Secțiuni Rulări",
+      "schedules": "Programări"
+    },
+    "filters": {
+      "active": "Active",
+      "all": "Toate",
+      "allSources": "Toate sursele",
+      "allStatuses": "Toate stările",
+      "finished": "Finalizate",
+      "needsAttention": "Necesită atenție",
+      "rankChecks": "Verificări de poziții",
+      "runSource": "Sursa rulării",
+      "runStatus": "Starea rulării",
+      "searchConsole": "Search Console",
+      "source": "Sursă:",
+      "status": "Stare:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Consultă istoricul rulărilor sau alege o altă stare pentru a găsi rulările finalizate.",
+      "activeTitle": "Nicio rulare în curs",
+      "clearFilters": "Șterge filtrele",
+      "filteredDescription": "Schimbă sau șterge filtrele pentru a vedea alte rulări.",
+      "filteredTitle": "Nicio rulare corespunzătoare",
+      "historyDescription": "Verificările de poziții, rulările Prompt Tracker și importurile din Search Console vor apărea aici.",
+      "historyTitle": "Nicio rulare deocamdată",
+      "loadError": "Rulările nu au putut fi încărcate",
+      "manageSchedules": "Gestionează programările",
+      "nextPage": "Pagina următoare",
+      "openSearchConsole": "Deschide Search Console",
+      "plannedDescription": "Verificările de poziții programate apar aici înainte să pornească.",
+      "plannedSearchConsoleDescription": "Importurile din Search Console nu au programări.",
+      "plannedSearchConsoleTitle": "Nicio rulare viitoare din Search Console",
+      "plannedTitle": "Nicio rulare viitoare",
+      "returnToFirstPage": "Întoarce-te la prima pagină",
+      "runCount": "{count, plural, one {# rulare} few {# rulări} other {# de rulări}}",
+      "runs": "Rulări",
+      "searchConsoleDescription": "Importă date din Search Console pentru a păstra istoricul rulărilor aici.",
+      "searchConsoleTitle": "Nicio rulare din Search Console deocamdată",
+      "staleDescription": "Cursorul nu mai corespunde acestor filtre. Întoarce-te la prima pagină pentru a continua.",
+      "staleTitle": "Pagina „Rulări” nu mai este actuală",
+      "tryAgainDescription": "Încearcă din nou. Dacă problema persistă, întoarce-te la prima pagină.",
+      "upcomingRuns": "Rulări viitoare",
+      "viewHistory": "Vezi istoricul rulărilor"
+    },
+    "table": {
+      "actions": "Acțiuni",
+      "actual": "real",
+      "cost": "Cost",
+      "finalizedDays": "Zile finalizate",
+      "notAvailable": "Indisponibil",
+      "notStarted": "Nu a început",
+      "operation": "Operație",
+      "plannedUpdateFailed": "Rularea planificată nu a putut fi actualizată. Încearcă din nou.",
+      "progress": "Progres",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Rulări de proiect",
+      "rankCheck": "Verificare poziții",
+      "rankCheckApi": "Verificare poziții prin API",
+      "rankCheckManual": "Verificare poziții manuală",
+      "rankCheckRetry": "Verificare poziții (reîncercare)",
+      "rankCheckScheduled": "Verificare poziții programată",
+      "scope": "Perimetru",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Import din Search Console",
+      "started": "Început",
+      "status": "Stare",
+      "statusLegend": "Semnificația stărilor",
+      "submitted": "Trimis",
+      "targets": "Ținte",
+      "type": "Tip",
+      "unit": "Unitate",
+      "updatingPlannedRun": "Se actualizează rularea planificată",
+      "keywordCount": "{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+      "reviewIssue": "Verifică problema",
+      "reviewUsage": "Verifică bugetul și utilizarea",
+      "usageUnconfirmed": "Utilizarea necesită confirmare",
+      "connectProvider": "Conectează un furnizor compatibil",
+      "providerUnavailable": "Furnizor indisponibil",
+      "workerUnavailable": "Worker indisponibil",
+      "marketPaused": "Piața este în pauză",
+      "noActiveKeywords": "Niciun cuvânt-cheie activ",
+      "reviewBlocker": "Verifică ce blochează această rulare",
+      "targetProgress": "{completed, number} / {total, plural, one {# țintă} few {# ținte} other {# de ținte}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# zi finalizată} few {# zile finalizate} other {# de zile finalizate}}",
+      "aiTrackingRun": "Măsurare Prompt Tracker",
+      "sampleCount": "Eșantioane: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# eșantion} few {# eșantioane} other {# de eșantioane}}",
+      "costUnknown": "Cost neconfirmat",
+      "knownCost": "Cost cunoscut {cost} + neconfirmat",
+      "actualCost": "Cost {cost}",
+      "planRequired": "Blocat: plan necesar",
+      "verifyProvider": "Blocat: verifică furnizorul",
+      "blockReason": "Blocat: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Acțiuni pentru {title}",
+      "deleteRun": "Șterge rularea",
+      "plannedUpdateFailed": "Rularea planificată nu a putut fi actualizată. Încearcă din nou.",
+      "runNow": "Rulează acum",
+      "skipOnce": "Omite o dată",
+      "viewDetails": "Vezi detaliile"
+    },
+    "timeline": {
+      "all": "Toate",
+      "active": "În curs",
+      "upcoming": "Așteaptă pornirea",
+      "history": "Istoric",
+      "sections": "Cronologia rulărilor",
+      "activeHint": "Cele pornite primele",
+      "upcomingHint": "Începând cu cele mai apropiate.",
+      "historyHint": "Cele finalizate cel mai recent primele",
+      "noActiveKeywords": "Niciun cuvânt-cheie activ",
+      "when": "Când",
+      "finishedAt": "Finalizat",
+      "plannedFor": "Programată pentru",
+      "retryFrom": "Reîncercare de la",
+      "readyFrom": "Gata de la",
+      "parallelWorkers": "Worker-urile pot rula în paralel.",
+      "oldestFirst": "Cele mai vechi primele",
+      "newestFirst": "Cele mai noi primele",
+      "waiting": "Așteaptă pornirea",
+      "waitingHint": "Rulări în așteptare. Datele sunt afișate așa cum au fost înregistrate.",
+      "due": "Ora de pornire a trecut",
+      "dueHint": "Rulări în așteptare a căror oră înregistrată de pornire sau de reîncercare a trecut.",
+      "later": "Programate mai târziu",
+      "laterHint": "În așteptarea unei ore programate în viitor.",
+      "pastFailuresHint": "Rulări anterioare încheiate cu o problemă. Nu sunt rulări în așteptare curente.",
+      "attention": "Necesită atenție",
+      "pastScheduled": "Ora programată a trecut",
+      "pastScheduledDays": "Nu a început · {count, plural, one {# zi peste ora programată} few {# zile peste ora programată} other {# de zile peste ora programată}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planificată",
+        "description": "Măsurarea AI așteaptă pornirea."
+      },
+      "running": {
+        "label": "În curs",
+        "description": "Eșantioanele măsurării AI sunt în procesare."
+      },
+      "completed": {
+        "label": "Finalizată",
+        "description": "Măsurarea AI s-a încheiat."
+      },
+      "partial": {
+        "label": "Parțială",
+        "description": "Doar o parte din măsurarea AI s-a finalizat cu succes."
+      },
+      "blocked": {
+        "label": "Blocată",
+        "description": "Măsurarea AI nu a putut continua."
+      },
+      "failed": {
+        "label": "Eșuată",
+        "description": "Măsurarea AI a eșuat."
+      },
+      "cancelled": {
+        "label": "Anulată",
+        "description": "Măsurarea AI a fost anulată."
+      },
+      "skipped": {
+        "label": "Omisă",
+        "description": "Măsurarea AI a fost omisă. Verifică motivul."
+      },
+      "cost_limit_exceeded": {
+        "label": "Limită de cost depășită",
+        "description": "Măsurarea AI a fost omisă deoarece limita de cost a fost depășită."
+      },
+      "status_unavailable": {
+        "label": "Stare indisponibilă",
+        "description": "Starea măsurării AI nu a putut fi identificată."
+      }
+    },
+    "aiResults": {
+      "title": "Rezultate Prompt Tracker",
+      "back": "Înapoi la Rulări",
+      "next": "Următoarele eșantioane",
+      "empty": "Nu au fost păstrate eșantioane pentru această rulare.",
+      "answer": "Răspuns păstrat",
+      "citations": "Pagini citate",
+      "observed": "Observat la",
+      "model": "Model",
+      "measurement": "Măsurare",
+      "measurements": {
+        "answer_present": "Răspuns disponibil",
+        "aio_not_present": "AI Overview lipsește",
+        "partial": "Rezultat parțial",
+        "unavailable": "Indisponibilă",
+        "failed": "Eșuată",
+        "unknown": "Necunoscută"
+      }
+    },
+    "summary": {
+      "title": "Rezumatul verificării",
+      "withdrawn": "Acest rezumat a fost retras.",
+      "down": "Scădere",
+      "up": "Creștere",
+      "failed": "Eșuată",
+      "under_review": "În verificare",
+      "quiet": "Neschimbat / nou",
+      "unavailable": "Verificare indisponibilă",
+      "openRuns": "Deschide în pagina „Rulări”",
+      "thresholds": "Top {topN}; variație de {positionMove}+ poziții",
+      "version": "Versiunea rezumatului {version}",
+      "keyword": "Cuvânt-cheie",
+      "market": "Piață",
+      "positions": "Anterior → curent",
+      "incident": "{count, plural, one {# incident asociat} few {# incidente asociate} other {# de incidente asociate}}",
+      "run": "Rularea {run}",
+      "classification": "Clasificare la momentul citirii: {classification}",
+      "noResult": "Niciun rezultat"
+    }
+  }
+}

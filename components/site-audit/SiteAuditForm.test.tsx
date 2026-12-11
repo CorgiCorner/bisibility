@@ -128,13 +128,15 @@ describe("site audit form", () => {
   it("places the cost helper under the controls", () => {
     renderForm();
     const helper = screen.getByText(/No provider credits/);
-    const row = screen.getByRole("button", { name: "Run audit" }).parentElement;
-    expect(row?.nextElementSibling).toBe(helper);
+    const runButton = screen.getByRole("button", { name: "Run audit" });
+    const controlsGroup = runButton.parentElement?.parentElement;
+    const inputShell = screen.getByLabelText("Pages to check").closest("[data-input-shell]");
+    expect(controlsGroup?.nextElementSibling).toContainElement(helper);
     expect(helper.className).toContain("text-ui-caption");
     expect(screen.queryByText(/Currently available/)).toBeNull();
-    for (const name of ["Max", "Run audit"]) {
-      expect(screen.getByRole("button", { name }).className).toContain("min-h-10");
-    }
+    expect(inputShell?.className).toContain("min-h-10");
+    expect(inputShell).toContainElement(screen.getByRole("button", { name: "Max" }));
+    expect(runButton.className).toContain("min-h-10");
   });
 
   it("explains a zero page budget instead of offering a field", () => {

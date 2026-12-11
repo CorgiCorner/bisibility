@@ -305,3 +305,21 @@ it("does not offer local-only widgets while customizing General", async () => {
   await user.click(screen.getByRole("button", { name: "Customize" }));
   expect(screen.queryByRole("switch", { name: "Local Google results" })).not.toBeInTheDocument();
 });
+
+it("uses flex row layout without col-start grid placement overrides so widget titles stay readable", async () => {
+  const user = userEvent.setup();
+  renderWithSharedMessages(<Harness />);
+  await user.click(screen.getByRole("button", { name: "Customize" }));
+  const rows = document.querySelectorAll("li[data-widget-id]");
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+    expect(row.className).toContain("flex");
+    expect(row.className).not.toMatch(/col-start-|grid-cols-/);
+    for (const child of row.children) {
+      expect(child.className).not.toMatch(/col-start-/);
+    }
+    const heading = row.querySelector("h3");
+    expect(heading?.parentElement?.className).toContain("flex-1");
+    expect(heading?.parentElement?.className).toContain("min-w-0");
+  }
+});

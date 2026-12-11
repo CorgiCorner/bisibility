@@ -9,7 +9,7 @@ import requestConfig, { createIntlRequestConfig } from "./request";
 
 describe("next-intl request configuration", () => {
   it("falls back to the active default for an unknown request locale", async () => {
-    const config = await requestConfig({ requestLocale: Promise.resolve("de") });
+    const config = await requestConfig({ requestLocale: Promise.resolve("zh-CN") });
 
     expect(config.locale).toBe("en");
     expect(config.messages).toHaveProperty("shared.language.label", "Language");

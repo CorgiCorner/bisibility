@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-Mail-Präferenzen"
+    },
+    "page": {
+      "back": "Zurück zu bisibility",
+      "docsLink": "Kommst du nicht weiter? Dokumentation lesen",
+      "invalidDescription": "Der Link konnte nicht geprüft werden. Antworte auf die E-Mail, dann aktualisieren wir die Präferenz für dich.",
+      "invalidTitle": "Dieser Abbestell-Link ist ungültig",
+      "kicker": "E-MAIL-PRÄFERENZEN",
+      "successDescription": "Wir senden dir keine weiteren Willkommens-E-Mails und keine anderen Marketing-E-Mails. Konto- und Service-E-Mails bleiben unberührt.",
+      "successTitle": "Abbestellung gespeichert",
+      "validDescription": "Du erhältst keine Gründer-Check-ins und keine anderen Marketing-E-Mails mehr. Konto- und Service-E-Mails kommen weiterhin an.",
+      "validTitle": "Gründer-Check-ins beenden?",
+      "notificationTitle": "Diese Projekt-E-Mails beenden?",
+      "notificationDescription": "Du erhältst diese Art von E-Mail für dieses Projekt nicht mehr. Andere E-Mail-Präferenzen bleiben unverändert.",
+      "notificationSuccess": "Du erhältst diese Art von E-Mail für dieses Projekt nicht mehr."
+    },
+    "button": {
+      "error": "Deine Präferenz konnte nicht aktualisiert werden. Versuche es erneut.",
+      "idle": "Abbestellen",
+      "pending": "Wird aktualisiert..."
+    }
+  }
+}

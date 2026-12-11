@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Dönüşümler bu proje için bir kez tanımlanır. Bağlı her analitik kaynak kendi günlük sayılarını tutar ve birincil kaynak varsayılan görünümdür.",
+    "sources": {
+      "title": "Kaynaklar",
+      "description": "Varsayılan görünüm için birincil kaynağı seçin. Değiştirmek her kaynağın verisini korur ve grafiğe bir not ekler.",
+      "connected": "Bağlı",
+      "notConnected": "Bağlı değil",
+      "connect": "Bağla",
+      "primary": "Birincil",
+      "primaryFor": "Birincil kaynak: {source}",
+      "last28": "Son 28 günde {count}",
+      "lastDay": "Verisi olan son gün: {date}",
+      "noData": "Henüz dönüşüm verisi yok",
+      "ga4Together": "GA4 tüm önemli etkinlikleri birlikte raporlar.",
+      "plausibleOrganic": "Organik aramadan gelen hedef dönüşümleri, her açılış sayfası için tek bir günlük toplam olarak gösterilir.",
+      "syncNow": "Şimdi eşitle",
+      "syncing": "Eşitleniyor...",
+      "syncError": "Kaynak eşitlenemedi.",
+      "syncActivation": "Bu kaynağı eşitlemek ücretli bir plan gerektirir. Eşitlemek için ücretli bir planı etkinleştirin. Daha önce içe aktarılan veriler erişilebilir olmaya devam eder.",
+      "confirmTitle": "Birincil dönüşüm kaynağı değiştirilsin mi?",
+      "confirmBody": "Grafikler varsayılan görünüm olarak {source} kaynağını kullanır. Mevcut veriler korunur ve olası bir sıçramanın nedenini açıklamak için bir not eklenir.",
+      "confirmAction": "Birincil kaynağı değiştir",
+      "cancel": "İptal",
+      "error": "Birincil kaynak kaydedilemedi."
+    },
+    "comparison": {
+      "title": "Tüm kaynaklar yan yana",
+      "description": "Son 28 gündeki etkin dönüşümler, bağlı her kaynak için bir sütun.",
+      "goal": "Dönüşüm",
+      "primary": "Birincil",
+      "notReported": "Raporlanmadı",
+      "empty": "Son 28 günde etkin dönüşüm yok.",
+      "tableLabel": "Kaynağa göre dönüşümler"
+    },
+    "goals": {
+      "title": "Dönüşümler",
+      "description": "Bir dönüşümü bu proje için yeniden adlandırın veya sayılmasını durdurun. Araçtaki ad, kaynağın raporladığı gibi kalır.",
+      "emptyTitle": "Henüz dönüşüm yok",
+      "emptyDescription": "Bağlı bir kaynak dönüşüm raporladığında burada görünür.",
+      "sourceName": "Araçtaki ad",
+      "displayNameLabel": "{name} için görünen ad",
+      "enabled": "Etkin",
+      "countsRevenue": "Geliri dahil eder",
+      "last28": "Son 28 gün",
+      "error": "Dönüşüm kaydedilemedi."
+    }
+  }
+}

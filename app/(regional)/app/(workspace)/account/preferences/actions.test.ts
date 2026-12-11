@@ -116,7 +116,7 @@ describe("updatePreferences", () => {
   });
 
   it("rejects an unknown locale before persisting it", async () => {
-    await expect(updateUiLocale({ uiLocale: "de" })).rejects.toThrow("Unsupported UI locale.");
+    await expect(updateUiLocale({ uiLocale: "zh-CN" })).rejects.toThrow("Unsupported UI locale.");
     expect(mocks.persistUiLocalePreference).not.toHaveBeenCalled();
   });
 });

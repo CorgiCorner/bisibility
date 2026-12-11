@@ -1,7 +1,7 @@
 {
   "shared": {
     "globalError": {
-      "description": "Aplikacja nie mogła wyrenderować tej strony. Odśwież, aby spróbować ponownie.",
+      "description": "Aplikacja nie mogła wyświetlić tej strony. Odśwież, aby spróbować ponownie.",
       "retry": "Odśwież aplikację",
       "title": "Coś poszło nie tak"
     },

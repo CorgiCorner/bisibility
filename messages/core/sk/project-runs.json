@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Behy",
+      "runsSections": "Sekcie behov",
+      "schedules": "Harmonogramy"
+    },
+    "filters": {
+      "active": "Aktívne",
+      "all": "Všetky",
+      "allSources": "Všetky zdroje",
+      "allStatuses": "Všetky stavy",
+      "finished": "Dokončené",
+      "needsAttention": "Vyžadujú pozornosť",
+      "rankChecks": "Kontroly pozícií",
+      "runSource": "Zdroj behu",
+      "runStatus": "Stav behu",
+      "searchConsole": "Search Console",
+      "source": "Zdroj:",
+      "status": "Stav:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Pozri si históriu behov alebo vyber iný stav, ak chceš zobraziť dokončené behy.",
+      "activeTitle": "Žiadne prebiehajúce behy",
+      "clearFilters": "Vymazať filtre",
+      "filteredDescription": "Zmeň alebo vymaž filtre, ak chceš vidieť ďalšie behy.",
+      "filteredTitle": "Žiadne zodpovedajúce behy",
+      "historyDescription": "Tu sa zobrazia kontroly pozícií, behy Prompt Trackera a importy zo Search Console.",
+      "historyTitle": "Zatiaľ žiadne behy",
+      "loadError": "Behy sa nepodarilo načítať",
+      "manageSchedules": "Spravovať harmonogramy",
+      "nextPage": "Ďalšia stránka",
+      "openSearchConsole": "Otvoriť Search Console",
+      "plannedDescription": "Naplánované kontroly pozícií sa tu zobrazia pred spustením.",
+      "plannedSearchConsoleDescription": "Importy zo Search Console nemajú harmonogram.",
+      "plannedSearchConsoleTitle": "Žiadne nadchádzajúce behy Search Console",
+      "plannedTitle": "Žiadne nadchádzajúce behy",
+      "returnToFirstPage": "Vrátiť sa na prvú stránku",
+      "runCount": "{count, plural, one {# beh} few {# behy} many {# behu} other {# behov}}",
+      "runs": "Behy",
+      "searchConsoleDescription": "Importuj údaje zo Search Console, ak tu chceš mať históriu behov.",
+      "searchConsoleTitle": "Zatiaľ žiadne behy Search Console",
+      "staleDescription": "Pozícia v zozname už nezodpovedá týmto filtrom. Ak chceš pokračovať, vráť sa na prvú stránku.",
+      "staleTitle": "Táto stránka „Behy“ je zastaraná",
+      "tryAgainDescription": "Skús to znova. Ak problém pretrváva, vráť sa na prvú stránku.",
+      "upcomingRuns": "Nadchádzajúce behy",
+      "viewHistory": "Zobraziť históriu behov"
+    },
+    "table": {
+      "actions": "Akcie",
+      "actual": "skutočné",
+      "cost": "Náklady",
+      "finalizedDays": "Uzavreté dni",
+      "notAvailable": "Nie je k dispozícii",
+      "notStarted": "Nespustené",
+      "operation": "Úloha",
+      "plannedUpdateFailed": "Naplánovaný beh sa nepodarilo aktualizovať. Skús to znova.",
+      "progress": "Priebeh",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Behy projektu",
+      "rankCheck": "Kontrola pozície",
+      "rankCheckApi": "Kontrola pozície cez API",
+      "rankCheckManual": "Manuálna kontrola pozície",
+      "rankCheckRetry": "Opakovaná kontrola pozície",
+      "rankCheckScheduled": "Naplánovaná kontrola pozície",
+      "scope": "Rozsah",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Import zo Search Console",
+      "started": "Spustené",
+      "status": "Stav",
+      "statusLegend": "Význam stavov",
+      "submitted": "Odoslané",
+      "targets": "Ciele",
+      "type": "Typ",
+      "unit": "Jednotka",
+      "updatingPlannedRun": "Aktualizuje sa naplánovaný beh",
+      "keywordCount": "{count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+      "reviewIssue": "Skontrolovať problém",
+      "reviewUsage": "Skontrolovať rozpočet a spotrebu",
+      "usageUnconfirmed": "Spotrebu treba potvrdiť",
+      "connectProvider": "Pripojiť vhodného poskytovateľa",
+      "providerUnavailable": "Poskytovateľ nie je k dispozícii",
+      "workerUnavailable": "Vykonávací proces nie je k dispozícii",
+      "marketPaused": "Trh je pozastavený",
+      "noActiveKeywords": "Žiadne aktívne kľúčové slová",
+      "reviewBlocker": "Skontrolovať, čo blokuje tento beh",
+      "targetProgress": "{completed, number} / {total, plural, one {# cieľ} few {# ciele} many {# cieľa} other {# cieľov}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# uzavretý deň} few {# uzavreté dni} many {# uzavretého dňa} other {# uzavretých dní}}",
+      "aiTrackingRun": "Meranie Prompt Trackera",
+      "sampleCount": "Vzorky: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# vzorka} few {# vzorky} many {# vzorky} other {# vzoriek}}",
+      "costUnknown": "Náklady nie sú potvrdené",
+      "knownCost": "Známe náklady {cost} + nepotvrdené",
+      "actualCost": "Náklady {cost}",
+      "planRequired": "Blokované: vyžaduje sa plán",
+      "verifyProvider": "Blokované: over poskytovateľa",
+      "blockReason": "Blokované: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Akcie pre {title}",
+      "deleteRun": "Odstrániť beh",
+      "plannedUpdateFailed": "Naplánovaný beh sa nepodarilo aktualizovať. Skús to znova.",
+      "runNow": "Spustiť teraz",
+      "skipOnce": "Preskočiť raz",
+      "viewDetails": "Zobraziť podrobnosti"
+    },
+    "timeline": {
+      "all": "Všetky",
+      "active": "Prebieha",
+      "upcoming": "Čaká na spustenie",
+      "history": "História",
+      "sections": "Časová os behov",
+      "activeHint": "Od najskôr spustených",
+      "upcomingHint": "Od najskorších.",
+      "historyHint": "Naposledy dokončené ako prvé",
+      "noActiveKeywords": "Žiadne aktívne kľúčové slová",
+      "when": "Kedy",
+      "finishedAt": "Dokončené",
+      "plannedFor": "Naplánované na",
+      "retryFrom": "Opakovanie od",
+      "readyFrom": "Pripravené od",
+      "parallelWorkers": "Vykonávacie procesy môžu bežať súbežne.",
+      "oldestFirst": "Od najstarších",
+      "newestFirst": "Od najnovších",
+      "waiting": "Čaká na spustenie",
+      "waitingHint": "Čakajúce behy. Dátumy sú zobrazené tak, ako boli zaznamenané.",
+      "due": "Čas spustenia uplynul",
+      "dueHint": "Čakajúce behy, ktorých zaznamenaný čas spustenia alebo opakovania už uplynul.",
+      "later": "Naplánované neskôr",
+      "laterHint": "Čaká sa na budúci naplánovaný čas.",
+      "pastFailuresHint": "Minulé behy, ktoré skončili problémom. Nie sú to aktuálne čakajúce behy.",
+      "attention": "Vyžaduje pozornosť",
+      "pastScheduled": "Po plánovanom čase",
+      "pastScheduledDays": "Nespustené · {count, plural, one {# deň po plánovanom čase} few {# dni po plánovanom čase} many {# dňa po plánovanom čase} other {# dní po plánovanom čase}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Naplánované",
+        "description": "AI meranie čaká na spustenie."
+      },
+      "running": {
+        "label": "Prebieha",
+        "description": "Vzorky AI merania sa spracúvajú."
+      },
+      "completed": {
+        "label": "Dokončené",
+        "description": "AI meranie sa dokončilo."
+      },
+      "partial": {
+        "label": "Čiastočné",
+        "description": "Úspešne sa dokončila len časť AI merania."
+      },
+      "blocked": {
+        "label": "Blokované",
+        "description": "AI meranie nemohlo pokračovať."
+      },
+      "failed": {
+        "label": "Zlyhalo",
+        "description": "AI meranie zlyhalo."
+      },
+      "cancelled": {
+        "label": "Zrušené",
+        "description": "AI meranie bolo zrušené."
+      },
+      "skipped": {
+        "label": "Preskočené",
+        "description": "AI meranie bolo preskočené. Skontroluj dôvod."
+      },
+      "cost_limit_exceeded": {
+        "label": "Prekročený limit nákladov",
+        "description": "AI meranie bolo preskočené, pretože bol prekročený jeho limit nákladov."
+      },
+      "status_unavailable": {
+        "label": "Stav nie je k dispozícii",
+        "description": "Stav AI merania sa nepodarilo zistiť."
+      }
+    },
+    "aiResults": {
+      "title": "Výsledky Prompt Trackera",
+      "back": "Späť na Behy",
+      "next": "Ďalšie vzorky",
+      "empty": "Pre tento beh sa neuchovali žiadne vzorky.",
+      "answer": "Uchovaná odpoveď",
+      "citations": "Citované stránky",
+      "observed": "Pozorované",
+      "model": "Model",
+      "measurement": "Meranie",
+      "measurements": {
+        "answer_present": "Odpoveď je k dispozícii",
+        "aio_not_present": "AI Overview chýba",
+        "partial": "Čiastočný výsledok",
+        "unavailable": "Nedostupné",
+        "failed": "Zlyhalo",
+        "unknown": "Neznáme"
+      }
+    },
+    "summary": {
+      "title": "Súhrn kontroly",
+      "withdrawn": "Tento súhrn bol stiahnutý.",
+      "down": "Pokles",
+      "up": "Nárast",
+      "failed": "Zlyhalo",
+      "under_review": "Preveruje sa",
+      "quiet": "Bez zmeny / nové",
+      "unavailable": "Nedostupná kontrola",
+      "openRuns": "Otvoriť na stránke behov",
+      "thresholds": "Top {topN}; posun o {positionMove}+ pozícií",
+      "version": "Verzia súhrnu {version}",
+      "keyword": "Kľúčové slovo",
+      "market": "Trh",
+      "positions": "Predchádzajúca → aktuálna",
+      "incident": "{count, plural, one {# prepojený incident} few {# prepojené incidenty} many {# prepojeného incidentu} other {# prepojených incidentov}}",
+      "run": "Beh {run}",
+      "classification": "Klasifikácia v čase čítania: {classification}",
+      "noResult": "Žiadny výsledok"
+    }
+  }
+}

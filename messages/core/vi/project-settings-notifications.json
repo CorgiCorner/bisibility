@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kênh",
+      "description": "Nơi gửi cảnh báo sau khi phát sinh. Điều kiện cảnh báo được cấu hình trên màn hình \"Cảnh báo\".",
+      "eventsAndChannels": "Sự kiện và kênh",
+      "event": "Sự kiện",
+      "inApp": "Trong ứng dụng",
+      "email": "Email",
+      "alertFired": "Cảnh báo kích hoạt",
+      "checkComplete": "Thông báo kiểm tra",
+      "importFinished": "Nhập xong",
+      "invite": "Lời mời",
+      "weeklyReport": "Báo cáo hằng tuần",
+      "unavailable": "{label} không khả dụng",
+      "unavailableHelp": "Dấu gạch ngang nghĩa là kênh không áp dụng cho sự kiện đó - báo cáo hằng tuần chỉ được gửi qua email mỗi tuần một lần. Email lời mời là email giao dịch gửi tới người được mời, nên các tùy chọn này không áp dụng.",
+      "saveError": "Không thể xác nhận trạng thái lưu. Đang hiển thị các tùy chọn đã lưu.",
+      "providerIncident": "Sự cố nhà cung cấp"
+    },
+    "delivery": {
+      "title": "Địa chỉ nhận",
+      "description": "Địa chỉ nhận email thông báo.",
+      "manageEmail": "Quản lý email",
+      "deliveredTo": "Thông báo được gửi tới <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Thông báo kiểm tra",
+      "modes": {
+        "all": "Tất cả",
+        "important": "Quan trọng",
+        "none": "Không"
+      },
+      "descriptions": {
+        "all": "Tóm tắt thủ công và mọi khung giờ kiểm tra theo lịch trình.",
+        "important": "Tóm tắt thủ công, thay đổi đáng kể và lỗi.",
+        "none": "Không gửi tóm tắt kiểm tra. Sự cố nhà cung cấp có tùy chọn bật/tắt riêng."
+      },
+      "checkNotificationTopN": "Vào hoặc ra Top-N",
+      "checkNotificationPositionMove": "Mức dịch chuyển vị trí tối thiểu",
+      "thresholdError": "Nhập một số nguyên từ 1 đến 100.",
+      "significantChange": "Thay đổi đáng kể",
+      "positions": "vị trí",
+      "optionDescriptions": {
+        "all": "Mọi bản tóm tắt kiểm tra",
+        "important": "Thay đổi đáng kể và lỗi",
+        "none": "Tắt tóm tắt kiểm tra"
+      }
+    }
+  }
+}

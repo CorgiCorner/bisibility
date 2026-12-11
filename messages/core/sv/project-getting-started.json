@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Kom igång",
+      "progress": "{settled, number} av {total, number} {total, plural, one {steg} other {steg}}"
+    },
+    "steps": {
+      "create_project": "Skapa ditt projekt",
+      "connect_source": "Anslut en datakälla",
+      "add_keywords": "Spåra dina första sökord",
+      "first_check": "Kör din första rankningskontroll",
+      "confirm_competitors": "Bekräfta konkurrenter"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# slutförd rankningskontroll} other {# slutförda rankningskontroller}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {och # konkurrent till} other {och # konkurrenter till}}",
+        "keywords": "{count, plural, one {och # sökord till} other {och # sökord till}}",
+        "sources": "{count, plural, one {och # datakälla till} other {och # datakällor till}}"
+      }
+    },
+    "cta": {
+      "create_project": "Skapa projekt",
+      "connect_source": "Anslut datakälla",
+      "add_keywords": "Lägg till sökord",
+      "run_first_check": "Kör första kontrollen",
+      "run_first_check_now": "Kör den nu istället"
+    },
+    "state": {
+      "needs_data_source": "Kräver en datakälla först",
+      "needs_keywords": "Kräver sökord först",
+      "needs_first_check": "Kräver resultat från första kontrollen",
+      "running": "Körs - {completed, number} av {total, plural, one {#} other {#}} har kontrollerats",
+      "scheduledToday": "Schemalagd – körs idag kl. {time} ({timezone})",
+      "scheduledTomorrow": "Schemalagd – körs imorgon kl. {time} ({timezone})",
+      "scheduledInDays": "Schemalagd – körs om {days, number} {days, plural, one {dag} other {dagar}} kl. {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Namnge projektet du vill spåra. Du kan uppdatera uppgifterna senare i Projektinställningar.",
+        "done": "Det här hände när du skapade projektet: en domän, med varje kontroll och import begränsad till den. Namnet och domänen finns i Projektinställningar."
+      },
+      "add_keywords": {
+        "active": "Skriv eller klistra in dina sökord, ett per rad. Vi tar bort dubbletter mot det du redan spårar.",
+        "done": "Det här hände när du lade till dina första sökord. Varje sökord har sin egen marknad och enhet - redigera dem på sökordets rad i Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console lägger till gratis trafikdata. Välj en datakälla för rankning som ger positionskontroller i realtid.",
+        "done": "Din datakälla för rankning är konfigurerad. Granska inställningarna för källa och användning under ”Leverantörer”."
+      },
+      "first_check": {
+        "active": "Kör den första kontrollen för att samla in positioner för de spårade sökorden. Kontrollinställningarna finns i projektets spårningsinställningar.",
+        "done": "Din första slutförda kontroll sparade positioner och ranknings-URL:er för sina mål. Nya sökord förblir manuella tills de kopplas till ett schema under Körningar → Scheman.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Förslagen bygger på dina slutförda rankningskontroller. Steget öppnas efter din första kontroll.",
+      "ready": "Välj konkurrenter att spåra. Du kan ändra det senare i Inställningar.",
+      "skipped": "Överhoppat. Inga konkurrenter spåras och share of voice förblir avstängt tills du bekräftar ett urval.",
+      "confirmed": "Bekräftat. Dina valda konkurrenter spåras nu.",
+      "none": "Inga förslag än. Lägg till en konkurrent eller gör det senare i Inställningar.",
+      "review": "Granska konkurrenter",
+      "addOwn": "Lägg till en egen",
+      "skip": "Hoppa över tills vidare",
+      "modalAdd": "Lägg till konkurrent",
+      "modalReview": "Granska konkurrenter",
+      "trackSelected": "Spåra valda",
+      "trackCount": "Spåra {count, number} {count, plural, one {konkurrent} other {konkurrenter}}",
+      "saving": "Sparar...",
+      "select": "Välj domänerna du vill spåra.",
+      "noneLeft": "Inga förslag kvar. Du kan lägga till en egen konkurrent.",
+      "back": "Tillbaka",
+      "cancel": "Avbryt",
+      "confirmError": "Det gick inte att bekräfta alla valda konkurrenter. Försök igen.",
+      "dismissError": "Konkurrenten kunde inte tas bort.",
+      "skipError": "Det gick inte att hoppa över konkurrentkonfigurationen.",
+      "manual": {
+        "domain": "Domän",
+        "domainError": "Ange en domän.",
+        "domainInvalid": "Ange en giltig konkurrentdomän.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Varumärkesalias (valfritt)",
+        "aliasesPlaceholder": "Varumärkesnamn, kommaseparerade",
+        "aliasesHelp": "Andra varumärkesnamn att matcha i citeringar, separerade med kommatecken.",
+        "adding": "Lägger till...",
+        "add": "Lägg till konkurrent",
+        "addError": "Konkurrenten kunde inte läggas till."
+      },
+      "suggestions": {
+        "suggestedTitle": "Föreslagna konkurrenter",
+        "suggestedDescription": "Visas på minst två olika sökord som inte är varumärkesord.",
+        "otherTitle": "Andra domäner i resultaten",
+        "otherDescription": "De här resultaten bevisar inte i sig någon konkurrens. Lägg bara till en domän om den konkurrerar med din webbplats.",
+        "evidence": "hittad på {seenOn, number} av {of, plural, one {# sökord} other {# sökord}} / som bäst #{bestPosition, number}",
+        "platform": "{coverage} - Plattform eller katalog",
+        "limited": "{coverage} - Begränsat underlag",
+        "remove": "Ta bort"
+      }
+    },
+    "completion": {
+      "allComplete": "Alla konfigurationssteg är klara",
+      "heading": "Nästa steg",
+      "acknowledged": "Din konfiguration är klar. Du kan komma tillbaka hit när du behöver påminnas om hur projektet är kopplat.",
+      "helper": "Bekräfta konfigurationen när du är redo. Projektet behåller sina befintliga data och inställningar.",
+      "finish": "Slutför konfigurationen",
+      "checklistError": "Slutför alla konfigurationssteg innan du avslutar.",
+      "writeError": "Det gick inte att spara den slutförda konfigurationen. Försök igen."
+    },
+    "goFurther": {
+      "heading": "Gå vidare",
+      "ai": {
+        "title": "Anslut en AI-assistent",
+        "description": "Anslut Claude, ChatGPT eller valfri MCP-klient."
+      },
+      "github": {
+        "title": "Ge bisibility en stjärna på GitHub",
+        "description": "Gratis och öppen källkod - en stjärna hjälper."
+      },
+      "team": {
+        "title": "Bjud in teammedlemmar",
+        "description": "Bjud in teammedlemmar och tilldela roller."
+      }
+    },
+    "video": {
+      "aria": "Videogenomgång",
+      "heading": "Videogenomgångar",
+      "description": "Varje steg öppnas med sin skrivna version. Klipp visas här när de publiceras."
+    }
+  }
+}

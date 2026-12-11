@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Pärast kinnitamist",
+      "cancel": "Tühista",
+      "competitorHistory": "Varasemad konkurentide tulemused jäävad vana domeeni külge; uued võrdlevad uuega.",
+      "confirmationFirst": "Esimese domeeni määramiseks jäta kinnitus tühjaks",
+      "confirmationFirstError": "Selle projekti esimese domeeni määramiseks jäta kinnitus tühjaks.",
+      "confirmationMustMatch": "Kinnitus peab vastama domeenile {domain}.",
+      "confirmationWithDomain": "Kinnitamiseks sisesta {domain}",
+      "confirm": "Kinnita domeeni muutmine",
+      "confirming": "Kinnitamine",
+      "description": "Muudab domeeni, mida projekt uutes kontrollides jälgib.",
+      "error": "Domeeni ei õnnestunud muuta.",
+      "futureChecks": "Varasemad kontrollid ei muutu. Uued arvestavad uut domeeni ja selle alamdomeene.",
+      "newDomain": "Uus domeen",
+      "title": "Kinnita projekti uus domeen",
+      "recommendNewProjectTitle": "Parim projektidele, millel pole veel andmeid",
+      "recommendNewProjectBody": "Kui projektil on juba ajalugu, looge uus projekt, et vana ja uue domeeni andmed ei seguneks.",
+      "createNewProject": "Loo uus projekt",
+      "learnMoreDocs": "Kuidas domeeni muutmine ajalugu mõjutab"
+    },
+    "projectDetails": {
+      "changeDomain": "Muuda domeeni",
+      "copyProjectId": "Kopeeri projekti ID",
+      "description": "Selle projekti nimi, domeen ja ID.",
+      "domain": "Domeen",
+      "domainHelp": "Kontroll loeb tulemuse sinu omaks, kui selles esineb see domeen. Muutmine vajab kinnitust.",
+      "name": "Projekti nimi",
+      "nameRequired": "Sisesta projekti nimi.",
+      "nameTooLong": "Projekti nimi võib olla kuni 120 märki pikk.",
+      "projectId": "Projekti ID",
+      "saveError": "Projekti andmeid ei õnnestunud salvestada.",
+      "title": "Projekti andmed"
+    },
+    "validation": {
+      "confirmationTooLong": "Kinnitus võib olla kuni 253 märki pikk.",
+      "domainTooLong": "Domeen võib olla kuni 253 märki pikk.",
+      "invalidDomain": "Sisesta domeen, näiteks example.com."
+    },
+    "domainVerification": {
+      "title": "Domeeni kinnitamine",
+      "description": "Kinnita omandiõigus, et avada oma domeeni jaoks funktsioonid.",
+      "verifiedDns": "Kinnitatud DNS-i kaudu",
+      "verifiedSearch": "Kinnitatud Search Console’i kaudu",
+      "unverified": "Kinnitamata",
+      "recordHost": "TXT-kirje host",
+      "recordValue": "TXT-kirje väärtus",
+      "copy": "Kopeeri väärtus",
+      "startDns": "Kasuta DNS TXT-kirjet",
+      "startSearch": "Kasuta Search Console’i",
+      "check": "Kontrolli kohe",
+      "error": "Domeeni kinnituse olekut ei õnnestunud uuendada. Proovi uuesti.",
+      "copied": "Kopeeritud.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Lisage ülaltoodud TXT-kirje Cloudflare DNS-i, määrates puhverserveri olekuks Ainult DNS (TTL Auto), ja klõpsake Kontrolli kohe.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Ühendage selle domeeni jaoks kinnitatud Google Search Console'i vara ja klõpsake seejärel Kontrolli kohe.",
+      "searchConsoleConnect": "Ühenda Google Search Console",
+      "notFound": "Omandiõiguse tõendit ei leitud veel. Lisage kirje või ühendage Search Console ja proovige uuesti.",
+      "recordFullHost": "Täielik host"
+    }
+  }
+}

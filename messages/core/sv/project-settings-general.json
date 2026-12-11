@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "När du har bekräftat",
+      "cancel": "Avbryt",
+      "competitorHistory": "Tidigare konkurrentresultat gäller den gamla domänen; nya kontroller jämför mot den nya.",
+      "confirmationFirst": "Lämna bekräftelsen tom för att ange den första domänen",
+      "confirmationFirstError": "Lämna bekräftelsen tom för att ange projektets första domän.",
+      "confirmationMustMatch": "Bekräftelsen måste matcha {domain}.",
+      "confirmationWithDomain": "Skriv {domain} för att bekräfta",
+      "confirm": "Bekräfta domänbyte",
+      "confirming": "Bekräftar",
+      "description": "Ändrar vilken domän det här projektet spårar i nya kontroller.",
+      "error": "Domänen kunde inte ändras.",
+      "futureChecks": "Tidigare kontroller ändras inte. Nya kontroller matchar den nya domänen och dess underdomäner.",
+      "newDomain": "Ny domän",
+      "title": "Bekräfta en ny projektdomän",
+      "recommendNewProjectTitle": "Bäst för projekt utan data ännu",
+      "recommendNewProjectBody": "Om projektet redan har historik bör du skapa ett nytt projekt så att gammal och ny domän inte blandas.",
+      "createNewProject": "Skapa ett nytt projekt",
+      "learnMoreDocs": "Så påverkar domänbyte historiken"
+    },
+    "projectDetails": {
+      "changeDomain": "Ändra domän",
+      "copyProjectId": "Kopiera projekt-ID",
+      "description": "Namn, domän och ID för detta projekt.",
+      "domain": "Domän",
+      "domainHelp": "En kontroll räknar ett resultat som ditt när denna domän finns med i det. Ändringen kräver en bekräftelse.",
+      "name": "Projektnamn",
+      "nameRequired": "Ange ett projektnamn.",
+      "nameTooLong": "Projektnamn får vara högst 120 tecken.",
+      "projectId": "Projekt-ID",
+      "saveError": "Projektinformationen kunde inte sparas.",
+      "title": "Projektuppgifter"
+    },
+    "validation": {
+      "confirmationTooLong": "Bekräftelsen får vara högst 253 tecken.",
+      "domainTooLong": "Domäner får vara högst 253 tecken.",
+      "invalidDomain": "Ange en domän som example.com."
+    },
+    "domainVerification": {
+      "title": "Domänverifiering",
+      "description": "Verifiera ägarskapet för att låsa upp funktioner för din domän.",
+      "verifiedDns": "Verifierad via DNS",
+      "verifiedSearch": "Verifierad via Search Console",
+      "unverified": "Inte verifierad",
+      "recordHost": "Värd för TXT-post",
+      "recordValue": "Värde för TXT-post",
+      "copy": "Kopiera värde",
+      "startDns": "Använd DNS TXT",
+      "startSearch": "Använd Search Console",
+      "check": "Kontrollera nu",
+      "error": "Domänverifieringen kunde inte uppdateras. Försök igen.",
+      "copied": "Kopierat.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Lägg till TXT-posten ovan i Cloudflare DNS med proxystatus satt till Endast DNS (TTL Auto) och klicka sedan på Kontrollera nu.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Anslut en verifierad Google Search Console-egendom för den här domänen och klicka sedan på Kontrollera nu.",
+      "searchConsoleConnect": "Anslut Google Search Console",
+      "notFound": "Verifieringsbevis hittades inte ännu. Lägg till posten eller anslut Search Console och försök igen.",
+      "recordFullHost": "Fullständig värd"
+    }
+  }
+}

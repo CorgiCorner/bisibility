@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Salvesta",
+      "saved": "Salvestatud"
+    },
+    "mobileSectionLabel": "Seadete jaotis",
+    "navigationLabel": "Seadete jaotised",
+    "search": {
+      "empty": "Seadeid ei leitud. Proovi „ajavöönd“, „API-võti“ või „eelarve“.",
+      "label": "Otsi seadeid",
+      "placeholder": "Otsi seadeid...",
+      "results": "{count, plural, one {Leiti # seade} other {Leiti # seadet}}",
+      "resultsLabel": "Sobivad seaded",
+      "sections": {
+        "providerConnections": "Teenusepakkujad / Ühendused",
+        "providerUsage": "Teenusepakkujad / Kasutus"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-võtmed",
+          "keywords": "api võti token juurdepääs juurdepääsuandmed key"
+        },
+        "applicationPlan": {
+          "label": "Rakenduse pakett",
+          "keywords": "arveldus hind tellimus pilv isemajutus cloud"
+        },
+        "checkFrequency": {
+          "label": "Kontrollisagedus",
+          "keywords": "ajakava käsitsi päevane iganädalane igakuine cron automaatne"
+        },
+        "competitors": {
+          "label": "Konkurendid ja brändi aliased",
+          "keywords": "konkurents mainimised viited"
+        },
+        "defaultDevice": {
+          "label": "Vaikeseade",
+          "keywords": "mobiil lauaarvuti"
+        },
+        "defaultLocation": {
+          "label": "Vaikeasukoht",
+          "keywords": "riik linn turg piirkond keel"
+        },
+        "defaultSerpDepth": {
+          "label": "SERP-i vaikesügavus",
+          "keywords": "top 10 20 50 100 positsioonikontroll tulemused"
+        },
+        "deployWebhooks": {
+          "label": "Juurutuse webhookid",
+          "keywords": "lõpp-punkt saladus juurutus webhook deploy hook"
+        },
+        "domainMatching": {
+          "label": "Domeeni sobitamine",
+          "keywords": "alamdomeen täpne juur url ulatus"
+        },
+        "experimentalFeatures": {
+          "label": "Katselised funktsioonid",
+          "keywords": "moodulid eelvaade beeta alfa funktsioonid"
+        },
+        "members": {
+          "label": "Liikmed ja kutsed",
+          "keywords": "kasutajad kutse roll juurdepääs õigused"
+        },
+        "notificationChannels": {
+          "label": "Teavituskanalid",
+          "keywords": "e-post slack webhook märguanded kokkuvõte"
+        },
+        "projectManagement": {
+          "label": "Projekti haldus",
+          "keywords": "varukoopia eksport migratsioon isemajutus kustuta projekt audit ajalugu"
+        },
+        "projectName": {
+          "label": "Projekti nimi",
+          "keywords": "nimeta ümber projekt tööruum"
+        },
+        "providerBudgets": {
+          "label": "Teenusepakkujate eelarved ja kasutus",
+          "keywords": "jaotus kulutused kulu saldo kvoot krediidid otsingud limiit"
+        },
+        "providerConnections": {
+          "label": "Teenusepakkujate ühendused",
+          "keywords": "ühenda katkesta juurdepääsuandmed dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Ajakava ajavöönd",
+          "keywords": "ajavöönd kell utc"
+        },
+        "searchDataSync": {
+          "label": "Otsinguandmete sünkroonimine",
+          "keywords": "gsc säilitamine kuud import peata tempo"
+        },
+        "stopOnMatch": {
+          "label": "Peata kontrollid esimese vaste juures",
+          "keywords": "domeen esimene tulemus sügavus kulu"
+        },
+        "tagsAndSegments": {
+          "label": "Sildid",
+          "keywords": "korrasta lehed märksõnad sildid reeglid ühenda segmendid"
+        },
+        "conversions": {
+          "label": "Konversioonid",
+          "keywords": "konversioon eesmärk peamine allikas põhisündmused tulu"
+        },
+        "urlInspectionLimit": {
+          "label": "URL-i kontrolli limiit",
+          "keywords": "päevane kvoot indekseerimine google search console"
+        },
+        "websiteDomain": {
+          "label": "Veebilehe domeen",
+          "keywords": "veebileht url muuda domeeni"
+        },
+        "projectContext": {
+          "label": "Projekti kontekst",
+          "keywords": "ettevõte sihtrühm tooted eesmärgid agendid kontekst"
+        },
+        "businessLocations": {
+          "label": "Ettevõtte asukohad",
+          "keywords": "ettevõte filiaal asukoht cid place id kohalik subjekt"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Täpsem",
+      "billing": "Arveldus",
+      "usage": "Kasutus",
+      "competitors": "Konkurendid",
+      "dataSources": "Andmeallikad",
+      "conversions": "Konversioonid",
+      "developers": "Arendajad",
+      "experimental": "Katseline",
+      "general": "Üldine",
+      "tags": "Sildid",
+      "notifications": "Teavitused",
+      "team": "Meeskond",
+      "tracking": "Jälgimine",
+      "context": "Projekti kontekst",
+      "businessLocations": "Ettevõtte asukohad"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Mõõtmised",
+      "team": "Meeskond ja arveldus",
+      "administration": "Haldus"
+    }
+  }
+}

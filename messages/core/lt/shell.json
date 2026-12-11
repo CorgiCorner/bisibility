@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Veiksmai",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: pridėti raktinį žodį",
+        "exportKeywords": "Rank Tracker: eksportuoti raktinius žodžius",
+        "importCsv": "Rank Tracker: importuoti CSV",
+        "signOut": "Atsijungti",
+        "toggleTheme": "Perjungti temą",
+        "newProject": "New project"
+      },
+      "close": "uždaryti",
+      "closeAriaLabel": "Uždaryti komandų paletę",
+      "dialogAriaLabel": "Komandų paletė",
+      "groups": {
+        "keywords": "Raktiniai žodžiai",
+        "markets": "Rinkos",
+        "navigate": "Navigacija",
+        "onThisPage": "Šiame puslapyje",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Paskyra",
+        "downloadFile": "Atsisiųsti failą",
+        "goTo": "Eiti į",
+        "keyword": "Raktinis žodis",
+        "market": "Rinka",
+        "newKeyword": "Naujas raktinis žodis",
+        "theme": "Tema",
+        "uploadFile": "Įkelti failą",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} ({market})",
+      "navigation": {
+        "docs": "Dokumentacija ir savarankiškas talpinimas"
+      },
+      "noMatches": "Atitikmenų nerasta",
+      "open": "atidaryti",
+      "placeholder": "Ieškoti raktinių žodžių, rodinių ir veiksmų...",
+      "search": "Ieškoti",
+      "searchTooltip": "Ieškoti ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Sutraukti šoninę juostą",
+      "expandSidebar": "Išskleisti šoninę juostą",
+      "badges": {
+        "experimental": "Eksperimentinė",
+        "new": "nauja"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Sekite pozicijas ir analizuokite raktinius žodžius, svetaines, backlinkus bei svetainės būklę."
+        },
+        "ai": {
+          "label": "AI Visibility",
+          "tag": "AI",
+          "tooltip": "Sekite prekės ženklo matomumą AI atsakymuose."
+        },
+        "reports": {
+          "label": "Duomenys ir ataskaitos",
+          "tag": "DUOMENYS",
+          "tooltip": "Peržiūrėkite prijungtus paieškos duomenis ir įrašytas ataskaitas."
+        },
+        "project": {
+          "label": "Projektas",
+          "tag": "PROJEKTAS",
+          "tooltip": "Projekto konfigūracija ir bendros operacijos."
+        }
+      },
+      "items": {
+        "alerts": "Įspėjimai",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurentai",
+        "dashboard": "Skydelis",
+        "domainOverview": "Domain Overview",
+        "install": "Įdiegimas",
+        "integrations": "Tiekėjai",
+        "keywordResearch": "Raktinių žodžių analizė",
+        "markets": "Rinkos",
+        "rankTracker": "Rank Tracker",
+        "runs": "Vykdymai",
+        "schedules": "Grafikai",
+        "usage": "Naudojimas",
+        "pages": "Puslapiai",
+        "searchConsole": "Search Console",
+        "annotations": "Anotacijos",
+        "settings": "Nustatymai",
+        "aiVisibility": "Prekės ženklo matomumas",
+        "promptResearch": "Promptų analizė",
+        "promptExplorer": "Modelių bandymų erdvė",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekto kontekstas",
+        "agentReports": "Ataskaitos",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP bandymų erdvė"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai paieška",
+          "promptTracker": "promptų sekimas",
+          "promptResearch": "promptų analizė",
+          "brandVisibility": "prekės ženklo matomumas"
+        },
+        "modelPlayground": {
+          "promptPlayground": "promptų bandymų erdvė",
+          "compareModels": "palyginti modelius",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agentų ataskaitos"
+        }
+      },
+      "menu": "Meniu"
+    },
+    "notifications": {
+      "empty": "Pranešimų nėra",
+      "markAllRead": "Pažymėti visus kaip perskaitytus",
+      "markReadError": "Nepavyko pažymėti pranešimų kaip perskaitytų. Bandykite dar kartą.",
+      "title": "Pranešimai",
+      "incident": {
+        "title": "Tiekėjo duomenų peržiūra",
+        "resolved": "Tiekėjo duomenų peržiūra užbaigta.",
+        "noRepeat": "Šių patikrų automatiškai nekartojome.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# peržiūrimas rezultatas} few {# peržiūrimi rezultatai} many {# peržiūrimo rezultato} other {# peržiūrimų rezultatų}}",
+        "resultRecoveredCount": "{count, plural, one {# atkurtas rezultatas} few {# atkurti rezultatai} many {# atkurto rezultato} other {# atkurtų rezultatų}}",
+        "resultPartialCount": "{count, plural, one {# dalinis rezultatas} few {# daliniai rezultatai} many {# dalinio rezultato} other {# dalinių rezultatų}}",
+        "resultProviderErrorCount": "{count, plural, one {# tiekėjo klaida} few {# tiekėjo klaidos} many {# tiekėjo klaidos} other {# tiekėjo klaidų}}",
+        "resultMissingCount": "{count, plural, one {# trūkstamas rezultatas} few {# trūkstami rezultatai} many {# trūkstamo rezultato} other {# trūkstamų rezultatų}}",
+        "costMeasuredCount": "{count, plural, one {išmatuota kaina už # patikrą} few {išmatuota kaina už # patikras} many {išmatuota kaina už # patikros} other {išmatuota kaina už # patikrų}}",
+        "costUnknownCount": "{count, plural, one {nežinoma kaina už # patikrą} few {nežinoma kaina už # patikras} many {nežinoma kaina už # patikros} other {nežinoma kaina už # patikrų}}",
+        "costUnderReviewCount": "{count, plural, one {peržiūrima kaina už # patikrą} few {peržiūrima kaina už # patikras} many {peržiūrima kaina už # patikros} other {peržiūrima kaina už # patikrų}}",
+        "costConflictCount": "{count, plural, one {# patikros kainos neatitikimas} few {# patikrų kainos neatitikimas} many {# patikros kainos neatitikimas} other {# patikrų kainos neatitikimas}}"
+      },
+      "summary": {
+        "manualTitle": "Rankinės patikros suvestinė",
+        "scheduledTitle": "Suplanuotos patikros: {window} UTC",
+        "down": "{count, plural, one {# nukrito} few {# nukrito} many {# nukrito} other {# nukrito}}",
+        "up": "{count, plural, one {# pakilo} few {# pakilo} many {# pakilo} other {# pakilo}}",
+        "failed": "{count, plural, one {# nepavyko} few {# nepavyko} many {# nepavyko} other {# nepavyko}}",
+        "under_review": "{count, plural, one {# peržiūrima} few {# peržiūrima} many {# peržiūrima} other {# peržiūrima}}",
+        "unchanged": "{count, plural, one {# nepakito} few {# nepakito} many {# nepakito} other {# nepakito}}",
+        "new": "{count, plural, one {# naujas} few {# nauji} many {# naujo} other {# naujų}}",
+        "linkedIncidents": "{count, plural, one {# susijęs incidentas} few {# susiję incidentai} many {# susijusio incidento} other {# susijusių incidentų}}",
+        "clientScheduledTitle": "Suplanuotos patikros: {window} ({timeZone})",
+        "viewRuns": "Peržiūrėti vykdymus",
+        "viewIncident": "Peržiūrėti incidentą"
+      },
+      "openIncidents": "Aktyvūs incidentai",
+      "allNotifications": "Visi pranešimai",
+      "filterError": "Nepavyko įkelti aktyvių incidentų.",
+      "allTab": "Visi",
+      "incidentsTab": "Incidentai",
+      "accountBlock": {
+        "title": "{provider} ryšys pristabdytas",
+        "body": "Patikrinkite tiekėjo paskyrą skiltyje „Tiekėjai“. Dabartinis grafikas įrašytas.",
+        "resolvedTitle": "{provider} paskyra patvirtinta",
+        "resolvedBody": "Būsimoms patikroms bus galima naudoti šį ryšį, jei netaikomi kiti apskaitos apribojimai. Praleistos patikros automatiškai nekartojamos.",
+        "billing": "Patikrinkite tiekėjo paskyros mokėjimą arba turimą limitą skiltyje „Tiekėjai“.",
+        "credentials": "Paprašykite projekto savininko atnaujinti tiekėjo prisijungimo duomenis skiltyje „Tiekėjai“.",
+        "restricted": "Patikrinkite tiekėjo paskyros teises skiltyje „Tiekėjai“."
+      }
+    },
+    "operations": {
+      "actionError": "Nepavyko atnaujinti šios operacijos. Atnaujinkite puslapį ir bandykite dar kartą.",
+      "activity": "Veikla",
+      "closeActivity": "Uždaryti veiklą",
+      "gsc": {
+        "states": {
+          "completed": "Baigta",
+          "delayed": "Vėluoja",
+          "failed": "Nepavyko",
+          "importing": "Importuojama",
+          "paused": "Pristabdyta",
+          "queued": "Eilėje",
+          "reconnectRequired": "Reikia prijungti iš naujo",
+          "statusUnavailable": "Būsena nepasiekiama",
+          "waitingForData": "Laukiama duomenų",
+          "waitingForGoogle": "Laukiama Google atsakymo"
+        },
+        "title": "Search Console importas"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Šį mėnesį (UTC) užfiksuotos tiekėjo išlaidos: {spent}. Mėnesio projekto biudžeto limitas: {cap}. Peržiūrėkite naudojimo duomenis, kad matytumėte dabartinius limitus ir neužbaigtus apskaitos įrašus.",
+          "budgetWithoutAmounts": "Reikia peržiūrėti naudojimo duomenis. Prieš bandydami dar kartą patikrinkite biudžetą ir neužbaigtus apskaitos įrašus.",
+          "keywordArchived": "Šis raktinis žodis buvo suarchyvuotas prieš prasidedant patikrai, todėl ji sustabdyta dar nepatyrus išlaidų.",
+          "marketInactive": "Šio raktinio žodžio rinka pristabdyta, todėl patikra sustabdyta dar nepatyrus išlaidų.",
+          "noProvider": "Norėdami pradėti šį vykdymą, peržiūrėkite pasirinktą duomenų šaltinį skiltyje „Tiekėjai“.",
+          "providerUnavailable": "Tiekėjas šiuo metu nepasiekiamas. Vykdymas prasidės automatiškai, kai ryšys bus atkurtas.",
+          "waiting": "Šis vykdymas laukia pradžios. Jis tęsis automatiškai, kai tik bus įmanoma.",
+          "workerCloud": "Foninis procesas šiuo metu nepasiekiamas. Vykdymas prasidės automatiškai, kai ryšys bus atkurtas.",
+          "workerSelfHost": "Foninis procesas neveikia. Paleiskite jį iš naujo ir vykdymas prasidės automatiškai."
+        },
+        "keywordCount": "{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "visi sekami raktiniai žodžiai",
+          "filter": "filtras",
+          "legacy_schedule": "grafikas",
+          "rerun": "pakartotinio vykdymo pasirinkimas",
+          "retry_failed": "objektai, kurių patikros nepavyko",
+          "scheduled_due": "suplanuoti grafiko elementai",
+          "selected": "pasirinkti raktiniai žodžiai",
+          "single": "vienas raktinis žodis"
+        },
+        "targetUnit": "{count, plural, one {objektas} few {objektai} many {objekto} other {objektų}}",
+        "titles": {
+          "api": "API vykdymas",
+          "manual": "Rankinis vykdymas",
+          "retry": "Pakartotinis vykdymas",
+          "scheduled": "Suplanuotas vykdymas"
+        }
+      },
+      "emptyDescription": "Šiuo metu nevyksta jokia pozicijų patikra ar importas. Baigtos pozicijų patikros išsaugomos skiltyje „Vykdymai“, o importai - „Search Console“.",
+      "emptyTitle": "Nieko nevykdoma",
+      "pillAria": "{count, plural, =0 {Operacijų nėra} one {# operacija ({state}), atidaryti veiklą} few {# operacijos ({state}), atidaryti veiklą} many {# operacijos ({state}), atidaryti veiklą} other {# operacijų ({state}), atidaryti veiklą}}",
+      "pillTitle": "{count, plural, =0 {Operacijų nėra} one {# operacija ({state})} few {# operacijos ({state})} many {# operacijos ({state})} other {# operacijų ({state})}}",
+      "runs": "Vykdymai",
+      "stale": "Tiesioginiai atnaujinimai nepasiekiami. Rodomos paskutinės žinomos operacijos.",
+      "states": {
+        "blocked": "užblokuota",
+        "failed": "nepavyko",
+        "running": "vykdoma",
+        "waiting": "laukiama"
+      },
+      "viewAll": "Peržiūrėti visus vykdymus",
+      "recent": {
+        "title": "Naujausi vykdymai",
+        "pill": "naujausi",
+        "dismiss": "Uždaryti",
+        "counts": "{completed, plural, one {# baigta} few {# baigta} many {# baigta} other {# baigta}} · {up, plural, one {# pakilo} few {# pakilo} many {# pakilo} other {# pakilo}} · {down, plural, one {# nukrito} few {# nukrito} many {# nukrito} other {# nukrito}} · {failed, plural, one {# nepavyko} few {# nepavyko} many {# nepavyko} other {# nepavyko}}",
+        "underReview": "Peržiūrima: {count, number}",
+        "incident": "Peržiūrėti incidentą",
+        "outcomes": {
+          "succeeded": "Baigta",
+          "partial": "Baigta iš dalies",
+          "failed": "Nepavyko",
+          "deferred": "Atidėta",
+          "unconfirmed": "Nepatvirtinta"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Bandomasis",
+      "trialDaysShort": "{days, plural, one {Bandomasis laikotarpis · # diena} few {Bandomasis laikotarpis · # dienos} many {Bandomasis laikotarpis · # dienos} other {Bandomasis laikotarpis · # dienų}}",
+      "trialDays": "{days, plural, one {Bandomasis laikotarpis · liko # diena} few {Bandomasis laikotarpis · liko # dienos} many {Bandomasis laikotarpis · liko # dienos} other {Bandomasis laikotarpis · liko # dienų}}",
+      "free": "Free",
+      "freeTitle": "Planas Free. Jūsų nustatymai išsaugoti, tačiau patikros nevykdomos. Norėdami jas vykdyti, aktyvuokite mokamą planą."
+    },
+    "userMenu": {
+      "accountMenu": "Paskyros meniu",
+      "accountSettings": "Paskyros nustatymai",
+      "discord": "Discord",
+      "docs": "Dokumentacija ir savarankiškas talpinimas",
+      "feedback": "Siųsti atsiliepimą",
+      "homepage": "Pradinis puslapis",
+      "github": "GitHub",
+      "roleInProject": "{role} projekte „{project}“",
+      "roles": {
+        "admin": "Administratorius",
+        "auditor": "Auditorius",
+        "member": "Narys",
+        "owner": "Savininkas",
+        "viewer": "Stebėtojas"
+      },
+      "signOut": "Atsijungti",
+      "signOutError": "Nepavyko atsijungti. Bandykite dar kartą.",
+      "fallbackName": "Jūsų paskyra",
+      "opensInNewTab": "{label} (atsidaro naujame skirtuke)",
+      "activity": "Veikla ir ženkleliai"
+    },
+    "market": {
+      "add": "Pridėti rinką",
+      "all": "Visos aktyvios rinkos",
+      "count": "{count, plural, =0 {tuščia} one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "dialog": "Perjungti rinką",
+      "empty": "Pridėkite pirmąją rinką, kad pasirinktumėte, kur ir kokia kalba sekti raktinius žodžius.",
+      "find": "Ieškoti rinkos",
+      "findPlaceholder": "Ieškoti rinkos...",
+      "list": "Rinkos",
+      "noMatches": "Atitinkančių rinkų nerasta.",
+      "noMarkets": "Rinkų nėra",
+      "paused": "Pristabdyta"
+    },
+    "header": {
+      "toolbar": "Antraštės valdikliai",
+      "changeContext": "Keisti kontekstą",
+      "copyRunId": "Kopijuoti vykdymo ID",
+      "gettingStartedProgress": "Pirmieji žingsniai: atlikta {settled} iš {total, plural, one {# žingsnio} few {# žingsnių} many {# žingsnio} other {# žingsnių}}",
+      "noMarkets": "Rinkų nėra",
+      "subtitles": {
+        "account": "Tvarkykite savo bisibility paskyrą atskirai nuo projekto nustatymų.",
+        "alerts": "Gaukite pranešimus, kai keičiasi pozicijos.",
+        "audit": "Peržiūrėkite projekto pakeitimus ir saugumo įvykius.",
+        "backlinks": "Sužinokite, kas teikia nuorodas į svetainę, kas pasikeitė ir kokia bus kaina prieš kiekvieną vykdymą.",
+        "competitors": "Palyginkite konkurentus pagal sekamus raktinius žodžius.",
+        "docs": "Įdiekite, sukonfigūruokite ir savarankiškai talpinkite bisibility.",
+        "domainOverview": "Analizuokite numatomą bet kurio domeno organinį matomumą.",
+        "gettingStartedComplete": "Atlikta. Tolesni veiksmai yra neprivalomi.",
+        "gettingStartedIncomplete": "Keturi žingsniai iki pirmųjų pozicijų.",
+        "integrations": "Prijunkite duomenų tiekėjus ir analitikos šaltinius.",
+        "install": "Leiskite savo AI agentui, redaktoriui ar scenarijams naudoti tuos pačius duomenis, kuriuos matote čia.",
+        "importFromAnotherInstance": "Perkelkite duomenis į šį projektą naudodami vienkartinį perkėlimo raktą.",
+        "instanceAdministration": "Augimo, naudojimo ir paskyrų administravimas.",
+        "instanceAdministrationAudit": "Egzemplioriaus administratoriaus veikla ir rezultatai.",
+        "instanceAdministrationOverview": "Foninio proceso būklė ir operatoriaus diagnostika.",
+        "keywordResearch": "Raskite frazes, kurias verta sekti, matydami kainą prieš kiekvieną užklausą.",
+        "markets": "Tvarkykite vietas, numatytuosius raktinių žodžių nustatymus ir rinkos gyvavimo ciklą.",
+        "preferences": "Tema ir asmeniniai numatytieji nustatymai.",
+        "runs": "Šio projekto pozicijų patikros, Prompt Tracker vykdymai ir Search Console importai.",
+        "pages": "Žinomi projekto URL, po vieną kiekvienoje eilutėje.",
+        "searchConsole": "Ką pranešė Google, ką nuslėpė ir ką išsaugote jūs.",
+        "security": "Slaptažodis, sesijos ir paskyros apsauga.",
+        "timeline": "Jūsų pastabos, taip pat Google atnaujinimai, diegimai, turinio ir svetainės schemos pokyčiai.",
+        "annotations": "Jūsų pastabos, taip pat Google atnaujinimai, diegimai, turinio ir svetainės schemos pokyčiai.",
+        "aiVisibility": "Prekės ženklo paminėjimai ir citavimai iš turimų tiekėjų stebėjimų.",
+        "promptResearch": "Raskite duomenų rinkinio klausimus, kuriuos žmonės užduoda AI apie jūsų rinką, ir atsakymuose cituojamas svetaines.",
+        "promptExplorer": "Vienas klausimas, keli modeliai. Palyginkite, ką jie pamini ir kuriuos puslapius cituoja.",
+        "siteAudit": "Nuskaitykite projekto svetainę ir peržiūrėkite problemas pagal URL.",
+        "projectContext": "Verslas, auditorija, produktai ir tikslai jūsų agentams.",
+        "agentReports": "Įrašytos analizės, bendrinamos su šio projekto nariais.",
+        "aiTracking": "Stebėkite AI atsakymų, prekės ženklo paminėjimų ir cituojamų šaltinių pokyčius."
+      },
+      "titles": {
+        "account": "Paskyros nustatymai",
+        "alerts": "Įspėjimai",
+        "audit": "Audito žurnalas",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurentai",
+        "dashboard": "Skydelis",
+        "docs": "Dokumentacija",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Pirmieji žingsniai",
+        "integrations": "Tiekėjai",
+        "install": "Įdiegimas",
+        "importFromAnotherInstance": "Importuoti iš kito egzemplioriaus",
+        "instanceAdministration": "Egzemplioriaus administravimas",
+        "keywordDetails": "Išsami raktinio žodžio informacija",
+        "keywordResearch": "Raktinių žodžių analizė",
+        "markets": "Rinkos",
+        "overview": "Apžvalga",
+        "preferences": "Nuostatos",
+        "rankTracker": "Rank Tracker",
+        "run": "Vykdymas",
+        "runs": "Vykdymai",
+        "schedules": "Grafikai",
+        "usage": "Naudojimas",
+        "pages": "Puslapiai",
+        "searchConsole": "Search Console",
+        "security": "Saugumas",
+        "settings": "Nustatymai",
+        "timeline": "Anotacijos",
+        "annotations": "Anotacijos",
+        "aiVisibility": "Prekės ženklo matomumas",
+        "promptResearch": "Promptų analizė",
+        "promptExplorer": "Modelių bandymų erdvė",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekto kontekstas",
+        "agentReports": "Ataskaitos",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP bandymų erdvė"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Egzemplioriaus administravimas",
+        "manualMode": "Egzemplioriaus administravimas · Rankinis režimas",
+        "schemaDrift": "Egzemplioriaus administravimas · Schemos neatitikimas",
+        "workerDifferentQueues": "Diegimo administravimas · Foninis procesas kitose eilėse",
+        "workerDown": "Diegimo administravimas · Foninis procesas neveikia",
+        "workerStatusUnknown": "Diegimo administravimas · Foninio proceso būsena nežinoma"
+      },
+      "privacyChoices": "Privatumo nuostatos"
+    },
+    "workspace": {
+      "create": "Sukurti projektą",
+      "createDescription": "Bendradarbiaukite su kitais naujame projekte",
+      "empty": "Čia rodomi jūsų sukurti projektai ir projektai, prie kurių prisijungėte, kad galėtumėte greitai keisti kontekstą.",
+      "find": "Ieškoti projekto",
+      "findPlaceholder": "Ieškoti projekto...",
+      "newProject": "Naujas projektas",
+      "noData": "Eilėje: {count, number} - duomenų nėra",
+      "project": "Projektas",
+      "projects": "Projektai",
+      "sample": "Pavyzdys",
+      "switch": "Perjungti projektą",
+      "keywordCount": "{count, plural, =0 {# raktinių žodžių} one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "defaultProject": {
+        "error": "Nepavyko atnaujinti numatytojo projekto. Bandykite dar kartą.",
+        "isDefault": "Numatytasis projektas",
+        "isDefaultDescription": "Pasirinkite, kad šis projektas nebebūtų atidaromas pirmasis.",
+        "label": "Numatytasis projektas: {name}",
+        "makeDefault": "Nustatyti kaip numatytąjį projektą",
+        "makeDefaultDescription": "Atidaromas pirmasis prisijungus."
+      },
+      "limitReached": "Pasiektas {limit, plural, one {# projekto} few {# projektų} many {# projekto} other {# projektų}} limitas",
+      "limitHelp": "Jūsų paskyrai gali priklausyti iki {limit, plural, one {# projekto} few {# projektų} many {# projekto} other {# projektų}}. Spustelėkite, kad susisiektumėte su palaikymu ir padidintumėte limitą, arba ištrinkite nebereikalingą projektą.",
+      "limitSupportMessage": "Sveiki, norėčiau padidinti savo projektų limitą. Mano paskyrai gali priklausyti iki {limit, plural, one {# projekto} few {# projektų} many {# projekto} other {# projektų}}.",
+      "allProjects": "Visi projektai"
+    },
+    "writeMode": {
+      "migrationSettings": "Perkėlimo nustatymai",
+      "reasons": {
+        "migrated": "Projektas perkeltas ir išjungtas",
+        "migrationHold": "Tik skaitymo režimas perkėlimo sulaikymo metu"
+      },
+      "migrated": {
+        "detail": "Šis projektas perkeltas į kitą bisibility egzempliorių. Įrašymas ir pozicijų patikros lieka išjungti, kol jo vėl neaktyvuosite nustatymuose.",
+        "title": "Projektas perkeltas - šiame egzemplioriuje išjungtas."
+      },
+      "migrationHold": {
+        "detail": "Skaitymas vis dar veikia. Įrašymas, importai, tiekėjų keitimai ir pozicijų patikrų paleidimas yra pristabdyti. Norėdami atnaujinti įrašymą, atšaukite perkėlimą nustatymuose. Skiltyje „Išplėstiniai“ rodoma, kada pristabdymas gali būti automatiškai panaikintas; kas valandą veikiantis procesas jį netrukus panaikina.",
+        "title": "Projektas veikia tik skaitymo režimu - vyksta perkėlimas."
+      }
+    },
+    "demo": {
+      "createAccount": "Susikurti paskyrą",
+      "editableOwner": {
+        "message": "Čia atlikti pakeitimai matomi demonstracinės versijos lankytojams.",
+        "title": "Demonstracinė darbo sritis."
+      },
+      "editableViewer": {
+        "message": "Peržiūrėkite įrašytus duomenis tik skaitymo režimu. Pakeitimai ir naujos patikros išjungti."
+      },
+      "legacy": {
+        "message": "Peržiūrėkite įrašytas pozicijas. Pakeitimų atlikti ir naujų patikrų vykdyti negalima."
+      },
+      "readOnlyTitle": "Demonstracinė versija tik skaitymo režimu.",
+      "snapshot": "Momentinė kopija: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Atsisakyti",
+      "duration": "Paprastai trunka mažiau nei minutę",
+      "errors": {
+        "keywordLimit": "Į šį paketą galima įtraukti iki {limit, plural, one {# raktinio žodžio} few {# raktinių žodžių} many {# raktinio žodžio} other {# raktinių žodžių}}.",
+        "rankCheckLimit": "Į šį paketą galima įtraukti iki {limit, plural, one {# pozicijų patikros} few {# pozicijų patikrų} many {# pozicijų patikros} other {# pozicijų patikrų}} vienam raktiniam žodžiui.",
+        "unsupportedHistory": "Šiame pakete yra istorijos duomenų, kurių negalima eksportuoti."
+      },
+      "exportError": "Nepavyko eksportuoti egzemplioriaus importo paketo.",
+      "exporting": "Eksportuojama...",
+      "exportPackage": "Eksportuoti paketą",
+      "included": "Įtraukta",
+      "lastExport": {
+        "days": "Paskutinis eksportas prieš {count, number} d.",
+        "hours": "Paskutinis eksportas prieš {count, number} val.",
+        "justNow": "Paskutinis eksportas ką tik",
+        "minutes": "Paskutinis eksportas prieš {count, number} min.",
+        "never": "Niekada neeksportuota",
+        "yesterday": "Paskutinis eksportas vakar"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Ribos, objektai ir siuntimo kanalai",
+          "label": "Įspėjimų taisyklės"
+        },
+        "competitors": {
+          "description": "Sekami domenai ir jų etiketės",
+          "label": "Konkurentai"
+        },
+        "keywords": {
+          "description": "Pavadinimai, žymos ir tiksliniai URL",
+          "label": "Raktiniai žodžiai ir žymos"
+        },
+        "notification_preferences": {
+          "description": "Projekto pranešimų nuostatos",
+          "label": "Pranešimų nuostatos"
+        },
+        "projects": {
+          "description": "Pavadinimas, domenas ir importo metaduomenys",
+          "label": "Projekto informacija"
+        },
+        "rank_checks": {
+          "description": "Kiekviena išsaugota pozicija ir reitinguojamas URL",
+          "label": "Pozicijų istorija"
+        },
+        "saved_views": {
+          "description": "Pavadinimai ir projekto filtrų konfigūracijos",
+          "label": "Įrašyti rodiniai"
+        }
+      },
+      "subtitle": "Visa projekto „{projectName}“ kopija, kurią galite atkurti savarankiško talpinimo aplinkoje",
+      "success": "Paketas eksportuotas ir atsisiųstas.",
+      "title": "Eksportuoti projekto duomenis"
+    },
+    "announcements": {
+      "learnMore": "Sužinoti daugiau"
+    },
+    "realtime": {
+      "live": "Tiesiogiai",
+      "reconnecting": "Jungiamasi iš naujo",
+      "connecting": "Jungiamasi"
+    },
+    "activation": {
+      "action": "Aktyvuoti planą"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Įšaldytas"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projekto veiksmai",
+        "runCheck": "Paleisti patikrinimą…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Šis projektas yra įšaldytas. <verify>Patvirtinkite savo svetainės nuosavybę</verify>, kad jį suaktyvintumėte.",
+      "quickCheck": {
+        "title": "Paleisti patikrinimą",
+        "description": "Pasirinkite, ką norite patikrinti šiame projekte.",
+        "rankCheckTitle": "Pozicijų tikrinimas",
+        "rankCheckDescription": "{count, plural, one {Patikrinkite # stebimą raktažodį ir peržiūrėkite kainą prieš pradedant.} few {Patikrinkite # stebimus raktažodžius ir peržiūrėkite kainą prieš pradedant.} many {Patikrinkite # stebimų raktažodžių ir peržiūrėkite kainą prieš pradedant.} other {Patikrinkite visus # stebimų raktažodžių ir peržiūrėkite kainą prieš pradedant.}}",
+        "rankCheckEmpty": "Dar nėra stebimų raktažodžių. Atidarykite Rank Tracker ir pridėkite.",
+        "siteAuditTitle": "Svetainės auditas",
+        "siteAuditDescription": "Nuskaitykite puslapius dėl techninės būklės ir SEO klaidų.",
+        "domainOverviewTitle": "Domeno apžvalga",
+        "domainOverviewDescription": "Peržiūrėkite organinį srautą, raktažodžius ir domeno istoriją.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Patikrinkite Domain Rating, nuorodų domenus ir nuorodų profilį.",
+        "allKeywordsTitle": "Tikrinti visus raktažodžius ({count})",
+        "sampleProjectNotice": "Pavyzdiniai projektai nevykdo tikrų patikrinimų. Pasirinkite arba sukurkite savo projektą tikriems patikrinimams atlikti.",
+        "paymentUnavailableError": "Kainodara šio projekto tiekėjo ryšiui šiuo metu nepasiekiama. Patikrinkite Tiekėjus arba bandykite dar kartą.",
+        "activationRequiredError": "Prieš vykdydami tikrus patikrinimus, patvirtinkite savo domeną arba suaktyvinkite planą.",
+        "subscriptionRequiredError": "Šiam patikrinimui reikalingas mokamas planas.",
+        "contextLoadError": "Nepavyko įkelti paleidimo nustatymų. Bandykite dar kartą."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

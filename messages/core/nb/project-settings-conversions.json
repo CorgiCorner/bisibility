@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverteringer defineres én gang for dette prosjektet. Hver tilkoblet analysekilde beholder sine egne daglige tall, og primærkilden er standardvisningen.",
+    "sources": {
+      "title": "Kilder",
+      "description": "Velg primærkilden for standardvisningen. Hvis du endrer den, beholdes dataene fra alle kilder, og det legges til et notat i diagrammet.",
+      "connected": "Tilkoblet",
+      "notConnected": "Ikke tilkoblet",
+      "connect": "Koble til",
+      "primary": "Primær",
+      "primaryFor": "Primærkilde: {source}",
+      "last28": "{count} de siste 28 dagene",
+      "lastDay": "Siste dag med data: {date}",
+      "noData": "Ingen konverteringsdata ennå",
+      "ga4Together": "GA4 rapporterer alle viktige hendelser samlet.",
+      "plausibleOrganic": "Målkonverteringer fra organisk søk, ett daglig tall per landingsside.",
+      "syncNow": "Synkroniser nå",
+      "syncing": "Synkroniserer…",
+      "syncError": "Kilden kunne ikke synkroniseres.",
+      "syncActivation": "Synkronisering av denne kilden krever en betalt plan. Aktiver en betalt plan for å synkronisere den. Data som allerede er importert, forblir tilgjengelige.",
+      "confirmTitle": "Vil du endre den primære konverteringskilden?",
+      "confirmBody": "Diagrammene bruker {source} som standardvisning. Eksisterende data beholdes, og det legges til et notat slik at et hopp har en forklaring.",
+      "confirmAction": "Endre primærkilde",
+      "cancel": "Avbryt",
+      "error": "Primærkilden kunne ikke lagres."
+    },
+    "comparison": {
+      "title": "Alle kilder side om side",
+      "description": "Aktiverte konverteringer de siste 28 dagene, én kolonne per tilkoblet kilde.",
+      "goal": "Konvertering",
+      "primary": "Primær",
+      "notReported": "Ikke rapportert",
+      "empty": "Ingen aktiverte konverteringer de siste 28 dagene.",
+      "tableLabel": "Konverteringer per kilde"
+    },
+    "goals": {
+      "title": "Konverteringer",
+      "description": "Gi en konvertering nytt navn i dette prosjektet, eller slutt å telle den med. Navnet i verktøyet forblir slik kilden rapporterer det.",
+      "emptyTitle": "Ingen konverteringer ennå",
+      "emptyDescription": "Når en tilkoblet kilde rapporterer en konvertering, vises den her.",
+      "sourceName": "Navn i verktøyet",
+      "displayNameLabel": "Visningsnavn for {name}",
+      "enabled": "Aktivert",
+      "countsRevenue": "Teller inntekt",
+      "last28": "Siste 28 dager",
+      "error": "Konverteringen kunne ikke lagres."
+    }
+  }
+}

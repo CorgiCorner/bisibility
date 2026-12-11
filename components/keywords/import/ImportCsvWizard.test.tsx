@@ -358,19 +358,15 @@ describe("ImportCsvWizard", () => {
     expect(screen.getByText("Step 2")).toBeInTheDocument();
   });
 
-  it("renders actionable guidance for unsupported CSV delimiters", async () => {
+  it("parses semicolon-delimited CSVs cleanly and advances to mapping", async () => {
     renderWizard();
     await reachUpload();
 
     fireEvent.click(screen.getByRole("button", { name: "Paste semicolon CSV" }));
-
-    expect(
-      await screen.findByText(
-        "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.",
-      ),
-    ).toBeInTheDocument();
     fireEvent.click(await continueButton());
-    expect(screen.getByText("Step 2")).toBeInTheDocument();
+
+    expect(await screen.findByText("Step 3")).toBeInTheDocument();
+    expect(screen.getByText("Map 1")).toBeInTheDocument();
   });
 
   it("blocks CSV files that fail byte-aware UTF-8 decoding", async () => {

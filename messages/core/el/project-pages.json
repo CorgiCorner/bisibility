@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Ετικέτα στα επιλεγμένα",
+      "choose": "Ετικέτα",
+      "check": "Έλεγχος Core Web Vitals",
+      "clear": "Καθαρισμός",
+      "remove": "Αφαίρεση ετικέτας",
+      "selected": "{count, plural, one {# επιλεγμένο} other {# επιλεγμένα}}"
+    },
+    "byTag": {
+      "addToPages": "Προσθήκη στις σελίδες",
+      "cancel": "Ακύρωση",
+      "columns": {
+        "actions": "Ενέργειες",
+        "existing": "Υπάρχουσες",
+        "keywords": "Λέξεις-κλειδιά",
+        "new": "Νέες",
+        "removed": "Αφαιρεμένες",
+        "pages": "Σελίδες",
+        "rule": "Κανόνας",
+        "tag": "Ετικέτα",
+        "type": "Τύπος"
+      },
+      "edit": "Επεξεργασία κανόνα",
+      "empty": "Δεν υπάρχουν ακόμη ετικέτες σε σελίδες.",
+      "hide": "Απόκρυψη",
+      "keywordOnly": "{count, plural, one {# ακόμη ετικέτα βρίσκεται μόνο σε λέξεις-κλειδιά: {names}} other {# ακόμη ετικέτες βρίσκονται μόνο σε λέξεις-κλειδιά: {names}}}",
+      "kind": {
+        "manual": "Χειροκίνητα",
+        "path_pattern": "Μοτίβο διαδρομής",
+        "sitemap": "Sitemap",
+        "url_list": "Λίστα URL"
+      },
+      "lead": "Ένα σύνολο ετικετών για όλο το έργο: η ίδια ετικέτα μπορεί να βρίσκεται σε σελίδες και σε λέξεις-κλειδιά.",
+      "manage": "Διαχείριση ετικετών στις «Ρυθμίσεις»",
+      "remove": "Αφαίρεση από τις σελίδες",
+      "removeBody": "Η ετικέτα παραμένει στις λέξεις-κλειδιά. Οι συσχετίσεις με τις σελίδες και ο κανόνας σελίδας αφαιρούνται.",
+      "removeConfirm": "Αφαίρεση από τις σελίδες",
+      "removeTitle": "Αφαίρεση {name} από τις σελίδες",
+      "ruleHand": "προστέθηκε χειροκίνητα",
+      "ruleUrls": "{count, plural, one {# URL} other {# URLs}}",
+      "show": "Εμφάνιση",
+      "tableLabel": "Ετικέτες σε σελίδες"
+    },
+    "columns": {
+      "aiCitations": "Παραπομπές AI",
+      "clicks": "Κλικ",
+      "conversions": "Μετατρ.",
+      "conversionsConnect": "Σύνδεση analytics",
+      "conversionsEmpty": "Καμία μετατροπή για αυτή τη σελίδα σε αυτή την περίοδο.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Εμφ.",
+      "index": "Ευρετηρίαση",
+      "keywords": "Λέξεις-κλειδιά",
+      "openUrl": "Άνοιγμα {path}",
+      "page": "Σελίδα",
+      "position": "Θέση",
+      "sessions": "Συνεδρίες",
+      "sitemap": "Sitemap",
+      "status": "Κατάσταση",
+      "tags": "Ετικέτες",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Προσθήκη σημείωσης",
+      "annotationLabel": "Στιγμή αλλαγής",
+      "annotationOption": "Σημείωση · {date} · {title}",
+      "caveat": "Δείχνει μια τάση, όχι απόδειξη. Άλλα γεγονότα, όπως ενημερώσεις της Google, επηρεάζουν και τις δύο ομάδες. Δες τους δείκτες G.",
+      "changed": "Με αλλαγή",
+      "chartLabel": "Δεικτοδοτημένη μεταβολή",
+      "chooseAnnotation": "Επιλογή σημείωσης",
+      "dayOf": "Ημέρα {day, number} από 28. Ποσοστιαία μεταβολή για {metric} σε σύγκριση με {day, plural, one {την ημέρα} other {τις # ημέρες}} πριν από την αλλαγή.",
+      "differenceLabel": "Διαφορά",
+      "emptyAnnotations": "Δεν υπάρχουν ακόμη σημειώσεις.",
+      "emptyAnnotationsAction": "Προσθήκη σημείωσης",
+      "emptyOverlap": "Αυτές οι ετικέτες καλύπτουν τις ίδιες σελίδες, οπότε δεν υπάρχει ομάδα χωρίς αλλαγή.",
+      "emptyTags": "Δεν υπάρχουν ακόμη ετικέτες σελίδων.",
+      "emptyTagsAction": "Προσθήκη ετικετών σε σελίδες",
+      "finished": "Ολοκληρώθηκε",
+      "forecastLabel": "Αναμενόμενο μέχρι τώρα",
+      "forecastUnavailable": "Η πρόβλεψη δεν είναι διαθέσιμη σε αυτή την έκδοση",
+      "groupDetail": "{count, plural, one {# σελίδα} other {# σελίδες}}, {metric} σε σύγκριση με πριν",
+      "madeToday": "Η αλλαγή έγινε σήμερα. Τα αποτελέσματα ξεκινούν αύριο.",
+      "metric": {
+        "clicks": "Κλικ",
+        "impressions": "Εμφανίσεις",
+        "sessions": "Συνεδρίες"
+      },
+      "metricLabel": "Μετρική",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Παρακολούθηση",
+      "notEnough": "Ανεπαρκή στοιχεία",
+      "notEnoughClicks": "Ανεπαρκή στοιχεία για κλικ, δοκίμασε εμφανίσεις",
+      "overlap": "{count, plural, one {# σελίδα ανήκει και στις δύο ετικέτες και εξαιρείται από τις δύο ομάδες.} other {# σελίδες ανήκουν και στις δύο ετικέτες και εξαιρούνται από τις δύο ομάδες.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} μον. σε σύγκριση με τις σελίδες χωρίς αλλαγή} negative {{points, number} μον. σε σύγκριση με τις σελίδες χωρίς αλλαγή} other {0 μον. σε σύγκριση με τις σελίδες χωρίς αλλαγή}}",
+      "seriesChanged": "Σελίδες με αλλαγή",
+      "seriesUnchanged": "Σελίδες χωρίς αλλαγή",
+      "source": {
+        "analytics": "κύρια analytics",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Ετικέτα: {name} · {pages, plural, one {# σελίδα} other {# σελίδες}}",
+      "unchanged": "Χωρίς αλλαγή",
+      "unconnected": "Σύνδεσε {source} για να χρησιμοποιήσεις αυτή τη μετρική",
+      "waiting": "Σε αναμονή"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {Ελέγχθηκε # σελίδα.} other {Ελέγχθηκαν # σελίδες.}}",
+      "error": {
+        "invalid_key": "Το κλειδί API του PageSpeed Insights απορρίφθηκε.",
+        "no_sample": "Επίλεξε σελίδες που ανήκουν σε αυτό το έργο.",
+        "not_connected": "Σύνδεσε το PageSpeed Insights πριν από τον έλεγχο.",
+        "quota": "Το όριο χρήσης του PageSpeed Insights εξαντλήθηκε. Δοκίμασε ξανά αργότερα."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Χρειάζεται βελτίωση",
+      "none": "-",
+      "pass": "Καλή",
+      "poor": "Κακή",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Δεδομένα πεδίου από πραγματικούς χρήστες",
+        "lab": "Εκτίμηση εργαστηρίου",
+        "origin": "Δεδομένα πεδίου σε επίπεδο origin"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Οι σελίδες που προστίθενται αργότερα μπαίνουν αυτόματα",
+      "cancel": "Ακύρωση",
+      "errors": {
+        "exclude_invalid": "Καταχώρισε ένα μοτίβο εξαίρεσης που ξεκινάει με /.",
+        "invalid_url": "Καταχώρισε μια διαδρομή ή URL αυτού του ιστότοπου.",
+        "must_start_with_slash": "Ένα μοτίβο πρέπει να ξεκινάει με /.",
+        "required": "Καταχώρισε ένα μοτίβο.",
+        "sitemap_required": "Επίλεξε ένα sitemap.",
+        "tag_required": "Καταχώρισε ένα όνομα ετικέτας.",
+        "too_long": "Αυτό το μοτίβο είναι υπερβολικά μεγάλο.",
+        "too_many_urls": "Ένας κανόνας μπορεί να περιλάβει το πολύ 2.000 URL.",
+        "too_many_wildcards": "Ένα μοτίβο μπορεί να χρησιμοποιήσει το πολύ 16 wildcard."
+      },
+      "exclude": "Εξαίρεση",
+      "excludeAdd": "Προσθήκη",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Αφαίρεση {pattern}",
+      "handNote": "Κανένας κανόνας δεν ταιριάζει σε σελίδες. Πρόσθεσε αυτή την ετικέτα σε σελίδες χειροκίνητα.",
+      "keywordHint": "Η ετικέτα «{name}» βρίσκεται ήδη σε {count, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+      "pattern": "Μοτίβο",
+      "patternHint": "'{slug}' = ένα τμήμα διαδρομής. * = οτιδήποτε.",
+      "preview": "Ταιριάζει σε {count, plural, one {# σελίδα} other {# σελίδες}}",
+      "previewFailed": "Δεν ήταν δυνατή η φόρτωση της προεπισκόπησης.",
+      "previewMore": "και {count, number} ακόμη",
+      "rule": "Κανόνας",
+      "save": "Αποθήκευση ετικέτας",
+      "saveFailed": "Δεν ήταν δυνατή η αποθήκευση της ετικέτας.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Επιλογή sitemap",
+      "sitemapEmpty": "Δεν είναι γνωστό ακόμη κανένα URL sitemap.",
+      "tag": "Ετικέτα",
+      "tagHint": "Διάλεξε μια υπάρχουσα ετικέτα ή πληκτρολόγησε νέα.",
+      "tagKeywords": "Ετικέτα και στις λέξεις-κλειδιά που στοχεύουν αυτές τις σελίδες",
+      "titleEdit": "Επεξεργασία {name}",
+      "titleNew": "Νέα ετικέτα",
+      "urls": "Λίστα URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Μια σελίδα εμφανίζεται εδώ όταν μια πηγή εντοπίζει το URL της. Αυτές οι πηγές μπορούν να προσθέτουν σελίδες.",
+      "filtered": "Καμία σελίδα δεν ταιριάζει σε αυτά τα φίλτρα.",
+      "title": "Δεν υπάρχουν ακόμη σελίδες"
+    },
+    "existing": {
+      "allTags": "Όλες οι ετικέτες",
+      "columns": {
+        "existing": "Υπάρχουσες",
+        "existingMetric": "{metric} (υπάρχουσες)",
+        "fresh": "Νέες",
+        "freshMetric": "{metric} (νέες)",
+        "share": "Μερίδιο από τις νέες",
+        "tag": "Ετικέτα"
+      },
+      "disabled": "Το {source} δεν είναι συνδεδεμένο",
+      "disabledConversions": "Σύνδεση analytics για απεικόνιση των μετατροπών",
+      "emptyBody": "Ένα snapshot είναι η ημερομηνία και η λίστα των URL που υπήρχαν εκείνη την ημέρα. Οι μετρικές παραμένουν σε κάθε πηγή, οπότε κάθε μετρική μπορεί να διαχωριστεί σε σελίδες που υπήρχαν την ημέρα του snapshot και σελίδες που προστέθηκαν αργότερα.",
+      "emptyTitle": "Δεν υπάρχει ακόμη snapshot σελίδων",
+      "metric": {
+        "ai_cites": "Παραπομπές AI",
+        "clicks": "Κλικ",
+        "conversions": "Μετατροπές",
+        "option": "{metric} · {source}",
+        "sessions": "Συνεδρίες"
+      },
+      "metricLabel": "Μετρική",
+      "noSource": "Σύνδεσε το Search Console, τα analytics ή το AI Visibility για να συγκρίνεις σελίδες που υπήρχαν την ημέρα του snapshot με σελίδες που προστέθηκαν αργότερα.",
+      "rolling": "Οι συνεδρίες χρησιμοποιούν το τελευταίο κυλιόμενο παράθυρο 28 ημερών, όχι ένα ημερήσιο σύνολο.",
+      "series": {
+        "existing": "Υπάρχουσες σελίδες",
+        "fresh": "Νέες σελίδες",
+        "removed": "Αφαιρεμένες σελίδες"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Τελευταίες 28 ημέρες",
+        "since": "Από το snapshot"
+      },
+      "spanLabel": "Περίοδος",
+      "summaryExisting": "Υπάρχουσες σελίδες {total, number} · {pages, number} από {snapshot, plural, one {# σελίδα} other {# σελίδες}}",
+      "summaryFresh": "Νέες σελίδες {total, number} · {pages, plural, one {# σελίδα προστέθηκε} other {# σελίδες προστέθηκαν}} μετά το snapshot",
+      "summaryRemoved": "Αφαιρέθηκαν {total, number} · {pages, plural, one {# σελίδα αφαιρέθηκε} other {# σελίδες αφαιρέθηκαν}} από το sitemap",
+      "tableLabel": "Υπάρχουσες και νέες σελίδες ανά ετικέτα",
+      "title": "{metric} συνολικά από το snapshot"
+    },
+    "filters": {
+      "any": "Οποιαδήποτε",
+      "clear": "Καθαρισμός φίλτρων",
+      "index": "Ευρετηρίαση",
+      "label": "Φίλτρα",
+      "sitemap": "Sitemap",
+      "source": "Πηγή",
+      "title": "Φίλτρα",
+      "coverage": "Κατάσταση κάλυψης",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Χωρίς έλεγχο",
+        "needs_work": "Χρειάζεται βελτίωση",
+        "pass": "Καλή",
+        "poor": "Κακή"
+      },
+      "clearCoverage": "Καθαρισμός κατάστασης κάλυψης {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Στο ευρετήριο",
+      "inspection_failed": "Ο έλεγχος απέτυχε",
+      "not_checked": "Χωρίς έλεγχο",
+      "not_indexed": "Εκτός ευρετηρίου"
+    },
+    "columnNotConnected": "Το {source} δεν είναι συνδεδεμένο",
+    "keywordsLink": "Λέξεις-κλειδιά για {path}",
+    "loadFailed": "Δεν ήταν δυνατή η φόρτωση της λίστας σελίδων.",
+    "missing": "Δεν υπάρχουν στοιχεία {source} για αυτή τη σελίδα.",
+    "paste": {
+      "added": "{count, plural, one {# προστέθηκε} other {# προστέθηκαν}}",
+      "cancel": "Ακύρωση",
+      "description": "Ένα URL ή μια διαδρομή ανά γραμμή, έως 500 γραμμές.",
+      "existing": "{count, plural, one {# ήδη στη λίστα} other {# ήδη στη λίστα}}",
+      "label": "URL",
+      "line": "Γραμμή {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Γραμμές που απορρίφθηκαν",
+      "submit": "Προσθήκη σελίδων",
+      "title": "Επικόλληση URL"
+    },
+    "plausibleWindow": "Το Plausible κρατά κυλιόμενο παράθυρο 28 ημερών.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Αυτό το URL ανήκει σε άλλον ιστότοπο.",
+      "invalid": "Καταχώρισε ένα URL ή μια διαδρομή αυτού του ιστότοπου.",
+      "missingDomain": "Αυτό το έργο δεν έχει domain ιστότοπου.",
+      "tooMany": "Μόνο 50.000 URL μπορούν να προστεθούν σε μία ενημέρωση.",
+      "tooManyLines": "Επικόλλησε το πολύ 500 γραμμές."
+    },
+    "refresh": {
+      "done": "Οι σελίδες ανανεώθηκαν ({count, number}).",
+      "failed": "Δεν ήταν δυνατή η ανανέωση των σελίδων."
+    },
+    "search": {
+      "label": "Αναζήτηση ανά διαδρομή",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Όλες",
+      "inSnapshot": "Στο snapshot",
+      "listed": "Στο sitemap",
+      "new": "Νέες",
+      "notListed": "Εκτός sitemap",
+      "removed": "Αφαιρεμένες"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# σελίδα} other {# σελίδες}}",
+      "bannerRegistry": "Αυτό το έργο δεν είχε sitemap, οπότε το snapshot περιλαμβάνει κάθε σελίδα του μητρώου. Οι μετρικές δεν αντιγράφονται. Κάθε πηγή κρατά το δικό της ημερήσιο ιστορικό.",
+      "bannerSitemap": "Οι μετρικές δεν αντιγράφονται. Κάθε πηγή κρατά το δικό της ημερήσιο ιστορικό, οπότε κάθε μετρική μπορεί να διαχωριστεί σε σελίδες που υπήρχαν αυτή την ημέρα και σελίδες που προστέθηκαν αργότερα.",
+      "bannerTitle": "Snapshot {label} · {date}",
+      "button": "Αποθήκευση snapshot σελίδων",
+      "cancel": "Ακύρωση",
+      "confirmBody": "Το νέο snapshot γίνεται η βάση σύγκρισης. Το τρέχον αρχειοθετείται, δεν διαγράφεται.",
+      "confirmTitle": "Αποθήκευση νέου snapshot σελίδων;",
+      "dateLabel": "Βάση {date}",
+      "failed": "Δεν ήταν δυνατή η αποθήκευση του snapshot.",
+      "openAnnotations": "Άνοιγμα στις Σημειώσεις",
+      "replace": "Αποθήκευση νέου snapshot",
+      "taken": "Το snapshot σελίδων αποθηκεύτηκε ({count, plural, one {# σελίδα} other {# σελίδες}}).",
+      "results": "Προβολή αποτελεσμάτων από αυτό το snapshot"
+    },
+    "status": {
+      "gone": "Καταργήθηκε · Ημέρα {day, number}",
+      "in_snapshot": "Στο snapshot",
+      "new": "Νέα · Ημέρα {day, number}",
+      "redirected": "Ανακατεύθυνση · Ημέρα {day, number}",
+      "removed": "Αφαιρέθηκε · Ημέρα {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Στο sitemap",
+      "notListed": "Εκτός sitemap",
+      "notChecked": "Sitemap χωρίς έλεγχο",
+      "notCheckedCell": "Χωρίς έλεγχο",
+      "notCheckedHint": "Διαθέσιμο αφού η παρακολούθηση sitemap διαβάσει το sitemap του έργου.",
+      "lastRead": "Τελευταία επιτυχής ανάγνωση: {date} UTC",
+      "freshnessHint": "Η παρουσία στο sitemap βασίζεται σε επιτυχημένες αναγνώσεις των τελευταίων 48 ωρών. Οι σελίδες που εντοπίστηκαν για πρώτη φορά μετά την ανάγνωση του sitemap παραμένουν χωρίς έλεγχο μέχρι να διαβαστούν ξανά όλα τα sitemaps.",
+      "absenceNotChecked": "Εκτός sitemap: χωρίς έλεγχο"
+    },
+    "sourceKind": {
+      "ai_citation": "Παραπομπές AI",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Μετατροπές",
+      "manual": "Χειροκίνητα",
+      "page_indexing": "Ευρετηρίαση",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Προσθήκη πηγής",
+      "connect": "Σύνδεση",
+      "hint": "Κύρια πηγή για Συνεδρίες και Μετατρ. Κάνε κλικ για αλλαγή.",
+      "label": "Στήλες από",
+      "paste": "Επικόλληση URL",
+      "refresh": "Ανανέωση τώρα",
+      "refreshing": "Ανανέωση",
+      "state": {
+        "beta": "Beta",
+        "connected": "Συνδεδεμένο",
+        "not_connected": "Χωρίς σύνδεση"
+      }
+    },
+    "tableLabel": "Σελίδες έργου",
+    "tabs": {
+      "all": "Όλες οι σελίδες",
+      "byTag": "Ανά ετικέτα",
+      "compare": "Σύγκριση",
+      "existingVsNew": "Υπάρχουσες έναντι νέων",
+      "navigation": "Προβολές σελίδων"
+    },
+    "tags": {
+      "all": "Όλες οι ετικέτες",
+      "new": "Νέα ετικέτα"
+    },
+    "export": {
+      "csv": "Εξαγωγή CSV",
+      "hint": "Εξαγωγή όλων των γραμμών που ταιριάζουν και των ορατών στηλών, έως 5.000 γραμμές. Οι ετικέτες χρησιμοποιούν διαχωριστικό κενό-κάθετος-κενό ( | ).",
+      "empty": "Δεν υπάρχουν σελίδες προς εξαγωγή.",
+      "tooLarge": "Αυτή η προβολή έχει περισσότερες από {count, number} σελίδες. Περιόρισε την αναζήτηση ή τα φίλτρα και κάνε ξανά εξαγωγή. Δεν έγινε λήψη αρχείου.",
+      "failed": "Δεν ήταν δυνατή η εξαγωγή σελίδων. Δοκίμασε ξανά."
+    }
+  }
+}

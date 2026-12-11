@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { AuthorizationError } from "@/lib/auth/authorize";
 import { allowedOAuthTokenScopes } from "@/lib/auth/oauth-consent-guard";
 import {
   isDynamicallyRegisteredOAuthClient,
@@ -131,11 +132,22 @@ export async function exchangeOauthToken(
     });
   }
 
-  const issued = await issuePersonalToken(
-    accessToken.userId,
-    { expiresInDays: data.expiresInDays, name: data.name, scope: data.scope },
-    { action: "pat.exchange_login", viaClientId: accessToken.clientId },
-  );
+  let issued: Awaited<ReturnType<typeof issuePersonalToken>>;
+  try {
+    issued = await issuePersonalToken(
+      accessToken.userId,
+      { expiresInDays: data.expiresInDays, name: data.name, scope: data.scope },
+      { action: "pat.exchange_login", viaClientId: accessToken.clientId },
+    );
+  } catch (error) {
+    if (error instanceof AuthorizationError) {
+      return errorResponse("forbidden", error.message, 403, {
+        headers: init.headers,
+        instance: init.instance,
+      });
+    }
+    throw error;
+  }
 
   return issuedTokenResponse(issued, init.headers);
 }

@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Après ta confirmation",
+      "cancel": "Annuler",
+      "competitorHistory": "Les anciens résultats concurrents restent liés à l’ancien domaine ; les nouveaux comparent avec le nouveau.",
+      "confirmationFirst": "Laisse la confirmation vide pour définir le premier domaine",
+      "confirmationFirstError": "Laisse la confirmation vide pour définir le premier domaine de ce projet.",
+      "confirmationMustMatch": "La confirmation doit correspondre à {domain}.",
+      "confirmationWithDomain": "Saisis {domain} pour confirmer",
+      "confirm": "Confirmer le changement de domaine",
+      "confirming": "Confirmation en cours",
+      "description": "Modifie le domaine suivi par ce projet lors des nouvelles vérifications.",
+      "error": "Le domaine n’a pas pu être changé.",
+      "futureChecks": "Les vérifications passées restent inchangées. Les nouvelles ciblent le nouveau domaine et ses sous-domaines.",
+      "newDomain": "Nouveau domaine",
+      "title": "Confirmer un nouveau domaine de projet",
+      "recommendNewProjectTitle": "Idéal pour les projets sans données",
+      "recommendNewProjectBody": "Si ce projet a déjà un historique, créez plutôt un nouveau projet pour éviter de mélanger les domaines.",
+      "createNewProject": "Créer un nouveau projet",
+      "learnMoreDocs": "Impact du changement de domaine sur l’historique"
+    },
+    "projectDetails": {
+      "changeDomain": "Changer le domaine",
+      "copyProjectId": "Copier l’ID du projet",
+      "description": "Nom, domaine et ID de ce projet.",
+      "domain": "Domaine",
+      "domainHelp": "Une vérification considère qu’un résultat t’appartient lorsque ce domaine y apparaît. Le modifier demande une confirmation.",
+      "name": "Nom du projet",
+      "nameRequired": "Saisis un nom de projet.",
+      "nameTooLong": "Le nom du projet peut contenir au plus 120 caractères.",
+      "projectId": "ID du projet",
+      "saveError": "Les détails du projet n’ont pas pu être enregistrés.",
+      "title": "Détails du projet"
+    },
+    "validation": {
+      "confirmationTooLong": "La confirmation peut contenir au plus 253 caractères.",
+      "domainTooLong": "Un domaine peut contenir au plus 253 caractères.",
+      "invalidDomain": "Saisis un domaine, par exemple example.com."
+    },
+    "domainVerification": {
+      "title": "Vérification du domaine",
+      "description": "Vérifie que ce domaine t’appartient pour débloquer les fonctionnalités associées.",
+      "verifiedDns": "Vérifié par DNS",
+      "verifiedSearch": "Vérifié par Search Console",
+      "unverified": "Non vérifié",
+      "recordHost": "Hôte de l’enregistrement TXT",
+      "recordValue": "Valeur de l’enregistrement TXT",
+      "copy": "Copier la valeur",
+      "startDns": "Utiliser DNS TXT",
+      "startSearch": "Utiliser Search Console",
+      "check": "Vérifier maintenant",
+      "error": "La vérification du domaine n’a pas pu être mise à jour. Réessaie.",
+      "copied": "Copié.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Ajoutez l’enregistrement TXT ci-dessus dans Cloudflare DNS avec le statut Proxy sur DNS uniquement (TTL Auto), puis cliquez sur Vérifier maintenant.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Connectez une propriété Google Search Console validée pour ce domaine, puis cliquez sur Vérifier maintenant.",
+      "searchConsoleConnect": "Connecter Google Search Console",
+      "notFound": "Preuve de propriété introuvable pour le moment. Ajoutez l'enregistrement ou connectez Search Console, puis réessayez.",
+      "recordFullHost": "Hôte complet"
+    }
+  }
+}

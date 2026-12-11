@@ -12,8 +12,9 @@ export type PopupProps = {
   children: ReactNode;
   align?: "start" | "center" | "end";
   side?: "top" | "bottom" | "left" | "right";
-  contentProps?: ComponentProps<"div">;
+  contentProps?: ComponentProps<typeof PopoverContent>;
   autoFocus?: boolean;
+  modal?: boolean;
   restoreFocus?: boolean | "escape";
   id?: string;
   "aria-label"?: string;
@@ -28,6 +29,7 @@ export function Popup({
   side = "bottom",
   contentProps = {},
   autoFocus = true,
+  modal = true,
   restoreFocus = true,
   instant,
   ...props
@@ -40,7 +42,7 @@ export function Popup({
       onOpenChange={(value) => {
         if (!value) onClose();
       }}
-      modal
+      modal={modal}
     >
       <PopoverAnchor virtualRef={virtualRef} />
       <PopoverPortal>

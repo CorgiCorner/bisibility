@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Appen kunne ikke vise denne side. Genindlæs for at prøve igen.",
+      "retry": "Genindlæs appen",
+      "title": "Noget gik galt"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tilbage til appen",
+        "description": "Forespørgslen kunne ikke fuldføres. Prøv igen, eller gå tilbage til appen, mens siden genoprettes.",
+        "retry": "Prøv igen",
+        "status": "500 - serverfejl",
+        "title": "Der opstod en fejl"
+      },
+      "notFound": {
+        "backToApp": "Tilbage til appen",
+        "description": "Siden kan være flyttet, eller den har måske aldrig eksisteret.",
+        "status": "404 - ikke fundet",
+        "title": "Denne side er ikke tilgængelig"
+      }
+    }
+  }
+}

@@ -75,3 +75,26 @@ it.each([
   );
   expect(screen.getByRole("link", { name: copy.enable })).toBeVisible();
 });
+
+it("renders compact fallback without the notice banner when fallback is provided", () => {
+  const { rerender } = render(
+    <DangerousActionAccessProvider allowed={false}>
+      <DangerousActionGate actionLabel="change own keys" fallback={<span>Off</span>}>
+        <button type="button">Enable</button>
+      </DangerousActionGate>
+    </DangerousActionAccessProvider>,
+  );
+  expect(screen.getByText("Off")).toBeVisible();
+  expect(screen.queryByRole("note")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Enable" })).not.toBeInTheDocument();
+
+  rerender(
+    <DangerousActionAccessProvider allowed>
+      <DangerousActionGate actionLabel="change own keys" fallback={<span>Off</span>}>
+        <button type="button">Enable</button>
+      </DangerousActionGate>
+    </DangerousActionAccessProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Enable" })).toBeVisible();
+  expect(screen.queryByText("Off")).not.toBeInTheDocument();
+});

@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Avainsanat",
+      "pages": "Sivut",
+      "rule": "Sääntö",
+      "tag": "Tagi",
+      "actions": "Toiminnot",
+      "usedIn": "Käytössä"
+    },
+    "delete": {
+      "cancel": "Peruuta",
+      "confirm": "Poista tagi",
+      "error": "Tagia ei voitu poistaa.",
+      "title": "Poistetaanko {name}?",
+      "usageBothManyKeywords": "Käytössä {keywordCount, number} avainsanalla ja {segmentCount, plural, one {# segmentillä.} other {# segmentillä.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 avainsana ja # segmentti käyttävät sitä.} other {1 avainsana ja # segmenttiä käyttävät sitä.}}",
+      "usageKeywordOnly": "{count, plural, one {# avainsana käyttää sitä.} other {# avainsanaa käyttää sitä.}}",
+      "usageSegmentOnly": "{count, plural, one {# segmentti käyttää sitä.} other {# segmenttiä käyttää sitä.}}"
+    },
+    "empty": "Ei tageja vielä.",
+    "lead": "Projektissa käytetään samoja tageja sivuilla ja avainsanoilla.",
+    "menu": "Lisää toimintoja tagille {name}",
+    "menuDelete": "Poista",
+    "menuEdit": "Muokkaa sääntöä",
+    "menuMerge": "Yhdistä kohteeseen…",
+    "menuRename": "Nimeä uudelleen",
+    "merge": {
+      "alerts": "{count, plural, one {# hälytys} other {# hälytystä}}",
+      "cancel": "Peruuta",
+      "choose": "Tagi",
+      "confirm": "Yhdistä",
+      "error": "Tagia ei voitu yhdistää.",
+      "keywordSegments": "{count, plural, one {# avainsanasegmentti} other {# avainsanasegmenttiä}}",
+      "keywords": "{count, plural, one {# avainsana} other {# avainsanaa}}",
+      "none": "Mikään muu ei käytä tätä tagia. Se poistetaan.",
+      "pages": "{count, plural, one {# sivu} other {# sivua}}",
+      "rule": "Sivun sääntö siirtyy, koska kohteella {target} ei ole sääntöä.",
+      "savedViews": "{count, plural, one {# tallennettu näkymä} other {# tallennettua näkymää}}",
+      "summary": "{counts} siirtyy kohteeseen {target}.",
+      "title": "Yhdistä {name} kohteeseen"
+    },
+    "new": "Uusi tagi",
+    "rename": {
+      "cancel": "Peruuta",
+      "confirm": "Nimeä uudelleen",
+      "error": "Tagia ei voitu nimetä uudelleen.",
+      "exists": "{name} on jo olemassa. Yhdistä siihen.",
+      "label": "Uusi nimi",
+      "required": "Anna tagin nimi.",
+      "title": "Nimeä {name} uudelleen",
+      "tooLong": "Tagin nimessä voi olla enintään 48 merkkiä."
+    },
+    "rule": {
+      "hand": "käsin",
+      "none": "-",
+      "sitemap": "sivustokartta",
+      "urls": "{count, plural, one {# URL-osoite} other {# URL-osoitetta}}"
+    },
+    "ruleLead": "Sääntö pitää tagin ehdot täyttävillä sivuilla, myös myöhemmin lisätyillä.",
+    "tableLabel": "Projektin tagit",
+    "usage": {
+      "alert": "{count, plural, one {# hälytys} other {# hälytystä}}",
+      "keywordSegment": "{count, plural, one {# avainsanasegmentti} other {# avainsanasegmenttiä}}",
+      "none": "ei vielä käytössä",
+      "savedView": "{count, plural, one {# tallennettu näkymä} other {# tallennettua näkymää}}",
+      "tooltipAlerts": "Hälytykset: {names}",
+      "tooltipKeywordSegments": "Avainsanasegmentit: {names}",
+      "tooltipSavedViews": "Tallennetut näkymät: {names}"
+    },
+    "where": {
+      "body": "Sivujen suodatin, ”Tageittain” ja ”Vertaa”. Rank Trackerin suodatin ja tallennetut näkymät. Hälytyssäännön kohde. Kojelaudan ”Kaikki tagit” -suodatin.",
+      "title": "Missä tagit toimivat"
+    }
+  }
+}

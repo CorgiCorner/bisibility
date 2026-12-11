@@ -890,7 +890,10 @@ describe("queued paid-call fence", () => {
 
     await expect(submitQueuedRankCheckBatch("batch_1")).resolves.toEqual({ state: "deferred" });
 
-    expect(mocks.assertOperationAccess).toHaveBeenCalledWith("project_1");
+    expect(mocks.assertOperationAccess).toHaveBeenCalledWith("project_1", {
+      queuedBatchId: "batch_1",
+      runId: "run_1",
+    });
     expect(mocks.deferQueuedRankCheckBatch).toHaveBeenCalledWith(
       "batch_1",
       "This operation is unavailable for this project.",

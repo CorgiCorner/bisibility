@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Pokretanja",
+      "runsSections": "Sekcije pokretanja",
+      "schedules": "Rasporedi"
+    },
+    "filters": {
+      "active": "Aktivno",
+      "all": "Sve",
+      "allSources": "Svi izvori",
+      "allStatuses": "Sva stanja",
+      "finished": "Završeno",
+      "needsAttention": "Zahtijeva pažnju",
+      "rankChecks": "Provjere pozicija",
+      "runSource": "Izvor pokretanja",
+      "runStatus": "Stanje pokretanja",
+      "searchConsole": "Search Console",
+      "source": "Izvor:",
+      "status": "Stanje:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Pregledajte povijest pokretanja ili odaberite drugo stanje kako biste pronašli završena pokretanja.",
+      "activeTitle": "Nema pokretanja u tijeku",
+      "clearFilters": "Očisti filtre",
+      "filteredDescription": "Promijenite ili očistite filtre da biste vidjeli druga pokretanja.",
+      "filteredTitle": "Nema pokretanja koja odgovaraju filtrima",
+      "historyDescription": "Ovdje će se prikazivati provjere pozicije, pokretanja Prompt Trackera i uvozi iz Search Consolea.",
+      "historyTitle": "Još nema pokretanja",
+      "loadError": "Pokretanja nije bilo moguće učitati",
+      "manageSchedules": "Upravljaj rasporedima",
+      "nextPage": "Sljedeća stranica",
+      "openSearchConsole": "Otvori Search Console",
+      "plannedDescription": "Zakazane provjere pozicija pojavljuju se ovdje prije nego što počnu.",
+      "plannedSearchConsoleDescription": "Uvozi iz Search Consolea nemaju rasporede.",
+      "plannedSearchConsoleTitle": "Nema nadolazećih pokretanja Search Consolea",
+      "plannedTitle": "Nema nadolazećih pokretanja",
+      "returnToFirstPage": "Vrati se na prvu stranicu",
+      "runCount": "{count, plural, one {# pokretanje} few {# pokretanja} other {# pokretanja}}",
+      "runs": "Pokretanja",
+      "searchConsoleDescription": "Uvezite podatke iz Search Consolea kako bi se ovdje bilježila povijest uvoza.",
+      "searchConsoleTitle": "Još nema pokretanja Search Consolea",
+      "staleDescription": "Kursor više ne odgovara ovim filtrima. Vratite se na prvu stranicu da biste nastavili.",
+      "staleTitle": "Ova stranica Pokretanja je zastarjela",
+      "tryAgainDescription": "Pokušajte ponovno. Ako se problem nastavi, vratite se na prvu stranicu.",
+      "upcomingRuns": "Nadolazeća pokretanja",
+      "viewHistory": "Prikaži povijest pokretanja"
+    },
+    "table": {
+      "actions": "Radnje",
+      "actual": "stvarno",
+      "cost": "Trošak",
+      "finalizedDays": "Završeni dani",
+      "notAvailable": "Nije dostupno",
+      "notStarted": "Nije pokrenuto",
+      "operation": "Zadatak",
+      "plannedUpdateFailed": "Planirano pokretanje nije bilo moguće ažurirati. Pokušajte ponovno.",
+      "progress": "Napredak",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Pokretanja projekta",
+      "rankCheck": "Provjera pozicije",
+      "rankCheckApi": "API provjera pozicije",
+      "rankCheckManual": "Ručna provjera pozicije",
+      "rankCheckRetry": "Ponovljena provjera pozicije",
+      "rankCheckScheduled": "Zakazana provjera pozicije",
+      "scope": "Opseg",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Uvoz iz Search Consolea",
+      "started": "Pokrenuto",
+      "status": "Stanje",
+      "statusLegend": "Značenja stanja",
+      "submitted": "Poslano",
+      "targets": "Ciljevi",
+      "type": "Tip",
+      "unit": "Jedinica",
+      "updatingPlannedRun": "Ažuriranje planiranog pokretanja",
+      "keywordCount": "{count, plural, one {# ključna riječ} few {# ključne riječi} other {# ključnih riječi}}",
+      "reviewIssue": "Pregledaj problem",
+      "reviewUsage": "Pregledaj proračun i potrošnju",
+      "usageUnconfirmed": "Potrošnju je potrebno potvrditi",
+      "connectProvider": "Povežite podržanog pružatelja",
+      "providerUnavailable": "Pružatelj nije dostupan",
+      "workerUnavailable": "Radni proces nije dostupan",
+      "marketPaused": "Tržište je pauzirano",
+      "noActiveKeywords": "Nema aktivnih ključnih riječi",
+      "reviewBlocker": "Pregledajte što blokira ovo pokretanje",
+      "targetProgress": "{completed, number} / {total, plural, one {# cilj} few {# cilja} other {# ciljeva}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# zaključen dan} few {# zaključena dana} other {# zaključenih dana}}",
+      "aiTrackingRun": "Mjerenje Prompt Trackera",
+      "sampleCount": "Uzorci: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# uzorak} few {# uzorka} other {# uzoraka}}",
+      "costUnknown": "Trošak nije potvrđen",
+      "knownCost": "Poznati trošak {cost} + nepotvrđeno",
+      "actualCost": "Trošak {cost}",
+      "planRequired": "Blokirano: potreban je plan",
+      "verifyProvider": "Blokirano: provjerite pružatelja",
+      "blockReason": "Blokirano: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Radnje za {title}",
+      "deleteRun": "Izbriši pokretanje",
+      "plannedUpdateFailed": "Planirano pokretanje nije bilo moguće ažurirati. Pokušajte ponovno.",
+      "runNow": "Pokreni odmah",
+      "skipOnce": "Preskoči jednom",
+      "viewDetails": "Prikaži detalje"
+    },
+    "timeline": {
+      "all": "Sve",
+      "active": "U tijeku",
+      "upcoming": "Čeka početak",
+      "history": "Povijest",
+      "sections": "Kronologija pokretanja",
+      "activeHint": "Prvo najranije pokrenuta",
+      "upcomingHint": "Najraniji prvi.",
+      "historyHint": "Prvo posljednje završena",
+      "noActiveKeywords": "Nema aktivnih ključnih riječi",
+      "when": "Kada",
+      "finishedAt": "Završeno",
+      "plannedFor": "Planirano za",
+      "retryFrom": "Ponovni pokušaj od",
+      "readyFrom": "Spremno od",
+      "parallelWorkers": "Radni procesi mogu se izvoditi paralelno.",
+      "oldestFirst": "Najstariji prvi",
+      "newestFirst": "Najnoviji prvi",
+      "waiting": "Čeka početak",
+      "waitingHint": "Pokretanja na čekanju. Datumi se prikazuju kako su zabilježeni.",
+      "due": "Vrijeme početka je prošlo",
+      "dueHint": "Pokretanja na čekanju čije je zabilježeno vrijeme početka ili ponovnog pokušaja prošlo.",
+      "later": "Zakazano kasnije",
+      "laterHint": "Čeka buduće zakazano vrijeme.",
+      "pastFailuresHint": "Prošla pokretanja koja su završila s problemom. To nisu trenutačna pokretanja na čekanju.",
+      "attention": "Zahtijeva pažnju",
+      "pastScheduled": "Prošlo je zakazano vrijeme",
+      "pastScheduledDays": "Nije pokrenuto · {count, plural, one {# dan nakon zakazanog vremena} few {# dana nakon zakazanog vremena} other {# dana nakon zakazanog vremena}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planirano",
+        "description": "AI mjerenje čeka početak."
+      },
+      "running": {
+        "label": "U tijeku",
+        "description": "Uzorci AI mjerenja obrađuju se."
+      },
+      "completed": {
+        "label": "Završeno",
+        "description": "AI mjerenje je završilo."
+      },
+      "partial": {
+        "label": "Djelomično",
+        "description": "Samo se dio mjerenja AI uspješno završio."
+      },
+      "blocked": {
+        "label": "Blokirano",
+        "description": "AI mjerenje se nije moglo nastaviti."
+      },
+      "failed": {
+        "label": "Neuspjelo",
+        "description": "AI mjerenje nije uspjelo."
+      },
+      "cancelled": {
+        "label": "Otkazano",
+        "description": "Mjerenje AI je otkazano."
+      },
+      "skipped": {
+        "label": "Preskočeno",
+        "description": "Mjerenje AI je preskočeno. Pregledajte razlog."
+      },
+      "cost_limit_exceeded": {
+        "label": "Premašeno ograničenje troška",
+        "description": "Mjerenje AI je preskočeno jer je premašeno ograničenje troška."
+      },
+      "status_unavailable": {
+        "label": "Stanje nije dostupno",
+        "description": "Stanje mjerenja AI nije bilo moguće odrediti."
+      }
+    },
+    "aiResults": {
+      "title": "Rezultati Prompt Trackera",
+      "back": "Natrag na Pokretanja",
+      "next": "Sljedeći uzorci",
+      "empty": "Za ovo pokretanje nisu pohranjeni uzorci.",
+      "answer": "Pohranjeni odgovor",
+      "citations": "Citirane stranice",
+      "observed": "Uočeno",
+      "model": "Model",
+      "measurement": "Mjerenje",
+      "measurements": {
+        "answer_present": "Odgovor dostupan",
+        "aio_not_present": "AI Overview nije prisutan",
+        "partial": "Djelomičan rezultat",
+        "unavailable": "Nedostupno",
+        "failed": "Neuspjelo",
+        "unknown": "Nepoznato"
+      }
+    },
+    "summary": {
+      "title": "Sažetak provjere",
+      "withdrawn": "Ovaj je sažetak povučen.",
+      "down": "Dolje",
+      "up": "Gore",
+      "failed": "Neuspjelo",
+      "under_review": "U pregledu",
+      "quiet": "Bez promjene / novo",
+      "unavailable": "Nedostupna provjera",
+      "openRuns": "Otvori na stranici pokretanja",
+      "thresholds": "Top {topN}; pomak od {positionMove}+ pozicija",
+      "version": "Verzija sažetka {version}",
+      "keyword": "Ključna riječ",
+      "market": "Tržište",
+      "positions": "Prethodno → trenutačno",
+      "incident": "{count, plural, one {# povezani incident} few {# povezana incidenta} other {# povezanih incidenata}}",
+      "run": "Pokretanje {run}",
+      "classification": "Klasifikacija u trenutku očitavanja: {classification}",
+      "noResult": "Nema rezultata"
+    }
+  }
+}

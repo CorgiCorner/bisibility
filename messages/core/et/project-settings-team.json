@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Liikmed",
+      "description": "Kõik, kellel on ligipääs projektile {domain}.",
+      "thisProject": "see projekt",
+      "accessSince": "Ligipääs projektile alates {date}.",
+      "you": "sina",
+      "updatingRole": "Rolli uuendamine...",
+      "inviteMember": "Kutsu liige",
+      "viewerAudit": "Vaataja / audit",
+      "role": {
+        "admin": "Administraator",
+        "editor": "Toimetaja",
+        "owner": "Omanik",
+        "viewer": "Vaataja"
+      },
+      "roleDescription": {
+        "admin": "Seaded, liikmed ja võtmed",
+        "editor": "Märksõnad, märguanded ja vaated",
+        "viewer": "Töölauad ja ekspordid"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Toimingud: {name}",
+      "auditExplanation": "Vaataja / audit on hallatud auditiroll ja seda ei saa esitada tavalise määratava rollina.",
+      "changeRole": "Muuda rolli",
+      "transferOwnership": "Anna omandiõigus üle",
+      "removeFromProject": "Eemalda projektist",
+      "backToActions": "Tagasi toimingute juurde"
+    },
+    "invite": {
+      "done": "Valmis",
+      "cancel": "Tühista",
+      "sending": "Saatmine",
+      "send": "Saada kutse",
+      "title": "Kutsu meeskonnaliige",
+      "description": "Ta saab ligipääsu projektile {domain}.",
+      "sentTitle": "Kutse saadetud",
+      "sentDescription": "Saatsime kutse aadressile {email}. Võid seda linki ka otse jagada.",
+      "copyLink": "Kopeeri kutse link",
+      "email": "E-posti aadress",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Sisesta meeskonnaliikme e-posti aadress.",
+      "role": "Roll",
+      "roleDescription": {
+        "admin": "Saab hallata seadeid, meeskonnaliikmeid ja võtmeid.",
+        "editor": "Saab hallata märksõnu, silte ja märguannete reegleid.",
+        "viewer": "Saab vaadata töölaudu, eksporte ja aruandeid."
+      }
+    },
+    "pending": {
+      "title": "Ootel kutsed",
+      "description": "Saadetud, kuid veel vastu võtmata.",
+      "empty": "Ootel kutseid pole.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Kutsuja: {inviter}",
+      "expired": "Aegunud",
+      "resend": "Saada uuesti",
+      "revokeFor": "Tühista kutse aadressile {email}",
+      "resendSuccess": "Uus kutse saadeti aadressile {email}.",
+      "expiresIn": "{unit, select, hour {aegub {count, plural, one {# tunni} other {# tunni}} pärast} day {aegub {count, plural, one {# päeva} other {# päeva}} pärast} other {aegub peagi}}",
+      "expiredAgo": "{unit, select, hour {aegus {count, plural, one {# tund} other {# tundi}} tagasi} day {aegus {count, plural, one {# päev} other {# päeva}} tagasi} other {aegunud}}",
+      "invitedAgo": "{unit, select, hour {kutsutud {count, plural, one {# tund} other {# tundi}} tagasi} day {kutsutud {count, plural, one {# päev} other {# päeva}} tagasi} other {kutsutud}}",
+      "invitedNow": "kutsutud just praegu"
+    },
+    "roles": {
+      "title": "Rollid ja ligipääs",
+      "description": "Mida iga roll teha saab; rolli muudetakse liikme real.",
+      "capability": "Õigus",
+      "view": "Töölaudade, märksõnade ja eksportide vaatamine",
+      "edit": "Märksõnade, märguannete ja vaadete lisamine ja muutmine",
+      "delete": "Märksõnade, märguannete ja konkurentide kustutamine",
+      "keys": "Loo ja tühista API-võtmeid ja webhooke",
+      "manage": "Kutsu ja halda liikmeid",
+      "audit": "Auditilogi lugemine",
+      "billing": "Arveldus",
+      "ownership": "Omandiõiguse üleandmine, projekti kustutamine",
+      "permission": "{role}: {capability}: {allowed, select, true {lubatud} other {pole lubatud}}",
+      "footnote": "Omanik saab olla ainult üks ja tema saab omandiõiguse üle anda. Iga rollimuudatus kirjutatakse auditilogisse. Olemasolevad auditiõigused on näha liikmete ridadel ja neid ei saa siin määrata."
+    },
+    "errors": {
+      "teamChange": "Meeskonna muutmine ebaõnnestus.",
+      "roleChange": "Rolli ei õnnestunud muuta.",
+      "inviteSend": "Kutset ei õnnestunud saata.",
+      "inviteUnavailable": "Selles projektis pole kutsed saadaval.",
+      "inviteMailer": "Meeskonnakutsete jaoks pole e-posti saatmist seadistatud.",
+      "memberExists": "See kasutaja on juba liige.",
+      "memberNotEditable": "Seda liiget ei saa muuta.",
+      "inviteNotFound": "Kutset ei leitud.",
+      "lastManager": "Projektis peab alles jääma vähemalt üks administraator või omanik.",
+      "chooseNewOwner": "Vali omanikuks mõni teine projekti liige.",
+      "inviteTemporarilyUnavailable": "Kutsed pole ajutiselt saadaval. Proovi varsti uuesti.",
+      "inviteRateLimitedSeconds": "Liiga palju kutseid on saadetud. Proovi uuesti {count, plural, one {# sekundi} other {# sekundi}} pärast.",
+      "inviteRateLimitedMinutes": "Liiga palju kutseid on saadetud. Proovi uuesti {count, plural, one {# minuti} other {# minuti}} pärast.",
+      "inviteRecentlySentSeconds": "See kutse saadeti hiljuti. Proovi uuesti {count, plural, one {# sekundi} other {# sekundi}} pärast.",
+      "inviteRecentlySentMinutes": "See kutse saadeti hiljuti. Proovi uuesti {count, plural, one {# minuti} other {# minuti}} pärast.",
+      "action": "Meeskonnatoimingut ei õnnestunud lõpule viia."
+    }
+  }
+}

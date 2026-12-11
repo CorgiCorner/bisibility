@@ -15,3 +15,12 @@ export async function startProjectDomainVerification(input: { method: string }) 
 export async function checkProjectDomainVerification() {
   return { ...row, verified_at: "2026-11-06T00:00:00.000Z" };
 }
+export async function detectProjectDnsProvider() {
+  return null;
+}
+export async function detectProjectDomainConnect() {
+  return null;
+}
+export async function startProjectDomainConnect() {
+  return { ok: false as const, reason: "not_supported" as const, verification: row };
+}

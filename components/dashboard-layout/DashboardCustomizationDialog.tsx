@@ -29,10 +29,11 @@ export function DashboardCustomizationDialog({
       title={t("title")}
       size="lg"
       width={720}
+      headerDivider
       dismissDisabled={locked}
       onClose={onClose}
       onExited={editor.onClosedFocusReturn}
-      contentClassName="space-y-3 py-3 sm:space-y-4 sm:py-4.5"
+      contentClassName="space-y-3 py-4"
     >
       {dirtyNotice}
       {recovery}

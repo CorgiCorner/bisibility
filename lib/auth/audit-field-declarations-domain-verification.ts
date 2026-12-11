@@ -12,4 +12,12 @@ export function registerDomainVerificationAuditDeclarations(
     before: verification,
     after: { ...verification, ...f.strings("source", "apiKeyId") },
   });
+  const overviewSchedule = {
+    ...f.strings("domainOverviewCadence", "backlinksCadence", "siteAuditCadence"),
+    ...f.numbers("siteAuditMaxPages"),
+  };
+  declare(["settings.overview_schedule.update"], {
+    before: overviewSchedule,
+    after: overviewSchedule,
+  });
 }

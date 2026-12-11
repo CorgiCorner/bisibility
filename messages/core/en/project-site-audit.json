@@ -5,7 +5,7 @@
     "budgetEmpty": "No pages are available for an audit right now.",
     "maxAction": "Max",
     "pageLimit": "Pages to check",
-    "pageLimitError": "You can check up to {limit, number} pages per audit right now.",
+    "pageLimitError": "You can check up to {limit, plural, one {# page} other {# pages}} per audit right now.",
     "run": "Run audit",
     "running": "Crawling site",
     "cost": "Up to 15 seconds · No provider credits · Results reused according to project cache settings",
@@ -23,7 +23,7 @@
       "1": "Heading structure, robots directives and image alt",
       "2": "Internal links and saved crawl history"
     },
-    "summary": "{pages, number} pages fetched · {errors, number} errors · {warnings, number} warnings · {indexable, number} confirmed indexable",
+    "summary": "{pages, plural, one {# page} other {# pages}} fetched · {errors, plural, one {# error} other {# errors}} · {warnings, plural, one {# warning} other {# warnings}} · {indexable, number} confirmed indexable",
     "partial": "Incomplete audit: reached the {reason}. Results cover only the pages fetched.",
     "stopReasons": {
       "finished": "finished",
@@ -43,9 +43,9 @@
     "skipped": "Skipped",
     "yes": "Yes",
     "no": "No",
-    "internal": "{count, number} internal",
-    "external": "{count, number} external",
-    "images": "{count, number} images",
+    "internal": "{count, plural, one {# internal} other {# internal}}",
+    "external": "{count, plural, one {# external} other {# external}}",
+    "images": "{count, plural, one {# image} other {# images}}",
     "passed": "Passed",
     "details": "Page details",
     "descriptionLabel": "Meta description",
@@ -58,17 +58,17 @@
       "http_error": "HTTP {count, number}",
       "missing_title": "Title is missing.",
       "missing_description": "Meta description is missing.",
-      "h1_count": "{count, number} H1 headings; expected one.",
-      "missing_image_alt": "{count, number} images have no alt attribute.",
+      "h1_count": "{count, plural, one {# H1 heading} other {# H1 headings}}; expected one.",
+      "missing_image_alt": "{count, plural, one {# image has} other {# images have}} no alt attribute.",
       "noindex": "Robots directives disallow indexing.",
       "non_html": "Response is not HTML; on-page checks are unavailable.",
       "robots_disallowed": "Crawl skipped because robots.txt disallows this URL.",
       "fetch_failed": "Page could not be fetched within the safe crawl limits.",
-      "broken_internal_link": "{count, number} sampled internal links returned HTTP errors."
+      "broken_internal_link": "{count, plural, one {# sampled internal link} other {# sampled internal links}} returned HTTP errors."
     },
     "errorRun": "Site audit could not be completed. Try again.",
     "errorLoad": "Report could not be loaded.",
-    "unavailableSummary": "{pages, number} pages fetched · {unavailable, number} not fetched · {errors, number} errors · {warnings, number} warnings · {indexable, number} confirmed indexable",
+    "unavailableSummary": "{pages, plural, one {# page} other {# pages}} fetched · {unavailable, plural, one {# not fetched} other {# not fetched}} · {errors, plural, one {# error} other {# errors}} · {warnings, plural, one {# warning} other {# warnings}} · {indexable, number} confirmed indexable",
     "partialUnavailable": "Incomplete audit: some pages or robots.txt could not be fetched. Unavailable pages have no measured SEO results.",
     "notAssessed": "Not assessed",
     "notMeasured": "Not measured",
@@ -89,7 +89,7 @@
     "savedPages": "Saved pages",
     "savedDetails": "Saved report details",
     "workerCost": "Runs in the background · No provider credits",
-    "runProgress": "{state} · {pages, number} of {budget, number} pages",
+    "runProgress": "{state} · {pages, number} of {budget, plural, one {# page} other {# pages}}",
     "verifyDomain": "Verify this domain to crawl more pages.",
     "cancelRun": "Cancel audit",
     "resumeRun": "Resume audit",
@@ -128,7 +128,7 @@
       "mobile": "Mobile",
       "noSample": "Run a site audit to choose the pages to check.",
       "notChecked": "Not checked yet.",
-      "passCount": "{pass, number} of {sample, number} pages pass on {strategy}",
+      "passCount": "{pass, plural, one {# of {sample, plural, one {# page} other {# pages}} passes} other {# of {sample, plural, one {# page} other {# pages}} pass}} on {strategy}",
       "seconds": "{value} s",
       "source": {
         "field": "Field data from real users",
@@ -159,7 +159,7 @@
       "noCoverage": "No pages were available to assess.",
       "noEvidence": "No page evidence is available for this issue.",
       "affected": "Affected URLs ({count, number})",
-      "coverage": "{fetched, number} fetched · {blocked, number} blocked by robots.txt · {unavailable, number} not fetched",
+      "coverage": "{fetched, plural, one {# fetched} other {# fetched}} · {blocked, plural, one {# blocked by robots.txt} other {# blocked by robots.txt}} · {unavailable, plural, one {# not fetched} other {# not fetched}}",
       "backToPages": "Back to affected URLs",
       "observed": "What we found",
       "whatToCheck": "What to check",
@@ -196,20 +196,20 @@
       }
     },
     "allowance": {
-      "available": "Up to {limit, number} pages per audit",
-      "remaining": "{count, number} pages left this month",
-      "trialRemaining": "{count, number} pages left in the trial",
+      "available": "Up to {limit, plural, one {# page} other {# pages}} per audit",
+      "remaining": "{count, plural, one {# page} other {# pages}} left this month",
+      "trialRemaining": "{count, plural, one {# page} other {# pages}} left in the trial",
       "verified": "Domain verified",
       "unverified": "Domain unverified",
       "verify": "Verify domain",
       "askAdmin": "Ask a project admin to verify the domain.",
       "resets": "Pool renews on {date} UTC.",
       "trialEnds": "Trial ends on {date} UTC.",
-      "active": "{count, number} audits are active. Wait for one to finish.",
+      "active": "{count, plural, one {# audit is} other {# audits are}} active. Wait for one to finish.",
       "viewActive": "View active audits",
       "loadingActive": "Loading active audits…",
       "noVisibleActive": "No active audits in projects you can access.",
-      "upgrade": "{plan} includes {pages, number} pages per audit and {pool, number} pages per month.",
+      "upgrade": "{plan} includes {pages, plural, one {# page} other {# pages}} per audit and {pool, plural, one {# page} other {# pages}} per month.",
       "compare": "Compare plans"
     },
     "runStopReasons": {
@@ -231,6 +231,12 @@
     },
     "detailsExpired": "Page details expired on {date}. Issue totals and audit history are still available.",
     "resumeExpired": "The 7-day resume window has ended. Start a new audit to crawl this site again.",
-    "discoveryLimited": "The URL discovery limit was reached. This audit may not include every reachable page."
+    "discoveryLimited": "The URL discovery limit was reached. This audit may not include every reachable page.",
+    "healthStrip": {
+      "healthScore": "Health Score",
+      "crawledPages": "Crawled pages",
+      "errors": "Errors",
+      "warnings": "Warnings"
+    }
   }
 }

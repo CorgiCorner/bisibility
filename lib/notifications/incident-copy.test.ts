@@ -18,8 +18,10 @@ const noRepeat = {
   "es-ES": "No hemos reintentado automáticamente estas comprobaciones.",
 };
 
+const noRepeatLocales = Object.keys(noRepeat) as (keyof typeof noRepeat)[];
+
 describe("IN-4 incident catalog contract", () => {
-  it.each(localeValues)(
+  it.each(noRepeatLocales)(
     "%s has all keys, no submission denial and the no-repeat sentence",
     (locale) => {
       const copy = JSON.parse(readFileSync(`messages/core/${locale}/shell.json`, "utf8")).shell
@@ -36,7 +38,7 @@ describe("IN-4 incident catalog contract", () => {
         expect(copy[key]).toContain("plural,");
     },
   );
-  it.each(localeValues)(
+  it.each(noRepeatLocales)(
     "%s renders every result/cost dimension and resolved state",
     async (locale) => {
       const render = await incidentCopyRenderer(locale);

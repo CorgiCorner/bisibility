@@ -23,7 +23,7 @@
         },
         "applicationPlan": {
           "label": "Plan de la aplicación",
-          "keywords": "facturación precio suscripción cloud alojamiento propio"
+          "keywords": "facturación precio suscripción cloud autoalojado"
         },
         "checkFrequency": {
           "label": "Frecuencia de comprobación",
@@ -35,7 +35,7 @@
         },
         "defaultDevice": {
           "label": "Dispositivo predeterminado",
-          "keywords": "móvil escritorio"
+          "keywords": "móvil ordenador"
         },
         "defaultLocation": {
           "label": "Ubicación predeterminada",
@@ -99,7 +99,7 @@
         },
         "conversions": {
           "label": "Conversiones",
-          "keywords": "conversion objetivo fuente principal eventos clave ingresos"
+          "keywords": "conversión objetivo fuente principal eventos clave ingresos"
         },
         "urlInspectionLimit": {
           "label": "Límite de inspección de URL",
@@ -114,8 +114,8 @@
           "keywords": "negocio audiencia productos objetivos agentes contexto"
         },
         "businessLocations": {
-          "label": "Ubicaciones de empresa",
-          "keywords": "empresa sucursal ubicación cid place id sujeto local"
+          "label": "Ubicaciones de negocio",
+          "keywords": "negocio sucursal ubicación cid place id sujeto local"
         }
       }
     },
@@ -134,7 +134,7 @@
       "team": "Equipo",
       "tracking": "Seguimiento",
       "context": "Contexto del proyecto",
-      "businessLocations": "Ubicaciones de empresa"
+      "businessLocations": "Ubicaciones de negocio"
     },
     "groups": {
       "project": "Proyecto",

@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Vykdymai",
+      "runsSections": "Vykdymų skyriai",
+      "schedules": "Grafikai"
+    },
+    "filters": {
+      "active": "Aktyvūs",
+      "all": "Visi",
+      "allSources": "Visi šaltiniai",
+      "allStatuses": "Visos būsenos",
+      "finished": "Užbaigti",
+      "needsAttention": "Reikalauja dėmesio",
+      "rankChecks": "Pozicijų patikros",
+      "runSource": "Vykdymo šaltinis",
+      "runStatus": "Vykdymo būsena",
+      "searchConsole": "Search Console",
+      "source": "Šaltinis:",
+      "status": "Būsena:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Peržiūrėkite vykdymų istoriją arba pasirinkite kitą būseną, kad rastumėte užbaigtus darbus.",
+      "activeTitle": "Šiuo metu nieko nevykdoma",
+      "clearFilters": "Išvalyti filtrus",
+      "filteredDescription": "Pakeiskite arba išvalykite filtrus, kad pamatytumėte kitus vykdymus.",
+      "filteredTitle": "Atitinkančių vykdymų nėra",
+      "historyDescription": "Čia atsiras pozicijų patikros, Prompt Tracker vykdymai ir Search Console importai.",
+      "historyTitle": "Vykdymų dar nėra",
+      "loadError": "Nepavyko įkelti vykdymų",
+      "manageSchedules": "Valdyti grafikus",
+      "nextPage": "Kitas puslapis",
+      "openSearchConsole": "Atidaryti Search Console",
+      "plannedDescription": "Suplanuotos pozicijų patikros čia atsiranda dar prieš pradedant.",
+      "plannedSearchConsoleDescription": "Search Console importai neturi grafikų.",
+      "plannedSearchConsoleTitle": "Nėra artėjančių Search Console vykdymų",
+      "plannedTitle": "Nėra artėjančių vykdymų",
+      "returnToFirstPage": "Grįžti į pirmą puslapį",
+      "runCount": "{count, plural, one {# vykdymas} few {# vykdymai} many {# vykdymo} other {# vykdymų}}",
+      "runs": "Vykdymai",
+      "searchConsoleDescription": "Importuokite Search Console duomenis, kad čia būtų rodoma jų vykdymų istorija.",
+      "searchConsoleTitle": "Search Console vykdymų dar nėra",
+      "staleDescription": "Žymeklis nebeatitinka šių filtrų. Norėdami tęsti, grįžkite į pirmą puslapį.",
+      "staleTitle": "Šis vykdymų puslapis paseno",
+      "tryAgainDescription": "Bandykite dar kartą. Jei problema kartojasi, grįžkite į pirmą puslapį.",
+      "upcomingRuns": "Artėjantys vykdymai",
+      "viewHistory": "Peržiūrėti vykdymų istoriją"
+    },
+    "table": {
+      "actions": "Veiksmai",
+      "actual": "faktinis",
+      "cost": "Sąnaudos",
+      "finalizedDays": "Užbaigtos dienos",
+      "notAvailable": "Neprieinama",
+      "notStarted": "Nepradėta",
+      "operation": "Užduotis",
+      "plannedUpdateFailed": "Nepavyko atnaujinti suplanuoto vykdymo. Bandykite dar kartą.",
+      "progress": "Eiga",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projekto vykdymai",
+      "rankCheck": "Pozicijų patikra",
+      "rankCheckApi": "API pozicijų patikra",
+      "rankCheckManual": "Rankinė pozicijų patikra",
+      "rankCheckRetry": "Pakartotinė pozicijų patikra",
+      "rankCheckScheduled": "Suplanuota pozicijų patikra",
+      "scope": "Apimtis",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console importas",
+      "started": "Pradėta",
+      "status": "Būsena",
+      "statusLegend": "Būsenų reikšmės",
+      "submitted": "Pateikta",
+      "targets": "Objektai",
+      "type": "Tipas",
+      "unit": "Vienetas",
+      "updatingPlannedRun": "Atnaujinamas suplanuotas vykdymas",
+      "keywordCount": "{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "reviewIssue": "Peržiūrėti problemą",
+      "reviewUsage": "Peržiūrėti biudžetą ir naudojimą",
+      "usageUnconfirmed": "Naudojimą reikia patvirtinti",
+      "connectProvider": "Prijungti tinkamą tiekėją",
+      "providerUnavailable": "Tiekėjas neprieinamas",
+      "workerUnavailable": "Foninis procesas neprieinamas",
+      "marketPaused": "Rinka pristabdyta",
+      "noActiveKeywords": "Nėra aktyvių raktinių žodžių",
+      "reviewBlocker": "Peržiūrėti, kas blokuoja šį vykdymą",
+      "targetProgress": "{completed, number} / {total, plural, one {# objektas} few {# objektai} many {# objekto} other {# objektų}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# užbaigta diena} few {# užbaigtos dienos} many {# užbaigtos dienos} other {# užbaigtų dienų}}",
+      "aiTrackingRun": "Prompt Tracker matavimas",
+      "sampleCount": "Imtys: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# imtis} few {# imtys} many {# imties} other {# imčių}}",
+      "costUnknown": "Sąnaudos nepatvirtintos",
+      "knownCost": "Žinomos sąnaudos {cost} + nepatvirtintos",
+      "actualCost": "Sąnaudos {cost}",
+      "planRequired": "Blokuota: reikalingas planas",
+      "verifyProvider": "Blokuota: reikia patvirtinti tiekėją",
+      "blockReason": "Blokuota: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Veiksmai: {title}",
+      "deleteRun": "Ištrinti vykdymą",
+      "plannedUpdateFailed": "Nepavyko atnaujinti suplanuoto vykdymo. Bandykite dar kartą.",
+      "runNow": "Vykdyti dabar",
+      "skipOnce": "Praleisti vieną kartą",
+      "viewDetails": "Peržiūrėti išsamią informaciją"
+    },
+    "timeline": {
+      "all": "Visi",
+      "active": "Vykdomi",
+      "upcoming": "Laukia pradžios",
+      "history": "Istorija",
+      "sections": "Vykdymų laiko juosta",
+      "activeHint": "Anksčiausiai pradėti pirmiausia",
+      "upcomingHint": "Anksčiausi pirmiausia.",
+      "historyHint": "Pirmiausia rodomi vėliausiai užbaigti vykdymai",
+      "noActiveKeywords": "Nėra aktyvių raktinių žodžių",
+      "when": "Kada",
+      "finishedAt": "Užbaigta",
+      "plannedFor": "Suplanuota",
+      "retryFrom": "Pakartojimas nuo",
+      "readyFrom": "Paruošta nuo",
+      "parallelWorkers": "Foniniai procesai gali veikti lygiagrečiai.",
+      "oldestFirst": "Seniausi pirmiausia",
+      "newestFirst": "Naujausi pirmiausia",
+      "waiting": "Laukia pradžios",
+      "waitingHint": "Laukiantys vykdymai. Datos rodomos taip, kaip buvo įrašytos.",
+      "due": "Pradžios laikas praėjo",
+      "dueHint": "Laukiantis darbas, kurio įrašytas pradžios ar pakartojimo laikas jau praėjo.",
+      "later": "Suplanuota vėliau",
+      "laterHint": "Laukiama būsimo suplanuoto laiko.",
+      "pastFailuresHint": "Ankstesni vykdymai, pasibaigę problema. Tai nėra dabar laukiantys vykdymai.",
+      "attention": "Reikalauja dėmesio",
+      "pastScheduled": "Planuotas laikas praėjo",
+      "pastScheduledDays": "Nepradėta · nuo suplanuoto laiko praėjo {count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Suplanuotas",
+        "description": "AI matavimas laukia, kada bus pradėtas."
+      },
+      "running": {
+        "label": "Vykdomas",
+        "description": "Apdorojamos AI matavimo imtys."
+      },
+      "completed": {
+        "label": "Užbaigtas",
+        "description": "AI matavimas užbaigtas."
+      },
+      "partial": {
+        "label": "Dalinis",
+        "description": "Sėkmingai užbaigta tik dalis AI matavimo."
+      },
+      "blocked": {
+        "label": "Blokuotas",
+        "description": "AI matavimo nepavyko tęsti."
+      },
+      "failed": {
+        "label": "Nepavykęs",
+        "description": "AI matavimas nepavyko."
+      },
+      "cancelled": {
+        "label": "Atšauktas",
+        "description": "AI matavimas buvo atšauktas."
+      },
+      "skipped": {
+        "label": "Praleistas",
+        "description": "AI matavimas buvo praleistas. Peržiūrėkite priežastį."
+      },
+      "cost_limit_exceeded": {
+        "label": "Viršytas sąnaudų limitas",
+        "description": "AI matavimas buvo praleistas, nes buvo viršytas jo sąnaudų limitas."
+      },
+      "status_unavailable": {
+        "label": "Būsena neprieinama",
+        "description": "Nepavyko nustatyti AI matavimo būsenos."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker rezultatai",
+      "back": "Grįžti į vykdymus",
+      "next": "Kitos imtys",
+      "empty": "Šiam vykdymui nebuvo išsaugota imčių.",
+      "answer": "Išsaugotas atsakymas",
+      "citations": "Cituojami puslapiai",
+      "observed": "Stebėta",
+      "model": "Modelis",
+      "measurement": "Matavimas",
+      "measurements": {
+        "answer_present": "Atsakymas prieinamas",
+        "aio_not_present": "AI Overview nėra",
+        "partial": "Dalinis rezultatas",
+        "unavailable": "Neprieinama",
+        "failed": "Nepavyko",
+        "unknown": "Nežinoma"
+      }
+    },
+    "summary": {
+      "title": "Patikros santrauka",
+      "withdrawn": "Ši santrauka buvo atšaukta.",
+      "down": "Smuko",
+      "up": "Pakilo",
+      "failed": "Nepavyko",
+      "under_review": "Tikrinama",
+      "quiet": "Be pokyčių / naujas",
+      "unavailable": "Patikra neprieinama",
+      "openRuns": "Atidaryti vykdymų puslapyje",
+      "thresholds": "Top {topN}; pokytis {positionMove}+ pozicijų",
+      "version": "Santraukos versija {version}",
+      "keyword": "Raktinis žodis",
+      "market": "Rinka",
+      "positions": "Ankstesnė → dabartinė",
+      "incident": "{count, plural, one {# susijęs incidentas} few {# susiję incidentai} many {# susijusio incidento} other {# susijusių incidentų}}",
+      "run": "Vykdymas {run}",
+      "classification": "Klasifikacija skaitymo metu: {classification}",
+      "noResult": "Nėra rezultato"
+    }
+  }
+}

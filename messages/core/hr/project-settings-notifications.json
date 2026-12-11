@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanali",
+      "description": "Kamo se šalje upozorenje nakon što se aktivira. Uvjeti upozorenja konfiguriraju se na zaslonu „Upozorenja”.",
+      "eventsAndChannels": "Događaji i kanali",
+      "event": "Događaj",
+      "inApp": "U aplikaciji",
+      "email": "Email",
+      "alertFired": "Pokrenuto upozorenje",
+      "checkComplete": "Obavijesti o provjerama",
+      "importFinished": "Uvoz dovršen",
+      "invite": "Pozivnica",
+      "weeklyReport": "Tjedno izvješće",
+      "unavailable": "Kanal {label} nije dostupan",
+      "unavailableHelp": "Crta znači da kanal ne postoji za taj događaj - tjedno izvješće dolazi emailom i šalje se samo jednom tjedno. Emailovi s pozivnicama transakcijski su i šalju se pozvanom korisniku; ove postavke njih ne kontroliraju.",
+      "saveError": "Status spremanja nije bilo moguće potvrditi. Prikazuju se spremljene postavke.",
+      "providerIncident": "Incidenti pružatelja"
+    },
+    "delivery": {
+      "title": "Adresa za isporuku",
+      "description": "Adresa koja prima emailove s obavijestima.",
+      "manageEmail": "Upravljaj email adresom",
+      "deliveredTo": "Obavijesti se isporučuju na <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Obavijesti o provjerama",
+      "modes": {
+        "all": "Sve",
+        "important": "Važno",
+        "none": "Ništa"
+      },
+      "descriptions": {
+        "all": "Ručni sažeci i svaki zakazani interval provjere.",
+        "important": "Ručni sažeci, značajne promjene i greške.",
+        "none": "Bez sažetaka provjera. Incidenti pružatelja imaju zaseban prekidač."
+      },
+      "checkNotificationTopN": "Ulaz u top-N ili izlaz iz njega",
+      "checkNotificationPositionMove": "Minimalni pomak pozicije",
+      "thresholdError": "Unesite cijeli broj od 1 do 100.",
+      "significantChange": "Značajna promjena",
+      "positions": "pozicija",
+      "optionDescriptions": {
+        "all": "Svaki sažetak provjere",
+        "important": "Značajne promjene i greške",
+        "none": "Sažeci provjera isključeni"
+      }
+    }
+  }
+}

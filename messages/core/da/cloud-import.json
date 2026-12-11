@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Opret et engangstoken til migrering, der giver en self-hostet instans lov til at overføre sine data til dette hostede projekt.",
+      "cloudLayoutDescription": "Cloud: fokuseret opsætning og importopgaver til dit projekt.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Import af instans",
+      "instanceDescription": "Opret et engangstoken til migrering, der giver en anden bisibility-instans lov til at overføre sine data til dette projekt.",
+      "instanceTitle": "Importér fra en anden instans"
+    },
+    "screen": {
+      "backToSetup": "Tilbage til opsætning",
+      "cloudSubtitle": "Opret et engangstoken, så en self-hostet instans kan overføre sine data til dette projekt.",
+      "cloudTitle": "Importér fra self-host",
+      "instanceSubtitle": "Opret et engangstoken, så en anden instans kan overføre sine data til dette projekt.",
+      "instanceTitle": "Importér fra en anden instans",
+      "onboardSubtitle": "Dette bliver dit nye hostede projekt.",
+      "onboardTitle": "Importér dine self-hostede data",
+      "settings": "Indstillinger"
+    },
+    "source": {
+      "instance": "kildeinstans",
+      "selfHost": "self-hostet instans"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Trin {current, number} af {total, number}"
+    },
+    "token": {
+      "activeDescription": "Værdien er skjult. Roter tokenet, hvis du skal bruge en kopi.",
+      "activeTitle": "Der findes et aktivt token",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Giver én {source} lov til at overføre sin eksport til <workspace>{project}</workspace>.",
+      "copy": "Kopiér {label}",
+      "createdBy": "Oprettet af {email}",
+      "createdTitle": "Token oprettet",
+      "create": "Opret migreringstoken",
+      "creating": "Opretter token",
+      "defaultSource": "self-hostet instans",
+      "destinationUrl": "Destinations-URL",
+      "error": {
+        "create": "Tokenet kunne ikke oprettes",
+        "generic": "Handlingen med migrationstokenet mislykkedes. Prøv igen.",
+        "notActive": "Dette migreringstoken er ikke længere aktivt. Opret et nyt token for at fortsætte.",
+        "rateLimited": "For mange forespørgsler om migrationstoken. Prøv igen om lidt.",
+        "regenerate": "Tokenet kunne ikke roteres",
+        "revoke": "Tokenet kunne ikke tilbagekaldes",
+        "tokenUsed": "Dette migrationstoken er allerede brugt. Opret et nyt token for at fortsætte.",
+        "writeLocked": "Styring af migreringstoken er ikke tilgængelig, mens projektet er skrivebeskyttet. Gå tilbage til »Migreringsindstillinger« for at afslutte eller annullere migreringen først."
+      },
+      "expires": "Udløber",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Udløber nu} one {Udløber om # minut} other {Udløber om # minutter}}",
+      "header": "Migreringstoken",
+      "noneDescription": "Opret et token for at starte en import. Det vises én gang, udløber om 60 minutter og forbruges efter en vellykket import.",
+      "noneTitle": "Intet aktivt token",
+      "noTokenIssued": "Der blev ikke udstedt et token. Intet blev afsløret.",
+      "readOnlyRole": "Migreringsstyring er tilgængelig for projektadministratorer og ejere.",
+      "regenerating": "Roterer token",
+      "remaining": "{count, plural, =0 {udløber nu} one {# minut tilbage} other {# minutter tilbage}}",
+      "reusable": "Kan genbruges",
+      "reusableDetails": "kan genbruges",
+      "revoke": "Tilbagekald token",
+      "revoking": "Tilbagekalder",
+      "roll": "Roter token",
+      "scope": "Omfang {scope}",
+      "scopeFull": "Hele projektet",
+      "scopeKeywords": "Keywords",
+      "security": {
+        "cloud": "Tokenet giver kun importadgang til dette projekt, aldrig til dine providere eller fakturering. Det udløber automatisk og kan tilbagekaldes når som helst, før det bruges.",
+        "instance": "Tokenet giver kun importadgang til dette projekt, aldrig til provider-adgangsoplysninger. Det udløber automatisk og kan tilbagekaldes når som helst, før det bruges."
+      },
+      "singleUse": "Engangsbrug",
+      "singleUseDetails": "engangsbrug",
+      "scopeLabel": "Omfang",
+      "targetProject": "Målprojekt",
+      "tryAgain": "Prøv igen",
+      "valueHidden": "Kopiér dette token nu. Af sikkerhedshensyn kan det ikke vises igen, når du opdaterer eller forlader siden."
+    },
+    "reachability": {
+      "copy": "Kopiér kommando",
+      "destinationFollowUp": "Brug den genererede HTTPS-URL som Destinations-URL på kilden, og lad kommandoen køre, indtil overførslen er færdig. <learnMore>Læs mere</learnMore>.",
+      "intro": "Denne adresse kan kun nås på denne maskine. Gør den midlertidigt tilgængelig med en Quick Tunnel.",
+      "runningLocal": "Kører lokalt?",
+      "sourceFollowUp": "Indsæt den genererede HTTPS-URL her, og kør kompatibilitetstjekket igen. <learnMore>Læs mere</learnMore>.",
+      "unreachable": "Hvis destinationen ikke kan nås fra denne instans, så brug en midlertidig Cloudflare Tunnel, eller importér en ZIP-pakke i stedet."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Overførslen er fuldført. {visibility, select, none {} other {{visibility} }}Tilslut dine providere igen for at genoptage tjek.",
+        "imported": "Importeret {items}. {visibility, select, none {} other {{visibility} }}Forbind providere igen for at genoptage tjek.",
+        "importedWithSkipped": "Importeret {items}. {skipped} sprunget over. {visibility, select, none {} other {{visibility} }}Forbind providere igen for at genoptage tjek.",
+        "visibilityNote": "{count, plural, one {# modtaget historikrække har ukendt dybde.} other {# modtagne historikrækker har ukendt dybde.}} Tjek med ukendt dybde opdaterer ikke Synlighed. Berørte keywords tæller stadig med i den samlede dækning."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# alert-regel} other {# alert-regler}}",
+        "alertRulesSkipped": "{count, plural, one {# alert-regel} other {# alert-regler}}",
+        "competitors": "{count, plural, one {# konkurrent} other {# konkurrenter}}",
+        "competitorsSkipped": "{count, plural, one {# konkurrent} other {# konkurrenter}}",
+        "history": "{count, plural, one {# historikrække} other {# historikrækker}}",
+        "historySkipped": "{count, plural, one {# historikrække} other {# historikrækker}}",
+        "historyUnknownDepth": "{count, plural, one {# modtaget historikrække med ukendt dybde} other {# modtagne historikrækker med ukendt dybde}}",
+        "keywords": "{count, plural, one {# keyword} other {# keywords}}",
+        "keywordsCreated": "{count, plural, one {# nyt keyword} other {# nye keywords}}",
+        "keywordsSkipped": "{count, plural, one {# keyword} other {# keywords}}",
+        "notificationPreferences": "{count, plural, one {# notifikationspræference} other {# notifikationspræferencer}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# notifikationspræference} other {# notifikationspræferencer}}",
+        "savedViews": "{count, plural, one {# gemt visning} other {# gemte visninger}}",
+        "savedViewsSkipped": "{count, plural, one {# gemt visning} other {# gemte visninger}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importeret alert-regel} other {# importerede alert-regler}}",
+        "alertRulesSkipped": "{count, plural, one {# alert-regel sprunget over} other {# alert-regler sprunget over}}",
+        "competitors": "{count, plural, one {# importeret konkurrent} other {# importerede konkurrenter}}",
+        "competitorsSkipped": "{count, plural, one {# konkurrent sprunget over} other {# konkurrenter sprunget over}}",
+        "history": "{count, plural, one {# importeret historikrække} other {# importerede historikrækker}}",
+        "historySkipped": "{count, plural, one {# historikrække sprunget over} other {# historikrækker sprunget over}}",
+        "historyUnknownDepth": "{count, plural, one {# modtaget historikrække med ukendt dybde} other {# modtagne historikrækker med ukendt dybde}}",
+        "keywords": "{count, plural, one {# importeret keyword} other {# importerede keywords}}",
+        "keywordsCreated": "{count, plural, one {# nyt keyword oprettet} other {# nye keywords oprettet}}",
+        "keywordsSkipped": "{count, plural, one {# keyword sprunget over} other {# keywords sprunget over}}",
+        "notificationPreferences": "{count, plural, one {# importeret notifikationspræference} other {# importerede notifikationspræferencer}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# notifikationspræference sprunget over} other {# notifikationspræferencer sprunget over}}",
+        "savedViews": "{count, plural, one {# importeret gemt visning} other {# importerede gemte visninger}}",
+        "savedViewsSkipped": "{count, plural, one {# gemt visning sprunget over} other {# gemte visninger sprunget over}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Download fejllog",
+      "failed": {
+        "fallback": "Importen kunne ikke gennemføres. Generér et nyt token, og send igen.",
+        "followUp": "Alt, der allerede er importeret, bliver i projektet.",
+        "stopped": "Overførslen stoppede ved {progress, number} %.",
+        "timedOut": "Importen nåede tidsgrænsen. Generér et nyt token, og send igen."
+      },
+      "importingDescription": "Overfører keywords, placeringshistorik, tags og alert-regler til dette projekt.",
+      "importingPill": "Overfører",
+      "importingTitle": "Overførsel i gang",
+      "importJob": "Importjob",
+      "newToken": "Nyt token",
+      "notesPill": "Noter",
+      "notesTitle": "Gendannet med noter",
+      "openProject": "Åbn projekt",
+      "pending": "afventer",
+      "readyDescription": "Del engangstokenet med kildeinstansen for at starte overførslen.",
+      "readyPill": "Klar",
+      "readyTitle": "Klar til at modtage",
+      "receivingDescription": "Modtager eksportpakken fra {source}.",
+      "receivingPill": "Modtager",
+      "receivingTitle": "Modtager pakke",
+      "retryFromSource": "Send derefter igen fra kilden.",
+      "successPill": "Færdig",
+      "successTitle": "Overførsel fuldført",
+      "failedPill": "Fejlet",
+      "failedTitle": "Overførsel fejlede"
+    }
+  }
+}

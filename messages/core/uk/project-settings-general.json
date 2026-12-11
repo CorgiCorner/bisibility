@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Після підтвердження",
+      "cancel": "Скасувати",
+      "competitorHistory": "Старі результати конкурентів залишаються за старим доменом; нові порівнюють із новим.",
+      "confirmationFirst": "Залиште поле підтвердження порожнім, щоб задати перший домен",
+      "confirmationFirstError": "Залиште поле підтвердження порожнім, щоб задати перший домен цього проєкту.",
+      "confirmationMustMatch": "Підтвердження має збігатися з {domain}.",
+      "confirmationWithDomain": "Введіть {domain} для підтвердження",
+      "confirm": "Підтвердити зміну домену",
+      "confirming": "Підтвердження",
+      "description": "Змінює домен, який цей проєкт відстежує в нових перевірках.",
+      "error": "Не вдалося змінити домен.",
+      "futureChecks": "Попередні перевірки залишаються без змін. Нові враховують новий домен і його піддомени.",
+      "newDomain": "Новий домен",
+      "title": "Підтвердьте новий домен проєкту",
+      "recommendNewProjectTitle": "Найкраще для проєктів без даних",
+      "recommendNewProjectBody": "Якщо проєкт уже має історію, створіть новий проєкт, щоб не змішувати дані старого й нового доменів.",
+      "createNewProject": "Створити новий проєкт",
+      "learnMoreDocs": "Як зміна домену впливає на історію"
+    },
+    "projectDetails": {
+      "changeDomain": "Змінити домен",
+      "copyProjectId": "Скопіювати ID проєкту",
+      "description": "Назва, домен та ID цього проєкту.",
+      "domain": "Домен",
+      "domainHelp": "Перевірка зараховує результат як ваш, якщо в ньому є цей домен. Для зміни потрібне підтвердження.",
+      "name": "Назва проєкту",
+      "nameRequired": "Введіть назву проєкту.",
+      "nameTooLong": "Назва проєкту може містити щонайбільше 120 символів.",
+      "projectId": "ID проєкту",
+      "saveError": "Не вдалося зберегти дані проєкту.",
+      "title": "Дані проєкту"
+    },
+    "validation": {
+      "confirmationTooLong": "Підтвердження може містити щонайбільше 253 символи.",
+      "domainTooLong": "Домен може містити щонайбільше 253 символи.",
+      "invalidDomain": "Введіть домен, наприклад example.com."
+    },
+    "domainVerification": {
+      "title": "Підтвердження домену",
+      "description": "Підтвердьте право власності, щоб розблокувати функції для вашого домену.",
+      "verifiedDns": "Підтверджено через DNS",
+      "verifiedSearch": "Підтверджено через Search Console",
+      "unverified": "Не підтверджено",
+      "recordHost": "Хост TXT-запису",
+      "recordValue": "Значення TXT-запису",
+      "copy": "Скопіювати значення",
+      "startDns": "Використати DNS TXT",
+      "startSearch": "Використати Search Console",
+      "check": "Перевірити зараз",
+      "error": "Не вдалося оновити підтвердження домену. Спробуйте ще раз.",
+      "copied": "Скопійовано.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Додайте наведений вище запис TXT у Cloudflare DNS зі статусом проксі Лише DNS (TTL Auto) і натисніть Перевірити зараз.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Підключіть підтверджений ресурс Google Search Console для цього домену, а потім натисніть Перевірити зараз.",
+      "searchConsoleConnect": "Підключити Google Search Console",
+      "notFound": "Підтвердження права власності ще не знайдено. Додайте запис або підключіть Search Console і спробуйте знову.",
+      "recordFullHost": "Повний хост"
+    }
+  }
+}

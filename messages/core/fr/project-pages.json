@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Étiqueter la sélection",
+      "choose": "Étiqueter",
+      "check": "Vérifier les Core Web Vitals",
+      "clear": "Effacer",
+      "remove": "Retirer l’étiquette",
+      "selected": "{count, plural, one {# sélectionnée} many {# sélectionnées} other {# sélectionnées}}"
+    },
+    "byTag": {
+      "addToPages": "Ajouter aux pages",
+      "cancel": "Annuler",
+      "columns": {
+        "actions": "Actions",
+        "existing": "Existantes",
+        "keywords": "Mots-clés",
+        "new": "Nouvelles",
+        "removed": "Retirées",
+        "pages": "Pages",
+        "rule": "Règle",
+        "tag": "Étiquette",
+        "type": "Type"
+      },
+      "edit": "Modifier la règle",
+      "empty": "Aucune étiquette n’est encore associée à des pages.",
+      "hide": "Masquer",
+      "keywordOnly": "{count, plural, one {# autre étiquette s’applique uniquement aux mots-clés : {names}} many {# autres étiquettes s’appliquent uniquement aux mots-clés : {names}} other {# autres étiquettes s’appliquent uniquement aux mots-clés : {names}}}",
+      "kind": {
+        "manual": "À la main",
+        "path_pattern": "Motif de chemin",
+        "sitemap": "Sitemap",
+        "url_list": "Liste d’URL"
+      },
+      "lead": "Un seul jeu d’étiquettes pour tout le projet : une même étiquette peut s’appliquer à la fois aux pages et aux mots-clés.",
+      "manage": "Gérer les étiquettes dans « Paramètres »",
+      "remove": "Retirer des pages",
+      "removeBody": "L’étiquette reste associée aux mots-clés. Les associations aux pages et la règle de page sont supprimées.",
+      "removeConfirm": "Retirer des pages",
+      "removeTitle": "Retirer {name} des pages",
+      "ruleHand": "ajoutée à la main",
+      "ruleUrls": "{count, plural, one {# URL} many {# URL} other {# URL}}",
+      "show": "Afficher",
+      "tableLabel": "Étiquettes sur les pages"
+    },
+    "columns": {
+      "aiCitations": "Citations IA",
+      "clicks": "Clics",
+      "conversions": "Conv.",
+      "conversionsConnect": "Connecter les analytics",
+      "conversionsEmpty": "Aucune conversion pour cette page sur la période.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Impr.",
+      "index": "Index",
+      "keywords": "Mots-clés",
+      "openUrl": "Ouvrir {path}",
+      "page": "Page",
+      "position": "Pos.",
+      "sessions": "Sessions",
+      "sitemap": "Sitemap",
+      "status": "Statut",
+      "tags": "Étiquettes",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Ajouter une note",
+      "annotationLabel": "Moment du changement",
+      "annotationOption": "Annotation · {date} · {title}",
+      "caveat": "Cela indique une tendance, pas une preuve. D’autres événements, comme les mises à jour Google, affectent les deux groupes. Voir les marqueurs G.",
+      "changed": "Modifiées",
+      "chartLabel": "Évolution indexée",
+      "chooseAnnotation": "Choisir une annotation",
+      "dayOf": "Jour {day, number} sur 28. Variation en pourcentage de {metric} par rapport {day, plural, one {au jour} many {aux # jours} other {aux # jours}} précédant le changement.",
+      "differenceLabel": "Différence",
+      "emptyAnnotations": "Aucune annotation pour le moment.",
+      "emptyAnnotationsAction": "Ajouter une note",
+      "emptyOverlap": "Ces étiquettes couvrent les mêmes pages, donc il n’y a pas de groupe inchangé.",
+      "emptyTags": "Aucune étiquette de page pour le moment.",
+      "emptyTagsAction": "Étiqueter des pages",
+      "finished": "Terminé",
+      "forecastLabel": "Attendu à ce stade",
+      "forecastUnavailable": "La prévision n’est pas disponible dans cette version",
+      "groupDetail": "{count, plural, one {# page} many {# pages} other {# pages}}, {metric} par rapport à avant",
+      "madeToday": "La modification a été effectuée aujourd’hui. Les premiers résultats apparaîtront demain.",
+      "metric": {
+        "clicks": "Clics",
+        "impressions": "Impressions",
+        "sessions": "Sessions"
+      },
+      "metricLabel": "Métrique",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Surveillance",
+      "notEnough": "Données insuffisantes",
+      "notEnoughClicks": "Données insuffisantes pour les clics, essaie les impressions",
+      "overlap": "{count, plural, one {# page porte les deux étiquettes et est exclue des deux groupes.} many {# pages portent les deux étiquettes et sont exclues des deux groupes.} other {# pages portent les deux étiquettes et sont exclues des deux groupes.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} pts par rapport aux pages inchangées} negative {{points, number} pts par rapport aux pages inchangées} other {0 pts par rapport aux pages inchangées}}",
+      "seriesChanged": "Pages modifiées",
+      "seriesUnchanged": "Pages inchangées",
+      "source": {
+        "analytics": "analytics principal",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Étiquette : {name} · {pages, plural, one {# page} many {# pages} other {# pages}}",
+      "unchanged": "Inchangées",
+      "unconnected": "Connecte {source} pour utiliser cette métrique",
+      "waiting": "En attente"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# page vérifiée} many {# pages vérifiées} other {# pages vérifiées}}.",
+      "error": {
+        "invalid_key": "La clé API PageSpeed Insights a été refusée.",
+        "no_sample": "Sélectionne des pages qui appartiennent à ce projet.",
+        "not_connected": "Connecte PageSpeed Insights avant la vérification.",
+        "quota": "Le quota PageSpeed Insights est atteint. Réessaie plus tard."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "À améliorer",
+      "none": "-",
+      "pass": "Réussi",
+      "poor": "Médiocre",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Données de terrain d’utilisateurs réels",
+        "lab": "Estimation en laboratoire",
+        "origin": "Données de terrain au niveau de l’origine"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Les pages ajoutées ultérieurement sont incluses automatiquement",
+      "cancel": "Annuler",
+      "errors": {
+        "exclude_invalid": "Saisis un motif d’exclusion qui commence par /.",
+        "invalid_url": "Saisis un chemin ou une URL de ce site.",
+        "must_start_with_slash": "Un motif doit commencer par /.",
+        "required": "Saisis un motif.",
+        "sitemap_required": "Choisis un sitemap.",
+        "tag_required": "Saisis un nom d’étiquette.",
+        "too_long": "Ce motif est trop long.",
+        "too_many_urls": "Une règle peut lister au plus 2 000 URL.",
+        "too_many_wildcards": "Un motif peut utiliser au plus 16 caractères génériques."
+      },
+      "exclude": "Exclure",
+      "excludeAdd": "Ajouter",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Retirer {pattern}",
+      "handNote": "Aucune règle ne sélectionne de pages. Ajoute cette étiquette aux pages manuellement.",
+      "keywordHint": "{name} est déjà associée à {count, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}}",
+      "pattern": "Motif",
+      "patternHint": "'{slug}' = un segment de chemin. * = n’importe quels caractères.",
+      "preview": "Correspond à {count, plural, one {# page} many {# pages} other {# pages}}",
+      "previewFailed": "L’aperçu n’a pas pu être chargé.",
+      "previewMore": "et {count, number} de plus",
+      "rule": "Règle",
+      "save": "Enregistrer l’étiquette",
+      "saveFailed": "L’étiquette n’a pas pu être enregistrée.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Choisir un sitemap",
+      "sitemapEmpty": "Aucune URL de sitemap n’est connue pour le moment.",
+      "tag": "Étiquette",
+      "tagHint": "Choisis une étiquette existante ou saisis-en une nouvelle.",
+      "tagKeywords": "Étiqueter aussi les mots-clés qui ciblent ces pages",
+      "titleEdit": "Modifier {name}",
+      "titleNew": "Nouvelle étiquette",
+      "urls": "Liste d’URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Une page apparaît ici lorsqu’une source détecte son URL. Ces sources peuvent alimenter cette liste.",
+      "filtered": "Aucune page ne correspond à ces filtres.",
+      "title": "Aucune page pour le moment"
+    },
+    "existing": {
+      "allTags": "Toutes les étiquettes",
+      "columns": {
+        "existing": "Existantes",
+        "existingMetric": "Existantes · {metric}",
+        "fresh": "Nouvelles",
+        "freshMetric": "Nouvelles · {metric}",
+        "share": "Part des nouvelles",
+        "tag": "Étiquette"
+      },
+      "disabled": "{source} n’est pas connecté",
+      "disabledConversions": "Connecte une source analytics pour afficher le graphique des conversions",
+      "emptyBody": "Un instantané correspond à la date et à la liste des URL présentes ce jour-là. Les métriques restent dans chaque source ; chacune peut ainsi être ventilée entre les pages présentes le jour de l’instantané et celles ajoutées ensuite.",
+      "emptyTitle": "Aucun instantané de pages pour le moment",
+      "metric": {
+        "ai_cites": "Citations IA",
+        "clicks": "Clics",
+        "conversions": "Conversions",
+        "option": "{metric} · {source}",
+        "sessions": "Sessions"
+      },
+      "metricLabel": "Métrique",
+      "noSource": "Connecte Search Console, les analytics ou la visibilité IA pour comparer les pages présentes le jour de l’instantané et les pages ajoutées ensuite.",
+      "rolling": "Le nombre de sessions couvre les 28 derniers jours et ne correspond pas à un total quotidien.",
+      "series": {
+        "existing": "Pages existantes",
+        "fresh": "Nouvelles pages",
+        "removed": "Pages retirées"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "28 derniers jours",
+        "since": "Depuis l’instantané"
+      },
+      "spanLabel": "Période",
+      "summaryExisting": "Pages existantes {total, number} · {pages, number} sur {snapshot, plural, one {# page} many {# pages} other {# pages}}",
+      "summaryFresh": "Nouvelles pages {total, number} · {pages, plural, one {# page ajoutée} many {# pages ajoutées} other {# pages ajoutées}} après l’instantané",
+      "summaryRemoved": "Retirées {total, number} · {pages, plural, one {# page sortie} many {# pages sorties} other {# pages sorties}} du sitemap",
+      "tableLabel": "Pages existantes et nouvelles par étiquette",
+      "title": "{metric}, cumul depuis l’instantané"
+    },
+    "filters": {
+      "any": "Tous",
+      "clear": "Effacer les filtres",
+      "index": "Index",
+      "label": "Filtres",
+      "sitemap": "Sitemap",
+      "source": "Source",
+      "title": "Filtres",
+      "coverage": "État de couverture",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Non vérifié",
+        "needs_work": "À améliorer",
+        "pass": "Réussi",
+        "poor": "Médiocre"
+      },
+      "clearCoverage": "Effacer l’état de couverture {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexée",
+      "inspection_failed": "Échec de l’inspection",
+      "not_checked": "Non vérifiée",
+      "not_indexed": "Non indexée"
+    },
+    "columnNotConnected": "{source} n’est pas connecté",
+    "keywordsLink": "Mots-clés pour {path}",
+    "loadFailed": "La liste des pages n’a pas pu être chargée.",
+    "missing": "Aucune donnée {source} pour cette page.",
+    "paste": {
+      "added": "{count, plural, one {# ajoutée} many {# ajoutées} other {# ajoutées}}",
+      "cancel": "Annuler",
+      "description": "Une URL ou un chemin par ligne, 500 lignes au plus.",
+      "existing": "{count, plural, one {# déjà présente} many {# déjà présentes} other {# déjà présentes}}",
+      "label": "URL",
+      "line": "Ligne {line, number} : {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Lignes refusées",
+      "submit": "Ajouter des pages",
+      "title": "Coller des URL"
+    },
+    "plausibleWindow": "Plausible conserve les données sur une période glissante de 28 jours.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Cette URL est sur un autre site.",
+      "invalid": "Saisis une URL ou un chemin de ce site.",
+      "missingDomain": "Ce projet n’a pas de domaine de site.",
+      "tooMany": "Tu peux ajouter jusqu’à 50 000 URL en une seule mise à jour.",
+      "tooManyLines": "Colle au plus 500 lignes."
+    },
+    "refresh": {
+      "done": "Pages actualisées ({count, number}).",
+      "failed": "Les pages n’ont pas pu être actualisées."
+    },
+    "search": {
+      "label": "Recherche par chemin",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Toutes",
+      "inSnapshot": "Dans l’instantané",
+      "listed": "Dans le sitemap",
+      "new": "Nouvelles",
+      "notListed": "Hors sitemap",
+      "removed": "Retirées"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# page} many {# pages} other {# pages}}",
+      "bannerRegistry": "Ce projet n’avait pas de sitemap, donc l’instantané liste chaque page du registre. Les métriques ne sont pas copiées. Chaque source conserve son propre historique quotidien.",
+      "bannerSitemap": "Les métriques ne sont pas copiées. Chaque source conserve son propre historique quotidien ; chaque métrique peut ainsi être ventilée entre les pages présentes ce jour-là et celles ajoutées ensuite.",
+      "bannerTitle": "Instantané {label} · {date}",
+      "button": "Enregistrer l’instantané de pages",
+      "cancel": "Annuler",
+      "confirmBody": "Le nouvel instantané devient la référence de comparaison. L’actuel est archivé, pas supprimé.",
+      "confirmTitle": "Enregistrer un nouvel instantané de pages ?",
+      "dateLabel": "Référence {date}",
+      "failed": "L’instantané n’a pas pu être enregistré.",
+      "openAnnotations": "Ouvrir dans les annotations",
+      "replace": "Enregistrer le nouvel instantané",
+      "taken": "Instantané de pages enregistré ({count, plural, one {# page} many {# pages} other {# pages}}).",
+      "results": "Voir les résultats depuis cet instantané"
+    },
+    "status": {
+      "gone": "Disparue · Jour {day, number}",
+      "in_snapshot": "Dans l’instantané",
+      "new": "Nouvelle · Jour {day, number}",
+      "redirected": "Redirigée · Jour {day, number}",
+      "removed": "Retirée · Jour {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Listée",
+      "notListed": "Non listée",
+      "notChecked": "Sitemap non vérifié",
+      "notCheckedCell": "Non vérifiée",
+      "notCheckedHint": "Disponible après la lecture du sitemap du projet par le suivi dédié.",
+      "lastRead": "Dernière lecture réussie : {date} UTC",
+      "freshnessHint": "La présence dans le sitemap s’appuie sur les lectures réussies des 48 dernières heures. Les pages détectées pour la première fois après une lecture de sitemap restent non vérifiées jusqu’à ce que chaque sitemap soit relu.",
+      "absenceNotChecked": "Hors sitemap : non vérifiée"
+    },
+    "sourceKind": {
+      "ai_citation": "Citations IA",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversions",
+      "manual": "Manuel",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Ajouter une source",
+      "connect": "Connecter",
+      "hint": "Source principale pour Sessions et Conv. Clique pour changer.",
+      "label": "Colonnes de",
+      "paste": "Coller des URL",
+      "refresh": "Actualiser maintenant",
+      "refreshing": "Actualisation",
+      "state": {
+        "beta": "Bêta",
+        "connected": "Connecté",
+        "not_connected": "Non connecté"
+      }
+    },
+    "tableLabel": "Pages du projet",
+    "tabs": {
+      "all": "Toutes les pages",
+      "byTag": "Par étiquette",
+      "compare": "Comparer",
+      "existingVsNew": "Existantes vs nouvelles",
+      "navigation": "Vues des pages"
+    },
+    "tags": {
+      "all": "Toutes les étiquettes",
+      "new": "Nouvelle étiquette"
+    },
+    "export": {
+      "csv": "Exporter en CSV",
+      "hint": "Exporte toutes les lignes correspondantes et les colonnes visibles, jusqu’à 5 000 lignes. Les étiquettes utilisent le séparateur espace-barre verticale-espace ( | ).",
+      "empty": "Aucune page correspondante à exporter.",
+      "tooLarge": "Le nombre de pages de cette vue dépasse {count, number}. Affine la recherche ou les filtres, puis exporte à nouveau. Aucun fichier n’a été téléchargé.",
+      "failed": "Impossible d’exporter les pages. Réessaie."
+    }
+  }
+}

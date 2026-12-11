@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Etter at du bekrefter",
+      "cancel": "Avbryt",
+      "competitorHistory": "Tidligere konkurrentresultater forblir knyttet til det gamle domenet; nye sammenligner mot det nye.",
+      "confirmationFirst": "La bekreftelsen stå tom for å angi det første domenet",
+      "confirmationFirstError": "La bekreftelsen stå tom for å angi dette prosjektets første domene.",
+      "confirmationMustMatch": "Bekreftelsen må samsvare med {domain}.",
+      "confirmationWithDomain": "Skriv {domain} for å bekrefte",
+      "confirm": "Bekreft domeneendring",
+      "confirming": "Bekrefter",
+      "description": "Endrer hvilket domene dette prosjektet sporer i nye kontroller.",
+      "error": "Domenet kunne ikke endres.",
+      "futureChecks": "Tidligere kontroller forblir uendret. Nye kontroller matcher det nye domenet og underdomener.",
+      "newDomain": "Nytt domene",
+      "title": "Bekreft et nytt prosjektdomene",
+      "recommendNewProjectTitle": "Best for prosjekter uten data ennå",
+      "recommendNewProjectBody": "Hvis prosjektet allerede har historikk, bør du opprette et nytt prosjekt så gammelt og nytt domene ikke blandes.",
+      "createNewProject": "Opprett et nytt prosjekt",
+      "learnMoreDocs": "Hvordan domeneendring påvirker historikken"
+    },
+    "projectDetails": {
+      "changeDomain": "Endre domene",
+      "copyProjectId": "Kopier prosjekt-ID",
+      "description": "Navn, domene og ID for dette prosjektet.",
+      "domain": "Domene",
+      "domainHelp": "En sjekk regner et resultat som ditt når dette domenet vises i det. Endring krever bekreftelse.",
+      "name": "Prosjektnavn",
+      "nameRequired": "Skriv inn et prosjektnavn.",
+      "nameTooLong": "Prosjektnavn kan ha høyst 120 tegn.",
+      "projectId": "Prosjekt-ID",
+      "saveError": "Prosjektdetaljene kunne ikke lagres.",
+      "title": "Prosjektdetaljer"
+    },
+    "validation": {
+      "confirmationTooLong": "Bekreftelsen kan ha høyst 253 tegn.",
+      "domainTooLong": "Domener kan ha høyst 253 tegn.",
+      "invalidDomain": "Skriv inn et domene, for eksempel example.com."
+    },
+    "domainVerification": {
+      "title": "Domeneverifisering",
+      "description": "Verifiser eierskap for å låse opp funksjoner for domenet ditt.",
+      "verifiedDns": "Verifisert med DNS",
+      "verifiedSearch": "Verifisert med Search Console",
+      "unverified": "Ikke verifisert",
+      "recordHost": "Vert for TXT-post",
+      "recordValue": "Verdi for TXT-post",
+      "copy": "Kopier verdi",
+      "startDns": "Bruk DNS TXT",
+      "startSearch": "Bruk Search Console",
+      "check": "Sjekk nå",
+      "error": "Kunne ikke oppdatere domeneverifiseringen. Prøv igjen.",
+      "copied": "Kopiert.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Legg til TXT-posten ovenfor i Cloudflare DNS med Proxy-status satt til Bare DNS (TTL Auto), og klikk på Sjekk nå.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Koble til en bekreftet Google Search Console-egenskap for dette domenet, og klikk deretter Sjekk nå.",
+      "searchConsoleConnect": "Koble til Google Search Console",
+      "notFound": "Bekreftelsesbevis ble ikke funnet ennå. Legg til oppføringen eller koble til Search Console, og prøv igjen.",
+      "recordFullHost": "Fullt vertsnavn"
+    }
+  }
+}

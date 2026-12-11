@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Alle runs",
+      "alphabeticalByKeyword": "Alfabetisch op zoekwoord.",
+      "alphabetical": "Alfabetisch",
+      "allTargets": "Alle",
+      "api": "API",
+      "archived": "Gearchiveerd",
+      "cancel": "Annuleren",
+      "cancelling": "Wordt geannuleerd",
+      "cancelRun": "Run annuleren",
+      "copyParentRunId": "Bovenliggende run-ID kopiëren",
+      "copyRunId": "Run-ID {id} kopiëren",
+      "cost": "Kosten",
+      "duration": "Duur",
+      "emptyDescription": "Runs verschijnen hier wanneer een run start - handmatig, via een planning of via de API.",
+      "emptyTitle": "Nog geen runs",
+      "firstCheck": "Eerste positiecheck {relative}",
+      "firstCheckIn": "Eerste positiecheck over",
+      "filterTargets": "Doelen filteren",
+      "from": "van",
+      "history": "Geschiedenis",
+      "inProgress": "Bezig",
+      "keepRun": "Run behouden",
+      "keyword": "Zoekwoord",
+      "launchedBy": "Gestart door",
+      "loadMore": "Meer laden",
+      "loadTwentyMore": "Nog 20 laden",
+      "loadingTargets": "Er konden geen extra doelen worden geladen. Probeer het opnieuw.",
+      "manualRun": "Handmatige run",
+      "manageSchedules": "Planningen beheren",
+      "newRunsWhileReading": "{count, plural, one {# run gestart terwijl je aan het lezen was} other {# runs gestart terwijl je aan het lezen was}}",
+      "newestFirst": "Nieuwste eerst",
+      "newestFirstActive": "Nieuwste eerst zolang deze run actief is.",
+      "nextCheck": "Volgende positiecheck {relative}",
+      "nextSevenDays": "Komende 7 dagen · vroegste eerst",
+      "noScheduledRuns": "De komende 7 dagen staan er geen runs gepland.",
+      "notStarted": "Niet gestart",
+      "nothingBilled": "niets in rekening gebracht",
+      "nothingSent": "Er is niets verstuurd.",
+      "planned": "Gepland",
+      "plannedRun": "Geplande run",
+      "plannedRunCount": "{count, plural, one {# geplande run} other {# geplande runs}}",
+      "progress": "Voortgang",
+      "progressAria": "Voortgang van de run: {progress}",
+      "provider": "Provider",
+      "aTeamMember": "een teamlid",
+      "durationMinutes": "{count, plural, one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# u {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# zoekwoord} other {# zoekwoorden}} · {targets, plural, one {# doel} other {# doelen}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# zoekwoord} other {# zoekwoorden}} / {targets, plural, one {# doel} other {# doelen}}",
+      "relative": {
+        "days": "over {count, number} d",
+        "dueNow": "nu aan de beurt",
+        "hours": "over {count, number} u",
+        "minutes": "over {count, number} min",
+        "notScheduled": "Niet ingepland",
+        "shortDays": "{count, number} d",
+        "shortHours": "{count, number} u",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Alle gevolgde zoekwoorden",
+        "filter": "Gefilterde zoekwoorden",
+        "legacy_schedule": "Zoekwoorden met planning",
+        "rerun": "Selectie voor opnieuw uitvoeren",
+        "retry_failed": "Mislukte doelen",
+        "scheduled_due": "Geplande doelen die aan de beurt zijn",
+        "selected": "Geselecteerde zoekwoorden",
+        "single": "Eén zoekwoord"
+      },
+      "remaining": "Resterend",
+      "retry": "Opnieuw proberen",
+      "retryDeferred": "Opnieuw proberen: {count, number} {count, plural, one {uitgesteld doel} other {uitgestelde doelen}}",
+      "retryFailed": "Opnieuw proberen: {count, number} {count, plural, one {mislukt doel} other {mislukte doelen}}",
+      "retryRun": "Run opnieuw proberen",
+      "retryNow": "Nu opnieuw proberen",
+      "run": "Run",
+      "runCount": "{count, plural, one {# run} other {# runs}}",
+      "runCounters": "Runtellers",
+      "runInProgress": "Run bezig",
+      "runNotices": "Runmeldingen",
+      "runOptions": "Runopties",
+      "runScope": "Bereik van de run",
+      "runTargetFilters": "Doelen filteren",
+      "runTargets": "Doelen in deze run",
+      "runs": "Runs",
+      "runsCouldNotLoad": "Runs konden niet worden geladen. Probeer het opnieuw.",
+      "runsRefreshFailed": "Afgeronde runs konden niet worden vernieuwd. Probeer het opnieuw.",
+      "scheduled": "Ingepland",
+      "scheduleActor": "Planning",
+      "scheduledRun": "Ingeplande run",
+      "selection": "Selectie",
+      "show": "Tonen",
+      "showingMore": "{count, number} weergegeven - er zijn er meer",
+      "skipOnce": "Eenmalig overslaan",
+      "skipped": "Overgeslagen",
+      "startRun": "Nu uitvoeren",
+      "started": "Gestart",
+      "status": "Status",
+      "target": "{count, plural, one {# doel} other {# doelen}}",
+      "targets": "{count, plural, one {# doel} other {# doelen}}",
+      "targetsInRun": "Doelen in deze run",
+      "unavailable": "-",
+      "unknownDate": "een onbekende datum",
+      "updateFailed": "De run kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "you": "Jij",
+      "actions": {
+        "editBudget": "Budget bewerken",
+        "connectionSettings": "Verbindingsinstellingen",
+        "workerStatus": "Status van de achtergrondtaak",
+        "reviewUsage": "Verbruik bekijken"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Gerapporteerde providerkosten deze maand (UTC): {spent}. Maandelijks budgetplafond van het project: {cap}. } other {}}Bekijk het verbruik voor de huidige limieten en eventuele openstaande kostenboekingen.",
+        "budgetReached": "Budget bereikt",
+        "guidance": "Toelichting bij geblokkeerde run",
+        "keywordArchived": "Zoekwoord gearchiveerd",
+        "keywordArchivedDescription": "Dit zoekwoord is gearchiveerd voordat de positiecheck startte, dus die is gestopt voordat die iets kostte.",
+        "locationLanguageUnavailable": "Combinatie van taal en locatie buiten de catalogus",
+        "marketInactive": "Markt niet actief",
+        "marketInactiveDescription": "De markt van dit zoekwoord is gepauzeerd, dus de positiecheck is gestopt voordat die iets kostte.",
+        "noProvider": "Geen werkende provider",
+        "noProviderDescription": "Controleer de geselecteerde gegevensbron in Providers om deze run te starten.",
+        "providerUnavailable": "Provider niet beschikbaar",
+        "providerUnavailableDescription": "De provider is nu niet bereikbaar. De run start vanzelf zodra de verbinding er weer is.",
+        "targetPaused": "Gepauzeerd doel - gaat verder wanneer je het hervat",
+        "waiting": "Wachten op de start",
+        "waitingDescription": "Bekijk wat deze run tegenhoudt.",
+        "workerCloudDescription": "Het achtergrondproces is nu niet bereikbaar. De run start vanzelf zodra de verbinding er weer is.",
+        "workerSelfHostDescription": "Het achtergrondproces draait niet. Start het opnieuw, dan start de run vanzelf.",
+        "workerWaiting": "Wachten op de achtergrondtaak",
+        "reviewUsage": "Budget en verbruik controleren",
+        "reviewUsageDescription": "Deze run is geblokkeerd. Controleer het verbruik en eventuele openstaande kostenboekingen voordat je het opnieuw probeert. Een maandelijkse reset lost het probleem mogelijk niet op.",
+        "usageUnconfirmed": "Verbruik moet worden bevestigd",
+        "usageUnconfirmedDescription": "Eerder verbruik is niet bevestigd. Controleer het verbruik voordat je het opnieuw probeert.",
+        "planRequired": "Geblokkeerd: plan vereist",
+        "verifyProvider": "Geblokkeerd: provider verifiëren",
+        "reason": "Geblokkeerd: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Annuleren geldt alleen voor deze run. De planning wijzigt niet en voltooide resultaten worden niet verwijderd.",
+        "completedKept": "Voltooide doelen en hun resultaten blijven behouden.",
+        "outcome": "Resultaat van annuleren",
+        "providerFinishes": "Doelen die al bij de provider zijn, worden afgerond en gefactureerd.",
+        "stateLine": "{count, plural, one {# doel is mogelijk nog bij de provider.} other {# doelen zijn mogelijk nog bij de provider.}}",
+        "title": "Deze run annuleren?",
+        "unsentStop": "Doelen die nog niet zijn verstuurd, stoppen meteen."
+      },
+      "counters": {
+        "cancelledNote": "gestopt vóór het versturen",
+        "completedNote": "positiechecks voltooid",
+        "deferredNote": "opnieuw bij de volgende run",
+        "failedNote": "geen positie opgeslagen",
+        "notTerminal": "wachtend of bezig",
+        "skippedBeforeStart": "{count, plural, one {# overgeslagen vóór de start} other {# overgeslagen vóór de start}}",
+        "showReviewTargets": "{count, plural, one {# doel tonen dat controle nodig heeft} other {# doelen tonen die controle nodig hebben}}",
+        "unconfirmedTargets": "{count, plural, one {# onbevestigd doel} other {# onbevestigde doelen}}",
+        "checkedRanked": "{checked, number} gecontroleerd, {ranked, number} met positie"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Het budget was bereikt voordat de kosten voor deze positiecheck waren berekend.",
+          "label": "Budget bereikt"
+        },
+        "budget_missing": {
+          "detail": "Voor dit project is geen maandelijks budget ingesteld.",
+          "label": "Budget ontbreekt"
+        },
+        "credentials_unavailable": {
+          "detail": "De toegangsgegevens van de provider voor deze positiecheck zijn niet beschikbaar.",
+          "label": "Toegangsgegevens niet beschikbaar"
+        },
+        "credits_exhausted": {
+          "detail": "Het betaalsaldo was op voordat deze positiecheck kon worden uitgevoerd.",
+          "label": "Credits op"
+        },
+        "dispatcher_disabled": {
+          "detail": "De dispatcher voor positiechecks staat uit op deze installatie.",
+          "label": "Dispatcher uit"
+        },
+        "keyword_archived": {
+          "detail": "Het zoekwoord is gearchiveerd voordat deze positiecheck kon starten.",
+          "label": "Zoekwoord gearchiveerd"
+        },
+        "market_inactive": {
+          "detail": "De markt voor dit zoekwoord is niet meer actief.",
+          "label": "Markt inactief"
+        },
+        "migration_hold": {
+          "detail": "Positiechecks zijn gepauzeerd zolang er een migratieblokkade voor dit project geldt.",
+          "label": "Migratieblokkade"
+        },
+        "no_provider": {
+          "detail": "Er was geen provider beschikbaar voor deze positiecheck.",
+          "label": "Geen provider"
+        },
+        "openIntegrations": "Providers openen",
+        "primary_provider_not_dataforseo": {
+          "detail": "Ingeplande positiechecks in de wachtrij worden alleen uitgevoerd als DataForSEO de primaire provider is.",
+          "label": "Wachtrijchecks vereisen DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Dit project komt niet in aanmerking voor ingeplande positiechecks.",
+          "label": "Project kan geen positiechecks uitvoeren"
+        },
+        "provider_account_blocked": {
+          "detail": "Deze positiecheck is niet verstuurd omdat het provideraccount aandacht nodig heeft.",
+          "label": "Provideraccount heeft aandacht nodig"
+        },
+        "project_read_only": {
+          "detail": "Dit project is alleen-lezen, dus de positiecheck is uitgesteld.",
+          "label": "Project is alleen-lezen"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Ingeplande checks van DataForSEO staan uit op deze installatie.",
+          "label": "Ingeplande checks uit"
+        },
+        "queued_submission_disabled": {
+          "detail": "Het indienen van positiechecks uit de wachtrij staat uit in de huidige planningsmodus.",
+          "label": "Indienen uitgeschakeld"
+        },
+        "quote_unavailable": {
+          "detail": "De prijs van de provider was niet beschikbaar. Dit doel wordt bij de volgende run opnieuw geprobeerd.",
+          "label": "Prijs niet beschikbaar"
+        },
+        "rate_limited": {
+          "detail": "De snelheidslimiet van de provider heeft deze positiecheck uitgesteld tot de volgende run.",
+          "label": "Snelheidslimiet"
+        },
+        "reviewBudget": "Budget controleren",
+        "schedule_ineligible": {
+          "detail": "De planning van dit zoekwoord staat geen automatische positiecheck meer toe.",
+          "label": "Planning is niet automatisch"
+        },
+        "unknown": {
+          "detail": "Deze positiecheck is uitgesteld en wordt bij de volgende run opnieuw geprobeerd.",
+          "label": "Uitgesteld"
+        },
+        "usage_unconfirmed": {
+          "detail": "Het providerverbruik is niet volledig bevestigd, dus deze positiecheck is uitgesteld.",
+          "label": "Verbruik niet bevestigd"
+        }
+      },
+      "facts": {
+        "actual": "werkelijk",
+        "blockedSince": "Geblokkeerd sinds",
+        "chosenAtLaunch": "gekozen bij de start",
+        "cost": "Kosten",
+        "deferredBeforeProvider": "uitgesteld voordat een provider was gekozen",
+        "elapsed": "Verstreken",
+        "estimated": "Geschatte kosten",
+        "estimate": "raming",
+        "estimateWithCost": "raming {cost}",
+        "finished": "Afgerond {time}",
+        "firstCheck": "Eerste positiecheck over",
+        "noRateYet": "nog geen tarief",
+        "notChosen": "niet gekozen",
+        "notChosenYet": "nog niet gekozen",
+        "notFinished": "Niet afgerond",
+        "nothingBilled": "niets in rekening gebracht",
+        "scheduledOccurrence": "ingepland moment",
+        "selection": "Selectie",
+        "setWhenPlanned": "vastgelegd bij het plannen",
+        "spreadAcrossDay": "verspreid over de dag",
+        "spreadAcrossInterval": "verspreid over het interval",
+        "spent": "Tot nu toe uitgegeven",
+        "started": "Gestart {time}",
+        "startsAtScheduledTime": "start op het geplande tijdstip",
+        "startsIn": "Start over",
+        "startsWithinMinutes": "start binnen {count, number} min na het geplande tijdstip",
+        "waitingToStart": "Wachten op de start",
+        "waitingForWorker": "Wachten op het achtergrondproces",
+        "executedBy": "Uitvoerende provider"
+      },
+      "filters": {
+        "all": "Alle",
+        "targets": "{count, plural, one {# doel} other {# doelen}}"
+      },
+      "notices": {
+        "budgetReached": "Doelen zijn gepauzeerd omdat het budget is bereikt.",
+        "checksRunning": "Positiechecks worden uitgevoerd.",
+        "dismiss": "Sluiten",
+        "dismissAria": "Deze melding sluiten",
+        "editBudget": "Budget bewerken",
+        "failedTargets": "{count, plural, one {# doel is in de afgelopen 24 uur mislukt.} other {# doelen zijn in de afgelopen 24 uur mislukt.}}",
+        "keywordDetail": "Positiegegevens verschijnen zodra de lopende doelen klaar zijn.",
+        "resume": "Bewerk het budget om de doelen te hervatten.",
+        "retry": "Opnieuw proberen",
+        "retryAria": "Mislukte doelen opnieuw proberen",
+        "viewRuns": "Runs bekijken"
+      },
+      "plannedSection": {
+        "budgetReached": "Doelen zijn gepauzeerd omdat het budget is bereikt.",
+        "editBudget": "Budget bewerken",
+        "runNow": "Nu uitvoeren",
+        "running": "Bezig",
+        "scheduled": "Ingepland"
+      },
+      "summary": {
+        "matched": "{started, number} van {total, number} geselecteerde doelen gestart",
+        "processed": "{processed, number} van {total, number} doelen verwerkt",
+        "selected": "{count, plural, one {# doel geselecteerd} other {# doelen geselecteerd}}",
+        "skippedBy": "Overgeslagen door {name} op {date}",
+        "skippedExplanation": "Overgeslagen doelen bereiken nooit een provider en kosten niets.",
+        "resultNotConfirmed": "Resultaat niet bevestigd",
+        "viewCheckLog": "Checklogboek bekijken",
+        "unconfirmedPosition": "Voor de betrokken checks is geen bevestigde positie opgeslagen. Er is een aparte check nodig om naar een nieuwe positie te zoeken.",
+        "unconfirmedResults": "{count, plural, one {We konden het resultaat van de provider voor een check niet bevestigen. De check is niet opnieuw uitgevoerd om dubbel verbruik te voorkomen.} other {We konden de resultaten van de provider voor meerdere checks niet bevestigen. Die checks zijn niet opnieuw uitgevoerd om dubbel verbruik te voorkomen.}}"
+      },
+      "table": {
+        "actual": "werkelijk",
+        "archived": "Gearchiveerd",
+        "cost": "Kosten",
+        "device": "Apparaat",
+        "keyword": "Zoekwoord",
+        "market": "Markt",
+        "next": "Volgende",
+        "perRun": "per run",
+        "position": "Positie",
+        "progress": "Voortgang",
+        "progressValue": "{processed, number} / {total, number} doelen",
+        "run": "Run",
+        "scheduledBy": "Overgeslagen door {name} · nooit verstuurd",
+        "selection": "Selectie",
+        "started": "Gestart",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Notitie",
+        "providerAuth": "De toegangsgegevens van de provider moeten opnieuw worden gekoppeld.",
+        "providerBilling": "Het provideraccount heeft saldo nodig voordat deze positiecheck kan worden uitgevoerd.",
+        "providerRateLimited": "De snelheidslimiet van de provider is tijdelijk bereikt.",
+        "providerRestricted": "De provider heeft dit account beperkt.",
+        "providerTransient": "De provider is tijdelijk niet beschikbaar.",
+        "providerUnknown": "De provider kon deze positiecheck niet voltooien.",
+        "skippedBeforeStart": "Overgeslagen vóór de start",
+        "sendUnconfirmed": "Niet opnieuw geprobeerd om dubbel verbruik te voorkomen.",
+        "stoppedAfterStart": "Gestopt na de start",
+        "providerCapacityUnavailable": "Positiechecks zijn tijdelijk niet beschikbaar bij deze provider. Er is niets in rekening gebracht. Probeer het later opnieuw, of koppel je eigen providersleutels.",
+        "costNotRecorded": "Kosten niet vastgelegd",
+        "scheduleChanged": "Planning gewijzigd. Geannuleerd vóór de start.",
+        "organicDepthNotCovered": "De opgehaalde organische resultaten bereikten de gevraagde diepte niet, waardoor geen positie of afwezigheid kon worden vastgesteld.",
+        "waiting": "Wachten",
+        "notInTop": "Niet in de top {depth, number}",
+        "fallback": "{failed} mislukt ({detail}), voltooid met {completed}",
+        "coverageUnknown": "Dekking onbekend"
+      },
+      "operations": "Bewerkingen",
+      "usageNotRecorded": "Niet vastgelegd",
+      "estimatedOperations": "raming {count}",
+      "needsReview": "Controle nodig",
+      "retryReview": {
+        "title": "Uitgestelde positiechecks controleren",
+        "cancel": "Annuleren",
+        "confirm": "Deze positiechecks opnieuw proberen",
+        "warning": "Elke nieuwe poging is een aparte betaalde poging en hangt af van de huidige staat van het provideraccount. Een geblokkeerde verbinding kan de poging opnieuw uitstellen.",
+        "targets": "{count, plural, one {# positiecheck om opnieuw te proberen} other {# positiechecks om opnieuw te proberen}}",
+        "loadFailed": "De positiechecks konden niet worden geladen. Sluit dit venster en probeer het opnieuw.",
+        "desktop": "Desktop",
+        "mobile": "Mobiel"
+      },
+      "verifyConnection": "Je verbinding met {provider} verifiëren",
+      "connectionVerified": "Verbinding geverifieerd. Deze positiechecks blijven uitgesteld. De volgende ingeplande run kan deze verbinding gebruiken.",
+      "sealedAccountPaused": "De goedgekeurde provider is gepauzeerd. Start een nieuwe run om een nieuw kostenoverzicht te bekijken voordat je voor een volgende poging betaalt.",
+      "startNewRun": "Nieuwe run starten",
+      "accountBlock": {
+        "provider_billing": "{provider}: niet verstuurd omdat facturering of capaciteit aandacht nodig heeft.",
+        "provider_auth": "{provider}: niet verstuurd omdat de toegangsgegevens zijn geweigerd.",
+        "provider_account_restricted": "{provider}: niet verstuurd omdat de toegang is beperkt.",
+        "not_verified": "{provider}: niet verstuurd omdat het account niet was geverifieerd.",
+        "accounting_review": "{provider}: niet verstuurd in afwachting van controle van de kostenboekingen."
+      },
+      "retryLinks": "Gerelateerde runs",
+      "retryOf": "Nieuwe poging van {id}",
+      "retriedIn": "Opnieuw geprobeerd in {id}"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Lần chạy",
+      "runsSections": "Các mục Lần chạy",
+      "schedules": "Lịch trình"
+    },
+    "filters": {
+      "active": "Đang hoạt động",
+      "all": "Tất cả",
+      "allSources": "Tất cả nguồn",
+      "allStatuses": "Tất cả trạng thái",
+      "finished": "Đã hoàn tất",
+      "needsAttention": "Cần kiểm tra",
+      "rankChecks": "Kiểm tra thứ hạng",
+      "runSource": "Nguồn lần chạy",
+      "runStatus": "Trạng thái lần chạy",
+      "searchConsole": "Search Console",
+      "source": "Nguồn:",
+      "status": "Trạng thái:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Xem lịch sử các lần chạy hoặc chọn trạng thái khác để tìm các lần chạy đã hoàn tất.",
+      "activeTitle": "Không có lần chạy nào đang diễn ra",
+      "clearFilters": "Xóa bộ lọc",
+      "filteredDescription": "Hãy thay đổi hoặc xóa bộ lọc để xem các lần chạy khác.",
+      "filteredTitle": "Không có lần chạy phù hợp",
+      "historyDescription": "Các lượt kiểm tra thứ hạng, lần chạy Prompt Tracker và lần nhập dữ liệu Search Console sẽ xuất hiện ở đây.",
+      "historyTitle": "Chưa có lần chạy nào",
+      "loadError": "Không thể tải các lần chạy",
+      "manageSchedules": "Quản lý lịch trình",
+      "nextPage": "Trang sau",
+      "openSearchConsole": "Mở Search Console",
+      "plannedDescription": "Các lượt kiểm tra thứ hạng đã lên lịch sẽ xuất hiện ở đây trước khi bắt đầu.",
+      "plannedSearchConsoleDescription": "Các lần nhập dữ liệu Search Console không có lịch trình.",
+      "plannedSearchConsoleTitle": "Không có lần chạy Search Console sắp tới",
+      "plannedTitle": "Không có lần chạy sắp tới",
+      "returnToFirstPage": "Quay lại trang đầu",
+      "runCount": "{count, plural, other {# lần chạy}}",
+      "runs": "Lần chạy",
+      "searchConsoleDescription": "Hãy nhập dữ liệu Search Console để lưu lịch sử lần chạy tại đây.",
+      "searchConsoleTitle": "Chưa có lần chạy Search Console nào",
+      "staleDescription": "Vị trí phân trang không còn khớp với các bộ lọc này. Hãy quay lại trang đầu để tiếp tục.",
+      "staleTitle": "Trang \"Lần chạy\" này đã cũ",
+      "tryAgainDescription": "Hãy thử lại. Nếu sự cố vẫn tiếp diễn, hãy quay lại trang đầu.",
+      "upcomingRuns": "Lần chạy sắp tới",
+      "viewHistory": "Xem lịch sử chạy"
+    },
+    "table": {
+      "actions": "Thao tác",
+      "actual": "thực tế",
+      "cost": "Chi phí",
+      "finalizedDays": "Ngày đã chốt",
+      "notAvailable": "Không khả dụng",
+      "notStarted": "Chưa bắt đầu",
+      "operation": "Tác vụ",
+      "plannedUpdateFailed": "Không thể cập nhật lần chạy đã lên kế hoạch. Hãy thử lại.",
+      "progress": "Tiến độ",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Lần chạy của dự án",
+      "rankCheck": "Kiểm tra thứ hạng",
+      "rankCheckApi": "Kiểm tra thứ hạng qua API",
+      "rankCheckManual": "Kiểm tra thứ hạng thủ công",
+      "rankCheckRetry": "Thử lại kiểm tra thứ hạng",
+      "rankCheckScheduled": "Kiểm tra thứ hạng theo lịch",
+      "scope": "Phạm vi",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Nhập dữ liệu Search Console",
+      "started": "Bắt đầu",
+      "status": "Trạng thái",
+      "statusLegend": "Ý nghĩa trạng thái",
+      "submitted": "Đã gửi",
+      "targets": "Mục tiêu",
+      "type": "Loại",
+      "unit": "Đơn vị",
+      "updatingPlannedRun": "Đang cập nhật lần chạy đã lên kế hoạch",
+      "keywordCount": "{count, plural, other {# từ khóa}}",
+      "reviewIssue": "Xem lại vấn đề",
+      "reviewUsage": "Xem lại ngân sách và mức sử dụng",
+      "usageUnconfirmed": "Mức sử dụng cần được xác nhận",
+      "connectProvider": "Kết nối nhà cung cấp được hỗ trợ",
+      "providerUnavailable": "Nhà cung cấp không khả dụng",
+      "workerUnavailable": "Worker không khả dụng",
+      "marketPaused": "Thị trường đã tạm dừng",
+      "noActiveKeywords": "Không có từ khóa đang hoạt động",
+      "reviewBlocker": "Xem điều gì đang chặn lần chạy này",
+      "targetProgress": "{completed, number} / {total, plural, other {# mục tiêu}}",
+      "dayProgress": "{completed, number} / {total, plural, other {# ngày đã chốt}}",
+      "aiTrackingRun": "Lượt đo Prompt Tracker",
+      "sampleCount": "Mẫu: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, other {# mẫu}}",
+      "costUnknown": "Chi phí chưa được xác nhận",
+      "knownCost": "Chi phí đã ghi nhận {cost} + chưa xác nhận",
+      "actualCost": "Chi phí {cost}",
+      "planRequired": "Bị chặn: cần gói dịch vụ",
+      "verifyProvider": "Bị chặn: cần xác minh nhà cung cấp",
+      "blockReason": "Bị chặn: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Thao tác cho {title}",
+      "deleteRun": "Xóa lần chạy",
+      "plannedUpdateFailed": "Không thể cập nhật lần chạy đã lên kế hoạch. Hãy thử lại.",
+      "runNow": "Chạy ngay",
+      "skipOnce": "Bỏ qua một lần",
+      "viewDetails": "Xem chi tiết"
+    },
+    "timeline": {
+      "all": "Tất cả",
+      "active": "Đang diễn ra",
+      "upcoming": "Đang chờ bắt đầu",
+      "history": "Lịch sử",
+      "sections": "Dòng thời gian lần chạy",
+      "activeHint": "Bắt đầu trước xếp trước",
+      "upcomingHint": "Sớm nhất trước.",
+      "historyHint": "Mới hoàn tất gần nhất xếp trước",
+      "noActiveKeywords": "Không có từ khóa đang hoạt động",
+      "when": "Thời điểm",
+      "finishedAt": "Hoàn tất",
+      "plannedFor": "Dự kiến lúc",
+      "retryFrom": "Thử lại từ",
+      "readyFrom": "Sẵn sàng từ",
+      "parallelWorkers": "Các worker có thể chạy song song.",
+      "oldestFirst": "Cũ nhất trước",
+      "newestFirst": "Mới nhất trước",
+      "waiting": "Đang chờ bắt đầu",
+      "waitingHint": "Các lần chạy đang chờ. Ngày giờ hiển thị đúng như đã ghi nhận.",
+      "due": "Đã quá giờ bắt đầu",
+      "dueHint": "Các tác vụ đang chờ đã quá thời điểm bắt đầu hoặc thử lại được ghi nhận.",
+      "later": "Lên lịch sau",
+      "laterHint": "Đang chờ đến thời điểm đã lên lịch trong tương lai.",
+      "pastFailuresHint": "Các lần chạy trước đó đã dừng do sự cố. Đây không phải các lần chạy đang chờ hiện tại.",
+      "attention": "Cần kiểm tra",
+      "pastScheduled": "Quá giờ đã lên lịch",
+      "pastScheduledDays": "Chưa bắt đầu · {count, plural, other {quá giờ đã lên lịch # ngày}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Đã lên kế hoạch",
+        "description": "Lượt đo AI đang chờ bắt đầu."
+      },
+      "running": {
+        "label": "Đang chạy",
+        "description": "Các mẫu đo AI đang được xử lý."
+      },
+      "completed": {
+        "label": "Hoàn tất",
+        "description": "Lượt đo AI đã hoàn tất."
+      },
+      "partial": {
+        "label": "Một phần",
+        "description": "Chỉ một phần lượt đo AI hoàn tất thành công."
+      },
+      "blocked": {
+        "label": "Bị chặn",
+        "description": "Lượt đo AI không thể tiếp tục."
+      },
+      "failed": {
+        "label": "Thất bại",
+        "description": "Phép đo AI đã thất bại."
+      },
+      "cancelled": {
+        "label": "Đã hủy",
+        "description": "Phép đo AI đã bị hủy."
+      },
+      "skipped": {
+        "label": "Đã bỏ qua",
+        "description": "Phép đo AI đã bị bỏ qua. Hãy xem lại lý do."
+      },
+      "cost_limit_exceeded": {
+        "label": "Vượt giới hạn chi phí",
+        "description": "Phép đo AI bị bỏ qua vì vượt giới hạn chi phí."
+      },
+      "status_unavailable": {
+        "label": "Không có trạng thái",
+        "description": "Không thể xác định trạng thái của lượt đo AI."
+      }
+    },
+    "aiResults": {
+      "title": "Kết quả Prompt Tracker",
+      "back": "Quay lại Lần chạy",
+      "next": "Các mẫu tiếp theo",
+      "empty": "Không có mẫu nào được lưu giữ cho lần chạy này.",
+      "answer": "Câu trả lời được lưu giữ",
+      "citations": "Các trang được trích dẫn",
+      "observed": "Ghi nhận lúc",
+      "model": "Mô hình",
+      "measurement": "Phép đo",
+      "measurements": {
+        "answer_present": "Có câu trả lời",
+        "aio_not_present": "Không có AI Overview",
+        "partial": "Kết quả một phần",
+        "unavailable": "Không khả dụng",
+        "failed": "Thất bại",
+        "unknown": "Không xác định"
+      }
+    },
+    "summary": {
+      "title": "Tóm tắt lượt kiểm tra",
+      "withdrawn": "Bản tóm tắt này đã bị thu hồi.",
+      "down": "Giảm",
+      "up": "Tăng",
+      "failed": "Thất bại",
+      "under_review": "Đang xem xét",
+      "quiet": "Không đổi / mới",
+      "unavailable": "Lượt kiểm tra không khả dụng",
+      "openRuns": "Mở trong trang Lần chạy",
+      "thresholds": "Top {topN}; thay đổi từ {positionMove}+ vị trí",
+      "version": "Phiên bản tóm tắt {version}",
+      "keyword": "Từ khóa",
+      "market": "Thị trường",
+      "positions": "Trước → hiện tại",
+      "incident": "{count, plural, other {# sự cố liên quan}}",
+      "run": "Lần chạy {run}",
+      "classification": "Phân loại tại thời điểm đọc: {classification}",
+      "noResult": "Không có kết quả"
+    }
+  }
+}

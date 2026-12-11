@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Planul, bugetele pentru furnizori și cât te costă SEO în total.",
+    "lifetimeHint": "Costul pe viață este repartizat pe 36 de luni. Lunile parțiale se calculează proporțional.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Cost SEO luna aceasta",
+      "seoHint": "Cota acestui proiect",
+      "provider": "Operațiuni furnizor",
+      "providerHint": "Verificări de poziții, cercetare și rulări AI",
+      "subscriptions": "Abonamente",
+      "subscriptionsHint": "Instrumente recurente",
+      "custom": "Elemente personalizate",
+      "customHint": "Elemente unice",
+      "empty": "Nimic înregistrat pentru luna aceasta."
+    },
+    "card": {
+      "title": "Abonamente",
+      "description": "Sumele pe care le plătești, nu prețurile furnizorului.",
+      "add": "Adaugă un cost",
+      "emptyTitle": "Urmărește cât te costă SEO",
+      "emptyDescription": "Adaugă instrumentele pentru care plătești, ca rapoartele să poată arăta costul lângă rezultate. Utilizarea furnizorilor conectați este urmărită automat.",
+      "menu": "Acțiuni pentru {name}",
+      "edit": "Editează",
+      "end": "Încheie",
+      "delete": "Șterge",
+      "deleteTitle": "Ștergi acest cost?",
+      "deleteBody": "Astfel elimini {name} din costurile tale SEO.",
+      "cancel": "Anulează",
+      "columns": {
+        "item": "Element",
+        "type": "Tip",
+        "plan": "Plan",
+        "perMonth": "Cost lunar",
+        "actions": "Acțiuni",
+        "project": "Cota acestui proiect"
+      },
+      "deleteShared": "Acest element este folosit și de {count, plural, one {# alt proiect} few {alte # proiecte} other {alte # de proiecte}}. Ștergerea îl elimină din toate proiectele."
+    },
+    "kinds": {
+      "seo_tool": "Instrument SEO",
+      "ai": "AI",
+      "analytics": "Analytics",
+      "custom": "Personalizat"
+    },
+    "billing": {
+      "monthly": "Lunar",
+      "yearly": "Anual",
+      "lifetime": "Pe viață",
+      "one_off": "Unic"
+    },
+    "notes": {
+      "trialUntil": "trial până la {date}",
+      "discountUntil": "-{percent, number}% până la {date}"
+    },
+    "drawer": {
+      "addTitle": "Adaugă cost",
+      "editTitle": "Editează costul",
+      "tool": "Instrument",
+      "name": "Instrument personalizat",
+      "suggest": "Nu apare în listă? Propune-l",
+      "plan": "Plan",
+      "planHint": "Scrie un nume de plan sau alege unul tipic.",
+      "billing": "Facturare",
+      "amount": "Sumă",
+      "currency": "Monedă",
+      "priceChanges": "Trial și reduceri",
+      "trialUntil": "Trial gratuit până la",
+      "discount": "Reducere",
+      "percent": "Procent",
+      "money": "Sumă",
+      "forMonths": "Pe un număr de luni",
+      "untilDate": "Până la o dată",
+      "months": "Luni",
+      "none": "Fără",
+      "partial": "Doar o parte din acest cost aparține acestui proiect",
+      "partialHint": "Doar cota selectată se ia în calcul pentru acest proiect.",
+      "lands": "{amount} pe lună se alocă acestui proiect",
+      "landsOnce": "{amount} se alocă acestui proiect",
+      "started": "Început",
+      "footnote": "Suma pe care o plătești, nu prețul furnizorului",
+      "cancel": "Anulează",
+      "submit": "Adaugă costul",
+      "save": "Salvează",
+      "then": "apoi",
+      "until": "până la",
+      "aMonth": "pe lună",
+      "saveError": "Acest cost nu a putut fi salvat.",
+      "errors": {
+        "amount": "Introdu o sumă.",
+        "name": "Introdu un nume.",
+        "projects": "Include acest proiect.",
+        "percent": "Introdu un procent între 0 și 100, cu maximum două zecimale.",
+        "trial": "Trial-ul trebuie să se încheie la data de început sau ulterior.",
+        "discount": "Introdu o reducere și data la care se încheie.",
+        "date": "Introdu o dată validă.",
+        "customType": "Introdu maximum 80 de caractere."
+      },
+      "nameHint": "Numele tău pentru acest instrument, afișat în lista de abonamente.",
+      "description": "Urmărește cheltuielile proiectului pentru o imagine mai clară a costurilor.",
+      "customType": "Tip personalizat",
+      "customTypeHint": "De exemplu, hosting, CRM sau design."
+    }
+  }
+}

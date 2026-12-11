@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Die App konnte diese Seite nicht darstellen. Lade neu, um es erneut zu versuchen.",
+      "retry": "App neu laden",
+      "title": "Etwas ist schiefgelaufen"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Zurück zur App",
+        "description": "Rank Tracker konnte diese Anfrage nicht abschließen. Versuche es erneut oder kehre zur App zurück, bis diese Seite wieder verfügbar ist.",
+        "retry": "Erneut versuchen",
+        "status": "500 - Serverfehler",
+        "title": "In Rank Tracker ist ein Fehler aufgetreten"
+      },
+      "notFound": {
+        "backToApp": "Zurück zur App",
+        "description": "Diese Seite wurde möglicherweise verschoben, oder es hat sie nie gegeben.",
+        "status": "404 - Nicht gefunden",
+        "title": "Diese Seite ist nicht verfügbar"
+      }
+    }
+  }
+}

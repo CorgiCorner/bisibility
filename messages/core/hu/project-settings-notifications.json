@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Csatornák",
+      "description": "Ide kerül a riasztás, amikor kiváltódik. A feltételeket a „Riasztások” képernyőn állíthatod be.",
+      "eventsAndChannels": "Események és csatornák",
+      "event": "Esemény",
+      "inApp": "Alkalmazásban",
+      "email": "E-mail",
+      "alertFired": "Riasztás kiváltva",
+      "checkComplete": "Ellenőrzési értesítések",
+      "importFinished": "Importálás kész",
+      "invite": "Meghívás",
+      "weeklyReport": "Heti jelentés",
+      "unavailable": "A(z) {label} nem érhető el",
+      "unavailableHelp": "A kötőjel azt jelenti, hogy az eseményhez nincs ilyen csatorna - a heti jelentés e-mail, és hetente csak egyszer megy ki. A meghívó e-mailek tranzakciósak, a meghívott kapja őket; ezek a beállítások nem vonatkoznak rájuk.",
+      "saveError": "A mentés állapotát nem sikerült megerősíteni. A mentett beállítások látszanak.",
+      "providerIncident": "Szolgáltatói incidensek"
+    },
+    "delivery": {
+      "title": "Kézbesítési cím",
+      "description": "Az a cím, amelyre az értesítő e-mailek érkeznek.",
+      "manageEmail": "E-mail kezelése",
+      "deliveredTo": "Az értesítések ide érkeznek: <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Ellenőrzési értesítések",
+      "modes": {
+        "all": "Minden",
+        "important": "Fontos",
+        "none": "Nincs"
+      },
+      "descriptions": {
+        "all": "Kézi összefoglalók és minden ütemezett ellenőrzési időablak.",
+        "important": "Kézi összefoglalók, jelentős változások és hibák.",
+        "none": "Nincs ellenőrzési összefoglaló. A szolgáltatói incidenseknek külön kapcsolójuk van."
+      },
+      "checkNotificationTopN": "Bejutás a top N-be vagy kiesés",
+      "checkNotificationPositionMove": "Minimális pozícióelmozdulás",
+      "thresholdError": "Adj meg egy egész számot 1-től 100-ig.",
+      "significantChange": "Jelentős változás",
+      "positions": "pozíció",
+      "optionDescriptions": {
+        "all": "Minden ellenőrzési összefoglaló",
+        "important": "Jelentős változások és hibák",
+        "none": "Ellenőrzési összefoglalók kikapcsolva"
+      }
+    }
+  }
+}

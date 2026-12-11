@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Resurssi",
+    "projects": "projektit",
+    "scheduledKeywords": "ajastetut avainsanat",
+    "scheduleFrequencies": "ajastustiheys",
+    "trackedPrompts": "seuratut promptit",
+    "promptSchedules": "promptien ajastustiheys",
+    "competitorsPerProject": "kilpailijat projektia kohden",
+    "alertRulesAndWebhooks": "hälytyssäännöt ja webhookit",
+    "usage": "Käytetty {used}/{limit}. Pyydetty: {requested}.",
+    "crawlPagesPerCrawl": "sivut crawlausta kohden",
+    "concurrentCrawls": "samanaikaiset crawlaukset",
+    "teamMembers": "tiimin jäsenet"
+  }
+}

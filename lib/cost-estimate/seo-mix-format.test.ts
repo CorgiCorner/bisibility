@@ -1,5 +1,12 @@
+import { localeValues } from "@/i18n/config";
 import { describe, expect, it } from "vitest";
-import { seoMixDate, seoMixMoney } from "./seo-mix-format";
+import {
+  defaultSeoMixCurrency,
+  SEO_MIX_CURRENCY_CODES,
+  seoMixCurrencyLabel,
+  seoMixDate,
+  seoMixMoney,
+} from "./seo-mix-format";
 
 describe("estimate display precision and unavailable values", () => {
   it("keeps sub-cent detail without rounding monthly access incorrectly", () => {
@@ -19,5 +26,30 @@ describe("estimate display precision and unavailable values", () => {
     expect(seoMixDate("invalid", "ja")).toBeNull();
     expect(seoMixDate("2026-02-31", "en")).toBeNull();
     expect(seoMixDate("2026-11-06T23:30:00Z", "en")).toBe("Nov 6, 2026");
+  });
+});
+
+describe("currency defaults and approximate conversion", () => {
+  it("maps every supported locale to a valid display currency", () => {
+    for (const locale of localeValues) {
+      expect(SEO_MIX_CURRENCY_CODES).toContain(defaultSeoMixCurrency(locale));
+    }
+    expect(defaultSeoMixCurrency("en")).toBe("USD");
+    expect(defaultSeoMixCurrency("pl")).toBe("PLN");
+    expect(defaultSeoMixCurrency("de")).toBe("EUR");
+    expect(defaultSeoMixCurrency("ja")).toBe("JPY");
+    expect(defaultSeoMixCurrency("pt-BR")).toBe("BRL");
+  });
+
+  it("converts USD cents to target display currencies and omits decimals for zero-decimal currencies", () => {
+    const pln = seoMixMoney("100", "pl", false, "PLN");
+    expect(pln).toContain("4,00");
+    expect(pln).toMatch(/zł/);
+
+    const jpy = seoMixMoney("100", "ja", false, "JPY");
+    expect(jpy).toContain("155");
+    expect(jpy).not.toContain(".");
+
+    expect(seoMixCurrencyLabel("PLN", "pl")).toContain("PLN");
   });
 });

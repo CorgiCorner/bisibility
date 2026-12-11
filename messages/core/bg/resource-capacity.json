@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Ресурс",
+    "projects": "проекти",
+    "scheduledKeywords": "ключови думи по график",
+    "scheduleFrequencies": "честота на графика",
+    "trackedPrompts": "проследявани промптове",
+    "promptSchedules": "честота на графика за промптове",
+    "competitorsPerProject": "конкуренти на проект",
+    "alertRulesAndWebhooks": "правила за сигнали и уебхукове",
+    "usage": "Използвани: {used} от {limit}. Заявени: {requested}.",
+    "crawlPagesPerCrawl": "страници на обхождане",
+    "concurrentCrawls": "едновременни обхождания",
+    "teamMembers": "членове на екипа"
+  }
+}

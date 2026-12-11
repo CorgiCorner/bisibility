@@ -2,6 +2,7 @@ import { queueRankRunUsage } from "@/lib/analytics/rank-run-usage";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { queueRunSummary } from "@/lib/notifications/check-summaries/triggers";
 import { queueNotificationAfterCommit } from "@/lib/notifications/transaction";
+import { onRankCheckRunFinalized } from "@/lib/rank-check/first-check-offer-extension";
 import { ACTIVE_RUN_STATUSES } from "./contract";
 import {
   pendingRunItemCount,
@@ -62,6 +63,7 @@ export async function finalizeRankCheckRun(
     where: { id: input.run.id, status: input.run.status },
   });
   if (finalized.count > 0) {
+    await onRankCheckRunFinalized(client as Prisma.TransactionClient, input.run.id, input.now);
     queueRunSummary(client as Prisma.TransactionClient, input.run.id);
     queueNotificationAfterCommit(client as Prisma.TransactionClient, async () =>
       queueRankRunUsage(input.run.id),

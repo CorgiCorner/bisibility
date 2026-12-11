@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Aplikasi tidak bisa menampilkan halaman ini. Muat ulang untuk mencoba lagi.",
+      "retry": "Muat ulang aplikasi",
+      "title": "Terjadi kesalahan"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Kembali ke aplikasi",
+        "description": "Pelacak tidak bisa menyelesaikan permintaan ini. Coba lagi, atau kembali ke aplikasi sementara rute ini dipulihkan.",
+        "retry": "Coba lagi",
+        "status": "500 - kesalahan server",
+        "title": "Pelacak mengalami kesalahan"
+      },
+      "notFound": {
+        "backToApp": "Kembali ke aplikasi",
+        "description": "Halaman ini mungkin sudah dipindahkan, atau memang tidak pernah ada.",
+        "status": "404 - tidak ditemukan",
+        "title": "Halaman ini tidak tersedia"
+      }
+    }
+  }
+}

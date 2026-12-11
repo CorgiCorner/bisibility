@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Bạn đã hoàn tất đăng nhập Google khi đang đăng nhập vào một tài khoản bisibility khác. Hãy đăng nhập lại vào tài khoản đã bắt đầu kết nối, rồi thử lại.",
+        "credentialsDecrypt": "Đăng nhập Google thành công nhưng chúng tôi không thể hoàn tất kết nối đã lưu. Hãy gỡ quyền truy cập ứng dụng trong tài khoản Google của bạn và kết nối lại.",
+        "denied": "Google báo rằng kết nối đã bị từ chối.",
+        "generic": "Kết nối Google chưa hoàn tất. Hãy thử lại bằng tài khoản sở hữu tài sản đó.",
+        "noRefreshToken": "Google không trả về refresh token. Hãy thu hồi quyền truy cập của ứng dụng rồi kết nối lại.",
+        "stateExpired": "Quy trình đăng nhập đã hết hạn hoặc bị khởi động lại. Hãy thử lại một lần, trong một tab duy nhất.",
+        "storeFailed": "Đăng nhập Google thành công nhưng máy chủ của chúng tôi không thể hoàn tất kết nối. Lỗi này thuộc về chúng tôi - hãy thử lại và liên hệ với chúng tôi nếu lỗi lặp lại."
+      },
+      "searchConsoleSync": "Đồng bộ Search Console chưa hoàn tất. Dữ liệu ghi nhận có thể cần một lúc để cập nhật. Bạn có thể thử lại từ mục \"Nhà cung cấp\"."
+    },
+    "firstCheck": {
+      "back": "Quay lại",
+      "connect": "Kết nối",
+      "completion": {
+        "manual": "{keywords, plural, other {# từ khóa}} của bạn đã sẵn sàng. Hệ thống sẽ không chạy hay tính phí cho đến khi bạn cho phép: hãy kiểm tra {objectPronoun} bất cứ lúc nào từ <tracker>Rank Tracker</tracker>, hoặc chuyển sang lịch trình trong <schedules>Lịch trình</schedules> để theo dõi tự động.",
+        "paused": "Đã tạm dừng theo dõi {keywords, plural, other {# từ khóa}}. Hệ thống sẽ không chạy kiểm tra theo lịch cho đến khi bạn tiếp tục theo dõi trong mục \"<schedules>Lịch trình</schedules>\". Bạn vẫn có thể kiểm tra {objectPronoun} trong <tracker>Rank Tracker</tracker>.",
+        "scheduled": "Hệ thống tự động kiểm tra {keywords, plural, other {# từ khóa}} theo lịch trình {frequency}{nextRun, select, none {} other { - lần chạy tiếp theo: {nextRun}}}. Bạn cũng có thể kiểm tra {objectPronoun} bất cứ lúc nào trong <tracker>Rank Tracker</tracker>.",
+        "it": "từ khóa này",
+        "them": "các từ khóa này"
+      },
+      "dataSource": "Nguồn dữ liệu",
+      "device": {
+        "desktop": "Máy tính",
+        "mobile": "Di động"
+      },
+      "description": {
+        "completed": "Kết quả đầu tiên của bạn đã sẵn sàng.",
+        "manual": "Mọi thứ đã sẵn sàng. Hãy chạy lần kiểm tra đầu tiên bất cứ khi nào bạn muốn - sẽ không có gì chạy cho đến khi bạn bắt đầu.",
+        "noKeywords": "Chưa thêm từ khóa nào. Hãy quay lại để thêm từ khóa, hoặc mở ứng dụng và thêm sau.",
+        "noProvider": "Từ khóa của bạn đã sẵn sàng. Hãy chọn nguồn dữ liệu khi bạn sẵn sàng chạy kiểm tra.",
+        "paused": "Mọi thứ đã sẵn sàng. Các lần kiểm tra đang tạm dừng cho đến khi bạn kích hoạt lại lịch trình.",
+        "scheduled": "Lịch trình của bạn được đặt là {frequency}. Bạn cũng có thể chạy kiểm tra mẫu ngay bây giờ."
+      },
+      "errors": {
+        "complete": "Không thể hoàn tất thiết lập ban đầu. Hãy thử lại.",
+        "keyword": "Không thể tải từ khóa mẫu. Hãy thử lại.",
+        "preview": "Không thể bắt đầu kiểm tra mẫu. Hãy thử lại.",
+        "previewUnavailable": "Bản xem trước lần kiểm tra đầu tiên không khả dụng trong phiên bản này.",
+        "retryKeyword": "Thử tải lại từ khóa",
+        "sampleProject": "Dự án mẫu không chạy kiểm tra thật.",
+        "selectKeyword": "Hãy chọn một từ khóa cho các lần kiểm tra mẫu.",
+        "statusUnavailable": "Không thể làm mới trạng thái kiểm tra. Đang tự động thử lại. Bạn có thể mở ứng dụng trong khi chờ hoàn tất.",
+        "timezone": "Không thể lưu múi giờ. Hãy thử lại.",
+        "unavailableKeyword": "Từ khóa này không còn khả dụng. Hãy quay lại để chọn từ khóa khác.",
+        "waitingForProvider": "Hãy chọn nguồn dữ liệu trước khi chạy kiểm tra."
+      },
+      "footer": {
+        "hint": "Tùy chọn: kiểm tra 1 từ khóa ngay bây giờ. Lịch trình của bạn không thay đổi.",
+        "openApp": "Mở ứng dụng",
+        "queued": "Đã xếp hàng",
+        "run": "Chạy kiểm tra",
+        "running": "{count, plural, other {Đang chạy # lần kiểm tra mẫu}}",
+        "viewDashboard": "Xem bảng điều khiển",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Cron tùy chỉnh",
+        "daily": "Hằng ngày",
+        "manual": "Thủ công",
+        "monthly": "Hằng tháng",
+        "paused": "Tạm dừng",
+        "weekly": "Hằng tuần"
+      },
+      "matrix": "1 từ khóa · {markets, plural, other {# thị trường}} · {devices} · {checks, plural, other {# lần kiểm tra}}",
+      "notConnected": "Chưa kết nối",
+      "queue": {
+        "completed": "{checks, plural, other {Kiểm tra mẫu}} đã xong. Hãy thêm từ khóa vào lịch trình để kiểm tra tự động.",
+        "completedWithFailures": "{checks, plural, other {Kiểm tra mẫu}} đã xong nhưng có vấn đề. Bạn có thể thử lại {checks, plural, other {lượt kiểm tra}} thất bại bên dưới.",
+        "initial": "{checks, plural, other {Hệ thống sẽ chạy # lần kiểm tra ngay bây giờ để bạn xem cách hoạt động.}} Sẽ không có gì khác tự động chạy.",
+        "manual": "Các lần kiểm tra chỉ chạy khi bạn bắt đầu.",
+        "queued": "Các lần kiểm tra mẫu đã được đưa vào hàng đợi. Bạn có thể mở bảng điều khiển trong khi chờ worker bắt đầu chạy.",
+        "running": "Các lần kiểm tra mẫu đang chạy. Bạn có thể mở bảng điều khiển trong khi chờ hoàn tất.",
+        "sample": "Dự án mẫu giữ nguyên lịch sử thứ hạng giả lập."
+      },
+      "results": {
+        "checking": "Đang kiểm tra...",
+        "completed": "{completed, number} trên {total, number} {total, plural, other {lần kiểm tra}} · chi phí đã ghi nhận ${cost, number, ::.0000}",
+        "completedUnavailable": "{completed, number} trên {total, number} {total, plural, other {lần kiểm tra}} · Chi phí ghi nhận không khả dụng",
+        "completedWithOutcomes": "Đã hoàn tất {completed, number} trên {total, number} {total, plural, other {lần kiểm tra}}. Hãy xem trạng thái các kết quả còn lại.",
+        "device": "Thiết bị {device}",
+        "failed": "{failed, plural, =1 {Lần kiểm tra mẫu thất bại. Hãy thử lại bên dưới.} other {# trên {total, number} lần kiểm tra thất bại. Các kết quả thành công được giữ lại.}}",
+        "failure": {
+          "budgetExhausted": "Đã chạm giới hạn ngân sách kiểm tra thứ hạng hằng tháng.",
+          "blocked": "Lần kiểm tra này bị chặn.",
+          "cancelled": "Lần kiểm tra này đã bị hủy.",
+          "client": "Không thể bắt đầu kiểm tra mẫu. Hãy thử lại.",
+          "deferred": "Lần kiểm tra này đã bị hoãn.",
+          "failed": "Chúng tôi không thể chạy lần kiểm tra này. Hãy thử lại sau giây lát.",
+          "noProvider": "Hãy chọn nguồn dữ liệu trước khi chạy kiểm tra.",
+          "projectReadOnly": "Dự án này hiện chỉ có thể xem.",
+          "rateLimited": "Đã đạt giới hạn tốc độ của nhà cung cấp. Hãy thử lại sau ít phút.",
+          "sampleProject": "Dự án mẫu không chạy kiểm tra thật.",
+          "sendUnconfirmed": "Chúng tôi không thể xác nhận lần kiểm tra này đã được gửi nên không thử lại. Hãy chạy lại nếu bạn cần.",
+          "skipped": "Lần kiểm tra này đã bị bỏ qua.",
+          "unexpected": "Lần kiểm tra thất bại do lỗi từ hệ thống của chúng tôi. Hãy thử lại sau giây lát.",
+          "measurementPolicy": "Hãy cấu hình chính sách đo lường trước khi chạy kiểm tra mới."
+        },
+        "live": "Các lần kiểm tra trực tiếp thường trả kết quả trong vòng một phút.",
+        "notChecked": "Chưa kiểm tra",
+        "notRanked": "Không nằm trong top {depth, number}",
+        "queued": "Đã xếp hàng",
+        "queuedNote": "Các lần kiểm tra trong hàng đợi bắt đầu khi worker nhận lần chạy.",
+        "retry": "Thử lại phần thất bại",
+        "retryNote": "Hãy chạy kiểm tra mẫu cho các đối tượng còn lại bất cứ khi nào bạn sẵn sàng.",
+        "coverageUnknown": "Chưa rõ độ phủ"
+      },
+      "review": {
+        "dataSourceWaiting": "Các lần kiểm tra sẽ bắt đầu khi nhà cung cấp được kết nối.",
+        "bothDevices": "cả hai thiết bị",
+        "devices": "{count, plural, other {# thiết bị}}",
+        "manual": "Thủ công - các lần kiểm tra chạy khi bạn bắt đầu",
+        "paused": "Tạm dừng - không có lần kiểm tra nào được lên lịch",
+        "projectTimezone": "Múi giờ dự án",
+        "schedule": "Lịch trình",
+        "searchTimezone": "Thành phố hoặc khu vực",
+        "tracking": "Theo dõi",
+        "trackingSummary": "{keywords, plural, other {# từ khóa}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Lần kiểm tra đầu tiên",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Không phải bạn?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Cũng tính docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} và mọi tên miền phụ khác.",
+        "title": "Tất cả tên miền phụ"
+      },
+      "rootAndWww": {
+        "description": "Tính {domains} trên cả HTTP và HTTPS. Các tên miền phụ khác được tách riêng.",
+        "title": "Tên miền chính + www"
+      },
+      "urlPrefix": {
+        "description": "Chỉ tính các trang nằm dưới một đường dẫn cụ thể, ví dụ {example}.",
+        "title": "Chỉ theo tiền tố URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Ước tính chi phí nhà cung cấp",
+      "monthlyLine": "{schedule, select, manual {Kiểm tra thủ công ở Top {depth, number}} paused {Kiểm tra tạm dừng ở Top {depth, number}} custom {không bao gồm lịch trình cron tùy chỉnh ở Top {depth, number}} other {≈ {pages, plural, other {# trang kết quả/tháng}} ở Top {depth, number}}}",
+      "perRun": "Tối đa {pages, plural, other {# trang kết quả}} mỗi lần chạy · {markets, plural, other {# thị trường}}"
+    },
+    "keywords": {
+      "approachingLimit": "sắp đạt giới hạn nhập 500 từ khóa",
+      "description": "Dán từ khóa hoặc nhập các gợi ý từ những nguồn dữ liệu bạn đã kết nối.",
+      "empty": "Hãy thêm ít nhất một từ khóa.",
+      "import": {
+        "added": "{count, plural, other {Đã thêm # truy vấn}}",
+        "choose": "Chọn truy vấn",
+        "drawer": {
+          "add": "Thêm {count, plural, other {# từ khóa}}",
+          "cancel": "Hủy",
+          "clear": "Xóa",
+          "clicks": "Lượt nhấp",
+          "description": "Các truy vấn Search Console đã được lọc sạch. Hãy chọn những truy vấn cần theo dõi.",
+          "filterAria": "Lọc gợi ý",
+          "filterPlaceholder": "Lọc truy vấn",
+          "hidden": "{count, plural, other {Đã ẩn # truy vấn chất lượng thấp.}}",
+          "hide": "Ẩn",
+          "impressions": "Hiển thị",
+          "inDraft": "Trong bản nháp",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, other {# từ khóa}} = +{checks, plural, other {# lần kiểm tra}}/tháng",
+          "monthlyChecksCostBelowCent": "+{count, plural, other {# từ khóa}} = +{checks, plural, other {# lần kiểm tra}}/tháng ~ < {minimum, number, ::currency/USD}/tháng",
+          "monthlyChecksCost": "+{count, plural, other {# từ khóa}} = +{checks, plural, other {# lần kiểm tra}}/tháng ~ {cost, number, ::currency/USD}/tháng",
+          "query": "Truy vấn",
+          "selected": "{count, plural, other {Đã chọn #}}",
+          "selectionCount": "+{count, plural, other {# từ khóa}}",
+          "selectAll": "Chọn tất cả",
+          "show": "Vẫn hiển thị",
+          "title": "Nhập từ Search Console",
+          "top": "Top {count, number} theo lượt nhấp",
+          "tracked": "Đã theo dõi",
+          "use": "Dùng {count, plural, other {# từ khóa}}"
+        },
+        "empty": "Chưa ghi nhận truy vấn nào - tài sản Search Console mới có thể mất vài ngày để có dữ liệu.",
+        "expiredAuthorization": "Ủy quyền Google đã hết hạn.",
+        "import": "Nhập các truy vấn hàng đầu từ Search Console",
+        "importing": "Đang nhập các truy vấn hàng đầu...",
+        "loadError": "Không thể tải truy vấn. Hãy thử lại.",
+        "noSource": "Chưa kết nối nguồn phân tích nào.",
+        "rateLimited": "Search Console đang bận. Hãy thử lại sau ít phút.",
+        "reconnect": "Kết nối lại tài khoản Google của bạn"
+      },
+      "limit": "Thêm tối đa {maximum, plural, other {# từ khóa}} mỗi lần nhập.",
+      "marketRequired": "Hãy thêm ít nhất một thị trường để tiếp tục.",
+      "ranked": {
+        "added": "{count, plural, other {Đã thêm # từ khóa}}",
+        "add": "Thêm {count, plural, other {# từ khóa}}",
+        "alreadyTracked": "Đã theo dõi",
+        "aboutPage": "(khoảng {cost, number, ::currency/USD}/trang)",
+        "budgetExhausted": "Đã chạm giới hạn ngân sách kiểm tra thứ hạng hằng tháng.",
+        "cancel": "Hủy",
+        "choose": "Chọn từ khóa",
+        "clear": "Xóa",
+        "connection": "Kết nối",
+        "connectionLabel": "Kết nối DataForSEO",
+        "description": "Dùng tài khoản DataForSEO của bạn. Kết quả đã lưu đệm có thể mở lại miễn phí cho đến khi hết hạn.",
+        "drawerDescription": "Các từ khóa mà trang web của bạn đã có thứ hạng, sắp xếp theo lưu lượng truy cập ước tính.",
+        "drawerTitle": "Nhập từ DataForSEO",
+        "estimatedTraffic": "Lưu lượng ước tính",
+        "import": "Nhập từ DataForSEO",
+        "importFor": "Nhập các từ khóa mà {domain} có thứ hạng",
+        "inDraft": "Trong bản nháp",
+        "keyword": "Từ khóa",
+        "load": "Tải 100 mục tiếp theo",
+        "lookupFailed": "Tra cứu từ khóa có thứ hạng thất bại. Hãy thử lại.",
+        "needsReauth": "Ủy quyền DataForSEO đã hết hạn.",
+        "noDomain": "Hãy thêm tên miền dự án hợp lệ trước khi tra cứu từ khóa có thứ hạng.",
+        "noSource": "Không có kết nối DataForSEO đủ điều kiện.",
+        "position": "Vị trí",
+        "rateLimited": "Đã đạt giới hạn tốc độ của nhà cung cấp. Hãy thử lại sau ít phút.",
+        "raiseBudget": "Tăng ngân sách",
+        "reconnect": "Kết nối lại DataForSEO",
+        "remaining": "Đã chọn {selected, number} trên {available, number}",
+        "select": "Chọn {keyword}",
+        "selectAll": "Chọn tất cả",
+        "selectKeyword": "Chọn từ khóa",
+        "spent": "Đã chi trong phiên này: {cost, number, ::currency/USD}{cached, select, yes {. Trang {page, number} đã được lưu đệm.} other {}}",
+        "table": "Gợi ý từ khóa có thứ hạng",
+        "top": "Top 3 theo lưu lượng",
+        "tracked": "Đã theo dõi",
+        "unsupportedLocation": "DataForSEO không hỗ trợ tra cứu từ khóa có thứ hạng cho địa điểm này.",
+        "use": "Dùng {count, plural, other {# từ khóa}}",
+        "variants": "+{count, plural, other {# biến thể}}",
+        "volume": "Lượng tìm kiếm"
+      },
+      "placeholder": "Mỗi dòng một từ khóa",
+      "saveError": "Không thể lưu từ khóa. Hãy thử lại.",
+      "summary": "{keywords, plural, other {# từ khóa duy nhất}}{duplicates, plural, =0 {} other { · đã bỏ qua # dòng trùng lặp}}",
+      "tooLong": "{count, plural, other {# dòng vượt quá}} giới hạn {maximum, plural, other {# ký tự}} cho từ khóa.",
+      "skip": "Bỏ qua việc thêm từ khóa và mở lần kiểm tra đầu tiên",
+      "skipLabel": "Để sau",
+      "title": "Từ khóa",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Đăng xuất",
+    "navigation": {
+      "back": "Quay lại",
+      "continue": "Tiếp tục",
+      "savingKeywords": "Đang lưu từ khóa...",
+      "viewDashboard": "Xem bảng điều khiển"
+    },
+    "metadata": {
+      "description": "Thiết lập một dự án bisibility.",
+      "title": "Thiết lập ban đầu"
+    },
+    "markets": {
+      "add": "Thêm thị trường",
+      "another": "Thị trường khác",
+      "drawer": {
+        "active": "{market} đã được kích hoạt.",
+        "allLanguages": "Tất cả ngôn ngữ",
+        "archived": "{market} đã được lưu trữ. Hãy khôi phục từ mục \"Thị trường\" trước khi sử dụng.",
+        "cancel": "Hủy",
+        "country": "Quốc gia",
+        "create": "Tạo thị trường",
+        "createFailed": "Không thể tạo thị trường.",
+        "customName": "Tên tùy chỉnh (tùy chọn)",
+        "description": "Địa điểm và ngôn ngữ bạn theo dõi cùng nhau.",
+        "language": "Ngôn ngữ",
+        "location": "Địa điểm",
+        "locationHint": "Mặc định chọn toàn bộ quốc gia. Hãy tìm kiếm để theo dõi một thành phố hoặc khu vực.",
+        "marketDefinition": "Định nghĩa thị trường",
+        "marketName": "Tên thị trường",
+        "newMarket": "Thị trường mới",
+        "newSchedule": "Lịch trình mới",
+        "noLocationResults": "Không có khu vực hoặc thành phố phù hợp. Hãy thử tên khác hoặc chọn toàn bộ quốc gia.",
+        "searchAllLanguages": "Tìm trong tất cả ngôn ngữ",
+        "searchLocations": "Tìm khu vực và thành phố",
+        "searchingLocations": "Đang tìm khu vực và thành phố...",
+        "suggested": "Gợi ý",
+        "backToMarket": "Quay lại thị trường"
+      },
+      "errors": {
+        "createProjectFirst": "Hãy tạo dự án trước khi thêm thị trường."
+      },
+      "maximum": "Đã chọn tối đa {count, plural, other {# thị trường}}.",
+      "remove": "Xóa {market} / {language}",
+      "title": "Thị trường"
+    },
+    "page": {
+      "description": "Vài bước nhanh để bắt đầu theo dõi trang web của bạn.",
+      "title": "Thiết lập dự án của bạn",
+      "backToProjects": "Quay lại dự án"
+    },
+    "projectOptions": {
+      "importError": "Không thể mở mục nhập dự án.",
+      "openingImport": "Đang mở mục nhập dự án...",
+      "restoreProject": "Khôi phục dự án",
+      "restoreProjectTooltip": "Nhập gói dự án từ một bản cài đặt bisibility khác. Chúng tôi sẽ tạo một dự án cục bộ và khôi phục dữ liệu. Thông tin xác thực nhà cung cấp và khóa API không đi kèm.",
+      "sampleProject": "Tải dự án mẫu",
+      "sampleHelp": "Tải một dự án mẫu tạm thời và bỏ qua các bước thiết lập còn lại.",
+      "moreOptions": "Thêm"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "liên kết tiếp thị",
+        "balance": "Số dư: {balance, number}",
+        "dataforseo": {
+          "capability": "Cũng hỗ trợ nghiên cứu từ khóa và độ khó.",
+          "costCaption": "Trả theo mỗi lần kiểm tra - từ ~$0,004 đến ~$0,008",
+          "costDetail": "Phí tính bằng USD theo độ sâu bạn đã cấu hình: từ khoảng $0,004 đến $0,008 ở Top 10 và từ khoảng $0,022 đến $0,044 ở Top 100. Mức phí có thể tăng vì hệ thống đọc lại một lần nếu kết quả kiểm tra có dấu hiệu bị thay đổi. Bạn có thể tắt tính năng khôi phục kết quả trong cài đặt dự án để chỉ truy xuất một trang mỗi lần kiểm tra. Tài khoản mới nhận $1 credit dùng thử. Mức nạp thêm tối thiểu là $50, không phải phí hằng tháng.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Lấy thông tin xác thực API",
+        "group": "Nhà cung cấp SERP",
+        "label": "Chọn nhà cung cấp của bạn",
+        "notice": "Kết nối được lưu theo từng nhà cung cấp - việc chuyển đổi không ngắt kết nối.",
+        "serpapi": {
+          "capability": "Chỉ kiểm tra thứ hạng.",
+          "costCaption": "Theo gói - hạn mức tìm kiếm hằng tháng, miễn phí 250 lượt tìm/tháng",
+          "costDetail": "Các gói đã gồm số lượt tìm kiếm hằng tháng; gói miễn phí có 250 lượt. Một lần kiểm tra Top-N dùng tối đa một lượt tìm cho mỗi 10 kết quả, thường ít hơn khi tìm thấy kết quả khớp sớm.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Đã kết nối",
+          "dirty": "Thay đổi chưa lưu",
+          "failed": "Thử kết nối thất bại",
+          "idle": "Chưa kết nối",
+          "tested": "Đã xác minh"
+        },
+        "tooltip": "Thứ hạng trực tiếp đến từ một nhà cung cấp dữ liệu được hỗ trợ. Hãy chọn cách sử dụng trong mục Nhà cung cấp. Bạn có thể thêm từ khóa trước và chọn nguồn sau."
+      },
+      "credentials": {
+        "connected": "Đã kết nối {provider}",
+        "fields": {
+          "apiKey": "Khóa API",
+          "apiLogin": "Tên đăng nhập API",
+          "apiPassword": "Mật khẩu API",
+          "apiPasswordDescription": "Dùng mật khẩu API, không phải mật khẩu tài khoản của bạn.",
+          "apiPasswordPlaceholder": "Mật khẩu API",
+          "apiKeyPlaceholder": "Khóa API riêng của bạn",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Đã lưu và mã hóa. Để trống để giữ giá trị hiện tại, hoặc nhập giá trị mới để thay thế.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Để trống thông tin xác thực để giữ kết nối đã lưu.",
+        "save": "Lưu kết nối",
+        "saveHint": "Kiểm tra thông tin xác thực rồi lưu.",
+        "test": "Thử kết nối",
+        "failed": "Lần thử kết nối không thành công. Hãy kiểm tra thông tin xác thực và thử lại.",
+        "title": "Thông tin xác thực API",
+        "verified": "Đã xác minh {provider}"
+      },
+      "errors": {
+        "costPrecision": "Dùng tối đa 4 chữ số thập phân.",
+        "credentialTooLong": "Thông tin xác thực không được quá {maximum, plural, other {# ký tự}}.",
+        "loginRequired": "Nhập tên đăng nhập API của bạn.",
+        "save": "Không thể lưu kết nối nhà cung cấp. Hãy thử lại.",
+        "saveBeforeContinue": "Hãy lưu một nhà cung cấp trước khi tiếp tục.",
+        "secretRequired": "Nhập mật khẩu API của bạn.",
+        "test": "Không thể kiểm thử kết nối nhà cung cấp. Hãy thử lại.",
+        "testBeforeConnect": "Hãy kiểm tra {provider} trước khi kết nối."
+      },
+      "modal": {
+        "cancel": "Hủy",
+        "save": "Lưu kết nối",
+        "title": "Kết nối nhà cung cấp"
+      },
+      "searchConsole": {
+        "label": "Search Console · Tùy chọn",
+        "tooltip": "Search Console cho biết các truy vấn mà trang web của bạn đã có thứ hạng. Nhập miễn phí để lấy gợi ý từ khóa; không thể dùng để kiểm tra thứ hạng."
+      },
+      "title": "Dữ liệu thứ hạng",
+      "skip": "Bỏ qua kết nối nhà cung cấp và thêm từ khóa ở trạng thái tạm dừng",
+      "skipLabel": "Để sau",
+      "video": {
+        "dataforseo": {
+          "description": "Tạo tài khoản, tìm thông tin xác thực API và xác minh tài khoản.",
+          "title": "Thiết lập tài khoản DataForSEO"
+        },
+        "serpapi": {
+          "description": "Tạo tài khoản và tìm khóa API của bạn.",
+          "title": "Thiết lập tài khoản SerpApi"
+        },
+        "watch": "Xem hướng dẫn thiết lập"
+      },
+      "description": "Chọn nguồn dữ liệu để kiểm tra thứ hạng. Bạn có thể thay đổi sau trong mục \"Nhà cung cấp\"."
+    },
+    "residency": {
+      "message": "Dữ liệu của bạn được lưu trữ và xử lý tại {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Đổi tài sản",
+        "connect": "Kết nối",
+        "connecting": "Đang kết nối...",
+        "loading": "Đang tải tài sản...",
+        "otherAccount": "Dùng tài khoản khác",
+        "select": "Chọn tài sản",
+        "useSelected": "Dùng tài sản đã chọn"
+      },
+      "description": "Miễn phí - nhập truy vấn, lượt nhấp và lượt hiển thị thực tế. Không cần khóa API.",
+      "drawer": {
+        "description": "Chọn một tài sản từ tài khoản Google bạn đã kết nối.",
+        "noProperties": "Tài khoản này không có tài sản Search Console nào đã được xác minh. Hãy xác minh một tài sản hoặc kết nối tài khoản Google khác.",
+        "property": "Thuộc tính Search Console",
+        "title": "Chọn tài sản Search Console"
+      },
+      "errors": {
+        "connectionFailed": "Kết nối Search Console thất bại.",
+        "propertiesLoad": "Không thể tải tài sản. Hãy thử lại hoặc kết nối lại tài khoản.",
+        "reconnect": "Hãy kết nối lại tài khoản Google để đổi tài sản.",
+        "selectionUnavailable": "Không thể chọn tài sản."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "để biết cách tạo.",
+        "before": "Search Console OAuth chưa được cấu hình trên instance này. Hãy đặt",
+        "guide": "hướng dẫn thiết lập",
+        "guideBefore": "Xem",
+        "message": "Search Console OAuth chưa được cấu hình trên hệ thống này. Hãy đặt <clientId>GOOGLE_CLIENT_ID</clientId> và <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Xem <guide>hướng dẫn thiết lập</guide> để biết cách tạo."
+      },
+      "status": {
+        "connected": "Đã kết nối",
+        "ready": "Sẵn sàng kết nối"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Chạy kiểm tra và mở bảng điều khiển",
+        "title": "Kiểm tra đầu tiên"
+      },
+      "keywords": {
+        "description": "Từ khóa và cài đặt theo dõi mặc định",
+        "title": "Từ khóa"
+      },
+      "provider": {
+        "description": "Kiểm tra thứ hạng và phân tích tìm kiếm",
+        "title": "Dữ liệu thứ hạng"
+      },
+      "website": {
+        "description": "Tên và tên miền",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Xác minh tên miền",
+        "description": "Tùy chọn - mở khóa lượt kiểm tra miễn phí"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, đã hoàn tất",
+      "steps": "Các bước thiết lập ban đầu",
+      "progress": "Tiến độ thiết lập ban đầu",
+      "stepCount": "Bước {currentStep, number}/{totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Thiết lập",
+      "watchProviderSetup": "Xem cách thiết lập nhà cung cấp",
+      "watchSetup": "Xem video thiết lập"
+    },
+    "tracking": {
+      "bothDevices": "Máy tính, di động",
+      "depth": "Độ sâu SERP",
+      "depthHelp": "Kiểm tra {depth, number} kết quả đầu tiên. Các thứ hạng thấp hơn được báo là không tìm thấy và không kích hoạt cảnh báo. {visibilityDepth, plural, =0 {} other {Hãy chọn Top # hoặc sâu hơn để cập nhật mức độ hiển thị.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Áp dụng cho các từ khóa này. Bạn có thể thay đổi từng từ khóa sau.",
+      "devices": "Thiết bị",
+      "frequency": "Tần suất",
+      "moreChecks": "Nhiều địa điểm hoặc thiết bị hơn sẽ tạo thêm lượt kiểm tra của nhà cung cấp.",
+      "title": "Cài đặt theo dõi mặc định",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Đang kiểm tra website...",
+      "description": "Nhập website bạn muốn theo dõi.",
+      "errors": {
+        "projectLimit": "Tài khoản này giới hạn {limit, plural, other {# dự án}}. Hãy xóa một dự án trước khi tạo dự án khác.",
+        "invalid": "Nhập website dạng example.com.",
+        "required": "Nhập website của bạn.",
+        "tooLong": "Nhập URL website ngắn hơn.",
+        "updateUnavailable": "Không thể thay đổi website. Hãy thử lại."
+      },
+      "label": "Website của bạn",
+      "matchingHint": "www và mọi tên miền phụ thuộc tên miền của bạn đều được tính là của bạn - quy tắc khớp hiện cố định, tùy chỉnh theo phạm vi đang nằm trong lộ trình phát triển.",
+      "placeholder": "https://example.com",
+      "projectName": "Tên dự án: {name}",
+      "projectNameFallback": "Chúng tôi sẽ dùng website làm tên dự án.",
+      "saving": "Đang lưu dự án...",
+      "trackingStarted": "Đang theo dõi {domain} từ {date}",
+      "trackingStartedDescription": "Website này đã có kiểm tra thứ hạng. Để theo dõi website khác, hãy tạo dự án mới.",
+      "title": "Website",
+      "freeCheckHint": "Xác nhận quyền sở hữu tên miền ở bước tiếp theo để mở khóa 1 lượt kiểm tra miễn phí tối đa 25 từ khóa ($0)."
+    },
+    "verifyDomain": {
+      "title": "Xác minh quyền sở hữu tên miền",
+      "optionalBadge": "Tùy chọn",
+      "description": "Xác nhận bạn sở hữu trang web này để mở khóa 1 lượt kiểm tra thứ hạng miễn phí tối đa 25 từ khóa ($0, trang 1). Bạn cũng có thể xác minh sau trong cài đặt dự án.",
+      "verifiedBanner": "Đã xác minh tên miền - lượt kiểm tra miễn phí tối đa 25 từ khóa ($0) đã được mở khóa. Tiếp tục để thêm từ khóa.",
+      "gscTitle": "Nhanh nhất: Google Search Console",
+      "gscDescription": "Xác minh chỉ với 1 nhấp chuột nếu tài khoản Google của bạn đã quản lý tài sản này, kèm gợi ý truy vấn hàng đầu ở bước tiếp theo.",
+      "dnsTitle": "Hoặc xác minh bằng bản ghi DNS TXT",
+      "dnsDescription": "Thêm một bản ghi TXT tại nhà cung cấp DNS của bạn và kiểm tra xác minh ngay tại đây.",
+      "haveOwnKey": "Bạn có khóa SERP API riêng?",
+      "connectOwnKey": "Kết nối khóa API",
+      "skipForNow": "Bỏ qua lúc này",
+      "backToVerifyPrompt": "Bạn muốn dùng lượt kiểm tra miễn phí tối đa 25 từ khóa ($0) trước?",
+      "backToVerify": "Xác minh tên miền",
+      "freeCheckBadge": "1 lượt kiểm tra miễn phí · tối đa 25 từ khóa · $0",
+      "gscBadge": "Nhanh nhất",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Tạo dự án",
+      "description": "Nhập URL trang web của bạn — bạn có thể cấu hình mọi thứ khác sau trong ứng dụng.",
+      "submit": "Tạo dự án",
+      "freeCheckNote": "Sau khi tạo dự án, hãy xác minh tên miền trong mục Bắt đầu để mở khóa 1 lượt kiểm tra miễn phí tối đa 25 từ khóa ($0)."
+    }
+  }
+}

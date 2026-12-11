@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Keywords",
+      "pages": "Seiten",
+      "rule": "Regel",
+      "tag": "Tag",
+      "actions": "Aktionen",
+      "usedIn": "Verwendet in"
+    },
+    "delete": {
+      "cancel": "Abbrechen",
+      "confirm": "Tag entfernen",
+      "error": "Das Tag konnte nicht entfernt werden.",
+      "title": "{name} entfernen?",
+      "usageBothManyKeywords": "{keywordCount, number} Keywords und {segmentCount, plural, one {# Segment verwenden es.} other {# Segmente verwenden es.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 Keyword und # Segment verwenden ihn.} other {1 Keyword und # Segmente verwenden ihn.}}",
+      "usageKeywordOnly": "{count, plural, one {# Keyword verwendet ihn.} other {# Keywords verwenden ihn.}}",
+      "usageSegmentOnly": "{count, plural, one {# Segment verwendet ihn.} other {# Segmente verwenden ihn.}}"
+    },
+    "empty": "Noch keine Tags.",
+    "lead": "Einheitliche Tags für das gesamte Projekt, verwendet für Seiten und Keywords.",
+    "menu": "Weitere Aktionen für {name}",
+    "menuDelete": "Löschen",
+    "menuEdit": "Regel bearbeiten",
+    "menuMerge": "Zusammenführen mit...",
+    "menuRename": "Umbenennen",
+    "merge": {
+      "alerts": "{count, plural, one {# Alert} other {# Alerts}}",
+      "cancel": "Abbrechen",
+      "choose": "Tag",
+      "confirm": "Zusammenführen",
+      "error": "Der Tag konnte nicht zusammengeführt werden.",
+      "keywordSegments": "{count, plural, one {# Keyword-Segment} other {# Keyword-Segmente}}",
+      "keywords": "{count, plural, one {# Keyword} other {# Keywords}}",
+      "none": "Nichts anderes verwendet dieses Tag. Es wird gelöscht.",
+      "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+      "rule": "Die Seitenregel wird verschoben, weil {target} keine hat.",
+      "savedViews": "{count, plural, one {# gespeicherte Ansicht} other {# gespeicherte Ansichten}}",
+      "summary": "{counts} werden zu {target} verschoben.",
+      "title": "{name} überführen in"
+    },
+    "new": "Neues Tag",
+    "rename": {
+      "cancel": "Abbrechen",
+      "confirm": "Umbenennen",
+      "error": "Das Tag konnte nicht umbenannt werden.",
+      "exists": "{name} existiert bereits. Führe das Tag stattdessen damit zusammen.",
+      "label": "Neuer Name",
+      "required": "Gib einen Tag-Namen ein.",
+      "title": "{name} umbenennen",
+      "tooLong": "Tag-Namen dürfen höchstens 48 Zeichen lang sein."
+    },
+    "rule": {
+      "hand": "von Hand",
+      "none": "-",
+      "sitemap": "Sitemap",
+      "urls": "{count, plural, one {# URL} other {# URLs}}"
+    },
+    "ruleLead": "Eine Regel weist passenden Seiten ein Tag zu, auch Seiten, die später hinzukommen.",
+    "tableLabel": "Projekt-Tags",
+    "usage": {
+      "alert": "{count, plural, one {# Alert} other {# Alerts}}",
+      "keywordSegment": "{count, plural, one {# Keyword-Segment} other {# Keyword-Segmente}}",
+      "none": "noch nicht verwendet",
+      "savedView": "{count, plural, one {# gespeicherte Ansicht} other {# gespeicherte Ansichten}}",
+      "tooltipAlerts": "Alerts: {names}",
+      "tooltipKeywordSegments": "Keyword-Segmente: {names}",
+      "tooltipSavedViews": "Gespeicherte Ansichten: {names}"
+    },
+    "where": {
+      "body": "Seitenfilter, „Nach Tag“ und „Vergleich“. Filter und gespeicherte Ansichten in Rank Tracker. Ziel der Alert-Regel. Dashboard-Filter „Alle Tags“.",
+      "title": "Wo Tags gelten"
+    }
+  }
+}

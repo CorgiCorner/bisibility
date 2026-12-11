@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Durchläufe",
+      "runsSections": "Abschnitte der Durchläufe",
+      "schedules": "Zeitpläne"
+    },
+    "filters": {
+      "active": "Aktiv",
+      "all": "Alle",
+      "allSources": "Alle Quellen",
+      "allStatuses": "Alle Status",
+      "finished": "Abgeschlossen",
+      "needsAttention": "Handlungsbedarf",
+      "rankChecks": "Rank-Checks",
+      "runSource": "Durchlaufquelle",
+      "runStatus": "Durchlaufstatus",
+      "searchConsole": "Search Console",
+      "source": "Quelle:",
+      "status": "Status:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Sieh dir den Verlauf der Durchläufe an oder wähle einen anderen Status, um abgeschlossene Durchläufe zu finden.",
+      "activeTitle": "Keine laufenden Durchläufe",
+      "clearFilters": "Filter zurücksetzen",
+      "filteredDescription": "Ändere die Filter oder setze sie zurück, um andere Durchläufe zu sehen.",
+      "filteredTitle": "Keine passenden Durchläufe",
+      "historyDescription": "Rank-Checks, Durchläufe von Prompt Tracker und Importe aus Search Console erscheinen hier.",
+      "historyTitle": "Noch keine Durchläufe",
+      "loadError": "Durchläufe konnten nicht geladen werden",
+      "manageSchedules": "Zeitpläne verwalten",
+      "nextPage": "Nächste Seite",
+      "openSearchConsole": "Search Console öffnen",
+      "plannedDescription": "Geplante Rank-Checks erscheinen hier, bevor sie starten.",
+      "plannedSearchConsoleDescription": "Importe aus Search Console haben keine Zeitpläne.",
+      "plannedSearchConsoleTitle": "Keine bevorstehenden Durchläufe aus Search Console",
+      "plannedTitle": "Keine bevorstehenden Durchläufe",
+      "returnToFirstPage": "Zurück zur ersten Seite",
+      "runCount": "{count, plural, one {# Durchlauf} other {# Durchläufe}}",
+      "runs": "Durchläufe",
+      "searchConsoleDescription": "Importiere Daten aus Search Console, damit der Verlauf hier erhalten bleibt.",
+      "searchConsoleTitle": "Noch keine Durchläufe aus Search Console",
+      "staleDescription": "Die Position in der Liste passt nicht mehr zu diesen Filtern. Kehre zur ersten Seite zurück, um fortzufahren.",
+      "staleTitle": "Diese Seite der Durchläufe ist veraltet",
+      "tryAgainDescription": "Versuche es erneut. Wenn das Problem bleibt, kehre zur ersten Seite zurück.",
+      "upcomingRuns": "Bevorstehende Durchläufe",
+      "viewHistory": "Verlauf anzeigen"
+    },
+    "table": {
+      "actions": "Aktionen",
+      "actual": "tatsächlich",
+      "cost": "Kosten",
+      "finalizedDays": "Finalisierte Tage",
+      "notAvailable": "Nicht verfügbar",
+      "notStarted": "Nicht gestartet",
+      "operation": "Aufgabe",
+      "plannedUpdateFailed": "Der geplante Durchlauf konnte nicht aktualisiert werden. Versuche es erneut.",
+      "progress": "Fortschritt",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projektdurchläufe",
+      "rankCheck": "Rank-Check",
+      "rankCheckApi": "API-Rank-Check",
+      "rankCheckManual": "Manueller Rank-Check",
+      "rankCheckRetry": "Wiederholter Rank-Check",
+      "rankCheckScheduled": "Geplanter Rank-Check",
+      "scope": "Bereich",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search-Console-Import",
+      "started": "Gestartet",
+      "status": "Status",
+      "statusLegend": "Bedeutung der Status",
+      "submitted": "Übermittelt",
+      "targets": "Ziele",
+      "type": "Typ",
+      "unit": "Einheit",
+      "updatingPlannedRun": "Geplanter Durchlauf wird aktualisiert",
+      "keywordCount": "{count, plural, one {# Keyword} other {# Keywords}}",
+      "reviewIssue": "Problem prüfen",
+      "reviewUsage": "Budget und Nutzung prüfen",
+      "usageUnconfirmed": "Nutzung muss bestätigt werden",
+      "connectProvider": "Unterstützenden Anbieter verbinden",
+      "providerUnavailable": "Anbieter nicht verfügbar",
+      "workerUnavailable": "Worker nicht verfügbar",
+      "marketPaused": "Markt ist pausiert",
+      "noActiveKeywords": "Keine aktiven Keywords",
+      "reviewBlocker": "Prüfen, was diesen Durchlauf blockiert",
+      "targetProgress": "{completed, number} / {total, plural, one {# Ziel} other {# Ziele}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# finalisierter Tag} other {# finalisierte Tage}}",
+      "aiTrackingRun": "Messung in Prompt Tracker",
+      "sampleCount": "Stichproben: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# Stichprobe} other {# Stichproben}}",
+      "costUnknown": "Kosten nicht bestätigt",
+      "knownCost": "Bestätigte Kosten {cost} + unbestätigt",
+      "actualCost": "Kosten {cost}",
+      "planRequired": "Blockiert: Tarif erforderlich",
+      "verifyProvider": "Blockiert: Anbieter prüfen",
+      "blockReason": "Blockiert: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Aktionen für {title}",
+      "deleteRun": "Durchlauf löschen",
+      "plannedUpdateFailed": "Der geplante Durchlauf konnte nicht aktualisiert werden. Versuche es erneut.",
+      "runNow": "Jetzt ausführen",
+      "skipOnce": "Einmal überspringen",
+      "viewDetails": "Details anzeigen"
+    },
+    "timeline": {
+      "all": "Alle",
+      "active": "In Bearbeitung",
+      "upcoming": "Wartet auf den Start",
+      "history": "Verlauf",
+      "sections": "Zeitachse der Durchläufe",
+      "activeHint": "Zuerst gestartet",
+      "upcomingHint": "Früheste zuerst.",
+      "historyHint": "Zuletzt abgeschlossene zuerst",
+      "noActiveKeywords": "Keine aktiven Keywords",
+      "when": "Wann",
+      "finishedAt": "Abgeschlossen",
+      "plannedFor": "Geplant für",
+      "retryFrom": "Wiederholung ab",
+      "readyFrom": "Bereit ab",
+      "parallelWorkers": "Worker können parallel laufen.",
+      "oldestFirst": "Älteste zuerst",
+      "newestFirst": "Neueste zuerst",
+      "waiting": "Wartet auf den Start",
+      "waitingHint": "Wartende Durchläufe. Die Zeitpunkte werden wie erfasst angezeigt.",
+      "due": "Startzeit überschritten",
+      "dueHint": "Wartende Aufgaben, deren erfasste Start- oder Wiederholungszeit überschritten ist.",
+      "later": "Später geplant",
+      "laterHint": "Wartet auf einen späteren geplanten Zeitpunkt.",
+      "pastFailuresHint": "Frühere Durchläufe, die mit einem Problem geendet haben. Das sind keine aktuell wartenden Durchläufe.",
+      "attention": "Handlungsbedarf",
+      "pastScheduled": "Nach der geplanten Zeit",
+      "pastScheduledDays": "Nicht gestartet · {count, plural, one {# Tag über der geplanten Zeit} other {# Tage über der geplanten Zeit}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Geplant",
+        "description": "Die KI-Messung wartet auf den Start."
+      },
+      "running": {
+        "label": "Läuft",
+        "description": "Die Stichproben der KI-Messung werden verarbeitet."
+      },
+      "completed": {
+        "label": "Abgeschlossen",
+        "description": "Die KI-Messung ist abgeschlossen."
+      },
+      "partial": {
+        "label": "Teilweise",
+        "description": "Nur ein Teil der KI-Messung wurde erfolgreich abgeschlossen."
+      },
+      "blocked": {
+        "label": "Blockiert",
+        "description": "Die KI-Messung konnte nicht fortgesetzt werden."
+      },
+      "failed": {
+        "label": "Fehlgeschlagen",
+        "description": "Die KI-Messung ist fehlgeschlagen."
+      },
+      "cancelled": {
+        "label": "Abgebrochen",
+        "description": "Die KI-Messung wurde abgebrochen."
+      },
+      "skipped": {
+        "label": "Übersprungen",
+        "description": "Die KI-Messung wurde übersprungen. Prüfe den Grund."
+      },
+      "cost_limit_exceeded": {
+        "label": "Kostenlimit überschritten",
+        "description": "Die KI-Messung wurde übersprungen, weil das Kostenlimit überschritten wurde."
+      },
+      "status_unavailable": {
+        "label": "Status nicht verfügbar",
+        "description": "Der Status der KI-Messung konnte nicht ermittelt werden."
+      }
+    },
+    "aiResults": {
+      "title": "Ergebnisse aus Prompt Tracker",
+      "back": "Zurück zu „Durchläufe“",
+      "next": "Nächste Stichproben",
+      "empty": "Für diesen Durchlauf wurden keine Stichproben gespeichert.",
+      "answer": "Gespeicherte Antwort",
+      "citations": "Zitierte Seiten",
+      "observed": "Beobachtet am",
+      "model": "Modell",
+      "measurement": "Messung",
+      "measurements": {
+        "answer_present": "Antwort verfügbar",
+        "aio_not_present": "AI Overview nicht vorhanden",
+        "partial": "Teilergebnis",
+        "unavailable": "Nicht verfügbar",
+        "failed": "Fehlgeschlagen",
+        "unknown": "Unbekannt"
+      }
+    },
+    "summary": {
+      "title": "Zusammenfassung des Checks",
+      "withdrawn": "Diese Zusammenfassung wurde zurückgezogen.",
+      "down": "Abwärts",
+      "up": "Aufwärts",
+      "failed": "Fehlgeschlagen",
+      "under_review": "In Prüfung",
+      "quiet": "Unverändert / neu",
+      "unavailable": "Nicht verfügbarer Check",
+      "openRuns": "Auf der Seite „Durchläufe“ öffnen",
+      "thresholds": "Top {topN}; Veränderung um {positionMove}+ Positionen",
+      "version": "Version der Zusammenfassung {version}",
+      "keyword": "Keyword",
+      "market": "Markt",
+      "positions": "Vorher → aktuell",
+      "incident": "{count, plural, one {# verknüpfter Vorfall} other {# verknüpfte Vorfälle}}",
+      "run": "Durchlauf {run}",
+      "classification": "Klassifikation zum Lesezeitpunkt: {classification}",
+      "noResult": "Kein Ergebnis"
+    }
+  }
+}

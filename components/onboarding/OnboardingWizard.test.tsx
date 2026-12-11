@@ -5,9 +5,14 @@ import { project, renderWizard } from "./OnboardingWizard.test-utils";
 describe("OnboardingWizard", () => {
   it("hides sample loading without the admin action and keeps normal setup available", () => {
     renderWizard({ actions: { installSampleDataAction: undefined } });
-    expect(screen.queryByRole("button", { name: "Load sample project" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Restore project" })).toBeVisible();
+    const more = screen.getByRole("button", { name: "More" });
+    expect(more).toBeVisible();
     expect(screen.getByRole("button", { name: /continue/i })).toBeVisible();
+    fireEvent.click(more);
+    expect(
+      screen.queryByRole("menuitem", { name: /Load sample project/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: /Restore project/i })).toBeVisible();
   });
   it("prefills the website from the landing signup flow", () => {
     renderWizard({ initialWebsite: "not validated yet & still raw" });
@@ -59,17 +64,18 @@ describe("OnboardingWizard", () => {
     expect(screen.queryByRole("heading", { name: "Rank data" })).not.toBeInTheDocument();
   });
 
-  it("sizes sample and restore actions to the continue control", () => {
+  it("sizes the More menu trigger to the continue control and reveals sample and restore options", () => {
     renderWizard();
 
-    const sample = screen.getByRole("button", { name: "Load sample project" });
-    const restore = screen.getByRole("button", { name: "Restore project" });
+    const more = screen.getByRole("button", { name: "More" });
     const continueButton = screen.getByRole("button", { name: /continue/i });
-    const footer = sample.closest("footer");
+    const footer = more.closest("footer");
 
     expect(footer).toHaveClass("items-end");
-    expect(getComputedStyle(sample).minHeight).toBe(getComputedStyle(continueButton).minHeight);
-    expect(getComputedStyle(restore).minHeight).toBe(getComputedStyle(continueButton).minHeight);
+    expect(getComputedStyle(more).minHeight).toBe(getComputedStyle(continueButton).minHeight);
+    fireEvent.click(more);
+    expect(screen.getByRole("menuitem", { name: /Load sample project/i })).toBeVisible();
+    expect(screen.getByRole("menuitem", { name: /Restore project/i })).toBeVisible();
   });
 
   it("submits step 1 as one website value", async () => {

@@ -221,11 +221,9 @@ export const featureStatus = {
     maturity: "beta",
   },
   appTranslations: {
-    label: "app translations in Spanish, Japanese, and Polish",
-    status: "building",
-    activity: "preparing",
-    docs: "/roadmap",
-    maturity: "concept",
+    label: "app translations",
+    status: "shipped",
+    docs: "/docs",
   },
   hostedRankCredits: {
     label: "prepaid credits for hosted rank checks",
@@ -237,7 +235,7 @@ export const featureStatus = {
     status: "beta",
     activity: "building",
     docs: "/docs/markets",
-    maturity: "alpha",
+    maturity: "beta",
   },
   publicDemo: {
     label: "the read-only interactive demo",
@@ -253,7 +251,7 @@ export const featureStatus = {
     status: "beta",
     activity: "building",
     docs: "/docs/self-hosting/operations",
-    maturity: "alpha",
+    maturity: "concept",
     scope: "self-host",
   },
   // Distinct from gscObservedQueries, which is the per-keyword import rather

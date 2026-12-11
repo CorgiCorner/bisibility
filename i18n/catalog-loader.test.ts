@@ -94,9 +94,16 @@ describe("catalog loaders", () => {
     expect(validateCatalogParity(source, source)).toEqual([]);
 
     vi.resetModules();
-    vi.doMock("@/messages/core/en/account-preferences.json", () => ({
-      default: { account: { fixture: "registered fragment omitted" } },
-    }));
+    vi.doMock("./catalog-files.server", async (importOriginal) => {
+      const actual = await importOriginal<typeof import("./catalog-files.server")>();
+      return {
+        ...actual,
+        readMessageCatalog: (relativePath: string) =>
+          relativePath === "core/en/account-preferences.json"
+            ? Promise.resolve({ account: { fixture: "registered fragment omitted" } })
+            : actual.readMessageCatalog(relativePath),
+      };
+    });
 
     try {
       const { loadCoreMessages: loadWithoutPreferences } = await import("./catalog-loader.server");
@@ -107,12 +114,12 @@ describe("catalog loaders", () => {
         "account.preferences.savedCount: missing message",
       );
     } finally {
-      vi.doUnmock("@/messages/core/en/account-preferences.json");
+      vi.doUnmock("./catalog-files.server");
       vi.resetModules();
     }
   });
 
-  it("rejects an unknown catalog locale before forming an import", async () => {
-    await expect(loadCoreMessages("de", ["shared"])).rejects.toThrow("Unsupported UI locale.");
+  it("rejects an unknown catalog locale before reading a catalog file", async () => {
+    await expect(loadCoreMessages("zh-CN", ["shared"])).rejects.toThrow("Unsupported UI locale.");
   });
 });

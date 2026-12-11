@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Lưu",
+      "saved": "Đã lưu"
+    },
+    "mobileSectionLabel": "Mục cài đặt",
+    "navigationLabel": "Các mục cài đặt",
+    "search": {
+      "empty": "Không tìm thấy cài đặt nào. Hãy thử múi giờ, khóa API hoặc ngân sách.",
+      "label": "Tìm cài đặt",
+      "placeholder": "Tìm cài đặt...",
+      "results": "{count, plural, other {Tìm thấy # cài đặt}}",
+      "resultsLabel": "Cài đặt khớp",
+      "sections": {
+        "providerConnections": "Nhà cung cấp / Kết nối",
+        "providerUsage": "Nhà cung cấp / Mức sử dụng"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "Khóa API",
+          "keywords": "khóa api token truy cập thông tin xác thực"
+        },
+        "applicationPlan": {
+          "label": "Gói ứng dụng",
+          "keywords": "thanh toán giá gói đăng ký Cloud self-host"
+        },
+        "checkFrequency": {
+          "label": "Tần suất kiểm tra",
+          "keywords": "lịch trình thủ công hằng ngày hằng tuần hằng tháng cron tự động"
+        },
+        "competitors": {
+          "label": "Đối thủ cạnh tranh và bí danh thương hiệu",
+          "keywords": "cạnh tranh đối thủ lượt đề cập trích dẫn"
+        },
+        "defaultDevice": {
+          "label": "Thiết bị mặc định",
+          "keywords": "di động máy tính"
+        },
+        "defaultLocation": {
+          "label": "Địa điểm mặc định",
+          "keywords": "quốc gia thành phố thị trường khu vực ngôn ngữ"
+        },
+        "defaultSerpDepth": {
+          "label": "Độ sâu SERP mặc định",
+          "keywords": "top 10 20 50 100 kiểm tra thứ hạng kết quả"
+        },
+        "deployWebhooks": {
+          "label": "Webhook triển khai",
+          "keywords": "endpoint khóa bí mật deploy hook"
+        },
+        "domainMatching": {
+          "label": "Khớp tên miền",
+          "keywords": "tên miền phụ chính xác gốc url phạm vi"
+        },
+        "experimentalFeatures": {
+          "label": "Tính năng thử nghiệm",
+          "keywords": "mô-đun xem trước beta alpha tính năng"
+        },
+        "members": {
+          "label": "Thành viên và lời mời",
+          "keywords": "người dùng mời vai trò truy cập quyền"
+        },
+        "notificationChannels": {
+          "label": "Kênh thông báo",
+          "keywords": "email slack webhook cảnh báo bản tổng hợp"
+        },
+        "projectManagement": {
+          "label": "Quản lý dự án",
+          "keywords": "sao lưu xuất chuyển dữ liệu self-host xóa dự án nhật ký hoạt động"
+        },
+        "projectName": {
+          "label": "Tên dự án",
+          "keywords": "đổi tên dự án không gian làm việc"
+        },
+        "providerBudgets": {
+          "label": "Ngân sách và mức sử dụng nhà cung cấp",
+          "keywords": "phân bổ chi tiêu chi phí số dư hạn mức credit tìm kiếm giới hạn"
+        },
+        "providerConnections": {
+          "label": "Kết nối nhà cung cấp",
+          "keywords": "kết nối ngắt kết nối thông tin xác thực dataforseo serpapi google search console phân tích"
+        },
+        "scheduleTimezone": {
+          "label": "Múi giờ lịch trình",
+          "keywords": "múi giờ đồng hồ utc"
+        },
+        "searchDataSync": {
+          "label": "Đồng bộ dữ liệu tìm kiếm",
+          "keywords": "gsc lưu giữ tháng nhập tạm dừng tốc độ"
+        },
+        "stopOnMatch": {
+          "label": "Dừng kiểm tra ở kết quả khớp đầu tiên",
+          "keywords": "tên miền kết quả đầu tiên độ sâu chi phí"
+        },
+        "tagsAndSegments": {
+          "label": "Thẻ",
+          "keywords": "sắp xếp trang từ khóa nhãn quy tắc gộp phân đoạn"
+        },
+        "conversions": {
+          "label": "Chuyển đổi",
+          "keywords": "chuyển đổi mục tiêu nguồn chính sự kiện chính doanh thu"
+        },
+        "urlInspectionLimit": {
+          "label": "Giới hạn kiểm tra URL",
+          "keywords": "hạn mức hằng ngày lập chỉ mục google search console"
+        },
+        "websiteDomain": {
+          "label": "Tên miền website",
+          "keywords": "url website đổi tên miền"
+        },
+        "projectContext": {
+          "label": "Bối cảnh dự án",
+          "keywords": "doanh nghiệp đối tượng sản phẩm mục tiêu agent bối cảnh"
+        },
+        "businessLocations": {
+          "label": "Địa điểm doanh nghiệp",
+          "keywords": "doanh nghiệp chi nhánh địa điểm cid place id đối tượng theo dõi địa phương"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Nâng cao",
+      "billing": "Thanh toán",
+      "usage": "Mức sử dụng",
+      "competitors": "Đối thủ cạnh tranh",
+      "dataSources": "Nguồn dữ liệu",
+      "conversions": "Chuyển đổi",
+      "developers": "Nhà phát triển",
+      "experimental": "Thử nghiệm",
+      "general": "Chung",
+      "tags": "Thẻ",
+      "notifications": "Thông báo",
+      "team": "Nhóm",
+      "tracking": "Theo dõi",
+      "context": "Bối cảnh dự án",
+      "businessLocations": "Địa điểm doanh nghiệp"
+    },
+    "groups": {
+      "project": "Dự án",
+      "measurement": "Đo lường",
+      "team": "Nhóm và thanh toán",
+      "administration": "Quản trị"
+    }
+  }
+}

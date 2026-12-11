@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plan, sağlayıcı bütçeleri ve SEO’nun size toplam maliyeti.",
+    "lifetimeHint": "Ömür boyu maliyet 36 aya yayılır. Kısmi aylar orantılı hesaplanır.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Bu ayki SEO maliyeti",
+      "seoHint": "Bu projenin payı",
+      "provider": "Sağlayıcı işlemleri",
+      "providerHint": "Sıralama kontrolleri, araştırma ve AI çalıştırmaları",
+      "subscriptions": "Abonelikler",
+      "subscriptionsHint": "Abonelikli araçlar",
+      "custom": "Özel kalemler",
+      "customHint": "Tek seferlik kalemler",
+      "empty": "Bu ay için kayıt yok."
+    },
+    "card": {
+      "title": "Abonelikler",
+      "description": "Satıcı fiyatları değil, ödediğiniz tutarlar.",
+      "add": "Maliyet ekle",
+      "emptyTitle": "SEO maliyetinizi takip edin",
+      "emptyDescription": "Ücretli araçlarınızı ekleyin; böylece raporlarda sonuçların yanında maliyeti de görebilirsiniz. Bağlı sağlayıcıların kullanımı otomatik olarak takip edilir.",
+      "menu": "{name} için işlemler",
+      "edit": "Düzenle",
+      "end": "Sonlandır",
+      "delete": "Sil",
+      "deleteTitle": "Bu maliyet silinsin mi?",
+      "deleteBody": "{name}, SEO maliyetlerinizden kaldırılır.",
+      "cancel": "İptal",
+      "columns": {
+        "item": "Kalem",
+        "type": "Tür",
+        "plan": "Plan",
+        "perMonth": "Aylık maliyet",
+        "actions": "İşlemler",
+        "project": "Bu projenin payı"
+      },
+      "deleteShared": "Bu kalem {count, plural, one {# projede daha} other {# projede daha}} kullanılıyor. Sildiğinizde tüm projelerden kaldırılır."
+    },
+    "kinds": {
+      "seo_tool": "SEO aracı",
+      "ai": "AI",
+      "analytics": "Analitik",
+      "custom": "Özel"
+    },
+    "billing": {
+      "monthly": "Aylık",
+      "yearly": "Yıllık",
+      "lifetime": "Ömür boyu",
+      "one_off": "Tek seferlik"
+    },
+    "notes": {
+      "trialUntil": "{date} tarihine kadar deneme",
+      "discountUntil": "-%{percent, number}, {date} tarihine kadar"
+    },
+    "drawer": {
+      "addTitle": "Maliyet ekle",
+      "editTitle": "Maliyeti düzenle",
+      "tool": "Araç",
+      "name": "Özel araç",
+      "suggest": "Listede yok mu? Önerin",
+      "plan": "Plan",
+      "planHint": "Bir plan adı yazın veya yaygın planlardan birini seçin.",
+      "billing": "Faturalandırma",
+      "amount": "Tutar",
+      "currency": "Para birimi",
+      "priceChanges": "Deneme ve indirimler",
+      "trialUntil": "Ücretsiz deneme bitişi",
+      "discount": "İndirim",
+      "percent": "Yüzde",
+      "money": "Tutar",
+      "forMonths": "Ay sayısı",
+      "untilDate": "Tarihe kadar",
+      "months": "Ay",
+      "none": "Yok",
+      "partial": "Bu maliyetin yalnızca bir kısmı bu projeye aittir",
+      "partialHint": "Bu proje için yalnızca seçilen pay hesaba katılır.",
+      "lands": "Bu projeye ayda {amount} yansır",
+      "landsOnce": "Bu projeye {amount} yansır",
+      "started": "Başlangıç",
+      "footnote": "Satıcı fiyatı değil, ödediğiniz tutar",
+      "cancel": "İptal",
+      "submit": "Maliyet ekle",
+      "save": "Kaydet",
+      "then": "sonra",
+      "until": "kadar",
+      "aMonth": "aylık",
+      "saveError": "Bu maliyet kaydedilemedi.",
+      "errors": {
+        "amount": "Bir tutar girin.",
+        "name": "Bir ad girin.",
+        "projects": "Bu projeyi dahil edin.",
+        "percent": "0 ile 100 arasında, en fazla iki ondalık basamaklı bir yüzde girin.",
+        "trial": "Deneme, başlangıç tarihinde veya sonrasında bitmelidir.",
+        "discount": "Bir indirim ve bitiş zamanını girin.",
+        "date": "Geçerli bir tarih girin.",
+        "customType": "En fazla 80 karakter girin."
+      },
+      "nameHint": "Abonelikler listesinde görünen, bu araca verdiğiniz ad.",
+      "description": "Daha net bir maliyet özeti için proje giderlerini takip edin.",
+      "customType": "Özel tür",
+      "customTypeHint": "Örneğin barındırma, CRM veya tasarım."
+    }
+  }
+}

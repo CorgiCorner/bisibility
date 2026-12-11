@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Kosten prüfen",
+      "description": "Prüfe den Preis, bevor du startest.",
+      "confirm": "Starten",
+      "cancel": "Abbrechen",
+      "payer": "Zahlen mit",
+      "byok": "Dein Anbieterkonto",
+      "platform": "Credits",
+      "wallet": "Verfügbar: {amount}",
+      "freeUntil": "Kostenlos aus dem Cache bis {date}",
+      "cacheWindow": "Ergebnis bleibt {duration} lang kostenlos erneut abrufbar",
+      "changeCache": "Ändern",
+      "refreshEstimate": "Schätzung aktualisieren",
+      "addCredits": "Credits hinzufügen",
+      "loading": "Preis wird geprüft…",
+      "unavailable": "Zahlungsdetails nicht verfügbar",
+      "expired": "Dieser Preis ist abgelaufen. Aktualisiere die Ansicht, um die aktuellen Kosten zu prüfen.",
+      "blocked": "Diese Option ist nicht verfügbar. Wähle eine andere oder prüfe dein Konto.",
+      "pending": "Abbuchung ausstehend",
+      "unknown": "Abbuchung nicht bestätigt",
+      "byokRoute": "Über deinen {provider}-Schlüssel",
+      "maximum": "Maximum: {amount}",
+      "total": "Gesamt",
+      "originalCharge": "Ursprüngliche Abfrage:",
+      "reviewPrice": "Preis prüfen",
+      "insufficientCredits": "Nicht genügend Credits.",
+      "refreshPrice": "Preis aktualisieren",
+      "forecast": "Prognose",
+      "forecastRisk": "Die tatsächlichen Anbieterkosten können diese Prognose übersteigen.",
+      "estimateSettlement": "Der Betrag ist eine Kostenschätzung. Die endgültige Abbuchung steht erst nach der Antwort des Anbieters fest, kann höher oder niedriger ausfallen und erscheint verzögert.",
+      "requestUnconfirmed": "Prüfe die vorherige Anfrage, bevor du erneut startest."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Alle akzeptieren",
+        "rejectAll": "Alle ablehnen",
+        "save": "Speichern",
+        "settings": "Einstellungen"
+      },
+      "banner": {
+        "ariaLabel": "Einwilligung in Analysen",
+        "body": "Wir zählen Besuche und Produktaktionen wie Registrierungen und Einrichtungsschritte, ohne Cookies, ein dauerhaftes Profil oder eine Verknüpfung mit deinem Konto. Optionale Analyse-Cookies und geschwärzte Aufzeichnungen helfen uns, bisibility zu verbessern.",
+        "saveError": "Deine Auswahl konnte nicht gespeichert werden. Ausgeschaltete Optionen bleiben ausgeschaltet. Versuche es erneut.",
+        "update": "Geschwärzte Aufzeichnungen können App-Bildschirme enthalten. Prüfe deine Auswahl. Die Analysen bleiben unverändert."
+      },
+      "modal": {
+        "alwaysOn": "Immer aktiv",
+        "essential": {
+          "body": "Erforderlich für die Anmeldung, die Sicherheit und deine gespeicherten Einstellungen.",
+          "title": "Essenziell"
+        },
+        "footer": "Akzeptierte Optionen werden 6 Monate gespeichert; die Ablehnung beider Optionen wird 7 Tage gespeichert. Du kannst deine Auswahl jederzeit über „Datenschutzauswahl“ in der Fußzeile ändern.",
+        "intro": "Wähle Analysen und geschwärzte Aufzeichnungen getrennt. Essenzielle Cookies bleiben aktiv.",
+        "privacyPolicy": "Datenschutzerklärung",
+        "replay": {
+          "body": "Optionale Aufzeichnungen helfen uns, die Website und die Einrichtung zu verbessern. In der App können Aufzeichnungen den ersten Rank-Check und die Nutzung von Rank Tracker umfassen. Eingaben und Projektdaten sind maskiert. Anmelde-, Konto- und Abrechnungsansichten sowie Zugangsdaten und Google-Daten sind ausgeschlossen.",
+          "title": "Geschwärzte Aufzeichnungen"
+        },
+        "saveError": "Deine Änderungen konnten nicht gespeichert werden. Ausgeschaltete Optionen bleiben ausgeschaltet. Versuche es erneut.",
+        "usage": {
+          "body": "Seiten und Einrichtungsschritte, die du nutzt, über Besuche hinweg mit einem Analyse-Cookie verknüpft.",
+          "title": "Nutzungsanalyse"
+        },
+        "visitCounts": "Wenn du optionale Analysen ablehnst, zählen wir weiterhin Besuche und Produktaktionen wie Registrierungen und Einrichtungsschritte, ohne Cookies, ein dauerhaftes Profil oder eine Verknüpfung mit deinem Konto."
+      },
+      "title": "Datenschutzauswahl"
+    },
+    "appError": {
+      "cloudMessage": "Die App ist weitergelaufen, daher sind deine Daten sicher. Lade die Ansicht erneut. Wenn der Fehler weiterhin auftritt, sende die Fehlerreferenz an den <support>Support</support>.",
+      "copied": "Kopiert",
+      "copyUrl": "URL kopieren",
+      "diagnostics": {
+        "copied": "Kopiert",
+        "copyDetails": "Details kopieren",
+        "hideTrace": "Trace ausblenden",
+        "noReference": "keine Referenz",
+        "publicReview": "Diese Details können deinen Projektpfad enthalten. Prüfe sie, bevor du sie öffentlich teilst.",
+        "showTrace": "Trace anzeigen",
+        "stackTrace": "Stack-Trace"
+      },
+      "goToOverview": "Zur Übersicht",
+      "retrying": "Wird erneut versucht",
+      "selfHostMessage": "Die App ist weitergelaufen, daher sind deine Daten sicher. Lade die Ansicht erneut. Wenn der Fehler weiterhin auftritt, kopiere die Details und <issue>erstelle ein Issue</issue>.",
+      "title": "Diese Ansicht wird nicht mehr dargestellt",
+      "tryAgain": "Erneut versuchen",
+      "urlCopied": "URL kopiert",
+      "viewError": "Fehler in der Ansicht"
+    },
+    "appNotFound": {
+      "backToProjects": "Zurück zu deinen Projekten",
+      "description": "Dieses Projekt existiert nicht, oder dein Konto ist kein Mitglied.",
+      "descriptionSignedIn": "Angemeldet als {email}. Dieses Projekt existiert nicht, oder dieses Konto ist kein Mitglied. Wenn ein Teammitglied den Link geschickt hat, nutzt es möglicherweise ein anderes Konto als das, mit dem du hier angemeldet bist.",
+      "footnote": "404 - Nicht gefunden",
+      "pageTitle": "Diese Seite ist nicht verfügbar",
+      "signInDifferentAccount": "Mit einem anderen Konto anmelden",
+      "title": "Seite nicht verfügbar"
+    },
+    "businessLocations": {
+      "locations": "Geschäftsstandorte",
+      "locationsHelp": "Filialen behalten getrennte Identitäten, auch wenn sie sich eine Website teilen. Die Auswahl einer Filiale hier weist kein Unternehmen zu.",
+      "locationVisibility": "Standorte anzeigen",
+      "noLocations": "Keine Standorte in diesem Status.",
+      "readOnly": "Du kannst diese Standorte ansehen. Bearbeiten ist nicht verfügbar.",
+      "createLocation": "Geschäftsstandort hinzufügen",
+      "editIdentity": "Identität bearbeiten",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen",
+      "identityRevision": "Identitätsrevision {revision}",
+      "identityVersionHelp": "Beim Speichern entsteht eine neue Identitätsrevision. Historische Beobachtungen bleiben unverändert.",
+      "identityHelp": "Belasse CID und Place ID als Text. Eine Website ist ein schwaches Signal, keine Filialkennung. Maps-URLs werden nicht abgerufen.",
+      "save": "Identität speichern",
+      "cancel": "Abbrechen",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert.",
+      "conflict": "Beim Speichern ist ein Konflikt aufgetreten. Prüfe die aktuellen Daten, bevor du fortfährst. Dein Entwurf bleibt erhalten.",
+      "saveError": "Speichern ist fehlgeschlagen. Dein Entwurf bleibt erhalten. Versuche es erneut.",
+      "selectionChanged": "Die ausgewählte Ressource hat sich geändert. Schließe diesen Editor und öffne die aktuelle Auswahl.",
+      "currentUnavailable": "Aktuelle Daten sind nicht verfügbar. Fordere eine autorisierte Aktualisierung an, bevor du den Konflikt prüfst.",
+      "reviewCurrent": "Aktuelle Daten prüfen",
+      "reviewChangedFields": "Vergleiche die aktuellen Werte mit deinem Entwurf. Wenn du die Änderungen behältst, werden auch die nicht geänderten Felder aktualisiert.",
+      "current": "Aktuell",
+      "yourDraft": "Dein Entwurf",
+      "notProvided": "Nicht angegeben",
+      "keepChangedFields": "Geänderte Felder behalten",
+      "useCurrent": "Aktuelle Werte übernehmen",
+      "editConflictingIdentity": "Widersprüchliche Identität prüfen und bearbeiten",
+      "unavailableBranch": "Nicht verfügbare Filiale",
+      "archiveHelp": "Beim Archivieren bleiben Identität und Abgleichsverlauf erhalten. Archivierte Unternehmen sind nicht mehr verfügbar. Beim Wiederherstellen werden aktive Ansprüche auf Kennungen erneut geprüft.",
+      "archiveConfirmation": "Ich habe die Auswirkung auf zugewiesene Unternehmen geprüft.",
+      "currentState": "Aktueller Status: {state}; Version {version}.",
+      "reviewState": "Geprüfte Statusversion verwenden",
+      "confirmAction": "Statusänderung bestätigen",
+      "assignSubject": "Lokales Unternehmen zuweisen",
+      "assignmentHelp": "Wähle für dieses Keyword oder diesen Markt ausdrücklich eine aktive eigene Filiale und ihre aktuelle Identitätsrevision. Es wird keine Filiale automatisch ausgewählt.",
+      "staleAssignment": "Diese Unternehmensidentität ist archiviert oder nicht mehr aktuell. Wähle eine zulässige Filialrevision oder hebe die Zuweisung auf.",
+      "subject": "Eigene Filiale",
+      "noSubject": "Kein zugewiesenes Unternehmen",
+      "saveSubject": "Unternehmenszuweisung speichern",
+      "currentAssignment": "Aktuelles Unternehmen: {name}; Zuweisungsrevision {revision}.",
+      "reviewAssignmentKeepChoice": "Geprüfte Zuweisungsrevision verwenden und meine Auswahl behalten",
+      "reviewCandidate": "Kandidat prüfen",
+      "candidateBranch": "Filiale: {name}",
+      "candidateItem": "Beobachtetes Unternehmen",
+      "candidateDomain": "Beobachtete Website",
+      "surface": "Google-Ergebnisbereich",
+      "matchStatus": "Abgleichsstatus",
+      "matchReason": "Abgleichsgrund",
+      "observedAt": "Beobachtet am",
+      "promotion": "Nachweis für beworbene Platzierung",
+      "sourceSlot": "Ursprünglicher Slot",
+      "sourcePage": "Ursprüngliche Seite",
+      "sourceOrdinal": "Ursprüngliche Ordnungszahl",
+      "confirmationBlocked": "Dieses Element lässt sich als schwacher Kandidat nicht manuell bestätigen. Harte Konflikte und fehlende Angaben zur Prüfung bleiben ungelöst.",
+      "reviewOnlyThisItem": "Die Bestätigung gilt nur für dieses gespeicherte Element, nie für künftige Ergebnisse. Unbekannte oder gesponserte Elemente werden dadurch nicht zu organischen Ergebnissen.",
+      "reviewAction": "Prüfaktion",
+      "confirmCandidate": "Diesen Kandidaten bestätigen",
+      "rejectCandidate": "Dieses Element ablehnen",
+      "candidateConfirmation": "Ich habe diese Filiale und genau dieses beobachtete Element geprüft.",
+      "saveReview": "Elementprüfung speichern",
+      "candidateConflictHelp": "Die Entscheidung oder die Identität hat sich geändert. Aktualisiere die gespeicherten Belege oder gleiche sie neu ab und prüfe danach die neue Entscheidung.",
+      "reviewLatestDecision": "Neueste Entscheidung prüfen",
+      "rematch": "Gespeicherte Ergebnisse neu abgleichen",
+      "rematchHelp": "Bewertet nur die ausgewählte gespeicherte Beobachtung und die exakten aktuellen Entscheidungsstände neu. Dabei wird keine Anfrage an den Anbieter gesendet und keine frühere Entscheidung geändert.",
+      "missingRetainedEvidence": "Erforderliche gespeicherte Nachweise sind nicht verfügbar. Der Neuabgleich ist blockiert.",
+      "rematchConfirmation": "Ich habe die ausgewählte beibehaltene Beobachtung und die Entscheidungsstände geprüft.",
+      "confirmRematch": "Beibehaltene Beobachtung neu abgleichen",
+      "fields": {
+        "name": "Filialname",
+        "address": "Adresse",
+        "domain": "Website-Domain",
+        "cid": "Google CID (Text)",
+        "placeId": "Google Place ID (Text)",
+        "mapsUrl": "Google Maps URL",
+        "latitude": "Breitengrad",
+        "longitude": "Längengrad",
+        "reason": "Grund",
+        "role": "Geschäftszweck"
+      },
+      "roles": {
+        "subject": "Unternehmen",
+        "competitor": "Wettbewerber"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "surfaces": {
+        "web_serp": "Webergebnisse von Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Bestätigt",
+        "candidate": "Kandidat",
+        "rejected": "Abgelehnt",
+        "unresolved": "Ungelöst"
+      },
+      "promotions": {
+        "organic": "Organisch",
+        "promoted": "Gesponsert",
+        "unknown": "Unbekannt"
+      },
+      "validation": {
+        "name": "Gib einen gültigen Filialnamen ein.",
+        "address": "Verwende höchstens 500 Zeichen für die Adresse.",
+        "domain": "Gib eine gültige Website-Domain ein.",
+        "cid": "Gib die CID als Ziffernfolge im Textformat ein; wandle sie nie in eine Zahl um.",
+        "placeId": "Gib eine gültige Place ID ohne Leerzeichen ein.",
+        "mapsUrl": "Verwende eine unterstützte HTTPS-URL von Google Maps ohne Zugangsdaten.",
+        "coordinates": "Gib beide Koordinaten als endliche Zahlen ein: Breitengrad −90 bis 90, Längengrad −180 bis 180.",
+        "reason": "Gib einen Grund mit 1–500 Zeichen ein.",
+        "confirmed": "Prüfe diese Aktion und bestätige sie.",
+        "noChange": "Ändere ein Identitätsfeld, bevor du eine Revision speicherst."
+      },
+      "reasons": {
+        "exact_identifier": "Gleiche stabile Kennung",
+        "stable_identifier_conflict": "Widersprüchliche stabile Kennung",
+        "contradictory_identifiers": "Widersprüchliche Kennungen",
+        "ambiguous_exact_items": "Mehrere exakte Elemente",
+        "ambiguous_registry_identity": "Mehrere passende Filialen",
+        "invalid_identifier": "Fehlerhafte Kennung",
+        "unsafe_numeric_identifier": "Unsichere numerische Kennung",
+        "invalid_ordinals": "Ungültige ursprüngliche Positionen",
+        "duplicate_observation_identity": "Doppelte Beobachtungsidentität",
+        "weak_name": "Ähnlicher Name",
+        "weak_domain": "Gemeinsame Website",
+        "weak_name_and_domain": "Ähnlicher Name und gemeinsame Website",
+        "insufficient_evidence": "Unzureichende Belege",
+        "manually_confirmed_item": "Dieses Element wurde manuell bestätigt",
+        "manually_rejected_item": "Dieses Element wurde manuell abgelehnt"
+      },
+      "chooseAssignmentScope": "Keyword oder Markt wählen",
+      "assignmentScopeKind": "Zuweisungsbereich",
+      "keywordScope": "Keyword",
+      "marketScope": "Markt",
+      "searchScope": "Suche",
+      "noScopes": "Keine passenden aktiven Keywords oder Märkte.",
+      "nextScopes": "Nächste Ergebnisse",
+      "scopeSelectionHelp": "Suche einen Bereich und wähle ihn ausdrücklich aus. Die Auswahl eines Standorts oben weist ihn nicht zu.",
+      "readError": "Die aktuellen Daten konnten nicht gelesen werden. Deine Auswahl bleibt erhalten.",
+      "loading": "Wird geladen…",
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Gespeicherte Treffer",
+      "chooseRetainedObservation": "Wähle eine vorhandene Beobachtung, um diese Filiale zu prüfen. Lesen und Neuabgleich verwenden gespeicherte Daten.",
+      "readObservations": "Gespeicherte Beobachtungen lesen",
+      "recordedAt": "Erfasst",
+      "noRetainedObservations": "Keine gespeicherten lokalen Beobachtungen verfügbar.",
+      "retainedBatch": "Es werden {included} von {total} normalisierten Elementen in diesem Batch geprüft.",
+      "noMatchDecisions": "Keine Abgleichsentscheidungen für diesen Batch. Gleiche die gespeicherten Belege neu ab, um ihn zu bewerten.",
+      "identityHistory": "Identitätsverlauf",
+      "identityHistoryHelp": "Frühere Identitäten bleiben verzeichnet. Das Lesen einer Revision legt ihre Beobachtungen nicht neu aus.",
+      "readIdentityHistory": "Identitätsverlauf lesen",
+      "identityEffectiveFrom": "Gültig ab",
+      "identifierClaimed": "Eine andere aktive Filiale beansprucht diese CID oder Place ID bereits. Korrigiere die Kennungen oder kläre den Anspruch, bevor du es erneut versuchst.",
+      "mapsIdentifierConflict": "Die Maps-URL widerspricht der CID oder Place ID dieser Identität. Prüfe beides, bevor du speicherst.",
+      "invalidMapsIdentifier": "Die Maps-URL enthält ungültige oder widersprüchliche Kennungen. Verwende eine unterstützte explizite Maps-URL.",
+      "idempotencyConflict": "Dieser Befehlsschlüssel wurde für eine andere Anfrage verwendet. Schließe diese Prüfung und starte eine neue Aktion.",
+      "decisionSource": "Entscheidungsquelle",
+      "decisionRecordedAt": "Entscheidung erfasst",
+      "matcherVersion": "Abgleichsversion",
+      "sourceGroup": "Ursprüngliche Maps-Gruppe",
+      "sourceScale": "Ursprüngliche Rank-Skala",
+      "reviewSnapshotAt": "Prüfungs-Snapshot",
+      "previousCandidates": "Vorheriger Kandidaten-Batch",
+      "nextCandidates": "Nächster Kandidaten-Batch",
+      "decisionSources": {
+        "automatic": "Ursprünglicher automatischer Abgleich",
+        "manual": "Manuelle Prüfung",
+        "rematch": "Abgeleiteter Neuabgleich"
+      },
+      "locationsSummary": "Filialidentitäten und archivierte Standorte verwalten.",
+      "scopeSelectionSummary": "Festlegen, wo eine eigene Filiale zugewiesen wird.",
+      "identitySummary": "Angaben zu dieser Filiale aktuell halten.",
+      "assignmentSummary": "Eine Filiale für dieses Keyword oder diesen Markt wählen.",
+      "helpLabel": "Über {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Der Anbieter konnte diese Anfrage nicht abrechnen. Das kann passieren, wenn das Konto kein Guthaben oder keine Suchanfragen mehr hat.",
+      "capacityUnavailable": "Beim Anbieter war keine Kapazität verfügbar, um die Prüfung zu starten.",
+      "credentialsRejected": "Der Anbieter hat die Zugangsdaten für diese Anfrage abgelehnt.",
+      "accountRestricted": "Der Anbieter hat den Zugriff für dieses Konto eingeschränkt.",
+      "requestLimit": "Der Anbieter hat mehr Anfragen erhalten, als sein Rate-Limit zulässt.",
+      "temporaryFailure": "Bisibility hat den Fehler als vorübergehend eingestuft. Die gespeicherte Meldung des Anbieters kann einen genaueren Grund nennen.",
+      "usageUnconfirmed": "Ergebnis oder Kosten der Anbieteranfrage konnten nicht überprüft werden.",
+      "resultUnconfirmed": "Das Ergebnis konnte nicht bestätigt werden. Bisibility hat auf eine automatische Wiederholung verzichtet, um doppelte Nutzung zu vermeiden.",
+      "unresolvedRedirects": "Der Anbieter hat Links zurückgegeben, deren endgültige Ziele nicht aufgelöst werden konnten.",
+      "unusableResult": "Bisibility konnte die Antwort nicht nutzen, um eine Position zu bestimmen.",
+      "incompleteDepth": "Die Ergebnisse decken weniger als die angeforderte Suchtiefe ab.",
+      "unclassifiedResult": "Bisibility konnte ein vom Anbieter zurückgegebenes Ergebnis nicht einordnen.",
+      "checkDeferred": "Bisibility hat die Prüfung verschoben, weil eine Bedingung den Start oder Abschluss verhindert hat.",
+      "searchEngineError": "DataForSEO hat die Anfrage an die Suchmaschine gesendet. Die Suchmaschine hat einen Fehler zurückgegeben, daher waren keine Ranking-Ergebnisse verfügbar.",
+      "noSearchResults": "Die Suchmaschine hat für diese Suchparameter keine Ergebnisse zurückgegeben.",
+      "taskFailed": "Der Anbieter konnte diese Aufgabe nicht abschließen.",
+      "verifyAccount": "Der Anbieter verlangt eine Verifizierung des Kontos, bevor er API-Anfragen zulässt.",
+      "taskDeleted": "Die Aufgabe wurde gelöscht, und ihr Ergebnis ist nicht verfügbar.",
+      "partialResults": "Der Anbieter hat nur einen Teil der angeforderten Seiten abgerufen.",
+      "costLimit": "Das Konto hat sein eingestelltes Ausgabenlimit erreicht.",
+      "concurrencyLimit": "Das Konto hat sein Limit für gleichzeitige Anfragen erreicht.",
+      "insufficientFunds": "Das Anbieterkonto hatte nicht genug Guthaben, um diese Anfrage zu verarbeiten.",
+      "resourceMissing": "Der Anbieter konnte die angeforderte Ressource nicht finden.",
+      "resultsExpired": "Die gespeicherten Suchergebnisse sind abgelaufen und können nicht mehr abgerufen werden.",
+      "invalidRequest": "Der Anbieter konnte die Anfrage nicht verarbeiten. Ein Parameter fehlt möglicherweise oder ist ungültig.",
+      "providerServerError": "Beim Server des Anbieters ist während der Verarbeitung der Anfrage ein Fehler aufgetreten.",
+      "upstreamUnavailable": "Eine vom Anbieter genutzte Datenquelle war nicht verfügbar oder hat einen Fehler zurückgegeben.",
+      "providerTimeout": "Der Anbieter hat die Anfrage nicht innerhalb seines Zeitlimits verarbeitet.",
+      "permissionDenied": "Das Anbieterkonto hat keine Berechtigung, diese Anfrage auszuführen.",
+      "serpApiRequestLimit": "Das Konto hat sein stündliches Anfragelimit erreicht oder hat keine Suchanfragen mehr übrig.",
+      "matchedFromMessage": "Aus der gespeicherten Meldung abgeleitet"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Hinweis schließen"
+      },
+      "confirmation": {
+        "cancel": "Abbrechen",
+        "failure": "Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.",
+        "typeToConfirm": "Gib <strong>{word}</strong> zur Bestätigung ein",
+        "working": "Wird ausgeführt...",
+        "clearTargetUrlsBody": "Die konfigurierte Ziel-URL wird von den ausgewählten Keywords entfernt. Der Ranking-Verlauf bleibt unverändert.",
+        "clearTargetUrlsDangerLabel": "Ziel-URLs entfernen",
+        "clearTargetUrlsTitle": "Ziel-URLs entfernen",
+        "clearTargetUrlsToastMessage": "Ziel-URLs entfernt",
+        "deactivateAccountBody": "Die Deaktivierung sperrt die Anmeldung und beendet alle Sitzungen. Geplante Rank-Checks dieses Kontos werden pausiert. Alle persönlichen Zugriffstoken dieses Kontos werden dauerhaft widerrufen. Instanzadministratoren sind geschützt.",
+        "deactivateAccountDangerLabel": "Konto deaktivieren",
+        "deactivateAccountTitle": "Konto deaktivieren",
+        "deactivateAccountToastMessage": "Kontoaktion angefordert",
+        "deleteAccountBody": "Dein Konto, deine Projekte und alles, was darin getrackt wird, werden dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
+        "deleteAccountDangerLabel": "Konto löschen",
+        "deleteAccountTitle": "Konto löschen",
+        "deleteAccountToastMessage": "Konto gelöscht",
+        "deleteBulkBody": "Die ausgewählten Keywords und ihr Verlauf werden entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleteBulkDangerLabel": "Keywords löschen",
+        "deleteBulkTitle": "Ausgewählte Keywords löschen",
+        "deleteBulkToastMessage": "Ausgewählte Keywords gelöscht",
+        "deleteKeywordBody": "Das Tracking für dieses Keyword wird beendet und der Positionsverlauf entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleteKeywordDangerLabel": "Keyword löschen",
+        "deleteKeywordTitle": "Keyword löschen",
+        "deleteKeywordToastMessage": "Keyword gelöscht",
+        "deleteProjectBody": "Dieses Projekt und alle getrackten Keywords, der Verlauf und die API-Schlüssel werden dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
+        "deleteProjectDangerLabel": "Projekt löschen",
+        "deleteProjectTitle": "Projekt löschen",
+        "deleteProjectToastMessage": "Projekt gelöscht",
+        "deleteRunBody": "Diesen Durchlauf aus dem Verlauf löschen? Keyword-Positionen und erfasste Anbieterausgaben bleiben erhalten. Das kann nicht rückgängig gemacht werden.",
+        "deleteRunDangerLabel": "Durchlauf löschen",
+        "deleteRunTitle": "Durchlauf löschen",
+        "deleteRunToastMessage": "Durchlauf gelöscht",
+        "deleteAlertRuleBody": "Mit dieser Regel wird auch ihr Alert-Verlauf gelöscht. Das kann nicht rückgängig gemacht werden.",
+        "deleteAlertRuleDangerLabel": "Regel löschen",
+        "deleteAlertRuleTitle": "Alert-Regel löschen",
+        "deleteAlertRuleToastMessage": "Alert-Regel gelöscht",
+        "deleteWebhookEndpointBody": "Künftige Zustellungen an diesen Endpunkt werden gestoppt und die Verknüpfung mit dem Zustellungsverlauf wird entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleteWebhookEndpointDangerLabel": "Endpunkt löschen",
+        "deleteWebhookEndpointTitle": "Webhook-Endpunkt löschen",
+        "deleteWebhookEndpointToastMessage": "Webhook-Endpunkt gelöscht",
+        "reactivateAccountBody": "Die Anmeldung wird wieder erlaubt. Zuvor widerrufene persönliche Zugriffstoken bleiben widerrufen und müssen neu erstellt werden. Geplante Rank-Checks werden beim Abgleich wieder an den Zeitplan angepasst.",
+        "reactivateAccountDangerLabel": "Konto reaktivieren",
+        "reactivateAccountTitle": "Konto reaktivieren",
+        "reactivateAccountToastMessage": "Kontoaktion angefordert",
+        "removeIntegrationBody": "Diese Anbieterverbindung und die gespeicherten Zugangsdaten werden entfernt. Rank-Checks können nur über eine andere aktivierte Quelle weiterlaufen.",
+        "removeIntegrationDangerLabel": "Anbieter trennen",
+        "removeIntegrationTitle": "Anbieter trennen",
+        "removeIntegrationToastMessage": "Anbieter getrennt",
+        "removeSampleDataBody": "Das Beispielprojekt und die erzeugten Demodaten werden gelöscht. Deine anderen Projekte sind nicht betroffen.",
+        "removeSampleDataDangerLabel": "Beispieldaten entfernen",
+        "removeSampleDataTitle": "Beispieldaten entfernen",
+        "removeSampleDataToastMessage": "Beispieldaten entfernt",
+        "removeSearchConsoleConnectionBody": "Die gespeicherte Verbindung und die Autorisierungstoken werden aus diesem Projekt entfernt. Bereits importierte Kennzahlen aus Search Console bleiben verfügbar.",
+        "removeSearchConsoleConnectionDangerLabel": "Search Console trennen",
+        "removeSearchConsoleConnectionTitle": "Search Console trennen",
+        "removeSearchConsoleConnectionToastMessage": "Search Console getrennt",
+        "removeTeamMemberBody": "Dieses Mitglied wird aus dem Projekt entfernt. Das Konto und der Zugriff auf andere Projekte sind nicht betroffen.",
+        "removeTeamMemberDangerLabel": "Mitglied entfernen",
+        "removeTeamMemberTitle": "Projektmitglied entfernen",
+        "removeTeamMemberToastMessage": "Projektmitglied entfernt",
+        "resetAccountLimitsBody": "Die Rate-Limit-Buckets dieses Kontos werden geleert.",
+        "resetAccountLimitsDangerLabel": "Rate-Limits zurücksetzen",
+        "resetAccountLimitsTitle": "Rate-Limits zurücksetzen",
+        "resetAccountLimitsToastMessage": "Zurücksetzen der Rate-Limits angefordert",
+        "revokeKeyBody": "Jede App oder jedes Skript, das diesen Schlüssel verwendet, funktioniert sofort nicht mehr. Erzeuge einen neuen Schlüssel, um den Zugriff wiederherzustellen.",
+        "revokeKeyDangerLabel": "Schlüssel widerrufen",
+        "revokeKeyTitle": "API-Schlüssel widerrufen",
+        "revokeKeyToastMessage": "API-Schlüssel wurde widerrufen",
+        "revokeMigrationTokenBody": "Der aktuelle Token wird ungültig. Jede Übertragung, die ihn verwendet, funktioniert danach nicht mehr.",
+        "revokeMigrationTokenDangerLabel": "Token widerrufen",
+        "revokeMigrationTokenTitle": "Migrations-Token widerrufen",
+        "revokeMigrationTokenToastMessage": "Migrations-Token wurde widerrufen",
+        "rollMigrationTokenBody": "Der aktuelle Token wird ungültig. Jede Übertragung, die ihn verwendet, funktioniert danach nicht mehr.",
+        "rollMigrationTokenDangerLabel": "Token erneuern",
+        "rollMigrationTokenTitle": "Token erneuern",
+        "rollMigrationTokenToastMessage": "Token erneuert",
+        "transferProjectOwnershipBody": "Dieses Mitglied wird Projektinhaber. Deine Projektrolle wechselt zu Administrator, und nur der neue Inhaber kann die Inhaberschaft erneut übertragen.",
+        "transferProjectOwnershipDangerLabel": "Inhaberschaft übertragen",
+        "transferProjectOwnershipTitle": "Projektinhaberschaft übertragen",
+        "transferProjectOwnershipToastMessage": "Projektinhaberschaft wurde übertragen",
+        "deleteTimelineNoteBody": "Diese Notiz löschen? Das kann nicht rückgängig gemacht werden.",
+        "deleteTimelineNoteDangerLabel": "Notiz löschen",
+        "deleteTimelineNoteTitle": "Diese Notiz löschen?",
+        "deleteTimelineNoteToastMessage": "Notiz gelöscht.",
+        "removeProviderKeyTitle": "Gespeicherten Schlüssel entfernen?",
+        "removeProviderKeyBody": "Der gespeicherte Schlüssel wird entfernt und dieser Anbieter getrennt. Wähle eine andere Quelle, um ihn weiter zu nutzen.",
+        "removeProviderKeyDangerLabel": "Schlüssel entfernen",
+        "removeProviderKeyToastMessage": "Schlüssel entfernt"
+      },
+      "copy": {
+        "action": "Kopieren",
+        "copied": "Kopiert",
+        "failed": "Kopieren fehlgeschlagen",
+        "id": "ID kopieren"
+      },
+      "calendar": {
+        "april": "April",
+        "august": "August",
+        "chooseDate": "Datum wählen",
+        "december": "Dezember",
+        "february": "Februar",
+        "friday": "Fr",
+        "january": "Januar",
+        "july": "Juli",
+        "june": "Juni",
+        "march": "März",
+        "may": "Mai",
+        "monthYear": "{month} {year}",
+        "monday": "Mo",
+        "nextMonth": "Nächster Monat",
+        "november": "November",
+        "october": "Oktober",
+        "previousMonth": "Vorheriger Monat",
+        "saturday": "Sa",
+        "september": "September",
+        "sunday": "So",
+        "thursday": "Do",
+        "tuesday": "Di",
+        "wednesday": "Mi"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (deine Zeit)"
+      },
+      "checkStatus": {
+        "completed": "Abgeschlossen",
+        "failed": "Fehlgeschlagen",
+        "pending": "Ausstehend",
+        "running": "Läuft"
+      },
+      "countrySelect": {
+        "catalog": "Alle Länder",
+        "noResults": "Kein Land entspricht dieser Suche.",
+        "searchPlaceholder": "Länder suchen",
+        "tracked": "Getrackte Länder"
+      },
+      "dataTable": {
+        "clearSort": "Sortierung von {column} aufheben",
+        "column": "Spalte",
+        "columns": "Spalten",
+        "compact": "Kompakt",
+        "comfortable": "Komfortabel",
+        "density": "Tabellendichte",
+        "hideColumn": "Spalte {column} ausblenden",
+        "nextPage": "Nächste Seite",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} von {total, number}",
+        "previousPage": "Vorherige Seite",
+        "reorderColumn": "Spalte {column} verschieben",
+        "reorderListInstructions": "Zum Verschieben ziehen. Mit der Tastatur Alt + Pfeil nach oben oder unten verwenden.",
+        "reorderInstructions": "Zum Verschieben ziehen. Mit der Tastatur Alt + Pfeil nach links oder rechts verwenden.",
+        "columnMoved": "{column} an Position {position, number} verschoben.",
+        "resizeColumn": "Größe der Spalte {column} ändern",
+        "resizeInstructions": "Zum Ändern der Größe ziehen. Doppelklick zum Zurücksetzen.",
+        "resetLayout": "Layout zurücksetzen",
+        "rows": "Zeilen",
+        "rowsPerPage": "Zeilen pro Seite",
+        "selectRow": "{row} auswählen",
+        "selectVisibleRows": "Sichtbare Zeilen auswählen",
+        "collapseRow": "{row} einklappen",
+        "expandRow": "{row} ausklappen",
+        "showColumn": "Spalte {column} einblenden",
+        "sortAscending": "{column} aufsteigend sortieren",
+        "sortDescending": "{column} absteigend sortieren",
+        "standard": "Standard",
+        "toggleColumns": "Spalten auswählen"
+      },
+      "drawer": {
+        "close": "Seitenleiste schließen"
+      },
+      "emailCapture": {
+        "emailAddress": "E-Mail-Adresse",
+        "joining": "Wird eingetragen...",
+        "submitFailed": "Eintragung ist gerade nicht möglich.",
+        "validation": {
+          "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+          "emailTooLong": "Gib eine E-Mail-Adresse mit weniger als {maximum, plural, one {# Zeichen} other {# Zeichen}} ein.",
+          "workEmail": "Nutze deine geschäftliche E-Mail."
+        }
+      },
+      "expandableCard": {
+        "expand": "Aufklappen",
+        "expandNamed": "{title} aufklappen"
+      },
+      "expiryChoice": {
+        "label": "Läuft ab"
+      },
+      "menuMultiSelect": {
+        "noResults": "Keine Ergebnisse",
+        "searchPlaceholder": "Suchen...",
+        "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Weitere Optionen verfügbar. Gib Text ein, um zu suchen.",
+        "noResults": "Keine Ergebnisse",
+        "searchPlaceholder": "Suchen..."
+      },
+      "modal": {
+        "close": "Dialog schließen"
+      },
+      "password": {
+        "hide": "Passwort ausblenden",
+        "show": "Passwort anzeigen"
+      },
+      "sheet": {
+        "close": "Bereich schließen"
+      },
+      "status": {
+        "blocked": "Blockiert",
+        "cancelled": "Abgebrochen",
+        "cancelling": "Wird abgebrochen",
+        "completed": "Abgeschlossen",
+        "deferred": "Zurückgestellt",
+        "fallback": "Status",
+        "notConfirmed": "Nicht bestätigt",
+        "partial": "Teilweise",
+        "primary": "Primär",
+        "queued": "Eingereiht",
+        "running": "Läuft",
+        "skipped": "Übersprungen",
+        "succeeded": "Erfolgreich",
+        "connected": "Verbunden",
+        "needsReauth": "Erneute Verbindung erforderlich",
+        "ready": "Bereit",
+        "planned": "Geplant",
+        "optional": "Optional",
+        "success": "Erfolg",
+        "failed": "Fehlgeschlagen",
+        "matches": "Stimmt überein",
+        "wrongUrl": "Falsche URL",
+        "disabled": "Deaktiviert",
+        "create": "Erstellen",
+        "update": "Aktualisieren",
+        "delete": "Löschen",
+        "import": "Importieren",
+        "export": "Exportieren",
+        "login": "Anmelden"
+      },
+      "tagAdder": {
+        "action": "Tag hinzufügen",
+        "cancel": "Hinzufügen des Tags abbrechen",
+        "enter": "Enter",
+        "input": "Neuer Tag-Name",
+        "validation": {
+          "required": "Gib einen Tag-Namen ein.",
+          "tooLong": "Tag-Namen dürfen höchstens {maximum, plural, one {# Zeichen} other {# Zeichen}} haben."
+        }
+      },
+      "theme": {
+        "dark": "Dunkel",
+        "label": "Design",
+        "light": "Hell",
+        "system": "System"
+      },
+      "toast": {
+        "undo": "Rückgängig",
+        "undoFailed": "Rückgängigmachen ist fehlgeschlagen. Versuche es erneut."
+      },
+      "toolbarSearch": {
+        "clear": "{label} leeren"
+      },
+      "noticeMotion": {
+        "pause": "Scrollen pausieren",
+        "resume": "Scrollen fortsetzen"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Wettbewerbervergleich",
+      "choose": "Gespeicherten Vergleich wählen",
+      "remember": "Diesen Vergleich merken",
+      "clear": "Gemerkten Vergleich entfernen",
+      "saved": "Vergleich gemerkt. Dein Dashboard-Standard bleibt unverändert.",
+      "cleared": "Gemerkter Vergleich entfernt.",
+      "conflict": "Die Einstellungen haben sich geändert. Lade die Seite neu, bevor du diese Referenz speicherst.",
+      "saveError": "Der Vergleich konnte nicht gemerkt werden. Deine bisherige Einstellung bleibt erhalten.",
+      "desktop": "Desktop",
+      "mobile": "Mobil",
+      "title": "Share of Voice der Wettbewerber",
+      "unknown": "Unbekannt",
+      "domain": "Domain",
+      "current": "Aktuell",
+      "baseline": "Basiswert",
+      "change": "Änderung",
+      "percentagePoints": "{value} PP",
+      "fixedCohort": "Für beide Zeiträume gelten dieselbe Zielauswahl (Anzahl: {count}) und dieselben festgeschriebenen Suchvolumen-Gewichte.",
+      "comparisonCoverage": "Vergleichbare Ziele: {comparable} / {expected}. Änderungen sind nicht verfügbar, wenn sich die vollständige ausgewählte Kohorte nicht vergleichen lässt.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Eindeutig ermittelt: {measured} / {expected}. Beobachtete Abdeckung: {observed}. Aktuelle Abdeckung: {fresh}.",
+      "asOf": "Bericht zum Stand:",
+      "baselineAsOf": "Angeforderter Basis-Zeitstempel:",
+      "providerConnected": "Ein Ranking-Anbieter ist verbunden. Dieser Abruf startet keine Rank-Checks.",
+      "providerMissing": "Es ist keine Ranking-Datenquelle konfiguriert. Gespeicherte Beobachtungen bleiben lesbar.",
+      "state": {
+        "missing": "Wähle einen gespeicherten Vergleich, um seine Ergebnisse zu sehen.",
+        "invalid": "Dieser Vergleichslink ist ungültig. Wähle einen gespeicherten Vergleich.",
+        "unavailable": "Dieser gespeicherte Vergleich ist nicht verfügbar. Wähle einen anderen Vergleich.",
+        "capacity": "Dieser Vergleich hat zu viele Ziele. Wähle einen kleineren gespeicherten Vergleich."
+      },
+      "reloadRevision": "Aktuelle Einstellungsrevision prüfen",
+      "reloadUnavailable": "Eine neuere kompatible Einstellung ist nicht verfügbar. Lade die Seite neu, um ihren Geltungsbereich zu prüfen.",
+      "reviewRevision": "Revision {revision} geladen. Prüfe den ausgewählten Vergleich und wähle „Merken“ oder „Entfernen“, um ausdrücklich zu speichern.",
+      "emptyTitle": "Keine gespeicherten Vergleiche",
+      "emptyDescription": "Richte auf der Seite „Wettbewerber“ einen Vergleich ein und speichere ihn, um ihn hier zu nutzen.",
+      "configureComparison": "Vergleich einrichten"
+    },
+    "conversions": {
+      "connect": "Analytics verbinden",
+      "primary": "Primär",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Conversion-Quelle"
+    },
+    "dashboardLayout": {
+      "title": "Dashboard anpassen",
+      "presentationOnly": "Nur persönliche Anzeige. Zeitpläne und kostenpflichtige Rank-Checks ändern sich nicht.",
+      "preset": "Dashboard-Vorlage",
+      "resetPreset": "Auf Vorlage zurücksetzen",
+      "show": "{title} anzeigen",
+      "hide": "{title} ausblenden",
+      "moveUp": "{title} nach oben verschieben",
+      "moveDown": "{title} nach unten verschieben",
+      "reorder": "{title} neu anordnen",
+      "reorderHint": "Ziehe einen Ziehpunkt oder nutze die Pfeiltasten, Pos1 und Ende, um die Reihenfolge zu ändern.",
+      "widgetHelp": "Über {title}",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saving": "Anzeigeeinstellungen werden gespeichert.",
+      "conflict": "Die Einstellungen wurden anderswo geändert. Dein Entwurf bleibt erhalten. Prüfe das aktuelle Layout, bevor du speicherst.",
+      "saveError": "Speichern ist fehlgeschlagen. Dein Entwurf und der bisherige Standard bleiben erhalten.",
+      "saved": "Anzeigeeinstellungen gespeichert.",
+      "moved": "{title} wurde auf Position {position} verschoben.",
+      "shellUnavailable": "Der Kontext ist nicht verfügbar. Das bedeutet nicht den Wert 0.",
+      "widgetUnavailable": "Der gespeicherte Bericht dieses Abschnitts ist nicht verfügbar.",
+      "widgetNoData": "Keine Daten zur Anzeige",
+      "widgetLoading": "Gespeicherter Bericht wird geladen.",
+      "widgetError": "Dieser Abschnitt konnte nicht gelesen werden. Die anderen Abschnitte bleiben verfügbar.",
+      "span": "Breite von {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organische Kennzahlen",
+          "description": "Gespeicherte organische Kennzahlen mit Version, Abdeckung und vergleichbarer Kohorte lesen."
+        },
+        "position_trend": {
+          "label": "Positionsverlauf",
+          "description": "Ursprüngliche Beobachtungszeitpunkte und kompatible positive Positionen lesen, wobei Lücken erhalten bleiben."
+        },
+        "position_distribution": {
+          "label": "Positionsverteilung",
+          "description": "Bestätigte organische Positionen gruppieren; unbekannte Ergebnisse sind keine synthetischen Positionen."
+        },
+        "recent_targets": {
+          "label": "Neueste Ziele",
+          "description": "Kürzlich hinzugefügte Ziele im ermittelten Suchbereich anzeigen."
+        },
+        "data_source": {
+          "label": "Datenquelle",
+          "description": "Gespeicherte Daten zu Verbindung und Anbieter lesen; die Anzeige startet keine Prüfung."
+        },
+        "by_market": {
+          "label": "Nach Markt",
+          "description": "Getrennte Marktberichte im gemeinsamen Zeitraum und mit den gemeinsamen Filtern lesen."
+        },
+        "movers": {
+          "label": "Bewegungen",
+          "description": "Vergleichbare Änderungen sowie getrennte Zustände für Einstieg, Ausstieg und unbekannt lesen."
+        },
+        "local_business_results": {
+          "label": "Lokale Google-Ergebnisse",
+          "description": "Unternehmen mit einer Karte in den regulären Google-Ergebnissen, für eine ausdrücklich ausgewählte bestätigte Filiale."
+        },
+        "competitor_comparison": {
+          "label": "Wettbewerbervergleich",
+          "description": "Den ausdrücklich ausgewählten Bereich des Wettbewerber-Sets lesen; das ist nicht der gesamte Markt."
+        },
+        "visibility_history": {
+          "label": "Sichtbarkeitsverlauf",
+          "description": "Den versionierten gespeicherten Sichtbarkeitsverlauf lesen, wenn ein kompatibler Bericht verfügbar ist."
+        },
+        "contributors": {
+          "label": "Beiträge der Ziele",
+          "description": "Die Beiträge der Ziele aus dem maßgeblichen Bericht lesen, nicht aus einer clientseitigen Berechnung."
+        },
+        "quality_history": {
+          "label": "Qualitätsverlauf",
+          "description": "Beobachtete, aktuelle und vergleichbare Werte getrennt aus den gespeicherten Qualitätsberichten lesen."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Täglicher Verlauf der Backlink-Autorität für die Projekt-Domain. Die Anzeigeeinstellungen ändern die Erfassung nicht."
+        },
+        "organic_conversions": {
+          "label": "Organische Conversions",
+          "description": "Conversions für den Dashboard-Zeitraum mit dem Tagestrend und den Top-Seiten."
+        },
+        "seo_cost": {
+          "label": "SEO-Kosten",
+          "description": "Anteil des Projekts in diesem Monat an Anbietervorgängen, Abonnements und Einmalkosten."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Lesezugriff auf das Projekt ist erforderlich.",
+        "preset_mismatch": "Wähle die passende Dashboard-Vorlage, um diesen Abschnitt zu nutzen.",
+        "missing_competitors_access": "Lesezugriff auf Wettbewerber ist erforderlich.",
+        "missing_local_subject": "Wähle für lokales SEO ausdrücklich eine Identitätsrevision des Unternehmens.",
+        "foreign_local_subject": "Das ausgewählte Unternehmen gehört nicht zu diesem Projekt.",
+        "missing_competitor_scope": "Wähle ausdrücklich einen Bereich für den Wettbewerbervergleich.",
+        "foreign_competitor_scope": "Der Bereich des Wettbewerbervergleichs gehört nicht zu diesem Projekt.",
+        "missing_capability": "Dieser Abschnitt ist für dieses Projekt noch nicht verfügbar."
+      },
+      "shell": {
+        "scope": "Gemeinsamer Suchbereich",
+        "mode": "Projektmodus",
+        "health": "Rank-Check-Status",
+        "budget": "Budgetstatus",
+        "coverage": "Datenabdeckung"
+      },
+      "presets": {
+        "general": "Allgemein",
+        "local": "Lokales SEO",
+        "competitors": "Wettbewerber"
+      },
+      "spans": {
+        "standard": "Standard",
+        "wide": "Breit"
+      },
+      "setDefault": "Als meinen Standard festlegen",
+      "defaultSaved": "Dein Standard-Dashboard ist gespeichert.",
+      "reviewCurrent": "Gespeichertes Layout prüfen",
+      "keepDraft": "Meinen Entwurf behalten",
+      "useCurrent": "Aktuelles Layout verwenden",
+      "readOnly": "Schreibgeschütztes Projekt. Darstellungseinstellungen bleiben persönlich.",
+      "healthClear": "Keine fehlgeschlagenen Rank-Checks in den letzten 24 Stunden.",
+      "budgetBlocked": "Kostenpflichtige Rank-Checks sind durch das aktuelle Budget blockiert.",
+      "budgetReadOnly": "Beim Ansehen gespeicherter Berichte läuft kein kostenpflichtiger Rank-Check.",
+      "coverageSummary": "Ergebnisse für {measured} von {expected} Keywords verfügbar.",
+      "coverageEmpty": "Füge Keywords hinzu, um hier deine Positionen zu sehen.",
+      "coverageFilteredEmpty": "Keine Keywords entsprechen dieser Ansicht.",
+      "rankingEmptyTitle": "Noch keine Ranking-Daten",
+      "rankingEmptyWaiting": "Rankings erscheinen hier, sobald ein Rank-Check verwertbare Ergebnisse liefert.",
+      "rankingEmptyFailed": "Der erste Rank-Check ist fehlgeschlagen, daher gibt es für diese Ansicht keine Ergebnisse.",
+      "rankingEmptyRunDetails": "Rank-Check-Details anzeigen",
+      "rankingEmptyFailedRuns": "Fehlgeschlagene Durchläufe anzeigen",
+      "freshnessUnknown": "Die Abdeckung aktueller Daten ist unbekannt.",
+      "freshCoverage": "Aktuell ermittelte Ziele: {count}.",
+      "invalidPreset": "Diese Dashboard-Vorlage ist nicht verfügbar. Wähle eine verfügbare Vorlage.",
+      "scopeNotMeasured": "Dieser Messumfang ist nicht ermittelt. Es wurde keine Ranking-Metrik berechnet.",
+      "widgetLoadOnSave": "Speichere dieses Layout, um die Daten des Abschnitts zu laden.",
+      "healthUnknown": "Der Rank-Check-Status ist nicht verfügbar. Das bedeutet nicht, dass keine Fehler aufgetreten sind.",
+      "budgetUnknown": "Der Budgetstatus ist unbekannt. Diese Ansicht startet keine kostenpflichtigen Rank-Checks.",
+      "preferenceUnavailable": "Das gespeicherte Dashboard-Layout ist in dieser Version nicht verfügbar.",
+      "preferencePreserved": "Dein gespeichertes Layout und dein Entwurf bleiben erhalten. Speichern ist blockiert, bis eine kompatible aktuelle Revision geprüft wurde.",
+      "reloadPreference": "Gespeichertes Layout neu laden",
+      "preferenceReloadFailed": "Das gespeicherte Layout konnte nicht neu geladen werden. Dein Entwurf bleibt erhalten.",
+      "preferenceRevision": "Aktuelle Layout-Revision: {revision}",
+      "unsavedDraft": "Ungespeicherter Layout-Entwurf. Das gespeicherte Layout ist unverändert.",
+      "viewDetails": "Über diese Ansicht",
+      "viewHelp": "Diese Ansicht zeigt gespeicherte Ergebnisse. Sie startet keine Rank-Checks.",
+      "viewHelpClose": "Schließen"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "weeks": "{count, plural, one {# Woche} other {# Wochen}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Zurück zur App",
+        "description": "Rank Tracker konnte diese Anfrage nicht abschließen. Versuche es erneut oder kehre zur App zurück, bis diese Seite wieder verfügbar ist.",
+        "retry": "Erneut versuchen",
+        "status": "500 - Serverfehler",
+        "title": "In Rank Tracker ist ein Fehler aufgetreten"
+      },
+      "notFound": {
+        "backToApp": "Zurück zur App",
+        "description": "Diese Seite wurde möglicherweise verschoben, oder es hat sie nie gegeben.",
+        "status": "404 - Nicht gefunden",
+        "title": "Diese Seite ist nicht verfügbar"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Das Ausgabenbudget des Deployments ist aufgebraucht.",
+      "budgetMissing": "Das Ausgabenbudget des Projekts fehlt. Bitte den Projektinhaber, unter Einstellungen > Nutzung ein monatliches Budget festzulegen.",
+      "genericFallback": "Die Aktion konnte nicht abgeschlossen werden.",
+      "rateLimited": "Zu viele Anfragen. Versuche es später erneut.",
+      "serverComponentDigest": "Die Prüfung ist auf unserer Seite fehlgeschlagen (Ref. {digest}). Versuche es gleich erneut.",
+      "staleDeployment": "bisibility wurde aktualisiert, während diese Seite geöffnet war. Lade die App neu, um fortzufahren. Alle ungespeicherten Änderungen gehen verloren.",
+      "verificationFailed": "Die Verifizierung ist fehlgeschlagen. Versuche es erneut.",
+      "usageReconciliationRequired": "Die Anbieternutzung ist nicht vollständig bestätigt. Prüfe die Nutzungshistorie und gleiche sie ab, bevor du eine weitere kostenpflichtige Anfrage startest."
+    },
+    "firstCheck": {
+      "action": "Ersten Rank-Check ausführen",
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen und ausführen",
+      "loading": "Durchlaufdetails werden geladen...",
+      "manualRunDescription": "Dieser manuelle Durchlauf startet die Rank-Checks jetzt, außerhalb des Zeitplans.",
+      "providerOrder": "Fallback-Reihenfolge der Anbieter",
+      "providerOrderAriaLabel": "Fallback-Reihenfolge der SERP-Anbieter",
+      "retry": "Erneut versuchen",
+      "starting": "Wird gestartet...",
+      "title": "Ersten Rank-Check ausführen",
+      "unavailable": "Die Durchlaufdetails sind nicht verfügbar.",
+      "errors": {
+        "checkInProgress": "Für dieses Keyword läuft bereits ein Rank-Check.",
+        "keywordArchived": "Dieses Keyword ist für einen Rank-Check nicht mehr verfügbar.",
+        "loadPlan": "Die Durchlaufdetails konnten nicht geladen werden.",
+        "marketInactive": "Dieser Markt ist inaktiv und kann keine Rank-Checks ausführen.",
+        "start": "Der erste Rank-Check konnte nicht gestartet werden."
+      },
+      "notices": {
+        "budgetExhausted": "Das monatliche Rank-Check-Budget ist erreicht.",
+        "noneReady": "Es sind keine Keywords für einen ersten Rank-Check bereit.",
+        "providerMissing": "Wähle eine Datenquelle, bevor du Rank-Checks startest.",
+        "raiseBudget": "Budget erhöhen",
+        "sampleProject": "Beispielprojekte führen keine echten Rank-Checks aus.",
+        "reviewUsage": "Nutzung prüfen"
+      },
+      "scope": {
+        "allReady": "Alle bereit ({count, number})",
+        "budget": "Budget",
+        "depth": "Tiefe",
+        "depthValue": "Top {value, number}",
+        "desktop": "Desktop",
+        "device": "Gerät",
+        "engine": "Suchmaschine",
+        "google": "Google",
+        "firstKeyword": "Erstes Keyword",
+        "frequency": "Häufigkeit",
+        "location": "Standort",
+        "mobile": "Mobil",
+        "runAriaLabel": "Prüfumfang - {count, number} {count, plural, one {Keyword} other {Keywords}} bereit",
+        "title": "Prüfumfang",
+        "queueDetail": "Das erste Keyword startet sofort; {count, number} {count, plural, one {weiteres Keyword reiht sich} other {weitere Keywords reihen sich}} in die Warteschlange ein."
+      },
+      "frequency": {
+        "custom_cron": "Benutzerdefinierter Cron",
+        "daily": "Täglich",
+        "manual": "Manuell",
+        "monthly": "Monatlich",
+        "paused": "Pausiert",
+        "weekly": "Wöchentlich"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} von {cap}",
+        "budgetWithoutCap": "{spent} in diesem Monat",
+        "estimated": "Geschätzte Kosten",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Die App konnte diese Seite nicht darstellen. Lade neu, um es erneut zu versuchen.",
+      "retry": "App neu laden",
+      "title": "Etwas ist schiefgelaufen"
+    },
+    "humanVerification": {
+      "ariaLabel": "Verifizierung als Mensch",
+      "complete": "Verifizierung abgeschlossen.",
+      "expired": "Die Verifizierung ist abgelaufen. Schließe sie erneut ab.",
+      "failed": "Die Verifizierung ist fehlgeschlagen. Versuche es erneut.",
+      "unavailable": "Die Verifizierung als Mensch ist derzeit nicht verfügbar."
+    },
+    "language": {
+      "english": "Englisch",
+      "label": "Sprache"
+    },
+    "localMonitors": {
+      "title": "Lokale Monitore",
+      "create": "Monitor erstellen",
+      "edit": "Monitor bearbeiten",
+      "definition": "Monitor-Konfiguration",
+      "subject": "Geschäftsstandort",
+      "manageSubjects": "Geschäftsstandorte verwalten",
+      "reviewIntegrations": "Anbieter prüfen",
+      "setupOnly": "Beim Speichern wird nur die Konfiguration des Monitors gespeichert. Dabei werden keine Rank-Checks gestartet und es fallen keine Gebühren an.",
+      "noSubjects": "Füge zuerst einen aktiven Geschäftsstandort hinzu und wähle ihn dann gezielt aus.",
+      "moreSubjects": "Weitere Geschäftsstandorte",
+      "useCurrentIdentity": "Aktuelle Standortidentität verwenden",
+      "keywords": "Keywords",
+      "searchKeywords": "Vorhandene Keywords suchen",
+      "search": "Suchen",
+      "selectedKeywords": "{count} ausgewählt (maximal 20)",
+      "noKeywords": "Keine Keywords auf dieser Seite. Versuche eine andere Suche.",
+      "moreKeywords": "Weitere Keywords",
+      "targetCount": "Kombinationen aus Keyword und Punkt: {count} (maximal 100)",
+      "validation": "Prüfe Name, Standort, Keywords, Koordinaten, unterstützte Sprache, Betriebssystem, Kartenzoom und die Obergrenze von 100 Zielen.",
+      "save": "Konfiguration speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Abbrechen",
+      "status": "Status",
+      "points": "Punkte",
+      "revision": "Revision",
+      "visibility": "Monitor-Sichtbarkeit",
+      "activeOnly": "Aktive Monitore",
+      "includingArchived": "Archivierte Monitore einschließen",
+      "moreMonitors": "Weitere Monitore",
+      "empty": "Noch keine Monitore. Erstelle einen mit einem vorhandenen Geschäftsstandort.",
+      "readOnly": "Du kannst diese Konfiguration lesen. Wer das Projekt bearbeiten darf, kann sie ändern.",
+      "readError": "Die gespeicherten Daten konnten nicht geladen werden. Versuche es erneut.",
+      "back": "Zurück zu den Monitoren",
+      "archive": "Archivieren",
+      "archiveConfirm": "Diesen Monitor archivieren? Konfiguration und Verlauf bleiben erhalten.",
+      "confirmArchive": "Archivierung bestätigen",
+      "mode": "Gespeicherte Zeitplanvorgabe",
+      "launchUnavailable": "Rank-Checks lassen sich über diesen Monitor noch nicht starten. Prüfe die Verfügbarkeit der Anbieter.",
+      "configuredPoints": "Konfigurierte Punkte",
+      "pointHelp": "Das sind die gespeicherten Stichprobenkoordinaten. Ergebnisse gibt es erst, wenn ein Durchlauf ausdrücklich mit dieser Monitor-Revision verknüpft ist.",
+      "point": "Punkt",
+      "row": "Zeile",
+      "column": "Spalte",
+      "result": "Erfasstes Ergebnis",
+      "resultUnavailable": "Nicht verfügbar",
+      "definitionHistory": "Konfigurationsverlauf",
+      "revisionNumber": "Revision {revision}",
+      "showHistory": "Gespeicherte Revisionen anzeigen",
+      "moreHistory": "Frühere Revisionen",
+      "axesHelp": "Wähle für Maps ein Betriebssystem und eine Zoomstufe. Wenn du Änderungen speicherst, entsteht eine neue Version. Prüfe die Kosten und bestätige erneut, bevor du Rank-Checks startest.",
+      "fields": {
+        "name": "Name",
+        "latitude": "Breitengrad des Zentrums",
+        "longitude": "Längengrad des Zentrums",
+        "language": "Code der Suchsprache",
+        "spacing": "Punktabstand (Meter)",
+        "cutoff": "Maximale Ergebnisse pro Punkt",
+        "surface": "Suchoberfläche",
+        "device": "Gerät",
+        "grid": "Rastergröße",
+        "subjectReference": "Referenz des Geschäftsstandorts",
+        "identityRevision": "Revision der Standortidentität",
+        "engine": "Suchmaschine",
+        "resultKind": "Ergebnistyp",
+        "rankScale": "Positionsskala",
+        "operatingSystem": "Betriebssystem",
+        "zoom": "Kartenzoom",
+        "calendarReference": "Kalenderreferenz",
+        "calendarEpoch": "Kalenderversion",
+        "frequency": "Häufigkeit",
+        "cron": "Cron-Ausdruck",
+        "timeOfDay": "Uhrzeit",
+        "timezone": "Kalenderzeitzone",
+        "jitter": "Zeitplan-Jitter",
+        "configuredDepth": "Konfigurierte Kalendertiefe",
+        "providerPolicy": "Konfigurierte Anbieterrichtlinie",
+        "retainedGrid": "7 × 7 (gespeicherter Verlauf)",
+        "gridPilotHelp": "Die Pilotphase unterstützt Raster von 1 × 1, 3 × 3 und 5 × 5. Größere Raster erfordern eine gesonderte Freigabe für Messumfang und Budget."
+      },
+      "surfaces": {
+        "maps": "Maps-Ergebnisse",
+        "local_finder": "Local-Finder-Ergebnisse"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil",
+        "unknown": "Unbekanntes Gerät"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "modes": {
+        "archived": "Archivierter Zeitplan",
+        "manual": "Manuell",
+        "paused": "Pausiert",
+        "scheduled": "Geplante Ausführung",
+        "unknown": "Unbekannt"
+      },
+      "readiness": {
+        "archived": "Dieser Monitor ist archiviert.",
+        "subject_changed": "Der Geschäftsstandort hat sich geändert. Prüfe ihn und speichere eine neue Revision.",
+        "keyword_changed": "Ein ausgewähltes Keyword hat sich geändert oder ist nicht verfügbar. Prüfe die Auswahl.",
+        "manual": "Es ist keine wiederkehrende Ausführung aktiviert.",
+        "paused": "Die gespeicherte Zeitplanvorgabe ist pausiert.",
+        "schedule_archived": "Der gespeicherte Zeitplan ist archiviert. Manuelle Rank-Checks nutzen diesen Monitor weiter.",
+        "definition_changed": "Der Zeitplan verweist auf eine frühere Konfiguration.",
+        "calendar_changed": "Der Kalender hat sich geändert oder ist nicht verfügbar. Prüfe ihn, bevor du einen Zeitplan anlegst."
+      },
+      "errors": {
+        "conflict": "Die gespeicherte Konfiguration hat sich geändert. Lade sie neu und prüfe sie, bevor du erneut speicherst.",
+        "invalid": "Einige Konfigurationsfelder sind ungültig. Prüfe das Formular.",
+        "forbidden": "Du hast keine Berechtigung mehr, dieses Projekt zu ändern.",
+        "unavailable": "Der angeforderte Standort oder Monitor ist nicht verfügbar. Lade neu und versuche es erneut."
+      },
+      "reload": "Aktuelle Konfiguration neu laden",
+      "capturedScope": "Gespeicherter Messumfang",
+      "capturedCalendar": "Gespeicherter Kalender",
+      "noSavedCalendar": "Für diese Zeitplanvorgabe ist kein Kalender gespeichert.",
+      "unrestricted": "Unbegrenzt",
+      "notSet": "Nicht festgelegt",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local Pack",
+        "map_listing": "Maps-Eintrag",
+        "listing": "Local-Finder-Eintrag"
+      },
+      "rankScales": {
+        "pack_slot": "Local-Pack-Platz",
+        "maps_organic": "Organische Position in Maps",
+        "finder_organic": "Organische Position im Local Finder",
+        "finder_group": "Local-Finder-Eintragsgruppe (einschließlich der Anzeigenplätze)"
+      },
+      "frequencies": {
+        "daily": "Täglich",
+        "weekly": "Wöchentlich",
+        "monthly": "Monatlich",
+        "custom_cron": "Benutzerdefinierter Cron"
+      },
+      "manual": {
+        "title": "Diesen Monitor ausführen",
+        "help": "Wähle eine Verbindung, prüfe die Gesamtzahl der Aufgaben und die Anbietergebühr und bestätige dann. Beim Öffnen dieses Bereichs oder beim Aktualisieren des gespeicherten Status wird der Anbieter nicht kontaktiert.",
+        "connection": "Anbieterverbindung",
+        "chooseConnection": "Verbindung auswählen",
+        "noConnection": "Verbinde unter „Anbieter“ einen unterstützten Anbieter, um diesen Monitor auszuführen.",
+        "preview": "Durchlauf prüfen",
+        "consent": "Anbietergebühr bestätigen",
+        "taskCount": "Anzahl der Keyword-Punkt-Aufgaben, die dieser Durchlauf übermittelt: {count}",
+        "expires": "Preisangabe läuft ab: {time}",
+        "consentHelp": "Die Bestätigung gilt nur für diesen Durchlauf. Sie aktiviert keinen Zeitplan.",
+        "confirmLaunch": "Bestätigen und ausführen",
+        "refreshRecorded": "Gespeicherten Status aktualisieren",
+        "noRun": "Noch kein gespeicherter Durchlauf.",
+        "recordedRun": "Letzter gespeicherter Durchlauf",
+        "progress": "{complete} von {total} Aufgaben abgeschlossen",
+        "receiptHelp": "Wenn unklar ist, ob eine Aufgabe angenommen wurde, bleibt der Status offen. Beim Aktualisieren werden weder Aufgaben erneut gesendet noch Anbieterergebnisse abgerufen.",
+        "keyword": "Keyword",
+        "point": "Punkt",
+        "coordinate": "Koordinaten",
+        "status": "Gespeicherter Status",
+        "pointNumber": "Punkt {number}",
+        "unknown": "Unbekannt",
+        "nativeCents": "US-Cent",
+        "errors": {
+          "forbidden": "Du kannst diesen Monitor nicht starten.",
+          "invalid": "Prüfe die ausgewählten Durchlaufeinstellungen.",
+          "conflict": "Der Monitor oder seine Verbindung hat sich geändert. Prüfe einen neuen Durchlauf.",
+          "expired": "Die Preisangabe ist abgelaufen. Prüfe einen neuen Durchlauf.",
+          "unavailable": "Dieser Durchlauf ist derzeit nicht verfügbar. Aktualisiere den gespeicherten Status, bevor du es erneut versuchst."
+        },
+        "unavailable": {
+          "capability_unregistered": "Diese Funktion der lokalen Suche ist nicht registriert. Wähle eine unterstützte Konfiguration.",
+          "connection_unavailable": "Diese Verbindung ist nicht verfügbar. Prüfe sie unter „Anbieter“.",
+          "unsupported": "Der Anbieter unterstützt diese Monitor-Konfiguration nicht. Bearbeite die Sucheinstellungen.",
+          "pricing_unavailable": "Die vollständige Anbietergebühr ist unbekannt. Ein kostenpflichtiger Durchlauf kann nicht starten.",
+          "worker_unavailable": "Der Ausführungs-Worker ist deaktiviert. Aktiviere den Worker, bevor du einen Durchlauf einreihst."
+        },
+        "states": {
+          "awaiting_dispatch": "Wartet auf den Start",
+          "cancelled": "Abgebrochen",
+          "needs_provider_evidence": "Annahme durch den Anbieter unbekannt",
+          "pending_reconciliation": "Nachweis muss geprüft werden",
+          "accounting_pending": "Anbietergebühr wird bestätigt",
+          "awaiting_collection": "Angenommen; Ergebnisse ausstehend",
+          "owner_release_pending": "Gespeichertes Ergebnis wird abgeschlossen",
+          "complete": "Abgeschlossen",
+          "unavailable": "Nicht verfügbar"
+        },
+        "queue": {
+          "queued": "Durchlauf eingereiht. Der Worker prüft den freigegebenen Messumfang und den Preis vor dem Start erneut.",
+          "running": "Der Worker verarbeitet diesen Durchlauf.",
+          "blocked": "Dieser Durchlauf muss geprüft werden. Gespeicherte Ergebnisse und ungeklärte Gebühren bleiben erhalten.",
+          "complete": "Der Worker hat diesen Durchlauf abgeschlossen."
+        },
+        "loadingRecorded": "Gespeicherter Status wird geladen…",
+        "activationRequired": "Aktiviere einen kostenpflichtigen Tarif, um diese Aktion auszuführen."
+      },
+      "recurring": {
+        "title": "Wiederkehrende lokale Messungen",
+        "loading": "Gespeicherter Zeitplan wird geladen…",
+        "unavailable": "Der Zeitplan konnte nicht geprüft werden. Lade neu und prüfe den Zugriff, Änderungen an der Quelle oder die Worker-Konfiguration.",
+        "disabled": "Die automatische lokale Ausführung ist in diesem Deployment deaktiviert. Eine Person mit Betriebszugriff muss den vorhandenen Worker ausdrücklich aktivieren, bevor eine Freigabe möglich ist. Gespeicherte Durchläufe bleiben lesbar.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Vorhandenen Kalender auswählen",
+        "projectTimezone": "Projektzeitzone",
+        "connection": "Verbindung mit eigenem Schlüssel",
+        "chooseConnection": "Verbindung auswählen",
+        "perOccurrence": "Maximum pro Messung (USD)",
+        "total": "Gesamtobergrenze für Preisangaben (USD)",
+        "maximumOccurrences": "Maximale Anzahl der Messungen",
+        "validUntil": "Ende der Freigabe (deine Ortszeit)",
+        "invalid": "Prüfe die Pflichtfelder und Grenzen.",
+        "policy": "Gib genau dieses Raster und diesen Kalender frei. Jede fällige Messung erhält eine neue Preisangabe gemäß der erfassten Preisversion und Obergrenze. Vollständig verpasste Intervalle werden übersprungen; Aufgaben mit ungeklärter Annahme verhindern einen erneuten Kauf. Ausgestellte Preisangaben werden vorsorglich auf die Gesamtobergrenze angerechnet, auch wenn keine Aufgabe gesendet wird.",
+        "review": "Wiederkehrende Freigabe prüfen",
+        "next": "Nächste konfigurierte Ausführung",
+        "validThrough": "Freigabe endet",
+        "issuedCeiling": "Freigaberahmen für ausgestellte Preisangaben",
+        "status": "Gespeicherter Status",
+        "noApproval": "Für diese Zeitplanvorgabe ist keine kostenpflichtige wiederkehrende Freigabe aktiv.",
+        "tooManyChoices": "Die Anzahl der Optionen überschreitet das Limit dieses Formulars. Reduziere oder archiviere Kalender oder Verbindungen vor der Prüfung.",
+        "pause": "Künftige Messungen pausieren",
+        "reviewNotice": "Diese Bestätigung gibt künftige Messungen bis zum gewählten Ende und bis zu den festgelegten Grenzen frei. Sie sendet jetzt keine Anfrage an den Anbieter.",
+        "capturedCalendar": "Kalender: {frequency}, {timezone}",
+        "quoted": "Aktuelle exakte Preisangabe",
+        "approve": "Wiederkehrende Messungen freigeben",
+        "cancel": "Abbrechen",
+        "states": {
+          "active": "Aktive Freigabe",
+          "blocked": "Blockiert; erneut prüfen",
+          "finished": "Freigabe beendet"
+        },
+        "frequencies": {
+          "daily": "täglich",
+          "weekly": "wöchentlich",
+          "monthly": "monatlich",
+          "custom_cron": "benutzerdefinierter Kalender"
+        },
+        "activationRequired": "Aktiviere einen kostenpflichtigen Tarif, um diese Aktion auszuführen."
+      },
+      "results": {
+        "title": "Durchlaufergebnisse",
+        "history": "Durchlaufverlauf",
+        "rank": "Qualifizierte Unternehmensposition",
+        "unknown": "Unbekannt",
+        "evidence": "Nachweis",
+        "freshness": "Aktualität",
+        "observedAt": "Beobachtet am",
+        "receipt": "Belegstatus",
+        "points": "Gemessene Punkte",
+        "grid": "Abgetastetes Punktraster",
+        "business": "Unternehmen",
+        "nativeGroup": "Native Gruppenposition",
+        "nativeAbsolute": "Native absolute Position",
+        "promotion": "Werbestatus",
+        "identityMatch": "Identitätsabgleich",
+        "pointEvidence": "Gespeicherte Punkteinträge",
+        "scope": "Erfasster Messumfang",
+        "reason": "Qualitätsgrund",
+        "none": "Keine",
+        "observedRank": "Beobachtete Position vor der Qualifizierung des Messumfangs",
+        "loading": "Gespeicherte Nachweise werden geladen…",
+        "seedHelp": "Koordinaten sind vom Anbieter bestätigte Startpunkte der Abfrage, kein Nachweis für den genauen Standort des Beobachters. Fehlt die Bestätigung, bleibt der Wert unbekannt.",
+        "unavailable": "Dieser gespeicherte Durchlauf ist für das gewählte Projekt, den gewählten Monitor oder den gewählten Zeitpunkt nicht verfügbar.",
+        "empty": "Noch keine gespeicherten Durchläufe. Ein Durchlauf setzt eine ausdrückliche Vorschau und eine Kostenbestätigung voraus.",
+        "asOf": "Berichtsstand",
+        "accountingHelp": "Der Nachweisstand entspricht dem Berichtszeitpunkt. Beleg- und Abrechnungsstatus zeigen ihren aktuellen Stand.",
+        "topN": "Beobachtete Top {n}",
+        "observedCoverage": "Beobachtete Abdeckung",
+        "dataCoverage": "Abdeckung aktueller Daten",
+        "bounds": "Stichprobengrenzen",
+        "comparisonHelp": "Die Aktualität nutzt die aktuelle Projektrichtlinie und die ursprünglich gespeicherte Monitor-Konfiguration. Ein Vergleich erfordert kompatible erfasste Messbereiche.",
+        "exportCsv": "Local CSV v1 exportieren",
+        "exportJson": "Local JSON v1 exportieren",
+        "pointHistory": "Punktverlauf",
+        "pointHistoryHelp": "Gespeicherte Versuche für genau diesen Punkt, dieses Keyword, diese Identität und diese Richtlinie im gewählten Intervall. Ein geänderter Messumfang beginnt einen eigenen Verlauf.",
+        "pointHistoryMore": "Frühere Versuche laden",
+        "evidenceStates": {
+          "positive": "Bestätigte positive Position",
+          "known_absent": "Nachweislich nicht vorhanden",
+          "unknown": "Unbekannt",
+          "unsupported": "Nicht unterstützt",
+          "not_observed": "Nicht beobachtet"
+        },
+        "freshnessStates": {
+          "fresh": "Aktuell",
+          "stale": "Veraltet",
+          "unknown": "Unbekannt"
+        },
+        "matchStates": {
+          "confirmed": "Bestätigt",
+          "candidate": "Kandidat",
+          "rejected": "Abgelehnt",
+          "unavailable": "Nicht verfügbar"
+        },
+        "promotionStates": {
+          "organic": "Organisch",
+          "promoted": "Beworben",
+          "unknown": "Unbekannt"
+        },
+        "reasonStates": {
+          "not_completed": "Nicht abgeschlossen",
+          "unsupported": "Messumfang nicht unterstützt",
+          "missing_scope": "Nachweis des Messumfangs fehlt",
+          "scope_mismatch": "Messumfang weicht ab",
+          "missing_normalization": "Nachweis der Normalisierung fehlt",
+          "invalid_position": "Ungültige native Position",
+          "insufficient_depth": "Erfassungstiefe zu gering",
+          "current_scope_unavailable": "Aktueller Messumfang nicht verfügbar",
+          "unproven_absence": "Fehlen nicht nachgewiesen",
+          "future_observation": "Künftige Beobachtung",
+          "missing_observation_time": "Beobachtungszeit fehlt"
+        },
+        "historyWindow": "Verlaufszeitraum",
+        "allHistory": "Gesamter gespeicherter Verlauf",
+        "historyDays": "Letzte {days} Tage",
+        "customHistory": "Benutzerdefiniertes Intervall",
+        "historyWindowHelp": "Zeiträume enden zum gespeicherten Berichtszeitpunkt und rechnen in abgelaufenen 24-Stunden-Tagen. Datumsangaben nutzen deine Berichtszeitzone. Das Aufrufen des Verlaufs startet keinen Scan.",
+        "historyBounds": "Von {from} bis {to}",
+        "historyCount": "{count, plural, one {# gespeicherter Durchlauf in diesem Intervall} other {# gespeicherte Durchläufe in diesem Intervall}}",
+        "matcherVersionMixed": "Dieser Scan nutzt unterschiedliche Abgleichsregeln. Ergebnisse einzelner Punkte bleiben verfügbar; die kombinierte Ranking-Metrik ist nicht verfügbar."
+      },
+      "retry": {
+        "title": "Ausgewählte fehlgeschlagene Punkte erneut versuchen",
+        "help": "Wähle nur ursprüngliche Aufgaben, die nachweislich abgelehnt oder nie gesendet wurden. Das ist ein neuer kostenpflichtiger Durchlauf mit einer neuen Preisangabe. Bei angenommenen oder ungeklärten Aufgaben müssen Erfassung oder Abgleich im ursprünglichen Durchlauf abgeschlossen werden.",
+        "parentCount": "Ziele im ursprünglichen Durchlauf: {count}",
+        "childScope": "Ausgewählte Wiederholung: {selected} von {parent} ursprünglichen Zielen. Die Abdeckung beschreibt nur diese Auswahl.",
+        "selection": "Ursprüngliche Punkte",
+        "point": "Punkt {point}",
+        "confirm": "Kostenpflichtige Teilwiederholung bestätigen",
+        "queued": "Wiederholung eingereiht: {id}",
+        "reasons": {
+          "eligible_rejected": "Nachweislich abgelehnt",
+          "eligible_unsent": "Nachweislich nie gesendet",
+          "accepted_original": "Angenommen: ursprüngliche Aufgabe erfassen",
+          "unknown_acceptance": "Annahme ungeklärt: ursprüngliche Aufgabe abgleichen",
+          "in_progress": "Ursprüngliche Aufgabe läuft",
+          "accounting_pending": "Abrechnung ausstehend",
+          "reconciliation_pending": "Abgleich ausstehend",
+          "owner_retained": "Ursprünglicher Inhaber bleibt erhalten",
+          "proof_unavailable": "Nativer Endzustandsnachweis ist nicht verfügbar"
+        }
+      },
+      "center": {
+        "title": "Messmittelpunkt",
+        "help": "Wähle einen gespeicherten Standort, um seine Koordinaten zu übernehmen. Das getrackte Unternehmen bleibt dasselbe.",
+        "choose": "Gespeicherten Standort auswählen",
+        "search": "Name oder Adresse suchen",
+        "missingCoordinates": "Keine gespeicherten Koordinaten",
+        "empty": "Noch keine gespeicherten Koordinaten. Hinterlege sie bei einem Geschäftsstandort oder gib sie unten ein.",
+        "manual": "Erweitert: Koordinaten eingeben",
+        "previewEmpty": "Wähle einen Mittelpunkt, um die Messpunkte in der Vorschau zu sehen.",
+        "preview": "{count, plural, one {# geplanter Punkt} other {# geplante Punkte}}",
+        "previewSpacing": "Punktabstand: {metres} m",
+        "previewHelp": "Anordnung der Punkte, Norden oben. Es wurden keine Ergebnisse gemessen.",
+        "showPoints": "Punktkoordinaten anzeigen",
+        "previewInvalid": "Diese Einstellungen ergeben kein Raster. Prüfe die Koordinaten und den Punktabstand."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Markt auswählen",
+      "paused": "Pausiert",
+      "add": "{count, plural, one {Markt hinzufügen} other {# Märkte hinzufügen}}",
+      "addMarkets": "Märkte hinzufügen",
+      "allLanguages": "Alle Sprachen",
+      "cancel": "Abbrechen",
+      "catalog": "Katalog",
+      "desktop": "Desktop",
+      "estimateProviderCost": "Anbieterkosten schätzen",
+      "languages": "Sprachen",
+      "location": "Standort",
+      "locationCity": "Stadt",
+      "locationClearSearch": "Standortsuche leeren",
+      "locationCountries": "Länder",
+      "locationNoMatching": "Keine passenden Standorte. Versuche einen anderen Namen oder wähle das Land.",
+      "locationRegion": "Region",
+      "locationRegionsAndCities": "Regionen und Städte",
+      "locationSearching": "Standorte werden gesucht...",
+      "markets": "Märkte",
+      "mobile": "Mobil",
+      "moreLanguages": "Weitere Sprachen",
+      "newMarket": "Neuer Markt",
+      "noMatchingLanguages": "Keine unterstützte Sprache passt zu dieser Suche.",
+      "noVolume": "Kein Suchvolumen/KD",
+      "researchUnavailable": "{language}: kein Suchvolumen und keine Difficulty-Daten für diesen Markt - Positionen werden normal getrackt.",
+      "searchAllLanguages": "Alle unterstützten Sprachen suchen",
+      "searchMarkets": "Märkte suchen...",
+      "searchMoreLanguages": "Weitere Sprachen suchen",
+      "selected": "{count, plural, one {# Markt ausgewählt} other {# Märkte ausgewählt}}",
+      "suggestedLanguages": "Vorgeschlagene Sprachen",
+      "suggestedOnly": "Nur vorgeschlagene",
+      "tracked": "Getrackt",
+      "trackedMarkets": "Getrackte Märkte"
+    },
+    "measurementHelp": {
+      "explain": "Erklären: {title}",
+      "close": "Schließen",
+      "glossary": "Vollständige Erklärung: {title}",
+      "unknownVersion": "Für diese Version liegt keine ausführliche Definition vor.",
+      "neutralDefinition": "Dieser Bericht weist eine Messung aus, ihre ausführliche Definition ist aber nicht verfügbar.",
+      "contextLoading": "Der Berichtskontext wird geladen. Die Definition bleibt verfügbar.",
+      "contextError": "Der Berichtskontext ist nicht verfügbar. Das bedeutet nicht, dass das Ergebnis null ist.",
+      "unknownValue": "Unbekannt",
+      "counts": {
+        "expected": "Erwartete Ziele",
+        "measured": "Eindeutig beobachtete Ziele",
+        "ranked": "Ziele mit Position",
+        "knownAbsent": "Bestätigt nicht vorhanden",
+        "unknown": "Unbekannte Ergebnisse",
+        "neverChecked": "Nie beobachtet",
+        "failed": "Fehlgeschlagene Versuche",
+        "stale": "Veraltete Beobachtungen",
+        "unsupported": "Nicht unterstützt",
+        "freshDeterminate": "Aktuelle eindeutig ermittelte Ziele",
+        "comparable": "Vergleichbare Zielpaare",
+        "metricEligible": "Für die Metrik zulässige Ziele",
+        "unknownFreshness": "Ziele mit unbekannter Aktualität"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organische Sichtbarkeit",
+          "versions": {
+            "v1": {
+              "definition": "Ein versionierter Index organischer Ergebnisse auf den ersten 20 Positionen.",
+              "interpretation": "Lies den Index zusammen mit der beobachteten Abdeckung, der Anzahl aktueller, eindeutig ermittelter Messergebnisse und den vergleichbaren Zielen.",
+              "limitation": "Das entspricht weder Traffic noch Leads. Unbekannte Ergebnisse sind kein bestätigtes Fehlen; eine Änderung der Abdeckung allein belegt keine Verbesserung."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organische Top-10-Rate",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Der Anteil der zulässigen eindeutig ermittelten Ziele, die in den organischen Top 10 bestätigt sind.",
+              "interpretation": "Lies die Rate zusammen mit der Anzahl erwarteter, gemessener und positionierter Ziele im selben Messumfang.",
+              "limitation": "Unbekannte Ziele gelten weder als positioniert noch als abwesend. Derselbe Prozentsatz kann eine andere Abdeckung beschreiben; Vergleiche setzen eine vergleichbare Kohorte voraus."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organische Position",
+          "versions": {
+            "help-v1": {
+              "definition": "Die bestätigte Position eines organischen Links auf der dafür festgelegten Positionsskala.",
+              "interpretation": "Vergleiche Positionen nur, wenn Suchbereich und Methodik jeweils vergleichbar sind.",
+              "limitation": "Ein Unternehmensplatz, ein Maps-Eintrag oder ein vorhandenes Suchfeature ist keine organische Position. Unbekannte oder nicht vorhandene Ergebnisse haben keine synthetische Position."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Vorhandensein von Suchfeatures",
+          "versions": {
+            "help-v1": {
+              "definition": "Ob ein Block in den Suchergebnissen beobachtet wurde, zum Beispiel lokale Google-Ergebnisse: Unternehmen mit einer Karte in den regulären Google-Ergebnissen.",
+              "interpretation": "Ein sichtbarer Block und ein darin bestätigtes Ziel sind getrennte Beobachtungen.",
+              "limitation": "Kein beobachteter Block, kein bestätigtes Unternehmen, eine unbekannte Identität und eine nicht unterstützte Messung bedeuten jeweils etwas anderes."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokale Google-Ergebnisse",
+          "versions": {
+            "help-v1": {
+              "definition": "Unternehmen mit einer Karte in den regulären Google-Ergebnissen; ein Unternehmensplatz bezeichnet die ausdrücklich bestätigte Filiale.",
+              "interpretation": "Die stabile Identität der Filiale sowie der ursprüngliche Block, die ursprüngliche Seite und der ursprüngliche Platz kennzeichnen die Beobachtung.",
+              "limitation": "Eine gemeinsame Domain oder ein ähnlicher Name ist nur ein Kandidat. Beworbene Ergebnisse und Ergebnisse mit unbekanntem Werbestatus sind organisch nicht zulässig; Maps und Local Finder nutzen eigene Skalen."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-Position",
+          "versions": {
+            "help-v1": {
+              "definition": "Die bestätigte Position eines Eintrags auf der Google-Maps-Oberfläche, auf einer eigenen Positionsskala.",
+              "interpretation": "Trenne Maps-Beobachtungen von den regulären Google-Ergebnissen und vom Local Finder.",
+              "limitation": "Diese Erläuterung bedeutet nicht, dass die Maps-Messung verfügbar ist. Eine nicht unterstützte Messung ist kein fehlendes Unternehmen und keine Position 0."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local-Finder-Position",
+          "versions": {
+            "help-v1": {
+              "definition": "Die bestätigte Eintragsposition in der erweiterten lokalen Ergebnisansicht von Google, auf einer eigenen Skala.",
+              "interpretation": "Trenne Local-Finder-Beobachtungen von Unternehmensplätzen in den regulären Ergebnissen und von Maps.",
+              "limitation": "Diese Erläuterung aktiviert keine Messung im Local Finder. Unbekannte oder nicht unterstützte Beobachtungen belegen kein Fehlen."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Durchschnittliche Position (gerankte Ziele)",
+          "versions": {
+            "help-v1": {
+              "definition": "Durchschnittliche Position aller Ziele mit einer bestätigten positiven Position, in einem kompatiblen Messumfang und auf einer Positionsskala.",
+              "interpretation": "Lies die Anzahl der Ziele mit Position und die Abdeckung zusammen mit dem Durchschnitt.",
+              "limitation": "Nicht vorhandene und unbekannte Ziele bekommen weder Position 0 noch Position 101. Allein der Wegfall von Beobachtungen belegt keine Verbesserung."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Beobachtungszeit",
+          "versions": {
+            "help-v1": {
+              "definition": "Der Zeitpunkt, zu dem das Suchergebnis beobachtet wurde, nicht der Zeitpunkt, zu dem der Bericht oder der Cache gelesen wurde.",
+              "interpretation": "Anfragezeit, erfasste Zeit, Beobachtungszeit und Berichtszeitpunkt haben unterschiedliche Bedeutungen.",
+              "limitation": "Das Lesen eines Ergebnisses aus dem Cache erzeugt keine neue Beobachtung und macht alte Daten nicht aktuell. Fehlende historische Zeitstempel bleiben unbekannt."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datenqualität und Abdeckung",
+          "versions": {
+            "help-v1": {
+              "definition": "Die beobachtete Abdeckung beschreibt eindeutig ermittelte gespeicherte Beobachtungen; die aktuelle Abdeckung erfordert zusätzlich eine ausdrückliche Aktualitätsrichtlinie.",
+              "interpretation": "Lies die jeweiligen Anzahlen getrennt voneinander: erwartete Ziele, beobachtete Ziele, Ziele mit aktuellem, eindeutig ermitteltem Messergebnis, Ziele mit unbekanntem Messergebnis und vergleichbare Ziele. Die Anzahl vergleichbarer Ziele beschreibt gepaarte Ziele, nicht die Abdeckung.",
+              "limitation": "Unbekannte Aktualität gilt nicht als aktuell. Ein fehlgeschlagener Versuch kann neben einer gespeicherten erfolgreichen Beobachtung stehen; die Qualitätszahlen sind nicht zwingend disjunkt."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Vergleichbare Änderung",
+          "versions": {
+            "help-v1": {
+              "definition": "Eine Änderung zwischen Beobachtungen mit kompatiblem Messumfang, kompatibler Methodik, kompatibler Identität und kompatiblem Nachweis.",
+              "interpretation": "Lies die Anzahl der vergleichbaren Paare und die Datumsangaben der ursprünglichen Beobachtungen. Eine Änderung in Prozentpunkten unterscheidet sich von einer relativen Prozentänderung.",
+              "limitation": "Eine fehlende Basislinie, ein geänderter Messumfang, ein Einstieg, ein Ausstieg oder ein Wiedereinstieg ist keine gewöhnliche numerische Bewegung. Eine Änderung der Zusammensetzung allein belegt keine Verbesserung."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Beobachtete und gewünschte URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Die beobachtete URL ist die in dieser Beobachtung tatsächlich gefundene Seite; die gewünschte URL ist das konfigurierte Ziel.",
+              "interpretation": "Verwende für jeden historischen Rank-Check die dabei beobachtete URL.",
+              "limitation": "Die URL von heute oder die gewünschte URL ersetzt keine fehlende historisch beobachtete URL. Fehlender Nachweis bleibt unverfügbar."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Anbieternutzung und Kosten",
+          "versions": {
+            "help-v1": {
+              "definition": "Eine Schätzung vor der Ausführung ist etwas anderes als die bestätigte Anbieternutzung oder die bestätigten Kosten nach dem Ausgleich.",
+              "interpretation": "Lies die Beträge in ihrer Ursprungseinheit. Anbieterkosten, Kundenentgelt und Anwendungs-Credits sind getrennte Messgrößen.",
+              "limitation": "Das Suchkontingent wird nicht in USD angegeben. Ein unbekanntes Entgelt ist nicht gleich null. Ein Abruf aus dem Cache ist keine neue kostenpflichtige Anfrage. Die Hilfe ruft keine aktuellen Preise ab und führt keine Prüfungen aus."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Ergebnistiefe",
+          "versions": {
+            "help-v1": {
+              "definition": "Der angeforderte Ergebnishorizont unterscheidet sich von dem Horizont, den die Beobachtung als vollständig belegt.",
+              "interpretation": "Interpretiere ein fehlendes Ziel anhand des beobachteten Suchbereichs, der Ergebnisart, der Positionsskala und des Vollständigkeitsnachweises.",
+              "limitation": "Die angeforderte Tiefe allein belegt kein Fehlen. Unbekannte Vollständigkeit bleibt unbekannt; organische Vollständigkeit belegt nicht die Vollständigkeit des lokalen Blocks."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Suchstandort",
+          "versions": {
+            "help-v1": {
+              "definition": "Ort, an dem die Suche simuliert wird. Die Geschäftsadresse und die Angabe, um welche Filiale es sich handelt, sind separate Informationen.",
+              "interpretation": "Prüfe den konfigurierten und den tatsächlichen Suchbereich, wenn ein Anbieter einen anderen Standort verwendet.",
+              "limitation": "Eine Beobachtung auf Stadtebene deckt nicht jeden Punkt in dieser Stadt ab. Ein Länder-Fallback ist kein Beleg für die angeforderte Stadt."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Zeitplan und Aktualisierung",
+          "versions": {
+            "help-v1": {
+              "definition": "Der Zeitplan fordert neue Beobachtungen an. Beim Aktualisieren der Ansicht werden gespeicherte Berichtsdaten abgerufen.",
+              "interpretation": "Lies die ursprüngliche Beobachtungszeit und die ausdrückliche Aktualitätsrichtlinie unabhängig davon, wann die Ansicht aktualisiert wurde.",
+              "limitation": "Das Öffnen der Hilfe oder das Lesen eines Widgets startet keine Prüfung beim Anbieter, ändert den Zeitplan nicht und macht aus einer Beobachtung im Cache keine neue."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organische Sichtbarkeit",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Ein versionierter Index organischer Ergebnisse auf den ersten 20 Positionen.",
+              "interpretation": "Lies den Index zusammen mit der beobachteten Abdeckung, der Anzahl aktueller eindeutig ermittelter Ziele und den vergleichbaren Zielen.",
+              "limitation": "Das entspricht weder Traffic noch Leads. Unbekannte Ergebnisse sind kein bestätigtes Fehlen; eine Änderung der Abdeckung allein belegt keine Verbesserung."
+            },
+            "visibility-top20-v2": {
+              "definition": "Nach Suchvolumen gewichtete Ranking-Stärke in den Top 20 von Google.",
+              "interpretation": "100 % bedeutet, dass jedes gemessene Keyword auf Position 1 steht. Bestätigte Positionen aus Top-10-Rank-Checks zählen ebenfalls.",
+              "limitation": "Fehlende Ergebnisse bleiben unbekannt, es sei denn, die Abdeckung bestätigt, dass bis einschließlich Position 20 kein Treffer vorliegt. Prüfe die Abdeckung zusammen mit diesem Wert."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of Voice der Wettbewerber",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Der Anteil der ausgewählten Domain an den nach Suchvolumen gewichteten linearen Top-10-Scores der ausgewählten Domains.",
+              "interpretation": "Alle Domains nutzen dieselbe qualifizierte Keyword-Kohorte und dieselben Gewichte. Lies die beobachtete und die aktuelle Abdeckung zusammen mit dem Prozentsatz.",
+              "limitation": "Das ist ein relativer Index der ausgewählten Domains, kein Marktanteil, kein Traffic und keine Leads. Unbekannte und veraltete Beobachtungen sind ausgeschlossen; bei einer Gesamtsumme von null gibt es keinen Prozentsatz. Version 2 ändert die bisherige Behandlung von fehlenden Suchvolumen und unvollständigen Beobachtungen."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Messeinstellungen",
+      "displayHelp": "Bearbeiten, Lesen oder Ausblenden dieser Ansicht startet keine Messung und ändert keinen Zeitplan.",
+      "readOnly": "Du kannst die Einstellungen prüfen. Änderungen an Messung und Zeitplan sind nicht verfügbar.",
+      "manualOnly": "Nur manuelle Messungen; hier wird kein Zeitplan angelegt.",
+      "enabled": "Aktiviert",
+      "paused": "Pausiert",
+      "unavailable": "Nicht verfügbare Option",
+      "invalidSettings": "Prüfe die markierten Einstellungen. Verwende eine unterstützte Uhrzeit, eine unterstützte Zeitzone, eine unterstützte Kalenderauswahl und einen Jitter von 0 bis 120 Minuten.",
+      "preview": "Kostenvoranschlag prüfen",
+      "cancel": "Abbrechen",
+      "selectionChanged": "Der ausgewählte Suchbereich hat sich geändert. Schließe diese Steuerelemente und öffne sie erneut.",
+      "quoteReview": "Prüfung von Kostenschätzung und Suchbereich",
+      "scopeReview": "Konfigurierter und tatsächlicher Suchbereich",
+      "configured": "Konfigurierter Suchbereich",
+      "effective": "Tatsächlicher Suchbereich",
+      "effectiveUnknown": "Der tatsächliche Suchbereich ist unbekannt. Aus dem konfigurierten Suchbereich lässt sich nicht ableiten, welchen Standort der Anbieter verwendet hat.",
+      "geoHelp": "Eine Stadt oder ein Punkt legt einen Abfrageumfang fest, nicht die Abdeckung des gesamten Gebiets. Filialadresse und Suchstandort sind getrennt.",
+      "counts": "Keywords: {keywords}; Ziele: {targets}; geeignete Ziele: {eligible}.",
+      "overlaps": "Weitere aktive Durchläufe, die sich mit dieser Auswahl überschneiden: {count}",
+      "manualEstimate": "Geschätzte Nutzung für einen manuellen Durchlauf",
+      "amountUnknown": "Unbekannter Betrag",
+      "estimateHelp": "Das sind Schätzungen in der jeweiligen Ursprungseinheit des Anbieters, keine bestätigte Nutzung. Teilbeträge decken nur bekannte Ziele ab; unbekannt ist nie null. Währungen und Einheiten werden nicht zusammengefasst.",
+      "scheduleForecast": "Zeitplanprognose",
+      "calendarWindow": "{count} fällige Termine von {start} bis {end} ({timezone}), bereitgestellt vom Serverkalender.",
+      "nextRun": "Nächster geplanter Termin: {time} ({timezone}).",
+      "nextRunUnknown": "Es wurde kein nächster Termin ermittelt.",
+      "noScheduleForecast": "Es ist keine Zeitplanprognose verfügbar.",
+      "quoteMetadata": "Funktion {capability}; Preissatz {rate}; Kostenvoranschlag gültig bis {expiry}.",
+      "budgetRecheck": "Prüfungen zu Budget und Ausführung werden beim Start wiederholt. Ein Kostenvoranschlag ist keine Reservierung und kein abgerechnetes Entgelt.",
+      "scheduleDraft": "Künftiger Zeitplan",
+      "scheduleHelp": "Das Bearbeiten dieses Entwurfs lässt den aktuellen Zeitplan unverändert. Das Speichern ändert künftige Termine und startet keinen sofortigen Durchlauf.",
+      "manualLaunch": "Manuelle Messung starten",
+      "manualConsent": "Ich habe genau diesen Suchbereich und die Schätzung in der Ursprungseinheit geprüft und fordere einen manuellen Durchlauf an.",
+      "launch": "Manuellen Durchlauf anfordern",
+      "saveSchedule": "Künftige Zeitplanvorgabe speichern",
+      "scheduleConsent": "Ich habe den Kalender und die Schätzungen geprüft; diese Änderung auf künftige Termine anwenden.",
+      "saveScheduleButton": "Künftigen Zeitplan speichern",
+      "recoverLaunch": "Denselben Startvorgang wiederaufnehmen",
+      "recoverSchedule": "Dieselbe Speicherung des Zeitplans wiederaufnehmen",
+      "actionFailed": "Die Aktion konnte nicht bestätigt werden. Dein Entwurf bleibt erhalten.",
+      "revisionConflict": "Die Revision der Einstellungen hat sich geändert: Entwurf {base}, aktuell {current}.",
+      "reviewConflictHelp": "Vergleiche die aktuellen Einstellungen mit deinem Entwurf. Wenn du den Entwurf behältst, wird die geprüfte Revision übernommen und ein neuer Kostenvoranschlag erforderlich.",
+      "reviewCurrent": "Aktuelle Einstellungen aktualisieren",
+      "keepDraftNewRevision": "Entwurf mit geprüfter Revision behalten",
+      "current": "Aktuell",
+      "yourDraft": "Dein Entwurf",
+      "fields": {
+        "provider": "Anbieter",
+        "surface": "Google-Ergebnisse",
+        "geo": "Suchstandort",
+        "language": "Suchsprache",
+        "device": "Gerät",
+        "depth": "Angeforderte Tiefe",
+        "enabled": "Künftige geplante Messungen aktivieren",
+        "frequency": "Turnus",
+        "timezone": "Zeitzone des Zeitplans",
+        "timeOfDay": "Ortszeit (HH:mm)",
+        "jitter": "Jitter-Minuten",
+        "weekday": "Wochentag",
+        "dayOfMonth": "Tag im Monat",
+        "cron": "Eigener Cron-Ausdruck"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Google-Webergebnisse",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Land",
+        "region": "Region",
+        "city": "Stadt",
+        "point": "Punkt"
+      },
+      "cadences": {
+        "daily": "Täglich",
+        "weekly": "Wöchentlich",
+        "monthly": "Monatlich",
+        "custom_cron": "Eigener Cron"
+      },
+      "weekdays": {
+        "Monday": "Montag",
+        "Tuesday": "Dienstag",
+        "Wednesday": "Mittwoch",
+        "Thursday": "Donnerstag",
+        "Friday": "Freitag",
+        "Saturday": "Samstag",
+        "Sunday": "Sonntag"
+      },
+      "units": {
+        "cents": "Cent",
+        "searches": "Suchanfragen",
+        "test": "Testeinheiten"
+      },
+      "certainty": {
+        "estimate": "Schätzung",
+        "partial": "Bekannte Zwischensumme (noch unbekannte Ziele: {count})",
+        "unknown": "Schätzung unbekannt (Ziele: {count})"
+      },
+      "sources": {
+        "project": "Vom Projekt geerbt",
+        "schedule": "Vom Zeitplan geerbt",
+        "keyword": "Vom Keyword geerbt",
+        "explicit": "Ausdrückliche Überschreibung",
+        "unknown": "Quelle unbekannt"
+      },
+      "basis": {
+        "resolved_request": "Die effektiven Optionen beschreiben die geplante aufgelöste Anfrage, nicht eine verifizierte Geolokalisierung von Google.",
+        "retained_observation": "Der Beleg aus einer gespeicherten Beobachtung zeigt den tatsächlichen Suchbereich. Für den nächsten Durchlauf ist der Suchbereich damit noch nicht bestätigt.",
+        "unknown": "Für den tatsächlichen Suchbereich liegt kein Beleg vor."
+      },
+      "effectiveAt": "Der Beleg zum Suchbereich wurde um {time} erfasst.",
+      "degradation": {
+        "none": "Es wurde keine konkrete Einschränkung des Messumfangs gemeldet. Das belegt nicht die künftige Vollständigkeit der Ergebnisse.",
+        "location_coarsened": "Der effektive Standort war gröber als konfiguriert; er ist mit der konfigurierten Stadt oder dem konfigurierten Punkt nicht vergleichbar.",
+        "location_unverified": "Der Standort des Anbieters wurde nicht verifiziert.",
+        "language_unverified": "Die effektive Suchsprache wurde nicht verifiziert.",
+        "device_unverified": "Das effektive Gerät wurde nicht verifiziert.",
+        "point_unverified": "Der effektive Punkt wurde nicht nachgewiesen; leite keine punktgenaue Abdeckung ab.",
+        "scope_unknown": "Der tatsächliche Suchbereich ist unbekannt."
+      },
+      "phases": {
+        "previewing": "Kostenvoranschlag wird abgerufen…",
+        "launching": "Durchlauf wird angefordert…",
+        "saving_schedule": "Zeitplanvorgabe wird gespeichert…",
+        "launch_unknown": "Das Ergebnis des Starts ist unbekannt. Behalte diesen Vorgang bei und nimm ihn mit demselben Schlüssel wieder auf. Erstelle keine weitere kostenpflichtige Anfrage.",
+        "schedule_unknown": "Ob die Zeitplanvorgabe gespeichert wurde, ist unklar. Behalte sie bei und stelle sie wieder her, bevor du erneut speicherst.",
+        "started": "Durchlauf angefordert; das ist keine bestätigte Nutzung beim Anbieter.",
+        "saved": "Künftiger Zeitplan gespeichert; es wurde kein manueller Durchlauf gestartet.",
+        "error": "Der Kostenvoranschlag konnte nicht abgerufen werden. Dein Entwurf bleibt erhalten.",
+        "conflict": "Ein Konflikt der Einstellungen erfordert die Prüfung der aktuellen Daten.",
+        "blocked": "Die Aktion ist blockiert.",
+        "saving_intent": "Künftige Standards werden gespeichert…",
+        "intent_unknown": "Die Speicherung konnte nicht bestätigt werden. Nimm denselben Vorgang wieder auf, bevor du den Suchbereich änderst."
+      },
+      "blocks": {
+        "no_provider": "Kein verbundener Anbieter ist verfügbar.",
+        "provider_disabled": "Die konfigurierte Verbindung ist deaktiviert.",
+        "needs_reauth": "Die konfigurierte Verbindung braucht eine Autorisierung.",
+        "unsupported_surface": "Dieser implementierte Adapter unterstützt die ausgewählte Oberfläche nicht.",
+        "capability_changed": "Die Version der Funktion hat sich geändert; prüfe Anbieter und Oberfläche ausdrücklich und fordere den Kostenvoranschlag erneut an.",
+        "unsupported_device": "Das ausgewählte Gerät wird nicht unterstützt.",
+        "unsupported_geo": "Der ausgewählte Standort wird nicht unterstützt.",
+        "unsupported_language": "Die ausgewählte Suchsprache wird nicht unterstützt.",
+        "unsupported_depth": "Die ausgewählte Tiefe wird nicht unterstützt.",
+        "ambiguous_capability": "Der Nachweis zur Funktion ist mehrdeutig; es wird keine Option automatisch gewählt.",
+        "settings_conflict": "Die Einstellungen haben sich geändert; prüfe die aktuelle Revision und fordere den Kostenvoranschlag erneut an.",
+        "preview_required": "Fordere zuerst einen aktuellen Kostenvoranschlag an und prüfe ihn.",
+        "invalid_quote": "Der Kostenschätzung fehlen gültige Belege für Suchbereich, Kosten und Kalender. Fordere sie erneut an.",
+        "preview_expired": "Der Kostenvoranschlag ist abgelaufen. Fordere ihn erneut an.",
+        "preview_mismatch": "Der Suchbereich oder der Preis hat sich geändert. Fordere die Kostenschätzung erneut an.",
+        "rate_changed": "Die Version des Preissatzes hat sich geändert. Fordere den Kostenvoranschlag erneut an.",
+        "rate_unavailable": "Die aktuelle Version des Preissatzes ist nicht verfügbar. Es wird kein Preis angenommen.",
+        "budget_missing": "Ein erforderliches Budget fehlt.",
+        "budget_exhausted": "Das aktuelle Budget ist aufgebraucht.",
+        "usage_reconciliation_required": "Vor kostenpflichtigen Vorgängen ist ein Abgleich der Nutzung erforderlich.",
+        "duplicate": "Ein aktiver Durchlauf deckt diese Auswahl schon ab.",
+        "budget_blocked": "Das Budget blockiert diesen Start.",
+        "nothing_eligible": "Für diesen manuellen Durchlauf sind keine Ziele geeignet.",
+        "payment_already_executed": "Diese Zahlung wurde bereits für einen Durchlauf verwendet.",
+        "payment_unavailable": "Zahlungsdetails für diesen Anbieter sind nicht verfügbar. Prüfe die Zahlungsquelle unter Nutzung.",
+        "cost_limit_exceeded": "Der geschätzte Vorgang überschreitet sein Kostenlimit.",
+        "sample_project": "Beispielprojekte können keine kostenpflichtigen Messungen starten.",
+        "preview_failed": "Der Kostenvoranschlag konnte nicht gelesen werden. Dein Entwurf bleibt erhalten.",
+        "action_failed": "Die Aktion konnte nicht bestätigt werden.",
+        "invalid_settings": "Der Server hat diese Einstellungen abgelehnt und nicht gespeichert.",
+        "forbidden": "Du bist nicht berechtigt, diese Einstellungen zu ändern.",
+        "unsupported_capability": "Der Server hat eine nicht unterstützte Funktion abgelehnt.",
+        "measurement_policy_unconfigured": "Konfiguriere die Messrichtlinie, bevor du neue Rank-Checks startest.",
+        "measurement_policy_unsupported": "Die Messrichtlinie ist mit den aktuellen Adaptern nicht mehr kompatibel. Prüfe sie und konfiguriere sie erneut.",
+        "save_intent_first": "Speichere zuerst die Standards für Standort, Sprache oder Gerät und prüfe den Zeitplan danach erneut.",
+        "scheduler_calendar_unavailable": "Für den aktuellen Planungsmodus ist keine Prognose verfügbar. Manuelle Durchläufe und ein ausdrückliches Pausieren des Zeitplans bleiben verfügbar."
+      },
+      "recoverIntent": "Dieselbe Speicherung der Standards wiederaufnehmen",
+      "hostSchedule": "Zu prüfender Zeitplan",
+      "intentConsent": "Ich habe die künftigen Standards und jede unbekannte Schätzung geprüft.",
+      "scheduleScope": "Gesamter Zeitplan - Keywords: {keywords}, Ziele: {targets}, Standorte: {locations}, Sprachen: {languages}, Geräte: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Konfiguriere die Messrichtlinie, bevor du einen Durchlauf prüfst.",
+        "measurement_policy_unsupported": "Die gespeicherte Richtlinie muss für den aktuellen Anbieter-Adapter geprüft werden.",
+        "source_unavailable": "Die aktuellen Einstellungen zu Ziel oder Anbieter sind nicht verfügbar.",
+        "settings_revision_unavailable": "Diese Steuerelemente können die aktuelle Revision der Einstellungen nicht darstellen.",
+        "default_geo_unavailable": "Der Standardstandort ist in keinem aktiven Markt verfügbar.",
+        "defaults_missing": "Die Projektstandards sind nicht konfiguriert.",
+        "needs_reauth": "Die Anbieterverbindung muss erneut authentifiziert werden.",
+        "provider_disabled": "Anbieterverbindungen sind deaktiviert.",
+        "provider_disconnected": "Keine Anbieterverbindung ist bereit.",
+        "provider_missing": "Es ist keine Anbieterverbindung konfiguriert.",
+        "unsupported_capability": "Die ausgewählte Adapterfunktion ist nicht verfügbar."
+      },
+      "intentScopeHelp": "Diese Änderung legt keine Ziele an und richtet keine vorhandenen neu aus. {count} vorhandene Ziele erben die Projekttiefe.",
+      "intentHelp": "Standort, Sprache und Gerät gelten für neue Ziele. Die Tiefe gilt dort, wo sie geerbt wird. Das Speichern erhält die Identität vorhandener Ziele und startet keinen Durchlauf. Die Anbieterauswahl gehört zum manuellen Durchlauf oder zum gewählten Zeitplan.",
+      "existingCalendar": "Phase des bestehenden Zeitplans",
+      "intentForecastUnknown": "Die künftige wiederkehrende Nutzung für die Änderung der geerbten Tiefe ist unbekannt. Kostenvoranschläge für manuelle Durchläufe und für den gewählten Zeitplan sind getrennt.",
+      "readFailed": "Die aktuellen Einstellungen konnten nicht geladen werden. Dein Entwurf bleibt erhalten.",
+      "configurePolicy": "Messrichtlinie konfigurieren",
+      "saveIntent": "Projektstandards speichern",
+      "quoteExpires": "Kostenvoranschlag gültig bis {expiry}.",
+      "saveIntentButton": "Standards speichern",
+      "defaultDepthReview": "Aktuelle Projekttiefe: {current}. Beim Speichern dieser Standards wird {chosen} verwendet.",
+      "capabilityEvidence": {
+        "title": "Was dieser Adapter speichern kann",
+        "retained_provider_ids": "Stabile Anbieter-IDs sind nur verfügbar, wenn sie in den beibehaltenen Ergebnissen vorliegen.",
+        "unavailable": "Dieser Adapter liefert keine stabilen Place-IDs.",
+        "organic_group_and_provider_axes_when_retained": "Die organische Gruppenposition und die Positionsachsen des Anbieters bleiben voneinander getrennt, wenn sie gespeichert werden.",
+        "organic_group": "Dieser Adapter liefert die organische Gruppenposition.",
+        "coverage": "Die Abdeckung wird für jede Ergebnisart einzeln durch erfasste Beobachtungsmetadaten belegt.",
+        "pagination": "Der Nachweis des Fehlens setzt ein erfasstes vollständiges Präfix voraus; die angeforderte Tiefe allein reicht nicht.",
+        "freshness": "Aktualität setzt eine erfasste Richtlinie und einen erfassten Anbieterzeitpunkt voraus. Ein fehlender Nachweis bleibt unbekannt."
+      },
+      "excluded": {
+        "paused": "Pausierter Zeitplan",
+        "manual": "Nur manueller Zeitplan",
+        "in_progress": "Bereits in Bearbeitung",
+        "no_provider": "Kein betriebsbereiter Anbieter",
+        "other_project": "Außerhalb dieses Projekts",
+        "keyword_archived": "Archiviertes Keyword",
+        "market_inactive": "Inaktiver Markt"
+      },
+      "excludedTitle": "Ausgeschlossene Ziele",
+      "impact": {
+        "scope_changed": "Änderungen an Standort, Sprache, Gerät oder Oberfläche brauchen einen unabhängigen Beleg der Definition, bevor ein historischer Vergleich möglich ist. Alte Beobachtungen bleiben erhalten.",
+        "policy_changed": "Tiefe oder Anbieterrichtlinie wurde geändert. Die Vergleichbarkeit hängt von den beibehaltenen Definitionen ab; sie wird nicht aus dieser Vorschau abgeleitet.",
+        "cadence_only": "Nur der Turnus hat sich geändert. Die Auswahl der Ziele bleibt unverändert. Für die historische Qualität gelten weiterhin die erfassten Definitionen.",
+        "unchanged": "Der gewählte Suchbereich und der Turnus entsprechen der Vergleichsbasis. Für die historische Qualität gelten weiterhin die erfassten Definitionen."
+      },
+      "recovery": {
+        "provider": "Anbieterverbindung prüfen",
+        "market": "Aktive Märkte prüfen",
+        "defaults": "Projektstandards prüfen",
+        "policy": "Messrichtlinie konfigurieren",
+        "review": "Aktuelle Einstellungen neu laden"
+      },
+      "runAccepted": "Durchlauf gespeichert (Keywords: {keywords}, Ziele: {targets}).",
+      "runReceipt": "Gespeicherter Durchlaufbeleg",
+      "runReceiptHelp": "Eingereihte Vorgänge sind keine abgeschlossene Beobachtung. Öffne den gespeicherten Durchlauf, um angenommene, blockierte oder zurückgestellte Einzelergebnisse zu sehen.",
+      "runStatuses": {
+        "planned": "Geplant",
+        "blocked": "Blockiert",
+        "queued": "Eingereiht",
+        "running": "Läuft",
+        "cancelling": "Abbruch angefordert",
+        "completed": "Abgeschlossen",
+        "cancelled": "Abgebrochen"
+      },
+      "viewRun": "Ergebnisse des Durchlaufs öffnen"
+    },
+    "nativeUsage": {
+      "estimated": "Geschätzte Nutzung",
+      "usage": "Nutzung",
+      "monthly": "Monatliche Nutzung",
+      "unknown": "Unbekannt",
+      "operations": "{count, plural, one {# Vorgang} other {# Vorgänge}}",
+      "belowCent": "< 0,01 USD",
+      "monthlyEstimate": "Geschätzte monatliche Nutzung: {usage}",
+      "delta": "Änderung der monatlichen Nutzung: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {Tag} other {Tage}}",
+      "actions": {
+        "cancel": {
+          "label": "Abbrechen",
+          "tip": "Stoppt Rank-Checks, die noch nicht an den Anbieter gesendet wurden. Rank-Checks, die bereits beim Anbieter sind, laufen zu Ende und werden berechnet."
+        },
+        "pause": {
+          "label": "Pausieren",
+          "tip": "Pausiert den Import nach dem aktuellen Monat. Bereits Importiertes wird nicht verworfen."
+        },
+        "reconnect": {
+          "label": "Erneut verbinden",
+          "tip": "Verbinde Search Console für diese Property erneut."
+        },
+        "resume": {
+          "label": "Fortsetzen",
+          "tip": "Legt diesen Import wieder in seine gespeicherte Warteschlange."
+        },
+        "retry": {
+          "label": "Erneut versuchen",
+          "tip": "Wiederholt genau diesen Vorgang aus seinem gespeicherten Stand."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# Minute übrig} other {# Minuten übrig}}",
+      "etaSeconds": "~{count, plural, one {# Sekunde übrig} other {# Sekunden übrig}}",
+      "items": "Einträge",
+      "nextCheck": "{kind} Prüfung {when}",
+      "nextCheckFirst": "Erste",
+      "nextCheckNext": "Nächste",
+      "provider": "Anbieter",
+      "relative": {
+        "dueNow": "jetzt fällig",
+        "inDays": "in {count, plural, one {# Tag} other {# Tagen}}",
+        "inHours": "in {count, plural, one {# Stunde} other {# Stunden}}",
+        "inMinutes": "in {count, plural, one {# Minute} other {# Minuten}}"
+      },
+      "progress": "{title}: {processed, number} von {total, number} {unit} verarbeitet, {completed, number} abgeschlossen, {failed, number} fehlgeschlagen, {deferred, number} zurückgestellt",
+      "states": {
+        "budget": "Monatslimit erreicht{hasResumeDate, select, no { - die übrigen Einträge werden übersprungen.} other { - der Rest wird bis {resumeDate} übersprungen.}}",
+        "cancelled": "{hasActor, select, no {Abgebrochen - bereits Abgeschlossenes bleibt erhalten.} other {Von {actor} abgebrochen - bereits Abgeschlossenes bleibt erhalten.}}",
+        "cancelling": "Der Durchlauf wird abgebrochen. Bereits an den Anbieter gesendete Rank-Checks laufen noch zu Ende.",
+        "deferred": "Durch Rate-Limits des Anbieters zurückgestellt - Wiederholung beim nächsten geplanten Durchlauf.",
+        "failed": "Nichts abgeschlossen - {provider} hat jede Anfrage abgelehnt.",
+        "notConfirmed": "Der Durchlauf ist beendet, sein Ergebnis wurde aber nicht bestätigt.",
+        "partial": "Beendet mit {failed, plural, one {# Fehler} other {# Fehlern}} - ein erneuter Versuch sendet nur die fehlgeschlagenen Einträge, sonst nichts.",
+        "queued": "Wartet auf den Start der ersten Prüfung.",
+        "quota": "Das Kontingent von {provider} ist erreicht. Der Import wird automatisch fortgesetzt, sobald es zulässig ist.",
+        "retrying": "Fehlgeschlagene Rank-Checks werden wiederholt{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} liefert Ergebnisse{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Jeder Eintrag ist abgeschlossen.",
+        "worker": "Der Status des Import-Workers ist verzögert. Aktualisiere die Ansicht, um den Status erneut zu prüfen."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Neueste Revision",
+      "openLatest": "Neueste Ansicht in einem neuen Tab öffnen",
+      "reloadLatest": "Neueste Revision neu laden",
+      "reviewLatest": "Entwurf behalten und neueste Revision verwenden",
+      "cancel": "Abbrechen",
+      "conflict": "Diese Ansicht hat sich geändert. Prüfe die neueste Version, bevor du speicherst.",
+      "delete": "Ansicht löschen",
+      "discard": "Änderungen verwerfen",
+      "failed": "Die Ansicht konnte nicht gespeichert werden. Deine Änderungen bleiben verfügbar.",
+      "general": "Allgemein",
+      "modified": "Ungespeicherte Änderungen",
+      "name": "Name",
+      "personal": "Persönlich",
+      "project": "Projekt",
+      "save": "Speichern",
+      "saveAs": "Speichern unter",
+      "saved": "Gespeichert",
+      "saveChanges": "Änderungen speichern",
+      "saving": "Wird gespeichert",
+      "setDefault": "Als meinen Standard festlegen",
+      "unavailableDefault": "Dein gespeicherter Standard ist nicht verfügbar. „Allgemein“ wird angezeigt.",
+      "unavailableView": "Diese Ansicht ist nicht verfügbar. Wähle ausdrücklich „Allgemein“ aus, um den Bereich zu ändern.",
+      "visibility": "Sichtbarkeit",
+      "unavailable_scope": "Dieser Bereich ist nicht verfügbar. Wähle eine andere Ansicht oder entferne den nicht verfügbaren Filter.",
+      "invalid_url": "Der Link enthält ungültige Filter. Korrigiere den Link oder wähle Allgemein.",
+      "unavailable_view": "Diese Ansicht ist nicht verfügbar. Wähle ausdrücklich „Allgemein“, um den Bereich zu ändern.",
+      "columnOrder": "Spaltenreihenfolge",
+      "moveUp": "Nach oben verschieben",
+      "moveDown": "Nach unten verschieben",
+      "privateUnavailable": "Private Ansichten sind noch nicht verfügbar.",
+      "privateSharing": "Wähle „Projekt“, um diese Ansicht mit dem Projekt zu teilen."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Zurück zu deinen Projekten",
+      "description": "Dieses Projekt ist geöffnet, aber die Seite, auf die der Link zeigt, gehört nicht dazu. Der Eintrag wurde möglicherweise gelöscht, oder die Adresse ist veraltet.",
+      "footnote": "404 - Nicht gefunden",
+      "pageTitle": "Diese Seite wurde nicht gefunden",
+      "title": "Seite nicht gefunden"
+    },
+    "providerAccess": {
+      "connect": "Wähle eine Datenquelle, um diese Felder zu nutzen.",
+      "supported": "Unterstützte Anbieter: {providers}.",
+      "unavailable": "Öffne „Anbieter“, um deine Verbindungen zu prüfen und zu starten.",
+      "action": "Anbieter öffnen",
+      "reconnect": "Verbinde die ausgewählte Datenquelle erneut, um diese Felder zu nutzen.",
+      "reconnectAction": "Anbieter erneut verbinden",
+      "emptyTitle": "Datenquelle wählen",
+      "reconnectTitle": "Ausgewählte Datenquelle erneut verbinden",
+      "emptyDescription": "Wähle unter „Anbieter“ eine unterstützte Datenquelle, um eine Suche auszuführen.",
+      "reconnectDescription": "Verbinde die ausgewählte Datenquelle unter „Anbieter“ erneut, bevor du eine weitere Suche ausführst.",
+      "connectAction": "Datenquelle wählen",
+      "askAdmin": "Bitte ein Projektmitglied mit Admin-Zugriff, eine Datenquelle zu wählen, bevor Rank-Checks starten können.",
+      "unavailableTitle": "Datenquelle wählen"
+    },
+    "rankEvidence": {
+      "position": "Position {position, number}",
+      "partialNoMatch": "Kein Treffer in unvollständigen Ergebnissen",
+      "noMatch": "Kein Treffer",
+      "partialUnknownDepth": "Unvollständige Ergebnisse; geprüfte Tiefe unbekannt",
+      "partialDepth": "Unvollständig · bis #{depth, number}",
+      "originalTime": "Ursprüngliche Prüfung: {date}",
+      "costUnknown": "Kosten bleiben unbekannt",
+      "recovered": "Wiederhergestellt"
+    },
+    "rankPreflight": {
+      "budget": "Budget",
+      "budgetBlocked": "Dieser Durchlauf ist pausiert, weil das Budget erreicht wurde.",
+      "cancel": "Abbrechen",
+      "configuredProvider": "{provider} ist als primärer Anbieter festgelegt.",
+      "couldNotLoad": "Die Schätzung für den Durchlauf konnte nicht geladen werden. Versuche es erneut.",
+      "couldNotRefresh": "Die Schätzung konnte nicht aktualisiert werden. Versuche es erneut.",
+      "couldNotStart": "Dieser Durchlauf konnte nicht gestartet werden. Versuche es erneut.",
+      "depth": "Tiefe",
+      "depthAria": "Ergebnistiefe",
+      "devices": "{count, plural, one {# Gerät} other {# Geräte}}",
+      "duplicate": "Jedes ausgewählte Keyword wird gerade von einem anderen Durchlauf geprüft, daher gibt es nichts zu starten.",
+      "editBudget": "Budget bearbeiten",
+      "noProvider": "Kein Anbieter",
+      "noProviderBlocked": "Wähle unter „Anbieter“ eine Datenquelle, bevor du diese Rank-Checks ausführst.",
+      "openIntegrations": "Anbieter öffnen",
+      "openRun": "Durchlauf öffnen",
+      "pricePerTarget": "Preis pro Ziel",
+      "primaryProvider": "Primärer Anbieter",
+      "primaryProviderAria": "Primärer Anbieter",
+      "paymentUnavailable": "Zahlungsdetails für diesen Anbieter sind nicht verfügbar. Prüfe die Zahlungsquelle unter Nutzung.",
+      "previewChanged": "Die Angaben zum Durchlauf haben sich geändert. Aktualisiere die Ansicht, um die aktuelle Schätzung zu prüfen.",
+      "runInProgress": "Durchlauf läuft",
+      "runOptions": "Durchlaufoptionen",
+      "runScope": "Durchlaufumfang",
+      "markets": "{count, plural, one {# Markt} other {# Märkte}}",
+      "startRun": "Durchlauf starten",
+      "sampleProject": "Beispielprojekte führen keine echten Rank-Checks aus.",
+      "scopeDescription": "Es wird nichts an den Anbieter gesendet, bevor du startest.",
+      "scopeEquation": "{keywords, plural, one {# Keyword} other {# Keywords}} · {market} · {devices} = {targets, plural, one {# Ziel} other {# Ziele}}",
+      "scopeMany": "{count, plural, one {# ausgewähltes Keyword} other {# ausgewählte Keywords}} in {market} prüfen",
+      "scopeOne": "{keyword} in {market} prüfen",
+      "scopeSubtitle": "Prüfe den Suchbereich vor dem Start.",
+      "starting": "Wird gestartet...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Bereits geplant",
+      "cancelRun": "Durchlauf abbrechen",
+      "cancellingRun": "Wird abgebrochen...",
+      "couldNotCancel": "Dieser Durchlauf konnte nicht abgebrochen werden. Versuche es erneut.",
+      "overlapCancelHint": "Brich den anderen Durchlauf ab, oder behalte beide und bezahle diese Positionen doppelt.",
+      "overlapKeepHint": "Wenn du diesen Durchlauf startest, bezahlst du diese Positionen doppelt.",
+      "overlapMessage": "{count, plural, one {# von diesen Keywords ist} other {# von diesen Keywords sind}} auch Teil eines Durchlaufs, der {status, select, planned {für {time} geplant ist} running {läuft} cancelling {abgebrochen wird} blocked {blockiert ist} other {eingereiht ist}}.",
+      "overlapMore": "+{count, plural, one {# weiterer Durchlauf} other {# weitere Durchläufe}}",
+      "runMarket": "Rank-Checks für den gesamten Markt ausführen",
+      "scopeMarket": "Alle Keywords in {market} prüfen",
+      "marketDescription": "Enthält alle getrackten Keywords und Geräte in diesem Markt, unabhängig von Tabellenfiltern oder Seite. Dein Tracking-Zeitplan bleibt unverändert.",
+      "runCounts": "{keywords, plural, one {# Keyword} other {# Keywords}} · {targets, plural, one {# Rank-Check} other {# Rank-Checks}}",
+      "nothingToCheck": "In diesem Suchbereich sind keine Keywords für einen Rank-Check verfügbar.",
+      "startUnconfirmed": "Die Startantwort ist verloren gegangen. Versuche es erneut, um denselben Durchlauf wiederaufzunehmen, ohne ihn ein zweites Mal zu starten.",
+      "refreshEstimate": "Schätzung aktualisieren",
+      "maximumCost": "Das ist der Höchstbetrag, den der Durchlauf kosten kann. Ein Keyword, das vorher gerankt hat und jetzt fehlt oder dessen Abfrage keine Ergebnisse geliefert hat, wird ein zweites Mal abgefragt; die meisten Rank-Checks kosten die Hälfte.",
+      "marketInactive": "Dieser Markt ist nicht mehr aktiv. Aktiviere ihn wieder, bevor du einen Rank-Check startest.",
+      "keywordsArchived": "Diese Keywords wurden archiviert. Lade die Seite neu, um einen anderen Suchbereich zu wählen.",
+      "measurementPolicy": "Messrichtlinie",
+      "configureMeasurementPolicy": "Richtlinie konfigurieren",
+      "measurementPolicyUnconfigured": "Konfiguriere die Messrichtlinie, bevor du neue Rank-Checks startest.",
+      "measurementPolicyUnsupported": "Die Messrichtlinie passt nicht mehr zu den aktuellen Adaptern. Prüfe sie und konfiguriere sie erneut.",
+      "nextScheduledCheck": "Nächste geplante Prüfung",
+      "futureScheduledCheck": "{count, plural, one {# von diesen Keywords hat} other {# von diesen Keywords haben}} eine für {time} geplante Prüfung. Du kannst auch jetzt prüfen."
+    },
+    "realtime": {
+      "newResults": "Neue Ergebnisse",
+      "show": "Anzeigen"
+    },
+    "reviewedDefaults": {
+      "title": "Künftige Standards prüfen",
+      "scope": "{place}, {language}, {device}; Tiefe {depth}.",
+      "cadence": "{frequency}, {timezone}, Cron {cron}, Jitter (Minuten): {jitter}",
+      "impact": "Es werden keine vorhandenen Ziele neu ausgerichtet und keine neuen angelegt. Anzahl der vorhandenen Ziele, die die Projekttiefe übernehmen: {count}",
+      "estimateUnknown": "Die künftige wiederkehrende Nutzung für diese Änderung der Tiefe ist unbekannt. Prüfe jeden kostenpflichtigen Durchlauf einzeln.",
+      "estimateUnchanged": "Die Nutzung bei geerbter Tiefe ist unverändert. Diese Speicherung startet keine Messung.",
+      "policyUnknown": "Die Messrichtlinie ist nicht verfügbar. Das Speichern künftiger Standards konfiguriert sie nicht und schaltet keine kostenpflichtige Ausführung frei.",
+      "expiry": "Diese Überprüfung läuft um {time} ab.",
+      "consent": "Ich habe genau diese künftigen Standards und jede unbekannte Nutzung geprüft.",
+      "recover": "Das Ergebnis der Speicherung ist nicht bestätigt. Nimm denselben Vorgang wieder auf, bevor du weitere Änderungen vornimmst.",
+      "retry": "Dieselbe Speicherung wiederaufnehmen",
+      "review": "Änderungen prüfen",
+      "confirmSave": "Geprüfte Speicherung bestätigen",
+      "stopAtMatch": "Anhalten, wenn das Ziel gefunden ist.",
+      "scanFullDepth": "Bis zum Ende der geprüften Tiefe fortfahren."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Der Durchlauf wartet auf seinen geplanten Zeitpunkt."
+        },
+        "blocked": {
+          "description": "Ein Problem, etwa ein aufgebrauchtes Budget oder ein fehlender Anbieter, hält den Durchlauf an."
+        },
+        "queued": {
+          "description": "Der Durchlauf ist angenommen und wartet auf die erste Prüfung."
+        },
+        "running": {
+          "description": "Der Durchlauf prüft seine Ziele."
+        },
+        "cancelling": {
+          "description": "Der Durchlauf endet, wenn die gestarteten Rank-Checks abgeschlossen sind."
+        },
+        "succeeded": {
+          "description": "Jedes Ziel hat ein Ergebnis erhalten."
+        },
+        "partial": {
+          "description": "Einige Ziele haben ein Ergebnis erhalten, andere nicht."
+        },
+        "deferred": {
+          "description": "Der Durchlauf hat seine Ziele zurückgestellt und dafür nichts berechnet."
+        },
+        "failed": {
+          "description": "Für kein Ziel liegt ein Ergebnis vor, weil die Rank-Checks fehlgeschlagen sind oder übersprungen wurden."
+        },
+        "cancelled": {
+          "description": "Der Durchlauf wurde auf Anfrage angehalten und behält die schon vorliegenden Ergebnisse."
+        },
+        "not_confirmed": {
+          "description": "Der Durchlauf ist beendet, ein erfasstes Ergebnis liegt aber nicht vor."
+        },
+        "skipped": {
+          "description": "Keine aktiven Keywords"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Eingereiht",
+          "description": "Der Import wartet auf den Start."
+        },
+        "importing": {
+          "label": "Wird importiert",
+          "description": "Der Import holt Suchdaten von Google."
+        },
+        "paused": {
+          "label": "Pausiert",
+          "description": "Jemand hat den Import pausiert, bis er fortgesetzt wird."
+        },
+        "waiting_for_google": {
+          "label": "Wartet auf Google",
+          "description": "Google begrenzt die Anfragen, und der Import wird automatisch fortgesetzt, sobald es wieder möglich ist."
+        },
+        "reconnect_required": {
+          "label": "Erneute Verbindung erforderlich",
+          "description": "Du musst Search Console für den Import erneut verbinden."
+        },
+        "waiting_for_data": {
+          "label": "Wartet auf Daten",
+          "description": "Google hat für diese Property noch keine endgültigen Suchdaten."
+        },
+        "delayed": {
+          "label": "Verzögert",
+          "description": "Der Import kann nicht weiterlaufen, weil sein Worker nicht verfügbar ist."
+        },
+        "failed": {
+          "label": "Fehlgeschlagen",
+          "description": "Der letzte Importversuch ist fehlgeschlagen und muss wiederholt werden."
+        },
+        "completed": {
+          "label": "Abgeschlossen",
+          "description": "Der Import ist abgeschlossen."
+        },
+        "status_unavailable": {
+          "label": "Status nicht verfügbar",
+          "description": "Die App kann den aktuellen Importstatus gerade nicht lesen."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Benutzerdefiniert · {expression}",
+      "daily": "Täglich {time}",
+      "monthly": "Monatlich · {day} {time}",
+      "noFixedTime": "Keine feste Uhrzeit",
+      "weekly": "Wöchentlich · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {Der Zeitplan für # Keyword muss geprüft werden} other {Der Zeitplan für # Keywords muss geprüft werden}}",
+      "detail": "Automatische Rank-Checks sind für diese Keywords pausiert. Wähle für sie unter „Zeitpläne“ einen Zeitplan aus. Andere Keywords laufen wie konfiguriert weiter.",
+      "review": "Betroffene Keywords anzeigen",
+      "schedules": "Zeitpläne öffnen",
+      "affected": "Betroffene Keywords",
+      "detailShort": "Automatische Rank-Checks sind pausiert, bis du einen Zeitplan wählst.",
+      "reviewShort": "Keywords anzeigen"
+    },
+    "setupVideo": {
+      "fallback": "Dein Browser unterstützt kein Video.",
+      "open": "Video öffnen"
+    },
+    "siteNotFound": {
+      "backToApp": "Zurück zur App",
+      "description": "Wir haben jede URL getrackt, die sich finden ließ, und diese rankt nicht. Vielleicht wurde sie verschoben, oder es gab sie nie.",
+      "docsLink": "Kommst du nicht weiter? Lies die Dokumentation",
+      "goToHomepage": "Zur Startseite gehen",
+      "goToSignIn": "Zur Anmeldung gehen",
+      "kicker": "404 - NICHT GEFUNDEN",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "versuche stattdessen eine davon",
+      "title": "Diese Seite steht nicht im Index"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-Repository",
+      "githubStars": "{count, plural, one {# Stern} other {# Sterne}} auf GitHub",
+      "remove": "{value} entfernen"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Stand",
+        "title": "Nutzung",
+        "customerCharges": "Kundenentgelte",
+        "loading": "Die Nutzungsübersicht wird geladen.",
+        "empty": "Keine Nutzung in diesem Zeitraum.",
+        "forbidden": "Du kannst die Nutzung für diesen Bereich nicht einsehen.",
+        "failed": "Die Nutzungsübersicht ist gerade nicht verfügbar.",
+        "incomplete": "Die Übersicht konnte den gesamten Zeitraum nicht abdecken. Grenze den Zeitraum ein und versuche es erneut.",
+        "unknownOperations": "Vorgänge mit unbekannten Messungen"
+      },
+      "cost": {
+        "asOf": "Stand",
+        "title": "Anbieterkosten",
+        "description": "Anbieterentgelte für die getrackte Nutzung in diesem Zeitraum.",
+        "loading": "Kostenübersicht wird geladen.",
+        "empty": "Keine erfassten Kosten in diesem Zeitraum.",
+        "forbidden": "Du kannst die Kosten für diesen Bereich nicht ansehen.",
+        "failed": "Die Kostenübersicht ist gerade nicht verfügbar.",
+        "incomplete": "Der gesamte Zeitraum konnte nicht zusammengefasst werden. Die Kosten sind nicht verfügbar.",
+        "byok": "Eigener Schlüssel",
+        "platform": "Von der Plattform",
+        "costOwner": "Kostenträger",
+        "funding": "Nach Finanzierungsquelle"
+      },
+      "table": {
+        "title": "Nutzungsdetails",
+        "funding": "Finanzierungsquelle",
+        "byok": "Eigener Schlüssel",
+        "platform": "Von der Plattform",
+        "cost": "Kosten",
+        "customerCharges": "Kundenentgelte",
+        "cents": "Cent",
+        "certainty": "Ermittlungsstatus",
+        "unknownOperations": "Unbekannte Vorgänge",
+        "measured": "Gemessen",
+        "estimated": "Geschätzt",
+        "unknown": "Unbekannt",
+        "unavailable": "Nicht verfügbar",
+        "loading": "Nutzung wird geladen.",
+        "empty": "Keine Nutzung in diesem Zeitraum.",
+        "forbidden": "Du kannst die Nutzung für diesen Bereich nicht ansehen.",
+        "failed": "Die Nutzung ist gerade nicht verfügbar.",
+        "next": "Nächste Seite",
+        "first": "Erste Seite"
+      },
+      "exceptions": {
+        "title": "Handlungsbedarf",
+        "next": "Nächste Seite",
+        "first": "Erste Seite",
+        "operation": "Vorgang",
+        "provider": "Anbieter",
+        "principal": "Akteur",
+        "kind": "Ausnahme",
+        "state": "Status",
+        "age": "Alter",
+        "reservation_expired": "Reservierung abgelaufen",
+        "lease_expired": "Haltefrist abgelaufen",
+        "pending": "Ausstehender Nachweis",
+        "loading": "Ausnahmen werden geladen.",
+        "empty": "Keine Ausnahmen in diesem Zeitraum.",
+        "forbidden": "Du kannst die Vorgänge für diesen Bereich nicht ansehen.",
+        "failed": "Ausnahmen sind gerade nicht verfügbar."
+      },
+      "budget": {
+        "used": "Verbraucht",
+        "reserved": "Reserviert",
+        "remaining": "Verbleibend",
+        "limit": "Limit",
+        "hardLimit": "Hartes Limit",
+        "alert": "Alert",
+        "resets": "Zurücksetzung",
+        "noReset": "Keine Zurücksetzung",
+        "unlimited": "Unbegrenzt",
+        "unavailable": "Nicht verfügbar",
+        "unknown": "Unbekannt",
+        "redacted": "Dieses gemeinsame Budget gilt, die Zahlen sind für dich aber ausgeblendet.",
+        "block": "Blockiert am Limit",
+        "allow": "Überschreitung erlaubt",
+        "ok": "Im Budget",
+        "warning": "Warnung",
+        "exceeded": "Über dem Limit",
+        "loading": "Budgets werden geladen.",
+        "empty": "Es gilt kein Budget.",
+        "forbidden": "Du kannst diese Budgets nicht ansehen.",
+        "failed": "Budgets sind gerade nicht verfügbar.",
+        "noLimit": "Kein Limit",
+        "setLimit": "Limit festlegen",
+        "perMonth": "/ Monat",
+        "overBy": "Um {amount} darüber",
+        "reservedHint": "Für laufende oder eingereihte Checks reserviert. Wird automatisch aktualisiert; nicht bearbeitbar.",
+        "reservedInfo": "Über reservierte Nutzung"
+      },
+      "overview": {
+        "unknown": "Nutzung unbekannt",
+        "empty": "Noch keine Verbindungen.",
+        "ok": "Im Budget",
+        "warning": "Nahe am Limit",
+        "exceeded": "Über dem Limit",
+        "partial": "Messung läuft noch",
+        "loading": "Nutzung wird geladen."
+      },
+      "measurement": {
+        "measured": "Gemessen",
+        "estimated": "Geschätzt",
+        "unknown": "Unbekannt",
+        "unavailable": "Nicht verfügbar",
+        "cents": "Cent"
+      },
+      "units": {
+        "cents": "Cent",
+        "customer_cents": "Credits",
+        "units": "Abrechnungseinheiten",
+        "searches": "Suchanfragen",
+        "apiUnits": "API-Einheiten",
+        "requests": "Anfragen",
+        "budget_cents": "Cent",
+        "paid_attempts": "Kostenpflichtige Versuche"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {Abrechnungseinheit} other {Abrechnungseinheiten}}",
+        "searches": "{count, plural, one {Suche} other {Suchen}}",
+        "apiUnits": "{count, plural, one {API-Einheit} other {API-Einheiten}}"
+      },
+      "dimensions": {
+        "connection": "Verbindung",
+        "provider": "Anbieter",
+        "surface": "Oberfläche",
+        "source": "Quelle"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Gespeicherte Verbindung",
+        "app": "App und Zeitpläne",
+        "programmatic": "API und Agenten",
+        "any": "Gesamter Traffic",
+        "rank_check": "Rank-Check",
+        "operation": "Anderer Vorgang",
+        "worker": "Zeitplan-Worker",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Reservierter Vorgang",
+        "dispatch_intended": "Ausführung vorgesehen",
+        "pending": "Ausstehend",
+        "settled": "Abgerechnet",
+        "released": "Freigegeben"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Die Stärke deines Backlink-Profils auf einer logarithmischen Skala von 0 bis 100.",
+      "attribution": "Domain Rating von Ahrefs",
+      "chartLabel": "Domain-Rating-Verlauf für {domain}",
+      "daily": "Ein Check pro Tag",
+      "own": "Dein Ahrefs-Schlüssel",
+      "hosted": "Verwaltete Verbindung",
+      "noSource": "Keine Ahrefs-Verbindung",
+      "connect": "Ahrefs verbinden",
+      "manageConnection": "Verbindung verwalten",
+      "settings": "Tracking-Einstellungen",
+      "empty": "Dein Domain-Rating-Verlauf beginnt hier",
+      "emptyHelp": "Verbinde Ahrefs, um die erste Messung zu erfassen. Tägliche Checks bauen deinen Verlauf automatisch auf.",
+      "waiting": "Warten auf den ersten täglichen Check. Deine Verbindung ist bereit.",
+      "paused": "Tracking pausiert",
+      "noDomain": "Füge eine Projektdomain hinzu, um das Tracking zu starten.",
+      "failure": "Der letzte Check ist fehlgeschlagen. Dein Verlauf bleibt erhalten; der nächste Check läuft morgen.",
+      "latest": "Neuester Wert",
+      "change": "{value} in diesem Zeitraum",
+      "unchanged": "Keine Änderung in diesem Zeitraum",
+      "single": "Erste Beobachtung",
+      "noValue": "Noch keine Messung",
+      "range": "Verlaufszeitraum",
+      "days": "{count} Tage",
+      "trackingTitle": "Domain-Rating-Tracking",
+      "trackingHelp": "Erfasse täglich (UTC) ein Domain Rating von Ahrefs für die Domain dieses Projekts. Wenn du das ausschaltest, bleibt dein Verlauf erhalten.",
+      "enable": "Domain Rating täglich tracken",
+      "save": "Speichern",
+      "saved": "Tracking-Einstellungen gespeichert.",
+      "saveError": "Die Tracking-Einstellungen konnten nicht gespeichert werden. Versuche es erneut.",
+      "lastSuccess": "Letzter erfolgreicher Check: {date}",
+      "unknown": "Noch kein abgeschlossener Check",
+      "missing": "Keine Messung",
+      "history": "Messverlauf",
+      "date": "Datum",
+      "rating": "Rating"
+    },
+    "chartMarkers": {
+      "note": "Notiz",
+      "deploy": "Deploy",
+      "content": "Inhalt",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google-Update",
+      "fromAnnotations": "Markierungen stammen aus Annotationen.",
+      "openAnnotations": "Annotationen öffnen",
+      "hideMarkers": "Markierungen ausblenden",
+      "showMarkers": "Markierungen einblenden",
+      "legendAria": "Annotationsmarkierungen",
+      "markers": "Markierungen",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# Annotation} other {# Annotationen}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# Annotation} other {# Annotationen}}",
+      "clusterMore": "+{count, number} mehr",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# Annotation} other {# Annotationen}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Inhalt aktualisiert",
+      "deindexedTitle": "URL aus dem Index entfernt",
+      "deployFallback": "Deploy",
+      "noteFallback": "Notiz",
+      "sitemapTitle": "Sitemap: {added, plural, one {# hinzugefügt} other {# hinzugefügt}}, {removed, plural, one {# entfernt} other {# entfernt}}",
+      "primaryConversion": "Primäre Conversion-Quelle geändert, vorher {from}, nachher {to}",
+      "conversionSource": {
+        "none": "keine",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Kosten des Zeitplans prüfen",
+      "description": "Geschätzte Anbieterkosten für die nächsten 30 Tage.",
+      "before": "Vorher",
+      "after": "Nachher",
+      "unknown": "Unbekannt",
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "changed": "Die Kosten haben sich geändert. Prüfe die aktualisierte Kostenschätzung, bevor du bestätigst.",
+      "emptyScheduleCreated": "Der leere Zeitplan wurde erstellt. Wenn du abbrichst, bleibt er leer und diese Keywords behalten ihre aktuellen Zeitpläne.",
+      "capacity": "Diese Änderung überschreitet das Limit deines Tarifs. Wenn du bestätigst, wird das Speichern abgelehnt, sofern dein Tarif es nicht zulässt.",
+      "capacityDetail": "{dimension}: voraussichtlich {projected}, Limit {limit}.",
+      "reasons": {
+        "cost_increase": "Die geschätzten wiederkehrenden Kosten steigen.",
+        "manual_to_scheduled": "Manuelle Keywords erhalten automatische Checks.",
+        "provider_route_change": "Der Anbieter für die Checks wechselt.",
+        "price_unknown": "Einige Anbieterpreise sind unbekannt. Die endgültigen Kosten können abweichen."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Geplante Keywords",
+        "scheduleFrequencies": "Checks pro Woche",
+        "promptSchedules": "Prompt-Checks pro Woche"
+      },
+      "previewFailed": "Diese Änderung konnte nicht in der Vorschau geladen werden. Versuche es erneut."
+    }
+  }
+}

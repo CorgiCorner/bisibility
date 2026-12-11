@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Préférences d’e-mail"
+    },
+    "page": {
+      "back": "Retour à bisibility",
+      "docsLink": "Toujours bloqué ? Lire la documentation",
+      "invalidDescription": "Le lien n’a pas pu être vérifié. Réponds à l’e-mail et nous mettrons la préférence à jour pour toi.",
+      "invalidTitle": "Ce lien de désabonnement n’est pas valide",
+      "kicker": "Préférences d’e-mail",
+      "successDescription": "Nous ne t’enverrons plus de relances de bienvenue ni d’autres e-mails marketing. Les messages de compte et de service ne changent pas.",
+      "successTitle": "Tu es désabonné",
+      "validDescription": "Tu ne recevras plus les prises de nouvelles du fondateur ni les autres e-mails marketing. Les messages de compte et de service continueront d’arriver.",
+      "validTitle": "Arrêter les prises de nouvelles du fondateur ?",
+      "notificationTitle": "Arrêter ces e-mails de projet ?",
+      "notificationDescription": "Tu ne recevras plus ce type d’e-mail pour ce projet. Les autres préférences d’e-mail restent inchangées.",
+      "notificationSuccess": "Tu ne recevras plus ce type d’e-mail pour ce projet."
+    },
+    "button": {
+      "error": "Impossible de mettre à jour ta préférence. Réessaie.",
+      "idle": "Se désabonner",
+      "pending": "Mise à jour…"
+    }
+  }
+}

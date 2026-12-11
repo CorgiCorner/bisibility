@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "이 인스턴스에는 아직 계정이 없어요. 관리자 계정을 만들어 설정을 완료하세요.",
+      "email": "이메일 주소",
+      "name": "이름",
+      "notice": "첫 번째 계정이 인스턴스 관리자가 돼요. 설정이 끝나면 다른 사용자는 일반 계정으로 로그인할 수 있어요.",
+      "sendCode": "계속하기",
+      "sendingCode": "코드 전송 중...",
+      "title": "bisibility에 오신 것을 환영해요"
+    },
+    "errors": {
+      "alreadyCompleted": "관리자 설정이 이미 완료되었어요. 계속하려면 로그인하세요.",
+      "complete": "설정을 완료하지 못했어요. 다시 시도하세요.",
+      "expiredCode": "코드가 올바르지 않거나 만료되었어요. 새 코드를 요청해 다시 시도하세요.",
+      "requestCode": "코드를 전송하지 못했어요. 서버 이메일 구성을 확인하고 다시 시도하세요."
+    },
+    "frame": {
+      "version": "셀프 호스팅 · v{version}"
+    },
+    "metadata": {
+      "description": "이 bisibility 설치 환경의 관리자 계정을 만드세요.",
+      "title": "bisibility 설정"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "이메일 발송이 아직 구성되지 않아 서버 로그에 코드를 출력했어요. 로그에서 코드를 확인하면 이 서버의 제어 권한이 인증돼요.",
+      "title": "로그에서 코드 확인"
+    },
+    "recovery": {
+      "complete": "설정 완료",
+      "completing": "설정 완료 중"
+    },
+    "status": {
+      "administratorExists": "이 인스턴스에는 이미 관리자가 있어요. 관리자 권한이 필요하면 관리자에게 요청하거나, 서버 운영자가 명령줄에서 역할을 다시 할당할 수 있어요.",
+      "complete": "설정이 완료되었어요",
+      "finish": "관리자 설정 마치기",
+      "goToApp": "앱으로 이동",
+      "pending": "이 인스턴스에 아직 관리자가 없어요. 현재 로그인한 계정으로 지금 설정을 완료할 수 있어요.",
+      "switchAccount": "계정 전환",
+      "switchAccountAria": "로그아웃 후 계정 전환"
+    },
+    "stepper": {
+      "label": "인스턴스 설정",
+      "progress": "설정 진행 상태"
+    },
+    "success": {
+      "adminPanel": "관리자 패널 열기",
+      "continue": "프로젝트로 이동",
+      "description": "설정이 완료되었어요. 이제 이 인스턴스를 운영할 수 있어요. 다음으로 데이터 프로바이더를 연결하고 첫 번째 키워드를 추가해 보세요.",
+      "emailDescription": "다른 사용자에게 로그인 코드를 보내려면 이메일 프로바이더가 필요해요. 초대하기 전에 서버 구성에 이메일 프로바이더를 추가하세요.",
+      "emailTitle": "다음 단계: 이메일 발송 구성",
+      "title": "이제 관리자예요"
+    },
+    "verify": {
+      "changeEmail": "다른 이메일 사용",
+      "description": "<recipient>{email}</recipient> 주소로 6자리 코드를 보냈어요. 코드를 입력해 이메일을 인증하세요.",
+      "resend": "코드 다시 보내기",
+      "submit": "인증하고 계정 만들기",
+      "submitting": "관리자 계정 생성 중...",
+      "title": "받은편지함 확인"
+    },
+    "validation": {
+      "email": "올바른 이메일 주소를 입력하세요.",
+      "nameLong": "이름은 100자 이하로 입력하세요.",
+      "nameRequired": "이름을 입력하세요.",
+      "otp": "6자리 코드를 입력하세요."
+    }
+  }
+}

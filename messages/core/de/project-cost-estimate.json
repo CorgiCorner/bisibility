@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Nutzung nicht verfügbar",
+      "headerUsageUnknown": "Nutzung unbekannt",
+      "headerCapTooltip": "Öffne „Nutzung“ für Anbieterlimits und Details.",
+      "headerNoCap": "Kein Budget · Festlegen",
+      "headerNoCapAria": "Kein Budget, eines festlegen",
+      "headerUsed": "{percent} % verbraucht",
+      "headerAtLeastUsed": "Mindestens {percent} % verbraucht",
+      "headerUnderOne": "Weniger als 1 % verbraucht",
+      "headerAtLeastUnderOne": "Mindestens geringe Nutzung",
+      "headerExceeded": "Budget überschritten",
+      "headerUsageAria": "Budgetnutzung: {status}. Details anzeigen",
+      "headerNoLimit": "Kein Limit",
+      "headerWarning": "Budgetwarnung",
+      "headerDetailsTitle": "Projektausgaben",
+      "headerCredits": "Credits",
+      "headerOwnKeys": "Deine Schlüssel",
+      "headerProject": "Projektbudget",
+      "headerPartialDetail": "Ein Teil der Nutzung ist nicht bestätigt.",
+      "headerReviewRequired": "Nutzung muss geprüft werden"
+    },
+    "status": {
+      "unavailable": "Schätzung nicht verfügbar.",
+      "retry": "Erneut versuchen",
+      "updating": "Schätzung wird aktualisiert..."
+    },
+    "spendInfo": {
+      "aria": "Über die Anbieterausgaben",
+      "description": "Dein monatliches Anbieterlimit und die aktuelle Nutzung.",
+      "session": "{spent} in dieser Sitzung",
+      "details": "Details",
+      "setBudget": "Budget festlegen"
+    }
+  }
+}

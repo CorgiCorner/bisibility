@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Piano, budget dei provider e quanto ti costa la SEO in totale.",
+    "lifetimeHint": "Il costo a vita è ripartito su 36 mesi. I mesi parziali sono calcolati in proporzione.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Costo SEO questo mese",
+      "seoHint": "Parte di questo progetto",
+      "provider": "Operazioni dei provider",
+      "providerHint": "Controlli del posizionamento, ricerca ed esecuzioni AI",
+      "subscriptions": "Abbonamenti",
+      "subscriptionsHint": "Strumenti in abbonamento",
+      "custom": "Voci personalizzate",
+      "customHint": "Voci una tantum",
+      "empty": "Nulla di registrato per questo mese."
+    },
+    "card": {
+      "title": "Abbonamenti",
+      "description": "Importi che paghi, non i prezzi del fornitore.",
+      "add": "Aggiungi un costo",
+      "emptyTitle": "Tieni traccia di quanto ti costa la SEO",
+      "emptyDescription": "Aggiungi gli strumenti che paghi, così i report possono mostrare il costo accanto ai risultati. L’utilizzo dei provider connessi viene registrato in automatico.",
+      "menu": "Azioni per {name}",
+      "edit": "Modifica",
+      "end": "Termina",
+      "delete": "Elimina",
+      "deleteTitle": "Vuoi eliminare questo costo?",
+      "deleteBody": "Rimuove {name} dai tuoi costi SEO.",
+      "cancel": "Annulla",
+      "columns": {
+        "item": "Voce",
+        "type": "Tipo",
+        "plan": "Piano",
+        "perMonth": "Costo mensile",
+        "actions": "Azioni",
+        "project": "Parte di questo progetto"
+      },
+      "deleteShared": "Questa voce è usata anche da {count, plural, one {# altro progetto} many {# altri progetti} other {# altri progetti}}. Se la elimini, la togli da ogni progetto."
+    },
+    "kinds": {
+      "seo_tool": "Strumento SEO",
+      "ai": "AI",
+      "analytics": "Analytics",
+      "custom": "Personalizzato"
+    },
+    "billing": {
+      "monthly": "Mensile",
+      "yearly": "Annuale",
+      "lifetime": "A vita",
+      "one_off": "Una tantum"
+    },
+    "notes": {
+      "trialUntil": "prova fino al {date}",
+      "discountUntil": "-{percent, number}% fino al {date}"
+    },
+    "drawer": {
+      "addTitle": "Aggiungi costo",
+      "editTitle": "Modifica costo",
+      "tool": "Strumento",
+      "name": "Strumento personalizzato",
+      "suggest": "Non è in elenco? Suggeriscilo",
+      "plan": "Piano",
+      "planHint": "Scrivi il nome di un piano, oppure scegline uno tipico.",
+      "billing": "Fatturazione",
+      "amount": "Importo",
+      "currency": "Valuta",
+      "priceChanges": "Prova e sconti",
+      "trialUntil": "Prova gratuita fino al",
+      "discount": "Sconto",
+      "percent": "Percentuale",
+      "money": "Importo",
+      "forMonths": "Per un numero di mesi",
+      "untilDate": "Fino a una data",
+      "months": "Mesi",
+      "none": "Nessuno",
+      "partial": "Solo una parte di questo costo riguarda questo progetto",
+      "partialHint": "Per questo progetto conta solo la parte selezionata.",
+      "lands": "{amount} al mese viene assegnato a questo progetto",
+      "landsOnce": "{amount} viene assegnato a questo progetto",
+      "started": "Inizio",
+      "footnote": "Importo che paghi, non il prezzo del fornitore",
+      "cancel": "Annulla",
+      "submit": "Aggiungi costo",
+      "save": "Salva",
+      "then": "poi",
+      "until": "fino al",
+      "aMonth": "al mese",
+      "saveError": "Non è stato possibile salvare questo costo.",
+      "errors": {
+        "amount": "Inserisci un importo.",
+        "name": "Inserisci un nome.",
+        "projects": "Includi questo progetto.",
+        "percent": "Inserisci una percentuale da 0 a 100, con al massimo due decimali.",
+        "trial": "La prova deve terminare non prima della data di inizio.",
+        "discount": "Inserisci uno sconto e indica quando termina.",
+        "date": "Inserisci una data valida.",
+        "customType": "Inserisci al massimo 80 caratteri."
+      },
+      "nameHint": "Il tuo nome per questo strumento, mostrato nell’elenco degli abbonamenti.",
+      "description": "Registra le spese del progetto per una panoramica dei costi più chiara.",
+      "customType": "Tipo personalizzato",
+      "customTypeHint": "Per esempio, hosting, CRM o design."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Vahvistuksen jälkeen",
+      "cancel": "Peruuta",
+      "competitorHistory": "Aiemmat kilpailijatulokset koskevat vanhaa verkkotunnusta; uudet vertaavat uuteen.",
+      "confirmationFirst": "Jätä vahvistus tyhjäksi asettaaksesi ensimmäisen domainin",
+      "confirmationFirstError": "Jätä vahvistus tyhjäksi, kun asetat tämän projektin ensimmäisen domainin.",
+      "confirmationMustMatch": "Vahvistuksen on vastattava arvoa {domain}.",
+      "confirmationWithDomain": "Vahvista kirjoittamalla {domain}",
+      "confirm": "Vahvista domainin vaihto",
+      "confirming": "Vahvistetaan",
+      "description": "Muuttaa verkkotunnusta, jota tämä projekti seuraa uusissa tarkistuksissa.",
+      "error": "Domainia ei voitu vaihtaa.",
+      "futureChecks": "Aiemmat tarkistukset säilyvät ennallaan. Uudet tunnistavat uuden verkkotunnuksen ja sen aliverkkotunnukset.",
+      "newDomain": "Uusi domain",
+      "title": "Vahvista projektin uusi domain",
+      "recommendNewProjectTitle": "Paras projekteille ilman tietoja",
+      "recommendNewProjectBody": "Jos projektilla on jo historiaa, luo uusi projekti, jotta vanhan ja uuden verkkotunnuksen tiedot eivät sekoitu.",
+      "createNewProject": "Luo uusi projekti",
+      "learnMoreDocs": "Miten verkkotunnuksen vaihto vaikuttaa historiaan"
+    },
+    "projectDetails": {
+      "changeDomain": "Vaihda domain",
+      "copyProjectId": "Kopioi projektin ID",
+      "description": "Tämän projektin nimi, domain ja ID.",
+      "domain": "Domain",
+      "domainHelp": "Tarkistus laskee tuloksen omaksesi, kun tämä domain esiintyy siinä. Vaihtaminen vaatii vahvistuksen.",
+      "name": "Projektin nimi",
+      "nameRequired": "Anna projektin nimi.",
+      "nameTooLong": "Projektin nimessä voi olla enintään 120 merkkiä.",
+      "projectId": "Projektin ID",
+      "saveError": "Projektin tietoja ei voitu tallentaa.",
+      "title": "Projektin tiedot"
+    },
+    "validation": {
+      "confirmationTooLong": "Vahvistuksessa voi olla enintään 253 merkkiä.",
+      "domainTooLong": "Domainissa voi olla enintään 253 merkkiä.",
+      "invalidDomain": "Anna domain, esimerkiksi example.com."
+    },
+    "domainVerification": {
+      "title": "Domainin vahvistus",
+      "description": "Vahvista omistajuus, jotta domainin ominaisuudet avautuvat.",
+      "verifiedDns": "Vahvistettu DNS:llä",
+      "verifiedSearch": "Vahvistettu Search Consolessa",
+      "unverified": "Ei vahvistettu",
+      "recordHost": "TXT-tietueen isäntänimi",
+      "recordValue": "TXT-tietueen arvo",
+      "copy": "Kopioi arvo",
+      "startDns": "Käytä DNS TXT -tietuetta",
+      "startSearch": "Käytä Search Consolea",
+      "check": "Tarkista nyt",
+      "error": "Domainin vahvistusta ei voitu päivittää. Yritä uudelleen.",
+      "copied": "Kopioitu.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Lisää yllä oleva TXT-tietue Cloudflare DNS:ään välityspalvelintilalla Vain DNS (TTL Auto) ja valitse Tarkista nyt.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Yhdistä vahvistettu Google Search Console -omaisuus tälle verkkotunnukselle ja napsauta sitten Tarkista nyt.",
+      "searchConsoleConnect": "Yhdistä Google Search Console",
+      "notFound": "Vahvistustietoa ei vielä löytynyt. Lisää tietue tai yhdistä Search Console ja yritä uudelleen.",
+      "recordFullHost": "Täysi isäntänimi"
+    }
+  }
+}

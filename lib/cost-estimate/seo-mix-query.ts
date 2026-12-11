@@ -19,6 +19,7 @@ const queryKeys = {
   depth: "seo_depth",
   devices: "seo_devices",
   locationCount: "seo_locations",
+  subscriptionPlan: "seo_tier",
 } as const satisfies Record<keyof SeoMixInputs, string>;
 const numericKeys = new Set([
   "keywordCount",
@@ -49,7 +50,12 @@ const preservedQueryKeys = new Set([
   "landing",
   "locale",
 ]);
-const visibleFields = new Set<string>([...SEO_MIX_FIELDS, "frequency", "depth"]);
+const visibleFields = new Set<string>([
+  ...SEO_MIX_FIELDS,
+  "frequency",
+  "depth",
+  "subscriptionPlan",
+]);
 export function decodeSeoMixQuery(
   params: URLSearchParams,
   rates?: readonly ProviderRate[],

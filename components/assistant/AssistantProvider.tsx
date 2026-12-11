@@ -21,11 +21,15 @@ type Context = {
 const AssistantContext = createContext<Context | null>(null);
 export function AssistantProvider({
   children,
+  disabled = false,
   project,
-}: Readonly<{ children: ReactNode; project: string }>) {
+}: Readonly<{ children: ReactNode; disabled?: boolean; project: string }>) {
   const [open, setOpen] = useState(false);
   const [client] = useState(() => new QueryClient());
   const trigger = useRef<HTMLButtonElement>(null);
+  if (disabled) {
+    return <>{children}</>;
+  }
   function close() {
     setOpen(false);
     trigger.current?.focus();

@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Selles instantsis pole veel ühtegi kontot. Seadistamise lõpetamiseks loo administraatori konto.",
+      "email": "E-posti aadress",
+      "name": "Sinu nimi",
+      "notice": "Esimesest kontost saab instantsi administraator. Kõik teised logivad pärast seadistamist sisse tavapäraselt.",
+      "sendCode": "Jätka",
+      "sendingCode": "Koodi saatmine...",
+      "title": "Tere tulemast bisibilitysse"
+    },
+    "errors": {
+      "alreadyCompleted": "Administraatori seadistamine on juba lõpetatud. Jätkamiseks logi sisse.",
+      "complete": "Seadistamist ei õnnestunud lõpetada. Proovi uuesti.",
+      "expiredCode": "See kood on vale või aegunud. Telli uus kood ja proovi uuesti.",
+      "requestCode": "Koodi ei õnnestunud saata. Kontrolli serveri e-posti seadistust ja proovi uuesti."
+    },
+    "frame": {
+      "version": "isemajutatud · v{version}"
+    },
+    "metadata": {
+      "description": "Loo selle bisibility paigalduse administraatori konto.",
+      "title": "Seadista bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "E-posti saatmine pole veel seadistatud, seega kirjutasime sinu koodi serveri logidesse. Koodi lugemine logidest kinnitab, et sul on selle serveri üle kontroll.",
+      "title": "Võta kood serveri logidest"
+    },
+    "recovery": {
+      "complete": "Lõpeta seadistamine",
+      "completing": "Seadistamise lõpetamine"
+    },
+    "status": {
+      "administratorExists": "Sellel instantsil on juba administraator. Kui vajad administraatori õigusi, küsi temalt – või saab serveri haldur rolli käsurealt ümber määrata.",
+      "complete": "Seadistamine on lõpetatud",
+      "finish": "Lõpeta administraatori seadistamine",
+      "goToApp": "Ava rakendus",
+      "pending": "Sellel instantsil pole veel administraatorit. Sinu sisselogitud konto saab seadistamise kohe lõpetada.",
+      "switchAccount": "Vaheta kontot",
+      "switchAccountAria": "Logi välja ja vaheta kontot"
+    },
+    "stepper": {
+      "label": "Instantsi seadistamine",
+      "progress": "Seadistamise edenemine"
+    },
+    "success": {
+      "adminPanel": "Ava halduspaneel",
+      "continue": "Mine oma projekti",
+      "description": "Seadistamine on lõpetatud. See instants on nüüd sinu päralt – ühenda järgmisena andmete teenusepakkuja ja lisa oma esimesed märksõnad.",
+      "emailDescription": "Teiste kasutajate sisselogimiskoodide saatmiseks on vaja toimivat e-posti teenusepakkujat – lisa see enne kutsete saatmist oma serveri seadistusse.",
+      "emailTitle": "Järgmiseks: seadista e-posti saatmine.",
+      "title": "Oled nüüd administraator"
+    },
+    "verify": {
+      "changeEmail": "Kasuta teist e-posti aadressi",
+      "description": "Saatsime 6-kohalise koodi aadressile <recipient>{email}</recipient>. Sisesta see aadressi kinnitamiseks.",
+      "resend": "Saada kood uuesti",
+      "submit": "Kinnita ja loo konto",
+      "submitting": "Administraatori konto loomine...",
+      "title": "Kontrolli oma postkasti"
+    },
+    "validation": {
+      "email": "Sisesta kehtiv e-posti aadress.",
+      "nameLong": "Nimi peab olema lühem kui 100 tähemärki.",
+      "nameRequired": "Sisesta oma nimi.",
+      "otp": "Sisesta 6-kohaline kood."
+    }
+  }
+}

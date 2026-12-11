@@ -1,6 +1,6 @@
 {
   "name": "bisibility",
-  "version": "0.51.0",
+  "version": "0.52.0",
   "private": true,
   "description": "Self-hostable open-source keyword rank tracker with keyword and backlink research, MCP, and bring-your-own providers.",
   "license": "AGPL-3.0-only",
@@ -198,7 +198,7 @@
     "cron-parser": "^5.6.2",
     "exceljs": "^4.4.0",
     "geist": "^1",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "next-intl": "4.14.4",
     "nodemailer": "^10.1.4",
     "parse5": "8.0.1",
@@ -269,13 +269,14 @@
         }
       }
     },
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.1",
     "fast-uri": "3.1.9",
     "ip-address": "10.7.4",
     "nanoid": "3.3.18",
     "sharp": "0.35.5",
     "mysql2": "3.24.4",
     "postcss": "^8.5.23",
+    "unzipper": "0.12.5",
     "uuid": "11.1.1",
     "valibot": "1.4.2",
     "better-auth": {

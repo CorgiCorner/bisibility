@@ -15,8 +15,7 @@ type SummaryCardsProps = {
 };
 
 const cardClass = "min-w-0 rounded-card border border-border bg-bg-elev px-4.5 py-4";
-const labelClass =
-  "font-sans tabular-nums text-[10px] font-medium uppercase tracking-[.08em] text-fg-muted";
+const labelClass = "font-sans text-[11px] font-medium text-fg-muted";
 
 function DeltaBadge({ value }: Readonly<{ value: number }>) {
   const t = useTranslations("projectBacklinks.workspace.summary");
@@ -58,7 +57,7 @@ function TotalMetric({
         <span className={labelClass}>{label}</span>
         <DeltaBadge value={delta} />
       </div>
-      <strong className="font-sans tabular-nums text-[26px] leading-none tracking-[-.01em]">
+      <strong className="font-sans text-[22px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-fg">
         {t("value", { value })}
       </strong>
       <Sparkline

@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-mail-preferenciák"
+    },
+    "page": {
+      "back": "Vissza a bisibility-be",
+      "docsLink": "Elakadtál? Olvasd el a dokumentációt",
+      "invalidDescription": "A linket nem sikerült ellenőrizni. Válaszolj az e-mailre, és frissítjük helyetted a beállítást.",
+      "invalidTitle": "Ez a leiratkozási link érvénytelen",
+      "kicker": "E-MAIL-PREFERENCIÁK",
+      "successDescription": "Nem küldünk további üdvözlő vagy egyéb marketing e-maileket. A fiók- és szolgáltatási üzeneteket ez nem érinti.",
+      "successTitle": "Le vagy iratkozva",
+      "validDescription": "Nem kapsz többé alapítói érdeklődő üzeneteket és más marketing-e-maileket. A fiók- és szolgáltatási üzenetek továbbra is megérkeznek.",
+      "validTitle": "Leállítod az alapítói érdeklődő üzeneteket?",
+      "notificationTitle": "Leállítod ezeket a projekt-e-maileket?",
+      "notificationDescription": "Ezután nem kapsz ilyen típusú e-mailt ehhez a projekthez. A többi e-mail-beállítás változatlan marad.",
+      "notificationSuccess": "Nem kapsz többé ilyen típusú e-mailt ehhez a projekthez."
+    },
+    "button": {
+      "error": "A beállítást nem sikerült frissíteni. Próbáld újra.",
+      "idle": "Leiratkozás",
+      "pending": "Frissítés..."
+    }
+  }
+}

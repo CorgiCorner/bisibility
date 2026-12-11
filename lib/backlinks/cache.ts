@@ -35,8 +35,13 @@ export function withBacklinksCache(input: {
   fresh?: boolean;
   key: string;
   load: () => Promise<BacklinksSnapshot>;
+  read?: () => Promise<BacklinksSnapshot | null>;
 }) {
-  return withProviderLookupCache({ ...input, ttlSeconds: backlinksCacheTtlSeconds() });
+  return withProviderLookupCache({
+    ...input,
+    persist: false,
+    ttlSeconds: backlinksCacheTtlSeconds(),
+  });
 }
 
 export async function invalidateBacklinksCache(input: Parameters<typeof backlinksCacheKey>[0]) {

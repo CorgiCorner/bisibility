@@ -103,7 +103,7 @@
       "download": "Download PNG",
       "heading": "MCP app icon",
       "imageAlt": "bisibility app icon",
-      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, number} bytes) · under 10 KB"
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# bytes}}) · under 10 KB"
     },
     "gettingStarted": {
       "addApp": {

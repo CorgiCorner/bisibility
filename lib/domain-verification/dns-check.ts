@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
-import { resolveTxt } from "node:dns/promises";
+import { resolveNs, resolveTxt } from "node:dns/promises";
+import { type DnsProvider, isCloudflareNameserver } from "./dns-provider";
 import type { CheckResult } from "./model";
 
 export async function checkDnsProof(
@@ -35,6 +36,28 @@ export async function checkDnsProof(
       return "missing";
     // Resolver errors can contain the query or token; persist only a fixed result.
     return "unavailable";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function detectDnsProvider(
+  domain: string,
+  resolve: (host: string) => Promise<string[]> = resolveNs,
+  timeoutMs = 2_000,
+): Promise<DnsProvider | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      resolve(domain).then((records): DnsProvider | null =>
+        records.some((host) => isCloudflareNameserver(host)) ? "cloudflare" : null,
+      ),
+      new Promise<null>((resolveTimeout) => {
+        timer = setTimeout(() => resolveTimeout(null), timeoutMs);
+      }),
+    ]);
+  } catch {
+    return null;
   } finally {
     clearTimeout(timer);
   }

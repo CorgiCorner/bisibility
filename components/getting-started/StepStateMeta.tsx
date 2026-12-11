@@ -5,16 +5,25 @@ import { useFormatter, useTranslations } from "next-intl";
 import { scheduledRunPresentation } from "./schedule-phrase";
 
 type StepStateMetaProps = {
+  hideRunCta?: boolean;
   id: string;
   now: Date;
   onCta: (cta: SetupCta) => void;
   state: SetupStepState;
 };
 
-export function StepStateMeta({ id, now, onCta, state }: Readonly<StepStateMetaProps>) {
+export function StepStateMeta({
+  hideRunCta = false,
+  id,
+  now,
+  onCta,
+  state,
+}: Readonly<StepStateMetaProps>) {
   const format = useFormatter();
   const t = useTranslations("projectGettingStarted");
   if (state.family === "waiting") {
+    const accelerate =
+      hideRunCta && state.accelerate?.id === "run_first_check" ? undefined : state.accelerate;
     const time = format.dateTime(state.when.nextRunAt, {
       hour: "2-digit",
       minute: "2-digit",
@@ -37,13 +46,11 @@ export function StepStateMeta({ id, now, onCta, state }: Readonly<StepStateMetaP
         id={id}
       >
         <Clock aria-hidden className="shrink-0" size={14} weight="regular" />
-        <span>{scheduled} - </span>
-        {state.accelerate ? (
+        <span>{accelerate ? `${scheduled} - ` : scheduled}</span>
+        {accelerate ? (
           <button
             className="shrink-0 rounded-control font-semibold text-accent-text underline decoration-border underline-offset-2 outline-none hover:decoration-accent-text focus-visible:ring-2 focus-visible:ring-border-control"
-            onClick={() => {
-              if (state.family === "waiting" && state.accelerate) onCta(state.accelerate);
-            }}
+            onClick={() => onCta(accelerate)}
             type="button"
           >
             {t("cta.run_first_check_now")}

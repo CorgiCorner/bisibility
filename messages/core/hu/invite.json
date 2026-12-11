@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Meghívás elfogadása",
+    "alreadyUsed": "Ez a meghívás már fel lett használva",
+    "alreadyUsedBody": "A meghívást már elfogadták, vagy újabb váltotta fel.",
+    "expires": "Lejárat",
+    "expired": "Ez a meghívás lejárt",
+    "expiredBody": "Egy projekt-adminisztrátortól kérhetsz új meghívást.",
+    "goToSignIn": "Ugrás a bejelentkezéshez",
+    "invalid": "A meghívás nem található",
+    "invalidBody": "Ellenőrizd a linket, vagy kérd a feladótól a meghívás újraküldését.",
+    "invitedEmail": "Meghívott e-mail-cím",
+    "join": "Csatlakozás: {project}",
+    "metadataDescription": "Egy bisibility-projektmeghívás elfogadása.",
+    "mismatchedAccount": "Jelenleg a(z) {current} fiókkal vagy bejelentkezve. A meghívás elfogadásához jelentkezz be a(z) {invited} fiókkal.",
+    "oneTimeCodeSent": "Küldtünk egy egyszer használatos kódot a(z) <address>{email}</address> címre.",
+    "role": "Szerep",
+    "roles": {
+      "admin": "Admin",
+      "member": "Szerkesztő",
+      "viewer": "Megtekintő"
+    },
+    "sendSignInCode": "Bejelentkezési kód küldése",
+    "signInCode": "Bejelentkezési kód",
+    "signOut": "Kijelentkezés",
+    "teamInvite": "Csapatmeghívás",
+    "validEmail": "Adj meg egy érvényes e-mail-címet.",
+    "verifyAndReturn": "Ellenőrzés és visszatérés a meghíváshoz",
+    "verifyCode": "Add meg a 6 számjegyű kódot.",
+    "verifyFailed": "Hiba történt. Próbáld újra.",
+    "capacityReached": "Ez a fiók nem adhat hozzá további csapattagot. Kérd a projekt tulajdonosát, hogy nézze át a csomagját."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Eksperimentelle moduler",
+    "description": "Aktivér et eksperimentelt modul for dette projekt. Deaktiverede moduler er ikke tilgængelige i navigationen.",
+    "module": {
+      "competitors": "Konkurrenter"
+    },
+    "saveError": "Eksperimentelle moduler kunne ikke gemmes."
+  }
+}

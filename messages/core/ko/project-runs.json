@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "실행",
+      "runsSections": "실행 섹션",
+      "schedules": "스케줄"
+    },
+    "filters": {
+      "active": "활성",
+      "all": "전체",
+      "allSources": "모든 소스",
+      "allStatuses": "모든 상태",
+      "finished": "완료됨",
+      "needsAttention": "확인 필요",
+      "rankChecks": "순위 조회",
+      "runSource": "실행 소스",
+      "runStatus": "실행 상태",
+      "searchConsole": "Search Console",
+      "source": "소스:",
+      "status": "상태:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "실행 기록을 확인하거나 다른 상태를 선택해 완료된 작업을 찾아보세요.",
+      "activeTitle": "진행 중인 실행 없음",
+      "clearFilters": "필터 지우기",
+      "filteredDescription": "필터를 변경하거나 지워서 다른 실행을 확인하세요.",
+      "filteredTitle": "일치하는 실행 없음",
+      "historyDescription": "순위 조회, Prompt Tracker 실행, Search Console 가져오기가 여기에 표시돼요.",
+      "historyTitle": "아직 실행이 없어요",
+      "loadError": "실행을 불러오지 못했어요",
+      "manageSchedules": "스케줄 관리",
+      "nextPage": "다음 페이지",
+      "openSearchConsole": "Search Console 열기",
+      "plannedDescription": "예약된 순위 조회는 시작 전에 여기에 표시돼요.",
+      "plannedSearchConsoleDescription": "Search Console 가져오기에는 스케줄이 없어요.",
+      "plannedSearchConsoleTitle": "예정된 Search Console 실행 없음",
+      "plannedTitle": "예정된 실행 없음",
+      "returnToFirstPage": "첫 페이지로 돌아가기",
+      "runCount": "{count, plural, other {실행 #건}}",
+      "runs": "실행",
+      "searchConsoleDescription": "Search Console 데이터를 가져오면 실행 기록이 여기에 남아요.",
+      "searchConsoleTitle": "아직 Search Console 실행이 없어요",
+      "staleDescription": "커서가 현재 필터와 맞지 않아요. 첫 페이지로 돌아가 계속하세요.",
+      "staleTitle": "이 '실행' 페이지는 오래됐어요",
+      "tryAgainDescription": "다시 시도하세요. 문제가 계속되면 첫 페이지로 돌아가세요.",
+      "upcomingRuns": "예정된 실행",
+      "viewHistory": "실행 기록 보기"
+    },
+    "table": {
+      "actions": "작업",
+      "actual": "실제",
+      "cost": "비용",
+      "finalizedDays": "확정된 날짜",
+      "notAvailable": "사용 불가",
+      "notStarted": "시작 안 됨",
+      "operation": "작업 내용",
+      "plannedUpdateFailed": "예정된 실행을 업데이트하지 못했어요. 다시 시도하세요.",
+      "progress": "진행률",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "프로젝트 실행",
+      "rankCheck": "순위 조회",
+      "rankCheckApi": "API 순위 조회",
+      "rankCheckManual": "수동 순위 조회",
+      "rankCheckRetry": "순위 조회 재시도",
+      "rankCheckScheduled": "예약된 순위 조회",
+      "scope": "범위",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console 가져오기",
+      "started": "시작",
+      "status": "상태",
+      "statusLegend": "상태 설명",
+      "submitted": "제출됨",
+      "targets": "대상",
+      "type": "유형",
+      "unit": "단위",
+      "updatingPlannedRun": "예정된 실행을 업데이트하는 중",
+      "keywordCount": "{count, plural, other {키워드 #개}}",
+      "reviewIssue": "이슈 검토",
+      "reviewUsage": "예산 및 사용량 검토",
+      "usageUnconfirmed": "사용량 확인 필요",
+      "connectProvider": "지원하는 프로바이더 연결",
+      "providerUnavailable": "프로바이더 사용 불가",
+      "workerUnavailable": "워커 사용 불가",
+      "marketPaused": "마켓 일시중지됨",
+      "noActiveKeywords": "활성 키워드 없음",
+      "reviewBlocker": "이 실행을 막고 있는 원인 확인",
+      "targetProgress": "대상 {completed, number} / {total, plural, other {#개}}",
+      "dayProgress": "확정된 날짜 {completed, number} / {total, plural, other {#일}}",
+      "aiTrackingRun": "Prompt Tracker 측정",
+      "sampleCount": "샘플: {count, number}",
+      "sampleProgress": "샘플 {completed, number} / {total, plural, other {#개}}",
+      "costUnknown": "비용 미확인",
+      "knownCost": "확인된 비용 {cost} + 미확인",
+      "actualCost": "비용 {cost}",
+      "planRequired": "차단됨: 요금제 필요",
+      "verifyProvider": "차단됨: 프로바이더 확인 필요",
+      "blockReason": "차단됨: {reason}"
+    },
+    "actions": {
+      "actionsFor": "{title} 작업",
+      "deleteRun": "실행 삭제",
+      "plannedUpdateFailed": "예정된 실행을 업데이트하지 못했어요. 다시 시도하세요.",
+      "runNow": "지금 실행",
+      "skipOnce": "한 번 건너뛰기",
+      "viewDetails": "자세히 보기"
+    },
+    "timeline": {
+      "all": "전체",
+      "active": "진행 중",
+      "upcoming": "시작 대기",
+      "history": "기록",
+      "sections": "실행 타임라인",
+      "activeHint": "먼저 시작한 순",
+      "upcomingHint": "빠른 순.",
+      "historyHint": "최근 완료한 순",
+      "noActiveKeywords": "활성 키워드 없음",
+      "when": "시점",
+      "finishedAt": "완료",
+      "plannedFor": "예정 시각",
+      "retryFrom": "재시도 가능 시각",
+      "readyFrom": "준비 완료 시각",
+      "parallelWorkers": "워커는 병렬로 실행될 수 있어요.",
+      "oldestFirst": "오래된 순",
+      "newestFirst": "최신 순",
+      "waiting": "시작 대기",
+      "waitingHint": "대기 중인 실행이에요. 날짜는 기록된 그대로 표시돼요.",
+      "due": "시작 시간 지남",
+      "dueHint": "기록된 시작 또는 재시도 시간이 지났지만 여전히 대기 중인 작업이에요.",
+      "later": "이후 예약됨",
+      "laterHint": "앞으로 예약된 시간을 기다리고 있어요.",
+      "pastFailuresHint": "문제로 끝난 지난 실행이에요. 현재 대기 중인 실행이 아니에요.",
+      "attention": "확인 필요",
+      "pastScheduled": "예정 시간 지남",
+      "pastScheduledDays": "시작 안 됨 · {count, plural, other {예정 시간보다 #일 지연됨}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "예정됨",
+        "description": "AI 측정이 시작을 기다리고 있어요."
+      },
+      "running": {
+        "label": "실행 중",
+        "description": "AI 측정 샘플을 처리하고 있어요."
+      },
+      "completed": {
+        "label": "완료",
+        "description": "AI 측정이 끝났어요."
+      },
+      "partial": {
+        "label": "부분 완료",
+        "description": "AI 측정의 일부만 성공적으로 완료됐어요."
+      },
+      "blocked": {
+        "label": "차단됨",
+        "description": "AI 측정을 진행할 수 없었어요."
+      },
+      "failed": {
+        "label": "실패",
+        "description": "AI 측정에 실패했어요."
+      },
+      "cancelled": {
+        "label": "취소됨",
+        "description": "AI 측정이 취소됐어요."
+      },
+      "skipped": {
+        "label": "건너뜀",
+        "description": "AI 측정을 건너뛰었어요. 사유를 확인하세요."
+      },
+      "cost_limit_exceeded": {
+        "label": "비용 한도 초과",
+        "description": "비용 한도를 초과해 AI 측정을 건너뛰었어요."
+      },
+      "status_unavailable": {
+        "label": "상태 확인 불가",
+        "description": "AI 측정 상태를 확인할 수 없었어요."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker 결과",
+      "back": "실행으로 돌아가기",
+      "next": "다음 샘플",
+      "empty": "이 실행에 보관된 샘플이 없어요.",
+      "answer": "보관된 답변",
+      "citations": "인용된 페이지",
+      "observed": "수집 시각",
+      "model": "모델",
+      "measurement": "측정",
+      "measurements": {
+        "answer_present": "답변 있음",
+        "aio_not_present": "AI Overview 없음",
+        "partial": "부분 결과",
+        "unavailable": "사용 불가",
+        "failed": "실패",
+        "unknown": "알 수 없음"
+      }
+    },
+    "summary": {
+      "title": "조회 요약",
+      "withdrawn": "이 요약은 철회되었어요.",
+      "down": "하락",
+      "up": "상승",
+      "failed": "실패",
+      "under_review": "검토 중",
+      "quiet": "변동 없음 / 신규",
+      "unavailable": "조회 불가",
+      "openRuns": "실행 페이지에서 열기",
+      "thresholds": "상위 {topN}위, {positionMove}계단 이상 변동",
+      "version": "요약 버전 {version}",
+      "keyword": "키워드",
+      "market": "마켓",
+      "positions": "이전 → 현재",
+      "incident": "{count, plural, other {연결된 인시던트 #건}}",
+      "run": "실행 {run}",
+      "classification": "조회 시점 분류: {classification}",
+      "noResult": "결과 없음"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
+import { useFirstCheckOffer } from "@/components/onboarding/first-check-offer-context";
 import {
   buildOnboardingStepHref,
   type OnboardingFlowState,
@@ -46,6 +47,7 @@ type StepCreateProjectProps = {
   deriveWebsiteAction?: (input: OnboardingWebsiteInput) => Promise<WebsiteProjectIdentity>;
   flowState?: OnboardingFlowState;
   initialProject?: CreatedProject | null;
+  showFreeCheckHint?: boolean;
   onComplete?: (
     values: CreateProjectFormValues,
     project: CreatedProject,
@@ -72,8 +74,11 @@ export function StepCreateProject({
   flowState,
   initialProject,
   onComplete,
+  showFreeCheckHint,
 }: Readonly<StepCreateProjectProps>) {
   const sharedErrors = useSharedErrorMessages();
+  const freeOffer = useFirstCheckOffer();
+  const displayFreeCheckHint = showFreeCheckHint ?? freeOffer.active;
   const t = useTranslations("onboarding.website");
   const router = useRouter();
   const [measuredProject, setMeasuredProject] = useState(
@@ -276,6 +281,14 @@ export function StepCreateProject({
                 ? t("projectName", { name: identity.name })
                 : t("projectNameFallback")}
           </p>
+          {displayFreeCheckHint ? (
+            <p
+              className="m-0 rounded-card border border-border bg-bg-subtle px-3 py-2 text-xs leading-relaxed text-fg-muted"
+              data-testid="step1-free-check-hint"
+            >
+              {t("freeCheckHint")}
+            </p>
+          ) : null}
         </div>
       )}
 

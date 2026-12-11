@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Bron",
+    "projects": "projecten",
+    "scheduledKeywords": "geplande zoekwoorden",
+    "scheduleFrequencies": "planningsfrequentie",
+    "trackedPrompts": "bijgehouden prompts",
+    "promptSchedules": "planningsfrequentie voor prompts",
+    "competitorsPerProject": "concurrenten per project",
+    "alertRulesAndWebhooks": "alertregels en webhooks",
+    "usage": "{used} gebruikt van {limit}. Aangevraagd: {requested}.",
+    "crawlPagesPerCrawl": "pagina’s per crawl",
+    "concurrentCrawls": "gelijktijdige crawls",
+    "teamMembers": "teamleden"
+  }
+}

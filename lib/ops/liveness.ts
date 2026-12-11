@@ -13,13 +13,17 @@ import { getRedisClient } from "@/lib/redis/redis";
 import { type ResolvedSchedulerDriver, schedulerDriver } from "@/lib/scheduler/driver";
 import { temporalDeploymentConfig } from "@/lib/temporal/deployment-config";
 import { cache } from "react";
+import {
+  resolveBeforeDeadline,
+  WORKER_LIVENESS_CONNECT_TIMEOUT_MS,
+  workerLivenessTimeoutMs,
+} from "./liveness-deadline";
 import type { WorkerTemporalIdentity } from "./worker-temporal-identity";
 
 export const WORKER_LAST_SEEN_KEY = "ops:worker:lastSeen";
 export const WORKER_LIVENESS_REFRESH_MS = 5 * 60 * 1000;
 // Keep the stale threshold derived so it scales with the worker refresh interval.
 export const WORKER_STALE_AFTER_MS = 3 * WORKER_LIVENESS_REFRESH_MS;
-const DEFAULT_WORKER_LIVENESS_TIMEOUT_MS = 200;
 
 const perRequestCache: typeof cache = typeof cache === "function" ? cache : (fn) => fn;
 
@@ -97,50 +101,21 @@ function unknownLiveness(heartbeatState: WorkerHeartbeatState = "unreadable"): W
   };
 }
 
-function workerLivenessTimeoutMs() {
-  const name = "WORKER_LIVENESS_TIMEOUT_MS";
-  const trimmed = process.env.WORKER_LIVENESS_TIMEOUT_MS?.trim();
-  if (!trimmed) return DEFAULT_WORKER_LIVENESS_TIMEOUT_MS;
-  if (!/^\d+$/.test(trimmed)) throw new Error(`${name} must be an integer`);
-
-  const parsed = Number(trimmed);
-  const range = { min: 1, max: 60_000 };
-  if (!Number.isSafeInteger(parsed) || parsed < range.min || parsed > range.max) {
-    throw new Error(`${name} must be between ${range.min} and ${range.max}`);
-  }
-  return parsed;
-}
-
-async function resolveBeforeDeadline<T>(
-  operation: Promise<T>,
-  timeoutMs: number,
-): Promise<T | undefined> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    return await Promise.race([
-      operation,
-      new Promise<undefined>((resolve) => {
-        timer = setTimeout(() => resolve(undefined), timeoutMs);
-      }),
-    ]);
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
-}
-
 type LivenessRead = { kind: "record"; raw: string } | { kind: "absent" } | { kind: "unreadable" };
 
-async function readWorkerLivenessRecord(): Promise<LivenessRead> {
-  const redis = await getRedisClient();
-  // No client is a failure to ask, not an observed absence.
+async function readWorkerLivenessRecord(timeoutMs: number): Promise<LivenessRead> {
+  const redis = await resolveBeforeDeadline(
+    getRedisClient(),
+    Math.max(timeoutMs, WORKER_LIVENESS_CONNECT_TIMEOUT_MS),
+  );
+  // No client, or none in time, is a failure to ask, not an observed absence.
   if (!redis) return { kind: "unreadable" };
-  const raw = await redis.get(WORKER_LAST_SEEN_KEY);
+  const raw = await resolveBeforeDeadline(redis.get(WORKER_LAST_SEEN_KEY), timeoutMs);
+  if (raw === undefined) return { kind: "unreadable" };
   return raw ? { kind: "record", raw } : { kind: "absent" };
 }
 
-const getRequestWorkerLivenessRecord = perRequestCache((timeoutMs: number) =>
-  resolveBeforeDeadline(readWorkerLivenessRecord(), timeoutMs),
-);
+const getRequestWorkerLivenessRecord = perRequestCache(readWorkerLivenessRecord);
 
 function migrationComparison(value: unknown): MigrationComparison {
   return value === "ok" || value === "worker-ahead" || value === "worker-behind"
@@ -257,11 +232,9 @@ export async function getWorkerLiveness(now = new Date()): Promise<WorkerLivenes
 export async function getWorkerLivenessDetails(now = new Date()): Promise<WorkerLiveness> {
   const timeoutMs = workerLivenessTimeoutMs();
   try {
-    // A deadline that wins yields undefined: we did not learn anything, which is not the same
-    // as learning the worker is gone.
-    const read = (await getRequestWorkerLivenessRecord(timeoutMs)) ?? {
-      kind: "unreadable" as const,
-    };
+    // A lost deadline is "unreadable": we did not learn anything, which is not the same as
+    // learning the worker is gone.
+    const read = await getRequestWorkerLivenessRecord(timeoutMs);
     if (read.kind !== "record") return unknownLiveness(read.kind);
     const record = parseLivenessRecord(read.raw);
     if (!record) return { ...unknownLiveness(), heartbeatState: "invalid" };

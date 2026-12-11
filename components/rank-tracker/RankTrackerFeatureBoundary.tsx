@@ -12,6 +12,7 @@ export async function RankTrackerFeatureBoundary({
   const runtime = await resolveRegionalDocumentLocale();
   const messages = await loadCoreMessages(runtime.locale, [
     "shared",
+    "shell",
     "projectMarkets",
     "projectRankTracker",
     "projectRuns",

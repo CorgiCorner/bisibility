@@ -34,8 +34,8 @@ export async function getPromptResearchPage(projectId: string, keyword?: string)
   const { locale } = await resolveRegionalDocumentLocale();
   const durationT = createTranslator({
     locale,
-    messages: await loadCoreMessages(locale, ["projectSettingsGeneral"]),
-    namespace: "projectSettingsGeneral.dataCache",
+    messages: await loadCoreMessages(locale, ["projectSettingsAdvanced"]),
+    namespace: "projectSettingsAdvanced.dataCache",
   });
   const canWrite = canWriteAiTracking(getProjectRole(actor, project.id), project.writeMode);
   let hasSource = true;

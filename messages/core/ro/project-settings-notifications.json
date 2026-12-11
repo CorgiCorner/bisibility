@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Canale",
+      "description": "Unde ajunge o alertă odată declanșată. Condițiile de alertă se configurează în ecranul „Alerte”.",
+      "eventsAndChannels": "Evenimente și canale",
+      "event": "Eveniment",
+      "inApp": "În aplicație",
+      "email": "Email",
+      "alertFired": "Alertă declanșată",
+      "checkComplete": "Notificări de verificare",
+      "importFinished": "Import finalizat",
+      "invite": "Invitație",
+      "weeklyReport": "Raport săptămânal",
+      "unavailable": "{label} nu este disponibil",
+      "unavailableHelp": "O liniuță înseamnă că acel canal nu există pentru evenimentul respectiv - raportul săptămânal este un e-mail și se trimite o singură dată pe săptămână. E-mailurile de invitație sunt tranzacționale și se trimit invitatului; aceste preferințe nu le controlează.",
+      "saveError": "Starea salvării nu a putut fi confirmată. Se afișează preferințele salvate.",
+      "providerIncident": "Incidente furnizori"
+    },
+    "delivery": {
+      "title": "Adresă de livrare",
+      "description": "Adresa care primește emailurile de notificare.",
+      "manageEmail": "Gestionează emailul",
+      "deliveredTo": "Notificările sunt trimise la <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notificări de verificare",
+      "modes": {
+        "all": "Toate",
+        "important": "Importante",
+        "none": "Niciuna"
+      },
+      "descriptions": {
+        "all": "Rezumate manuale și toate ferestrele de verificări programate.",
+        "important": "Rezumate manuale, modificări semnificative și erori.",
+        "none": "Fără rezumate de verificări. Incidentele furnizorilor au un comutator separat."
+      },
+      "checkNotificationTopN": "Intrare sau ieșire din Top-N",
+      "checkNotificationPositionMove": "Schimbare minimă de poziție",
+      "thresholdError": "Introdu un număr întreg de la 1 la 100.",
+      "significantChange": "Modificare semnificativă",
+      "positions": "poziții",
+      "optionDescriptions": {
+        "all": "Toate rezumatele de verificări",
+        "important": "Modificări semnificative și erori",
+        "none": "Rezumate de verificări dezactivate"
+      }
+    }
+  }
+}

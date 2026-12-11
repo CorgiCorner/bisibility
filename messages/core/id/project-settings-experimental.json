@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Modul eksperimental",
+    "description": "Aktifkan modul eksperimental untuk proyek ini. Modul yang dinonaktifkan tidak tersedia di navigasi.",
+    "module": {
+      "competitors": "Kompetitor"
+    },
+    "saveError": "Modul eksperimental tidak dapat disimpan."
+  }
+}

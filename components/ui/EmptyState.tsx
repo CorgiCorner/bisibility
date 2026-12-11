@@ -78,16 +78,25 @@ export function EmptyState({
         <div className={cn("m-0 mt-[7px]", copyClasses)}>{description}</div>
       ) : null}
       {hasBullets ? (
-        <div className={cn("m-0", description != null ? "mt-1.5" : "mt-2.5", copyClasses)}>
-          <ul className="m-0 mx-auto grid w-fit list-none gap-1.5 p-0 text-left">
+        <div
+          className={cn(
+            "m-0 w-full",
+            compact ? "max-w-[420px]" : "max-w-[580px]",
+            description != null ? "mt-4" : "mt-3",
+          )}
+        >
+          <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
             {bullets.map((bullet) => (
-              <li className="flex items-start gap-2.5" key={bullet}>
+              <li
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-subtle px-3 py-1 text-[12px] leading-4 text-fg-muted"
+                key={bullet}
+              >
                 <Check
                   aria-hidden
                   className="shrink-0 self-center [color:color-mix(in_srgb,var(--fg-muted)_60%,transparent)]"
                   data-empty-state-bullet="true"
                   data-empty-state-bullet-kind="check"
-                  size={14}
+                  size={12}
                   weight="regular"
                 />
                 <span>{bullet}</span>

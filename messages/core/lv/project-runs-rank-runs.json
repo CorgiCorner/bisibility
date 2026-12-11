@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Visas izpildes",
+      "alphabeticalByKeyword": "Alfabētiski pēc atslēgvārda.",
+      "alphabetical": "Alfabētiski",
+      "allTargets": "Visi",
+      "api": "API",
+      "archived": "Arhivēts",
+      "cancel": "Atcelt",
+      "cancelling": "Atceļ",
+      "cancelRun": "Atcelt izpildi",
+      "copyParentRunId": "Kopēt sākotnējās izpildes ID",
+      "copyRunId": "Kopēt izpildes ID {id}",
+      "cost": "Izmaksas",
+      "duration": "Ilgums",
+      "emptyDescription": "Izpildes šeit parādīsies, tiklīdz kāda tiks uzsākta - manuāli, pēc grafika vai izmantojot API.",
+      "emptyTitle": "Vēl nav izpilžu",
+      "firstCheck": "Pirmā pārbaude {relative}",
+      "firstCheckIn": "Pirmā pārbaude pēc",
+      "filterTargets": "Filtrēt mērķus",
+      "from": "no",
+      "history": "Vēsture",
+      "inProgress": "Notiek",
+      "keepRun": "Paturēt izpildi",
+      "keyword": "Atslēgvārds",
+      "launchedBy": "Uzsāka",
+      "loadMore": "Ielādēt vēl",
+      "loadTwentyMore": "Ielādēt vēl 20",
+      "loadingTargets": "Neizdevās ielādēt papildu mērķus. Mēģiniet vēlreiz.",
+      "manualRun": "Manuāla izpilde",
+      "manageSchedules": "Pārvaldīt grafikus",
+      "newRunsWhileReading": "{count, plural, one {# izpilde sākās, kamēr lasījāt} zero {# izpildes sākās, kamēr lasījāt} other {# izpildes sākās, kamēr lasījāt}}",
+      "newestFirst": "Jaunākās vispirms",
+      "newestFirstActive": "Jaunākās vispirms, kamēr šī izpilde ir aktīva.",
+      "nextCheck": "Nākamā pārbaude {relative}",
+      "nextSevenDays": "Nākamās 7 dienas · tuvākās vispirms",
+      "noScheduledRuns": "Nākamajās 7 dienās nav ieplānotu izpilžu.",
+      "notStarted": "Nav sākta",
+      "nothingBilled": "maksa netika iekasēta",
+      "nothingSent": "Nekas netika nosūtīts.",
+      "planned": "Plānota",
+      "plannedRun": "Plānota izpilde",
+      "plannedRunCount": "{count, plural, one {# plānota izpilde} zero {# plānotu izpilžu} other {# plānotas izpildes}}",
+      "progress": "Progress",
+      "progressAria": "Izpildes progress: {progress}",
+      "provider": "Pakalpojumu sniedzējs",
+      "aTeamMember": "komandas loceklis",
+      "durationMinutes": "{count, plural, one {# min} zero {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} zero {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}} · {targets, plural, one {# mērķis} zero {# mērķu} other {# mērķi}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}} / {targets, plural, one {# mērķis} zero {# mērķu} other {# mērķi}}",
+      "relative": {
+        "days": "pēc {count, number} d",
+        "dueNow": "tagad",
+        "hours": "pēc {count, number} h",
+        "minutes": "pēc {count, number} min",
+        "notScheduled": "Nav plānota",
+        "shortDays": "{count, number} d",
+        "shortHours": "{count, number} h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Visi izsekotie atslēgvārdi",
+        "filter": "Filtrētie atslēgvārdi",
+        "legacy_schedule": "Ieplānotie atslēgvārdi",
+        "rerun": "Atkārtotās izpildes atlase",
+        "retry_failed": "Neveiksmīgie mērķi",
+        "scheduled_due": "Izpildei gatavie grafika vienumi",
+        "selected": "Atlasītie atslēgvārdi",
+        "single": "Viens atslēgvārds"
+      },
+      "remaining": "Atlicis",
+      "retry": "Atkārtot",
+      "retryDeferred": "Atkārtot {count, number} {count, plural, one {atlikto mērķi} zero {atliktos mērķus} other {atliktos mērķus}}",
+      "retryFailed": "Atkārtot {count, number} {count, plural, one {neveiksmīgo mērķi} zero {neveiksmīgos mērķus} other {neveiksmīgos mērķus}}",
+      "retryRun": "Atkārtot izpildi",
+      "retryNow": "Atkārtot tūlīt",
+      "run": "Izpilde",
+      "runCount": "{count, plural, one {# izpilde} zero {# izpilžu} other {# izpildes}}",
+      "runCounters": "Izpildes skaitītāji",
+      "runInProgress": "Izpilde notiek",
+      "runNotices": "Izpildes paziņojumi",
+      "runOptions": "Izpildes opcijas",
+      "runScope": "Izpildes tvērums",
+      "runTargetFilters": "Filtrēt mērķus",
+      "runTargets": "Šīs izpildes mērķi",
+      "runs": "Izpildes",
+      "runsCouldNotLoad": "Neizdevās ielādēt izpildes. Mēģiniet vēlreiz.",
+      "runsRefreshFailed": "Neizdevās atsvaidzināt pabeigtās izpildes. Mēģiniet vēlreiz.",
+      "scheduled": "Ieplānota",
+      "scheduleActor": "Grafiks",
+      "scheduledRun": "Ieplānota izpilde",
+      "selection": "Izvēle",
+      "show": "Rādīt",
+      "showingMore": "Rādīti: {count, number} - pieejami vēl",
+      "skipOnce": "Izlaist vienu reizi",
+      "skipped": "Izlaists",
+      "startRun": "Izpildīt tagad",
+      "started": "Sākta",
+      "status": "Statuss",
+      "target": "{count, plural, one {# mērķis} zero {# mērķu} other {# mērķi}}",
+      "targets": "{count, plural, one {# mērķis} zero {# mērķu} other {# mērķi}}",
+      "targetsInRun": "Šīs izpildes mērķi",
+      "unavailable": "-",
+      "unknownDate": "nezināms datums",
+      "updateFailed": "Neizdevās atjaunināt izpildi. Mēģiniet vēlreiz.",
+      "you": "Jūs",
+      "actions": {
+        "editBudget": "Rediģēt budžetu",
+        "connectionSettings": "Savienojuma iestatījumi",
+        "workerStatus": "Fona procesa statuss",
+        "reviewUsage": "Pārskatīt lietojumu"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Pakalpojumu sniedzēja izmaksas šajā mēnesī (UTC): {spent}. Projekta mēneša budžeta limits: {cap}. } other {}}Pārskatiet lietojumu, lai redzētu pašreizējos limitus un neapstiprināto uzskaiti.",
+        "budgetReached": "Budžets sasniegts",
+        "guidance": "Bloķētās izpildes norādījumi",
+        "keywordArchived": "Atslēgvārds arhivēts",
+        "keywordArchivedDescription": "Šis atslēgvārds tika arhivēts pirms pārbaudes sākuma, tāpēc pārbaude tika apturēta, neradot izmaksas.",
+        "locationLanguageUnavailable": "Valodas un atrašanās vietas pāris ārpus kataloga",
+        "marketInactive": "Tirgus nav aktīvs",
+        "marketInactiveDescription": "Šī atslēgvārda tirgus ir apturēts, tāpēc pārbaude tika apturēta, neradot izmaksas.",
+        "noProvider": "Nav funkcionējoša pakalpojumu sniedzēja",
+        "noProviderDescription": "Lai sāktu šo izpildi, pārskatiet atlasīto datu avotu sadaļā „Pakalpojumu sniedzēji“.",
+        "providerUnavailable": "Pakalpojumu sniedzējs nav pieejams",
+        "providerUnavailableDescription": "Pakalpojumu sniedzējs pašlaik nav sasniedzams. Izpilde sāksies pati, kad savienojums tiks atjaunots.",
+        "targetPaused": "Apturēts mērķis - pārbaudes atsāksies, kad atkal aktivizēsiet mērķi",
+        "waiting": "Gaida sākumu",
+        "waitingDescription": "Pārskatiet, kas kavē šīs izpildes sākšanu.",
+        "workerCloudDescription": "Fona process pašlaik nav sasniedzams. Izpilde sāksies pati, kad savienojums tiks atjaunots.",
+        "workerSelfHostDescription": "Fona process nedarbojas. Restartējiet to, un izpilde sāksies pati.",
+        "workerWaiting": "Gaida fona procesu",
+        "reviewUsage": "Pārskatīt budžetu un lietojumu",
+        "reviewUsageDescription": "Šī izpilde ir bloķēta. Pirms jauna mēģinājuma pārskatiet lietojumu un neatrisināto uzskaiti. Mēneša atiestatīšana var neatrisināt problēmu.",
+        "usageUnconfirmed": "Lietojums jāapstiprina",
+        "usageUnconfirmedDescription": "Iepriekšējais lietojums nav apstiprināts. Pirms jauna mēģinājuma pārskatiet lietojumu.",
+        "planRequired": "Bloķēta: nepieciešams plāns",
+        "verifyProvider": "Bloķēta: verificējiet pakalpojumu sniedzēju",
+        "reason": "Bloķēta: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Atcelšana ietekmē tikai šo izpildi. Tā nemaina grafiku un nedzēš jau iegūtos rezultātus.",
+        "completedKept": "Pabeigtie mērķi un to rezultāti tiek saglabāti.",
+        "outcome": "Atcelšanas rezultāts",
+        "providerFinishes": "Mērķi, kas jau atrodas pie pakalpojumu sniedzēja, tiks pabeigti un par tiem tiks iekasēta maksa.",
+        "stateLine": "{count, plural, one {# mērķis, iespējams, vēl atrodas pie pakalpojumu sniedzēja.} zero {# mērķu, iespējams, vēl atrodas pie pakalpojumu sniedzēja.} other {# mērķi, iespējams, vēl atrodas pie pakalpojumu sniedzēja.}}",
+        "title": "Atcelt šo izpildi?",
+        "unsentStop": "Mērķi, kas vēl nav nosūtīti, tiek apturēti nekavējoties."
+      },
+      "counters": {
+        "cancelledNote": "apturēti pirms nosūtīšanas",
+        "completedNote": "pārbaudes pabeigtas",
+        "deferredNote": "atkārtošana nākamajā izpildē",
+        "failedNote": "pozīcija nav ierakstīta",
+        "notTerminal": "gaida vai notiek",
+        "skippedBeforeStart": "{count, plural, one {# izlaists pirms sākuma} zero {# izlaisti pirms sākuma} other {# izlaisti pirms sākuma}}",
+        "showReviewTargets": "{count, plural, zero {Rādīt # mērķus, kas jāpārskata} one {Rādīt # mērķi, kas jāpārskata} other {Rādīt # mērķus, kas jāpārskata}}",
+        "unconfirmedTargets": "{count, plural, zero {# neapstiprinātu mērķu} one {# neapstiprināts mērķis} other {# neapstiprināti mērķi}}",
+        "checkedRanked": "Pārbaudīti: {checked, number}, pozīcijās: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Budžets bija sasniegts, pirms šīs pārbaudes cena tika aprēķināta.",
+          "label": "Budžets sasniegts"
+        },
+        "budget_missing": {
+          "detail": "Šim projektam nav konfigurēts mēneša budžets.",
+          "label": "Trūkst budžeta"
+        },
+        "credentials_unavailable": {
+          "detail": "Šīs pārbaudes pakalpojumu sniedzēja piekļuves dati nav pieejami.",
+          "label": "Piekļuves dati nav pieejami"
+        },
+        "credits_exhausted": {
+          "detail": "Konta atlikums bija izsmelts, pirms šī pārbaude tika veikta.",
+          "label": "Kredīti izsmelti"
+        },
+        "dispatcher_disabled": {
+          "detail": "Šajā instalācijā pozīciju pārbaudes dispečers ir izslēgts.",
+          "label": "Dispečers izslēgts"
+        },
+        "keyword_archived": {
+          "detail": "Atslēgvārds tika arhivēts, pirms šī pārbaude varēja sākties.",
+          "label": "Atslēgvārds arhivēts"
+        },
+        "market_inactive": {
+          "detail": "Šī atslēgvārda tirgus vairs nav aktīvs.",
+          "label": "Tirgus nav aktīvs"
+        },
+        "migration_hold": {
+          "detail": "Pārbaudes ir apturētas, kamēr šim projektam ir spēkā migrācijas aizture.",
+          "label": "Migrācijas aizture"
+        },
+        "no_provider": {
+          "detail": "Šai pārbaudei nebija pieejams neviens pakalpojumu sniedzējs.",
+          "label": "Nav pakalpojumu sniedzēja"
+        },
+        "openIntegrations": "Atvērt pakalpojumu sniedzējus",
+        "primary_provider_not_dataforseo": {
+          "detail": "Plānotās rindas pārbaudes tiek veiktas tikai tad, ja DataForSEO ir primārais pakalpojumu sniedzējs.",
+          "label": "Rindas pārbaudēm nepieciešams DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Šis projekts nav piemērots plānotajām pozīciju pārbaudēm.",
+          "label": "Projekts nevar veikt pārbaudes"
+        },
+        "provider_account_blocked": {
+          "detail": "Šī pārbaude netika nosūtīta, jo pakalpojumu sniedzēja kontam nepieciešama uzmanība.",
+          "label": "Pakalpojumu sniedzēja kontam nepieciešama uzmanība"
+        },
+        "project_read_only": {
+          "detail": "Šis projekts ir tikai lasīšanas režīmā, tāpēc pārbaude tika atlikta.",
+          "label": "Projekts ir tikai lasīšanas režīmā"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Šajā instalācijā plānotās DataForSEO pārbaudes ir izslēgtas.",
+          "label": "Plānotās pārbaudes izslēgtas"
+        },
+        "queued_submission_disabled": {
+          "detail": "Rindas pozīciju pārbaužu nosūtīšana ir izslēgta pašreizējā plānotāja režīmā.",
+          "label": "Nosūtīšana izslēgta"
+        },
+        "quote_unavailable": {
+          "detail": "Pakalpojumu sniedzēja cena nebija pieejama. Šo mērķi mēģinās pārbaudīt vēlreiz nākamajā izpildē.",
+          "label": "Cena nav pieejama"
+        },
+        "rate_limited": {
+          "detail": "Pakalpojumu sniedzēja pieprasījumu limita dēļ pārbaude atlikta līdz nākamajai izpildei.",
+          "label": "Ātruma ierobežojums"
+        },
+        "reviewBudget": "Pārskatīt budžetu",
+        "schedule_ineligible": {
+          "detail": "Šī atslēgvārda grafiks vairs neļauj automātisku pārbaudi.",
+          "label": "Grafiks nav automātisks"
+        },
+        "unknown": {
+          "detail": "Šī pārbaude tika atlikta un tiks atkārtota nākamajā izpildē.",
+          "label": "Atlikta"
+        },
+        "usage_unconfirmed": {
+          "detail": "Pakalpojumu sniedzēja lietojums nav pilnībā apstiprināts, tāpēc šī pārbaude tika atlikta.",
+          "label": "Lietojums nav apstiprināts"
+        }
+      },
+      "facts": {
+        "actual": "faktiskais",
+        "blockedSince": "Bloķēts kopš",
+        "chosenAtLaunch": "izvēlēts starta laikā",
+        "cost": "Izmaksas",
+        "deferredBeforeProvider": "atlikta, pirms tika izvēlēts pakalpojumu sniedzējs",
+        "elapsed": "Pagājis laiks",
+        "estimated": "Novērtētās izmaksas",
+        "estimate": "novērtējums",
+        "estimateWithCost": "novērtējums {cost}",
+        "finished": "Pabeigts {time}",
+        "firstCheck": "Pirmā pārbaude pēc",
+        "noRateYet": "vēl nav likmes",
+        "notChosen": "nav izvēlēts",
+        "notChosenYet": "vēl nav izvēlēts",
+        "notFinished": "Nav pabeigts",
+        "nothingBilled": "maksa nav iekasēta",
+        "scheduledOccurrence": "plānotā reize",
+        "selection": "Atlase",
+        "setWhenPlanned": "iestatīts plānošanas laikā",
+        "spreadAcrossDay": "izkliedēts visas dienas garumā",
+        "spreadAcrossInterval": "izkliedēts intervāla garumā",
+        "spent": "Iztērēts līdz šim",
+        "started": "Sākts {time}",
+        "startsAtScheduledTime": "sākas plānotajā laikā",
+        "startsIn": "Sāksies pēc",
+        "startsWithinMinutes": "sākas {count, number} min laikā pēc plānotā brīža",
+        "waitingToStart": "Gaida sākumu",
+        "waitingForWorker": "Gaida fona procesu",
+        "executedBy": "Izpildes pakalpojumu sniedzējs"
+      },
+      "filters": {
+        "all": "Visi",
+        "targets": "{count, plural, zero {# mērķu} one {# mērķis} other {# mērķi}}"
+      },
+      "notices": {
+        "budgetReached": "Mērķi ir apturēti, jo tika sasniegts budžets.",
+        "checksRunning": "Pozīciju mērķi tiek izpildīti.",
+        "dismiss": "Aizvērt",
+        "dismissAria": "Aizvērt šo paziņojumu",
+        "editBudget": "Rediģēt budžetu",
+        "failedTargets": "{count, plural, zero {Pēdējo 24 stundu laikā neizdevās pārbaudīt # mērķu.} one {Pēdējo 24 stundu laikā neizdevās pārbaudīt # mērķi.} other {Pēdējo 24 stundu laikā neizdevās pārbaudīt # mērķus.}}",
+        "keywordDetail": "Pozīciju dati parādīsies, kad pašreiz izpildāmie mērķi būs pabeigti.",
+        "resume": "Rediģējiet budžetu, lai atsāktu mērķu pārbaudes.",
+        "retry": "Atkārtot",
+        "retryAria": "Atkārtot neveiksmīgos mērķus",
+        "viewRuns": "Skatīt izpildes"
+      },
+      "plannedSection": {
+        "budgetReached": "Mērķi ir apturēti, jo tika sasniegts budžets.",
+        "editBudget": "Rediģēt budžetu",
+        "runNow": "Izpildīt tagad",
+        "running": "Notiek izpilde",
+        "scheduled": "Plānots"
+      },
+      "summary": {
+        "matched": "Uzsākti: {started, number} no {total, number} atlasītajiem mērķiem",
+        "processed": "Apstrādāti: {processed, number} no {total, number} mērķiem",
+        "selected": "{count, plural, zero {atlasīts # mērķu} one {atlasīts # mērķis} other {atlasīti # mērķi}}",
+        "skippedBy": "Izlaida {name} {date}",
+        "skippedExplanation": "Izlaistie mērķi nekad nesasniedz pakalpojumu sniedzēju un neko nemaksā.",
+        "resultNotConfirmed": "Rezultāts nav apstiprināts",
+        "viewCheckLog": "Skatīt pārbaudes žurnālu",
+        "unconfirmedPosition": "Ietekmētajām pārbaudēm netika saglabāta neviena apstiprināta pozīcija. Lai meklētu jaunu pozīciju, būtu nepieciešama atsevišķa pārbaude.",
+        "unconfirmedResults": "{count, plural, zero {Neizdevās apstiprināt pakalpojumu sniedzēja rezultātus vairākām pārbaudēm. Šīs pārbaudes netika atkārtotas, lai izvairītos no dubulta lietojuma.} one {Neizdevās apstiprināt pakalpojumu sniedzēja rezultātu # pārbaudei. Lai izvairītos no dubulta lietojuma, atkārtota izpilde netika veikta.} other {Neizdevās apstiprināt pakalpojumu sniedzēja rezultātus vairākām pārbaudēm. Šīs pārbaudes netika atkārtotas, lai izvairītos no dubulta lietojuma.}}"
+      },
+      "table": {
+        "actual": "faktiskais",
+        "archived": "Arhivēts",
+        "cost": "Izmaksas",
+        "device": "Ierīce",
+        "keyword": "Atslēgvārds",
+        "market": "Tirgus",
+        "next": "Nākamais",
+        "perRun": "par izpildi",
+        "position": "Pozīcija",
+        "progress": "Progress",
+        "progressValue": "{processed, number} / {total, number} mērķi",
+        "run": "Izpilde",
+        "scheduledBy": "Izlaida {name} · nekad nav nosūtīts",
+        "selection": "Atlase",
+        "started": "Sākts",
+        "status": "Statuss"
+      },
+      "targetPresentation": {
+        "note": "Piezīme",
+        "providerAuth": "Pakalpojumu sniedzēja piekļuves dati ir jāpievieno no jauna.",
+        "providerBilling": "Pakalpojumu sniedzēja kontam nepieciešami līdzekļi, pirms šī pārbaude var notikt.",
+        "providerRateLimited": "Pakalpojumu sniedzējam īslaicīgi piemērots pieprasījumu biežuma ierobežojums.",
+        "providerRestricted": "Pakalpojumu sniedzējs ir ierobežojis šo kontu.",
+        "providerTransient": "Pakalpojumu sniedzējs ir īslaicīgi nepieejams.",
+        "providerUnknown": "Pakalpojumu sniedzējs nevarēja pabeigt šo pārbaudi.",
+        "skippedBeforeStart": "Izlaists pirms sākuma",
+        "sendUnconfirmed": "Netiek atkārtots, lai izvairītos no dubulta lietojuma.",
+        "stoppedAfterStart": "Apturēts pēc sākuma",
+        "providerCapacityUnavailable": "Šī pakalpojumu sniedzēja pārbaudes ir īslaicīgi nepieejamas. Maksa netika iekasēta. Mēģiniet vēlreiz vēlāk vai pievienojiet savas pakalpojumu sniedzēja atslēgas.",
+        "costNotRecorded": "Izmaksas nav reģistrētas",
+        "scheduleChanged": "Grafiks mainīts. Atcelta pirms sākuma.",
+        "organicDepthNotCovered": "Saņemtie organiskie rezultāti neaptvēra pieprasīto dziļumu, tāpēc nevarēja noteikt ne pozīciju, ne tās neesamību.",
+        "waiting": "Gaida",
+        "notInTop": "Nav top {depth, number}",
+        "fallback": "Neizdevās {failed} ({detail}), pabeigts ar {completed}",
+        "coverageUnknown": "Pārklājums nav zināms"
+      },
+      "operations": "Darbības",
+      "usageNotRecorded": "Nav reģistrēts",
+      "estimatedOperations": "novērtējums {count}",
+      "needsReview": "Jāpārskata",
+      "retryReview": {
+        "title": "Pārskatiet atliktās pārbaudes",
+        "cancel": "Atcelt",
+        "confirm": "Atkārtot šīs pārbaudes",
+        "warning": "Katrs atkārtots mēģinājums ir jauns maksas mēģinājums, un to ietekmē pakalpojumu sniedzēja konta pašreizējais stāvoklis. Bloķēta savienojuma dēļ pārbaude var tikt atlikta vēlreiz.",
+        "targets": "{count, plural, one {atkārtot # pozīciju pārbaudi} zero {atkārtot # pozīciju pārbaudes} other {atkārtot # pozīciju pārbaudes}}",
+        "loadFailed": "Neizdevās ielādēt pārbaudes. Aizveriet šo dialogu un mēģiniet vēlreiz.",
+        "desktop": "Dators",
+        "mobile": "Mobilā ierīce"
+      },
+      "verifyConnection": "Pārbaudiet savu savienojumu ar {provider}",
+      "connectionVerified": "Savienojums pārbaudīts. Šīs pārbaudes paliek atliktas. Nākamā plānotā izpilde var izmantot šo savienojumu.",
+      "sealedAccountPaused": "Apstiprinātais pakalpojumu sniedzējs ir apturēts. Sāciet jaunu izpildi, lai pirms maksājuma par nākamo mēģinājumu pārskatītu jaunu izmaksu priekšskatījumu.",
+      "startNewRun": "Sākt jaunu izpildi",
+      "accountBlock": {
+        "provider_billing": "{provider}: nav nosūtīts, jo norēķiniem vai kapacitātei jāpievērš uzmanība.",
+        "provider_auth": "{provider}: nav nosūtīts, jo piekļuves dati tika noraidīti.",
+        "provider_account_restricted": "{provider}: nav nosūtīts, jo piekļuve tika ierobežota.",
+        "not_verified": "{provider}: nav nosūtīts, jo konts netika verificēts.",
+        "accounting_review": "{provider}: nav nosūtīts, kamēr notiek grāmatvedības pārbaude."
+      },
+      "retryLinks": "Saistītās izpildes",
+      "retryOf": "Izpildes {id} atkārtojums",
+      "retriedIn": "Atkārtots izpildē {id}"
+    }
+  }
+}

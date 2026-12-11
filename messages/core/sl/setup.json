@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Ta primerek še nima uporabniških računov. Ustvarite skrbniški račun, da dokončate nastavitev.",
+      "email": "E-poštni naslov",
+      "name": "Vaše ime",
+      "notice": "Prvi uporabniški račun postane skrbnik primerka. Vsi drugi se po nastavitvi prijavijo kot običajno.",
+      "sendCode": "Nadaljuj",
+      "sendingCode": "Pošiljanje kode…",
+      "title": "Dobrodošli v bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Nastavitev skrbnika je že končana. Za nadaljevanje se prijavite.",
+      "complete": "Nastavitve ni bilo mogoče dokončati. Poskusite znova.",
+      "expiredCode": "Koda je napačna ali je potekla. Zahtevajte novo kodo in poskusite znova.",
+      "requestCode": "Kode ni bilo mogoče poslati. Preverite nastavitve e-pošte na strežniku in poskusite znova."
+    },
+    "frame": {
+      "version": "lastno gostovanje · v{version}"
+    },
+    "metadata": {
+      "description": "Ustvarite skrbniški račun za to namestitev bisibility.",
+      "title": "Nastavitev bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Pošiljanje e-pošte še ni nastavljeno, zato je koda izpisana v dnevnikih strežnika. Z branjem iz dnevnika potrdite, da upravljate ta strežnik.",
+      "title": "Kodo poiščite v dnevnikih"
+    },
+    "recovery": {
+      "complete": "Dokončajte nastavitev",
+      "completing": "Dokončevanje nastavitve"
+    },
+    "status": {
+      "administratorExists": "Ta primerek že ima skrbnika. Če potrebujete skrbniški dostop, prosite skrbnika ali pa naj upravljavec strežnika vlogo dodeli prek ukazne vrstice.",
+      "complete": "Nastavitev je končana",
+      "finish": "Dokončajte nastavitev skrbnika",
+      "goToApp": "Odprite aplikacijo",
+      "pending": "Ta primerek nima skrbnika. S trenutno prijavljenim računom lahko zdaj dokončate nastavitev.",
+      "switchAccount": "Zamenjajte račun",
+      "switchAccountAria": "Odjava in zamenjava uporabniškega računa"
+    },
+    "stepper": {
+      "label": "Nastavitev primerka",
+      "progress": "Napredek nastavitve"
+    },
+    "success": {
+      "adminPanel": "Odprite skrbniško ploščo",
+      "continue": "Pojdite na svoj projekt",
+      "description": "Nastavitev je končana. Ta primerek je pripravljen za uporabo - zdaj povežite ponudnika podatkov in dodajte prve ključne besede.",
+      "emailDescription": "Za prijavne kode drugih uporabnikov potrebujete delujočega ponudnika e-pošte - dodajte ga v nastavitve strežnika, preden kogar koli povabite.",
+      "emailTitle": "Naslednji korak: nastavite pošiljanje e-pošte.",
+      "title": "Zdaj ste skrbnik"
+    },
+    "verify": {
+      "changeEmail": "Uporabite drug e-poštni naslov",
+      "description": "Poslali smo 6-mestno kodo na naslov <recipient>{email}</recipient>. Vnesite jo za potrditev naslova.",
+      "resend": "Znova pošljite kodo",
+      "submit": "Potrdite in ustvarite račun",
+      "submitting": "Ustvarjanje skrbniškega računa…",
+      "title": "Preverite e-pošto"
+    },
+    "validation": {
+      "email": "Vnesite veljaven e-poštni naslov.",
+      "nameLong": "Ime naj ima manj kot 100 znakov.",
+      "nameRequired": "Vnesite svoje ime.",
+      "otp": "Vnesite 6-mestno kodo."
+    }
+  }
+}

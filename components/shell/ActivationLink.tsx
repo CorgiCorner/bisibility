@@ -4,17 +4,30 @@ import { Button, type ButtonSize } from "@/components/ui/Button";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 
 /** Where an account that cannot send requests can activate, with its visible label. */
-export type ActivationLinkValue = Readonly<{ href: string; label: string }>;
+export type ActivationLinkValue = Readonly<{
+  href: string;
+  label: string;
+  freeCheckHref?: string | null;
+}>;
 
 const ActivationLinkContext = createContext<ActivationLinkValue | null>(null);
 
 /** The shell provides the link only when the deployment has an activation surface. */
 export function ActivationLinkProvider({
+  freeCheckHref = null,
   href,
   label,
   children,
-}: Readonly<{ href: string | null; label: string; children: ReactNode }>) {
-  const value = useMemo(() => (href ? { href, label } : null), [href, label]);
+}: Readonly<{
+  freeCheckHref?: string | null;
+  href: string | null;
+  label: string;
+  children: ReactNode;
+}>) {
+  const value = useMemo(
+    () => (href ? { href, label, ...(freeCheckHref ? { freeCheckHref } : {}) } : null),
+    [freeCheckHref, href, label],
+  );
   return <ActivationLinkContext.Provider value={value}>{children}</ActivationLinkContext.Provider>;
 }
 

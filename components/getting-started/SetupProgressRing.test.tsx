@@ -12,10 +12,12 @@ describe("SetupProgressRing", () => {
       <SetupProgressRing settledCount={settledCount} totalCount={totalCount} />,
     );
     const ring = container.querySelector("[data-progress-ring]");
+    const track = container.querySelector("[data-progress-track]");
     const arc = container.querySelector("[data-progress-arc]");
 
     expect(ring).toHaveAttribute("width", "22");
     expect(ring).toHaveAttribute("height", "22");
+    expect(track).toHaveAttribute("stroke", "var(--meter-track)");
     expect(arc).toHaveAttribute("stroke-dasharray", dasharray);
     expect(arc).toHaveAttribute("stroke-linecap", "round");
     expect(arc).toHaveAttribute("transform", "rotate(-90 10 10)");

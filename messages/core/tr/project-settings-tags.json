@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Anahtar kelimeler",
+      "pages": "Sayfalar",
+      "rule": "Kural",
+      "tag": "Etiket",
+      "actions": "İşlemler",
+      "usedIn": "Kullanıldığı yer"
+    },
+    "delete": {
+      "cancel": "İptal",
+      "confirm": "Etiketi kaldır",
+      "error": "Etiket kaldırılamadı.",
+      "title": "{name} kaldırılsın mı?",
+      "usageBothManyKeywords": "{keywordCount, number} anahtar kelime ve {segmentCount, plural, one {# segment bunu kullanıyor.} other {# segment bunu kullanıyor.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 anahtar kelime ve # segment bunu kullanıyor.} other {1 anahtar kelime ve # segment bunu kullanıyor.}}",
+      "usageKeywordOnly": "{count, plural, one {# anahtar kelime bunu kullanıyor.} other {# anahtar kelime bunu kullanıyor.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment bunu kullanıyor.} other {# segment bunu kullanıyor.}}"
+    },
+    "empty": "Henüz etiket yok.",
+    "lead": "Tüm proje için tek bir etiket kümesi; sayfalarda ve anahtar kelimelerde kullanılır.",
+    "menu": "{name} için diğer işlemler",
+    "menuDelete": "Sil",
+    "menuEdit": "Kuralı düzenle",
+    "menuMerge": "Şununla birleştir...",
+    "menuRename": "Yeniden adlandır",
+    "merge": {
+      "alerts": "{count, plural, one {# uyarı} other {# uyarı}}",
+      "cancel": "İptal",
+      "choose": "Etiket",
+      "confirm": "Birleştir",
+      "error": "Etiket birleştirilemedi.",
+      "keywordSegments": "{count, plural, one {# anahtar kelime segmenti} other {# anahtar kelime segmenti}}",
+      "keywords": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+      "none": "Bu etiket başka hiçbir yerde kullanılmıyor. Silinecek.",
+      "pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+      "rule": "Sayfa kuralı taşınır, çünkü {target} için kural yok.",
+      "savedViews": "{count, plural, one {# kayıtlı görünüm} other {# kayıtlı görünüm}}",
+      "summary": "{counts}, “{target}” etiketine taşınır.",
+      "title": "{name} etiketini şununla birleştir"
+    },
+    "new": "Yeni etiket",
+    "rename": {
+      "cancel": "İptal",
+      "confirm": "Yeniden adlandır",
+      "error": "Etiket yeniden adlandırılamadı.",
+      "exists": "{name} zaten var. Bunun yerine onunla birleştirin.",
+      "label": "Yeni ad",
+      "required": "Bir etiket adı girin.",
+      "title": "{name} etiketini yeniden adlandır",
+      "tooLong": "Etiket adları en fazla 48 karakter olabilir."
+    },
+    "rule": {
+      "hand": "elle",
+      "none": "-",
+      "sitemap": "site haritası",
+      "urls": "{count, plural, one {# URL} other {# URL}}"
+    },
+    "ruleLead": "Kural, etiketi eşleşen sayfalarda tutar; sonradan eklenen sayfalar da buna dahildir.",
+    "tableLabel": "Proje etiketleri",
+    "usage": {
+      "alert": "{count, plural, one {# uyarı} other {# uyarı}}",
+      "keywordSegment": "{count, plural, one {# anahtar kelime segmenti} other {# anahtar kelime segmenti}}",
+      "none": "henüz kullanılmıyor",
+      "savedView": "{count, plural, one {# kayıtlı görünüm} other {# kayıtlı görünüm}}",
+      "tooltipAlerts": "Uyarılar: {names}",
+      "tooltipKeywordSegments": "Anahtar kelime segmentleri: {names}",
+      "tooltipSavedViews": "Kayıtlı görünümler: {names}"
+    },
+    "where": {
+      "body": "“Sayfalar” filtresi, “Etikete göre” ve “Karşılaştır”. Rank Tracker filtresi ve kayıtlı görünümler. Uyarı kuralı hedefi. Dashboard “Tüm etiketler” filtresi.",
+      "title": "Etiketlerin kullanıldığı yerler"
+    }
+  }
+}

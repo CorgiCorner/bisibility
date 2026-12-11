@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Resurs",
+    "projects": "projekt",
+    "scheduledKeywords": "schemalagda sökord",
+    "scheduleFrequencies": "schemafrekvens",
+    "trackedPrompts": "spårade prompter",
+    "promptSchedules": "Intervall för promptscheman",
+    "competitorsPerProject": "konkurrenter per projekt",
+    "alertRulesAndWebhooks": "bevakningsregler och webhooks",
+    "usage": "{used} använt av {limit}. Begärt: {requested}.",
+    "crawlPagesPerCrawl": "sidor per crawl",
+    "concurrentCrawls": "samtidiga crawls",
+    "teamMembers": "teammedlemmar"
+  }
+}

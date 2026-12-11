@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Ресурс",
+    "projects": "проєкти",
+    "scheduledKeywords": "ключові слова за розкладом",
+    "scheduleFrequencies": "частота розкладу",
+    "trackedPrompts": "відстежувані промпти",
+    "promptSchedules": "частота розкладу промптів",
+    "competitorsPerProject": "конкуренти на проєкт",
+    "alertRulesAndWebhooks": "правила алертів і вебхуки",
+    "usage": "Використано {used} з {limit}. Потрібно: {requested}.",
+    "crawlPagesPerCrawl": "сторінки за сканування",
+    "concurrentCrawls": "одночасні сканування",
+    "teamMembers": "учасники команди"
+  }
+}

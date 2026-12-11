@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Poraba ni na voljo",
+      "headerUsageUnknown": "Neznana poraba",
+      "headerCapTooltip": "Odprite razdelek »Poraba« za omejitve ponudnikov in podrobnosti.",
+      "headerNoCap": "Brez proračuna · Nastavite",
+      "headerNoCapAria": "Brez proračuna, nastavite proračun",
+      "headerUsed": "{percent} % porabljeno",
+      "headerAtLeastUsed": "Vsaj {percent} % porabljeno",
+      "headerUnderOne": "Manj kot 1 % porabljeno",
+      "headerAtLeastUnderOne": "Vsaj nekaj porabe",
+      "headerExceeded": "Proračun je presežen",
+      "headerUsageAria": "Poraba proračuna: {status}. Oglejte si podrobnosti",
+      "headerNoLimit": "Brez omejitve",
+      "headerWarning": "Opozorilo glede proračuna",
+      "headerDetailsTitle": "Poraba projekta",
+      "headerCredits": "Krediti",
+      "headerOwnKeys": "Vaši ključi",
+      "headerProject": "Proračun projekta",
+      "headerPartialDetail": "Del porabe ni potrjen.",
+      "headerReviewRequired": "Poraba zahteva pregled"
+    },
+    "status": {
+      "unavailable": "Ocena ni na voljo.",
+      "retry": "Poskusite znova",
+      "updating": "Posodabljanje ocene…"
+    },
+    "spendInfo": {
+      "aria": "O porabi pri ponudnikih",
+      "description": "Vaša mesečna omejitev pri ponudniku in trenutna poraba.",
+      "session": "{spent} v tej seji",
+      "details": "Podrobnosti",
+      "setBudget": "Nastavite proračun"
+    }
+  }
+}

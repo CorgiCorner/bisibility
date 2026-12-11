@@ -1,6 +1,6 @@
 "use client";
 import { Badge, statusLabel } from "@/components/admin/AdminPrimitives";
-import { Button } from "@/components/ui/Button";
+import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { useFormatter, useTranslations } from "next-intl";
 import { useContext } from "react";
 import type { OssAdminData } from "./OssAdminViews";
@@ -46,19 +46,45 @@ export function OverviewInstance({
     },
   ];
   return (
-    <section data-testid="oss-status" className="grid min-w-0 gap-3" aria-label={t("shell.status")}>
-      <div className="flex flex-wrap items-center gap-2">
+    <section
+      data-testid="oss-status"
+      className="overflow-hidden rounded-card border border-border bg-bg-elev"
+      aria-label={t("shell.status")}
+    >
+      <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+        <h3 className="m-0 text-sm font-semibold text-fg">{t("shell.status")}</h3>
+      </header>
+      <div className="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
         {items.map((item) => (
-          <Button
+          <button
             key={item.label}
             aria-label={`${item.label}: ${item.value ?? statusLabel(item.status, t)}`}
-            size="sm"
-            variant="ghost"
+            type="button"
+            className="group flex min-h-[104px] cursor-pointer flex-col justify-between gap-2 bg-bg-elev px-4 py-3.5 text-left transition-colors hover:bg-bg-subtle/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-solid"
             onClick={() => navigate(item.destination)}
           >
-            <span className="text-fg-muted">{item.label}</span>
-            <Badge status={item.status}>{item.value}</Badge>
-          </Button>
+            <span className="flex w-full items-center justify-between gap-2 text-[11px] font-medium text-fg-muted">
+              <span>{item.label}</span>
+              <ArrowUpRight
+                aria-hidden
+                className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
+                size={12}
+                weight="regular"
+              />
+            </span>
+            {item.value !== undefined ? (
+              <span className="flex flex-wrap items-baseline gap-2">
+                <span className="text-[21px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-fg">
+                  {item.value}
+                </span>
+                <Badge status={item.status} />
+              </span>
+            ) : (
+              <span className="inline-flex">
+                <Badge status={item.status} />
+              </span>
+            )}
+          </button>
         ))}
       </div>
     </section>

@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Les conversions sont définies une seule fois pour ce projet. Chaque source analytics connectée conserve ses propres totaux quotidiens, et la source principale sert de vue par défaut.",
+    "sources": {
+      "title": "Sources",
+      "description": "Choisis la source principale pour la vue par défaut. La changer conserve les données de chaque source et ajoute une note au graphique.",
+      "connected": "Connectée",
+      "notConnected": "Non connectée",
+      "connect": "Connecter",
+      "primary": "Principale",
+      "primaryFor": "Source principale : {source}",
+      "last28": "{count} sur les 28 derniers jours",
+      "lastDay": "Dernier jour avec des données : {date}",
+      "noData": "Aucune donnée de conversion pour le moment",
+      "ga4Together": "GA4 regroupe tous les événements clés.",
+      "plausibleOrganic": "Conversions d’objectifs de la recherche organique, un total quotidien par page de destination.",
+      "syncNow": "Synchroniser maintenant",
+      "syncing": "Synchronisation…",
+      "syncError": "La source n’a pas pu être synchronisée.",
+      "syncActivation": "La synchronisation de cette source nécessite une offre payante. Active une offre payante pour la synchroniser. Les données déjà importées restent disponibles.",
+      "confirmTitle": "Changer la source de conversion principale ?",
+      "confirmBody": "Les graphiques utiliseront {source} comme vue par défaut. Les données existantes sont conservées, et une note est ajoutée pour expliquer une variation soudaine.",
+      "confirmAction": "Changer la source principale",
+      "cancel": "Annuler",
+      "error": "La source principale n’a pas pu être enregistrée."
+    },
+    "comparison": {
+      "title": "Toutes les sources côte à côte",
+      "description": "Conversions activées sur les 28 derniers jours, une colonne par source connectée.",
+      "goal": "Conversion",
+      "primary": "Principale",
+      "notReported": "Non signalé",
+      "empty": "Aucune conversion activée sur les 28 derniers jours.",
+      "tableLabel": "Conversions par source"
+    },
+    "goals": {
+      "title": "Conversions",
+      "description": "Renomme une conversion pour ce projet, ou cesse de la comptabiliser. Le nom dans l’outil reste celui indiqué par la source.",
+      "emptyTitle": "Aucune conversion pour le moment",
+      "emptyDescription": "Lorsqu’une source connectée signale une conversion, elle apparaît ici.",
+      "sourceName": "Nom dans l’outil",
+      "displayNameLabel": "Nom d’affichage pour {name}",
+      "enabled": "Activée",
+      "countsRevenue": "Comptabilise les revenus",
+      "last28": "28 derniers jours",
+      "error": "La conversion n’a pas pu être enregistrée."
+    }
+  }
+}

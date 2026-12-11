@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Prihvati pozivnicu",
+    "alreadyUsed": "Ova je pozivnica već iskorištena",
+    "alreadyUsedBody": "Pozivnica je već prihvaćena ili je zamijenjena novijom.",
+    "expires": "Istječe",
+    "expired": "Ova je pozivnica istekla",
+    "expiredBody": "Zatražite od administratora projekta da Vam pošalje novu pozivnicu.",
+    "goToSignIn": "Idi na prijavu",
+    "invalid": "Pozivnica nije pronađena",
+    "invalidBody": "Provjerite poveznicu ili zamolite pošiljatelja da ponovno pošalje pozivnicu.",
+    "invitedEmail": "Pozvana adresa e-pošte",
+    "join": "Pridružite se projektu {project}",
+    "metadataDescription": "Prihvatite pozivnicu za bisibility projekt.",
+    "mismatchedAccount": "Prijavljeni ste kao {current}. Prijavite se kao {invited} kako biste prihvatili ovu pozivnicu.",
+    "oneTimeCodeSent": "Poslali smo jednokratni kod na adresu <address>{email}</address>.",
+    "role": "Uloga",
+    "roles": {
+      "admin": "Administrator",
+      "member": "Urednik",
+      "viewer": "Pregledavatelj"
+    },
+    "sendSignInCode": "Pošalji kod za prijavu",
+    "signInCode": "Kod za prijavu",
+    "signOut": "Odjava",
+    "teamInvite": "Pozivnica za tim",
+    "validEmail": "Unesite valjanu adresu e-pošte.",
+    "verifyAndReturn": "Potvrdi i vrati se na pozivnicu",
+    "verifyCode": "Unesite 6-znamenkasti kod.",
+    "verifyFailed": "Došlo je do pogreške. Pokušajte ponovno.",
+    "capacityReached": "Ovaj račun ne može dodati još jednog člana tima. Zatražite od vlasnika projekta da provjeri svoj plan."
+  }
+}

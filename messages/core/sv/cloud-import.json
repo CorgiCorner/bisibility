@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Skapa en engångstoken för migrering som ger en self-hostad instans behörighet att skicka sina data till det här molnbaserade projektet.",
+      "cloudLayoutDescription": "Cloud: fokuserad installation och importuppgifter för ditt projekt.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Instansimport",
+      "instanceDescription": "Skapa en engångstoken för migrering som ger en annan bisibility-instans behörighet att pusha sin data till det här projektet.",
+      "instanceTitle": "Importera från en annan instans"
+    },
+    "screen": {
+      "backToSetup": "Tillbaka till installationen",
+      "cloudSubtitle": "Skapa en engångstoken som låter en self-hostad instans skicka sina data till det här projektet.",
+      "cloudTitle": "Importera från self-host",
+      "instanceSubtitle": "Skapa en engångstoken som låter en annan instans skicka sina data till det här projektet.",
+      "instanceTitle": "Importera från en annan instans",
+      "onboardSubtitle": "Det här blir ditt nya molnbaserade projekt.",
+      "onboardTitle": "Importera din self-hostade data",
+      "settings": "Inställningar"
+    },
+    "source": {
+      "instance": "källinstans",
+      "selfHost": "self-hostad instans"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Steg {current, number} av {total, number}"
+    },
+    "token": {
+      "activeDescription": "Värdet är dolt. Rotera token om du behöver kopiera en ny.",
+      "activeTitle": "Aktiv token finns",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Ger en {source} behörighet att skicka sitt exportpaket till <workspace>{project}</workspace>.",
+      "copy": "Kopiera {label}",
+      "createdBy": "Skapad av {email}",
+      "createdTitle": "Token skapad",
+      "create": "Skapa migrationstoken",
+      "creating": "Skapar token",
+      "defaultSource": "self-hostad instans",
+      "destinationUrl": "Destinations-URL",
+      "error": {
+        "create": "Kunde inte skapa token",
+        "generic": "Åtgärden för migrationstoken misslyckades. Försök igen.",
+        "notActive": "Den här migrationstoken är inte längre aktiv. Skapa en ny token för att fortsätta.",
+        "rateLimited": "För många förfrågningar om migrationstoken. Försök igen om en stund.",
+        "regenerate": "Kunde inte generera om token",
+        "revoke": "Kunde inte återkalla token",
+        "tokenUsed": "Den här migrationstoken har redan använts. Skapa en ny token för att fortsätta.",
+        "writeLocked": "Kontrollerna för migrationstoken är inte tillgängliga medan det här projektet är skrivskyddat. Gå tillbaka till migreringsinställningarna för att slutföra eller avbryta migreringen först."
+      },
+      "expires": "Upphör",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Upphör nu} one {Upphör om # minut} other {Upphör om # minuter}}",
+      "header": "Migrationstoken",
+      "noneDescription": "Skapa en token för att starta en import. Den visas en gång, upphör efter 60 minuter och förbrukas efter en lyckad import.",
+      "noneTitle": "Ingen aktiv token",
+      "noTokenIssued": "Ingen token utfärdades. Inget exponerades.",
+      "readOnlyRole": "Migreringskontrollerna är tillgängliga för projektadministratörer och ägare.",
+      "regenerating": "Roterar token",
+      "remaining": "{count, plural, =0 {upphör nu} one {# minut kvar} other {# minuter kvar}}",
+      "reusable": "Återanvändbar",
+      "reusableDetails": "återanvändbar",
+      "revoke": "Återkalla token",
+      "revoking": "Återkallar",
+      "roll": "Rotera token",
+      "scope": "Omfattning {scope}",
+      "scopeFull": "Hela projektet",
+      "scopeKeywords": "Sökord",
+      "security": {
+        "cloud": "Token ger importåtkomst till endast det här projektet, aldrig dina leverantörer eller din fakturering. Den upphör automatiskt och kan återkallas när som helst innan den används.",
+        "instance": "Token ger importåtkomst till endast det här projektet, aldrig dina leverantörsnycklar. Den upphör automatiskt och kan återkallas när som helst innan den används."
+      },
+      "singleUse": "Engångsbruk",
+      "singleUseDetails": "engångsbruk",
+      "scopeLabel": "Omfattning",
+      "targetProject": "Målprojekt",
+      "tryAgain": "Försök igen",
+      "valueHidden": "Kopiera den här token nu. Av säkerhetsskäl kan den inte visas igen efter att du uppdaterar eller lämnar den här sidan."
+    },
+    "reachability": {
+      "copy": "Kopiera kommando",
+      "destinationFollowUp": "Använd den genererade HTTPS-URL:en som Destinations-URL på källan och håll kommandot igång tills överföringen är klar. <learnMore>Läs mer</learnMore>.",
+      "intro": "Den här adressen är endast nåbar på den här maskinen. Publicera den tillfälligt med en Quick Tunnel.",
+      "runningLocal": "Kör du lokalt?",
+      "sourceFollowUp": "Klistra in den genererade HTTPS-URL:en här och kör kompatibilitetskontrollen igen. <learnMore>Läs mer</learnMore>.",
+      "unreachable": "Om destinationen inte är nåbar från den här instansen, använd en tillfällig Cloudflare Tunnel eller importera ett ZIP-paket i stället."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Överföringen är klar. {visibility, select, none {} other {{visibility} }}Anslut leverantörerna igen för att återuppta kontrollerna.",
+        "imported": "Importerade {items}. {visibility, select, none {} other {{visibility} }}Anslut leverantörerna igen för att återuppta kontrollerna.",
+        "importedWithSkipped": "Importerade {items}. {skipped} hoppades över. {visibility, select, none {} other {{visibility} }}Anslut leverantörerna igen för att återuppta kontrollerna.",
+        "visibilityNote": "{count, plural, one {# mottagen historikrad har okänt djup.} other {# mottagna historikrader har okänt djup.}} Kontroller med okänt djup uppdaterar inte ”Synlighet”. Berörda sökord räknas fortfarande in i den totala täckningen."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# bevakningsregel} other {# bevakningsregler}}",
+        "alertRulesSkipped": "{count, plural, one {# bevakningsregel} other {# bevakningsregler}}",
+        "competitors": "{count, plural, one {# konkurrent} other {# konkurrenter}}",
+        "competitorsSkipped": "{count, plural, one {# konkurrent} other {# konkurrenter}}",
+        "history": "{count, plural, one {# historikrad} other {# historikrader}}",
+        "historySkipped": "{count, plural, one {# historikrad} other {# historikrader}}",
+        "historyUnknownDepth": "{count, plural, one {# mottagen historikrad med okänt djup} other {# mottagna historikrader med okänt djup}}",
+        "keywords": "{count, plural, one {# sökord} other {# sökord}}",
+        "keywordsCreated": "{count, plural, one {# nytt sökord} other {# nya sökord}}",
+        "keywordsSkipped": "{count, plural, one {# sökord} other {# sökord}}",
+        "notificationPreferences": "{count, plural, one {# aviseringspreferens} other {# aviseringspreferenser}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# aviseringspreferens} other {# aviseringspreferenser}}",
+        "savedViews": "{count, plural, one {# sparad vy} other {# sparade vyer}}",
+        "savedViewsSkipped": "{count, plural, one {# sparad vy} other {# sparade vyer}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# importerad bevakningsregel} other {# importerade bevakningsregler}}",
+        "alertRulesSkipped": "{count, plural, one {# bevakningsregel hoppades över} other {# bevakningsregler hoppades över}}",
+        "competitors": "{count, plural, one {# importerad konkurrent} other {# importerade konkurrenter}}",
+        "competitorsSkipped": "{count, plural, one {# konkurrent hoppades över} other {# konkurrenter hoppades över}}",
+        "history": "{count, plural, one {# importerad historikrad} other {# importerade historikrader}}",
+        "historySkipped": "{count, plural, one {# historikrad hoppades över} other {# historikrader hoppades över}}",
+        "historyUnknownDepth": "{count, plural, one {# mottagen historikrad med okänt djup} other {# mottagna historikrader med okänt djup}}",
+        "keywords": "{count, plural, one {# importerat sökord} other {# importerade sökord}}",
+        "keywordsCreated": "{count, plural, one {# nytt sökord skapat} other {# nya sökord skapade}}",
+        "keywordsSkipped": "{count, plural, one {# sökord hoppades över} other {# sökord hoppades över}}",
+        "notificationPreferences": "{count, plural, one {# importerad aviseringspreferens} other {# importerade aviseringspreferenser}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# aviseringspreferens hoppades över} other {# aviseringspreferenser hoppades över}}",
+        "savedViews": "{count, plural, one {# importerad sparad vy} other {# importerade sparade vyer}}",
+        "savedViewsSkipped": "{count, plural, one {# sparad vy hoppades över} other {# sparade vyer hoppades över}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Ladda ner fellogg",
+      "failed": {
+        "fallback": "Importen kunde inte slutföras. Generera en ny token och skicka igen.",
+        "followUp": "Allt som redan importerats finns kvar i det här projektet.",
+        "stopped": "Överföringen stoppade vid {progress, number} %.",
+        "timedOut": "Importen fick en timeout. Generera en ny token och pusha igen."
+      },
+      "importingDescription": "Överför sökord, rankningshistorik, taggar och bevakningsregler till det här projektet.",
+      "importingPill": "Överför",
+      "importingTitle": "Överföring pågår",
+      "importJob": "Importjobb",
+      "newToken": "Ny token",
+      "notesPill": "Anteckningar",
+      "notesTitle": "Återställd med anteckningar",
+      "openProject": "Öppna projekt",
+      "pending": "väntar",
+      "readyDescription": "Dela engångstoken med källinstansen för att starta överföringen.",
+      "readyPill": "Redo",
+      "readyTitle": "Redo att ta emot",
+      "receivingDescription": "Tar emot exportpaketet från {source}.",
+      "receivingPill": "Tar emot",
+      "receivingTitle": "Tar emot paket",
+      "retryFromSource": "Skicka sedan igen från källan.",
+      "successPill": "Klar",
+      "successTitle": "Överföringen är klar",
+      "failedPill": "Misslyckades",
+      "failedTitle": "Överföringen misslyckades"
+    }
+  }
+}

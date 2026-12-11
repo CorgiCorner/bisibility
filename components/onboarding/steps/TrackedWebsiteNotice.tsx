@@ -1,16 +1,16 @@
 "use client";
 
-import { useDateFormat } from "@/components/dates/DateFormatProvider";
-import { formatDate } from "@/lib/dates/format";
+import { useDateDisplay } from "@/components/dates/DateFormatProvider";
+import { formatDisplayDate } from "@/lib/dates/format";
 import { useTranslations } from "next-intl";
 
 export function TrackedWebsiteNotice({
   domain,
   since,
 }: Readonly<{ domain: string; since: string }>) {
-  const dateFormat = useDateFormat();
+  const display = useDateDisplay();
   const t = useTranslations("onboarding.website");
-  const date = formatDate(since.slice(0, 10), dateFormat);
+  const date = formatDisplayDate(since.slice(0, 10), display);
   return (
     <div className="mt-5.5 max-w-[440px]" role="status">
       <p className="m-0 text-sm font-medium">{t("trackingStarted", { date, domain })}</p>

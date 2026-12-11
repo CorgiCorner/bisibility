@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {Nobena nastavitev ni shranjena} one {Shranjena je # nastavitev} two {Shranjeni sta # nastavitvi} few {Shranjene so # nastavitve} other {Shranjenih je # nastavitev}}"
+    }
+  }
+}

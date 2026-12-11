@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Sähköpostiasetukset"
+    },
+    "page": {
+      "back": "Takaisin bisibilityyn",
+      "docsLink": "Eikö onnistu? Lue ohjeet",
+      "invalidDescription": "Linkkiä ei voitu vahvistaa. Vastaa sähköpostiin, niin päivitämme asetuksen puolestasi.",
+      "invalidTitle": "Tämä peruutuslinkki on virheellinen",
+      "kicker": "Sähköpostiasetukset",
+      "successDescription": "Emme lähetä tervetuloviestejä emmekä muita markkinointisähköposteja. Tilin ja palvelun viestit eivät muutu.",
+      "successTitle": "Lähetys peruttu",
+      "validDescription": "Et saa enää perustajan kuulumisia etkä muita markkinointisähköposteja. Tilin ja palvelun viestit tulevat yhä.",
+      "validTitle": "Lopetetaanko perustajan kuulumiset?",
+      "notificationTitle": "Lopetetaanko nämä projektisähköpostit?",
+      "notificationDescription": "Et saa enää tämän tyyppisiä sähköposteja tästä projektista. Muut sähköpostiasetukset pysyvät ennallaan.",
+      "notificationSuccess": "Et saa enää tämän tyyppisiä sähköposteja tästä projektista."
+    },
+    "button": {
+      "error": "Asetusta ei voitu päivittää. Yritä uudelleen.",
+      "idle": "Peruuta viestien tilaus",
+      "pending": "Päivitetään..."
+    }
+  }
+}

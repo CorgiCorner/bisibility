@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Запазете",
+      "saved": "Запазено"
+    },
+    "mobileSectionLabel": "Секция с настройки",
+    "navigationLabel": "Секции с настройки",
+    "search": {
+      "empty": "Не са намерени настройки. Опитайте часова зона, API ключ или бюджет.",
+      "label": "Търсене в настройките",
+      "placeholder": "Търсете в настройките...",
+      "results": "{count, plural, one {# намерена настройка} other {# намерени настройки}}",
+      "resultsLabel": "Съответстващи настройки",
+      "sections": {
+        "providerConnections": "Доставчици / Връзки",
+        "providerUsage": "Доставчици / Потребление"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API ключове",
+          "keywords": "api ключ токен достъп идентификационни данни"
+        },
+        "applicationPlan": {
+          "label": "План на приложението",
+          "keywords": "фактуриране цена абонамент облак самостоятелно хостване"
+        },
+        "checkFrequency": {
+          "label": "Честота на проверките",
+          "keywords": "график ръчно ежедневно седмично месечно cron автоматично"
+        },
+        "competitors": {
+          "label": "Конкуренти и псевдоними на бранда",
+          "keywords": "конкуренти споменавания цитати"
+        },
+        "defaultDevice": {
+          "label": "Устройство по подразбиране",
+          "keywords": "мобилно десктоп"
+        },
+        "defaultLocation": {
+          "label": "Локация по подразбиране",
+          "keywords": "държава град пазар регион език"
+        },
+        "defaultSerpDepth": {
+          "label": "Дълбочина на SERP по подразбиране",
+          "keywords": "топ 10 20 50 100 проверка позиция резултати"
+        },
+        "deployWebhooks": {
+          "label": "Уебхукове за внедряване",
+          "keywords": "крайна точка таен ключ секретен ключ внедряване уебхук"
+        },
+        "domainMatching": {
+          "label": "Съвпадение на домейни",
+          "keywords": "поддомейн точно корен url обхват"
+        },
+        "experimentalFeatures": {
+          "label": "Експериментални функции",
+          "keywords": "модули преглед бета алфа функции"
+        },
+        "members": {
+          "label": "Членове и покани",
+          "keywords": "потребители покана роля достъп права"
+        },
+        "notificationChannels": {
+          "label": "Канали за известия",
+          "keywords": "имейл slack уебхук сигнали дайджест"
+        },
+        "projectManagement": {
+          "label": "Управление на проекта",
+          "keywords": "резервно копие експорт миграция самостоятелен хост изтриване проект одит история"
+        },
+        "projectName": {
+          "label": "Име на проекта",
+          "keywords": "преименуване проект работно пространство"
+        },
+        "providerBudgets": {
+          "label": "Бюджети и потребление на доставчици",
+          "keywords": "разпределение харчене похарчване разход баланс квота кредити търсения лимит"
+        },
+        "providerConnections": {
+          "label": "Връзки с доставчици",
+          "keywords": "свързване прекъсване идентификационни данни dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Часова зона на графика",
+          "keywords": "часова зона часовник utc"
+        },
+        "searchDataSync": {
+          "label": "Синхронизация на данни от търсене",
+          "keywords": "gsc съхранение месеци импорт пауза темпо"
+        },
+        "stopOnMatch": {
+          "label": "Спиране на проверките при първо съвпадение",
+          "keywords": "домейн първи резултат дълбочина разход"
+        },
+        "tagsAndSegments": {
+          "label": "Тагове",
+          "keywords": "организиране страници ключови думи етикети правила сливане сегменти"
+        },
+        "conversions": {
+          "label": "Конверсии",
+          "keywords": "конверсия цел основен източник ключови събития приходи"
+        },
+        "urlInspectionLimit": {
+          "label": "Лимит за проверка на URL",
+          "keywords": "дневна квота индексиране google search console"
+        },
+        "websiteDomain": {
+          "label": "Домейн на сайта",
+          "keywords": "сайт url смяна домейн"
+        },
+        "projectContext": {
+          "label": "Контекст на проекта",
+          "keywords": "бизнес аудитория продукти цели агенти контекст"
+        },
+        "businessLocations": {
+          "label": "Локации на бизнеса",
+          "keywords": "бизнес филиал локация cid place id локален обект"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Разширени",
+      "billing": "Фактуриране",
+      "usage": "Потребление",
+      "competitors": "Конкуренти",
+      "dataSources": "Източници на данни",
+      "conversions": "Конверсии",
+      "developers": "Разработчици",
+      "experimental": "Експериментални",
+      "general": "Общи",
+      "tags": "Тагове",
+      "notifications": "Известия",
+      "team": "Екип",
+      "tracking": "Проследяване",
+      "context": "Контекст на проекта",
+      "businessLocations": "Локации на бизнеса"
+    },
+    "groups": {
+      "project": "Проект",
+      "measurement": "Измервания",
+      "team": "Екип и фактуриране",
+      "administration": "Администрация"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-agenter",
+      "description": "Velg verktøyet ditt, kopier én kommando og lim den inn i terminalen. Det er hele oppsettet.",
+      "copyCommand": "Kopier kommando for {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Kjør deretter /mcp i Claude Code for å logge inn."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex logger inn via den samme OAuth-flyten."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "Editor",
+        "note": "Innstillinger, MCP, og lim deretter inn i mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "App",
+        "note": "Åpne ChatGPT-plugins, velg +, og deretter Legg til egendefinert MCP-server. Bruk MCP-adressen og OAuth.",
+        "caveat": "Tilgangen avhenger av retningslinjene i arbeidsområdet. Denne bisibility-tilkoblingen ber bare om lesetilgang."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Assistent",
+        "note": "Lim dette inn i en Grok Bot-chat, bekreft at du legger til den egendefinerte MCP-serveren, og logg inn fra tilkoblingskortet. Samtykkeskjermen til bisibility kan oppgi klienten som Cursor og si at den ble registrert automatisk. Det er som forventet for Grok Bot.",
+        "caveat": "Betalte operasjoner som posisjonssjekker og backlink-analyse er skriveverktøy og belaster prosjektets betalingskilde. Be boten om å bekrefte kostnaden før du kjører dem."
+      },
+      "claude-desktop": {
+        "label": "Claude (nett og datamaskin)",
+        "hint": "Kobling",
+        "note": "Tilpass, Koblinger, Legg til egendefinert kobling, lim inn adressen, og godkjenn deretter innloggingen.",
+        "caveat": "Claude viser alle verktøy. Den spør før hvert skriveverktøy den første gangen. Bruk «Tillat alltid» bare for verktøy du kan la kjøre uten tilsyn. Research kjører verktøy uten å spørre, så slå av skriveverktøy der."
+      },
+      "other": {
+        "label": "Enhver MCP-klient",
+        "hint": "Manuelt",
+        "note": "Streamable HTTP med OAuth-innlogging. Ingen nøkkel i URL-en."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-endepunkt",
+      "description": "Bruker du et verktøy som ikke står på listen? Lim inn denne adressen, og logg inn med bisibility-kontoen din.",
+      "copy": "Kopier MCP-URL",
+      "selfHosted": "Selvhosting? Bruk din egen adresse i stedet: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} av {total} verktøy er merket med kun lesetilgang. Klienter og godkjente tilgangsomfang kan begrense hvilke verktøy som er tilgjengelige. Betalte operasjoner som posisjonssjekker og backlink-analyse er skriveverktøy. For lagrede rapporter og kostnadsestimater gjelder kun lesetilgang."
+    },
+    "apiKey": {
+      "heading": "API-nøkkel",
+      "scope": "omfang: {scope}",
+      "scopeRead": "Bare lesing",
+      "scopeWrite": "Lesing og skriving",
+      "scopeAdmin": "Full tilgang",
+      "description": "Bruk denne når noe må kjøre uten deg, for eksempel et nattlig skript.{created, select, none {} other { {created}.}}",
+      "created": "Opprettet {date}",
+      "manage": "Administrer under Innstillinger, Utviklere",
+      "none": "Ingen API-nøkkel ennå. Prosjektadministratorer kan opprette en under «Innstillinger» → «Utviklere».",
+      "copyCurl": "Kopier curl-eksempel"
+    },
+    "skills": {
+      "heading": "Ferdigheter",
+      "planned": "Planlagt",
+      "description": "Installerer alle Bisibility-ferdigheter for Claude Code, Codex, Cursor og andre Agent Skills-klienter.",
+      "footer": "Kopier en kommando for én ferdighet, eller last ned et arkiv der det er oppført.",
+      "copyCommand": "Kopier installasjonskommando",
+      "copySkill": "Kopier installasjonskommando for {skill}",
+      "archiveDownload": "Last ned arkiv",
+      "keyword-import": "Legg til mange, fjern duplikater",
+      "provider-setup": "Koble til, verifiser nøkler",
+      "weekly-report": "Sammendrag av endringer",
+      "keyword-clustering": "Grupper etter søkeintensjon",
+      "seo-audit": "Prioriterte SEO-rettinger",
+      "availableCount": "{count, plural, one {# tilgjengelig} other {# tilgjengelige}}",
+      "domain-onboarding": "Første domeneoppsett",
+      "bisibility": "Finn riktig ferdighet",
+      "ai-visibility-audit": "Sjekk merkevaresynlighet",
+      "keyword-opportunity-research": "Finn søkeordmuligheter",
+      "rank-tracking-report": "Se gjennom posisjonsendringer",
+      "alert-triage": "Undersøk posisjonsvarsler",
+      "backlink-profile-analysis": "Vurder backlink-kvalitet",
+      "team-api-governance": "Administrer API-tilgang for teamet",
+      "self-host-health": "Sjekk driftsstatus for instansen",
+      "competitor-analysis": "Sammenlign konkurrentenes resultater",
+      "competitive-landscape": "Kartlegg konkurransen",
+      "ai-prompt-research": "Velg spørsmål å spore",
+      "local-seo": "Sjekk lokal kartsynlighet",
+      "project-setup": "Lagre prosjektkontekst og sporingsoppsett",
+      "seo-coach": "Velg neste SEO-ferdighet",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-synlighet",
+        "setup-admin": "Oppsett og administrasjon"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopier ikon-URL",
+      "description": "Bruk dette ikonet når du legger til bisibility som en egendefinert MCP-app.",
+      "download": "Last ned PNG",
+      "heading": "Ikon for MCP-app",
+      "imageAlt": "bisibility-appikon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# byte}}) · under 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopier ChatGPT MCP-URL",
+        "description": "Opprett pluginen med MCP-adressen nedenfor, velg OAuth og logg inn på bisibility. Installer pluginen du får.",
+        "title": "2. Legg til bisibility"
+      },
+      "description": "Koble bisibility til ChatGPT.",
+      "developerMode": {
+        "description": "Åpne ChatGPT-plugins. Arbeidsområdet ditt må tillate egendefinerte MCP-servere.",
+        "title": "1. Åpne plugins"
+      },
+      "dismiss": "Skjul «Slik starter du»",
+      "firstChat": {
+        "description": "Skriv @ i en ny chat og velg bisibility. Prøv: «{prompt}»",
+        "prompt": {
+          "withChecks": "Hvilke søkeord mistet posisjoner denne uken?",
+          "withoutChecks": "Hvilke prosjekter og søkeord kan jeg se?"
+        },
+        "title": "3. Start en samtale"
+      },
+      "guideLink": "Veiledning for ChatGPT-oppsett",
+      "heading": "Slik starter du",
+      "note": "Administratoren i arbeidsområdet ditt må kanskje tillate egendefinerte MCP-servere.",
+      "show": "Vis «Slik starter du»",
+      "clientSwitcher": "AI-assistent",
+      "accessTitle": "Kun lesetilgang",
+      "accessDescription": "Denne ChatGPT-tilkoblingen kan lese prosjekt- og posisjonsdata. Den kan ikke endre eller slette prosjekter, administrere medlemmer eller opprette API-nøkler.",
+      "claude": {
+        "description": "Koble bisibility til Claude.",
+        "accessTitle": "Lese- og skrivetilgang",
+        "accessDescription": "Claude kan lese data og bruke tilgjengelige skriveverktøy, innenfor omfangene du godkjenner og tillatelsene du allerede har i prosjektet.",
+        "developerMode": {
+          "title": "1. Åpne koblinger",
+          "description": "Åpne Innstillinger → Koblinger i Claude, og velg Legg til egendefinert kobling."
+        },
+        "addApp": {
+          "title": "2. Legg til bisibility",
+          "description": "Gi den navnet bisibility og lim inn MCP-adressen nedenfor. Legg til koblingen, velg Koble til og logg inn på bisibility for å se gjennom tilgangen.",
+          "copyMcpUrl": "Kopier Claude MCP-URL"
+        },
+        "firstChat": {
+          "description": "Åpne +-menyen i en ny chat, velg Koblinger og aktiver bisibility. Prøv: «{prompt}»"
+        },
+        "note": "Administratoren i arbeidsområdet ditt må kanskje legge til eller aktivere egendefinerte koblinger.",
+        "guideLink": "Veiledning for Claude-oppsett"
+      }
+    }
+  }
+}

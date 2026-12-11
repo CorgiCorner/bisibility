@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Eksperimentalni moduli",
+    "description": "Omogućite eksperimentalni modul za ovaj projekt. Onemogućeni moduli nisu dostupni u navigaciji.",
+    "module": {
+      "competitors": "Konkurenti"
+    },
+    "saveError": "Eksperimentalne module nije bilo moguće spremiti."
+  }
+}

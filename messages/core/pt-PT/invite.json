@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Aceitar convite",
+    "alreadyUsed": "Este convite já foi usado",
+    "alreadyUsedBody": "O convite já foi aceite ou substituído por um mais recente.",
+    "expires": "Expira",
+    "expired": "Este convite expirou",
+    "expiredBody": "Pede a um administrador do projeto para enviar um convite novo.",
+    "goToSignIn": "Ir para o início de sessão",
+    "invalid": "Convite não encontrado",
+    "invalidBody": "Verifica a ligação ou pede a quem o enviou para reenviar o convite.",
+    "invitedEmail": "E-mail do convite",
+    "join": "Aderir a {project}",
+    "metadataDescription": "Aceita um convite para um projeto do bisibility.",
+    "mismatchedAccount": "Estás com sessão iniciada como {current}. Inicia sessão como {invited} para aceitares este convite.",
+    "oneTimeCodeSent": "Enviámos um código de utilização única para <address>{email}</address>.",
+    "role": "Função",
+    "roles": {
+      "admin": "Administrador",
+      "member": "Editor",
+      "viewer": "Leitor"
+    },
+    "sendSignInCode": "Enviar código de início de sessão",
+    "signInCode": "Código de início de sessão",
+    "signOut": "Terminar sessão",
+    "teamInvite": "Convite da equipa",
+    "validEmail": "Introduz um endereço de e-mail válido.",
+    "verifyAndReturn": "Verificar e voltar ao convite",
+    "verifyCode": "Introduz o código de 6 dígitos.",
+    "verifyFailed": "Algo correu mal. Tenta novamente.",
+    "capacityReached": "Esta conta não pode adicionar outro membro da equipa. Pede ao proprietário do projeto para rever o plano."
+  }
+}

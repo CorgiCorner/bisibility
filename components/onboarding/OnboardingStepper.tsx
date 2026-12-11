@@ -23,6 +23,8 @@ type OnboardingStepperProps = {
   flowState?: OnboardingFlowState;
   maxReachableStep?: OnboardingStepNumber;
   onStepChange?: (step: OnboardingStepNumber) => void;
+  freeOfferMode?: boolean;
+  skipProviderStep?: boolean;
 };
 
 function stepAccessibleName(title: string, done: boolean, completed: (title: string) => string) {
@@ -41,28 +43,59 @@ export function OnboardingStepper({
   flowState,
   maxReachableStep = currentStep,
   onStepChange,
+  freeOfferMode = false,
+  skipProviderStep = false,
 }: Readonly<OnboardingStepperProps>) {
   const t = useTranslations("onboarding");
-  const steps = onboardingSteps(t);
-  const progress = (currentStep / totalOnboardingSteps) * 100;
-  const activeStep = steps[currentStep - 1];
+  const isVerifyFlow = freeOfferMode || skipProviderStep;
+  const allSteps = onboardingSteps(t);
+  const steps = isVerifyFlow
+    ? allSteps.map((step) => {
+        if (step.n === 2) {
+          return {
+            ...step,
+            title: t("steps.verifyDomain.title"),
+            desc: t("steps.verifyDomain.description"),
+            optional: true,
+          };
+        }
+        if (step.n === 4) {
+          return {
+            ...step,
+            title: t("steps.verifyAndRun.title"),
+            desc: t("steps.verifyAndRun.description"),
+          };
+        }
+        return step;
+      })
+    : allSteps;
+  const totalSteps = totalOnboardingSteps;
+  const displayStepNumber = currentStep;
+  const progress = (displayStepNumber / totalSteps) * 100;
+  const visibleIndex = Math.max(
+    0,
+    steps.findIndex((step) => step.n === currentStep),
+  );
+  const activeStep = steps[visibleIndex] ?? steps[0];
 
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between" data-testid="onboarding-step-header">
         <span className="text-xs text-fg-muted tabular-nums">
           {t("stepper.stepCount", {
-            currentStep,
-            totalSteps: totalOnboardingSteps,
+            currentStep: displayStepNumber,
+            totalSteps,
           })}
         </span>
-        <OnboardingWizardVideoAction currentStep={currentStep} />
+        {isVerifyFlow && currentStep === 4 ? null : (
+          <OnboardingWizardVideoAction currentStep={currentStep} />
+        )}
       </div>
       <div
         aria-label={t("stepper.progress")}
-        aria-valuemax={totalOnboardingSteps}
+        aria-valuemax={totalSteps}
         aria-valuemin={1}
-        aria-valuenow={currentStep}
+        aria-valuenow={displayStepNumber}
         className="mt-2 h-[5px] overflow-hidden rounded-control bg-bg-sunken"
         role="progressbar"
       >
@@ -80,6 +113,7 @@ export function OnboardingStepper({
           {steps.map((step) => (
             <StepRailItem
               currentStep={currentStep}
+              displayNumber={step.n}
               flowState={flowState}
               key={step.n}
               maxReachableStep={maxReachableStep}
@@ -97,6 +131,7 @@ export function OnboardingStepper({
 
 function StepRailItem({
   currentStep,
+  displayNumber,
   flowState,
   maxReachableStep,
   onStepChange,
@@ -104,6 +139,7 @@ function StepRailItem({
   completed,
 }: Readonly<{
   currentStep: OnboardingStepNumber;
+  displayNumber: number;
   flowState?: OnboardingFlowState;
   maxReachableStep: OnboardingStepNumber;
   onStepChange?: (step: OnboardingStepNumber) => void;
@@ -134,7 +170,7 @@ function StepRailItem({
           <Check aria-hidden size={15} weight="regular" />
         ) : (
           <span aria-hidden className="text-[12px] font-semibold tabular-nums">
-            {step.n}
+            {displayNumber}
           </span>
         )}
       </span>

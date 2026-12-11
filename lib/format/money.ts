@@ -1,13 +1,19 @@
+const USD_FORMAT = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 /**
- * Amounts below $100 use two decimals; $100+ deliberately rounds to whole dollars.
+ * Formats USD cents as `$N.NN` with the dollar sign first, no space, and two decimals
+ * (including `.00`) regardless of UI locale.
  */
-export function formatMoneyCents(cents: number): string {
+export function formatUsdCents(cents: number): string {
   if (cents < 0) {
-    return `-${formatMoneyCents(-cents)}`;
+    return `-${formatUsdCents(-cents)}`;
   }
-  const dollars = cents / 100;
-  if (dollars < 100) {
-    return `$${dollars.toFixed(2)}`;
-  }
-  return `$${Math.round(dollars).toLocaleString("en-US")}`;
+  return USD_FORMAT.format(cents / 100);
 }
+
+export const formatMoneyCents = formatUsdCents;

@@ -8,6 +8,7 @@ import type {
   AnalyzeBacklinksActionInput,
   LoadMoreBacklinkRowsAction,
 } from "@/lib/actions/backlinks";
+import type { BacklinksSnapshot } from "@/lib/backlinks/types";
 import type { BacklinkTargetScope } from "@/lib/providers/types";
 
 export type BacklinksLimit = 100 | 300 | 500 | 1000;
@@ -57,6 +58,7 @@ export type BacklinksWorkspaceProps = {
   analyzeAction: AnalyzeBacklinksAction;
   context: BacklinksWorkspaceContext;
   initialEstimate?: BacklinksEstimateView;
+  initialSnapshot?: BacklinksSnapshot | null;
   initialTarget?: string;
   loadMoreAction: LoadMoreBacklinkRowsAction;
   projectId: string;
@@ -76,6 +78,13 @@ export function recentTargetKey(target: RecentBacklinksTarget) {
     target.provider ?? "unknown",
     target.includeSubdomains ? "subdomains" : "no-subdomains",
   ].join(":");
+}
+
+export function initialBacklinksLimit(
+  snapshot: BacklinksSnapshot | null | undefined,
+): BacklinksLimit {
+  if (!snapshot?.rows.length) return 100;
+  return Math.min(1000, Math.max(100, snapshot.fetchedRowCount)) as BacklinksLimit;
 }
 
 export function scopeLabel(scope: BacklinkTargetScope) {

@@ -1,6 +1,6 @@
 {
   "projectSettingsConversions": {
-    "intro": "Konwersje definiuje się raz dla tego projektu. Każde podłączone źródło analityki trzyma własne dzienne liczby, a główne źródło jest widokiem domyślnym.",
+    "intro": "Konwersje definiuje się raz dla tego projektu. Każde podłączone źródło analityki przechowuje własne dzienne statystyki, a główne źródło stanowi widok domyślny.",
     "sources": {
       "title": "Źródła",
       "description": "Wybierz główne źródło widoku domyślnego. Zmiana zachowuje dane każdego źródła i dodaje notatkę na wykresie.",
@@ -9,17 +9,17 @@
       "connect": "Podłącz",
       "primary": "Główne",
       "primaryFor": "Główne źródło: {source}",
-      "last28": "{count} w ostatnich 28 dniach",
+      "last28": "{count} w ciągu ostatnich 28 dni",
       "lastDay": "Ostatni dzień z danymi: {date}",
       "noData": "Nie ma jeszcze danych o konwersjach",
       "ga4Together": "GA4 raportuje wszystkie kluczowe zdarzenia razem.",
-      "plausibleOrganic": "Konwersje celów z wyszukiwania organicznego, jedna dzienna liczba na stronę docelową.",
+      "plausibleOrganic": "Konwersje celów z wyszukiwania organicznego – jedna dzienna suma na stronę docelową.",
       "syncNow": "Synchronizuj teraz",
       "syncing": "Synchronizowanie…",
       "syncError": "Nie udało się zsynchronizować źródła.",
       "syncActivation": "Synchronizacja tego źródła wymaga płatnego planu. Aktywuj płatny plan, aby ją uruchomić. Zaimportowane dane pozostają dostępne.",
       "confirmTitle": "Zmienić główne źródło konwersji?",
-      "confirmBody": "Wykresy użyją {source} jako widoku domyślnego. Dotychczasowe dane zostają, a notatka wyjaśnia skok.",
+      "confirmBody": "Wykresy będą domyślnie korzystać ze źródła {source}. Dotychczasowe dane pozostaną bez zmian, a na wykresie dodamy notatkę wyjaśniającą ewentualną zmianę wartości.",
       "confirmAction": "Zmień główne źródło",
       "cancel": "Anuluj",
       "error": "Nie udało się zapisać głównego źródła."
@@ -29,19 +29,19 @@
       "description": "Włączone konwersje z ostatnich 28 dni, jedna kolumna na podłączone źródło.",
       "goal": "Konwersja",
       "primary": "Główne",
-      "notReported": "Nie raportowana",
+      "notReported": "Nieraportowana",
       "empty": "Brak włączonych konwersji z ostatnich 28 dni.",
       "tableLabel": "Konwersje według źródła"
     },
     "goals": {
       "title": "Konwersje",
-      "description": "Zmień nazwę konwersji w tym projekcie albo wyłącz jej liczenie. Nazwa w narzędziu zostaje taka, jak raportuje źródło.",
+      "description": "Zmień nazwę konwersji w tym projekcie albo wyłącz jej zliczanie. Nazwa w narzędziu pozostaje taka, jaką przesyła źródło.",
       "emptyTitle": "Nie ma jeszcze konwersji",
-      "emptyDescription": "Gdy podłączone źródło zaraportuje konwersję, pojawi się tutaj.",
+      "emptyDescription": "Gdy podłączone źródło zaraportuje konwersję, zobaczysz ją tutaj.",
       "sourceName": "Nazwa w narzędziu",
       "displayNameLabel": "Nazwa wyświetlana dla {name}",
       "enabled": "Włączona",
-      "countsRevenue": "Liczy przychód",
+      "countsRevenue": "Zlicza przychód",
       "last28": "Ostatnie 28 dni",
       "error": "Nie udało się zapisać konwersji."
     }

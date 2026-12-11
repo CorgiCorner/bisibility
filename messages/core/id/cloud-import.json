@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Buat token migrasi sekali pakai yang mengizinkan instance self-hosted mengirim datanya ke proyek hosted ini.",
+      "cloudLayoutDescription": "Cloud: penyiapan dan tugas impor terfokus untuk proyekmu.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Impor instance",
+      "instanceDescription": "Buat token migrasi sekali pakai yang mengizinkan instance bisibility lain mengirim datanya ke proyek ini.",
+      "instanceTitle": "Impor dari instance lain"
+    },
+    "screen": {
+      "backToSetup": "Kembali ke penyiapan",
+      "cloudSubtitle": "Buat token sekali pakai yang memungkinkan instance self-hosted mengirim datanya ke proyek ini.",
+      "cloudTitle": "Impor dari self-host",
+      "instanceSubtitle": "Buat token sekali pakai yang memungkinkan instance lain mengirim datanya ke proyek ini.",
+      "instanceTitle": "Impor dari instance lain",
+      "onboardSubtitle": "Hasil impor ini akan menjadi proyek hosted barumu.",
+      "onboardTitle": "Impor data self-hosted kamu",
+      "settings": "Pengaturan"
+    },
+    "source": {
+      "instance": "instance sumber",
+      "selfHost": "instance self-hosted"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Proyek",
+      "setupProgress": "Langkah {current, number} dari {total, number}"
+    },
+    "token": {
+      "activeDescription": "Nilainya disembunyikan. Buat ulang token jika kamu perlu menyalin nilainya.",
+      "activeTitle": "Ada token aktif",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Mengizinkan satu {source} mengirim ekspornya ke <workspace>{project}</workspace>.",
+      "copy": "Salin {label}",
+      "createdBy": "Dibuat oleh {email}",
+      "createdTitle": "Token dibuat",
+      "create": "Buat token migrasi",
+      "creating": "Membuat token",
+      "defaultSource": "instance self-hosted",
+      "destinationUrl": "URL tujuan",
+      "error": {
+        "create": "Gagal membuat token",
+        "generic": "Tindakan token migrasi gagal. Coba lagi.",
+        "notActive": "Token migrasi ini tidak aktif lagi. Buat token baru untuk melanjutkan.",
+        "rateLimited": "Terlalu banyak permintaan token migrasi. Coba beberapa saat lagi.",
+        "regenerate": "Gagal membuat ulang token",
+        "revoke": "Gagal mencabut token",
+        "tokenUsed": "Token migrasi ini sudah digunakan. Buat token baru untuk melanjutkan.",
+        "writeLocked": "Kontrol token migrasi tidak tersedia selama proyek ini dalam mode hanya baca. Kembali ke pengaturan migrasi untuk menyelesaikan atau membatalkan migrasi terlebih dahulu."
+      },
+      "expires": "Kedaluwarsa",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Kedaluwarsa sekarang} other {Kedaluwarsa dalam # menit}}",
+      "header": "Token migrasi",
+      "noneDescription": "Buat token untuk memulai impor. Token hanya ditampilkan sekali, kedaluwarsa dalam 60 menit, dan terpakai setelah impor berhasil.",
+      "noneTitle": "Tidak ada token aktif",
+      "noTokenIssued": "Tidak ada token yang diterbitkan. Tidak ada yang terekspos.",
+      "readOnlyRole": "Kontrol migrasi tersedia untuk admin dan pemilik proyek.",
+      "regenerating": "Membuat ulang token",
+      "remaining": "{count, plural, =0 {kedaluwarsa sekarang} other {# menit tersisa}}",
+      "reusable": "Dapat dipakai ulang",
+      "reusableDetails": "dapat dipakai ulang",
+      "revoke": "Cabut token",
+      "revoking": "Mencabut",
+      "roll": "Buat ulang token",
+      "scope": "Scope {scope}",
+      "scopeFull": "Seluruh proyek",
+      "scopeKeywords": "Keyword",
+      "security": {
+        "cloud": "Token hanya memberi akses impor ke proyek ini, tidak pernah ke provider atau tagihanmu. Token kedaluwarsa otomatis dan bisa dicabut kapan saja sebelum dipakai.",
+        "instance": "Token hanya memberi akses impor ke proyek ini, tidak pernah ke kredensial provider. Token kedaluwarsa otomatis dan bisa dicabut kapan saja sebelum dipakai."
+      },
+      "singleUse": "Sekali pakai",
+      "singleUseDetails": "sekali pakai",
+      "scopeLabel": "Scope",
+      "targetProject": "Proyek target",
+      "tryAgain": "Coba lagi",
+      "valueHidden": "Salin token ini sekarang. Demi keamanan, token tidak bisa ditampilkan lagi setelah kamu memuat ulang atau meninggalkan halaman ini."
+    },
+    "reachability": {
+      "copy": "Salin perintah",
+      "destinationFollowUp": "Gunakan URL HTTPS yang dihasilkan sebagai URL tujuan di sumber, dan biarkan perintah tetap berjalan sampai transfer selesai. <learnMore>Pelajari lebih lanjut</learnMore>.",
+      "intro": "Alamat ini hanya bisa dijangkau dari mesin ini. Publikasikan sementara memakai Quick Tunnel.",
+      "runningLocal": "Berjalan lokal?",
+      "sourceFollowUp": "Tempel URL HTTPS yang dihasilkan di sini, lalu jalankan lagi pengecekan kompatibilitas. <learnMore>Pelajari lebih lanjut</learnMore>.",
+      "unreachable": "Jika tujuan tidak bisa dijangkau dari instance ini, gunakan Cloudflare Tunnel sementara atau impor paket ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Transfer selesai. {visibility, select, none {} other {{visibility} }}Hubungkan ulang provider untuk melanjutkan pengecekan.",
+        "imported": "{items} diimpor. {visibility, select, none {} other {{visibility} }}Hubungkan ulang provider untuk melanjutkan pengecekan.",
+        "importedWithSkipped": "{items} diimpor. {skipped} dilewati. {visibility, select, none {} other {{visibility} }}Hubungkan ulang provider untuk melanjutkan pengecekan.",
+        "visibilityNote": "{count, plural, other {# baris riwayat yang diterima memiliki kedalaman yang tidak diketahui.}} Pengecekan dengan kedalaman yang tidak diketahui tidak memperbarui Visibilitas. Keyword yang terdampak tetap dihitung dalam total cakupan Visibilitas."
+      },
+      "counts": {
+        "alertRules": "{count, plural, other {# aturan peringatan}}",
+        "alertRulesSkipped": "{count, plural, other {# aturan peringatan}}",
+        "competitors": "{count, plural, other {# kompetitor}}",
+        "competitorsSkipped": "{count, plural, other {# kompetitor}}",
+        "history": "{count, plural, other {# baris riwayat}}",
+        "historySkipped": "{count, plural, other {# baris riwayat}}",
+        "historyUnknownDepth": "{count, plural, other {# baris riwayat diterima dengan kedalaman tidak diketahui}}",
+        "keywords": "{count, plural, other {# keyword}}",
+        "keywordsCreated": "{count, plural, other {# keyword baru}}",
+        "keywordsSkipped": "{count, plural, other {# keyword}}",
+        "notificationPreferences": "{count, plural, other {# preferensi notifikasi}}",
+        "notificationPreferencesSkipped": "{count, plural, other {# preferensi notifikasi}}",
+        "savedViews": "{count, plural, other {# tampilan tersimpan}}",
+        "savedViewsSkipped": "{count, plural, other {# tampilan tersimpan}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, other {# aturan peringatan diimpor}}",
+        "alertRulesSkipped": "{count, plural, other {# aturan peringatan dilewati}}",
+        "competitors": "{count, plural, other {# kompetitor diimpor}}",
+        "competitorsSkipped": "{count, plural, other {# kompetitor dilewati}}",
+        "history": "{count, plural, other {# baris riwayat diimpor}}",
+        "historySkipped": "{count, plural, other {# baris riwayat dilewati}}",
+        "historyUnknownDepth": "{count, plural, other {# baris riwayat diterima dengan kedalaman tidak diketahui}}",
+        "keywords": "{count, plural, other {# keyword diimpor}}",
+        "keywordsCreated": "{count, plural, other {# keyword baru dibuat}}",
+        "keywordsSkipped": "{count, plural, other {# keyword dilewati}}",
+        "notificationPreferences": "{count, plural, other {# preferensi notifikasi diimpor}}",
+        "notificationPreferencesSkipped": "{count, plural, other {# preferensi notifikasi dilewati}}",
+        "savedViews": "{count, plural, other {# tampilan tersimpan diimpor}}",
+        "savedViewsSkipped": "{count, plural, other {# tampilan tersimpan dilewati}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Unduh log error",
+      "failed": {
+        "fallback": "Impor tidak bisa diselesaikan. Buat token baru dan kirim lagi.",
+        "followUp": "Data yang sudah diimpor tetap ada di proyek ini.",
+        "stopped": "Transfer berhenti di {progress, number}%.",
+        "timedOut": "Waktu impor habis. Buat token baru dan kirim lagi."
+      },
+      "importingDescription": "Memindahkan keyword, riwayat peringkat, tag, dan aturan peringatan ke proyek ini.",
+      "importingPill": "Memindahkan",
+      "importingTitle": "Transfer sedang berlangsung",
+      "importJob": "Tugas impor",
+      "newToken": "Token baru",
+      "notesPill": "Catatan",
+      "notesTitle": "Dipulihkan dengan catatan",
+      "openProject": "Buka proyek",
+      "pending": "menunggu",
+      "readyDescription": "Bagikan token sekali pakai ke instance sumber untuk memulai transfer.",
+      "readyPill": "Siap",
+      "readyTitle": "Siap menerima",
+      "receivingDescription": "Menerima paket ekspor dari {source}.",
+      "receivingPill": "Menerima",
+      "receivingTitle": "Menerima paket",
+      "retryFromSource": "Lalu kirim lagi dari sumber.",
+      "successPill": "Selesai",
+      "successTitle": "Transfer selesai",
+      "failedPill": "Gagal",
+      "failedTitle": "Transfer gagal"
+    }
+  }
+}

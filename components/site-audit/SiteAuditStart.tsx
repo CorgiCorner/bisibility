@@ -50,13 +50,22 @@ export function SiteAuditStart({
   ) : null;
   if (!reportId)
     return (
-      <Card>
-        <p className="m-0 text-ui-body text-fg-muted">{description}</p>
-        {historyControl ? <div className="mt-3">{historyControl}</div> : null}
-        {form}
-        {!canRun ? (
-          <p className="mb-0 mt-3 text-ui-caption text-fg-muted">{t("readOnly")}</p>
-        ) : null}
+      <Card className="grid gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="grid max-w-xl gap-1">
+            <h2 className="m-0 text-base font-semibold tracking-[-0.01em] text-fg">
+              {t("findings.newAudit")}
+            </h2>
+            <p className="m-0 text-ui-body text-fg-muted">{description}</p>
+          </div>
+          {historyControl}
+        </div>
+        <div className="max-w-xl">
+          {form}
+          {!canRun ? (
+            <p className="mb-0 mt-3 text-ui-caption text-fg-muted">{t("readOnly")}</p>
+          ) : null}
+        </div>
       </Card>
     );
   return (

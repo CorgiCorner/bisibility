@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Članovi",
+      "description": "Svi koji imaju pristup domeni {domain}.",
+      "thisProject": "ovom projektu",
+      "accessSince": "Pristup projektu od {date}.",
+      "you": "Vi",
+      "updatingRole": "Promjena uloge...",
+      "inviteMember": "Pozovi člana",
+      "viewerAudit": "Promatrač / audit",
+      "role": {
+        "admin": "Admin",
+        "editor": "Urednik",
+        "owner": "Vlasnik",
+        "viewer": "Promatrač"
+      },
+      "roleDescription": {
+        "admin": "Postavke, članovi i ključevi",
+        "editor": "Ključne riječi, upozorenja i prikazi",
+        "viewer": "Dashboardi i izvozi"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Radnje za {name}",
+      "auditExplanation": "Promatrač / audit je upravljana audit uloga i ne može se prikazati kao obična uloga za dodjelu.",
+      "changeRole": "Promijeni ulogu",
+      "transferOwnership": "Prenesi vlasništvo",
+      "removeFromProject": "Ukloni iz projekta",
+      "backToActions": "Natrag na radnje"
+    },
+    "invite": {
+      "done": "Gotovo",
+      "cancel": "Odustani",
+      "sending": "Slanje",
+      "send": "Pošalji pozivnicu",
+      "title": "Pozovi člana tima",
+      "description": "Dobit će pristup domeni {domain}.",
+      "sentTitle": "Pozivnica poslana",
+      "sentDescription": "Pozivnica je poslana na {email}. Možete i izravno podijeliti ovu poveznicu.",
+      "copyLink": "Kopiraj poveznicu pozivnice",
+      "email": "Adresa e-pošte",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Unesite adresu e-pošte člana tima.",
+      "role": "Uloga",
+      "roleDescription": {
+        "admin": "Može upravljati postavkama, članovima tima i ključevima.",
+        "editor": "Može upravljati ključnim riječima, oznakama i pravilima upozorenja.",
+        "viewer": "Može pregledavati dashboarde, izvoze i izvješća."
+      }
+    },
+    "pending": {
+      "title": "Pozivnice na čekanju",
+      "description": "Poslane i još neprihvaćene.",
+      "empty": "Nema pozivnica na čekanju.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Pozivnica od {inviter}",
+      "expired": "Istekla",
+      "resend": "Pošalji ponovno",
+      "revokeFor": "Opozovi pozivnicu za {email}",
+      "resendSuccess": "Nova je pozivnica poslana na {email}.",
+      "expiresIn": "{unit, select, hour {istječe za {count, plural, one {# sat} few {# sata} other {# sati}}} day {istječe za {count, plural, one {# dan} few {# dana} other {# dana}}} other {istječe uskoro}}",
+      "expiredAgo": "{unit, select, hour {istekla prije {count, plural, one {# sat} few {# sata} other {# sati}}} day {istekla prije {count, plural, one {# dan} few {# dana} other {# dana}}} other {istekla}}",
+      "invitedAgo": "{unit, select, hour {poslana prije {count, plural, one {# sat} few {# sata} other {# sati}}} day {poslana prije {count, plural, one {# dan} few {# dana} other {# dana}}} other {poslana}}",
+      "invitedNow": "poslana upravo sada"
+    },
+    "roles": {
+      "title": "Uloge i pristup",
+      "description": "Što svaka uloga može; uloga se mijenja u retku člana.",
+      "capability": "Mogućnost",
+      "view": "Pregled dashboarda, ključnih riječi i izvoza",
+      "edit": "Dodavanje i uređivanje ključnih riječi, upozorenja i prikaza",
+      "delete": "Brisanje ključnih riječi, upozorenja i konkurenata",
+      "keys": "Stvaranje i opoziv API ključeva i webhookova",
+      "manage": "Pozivanje i upravljanje članovima",
+      "audit": "Čitanje audit zapisa",
+      "billing": "Naplata",
+      "ownership": "Prijenos vlasništva, brisanje projekta",
+      "permission": "{role}: {capability}: {allowed, select, true {dopušteno} other {nije dopušteno}}",
+      "footnote": "Projekt može imati samo jednog vlasnika, koji može prenijeti vlasništvo. Svaka promjena uloge upisuje se u audit zapis. Postojeća audit dopuštenja prikazuju se u retku člana i ne mogu se ovdje dodijeliti."
+    },
+    "errors": {
+      "teamChange": "Promjena tima nije uspjela.",
+      "roleChange": "Ulogu nije bilo moguće promijeniti.",
+      "inviteSend": "Pozivnicu nije bilo moguće poslati.",
+      "inviteUnavailable": "Pozivnice nisu dostupne za ovaj projekt.",
+      "inviteMailer": "Slanje e-pošte nije konfigurirano za pozivnice članovima tima.",
+      "memberExists": "Ovaj je korisnik već član.",
+      "memberNotEditable": "Ovog člana nije moguće uređivati.",
+      "inviteNotFound": "Pozivnica nije pronađena.",
+      "lastManager": "Na projektu mora ostati najmanje jedan admin ili vlasnik.",
+      "chooseNewOwner": "Odaberite drugog člana projekta koji će postati vlasnik.",
+      "inviteTemporarilyUnavailable": "Pozivnice su privremeno nedostupne. Pokušajte ponovno za koji trenutak.",
+      "inviteRateLimitedSeconds": "Poslano je previše pozivnica. Pokušajte ponovno za {count, plural, one {# sekundu} few {# sekunde} other {# sekundi}}.",
+      "inviteRateLimitedMinutes": "Poslano je previše pozivnica. Pokušajte ponovno za {count, plural, one {# minutu} few {# minute} other {# minuta}}.",
+      "inviteRecentlySentSeconds": "Ova je pozivnica nedavno poslana. Pokušajte ponovno za {count, plural, one {# sekundu} few {# sekunde} other {# sekundi}}.",
+      "inviteRecentlySentMinutes": "Ova je pozivnica nedavno poslana. Pokušajte ponovno za {count, plural, one {# minutu} few {# minute} other {# minuta}}.",
+      "action": "Radnju nad timom nije bilo moguće dovršiti."
+    }
+  }
+}

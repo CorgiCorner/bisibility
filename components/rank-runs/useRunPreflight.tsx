@@ -70,6 +70,36 @@ export function manualPreflightDepth(
   );
 }
 
+export class RankRunPreviewError extends Error {
+  readonly status: number;
+  readonly code: string | null;
+  readonly detailCode: string | null;
+  readonly detail: string | null;
+
+  constructor(options: {
+    status: number;
+    code?: string | null;
+    detailCode?: string | null;
+    detail?: string | null;
+  }) {
+    super("rank_run_preview_failed");
+    this.name = "RankRunPreviewError";
+    this.status = options.status;
+    this.code = options.code ?? null;
+    this.detailCode = options.detailCode ?? null;
+    this.detail = options.detail ?? null;
+  }
+}
+
+function problemTypeCode(typeValue: unknown): string | null {
+  if (typeof typeValue !== "string") return null;
+  const marker = "/problems/";
+  const idx = typeValue.lastIndexOf(marker);
+  if (idx < 0) return null;
+  const slug = typeValue.slice(idx + marker.length).trim();
+  return slug ? slug.replaceAll("-", "_") : null;
+}
+
 export async function previewRankCheckRunFromApp(
   input: PreviewRankCheckRunActionInput,
 ): Promise<RankCheckRunPreview> {
@@ -81,7 +111,29 @@ export async function previewRankCheckRunFromApp(
     method: "POST",
   });
   const payload: unknown = await response.json().catch(() => null);
-  if (!response.ok) throw new Error("rank_run_preview_failed");
+  if (!response.ok) {
+    const body =
+      payload && typeof payload === "object" ? (payload as Record<string, unknown>) : null;
+    const errors =
+      body?.errors && typeof body.errors === "object"
+        ? (body.errors as Record<string, unknown>)
+        : null;
+    const details =
+      body?.details && typeof body.details === "object"
+        ? (body.details as Record<string, unknown>)
+        : null;
+    throw new RankRunPreviewError({
+      status: response.status,
+      code: typeof body?.code === "string" ? body.code : problemTypeCode(body?.type),
+      detailCode:
+        typeof errors?.code === "string"
+          ? errors.code
+          : typeof details?.code === "string"
+            ? details.code
+            : null,
+      detail: typeof body?.detail === "string" ? body.detail : null,
+    });
+  }
   if (!payload || typeof payload !== "object" || !("data" in payload)) {
     throw new Error("rank_run_preview_failed");
   }

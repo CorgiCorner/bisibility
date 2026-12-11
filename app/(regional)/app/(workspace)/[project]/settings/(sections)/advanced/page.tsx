@@ -6,6 +6,7 @@ import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { setRestoreAlteredSerpResults } from "@/lib/actions/altered-results";
 import { exportCloudImportPackage } from "@/lib/actions/cloud";
+import { readProjectDataCache } from "@/lib/actions/project-data-cache";
 import {
   cancelMigration,
   enableMigrationHold,
@@ -20,6 +21,7 @@ import { configuredMigrationTargetOrigin } from "@/lib/migration/target-origin";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { getAuditLogView } from "@/lib/queries/audit";
 import { trackedProjectDomain } from "@/lib/schemas/project";
+import { unstable_rethrow } from "next/navigation";
 
 type AdvancedSettingsPageProps = { params: Promise<{ project: string }> };
 
@@ -37,14 +39,23 @@ export default async function AdvancedSettingsPage({
     access.project.writeMode === "active" && canProjectAction(role, "delete", "project");
   const canRestoreAlteredResults =
     access.project.writeMode === "active" && canProjectAction(role, "update", "project", "owner");
+  const canEditDataCache =
+    access.project.writeMode === "active" && canProjectAction(role, "update", "project");
   const canReadAudit = canReadProjectAudit(role);
   const deployment = deploymentMode();
-  const audit = canReadAudit ? await getAuditLogView(access.project.publicId) : null;
-  const messages = await loadCoreMessages(runtime.locale, [
-    "shared",
-    "projectSettingsShell",
-    "projectSettingsAdvanced",
-    "projectSettingsMigration",
+  const [audit, dataCache, messages] = await Promise.all([
+    canReadAudit ? getAuditLogView(access.project.publicId) : Promise.resolve(null),
+    readProjectDataCache({ projectId: access.project.publicId }).catch((error: unknown) => {
+      unstable_rethrow(error);
+      console.error("[settings] Project cache unavailable.");
+      return null;
+    }),
+    loadCoreMessages(runtime.locale, [
+      "shared",
+      "projectSettingsShell",
+      "projectSettingsAdvanced",
+      "projectSettingsMigration",
+    ]),
   ]);
   const actions = {
     cancelMigration: deployment === "self-host" && canManageMigration ? cancelMigration : undefined,
@@ -72,8 +83,10 @@ export default async function AdvancedSettingsPage({
             actions={actions}
             auditEntries={audit?.authorized ? audit.entries.slice(0, 5) : null}
             canDeleteProject={canDeleteProject}
+            canEditDataCache={canEditDataCache}
             canManageMigration={canManageMigration}
             canRestoreAlteredResults={canRestoreAlteredResults}
+            dataCache={dataCache}
             updateAlteredResults={setRestoreAlteredSerpResults}
             defaultMigrationTargetOrigin={
               deployment === "self-host" ? configuredMigrationTargetOrigin() : undefined

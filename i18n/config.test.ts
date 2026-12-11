@@ -31,11 +31,25 @@ describe("viewer locale resolution", () => {
       locale: "ja",
       source: "header",
     });
-    expect(resolveViewerLocale({ acceptLanguage: "de-DE,de;q=0.9" })).toMatchObject({
+    expect(resolveViewerLocale({ acceptLanguage: "zh-CN,zh;q=0.9" })).toMatchObject({
       configuredLocale: null,
       locale: "en",
       source: "default",
     });
+  });
+
+  it("maps a header to the shipped regional or written variant of its language", () => {
+    const fromHeader = (acceptLanguage: string) => resolveViewerLocale({ acceptLanguage }).locale;
+    expect(fromHeader("de-DE,de;q=0.9")).toBe("de");
+    expect(fromHeader("de-AT")).toBe("de");
+    expect(fromHeader("pt-BR")).toBe("pt-BR");
+    expect(fromHeader("pt")).toBe("pt-BR");
+    expect(fromHeader("pt-PT,pt;q=0.9")).toBe("pt-PT");
+    expect(fromHeader("no")).toBe("nb");
+    expect(fromHeader("nn-NO")).toBe("nb");
+    expect(fromHeader("nb-NO")).toBe("nb");
+    expect(fromHeader("es-MX")).toBe("es-ES");
+    expect(fromHeader("zh-CN,zh;q=0.9")).toBe("en");
   });
 
   it("keeps an explicit persisted locale ahead of a later cookie", () => {
@@ -73,7 +87,7 @@ describe("viewer locale resolution", () => {
   });
 
   it("ignores malformed locale input", () => {
-    expect(resolveViewerLocale({ acceptLanguage: "de-DE", cookieLocale: "../../pl" })).toEqual({
+    expect(resolveViewerLocale({ acceptLanguage: "zh-CN", cookieLocale: "../../pl" })).toEqual({
       configuredLocale: null,
       locale: "en",
       source: "default",
@@ -101,14 +115,20 @@ describe("locale URL segments", () => {
     expect(localeUrlSegment("ja")).toBe("ja");
     expect(localeUrlSegment("pl")).toBe("pl");
     expect(localeUrlSegment("en")).toBe("en");
+    expect(localeUrlSegment("pt-BR")).toBe("pt-br");
+    expect(localeUrlSegment("pt-PT")).toBe("pt-pt");
+    expect(localeUrlSegment("nb")).toBe("nb");
   });
 
   it("resolves only the canonical segment back to its internal locale code", () => {
     expect(parseLocaleUrlSegment("es")).toBe("es-ES");
     expect(parseLocaleUrlSegment("ja")).toBe("ja");
+    expect(parseLocaleUrlSegment("pt-br")).toBe("pt-BR");
+    expect(parseLocaleUrlSegment("de")).toBe("de");
     expect(parseLocaleUrlSegment("es-ES")).toBeUndefined();
+    expect(parseLocaleUrlSegment("pt-BR")).toBeUndefined();
     expect(parseLocaleUrlSegment("ES")).toBeUndefined();
-    expect(parseLocaleUrlSegment("de")).toBeUndefined();
+    expect(parseLocaleUrlSegment("zh")).toBeUndefined();
     expect(parseLocaleUrlSegment(42)).toBeUndefined();
   });
 
@@ -119,8 +139,9 @@ describe("locale URL segments", () => {
     expect(canonicalLocaleUrlSegment("es")).toBe("es");
     expect(canonicalLocaleUrlSegment("JA")).toBe("ja");
     expect(canonicalLocaleUrlSegment("Pl")).toBe("pl");
+    expect(canonicalLocaleUrlSegment("pt-BR")).toBe("pt-br");
     expect(canonicalLocaleUrlSegment("en")).toBeUndefined();
-    expect(canonicalLocaleUrlSegment("de")).toBeUndefined();
+    expect(canonicalLocaleUrlSegment("zh")).toBeUndefined();
     expect(canonicalLocaleUrlSegment("")).toBeUndefined();
   });
 });

@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Запуски",
+      "runsSections": "Розділи запусків",
+      "schedules": "Розклади"
+    },
+    "filters": {
+      "active": "Активні",
+      "all": "Усі",
+      "allSources": "Усі джерела",
+      "allStatuses": "Усі статуси",
+      "finished": "Завершені",
+      "needsAttention": "Потребують уваги",
+      "rankChecks": "Перевірки позицій",
+      "runSource": "Джерело запуску",
+      "runStatus": "Статус запуску",
+      "searchConsole": "Search Console",
+      "source": "Джерело:",
+      "status": "Статус:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Перегляньте історію запусків або виберіть інший статус, щоб знайти завершені завдання.",
+      "activeTitle": "Немає запусків, що виконуються",
+      "clearFilters": "Очистити фільтри",
+      "filteredDescription": "Змініть або очистьте фільтри, щоб побачити інші запуски.",
+      "filteredTitle": "Немає відповідних запусків",
+      "historyDescription": "Тут з’являться перевірки позицій, запуски Prompt Tracker та імпорти з Search Console.",
+      "historyTitle": "Запусків ще немає",
+      "loadError": "Не вдалося завантажити запуски",
+      "manageSchedules": "Керувати розкладами",
+      "nextPage": "Наступна сторінка",
+      "openSearchConsole": "Відкрити Search Console",
+      "plannedDescription": "Заплановані перевірки позицій з’являються тут до їхнього старту.",
+      "plannedSearchConsoleDescription": "Імпорти з Search Console не мають розкладів.",
+      "plannedSearchConsoleTitle": "Немає майбутніх запусків Search Console",
+      "plannedTitle": "Немає майбутніх запусків",
+      "returnToFirstPage": "Повернутися на першу сторінку",
+      "runCount": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}",
+      "runs": "Запуски",
+      "searchConsoleDescription": "Імпортуйте дані Search Console, щоб зберігати тут історію запусків імпорту.",
+      "searchConsoleTitle": "Запусків Search Console ще немає",
+      "staleDescription": "Курсор більше не відповідає цим фільтрам. Поверніться на першу сторінку, щоб продовжити.",
+      "staleTitle": "Ця сторінка запусків застаріла",
+      "tryAgainDescription": "Спробуйте ще раз. Якщо проблема не зникне, поверніться на першу сторінку.",
+      "upcomingRuns": "Майбутні запуски",
+      "viewHistory": "Переглянути історію запусків"
+    },
+    "table": {
+      "actions": "Дії",
+      "actual": "фактично",
+      "cost": "Вартість",
+      "finalizedDays": "Завершені дні",
+      "notAvailable": "Недоступно",
+      "notStarted": "Не розпочато",
+      "operation": "Завдання",
+      "plannedUpdateFailed": "Не вдалося оновити запланований запуск. Спробуйте ще раз.",
+      "progress": "Прогрес",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Запуски проєкту",
+      "rankCheck": "Перевірка позицій",
+      "rankCheckApi": "Перевірка позицій через API",
+      "rankCheckManual": "Ручна перевірка позицій",
+      "rankCheckRetry": "Повторна перевірка позицій",
+      "rankCheckScheduled": "Перевірка позицій за розкладом",
+      "scope": "Охоплення",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Імпорт із Search Console",
+      "started": "Розпочато",
+      "status": "Статус",
+      "statusLegend": "Значення статусів",
+      "submitted": "Надіслано",
+      "targets": "Цілі",
+      "type": "Тип",
+      "unit": "Одиниця",
+      "updatingPlannedRun": "Оновлення запланованого запуску",
+      "keywordCount": "{count, plural, one {# ключове слово} few {# ключові слова} many {# ключових слів} other {# ключового слова}}",
+      "reviewIssue": "Переглянути проблему",
+      "reviewUsage": "Перевірити бюджет і використання",
+      "usageUnconfirmed": "Використання потребує підтвердження",
+      "connectProvider": "Підключіть сумісного провайдера",
+      "providerUnavailable": "Провайдер недоступний",
+      "workerUnavailable": "Воркер недоступний",
+      "marketPaused": "Ринок призупинено",
+      "noActiveKeywords": "Немає активних ключових слів",
+      "reviewBlocker": "Перевірте, що блокує цей запуск",
+      "targetProgress": "{completed, number} / {total, plural, one {# ціль} few {# цілі} many {# цілей} other {# цілі}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# завершений день} few {# завершені дні} many {# завершених днів} other {# завершеного дня}}",
+      "aiTrackingRun": "Вимірювання Prompt Tracker",
+      "sampleCount": "Вибірки: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# вибірка} few {# вибірки} many {# вибірок} other {# вибірки}}",
+      "costUnknown": "Вартість не підтверджено",
+      "knownCost": "Зафіксована вартість: {cost} + непідтверджена частина",
+      "actualCost": "Вартість {cost}",
+      "planRequired": "Заблоковано: потрібен тариф",
+      "verifyProvider": "Заблоковано: перевірте провайдера",
+      "blockReason": "Заблоковано: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Дії для «{title}»",
+      "deleteRun": "Видалити запуск",
+      "plannedUpdateFailed": "Не вдалося оновити запланований запуск. Спробуйте ще раз.",
+      "runNow": "Запустити зараз",
+      "skipOnce": "Пропустити один раз",
+      "viewDetails": "Переглянути деталі"
+    },
+    "timeline": {
+      "all": "Усі",
+      "active": "Виконуються",
+      "upcoming": "Очікують на старт",
+      "history": "Історія",
+      "sections": "Хронологія запусків",
+      "activeHint": "Спочатку ті, що стартували раніше",
+      "upcomingHint": "Спочатку найближчі.",
+      "historyHint": "Спочатку нещодавно завершені",
+      "noActiveKeywords": "Немає активних ключових слів",
+      "when": "Коли",
+      "finishedAt": "Завершено",
+      "plannedFor": "Заплановано на",
+      "retryFrom": "Повтор з",
+      "readyFrom": "Готово з",
+      "parallelWorkers": "Воркери можуть працювати паралельно.",
+      "oldestFirst": "Спочатку старі",
+      "newestFirst": "Спочатку нові",
+      "waiting": "Очікують на старт",
+      "waitingHint": "Запуски в очікуванні. Дати показано так, як їх зафіксовано.",
+      "due": "Час старту минув",
+      "dueHint": "Завдання в очікуванні, для яких минув зафіксований час старту або повтору.",
+      "later": "Заплановано пізніше",
+      "laterHint": "Очікують на запланований час у майбутньому.",
+      "pastFailuresHint": "Минулі запуски, що завершилися з проблемою. Це не поточні запуски в очікуванні.",
+      "attention": "Потребують уваги",
+      "pastScheduled": "Запланований час минув",
+      "pastScheduledDays": "Не розпочато · {count, plural, one {на # день пізніше запланованого часу} few {на # дні пізніше запланованого часу} many {на # днів пізніше запланованого часу} other {на # дня пізніше запланованого часу}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Заплановано",
+        "description": "Вимірювання ШІ очікує на старт."
+      },
+      "running": {
+        "label": "Виконується",
+        "description": "Вибірки вимірювання ШІ обробляються."
+      },
+      "completed": {
+        "label": "Завершено",
+        "description": "Вимірювання ШІ завершено."
+      },
+      "partial": {
+        "label": "Частково",
+        "description": "Успішно завершено лише частину вимірювання ШІ."
+      },
+      "blocked": {
+        "label": "Заблоковано",
+        "description": "Не вдалося продовжити вимірювання ШІ."
+      },
+      "failed": {
+        "label": "Помилка",
+        "description": "Вимірювання ШІ завершилося з помилкою."
+      },
+      "cancelled": {
+        "label": "Скасовано",
+        "description": "Вимірювання ШІ скасовано."
+      },
+      "skipped": {
+        "label": "Пропущено",
+        "description": "Вимірювання ШІ пропущено. Перегляньте причину."
+      },
+      "cost_limit_exceeded": {
+        "label": "Перевищено ліміт вартості",
+        "description": "Вимірювання ШІ пропущено, оскільки перевищено його ліміт вартості."
+      },
+      "status_unavailable": {
+        "label": "Статус недоступний",
+        "description": "Не вдалося визначити стан вимірювання ШІ."
+      }
+    },
+    "aiResults": {
+      "title": "Результати Prompt Tracker",
+      "back": "Назад до запусків",
+      "next": "Наступні вибірки",
+      "empty": "Для цього запуску не збережено жодної вибірки.",
+      "answer": "Збережена відповідь",
+      "citations": "Цитовані сторінки",
+      "observed": "Час спостереження",
+      "model": "Модель",
+      "measurement": "Вимірювання",
+      "measurements": {
+        "answer_present": "Відповідь доступна",
+        "aio_not_present": "AI Overview відсутній",
+        "partial": "Частковий результат",
+        "unavailable": "Недоступно",
+        "failed": "Помилка",
+        "unknown": "Невідомо"
+      }
+    },
+    "summary": {
+      "title": "Зведення перевірки",
+      "withdrawn": "Це зведення відкликано.",
+      "down": "Падіння",
+      "up": "Зростання",
+      "failed": "Помилка",
+      "under_review": "На розгляді",
+      "quiet": "Без змін / нові",
+      "unavailable": "Недоступна перевірка",
+      "openRuns": "Відкрити на сторінці запусків",
+      "thresholds": "Топ-{topN}; зміна на {positionMove}+ позицій",
+      "version": "Версія зведення {version}",
+      "keyword": "Ключове слово",
+      "market": "Ринок",
+      "positions": "Попередня → поточна",
+      "incident": "{count, plural, one {# пов’язаний інцидент} few {# пов’язані інциденти} many {# пов’язаних інцидентів} other {# пов’язаного інциденту}}",
+      "run": "Запуск {run}",
+      "classification": "Класифікація на момент читання: {classification}",
+      "noResult": "Немає результату"
+    }
+  }
+}

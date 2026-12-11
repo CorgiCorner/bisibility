@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Experimentelle Module",
+    "description": "Aktiviere ein experimentelles Modul für dieses Projekt. Deaktivierte Module sind in der Navigation nicht verfügbar.",
+    "module": {
+      "competitors": "Wettbewerber"
+    },
+    "saveError": "Die experimentellen Module konnten nicht gespeichert werden."
+  }
+}

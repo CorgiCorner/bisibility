@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Bu kurulumda henüz hesap yok. Kurulumu bitirmek için yönetici hesabını oluşturun.",
+      "email": "E-posta adresi",
+      "name": "Adınız",
+      "notice": "İlk hesap kurulum yöneticisi olur. Diğer herkes kurulumdan sonra normal şekilde oturum açar.",
+      "sendCode": "Devam",
+      "sendingCode": "Kod gönderiliyor...",
+      "title": "bisibility’ye hoş geldiniz"
+    },
+    "errors": {
+      "alreadyCompleted": "Yönetici kurulumu zaten tamamlandı. Devam etmek için oturum açın.",
+      "complete": "Kurulum tamamlanamadı. Yeniden deneyin.",
+      "expiredCode": "Kod hatalı veya süresi dolmuş. Yeni bir kod isteyip yeniden deneyin.",
+      "requestCode": "Kod gönderilemedi. Sunucunuzun e-posta yapılandırmasını kontrol edip yeniden deneyin."
+    },
+    "frame": {
+      "version": "kendi sunucusunda · v{version}"
+    },
+    "metadata": {
+      "description": "Bu bisibility kurulumu için yönetici hesabını oluşturun.",
+      "title": "bisibility’yi kurun"
+    },
+    "noMailer": {
+      "codeLog": "[auth] {email} için oturum açma OTP kodu: ******",
+      "description": "E-posta gönderimi henüz yapılandırılmadı, bu yüzden kodunuz sunucu günlüklerine yazıldı. Kodu orada görmeniz, bu sunucuyu yönettiğinizi gösterir.",
+      "title": "Kodu günlüklerden alın"
+    },
+    "recovery": {
+      "complete": "Kurulumu tamamla",
+      "completing": "Kurulum tamamlanıyor"
+    },
+    "status": {
+      "administratorExists": "Bu kurulumun zaten bir yöneticisi var. Yönetici erişimi gerekiyorsa yöneticiden isteyin. Bir sunucu operatörü de rolü komut satırından yeniden atayabilir.",
+      "complete": "Kurulum tamamlandı",
+      "finish": "Yönetici kurulumunu bitirin",
+      "goToApp": "Uygulamaya git",
+      "pending": "Bu kurulumun yöneticisi yok. Oturum açmış hesabınız kurulumu şimdi tamamlayabilir.",
+      "switchAccount": "Hesabı değiştir",
+      "switchAccountAria": "Oturumu kapatıp hesabı değiştirin"
+    },
+    "stepper": {
+      "label": "Kurulum",
+      "progress": "Kurulum ilerlemesi"
+    },
+    "success": {
+      "adminPanel": "Yönetici panelini aç",
+      "continue": "Projenize gidin",
+      "description": "Kurulum tamamlandı. Artık bu sistemi siz yönetiyorsunuz. Şimdi bir veri sağlayıcısı bağlayın ve ilk anahtar kelimelerinizi ekleyin.",
+      "emailDescription": "Diğer kullanıcıların oturum açma kodları için çalışan bir e-posta sağlayıcısı gerekir. Kimseyi davet etmeden önce sunucu yapılandırmanıza bir sağlayıcı ekleyin.",
+      "emailTitle": "Sırada: e-posta gönderimini yapılandırın.",
+      "title": "Yöneticisiniz"
+    },
+    "verify": {
+      "changeEmail": "Farklı bir e-posta kullan",
+      "description": "<recipient>{email}</recipient> adresine 6 haneli bir kod gönderdik. Adresi doğrulamak için kodu girin.",
+      "resend": "Kodu yeniden gönder",
+      "submit": "Doğrula ve hesap oluştur",
+      "submitting": "Yönetici hesabı oluşturuluyor...",
+      "title": "Gelen kutunuzu kontrol edin"
+    },
+    "validation": {
+      "email": "Geçerli bir e-posta adresi girin.",
+      "nameLong": "Adınız en fazla 100 karakter olabilir.",
+      "nameRequired": "Adınızı girin.",
+      "otp": "6 haneli kodu girin."
+    }
+  }
+}

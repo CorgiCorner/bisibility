@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Conversiile se definesc o singură dată pentru acest proiect. Fiecare sursă de analytics conectată își păstrează propriile totaluri zilnice, iar sursa principală este vizualizarea implicită.",
+    "sources": {
+      "title": "Surse",
+      "description": "Alege sursa principală pentru vizualizarea implicită. Dacă o schimbi, datele fiecărei surse rămân și se adaugă o notă pe grafic.",
+      "connected": "Conectată",
+      "notConnected": "Neconectată",
+      "connect": "Conectează",
+      "primary": "Principală",
+      "primaryFor": "Sursă principală: {source}",
+      "last28": "{count} în ultimele 28 de zile",
+      "lastDay": "Ultima zi cu date: {date}",
+      "noData": "Încă nu există date de conversie",
+      "ga4Together": "GA4 raportează toate evenimentele cheie împreună.",
+      "plausibleOrganic": "Conversii ale obiectivelor din căutarea organică, câte un total zilnic pentru fiecare pagină de destinație.",
+      "syncNow": "Sincronizează acum",
+      "syncing": "Se sincronizează...",
+      "syncError": "Sursa nu a putut fi sincronizată.",
+      "syncActivation": "Sincronizarea acestei surse necesită un plan cu plată. Activează un plan cu plată ca să o sincronizezi. Datele deja importate rămân disponibile.",
+      "confirmTitle": "Schimbi sursa principală de conversii?",
+      "confirmBody": "Graficele vor folosi {source} ca vizualizare implicită. Datele existente rămân, iar o notă explică un eventual salt.",
+      "confirmAction": "Schimbă sursa principală",
+      "cancel": "Anulează",
+      "error": "Sursa principală nu a putut fi salvată."
+    },
+    "comparison": {
+      "title": "Toate sursele, una lângă alta",
+      "description": "Conversii activate în ultimele 28 de zile, câte o coloană pentru fiecare sursă conectată.",
+      "goal": "Conversie",
+      "primary": "Principală",
+      "notReported": "Neraportată",
+      "empty": "Nicio conversie activată în ultimele 28 de zile.",
+      "tableLabel": "Conversii pe sursă"
+    },
+    "goals": {
+      "title": "Conversii",
+      "description": "Redenumește o conversie pentru acest proiect sau oprește numărarea ei. Numele din instrument rămâne așa cum îl raportează sursa.",
+      "emptyTitle": "Nicio conversie încă",
+      "emptyDescription": "Când o sursă conectată raportează o conversie, apare aici.",
+      "sourceName": "Nume în instrument",
+      "displayNameLabel": "Nume afișat pentru {name}",
+      "enabled": "Activată",
+      "countsRevenue": "Include veniturile",
+      "last28": "Ultimele 28 de zile",
+      "error": "Conversia nu a putut fi salvată."
+    }
+  }
+}

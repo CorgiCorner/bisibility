@@ -1,5 +1,6 @@
 "use client";
 
+import type { ExistingKeyword } from "@/components/keywords/AddKeywordCsvReviewModel";
 import { Button } from "@/components/ui/Button";
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { Input } from "@/components/ui/Input";
@@ -9,15 +10,25 @@ import {
   fieldLabelClass,
   fieldMetaClass,
 } from "@/lib/keywords/add-keyword-drawer-shared";
+import { decodeKeywordImportCsv } from "@/lib/keywords/import-csv-parser";
+import {
+  analyzeManualKeywordDraft,
+  extractKeywordsFromQuickFile,
+} from "@/lib/keywords/manual-keyword-draft";
+import { KEYWORD_IMPORT_MAX, KEYWORD_TEXT_MAX } from "@/lib/schemas/keyword";
+import { UploadSimpleIcon as UploadSimple } from "@phosphor-icons/react/dist/csr/UploadSimple";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { type ChangeEvent, type ReactNode, useMemo, useState } from "react";
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 
 type AddKeywordManualPanelProps = {
   count: number;
   domain?: string;
   errors: FieldErrors<AddKeywordDrawerForm>;
+  existingKeywords?: readonly ExistingKeyword[];
+  keywordsValue?: string;
   onAppendTag: (tag: string) => void;
+  onLoadFileKeywords?: (keywords: string[]) => void;
   onTagsChange: (value: string) => void;
   register: UseFormRegister<AddKeywordDrawerForm>;
   tagSuggestions: readonly string[];
@@ -29,7 +40,10 @@ export function AddKeywordManualPanel({
   count,
   domain,
   errors,
+  existingKeywords = [],
+  keywordsValue = "",
   onAppendTag,
+  onLoadFileKeywords,
   onTagsChange,
   register,
   tagSuggestions,
@@ -37,6 +51,27 @@ export function AddKeywordManualPanel({
   trackingControls,
 }: Readonly<AddKeywordManualPanelProps>) {
   const t = useTranslations("projectRankTracker.keywordImport.management.add");
+  const [fileError, setFileError] = useState<string | null>(null);
+  const draft = useMemo(
+    () => analyzeManualKeywordDraft(keywordsValue, existingKeywords),
+    [existingKeywords, keywordsValue],
+  );
+  const displayCount = keywordsValue ? draft.uniqueCount : count;
+
+  async function handleFileUpload(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file || !onLoadFileKeywords) return;
+    setFileError(null);
+    try {
+      const text = decodeKeywordImportCsv(await file.arrayBuffer());
+      const extracted = extractKeywordsFromQuickFile(text);
+      if (extracted.length > 0) onLoadFileKeywords(extracted);
+    } catch (error) {
+      setFileError(error instanceof Error ? error.message : t("csvMalformed"));
+    }
+  }
   return (
     <>
       <div>
@@ -58,6 +93,55 @@ export function AddKeywordManualPanel({
           placeholder={t("keywordPlaceholder")}
           {...register("keywords")}
         />
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          {onLoadFileKeywords ? (
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-2.5 py-1 text-[11.5px] font-medium text-fg-muted transition-colors hover:border-border-control hover:text-fg focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid">
+              <UploadSimple aria-hidden size={14} weight="regular" />
+              <span>{t("uploadFile")}</span>
+              <input
+                accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"
+                className="sr-only"
+                onChange={(event) => void handleFileUpload(event)}
+                type="file"
+              />
+            </label>
+          ) : (
+            <span />
+          )}
+          <span
+            className={`font-sans tabular-nums text-[11px] ${
+              draft.overLimit ? "font-medium text-red-text" : "text-fg-muted"
+            }`}
+          >
+            {t("quotaCount", {
+              count: String(displayCount),
+              max: String(KEYWORD_IMPORT_MAX),
+            })}
+          </span>
+        </div>
+        {draft.duplicateCount > 0 || draft.alreadyTrackedCount > 0 || draft.tooLongCount > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-fg-muted">
+            {draft.duplicateCount > 0 ? (
+              <span>{t("duplicateLines", { count: String(draft.duplicateCount) })}</span>
+            ) : null}
+            {draft.alreadyTrackedCount > 0 ? (
+              <span>{t("alreadyTracked", { count: String(draft.alreadyTrackedCount) })}</span>
+            ) : null}
+            {draft.tooLongCount > 0 ? (
+              <span className="text-red-text">
+                {t("tooLongLines", {
+                  count: String(draft.tooLongCount),
+                  max: String(KEYWORD_TEXT_MAX),
+                })}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        {fileError ? (
+          <p className="mt-2 font-sans tabular-nums text-[11.5px] text-red-text" role="alert">
+            {fileError}
+          </p>
+        ) : null}
         {errors.keywords ? (
           <p className="mt-2 font-sans tabular-nums text-[11.5px] text-red-text">
             {errors.keywords.message}

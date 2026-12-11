@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Přidat štítek",
+      "choose": "Štítek",
+      "check": "Zkontrolovat Core Web Vitals",
+      "clear": "Vymazat",
+      "remove": "Odebrat štítek",
+      "selected": "{count, plural, one {Vybráno: #} few {Vybráno: #} many {Vybráno: #} other {Vybráno: #}}"
+    },
+    "byTag": {
+      "addToPages": "Přidat na stránky",
+      "cancel": "Zrušit",
+      "columns": {
+        "actions": "Akce",
+        "existing": "Stávající",
+        "keywords": "Klíčová slova",
+        "new": "Nové",
+        "removed": "Odebrané",
+        "pages": "Stránky",
+        "rule": "Pravidlo",
+        "tag": "Štítek",
+        "type": "Typ"
+      },
+      "edit": "Upravit pravidlo",
+      "empty": "Na stránkách zatím nejsou žádné štítky.",
+      "hide": "Skrýt",
+      "keywordOnly": "{count, plural, one {# další štítek je jen na klíčových slovech: {names}} few {# další štítky jsou jen na klíčových slovech: {names}} many {# dalšího štítku je jen na klíčových slovech: {names}} other {# dalších štítků je jen na klíčových slovech: {names}}}",
+      "kind": {
+        "manual": "Ručně",
+        "path_pattern": "Vzor cesty",
+        "sitemap": "Sitemap",
+        "url_list": "Seznam URL"
+      },
+      "lead": "Jedna sada štítků pro celý projekt: stejný štítek může být na stránkách i na klíčových slovech.",
+      "manage": "Spravovat štítky v nastavení",
+      "remove": "Odebrat ze stránek",
+      "removeBody": "Štítek na klíčových slovech zůstane. Vazby na stránky a pravidlo stránky se odeberou.",
+      "removeConfirm": "Odebrat ze stránek",
+      "removeTitle": "Odebrat {name} ze stránek",
+      "ruleHand": "přidáno ručně",
+      "ruleUrls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}",
+      "show": "Zobrazit",
+      "tableLabel": "Štítky na stránkách"
+    },
+    "columns": {
+      "aiCitations": "Citace AI",
+      "clicks": "Kliknutí",
+      "conversions": "Konv.",
+      "conversionsConnect": "Připojit analytiku",
+      "conversionsEmpty": "V tomto období nemá stránka žádné konverze.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Zobr.",
+      "index": "Index",
+      "keywords": "Klíčová slova",
+      "openUrl": "Otevřít {path}",
+      "page": "Stránka",
+      "position": "Poz.",
+      "sessions": "Relace",
+      "sitemap": "Sitemap",
+      "status": "Stav",
+      "tags": "Štítky",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Přidat poznámku",
+      "annotationLabel": "Okamžik změny",
+      "annotationOption": "Anotace · {date} · {title}",
+      "caveat": "Je to směr, ne důkaz. Jiné události, třeba aktualizace Google, působí na obě skupiny. Sledujte značky G.",
+      "changed": "Změněné",
+      "chartLabel": "Indexovaná změna",
+      "chooseAnnotation": "Vyberte anotaci",
+      "dayOf": "Den {day, number} z 28. Procentní změna metriky {metric} oproti {day, plural, one {dni} few {# dnům} many {# dne} other {# dnům}} před změnou.",
+      "differenceLabel": "Rozdíl",
+      "emptyAnnotations": "Zatím žádné anotace.",
+      "emptyAnnotationsAction": "Přidat poznámku",
+      "emptyOverlap": "Tyto štítky pokrývají stejné stránky, takže nezůstává žádná skupina beze změny.",
+      "emptyTags": "Zatím žádné štítky stránek.",
+      "emptyTagsAction": "Označit stránky",
+      "finished": "Dokončeno",
+      "forecastLabel": "Očekáváno k dnešku",
+      "forecastUnavailable": "Předpověď v této verzi není k dispozici",
+      "groupDetail": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}, {metric} oproti stavu předtím",
+      "madeToday": "Změna proběhla dnes. První výsledky budou k dispozici zítra.",
+      "metric": {
+        "clicks": "Kliknutí",
+        "impressions": "Zobrazení",
+        "sessions": "Relace"
+      },
+      "metricLabel": "Metrika",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Sleduje se",
+      "notEnough": "Málo dat",
+      "notEnoughClicks": "Málo dat u kliknutí, zkuste zobrazení",
+      "overlap": "{count, plural, one {# stránka je v obou štítcích a z obou skupin se vynechává.} few {# stránky jsou v obou štítcích a z obou skupin se vynechávají.} many {# stránky je v obou štítcích a z obou skupin se vynechává.} other {# stránek je v obou štítcích a z obou skupin se vynechává.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} b. oproti nezměněným stránkám} negative {{points, number} b. oproti nezměněným stránkám} other {0 b. oproti nezměněným stránkám}}",
+      "seriesChanged": "Změněné stránky",
+      "seriesUnchanged": "Nezměněné stránky",
+      "source": {
+        "analytics": "primární analytika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Štítek: {name} · {pages, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+      "unchanged": "Beze změny",
+      "unconnected": "Pro tuto metriku připojte {source}",
+      "waiting": "Čeká"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {Zkontrolována # stránka} few {Zkontrolovány # stránky} many {Zkontrolováno # stránky} other {Zkontrolováno # stránek}}.",
+      "error": {
+        "invalid_key": "API klíč PageSpeed Insights byl odmítnut.",
+        "no_sample": "Vyberte stránky, které patří do tohoto projektu.",
+        "not_connected": "Před kontrolou připojte PageSpeed Insights.",
+        "quota": "Kvóta PageSpeed Insights je vyčerpaná. Zkuste to později."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Ke zlepšení",
+      "none": "-",
+      "pass": "Vyhovuje",
+      "poor": "Špatné",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Data z provozu od skutečných uživatelů",
+        "lab": "Laboratorní odhad",
+        "origin": "Data z provozu pro celý web"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Později přidané stránky se přiřadí automaticky",
+      "cancel": "Zrušit",
+      "errors": {
+        "exclude_invalid": "Zadejte vzor vyloučení, který začíná na /.",
+        "invalid_url": "Zadejte cestu nebo URL na tomto webu.",
+        "must_start_with_slash": "Vzor musí začínat na /.",
+        "required": "Zadejte vzor.",
+        "sitemap_required": "Vyberte sitemap.",
+        "tag_required": "Zadejte název štítku.",
+        "too_long": "Tento vzor je příliš dlouhý.",
+        "too_many_urls": "Pravidlo může obsahovat nejvýše 2 000 URL.",
+        "too_many_wildcards": "Vzor může mít nejvýše 16 zástupných znaků."
+      },
+      "exclude": "Vyloučit",
+      "excludeAdd": "Přidat",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Odebrat {pattern}",
+      "handNote": "Žádné pravidlo stránky nepřiřazuje. Přidejte tento štítek na stránky ručně.",
+      "keywordHint": "{name} už je u {count, plural, one {# klíčového slova} few {# klíčových slov} many {# klíčového slova} other {# klíčových slov}}",
+      "pattern": "Vzor",
+      "patternHint": "'{slug}' = jeden segment cesty. * = cokoli.",
+      "preview": "{count, plural, one {Odpovídá # stránka} few {Odpovídají # stránky} many {Odpovídá # stránky} other {Odpovídá # stránek}}",
+      "previewFailed": "Náhled se nepodařilo načíst.",
+      "previewMore": "a ještě {count, number}",
+      "rule": "Pravidlo",
+      "save": "Uložit štítek",
+      "saveFailed": "Štítek se nepodařilo uložit.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Vyberte sitemap",
+      "sitemapEmpty": "Zatím není známá žádná URL sitemapu.",
+      "tag": "Štítek",
+      "tagHint": "Vyberte existující štítek, nebo zadejte nový.",
+      "tagKeywords": "Označit i klíčová slova, která míří na tyto stránky",
+      "titleEdit": "Upravit {name}",
+      "titleNew": "Nový štítek",
+      "urls": "Seznam URL",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Stránka se zde objeví, jakmile některý zdroj zaznamená její URL. Stránky mohou poskytovat tyto zdroje.",
+      "filtered": "Těmto filtrům neodpovídají žádné stránky.",
+      "title": "Zatím žádné stránky"
+    },
+    "existing": {
+      "allTags": "Všechny štítky",
+      "columns": {
+        "existing": "Stávající",
+        "existingMetric": "Stávající {metric}",
+        "fresh": "Nové",
+        "freshMetric": "Nové {metric}",
+        "share": "Podíl z nových",
+        "tag": "Štítek"
+      },
+      "disabled": "Zdroj {source} není připojen",
+      "disabledConversions": "Pro graf konverzí připojte analytiku",
+      "emptyBody": "Snímek je datum a seznam URL, které toho dne existovaly. Metriky zůstávají u každého zdroje, takže každou metriku lze rozdělit na stránky ze dne snímku a na stránky přidané později.",
+      "emptyTitle": "Zatím žádný snímek stránek",
+      "metric": {
+        "ai_cites": "Citace AI",
+        "clicks": "Kliknutí",
+        "conversions": "Konverze",
+        "option": "{metric} · {source}",
+        "sessions": "Relace"
+      },
+      "metricLabel": "Metrika",
+      "noSource": "Připojte Search Console, analytiku nebo viditelnost AI, abyste mohli porovnat stránky ze dne snímku se stránkami přidanými později.",
+      "rolling": "Relace používají poslední klouzavé okno 28 dní, ne denní součet.",
+      "series": {
+        "existing": "Stávající stránky",
+        "fresh": "Nové stránky",
+        "removed": "Odebrané stránky"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Posledních 28 dní",
+        "since": "Od snímku"
+      },
+      "spanLabel": "Období",
+      "summaryExisting": "Stávající stránky {total, number} · {pages, number} {snapshot, plural, one {z # stránky} few {ze # stránek} many {z # stránky} other {z # stránek}}",
+      "summaryFresh": "Nové stránky {total, number} · {pages, plural, one {# stránka přidána} few {# stránky přidány} many {# stránky přidáno} other {# stránek přidáno}} po snímku",
+      "summaryRemoved": "Odebrané {total, number} · {pages, plural, one {# stránka zmizela} few {# stránky zmizely} many {# stránky zmizelo} other {# stránek zmizelo}} z mapy webu",
+      "tableLabel": "Stávající a nové stránky podle štítku",
+      "title": "{metric} celkem od snímku"
+    },
+    "filters": {
+      "any": "Libovolný",
+      "clear": "Zrušit filtry",
+      "index": "Index",
+      "label": "Filtry",
+      "sitemap": "Sitemap",
+      "source": "Zdroj",
+      "title": "Filtry",
+      "coverage": "Stav pokrytí",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Nezkontrolováno",
+        "needs_work": "Ke zlepšení",
+        "pass": "Vyhovuje",
+        "poor": "Špatné"
+      },
+      "clearCoverage": "Zrušit stav pokrytí {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indexováno",
+      "inspection_failed": "Inspekce selhala",
+      "not_checked": "Nezkontrolováno",
+      "not_indexed": "Neindexováno"
+    },
+    "columnNotConnected": "Zdroj {source} není připojen",
+    "keywordsLink": "Klíčová slova pro {path}",
+    "loadFailed": "Seznam stránek se nepodařilo načíst.",
+    "missing": "Pro tuto stránku nejsou data z {source}.",
+    "paste": {
+      "added": "Přidáno: {count, plural, one {#} few {#} many {#} other {#}}",
+      "cancel": "Zrušit",
+      "description": "Jedna URL nebo cesta na řádek, nejvýše 500 řádků.",
+      "existing": "Už v seznamu: {count, plural, one {#} few {#} many {#} other {#}}",
+      "label": "URL",
+      "line": "Řádek {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Odmítnuté řádky",
+      "submit": "Přidat stránky",
+      "title": "Vložit URL"
+    },
+    "plausibleWindow": "Ve službě Plausible jsou k dispozici data za posledních 28 dní.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Tato URL je na jiném webu.",
+      "invalid": "Zadejte URL nebo cestu na tomto webu.",
+      "missingDomain": "Tento projekt nemá doménu webu.",
+      "tooMany": "V jedné aktualizaci lze přidat jen 50 000 URL.",
+      "tooManyLines": "Vložte nejvýše 500 řádků."
+    },
+    "refresh": {
+      "done": "Stránky obnoveny ({count, number}).",
+      "failed": "Stránky se nepodařilo obnovit."
+    },
+    "search": {
+      "label": "Hledat podle cesty",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Vše",
+      "inSnapshot": "Ve snímku",
+      "listed": "V sitemapu",
+      "new": "Nové",
+      "notListed": "Mimo sitemap",
+      "removed": "Odebrané"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+      "bannerRegistry": "Projekt neměl sitemap, takže snímek obsahuje každou stránku v registru. Metriky se nekopírují. Každý zdroj si drží vlastní denní historii.",
+      "bannerSitemap": "Metriky se nekopírují. Každý zdroj si drží vlastní denní historii, takže každou metriku lze rozdělit na stránky, které v tento den existovaly, a na stránky přidané později.",
+      "bannerTitle": "Snímek {label} · {date}",
+      "button": "Uložit snímek stránek",
+      "cancel": "Zrušit",
+      "confirmBody": "Nový snímek se stane výchozím stavem pro porovnání. Současný se archivuje, nesmaže se.",
+      "confirmTitle": "Uložit nový snímek stránek?",
+      "dateLabel": "Výchozí stav {date}",
+      "failed": "Snímek se nepodařilo uložit.",
+      "openAnnotations": "Otevřít v anotacích",
+      "replace": "Uložit nový snímek",
+      "taken": "Snímek stránek uložen ({count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}).",
+      "results": "Výsledky od tohoto snímku"
+    },
+    "status": {
+      "gone": "Odstraněno · den {day, number}",
+      "in_snapshot": "Ve snímku",
+      "new": "Nové · den {day, number}",
+      "redirected": "Přesměrováno · den {day, number}",
+      "removed": "Odebráno · den {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Uvedeno",
+      "notListed": "Neuvedeno",
+      "notChecked": "Sitemap nezkontrolován",
+      "notCheckedCell": "Nezkontrolováno",
+      "notCheckedHint": "K dispozici poté, co monitor sitemapu přečte sitemap projektu.",
+      "lastRead": "Poslední úspěšné čtení: {date} UTC",
+      "freshnessHint": "Zařazení vychází z úspěšných načtení za posledních 48 hodin. Stránky poprvé zaznamenané po načtení mapy webu zůstávají nezkontrolované, dokud se všechny mapy webu znovu nenačtou.",
+      "absenceNotChecked": "Mimo sitemap: nezkontrolováno"
+    },
+    "sourceKind": {
+      "ai_citation": "Citace AI",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytika",
+      "analyticsConversions": "Analytika / konverze",
+      "manual": "Ruční",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Přidat zdroj",
+      "connect": "Připojit",
+      "hint": "Primární zdroj pro relace a konv. Kliknutím změníte.",
+      "label": "Sloupce z",
+      "paste": "Vložit URL",
+      "refresh": "Obnovit hned",
+      "refreshing": "Obnovuje se",
+      "state": {
+        "beta": "Beta",
+        "connected": "Připojeno",
+        "not_connected": "Nepřipojeno"
+      }
+    },
+    "tableLabel": "Stránky projektu",
+    "tabs": {
+      "all": "Všechny stránky",
+      "byTag": "Podle štítku",
+      "compare": "Porovnání",
+      "existingVsNew": "Stávající a nové",
+      "navigation": "Pohledy stránek"
+    },
+    "tags": {
+      "all": "Všechny štítky",
+      "new": "Nový štítek"
+    },
+    "export": {
+      "csv": "Exportovat CSV",
+      "hint": "Export všech odpovídajících řádků a viditelných sloupců, nejvýše 5 000 řádků. Štítky se oddělují mezerou, svislou čarou a mezerou ( | ).",
+      "empty": "Žádné odpovídající stránky k exportu.",
+      "tooLarge": "Počet stránek v tomto zobrazení překračuje limit {count, number}. Upřesněte vyhledávání nebo upravte filtry a exportujte znovu. Soubor nebyl stažen.",
+      "failed": "Stránky se nepodařilo exportovat. Zkuste to znovu."
+    }
+  }
+}

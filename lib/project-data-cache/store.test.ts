@@ -1,8 +1,8 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  redisList: vi.fn(),
-  redisDelete: vi.fn(),
+  lookupList: vi.fn(),
+  lookupDelete: vi.fn(),
   copies: vi.fn(),
   back: { findMany: vi.fn(), findFirst: vi.fn(), updateMany: vi.fn() },
   domain: { findMany: vi.fn(), findFirst: vi.fn(), updateMany: vi.fn() },
@@ -16,17 +16,17 @@ vi.mock("@/lib/db/prisma", () => ({
     agentReport: mocks.reports,
   },
 }));
-vi.mock("./redis-store", () => ({
-  listRedisDataCache: mocks.redisList,
-  removeRedisDataCache: mocks.redisDelete,
-  removeStoredRedisCopies: mocks.copies,
+vi.mock("./lookup-store", () => ({
+  listLookupDataCache: mocks.lookupList,
+  removeLookupDataCache: mocks.lookupDelete,
+  removeStoredLookupCopies: mocks.copies,
 }));
 
 import { listProjectDataCache, removeProjectDataCache } from "./store";
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.redisList.mockResolvedValue({ entries: [], cursor: "0", available: true });
+  mocks.lookupList.mockResolvedValue({ entries: [], cursor: "0", available: true });
   mocks.back.findMany.mockResolvedValue([]);
   mocks.domain.findMany.mockResolvedValue([]);
   mocks.reports.findMany.mockResolvedValue([]);
@@ -154,9 +154,15 @@ it("shows the effective shorter expiry without extending the original cached res
   expect(second.entries[0].expiresAt).toBe(effectiveExpiry);
 });
 
-it("preserves Redis unavailability when continuing through durable entries", async () => {
-  mocks.redisList.mockResolvedValue({ entries: [], cursor: "0", available: false });
+it("preserves lookup unavailability when continuing through durable entries", async () => {
+  mocks.lookupList.mockResolvedValue({ entries: [], cursor: "0", available: false });
   expect(await listProjectDataCache("projectA", "0", null)).toMatchObject({ available: false });
+});
+it("delegates dbl removals to the lookup store and rejects forged prefixes", async () => {
+  mocks.lookupDelete.mockResolvedValue("removed");
+  expect(await removeProjectDataCache("projectA", "dbl:row_1")).toBe("removed");
+  expect(mocks.lookupDelete).toHaveBeenCalledWith("projectA", "dbl:row_1");
+  expect(await removeProjectDataCache("projectA", "arbitrary")).toBe("invalid");
 });
 it("passes the exact stored domain market and scope to invalidation", async () => {
   const fetchedAt = new Date();

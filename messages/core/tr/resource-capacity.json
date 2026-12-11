@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Kaynak",
+    "projects": "projeler",
+    "scheduledKeywords": "zamanlanmış anahtar kelimeler",
+    "scheduleFrequencies": "zamanlama sıklığı",
+    "trackedPrompts": "takip edilen prompt’lar",
+    "promptSchedules": "prompt zamanlama sıklığı",
+    "competitorsPerProject": "proje başına rakip",
+    "alertRulesAndWebhooks": "uyarı kuralları ve webhook’lar",
+    "usage": "{limit} içinden {used} kullanıldı. İstenen: {requested}.",
+    "crawlPagesPerCrawl": "tarama başına sayfa",
+    "concurrentCrawls": "eşzamanlı taramalar",
+    "teamMembers": "ekip üyeleri"
+  }
+}

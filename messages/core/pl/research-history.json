@@ -1,9 +1,9 @@
 {
   "researchHistory": {
-    "aiOverview": "Przegląd AI",
+    "aiOverview": "AI Overview",
     "all": "Wszystkie",
     "allModels": "Wszystkie modele",
-    "cached": "z pamięci",
+    "cached": "z pamięci podręcznej",
     "checks": "{count, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}",
     "close": "Zamknij historię",
     "desktop": "Komputer",
@@ -18,7 +18,7 @@
     "loadOlderRuns": "Wczytaj starsze uruchomienia",
     "loading": "Wczytywanie historii",
     "mobile": "Telefon",
-    "noMatches": "Brak pasujących wyników",
+    "noMatches": "Brak pasujących uruchomień",
     "noMatchesDescription": "Zmień wyszukiwanie lub filtr.",
     "noMatchingReports": "Brak pasujących raportów",
     "openAllRuns": "Otwórz wszystkie uruchomienia jako tabelę",

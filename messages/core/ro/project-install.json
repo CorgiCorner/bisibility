@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "Agenți AI",
+      "description": "Alege-ți instrumentul, copiază o comandă și lipește-o în terminal. Asta este toată configurarea.",
+      "copyCommand": "Copiază comanda {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Apoi rulează /mcp în Claude Code pentru a te conecta."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex se conectează prin același flux OAuth."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "editor",
+        "note": "Settings, MCP, apoi lipește în mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Aplicație",
+        "note": "Deschide ChatGPT Plugins, selectează +, apoi Add custom MCP server. Folosește URL-ul MCP și OAuth.",
+        "caveat": "Accesul depinde de politica spațiului tău de lucru. Această conexiune bisibility solicită acces doar pentru citire."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asistent",
+        "note": "Lipește asta într-o conversație Grok Bot, confirmă adăugarea serverului MCP personalizat, apoi conectează-te din cardul de conectare. Ecranul de consimțământ bisibility poate menționa clientul Cursor și poate spune că a fost înregistrat automat; acest lucru este normal pentru Grok Bot.",
+        "caveat": "Operațiunile plătite, precum verificările de poziții și analiza backlink-urilor, sunt instrumente de scriere și taxează sursa de plată a proiectului tău. Cere botului să confirme costul înainte de a le rula."
+      },
+      "claude-desktop": {
+        "label": "Claude (web și desktop)",
+        "hint": "conector",
+        "note": "Customize, Connectors, Add custom connector, lipește URL-ul, apoi aprobă conectarea.",
+        "caveat": "Claude expune fiecare instrument. Prima dată cere confirmare înainte de fiecare instrument de scriere; folosește Allow always doar pentru instrumentele pe care le lași cu încredere să ruleze nesupravegheate. Research rulează instrumentele fără să ceară confirmare, deci dezactivează acolo instrumentele de scriere."
+      },
+      "other": {
+        "label": "Orice client MCP",
+        "hint": "manual",
+        "note": "HTTP streamable cu conectare OAuth. Fără cheie în URL."
+      }
+    },
+    "endpoint": {
+      "heading": "Endpoint MCP",
+      "description": "Folosești un instrument care nu este pe listă? Lipește această adresă în el și conectează-te cu contul tău bisibility.",
+      "copy": "Copiază URL-ul MCP",
+      "selfHosted": "self-hosting? folosește în schimb propria adresă: '<your-instance>'/api/mcp",
+      "toolScope": "{readOnly} din {total} instrumente sunt marcate ca doar pentru citire. Clienții și scope-urile aprobate pot restricționa disponibilitatea instrumentelor. Operațiunile plătite, precum verificările de poziții și analiza backlink-urilor, sunt instrumente de scriere. Rapoartele stocate și estimările de costuri sunt doar pentru citire."
+    },
+    "apiKey": {
+      "heading": "Cheie API",
+      "scope": "scope: {scope}",
+      "scopeRead": "Doar citire",
+      "scopeWrite": "Citire și scriere",
+      "scopeAdmin": "Acces complet",
+      "description": "Folosește-o când ceva trebuie să ruleze fără tine, precum un script nocturn.{created, select, none {} other { {created}.}}",
+      "created": "Creată la {date}",
+      "manage": "Gestionează în Setări, Dezvoltatori",
+      "none": "Încă nu există o cheie API. Administratorii proiectului pot crea una în Setări → Dezvoltatori.",
+      "copyCurl": "Copiază exemplul curl"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "planificat",
+      "description": "Instalează toate skill-urile Bisibility pentru Claude Code, Codex, Cursor și alți clienți Agent Skills.",
+      "footer": "Copiază o singură comandă de skill sau descarcă o arhivă unde este disponibilă.",
+      "copyCommand": "Copiază comanda de instalare",
+      "copySkill": "Copiază comanda de instalare pentru {skill}",
+      "archiveDownload": "Descarcă arhiva",
+      "keyword-import": "Adăugare în masă, deduplicare",
+      "provider-setup": "Conectare, verificare chei",
+      "weekly-report": "Rezumat al evoluțiilor",
+      "keyword-clustering": "Grupare pe intenție",
+      "seo-audit": "Corecții SEO prioritizate",
+      "availableCount": "{count, plural, one {# disponibil} few {# disponibile} other {# disponibile}}",
+      "domain-onboarding": "Configurarea primului domeniu",
+      "bisibility": "Găsește skill-ul potrivit",
+      "ai-visibility-audit": "Verifică vizibilitatea brandului",
+      "keyword-opportunity-research": "Găsește oportunități de cuvinte-cheie",
+      "rank-tracking-report": "Verifică modificările de poziții",
+      "alert-triage": "Investighează alertele de poziții",
+      "backlink-profile-analysis": "Evaluează calitatea backlink-urilor",
+      "team-api-governance": "Gestionează accesul API al echipei",
+      "self-host-health": "Verifică starea instanței",
+      "competitor-analysis": "Compară performanța competitorilor",
+      "competitive-landscape": "Analizează competiția",
+      "ai-prompt-research": "Alege întrebările de monitorizat",
+      "local-seo": "Verifică vizibilitatea locală pe hartă",
+      "project-setup": "Salvează contextul proiectului și configurarea monitorizării",
+      "seo-coach": "Alege următorul skill SEO",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "Vizibilitate AI",
+        "setup-admin": "Configurare și gestionare"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Copiază URL-ul pictogramei",
+      "description": "Folosește această pictogramă când adaugi bisibility ca aplicație MCP personalizată.",
+      "download": "Descarcă PNG",
+      "heading": "Pictograma aplicației MCP",
+      "imageAlt": "pictograma aplicației bisibility",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} few {# bytes} other {# de bytes}}) · sub 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Copiază URL-ul MCP pentru ChatGPT",
+        "description": "Creează pluginul cu URL-ul MCP de mai jos, selectează OAuth și conectează-te la bisibility. Instalează pluginul rezultat.",
+        "title": "2. Adaugă bisibility"
+      },
+      "description": "Conectează bisibility la ChatGPT.",
+      "developerMode": {
+        "description": "Deschide ChatGPT Plugins. Spațiul tău de lucru trebuie să permită servere MCP personalizate.",
+        "title": "1. Deschide Plugins"
+      },
+      "dismiss": "Ascunde „Cum să începi”",
+      "firstChat": {
+        "description": "Într-o conversație nouă, tastează @ și selectează bisibility. Încearcă: „{prompt}”",
+        "prompt": {
+          "withChecks": "Ce cuvinte-cheie au pierdut poziții săptămâna aceasta?",
+          "withoutChecks": "Ce proiecte și cuvinte-cheie pot vedea?"
+        },
+        "title": "3. Începe o conversație"
+      },
+      "guideLink": "Ghid de configurare ChatGPT",
+      "heading": "Cum să începi",
+      "note": "Este posibil ca administratorul spațiului tău de lucru să trebuiască să permită servere MCP personalizate.",
+      "show": "Arată „Cum să începi”",
+      "clientSwitcher": "Asistent AI",
+      "accessTitle": "Acces doar pentru citire",
+      "accessDescription": "Această conexiune ChatGPT poate citi datele proiectului și pozițiile. Nu poate modifica sau șterge proiecte, gestiona membri sau crea chei API.",
+      "claude": {
+        "description": "Conectează bisibility la Claude.",
+        "accessTitle": "Acces de citire și scriere",
+        "accessDescription": "Claude poate citi date și poate folosi instrumentele de scriere disponibile, în limitele scope-urilor pe care le aprobi și ale permisiunilor existente ale proiectului.",
+        "developerMode": {
+          "title": "1. Deschide Connectors",
+          "description": "În Claude, deschide Settings → Connectors și selectează Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Adaugă bisibility",
+          "description": "Dă-i numele bisibility și lipește URL-ul MCP de mai jos. Adaugă conectorul, apoi selectează Connect și conectează-te la bisibility pentru a revizui accesul.",
+          "copyMcpUrl": "Copiază URL-ul MCP pentru Claude"
+        },
+        "firstChat": {
+          "description": "Într-o conversație nouă, deschide meniul +, alege Connectors și activează bisibility. Încearcă: „{prompt}”"
+        },
+        "note": "Este posibil ca administratorul spațiului tău de lucru să trebuiască să adauge sau să activeze conectori personalizați.",
+        "guideLink": "Ghid de configurare Claude"
+      }
+    }
+  }
+}

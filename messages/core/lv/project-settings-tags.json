@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Atslēgvārdi",
+      "pages": "Lapas",
+      "rule": "Nosacījums",
+      "tag": "Birka",
+      "actions": "Darbības",
+      "usedIn": "Kur izmantota"
+    },
+    "delete": {
+      "cancel": "Atcelt",
+      "confirm": "Noņemt birku",
+      "error": "Birku neizdevās noņemt.",
+      "title": "Noņemt {name}?",
+      "usageBothManyKeywords": "To izmanto atslēgvārdi ({keywordCount, number}) un segmenti ({segmentCount, plural, one {#} zero {#} other {#}}).",
+      "usageBothOneKeyword": "To izmanto 1 atslēgvārds un {segmentCount, plural, one {# segments.} zero {# segmentu.} other {# segmenti.}}",
+      "usageKeywordOnly": "{count, plural, one {# atslēgvārds to izmanto.} zero {# atslēgvārdu to izmanto.} other {# atslēgvārdi to izmanto.}}",
+      "usageSegmentOnly": "{count, plural, one {# segments to izmanto.} zero {# segmentu to izmanto.} other {# segmenti to izmanto.}}"
+    },
+    "empty": "Vēl nav birku.",
+    "lead": "Viena birku kopa visam projektam, izmantota lapām un atslēgvārdiem.",
+    "menu": "Papildu darbības: {name}",
+    "menuDelete": "Dzēst",
+    "menuEdit": "Rediģēt nosacījumu",
+    "menuMerge": "Apvienot ar...",
+    "menuRename": "Pārsaukt",
+    "merge": {
+      "alerts": "{count, plural, one {# brīdinājums} zero {# brīdinājumu} other {# brīdinājumi}}",
+      "cancel": "Atcelt",
+      "choose": "Birka",
+      "confirm": "Apvienot",
+      "error": "Birku neizdevās apvienot.",
+      "keywordSegments": "{count, plural, one {# atslēgvārdu segments} zero {# atslēgvārdu segmentu} other {# atslēgvārdu segmenti}}",
+      "keywords": "{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+      "none": "Nekas cits šo birku neizmanto. Tā tiks dzēsta.",
+      "pages": "{count, plural, one {# lapa} zero {# lapu} other {# lapas}}",
+      "rule": "Lapu nosacījums tiks pārvietots, jo {target} tāda vēl nav.",
+      "savedViews": "{count, plural, one {# saglabāts skats} zero {# saglabātu skatu} other {# saglabāti skati}}",
+      "summary": "{counts} tiks pārvietoti uz {target}.",
+      "title": "Apvienot {name} ar"
+    },
+    "new": "Jauna birka",
+    "rename": {
+      "cancel": "Atcelt",
+      "confirm": "Pārsaukt",
+      "error": "Birku neizdevās pārsaukt.",
+      "exists": "{name} jau pastāv. Tā vietā apvienojiet ar to.",
+      "label": "Jaunais nosaukums",
+      "required": "Ievadiet birkas nosaukumu.",
+      "title": "Pārsaukt {name}",
+      "tooLong": "Birkas nosaukums drīkst būt ne garāks par 48 rakstzīmēm."
+    },
+    "rule": {
+      "hand": "manuāli",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} zero {# URL} other {# URL}}"
+    },
+    "ruleLead": "Nosacījums piemēro birku atbilstošajām lapām, tostarp tām, kas pievienotas vēlāk.",
+    "tableLabel": "Projekta birkas",
+    "usage": {
+      "alert": "{count, plural, one {# brīdinājums} zero {# brīdinājumu} other {# brīdinājumi}}",
+      "keywordSegment": "{count, plural, one {# atslēgvārdu segments} zero {# atslēgvārdu segmentu} other {# atslēgvārdu segmenti}}",
+      "none": "vēl nav izmantota",
+      "savedView": "{count, plural, one {# saglabāts skats} zero {# saglabātu skatu} other {# saglabāti skati}}",
+      "tooltipAlerts": "Brīdinājumi: {names}",
+      "tooltipKeywordSegments": "Atslēgvārdu segmenti: {names}",
+      "tooltipSavedViews": "Saglabāti skati: {names}"
+    },
+    "where": {
+      "body": "Lapu filtrs, „Pēc birkas“ un salīdzināšana. Rank Tracker filtrs un saglabātie skati. Brīdinājuma noteikuma mērķis. Filtrs „Visas birkas“ pārskata panelī.",
+      "title": "Kur birkas darbojas"
+    }
+  }
+}

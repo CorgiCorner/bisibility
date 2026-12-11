@@ -37,7 +37,7 @@
       "sourceCms": "CMS",
       "sourceDeploy": "Despliegue",
       "sourceManual": "Manual",
-      "sourceRankTracker": "Seguimiento de posiciones",
+      "sourceRankTracker": "Rank Tracker",
       "sourceSearchAnalytics": "Analítica de búsqueda",
       "sourceSearchEngineStatus": "Estado en el buscador",
       "sourceSitemap": "Sitemap",
@@ -68,11 +68,11 @@
       "today": "Hoy",
       "yesterday": "Ayer",
       "deviceMobile": "Móvil",
-      "deviceDesktop": "Escritorio"
+      "deviceDesktop": "Ordenador"
     },
     "row": {
       "deviceMobile": "Móvil",
-      "deviceDesktop": "Escritorio"
+      "deviceDesktop": "Ordenador"
     },
     "form": {
       "addNote": "Añadir nota",
@@ -97,23 +97,23 @@
     },
     "remove": {
       "confirm": "¿Eliminar esta nota?",
-      "aria": "Quitar esta nota",
+      "aria": "Eliminar esta nota",
       "error": "No se ha podido eliminar la nota."
     },
     "annotations": {
-      "lead": "Tus notas, más las actualizaciones de Google, los despliegues y los cambios de contenido y del mapa del sitio. Cada una aparece en los gráficos.",
+      "lead": "Tus notas, además de las actualizaciones de Google, los despliegues y los cambios de contenido y del sitemap. Todos aparecen en los gráficos.",
       "rulerTitle": "Últimos 90 días",
-      "rulerHint": "Los pines son momentos. Una barra es un despliegue de Google.",
+      "rulerHint": "Los marcadores señalan momentos puntuales. Una barra indica un lanzamiento de Google.",
       "rulerAria": "Anotaciones, últimos 90 días",
       "legend": {
         "note": "Notas",
         "google": "Actualizaciones de Google",
         "deploy": "Despliegues",
         "content": "Contenido",
-        "sitemap": "Mapa del sitio"
+        "sitemap": "Sitemap"
       },
       "addAria": "Añadir una nota",
-      "placeholder": "¿Qué has cambiado? p. ej. Preguntas frecuentes en 20 páginas",
+      "placeholder": "¿Qué has cambiado? P. ej., añadir preguntas frecuentes a 20 páginas",
       "today": "Hoy",
       "dateAria": "Fecha de la nota",
       "wholeProject": "Todo el proyecto",
@@ -128,23 +128,23 @@
         "google": "Actualizaciones de Google",
         "deploy": "Despliegues",
         "content": "Contenido",
-        "sitemap": "Mapa del sitio"
+        "sitemap": "Sitemap"
       },
       "hideAutomatic": "Ocultar automáticas",
       "showAutomatic": "Mostrar automáticas",
-      "empty": "Nada aquí para este filtro.",
+      "empty": "No hay nada para este filtro.",
       "byActor": "por {actor}",
       "contentFallback": "Contenido actualizado",
       "deindexedTitle": "URL retirada del índice",
       "deployFallback": "Despliegue",
-      "detailContent": "Desde una señal de CMS o de contenido.",
+      "detailContent": "Procede de un CMS o de una señal de contenido.",
       "detailDeindexed": "Esta URL ya no está indexada.",
-      "detailDeploy": "Desde un webhook de despliegue. Se conservan el proveedor, el entorno y el id cuando se envían.",
-      "detailGoogle": "Importada del panel de estado de la Búsqueda de Google. Un despliegue con inicio y fin es una banda, no un solo día.",
+      "detailDeploy": "Procede de un webhook de despliegue. Se conservan el proveedor, el entorno y el ID cuando se envían.",
+      "detailGoogle": "Importada del panel de estado de la Búsqueda de Google. Un lanzamiento con inicio y fin se muestra como una franja, no como un solo día.",
       "detailNote": "Nota manual.",
-      "detailSitemap": "Desde el monitor del mapa del sitio. Las URL añadidas y retiradas pasan a ser anotaciones.",
+      "detailSitemap": "Procede del monitor del sitemap. Las URL añadidas y retiradas pasan a ser anotaciones.",
       "noteFallback": "Nota",
-      "sitemapTitle": "Mapa del sitio: {added, number} añadidas, {removed, number} retiradas",
+      "sitemapTitle": "Sitemap: {added, plural, one {# añadida} other {# añadidas}}, {removed, plural, one {# retirada} other {# retiradas}}",
       "primaryConversion": "La fuente de conversión principal pasó de {from} a {to}",
       "conversionSource": {
         "none": "ninguna",
@@ -156,16 +156,16 @@
         "google": "Actualización de Google",
         "deploy": "Despliegue",
         "content": "Contenido",
-        "sitemap": "Mapa del sitio"
+        "sitemap": "Sitemap"
       },
       "rolloutRange": "{start} a {end} · {status}",
-      "rolloutComplete": "despliegue completado",
-      "rolloutOpen": "Despliegue en curso",
+      "rolloutComplete": "lanzamiento completado",
+      "rolloutOpen": "Lanzamiento en curso",
       "sourcesTitle": "Fuentes automáticas",
       "googleSourceDetail": "Panel de estado de la Búsqueda · gratis",
       "statusOn": "Activo",
-      "sitemapSource": "Cambios del mapa del sitio",
-      "sitemapSourceDetail": "Monitor del mapa del sitio · ya en marcha",
+      "sitemapSource": "Cambios del sitemap",
+      "sitemapSourceDetail": "Monitor del sitemap · ya en marcha",
       "deploySourceDetail": "Webhook: Vercel, Netlify, GitHub",
       "connect": "Conectar",
       "contentSource": "Contenido (CMS)",

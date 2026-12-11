@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Nastav si projekt",
+      "progress": "{settled, number} z {total, number} {total, plural, one {kroku} few {krokov} many {krokov} other {krokov}}"
+    },
+    "steps": {
+      "create_project": "Vytvor svoj projekt",
+      "connect_source": "Pripoj zdroj údajov",
+      "add_keywords": "Sleduj svoje prvé kľúčové slová",
+      "first_check": "Spusti svoju prvú kontrolu pozície",
+      "confirm_competitors": "Potvrď konkurentov"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# dokončená kontrola pozície} few {# dokončené kontroly pozície} many {# dokončenej kontroly pozície} other {# dokončených kontrol pozície}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {a # ďalší konkurent} few {a # ďalší konkurenti} many {a # ďalšieho konkurenta} other {a # ďalších konkurentov}}",
+        "keywords": "{count, plural, one {a # ďalšie kľúčové slovo} few {a # ďalšie kľúčové slová} many {a # ďalšieho kľúčového slova} other {a # ďalších kľúčových slov}}",
+        "sources": "{count, plural, one {a # ďalší zdroj údajov} few {a # ďalšie zdroje údajov} many {a # ďalšieho zdroja údajov} other {a # ďalších zdrojov údajov}}"
+      }
+    },
+    "cta": {
+      "create_project": "Vytvoriť projekt",
+      "connect_source": "Pripojiť zdroj údajov",
+      "add_keywords": "Pridať kľúčové slová",
+      "run_first_check": "Spustiť prvú kontrolu",
+      "run_first_check_now": "Spustiť radšej hneď"
+    },
+    "state": {
+      "needs_data_source": "Najprv potrebuje zdroj údajov",
+      "needs_keywords": "Najprv potrebuje kľúčové slová",
+      "needs_first_check": "Potrebuje výsledky prvej kontroly",
+      "running": "Prebieha - skontrolované: {completed, number} z {total, plural, one {#} few {#} many {#} other {#}}",
+      "scheduledToday": "Naplánované - spustí sa dnes o {time} ({timezone})",
+      "scheduledTomorrow": "Naplánované - spustí sa zajtra o {time} ({timezone})",
+      "scheduledInDays": "Naplánované - spustí sa o {days, number} {days, plural, one {deň} few {dni} many {dňa} other {dní}} o {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Pomenuj projekt, ktorý chceš sledovať. Detaily môžeš neskôr zmeniť v časti „Nastavenia projektu“.",
+        "done": "Pri vytvorení projektu sa stalo toto: jedna doména, na ktorú sa viaže každá kontrola aj import. Názov a doména sú v časti „Nastavenia projektu“."
+      },
+      "add_keywords": {
+        "active": "Napíš alebo vlož svoje kľúčové slová, jedno na riadok. Duplicity oproti tomu, čo už sleduješ, odstránime.",
+        "done": "Toto sa stalo, keď si pridal svoje prvé kľúčové slová. Každé kľúčové slovo má vlastný trh a zariadenie - uprav ich v riadku daného kľúčového slova v Rank Trackeri."
+      },
+      "connect_source": {
+        "active": "Search Console pridáva bezplatné údaje o návštevnosti. Vyber zdroj údajov o pozíciách pre aktuálne kontroly pozícií.",
+        "done": "Tvoj zdroj údajov o pozíciách je nastavený. Jeho zdroj a nastavenia spotreby skontroluj v sekcii „Poskytovatelia“."
+      },
+      "first_check": {
+        "active": "Spusti prvú kontrolu, aby sa zozbierali pozície sledovaných kľúčových slov. Nastavenia kontrol nájdeš v nastaveniach sledovania projektu.",
+        "done": "Pri tvojej prvej dokončenej kontrole sa uložili pozície a umiestnené URL kontrolovaných cieľov. Nové kľúčové slová sa kontrolujú iba ručne, kým ich nepriradíš k harmonogramu v časti „Behy → Harmonogramy“.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Návrhy vychádzajú z tvojich dokončených kontrol pozícií. Tento krok sa otvorí po prvej kontrole.",
+      "ready": "Vyber konkurentov na sledovanie. Neskôr to môžeš zmeniť v časti „Nastavenia“.",
+      "skipped": "Preskočené. Ako konkurent nie je sledovaný nikto a share of voice zostáva vypnuté, kým nepotvrdíš výber.",
+      "confirmed": "Potvrdené. Tvoji vybraní konkurenti sú odteraz sledovaní.",
+      "none": "Zatiaľ žiadne návrhy. Pridaj konkurenta alebo to urob neskôr v Nastaveniach.",
+      "review": "Skontrolovať konkurentov",
+      "addOwn": "Pridať vlastného",
+      "skip": "Zatiaľ preskočiť",
+      "modalAdd": "Pridať konkurenta",
+      "modalReview": "Skontrolovať konkurentov",
+      "trackSelected": "Sledovať vybrané",
+      "trackCount": "Sledovať {count, number} {count, plural, one {konkurenta} few {konkurentov} many {konkurentov} other {konkurentov}}",
+      "saving": "Ukladá sa...",
+      "select": "Vyber domény, ktoré chceš sledovať.",
+      "noneLeft": "Žiadne ďalšie návrhy. Môžeš pridať vlastného konkurenta.",
+      "back": "Späť",
+      "cancel": "Zrušiť",
+      "confirmError": "Nepodarilo sa potvrdiť všetkých vybraných konkurentov. Skús to znova.",
+      "dismissError": "Konkurenta sa nepodarilo odstrániť.",
+      "skipError": "Nastavenie konkurentov sa nepodarilo preskočiť.",
+      "manual": {
+        "domain": "Doména",
+        "domainError": "Zadaj doménu.",
+        "domainInvalid": "Zadaj platnú doménu konkurenta.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Aliasy značky (voliteľné)",
+        "aliasesPlaceholder": "Názvy značiek, oddelené čiarkou",
+        "aliasesHelp": "Ďalšie názvy značiek na zhodu v citáciách, oddelené čiarkami.",
+        "adding": "Pridáva sa...",
+        "add": "Pridať konkurenta",
+        "addError": "Konkurenta sa nepodarilo pridať."
+      },
+      "suggestions": {
+        "suggestedTitle": "Navrhovaní konkurenti",
+        "suggestedDescription": "Zobrazujú sa pri aspoň dvoch rôznych nebrandových kľúčových slovách.",
+        "otherTitle": "Ďalšie domény vo výsledkoch",
+        "otherDescription": "Samotné tieto výsledky nepreukazujú konkurenciu. Doménu pridaj len vtedy, ak konkuruje tvojmu webu.",
+        "evidence": "vyskytuje sa pri {seenOn, number} z {of, plural, one {# kľúčového slova} few {# kľúčových slov} many {# kľúčového slova} other {# kľúčových slov}} / najlepšia #{bestPosition, number}",
+        "platform": "{coverage} - platforma alebo adresár",
+        "limited": "{coverage} - obmedzené podklady",
+        "remove": "Odstrániť"
+      }
+    },
+    "completion": {
+      "allComplete": "Všetky kroky nastavenia sú dokončené",
+      "heading": "Čo ďalej",
+      "acknowledged": "Nastavenie je dokončené. Sem sa môžeš vrátiť vždy, keď budeš chcieť vidieť, ako je projekt prepojený.",
+      "helper": "Potvrď nastavenie, keď budeš pripravený. Tvoj projekt si ponechá existujúce údaje a nastavenia.",
+      "finish": "Dokončiť nastavenie",
+      "checklistError": "Pred ukončením dokonči všetky kroky nastavenia.",
+      "writeError": "Dokončenie nastavenia sa nepodarilo uložiť. Skús to znova."
+    },
+    "goFurther": {
+      "heading": "Ďalšie kroky",
+      "ai": {
+        "title": "Pripoj AI asistenta",
+        "description": "Pripoj Claude, ChatGPT alebo ľubovoľného MCP klienta."
+      },
+      "github": {
+        "title": "Daj bisibility hviezdičku na GitHube",
+        "description": "Bezplatné a open source - hviezdička pomôže."
+      },
+      "team": {
+        "title": "Pozvi členov tímu",
+        "description": "Pozvi členov tímu a priraď im roly."
+      }
+    },
+    "video": {
+      "aria": "Videonávod",
+      "heading": "Videonávody",
+      "description": "Každý krok sa otvára aj s textovou verziou. Klipy sa tu objavia, ako budú vychádzať."
+    }
+  }
+}

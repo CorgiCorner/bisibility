@@ -314,4 +314,46 @@ describe("set-based keyword batch creation", () => {
     expect(client.keyword.createMany).not.toHaveBeenCalled();
     expect(client.keyword.updateMany).not.toHaveBeenCalled();
   });
+
+  it("assigns strictly ascending createdAt timestamps matching input order so free first checks pick the first rows deterministically", async () => {
+    mocks.makePublicId.mockReset();
+    mocks.makePublicId
+      .mockReturnValueOnce("kw_z")
+      .mockReturnValueOnce("kw_a")
+      .mockReturnValueOnce("kw_m");
+    const inserted = [
+      { ...stored(1), id: "c_z", publicId: "kw_z", text: "zebra" },
+      { ...stored(2), id: "c_a", publicId: "kw_a", text: "alpha" },
+      { ...stored(3), id: "c_m", publicId: "kw_m", text: "middle" },
+    ];
+    const client = {
+      $executeRaw: vi.fn(),
+      $queryRaw: vi.fn(),
+      keyword: {
+        createMany: vi.fn(),
+        findMany: vi.fn().mockResolvedValueOnce([]).mockResolvedValueOnce(inserted),
+      },
+      keywordSchedule: { createMany: vi.fn() },
+      keywordTag: { createMany: vi.fn() },
+      projectMarket: {
+        findMany: vi.fn().mockResolvedValue([]),
+        upsert: vi.fn().mockResolvedValue({ publicId: "pmkt_1" }),
+      },
+      tag: { createMany: vi.fn(), findMany: vi.fn() },
+    };
+
+    await createKeywordBatchSet(client as never, "project_1", [
+      { ...row(1), keyword: "zebra" },
+      { ...row(2), keyword: "alpha" },
+      { ...row(3), keyword: "middle" },
+    ]);
+
+    const call = client.keyword.createMany.mock.calls[0]?.[0] as {
+      data: Array<{ createdAt: Date; text: string }>;
+    };
+    expect(call.data.map((item) => item.text)).toEqual(["zebra", "alpha", "middle"]);
+    const times = call.data.map((item) => item.createdAt.getTime());
+    expect(times[0]).toBeLessThan(times[1]);
+    expect(times[1]).toBeLessThan(times[2]);
+  });
 });

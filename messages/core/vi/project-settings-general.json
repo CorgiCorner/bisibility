@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Sau khi bạn xác nhận",
+      "cancel": "Hủy",
+      "competitorHistory": "Kết quả đối thủ cũ vẫn gắn với tên miền cũ; lần kiểm tra mới sẽ so sánh với tên miền mới.",
+      "confirmationFirst": "Để trống phần xác nhận để đặt tên miền đầu tiên",
+      "confirmationFirstError": "Hãy để trống phần xác nhận để đặt tên miền đầu tiên của dự án này.",
+      "confirmationMustMatch": "Phần xác nhận phải khớp với {domain}.",
+      "confirmationWithDomain": "Nhập {domain} để xác nhận",
+      "confirm": "Xác nhận đổi tên miền",
+      "confirming": "Đang xác nhận",
+      "description": "Thay đổi tên miền mà dự án này theo dõi trong các lần kiểm tra mới.",
+      "error": "Không thể đổi tên miền.",
+      "futureChecks": "Các lần kiểm tra trước giữ nguyên. Lần mới sẽ khớp với tên miền mới và tên miền phụ.",
+      "newDomain": "Tên miền mới",
+      "title": "Xác nhận tên miền mới của dự án",
+      "recommendNewProjectTitle": "Phù hợp nhất cho dự án chưa có dữ liệu",
+      "recommendNewProjectBody": "Nếu dự án đã có lịch sử, hãy tạo dự án mới để tránh trộn lẫn dữ liệu giữa tên miền cũ và mới.",
+      "createNewProject": "Tạo dự án mới",
+      "learnMoreDocs": "Thay đổi tên miền ảnh hưởng đến lịch sử thế nào"
+    },
+    "projectDetails": {
+      "changeDomain": "Đổi tên miền",
+      "copyProjectId": "Sao chép ID dự án",
+      "description": "Tên, tên miền và ID của dự án này.",
+      "domain": "Tên miền",
+      "domainHelp": "Kết quả kiểm tra được tính là của bạn khi có chứa tên miền này. Việc đổi tên miền cần được xác nhận.",
+      "name": "Tên dự án",
+      "nameRequired": "Nhập tên dự án.",
+      "nameTooLong": "Tên dự án tối đa 120 ký tự.",
+      "projectId": "ID dự án",
+      "saveError": "Không thể lưu chi tiết dự án.",
+      "title": "Chi tiết dự án"
+    },
+    "validation": {
+      "confirmationTooLong": "Phần xác nhận tối đa 253 ký tự.",
+      "domainTooLong": "Tên miền tối đa 253 ký tự.",
+      "invalidDomain": "Nhập một tên miền, ví dụ example.com."
+    },
+    "domainVerification": {
+      "title": "Xác minh tên miền",
+      "description": "Xác minh quyền sở hữu để mở khóa các tính năng cho tên miền của bạn.",
+      "verifiedDns": "Đã xác minh bằng DNS",
+      "verifiedSearch": "Đã xác minh bằng Search Console",
+      "unverified": "Chưa xác minh",
+      "recordHost": "Host bản ghi TXT",
+      "recordValue": "Giá trị bản ghi TXT",
+      "copy": "Sao chép giá trị",
+      "startDns": "Dùng DNS TXT",
+      "startSearch": "Dùng Search Console",
+      "check": "Kiểm tra ngay",
+      "error": "Không thể cập nhật xác minh tên miền. Hãy thử lại.",
+      "copied": "Đã sao chép.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Thêm bản ghi TXT ở trên trong Cloudflare DNS với trạng thái Proxy là Chỉ DNS (TTL Auto), sau đó nhấn Kiểm tra ngay.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Kết nối tài sản Google Search Console đã xác minh cho tên miền này, sau đó nhấp Kiểm tra ngay.",
+      "searchConsoleConnect": "Kết nối Google Search Console",
+      "notFound": "Chưa tìm thấy bằng chứng xác minh. Hãy thêm bản ghi hoặc kết nối Search Console rồi thử lại.",
+      "recordFullHost": "Máy chủ đầy đủ"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Sökord",
+      "pages": "Sidor",
+      "rule": "Regel",
+      "tag": "Tagg",
+      "actions": "Åtgärder",
+      "usedIn": "Används i"
+    },
+    "delete": {
+      "cancel": "Avbryt",
+      "confirm": "Ta bort tagg",
+      "error": "Taggen kunde inte tas bort.",
+      "title": "Ta bort {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} sökord och {segmentCount, plural, one {# segment använder den.} other {# segment använder den.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 sökord och # segment använder den.} other {1 sökord och # segment använder den.}}",
+      "usageKeywordOnly": "{count, plural, one {# sökord använder den.} other {# sökord använder den.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment använder den.} other {# segment använder den.}}"
+    },
+    "empty": "Inga taggar än.",
+    "lead": "En uppsättning taggar för hela projektet som används på sidor och sökord.",
+    "menu": "Fler åtgärder för {name}",
+    "menuDelete": "Ta bort",
+    "menuEdit": "Redigera regel",
+    "menuMerge": "Slå ihop med...",
+    "menuRename": "Byt namn",
+    "merge": {
+      "alerts": "{count, plural, one {# bevakning} other {# bevakningar}}",
+      "cancel": "Avbryt",
+      "choose": "Tagg",
+      "confirm": "Slå ihop",
+      "error": "Taggen kunde inte slås ihop.",
+      "keywordSegments": "{count, plural, one {# sökordssegment} other {# sökordssegment}}",
+      "keywords": "{count, plural, one {# sökord} other {# sökord}}",
+      "none": "Inget annat använder denna tagg. Den tas bort.",
+      "pages": "{count, plural, one {# sida} other {# sidor}}",
+      "rule": "Sidregeln flyttas eftersom {target} inte har någon.",
+      "savedViews": "{count, plural, one {# sparad vy} other {# sparade vyer}}",
+      "summary": "{counts} flyttas till {target}.",
+      "title": "Slå ihop {name} med"
+    },
+    "new": "Ny tagg",
+    "rename": {
+      "cancel": "Avbryt",
+      "confirm": "Byt namn",
+      "error": "Det gick inte att byta namn på taggen.",
+      "exists": "{name} finns redan. Slå ihop med den istället.",
+      "label": "Nytt namn",
+      "required": "Ange ett taggnamn.",
+      "title": "Byt namn på {name}",
+      "tooLong": "Taggnamn får vara högst 48 tecken."
+    },
+    "rule": {
+      "hand": "manuellt",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} other {# URL:er}}"
+    },
+    "ruleLead": "En regel ser till att taggen finns på alla sidor som matchar, även sidor som läggs till senare.",
+    "tableLabel": "Projekttaggar",
+    "usage": {
+      "alert": "{count, plural, one {# bevakning} other {# bevakningar}}",
+      "keywordSegment": "{count, plural, one {# sökordssegment} other {# sökordssegment}}",
+      "none": "används inte än",
+      "savedView": "{count, plural, one {# sparad vy} other {# sparade vyer}}",
+      "tooltipAlerts": "Bevakningar: {names}",
+      "tooltipKeywordSegments": "Sökordssegment: {names}",
+      "tooltipSavedViews": "Sparade vyer: {names}"
+    },
+    "where": {
+      "body": "Sidfilter, ”Efter tagg” och ”Jämför”. Filter och sparade vyer i Rank Tracker. Mål för bevakningsregler. Filtret ”Alla taggar” i dashboarden.",
+      "title": "Var taggarna fungerar"
+    }
+  }
+}

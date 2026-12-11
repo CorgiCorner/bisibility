@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Käyttö ei ole saatavilla",
+      "headerUsageUnknown": "Käyttö tuntematon",
+      "headerCapTooltip": "Avaa Käyttö-osio nähdäksesi palveluntarjoajien rajat ja tiedot.",
+      "headerNoCap": "Ei budjettia · Aseta budjetti",
+      "headerNoCapAria": "Ei budjettia, aseta budjetti",
+      "headerUsed": "{percent} % käytetty",
+      "headerAtLeastUsed": "Vähintään {percent} % käytetty",
+      "headerUnderOne": "Alle 1 % käytetty",
+      "headerAtLeastUnderOne": "Vähintään jonkin verran käyttöä",
+      "headerExceeded": "Budjetti ylitetty",
+      "headerUsageAria": "Budjetin käyttö: {status}. Näytä tiedot",
+      "headerNoLimit": "Ei rajaa",
+      "headerWarning": "Budjettivaroitus",
+      "headerDetailsTitle": "Projektin kulutus",
+      "headerCredits": "Krediitit",
+      "headerOwnKeys": "Omat avaimet",
+      "headerProject": "Projektin budjetti",
+      "headerPartialDetail": "Osa käytöstä on vahvistamatta.",
+      "headerReviewRequired": "Käyttö vaatii tarkistuksen"
+    },
+    "status": {
+      "unavailable": "Arvio ei ole saatavilla.",
+      "retry": "Yritä uudelleen",
+      "updating": "Päivitetään arviota..."
+    },
+    "spendInfo": {
+      "aria": "Tietoa palveluntarjoajan kuluista",
+      "description": "Kuukausittainen palveluntarjoajaraja ja nykyinen käyttö.",
+      "session": "{spent} tässä istunnossa",
+      "details": "Tiedot",
+      "setBudget": "Aseta budjetti"
+    }
+  }
+}

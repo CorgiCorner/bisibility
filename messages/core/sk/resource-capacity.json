@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Zdroj",
+    "projects": "projekty",
+    "scheduledKeywords": "plánované kľúčové slová",
+    "scheduleFrequencies": "frekvencia harmonogramu",
+    "trackedPrompts": "sledované prompty",
+    "promptSchedules": "frekvencia harmonogramu promptov",
+    "competitorsPerProject": "konkurenti na projekt",
+    "alertRulesAndWebhooks": "pravidlá upozornení a webhooky",
+    "usage": "Použité: {used} z {limit}. Požadované: {requested}.",
+    "crawlPagesPerCrawl": "stránky na crawl",
+    "concurrentCrawls": "súbežné crawly",
+    "teamMembers": "členovia tímu"
+  }
+}

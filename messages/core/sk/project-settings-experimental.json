@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Experimentálne moduly",
+    "description": "Zapni experimentálny modul pre tento projekt. Vypnuté moduly nie sú v navigácii k dispozícii.",
+    "module": {
+      "competitors": "Konkurenti"
+    },
+    "saveError": "Experimentálne moduly sa nepodarilo uložiť."
+  }
+}

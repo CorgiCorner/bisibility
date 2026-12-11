@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Erőforrás",
+    "projects": "projekt",
+    "scheduledKeywords": "ütemezett kulcsszó",
+    "scheduleFrequencies": "ütemezési gyakoriság",
+    "trackedPrompts": "követett prompt",
+    "promptSchedules": "prompt ütemezési gyakoriság",
+    "competitorsPerProject": "versenytárs projektenként",
+    "alertRulesAndWebhooks": "riasztási szabály és webhook",
+    "usage": "Felhasználva: {used} / {limit}. Igényelt: {requested}.",
+    "crawlPagesPerCrawl": "oldal feltérképezésenként",
+    "concurrentCrawls": "párhuzamos feltérképezés",
+    "teamMembers": "csapattag"
+  }
+}

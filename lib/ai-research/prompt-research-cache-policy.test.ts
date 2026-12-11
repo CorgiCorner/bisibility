@@ -1,42 +1,102 @@
+import { removeLookupDataCache } from "@/lib/project-data-cache/lookup-store";
 import { indexPromptResearchCache } from "@/lib/project-data-cache/prompt-research-index";
-import { removeRedisDataCache } from "@/lib/project-data-cache/redis-store";
 import { readProviderLookupCache, withProviderLookupCache } from "@/lib/provider-lookups/cache";
 import { withProjectCachePolicy } from "@/lib/provider-lookups/project-cache-policy";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { researchCacheIdentity } from "./cache-identity";
 import { promptResearchSchema } from "./prompt-research-schema";
 
-const store = vi.hoisted(() => new Map<string, { value: string; expires: number }>());
+type Row = {
+  id: string;
+  key: string;
+  projectId: string | null;
+  module: string | null;
+  value: unknown;
+  storedAt: Date;
+  expiresAt: Date;
+};
+
+const mocks = vi.hoisted(() => ({
+  rows: new Map<string, Row>(),
+  locks: new Map<string, { value: string; expires: number }>(),
+  seq: 0,
+}));
+
+vi.mock("@/lib/db/prisma", () => ({
+  prisma: {
+    providerLookupCache: {
+      findUnique: async ({ where }: { where: { key: string } }) =>
+        mocks.rows.get(where.key) ?? null,
+      findFirst: async ({ where }: { where: { id: string; projectId: string } }) =>
+        [...mocks.rows.values()].find(
+          (row) => row.id === where.id && row.projectId === where.projectId,
+        ) ?? null,
+      findMany: async ({
+        where,
+      }: {
+        where: { projectId?: string; key?: { in: string[] }; expiresAt?: { gt: Date } };
+      }) =>
+        [...mocks.rows.values()].filter((row) => {
+          if (where.projectId && row.projectId !== where.projectId) return false;
+          if (where.key?.in && !where.key.in.includes(row.key)) return false;
+          if (where.expiresAt?.gt && row.expiresAt <= where.expiresAt.gt) return false;
+          return true;
+        }),
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { key: string };
+        create: Omit<Row, "id">;
+        update: Partial<Row>;
+      }) => {
+        const existing = mocks.rows.get(where.key);
+        const next: Row = existing
+          ? { ...existing, ...update }
+          : { ...create, id: `row_${++mocks.seq}` };
+        mocks.rows.set(where.key, next);
+        return next;
+      },
+      deleteMany: async ({
+        where,
+      }: {
+        where: { id?: string; projectId?: string; key?: { in: string[] } };
+      }) => {
+        let count = 0;
+        for (const [k, row] of mocks.rows.entries()) {
+          if (where.key?.in?.includes(k)) {
+            mocks.rows.delete(k);
+            count += 1;
+          } else if (where.id && row.id === where.id && row.projectId === where.projectId) {
+            mocks.rows.delete(k);
+            count += 1;
+          }
+        }
+        return { count };
+      },
+    },
+  },
+}));
+
 vi.mock("@/lib/redis/redis", () => {
   const get = (key: string) => {
-    const entry = store.get(key);
+    const entry = mocks.locks.get(key);
     return entry && entry.expires > Date.now() ? entry.value : null;
   };
   return {
     redisConfigured: () => true,
     getRedisClient: async () => ({
-      get: async (key: string) => get(key),
       exists: async (key: string) => Number(get(key) !== null),
-      ttl: async (key: string) => {
-        const entry = store.get(key);
-        return get(key) === null || !entry ? -2 : Math.floor((entry.expires - Date.now()) / 1000);
-      },
       set: async (key: string, value: string, options: { EX: number; NX?: boolean }) => {
         if (options.NX && get(key) !== null) return null;
-        store.set(key, { value, expires: Date.now() + options.EX * 1000 });
+        mocks.locks.set(key, { value, expires: Date.now() + options.EX * 1000 });
         return "OK";
       },
       eval: async (
         _sql: string,
         { keys, arguments: args }: { keys: string[]; arguments: string[] },
-      ) => {
-        if (keys.length === 1) return get(keys[0]) === args[0] ? Number(store.delete(keys[0])) : 0;
-        if (get(keys[0]) === null) return -2;
-        if (get(keys[2]) !== null) return -1;
-        store.delete(keys[0]);
-        store.delete(keys[1]);
-        return 1;
-      },
+      ) => (get(keys[0]) === args[0] ? Number(mocks.locks.delete(keys[0])) : 0),
     }),
   };
 });
@@ -58,7 +118,9 @@ function lookup(
   );
 }
 beforeEach(() => {
-  store.clear();
+  mocks.rows.clear();
+  mocks.locks.clear();
+  mocks.seq = 0;
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(start);
 });
@@ -78,9 +140,9 @@ it("retains the original long window when a shorter policy refreshes, without sl
     short = key("short", hour);
   const load = vi.fn(async () => ({ result: { fetchedAt: new Date().toISOString() } }));
   await lookup(long, week, load);
-  const entry = store.get(long);
+  const entry = mocks.rows.get(long);
   if (!entry) throw new Error("Missing long cache entry");
-  const originalExpiry = entry.expires;
+  const originalExpiry = entry.expiresAt.getTime();
   vi.setSystemTime(start + 2 * hour * 1000);
   await lookup(short, hour, load);
   await lookup(short, hour, load, true);
@@ -89,7 +151,7 @@ it("retains the original long window when a shorter policy refreshes, without sl
     cached: true,
     value: { result: { fetchedAt: new Date(start).toISOString() } },
   });
-  expect(store.get(long)?.expires).toBe(originalExpiry);
+  expect(mocks.rows.get(long)?.expiresAt.getTime()).toBe(originalExpiry);
   expect(load).toHaveBeenCalledTimes(3);
   expect(await withProjectCachePolicy(hour, () => readProviderLookupCache(long))).toBeNull();
   vi.setSystemTime(originalExpiry + 1);
@@ -125,13 +187,9 @@ it("clears only the selected policy's authorized shared result and pointer", asy
     { fetchedAt: new Date(start).toISOString(), keyword: "tools", reportId: "agr_local" },
     week,
   );
-  const pointer = [...store.keys()].find(
-    (k) => k.includes("research-project-") && k.includes(":long:"),
-  );
+  const pointer = [...mocks.rows.values()].find((row) => row.projectId === "long");
   if (!pointer) throw new Error("Missing cache pointer");
-  expect(await removeRedisDataCache("long", Buffer.from(pointer).toString("base64url"))).toBe(
-    "removed",
-  );
+  expect(await removeLookupDataCache("long", `dbl:${pointer.id}`)).toBe("removed");
   expect(await withProjectCachePolicy(week, () => readProviderLookupCache(long))).toBeNull();
   expect(await withProjectCachePolicy(hour, () => readProviderLookupCache(short))).not.toBeNull();
 });

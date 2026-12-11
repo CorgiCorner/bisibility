@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Không có dữ liệu mức sử dụng",
+      "headerUsageUnknown": "Chưa rõ mức sử dụng",
+      "headerCapTooltip": "Mở Mức sử dụng để xem giới hạn và chi tiết của nhà cung cấp.",
+      "headerNoCap": "Chưa có ngân sách · Đặt ngân sách",
+      "headerNoCapAria": "Chưa có ngân sách, hãy đặt ngân sách",
+      "headerUsed": "Đã dùng {percent}%",
+      "headerAtLeastUsed": "Đã dùng ít nhất {percent}%",
+      "headerUnderOne": "Đã dùng dưới 1%",
+      "headerAtLeastUnderOne": "Đã dùng một phần",
+      "headerExceeded": "Vượt ngân sách",
+      "headerUsageAria": "Mức sử dụng ngân sách: {status}. Xem chi tiết",
+      "headerNoLimit": "Không giới hạn",
+      "headerWarning": "Cảnh báo ngân sách",
+      "headerDetailsTitle": "Chi tiêu của dự án",
+      "headerCredits": "Credit",
+      "headerOwnKeys": "Khóa của bạn",
+      "headerProject": "Ngân sách dự án",
+      "headerPartialDetail": "Một phần mức sử dụng chưa được xác nhận.",
+      "headerReviewRequired": "Mức sử dụng cần được xem xét"
+    },
+    "status": {
+      "unavailable": "Không có ước tính.",
+      "retry": "Thử lại",
+      "updating": "Đang cập nhật ước tính..."
+    },
+    "spendInfo": {
+      "aria": "Về chi tiêu nhà cung cấp",
+      "description": "Giới hạn chi tiêu nhà cung cấp hằng tháng của bạn và mức sử dụng hiện tại.",
+      "session": "{spent} trong phiên này",
+      "details": "Chi tiết",
+      "setBudget": "Đặt ngân sách"
+    }
+  }
+}

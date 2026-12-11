@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Einladung annehmen",
+    "alreadyUsed": "Diese Einladung wurde schon verwendet",
+    "alreadyUsedBody": "Die Einladung wurde bereits angenommen oder durch eine neuere ersetzt.",
+    "expires": "Läuft ab",
+    "expired": "Diese Einladung ist abgelaufen",
+    "expiredBody": "Bitte einen Projekt-Admin um eine neue Einladung.",
+    "goToSignIn": "Zur Anmeldung",
+    "invalid": "Einladung nicht gefunden",
+    "invalidBody": "Prüfe den Link oder bitte um eine neue Einladung.",
+    "invitedEmail": "Eingeladene E-Mail-Adresse",
+    "join": "{project} beitreten",
+    "metadataDescription": "Nimm eine Projekteinladung für bisibility an.",
+    "mismatchedAccount": "Du bist als {current} angemeldet. Melde dich als {invited} an, um diese Einladung anzunehmen.",
+    "oneTimeCodeSent": "Wir haben einen Einmalcode an <address>{email}</address> gesendet.",
+    "role": "Rolle",
+    "roles": {
+      "admin": "Admin",
+      "member": "Bearbeiter",
+      "viewer": "Betrachter"
+    },
+    "sendSignInCode": "Anmeldecode senden",
+    "signInCode": "Anmeldecode",
+    "signOut": "Abmelden",
+    "teamInvite": "Team-Einladung",
+    "validEmail": "Gib eine gültige E-Mail-Adresse ein.",
+    "verifyAndReturn": "Bestätigen und zurück zur Einladung",
+    "verifyCode": "Gib den 6-stelligen Code ein.",
+    "verifyFailed": "Das hat nicht geklappt. Versuche es erneut.",
+    "capacityReached": "Dieses Konto kann kein weiteres Teammitglied aufnehmen. Bitte den Projektinhaber, den Tarif zu prüfen."
+  }
+}

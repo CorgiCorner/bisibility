@@ -1,11 +1,12 @@
 {
   "shell": {
     "commandPalette": {
-      "actions": "Akcje",
+      "actions": "Działania",
       "actionItems": {
-        "addKeyword": "Monitor pozycji: dodaj słowo kluczowe",
-        "exportKeywords": "Monitor pozycji: eksportuj słowa kluczowe",
-        "importCsv": "Monitor pozycji: importuj CSV",
+        "addKeyword": "Rank Tracker: dodaj słowo kluczowe",
+        "exportKeywords": "Rank Tracker: eksportuj słowa kluczowe",
+        "importCsv": "Rank Tracker: importuj CSV",
+        "newProject": "Nowy projekt",
         "signOut": "Wyloguj się",
         "toggleTheme": "Przełącz motyw"
       },
@@ -16,7 +17,8 @@
         "keywords": "Słowa kluczowe",
         "markets": "Rynki",
         "navigate": "Nawigacja",
-        "onThisPage": "Na tej stronie"
+        "onThisPage": "Na tej stronie",
+        "projects": "Projekty"
       },
       "hints": {
         "account": "Konto",
@@ -25,6 +27,7 @@
         "keyword": "Słowo kluczowe",
         "market": "Rynek",
         "newKeyword": "Nowe słowo kluczowe",
+        "project": "Projekt",
         "theme": "Motyw",
         "uploadFile": "Wyślij plik"
       },
@@ -34,7 +37,8 @@
       },
       "noMatches": "Brak wyników",
       "open": "otwórz",
-      "placeholder": "Szukaj słów kluczowych, widoków i akcji…",
+      "placeholder": "Szukaj słów kluczowych, widoków i działań…",
+      "placeholderAllProjects": "Szukaj projektów i działań…",
       "search": "Szukaj",
       "searchTooltip": "Szukaj ({shortcut})"
     },
@@ -52,14 +56,14 @@
           "tooltip": "Śledź pozycje oraz badaj słowa kluczowe, witryny, linki zwrotne i kondycję strony."
         },
         "ai": {
-          "label": "Widoczność w AI",
+          "label": "AI Visibility",
           "tag": "AI",
           "tooltip": "Widoczność marki w odpowiedziach AI."
         },
         "reports": {
           "label": "Dane i raporty",
           "tag": "DANE",
-          "tooltip": "Przeglądaj dane z połączonych źródeł i zapisane raporty."
+          "tooltip": "Przeglądaj dane z podłączonych źródeł i zapisane raporty."
         },
         "project": {
           "label": "Projekt",
@@ -69,16 +73,16 @@
       },
       "items": {
         "alerts": "Alerty",
-        "backlinks": "Linki zwrotne",
+        "backlinks": "Backlinks",
         "competitors": "Konkurenci",
         "dashboard": "Pulpit",
-        "domainOverview": "Przegląd domeny",
+        "domainOverview": "Domain Overview",
         "install": "Instalacja",
-        "integrations": "Dostawcy",
+        "integrations": "Integracje",
         "keywordResearch": "Analiza słów kluczowych",
         "markets": "Rynki",
-        "rankTracker": "Monitor pozycji",
-        "runs": "Przebiegi",
+        "rankTracker": "Rank Tracker",
+        "runs": "Uruchomienia",
         "schedules": "Harmonogramy",
         "usage": "Zużycie",
         "pages": "Strony",
@@ -88,11 +92,11 @@
         "aiVisibility": "Widoczność marki",
         "promptResearch": "Badanie promptów",
         "promptExplorer": "Porównanie modeli",
-        "siteAudit": "Audyt strony",
+        "siteAudit": "Site Audit",
         "projectContext": "Kontekst projektu",
         "agentReports": "Raporty",
-        "aiTracking": "Monitor promptów",
-        "aiVisibilityModule": "Widoczność w AI",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
         "serpPlayground": "SERP Playground"
       },
       "keywords": {
@@ -103,7 +107,7 @@
           "llmo": "llmo",
           "chatgpt": "chatgpt",
           "aiSearch": "wyszukiwanie AI",
-          "promptTracker": "monitor promptów",
+          "promptTracker": "prompt tracker",
           "promptResearch": "badanie promptów",
           "brandVisibility": "widoczność marki"
         },
@@ -133,9 +137,9 @@
         "resultPartialCount": "{count, plural, one {# częściowy wynik} few {# częściowe wyniki} many {# częściowych wyników} other {# częściowego wyniku}}",
         "resultProviderErrorCount": "{count, plural, one {# błąd dostawcy} few {# błędy dostawcy} many {# błędów dostawcy} other {# błędu dostawcy}}",
         "resultMissingCount": "{count, plural, one {# brakujący wynik} few {# brakujące wyniki} many {# brakujących wyników} other {# brakującego wyniku}}",
-        "costMeasuredCount": "{count, plural, one {koszt zmierzony dla # sprawdzenia} other {koszt zmierzony dla # sprawdzeń}}",
-        "costUnknownCount": "{count, plural, one {koszt nieznany dla # sprawdzenia} other {koszt nieznany dla # sprawdzeń}}",
-        "costUnderReviewCount": "{count, plural, one {koszt w weryfikacji dla # sprawdzenia} other {koszt w weryfikacji dla # sprawdzeń}}",
+        "costMeasuredCount": "{count, plural, one {koszt zmierzony dla # sprawdzenia} few {koszt zmierzony dla # sprawdzeń} many {koszt zmierzony dla # sprawdzeń} other {koszt zmierzony dla # sprawdzenia}}",
+        "costUnknownCount": "{count, plural, one {koszt nieznany dla # sprawdzenia} few {koszt nieznany dla # sprawdzeń} many {koszt nieznany dla # sprawdzeń} other {koszt nieznany dla # sprawdzenia}}",
+        "costUnderReviewCount": "{count, plural, one {koszt w weryfikacji dla # sprawdzenia} few {koszt w weryfikacji dla # sprawdzeń} many {koszt w weryfikacji dla # sprawdzeń} other {koszt w weryfikacji dla # sprawdzenia}}",
         "costConflictCount": "{count, plural, one {konflikt kosztu dla # sprawdzenia} few {konflikt kosztu dla # sprawdzeń} many {konflikt kosztu dla # sprawdzeń} other {konflikt kosztu dla # sprawdzenia}}"
       },
       "summary": {
@@ -158,13 +162,13 @@
       "allTab": "Wszystkie",
       "incidentsTab": "Incydenty",
       "accountBlock": {
-        "title": "Połączenie {provider} wstrzymane",
-        "body": "Sprawdź konto dostawcy w Dostawcach. Zapisany harmonogram pozostaje bez zmian.",
+        "title": "Połączenie z {provider} wstrzymane",
+        "body": "Sprawdź konto dostawcy w sekcji „Integracje”. Zapisany harmonogram pozostaje bez zmian.",
         "resolvedTitle": "Konto {provider} zweryfikowane",
-        "resolvedBody": "Kolejne sprawdzenia mogą korzystać z tego połączenia, o ile nie pozostaje blokada rozliczeń. Pominięte sprawdzenia nie są ponawiane automatycznie.",
-        "billing": "Sprawdź płatności lub dostępny limit konta dostawcy w Dostawcach.",
-        "credentials": "Poproś właściciela projektu o aktualizację danych dostawcy w Dostawcach.",
-        "restricted": "Sprawdź uprawnienia konta dostawcy w Dostawcach."
+        "resolvedBody": "Kolejne sprawdzenia mogą korzystać z tego połączenia, o ile nie obowiązuje blokada rozliczeniowa. Pominięte sprawdzenia nie są ponawiane automatycznie.",
+        "billing": "Sprawdź płatności lub dostępny limit konta dostawcy w sekcji „Integracje”.",
+        "credentials": "Poproś właściciela projektu o aktualizację danych dostępowych dostawcy w sekcji „Integracje”.",
+        "restricted": "Sprawdź uprawnienia konta dostawcy w sekcji „Integracje”."
       }
     },
     "operations": {
@@ -179,7 +183,7 @@
           "importing": "Importowanie",
           "paused": "Wstrzymano",
           "queued": "W kolejce",
-          "reconnectRequired": "Wymagane ponowne połączenie",
+          "reconnectRequired": "Wymagane ponowne podłączenie",
           "statusUnavailable": "Status niedostępny",
           "waitingForData": "Oczekiwanie na dane",
           "waitingForGoogle": "Oczekiwanie na Google"
@@ -188,15 +192,15 @@
       },
       "rank": {
         "blocked": {
-          "budgetWithAmounts": "Zgłoszony koszt dostawcy w tym miesiącu (UTC): {spent}. Miesięczny limit budżetu projektu: {cap}. Sprawdź aktualne limity i nierozliczone operacje w zużyciu.",
+          "budgetWithAmounts": "Wykazany koszt dostawcy w tym miesiącu (UTC): {spent}. Miesięczny limit budżetu projektu: {cap}. Sprawdź aktualne limity i nierozliczone operacje w sekcji „Zużycie”.",
           "budgetWithoutAmounts": "Zużycie wymaga sprawdzenia. Sprawdź budżet i nierozliczone operacje przed ponowieniem.",
           "keywordArchived": "To słowo kluczowe zostało zarchiwizowane przed startem sprawdzenia, więc zatrzymano je, zanim zdążyło wygenerować koszt.",
           "marketInactive": "Rynek tego słowa kluczowego jest wstrzymany, więc sprawdzenie zatrzymano, zanim zdążyło wygenerować koszt.",
-          "noProvider": "Sprawdź wybrane źródło danych w sekcji Dostawcy, aby uruchomić ten przebieg.",
-          "providerUnavailable": "Dostawca jest teraz nieosiągalny. Przebieg ruszy sam, gdy połączenie wróci.",
-          "waiting": "Ten przebieg czeka na start. Ruszy automatycznie, gdy będzie to możliwe.",
-          "workerCloud": "Worker w tle jest teraz nieosiągalny. Przebieg ruszy sam, gdy połączenie wróci.",
-          "workerSelfHost": "Worker w tle nie działa. Uruchom go ponownie, a przebieg ruszy sam."
+          "noProvider": "Sprawdź wybrane źródło danych w sekcji „Integracje”, aby rozpocząć to uruchomienie.",
+          "providerUnavailable": "Dostawca jest obecnie nieosiągalny. Uruchomienie rozpocznie się automatycznie po przywróceniu połączenia.",
+          "waiting": "To uruchomienie czeka na start. Rozpocznie się automatycznie, gdy będzie to możliwe.",
+          "workerCloud": "Worker w tle jest obecnie nieosiągalny. Uruchomienie rozpocznie się automatycznie po przywróceniu połączenia.",
+          "workerSelfHost": "Worker w tle nie działa. Zrestartuj go, a uruchomienie rozpocznie się automatycznie."
         },
         "keywordCount": "{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
         "scope": "{keywords} – {selection}",
@@ -204,33 +208,33 @@
           "all": "wszystkie śledzone słowa kluczowe",
           "filter": "filtr",
           "legacy_schedule": "harmonogram",
-          "rerun": "wybór z ponownego przebiegu",
-          "retry_failed": "nieudane cele",
+          "rerun": "wybór z ponownego uruchomienia",
+          "retry_failed": "cele z błędem",
           "scheduled_due": "elementy harmonogramu do wykonania",
           "selected": "wybrane słowa kluczowe",
           "single": "jedno słowo kluczowe"
         },
         "targetUnit": "{count, plural, one {cel} few {cele} many {celów} other {celu}}",
         "titles": {
-          "api": "Przebieg API",
-          "manual": "Przebieg ręczny",
-          "retry": "Przebieg ponowny",
-          "scheduled": "Przebieg zaplanowany"
+          "api": "Uruchomienie API",
+          "manual": "Uruchomienie ręczne",
+          "retry": "Uruchomienie ponowne",
+          "scheduled": "Uruchomienie zaplanowane"
         }
       },
-      "emptyDescription": "Żadne sprawdzenie pozycji ani import nie są w toku. Zakończone sprawdzenia pozycji zapisują się w Przebiegach, a importy w Search Console.",
-      "emptyTitle": "Nic się nie wykonuje",
+      "emptyDescription": "Żadne sprawdzenie pozycji ani import nie są w toku. Zakończone sprawdzenia pozycji zapisują się w sekcji „Uruchomienia”, a importy w sekcji „Search Console”.",
+      "emptyTitle": "Brak aktywnych operacji",
       "pillAria": "{count, plural, =0 {Brak operacji} one {# operacja {state}, otwórz panel aktywności} few {# operacje {state}, otwórz panel aktywności} many {# operacji {state}, otwórz panel aktywności} other {# operacji {state}, otwórz panel aktywności}}",
       "pillTitle": "{count, plural, =0 {Brak operacji} one {# operacja {state}} few {# operacje {state}} many {# operacji {state}} other {# operacji {state}}}",
-      "runs": "Przebiegi",
+      "runs": "Uruchomienia",
       "stale": "Aktualizacje na żywo są niedostępne. Widoczne są ostatnio znane operacje.",
       "states": {
-        "blocked": "w blokadzie",
+        "blocked": "zablokowane",
         "failed": "z błędem",
         "running": "w toku",
         "waiting": "w oczekiwaniu"
       },
-      "viewAll": "Zobacz wszystkie przebiegi",
+      "viewAll": "Zobacz wszystkie uruchomienia",
       "recent": {
         "title": "Ostatnie uruchomienia",
         "pill": "ostatnie",
@@ -254,9 +258,9 @@
       "solo": "Solo",
       "trial": "Trial",
       "trialDaysShort": "{days, plural, one {Trial · # dzień} few {Trial · # dni} many {Trial · # dni} other {Trial · # dnia}}",
-      "trialDays": "{days, plural, one {Okres próbny · pozostał # dzień} few {Okres próbny · pozostały # dni} many {Okres próbny · pozostało # dni} other {Okres próbny · pozostało # dnia}}",
+      "trialDays": "{days, plural, one {Trial · pozostał # dzień} few {Trial · pozostały # dni} many {Trial · pozostało # dni} other {Trial · pozostało # dnia}}",
       "free": "Free",
-      "freeTitle": "Plan Free. Twoja konfiguracja jest zapisana i nie są wykonywane żadne sprawdzenia. Aktywuj płatny plan, aby je uruchomić."
+      "freeTitle": "Plan Free. Twoja konfiguracja jest zapisana, ale sprawdzenia są wyłączone. Aktywuj płatny plan, aby je uruchomić."
     },
     "userMenu": {
       "accountMenu": "Menu konta",
@@ -296,36 +300,36 @@
     "header": {
       "toolbar": "Sterowanie w nagłówku",
       "changeContext": "Zmień kontekst",
-      "copyRunId": "Kopiuj ID przebiegu",
+      "copyRunId": "Kopiuj ID uruchomienia",
       "gettingStartedProgress": "Pierwsze kroki, ukończono {settled} z {total, plural, one {# kroku} few {# kroków} many {# kroków} other {# kroków}}",
       "noMarkets": "Brak rynków",
       "subtitles": {
         "account": "Zarządzaj swoim kontem użytkownika w bisibility, niezależnie od ustawień projektu.",
         "alerts": "Otrzymuj powiadomienia, gdy pozycje się zmienią.",
         "audit": "Sprawdzaj zmiany w projekcie i zdarzenia bezpieczeństwa.",
-        "backlinks": "Zobacz, kto linkuje do witryny, co się zmieniło i ile kosztuje każdy przebieg.",
-        "competitors": "Porównaj konkurentów na śledzonych słowach kluczowych.",
+        "backlinks": "Zobacz, kto linkuje do witryny, co się zmieniło i ile kosztuje każde uruchomienie.",
+        "competitors": "Porównaj konkurentów dla śledzonych słów kluczowych.",
         "docs": "Zainstaluj, skonfiguruj i uruchom bisibility u siebie.",
         "domainOverview": "Analizuj szacowaną widoczność organiczną dowolnej domeny.",
         "gettingStartedComplete": "Gotowe. Wszystko poniżej jest opcjonalne.",
         "gettingStartedIncomplete": "Cztery kroki do pierwszych pozycji.",
-        "integrations": "Połącz dostawców danych i źródła analityczne.",
+        "integrations": "Podłącz dostawców danych i źródła analityczne.",
         "install": "Pozwól swojemu agentowi AI, edytorowi lub skryptom korzystać z tych samych danych, które tu widzisz.",
         "importFromAnotherInstance": "Przenieś dane do tego projektu za pomocą jednorazowego tokenu migracji.",
         "instanceAdministration": "Wzrost, zużycie i administracja kontami.",
         "instanceAdministrationAudit": "Działania administratora instancji i ich skutki.",
         "instanceAdministrationOverview": "Kondycja workerów i diagnostyka operatora.",
-        "keywordResearch": "Znajdź frazy warte śledzenia – koszt widzisz przed każdym wyszukaniem.",
+        "keywordResearch": "Znajdź frazy warte śledzenia – koszt widzisz przed każdym wyszukiwaniem.",
         "markets": "Zarządzaj lokalizacjami, domyślnymi ustawieniami słów kluczowych i cyklem życia rynków.",
         "preferences": "Motyw i ustawienia osobiste.",
-        "runs": "Sprawdzenia pozycji, monitor promptów i importy Search Console dla tego projektu.",
+        "runs": "Sprawdzenia pozycji, Prompt Tracker i importy z Search Console dla tego projektu.",
         "pages": "Znane adresy URL projektu, po jednym w wierszu.",
-        "searchConsole": "Co Google pokazało, co ukryło i co zostaje u Ciebie.",
+        "searchConsole": "Co Google wykazał, co ukrył i co zostaje u Ciebie.",
         "security": "Hasło, sesje i ochrona konta.",
         "timeline": "Twoje notatki oraz aktualizacje Google, wdrożenia i zmiany treści oraz mapy witryny.",
         "annotations": "Twoje notatki oraz aktualizacje Google, wdrożenia i zmiany treści oraz mapy witryny.",
-        "aiVisibility": "Wzmianki o marce i cytowania z dostępnych obserwacji dostawców.",
-        "promptResearch": "Znajdź pytania ze zbioru danych, które ludzie zadają AI o Twoim rynku, i strony cytowane w odpowiedziach.",
+        "aiVisibility": "Wzmianki o marce i cytowania na podstawie dostępnych danych od dostawców.",
+        "promptResearch": "Znajdź w zbiorze danych pytania, które użytkownicy zadają AI o Twój rynek, oraz strony cytowane w odpowiedziach.",
         "promptExplorer": "Jedno pytanie, kilka modeli. Porównaj, kogo wymieniają i które strony cytują.",
         "siteAudit": "Przeskanuj stronę projektu i sprawdź problemy według adresów URL.",
         "projectContext": "Biznes, odbiorcy, produkty i cele dla Twoich agentów.",
@@ -336,13 +340,13 @@
         "account": "Ustawienia konta",
         "alerts": "Alerty",
         "audit": "Dziennik audytu",
-        "backlinks": "Linki zwrotne",
+        "backlinks": "Backlinks",
         "competitors": "Konkurenci",
         "dashboard": "Pulpit",
         "docs": "Dokumentacja",
-        "domainOverview": "Przegląd domeny",
+        "domainOverview": "Domain Overview",
         "gettingStarted": "Pierwsze kroki",
-        "integrations": "Dostawcy",
+        "integrations": "Integracje",
         "install": "Instalacja",
         "importFromAnotherInstance": "Import z innej instancji",
         "instanceAdministration": "Administracja instancją",
@@ -351,9 +355,9 @@
         "markets": "Rynki",
         "overview": "Przegląd",
         "preferences": "Preferencje",
-        "rankTracker": "Monitor pozycji",
-        "run": "Przebieg",
-        "runs": "Przebiegi",
+        "rankTracker": "Rank Tracker",
+        "run": "Uruchomienie",
+        "runs": "Uruchomienia",
         "schedules": "Harmonogramy",
         "usage": "Zużycie",
         "pages": "Strony",
@@ -365,11 +369,11 @@
         "aiVisibility": "Widoczność marki",
         "promptResearch": "Badanie promptów",
         "promptExplorer": "Porównanie modeli",
-        "siteAudit": "Audyt strony",
+        "siteAudit": "Site Audit",
         "projectContext": "Kontekst projektu",
         "agentReports": "Raporty",
-        "aiTracking": "Monitor promptów",
-        "aiVisibilityModule": "Widoczność w AI",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
         "serpPlayground": "SERP Playground"
       }
     },
@@ -378,15 +382,16 @@
         "healthy": "Administrator instancji",
         "manualMode": "Administrator instancji · Tryb ręczny",
         "schemaDrift": "Administrator instancji · Niezgodność schematu",
-        "workerDifferentQueues": "Administrator instancji · Worker w innych kolejkach",
-        "workerDown": "Administrator instancji · Worker nie działa"
+        "workerDifferentQueues": "Administrator instancji · Worker obsługuje inne kolejki",
+        "workerDown": "Administrator instancji · Worker nie działa",
+        "workerStatusUnknown": "Administrator instancji · Stan workera nieznany"
       },
       "privacyChoices": "Ustawienia prywatności"
     },
     "workspace": {
       "create": "Utwórz projekt",
       "createDescription": "Współpracuj z innymi w nowym projekcie",
-      "empty": "Projekty, które tworzysz i do których dołączasz, pojawiają się tutaj, aby szybko przełączać kontekst.",
+      "empty": "Projekty, które utworzysz lub do których dołączysz, pojawią się tutaj – dzięki temu szybko przełączysz kontekst.",
       "find": "Znajdź projekt",
       "findPlaceholder": "Znajdź projekt…",
       "newProject": "Nowy projekt",
@@ -406,7 +411,8 @@
       },
       "limitReached": "Osiągnięto limit {limit, plural, one {# projektu} few {# projektów} many {# projektów} other {# projektu}}",
       "limitHelp": "Twoje konto może mieć maksymalnie {limit, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}. Kliknij, aby poprosić pomoc techniczną o zwiększenie limitu, albo usuń niepotrzebny projekt.",
-      "limitSupportMessage": "Cześć, chcę zwiększyć limit projektów. Moje konto może mieć maksymalnie {limit, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}."
+      "limitSupportMessage": "Cześć, chcę zwiększyć limit projektów. Moje konto może mieć maksymalnie {limit, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}.",
+      "allProjects": "Wszystkie projekty"
     },
     "writeMode": {
       "migrationSettings": "Ustawienia migracji",
@@ -419,7 +425,7 @@
         "title": "Projekt przeniesiony – wyłączony w tej instancji."
       },
       "migrationHold": {
-        "detail": "Odczyt nadal działa. Zapis, importy, zmiany dostawców i uruchamianie sprawdzeń pozycji są wstrzymane. Anuluj migrację w ustawieniach, aby wznowić zapis. Sekcja zaawansowana pokazuje, kiedy blokada kwalifikuje się do automatycznego zdjęcia; worker uruchamiany co godzinę zdejmie ją wkrótce potem.",
+        "detail": "Odczyt nadal działa. Zapis, importy, zmiany dostawców i uruchamianie sprawdzeń pozycji są wstrzymane. Anuluj migrację w ustawieniach, aby wznowić zapis. W sekcji „Zaawansowane” sprawdzisz, kiedy blokada będzie mogła zostać automatycznie zdjęta – cogodzinny worker usunie ją wkrótce potem.",
         "title": "Projekt jest tylko do odczytu – trwa migracja."
       }
     },
@@ -442,19 +448,19 @@
       "cancel": "Anuluj",
       "duration": "Zwykle poniżej minuty",
       "errors": {
-        "keywordLimit": "Ten pakiet może zawierać maksymalnie {limit, number} słów kluczowych.",
-        "rankCheckLimit": "Ten pakiet może zawierać maksymalnie {limit, number} sprawdzeń pozycji na słowo kluczowe.",
+        "keywordLimit": "Ten pakiet może zawierać maksymalnie {limit, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}.",
+        "rankCheckLimit": "Ten pakiet może zawierać maksymalnie {limit, plural, one {# sprawdzenie pozycji} few {# sprawdzenia pozycji} many {# sprawdzeń pozycji} other {# sprawdzenia pozycji}} na słowo kluczowe.",
         "unsupportedHistory": "Ten pakiet zawiera historię, której nie można wyeksportować."
       },
-      "exportError": "Nie udało się wyeksportować pakietu importu instancji.",
+      "exportError": "Nie udało się wyeksportować pakietu do importu instancji.",
       "exporting": "Eksportowanie…",
       "exportPackage": "Eksportuj pakiet",
       "included": "Zawartość",
       "lastExport": {
-        "days": "Ostatni eksport {count, number}d temu",
-        "hours": "Ostatni eksport {count, number}h temu",
+        "days": "Ostatni eksport {count, number} d temu",
+        "hours": "Ostatni eksport {count, number} godz. temu",
         "justNow": "Ostatni eksport przed chwilą",
-        "minutes": "Ostatni eksport {count, number}m temu",
+        "minutes": "Ostatni eksport {count, number} min temu",
         "never": "Nigdy nie eksportowano",
         "yesterday": "Ostatni eksport wczoraj"
       },
@@ -502,6 +508,118 @@
     },
     "activation": {
       "action": "Aktywuj plan"
+    },
+    "projectsOverview": {
+      "title": "Projekty",
+      "newProject": "Nowy projekt",
+      "searchPlaceholder": "Filtruj projekty...",
+      "sortLabel": "Sortuj projekty",
+      "noMatches": "Brak projektów pasujących do filtra.",
+      "tabs": {
+        "overview": "Przegląd",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Najnowsze",
+        "oldest": "Najstarsze",
+        "name": "A–Z",
+        "keywords": "Najwięcej fraz"
+      },
+      "status": {
+        "verified": "Zweryfikowana",
+        "unverified": "Niezweryfikowana",
+        "verificationNeeded": "Wymaga weryfikacji",
+        "frozen": "Zamrożony"
+      },
+      "actions": {
+        "open": "Otwórz",
+        "gettingStarted": "Pierwsze kroki",
+        "settings": "Ustawienia projektu",
+        "verifyDomain": "Potwierdź domenę",
+        "addKeywords": "Dodaj słowa kluczowe",
+        "runAudit": "Uruchom audyt",
+        "openRankTracker": "Otwórz Rank Tracker",
+        "connectGsc": "Połącz Search Console",
+        "menu": "Akcje projektu",
+        "runCheck": "Uruchom sprawdzenie…",
+        "refreshSchedule": "Harmonogram odświeżania"
+      },
+      "verifyPrompt": "Potwierdź własność witryny, aby odblokować darmowe sprawdzenie do 25 fraz (0 USD) i dane o domenie.",
+      "gscPrompt": "Połącz Google Search Console, aby widzieć tutaj kliknięcia, wyświetlenia i trendy z ostatnich 28 dni.",
+      "columns": {
+        "healthScore": "Zdrowie strony",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Domeny odsyłające",
+        "organicTraffic": "Ruch organiczny",
+        "organicKeywords": "Frazy organiczne",
+        "trackedKeywords": "Śledzone frazy"
+      },
+      "meta": {
+        "crawled": "{count, number} stron",
+        "errors": "{count, number} błędów",
+        "warnings": "{count, number} ostrz.",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Kliknięcia (28 dni)",
+        "impressions": "Wyświetlenia (28 dni)",
+        "ctr": "CTR",
+        "avgPosition": "Śr. pozycja",
+        "noData": "Brak danych"
+      },
+      "frozenPrompt": "Ten projekt jest zamrożony. <verify>Potwierdź własność swojej witryny</verify>, aby go aktywować.",
+      "quickCheck": {
+        "title": "Uruchom sprawdzenie",
+        "description": "Wybierz, co chcesz sprawdzić dla tego projektu.",
+        "rankCheckTitle": "Sprawdzenie pozycji",
+        "rankCheckDescription": "{count, plural, one {Sprawdź # śledzoną frazę i zobacz koszt przed uruchomieniem.} few {Sprawdź # śledzone frazy i zobacz koszt przed uruchomieniem.} many {Sprawdź # śledzonych fraz i zobacz koszt przed uruchomieniem.} other {Sprawdź # śledzonych fraz i zobacz koszt przed uruchomieniem.}}",
+        "rankCheckEmpty": "Brak śledzonych fraz. Otwórz Rank Tracker, aby dodać słowa kluczowe.",
+        "siteAuditTitle": "Audyt strony",
+        "siteAuditDescription": "Przeskanuj strony pod kątem kondycji technicznej i błędów SEO.",
+        "domainOverviewTitle": "Analiza domeny",
+        "domainOverviewDescription": "Sprawdź ruch organiczny, widoczne frazy i historię domeny.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Sprawdź Domain Rating, domeny odsyłające i profil linków.",
+        "allKeywordsTitle": "Sprawdź wszystkie frazy ({count})",
+        "sampleProjectNotice": "Projekty przykładowe nie uruchamiają rzeczywistych sprawdzeń. Wybierz lub utwórz własny projekt, aby uruchomić sprawdzenie.",
+        "paymentUnavailableError": "Wycena dla połączenia dostawcy w tym projekcie nie jest teraz dostępna. Sprawdź Integracje lub spróbuj ponownie.",
+        "activationRequiredError": "Zweryfikuj domenę lub aktywuj plan, aby uruchamiać rzeczywiste sprawdzenia.",
+        "subscriptionRequiredError": "Do uruchomienia tego sprawdzenia wymagany jest płatny plan.",
+        "contextLoadError": "Nie udało się wczytać ustawień uruchomienia. Spróbuj ponownie."
+      },
+      "schedule": {
+        "title": "Harmonogram odświeżania",
+        "description": "Ustaw automatyczne odświeżanie w tle dla {domain}.",
+        "cancel": "Anuluj",
+        "save": "Zapisz harmonogram",
+        "saving": "Zapisywanie…",
+        "loadFailed": "Nie udało się wczytać harmonogramu odświeżania projektu.",
+        "saveFailed": "Nie udało się zapisać harmonogramu odświeżania.",
+        "optInDisabledError": "Opcjonalne płatne harmonogramy są wyłączone przez administratora instancji.",
+        "disabledByAdmin": "Zaplanowane odświeżanie jest obecnie wyłączone przez administratora instancji.",
+        "domainOverviewLabel": "Przegląd domeny",
+        "domainOverviewInheritOff": "Domyślnie (Wyłączone)",
+        "domainOverviewInheritIncluded": "Domyślnie ({cadence}, w cenie planu)",
+        "fundingIncluded": "W cenie planu (0,00 USD) dzięki weryfikacji domeny.",
+        "fundingProjectProvider": "Korzysta z podłączonego dostawcy projektu.",
+        "fundingOff": "Automatyczne odświeżanie przeglądu domeny jest wyłączone.",
+        "backlinksLabel": "Linki przychodzące",
+        "backlinksHint": "Opcjonalne comiesięczne odświeżenie przez dostawcę projektu.",
+        "siteAuditLabel": "Audyt strony",
+        "siteAuditMaxPagesLabel": "Liczba stron na audyt",
+        "siteAuditWorkerHint": "Wymaga aktywnego workera crawlowania do automatycznego uruchomienia.",
+        "estimatedMonthlyCost": "Szacowany koszt miesięczny",
+        "costZero": "0,00 USD / mies.",
+        "costEstimateMonthly": "~{amount} / mies.",
+        "cadences": {
+          "off": "Wyłączone",
+          "weekly": "Co tydzień",
+          "monthly": "Co miesiąc",
+          "daily": "Codziennie"
+        }
+      }
     }
   }
 }

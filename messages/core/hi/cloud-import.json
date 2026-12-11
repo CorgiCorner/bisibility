@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "वन-टाइम माइग्रेशन टोकन बनाएं, जो किसी सेल्फ़-होस्टेड इंस्टेंस को अपना डेटा इस होस्टेड प्रोजेक्ट में पुश करने की अनुमति देता है।",
+      "cloudLayoutDescription": "Cloud: आपके प्रोजेक्ट के लिए फ़ोकस्ड सेटअप और इंपोर्ट कार्य।",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "इंस्टेंस इंपोर्ट",
+      "instanceDescription": "वन-टाइम माइग्रेशन टोकन बनाएं, जो किसी दूसरे bisibility इंस्टेंस को अपना डेटा इस प्रोजेक्ट में पुश करने की अनुमति देता है।",
+      "instanceTitle": "दूसरे इंस्टेंस से इंपोर्ट करें"
+    },
+    "screen": {
+      "backToSetup": "सेटअप पर वापस",
+      "cloudSubtitle": "वन-टाइम टोकन बनाएं, जिससे कोई सेल्फ़-होस्टेड इंस्टेंस अपना डेटा इस प्रोजेक्ट में पुश कर सके।",
+      "cloudTitle": "सेल्फ़-होस्ट से इंपोर्ट करें",
+      "instanceSubtitle": "वन-टाइम टोकन बनाएं, जिससे कोई दूसरा इंस्टेंस अपना डेटा इस प्रोजेक्ट में पुश कर सके।",
+      "instanceTitle": "दूसरे इंस्टेंस से इंपोर्ट करें",
+      "onboardSubtitle": "यही आपका नया होस्टेड प्रोजेक्ट बनेगा।",
+      "onboardTitle": "अपना सेल्फ़-होस्टेड डेटा इंपोर्ट करें",
+      "settings": "सेटिंग्स"
+    },
+    "source": {
+      "instance": "स्रोत इंस्टेंस",
+      "selfHost": "सेल्फ़-होस्टेड इंस्टेंस"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "प्रोजेक्ट",
+      "setupProgress": "{total, number} में से चरण {current, number}"
+    },
+    "token": {
+      "activeDescription": "इसकी वैल्यू छिपी है। कॉपी करने के लिए टोकन रोटेट करें।",
+      "activeTitle": "सक्रिय टोकन मौजूद है",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "एक {source} को अपना एक्सपोर्ट <workspace>{project}</workspace> में पुश करने की अनुमति देता है।",
+      "copy": "{label} कॉपी करें",
+      "createdBy": "{email} द्वारा बनाया गया",
+      "createdTitle": "टोकन बन गया",
+      "create": "माइग्रेशन टोकन बनाएं",
+      "creating": "टोकन बनाया जा रहा है",
+      "defaultSource": "सेल्फ़-होस्टेड इंस्टेंस",
+      "destinationUrl": "डेस्टिनेशन URL",
+      "error": {
+        "create": "टोकन नहीं बन सका",
+        "generic": "माइग्रेशन टोकन की कार्रवाई विफल रही। फिर कोशिश करें।",
+        "notActive": "यह माइग्रेशन टोकन अब सक्रिय नहीं है। जारी रखने के लिए नया टोकन बनाएं।",
+        "rateLimited": "माइग्रेशन टोकन के बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर कोशिश करें।",
+        "regenerate": "टोकन दोबारा नहीं बन सका",
+        "revoke": "टोकन रद्द नहीं हो सका",
+        "tokenUsed": "यह माइग्रेशन टोकन पहले ही इस्तेमाल हो चुका है। जारी रखने के लिए नया टोकन बनाएं।",
+        "writeLocked": "इस प्रोजेक्ट के रीड-ओनली रहने तक माइग्रेशन टोकन नियंत्रण उपलब्ध नहीं हैं। पहले माइग्रेशन सेटिंग्स पर लौटकर माइग्रेशन पूरा या रद्द करें।"
+      },
+      "expires": "समाप्ति",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {अभी समाप्त हो रहा है} one {# मिनट में समाप्त होगा} other {# मिनट में समाप्त होगा}}",
+      "header": "माइग्रेशन टोकन",
+      "noneDescription": "इंपोर्ट शुरू करने के लिए टोकन बनाएं। यह एक बार दिखाया जाता है, 60 मिनट में समाप्त हो जाता है, और सफल इंपोर्ट के बाद अमान्य हो जाता है।",
+      "noneTitle": "कोई सक्रिय टोकन नहीं",
+      "noTokenIssued": "कोई टोकन जारी नहीं हुआ। कोई जानकारी लीक नहीं हुई।",
+      "readOnlyRole": "माइग्रेशन नियंत्रण प्रोजेक्ट एडमिन और ओनर के लिए उपलब्ध हैं।",
+      "regenerating": "टोकन रोटेट हो रहा है",
+      "remaining": "{count, plural, =0 {अभी समाप्त हो रहा है} one {# मिनट बाकी} other {# मिनट बाकी}}",
+      "reusable": "दोबारा इस्तेमाल योग्य",
+      "reusableDetails": "दोबारा इस्तेमाल योग्य",
+      "revoke": "टोकन रद्द करें",
+      "revoking": "रद्द हो रहा है",
+      "roll": "टोकन रोटेट करें",
+      "scope": "स्कोप {scope}",
+      "scopeFull": "पूरा प्रोजेक्ट",
+      "scopeKeywords": "कीवर्ड",
+      "security": {
+        "cloud": "टोकन केवल इस प्रोजेक्ट का इंपोर्ट एक्सेस देता है, आपके प्रोवाइडर या बिलिंग का कभी नहीं। यह अपने आप समाप्त हो जाता है और इस्तेमाल से पहले कभी भी रद्द किया जा सकता है।",
+        "instance": "टोकन केवल इस प्रोजेक्ट का इंपोर्ट एक्सेस देता है, प्रोवाइडर क्रेडेंशियल का कभी नहीं। यह अपने आप समाप्त हो जाता है और इस्तेमाल से पहले कभी भी रद्द किया जा सकता है।"
+      },
+      "singleUse": "एक बार उपयोग",
+      "singleUseDetails": "एक बार उपयोग",
+      "scopeLabel": "स्कोप",
+      "targetProject": "लक्ष्य प्रोजेक्ट",
+      "tryAgain": "फिर कोशिश करें",
+      "valueHidden": "यह टोकन अभी कॉपी करें। सुरक्षा के लिए, पेज रीफ़्रेश करने या छोड़ने के बाद इसे दोबारा नहीं दिखाया जा सकता।"
+    },
+    "reachability": {
+      "copy": "कमांड कॉपी करें",
+      "destinationFollowUp": "जनरेट किए गए HTTPS URL को सोर्स इंस्टेंस पर \"डेस्टिनेशन URL\" के तौर पर इस्तेमाल करें और ट्रांसफ़र पूरा होने तक कमांड चलने दें। <learnMore>और जानें</learnMore>।",
+      "intro": "इस पते तक केवल इसी मशीन से पहुंचा जा सकता है। इसे Quick Tunnel से अस्थायी रूप से प्रकाशित करें।",
+      "runningLocal": "लोकल पर चला रहे हैं?",
+      "sourceFollowUp": "बनाया गया HTTPS URL यहां पेस्ट करें, फिर कंपैटिबिलिटी चेक दोबारा चलाएं। <learnMore>और जानें</learnMore>।",
+      "unreachable": "अगर इस इंस्टेंस से डेस्टिनेशन तक नहीं पहुंचा जा सकता, तो अस्थायी Cloudflare Tunnel इस्तेमाल करें या इसके बजाय ZIP पैकेज इंपोर्ट करें।"
+    },
+    "transfer": {
+      "completion": {
+        "empty": "ट्रांसफ़र पूरा हुआ। {visibility, select, none {} other {{visibility} }}चेक फिर शुरू करने के लिए प्रोवाइडर दोबारा कनेक्ट करें।",
+        "imported": "{items} इंपोर्ट हुए। {visibility, select, none {} other {{visibility} }}चेक फिर शुरू करने के लिए प्रोवाइडर दोबारा कनेक्ट करें।",
+        "importedWithSkipped": "{items} इंपोर्ट हुए। {skipped} छोड़े गए। {visibility, select, none {} other {{visibility} }}चेक फिर शुरू करने के लिए प्रोवाइडर दोबारा कनेक्ट करें।",
+        "visibilityNote": "{count, plural, one {हिस्ट्री की # ऐसी पंक्ति मिली जिसकी डेप्थ का पता नहीं है।} other {हिस्ट्री की # ऐसी पंक्तियां मिलीं जिनकी डेप्थ का पता नहीं है।}} अज्ञात डेप्थ वाले चेक विज़िबिलिटी को अपडेट नहीं करते। फिर भी प्रभावित कीवर्ड कवरेज की कुल गिनती में शामिल रहते हैं।"
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# अलर्ट नियम} other {# अलर्ट नियम}}",
+        "alertRulesSkipped": "{count, plural, one {# अलर्ट नियम} other {# अलर्ट नियम}}",
+        "competitors": "{count, plural, one {# प्रतिस्पर्धी} other {# प्रतिस्पर्धी}}",
+        "competitorsSkipped": "{count, plural, one {# प्रतिस्पर्धी} other {# प्रतिस्पर्धी}}",
+        "history": "{count, plural, one {हिस्ट्री की # पंक्ति} other {हिस्ट्री की # पंक्तियां}}",
+        "historySkipped": "{count, plural, one {हिस्ट्री की # पंक्ति} other {हिस्ट्री की # पंक्तियां}}",
+        "historyUnknownDepth": "{count, plural, one {हिस्ट्री की # ऐसी पंक्ति मिली जिसकी डेप्थ का पता नहीं है} other {हिस्ट्री की # ऐसी पंक्तियां मिलीं जिनकी डेप्थ का पता नहीं है}}",
+        "keywords": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+        "keywordsCreated": "{count, plural, one {# नया कीवर्ड} other {# नए कीवर्ड}}",
+        "keywordsSkipped": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+        "notificationPreferences": "{count, plural, one {# सूचना प्राथमिकता} other {# सूचना प्राथमिकताएं}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# सूचना प्राथमिकता} other {# सूचना प्राथमिकताएं}}",
+        "savedViews": "{count, plural, one {# सहेजा गया व्यू} other {# सहेजे गए व्यू}}",
+        "savedViewsSkipped": "{count, plural, one {# सहेजा गया व्यू} other {# सहेजे गए व्यू}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# अलर्ट नियम इंपोर्ट हुआ} other {# अलर्ट नियम इंपोर्ट हुए}}",
+        "alertRulesSkipped": "{count, plural, one {# अलर्ट नियम छोड़ा गया} other {# अलर्ट नियम छोड़े गए}}",
+        "competitors": "{count, plural, one {# प्रतिस्पर्धी इंपोर्ट हुआ} other {# प्रतिस्पर्धी इंपोर्ट हुए}}",
+        "competitorsSkipped": "{count, plural, one {# प्रतिस्पर्धी छोड़ा गया} other {# प्रतिस्पर्धी छोड़े गए}}",
+        "history": "{count, plural, one {हिस्ट्री की # पंक्ति इंपोर्ट हुई} other {हिस्ट्री की # पंक्तियां इंपोर्ट हुईं}}",
+        "historySkipped": "{count, plural, one {हिस्ट्री की # पंक्ति छोड़ी गई} other {हिस्ट्री की # पंक्तियां छोड़ी गईं}}",
+        "historyUnknownDepth": "{count, plural, one {हिस्ट्री की # ऐसी पंक्ति मिली जिसकी डेप्थ का पता नहीं है} other {हिस्ट्री की # ऐसी पंक्तियां मिलीं जिनकी डेप्थ का पता नहीं है}}",
+        "keywords": "{count, plural, one {# कीवर्ड इंपोर्ट हुआ} other {# कीवर्ड इंपोर्ट हुए}}",
+        "keywordsCreated": "{count, plural, one {# नया कीवर्ड बना} other {# नए कीवर्ड बने}}",
+        "keywordsSkipped": "{count, plural, one {# कीवर्ड छोड़ा गया} other {# कीवर्ड छोड़े गए}}",
+        "notificationPreferences": "{count, plural, one {# सूचना प्राथमिकता इंपोर्ट हुई} other {# सूचना प्राथमिकताएं इंपोर्ट हुईं}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# सूचना प्राथमिकता छोड़ी गई} other {# सूचना प्राथमिकताएं छोड़ी गईं}}",
+        "savedViews": "{count, plural, one {# सहेजा गया व्यू इंपोर्ट हुआ} other {# सहेजे गए व्यू इंपोर्ट हुए}}",
+        "savedViewsSkipped": "{count, plural, one {# सहेजा गया व्यू छोड़ा गया} other {# सहेजे गए व्यू छोड़े गए}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "एरर लॉग डाउनलोड करें",
+      "failed": {
+        "fallback": "इंपोर्ट पूरा नहीं हो सका। नया टोकन बनाएं और फिर से पुश करें।",
+        "followUp": "जो पहले ही इंपोर्ट हो चुका है, वह इस प्रोजेक्ट में बना रहेगा।",
+        "stopped": "ट्रांसफ़र {progress, number}% पर रुक गया।",
+        "timedOut": "इंपोर्ट का समय समाप्त हो गया। नया टोकन बनाएं और फिर से पुश करें।"
+      },
+      "importingDescription": "कीवर्ड, रैंक हिस्ट्री, टैग और अलर्ट नियम इस प्रोजेक्ट में ट्रांसफ़र हो रहे हैं।",
+      "importingPill": "ट्रांसफ़र हो रहा है",
+      "importingTitle": "ट्रांसफ़र जारी है",
+      "importJob": "इंपोर्ट जॉब",
+      "newToken": "नया टोकन",
+      "notesPill": "नोट",
+      "notesTitle": "नोट के साथ बहाल किया गया",
+      "openProject": "प्रोजेक्ट खोलें",
+      "pending": "लंबित",
+      "readyDescription": "ट्रांसफ़र शुरू करने के लिए वन-टाइम टोकन स्रोत इंस्टेंस के साथ साझा करें।",
+      "readyPill": "तैयार",
+      "readyTitle": "प्राप्त करने के लिए तैयार",
+      "receivingDescription": "{source} से एक्सपोर्ट पैकेज प्राप्त हो रहा है।",
+      "receivingPill": "प्राप्त हो रहा है",
+      "receivingTitle": "पैकेज प्राप्त हो रहा है",
+      "retryFromSource": "फिर स्रोत से दोबारा पुश करें।",
+      "successPill": "हो गया",
+      "successTitle": "ट्रांसफ़र पूरा हुआ",
+      "failedPill": "विफल",
+      "failedTitle": "ट्रांसफ़र विफल रहा"
+    }
+  }
+}

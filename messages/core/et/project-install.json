@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-agendid",
+      "description": "Vali oma tööriist, kopeeri üks käsk ja kleebi see terminali. Ongi kogu seadistus.",
+      "copyCommand": "Kopeeri {agent} käsk",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Seejärel käivita sisselogimiseks Claude Code’is /mcp."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex logib sisse sama OAuth-voo kaudu."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "redaktor",
+        "note": "Settings, MCP ja seejärel kleebi faili mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Rakendus",
+        "note": "Ava „ChatGPT Plugins“, vali + ja seejärel „Add custom MCP server“. Kasuta MCP-serveri URL-i ja OAuthi.",
+        "caveat": "Ligipääs sõltub sinu tööruumi reeglitest. See bisibility ühendus taotleb ainult lugemisõigust."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Assistent",
+        "note": "Kleebi see Grok Boti vestlusesse, kinnita kohandatud MCP-serveri lisamine ja logi seejärel ühenduskaardilt sisse. bisibility nõusolekuekraan võib nimetada kliendiks Cursori ja öelda, et see registreeriti automaatselt; Grok Boti puhul on see ootuspärane.",
+        "caveat": "Tasulised toimingud, nagu positsioonikontrollid ja tagasilinkide analüüs, on kirjutustööriistad ja nende eest võetakse tasu sinu projekti makseallikast. Palu botil enne nende käivitamist kulu kinnitada."
+      },
+      "claude-desktop": {
+        "label": "Claude (veeb ja töölauarakendus)",
+        "hint": "konnektor",
+        "note": "Customize, Connectors, Add custom connector, kleebi URL ja kinnita sisselogimine.",
+        "caveat": "Claude näeb kõiki tööriistu. Iga kirjutustööriista esmakordsel kasutamisel küsib see luba; kasuta valikut „Allow always“ ainult tööriistade puhul, millel lubad järelevalveta töötada. Research käivitab tööriistu küsimata, seega lülita seal kirjutustööriistad välja."
+      },
+      "other": {
+        "label": "Mis tahes MCP-klient",
+        "hint": "käsitsi",
+        "note": "Streamable HTTP OAuthi sisselogimisega. URL-is pole võtit."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP lõpp-punkt",
+      "description": "Kasutad tööriista, mida loendis pole? Kleebi see aadress sinna ja logi sisse oma bisibility kontoga.",
+      "copy": "Kopeeri MCP URL",
+      "selfHosted": "majutad ise? kasuta hoopis oma aadressi: '<your-instance>'/api/mcp",
+      "toolScope": "Ainult lugemiseks märgitud tööriistu: {readOnly} / {total}. Kliendid ja kinnitatud õigusulatused võivad tööriistade saadavust piirata. Tasulised toimingud, nagu positsioonikontrollid ja tagasilinkide analüüs, on kirjutustööriistad. Salvestatud aruanded ja kuluhinnangud on ainult lugemiseks."
+    },
+    "apiKey": {
+      "heading": "API-võti",
+      "scope": "ulatus: {scope}",
+      "scopeRead": "Ainult lugemine",
+      "scopeWrite": "Lugemine ja kirjutamine",
+      "scopeAdmin": "Täielik ligipääs",
+      "description": "Kasuta seda, kui midagi peab töötama ilma sinuta, näiteks öine skript.{created, select, none {} other { {created}.}}",
+      "created": "Loodud {date}",
+      "manage": "Halda jaotises „Seaded → Arendajad“",
+      "none": "API-võtit veel pole. Projekti administraatorid saavad selle luua jaotises „Seaded → Arendajad“.",
+      "copyCurl": "Kopeeri curl-näide"
+    },
+    "skills": {
+      "heading": "Oskused",
+      "planned": "plaanis",
+      "description": "Paigaldab kõik Bisibility oskused Claude Code’ile, Codexile, Cursorile ja teistele Agent Skillsi klientidele.",
+      "footer": "Kopeeri üksiku oskuse käsk või laadi alla arhiiv, kui see on loendis.",
+      "copyCommand": "Kopeeri paigalduskäsk",
+      "copySkill": "Kopeeri oskuse {skill} paigalduskäsk",
+      "archiveDownload": "Laadi arhiiv alla",
+      "keyword-import": "Hulgilisamine, duplikaatide eemaldus",
+      "provider-setup": "Ühenda, kontrolli võtmeid",
+      "weekly-report": "Liikumiste kokkuvõte",
+      "keyword-clustering": "Rühmita kavatsuse järgi",
+      "seo-audit": "Prioriteetsed SEO-parandused",
+      "availableCount": "{count, plural, one {# saadaval} other {# saadaval}}",
+      "domain-onboarding": "Esimese domeeni seadistus",
+      "bisibility": "Leia õige oskus",
+      "ai-visibility-audit": "Kontrolli brändi nähtavust",
+      "keyword-opportunity-research": "Leia märksõnavõimalusi",
+      "rank-tracking-report": "Vaata positsioonimuutused üle",
+      "alert-triage": "Uuri positsioonimärguandeid",
+      "backlink-profile-analysis": "Hinda tagasilinkide kvaliteeti",
+      "team-api-governance": "Halda meeskonna API-ligipääsu",
+      "self-host-health": "Kontrolli instantsi seisundit",
+      "competitor-analysis": "Võrdle konkurentide tulemusi",
+      "competitive-landscape": "Kaardista konkurents",
+      "ai-prompt-research": "Vali jälgitavad küsimused",
+      "local-seo": "Vaata kohalikku kaardinähtavust",
+      "project-setup": "Salvesta projekti kontekst ja jälgimisseadistus",
+      "seo-coach": "Vali järgmine SEO-oskus",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-nähtavus",
+        "setup-admin": "Seadistus ja haldus"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopeeri ikooni URL",
+      "description": "Kasuta seda ikooni, kui lisad bisibility kohandatud MCP-rakendusena.",
+      "download": "Laadi PNG alla",
+      "heading": "MCP-rakenduse ikoon",
+      "imageAlt": "bisibility rakenduse ikoon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bait} other {# baiti}}) · alla 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopeeri ChatGPT MCP URL",
+        "description": "Loo plugin alloleva MCP URL-iga, vali OAuth ja logi bisibilitysse sisse. Paigalda loodud plugin.",
+        "title": "2. Lisa bisibility"
+      },
+      "description": "Ühenda bisibility ChatGPT-ga.",
+      "developerMode": {
+        "description": "Ava ChatGPT Plugins. Sinu tööruum peab lubama kohandatud MCP-servereid.",
+        "title": "1. Ava Plugins"
+      },
+      "dismiss": "Peida alustamisjuhend",
+      "firstChat": {
+        "description": "Uues vestluses kirjuta @ ja vali bisibility. Proovi: „{prompt}“",
+        "prompt": {
+          "withChecks": "Millised märksõnad kaotasid sel nädalal positsioone?",
+          "withoutChecks": "Milliseid projekte ja märksõnu ma näha saan?"
+        },
+        "title": "3. Alusta vestlust"
+      },
+      "guideLink": "ChatGPT seadistusjuhend",
+      "heading": "Kuidas alustada",
+      "note": "Võimalik, et sinu tööruumi administraator peab kohandatud MCP-serverid lubama.",
+      "show": "Näita alustamisjuhendit",
+      "clientSwitcher": "AI-assistent",
+      "accessTitle": "Ainult lugemisõigus",
+      "accessDescription": "See ChatGPT ühendus saab lugeda projekti- ja positsiooniandmeid. See ei saa projekte muuta ega kustutada, liikmeid hallata ega API-võtmeid luua.",
+      "claude": {
+        "description": "Ühenda bisibility Claude’iga.",
+        "accessTitle": "Lugemis- ja kirjutusõigus",
+        "accessDescription": "Claude saab lugeda andmeid ja kasutada saadaolevaid kirjutustööriistu sinu kinnitatud õigusulatuste ja olemasolevate projektiõiguste piires.",
+        "developerMode": {
+          "title": "1. Ava konnektorid",
+          "description": "Ava Claude’is Settings → Connectors ja vali Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Lisa bisibility",
+          "description": "Pane nimeks bisibility ja kleebi allolev MCP URL. Lisa konnektor, seejärel vali Connect ja logi bisibilitysse sisse, et ligipääs üle vaadata.",
+          "copyMcpUrl": "Kopeeri Claude’i MCP URL"
+        },
+        "firstChat": {
+          "description": "Uues vestluses ava menüü +, vali Connectors ja lülita bisibility sisse. Proovi: „{prompt}“"
+        },
+        "note": "Võimalik, et sinu tööruumi administraator peab kohandatud konnektorid lisama või lubama.",
+        "guideLink": "Claude’i seadistusjuhend"
+      }
+    }
+  }
+}

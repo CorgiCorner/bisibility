@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "El. pašto nuostatos"
+    },
+    "page": {
+      "back": "Grįžti į bisibility",
+      "docsLink": "Vis dar nepavyksta? Skaityti dokumentaciją",
+      "invalidDescription": "Nuorodos nepavyko patvirtinti. Atsakykite į el. laišką ir mes atnaujinsime nuostatą už jus.",
+      "invalidTitle": "Ši atsisakymo nuoroda negalioja",
+      "kicker": "EL. PAŠTO NUOSTATOS",
+      "successDescription": "Nebesiųsime pasveikinimo priminimų ar kitų rinkodaros el. laiškų. Paskyros ir paslaugos pranešimams tai įtakos neturi.",
+      "successTitle": "El. laiškų atsisakyta",
+      "validDescription": "Nebegausite įkūrėjo laiškų ir kitų rinkodaros el. laiškų. Paskyros ir paslaugos pranešimai toliau bus siunčiami.",
+      "validTitle": "Atsisakyti įkūrėjo laiškų?",
+      "notificationTitle": "Atsisakyti šių projekto el. laiškų?",
+      "notificationDescription": "Nebegausite tokio tipo el. laiškų apie šį projektą. Kitos el. pašto nuostatos liks nepakitusios.",
+      "notificationSuccess": "Daugiau nebegausite tokio tipo el. laiškų apie šį projektą."
+    },
+    "button": {
+      "error": "Nepavyko atnaujinti jūsų nuostatos. Bandykite dar kartą.",
+      "idle": "Atsisakyti",
+      "pending": "Atnaujinama..."
+    }
+  }
+}

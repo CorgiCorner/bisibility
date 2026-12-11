@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Cuvinte-cheie",
+      "pages": "Pagini",
+      "rule": "Regulă",
+      "tag": "Etichetă",
+      "actions": "Acțiuni",
+      "usedIn": "Folosită în"
+    },
+    "delete": {
+      "cancel": "Anulează",
+      "confirm": "Elimină eticheta",
+      "error": "Eticheta nu a putut fi eliminată.",
+      "title": "Elimini {name}?",
+      "usageBothManyKeywords": "Cuvinte-cheie care folosesc eticheta: {keywordCount, number}. {segmentCount, plural, one {O folosește și # segment.} few {O folosesc și # segmente.} other {O folosesc și # de segmente.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 cuvânt-cheie și # segment o folosesc.} few {1 cuvânt-cheie și # segmente o folosesc.} other {1 cuvânt-cheie și # de segmente o folosesc.}}",
+      "usageKeywordOnly": "{count, plural, one {# cuvânt-cheie o folosește.} few {# cuvinte-cheie o folosesc.} other {# de cuvinte-cheie o folosesc.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment o folosește.} few {# segmente o folosesc.} other {# de segmente o folosesc.}}"
+    },
+    "empty": "Nicio etichetă încă.",
+    "lead": "Un singur set de etichete pentru întregul proiect, folosit pe pagini și pe cuvinte-cheie.",
+    "menu": "Mai multe acțiuni pentru {name}",
+    "menuDelete": "Șterge",
+    "menuEdit": "Editează regula",
+    "menuMerge": "Combină cu...",
+    "menuRename": "Redenumește",
+    "merge": {
+      "alerts": "{count, plural, one {# alertă} few {# alerte} other {# de alerte}}",
+      "cancel": "Anulează",
+      "choose": "Etichetă",
+      "confirm": "Combină",
+      "error": "Eticheta nu a putut fi combinată.",
+      "keywordSegments": "{count, plural, one {# segment de cuvinte-cheie} few {# segmente de cuvinte-cheie} other {# de segmente de cuvinte-cheie}}",
+      "keywords": "{count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+      "none": "Nimic altceva nu folosește această etichetă. Va fi ștearsă.",
+      "pages": "{count, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+      "rule": "Regula de pagini se mută pentru că {target} nu are nicio regulă.",
+      "savedViews": "{count, plural, one {# vizualizare salvată} few {# vizualizări salvate} other {# de vizualizări salvate}}",
+      "summary": "{counts} se mută la {target}.",
+      "title": "Combină {name} cu"
+    },
+    "new": "Etichetă nouă",
+    "rename": {
+      "cancel": "Anulează",
+      "confirm": "Redenumește",
+      "error": "Eticheta nu a putut fi redenumită.",
+      "exists": "{name} există deja. Combin-o cu aceasta în schimb.",
+      "label": "Nume nou",
+      "required": "Introdu un nume de etichetă.",
+      "title": "Redenumește {name}",
+      "tooLong": "Numele etichetelor pot avea cel mult 48 de caractere."
+    },
+    "rule": {
+      "hand": "manual",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} few {# URL-uri} other {# de URL-uri}}"
+    },
+    "ruleLead": "O regulă păstrează o etichetă pe paginile corespunzătoare, inclusiv pe cele adăugate ulterior.",
+    "tableLabel": "Etichetele proiectului",
+    "usage": {
+      "alert": "{count, plural, one {# alertă} few {# alerte} other {# de alerte}}",
+      "keywordSegment": "{count, plural, one {# segment de cuvinte-cheie} few {# segmente de cuvinte-cheie} other {# de segmente de cuvinte-cheie}}",
+      "none": "nefolosită încă",
+      "savedView": "{count, plural, one {# vizualizare salvată} few {# vizualizări salvate} other {# de vizualizări salvate}}",
+      "tooltipAlerts": "Alerte: {names}",
+      "tooltipKeywordSegments": "Segmente de cuvinte-cheie: {names}",
+      "tooltipSavedViews": "Vizualizări salvate: {names}"
+    },
+    "where": {
+      "body": "Filtrul „Pagini”, „După etichetă” și „Comparare”. Filtrul din Rank Tracker și vizualizările salvate. Țintă pentru regulile de alertă. Filtrul „Toate etichetele” din dashboard.",
+      "title": "Unde funcționează etichetele"
+    }
+  }
+}

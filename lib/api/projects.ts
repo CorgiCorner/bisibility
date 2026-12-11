@@ -3,6 +3,7 @@ import { projectScopes } from "./context";
 import "server-only";
 
 import { writeAudit } from "@/lib/auth/audit";
+import { authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import { computeProjectReadiness, type ReadinessConnection } from "@/lib/projects/readiness";
 import { providerChainOrderBy } from "@/lib/rank-check/provider-chain-order";
@@ -82,6 +83,15 @@ export async function listProjectsForUser(ctx: PersonalApiContext) {
 // Personal-token variant of project creation; the router has already checked
 // the token's write tier. Project keys keep the 403 in createProject below.
 export async function createProjectForUser(ctx: PersonalApiContext) {
+  authorize(
+    {
+      id: ctx.auth.user.id,
+      memberships: ctx.auth.memberships,
+      role: ctx.auth.user.role ?? null,
+    },
+    "create",
+    { requiredRole: "member", type: "project" },
+  );
   const body = await readJsonBody(ctx);
   const data = parseApiInput(apiCreateProjectSchema, objectBody(body));
   try {

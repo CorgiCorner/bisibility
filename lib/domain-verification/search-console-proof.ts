@@ -3,40 +3,9 @@ import { prisma } from "@/lib/db/prisma";
 import { listGoogleSites, refreshGoogleAccessToken } from "@/lib/providers/analytics/google-client";
 import { decryptProviderCredentials } from "@/lib/providers/crypto";
 import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
-import { type CheckResult, domainApex, domainHost } from "./model";
+import { type CheckResult, domainApex, domainHost, matchesSearchProperty } from "./model";
 
-export function matchesSearchProperty(
-  domain: string,
-  property: {
-    propertyKey: string;
-    status: string;
-    permissionLevel: string | null;
-  },
-  host = domain,
-): boolean {
-  if (
-    property.status !== "active" ||
-    !["siteOwner", "siteFullUser"].includes(property.permissionLevel ?? "")
-  )
-    return false;
-  if (property.propertyKey.startsWith("sc-domain:"))
-    return property.propertyKey.slice(10).toLowerCase() === domain;
-  try {
-    const url = new URL(property.propertyKey);
-    return (
-      ["https:", "http:"].includes(url.protocol) &&
-      url.hostname.toLowerCase() === host &&
-      url.pathname === "/" &&
-      !url.port &&
-      !url.username &&
-      !url.password &&
-      !url.search &&
-      !url.hash
-    );
-  } catch {
-    return false;
-  }
-}
+export { matchesSearchProperty };
 
 export async function checkSearchConsoleProof(
   projectId: string,

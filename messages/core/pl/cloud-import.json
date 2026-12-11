@@ -28,7 +28,7 @@
       "setupProgress": "Krok {current, number} z {total, number}"
     },
     "token": {
-      "activeDescription": "Jego wartość jest ukryta. Wymień token, jeśli potrzebujesz go skopiować.",
+      "activeDescription": "Jego wartość jest ukryta. Wymień token, jeśli musisz go skopiować.",
       "activeTitle": "Istnieje aktywny token",
       "actionFailedCode": "token_action_failed",
       "authorizes": "Uprawnia jedno źródło ({source}) do wysłania eksportu do projektu <workspace>{project}</workspace>.",
@@ -47,16 +47,16 @@
         "regenerate": "Nie udało się wymienić tokenu",
         "revoke": "Nie udało się unieważnić tokenu",
         "tokenUsed": "Ten token migracji został już wykorzystany. Utwórz nowy token, aby kontynuować.",
-        "writeLocked": "Sterowanie tokenem migracji jest niedostępne, dopóki projekt jest tylko do odczytu. Wróć do ustawień migracji, aby najpierw zakończyć lub anulować migrację."
+        "writeLocked": "Zarządzanie tokenem migracji jest niedostępne, dopóki projekt działa w trybie tylko do odczytu. Wróć do ustawień migracji, aby najpierw zakończyć lub anulować migrację."
       },
       "expires": "Wygasa",
       "expiryDetails": "{remaining} · {kind}",
       "expiresIn": "{count, plural, =0 {Wygasa teraz} one {Wygasa za # minutę} few {Wygasa za # minuty} many {Wygasa za # minut} other {Wygasa za # minuty}}",
       "header": "Token migracji",
-      "noneDescription": "Utwórz token, aby rozpocząć import. Jest pokazywany tylko raz, wygasa po 60 minutach i zostaje zużyty po udanym imporcie.",
+      "noneDescription": "Utwórz token, aby rozpocząć import. Wyświetla się tylko raz, wygasa po 60 minutach i traci ważność po udanym imporcie.",
       "noneTitle": "Brak aktywnego tokenu",
       "noTokenIssued": "Nie wydano żadnego tokenu. Nic nie zostało ujawnione.",
-      "readOnlyRole": "Sterowanie migracją jest dostępne dla administratorów i właścicieli projektu.",
+      "readOnlyRole": "Zarządzanie migracją jest dostępne dla administratorów i właścicieli projektu.",
       "regenerating": "Wymienianie tokenu",
       "remaining": "{count, plural, =0 {wygasa teraz} one {pozostała # minuta} few {pozostały # minuty} many {pozostało # minut} other {pozostało # minuty}}",
       "reusable": "Wielokrotnego użytku",
@@ -81,16 +81,16 @@
     "reachability": {
       "copy": "Kopiuj polecenie",
       "destinationFollowUp": "Użyj wygenerowanego adresu HTTPS jako docelowego adresu URL w instancji źródłowej i nie przerywaj polecenia, dopóki przeniesienie się nie zakończy. <learnMore>Dowiedz się więcej</learnMore>.",
-      "intro": "Ten adres jest osiągalny tylko na tym komputerze. Opublikuj go tymczasowo za pomocą Quick Tunnel.",
+      "intro": "Ten adres jest osiągalny tylko na tym komputerze. Opublikuj go tymczasowo za pomocą tunelu Quick Tunnel.",
       "runningLocal": "Działasz lokalnie?",
       "sourceFollowUp": "Wklej tutaj wygenerowany adres HTTPS, a następnie ponownie uruchom sprawdzenie zgodności. <learnMore>Dowiedz się więcej</learnMore>.",
-      "unreachable": "Jeśli adres docelowy nie jest osiągalny z tej instancji, użyj tymczasowego tunelu Cloudflare Tunnel albo zaimportuj paczkę ZIP."
+      "unreachable": "Jeśli adres docelowy nie jest osiągalny z tej instancji, użyj tymczasowego tunelu Cloudflare Tunnel albo zaimportuj pakiet ZIP."
     },
     "transfer": {
       "completion": {
-        "empty": "Przeniesienie zakończone. {visibility, select, none {} other {{visibility} }}Połącz ponownie dostawców, aby wznowić sprawdzenia.",
-        "imported": "Zaimportowano {items}. {visibility, select, none {} other {{visibility} }}Połącz ponownie dostawców, aby wznowić sprawdzenia.",
-        "importedWithSkipped": "Zaimportowano {items}. Pominięto {skipped}. {visibility, select, none {} other {{visibility} }}Połącz ponownie dostawców, aby wznowić sprawdzenia.",
+        "empty": "Przeniesienie zakończone. {visibility, select, none {} other {{visibility} }}Podłącz ponownie dostawców, aby wznowić sprawdzenia.",
+        "imported": "Zaimportowano {items}. {visibility, select, none {} other {{visibility} }}Podłącz ponownie dostawców, aby wznowić sprawdzenia.",
+        "importedWithSkipped": "Zaimportowano {items}. Pominięto {skipped}. {visibility, select, none {} other {{visibility} }}Podłącz ponownie dostawców, aby wznowić sprawdzenia.",
         "visibilityNote": "{count, plural, one {# odebrany wiersz historii ma nieznaną głębokość.} few {# odebrane wiersze historii mają nieznaną głębokość.} many {# odebranych wierszy historii ma nieznaną głębokość.} other {# odebranego wiersza historii ma nieznaną głębokość.}} Sprawdzenia o nieznanej głębokości nie aktualizują widoczności. Objęte nimi słowa kluczowe nadal liczą się do jej pokrycia."
       },
       "counts": {
@@ -136,7 +136,7 @@
       },
       "importingDescription": "Przenoszenie słów kluczowych, historii pozycji, tagów i reguł alertów do tego projektu.",
       "importingPill": "Przenoszenie",
-      "importingTitle": "Przeniesienie w toku",
+      "importingTitle": "Przenoszenie w toku",
       "importJob": "Zadanie importu",
       "newToken": "Nowy token",
       "notesPill": "Uwagi",
@@ -146,9 +146,9 @@
       "readyDescription": "Przekaż jednorazowy token instancji źródłowej, aby rozpocząć przeniesienie.",
       "readyPill": "Gotowe",
       "readyTitle": "Gotowe do odbioru",
-      "receivingDescription": "Odbieranie paczki eksportu ze źródła: {source}.",
+      "receivingDescription": "Odbieranie pakietu eksportu ze źródła: {source}.",
       "receivingPill": "Odbieranie",
-      "receivingTitle": "Odbieranie paczki",
+      "receivingTitle": "Odbieranie pakietu",
       "retryFromSource": "Następnie wyślij dane ponownie z instancji źródłowej.",
       "successPill": "Zakończono",
       "successTitle": "Przeniesienie zakończone",

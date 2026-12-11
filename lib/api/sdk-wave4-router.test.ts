@@ -211,6 +211,7 @@ function personalAuth() {
       publicId: "usr_a00000000000000000000000",
       email: "owner@example.com",
       name: "Example",
+      role: "owner",
     },
     token: { id: "token-db", scopes: ["read", "write", "admin"] },
     memberships: [{ projectId: project.id, role: "owner" }],

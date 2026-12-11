@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Tässä instanssissa ei ole vielä tilejä. Luo ylläpitäjän tili käyttöönoton viimeistelemiseksi.",
+      "email": "Sähköpostiosoite",
+      "name": "Nimesi",
+      "notice": "Ensimmäisestä tilistä tulee instanssin ylläpitäjä. Muut kirjautuvat sisään normaalisti käyttöönoton jälkeen.",
+      "sendCode": "Jatka",
+      "sendingCode": "Lähetetään koodia...",
+      "title": "Tervetuloa bisibilityyn"
+    },
+    "errors": {
+      "alreadyCompleted": "Ylläpitäjätilin käyttöönotto on jo valmis. Kirjaudu sisään jatkaaksesi.",
+      "complete": "Käyttöönottoa ei voitu viimeistellä. Yritä uudelleen.",
+      "expiredCode": "Koodi on virheellinen tai vanhentunut. Pyydä uusi koodi ja yritä uudelleen.",
+      "requestCode": "Koodia ei voitu lähettää. Tarkista palvelimen sähköpostiasetukset ja yritä uudelleen."
+    },
+    "frame": {
+      "version": "self-hostattu · v{version}"
+    },
+    "metadata": {
+      "description": "Luo ylläpitäjän tili tähän bisibility-asennukseen.",
+      "title": "Ota bisibility käyttöön"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Sähköpostin lähetystä ei ole vielä määritetty, joten koodi tulostettiin palvelimen lokeihin. Sen lukeminen sieltä vahvistaa, että hallitset tätä palvelinta.",
+      "title": "Hae koodi lokeista"
+    },
+    "recovery": {
+      "complete": "Viimeistele käyttöönotto",
+      "completing": "Viimeistellään käyttöönottoa"
+    },
+    "status": {
+      "administratorExists": "Tässä instanssissa on jo ylläpitäjä. Jos tarvitset ylläpitäjän oikeudet, pyydä ne häneltä. Palvelinoperaattori voi myös vaihtaa roolin komentoriviltä.",
+      "complete": "Käyttöönotto on valmis",
+      "finish": "Viimeistele ylläpitäjätilin käyttöönotto",
+      "goToApp": "Siirry sovellukseen",
+      "pending": "Tässä instanssissa ei ole ylläpitäjää. Kirjautuneella tilillä voi viimeistellä käyttöönoton nyt.",
+      "switchAccount": "Vaihda tiliä",
+      "switchAccountAria": "Kirjaudu ulos ja vaihda tiliä"
+    },
+    "stepper": {
+      "label": "Instanssin käyttöönotto",
+      "progress": "Käyttöönoton eteneminen"
+    },
+    "success": {
+      "adminPanel": "Avaa ylläpitopaneeli",
+      "continue": "Siirry projektiisi",
+      "description": "Käyttöönotto on valmis. Voit hallita tätä instanssia - yhdistä seuraavaksi palveluntarjoaja ja lisää ensimmäiset avainsanat.",
+      "emailDescription": "Muiden käyttäjien kirjautumiskoodit tarvitsevat toimivan sähköpostipalvelun - lisää se palvelimen asetuksiin ennen kutsuja.",
+      "emailTitle": "Seuraavaksi: määritä sähköpostin lähetys.",
+      "title": "Olet ylläpitäjä"
+    },
+    "verify": {
+      "changeEmail": "Käytä toista sähköpostia",
+      "description": "Lähetimme 6-numeroisen koodin osoitteeseen <recipient>{email}</recipient>. Syötä se osoitteen vahvistamiseksi.",
+      "resend": "Lähetä koodi uudelleen",
+      "submit": "Vahvista ja luo tili",
+      "submitting": "Luodaan ylläpitäjän tiliä...",
+      "title": "Tarkista sähköpostisi"
+    },
+    "validation": {
+      "email": "Anna kelvollinen sähköpostiosoite.",
+      "nameLong": "Nimi saa olla enintään 100 merkkiä.",
+      "nameRequired": "Anna nimesi.",
+      "otp": "Anna 6-numeroinen koodi."
+    }
+  }
+}

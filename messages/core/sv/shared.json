@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Granska kostnad",
+      "description": "Kontrollera priset innan du börjar.",
+      "confirm": "Starta",
+      "cancel": "Avbryt",
+      "payer": "Betala med",
+      "byok": "Ditt leverantörskonto",
+      "platform": "Krediter",
+      "wallet": "Tillgängligt: {amount}",
+      "freeUntil": "Gratis från cache till {date}",
+      "cacheWindow": "Resultatet kan öppnas igen gratis i {duration}",
+      "changeCache": "Ändra",
+      "refreshEstimate": "Uppdatera uppskattning",
+      "addCredits": "Lägg till krediter",
+      "loading": "Kontrollerar pris…",
+      "unavailable": "Betalningsuppgifter otillgängliga",
+      "expired": "Det här priset har upphört att gälla. Uppdatera för att se aktuell kostnad.",
+      "blocked": "Det här alternativet är inte tillgängligt. Välj ett annat eller kontrollera ditt konto.",
+      "pending": "Debitering väntar",
+      "unknown": "Debitering inte bekräftad",
+      "byokRoute": "Med din {provider}-nyckel",
+      "maximum": "Max: {amount}",
+      "total": "Totalt",
+      "originalCharge": "Ursprunglig förfrågan:",
+      "reviewPrice": "Granska pris",
+      "insufficientCredits": "Inte tillräckligt med krediter.",
+      "refreshPrice": "Uppdatera pris",
+      "forecast": "Prognos",
+      "forecastRisk": "Faktiska leverantörskostnader kan överstiga den här prognosen.",
+      "estimateSettlement": "Beloppet är en uppskattning. Den slutliga debiteringen fastställs efter att leverantören har svarat, kan bli högre eller lägre och visas med fördröjning.",
+      "requestUnconfirmed": "Kontrollera den tidigare förfrågan innan du startar igen."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Godkänn alla",
+        "rejectAll": "Avvisa alla",
+        "save": "Spara",
+        "settings": "Inställningar"
+      },
+      "banner": {
+        "ariaLabel": "Samtycke för analys",
+        "body": "Vi räknar besök och produktåtgärder, som registreringar och installationssteg, utan cookies, en beständig profil eller en koppling till ditt konto. Valfria cookies för analys och maskerade inspelningar hjälper oss att förbättra bisibility.",
+        "saveError": "Ditt val kunde inte sparas. Val du har stängt av förblir avstängda. Försök igen.",
+        "update": "Maskerade inspelningar kan innehålla appvyer. Granska ditt val. Analysen förblir oförändrad."
+      },
+      "modal": {
+        "alwaysOn": "Alltid på",
+        "essential": {
+          "body": "Krävs för inloggning, säkerhet och dina sparade inställningar.",
+          "title": "Nödvändiga"
+        },
+        "footer": "Godkända val sparas i 6 månader; om du avvisar båda sparas valet i 7 dagar. Ändra ditt val när som helst via ”Integritetsval” i sidfoten.",
+        "intro": "Välj analys och maskerade inspelningar separat. Nödvändiga cookies förblir på.",
+        "privacyPolicy": "Integritetspolicy",
+        "replay": {
+          "body": "Valfria inspelningar hjälper oss att förbättra webbplatsen och installationen. I appen kan inspelningar innehålla den första kontrollen och rankningsspåraren. Inmatningar och projektdata maskeras. Vyer för inloggning, konto och fakturering samt inloggningsuppgifter och Google-data exkluderas.",
+          "title": "Maskerade inspelningar"
+        },
+        "saveError": "Dina ändringar kunde inte sparas. Val du har stängt av förblir avstängda. Försök igen.",
+        "usage": {
+          "body": "Sidor och installationssteg du använder, kopplade mellan besök via en cookie för analys.",
+          "title": "Användningsanalys"
+        },
+        "visitCounts": "Om du avvisar valfri analys räknar vi ändå besök och produktåtgärder, som registreringar och installationssteg, utan cookies, en beständig profil eller en koppling till ditt konto."
+      },
+      "title": "Integritetsval"
+    },
+    "appError": {
+      "cloudMessage": "Appen fortsatte att köras, så dina data är säkra. Läs in vyn igen – om den fortsätter misslyckas, dela felreferensen med <support>supporten</support>.",
+      "copied": "Kopierat",
+      "copyUrl": "Kopiera URL",
+      "diagnostics": {
+        "copied": "Kopierat",
+        "copyDetails": "Kopiera detaljer",
+        "hideTrace": "Dölj stacktrace",
+        "noReference": "ingen referens",
+        "publicReview": "Detaljerna kan innehålla din projektsökväg. Granska dem innan du delar dem offentligt.",
+        "showTrace": "Visa stacktrace",
+        "stackTrace": "Stacktrace"
+      },
+      "goToOverview": "Gå till översikten",
+      "retrying": "Försöker igen",
+      "selfHostMessage": "Appen fortsatte att köras, så dina data är säkra. Läs in vyn igen – om den fortsätter misslyckas, kopiera detaljerna och <issue>öppna ett ärende</issue>.",
+      "title": "Den här vyn slutade renderas",
+      "tryAgain": "Försök igen",
+      "urlCopied": "URL kopierad",
+      "viewError": "Visa fel"
+    },
+    "appNotFound": {
+      "backToProjects": "Tillbaka till dina projekt",
+      "description": "Det här projektet finns inte, eller så är ditt konto inte medlem i det.",
+      "descriptionSignedIn": "Inloggad som {email}. Det här projektet finns inte, eller så är det kontot inte medlem i det. Om en teammedlem skickade länken kan personen använda ett annat konto än det du använder här.",
+      "footnote": "404 - Hittades inte",
+      "pageTitle": "Den här sidan är inte tillgänglig",
+      "signInDifferentAccount": "Logga in med ett annat konto",
+      "title": "Sidan är inte tillgänglig"
+    },
+    "businessLocations": {
+      "locations": "Företagsplatser",
+      "locationsHelp": "Filialer behåller separata identiteter även när de delar en webbplats. Att välja en filial här tilldelar inte något subjekt.",
+      "locationVisibility": "Visa platser",
+      "noLocations": "Inga platser i det här tillståndet.",
+      "readOnly": "Du kan visa de här platserna. Redigering är inte tillgänglig.",
+      "createLocation": "Lägg till företagsplats",
+      "editIdentity": "Redigera identitet",
+      "archive": "Arkivera",
+      "restore": "Återställ",
+      "identityRevision": "Identitetsversion {revision}",
+      "identityVersionHelp": "När du sparar skapas en ny identitetsversion. Historiska observationer förblir oförändrade.",
+      "identityHelp": "Behåll CID och Place ID som text. En webbplats är en svag signal, inte en enhetsidentifierare. Maps-URL:er hämtas inte.",
+      "save": "Spara identitet",
+      "cancel": "Avbryt",
+      "saving": "Sparar…",
+      "saved": "Sparad.",
+      "conflict": "Sparandet ledde till en konflikt. Granska aktuella uppgifter innan du fortsätter; ditt utkast behålls.",
+      "saveError": "Det gick inte att spara. Ditt utkast finns kvar. Försök igen.",
+      "selectionChanged": "Den valda resursen har ändrats. Stäng redigeringsvyn och öppna det aktuella valet.",
+      "currentUnavailable": "Aktuella uppgifter är inte tillgängliga. Begär en auktoriserad uppdatering innan du granskar konflikten.",
+      "reviewCurrent": "Granska aktuella uppgifter",
+      "reviewChangedFields": "Jämför aktuella värden med ditt utkast. Om du behåller ändringarna uppdateras även fält du inte har rört.",
+      "current": "Aktuellt",
+      "yourDraft": "Ditt utkast",
+      "notProvided": "Inte angivet",
+      "keepChangedFields": "Behåll mina ändrade fält",
+      "useCurrent": "Använd aktuella värden",
+      "editConflictingIdentity": "Granska och redigera motstridig identitet",
+      "unavailableBranch": "Otillgänglig filial",
+      "archiveHelp": "Arkivering bevarar identitet och matchningshistorik. Arkiverade subjekt blir otillgängliga; återställning kontrollerar aktiva anspråk på identifierare igen.",
+      "archiveConfirmation": "Jag har granskat effekten på tilldelade subjekt.",
+      "currentState": "Aktuellt tillstånd: {state}; version {version}.",
+      "reviewState": "Använd granskad tillståndsversion",
+      "confirmAction": "Bekräfta tillståndsändring",
+      "assignSubject": "Tilldela lokalt subjekt",
+      "assignmentHelp": "Välj uttryckligen en aktiv subjektfilial och dess aktuella identitetsversion för det här sökordet eller den här marknaden. Ingen filial väljs automatiskt.",
+      "staleAssignment": "Den här subjektidentiteten är arkiverad eller inte längre aktuell. Välj en giltig enhetsversion eller rensa tilldelningen.",
+      "subject": "Subjektenhet",
+      "noSubject": "Inget tilldelat subjekt",
+      "saveSubject": "Spara subjekttilldelning",
+      "currentAssignment": "Aktuellt subjekt: {name}; tilldelningsversion {revision}.",
+      "reviewAssignmentKeepChoice": "Använd granskad tilldelningsversion och behåll mitt val",
+      "reviewCandidate": "Granska kandidat",
+      "candidateBranch": "Filial: {name}",
+      "candidateItem": "Observerat företag",
+      "candidateDomain": "Observerad webbplats",
+      "surface": "Google-resultatyta",
+      "matchStatus": "Matchningsstatus",
+      "matchReason": "Matchningsorsak",
+      "observedAt": "Observerad",
+      "promotion": "Underlag för sponsrad placering",
+      "sourceSlot": "Ursprunglig plats",
+      "sourcePage": "Ursprunglig sida",
+      "sourceOrdinal": "Ursprungligt ordningsnummer",
+      "confirmationBlocked": "Det här objektet kan inte bekräftas manuellt som svag kandidat. Allvarliga konflikter och saknade granskningsuppgifter förblir olösta.",
+      "reviewOnlyThisItem": "Bekräftelsen gäller endast det här sparade objektet. Den bekräftar aldrig framtida resultat och omvandlar aldrig okända/sponsrade objekt till organiska resultat.",
+      "reviewAction": "Granskningsåtgärd",
+      "confirmCandidate": "Bekräfta den här kandidaten",
+      "rejectCandidate": "Avvisa det här objektet",
+      "candidateConfirmation": "Jag har granskat den här enheten och just det här observerade objektet.",
+      "saveReview": "Spara objektgranskning",
+      "candidateConflictHelp": "Beslutet eller identiteten har ändrats. Uppdatera eller matcha om sparade bevis och granska sedan det nya beslutet.",
+      "reviewLatestDecision": "Granska senaste beslut",
+      "rematch": "Matcha om sparade resultat",
+      "rematchHelp": "Utvärdera endast den valda sparade observationen och de exakta aktuella beslutsversionerna igen. Det här skickar ingen förfrågan till leverantören och ändrar inte tidigare beslut.",
+      "missingRetainedEvidence": "Nödvändiga sparade bevis är inte tillgängliga. Ommatchning är blockerad.",
+      "rematchConfirmation": "Jag har granskat den valda sparade observationen och de aktuella beslutsversionerna.",
+      "confirmRematch": "Matcha om sparad observation",
+      "fields": {
+        "name": "Filialnamn",
+        "address": "Adress",
+        "domain": "Webbplatsdomän",
+        "cid": "Google CID (text)",
+        "placeId": "Google Place ID (text)",
+        "mapsUrl": "Google Maps-URL",
+        "latitude": "Latitud",
+        "longitude": "Longitud",
+        "reason": "Orsak",
+        "role": "Affärssyfte"
+      },
+      "roles": {
+        "subject": "Subjekt",
+        "competitor": "Konkurrent"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Arkiverad"
+      },
+      "surfaces": {
+        "web_serp": "Googles webbresultat",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Bekräftad",
+        "candidate": "Kandidat",
+        "rejected": "Avvisad",
+        "unresolved": "Olöst"
+      },
+      "promotions": {
+        "organic": "Organisk",
+        "promoted": "Sponsrad",
+        "unknown": "Okänd"
+      },
+      "validation": {
+        "name": "Ange ett giltigt filialnamn.",
+        "address": "Använd högst 500 tecken i adressen.",
+        "domain": "Ange en giltig webbplatsdomän.",
+        "cid": "Ange CID med siffror i textformat, utan att konvertera det till ett tal.",
+        "placeId": "Ange ett giltigt Place ID utan blanksteg.",
+        "mapsUrl": "Använd en Google Maps-URL med HTTPS som stöds, utan inloggningsuppgifter.",
+        "coordinates": "Ange båda koordinaterna som ändliga tal: latitud −90 till 90, longitud −180 till 180.",
+        "reason": "Ange en orsak på 1–500 tecken.",
+        "confirmed": "Granska och bekräfta den här åtgärden.",
+        "noChange": "Ändra ett identitetsfält innan du sparar en version."
+      },
+      "reasons": {
+        "exact_identifier": "Samma stabila identifierare",
+        "stable_identifier_conflict": "Motstridig stabil identifierare",
+        "contradictory_identifiers": "Motsägelsefulla identifierare",
+        "ambiguous_exact_items": "Flera exakta objekt",
+        "ambiguous_registry_identity": "Flera matchande filialer",
+        "invalid_identifier": "Felformaterad identifierare",
+        "unsafe_numeric_identifier": "Osäker numerisk identifierare",
+        "invalid_ordinals": "Ogiltiga ursprungliga positioner",
+        "duplicate_observation_identity": "Duplicerad observationsidentitet",
+        "weak_name": "Liknande namn",
+        "weak_domain": "Delad webbplats",
+        "weak_name_and_domain": "Liknande namn och delad webbplats",
+        "insufficient_evidence": "Otillräckliga bevis",
+        "manually_confirmed_item": "Det här objektet bekräftades manuellt",
+        "manually_rejected_item": "Det här objektet avvisades manuellt"
+      },
+      "chooseAssignmentScope": "Välj ett sökord eller en marknad",
+      "assignmentScopeKind": "Tilldelningens omfattning",
+      "keywordScope": "Sökord",
+      "marketScope": "Marknad",
+      "searchScope": "Sök",
+      "noScopes": "Inga matchande aktiva sökord eller marknader.",
+      "nextScopes": "Nästa resultat",
+      "scopeSelectionHelp": "Sök fram den omfattning du vill använda och välj den. Att välja en plats ovan räcker inte för att tilldela den.",
+      "readError": "Aktuella uppgifter kunde inte läsas. Ditt val behålls.",
+      "loading": "Läser in…",
+      "devices": {
+        "desktop": "Dator",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Sparade matchningar",
+      "chooseRetainedObservation": "Välj en befintlig observation för att granska den här filialen. Läsning eller ommatchning använder sparade uppgifter.",
+      "readObservations": "Läs sparade observationer",
+      "recordedAt": "Registrerad",
+      "noRetainedObservations": "Inga sparade lokala observationer är tillgängliga.",
+      "retainedBatch": "Granskar {included} av {total} normaliserade objekt i den här omgången.",
+      "noMatchDecisions": "Inga matchningsbeslut för den här omgången. Matcha om sparade bevis för att utvärdera den.",
+      "identityHistory": "Identitetshistorik",
+      "identityHistoryHelp": "Tidigare identiteter förblir registrerade. Att läsa en version innebär inte att dess observationer tolkas om.",
+      "readIdentityHistory": "Läs identitetshistorik",
+      "identityEffectiveFrom": "Gäller från",
+      "identifierClaimed": "En annan aktiv filial gör redan anspråk på det här CID:t eller PlaceID:t. Korrigera identifierarna eller lös det anspråket innan du försöker igen.",
+      "mapsIdentifierConflict": "Maps-URL:en stämmer inte överens med identitetens CID eller PlaceID. Granska båda innan du sparar.",
+      "invalidMapsIdentifier": "Maps-URL:en innehåller ogiltiga eller motstridiga identifierare. Använd en explicit Maps-URL som stöds.",
+      "idempotencyConflict": "Den här kommandonyckeln har använts för en annan förfrågan. Stäng den här granskningen och påbörja en ny åtgärd.",
+      "decisionSource": "Beslutskälla",
+      "decisionRecordedAt": "Beslut registrerat",
+      "matcherVersion": "Matchningsversion",
+      "sourceGroup": "Ursprunglig Maps-grupp",
+      "sourceScale": "Ursprunglig rankningsskala",
+      "reviewSnapshotAt": "Granskningssnapshot",
+      "previousCandidates": "Föregående kandidatomgång",
+      "nextCandidates": "Nästa kandidatomgång",
+      "decisionSources": {
+        "automatic": "Ursprunglig automatisk matchning",
+        "manual": "Manuell granskning",
+        "rematch": "Härledd ommatchning"
+      },
+      "locationsSummary": "Hantera filialidentiteter och arkiverade platser.",
+      "scopeSelectionSummary": "Välj var en subjektenhet ska tilldelas.",
+      "identitySummary": "Håll uppgifterna för den här enheten uppdaterade.",
+      "assignmentSummary": "Välj en enhet för det här sökordet eller den här marknaden.",
+      "helpLabel": "Om {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Leverantören kunde inte debitera den här begäran. Det kan hända när kontot saknar saldo eller sökningar.",
+      "capacityUnavailable": "Ingen leverantörskapacitet fanns tillgänglig för att starta kontrollen.",
+      "credentialsRejected": "Leverantören avvisade inloggningsuppgifterna för den här begäran.",
+      "accountRestricted": "Leverantören har begränsat åtkomsten för det här kontot.",
+      "requestLimit": "Leverantören tog emot fler förfrågningar än hastighetsbegränsningen tillåter.",
+      "temporaryFailure": "Bisibility klassade felet som tillfälligt. Det sparade meddelandet från leverantören kan ge en mer specifik orsak.",
+      "usageUnconfirmed": "Utfallet eller kostnaden för begäran till leverantören kunde inte verifieras.",
+      "resultUnconfirmed": "Resultatet kunde inte bekräftas. Bisibility gjorde inget automatiskt nytt försök för att undvika dubbel användning.",
+      "unresolvedRedirects": "Leverantören returnerade länkar vars slutdestinationer inte kunde fastställas.",
+      "unusableResult": "Bisibility kunde inte använda svaret för att fastställa en position.",
+      "incompleteDepth": "Resultaten täckte mindre än det begärda sökdjupet.",
+      "unclassifiedResult": "Bisibility kunde inte klassificera ett resultat som leverantören returnerade.",
+      "checkDeferred": "Bisibility sköt upp kontrollen eftersom ett villkor hindrade den från att starta eller slutföras.",
+      "searchEngineError": "DataForSEO skickade begäran till sökmotorn. Sökmotorn returnerade ett fel, så inga rankningsresultat fanns tillgängliga.",
+      "noSearchResults": "Sökmotorn returnerade inga resultat för de här sökparametrarna.",
+      "taskFailed": "Leverantören kunde inte slutföra den här uppgiften.",
+      "verifyAccount": "Leverantören kräver att kontot verifieras innan API-förfrågningar tillåts.",
+      "taskDeleted": "Uppgiften togs bort och dess resultat är inte tillgängligt.",
+      "partialResults": "Leverantören hämtade bara några av de begärda sidorna.",
+      "costLimit": "Kontot nådde sin konfigurerade utgiftsgräns.",
+      "concurrencyLimit": "Kontot nådde sin gräns för samtidiga förfrågningar.",
+      "insufficientFunds": "Leverantörskontot hade inte tillräckligt saldo för att behandla den här begäran.",
+      "resourceMissing": "Leverantören kunde inte hitta den begärda resursen.",
+      "resultsExpired": "De lagrade sökresultaten har gått ut och kan inte längre hämtas.",
+      "invalidRequest": "Leverantören kunde inte behandla begäran. En parameter kan saknas eller vara ogiltig.",
+      "providerServerError": "Leverantörens server stötte på ett fel när begäran behandlades.",
+      "upstreamUnavailable": "En datakälla som leverantören använder var inte tillgänglig eller returnerade ett fel.",
+      "providerTimeout": "Leverantören hann inte behandla begäran inom sin tidsgräns.",
+      "permissionDenied": "Leverantörskontot saknar behörighet att köra den här begäran.",
+      "serpApiRequestLimit": "Kontot nådde sin gräns för förfrågningar per timme eller har inga sökningar kvar.",
+      "matchedFromMessage": "Matchat från det sparade meddelandet"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Stäng meddelande"
+      },
+      "confirmation": {
+        "cancel": "Avbryt",
+        "failure": "Åtgärden kunde inte slutföras. Försök igen.",
+        "typeToConfirm": "Skriv <strong>{word}</strong> för att bekräfta",
+        "working": "Arbetar...",
+        "clearTargetUrlsBody": "Ta bort den konfigurerade mål-URL:en från de valda sökorden. Rankningshistoriken påverkas inte.",
+        "clearTargetUrlsDangerLabel": "Rensa mål-URL:er",
+        "clearTargetUrlsTitle": "Rensa mål-URL:er",
+        "clearTargetUrlsToastMessage": "Mål-URL:er rensade",
+        "deactivateAccountBody": "Inaktivering blockerar inloggning och återkallar alla sessioner. Den pausar schemalagda kontroller som ägs av kontot. Alla personliga åtkomsttoken som hör till kontot återkallas permanent. Instansadministratörer är skyddade.",
+        "deactivateAccountDangerLabel": "Inaktivera konto",
+        "deactivateAccountTitle": "Inaktivera konto",
+        "deactivateAccountToastMessage": "Kontoåtgärd har begärts",
+        "deleteAccountBody": "Det här tar bort ditt konto, dina projekt och allt som spåras i dem permanent. Det går inte att ångra.",
+        "deleteAccountDangerLabel": "Ta bort konto",
+        "deleteAccountTitle": "Ta bort konto",
+        "deleteAccountToastMessage": "Kontot har tagits bort",
+        "deleteBulkBody": "Ta bort de valda sökorden och deras historik. Det går inte att ångra.",
+        "deleteBulkDangerLabel": "Ta bort sökord",
+        "deleteBulkTitle": "Ta bort valda sökord",
+        "deleteBulkToastMessage": "Valda sökord har tagits bort",
+        "deleteKeywordBody": "Sluta spåra det här sökordet och ta bort dess positionshistorik. Det går inte att ångra.",
+        "deleteKeywordDangerLabel": "Ta bort sökord",
+        "deleteKeywordTitle": "Ta bort sökord",
+        "deleteKeywordToastMessage": "Sökordet har tagits bort",
+        "deleteProjectBody": "Projektet tas bort permanent tillsammans med alla spårade sökord, all historik och alla API-nycklar. Det går inte att ångra.",
+        "deleteProjectDangerLabel": "Ta bort projekt",
+        "deleteProjectTitle": "Ta bort projekt",
+        "deleteProjectToastMessage": "Projektet har tagits bort",
+        "deleteRunBody": "Ta bort den här körningen från historiken? Sökordspositioner och registrerad leverantörskostnad behålls. Det går inte att ångra.",
+        "deleteRunDangerLabel": "Ta bort körning",
+        "deleteRunTitle": "Ta bort körning",
+        "deleteRunToastMessage": "Körningen har tagits bort",
+        "deleteAlertRuleBody": "Om du tar bort den här regeln tas också dess bevakningshistorik bort. Det går inte att ångra.",
+        "deleteAlertRuleDangerLabel": "Ta bort regel",
+        "deleteAlertRuleTitle": "Ta bort bevakningsregel",
+        "deleteAlertRuleToastMessage": "Bevakningsregeln har tagits bort",
+        "deleteWebhookEndpointBody": "Stoppa framtida leveranser till den här slutpunkten och ta bort kopplingen till leveranshistoriken. Det går inte att ångra.",
+        "deleteWebhookEndpointDangerLabel": "Ta bort slutpunkt",
+        "deleteWebhookEndpointTitle": "Ta bort webhook-slutpunkt",
+        "deleteWebhookEndpointToastMessage": "Webhook-slutpunkten har tagits bort",
+        "reactivateAccountBody": "Tillåt inloggning igen. Tidigare återkallade personliga åtkomsttoken förblir återkallade och måste skapas på nytt. Schemalagda kontroller stäms av igen via schemaavstämningen.",
+        "reactivateAccountDangerLabel": "Återaktivera konto",
+        "reactivateAccountTitle": "Återaktivera konto",
+        "reactivateAccountToastMessage": "Kontoåtgärd har begärts",
+        "removeIntegrationBody": "Det här tar bort den här leverantörskopplingen och dess lagrade inloggningsuppgifter. Kontroller kan bara fortsätta via en annan aktiverad källa.",
+        "removeIntegrationDangerLabel": "Koppla från leverantör",
+        "removeIntegrationTitle": "Koppla från leverantör",
+        "removeIntegrationToastMessage": "Leverantören har kopplats från",
+        "removeSampleDataBody": "Det här tar bort exempelprojektet och dess genererade demodata. Dina andra projekt påverkas inte.",
+        "removeSampleDataDangerLabel": "Ta bort exempeldata",
+        "removeSampleDataTitle": "Ta bort exempeldata",
+        "removeSampleDataToastMessage": "Exempeldata har tagits bort",
+        "removeSearchConsoleConnectionBody": "Det här tar bort den sparade kopplingen och auktoriseringstoken från det här projektet. Redan importerade Search Console-mätvärden förblir tillgängliga.",
+        "removeSearchConsoleConnectionDangerLabel": "Koppla från Search Console",
+        "removeSearchConsoleConnectionTitle": "Koppla från Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console har kopplats från",
+        "removeTeamMemberBody": "Ta bort den här medlemmen från projektet. Personens konto och åtkomst till andra projekt påverkas inte.",
+        "removeTeamMemberDangerLabel": "Ta bort medlem",
+        "removeTeamMemberTitle": "Ta bort projektmedlem",
+        "removeTeamMemberToastMessage": "Projektmedlemmen har tagits bort",
+        "resetAccountLimitsBody": "Nollställ det här kontots räknare för hastighetsbegränsning.",
+        "resetAccountLimitsDangerLabel": "Återställ rate limits",
+        "resetAccountLimitsTitle": "Återställ rate limits",
+        "resetAccountLimitsToastMessage": "Återställning av rate limits har begärts",
+        "revokeKeyBody": "Appar och skript som använder den här nyckeln slutar fungera omedelbart. Skapa en ny nyckel för att återställa åtkomsten.",
+        "revokeKeyDangerLabel": "Återkalla nyckel",
+        "revokeKeyTitle": "Återkalla API-nyckel",
+        "revokeKeyToastMessage": "API-nyckeln har återkallats",
+        "revokeMigrationTokenBody": "Det här ogiltigförklarar den aktuella token. Överföringar som använder den fungerar inte längre.",
+        "revokeMigrationTokenDangerLabel": "Återkalla token",
+        "revokeMigrationTokenTitle": "Återkalla migrationstoken",
+        "revokeMigrationTokenToastMessage": "Migrationstoken har återkallats",
+        "rollMigrationTokenBody": "Det här ogiltigförklarar den aktuella token. Överföringar som använder den fungerar inte längre.",
+        "rollMigrationTokenDangerLabel": "Rotera token",
+        "rollMigrationTokenTitle": "Rotera token",
+        "rollMigrationTokenToastMessage": "Token har roterats",
+        "transferProjectOwnershipBody": "Gör den här medlemmen till projektets ägare. Din projektroll blir administratör, och bara den nya ägaren kan överföra ägarskapet igen.",
+        "transferProjectOwnershipDangerLabel": "Överför ägarskap",
+        "transferProjectOwnershipTitle": "Överför projektägarskap",
+        "transferProjectOwnershipToastMessage": "Projektägarskapet har överförts",
+        "deleteTimelineNoteBody": "Ta bort den här anteckningen? Det går inte att ångra.",
+        "deleteTimelineNoteDangerLabel": "Ta bort anteckning",
+        "deleteTimelineNoteTitle": "Ta bort den här anteckningen?",
+        "deleteTimelineNoteToastMessage": "Anteckningen har tagits bort.",
+        "removeProviderKeyTitle": "Ta bort sparad nyckel?",
+        "removeProviderKeyBody": "Det här tar bort den sparade nyckeln och kopplar från den här leverantören. Välj en annan källa för att fortsätta använda den.",
+        "removeProviderKeyDangerLabel": "Ta bort nyckel",
+        "removeProviderKeyToastMessage": "Nyckeln har tagits bort"
+      },
+      "copy": {
+        "action": "Kopiera",
+        "copied": "Kopierat",
+        "failed": "Kopieringen misslyckades",
+        "id": "Kopiera ID"
+      },
+      "calendar": {
+        "april": "april",
+        "august": "augusti",
+        "chooseDate": "Välj ett datum",
+        "december": "december",
+        "february": "februari",
+        "friday": "Fr",
+        "january": "januari",
+        "july": "juli",
+        "june": "juni",
+        "march": "mars",
+        "may": "maj",
+        "monthYear": "{month} {year}",
+        "monday": "Må",
+        "nextMonth": "Nästa månad",
+        "november": "november",
+        "october": "oktober",
+        "previousMonth": "Föregående månad",
+        "saturday": "Lö",
+        "september": "september",
+        "sunday": "Sö",
+        "thursday": "To",
+        "tuesday": "Ti",
+        "wednesday": "On"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (din tid)"
+      },
+      "checkStatus": {
+        "completed": "Slutförd",
+        "failed": "Misslyckad",
+        "pending": "Väntar",
+        "running": "Körs"
+      },
+      "countrySelect": {
+        "catalog": "Alla länder",
+        "noResults": "Inget land matchar den här sökningen.",
+        "searchPlaceholder": "Sök bland länder",
+        "tracked": "Spårade länder"
+      },
+      "dataTable": {
+        "clearSort": "Rensa sortering för {column}",
+        "column": "Kolumn",
+        "columns": "Kolumner",
+        "compact": "Kompakt",
+        "comfortable": "Luftig",
+        "density": "Tabelltäthet",
+        "hideColumn": "Dölj kolumnen {column}",
+        "nextPage": "Nästa sida",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} av {total, number}",
+        "previousPage": "Föregående sida",
+        "reorderColumn": "Flytta kolumnen {column}",
+        "reorderListInstructions": "Dra för att ändra ordning. Använd Alt + pil upp eller pil ned på tangentbordet.",
+        "reorderInstructions": "Dra för att ändra ordning. Använd Alt + vänsterpil eller högerpil på tangentbordet.",
+        "columnMoved": "{column} flyttades till position {position, number}.",
+        "resizeColumn": "Ändra storlek på kolumnen {column}",
+        "resizeInstructions": "Dra för att ändra storlek. Dubbelklicka för att återställa.",
+        "resetLayout": "Återställ layout",
+        "rows": "Rader",
+        "rowsPerPage": "Rader per sida",
+        "selectRow": "Välj {row}",
+        "selectVisibleRows": "Välj synliga rader",
+        "collapseRow": "Fäll ihop {row}",
+        "expandRow": "Expandera {row}",
+        "showColumn": "Visa kolumnen {column}",
+        "sortAscending": "Sortera {column} stigande",
+        "sortDescending": "Sortera {column} fallande",
+        "standard": "Standard",
+        "toggleColumns": "Visa/dölj kolumner"
+      },
+      "drawer": {
+        "close": "Stäng panelen"
+      },
+      "emailCapture": {
+        "emailAddress": "E-postadress",
+        "joining": "Går med...",
+        "submitFailed": "Kan inte gå med just nu.",
+        "validation": {
+          "emailInvalid": "Ange en giltig e-postadress.",
+          "emailTooLong": "Ange en e-postadress under {maximum, plural, one {# tecken} other {# tecken}}.",
+          "workEmail": "Använd din arbets-e-postadress."
+        }
+      },
+      "expandableCard": {
+        "expand": "Expandera",
+        "expandNamed": "Expandera {title}"
+      },
+      "expiryChoice": {
+        "label": "Upphör att gälla"
+      },
+      "menuMultiSelect": {
+        "noResults": "Inga resultat",
+        "searchPlaceholder": "Sök...",
+        "selected": "{count, plural, one {# valt} other {# valda}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Fler alternativ finns. Skriv för att söka.",
+        "noResults": "Inga resultat",
+        "searchPlaceholder": "Sök..."
+      },
+      "modal": {
+        "close": "Stäng modalen"
+      },
+      "password": {
+        "hide": "Dölj lösenord",
+        "show": "Visa lösenord"
+      },
+      "sheet": {
+        "close": "Stäng fönstret"
+      },
+      "status": {
+        "blocked": "Blockerad",
+        "cancelled": "Avbruten",
+        "cancelling": "Avbryter",
+        "completed": "Slutförd",
+        "deferred": "Uppskjuten",
+        "fallback": "Status",
+        "notConfirmed": "Inte bekräftad",
+        "partial": "Delvis",
+        "primary": "Primär",
+        "queued": "Köad",
+        "running": "Körs",
+        "skipped": "Hoppades över",
+        "succeeded": "Lyckades",
+        "connected": "Ansluten",
+        "needsReauth": "Återanslutning krävs",
+        "ready": "Klar",
+        "planned": "Planerad",
+        "optional": "Valfri",
+        "success": "Lyckades",
+        "failed": "Misslyckad",
+        "matches": "Matchar",
+        "wrongUrl": "Fel URL",
+        "disabled": "Inaktiverad",
+        "create": "Skapa",
+        "update": "Uppdatera",
+        "delete": "Ta bort",
+        "import": "Importera",
+        "export": "Exportera",
+        "login": "Inloggning"
+      },
+      "tagAdder": {
+        "action": "Lägg till tagg",
+        "cancel": "Avbryt tillägg av tagg",
+        "enter": "Enter",
+        "input": "Nytt taggnamn",
+        "validation": {
+          "required": "Ange ett taggnamn.",
+          "tooLong": "Taggnamn får vara högst {maximum, plural, one {# tecken} other {# tecken}}."
+        }
+      },
+      "theme": {
+        "dark": "Mörkt",
+        "label": "Tema",
+        "light": "Ljust",
+        "system": "System"
+      },
+      "toast": {
+        "undo": "Ångra",
+        "undoFailed": "Det gick inte att ångra. Försök igen."
+      },
+      "toolbarSearch": {
+        "clear": "Rensa {label}"
+      },
+      "noticeMotion": {
+        "pause": "Pausa rullningen",
+        "resume": "Återuppta rullningen"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Konkurrentjämförelse",
+      "choose": "Välj en sparad jämförelse",
+      "remember": "Kom ihåg den här jämförelsen",
+      "clear": "Rensa sparad jämförelse",
+      "saved": "Jämförelsen har sparats. Din standarddashboard är oförändrad.",
+      "cleared": "Sparad jämförelse har rensats.",
+      "conflict": "Inställningarna har ändrats. Ladda om innan du sparar den här referensen.",
+      "saveError": "Kunde inte komma ihåg jämförelsen. Din befintliga inställning bevaras.",
+      "desktop": "Dator",
+      "mobile": "Mobil",
+      "title": "Konkurrenternas share of voice",
+      "unknown": "Okänd",
+      "domain": "Domän",
+      "current": "Aktuell",
+      "baseline": "Baslinje",
+      "change": "Förändring",
+      "percentagePoints": "{value} procentenheter",
+      "fixedCohort": "Samma {count} valda mål och frysta sökvolymvikter i båda perioderna.",
+      "comparisonCoverage": "Jämförbara mål: {comparable} / {expected}. Förändringar visas bara om alla mål i den valda gruppen går att jämföra.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Fastställda: {measured} / {expected}. Observerad täckning: {observed}. Aktuell täckning: {fresh}.",
+      "asOf": "Rapport per:",
+      "baselineAsOf": "Begärd referenstidpunkt för baslinjen:",
+      "providerConnected": "En rankningsleverantör är ansluten. Den här läsningen startar inga kontroller.",
+      "providerMissing": "Ingen rankningsdatakälla har konfigurerats. Sparade observationer förblir läsbara.",
+      "state": {
+        "missing": "Välj en sparad jämförelse för att se dess resultat.",
+        "invalid": "Den här jämförelselänken är ogiltig. Välj en sparad jämförelse.",
+        "unavailable": "Den här sparade jämförelsen är inte tillgänglig. Välj en annan jämförelse.",
+        "capacity": "Den här jämförelsen har för många mål. Välj en mindre sparad jämförelse."
+      },
+      "reloadRevision": "Granska aktuell inställningsversion",
+      "reloadUnavailable": "En nyare kompatibel inställning är inte tillgänglig. Ladda om sidan för att se vad inställningen omfattar.",
+      "reviewRevision": "Version {revision} har lästs in. Granska din valda jämförelse och välj ”Kom ihåg” eller ”Rensa” för att bekräfta och spara.",
+      "emptyTitle": "Inga sparade jämförelser",
+      "emptyDescription": "Konfigurera och spara en jämförelse på sidan Konkurrenter för att använda den här.",
+      "configureComparison": "Konfigurera jämförelse"
+    },
+    "conversions": {
+      "connect": "Anslut analys",
+      "primary": "Primär",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konverteringskälla"
+    },
+    "dashboardLayout": {
+      "title": "Anpassa dashboard",
+      "presentationOnly": "Endast personlig visning. Scheman och betalda kontroller ändras inte.",
+      "preset": "Dashboard-förval",
+      "resetPreset": "Återställ till förval",
+      "show": "Visa {title}",
+      "hide": "Dölj {title}",
+      "moveUp": "Flytta upp {title}",
+      "moveDown": "Flytta ner {title}",
+      "reorder": "Ändra ordning för {title}",
+      "reorderHint": "Dra i handtaget, eller använd piltangenter, Home och End för att ändra ordning.",
+      "widgetHelp": "Om {title}",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "saving": "Sparar visningsinställningar.",
+      "conflict": "Inställningarna har ändrats någon annanstans. Ditt utkast bevaras; granska den aktuella layouten innan du sparar.",
+      "saveError": "Kunde inte spara. Ditt utkast och tidigare standard bevaras.",
+      "saved": "Visningsinställningar sparade.",
+      "moved": "Flyttade {title} till position {position}.",
+      "shellUnavailable": "Kontexten är inte tillgänglig. Det här betyder inte noll.",
+      "widgetUnavailable": "Den här sektionens lagrade rapport är inte tillgänglig.",
+      "widgetNoData": "Ingen data att visa",
+      "widgetLoading": "Läser in lagrad rapport.",
+      "widgetError": "Den här sektionen kunde inte läsas. Andra sektioner förblir tillgängliga.",
+      "span": "Bredd på {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organiska mätvärden",
+          "description": "Läs lagrade organiska mätvärden med deras version, täckning och jämförbara kohort."
+        },
+        "position_trend": {
+          "label": "Positionshistorik",
+          "description": "Läs ursprungliga observationsdatum och kompatibla positiva rankningar, med luckor bevarade."
+        },
+        "position_distribution": {
+          "label": "Positionsfördelning",
+          "description": "Gruppera bekräftade organiska positioner; okända resultat är inte syntetiska positioner."
+        },
+        "recent_targets": {
+          "label": "Senaste mål",
+          "description": "Visa nyligen tillagda mål inom den fastställda sökomfattningen."
+        },
+        "data_source": {
+          "label": "Datakälla",
+          "description": "Läs lagrad kopplings- och leverantörsinformation; att visa den startar ingen kontroll."
+        },
+        "by_market": {
+          "label": "Per marknad",
+          "description": "Läs separata marknadsrapporter inom delat intervall och filter."
+        },
+        "movers": {
+          "label": "Rörelser",
+          "description": "Läs jämförbara ändringar med separata tillstånd för nykomlingar, bortfall och okända."
+        },
+        "local_business_results": {
+          "label": "Lokala Google-resultat",
+          "description": "Företag med karta i vanliga Google-resultat, för en uttryckligt vald bekräftad filial."
+        },
+        "competitor_comparison": {
+          "label": "Konkurrentjämförelse",
+          "description": "Läs data inom den valda omfattningen för konkurrentgruppen, inte för hela marknaden."
+        },
+        "visibility_history": {
+          "label": "Synlighetshistorik",
+          "description": "Läs versionshanterad lagrad synlighetshistorik när en kompatibel rapport finns."
+        },
+        "contributors": {
+          "label": "Största bidrag",
+          "description": "Läs målens bidrag från källrapporten, inte från en klientberäkning."
+        },
+        "quality_history": {
+          "label": "Kvalitetshistorik",
+          "description": "Läs observerade, aktuella och jämförbara antal separat från lagrade kvalitetsrapporter."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Daglig historik över backlink-auktoritet för projektets domän. Visningsinställningar ändrar inte insamlingen."
+        },
+        "organic_conversions": {
+          "label": "Organiska konverteringar",
+          "description": "Konverteringar för dashboard-perioden, med daglig trend och toppsidorna."
+        },
+        "seo_cost": {
+          "label": "SEO-kostnad",
+          "description": "Projektets andel av den här månadens leverantörsanrop, abonnemang och engångskostnader."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Läsåtkomst till projektet krävs.",
+        "preset_mismatch": "Välj matchande dashboard-förval för att använda den här sektionen.",
+        "missing_competitors_access": "Läsåtkomst till konkurrenter krävs.",
+        "missing_local_subject": "Välj en uttrycklig företagsidentitetsversion för Local SEO.",
+        "foreign_local_subject": "Det valda företaget tillhör inte det här projektet.",
+        "missing_competitor_scope": "Välj vilken omfattning konkurrentjämförelsen ska ha.",
+        "foreign_competitor_scope": "Omfattningen för konkurrentjämförelsen tillhör inte det här projektet.",
+        "missing_capability": "Den här sektionen är inte tillgänglig för det här projektet ännu."
+      },
+      "shell": {
+        "scope": "Delad sökomfattning",
+        "mode": "Projektläge",
+        "health": "Kontrollstatus",
+        "budget": "Budgetstatus",
+        "coverage": "Datatäckning"
+      },
+      "presets": {
+        "general": "Allmänt",
+        "local": "Local SEO",
+        "competitors": "Konkurrenter"
+      },
+      "spans": {
+        "standard": "Standard",
+        "wide": "Bred"
+      },
+      "setDefault": "Använd som standard",
+      "defaultSaved": "Din standarddashboard är sparad.",
+      "reviewCurrent": "Granska den aktuella sparade layouten",
+      "keepDraft": "Behåll mitt utkast",
+      "useCurrent": "Använd den aktuella layouten",
+      "readOnly": "Skrivskyddat projekt. Visningsinställningar förblir personliga.",
+      "healthClear": "Inga misslyckade kontroller under de senaste 24 timmarna.",
+      "budgetBlocked": "Betalda kontroller blockeras av den aktuella budgeten.",
+      "budgetReadOnly": "Att visa sparade rapporter kör ingen betald kontroll.",
+      "coverageSummary": "Resultat tillgängliga för {measured} av {expected} sökord.",
+      "coverageEmpty": "Lägg till sökord för att se dina rankningar här.",
+      "coverageFilteredEmpty": "Inga sökord matchar den här vyn.",
+      "rankingEmptyTitle": "Inga rankningsdata ännu",
+      "rankingEmptyWaiting": "Rankningar visas här när en kontroll har returnerat användbara resultat.",
+      "rankingEmptyFailed": "Den första rankningskontrollen misslyckades, så det finns inga resultat att visa i den här vyn.",
+      "rankingEmptyRunDetails": "Visa kontrolldetaljer",
+      "rankingEmptyFailedRuns": "Visa misslyckade körningar",
+      "freshnessUnknown": "Täckningen för aktuella data är okänd.",
+      "freshCoverage": "Aktuella fastställda mål: {count}.",
+      "invalidPreset": "Det här dashboard-förvalet är inte tillgängligt. Välj ett tillgängligt förval.",
+      "scopeNotMeasured": "Den här omfattningen är inte fastställd. Inget rankningsmått har beräknats.",
+      "widgetLoadOnSave": "Spara den här layouten för att läsa in sektionsdata.",
+      "healthUnknown": "Kontrollstatusen är inte tillgänglig. Det kan ändå ha förekommit fel.",
+      "budgetUnknown": "Budgetstatusen är okänd. Inga betalda kontroller startas från den här vyn.",
+      "preferenceUnavailable": "Den lagrade dashboard-layouten är inte tillgänglig i den här versionen.",
+      "preferencePreserved": "Din lagrade layout och ditt utkast bevaras. Det går inte att spara förrän en kompatibel aktuell version har granskats.",
+      "reloadPreference": "Ladda om lagrad layout",
+      "preferenceReloadFailed": "Den lagrade layouten kunde inte laddas om. Ditt utkast bevaras.",
+      "preferenceRevision": "Aktuell layoutversion: {revision}",
+      "unsavedDraft": "Osparat layoututkast. Den lagrade layouten har inte ändrats.",
+      "viewDetails": "Om den här vyn",
+      "viewHelp": "Den här vyn visar sparade resultat. Den kör inga kontroller.",
+      "viewHelpClose": "Stäng"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minut} other {# minuter}}",
+      "hours": "{count, plural, one {# timme} other {# timmar}}",
+      "days": "{count, plural, one {# dag} other {# dagar}}",
+      "weeks": "{count, plural, one {# vecka} other {# veckor}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tillbaka till appen",
+        "description": "Spåraren kunde inte slutföra den här begäran. Försök igen eller gå tillbaka till appen tills den här sidan fungerar igen.",
+        "retry": "Försök igen",
+        "status": "500 - serverfel",
+        "title": "Spåraren stötte på ett fel"
+      },
+      "notFound": {
+        "backToApp": "Tillbaka till appen",
+        "description": "Den här sidan kan ha flyttats, eller så har den aldrig funnits.",
+        "status": "404 - hittades inte",
+        "title": "Den här sidan är inte tillgänglig"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Instansens utgiftsbudget är förbrukad.",
+      "budgetMissing": "Projektets utgiftsbudget saknas. Be projektägaren konfigurera en månadsbudget i Inställningar > Användning.",
+      "genericFallback": "Åtgärden kunde inte slutföras.",
+      "rateLimited": "För många förfrågningar. Försök igen senare.",
+      "serverComponentDigest": "Kontrollen misslyckades på vår sida (ref {digest}). Försök igen om en stund.",
+      "staleDeployment": "bisibility uppdaterades medan den här sidan var öppen. Uppdatera appen för att fortsätta. Osparade ändringar går förlorade.",
+      "verificationFailed": "Verifieringen misslyckades. Försök igen.",
+      "usageReconciliationRequired": "Leverantörsanvändningen är inte helt bekräftad. Granska och stäm av användningshistoriken innan du startar ytterligare en betald begäran."
+    },
+    "firstCheck": {
+      "action": "Kör första kontrollen",
+      "cancel": "Avbryt",
+      "confirm": "Bekräfta och kör",
+      "loading": "Läser in körningsdetaljer...",
+      "manualRunDescription": "Den här manuella körningen startar kontroller nu, utanför schemat.",
+      "providerOrder": "Fallback-ordning för leverantörer",
+      "providerOrderAriaLabel": "Fallback-ordning för SERP-leverantörer",
+      "retry": "Försök igen",
+      "starting": "Startar...",
+      "title": "Kör första kontrollen",
+      "unavailable": "Körningsdetaljerna är inte tillgängliga.",
+      "errors": {
+        "checkInProgress": "En rankningskontroll pågår redan för det här sökordet.",
+        "keywordArchived": "Det här sökordet är inte längre tillgängligt för rankningskontroll.",
+        "loadPlan": "Körningsdetaljerna kunde inte läsas in.",
+        "marketInactive": "Den här marknaden är inaktiv och kan inte köra rankningskontroller.",
+        "start": "Den första rankningskontrollen kunde inte startas."
+      },
+      "notices": {
+        "budgetExhausted": "Månadsbudgeten för rankningskontroller är nådd.",
+        "noneReady": "Inga sökord är klara för en första kontroll.",
+        "providerMissing": "Välj en datakälla innan du kör kontroller.",
+        "raiseBudget": "Höj budgeten",
+        "sampleProject": "Exempelprojekt kör inga riktiga kontroller.",
+        "reviewUsage": "Granska användning"
+      },
+      "scope": {
+        "allReady": "Alla klara ({count, number})",
+        "budget": "Budget",
+        "depth": "Djup",
+        "depthValue": "Topp {value, number}",
+        "desktop": "Dator",
+        "device": "Enhet",
+        "engine": "Sökmotor",
+        "google": "Google",
+        "firstKeyword": "Första sökordet",
+        "frequency": "Frekvens",
+        "location": "Plats",
+        "mobile": "Mobil",
+        "runAriaLabel": "Körningsomfattning - {count, number} {count, plural, one {sökord klart} other {sökord klara}}",
+        "title": "Kontrollomfattning",
+        "queueDetail": "Det första sökordet körs direkt; ytterligare {count, number} {count, plural, one {sökord hamnar} other {sökord hamnar}} i kontrollkön."
+      },
+      "frequency": {
+        "custom_cron": "Anpassad cron",
+        "daily": "Dagligen",
+        "manual": "Manuell",
+        "monthly": "Månadsvis",
+        "paused": "Pausad",
+        "weekly": "Veckovis"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} av {cap}",
+        "budgetWithoutCap": "{spent} den här månaden",
+        "estimated": "Beräknad kostnad",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Appen kunde inte rendera den här sidan. Ladda om för att försöka igen.",
+      "retry": "Ladda om appen",
+      "title": "Något gick fel"
+    },
+    "humanVerification": {
+      "ariaLabel": "Säkerhetskontroll för att verifiera att du är människa",
+      "complete": "Verifieringen är klar.",
+      "expired": "Verifieringen har löpt ut. Genomför den igen.",
+      "failed": "Verifieringen misslyckades. Försök igen.",
+      "unavailable": "Verifiering av att du är människa är inte tillgänglig just nu."
+    },
+    "language": {
+      "english": "Engelska",
+      "label": "Språk"
+    },
+    "localMonitors": {
+      "title": "Lokala övervakningar",
+      "create": "Skapa övervakning",
+      "edit": "Redigera övervakning",
+      "definition": "Övervakningskonfiguration",
+      "subject": "Företagsplats",
+      "manageSubjects": "Hantera företagsplatser",
+      "reviewIntegrations": "Granska leverantörer",
+      "setupOnly": "Att spara en övervakning lagrar dess konfiguration. Det startar inga kontroller och skapar inga debiteringar.",
+      "noSubjects": "Lägg till en aktiv företagsplats först och välj den sedan uttryckligen.",
+      "moreSubjects": "Fler företagsplatser",
+      "useCurrentIdentity": "Använd aktuell platsidentitet",
+      "keywords": "Sökord",
+      "searchKeywords": "Sök bland befintliga sökord",
+      "search": "Sök",
+      "selectedKeywords": "Valda: {count} (högst 20)",
+      "noKeywords": "Inga sökord på den här sidan. Prova en annan sökning.",
+      "moreKeywords": "Fler sökord",
+      "targetCount": "Kombinationer av sökord och punkt: {count} (högst 100)",
+      "validation": "Kontrollera namn, plats, sökord, koordinater, språk som stöds, operativsystem, kartzoom och gränsen på 100 mål.",
+      "save": "Spara konfiguration",
+      "saving": "Sparar…",
+      "cancel": "Avbryt",
+      "status": "Status",
+      "points": "Punkter",
+      "revision": "Version",
+      "visibility": "Övervakningens synlighet",
+      "activeOnly": "Aktiva övervakningar",
+      "includingArchived": "Inkludera arkiverade övervakningar",
+      "moreMonitors": "Fler övervakningar",
+      "empty": "Inga övervakningar ännu. Skapa en utifrån en befintlig företagsplats.",
+      "readOnly": "Du kan läsa den här konfigurationen. En projektredaktör kan ändra den.",
+      "readError": "De sparade uppgifterna kunde inte läsas in. Försök igen.",
+      "back": "Tillbaka till övervakningarna",
+      "archive": "Arkivera",
+      "archiveConfirm": "Arkivera den här övervakningen? Dess konfiguration och historik behålls.",
+      "confirmArchive": "Bekräfta arkivering",
+      "mode": "Sparad schemaläggning",
+      "launchUnavailable": "Det går inte att köra kontroller från den här övervakningen ännu. Kontrollera tillgängliga leverantörer under ”Leverantörer”.",
+      "configuredPoints": "Konfigurerade punkter",
+      "pointHelp": "Det här är de sparade samplingskoordinaterna. Resultat är inte tillgängliga förrän en körning uttryckligen är kopplad till den här övervakningsversionen.",
+      "point": "Punkt",
+      "row": "Rad",
+      "column": "Kolumn",
+      "result": "Registrerat resultat",
+      "resultUnavailable": "Inte tillgängligt",
+      "definitionHistory": "Konfigurationshistorik",
+      "revisionNumber": "Version {revision}",
+      "showHistory": "Visa sparade versioner",
+      "moreHistory": "Tidigare revisioner",
+      "axesHelp": "Välj operativsystem och kartzoom för Maps. När du sparar ändrade alternativ skapas en ny version; granska kostnaden och bekräfta igen innan du kör kontroller.",
+      "fields": {
+        "name": "Namn",
+        "latitude": "Mittpunktens latitud",
+        "longitude": "Mittpunktens longitud",
+        "language": "Språkkod för sökning",
+        "spacing": "Punktavstånd (meter)",
+        "cutoff": "Max antal resultat per punkt",
+        "surface": "Sökyta",
+        "device": "Enhet",
+        "grid": "Rutnätsstorlek",
+        "subjectReference": "Referens till företagsplats",
+        "identityRevision": "Revision av platsidentitet",
+        "engine": "Sökmotor",
+        "resultKind": "Resultattyp",
+        "rankScale": "Positionsskala",
+        "operatingSystem": "Operativsystem",
+        "zoom": "Kartzoom",
+        "calendarReference": "Kalenderreferens",
+        "calendarEpoch": "Kalenderversion",
+        "frequency": "Frekvens",
+        "cron": "Cron-uttryck",
+        "timeOfDay": "Tid på dygnet",
+        "timezone": "Kalenderns tidszon",
+        "jitter": "Schemajitter",
+        "configuredDepth": "Konfigurerat kalenderdjup",
+        "providerPolicy": "Konfigurerad leverantörspolicy",
+        "retainedGrid": "7 × 7 (bevarad historik)",
+        "gridPilotHelp": "Piloten stöder rutnät på 1 × 1, 3 × 3 och 5 × 5. Större rutnät kräver separat omfattning och budgetgodkännande."
+      },
+      "surfaces": {
+        "maps": "Maps-resultat",
+        "local_finder": "Local Finder-resultat"
+      },
+      "devices": {
+        "desktop": "Dator",
+        "mobile": "Mobil",
+        "unknown": "Okänd enhet"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Arkiverad"
+      },
+      "modes": {
+        "archived": "Arkiverat schema",
+        "manual": "Manuell",
+        "paused": "Pausad",
+        "scheduled": "Schemalagd",
+        "unknown": "Okänd"
+      },
+      "readiness": {
+        "archived": "Den här övervakningen är arkiverad.",
+        "subject_changed": "Företagsplatsen har ändrats. Granska och spara en ny revision.",
+        "keyword_changed": "Ett valt sökord har ändrats eller är inte tillgängligt. Granska urvalet.",
+        "manual": "Ingen återkommande körning är aktiverad.",
+        "paused": "Den sparade schemaläggningen är pausad.",
+        "schedule_archived": "Det sparade schemat är arkiverat. Manuella kontroller använder fortfarande den här övervakningen.",
+        "definition_changed": "Schemat hänvisar till en tidigare konfiguration.",
+        "calendar_changed": "Kalendern har ändrats eller är inte tillgänglig. Granska den innan du schemalägger."
+      },
+      "errors": {
+        "conflict": "Den sparade konfigurationen har ändrats. Ladda om den och granska innan du sparar igen.",
+        "invalid": "Vissa konfigurationsfält är ogiltiga. Granska formuläret.",
+        "forbidden": "Du har inte längre behörighet att ändra det här projektet.",
+        "unavailable": "Den begärda platsen eller övervakningen är inte tillgänglig. Ladda om och försök igen."
+      },
+      "reload": "Ladda om aktuell konfiguration",
+      "capturedScope": "Sparad mätomfattning",
+      "capturedCalendar": "Sparad kalender",
+      "noSavedCalendar": "Ingen kalender är sparad för den här schemaläggningen.",
+      "unrestricted": "Obegränsad",
+      "notSet": "Inte angivet",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Maps-listning",
+        "listing": "Local Finder-listning"
+      },
+      "rankScales": {
+        "pack_slot": "Local pack-plats",
+        "maps_organic": "Organisk position i Maps",
+        "finder_organic": "Organisk position i Local Finder",
+        "finder_group": "Local Finder-listningsgrupp (inkluderar annonsplatser)"
+      },
+      "frequencies": {
+        "daily": "Dagligen",
+        "weekly": "Veckovis",
+        "monthly": "Månadsvis",
+        "custom_cron": "Anpassad cron"
+      },
+      "manual": {
+        "title": "Kör den här övervakningen",
+        "help": "Välj en anslutning, granska det totala antalet uppgifter och leverantörsdebiteringen och bekräfta sedan. Att öppna den här panelen eller uppdatera sparad status kontaktar inte leverantören.",
+        "connection": "Leverantörsanslutning",
+        "chooseConnection": "Välj en anslutning",
+        "noConnection": "Anslut en leverantör som stöds under Leverantörer för att köra den här övervakningen.",
+        "preview": "Granska körning",
+        "consent": "Bekräfta leverantörsdebitering",
+        "taskCount": "Antal sökord–punkt-uppgifter i den här körningen: {count}.",
+        "expires": "Prisuppgiften upphör att gälla: {time}",
+        "consentHelp": "Bekräftelsen auktoriserar bara den här körningen. Den aktiverar inget schema.",
+        "confirmLaunch": "Bekräfta och kör",
+        "refreshRecorded": "Uppdatera sparad status",
+        "noRun": "Ingen sparad körning ännu.",
+        "recordedRun": "Senaste sparade körning",
+        "progress": "{complete} av {total} uppgifter klara",
+        "receiptHelp": "Obekräftat mottagande förblir olöst. En uppdatering skickar aldrig en uppgift på nytt och hämtar aldrig leverantörsresultat.",
+        "keyword": "Sökord",
+        "point": "Punkt",
+        "coordinate": "Koordinater",
+        "status": "Sparad status",
+        "pointNumber": "Punkt {number}",
+        "unknown": "Okänd",
+        "nativeCents": "US-cent",
+        "errors": {
+          "forbidden": "Du kan inte starta den här övervakningen.",
+          "invalid": "Kontrollera de valda körningsinställningarna.",
+          "conflict": "Övervakningen eller dess anslutning har ändrats. Granska en ny körning.",
+          "expired": "Prisuppgiften har löpt ut. Granska en ny körning.",
+          "unavailable": "Den här körningen är inte tillgänglig just nu. Uppdatera sparad status innan du försöker igen."
+        },
+        "unavailable": {
+          "capability_unregistered": "Den här lokala sökfunktionen är inte registrerad. Välj en konfiguration som stöds.",
+          "connection_unavailable": "Den här anslutningen är inte tillgänglig. Granska den under Leverantörer.",
+          "unsupported": "Leverantören stöder inte den här övervakningskonfigurationen. Redigera övervakningens sökinställningar.",
+          "pricing_unavailable": "Den totala leverantörsdebiteringen är okänd. En betald körning kan inte starta.",
+          "worker_unavailable": "Körnings-workern är inaktiverad. Aktivera workern innan du ställer en körning i kö."
+        },
+        "states": {
+          "awaiting_dispatch": "Väntar på att starta",
+          "cancelled": "Avbruten",
+          "needs_provider_evidence": "Leverantörens bekräftelse är okänd",
+          "pending_reconciliation": "Bevis behöver granskas",
+          "accounting_pending": "Bekräftar leverantörsdebitering",
+          "awaiting_collection": "Accepterad; resultat väntar",
+          "owner_release_pending": "Slutför sparat resultat",
+          "complete": "Klar",
+          "unavailable": "Inte tillgänglig"
+        },
+        "queue": {
+          "queued": "Körningen står i kö. Workern kontrollerar den godkända omfattningen och priset igen innan den startar.",
+          "running": "Workern bearbetar den här körningen.",
+          "blocked": "Den här körningen behöver granskas. Dess sparade resultat och olösta debiteringar behålls.",
+          "complete": "Workern är klar med den här körningen."
+        },
+        "loadingRecorded": "Läser in sparad status…",
+        "activationRequired": "Aktivera en betalplan för att köra den här åtgärden."
+      },
+      "recurring": {
+        "title": "Återkommande lokala mätningar",
+        "loading": "Läser in lagrat schema…",
+        "unavailable": "Schemat kunde inte granskas. Ladda om och kontrollera åtkomst, källändringar eller workerns konfiguration.",
+        "disabled": "Automatisk lokal körning är inaktiverad på den här instansen. En operatör måste uttryckligen aktivera den befintliga bakgrundsprocessen före godkännande. Lagrade körningar förblir läsbara.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Välj en befintlig kalender",
+        "projectTimezone": "Projektets tidszon",
+        "connection": "Anslutning med egen nyckel",
+        "chooseConnection": "Välj en anslutning",
+        "perOccurrence": "Max per mätning (USD)",
+        "total": "Totalt utgiftstak (USD)",
+        "maximumOccurrences": "Max antal mätningar",
+        "validUntil": "Godkännandet slutar (din lokala tid)",
+        "invalid": "Granska obligatoriska fält och gränser.",
+        "policy": "Godkänn exakt det här rutnätet och den här kalendern. Varje planerad mätning får en ny prisuppgift enligt den sparade prisversionen och taket. Missade fullständiga intervall hoppas över; arbete med okänt mottagande blockerar nytt köp. Utfärdade prisuppgifter räknas fullt ut mot det totala taket, även om ingen uppgift skickas.",
+        "review": "Granska återkommande godkännande",
+        "next": "Nästa konfigurerade tillfälle",
+        "validThrough": "Godkännandet slutar",
+        "issuedCeiling": "Godkännande för utfärdade prisuppgifter",
+        "status": "Lagrad status",
+        "noApproval": "Inget betalt återkommande godkännande är aktivt för den här schemaläggningen.",
+        "tooManyChoices": "Alternativen är för många för det här formuläret. Begränsa antalet eller arkivera kalendrar/anslutningar före granskning.",
+        "pause": "Pausa framtida mätningar",
+        "reviewNotice": "Den här bekräftelsen auktoriserar framtida mätningar fram till valt slut och valda gränser. Den utför ingen leverantörsbegäran nu.",
+        "capturedCalendar": "Kalender: {frequency}, {timezone}",
+        "quoted": "Aktuell exakt prisuppgift",
+        "approve": "Godkänn återkommande mätningar",
+        "cancel": "Avbryt",
+        "states": {
+          "active": "Aktivt godkännande",
+          "blocked": "Blockerad; granska igen",
+          "finished": "Avslutat godkännande"
+        },
+        "frequencies": {
+          "daily": "dagligen",
+          "weekly": "veckovis",
+          "monthly": "månadsvis",
+          "custom_cron": "anpassad kalender"
+        },
+        "activationRequired": "Aktivera en betalplan för att köra den här åtgärden."
+      },
+      "results": {
+        "title": "Körningsresultat",
+        "history": "Körningshistorik",
+        "rank": "Kvalificerad företagsrankning",
+        "unknown": "Okänd",
+        "evidence": "Bevis",
+        "freshness": "Aktualitet",
+        "observedAt": "Observerades",
+        "receipt": "Kvittostatus",
+        "points": "Mätpunkter",
+        "grid": "Samplat punktrutnät",
+        "business": "Företag",
+        "nativeGroup": "Ursprunglig grupprankning",
+        "nativeAbsolute": "Ursprunglig absolut rankning",
+        "promotion": "Sponsrad placering",
+        "identityMatch": "Identitetsmatchning",
+        "pointEvidence": "Bevarade punktlistningar",
+        "scope": "Registrerad omfattning",
+        "reason": "Kvalitetsskäl",
+        "none": "Ingen",
+        "observedRank": "Observerad rankning före omfattningskvalificering",
+        "loading": "Läser in bevarade bevis…",
+        "seedHelp": "Koordinaterna är startvärden för sökningen som leverantören har bekräftat, inte bevis på exakt observationsgeografi. Saknad bekräftelse förblir okänd.",
+        "unavailable": "Den här sparade körningen är inte tillgänglig för valt projekt, vald övervakning eller vald tidpunkt.",
+        "empty": "Inga sparade körningar ännu. Du måste uttryckligen förhandsgranska körningen och bekräfta kostnaden innan den kan starta.",
+        "asOf": "Rapport per",
+        "accountingHelp": "Bevis väljs per rapporttiden. Kvitto- och redovisningsstatus visar sitt aktuella tillstånd.",
+        "topN": "Observerad topp {n}",
+        "observedCoverage": "Observerad täckning",
+        "dataCoverage": "Täckning för aktuella data",
+        "bounds": "Samplingsgränser",
+        "comparisonHelp": "Aktualiteten använder projektets aktuella policy och övervakningens ursprungliga sparade konfiguration. Jämförelse kräver kompatibla registrerade omfattningar.",
+        "exportCsv": "Exportera Local CSV v1",
+        "exportJson": "Exportera Local JSON v1",
+        "pointHistory": "Punkthistorik",
+        "pointHistoryHelp": "Sparade försök i det valda intervallet för exakt den här kombinationen av punkt, sökord, identitet och policy. En ändrad omfattning ger en separat historik.",
+        "pointHistoryMore": "Läs in tidigare försök",
+        "evidenceStates": {
+          "positive": "Bekräftad positiv rankning",
+          "known_absent": "Bevisat frånvarande",
+          "unknown": "Okänd",
+          "unsupported": "Stöds inte",
+          "not_observed": "Inte observerad"
+        },
+        "freshnessStates": {
+          "fresh": "Aktuell",
+          "stale": "Inaktuell",
+          "unknown": "Okänd"
+        },
+        "matchStates": {
+          "confirmed": "Bekräftad",
+          "candidate": "Kandidat",
+          "rejected": "Avvisad",
+          "unavailable": "Inte tillgänglig"
+        },
+        "promotionStates": {
+          "organic": "Organisk",
+          "promoted": "Sponsrad",
+          "unknown": "Okänd"
+        },
+        "reasonStates": {
+          "not_completed": "Inte slutförd",
+          "unsupported": "Omfattning stöds inte",
+          "missing_scope": "Omfattningsbevis saknas",
+          "scope_mismatch": "Omfattningen skiljer sig",
+          "missing_normalization": "Normaliserarbevis saknas",
+          "invalid_position": "Ogiltig ursprunglig position",
+          "insufficient_depth": "Insamlingsdjupet är för litet",
+          "current_scope_unavailable": "Aktuell omfattning inte tillgänglig",
+          "unproven_absence": "Frånvaro inte bevisad",
+          "future_observation": "Framtida observation",
+          "missing_observation_time": "Observationstid saknas"
+        },
+        "historyWindow": "Historikperiod",
+        "allHistory": "All bevarad historik",
+        "historyDays": "Senaste {days} dagarna",
+        "customHistory": "Anpassat intervall",
+        "historyWindowHelp": "Perioder slutar vid den sparade rapporttiden och använder förflutna 24-timmarsdygn. Datum använder din rapporttidszon. Att läsa historik kör ingen skanning.",
+        "historyBounds": "Från {from} till {to}",
+        "historyCount": "{count, plural, one {# sparad körning i det här intervallet} other {# sparade körningar i det här intervallet}}",
+        "matcherVersionMixed": "Den här skanningen använder andra matchningsregler. Enskilda punktresultat finns kvar; det sammanfattande rankningsmåttet är inte tillgängligt."
+      },
+      "retry": {
+        "title": "Försök igen med valda misslyckade punkter",
+        "help": "Välj bara originaluppgifter som bevisligen avvisats eller aldrig skickats. Det här är en ny betald körning med en ny prisuppgift. Accepterade eller olösta uppgifter måste slutföra insamling eller avstämning i sin originalkörning.",
+        "parentCount": "Originalkörning: {count} mål.",
+        "childScope": "Valt nytt försök: {selected} av {parent} originalmål. Täckningen beskriver bara det här urvalet.",
+        "selection": "Originalpunkter",
+        "point": "Punkt {point}",
+        "confirm": "Bekräfta betald omkörning av urvalet",
+        "queued": "Omkörning i kö: {id}",
+        "reasons": {
+          "eligible_rejected": "Bevisligen avvisad",
+          "eligible_unsent": "Bevisligen aldrig skickad",
+          "accepted_original": "Accepterad: hämta originaluppgiften",
+          "unknown_acceptance": "Mottagandet är obekräftat: stäm av originaluppgiften",
+          "in_progress": "Originaluppgiften pågår",
+          "accounting_pending": "Redovisning väntar",
+          "reconciliation_pending": "Avstämning väntar",
+          "owner_retained": "Ursprunglig ägare behålls",
+          "proof_unavailable": "Ursprungligt slutbevis är inte tillgängligt"
+        }
+      },
+      "center": {
+        "title": "Mittpunkt för mätning",
+        "help": "Välj en sparad plats för att kopiera dess koordinater. Det spårade företaget är detsamma.",
+        "choose": "Välj en sparad plats",
+        "search": "Sök på namn eller adress",
+        "missingCoordinates": "Inga sparade koordinater",
+        "empty": "Inga sparade koordinater ännu. Lägg till dem på en företagsplats eller ange dem nedan.",
+        "manual": "Avancerat: ange koordinater",
+        "previewEmpty": "Välj en mittpunkt för att förhandsgranska mätpunkterna.",
+        "preview": "{count, plural, one {# planerad punkt} other {# planerade punkter}}",
+        "previewSpacing": "Punktavstånd: {metres} m",
+        "previewHelp": "Punktlayout, norr uppåt. Inga resultat har mätts.",
+        "showPoints": "Visa punktkoordinater",
+        "previewInvalid": "De här inställningarna kan inte skapa ett rutnät. Kontrollera koordinaterna och punktavståndet."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Välj en marknad",
+      "paused": "Pausad",
+      "add": "Lägg till {count, plural, one {marknad} other {# marknader}}",
+      "addMarkets": "Lägg till marknader",
+      "allLanguages": "Alla språk",
+      "cancel": "Avbryt",
+      "catalog": "Katalog",
+      "desktop": "Dator",
+      "estimateProviderCost": "Beräkna leverantörskostnad",
+      "languages": "Språk",
+      "location": "Plats",
+      "locationCity": "Stad",
+      "locationClearSearch": "Rensa platssökning",
+      "locationCountries": "Länder",
+      "locationNoMatching": "Inga matchande platser. Prova ett annat namn eller välj landet.",
+      "locationRegion": "Region",
+      "locationRegionsAndCities": "Regioner och städer",
+      "locationSearching": "Söker efter platser...",
+      "markets": "Marknader",
+      "mobile": "Mobil",
+      "moreLanguages": "Fler språk",
+      "newMarket": "Ny marknad",
+      "noMatchingLanguages": "Inget språk som stöds matchar sökningen.",
+      "noVolume": "ingen volym/KD",
+      "researchUnavailable": "{language}: inga data om sökvolym eller svårighetsgrad för den här marknaden - positioner spåras som vanligt.",
+      "searchAllLanguages": "Sök bland alla språk som stöds",
+      "searchMarkets": "Sök bland marknader...",
+      "searchMoreLanguages": "Sök bland fler språk",
+      "selected": "{count, plural, one {# marknad vald} other {# marknader valda}}",
+      "suggestedLanguages": "Föreslagna språk",
+      "suggestedOnly": "Endast förslag",
+      "tracked": "Spårad",
+      "trackedMarkets": "Spårade marknader"
+    },
+    "measurementHelp": {
+      "explain": "Förklara: {title}",
+      "close": "Stäng",
+      "glossary": "Fullständig förklaring: {title}",
+      "unknownVersion": "Detaljerad definition är inte tillgänglig för den här versionen.",
+      "neutralDefinition": "Den här rapporten identifierar en mätning, men dess detaljerade definition är inte tillgänglig.",
+      "contextLoading": "Rapportkontexten läses in. Definitionen finns kvar.",
+      "contextError": "Rapportkontexten är inte tillgänglig. Det betyder inte ett nollresultat.",
+      "unknownValue": "Okänt",
+      "counts": {
+        "expected": "Förväntade mål",
+        "measured": "Fastställda observerade mål",
+        "ranked": "Rankade mål",
+        "knownAbsent": "Bekräftat frånvarande",
+        "unknown": "Okända resultat",
+        "neverChecked": "Aldrig observerade",
+        "failed": "Misslyckade försök",
+        "stale": "Inaktuella observationer",
+        "unsupported": "Stöds inte",
+        "freshDeterminate": "Aktuella fastställda mål",
+        "comparable": "Jämförbara matchade mål",
+        "metricEligible": "Mål som ingår i måttet",
+        "unknownFreshness": "Mål med okänd aktualitet"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organisk synlighet",
+          "versions": {
+            "v1": {
+              "definition": "Ett versionshanterat index över organiska resultat på de första 20 positionerna.",
+              "interpretation": "Tolka indexet med hänsyn till den observerade täckningen, antalet aktuella observationer med entydigt utfall och jämförbara mål.",
+              "limitation": "Det här är inte trafik eller leads. Okända resultat är inte bekräftad frånvaro; en ändrad täckning bevisar inte i sig någon förbättring."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organisk topp 10-andel",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Andelen kvalificerade, fastställda mål som bekräftats i organisk topp 10.",
+              "interpretation": "Tolka andelen tillsammans med antalet förväntade, uppmätta och rankade poster inom samma omfattning.",
+              "limitation": "Okända mål är inte rankade eller frånvarande. Samma procentsats kan beskriva olika täckning; jämförelser kräver en jämförbar kohort."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organisk position",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekräftade positionen för en organisk länk på dess deklarerade rankningsskala.",
+              "interpretation": "Jämför positioner endast inom kompatibel sökomfattning och metod.",
+              "limitation": "En företagsplats, en Maps-listning eller närvaro i en sökfunktion är inte en organisk position. Okända eller frånvarande resultat har ingen syntetisk position."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Närvaro i sökfunktioner",
+          "versions": {
+            "help-v1": {
+              "definition": "Om ett block i sökresultaten observerades, till exempel lokala Google-resultat: företag med karta i vanliga Google-resultat.",
+              "interpretation": "Ett synligt block och ett bekräftat mål i det blocket är separata observationer.",
+              "limitation": "Inget observerat block, inget bekräftat företag, okänd identitet och mätning som inte stöds betyder olika saker."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokala Google-resultat",
+          "versions": {
+            "help-v1": {
+              "definition": "Företag med karta i vanliga Google-resultat; en företagsplats syftar på den uttryckligt bekräftade filialen.",
+              "interpretation": "Filialens stabila identitet samt originalblocket, sidan och platsen identifierar observationen.",
+              "limitation": "En delad domän eller ett liknande namn är bara en kandidat. Sponsrade resultat, eller resultat med okänd sponsringsstatus, räknas inte som organiska; Maps och Local Finder använder separata skalor."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-position",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekräftade listningspositionen på Google Maps-ytan, på sin egen rankningsskala.",
+              "interpretation": "Håll Maps-observationer separerade från vanliga Google-resultat och Local Finder.",
+              "limitation": "Den här förklaringen betyder inte att Maps-mätning är tillgänglig. En mätning som inte stöds innebär inte att företaget saknas eller har position noll."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder-position",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekräftade listningspositionen i Googles utökade vy för lokala resultat, på sin egen skala.",
+              "interpretation": "Håll Local Finder-observationer separerade från företagsplatser i vanliga resultat och från Maps.",
+              "limitation": "Den här förklaringen aktiverar inte Local Finder-mätning. Okända eller ej stödda observationer bevisar inte frånvaro."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Genomsnittlig rankad position",
+          "versions": {
+            "help-v1": {
+              "definition": "Genomsnittlig position bland mål med bekräftad positiv rankning i en kompatibel omfattning och rankningsskala.",
+              "interpretation": "Läs rankat antal och täckning tillsammans med genomsnittet.",
+              "limitation": "Frånvarande och okända mål får ingen position noll eller 101. Att tappa observationer bevisar inte i sig någon förbättring."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Observationstid",
+          "versions": {
+            "help-v1": {
+              "definition": "När sökresultatet observerades, inte när rapporten eller cachen lästes.",
+              "interpretation": "Begärd tid, registrerad tid, observationstid och rapportens tidpunkt har olika betydelser.",
+              "limitation": "Att läsa ett cachat resultat skapar ingen ny observation och gör inte inaktuella data aktuella. Saknade historiska tidsstämplar förblir okända."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datakvalitet och täckning",
+          "versions": {
+            "help-v1": {
+              "definition": "Observerad täckning beskriver fastställda bevarade observationer; aktuell täckning kräver dessutom en uttrycklig aktualitetspolicy.",
+              "interpretation": "Läs förväntade, observerade, aktuella fastställda, okända och jämförbara antal separat. Jämförbart antal beskriver matchade mål, inte täckning.",
+              "limitation": "Okänd aktualitet innebär inte att data är aktuella. Ett misslyckat försök kan finnas samtidigt som en bevarad lyckad observation; kvalitetstalen kan överlappa varandra."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Jämförbar förändring",
+          "versions": {
+            "help-v1": {
+              "definition": "En förändring mellan observationer med kompatibel omfattning, metod, identitet och bevis.",
+              "interpretation": "Läs antalet matchade jämförbara mål och de ursprungliga observationsdatumen. Förändring i procentenheter skiljer sig från relativ procentuell förändring.",
+              "limitation": "Saknad baslinje, ändrad omfattning, inträde, utträde eller återinträde är inte en vanlig numerisk förändring. En förändring i urvalet bevisar inte i sig någon förbättring."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Observerad och önskad URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Den observerade URL:en är sidan som faktiskt hittades i den observationen; den önskade URL:en är det konfigurerade målet.",
+              "interpretation": "Använd varje historisk kontrolls observerade URL när du läser dess resultat.",
+              "limitation": "Dagens URL eller den önskade URL:en kan inte ersätta en saknad historisk observerad URL. Saknat underlag förblir otillgängligt."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Leverantörsanvändning och kostnad",
+          "versions": {
+            "help-v1": {
+              "definition": "En uppskattning före körning skiljer sig från bekräftad leverantörsanvändning eller kostnad efter avstämning.",
+              "interpretation": "Läs belopp i sin ursprungliga enhet. Leverantörskostnad, kunddebitering och krediter i appen är separata mått.",
+              "limitation": "Sökkvoten anges inte i USD. En okänd debitering är inte noll; en cachad läsning är inte en ny betald förfrågan. Hjälpen hämtar inte aktuella priser och kör inga kontroller."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Resultatdjup",
+          "versions": {
+            "help-v1": {
+              "definition": "Den begärda resultathorisonten är inte samma sak som den horisont som observationen har bevisat är fullständig.",
+              "interpretation": "Tolka ett saknat mål utifrån observerad omfattning, resultattyp, rankningsskala och fullständighetsbevis.",
+              "limitation": "Enbart begärt djup bevisar inte frånvaro. Okänd fullständighet förblir okänd; organisk fullständighet bevisar inte fullständighet för lokala block."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Sökplats",
+          "versions": {
+            "help-v1": {
+              "definition": "Där sökningen simuleras; det här är inte samma sak som företagsadressen eller filialens identitet.",
+              "interpretation": "Läs den konfigurerade och faktiska sökomfattningen när en leverantör byter ut en plats.",
+              "limitation": "En observation för en stad täcker inte varje punkt i staden. En fallback på landsnivå är inget bevis för den begärda staden."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Schema och uppdatering",
+          "versions": {
+            "help-v1": {
+              "definition": "Schemat begär nya observationer; att uppdatera vyn läser lagrad rapportdata.",
+              "interpretation": "Läs den ursprungliga observationstiden och den uttryckliga aktualitetspolicyn oberoende av när vyn uppdaterades.",
+              "limitation": "Att öppna hjälpen eller läsa en widget startar ingen leverantörskontroll, ändrar inget schema och förvandlar ingen cachad observation till en ny."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organisk synlighet",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Ett versionshanterat index över organiska resultat bland de första 20 positionerna.",
+              "interpretation": "Läs indexet tillsammans med observerad täckning, aktuella fastställda antal och jämförbara mål.",
+              "limitation": "Det här är inte trafik eller leads. Okända resultat är inte bekräftad frånvaro; en ändrad täckning bevisar inte i sig någon förbättring."
+            },
+            "visibility-top20-v2": {
+              "definition": "Volymviktad rankningsstyrka i Googles topp 20.",
+              "interpretation": "100 % betyder att varje mätt sökord rankar etta. Bekräftade positioner från topp 10-kontroller räknas också.",
+              "limitation": "Saknade resultat förblir okända om inte täckningen bevisar frånvaro ner till position 20. Kontrollera täckningen tillsammans med det här värdet."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Konkurrenters share of voice",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Den valda domänens andel av volymviktade linjära topp 10-poäng bland de valda domänerna.",
+              "interpretation": "Alla domäner använder samma kvalificerade sökordskohort och samma vikter. Läs procentsatsen tillsammans med den observerade täckningen och täckningen för aktuella data.",
+              "limitation": "Det här är ett relativt index för de valda domänerna, inte marknadsandel, trafik eller leads. Okända och inaktuella observationer exkluderas; en totalpoäng på noll ger ingen procentsats. Version 2 ändrar den äldre hanteringen av saknade volymer och ofullständiga observationer."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Mätinställningar",
+      "displayHelp": "Att redigera, läsa eller dölja vyn startar ingen mätning och ändrar inget schema.",
+      "readOnly": "Du kan granska inställningarna. Mätningar och schemaändringar är inte tillgängliga.",
+      "manualOnly": "Endast manuella mätningar; inget schema skapas här.",
+      "enabled": "Aktiverad",
+      "paused": "Pausad",
+      "unavailable": "Otillgängligt alternativ",
+      "invalidSettings": "Granska de markerade inställningarna. Ange giltiga värden för tid, tidszon och kalenderval samt jitter mellan 0 och 120 minuter.",
+      "preview": "Granska mätningsoffert",
+      "cancel": "Avbryt",
+      "selectionChanged": "Den valda omfattningen har ändrats. Stäng och öppna kontrollerna igen.",
+      "quoteReview": "Offert- och omfattningsgranskning",
+      "scopeReview": "Konfigurerad och faktisk omfattning",
+      "configured": "Konfigurerad omfattning",
+      "effective": "Faktisk omfattning",
+      "effectiveUnknown": "Den faktiska omfattningen är okänd; den konfigurerade omfattningen är inget bevis på leverantörens geolokalisering.",
+      "geoHelp": "En stad eller punkt gäller för en enda sökning, inte för täckning av hela området. Filialadressen och sökplatsen är två olika saker.",
+      "counts": "{keywords} sökord; {targets} mål; {eligible} kvalificerade mål.",
+      "overlaps": "Överlappande aktiva körningar: {count}.",
+      "manualEstimate": "Uppskattad användning för en manuell körning",
+      "amountUnknown": "Okänt belopp",
+      "estimateHelp": "Det här är uppskattningar i respektive leverantörs ursprungliga enhet, inte bekräftad användning. Partiella belopp täcker bara kända mål; okänt är aldrig noll. Inga valutor eller enheter kombineras.",
+      "scheduleForecast": "Schemaprognos",
+      "calendarWindow": "Planerade tillfällen från {start} till {end} ({timezone}) enligt serverkalendern: {count}.",
+      "nextRun": "Nästa planerade tillfälle: {time} ({timezone}).",
+      "nextRunUnknown": "Inget nästa tillfälle har fastställts.",
+      "noScheduleForecast": "Ingen schemaprognos är tillgänglig.",
+      "quoteMetadata": "Kapacitet {capability}; taxa {rate}; offerten löper ut {expiry}.",
+      "budgetRecheck": "Budget- och körningskontroller upprepas vid start. En offert är varken en reservation eller en slutgiltig debitering.",
+      "scheduleDraft": "Framtida schema",
+      "scheduleHelp": "Att redigera utkastet ändrar inte det aktuella schemat. Att spara ändrar framtida tillfällen och startar aldrig en omedelbar skanning.",
+      "manualLaunch": "Starta en manuell mätning",
+      "manualConsent": "Jag har granskat just den här omfattningen och uppskattningen i ursprungsenheten; begär en manuell körning.",
+      "launch": "Begär manuell körning",
+      "saveSchedule": "Spara framtida schemainställning",
+      "scheduleConsent": "Jag har granskat kalendern och uppskattningarna; tillämpa ändringen på framtida tillfällen.",
+      "saveScheduleButton": "Spara framtida schema",
+      "recoverLaunch": "Återuppta samma startbegäran",
+      "recoverSchedule": "Återuppta samma schemasparning",
+      "actionFailed": "Åtgärden kunde inte bekräftas. Ditt utkast finns kvar.",
+      "revisionConflict": "Revisionen av inställningarna har ändrats: utkast {base}, aktuell {current}.",
+      "reviewConflictHelp": "Jämför aktuella inställningar med ditt utkast. Om du behåller utkastet används den granskade versionen och en ny prisuppgift krävs.",
+      "reviewCurrent": "Uppdatera aktuella inställningar",
+      "keepDraftNewRevision": "Behåll utkast med granskad revision",
+      "current": "Aktuell",
+      "yourDraft": "Ditt utkast",
+      "fields": {
+        "provider": "Leverantör",
+        "surface": "Googleresultat",
+        "geo": "Sökplats",
+        "language": "Sökspråk",
+        "device": "Enhet",
+        "depth": "Begärt djup",
+        "enabled": "Aktivera framtida schemalagda mätningar",
+        "frequency": "Frekvens",
+        "timezone": "Tidszon för schemat",
+        "timeOfDay": "Lokal tid (HH:mm)",
+        "jitter": "Jitterminuter",
+        "weekday": "Veckodag",
+        "dayOfMonth": "Dag i månaden",
+        "cron": "Anpassat cron-uttryck"
+      },
+      "devices": {
+        "desktop": "Dator",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Googles webbresultat",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Land",
+        "region": "Region",
+        "city": "Stad",
+        "point": "Punkt"
+      },
+      "cadences": {
+        "daily": "Dagligen",
+        "weekly": "Veckovis",
+        "monthly": "Månadsvis",
+        "custom_cron": "Anpassad cron"
+      },
+      "weekdays": {
+        "Monday": "Måndag",
+        "Tuesday": "Tisdag",
+        "Wednesday": "Onsdag",
+        "Thursday": "Torsdag",
+        "Friday": "Fredag",
+        "Saturday": "Lördag",
+        "Sunday": "Söndag"
+      },
+      "units": {
+        "cents": "cent",
+        "searches": "sökningar",
+        "test": "testenheter"
+      },
+      "certainty": {
+        "estimate": "Uppskattning",
+        "partial": "Känd delsumma; {count} mål saknar uppgift.",
+        "unknown": "Uppskattning okänd för {count} mål."
+      },
+      "sources": {
+        "project": "Ärvs från projektet",
+        "schedule": "Ärvs från schemat",
+        "keyword": "Ärvs från sökordet",
+        "explicit": "Uttrycklig åsidosättning",
+        "unknown": "Källa okänd"
+      },
+      "basis": {
+        "resolved_request": "De faktiska alternativen beskriver den planerade, fastställda förfrågan, inte verifierad geolokalisering i Google.",
+        "retained_observation": "Den faktiska omfattningen avser bevarat observationsbevis, inte bevis för nästa körning.",
+        "unknown": "Inget bevis på faktisk omfattning är tillgängligt."
+      },
+      "effectiveAt": "Omfattningsbevis observerat {time}.",
+      "degradation": {
+        "none": "Ingen namngiven försämring av omfattningen har rapporterats. Det fastställer inte framtida fullständighet i resultaten.",
+        "location_coarsened": "Den faktiska platsen var grövre än den konfigurerade; den är inte jämförbar med den konfigurerade staden/punkten.",
+        "location_unverified": "Leverantörens plats verifierades inte.",
+        "language_unverified": "Det faktiska sökspråket verifierades inte.",
+        "device_unverified": "Den faktiska enheten verifierades inte.",
+        "point_unverified": "Den faktiska punkten är inte bevisad; dra ingen slutsats om exakt punkttäckning.",
+        "scope_unknown": "Den faktiska omfattningen är okänd."
+      },
+      "phases": {
+        "previewing": "Läser offert…",
+        "launching": "Begär körning…",
+        "saving_schedule": "Sparar schemainställning…",
+        "launch_unknown": "Resultatet av starten är okänt. Behåll den här begäran och återuppta med samma nyckel. Skapa inte en ny betald förfrågan.",
+        "schedule_unknown": "Resultatet av sparningen är okänt. Behåll begäran och återuppta den innan du sparar igen.",
+        "started": "Körningen är begärd; det här är inte bekräftad leverantörsanvändning.",
+        "saved": "Framtida schema sparat; ingen manuell skanning startades.",
+        "error": "Kunde inte läsa offerten. Ditt utkast finns kvar.",
+        "conflict": "En konflikt i inställningarna kräver granskning av aktuella data.",
+        "blocked": "Åtgärden är blockerad.",
+        "saving_intent": "Sparar framtida standardvärden…",
+        "intent_unknown": "Sparningen kunde inte bekräftas. Återuppta samma åtgärd innan du ändrar omfattning."
+      },
+      "blocks": {
+        "no_provider": "Ingen ansluten leverantör är tillgänglig.",
+        "provider_disabled": "Den konfigurerade anslutningen är inaktiverad.",
+        "needs_reauth": "Den konfigurerade anslutningen behöver auktorisering.",
+        "unsupported_surface": "Den här implementerade adaptern stöder inte den valda ytan.",
+        "capability_changed": "Kapacitetsversionen har ändrats; granska leverantör/yta uttryckligt och förhandsgranska igen.",
+        "unsupported_device": "Den valda enheten stöds inte.",
+        "unsupported_geo": "Den valda platsen stöds inte.",
+        "unsupported_language": "Det valda sökspråket stöds inte.",
+        "unsupported_depth": "Det valda djupet stöds inte.",
+        "ambiguous_capability": "Kapacitetsbeviset är tvetydigt; inget alternativ väljs automatiskt.",
+        "settings_conflict": "Inställningarna har ändrats; granska den aktuella versionen och begär en ny prisuppgift.",
+        "preview_required": "Begär och granska en aktuell offert först.",
+        "invalid_quote": "Offerten saknar giltiga bevis för omfattning/kostnad/kalender. Förhandsgranska igen.",
+        "preview_expired": "Offerten löpte ut. Förhandsgranska igen.",
+        "preview_mismatch": "Omfattningen eller priset har ändrats. Förhandsgranska igen.",
+        "rate_changed": "Taxeversionen har ändrats. Förhandsgranska igen.",
+        "rate_unavailable": "Aktuell taxeversion är inte tillgänglig. Inget pris antas.",
+        "budget_missing": "En nödvändig budget saknas.",
+        "budget_exhausted": "Den aktuella budgeten är slut.",
+        "usage_reconciliation_required": "En avstämning av användningen krävs före betalda körningar.",
+        "duplicate": "En aktiv körning täcker redan det här urvalet.",
+        "budget_blocked": "Budgeten blockerar den här starten.",
+        "nothing_eligible": "Inga mål är kvalificerade för den här manuella körningen.",
+        "payment_already_executed": "Den här betalningen har redan använts för en körning.",
+        "payment_unavailable": "Betalningsuppgifter för den här leverantören är inte tillgängliga. Kontrollera betalningskällan under Användning.",
+        "cost_limit_exceeded": "Den uppskattade åtgärden överstiger sin kostnadsgräns.",
+        "sample_project": "Exempelprojekt kan inte starta betalda mätningar.",
+        "preview_failed": "Kunde inte läsa offerten. Ditt utkast finns kvar.",
+        "action_failed": "Åtgärden kunde inte bekräftas.",
+        "invalid_settings": "Servern avvisade de här inställningarna utan att spara dem.",
+        "forbidden": "Du är inte behörig att ändra de här inställningarna.",
+        "unsupported_capability": "Servern avvisade en kapacitet som inte stöds.",
+        "measurement_policy_unconfigured": "Konfigurera mätningspolicyn innan du kör nya kontroller.",
+        "measurement_policy_unsupported": "Mätningspolicyn matchar inte längre de aktuella adapterna. Granska och konfigurera den igen.",
+        "save_intent_first": "Spara standardvärden för plats, språk eller enhet först och granska sedan schemat igen.",
+        "scheduler_calendar_unavailable": "Ingen prognos för det aktuella schemaläget är tillgänglig. Manuella körningar och en uttrycklig paus av schemat är fortfarande tillgängliga."
+      },
+      "recoverIntent": "Återhämta samma sparning av standardvärden",
+      "hostSchedule": "Schema att granska",
+      "intentConsent": "Jag har granskat de framtida standardvärdena och eventuell okänd uppskattning.",
+      "scheduleScope": "Hela schemat omfattar {keywords} sökord och {targets} mål. Platser: {locations}. Språk: {languages}. Enheter: {devices}.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Konfigurera mätningspolicyn innan du granskar en körning.",
+        "measurement_policy_unsupported": "Den sparade policyn behöver granskas för den aktuella leverantörsadaptern.",
+        "source_unavailable": "Aktuella mål- eller leverantörsinställningar är inte tillgängliga.",
+        "settings_revision_unavailable": "Den aktuella inställningsrevisionen kan inte visas med de här kontrollerna.",
+        "default_geo_unavailable": "Standardgeografin finns inte i någon aktiv marknad.",
+        "defaults_missing": "Projektets standardvärden har inte konfigurerats.",
+        "needs_reauth": "Leverantörsanslutningen kräver autentisering igen.",
+        "provider_disabled": "Leverantörsanslutningar är inaktiverade.",
+        "provider_disconnected": "Ingen leverantörsanslutning är redo.",
+        "provider_missing": "Ingen leverantörsanslutning är konfigurerad.",
+        "unsupported_capability": "Den valda adapterns kapacitet är inte tillgänglig."
+      },
+      "intentScopeHelp": "Ändringen skapar inga nya mål och riktar inte om några befintliga. {count} mål som redan finns ärver projektets djup.",
+      "intentHelp": "Plats, språk och enhet gäller nya mål. Djup gäller där det ärvs. Att spara bevarar befintliga måls identitet och startar ingen skanning. Leverantörsvalet hör till den manuella körningen eller det valda schemat.",
+      "existingCalendar": "Befintlig schemafas",
+      "intentForecastUnknown": "Framtida återkommande användning för ändringen av ärvt djup är okänd. Prisuppgiften för manuella körningar och prisuppgiften för valt schema hålls åtskilda.",
+      "readFailed": "Aktuella inställningar kunde inte läsas in. Ditt utkast finns kvar.",
+      "configurePolicy": "Konfigurera mätningspolicy",
+      "saveIntent": "Spara projektets standardvärden",
+      "quoteExpires": "Offerten gäller till {expiry}.",
+      "saveIntentButton": "Spara standardvärden",
+      "defaultDepthReview": "Aktuellt projektdjup: {current}. Om du sparar de här standardvärdena används {chosen}.",
+      "capabilityEvidence": {
+        "title": "Vad den här adaptern kan behålla",
+        "retained_provider_ids": "Stabila leverantörs-ID:n är endast tillgängliga när de finns i bevarade resultat.",
+        "unavailable": "Den här adaptern tillhandahåller inte stabila plats-ID:n.",
+        "organic_group_and_provider_axes_when_retained": "Axlar för organisk grupprankning och leverantörsposition förblir åtskilda när de bevaras.",
+        "organic_group": "Den här adaptern tillhandahåller organisk grupprankning.",
+        "coverage": "Täckning bevisas separat för varje resultattyp med hjälp av registrerad observationsmetadata.",
+        "pagination": "Frånvaro kräver ett registrerat fullständigt prefix; enbart begärt djup räcker inte.",
+        "freshness": "Aktualitet kräver registrerad policy och leverantörstid. Saknat bevis förblir okänt."
+      },
+      "excluded": {
+        "paused": "Pausat schema",
+        "manual": "Endast manuellt schema",
+        "in_progress": "Pågår redan",
+        "no_provider": "Ingen körbar leverantör",
+        "other_project": "Utanför det här projektet",
+        "keyword_archived": "Arkiverat sökord",
+        "market_inactive": "Inaktiv marknad"
+      },
+      "excludedTitle": "Undantagna mål",
+      "impact": {
+        "scope_changed": "Ändringar av plats, språk, enhet eller sökyta kräver oberoende underlag som styrker mätdefinitionerna innan historiska jämförelser kan göras. Äldre observationer bevaras.",
+        "policy_changed": "Djupet eller leverantörspolicyn har ändrats. Jämförbarheten beror på de bevarade definitionerna och följer inte av den här förhandsgranskningen.",
+        "cadence_only": "Endast frekvensen har ändrats. Målomfattningen bevaras; den historiska kvaliteten kommer fortfarande från de sparade definitionerna.",
+        "unchanged": "Den valda omfattningen och frekvensen matchar baslinjen. Historisk kvalitet kommer fortfarande från sparade definitioner."
+      },
+      "recovery": {
+        "provider": "Granska leverantörsanslutningen",
+        "market": "Granska aktiva marknader",
+        "defaults": "Granska projektets standardvärden",
+        "policy": "Konfigurera mätningspolicy",
+        "review": "Ladda om aktuella inställningar"
+      },
+      "runAccepted": "Körningen har sparats för {keywords} sökord och {targets} mål.",
+      "runReceipt": "Kvitto för sparad körning",
+      "runReceiptHelp": "En uppgift i kön är inte en slutförd observation. Öppna den sparade körningen för att se vilka objekt som godkändes, blockerades eller sköts upp.",
+      "runStatuses": {
+        "planned": "Planerad",
+        "blocked": "Blockerad",
+        "queued": "Köad",
+        "running": "Körs",
+        "cancelling": "Avbrytande begärt",
+        "completed": "Slutförd",
+        "cancelled": "Avbruten"
+      },
+      "viewRun": "Öppna körningens resultat"
+    },
+    "nativeUsage": {
+      "estimated": "Uppskattad användning",
+      "usage": "Användning",
+      "monthly": "Månadsanvändning",
+      "unknown": "Okänd",
+      "operations": "{count, plural, one {# operation} other {# operationer}}",
+      "belowCent": "< $0,01",
+      "monthlyEstimate": "Uppskattad månadsanvändning: {usage}",
+      "delta": "Förändring i månadsanvändning: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {dag} other {dagar}}",
+      "actions": {
+        "cancel": {
+          "label": "Avbryt",
+          "tip": "Stoppar kontroller som inte har skickats än. Kontroller som redan är hos leverantören slutförs och debiteras."
+        },
+        "pause": {
+          "label": "Pausa",
+          "tip": "Pausar importen efter den aktuella månaden. Inget redan importerat tas bort."
+        },
+        "reconnect": {
+          "label": "Anslut igen",
+          "tip": "Anslut Search Console igen för den här egendomen."
+        },
+        "resume": {
+          "label": "Återuppta",
+          "tip": "Lägger tillbaka importen i sin sparade kö."
+        },
+        "retry": {
+          "label": "Försök igen",
+          "tip": "Gör om exakt den här åtgärden från dess sparade läge."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min kvar} other {# min kvar}}",
+      "etaSeconds": "~{count, plural, one {# s kvar} other {# s kvar}}",
+      "items": "objekt",
+      "nextCheck": "{kind} kontroll {when}",
+      "nextCheckFirst": "Första",
+      "nextCheckNext": "Nästa",
+      "provider": "Leverantör",
+      "relative": {
+        "dueNow": "nu",
+        "inDays": "om {count, plural, one {# dag} other {# dagar}}",
+        "inHours": "om {count, plural, one {# timme} other {# timmar}}",
+        "inMinutes": "om {count, plural, one {# minut} other {# minuter}}"
+      },
+      "progress": "{title}: {processed, number} av {total, number} {unit} har bearbetats, {completed, number} har slutförts, {failed, number} misslyckades, {deferred, number} har skjutits upp",
+      "states": {
+        "budget": "Månadstaket är nått{hasResumeDate, select, no { - återstående objekt hoppas över.} other { - resten hoppas över till {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Avbruten - det som slutfördes först behålls.} other {Avbruten av {actor} - det som slutfördes först behålls.}}",
+        "cancelling": "Avbryter - kontroller som redan har skickats till leverantören slutförs ändå.",
+        "deferred": "Uppskjutna på grund av leverantörens förfrågningsgränser - de görs om vid nästa schemalagda körning.",
+        "failed": "Inget slutfördes - {provider} avvisade samtliga förfrågningar.",
+        "notConfirmed": "Körningen avslutades, men resultatet bekräftades inte.",
+        "partial": "Slutförd med {failed, plural, one {# misslyckande} other {# misslyckanden}} - ett nytt försök skickar dem och inget annat.",
+        "queued": "Väntar på att den första kontrollen ska starta.",
+        "quota": "Kvoten för {provider} har nåtts. Importen återupptas automatiskt när det tillåts.",
+        "retrying": "Gör om misslyckade kontroller{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} returnerar resultat{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Alla objekt slutfördes.",
+        "worker": "Statusen för importprocessen är fördröjd. Uppdatera för att kontrollera igen."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Senaste revision",
+      "openLatest": "Öppna senaste vyn i en ny flik",
+      "reloadLatest": "Ladda om senaste revision",
+      "reviewLatest": "Behåll utkast och använd senaste revision",
+      "cancel": "Avbryt",
+      "conflict": "Den här vyn har ändrats. Granska den senaste versionen innan du sparar.",
+      "delete": "Ta bort vy",
+      "discard": "Förkasta ändringar",
+      "failed": "Kunde inte spara vyn. Dina ändringar finns kvar.",
+      "general": "Allmän",
+      "modified": "Osparade ändringar",
+      "name": "Namn",
+      "personal": "Personlig",
+      "project": "Projekt",
+      "save": "Spara",
+      "saveAs": "Spara som",
+      "saved": "Sparad",
+      "saveChanges": "Spara ändringar",
+      "saving": "Sparar",
+      "setDefault": "Använd som min standard",
+      "unavailableDefault": "Din sparade standardvy är inte tillgänglig. Allmän visas.",
+      "unavailableView": "Den här vyn är inte tillgänglig. Välj uttryckligen ”Allmän” för att ändra omfattning.",
+      "visibility": "Synlighet",
+      "unavailable_scope": "Den här omfattningen är inte tillgänglig. Välj en annan vy eller ta bort det otillgängliga filtret.",
+      "invalid_url": "Länken innehåller ogiltiga filter. Rätta länken eller välj Allmän.",
+      "unavailable_view": "Den här vyn är inte tillgänglig. Välj uttryckligen ”Allmän” för att ändra omfattning.",
+      "columnOrder": "Kolumnordning",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "privateUnavailable": "Privata vyer är inte tillgängliga ännu.",
+      "privateSharing": "Välj Projekt för att dela vyn med projektet."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Tillbaka till dina projekt",
+      "description": "Projektet är öppet, men sidan som länken leder till ingår inte i det. Objektet kan ha tagits bort, eller så är adressen inaktuell.",
+      "footnote": "404 - Hittades inte",
+      "pageTitle": "Vi kunde inte hitta den sidan",
+      "title": "Sidan hittades inte"
+    },
+    "providerAccess": {
+      "connect": "Välj en datakälla för att använda de här fälten.",
+      "supported": "Leverantörer som stöds: {providers}.",
+      "unavailable": "Öppna Leverantörer för att kontrollera dina anslutningar och komma igång.",
+      "action": "Öppna Leverantörer",
+      "reconnect": "Anslut den valda datakällan igen för att använda de här fälten.",
+      "reconnectAction": "Anslut leverantör igen",
+      "emptyTitle": "Välj en datakälla",
+      "reconnectTitle": "Anslut den valda datakällan igen",
+      "emptyDescription": "Välj en datakälla som stöds under Leverantörer för att köra en sökning.",
+      "reconnectDescription": "Anslut den valda datakällan igen under Leverantörer innan du kör en ny sökning.",
+      "connectAction": "Välj en datakälla",
+      "askAdmin": "Be en projektadministratör välja en datakälla innan kontroller kan starta.",
+      "unavailableTitle": "Välj en datakälla"
+    },
+    "rankEvidence": {
+      "position": "Position {position, number}",
+      "partialNoMatch": "Ingen träff i ofullständiga resultat",
+      "noMatch": "Ingen träff",
+      "partialUnknownDepth": "Ofullständiga resultat; kontrollerat djup okänt",
+      "partialDepth": "Ofullständigt · till #{depth, number}",
+      "originalTime": "Ursprunglig kontroll: {date}",
+      "costUnknown": "Kostnaden förblir okänd",
+      "recovered": "Återställd"
+    },
+    "rankPreflight": {
+      "budget": "Budget",
+      "budgetBlocked": "Körningen är pausad eftersom budgeten har nåtts.",
+      "cancel": "Avbryt",
+      "configuredProvider": "{provider} är vald som primär leverantör.",
+      "couldNotLoad": "Kunde inte läsa in körningsuppskattningen. Försök igen.",
+      "couldNotRefresh": "Kunde inte uppdatera uppskattningen. Försök igen.",
+      "couldNotStart": "Kunde inte starta körningen. Försök igen.",
+      "depth": "Djup",
+      "depthAria": "Resultatdjup",
+      "devices": "{count, plural, one {# enhet} other {# enheter}}",
+      "duplicate": "Alla valda sökord kontrolleras av en annan körning just nu, så det finns inget att starta.",
+      "editBudget": "Redigera budget",
+      "noProvider": "Ingen leverantör",
+      "noProviderBlocked": "Välj en datakälla under Leverantörer innan du kör de här kontrollerna.",
+      "openIntegrations": "Öppna Leverantörer",
+      "openRun": "Öppna körning",
+      "pricePerTarget": "pris per mål",
+      "primaryProvider": "Primär leverantör",
+      "primaryProviderAria": "Primär leverantör",
+      "paymentUnavailable": "Betalningsuppgifter för den här leverantören är inte tillgängliga. Kontrollera betalningskällan under Användning.",
+      "previewChanged": "Körningsuppgifterna har ändrats. Uppdatera för att granska den aktuella uppskattningen.",
+      "runInProgress": "Körning pågår",
+      "runOptions": "Körningsalternativ",
+      "runScope": "Körningsomfattning",
+      "markets": "{count, plural, one {# marknad} other {# marknader}}",
+      "startRun": "Starta körning",
+      "sampleProject": "Exempelprojekt kör inte riktiga kontroller.",
+      "scopeDescription": "Ingenting skickas till leverantören förrän du startar.",
+      "scopeEquation": "{keywords, plural, one {# sökord} other {# sökord}} · {market} · {devices} = {targets, plural, one {# mål} other {# mål}}",
+      "scopeMany": "Kontrollera {count, plural, one {# valt sökord} other {# valda sökord}} i {market}",
+      "scopeOne": "Kontrollera {keyword} i {market}",
+      "scopeSubtitle": "Granska omfattningen innan du startar.",
+      "starting": "Startar...",
+      "topDepth": "Topp {depth, number}",
+      "alreadyScheduled": "Redan schemalagd",
+      "cancelRun": "Avbryt körning",
+      "cancellingRun": "Avbryter...",
+      "couldNotCancel": "Kunde inte avbryta den körningen. Försök igen.",
+      "overlapCancelHint": "Avbryt den körningen, eller behåll båda och betala dubbelt för de här positionerna.",
+      "overlapKeepHint": "Om du startar den här körningen betalar du dubbelt för de här positionerna.",
+      "overlapMessage": "{count, plural, one {# av de här sökorden ingår} other {# av de här sökorden ingår}} också i en körning som {status, select, planned {är planerad till {time}} running {pågår} cancelling {avbryts} blocked {är blockerad} other {står i kö}}.",
+      "overlapMore": "+{count, plural, one {# körning till} other {# körningar till}}",
+      "runMarket": "Kör kontroller för hela marknaden",
+      "scopeMarket": "Kontrollera alla sökord i {market}",
+      "marketDescription": "Omfattar alla spårade sökord och enheter på den här marknaden, oavsett tabellfilter eller sida. Ditt spårningsschema ändras inte.",
+      "runCounts": "{keywords, plural, one {# sökord} other {# sökord}} · {targets, plural, one {# kontroll} other {# kontroller}}",
+      "nothingToCheck": "Inga sökord är tillgängliga för kontroll i den här omfattningen.",
+      "startUnconfirmed": "Svaret på starten gick förlorat. Försök igen för att återuppta samma körning utan att starta den två gånger.",
+      "refreshEstimate": "Uppdatera uppskattningen",
+      "maximumCost": "Det här är det mesta körningen kan kosta. Ett sökord som rankade tidigare men saknas nu, eller vars läsning inte gav några resultat, läses en gång till; de flesta kontroller kostar hälften.",
+      "marketInactive": "Den här marknaden är inte längre aktiv. Återuppta den innan du startar en kontroll.",
+      "keywordsArchived": "De här sökorden har arkiverats. Uppdatera sidan för att välja en annan omfattning.",
+      "measurementPolicy": "Mätningspolicy",
+      "configureMeasurementPolicy": "Konfigurera policy",
+      "measurementPolicyUnconfigured": "Konfigurera mätningspolicyn innan du kör nya kontroller.",
+      "measurementPolicyUnsupported": "Mätningspolicyn matchar inte längre de aktuella adapterna. Granska och konfigurera den igen.",
+      "nextScheduledCheck": "Nästa schemalagda kontroll",
+      "futureScheduledCheck": "{count, plural, one {# av de här sökorden har} other {# av de här sökorden har}} en kontroll planerad till {time}. Du kan också kontrollera nu."
+    },
+    "realtime": {
+      "newResults": "Nya resultat",
+      "show": "Visa"
+    },
+    "reviewedDefaults": {
+      "title": "Granska framtida standardvärden",
+      "scope": "{place}, {language}, {device}; djup {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; jitter {jitter} min.",
+      "impact": "Inga befintliga mål riktas om och inga nya skapas. {count} mål som redan finns ärver projektets djup.",
+      "estimateUnknown": "Framtida återkommande användning för den här djupändringen är okänd. Granska varje betald körning separat.",
+      "estimateUnchanged": "Användningen för ärvt djup är oförändrad. Den här sparningen startar ingen mätning.",
+      "policyUnknown": "Mätningspolicyn är inte tillgänglig. Att spara framtida standardvärden konfigurerar inte policyn och aktiverar inte betald körning.",
+      "expiry": "Den här granskningen gäller till {time}.",
+      "consent": "Jag har granskat just de här framtida standardvärdena och eventuell okänd användning.",
+      "recover": "Resultatet av sparningen är inte bekräftat. Återuppta samma kommando innan du redigerar.",
+      "retry": "Återuppta samma sparning",
+      "review": "Granska ändringar",
+      "confirmSave": "Bekräfta den granskade sparningen",
+      "stopAtMatch": "Avsluta när målet hittas.",
+      "scanFullDepth": "Fortsätt genom hela det granskade djupet."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Körningen väntar på sin schemalagda tid."
+        },
+        "blocked": {
+          "description": "Ett problem, till exempel en förbrukad budget eller en saknad leverantör, stoppar körningen."
+        },
+        "queued": {
+          "description": "Körningen är godkänd och väntar på sin första kontroll."
+        },
+        "running": {
+          "description": "Körningen kontrollerar sina mål."
+        },
+        "cancelling": {
+          "description": "Körningen stoppas när de startade kontrollerna är klara."
+        },
+        "succeeded": {
+          "description": "Alla mål fick ett resultat."
+        },
+        "partial": {
+          "description": "Vissa mål fick ett resultat, andra inte."
+        },
+        "deferred": {
+          "description": "Körningen sköt upp sina mål och debiterade inget för dem."
+        },
+        "failed": {
+          "description": "Inget mål fick ett resultat eftersom kontrollerna misslyckades eller hoppades över."
+        },
+        "cancelled": {
+          "description": "Körningen stoppades på begäran och behåller de resultat den redan fick."
+        },
+        "not_confirmed": {
+          "description": "Körningen avslutades, men den har inget registrerat resultat."
+        },
+        "skipped": {
+          "description": "Inga aktiva sökord"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Köad",
+          "description": "Importen väntar på att starta."
+        },
+        "importing": {
+          "label": "Importerar",
+          "description": "Importen hämtar sökdata från Google."
+        },
+        "paused": {
+          "label": "Pausad",
+          "description": "En användare har pausat importen tills någon återupptar den."
+        },
+        "waiting_for_google": {
+          "label": "Väntar på Google",
+          "description": "Google begränsar förfrågningar, och importen återupptas av sig själv när det går."
+        },
+        "reconnect_required": {
+          "label": "Återanslutning krävs",
+          "description": "Importen kräver att du ansluter Search Console igen."
+        },
+        "waiting_for_data": {
+          "label": "Väntar på data",
+          "description": "Google saknar fortfarande slutgiltiga sökdata för den här egendomen."
+        },
+        "delayed": {
+          "label": "Fördröjd",
+          "description": "Importen kan inte fortsätta eftersom bakgrundsprocessen inte är tillgänglig."
+        },
+        "failed": {
+          "label": "Misslyckad",
+          "description": "Det senaste importförsöket misslyckades och behöver göras om."
+        },
+        "completed": {
+          "label": "Slutförd",
+          "description": "Importen är klar."
+        },
+        "status_unavailable": {
+          "label": "Status otillgänglig",
+          "description": "Appen kan inte läsa importens aktuella tillstånd just nu."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Anpassad · {expression}",
+      "daily": "Dagligen {time}",
+      "monthly": "Månadsvis · {day} {time}",
+      "noFixedTime": "Ingen fast tid",
+      "weekly": "Veckovis · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# sökord behöver schemaöversyn} other {# sökord behöver schemaöversyn}}",
+      "detail": "Automatiska kontroller är pausade för de här sökorden. Välj ett schema för dem under Scheman. Andra sökord fortsätter som konfigurerat.",
+      "review": "Visa berörda sökord",
+      "schedules": "Öppna Scheman",
+      "affected": "Berörda sökord",
+      "detailShort": "Automatiska kontroller är pausade tills du väljer ett schema.",
+      "reviewShort": "Visa sökord"
+    },
+    "setupVideo": {
+      "fallback": "Din webbläsare stöder inte video.",
+      "open": "Öppna videon"
+    },
+    "siteNotFound": {
+      "backToApp": "Tillbaka till appen",
+      "description": "Vi spårade varje URL vi kunde hitta, och den här rankades inte. Den kan ha flyttats, eller så har den aldrig funnits.",
+      "docsLink": "Fortfarande problem? Läs dokumentationen",
+      "goToHomepage": "Gå till startsidan",
+      "goToSignIn": "Gå till inloggningen",
+      "kicker": "404 - HITTADES INTE",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "prova någon av de här istället",
+      "title": "Den här sidan finns inte i indexet"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-repo",
+      "githubStars": "{count, plural, one {# stjärna} other {# stjärnor}} på GitHub",
+      "remove": "Ta bort {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Per",
+        "title": "Användning",
+        "customerCharges": "Kunddebiteringar",
+        "loading": "Läser in användningssammanfattning.",
+        "empty": "Ingen användning under perioden.",
+        "forbidden": "Du kan inte visa användning för den här omfattningen.",
+        "failed": "Användningssammanfattningen är inte tillgänglig just nu.",
+        "incomplete": "Sammanfattningen kunde inte täcka hela perioden. Begränsa perioden och försök igen.",
+        "unknownOperations": "Operationer med okända mätningar"
+      },
+      "cost": {
+        "asOf": "Per",
+        "title": "Leverantörskostnad",
+        "description": "Leverantörens debiteringar för spårad användning under den här perioden.",
+        "loading": "Laddar kostnadssammanfattning.",
+        "empty": "Inga spårade kostnader under denna period.",
+        "forbidden": "Du kan inte visa kostnader för den här omfattningen.",
+        "failed": "Kostnadssammanfattningen är inte tillgänglig just nu.",
+        "incomplete": "Hela perioden kunde inte sammanfattas. Kostnaden är inte tillgänglig.",
+        "byok": "Egen nyckel",
+        "platform": "Plattformsfinansierad",
+        "costOwner": "Kostnadsägare",
+        "funding": "Efter finansieringskälla"
+      },
+      "table": {
+        "title": "Användningsdetaljer",
+        "funding": "Finansieringskälla",
+        "byok": "Egen nyckel",
+        "platform": "Plattformsfinansierad",
+        "cost": "Kostnad",
+        "customerCharges": "Kunddebiteringar",
+        "cents": "cent",
+        "certainty": "Tillförlitlighet",
+        "unknownOperations": "Okända operationer",
+        "measured": "Uppmätt",
+        "estimated": "Uppskattad",
+        "unknown": "Okänd",
+        "unavailable": "Inte tillgänglig",
+        "loading": "Laddar användning.",
+        "empty": "Ingen användning under denna period.",
+        "forbidden": "Du kan inte visa användning för den här omfattningen.",
+        "failed": "Användningen är inte tillgänglig just nu.",
+        "next": "Nästa sida",
+        "first": "Första sidan"
+      },
+      "exceptions": {
+        "title": "Kräver åtgärd",
+        "next": "Nästa sida",
+        "first": "Första sidan",
+        "operation": "Operation",
+        "provider": "Leverantör",
+        "principal": "Aktör",
+        "kind": "Avvikelse",
+        "state": "Status",
+        "age": "Ålder",
+        "reservation_expired": "Reservationen har löpt ut",
+        "lease_expired": "Låset har löpt ut",
+        "pending": "Väntar på underlag",
+        "loading": "Läser in avvikelser.",
+        "empty": "Inga avvikelser under den här perioden.",
+        "forbidden": "Du har inte behörighet att se åtgärder inom den här omfattningen.",
+        "failed": "Avvikelserna är inte tillgängliga just nu."
+      },
+      "budget": {
+        "used": "Använd",
+        "reserved": "Reserverad",
+        "remaining": "Kvar",
+        "limit": "Gräns",
+        "hardLimit": "Hård gräns",
+        "alert": "Bevakning",
+        "resets": "Återställs",
+        "noReset": "Ingen återställning",
+        "unlimited": "Obegränsad",
+        "unavailable": "Inte tillgänglig",
+        "unknown": "Okänd",
+        "redacted": "Denna delade budget gäller, men dess siffror är dolda för dig.",
+        "block": "Stoppar vid gränsen",
+        "allow": "Tillåter överskridande",
+        "ok": "Inom budget",
+        "warning": "Varning",
+        "exceeded": "Över gränsen",
+        "loading": "Laddar budgetar.",
+        "empty": "Inga budgetar gäller.",
+        "forbidden": "Du kan inte visa dessa budgetar.",
+        "failed": "Budgetarna är inte tillgängliga just nu.",
+        "noLimit": "Ingen gräns",
+        "setLimit": "Ange gräns",
+        "perMonth": "/ månad",
+        "overBy": "Överskriden med {amount}",
+        "reservedHint": "Reserverat för pågående eller köade kontroller. Uppdateras automatiskt och kan inte redigeras.",
+        "reservedInfo": "Om reserverad användning"
+      },
+      "overview": {
+        "unknown": "Användning okänd",
+        "empty": "Inga anslutningar ännu.",
+        "ok": "Inom budget",
+        "warning": "Nära gränsen",
+        "exceeded": "Över gränsen",
+        "partial": "Mäter fortfarande",
+        "loading": "Laddar användning."
+      },
+      "measurement": {
+        "measured": "Uppmätt",
+        "estimated": "Uppskattad",
+        "unknown": "Okänd",
+        "unavailable": "Inte tillgänglig",
+        "cents": "cent"
+      },
+      "units": {
+        "cents": "cent",
+        "customer_cents": "Krediter",
+        "units": "Faktureringsenheter",
+        "searches": "Sökningar",
+        "apiUnits": "API-enheter",
+        "requests": "Anrop",
+        "budget_cents": "cent",
+        "paid_attempts": "Betalda försök"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {faktureringsenhet} other {faktureringsenheter}}",
+        "searches": "{count, plural, one {sökning} other {sökningar}}",
+        "apiUnits": "{count, plural, one {API-enhet} other {API-enheter}}"
+      },
+      "dimensions": {
+        "connection": "Anslutning",
+        "provider": "Leverantör",
+        "surface": "Yta",
+        "source": "Källa"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Bevarad anslutning",
+        "app": "App och scheman",
+        "programmatic": "API och agenter",
+        "any": "All trafik",
+        "rank_check": "Rankningskontroll",
+        "operation": "Annan operation",
+        "worker": "Schemalagd bakgrundsprocess",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Reserverad operation",
+        "dispatch_intended": "Förberedd för utskick",
+        "pending": "Väntar",
+        "settled": "Reglerad",
+        "released": "Frigjord"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Styrkan i din backlinkprofil på en logaritmisk skala från 0 till 100.",
+      "attribution": "Domain Rating från Ahrefs",
+      "chartLabel": "Domain Rating-historik för {domain}",
+      "daily": "En kontroll per dag",
+      "own": "Din Ahrefs-nyckel",
+      "hosted": "Hanterad anslutning",
+      "noSource": "Ingen Ahrefs-anslutning",
+      "connect": "Anslut Ahrefs",
+      "manageConnection": "Hantera anslutning",
+      "settings": "Spårningsinställningar",
+      "empty": "Din Domain Rating-historik börjar här",
+      "emptyHelp": "Anslut Ahrefs för att registrera din första mätning. Dagliga kontroller bygger din historik automatiskt.",
+      "waiting": "Väntar på den första dagliga kontrollen. Din anslutning är klar.",
+      "paused": "Spårning pausad",
+      "noDomain": "Lägg till en projektdomän för att börja spåra.",
+      "failure": "Den senaste kontrollen misslyckades. Din historik bevaras; nästa kontroll körs imorgon.",
+      "latest": "Senaste rating",
+      "change": "{value} under denna period",
+      "unchanged": "Ingen förändring under denna period",
+      "single": "Första observationen",
+      "noValue": "Ingen mätning ännu",
+      "range": "Historikintervall",
+      "days": "{count} d",
+      "trackingTitle": "Domain Rating-spårning",
+      "trackingHelp": "Registrera en Ahrefs Domain Rating-mätning för denna projektdomän varje dag (UTC). Om du stänger av detta behålls din historik.",
+      "enable": "Spåra Domain Rating dagligen",
+      "save": "Spara",
+      "saved": "Spårningsinställningarna har sparats.",
+      "saveError": "Kunde inte spara spårningsinställningarna. Försök igen.",
+      "lastSuccess": "Senaste lyckade kontroll: {date}",
+      "unknown": "Ingen kontroll har slutförts ännu",
+      "missing": "Ingen mätning",
+      "history": "Mätningshistorik",
+      "date": "Datum",
+      "rating": "Rating"
+    },
+    "chartMarkers": {
+      "note": "Anteckning",
+      "deploy": "Driftsättning",
+      "content": "Innehåll",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google-uppdatering",
+      "fromAnnotations": "Markörerna kommer från Anteckningar.",
+      "openAnnotations": "Öppna Anteckningar",
+      "hideMarkers": "Dölj markörer",
+      "showMarkers": "Visa markörer",
+      "legendAria": "Anteckningsmarkörer",
+      "markers": "Markörer",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# anteckning} other {# anteckningar}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# anteckning} other {# anteckningar}}",
+      "clusterMore": "+{count, number} fler",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# anteckning} other {# anteckningar}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Innehåll uppdaterat",
+      "deindexedTitle": "URL borttagen ur indexet",
+      "deployFallback": "Driftsättning",
+      "noteFallback": "Anteckning",
+      "sitemapTitle": "Sitemap: {added, plural, one {# tillagd} other {# tillagda}}, {removed, plural, one {# borttagen} other {# borttagna}}",
+      "primaryConversion": "Primär konverteringskälla ändrad från {from} till {to}",
+      "conversionSource": {
+        "none": "ingen",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Granska schemats kostnad",
+      "description": "Uppskattad leverantörskostnad för de kommande 30 dagarna.",
+      "before": "Före",
+      "after": "Efter",
+      "unknown": "Okänd",
+      "cancel": "Avbryt",
+      "confirm": "Bekräfta",
+      "changed": "Kostnaden har ändrats. Granska den uppdaterade uppskattningen innan du bekräftar.",
+      "emptyScheduleCreated": "Det tomma schemat har skapats. Om du avbryter förblir det tomt och dessa sökord behåller sina nuvarande scheman.",
+      "capacity": "Den här ändringen överstiger gränsen i din plan. Om du bekräftar kan ändringen inte sparas om inte din plan tillåter det.",
+      "capacityDetail": "{dimension}: prognos {projected}, gräns {limit}.",
+      "reasons": {
+        "cost_increase": "Den uppskattade återkommande kostnaden ökar.",
+        "manual_to_scheduled": "Manuella sökord får automatiska kontroller.",
+        "provider_route_change": "Leverantören som används för kontroller ändras.",
+        "price_unknown": "Vissa leverantörspriser är okända. Den slutliga kostnaden kan variera."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Schemalagda sökord",
+        "scheduleFrequencies": "Kontroller per vecka",
+        "promptSchedules": "Promptkontroller per vecka"
+      },
+      "previewFailed": "Kunde inte förhandsgranska denna ändring. Försök igen."
+    }
+  }
+}

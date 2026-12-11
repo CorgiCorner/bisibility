@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "สร้างโทเค็นย้ายข้อมูลแบบใช้ครั้งเดียว ซึ่งอนุญาตให้อินสแตนซ์ที่โฮสต์เองส่งข้อมูลเข้าสู่โปรเจกต์ที่โฮสต์ไว้นี้",
+      "cloudLayoutDescription": "Cloud: งานตั้งค่าและนำเข้าข้อมูลที่จำเป็นสำหรับโปรเจกต์ของคุณ",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "การนำเข้าอินสแตนซ์",
+      "instanceDescription": "สร้างโทเค็นย้ายข้อมูลแบบใช้ครั้งเดียว ซึ่งอนุญาตให้อินสแตนซ์ bisibility อื่นส่งข้อมูลเข้าสู่โปรเจกต์นี้",
+      "instanceTitle": "นำเข้าจากอินสแตนซ์อื่น"
+    },
+    "screen": {
+      "backToSetup": "กลับไปที่การตั้งค่า",
+      "cloudSubtitle": "สร้างโทเค็นแบบใช้ครั้งเดียวที่ให้อินสแตนซ์ที่โฮสต์เองส่งข้อมูลเข้าสู่โปรเจกต์นี้",
+      "cloudTitle": "นำเข้าจากที่โฮสต์เอง",
+      "instanceSubtitle": "สร้างโทเค็นแบบใช้ครั้งเดียวที่ให้อินสแตนซ์อื่นส่งข้อมูลเข้าสู่โปรเจกต์นี้",
+      "instanceTitle": "นำเข้าจากอินสแตนซ์อื่น",
+      "onboardSubtitle": "โปรเจกต์นี้จะกลายเป็นโปรเจกต์แบบโฮสต์ใหม่ของคุณ",
+      "onboardTitle": "นำเข้าข้อมูลที่โฮสต์เองของคุณ",
+      "settings": "การตั้งค่า"
+    },
+    "source": {
+      "instance": "อินสแตนซ์ต้นทาง",
+      "selfHost": "อินสแตนซ์ที่โฮสต์เอง"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "โปรเจกต์",
+      "setupProgress": "ขั้นตอนที่ {current, number} จาก {total, number}"
+    },
+    "token": {
+      "activeDescription": "ค่าของโทเค็นถูกซ่อนไว้ สร้างโทเค็นใหม่หากต้องการคัดลอก",
+      "activeTitle": "มีโทเค็นที่ใช้งานอยู่",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "อนุญาตให้ {source} หนึ่งรายการส่งข้อมูลที่ส่งออกเข้าสู่ <workspace>{project}</workspace>",
+      "copy": "คัดลอก {label}",
+      "createdBy": "สร้างโดย {email}",
+      "createdTitle": "สร้างโทเค็นแล้ว",
+      "create": "สร้างโทเค็นย้ายข้อมูล",
+      "creating": "กำลังสร้างโทเค็น",
+      "defaultSource": "อินสแตนซ์ที่โฮสต์เอง",
+      "destinationUrl": "URL ปลายทาง",
+      "error": {
+        "create": "สร้างโทเค็นไม่ได้",
+        "generic": "การดำเนินการกับโทเค็นย้ายข้อมูลล้มเหลว ลองอีกครั้ง",
+        "notActive": "โทเค็นย้ายข้อมูลนี้ไม่ได้ใช้งานแล้ว สร้างโทเค็นใหม่เพื่อดำเนินการต่อ",
+        "rateLimited": "คำขอโทเค็นย้ายข้อมูลมากเกินไป ลองอีกครั้งในอีกสักครู่",
+        "regenerate": "สร้างโทเค็นใหม่ไม่ได้",
+        "revoke": "เพิกถอนโทเค็นไม่ได้",
+        "tokenUsed": "โทเค็นย้ายข้อมูลนี้ถูกใช้ไปแล้ว สร้างโทเค็นใหม่เพื่อดำเนินการต่อ",
+        "writeLocked": "ใช้ตัวควบคุมโทเค็นย้ายข้อมูลไม่ได้ขณะที่โปรเจกต์นี้เป็นแบบอ่านอย่างเดียว กลับไปที่การตั้งค่าการย้ายข้อมูลเพื่อจบหรือยกเลิกการย้ายข้อมูลก่อน"
+      },
+      "expires": "หมดอายุ",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {หมดอายุแล้ว} other {หมดอายุใน # นาที}}",
+      "header": "โทเค็นย้ายข้อมูล",
+      "noneDescription": "สร้างโทเค็นเพื่อเริ่มการนำเข้า โทเค็นจะแสดงครั้งเดียว หมดอายุใน 60 นาที และถูกใช้หมดเมื่อนำเข้าสำเร็จ",
+      "noneTitle": "ไม่มีโทเค็นที่ใช้งานอยู่",
+      "noTokenIssued": "ไม่ได้ออกโทเค็น ไม่มีข้อมูลใดถูกเปิดเผย",
+      "readOnlyRole": "ตัวควบคุมการย้ายข้อมูลใช้ได้เฉพาะผู้ดูแลและเจ้าของโปรเจกต์",
+      "regenerating": "กำลังสร้างโทเค็นใหม่",
+      "remaining": "{count, plural, =0 {หมดอายุแล้ว} other {เหลืออีก # นาที}}",
+      "reusable": "ใช้ซ้ำได้",
+      "reusableDetails": "ใช้ซ้ำได้",
+      "revoke": "เพิกถอนโทเค็น",
+      "revoking": "กำลังเพิกถอน",
+      "roll": "สร้างโทเค็นใหม่",
+      "scope": "ขอบเขต {scope}",
+      "scopeFull": "ทั้งโปรเจกต์",
+      "scopeKeywords": "คีย์เวิร์ด",
+      "security": {
+        "cloud": "โทเค็นให้สิทธิ์นำเข้าเฉพาะโปรเจกต์นี้เท่านั้น ไม่รวมผู้ให้บริการหรือการเรียกเก็บเงินของคุณ โทเค็นหมดอายุอัตโนมัติและเพิกถอนได้ทุกเมื่อก่อนใช้งาน",
+        "instance": "โทเค็นให้สิทธิ์นำเข้าเฉพาะโปรเจกต์นี้เท่านั้น ไม่รวมข้อมูลรับรองการเข้าถึงของผู้ให้บริการ โทเค็นหมดอายุอัตโนมัติและเพิกถอนได้ทุกเมื่อก่อนใช้งาน"
+      },
+      "singleUse": "ใช้ครั้งเดียว",
+      "singleUseDetails": "ใช้ครั้งเดียว",
+      "scopeLabel": "ขอบเขต",
+      "targetProject": "โปรเจกต์ปลายทาง",
+      "tryAgain": "ลองอีกครั้ง",
+      "valueHidden": "คัดลอกโทเค็นนี้ตอนนี้ เพื่อความปลอดภัย จะแสดงอีกไม่ได้หลังรีเฟรชหรือออกจากหน้านี้"
+    },
+    "reachability": {
+      "copy": "คัดลอกคำสั่ง",
+      "destinationFollowUp": "ใช้ URL แบบ HTTPS ที่สร้างขึ้นเป็น URL ปลายทางบนต้นทาง และปล่อยให้คำสั่งทำงานต่อไปจนกว่าการถ่ายโอนจะเสร็จ <learnMore>ดูเพิ่มเติม</learnMore>",
+      "intro": "ที่อยู่นี้เข้าถึงได้เฉพาะบนเครื่องนี้ เผยแพร่ชั่วคราวด้วย Quick Tunnel",
+      "runningLocal": "รันบนเครื่องของคุณเองใช่ไหม",
+      "sourceFollowUp": "วาง URL แบบ HTTPS ที่สร้างขึ้นที่นี่ แล้วรันการตรวจสอบความเข้ากันได้อีกครั้ง <learnMore>ดูเพิ่มเติม</learnMore>",
+      "unreachable": "หากอินสแตนซ์นี้เข้าถึงปลายทางไม่ได้ ให้ใช้ Cloudflare Tunnel ชั่วคราว หรือนำเข้าแพ็กเกจ ZIP แทน"
+    },
+    "transfer": {
+      "completion": {
+        "empty": "ถ่ายโอนเสร็จสิ้น {visibility, select, none {} other {{visibility} }}เชื่อมต่อผู้ให้บริการอีกครั้งเพื่อกลับมาตรวจสอบต่อ",
+        "imported": "นำเข้า {items} แล้ว {visibility, select, none {} other {{visibility} }}เชื่อมต่อผู้ให้บริการอีกครั้งเพื่อกลับมาตรวจสอบต่อ",
+        "importedWithSkipped": "นำเข้า {items} แล้ว ข้ามไป {skipped} {visibility, select, none {} other {{visibility} }}เชื่อมต่อผู้ให้บริการอีกครั้งเพื่อกลับมาตรวจสอบต่อ",
+        "visibilityNote": "{count, plural, other {แถวประวัติที่ได้รับ # แถวไม่ทราบความลึก}} การตรวจสอบที่ไม่ทราบความลึกจะไม่อัปเดตการมองเห็น คีย์เวิร์ดที่ได้รับผลกระทบยังนับรวมในยอดความครอบคลุม"
+      },
+      "counts": {
+        "alertRules": "{count, plural, other {กฎการเตือน # รายการ}}",
+        "alertRulesSkipped": "{count, plural, other {กฎการเตือน # รายการ}}",
+        "competitors": "{count, plural, other {คู่แข่ง # ราย}}",
+        "competitorsSkipped": "{count, plural, other {คู่แข่ง # ราย}}",
+        "history": "{count, plural, other {แถวประวัติ # แถว}}",
+        "historySkipped": "{count, plural, other {แถวประวัติ # แถว}}",
+        "historyUnknownDepth": "{count, plural, other {แถวประวัติที่ได้รับซึ่งไม่ทราบความลึก # แถว}}",
+        "keywords": "{count, plural, other {# คีย์เวิร์ด}}",
+        "keywordsCreated": "{count, plural, other {คีย์เวิร์ดใหม่ # รายการ}}",
+        "keywordsSkipped": "{count, plural, other {# คีย์เวิร์ด}}",
+        "notificationPreferences": "{count, plural, other {การตั้งค่าการแจ้งเตือน # รายการ}}",
+        "notificationPreferencesSkipped": "{count, plural, other {การตั้งค่าการแจ้งเตือน # รายการ}}",
+        "savedViews": "{count, plural, other {มุมมองที่บันทึกไว้ # รายการ}}",
+        "savedViewsSkipped": "{count, plural, other {มุมมองที่บันทึกไว้ # รายการ}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, other {นำเข้ากฎการเตือน # รายการ}}",
+        "alertRulesSkipped": "{count, plural, other {ข้ามกฎการเตือน # รายการ}}",
+        "competitors": "{count, plural, other {นำเข้าคู่แข่ง # ราย}}",
+        "competitorsSkipped": "{count, plural, other {ข้ามคู่แข่ง # ราย}}",
+        "history": "{count, plural, other {นำเข้าแถวประวัติ # แถว}}",
+        "historySkipped": "{count, plural, other {ข้ามแถวประวัติ # แถว}}",
+        "historyUnknownDepth": "{count, plural, other {แถวประวัติที่ได้รับซึ่งไม่ทราบความลึก # แถว}}",
+        "keywords": "{count, plural, other {นำเข้า # คีย์เวิร์ด}}",
+        "keywordsCreated": "{count, plural, other {สร้างคีย์เวิร์ดใหม่ # รายการ}}",
+        "keywordsSkipped": "{count, plural, other {ข้าม # คีย์เวิร์ด}}",
+        "notificationPreferences": "{count, plural, other {นำเข้าการตั้งค่าการแจ้งเตือน # รายการ}}",
+        "notificationPreferencesSkipped": "{count, plural, other {ข้ามการตั้งค่าการแจ้งเตือน # รายการ}}",
+        "savedViews": "{count, plural, other {นำเข้ามุมมองที่บันทึกไว้ # รายการ}}",
+        "savedViewsSkipped": "{count, plural, other {ข้ามมุมมองที่บันทึกไว้ # รายการ}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "ดาวน์โหลดบันทึกข้อผิดพลาด",
+      "failed": {
+        "fallback": "นำเข้าไม่สำเร็จ สร้างโทเค็นใหม่แล้วส่งข้อมูลอีกครั้ง",
+        "followUp": "ข้อมูลที่นำเข้าไปแล้วจะยังอยู่ในโปรเจกต์นี้",
+        "stopped": "การถ่ายโอนหยุดที่ {progress, number}%",
+        "timedOut": "การนำเข้าหมดเวลา สร้างโทเค็นใหม่แล้วส่งข้อมูลอีกครั้ง"
+      },
+      "importingDescription": "กำลังถ่ายโอนคีย์เวิร์ด ประวัติอันดับ แท็ก และกฎการเตือนเข้าสู่โปรเจกต์นี้",
+      "importingPill": "กำลังถ่ายโอน",
+      "importingTitle": "กำลังถ่ายโอน",
+      "importJob": "งานนำเข้า",
+      "newToken": "โทเค็นใหม่",
+      "notesPill": "หมายเหตุ",
+      "notesTitle": "กู้คืนแล้วพร้อมหมายเหตุ",
+      "openProject": "เปิดโปรเจกต์",
+      "pending": "รอดำเนินการ",
+      "readyDescription": "แชร์โทเค็นแบบใช้ครั้งเดียวกับอินสแตนซ์ต้นทางเพื่อเริ่มการถ่ายโอน",
+      "readyPill": "พร้อม",
+      "readyTitle": "พร้อมรับข้อมูล",
+      "receivingDescription": "กำลังรับแพ็กเกจที่ส่งออกจาก{source}",
+      "receivingPill": "กำลังรับ",
+      "receivingTitle": "กำลังรับแพ็กเกจ",
+      "retryFromSource": "จากนั้นส่งข้อมูลอีกครั้งจากต้นทาง",
+      "successPill": "เสร็จสิ้น",
+      "successTitle": "ถ่ายโอนเสร็จสิ้น",
+      "failedPill": "ล้มเหลว",
+      "failedTitle": "ถ่ายโอนล้มเหลว"
+    }
+  }
+}

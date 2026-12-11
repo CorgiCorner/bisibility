@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverzije so za ta projekt določene enkrat. Vsak povezani analitični vir hrani svoje dnevne številke, primarni vir pa je privzeti pogled.",
+    "sources": {
+      "title": "Viri",
+      "description": "Izberite primarni vir za privzeti pogled. Ob spremembi se podatki vseh virov ohranijo, na grafikon pa se doda opomba.",
+      "connected": "Povezano",
+      "notConnected": "Ni povezano",
+      "connect": "Poveži",
+      "primary": "Primarni",
+      "primaryFor": "Primarni vir: {source}",
+      "last28": "{count} v zadnjih 28 dneh",
+      "lastDay": "Zadnji dan s podatki: {date}",
+      "noData": "Podatkov o konverzijah še ni",
+      "ga4Together": "GA4 poroča o vseh ključnih dogodkih skupaj.",
+      "plausibleOrganic": "Konverzije ciljev iz organskega iskanja, en dnevni seštevek na pristajalno stran.",
+      "syncNow": "Sinhronizirajte zdaj",
+      "syncing": "Sinhroniziranje…",
+      "syncError": "Vira ni bilo mogoče sinhronizirati.",
+      "syncActivation": "Za sinhronizacijo tega vira je potreben plačljivi paket. Aktivirajte plačljivi paket za sinhronizacijo. Že uvoženi podatki ostanejo na voljo.",
+      "confirmTitle": "Želite spremeniti primarni vir konverzij?",
+      "confirmBody": "Grafikoni bodo uporabljali {source} kot privzeti pogled. Obstoječi podatki se ohranijo, doda pa se opomba, da je morebiten skok pojasnjen.",
+      "confirmAction": "Spremenite primarni vir",
+      "cancel": "Prekliči",
+      "error": "Primarnega vira ni bilo mogoče shraniti."
+    },
+    "comparison": {
+      "title": "Vsi viri drug ob drugem",
+      "description": "Omogočene konverzije v zadnjih 28 dneh, po en stolpec na povezani vir.",
+      "goal": "Konverzija",
+      "primary": "Primarni",
+      "notReported": "Ni sporočeno",
+      "empty": "V zadnjih 28 dneh ni omogočenih konverzij.",
+      "tableLabel": "Konverzije po virih"
+    },
+    "goals": {
+      "title": "Konverzije",
+      "description": "Preimenujte konverzijo za ta projekt ali ustavite njeno štetje. Ime v orodju ostane takšno, kot ga sporoča vir.",
+      "emptyTitle": "Konverzij še ni",
+      "emptyDescription": "Ko povezani vir poroča o konverziji, se prikaže tukaj.",
+      "sourceName": "Ime v orodju",
+      "displayNameLabel": "Prikazno ime za {name}",
+      "enabled": "Omogočeno",
+      "countsRevenue": "Upošteva prihodke",
+      "last28": "Zadnjih 28 dni",
+      "error": "Konverzije ni bilo mogoče shraniti."
+    }
+  }
+}

@@ -32,6 +32,32 @@ describe("KeywordImportDropzone", () => {
     expect(input.value).toBe("");
   });
 
+  it("reads TXT and TSV keyword files and highlights drag-over", async () => {
+    const test = renderDropzone();
+    const label = test.container.querySelector("label") as HTMLLabelElement;
+    fireEvent.dragEnter(label);
+    expect(label).toHaveAttribute("data-dragging", "true");
+    fireEvent.dragLeave(label, { relatedTarget: document.body });
+    expect(label).not.toHaveAttribute("data-dragging");
+
+    const txtFile = new File(["alpha\nbeta"], "keywords.txt", { type: "text/plain" });
+    const txtBytes = new TextEncoder().encode("alpha\nbeta").buffer;
+    Object.defineProperty(txtFile, "arrayBuffer", { value: vi.fn(async () => txtBytes) });
+    const input = test.container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [txtFile] } });
+    await waitFor(() => expect(test.onCsvTextChange).toHaveBeenCalledWith("alpha\nbeta", txtFile));
+
+    const tsvFile = new File(["keyword\tcountry\nseo\tPL"], "keywords.tsv", {
+      type: "text/tab-separated-values",
+    });
+    const tsvBytes = new TextEncoder().encode("keyword\tcountry\nseo\tPL").buffer;
+    Object.defineProperty(tsvFile, "arrayBuffer", { value: vi.fn(async () => tsvBytes) });
+    fireEvent.change(input, { target: { files: [tsvFile] } });
+    await waitFor(() =>
+      expect(test.onCsvTextChange).toHaveBeenCalledWith("keyword\tcountry\nseo\tPL", tsvFile),
+    );
+  });
+
   it("rejects non-UTF8 CSV bytes without emitting replacement characters", async () => {
     const test = renderDropzone();
     const bytes = new Uint8Array([0x6b, 0x65, 0x79, 0x77, 0x6f, 0x72, 0x64, 0x0a, 0xff]).buffer;

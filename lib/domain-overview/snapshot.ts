@@ -6,6 +6,7 @@ export { snapshotMetrics } from "./metrics";
 import type { PaidCallPayment } from "@/lib/action-payment/paid-call";
 import { prisma } from "@/lib/db/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { recordOverviewMetricPoint } from "@/lib/project-overview-refresh/metric-points";
 import { ProviderLookupSignal } from "@/lib/provider-lookups/paid-call";
 import type { RequestCostLimit } from "@/lib/provider-usage/request-cost-limit";
 import type { ProviderRequestOrigin } from "@/lib/provider-usage/surface";
@@ -131,7 +132,7 @@ export async function persistDomainOverviewSnapshot(
   },
 ) {
   const cachedUntil = new Date(domainOverviewCachedUntil(input.fetchedAt));
-  return prisma.$transaction(async (tx) => {
+  const saved = await prisma.$transaction(async (tx) => {
     const where = snapshotWhere(input);
     const existing = await tx.domainOverviewSnapshot.findUnique({ where });
     if (!existing) {
@@ -174,6 +175,16 @@ export async function persistDomainOverviewSnapshot(
       where,
     });
   });
+  if (input.overview) {
+    await recordOverviewMetricPoint({
+      projectId: input.projectId,
+      source: "domain_overview",
+      capturedAt: input.fetchedAt,
+      organicTraffic: input.overview.etv,
+      organicKeywords: input.overview.count,
+    });
+  }
+  return saved;
 }
 
 export function persistDomainOverviewModules(
@@ -240,6 +251,15 @@ export async function resolveDomainOverviewSnapshot(
   const lookup = await withDomainOverviewCache({
     fresh: input.fresh,
     key: input.key,
+    persist: false,
+    read: async () => {
+      const existing = await findDomainOverviewSnapshot({
+        ...input,
+        now: new Date(),
+        provider: input.source.provider.id,
+      });
+      return existing ? { costCents: 0, data: domainOverviewSnapshotData(existing) } : null;
+    },
     load: async () => {
       input.beforeLoad?.();
       const result = await fetchDomainOverviewMetrics({

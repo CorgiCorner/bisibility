@@ -1,4 +1,5 @@
 "use client";
+
 import {
   buildOnboardingStepHref,
   type OnboardingFlowState,
@@ -18,9 +19,12 @@ import { StepConnectProvider } from "@/components/onboarding/steps/StepConnectPr
 import type { ConnectedProviderMap } from "@/components/onboarding/steps/StepConnectProvider.fields";
 import { StepCreateProject } from "@/components/onboarding/steps/StepCreateProject";
 import { StepFirstCheck } from "@/components/onboarding/steps/StepFirstCheck";
+import { StepVerifyDomain } from "@/components/onboarding/steps/StepVerifyDomain";
+import { Button } from "@/components/ui/Button";
 import type { FirstCheckCandidate } from "@/lib/actions/rank-check-preview-result";
 import type { GoogleOAuthSetup } from "@/lib/integrations/types";
 import type { RankedKeywordConnection } from "@/lib/ranked-keywords/service";
+import { useTranslations } from "next-intl";
 
 export type OnboardingWizardStepsProps = {
   actions: OnboardingWizardActions;
@@ -28,8 +32,10 @@ export type OnboardingWizardStepsProps = {
   currentStep: OnboardingStepNumber;
   connectedProviderId?: string | null;
   dataResidencyMessage: string;
+  domainVerified?: boolean;
   draft: OnboardingDraft;
   flowState: OnboardingFlowState;
+  freeOfferMode?: boolean;
   gscJustConnected: boolean;
   gscGoogleOAuth?: GoogleOAuthSetup | null;
   gscOAuthConfigured: boolean;
@@ -45,6 +51,9 @@ export type OnboardingWizardStepsProps = {
   project: OnboardingProject | null;
   projectedCostPerCheckCents: number | null;
   rankedKeywordConnections: RankedKeywordConnection[];
+  verifyStepActive?: boolean;
+  onBackToVerify?: () => void;
+  onSwitchToOwnKey?: () => void;
   onCreateProjectComplete: NonNullable<Parameters<typeof StepCreateProject>[0]["onComplete"]>;
   onKeywordsSavingChange?: (saving: boolean) => void;
   onKeywordsChange: NonNullable<Parameters<typeof StepAddKeywords>[0]["onKeywordsChange"]>;
@@ -65,8 +74,10 @@ export function OnboardingWizardSteps({
   currentStep,
   connectedProviderId,
   dataResidencyMessage,
+  domainVerified = false,
   draft,
   flowState,
+  freeOfferMode = false,
   gscJustConnected,
   gscGoogleOAuth,
   gscOAuthConfigured,
@@ -82,6 +93,9 @@ export function OnboardingWizardSteps({
   project,
   projectedCostPerCheckCents,
   rankedKeywordConnections,
+  verifyStepActive = false,
+  onBackToVerify,
+  onSwitchToOwnKey,
   onCreateProjectComplete,
   onKeywordsChange,
   onKeywordsSavingChange,
@@ -93,49 +107,76 @@ export function OnboardingWizardSteps({
   onFirstCheckBack,
   onTimezoneChange,
 }: Readonly<OnboardingWizardStepsProps>) {
+  const tVerify = useTranslations("onboarding.verifyDomain");
+  const renderGscOption = (verifyPresentation?: {
+    badge?: string;
+    description: string;
+    title: string;
+  }) => (
+    <StepConnectGscCard
+      completePropertySelection={actions.completeGooglePropertySelectionAction}
+      configured={gscOAuthConfigured}
+      connectedPropertyLabel={gscPropertyLabel}
+      googleOAuth={gscGoogleOAuth}
+      justConnected={gscJustConnected}
+      loadStoredProperties={actions.loadStoredGooglePropertiesAction}
+      projectId={project?.publicId ?? flowState.projectId}
+      returnPath={buildOnboardingStepHref(2, flowState)}
+      saveStoredProperty={actions.saveStoredGooglePropertyAction}
+      verifyPresentation={verifyPresentation}
+    />
+  );
+
   return (
     <>
       {currentStep === 1 ? (
-        <>
-          {/* Restore ownership matching with issue #863:
-          saveMatchingScopeAction={actions.saveMatchingScopeAction}
-          */}
-          <StepCreateProject
-            createProjectAction={actions.createProjectAction}
-            updateProjectAction={actions.updateProjectAction}
-            dataResidencyMessage={dataResidencyMessage}
-            defaultValues={draft.createProject}
-            deriveWebsiteAction={actions.deriveWebsiteAction}
-            flowState={flowState}
-            initialProject={project}
-            onComplete={onCreateProjectComplete}
-          />
-        </>
+        <StepCreateProject
+          createProjectAction={actions.createProjectAction}
+          updateProjectAction={actions.updateProjectAction}
+          dataResidencyMessage={dataResidencyMessage}
+          defaultValues={draft.createProject}
+          deriveWebsiteAction={actions.deriveWebsiteAction}
+          flowState={flowState}
+          initialProject={project}
+          onComplete={onCreateProjectComplete}
+          showFreeCheckHint={freeOfferMode}
+        />
       ) : null}
       {currentStep === 2 ? (
-        <StepConnectProvider
-          analyticsNotice={<StepConnectGscSetupNotice configured={gscOAuthConfigured} />}
-          analyticsOption={
-            <StepConnectGscCard
-              completePropertySelection={actions.completeGooglePropertySelectionAction}
-              configured={gscOAuthConfigured}
-              connectedPropertyLabel={gscPropertyLabel}
-              googleOAuth={gscGoogleOAuth}
-              justConnected={gscJustConnected}
-              loadStoredProperties={actions.loadStoredGooglePropertiesAction}
-              projectId={project?.publicId ?? flowState.projectId}
-              returnPath={buildOnboardingStepHref(2, flowState)}
-              saveStoredProperty={actions.saveStoredGooglePropertyAction}
+        verifyStepActive && onSwitchToOwnKey ? (
+          <StepVerifyDomain
+            analyticsNotice={<StepConnectGscSetupNotice configured={gscOAuthConfigured} />}
+            analyticsOption={renderGscOption({
+              badge: tVerify("gscBadge"),
+              description: tVerify("gscDescription"),
+              title: tVerify("gscCardTitle"),
+            })}
+            domainVerified={domainVerified}
+            onSwitchToOwnKey={onSwitchToOwnKey}
+          />
+        ) : (
+          <div className="grid gap-4">
+            {onBackToVerify ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-accent/30 bg-bg-subtle px-4 py-3 text-xs text-fg">
+                <span className="font-medium">{tVerify("backToVerifyPrompt")}</span>
+                <Button onClick={onBackToVerify} size="xs" type="button" variant="secondary">
+                  {tVerify("backToVerify")}
+                </Button>
+              </div>
+            ) : null}
+            <StepConnectProvider
+              analyticsNotice={<StepConnectGscSetupNotice configured={gscOAuthConfigured} />}
+              analyticsOption={renderGscOption()}
+              connectProviderAction={actions.connectProviderAction}
+              defaultValues={draft.connectProvider}
+              flowState={flowState}
+              initialConnections={initialSerpConnections}
+              onComplete={onProviderComplete}
+              onContinueDisabledChange={onProviderContinueDisabledChange}
+              testProviderConnectionAction={actions.testProviderConnectionAction}
             />
-          }
-          connectProviderAction={actions.connectProviderAction}
-          defaultValues={draft.connectProvider}
-          flowState={flowState}
-          initialConnections={initialSerpConnections}
-          onComplete={onProviderComplete}
-          onContinueDisabledChange={onProviderContinueDisabledChange}
-          testProviderConnectionAction={actions.testProviderConnectionAction}
-        />
+          </div>
+        )
       ) : null}
       {currentStep === 3 ? (
         <StepAddKeywords

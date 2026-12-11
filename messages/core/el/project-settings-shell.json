@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Αποθήκευση",
+      "saved": "Αποθηκεύτηκε"
+    },
+    "mobileSectionLabel": "Ενότητα ρυθμίσεων",
+    "navigationLabel": "Ενότητες ρυθμίσεων",
+    "search": {
+      "empty": "Δεν βρέθηκαν ρυθμίσεις. Δοκίμασε ζώνη ώρας, κλειδί API ή προϋπολογισμό.",
+      "label": "Αναζήτηση ρυθμίσεων",
+      "placeholder": "Αναζήτηση ρυθμίσεων...",
+      "results": "{count, plural, one {Βρέθηκε # ρύθμιση} other {Βρέθηκαν # ρυθμίσεις}}",
+      "resultsLabel": "Σχετικές ρυθμίσεις",
+      "sections": {
+        "providerConnections": "Πάροχοι / Συνδέσεις",
+        "providerUsage": "Πάροχοι / Χρήση"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "Κλειδιά API",
+          "keywords": "api κλειδί token πρόσβαση διαπιστευτήρια"
+        },
+        "applicationPlan": {
+          "label": "Πλάνο εφαρμογής",
+          "keywords": "χρέωση τιμή συνδρομή cloud self hosted"
+        },
+        "checkFrequency": {
+          "label": "Συχνότητα ελέγχου",
+          "keywords": "προγραμματισμός χειροκίνητα καθημερινά εβδομαδιαία μηνιαία cron αυτόματο"
+        },
+        "competitors": {
+          "label": "Ανταγωνιστές και εναλλακτικά ονόματα brand",
+          "keywords": "ανταγωνισμός αναφορές παραπομπές"
+        },
+        "defaultDevice": {
+          "label": "Προεπιλεγμένη συσκευή",
+          "keywords": "mobile desktop"
+        },
+        "defaultLocation": {
+          "label": "Προεπιλεγμένη τοποθεσία",
+          "keywords": "χώρα πόλη αγορά περιοχή γλώσσα"
+        },
+        "defaultSerpDepth": {
+          "label": "Προεπιλεγμένο βάθος SERP",
+          "keywords": "top 10 20 50 100 έλεγχος θέσεων αποτελέσματα"
+        },
+        "deployWebhooks": {
+          "label": "Deploy webhooks",
+          "keywords": "endpoint secret deploy hook"
+        },
+        "domainMatching": {
+          "label": "Αντιστοίχιση domain",
+          "keywords": "subdomain ακριβές root url εύρος"
+        },
+        "experimentalFeatures": {
+          "label": "Πειραματικές λειτουργίες",
+          "keywords": "ενότητες προεπισκόπηση beta alpha λειτουργίες"
+        },
+        "members": {
+          "label": "Μέλη και προσκλήσεις",
+          "keywords": "χρήστες πρόσκληση ρόλος πρόσβαση δικαιώματα"
+        },
+        "notificationChannels": {
+          "label": "Κανάλια ειδοποιήσεων",
+          "keywords": "email slack webhook προειδοποιήσεις σύνοψη"
+        },
+        "projectManagement": {
+          "label": "Διαχείριση έργου",
+          "keywords": "backup εξαγωγή μετάναστευση self host διαγραφή έργο ιστορικό"
+        },
+        "projectName": {
+          "label": "Όνομα έργου",
+          "keywords": "μετονομασία έργο χώρος εργασίας"
+        },
+        "providerBudgets": {
+          "label": "Προϋπολογισμοί και χρήση παρόχων",
+          "keywords": "κατανομή δαπάνες κόστος υπόλοιπο πιστώσεις αναζητήσεις όριο"
+        },
+        "providerConnections": {
+          "label": "Συνδέσεις παρόχων",
+          "keywords": "σύνδεση αποσύνδεση διαπιστευτήρια dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Ζώνη ώρας προγραμματισμού",
+          "keywords": "ζώνη ώρας ρολόι utc"
+        },
+        "searchDataSync": {
+          "label": "Συγχρονισμός δεδομένων αναζήτησης",
+          "keywords": "gsc διατήρηση μήνες εισαγωγή παύση ρυθμός"
+        },
+        "stopOnMatch": {
+          "label": "Διακοπή ελέγχων στην πρώτη αντιστοίχιση",
+          "keywords": "domain πρώτο αποτέλεσμα βάθος κόστος"
+        },
+        "tagsAndSegments": {
+          "label": "Ετικέτες",
+          "keywords": "οργάνωση σελίδες λέξεις-κλειδιά ετικέτες κανόνες συγχώνευση τμήματα"
+        },
+        "conversions": {
+          "label": "Μετατροπές",
+          "keywords": "μετατροπή στόχος κύρια πηγή βασικά συμβάντα έσοδα"
+        },
+        "urlInspectionLimit": {
+          "label": "Όριο επιθεώρησης URL",
+          "keywords": "καθημερινό όριο ευρετηρίαση google search console"
+        },
+        "websiteDomain": {
+          "label": "Domain ιστότοπου",
+          "keywords": "ιστότοπος url αλλαγή domain"
+        },
+        "projectContext": {
+          "label": "Πλαίσιο έργου",
+          "keywords": "επιχείρηση κοινό προϊόντα στόχοι agents πλαίσιο"
+        },
+        "businessLocations": {
+          "label": "Τοποθεσίες επιχείρησης",
+          "keywords": "επιχείρηση υποκατάστημα τοποθεσία cid place id τοπικό θέμα"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Για προχωρημένους",
+      "billing": "Χρέωση",
+      "usage": "Χρήση",
+      "competitors": "Ανταγωνιστές",
+      "dataSources": "Πηγές δεδομένων",
+      "conversions": "Μετατροπές",
+      "developers": "Προγραμματιστές",
+      "experimental": "Πειραματικά",
+      "general": "Γενικά",
+      "tags": "Ετικέτες",
+      "notifications": "Ειδοποιήσεις",
+      "team": "Ομάδα",
+      "tracking": "Παρακολούθηση",
+      "context": "Πλαίσιο έργου",
+      "businessLocations": "Τοποθεσίες επιχείρησης"
+    },
+    "groups": {
+      "project": "Έργο",
+      "measurement": "Μετρήσεις",
+      "team": "Ομάδα και χρέωση",
+      "administration": "Διαχείριση"
+    }
+  }
+}

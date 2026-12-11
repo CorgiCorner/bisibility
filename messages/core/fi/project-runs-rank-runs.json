@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Kaikki ajot",
+      "alphabeticalByKeyword": "Aakkosjärjestyksessä avainsanan mukaan.",
+      "alphabetical": "Aakkosjärjestys",
+      "allTargets": "Kaikki",
+      "api": "API",
+      "archived": "Arkistoitu",
+      "cancel": "Peruuta",
+      "cancelling": "Peruutetaan",
+      "cancelRun": "Peruuta ajo",
+      "copyParentRunId": "Kopioi lähdeajon ID",
+      "copyRunId": "Kopioi ajon ID {id}",
+      "cost": "Kustannus",
+      "duration": "Kesto",
+      "emptyDescription": "Ajot näkyvät tässä, kun ajo käynnistyy - manuaalisesti, ajastuksesta tai API:n kautta.",
+      "emptyTitle": "Ei vielä ajoja",
+      "firstCheck": "Ensimmäinen tarkistus {relative}",
+      "firstCheckIn": "Ensimmäinen tarkistus",
+      "filterTargets": "Suodata kohteita",
+      "from": "ajosta",
+      "history": "Historia",
+      "inProgress": "Käynnissä",
+      "keepRun": "Säilytä ajo",
+      "keyword": "Avainsana",
+      "launchedBy": "Käynnistäjä",
+      "loadMore": "Lataa lisää",
+      "loadTwentyMore": "Lataa 20 lisää",
+      "loadingTargets": "Lisää kohteita ei voitu ladata. Yritä uudelleen.",
+      "manualRun": "Manuaalinen ajo",
+      "manageSchedules": "Hallitse ajastuksia",
+      "newRunsWhileReading": "{count, plural, one {# ajo käynnistyi tätä lukiessasi} other {# ajoa käynnistyi tätä lukiessasi}}",
+      "newestFirst": "Uusimmat ensin",
+      "newestFirstActive": "Uusimmat ensin, kun tämä ajo on käynnissä.",
+      "nextCheck": "Seuraava tarkistus {relative}",
+      "nextSevenDays": "Seuraavat 7 päivää · lähimmät ensin",
+      "noScheduledRuns": "Seuraavan 7 päivän aikana ei ole tulossa ajastettuja ajoja.",
+      "notStarted": "Ei aloitettu",
+      "nothingBilled": "ei veloitusta",
+      "nothingSent": "Mitään ei lähetetty.",
+      "planned": "Suunniteltu",
+      "plannedRun": "Suunniteltu ajo",
+      "plannedRunCount": "{count, plural, one {# suunniteltu ajo} other {# suunniteltua ajoa}}",
+      "progress": "Edistyminen",
+      "progressAria": "Ajon edistyminen: {progress}",
+      "provider": "Palveluntarjoaja",
+      "aTeamMember": "tiimin jäsen",
+      "durationMinutes": "{count, plural, one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# avainsana} other {# avainsanaa}} · {targets, plural, one {# kohde} other {# kohdetta}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# avainsana} other {# avainsanaa}} / {targets, plural, one {# kohde} other {# kohdetta}}",
+      "relative": {
+        "days": "{count, number} pv päästä",
+        "dueNow": "vuorossa nyt",
+        "hours": "{count, number} h päästä",
+        "minutes": "{count, number} min päästä",
+        "notScheduled": "Ei ajastettu",
+        "shortDays": "{count, number} pv päästä",
+        "shortHours": "{count, number} h päästä",
+        "shortMinutes": "{count, number} min päästä"
+      },
+      "selectionKinds": {
+        "all": "Kaikki seuratut avainsanat",
+        "filter": "Suodatetut avainsanat",
+        "legacy_schedule": "Ajastetut avainsanat",
+        "rerun": "Uudelleenajon valinta",
+        "retry_failed": "Epäonnistuneet kohteet",
+        "scheduled_due": "Vuorossa olevat ajastuksen avainsanat",
+        "selected": "Valitut avainsanat",
+        "single": "Yksi avainsana"
+      },
+      "remaining": "Jäljellä",
+      "retry": "Yritä uudelleen",
+      "retryDeferred": "Aja {count, number} {count, plural, one {lykätty kohde} other {lykättyä kohdetta}} uudelleen",
+      "retryFailed": "Aja {count, number} {count, plural, one {epäonnistunut kohde} other {epäonnistunutta kohdetta}} uudelleen",
+      "retryRun": "Suorita ajo uudelleen",
+      "retryNow": "Yritä nyt uudelleen",
+      "run": "Ajo",
+      "runCount": "{count, plural, one {# ajo} other {# ajoa}}",
+      "runCounters": "Ajon laskurit",
+      "runInProgress": "Ajo käynnissä",
+      "runNotices": "Ajon huomautukset",
+      "runOptions": "Ajon valinnat",
+      "runScope": "Ajon laajuus",
+      "runTargetFilters": "Suodata kohteita",
+      "runTargets": "Kohteet tässä ajossa",
+      "runs": "Ajot",
+      "runsCouldNotLoad": "Ajoja ei voitu ladata. Yritä uudelleen.",
+      "runsRefreshFailed": "Valmiita ajoja ei voitu päivittää. Yritä uudelleen.",
+      "scheduled": "Ajastettu",
+      "scheduleActor": "Ajastus",
+      "scheduledRun": "Ajastettu ajo",
+      "selection": "Valinta",
+      "show": "Näytä",
+      "showingMore": "Näytetään {count, number} - lisää saatavilla",
+      "skipOnce": "Ohita kerran",
+      "skipped": "Ohitettu",
+      "startRun": "Aja nyt",
+      "started": "Aloitettu",
+      "status": "Tila",
+      "target": "{count, plural, one {# kohde} other {# kohdetta}}",
+      "targets": "{count, plural, one {# kohde} other {# kohdetta}}",
+      "targetsInRun": "Kohteet tässä ajossa",
+      "unavailable": "-",
+      "unknownDate": "tuntematon päivämäärä",
+      "updateFailed": "Ajoa ei voitu päivittää. Yritä uudelleen.",
+      "you": "Sinä",
+      "actions": {
+        "editBudget": "Muokkaa budjettia",
+        "connectionSettings": "Yhteysasetukset",
+        "workerStatus": "Taustaprosessin tila",
+        "reviewUsage": "Tarkista käyttö"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Palveluntarjoajan kustannus tässä kuussa (UTC): {spent}. Projektin kuukausibudjetin raja: {cap}. } other {}}Tarkista käyttö, nykyiset rajat ja selvittämättömät kirjaukset.",
+        "budgetReached": "Budjetti täyttynyt",
+        "guidance": "Estetyn ajon ohje",
+        "keywordArchived": "Avainsana arkistoitu",
+        "keywordArchivedDescription": "Tämä avainsana arkistoitiin ennen tarkistuksen alkua, joten se pysäytettiin ennen kuluja.",
+        "locationLanguageUnavailable": "Luettelon ulkopuolinen kieli ja sijainti",
+        "marketInactive": "Markkina ei ole aktiivinen",
+        "marketInactiveDescription": "Tämän avainsanan markkina on tauolla, joten tarkistus pysäytettiin ennen kuluja.",
+        "noProvider": "Ei toimivaa palveluntarjoajaa",
+        "noProviderDescription": "Tarkista valittu tietolähde Palveluntarjoajat-osiossa, jotta voit käynnistää tämän ajon.",
+        "providerUnavailable": "Palveluntarjoaja ei ole käytettävissä",
+        "providerUnavailableDescription": "Palveluntarjoajaan ei saada yhteyttä juuri nyt. Ajo käynnistyy itsestään, kun yhteys palautuu.",
+        "targetPaused": "Tauotettu kohde - jatkuu, kun poistat tauon",
+        "waiting": "Odottaa käynnistystä",
+        "waitingDescription": "Tarkista, mikä estää tämän ajon käynnistymisen.",
+        "workerCloudDescription": "Taustaprosessiin ei saada yhteyttä juuri nyt. Ajo käynnistyy itsestään, kun yhteys palautuu.",
+        "workerSelfHostDescription": "Taustaprosessi ei ole käynnissä. Käynnistä se uudelleen, niin ajo käynnistyy itsestään.",
+        "workerWaiting": "Odottaa taustaprosessia",
+        "reviewUsage": "Tarkista budjetti ja käyttö",
+        "reviewUsageDescription": "Tämä ajo on estetty. Tarkista käyttö ja selvittämättömät kirjaukset ennen uutta yritystä. Kuukausittainen nollaus ei välttämättä ratkaise ongelmaa.",
+        "usageUnconfirmed": "Käyttö vaatii vahvistuksen",
+        "usageUnconfirmedDescription": "Aiempaa käyttöä ei ole vahvistettu. Tarkista käyttö ennen uutta yritystä.",
+        "planRequired": "Estetty: paketti vaaditaan",
+        "verifyProvider": "Estetty: vahvista palveluntarjoaja",
+        "reason": "Estetty: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Peruutus koskee vain tätä ajoa. Se ei muuta ajastusta eikä poista valmiita tuloksia.",
+        "completedKept": "Valmiit kohteet ja niiden tulokset säilytetään.",
+        "outcome": "Peruutuksen lopputulos",
+        "providerFinishes": "Palveluntarjoajalle jo lähetetyt kohteet ajetaan loppuun ja veloitetaan.",
+        "stateLine": "{count, plural, one {# kohde voi yhä olla palveluntarjoajalla.} other {# kohdetta voi yhä olla palveluntarjoajalla.}}",
+        "title": "Peruutetaanko tämä ajo?",
+        "unsentStop": "Lähettämättömät kohteet pysähtyvät heti."
+      },
+      "counters": {
+        "cancelledNote": "pysäytetty ennen lähetystä",
+        "completedNote": "tarkistukset tehty",
+        "deferredNote": "uusi yritys seuraavassa ajossa",
+        "failedNote": "sijoitusta ei kirjattu",
+        "notTerminal": "odottaa tai käynnissä",
+        "skippedBeforeStart": "{count, plural, one {# ohitettiin ennen aloitusta} other {# ohitettiin ennen aloitusta}}",
+        "showReviewTargets": "{count, plural, one {Näytä # tarkistettava kohde} other {Näytä # tarkistettavaa kohdetta}}",
+        "unconfirmedTargets": "{count, plural, one {# vahvistamaton kohde} other {# vahvistamatonta kohdetta}}",
+        "checkedRanked": "{checked, number} tarkistettu, {ranked, number} sijoittunut"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Budjetti täyttyi ennen tämän tarkistuksen hinnoittelua.",
+          "label": "Budjetti täyttynyt"
+        },
+        "budget_missing": {
+          "detail": "Tälle projektille ei ole määritetty kuukausibudjettia.",
+          "label": "Budjetti puuttuu"
+        },
+        "credentials_unavailable": {
+          "detail": "Tämän tarkistuksen palveluntarjoajan tunnukset eivät ole käytettävissä.",
+          "label": "Tunnukset eivät ole käytettävissä"
+        },
+        "credits_exhausted": {
+          "detail": "Maksusaldo loppui ennen tämän tarkistuksen käynnistymistä.",
+          "label": "Krediitit loppu"
+        },
+        "dispatcher_disabled": {
+          "detail": "Sijoitustarkistusten tehtävänjakaja on pois päältä tässä asennuksessa.",
+          "label": "Tehtävänjakaja pois päältä"
+        },
+        "keyword_archived": {
+          "detail": "Avainsana arkistoitiin ennen kuin tämä tarkistus ehti käynnistyä.",
+          "label": "Avainsana arkistoitu"
+        },
+        "market_inactive": {
+          "detail": "Tämän avainsanan markkina ei ole enää aktiivinen.",
+          "label": "Markkina ei ole aktiivinen"
+        },
+        "migration_hold": {
+          "detail": "Tarkistukset ovat tauolla tämän projektin migraation ajan.",
+          "label": "Migraatiotauko"
+        },
+        "no_provider": {
+          "detail": "Tälle tarkistukselle ei ollut palveluntarjoajaa.",
+          "label": "Ei palveluntarjoajaa"
+        },
+        "openIntegrations": "Avaa palveluntarjoajat",
+        "primary_provider_not_dataforseo": {
+          "detail": "Ajastetut jonotarkistukset ajetaan vain, kun DataForSEO on ensisijainen palveluntarjoaja.",
+          "label": "Jonotetut tarkistukset tarvitsevat DataForSEO:n"
+        },
+        "project_ineligible": {
+          "detail": "Tässä projektissa ei voi käyttää ajastettuja sijoitustarkistuksia.",
+          "label": "Projekti ei voi ajaa tarkistuksia"
+        },
+        "provider_account_blocked": {
+          "detail": "Tätä tarkistusta ei lähetetty, koska palveluntarjoajan tili vaatii huomiota.",
+          "label": "Palveluntarjoajan tili vaatii huomiota"
+        },
+        "project_read_only": {
+          "detail": "Tämä projekti on vain luku -tilassa, joten tarkistus lykättiin.",
+          "label": "Projekti on vain luku -tilassa"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Ajastetut DataForSEO-tarkistukset on poistettu käytöstä tässä asennuksessa.",
+          "label": "Ajastetut tarkistukset pois päältä"
+        },
+        "queued_submission_disabled": {
+          "detail": "Jonotettujen sijoitustarkistusten lähetys on pois päältä nykyisessä ajastintilassa.",
+          "label": "Lähetys pois päältä"
+        },
+        "quote_unavailable": {
+          "detail": "Palveluntarjoajan hintaa ei saatu. Tämä kohde ajetaan uudelleen seuraavassa ajossa.",
+          "label": "Hinta ei ole saatavilla"
+        },
+        "rate_limited": {
+          "detail": "Palveluntarjoajan pyyntörajoitus lykkäsi tämän tarkistuksen seuraavaan ajoon.",
+          "label": "Pyyntörajoitus"
+        },
+        "reviewBudget": "Tarkista budjetti",
+        "schedule_ineligible": {
+          "detail": "Tämän avainsanan ajastus ei enää salli automaattista tarkistusta.",
+          "label": "Ajastus ei ole automaattinen"
+        },
+        "unknown": {
+          "detail": "Tämä tarkistus lykättiin, ja se ajetaan uudelleen seuraavassa ajossa.",
+          "label": "Lykätty"
+        },
+        "usage_unconfirmed": {
+          "detail": "Palveluntarjoajan käyttöä ei ole täysin vahvistettu, joten tämä tarkistus lykättiin.",
+          "label": "Käyttöä ei vahvistettu"
+        }
+      },
+      "facts": {
+        "actual": "toteutunut",
+        "blockedSince": "Estetty alkaen",
+        "chosenAtLaunch": "valittu käynnistyksessä",
+        "cost": "Kustannus",
+        "deferredBeforeProvider": "lykätty ennen palveluntarjoajan valintaa",
+        "elapsed": "Kulunut",
+        "estimated": "Kustannusarvio",
+        "estimate": "arvio",
+        "estimateWithCost": "arvio {cost}",
+        "finished": "Valmistui {time}",
+        "firstCheck": "Ensimmäinen tarkistus",
+        "noRateYet": "ei vielä hintaa",
+        "notChosen": "ei valittu",
+        "notChosenYet": "ei vielä valittu",
+        "notFinished": "Ei valmistunut",
+        "nothingBilled": "ei veloitusta",
+        "scheduledOccurrence": "ajastettu suorituskerta",
+        "selection": "Valinta",
+        "setWhenPlanned": "asetettu suunniteltaessa",
+        "spreadAcrossDay": "jaettu päivän ajalle",
+        "spreadAcrossInterval": "jaettu jakson ajalle",
+        "spent": "Käytetty tähän asti",
+        "started": "Aloitettu {time}",
+        "startsAtScheduledTime": "alkaa ajastettuna aikana",
+        "startsIn": "Alkaa",
+        "startsWithinMinutes": "alkaa {count, number} min kuluessa ajastetusta ajasta",
+        "waitingToStart": "Odottaa käynnistystä",
+        "waitingForWorker": "Odottaa taustaprosessia",
+        "executedBy": "Toteuttanut palveluntarjoaja"
+      },
+      "filters": {
+        "all": "Kaikki",
+        "targets": "{count, plural, one {# kohde} other {# kohdetta}}"
+      },
+      "notices": {
+        "budgetReached": "Kohteet ovat tauolla, koska budjetti täyttyi.",
+        "checksRunning": "Sijoitustarkistukset ovat käynnissä.",
+        "dismiss": "Sulje",
+        "dismissAria": "Sulje tämä huomautus",
+        "editBudget": "Muokkaa budjettia",
+        "failedTargets": "{count, plural, one {# kohde epäonnistui viimeisen 24 tunnin aikana.} other {# kohdetta epäonnistui viimeisen 24 tunnin aikana.}}",
+        "keywordDetail": "Sijoitustiedot näkyvät, kun käynnissä olevat kohteet valmistuvat.",
+        "resume": "Muokkaa budjettia, jotta tarkistukset jatkuvat.",
+        "retry": "Yritä uudelleen",
+        "retryAria": "Aja epäonnistuneet kohteet uudelleen",
+        "viewRuns": "Näytä ajot"
+      },
+      "plannedSection": {
+        "budgetReached": "Kohteet ovat tauolla, koska budjetti täyttyi.",
+        "editBudget": "Muokkaa budjettia",
+        "runNow": "Aja nyt",
+        "running": "Käynnissä",
+        "scheduled": "Ajastettu"
+      },
+      "summary": {
+        "matched": "{started, number} / {total, number} valitusta kohteesta käynnistyi",
+        "processed": "{processed, number} / {total, number} kohteesta käsitelty",
+        "selected": "{count, plural, one {# kohde valittu} other {# kohdetta valittu}}",
+        "skippedBy": "Ohittanut: {name} · {date}",
+        "skippedExplanation": "Ohitetut kohteet eivät päädy palveluntarjoajalle, eikä niistä tule kuluja.",
+        "resultNotConfirmed": "Tulosta ei vahvistettu",
+        "viewCheckLog": "Näytä tarkistusloki",
+        "unconfirmedPosition": "Kyseisille tarkistuksille ei tallennettu vahvistettua sijoitusta. Uuden sijoituksen selvittäminen vaatisi erillisen tarkistuksen.",
+        "unconfirmedResults": "{count, plural, one {Palveluntarjoajan tulosta yhden tarkistuksen osalta ei voitu vahvistaa. Tarkistusta ei ajettu uudelleen päällekkäisen käytön välttämiseksi.} other {Palveluntarjoajan tuloksia usean tarkistuksen osalta ei voitu vahvistaa. Niitä ei ajettu uudelleen päällekkäisen käytön välttämiseksi.}}"
+      },
+      "table": {
+        "actual": "toteutunut",
+        "archived": "Arkistoitu",
+        "cost": "Kustannus",
+        "device": "Laite",
+        "keyword": "Avainsana",
+        "market": "Markkina",
+        "next": "Seuraava",
+        "perRun": "ajoa kohden",
+        "position": "Sijoitus",
+        "progress": "Edistyminen",
+        "progressValue": "Käsitellyt kohteet: {processed, number} / {total, number}",
+        "run": "Ajo",
+        "scheduledBy": "Ohittanut: {name} · ei lähetetty",
+        "selection": "Valinta",
+        "started": "Aloitettu",
+        "status": "Tila"
+      },
+      "targetPresentation": {
+        "note": "Huomautus",
+        "providerAuth": "Palveluntarjoajan tunnukset on yhdistettävä uudelleen.",
+        "providerBilling": "Palveluntarjoajan tilillä on oltava saldoa, ennen kuin tämä tarkistus voidaan ajaa.",
+        "providerRateLimited": "Palveluntarjoajalla on tilapäinen pyyntörajoitus.",
+        "providerRestricted": "Palveluntarjoaja on rajoittanut tätä tiliä.",
+        "providerTransient": "Palveluntarjoaja on tilapäisesti poissa käytöstä.",
+        "providerUnknown": "Palveluntarjoaja ei voinut suorittaa tätä tarkistusta.",
+        "skippedBeforeStart": "Ohitettu ennen aloitusta",
+        "sendUnconfirmed": "Ei uutta yritystä päällekkäisen käytön välttämiseksi.",
+        "stoppedAfterStart": "Pysäytetty käynnistyksen jälkeen",
+        "providerCapacityUnavailable": "Tarkistukset ovat tilapäisesti poissa käytöstä tällä palveluntarjoajalla. Veloitusta ei tehty. Yritä myöhemmin uudelleen tai yhdistä omat palveluntarjoajan avaimet.",
+        "costNotRecorded": "Kustannusta ei kirjattu",
+        "scheduleChanged": "Ajastus muuttui. Peruttiin ennen alkua.",
+        "organicDepthNotCovered": "Palautetut orgaaniset tulokset eivät kattaneet pyydettyä syvyyttä, joten sijoitusta tai sen puuttumista ei voitu todeta.",
+        "waiting": "Odottaa",
+        "notInTop": "Ei {depth, number} parhaan joukossa",
+        "fallback": "{failed} epäonnistui ({detail}), valmistui palvelulla {completed}",
+        "coverageUnknown": "Kattavuus tuntematon"
+      },
+      "operations": "Operaatiot",
+      "usageNotRecorded": "Ei kirjattu",
+      "estimatedOperations": "arvio {count}",
+      "needsReview": "Vaatii tarkistusta",
+      "retryReview": {
+        "title": "Tarkista lykätyt tarkistukset",
+        "cancel": "Peruuta",
+        "confirm": "Aja nämä tarkistukset uudelleen",
+        "warning": "Jokainen uudelleenajo on uusi maksullinen yritys ja riippuu palveluntarjoajan tilin nykyisestä tilasta. Estetty yhteys voi aiheuttaa uuden lykkäyksen.",
+        "targets": "{count, plural, one {# uudelleenajettava tarkistus} other {# uudelleenajettavaa tarkistusta}}",
+        "loadFailed": "Tarkistuksia ei voitu ladata. Sulje tämä ikkuna ja yritä uudelleen.",
+        "desktop": "Tietokone",
+        "mobile": "Mobiili"
+      },
+      "verifyConnection": "Vahvista {provider}-yhteys",
+      "connectionVerified": "Yhteys vahvistettu. Nämä tarkistukset pysyvät lykättyinä. Seuraava ajastettu ajo voi käyttää tätä yhteyttä.",
+      "sealedAccountPaused": "Hyväksytty palveluntarjoaja on tauolla. Aloita uusi ajo, jotta näet ajantasaisen kustannusarvion ennen seuraavaa maksullista yritystä.",
+      "startNewRun": "Aloita uusi ajo",
+      "accountBlock": {
+        "provider_billing": "{provider}: ei lähetetty, koska laskutus tai kapasiteetti vaatii huomiota.",
+        "provider_auth": "{provider}: ei lähetetty, koska tunnukset hylättiin.",
+        "provider_account_restricted": "{provider}: ei lähetetty, koska käyttöoikeus oli rajoitettu.",
+        "not_verified": "{provider}: ei lähetetty, koska tiliä ei ollut vahvistettu.",
+        "accounting_review": "{provider}: ei lähetetty, käyttökirjausten tarkistus kesken."
+      },
+      "retryLinks": "Liittyvät ajot",
+      "retryOf": "Ajon {id} uudelleenajo",
+      "retriedIn": "Ajettu uudelleen ajossa {id}"
+    }
+  }
+}

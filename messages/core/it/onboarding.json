@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Hai completato l’accesso con Google mentre la sessione bisibility era su un altro account. Accedi di nuovo all’account che ha avviato la connessione, poi riprova.",
+        "credentialsDecrypt": "L’accesso con Google è riuscito, ma non è stato possibile completare la connessione salvata. Rimuovi l’accesso dell’app nel tuo account Google e riconnettiti.",
+        "denied": "Google ha segnalato che la connessione è stata rifiutata.",
+        "generic": "La connessione con Google non è stata completata. Riprova con l’account a cui appartiene la proprietà.",
+        "noRefreshToken": "Google non ha restituito un refresh token. Rimuovi l’accesso dell’app e riconnettiti.",
+        "stateExpired": "Il flusso di accesso è scaduto o è stato riavviato. Riprova una sola volta, in una sola scheda.",
+        "storeFailed": "L’accesso con Google è riuscito, ma il nostro server non ha completato la connessione. Il problema è nostro - riprova e contattaci se si ripete."
+      },
+      "searchConsoleSync": "La sincronizzazione di Search Console non è terminata. I dati rilevati possono richiedere qualche istante. Puoi riprovare da «Provider»."
+    },
+    "firstCheck": {
+      "back": "Indietro",
+      "connect": "Connetti",
+      "completion": {
+        "manual": "{keywords, plural, one {Hai # keyword pronta} many {Hai # keyword pronte} other {Hai # keyword pronte}}. Non parte nulla - e non spendi nulla - finché non lo decidi tu: controlla {objectPronoun} quando vuoi dal <tracker>Rank Tracker</tracker>, oppure passa a una pianificazione in <schedules>Pianificazioni</schedules> per il monitoraggio automatico.",
+        "paused": "{keywords, plural, one {Hai # keyword in pausa} many {Hai # keyword in pausa} other {Hai # keyword in pausa}}. Nessun controllo pianificato parte finché non riprendi il monitoraggio in <schedules>Pianificazioni</schedules>. Puoi comunque controllare {objectPronoun} dal <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {# keyword viene controllata} many {# keyword vengono controllate} other {# keyword vengono controllate}} in automatico con la frequenza {frequency}{nextRun, select, none {} other { - prossima esecuzione {nextRun}}}. Oppure controlla {objectPronoun} quando vuoi dal <tracker>Rank Tracker</tracker>.",
+        "it": "questa keyword",
+        "them": "queste keyword"
+      },
+      "dataSource": "Fonte dati",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobile"
+      },
+      "description": {
+        "completed": "I primi risultati sono pronti.",
+        "manual": "È tutto pronto. Esegui il primo controllo quando vuoi - non parte nulla finché non lo avvii.",
+        "noKeywords": "Nessuna keyword aggiunta. Torna indietro per aggiungere keyword, oppure apri l’app e aggiungile più tardi.",
+        "noProvider": "Le keyword sono pronte. Scegli una fonte dati quando vuoi eseguire i controlli.",
+        "paused": "È tutto pronto. I controlli restano in pausa finché non riprendi la pianificazione.",
+        "scheduled": "La pianificazione è impostata su {frequency}. Puoi anche eseguire un controllo di esempio ora."
+      },
+      "errors": {
+        "complete": "Non è stato possibile completare l’onboarding. Riprova.",
+        "keyword": "Non è stato possibile caricare la keyword di esempio. Riprova.",
+        "preview": "Non è stato possibile avviare il controllo di esempio. Riprova.",
+        "previewUnavailable": "L’anteprima del primo controllo non è disponibile in questa versione.",
+        "retryKeyword": "Riprova a caricare la keyword",
+        "sampleProject": "I progetti di esempio non eseguono controlli reali.",
+        "selectKeyword": "Seleziona una keyword per i controlli di esempio.",
+        "statusUnavailable": "Non è stato possibile aggiornare lo stato del controllo. Nuovo tentativo automatico. Puoi aprire l’app mentre termina.",
+        "timezone": "Non è stato possibile salvare il fuso orario. Riprova.",
+        "unavailableKeyword": "Questa keyword non è più disponibile. Torna indietro per scegliere una keyword.",
+        "waitingForProvider": "Scegli una fonte dati prima di eseguire i controlli."
+      },
+      "footer": {
+        "hint": "Facoltativo: controlla 1 keyword ora. La pianificazione resta invariata.",
+        "openApp": "Apri l’app",
+        "queued": "In coda",
+        "run": "Esegui controllo",
+        "running": "{count, plural, one {# controllo di esempio in corso} many {# controlli di esempio in corso} other {# controlli di esempio in corso}}",
+        "viewDashboard": "Vedi dashboard",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Cron personalizzato",
+        "daily": "Giornaliera",
+        "manual": "Manuale",
+        "monthly": "Mensile",
+        "paused": "In pausa",
+        "weekly": "Settimanale"
+      },
+      "matrix": "1 keyword · {markets, plural, one {# mercato} many {# mercati} other {# mercati}} · {devices} · {checks, plural, one {# controllo} many {# controlli} other {# controlli}}",
+      "notConnected": "Non connesso",
+      "queue": {
+        "completed": "{checks, plural, one {Il controllo di esempio è terminato} many {I controlli di esempio sono terminati} other {I controlli di esempio sono terminati}}. Aggiungi le keyword a una pianificazione per i controlli automatici.",
+        "completedWithFailures": "{checks, plural, one {Il controllo di esempio è terminato con un problema} many {I controlli di esempio sono terminati con un problema} other {I controlli di esempio sono terminati con un problema}}. Puoi riprovare {checks, plural, one {il controllo non riuscito} many {i controlli non riusciti} other {i controlli non riusciti}} qui sotto.",
+        "initial": "{checks, plural, one {# controllo viene eseguito una volta ora, così vedi che funziona.} many {# controlli vengono eseguiti una volta ora, così vedi che funzionano.} other {# controlli vengono eseguiti una volta ora, così vedi che funzionano.}} Nient’altro parte in automatico.",
+        "manual": "I controlli partono solo quando li avvii.",
+        "queued": "I controlli di esempio sono in coda. Puoi aprire la dashboard mentre il worker li avvia.",
+        "running": "I controlli di esempio sono in corso. Puoi aprire la dashboard mentre terminano.",
+        "sample": "I progetti di esempio conservano lo storico simulato del posizionamento."
+      },
+      "results": {
+        "checking": "Controllo in corso...",
+        "completed": "{completed, number} su {total, number} {total, plural, one {controllo} many {controlli} other {controlli}} · costo registrato: ${cost, number, ::.0000}",
+        "completedUnavailable": "{completed, number} su {total, number} {total, plural, one {controllo} many {controlli} other {controlli}} · Costo registrato non disponibile",
+        "completedWithOutcomes": "Controlli completati: {completed, number} su {total, number} {total, plural, one {previsto} many {previsti} other {previsti}}. Controlla gli stati dei risultati rimanenti.",
+        "device": "Dispositivo {device}",
+        "failed": "{failed, plural, =1 {Il controllo di esempio non è riuscito. Riprovalo qui sotto.} one {Il controllo di esempio non è riuscito. Riprovalo qui sotto.} many {# controlli su {total, number} non sono riusciti. I risultati dei controlli riusciti vengono conservati.} other {# controlli su {total, number} non sono riusciti. I risultati dei controlli riusciti vengono conservati.}}",
+        "failure": {
+          "budgetExhausted": "Budget mensile dei controlli del posizionamento raggiunto.",
+          "blocked": "Questo controllo è bloccato.",
+          "cancelled": "Questo controllo è stato annullato.",
+          "client": "Non è stato possibile avviare il controllo di esempio. Riprova.",
+          "deferred": "Questo controllo è stato rimandato.",
+          "failed": "Non è stato possibile eseguire questo controllo. Riprova tra un momento.",
+          "noProvider": "Scegli una fonte dati prima di eseguire i controlli.",
+          "projectReadOnly": "Questo progetto è in sola lettura al momento.",
+          "rateLimited": "Limite di frequenza del provider raggiunto. Riprova tra poco.",
+          "sampleProject": "I progetti di esempio non eseguono controlli reali.",
+          "sendUnconfirmed": "Non è stato possibile confermare l’invio di questo controllo, quindi non è stato rieseguito. Eseguilo di nuovo se ti serve.",
+          "skipped": "Questo controllo è stato saltato.",
+          "unexpected": "Il controllo non è riuscito per un problema nostro. Riprova tra un momento.",
+          "measurementPolicy": "Configura la policy di misurazione prima di eseguire nuovi controlli."
+        },
+        "live": "I controlli in tempo reale di solito rispondono entro un minuto.",
+        "notChecked": "Non ancora controllato",
+        "notRanked": "Non in Top {depth, number}",
+        "queued": "In coda",
+        "queuedNote": "I controlli in coda partono quando il worker prende in carico l’esecuzione.",
+        "retry": "Riprova i controlli non riusciti",
+        "retryNote": "Esegui un controllo di esempio per i target rimasti quando vuoi.",
+        "coverageUnknown": "Copertura sconosciuta"
+      },
+      "review": {
+        "dataSourceWaiting": "I controlli partono quando un provider è connesso.",
+        "bothDevices": "entrambi i dispositivi",
+        "devices": "{count, plural, one {# dispositivo} many {# dispositivi} other {# dispositivi}}",
+        "manual": "Manuale - i controlli partono quando li avvii",
+        "paused": "In pausa - nessun controllo è pianificato",
+        "projectTimezone": "Fuso orario del progetto",
+        "schedule": "Pianificazione",
+        "searchTimezone": "Città o regione",
+        "tracking": "Monitoraggio",
+        "trackingSummary": "{keywords, plural, one {# keyword} many {# keyword} other {# keyword}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Primo controllo",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Non sei tu?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Conta anche docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} e ogni altro sottodominio.",
+        "title": "Tutti i sottodomini"
+      },
+      "rootAndWww": {
+        "description": "Conta {domains} su HTTP e HTTPS. Gli altri sottodomini restano separati.",
+        "title": "Dominio principale + www"
+      },
+      "urlPrefix": {
+        "description": "Conta solo le pagine sotto un percorso specifico, per esempio {example}.",
+        "title": "Solo prefisso URL"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Stima del costo del provider",
+      "monthlyLine": "{schedule, select, manual {Controlli manuali nella Top {depth, number}} paused {Controlli in pausa nella Top {depth, number}} custom {esclude la pianificazione con cron personalizzato nella Top {depth, number}} other {≈ {pages, plural, one {# pagina di risultati/mese} many {# pagine di risultati/mese} other {# pagine di risultati/mese}} nella Top {depth, number}}}",
+      "perRun": "Fino a {pages, plural, one {# pagina di risultati} many {# pagine di risultati} other {# pagine di risultati}} per esecuzione · {markets, plural, one {# mercato} many {# mercati} other {# mercati}}"
+    },
+    "keywords": {
+      "approachingLimit": "vicino al limite di importazione di 500 keyword",
+      "description": "Incolla le keyword o importa i suggerimenti dalle fonti dati che hai collegato.",
+      "empty": "Aggiungi almeno una keyword.",
+      "import": {
+        "added": "{count, plural, one {# query aggiunta} many {# query aggiunte} other {# query aggiunte}}",
+        "choose": "Scegli le query",
+        "drawer": {
+          "add": "Aggiungi {count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+          "cancel": "Annulla",
+          "clear": "Cancella",
+          "clicks": "Clic",
+          "description": "Query di Search Console ripulite. Scegli quelle da monitorare.",
+          "filterAria": "Filtra i suggerimenti",
+          "filterPlaceholder": "Filtra le query",
+          "hidden": "{count, plural, one {# query di bassa qualità nascosta.} many {# query di bassa qualità nascoste.} other {# query di bassa qualità nascoste.}}",
+          "hide": "Nascondi",
+          "impressions": "Impr.",
+          "inDraft": "In bozza",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# keyword} many {# keyword} other {# keyword}} = +{checks, plural, one {# controllo} many {# controlli} other {# controlli}}/mese",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} many {# keyword} other {# keyword}} = +{checks, plural, one {# controllo} many {# controlli} other {# controlli}}/mese ~ < {minimum, number, ::currency/USD}/mese",
+          "monthlyChecksCost": "+{count, plural, one {# keyword} many {# keyword} other {# keyword}} = +{checks, plural, one {# controllo} many {# controlli} other {# controlli}}/mese ~ {cost, number, ::currency/USD}/mese",
+          "query": "Query",
+          "selected": "{count, plural, one {# selezionata} many {# selezionate} other {# selezionate}}",
+          "selectionCount": "+{count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+          "selectAll": "Seleziona tutto",
+          "show": "Mostra comunque",
+          "title": "Importazione da Search Console",
+          "top": "Top {count, number} per clic",
+          "tracked": "Monitorata",
+          "use": "Usa {count, plural, one {# keyword} many {# keyword} other {# keyword}}"
+        },
+        "empty": "Nessuna query rilevata - le nuove proprietà di Search Console possono richiedere qualche giorno.",
+        "expiredAuthorization": "L’autorizzazione Google è scaduta.",
+        "import": "Importa le query principali da Search Console",
+        "importing": "Importazione delle query principali...",
+        "loadError": "Non è stato possibile caricare le query. Riprova.",
+        "noSource": "Nessuna fonte di analytics connessa.",
+        "rateLimited": "Search Console è sovraccarico. Riprova tra poco.",
+        "reconnect": "Ricollega il tuo account Google"
+      },
+      "limit": "Aggiungi fino a {maximum, plural, one {# keyword} many {# keyword} other {# keyword}} per importazione.",
+      "marketRequired": "Aggiungi almeno un mercato per continuare.",
+      "ranked": {
+        "added": "{count, plural, one {# keyword aggiunta} many {# keyword aggiunte} other {# keyword aggiunte}}",
+        "add": "Aggiungi {count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+        "alreadyTracked": "Già monitorata",
+        "aboutPage": "(circa {cost, number, ::currency/USD}/pagina)",
+        "budgetExhausted": "Budget mensile dei controlli del posizionamento raggiunto.",
+        "cancel": "Annulla",
+        "choose": "Scegli le keyword",
+        "clear": "Cancella",
+        "connection": "Connessione",
+        "connectionLabel": "Connessione DataForSEO",
+        "description": "Usa il tuo account DataForSEO. I risultati in cache si riaprono gratis fino alla scadenza.",
+        "drawerDescription": "Keyword per cui il sito è già posizionato, ordinate per traffico stimato.",
+        "drawerTitle": "Importa da DataForSEO",
+        "estimatedTraffic": "Traffico stim.",
+        "import": "Importa da DataForSEO",
+        "importFor": "Importa le keyword per cui {domain} è posizionato",
+        "inDraft": "In bozza",
+        "keyword": "Keyword",
+        "load": "Carica le 100 successive",
+        "lookupFailed": "Ricerca delle keyword posizionate non riuscita. Riprova.",
+        "needsReauth": "L’autorizzazione DataForSEO è scaduta.",
+        "noDomain": "Aggiungi un dominio di progetto valido prima di cercare le keyword posizionate.",
+        "noSource": "Nessuna connessione DataForSEO idonea è disponibile.",
+        "position": "Posizione",
+        "rateLimited": "Limite di frequenza del provider raggiunto. Riprova tra poco.",
+        "raiseBudget": "Aumenta il budget",
+        "reconnect": "Ricollega DataForSEO",
+        "remaining": "{selected, number} su {available, number} selezionate",
+        "select": "Seleziona {keyword}",
+        "selectAll": "Seleziona tutto",
+        "selectKeyword": "Seleziona keyword",
+        "spent": "Speso in questa sessione: {cost, number, ::currency/USD}{cached, select, yes {. Pagina {page, number} in cache.} other {}}",
+        "table": "Suggerimenti di keyword posizionate",
+        "top": "Top 3 per traffico",
+        "tracked": "Già monitorata",
+        "unsupportedLocation": "La ricerca delle keyword posizionate non è disponibile per questa località su DataForSEO.",
+        "use": "Usa {count, plural, one {# keyword} many {# keyword} other {# keyword}}",
+        "variants": "+{count, plural, one {# variante} many {# varianti} other {# varianti}}",
+        "volume": "Volume"
+      },
+      "placeholder": "Una keyword per riga",
+      "saveError": "Non è stato possibile salvare le keyword. Riprova.",
+      "summary": "{keywords, plural, one {# keyword distinta} many {# keyword distinte} other {# keyword distinte}}{duplicates, plural, =0 {} one { · # riga duplicata ignorata} many { · # righe duplicate ignorate} other { · # righe duplicate ignorate}}",
+      "tooLong": "{count, plural, one {# riga supera} many {# righe superano} other {# righe superano}} il limite di {maximum, plural, one {# carattere} many {# caratteri} other {# caratteri}} per keyword.",
+      "skip": "Salta l’aggiunta delle keyword e apri il primo controllo",
+      "skipLabel": "Salta per ora",
+      "title": "Keyword",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Esci",
+    "navigation": {
+      "back": "Indietro",
+      "continue": "Continua",
+      "savingKeywords": "Salvataggio delle keyword in corso...",
+      "viewDashboard": "Vedi dashboard"
+    },
+    "metadata": {
+      "description": "Configura un progetto bisibility.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Aggiungi mercato",
+      "another": "Un altro mercato",
+      "drawer": {
+        "active": "{market} è già attivo.",
+        "allLanguages": "Tutte le lingue",
+        "archived": "{market} è stato archiviato. Ripristinalo da «Mercati» prima di usarlo.",
+        "cancel": "Annulla",
+        "country": "Paese",
+        "create": "Crea mercato",
+        "createFailed": "Non è stato possibile creare il mercato.",
+        "customName": "Nome personalizzato (facoltativo)",
+        "description": "Una località e una lingua che monitori insieme.",
+        "language": "Lingua",
+        "location": "Località",
+        "locationHint": "Per impostazione predefinita è selezionato l’intero paese. Cerca per monitorare invece una città o una regione.",
+        "marketDefinition": "Definizione del mercato",
+        "marketName": "Nome del mercato",
+        "newMarket": "Nuovo mercato",
+        "newSchedule": "Nuova pianificazione",
+        "noLocationResults": "Nessuna regione o città corrispondente. Prova un altro nome o seleziona l’intero paese.",
+        "searchAllLanguages": "Cerca in tutte le lingue",
+        "searchLocations": "Cerca regioni e città",
+        "searchingLocations": "Ricerca di regioni e città...",
+        "suggested": "Suggeriti",
+        "backToMarket": "Torna al mercato"
+      },
+      "errors": {
+        "createProjectFirst": "Crea il progetto prima di aggiungere i mercati."
+      },
+      "maximum": "Massimo {count, plural, one {# mercato selezionato} many {# mercati selezionati} other {# mercati selezionati}}.",
+      "remove": "Rimuovi {market} / {language}",
+      "title": "Mercati"
+    },
+    "page": {
+      "description": "Pochi passaggi rapidi per iniziare a monitorare il tuo sito.",
+      "title": "Configura il tuo progetto",
+      "backToProjects": "Torna ai tuoi progetti"
+    },
+    "projectOptions": {
+      "importError": "Non è stato possibile aprire l’importazione del progetto.",
+      "openingImport": "Apertura dell’importazione...",
+      "restoreProject": "Ripristina progetto",
+      "restoreProjectTooltip": "Importa un pacchetto di progetto da un’altra istanza bisibility. Creiamo un progetto locale e ne ripristiniamo i dati. Le credenziali del provider e le chiavi API non sono incluse.",
+      "sampleProject": "Carica progetto di esempio",
+      "sampleHelp": "Carica un progetto di esempio temporaneo e salta il resto della configurazione.",
+      "moreOptions": "Altro"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "link affiliato",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Copre anche la ricerca keyword e la difficoltà.",
+          "costCaption": "A controllo - da ~0,004 $ fino a ~0,008 $",
+          "costDetail": "Addebitato in USD alla profondità configurata - da circa 0,004 $ fino a 0,008 $ per la Top 10 e da circa 0,022 $ fino a 0,044 $ per la Top 100, perché un controllo che sembra alterato viene letto una seconda volta. Un progetto può disattivare i risultati ripristinati nelle impostazioni per pagare una pagina per controllo. I nuovi account ricevono 1 $ di credito di prova; le ricariche partono da 50 $ e non sono un canone mensile.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Ottieni le credenziali API",
+        "group": "Provider SERP",
+        "label": "Scegli il provider",
+        "notice": "Le connessioni restano salvate per provider - il cambio non disconnette.",
+        "serpapi": {
+          "capability": "Solo controlli del posizionamento.",
+          "costCaption": "In base al piano - quota mensile di ricerche, 250 ricerche/mese gratis",
+          "costDetail": "I piani includono ricerche mensili; il piano gratuito ne ha 250. Un controllo Top-N usa al massimo una ricerca ogni 10 risultati, spesso meno se la corrispondenza arriva prima.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Connesso",
+          "dirty": "Modifiche non salvate",
+          "failed": "Test non riuscito",
+          "idle": "Non connesso",
+          "tested": "Verificato"
+        },
+        "tooltip": "I posizionamenti in tempo reale arrivano da un provider di dati supportato. Scegli come usarlo in «Provider». Puoi aggiungere prima le keyword e scegliere la fonte dopo."
+      },
+      "credentials": {
+        "connected": "{provider} connesso",
+        "fields": {
+          "apiKey": "Chiave API",
+          "apiLogin": "Login API",
+          "apiPassword": "Password API",
+          "apiPasswordDescription": "Usa la password API, non la password dell’account.",
+          "apiPasswordPlaceholder": "Password API",
+          "apiKeyPlaceholder": "La tua chiave API privata",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Salvato e cifrato. Lascia vuoto per mantenere il valore attuale, oppure inseriscine uno nuovo per sostituirlo.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Lascia le credenziali vuote per mantenere la connessione salvata.",
+        "save": "Salva connessione",
+        "saveHint": "Testa le credenziali e salva.",
+        "test": "Testa connessione",
+        "failed": "Test della connessione non riuscito. Controlla le credenziali e riprova.",
+        "title": "Credenziali API",
+        "verified": "{provider} verificato"
+      },
+      "errors": {
+        "costPrecision": "Usa al massimo 4 decimali.",
+        "credentialTooLong": "Le credenziali devono avere al massimo {maximum, plural, one {# carattere} many {# caratteri} other {# caratteri}}.",
+        "loginRequired": "Inserisci il login API.",
+        "save": "Non è stato possibile salvare la connessione del provider. Riprova.",
+        "saveBeforeContinue": "Salva un provider prima di continuare.",
+        "secretRequired": "Inserisci la password API.",
+        "test": "Non è stato possibile testare la connessione del provider. Riprova.",
+        "testBeforeConnect": "Testa {provider} prima di connetterlo."
+      },
+      "modal": {
+        "cancel": "Annulla",
+        "save": "Salva connessione",
+        "title": "Connetti un provider"
+      },
+      "searchConsole": {
+        "label": "Search Console · Facoltativo",
+        "tooltip": "Search Console mostra le query per cui il sito è già posizionato. Importazione gratuita per i suggerimenti di keyword; non può controllare i posizionamenti."
+      },
+      "title": "Dati di posizionamento",
+      "skip": "Salta la connessione del provider e aggiungi le keyword in pausa",
+      "skipLabel": "Salta per ora",
+      "video": {
+        "dataforseo": {
+          "description": "Crea un account, trova le credenziali API e verifica l’account.",
+          "title": "Configurazione dell’account DataForSEO"
+        },
+        "serpapi": {
+          "description": "Crea un account e trova la chiave API.",
+          "title": "Configurazione dell’account SerpApi"
+        },
+        "watch": "Guarda la guida di configurazione"
+      },
+      "description": "Scegli come alimentare i controlli del posizionamento. Puoi cambiare questa scelta in seguito in «Provider»."
+    },
+    "residency": {
+      "message": "I tuoi dati sono archiviati ed elaborati in {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Cambia proprietà",
+        "connect": "Connetti",
+        "connecting": "Connessione in corso...",
+        "loading": "Caricamento delle proprietà...",
+        "otherAccount": "Usa un altro account",
+        "select": "Seleziona proprietà",
+        "useSelected": "Usa la proprietà selezionata"
+      },
+      "description": "Gratis - importa dati reali: query, clic e impressioni. Non serve una chiave API.",
+      "drawer": {
+        "description": "Scegli una proprietà restituita dall’account Google connesso.",
+        "noProperties": "Questo account non ha proprietà Search Console verificate. Verificane una o connetti un altro account Google.",
+        "property": "Proprietà di Search Console",
+        "title": "Seleziona una proprietà di Search Console"
+      },
+      "errors": {
+        "connectionFailed": "Connessione a Search Console non riuscita.",
+        "propertiesLoad": "Non è stato possibile caricare le proprietà. Riprova o ricollega l’account.",
+        "reconnect": "Ricollega l’account Google per cambiarne la proprietà.",
+        "selectionUnavailable": "La selezione della proprietà non è disponibile."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "per sapere come crearli.",
+        "before": "OAuth di Search Console non è configurato su questa istanza. Imposta",
+        "guide": "guida di configurazione",
+        "guideBefore": "Consulta la",
+        "message": "OAuth di Search Console non è configurato su questa istanza. Imposta <clientId>GOOGLE_CLIENT_ID</clientId> e <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Consulta la <guide>guida di configurazione</guide> per sapere come crearli."
+      },
+      "status": {
+        "connected": "Connesso",
+        "ready": "Pronto per la connessione"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Eseguilo e apri la dashboard",
+        "title": "Primo controllo"
+      },
+      "keywords": {
+        "description": "Keyword e impostazioni di monitoraggio",
+        "title": "Keyword"
+      },
+      "provider": {
+        "description": "Controlli del posizionamento e insight di ricerca",
+        "title": "Dati di posizionamento"
+      },
+      "website": {
+        "description": "Nome e dominio",
+        "title": "Sito web"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Verifica dominio",
+        "description": "Facoltativo - sblocca il controllo gratuito"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, passaggio completato",
+      "steps": "Passaggi dell’onboarding",
+      "progress": "Avanzamento dell’onboarding",
+      "stepCount": "Passaggio {currentStep, number} su {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Configurazione",
+      "watchProviderSetup": "Guarda la configurazione del provider",
+      "watchSetup": "Guarda il video di configurazione"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, Mobile",
+      "depth": "Profondità SERP",
+      "depthHelp": "Controlla i primi {depth, number} risultati. I posizionamenti oltre questo limite risultano non trovati e non generano avvisi. {visibilityDepth, plural, =0 {} other {Scegli Top # o una profondità maggiore per aggiornare la visibilità.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Valgono per queste keyword. Puoi modificare ogni keyword in seguito.",
+      "devices": "Dispositivi",
+      "frequency": "Frequenza",
+      "moreChecks": "Più località o dispositivi generano più controlli del provider.",
+      "title": "Impostazioni di monitoraggio",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Verifica del sito...",
+      "description": "Inserisci il sito che vuoi monitorare.",
+      "errors": {
+        "projectLimit": "Questo account è limitato a {limit, plural, one {# progetto} many {# progetti} other {# progetti}}. Elimina un progetto prima di crearne un altro.",
+        "invalid": "Inserisci un sito come example.com.",
+        "required": "Inserisci il tuo sito.",
+        "tooLong": "Inserisci un URL più corto.",
+        "updateUnavailable": "Le modifiche al sito non sono disponibili. Riprova."
+      },
+      "label": "Il tuo sito",
+      "matchingHint": "www e ogni sottodominio del tuo dominio contano come tuoi - oggi la corrispondenza è fissa, il controllo per ambito è in programma.",
+      "placeholder": "https://example.com",
+      "projectName": "Nome del progetto: {name}",
+      "projectNameFallback": "Useremo il sito come nome del progetto.",
+      "saving": "Salvataggio del progetto in corso...",
+      "trackingStarted": "Monitoraggio di {domain} dal {date}",
+      "trackingStartedDescription": "Questo sito ha controlli del posizionamento. Per monitorare un altro sito, crea un nuovo progetto.",
+      "title": "Sito web",
+      "freeCheckHint": "Conferma la proprietà del dominio nel passaggio successivo per sbloccare 1 controllo gratuito fino a 25 parole chiave (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Verifica la proprietà del dominio",
+      "optionalBadge": "Facoltativo",
+      "description": "Conferma di possedere questo sito web per sbloccare 1 controllo gratuito del posizionamento fino a 25 parole chiave (0 USD, pagina 1). Puoi farlo anche più tardi nelle impostazioni del progetto.",
+      "verifiedBanner": "Dominio verificato - il controllo gratuito fino a 25 parole chiave (0 USD) è sbloccato. Continua per aggiungere parole chiave.",
+      "gscTitle": "Più veloce: Google Search Console",
+      "gscDescription": "Verifica in 1 clic se il tuo account Google gestisce già questa proprietà, più suggerimenti di query nel passaggio successivo.",
+      "dnsTitle": "Oppure verifica con un record DNS TXT",
+      "dnsDescription": "Aggiungi un record TXT presso il tuo provider DNS e controlla qui la verifica.",
+      "haveOwnKey": "Hai una tua chiave API SERP?",
+      "connectOwnKey": "Collega chiave API",
+      "skipForNow": "Salta per ora",
+      "backToVerifyPrompt": "Preferisci prima il controllo gratuito fino a 25 parole chiave (0 USD)?",
+      "backToVerify": "Verifica dominio",
+      "freeCheckBadge": "1 controllo gratuito · fino a 25 parole chiave · 0 USD",
+      "gscBadge": "Più veloce",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Crea un progetto",
+      "description": "Inserisci l'URL del tuo sito web: potrai configurare tutto il resto in seguito nell'app.",
+      "submit": "Crea progetto",
+      "freeCheckNote": "Dopo la creazione, verifica il dominio in Per iniziare per sbloccare 1 controllo gratuito fino a 25 parole chiave (0 USD)."
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Kulcsszavak",
+      "pages": "Oldalak",
+      "rule": "Szabály",
+      "tag": "Címke",
+      "actions": "Műveletek",
+      "usedIn": "Használat helye"
+    },
+    "delete": {
+      "cancel": "Mégse",
+      "confirm": "Címke eltávolítása",
+      "error": "A címkét nem sikerült eltávolítani.",
+      "title": "Eltávolítod a(z) {name} címkét?",
+      "usageBothManyKeywords": "{keywordCount, number} kulcsszó és {segmentCount, plural, one {# szegmens használja.} other {# szegmens használja.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 kulcsszó és # szegmens használja.} other {1 kulcsszó és # szegmens használja.}}",
+      "usageKeywordOnly": "{count, plural, one {# kulcsszó használja.} other {# kulcsszó használja.}}",
+      "usageSegmentOnly": "{count, plural, one {# szegmens használja.} other {# szegmens használja.}}"
+    },
+    "empty": "Még nincs címke.",
+    "lead": "Egy címkekészlet az egész projektre, oldalakon és kulcsszavakon.",
+    "menu": "További műveletek: {name}",
+    "menuDelete": "Törlés",
+    "menuEdit": "Szabály szerkesztése",
+    "menuMerge": "Egyesítés ide...",
+    "menuRename": "Átnevezés",
+    "merge": {
+      "alerts": "{count, plural, one {# riasztás} other {# riasztás}}",
+      "cancel": "Mégse",
+      "choose": "Címke",
+      "confirm": "Egyesítés",
+      "error": "A címkét nem sikerült egyesíteni.",
+      "keywordSegments": "{count, plural, one {# kulcsszószegmens} other {# kulcsszószegmens}}",
+      "keywords": "{count, plural, one {# kulcsszó} other {# kulcsszó}}",
+      "none": "Semmi más nem használja ezt a címkét. Törölve lesz.",
+      "pages": "{count, plural, one {# oldal} other {# oldal}}",
+      "rule": "Az oldalszabály átkerül, mert a(z) {target} címkéhez nem tartozik szabály.",
+      "savedViews": "{count, plural, one {# mentett nézet} other {# mentett nézet}}",
+      "summary": "{counts} átkerül ide: {target}.",
+      "title": "{name} egyesítése ezzel"
+    },
+    "new": "Új címke",
+    "rename": {
+      "cancel": "Mégse",
+      "confirm": "Átnevezés",
+      "error": "A címkét nem sikerült átnevezni.",
+      "exists": "A(z) {name} már létezik. Inkább egyesítsd vele.",
+      "label": "Új név",
+      "required": "Adj meg egy címkenevet.",
+      "title": "{name} átnevezése",
+      "tooLong": "A címkenév legfeljebb 48 karakter lehet."
+    },
+    "rule": {
+      "hand": "kézzel",
+      "none": "-",
+      "sitemap": "Sitemap",
+      "urls": "{count, plural, one {# URL} other {# URL}}"
+    },
+    "ruleLead": "A szabály az illeszkedő oldalakon tartja a címkét, a később hozzáadottakon is.",
+    "tableLabel": "Projektcímkék",
+    "usage": {
+      "alert": "{count, plural, one {# riasztás} other {# riasztás}}",
+      "keywordSegment": "{count, plural, one {# kulcsszószegmens} other {# kulcsszószegmens}}",
+      "none": "még nincs használatban",
+      "savedView": "{count, plural, one {# mentett nézet} other {# mentett nézet}}",
+      "tooltipAlerts": "Riasztások: {names}",
+      "tooltipKeywordSegments": "Kulcsszószegmensek: {names}",
+      "tooltipSavedViews": "Mentett nézetek: {names}"
+    },
+    "where": {
+      "body": "„Oldalak” szűrő, „Címke szerint” és „Összehasonlítás”. Rank Tracker szűrő és mentett nézetek. Riasztási szabály célja. Dashboard „Minden címke” szűrője.",
+      "title": "Hol működnek a címkék"
+    }
+  }
+}

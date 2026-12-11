@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Viimeistelit Google-kirjautumisen, kun olit kirjautuneena toiselle bisibility-tilille. Kirjaudu takaisin tilille, jolta aloitit yhdistämisen, ja yritä uudelleen.",
+        "credentialsDecrypt": "Google-kirjautuminen onnistui, mutta tallennettua yhteyttä ei voitu viimeistellä. Poista sovelluksen käyttöoikeus Google-tililtäsi ja yhdistä uudelleen.",
+        "denied": "Google ilmoitti, että yhteys hylättiin.",
+        "generic": "Google-yhteyttä ei saatu valmiiksi. Yritä uudelleen mittauskokonaisuuden omistavalla tilillä.",
+        "noRefreshToken": "Google ei palauttanut päivitystunnusta. Poista sovelluksen käyttöoikeus ja yhdistä uudelleen.",
+        "stateExpired": "Kirjautuminen vanheni tai käynnistettiin uudelleen. Yritä kerran uudelleen yhdessä välilehdessä.",
+        "storeFailed": "Google-kirjautuminen onnistui, mutta palvelimemme ei voinut viimeistellä yhteyttä. Vika on meillä - yritä uudelleen ja ota yhteyttä, jos tämä toistuu."
+      },
+      "searchConsoleSync": "Search Console -synkronointi ei valmistunut. Havaitut tiedot voivat ilmestyä hetken kuluttua. Voit yrittää uudelleen kohdasta Palveluntarjoajat."
+    },
+    "firstCheck": {
+      "back": "Takaisin",
+      "connect": "Yhdistä",
+      "completion": {
+        "manual": "{keywords, plural, one {# avainsana on} other {# avainsanaa on}} valmiina. Mitään ei ajeta eikä kuluja synny, ennen kuin niin päätät: voit ajaa {objectPronoun} milloin tahansa kohdasta <tracker>Rank Tracker</tracker> tai vaihtaa ajastukseen kohdassa <schedules>Ajastukset</schedules> automaattista seurantaa varten.",
+        "paused": "{keywords, plural, one {# avainsana on} other {# avainsanaa on}} keskeytetty. Ajastettuja tarkistuksia ei ajeta, ennen kuin jatkat seurantaa kohdassa <schedules>Ajastukset</schedules>. Voit silti ajaa {objectPronoun} kohdasta <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {# avainsana ajetaan} other {# avainsanaa ajetaan}} automaattisesti ajastuksella {frequency}{nextRun, select, none {} other { - seuraava ajo {nextRun}}}. Voit myös ajaa {objectPronoun} milloin tahansa kohdasta <tracker>Rank Tracker</tracker>.",
+        "it": "sen",
+        "them": "ne"
+      },
+      "dataSource": "Tietolähde",
+      "device": {
+        "desktop": "Tietokone",
+        "mobile": "Mobiili"
+      },
+      "description": {
+        "completed": "Ensimmäiset tulokset ovat valmiit.",
+        "manual": "Kaikki on valmista. Aja ensimmäinen tarkistus, kun haluat - mitään ei ajeta, ennen kuin käynnistät sen.",
+        "noKeywords": "Avainsanoja ei ole vielä lisätty. Palaa lisäämään avainsanoja tai avaa sovellus ja lisää ne myöhemmin.",
+        "noProvider": "Avainsanat ovat valmiina. Valitse tietolähde, kun haluat ajaa tarkistuksia.",
+        "paused": "Kaikki on valmista. Tarkistukset ovat keskeytyksessä, kunnes jatkat ajastusta.",
+        "scheduled": "Ajastukseksi on valittu {frequency}. Voit myös ajaa mallitarkistuksen nyt."
+      },
+      "errors": {
+        "complete": "Onboardingia ei voitu viimeistellä. Yritä uudelleen.",
+        "keyword": "Malliavainsanaa ei voitu ladata. Yritä uudelleen.",
+        "preview": "Mallitarkistusta ei voitu käynnistää. Yritä uudelleen.",
+        "previewUnavailable": "Ensimmäisen tarkistuksen esikatselu ei ole käytettävissä tässä versiossa.",
+        "retryKeyword": "Yritä ladata avainsana uudelleen",
+        "sampleProject": "Malliprojekteissa ei ajeta oikeita tarkistuksia.",
+        "selectKeyword": "Valitse yksi avainsana mallitarkistuksia varten.",
+        "statusUnavailable": "Tarkistuksen tilaa ei voitu päivittää. Yritetään automaattisesti uudelleen. Voit avata sovelluksen sillä aikaa.",
+        "timezone": "Aikavyöhykettä ei voitu tallentaa. Yritä uudelleen.",
+        "unavailableKeyword": "Tämä avainsana ei ole enää käytettävissä. Palaa valitsemaan avainsana.",
+        "waitingForProvider": "Valitse tietolähde ennen tarkistusten ajoa."
+      },
+      "footer": {
+        "hint": "Valinnainen: tarkista 1 avainsana nyt. Ajastus ei muutu.",
+        "openApp": "Avaa sovellus",
+        "queued": "Jonossa",
+        "run": "Aja tarkistus",
+        "running": "{count, plural, one {Ajetaan # mallitarkistus} other {Ajetaan # mallitarkistusta}}",
+        "viewDashboard": "Näytä kojelauta",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Oma cron",
+        "daily": "Päivittäin",
+        "manual": "Manuaalinen",
+        "monthly": "Kuukausittain",
+        "paused": "Keskeytetty",
+        "weekly": "Viikoittain"
+      },
+      "matrix": "1 avainsana · {markets, plural, one {# markkina} other {# markkinaa}} · {devices} · {checks, plural, one {# tarkistus} other {# tarkistusta}}",
+      "notConnected": "Ei yhdistetty",
+      "queue": {
+        "completed": "{checks, plural, one {Mallitarkistus valmistui} other {Mallitarkistukset valmistuivat}}. Lisää avainsanat ajastukseen automaattisia tarkistuksia varten.",
+        "completedWithFailures": "{checks, plural, one {Mallitarkistus valmistui, mutta siinä oli ongelma} other {Mallitarkistukset valmistuivat, mutta niissä oli ongelma}}. Voit yrittää {checks, plural, one {epäonnistunutta tarkistusta} other {epäonnistuneita tarkistuksia}} uudelleen alla.",
+        "initial": "{checks, plural, one {# tarkistus ajetaan nyt kerran, jotta näet sen toimivan.} other {# tarkistusta ajetaan nyt kerran, jotta näet niiden toimivan.}} Mitään muuta ei ajeta automaattisesti.",
+        "manual": "Tarkistukset ajetaan vain, kun käynnistät ne.",
+        "queued": "Mallitarkistukset ovat jonossa. Voit avata kojelaudan sillä aikaa, kun taustaprosessi käynnistää ne.",
+        "running": "Mallitarkistukset ovat käynnissä. Voit avata kojelaudan sillä aikaa, kun ne valmistuvat.",
+        "sample": "Malliprojektit säilyttävät synteettisen sijoitushistoriansa."
+      },
+      "results": {
+        "checking": "Tarkistetaan...",
+        "completed": "{completed, number}/{total, number} {total, plural, one {tarkistus} other {tarkistusta}} · kirjattu kustannus {cost, number, ::.0000} $",
+        "completedUnavailable": "{completed, number}/{total, number} {total, plural, one {tarkistus} other {tarkistusta}} · Kirjattu kustannus ei saatavilla",
+        "completedWithOutcomes": "{completed, number}/{total, number} {total, plural, one {tarkistus} other {tarkistusta}} valmiina. Tarkista jäljellä olevien tulosten tilat.",
+        "device": "{device}-laite",
+        "failed": "{failed, plural, =1 {Mallitarkistus epäonnistui. Voit ajaa sen uudelleen alla.} other {Tarkistuksista epäonnistui #/{total, number}. Onnistuneet tulokset säilytetään.}}",
+        "failure": {
+          "budgetExhausted": "Kuukauden sijoitustarkistusbudjetti on käytetty.",
+          "blocked": "Tämä tarkistus on estetty.",
+          "cancelled": "Tämä tarkistus peruutettiin.",
+          "client": "Mallitarkistusta ei voitu käynnistää. Yritä uudelleen.",
+          "deferred": "Tämä tarkistus siirrettiin myöhemmäksi.",
+          "failed": "Tätä tarkistusta ei voitu ajaa. Yritä hetken kuluttua uudelleen.",
+          "noProvider": "Valitse tietolähde ennen tarkistusten ajoa.",
+          "projectReadOnly": "Tämä projekti on juuri nyt vain luettavissa.",
+          "rateLimited": "Palveluntarjoajan pyyntöraja tuli vastaan. Yritä pian uudelleen.",
+          "sampleProject": "Malliprojekteissa ei ajeta oikeita tarkistuksia.",
+          "sendUnconfirmed": "Tarkistuksen lähettämistä ei voitu vahvistaa, joten sitä ei ajettu uudelleen. Aja se uudelleen, jos sitä tarvitaan.",
+          "skipped": "Tämä tarkistus ohitettiin.",
+          "unexpected": "Tarkistus epäonnistui meidän puolellamme. Yritä hetken kuluttua uudelleen.",
+          "measurementPolicy": "Määritä mittauskäytäntö ennen uusien tarkistusten ajoa."
+        },
+        "live": "Ajantasaiset tarkistukset valmistuvat yleensä minuutin kuluessa.",
+        "notChecked": "Ei vielä tarkistettu",
+        "notRanked": "Ei {depth, number} parhaan joukossa",
+        "queued": "Jonossa",
+        "queuedNote": "Jonossa olevat tarkistukset käynnistyvät, kun taustaprosessi ottaa ajon.",
+        "retry": "Aja epäonnistuneet uudelleen",
+        "retryNote": "Aja mallitarkistus jäljellä oleville kohteille, kun olet valmis.",
+        "coverageUnknown": "Kattavuus ei tiedossa"
+      },
+      "review": {
+        "dataSourceWaiting": "Tarkistukset alkavat, kun palveluntarjoaja on yhdistetty.",
+        "bothDevices": "molemmat laitteet",
+        "devices": "{count, plural, one {# laite} other {# laitetta}}",
+        "manual": "Manuaalinen - tarkistukset ajetaan, kun käynnistät ne",
+        "paused": "Keskeytetty - tarkistuksia ei ole ajastettu",
+        "projectTimezone": "Projektin aikavyöhyke",
+        "schedule": "Ajastus",
+        "searchTimezone": "Kaupunki tai alue",
+        "tracking": "Seuranta",
+        "trackingSummary": "{keywords, plural, one {# avainsana} other {# avainsanaa}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Ensimmäinen tarkistus",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Etkö se ole sinä?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Laskee mukaan myös osoitteet docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} ja muut alidomainit.",
+        "title": "Kaikki alidomainit"
+      },
+      "rootAndWww": {
+        "description": "Laskee mukaan osoitteet {domains} sekä HTTP- että HTTPS-protokollalla. Muut alidomainit pysyvät erillään.",
+        "title": "Päädomain + www"
+      },
+      "urlPrefix": {
+        "description": "Laskee mukaan vain tietyn polun alla olevat sivut, esimerkiksi {example}.",
+        "title": "Vain URL-etuliite"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Arvioi palveluntarjoajan kustannus",
+      "monthlyLine": "{schedule, select, manual {Manuaaliset tarkistukset, Top {depth, number}} paused {Tarkistukset keskeytetty, Top {depth, number}} custom {ei sisällä omaa cron-ajastusta, Top {depth, number}} other {≈ {pages, plural, one {# hakutulossivu/kk} other {# hakutulossivua/kk}}, Top {depth, number}}}",
+      "perRun": "Enintään {pages, plural, one {# hakutulossivu} other {# hakutulossivua}} ajoa kohden · {markets, plural, one {# markkina} other {# markkinaa}}"
+    },
+    "keywords": {
+      "approachingLimit": "lähestyy 500 avainsanan tuontirajaa",
+      "description": "Liitä avainsanoja tai tuo ehdotuksia yhdistämistäsi tietolähteistä.",
+      "empty": "Lisää vähintään yksi avainsana.",
+      "import": {
+        "added": "{count, plural, one {# kysely lisätty} other {# kyselyä lisätty}}",
+        "choose": "Valitse kyselyt",
+        "drawer": {
+          "add": "Lisää {count, plural, one {# avainsana} other {# avainsanaa}}",
+          "cancel": "Peruuta",
+          "clear": "Tyhjennä",
+          "clicks": "Klikkaukset",
+          "description": "Siistityt Search Console -kyselyt. Valitse seurattavat.",
+          "filterAria": "Suodata ehdotuksia",
+          "filterPlaceholder": "Suodata kyselyitä",
+          "hidden": "{count, plural, one {# heikkolaatuinen kysely piilotettu.} other {# heikkolaatuista kyselyä piilotettu.}}",
+          "hide": "Piilota",
+          "impressions": "Näyttökerrat",
+          "inDraft": "Luonnoksessa",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# avainsana} other {# avainsanaa}} = +{checks, plural, one {# tarkistus} other {# tarkistusta}}/kk",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# avainsana} other {# avainsanaa}} = +{checks, plural, one {# tarkistus} other {# tarkistusta}}/kk ~ < {minimum, number, ::currency/USD}/kk",
+          "monthlyChecksCost": "+{count, plural, one {# avainsana} other {# avainsanaa}} = +{checks, plural, one {# tarkistus} other {# tarkistusta}}/kk ~ {cost, number, ::currency/USD}/kk",
+          "query": "Kysely",
+          "selected": "{count, plural, one {# valittu} other {# valittua}}",
+          "selectionCount": "+{count, plural, one {# avainsana} other {# avainsanaa}}",
+          "selectAll": "Valitse kaikki",
+          "show": "Näytä silti",
+          "title": "Tuo Search Consolesta",
+          "top": "Top {count, number} klikkausten mukaan",
+          "tracked": "Seurannassa",
+          "use": "Käytä {count, plural, one {# avainsanaa} other {# avainsanaa}}"
+        },
+        "empty": "Kyselyitä ei ole vielä havaittu - uudella Search Console -omaisuudella voi kestää muutaman päivän.",
+        "expiredAuthorization": "Googlen valtuutus on vanhentunut.",
+        "import": "Tuo suosituimmat kyselyt Search Consolesta",
+        "importing": "Tuodaan suosituimpia kyselyitä...",
+        "loadError": "Kyselyitä ei voitu ladata. Yritä uudelleen.",
+        "noSource": "Analytiikkalähdettä ei ole yhdistetty.",
+        "rateLimited": "Search Console on ruuhkautunut. Yritä pian uudelleen.",
+        "reconnect": "Yhdistä Google-tili uudelleen"
+      },
+      "limit": "Lisää enintään {maximum, plural, one {# avainsana} other {# avainsanaa}} tuontikerralla.",
+      "marketRequired": "Lisää vähintään yksi markkina, jotta voit jatkaa.",
+      "ranked": {
+        "added": "{count, plural, one {# avainsana lisätty} other {# avainsanaa lisätty}}",
+        "add": "Lisää {count, plural, one {# avainsana} other {# avainsanaa}}",
+        "alreadyTracked": "Jo seurannassa",
+        "aboutPage": "(noin {cost, number, ::currency/USD}/sivu)",
+        "budgetExhausted": "Kuukauden sijoitustarkistusbudjetti on käytetty.",
+        "cancel": "Peruuta",
+        "choose": "Valitse avainsanat",
+        "clear": "Tyhjennä",
+        "connection": "Yhteys",
+        "connectionLabel": "DataForSEO-yhteys",
+        "description": "Käyttää DataForSEO-tiliäsi. Välimuistissa olevat tulokset voi avata uudelleen maksutta, kunnes ne vanhenevat.",
+        "drawerDescription": "Avainsanat, joilla sivustosi jo sijoittuu, järjestettynä arvioidun liikenteen mukaan.",
+        "drawerTitle": "Tuo DataForSEO:sta",
+        "estimatedTraffic": "Arv. liikenne",
+        "import": "Tuo DataForSEO:sta",
+        "importFor": "Tuo avainsanat, joilla {domain} sijoittuu",
+        "inDraft": "Luonnoksessa",
+        "keyword": "Avainsana",
+        "load": "Lataa seuraavat 100",
+        "lookupFailed": "Sijoittuneiden avainsanojen haku epäonnistui. Yritä uudelleen.",
+        "needsReauth": "DataForSEO-valtuutus on vanhentunut.",
+        "noDomain": "Lisää kelvollinen projektin domain ennen sijoittuneiden avainsanojen hakua.",
+        "noSource": "Sopivaa DataForSEO-yhteyttä ei ole käytettävissä.",
+        "position": "Sijoitus",
+        "rateLimited": "Palveluntarjoajan pyyntöraja tuli vastaan. Yritä pian uudelleen.",
+        "raiseBudget": "Nosta budjettia",
+        "reconnect": "Yhdistä DataForSEO uudelleen",
+        "remaining": "{selected, number}/{available, number} valittu",
+        "select": "Valitse {keyword}",
+        "selectAll": "Valitse kaikki",
+        "selectKeyword": "Valitse avainsana",
+        "spent": "Kulutettu tässä istunnossa: {cost, number, ::currency/USD}{cached, select, yes {. Sivu {page, number} välimuistissa.} other {}}",
+        "table": "Sijoittuneiden avainsanojen ehdotukset",
+        "top": "Top 3 liikenteen mukaan",
+        "tracked": "Jo seurannassa",
+        "unsupportedLocation": "Sijoittuneiden avainsanojen haku ei ole saatavilla tälle sijainnille DataForSEO:ssa.",
+        "use": "Käytä {count, plural, one {# avainsanaa} other {# avainsanaa}}",
+        "variants": "+{count, plural, one {# muunnelma} other {# muunnelmaa}}",
+        "volume": "Hakuvolyymi"
+      },
+      "placeholder": "Yksi avainsana riville",
+      "saveError": "Avainsanoja ei voitu tallentaa. Yritä uudelleen.",
+      "summary": "{keywords, plural, one {# uniikki avainsana} other {# uniikkia avainsanaa}}{duplicates, plural, =0 {} one { · # kaksoisrivi ohitettu} other { · # kaksoisriviä ohitettu}}",
+      "tooLong": "Avainsanojen enimmäispituus on {maximum, plural, one {# merkki} other {# merkkiä}}. Sen ylittää {count, plural, one {# rivi} other {# riviä}}.",
+      "skip": "Ohita avainsanojen lisäys ja avaa ensimmäinen tarkistus",
+      "skipLabel": "Ohita toistaiseksi",
+      "title": "Avainsanat",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Kirjaudu ulos",
+    "navigation": {
+      "back": "Takaisin",
+      "continue": "Jatka",
+      "savingKeywords": "Tallennetaan avainsanoja...",
+      "viewDashboard": "Näytä kojelauta"
+    },
+    "metadata": {
+      "description": "Perusta bisibility-projekti.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Lisää markkina",
+      "another": "Toinen markkina",
+      "drawer": {
+        "active": "{market} on jo aktiivinen.",
+        "allLanguages": "Kaikki kielet",
+        "archived": "{market} on arkistoitu. Palauta se kohdasta Markkinat ennen käyttöä.",
+        "cancel": "Peruuta",
+        "country": "Maa",
+        "create": "Luo markkina",
+        "createFailed": "Markkinaa ei voitu luoda.",
+        "customName": "Oma nimi (valinnainen)",
+        "description": "Sijainti ja kieli, joita seuraat yhdessä.",
+        "language": "Kieli",
+        "location": "Sijainti",
+        "locationHint": "Oletuksena on valittu koko maa. Hae, jos haluat seurata kaupunkia tai aluetta.",
+        "marketDefinition": "Markkinan määrittely",
+        "marketName": "Markkinan nimi",
+        "newMarket": "Uusi markkina",
+        "newSchedule": "Uusi ajastus",
+        "noLocationResults": "Ei vastaavaa aluetta tai kaupunkia. Kokeile toista nimeä tai valitse koko maa.",
+        "searchAllLanguages": "Hae kaikista kielistä",
+        "searchLocations": "Hae alueita ja kaupunkeja",
+        "searchingLocations": "Haetaan alueita ja kaupunkeja...",
+        "suggested": "Ehdotetut",
+        "backToMarket": "Takaisin markkinaan"
+      },
+      "errors": {
+        "createProjectFirst": "Luo projekti ennen markkinoiden lisäämistä."
+      },
+      "maximum": "Enimmäismäärä valittu ({count, plural, one {# markkina} other {# markkinaa}}).",
+      "remove": "Poista {market} / {language}",
+      "title": "Markkinat"
+    },
+    "page": {
+      "description": "Muutama nopea vaihe, niin pääset seuraamaan verkkosivustoasi.",
+      "title": "Perusta projektisi",
+      "backToProjects": "Takaisin projekteihin"
+    },
+    "projectOptions": {
+      "importError": "Projektin tuontia ei voitu avata.",
+      "openingImport": "Avataan tuontia...",
+      "restoreProject": "Palauta projekti",
+      "restoreProjectTooltip": "Tuo projektipaketti toisesta bisibility-instanssista. Siitä luodaan yksi paikallinen projekti ja sen tiedot palautetaan. Palveluntarjoajan tunnuksia ja API-avaimia ei sisällytetä.",
+      "sampleProject": "Lataa malliprojekti",
+      "sampleHelp": "Lataa väliaikaisen malliprojektin ja ohittaa loput käyttöönotosta.",
+      "moreOptions": "Lisää"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "kumppanilinkki",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Kattaa myös avainsanatutkimuksen ja vaikeusasteen.",
+          "costCaption": "Maksu per tarkistus - noin 0,004-0,008 $",
+          "costDetail": "Veloitus tehdään USD-valuutassa valitun hakusyvyyden mukaan: top 10 -syvyydellä noin 0,004-0,008 $ ja top 100 -syvyydellä noin 0,022-0,044 $, koska muokatuilta näyttävät hakutulokset luetaan vielä kerran. Voit poistaa palautetut tulokset käytöstä projektin asetuksista, jolloin tarkistuksesta veloitetaan yksi sivu. Uudet tilit saavat kokeilukrediittejä 1 $:n arvosta. Täydennykset alkavat 50 $:sta, eikä kyse ole kuukausimaksusta.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Hanki API-tunnukset",
+        "group": "SERP-palveluntarjoaja",
+        "label": "Valitse palveluntarjoaja",
+        "notice": "Yhteydet tallennetaan palveluntarjoajittain - vaihtaminen ei katkaise yhteyttä.",
+        "serpapi": {
+          "capability": "Vain sijoitustarkistuksia.",
+          "costCaption": "Pakettiin perustuva - kuukausittainen hakukiintiö, 250 hakua/kk maksutta",
+          "costDetail": "Paketteihin sisältyy kuukausittaisia hakuja, ilmaisessa paketissa 250. Top-N-tarkistus käyttää enintään yhden haun jokaista 10 tulosta kohden, usein vähemmän, jos osuma löytyy aikaisin.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Yhdistetty",
+          "dirty": "Tallentamattomia muutoksia",
+          "failed": "Testi epäonnistui",
+          "idle": "Ei yhdistetty",
+          "tested": "Vahvistettu"
+        },
+        "tooltip": "Ajantasaiset sijoitukset tulevat tuetulta palveluntarjoajalta. Valitse käyttötapa kohdassa Palveluntarjoajat. Voit lisätä avainsanat ensin ja valita lähteen myöhemmin."
+      },
+      "credentials": {
+        "connected": "{provider} yhdistetty",
+        "fields": {
+          "apiKey": "API-avain",
+          "apiLogin": "API-käyttäjätunnus",
+          "apiPassword": "API-salasana",
+          "apiPasswordDescription": "Käytä API-salasanaa, älä tilin salasanaa.",
+          "apiPasswordPlaceholder": "API-salasana",
+          "apiKeyPlaceholder": "Yksityinen API-avaimesi",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Tallennettu ja salattu. Jätä tyhjäksi, jos haluat säilyttää nykyisen arvon, tai kirjoita uusi arvo sen tilalle.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Jätä tunnukset tyhjiksi, jos haluat säilyttää tallennetun yhteyden.",
+        "save": "Tallenna yhteys",
+        "saveHint": "Testaa tunnukset ja tallenna.",
+        "test": "Testaa yhteys",
+        "failed": "Yhteystesti epäonnistui. Tarkista tunnukset ja yritä uudelleen.",
+        "title": "API-tunnukset",
+        "verified": "{provider} vahvistettu"
+      },
+      "errors": {
+        "costPrecision": "Käytä enintään 4 desimaalia.",
+        "credentialTooLong": "Tunnuksissa saa olla enintään {maximum, plural, one {# merkki} other {# merkkiä}}.",
+        "loginRequired": "Anna API-käyttäjätunnus.",
+        "save": "Palveluntarjoajan yhteyttä ei voitu tallentaa. Yritä uudelleen.",
+        "saveBeforeContinue": "Tallenna palveluntarjoaja ennen jatkamista.",
+        "secretRequired": "Anna API-salasana.",
+        "test": "Palveluntarjoajan yhteyttä ei voitu testata. Yritä uudelleen.",
+        "testBeforeConnect": "Testaa {provider} ennen yhdistämistä."
+      },
+      "modal": {
+        "cancel": "Peruuta",
+        "save": "Tallenna yhteys",
+        "title": "Yhdistä palveluntarjoaja"
+      },
+      "searchConsole": {
+        "label": "Search Console · Valinnainen",
+        "tooltip": "Search Console näyttää kyselyt, joilla sivustosi jo sijoittuu. Maksuton tuonti avainsanaehdotuksia varten; sillä ei voi tarkistaa sijoituksia."
+      },
+      "title": "Sijoitustiedot",
+      "skip": "Ohita palveluntarjoajan yhdistäminen ja lisää avainsanat keskeytettyinä",
+      "skipLabel": "Ohita toistaiseksi",
+      "video": {
+        "dataforseo": {
+          "description": "Luo tili, etsi API-tunnukset ja vahvista tili.",
+          "title": "DataForSEO-tilin käyttöönotto"
+        },
+        "serpapi": {
+          "description": "Luo tili ja etsi API-avain.",
+          "title": "SerpApi-tilin käyttöönotto"
+        },
+        "watch": "Katso käyttöönotto-ohje"
+      },
+      "description": "Valitse, miten sijoitustarkistukset tehdään. Voit muuttaa tätä myöhemmin kohdassa Palveluntarjoajat."
+    },
+    "residency": {
+      "message": "Tietosi tallennetaan ja käsitellään alueella {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Vaihda mittauskokonaisuus",
+        "connect": "Yhdistä",
+        "connecting": "Yhdistetään...",
+        "loading": "Ladataan mittauskokonaisuuksia...",
+        "otherAccount": "Käytä toista tiliä",
+        "select": "Valitse mittauskokonaisuus",
+        "useSelected": "Käytä valittua omaisuutta"
+      },
+      "description": "Maksuton - tuo todelliset kyselyt, klikkaukset ja näyttökerrat. API-avainta ei tarvita.",
+      "drawer": {
+        "description": "Valitse yhdistetyn Google-tilisi palauttama omaisuus.",
+        "noProperties": "Tällä tilillä ei ole vahvistettuja Search Console -mittauskokonaisuuksia. Vahvista mittauskokonaisuus tai yhdistä toinen Google-tili.",
+        "property": "Search Console -omaisuus",
+        "title": "Valitse Search Console -mittauskokonaisuus"
+      },
+      "errors": {
+        "connectionFailed": "Search Console -yhteys epäonnistui.",
+        "propertiesLoad": "Omaisuuksia ei voitu ladata. Yritä uudelleen tai yhdistä tili uudelleen.",
+        "reconnect": "Yhdistä Google-tili uudelleen, jotta voit vaihtaa omaisuutta.",
+        "selectionUnavailable": "Mittauskokonaisuuden valinta ei ole käytettävissä."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "niiden luomista varten.",
+        "before": "Search Console -OAuthia ei ole määritetty tässä instanssissa. Aseta",
+        "guide": "käyttöönotto-ohje",
+        "guideBefore": "Katso",
+        "message": "Search Console -OAuthia ei ole määritetty tässä instanssissa. Aseta <clientId>GOOGLE_CLIENT_ID</clientId> ja <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Katso ohjeet niiden luomiseen <guide>käyttöönotto-ohjeesta</guide>."
+      },
+      "status": {
+        "connected": "Yhdistetty",
+        "ready": "Valmis yhdistettäväksi"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Aja se ja avaa kojelauta",
+        "title": "Ensimmäinen tarkistus"
+      },
+      "keywords": {
+        "description": "Avainsanat ja seurannan oletukset",
+        "title": "Avainsanat"
+      },
+      "provider": {
+        "description": "Sijoitustarkistukset ja hakuinsightit",
+        "title": "Sijoitustiedot"
+      },
+      "website": {
+        "description": "Nimi ja domain",
+        "title": "Verkkosivusto"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Vahvista verkkotunnus",
+        "description": "Valinnainen - avaa maksuton tarkistus"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, valmis",
+      "steps": "Onboardingin vaiheet",
+      "progress": "Onboardingin eteneminen",
+      "stepCount": "Vaihe {currentStep, number}/{totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Käyttöönotto",
+      "watchProviderSetup": "Katso palveluntarjoajan käyttöönotto",
+      "watchSetup": "Katso käyttöönottovideo"
+    },
+    "tracking": {
+      "bothDevices": "Tietokone, mobiili",
+      "depth": "SERP-syvyys",
+      "depthHelp": "Tarkistettavat hakutulokset: Top {depth, number}. Tätä heikommat sijoitukset näytetään tilassa ”ei löydy”, eivätkä ne laukaise hälytyksiä. {visibilityDepth, plural, =0 {} other {Valitse tarkistussyvyydeksi vähintään Top #, jotta näkyvyys päivittyy.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Koskee näitä avainsanoja. Jokaista avainsanaa voi muuttaa myöhemmin.",
+      "devices": "Laitteet",
+      "frequency": "Tiheys",
+      "moreChecks": "Useampi sijainti tai laite tarkoittaa useampia palveluntarjoajan tarkistuksia.",
+      "title": "Seurannan oletukset",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Tarkistetaan verkkosivustoa...",
+      "description": "Anna seurattava verkkosivusto.",
+      "errors": {
+        "projectLimit": "Tällä tilillä voi olla enintään {limit, plural, one {# projekti} other {# projektia}}. Poista projekti ennen uuden luomista.",
+        "invalid": "Anna verkkosivusto, esimerkiksi example.com.",
+        "required": "Anna verkkosivustosi.",
+        "tooLong": "Anna lyhyempi verkkosivuston URL.",
+        "updateUnavailable": "Verkkosivuston muuttaminen ei ole käytettävissä. Yritä uudelleen."
+      },
+      "label": "Verkkosivustosi",
+      "matchingHint": "www ja kaikki domainisi alidomainit lasketaan omiksesi - täsmäys on toistaiseksi kiinteä, rajauskohtainen hallinta on tulossa.",
+      "placeholder": "https://example.com",
+      "projectName": "Projektin nimi: {name}",
+      "projectNameFallback": "Verkkosivustoa käytetään projektin nimenä.",
+      "saving": "Tallennetaan projektia...",
+      "trackingStarted": "{domain} seurannassa {date} alkaen",
+      "trackingStartedDescription": "Tällä verkkosivustolla on sijoitustarkistuksia. Jos haluat seurata toista verkkosivustoa, luo uusi projekti.",
+      "title": "Verkkosivusto",
+      "freeCheckHint": "Vahvista verkkotunnuksen omistajuus seuraavassa vaiheessa, niin saat 1 maksuttoman tarkistuksen jopa 25 avainsanalle (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Vahvista verkkotunnuksen omistajuus",
+      "optionalBadge": "Valinnainen",
+      "description": "Vahvista omistavasi tämä sivusto, niin saat 1 maksuttoman sijoitustarkistuksen jopa 25 avainsanalle (0 USD, sivu 1). Voit vahvistaa sen myös myöhemmin projektin asetuksissa.",
+      "verifiedBanner": "Verkkotunnus vahvistettu - maksuton tarkistus enintään 25 avainsanalle (0 USD) on avattu. Jatka lisäämällä avainsanoja.",
+      "gscTitle": "Nopein: Google Search Console",
+      "gscDescription": "1 klikkauksen vahvistus, kun Google-tilisi omistaa jo tämän kohteen, sekä suosituimpien hakujen ehdotukset seuraavassa vaiheessa.",
+      "dnsTitle": "Tai vahvista DNS TXT-tietueella",
+      "dnsDescription": "Lisää yksi TXT-tietue DNS-palveluntarjoajallasi ja tarkista vahvistus tässä.",
+      "haveOwnKey": "Onko sinulla oma SERP API -avain?",
+      "connectOwnKey": "Yhdistä API-avain",
+      "skipForNow": "Ohita toistaiseksi",
+      "backToVerifyPrompt": "Haluatko ensin maksuttoman tarkistuksen enintään 25 avainsanalle (0 USD)?",
+      "backToVerify": "Vahvista verkkotunnus",
+      "freeCheckBadge": "1 maksuton tarkistus · enintään 25 avainsanaa · 0 USD",
+      "gscBadge": "Nopein",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Luo projekti",
+      "description": "Anna verkkosivustosi osoite — voit määrittää kaiken muun myöhemmin sovelluksessa.",
+      "submit": "Luo projekti",
+      "freeCheckNote": "Projektin luonnin jälkeen vahvista verkkotunnuksesi Aloitus-näkymässä avataksesi 1 maksuttoman tarkistuksen enintään 25 avainsanalle (0 USD)."
+    }
+  }
+}

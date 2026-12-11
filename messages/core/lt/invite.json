@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Priimti pakvietimą",
+    "alreadyUsed": "Šis pakvietimas jau panaudotas",
+    "alreadyUsedBody": "Pakvietimas jau buvo priimtas arba pakeistas naujesniu.",
+    "expires": "Galioja iki",
+    "expired": "Šis pakvietimas nebegalioja",
+    "expiredBody": "Paprašykite projekto administratoriaus atsiųsti naują pakvietimą.",
+    "goToSignIn": "Eiti į prisijungimą",
+    "invalid": "Pakvietimas nerastas",
+    "invalidBody": "Patikrinkite nuorodą arba paprašykite siuntėjo atsiųsti pakvietimą dar kartą.",
+    "invitedEmail": "Pakviestas el. pašto adresas",
+    "join": "Prisijungti prie {project}",
+    "metadataDescription": "Priimkite bisibility projekto pakvietimą.",
+    "mismatchedAccount": "Esate prisijungę kaip {current}. Norėdami priimti šį pakvietimą, prisijunkite kaip {invited}.",
+    "oneTimeCodeSent": "Išsiuntėme vienkartinį kodą adresu <address>{email}</address>.",
+    "role": "Vaidmuo",
+    "roles": {
+      "admin": "Administratorius",
+      "member": "Redaktorius",
+      "viewer": "Stebėtojas"
+    },
+    "sendSignInCode": "Siųsti prisijungimo kodą",
+    "signInCode": "Prisijungimo kodas",
+    "signOut": "Atsijungti",
+    "teamInvite": "Komandos pakvietimas",
+    "validEmail": "Įveskite galiojantį el. pašto adresą.",
+    "verifyAndReturn": "Patvirtinti ir grįžti prie pakvietimo",
+    "verifyCode": "Įveskite 6 skaitmenų kodą.",
+    "verifyFailed": "Įvyko klaida. Bandykite dar kartą.",
+    "capacityReached": "Šioje paskyroje negalima pridėti dar vieno komandos nario. Paprašykite projekto savininko peržiūrėti savo planą."
+  }
+}

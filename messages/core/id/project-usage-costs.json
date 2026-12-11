@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Paket, anggaran provider dan total biaya SEO-mu.",
+    "lifetimeHint": "Biaya Lifetime dibagi selama 36 bulan. Bulan tidak penuh dihitung proporsional.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Biaya SEO bulan ini",
+      "seoHint": "Bagian proyek ini",
+      "provider": "Operasi provider",
+      "providerHint": "Pengecekan peringkat, riset dan run AI",
+      "subscriptions": "Langganan",
+      "subscriptionsHint": "Tool berlangganan",
+      "custom": "Item kustom",
+      "customHint": "Item sekali bayar",
+      "empty": "Belum ada yang tercatat untuk bulan ini."
+    },
+    "card": {
+      "title": "Langganan",
+      "description": "Jumlah yang kamu bayar, bukan harga vendor.",
+      "add": "Tambah biaya",
+      "emptyTitle": "Pantau biaya SEO-mu",
+      "emptyDescription": "Tambahkan tool yang kamu bayar, agar laporan bisa menampilkan biaya di samping hasil. Penggunaan dari provider tersambung terlacak otomatis.",
+      "menu": "Tindakan untuk {name}",
+      "edit": "Edit",
+      "end": "Akhiri",
+      "delete": "Hapus",
+      "deleteTitle": "Hapus biaya ini?",
+      "deleteBody": "Tindakan ini menghapus {name} dari biaya SEO-mu.",
+      "cancel": "Batal",
+      "columns": {
+        "item": "Item",
+        "type": "Tipe",
+        "plan": "Paket",
+        "perMonth": "Biaya bulanan",
+        "actions": "Tindakan",
+        "project": "Bagian proyek ini"
+      },
+      "deleteShared": "Item ini juga dipakai oleh {count, plural, other {# proyek lain}}. Menghapusnya akan menghapus item dari semua proyek."
+    },
+    "kinds": {
+      "seo_tool": "Tool SEO",
+      "ai": "AI",
+      "analytics": "Analitik",
+      "custom": "Kustom"
+    },
+    "billing": {
+      "monthly": "Bulanan",
+      "yearly": "Tahunan",
+      "lifetime": "Lifetime",
+      "one_off": "Sekali bayar"
+    },
+    "notes": {
+      "trialUntil": "trial hingga {date}",
+      "discountUntil": "-{percent, number}% hingga {date}"
+    },
+    "drawer": {
+      "addTitle": "Tambah biaya",
+      "editTitle": "Edit biaya",
+      "tool": "Tool",
+      "name": "Tool kustom",
+      "suggest": "Tidak ada di daftar? Usulkan",
+      "plan": "Paket",
+      "planHint": "Ketik nama paket, atau pilih yang umum.",
+      "billing": "Tagihan",
+      "amount": "Jumlah",
+      "currency": "Mata uang",
+      "priceChanges": "Trial dan diskon",
+      "trialUntil": "Trial gratis hingga",
+      "discount": "Diskon",
+      "percent": "Persen",
+      "money": "Jumlah",
+      "forMonths": "Selama beberapa bulan",
+      "untilDate": "Hingga tanggal",
+      "months": "Bulan",
+      "none": "Tidak ada",
+      "partial": "Hanya sebagian biaya ini yang dialokasikan untuk proyek ini",
+      "partialHint": "Hanya bagian yang dipilih yang dihitung untuk proyek ini.",
+      "lands": "{amount} per bulan masuk ke proyek ini",
+      "landsOnce": "{amount} masuk ke proyek ini",
+      "started": "Dimulai",
+      "footnote": "Jumlah yang kamu bayar, bukan harga vendor",
+      "cancel": "Batal",
+      "submit": "Tambah biaya",
+      "save": "Simpan",
+      "then": "lalu",
+      "until": "hingga",
+      "aMonth": "per bulan",
+      "saveError": "Biaya ini tidak bisa disimpan.",
+      "errors": {
+        "amount": "Masukkan jumlah.",
+        "name": "Masukkan nama.",
+        "projects": "Sertakan proyek ini.",
+        "percent": "Masukkan persen dari 0 sampai 100, dengan maksimal dua angka desimal.",
+        "trial": "Trial harus berakhir pada atau setelah tanggal mulai.",
+        "discount": "Masukkan diskon dan kapan berakhirnya.",
+        "date": "Masukkan tanggal yang valid.",
+        "customType": "Masukkan maksimal 80 karakter."
+      },
+      "nameHint": "Nama yang kamu beri untuk tool ini, ditampilkan di daftar langganan.",
+      "description": "Lacak pengeluaran proyek untuk ringkasan biaya yang lebih jelas.",
+      "customType": "Tipe kustom",
+      "customTypeHint": "Misalnya, hosting, CRM atau desain."
+    }
+  }
+}

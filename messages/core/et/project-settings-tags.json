@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Märksõnad",
+      "pages": "Lehed",
+      "rule": "Reegel",
+      "tag": "Silt",
+      "actions": "Toimingud",
+      "usedIn": "Kasutusel"
+    },
+    "delete": {
+      "cancel": "Tühista",
+      "confirm": "Eemalda silt",
+      "error": "Silti ei õnnestunud eemaldada.",
+      "title": "Kas eemaldada {name}?",
+      "usageBothManyKeywords": "Seda kasutavad {keywordCount, number} märksõna ja {segmentCount, plural, one {# segment.} other {# segmenti.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {Seda kasutavad 1 märksõna ja # segment.} other {Seda kasutavad 1 märksõna ja # segmenti.}}",
+      "usageKeywordOnly": "{count, plural, one {Seda kasutab # märksõna.} other {Seda kasutab # märksõna.}}",
+      "usageSegmentOnly": "{count, plural, one {Seda kasutab # segment.} other {Seda kasutab # segmenti.}}"
+    },
+    "empty": "Silte veel pole.",
+    "lead": "Üks siltide komplekt kogu projekti jaoks, mida kasutatakse lehtedel ja märksõnadel.",
+    "menu": "Rohkem toiminguid sildile {name}",
+    "menuDelete": "Kustuta",
+    "menuEdit": "Muuda reeglit",
+    "menuMerge": "Ühenda sildiga...",
+    "menuRename": "Nimeta ümber",
+    "merge": {
+      "alerts": "{count, plural, one {# märguanne} other {# märguannet}}",
+      "cancel": "Tühista",
+      "choose": "Silt",
+      "confirm": "Ühenda",
+      "error": "Silti ei õnnestunud ühendada.",
+      "keywordSegments": "{count, plural, one {# märksõnasegment} other {# märksõnasegmenti}}",
+      "keywords": "{count, plural, one {# märksõna} other {# märksõna}}",
+      "none": "Midagi muud seda silti ei kasuta. See kustutatakse.",
+      "pages": "{count, plural, one {# leht} other {# lehte}}",
+      "rule": "Lehe reegel teisaldatakse, sest sildil {target} seda pole.",
+      "savedViews": "{count, plural, one {# salvestatud vaade} other {# salvestatud vaadet}}",
+      "summary": "Sildile {target} teisaldatakse: {counts}.",
+      "title": "Ühenda {name} sildiga"
+    },
+    "new": "Uus silt",
+    "rename": {
+      "cancel": "Tühista",
+      "confirm": "Nimeta ümber",
+      "error": "Silti ei õnnestunud ümber nimetada.",
+      "exists": "{name} on juba olemas. Ühenda hoopis sellega.",
+      "label": "Uus nimi",
+      "required": "Sisesta sildi nimi.",
+      "title": "Nimeta {name} ümber",
+      "tooLong": "Sildi nimi võib olla kuni 48 märki pikk."
+    },
+    "rule": {
+      "hand": "käsitsi",
+      "none": "-",
+      "sitemap": "saidikaart",
+      "urls": "{count, plural, one {# URL} other {# URL-i}}"
+    },
+    "ruleLead": "Reegel hoiab silti sobivatel lehtedel, sh hiljem lisatud lehtedel.",
+    "tableLabel": "Projekti sildid",
+    "usage": {
+      "alert": "{count, plural, one {# märguanne} other {# märguannet}}",
+      "keywordSegment": "{count, plural, one {# märksõnasegment} other {# märksõnasegmenti}}",
+      "none": "pole veel kasutusel",
+      "savedView": "{count, plural, one {# salvestatud vaade} other {# salvestatud vaadet}}",
+      "tooltipAlerts": "Märguanded: {names}",
+      "tooltipKeywordSegments": "Märksõnasegmendid: {names}",
+      "tooltipSavedViews": "Salvestatud vaated: {names}"
+    },
+    "where": {
+      "body": "Lehtede filter, „Sildi järgi“ ja „Võrdle“. Rank Trackeri filter ja salvestatud vaated. Märguandereegli sihtobjekt. Töölaua filter „Kõik sildid“.",
+      "title": "Kus sildid töötavad"
+    }
+  }
+}

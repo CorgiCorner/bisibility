@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Izpildes",
+      "runsSections": "Izpilžu sadaļas",
+      "schedules": "Grafiki"
+    },
+    "filters": {
+      "active": "Aktīvas",
+      "all": "Visas",
+      "allSources": "Visi avoti",
+      "allStatuses": "Visi statusi",
+      "finished": "Pabeigtas",
+      "needsAttention": "Nepieciešama uzmanība",
+      "rankChecks": "Pozīciju pārbaudes",
+      "runSource": "Izpildes avots",
+      "runStatus": "Izpildes statuss",
+      "searchConsole": "Search Console",
+      "source": "Avots:",
+      "status": "Statuss:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Pārskatiet izpilžu vēsturi vai izvēlieties citu statusu, lai atrastu pabeigtos darbus.",
+      "activeTitle": "Nav notiekošu izpilžu",
+      "clearFilters": "Notīrīt filtrus",
+      "filteredDescription": "Mainiet vai notīriet filtrus, lai redzētu citas izpildes.",
+      "filteredTitle": "Nav atbilstošu izpilžu",
+      "historyDescription": "Pozīciju pārbaudes, Prompt Tracker izpildes un Search Console importi tiks rādīti šeit.",
+      "historyTitle": "Vēl nav nevienas izpildes",
+      "loadError": "Izpildes neizdevās ielādēt",
+      "manageSchedules": "Pārvaldīt grafikus",
+      "nextPage": "Nākamā lapa",
+      "openSearchConsole": "Atvērt Search Console",
+      "plannedDescription": "Ieplānotās pozīciju pārbaudes parādās šeit pirms to sākuma.",
+      "plannedSearchConsoleDescription": "Search Console importiem nav grafiku.",
+      "plannedSearchConsoleTitle": "Nav gaidāmo Search Console izpilžu",
+      "plannedTitle": "Nav gaidāmo izpilžu",
+      "returnToFirstPage": "Atgriezties pirmajā lapā",
+      "runCount": "{count, plural, one {# izpilde} zero {# izpilžu} other {# izpildes}}",
+      "runs": "Izpildes",
+      "searchConsoleDescription": "Importējiet Search Console datus, lai šeit tiktu saglabāta to izpilžu vēsture.",
+      "searchConsoleTitle": "Vēl nav Search Console izpilžu",
+      "staleDescription": "Kursors vairs neatbilst šiem filtriem. Lai turpinātu, atgriezieties pirmajā lapā.",
+      "staleTitle": "Šī sadaļas „Izpildes“ lapa ir novecojusi",
+      "tryAgainDescription": "Mēģiniet vēlreiz. Ja problēma atkārtojas, atgriezieties pirmajā lapā.",
+      "upcomingRuns": "Gaidāmās izpildes",
+      "viewHistory": "Skatīt izpilžu vēsturi"
+    },
+    "table": {
+      "actions": "Darbības",
+      "actual": "faktiskās",
+      "cost": "Izmaksas",
+      "finalizedDays": "Finalizētās dienas",
+      "notAvailable": "Nav pieejams",
+      "notStarted": "Nav sākts",
+      "operation": "Uzdevums",
+      "plannedUpdateFailed": "Ieplānoto izpildi neizdevās atjaunināt. Mēģiniet vēlreiz.",
+      "progress": "Progress",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Projekta izpildes",
+      "rankCheck": "Pozīciju pārbaude",
+      "rankCheckApi": "API pozīciju pārbaude",
+      "rankCheckManual": "Manuāla pozīciju pārbaude",
+      "rankCheckRetry": "Atkārtota pozīciju pārbaude",
+      "rankCheckScheduled": "Ieplānota pozīciju pārbaude",
+      "scope": "Tvērums",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console imports",
+      "started": "Sākts",
+      "status": "Statuss",
+      "statusLegend": "Statusu skaidrojums",
+      "submitted": "Iesniegts",
+      "targets": "Mērķi",
+      "type": "Tips",
+      "unit": "Vienība",
+      "updatingPlannedRun": "Atjaunina ieplānoto izpildi",
+      "keywordCount": "{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+      "reviewIssue": "Pārskatīt problēmu",
+      "reviewUsage": "Pārskatīt budžetu un lietojumu",
+      "usageUnconfirmed": "Lietojums jāapstiprina",
+      "connectProvider": "Pievienojiet pakalpojumu sniedzēju, kas to atbalsta",
+      "providerUnavailable": "Pakalpojumu sniedzējs nav pieejams",
+      "workerUnavailable": "Fona process nav pieejams",
+      "marketPaused": "Tirgus ir apturēts",
+      "noActiveKeywords": "Nav aktīvu atslēgvārdu",
+      "reviewBlocker": "Pārskatiet, kas kavē šo izpildi",
+      "targetProgress": "{completed, number} / {total, plural, zero {# mērķu} one {# mērķis} other {# mērķi}}",
+      "dayProgress": "{completed, number} / {total, plural, zero {# finalizētu dienu} one {# finalizēta diena} other {# finalizētas dienas}}",
+      "aiTrackingRun": "Prompt Tracker mērījums",
+      "sampleCount": "Paraugi: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, zero {# paraugu} one {# paraugs} other {# paraugi}}",
+      "costUnknown": "Izmaksas nav apstiprinātas",
+      "knownCost": "Zināmās izmaksas {cost} + neapstiprinātā daļa",
+      "actualCost": "Izmaksas {cost}",
+      "planRequired": "Bloķēts: nepieciešams plāns",
+      "verifyProvider": "Bloķēts: pārbaudiet pakalpojumu sniedzēju",
+      "blockReason": "Bloķēts: {reason}"
+    },
+    "actions": {
+      "actionsFor": "Darbības: {title}",
+      "deleteRun": "Dzēst izpildi",
+      "plannedUpdateFailed": "Ieplānoto izpildi neizdevās atjaunināt. Mēģiniet vēlreiz.",
+      "runNow": "Izpildīt tagad",
+      "skipOnce": "Izlaist vienreiz",
+      "viewDetails": "Skatīt sīkāku informāciju"
+    },
+    "timeline": {
+      "all": "Visas",
+      "active": "Notiekošās",
+      "upcoming": "Gaida sākumu",
+      "history": "Vēsture",
+      "sections": "Izpilžu laika skala",
+      "activeHint": "Vispirms sāktās",
+      "upcomingHint": "Tuvākās vispirms.",
+      "historyHint": "Vispirms nesen pabeigtās",
+      "noActiveKeywords": "Nav aktīvu atslēgvārdu",
+      "when": "Kad",
+      "finishedAt": "Pabeigts",
+      "plannedFor": "Ieplānots",
+      "retryFrom": "Atkārtot no",
+      "readyFrom": "Gatavs no",
+      "parallelWorkers": "Fona procesi var darboties paralēli.",
+      "oldestFirst": "Senākās vispirms",
+      "newestFirst": "Jaunākās vispirms",
+      "waiting": "Gaida sākumu",
+      "waitingHint": "Izpildes, kas gaida sākumu. Datumi tiek rādīti atbilstoši reģistrētajam laikam.",
+      "due": "Sākuma laiks pagājis",
+      "dueHint": "Uzdevumi, kas gaida sākumu un kuru reģistrētais sākuma vai atkārtošanas laiks ir pagājis.",
+      "later": "Ieplānots vēlāk",
+      "laterHint": "Gaida nākamo ieplānoto laiku.",
+      "pastFailuresHint": "Iepriekšējās izpildes, kas beidzās ar problēmu. Tās nav izpildes, kas pašlaik gaida sākumu.",
+      "attention": "Nepieciešama uzmanība",
+      "pastScheduled": "Ieplānotais laiks pagājis",
+      "pastScheduledDays": "Nav sākta · {count, plural, one {# diena pēc ieplānotā laika} zero {# dienu pēc ieplānotā laika} other {# dienas pēc ieplānotā laika}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Ieplānots",
+        "description": "AI mērījums gaida sākumu."
+      },
+      "running": {
+        "label": "Notiek",
+        "description": "AI mērījuma paraugi tiek apstrādāti."
+      },
+      "completed": {
+        "label": "Pabeigts",
+        "description": "AI mērījums ir pabeigts."
+      },
+      "partial": {
+        "label": "Daļējs",
+        "description": "Veiksmīgi pabeigta tikai daļa no AI mērījuma."
+      },
+      "blocked": {
+        "label": "Bloķēts",
+        "description": "AI mērījumu neizdevās turpināt."
+      },
+      "failed": {
+        "label": "Neizdevās",
+        "description": "AI mērījums neizdevās."
+      },
+      "cancelled": {
+        "label": "Atcelts",
+        "description": "AI mērījums tika atcelts."
+      },
+      "skipped": {
+        "label": "Izlaists",
+        "description": "AI mērījums tika izlaists. Pārskatiet iemeslu."
+      },
+      "cost_limit_exceeded": {
+        "label": "Pārsniegts izmaksu ierobežojums",
+        "description": "AI mērījums tika izlaists, jo tika pārsniegts izmaksu ierobežojums."
+      },
+      "status_unavailable": {
+        "label": "Statuss nav pieejams",
+        "description": "AI mērījuma stāvokli neizdevās noteikt."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker rezultāti",
+      "back": "Atpakaļ uz izpildēm",
+      "next": "Nākamie paraugi",
+      "empty": "Šai izpildei netika saglabāti paraugi.",
+      "answer": "Saglabātā atbilde",
+      "citations": "Citētās lapas",
+      "observed": "Novērots",
+      "model": "Modelis",
+      "measurement": "Mērījums",
+      "measurements": {
+        "answer_present": "Atbilde pieejama",
+        "aio_not_present": "AI Overview nav",
+        "partial": "Daļējs rezultāts",
+        "unavailable": "Nav pieejams",
+        "failed": "Neizdevās",
+        "unknown": "Nezināms"
+      }
+    },
+    "summary": {
+      "title": "Pārbaudes kopsavilkums",
+      "withdrawn": "Šis kopsavilkums tika atsaukts.",
+      "down": "Lejup",
+      "up": "Uz augšu",
+      "failed": "Neizdevās",
+      "under_review": "Tiek pārskatīts",
+      "quiet": "Bez izmaiņām / jauns",
+      "unavailable": "Pārbaude nav pieejama",
+      "openRuns": "Atvērt izpildes lapā",
+      "thresholds": "Top {topN}; izmaiņa par {positionMove}+ pozīcijām",
+      "version": "Kopsavilkuma versija {version}",
+      "keyword": "Atslēgvārds",
+      "market": "Tirgus",
+      "positions": "Iepriekšējā → pašreizējā",
+      "incident": "{count, plural, one {# saistīts incidents} zero {# saistītu incidentu} other {# saistīti incidenti}}",
+      "run": "Izpilde {run}",
+      "classification": "Klasifikācija nolasīšanas brīdī: {classification}",
+      "noResult": "Nav rezultāta"
+    }
+  }
+}

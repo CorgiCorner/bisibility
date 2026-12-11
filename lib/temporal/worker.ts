@@ -46,6 +46,7 @@ import {
   ensureWeeklyDigestSchedule,
 } from "./maintenance-schedule-bootstrap";
 import { ensureMeteringMaintenanceSchedule } from "./metering-maintenance-bootstrap";
+import { ensureProjectOverviewRefreshSchedule } from "./project-overview-refresh-bootstrap";
 import { ensureProviderAccountCheckSchedule } from "./provider-account-check-bootstrap";
 import { ensureProviderUsageReconciliationSchedule } from "./provider-usage-reconcile-bootstrap";
 import { ensureRankCheckSearchAttributes } from "./search-attribute-bootstrap";
@@ -191,14 +192,15 @@ async function run() {
     const schedules = await runWorkerStartupStage("schedule-bootstrap", async () => {
       const rankCheckSchedulers = await startRankCheckSchedulers(schedulerMode);
       const retiredTrafficIntentSweepSchedule = await deleteRetiredTrafficIntentSweepSchedule();
-      const rankCheckRunsSchedule = ensureRankCheckRunsSchedule();
       const ensured = await Promise.all([
+        ensureRankCheckRunsSchedule(),
         deleteRetiredJobProcessorSchedule(),
         ensureAlertDeliverySweepSchedule(),
         ensureCheckNotificationSummariesSchedule(),
         ensureAuditPurgeSchedule(),
         ensureDomainRatingSchedule(),
         ensureDomainVerificationSchedule(),
+        ensureProjectOverviewRefreshSchedule(),
         ensureRankCheckRawPurgeSchedule(),
         ensureQueuedRankCheckRetentionSchedule(),
         ensureAlertDigestFlushSchedule(),
@@ -220,7 +222,6 @@ async function run() {
         ensurePresenceSyncSchedule(),
         safeOpsHeartbeatBootstrap(),
       ]);
-      ensured.push(await rankCheckRunsSchedule);
       ensured.push(
         retiredTrafficIntentSweepSchedule,
         {

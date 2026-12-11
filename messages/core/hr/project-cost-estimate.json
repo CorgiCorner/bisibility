@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Potrošnja nedostupna",
+      "headerUsageUnknown": "Potrošnja nepoznata",
+      "headerCapTooltip": "Otvorite odjeljak „Potrošnja” za ograničenja i detalje pružatelja.",
+      "headerNoCap": "Bez proračuna · Postavite ga",
+      "headerNoCapAria": "Proračun nije postavljen. Postavite ga.",
+      "headerUsed": "{percent} % potrošeno",
+      "headerAtLeastUsed": "Najmanje {percent} % potrošeno",
+      "headerUnderOne": "Manje od 1 % potrošeno",
+      "headerAtLeastUnderOne": "Određena potrošnja",
+      "headerExceeded": "Budžet premašen",
+      "headerUsageAria": "Potrošnja proračuna: {status}. Pogledajte detalje",
+      "headerNoLimit": "Bez ograničenja",
+      "headerWarning": "Upozorenje o proračunu",
+      "headerDetailsTitle": "Potrošnja projekta",
+      "headerCredits": "Krediti",
+      "headerOwnKeys": "Vaši ključevi",
+      "headerProject": "Budžet projekta",
+      "headerPartialDetail": "Dio potrošnje nije potvrđen.",
+      "headerReviewRequired": "Potrošnju treba pregledati"
+    },
+    "status": {
+      "unavailable": "Procjena nije dostupna.",
+      "retry": "Pokušaj ponovno",
+      "updating": "Osvježavanje procjene..."
+    },
+    "spendInfo": {
+      "aria": "O potrošnji pružatelja",
+      "description": "Vaše mjesečno ograničenje pružatelja i trenutačna potrošnja.",
+      "session": "{spent} u ovoj sesiji",
+      "details": "Detalji",
+      "setBudget": "Postavi proračun"
+    }
+  }
+}

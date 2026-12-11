@@ -113,6 +113,7 @@ const routeCases = [
       title: "Instance administration",
     })),
   { path: "/app/overview", pattern: "/app/overview", title: "Overview" },
+  { path: "/app/projects", pattern: "/app/projects", title: "Overview" },
   {
     path: appPath("prj_1", "alerts"),
     pattern: appPath("[project]", "alerts"),

@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-agentit",
+      "description": "Valitse työkalu, kopioi yksi komento ja liitä se päätteeseen. Siinä koko käyttöönotto.",
+      "copyCommand": "Kopioi komento ({agent})",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Aja sitten /mcp Claude Code -sovelluksessa kirjautuaksesi sisään."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex käyttää samaa OAuth-kirjautumista."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "Editori",
+        "note": "Asetukset, MCP, liitä sitten tiedostoon mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Sovellus",
+        "note": "Avaa ChatGPT Plugins, valitse + ja sitten Lisää mukautettu MCP-palvelin. Käytä MCP-URL-osoitetta ja OAuthia.",
+        "caveat": "Käyttöoikeus riippuu työtilan käytännöstä. Tämä bisibility-yhteys pyytää vain luku -oikeutta."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Avustaja",
+        "note": "Liitä tämä Grok Bot -keskusteluun, vahvista mukautetun MCP-palvelimen lisääminen ja kirjaudu sisään yhdistämiskortista. Tällöin bisibilityn suostumusnäyttö voi nimetä asiakkaaksi Cursorin ja kertoa, että se rekisteröitiin automaattisesti. Tämä on odotettua Grok Botissa.",
+        "caveat": "Maksulliset toiminnot, kuten sijoitustarkistukset ja backlink-analyysi, ovat kirjoitustyökaluja ja veloittavat projektin maksutapaa. Pyydä bottia vahvistamaan kustannus ennen niiden ajoa."
+      },
+      "claude-desktop": {
+        "label": "Claude (verkko ja työpöytä)",
+        "hint": "Liitin",
+        "note": "Mukauta, Liittimet, Lisää mukautettu liitin, liitä URL ja hyväksy kirjautuminen.",
+        "caveat": "Claude näyttää kaikki työkalut. Se kysyy ennen jokaista kirjoitustyökalua ensimmäisellä kerralla. Käytä Salli aina -valintaa vain työkaluille, joiden annat toimia valvomatta. Research ajaa työkaluja kysymättä, joten poista kirjoitustyökalut siellä käytöstä."
+      },
+      "other": {
+        "label": "Mikä tahansa MCP-asiakas",
+        "hint": "Manuaalinen",
+        "note": "Streamable HTTP ja OAuth-kirjautuminen. URL-osoitteessa ei ole avainta."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-päätepiste",
+      "description": "Käytätkö työkalua, jota ei ole listalla? Liitä tämä osoite siihen ja kirjaudu sisään bisibility-tililläsi.",
+      "copy": "Kopioi MCP-URL",
+      "selfHosted": "Self-hostaus? Käytä sen sijaan omaa osoitetta: '<your-instance>'/api/mcp",
+      "toolScope": "Vain luku -työkalut: {readOnly}/{total}. Asiakkaat ja hyväksytyt laajuudet voivat rajoittaa työkalujen saatavuutta. Maksulliset toiminnot, kuten sijoitustarkistukset ja backlink-analyysi, ovat kirjoitustyökaluja. Tallennetut raportit ja kustannusarviot ovat vain luettavissa."
+    },
+    "apiKey": {
+      "heading": "API-avain",
+      "scope": "Laajuus: {scope}",
+      "scopeRead": "Vain luku",
+      "scopeWrite": "Luku ja kirjoitus",
+      "scopeAdmin": "Täydet oikeudet",
+      "description": "Käytä tätä, kun jonkin pitää toimia ilman sinua, kuten yöllä ajettava skripti.{created, select, none {} other { {created}.}}",
+      "created": "Luotu {date}",
+      "manage": "Hallitse kohdassa Asetukset, Kehittäjät",
+      "none": "Ei vielä API-avainta. Projektin ylläpitäjät voivat luoda sen kohdassa Asetukset → Kehittäjät.",
+      "copyCurl": "Kopioi curl-esimerkki"
+    },
+    "skills": {
+      "heading": "Taidot",
+      "planned": "Suunniteltu",
+      "description": "Asentaa kaikki Bisibility-taidot Claude Codelle, Codexille, Cursorille ja muille Agent Skills -asiakkaille.",
+      "footer": "Kopioi yhden taidon komento tai lataa arkisto sieltä, missä sellainen on listattu.",
+      "copyCommand": "Kopioi asennuskomento",
+      "copySkill": "Kopioi asennuskomento ({skill})",
+      "archiveDownload": "Lataa arkisto",
+      "keyword-import": "Joukkolisäys, kaksoiskappaleiden poisto",
+      "provider-setup": "Yhdistä, tarkista avaimet",
+      "weekly-report": "Kooste muutoksista",
+      "keyword-clustering": "Ryhmittele hakutarkoituksen mukaan",
+      "seo-audit": "Priorisoidut SEO-korjaukset",
+      "availableCount": "{count, plural, one {# saatavilla} other {# saatavilla}}",
+      "domain-onboarding": "Ensimmäisen domainin käyttöönotto",
+      "bisibility": "Etsi oikea taito",
+      "ai-visibility-audit": "Tarkista brändinäkyvyys",
+      "keyword-opportunity-research": "Etsi avainsanamahdollisuuksia",
+      "rank-tracking-report": "Tarkista sijoitusmuutokset",
+      "alert-triage": "Selvitä sijoitushälytykset",
+      "backlink-profile-analysis": "Arvioi backlinkien laatu",
+      "team-api-governance": "Hallitse tiimin API-käyttöoikeutta",
+      "self-host-health": "Tarkista instanssin tila",
+      "competitor-analysis": "Vertaa kilpailijoiden tuloksia",
+      "competitive-landscape": "Kartoita kilpailukenttä",
+      "ai-prompt-research": "Valitse seurattavat kysymykset",
+      "local-seo": "Tarkastele paikallista karttanäkyvyyttä",
+      "project-setup": "Tallenna projektin konteksti ja seurannan asetukset",
+      "seo-coach": "Valitse seuraava SEO-taito",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-näkyvyys",
+        "setup-admin": "Käyttöönotto ja hallinta"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopioi kuvakkeen URL",
+      "description": "Käytä tätä kuvaketta, kun lisäät bisibilityn mukautettuna MCP-sovelluksena.",
+      "download": "Lataa PNG",
+      "heading": "MCP-sovelluksen kuvake",
+      "imageAlt": "bisibility-sovelluksen kuvake",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# tavu} other {# tavua}}) · alle 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopioi ChatGPT:n MCP-URL",
+        "description": "Luo liitännäinen alla olevalla MCP-URL-osoitteella, valitse OAuth ja kirjaudu sisään bisibilityyn. Asenna luotu liitännäinen.",
+        "title": "2. Lisää bisibility"
+      },
+      "description": "Yhdistä bisibility ChatGPT:hen.",
+      "developerMode": {
+        "description": "Avaa ChatGPT Plugins. Työtilan on sallittava mukautetut MCP-palvelimet.",
+        "title": "1. Avaa Plugins"
+      },
+      "dismiss": "Sulje aloitusohje",
+      "firstChat": {
+        "description": "Aloita uusi keskustelu, kirjoita @ ja valitse bisibility. Kokeile: ”{prompt}”",
+        "prompt": {
+          "withChecks": "Mitkä avainsanat menettivät sijoituksia tällä viikolla?",
+          "withoutChecks": "Mitä projekteja ja avainsanoja voin tarkastella?"
+        },
+        "title": "3. Aloita keskustelu"
+      },
+      "guideLink": "ChatGPT:n käyttöönotto-opas",
+      "heading": "Näin aloitat",
+      "note": "Työtilan ylläpitäjän on ehkä sallittava mukautetut MCP-palvelimet.",
+      "show": "Näytä aloitusohje",
+      "clientSwitcher": "AI-avustaja",
+      "accessTitle": "Vain luku -oikeus",
+      "accessDescription": "Tämä ChatGPT-yhteys voi lukea projektin tiedot ja sijoitustiedot. Se ei voi muuttaa tai poistaa projekteja, hallita jäseniä eikä luoda API-avaimia.",
+      "claude": {
+        "description": "Yhdistä bisibility Claudeen.",
+        "accessTitle": "Luku- ja kirjoitusoikeus",
+        "accessDescription": "Claude voi lukea tietoja ja käyttää saatavilla olevia kirjoitustyökaluja hyväksymissäsi laajuuksissa ja nykyisten projektioikeuksiesi rajoissa.",
+        "developerMode": {
+          "title": "1. Avaa liittimet",
+          "description": "Avaa Claudessa Asetukset → Liittimet ja valitse Lisää mukautettu liitin."
+        },
+        "addApp": {
+          "title": "2. Lisää bisibility",
+          "description": "Anna nimeksi bisibility ja liitä alla oleva MCP-URL. Lisää liitin, valitse Yhdistä ja kirjaudu sisään bisibilityyn, jotta voit tarkistaa käyttöoikeuden.",
+          "copyMcpUrl": "Kopioi Clauden MCP-URL"
+        },
+        "firstChat": {
+          "description": "Avaa uudessa keskustelussa +-valikko, valitse Liittimet ja ota bisibility käyttöön. Kokeile: ”{prompt}”"
+        },
+        "note": "Työtilan ylläpitäjän on ehkä lisättävä mukautetut liittimet tai otettava ne käyttöön.",
+        "guideLink": "Clauden käyttöönotto-opas"
+      }
+    }
+  }
+}

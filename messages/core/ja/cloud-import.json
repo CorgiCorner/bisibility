@@ -5,7 +5,7 @@
       "cloudLayoutDescription": "Cloud：プロジェクトの設定とインポート。",
       "cloudLayoutTitle": "Cloud",
       "cloudTitle": "インスタンスからのインポート",
-      "instanceDescription": "別の bisibility インスタンスがこのプロジェクトにデータを送信することを許可する、1回限りの移行トークンを作成します。",
+      "instanceDescription": "別のbisibilityインスタンスがこのプロジェクトにデータを送信することを許可する、1回限りの移行トークンを作成します。",
       "instanceTitle": "別のインスタンスからインポート"
     },
     "screen": {
@@ -25,20 +25,20 @@
     "topBar": {
       "beta": "Cloud",
       "fallbackWorkspace": "プロジェクト",
-      "setupProgress": "{total, number} ステップ中 {current, number}"
+      "setupProgress": "ステップ{current, number}/{total, number}"
     },
     "token": {
       "activeDescription": "値は非表示です。コピーが必要な場合はトークンをローテーションしてください。",
       "activeTitle": "有効なトークンがあります",
       "actionFailedCode": "token_action_failed",
-      "authorizes": "1台の{source}がエクスポートを <workspace>{project}</workspace> に送信することを許可します。",
+      "authorizes": "1台の{source}がエクスポートを<workspace>{project}</workspace>に送信することを許可します。",
       "copy": "{label}をコピー",
-      "createdBy": "作成者: {email}",
+      "createdBy": "作成者：{email}",
       "createdTitle": "トークンを作成しました",
       "create": "移行トークンを作成",
       "creating": "トークンを作成中",
       "defaultSource": "セルフホストインスタンス",
-      "destinationUrl": "宛先 URL",
+      "destinationUrl": "宛先URL",
       "error": {
         "create": "トークンを作成できませんでした",
         "generic": "移行トークンの操作を実行できませんでした。再試行してください。",
@@ -56,7 +56,7 @@
       "noneDescription": "インポートを開始するにはトークンを作成してください。トークンは一度だけ表示され、60分で期限切れになり、インポートが成功すると使用済みになります。",
       "noneTitle": "有効なトークンはありません",
       "noTokenIssued": "トークンは発行されていません。値は一切公開されていません。",
-      "readOnlyRole": "移行の操作はプロジェクトの管理者と所有者が利用できます。",
+      "readOnlyRole": "移行の操作はプロジェクトの管理者とオーナーが利用できます。",
       "regenerating": "トークンをローテーション中",
       "remaining": "{count, plural, =0 {まもなく期限切れ} other {残り#分}}",
       "reusable": "再利用可能",
@@ -64,7 +64,7 @@
       "revoke": "トークンを取り消す",
       "revoking": "取り消し中",
       "roll": "トークンをローテーション",
-      "scope": "スコープ {scope}",
+      "scope": "スコープ：{scope}",
       "scopeFull": "プロジェクト全体",
       "scopeKeywords": "キーワード",
       "security": {
@@ -80,15 +80,15 @@
     },
     "reachability": {
       "copy": "コマンドをコピー",
-      "destinationFollowUp": "生成された HTTPS URL を送信元の宛先 URL に設定し、転送が完了するまでコマンドを実行したままにしてください。<learnMore>詳細はこちら</learnMore>。",
-      "intro": "このアドレスにはこのマシンからのみ到達できます。Quick Tunnel で一時的に公開してください。",
+      "destinationFollowUp": "生成されたHTTPS URLを送信元の宛先URLに設定し、移行が完了するまでコマンドを実行したままにしてください。<learnMore>詳細はこちら</learnMore>。",
+      "intro": "このアドレスにはこのマシンからのみ到達できます。Quick Tunnelで一時的に公開してください。",
       "runningLocal": "ローカルで実行していますか？",
-      "sourceFollowUp": "生成された HTTPS URL をここに貼り付けて、互換性チェックを再度実行してください。<learnMore>詳細はこちら</learnMore>。",
-      "unreachable": "このインスタンスから宛先に到達できない場合は、一時的な Cloudflare Tunnel を使用するか、ZIP パッケージをインポートしてください。"
+      "sourceFollowUp": "生成されたHTTPS URLをここに貼り付けて、互換性チェックを再度実行してください。<learnMore>詳細はこちら</learnMore>。",
+      "unreachable": "このインスタンスから宛先に到達できない場合は、一時的なCloudflare Tunnelを使用するか、ZIPパッケージをインポートしてください。"
     },
     "transfer": {
       "completion": {
-        "empty": "転送が完了しました。{visibility, select, none {} other {{visibility}}}チェックを再開するにはプロバイダーを再接続してください。",
+        "empty": "移行が完了しました。{visibility, select, none {} other {{visibility}}}チェックを再開するにはプロバイダーを再接続してください。",
         "imported": "{items}をインポートしました。{visibility, select, none {} other {{visibility}}}チェックを再開するにはプロバイダーを再接続してください。",
         "importedWithSkipped": "{items}をインポートし、{skipped}をスキップしました。{visibility, select, none {} other {{visibility}}}チェックを再開するにはプロバイダーを再接続してください。",
         "visibilityNote": "{count, plural, other {受信した履歴#件の取得深度が不明です。}}取得深度が不明なチェックは可視性に反映されません。対象のキーワードは可視性の集計対象には引き続き含まれます。"
@@ -131,19 +131,19 @@
       "failed": {
         "fallback": "インポートを完了できませんでした。新しいトークンを生成して、もう一度送信してください。",
         "followUp": "すでにインポートされたデータはこのプロジェクトに残ります。",
-        "stopped": "転送は{progress, number}%で停止しました。",
+        "stopped": "移行は{progress, number}%で停止しました。",
         "timedOut": "インポートがタイムアウトしました。新しいトークンを生成して、もう一度送信してください。"
       },
-      "importingDescription": "キーワード、順位データの履歴、タグ、アラートルールをこのプロジェクトに転送しています。",
-      "importingPill": "転送中",
-      "importingTitle": "転送を実行中",
+      "importingDescription": "キーワード、順位データの履歴、タグ、アラートルールをこのプロジェクトに移行しています。",
+      "importingPill": "移行中",
+      "importingTitle": "移行を実行中",
       "importJob": "インポートジョブ",
       "newToken": "新しいトークン",
       "notesPill": "注意事項",
       "notesTitle": "注意事項付きで復元しました",
       "openProject": "プロジェクトを開く",
       "pending": "保留中",
-      "readyDescription": "転送を開始するには、1回限りのトークンを送信元インスタンスに共有してください。",
+      "readyDescription": "移行を開始するには、1回限りのトークンを送信元インスタンスに共有してください。",
       "readyPill": "準備完了",
       "readyTitle": "受信の準備完了",
       "receivingDescription": "{source}からエクスポートパッケージを受信しています。",
@@ -151,9 +151,9 @@
       "receivingTitle": "パッケージを受信中",
       "retryFromSource": "その後、送信元からもう一度送信してください。",
       "successPill": "完了",
-      "successTitle": "転送が完了しました",
+      "successTitle": "移行が完了しました",
       "failedPill": "失敗",
-      "failedTitle": "転送できませんでした"
+      "failedTitle": "移行できませんでした"
     }
   }
 }

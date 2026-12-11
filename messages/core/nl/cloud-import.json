@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Maak een eenmalig migratietoken aan waarmee een zelfgehoste instance gegevens naar dit gehoste project kan pushen.",
+      "cloudLayoutDescription": "Cloud: gerichte instel- en importtaken voor je project.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Instantie-import",
+      "instanceDescription": "Maak een eenmalig migratietoken aan waarmee een andere bisibility-instance gegevens naar dit project kan pushen.",
+      "instanceTitle": "Import uit een andere instantie"
+    },
+    "screen": {
+      "backToSetup": "Terug naar de configuratie",
+      "cloudSubtitle": "Maak een eenmalig token aan waarmee een zelfgehoste instance gegevens naar dit project kan pushen.",
+      "cloudTitle": "Import vanuit een zelfgehoste instance",
+      "instanceSubtitle": "Maak een eenmalig token aan waarmee een andere instance gegevens naar dit project kan pushen.",
+      "instanceTitle": "Import uit een andere instantie",
+      "onboardSubtitle": "Dit wordt je nieuwe gehoste project.",
+      "onboardTitle": "Je zelf gehoste gegevens importeren",
+      "settings": "Instellingen"
+    },
+    "source": {
+      "instance": "broninstantie",
+      "selfHost": "zelf gehoste instantie"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Project",
+      "setupProgress": "Stap {current, number} van {total, number}"
+    },
+    "token": {
+      "activeDescription": "De waarde is verborgen. Vernieuw het token als je er een wilt kopiëren.",
+      "activeTitle": "Actief token aanwezig",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Machtigt één {source} om de export naar <workspace>{project}</workspace> te pushen.",
+      "copy": "{label} kopiëren",
+      "createdBy": "Aangemaakt door {email}",
+      "createdTitle": "Token aangemaakt",
+      "create": "Migratietoken aanmaken",
+      "creating": "Bezig met aanmaken",
+      "defaultSource": "zelf gehoste instantie",
+      "destinationUrl": "Bestemmings-URL",
+      "error": {
+        "create": "Token kon niet worden aangemaakt",
+        "generic": "De actie voor het migratietoken is mislukt. Probeer het opnieuw.",
+        "notActive": "Dit migratietoken is niet meer actief. Maak een nieuw token aan om verder te gaan.",
+        "rateLimited": "Te veel verzoeken voor migratietokens. Probeer het zo opnieuw.",
+        "regenerate": "Token kon niet worden vernieuwd",
+        "revoke": "Token kon niet worden ingetrokken",
+        "tokenUsed": "Dit migratietoken is al gebruikt. Maak een nieuw token om verder te gaan.",
+        "writeLocked": "Opties voor het migratietoken zijn niet beschikbaar zolang dit project alleen-lezen is. Ga terug naar Migratie-instellingen om de migratie eerst af te ronden of te annuleren."
+      },
+      "expires": "Verloopt",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Verloopt nu} one {Verloopt over # minuut} other {Verloopt over # minuten}}",
+      "header": "Migratietoken",
+      "noneDescription": "Maak een token aan om een import te starten. Het wordt één keer getoond, verloopt na 60 minuten en is na een geslaagde import verbruikt.",
+      "noneTitle": "Geen actief token",
+      "noTokenIssued": "Er is geen token uitgegeven. Er is niets prijsgegeven.",
+      "readOnlyRole": "Migratie-opties zijn beschikbaar voor projectbeheerders en eigenaren.",
+      "regenerating": "Bezig met vernieuwen",
+      "remaining": "{count, plural, =0 {verloopt nu} one {nog # minuut} other {nog # minuten}}",
+      "reusable": "Herbruikbaar",
+      "reusableDetails": "herbruikbaar",
+      "revoke": "Token intrekken",
+      "revoking": "Bezig met intrekken",
+      "roll": "Token vernieuwen",
+      "scope": "Bereik {scope}",
+      "scopeFull": "Volledig project",
+      "scopeKeywords": "Zoekwoorden",
+      "security": {
+        "cloud": "Het token geeft alleen importtoegang tot dit project, nooit tot je providers of je facturering. Het verloopt automatisch en kan voor gebruik op elk moment worden ingetrokken.",
+        "instance": "Het token geeft alleen importtoegang tot dit project, nooit tot providerinloggegevens. Het verloopt automatisch en kan voor gebruik op elk moment worden ingetrokken."
+      },
+      "singleUse": "Eenmalig",
+      "singleUseDetails": "eenmalig gebruik",
+      "scopeLabel": "Bereik",
+      "targetProject": "Doelproject",
+      "tryAgain": "Opnieuw proberen",
+      "valueHidden": "Kopieer dit token nu. Om veiligheidsredenen kan het niet opnieuw worden getoond nadat je de pagina vernieuwt of verlaat."
+    },
+    "reachability": {
+      "copy": "Opdracht kopiëren",
+      "destinationFollowUp": "Gebruik de gegenereerde HTTPS-URL als bestemmings-URL op de bron en laat de opdracht lopen tot de overdracht klaar is. <learnMore>Meer informatie</learnMore>.",
+      "intro": "Dit adres is alleen bereikbaar op deze machine. Publiceer het tijdelijk met een Quick Tunnel.",
+      "runningLocal": "Draait het lokaal?",
+      "sourceFollowUp": "Plak de gegenereerde HTTPS-URL hier en voer de compatibiliteitscontrole opnieuw uit. <learnMore>Meer informatie</learnMore>.",
+      "unreachable": "Als de bestemming vanaf deze instantie niet bereikbaar is, gebruik dan een tijdelijke Cloudflare Tunnel of importeer een ZIP-pakket."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Overdracht voltooid. {visibility, select, none {} other {{visibility} }}Koppel providers opnieuw om positiechecks te hervatten.",
+        "imported": "{items} geïmporteerd. {visibility, select, none {} other {{visibility} }}Koppel providers opnieuw om positiechecks te hervatten.",
+        "importedWithSkipped": "{items} geïmporteerd. {skipped} overgeslagen. {visibility, select, none {} other {{visibility} }}Koppel providers opnieuw om positiechecks te hervatten.",
+        "visibilityNote": "{count, plural, one {# ontvangen geschiedenisrij heeft een onbekende diepte.} other {# ontvangen geschiedenisrijen hebben een onbekende diepte.}} Positiechecks met onbekende diepte werken de zichtbaarheid niet bij. Betrokken zoekwoorden tellen nog wel mee voor het dekkingstotaal."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# alertregel} other {# alertregels}}",
+        "alertRulesSkipped": "{count, plural, one {# alertregel} other {# alertregels}}",
+        "competitors": "{count, plural, one {# concurrent} other {# concurrenten}}",
+        "competitorsSkipped": "{count, plural, one {# concurrent} other {# concurrenten}}",
+        "history": "{count, plural, one {# geschiedenisrij} other {# geschiedenisrijen}}",
+        "historySkipped": "{count, plural, one {# geschiedenisrij} other {# geschiedenisrijen}}",
+        "historyUnknownDepth": "{count, plural, one {# ontvangen geschiedenisrij met onbekende diepte} other {# ontvangen geschiedenisrijen met onbekende diepte}}",
+        "keywords": "{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+        "keywordsCreated": "{count, plural, one {# nieuw zoekwoord} other {# nieuwe zoekwoorden}}",
+        "keywordsSkipped": "{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+        "notificationPreferences": "{count, plural, one {# meldingsvoorkeur} other {# meldingsvoorkeuren}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# meldingsvoorkeur} other {# meldingsvoorkeuren}}",
+        "savedViews": "{count, plural, one {# opgeslagen weergave} other {# opgeslagen weergaven}}",
+        "savedViewsSkipped": "{count, plural, one {# opgeslagen weergave} other {# opgeslagen weergaven}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# geïmporteerde alertregel} other {# geïmporteerde alertregels}}",
+        "alertRulesSkipped": "{count, plural, one {# alertregel overgeslagen} other {# alertregels overgeslagen}}",
+        "competitors": "{count, plural, one {# geïmporteerde concurrent} other {# geïmporteerde concurrenten}}",
+        "competitorsSkipped": "{count, plural, one {# concurrent overgeslagen} other {# concurrenten overgeslagen}}",
+        "history": "{count, plural, one {# geïmporteerde geschiedenisrij} other {# geïmporteerde geschiedenisrijen}}",
+        "historySkipped": "{count, plural, one {# geschiedenisrij overgeslagen} other {# geschiedenisrijen overgeslagen}}",
+        "historyUnknownDepth": "{count, plural, one {# ontvangen geschiedenisrij met onbekende diepte} other {# ontvangen geschiedenisrijen met onbekende diepte}}",
+        "keywords": "{count, plural, one {# geïmporteerd zoekwoord} other {# geïmporteerde zoekwoorden}}",
+        "keywordsCreated": "{count, plural, one {# nieuw zoekwoord aangemaakt} other {# nieuwe zoekwoorden aangemaakt}}",
+        "keywordsSkipped": "{count, plural, one {# zoekwoord overgeslagen} other {# zoekwoorden overgeslagen}}",
+        "notificationPreferences": "{count, plural, one {# geïmporteerde meldingsvoorkeur} other {# geïmporteerde meldingsvoorkeuren}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# meldingsvoorkeur overgeslagen} other {# meldingsvoorkeuren overgeslagen}}",
+        "savedViews": "{count, plural, one {# geïmporteerde opgeslagen weergave} other {# geïmporteerde opgeslagen weergaven}}",
+        "savedViewsSkipped": "{count, plural, one {# opgeslagen weergave overgeslagen} other {# opgeslagen weergaven overgeslagen}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Foutlog downloaden",
+      "failed": {
+        "fallback": "De import kon niet worden afgerond. Maak een nieuw token en push opnieuw.",
+        "followUp": "Wat al is geïmporteerd, blijft in dit project.",
+        "stopped": "Overdracht gestopt bij {progress, number}%.",
+        "timedOut": "Er is een time-out opgetreden bij de import. Maak een nieuw token aan en push opnieuw."
+      },
+      "importingDescription": "Zoekwoorden, positiegeschiedenis, tags en alertregels worden naar dit project overgezet.",
+      "importingPill": "Overzetten",
+      "importingTitle": "Overdracht bezig",
+      "importJob": "Importtaak",
+      "newToken": "Nieuw token",
+      "notesPill": "Opmerkingen",
+      "notesTitle": "Hersteld met opmerkingen",
+      "openProject": "Project openen",
+      "pending": "in afwachting",
+      "readyDescription": "Deel het eenmalige token met de broninstantie om de overdracht te starten.",
+      "readyPill": "Gereed",
+      "readyTitle": "Klaar om te ontvangen",
+      "receivingDescription": "Het exportpakket van de {source} wordt ontvangen.",
+      "receivingPill": "Ontvangen",
+      "receivingTitle": "Pakket ontvangen",
+      "retryFromSource": "Push daarna opnieuw vanaf de bron.",
+      "successPill": "Klaar",
+      "successTitle": "Overdracht voltooid",
+      "failedPill": "Mislukt",
+      "failedTitle": "Overdracht mislukt"
+    }
+  }
+}

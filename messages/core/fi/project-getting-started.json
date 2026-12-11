@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Ota käyttöön",
+      "progress": "{settled, number}/{total, number} {total, plural, one {vaihe} other {vaihetta}}"
+    },
+    "steps": {
+      "create_project": "Luo projektisi",
+      "connect_source": "Yhdistä tietolähde",
+      "add_keywords": "Seuraa ensimmäisiä avainsanoja",
+      "first_check": "Aja ensimmäinen sijoitustarkistus",
+      "confirm_competitors": "Vahvista kilpailijat"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# valmis sijoitustarkistus} other {# valmista sijoitustarkistusta}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {ja # muu kilpailija} other {ja # muuta kilpailijaa}}",
+        "keywords": "{count, plural, one {ja # muu avainsana} other {ja # muuta avainsanaa}}",
+        "sources": "{count, plural, one {ja # muu tietolähde} other {ja # muuta tietolähdettä}}"
+      }
+    },
+    "cta": {
+      "create_project": "Luo projekti",
+      "connect_source": "Yhdistä tietolähde",
+      "add_keywords": "Lisää avainsanat",
+      "run_first_check": "Aja ensimmäinen tarkistus",
+      "run_first_check_now": "Aja se sen sijaan nyt"
+    },
+    "state": {
+      "needs_data_source": "Tarvitsee ensin tietolähteen",
+      "needs_keywords": "Tarvitsee ensin avainsanoja",
+      "needs_first_check": "Tarvitsee ensimmäisen tarkistuksen tulokset",
+      "running": "Käynnissä - {completed, number}/{total, plural, one {#} other {#}} tarkistettu",
+      "scheduledToday": "Ajastettu - ajetaan tänään klo {time} ({timezone})",
+      "scheduledTomorrow": "Ajastettu - ajetaan huomenna klo {time} ({timezone})",
+      "scheduledInDays": "Ajastettu - ajetaan {days, number} {days, plural, one {päivän} other {päivän}} päästä klo {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Nimeä seurattava projekti. Voit päivittää tiedot myöhemmin projektin asetuksissa.",
+        "done": "Näin tapahtui, kun loit projektin: yksi domain, ja jokainen tarkistus ja tuonti on rajattu siihen. Nimi ja domain ovat projektin asetuksissa."
+      },
+      "add_keywords": {
+        "active": "Kirjoita tai liitä avainsanat, yksi riville. Jo seurannassa olevat kaksoiskappaleet poistetaan automaattisesti.",
+        "done": "Näin tapahtui, kun lisäsit ensimmäiset avainsanat. Jokaisella avainsanalla on oma markkina ja laite - muokkaa niitä avainsanan rivillä Rank Trackerissa."
+      },
+      "connect_source": {
+        "active": "Search Console lisää maksuttoman liikennedatan. Valitse sijoitusdatan lähde live-sijoitustarkistuksia varten.",
+        "done": "Sijoitusdatan lähde on valmis. Tarkista sen lähde- ja käyttöasetukset Palveluntarjoajat-osiossa."
+      },
+      "first_check": {
+        "active": "Aja ensimmäinen tarkistus, jotta seuratuille avainsanoille saadaan sijoitukset. Tarkistuksen asetukset ovat projektin seuranta-asetuksissa.",
+        "done": "Ensimmäinen valmistunut tarkistus tallensi sijoitukset ja sijoittuvat URL-osoitteet kohteilleen. Uudet avainsanat pysyvät manuaalisina, kunnes ne liitetään ajastukseen kohdassa Ajot → Ajastukset.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Ehdotukset perustuvat valmistuneisiin sijoitustarkistuksiin. Tämä vaihe aukeaa ensimmäisen tarkistuksen jälkeen.",
+      "ready": "Valitse seurattavat kilpailijat. Voit muuttaa valintaa myöhemmin Asetuksissa.",
+      "skipped": "Ohitettu. Mitään ei seurata kilpailijana, ja share of voice pysyy pois päältä, kunnes vahvistat joukon.",
+      "confirmed": "Vahvistettu. Valitsemasi kilpailijat ovat nyt seurannassa.",
+      "none": "Ei vielä ehdotuksia. Lisää kilpailija tai tee tämä myöhemmin Asetuksissa.",
+      "review": "Tarkista kilpailijat",
+      "addOwn": "Lisää oma",
+      "skip": "Ohita toistaiseksi",
+      "modalAdd": "Lisää kilpailija",
+      "modalReview": "Tarkista kilpailijat",
+      "trackSelected": "Seuraa valittuja",
+      "trackCount": "Seuraa {count, number} {count, plural, one {kilpailijaa} other {kilpailijaa}}",
+      "saving": "Tallennetaan...",
+      "select": "Valitse seurattavat domainit.",
+      "noneLeft": "Ehdotuksia ei ole jäljellä. Voit lisätä oman kilpailijan.",
+      "back": "Takaisin",
+      "cancel": "Peruuta",
+      "confirmError": "Kaikkia valittuja kilpailijoita ei voitu vahvistaa. Yritä uudelleen.",
+      "dismissError": "Kilpailijaa ei voitu poistaa.",
+      "skipError": "Kilpailijoiden määritystä ei voitu ohittaa.",
+      "manual": {
+        "domain": "Domain",
+        "domainError": "Anna domain.",
+        "domainInvalid": "Anna kelvollinen kilpailijadomain.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Brändialiakset (valinnainen)",
+        "aliasesPlaceholder": "Brändinimet pilkuilla erotettuina",
+        "aliasesHelp": "Muut brändinimet viittausten täsmäykseen, pilkuilla erotettuina.",
+        "adding": "Lisätään...",
+        "add": "Lisää kilpailija",
+        "addError": "Kilpailijaa ei voitu lisätä."
+      },
+      "suggestions": {
+        "suggestedTitle": "Ehdotetut kilpailijat",
+        "suggestedDescription": "Näkyvät vähintään kahdella eri ei-brändiavainsanalla.",
+        "otherTitle": "Muut domainit tuloksissa",
+        "otherDescription": "Nämä tulokset eivät yksin osoita, että kyseessä on kilpailija. Lisää domain vain, jos se kilpailee sivustosi kanssa.",
+        "evidence": "nähty {seenOn, number}/{of, plural, one {# avainsanalla} other {# avainsanalla}} / paras #{bestPosition, number}",
+        "platform": "{coverage} - Alusta tai hakemisto",
+        "limited": "{coverage} - Vähän havaintoja",
+        "remove": "Poista"
+      }
+    },
+    "completion": {
+      "allComplete": "Kaikki käyttöönoton vaiheet valmiit",
+      "heading": "Mitä seuraavaksi",
+      "acknowledged": "Käyttöönotto on valmis. Voit palata tänne, kun tarvitset muistutuksen siitä, miten projekti on yhdistetty.",
+      "helper": "Vahvista käyttöönotto, kun olet valmis. Projekti säilyttää nykyiset tiedot ja asetukset.",
+      "finish": "Viimeistele käyttöönotto",
+      "checklistError": "Tee kaikki käyttöönoton vaiheet ennen viimeistelyä.",
+      "writeError": "Käyttöönoton valmistumista ei voitu tallentaa. Yritä uudelleen."
+    },
+    "goFurther": {
+      "heading": "Jatka pidemmälle",
+      "ai": {
+        "title": "Yhdistä AI-avustaja",
+        "description": "Yhdistä Claude, ChatGPT tai mikä tahansa MCP-asiakas."
+      },
+      "github": {
+        "title": "Anna bisibilitylle tähti GitHubissa",
+        "description": "Maksuton avoimen lähdekoodin ohjelmisto. Tähti auttaa."
+      },
+      "team": {
+        "title": "Kutsu tiimin jäseniä",
+        "description": "Kutsu tiimin jäseniä ja määritä roolit."
+      }
+    },
+    "video": {
+      "aria": "Opastusvideo",
+      "heading": "Opastusvideot",
+      "description": "Jokainen vaihe avautuu kirjoitettuna. Videot ilmestyvät tähän, kun ne julkaistaan."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Paket, proračuni ponudnikov in skupni stroški SEO.",
+    "lifetimeHint": "Doživljenjski strošek se razporedi na 36 mesecev. Nepopolni meseci se obračunajo sorazmerno.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Stroški SEO ta mesec",
+      "seoHint": "Delež tega projekta",
+      "provider": "Operacije ponudnikov",
+      "providerHint": "Preverjanja pozicij, raziskovanje in zagoni AI",
+      "subscriptions": "Naročnine",
+      "subscriptionsHint": "Naročniška orodja",
+      "custom": "Postavke po meri",
+      "customHint": "Enkratne postavke",
+      "empty": "Za ta mesec ni ničesar zabeleženega."
+    },
+    "card": {
+      "title": "Naročnine",
+      "description": "Zneski, ki jih plačujete, ne ceniki ponudnikov.",
+      "add": "Dodajte strošek",
+      "emptyTitle": "Spremljajte svoje stroške SEO",
+      "emptyDescription": "Dodajte orodja, za katera plačujete, da bodo poročila lahko prikazala stroške ob rezultatih. Poraba povezanih ponudnikov se spremlja samodejno.",
+      "menu": "Dejanja za {name}",
+      "edit": "Uredi",
+      "end": "Končaj",
+      "delete": "Izbriši",
+      "deleteTitle": "Želite izbrisati ta strošek?",
+      "deleteBody": "S tem odstranite {name} iz svojih stroškov SEO.",
+      "cancel": "Prekliči",
+      "columns": {
+        "item": "Postavka",
+        "type": "Vrsta",
+        "plan": "Paket",
+        "perMonth": "Mesečni strošek",
+        "actions": "Dejanja",
+        "project": "Delež tega projekta"
+      },
+      "deleteShared": "To postavko {count, plural, one {uporablja tudi # drug projekt} two {uporabljata tudi # druga projekta} few {uporabljajo tudi # drugi projekti} other {uporablja tudi # drugih projektov}}. Z izbrisom jo odstranite iz vseh projektov."
+    },
+    "kinds": {
+      "seo_tool": "Orodje SEO",
+      "ai": "AI",
+      "analytics": "Analitika",
+      "custom": "Po meri"
+    },
+    "billing": {
+      "monthly": "Mesečno",
+      "yearly": "Letno",
+      "lifetime": "Doživljenjsko",
+      "one_off": "Enkratno"
+    },
+    "notes": {
+      "trialUntil": "preizkus do {date}",
+      "discountUntil": "-{percent, number} % do {date}"
+    },
+    "drawer": {
+      "addTitle": "Dodajanje stroška",
+      "editTitle": "Urejanje stroška",
+      "tool": "Orodje",
+      "name": "Orodje po meri",
+      "suggest": "Ni na seznamu? Predlagajte ga",
+      "plan": "Paket",
+      "planHint": "Vnesite ime paketa ali izberite običajnega.",
+      "billing": "Obračun",
+      "amount": "Znesek",
+      "currency": "Valuta",
+      "priceChanges": "Preizkus in popusti",
+      "trialUntil": "Brezplačni preizkus do",
+      "discount": "Popust",
+      "percent": "Odstotek",
+      "money": "Znesek",
+      "forMonths": "Število mesecev",
+      "untilDate": "Do datuma",
+      "months": "Meseci",
+      "none": "Brez",
+      "partial": "Samo del tega stroška pripada temu projektu",
+      "partialHint": "Za ta projekt se upošteva samo izbrani delež.",
+      "lands": "{amount} na mesec se pripiše temu projektu",
+      "landsOnce": "{amount} se pripiše temu projektu",
+      "started": "Začetek",
+      "footnote": "Znesek, ki ga plačujete, ne cenik ponudnika",
+      "cancel": "Prekliči",
+      "submit": "Dodajte strošek",
+      "save": "Shrani",
+      "then": "nato",
+      "until": "do",
+      "aMonth": "na mesec",
+      "saveError": "Tega stroška ni bilo mogoče shraniti.",
+      "errors": {
+        "amount": "Vnesite znesek.",
+        "name": "Vnesite ime.",
+        "projects": "Vključite ta projekt.",
+        "percent": "Vnesite odstotek od 0 do 100 z največ dvema decimalnima mestoma.",
+        "trial": "Preizkus se mora končati na začetni datum ali pozneje.",
+        "discount": "Vnesite popust in datum izteka.",
+        "date": "Uporabite veljaven datum.",
+        "customType": "Vnesite največ 80 znakov."
+      },
+      "nameHint": "Vaše ime za to orodje, prikazano na seznamu naročnin.",
+      "description": "Spremljajte stroške projekta za jasnejši pregled stroškov.",
+      "customType": "Vrsta po meri",
+      "customTypeHint": "Na primer gostovanje, CRM ali oblikovanje."
+    }
+  }
+}

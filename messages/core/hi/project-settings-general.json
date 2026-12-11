@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "पुष्टि के बाद",
+      "cancel": "रद्द करें",
+      "competitorHistory": "पिछले प्रतिस्पर्धी परिणाम पुराने डोमेन से जुड़े रहते हैं; नई जांच नए डोमेन से तुलना करती हैं।",
+      "confirmationFirst": "पहला डोमेन सेट करने के लिए पुष्टि खाली छोड़ें",
+      "confirmationFirstError": "इस प्रोजेक्ट का पहला डोमेन सेट करने के लिए पुष्टि खाली छोड़ें।",
+      "confirmationMustMatch": "पुष्टि {domain} से मेल खानी चाहिए।",
+      "confirmationWithDomain": "पुष्टि के लिए {domain} टाइप करें",
+      "confirm": "डोमेन बदलाव की पुष्टि करें",
+      "confirming": "पुष्टि हो रही है",
+      "description": "नई जांच में यह प्रोजेक्ट किस डोमेन को ट्रैक करेगा, इसे बदलता है।",
+      "error": "डोमेन बदला नहीं जा सका।",
+      "futureChecks": "पिछली जांच अपरिवर्तित रहती हैं। नई जांच नए डोमेन और उसके सबडोमेन से मेल खाती हैं।",
+      "newDomain": "नया डोमेन",
+      "title": "नए प्रोजेक्ट डोमेन की पुष्टि करें",
+      "recommendNewProjectTitle": "बिना डेटा वाले प्रोजेक्ट के लिए सर्वोत्तम",
+      "recommendNewProjectBody": "यदि इस प्रोजेक्ट में पहले से इतिहास है, तो पुराना और नया डेटा न मिले इसके लिए नया प्रोजेक्ट बनाएं।",
+      "createNewProject": "नया प्रोजेक्ट बनाएं",
+      "learnMoreDocs": "डोमेन बदलने का इतिहास पर प्रभाव"
+    },
+    "projectDetails": {
+      "changeDomain": "डोमेन बदलें",
+      "copyProjectId": "प्रोजेक्ट ID कॉपी करें",
+      "description": "इस प्रोजेक्ट का नाम, डोमेन और ID।",
+      "domain": "डोमेन",
+      "domainHelp": "जब यह डोमेन किसी परिणाम में दिखता है, तो चेक उसे आपका परिणाम मानता है। इसे बदलने के लिए पुष्टि चाहिए।",
+      "name": "प्रोजेक्ट का नाम",
+      "nameRequired": "प्रोजेक्ट का नाम दर्ज करें।",
+      "nameTooLong": "प्रोजेक्ट के नाम में अधिकतम 120 अक्षर हो सकते हैं।",
+      "projectId": "प्रोजेक्ट ID",
+      "saveError": "प्रोजेक्ट का विवरण सहेजा नहीं जा सका।",
+      "title": "प्रोजेक्ट विवरण"
+    },
+    "validation": {
+      "confirmationTooLong": "पुष्टि में अधिकतम 253 अक्षर हो सकते हैं।",
+      "domainTooLong": "डोमेन में अधिकतम 253 अक्षर हो सकते हैं।",
+      "invalidDomain": "example.com जैसा कोई डोमेन दर्ज करें।"
+    },
+    "domainVerification": {
+      "title": "डोमेन सत्यापन",
+      "description": "अपने डोमेन की सुविधाएं अनलॉक करने के लिए स्वामित्व सत्यापित करें।",
+      "verifiedDns": "DNS से सत्यापित",
+      "verifiedSearch": "Search Console से सत्यापित",
+      "unverified": "सत्यापित नहीं",
+      "recordHost": "TXT रिकॉर्ड होस्ट",
+      "recordValue": "TXT रिकॉर्ड मान",
+      "copy": "मान कॉपी करें",
+      "startDns": "DNS TXT का उपयोग करें",
+      "startSearch": "Search Console का उपयोग करें",
+      "check": "अभी जांचें",
+      "error": "डोमेन सत्यापन अपडेट नहीं हो सका। दोबारा कोशिश करें।",
+      "copied": "कॉपी हो गया।",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Cloudflare DNS में ऊपर दिया गया TXT रिकॉर्ड जोड़ें और Proxy स्थिति को DNS only (TTL Auto) पर सेट करें, फिर अभी जांचें पर क्लिक करें।",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "इस डोमेन के लिए सत्यापित Google Search Console प्रॉपर्टी कनेक्ट करें, फिर अभी जाँचें पर क्लिक करें।",
+      "searchConsoleConnect": "Google Search Console कनेक्ट करें",
+      "notFound": "सत्यापन प्रमाण अभी नहीं मिला। रिकॉर्ड जोड़ें या Search Console कनेक्ट करें, फिर पुनः प्रयास करें।",
+      "recordFullHost": "पूरा होस्ट"
+    }
+  }
+}

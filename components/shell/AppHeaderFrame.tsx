@@ -38,6 +38,8 @@ export type AppHeaderFrameProps = {
   setupTotalCount?: number;
   showGettingStarted?: boolean;
   showHostedLinks?: boolean;
+  showOperationsTray?: boolean;
+  showRealtime?: boolean;
   user?: ShellUser;
   version?: string;
   workspaces: WorkspaceSummary[];
@@ -63,6 +65,8 @@ export function AppHeaderFrame({
   setupTotalCount = 4,
   showGettingStarted = false,
   showHostedLinks = false,
+  showOperationsTray = true,
+  showRealtime = true,
   user,
   version,
   workspaces,
@@ -96,11 +100,15 @@ export function AppHeaderFrame({
       <AppHeaderToolbar context={context}>
         <div className="ml-auto flex flex-none items-center gap-3">
           <div className="flex flex-none items-center gap-1.5 empty:hidden sm:gap-2.5">
-            <span className="hidden empty:hidden xl:inline-flex">
-              <RealtimeIndicator />
-            </span>
+            {showRealtime ? (
+              <span className="hidden empty:hidden xl:inline-flex">
+                <RealtimeIndicator />
+              </span>
+            ) : null}
             {actions}
-            <OperationsTray defaultOpen={operationsTrayDefaultOpen} projectRef={projectRef} />
+            {showOperationsTray ? (
+              <OperationsTray defaultOpen={operationsTrayDefaultOpen} projectRef={projectRef} />
+            ) : null}
           </div>
           <div className="flex flex-none items-center gap-1.5 sm:gap-2.5">
             <div className="lg:hidden">

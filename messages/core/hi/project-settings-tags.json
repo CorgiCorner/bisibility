@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "कीवर्ड",
+      "pages": "पेज",
+      "rule": "नियम",
+      "tag": "टैग",
+      "actions": "एक्शन",
+      "usedIn": "कहां उपयोग हुआ"
+    },
+    "delete": {
+      "cancel": "रद्द करें",
+      "confirm": "टैग हटाएं",
+      "error": "टैग हटाया नहीं जा सका।",
+      "title": "{name} हटाएं?",
+      "usageBothManyKeywords": "{keywordCount, number} कीवर्ड और {segmentCount, plural, one {# सेगमेंट इसका उपयोग करते हैं।} other {# सेगमेंट इसका उपयोग करते हैं।}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 कीवर्ड और # सेगमेंट इसका उपयोग करते हैं।} other {1 कीवर्ड और # सेगमेंट इसका उपयोग करते हैं।}}",
+      "usageKeywordOnly": "{count, plural, one {# कीवर्ड इसका उपयोग करता है।} other {# कीवर्ड इसका उपयोग करते हैं।}}",
+      "usageSegmentOnly": "{count, plural, one {# सेगमेंट इसका उपयोग करता है।} other {# सेगमेंट इसका उपयोग करते हैं।}}"
+    },
+    "empty": "अभी तक कोई टैग नहीं।",
+    "lead": "पूरे प्रोजेक्ट के लिए टैग का एक ही सेट, जो पेज और कीवर्ड पर उपयोग होता है।",
+    "menu": "{name} के लिए और एक्शन",
+    "menuDelete": "हटाएं",
+    "menuEdit": "नियम एडिट करें",
+    "menuMerge": "अन्य टैग में मर्ज करें...",
+    "menuRename": "नाम बदलें",
+    "merge": {
+      "alerts": "{count, plural, one {# अलर्ट} other {# अलर्ट}}",
+      "cancel": "रद्द करें",
+      "choose": "टैग",
+      "confirm": "मर्ज करें",
+      "error": "टैग मर्ज नहीं किया जा सका।",
+      "keywordSegments": "{count, plural, one {# कीवर्ड सेगमेंट} other {# कीवर्ड सेगमेंट}}",
+      "keywords": "{count, plural, one {# कीवर्ड} other {# कीवर्ड}}",
+      "none": "इस टैग का उपयोग कोई और नहीं करता। इसे हटा दिया जाएगा।",
+      "pages": "{count, plural, one {# पेज} other {# पेज}}",
+      "rule": "पेज नियम ले जाया जाएगा क्योंकि {target} में कोई नियम नहीं है।",
+      "savedViews": "{count, plural, one {# सहेजा गया व्यू} other {# सहेजे गए व्यू}}",
+      "summary": "{counts} को {target} में ले जाया जाएगा।",
+      "title": "{name} को इसमें मर्ज करें"
+    },
+    "new": "नया टैग",
+    "rename": {
+      "cancel": "रद्द करें",
+      "confirm": "नाम बदलें",
+      "error": "टैग का नाम बदला नहीं जा सका।",
+      "exists": "{name} पहले से मौजूद है। इसके बजाय उसमें मर्ज करें।",
+      "label": "नया नाम",
+      "required": "टैग का नाम दर्ज करें।",
+      "title": "{name} का नाम बदलें",
+      "tooLong": "टैग के नाम में अधिकतम 48 अक्षर हो सकते हैं।"
+    },
+    "rule": {
+      "hand": "मैन्युअली",
+      "none": "-",
+      "sitemap": "साइटमैप",
+      "urls": "{count, plural, one {# URL} other {# URL}}"
+    },
+    "ruleLead": "नियम मेल खाते पेजों पर टैग बनाए रखता है, बाद में जोड़े गए पेजों पर भी।",
+    "tableLabel": "प्रोजेक्ट टैग",
+    "usage": {
+      "alert": "{count, plural, one {# अलर्ट} other {# अलर्ट}}",
+      "keywordSegment": "{count, plural, one {# कीवर्ड सेगमेंट} other {# कीवर्ड सेगमेंट}}",
+      "none": "अभी तक उपयोग नहीं हुआ",
+      "savedView": "{count, plural, one {# सहेजा गया व्यू} other {# सहेजे गए व्यू}}",
+      "tooltipAlerts": "अलर्ट: {names}",
+      "tooltipKeywordSegments": "कीवर्ड सेगमेंट: {names}",
+      "tooltipSavedViews": "सहेजे गए व्यू: {names}"
+    },
+    "where": {
+      "body": "पेज फ़िल्टर, \"टैग के अनुसार\" और \"तुलना\"। Rank Tracker फ़िल्टर और सहेजे गए व्यू। अलर्ट नियम का टारगेट। डैशबोर्ड का \"सभी टैग\" फ़िल्टर।",
+      "title": "टैग कहां काम करते हैं"
+    }
+  }
+}

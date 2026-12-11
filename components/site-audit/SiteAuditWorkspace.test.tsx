@@ -231,7 +231,7 @@ describe("site audit workspace", () => {
     expect(screen.getByRole("button", { name: "Nowy audyt" })).toBeTruthy();
     openPages("pl");
     expect(screen.getByText("Brak opisu meta.")).toBeTruthy();
-    expect(screen.getByText("Nagłówki H1: 0; oczekiwany jeden.")).toBeTruthy();
+    expect(screen.getByText("0 nagłówków H1; oczekiwany jeden.")).toBeTruthy();
   });
   it("shows worker progress and lets a writer cancel the active audit", async () => {
     const active = {

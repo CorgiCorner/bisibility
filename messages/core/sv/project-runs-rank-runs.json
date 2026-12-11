@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Alla körningar",
+      "alphabeticalByKeyword": "Alfabetisk ordning efter sökord.",
+      "alphabetical": "Alfabetisk",
+      "allTargets": "Alla",
+      "api": "API",
+      "archived": "Arkiverad",
+      "cancel": "Avbryt",
+      "cancelling": "Avbryter",
+      "cancelRun": "Avbryt körning",
+      "copyParentRunId": "Kopiera överordnat körnings-ID",
+      "copyRunId": "Kopiera körnings-ID {id}",
+      "cost": "Kostnad",
+      "duration": "Varaktighet",
+      "emptyDescription": "Körningar visas här när en körning startar – manuellt, från ett schema eller via API:et.",
+      "emptyTitle": "Inga körningar än",
+      "firstCheck": "Första kontrollen {relative}",
+      "firstCheckIn": "Första kontroll om",
+      "filterTargets": "Filtrera mål",
+      "from": "från",
+      "history": "Historik",
+      "inProgress": "Pågår",
+      "keepRun": "Behåll körning",
+      "keyword": "Sökord",
+      "launchedBy": "Startad av",
+      "loadMore": "Ladda fler",
+      "loadTwentyMore": "Ladda 20 till",
+      "loadingTargets": "Fler mål kunde inte laddas. Försök igen.",
+      "manualRun": "Manuell körning",
+      "manageSchedules": "Hantera scheman",
+      "newRunsWhileReading": "{count, plural, one {# körning startade medan du läste} other {# körningar startade medan du läste}}",
+      "newestFirst": "Senaste först",
+      "newestFirstActive": "Senaste först medan den här körningen är aktiv.",
+      "nextCheck": "Nästa kontroll {relative}",
+      "nextSevenDays": "Nästa 7 dagar · tidigast först",
+      "noScheduledRuns": "Inga schemalagda körningar är planerade under de närmaste 7 dagarna.",
+      "notStarted": "Inte startad",
+      "nothingBilled": "inget debiterat",
+      "nothingSent": "Inget skickades.",
+      "planned": "Planerad",
+      "plannedRun": "Planerad körning",
+      "plannedRunCount": "{count, plural, one {# planerad körning} other {# planerade körningar}}",
+      "progress": "Förlopp",
+      "progressAria": "Körningens förlopp: {progress}",
+      "provider": "Leverantör",
+      "aTeamMember": "en teammedlem",
+      "durationMinutes": "{count, plural, one {# min} other {# min}}",
+      "durationSeconds": "{count, plural, one {# s} other {# s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# sökord} other {# sökord}} · {targets, plural, one {# mål} other {# mål}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# sökord} other {# sökord}} / {targets, plural, one {# mål} other {# mål}}",
+      "relative": {
+        "days": "om {count, number} d",
+        "dueNow": "ska köras nu",
+        "hours": "om {count, number}h",
+        "minutes": "om {count, number} min",
+        "notScheduled": "Inte schemalagd",
+        "shortDays": "{count, number}d",
+        "shortHours": "{count, number}h",
+        "shortMinutes": "{count, number} min"
+      },
+      "selectionKinds": {
+        "all": "Alla spårade sökord",
+        "filter": "Filtrerade sökord",
+        "legacy_schedule": "Schemalagda sökord",
+        "rerun": "Kör urval igen",
+        "retry_failed": "Misslyckade mål",
+        "scheduled_due": "Schemalagda mål som ska köras",
+        "selected": "Valda sökord",
+        "single": "Ett sökord"
+      },
+      "remaining": "Återstår",
+      "retry": "Försök igen",
+      "retryDeferred": "Försök igen med {count, number} {count, plural, one {uppskjutet mål} other {uppskjutna mål}}",
+      "retryFailed": "Försök igen med {count, number} {count, plural, one {misslyckat mål} other {misslyckade mål}}",
+      "retryRun": "Kör igen",
+      "retryNow": "Försök igen nu",
+      "run": "Körning",
+      "runCount": "{count, plural, one {# körning} other {# körningar}}",
+      "runCounters": "Körningsräknare",
+      "runInProgress": "Körning pågår",
+      "runNotices": "Körningsaviseringar",
+      "runOptions": "Körningsalternativ",
+      "runScope": "Körningens omfattning",
+      "runTargetFilters": "Filtrera mål",
+      "runTargets": "Mål i den här körningen",
+      "runs": "Körningar",
+      "runsCouldNotLoad": "Körningar kunde inte laddas. Försök igen.",
+      "runsRefreshFailed": "Avslutade körningar kunde inte uppdateras. Försök igen.",
+      "scheduled": "Schemalagd",
+      "scheduleActor": "Schema",
+      "scheduledRun": "Schemalagd körning",
+      "selection": "Urval",
+      "show": "Visa",
+      "showingMore": "Visar {count, number} – fler tillgängliga",
+      "skipOnce": "Hoppa över en gång",
+      "skipped": "Hoppades över",
+      "startRun": "Kör nu",
+      "started": "Startad",
+      "status": "Status",
+      "target": "{count, plural, one {# mål} other {# mål}}",
+      "targets": "{count, plural, one {# mål} other {# mål}}",
+      "targetsInRun": "Mål i den här körningen",
+      "unavailable": "-",
+      "unknownDate": "ett okänt datum",
+      "updateFailed": "Körningen kunde inte uppdateras. Försök igen.",
+      "you": "Du",
+      "actions": {
+        "editBudget": "Redigera budget",
+        "connectionSettings": "Anslutningsinställningar",
+        "workerStatus": "Worker-status",
+        "reviewUsage": "Granska användning"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Leverantörskostnad rapporterad denna månad (UTC): {spent}. Månadsvis budgetgräns för projektet: {cap}. } other {}}Granska användning för aktuella gränser och eventuell oavstämd redovisning.",
+        "budgetReached": "Budgeten är nådd",
+        "guidance": "Vägledning för blockerad körning",
+        "keywordArchived": "Sökord arkiverat",
+        "keywordArchivedDescription": "Det här sökordet arkiverades innan kontrollen startade, så kontrollen stoppades innan den kostade något.",
+        "locationLanguageUnavailable": "Språk- och platspar utanför katalogen",
+        "marketInactive": "Marknaden är inte aktiv",
+        "marketInactiveDescription": "Det här sökordets marknad är pausad, så kontrollen stoppades innan den kostade något.",
+        "noProvider": "Ingen fungerande leverantör",
+        "noProviderDescription": "Granska den valda datakällan under Leverantörer för att starta den här körningen.",
+        "providerUnavailable": "Leverantören är inte tillgänglig",
+        "providerUnavailableDescription": "Leverantören kan inte nås just nu. Körningen startar av sig själv när anslutningen återupprättas.",
+        "targetPaused": "Pausat mål – återupptas när du avpausar det",
+        "waiting": "Väntar på att starta",
+        "waitingDescription": "Granska vad som hindrar den här körningen från att starta.",
+        "workerCloudDescription": "Bakgrundsworkern kan inte nås just nu. Körningen startar av sig själv när anslutningen återupprättas.",
+        "workerSelfHostDescription": "Bakgrundsworkern körs inte. Starta om den så startar körningen av sig själv.",
+        "workerWaiting": "Väntar på bakgrundsworkern",
+        "reviewUsage": "Granska budget och användning",
+        "reviewUsageDescription": "Den här körningen är blockerad. Granska användning och eventuell oavstämd redovisning innan du försöker igen. En månatlig återställning löser kanske inte problemet.",
+        "usageUnconfirmed": "Användning behöver bekräftas",
+        "usageUnconfirmedDescription": "Tidigare användning har inte bekräftats. Granska användningen innan du försöker igen.",
+        "planRequired": "Blockerad: plan krävs",
+        "verifyProvider": "Blockerad: verifiera leverantör",
+        "reason": "Blockerad: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Om du avbryter ändras bara den här körningen. Schemat ändras inte och avslutade resultat tas inte bort.",
+        "completedKept": "Avslutade mål och deras resultat behålls.",
+        "outcome": "Resultat av avbrottet",
+        "providerFinishes": "Mål som redan skickats till leverantören körs klart och debiteras.",
+        "stateLine": "{count, plural, one {# mål kan fortfarande vara hos leverantören.} other {# mål kan fortfarande vara hos leverantören.}}",
+        "title": "Avbryt den här körningen?",
+        "unsentStop": "Mål som inte har skickats stoppas omedelbart."
+      },
+      "counters": {
+        "cancelledNote": "stoppade före sändning",
+        "completedNote": "kontroller klara",
+        "deferredNote": "körs om vid nästa körning",
+        "failedNote": "ingen position sparad",
+        "notTerminal": "väntar eller körs",
+        "skippedBeforeStart": "{count, plural, one {# hoppades över före start} other {# hoppades över före start}}",
+        "showReviewTargets": "{count, plural, one {Visa # mål som behöver granskas} other {Visa # mål som behöver granskas}}",
+        "unconfirmedTargets": "{count, plural, one {# obekräftat mål} other {# obekräftade mål}}",
+        "checkedRanked": "Kontrollerade: {checked, number}, rankade: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Budgeten nåddes innan den här kontrollen prissattes.",
+          "label": "Budgeten är nådd"
+        },
+        "budget_missing": {
+          "detail": "Ingen månadsbudget är konfigurerad för det här projektet.",
+          "label": "Budget saknas"
+        },
+        "credentials_unavailable": {
+          "detail": "Leverantörens inloggningsuppgifter för den här kontrollen är inte tillgängliga.",
+          "label": "Inloggningsuppgifter inte tillgängliga"
+        },
+        "credits_exhausted": {
+          "detail": "Betalningssaldot tog slut innan den här kontrollen kördes.",
+          "label": "Krediter slut"
+        },
+        "dispatcher_disabled": {
+          "detail": "Dispatchern för rankningskontroller är avstängd på den här installationen.",
+          "label": "Dispatcher av"
+        },
+        "keyword_archived": {
+          "detail": "Sökordet arkiverades innan den här kontrollen kunde starta.",
+          "label": "Sökord arkiverat"
+        },
+        "market_inactive": {
+          "detail": "Marknaden för det här sökordet är inte längre aktiv.",
+          "label": "Marknad inaktiv"
+        },
+        "migration_hold": {
+          "detail": "Kontroller är pausade medan det här projektet har migreringsstopp.",
+          "label": "Migreringsstopp"
+        },
+        "no_provider": {
+          "detail": "Ingen leverantör var tillgänglig för den här kontrollen.",
+          "label": "Ingen leverantör"
+        },
+        "openIntegrations": "Öppna Leverantörer",
+        "primary_provider_not_dataforseo": {
+          "detail": "Schemalagda köade kontroller körs bara när DataForSEO är primär leverantör.",
+          "label": "Köade kontroller kräver DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Det här projektet är inte berättigat till schemalagda rankningskontroller.",
+          "label": "Projektet kan inte köra kontroller"
+        },
+        "provider_account_blocked": {
+          "detail": "Den här kontrollen skickades inte eftersom leverantörskontot kräver åtgärd.",
+          "label": "Leverantörskonto kräver åtgärd"
+        },
+        "project_read_only": {
+          "detail": "Det här projektet är skrivskyddat, så kontrollen har skjutits upp.",
+          "label": "Projektet är skrivskyddat"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Schemalagda DataForSEO-kontroller är avstängda på den här installationen.",
+          "label": "Schemalagda kontroller av"
+        },
+        "queued_submission_disabled": {
+          "detail": "Köad inskickning av rankningskontroller är avstängd i det aktuella schemaläget.",
+          "label": "Inskickning avstängd"
+        },
+        "quote_unavailable": {
+          "detail": "Leverantörspriset var inte tillgängligt. Det här målet körs om vid nästa körning.",
+          "label": "Pris inte tillgängligt"
+        },
+        "rate_limited": {
+          "detail": "Leverantörens hastighetsbegränsning sköt upp den här kontrollen till nästa körning.",
+          "label": "Hastighetsbegränsad"
+        },
+        "reviewBudget": "Granska budget",
+        "schedule_ineligible": {
+          "detail": "Det här sökordets schema tillåter inte längre automatisk kontroll.",
+          "label": "Schemat är inte automatiskt"
+        },
+        "unknown": {
+          "detail": "Den här kontrollen har skjutits upp och körs om vid nästa körning.",
+          "label": "Uppskjuten"
+        },
+        "usage_unconfirmed": {
+          "detail": "Leverantörsanvändningen är inte helt bekräftad, så den här kontrollen har skjutits upp.",
+          "label": "Användning inte bekräftad"
+        }
+      },
+      "facts": {
+        "actual": "faktisk",
+        "blockedSince": "Blockerad sedan",
+        "chosenAtLaunch": "vald vid start",
+        "cost": "Kostnad",
+        "deferredBeforeProvider": "uppskjuten innan en leverantör valdes",
+        "elapsed": "Förfluten tid",
+        "estimated": "Uppskattad kostnad",
+        "estimate": "uppskattning",
+        "estimateWithCost": "uppskattning {cost}",
+        "finished": "Avslutad {time}",
+        "firstCheck": "Första kontroll om",
+        "noRateYet": "inget pris än",
+        "notChosen": "inte vald",
+        "notChosenYet": "inte vald än",
+        "notFinished": "Inte avslutad",
+        "nothingBilled": "inget debiterat",
+        "scheduledOccurrence": "schemalagt tillfälle",
+        "selection": "Urval",
+        "setWhenPlanned": "satt vid planering",
+        "spreadAcrossDay": "utspritt under dagen",
+        "spreadAcrossInterval": "utspritt över intervallet",
+        "spent": "Förbrukat hittills",
+        "started": "Startad {time}",
+        "startsAtScheduledTime": "startar vid schemalagd tid",
+        "startsIn": "Startar om",
+        "startsWithinMinutes": "startar inom {count, number} min från den schemalagda tiden",
+        "waitingToStart": "Väntar på att starta",
+        "waitingForWorker": "Väntar på workern",
+        "executedBy": "Utförande leverantör"
+      },
+      "filters": {
+        "all": "Alla",
+        "targets": "{count, plural, one {# mål} other {# mål}}"
+      },
+      "notices": {
+        "budgetReached": "Målen är pausade eftersom budgeten nåddes.",
+        "checksRunning": "Rankningsmålen körs.",
+        "dismiss": "Stäng",
+        "dismissAria": "Stäng det här meddelandet",
+        "editBudget": "Redigera budget",
+        "failedTargets": "{count, plural, one {# mål misslyckades under de senaste 24 timmarna.} other {# mål misslyckades under de senaste 24 timmarna.}}",
+        "keywordDetail": "Rankningsdata visas när de mål som körs är klara.",
+        "resume": "Redigera budgeten för att återuppta målen.",
+        "retry": "Försök igen",
+        "retryAria": "Försök igen med misslyckade mål",
+        "viewRuns": "Visa körningar"
+      },
+      "plannedSection": {
+        "budgetReached": "Målen är pausade eftersom budgeten nåddes.",
+        "editBudget": "Redigera budget",
+        "runNow": "Kör nu",
+        "running": "Körs",
+        "scheduled": "Schemalagd"
+      },
+      "summary": {
+        "matched": "{started, number} av {total, number} valda mål har startat",
+        "processed": "{processed, number} av {total, number} mål har bearbetats",
+        "selected": "{count, plural, one {# mål valt} other {# mål valda}}",
+        "skippedBy": "Hoppades över av {name} den {date}",
+        "skippedExplanation": "Överhoppade mål når aldrig en leverantör och kostar inget.",
+        "resultNotConfirmed": "Resultatet är inte bekräftat",
+        "viewCheckLog": "Visa kontrollogg",
+        "unconfirmedPosition": "Ingen bekräftad position sparades för de berörda kontrollerna. En separat kontroll behövs för att söka efter en ny position.",
+        "unconfirmedResults": "{count, plural, one {Vi kunde inte bekräfta leverantörens resultat för en kontroll. Kontrollen gjordes inte om för att undvika dubbel användning.} other {Vi kunde inte bekräfta leverantörens resultat för flera kontroller. Kontrollerna gjordes inte om för att undvika dubbel användning.}}"
+      },
+      "table": {
+        "actual": "faktisk",
+        "archived": "Arkiverad",
+        "cost": "Kostnad",
+        "device": "Enhet",
+        "keyword": "Sökord",
+        "market": "Marknad",
+        "next": "Nästa",
+        "perRun": "per körning",
+        "position": "Position",
+        "progress": "Förlopp",
+        "progressValue": "{processed, number} / {total, number} mål",
+        "run": "Körning",
+        "scheduledBy": "Hoppades över av {name} · skickades aldrig",
+        "selection": "Urval",
+        "started": "Startad",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Obs",
+        "providerAuth": "Leverantören måste anslutas igen.",
+        "providerBilling": "Leverantörskontot behöver fyllas på innan den här kontrollen kan köras.",
+        "providerRateLimited": "Leverantören har tillfälligt nått sin hastighetsbegränsning.",
+        "providerRestricted": "Leverantören har begränsat det här kontot.",
+        "providerTransient": "Leverantören är tillfälligt inte tillgänglig.",
+        "providerUnknown": "Leverantören kunde inte slutföra den här kontrollen.",
+        "skippedBeforeStart": "Hoppades över före start",
+        "sendUnconfirmed": "Inget nytt försök, för att undvika dubbel användning.",
+        "stoppedAfterStart": "Stoppad efter start",
+        "providerCapacityUnavailable": "Kontroller är tillfälligt inte tillgängliga hos den här leverantören. Du debiterades inte. Försök igen senare, eller anslut dina egna leverantörsnycklar.",
+        "costNotRecorded": "Kostnad inte registrerad",
+        "scheduleChanged": "Schemat ändrades. Avbröts före start.",
+        "organicDepthNotCovered": "De returnerade organiska resultaten täckte inte det begärda djupet, så varken position eller frånvaro kunde fastställas.",
+        "waiting": "Väntar",
+        "notInTop": "Inte i topp {depth, number}",
+        "fallback": "{failed} misslyckades ({detail}), slutfördes med {completed}",
+        "coverageUnknown": "Täckning okänd"
+      },
+      "operations": "Operationer",
+      "usageNotRecorded": "Inte registrerat",
+      "estimatedOperations": "uppskattning {count}",
+      "needsReview": "Behöver granskas",
+      "retryReview": {
+        "title": "Granska uppskjutna kontroller",
+        "cancel": "Avbryt",
+        "confirm": "Försök igen med de här kontrollerna",
+        "warning": "Varje omkörning är ett nytt debiterat försök och påverkas av leverantörskontots aktuella status. En blockerad anslutning kan leda till att kontroller skjuts upp igen.",
+        "targets": "{count, plural, one {# kontroll att köra om} other {# kontroller att köra om}}",
+        "loadFailed": "Kunde inte ladda kontrollerna. Stäng dialogen och försök igen.",
+        "desktop": "Dator",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Verifiera din {provider}-anslutning",
+      "connectionVerified": "Anslutningen är verifierad. De här kontrollerna förblir uppskjutna. Nästa schemalagda körning kan använda anslutningen.",
+      "sealedAccountPaused": "Den godkända leverantören är pausad. Starta en ny körning för att granska en aktuell kostnadsuppskattning innan du betalar för ett nytt försök.",
+      "startNewRun": "Starta en ny körning",
+      "accountBlock": {
+        "provider_billing": "{provider}: skickades inte eftersom fakturering eller kapacitet kräver åtgärd.",
+        "provider_auth": "{provider}: skickades inte eftersom inloggningsuppgifterna nekades.",
+        "provider_account_restricted": "{provider}: skickades inte eftersom åtkomsten begränsades.",
+        "not_verified": "{provider}: skickades inte eftersom kontot inte verifierades.",
+        "accounting_review": "{provider}: skickades inte i väntan på granskning av redovisningen."
+      },
+      "retryLinks": "Relaterade körningar",
+      "retryOf": "Nytt försök av {id}",
+      "retriedIn": "Kördes om i {id}"
+    }
+  }
+}

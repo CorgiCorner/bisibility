@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Mô-đun thử nghiệm",
+    "description": "Bật một mô-đun thử nghiệm cho dự án này. Các mô-đun bị tắt sẽ không xuất hiện trong thanh điều hướng.",
+    "module": {
+      "competitors": "Đối thủ cạnh tranh"
+    },
+    "saveError": "Không thể lưu mô-đun thử nghiệm."
+  }
+}

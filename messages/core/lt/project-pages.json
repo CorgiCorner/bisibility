@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Priskirti žymą",
+      "choose": "Žyma",
+      "check": "Tikrinti Core Web Vitals",
+      "clear": "Išvalyti",
+      "remove": "Pašalinti žymą",
+      "selected": "{count, plural, one {Pasirinktas #} few {Pasirinkti #} many {Pasirinkta #} other {Pasirinkta #}}"
+    },
+    "byTag": {
+      "addToPages": "Pridėti prie puslapių",
+      "cancel": "Atsisakyti",
+      "columns": {
+        "actions": "Veiksmai",
+        "existing": "Esami",
+        "keywords": "Raktiniai žodžiai",
+        "new": "Nauji",
+        "removed": "Pašalinti",
+        "pages": "Puslapiai",
+        "rule": "Taisyklė",
+        "tag": "Žyma",
+        "type": "Tipas"
+      },
+      "edit": "Redaguoti taisyklę",
+      "empty": "Puslapiams dar nepriskirta jokių žymų.",
+      "hide": "Slėpti",
+      "keywordOnly": "{count, plural, one {Dar # žyma priskirta tik raktiniams žodžiams: {names}} few {Dar # žymos priskirtos tik raktiniams žodžiams: {names}} many {Dar # žymos priskirta tik raktiniams žodžiams: {names}} other {Dar # žymų priskirta tik raktiniams žodžiams: {names}}}",
+      "kind": {
+        "manual": "Rankiniu būdu",
+        "path_pattern": "Kelio šablonas",
+        "sitemap": "Svetainės schema",
+        "url_list": "URL sąrašas"
+      },
+      "lead": "Vienas žymų rinkinys visam projektui: ta pati žyma gali būti priskirta ir puslapiams, ir raktiniams žodžiams.",
+      "manage": "Tvarkyti žymas skiltyje „Nustatymai“",
+      "remove": "Pašalinti iš puslapių",
+      "removeBody": "Žyma liks priskirta raktiniams žodžiams. Bus pašalintos puslapių sąsajos ir puslapių taisyklė.",
+      "removeConfirm": "Pašalinti iš puslapių",
+      "removeTitle": "Pašalinti „{name}“ iš puslapių",
+      "ruleHand": "pridėta rankiniu būdu",
+      "ruleUrls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}",
+      "show": "Rodyti",
+      "tableLabel": "Žymos puslapiuose"
+    },
+    "columns": {
+      "aiCitations": "AI citavimai",
+      "clicks": "Spustelėjimai",
+      "conversions": "Konv.",
+      "conversionsConnect": "Prijungti analitiką",
+      "conversionsEmpty": "Šiam puslapiui per šį laikotarpį konversijų nėra.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Rod.",
+      "index": "Indeksas",
+      "keywords": "Raktiniai žodžiai",
+      "openUrl": "Atidaryti {path}",
+      "page": "Puslapis",
+      "position": "Poz.",
+      "sessions": "Seansai",
+      "sitemap": "Svetainės schema",
+      "status": "Būsena",
+      "tags": "Žymos",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Pridėti pastabą",
+      "annotationLabel": "Pokyčio momentas",
+      "annotationOption": "Pastaba · {date} · {title}",
+      "caveat": "Tai rodo kryptį, o ne įrodymą. Kiti įvykiai, pavyzdžiui, Google atnaujinimai, veikia abi grupes. Žr. G žymeklius.",
+      "changed": "Pakeisti",
+      "chartLabel": "Indeksuotas pokytis",
+      "chooseAnnotation": "Pasirinkite pastabą",
+      "dayOf": "Diena: {day, number} iš 28. Rodiklio „{metric}“ procentinis pokytis, palyginti su laikotarpiu iki pakeitimo ({day, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}).",
+      "differenceLabel": "Skirtumas",
+      "emptyAnnotations": "Pastabų dar nėra.",
+      "emptyAnnotationsAction": "Pridėti pastabą",
+      "emptyOverlap": "Šios žymos apima tuos pačius puslapius, todėl nėra nepakeistų puslapių grupės.",
+      "emptyTags": "Puslapių žymų dar nėra.",
+      "emptyTagsAction": "Priskirti žymas puslapiams",
+      "finished": "Baigta",
+      "forecastLabel": "Iki šiol tikėtasi",
+      "forecastUnavailable": "Prognozė šioje versijoje nepasiekiama",
+      "groupDetail": "{count, plural, one {# puslapis} few {# puslapiai} many {# puslapio} other {# puslapių}}, {metric}, palyginti su ankstesniu laikotarpiu",
+      "madeToday": "Pokytis atliktas šiandien. Rezultatai bus rodomi nuo rytojaus.",
+      "metric": {
+        "clicks": "Spustelėjimai",
+        "impressions": "Rodymai",
+        "sessions": "Seansai"
+      },
+      "metricLabel": "Rodiklis",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Stebima",
+      "notEnough": "Nepakanka duomenų",
+      "notEnoughClicks": "Nepakanka spustelėjimų duomenų - pabandykite pasirinkti rodymus",
+      "overlap": "{count, plural, one {# puslapis turi abi žymas ir neįtrauktas į nė vieną grupę.} few {# puslapiai turi abi žymas ir neįtraukti į nė vieną grupę.} many {# puslapio turi abi žymas ir neįtraukta į nė vieną grupę.} other {# puslapių turi abi žymas ir neįtraukta į nė vieną grupę.}}",
+      "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
+      "points": "{direction, select, positive {+{points, number} p., palyginti su nepakeistais puslapiais} negative {{points, number} p., palyginti su nepakeistais puslapiais} other {0 p., palyginti su nepakeistais puslapiais}}",
+      "seriesChanged": "Pakeisti puslapiai",
+      "seriesUnchanged": "Nepakeisti puslapiai",
+      "source": {
+        "analytics": "pagrindinė analitika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Žyma: {name} · {pages, plural, one {# puslapis} few {# puslapiai} many {# puslapio} other {# puslapių}}",
+      "unchanged": "Nepakeisti",
+      "unconnected": "Prijunkite {source}, kad naudotumėte šį rodiklį",
+      "waiting": "Laukiama"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {Patikrintas # puslapis} few {Patikrinti # puslapiai} many {Patikrinta # puslapio} other {Patikrinta # puslapių}}.",
+      "error": {
+        "invalid_key": "PageSpeed Insights API raktas buvo atmestas.",
+        "no_sample": "Pasirinkite šiam projektui priklausančius puslapius.",
+        "not_connected": "Prieš tikrindami prijunkite PageSpeed Insights.",
+        "quota": "Pasiekta PageSpeed Insights kvota. Bandykite dar kartą vėliau."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Reikia tobulinti",
+      "none": "-",
+      "pass": "Gerai",
+      "poor": "Prastai",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Tikrų naudotojų duomenys",
+        "lab": "Laboratorinis įvertis",
+        "origin": "Visos svetainės (origin) lygmens faktiniai naudotojų duomenys"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Vėliau pridėti puslapiai įtraukiami automatiškai",
+      "cancel": "Atsisakyti",
+      "errors": {
+        "exclude_invalid": "Įveskite neįtraukimo šabloną, prasidedantį /.",
+        "invalid_url": "Įveskite šios svetainės kelią arba URL.",
+        "must_start_with_slash": "Šablonas turi prasidėti /.",
+        "required": "Įveskite šabloną.",
+        "sitemap_required": "Pasirinkite svetainės schemą.",
+        "tag_required": "Įveskite žymos pavadinimą.",
+        "too_long": "Šis šablonas per ilgas.",
+        "too_many_urls": "Taisyklėje galima nurodyti ne daugiau kaip 2 000 URL.",
+        "too_many_wildcards": "Šablone galima naudoti ne daugiau kaip 16 pakaitos simbolių."
+      },
+      "exclude": "Neįtraukti",
+      "excludeAdd": "Pridėti",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Pašalinti {pattern}",
+      "handNote": "Puslapiai nepriskiriami pagal taisyklę. Priskirkite šią žymą puslapiams rankiniu būdu.",
+      "keywordHint": "„{name}“ jau priskirta {count, plural, one {# raktiniam žodžiui} few {# raktiniams žodžiams} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "pattern": "Šablonas",
+      "patternHint": "'{slug}' = vienas kelio segmentas. * = bet kas.",
+      "preview": "Atitinka {count, plural, one {# puslapį} few {# puslapius} many {# puslapio} other {# puslapių}}",
+      "previewFailed": "Nepavyko įkelti peržiūros.",
+      "previewMore": "ir dar {count, number}",
+      "rule": "Taisyklė",
+      "save": "Įrašyti žymą",
+      "saveFailed": "Nepavyko įrašyti žymos.",
+      "sitemap": "Svetainės schema",
+      "sitemapChoose": "Pasirinkite svetainės schemą",
+      "sitemapEmpty": "Svetainės schemos URL dar nežinomas.",
+      "tag": "Žyma",
+      "tagHint": "Pasirinkite esamą žymą arba įveskite naują.",
+      "tagKeywords": "Taip pat priskirti žymą raktiniams žodžiams, skirtiems šiems puslapiams",
+      "titleEdit": "Redaguoti „{name}“",
+      "titleNew": "Nauja žyma",
+      "urls": "URL sąrašas",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Puslapis čia atsiranda, kai šaltinis aptinka jo URL. Šie šaltiniai gali teikti puslapius.",
+      "filtered": "Nėra šiuos filtrus atitinkančių puslapių.",
+      "title": "Puslapių dar nėra"
+    },
+    "existing": {
+      "allTags": "Visos žymos",
+      "columns": {
+        "existing": "Esami",
+        "existingMetric": "Esami: {metric}",
+        "fresh": "Nauji",
+        "freshMetric": "Nauji: {metric}",
+        "share": "Naujų dalis",
+        "tag": "Žyma"
+      },
+      "disabled": "{source} - neprijungta",
+      "disabledConversions": "Prijunkite analitiką, kad matytumėte konversijų diagramą",
+      "emptyBody": "Momentinė kopija yra data ir tą dieną egzistavusių URL sąrašas. Rodikliai lieka kiekviename šaltinyje, todėl bet kurį rodiklį galima suskirstyti į momentinės kopijos dieną egzistavusius puslapius ir vėliau pridėtus puslapius.",
+      "emptyTitle": "Puslapių momentinės kopijos dar nėra",
+      "metric": {
+        "ai_cites": "AI citavimai",
+        "clicks": "Spustelėjimai",
+        "conversions": "Konversijos",
+        "option": "{metric} · {source}",
+        "sessions": "Seansai"
+      },
+      "metricLabel": "Rodiklis",
+      "noSource": "Prijunkite Search Console, analitiką arba AI Visibility, kad palygintumėte momentinės kopijos dieną egzistavusius puslapius su vėliau pridėtais puslapiais.",
+      "rolling": "Seansams naudojamas paskutinis slenkantis 28 dienų laikotarpis, o ne dienos suma.",
+      "series": {
+        "existing": "Esami puslapiai",
+        "fresh": "Nauji puslapiai",
+        "removed": "Pašalinti puslapiai"
+      },
+      "share": "{share, number}%",
+      "span": {
+        "28": "Paskutinės 28 dienos",
+        "since": "Nuo momentinės kopijos"
+      },
+      "spanLabel": "Laikotarpis",
+      "summaryExisting": "Esami puslapiai: {total, number} · {pages, number} iš {snapshot, plural, one {# puslapio} few {# puslapių} many {# puslapio} other {# puslapių}}",
+      "summaryFresh": "Nauji puslapiai: {total, number} · po momentinės kopijos {pages, plural, one {pridėtas # puslapis} few {pridėti # puslapiai} many {pridėta # puslapio} other {pridėta # puslapių}}",
+      "summaryRemoved": "Pašalinti: {total, number} · iš svetainės schemos {pages, plural, one {pašalintas # puslapis} few {pašalinti # puslapiai} many {pašalinta # puslapio} other {pašalinta # puslapių}}",
+      "tableLabel": "Esami ir nauji puslapiai pagal žymą",
+      "title": "{metric}: suma nuo momentinės kopijos"
+    },
+    "filters": {
+      "any": "Visi",
+      "clear": "Išvalyti filtrus",
+      "index": "Indeksas",
+      "label": "Filtrai",
+      "sitemap": "Svetainės schema",
+      "source": "Šaltinis",
+      "title": "Filtrai",
+      "coverage": "Aprėpties būsena",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Netikrinta",
+        "needs_work": "Reikia tobulinti",
+        "pass": "Gerai",
+        "poor": "Prastai"
+      },
+      "clearCoverage": "Išvalyti aprėpties būseną „{reason}“"
+    },
+    "indexGroup": {
+      "indexed": "Indeksuota",
+      "inspection_failed": "Patikra nepavyko",
+      "not_checked": "Netikrinta",
+      "not_indexed": "Neindeksuota"
+    },
+    "columnNotConnected": "{source} - neprijungta",
+    "keywordsLink": "Puslapio {path} raktiniai žodžiai",
+    "loadFailed": "Nepavyko įkelti puslapių sąrašo.",
+    "missing": "Šiam puslapiui nėra {source} duomenų.",
+    "paste": {
+      "added": "Pridėta: {count, plural, one {#} few {#} many {#} other {#}}",
+      "cancel": "Atsisakyti",
+      "description": "Po vieną URL arba kelią eilutėje, iki 500 eilučių.",
+      "existing": "Jau sąraše: {count, plural, one {#} few {#} many {#} other {#}}",
+      "label": "URL adresai",
+      "line": "Eilutė {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Atmestos eilutės",
+      "submit": "Pridėti puslapius",
+      "title": "Įklijuoti URL"
+    },
+    "plausibleWindow": "Plausible saugo slenkančio 28 dienų laikotarpio duomenis.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Šis URL priklauso kitai svetainei.",
+      "invalid": "Įveskite šios svetainės URL arba kelią.",
+      "missingDomain": "Šis projektas neturi svetainės domeno.",
+      "tooMany": "Per vieną atnaujinimą galima pridėti ne daugiau kaip 50 000 URL.",
+      "tooManyLines": "Įklijuokite ne daugiau kaip 500 eilučių."
+    },
+    "refresh": {
+      "done": "Puslapiai atnaujinti ({count, number}).",
+      "failed": "Nepavyko atnaujinti puslapių."
+    },
+    "search": {
+      "label": "Ieškoti pagal kelią",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Visi",
+      "inSnapshot": "Momentinėje kopijoje",
+      "listed": "Svetainės schemoje",
+      "new": "Nauji",
+      "notListed": "Nėra svetainės schemoje",
+      "removed": "Pašalinti"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# puslapis} few {# puslapiai} many {# puslapio} other {# puslapių}}",
+      "bannerRegistry": "Šis projektas neturėjo svetainės schemos, todėl į momentinę kopiją įtraukti visi registre esantys puslapiai. Rodikliai nekopijuojami. Kiekvienas šaltinis saugo savo kasdienę istoriją.",
+      "bannerSitemap": "Rodikliai nekopijuojami. Kiekvienas šaltinis saugo savo kasdienę istoriją, todėl bet kurį rodiklį galima suskirstyti į šią dieną egzistavusius puslapius ir vėliau pridėtus puslapius.",
+      "bannerTitle": "Momentinė kopija ({label}) · {date}",
+      "button": "Įrašyti puslapių momentinę kopiją",
+      "cancel": "Atsisakyti",
+      "confirmBody": "Nauja momentinė kopija taps palyginimo atskaitos tašku. Dabartinė bus suarchyvuota, o ne ištrinta.",
+      "confirmTitle": "Įrašyti naują puslapių momentinę kopiją?",
+      "dateLabel": "Atskaitos taškas: {date}",
+      "failed": "Nepavyko įrašyti momentinės kopijos.",
+      "openAnnotations": "Atidaryti skiltyje „Pastabos“",
+      "replace": "Įrašyti naują momentinę kopiją",
+      "taken": "Puslapių momentinė kopija įrašyta ({count, plural, one {# puslapis} few {# puslapiai} many {# puslapio} other {# puslapių}}).",
+      "results": "Peržiūrėti rezultatus nuo šios momentinės kopijos"
+    },
+    "status": {
+      "gone": "Nebėra · Diena {day, number}",
+      "in_snapshot": "Momentinėje kopijoje",
+      "new": "Naujas · Diena {day, number}",
+      "redirected": "Nukreiptas · Diena {day, number}",
+      "removed": "Pašalintas · Diena {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Įtrauktas",
+      "notListed": "Neįtrauktas",
+      "notChecked": "Svetainės schema netikrinta",
+      "notCheckedCell": "Netikrinta",
+      "notCheckedHint": "Pasiekiama, kai projekto svetainės schemą nuskaito jos stebėjimo priemonė.",
+      "lastRead": "Paskutinis sėkmingas nuskaitymas: {date} UTC",
+      "freshnessHint": "Įtraukimas į schemą nustatomas pagal sėkmingus pastarųjų 48 valandų nuskaitymus. Puslapiai, pirmą kartą aptikti po svetainės schemos nuskaitymo, lieka netikrinti, kol visos svetainės schemos nebus nuskaitytos iš naujo.",
+      "absenceNotChecked": "Nėra svetainės schemoje: netikrinta"
+    },
+    "sourceKind": {
+      "ai_citation": "AI citavimai",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analitika",
+      "analyticsConversions": "Analitika / Konversijos",
+      "manual": "Rankinis",
+      "page_indexing": "Indeksas",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Svetainės schema"
+    },
+    "sourcesLine": {
+      "add": "Pridėti šaltinį",
+      "connect": "Prijungti",
+      "hint": "Pagrindinis šaltinis stulpeliams „Seansai“ ir „Konv.“. Spustelėkite, kad pakeistumėte.",
+      "label": "Stulpeliai iš",
+      "paste": "Įklijuoti URL",
+      "refresh": "Atnaujinti dabar",
+      "refreshing": "Atnaujinama",
+      "state": {
+        "beta": "Beta",
+        "connected": "Prijungta",
+        "not_connected": "Neprijungta"
+      }
+    },
+    "tableLabel": "Projekto puslapiai",
+    "tabs": {
+      "all": "Visi puslapiai",
+      "byTag": "Pagal žymą",
+      "compare": "Palyginti",
+      "existingVsNew": "Esami ir nauji",
+      "navigation": "Puslapių rodiniai"
+    },
+    "tags": {
+      "all": "Visos žymos",
+      "new": "Nauja žyma"
+    },
+    "export": {
+      "csv": "Eksportuoti CSV",
+      "hint": "Eksportuokite visas atitinkančias eilutes ir matomus stulpelius, iki 5 000 eilučių. Žymos atskiriamos vertikaliu brūkšniu su tarpais ( | ).",
+      "empty": "Nėra atitinkančių puslapių, kuriuos būtų galima eksportuoti.",
+      "tooLarge": "Šiame rodinyje puslapių skaičius viršija {count, number}. Susiaurinkite paiešką arba filtrus ir eksportuokite dar kartą. Failas nebuvo atsisiųstas.",
+      "failed": "Nepavyko eksportuoti puslapių. Bandykite dar kartą."
+    }
+  }
+}

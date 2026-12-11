@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Deze instantie heeft nog geen accounts. Maak het beheerdersaccount aan om het instellen af te ronden.",
+      "email": "E-mailadres",
+      "name": "Je naam",
+      "notice": "Het eerste account wordt de beheerder van de instantie. Daarna logt iedereen gewoon in.",
+      "sendCode": "Doorgaan",
+      "sendingCode": "Code versturen...",
+      "title": "Welkom bij bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Het instellen van de beheerder is al afgerond. Log in om verder te gaan.",
+      "complete": "Het instellen kon niet worden afgerond. Probeer het opnieuw.",
+      "expiredCode": "Die code klopt niet of is verlopen. Vraag een nieuwe code aan en probeer het opnieuw.",
+      "requestCode": "We konden geen code versturen. Controleer de e-mailconfiguratie van je server en probeer het opnieuw."
+    },
+    "frame": {
+      "version": "zelf gehost · v{version}"
+    },
+    "metadata": {
+      "description": "Maak het beheerdersaccount aan voor deze bisibility-installatie.",
+      "title": "bisibility instellen"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "E-mailbezorging is nog niet ingesteld, dus je code staat in de serverlogs. Als je hem daar leest, bevestig je dat je deze server beheert.",
+      "title": "Haal de code uit je serverlogs"
+    },
+    "recovery": {
+      "complete": "Instellen afronden",
+      "completing": "Bezig met afronden"
+    },
+    "status": {
+      "administratorExists": "Deze instance heeft al een beheerder. Vraag de beheerder om toegang als je die nodig hebt, of laat een serverbeheerder de rol via de opdrachtregel opnieuw toewijzen.",
+      "complete": "Instellen afgerond",
+      "finish": "Instellen van de beheerder afronden",
+      "goToApp": "Naar de app",
+      "pending": "Deze instantie heeft geen beheerder. Je ingelogde account kan het instellen nu afronden.",
+      "switchAccount": "Van account wisselen",
+      "switchAccountAria": "Uitloggen en van account wisselen"
+    },
+    "stepper": {
+      "label": "Instantie instellen",
+      "progress": "Voortgang van het instellen"
+    },
+    "success": {
+      "adminPanel": "Beheerpaneel openen",
+      "continue": "Naar je project",
+      "description": "Het instellen is afgerond. Je beheert deze instantie - koppel nu een dataprovider en voeg je eerste zoekwoorden toe.",
+      "emailDescription": "Inlogcodes voor andere gebruikers hebben een werkende e-mailprovider nodig - voeg er een toe aan je serverconfiguratie voordat je iemand uitnodigt.",
+      "emailTitle": "Volgende stap: e-mailbezorging instellen.",
+      "title": "Jij bent de beheerder"
+    },
+    "verify": {
+      "changeEmail": "Ander e-mailadres gebruiken",
+      "description": "We hebben een 6-cijferige code gestuurd naar <recipient>{email}</recipient>. Vul hem in om het adres te verifiëren.",
+      "resend": "Code opnieuw versturen",
+      "submit": "Verifiëren en account aanmaken",
+      "submitting": "Beheerdersaccount aanmaken...",
+      "title": "Controleer je inbox"
+    },
+    "validation": {
+      "email": "Vul een geldig e-mailadres in.",
+      "nameLong": "Houd je naam onder 100 tekens.",
+      "nameRequired": "Vul je naam in.",
+      "otp": "Vul de 6-cijferige code in."
+    }
+  }
+}

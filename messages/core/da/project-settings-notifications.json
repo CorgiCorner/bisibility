@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanaler",
+      "description": "Hvor en alert sendes hen, når den udløses. Alert-betingelser indstilles på skærmen »Alerts«.",
+      "eventsAndChannels": "Hændelser og kanaler",
+      "event": "Hændelse",
+      "inApp": "I appen",
+      "email": "E-mail",
+      "alertFired": "Alert udløst",
+      "checkComplete": "Tjeknotifikationer",
+      "importFinished": "Import fuldført",
+      "invite": "Invitation",
+      "weeklyReport": "Ugentlig rapport",
+      "unavailable": "{label} er ikke tilgængelig",
+      "unavailableHelp": "En streg betyder, at kanalen ikke findes for den hændelse - den ugentlige rapport er en e-mail og sendes kun én gang om ugen. Invitationsmails er transaktionsmails og sendes til den inviterede. Disse præferencer styrer dem ikke.",
+      "saveError": "Det kunne ikke bekræftes, om ændringerne blev gemt. De gemte præferencer vises.",
+      "providerIncident": "Provider-hændelser"
+    },
+    "delivery": {
+      "title": "Modtageradresse",
+      "description": "Adressen, der modtager notifikationsmails.",
+      "manageEmail": "Administrer e-mail",
+      "deliveredTo": "Notifikationer leveres til <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Check-notifikationer",
+      "modes": {
+        "all": "Alle",
+        "important": "Vigtige",
+        "none": "Ingen"
+      },
+      "descriptions": {
+        "all": "Manuelle oversigter og hvert planlagt tjekvindue.",
+        "important": "Manuelle oversigter, væsentlige ændringer og fejl.",
+        "none": "Ingen tjekoversigter. Provider-hændelser har en separat indstilling."
+      },
+      "checkNotificationTopN": "Ind eller ud af top N",
+      "checkNotificationPositionMove": "Mindste placeringsændring",
+      "thresholdError": "Angiv et heltal fra 1 til 100.",
+      "significantChange": "Væsentlig ændring",
+      "positions": "placeringer",
+      "optionDescriptions": {
+        "all": "Alle check-oversigter",
+        "important": "Væsentlige ændringer og fejl",
+        "none": "Check-oversigter fra"
+      }
+    }
+  }
+}

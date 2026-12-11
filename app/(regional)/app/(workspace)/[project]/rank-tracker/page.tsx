@@ -4,8 +4,11 @@ import { KeywordsGrid } from "@/components/keywords/grid/KeywordsGrid";
 import { RankTrackerReportScopeControl } from "@/components/keywords/grid/RankTrackerReportScopeControl";
 import { loadRankTrackerCostContext } from "@/components/keywords/rank-tracker-cost-context";
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
+import { renderRankTrackerFreeCheckExtension } from "@/components/rank-tracker/RankTrackerFreeCheckExtension";
+import { RankTrackerSummaryStrip } from "@/components/rank-tracker/RankTrackerSummaryStrip";
 import { PersonalViewScopeNotice } from "@/components/saved-views/PersonalViewScopeNotice";
 import { PageContent } from "@/components/shell/PageContent";
+import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { PREFERENCE_COOKIES, parsePreferences } from "@/lib/account/preferences-shared";
 import { updateKeyword } from "@/lib/actions/keyword";
 import {
@@ -34,6 +37,7 @@ import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_aut
 import { isProviderConnected } from "@/lib/queries/integrations";
 import { getKeywordDefaultMarket, getKeywordTagSuggestions } from "@/lib/queries/keywords";
 import { getProjectMarkets } from "@/lib/queries/project-markets";
+import { getProjectOverviewSnapshot } from "@/lib/queries/projects-overview";
 import { savedKeywordCount } from "@/lib/queries/saved-keywords";
 import { appPath } from "@/lib/routing/app-path";
 import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
@@ -149,6 +153,8 @@ export default async function KeywordsPage({
     preferenceCookies,
     searchConsoleConnected,
     monitoringAccountBlocks,
+    overviewSnapshot,
+    runtime,
   ] = await Promise.all([
     loadRankTrackerPageList(publicId, scopedQuery, activeMarketCount, { explicitGrouping }),
     Promise.resolve(
@@ -167,7 +173,13 @@ export default async function KeywordsPage({
     cookies(),
     isProviderConnected(publicId, "gsc"),
     readMonitoringAccountBlocks(projectId),
+    getProjectOverviewSnapshot(publicId).catch(() => null),
+    resolveRegionalDocumentLocale(),
   ]);
+  const freeCheckOverflowBanner = await renderRankTrackerFreeCheckExtension({
+    locale: runtime.locale,
+    projectRef: publicId,
+  });
   const canonicalPage = list.page;
   const staleLens =
     scopedQuery.lens.device !== list.query.lens.device ||
@@ -202,79 +214,92 @@ export default async function KeywordsPage({
   });
   return (
     <PageContent>
-      <RankTrackerFeatureBoundary>
-        <section className="grid min-w-0 gap-4">
-          <KeywordPresentationDraftProvider
-            key={`${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${activeView?.id ?? "general"}`}
-            initial={personalPreferences.presentation}
-          >
-            <KeywordsGrid
-              local={list.local}
-              aiOverview={list.aiOverview}
-              savedCount={savedCount}
-              reportControls={
-                <>
-                  <MonitoringAccountBlocks blocks={monitoringAccountBlocks} projectRef={publicId} />
-                  <RankTrackerReportScopeControl
-                    query={query}
-                    basePath={routeRankTrackerPath ?? appPath(publicId, "rank-tracker")}
-                    local={list.local}
-                    localSetupHref={appPath(publicId, "settings", "business-locations")}
-                  />
-                </>
-              }
-              personalPreferences={personalPreferences}
-              activeViewId={activeView?.id ?? null}
-              addKeywordsAction={addKeywords}
-              bulkClearTargetAction={bulkClearTargetUrls}
-              bulkDeleteAction={bulkDeleteKeywords}
-              bulkSetTargetAction={bulkSetTargetUrl}
-              bulkTagAction={bulkTagKeywords}
-              canCreateKeyword={canProjectAction(role, "create", "keyword")}
-              canDeleteKeyword={canProjectAction(role, "delete", "keyword")}
-              canManageProviders={canProjectAction(role, "manage", "provider_connection")}
-              canUpdateKeyword={canProjectAction(role, "update", "keyword")}
-              createSavedViewAction={
-                canProjectAction(role, "create", "saved_view") ? createKeywordSavedView : undefined
-              }
-              costContext={costContext}
-              deepLinkRunId={deepLinkRunId}
-              deletableSavedViewIds={deletableSavedViewIds}
-              deleteSavedViewAction={deletableSavedViewIds.length > 0 ? deleteSavedView : undefined}
-              getFirstCheckRunPlanAction={getFirstCheckRunPlan}
-              initialAction={requestedAction}
-              initialAddOpen={openAddDrawer}
-              initialViewConfig={currentViewConfig}
-              importTopQueriesAction={importTopQueries}
-              initialDensity={density}
-              key={gridKey}
-              keywordDefaults={keywordDefaults}
-              lens={query.lens}
-              providerConnected={Boolean(costContext.providerId)}
-              projectId={readable.project.publicId}
-              projectMarkets={projectMarkets}
-              searchConsoleConnected={searchConsoleConnected}
-              runCheckNowAction={runCheckNow}
-              rows={list.mode === "grouped-server" ? list.groups : list.rows}
-              viewDevices={list.viewDevices}
-              savedViews={savedViews}
-              tagSuggestions={tagSuggestions}
-              facets={list.facets}
-              locations={list.locations}
-              matchedGroupCount={
-                list.mode === "grouped-server" ? list.matchedGroupCount : undefined
-              }
-              matchedTargetCount={list.matchedTargetCount}
-              page={list.page}
-              pageCount={list.pageCount}
-              pageSize={list.pageSize}
-              query={query}
-              totalCount={list.totalCount}
-              updateKeywordAction={updateKeyword}
-            />
-          </KeywordPresentationDraftProvider>
-        </section>
-      </RankTrackerFeatureBoundary>
+      <div className="grid min-w-0 gap-4">
+        {overviewSnapshot && overviewSnapshot.tracked.total > 0 ? (
+          <RankTrackerSummaryStrip tracked={overviewSnapshot.tracked} />
+        ) : null}
+        <RankTrackerFeatureBoundary>
+          <section className="grid min-w-0 gap-4">
+            <KeywordPresentationDraftProvider
+              key={`${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${activeView?.id ?? "general"}`}
+              initial={personalPreferences.presentation}
+            >
+              <KeywordsGrid
+                local={list.local}
+                aiOverview={list.aiOverview}
+                savedCount={savedCount}
+                reportControls={
+                  <>
+                    {freeCheckOverflowBanner}
+                    <MonitoringAccountBlocks
+                      blocks={monitoringAccountBlocks}
+                      projectRef={publicId}
+                    />
+                    <RankTrackerReportScopeControl
+                      query={query}
+                      basePath={routeRankTrackerPath ?? appPath(publicId, "rank-tracker")}
+                      local={list.local}
+                      localSetupHref={appPath(publicId, "settings", "business-locations")}
+                    />
+                  </>
+                }
+                personalPreferences={personalPreferences}
+                activeViewId={activeView?.id ?? null}
+                addKeywordsAction={addKeywords}
+                bulkClearTargetAction={bulkClearTargetUrls}
+                bulkDeleteAction={bulkDeleteKeywords}
+                bulkSetTargetAction={bulkSetTargetUrl}
+                bulkTagAction={bulkTagKeywords}
+                canCreateKeyword={canProjectAction(role, "create", "keyword")}
+                canDeleteKeyword={canProjectAction(role, "delete", "keyword")}
+                canManageProviders={canProjectAction(role, "manage", "provider_connection")}
+                canUpdateKeyword={canProjectAction(role, "update", "keyword")}
+                createSavedViewAction={
+                  canProjectAction(role, "create", "saved_view")
+                    ? createKeywordSavedView
+                    : undefined
+                }
+                costContext={costContext}
+                deepLinkRunId={deepLinkRunId}
+                deletableSavedViewIds={deletableSavedViewIds}
+                deleteSavedViewAction={
+                  deletableSavedViewIds.length > 0 ? deleteSavedView : undefined
+                }
+                getFirstCheckRunPlanAction={getFirstCheckRunPlan}
+                initialAction={requestedAction}
+                initialAddOpen={openAddDrawer}
+                initialViewConfig={currentViewConfig}
+                importTopQueriesAction={importTopQueries}
+                initialDensity={density}
+                key={gridKey}
+                keywordDefaults={keywordDefaults}
+                lens={query.lens}
+                providerConnected={Boolean(costContext.providerId)}
+                projectId={readable.project.publicId}
+                projectMarkets={projectMarkets}
+                searchConsoleConnected={searchConsoleConnected}
+                runCheckNowAction={runCheckNow}
+                rows={list.mode === "grouped-server" ? list.groups : list.rows}
+                viewDevices={list.viewDevices}
+                savedViews={savedViews}
+                tagSuggestions={tagSuggestions}
+                facets={list.facets}
+                locations={list.locations}
+                matchedGroupCount={
+                  list.mode === "grouped-server" ? list.matchedGroupCount : undefined
+                }
+                matchedTargetCount={list.matchedTargetCount}
+                page={list.page}
+                pageCount={list.pageCount}
+                pageSize={list.pageSize}
+                query={query}
+                totalCount={list.totalCount}
+                updateKeywordAction={updateKeyword}
+              />
+            </KeywordPresentationDraftProvider>
+          </section>
+        </RankTrackerFeatureBoundary>
+      </div>
     </PageContent>
   );
 }

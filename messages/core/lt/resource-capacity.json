@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Išteklis",
+    "projects": "projektai",
+    "scheduledKeywords": "suplanuoti raktiniai žodžiai",
+    "scheduleFrequencies": "grafiko dažnumas",
+    "trackedPrompts": "sekami promptai",
+    "promptSchedules": "promptų grafiko dažnumas",
+    "competitorsPerProject": "konkurentai vienam projektui",
+    "alertRulesAndWebhooks": "įspėjimų taisyklės ir webhook",
+    "usage": "Naudojama {used} iš {limit}. Prašoma: {requested}.",
+    "crawlPagesPerCrawl": "puslapiai vienam nuskaitymui",
+    "concurrentCrawls": "vienu metu vykdomi nuskaitymai",
+    "teamMembers": "komandos nariai"
+  }
+}

@@ -3,10 +3,10 @@
     "bulk": {
       "add": "Otaguj zaznaczone",
       "choose": "Tag",
-      "check": "Sprawdź podstawowe wskaźniki",
+      "check": "Sprawdź Core Web Vitals",
       "clear": "Wyczyść",
       "remove": "Usuń tag",
-      "selected": "{count, plural, one {# zaznaczony} few {# zaznaczone} many {# zaznaczonych} other {# zaznaczonego}}"
+      "selected": "{count, plural, one {# zaznaczona} few {# zaznaczone} many {# zaznaczonych} other {# zaznaczonej}}"
     },
     "byTag": {
       "addToPages": "Dodaj do stron",
@@ -23,25 +23,25 @@
         "type": "Typ"
       },
       "edit": "Edytuj regułę",
-      "empty": "Na stronach nie ma jeszcze tagów.",
+      "empty": "Do stron nie przypisano jeszcze żadnych tagów.",
       "hide": "Ukryj",
-      "keywordOnly": "{count, plural, one {jeszcze # tag jest tylko na słowach kluczowych: {names}} few {jeszcze # tagi są tylko na słowach kluczowych: {names}} many {jeszcze # tagów jest tylko na słowach kluczowych: {names}} other {jeszcze # tagu jest tylko na słowach kluczowych: {names}}}",
+      "keywordOnly": "{count, plural, one {jeszcze # tag jest przypisany tylko do słów kluczowych: {names}} few {jeszcze # tagi są przypisane tylko do słów kluczowych: {names}} many {jeszcze # tagów jest przypisanych tylko do słów kluczowych: {names}} other {jeszcze # tagu jest przypisanego tylko do słów kluczowych: {names}}}",
       "kind": {
         "manual": "Ręcznie",
         "path_pattern": "Wzorzec ścieżki",
         "sitemap": "Mapa witryny",
         "url_list": "Lista adresów"
       },
-      "lead": "Jeden zestaw tagów dla całego projektu: ten sam tag może być na stronach i na słowach kluczowych.",
-      "manage": "Zarządzaj tagami w Ustawieniach",
+      "lead": "Jeden zestaw tagów dla całego projektu: ten sam tag możesz przypisać zarówno do stron, jak i do słów kluczowych.",
+      "manage": "Zarządzaj tagami w sekcji „Ustawienia”",
       "remove": "Usuń ze stron",
-      "removeBody": "Tag zostaje na słowach kluczowych. Powiązania ze stronami i reguła znikają.",
+      "removeBody": "Tag pozostanie przypisany do słów kluczowych. Powiązania ze stronami i reguła stron zostaną usunięte.",
       "removeConfirm": "Usuń ze stron",
       "removeTitle": "Usuń {name} ze stron",
       "ruleHand": "dodany ręcznie",
       "ruleUrls": "{count, plural, one {# adres} few {# adresy} many {# adresów} other {# adresu}}",
       "show": "Pokaż",
-      "tableLabel": "Tagi na stronach"
+      "tableLabel": "Tagi przypisane do stron"
     },
     "columns": {
       "aiCitations": "Cytowania AI",
@@ -67,21 +67,21 @@
       "addNote": "Dodaj notatkę",
       "annotationLabel": "Moment zmiany",
       "annotationOption": "Adnotacja · {date} · {title}",
-      "caveat": "To pokazuje kierunek, nie dowód. Inne zdarzenia, takie jak aktualizacje Google, wpływają na obie grupy. Zobacz znaczniki G.",
+      "caveat": "To pokazuje kierunek, a nie potwierdzenie. Inne zdarzenia, takie jak aktualizacje Google, wpływają na obie grupy. Zobacz znaczniki G.",
       "changed": "Zmienione",
-      "chartLabel": "Zmiana zindeksowana",
+      "chartLabel": "Zmiana indeksowana",
       "chooseAnnotation": "Wybierz adnotację",
-      "dayOf": "Dzień {day, number} z 28. Procentowa zmiana {metric} wobec {day, plural, one {# dnia} few {# dni} many {# dni} other {# dni}} przed zmianą.",
+      "dayOf": "Dzień {day, number} z 28. Procentowa zmiana ({metric}) w porównaniu z {day, plural, one {# dniem} few {# dniami} many {# dniami} other {# dnia}} przed zmianą.",
       "differenceLabel": "Różnica",
       "emptyAnnotations": "Nie ma jeszcze adnotacji.",
       "emptyAnnotationsAction": "Dodaj notatkę",
-      "emptyOverlap": "Te tagi obejmują te same strony, więc nie ma grupy bez zmiany.",
-      "emptyTags": "Nie ma jeszcze tagów na stronach.",
+      "emptyOverlap": "Te tagi obejmują te same strony, więc nie ma grupy bez zmian.",
+      "emptyTags": "Nie ma jeszcze tagów przypisanych do stron.",
       "emptyTagsAction": "Otaguj strony",
       "finished": "Zakończone",
       "forecastLabel": "Oczekiwane do tej pory",
       "forecastUnavailable": "Prognoza nie jest dostępna w tej wersji",
-      "madeToday": "Zmiana została wprowadzona dzisiaj. Wyniki zaczynają się jutro.",
+      "madeToday": "Zmiana została wprowadzona dzisiaj. Pierwsze wyniki pojawią się jutro.",
       "groupDetail": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}, {metric} wobec okresu przed zmianą",
       "metric": {
         "clicks": "Kliknięcia",
@@ -92,27 +92,27 @@
       "metricOption": "{metric} · {source}",
       "monitoring": "Obserwacja",
       "notEnough": "Za mało danych",
-      "notEnoughClicks": "Za mało danych o kliknięciach, spróbuj wyświetleń",
-      "overlap": "{count, plural, one {# strona jest w obu tagach i nie wchodzi do żadnej grupy.} few {# strony są w obu tagach i nie wchodzą do żadnej grupy.} many {# stron jest w obu tagach i nie wchodzi do żadnej grupy.} other {# strony jest w obu tagach i nie wchodzi do żadnej grupy.}}",
+      "notEnoughClicks": "Za mało danych o kliknięciach – sprawdź wyświetlenia",
+      "overlap": "{count, plural, one {# strona ma oba tagi i została wykluczona z obu grup.} few {# strony mają oba tagi i zostały wykluczone z obu grup.} many {# stron ma oba tagi i zostało wykluczonych z obu grup.} other {# strony ma oba tagi i zostało wykluczonych z obu grup.}}",
       "percent": "{direction, select, positive {+{percent, number}%} negative {{percent, number}%} other {0%}}",
-      "points": "{direction, select, positive {+{points, number} pkt wobec stron bez zmiany} negative {{points, number} pkt wobec stron bez zmiany} other {0 pkt wobec stron bez zmiany}}",
+      "points": "{direction, select, positive {+{points, number} pkt wobec stron bez zmian} negative {{points, number} pkt wobec stron bez zmian} other {0 pkt wobec stron bez zmian}}",
       "seriesChanged": "Zmienione strony",
-      "seriesUnchanged": "Strony bez zmiany",
+      "seriesUnchanged": "Strony bez zmian",
       "source": {
         "analytics": "główna analityka",
         "search_console": "Search Console"
       },
       "tagOption": "Tag: {name} · {pages, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
-      "unchanged": "Bez zmiany",
-      "unconnected": "Połącz {source}, aby użyć tej metryki",
+      "unchanged": "Bez zmian",
+      "unconnected": "Podłącz {source}, aby użyć tej metryki",
       "waiting": "Oczekiwanie"
     },
     "cwv": {
-      "checked": "Sprawdzono {count, number} stron.",
+      "checked": "Sprawdzono {count, plural, one {# stronę} few {# strony} many {# stron} other {# strony}}.",
       "error": {
         "invalid_key": "Klucz API PageSpeed Insights został odrzucony.",
         "no_sample": "Wybierz strony należące do tego projektu.",
-        "not_connected": "Połącz PageSpeed Insights przed sprawdzeniem.",
+        "not_connected": "Podłącz PageSpeed Insights przed sprawdzeniem.",
         "quota": "Wyczerpano limit PageSpeed Insights. Spróbuj ponownie później."
       },
       "milliseconds": "{value} ms",
@@ -122,9 +122,9 @@
       "poor": "Słabe",
       "seconds": "{value} s",
       "source": {
-        "field": "Dane terenowe od prawdziwych użytkowników",
-        "lab": "Szacunek laboratoryjny",
-        "origin": "Dane terenowe domeny"
+        "field": "Dane od rzeczywistych użytkowników",
+        "lab": "Oszacowanie laboratoryjne",
+        "origin": "Dane od rzeczywistych użytkowników dla całej domeny"
       },
       "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
     },
@@ -147,7 +147,7 @@
       "excludePlaceholder": "/draft/*",
       "excludeRemove": "Usuń {pattern}",
       "handNote": "Żadna reguła nie wybiera stron. Dodaj ten tag do stron ręcznie.",
-      "keywordHint": "{name} jest już na {count, plural, one {# słowie kluczowym} few {# słowach kluczowych} many {# słowach kluczowych} other {# słowa kluczowego}}",
+      "keywordHint": "{name} jest już przypisany do {count, plural, one {# słowa kluczowego} few {# słów kluczowych} many {# słów kluczowych} other {# słowa kluczowego}}",
       "pattern": "Wzorzec",
       "patternHint": "'{slug}' = jeden segment ścieżki. * = cokolwiek.",
       "preview": "Pasuje do {count, plural, one {# strony} few {# stron} many {# stron} other {# strony}}",
@@ -161,14 +161,14 @@
       "sitemapEmpty": "Nie znamy jeszcze adresu mapy witryny.",
       "tag": "Tag",
       "tagHint": "Wybierz istniejący tag albo wpisz nowy.",
-      "tagKeywords": "Otaguj też słowa kluczowe, które celują w te strony",
+      "tagKeywords": "Otaguj też słowa kluczowe kierujące na te strony",
       "titleEdit": "Edytuj {name}",
       "titleNew": "Nowy tag",
       "urls": "Lista adresów",
       "urlsPlaceholder": "/docs"
     },
     "empty": {
-      "description": "Strona pojawia się tutaj, gdy źródło zobaczy jej adres. Te źródła mogą dostarczać strony.",
+      "description": "Strona pojawia się tutaj, gdy któreś ze źródeł wykryje jej adres. Strony mogą pochodzić z tych źródeł.",
       "filtered": "Żadna strona nie pasuje do tych filtrów.",
       "title": "Nie ma jeszcze stron"
     },
@@ -182,10 +182,10 @@
         "share": "Udział nowych",
         "tag": "Tag"
       },
-      "disabled": "{source} nie jest połączone",
+      "disabled": "Brak połączenia: {source}",
       "disabledConversions": "Podłącz analitykę, aby pokazać konwersje na wykresie",
-      "emptyBody": "Migawka to data i lista adresów, które istniały tego dnia. Metryki zostają przy każdym źródle, więc każdą można podzielić na strony z dnia migawki i strony dodane później.",
-      "emptyTitle": "Nie ma jeszcze migawki stron",
+      "emptyBody": "Zrzut to data i lista adresów, które istniały tego dnia. Metryki zostają przy każdym źródle, więc każdą można podzielić na strony z dnia zrzutu i strony dodane później.",
+      "emptyTitle": "Nie ma jeszcze zrzutu stron",
       "metric": {
         "ai_cites": "Cytowania AI",
         "clicks": "Kliknięcia",
@@ -194,8 +194,8 @@
         "sessions": "Sesje"
       },
       "metricLabel": "Metryka",
-      "noSource": "Połącz Search Console, analitykę albo widoczność AI, aby porównać strony z dnia migawki ze stronami dodanymi później.",
-      "rolling": "Sesje używają ostatniego okna 28 dni, a nie sumy dziennej.",
+      "noSource": "Podłącz Search Console, analitykę albo AI Visibility, aby porównać strony z dnia zrzutu ze stronami dodanymi później.",
+      "rolling": "Sesje obejmują ostatni kroczący okres 28 dni, a nie sumę dzienną.",
       "series": {
         "existing": "Istniejące strony",
         "fresh": "Nowe strony",
@@ -204,14 +204,14 @@
       "share": "{share, number}%",
       "span": {
         "28": "Ostatnie 28 dni",
-        "since": "Od migawki"
+        "since": "Od zrzutu"
       },
       "spanLabel": "Okres",
-      "summaryExisting": "Istniejące strony {total, number} · {pages, number} z {snapshot, number} stron",
-      "summaryFresh": "Nowe strony {total, number} · {pages, number} stron dodanych po migawce",
-      "summaryRemoved": "Usunięte {total, number} · {pages, number} stron zniknęło z mapy witryny",
+      "summaryExisting": "Istniejące strony {total, number} · {pages, number} z {snapshot, plural, one {# strony} few {# stron} many {# stron} other {# strony}}",
+      "summaryFresh": "Nowe strony {total, number} · {pages, plural, one {# strona dodana} few {# strony dodane} many {# stron dodanych} other {# strony dodanej}} po zrzucie",
+      "summaryRemoved": "Usunięte {total, number} · {pages, plural, one {# strona zniknęła} few {# strony zniknęły} many {# stron zniknęło} other {# strony zniknęło}} z mapy witryny",
       "tableLabel": "Istniejące i nowe strony według tagu",
-      "title": "{metric} narastająco od migawki"
+      "title": "{metric} narastająco od zrzutu"
     },
     "filters": {
       "any": "Dowolny",
@@ -222,7 +222,7 @@
       "source": "Źródło",
       "title": "Filtry",
       "coverage": "Stan pokrycia",
-      "cwv": "Podstawowe wskaźniki internetowe",
+      "cwv": "Core Web Vitals",
       "cwvValue": {
         "missing": "Niesprawdzone",
         "needs_work": "Do poprawy",
@@ -242,10 +242,10 @@
     "loadFailed": "Nie udało się wczytać listy stron.",
     "missing": "Brak danych {source} dla tej strony.",
     "paste": {
-      "added": "Dodano {count, number}",
+      "added": "Dodano {count, plural, one {#} few {#} many {#} other {#}}",
       "cancel": "Anuluj",
       "description": "Jeden adres URL lub ścieżka w wierszu, do 500 wierszy.",
-      "existing": "{count, number} już na liście",
+      "existing": "{count, plural, one {#} few {#} many {#} other {#}} już na liście",
       "label": "Adresy URL",
       "line": "Wiersz {line, number}: {value} - {reason}",
       "placeholder": "/docs",
@@ -253,14 +253,14 @@
       "submit": "Dodaj strony",
       "title": "Wklej adresy URL"
     },
-    "plausibleWindow": "Plausible trzyma ruchome okno 28 dni.",
+    "plausibleWindow": "Plausible przechowuje kroczący okres 28 dni.",
     "providers": {
       "ga4": "GA4",
       "plausible": "Plausible"
     },
     "reasons": {
-      "foreign": "Ten adres jest na innej witrynie.",
-      "invalid": "Podaj adres URL albo ścieżkę na tej witrynie.",
+      "foreign": "Ten adres należy do innej witryny.",
+      "invalid": "Podaj adres URL albo ścieżkę w tej witrynie.",
       "missingDomain": "Ten projekt nie ma domeny witryny.",
       "tooMany": "W jednej aktualizacji można dodać tylko 50 000 adresów.",
       "tooManyLines": "Wklej najwyżej 500 wierszy."
@@ -275,31 +275,31 @@
     },
     "segments": {
       "all": "Wszystkie",
-      "inSnapshot": "W migawce",
+      "inSnapshot": "W zrzucie",
       "listed": "W mapie witryny",
       "new": "Nowe",
       "notListed": "Poza mapą witryny",
       "removed": "Usunięte"
     },
     "snapshot": {
-      "bannerCount": "{count, number} stron",
-      "bannerRegistry": "Projekt nie miał mapy witryny, więc migawka obejmuje każdą stronę w rejestrze. Metryki nie są kopiowane. Każde źródło trzyma własną historię dzienną.",
-      "bannerSitemap": "Metryki nie są kopiowane. Każde źródło trzyma własną historię dzienną, więc każdą metrykę można podzielić na strony z tego dnia i strony dodane później.",
-      "bannerTitle": "Migawka {label} · {date}",
-      "button": "Zapisz migawkę stron",
+      "bannerCount": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
+      "bannerRegistry": "Projekt nie miał mapy witryny, więc zrzut obejmuje każdą stronę w rejestrze. Metryki nie są kopiowane. Każde źródło przechowuje własną historię dzienną.",
+      "bannerSitemap": "Metryki nie są kopiowane. Każde źródło przechowuje własną historię dzienną, więc każdą metrykę można podzielić na strony z tego dnia i strony dodane później.",
+      "bannerTitle": "Zrzut {label} · {date}",
+      "button": "Zapisz zrzut stron",
       "cancel": "Anuluj",
-      "confirmBody": "Nowa migawka stanie się punktem odniesienia porównania. Obecna zostanie zarchiwizowana, nie usunięta.",
-      "confirmTitle": "Zapisać nową migawkę stron?",
+      "confirmBody": "Nowy zrzut stanie się punktem odniesienia do porównań. Obecny zostanie zarchiwizowany, nie usunięty.",
+      "confirmTitle": "Zapisać nowy zrzut stron?",
       "dateLabel": "Punkt odniesienia {date}",
-      "failed": "Nie udało się zapisać migawki.",
-      "openAnnotations": "Otwórz w adnotacjach",
-      "replace": "Zapisz nową migawkę",
-      "taken": "Zapisano migawkę stron ({count, number} stron).",
-      "results": "Zobacz wyniki od tej migawki"
+      "failed": "Nie udało się zapisać zrzutu.",
+      "openAnnotations": "Otwórz w sekcji „Adnotacje”",
+      "replace": "Zapisz nowy zrzut",
+      "taken": "Zapisano zrzut stron ({count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}).",
+      "results": "Zobacz wyniki od tego zrzutu"
     },
     "status": {
       "gone": "Zniknęła · dzień {day, number}",
-      "in_snapshot": "W migawce",
+      "in_snapshot": "W zrzucie",
       "new": "Nowa · dzień {day, number}",
       "redirected": "Przekierowana · dzień {day, number}",
       "removed": "Usunięta · dzień {day, number}"
@@ -316,7 +316,7 @@
     },
     "sourceKind": {
       "ai_citation": "Cytowania AI",
-      "ai_visibility": "Widoczność AI",
+      "ai_visibility": "AI Visibility",
       "analytics": "Analityka",
       "analyticsConversions": "Analityka / Konwersje",
       "manual": "Ręcznie",
@@ -328,7 +328,7 @@
     },
     "sourcesLine": {
       "add": "Dodaj źródło",
-      "connect": "Połącz",
+      "connect": "Podłącz",
       "hint": "Główne źródło sesji i konwersji. Kliknij, aby zmienić.",
       "label": "Kolumny z",
       "paste": "Wklej adresy URL",

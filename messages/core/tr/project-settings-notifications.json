@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanallar",
+      "description": "Bir uyarı tetiklendiğinde iletileceği kanallar. Uyarı koşulları “Uyarılar” ekranında ayarlanır.",
+      "eventsAndChannels": "Olaylar ve kanallar",
+      "event": "Olay",
+      "inApp": "Uygulama içi",
+      "email": "E-posta",
+      "alertFired": "Uyarı tetiklendi",
+      "checkComplete": "Kontrol bildirimleri",
+      "importFinished": "İçe aktarma bitti",
+      "invite": "Davet",
+      "weeklyReport": "Haftalık rapor",
+      "unavailable": "{label} kullanılamıyor",
+      "unavailableHelp": "Tire, ilgili olay için bu kanalın bulunmadığını gösterir. Haftalık rapor yalnızca e-postayla ve haftada bir gönderilir. Davet e-postaları işlem e-postalarıdır ve davet edilen kişiye gönderilir. Bu tercihler davet e-postalarını etkilemez.",
+      "saveError": "Kaydetme durumu doğrulanamadı. Kayıtlı tercihler gösteriliyor.",
+      "providerIncident": "Sağlayıcı kesintileri"
+    },
+    "delivery": {
+      "title": "İletim adresi",
+      "description": "Bildirim e-postalarının gideceği adres.",
+      "manageEmail": "E-postayı yönet",
+      "deliveredTo": "Bildirimler <address>{email}</address> adresine iletilir."
+    },
+    "checks": {
+      "mode": "Kontrol bildirimleri",
+      "modes": {
+        "all": "Tümü",
+        "important": "Önemli",
+        "none": "Hiçbiri"
+      },
+      "descriptions": {
+        "all": "Elle çalıştırma özetleri ve zamanlanmış her kontrol aralığı.",
+        "important": "Elle çalıştırma özetleri, belirgin değişiklikler ve başarısız kontroller.",
+        "none": "Kontrol özeti yok. Sağlayıcı kesintileri için ayrı bir ayar vardır."
+      },
+      "checkNotificationTopN": "İlk N’ye giriş veya çıkış",
+      "checkNotificationPositionMove": "Minimum pozisyon değişimi",
+      "thresholdError": "1 ile 100 arasında bir tam sayı girin.",
+      "significantChange": "Belirgin değişiklik",
+      "positions": "pozisyon",
+      "optionDescriptions": {
+        "all": "Her kontrol özeti",
+        "important": "Belirgin değişiklikler ve başarısız kontroller",
+        "none": "Kontrol özetleri kapalı"
+      }
+    }
+  }
+}

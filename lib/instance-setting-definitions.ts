@@ -1,6 +1,8 @@
 export const INSTANCE_SETTING_DEFAULTS = {
   email_daily_send_cap: 100,
   email_monthly_send_cap: 3_000,
+  free_first_check_enabled: 0,
+  free_first_check_monthly_budget_cents: 2_000,
   google_signup_cap: 100,
 } as const;
 
@@ -14,8 +16,17 @@ export const INSTANCE_SETTING_KEYS = Object.keys(INSTANCE_SETTING_DEFAULTS) as I
 const parsers: Record<InstanceSettingKey, (value: string) => number | null> = {
   email_daily_send_cap: positiveInteger,
   email_monthly_send_cap: positiveInteger,
+  free_first_check_enabled: binaryFlag,
+  free_first_check_monthly_budget_cents: nonNegativeInteger,
   google_signup_cap: positiveInteger,
 };
+
+function binaryFlag(value: string): 0 | 1 | null {
+  const normalized = value.trim();
+  if (normalized === "0") return 0;
+  if (normalized === "1") return 1;
+  return null;
+}
 
 function positiveInteger(value: string) {
   const normalized = value.trim();
@@ -24,6 +35,15 @@ function positiveInteger(value: string) {
   }
   const parsed = Number(normalized);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+function nonNegativeInteger(value: string) {
+  const normalized = value.trim();
+  if (!/^(?:0|[1-9]\d*)$/.test(normalized)) {
+    return null;
+  }
+  const parsed = Number(normalized);
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
 }
 
 export function parseInstanceSettingValue(key: InstanceSettingKey, value: string) {

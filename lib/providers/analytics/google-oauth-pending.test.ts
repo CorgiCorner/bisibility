@@ -160,7 +160,7 @@ describe("pending Google OAuth property selection", () => {
       reason: "activation_required",
       properties: [],
     });
-    expect(mocks.assertRequestAccess).toHaveBeenCalledWith("project_1");
+    expect(mocks.assertRequestAccess).toHaveBeenCalledWith("project_1", { provider: "gsc" });
     expect(mocks.refreshGoogleAccessToken).toHaveBeenCalledTimes(0);
     expect(mocks.listGoogleSites).toHaveBeenCalledTimes(0);
   });

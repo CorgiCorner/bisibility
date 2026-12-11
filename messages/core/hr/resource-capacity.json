@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Resurs",
+    "projects": "projekata",
+    "scheduledKeywords": "zakazanih ključnih riječi",
+    "scheduleFrequencies": "učestalost rasporeda",
+    "trackedPrompts": "praćenih promptova",
+    "promptSchedules": "učestalost rasporeda promptova",
+    "competitorsPerProject": "konkurenata po projektu",
+    "alertRulesAndWebhooks": "pravila upozorenja i webhookova",
+    "usage": "Iskorišteno {used} od {limit}. Zatraženo: {requested}.",
+    "crawlPagesPerCrawl": "stranica po crawlu",
+    "concurrentCrawls": "istovremenih crawlova",
+    "teamMembers": "članova tima"
+  }
+}

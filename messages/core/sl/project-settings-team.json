@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Člani",
+      "description": "Vsi z dostopom do {domain}.",
+      "thisProject": "tega projekta",
+      "accessSince": "Dostop do projekta od {date}.",
+      "you": "vi",
+      "updatingRole": "Posodabljanje vloge…",
+      "inviteMember": "Povabite člana",
+      "viewerAudit": "Opazovalec / revizija",
+      "role": {
+        "admin": "Skrbnik",
+        "editor": "Urednik",
+        "owner": "Lastnik",
+        "viewer": "Opazovalec"
+      },
+      "roleDescription": {
+        "admin": "Nastavitve, člani in ključi",
+        "editor": "Ključne besede, opozorila in pogledi",
+        "viewer": "Nadzorne plošče in izvozi"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Dejanja za {name}",
+      "auditExplanation": "Opazovalec / revizija je upravljana revizijska vloga in je ni mogoče prikazati kot običajne vloge za dodelitev.",
+      "changeRole": "Spremenite vlogo",
+      "transferOwnership": "Prenesite lastništvo",
+      "removeFromProject": "Odstranite iz projekta",
+      "backToActions": "Nazaj na dejanja"
+    },
+    "invite": {
+      "done": "Končano",
+      "cancel": "Prekliči",
+      "sending": "Pošiljanje",
+      "send": "Pošljite povabilo",
+      "title": "Povabite člana ekipe",
+      "description": "Oseba bo prejela dostop do {domain}.",
+      "sentTitle": "Povabilo je poslano",
+      "sentDescription": "Povabilo smo poslali na {email}. To povezavo lahko delite tudi neposredno.",
+      "copyLink": "Kopirajte povezavo za povabilo",
+      "email": "E-poštni naslov",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Vnesite e-poštni naslov člana ekipe.",
+      "role": "Vloga",
+      "roleDescription": {
+        "admin": "Lahko upravlja nastavitve, člane ekipe in ključe.",
+        "editor": "Lahko upravlja ključne besede, oznake in pravila opozoril.",
+        "viewer": "Lahko pregleduje nadzorne plošče, izvoze in poročila."
+      }
+    },
+    "pending": {
+      "title": "Čakajoča povabila",
+      "description": "Poslana, a še ne sprejeta.",
+      "empty": "Ni čakajočih povabil.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Pošiljatelj povabila: {inviter}",
+      "expired": "Poteklo",
+      "resend": "Pošljite znova",
+      "revokeFor": "Prekličite povabilo za {email}",
+      "resendSuccess": "Novo povabilo je bilo poslano na {email}.",
+      "expiresIn": "{unit, select, hour {poteče čez {count, plural, one {# uro} two {# uri} few {# ure} other {# ur}}} day {poteče čez {count, plural, one {# dan} two {# dni} few {# dni} other {# dni}}} other {kmalu poteče}}",
+      "expiredAgo": "{unit, select, hour {poteklo pred {count, plural, one {# uro} two {# urama} few {# urami} other {# urami}}} day {poteklo pred {count, plural, one {# dnem} two {# dnevoma} few {# dnevi} other {# dnevi}}} other {poteklo}}",
+      "invitedAgo": "{unit, select, hour {poslano pred {count, plural, one {# uro} two {# urama} few {# urami} other {# urami}}} day {poslano pred {count, plural, one {# dnem} two {# dnevoma} few {# dnevi} other {# dnevi}}} other {poslano}}",
+      "invitedNow": "poslano pravkar"
+    },
+    "roles": {
+      "title": "Vloge in dostop",
+      "description": "Kaj lahko počne posamezna vloga; vlogo spremenite v vrstici člana.",
+      "capability": "Pravica",
+      "view": "Ogled nadzornih plošč, ključnih besed in izvozov",
+      "edit": "Dodajanje in urejanje ključnih besed, opozoril in pogledov",
+      "delete": "Brisanje ključnih besed, opozoril in konkurentov",
+      "keys": "Ustvarjanje in preklic API-ključev ter webhookov",
+      "manage": "Vabljenje in upravljanje članov",
+      "audit": "Branje revizijskega dnevnika",
+      "billing": "Obračun",
+      "ownership": "Prenos lastništva, izbris projekta",
+      "permission": "{role}: {capability}: {allowed, select, true {dovoljeno} other {ni dovoljeno}}",
+      "footnote": "Lastnik je lahko samo eden in lahko prenese lastništvo. Vsaka sprememba vloge se zapiše v revizijski dnevnik. Obstoječe revizijske pravice so prikazane v vrsticah članov in jih tu ni mogoče dodeliti."
+    },
+    "errors": {
+      "teamChange": "Sprememba ekipe ni uspela.",
+      "roleChange": "Vloge ni bilo mogoče spremeniti.",
+      "inviteSend": "Povabila ni bilo mogoče poslati.",
+      "inviteUnavailable": "Povabila za ta projekt niso na voljo.",
+      "inviteMailer": "Dostava e-pošte za povabila v ekipo ni nastavljena.",
+      "memberExists": "Ta uporabnik je že član.",
+      "memberNotEditable": "Tega člana ni mogoče urediti.",
+      "inviteNotFound": "Povabila ni mogoče najti.",
+      "lastManager": "V projektu mora ostati vsaj en skrbnik ali lastnik.",
+      "chooseNewOwner": "Izberite drugega člana projekta, ki bo postal lastnik.",
+      "inviteTemporarilyUnavailable": "Povabila začasno niso na voljo. Kmalu poskusite znova.",
+      "inviteRateLimitedSeconds": "Poslanih je bilo preveč povabil. Poskusite znova čez {count, plural, one {# sekundo} two {# sekundi} few {# sekunde} other {# sekund}}.",
+      "inviteRateLimitedMinutes": "Poslanih je bilo preveč povabil. Poskusite znova čez {count, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}.",
+      "inviteRecentlySentSeconds": "To povabilo je bilo nedavno poslano. Poskusite znova čez {count, plural, one {# sekundo} two {# sekundi} few {# sekunde} other {# sekund}}.",
+      "inviteRecentlySentMinutes": "To povabilo je bilo nedavno poslano. Poskusite znova čez {count, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}.",
+      "action": "Dejanja za ekipo ni bilo mogoče dokončati."
+    }
+  }
+}

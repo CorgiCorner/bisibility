@@ -25,7 +25,12 @@ vi.mock("@/components/ui/Tooltip", () => ({
   ),
 }));
 vi.mock("./use-keyword-search", () => ({
-  useKeywordSearch: () => ({ keywordHits: [], search: mocks.search }),
+  useKeywordSearch: (_projectId: string, enabled = true) => ({
+    keywordHits: [],
+    search: (value: string) => {
+      if (enabled) mocks.search(value);
+    },
+  }),
 }));
 vi.mock("./command-palette-groups", () => ({
   // Records the arguments so the props the provider threads through stay asserted, then
@@ -336,6 +341,40 @@ describe("CommandPalette", () => {
       markets,
       { marketSegments: ["m", "pmkt_current"] },
       [],
+    );
+  });
+
+  it("uses project placeholder and skips keyword search in allProjects mode", () => {
+    mocks.search.mockClear();
+    const workspaces = [{ domain: "acme.dev", name: "Acme", publicId: "prj_acme" }];
+    render(
+      <CommandPaletteProvider
+        allProjects
+        defaultOpen
+        projectId="project_1"
+        projectRef="prj_1"
+        workspaces={workspaces}
+      >
+        <Controls />
+      </CommandPaletteProvider>,
+    );
+
+    const input = screen.getByPlaceholderText("Search projects and actions...");
+    fireEvent.change(input, { target: { value: "acme" } });
+    expect(mocks.search).not.toHaveBeenCalled();
+    expect(mocks.commandGroups).toHaveBeenCalledWith(
+      "prj_1",
+      expect.any(Function),
+      expect.any(Function),
+      expect.objectContaining({
+        actionItems: expect.objectContaining({ newProject: "New project" }),
+        groups: expect.objectContaining({ projects: "Projects" }),
+      }),
+      [],
+      [],
+      undefined,
+      [],
+      { allProjects: true, projects: workspaces },
     );
   });
 });

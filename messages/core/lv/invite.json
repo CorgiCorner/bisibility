@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Pieņemt uzaicinājumu",
+    "alreadyUsed": "Šis uzaicinājums jau ir izmantots",
+    "alreadyUsedBody": "Uzaicinājums jau ir pieņemts vai aizstāts ar jaunāku.",
+    "expires": "Derīgums beidzas",
+    "expired": "Uzaicinājuma derīgums ir beidzies",
+    "expiredBody": "Lūdziet projekta administratoram nosūtīt jaunu uzaicinājumu.",
+    "goToSignIn": "Pāriet uz pierakstīšanos",
+    "invalid": "Uzaicinājums nav atrasts",
+    "invalidBody": "Pārbaudiet saiti vai lūdziet sūtītājam atkārtoti nosūtīt uzaicinājumu.",
+    "invitedEmail": "Uzaicinātais e-pasts",
+    "join": "Pievienoties projektam {project}",
+    "metadataDescription": "Pieņemiet bisibility projekta uzaicinājumu.",
+    "mismatchedAccount": "Jūs esat pierakstījies kā {current}. Lai pieņemtu šo uzaicinājumu, pierakstieties kā {invited}.",
+    "oneTimeCodeSent": "Mēs nosūtījām vienreizēju kodu uz <address>{email}</address>.",
+    "role": "Loma",
+    "roles": {
+      "admin": "Administrators",
+      "member": "Redaktors",
+      "viewer": "Skatītājs"
+    },
+    "sendSignInCode": "Nosūtīt pierakstīšanās kodu",
+    "signInCode": "Pierakstīšanās kods",
+    "signOut": "Izrakstīties",
+    "teamInvite": "Komandas uzaicinājums",
+    "validEmail": "Ievadiet derīgu e-pasta adresi.",
+    "verifyAndReturn": "Verificēt un atgriezties pie uzaicinājuma",
+    "verifyCode": "Ievadiet 6 ciparu kodu.",
+    "verifyFailed": "Radās kļūda. Mēģiniet vēlreiz.",
+    "capacityReached": "Šis konts nevar pievienot vēl vienu komandas locekli. Lūdziet projekta īpašniekam pārskatīt savu plānu."
+  }
+}

@@ -5,7 +5,7 @@ import {
   WorkspaceCreateRow,
   type WorkspaceProjectLimit,
 } from "@/components/shell/WorkspaceCreateRow";
-import { WorkspaceRow } from "@/components/shell/WorkspaceRow";
+import { MENU_ROW_STYLE, WorkspaceRow } from "@/components/shell/WorkspaceRow";
 import {
   WorkspaceSwitcherTrigger,
   type WorkspaceTriggerVariant,
@@ -24,8 +24,13 @@ import {
 } from "@/components/shell/workspace-menu-placement";
 import { Divider } from "@/components/ui/Divider";
 import { Menu } from "@/components/ui/Menu";
+import { MenuItem } from "@/components/ui/MenuItem";
 import type { WorkspaceSummary } from "@/lib/queries/workspaces";
 import { UI_RADIUS_ROLES } from "@/lib/ui/design-role-tokens";
+import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
+import { StackIcon as Stack } from "@phosphor-icons/react/dist/csr/Stack";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useRef, useState } from "react";
 
@@ -175,6 +180,9 @@ export function WorkspaceSwitcher({
   }
 
   const { anchorOrigin, offset } = workspaceMenuOrigins(false, placement);
+  const pathname = usePathname();
+  const isAllProjects =
+    pathname === "/app/projects" || pathname?.endsWith("/app/projects") === true;
   const sublabel = compact || !active ? null : workspaceSublabel(active, labels);
   const normalizedSearch = search.trim().toLocaleLowerCase();
   const visibleWorkspaces = normalizedSearch
@@ -190,14 +198,15 @@ export function WorkspaceSwitcher({
     // competing with the navigation below.
     <div className={`relative ${compact ? "" : "w-full"} flex-none ${className ?? "mt-3"}`}>
       <WorkspaceSwitcherTrigger
+        allProjects={isAllProjects}
         collapsed={collapsed}
         compact={compact}
         domain={active?.domain ?? ""}
         menuId={MENU_ID}
-        name={active?.name ?? t("project")}
+        name={isAllProjects ? t("allProjects") : (active?.name ?? t("project"))}
         onOpen={onTriggerClick}
         open={open}
-        sublabel={sublabel}
+        sublabel={isAllProjects ? null : sublabel}
         variant={variant}
       />
       <Menu
@@ -226,9 +235,28 @@ export function WorkspaceSwitcher({
           onSearchChange={setSearch}
           search={search}
         />
+        <div className="-mx-1.5 mb-1.5 border-b border-border px-1.5 pb-1.5">
+          <MenuItem
+            aria-current={isAllProjects ? "true" : undefined}
+            component={Link}
+            href="/app/projects"
+            onClick={close}
+            style={{ ...MENU_ROW_STYLE, marginBottom: 0 }}
+          >
+            <span className="grid h-[30px] w-[30px] flex-none place-items-center rounded-control text-fg-muted">
+              <Stack aria-hidden size={14} weight="regular" />
+            </span>
+            <span className="min-w-0 flex-1 text-[13px] font-medium leading-tight text-fg">
+              {t("allProjects")}
+            </span>
+            {isAllProjects ? (
+              <Check aria-hidden className="flex-none text-fg" size={14} weight="regular" />
+            ) : null}
+          </MenuItem>
+        </div>
         {visibleWorkspaces.map((workspace) => (
           <WorkspaceRow
-            active={workspace.id === activeProjectId}
+            active={!isAllProjects && workspace.id === activeProjectId}
             defaultStar={
               canSetDefault && workspace.onboardingCompletedAt !== null
                 ? {

@@ -1,6 +1,5 @@
 import { ToastProvider } from "@/components/ui/Toast";
 import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
-import type { AppLocale } from "@/i18n/config";
 import { renderWithFeatureMessages } from "@/i18n/test-support/render-with-feature-messages";
 import { ossAdminRoute } from "@/lib/instance-admin/routes";
 import { isValidElement, type ReactElement } from "react";
@@ -16,7 +15,11 @@ afterEach(() => {
   unmountCurrent = undefined;
 });
 
-export async function renderRealPage(view: string, locale: AppLocale = "en", loading = false) {
+export async function renderRealPage(
+  view: string,
+  locale: "en" | "pl" | "ja" | "es-ES" = "en",
+  loading = false,
+) {
   realPage.locale = locale;
   realPage.path = ossAdminRoute(view).href;
   const messages = mergeMessageCatalogs(

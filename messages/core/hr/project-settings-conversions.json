@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverzije se definiraju jednom za ovaj projekt. Svaki povezani izvor analitike čuva svoje dnevne brojke, a primarni izvor je zadani prikaz.",
+    "sources": {
+      "title": "Izvori",
+      "description": "Odaberite primarni izvor za zadani prikaz. Promjena zadržava podatke svakog izvora i dodaje bilješku na grafikon.",
+      "connected": "Povezan",
+      "notConnected": "Nije povezan",
+      "connect": "Poveži",
+      "primary": "Primarni",
+      "primaryFor": "Primarni izvor: {source}",
+      "last28": "{count} u posljednjih 28 dana",
+      "lastDay": "Posljednji dan s podacima: {date}",
+      "noData": "Još nema podataka o konverzijama",
+      "ga4Together": "GA4 bilježi sve ključne događaje zajedno.",
+      "plausibleOrganic": "Konverzije ciljeva iz organskog pretraživanja, jedna dnevna brojka po odredišnoj stranici.",
+      "syncNow": "Sinkroniziraj sada",
+      "syncing": "Sinkronizacija u tijeku...",
+      "syncError": "Izvor nije bilo moguće sinkronizirati.",
+      "syncActivation": "Sinkronizacija ovog izvora zahtijeva plaćeni plan. Aktivirajte plaćeni plan da biste ga sinkronizirali. Ranije uvezeni podaci ostaju dostupni.",
+      "confirmTitle": "Promijeniti primarni izvor konverzija?",
+      "confirmBody": "Grafikoni će koristiti {source} kao zadani prikaz. Postojeći podaci ostaju, a dodaje se bilješka da nagli skok ima objašnjenje.",
+      "confirmAction": "Promijeni primarni izvor",
+      "cancel": "Odustani",
+      "error": "Primarni izvor nije bilo moguće spremiti."
+    },
+    "comparison": {
+      "title": "Svi izvori usporedo",
+      "description": "Omogućene konverzije u posljednjih 28 dana, po jedan stupac za svaki povezani izvor.",
+      "goal": "Konverzija",
+      "primary": "Primarni",
+      "notReported": "Nije prijavljeno",
+      "empty": "Nema omogućenih konverzija u posljednjih 28 dana.",
+      "tableLabel": "Konverzije po izvoru"
+    },
+    "goals": {
+      "title": "Konverzije",
+      "description": "Preimenujte konverziju za ovaj projekt ili je isključite iz brojanja. Naziv u alatu ostaje onakav kakav ga prijavljuje izvor.",
+      "emptyTitle": "Još nema konverzija",
+      "emptyDescription": "Kad povezani izvor prijavi konverziju, pojavit će se ovdje.",
+      "sourceName": "Naziv u alatu",
+      "displayNameLabel": "Prikazni naziv za {name}",
+      "enabled": "Omogućeno",
+      "countsRevenue": "Uključuje prihod",
+      "last28": "Posljednjih 28 dana",
+      "error": "Konverziju nije bilo moguće spremiti."
+    }
+  }
+}

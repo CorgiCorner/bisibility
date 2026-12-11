@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Membri",
+      "description": "Toți cei cu acces la {domain}.",
+      "thisProject": "acest proiect",
+      "accessSince": "Acces la proiect din {date}.",
+      "you": "tu",
+      "updatingRole": "Se actualizează rolul...",
+      "inviteMember": "Invită un membru",
+      "viewerAudit": "Vizualizator / audit",
+      "role": {
+        "admin": "Administrator",
+        "editor": "Editor",
+        "owner": "Proprietar",
+        "viewer": "Vizualizator"
+      },
+      "roleDescription": {
+        "admin": "Setări, membri și chei",
+        "editor": "Cuvinte-cheie, alerte și vizualizări",
+        "viewer": "Dashboard-uri și exporturi"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Acțiuni pentru {name}",
+      "auditExplanation": "„Vizualizator / audit” este un rol de audit gestionat și nu poate fi atribuit ca un rol obișnuit.",
+      "changeRole": "Schimbă rolul",
+      "transferOwnership": "Transferă proprietatea",
+      "removeFromProject": "Elimină din proiect",
+      "backToActions": "Înapoi la acțiuni"
+    },
+    "invite": {
+      "done": "Gata",
+      "cancel": "Anulează",
+      "sending": "Se trimite",
+      "send": "Trimite invitația",
+      "title": "Invită un coleg",
+      "description": "Va primi acces la {domain}.",
+      "sentTitle": "Invitație trimisă",
+      "sentDescription": "Am trimis o invitație pe e-mail către {email}. Poți partaja și direct acest link.",
+      "copyLink": "Copiază linkul invitației",
+      "email": "Adresă de e-mail",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Introdu e-mailul unui coleg.",
+      "role": "Rol",
+      "roleDescription": {
+        "admin": "Poate gestiona setările, membrii echipei și cheile.",
+        "editor": "Poate gestiona cuvintele-cheie, etichetele și regulile de alertă.",
+        "viewer": "Poate vedea dashboard-urile, exporturile și rapoartele."
+      }
+    },
+    "pending": {
+      "title": "Invitații în așteptare",
+      "description": "Trimise și încă neacceptate.",
+      "empty": "Nu există invitații în așteptare.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Trimisă de {inviter}",
+      "expired": "Expirată",
+      "resend": "Retrimite",
+      "revokeFor": "Revoacă invitația pentru {email}",
+      "resendSuccess": "O nouă invitație a fost trimisă către {email}.",
+      "expiresIn": "{unit, select, hour {expiră în {count, plural, few {# ore} one {# oră} other {# de ore}}} day {expiră în {count, plural, few {# zile} one {# zi} other {# de zile}}} other {expiră în curând}}",
+      "expiredAgo": "{unit, select, hour {expirată acum {count, plural, few {# ore} one {# oră} other {# de ore}}} day {expirată acum {count, plural, few {# zile} one {# zi} other {# de zile}}} other {expirată}}",
+      "invitedAgo": "{unit, select, hour {trimisă acum {count, plural, few {# ore} one {# oră} other {# de ore}}} day {trimisă acum {count, plural, few {# zile} one {# zi} other {# de zile}}} other {trimisă}}",
+      "invitedNow": "trimisă chiar acum"
+    },
+    "roles": {
+      "title": "Roluri și acces",
+      "description": "Ce poate face fiecare rol; un rol se schimbă pe rândul membrului.",
+      "capability": "Permisiune",
+      "view": "Vede dashboard-uri, cuvinte-cheie și exporturi",
+      "edit": "Adaugă și editează cuvinte-cheie, alerte, vizualizări",
+      "delete": "Șterge cuvinte-cheie, alerte, competitori",
+      "keys": "Creează și revocă chei API și webhook-uri",
+      "manage": "Invită și gestionează membri",
+      "audit": "Citește jurnalul de audit",
+      "billing": "Facturare",
+      "ownership": "Transferă proprietatea, șterge proiectul",
+      "permission": "{role}: {capability}: {allowed, select, true {permis} other {nepermis}}",
+      "footnote": "Proprietarul este unic și poate transfera proprietatea. Fiecare schimbare de rol este scrisă în jurnalul de audit. Drepturile de audit existente apar pe rândurile membrilor și nu pot fi atribuite aici."
+    },
+    "errors": {
+      "teamChange": "Modificarea echipei a eșuat.",
+      "roleChange": "Rolul nu a putut fi schimbat.",
+      "inviteSend": "Invitația nu a putut fi trimisă.",
+      "inviteUnavailable": "Invitațiile nu sunt disponibile pentru acest proiect.",
+      "inviteMailer": "Trimiterea de e-mail nu este configurată pentru invitațiile de echipă.",
+      "memberExists": "Acest utilizator este deja membru.",
+      "memberNotEditable": "Acest membru nu poate fi editat.",
+      "inviteNotFound": "Invitația nu a fost găsită.",
+      "lastManager": "Cel puțin un administrator sau proprietar trebuie să rămână în proiect.",
+      "chooseNewOwner": "Alege alt membru al proiectului care să devină proprietar.",
+      "inviteTemporarilyUnavailable": "Invitațiile sunt temporar indisponibile. Încearcă din nou în curând.",
+      "inviteRateLimitedSeconds": "Prea multe invitații au fost trimise. Încearcă din nou în {count, plural, few {# secunde} one {# secundă} other {# de secunde}}.",
+      "inviteRateLimitedMinutes": "Prea multe invitații au fost trimise. Încearcă din nou în {count, plural, few {# minute} one {# minut} other {# de minute}}.",
+      "inviteRecentlySentSeconds": "Această invitație a fost trimisă recent. Încearcă din nou în {count, plural, few {# secunde} one {# secundă} other {# de secunde}}.",
+      "inviteRecentlySentMinutes": "Această invitație a fost trimisă recent. Încearcă din nou în {count, plural, few {# minute} one {# minut} other {# de minute}}.",
+      "action": "Acțiunea de echipă nu a putut fi finalizată."
+    }
+  }
+}

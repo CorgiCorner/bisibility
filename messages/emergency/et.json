@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Rakendus ei suutnud seda lehte kuvada. Uuesti proovimiseks laadi see uuesti.",
+      "retry": "Laadi rakendus uuesti",
+      "title": "Midagi läks valesti"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tagasi rakendusse",
+        "description": "Jälgija ei suutnud seda päringut lõpetada. Proovi uuesti või mine tagasi rakendusse, kuni see vaade taastub.",
+        "retry": "Proovi uuesti",
+        "status": "500 - serveri viga",
+        "title": "Jälgijas tekkis viga"
+      },
+      "notFound": {
+        "backToApp": "Tagasi rakendusse",
+        "description": "See leht võib olla mujale kolitud või pole seda kunagi eksisteerinud.",
+        "status": "404 - ei leitud",
+        "title": "See leht pole saadaval"
+      }
+    }
+  }
+}

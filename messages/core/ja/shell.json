@@ -3,11 +3,12 @@
     "commandPalette": {
       "actions": "アクション",
       "actionItems": {
-        "addKeyword": "順位トラッカー: キーワードを追加",
-        "exportKeywords": "順位トラッカー: キーワードをエクスポート",
-        "importCsv": "順位トラッカー: CSV をインポート",
+        "addKeyword": "Rank Tracker：キーワードを追加",
+        "exportKeywords": "Rank Tracker：キーワードをエクスポート",
+        "importCsv": "Rank Tracker：CSVをインポート",
         "signOut": "サインアウト",
-        "toggleTheme": "テーマを切り替え"
+        "toggleTheme": "テーマを切り替え",
+        "newProject": "New project"
       },
       "close": "閉じる",
       "closeAriaLabel": "コマンドパレットを閉じる",
@@ -16,7 +17,8 @@
         "keywords": "キーワード",
         "markets": "市場",
         "navigate": "移動",
-        "onThisPage": "このページ内"
+        "onThisPage": "このページ内",
+        "projects": "Projects"
       },
       "hints": {
         "account": "アカウント",
@@ -26,9 +28,10 @@
         "market": "市場",
         "newKeyword": "新規キーワード",
         "theme": "テーマ",
-        "uploadFile": "ファイルをアップロード"
+        "uploadFile": "ファイルをアップロード",
+        "project": "Project"
       },
-      "marketNavigation": "{market} の{section}",
+      "marketNavigation": "{market}の{section}",
       "navigation": {
         "docs": "ドキュメントとセルフホスティング"
       },
@@ -36,7 +39,8 @@
       "open": "開く",
       "placeholder": "キーワード、ビュー、アクションを検索...",
       "search": "検索",
-      "searchTooltip": "検索 ({shortcut})"
+      "searchTooltip": "検索（{shortcut}）",
+      "placeholderAllProjects": "Search projects and actions..."
     },
     "navigation": {
       "collapseSidebar": "サイドバーを折りたたむ",
@@ -49,38 +53,38 @@
         "seo": {
           "label": "SEO",
           "tag": "SEO",
-          "tooltip": "順位を追跡し、キーワード、ウェブサイト、バックリンク、サイトの健全性を調査します。"
+          "tooltip": "順位をトラッキングし、キーワード、ウェブサイト、被リンク、サイトの健全性を調査します。"
         },
         "ai": {
           "label": "AIでの可視性",
           "tag": "AI",
-          "tooltip": "AIの回答でのブランドの可視性を追跡します。"
+          "tooltip": "AIの回答でのブランドの可視性をトラッキングします。"
         },
         "reports": {
           "label": "データとレポート",
           "tag": "データ",
-          "tooltip": "接続した検索データと保存済みレポートを確認します。"
+          "tooltip": "連携した検索データと保存済みレポートを確認します。"
         },
         "project": {
           "label": "プロジェクト",
           "tag": "プロジェクト",
-          "tooltip": "プロジェクト設定と共通の操作履歴。"
+          "tooltip": "プロジェクトの設定と共通の操作を管理します。"
         }
       },
       "items": {
         "alerts": "アラート",
-        "backlinks": "バックリンク",
+        "backlinks": "Backlinks",
         "competitors": "競合",
         "dashboard": "ダッシュボード",
-        "domainOverview": "ドメイン概要",
+        "domainOverview": "Domain Overview",
         "install": "インストール",
         "integrations": "プロバイダー",
         "keywordResearch": "キーワードリサーチ",
         "markets": "市場",
-        "rankTracker": "順位トラッカー",
-        "runs": "実行",
+        "rankTracker": "Rank Tracker",
+        "runs": "実行履歴",
         "schedules": "スケジュール",
-        "usage": "使用量",
+        "usage": "利用状況",
         "pages": "ページ",
         "searchConsole": "Search Console",
         "annotations": "注釈",
@@ -88,11 +92,11 @@
         "aiVisibility": "ブランド可視性",
         "promptResearch": "プロンプトリサーチ",
         "promptExplorer": "モデル比較",
-        "siteAudit": "サイト監査",
+        "siteAudit": "Site Audit",
         "projectContext": "プロジェクトのコンテキスト",
         "agentReports": "レポート",
-        "aiTracking": "プロンプトトラッカー",
-        "aiVisibilityModule": "AIでの可視性",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
         "serpPlayground": "SERP Playground"
       },
       "keywords": {
@@ -124,23 +128,23 @@
       "markReadError": "通知を既読にできませんでした。再試行してください。",
       "title": "通知",
       "incident": {
-        "title": "プロバイダーの証拠の確認",
-        "resolved": "プロバイダーの証拠の確認が完了しました。",
+        "title": "プロバイダーの証跡確認",
+        "resolved": "プロバイダーの証跡確認が完了しました。",
         "noRepeat": "これらのチェックは自動で再試行していません。",
         "counts": "{results}。{costs}。",
-        "resultUnderReviewCount": "{count, plural, other {確認中の結果 # 件}}",
-        "resultRecoveredCount": "{count, plural, other {復元済みの結果 # 件}}",
-        "resultPartialCount": "{count, plural, other {部分的な結果 # 件}}",
-        "resultProviderErrorCount": "{count, plural, other {プロバイダーエラー # 件}}",
-        "resultMissingCount": "{count, plural, other {欠落している結果 # 件}}",
-        "costMeasuredCount": "{count, plural, other {費用が測定済みのチェック # 件}}",
-        "costUnknownCount": "{count, plural, other {費用が不明のチェック # 件}}",
-        "costUnderReviewCount": "{count, plural, other {費用を確認中のチェック # 件}}",
-        "costConflictCount": "{count, plural, other {# 件のチェックで費用の不整合}}"
+        "resultUnderReviewCount": "{count, plural, other {確認中の結果#件}}",
+        "resultRecoveredCount": "{count, plural, other {復元済みの結果#件}}",
+        "resultPartialCount": "{count, plural, other {部分的な結果#件}}",
+        "resultProviderErrorCount": "{count, plural, other {プロバイダーエラー#件}}",
+        "resultMissingCount": "{count, plural, other {欠落している結果#件}}",
+        "costMeasuredCount": "{count, plural, other {費用が測定済みのチェック#件}}",
+        "costUnknownCount": "{count, plural, other {費用が不明のチェック#件}}",
+        "costUnderReviewCount": "{count, plural, other {費用を確認中のチェック#件}}",
+        "costConflictCount": "{count, plural, other {#件のチェックで費用の不整合}}"
       },
       "summary": {
         "manualTitle": "手動チェックの概要",
-        "scheduledTitle": "定期チェック: {window} UTC",
+        "scheduledTitle": "定期チェック：{window} UTC",
         "down": "{count, plural, other {#件が下降}}",
         "up": "{count, plural, other {#件が上昇}}",
         "failed": "{count, plural, other {#件が失敗}}",
@@ -148,23 +152,23 @@
         "unchanged": "{count, plural, other {#件が変化なし}}",
         "new": "{count, plural, other {#件が新規}}",
         "linkedIncidents": "{count, plural, other {#件の関連インシデント}}",
-        "clientScheduledTitle": "定期チェック: {window} ({timeZone})",
-        "viewRuns": "実行を表示",
+        "clientScheduledTitle": "定期チェック：{window}（{timeZone}）",
+        "viewRuns": "実行履歴を表示",
         "viewIncident": "インシデントを表示"
       },
       "openIncidents": "未解決のインシデント",
       "allNotifications": "すべての通知",
-      "filterError": "インシデントを読み込めませんでした。",
+      "filterError": "未解決のインシデントを読み込めませんでした。",
       "allTab": "すべて",
       "incidentsTab": "インシデント",
       "accountBlock": {
-        "title": "{provider} の接続を一時停止中",
-        "body": "プロバイダー画面でプロバイダーのアカウントを確認してください。保存されたスケジュールは維持されます。",
-        "resolvedTitle": "{provider} アカウントを確認しました",
-        "resolvedBody": "残っている会計上の保留がなければ、今後のチェックでこの接続を利用できます。未実行のチェックは自動で再試行されません。",
-        "billing": "プロバイダー画面でプロバイダーの支払い状況または利用可能な枠を確認してください。",
-        "credentials": "プロジェクトのオーナーにプロバイダー画面でプロバイダーの認証情報を更新するよう依頼してください。",
-        "restricted": "プロバイダー画面でプロバイダーアカウントの権限を確認してください。"
+        "title": "{provider}の接続を一時停止中",
+        "body": "「プロバイダー」画面でプロバイダーのアカウントを確認してください。保存されたスケジュールは維持されます。",
+        "resolvedTitle": "{provider}アカウント認証済み",
+        "resolvedBody": "精算上の保留が残っていない限り、今後のチェックでこの接続を利用できます。未実行のチェックは自動で再試行されません。",
+        "billing": "「プロバイダー」画面でプロバイダーの支払い状況または利用可能な枠を確認してください。",
+        "credentials": "プロジェクトのオーナーに「プロバイダー」画面でプロバイダーの認証情報を更新するよう依頼してください。",
+        "restricted": "「プロバイダー」画面でプロバイダーアカウントの権限を確認してください。"
       }
     },
     "operations": {
@@ -178,30 +182,30 @@
           "failed": "失敗",
           "importing": "インポート中",
           "paused": "一時停止中",
-          "queued": "キュー済み",
-          "reconnectRequired": "要再接続",
+          "queued": "待機中",
+          "reconnectRequired": "要再連携",
           "statusUnavailable": "ステータス不明",
           "waitingForData": "データ待ち",
-          "waitingForGoogle": "Google の応答待ち"
+          "waitingForGoogle": "Googleの応答待ち"
         },
-        "title": "Search Console のインポート"
+        "title": "Search Consoleのインポート"
       },
       "rank": {
         "blocked": {
-          "budgetWithAmounts": "今月（UTC）の報告されたプロバイダー費用: {spent}。月次プロジェクト予算上限: {cap}。 現在の上限と未確定の処理は使用量で確認してください。",
-          "budgetWithoutAmounts": "使用量の確認が必要です。再試行する前に予算と未確定の処理を確認してください。",
+          "budgetWithAmounts": "今月（UTC）に報告されたプロバイダー費用：{spent}。月次プロジェクト予算上限：{cap}。現在の上限と未確定の精算は「利用状況」画面で確認してください。",
+          "budgetWithoutAmounts": "利用状況の確認が必要です。再試行する前に予算と未確定の精算を確認してください。",
           "keywordArchived": "このキーワードはチェック開始前にアーカイブされたため、費用が発生する前に停止しました。",
           "marketInactive": "このキーワードの市場が一時停止中のため、費用が発生する前にチェックを停止しました。",
-          "noProvider": "この実行を開始するには、プロバイダーで選択したデータソースを確認してください。",
+          "noProvider": "この実行を開始するには、「プロバイダー」で選択したデータソースを確認してください。",
           "providerUnavailable": "現在プロバイダーに接続できません。再接続されると実行は自動的に開始されます。",
           "waiting": "この実行は開始待ちです。可能になり次第、自動的に続行されます。",
           "workerCloud": "現在バックグラウンドワーカーに接続できません。再接続されると実行は自動的に開始されます。",
           "workerSelfHost": "バックグラウンドワーカーが動作していません。再起動すると実行は自動的に開始されます。"
         },
         "keywordCount": "{count, plural, other {#件のキーワード}}",
-        "scope": "{selection}から{keywords}",
+        "scope": "{keywords}（{selection}）",
         "selectionKinds": {
-          "all": "追跡中のすべてのキーワード",
+          "all": "トラッキング中のすべてのキーワード",
           "filter": "フィルター",
           "legacy_schedule": "スケジュール",
           "rerun": "再実行の選択対象",
@@ -212,17 +216,17 @@
         },
         "targetUnit": "{count, plural, other {ターゲット}}",
         "titles": {
-          "api": "API 実行",
+          "api": "API実行",
           "manual": "手動実行",
-          "retry": "再試行実行",
+          "retry": "再実行",
           "scheduled": "スケジュール実行"
         }
       },
-      "emptyDescription": "進行中の順位チェックやインポートはありません。完了した順位チェックの記録は実行履歴に、インポートの記録は Search Console に残ります。",
+      "emptyDescription": "進行中の順位チェックやインポートはありません。完了した順位チェックの記録は「実行履歴」に、インポートの記録は「Search Console」に残ります。",
       "emptyTitle": "実行中の処理はありません",
       "pillAria": "{count, plural, =0 {処理はありません} other {{state}の処理#件、アクティビティを開く}}",
       "pillTitle": "{count, plural, =0 {処理はありません} other {{state}の処理#件}}",
-      "runs": "実行",
+      "runs": "実行履歴",
       "stale": "リアルタイム更新を利用できません。最後に取得した処理を表示しています。",
       "states": {
         "blocked": "ブロック済み",
@@ -230,13 +234,13 @@
         "running": "実行中",
         "waiting": "待機中"
       },
-      "viewAll": "すべての実行を表示",
+      "viewAll": "すべての実行履歴を表示",
       "recent": {
-        "title": "最近の実行",
+        "title": "最近の実行履歴",
         "pill": "最近",
         "dismiss": "非表示",
         "counts": "{completed, plural, other {#件完了}} · {up, plural, other {#件上昇}} · {down, plural, other {#件下降}} · {failed, plural, other {#件失敗}}",
-        "underReview": "{count, number} 件を確認中",
+        "underReview": "{count, number}件を確認中",
         "incident": "インシデントを表示",
         "outcomes": {
           "succeeded": "完了",
@@ -252,11 +256,11 @@
       "founder": "Founder",
       "pro": "Pro",
       "solo": "Solo",
-      "trial": "Trial",
+      "trial": "トライアル",
       "trialDaysShort": "{days, plural, other {トライアル · #日}}",
       "trialDays": "{days, plural, other {トライアル · 残り#日}}",
       "free": "Free",
-      "freeTitle": "Free プランです。設定は保存されていますが、チェックは実行されません。チェックを実行するには有料プランを有効にしてください。"
+      "freeTitle": "Freeプランです。設定は保存されていますが、チェックは実行されません。チェックを実行するには有料プランを有効にしてください。"
     },
     "userMenu": {
       "accountMenu": "アカウントメニュー",
@@ -266,12 +270,12 @@
       "feedback": "フィードバックを送信",
       "homepage": "ホームページ",
       "github": "GitHub",
-      "roleInProject": "{project} の{role}",
+      "roleInProject": "{project}の{role}",
       "roles": {
         "admin": "管理者",
         "auditor": "監査者",
         "member": "メンバー",
-        "owner": "所有者",
+        "owner": "オーナー",
         "viewer": "閲覧者"
       },
       "signOut": "サインアウト",
@@ -285,7 +289,7 @@
       "all": "すべての有効な市場",
       "count": "{count, plural, =0 {キーワードなし} other {#件のキーワード}}",
       "dialog": "市場を切り替え",
-      "empty": "最初の市場を追加すると、どの地域・どの言語でキーワードを追跡するかを選べます。",
+      "empty": "最初の市場を追加すると、どの地域・どの言語でキーワードをトラッキングするかを選べます。",
       "find": "市場を検索",
       "findPlaceholder": "市場を検索...",
       "list": "市場",
@@ -296,51 +300,51 @@
     "header": {
       "toolbar": "ヘッダーの操作",
       "changeContext": "コンテキストを変更",
-      "copyRunId": "実行 ID をコピー",
-      "gettingStartedProgress": "セットアップ、{settled} / {total, plural, other {# ステップ}} 完了",
+      "copyRunId": "実行IDをコピー",
+      "gettingStartedProgress": "セットアップ（{settled}/{total, plural, other {#ステップ}}完了）",
       "noMarkets": "市場はありません",
       "subtitles": {
-        "account": "プロジェクト設定とは別に、bisibility のユーザーを管理します。",
+        "account": "プロジェクト設定とは別に、bisibilityのユーザーを管理します。",
         "alerts": "順位が変動したときに通知を受け取ります。",
         "audit": "プロジェクトの変更とセキュリティイベントを確認します。",
         "backlinks": "サイトへのリンク元、変更点、実行前の費用を確認できます。",
-        "competitors": "追跡中のキーワードで競合ドメインを比較します。",
-        "docs": "bisibility のインストール、設定、セルフホスティングの方法です。",
+        "competitors": "トラッキング中のキーワードで競合ドメインを比較します。",
+        "docs": "bisibilityのインストール、設定、セルフホスティングの方法です。",
         "domainOverview": "任意のドメインの推定オーガニック可視性を分析できます。",
         "gettingStartedComplete": "完了しました。以下はすべて任意です。",
         "gettingStartedIncomplete": "4つの手順で最初の順位を確認できます。",
-        "integrations": "データプロバイダーと分析ソースを接続します。",
-        "install": "AI エージェント、エディター、スクリプトからここと同じデータを利用できます。",
-        "importFromAnotherInstance": "一度きりの移行トークンでこのプロジェクトにデータを移します。",
+        "integrations": "データプロバイダーとアナリティクスソースを連携します。",
+        "install": "AIエージェント、エディター、スクリプトからこの画面と同じデータを利用できます。",
+        "importFromAnotherInstance": "ワンタイム移行トークンを使って、このプロジェクトにデータを移行します。",
         "instanceAdministration": "成長状況、利用状況、アカウント管理です。",
         "instanceAdministrationAudit": "インスタンス管理者の操作と結果です。",
         "instanceAdministrationOverview": "ワーカーの稼働状況と運用診断です。",
-        "keywordResearch": "追跡する価値のあるフレーズを、検索前に費用を確認しながら探せます。",
-        "markets": "ロケーション、キーワードの既定値、市場のライフサイクルを管理します。",
-        "preferences": "テーマと個人の既定値です。",
-        "runs": "このプロジェクトの順位チェック、プロンプトトラッカー、Search Consoleのインポート。",
+        "keywordResearch": "トラッキングする価値のあるフレーズを、検索前に費用を確認しながら探せます。",
+        "markets": "ロケーション、キーワードのデフォルト設定、市場のライフサイクルを管理します。",
+        "preferences": "テーマと個人のデフォルト設定です。",
+        "runs": "このプロジェクトの順位チェック、Prompt Tracker、Search Consoleのインポートを確認できます。",
         "pages": "確認済みのプロジェクトURLを1行に1件ずつ表示します。",
-        "searchConsole": "Google が報告したデータ、非開示のデータ、保持するデータを確認できます。",
+        "searchConsole": "Googleから提供されたデータ、非開示のデータ、保持しているデータを確認できます。",
         "security": "パスワード、セッション、アカウント保護です。",
-        "timeline": "メモに加え、Google のアップデート、デプロイ、コンテンツとサイトマップの変更。",
-        "annotations": "メモに加え、Google のアップデート、デプロイ、コンテンツとサイトマップの変更。",
-        "aiVisibility": "利用可能なプロバイダーの観測データに基づくブランドへの言及と引用。",
-        "promptResearch": "市場について人々がAIに尋ねる質問をデータセットから見つけ、回答が引用するサイトを調べましょう。",
-        "promptExplorer": "1つの質問を複数のモデルで比べ、誰を挙げ、どのページを引用するかを見ます。",
+        "timeline": "メモに加え、Googleのアップデート、デプロイ、コンテンツやサイトマップの変更を確認できます。",
+        "annotations": "メモに加え、Googleのアップデート、デプロイ、コンテンツやサイトマップの変更を確認できます。",
+        "aiVisibility": "利用可能なプロバイダーの取得データに基づき、ブランドへの言及と引用を確認できます。",
+        "promptResearch": "この市場についてAIに尋ねられている質問をデータセットから見つけ、回答で引用されるサイトを確認できます。",
+        "promptExplorer": "1つの質問を複数のモデルで比較し、どのブランドが挙げられ、どのページが引用されるかを確認できます。",
         "siteAudit": "プロジェクトのサイトをクロールし、URLごとに問題を確認します。",
-        "projectContext": "エージェントに共有する事業、顧客、製品、目標。",
-        "agentReports": "このプロジェクトのメンバーと共有する保存済み分析。",
-        "aiTracking": "AIの回答、ブランドへの言及、引用された情報源を継続的に確認します。"
+        "projectContext": "エージェントに共有する事業、顧客、製品、目標を設定します。",
+        "agentReports": "このプロジェクトのメンバーと共有する保存済み分析を確認できます。",
+        "aiTracking": "AIの回答、ブランドへの言及、引用されたソースを継続的に確認します。"
       },
       "titles": {
         "account": "アカウント設定",
         "alerts": "アラート",
         "audit": "監査ログ",
-        "backlinks": "バックリンク",
+        "backlinks": "Backlinks",
         "competitors": "競合",
         "dashboard": "ダッシュボード",
         "docs": "ドキュメント",
-        "domainOverview": "ドメイン概要",
+        "domainOverview": "Domain Overview",
         "gettingStarted": "セットアップ",
         "integrations": "プロバイダー",
         "install": "インストール",
@@ -351,11 +355,11 @@
         "markets": "市場",
         "overview": "概要",
         "preferences": "環境設定",
-        "rankTracker": "順位トラッカー",
-        "run": "実行",
-        "runs": "実行",
+        "rankTracker": "Rank Tracker",
+        "run": "実行結果",
+        "runs": "実行履歴",
         "schedules": "スケジュール",
-        "usage": "使用量",
+        "usage": "利用状況",
         "pages": "ページ",
         "searchConsole": "Search Console",
         "security": "セキュリティ",
@@ -365,21 +369,22 @@
         "aiVisibility": "ブランド可視性",
         "promptResearch": "プロンプトリサーチ",
         "promptExplorer": "モデル比較",
-        "siteAudit": "サイト監査",
+        "siteAudit": "Site Audit",
         "projectContext": "プロジェクトのコンテキスト",
         "agentReports": "レポート",
-        "aiTracking": "プロンプトトラッカー",
-        "aiVisibilityModule": "AIでの可視性",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
         "serpPlayground": "SERP Playground"
       }
     },
     "footer": {
       "instanceStatus": {
-        "healthy": "インスタンス管理者",
-        "manualMode": "インスタンス管理者 · 手動モード",
-        "schemaDrift": "インスタンス管理者 · スキーマ不一致",
-        "workerDifferentQueues": "インスタンス管理者 · ワーカーが別のキューで稼働",
-        "workerDown": "インスタンス管理者 · ワーカー停止"
+        "healthy": "インスタンス管理",
+        "manualMode": "インスタンス管理 · 手動モード",
+        "schemaDrift": "インスタンス管理 · スキーマ不一致",
+        "workerDifferentQueues": "インスタンス管理 · ワーカーが別のキューで稼働中",
+        "workerDown": "インスタンス管理 · ワーカー停止中",
+        "workerStatusUnknown": "インスタンス管理 · ワーカーの状態が不明"
       },
       "privacyChoices": "プライバシー設定"
     },
@@ -390,7 +395,7 @@
       "find": "プロジェクトを検索",
       "findPlaceholder": "プロジェクトを検索...",
       "newProject": "新規プロジェクト",
-      "noData": "{count, number}件キュー済み、データなし",
+      "noData": "{count, number}件待機中、データなし",
       "project": "プロジェクト",
       "projects": "プロジェクト",
       "sample": "サンプル",
@@ -399,14 +404,15 @@
       "defaultProject": {
         "error": "デフォルトのプロジェクトを更新できませんでした。再試行してください。",
         "isDefault": "デフォルトのプロジェクト",
-        "isDefaultDescription": "選択すると、このプロジェクトを最初に開かなくなります。",
-        "label": "デフォルトのプロジェクト: {name}",
+        "isDefaultDescription": "選択すると、このプロジェクトを最初に開く設定を解除します。",
+        "label": "デフォルトのプロジェクト：{name}",
         "makeDefault": "デフォルトのプロジェクトに設定",
         "makeDefaultDescription": "サインイン時に最初に開きます。"
       },
       "limitReached": "プロジェクト数の上限（{limit, plural, other {#件}}）に達しました",
       "limitHelp": "このアカウントで所有できるプロジェクトは最大{limit, plural, other {#件}}です。クリックしてサポートに上限の引き上げを依頼するか、不要なプロジェクトを削除してください。",
-      "limitSupportMessage": "プロジェクト数の上限を引き上げたいです。現在、このアカウントで所有できるプロジェクトは最大{limit, plural, other {#件}}です。"
+      "limitSupportMessage": "プロジェクト数の上限を引き上げたいです。現在、このアカウントで所有できるプロジェクトは最大{limit, plural, other {#件}}です。",
+      "allProjects": "すべてのプロジェクト"
     },
     "writeMode": {
       "migrationSettings": "移行設定",
@@ -415,7 +421,7 @@
         "migrationHold": "移行保留中は読み取り専用"
       },
       "migrated": {
-        "detail": "このプロジェクトは別の bisibility インスタンスに移動しました。設定で再有効化するまで、書き込みと順位チェックは停止したままです。",
+        "detail": "このプロジェクトは別のbisibilityインスタンスに移行されました。設定で再有効化するまで、書き込みと順位チェックは停止したままです。",
         "title": "プロジェクトは移行済みです。このインスタンスでは無効です。"
       },
       "migrationHold": {
@@ -436,14 +442,14 @@
         "message": "保存済みの順位データを確認できます。変更と新しいチェックは無効です。"
       },
       "readOnlyTitle": "読み取り専用のデモです。",
-      "snapshot": "スナップショット: {date} UTC"
+      "snapshot": "スナップショット：{date} UTC"
     },
     "backup": {
       "cancel": "キャンセル",
       "duration": "通常は1分以内",
       "errors": {
-        "keywordLimit": "このパッケージに含められるキーワードは最大{limit, number}件です。",
-        "rankCheckLimit": "このパッケージに含められる順位チェックはキーワードごとに最大{limit, number}件です。",
+        "keywordLimit": "このパッケージに含められるキーワードは最大{limit, plural, other {#件}}です。",
+        "rankCheckLimit": "このパッケージに含められる順位チェックはキーワードごとに最大{limit, plural, other {#件}}です。",
         "unsupportedHistory": "このパッケージにはエクスポートできない履歴が含まれています。"
       },
       "exportError": "インスタンスインポート用パッケージをエクスポートできませんでした。",
@@ -451,12 +457,12 @@
       "exportPackage": "パッケージをエクスポート",
       "included": "含まれる内容",
       "lastExport": {
-        "days": "直近のエクスポート: {count, number}日前",
-        "hours": "直近のエクスポート: {count, number}時間前",
-        "justNow": "直近のエクスポート: たった今",
-        "minutes": "直近のエクスポート: {count, number}分前",
+        "days": "直近のエクスポート：{count, number}日前",
+        "hours": "直近のエクスポート：{count, number}時間前",
+        "justNow": "直近のエクスポート：たった今",
+        "minutes": "直近のエクスポート：{count, number}分前",
         "never": "エクスポート履歴なし",
-        "yesterday": "直近のエクスポート: 昨日"
+        "yesterday": "直近のエクスポート：昨日"
       },
       "sections": {
         "alert_rules": {
@@ -464,23 +470,23 @@
           "label": "アラートルール"
         },
         "competitors": {
-          "description": "追跡中のドメインとそのラベル",
+          "description": "トラッキング中のドメインとそのラベル",
           "label": "競合"
         },
         "keywords": {
-          "description": "名前、タグ、対象 URL",
+          "description": "名前、タグ、対象URL",
           "label": "キーワードとタグ"
         },
         "notification_preferences": {
-          "description": "プロジェクトの通知の選択内容",
-          "label": "通知の環境設定"
+          "description": "プロジェクトの通知設定",
+          "label": "通知設定"
         },
         "projects": {
           "description": "名前、ドメイン、インポートのメタデータ",
           "label": "プロジェクト詳細"
         },
         "rank_checks": {
-          "description": "保持されているすべての順位と順位取得 URL",
+          "description": "保持されているすべての順位とランクインURL",
           "label": "順位履歴"
         },
         "saved_views": {
@@ -488,7 +494,7 @@
           "label": "保存済みビュー"
         }
       },
-      "subtitle": "セルフホストに復元できる {projectName} の完全なコピー",
+      "subtitle": "セルフホストに復元できる{projectName}の完全なコピー",
       "success": "パッケージをエクスポートしてダウンロードしました。",
       "title": "プロジェクトデータをエクスポート"
     },
@@ -502,6 +508,118 @@
     },
     "activation": {
       "action": "プランを有効にする"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "凍結中"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "プロジェクト操作",
+        "runCheck": "チェックを実行…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "このプロジェクトは凍結されています。有効にするには<verify>ウェブサイトの所有権を確認</verify>してください。",
+      "quickCheck": {
+        "title": "チェックを実行",
+        "description": "このプロジェクトで確認する項目を選択してください。",
+        "rankCheckTitle": "順位チェック",
+        "rankCheckDescription": "{count, plural, other {追跡中の # 件のキーワードをチェックし、開始前に費用を確認します。}}",
+        "rankCheckEmpty": "追跡中のキーワードがありません。Rank Tracker を開いて追加してください。",
+        "siteAuditTitle": "サイト監査",
+        "siteAuditDescription": "ページをクロールして技術的な健全性と SEO の問題を確認します。",
+        "domainOverviewTitle": "ドメイン概要",
+        "domainOverviewDescription": "オーガニックトラフィック、順位キーワード、ドメイン履歴を確認します。",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Domain Rating、参照ドメイン、リンクプロファイルを確認します。",
+        "allKeywordsTitle": "すべてのキーワードをチェック ({count})",
+        "sampleProjectNotice": "サンプルプロジェクトでは実際のチェックを実行できません。ライブチェックを実行するには、ご自身のプロジェクトを選択または作成してください。",
+        "paymentUnavailableError": "このプロジェクトのプロバイダー接続では現在料金情報を取得できません。プロバイダー設定を確認するか、もう一度お試しください。",
+        "activationRequiredError": "ライブチェックを実行する前に、ドメインを認証するかプランを有効にしてください。",
+        "subscriptionRequiredError": "このチェックを実行するには有料プランが必要です。",
+        "contextLoadError": "起動設定を読み込めませんでした。もう一度お試しください。"
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
     }
   }
 }

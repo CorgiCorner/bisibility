@@ -25,7 +25,7 @@ COPY scripts/ops/closeout-historical-finances.ts ./scripts/ops/closeout-historic
 COPY scripts/ops/closeout-unknown-cost.ts ./scripts/ops/closeout-unknown-cost.ts
 COPY lib ./lib
 COPY i18n ./i18n
-COPY messages/core ./messages/core
+COPY messages ./messages
 ARG APP_REVISION
 RUN APP_REVISION="${APP_REVISION}" node scripts/deploy/bake-runtime-env.mjs
 
@@ -56,7 +56,7 @@ COPY --from=worker-build /app/scripts/ops/closeout-historical-finances.ts ./scri
 COPY --from=worker-build /app/scripts/ops/closeout-unknown-cost.ts ./scripts/ops/closeout-unknown-cost.ts
 COPY --from=worker-build /app/lib ./lib
 COPY --from=worker-build /app/i18n ./i18n
-COPY --from=worker-build /app/messages/core ./messages/core
+COPY --from=worker-build /app/messages ./messages
 
 RUN chown worker:worker lib/deployment/runtime-env.generated.ts
 

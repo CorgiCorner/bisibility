@@ -33,6 +33,7 @@ vi.mock("@/lib/rank-check/schedules/service", () => ({
   },
 }));
 
+import { ActionPaymentError } from "@/lib/action-payment/token";
 import { ProjectNotFoundError } from "@/lib/actions/_shared";
 import { ApiConflictError, ApiInputError, ApiNotFoundError } from "@/lib/api/errors";
 import { AuthorizationError } from "@/lib/auth/authorize";
@@ -383,5 +384,19 @@ describe("withAppRoute", () => {
     expect(body.details.resets_at).toBeUndefined();
     expect(response.headers.get("Retry-After")).toBeNull();
     expect(response.headers.get("RateLimit-Reset")).toBeNull();
+  });
+
+  it("maps ActionPaymentError to a 409 provider_unavailable problem response", async () => {
+    const response = await withAppRoute(async () => {
+      throw new ActionPaymentError("payment_unavailable");
+    })(request);
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual(
+      expect.objectContaining({
+        errors: { code: "payment_unavailable" },
+        status: 409,
+        type: "https://bisibility.com/problems/provider_unavailable",
+      }),
+    );
   });
 });

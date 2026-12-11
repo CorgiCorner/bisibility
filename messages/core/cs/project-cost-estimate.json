@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Využití nedostupné",
+      "headerUsageUnknown": "Využití neznámé",
+      "headerCapTooltip": "Limity poskytovatelů a podrobnosti najdete v sekci „Využití“.",
+      "headerNoCap": "Bez rozpočtu · Nastavit",
+      "headerNoCapAria": "Bez rozpočtu, nastavit",
+      "headerUsed": "Využito {percent} %",
+      "headerAtLeastUsed": "Využito alespoň {percent} %",
+      "headerUnderOne": "Využito méně než 1 %",
+      "headerAtLeastUnderOne": "Alespoň nějaké využití",
+      "headerExceeded": "Rozpočet překročen",
+      "headerUsageAria": "Využití rozpočtu: {status}. Zobrazit podrobnosti",
+      "headerNoLimit": "Bez limitu",
+      "headerWarning": "Varování rozpočtu",
+      "headerDetailsTitle": "Útrata projektu",
+      "headerCredits": "Kredity",
+      "headerOwnKeys": "Vaše klíče",
+      "headerProject": "Rozpočet projektu",
+      "headerPartialDetail": "Část využití není potvrzená.",
+      "headerReviewRequired": "Využití vyžaduje kontrolu"
+    },
+    "status": {
+      "unavailable": "Odhad není dostupný.",
+      "retry": "Opakovat",
+      "updating": "Aktualizace odhadu..."
+    },
+    "spendInfo": {
+      "aria": "O útratě u poskytovatele",
+      "description": "Váš měsíční limit poskytovatele a aktuální využití.",
+      "session": "{spent} v této relaci",
+      "details": "Podrobnosti",
+      "setBudget": "Nastavit rozpočet"
+    }
+  }
+}

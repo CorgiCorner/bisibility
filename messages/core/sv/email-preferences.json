@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-postpreferenser"
+    },
+    "page": {
+      "back": "Tillbaka till bisibility",
+      "docsLink": "Fortfarande problem? Läs dokumentationen",
+      "invalidDescription": "Länken kunde inte verifieras. Svara på mejlet så uppdaterar vi preferensen åt dig.",
+      "invalidTitle": "Den här avregistreringslänken är ogiltig",
+      "kicker": "E-POSTPREFERENSER",
+      "successDescription": "Vi skickar inga uppföljande välkomstmejl eller andra marknadsföringsmejl till dig. Konto- och servicemeddelanden påverkas inte.",
+      "successTitle": "Du är nu avregistrerad",
+      "validDescription": "Du slutar få avstämningar från grundaren och andra marknadsföringsmejl. Konto- och servicemeddelanden fortsätter komma.",
+      "validTitle": "Stoppa avstämningar från grundaren?",
+      "notificationTitle": "Stoppa de här projektmejlen?",
+      "notificationDescription": "Du slutar få den här typen av mejl för det här projektet. Andra e-postpreferenser ändras inte.",
+      "notificationSuccess": "Du får inte längre den här typen av mejl för det här projektet."
+    },
+    "button": {
+      "error": "Vi kunde inte uppdatera din preferens. Försök igen.",
+      "idle": "Avregistrera",
+      "pending": "Uppdaterar..."
+    }
+  }
+}

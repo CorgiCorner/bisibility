@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Alle kørsler",
+      "alphabeticalByKeyword": "Alfabetisk efter keyword.",
+      "alphabetical": "Alfabetisk",
+      "allTargets": "Alle",
+      "api": "API",
+      "archived": "Arkiveret",
+      "cancel": "Annuller",
+      "cancelling": "Annullerer",
+      "cancelRun": "Annuller kørsel",
+      "copyParentRunId": "Kopiér overordnet kørsels-id",
+      "copyRunId": "Kopiér kørsels-id {id}",
+      "cost": "Omkostning",
+      "duration": "Varighed",
+      "emptyDescription": "Kørsler vises her, når en kørsel starter - manuelt, fra en tidsplan eller via API.",
+      "emptyTitle": "Ingen kørsler endnu",
+      "firstCheck": "Første check {relative}",
+      "firstCheckIn": "Første check om",
+      "filterTargets": "Filtrér mål",
+      "from": "fra",
+      "history": "Historik",
+      "inProgress": "I gang",
+      "keepRun": "Behold kørsel",
+      "keyword": "Keyword",
+      "launchedBy": "Startet af",
+      "loadMore": "Indlæs flere",
+      "loadTwentyMore": "Indlæs 20 flere",
+      "loadingTargets": "Flere mål kunne ikke indlæses. Prøv igen.",
+      "manualRun": "Manuel kørsel",
+      "manageSchedules": "Administrer tidsplaner",
+      "newRunsWhileReading": "{count, plural, one {# kørsel startede, mens du læste} other {# kørsler startede, mens du læste}}",
+      "newestFirst": "Nyeste først",
+      "newestFirstActive": "Nyeste først, mens denne kørsel er aktiv.",
+      "nextCheck": "Næste check {relative}",
+      "nextSevenDays": "Næste 7 dage · tidligste først",
+      "noScheduledRuns": "Ingen tidsplanlagte kørsler står for tur inden for de næste 7 dage.",
+      "notStarted": "Ikke startet",
+      "nothingBilled": "intet faktureret",
+      "nothingSent": "Intet blev sendt.",
+      "planned": "Planlagt",
+      "plannedRun": "Planlagt kørsel",
+      "plannedRunCount": "{count, plural, one {# planlagt kørsel} other {# planlagte kørsler}}",
+      "progress": "Fremdrift",
+      "progressAria": "Kørselsfremdrift: {progress}",
+      "provider": "Provider",
+      "aTeamMember": "et teammedlem",
+      "durationMinutes": "{count, plural, one {#m} other {#m}}",
+      "durationSeconds": "{count, plural, one {#s} other {#s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# t {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, one {# keyword} other {# keywords}} · {targets, plural, one {# mål} other {# mål}}",
+      "keywordsSlashTargets": "{keywords, plural, one {# keyword} other {# keywords}} / {targets, plural, one {# mål} other {# mål}}",
+      "relative": {
+        "days": "om {count, number} døgn",
+        "dueNow": "klar nu",
+        "hours": "om {count, number} t.",
+        "minutes": "om {count, number} min.",
+        "notScheduled": "Ikke tidsplanlagt",
+        "shortDays": "{count, number}d",
+        "shortHours": "{count, number} t.",
+        "shortMinutes": "{count, number} min."
+      },
+      "selectionKinds": {
+        "all": "Alle sporede keywords",
+        "filter": "Filtrerede keywords",
+        "legacy_schedule": "Tidsplanlagte keywords",
+        "rerun": "Udvalg til genkørsel",
+        "retry_failed": "Mislykkede mål",
+        "scheduled_due": "Aktuelle mål i tidsplaner",
+        "selected": "Valgte keywords",
+        "single": "Ét keyword"
+      },
+      "remaining": "Resterende",
+      "retry": "Prøv igen",
+      "retryDeferred": "Gentag {count, number} {count, plural, one {udskudt mål} other {udskudte mål}}",
+      "retryFailed": "Gentag {count, number} {count, plural, one {mislykket mål} other {mislykkede mål}}",
+      "retryRun": "Gentag kørsel",
+      "retryNow": "Prøv igen nu",
+      "run": "Kørsel",
+      "runCount": "{count, plural, one {# kørsel} other {# kørsler}}",
+      "runCounters": "Kørselstællere",
+      "runInProgress": "Kørsel i gang",
+      "runNotices": "Beskeder om kørslen",
+      "runOptions": "Kørselsmuligheder",
+      "runScope": "Kørselsomfang",
+      "runTargetFilters": "Filtrér mål",
+      "runTargets": "Mål i denne kørsel",
+      "runs": "Kørsler",
+      "runsCouldNotLoad": "Kørslerne kunne ikke indlæses. Prøv igen.",
+      "runsRefreshFailed": "Afsluttede kørsler kunne ikke genindlæses. Prøv igen.",
+      "scheduled": "Tidsplanlagt",
+      "scheduleActor": "Tidsplan",
+      "scheduledRun": "Tidsplanlagt kørsel",
+      "selection": "Udvalg",
+      "show": "Vis",
+      "showingMore": "Viser {count, number} - flere er tilgængelige",
+      "skipOnce": "Spring over én gang",
+      "skipped": "Sprunget over",
+      "startRun": "Kør nu",
+      "started": "Startet",
+      "status": "Status",
+      "target": "{count, plural, one {# mål} other {# mål}}",
+      "targets": "{count, plural, one {# mål} other {# mål}}",
+      "targetsInRun": "Mål i denne kørsel",
+      "unavailable": "-",
+      "unknownDate": "en ukendt dato",
+      "updateFailed": "Kørslen kunne ikke opdateres. Prøv igen.",
+      "you": "dig",
+      "actions": {
+        "editBudget": "Rediger budget",
+        "connectionSettings": "Forbindelsesindstillinger",
+        "workerStatus": "Worker-status",
+        "reviewUsage": "Gennemgå forbrug"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Rapporteret omkostning hos provider i denne måned (UTC): {spent}. Månedlig budgetgrænse for projektet: {cap}. } other {}}Gennemgå forbruget for at se aktuelle grænser og eventuel uafklaret bogføring.",
+        "budgetReached": "Budget nået",
+        "guidance": "Vejledning til blokeret kørsel",
+        "keywordArchived": "Keyword arkiveret",
+        "keywordArchivedDescription": "Dette keyword blev arkiveret, før checket startede, og blev stoppet, før det kostede noget.",
+        "locationLanguageUnavailable": "Sprog og lokation uden for kataloget",
+        "marketInactive": "Marked ikke aktivt",
+        "marketInactiveDescription": "Markedet for dette keyword er på pause, så checket blev stoppet, før det kostede noget.",
+        "noProvider": "Ingen fungerende provider",
+        "noProviderDescription": "Gennemgå den valgte datakilde under »Providere« for at starte denne kørsel.",
+        "providerUnavailable": "Provider ikke tilgængelig",
+        "providerUnavailableDescription": "Provideren kan ikke nås lige nu. Kørslen starter af sig selv, så snart forbindelsen er tilbage.",
+        "targetPaused": "Mål på pause - genoptages, når du fjerner pausen",
+        "waiting": "Venter på at starte",
+        "waitingDescription": "Gennemgå, hvad der forhindrer denne kørsel i at starte.",
+        "workerCloudDescription": "Baggrundsprocessen kan ikke nås lige nu. Kørslen starter af sig selv, så snart forbindelsen er tilbage.",
+        "workerSelfHostDescription": "Baggrundsprocessen kører ikke. Genstart den, så starter kørslen af sig selv.",
+        "workerWaiting": "Venter på baggrundsprocessen",
+        "reviewUsage": "Gennemgå budget og forbrug",
+        "reviewUsageDescription": "Denne kørsel er blokeret. Gennemgå forbrug og eventuel uafklaret bogføring, før du prøver igen. En månedlig nulstilling løser ikke nødvendigvis problemet.",
+        "usageUnconfirmed": "Forbrug skal bekræftes",
+        "usageUnconfirmedDescription": "Tidligere forbrug er ikke bekræftet. Gennemgå forbruget, før du prøver igen.",
+        "planRequired": "Blokeret: plan kræves",
+        "verifyProvider": "Blokeret: bekræft provider",
+        "reason": "Blokeret: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Annulleringen gælder kun denne kørsel. Den ændrer ikke tidsplanen og fjerner ikke færdige resultater.",
+        "completedKept": "Færdige mål og deres resultater beholdes.",
+        "outcome": "Resultat af annullering",
+        "providerFinishes": "Mål, der allerede er hos provideren, fuldføres og faktureres.",
+        "stateLine": "{count, plural, one {# mål kan stadig være hos provideren.} other {# mål kan stadig være hos provideren.}}",
+        "title": "Annuller denne kørsel?",
+        "unsentStop": "Mål, der ikke er sendt, stopper med det samme."
+      },
+      "counters": {
+        "cancelledNote": "stoppet før afsendelse",
+        "completedNote": "checks fuldført",
+        "deferredNote": "forsøges igen ved næste kørsel",
+        "failedNote": "ingen placering registreret",
+        "notTerminal": "venter eller kører",
+        "skippedBeforeStart": "{count, plural, one {# sprunget over før start} other {# sprunget over før start}}",
+        "showReviewTargets": "{count, plural, one {Vis # mål, der skal gennemgås} other {Vis # mål, der skal gennemgås}}",
+        "unconfirmedTargets": "{count, plural, one {# ubekræftet mål} other {# ubekræftede mål}}",
+        "checkedRanked": "{checked, number} tjekket, {ranked, number} rangeret"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Budgettet blev nået, før dette check fik en pris.",
+          "label": "Budget nået"
+        },
+        "budget_missing": {
+          "detail": "Der er ikke konfigureret et månedligt budget for dette projekt.",
+          "label": "Budget mangler"
+        },
+        "credentials_unavailable": {
+          "detail": "Adgangsoplysninger til provider for dette check er ikke tilgængelige.",
+          "label": "Adgangsoplysninger utilgængelige"
+        },
+        "credits_exhausted": {
+          "detail": "Betalingssaldoen var opbrugt, før dette check kørte.",
+          "label": "Kreditter opbrugt"
+        },
+        "dispatcher_disabled": {
+          "detail": "Dispatcheren for rank checks er slået fra på denne installation.",
+          "label": "Dispatcher slået fra"
+        },
+        "keyword_archived": {
+          "detail": "Keywordet blev arkiveret, før dette check kunne starte.",
+          "label": "Keyword arkiveret"
+        },
+        "market_inactive": {
+          "detail": "Markedet for dette keyword er ikke længere aktivt.",
+          "label": "Marked inaktivt"
+        },
+        "migration_hold": {
+          "detail": "Checks er på pause, mens dette projekt er i migreringspause.",
+          "label": "Migreringspause"
+        },
+        "no_provider": {
+          "detail": "Ingen provider var tilgængelig til dette check.",
+          "label": "Ingen provider"
+        },
+        "openIntegrations": "Åbn providere",
+        "primary_provider_not_dataforseo": {
+          "detail": "Tidsplanlagte checks i kø kører kun, når DataForSEO er den primære provider.",
+          "label": "Checks i kø kræver DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Dette projekt er ikke berettiget til tidsplanlagte rank checks.",
+          "label": "Projektet kan ikke køre checks"
+        },
+        "provider_account_blocked": {
+          "detail": "Dette check blev ikke sendt, fordi provider-kontoen kræver opmærksomhed.",
+          "label": "Provider-konto kræver opmærksomhed"
+        },
+        "project_read_only": {
+          "detail": "Dette projekt er skrivebeskyttet, så checket blev udskudt.",
+          "label": "Projektet er skrivebeskyttet"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Tidsplanlagte DataForSEO-checks er slået fra på denne installation.",
+          "label": "Tidsplanlagte checks slået fra"
+        },
+        "queued_submission_disabled": {
+          "detail": "Indsendelse af rank checks i kø er slået fra i den aktuelle scheduler-tilstand.",
+          "label": "Indsendelse slået fra"
+        },
+        "quote_unavailable": {
+          "detail": "Provider-prisen var ikke tilgængelig. Dette mål forsøges igen ved næste kørsel.",
+          "label": "Pris ikke tilgængelig"
+        },
+        "rate_limited": {
+          "detail": "Providerens rate limit udskød dette tjek til næste kørsel.",
+          "label": "Ratebegrænset"
+        },
+        "reviewBudget": "Gennemgå budget",
+        "schedule_ineligible": {
+          "detail": "Tidsplanen for dette keyword tillader ikke længere et automatisk check.",
+          "label": "Tidsplanen er ikke automatisk"
+        },
+        "unknown": {
+          "detail": "Dette tjek blev udskudt og forsøges igen ved næste kørsel.",
+          "label": "Udskudt"
+        },
+        "usage_unconfirmed": {
+          "detail": "Forbruget hos provider er ikke fuldt bekræftet, så dette check blev udskudt.",
+          "label": "Forbrug ikke bekræftet"
+        }
+      },
+      "facts": {
+        "actual": "faktisk",
+        "blockedSince": "Blokeret siden",
+        "chosenAtLaunch": "valgt ved start",
+        "cost": "Omkostning",
+        "deferredBeforeProvider": "udskudt, før en provider blev valgt",
+        "elapsed": "Forløbet",
+        "estimated": "Estimeret omkostning",
+        "estimate": "estimat",
+        "estimateWithCost": "estimat {cost}",
+        "finished": "Afsluttet {time}",
+        "firstCheck": "Første check om",
+        "noRateYet": "ingen takst endnu",
+        "notChosen": "ikke valgt",
+        "notChosenYet": "ikke valgt endnu",
+        "notFinished": "Ikke afsluttet",
+        "nothingBilled": "intet faktureret",
+        "scheduledOccurrence": "tidsplanlagt forekomst",
+        "selection": "Udvalg",
+        "setWhenPlanned": "fastsat ved planlægning",
+        "spreadAcrossDay": "fordelt over dagen",
+        "spreadAcrossInterval": "fordelt over intervallet",
+        "spent": "Brugt indtil nu",
+        "started": "Startet {time}",
+        "startsAtScheduledTime": "starter på det tidsplanlagte tidspunkt",
+        "startsIn": "Starter om",
+        "startsWithinMinutes": "starter inden for {count, number} min. fra det tidsplanlagte tidspunkt",
+        "waitingToStart": "Venter på at starte",
+        "waitingForWorker": "Venter på workeren",
+        "executedBy": "Udførende provider"
+      },
+      "filters": {
+        "all": "Alle",
+        "targets": "{count, plural, one {# mål} other {# mål}}"
+      },
+      "notices": {
+        "budgetReached": "Målene er på pause, fordi budgettet blev nået.",
+        "checksRunning": "Mål for rank tracking kører.",
+        "dismiss": "Luk",
+        "dismissAria": "Luk denne besked",
+        "editBudget": "Rediger budget",
+        "failedTargets": "{count, plural, one {# mål mislykkedes inden for de seneste 24 timer.} other {# mål mislykkedes inden for de seneste 24 timer.}}",
+        "keywordDetail": "Rangeringsdata vises, når de igangværende mål er færdige.",
+        "resume": "Rediger budgettet for at genoptage målene.",
+        "retry": "Prøv igen",
+        "retryAria": "Kør tjek igen for de mål, der fejlede",
+        "viewRuns": "Vis kørsler"
+      },
+      "plannedSection": {
+        "budgetReached": "Målene er på pause, fordi budgettet blev nået.",
+        "editBudget": "Rediger budget",
+        "runNow": "Kør nu",
+        "running": "Kører",
+        "scheduled": "Tidsplanlagt"
+      },
+      "summary": {
+        "matched": "{started, number} af {total, number} valgte mål er startet",
+        "processed": "{processed, number} af {total, number} mål er behandlet",
+        "selected": "{count, plural, one {# mål valgt} other {# mål valgt}}",
+        "skippedBy": "Sprunget over af {name} den {date}",
+        "skippedExplanation": "Oversprungne mål når aldrig en provider og koster intet.",
+        "resultNotConfirmed": "Resultat ikke bekræftet",
+        "viewCheckLog": "Vis check-log",
+        "unconfirmedPosition": "Der blev ikke gemt nogen bekræftet placering for de berørte checks. Et separat check er nødvendigt for at finde en ny placering.",
+        "unconfirmedResults": "{count, plural, one {Vi kunne ikke bekræfte providerens resultat for et tjek. Tjekket blev ikke gentaget for at undgå dobbelt forbrug.} other {Vi kunne ikke bekræfte providerens resultater for flere tjek. Disse tjek blev ikke gentaget for at undgå dobbelt forbrug.}}"
+      },
+      "table": {
+        "actual": "faktisk",
+        "archived": "Arkiveret",
+        "cost": "Omkostning",
+        "device": "Enhed",
+        "keyword": "Keyword",
+        "market": "Marked",
+        "next": "Næste",
+        "perRun": "pr. kørsel",
+        "position": "Placering",
+        "progress": "Fremdrift",
+        "progressValue": "{processed, number} / {total, number} mål",
+        "run": "Kørsel",
+        "scheduledBy": "Sprunget over af {name} · aldrig sendt",
+        "selection": "Udvalg",
+        "started": "Startet",
+        "status": "Status"
+      },
+      "targetPresentation": {
+        "note": "Note",
+        "providerAuth": "Forbindelsen til provideren skal genoprettes.",
+        "providerBilling": "Provider-kontoen skal have tilføjet midler, før dette tjek kan køre.",
+        "providerRateLimited": "Provideren er midlertidigt rate-begrænset.",
+        "providerRestricted": "Provideren har begrænset denne konto.",
+        "providerTransient": "Provider er midlertidigt utilgængelig.",
+        "providerUnknown": "Provider kunne ikke fuldføre dette check.",
+        "skippedBeforeStart": "Sprunget over før start",
+        "sendUnconfirmed": "Intet nyt forsøg for at undgå dobbelt forbrug.",
+        "stoppedAfterStart": "Stoppet efter start",
+        "providerCapacityUnavailable": "Tjek er midlertidigt utilgængelige hos denne provider. Du er ikke blevet faktureret. Prøv igen senere, eller forbind dine egne provider-nøgler.",
+        "costNotRecorded": "Omkostning ikke registreret",
+        "scheduleChanged": "Tidsplanen er ændret. Annulleret, før den startede.",
+        "organicDepthNotCovered": "De returnerede organiske resultater dækkede ikke den ønskede dybde, så hverken en placering eller et fravær kunne fastslås.",
+        "waiting": "Venter",
+        "notInTop": "Ikke i top {depth, number}",
+        "fallback": "{failed} mislykkedes ({detail}), fuldført med {completed}",
+        "coverageUnknown": "Dækning ukendt"
+      },
+      "operations": "Operationer",
+      "usageNotRecorded": "Ikke registreret",
+      "estimatedOperations": "estimat {count}",
+      "needsReview": "Skal gennemgås",
+      "retryReview": {
+        "title": "Gennemgå udskudte checks",
+        "cancel": "Annuller",
+        "confirm": "Prøv disse checks igen",
+        "warning": "Hver genkørsel er et nyt betalt forsøg og følger provider-kontoens aktuelle tilstand. En blokeret forbindelse kan udskyde forsøget igen.",
+        "targets": "{count, plural, one {# check til nyt forsøg} other {# checks til nyt forsøg}}",
+        "loadFailed": "Checks kunne ikke indlæses. Luk denne dialog, og prøv igen.",
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Bekræft din {provider}-forbindelse",
+      "connectionVerified": "Forbindelsen er bekræftet. Disse checks forbliver udskudt. Den næste tidsplanlagte kørsel kan bruge denne forbindelse.",
+      "sealedAccountPaused": "Den godkendte provider er på pause. Start en ny kørsel for at gennemgå et nyt omkostningsestimat, før du betaler for endnu et forsøg.",
+      "startNewRun": "Start en ny kørsel",
+      "accountBlock": {
+        "provider_billing": "{provider}: ikke sendt, fordi fakturering eller kapacitet kræver opmærksomhed.",
+        "provider_auth": "{provider}: ikke sendt, fordi adgangsoplysningerne blev afvist.",
+        "provider_account_restricted": "{provider}: ikke sendt, fordi adgangen blev begrænset.",
+        "not_verified": "{provider}: ikke sendt, fordi kontoen ikke var bekræftet.",
+        "accounting_review": "{provider}: ikke sendt, afventer bogføringsgennemgang."
+      },
+      "retryLinks": "Relaterede kørsler",
+      "retryOf": "Genkørsel af {id}",
+      "retriedIn": "Kørt igen i {id}"
+    }
+  }
+}

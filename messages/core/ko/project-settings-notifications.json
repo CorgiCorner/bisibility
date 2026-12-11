@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "채널",
+      "description": "알럿이 발생한 뒤 전달되는 위치예요. 알럿 조건은 알럿 화면에서 설정해요.",
+      "eventsAndChannels": "이벤트 및 채널",
+      "event": "이벤트",
+      "inApp": "앱 내",
+      "email": "이메일",
+      "alertFired": "알럿 발생",
+      "checkComplete": "조회 알림",
+      "importFinished": "가져오기 완료",
+      "invite": "초대",
+      "weeklyReport": "주간 리포트",
+      "unavailable": "{label} 항목은 사용할 수 없어요",
+      "unavailableHelp": "대시(-)는 해당 이벤트에 그 채널이 없다는 뜻이에요. 주간 리포트는 이메일이며 주 1회만 발송돼요. 초대 이메일은 트랜잭션 메일로 초대받는 사람에게 발송되며, 이 환경설정으로 제어되지 않아요.",
+      "saveError": "저장 상태를 확인하지 못했어요. 저장된 환경설정을 표시해요.",
+      "providerIncident": "프로바이더 장애"
+    },
+    "delivery": {
+      "title": "수신 주소",
+      "description": "알림 이메일을 받는 주소예요.",
+      "manageEmail": "이메일 관리",
+      "deliveredTo": "알림이 <address>{email}</address> 주소로 전달돼요."
+    },
+    "checks": {
+      "mode": "조회 알림",
+      "modes": {
+        "all": "전체",
+        "important": "중요",
+        "none": "없음"
+      },
+      "descriptions": {
+        "all": "수동 조회 요약과 모든 예약 조회 시간대의 알림을 받아요.",
+        "important": "수동 조회 요약과 큰 변동, 실패 시 알림을 받아요.",
+        "none": "조회 요약이 없어요. 프로바이더 장애는 별도 스위치로 설정해요."
+      },
+      "checkNotificationTopN": "상위 N위 진입 또는 이탈",
+      "checkNotificationPositionMove": "최소 순위 변동폭",
+      "thresholdError": "1에서 100 사이의 정수를 입력하세요.",
+      "significantChange": "큰 변동",
+      "positions": "순위",
+      "optionDescriptions": {
+        "all": "모든 조회 요약",
+        "important": "큰 변동과 실패",
+        "none": "조회 요약 끔"
+      }
+    }
+  }
+}

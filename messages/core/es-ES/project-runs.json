@@ -18,15 +18,15 @@
       "searchConsole": "Search Console",
       "source": "Fuente:",
       "status": "Estado:",
-      "aiTracking": "Seguimiento de prompts"
+      "aiTracking": "Prompt Tracker"
     },
     "content": {
       "activeDescription": "Revisa el historial de ejecuciones o elige otro estado para encontrar el trabajo ya terminado.",
       "activeTitle": "No hay ejecuciones en curso",
-      "clearFilters": "Quitar los filtros",
-      "filteredDescription": "Cambia o quita los filtros para ver otras ejecuciones.",
+      "clearFilters": "Limpiar los filtros",
+      "filteredDescription": "Cambia o limpia los filtros para ver otras ejecuciones.",
       "filteredTitle": "No hay ninguna ejecución que coincida",
-      "historyDescription": "Aquí aparecerán las comprobaciones de posición, el seguimiento de prompts y las importaciones de Search Console.",
+      "historyDescription": "Aquí aparecerán las comprobaciones de posiciones, las ejecuciones de Prompt Tracker y las importaciones de Search Console.",
       "historyTitle": "Todavía no hay ejecuciones",
       "loadError": "No se han podido cargar las ejecuciones",
       "manageSchedules": "Gestionar programaciones",
@@ -42,7 +42,7 @@
       "searchConsoleDescription": "Importa datos de Search Console para conservar aquí su historial de ejecuciones.",
       "searchConsoleTitle": "Todavía no hay ejecuciones de Search Console",
       "staleDescription": "El cursor ya no coincide con estos filtros. Vuelve a la primera página para continuar.",
-      "staleTitle": "Esta página de Ejecuciones está desactualizada",
+      "staleTitle": "Esta página de «Ejecuciones» está desactualizada",
       "tryAgainDescription": "Inténtalo de nuevo. Si el problema continúa, vuelve a la primera página.",
       "upcomingRuns": "Ejecuciones previstas",
       "viewHistory": "Ver el historial"
@@ -64,7 +64,7 @@
       "rankCheckManual": "Comprobación manual",
       "rankCheckRetry": "Reintento de comprobación",
       "rankCheckScheduled": "Comprobación programada",
-      "scope": "Ámbito",
+      "scope": "Alcance",
       "searchConsole": "Search Console",
       "searchConsoleImport": "Importación de Search Console",
       "started": "Iniciada",
@@ -79,23 +79,23 @@
       "reviewIssue": "Revisar problema",
       "reviewUsage": "Revisar presupuesto y uso",
       "usageUnconfirmed": "Uso pendiente de confirmación",
-      "connectProvider": "Conecta un proveedor compatible",
+      "connectProvider": "Conectar un proveedor compatible",
       "providerUnavailable": "Proveedor no disponible",
-      "workerUnavailable": "Proceso en segundo plano no disponible",
+      "workerUnavailable": "Worker no disponible",
       "marketPaused": "Mercado en pausa",
       "noActiveKeywords": "Sin palabras clave activas",
-      "reviewBlocker": "Revisa el motivo del bloqueo",
-      "targetProgress": "{completed, number} / {total, number} {total, plural, one {objetivo} other {objetivos}}",
-      "dayProgress": "{completed, number} / {total, number} {total, plural, one {día consolidado} other {días consolidados}}",
-      "aiTrackingRun": "Medición de visibilidad en IA",
+      "reviewBlocker": "Revisar el motivo del bloqueo",
+      "targetProgress": "{completed, number} / {total, plural, one {# objetivo} other {# objetivos}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# día consolidado} other {# días consolidados}}",
+      "aiTrackingRun": "Medición de Prompt Tracker",
       "sampleCount": "Muestras: {count, number}",
-      "sampleProgress": "{completed, number} / {total, number} muestras",
+      "sampleProgress": "{completed, number} / {total, plural, one {# muestra} other {# muestras}}",
       "costUnknown": "Coste sin confirmar",
       "knownCost": "Coste conocido {cost} + sin confirmar",
       "actualCost": "Coste {cost}",
-      "planRequired": "Blocked: plan required",
-      "verifyProvider": "Blocked: verify provider",
-      "blockReason": "Blocked: {reason}"
+      "planRequired": "Bloqueada: se necesita un plan",
+      "verifyProvider": "Bloqueada: verifica el proveedor",
+      "blockReason": "Bloqueada: {reason}"
     },
     "actions": {
       "actionsFor": "Acciones para {title}",
@@ -106,12 +106,12 @@
       "viewDetails": "Ver detalles"
     },
     "timeline": {
-      "all": "Todos",
+      "all": "Todas",
       "active": "En curso",
       "upcoming": "Pendientes de inicio",
       "history": "Historial",
       "sections": "Etapas de ejecución",
-      "activeHint": "Primero los iniciados antes",
+      "activeHint": "Primero las iniciadas antes",
       "upcomingHint": "Más próximas primero.",
       "historyHint": "Primero las finalizadas más recientemente",
       "noActiveKeywords": "No hay palabras clave activas",
@@ -125,13 +125,13 @@
       "newestFirst": "Más recientes primero",
       "waiting": "Pendientes de inicio",
       "waitingHint": "Ejecuciones en espera. Se muestran las fechas registradas.",
-      "due": "Fecha ya pasada",
-      "dueHint": "Trabajo pendiente cuya fecha de inicio o reintento ya pasó.",
+      "due": "Hora de inicio pasada",
+      "dueHint": "Tareas pendientes cuya hora de inicio o reintento registrada ya ha pasado.",
       "later": "Programadas para después",
-      "laterHint": "Esperando una fecha futura.",
+      "laterHint": "A la espera de una hora programada futura.",
       "pastFailuresHint": "Ejecuciones anteriores que terminaron con un problema. No son ejecuciones pendientes actuales.",
       "attention": "Requiere atención",
-      "pastScheduled": "Fecha prevista superada",
+      "pastScheduled": "Hora prevista superada",
       "pastScheduledDays": "Sin iniciar · {count, plural, one {# día desde la fecha prevista} other {# días desde la fecha prevista}}"
     },
     "aiStatuses": {
@@ -149,11 +149,11 @@
       },
       "partial": {
         "label": "Parcial",
-        "description": "Solo parte de la medición de IA se completó correctamente."
+        "description": "Solo parte de la medición de IA se ha completado correctamente."
       },
       "blocked": {
         "label": "Bloqueado",
-        "description": "La medición de IA no pudo continuar."
+        "description": "La medición de IA no ha podido continuar."
       },
       "failed": {
         "label": "Fallido",
@@ -161,26 +161,26 @@
       },
       "cancelled": {
         "label": "Cancelado",
-        "description": "La medición de IA se canceló."
+        "description": "La medición de IA se ha cancelado."
       },
       "skipped": {
         "label": "Omitido",
-        "description": "Se omitió la medición de IA. Revisa el motivo."
+        "description": "Se ha omitido la medición de IA. Revisa el motivo."
       },
       "cost_limit_exceeded": {
         "label": "Límite de coste superado",
-        "description": "Se omitió la medición de IA por superar el límite de coste."
+        "description": "Se ha omitido la medición de IA por superar el límite de coste."
       },
       "status_unavailable": {
         "label": "Estado no disponible",
-        "description": "No se pudo determinar el estado de la medición de IA."
+        "description": "No se ha podido determinar el estado de la medición de IA."
       }
     },
     "aiResults": {
-      "title": "Resultados de seguimiento de prompts",
+      "title": "Resultados de Prompt Tracker",
       "back": "Volver a ejecuciones",
       "next": "Más muestras",
-      "empty": "No se guardaron muestras para esta ejecución.",
+      "empty": "No se han guardado muestras para esta ejecución.",
       "answer": "Respuesta guardada",
       "citations": "Páginas citadas",
       "observed": "Fecha de observación",
@@ -188,7 +188,7 @@
       "measurement": "Medición",
       "measurements": {
         "answer_present": "Respuesta disponible",
-        "aio_not_present": "Sin resumen de IA",
+        "aio_not_present": "Sin AI Overview",
         "partial": "Resultado parcial",
         "unavailable": "No disponible",
         "failed": "Error",
@@ -205,8 +205,8 @@
       "quiet": "Sin cambios / nuevas",
       "unavailable": "Comprobación no disponible",
       "openRuns": "Abrir en la página de ejecuciones",
-      "thresholds": "Top {topN}; cambio de {positionMove}+ posiciones",
-      "version": "Versión del resumen {version}",
+      "thresholds": "Top {topN}; cambio de {positionMove} o más posiciones",
+      "version": "Versión {version} del resumen",
       "keyword": "Palabra clave",
       "market": "Mercado",
       "positions": "Anterior → actual",

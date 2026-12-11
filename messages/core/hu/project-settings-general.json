@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Megerősítés után",
+      "cancel": "Mégse",
+      "competitorHistory": "A régi versenytárs-eredmények a régi domainhez kötődnek; az újak az újhoz viszonyítanak.",
+      "confirmationFirst": "Az első domain megadásához hagyd üresen a megerősítést",
+      "confirmationFirstError": "A projekt első domainjének megadásához hagyd üresen a megerősítést.",
+      "confirmationMustMatch": "A megerősítésnek egyeznie kell ezzel: {domain}.",
+      "confirmationWithDomain": "Megerősítéshez írd be: {domain}",
+      "confirm": "Domaincsere megerősítése",
+      "confirming": "Megerősítés",
+      "description": "Módosítja, melyik domaint követi a projekt az új ellenőrzésekben.",
+      "error": "A domaint nem sikerült lecserélni.",
+      "futureChecks": "A korábbi ellenőrzések változatlanok maradnak. Az újak az új domaint és aldomainjeit figyelik.",
+      "newDomain": "Új domain",
+      "title": "Új projekt-domain megerősítése",
+      "recommendNewProjectTitle": "Még adat nélküli projektekhez ideális",
+      "recommendNewProjectBody": "Ha a projektnek már van előzménye, hozzon létre új projektet, hogy ne keveredjenek az adatok.",
+      "createNewProject": "Új projekt létrehozása",
+      "learnMoreDocs": "Hogyan hat a domainváltás az előzményekre"
+    },
+    "projectDetails": {
+      "changeDomain": "Domain cseréje",
+      "copyProjectId": "Projektazonosító másolása",
+      "description": "A projekt neve, domainje és azonosítója.",
+      "domain": "Domain",
+      "domainHelp": "Az ellenőrzés akkor tekinti a találatot a tiédnek, ha ez a domain szerepel benne. A cseréhez megerősítés kell.",
+      "name": "Projektnév",
+      "nameRequired": "Adj meg egy projektnevet.",
+      "nameTooLong": "A projektnév legfeljebb 120 karakter lehet.",
+      "projectId": "Projektazonosító",
+      "saveError": "A projektadatokat nem sikerült menteni.",
+      "title": "Projektadatok"
+    },
+    "validation": {
+      "confirmationTooLong": "A megerősítés legfeljebb 253 karakter lehet.",
+      "domainTooLong": "A domain legfeljebb 253 karakter lehet.",
+      "invalidDomain": "Adj meg egy domaint, például example.com."
+    },
+    "domainVerification": {
+      "title": "Domain-hitelesítés",
+      "description": "Igazold a tulajdonjogot, hogy feloldd a domainhez kötött funkciókat.",
+      "verifiedDns": "DNS alapján igazolva",
+      "verifiedSearch": "Search Console alapján igazolva",
+      "unverified": "Nincs igazolva",
+      "recordHost": "TXT-rekord hosztja",
+      "recordValue": "TXT-rekord értéke",
+      "copy": "Érték másolása",
+      "startDns": "DNS TXT használata",
+      "startSearch": "Search Console használata",
+      "check": "Ellenőrzés most",
+      "error": "A domain-hitelesítést nem sikerült frissíteni. Próbáld újra.",
+      "copied": "Másolva.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Vegye fel a fenti TXT rekordot a Cloudflare DNS-ben Csak DNS proxy állapottal (TTL Auto), majd kattintson az Ellenőrzés most gombra.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Csatlakoztasson egy igazolt Google Search Console-tulajdont ehhez a domainhez, majd kattintson az Ellenőrzés most gombra.",
+      "searchConsoleConnect": "Google Search Console csatlakoztatása",
+      "notFound": "A tulajdonjog igazolása még nem található. Adja hozzá a rekordot vagy csatlakoztassa a Search Console-t, majd próbálja újra.",
+      "recordFullHost": "Teljes gazdanév"
+    }
+  }
+}

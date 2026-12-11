@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Moduli sperimentali",
+    "description": "Attiva un modulo sperimentale per questo progetto. I moduli disattivati non sono disponibili nella navigazione.",
+    "module": {
+      "competitors": "Competitor"
+    },
+    "saveError": "Non è stato possibile salvare i moduli sperimentali."
+  }
+}

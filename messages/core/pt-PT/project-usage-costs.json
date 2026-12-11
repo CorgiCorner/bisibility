@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plano, orçamentos dos fornecedores e o que o SEO te custa no total.",
+    "lifetimeHint": "O custo vitalício é repartido por 36 meses. Os meses parciais são proporcionais.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Custo de SEO este mês",
+      "seoHint": "Parte deste projeto",
+      "provider": "Operações de fornecedor",
+      "providerHint": "Verificações de rankings, pesquisa e execuções de IA",
+      "subscriptions": "Subscrições",
+      "subscriptionsHint": "Ferramentas recorrentes",
+      "custom": "Itens personalizados",
+      "customHint": "Itens pontuais",
+      "empty": "Nada registado para este mês."
+    },
+    "card": {
+      "title": "Subscrições",
+      "description": "Montantes que pagas, não o preço do fornecedor.",
+      "add": "Adicionar um custo",
+      "emptyTitle": "Acompanha o que o SEO te custa",
+      "emptyDescription": "Adiciona as ferramentas que pagas, para os relatórios mostrarem o custo ao lado dos resultados. A utilização dos fornecedores ligados é registada automaticamente.",
+      "menu": "Ações para {name}",
+      "edit": "Editar",
+      "end": "Terminar",
+      "delete": "Eliminar",
+      "deleteTitle": "Eliminar este custo?",
+      "deleteBody": "Isto remove {name} dos teus custos de SEO.",
+      "cancel": "Cancelar",
+      "columns": {
+        "item": "Item",
+        "type": "Tipo",
+        "plan": "Plano",
+        "perMonth": "Custo mensal",
+        "actions": "Ações",
+        "project": "Parte deste projeto"
+      },
+      "deleteShared": "Este item também é usado por {count, plural, one {# outro projeto} many {# outros projetos} other {# outros projetos}}. Eliminá-lo remove-o de todos os projetos."
+    },
+    "kinds": {
+      "seo_tool": "Ferramenta de SEO",
+      "ai": "IA",
+      "analytics": "Analítica",
+      "custom": "Personalizado"
+    },
+    "billing": {
+      "monthly": "Mensal",
+      "yearly": "Anual",
+      "lifetime": "Vitalício",
+      "one_off": "Pontual"
+    },
+    "notes": {
+      "trialUntil": "avaliação até {date}",
+      "discountUntil": "-{percent, number}% até {date}"
+    },
+    "drawer": {
+      "addTitle": "Adicionar custo",
+      "editTitle": "Editar custo",
+      "tool": "Ferramenta",
+      "name": "Ferramenta personalizada",
+      "suggest": "Não está na lista? Sugere-a",
+      "plan": "Plano",
+      "planHint": "Escreve o nome de um plano ou escolhe um típico.",
+      "billing": "Faturação",
+      "amount": "Montante",
+      "currency": "Moeda",
+      "priceChanges": "Avaliação e descontos",
+      "trialUntil": "Avaliação gratuita até",
+      "discount": "Desconto",
+      "percent": "Percentagem",
+      "money": "Montante",
+      "forMonths": "Durante meses",
+      "untilDate": "Até uma data",
+      "months": "Meses",
+      "none": "Nenhum",
+      "partial": "Só parte deste custo pertence a este projeto",
+      "partialHint": "Só a parte selecionada conta para este projeto.",
+      "lands": "{amount} por mês conta para este projeto",
+      "landsOnce": "{amount} conta para este projeto",
+      "started": "Início",
+      "footnote": "Montante que pagas, não o preço do fornecedor",
+      "cancel": "Cancelar",
+      "submit": "Adicionar custo",
+      "save": "Guardar",
+      "then": "depois",
+      "until": "até",
+      "aMonth": "por mês",
+      "saveError": "Não foi possível guardar este custo.",
+      "errors": {
+        "amount": "Introduz um montante.",
+        "name": "Introduz um nome.",
+        "projects": "Inclui este projeto.",
+        "percent": "Introduz uma percentagem de 0 a 100, com até duas casas decimais.",
+        "trial": "A avaliação tem de terminar na data de início ou depois.",
+        "discount": "Introduz um desconto e quando termina.",
+        "date": "Usa uma data real.",
+        "customType": "Introduz até 80 caracteres."
+      },
+      "nameHint": "O teu nome para esta ferramenta, mostrado na lista de subscrições.",
+      "description": "Acompanha as despesas do projeto para uma visão dos custos mais clara.",
+      "customType": "Tipo personalizado",
+      "customTypeHint": "Por exemplo, alojamento, CRM ou design."
+    }
+  }
+}

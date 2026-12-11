@@ -11,6 +11,7 @@ import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import { lockResourceOwners, lockResourceProject } from "@/lib/capacity/resource-lock";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId, parsePublicId } from "@/lib/db/public-id";
+import { assertEditableDemoAccountMutable } from "@/lib/demo/identity";
 import { assertSiteAuditTransferCapacity } from "@/lib/site-audit/budget-extension";
 import {
   changeTeamMemberRole,
@@ -104,6 +105,7 @@ export async function inviteMember(input: unknown) {
 export async function acceptInvite(input: unknown) {
   const data = parseActionInput(acceptInviteSchema, input);
   const session = await requireSession();
+  await assertEditableDemoAccountMutable(session.user.id);
   const [invite, user] = await Promise.all([
     prisma.invite.findUnique({
       include: { project: { select: { publicId: true } } },

@@ -31,7 +31,7 @@
       "needs_data_source": "Needs a data source first",
       "needs_keywords": "Needs keywords first",
       "needs_first_check": "Needs first check results",
-      "running": "Running - {completed, number} of {total, number} checked",
+      "running": "Running - {completed, number} of {total, plural, one {#} other {#}} checked",
       "scheduledToday": "Scheduled - runs today at {time} ({timezone})",
       "scheduledTomorrow": "Scheduled - runs tomorrow at {time} ({timezone})",
       "scheduledInDays": "Scheduled - runs in {days, number} {days, plural, one {day} other {days}} at {time} ({timezone})"
@@ -51,7 +51,8 @@
       },
       "first_check": {
         "active": "Run the first check to collect positions for the tracked keywords. Check settings live in the project's tracking settings.",
-        "done": "Your first completed check saved positions and ranking URLs for its targets. New keywords stay manual until assigned to a schedule in Runs → Schedules."
+        "done": "Your first completed check saved positions and ranking URLs for its targets. New keywords stay manual until assigned to a schedule in Runs → Schedules.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
       }
     },
     "competitors": {
@@ -92,7 +93,7 @@
         "suggestedDescription": "Appear on at least two different non-branded keywords.",
         "otherTitle": "Other domains in results",
         "otherDescription": "These results alone do not establish competition. Add a domain only if it competes with your site.",
-        "evidence": "seen on {seenOn, number} of {of, number} keywords / best #{bestPosition, number}",
+        "evidence": "seen on {seenOn, number} of {of, plural, one {# keyword} other {# keywords}} / best #{bestPosition, number}",
         "platform": "{coverage} - Platform or directory",
         "limited": "{coverage} - Limited evidence",
         "remove": "Remove"

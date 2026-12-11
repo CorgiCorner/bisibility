@@ -3,7 +3,7 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import type { DateFormat } from "@/lib/dates/format";
 import { prisma } from "@/lib/db/prisma";
 import { parsePublicId } from "@/lib/db/public-id";
-import { notificationFeedWhere } from "@/lib/notifications/scope";
+import { ALL_PROJECTS_NOTIFICATION_SCOPE, notificationFeedWhere } from "@/lib/notifications/scope";
 import { getNotificationBellData } from "@/lib/queries/notifications";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -59,12 +59,14 @@ export async function markNotificationRead(input: unknown) {
 export async function markAllNotificationsRead(projectId: string, input?: unknown) {
   parseActionInput(markAllNotificationsReadSchema, input ?? {});
   const actor = await getActionActor();
-  const project = await requireProjectScope(actor, "read", projectIdSchema.parse(projectId), {
-    type: "project",
-  });
+  const parsedProjectId = projectIdSchema.parse(projectId);
+  const scopeId =
+    parsedProjectId === ALL_PROJECTS_NOTIFICATION_SCOPE
+      ? ALL_PROJECTS_NOTIFICATION_SCOPE
+      : (await requireProjectScope(actor, "read", parsedProjectId, { type: "project" })).id;
   const result = await prisma.notification.updateMany({
     data: { readAt: new Date() },
-    where: notificationFeedWhere(actor.id, project.id, "unread"),
+    where: notificationFeedWhere(actor.id, scopeId, "unread"),
   });
 
   if (result.count > 0) recordAppAction(actor);

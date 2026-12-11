@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Ключови думи",
+      "pages": "Страници",
+      "rule": "Правило",
+      "tag": "Таг",
+      "actions": "Действия",
+      "usedIn": "Използван в"
+    },
+    "delete": {
+      "cancel": "Отказ",
+      "confirm": "Премахнете тага",
+      "error": "Неуспешно премахване на тага.",
+      "title": "Премахване на {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} ключови думи и {segmentCount, plural, one {# сегмент} other {# сегмента}} го използват.",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 ключова дума и # сегмент го използват.} other {1 ключова дума и # сегмента го използват.}}",
+      "usageKeywordOnly": "{count, plural, one {# ключова дума го използва.} other {# ключови думи го използват.}}",
+      "usageSegmentOnly": "{count, plural, one {# сегмент го използва.} other {# сегмента го използват.}}"
+    },
+    "empty": "Още няма тагове.",
+    "lead": "Един общ набор от тагове за целия проект, използван за страници и ключови думи.",
+    "menu": "Още действия за {name}",
+    "menuDelete": "Изтрийте",
+    "menuEdit": "Редактирайте правилото",
+    "menuMerge": "Слейте с...",
+    "menuRename": "Преименувайте",
+    "merge": {
+      "alerts": "{count, plural, one {# сигнал} other {# сигнала}}",
+      "cancel": "Отказ",
+      "choose": "Таг",
+      "confirm": "Слейте",
+      "error": "Неуспешно сливане на тага.",
+      "keywordSegments": "{count, plural, one {# сегмент на ключови думи} other {# сегмента на ключови думи}}",
+      "keywords": "{count, plural, one {# ключова дума} other {# ключови думи}}",
+      "none": "Нищо друго не използва този таг. Той ще бъде изтрит.",
+      "pages": "{count, plural, one {# страница} other {# страници}}",
+      "rule": "Правилото за страници се премества, защото {target} няма такова.",
+      "savedViews": "{count, plural, one {# запазен изглед} other {# запазени изгледа}}",
+      "summary": "{counts} се преместват към {target}.",
+      "title": "Слейте {name} с"
+    },
+    "new": "Нов таг",
+    "rename": {
+      "cancel": "Отказ",
+      "confirm": "Преименувайте",
+      "error": "Тагът не можа да бъде преименуван.",
+      "exists": "{name} вече съществува. Вместо това слейте с него.",
+      "label": "Ново име",
+      "required": "Въведете име на тага.",
+      "title": "Преименувайте {name}",
+      "tooLong": "Имената на тагове могат да бъдат най-много 48 знака."
+    },
+    "rule": {
+      "hand": "ръчно",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL адрес} other {# URL адреса}}"
+    },
+    "ruleLead": "Правилото запазва тага на страниците, които отговарят на условията му, включително на добавените по-късно.",
+    "tableLabel": "Тагове на проекта",
+    "usage": {
+      "alert": "{count, plural, one {# сигнал} other {# сигнала}}",
+      "keywordSegment": "{count, plural, one {# сегмент на ключови думи} other {# сегмента на ключови думи}}",
+      "none": "все още не се използва",
+      "savedView": "{count, plural, one {# запазен изглед} other {# запазени изгледа}}",
+      "tooltipAlerts": "Сигнали: {names}",
+      "tooltipKeywordSegments": "Сегменти на ключови думи: {names}",
+      "tooltipSavedViews": "Запазени изгледи: {names}"
+    },
+    "where": {
+      "body": "Филтърът за страници, „По таг“ и „Сравнение“. Филтър в Rank Tracker и запазените изгледи. Цел на правило за сигнал. Филтърът „Всички тагове“ в таблото.",
+      "title": "Къде работят таговете"
+    }
+  }
+}

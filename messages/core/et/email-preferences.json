@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "E-posti eelistused"
+    },
+    "page": {
+      "back": "Tagasi bisibilitysse",
+      "docsLink": "Ikka hätta jäänud? Loe dokumentatsiooni",
+      "invalidDescription": "Linki ei õnnestunud kinnitada. Vasta sellele e-kirjale ja me uuendame eelistuse sinu eest.",
+      "invalidTitle": "See loobumislink ei kehti",
+      "kicker": "E-posti eelistused",
+      "successDescription": "Me ei saada sulle enam tervituse järelkirju ega muid turunduskirju. Konto- ja teenuseteateid see ei mõjuta.",
+      "successTitle": "Oled kirjadest loobunud",
+      "validDescription": "Sa ei saa enam asutaja järelkirju ega muid turunduskirju. Konto- ja teenuseteated jõuavad endiselt kohale.",
+      "validTitle": "Kas peatada asutaja järelkirjad?",
+      "notificationTitle": "Kas peatada need projekti e-kirjad?",
+      "notificationDescription": "Sa ei saa enam selle projekti kohta seda tüüpi e-kirju. Muud e-posti eelistused jäävad samaks.",
+      "notificationSuccess": "Sa ei saa enam selle projekti kohta seda tüüpi e-kirju."
+    },
+    "button": {
+      "error": "Sinu eelistust ei õnnestunud uuendada. Proovi uuesti.",
+      "idle": "Loobu kirjadest",
+      "pending": "Uuendamine..."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Prijať pozvánku",
+    "alreadyUsed": "Táto pozvánka už bola použitá",
+    "alreadyUsedBody": "Pozvánka už bola prijatá alebo nahradená novšou.",
+    "expires": "Platnosť do",
+    "expired": "Platnosť tejto pozvánky vypršala",
+    "expiredBody": "Požiadaj správcu projektu o novú pozvánku.",
+    "goToSignIn": "Prejsť na prihlásenie",
+    "invalid": "Pozvánka sa nenašla",
+    "invalidBody": "Skontroluj odkaz alebo požiadaj odosielateľa, aby pozvánku poslal znova.",
+    "invitedEmail": "Pozvaný e-mail",
+    "join": "Pripojiť sa k projektu {project}",
+    "metadataDescription": "Prijmi pozvánku do projektu v bisibility.",
+    "mismatchedAccount": "Máš prihlásený účet {current}. Ak chceš prijať túto pozvánku, prihlás sa ako {invited}.",
+    "oneTimeCodeSent": "Jednorazový kód sme poslali na adresu <address>{email}</address>.",
+    "role": "Rola",
+    "roles": {
+      "admin": "Správca",
+      "member": "Editor",
+      "viewer": "Čitateľ"
+    },
+    "sendSignInCode": "Poslať prihlasovací kód",
+    "signInCode": "Prihlasovací kód",
+    "signOut": "Odhlásiť sa",
+    "teamInvite": "Pozvánka do tímu",
+    "validEmail": "Zadaj platnú e-mailovú adresu.",
+    "verifyAndReturn": "Overiť a vrátiť sa k pozvánke",
+    "verifyCode": "Zadaj 6-miestny kód.",
+    "verifyFailed": "Niečo sa pokazilo. Skús to znova.",
+    "capacityReached": "Tento účet už nemôže pridať ďalšieho člena tímu. Požiadaj vlastníka projektu, aby skontroloval plán."
+  }
+}

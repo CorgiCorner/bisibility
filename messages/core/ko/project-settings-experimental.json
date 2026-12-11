@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "실험 모듈",
+    "description": "이 프로젝트에서 사용할 실험 모듈을 켜세요. 꺼진 모듈은 내비게이션에 표시되지 않아요.",
+    "module": {
+      "competitors": "경쟁사"
+    },
+    "saveError": "실험 모듈을 저장하지 못했어요."
+  }
+}

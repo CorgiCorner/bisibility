@@ -1,6 +1,7 @@
 "use client";
 
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
+import { useFirstCheckOffer } from "@/components/onboarding/first-check-offer-context";
 import { buildOnboardingStepHref } from "@/components/onboarding/onboarding-fixtures";
 import { feedbackClass, onboardingFormId } from "@/components/onboarding/onboarding-form-utils";
 import { locationSelectionInputForKey } from "@/components/onboarding/onboarding-locations";
@@ -14,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { FreeCheckRowCounter } from "./FreeCheckRowCounter";
 import { KeywordImportSummary } from "./KeywordImportSummary";
 import { KeywordRankedImport } from "./KeywordRankedImport";
 import { KeywordTopQueryImport } from "./KeywordTopQueryImport";
@@ -60,6 +62,7 @@ export function StepAddKeywords({
 }: Readonly<StepAddKeywordsProps>) {
   const reviewed = useReviewedDefaults(previewProjectDefaultsAction, updateProjectDefaultsAction);
   const t = useTranslations("onboarding.keywords");
+  const freeOffer = useFirstCheckOffer();
   const sharedErrors = useSharedErrorMessages();
   const router = useRouter();
   const topImportMessages = topQueryImportMessages(t);
@@ -101,6 +104,7 @@ export function StepAddKeywords({
   const serpDepth = watch("serpDepth");
   const preview = keywordDraftPreview(keywords);
   const keywordCount = preview.uniqueKeywords.length;
+  const targetRows = keywordCount * Math.max(1, locations.length) * Math.max(1, devices.length);
   const longWarning =
     preview.longLines > 0
       ? t("tooLong", { count: preview.longLines, maximum: KEYWORD_TEXT_MAX })
@@ -229,6 +233,9 @@ export function StepAddKeywords({
             keywords: preview.uniqueKeywords.length,
           })}
         </p>
+        {freeOffer.active ? (
+          <FreeCheckRowCounter limit={freeOffer.maxKeywords} targetRows={targetRows} />
+        ) : null}
         {longWarning ? (
           <p className={`m-0 mt-2 ${feedbackClass} text-red-text`}>{longWarning}</p>
         ) : null}
@@ -237,6 +244,7 @@ export function StepAddKeywords({
         ) : null}
         <TrackingDefaultsFields
           createMarketAction={createMarketAction}
+          defaultCollapsed={freeOffer.active}
           devices={devices}
           errors={{
             devices: errors.devices?.message,
@@ -254,15 +262,17 @@ export function StepAddKeywords({
           projectId={projectId}
           serpDepth={serpDepth}
         />
-        <KeywordImportSummary
-          calculatorPath={calculatorPath}
-          cronExpression={costContext.cronExpression}
-          devices={devices}
-          frequency={frequency}
-          keywordCount={keywordCount}
-          locationCount={locations.length}
-          serpDepth={serpDepth}
-        />
+        {freeOffer.active ? null : (
+          <KeywordImportSummary
+            calculatorPath={calculatorPath}
+            cronExpression={costContext.cronExpression}
+            devices={devices}
+            frequency={frequency}
+            keywordCount={keywordCount}
+            locationCount={locations.length}
+            serpDepth={serpDepth}
+          />
+        )}
       </fieldset>
       <ReviewedDefaultsPanel
         quote={reviewed.quote}

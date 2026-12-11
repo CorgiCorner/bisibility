@@ -11,6 +11,7 @@ import type { LocalDashboardContext, LocalReport } from "@/lib/dashboard-local/m
 import type { DashboardSurfacePreference } from "@/lib/project-surface-preferences/dashboard-model";
 import type { CheckHealth } from "@/lib/queries/check-health";
 import { overviewComparisonDays } from "@/lib/queries/overview-filters";
+import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
 import { getTranslations } from "next-intl/server";
 import { type ReactNode, Suspense } from "react";
 import { ByMarketRollup } from "./ByMarketRollup";
@@ -27,6 +28,7 @@ import { OverviewSetupNotice } from "./OverviewSetupNotice";
 import { OverviewToolbar } from "./OverviewToolbar";
 import { PositionDistributionCard } from "./PositionDistributionCard";
 import { PositionTrendCard } from "./PositionTrendCard";
+import { ProjectDashboardPulse } from "./ProjectDashboardPulse";
 import { SeoCostCard } from "./SeoCostCard";
 import type { OverviewView } from "./types";
 
@@ -37,7 +39,10 @@ export async function OverviewPersonalDashboard({
   canCreateKeyword,
   canManageProviders = true,
   canRunChecks = true,
+  freeCheckBanner,
+  isCloud = false,
   personal,
+  projectSnapshot = null,
   loadedProjections,
   localReport,
   failedProjections = [],
@@ -49,6 +54,9 @@ export async function OverviewPersonalDashboard({
   canCreateKeyword: boolean;
   canManageProviders?: boolean;
   canRunChecks?: boolean;
+  freeCheckBanner?: ReactNode;
+  isCloud?: boolean;
+  projectSnapshot?: ProjectOverviewItem | null;
   personal: {
     access: DashboardAccess;
     layout: DashboardLayout;
@@ -73,9 +81,11 @@ export async function OverviewPersonalDashboard({
     ...(personal.layout.widgets.some((widget) => widget.id === "domain_rating" && widget.visible)
       ? {
           domain_rating: ready(
-            <Suspense fallback={null}>
-              <DomainRatingSection projectRef={projectRef} />
-            </Suspense>,
+            <div className="min-w-0 scroll-mt-24" id="domain-rating">
+              <Suspense fallback={null}>
+                <DomainRatingSection projectRef={projectRef} />
+              </Suspense>
+            </div>,
           ),
         }
       : {}),
@@ -108,8 +118,10 @@ export async function OverviewPersonalDashboard({
       <OverviewKpiGrid
         kpis={overview.kpis}
         projectRef={projectRef}
-        visibilityCoverage={overview.visibilityCoverage}
         qualityReport={overview.qualityReport}
+        reportHistory={overview.reportHistory}
+        trend={overview.trend}
+        visibilityCoverage={overview.visibilityCoverage}
       />,
     ),
     organic_conversions: loaded(
@@ -181,6 +193,9 @@ export async function OverviewPersonalDashboard({
   };
   return (
     <div className="flex min-w-0 flex-col gap-4">
+      {projectSnapshot ? (
+        <ProjectDashboardPulse isCloud={isCloud} project={projectSnapshot} />
+      ) : null}
       <PersonalDashboardSurface
         key={personal.scopeKey}
         access={personal.access}
@@ -206,27 +221,33 @@ export async function OverviewPersonalDashboard({
             <p className="text-sm text-fg-muted">{t("readOnly")}</p>
           ) : null,
           health:
-            checkHealth &&
-            (overview.state !== "populated" ||
-              checkHealth.failed24h.count > 0 ||
-              checkHealth.connectionNotice) ? (
+            freeCheckBanner ||
+            (checkHealth &&
+              (overview.state !== "populated" ||
+                checkHealth.failed24h.count > 0 ||
+                checkHealth.connectionNotice)) ? (
               <>
-                <OverviewSetupNotice
-                  overview={overview}
-                  checkHealth={checkHealth}
-                  canCreateKeyword={canCreateKeyword}
-                  canManageProviders={canManageProviders}
-                  canRunChecks={canRunChecks}
-                />
+                {freeCheckBanner}
+                {freeCheckBanner && overview.serpProviderState === "missing" ? null : (
+                  <OverviewSetupNotice
+                    overview={overview}
+                    checkHealth={checkHealth}
+                    canCreateKeyword={canCreateKeyword}
+                    canManageProviders={canManageProviders}
+                    canRunChecks={canRunChecks}
+                  />
+                )}
                 {checkHealth &&
                 (checkHealth.failed24h.count > 0 || checkHealth.connectionNotice) ? (
                   <OverviewHealthBanners checkHealth={checkHealth} projectRef={projectRef} />
                 ) : null}
               </>
             ) : null,
-          budget: checkHealth?.budget.exhausted ? (
-            <p className="text-sm text-fg-muted">{t("budgetBlocked")}</p>
-          ) : null,
+          budget:
+            checkHealth?.budget.exhausted &&
+            !(freeCheckBanner && overview.serpProviderState === "missing") ? (
+              <p className="text-sm text-fg-muted">{t("budgetBlocked")}</p>
+            ) : null,
           coverage: (
             <OverviewCoverageSummary
               emptyProject={overview.isEmpty}

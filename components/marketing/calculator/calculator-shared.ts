@@ -19,7 +19,7 @@ import {
   type CalculatorInputs,
 } from "@/lib/cost-estimate/calculator-defaults";
 import type { ProviderRate } from "@/lib/cost-estimate/estimate";
-import { centsToDollars } from "@/lib/format/currency";
+import { formatUsdCents } from "@/lib/format/money";
 import { createElement, Fragment } from "react";
 
 // Deltas on top of the shared secondary/sm button: a muted resting label and an accent
@@ -57,15 +57,15 @@ export function selectedPlanKey(planKey: string) {
   return planKey === "" || planKey === AUTO_PLAN_KEY ? undefined : planKey;
 }
 
-export function formatCentsAsDollars(cents: number, fractionDigits = 2, locale = "en-US"): string {
-  const digits = Math.min(Math.max(Math.floor(fractionDigits), 0), 6);
-
-  return new Intl.NumberFormat(locale, {
+export function formatCentsAsDollars(cents: number, fractionDigits = 2, _locale = "en-US"): string {
+  const digits = Math.min(Math.max(Math.floor(fractionDigits), 2), 6);
+  if (digits === 2) return formatUsdCents(cents);
+  return new Intl.NumberFormat("en-US", {
     currency: "USD",
     maximumFractionDigits: digits,
     minimumFractionDigits: digits,
     style: "currency",
-  }).format(centsToDollars(cents));
+  }).format(cents / 100);
 }
 
 export function formatChecks(value: number, locale = "en-US"): string {

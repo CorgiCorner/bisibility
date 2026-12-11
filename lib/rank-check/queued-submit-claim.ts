@@ -34,7 +34,10 @@ export async function claimQueuedSubmission(batchId: string) {
       }
     }
     // Access applies only to a new claim. Retrieval remains possible after a later denial.
-    await assertOperationAccess(batch.projectId);
+    await assertOperationAccess(batch.projectId, {
+      runId: batch.runId,
+      queuedBatchId: batch.id,
+    });
     const claimed = await tx.queuedRankCheckBatch.updateMany({
       data: { state: "submitting" },
       where: { id: batchId, state: "prepared" },

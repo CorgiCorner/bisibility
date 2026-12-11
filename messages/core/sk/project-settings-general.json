@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Po potvrdení",
+      "cancel": "Zrušiť",
+      "competitorHistory": "Staršie výsledky konkurencie patria k starej doméne; nové už porovnávajú s novou.",
+      "confirmationFirst": "Nechaj potvrdenie prázdne a nastaví sa prvá doména",
+      "confirmationFirstError": "Nechaj potvrdenie prázdne, aby sa dala nastaviť prvá doména tohto projektu.",
+      "confirmationMustMatch": "Potvrdenie sa musí zhodovať s {domain}.",
+      "confirmationWithDomain": "Na potvrdenie napíš {domain}",
+      "confirm": "Potvrdiť zmenu domény",
+      "confirming": "Potvrdzuje sa",
+      "description": "Mení doménu, ktorú tento projekt sleduje v nových kontrolách.",
+      "error": "Doménu sa nepodarilo zmeniť.",
+      "futureChecks": "Predchádzajúce kontroly ostávajú bezo zmeny. Nové sledujú novú doménu a jej subdomény.",
+      "newDomain": "Nová doména",
+      "title": "Potvrď novú doménu projektu",
+      "recommendNewProjectTitle": "Najlepšie pre projekty bez údajov",
+      "recommendNewProjectBody": "Ak projekt už má históriu, vytvorte nový projekt, aby sa nemiešali údaje zo starej a novej domény.",
+      "createNewProject": "Vytvoriť nový projekt",
+      "learnMoreDocs": "Ako zmena domény ovplyvňuje históriu"
+    },
+    "projectDetails": {
+      "changeDomain": "Zmeniť doménu",
+      "copyProjectId": "Kopírovať ID projektu",
+      "description": "Názov, doména a ID tohto projektu.",
+      "domain": "Doména",
+      "domainHelp": "Kontrola považuje výsledok za tvoj, keď sa v ňom táto doména objaví. Zmena vyžaduje potvrdenie.",
+      "name": "Názov projektu",
+      "nameRequired": "Zadaj názov projektu.",
+      "nameTooLong": "Názov projektu môže mať najviac 120 znakov.",
+      "projectId": "ID projektu",
+      "saveError": "Detaily projektu sa nepodarilo uložiť.",
+      "title": "Detaily projektu"
+    },
+    "validation": {
+      "confirmationTooLong": "Potvrdenie môže mať najviac 253 znakov.",
+      "domainTooLong": "Doména môže mať najviac 253 znakov.",
+      "invalidDomain": "Zadaj doménu, napríklad example.com."
+    },
+    "domainVerification": {
+      "title": "Overenie domény",
+      "description": "Over vlastníctvo a odomkneš funkcie pre svoju doménu.",
+      "verifiedDns": "Overené cez DNS",
+      "verifiedSearch": "Overené cez Search Console",
+      "unverified": "Neoverené",
+      "recordHost": "Host TXT záznamu",
+      "recordValue": "Hodnota TXT záznamu",
+      "copy": "Kopírovať hodnotu",
+      "startDns": "Použiť DNS TXT",
+      "startSearch": "Použiť Search Console",
+      "check": "Skontrolovať teraz",
+      "error": "Overenie domény sa nepodarilo aktualizovať. Skús to znova.",
+      "copied": "Skopírované.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Pridajte vyššie uvedený záznam TXT v Cloudflare DNS so stavom Proxy nastaveným na Len DNS (TTL Auto) a kliknite na Skontrolovať teraz.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Pripojte overenú službu Google Search Console pre túto doménu a potom kliknite na Skontrolovať teraz.",
+      "searchConsoleConnect": "Pripojiť Google Search Console",
+      "notFound": "Potvrdenie vlastníctva sa zatiaľ nenašlo. Pridajte záznam alebo pripojte Search Console a skúste to znova.",
+      "recordFullHost": "Celý hostiteľ"
+    }
+  }
+}

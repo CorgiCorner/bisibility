@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI-ágensek",
+      "description": "Válaszd ki az eszközt, másolj ki egy parancsot, illeszd be a terminálba. Ennyi az egész beállítás.",
+      "copyCommand": "{agent} parancs másolása",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Ezután futtasd a /mcp parancsot a Claude Code-ban a bejelentkezéshez."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "A Codex ugyanazon az OAuth-folyamaton keresztül jelentkezik be."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "szerkesztő",
+        "note": "Settings, MCP, majd illeszd be az mcp.json fájlba."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Alkalmazás",
+        "note": "Nyisd meg a ChatGPT Plugins funkciót, válaszd a + jelet, majd az Add custom MCP server lehetőséget. Használd az MCP URL-t és az OAuth-hitelesítést.",
+        "caveat": "A hozzáférés a munkaterületed szabályzatától függ. Ez a bisibility-kapcsolat csak olvasási jogot kér."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asszisztens",
+        "note": "Illeszd be ezt egy Grok Bot csevegésbe, hagyd jóvá az egyéni MCP-szerver hozzáadását, majd jelentkezz be a csatlakozási kártyáról. Előfordulhat, hogy a bisibility jóváhagyási képernyő Cursorként nevezi meg a klienst, és azt írja, hogy automatikusan regisztrálták; ez a Grok Botnál így van jól.",
+        "caveat": "A fizetős műveletek, mint a pozícióellenőrzés és a backlink-elemzés, írási eszközök, és a projekt fizetési forrását terhelik. Kérd meg a botot, hogy a futtatás előtt erősítse meg a költséget."
+      },
+      "claude-desktop": {
+        "label": "Claude (webes és asztali)",
+        "hint": "csatlakozó",
+        "note": "Customize, Connectors, Add custom connector, illeszd be az URL-t, majd hagyd jóvá a bejelentkezést.",
+        "caveat": "A Claude minden eszközt elérhetővé tesz. Első alkalommal minden írási eszköz előtt rákérdez; az Allow always beállítást csak olyan eszközöknél használd, amelyek felügyelet nélküli futtatásában megbízol. A Research rákérdezés nélkül futtat eszközöket, ezért kapcsold ki ott az írási eszközöket."
+      },
+      "other": {
+        "label": "Bármilyen MCP-kliens",
+        "hint": "kézi",
+        "note": "Streamable HTTP OAuth-bejelentkezéssel. Nincs kulcs az URL-ben."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP-végpont",
+      "description": "Olyan eszközt használsz, amely nincs a listán? Illeszd be ezt a címet, és jelentkezz be a bisibility fiókoddal.",
+      "copy": "MCP URL másolása",
+      "selfHosted": "saját üzemeltetés? használd inkább a saját címedet: '<your-instance>'/api/mcp",
+      "toolScope": "A(z) {total} eszközből {readOnly} csak olvashatóként van megjelölve. A kliensek és a jóváhagyott hatókörök korlátozhatják az elérhető eszközöket. A fizetős műveletek, mint a pozícióellenőrzés és a backlink-elemzés, írási eszközök. A tárolt jelentések és a költségbecslések csak olvashatók."
+    },
+    "apiKey": {
+      "heading": "API-kulcs",
+      "scope": "hatókör: {scope}",
+      "scopeRead": "Csak olvasás",
+      "scopeWrite": "Olvasás és írás",
+      "scopeAdmin": "Teljes hozzáférés",
+      "description": "Akkor használd, ha valaminek nélküled kell futnia, például egy éjszakai szkriptnek.{created, select, none {} other { {created}.}}",
+      "created": "Létrehozva: {date}",
+      "manage": "Kezelés a Beállítások → Fejlesztők menüpontban",
+      "none": "Még nincs API-kulcs. A projekt adminisztrátorai a Beállítások → Fejlesztők alatt hozhatnak létre egyet.",
+      "copyCurl": "curl példa másolása"
+    },
+    "skills": {
+      "heading": "Skillek",
+      "planned": "tervezett",
+      "description": "Telepíti az összes Bisibility skillt a Claude Code, a Codex, a Cursor és egyéb Agent Skills kliensekhez.",
+      "footer": "Másold ki egy adott skill parancsát, vagy töltsd le az archívumot, ahol elérhető.",
+      "copyCommand": "Telepítési parancs másolása",
+      "copySkill": "{skill} telepítési parancs másolása",
+      "archiveDownload": "Archívum letöltése",
+      "keyword-import": "Csoportos hozzáadás, duplikátumok kiszűrése",
+      "provider-setup": "Kapcsolódás, kulcsok ellenőrzése",
+      "weekly-report": "Összefoglaló a pozícióváltozásokról",
+      "keyword-clustering": "Csoportosítás szándék szerint",
+      "seo-audit": "Priorizált SEO-javítások",
+      "availableCount": "{count, plural, one {# elérhető} other {# elérhető}}",
+      "domain-onboarding": "Első domain beállítása",
+      "bisibility": "Megfelelő skill keresése",
+      "ai-visibility-audit": "Márkaláthatóság ellenőrzése",
+      "keyword-opportunity-research": "Kulcsszólehetőségek felkutatása",
+      "rank-tracking-report": "Pozícióváltozások áttekintése",
+      "alert-triage": "Pozícióriasztások kivizsgálása",
+      "backlink-profile-analysis": "Backlink-minőség felmérése",
+      "team-api-governance": "A csapat API-hozzáférésének kezelése",
+      "self-host-health": "Példány állapotának ellenőrzése",
+      "competitor-analysis": "Versenytársak teljesítményének összehasonlítása",
+      "competitive-landscape": "A versenytársak feltérképezése",
+      "ai-prompt-research": "Követendő kérdések kiválasztása",
+      "local-seo": "Helyi térképes láthatóság megtekintése",
+      "project-setup": "Projektkontextus és követési beállítások mentése",
+      "seo-coach": "Következő SEO-skill kiválasztása",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI-láthatóság",
+        "setup-admin": "Beállítás és kezelés"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Ikon URL másolása",
+      "description": "Használd ezt az ikont, amikor a bisibility-t egyéni MCP-appként adod hozzá.",
+      "download": "PNG letöltése",
+      "heading": "MCP-app ikon",
+      "imageAlt": "bisibility app ikon",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bájt} other {# bájt}}) · 10 KB alatt"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "ChatGPT MCP URL másolása",
+        "description": "Hozd létre a plugint az alábbi MCP URL-lel, válaszd az OAuth-hitelesítést, és jelentkezz be a bisibility fiókoddal. Telepítsd a létrejött plugint.",
+        "title": "2. bisibility hozzáadása"
+      },
+      "description": "Kapcsold a bisibility-t a ChatGPT-hez.",
+      "developerMode": {
+        "description": "Nyisd meg a ChatGPT Plugins funkciót. A munkaterületnek engedélyeznie kell az egyéni MCP-szervereket.",
+        "title": "1. Plugins megnyitása"
+      },
+      "dismiss": "Kezdő lépések elrejtése",
+      "firstChat": {
+        "description": "Új csevegésben írd be a @ jelet, és válaszd ki a bisibility-t. Próbáld ki: „{prompt}”",
+        "prompt": {
+          "withChecks": "Mely kulcsszavak vesztettek pozíciót ezen a héten?",
+          "withoutChecks": "Mely projekteket és kulcsszavakat láthatom?"
+        },
+        "title": "3. Beszélgetés indítása"
+      },
+      "guideLink": "ChatGPT beállítási útmutató",
+      "heading": "Hogyan kezdd el",
+      "note": "Előfordulhat, hogy a munkaterület adminisztrátorának engedélyeznie kell az egyéni MCP-szervereket.",
+      "show": "Első lépések megjelenítése",
+      "clientSwitcher": "AI-asszisztens",
+      "accessTitle": "Csak olvasási hozzáférés",
+      "accessDescription": "Ez a ChatGPT-kapcsolat olvashatja a projekt- és pozícióadatokat. Nem módosíthat vagy törölhet projekteket, nem kezelhet tagokat, és nem hozhat létre API-kulcsokat.",
+      "claude": {
+        "description": "Csatlakoztasd a bisibility-t a Claude-hoz.",
+        "accessTitle": "Olvasási és írási hozzáférés",
+        "accessDescription": "A Claude az általad jóváhagyott jogosultsági körökön és a meglévő projektjogosultságaidon belül olvashatja az adatokat és használhatja az elérhető írási eszközöket.",
+        "developerMode": {
+          "title": "1. Connectors megnyitása",
+          "description": "A Claude-ban nyisd meg a Settings → Connectors részt, és válaszd az Add custom connector lehetőséget."
+        },
+        "addApp": {
+          "title": "2. bisibility hozzáadása",
+          "description": "A neve legyen bisibility, és illeszd be az alábbi MCP-URL-t. Add hozzá a csatlakozót, majd válaszd a „Connect” lehetőséget, és jelentkezz be a bisibility-fiókodba a hozzáférés áttekintéséhez.",
+          "copyMcpUrl": "Claude MCP URL másolása"
+        },
+        "firstChat": {
+          "description": "Új csevegésben nyisd meg a + menüt, válaszd a Connectors elemet, és engedélyezd a bisibility-t. Próbáld ki: „{prompt}”"
+        },
+        "note": "Előfordulhat, hogy a munkaterület adminisztrátorának hozzá kell adnia vagy engedélyeznie kell az egyéni csatlakozókat.",
+        "guideLink": "Claude beállítási útmutató"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Uygulama bu sayfayı görüntüleyemedi. Tekrar denemek için sayfayı yenileyin.",
+      "retry": "Uygulamayı yenile",
+      "title": "Bir şeyler ters gitti"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Uygulamaya dön",
+        "description": "Rank Tracker bu isteği tamamlayamadı. Yeniden deneyin veya sorun giderilene kadar uygulamaya dönün.",
+        "retry": "Yeniden dene",
+        "status": "500 - sunucu hatası",
+        "title": "Rank Tracker bir hatayla karşılaştı"
+      },
+      "notFound": {
+        "backToApp": "Uygulamaya dön",
+        "description": "Bu sayfa taşınmış olabilir veya hiç var olmamış olabilir.",
+        "status": "404 - bulunamadı",
+        "title": "Bu sayfa kullanılamıyor"
+      }
+    }
+  }
+}

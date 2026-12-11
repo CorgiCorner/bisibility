@@ -1,25 +1,25 @@
 {
   "projectCostEstimate": {
     "providerSpend": {
-      "headerUnavailable": "使用量を取得できません",
-      "headerUsageUnknown": "使用量不明",
-      "headerCapTooltip": "プロバイダー上限と詳細は使用状況で確認できます。",
+      "headerUnavailable": "利用状況を取得できません",
+      "headerUsageUnknown": "利用状況不明",
+      "headerCapTooltip": "プロバイダー上限と詳細は「利用状況」で確認できます。",
       "headerNoCap": "予算なし · 予算を設定",
       "headerNoCapAria": "予算なし、予算を設定",
-      "headerUsed": "{percent}% 使用済み",
-      "headerAtLeastUsed": "少なくとも {percent}% 使用済み",
-      "headerUnderOne": "1% 未満使用済み",
+      "headerUsed": "{percent}%使用済み",
+      "headerAtLeastUsed": "少なくとも{percent}%使用済み",
+      "headerUnderOne": "1%未満使用済み",
       "headerAtLeastUnderOne": "一部の使用量を確認済み",
       "headerExceeded": "予算超過",
-      "headerUsageAria": "予算の使用状況: {status}。詳細を表示",
+      "headerUsageAria": "予算の利用状況：{status}。詳細を表示",
       "headerNoLimit": "上限なし",
       "headerWarning": "予算の警告",
-      "headerDetailsTitle": "プロジェクトの支出",
+      "headerDetailsTitle": "プロジェクトの利用額",
       "headerCredits": "クレジット",
       "headerOwnKeys": "独自キー",
       "headerProject": "プロジェクト予算",
       "headerPartialDetail": "一部の使用量は未確認です。",
-      "headerReviewRequired": "使用状況の確認が必要"
+      "headerReviewRequired": "利用状況の確認が必要"
     },
     "status": {
       "unavailable": "見積もりを取得できません。",

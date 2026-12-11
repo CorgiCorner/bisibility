@@ -20,6 +20,7 @@ import type {
 
 export function useBacklinksRun({
   analyzeAction,
+  initialSnapshot = null,
   requestInput,
   target,
   resultLimit,
@@ -28,6 +29,7 @@ export function useBacklinksRun({
   rememberTarget,
 }: {
   analyzeAction: AnalyzeBacklinksAction;
+  initialSnapshot?: BacklinksSnapshot | null;
   requestInput: (
     target: string,
     overrides?: Partial<AnalyzeBacklinksActionInput>,
@@ -39,7 +41,7 @@ export function useBacklinksRun({
   rememberTarget: (target: RecentBacklinksTarget) => void;
 }) {
   const [submitting, setSubmitting] = useState(false);
-  const [snapshot, setSnapshot] = useState<BacklinksSnapshot | null>(null);
+  const [snapshot, setSnapshot] = useState<BacklinksSnapshot | null>(initialSnapshot);
   const [failure, setFailure] = useState(false);
   const [unresolved, setUnresolved] = useState(false);
   const [failurePayment, setFailurePayment] = useState<ActionPaymentReceipt>();

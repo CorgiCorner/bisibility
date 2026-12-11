@@ -185,4 +185,30 @@ describe("AppHeader", () => {
     expect(screen.queryByTestId("context-slot")).toBeNull();
     expect(screen.queryByRole("group", { name: "Change context" })).toBeNull();
   });
+
+  it("renders the Runs link by default and hides it when showOperationsTray is false", () => {
+    const { rerender } = render(
+      <AppHeader
+        activeProjectId="proj_example"
+        canCreateWorkspace={false}
+        projectRef="prj_example"
+        workspaces={[]}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Runs" })).toHaveAttribute(
+      "href",
+      "/app/prj_example/runs",
+    );
+
+    rerender(
+      <AppHeader
+        activeProjectId="proj_example"
+        canCreateWorkspace={false}
+        projectRef="prj_example"
+        showOperationsTray={false}
+        workspaces={[]}
+      />,
+    );
+    expect(screen.queryByRole("link", { name: "Runs" })).toBeNull();
+  });
 });

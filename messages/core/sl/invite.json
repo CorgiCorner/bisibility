@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Sprejmite povabilo",
+    "alreadyUsed": "To povabilo je že bilo uporabljeno",
+    "alreadyUsedBody": "Povabilo je bilo že sprejeto ali nadomeščeno z novejšim.",
+    "expires": "Poteče",
+    "expired": "To povabilo je poteklo",
+    "expiredBody": "Prosite skrbnika projekta, da vam pošlje novo povabilo.",
+    "goToSignIn": "Pojdite na prijavo",
+    "invalid": "Povabila ni mogoče najti",
+    "invalidBody": "Preverite povezavo ali prosite pošiljatelja, da znova pošlje povabilo.",
+    "invitedEmail": "Povabljeni e-poštni naslov",
+    "join": "Pridružite se projektu {project}",
+    "metadataDescription": "Sprejmite povabilo k projektu v bisibility.",
+    "mismatchedAccount": "Trenutno ste prijavljeni kot {current}. Za sprejem tega povabila se prijavite kot {invited}.",
+    "oneTimeCodeSent": "Na naslov <address>{email}</address> smo poslali enkratno kodo.",
+    "role": "Vloga",
+    "roles": {
+      "admin": "Skrbnik",
+      "member": "Urednik",
+      "viewer": "Opazovalec"
+    },
+    "sendSignInCode": "Pošljite kodo za prijavo",
+    "signInCode": "Koda za prijavo",
+    "signOut": "Odjava",
+    "teamInvite": "Povabilo v ekipo",
+    "validEmail": "Vnesite veljaven e-poštni naslov.",
+    "verifyAndReturn": "Potrdite in se vrnite na povabilo",
+    "verifyCode": "Vnesite 6-mestno kodo.",
+    "verifyFailed": "Prišlo je do napake. Poskusite znova.",
+    "capacityReached": "Ta uporabniški račun ne more dodati novega člana ekipe. Prosite lastnika projekta, da preveri svoj paket."
+  }
+}

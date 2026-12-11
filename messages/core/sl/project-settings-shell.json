@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Shrani",
+      "saved": "Shranjeno"
+    },
+    "mobileSectionLabel": "Razdelek nastavitev",
+    "navigationLabel": "Razdelki nastavitev",
+    "search": {
+      "empty": "Nobena nastavitev ni bila najdena. Poskusite časovni pas, API-ključ ali proračun.",
+      "label": "Iskanje nastavitev",
+      "placeholder": "Iskanje nastavitev…",
+      "results": "{count, plural, one {# najdena nastavitev} two {# najdeni nastavitvi} few {# najdene nastavitve} other {# najdenih nastavitev}}",
+      "resultsLabel": "Ujemajoče se nastavitve",
+      "sections": {
+        "providerConnections": "Ponudniki / Povezave",
+        "providerUsage": "Ponudniki / Poraba"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-ključi",
+          "keywords": "api ključ žeton dostop poverilnice"
+        },
+        "applicationPlan": {
+          "label": "Paket aplikacije",
+          "keywords": "obračun cena naročnina oblak lastno gostovanje"
+        },
+        "checkFrequency": {
+          "label": "Pogostost preverjanj",
+          "keywords": "urnik ročno dnevno tedensko mesečno cron samodejno"
+        },
+        "competitors": {
+          "label": "Konkurenti in alternativna imena blagovne znamke",
+          "keywords": "konkurenca omembe navedki"
+        },
+        "defaultDevice": {
+          "label": "Privzeta naprava",
+          "keywords": "mobilni telefon namizni računalnik"
+        },
+        "defaultLocation": {
+          "label": "Privzeta lokacija",
+          "keywords": "država mesto trg regija jezik"
+        },
+        "defaultSerpDepth": {
+          "label": "Privzeta globina SERP",
+          "keywords": "top 10 20 50 100 preverjanje pozicij rezultati"
+        },
+        "deployWebhooks": {
+          "label": "Webhooki za objave",
+          "keywords": "končna točka skrivni ključ objava namestitev webhook"
+        },
+        "domainMatching": {
+          "label": "Ujemanje domene",
+          "keywords": "poddomena natančno korenska url obseg"
+        },
+        "experimentalFeatures": {
+          "label": "Eksperimentalne funkcije",
+          "keywords": "moduli predogled beta alpha funkcije"
+        },
+        "members": {
+          "label": "Člani in povabila",
+          "keywords": "uporabniki povabi vloga dostop dovoljenja"
+        },
+        "notificationChannels": {
+          "label": "Kanali obvestil",
+          "keywords": "e-pošta slack webhook opozorila povzetek"
+        },
+        "projectManagement": {
+          "label": "Upravljanje projekta",
+          "keywords": "varnostna kopija izvoz migracija lastno gostovanje izbriši projekt revizija zgodovina"
+        },
+        "projectName": {
+          "label": "Ime projekta",
+          "keywords": "preimenuj projekt delovni prostor"
+        },
+        "providerBudgets": {
+          "label": "Proračuni in poraba ponudnikov",
+          "keywords": "dodelitev poraba stroški stanje kvota krediti iskanja omejitev"
+        },
+        "providerConnections": {
+          "label": "Povezave ponudnikov",
+          "keywords": "poveži prekini poverilnice dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Časovni pas urnika",
+          "keywords": "časovni pas ura utc"
+        },
+        "searchDataSync": {
+          "label": "Sinhronizacija podatkov iskanja",
+          "keywords": "gsc hramba meseci uvoz premor tempo"
+        },
+        "stopOnMatch": {
+          "label": "Ustavitev preverjanj pri prvem ujemanju",
+          "keywords": "domena prvi rezultat globina stroški"
+        },
+        "tagsAndSegments": {
+          "label": "Oznake",
+          "keywords": "organizacija strani ključne besede oznake pravila združi segmenti"
+        },
+        "conversions": {
+          "label": "Konverzije",
+          "keywords": "konverzija cilj glavni vir ključni dogodki prihodki"
+        },
+        "urlInspectionLimit": {
+          "label": "Omejitev pregledovanja URL-jev",
+          "keywords": "dnevna kvota indeksiranje google search console"
+        },
+        "websiteDomain": {
+          "label": "Domena spletnega mesta",
+          "keywords": "spletno mesto url spremeni domeno"
+        },
+        "projectContext": {
+          "label": "Kontekst projekta",
+          "keywords": "podjetje občinstvo izdelki cilji agenti kontekst"
+        },
+        "businessLocations": {
+          "label": "Poslovne lokacije",
+          "keywords": "podjetje poslovalnica lokacija cid place id lokalno"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Napredno",
+      "billing": "Obračun",
+      "usage": "Poraba",
+      "competitors": "Konkurenti",
+      "dataSources": "Viri podatkov",
+      "conversions": "Konverzije",
+      "developers": "Razvijalci",
+      "experimental": "Eksperimentalno",
+      "general": "Splošno",
+      "tags": "Oznake",
+      "notifications": "Obvestila",
+      "team": "Ekipa",
+      "tracking": "Spremljanje",
+      "context": "Kontekst projekta",
+      "businessLocations": "Poslovne lokacije"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Meritve",
+      "team": "Ekipa in obračun",
+      "administration": "Administracija"
+    }
+  }
+}

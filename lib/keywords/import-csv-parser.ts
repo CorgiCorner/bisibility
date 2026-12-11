@@ -1,3 +1,14 @@
+import {
+  type CsvDelimiter,
+  columnAliases,
+  detectCsvDelimiter,
+  headerKey,
+  recognizedHeaderAliases,
+  stripUtf8Bom,
+} from "./import-csv-delimiter";
+
+export { headerKey };
+
 export type KeywordImportCsvColumns = {
   city: number;
   device: number;
@@ -29,7 +40,7 @@ export type KeywordImportParseOptions = {
   hasHeader?: boolean;
   mapping?: KeywordImportColumnMapping;
 };
-export type KeywordImportSourceColumn = { index: number; label: string };
+export type KeywordImportSourceColumn = { index: number; label: string; sample?: string };
 
 export type KeywordImportCsvTable = {
   columns: KeywordImportCsvColumns;
@@ -107,8 +118,8 @@ function consumeQuote(state: CsvParserState, next: string | undefined) {
   return false;
 }
 
-function consumeComma(state: CsvParserState) {
-  if (state.quoted) state.field += ",";
+function consumeDelimiter(state: CsvParserState, delimiter: CsvDelimiter) {
+  if (state.quoted) state.field += delimiter;
   else {
     state.row.push(state.field.trim());
     state.field = "";
@@ -128,23 +139,25 @@ function consumeNewline(state: CsvParserState, char: string, next: string | unde
   return char === "\r" && next === "\n";
 }
 
-function consumeCsvCharacter(state: CsvParserState, char: string, next: string | undefined) {
-  switch (char) {
-    case '"':
-      return consumeQuote(state, next);
-    case ",":
-      consumeComma(state);
-      return false;
-    case "\n":
-    case "\r":
-      return consumeNewline(state, char, next);
-    default:
-      state.field += char;
-      return false;
+function consumeCsvCharacter(
+  state: CsvParserState,
+  char: string,
+  next: string | undefined,
+  delimiter: CsvDelimiter,
+) {
+  if (char === '"') return consumeQuote(state, next);
+  if (char === delimiter) {
+    consumeDelimiter(state, delimiter);
+    return false;
   }
+  if (char === "\n" || char === "\r") return consumeNewline(state, char, next);
+  state.field += char;
+  return false;
 }
 
-export function parseCsvRows(value: string) {
+export function parseCsvRows(value: string, delimiter?: CsvDelimiter) {
+  const cleaned = stripUtf8Bom(value);
+  const resolvedDelimiter = delimiter ?? detectCsvDelimiter(cleaned);
   const state: CsvParserState = {
     field: "",
     quoted: false,
@@ -154,10 +167,10 @@ export function parseCsvRows(value: string) {
     rows: [],
   };
 
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    const next = value[index + 1];
-    if (consumeCsvCharacter(state, char, next)) index += 1;
+  for (let index = 0; index < cleaned.length; index += 1) {
+    const char = cleaned[index];
+    const next = cleaned[index + 1];
+    if (consumeCsvCharacter(state, char, next, resolvedDelimiter)) index += 1;
   }
 
   if (state.quoted) throw new CsvParseError(state.quotedFieldRow ?? state.recordRow);
@@ -165,24 +178,6 @@ export function parseCsvRows(value: string) {
   if (state.row.some(Boolean)) state.rows.push(state.row);
   return state.rows;
 }
-
-export function headerKey(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
-const columnAliases = {
-  city: ["city"],
-  device: ["device"],
-  intent: ["intent"],
-  keyword: ["keyword", "keywords", "query"],
-  language: ["language", "lang", "hl"],
-  location: ["country", "geo", "location"],
-  locationKey: ["locationkey"],
-  tags: ["tag", "tags"],
-  targetUrl: ["targeturl", "url"],
-  topic: ["topic"],
-} as const;
-const recognizedHeaderAliases = new Set<string>(Object.values(columnAliases).flat());
 
 function columnIndex(header: string[], names: string[], fallback: number) {
   const aliases = new Set(names);
@@ -198,24 +193,6 @@ export function splitKeywordImportTags(value: string) {
     .filter(Boolean);
 }
 
-function unsupportedDelimiter(csv: string, rows: string[][]) {
-  if (rows.length === 0 || rows.some((row) => row.length !== 1)) return null;
-  const firstLine = csv.split(/\r\n|\n|\r/, 1)[0] ?? "";
-  if (firstLine.split(";").length >= 2) {
-    return {
-      message:
-        "This file appears to use semicolons (;) as separators. Export it as comma-separated CSV and try again.",
-    };
-  }
-  if (firstLine.split("\t").length >= 2) {
-    return {
-      message:
-        "This file appears to use tabs as separators. Export it as comma-separated CSV and try again.",
-    };
-  }
-  return null;
-}
-
 export function parseKeywordImportCsvTable(
   csv: string,
   options: KeywordImportParseOptions = {},
@@ -229,10 +206,6 @@ export function parseKeywordImportCsvTable(
     });
   }
   const rows = parseCsvRows(csv);
-  const delimiter = unsupportedDelimiter(csv, rows);
-  if (delimiter) {
-    throw new CsvParseError(1, { code: "unsupported_delimiter", message: delimiter.message });
-  }
   const firstRow = rows[0] ?? [];
   const keywordAliases = new Set<string>(columnAliases.keyword);
   const hasKeywordHeader = firstRow.some((cell) => keywordAliases.has(headerKey(cell)));
@@ -258,6 +231,7 @@ export function parseKeywordImportCsvTable(
         { length: Math.max(0, ...rows.map((row) => row.length)) },
         (_, index) => `Column ${index + 1}`,
       );
+  const dataRows = rows.slice(hasHeader ? 1 : 0);
   return {
     columns: {
       city: column("city", [...columnAliases.city], -1),
@@ -271,14 +245,20 @@ export function parseKeywordImportCsvTable(
       targetUrl: column("targetUrl", [...columnAliases.targetUrl], 1),
       topic: column("topic", [...columnAliases.topic], -1),
     },
-    dataRows: rows.slice(hasHeader ? 1 : 0),
+    dataRows,
     firstDataRowNumber: hasHeader ? 2 : 1,
     hasHeader,
     rows,
-    sourceColumns: sourceRow.map((label, index) => ({
-      index,
-      label: label || `Column ${index + 1}`,
-    })),
+    sourceColumns: sourceRow.map((label, index) => {
+      const sample = dataRows
+        .map((row) => row[index]?.trim() ?? "")
+        .find((cell) => cell.length > 0);
+      return {
+        index,
+        label: label || `Column ${index + 1}`,
+        ...(sample ? { sample: sample.length > 48 ? `${sample.slice(0, 47)}…` : sample } : {}),
+      };
+    }),
   };
 }
 

@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Conversions werden für dieses Projekt einmal festgelegt. Jede verbundene Analytics-Quelle behält ihre eigenen Tageswerte, und die primäre Quelle ist die Standardansicht.",
+    "sources": {
+      "title": "Quellen",
+      "description": "Wähle die primäre Quelle für die Standardansicht. Bei einem Wechsel bleiben die Daten jeder Quelle erhalten, und im Diagramm wird eine Notiz ergänzt.",
+      "connected": "Verbunden",
+      "notConnected": "Nicht verbunden",
+      "connect": "Verbinden",
+      "primary": "Primär",
+      "primaryFor": "Primäre Quelle: {source}",
+      "last28": "{count} in den letzten 28 Tagen",
+      "lastDay": "Letzter Tag mit Daten: {date}",
+      "noData": "Noch keine Conversion-Daten",
+      "ga4Together": "GA4 meldet alle Schlüsselereignisse gemeinsam.",
+      "plausibleOrganic": "Ziel-Conversions der organischen Suche, ein Tageswert pro Landingpage.",
+      "syncNow": "Jetzt synchronisieren",
+      "syncing": "Wird synchronisiert...",
+      "syncError": "Die Quelle konnte nicht synchronisiert werden.",
+      "syncActivation": "Zum Synchronisieren dieser Quelle brauchst du einen kostenpflichtigen Tarif. Aktiviere einen kostenpflichtigen Tarif, um sie zu synchronisieren. Bereits importierte Daten bleiben verfügbar.",
+      "confirmTitle": "Primäre Conversion-Quelle ändern?",
+      "confirmBody": "Die Diagramme nutzen {source} als Standardansicht. Die vorhandenen Daten bleiben erhalten, und eine Notiz erklärt einen möglichen Sprung.",
+      "confirmAction": "Primäre Quelle ändern",
+      "cancel": "Abbrechen",
+      "error": "Die primäre Quelle konnte nicht gespeichert werden."
+    },
+    "comparison": {
+      "title": "Alle Quellen nebeneinander",
+      "description": "Aktivierte Conversions der letzten 28 Tage, eine Spalte pro verbundener Quelle.",
+      "goal": "Conversion",
+      "primary": "Primär",
+      "notReported": "Nicht gemeldet",
+      "empty": "Keine aktivierten Conversions in den letzten 28 Tagen.",
+      "tableLabel": "Conversions nach Quelle"
+    },
+    "goals": {
+      "title": "Conversions",
+      "description": "Benenne eine Conversion für dieses Projekt um oder nimm sie aus der Zählung. Der Name im Tool bleibt so, wie die Quelle ihn meldet.",
+      "emptyTitle": "Noch keine Conversions",
+      "emptyDescription": "Wenn eine verbundene Quelle eine Conversion meldet, erscheint sie hier.",
+      "sourceName": "Name im Tool",
+      "displayNameLabel": "Anzeigename für {name}",
+      "enabled": "Aktiviert",
+      "countsRevenue": "Zählt Umsatz",
+      "last28": "Letzte 28 Tage",
+      "error": "Die Conversion konnte nicht gespeichert werden."
+    }
+  }
+}

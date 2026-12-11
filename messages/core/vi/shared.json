@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Xem lại chi phí",
+      "description": "Kiểm tra giá trước khi bắt đầu.",
+      "confirm": "Bắt đầu",
+      "cancel": "Hủy",
+      "payer": "Thanh toán bằng",
+      "byok": "Tài khoản nhà cung cấp của bạn",
+      "platform": "Credit",
+      "wallet": "Khả dụng: {amount}",
+      "freeUntil": "Miễn phí đến {date} nhờ dữ liệu lưu đệm",
+      "cacheWindow": "Kết quả được mở lại miễn phí trong {duration}",
+      "changeCache": "Đổi",
+      "refreshEstimate": "Làm mới ước tính",
+      "addCredits": "Thêm credit",
+      "loading": "Đang kiểm tra giá…",
+      "unavailable": "Không có chi tiết thanh toán",
+      "expired": "Giá này đã hết hạn. Hãy làm mới để kiểm tra chi phí hiện tại.",
+      "blocked": "Tùy chọn này không khả dụng. Hãy chọn tùy chọn khác hoặc kiểm tra tài khoản của bạn.",
+      "pending": "Khoản phí đang chờ xử lý",
+      "unknown": "Khoản phí chưa được xác nhận",
+      "byokRoute": "Dùng khóa {provider} của bạn",
+      "maximum": "Tối đa: {amount}",
+      "total": "Tổng cộng",
+      "originalCharge": "Lần tra cứu ban đầu:",
+      "reviewPrice": "Xem lại giá",
+      "insufficientCredits": "Không đủ credit.",
+      "refreshPrice": "Làm mới giá",
+      "forecast": "Dự báo",
+      "forecastRisk": "Chi phí thực tế của nhà cung cấp có thể vượt dự báo này.",
+      "estimateSettlement": "Số tiền này chỉ là ước tính. Khoản phí cuối cùng sẽ được chốt sau khi nhà cung cấp phản hồi, có thể cao hơn hoặc thấp hơn và hiển thị sau một khoảng trễ.",
+      "requestUnconfirmed": "Hãy kiểm tra yêu cầu trước đó trước khi bắt đầu lại."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Chấp nhận tất cả",
+        "rejectAll": "Từ chối tất cả",
+        "save": "Lưu",
+        "settings": "Cài đặt"
+      },
+      "banner": {
+        "ariaLabel": "Tùy chọn đồng ý phân tích dữ liệu",
+        "body": "Chúng tôi đếm lượt truy cập và thao tác trên sản phẩm, như đăng ký và các bước thiết lập, mà không dùng cookie, hồ sơ lâu dài hay liên kết tới tài khoản của bạn. Cookie phân tích tùy chọn và bản phát lại đã che dữ liệu giúp chúng tôi cải thiện bisibility.",
+        "saveError": "Không thể lưu lựa chọn của bạn. Các lựa chọn bạn đã tắt vẫn được tắt. Hãy thử lại.",
+        "update": "Bản phát lại đã che dữ liệu có thể bao gồm màn hình ứng dụng. Hãy xem lại lựa chọn của bạn. Cài đặt phân tích vẫn giữ nguyên."
+      },
+      "modal": {
+        "alwaysOn": "Luôn bật",
+        "essential": {
+          "body": "Cần thiết cho đăng nhập, bảo mật và các cài đặt đã lưu của bạn.",
+          "title": "Thiết yếu"
+        },
+        "footer": "Lựa chọn chấp nhận được lưu trong 6 tháng; từ chối cả hai được lưu trong 7 ngày. Bạn có thể đổi lựa chọn bất cứ lúc nào từ mục Lựa chọn quyền riêng tư ở chân trang.",
+        "intro": "Chọn riêng phân tích và bản phát lại đã che dữ liệu. Cookie thiết yếu luôn bật.",
+        "privacyPolicy": "Chính sách quyền riêng tư",
+        "replay": {
+          "body": "Các bản ghi tùy chọn giúp chúng tôi cải thiện trang web và quá trình thiết lập. Trong ứng dụng, bản ghi có thể bao gồm lần kiểm tra đầu tiên và Rank Tracker. Dữ liệu nhập và dữ liệu dự án được che đi. Các màn hình đăng nhập, tài khoản và thanh toán, thông tin xác thực và dữ liệu Google được loại trừ.",
+          "title": "Bản phát lại đã che dữ liệu"
+        },
+        "saveError": "Không thể lưu thay đổi của bạn. Các lựa chọn bạn đã tắt vẫn được tắt. Hãy thử lại.",
+        "usage": {
+          "body": "Các trang và bước thiết lập bạn dùng, được liên kết giữa các lượt truy cập bằng cookie phân tích.",
+          "title": "Phân tích mức sử dụng"
+        },
+        "visitCounts": "Nếu bạn từ chối phân tích tùy chọn, chúng tôi vẫn đếm lượt truy cập và thao tác trên sản phẩm, như đăng ký và các bước thiết lập, mà không dùng cookie, hồ sơ lâu dài hay liên kết tới tài khoản của bạn."
+      },
+      "title": "Lựa chọn quyền riêng tư"
+    },
+    "appError": {
+      "cloudMessage": "Ứng dụng vẫn đang chạy nên dữ liệu của bạn an toàn. Hãy thử lại chế độ xem - nếu vẫn lỗi, hãy gửi mã tham chiếu lỗi cho <support>bộ phận hỗ trợ</support>.",
+      "copied": "Đã sao chép",
+      "copyUrl": "Sao chép URL",
+      "diagnostics": {
+        "copied": "Đã sao chép",
+        "copyDetails": "Sao chép chi tiết",
+        "hideTrace": "Ẩn trace",
+        "noReference": "không có mã tham chiếu",
+        "publicReview": "Các chi tiết này có thể chứa đường dẫn dự án của bạn. Hãy xem lại trước khi đăng công khai.",
+        "showTrace": "Hiện trace",
+        "stackTrace": "Stack trace"
+      },
+      "goToOverview": "Đến Tổng quan",
+      "retrying": "Đang thử lại",
+      "selfHostMessage": "Ứng dụng vẫn đang chạy nên dữ liệu của bạn an toàn. Hãy thử lại chế độ xem - nếu vẫn lỗi, hãy sao chép chi tiết và <issue>mở một issue</issue>.",
+      "title": "Chế độ xem này đã ngừng hiển thị",
+      "tryAgain": "Thử lại",
+      "urlCopied": "Đã sao chép URL",
+      "viewError": "Xem lỗi"
+    },
+    "appNotFound": {
+      "backToProjects": "Quay lại các dự án của bạn",
+      "description": "Dự án này không tồn tại hoặc tài khoản của bạn không phải là thành viên của dự án.",
+      "descriptionSignedIn": "Đã đăng nhập bằng {email}. Dự án này không tồn tại hoặc tài khoản đó không phải là thành viên của dự án. Nếu một đồng nghiệp gửi liên kết này, họ có thể đang dùng tài khoản khác với tài khoản bạn đang dùng ở đây.",
+      "footnote": "404 - Không tìm thấy",
+      "pageTitle": "Trang này không khả dụng",
+      "signInDifferentAccount": "Đăng nhập bằng tài khoản khác",
+      "title": "Trang không khả dụng"
+    },
+    "businessLocations": {
+      "locations": "Địa điểm kinh doanh",
+      "locationsHelp": "Các chi nhánh giữ danh tính riêng ngay cả khi dùng chung một trang web. Việc chọn một chi nhánh ở đây không gán đối tượng.",
+      "locationVisibility": "Hiện địa điểm",
+      "noLocations": "Không có địa điểm nào ở trạng thái này.",
+      "readOnly": "Bạn có thể xem các địa điểm này. Không thể chỉnh sửa.",
+      "createLocation": "Thêm địa điểm kinh doanh",
+      "editIdentity": "Sửa danh tính",
+      "archive": "Lưu trữ",
+      "restore": "Khôi phục",
+      "identityRevision": "Bản sửa đổi danh tính {revision}",
+      "identityVersionHelp": "Khi lưu, hệ thống tạo một phiên bản mới của thông tin định danh. Dữ liệu ghi nhận trước đây vẫn giữ nguyên.",
+      "identityHelp": "Giữ CID và Place ID dưới dạng văn bản. Trang web chỉ là tín hiệu yếu, không phải mã định danh chi nhánh. Hệ thống không truy xuất các URL Maps.",
+      "save": "Lưu danh tính",
+      "cancel": "Hủy",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu.",
+      "conflict": "Việc lưu bị xung đột. Hãy xem lại dữ liệu hiện tại trước khi tiếp tục; bản nháp của bạn được giữ lại.",
+      "saveError": "Lưu không thành công. Bản nháp của bạn được giữ lại; hãy thử lại.",
+      "selectionChanged": "Tài nguyên đã chọn đã thay đổi. Hãy đóng trình chỉnh sửa này và mở lựa chọn hiện tại.",
+      "currentUnavailable": "Dữ liệu hiện tại không khả dụng. Hãy yêu cầu làm mới có xác thực trước khi xem lại xung đột.",
+      "reviewCurrent": "Xem lại dữ liệu hiện tại",
+      "reviewChangedFields": "So sánh các giá trị hiện tại với bản nháp của bạn. Giữ các thay đổi cũng sẽ làm mới các trường bạn chưa chỉnh sửa.",
+      "current": "Hiện tại",
+      "yourDraft": "Bản nháp của bạn",
+      "notProvided": "Chưa cung cấp",
+      "keepChangedFields": "Giữ các trường tôi đã đổi",
+      "useCurrent": "Dùng giá trị hiện tại",
+      "editConflictingIdentity": "Xem lại và sửa danh tính bị xung đột",
+      "unavailableBranch": "Chi nhánh không khả dụng",
+      "archiveHelp": "Lưu trữ giữ nguyên danh tính và lịch sử khớp. Các đối tượng đã lưu trữ sẽ không khả dụng; khi khôi phục, hệ thống sẽ kiểm tra lại các liên kết mã định danh đang có hiệu lực.",
+      "archiveConfirmation": "Tôi đã xem xét tác động lên các đối tượng được gán.",
+      "currentState": "Trạng thái hiện tại: {state}; phiên bản {version}.",
+      "reviewState": "Dùng phiên bản trạng thái đã xem lại",
+      "confirmAction": "Xác nhận thay đổi trạng thái",
+      "assignSubject": "Gán đối tượng địa phương",
+      "assignmentHelp": "Chủ động chọn chi nhánh đang hoạt động của đối tượng được theo dõi và phiên bản thông tin nhận dạng hiện tại của chi nhánh đó cho từ khóa hoặc thị trường này. Hệ thống không tự động chọn chi nhánh.",
+      "staleAssignment": "Danh tính đối tượng này đã được lưu trữ hoặc không còn hiện hành. Hãy chọn một bản sửa đổi chi nhánh đủ điều kiện hoặc xóa việc gán.",
+      "subject": "Chi nhánh đối tượng",
+      "noSubject": "Chưa gán đối tượng",
+      "saveSubject": "Lưu việc gán đối tượng",
+      "currentAssignment": "Đối tượng hiện tại: {name}; phiên bản gán {revision}.",
+      "reviewAssignmentKeepChoice": "Dùng phiên bản gán đã xem lại và giữ lựa chọn của tôi",
+      "reviewCandidate": "Xem xét kết quả đề xuất",
+      "candidateBranch": "Chi nhánh: {name}",
+      "candidateItem": "Doanh nghiệp ghi nhận được",
+      "candidateDomain": "Website ghi nhận được",
+      "surface": "Kênh kết quả Google",
+      "matchStatus": "Trạng thái khớp",
+      "matchReason": "Lý do khớp",
+      "observedAt": "Quan sát lúc",
+      "promotion": "Bằng chứng quảng cáo",
+      "sourceSlot": "Vị trí gốc",
+      "sourcePage": "Trang gốc",
+      "sourceOrdinal": "Số thứ tự mục gốc",
+      "confirmationBlocked": "Không thể xác nhận thủ công mục này như một kết quả đề xuất có độ tin cậy thấp. Các xung đột nghiêm trọng và thông tin xem xét còn thiếu vẫn chưa được giải quyết.",
+      "reviewOnlyThisItem": "Xác nhận chỉ áp dụng cho mục được lưu giữ này. Nó không bao giờ xác nhận các kết quả trong tương lai hay biến các mục chưa xác định hoặc được quảng cáo thành kết quả tự nhiên.",
+      "reviewAction": "Hành động xem xét",
+      "confirmCandidate": "Xác nhận kết quả đề xuất này",
+      "rejectCandidate": "Từ chối mục này",
+      "candidateConfirmation": "Tôi đã xem xét chi nhánh này và đúng mục đã ghi nhận.",
+      "saveReview": "Lưu kết quả xem xét mục",
+      "candidateConflictHelp": "Quyết định hoặc thông tin nhận dạng đã thay đổi. Hãy làm mới dữ liệu đã lưu hoặc dùng dữ liệu đó để đối chiếu lại, rồi xem xét quyết định mới.",
+      "reviewLatestDecision": "Xem lại quyết định mới nhất",
+      "rematch": "Khớp lại các kết quả được lưu giữ",
+      "rematchHelp": "Chỉ đánh giá lại dữ liệu ghi nhận đã lưu được chọn cùng đúng các quyết định mới nhất hiện tại. Việc này không gửi yêu cầu tới nhà cung cấp hay sửa các quyết định trước đó.",
+      "missingRetainedEvidence": "Không thể đối chiếu lại vì dữ liệu đã lưu cần cho thao tác này hiện không khả dụng.",
+      "rematchConfirmation": "Tôi đã xem xét lần ghi nhận đã chọn trong dữ liệu lưu và các phiên bản quyết định hiện hành.",
+      "confirmRematch": "Đối chiếu lại dữ liệu ghi nhận đã lưu",
+      "fields": {
+        "name": "Tên chi nhánh",
+        "address": "Địa chỉ",
+        "domain": "Tên miền trang web",
+        "cid": "Google CID (văn bản)",
+        "placeId": "Google Place ID (văn bản)",
+        "mapsUrl": "URL Google Maps",
+        "latitude": "Vĩ độ",
+        "longitude": "Kinh độ",
+        "reason": "Lý do",
+        "role": "Mục đích kinh doanh"
+      },
+      "roles": {
+        "subject": "Đối tượng",
+        "competitor": "Đối thủ cạnh tranh"
+      },
+      "states": {
+        "active": "Đang hoạt động",
+        "archived": "Đã lưu trữ"
+      },
+      "surfaces": {
+        "web_serp": "Kết quả web của Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Đã xác nhận",
+        "candidate": "Đề xuất khớp",
+        "rejected": "Đã từ chối",
+        "unresolved": "Chưa giải quyết"
+      },
+      "promotions": {
+        "organic": "Tự nhiên",
+        "promoted": "Được quảng cáo",
+        "unknown": "Chưa xác định"
+      },
+      "validation": {
+        "name": "Nhập tên chi nhánh hợp lệ.",
+        "address": "Dùng tối đa 500 ký tự cho địa chỉ.",
+        "domain": "Nhập tên miền trang web hợp lệ.",
+        "cid": "Nhập CID dưới dạng chuỗi chữ số (văn bản), không chuyển sang định dạng số.",
+        "placeId": "Nhập chuỗi Place ID nguyên vẹn hợp lệ, không chứa khoảng trắng.",
+        "mapsUrl": "Dùng URL Google Maps HTTPS được hỗ trợ, không chứa thông tin xác thực.",
+        "coordinates": "Nhập cả hai tọa độ hợp lệ: vĩ độ từ −90 đến 90, kinh độ từ −180 đến 180.",
+        "reason": "Nhập lý do dài từ 1 đến 500 ký tự.",
+        "confirmed": "Xem lại và xác nhận thao tác này.",
+        "noChange": "Hãy thay đổi một trường danh tính trước khi lưu bản sửa đổi."
+      },
+      "reasons": {
+        "exact_identifier": "Mã định danh ổn định trùng khớp",
+        "stable_identifier_conflict": "Mã định danh ổn định xung đột",
+        "contradictory_identifiers": "Các mã định danh mâu thuẫn",
+        "ambiguous_exact_items": "Nhiều mục trùng khớp chính xác",
+        "ambiguous_registry_identity": "Nhiều chi nhánh phù hợp",
+        "invalid_identifier": "Mã định danh sai định dạng",
+        "unsafe_numeric_identifier": "Mã định danh số không an toàn",
+        "invalid_ordinals": "Vị trí gốc không hợp lệ",
+        "duplicate_observation_identity": "Trùng thông tin định danh của lần ghi nhận",
+        "weak_name": "Tên tương tự",
+        "weak_domain": "Website dùng chung",
+        "weak_name_and_domain": "Tên tương tự và website dùng chung",
+        "insufficient_evidence": "Không đủ dữ liệu đối chiếu",
+        "manually_confirmed_item": "Mục này đã được xác nhận thủ công",
+        "manually_rejected_item": "Mục này đã bị từ chối thủ công"
+      },
+      "chooseAssignmentScope": "Chọn từ khóa hoặc thị trường",
+      "assignmentScopeKind": "Phạm vi gán",
+      "keywordScope": "Từ khóa",
+      "marketScope": "Thị trường",
+      "searchScope": "Tìm kiếm",
+      "noScopes": "Không có từ khóa hoặc thị trường đang hoạt động phù hợp.",
+      "nextScopes": "Kết quả tiếp theo",
+      "scopeSelectionHelp": "Hãy tìm và chủ động chọn phạm vi. Chọn một địa điểm ở trên không đồng nghĩa với việc gán địa điểm đó.",
+      "readError": "Không thể đọc dữ liệu hiện tại. Lựa chọn của bạn vẫn được giữ lại.",
+      "loading": "Đang tải…",
+      "devices": {
+        "desktop": "Máy tính",
+        "mobile": "Di động"
+      },
+      "retainedMatches": "Kết quả khớp được lưu giữ",
+      "chooseRetainedObservation": "Chọn một lần ghi nhận có sẵn để xem xét chi nhánh này. Việc đọc hoặc đối chiếu lại đều dùng dữ liệu đã lưu.",
+      "readObservations": "Đọc dữ liệu ghi nhận đã lưu",
+      "recordedAt": "Thời điểm ghi nhận",
+      "noRetainedObservations": "Không có dữ liệu ghi nhận địa phương nào đã lưu.",
+      "retainedBatch": "Đang xem xét {included} trên {total} mục đã chuẩn hóa trong lô này.",
+      "noMatchDecisions": "Lô này chưa có quyết định nào về việc khớp hồ sơ. Hãy đối chiếu lại dữ liệu đã lưu để đánh giá lô này.",
+      "identityHistory": "Lịch sử danh tính",
+      "identityHistoryHelp": "Thông tin nhận dạng trước đây vẫn được lưu. Việc xem một phiên bản không khiến hệ thống diễn giải lại dữ liệu đã ghi nhận cho phiên bản đó.",
+      "readIdentityHistory": "Đọc lịch sử danh tính",
+      "identityEffectiveFrom": "Có hiệu lực từ",
+      "identifierClaimed": "Một chi nhánh đang hoạt động khác đã sử dụng CID hoặc PlaceID này. Hãy sửa các mã định danh hoặc giải quyết xung đột đó trước khi thử lại.",
+      "mapsIdentifierConflict": "URL Maps không khớp với CID hoặc PlaceID của danh tính này. Hãy xem lại cả hai trước khi lưu.",
+      "invalidMapsIdentifier": "URL Maps chứa mã định danh không hợp lệ hoặc xung đột. Hãy dùng URL Maps tường minh được hỗ trợ.",
+      "idempotencyConflict": "Khóa lệnh này đã được dùng cho một yêu cầu khác. Hãy đóng phần xem xét này và bắt đầu thao tác mới.",
+      "decisionSource": "Nguồn quyết định",
+      "decisionRecordedAt": "Thời điểm ghi quyết định",
+      "matcherVersion": "Phiên bản bộ khớp",
+      "sourceGroup": "Nhóm Maps gốc",
+      "sourceScale": "Thang thứ hạng gốc",
+      "reviewSnapshotAt": "Bản chụp dữ liệu xem xét",
+      "previousCandidates": "Lô kết quả đề xuất trước",
+      "nextCandidates": "Nhóm kết quả đề xuất tiếp theo",
+      "decisionSources": {
+        "automatic": "Khớp tự động ban đầu",
+        "manual": "Xem xét thủ công",
+        "rematch": "Khớp lại từ dữ liệu đã lưu"
+      },
+      "locationsSummary": "Quản lý danh tính chi nhánh và các địa điểm đã lưu trữ.",
+      "scopeSelectionSummary": "Chọn nơi gán chi nhánh đối tượng.",
+      "identitySummary": "Luôn cập nhật thông tin của chi nhánh này.",
+      "assignmentSummary": "Chọn một chi nhánh cho từ khóa hoặc thị trường này.",
+      "helpLabel": "Giới thiệu về {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Nhà cung cấp không thể tính phí yêu cầu này. Điều này có thể xảy ra khi tài khoản hết tiền hoặc hết lượt tìm kiếm.",
+      "capacityUnavailable": "Nhà cung cấp không còn đủ công suất để bắt đầu lần kiểm tra này.",
+      "credentialsRejected": "Nhà cung cấp đã từ chối thông tin xác thực của yêu cầu này.",
+      "accountRestricted": "Nhà cung cấp đã hạn chế quyền truy cập của tài khoản này.",
+      "requestLimit": "Nhà cung cấp nhận được nhiều yêu cầu hơn giới hạn tốc độ cho phép.",
+      "temporaryFailure": "Bisibility phân loại lỗi này là tạm thời. Thông báo đã lưu của nhà cung cấp có thể cho biết lý do cụ thể hơn.",
+      "usageUnconfirmed": "Không thể xác minh kết quả hoặc chi phí của yêu cầu gửi tới nhà cung cấp.",
+      "resultUnconfirmed": "Không thể xác nhận kết quả. Bisibility không tự động thử lại để tránh tính trùng mức sử dụng.",
+      "unresolvedRedirects": "Nhà cung cấp trả về các liên kết mà đích đến cuối cùng không thể xác định được.",
+      "unusableResult": "Bisibility không thể dùng phản hồi này để xác định vị trí.",
+      "incompleteDepth": "Kết quả thu được ít hơn độ sâu tìm kiếm đã yêu cầu.",
+      "unclassifiedResult": "Bisibility không thể phân loại một kết quả do nhà cung cấp trả về.",
+      "checkDeferred": "Bisibility đã hoãn lần kiểm tra vì có điều kiện khiến lần kiểm tra không thể bắt đầu hoặc hoàn tất.",
+      "searchEngineError": "DataForSEO đã gửi yêu cầu tới công cụ tìm kiếm. Công cụ tìm kiếm trả về lỗi nên không có kết quả xếp hạng.",
+      "noSearchResults": "Công cụ tìm kiếm không trả về kết quả nào cho các tham số tìm kiếm này.",
+      "taskFailed": "Nhà cung cấp không thể hoàn tất tác vụ này.",
+      "verifyAccount": "Nhà cung cấp yêu cầu xác minh tài khoản trước khi cho phép gửi yêu cầu API.",
+      "taskDeleted": "Tác vụ đã bị xóa và không còn kết quả.",
+      "partialResults": "Nhà cung cấp chỉ lấy được một số trang trong các trang được yêu cầu.",
+      "costLimit": "Tài khoản đã đạt giới hạn chi tiêu đã cấu hình.",
+      "concurrencyLimit": "Tài khoản đã đạt giới hạn số yêu cầu đồng thời.",
+      "insufficientFunds": "Tài khoản nhà cung cấp không đủ tiền để xử lý yêu cầu này.",
+      "resourceMissing": "Nhà cung cấp không tìm thấy tài nguyên được yêu cầu.",
+      "resultsExpired": "Kết quả tìm kiếm đã lưu đã hết hạn và không thể truy xuất nữa.",
+      "invalidRequest": "Nhà cung cấp không thể xử lý yêu cầu. Có thể thiếu hoặc sai một tham số.",
+      "providerServerError": "Máy chủ của nhà cung cấp gặp lỗi khi xử lý yêu cầu.",
+      "upstreamUnavailable": "Một nguồn dữ liệu mà nhà cung cấp sử dụng không khả dụng hoặc trả về lỗi.",
+      "providerTimeout": "Nhà cung cấp không xử lý xong yêu cầu trong thời hạn cho phép.",
+      "permissionDenied": "Tài khoản nhà cung cấp không có quyền chạy yêu cầu này.",
+      "serpApiRequestLimit": "Tài khoản đã đạt giới hạn yêu cầu theo giờ hoặc đã hết lượt tìm kiếm.",
+      "matchedFromMessage": "Khớp từ thông báo đã lưu"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Đóng cảnh báo"
+      },
+      "confirmation": {
+        "cancel": "Hủy",
+        "failure": "Không thể hoàn tất thao tác. Hãy thử lại.",
+        "typeToConfirm": "Nhập <strong>{word}</strong> để xác nhận",
+        "working": "Đang xử lý...",
+        "clearTargetUrlsBody": "Xóa URL mục tiêu đã cấu hình khỏi các từ khóa đã chọn. Lịch sử xếp hạng không bị ảnh hưởng.",
+        "clearTargetUrlsDangerLabel": "Xóa URL mục tiêu",
+        "clearTargetUrlsTitle": "Xóa URL mục tiêu",
+        "clearTargetUrlsToastMessage": "Đã xóa URL mục tiêu",
+        "deactivateAccountBody": "Việc vô hiệu hóa sẽ chặn đăng nhập và thu hồi mọi phiên đăng nhập. Các lần kiểm tra theo lịch của tài khoản này sẽ bị tạm dừng. Mọi personal access token của tài khoản sẽ bị thu hồi vĩnh viễn. Quản trị viên hệ thống được bảo vệ.",
+        "deactivateAccountDangerLabel": "Vô hiệu hóa tài khoản",
+        "deactivateAccountTitle": "Vô hiệu hóa tài khoản",
+        "deactivateAccountToastMessage": "Đã yêu cầu thao tác với tài khoản",
+        "deleteAccountBody": "Thao tác này sẽ xóa vĩnh viễn tài khoản, các dự án của bạn và mọi dữ liệu được theo dõi trong đó. Không thể hoàn tác.",
+        "deleteAccountDangerLabel": "Xóa tài khoản",
+        "deleteAccountTitle": "Xóa tài khoản",
+        "deleteAccountToastMessage": "Đã xóa tài khoản",
+        "deleteBulkBody": "Xóa các từ khóa đã chọn cùng lịch sử tương ứng. Không thể hoàn tác.",
+        "deleteBulkDangerLabel": "Xóa từ khóa",
+        "deleteBulkTitle": "Xóa các từ khóa đã chọn",
+        "deleteBulkToastMessage": "Đã xóa các từ khóa đã chọn",
+        "deleteKeywordBody": "Ngừng theo dõi từ khóa này và xóa lịch sử vị trí. Không thể hoàn tác.",
+        "deleteKeywordDangerLabel": "Xóa từ khóa",
+        "deleteKeywordTitle": "Xóa từ khóa",
+        "deleteKeywordToastMessage": "Đã xóa từ khóa",
+        "deleteProjectBody": "Thao tác này sẽ xóa vĩnh viễn dự án này cùng mọi từ khóa được theo dõi, lịch sử và khóa API. Không thể hoàn tác.",
+        "deleteProjectDangerLabel": "Xóa dự án",
+        "deleteProjectTitle": "Xóa dự án",
+        "deleteProjectToastMessage": "Đã xóa dự án",
+        "deleteRunBody": "Xóa lần chạy này khỏi lịch sử? Vị trí từ khóa và chi phí nhà cung cấp đã ghi nhận vẫn được giữ lại. Không thể hoàn tác.",
+        "deleteRunDangerLabel": "Xóa lần chạy",
+        "deleteRunTitle": "Xóa lần chạy",
+        "deleteRunToastMessage": "Đã xóa lần chạy",
+        "deleteAlertRuleBody": "Xóa quy tắc này cũng sẽ xóa lịch sử cảnh báo tương ứng. Không thể hoàn tác.",
+        "deleteAlertRuleDangerLabel": "Xóa quy tắc",
+        "deleteAlertRuleTitle": "Xóa quy tắc cảnh báo",
+        "deleteAlertRuleToastMessage": "Đã xóa quy tắc cảnh báo",
+        "deleteWebhookEndpointBody": "Dừng các lượt gửi sau này tới endpoint này và gỡ liên kết giữa endpoint và lịch sử gửi. Không thể hoàn tác.",
+        "deleteWebhookEndpointDangerLabel": "Xóa endpoint",
+        "deleteWebhookEndpointTitle": "Xóa endpoint webhook",
+        "deleteWebhookEndpointToastMessage": "Đã xóa endpoint webhook",
+        "reactivateAccountBody": "Cho phép đăng nhập trở lại. Các personal access token đã bị thu hồi trước đó vẫn bị thu hồi và phải tạo lại. Các lần kiểm tra theo lịch sẽ được đồng bộ lại thông qua bộ đối soát lịch trình.",
+        "reactivateAccountDangerLabel": "Kích hoạt lại tài khoản",
+        "reactivateAccountTitle": "Kích hoạt lại tài khoản",
+        "reactivateAccountToastMessage": "Đã yêu cầu thao tác với tài khoản",
+        "removeIntegrationBody": "Thao tác này sẽ gỡ kết nối nhà cung cấp này cùng thông tin xác thực đã lưu. Các lần kiểm tra chỉ có thể tiếp tục qua một nguồn khác đang bật.",
+        "removeIntegrationDangerLabel": "Ngắt kết nối nhà cung cấp",
+        "removeIntegrationTitle": "Ngắt kết nối nhà cung cấp",
+        "removeIntegrationToastMessage": "Đã ngắt kết nối nhà cung cấp",
+        "removeSampleDataBody": "Thao tác này sẽ xóa dự án mẫu và dữ liệu demo được tạo cho dự án đó. Các dự án khác của bạn không bị ảnh hưởng.",
+        "removeSampleDataDangerLabel": "Xóa dữ liệu mẫu",
+        "removeSampleDataTitle": "Xóa dữ liệu mẫu",
+        "removeSampleDataToastMessage": "Đã xóa dữ liệu mẫu",
+        "removeSearchConsoleConnectionBody": "Thao tác này sẽ xóa kết nối đã lưu và các token ủy quyền khỏi dự án này. Các chỉ số Search Console đã nhập vẫn khả dụng.",
+        "removeSearchConsoleConnectionDangerLabel": "Ngắt kết nối Search Console",
+        "removeSearchConsoleConnectionTitle": "Ngắt kết nối Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Đã ngắt kết nối Search Console",
+        "removeTeamMemberBody": "Xóa thành viên này khỏi dự án. Tài khoản và quyền truy cập các dự án khác của họ không bị ảnh hưởng.",
+        "removeTeamMemberDangerLabel": "Xóa thành viên",
+        "removeTeamMemberTitle": "Xóa thành viên dự án",
+        "removeTeamMemberToastMessage": "Đã xóa thành viên dự án",
+        "resetAccountLimitsBody": "Xóa các bộ đếm giới hạn tốc độ của tài khoản này.",
+        "resetAccountLimitsDangerLabel": "Đặt lại giới hạn tốc độ",
+        "resetAccountLimitsTitle": "Đặt lại giới hạn tốc độ",
+        "resetAccountLimitsToastMessage": "Đã yêu cầu đặt lại giới hạn tốc độ",
+        "revokeKeyBody": "Mọi ứng dụng hoặc script đang dùng khóa này sẽ ngừng hoạt động ngay lập tức. Hãy tạo khóa mới để khôi phục quyền truy cập.",
+        "revokeKeyDangerLabel": "Thu hồi khóa",
+        "revokeKeyTitle": "Thu hồi khóa API",
+        "revokeKeyToastMessage": "Đã thu hồi khóa API",
+        "revokeMigrationTokenBody": "Thao tác này vô hiệu hóa token hiện tại. Mọi lần chuyển dữ liệu đang dùng token này sẽ không còn hoạt động.",
+        "revokeMigrationTokenDangerLabel": "Thu hồi token",
+        "revokeMigrationTokenTitle": "Thu hồi token chuyển dữ liệu",
+        "revokeMigrationTokenToastMessage": "Đã thu hồi token chuyển dữ liệu",
+        "rollMigrationTokenBody": "Thao tác này vô hiệu hóa token hiện tại. Mọi lần chuyển dữ liệu đang dùng token này sẽ không còn hoạt động.",
+        "rollMigrationTokenDangerLabel": "Xoay vòng token",
+        "rollMigrationTokenTitle": "Xoay vòng token",
+        "rollMigrationTokenToastMessage": "Đã xoay vòng token",
+        "transferProjectOwnershipBody": "Đặt thành viên này làm chủ sở hữu dự án. Vai trò của bạn trong dự án sẽ chuyển thành quản trị viên, và chỉ chủ sở hữu mới được phép chuyển lại quyền sở hữu.",
+        "transferProjectOwnershipDangerLabel": "Chuyển quyền sở hữu",
+        "transferProjectOwnershipTitle": "Chuyển quyền sở hữu dự án",
+        "transferProjectOwnershipToastMessage": "Đã chuyển quyền sở hữu dự án",
+        "deleteTimelineNoteBody": "Xóa ghi chú này? Không thể hoàn tác.",
+        "deleteTimelineNoteDangerLabel": "Xóa ghi chú",
+        "deleteTimelineNoteTitle": "Xóa ghi chú này?",
+        "deleteTimelineNoteToastMessage": "Đã xóa ghi chú.",
+        "removeProviderKeyTitle": "Xóa khóa đã lưu?",
+        "removeProviderKeyBody": "Thao tác này sẽ xóa khóa đã lưu và ngắt kết nối nhà cung cấp này. Hãy chọn nguồn khác để tiếp tục sử dụng.",
+        "removeProviderKeyDangerLabel": "Xóa khóa",
+        "removeProviderKeyToastMessage": "Đã xóa khóa"
+      },
+      "copy": {
+        "action": "Sao chép",
+        "copied": "Đã sao chép!",
+        "failed": "Sao chép thất bại",
+        "id": "Sao chép ID"
+      },
+      "calendar": {
+        "april": "Tháng 4",
+        "august": "Tháng 8",
+        "chooseDate": "Chọn ngày",
+        "december": "Tháng 12",
+        "february": "Tháng 2",
+        "friday": "T6",
+        "january": "Tháng 1",
+        "july": "Tháng 7",
+        "june": "Tháng 6",
+        "march": "Tháng 3",
+        "may": "Tháng 5",
+        "monthYear": "{month} {year}",
+        "monday": "T2",
+        "nextMonth": "Tháng sau",
+        "november": "Tháng 11",
+        "october": "Tháng 10",
+        "previousMonth": "Tháng trước",
+        "saturday": "T7",
+        "september": "Tháng 9",
+        "sunday": "CN",
+        "thursday": "T5",
+        "tuesday": "T3",
+        "wednesday": "T4"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (giờ của bạn)"
+      },
+      "checkStatus": {
+        "completed": "Hoàn tất",
+        "failed": "Thất bại",
+        "pending": "Đang chờ",
+        "running": "Đang chạy"
+      },
+      "countrySelect": {
+        "catalog": "Tất cả quốc gia",
+        "noResults": "Không có quốc gia nào khớp với tìm kiếm này.",
+        "searchPlaceholder": "Tìm quốc gia",
+        "tracked": "Quốc gia đang theo dõi"
+      },
+      "dataTable": {
+        "clearSort": "Bỏ sắp xếp cột {column}",
+        "column": "Cột",
+        "columns": "Cột",
+        "compact": "Gọn",
+        "comfortable": "Rộng rãi",
+        "density": "Mật độ bảng",
+        "hideColumn": "Ẩn cột {column}",
+        "nextPage": "Trang sau",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} trên {total, number}",
+        "previousPage": "Trang trước",
+        "reorderColumn": "Sắp xếp lại cột {column}",
+        "reorderListInstructions": "Kéo để sắp xếp lại. Trên bàn phím, dùng Alt + Lên hoặc Xuống.",
+        "reorderInstructions": "Kéo để sắp xếp lại. Trên bàn phím, dùng Alt + Trái hoặc Phải.",
+        "columnMoved": "Đã chuyển cột {column} đến vị trí {position, number}.",
+        "resizeColumn": "Đổi kích thước cột {column}",
+        "resizeInstructions": "Kéo để đổi kích thước. Nhấp đúp để đặt lại.",
+        "resetLayout": "Đặt lại bố cục",
+        "rows": "Hàng",
+        "rowsPerPage": "Số hàng mỗi trang",
+        "selectRow": "Chọn {row}",
+        "selectVisibleRows": "Chọn các hàng đang hiển thị",
+        "collapseRow": "Thu gọn {row}",
+        "expandRow": "Mở rộng {row}",
+        "showColumn": "Hiện cột {column}",
+        "sortAscending": "Sắp xếp cột {column} tăng dần",
+        "sortDescending": "Sắp xếp cột {column} giảm dần",
+        "standard": "Tiêu chuẩn",
+        "toggleColumns": "Bật/tắt cột"
+      },
+      "drawer": {
+        "close": "Đóng bảng trượt"
+      },
+      "emailCapture": {
+        "emailAddress": "Địa chỉ email",
+        "joining": "Đang tham gia...",
+        "submitFailed": "Hiện không thể tham gia.",
+        "validation": {
+          "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+          "emailTooLong": "Nhập địa chỉ email dưới {maximum, plural, other {# ký tự}}.",
+          "workEmail": "Hãy dùng email công việc."
+        }
+      },
+      "expandableCard": {
+        "expand": "Mở rộng",
+        "expandNamed": "Mở rộng {title}"
+      },
+      "expiryChoice": {
+        "label": "Hết hạn"
+      },
+      "menuMultiSelect": {
+        "noResults": "Không có kết quả",
+        "searchPlaceholder": "Tìm kiếm...",
+        "selected": "{count, plural, other {Đã chọn #}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Còn nhiều lựa chọn khác. Nhập để tìm kiếm.",
+        "noResults": "Không có kết quả",
+        "searchPlaceholder": "Tìm kiếm..."
+      },
+      "modal": {
+        "close": "Đóng hộp thoại"
+      },
+      "password": {
+        "hide": "Ẩn mật khẩu",
+        "show": "Hiện mật khẩu"
+      },
+      "sheet": {
+        "close": "Đóng bảng"
+      },
+      "status": {
+        "blocked": "Bị chặn",
+        "cancelled": "Đã hủy",
+        "cancelling": "Đang hủy",
+        "completed": "Hoàn tất",
+        "deferred": "Đã hoãn",
+        "fallback": "Trạng thái",
+        "notConfirmed": "Chưa xác nhận",
+        "partial": "Một phần",
+        "primary": "Chính",
+        "queued": "Trong hàng đợi",
+        "running": "Đang chạy",
+        "skipped": "Đã bỏ qua",
+        "succeeded": "Thành công",
+        "connected": "Đã kết nối",
+        "needsReauth": "Cần kết nối lại",
+        "ready": "Sẵn sàng",
+        "planned": "Đã lên kế hoạch",
+        "optional": "Tùy chọn",
+        "success": "Thành công",
+        "failed": "Thất bại",
+        "matches": "Khớp",
+        "wrongUrl": "URL sai",
+        "disabled": "Đã tắt",
+        "create": "Tạo",
+        "update": "Cập nhật",
+        "delete": "Xóa",
+        "import": "Nhập",
+        "export": "Xuất",
+        "login": "Đăng nhập"
+      },
+      "tagAdder": {
+        "action": "Thêm thẻ",
+        "cancel": "Hủy thêm thẻ",
+        "enter": "Enter",
+        "input": "Tên thẻ mới",
+        "validation": {
+          "required": "Nhập tên thẻ.",
+          "tooLong": "Tên thẻ dài tối đa {maximum, plural, other {# ký tự}}."
+        }
+      },
+      "theme": {
+        "dark": "Tối",
+        "label": "Giao diện",
+        "light": "Sáng",
+        "system": "Theo hệ thống"
+      },
+      "toast": {
+        "undo": "Hoàn tác",
+        "undoFailed": "Hoàn tác thất bại. Vui lòng thử lại."
+      },
+      "toolbarSearch": {
+        "clear": "Xóa {label}"
+      },
+      "noticeMotion": {
+        "pause": "Tạm dừng cuộn",
+        "resume": "Tiếp tục cuộn"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "So sánh đối thủ cạnh tranh",
+      "choose": "Chọn một bản so sánh đã lưu",
+      "remember": "Ghi nhớ bản so sánh này",
+      "clear": "Xóa bản so sánh đã ghi nhớ",
+      "saved": "Đã ghi nhớ bản so sánh. Cài đặt mặc định của bảng điều khiển không thay đổi.",
+      "cleared": "Đã xóa bản so sánh đã ghi nhớ.",
+      "conflict": "Tùy chọn đã thay đổi. Hãy tải lại trước khi lưu tham chiếu này.",
+      "saveError": "Không thể ghi nhớ bản so sánh. Tùy chọn hiện có của bạn vẫn được giữ nguyên.",
+      "desktop": "Máy tính",
+      "mobile": "Di động",
+      "title": "Thị phần hiển thị của đối thủ cạnh tranh",
+      "unknown": "Không rõ",
+      "domain": "Tên miền",
+      "current": "Hiện tại",
+      "baseline": "Mốc cơ sở",
+      "change": "Thay đổi",
+      "percentagePoints": "{value} điểm %",
+      "fixedCohort": "Cùng {count} mục tiêu đã chọn và trọng số lượng tìm kiếm cố định ở cả hai kỳ.",
+      "comparisonCoverage": "Mục tiêu có thể so sánh: {comparable} / {expected}. Không thể hiển thị mức thay đổi khi không thể so sánh toàn bộ nhóm mục tiêu đã chọn.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Xác định được: {measured} / {expected}. Độ phủ ghi nhận: {observed}. Độ phủ dữ liệu còn mới: {fresh}.",
+      "asOf": "Báo cáo tính đến:",
+      "baselineAsOf": "Mốc thời gian cơ sở được yêu cầu:",
+      "providerConnected": "Đã kết nối nhà cung cấp xếp hạng. Thao tác đọc này không khởi chạy lần kiểm tra nào.",
+      "providerMissing": "Chưa cấu hình nguồn dữ liệu xếp hạng. Vẫn có thể đọc dữ liệu ghi nhận đã lưu.",
+      "state": {
+        "missing": "Chọn một bản so sánh đã lưu để xem kết quả.",
+        "invalid": "Liên kết so sánh này không hợp lệ. Hãy chọn một bản so sánh đã lưu.",
+        "unavailable": "Bản so sánh đã lưu này không khả dụng. Hãy chọn bản so sánh khác.",
+        "capacity": "Bản so sánh này có quá nhiều mục tiêu. Hãy chọn một bản so sánh đã lưu có ít mục tiêu hơn."
+      },
+      "reloadRevision": "Xem lại bản sửa đổi tùy chọn hiện tại",
+      "reloadUnavailable": "Tùy chọn tương thích mới hơn hiện không khả dụng. Hãy tải lại trang để xem phạm vi áp dụng.",
+      "reviewRevision": "Đã tải bản sửa đổi {revision}. Hãy xem lại bản so sánh đã chọn rồi chọn \"Ghi nhớ\" hoặc \"Xóa\" để xác nhận lưu.",
+      "emptyTitle": "Chưa có bản so sánh đã lưu",
+      "emptyDescription": "Hãy thiết lập và lưu một bản so sánh ở trang Đối thủ cạnh tranh để dùng tại đây.",
+      "configureComparison": "Thiết lập so sánh"
+    },
+    "conversions": {
+      "connect": "Kết nối công cụ phân tích",
+      "primary": "Chính",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Nguồn chuyển đổi"
+    },
+    "dashboardLayout": {
+      "title": "Tùy chỉnh bảng điều khiển",
+      "presentationOnly": "Chỉ áp dụng cho chế độ hiển thị cá nhân. Lịch trình và các lần kiểm tra tính phí không thay đổi.",
+      "preset": "Mẫu bảng điều khiển",
+      "resetPreset": "Đặt lại về mẫu",
+      "show": "Hiện {title}",
+      "hide": "Ẩn {title}",
+      "moveUp": "Di chuyển {title} lên",
+      "moveDown": "Di chuyển {title} xuống",
+      "reorder": "Sắp xếp lại {title}",
+      "reorderHint": "Kéo biểu tượng nắm kéo, hoặc dùng phím mũi tên, Home và End để sắp xếp lại.",
+      "widgetHelp": "Giới thiệu về {title}",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "saving": "Đang lưu tùy chọn hiển thị.",
+      "conflict": "Tùy chọn đã thay đổi ở nơi khác. Bản nháp của bạn vẫn được giữ; hãy xem lại bố cục hiện tại trước khi lưu.",
+      "saveError": "Không thể lưu. Bản nháp và cài đặt mặc định trước đó của bạn vẫn được giữ nguyên.",
+      "saved": "Đã lưu tùy chọn hiển thị.",
+      "moved": "Đã chuyển {title} đến vị trí {position}.",
+      "shellUnavailable": "Không có ngữ cảnh. Điều này không có nghĩa là bằng 0.",
+      "widgetUnavailable": "Báo cáo đã lưu của phần này không khả dụng.",
+      "widgetNoData": "Không có dữ liệu để hiển thị",
+      "widgetLoading": "Đang tải báo cáo đã lưu.",
+      "widgetError": "Không thể đọc phần này. Các phần khác vẫn khả dụng.",
+      "span": "Độ rộng của {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Chỉ số organic",
+          "description": "Đọc các chỉ số tìm kiếm tự nhiên đã lưu, kèm phiên bản, độ phủ và nhóm dữ liệu có thể so sánh."
+        },
+        "position_trend": {
+          "label": "Lịch sử vị trí",
+          "description": "Đọc ngày ghi nhận ban đầu và các thứ hạng dương tương thích, giữ nguyên các khoảng trống."
+        },
+        "position_distribution": {
+          "label": "Phân bố vị trí",
+          "description": "Nhóm các vị trí organic đã xác nhận; kết quả không xác định không bị gán vị trí giả."
+        },
+        "recent_targets": {
+          "label": "Mục tiêu gần đây",
+          "description": "Hiển thị các mục tiêu mới thêm trong phạm vi tìm kiếm đã xác định."
+        },
+        "data_source": {
+          "label": "Nguồn dữ liệu",
+          "description": "Đọc thông tin kết nối và nhà cung cấp đã lưu; việc hiển thị không khởi chạy lần kiểm tra nào."
+        },
+        "by_market": {
+          "label": "Theo thị trường",
+          "description": "Đọc các báo cáo thị trường riêng biệt trong cùng khoảng thời gian và bộ lọc chung."
+        },
+        "movers": {
+          "label": "Biến động",
+          "description": "Đọc các thay đổi có thể so sánh và tách riêng các trạng thái vào, thoát và không xác định."
+        },
+        "local_business_results": {
+          "label": "Kết quả Google địa phương",
+          "description": "Các doanh nghiệp có bản đồ trong kết quả Google thông thường, ứng với chi nhánh đã xác nhận mà bạn chọn trực tiếp."
+        },
+        "competitor_comparison": {
+          "label": "So sánh đối thủ cạnh tranh",
+          "description": "Xem dữ liệu trong phạm vi nhóm đối thủ cạnh tranh mà bạn chọn trực tiếp. Đây không phải dữ liệu của toàn bộ thị trường."
+        },
+        "visibility_history": {
+          "label": "Lịch sử mức độ hiển thị",
+          "description": "Đọc lịch sử mức độ hiển thị đã lưu theo phiên bản khi có báo cáo tương thích."
+        },
+        "contributors": {
+          "label": "Yếu tố đóng góp",
+          "description": "Đọc mức đóng góp của mục tiêu từ báo cáo chính thức, không phải phép tính phía máy khách."
+        },
+        "quality_history": {
+          "label": "Lịch sử chất lượng",
+          "description": "Trong báo cáo chất lượng đã lưu, xem riêng số mục đã ghi nhận, số mục có dữ liệu còn mới và số mục có thể so sánh."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Lịch sử độ uy tín backlink hằng ngày của tên miền dự án. Cài đặt hiển thị không thay đổi việc thu thập."
+        },
+        "organic_conversions": {
+          "label": "Chuyển đổi organic",
+          "description": "Chuyển đổi trong kỳ của bảng điều khiển, kèm xu hướng theo ngày và các trang hàng đầu."
+        },
+        "seo_cost": {
+          "label": "Chi phí SEO",
+          "description": "Phần của dự án trong tháng này đối với hoạt động nhà cung cấp, gói đăng ký và chi phí một lần."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Cần quyền đọc dự án.",
+        "preset_mismatch": "Hãy chọn mẫu bảng điều khiển phù hợp để dùng phần này.",
+        "missing_competitors_access": "Cần quyền đọc đối thủ cạnh tranh.",
+        "missing_local_subject": "Hãy chủ động chọn phiên bản thông tin nhận diện doanh nghiệp cho Local SEO.",
+        "foreign_local_subject": "Doanh nghiệp đã chọn không thuộc dự án này.",
+        "missing_competitor_scope": "Hãy chủ động chọn phạm vi so sánh đối thủ cạnh tranh.",
+        "foreign_competitor_scope": "Phạm vi đối thủ cạnh tranh không thuộc dự án này.",
+        "missing_capability": "Phần này chưa khả dụng cho dự án này."
+      },
+      "shell": {
+        "scope": "Phạm vi tìm kiếm chung",
+        "mode": "Chế độ dự án",
+        "health": "Tình trạng kiểm tra",
+        "budget": "Trạng thái ngân sách",
+        "coverage": "Độ phủ dữ liệu"
+      },
+      "presets": {
+        "general": "Chung",
+        "local": "Local SEO",
+        "competitors": "Đối thủ cạnh tranh"
+      },
+      "spans": {
+        "standard": "Tiêu chuẩn",
+        "wide": "Rộng"
+      },
+      "setDefault": "Đặt làm mặc định của tôi",
+      "defaultSaved": "Đã lưu bảng điều khiển mặc định của bạn.",
+      "reviewCurrent": "Xem lại bố cục đã lưu hiện tại",
+      "keepDraft": "Giữ bản nháp của tôi",
+      "useCurrent": "Dùng bố cục hiện tại",
+      "readOnly": "Dự án chỉ đọc. Tùy chọn hiển thị vẫn là của riêng bạn.",
+      "healthClear": "Không có lần kiểm tra nào thất bại trong 24 giờ qua.",
+      "budgetBlocked": "Các lần kiểm tra tính phí bị chặn do ngân sách hiện tại.",
+      "budgetReadOnly": "Xem các báo cáo đã lưu không chạy lần kiểm tra tính phí nào.",
+      "coverageSummary": "Có kết quả cho {measured} trên {expected} từ khóa.",
+      "coverageEmpty": "Thêm từ khóa để xem thứ hạng của bạn tại đây.",
+      "coverageFilteredEmpty": "Không có từ khóa nào khớp với chế độ xem này.",
+      "rankingEmptyTitle": "Chưa có dữ liệu xếp hạng",
+      "rankingEmptyWaiting": "Thứ hạng sẽ xuất hiện tại đây sau khi một lần kiểm tra trả về kết quả dùng được.",
+      "rankingEmptyFailed": "Lần kiểm tra thứ hạng đầu tiên thất bại nên không có kết quả nào để hiển thị cho chế độ xem này.",
+      "rankingEmptyRunDetails": "Xem chi tiết lần kiểm tra",
+      "rankingEmptyFailedRuns": "Xem các lần chạy thất bại",
+      "freshnessUnknown": "Không rõ độ phủ về mức độ mới của dữ liệu.",
+      "freshCoverage": "Mục tiêu đã xác định có dữ liệu mới: {count}.",
+      "invalidPreset": "Mẫu bảng điều khiển này không khả dụng. Hãy chọn một mẫu có sẵn.",
+      "scopeNotMeasured": "Phạm vi này chưa được xác định. Chưa tính chỉ số xếp hạng nào.",
+      "widgetLoadOnSave": "Hãy lưu bố cục này để tải dữ liệu của phần này.",
+      "healthUnknown": "Không có thông tin về tình trạng kiểm tra. Điều này không có nghĩa là không có lần thất bại nào.",
+      "budgetUnknown": "Không rõ trạng thái ngân sách. Chế độ xem này không khởi chạy lần kiểm tra tính phí nào.",
+      "preferenceUnavailable": "Bố cục bảng điều khiển đã lưu không khả dụng ở phiên bản này.",
+      "preferencePreserved": "Bố cục đã lưu và bản nháp của bạn vẫn được giữ. Việc lưu bị chặn cho đến khi bạn xem lại một bản sửa đổi hiện tại tương thích.",
+      "reloadPreference": "Tải lại bố cục đã lưu",
+      "preferenceReloadFailed": "Không thể tải lại bố cục đã lưu. Bản nháp của bạn vẫn được giữ.",
+      "preferenceRevision": "Bản sửa đổi bố cục hiện tại: {revision}",
+      "unsavedDraft": "Bản nháp bố cục chưa lưu. Bố cục đã lưu chưa thay đổi.",
+      "viewDetails": "Giới thiệu về chế độ xem này",
+      "viewHelp": "Chế độ xem này hiển thị các kết quả đã lưu. Nó không chạy lần kiểm tra nào.",
+      "viewHelpClose": "Đóng"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, other {# phút}}",
+      "hours": "{count, plural, other {# giờ}}",
+      "days": "{count, plural, other {# ngày}}",
+      "weeks": "{count, plural, other {# tuần}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Quay lại ứng dụng",
+        "description": "Trình theo dõi không thể hoàn tất yêu cầu này. Hãy thử lại, hoặc quay lại ứng dụng trong lúc trang này đang được khôi phục.",
+        "retry": "Thử lại",
+        "status": "500 - lỗi máy chủ",
+        "title": "Trình theo dõi gặp lỗi"
+      },
+      "notFound": {
+        "backToApp": "Quay lại ứng dụng",
+        "description": "Trang này có thể đã được chuyển đi, hoặc chưa từng tồn tại.",
+        "status": "404 - không tìm thấy",
+        "title": "Trang này không khả dụng"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Ngân sách chi tiêu của hệ thống đã hết.",
+      "budgetMissing": "Chưa có ngân sách chi tiêu cho dự án. Hãy nhờ chủ sở hữu dự án cấu hình ngân sách hằng tháng trong \"Cài đặt\" > \"Mức sử dụng\".",
+      "genericFallback": "Không thể hoàn tất thao tác.",
+      "rateLimited": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+      "serverComponentDigest": "Lần kiểm tra thất bại ở phía chúng tôi (mã tham chiếu {digest}). Hãy thử lại sau giây lát.",
+      "staleDeployment": "bisibility đã được cập nhật khi trang này đang mở. Hãy làm mới ứng dụng để tiếp tục. Mọi thay đổi chưa lưu sẽ bị mất.",
+      "verificationFailed": "Xác minh thất bại. Vui lòng thử lại.",
+      "usageReconciliationRequired": "Mức sử dụng của nhà cung cấp chưa được xác nhận đầy đủ. Hãy xem lại và đối soát lịch sử sử dụng trước khi bắt đầu một yêu cầu tính phí khác."
+    },
+    "firstCheck": {
+      "action": "Chạy lần kiểm tra đầu tiên",
+      "cancel": "Hủy",
+      "confirm": "Xác nhận và chạy",
+      "loading": "Đang tải chi tiết lần chạy...",
+      "manualRunDescription": "Lần chạy thủ công này bắt đầu kiểm tra ngay, ngoài lịch trình.",
+      "providerOrder": "Thứ tự nhà cung cấp dự phòng",
+      "providerOrderAriaLabel": "Thứ tự nhà cung cấp SERP dự phòng",
+      "retry": "Thử lại",
+      "starting": "Đang bắt đầu...",
+      "title": "Chạy lần kiểm tra đầu tiên",
+      "unavailable": "Chi tiết lần chạy không khả dụng.",
+      "errors": {
+        "checkInProgress": "Một lần kiểm tra thứ hạng cho từ khóa này đang được thực hiện.",
+        "keywordArchived": "Từ khóa này không còn khả dụng để kiểm tra thứ hạng.",
+        "loadPlan": "Không thể tải chi tiết lần chạy.",
+        "marketInactive": "Thị trường này đang không hoạt động và không thể chạy kiểm tra thứ hạng.",
+        "start": "Không thể bắt đầu lần kiểm tra thứ hạng đầu tiên."
+      },
+      "notices": {
+        "budgetExhausted": "Đã chạm giới hạn ngân sách kiểm tra thứ hạng hằng tháng.",
+        "noneReady": "Không có từ khóa nào sẵn sàng cho lần kiểm tra đầu tiên.",
+        "providerMissing": "Hãy chọn nguồn dữ liệu trước khi chạy kiểm tra.",
+        "raiseBudget": "Tăng ngân sách",
+        "sampleProject": "Dự án mẫu không chạy kiểm tra thật.",
+        "reviewUsage": "Xem mức sử dụng"
+      },
+      "scope": {
+        "allReady": "Tất cả sẵn sàng ({count, number})",
+        "budget": "Ngân sách",
+        "depth": "Độ sâu",
+        "depthValue": "Top {value, number}",
+        "desktop": "Máy tính",
+        "device": "Thiết bị",
+        "engine": "Công cụ tìm kiếm",
+        "google": "Google",
+        "firstKeyword": "Từ khóa đầu tiên",
+        "frequency": "Tần suất",
+        "location": "Địa điểm",
+        "mobile": "Di động",
+        "runAriaLabel": "Phạm vi chạy - {count, number} {count, plural, other {từ khóa}} sẵn sàng",
+        "title": "Phạm vi kiểm tra",
+        "queueDetail": "Từ khóa đầu tiên chạy ngay lập tức; {count, number} {count, plural, other {từ khóa}} còn lại sẽ vào hàng đợi kiểm tra."
+      },
+      "frequency": {
+        "custom_cron": "Cron tùy chỉnh",
+        "daily": "Hằng ngày",
+        "manual": "Thủ công",
+        "monthly": "Hằng tháng",
+        "paused": "Đã tạm dừng",
+        "weekly": "Hằng tuần"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} trên {cap}",
+        "budgetWithoutCap": "{spent} trong tháng này",
+        "estimated": "Chi phí ước tính",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Ứng dụng không thể hiển thị trang này. Hãy tải lại để thử lại.",
+      "retry": "Tải lại ứng dụng",
+      "title": "Đã xảy ra lỗi"
+    },
+    "humanVerification": {
+      "ariaLabel": "Xác minh người thật",
+      "complete": "Đã xác minh xong.",
+      "expired": "Xác minh đã hết hạn. Vui lòng hoàn tất lại.",
+      "failed": "Xác minh thất bại. Vui lòng thử lại.",
+      "unavailable": "Hiện không thể xác minh người thật."
+    },
+    "language": {
+      "english": "English",
+      "label": "Ngôn ngữ"
+    },
+    "localMonitors": {
+      "title": "Trình giám sát địa phương",
+      "create": "Tạo trình giám sát",
+      "edit": "Sửa trình giám sát",
+      "definition": "Cấu hình trình giám sát",
+      "subject": "Địa điểm kinh doanh",
+      "manageSubjects": "Quản lý địa điểm kinh doanh",
+      "reviewIntegrations": "Xem nhà cung cấp",
+      "setupOnly": "Thao tác này chỉ lưu cấu hình trình theo dõi, không chạy kiểm tra hay phát sinh phí.",
+      "noSubjects": "Hãy thêm một địa điểm kinh doanh đang hoạt động trước, rồi chủ động chọn địa điểm đó.",
+      "moreSubjects": "Xem thêm địa điểm kinh doanh",
+      "useCurrentIdentity": "Dùng danh tính địa điểm hiện tại",
+      "keywords": "Từ khóa",
+      "searchKeywords": "Tìm trong các từ khóa hiện có",
+      "search": "Tìm kiếm",
+      "selectedKeywords": "Đã chọn {count} (tối đa 20)",
+      "noKeywords": "Không có từ khóa nào trên trang này. Hãy thử tìm kiếm khác.",
+      "moreKeywords": "Xem thêm từ khóa",
+      "targetCount": "{count} tổ hợp từ khóa và điểm (tối đa 100)",
+      "validation": "Kiểm tra tên, địa điểm, từ khóa, tọa độ, ngôn ngữ được hỗ trợ, hệ điều hành, mức thu phóng bản đồ và tối đa 100 mục tiêu.",
+      "save": "Lưu cấu hình",
+      "saving": "Đang lưu…",
+      "cancel": "Hủy",
+      "status": "Trạng thái",
+      "points": "Điểm",
+      "revision": "Bản sửa đổi",
+      "visibility": "Hiển thị trình giám sát",
+      "activeOnly": "Trình giám sát đang hoạt động",
+      "includingArchived": "Bao gồm trình giám sát đã lưu trữ",
+      "moreMonitors": "Xem thêm trình giám sát",
+      "empty": "Chưa có trình giám sát nào. Hãy tạo một trình giám sát từ địa điểm kinh doanh hiện có.",
+      "readOnly": "Bạn có thể xem cấu hình này. Người chỉnh sửa dự án có thể thay đổi.",
+      "readError": "Không thể tải dữ liệu đã lưu. Hãy thử lại.",
+      "back": "Quay lại trình giám sát",
+      "archive": "Lưu trữ",
+      "archiveConfirm": "Lưu trữ trình theo dõi này? Cấu hình và lịch sử vẫn được giữ lại.",
+      "confirmArchive": "Xác nhận lưu trữ",
+      "mode": "Thiết lập lịch trình dự kiến đã lưu",
+      "launchUnavailable": "Chưa thể chạy kiểm tra từ trình giám sát này. Hãy xem nhà cung cấp để biết tình trạng khả dụng.",
+      "configuredPoints": "Điểm đã cấu hình",
+      "pointHelp": "Đây là các tọa độ lấy mẫu đã lưu. Chỉ xem được kết quả sau khi một lần chạy được liên kết trực tiếp với phiên bản này của trình theo dõi.",
+      "point": "Điểm",
+      "row": "Hàng",
+      "column": "Cột",
+      "result": "Kết quả đã ghi nhận",
+      "resultUnavailable": "Không có",
+      "definitionHistory": "Lịch sử cấu hình",
+      "revisionNumber": "Bản sửa đổi {revision}",
+      "showHistory": "Hiện các bản sửa đổi đã lưu",
+      "moreHistory": "Các bản sửa đổi cũ hơn",
+      "axesHelp": "Chọn hệ điều hành và mức thu phóng bản đồ cho Maps. Lưu các tùy chọn đã thay đổi sẽ tạo một bản sửa đổi; hãy xem chi phí và xác nhận lại trước khi chạy kiểm tra.",
+      "fields": {
+        "name": "Tên",
+        "latitude": "Vĩ độ trung tâm",
+        "longitude": "Kinh độ trung tâm",
+        "language": "Mã ngôn ngữ tìm kiếm",
+        "spacing": "Khoảng cách giữa các điểm (mét)",
+        "cutoff": "Số kết quả tối đa mỗi điểm",
+        "surface": "Nền tảng tìm kiếm",
+        "device": "Thiết bị",
+        "grid": "Kích thước lưới",
+        "subjectReference": "Tham chiếu địa điểm kinh doanh",
+        "identityRevision": "Bản sửa đổi danh tính địa điểm",
+        "engine": "Công cụ tìm kiếm",
+        "resultKind": "Loại kết quả",
+        "rankScale": "Thang vị trí",
+        "operatingSystem": "Hệ điều hành",
+        "zoom": "Thu phóng bản đồ",
+        "calendarReference": "Tham chiếu lịch",
+        "calendarEpoch": "Phiên bản lịch",
+        "frequency": "Tần suất",
+        "cron": "Biểu thức cron",
+        "timeOfDay": "Thời điểm trong ngày",
+        "timezone": "Múi giờ của lịch",
+        "jitter": "Độ lệch ngẫu nhiên của lịch trình",
+        "configuredDepth": "Độ sâu lịch đã cấu hình",
+        "providerPolicy": "Chính sách nhà cung cấp đã cấu hình",
+        "retainedGrid": "7 × 7 (lịch sử được giữ lại)",
+        "gridPilotHelp": "Bản thử nghiệm hỗ trợ lưới 1 × 1, 3 × 3 và 5 × 5. Lưới lớn hơn cần được phê duyệt riêng về phạm vi và ngân sách."
+      },
+      "surfaces": {
+        "maps": "Kết quả Maps",
+        "local_finder": "Kết quả Local Finder"
+      },
+      "devices": {
+        "desktop": "Máy tính",
+        "mobile": "Di động",
+        "unknown": "Thiết bị không xác định"
+      },
+      "states": {
+        "active": "Đang hoạt động",
+        "archived": "Đã lưu trữ"
+      },
+      "modes": {
+        "archived": "Lịch trình đã lưu trữ",
+        "manual": "Thủ công",
+        "paused": "Đã tạm dừng",
+        "scheduled": "Lịch trình dự kiến",
+        "unknown": "Không rõ"
+      },
+      "readiness": {
+        "archived": "Trình theo dõi này đã được lưu trữ.",
+        "subject_changed": "Địa điểm kinh doanh đã thay đổi. Hãy xem lại và lưu một bản sửa đổi mới.",
+        "keyword_changed": "Một từ khóa đã chọn đã thay đổi hoặc không còn khả dụng. Hãy xem lại lựa chọn.",
+        "manual": "Chưa bật thực thi định kỳ nào.",
+        "paused": "Lịch trình dự kiến đã lưu đang tạm dừng.",
+        "schedule_archived": "Lịch trình đã lưu hiện ở trạng thái lưu trữ. Các lần kiểm tra thủ công vẫn dùng trình theo dõi này.",
+        "definition_changed": "Lịch trình tham chiếu đến một cấu hình cũ hơn.",
+        "calendar_changed": "Lịch đã thay đổi hoặc không khả dụng. Hãy xem lại trước khi lên lịch."
+      },
+      "errors": {
+        "conflict": "Cấu hình đã lưu đã thay đổi. Hãy tải lại và xem lại trước khi lưu lần nữa.",
+        "invalid": "Một số trường cấu hình không hợp lệ. Hãy xem lại biểu mẫu.",
+        "forbidden": "Bạn không còn quyền thay đổi dự án này.",
+        "unavailable": "Địa điểm hoặc trình giám sát được yêu cầu không khả dụng. Hãy tải lại và thử lại."
+      },
+      "reload": "Tải lại cấu hình hiện tại",
+      "capturedScope": "Phạm vi đo lường đã lưu",
+      "capturedCalendar": "Lịch đã lưu",
+      "noSavedCalendar": "Chưa lưu lịch nào cho thiết lập dự kiến này.",
+      "unrestricted": "Không giới hạn",
+      "notSet": "Chưa đặt",
+      "metres": "{count} m",
+      "minutes": "{count} phút",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Mục Maps",
+        "listing": "Mục Local Finder"
+      },
+      "rankScales": {
+        "pack_slot": "Ô trong local pack",
+        "maps_organic": "Vị trí organic trong Maps",
+        "finder_organic": "Vị trí organic trong Local Finder",
+        "finder_group": "Nhóm mục Local Finder (gồm cả ô quảng cáo)"
+      },
+      "frequencies": {
+        "daily": "Hằng ngày",
+        "weekly": "Hằng tuần",
+        "monthly": "Hằng tháng",
+        "custom_cron": "Cron tùy chỉnh"
+      },
+      "manual": {
+        "title": "Chạy trình giám sát này",
+        "help": "Chọn một kết nối, xem lại tổng số tác vụ và phí nhà cung cấp, rồi xác nhận. Mở bảng này hoặc làm mới trạng thái đã lưu không liên hệ nhà cung cấp.",
+        "connection": "Kết nối nhà cung cấp",
+        "chooseConnection": "Chọn một kết nối",
+        "noConnection": "Hãy kết nối một nhà cung cấp được hỗ trợ trong mục \"Nhà cung cấp\" để chạy trình giám sát này.",
+        "preview": "Xem lại lần chạy",
+        "consent": "Xác nhận phí nhà cung cấp",
+        "taskCount": "Lần chạy này gửi {count} tác vụ từ khóa-điểm.",
+        "expires": "Báo giá hết hạn: {time}",
+        "consentHelp": "Xác nhận chỉ cho phép lần chạy này. Nó không bật lịch trình.",
+        "confirmLaunch": "Xác nhận và chạy",
+        "refreshRecorded": "Làm mới trạng thái đã lưu",
+        "noRun": "Chưa có lần chạy nào được lưu.",
+        "recordedRun": "Lần chạy đã lưu gần nhất",
+        "progress": "Đã hoàn tất {complete} trên {total} tác vụ",
+        "receiptHelp": "Trạng thái chấp nhận chưa rõ vẫn được giữ là chưa giải quyết. Làm mới không bao giờ gửi lại tác vụ hay thu thập kết quả từ nhà cung cấp.",
+        "keyword": "Từ khóa",
+        "point": "Điểm",
+        "coordinate": "Tọa độ",
+        "status": "Trạng thái đã lưu",
+        "pointNumber": "Điểm {number}",
+        "unknown": "Không rõ",
+        "nativeCents": "Cent Mỹ",
+        "errors": {
+          "forbidden": "Bạn không thể khởi chạy trình giám sát này.",
+          "invalid": "Hãy kiểm tra các cài đặt chạy đã chọn.",
+          "conflict": "Trình theo dõi hoặc kết nối tương ứng đã thay đổi. Hãy xem lại một lần chạy mới.",
+          "expired": "Báo giá đã hết hạn. Hãy xem lại một lần chạy mới.",
+          "unavailable": "Lần chạy này hiện không khả dụng. Hãy làm mới trạng thái đã lưu trước khi thử lại."
+        },
+        "unavailable": {
+          "capability_unregistered": "Tính năng tìm kiếm địa phương này chưa được đăng ký. Hãy chọn một cấu hình được hỗ trợ.",
+          "connection_unavailable": "Kết nối này không khả dụng. Hãy xem lại trong mục \"Nhà cung cấp\".",
+          "unsupported": "Nhà cung cấp không hỗ trợ cấu hình của trình theo dõi này. Hãy sửa cài đặt tìm kiếm tương ứng.",
+          "pricing_unavailable": "Chưa rõ toàn bộ phí nhà cung cấp. Không thể bắt đầu lần chạy tính phí.",
+          "worker_unavailable": "Worker thực thi đang bị tắt. Hãy bật worker trước khi xếp hàng một lần chạy."
+        },
+        "states": {
+          "awaiting_dispatch": "Đang chờ bắt đầu",
+          "cancelled": "Đã hủy",
+          "needs_provider_evidence": "Chưa rõ nhà cung cấp đã chấp nhận hay chưa",
+          "pending_reconciliation": "Bằng chứng cần được xem xét",
+          "accounting_pending": "Đang xác nhận phí nhà cung cấp",
+          "awaiting_collection": "Đã chấp nhận; đang chờ kết quả",
+          "owner_release_pending": "Đang hoàn tất kết quả đã lưu",
+          "complete": "Hoàn tất",
+          "unavailable": "Không khả dụng"
+        },
+        "queue": {
+          "queued": "Lần chạy đã vào hàng đợi. Tiến trình nền sẽ kiểm tra lại phạm vi và giá đã duyệt trước khi bắt đầu.",
+          "running": "Worker đang xử lý lần chạy này.",
+          "blocked": "Lần chạy này cần được xem xét. Kết quả đã lưu và các khoản phí chưa giải quyết vẫn được giữ lại.",
+          "complete": "Worker đã hoàn tất lần chạy này."
+        },
+        "loadingRecorded": "Đang tải trạng thái đã lưu…",
+        "activationRequired": "Hãy kích hoạt một gói trả phí để thực hiện thao tác này."
+      },
+      "recurring": {
+        "title": "Đo lường Local định kỳ",
+        "loading": "Đang tải lịch trình đã lưu…",
+        "unavailable": "Không thể xem lại lịch trình. Hãy tải lại và kiểm tra quyền truy cập, thay đổi nguồn hoặc cấu hình worker.",
+        "disabled": "Chế độ chạy tự động cho Local SEO đang bị tắt trên bản triển khai này. Người vận hành phải chủ động bật worker hiện có trước khi phê duyệt. Các lần chạy đã lưu vẫn có thể xem.",
+        "calendar": "Lịch",
+        "chooseCalendar": "Chọn một lịch có sẵn",
+        "projectTimezone": "Múi giờ của dự án",
+        "connection": "Kết nối khóa riêng",
+        "chooseConnection": "Chọn một kết nối",
+        "perOccurrence": "Tối đa mỗi lần đo (USD)",
+        "total": "Hạn mức báo giá tổng cộng (USD)",
+        "maximumOccurrences": "Số lần đo tối đa",
+        "validUntil": "Thời điểm kết thúc phê duyệt (giờ địa phương của bạn)",
+        "invalid": "Hãy xem lại các trường bắt buộc và giới hạn.",
+        "policy": "Phê duyệt đúng lưới và lịch này. Mỗi lần đo đến hạn sẽ nhận báo giá mới theo phiên bản giá và hạn mức đã ghi nhận. Các chu kỳ trọn vẹn bị bỏ lỡ sẽ được bỏ qua; các tác vụ đã được chấp nhận nhưng chưa rõ trạng thái sẽ chặn việc mua lặp lại. Các báo giá đã phát hành vẫn được tính dự phòng vào hạn mức tổng cộng, kể cả khi không có tác vụ nào được gửi.",
+        "review": "Xem lại phê duyệt định kỳ",
+        "next": "Lần đo đã cấu hình tiếp theo",
+        "validThrough": "Phê duyệt kết thúc",
+        "issuedCeiling": "Hạn mức báo giá đã phát hành",
+        "status": "Trạng thái đã lưu",
+        "noApproval": "Không có phê duyệt định kỳ tính phí nào đang hiệu lực cho thiết lập lịch trình dự kiến này.",
+        "tooManyChoices": "Số lựa chọn vượt quá giới hạn của biểu mẫu này. Hãy thu hẹp hoặc lưu trữ bớt lịch/kết nối trước khi xem lại.",
+        "pause": "Tạm dừng các lần đo trong tương lai",
+        "reviewNotice": "Xác nhận này cho phép thực hiện các lượt đo sau này đến thời điểm kết thúc đã chọn và trong các giới hạn đã đặt. Không có yêu cầu nào được gửi tới nhà cung cấp ở bước này.",
+        "capturedCalendar": "Lịch: {frequency}, {timezone}",
+        "quoted": "Báo giá chính xác hiện tại",
+        "approve": "Phê duyệt các lần đo định kỳ",
+        "cancel": "Hủy",
+        "states": {
+          "active": "Quyền đang hiệu lực",
+          "blocked": "Bị chặn; hãy xem lại",
+          "finished": "Quyền đã kết thúc"
+        },
+        "frequencies": {
+          "daily": "hằng ngày",
+          "weekly": "hằng tuần",
+          "monthly": "hằng tháng",
+          "custom_cron": "lịch tùy chỉnh"
+        },
+        "activationRequired": "Hãy kích hoạt một gói trả phí để thực hiện thao tác này."
+      },
+      "results": {
+        "title": "Kết quả lần chạy",
+        "history": "Lịch sử chạy",
+        "rank": "Thứ hạng doanh nghiệp đủ điều kiện",
+        "unknown": "Không rõ",
+        "evidence": "Bằng chứng",
+        "freshness": "Mức độ mới",
+        "observedAt": "Quan sát lúc",
+        "receipt": "Trạng thái biên nhận",
+        "points": "Điểm đã đo",
+        "grid": "Lưới điểm lấy mẫu",
+        "business": "Doanh nghiệp",
+        "nativeGroup": "Thứ hạng nhóm gốc",
+        "nativeAbsolute": "Thứ hạng tuyệt đối gốc",
+        "promotion": "Quảng cáo",
+        "identityMatch": "Khớp danh tính",
+        "pointEvidence": "Các mục của điểm được giữ lại",
+        "scope": "Phạm vi đã ghi lại",
+        "reason": "Lý do chất lượng",
+        "none": "Không có",
+        "observedRank": "Thứ hạng ghi nhận trước khi xét điều kiện về phạm vi",
+        "loading": "Đang tải dữ liệu đối chiếu đã lưu…",
+        "seedHelp": "Tọa độ là điểm gốc truy vấn được nhà cung cấp xác nhận. Chỉ từ tọa độ đó không thể xác định vị trí địa lý chính xác của người quan sát. Nếu thiếu xác nhận thì vẫn là không rõ.",
+        "unavailable": "Lần chạy đã lưu này không khả dụng cho dự án, trình giám sát hoặc thời điểm đã chọn.",
+        "empty": "Chưa có lần chạy nào được lưu. Để chạy, bạn phải chủ động xem trước và xác nhận chi phí.",
+        "asOf": "Báo cáo tính đến",
+        "accountingHelp": "Dữ liệu đối chiếu được chọn tính đến thời điểm báo cáo. Trạng thái biên nhận và hạch toán chi phí luôn hiển thị trạng thái hiện tại.",
+        "topN": "Top {n} theo dữ liệu ghi nhận",
+        "observedCoverage": "Độ phủ ghi nhận",
+        "dataCoverage": "Độ phủ dữ liệu mới",
+        "bounds": "Giới hạn mẫu",
+        "comparisonHelp": "Độ mới của dữ liệu được xác định theo chính sách hiện tại của dự án và cấu hình ban đầu đã lưu của trình theo dõi. Chỉ có thể so sánh khi các phạm vi đã ghi nhận tương thích.",
+        "exportCsv": "Xuất Local CSV v1",
+        "exportJson": "Xuất Local JSON v1",
+        "pointHistory": "Lịch sử điểm",
+        "pointHistoryHelp": "Các lần thử đã lưu cho đúng điểm, từ khóa, danh tính và chính sách này trong khoảng thời gian đã chọn. Phạm vi thay đổi sẽ bắt đầu một lịch sử riêng.",
+        "pointHistoryMore": "Tải các lần thử trước đó",
+        "evidenceStates": {
+          "positive": "Thứ hạng dương đã xác nhận",
+          "known_absent": "Đã xác nhận không xuất hiện",
+          "unknown": "Không rõ",
+          "unsupported": "Không được hỗ trợ",
+          "not_observed": "Không ghi nhận"
+        },
+        "freshnessStates": {
+          "fresh": "Mới",
+          "stale": "Cũ",
+          "unknown": "Không rõ"
+        },
+        "matchStates": {
+          "confirmed": "Đã xác nhận",
+          "candidate": "Đề xuất khớp",
+          "rejected": "Đã từ chối",
+          "unavailable": "Không khả dụng"
+        },
+        "promotionStates": {
+          "organic": "Tự nhiên",
+          "promoted": "Được quảng cáo",
+          "unknown": "Không rõ"
+        },
+        "reasonStates": {
+          "not_completed": "Chưa hoàn tất",
+          "unsupported": "Phạm vi không được hỗ trợ",
+          "missing_scope": "Thiếu dữ liệu xác nhận phạm vi",
+          "scope_mismatch": "Phạm vi khác nhau",
+          "missing_normalization": "Thiếu dữ liệu xác nhận từ bộ chuẩn hóa",
+          "invalid_position": "Vị trí gốc không hợp lệ",
+          "insufficient_depth": "Độ sâu thu thập quá nhỏ",
+          "current_scope_unavailable": "Phạm vi hiện tại không khả dụng",
+          "unproven_absence": "Chưa xác nhận được việc không xuất hiện",
+          "future_observation": "Quan sát trong tương lai",
+          "missing_observation_time": "Thiếu thời điểm ghi nhận"
+        },
+        "historyWindow": "Khoảng thời gian lịch sử",
+        "allHistory": "Toàn bộ lịch sử được giữ lại",
+        "historyDays": "{days} ngày qua",
+        "customHistory": "Khoảng tùy chỉnh",
+        "historyWindowHelp": "Các khoảng thời gian kết thúc tại thời điểm báo cáo đã lưu và dùng số ngày 24 giờ đã trôi qua. Ngày tháng dùng múi giờ báo cáo của bạn. Việc đọc lịch sử không chạy lượt quét nào.",
+        "historyBounds": "Từ {from} đến {to}",
+        "historyCount": "{count, plural, other {# lần chạy đã lưu trong khoảng này}}",
+        "matcherVersionMixed": "Lần quét này dùng các quy tắc khớp khác nhau. Kết quả từng điểm vẫn khả dụng; chỉ số xếp hạng tổng hợp không khả dụng."
+      },
+      "retry": {
+        "title": "Thử lại các điểm thất bại đã chọn",
+        "help": "Chỉ chọn các tác vụ gốc có dữ liệu xác nhận đã bị từ chối hoặc chưa từng được gửi. Đây là một lần chạy tính phí mới với báo giá mới. Với các tác vụ đã được chấp nhận hoặc chưa có kết luận, phải hoàn tất việc thu thập hoặc đối soát trong lần chạy gốc.",
+        "parentCount": "Lần chạy gốc: {count} mục tiêu.",
+        "childScope": "Lần thử lại đã chọn: {selected} trên {parent} mục tiêu gốc. Độ phủ chỉ mô tả phần đã chọn này.",
+        "selection": "Các điểm gốc",
+        "point": "Điểm {point}",
+        "confirm": "Xác nhận thử lại tập con tính phí",
+        "queued": "Đã xếp hàng thử lại: {id}",
+        "reasons": {
+          "eligible_rejected": "Đã chứng minh bị từ chối",
+          "eligible_unsent": "Đã chứng minh chưa từng gửi",
+          "accepted_original": "Đã chấp nhận: thu thập tác vụ gốc",
+          "unknown_acceptance": "Chưa rõ việc chấp nhận: đối soát tác vụ gốc",
+          "in_progress": "Tác vụ gốc đang được xử lý",
+          "accounting_pending": "Đang chờ hạch toán",
+          "reconciliation_pending": "Đang chờ đối soát",
+          "owner_retained": "Chủ sở hữu gốc vẫn được giữ lại",
+          "proof_unavailable": "Dữ liệu gốc xác nhận trạng thái kết thúc hiện không khả dụng"
+        }
+      },
+      "center": {
+        "title": "Tâm đo lường",
+        "help": "Chọn một địa điểm đã lưu để sao chép tọa độ. Doanh nghiệp được theo dõi vẫn giữ nguyên.",
+        "choose": "Chọn một địa điểm đã lưu",
+        "search": "Tìm theo tên hoặc địa chỉ",
+        "missingCoordinates": "Chưa lưu tọa độ",
+        "empty": "Chưa có tọa độ nào được lưu. Hãy thêm vào địa điểm kinh doanh hoặc nhập bên dưới.",
+        "manual": "Nâng cao: nhập tọa độ",
+        "previewEmpty": "Chọn một điểm tâm để xem trước các điểm đo lường.",
+        "preview": "{count, plural, other {# điểm dự kiến}}",
+        "previewSpacing": "Khoảng cách giữa các điểm: {metres} m",
+        "previewHelp": "Bố cục các điểm, hướng bắc ở phía trên. Chưa có kết quả nào được đo.",
+        "showPoints": "Xem tọa độ các điểm",
+        "previewInvalid": "Các cài đặt này không thể tạo lưới. Hãy kiểm tra tọa độ và khoảng cách giữa các điểm."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Chọn thị trường",
+      "paused": "Đã tạm dừng",
+      "add": "Thêm {count, plural, other {# thị trường}}",
+      "addMarkets": "Thêm thị trường",
+      "allLanguages": "Tất cả ngôn ngữ",
+      "cancel": "Hủy",
+      "catalog": "Danh mục",
+      "desktop": "Máy tính",
+      "estimateProviderCost": "Ước tính chi phí nhà cung cấp",
+      "languages": "Ngôn ngữ",
+      "location": "Địa điểm",
+      "locationCity": "Thành phố",
+      "locationClearSearch": "Xóa tìm kiếm địa điểm",
+      "locationCountries": "Quốc gia",
+      "locationNoMatching": "Không có địa điểm phù hợp. Hãy thử tên khác hoặc chọn quốc gia.",
+      "locationRegion": "Khu vực",
+      "locationRegionsAndCities": "Khu vực và thành phố",
+      "locationSearching": "Đang tìm địa điểm...",
+      "markets": "Thị trường",
+      "mobile": "Di động",
+      "moreLanguages": "Xem thêm ngôn ngữ",
+      "newMarket": "Thị trường mới",
+      "noMatchingLanguages": "Không có ngôn ngữ được hỗ trợ nào khớp với tìm kiếm đó.",
+      "noVolume": "không có lượng tìm kiếm/KD",
+      "researchUnavailable": "{language}: không có dữ liệu lượng tìm kiếm hoặc độ khó cho thị trường này - vị trí vẫn được theo dõi bình thường.",
+      "searchAllLanguages": "Tìm trong tất cả ngôn ngữ được hỗ trợ",
+      "searchMarkets": "Tìm thị trường...",
+      "searchMoreLanguages": "Tìm thêm ngôn ngữ",
+      "selected": "{count, plural, other {Đã chọn # thị trường}}",
+      "suggestedLanguages": "Ngôn ngữ gợi ý",
+      "suggestedOnly": "Chỉ gợi ý",
+      "tracked": "Đang theo dõi",
+      "trackedMarkets": "Thị trường đang theo dõi"
+    },
+    "measurementHelp": {
+      "explain": "Giải thích: {title}",
+      "close": "Đóng",
+      "glossary": "Giải thích đầy đủ: {title}",
+      "unknownVersion": "Định nghĩa chi tiết không khả dụng cho phiên bản này.",
+      "neutralDefinition": "Báo cáo này cho biết phép đo nào được sử dụng, nhưng định nghĩa chi tiết hiện không khả dụng.",
+      "contextLoading": "Đang tải ngữ cảnh báo cáo. Định nghĩa vẫn khả dụng.",
+      "contextError": "Không có ngữ cảnh báo cáo. Điều này không có nghĩa là kết quả bằng 0.",
+      "unknownValue": "Không rõ",
+      "counts": {
+        "expected": "Mục tiêu dự kiến",
+        "measured": "Mục tiêu đã ghi nhận và xác định được kết quả",
+        "ranked": "Mục tiêu có thứ hạng",
+        "knownAbsent": "Đã xác nhận không xuất hiện",
+        "unknown": "Kết quả không rõ",
+        "neverChecked": "Chưa từng ghi nhận",
+        "failed": "Lần thử thất bại",
+        "stale": "Quan sát đã cũ",
+        "unsupported": "Không được hỗ trợ",
+        "freshDeterminate": "Mục tiêu xác định có dữ liệu mới",
+        "comparable": "Mục tiêu ghép cặp có thể so sánh",
+        "metricEligible": "Mục tiêu đủ điều kiện tính chỉ số",
+        "unknownFreshness": "Mục tiêu không rõ mức độ mới"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Mức độ hiển thị organic",
+          "versions": {
+            "v1": {
+              "definition": "Chỉ số được quản lý theo phiên bản, dựa trên kết quả tìm kiếm tự nhiên ở 20 vị trí đầu tiên.",
+              "interpretation": "Hãy đọc chỉ số cùng với độ phủ ghi nhận, số mục tiêu có kết quả xác định còn mới và các mục tiêu có thể so sánh.",
+              "limitation": "Đây không phải lưu lượng truy cập hay khách hàng tiềm năng. Kết quả không rõ không có nghĩa là đã xác nhận không xuất hiện; chỉ riêng việc độ phủ thay đổi không chứng minh sự cải thiện."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Tỷ lệ Top 10 organic",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Tỷ lệ các mục tiêu xác định đủ điều kiện được xác nhận nằm trong Top 10 organic.",
+              "interpretation": "Khi đọc tỷ lệ, hãy đối chiếu số mục dự kiến, số mục đã đo và số mục có thứ hạng trong cùng một phạm vi.",
+              "limitation": "Mục tiêu không rõ không được tính là có thứ hạng hay không xuất hiện. Cùng một tỷ lệ phần trăm có thể phản ánh độ phủ khác nhau; việc so sánh cần một nhóm có thể so sánh."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Vị trí organic",
+          "versions": {
+            "help-v1": {
+              "definition": "Vị trí đã xác nhận của một liên kết trong kết quả tìm kiếm tự nhiên, theo thang xếp hạng đã nêu.",
+              "interpretation": "Chỉ so sánh vị trí giữa các lần đo có phạm vi tìm kiếm và phương pháp tương thích.",
+              "limitation": "Ô doanh nghiệp, hồ sơ Maps hay sự xuất hiện của một tính năng không phải là vị trí organic. Kết quả không rõ hoặc không xuất hiện sẽ không có vị trí giả."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Sự xuất hiện của tính năng tìm kiếm",
+          "versions": {
+            "help-v1": {
+              "definition": "Việc một khối trong kết quả tìm kiếm có được ghi nhận hay không, chẳng hạn kết quả Google địa phương: các doanh nghiệp hiển thị kèm bản đồ trong kết quả Google thông thường.",
+              "interpretation": "Việc khối xuất hiện và việc xác nhận mục tiêu trong khối đó được ghi nhận riêng.",
+              "limitation": "Không ghi nhận được khối, chưa xác nhận được doanh nghiệp, chưa rõ thông tin định danh và không hỗ trợ phép đo là các trạng thái khác nhau."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Kết quả Google địa phương",
+          "versions": {
+            "help-v1": {
+              "definition": "Các doanh nghiệp có bản đồ trong kết quả Google thông thường. Mỗi ô doanh nghiệp tương ứng với chi nhánh đã được xác nhận trực tiếp.",
+              "interpretation": "Lần ghi nhận được xác định dựa vào thông tin định danh ổn định của chi nhánh và khối, trang, ô trong kết quả ban đầu.",
+              "limitation": "Tên miền dùng chung hoặc tên tương tự chỉ là kết quả đề xuất. Kết quả được quảng cáo hoặc không rõ có quảng cáo hay không thì không đủ điều kiện là organic; Maps và Local Finder dùng các thang riêng."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Vị trí trên Maps",
+          "versions": {
+            "help-v1": {
+              "definition": "Vị trí đã xác nhận của hồ sơ doanh nghiệp trên Google Maps, theo thang xếp hạng riêng của nền tảng này.",
+              "interpretation": "Hãy tách riêng dữ liệu ghi nhận trên Maps khỏi kết quả Google thông thường và Local Finder.",
+              "limitation": "Giải thích này không có nghĩa là phép đo Maps khả dụng. Phép đo không được hỗ trợ không có nghĩa là doanh nghiệp không xuất hiện hay có thứ hạng bằng 0."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Vị trí trên Local Finder",
+          "versions": {
+            "help-v1": {
+              "definition": "Vị trí hồ sơ đã xác nhận trong chế độ xem mở rộng kết quả địa phương của Google, theo thang riêng.",
+              "interpretation": "Hãy tách riêng dữ liệu ghi nhận trên Local Finder khỏi các vị trí doanh nghiệp trong kết quả thông thường và khỏi Maps.",
+              "limitation": "Giải thích này không bật phép đo Local Finder. Các lần ghi nhận không rõ hoặc không được hỗ trợ không chứng minh việc không xuất hiện."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Vị trí trung bình (có thứ hạng)",
+          "versions": {
+            "help-v1": {
+              "definition": "Vị trí trung bình của các mục tiêu có thứ hạng dương đã xác nhận trong một phạm vi và thang xếp hạng tương thích.",
+              "interpretation": "Hãy đọc số lượng có thứ hạng và độ phủ cùng với giá trị trung bình.",
+              "limitation": "Không gán vị trí 0 hoặc 101 cho mục tiêu không xuất hiện hoặc chưa xác định được kết quả. Chỉ riêng việc mất dữ liệu ghi nhận không đủ để kết luận có cải thiện."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Thời điểm ghi nhận",
+          "versions": {
+            "help-v1": {
+              "definition": "Thời điểm ghi nhận kết quả tìm kiếm, không phải thời điểm đọc báo cáo hay dữ liệu trong bộ nhớ đệm.",
+              "interpretation": "Mốc thời gian được yêu cầu, thời điểm lưu bản ghi, thời điểm ghi nhận kết quả và mốc dữ liệu của báo cáo có ý nghĩa khác nhau.",
+              "limitation": "Đọc kết quả trong bộ nhớ đệm không tạo lần ghi nhận mới và không làm mới dữ liệu cũ. Các mốc thời gian lịch sử bị thiếu vẫn là không rõ."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Chất lượng và độ phủ dữ liệu",
+          "versions": {
+            "help-v1": {
+              "definition": "Độ phủ ghi nhận tính trên dữ liệu đã lưu có kết quả xác định. Để tính độ phủ dữ liệu còn mới, cần chỉ định chính sách về độ mới.",
+              "interpretation": "Hãy xem riêng số mục tiêu dự kiến, số đã ghi nhận, số có kết quả xác định còn mới, số chưa rõ kết quả và số có thể so sánh. Số mục tiêu có thể so sánh chỉ tính các mục tiêu đã ghép cặp, không phản ánh độ phủ.",
+              "limitation": "Độ mới chưa rõ không có nghĩa là dữ liệu mới. Một lần thử thất bại có thể cùng tồn tại với một lần ghi nhận thành công được giữ lại; các chỉ số chất lượng không nhất thiết tách biệt nhau."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Thay đổi có thể so sánh",
+          "versions": {
+            "help-v1": {
+              "definition": "Sự thay đổi giữa các lần ghi nhận có phạm vi, phương pháp, định danh và dữ liệu đối chiếu tương thích.",
+              "interpretation": "Hãy xem số mục tiêu đã ghép cặp và có thể so sánh, cùng với ngày ghi nhận ban đầu. Thay đổi theo điểm phần trăm khác với thay đổi theo phần trăm tương đối.",
+              "limitation": "Không tính là biến động thứ hạng thông thường nếu thiếu mốc cơ sở, phạm vi thay đổi hoặc mục tiêu mới xuất hiện, không còn xuất hiện hay xuất hiện trở lại. Chỉ riêng thay đổi về các mục có mặt trong kết quả không đủ để kết luận thứ hạng đã cải thiện."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "URL ghi nhận được và URL mong muốn",
+          "versions": {
+            "help-v1": {
+              "definition": "URL ghi nhận được là URL của trang thực sự tìm thấy trong lần ghi nhận đó. URL mong muốn là URL đã cấu hình làm mục tiêu.",
+              "interpretation": "Khi xem kết quả của từng lần kiểm tra trước đây, hãy dùng URL đã ghi nhận trong lần đó.",
+              "limitation": "Không thể dùng URL hiện tại hoặc URL mong muốn để thay cho URL còn thiếu trong dữ liệu ghi nhận trước đây. Dữ liệu đối chiếu bị thiếu vẫn không khả dụng."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Mức sử dụng và chi phí nhà cung cấp",
+          "versions": {
+            "help-v1": {
+              "definition": "Ước tính trước khi thực thi khác với mức sử dụng hoặc chi phí nhà cung cấp đã xác nhận sau khi quyết toán.",
+              "interpretation": "Đọc từng khoản theo đơn vị gốc tương ứng. Chi phí nhà cung cấp, khoản tính cho khách hàng và credit của ứng dụng là các thước đo riêng biệt.",
+              "limitation": "Hạn mức tìm kiếm không phải USD. Khoản phí không rõ không phải bằng 0; một lần đọc từ bộ nhớ đệm không phải là yêu cầu tính phí mới. Phần trợ giúp không lấy giá hiện tại hay chạy kiểm tra."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Độ sâu kết quả",
+          "versions": {
+            "help-v1": {
+              "definition": "Phạm vi kết quả được yêu cầu khác với phạm vi mà dữ liệu ghi nhận xác nhận là đầy đủ.",
+              "interpretation": "Hãy đánh giá việc một mục tiêu không xuất hiện dựa trên phạm vi đã ghi nhận, loại kết quả, thang xếp hạng và dữ liệu dùng để xác nhận tính đầy đủ.",
+              "limitation": "Chỉ riêng độ sâu được yêu cầu không chứng minh việc không xuất hiện. Tính đầy đủ chưa rõ vẫn là chưa rõ; tính đầy đủ của kết quả organic không chứng minh tính đầy đủ của khối kết quả địa phương."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Địa điểm tìm kiếm",
+          "versions": {
+            "help-v1": {
+              "definition": "Nơi lượt tìm kiếm được mô phỏng; khác với địa chỉ doanh nghiệp hoặc danh tính chi nhánh.",
+              "interpretation": "Hãy xem cả phạm vi tìm kiếm đã cấu hình và phạm vi thực tế khi nhà cung cấp thay thế địa điểm.",
+              "limitation": "Một lần ghi nhận cho một thành phố không bao phủ mọi điểm trong thành phố đó. Dữ liệu thay thế ở cấp quốc gia không phải là dữ liệu xác nhận cho thành phố được yêu cầu."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Lịch trình và làm mới",
+          "versions": {
+            "help-v1": {
+              "definition": "Lịch trình gửi yêu cầu ghi nhận mới. Làm mới chế độ xem chỉ đọc dữ liệu báo cáo đã lưu.",
+              "interpretation": "Hãy xem thời điểm ghi nhận gốc và chính sách độ mới được chỉ định rõ tách biệt với thời điểm làm mới chế độ xem.",
+              "limitation": "Mở phần trợ giúp hoặc xem một widget không chạy kiểm tra qua nhà cung cấp, không đổi lịch trình và không biến dữ liệu ghi nhận trong bộ nhớ đệm thành lần ghi nhận mới."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Mức độ hiển thị organic",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Chỉ số được quản lý theo phiên bản, dựa trên kết quả tìm kiếm tự nhiên ở 20 vị trí đầu tiên.",
+              "interpretation": "Hãy đọc chỉ số cùng với độ phủ ghi nhận, số mục tiêu có kết quả xác định còn mới và các mục tiêu có thể so sánh.",
+              "limitation": "Đây không phải là lưu lượng truy cập hay số khách hàng tiềm năng. Kết quả chưa rõ không đồng nghĩa với việc đã xác nhận không xuất hiện. Chỉ riêng thay đổi về độ phủ không chứng minh có cải thiện."
+            },
+            "visibility-top20-v2": {
+              "definition": "Sức mạnh xếp hạng có trọng số theo lượng tìm kiếm trong Top 20 của Google.",
+              "interpretation": "100% nghĩa là mọi từ khóa được đo đều xếp hạng nhất. Các vị trí đã xác nhận từ các lần kiểm tra Top 10 cũng được tính.",
+              "limitation": "Nếu thiếu kết quả, hãy coi là chưa xác định, trừ khi độ phủ đủ để xác nhận không xuất hiện trong 20 vị trí đầu. Hãy xem độ phủ cùng với điểm số này."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Thị phần hiển thị của đối thủ cạnh tranh",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Tỷ trọng của tên miền được chọn trong tổng điểm Top 10 tuyến tính có trọng số theo lượng tìm kiếm của các tên miền đã chọn.",
+              "interpretation": "Mọi tên miền dùng cùng một nhóm từ khóa đủ điều kiện và cùng một bộ trọng số. Hãy xem tỷ lệ phần trăm cùng với độ phủ ghi nhận và độ phủ dữ liệu còn mới.",
+              "limitation": "Đây là chỉ số tương đối giữa các tên miền đã chọn, không phải thị phần, lưu lượng truy cập hay khách hàng tiềm năng. Dữ liệu ghi nhận chưa xác định được kết quả hoặc đã cũ đều bị loại. Nếu tổng điểm bằng 0, hệ thống không tính tỷ lệ phần trăm. Phiên bản 2 thay đổi cách xử lý trước đây đối với trường hợp thiếu lượng tìm kiếm hoặc dữ liệu ghi nhận chưa đầy đủ."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Cài đặt đo lường",
+      "displayHelp": "Sửa, đọc hoặc ẩn chế độ xem này không khởi chạy phép đo hay thay đổi lịch trình.",
+      "readOnly": "Bạn có thể xem lại cài đặt. Không thể thay đổi phép đo và lịch trình.",
+      "manualOnly": "Chỉ đo thủ công; không có lịch trình nào được tạo tại đây.",
+      "enabled": "Đã bật",
+      "paused": "Đã tạm dừng",
+      "unavailable": "Tùy chọn không khả dụng",
+      "invalidSettings": "Hãy xem lại các cài đặt được đánh dấu. Dùng thời gian, múi giờ, lựa chọn lịch được hỗ trợ và độ lệch ngẫu nhiên từ 0 đến 120 phút.",
+      "preview": "Xem lại báo giá phép đo",
+      "cancel": "Hủy",
+      "selectionChanged": "Phạm vi đã chọn đã thay đổi. Hãy đóng rồi mở lại các tùy chọn này.",
+      "quoteReview": "Xem lại báo giá và phạm vi",
+      "scopeReview": "Phạm vi đã cấu hình và phạm vi thực tế",
+      "configured": "Phạm vi đã cấu hình",
+      "effective": "Phạm vi hiệu lực",
+      "effectiveUnknown": "Chưa rõ phạm vi thực tế. Phạm vi đã cấu hình không xác nhận được vị trí địa lý mà nhà cung cấp dùng để truy vấn.",
+      "geoHelp": "Việc chọn một thành phố hoặc một điểm chỉ xác định một phạm vi truy vấn, không có nghĩa là đo trên toàn bộ khu vực. Địa chỉ chi nhánh và địa điểm tìm kiếm là hai thông tin riêng biệt.",
+      "counts": "{keywords} từ khóa; {targets} mục tiêu; {eligible} mục tiêu đủ điều kiện.",
+      "overlaps": "{count} lần chạy đang hoạt động khác trùng với lựa chọn này.",
+      "manualEstimate": "Ước tính mức sử dụng cho một lần chạy thủ công",
+      "amountUnknown": "Chưa rõ số lượng",
+      "estimateHelp": "Đây là ước tính theo đơn vị gốc của từng nhà cung cấp, không phải mức sử dụng đã xác nhận. Mức ước tính một phần chỉ tính các mục tiêu đã biết; chưa rõ không bao giờ có nghĩa là bằng 0. Không gộp các đơn vị tiền tệ hay đơn vị khác nhau.",
+      "scheduleForecast": "Dự báo lịch trình",
+      "calendarWindow": "{count} lần đến hạn từ {start} đến {end} ({timezone}), do lịch của máy chủ cung cấp.",
+      "nextRun": "Lần chạy dự kiến tiếp theo: {time} ({timezone}).",
+      "nextRunUnknown": "Chưa xác định được lần chạy tiếp theo.",
+      "noScheduleForecast": "Chưa có dự báo lịch trình.",
+      "quoteMetadata": "Tính năng hỗ trợ {capability}; đơn giá {rate}; báo giá hết hạn {expiry}.",
+      "budgetRecheck": "Ngân sách và các điều kiện thực thi được kiểm tra lại khi khởi chạy. Báo giá không phải là khoản giữ chỗ hay khoản phí đã chốt.",
+      "scheduleDraft": "Lịch trình tương lai",
+      "scheduleHelp": "Chỉnh sửa bản nháp này không làm thay đổi lịch trình hiện tại. Khi lưu, các lần chạy trong tương lai sẽ thay đổi và không bao giờ bắt đầu quét ngay.",
+      "manualLaunch": "Khởi chạy một lần đo thủ công",
+      "manualConsent": "Tôi đã xem lại đúng phạm vi và ước tính gốc này; yêu cầu một lần chạy thủ công.",
+      "launch": "Yêu cầu chạy thủ công",
+      "saveSchedule": "Lưu thiết lập lịch trình tương lai",
+      "scheduleConsent": "Tôi đã xem lại lịch và các ước tính; áp dụng thay đổi này cho các lần chạy trong tương lai.",
+      "saveScheduleButton": "Lưu lịch trình tương lai",
+      "recoverLaunch": "Khôi phục đúng yêu cầu khởi chạy đó",
+      "recoverSchedule": "Khôi phục đúng thao tác lưu lịch trình đó",
+      "actionFailed": "Không thể xác nhận thao tác. Bản nháp của bạn vẫn được giữ lại.",
+      "revisionConflict": "Bản sửa đổi cài đặt đã thay đổi: bản nháp {base}, hiện tại {current}.",
+      "reviewConflictHelp": "Hãy so sánh cài đặt hiện tại với bản nháp của bạn. Giữ bản nháp sẽ chuyển sang bản sửa đổi đã xem và cần báo giá mới.",
+      "reviewCurrent": "Làm mới cài đặt hiện tại",
+      "keepDraftNewRevision": "Giữ bản nháp với bản sửa đổi đã xem",
+      "current": "Hiện tại",
+      "yourDraft": "Bản nháp của bạn",
+      "fields": {
+        "provider": "Nhà cung cấp",
+        "surface": "Kết quả Google",
+        "geo": "Địa điểm tìm kiếm",
+        "language": "Ngôn ngữ tìm kiếm",
+        "device": "Thiết bị",
+        "depth": "Độ sâu yêu cầu",
+        "enabled": "Bật các lần đo theo lịch trong tương lai",
+        "frequency": "Tần suất",
+        "timezone": "Múi giờ của lịch trình",
+        "timeOfDay": "Giờ địa phương (HH:mm)",
+        "jitter": "Số phút lệch ngẫu nhiên",
+        "weekday": "Thứ trong tuần",
+        "dayOfMonth": "Ngày trong tháng",
+        "cron": "Biểu thức cron tùy chỉnh"
+      },
+      "devices": {
+        "desktop": "Máy tính",
+        "mobile": "Di động"
+      },
+      "surfaces": {
+        "web_serp": "Kết quả web Google",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Quốc gia",
+        "region": "Khu vực",
+        "city": "Thành phố",
+        "point": "Điểm"
+      },
+      "cadences": {
+        "daily": "Hằng ngày",
+        "weekly": "Hằng tuần",
+        "monthly": "Hằng tháng",
+        "custom_cron": "Cron tùy chỉnh"
+      },
+      "weekdays": {
+        "Monday": "Thứ Hai",
+        "Tuesday": "Thứ Ba",
+        "Wednesday": "Thứ Tư",
+        "Thursday": "Thứ Năm",
+        "Friday": "Thứ Sáu",
+        "Saturday": "Thứ Bảy",
+        "Sunday": "Chủ Nhật"
+      },
+      "units": {
+        "cents": "cent",
+        "searches": "lượt tìm kiếm",
+        "test": "đơn vị thử nghiệm"
+      },
+      "certainty": {
+        "estimate": "Ước tính",
+        "partial": "Tổng tạm tính đã biết; còn {count} mục tiêu chưa rõ",
+        "unknown": "Chưa rõ ước tính cho {count} mục tiêu"
+      },
+      "sources": {
+        "project": "Kế thừa từ dự án",
+        "schedule": "Kế thừa từ lịch trình",
+        "keyword": "Kế thừa từ từ khóa",
+        "explicit": "Ghi đè chỉ định",
+        "unknown": "Chưa rõ nguồn"
+      },
+      "basis": {
+        "resolved_request": "Các tùy chọn hiệu lực mô tả yêu cầu đã được xác định theo kế hoạch, không phải định vị địa lý Google đã được xác minh.",
+        "retained_observation": "Phạm vi thực tế dựa trên dữ liệu ghi nhận đã lưu, không xác nhận phạm vi của lần chạy tiếp theo.",
+        "unknown": "Chưa có dữ liệu xác nhận phạm vi thực tế."
+      },
+      "effectiveAt": "Dữ liệu đối chiếu về phạm vi được ghi nhận lúc {time}.",
+      "degradation": {
+        "none": "Không ghi nhận tình trạng suy giảm phạm vi cụ thể nào. Điều này không đảm bảo kết quả trong tương lai sẽ đầy đủ.",
+        "location_coarsened": "Địa điểm hiệu lực rộng hơn mức đã cấu hình; không thể so sánh như thành phố/điểm đã cấu hình.",
+        "location_unverified": "Chưa xác minh địa điểm của nhà cung cấp.",
+        "language_unverified": "Chưa xác minh ngôn ngữ tìm kiếm hiệu lực.",
+        "device_unverified": "Chưa xác minh thiết bị hiệu lực.",
+        "point_unverified": "Chưa chứng minh được điểm hiệu lực; không suy ra mức bao phủ điểm chính xác.",
+        "scope_unknown": "Chưa rõ phạm vi thực tế."
+      },
+      "phases": {
+        "previewing": "Đang đọc báo giá…",
+        "launching": "Đang yêu cầu chạy…",
+        "saving_schedule": "Đang lưu thiết lập lịch trình…",
+        "launch_unknown": "Chưa rõ kết quả khởi chạy. Hãy giữ yêu cầu này và khôi phục bằng chính khóa đó. Không tạo thêm yêu cầu trả phí khác.",
+        "schedule_unknown": "Chưa rõ kết quả lưu. Hãy giữ lại và khôi phục yêu cầu này trước khi gửi yêu cầu lưu mới.",
+        "started": "Đã yêu cầu chạy; đây không phải mức sử dụng nhà cung cấp đã xác nhận.",
+        "saved": "Đã lưu lịch trình tương lai; không có lần quét thủ công nào được bắt đầu.",
+        "error": "Không thể đọc báo giá. Bản nháp của bạn vẫn được giữ lại.",
+        "conflict": "Xung đột cài đặt cần xem lại dữ liệu hiện tại.",
+        "blocked": "Thao tác bị chặn.",
+        "saving_intent": "Đang lưu cài đặt mặc định cho tương lai…",
+        "intent_unknown": "Không thể xác nhận thao tác lưu. Hãy khôi phục đúng thao tác đó trước khi thay đổi phạm vi."
+      },
+      "blocks": {
+        "no_provider": "Không có nhà cung cấp nào đã kết nối.",
+        "provider_disabled": "Kết nối đã cấu hình đang bị tắt.",
+        "needs_reauth": "Kết nối đã cấu hình cần được cấp quyền.",
+        "unsupported_surface": "Bộ điều hợp đã triển khai này không hỗ trợ nền tảng tìm kiếm đã chọn.",
+        "capability_changed": "Phiên bản tính năng hỗ trợ đã thay đổi; hãy trực tiếp xem lại nhà cung cấp/nền tảng tìm kiếm rồi xem trước lại.",
+        "unsupported_device": "Thiết bị đã chọn không được hỗ trợ.",
+        "unsupported_geo": "Địa điểm đã chọn không được hỗ trợ.",
+        "unsupported_language": "Ngôn ngữ tìm kiếm đã chọn không được hỗ trợ.",
+        "unsupported_depth": "Độ sâu đã chọn không được hỗ trợ.",
+        "ambiguous_capability": "Thông tin về năng lực hỗ trợ chưa rõ ràng; không có tùy chọn nào được tự động chọn.",
+        "settings_conflict": "Cài đặt đã thay đổi; hãy xem lại bản sửa đổi hiện tại và yêu cầu báo giá lại.",
+        "preview_required": "Hãy yêu cầu và xem báo giá hiện tại trước.",
+        "invalid_quote": "Báo giá chưa có đủ dữ liệu hợp lệ để xác nhận phạm vi, chi phí và lịch trình. Hãy tạo lại bản xem trước.",
+        "preview_expired": "Báo giá đã hết hạn. Hãy xem trước lại.",
+        "preview_mismatch": "Phạm vi hoặc giá đã thay đổi. Hãy xem trước lại.",
+        "rate_changed": "Phiên bản đơn giá đã thay đổi. Hãy xem trước lại.",
+        "rate_unavailable": "Phiên bản đơn giá hiện tại không khả dụng. Không có giá nào được giả định.",
+        "budget_missing": "Thiếu ngân sách bắt buộc.",
+        "budget_exhausted": "Ngân sách hiện tại đã hết.",
+        "usage_reconciliation_required": "Cần đối soát mức sử dụng trước khi thực hiện tác vụ trả phí.",
+        "duplicate": "Đã có một lần chạy đang hoạt động bao phủ lựa chọn này.",
+        "budget_blocked": "Ngân sách đang chặn lần khởi chạy này.",
+        "nothing_eligible": "Không có mục tiêu nào đủ điều kiện cho lần chạy thủ công này.",
+        "payment_already_executed": "Khoản thanh toán này đã được dùng cho một lần chạy.",
+        "payment_unavailable": "Không có thông tin thanh toán cho nhà cung cấp này. Hãy kiểm tra nguồn thanh toán trong Mức sử dụng.",
+        "cost_limit_exceeded": "Thao tác ước tính vượt quá giới hạn chi phí.",
+        "sample_project": "Dự án mẫu không thể khởi chạy các lần đo trả phí.",
+        "preview_failed": "Không thể đọc báo giá. Bản nháp của bạn vẫn được giữ lại.",
+        "action_failed": "Không thể xác nhận thao tác.",
+        "invalid_settings": "Máy chủ đã từ chối và không lưu các cài đặt này.",
+        "forbidden": "Bạn không có quyền thay đổi các cài đặt này.",
+        "unsupported_capability": "Máy chủ đã từ chối một tính năng không được hỗ trợ.",
+        "measurement_policy_unconfigured": "Hãy cấu hình chính sách đo lường trước khi chạy các lần kiểm tra mới.",
+        "measurement_policy_unsupported": "Chính sách đo lường không còn khớp với các bộ điều hợp hiện tại. Hãy xem lại và cấu hình lại.",
+        "save_intent_first": "Hãy lưu mặc định về địa điểm, ngôn ngữ hoặc thiết bị trước, rồi xem lại lịch trình.",
+        "scheduler_calendar_unavailable": "Dự báo cho chế độ lập lịch hiện tại không khả dụng. Bạn vẫn có thể chạy thủ công và chủ động tạm dừng lịch trình."
+      },
+      "recoverIntent": "Khôi phục đúng thao tác lưu mặc định đó",
+      "hostSchedule": "Lịch trình cần xem lại",
+      "intentConsent": "Tôi đã xem lại các mặc định tương lai và mọi ước tính chưa rõ.",
+      "scheduleScope": "Toàn bộ lịch trình: {keywords} từ khóa, {targets} mục tiêu trên {locations} địa điểm, {languages} ngôn ngữ và {devices} thiết bị.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Hãy cấu hình chính sách đo lường trước khi xem lại một lần chạy.",
+        "measurement_policy_unsupported": "Chính sách đã lưu cần được xem lại cho bộ điều hợp nhà cung cấp hiện tại.",
+        "source_unavailable": "Không có cài đặt mục tiêu hoặc nhà cung cấp hiện tại.",
+        "settings_revision_unavailable": "Giao diện điều khiển này không thể hiển thị phiên bản cài đặt hiện tại.",
+        "default_geo_unavailable": "Khu vực địa lý mặc định không có trong thị trường đang hoạt động nào.",
+        "defaults_missing": "Chưa cấu hình mặc định của dự án.",
+        "needs_reauth": "Kết nối nhà cung cấp cần xác thực lại.",
+        "provider_disabled": "Các kết nối nhà cung cấp đang bị tắt.",
+        "provider_disconnected": "Chưa có kết nối nhà cung cấp nào sẵn sàng.",
+        "provider_missing": "Chưa cấu hình kết nối nhà cung cấp nào.",
+        "unsupported_capability": "Tính năng hỗ trợ của bộ điều hợp đã chọn không khả dụng."
+      },
+      "intentScopeHelp": "Thay đổi này không tạo mới hay thay đổi đích nhắm của mục tiêu hiện có nào. {count} mục tiêu hiện có kế thừa độ sâu của dự án.",
+      "intentHelp": "Địa điểm, ngôn ngữ và thiết bị áp dụng cho các mục tiêu mới. Độ sâu áp dụng cho các mục tiêu kế thừa thiết lập này. Thao tác lưu sẽ giữ nguyên định danh mục tiêu hiện có và không khởi chạy lần quét nào. Nhà cung cấp được chọn trong lần chạy thủ công hoặc lịch trình đã chọn.",
+      "existingCalendar": "Chu kỳ lịch trình hiện có",
+      "intentForecastUnknown": "Chưa rõ mức sử dụng định kỳ trong tương lai khi đổi độ sâu kế thừa. Báo giá thủ công và báo giá lịch trình đã chọn được tính riêng.",
+      "readFailed": "Không thể tải cài đặt hiện tại. Bản nháp của bạn vẫn được giữ lại.",
+      "configurePolicy": "Cấu hình chính sách đo lường",
+      "saveIntent": "Lưu mặc định của dự án",
+      "quoteExpires": "Báo giá có hiệu lực đến {expiry}.",
+      "saveIntentButton": "Lưu mặc định",
+      "defaultDepthReview": "Độ sâu hiện tại của dự án: {current}. Khi lưu các mặc định này, độ sâu sẽ là {chosen}.",
+      "capabilityEvidence": {
+        "title": "Những gì bộ điều hợp này có thể lưu giữ",
+        "retained_provider_ids": "ID nhà cung cấp ổn định chỉ có khi xuất hiện trong kết quả đã lưu.",
+        "unavailable": "Bộ điều hợp này không cung cấp ID địa điểm ổn định.",
+        "organic_group_and_provider_axes_when_retained": "Thứ hạng nhóm kết quả organic và trục vị trí của nhà cung cấp vẫn tách biệt khi được lưu giữ.",
+        "organic_group": "Bộ điều hợp này cung cấp thứ hạng nhóm kết quả organic.",
+        "coverage": "Độ phủ của từng loại kết quả được xác nhận riêng dựa trên siêu dữ liệu đã lưu của lần ghi nhận.",
+        "pagination": "Để xác nhận không xuất hiện cần có chuỗi kết quả đầu hoàn chỉnh đã ghi nhận; chỉ riêng độ sâu yêu cầu là chưa đủ.",
+        "freshness": "Cần có bản ghi chính sách và mốc thời gian của nhà cung cấp để xác định độ mới. Nếu thiếu dữ liệu xác nhận thì độ mới vẫn chưa xác định."
+      },
+      "excluded": {
+        "paused": "Lịch trình đã tạm dừng",
+        "manual": "Lịch trình chỉ chạy thủ công",
+        "in_progress": "Đang thực hiện",
+        "no_provider": "Không có nhà cung cấp có thể chạy",
+        "other_project": "Ngoài dự án này",
+        "keyword_archived": "Từ khóa đã lưu trữ",
+        "market_inactive": "Thị trường không hoạt động"
+      },
+      "excludedTitle": "Mục tiêu bị loại trừ",
+      "impact": {
+        "scope_changed": "Khi thay đổi địa điểm, ngôn ngữ, thiết bị hoặc nền tảng tìm kiếm, cần có dữ liệu độc lập để xác nhận định nghĩa trước khi so sánh với dữ liệu lịch sử. Các lần ghi nhận cũ vẫn được giữ lại.",
+        "policy_changed": "Chính sách về độ sâu hoặc nhà cung cấp đã thay đổi. Khả năng so sánh phụ thuộc vào các định nghĩa đã lưu; không suy ra từ bản xem trước này.",
+        "cadence_only": "Chỉ tần suất thay đổi. Phạm vi mục tiêu được giữ nguyên; chất lượng lịch sử vẫn dựa trên các định nghĩa đã ghi lại.",
+        "unchanged": "Phạm vi và tần suất đã chọn khớp với mốc cơ sở. Chất lượng lịch sử vẫn dựa trên các định nghĩa đã ghi lại."
+      },
+      "recovery": {
+        "provider": "Xem lại kết nối nhà cung cấp",
+        "market": "Xem lại các thị trường đang hoạt động",
+        "defaults": "Xem lại mặc định của dự án",
+        "policy": "Cấu hình chính sách đo lường",
+        "review": "Tải lại cài đặt hiện tại"
+      },
+      "runAccepted": "Đã lưu lần chạy cho {keywords} từ khóa và {targets} mục tiêu.",
+      "runReceipt": "Biên nhận lần chạy đã lưu",
+      "runReceiptHelp": "Tác vụ trong hàng đợi chưa phải là một lần ghi nhận đã hoàn tất. Mở lần chạy đã lưu để xem mục nào được chấp nhận, bị chặn hoặc được hoãn.",
+      "runStatuses": {
+        "planned": "Đã lên kế hoạch",
+        "blocked": "Bị chặn",
+        "queued": "Trong hàng đợi",
+        "running": "Đang chạy",
+        "cancelling": "Đã yêu cầu hủy",
+        "completed": "Hoàn tất",
+        "cancelled": "Đã hủy"
+      },
+      "viewRun": "Mở kết quả lần chạy"
+    },
+    "nativeUsage": {
+      "estimated": "Mức sử dụng ước tính",
+      "usage": "Mức sử dụng",
+      "monthly": "Mức sử dụng hằng tháng",
+      "unknown": "Chưa rõ",
+      "operations": "{count, plural, other {# thao tác}}",
+      "belowCent": "< $0.01",
+      "monthlyEstimate": "Mức sử dụng hằng tháng ước tính: {usage}",
+      "delta": "Thay đổi mức sử dụng hằng tháng: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, other {ngày}}",
+      "actions": {
+        "cancel": {
+          "label": "Hủy",
+          "tip": "Dừng các lần kiểm tra chưa được gửi. Các lần kiểm tra đã gửi đến nhà cung cấp vẫn hoàn tất và bị tính phí."
+        },
+        "pause": {
+          "label": "Tạm dừng",
+          "tip": "Tạm dừng việc nhập sau tháng hiện tại. Dữ liệu đã nhập sẽ không bị loại bỏ."
+        },
+        "reconnect": {
+          "label": "Kết nối lại",
+          "tip": "Kết nối lại Search Console cho tài sản này."
+        },
+        "resume": {
+          "label": "Tiếp tục",
+          "tip": "Đưa việc nhập này trở lại hàng đợi đã lưu."
+        },
+        "retry": {
+          "label": "Thử lại",
+          "tip": "Thử lại đúng thao tác này từ trạng thái đã lưu."
+        }
+      },
+      "etaMinutes": "{count, plural, other {còn ~# phút}}",
+      "etaSeconds": "{count, plural, other {còn ~# giây}}",
+      "items": "mục",
+      "nextCheck": "Lần kiểm tra {kind} {when}",
+      "nextCheckFirst": "đầu tiên",
+      "nextCheckNext": "tiếp theo",
+      "provider": "Nhà cung cấp",
+      "relative": {
+        "dueNow": "đến hạn ngay",
+        "inDays": "sau {count, plural, other {# ngày}}",
+        "inHours": "sau {count, plural, other {# giờ}}",
+        "inMinutes": "sau {count, plural, other {# phút}}"
+      },
+      "progress": "{title}: đã xử lý {processed, number} trên {total, number} {unit}, {completed, number} hoàn tất, {failed, number} thất bại, {deferred, number} bị hoãn",
+      "states": {
+        "budget": "Đã đạt giới hạn hằng tháng{hasResumeDate, select, no { - các mục còn lại bị bỏ qua.} other { - phần còn lại bị bỏ qua đến {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Đã hủy - phần đã hoàn tất trước đó được giữ lại.} other {{actor} đã hủy - phần đã hoàn tất trước đó được giữ lại.}}",
+        "cancelling": "Đang hủy - các lần kiểm tra đã gửi đến nhà cung cấp vẫn sẽ hoàn tất.",
+        "deferred": "Bị hoãn do giới hạn tốc độ của nhà cung cấp - sẽ thử lại ở lần chạy theo lịch tiếp theo.",
+        "failed": "Không có gì hoàn tất - {provider} đã từ chối mọi yêu cầu.",
+        "notConfirmed": "Lần chạy đã kết thúc nhưng kết quả chưa được xác nhận.",
+        "partial": "Kết thúc với {failed, plural, other {# lỗi}} - thử lại sẽ chỉ gửi các mục đó và không gì khác.",
+        "queued": "Đang chờ lần kiểm tra đầu tiên bắt đầu.",
+        "quota": "{provider} đã đạt hạn mức. Việc nhập sẽ tự động tiếp tục khi được phép.",
+        "retrying": "Đang thử lại các lần kiểm tra thất bại{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} đang trả về kết quả{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Mọi mục đã hoàn tất.",
+        "worker": "Trạng thái tiến trình nhập dữ liệu bị chậm. Hãy làm mới để kiểm tra lại."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Bản sửa đổi mới nhất",
+      "openLatest": "Mở chế độ xem mới nhất trong tab mới",
+      "reloadLatest": "Tải lại bản sửa đổi mới nhất",
+      "reviewLatest": "Giữ bản nháp và dùng bản sửa đổi mới nhất",
+      "cancel": "Hủy",
+      "conflict": "Chế độ xem này đã thay đổi. Hãy xem lại phiên bản mới nhất trước khi lưu.",
+      "delete": "Xóa chế độ xem",
+      "discard": "Bỏ thay đổi",
+      "failed": "Không thể lưu chế độ xem. Các thay đổi của bạn vẫn được giữ lại.",
+      "general": "Chung",
+      "modified": "Thay đổi chưa lưu",
+      "name": "Tên",
+      "personal": "Cá nhân",
+      "project": "Dự án",
+      "save": "Lưu",
+      "saveAs": "Lưu thành",
+      "saved": "Đã lưu",
+      "saveChanges": "Lưu thay đổi",
+      "saving": "Đang lưu",
+      "setDefault": "Đặt làm mặc định của tôi",
+      "unavailableDefault": "Chế độ xem mặc định đã lưu của bạn không khả dụng. Đang hiển thị chế độ xem \"Chung\".",
+      "unavailableView": "Chế độ xem này không khả dụng. Hãy chủ động chọn \"Chung\" để thay đổi phạm vi.",
+      "visibility": "Phạm vi hiển thị",
+      "unavailable_scope": "Phạm vi này không khả dụng. Hãy chọn chế độ xem khác hoặc xóa bộ lọc không khả dụng.",
+      "invalid_url": "Liên kết chứa bộ lọc không hợp lệ. Hãy sửa liên kết hoặc chọn Chung.",
+      "unavailable_view": "Chế độ xem này không khả dụng. Hãy chủ động chọn \"Chung\" để thay đổi phạm vi.",
+      "columnOrder": "Thứ tự cột",
+      "moveUp": "Di chuyển lên",
+      "moveDown": "Di chuyển xuống",
+      "privateUnavailable": "Chế độ xem riêng tư chưa khả dụng.",
+      "privateSharing": "Chọn \"Dự án\" để chia sẻ chế độ xem này với cả dự án."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Quay lại các dự án của bạn",
+      "description": "Dự án này đang mở, nhưng trang mà liên kết trỏ tới không thuộc dự án. Mục đó có thể đã bị xóa hoặc địa chỉ đã cũ.",
+      "footnote": "404 - Không tìm thấy",
+      "pageTitle": "Chúng tôi không tìm thấy trang đó",
+      "title": "Không tìm thấy trang"
+    },
+    "providerAccess": {
+      "connect": "Hãy chọn một nguồn dữ liệu để dùng các trường này.",
+      "supported": "Nhà cung cấp được hỗ trợ: {providers}.",
+      "unavailable": "Hãy mở Nhà cung cấp để kiểm tra các kết nối và bắt đầu.",
+      "action": "Mở Nhà cung cấp",
+      "reconnect": "Hãy kết nối lại nguồn dữ liệu đã chọn để dùng các trường này.",
+      "reconnectAction": "Kết nối lại nhà cung cấp",
+      "emptyTitle": "Chọn nguồn dữ liệu",
+      "reconnectTitle": "Kết nối lại nguồn dữ liệu đã chọn",
+      "emptyDescription": "Hãy chọn một nguồn dữ liệu được hỗ trợ trong mục \"Nhà cung cấp\" để tìm kiếm.",
+      "reconnectDescription": "Hãy kết nối lại nguồn dữ liệu đã chọn trong Nhà cung cấp trước khi chạy tìm kiếm khác.",
+      "connectAction": "Chọn nguồn dữ liệu",
+      "askAdmin": "Hãy nhờ quản trị viên dự án chọn nguồn dữ liệu trước khi các lần kiểm tra có thể bắt đầu.",
+      "unavailableTitle": "Chọn nguồn dữ liệu"
+    },
+    "rankEvidence": {
+      "position": "Vị trí {position, number}",
+      "partialNoMatch": "Không có kết quả khớp trong kết quả chưa đầy đủ",
+      "noMatch": "Không có kết quả khớp",
+      "partialUnknownDepth": "Kết quả chưa đầy đủ; chưa rõ độ sâu đã kiểm tra",
+      "partialDepth": "Chưa đầy đủ · đến #{depth, number}",
+      "originalTime": "Lần kiểm tra gốc: {date}",
+      "costUnknown": "Chi phí vẫn chưa rõ",
+      "recovered": "Đã khôi phục"
+    },
+    "rankPreflight": {
+      "budget": "Ngân sách",
+      "budgetBlocked": "Lần chạy này bị tạm dừng vì đã chạm giới hạn ngân sách.",
+      "cancel": "Hủy",
+      "configuredProvider": "{provider} được đặt làm nhà cung cấp chính.",
+      "couldNotLoad": "Không thể tải ước tính lần chạy. Hãy thử lại.",
+      "couldNotRefresh": "Không thể cập nhật ước tính. Hãy thử lại.",
+      "couldNotStart": "Không thể bắt đầu lần chạy này. Hãy thử lại.",
+      "depth": "Độ sâu",
+      "depthAria": "Độ sâu kết quả",
+      "devices": "{count, plural, other {# thiết bị}}",
+      "duplicate": "Mọi từ khóa đã chọn hiện đang được kiểm tra bởi một lần chạy khác nên không có gì để bắt đầu.",
+      "editBudget": "Chỉnh sửa ngân sách",
+      "noProvider": "Chưa có nhà cung cấp",
+      "noProviderBlocked": "Hãy chọn nguồn dữ liệu trong Nhà cung cấp trước khi chạy các lần kiểm tra này.",
+      "openIntegrations": "Mở Nhà cung cấp",
+      "openRun": "Mở lần chạy",
+      "pricePerTarget": "giá mỗi mục tiêu",
+      "primaryProvider": "Nhà cung cấp chính",
+      "primaryProviderAria": "Nhà cung cấp chính",
+      "paymentUnavailable": "Thông tin thanh toán của nhà cung cấp này hiện không khả dụng. Hãy kiểm tra nguồn thanh toán trong mục \"Mức sử dụng\".",
+      "previewChanged": "Chi tiết lần chạy đã thay đổi. Hãy làm mới để xem ước tính hiện tại.",
+      "runInProgress": "Lần chạy đang diễn ra",
+      "runOptions": "Tùy chọn lần chạy",
+      "runScope": "Phạm vi lần chạy",
+      "markets": "{count, plural, other {# thị trường}}",
+      "startRun": "Bắt đầu chạy",
+      "sampleProject": "Dự án mẫu không chạy các lần kiểm tra thật.",
+      "scopeDescription": "Sẽ không có gì được gửi đến nhà cung cấp cho đến khi bạn bắt đầu.",
+      "scopeEquation": "{keywords, plural, other {# từ khóa}} · {market} · {devices} = {targets, plural, other {# mục tiêu}}",
+      "scopeMany": "Kiểm tra {count, plural, other {# từ khóa đã chọn}} tại {market}",
+      "scopeOne": "Kiểm tra {keyword} tại {market}",
+      "scopeSubtitle": "Hãy xem lại phạm vi trước khi bắt đầu.",
+      "starting": "Đang bắt đầu...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Đã lên lịch",
+      "cancelRun": "Hủy lần chạy",
+      "cancellingRun": "Đang hủy...",
+      "couldNotCancel": "Không thể hủy lần chạy đó. Hãy thử lại.",
+      "overlapCancelHint": "Hãy hủy lần chạy đó, hoặc giữ cả hai và trả phí hai lần cho các vị trí này.",
+      "overlapKeepHint": "Bắt đầu lần chạy này sẽ phải trả phí hai lần cho các vị trí này.",
+      "overlapMessage": "{count, plural, other {# trong số các từ khóa này}} cũng nằm trong một lần chạy {status, select, planned {đã lên lịch lúc {time}} running {đang chạy} cancelling {đang hủy} blocked {đang bị chặn} other {đang trong hàng đợi}}.",
+      "overlapMore": "+{count, plural, other {# lần chạy nữa}}",
+      "runMarket": "Chạy kiểm tra cho toàn bộ thị trường",
+      "scopeMarket": "Kiểm tra tất cả từ khóa tại {market}",
+      "marketDescription": "Bao gồm mọi từ khóa và thiết bị đang theo dõi trong thị trường này, bất kể bộ lọc hay trang của bảng. Lịch theo dõi của bạn không thay đổi.",
+      "runCounts": "{keywords, plural, other {# từ khóa}} · {targets, plural, other {# lần kiểm tra}}",
+      "nothingToCheck": "Không có từ khóa nào để kiểm tra trong phạm vi này.",
+      "startUnconfirmed": "Phản hồi khi bắt đầu đã bị mất. Hãy thử lại để khôi phục đúng lần chạy đó mà không khởi chạy hai lần.",
+      "refreshEstimate": "Làm mới ước tính",
+      "maximumCost": "Đây là mức tối đa lần chạy có thể tốn. Từ khóa từng có thứ hạng nhưng nay không còn, hoặc lần đọc không trả về kết quả, sẽ được đọc thêm một lần; hầu hết các lần kiểm tra chỉ tốn một nửa.",
+      "marketInactive": "Thị trường này không còn hoạt động. Hãy kích hoạt lại thị trường này trước khi bắt đầu kiểm tra.",
+      "keywordsArchived": "Các từ khóa này đã được lưu trữ. Hãy làm mới trang để chọn phạm vi khác.",
+      "measurementPolicy": "Chính sách đo lường",
+      "configureMeasurementPolicy": "Cấu hình chính sách",
+      "measurementPolicyUnconfigured": "Hãy cấu hình chính sách đo lường trước khi chạy các lần kiểm tra mới.",
+      "measurementPolicyUnsupported": "Chính sách đo lường không còn khớp với các bộ điều hợp hiện tại. Hãy xem lại và cấu hình lại.",
+      "nextScheduledCheck": "Lần kiểm tra theo lịch tiếp theo",
+      "futureScheduledCheck": "{count, plural, other {# trong số các từ khóa này}} có lần kiểm tra được lên kế hoạch lúc {time}. Bạn cũng có thể kiểm tra ngay bây giờ."
+    },
+    "realtime": {
+      "newResults": "Kết quả mới",
+      "show": "Hiển thị"
+    },
+    "reviewedDefaults": {
+      "title": "Xem lại cài đặt mặc định cho tương lai",
+      "scope": "{place}, {language}, {device}; độ sâu {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; lệch ngẫu nhiên {jitter} phút.",
+      "impact": "Không có mục tiêu hiện có nào bị đổi đích nhắm hoặc tạo mới. {count} mục tiêu hiện có kế thừa độ sâu của dự án.",
+      "estimateUnknown": "Chưa rõ mức sử dụng định kỳ trong tương lai khi đổi độ sâu này. Hãy xem lại từng lần chạy trả phí riêng.",
+      "estimateUnchanged": "Mức sử dụng theo độ sâu kế thừa không đổi. Thao tác lưu này không khởi chạy lần đo nào.",
+      "policyUnknown": "Chính sách đo lường không khả dụng. Việc lưu thiết lập cho tương lai không cấu hình chính sách và không bật thực thi trả phí.",
+      "expiry": "Bản xem lại này hết hạn lúc {time}.",
+      "consent": "Tôi đã xem lại đúng các mặc định tương lai này và mọi mức sử dụng chưa rõ.",
+      "recover": "Chưa xác nhận kết quả lưu. Hãy khôi phục đúng lệnh đó trước khi chỉnh sửa.",
+      "retry": "Khôi phục đúng thao tác lưu đó",
+      "review": "Xem lại thay đổi",
+      "confirmSave": "Xác nhận lưu sau khi xem lại",
+      "stopAtMatch": "Dừng khi tìm thấy mục tiêu.",
+      "scanFullDepth": "Tiếp tục quét hết toàn bộ độ sâu đã xem lại."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Lần chạy đang chờ đến giờ đã lên lịch."
+        },
+        "blocked": {
+          "description": "Một sự cố, như ngân sách đã dùng hết hoặc thiếu nhà cung cấp, đã dừng lần chạy."
+        },
+        "queued": {
+          "description": "Lần chạy đã được chấp nhận và đang chờ lần kiểm tra đầu tiên."
+        },
+        "running": {
+          "description": "Lần chạy đang kiểm tra các mục tiêu."
+        },
+        "cancelling": {
+          "description": "Lần chạy sẽ dừng khi các lần kiểm tra đã bắt đầu hoàn tất."
+        },
+        "succeeded": {
+          "description": "Mọi mục tiêu đều có kết quả."
+        },
+        "partial": {
+          "description": "Một số mục tiêu có kết quả, số khác thì không."
+        },
+        "deferred": {
+          "description": "Các mục tiêu trong lần chạy được hoãn xử lý và không phát sinh phí."
+        },
+        "failed": {
+          "description": "Không mục tiêu nào có kết quả vì các lần kiểm tra thất bại hoặc bị bỏ qua."
+        },
+        "cancelled": {
+          "description": "Lần chạy đã dừng theo yêu cầu và giữ lại các kết quả đã có."
+        },
+        "not_confirmed": {
+          "description": "Lần chạy đã kết thúc nhưng không có kết quả được ghi lại."
+        },
+        "skipped": {
+          "description": "Không có từ khóa đang hoạt động"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Trong hàng đợi",
+          "description": "Việc nhập đang chờ bắt đầu."
+        },
+        "importing": {
+          "label": "Đang nhập",
+          "description": "Việc nhập đang lấy dữ liệu tìm kiếm từ Google."
+        },
+        "paused": {
+          "label": "Đã tạm dừng",
+          "description": "Một người dùng đã tạm dừng việc nhập cho đến khi có người tiếp tục."
+        },
+        "waiting_for_google": {
+          "label": "Đang chờ Google",
+          "description": "Google giới hạn yêu cầu, và việc nhập sẽ tự tiếp tục khi có thể."
+        },
+        "reconnect_required": {
+          "label": "Cần kết nối lại",
+          "description": "Để tiếp tục nhập dữ liệu, bạn cần kết nối lại Search Console."
+        },
+        "waiting_for_data": {
+          "label": "Đang chờ dữ liệu",
+          "description": "Google chưa có dữ liệu tìm kiếm chính thức cho tài sản này."
+        },
+        "delayed": {
+          "label": "Bị chậm",
+          "description": "Tiến trình nhập không thể tiếp tục vì bộ xử lý hiện không khả dụng."
+        },
+        "failed": {
+          "label": "Thất bại",
+          "description": "Lần nhập gần nhất thất bại và cần thử lại."
+        },
+        "completed": {
+          "label": "Hoàn tất",
+          "description": "Việc nhập đã hoàn tất."
+        },
+        "status_unavailable": {
+          "label": "Không có trạng thái",
+          "description": "Ứng dụng hiện không thể đọc trạng thái nhập hiện tại."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Tùy chỉnh · {expression}",
+      "daily": "Hằng ngày {time}",
+      "monthly": "Hằng tháng · {day} {time}",
+      "noFixedTime": "Không có giờ cố định",
+      "weekly": "Hằng tuần · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, other {# từ khóa cần xem lại lịch trình}}",
+      "detail": "Các lần kiểm tra tự động đã tạm dừng với những từ khóa này. Hãy chọn lịch trình trong mục \"Lịch trình\". Các từ khóa khác vẫn tiếp tục như đã cấu hình.",
+      "review": "Hiển thị từ khóa bị ảnh hưởng",
+      "schedules": "Mở Lịch trình",
+      "affected": "Từ khóa bị ảnh hưởng",
+      "detailShort": "Các lần kiểm tra tự động đã tạm dừng cho đến khi bạn chọn lịch trình.",
+      "reviewShort": "Hiển thị từ khóa"
+    },
+    "setupVideo": {
+      "fallback": "Trình duyệt của bạn không hỗ trợ video.",
+      "open": "Mở video"
+    },
+    "siteNotFound": {
+      "backToApp": "Quay lại ứng dụng",
+      "description": "Chúng tôi đã theo dõi mọi URL có thể tìm thấy, nhưng URL này không xếp hạng. Trang có thể đã chuyển sang URL khác hoặc chưa từng tồn tại.",
+      "docsLink": "Vẫn chưa được? Đọc tài liệu",
+      "goToHomepage": "Về trang chủ",
+      "goToSignIn": "Đến trang đăng nhập",
+      "kicker": "404 - KHÔNG TÌM THẤY",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "hãy thử một trong các lựa chọn này",
+      "title": "Trang này không có trong chỉ mục"
+    },
+    "tokens": {
+      "githubRepository": "Kho lưu trữ GitHub",
+      "githubStars": "{count, plural, other {# sao}} trên GitHub",
+      "remove": "Xóa {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Tính đến",
+        "title": "Mức sử dụng",
+        "customerCharges": "Khoản tính phí khách hàng",
+        "loading": "Đang tải tóm tắt mức sử dụng.",
+        "empty": "Không có mức sử dụng trong kỳ này.",
+        "forbidden": "Bạn không thể xem mức sử dụng của phạm vi này.",
+        "failed": "Tóm tắt mức sử dụng hiện không khả dụng.",
+        "incomplete": "Bản tóm tắt không thể tổng hợp trọn vẹn cả kỳ. Hãy thu hẹp khoảng thời gian và thử lại.",
+        "unknownOperations": "Thao tác có mức sử dụng chưa rõ"
+      },
+      "cost": {
+        "asOf": "Tính đến",
+        "title": "Chi phí nhà cung cấp",
+        "description": "Các khoản phí của nhà cung cấp cho mức sử dụng đã theo dõi trong kỳ này.",
+        "loading": "Đang tải tóm tắt chi phí.",
+        "empty": "Không có chi phí đã theo dõi trong kỳ này.",
+        "forbidden": "Bạn không thể xem chi phí của phạm vi này.",
+        "failed": "Tóm tắt chi phí hiện không khả dụng.",
+        "incomplete": "Không thể tóm tắt toàn bộ kỳ. Chi phí không khả dụng.",
+        "byok": "Khóa riêng",
+        "platform": "Do nền tảng chi trả",
+        "costOwner": "Bên chịu chi phí",
+        "funding": "Theo nguồn chi trả"
+      },
+      "table": {
+        "title": "Chi tiết mức sử dụng",
+        "funding": "Nguồn chi trả",
+        "byok": "Khóa riêng",
+        "platform": "Do nền tảng chi trả",
+        "cost": "Chi phí",
+        "customerCharges": "Khoản tính phí khách hàng",
+        "cents": "cent",
+        "certainty": "Độ chắc chắn",
+        "unknownOperations": "Thao tác chưa rõ",
+        "measured": "Đã đo",
+        "estimated": "Ước tính",
+        "unknown": "Chưa rõ",
+        "unavailable": "Không khả dụng",
+        "loading": "Đang tải mức sử dụng.",
+        "empty": "Không có mức sử dụng trong kỳ này.",
+        "forbidden": "Bạn không thể xem mức sử dụng của phạm vi này.",
+        "failed": "Mức sử dụng hiện không khả dụng.",
+        "next": "Trang sau",
+        "first": "Trang đầu"
+      },
+      "exceptions": {
+        "title": "Cần chú ý",
+        "next": "Trang sau",
+        "first": "Trang đầu",
+        "operation": "Thao tác",
+        "provider": "Nhà cung cấp",
+        "principal": "Chủ thể",
+        "kind": "Ngoại lệ",
+        "state": "Trạng thái",
+        "age": "Thời gian tồn tại",
+        "reservation_expired": "Khoản giữ chỗ đã hết hạn",
+        "lease_expired": "Thời hạn giữ khóa đã hết hạn",
+        "pending": "Đang chờ dữ liệu đối chiếu",
+        "loading": "Đang tải các ngoại lệ.",
+        "empty": "Không có ngoại lệ trong kỳ này.",
+        "forbidden": "Bạn không thể xem các thao tác của phạm vi này.",
+        "failed": "Các ngoại lệ hiện không khả dụng."
+      },
+      "budget": {
+        "used": "Đã dùng",
+        "reserved": "Đã giữ chỗ",
+        "remaining": "Còn lại",
+        "limit": "Giới hạn",
+        "hardLimit": "Giới hạn cứng",
+        "alert": "Cảnh báo",
+        "resets": "Đặt lại",
+        "noReset": "Không đặt lại",
+        "unlimited": "Không giới hạn",
+        "unavailable": "Không khả dụng",
+        "unknown": "Chưa rõ",
+        "redacted": "Ngân sách dùng chung này vẫn áp dụng, nhưng bạn không xem được các số liệu.",
+        "block": "Chặn khi đạt giới hạn",
+        "allow": "Cho phép vượt mức",
+        "ok": "Trong hạn mức ngân sách",
+        "warning": "Cảnh báo",
+        "exceeded": "Vượt giới hạn",
+        "loading": "Đang tải ngân sách.",
+        "empty": "Không có ngân sách nào áp dụng.",
+        "forbidden": "Bạn không thể xem các ngân sách này.",
+        "failed": "Ngân sách hiện không khả dụng.",
+        "noLimit": "Không giới hạn",
+        "setLimit": "Đặt giới hạn",
+        "perMonth": "/ tháng",
+        "overBy": "Vượt {amount}",
+        "reservedHint": "Được giữ cho các lần kiểm tra đang chạy hoặc trong hàng đợi. Tự động cập nhật; không thể chỉnh sửa.",
+        "reservedInfo": "Về mức sử dụng đã giữ chỗ"
+      },
+      "overview": {
+        "unknown": "Chưa rõ mức sử dụng",
+        "empty": "Chưa có kết nối nào.",
+        "ok": "Trong hạn mức ngân sách",
+        "warning": "Gần giới hạn",
+        "exceeded": "Vượt giới hạn",
+        "partial": "Vẫn đang đo",
+        "loading": "Đang tải mức sử dụng."
+      },
+      "measurement": {
+        "measured": "Đã đo",
+        "estimated": "Ước tính",
+        "unknown": "Chưa rõ",
+        "unavailable": "Không khả dụng",
+        "cents": "cent"
+      },
+      "units": {
+        "cents": "cent",
+        "customer_cents": "Credit",
+        "units": "Đơn vị thanh toán",
+        "searches": "Lượt tìm kiếm",
+        "apiUnits": "Đơn vị API",
+        "requests": "Yêu cầu",
+        "budget_cents": "cent",
+        "paid_attempts": "Lần thử trả phí"
+      },
+      "unitCounts": {
+        "units": "{count, plural, other {đơn vị thanh toán}}",
+        "searches": "{count, plural, other {lượt tìm kiếm}}",
+        "apiUnits": "{count, plural, other {đơn vị API}}"
+      },
+      "dimensions": {
+        "connection": "Kết nối",
+        "provider": "Nhà cung cấp",
+        "surface": "Kênh sử dụng",
+        "source": "Nguồn"
+      },
+      "other": {
+        "project": "Dự án",
+        "retained": "Kết nối đã lưu giữ",
+        "app": "Ứng dụng và lịch trình",
+        "programmatic": "API và agent",
+        "any": "Mọi lưu lượng",
+        "rank_check": "Kiểm tra thứ hạng",
+        "operation": "Thao tác khác",
+        "worker": "Tiến trình chạy theo lịch",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Thao tác đã giữ chỗ",
+        "dispatch_intended": "Dự kiến điều phối",
+        "pending": "Đang chờ",
+        "settled": "Đã quyết toán",
+        "released": "Đã giải phóng"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Độ mạnh của hồ sơ backlink của bạn theo thang logarit từ 0 đến 100.",
+      "attribution": "Domain Rating của Ahrefs",
+      "chartLabel": "Lịch sử Domain Rating của {domain}",
+      "daily": "Một lần kiểm tra mỗi ngày",
+      "own": "Khóa Ahrefs của bạn",
+      "hosted": "Kết nối được quản lý",
+      "noSource": "Chưa có kết nối Ahrefs",
+      "connect": "Kết nối Ahrefs",
+      "manageConnection": "Quản lý kết nối",
+      "settings": "Cài đặt theo dõi",
+      "empty": "Lịch sử Domain Rating của bạn bắt đầu từ đây",
+      "emptyHelp": "Hãy kết nối Ahrefs để ghi lại lần đo đầu tiên. Các lần kiểm tra hằng ngày sẽ tự động xây dựng lịch sử của bạn.",
+      "waiting": "Đang chờ lần kiểm tra hằng ngày đầu tiên. Kết nối của bạn đã sẵn sàng.",
+      "paused": "Đã tạm dừng theo dõi",
+      "noDomain": "Hãy thêm tên miền dự án để bắt đầu theo dõi.",
+      "failure": "Lần kiểm tra gần nhất thất bại. Lịch sử của bạn vẫn được giữ; lần kiểm tra tiếp theo chạy vào ngày mai.",
+      "latest": "Điểm đánh giá mới nhất",
+      "change": "{value} trong kỳ này",
+      "unchanged": "Không thay đổi trong kỳ này",
+      "single": "Lần ghi nhận đầu tiên",
+      "noValue": "Chưa có lần đo nào",
+      "range": "Khoảng lịch sử",
+      "days": "{count} ngày",
+      "trackingTitle": "Theo dõi Domain Rating",
+      "trackingHelp": "Ghi lại một lần đo Ahrefs Domain Rating cho tên miền dự án này mỗi ngày (UTC). Tắt tính năng này vẫn giữ lại lịch sử của bạn.",
+      "enable": "Theo dõi Domain Rating hằng ngày",
+      "save": "Lưu",
+      "saved": "Đã lưu cài đặt theo dõi.",
+      "saveError": "Không thể lưu cài đặt theo dõi. Hãy thử lại.",
+      "lastSuccess": "Lần kiểm tra thành công gần nhất: {date}",
+      "unknown": "Chưa có lần kiểm tra nào hoàn tất",
+      "missing": "Không có lần đo",
+      "history": "Lịch sử đo",
+      "date": "Ngày",
+      "rating": "Điểm đánh giá"
+    },
+    "chartMarkers": {
+      "note": "Ghi chú",
+      "deploy": "Triển khai",
+      "content": "Nội dung",
+      "sitemap": "Sitemap",
+      "searchEngine": "Cập nhật Google",
+      "fromAnnotations": "Các điểm đánh dấu lấy từ mục \"Chú thích\".",
+      "openAnnotations": "Mở Chú thích",
+      "hideMarkers": "Ẩn điểm đánh dấu",
+      "showMarkers": "Hiện điểm đánh dấu",
+      "legendAria": "Điểm đánh dấu chú thích",
+      "markers": "Điểm đánh dấu",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, other {# chú thích}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, other {# chú thích}}",
+      "clusterMore": "+{count, number} nữa",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, other {# chú thích}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Nội dung đã cập nhật",
+      "deindexedTitle": "URL đã bị xóa khỏi chỉ mục",
+      "deployFallback": "Triển khai",
+      "noteFallback": "Ghi chú",
+      "sitemapTitle": "Sitemap: {added, plural, other {thêm #}}, {removed, plural, other {xóa #}}",
+      "primaryConversion": "Nguồn chuyển đổi chính đã đổi từ {from} sang {to}",
+      "conversionSource": {
+        "none": "không có",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Xem lại chi phí lịch trình",
+      "description": "Chi phí nhà cung cấp ước tính cho 30 ngày tới.",
+      "before": "Trước",
+      "after": "Sau",
+      "unknown": "Chưa rõ",
+      "cancel": "Hủy",
+      "confirm": "Xác nhận",
+      "changed": "Chi phí đã thay đổi. Hãy xem lại ước tính mới trước khi xác nhận.",
+      "emptyScheduleCreated": "Lịch trình trống đã được tạo. Nếu bạn hủy, lịch trình vẫn trống và các từ khóa này giữ nguyên lịch trình hiện tại.",
+      "capacity": "Thay đổi này vượt giới hạn gói dịch vụ của bạn. Nếu bạn xác nhận, thao tác lưu sẽ bị từ chối trừ khi gói của bạn cho phép.",
+      "capacityDetail": "{dimension}: dự kiến {projected}, giới hạn {limit}.",
+      "reasons": {
+        "cost_increase": "Chi phí định kỳ ước tính tăng lên.",
+        "manual_to_scheduled": "Các từ khóa kiểm tra thủ công sẽ được kiểm tra tự động.",
+        "provider_route_change": "Nhà cung cấp dùng cho các lần kiểm tra thay đổi.",
+        "price_unknown": "Chưa rõ giá của một số nhà cung cấp. Chi phí cuối cùng có thể khác."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Từ khóa theo lịch",
+        "scheduleFrequencies": "Lần kiểm tra mỗi tuần",
+        "promptSchedules": "Lần kiểm tra prompt mỗi tuần"
+      },
+      "previewFailed": "Không thể xem trước thay đổi này. Hãy thử lại."
+    }
+  }
+}

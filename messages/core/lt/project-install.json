@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI agentai",
+      "description": "Pasirinkite įrankį, nukopijuokite vieną komandą ir įklijuokite ją į terminalą. Tai visa sąranka.",
+      "copyCommand": "Nukopijuoti {agent} komandą",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Tada įrankyje Claude Code paleiskite /mcp, kad prisijungtumėte."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex prisijungia per tą patį OAuth procesą."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "redaktorius",
+        "note": "Nustatymai, MCP, tada įklijuokite į mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Programėlė",
+        "note": "Atidarykite ChatGPT Plugins, pasirinkite +, tada Add custom MCP server. Naudokite MCP URL ir OAuth.",
+        "caveat": "Prieiga priklauso nuo jūsų darbo srities politikos. Šis bisibility ryšys prašo prieigos tik skaitymui."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Asistentas",
+        "note": "Įklijuokite tai į Grok Bot pokalbį, patvirtinkite pasirinktinio MCP serverio pridėjimą, tada prisijunkite per jungties kortelę. Klientas bisibility sutikimo ekrane gali būti įvardytas kaip Cursor su prierašu, kad buvo užregistruotas automatiškai; tai įprasta naudojant Grok Bot.",
+        "caveat": "Mokamos operacijos, pavyzdžiui, pozicijų patikros ir backlinkų analizė, yra rašymo įrankiai, už kuriuos mokestis nuskaitomas iš jūsų projekto mokėjimo šaltinio. Prieš jas vykdydami paprašykite boto patvirtinti kainą."
+      },
+      "claude-desktop": {
+        "label": "Claude (žiniatinklis ir kompiuteris)",
+        "hint": "jungtis",
+        "note": "Customize, Connectors, Add custom connector, įklijuokite URL, tada patvirtinkite prisijungimą.",
+        "caveat": "Claude pateikia visus įrankius. Pirmą kartą naudodamas kiekvieną rašymo įrankį jis paprašo patvirtinimo; parinktį „Visada leisti“ naudokite tik įrankiams, kuriuos galite saugiai paleisti be priežiūros. Režimas Research vykdo įrankius neatsiklausdamas, todėl ten išjunkite rašymo įrankius."
+      },
+      "other": {
+        "label": "Bet kuris MCP klientas",
+        "hint": "rankinis",
+        "note": "Streamable HTTP su OAuth prisijungimu. Raktas URL nenaudojamas."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP galinis taškas",
+      "description": "Naudojate įrankį, kurio nėra sąraše? Įklijuokite šį adresą ir prisijunkite su savo bisibility paskyra.",
+      "copy": "Nukopijuoti MCP URL",
+      "selfHosted": "savarankiškas talpinimas? naudokite savo adresą: '<your-instance>'/api/mcp",
+      "toolScope": "Iš {total} įrankių {readOnly} pažymėti kaip skirti tik skaitymui. Klientai ir patvirtintos apimtys gali riboti prieinamus įrankius. Mokamos operacijos, pavyzdžiui, pozicijų patikros ir backlinkų analizė, yra rašymo įrankiai. Išsaugotos ataskaitos ir kainų įverčiai yra skirti tik skaitymui."
+    },
+    "apiKey": {
+      "heading": "API raktas",
+      "scope": "apimtis: {scope}",
+      "scopeRead": "Tik skaitymui",
+      "scopeWrite": "Skaitymas ir rašymas",
+      "scopeAdmin": "Visiška prieiga",
+      "description": "Naudokite tai, kai kas nors turi vykti be jūsų, pavyzdžiui, naktinis skriptas.{created, select, none {} other { {created}.}}",
+      "created": "Sukurtas {date}",
+      "manage": "Tvarkyti skiltyje „Nustatymai“ → „Kūrėjams“",
+      "none": "Kol kas API rakto nėra. Projekto administratoriai gali jį sukurti skiltyje „Nustatymai“ → „Kūrėjams“.",
+      "copyCurl": "Nukopijuoti curl pavyzdį"
+    },
+    "skills": {
+      "heading": "Įgūdžiai",
+      "planned": "planuojama",
+      "description": "Įdiegia visus Bisibility įgūdžius Claude Code, Codex, Cursor ir kitiems Agent Skills klientams.",
+      "footer": "Nukopijuokite atskiro įgūdžio komandą arba atsisiųskite archyvą, kur jis nurodytas.",
+      "copyCommand": "Nukopijuoti diegimo komandą",
+      "copySkill": "Nukopijuoti {skill} diegimo komandą",
+      "archiveDownload": "Atsisiųsti archyvą",
+      "keyword-import": "Masinis pridėjimas, dublikatų šalinimas",
+      "provider-setup": "Susiejimas, raktų patikrinimas",
+      "weekly-report": "Pokyčių apžvalga",
+      "keyword-clustering": "Grupavimas pagal intenciją",
+      "seo-audit": "Prioritetiniai SEO pataisymai",
+      "availableCount": "{count, plural, one {# prieinamas} few {# prieinami} many {# prieinamo} other {# prieinamų}}",
+      "domain-onboarding": "Pirmoji domeno sąranka",
+      "bisibility": "Rasti tinkamą įgūdį",
+      "ai-visibility-audit": "Patikrinti prekės ženklo matomumą",
+      "keyword-opportunity-research": "Rasti raktinių žodžių galimybes",
+      "rank-tracking-report": "Peržiūrėti pozicijų pokyčius",
+      "alert-triage": "Tirti pozicijų įspėjimus",
+      "backlink-profile-analysis": "Įvertinti backlinkų kokybę",
+      "team-api-governance": "Valdyti komandos API prieigą",
+      "self-host-health": "Tikrinti egzemplioriaus būseną",
+      "competitor-analysis": "Palyginti konkurentų rezultatus",
+      "competitive-landscape": "Apžvelgti konkurencinę aplinką",
+      "ai-prompt-research": "Pasirinkti sekamus klausimus",
+      "local-seo": "Peržiūrėti vietinį žemėlapių matomumą",
+      "project-setup": "Įrašyti projekto kontekstą ir sekimo sąranką",
+      "seo-coach": "Pasirinkti kitą SEO įgūdį",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI Visibility",
+        "setup-admin": "Sąranka ir valdymas"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Nukopijuoti piktogramos URL",
+      "description": "Naudokite šią piktogramą, kai pridedate bisibility kaip pasirinktinę MCP programėlę.",
+      "download": "Atsisiųsti PNG",
+      "heading": "MCP programos piktograma",
+      "imageAlt": "bisibility programos piktograma",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# baitas} few {# baitai} many {# baito} other {# baitų}}) · mažiau nei 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Nukopijuoti ChatGPT MCP URL",
+        "description": "Sukurkite priedą su žemiau esančiu MCP URL, pasirinkite OAuth ir prisijunkite prie bisibility. Įdiekite gautą priedą.",
+        "title": "2. Pridėkite bisibility"
+      },
+      "description": "Prijunkite bisibility prie ChatGPT.",
+      "developerMode": {
+        "description": "Atidarykite ChatGPT Plugins. Jūsų darbo sritis turi leisti pasirinktinius MCP serverius.",
+        "title": "1. Atidarykite Plugins"
+      },
+      "dismiss": "Slėpti „Kaip pradėti“",
+      "firstChat": {
+        "description": "Naujame pokalbyje įrašykite @ ir pasirinkite bisibility. Išbandykite: „{prompt}“",
+        "prompt": {
+          "withChecks": "Kurie raktiniai žodžiai šią savaitę prarado pozicijas?",
+          "withoutChecks": "Kuriuos projektus ir raktinius žodžius galiu peržiūrėti?"
+        },
+        "title": "3. Pradėkite pokalbį"
+      },
+      "guideLink": "ChatGPT sąrankos vadovas",
+      "heading": "Kaip pradėti",
+      "note": "Jūsų darbo srities administratoriui gali reikėti leisti pasirinktinius MCP serverius.",
+      "show": "Rodyti „Kaip pradėti“",
+      "clientSwitcher": "AI asistentas",
+      "accessTitle": "Prieiga tik skaitymui",
+      "accessDescription": "Šis ChatGPT ryšys gali skaityti projekto ir pozicijų duomenis. Jis negali keisti arba trinti projektų, valdyti narių arba kurti API raktų.",
+      "claude": {
+        "description": "Prijunkite bisibility prie Claude.",
+        "accessTitle": "Skaitymo ir rašymo prieiga",
+        "accessDescription": "Claude gali skaityti duomenis ir naudoti prieinamus rašymo įrankius pagal jūsų patvirtintas prieigos sritis ir turimas projekto teises.",
+        "developerMode": {
+          "title": "1. Atidarykite jungtis",
+          "description": "Claude atidarykite Settings → Connectors ir pasirinkite Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Pridėkite bisibility",
+          "description": "Pavadinkite ją bisibility ir įklijuokite žemiau esantį MCP URL. Pridėkite jungtį, tada pasirinkite Connect ir prisijunkite prie bisibility, kad peržiūrėtumėte prieigą.",
+          "copyMcpUrl": "Nukopijuoti Claude MCP URL"
+        },
+        "firstChat": {
+          "description": "Naujame pokalbyje atidarykite meniu +, pasirinkite Connectors ir įjunkite bisibility. Išbandykite: „{prompt}“"
+        },
+        "note": "Jūsų darbo srities administratoriui gali reikėti pridėti arba įjungti pasirinktines jungtis.",
+        "guideLink": "Claude sąrankos vadovas"
+      }
+    }
+  }
+}

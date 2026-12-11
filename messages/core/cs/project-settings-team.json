@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Členové",
+      "description": "Všichni s přístupem k {domain}.",
+      "thisProject": "tento projekt",
+      "accessSince": "Přístup k projektu od {date}.",
+      "you": "vy",
+      "updatingRole": "Mění se role...",
+      "inviteMember": "Pozvat člena",
+      "viewerAudit": "Čtenář / audit",
+      "role": {
+        "admin": "Správce",
+        "editor": "Editor",
+        "owner": "Vlastník",
+        "viewer": "Čtenář"
+      },
+      "roleDescription": {
+        "admin": "Nastavení, členové a klíče",
+        "editor": "Klíčová slova, upozornění a zobrazení",
+        "viewer": "Přehledy a exporty"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Akce pro {name}",
+      "auditExplanation": "„Čtenář / audit“ je spravovaná role pro audit a nelze ji nastavit jako běžnou přiřaditelnou roli.",
+      "changeRole": "Změnit roli",
+      "transferOwnership": "Převést vlastnictví",
+      "removeFromProject": "Odebrat z projektu",
+      "backToActions": "Zpět k akcím"
+    },
+    "invite": {
+      "done": "Hotovo",
+      "cancel": "Zrušit",
+      "sending": "Odesílání",
+      "send": "Odeslat pozvánku",
+      "title": "Pozvat kolegu",
+      "description": "Získá přístup k {domain}.",
+      "sentTitle": "Pozvánka odeslána",
+      "sentDescription": "Pozvánku jsme poslali na {email}. Odkaz můžete předat i přímo.",
+      "copyLink": "Kopírovat odkaz pozvánky",
+      "email": "E-mailová adresa",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Zadejte e-mail kolegy.",
+      "role": "Role",
+      "roleDescription": {
+        "admin": "Může spravovat nastavení, členy týmu a klíče.",
+        "editor": "Může spravovat klíčová slova, štítky a pravidla upozornění.",
+        "viewer": "Může prohlížet přehledy, exporty a reporty."
+      }
+    },
+    "pending": {
+      "title": "Čekající pozvánky",
+      "description": "Odeslané a ještě nepřijaté.",
+      "empty": "Žádné čekající pozvánky.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Pozvánka od {inviter}",
+      "expired": "Vypršela",
+      "resend": "Odeslat znovu",
+      "revokeFor": "Zrušit pozvánku pro {email}",
+      "resendSuccess": "Nová pozvánka byla odeslána na {email}.",
+      "expiresIn": "{unit, select, hour {vyprší za {count, plural, one {# hodinu} few {# hodiny} many {# hodiny} other {# hodin}}} day {vyprší za {count, plural, one {# den} few {# dny} many {# dne} other {# dní}}} other {brzy vyprší}}",
+      "expiredAgo": "{unit, select, hour {vypršela před {count, plural, one {# hodinou} few {# hodinami} many {# hodinou} other {# hodinami}}} day {vypršela před {count, plural, one {# dnem} few {# dny} many {# dnem} other {# dny}}} other {vypršela}}",
+      "invitedAgo": "{unit, select, hour {pozváno před {count, plural, one {# hodinou} few {# hodinami} many {# hodinou} other {# hodinami}}} day {pozváno před {count, plural, one {# dnem} few {# dny} many {# dnem} other {# dny}}} other {pozváno}}",
+      "invitedNow": "pozváno právě teď"
+    },
+    "roles": {
+      "title": "Role a přístup",
+      "description": "Co která role umí. Roli změníte v řádku člena.",
+      "capability": "Oprávnění",
+      "view": "Prohlížet přehledy, klíčová slova a exporty",
+      "edit": "Přidávat a upravovat klíčová slova, upozornění a zobrazení",
+      "delete": "Mazat klíčová slova, upozornění a konkurenty",
+      "keys": "Vytvářet a rušit API klíče a webhooky",
+      "manage": "Zvát a spravovat členy",
+      "audit": "Číst protokol auditu",
+      "billing": "Fakturace",
+      "ownership": "Převést vlastnictví a smazat projekt",
+      "permission": "{role}: {capability}: {allowed, select, true {povoleno} other {nepovoleno}}",
+      "footnote": "Vlastník je jen jeden a může převést vlastnictví. Každá změna role se zapíše do protokolu auditu. Stávající oprávnění auditu se ukazují u členů a zde je nelze přiřadit."
+    },
+    "errors": {
+      "teamChange": "Změna v týmu se nezdařila.",
+      "roleChange": "Roli se nepodařilo změnit.",
+      "inviteSend": "Pozvánku se nepodařilo odeslat.",
+      "inviteUnavailable": "Pozvánky pro tento projekt nejsou dostupné.",
+      "inviteMailer": "Odesílání e-mailů pro pozvánky do týmu není nastavené.",
+      "memberExists": "Tento uživatel už je členem.",
+      "memberNotEditable": "Tohoto člena nelze upravit.",
+      "inviteNotFound": "Pozvánka nenalezena.",
+      "lastManager": "V projektu musí zůstat alespoň jeden správce nebo vlastník.",
+      "chooseNewOwner": "Vyberte jiného člena projektu, který se stane vlastníkem.",
+      "inviteTemporarilyUnavailable": "Pozvánky jsou dočasně nedostupné. Zkuste to za chvíli znovu.",
+      "inviteRateLimitedSeconds": "Bylo odesláno příliš mnoho pozvánek. Zkuste to znovu za {count, plural, one {# sekundu} few {# sekundy} many {# sekundy} other {# sekund}}.",
+      "inviteRateLimitedMinutes": "Bylo odesláno příliš mnoho pozvánek. Zkuste to znovu za {count, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}}.",
+      "inviteRecentlySentSeconds": "Tato pozvánka byla odeslána nedávno. Zkuste to znovu za {count, plural, one {# sekundu} few {# sekundy} many {# sekundy} other {# sekund}}.",
+      "inviteRecentlySentMinutes": "Tato pozvánka byla odeslána nedávno. Zkuste to znovu za {count, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}}.",
+      "action": "Akci v týmu se nepodařilo dokončit."
+    }
+  }
+}

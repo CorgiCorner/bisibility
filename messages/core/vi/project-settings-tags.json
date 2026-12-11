@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Từ khóa",
+      "pages": "Trang",
+      "rule": "Quy tắc",
+      "tag": "Thẻ",
+      "actions": "Thao tác",
+      "usedIn": "Được dùng trong"
+    },
+    "delete": {
+      "cancel": "Hủy",
+      "confirm": "Gỡ thẻ",
+      "error": "Không thể gỡ thẻ.",
+      "title": "Gỡ {name}?",
+      "usageBothManyKeywords": "{keywordCount, number} từ khóa và {segmentCount, plural, other {# phân đoạn đang dùng thẻ này.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, other {1 từ khóa và # phân đoạn đang dùng thẻ này.}}",
+      "usageKeywordOnly": "{count, plural, other {# từ khóa đang dùng thẻ này.}}",
+      "usageSegmentOnly": "{count, plural, other {# phân đoạn đang dùng thẻ này.}}"
+    },
+    "empty": "Chưa có thẻ.",
+    "lead": "Một bộ thẻ chung cho toàn dự án, dùng trên trang và từ khóa.",
+    "menu": "Thêm thao tác cho {name}",
+    "menuDelete": "Xóa",
+    "menuEdit": "Sửa quy tắc",
+    "menuMerge": "Gộp vào...",
+    "menuRename": "Đổi tên",
+    "merge": {
+      "alerts": "{count, plural, other {# cảnh báo}}",
+      "cancel": "Hủy",
+      "choose": "Thẻ",
+      "confirm": "Gộp",
+      "error": "Không thể gộp thẻ.",
+      "keywordSegments": "{count, plural, other {# phân đoạn từ khóa}}",
+      "keywords": "{count, plural, other {# từ khóa}}",
+      "none": "Không có mục nào khác đang dùng thẻ này. Thẻ sẽ bị xóa.",
+      "pages": "{count, plural, other {# trang}}",
+      "rule": "Quy tắc trang được chuyển sang vì {target} chưa có quy tắc nào.",
+      "savedViews": "{count, plural, other {# chế độ xem đã lưu}}",
+      "summary": "{counts} sẽ được chuyển sang {target}.",
+      "title": "Gộp {name} vào"
+    },
+    "new": "Thẻ mới",
+    "rename": {
+      "cancel": "Hủy",
+      "confirm": "Đổi tên",
+      "error": "Không thể đổi tên thẻ.",
+      "exists": "{name} đã tồn tại. Hãy gộp vào thẻ đó.",
+      "label": "Tên mới",
+      "required": "Nhập tên thẻ.",
+      "title": "Đổi tên {name}",
+      "tooLong": "Tên thẻ tối đa 48 ký tự."
+    },
+    "rule": {
+      "hand": "thủ công",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, other {# URL}}"
+    },
+    "ruleLead": "Quy tắc sẽ giữ thẻ trên các trang phù hợp, kể cả những trang được thêm sau này.",
+    "tableLabel": "Thẻ dự án",
+    "usage": {
+      "alert": "{count, plural, other {# cảnh báo}}",
+      "keywordSegment": "{count, plural, other {# phân đoạn từ khóa}}",
+      "none": "chưa được dùng",
+      "savedView": "{count, plural, other {# chế độ xem đã lưu}}",
+      "tooltipAlerts": "Cảnh báo: {names}",
+      "tooltipKeywordSegments": "Phân đoạn từ khóa: {names}",
+      "tooltipSavedViews": "Chế độ xem đã lưu: {names}"
+    },
+    "where": {
+      "body": "Bộ lọc \"Trang\", \"Theo thẻ\" và \"So sánh\". Bộ lọc và chế độ xem đã lưu trong Rank Tracker. Đối tượng của quy tắc cảnh báo. Bộ lọc \"Tất cả thẻ\" trên bảng điều khiển.",
+      "title": "Nơi áp dụng thẻ"
+    }
+  }
+}

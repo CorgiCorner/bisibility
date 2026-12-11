@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Šai instancei vēl nav kontu. Izveidojiet administratora kontu, lai pabeigtu iestatīšanu.",
+      "email": "E-pasta adrese",
+      "name": "Jūsu vārds",
+      "notice": "Pirmais konts kļūst par instances administratoru. Visi pārējie pēc iestatīšanas pierakstās kā parasti.",
+      "sendCode": "Turpināt",
+      "sendingCode": "Sūta kodu...",
+      "title": "Laipni lūdzam bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Administratora iestatīšana jau ir pabeigta. Lai turpinātu, pierakstieties.",
+      "complete": "Nevarējām pabeigt iestatīšanu. Mēģiniet vēlreiz.",
+      "expiredCode": "Šis kods ir nepareizs vai tam ir beidzies derīguma termiņš. Pieprasiet jaunu kodu un mēģiniet vēlreiz.",
+      "requestCode": "Nevarējām nosūtīt kodu. Pārbaudiet servera e-pasta konfigurāciju un mēģiniet vēlreiz."
+    },
+    "frame": {
+      "version": "pašizvietots · v{version}"
+    },
+    "metadata": {
+      "description": "Izveidojiet administratora kontu šai bisibility instalācijai.",
+      "title": "Iestatiet bisibility"
+    },
+    "noMailer": {
+      "codeLog": "[auth] pierakstīšanās OTP lietotājam {email}: ******",
+      "description": "E-pasta piegāde vēl nav konfigurēta, tāpēc ierakstījām Jūsu kodu servera žurnālā. Tā nolasīšana žurnālā apstiprina, ka Jūs pārvaldāt šo serveri.",
+      "title": "Paņemiet kodu no servera žurnāliem"
+    },
+    "recovery": {
+      "complete": "Pabeigt iestatīšanu",
+      "completing": "Pabeidz iestatīšanu"
+    },
+    "status": {
+      "administratorExists": "Šai instancei jau ir administrators. Ja Jums nepieciešama administratora piekļuve, vaicājiet viņam, vai arī servera operators var pārpiešķirt lomu no komandrindas.",
+      "complete": "Iestatīšana ir pabeigta",
+      "finish": "Pabeigt administratora iestatīšanu",
+      "goToApp": "Atvērt lietotni",
+      "pending": "Šai instancei nav administratora. Ar kontu, kurā esat pierakstījušies, tagad varat pabeigt iestatīšanu.",
+      "switchAccount": "Mainīt kontu",
+      "switchAccountAria": "Izrakstīties un mainīt kontu"
+    },
+    "stepper": {
+      "label": "Instances iestatīšana",
+      "progress": "Iestatīšanas progress"
+    },
+    "success": {
+      "adminPanel": "Atvērt administratora paneli",
+      "continue": "Pāriet uz Jūsu projektu",
+      "description": "Iestatīšana ir pabeigta. Šī instance ir Jūsu pārvaldībā - tālāk pievienojiet datu pakalpojumu sniedzēju un pievienojiet savus pirmos atslēgvārdus.",
+      "emailDescription": "Pierakstīšanās kodu nosūtīšanai citiem lietotājiem nepieciešams konfigurēts e-pasta pakalpojumu sniedzējs - pievienojiet to servera konfigurācijai, pirms kādu uzaicināt.",
+      "emailTitle": "Tālāk: konfigurējiet e-pasta piegādi.",
+      "title": "Jūs esat administrators"
+    },
+    "verify": {
+      "changeEmail": "Izmantot citu e-pasta adresi",
+      "description": "Nosūtījām sešciparu kodu uz <recipient>{email}</recipient>. Ievadiet to, lai apstiprinātu adresi.",
+      "resend": "Nosūtīt kodu atkārtoti",
+      "submit": "Apstiprināt un izveidot kontu",
+      "submitting": "Izveido administratora kontu...",
+      "title": "Pārbaudiet savu iesūtni"
+    },
+    "validation": {
+      "email": "Ievadiet derīgu e-pasta adresi.",
+      "nameLong": "Vārdam jābūt īsākam par 100 rakstzīmēm.",
+      "nameRequired": "Ievadiet savu vārdu.",
+      "otp": "Ievadiet sešciparu kodu."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Kokeelliset moduulit",
+    "description": "Ota kokeellinen moduuli käyttöön tässä projektissa. Käytöstä poistetut moduulit eivät ole käytettävissä navigoinnissa.",
+    "module": {
+      "competitors": "Kilpailijat"
+    },
+    "saveError": "Kokeellisia moduuleja ei voitu tallentaa."
+  }
+}

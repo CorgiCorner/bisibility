@@ -137,25 +137,29 @@ export function DomainOverviewAnalyzeCard({
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           {detected ? (
             <span
-              className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-bg-sunken px-2.5 py-1 text-[12px]"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-bg-sunken px-2.5 py-1 text-[12px] leading-4"
               id="domain-overview-scope-help"
             >
               <Info weight="regular" aria-hidden className="shrink-0 text-fg-muted" size={13} />
-              {t("detected", {
-                scope: resolvedScope === "subdomain" ? t("subdomain") : t("wholeDomain"),
-              })}
-              <span className="truncate font-sans tabular-nums text-[11.5px]">{target}</span>
-              {detected === "subdomain" ? (
-                <button
-                  className="shrink-0 font-semibold text-accent-text hover:underline"
-                  onClick={() =>
-                    onScopeChange(resolvedScope === "subdomain" ? "root" : "subdomain")
-                  }
-                  type="button"
-                >
-                  {t("change")}
-                </button>
-              ) : null}
+              <span className="inline-flex min-w-0 items-baseline gap-1.5">
+                <span className="shrink-0 text-fg-muted">
+                  {t("detected", {
+                    scope: resolvedScope === "subdomain" ? t("subdomain") : t("wholeDomain"),
+                  })}
+                </span>
+                <span className="truncate font-medium tabular-nums text-fg">{target}</span>
+                {detected === "subdomain" ? (
+                  <button
+                    className="shrink-0 font-semibold text-accent-text hover:underline"
+                    onClick={() =>
+                      onScopeChange(resolvedScope === "subdomain" ? "root" : "subdomain")
+                    }
+                    type="button"
+                  >
+                    {t("change")}
+                  </button>
+                ) : null}
+              </span>
             </span>
           ) : (
             <span

@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Raktiniai žodžiai",
+      "pages": "Puslapiai",
+      "rule": "Taisyklė",
+      "tag": "Žyma",
+      "actions": "Veiksmai",
+      "usedIn": "Naudojama"
+    },
+    "delete": {
+      "cancel": "Atsisakyti",
+      "confirm": "Pašalinti žymą",
+      "error": "Žymos nepavyko pašalinti.",
+      "title": "Pašalinti {name}?",
+      "usageBothManyKeywords": "Žymą naudojantys raktiniai žodžiai: {keywordCount, number}. Žymą naudojantys segmentai: {segmentCount, plural, one {#} few {#} many {#} other {#}}.",
+      "usageBothOneKeyword": "1 raktinis žodis ir {segmentCount, plural, one {# segmentas ją naudoja.} few {# segmentai ją naudoja.} many {# segmento ją naudoja.} other {# segmentų ją naudoja.}}",
+      "usageKeywordOnly": "{count, plural, one {# raktinis žodis ją naudoja.} few {# raktiniai žodžiai ją naudoja.} many {# raktinio žodžio ją naudoja.} other {# raktinių žodžių ją naudoja.}}",
+      "usageSegmentOnly": "{count, plural, one {# segmentas ją naudoja.} few {# segmentai ją naudoja.} many {# segmento ją naudoja.} other {# segmentų ją naudoja.}}"
+    },
+    "empty": "Kol kas žymų nėra.",
+    "lead": "Vienas žymų rinkinys visam projektui, taikomas puslapiams ir raktiniams žodžiams.",
+    "menu": "Daugiau veiksmų su {name}",
+    "menuDelete": "Ištrinti",
+    "menuEdit": "Keisti taisyklę",
+    "menuMerge": "Sujungti su...",
+    "menuRename": "Pervadinti",
+    "merge": {
+      "alerts": "{count, plural, one {# įspėjimas} few {# įspėjimai} many {# įspėjimo} other {# įspėjimų}}",
+      "cancel": "Atsisakyti",
+      "choose": "Žyma",
+      "confirm": "Sujungti",
+      "error": "Žymos nepavyko sujungti.",
+      "keywordSegments": "{count, plural, one {# raktinių žodžių segmentas} few {# raktinių žodžių segmentai} many {# raktinių žodžių segmento} other {# raktinių žodžių segmentų}}",
+      "keywords": "{count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "none": "Šios žymos niekas daugiau nenaudoja. Ji bus ištrinta.",
+      "pages": "{count, plural, one {# puslapis} few {# puslapiai} many {# puslapio} other {# puslapių}}",
+      "rule": "Puslapio taisyklė perkeliama, nes {target} neturi jokios taisyklės.",
+      "savedViews": "{count, plural, one {# įrašytas rodinys} few {# įrašyti rodiniai} many {# įrašyto rodinio} other {# įrašytų rodinių}}",
+      "summary": "{counts} perkeliami į {target}.",
+      "title": "Sujungti {name} su"
+    },
+    "new": "Nauja žyma",
+    "rename": {
+      "cancel": "Atsisakyti",
+      "confirm": "Pervadinti",
+      "error": "Žymos nepavyko pervadinti.",
+      "exists": "{name} jau egzistuoja. Vietoj to galite sujungti su ja.",
+      "label": "Naujas pavadinimas",
+      "required": "Įveskite žymos pavadinimą.",
+      "title": "Pervadinti {name}",
+      "tooLong": "Žymos pavadinimas gali būti iki 48 ženklų."
+    },
+    "rule": {
+      "hand": "rankinis",
+      "none": "-",
+      "sitemap": "svetainės schema",
+      "urls": "{count, plural, one {# URL} few {# URL} many {# URL} other {# URL}}"
+    },
+    "ruleLead": "Taisyklė pritaiko žymą atitinkamiems puslapiams, įskaitant pridėtus vėliau.",
+    "tableLabel": "Projekto žymos",
+    "usage": {
+      "alert": "{count, plural, one {# įspėjimas} few {# įspėjimai} many {# įspėjimo} other {# įspėjimų}}",
+      "keywordSegment": "{count, plural, one {# raktinių žodžių segmentas} few {# raktinių žodžių segmentai} many {# raktinių žodžių segmento} other {# raktinių žodžių segmentų}}",
+      "none": "kol kas nenaudojama",
+      "savedView": "{count, plural, one {# įrašytas rodinys} few {# įrašyti rodiniai} many {# įrašyto rodinio} other {# įrašytų rodinių}}",
+      "tooltipAlerts": "Įspėjimai: {names}",
+      "tooltipKeywordSegments": "Raktinių žodžių segmentai: {names}",
+      "tooltipSavedViews": "Išsaugoti rodiniai: {names}"
+    },
+    "where": {
+      "body": "Puslapių filtras, „Pagal žymą“ ir „Palyginti“. Rank Tracker filtras ir įrašyti rodiniai. Įspėjimo taisyklės taikymo objektas. Skydelio filtras „Visos žymos“.",
+      "title": "Kur veikia žymos"
+    }
+  }
+}

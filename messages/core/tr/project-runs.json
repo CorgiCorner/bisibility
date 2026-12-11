@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "Çalıştırmalar",
+      "runsSections": "Çalıştırma bölümleri",
+      "schedules": "Zamanlamalar"
+    },
+    "filters": {
+      "active": "Etkin",
+      "all": "Tümü",
+      "allSources": "Tüm kaynaklar",
+      "allStatuses": "Tüm durumlar",
+      "finished": "Tamamlanan",
+      "needsAttention": "Dikkat gerekiyor",
+      "rankChecks": "Sıralama kontrolleri",
+      "runSource": "Çalıştırma kaynağı",
+      "runStatus": "Çalıştırma durumu",
+      "searchConsole": "Search Console",
+      "source": "Kaynak:",
+      "status": "Durum:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "Tamamlanan işlemleri görmek için çalıştırma geçmişini inceleyin veya başka bir durum seçin.",
+      "activeTitle": "Devam eden çalıştırma yok",
+      "clearFilters": "Filtreleri temizle",
+      "filteredDescription": "Diğer çalıştırmaları görmek için filtreleri değiştirin veya temizleyin.",
+      "filteredTitle": "Eşleşen çalıştırma yok",
+      "historyDescription": "Sıralama kontrolleri, Prompt Tracker çalıştırmaları ve Search Console içe aktarmaları burada görünür.",
+      "historyTitle": "Henüz çalıştırma yok",
+      "loadError": "Çalıştırmalar yüklenemedi",
+      "manageSchedules": "Zamanlamaları yönet",
+      "nextPage": "Sonraki sayfa",
+      "openSearchConsole": "Search Console’u aç",
+      "plannedDescription": "Zamanlanmış sıralama kontrolleri başlamadan önce burada görünür.",
+      "plannedSearchConsoleDescription": "Search Console içe aktarmalarının zamanlaması yoktur.",
+      "plannedSearchConsoleTitle": "Yaklaşan Search Console çalıştırması yok",
+      "plannedTitle": "Yaklaşan çalıştırma yok",
+      "returnToFirstPage": "İlk sayfaya dön",
+      "runCount": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
+      "runs": "Çalıştırmalar",
+      "searchConsoleDescription": "Çalıştırma geçmişini burada tutmak için Search Console verisini içe aktarın.",
+      "searchConsoleTitle": "Henüz Search Console çalıştırması yok",
+      "staleDescription": "Geçerli sayfa konumu bu filtrelerle artık eşleşmiyor. Devam etmek için ilk sayfaya dönün.",
+      "staleTitle": "Bu Çalıştırmalar sayfası güncel değil",
+      "tryAgainDescription": "Yeniden deneyin. Sorun sürerse ilk sayfaya dönün.",
+      "upcomingRuns": "Yaklaşan çalıştırmalar",
+      "viewHistory": "Çalıştırma geçmişini görüntüle"
+    },
+    "table": {
+      "actions": "İşlemler",
+      "actual": "gerçekleşen",
+      "cost": "Maliyet",
+      "finalizedDays": "Kesinleşmiş günler",
+      "notAvailable": "Kullanılamıyor",
+      "notStarted": "Başlamadı",
+      "operation": "Görev",
+      "plannedUpdateFailed": "Planlanan çalıştırma güncellenemedi. Yeniden deneyin.",
+      "progress": "İlerleme",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "Proje çalıştırmaları",
+      "rankCheck": "Sıralama kontrolü",
+      "rankCheckApi": "API sıralama kontrolü",
+      "rankCheckManual": "Manuel sıralama kontrolü",
+      "rankCheckRetry": "Yeniden denenen sıralama kontrolü",
+      "rankCheckScheduled": "Zamanlanmış sıralama kontrolü",
+      "scope": "Kapsam",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "Search Console içe aktarma",
+      "started": "Başladı",
+      "status": "Durum",
+      "statusLegend": "Durum anlamları",
+      "submitted": "Gönderildi",
+      "targets": "Hedefler",
+      "type": "Tür",
+      "unit": "Birim",
+      "updatingPlannedRun": "Planlanan çalıştırma güncelleniyor",
+      "keywordCount": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}}",
+      "reviewIssue": "Sorunu incele",
+      "reviewUsage": "Bütçeyi ve kullanımı incele",
+      "usageUnconfirmed": "Kullanımın doğrulanması gerekiyor",
+      "connectProvider": "Bunu destekleyen bir sağlayıcı bağlayın",
+      "providerUnavailable": "Sağlayıcı kullanılamıyor",
+      "workerUnavailable": "İşleyici kullanılamıyor",
+      "marketPaused": "Pazar duraklatıldı",
+      "noActiveKeywords": "Etkin anahtar kelime yok",
+      "reviewBlocker": "Bu çalıştırmayı engelleyen nedeni inceleyin",
+      "targetProgress": "{completed, number} / {total, plural, one {# hedef} other {# hedef}}",
+      "dayProgress": "{completed, number} / {total, plural, one {# kesinleşmiş gün} other {# kesinleşmiş gün}}",
+      "aiTrackingRun": "Prompt Tracker ölçümü",
+      "sampleCount": "Örnekler: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, one {# örnek} other {# örnek}}",
+      "costUnknown": "Maliyet doğrulanmadı",
+      "knownCost": "Bilinen maliyet {cost} + doğrulanmamış",
+      "actualCost": "Maliyet {cost}",
+      "planRequired": "Engellendi: plan gerekli",
+      "verifyProvider": "Engellendi: sağlayıcıyı doğrulayın",
+      "blockReason": "Engellendi: {reason}"
+    },
+    "actions": {
+      "actionsFor": "{title} için işlemler",
+      "deleteRun": "Çalıştırmayı sil",
+      "plannedUpdateFailed": "Planlanan çalıştırma güncellenemedi. Yeniden deneyin.",
+      "runNow": "Şimdi çalıştır",
+      "skipOnce": "Bir kez atla",
+      "viewDetails": "Ayrıntıları görüntüle"
+    },
+    "timeline": {
+      "all": "Tümü",
+      "active": "Devam ediyor",
+      "upcoming": "Başlamayı bekliyor",
+      "history": "Geçmiş",
+      "sections": "Çalıştırma zaman çizelgesi",
+      "activeHint": "Önce başlayan",
+      "upcomingHint": "En erken olan önce.",
+      "historyHint": "En son biten önce",
+      "noActiveKeywords": "Etkin anahtar kelime yok",
+      "when": "Ne zaman",
+      "finishedAt": "Bitti",
+      "plannedFor": "Planlanan zaman",
+      "retryFrom": "Yeniden deneme zamanı",
+      "readyFrom": "Hazır olma zamanı",
+      "parallelWorkers": "İşleyiciler paralel çalışabilir.",
+      "oldestFirst": "Önce en eski",
+      "newestFirst": "Önce en yeni",
+      "waiting": "Başlamayı bekliyor",
+      "waitingHint": "Bekleyen çalıştırmalar. Tarihler kaydedildiği gibi gösterilir.",
+      "due": "Başlangıç saati geçti",
+      "dueHint": "Kayıtlı başlangıç veya yeniden deneme saati geçmiş, bekleyen çalıştırmalar.",
+      "later": "Daha sonraya zamanlandı",
+      "laterHint": "Gelecekteki zamanlanmış bir saati bekliyor.",
+      "pastFailuresHint": "Sorunla biten geçmiş çalıştırmalar. Bunlar şu an bekleyen çalıştırmalar değildir.",
+      "attention": "Dikkat gerekiyor",
+      "pastScheduled": "Zamanlanan saat geçti",
+      "pastScheduledDays": "Başlamadı · {count, plural, one {zamanlanan saati # gün geçti} other {zamanlanan saati # gün geçti}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "Planlandı",
+        "description": "AI ölçümü başlamayı bekliyor."
+      },
+      "running": {
+        "label": "Çalışıyor",
+        "description": "AI ölçümü örnekleri işleniyor."
+      },
+      "completed": {
+        "label": "Tamamlandı",
+        "description": "AI ölçümü bitti."
+      },
+      "partial": {
+        "label": "Kısmi",
+        "description": "AI ölçümünün yalnızca bir kısmı başarıyla tamamlandı."
+      },
+      "blocked": {
+        "label": "Engellendi",
+        "description": "AI ölçümü ilerleyemedi."
+      },
+      "failed": {
+        "label": "Başarısız",
+        "description": "AI ölçümü başarısız oldu."
+      },
+      "cancelled": {
+        "label": "İptal edildi",
+        "description": "AI ölçümü iptal edildi."
+      },
+      "skipped": {
+        "label": "Atlandı",
+        "description": "AI ölçümü atlandı. Nedenini inceleyin."
+      },
+      "cost_limit_exceeded": {
+        "label": "Maliyet sınırı aşıldı",
+        "description": "AI ölçümü, maliyet sınırı aşıldığı için atlandı."
+      },
+      "status_unavailable": {
+        "label": "Durum kullanılamıyor",
+        "description": "AI ölçümünün durumu belirlenemedi."
+      }
+    },
+    "aiResults": {
+      "title": "Prompt Tracker sonuçları",
+      "back": "Çalıştırmalara dön",
+      "next": "Sonraki örnekler",
+      "empty": "Bu çalıştırma için saklanan örnek yok.",
+      "answer": "Saklanan cevap",
+      "citations": "Atıf yapılan sayfalar",
+      "observed": "Gözlem zamanı",
+      "model": "Model",
+      "measurement": "Ölçüm",
+      "measurements": {
+        "answer_present": "Cevap var",
+        "aio_not_present": "AI Overview yok",
+        "partial": "Kısmi sonuç",
+        "unavailable": "Kullanılamıyor",
+        "failed": "Başarısız",
+        "unknown": "Bilinmiyor"
+      }
+    },
+    "summary": {
+      "title": "Kontrol özeti",
+      "withdrawn": "Bu özet geri çekildi.",
+      "down": "Düştü",
+      "up": "Yükseldi",
+      "failed": "Başarısız",
+      "under_review": "İncelemede",
+      "quiet": "Değişmedi / yeni",
+      "unavailable": "Kontrol kullanılamıyor",
+      "openRuns": "Çalıştırmalar sayfasında aç",
+      "thresholds": "İlk {topN}; {positionMove}+ pozisyonluk hareket",
+      "version": "Özet sürümü {version}",
+      "keyword": "Anahtar kelime",
+      "market": "Pazar",
+      "positions": "Önceki → güncel",
+      "incident": "{count, plural, one {# bağlantılı olay} other {# bağlantılı olay}}",
+      "run": "Çalıştırma {run}",
+      "classification": "Okuma anındaki sınıflandırma: {classification}",
+      "noResult": "Sonuç yok"
+    }
+  }
+}

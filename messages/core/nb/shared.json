@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Se over kostnad",
+      "description": "Sjekk prisen før du starter.",
+      "confirm": "Start",
+      "cancel": "Avbryt",
+      "payer": "Betal med",
+      "byok": "Din leverandørkonto",
+      "platform": "Kreditter",
+      "wallet": "Tilgjengelig: {amount}",
+      "freeUntil": "Gratis via hurtiglageret frem til {date}",
+      "cacheWindow": "Resultatet kan åpnes på nytt gratis i {duration}",
+      "changeCache": "Endre",
+      "refreshEstimate": "Oppdater estimat",
+      "addCredits": "Legg til kreditter",
+      "loading": "Sjekker pris…",
+      "unavailable": "Betalingsdetaljer er ikke tilgjengelige",
+      "expired": "Denne prisen er utløpt. Oppdater for å se gjeldende kostnad.",
+      "blocked": "Dette alternativet er ikke tilgjengelig. Velg et annet, eller sjekk kontoen din.",
+      "pending": "Belastning venter",
+      "unknown": "Belastning ikke bekreftet",
+      "byokRoute": "På {provider}-nøkkelen din",
+      "maximum": "Maksimum: {amount}",
+      "total": "Totalt",
+      "originalCharge": "Opprinnelig oppslag:",
+      "reviewPrice": "Se over pris",
+      "insufficientCredits": "Ikke nok kreditter.",
+      "refreshPrice": "Oppdater pris",
+      "forecast": "Prognose",
+      "forecastRisk": "Faktiske leverandørkostnader kan bli høyere enn denne prognosen.",
+      "estimateSettlement": "Beløpet er et estimat. Den endelige belastningen gjøres opp etter at leverandøren har svart. Den kan bli høyere eller lavere, og den vises med forsinkelse.",
+      "requestUnconfirmed": "Sjekk forrige forespørsel før du starter på nytt."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Godta alle",
+        "rejectAll": "Avvis alle",
+        "save": "Lagre",
+        "settings": "Innstillinger"
+      },
+      "banner": {
+        "ariaLabel": "Samtykke til analyse",
+        "body": "Vi teller besøk og produkthandlinger, som registreringer og oppsettsteg, uten informasjonskapsler, en vedvarende profil eller kobling til kontoen din. Valgfrie informasjonskapsler for analyse og sladdede avspillinger hjelper oss å forbedre bisibility.",
+        "saveError": "Valget ditt kunne ikke lagres. Valg du har slått av, forblir av. Prøv igjen.",
+        "update": "Sladdede avspillinger kan inneholde skjermer fra appen. Se over valget ditt. Analysen forblir uendret."
+      },
+      "modal": {
+        "alwaysOn": "Alltid på",
+        "essential": {
+          "body": "Nødvendig for innlogging, sikkerhet og de lagrede innstillingene dine.",
+          "title": "Nødvendige"
+        },
+        "footer": "Godtatte valg lagres i 6 måneder, og avvisning av begge lagres i 7 dager. Du kan endre valget når som helst under «Personvernvalg» i bunnteksten.",
+        "intro": "Velg analyse og sladdede avspillinger hver for seg. Nødvendige informasjonskapsler forblir på.",
+        "privacyPolicy": "Personvernerklæring",
+        "replay": {
+          "body": "Valgfrie opptak hjelper oss å forbedre nettstedet og oppsettet. I appen kan opptak omfatte den første posisjonssjekken og posisjonssporeren. Inndata og prosjektdata maskeres. Skjermer for innlogging, konto og fakturering, påloggingsopplysninger og Google-data er utelatt.",
+          "title": "Sladdede avspillinger"
+        },
+        "saveError": "Endringene dine kunne ikke lagres. Valg du har slått av, forblir av. Prøv igjen.",
+        "usage": {
+          "body": "Sider og oppsettsteg du bruker, koblet på tvers av besøk med en informasjonskapsel for analyse.",
+          "title": "Bruksanalyse"
+        },
+        "visitCounts": "Hvis du avviser valgfri analyse, teller vi likevel besøk og produkthandlinger, som registreringer og oppsettsteg, uten informasjonskapsler, en vedvarende profil eller kobling til kontoen din."
+      },
+      "title": "Personvernvalg"
+    },
+    "appError": {
+      "cloudMessage": "Appen fortsatte å kjøre, så dataene dine er trygge. Prøv visningen på nytt. Hvis den fortsetter å feile, del feilreferansen med <support>brukerstøtte</support>.",
+      "copied": "Kopiert",
+      "copyUrl": "Kopier URL",
+      "diagnostics": {
+        "copied": "Kopiert",
+        "copyDetails": "Kopier detaljer",
+        "hideTrace": "Skjul sporing",
+        "noReference": "ingen referanse",
+        "publicReview": "Disse detaljene kan inneholde prosjektstien din. Se over dem før du deler dem offentlig.",
+        "showTrace": "Vis sporing",
+        "stackTrace": "Stakksporing"
+      },
+      "goToOverview": "Gå til oversikt",
+      "retrying": "Prøver på nytt",
+      "selfHostMessage": "Appen fortsatte å kjøre, så dataene dine er trygge. Prøv visningen på nytt. Hvis den fortsetter å feile, kopier detaljene og <issue>opprett en sak</issue>.",
+      "title": "Denne visningen kunne ikke vises",
+      "tryAgain": "Prøv igjen",
+      "urlCopied": "URL kopiert",
+      "viewError": "Visningsfeil"
+    },
+    "appNotFound": {
+      "backToProjects": "Tilbake til prosjektene dine",
+      "description": "Dette prosjektet finnes ikke, eller kontoen din er ikke medlem av det.",
+      "descriptionSignedIn": "Logget inn som {email}. Dette prosjektet finnes ikke, eller den kontoen er ikke medlem av det. Hvis en kollega sendte lenken, kan vedkommende være på en annen konto enn den du bruker her.",
+      "footnote": "404 - Ikke funnet",
+      "pageTitle": "Denne siden er ikke tilgjengelig",
+      "signInDifferentAccount": "Logg inn med en annen konto",
+      "title": "Siden er ikke tilgjengelig"
+    },
+    "businessLocations": {
+      "locations": "Bedriftssteder",
+      "locationsHelp": "Filialer beholder egne identiteter selv når de deler nettsted. Å velge en filial her tilordner ikke et subjekt.",
+      "locationVisibility": "Vis steder",
+      "noLocations": "Ingen steder i denne tilstanden.",
+      "readOnly": "Du kan se disse stedene. Redigering er ikke tilgjengelig.",
+      "createLocation": "Legg til bedriftssted",
+      "editIdentity": "Rediger identitet",
+      "archive": "Arkiver",
+      "restore": "Gjenopprett",
+      "identityRevision": "Identitetsrevisjon {revision}",
+      "identityVersionHelp": "Lagring oppretter en ny identitetsrevisjon. Historiske observasjoner forblir uendret.",
+      "identityHelp": "Behold CID og Place ID som tekst. Et nettsted er et svakt signal, ikke en filialidentifikator. Maps-URL-er hentes ikke.",
+      "save": "Lagre identitet",
+      "cancel": "Avbryt",
+      "saving": "Lagrer…",
+      "saved": "Lagret.",
+      "conflict": "Det oppsto en konflikt ved lagring. Se over gjeldende data før du fortsetter. Utkastet ditt beholdes.",
+      "saveError": "Lagringen mislyktes. Utkastet ditt beholdes. Prøv igjen.",
+      "selectionChanged": "Den valgte ressursen er endret. Lukk redigeringen og åpne det gjeldende valget.",
+      "currentUnavailable": "Gjeldende data er ikke tilgjengelige. Be om en autorisert oppdatering før du ser over konflikten.",
+      "reviewCurrent": "Se over gjeldende data",
+      "reviewChangedFields": "Sammenlign gjeldende verdier med utkastet ditt. Hvis du beholder endringene, oppdateres også urørte felt.",
+      "current": "Gjeldende",
+      "yourDraft": "Utkastet ditt",
+      "notProvided": "Ikke oppgitt",
+      "keepChangedFields": "Behold de endrede feltene mine",
+      "useCurrent": "Bruk gjeldende verdier",
+      "editConflictingIdentity": "Se over og rediger identiteten i konflikt",
+      "unavailableBranch": "Utilgjengelig filial",
+      "archiveHelp": "Arkivering bevarer identitet og treffhistorikk. Arkiverte subjekter blir utilgjengelige. Ved gjenoppretting kontrolleres aktive tilordninger av identifikatorer på nytt.",
+      "archiveConfirmation": "Jeg har gjennomgått virkningen for tilordnede subjekter.",
+      "currentState": "Gjeldende tilstand: {state}; versjon {version}.",
+      "reviewState": "Bruk gjennomgått tilstandsversjon",
+      "confirmAction": "Bekreft endring av tilstand",
+      "assignSubject": "Tilordne lokalt subjekt",
+      "assignmentHelp": "Velg eksplisitt en aktiv subjektfilial og den gjeldende identitetsrevisjonen for dette søkeordet eller markedet. Ingen filial velges automatisk.",
+      "staleAssignment": "Denne subjektidentiteten er arkivert eller ikke lenger gjeldende. Velg en gyldig filialrevisjon, eller fjern tilordningen.",
+      "subject": "Subjektfilial",
+      "noSubject": "Ikke noe tilordnet subjekt",
+      "saveSubject": "Lagre subjekttilordning",
+      "currentAssignment": "Gjeldende subjekt: {name}; tilordningsrevisjon {revision}.",
+      "reviewAssignmentKeepChoice": "Bruk gjennomgått tilordningsrevisjon, og behold valget mitt",
+      "reviewCandidate": "Se over kandidat",
+      "candidateBranch": "Filial: {name}",
+      "candidateItem": "Observert bedrift",
+      "candidateDomain": "Observert nettsted",
+      "surface": "Google-resultatflate",
+      "matchStatus": "Trefftilstand",
+      "matchReason": "Treffårsak",
+      "observedAt": "Observert",
+      "promotion": "Grunnlag for promotering",
+      "sourceSlot": "Opprinnelig plass",
+      "sourcePage": "Opprinnelig side",
+      "sourceOrdinal": "Opprinnelig elementnummer",
+      "confirmationBlocked": "Dette elementet kan ikke bekreftes manuelt som en svak kandidat. Alvorlige konflikter og manglende gjennomgangsdetaljer er fortsatt uløste.",
+      "reviewOnlyThisItem": "Bekreftelsen gjelder bare dette lagrede elementet. Den bekrefter aldri fremtidige resultater og gjør ikke ukjente eller promoterte elementer om til organiske resultater.",
+      "reviewAction": "Gjennomgangshandling",
+      "confirmCandidate": "Bekreft denne kandidaten",
+      "rejectCandidate": "Avvis dette elementet",
+      "candidateConfirmation": "Jeg har gjennomgått denne filialen og dette bestemte observerte elementet.",
+      "saveReview": "Lagre gjennomgang av element",
+      "candidateConflictHelp": "Beslutningen eller identiteten er endret. Oppdater eller match lagret grunnlag på nytt, og se deretter over den nye beslutningen.",
+      "reviewLatestDecision": "Se over siste beslutning",
+      "rematch": "Match lagrede resultater på nytt",
+      "rematchHelp": "Vurder bare den valgte lagrede observasjonen og de eksakte gjeldende beslutningsversjonene på nytt. Dette sender ingen forespørsel til leverandøren og endrer ikke tidligere beslutninger.",
+      "missingRetainedEvidence": "Nødvendig lagret grunnlag er ikke tilgjengelig. Ny matching er blokkert.",
+      "rematchConfirmation": "Jeg har gjennomgått den valgte lagrede observasjonen og beslutningsversjonene.",
+      "confirmRematch": "Match beholdt observasjon på nytt",
+      "fields": {
+        "name": "Filialnavn",
+        "address": "Adresse",
+        "domain": "Nettstedsdomene",
+        "cid": "Google CID (tekst)",
+        "placeId": "Google Place ID (tekst)",
+        "mapsUrl": "Google Maps-URL",
+        "latitude": "Breddegrad",
+        "longitude": "Lengdegrad",
+        "reason": "Årsak",
+        "role": "Bedriftsformål"
+      },
+      "roles": {
+        "subject": "Subjekt",
+        "competitor": "Konkurrent"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Arkivert"
+      },
+      "surfaces": {
+        "web_serp": "Google-nettresultater",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Bekreftet",
+        "candidate": "Kandidat",
+        "rejected": "Avvist",
+        "unresolved": "Uløst"
+      },
+      "promotions": {
+        "organic": "Organisk",
+        "promoted": "Promotert",
+        "unknown": "Ukjent"
+      },
+      "validation": {
+        "name": "Skriv inn et gyldig filialnavn.",
+        "address": "Bruk høyst 500 tegn i adressen.",
+        "domain": "Skriv inn et gyldig nettstedsdomene.",
+        "cid": "Skriv inn CID som sifre i tekst, aldri som en numerisk konvertering.",
+        "placeId": "Skriv inn en gyldig Place ID uten mellomrom.",
+        "mapsUrl": "Bruk en støttet HTTPS-URL til Google Maps uten påloggingsopplysninger.",
+        "coordinates": "Skriv inn begge koordinatene som gyldige tall: breddegrad −90 til 90, lengdegrad −180 til 180.",
+        "reason": "Skriv inn en årsak på 1–500 tegn.",
+        "confirmed": "Se over og bekreft denne handlingen.",
+        "noChange": "Endre et identitetsfelt før du lagrer en revisjon."
+      },
+      "reasons": {
+        "exact_identifier": "Lik stabil identifikator",
+        "stable_identifier_conflict": "Stabil identifikator i konflikt",
+        "contradictory_identifiers": "Motstridende identifikatorer",
+        "ambiguous_exact_items": "Flere eksakte elementer",
+        "ambiguous_registry_identity": "Flere samsvarende filialer",
+        "invalid_identifier": "Feilutformet identifikator",
+        "unsafe_numeric_identifier": "Numerisk identifikator som ikke kan brukes trygt",
+        "invalid_ordinals": "Ugyldige opprinnelige posisjoner",
+        "duplicate_observation_identity": "Duplisert observasjonsidentitet",
+        "weak_name": "Lignende navn",
+        "weak_domain": "Delt nettsted",
+        "weak_name_and_domain": "Lignende navn og delt nettsted",
+        "insufficient_evidence": "Utilstrekkelig grunnlag",
+        "manually_confirmed_item": "Dette elementet ble bekreftet manuelt",
+        "manually_rejected_item": "Dette elementet ble avvist manuelt"
+      },
+      "chooseAssignmentScope": "Velg et søkeord eller et marked",
+      "assignmentScopeKind": "Tilordningsomfang",
+      "keywordScope": "Søkeord",
+      "marketScope": "Marked",
+      "searchScope": "Søk",
+      "noScopes": "Ingen samsvarende aktive søkeord eller markeder.",
+      "nextScopes": "Neste resultater",
+      "scopeSelectionHelp": "Søk, og velg et omfang eksplisitt. Å velge et sted ovenfor tilordner det ikke.",
+      "readError": "Kunne ikke lese gjeldende data. Valget ditt beholdes.",
+      "loading": "Laster…",
+      "devices": {
+        "desktop": "Datamaskin",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Lagrede treff",
+      "chooseRetainedObservation": "Velg en eksisterende observasjon for å se over denne filialen. Lesing og ny matching bruker lagrede data.",
+      "readObservations": "Les lagrede observasjoner",
+      "recordedAt": "Registrert",
+      "noRetainedObservations": "Ingen lagrede lokale observasjoner er tilgjengelige.",
+      "retainedBatch": "Gjennomgang av normaliserte elementer i denne puljen: {included} av {total}.",
+      "noMatchDecisions": "Ingen treffbeslutninger for denne puljen. Match lagret grunnlag på nytt for å vurdere den.",
+      "identityHistory": "Identitetshistorikk",
+      "identityHistoryHelp": "Tidligere identiteter forblir registrert. Å lese en revisjon omtolker ikke observasjonene.",
+      "readIdentityHistory": "Les identitetshistorikk",
+      "identityEffectiveFrom": "Gyldig fra",
+      "identifierClaimed": "En annen aktiv filial bruker allerede denne CID-en eller PlaceID-en. Rett opp identifikatorene, eller løs konflikten, før du prøver igjen.",
+      "mapsIdentifierConflict": "Maps-URL-en stemmer ikke med CID eller PlaceID for denne identiteten. Se over begge før du lagrer.",
+      "invalidMapsIdentifier": "Maps-URL-en inneholder ugyldige eller motstridende identifikatorer. Bruk en støttet eksplisitt Maps-URL.",
+      "idempotencyConflict": "Denne kommandonøkkelen er brukt til en annen forespørsel. Lukk denne gjennomgangen og start en ny handling.",
+      "decisionSource": "Beslutningskilde",
+      "decisionRecordedAt": "Beslutning registrert",
+      "matcherVersion": "Matchingsversjon",
+      "sourceGroup": "Opprinnelig Maps-gruppe",
+      "sourceScale": "Opprinnelig rangeringsskala",
+      "reviewSnapshotAt": "Øyeblikksbilde for gjennomgang",
+      "previousCandidates": "Forrige kandidatpulje",
+      "nextCandidates": "Neste kandidatpulje",
+      "decisionSources": {
+        "automatic": "Opprinnelig automatisk treff",
+        "manual": "Manuell gjennomgang",
+        "rematch": "Utledet ny matching"
+      },
+      "locationsSummary": "Administrer filialidentiteter og arkiverte steder.",
+      "scopeSelectionSummary": "Velg hvor en subjektfilial skal tilordnes.",
+      "identitySummary": "Hold opplysningene for denne filialen oppdatert.",
+      "assignmentSummary": "Velg en filial for dette søkeordet eller markedet.",
+      "helpLabel": "Om {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Leverandøren kunne ikke belaste denne forespørselen. Det kan skje når kontoen mangler midler eller ikke har flere søk igjen.",
+      "capacityUnavailable": "Ingen leverandørkapasitet var tilgjengelig for å starte sjekken.",
+      "credentialsRejected": "Leverandøren avviste påloggingsopplysningene for denne forespørselen.",
+      "accountRestricted": "Leverandøren har begrenset tilgangen for denne kontoen.",
+      "requestLimit": "Leverandøren mottok flere forespørsler enn forespørselsgrensen tillater.",
+      "temporaryFailure": "Bisibility klassifiserte feilen som midlertidig. Den lagrede meldingen fra leverandøren kan gi en mer spesifikk årsak.",
+      "usageUnconfirmed": "Utfallet eller kostnaden for leverandørforespørselen kunne ikke bekreftes.",
+      "resultUnconfirmed": "Resultatet kunne ikke bekreftes. Bisibility lot være å prøve på nytt automatisk for å unngå dobbelt forbruk.",
+      "unresolvedRedirects": "Leverandøren returnerte lenker der de endelige målene ikke kunne fastslås.",
+      "unusableResult": "Bisibility kunne ikke bruke svaret til å fastslå en posisjon.",
+      "incompleteDepth": "Resultatene dekket mindre enn den forespurte søkedybden.",
+      "unclassifiedResult": "Bisibility kunne ikke klassifisere et resultat fra leverandøren.",
+      "checkDeferred": "Bisibility utsatte sjekken fordi en betingelse hindret den i å starte eller fullføre.",
+      "searchEngineError": "DataForSEO sendte forespørselen til søkemotoren. Søkemotoren returnerte en feil, så ingen rangeringsresultater var tilgjengelige.",
+      "noSearchResults": "Søkemotoren returnerte ingen resultater for disse søkeparameterne.",
+      "taskFailed": "Leverandøren kunne ikke fullføre denne oppgaven.",
+      "verifyAccount": "Leverandøren krever at kontoen verifiseres før API-forespørsler tillates.",
+      "taskDeleted": "Oppgaven ble slettet, og resultatet er utilgjengelig.",
+      "partialResults": "Leverandøren hentet bare noen av de forespurte sidene.",
+      "costLimit": "Kontoen nådde den konfigurerte utgiftsgrensen.",
+      "concurrencyLimit": "Kontoen nådde grensen for samtidige forespørsler.",
+      "insufficientFunds": "Leverandørkontoen hadde ikke nok midler til å behandle denne forespørselen.",
+      "resourceMissing": "Leverandøren fant ikke den forespurte ressursen.",
+      "resultsExpired": "De lagrede søkeresultatene har utløpt og kan ikke lenger hentes.",
+      "invalidRequest": "Leverandøren kunne ikke behandle forespørselen. En parameter kan mangle eller være ugyldig.",
+      "providerServerError": "Det oppstod en feil på leverandørens server under behandlingen av forespørselen.",
+      "upstreamUnavailable": "En datakilde som leverandøren bruker, var utilgjengelig eller returnerte en feil.",
+      "providerTimeout": "Leverandøren ble ikke ferdig med å behandle forespørselen innen tidsgrensen.",
+      "permissionDenied": "Leverandørkontoen har ikke tillatelse til å kjøre denne forespørselen.",
+      "serpApiRequestLimit": "Kontoen nådde grensen for forespørsler per time eller har ingen søk igjen.",
+      "matchedFromMessage": "Utledet fra den lagrede meldingen"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Lukk varsel"
+      },
+      "confirmation": {
+        "cancel": "Avbryt",
+        "failure": "Handlingen kunne ikke fullføres. Prøv igjen.",
+        "typeToConfirm": "Skriv <strong>{word}</strong> for å bekrefte",
+        "working": "Jobber…",
+        "clearTargetUrlsBody": "Fjern den konfigurerte mål-URL-en fra de valgte søkeordene. Posisjonshistorikken påvirkes ikke.",
+        "clearTargetUrlsDangerLabel": "Tøm mål-URL-er",
+        "clearTargetUrlsTitle": "Tøm mål-URL-er",
+        "clearTargetUrlsToastMessage": "Mål-URL-er tømt",
+        "deactivateAccountBody": "Deaktivering blokkerer innlogging og opphever alle økter. Planlagte posisjonssjekker som denne kontoen eier, settes på pause. Alle personlige tilgangstokener som tilhører den, oppheves permanent. Instansadministratorer er beskyttet.",
+        "deactivateAccountDangerLabel": "Deaktiver konto",
+        "deactivateAccountTitle": "Deaktiver konto",
+        "deactivateAccountToastMessage": "Kontohandling forespurt",
+        "deleteAccountBody": "Kontoen din, prosjektene dine og alt som spores i dem, slettes permanent. Dette kan ikke angres.",
+        "deleteAccountDangerLabel": "Slett konto",
+        "deleteAccountTitle": "Slett konto",
+        "deleteAccountToastMessage": "Konto slettet",
+        "deleteBulkBody": "Fjern de valgte søkeordene og historikken deres. Dette kan ikke angres.",
+        "deleteBulkDangerLabel": "Slett søkeord",
+        "deleteBulkTitle": "Slett valgte søkeord",
+        "deleteBulkToastMessage": "Valgte søkeord slettet",
+        "deleteKeywordBody": "Slutt å spore dette søkeordet, og fjern posisjonshistorikken. Dette kan ikke angres.",
+        "deleteKeywordDangerLabel": "Slett søkeord",
+        "deleteKeywordTitle": "Slett søkeord",
+        "deleteKeywordToastMessage": "Søkeord slettet",
+        "deleteProjectBody": "Dette prosjektet og alle sporede søkeord, historikk og API-nøkler slettes permanent. Dette kan ikke angres.",
+        "deleteProjectDangerLabel": "Slett prosjekt",
+        "deleteProjectTitle": "Slett prosjekt",
+        "deleteProjectToastMessage": "Prosjekt slettet",
+        "deleteRunBody": "Slette denne kjøringen fra historikken? Søkeordposisjoner og registrerte leverandørkostnader beholdes. Dette kan ikke angres.",
+        "deleteRunDangerLabel": "Slett kjøring",
+        "deleteRunTitle": "Slett kjøring",
+        "deleteRunToastMessage": "Kjøring slettet",
+        "deleteAlertRuleBody": "Hvis du sletter denne regelen, slettes også varselhistorikken. Dette kan ikke angres.",
+        "deleteAlertRuleDangerLabel": "Slett regel",
+        "deleteAlertRuleTitle": "Slett varselregel",
+        "deleteAlertRuleToastMessage": "Varselregel slettet",
+        "deleteWebhookEndpointBody": "Stopp fremtidige leveringer til dette endepunktet, og fjern koblingen til leveringshistorikken. Dette kan ikke angres.",
+        "deleteWebhookEndpointDangerLabel": "Slett endepunkt",
+        "deleteWebhookEndpointTitle": "Slett webhook-endepunkt",
+        "deleteWebhookEndpointToastMessage": "Webhook-endepunkt slettet",
+        "reactivateAccountBody": "Tillat innlogging igjen. Personlige tilgangstokener som er opphevet tidligere, forblir opphevet og må opprettes på nytt. Planlagte posisjonssjekker synkroniseres automatisk igjen med tidsplanen.",
+        "reactivateAccountDangerLabel": "Aktiver konto igjen",
+        "reactivateAccountTitle": "Aktiver konto igjen",
+        "reactivateAccountToastMessage": "Kontohandling forespurt",
+        "removeIntegrationBody": "Dette fjerner denne leverandørtilkoblingen og de lagrede påloggingsopplysningene. Posisjonssjekker kan bare fortsette via en annen aktivert kilde.",
+        "removeIntegrationDangerLabel": "Koble fra leverandør",
+        "removeIntegrationTitle": "Koble fra leverandør",
+        "removeIntegrationToastMessage": "Leverandør frakoblet",
+        "removeSampleDataBody": "Dette sletter eksempelprosjektet og de genererte demodataene. De andre prosjektene dine påvirkes ikke.",
+        "removeSampleDataDangerLabel": "Fjern eksempeldata",
+        "removeSampleDataTitle": "Fjern eksempeldata",
+        "removeSampleDataToastMessage": "Eksempeldata fjernet",
+        "removeSearchConsoleConnectionBody": "Dette fjerner den lagrede tilkoblingen og autorisasjonstokenene fra dette prosjektet. Search Console-målinger som allerede er importert, forblir tilgjengelige.",
+        "removeSearchConsoleConnectionDangerLabel": "Koble fra Search Console",
+        "removeSearchConsoleConnectionTitle": "Koble fra Search Console",
+        "removeSearchConsoleConnectionToastMessage": "Search Console frakoblet",
+        "removeTeamMemberBody": "Fjern dette medlemmet fra prosjektet. Kontoen og tilgangen til andre prosjekter påvirkes ikke.",
+        "removeTeamMemberDangerLabel": "Fjern medlem",
+        "removeTeamMemberTitle": "Fjern prosjektmedlem",
+        "removeTeamMemberToastMessage": "Prosjektmedlem fjernet",
+        "resetAccountLimitsBody": "Tøm tellerne for forespørselsgrenser for denne kontoen.",
+        "resetAccountLimitsDangerLabel": "Tilbakestill forespørselsgrenser",
+        "resetAccountLimitsTitle": "Tilbakestill forespørselsgrenser",
+        "resetAccountLimitsToastMessage": "Tilbakestilling av forespørselsgrenser forespurt",
+        "revokeKeyBody": "Alle apper og skript som bruker denne nøkkelen, slutter å virke med en gang. Generer en ny nøkkel for å gjenopprette tilgangen.",
+        "revokeKeyDangerLabel": "Opphev nøkkel",
+        "revokeKeyTitle": "Opphev API-nøkkel",
+        "revokeKeyToastMessage": "API-nøkkel opphevet",
+        "revokeMigrationTokenBody": "Dette ugyldiggjør gjeldende token. Overføringer som bruker den, virker ikke lenger.",
+        "revokeMigrationTokenDangerLabel": "Opphev token",
+        "revokeMigrationTokenTitle": "Opphev migreringstoken",
+        "revokeMigrationTokenToastMessage": "Migreringstoken opphevet",
+        "rollMigrationTokenBody": "Dette ugyldiggjør gjeldende token. Overføringer som bruker den, virker ikke lenger.",
+        "rollMigrationTokenDangerLabel": "Roter token",
+        "rollMigrationTokenTitle": "Roter token",
+        "rollMigrationTokenToastMessage": "Token rotert",
+        "transferProjectOwnershipBody": "Gjør dette medlemmet til prosjekteier. Rollen din i prosjektet endres til administrator, og bare den nye eieren kan overføre eierskapet igjen.",
+        "transferProjectOwnershipDangerLabel": "Overfør eierskap",
+        "transferProjectOwnershipTitle": "Overfør prosjekteierskap",
+        "transferProjectOwnershipToastMessage": "Prosjekteierskap overført",
+        "deleteTimelineNoteBody": "Slette dette notatet? Dette kan ikke angres.",
+        "deleteTimelineNoteDangerLabel": "Slett notat",
+        "deleteTimelineNoteTitle": "Slette dette notatet?",
+        "deleteTimelineNoteToastMessage": "Notat slettet.",
+        "removeProviderKeyTitle": "Fjerne lagret nøkkel?",
+        "removeProviderKeyBody": "Dette fjerner den lagrede nøkkelen og kobler fra denne leverandøren. Velg en annen kilde for å fortsette å bruke leverandøren.",
+        "removeProviderKeyDangerLabel": "Fjern nøkkel",
+        "removeProviderKeyToastMessage": "Nøkkel fjernet"
+      },
+      "copy": {
+        "action": "Kopier",
+        "copied": "Kopiert!",
+        "failed": "Kopiering mislyktes",
+        "id": "Kopier ID"
+      },
+      "calendar": {
+        "april": "April",
+        "august": "August",
+        "chooseDate": "Velg en dato",
+        "december": "Desember",
+        "february": "Februar",
+        "friday": "Fr",
+        "january": "Januar",
+        "july": "Juli",
+        "june": "Juni",
+        "march": "Mars",
+        "may": "Mai",
+        "monthYear": "{month} {year}",
+        "monday": "Ma",
+        "nextMonth": "Neste måned",
+        "november": "November",
+        "october": "Oktober",
+        "previousMonth": "Forrige måned",
+        "saturday": "Lø",
+        "september": "September",
+        "sunday": "Sø",
+        "thursday": "To",
+        "tuesday": "Ti",
+        "wednesday": "On"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (din tid)"
+      },
+      "checkStatus": {
+        "completed": "Fullført",
+        "failed": "Mislykket",
+        "pending": "Venter",
+        "running": "Kjører"
+      },
+      "countrySelect": {
+        "catalog": "Alle land",
+        "noResults": "Ingen land samsvarer med dette søket.",
+        "searchPlaceholder": "Søk etter land",
+        "tracked": "Sporede land"
+      },
+      "dataTable": {
+        "clearSort": "Fjern sortering for {column}",
+        "column": "Kolonne",
+        "columns": "Kolonner",
+        "compact": "Kompakt",
+        "comfortable": "Romslig",
+        "density": "Tabelltetthet",
+        "hideColumn": "Skjul kolonnen {column}",
+        "nextPage": "Neste side",
+        "number": "{value, number}",
+        "pageRange": "{start, number}–{end, number} av {total, number}",
+        "previousPage": "Forrige side",
+        "reorderColumn": "Flytt kolonnen {column}",
+        "reorderListInstructions": "Dra for å endre rekkefølgen. Bruk Alt + pil opp eller ned på tastaturet.",
+        "reorderInstructions": "Dra for å endre rekkefølgen. Bruk Alt + pil venstre eller høyre på tastaturet.",
+        "columnMoved": "{column} er flyttet til posisjon {position, number}.",
+        "resizeColumn": "Endre størrelse på kolonnen {column}",
+        "resizeInstructions": "Dra for å endre størrelse. Dobbeltklikk for å tilbakestille.",
+        "resetLayout": "Tilbakestill oppsett",
+        "rows": "Rader",
+        "rowsPerPage": "Rader per side",
+        "selectRow": "Velg {row}",
+        "selectVisibleRows": "Velg synlige rader",
+        "collapseRow": "Fold sammen {row}",
+        "expandRow": "Utvid {row}",
+        "showColumn": "Vis kolonnen {column}",
+        "sortAscending": "Sorter {column} stigende",
+        "sortDescending": "Sorter {column} synkende",
+        "standard": "Standard",
+        "toggleColumns": "Vis eller skjul kolonner"
+      },
+      "drawer": {
+        "close": "Lukk sidepanel"
+      },
+      "emailCapture": {
+        "emailAddress": "E-postadresse",
+        "joining": "Blir med…",
+        "submitFailed": "Kan ikke bli med akkurat nå.",
+        "validation": {
+          "emailInvalid": "Skriv inn en gyldig e-postadresse.",
+          "emailTooLong": "Skriv inn en e-postadresse med færre enn {maximum, plural, one {# tegn} other {# tegn}}.",
+          "workEmail": "Bruk jobb-e-posten din."
+        }
+      },
+      "expandableCard": {
+        "expand": "Utvid",
+        "expandNamed": "Utvid {title}"
+      },
+      "expiryChoice": {
+        "label": "Utløper"
+      },
+      "menuMultiSelect": {
+        "noResults": "Ingen resultater",
+        "searchPlaceholder": "Søk…",
+        "selected": "{count, plural, one {# valgt} other {# valgte}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Flere alternativer er tilgjengelige. Skriv for å søke.",
+        "noResults": "Ingen resultater",
+        "searchPlaceholder": "Søk…"
+      },
+      "modal": {
+        "close": "Lukk dialog"
+      },
+      "password": {
+        "hide": "Skjul passord",
+        "show": "Vis passord"
+      },
+      "sheet": {
+        "close": "Lukk panel"
+      },
+      "status": {
+        "blocked": "Blokkert",
+        "cancelled": "Avbrutt",
+        "cancelling": "Avbryter",
+        "completed": "Fullført",
+        "deferred": "Utsatt",
+        "fallback": "Status",
+        "notConfirmed": "Ikke bekreftet",
+        "partial": "Delvis",
+        "primary": "Primær",
+        "queued": "I kø",
+        "running": "Kjører",
+        "skipped": "Hoppet over",
+        "succeeded": "Vellykket",
+        "connected": "Tilkoblet",
+        "needsReauth": "Ny tilkobling kreves",
+        "ready": "Klar",
+        "planned": "Planlagt",
+        "optional": "Valgfritt",
+        "success": "Vellykket",
+        "failed": "Mislykket",
+        "matches": "Treff",
+        "wrongUrl": "Feil URL",
+        "disabled": "Deaktivert",
+        "create": "Opprett",
+        "update": "Oppdater",
+        "delete": "Slett",
+        "import": "Importer",
+        "export": "Eksporter",
+        "login": "Innlogging"
+      },
+      "tagAdder": {
+        "action": "Legg til tagg",
+        "cancel": "Avbryt tillegging av tagg",
+        "enter": "Enter",
+        "input": "Nytt taggnavn",
+        "validation": {
+          "required": "Skriv inn et taggnavn.",
+          "tooLong": "Taggnavn kan ha opptil {maximum, plural, one {# tegn} other {# tegn}}."
+        }
+      },
+      "theme": {
+        "dark": "Mørk",
+        "label": "Tema",
+        "light": "Lys",
+        "system": "System"
+      },
+      "toast": {
+        "undo": "Angre",
+        "undoFailed": "Kunne ikke angre. Prøv igjen."
+      },
+      "toolbarSearch": {
+        "clear": "Tøm {label}"
+      },
+      "noticeMotion": {
+        "pause": "Sett rulling på pause",
+        "resume": "Fortsett rulling"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Konkurrentsammenligning",
+      "choose": "Velg en lagret sammenligning",
+      "remember": "Husk denne sammenligningen",
+      "clear": "Fjern husket sammenligning",
+      "saved": "Sammenligningen er husket. Standard på dashbordet ditt er uendret.",
+      "cleared": "Husket sammenligning er fjernet.",
+      "conflict": "Innstillingene er endret. Last inn på nytt før du lagrer denne referansen.",
+      "saveError": "Kunne ikke huske sammenligningen. Den eksisterende innstillingen beholdes.",
+      "desktop": "Datamaskin",
+      "mobile": "Mobil",
+      "title": "Konkurrenters share of voice",
+      "unknown": "Ukjent",
+      "domain": "Domene",
+      "current": "Nåværende",
+      "baseline": "Grunnlinje",
+      "change": "Endring",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "Samme {count} valgte mål og låste søkevolumsvekter i begge perioder.",
+      "comparisonCoverage": "Sammenlignbare mål: {comparable} / {expected}. Endringer er ikke tilgjengelige når hele det valgte utvalget ikke kan sammenlignes.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Fastlagt: {measured} / {expected}. Observert dekning: {observed}. Fersk dekning: {fresh}.",
+      "asOf": "Rapport per:",
+      "baselineAsOf": "Forespurt grunnlinjepunkt:",
+      "providerConnected": "En posisjonsleverandør er tilkoblet. Denne lesingen starter ingen posisjonssjekker.",
+      "providerMissing": "Ingen datakilde for posisjoner er konfigurert. Lagrede observasjoner kan fortsatt leses.",
+      "state": {
+        "missing": "Velg en lagret sammenligning for å se resultatene.",
+        "invalid": "Denne sammenligningslenken er ugyldig. Velg en lagret sammenligning.",
+        "unavailable": "Denne lagrede sammenligningen er ikke tilgjengelig. Velg en annen sammenligning.",
+        "capacity": "Denne sammenligningen har for mange mål. Velg en mindre lagret sammenligning."
+      },
+      "reloadRevision": "Se over gjeldende innstillingsrevisjon",
+      "reloadUnavailable": "En nyere kompatibel innstilling er ikke tilgjengelig. Last inn siden på nytt for å se over omfanget.",
+      "reviewRevision": "Revisjon {revision} er lastet inn. Se over den valgte sammenligningen, og velg «Husk» eller «Fjern» for å lagre eksplisitt.",
+      "emptyTitle": "Ingen lagrede sammenligninger",
+      "emptyDescription": "Sett opp og lagre en sammenligning på Konkurrenter-siden for å bruke den her.",
+      "configureComparison": "Sett opp sammenligning"
+    },
+    "conversions": {
+      "connect": "Koble til analyse",
+      "primary": "Primær",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konverteringskilde"
+    },
+    "dashboardLayout": {
+      "title": "Tilpass dashbord",
+      "presentationOnly": "Bare personlig visning. Tidsplaner og betalte posisjonssjekker endres ikke.",
+      "preset": "Forhåndsinnstilling for dashbord",
+      "resetPreset": "Tilbakestill til forhåndsinnstilling",
+      "show": "Vis {title}",
+      "hide": "Skjul {title}",
+      "moveUp": "Flytt {title} opp",
+      "moveDown": "Flytt {title} ned",
+      "reorder": "Endre rekkefølge for {title}",
+      "reorderHint": "Dra i et håndtak, eller bruk piltastene, Home og End for å endre rekkefølge.",
+      "widgetHelp": "Om {title}",
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "saving": "Lagrer visningsinnstillinger.",
+      "conflict": "Innstillingene er endret et annet sted. Utkastet ditt beholdes. Se over gjeldende oppsett før du lagrer.",
+      "saveError": "Kunne ikke lagre. Utkastet ditt og forrige standard beholdes.",
+      "saved": "Visningsinnstillinger lagret.",
+      "moved": "Flyttet {title} til posisjon {position}.",
+      "shellUnavailable": "Konteksten er ikke tilgjengelig. Dette betyr ikke null.",
+      "widgetUnavailable": "Den lagrede rapporten for denne delen er ikke tilgjengelig.",
+      "widgetNoData": "Ingen data å vise",
+      "widgetLoading": "Laster lagret rapport.",
+      "widgetError": "Denne delen kunne ikke leses. Andre deler er fortsatt tilgjengelige.",
+      "span": "Bredde for {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organiske målinger",
+          "description": "Les lagrede organiske målinger med versjon, dekning og sammenlignbart utvalg."
+        },
+        "position_trend": {
+          "label": "Posisjonshistorikk",
+          "description": "Les opprinnelige observasjonsdatoer og kompatible positive rangeringer, med hullene bevart."
+        },
+        "position_distribution": {
+          "label": "Posisjonsfordeling",
+          "description": "Grupper bekreftede organiske posisjoner. Ukjente resultater er ikke syntetiske posisjoner."
+        },
+        "recent_targets": {
+          "label": "Nylige mål",
+          "description": "Vis nylig tillagte mål i det avklarte søkeomfanget."
+        },
+        "data_source": {
+          "label": "Datakilde",
+          "description": "Les lagret informasjon om tilkobling og leverandør. Å vise den starter ingen posisjonssjekk."
+        },
+        "by_market": {
+          "label": "Per marked",
+          "description": "Les separate markedsrapporter innenfor det felles intervallet og filtrene."
+        },
+        "movers": {
+          "label": "Bevegelser",
+          "description": "Les sammenlignbare endringer, og hold inngang, utgang og ukjent atskilt."
+        },
+        "local_business_results": {
+          "label": "Lokale Google-resultater",
+          "description": "Bedrifter med kart i vanlige Google-resultater, for en eksplisitt valgt bekreftet filial."
+        },
+        "competitor_comparison": {
+          "label": "Konkurrentsammenligning",
+          "description": "Les det eksplisitt valgte omfanget for konkurrentsettet. Dette er ikke hele markedet."
+        },
+        "visibility_history": {
+          "label": "Synlighetshistorikk",
+          "description": "Les versjonert lagret synlighetshistorikk når en kompatibel rapport er tilgjengelig."
+        },
+        "contributors": {
+          "label": "Bidragsytere",
+          "description": "Les bidragene fra målene i den autoritative rapporten, ikke en beregning i klienten."
+        },
+        "quality_history": {
+          "label": "Kvalitetshistorikk",
+          "description": "Les observerte, ferske og sammenlignbare antall hver for seg fra lagrede kvalitetsrapporter."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Daglig historikk for backlink-autoritet for prosjektdomenet. Visningsinnstillinger endrer ikke innsamlingen."
+        },
+        "organic_conversions": {
+          "label": "Organiske konverteringer",
+          "description": "Konverteringer for dashbordperioden, med daglig utvikling og toppsidene."
+        },
+        "seo_cost": {
+          "label": "SEO-kostnad",
+          "description": "Prosjektets andel denne måneden av leverandøroperasjoner, abonnementer og engangskostnader."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Lesetilgang til prosjektet kreves.",
+        "preset_mismatch": "Velg den samsvarende forhåndsinnstillingen for dashbordet for å bruke denne delen.",
+        "missing_competitors_access": "Lesetilgang til konkurrenter kreves.",
+        "missing_local_subject": "Velg en eksplisitt identitetsrevisjon for bedriften for lokal SEO.",
+        "foreign_local_subject": "Den valgte bedriften tilhører ikke dette prosjektet.",
+        "missing_competitor_scope": "Velg et eksplisitt omfang for konkurrentsammenligning.",
+        "foreign_competitor_scope": "Konkurrentomfanget tilhører ikke dette prosjektet.",
+        "missing_capability": "Denne delen er ikke tilgjengelig for dette prosjektet ennå."
+      },
+      "shell": {
+        "scope": "Felles søkeomfang",
+        "mode": "Prosjektmodus",
+        "health": "Tilstand for sjekker",
+        "budget": "Budsjettstatus",
+        "coverage": "Datadekning"
+      },
+      "presets": {
+        "general": "Generelt",
+        "local": "Lokal SEO",
+        "competitors": "Konkurrenter"
+      },
+      "spans": {
+        "standard": "Standard",
+        "wide": "Bred"
+      },
+      "setDefault": "Sett som min standard",
+      "defaultSaved": "Standarddashbordet ditt er lagret.",
+      "reviewCurrent": "Gå gjennom gjeldende lagret oppsett",
+      "keepDraft": "Behold utkastet mitt",
+      "useCurrent": "Bruk gjeldende oppsett",
+      "readOnly": "Skrivebeskyttet prosjekt. Visningsvalg forblir personlige.",
+      "healthClear": "Ingen mislykkede posisjonssjekker de siste 24 timene.",
+      "budgetBlocked": "Gjeldende budsjett blokkerer betalte posisjonssjekker.",
+      "budgetReadOnly": "Å vise lagrede rapporter setter ikke i gang en betalt posisjonssjekk.",
+      "coverageSummary": "Resultater finnes for {measured} av {expected} søkeord.",
+      "coverageEmpty": "Legg til søkeord for å se posisjonene dine her.",
+      "coverageFilteredEmpty": "Ingen søkeord samsvarer med denne visningen.",
+      "rankingEmptyTitle": "Ingen rangeringsdata ennå",
+      "rankingEmptyWaiting": "Rangeringer vises her når en sjekk returnerer brukbare resultater.",
+      "rankingEmptyFailed": "Den første posisjonssjekken mislyktes, så det finnes ingen resultater å vise i denne visningen.",
+      "rankingEmptyRunDetails": "Vis sjekkdetaljer",
+      "rankingEmptyFailedRuns": "Vis mislykkede kjøringer",
+      "freshnessUnknown": "Dekningen av oppdaterte data er ukjent.",
+      "freshCoverage": "Ferske avklarte mål: {count}.",
+      "invalidPreset": "Denne forhåndsinnstillingen for dashbordet er ikke tilgjengelig. Velg en tilgjengelig forhåndsinnstilling.",
+      "scopeNotMeasured": "Dette omfanget er ikke avklart. Ingen posisjonstall ble beregnet.",
+      "widgetLoadOnSave": "Lagre dette oppsettet for å laste inn dataene i seksjonen.",
+      "healthUnknown": "Status for sjekkene er ikke tilgjengelig. Sjekker kan likevel ha mislyktes.",
+      "budgetUnknown": "Budsjettstatus er ukjent. Denne visningen setter ikke i gang betalte posisjonssjekker.",
+      "preferenceUnavailable": "Det lagrede dashbordoppsettet er ikke tilgjengelig i denne versjonen.",
+      "preferencePreserved": "Det lagrede oppsettet og utkastet ditt er beholdt. Lagring er blokkert til en kompatibel gjeldende revisjon er gjennomgått.",
+      "reloadPreference": "Last inn lagret oppsett",
+      "preferenceReloadFailed": "Det lagrede oppsettet kunne ikke lastes inn på nytt. Utkastet ditt er beholdt.",
+      "preferenceRevision": "Gjeldende revisjon av oppsettet: {revision}",
+      "unsavedDraft": "Ulagret utkast til oppsett. Det lagrede oppsettet er uendret.",
+      "viewDetails": "Om denne visningen",
+      "viewHelp": "Denne visningen viser lagrede resultater. Den kjører ingen posisjonssjekker.",
+      "viewHelpClose": "Lukk"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minutt} other {# minutter}}",
+      "hours": "{count, plural, one {# time} other {# timer}}",
+      "days": "{count, plural, one {# dag} other {# dager}}",
+      "weeks": "{count, plural, one {# uke} other {# uker}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tilbake til appen",
+        "description": "Rank Tracker kunne ikke fullføre forespørselen. Prøv igjen, eller gå tilbake til appen mens siden gjenopprettes.",
+        "retry": "Prøv igjen",
+        "status": "500 - serverfeil",
+        "title": "Det oppsto en feil i Rank Tracker"
+      },
+      "notFound": {
+        "backToApp": "Tilbake til appen",
+        "description": "Siden kan ha blitt flyttet, eller den har kanskje aldri eksistert.",
+        "status": "404 - ikke funnet",
+        "title": "Denne siden er ikke tilgjengelig"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Forbruksbudsjettet for utrullingen er brukt opp.",
+      "budgetMissing": "Prosjektets forbruksbudsjett mangler. Be prosjekteieren om å sette et månedsbudsjett under Innstillinger > Forbruk.",
+      "genericFallback": "Handlingen kunne ikke fullføres.",
+      "rateLimited": "For mange forespørsler. Prøv igjen senere.",
+      "serverComponentDigest": "Sjekken mislyktes hos oss (ref {digest}). Prøv igjen om et øyeblikk.",
+      "staleDeployment": "bisibility ble oppdatert mens denne siden var åpen. Last inn appen på nytt for å fortsette. Ulagrede endringer går tapt.",
+      "verificationFailed": "Verifiseringen mislyktes. Prøv igjen.",
+      "usageReconciliationRequired": "Leverandørforbruket er ikke fullt ut bekreftet. Gå gjennom og avstem forbrukshistorikken før du starter en ny betalt forespørsel."
+    },
+    "firstCheck": {
+      "action": "Kjør første sjekk",
+      "cancel": "Avbryt",
+      "confirm": "Bekreft og kjør",
+      "loading": "Laster detaljer om kjøringen…",
+      "manualRunDescription": "Denne manuelle kjøringen starter posisjonssjekker nå, utenom tidsplanen.",
+      "providerOrder": "Reserverekkefølge for leverandører",
+      "providerOrderAriaLabel": "Reserverekkefølge for SERP-leverandører",
+      "retry": "Prøv på nytt",
+      "starting": "Starter…",
+      "title": "Kjør første sjekk",
+      "unavailable": "Detaljer om kjøringen er ikke tilgjengelige.",
+      "errors": {
+        "checkInProgress": "En posisjonssjekk pågår allerede for dette søkeordet.",
+        "keywordArchived": "Dette søkeordet er ikke lenger tilgjengelig for posisjonssjekk.",
+        "loadPlan": "Detaljene om kjøringen kunne ikke lastes inn.",
+        "marketInactive": "Dette markedet er inaktivt og kan ikke kjøre posisjonssjekker.",
+        "start": "Den første posisjonssjekken kunne ikke startes."
+      },
+      "notices": {
+        "budgetExhausted": "Månedsbudsjettet for posisjonssjekker er nådd.",
+        "noneReady": "Ingen søkeord er klare for en første sjekk.",
+        "providerMissing": "Velg en datakilde før du kjører posisjonssjekker.",
+        "raiseBudget": "Øk budsjettet",
+        "sampleProject": "Eksempelprosjekter kjører ikke ekte posisjonssjekker.",
+        "reviewUsage": "Gå gjennom forbruk"
+      },
+      "scope": {
+        "allReady": "Alle klare ({count, number})",
+        "budget": "Budsjett",
+        "depth": "Dybde",
+        "depthValue": "Topp {value, number}",
+        "desktop": "Datamaskin",
+        "device": "Enhet",
+        "engine": "Søkemotor",
+        "google": "Google",
+        "firstKeyword": "Første søkeord",
+        "frequency": "Frekvens",
+        "location": "Sted",
+        "mobile": "Mobil",
+        "runAriaLabel": "Kjøringsomfang - {count, number} {count, plural, one {klart søkeord} other {klare søkeord}}",
+        "title": "Sjekkomfang",
+        "queueDetail": "Det første søkeordet kjøres med en gang, og {count, number} {count, plural, one {gjenværende søkeord settes} other {gjenværende søkeord settes}} i kø for sjekk."
+      },
+      "frequency": {
+        "custom_cron": "Egendefinert cron",
+        "daily": "Daglig",
+        "manual": "Manuell",
+        "monthly": "Månedlig",
+        "paused": "På pause",
+        "weekly": "Ukentlig"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} av {cap}",
+        "budgetWithoutCap": "{spent} denne måneden",
+        "estimated": "Estimert kostnad",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Appen kunne ikke vise denne siden. Last inn på nytt for å prøve igjen.",
+      "retry": "Last inn appen på nytt",
+      "title": "Noe gikk galt"
+    },
+    "humanVerification": {
+      "ariaLabel": "Verifisering av at du er et menneske",
+      "complete": "Verifiseringen er fullført.",
+      "expired": "Verifiseringen er utløpt. Fullfør den på nytt.",
+      "failed": "Verifiseringen mislyktes. Prøv igjen.",
+      "unavailable": "Menneskeverifisering er ikke tilgjengelig akkurat nå."
+    },
+    "language": {
+      "english": "Engelsk",
+      "label": "Språk"
+    },
+    "localMonitors": {
+      "title": "Lokalmonitorer",
+      "create": "Opprett monitor",
+      "edit": "Rediger monitor",
+      "definition": "Monitorkonfigurasjon",
+      "subject": "Bedriftssted",
+      "manageSubjects": "Administrer bedriftssteder",
+      "reviewIntegrations": "Gå gjennom leverandører",
+      "setupOnly": "Å lagre en overvåking lagrer bare konfigurasjonen. Det starter ikke sjekker og medfører ingen kostnader.",
+      "noSubjects": "Legg til et aktivt bedriftssted først, og velg det deretter eksplisitt.",
+      "moreSubjects": "Flere bedriftssteder",
+      "useCurrentIdentity": "Bruk gjeldende stedsidentitet",
+      "keywords": "Søkeord",
+      "searchKeywords": "Søk i eksisterende søkeord",
+      "search": "Søk",
+      "selectedKeywords": "{count} valgt (maksimalt 20)",
+      "noKeywords": "Ingen søkeord på denne siden. Prøv et annet søk.",
+      "moreKeywords": "Flere søkeord",
+      "targetCount": "Kombinasjoner av søkeord og punkt: {count} (maksimalt 100)",
+      "validation": "Kontroller navn, sted, søkeord, koordinater, støttet språk, operativsystem, kartzoom og maksimalt 100 mål.",
+      "save": "Lagre konfigurasjon",
+      "saving": "Lagrer…",
+      "cancel": "Avbryt",
+      "status": "Status",
+      "points": "Punkter",
+      "revision": "Revisjon",
+      "visibility": "Visning av monitorer",
+      "activeOnly": "Aktive monitorer",
+      "includingArchived": "Ta med arkiverte monitorer",
+      "moreMonitors": "Flere monitorer",
+      "empty": "Ingen monitorer ennå. Opprett en med et eksisterende bedriftssted.",
+      "readOnly": "Du kan lese denne konfigurasjonen. En med redigeringstilgang kan endre den.",
+      "readError": "De lagrede dataene kunne ikke lastes inn. Prøv igjen.",
+      "back": "Tilbake til monitorer",
+      "archive": "Arkiver",
+      "archiveConfirm": "Vil du arkivere denne monitoren? Konfigurasjon og historikk beholdes.",
+      "confirmArchive": "Bekreft arkivering",
+      "mode": "Lagret tidsplanintensjon",
+      "launchUnavailable": "Det går ikke an å kjøre sjekker fra denne monitoren ennå. Gå gjennom leverandører for å se hva som er tilgjengelig.",
+      "configuredPoints": "Konfigurerte punkter",
+      "pointHelp": "Dette er de lagrede målekoordinatene. Resultater blir tilgjengelige først når en kjøring er uttrykkelig koblet til denne revisjonen av monitoren.",
+      "point": "Punkt",
+      "row": "Rad",
+      "column": "Kolonne",
+      "result": "Registrert resultat",
+      "resultUnavailable": "Ikke tilgjengelig",
+      "definitionHistory": "Konfigurasjonshistorikk",
+      "revisionNumber": "Revisjon {revision}",
+      "showHistory": "Vis lagrede revisjoner",
+      "moreHistory": "Tidligere revisjoner",
+      "axesHelp": "Velg operativsystem og kartzoom for Maps. Hvis du lagrer endrede valg, opprettes en revisjon. Gå gjennom kostnaden og bekreft på nytt før du kjører sjekker.",
+      "fields": {
+        "name": "Navn",
+        "latitude": "Senterbreddegrad",
+        "longitude": "Senterlengdegrad",
+        "language": "Språkkode for søk",
+        "spacing": "Punktavstand (meter)",
+        "cutoff": "Maksimalt antall resultater per punkt",
+        "surface": "Søkeflate",
+        "device": "Enhet",
+        "grid": "Rutenettstørrelse",
+        "subjectReference": "Referanse til bedriftssted",
+        "identityRevision": "Revisjon av stedsidentitet",
+        "engine": "Søkemotor",
+        "resultKind": "Resultattype",
+        "rankScale": "Posisjonsskala",
+        "operatingSystem": "Operativsystem",
+        "zoom": "Kartzoom",
+        "calendarReference": "Kalenderreferanse",
+        "calendarEpoch": "Kalenderversjon",
+        "frequency": "Frekvens",
+        "cron": "Cron-uttrykk",
+        "timeOfDay": "Klokkeslett",
+        "timezone": "Tidssone for kalenderen",
+        "jitter": "Variasjon i tidsplanen",
+        "configuredDepth": "Konfigurert kalenderdybde",
+        "providerPolicy": "Konfigurert leverandørretningslinje",
+        "retainedGrid": "7 × 7 (lagret historikk)",
+        "gridPilotHelp": "Piloten støtter rutenett på 1 × 1, 3 × 3 og 5 × 5. Større rutenett krever egen godkjenning av omfang og budsjett."
+      },
+      "surfaces": {
+        "maps": "Maps-resultater",
+        "local_finder": "Local Finder-resultater"
+      },
+      "devices": {
+        "desktop": "Datamaskin",
+        "mobile": "Mobil",
+        "unknown": "Ukjent enhet"
+      },
+      "states": {
+        "active": "Aktiv",
+        "archived": "Arkivert"
+      },
+      "modes": {
+        "archived": "Arkivert tidsplan",
+        "manual": "Manuell",
+        "paused": "På pause",
+        "scheduled": "Tidsplanvalg",
+        "unknown": "Ukjent"
+      },
+      "readiness": {
+        "archived": "Denne monitoren er arkivert.",
+        "subject_changed": "Bedriftsstedet er endret. Gå gjennom og lagre en ny revisjon.",
+        "keyword_changed": "Et valgt søkeord er endret eller utilgjengelig. Gå gjennom utvalget.",
+        "manual": "Ingen gjentakende kjøring er aktivert.",
+        "paused": "Den lagrede tidsplanintensjonen er satt på pause.",
+        "schedule_archived": "Den lagrede tidsplanen er arkivert. Manuelle sjekker bruker fortsatt denne monitoren.",
+        "definition_changed": "Tidsplanen viser til en tidligere konfigurasjon.",
+        "calendar_changed": "Kalenderen er endret eller utilgjengelig. Gå gjennom den før du legger en tidsplan."
+      },
+      "errors": {
+        "conflict": "Den lagrede konfigurasjonen er endret. Last den inn på nytt og gå gjennom før du lagrer igjen.",
+        "invalid": "Noen felt i konfigurasjonen er ugyldige. Gå gjennom skjemaet.",
+        "forbidden": "Du har ikke lenger tillatelse til å endre dette prosjektet.",
+        "unavailable": "Stedet eller monitoren du ba om, er ikke tilgjengelig. Last inn på nytt og prøv igjen."
+      },
+      "reload": "Last inn gjeldende konfigurasjon",
+      "capturedScope": "Lagret måleomfang",
+      "capturedCalendar": "Lagret kalender",
+      "noSavedCalendar": "Ingen kalender er lagret for denne intensjonen.",
+      "unrestricted": "Ubegrenset",
+      "notSet": "Ikke satt",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Lokalpakke",
+        "map_listing": "Maps-oppføring",
+        "listing": "Local Finder-oppføring"
+      },
+      "rankScales": {
+        "pack_slot": "Plass i lokalpakken",
+        "maps_organic": "Organisk posisjon i Maps",
+        "finder_organic": "Organisk posisjon i Local Finder",
+        "finder_group": "Oppføringsgruppe i Local Finder (inkluderer annonseplasser)"
+      },
+      "frequencies": {
+        "daily": "Daglig",
+        "weekly": "Ukentlig",
+        "monthly": "Månedlig",
+        "custom_cron": "Egendefinert cron"
+      },
+      "manual": {
+        "title": "Kjør denne monitoren",
+        "help": "Velg en tilkobling, gå gjennom hele oppgaveantallet og leverandørkostnaden, og bekreft. Du kontakter ikke leverandøren ved å åpne panelet eller oppdatere lagret status.",
+        "connection": "Leverandørtilkobling",
+        "chooseConnection": "Velg en tilkobling",
+        "noConnection": "Koble til en støttet leverandør under «Leverandører» for å kjøre denne overvåkingen.",
+        "preview": "Gå gjennom kjøring",
+        "consent": "Bekreft leverandørkostnad",
+        "taskCount": "Antall oppgaver med søkeord og punkt som sendes inn: {count}.",
+        "expires": "Pristilbudet utløper: {time}",
+        "consentHelp": "Bekreftelsen gjelder bare denne kjøringen. Den aktiverer ikke en tidsplan.",
+        "confirmLaunch": "Bekreft og kjør",
+        "refreshRecorded": "Oppdater lagret status",
+        "noRun": "Ingen lagret kjøring ennå.",
+        "recordedRun": "Siste lagrede kjøring",
+        "progress": "Fullførte oppgaver: {complete} av {total}",
+        "receiptHelp": "Ukjent aksept forblir uavklart. Oppdatering sender aldri en oppgave på nytt og henter ikke resultater fra leverandøren.",
+        "keyword": "Søkeord",
+        "point": "Punkt",
+        "coordinate": "Koordinater",
+        "status": "Lagret status",
+        "pointNumber": "Punkt {number}",
+        "unknown": "Ukjent",
+        "nativeCents": "US-cent",
+        "errors": {
+          "forbidden": "Du kan ikke starte denne monitoren.",
+          "invalid": "Kontroller valgte innstillinger for kjøringen.",
+          "conflict": "Monitoren eller tilkoblingen er endret. Gå gjennom en ny kjøring.",
+          "expired": "Pristilbudet er utløpt. Gå gjennom en ny kjøring.",
+          "unavailable": "Denne kjøringen er ikke tilgjengelig nå. Oppdater lagret status før du prøver igjen."
+        },
+        "unavailable": {
+          "capability_unregistered": "Denne funksjonen for lokalt søk er ikke registrert. Velg en konfigurasjon som støttes.",
+          "connection_unavailable": "Denne tilkoblingen er ikke tilgjengelig. Gå gjennom den under «Leverandører».",
+          "unsupported": "Leverandøren støtter ikke konfigurasjonen for denne monitoren. Rediger søkeinnstillingene.",
+          "pricing_unavailable": "Den samlede leverandørkostnaden er ukjent. En betalt kjøring kan ikke starte.",
+          "worker_unavailable": "Bakgrunnsprosessen er deaktivert. Aktiver bakgrunnsprosessen før du legger en kjøring i kø."
+        },
+        "states": {
+          "awaiting_dispatch": "Venter på start",
+          "cancelled": "Avbrutt",
+          "needs_provider_evidence": "Leverandøraksept er ukjent",
+          "pending_reconciliation": "Datagrunnlaget må gjennomgås",
+          "accounting_pending": "Bekrefter leverandørkostnad",
+          "awaiting_collection": "Akseptert, resultater venter",
+          "owner_release_pending": "Ferdigstiller lagret resultat",
+          "complete": "Fullført",
+          "unavailable": "Utilgjengelig"
+        },
+        "queue": {
+          "queued": "Kjøringen er lagt i kø. Bakgrunnsprosessen kontrollerer det godkjente omfanget og prisen på nytt før den starter.",
+          "running": "Bakgrunnsprosessen behandler denne kjøringen.",
+          "blocked": "Denne kjøringen må gjennomgås. Lagrede resultater og uavklarte belastninger er beholdt.",
+          "complete": "Bakgrunnsprosessen er ferdig med denne kjøringen."
+        },
+        "loadingRecorded": "Laster lagret status…",
+        "activationRequired": "Aktiver en betalt plan for å utføre dette."
+      },
+      "recurring": {
+        "title": "Gjentakende lokale målinger",
+        "loading": "Laster lagret tidsplan…",
+        "unavailable": "Tidsplanen kunne ikke gjennomgås. Last inn på nytt, og kontroller tilgang, kildeendringer eller konfigurasjonen av bakgrunnsprosessen.",
+        "disabled": "Automatisk lokal kjøring er deaktivert i denne installasjonen. En operatør må uttrykkelig aktivere den eksisterende bakgrunnsprosessen før godkjenning. Lagrede kjøringer kan fortsatt leses.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Velg en eksisterende kalender",
+        "projectTimezone": "Prosjektets tidssone",
+        "connection": "Tilkobling med egen nøkkel",
+        "chooseConnection": "Velg en tilkobling",
+        "perOccurrence": "Maksimum per måling (USD)",
+        "total": "Samlet tak for utstedelse (USD)",
+        "maximumOccurrences": "Maksimalt antall målinger",
+        "validUntil": "Slutt på godkjenning (din lokale tid)",
+        "invalid": "Gå gjennom obligatoriske felt og grenser.",
+        "policy": "Godkjenn akkurat dette rutenettet og denne kalenderen. Hver planlagte måling får et nytt prisoverslag innenfor den registrerte prisversjonen og taket. Hele intervaller som ikke ble kjørt, hoppes over. Arbeid som er akseptert med ukjent utfall, hindrer nytt kjøp. Utstedte prisoverslag regnes med mot det samlede taket, selv om ingen oppgave blir sendt.",
+        "review": "Gå gjennom godkjenning for gjentakende målinger",
+        "next": "Neste konfigurerte forekomst",
+        "validThrough": "Godkjenningen slutter",
+        "issuedCeiling": "Fullmakt fra utstedte pristilbud",
+        "status": "Lagret status",
+        "noApproval": "Ingen aktiv godkjenning av betalte gjentakende målinger for dette tidsplanvalget.",
+        "tooManyChoices": "Det er flere valg enn dette begrensede skjemaet kan vise. Avgrens eller arkiver kalendere eller tilkoblinger før gjennomgang.",
+        "pause": "Sett fremtidige målinger på pause",
+        "reviewNotice": "Denne bekreftelsen gir fullmakt til fremtidige målinger frem til valgt sluttid og de valgte grensene. Ingen forespørsel sendes til leverandøren nå.",
+        "capturedCalendar": "Kalender: {frequency}, {timezone}",
+        "quoted": "Gjeldende eksakt pristilbud",
+        "approve": "Godkjenn gjentakende målinger",
+        "cancel": "Avbryt",
+        "states": {
+          "active": "Aktiv fullmakt",
+          "blocked": "Blokkert, gå gjennom på nytt",
+          "finished": "Fullmakten er avsluttet"
+        },
+        "frequencies": {
+          "daily": "daglig",
+          "weekly": "ukentlig",
+          "monthly": "månedlig",
+          "custom_cron": "egendefinert kalender"
+        },
+        "activationRequired": "Aktiver en betalt plan for å utføre dette."
+      },
+      "results": {
+        "title": "Resultater for kjøringen",
+        "history": "Historikk for kjøringer",
+        "rank": "Kvalifisert bedriftsposisjon",
+        "unknown": "Ukjent",
+        "evidence": "Datagrunnlag",
+        "freshness": "Ferskhet",
+        "observedAt": "Observert",
+        "receipt": "Kvitteringsstatus",
+        "points": "Målte punkter",
+        "grid": "Målt punktrutenett",
+        "business": "Bedrift",
+        "nativeGroup": "Opprinnelig gruppeposisjon",
+        "nativeAbsolute": "Opprinnelig absolutt posisjon",
+        "promotion": "Promotering",
+        "identityMatch": "Identitetssamsvar",
+        "pointEvidence": "Lagrede oppføringer for punktet",
+        "scope": "Registrert omfang",
+        "reason": "Kvalitetsårsak",
+        "none": "Ingen",
+        "observedRank": "Observert posisjon før omfangskvalifisering",
+        "loading": "Laster lagret datagrunnlag…",
+        "seedHelp": "Koordinatene er søkeutgangspunkt som leverandøren har bekreftet, ikke bevis på observatørens nøyaktige geografi. Hvis bekreftelsen mangler, forblir det ukjent.",
+        "unavailable": "Denne lagrede kjøringen er ikke tilgjengelig for valgt prosjekt, monitor eller tidspunkt.",
+        "empty": "Ingen lagrede kjøringer ennå. En kjøring krever en eksplisitt forhåndsvisning og bekreftelse av kostnaden.",
+        "asOf": "Rapport per",
+        "accountingHelp": "Datagrunnlaget er valgt per rapporttidspunktet. Status for kvittering og regnskap viser gjeldende tilstand.",
+        "topN": "Observert topp {n}",
+        "observedCoverage": "Observert dekning",
+        "dataCoverage": "Dekning med ferske data",
+        "bounds": "Utvalgsgrenser",
+        "comparisonHelp": "Ferskhet bruker gjeldende prosjektretningslinje og den opprinnelige lagrede monitorintensjonen. Sammenligning krever kompatible registrerte omfang.",
+        "exportCsv": "Eksporter Local CSV v1",
+        "exportJson": "Eksporter Local JSON v1",
+        "pointHistory": "Punkthistorikk",
+        "pointHistoryHelp": "Lagrede forsøk for akkurat dette punktet og søkeordet, og denne identiteten og retningslinjen, i valgt intervall. Et endret omfang starter en egen historikk.",
+        "pointHistoryMore": "Last inn tidligere forsøk",
+        "evidenceStates": {
+          "positive": "Bekreftet positiv posisjon",
+          "known_absent": "Påvist fravær",
+          "unknown": "Ukjent",
+          "unsupported": "Ikke støttet",
+          "not_observed": "Ikke observert"
+        },
+        "freshnessStates": {
+          "fresh": "Fersk",
+          "stale": "Utdatert",
+          "unknown": "Ukjent"
+        },
+        "matchStates": {
+          "confirmed": "Bekreftet",
+          "candidate": "Kandidat",
+          "rejected": "Avvist",
+          "unavailable": "Utilgjengelig"
+        },
+        "promotionStates": {
+          "organic": "Organisk",
+          "promoted": "Promotert",
+          "unknown": "Ukjent"
+        },
+        "reasonStates": {
+          "not_completed": "Ikke fullført",
+          "unsupported": "Omfang som ikke støttes",
+          "missing_scope": "Bevis for omfang mangler",
+          "scope_mismatch": "Omfanget avviker",
+          "missing_normalization": "Bevis for normalisering mangler",
+          "invalid_position": "Ugyldig opprinnelig posisjon",
+          "insufficient_depth": "For liten innsamlingsdybde",
+          "current_scope_unavailable": "Gjeldende omfang er utilgjengelig",
+          "unproven_absence": "Fravær er ikke påvist",
+          "future_observation": "Fremtidig observasjon",
+          "missing_observation_time": "Observasjonstid mangler"
+        },
+        "historyWindow": "Historikkperiode",
+        "allHistory": "All lagret historikk",
+        "historyDays": "Siste {days} døgn",
+        "customHistory": "Egendefinert intervall",
+        "historyWindowHelp": "Perioder slutter ved det lagrede rapporttidspunktet og bruker hele døgn på 24 timer. Datoer bruker tidssonen i rapporten din. Å lese historikk starter ikke en skanning.",
+        "historyBounds": "Fra {from} til {to}",
+        "historyCount": "{count, plural, one {# lagret kjøring i dette intervallet} other {# lagrede kjøringer i dette intervallet}}",
+        "matcherVersionMixed": "Denne skanningen bruker ulike samsvarsregler. Resultater for hvert punkt er fortsatt tilgjengelige. Det samlede posisjonstallet er ikke tilgjengelig."
+      },
+      "retry": {
+        "title": "Nytt forsøk for valgte mislykkede punkter",
+        "help": "Velg bare opprinnelige oppgaver som er påvist avvist eller aldri sendt. Dette er en ny betalt kjøring med et nytt pristilbud. Aksepterte eller uavklarte oppgaver må fullføre innhenting eller avstemming i den opprinnelige kjøringen.",
+        "parentCount": "Opprinnelig kjøring: {count} mål.",
+        "childScope": "Valgt nytt forsøk: {selected} av {parent} mål i den opprinnelige kjøringen. Dekningen beskriver bare dette utvalget.",
+        "selection": "Opprinnelige punkter",
+        "point": "Punkt {point}",
+        "confirm": "Bekreft betalt nytt forsøk for utvalget",
+        "queued": "Nytt forsøk i kø: {id}",
+        "reasons": {
+          "eligible_rejected": "Påvist avvist",
+          "eligible_unsent": "Påvist aldri sendt",
+          "accepted_original": "Akseptert: hent opprinnelig oppgave",
+          "unknown_acceptance": "Uavklart aksept: avstem opprinnelig oppgave",
+          "in_progress": "Opprinnelig oppgave pågår",
+          "accounting_pending": "Regnskap venter",
+          "reconciliation_pending": "Avstemming venter",
+          "owner_retained": "Opprinnelig eier er beholdt",
+          "proof_unavailable": "Opprinnelig sluttdokumentasjon er utilgjengelig"
+        }
+      },
+      "center": {
+        "title": "Målesenter",
+        "help": "Velg et lagret sted for å kopiere koordinatene. Den sporede bedriften forblir den samme.",
+        "choose": "Velg et lagret sted",
+        "search": "Søk på navn eller adresse",
+        "missingCoordinates": "Ingen lagrede koordinater",
+        "empty": "Ingen lagrede koordinater ennå. Legg dem til på et bedriftssted, eller skriv dem inn nedenfor.",
+        "manual": "Avansert: skriv inn koordinater",
+        "previewEmpty": "Velg et senter for å forhåndsvise målepunktene.",
+        "preview": "{count, plural, one {# planlagt punkt} other {# planlagte punkter}}",
+        "previewSpacing": "Punktavstand: {metres} m",
+        "previewHelp": "Punktoppsett med nord øverst. Ingen resultater er målt.",
+        "showPoints": "Vis punktkoordinater",
+        "previewInvalid": "Disse innstillingene gir ikke et rutenett. Kontroller koordinatene og punktavstanden."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Velg et marked",
+      "paused": "Satt på pause",
+      "add": "Legg til {count, plural, one {marked} other {# markeder}}",
+      "addMarkets": "Legg til markeder",
+      "allLanguages": "Alle språk",
+      "cancel": "Avbryt",
+      "catalog": "Katalog",
+      "desktop": "Datamaskin",
+      "estimateProviderCost": "Estimer leverandørkostnad",
+      "languages": "Språk",
+      "location": "Sted",
+      "locationCity": "By",
+      "locationClearSearch": "Tøm stedssøk",
+      "locationCountries": "Land",
+      "locationNoMatching": "Ingen steder gir treff. Prøv et annet navn, eller velg landet.",
+      "locationRegion": "Region",
+      "locationRegionsAndCities": "Regioner og byer",
+      "locationSearching": "Søker etter steder…",
+      "markets": "Markeder",
+      "mobile": "Mobil",
+      "moreLanguages": "Flere språk",
+      "newMarket": "Nytt marked",
+      "noMatchingLanguages": "Ingen støttede språk samsvarer med søket.",
+      "noVolume": "uten volum/KD",
+      "researchUnavailable": "{language}: ingen data for søkevolum eller vanskelighetsgrad for dette markedet - posisjoner spores som normalt.",
+      "searchAllLanguages": "Søk blant alle støttede språk",
+      "searchMarkets": "Søk i markeder…",
+      "searchMoreLanguages": "Søk i flere språk",
+      "selected": "{count, plural, one {# marked valgt} other {# markeder valgt}}",
+      "suggestedLanguages": "Foreslåtte språk",
+      "suggestedOnly": "Bare foreslåtte",
+      "tracked": "Sporet",
+      "trackedMarkets": "Sporede markeder"
+    },
+    "measurementHelp": {
+      "explain": "Forklar: {title}",
+      "close": "Lukk",
+      "glossary": "Full forklaring: {title}",
+      "unknownVersion": "Detaljert definisjon er ikke tilgjengelig for denne versjonen.",
+      "neutralDefinition": "Denne rapporten identifiserer en måling, men den detaljerte definisjonen er ikke tilgjengelig.",
+      "contextLoading": "Konteksten for rapporten lastes inn. Definisjonen er fortsatt tilgjengelig.",
+      "contextError": "Konteksten for rapporten er ikke tilgjengelig. Det betyr ikke at resultatet er null.",
+      "unknownValue": "Ukjent",
+      "counts": {
+        "expected": "Forventede mål",
+        "measured": "Avklarte observerte mål",
+        "ranked": "Mål med posisjon",
+        "knownAbsent": "Bekreftet fraværende",
+        "unknown": "Ukjente resultater",
+        "neverChecked": "Aldri observert",
+        "failed": "Mislykkede forsøk",
+        "stale": "Utdaterte observasjoner",
+        "unsupported": "Ikke støttet",
+        "freshDeterminate": "Ferske avklarte mål",
+        "comparable": "Sammenlignbare parvise mål",
+        "metricEligible": "Mål som kan inngå i målingen",
+        "unknownFreshness": "Mål med ukjent ferskhet"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organisk synlighet",
+          "versions": {
+            "v1": {
+              "definition": "En versjonert indeks over organiske resultater blant de 20 første posisjonene.",
+              "interpretation": "Les indeksen sammen med observert dekning, antall ferske avklarte mål og sammenlignbare mål.",
+              "limitation": "Dette er ikke trafikk eller henvendelser. Ukjente resultater er ikke bekreftet fravær. Endret dekning alene viser ikke forbedring."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organisk topp 10-andel",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Andelen kvalifiserte avklarte mål som er bekreftet i organisk topp 10.",
+              "interpretation": "Les andelen sammen med antall forventede, målte og rangerte mål i samme omfang.",
+              "limitation": "Ukjente mål regnes verken som rangerte eller fraværende. Samme prosenttall kan beskrive ulik dekning. Sammenligning krever en sammenlignbar gruppe."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organisk posisjon",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekreftede posisjonen til en organisk lenke på den angitte posisjonsskalaen.",
+              "interpretation": "Sammenlign posisjoner bare der søkeomfang og metode er kompatible.",
+              "limitation": "En bedriftsplass, en Maps-oppføring eller tilstedeværelse av en søkefunksjon er ikke en organisk posisjon. Ukjente eller fraværende resultater har ingen kunstig posisjon."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Tilstedeværelse av søkefunksjon",
+          "versions": {
+            "help-v1": {
+              "definition": "Om en blokk i søkeresultatene ble observert, for eksempel lokale Google-resultater: bedrifter med kart i vanlige Google-resultater.",
+              "interpretation": "En synlig blokk og et bekreftet mål i den blokken er separate observasjoner.",
+              "limitation": "Ingen observert blokk, ingen bekreftet bedrift, ukjent identitet og måling som ikke støttes, betyr ulike ting."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Lokale Google-resultater",
+          "versions": {
+            "help-v1": {
+              "definition": "Bedrifter med kart i vanlige Google-resultater. En bedriftsplass viser til filialen som er uttrykkelig bekreftet.",
+              "interpretation": "Observasjonen identifiseres av filialens stabile identitet og av opprinnelig blokk, side og plass.",
+              "limitation": "Et felles domene eller et likt navn er bare en kandidat. Resultater som er promoterte, eller der promoteringen er ukjent, kan ikke regnes som organiske. Maps og Local Finder bruker egne skalaer."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-posisjon",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekreftede posisjonen for oppføringen på Google Maps-flaten, på egen posisjonsskala.",
+              "interpretation": "Hold Maps-observasjoner atskilt fra vanlige Google-resultater og fra Local Finder.",
+              "limitation": "Denne forklaringen betyr ikke at Maps-måling er tilgjengelig. Måling som ikke støttes, er ikke en manglende bedrift eller posisjon 0."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder-posisjon",
+          "versions": {
+            "help-v1": {
+              "definition": "Den bekreftede oppføringsposisjonen i Googles utvidede visning av lokale resultater, på egen skala.",
+              "interpretation": "Hold observasjoner fra Local Finder atskilt fra bedriftsplasser i vanlige resultater og fra Maps.",
+              "limitation": "Denne forklaringen aktiverer ikke måling i Local Finder. Ukjente observasjoner, og observasjoner som ikke støttes, beviser ikke fravær."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Gjennomsnittlig posisjon for rangerte mål",
+          "versions": {
+            "help-v1": {
+              "definition": "Gjennomsnittlig posisjon for mål med en bekreftet positiv posisjon, i ett kompatibelt omfang og på én skala.",
+              "interpretation": "Les antall med posisjon og dekning sammen med gjennomsnittet.",
+              "limitation": "Fraværende og ukjente mål får verken posisjon 0 eller posisjon 101. At observasjoner faller bort, er ikke alene bevis på forbedring."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Observasjonstid",
+          "versions": {
+            "help-v1": {
+              "definition": "Når søkeresultatet ble observert, ikke når rapporten eller hurtigbufferen ble lest.",
+              "interpretation": "Forespurt tid, registrert tid, observasjonstid og rapporttidspunkt har ulik betydning.",
+              "limitation": "Å lese et hurtigbufret resultat skaper ikke en ny observasjon, og gjør ikke gamle data ferske. Historiske tidsstempler som mangler, forblir ukjente."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Datakvalitet og dekning",
+          "versions": {
+            "help-v1": {
+              "definition": "Observert dekning beskriver avklarte observasjoner som er beholdt. Fersk dekning krever i tillegg en uttrykkelig retningslinje for ferskhet.",
+              "interpretation": "Les tallene for forventet, observert, ferskt avklart, ukjent og sammenlignbart hver for seg. Sammenlignbart antall beskriver parvise mål, ikke dekning.",
+              "limitation": "Ukjent ferskhet er ikke det samme som fersk. Et mislykket forsøk kan finnes sammen med en vellykket observasjon som er beholdt. Kvalitetstallene utelukker ikke nødvendigvis hverandre."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Sammenlignbar endring",
+          "versions": {
+            "help-v1": {
+              "definition": "En endring mellom observasjoner med kompatibelt omfang, metode, identitet og bevis.",
+              "interpretation": "Les det parvise sammenlignbare antallet og de opprinnelige observasjonsdatoene. Endring i prosentpoeng er noe annet enn relativ prosentendring.",
+              "limitation": "Manglende sammenligningsgrunnlag, endret omfang eller at et mål kommer inn, går ut eller kommer inn igjen, er ikke en vanlig tallendring. En endring i hvilke mål som er med, viser ikke alene en forbedring."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Observert og ønsket URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Observert URL er siden som faktisk ble funnet i den observasjonen. Ønsket URL er den konfigurerte måladressen.",
+              "interpretation": "Bruk observert URL fra hver historisk sjekk når du leser resultatet.",
+              "limitation": "Dagens URL eller ønsket URL kan ikke erstatte en manglende historisk observert URL. Datagrunnlag som mangler, er fortsatt utilgjengelig."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Leverandørforbruk og kostnad",
+          "versions": {
+            "help-v1": {
+              "definition": "Et estimat før kjøring er noe annet enn bekreftet forbruk eller kostnad hos leverandøren etter oppgjør.",
+              "interpretation": "Les beløp i den opprinnelige enheten. Leverandørkostnad, kundebelastning og kreditter i applikasjonen er atskilte størrelser.",
+              "limitation": "Søkekvote er ikke USD. En ukjent belastning er ikke null. En hurtigbufret lesing er ikke en ny betalt forespørsel. Hjelpen henter ikke gjeldende priser og kjører ingen sjekker."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Resultatdybde",
+          "versions": {
+            "help-v1": {
+              "definition": "Den forespurte resultathorisonten er ikke den samme som horisonten observasjonen har bekreftet som fullstendig.",
+              "interpretation": "Tolk et manglende mål ut fra observert omfang, resultattype, posisjonsskala og bevis for fullstendighet.",
+              "limitation": "Forespurt dybde alene beviser ikke fravær. Ukjent fullstendighet forblir ukjent. Organisk fullstendighet beviser ikke fullstendighet for den lokale blokken."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Søkested",
+          "versions": {
+            "help-v1": {
+              "definition": "Der søket simuleres. Dette er noe annet enn bedriftsadressen eller filialens identitet.",
+              "interpretation": "Les konfigurert og faktisk søkeomfang når en leverandør erstatter stedet.",
+              "limitation": "Én observasjon i en by dekker ikke hvert punkt i den byen. En reserveløsning på landsnivå er ikke grunnlag for den forespurte byen."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Tidsplan og oppdatering",
+          "versions": {
+            "help-v1": {
+              "definition": "Tidsplanen ber om nye observasjoner. Å oppdatere visningen leser lagrede rapportdata.",
+              "interpretation": "Les opprinnelig observasjonstid og den uttrykkelige retningslinjen for ferskhet, uavhengig av når visningen ble oppdatert.",
+              "limitation": "Å åpne hjelp eller lese et panel starter ingen sjekk hos leverandøren, endrer ikke tidsplanen og gjør ikke en hurtigbufret observasjon til en ny."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organisk synlighet",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "En versjonert indeks over organiske resultater blant de 20 første posisjonene.",
+              "interpretation": "Les indeksen sammen med observert dekning, ferske avklarte antall og sammenlignbare mål.",
+              "limitation": "Dette er ikke trafikk eller henvendelser. Ukjente resultater er ikke bekreftet fravær. Endret dekning alene beviser ikke forbedring."
+            },
+            "visibility-top20-v2": {
+              "definition": "Volumvektet rangeringsstyrke i Googles topp 20.",
+              "interpretation": "100 % betyr at hvert målte søkeord ligger på førsteplass. Bekreftede posisjoner fra sjekker i topp 10 teller også.",
+              "limitation": "Manglende resultater forblir ukjente, med mindre dekningen beviser fravær til og med posisjon 20. Les dekningen sammen med denne poengsummen."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Share of voice for konkurrenter",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Det valgte domenets andel av volumvektede lineære topp 10-poeng på tvers av de valgte domenene.",
+              "interpretation": "Alle domenene bruker samme kvalifiserte søkeordgruppe og samme vekter. Les observert dekning og fersk dekning sammen med prosenten.",
+              "limitation": "Dette er en relativ indeks for valgte domener, ikke markedsandel, trafikk eller henvendelser. Ukjente og utdaterte observasjoner er utelatt. En totalsum på null gir ingen prosent. Versjon 2 endrer den tidligere behandlingen av manglende søkevolum og ufullstendige observasjoner."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Måleinnstillinger",
+      "displayHelp": "Å redigere, lese eller skjule denne visningen starter ingen måling og endrer ingen tidsplan.",
+      "readOnly": "Du kan se gjennom innstillingene. Endringer av måling og tidsplan er utilgjengelige.",
+      "manualOnly": "Kun manuelle målinger. Ingen tidsplan opprettes her.",
+      "enabled": "Aktivert",
+      "paused": "På pause",
+      "unavailable": "Utilgjengelig valg",
+      "invalidSettings": "Se gjennom de merkede innstillingene. Bruk et støttet klokkeslett, en støttet tidssone, et kalendervalg og variasjon på 0–120 minutter.",
+      "preview": "Gå gjennom prisoverslag for måling",
+      "cancel": "Avbryt",
+      "selectionChanged": "Det valgte omfanget er endret. Lukk og åpne disse kontrollene på nytt.",
+      "quoteReview": "Gjennomgang av prisoverslag og omfang",
+      "scopeReview": "Konfigurert og faktisk omfang",
+      "configured": "Konfigurert omfang",
+      "effective": "Faktisk omfang",
+      "effectiveUnknown": "Faktisk omfang er ukjent. Konfigurert omfang er ikke bevis på leverandørens geolokalisering.",
+      "geoHelp": "En by eller et punkt velger ett søkeomfang, ikke dekning av hele området. Filialadressen og søkestedet er atskilt.",
+      "counts": "{keywords} søkeord; {targets} mål; {eligible} mål som kvalifiserer.",
+      "overlaps": "Andre aktive kjøringer som overlapper dette utvalget: {count}.",
+      "manualEstimate": "Estimert forbruk for én manuell kjøring",
+      "amountUnknown": "Ukjent beløp",
+      "estimateHelp": "Dette er estimater i hver leverandørs opprinnelige enhet, ikke bekreftet forbruk. Delbeløp dekker bare kjente mål. Ukjent er aldri null. Ingen valutaer eller enheter slås sammen.",
+      "scheduleForecast": "Prognose for tidsplanen",
+      "calendarWindow": "Planlagte kjøringer fra {start} til {end} ({timezone}): {count}. Levert av serverkalenderen.",
+      "nextRun": "Neste planlagte forekomst: {time} ({timezone}).",
+      "nextRunUnknown": "Ingen neste forekomst er fastslått.",
+      "noScheduleForecast": "Ingen prognose for tidsplanen er tilgjengelig.",
+      "quoteMetadata": "Funksjon {capability}; pris {rate}; pristilbudet utløper {expiry}.",
+      "budgetRecheck": "Budsjett og utførelse kontrolleres på nytt ved start. Et prisoverslag er verken en reservasjon eller en oppgjort belastning.",
+      "scheduleDraft": "Fremtidig tidsplan",
+      "scheduleHelp": "Redigering av dette utkastet lar gjeldende tidsplan stå uendret. Lagring endrer fremtidige forekomster og starter aldri en umiddelbar skanning.",
+      "manualLaunch": "Start en manuell måling",
+      "manualConsent": "Jeg har gjennomgått akkurat dette omfanget og estimatet i opprinnelig enhet, og ber om én manuell kjøring.",
+      "launch": "Be om manuell kjøring",
+      "saveSchedule": "Lagre fremtidige tidsplanvalg",
+      "scheduleConsent": "Jeg har gjennomgått kalenderen og estimatene, og bruker endringen på fremtidige forekomster.",
+      "saveScheduleButton": "Lagre fremtidig tidsplan",
+      "recoverLaunch": "Gjenopprett samme startforespørsel",
+      "recoverSchedule": "Gjenopprett samme lagring av tidsplanen",
+      "actionFailed": "Handlingen kunne ikke bekreftes. Utkastet ditt er beholdt.",
+      "revisionConflict": "Revisjonen av innstillingene er endret: utkast {base}, gjeldende {current}.",
+      "reviewConflictHelp": "Sammenlign gjeldende innstillinger med utkastet ditt. Hvis du beholder utkastet, tas den gjennomgåtte revisjonen i bruk, og et nytt pristilbud kreves.",
+      "reviewCurrent": "Oppdater gjeldende innstillinger",
+      "keepDraftNewRevision": "Behold utkastet med gjennomgått revisjon",
+      "current": "Gjeldende",
+      "yourDraft": "Utkastet ditt",
+      "fields": {
+        "provider": "Leverandør",
+        "surface": "Google-resultater",
+        "geo": "Søkested",
+        "language": "Søkespråk",
+        "device": "Enhet",
+        "depth": "Forespurt dybde",
+        "enabled": "Aktiver fremtidige planlagte målinger",
+        "frequency": "Frekvens",
+        "timezone": "Tidssone for tidsplanen",
+        "timeOfDay": "Lokalt klokkeslett (HH:mm)",
+        "jitter": "Variasjon i minutter",
+        "weekday": "Ukedag",
+        "dayOfMonth": "Dag i måneden",
+        "cron": "Egendefinert cron-uttrykk"
+      },
+      "devices": {
+        "desktop": "Datamaskin",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Vanlige Google-resultater",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Land",
+        "region": "Region",
+        "city": "By",
+        "point": "Punkt"
+      },
+      "cadences": {
+        "daily": "Daglig",
+        "weekly": "Ukentlig",
+        "monthly": "Månedlig",
+        "custom_cron": "Egendefinert cron"
+      },
+      "weekdays": {
+        "Monday": "Mandag",
+        "Tuesday": "Tirsdag",
+        "Wednesday": "Onsdag",
+        "Thursday": "Torsdag",
+        "Friday": "Fredag",
+        "Saturday": "Lørdag",
+        "Sunday": "Søndag"
+      },
+      "units": {
+        "cents": "cent",
+        "searches": "søk",
+        "test": "testenheter"
+      },
+      "certainty": {
+        "estimate": "Estimat",
+        "partial": "Kjent delsum; {count} mål har fortsatt ukjent beløp",
+        "unknown": "Ukjent estimat for {count} mål"
+      },
+      "sources": {
+        "project": "Arvet fra prosjekt",
+        "schedule": "Arvet fra tidsplan",
+        "keyword": "Arvet fra søkeord",
+        "explicit": "Eksplisitt overstyring",
+        "unknown": "Ukjent kilde"
+      },
+      "basis": {
+        "resolved_request": "Faktiske valg beskriver den planlagte avklarte forespørselen, ikke verifisert geolokalisering hos Google.",
+        "retained_observation": "Faktisk omfang viser til bevis fra beholdte observasjoner, ikke til bevis for neste kjøring.",
+        "unknown": "Ingen bevis for faktisk omfang er tilgjengelig."
+      },
+      "effectiveAt": "Omfangsbevis observert {time}.",
+      "degradation": {
+        "none": "Ingen navngitt svekkelse av omfanget er rapportert. Dette fastslår ikke fullstendighet for fremtidige resultater.",
+        "location_coarsened": "Faktisk sted var grovere enn konfigurert. Det er ikke sammenlignbart med den konfigurerte byen eller det konfigurerte punktet.",
+        "location_unverified": "Leverandørens sted ble ikke verifisert.",
+        "language_unverified": "Faktisk søkespråk ble ikke verifisert.",
+        "device_unverified": "Faktisk enhet ble ikke verifisert.",
+        "point_unverified": "Faktisk punkt ble ikke bevist. Ikke anta presis punktdekning.",
+        "scope_unknown": "Faktisk omfang er ukjent."
+      },
+      "phases": {
+        "previewing": "Henter prisoverslag…",
+        "launching": "Ber om kjøring…",
+        "saving_schedule": "Lagrer tidsplanvalg…",
+        "launch_unknown": "Det er uklart om oppstarten lyktes. Behold denne startforespørselen, og gjenopprett med samme nøkkel. Ikke opprett en ny betalt forespørsel.",
+        "schedule_unknown": "Lagringsresultatet er ukjent. Behold denne lagringsforespørselen, og gjenopprett den før du lagrer på nytt.",
+        "started": "Kjøring forespurt. Dette er ikke bekreftet forbruk hos leverandøren.",
+        "saved": "Fremtidig tidsplan lagret. Ingen manuell skanning ble startet.",
+        "error": "Kunne ikke hente prisoverslaget. Utkastet ditt beholdes.",
+        "conflict": "En konflikt i innstillingene krever gjennomgang av gjeldende data.",
+        "blocked": "Handlingen er blokkert.",
+        "saving_intent": "Lagrer fremtidige standardinnstillinger…",
+        "intent_unknown": "Lagringen kunne ikke bekreftes. Gjenopprett samme operasjon før du endrer omfang."
+      },
+      "blocks": {
+        "no_provider": "Ingen tilkoblet leverandør er tilgjengelig.",
+        "provider_disabled": "Den konfigurerte tilkoblingen er deaktivert.",
+        "needs_reauth": "Den konfigurerte tilkoblingen trenger autorisasjon.",
+        "unsupported_surface": "Denne implementerte adapteren støtter ikke den valgte søkeflaten.",
+        "capability_changed": "Funksjonsversjonen er endret. Kontroller leverandør og søkeflate nøye, og forhåndsvis på nytt.",
+        "unsupported_device": "Den valgte enheten støttes ikke.",
+        "unsupported_geo": "Det valgte stedet støttes ikke.",
+        "unsupported_language": "Det valgte søkespråket støttes ikke.",
+        "unsupported_depth": "Den valgte dybden støttes ikke.",
+        "ambiguous_capability": "Funksjonsbeviset er tvetydig. Ingen valg gjøres automatisk.",
+        "settings_conflict": "Innstillingene er endret. Gå gjennom gjeldende revisjon, og hent pristilbud på nytt.",
+        "preview_required": "Be om og gå gjennom et gjeldende pristilbud først.",
+        "invalid_quote": "Pristilbudet mangler gyldig bevis for omfang, kostnad og kalender. Gå gjennom på nytt.",
+        "preview_expired": "Pristilbudet er utløpt. Gå gjennom på nytt.",
+        "preview_mismatch": "Omfang eller pris er endret. Gå gjennom på nytt.",
+        "rate_changed": "Prisversjonen er endret. Gå gjennom på nytt.",
+        "rate_unavailable": "Gjeldende prisversjon er utilgjengelig. Ingen pris antas.",
+        "budget_missing": "Et påkrevd budsjett mangler.",
+        "budget_exhausted": "Det gjeldende budsjettet er brukt opp.",
+        "usage_reconciliation_required": "Forbruket må avstemmes før betalte kjøringer.",
+        "duplicate": "En aktiv kjøring dekker allerede dette utvalget.",
+        "budget_blocked": "Budsjettet blokkerer denne kjøringen.",
+        "nothing_eligible": "Ingen mål er kvalifisert for denne manuelle kjøringen.",
+        "payment_already_executed": "Denne betalingen er allerede brukt til en kjøring.",
+        "payment_unavailable": "Betalingsopplysninger for denne leverandøren er utilgjengelige. Sjekk betalingskilden under Forbruk.",
+        "cost_limit_exceeded": "Den estimerte operasjonen overskrider kostnadsgrensen.",
+        "sample_project": "Eksempelprosjekter kan ikke starte betalte målinger.",
+        "preview_failed": "Kunne ikke lese pristilbudet. Utkastet ditt er beholdt.",
+        "action_failed": "Handlingen kunne ikke bekreftes.",
+        "invalid_settings": "Serveren avviste disse innstillingene uten å lagre dem.",
+        "forbidden": "Du har ikke tillatelse til å endre disse innstillingene.",
+        "unsupported_capability": "Serveren avviste en funksjon som ikke støttes.",
+        "measurement_policy_unconfigured": "Konfigurer måleretningslinje før du kjører nye posisjonssjekker.",
+        "measurement_policy_unsupported": "Måleretningslinjen samsvarer ikke lenger med gjeldende adaptere. Gå gjennom og konfigurer den på nytt.",
+        "save_intent_first": "Lagre standardinnstillinger for sted, språk eller enhet først, og gå deretter gjennom tidsplanen på nytt.",
+        "scheduler_calendar_unavailable": "En prognose for gjeldende planleggingsmodus er utilgjengelig. Manuelle kjøringer og en uttrykkelig pause av tidsplanen er fortsatt tilgjengelige."
+      },
+      "recoverIntent": "Gjenopprett samme lagring av standarder",
+      "hostSchedule": "Tidsplan som skal gjennomgås",
+      "intentConsent": "Jeg har gjennomgått de fremtidige standardinnstillingene og eventuelle ukjente estimater.",
+      "scheduleScope": "Hele tidsplanen: {keywords} søkeord, {targets} mål, steder: {locations}, språk: {languages}, enheter: {devices}",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Konfigurer måleretningslinje før du gjennomgår en kjøring.",
+        "measurement_policy_unsupported": "Den lagrede retningslinjen må gjennomgås for gjeldende leverandøradapter.",
+        "source_unavailable": "Gjeldende innstillinger for mål eller leverandør er utilgjengelige.",
+        "settings_revision_unavailable": "Gjeldende revisjon av innstillingene kan ikke vises med disse kontrollene.",
+        "default_geo_unavailable": "Standardgeografien er ikke tilgjengelig i et aktivt marked.",
+        "defaults_missing": "Standardinnstillingene for prosjektet er ikke konfigurert.",
+        "needs_reauth": "Leverandørtilkoblingen må autentiseres på nytt.",
+        "provider_disabled": "Leverandørtilkoblinger er deaktivert.",
+        "provider_disconnected": "Ingen leverandørtilkobling er klar.",
+        "provider_missing": "Ingen leverandørtilkobling er konfigurert.",
+        "unsupported_capability": "Den valgte funksjonen i adapteren er utilgjengelig."
+      },
+      "intentScopeHelp": "Denne endringen oppretter ingen nye mål og endrer ikke målrettingen for eksisterende mål. {count} eksisterende mål arver dybden fra prosjektet.",
+      "intentHelp": "Sted, språk og enhet gjelder nye mål. Dybde gjelder der den er arvet. Lagring bevarer identiteten til eksisterende mål og starter ingen skanning. Valg av leverandør hører til den manuelle kjøringen eller den valgte tidsplanen.",
+      "existingCalendar": "Eksisterende tidsplanfase",
+      "intentForecastUnknown": "Fremtidig gjentakende forbruk for endringen av arvet dybde er ukjent. Pristilbud for manuell kjøring og for valgt tidsplan er atskilt.",
+      "readFailed": "Gjeldende innstillinger kunne ikke lastes inn. Utkastet ditt er beholdt.",
+      "configurePolicy": "Konfigurer måleretningslinje",
+      "saveIntent": "Lagre prosjektstandarder",
+      "quoteExpires": "Pristilbudet er gyldig til {expiry}.",
+      "saveIntentButton": "Lagre standardinnstillinger",
+      "defaultDepthReview": "Gjeldende prosjektdybde: {current}. Når disse standardene lagres, brukes {chosen}.",
+      "capabilityEvidence": {
+        "title": "Hva denne adapteren kan beholde",
+        "retained_provider_ids": "Stabile leverandør-ID-er er bare tilgjengelige når de finnes i beholdte resultater.",
+        "unavailable": "Denne adapteren gir ikke stabile steds-ID-er.",
+        "organic_group_and_provider_axes_when_retained": "Organisk gruppeposisjon og leverandørens posisjonsakser forblir atskilt når de er beholdt.",
+        "organic_group": "Denne adapteren gir organisk gruppeposisjon.",
+        "coverage": "Dekning bevises separat for hver resultattype av metadata fra den registrerte observasjonen.",
+        "pagination": "Fravær krever et registrert komplett prefiks. Forespurt dybde alene er ikke nok.",
+        "freshness": "Ferskhet krever registrert retningslinje og tidspunkt fra leverandøren. Manglende bevis forblir ukjent."
+      },
+      "excluded": {
+        "paused": "Tidsplan på pause",
+        "manual": "Kun manuell tidsplan",
+        "in_progress": "Allerede i gang",
+        "no_provider": "Ingen kjørbar leverandør",
+        "other_project": "Utenfor dette prosjektet",
+        "keyword_archived": "Arkivert søkeord",
+        "market_inactive": "Inaktivt marked"
+      },
+      "excludedTitle": "Utelatte mål",
+      "impact": {
+        "scope_changed": "Endring av sted, språk, enhet eller søkeflate krever eget bevis for definisjonen før historisk sammenligning. Gamle observasjoner beholdes.",
+        "policy_changed": "Dybde eller leverandørretningslinje er endret. Sammenlignbarheten avhenger av de beholdte definisjonene, og den utledes ikke av denne forhåndsvisningen.",
+        "cadence_only": "Bare frekvensen er endret. Målomfanget er beholdt. Historisk kvalitet kommer fortsatt fra de registrerte definisjonene.",
+        "unchanged": "Valgt omfang og frekvens samsvarer med sammenligningsgrunnlaget. Historisk kvalitet kommer fortsatt fra registrerte definisjoner."
+      },
+      "recovery": {
+        "provider": "Gå gjennom leverandørtilkoblingen",
+        "market": "Gå gjennom aktive markeder",
+        "defaults": "Gå gjennom standardinnstillingene for prosjektet",
+        "policy": "Konfigurer måleretningslinje",
+        "review": "Last inn gjeldende innstillinger på nytt"
+      },
+      "runAccepted": "Kjøring lagret for {keywords} søkeord og {targets} mål.",
+      "runReceipt": "Kvittering for lagret kjøring",
+      "runReceiptHelp": "Arbeid i kø er ikke en fullført observasjon. Åpne den beholdte kjøringen for utfall som er akseptert, blokkert eller utsatt.",
+      "runStatuses": {
+        "planned": "Planlagt",
+        "blocked": "Blokkert",
+        "queued": "I kø",
+        "running": "Kjører",
+        "cancelling": "Avbrudd forespurt",
+        "completed": "Fullført",
+        "cancelled": "Avbrutt"
+      },
+      "viewRun": "Åpne utfall for kjøringen"
+    },
+    "nativeUsage": {
+      "estimated": "Estimert forbruk",
+      "usage": "Forbruk",
+      "monthly": "Månedlig forbruk",
+      "unknown": "Ukjent",
+      "operations": "{count, plural, one {# operasjon} other {# operasjoner}}",
+      "belowCent": "< $0.01",
+      "monthlyEstimate": "Estimert månedlig forbruk: {usage}",
+      "delta": "Endring i månedlig forbruk: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {dag} other {dager}}",
+      "actions": {
+        "cancel": {
+          "label": "Avbryt",
+          "tip": "Stopper sjekker som ennå ikke er sendt. Sjekker som allerede er hos leverandøren, fullføres og faktureres."
+        },
+        "pause": {
+          "label": "Sett på pause",
+          "tip": "Setter importen på pause etter inneværende måned. Ingenting som allerede er importert, forkastes."
+        },
+        "reconnect": {
+          "label": "Koble til på nytt",
+          "tip": "Koble Search Console til på nytt for dette området."
+        },
+        "resume": {
+          "label": "Gjenoppta",
+          "tip": "Legger denne importen tilbake i den lagrede køen."
+        },
+        "retry": {
+          "label": "Prøv igjen",
+          "tip": "Prøver nøyaktig denne operasjonen på nytt fra lagret tilstand."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min igjen} other {# min igjen}}",
+      "etaSeconds": "~{count, plural, one {# s igjen} other {# s igjen}}",
+      "items": "elementer",
+      "nextCheck": "{kind} sjekk {when}",
+      "nextCheckFirst": "Første",
+      "nextCheckNext": "Neste",
+      "provider": "Leverandør",
+      "relative": {
+        "dueNow": "skal kjøres nå",
+        "inDays": "om {count, plural, one {# dag} other {# dager}}",
+        "inHours": "om {count, plural, one {# time} other {# timer}}",
+        "inMinutes": "om {count, plural, one {# minutt} other {# minutter}}"
+      },
+      "progress": "{title}: {processed, number} av {total, number} behandlet ({unit}), {completed, number} fullført, {failed, number} feilet, {deferred, number} utsatt",
+      "states": {
+        "budget": "Månedstaket er nådd{hasResumeDate, select, no { - gjenstående elementer hoppes over.} other { - resten hoppes over til {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Avbrutt - det som ble fullført først, beholdes.} other {Avbrutt av {actor} - det som ble fullført først, beholdes.}}",
+        "cancelling": "Avbryter - sjekker som allerede er sendt til leverandøren, blir likevel fullført.",
+        "deferred": "Utsatt på grunn av leverandørens forespørselsgrenser. Nytt forsøk ved neste planlagte kjøring.",
+        "failed": "Ingenting ble fullført - {provider} avviste alle forespørslene.",
+        "notConfirmed": "Kjøringen ble ferdig, men utfallet ble ikke bekreftet.",
+        "partial": "Avsluttet med {failed, plural, one {# feil} other {# feil}} - et nytt forsøk sender bare disse.",
+        "queued": "Venter på at den første sjekken skal starte.",
+        "quota": "{provider}-kvoten er nådd. Importen gjenopptas automatisk når det er tillatt.",
+        "retrying": "Prøver mislykkede sjekker på nytt{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "{provider} returnerer resultater{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Alle elementer er fullført.",
+        "worker": "Status for bakgrunnsprosessen for import er forsinket. Oppdater for å sjekke på nytt."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Siste revisjon",
+      "openLatest": "Åpne siste visning i en ny fane",
+      "reloadLatest": "Last inn siste revisjon på nytt",
+      "reviewLatest": "Behold utkastet og bruk siste revisjon",
+      "cancel": "Avbryt",
+      "conflict": "Denne visningen er endret. Gå gjennom siste versjon før du lagrer.",
+      "delete": "Slett visning",
+      "discard": "Forkast endringer",
+      "failed": "Kunne ikke lagre visningen. Endringene dine er fortsatt tilgjengelige.",
+      "general": "Generelt",
+      "modified": "Ulagrede endringer",
+      "name": "Navn",
+      "personal": "Personlig",
+      "project": "Prosjekt",
+      "save": "Lagre",
+      "saveAs": "Lagre som",
+      "saved": "Lagret",
+      "saveChanges": "Lagre endringer",
+      "saving": "Lagrer",
+      "setDefault": "Bruk som min standardvisning",
+      "unavailableDefault": "Den lagrede standardvisningen din er utilgjengelig. «Generelt» vises.",
+      "unavailableView": "Denne visningen er utilgjengelig. Velg «Generelt» manuelt for å endre omfang.",
+      "visibility": "Synlighet",
+      "unavailable_scope": "Dette omfanget er utilgjengelig. Velg en annen visning, eller fjern filteret som er utilgjengelig.",
+      "invalid_url": "Lenken inneholder ugyldige filtre. Rett lenken, eller velg Generelt.",
+      "unavailable_view": "Denne visningen er utilgjengelig. Velg «Generelt» manuelt for å endre omfang.",
+      "columnOrder": "Kolonnerekkefølge",
+      "moveUp": "Flytt opp",
+      "moveDown": "Flytt ned",
+      "privateUnavailable": "Private visninger er ikke tilgjengelige ennå.",
+      "privateSharing": "Velg Prosjekt for å dele denne visningen med prosjektet."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Tilbake til prosjektene dine",
+      "description": "Dette prosjektet er åpent, men siden lenken peker til, er ikke en del av det. Elementet kan ha blitt slettet, eller adressen kan være utdatert.",
+      "footnote": "404 - Ikke funnet",
+      "pageTitle": "Vi fant ikke den siden",
+      "title": "Siden finnes ikke"
+    },
+    "providerAccess": {
+      "connect": "Velg en datakilde for å bruke disse feltene.",
+      "supported": "Støttede leverandører: {providers}.",
+      "unavailable": "Åpne Leverandører for å sjekke tilkoblingene dine og komme i gang.",
+      "action": "Åpne Leverandører",
+      "reconnect": "Koble den valgte datakilden til på nytt for å bruke disse feltene.",
+      "reconnectAction": "Koble til leverandør på nytt",
+      "emptyTitle": "Velg en datakilde",
+      "reconnectTitle": "Koble til den valgte datakilden på nytt",
+      "emptyDescription": "Velg en støttet datakilde under «Leverandører» for å kjøre et søk.",
+      "reconnectDescription": "Koble den valgte datakilden til på nytt under «Leverandører» før du kjører et nytt søk.",
+      "connectAction": "Velg en datakilde",
+      "askAdmin": "Be en prosjektadministrator om å velge en datakilde før sjekkene kan starte.",
+      "unavailableTitle": "Velg en datakilde"
+    },
+    "rankEvidence": {
+      "position": "Posisjon {position, number}",
+      "partialNoMatch": "Ingen treff i ufullstendige resultater",
+      "noMatch": "Ingen treff",
+      "partialUnknownDepth": "Ufullstendige resultater; sjekket dybde er ukjent",
+      "partialDepth": "Ufullstendig · til #{depth, number}",
+      "originalTime": "Opprinnelig sjekk: {date}",
+      "costUnknown": "Kostnaden er fortsatt ukjent",
+      "recovered": "Gjenopprettet"
+    },
+    "rankPreflight": {
+      "budget": "Budsjett",
+      "budgetBlocked": "Denne kjøringen er satt på pause fordi budsjettet er nådd.",
+      "cancel": "Avbryt",
+      "configuredProvider": "{provider} er satt som primær leverandør.",
+      "couldNotLoad": "Kunne ikke laste inn estimatet for kjøringen. Prøv igjen.",
+      "couldNotRefresh": "Kunne ikke oppdatere estimatet. Prøv igjen.",
+      "couldNotStart": "Kunne ikke starte denne kjøringen. Prøv igjen.",
+      "depth": "Dybde",
+      "depthAria": "Resultatdybde",
+      "devices": "{count, plural, one {# enhet} other {# enheter}}",
+      "duplicate": "Alle valgte søkeord sjekkes av en annen kjøring akkurat nå, så det er ingenting å starte.",
+      "editBudget": "Rediger budsjett",
+      "noProvider": "Ingen leverandør",
+      "noProviderBlocked": "Velg en datakilde under «Leverandører» før du kjører disse posisjonssjekkene.",
+      "openIntegrations": "Åpne Leverandører",
+      "openRun": "Åpne kjøring",
+      "pricePerTarget": "pris per mål",
+      "primaryProvider": "Primær leverandør",
+      "primaryProviderAria": "Primær leverandør",
+      "paymentUnavailable": "Betalingsopplysninger for denne leverandøren er utilgjengelige. Sjekk betalingskilden under Forbruk.",
+      "previewChanged": "Detaljene for kjøringen er endret. Oppdater for å gå gjennom gjeldende estimat.",
+      "runInProgress": "Kjøring pågår",
+      "runOptions": "Kjøringsvalg",
+      "runScope": "Kjøringsomfang",
+      "markets": "{count, plural, one {# marked} other {# markeder}}",
+      "startRun": "Start kjøring",
+      "sampleProject": "Eksempelprosjekter kjører ikke ekte posisjonssjekker.",
+      "scopeDescription": "Ingenting sendes til leverandøren før du starter.",
+      "scopeEquation": "{keywords, plural, one {# søkeord} other {# søkeord}} · {market} · {devices} = {targets, plural, one {# mål} other {# mål}}",
+      "scopeMany": "Sjekk {count, plural, one {# valgt søkeord} other {# valgte søkeord}} i {market}",
+      "scopeOne": "Sjekk {keyword} i {market}",
+      "scopeSubtitle": "Gå gjennom omfanget før du starter.",
+      "starting": "Starter…",
+      "topDepth": "Topp {depth, number}",
+      "alreadyScheduled": "Allerede planlagt",
+      "cancelRun": "Avbryt kjøring",
+      "cancellingRun": "Avbryter…",
+      "couldNotCancel": "Kunne ikke avbryte den kjøringen. Prøv igjen.",
+      "overlapCancelHint": "Avbryt den kjøringen, eller behold begge og betal to ganger for disse posisjonene.",
+      "overlapKeepHint": "Starter du denne kjøringen, betaler du to ganger for disse posisjonene.",
+      "overlapMessage": "{count, plural, one {# av disse søkeordene er} other {# av disse søkeordene er}} også i en kjøring som er {status, select, planned {planlagt til {time}} running {i gang} cancelling {under kansellering} blocked {blokkert} other {i kø}}.",
+      "overlapMore": "+{count, plural, one {# kjøring til} other {# kjøringer til}}",
+      "runMarket": "Kjør posisjonssjekker for hele markedet",
+      "scopeMarket": "Sjekk alle søkeord i {market}",
+      "marketDescription": "Tar med alle sporede søkeord og enheter i dette markedet, uavhengig av tabellfiltre og side. Sporingstidsplanen din forblir den samme.",
+      "runCounts": "{keywords, plural, one {# søkeord} other {# søkeord}} · {targets, plural, one {# sjekk} other {# sjekker}}",
+      "nothingToCheck": "Ingen søkeord kan sjekkes i dette omfanget.",
+      "startUnconfirmed": "Svaret ved start gikk tapt. Prøv igjen for å gjenopprette samme kjøring uten å starte den to ganger.",
+      "refreshEstimate": "Oppdater estimat",
+      "maximumCost": "Dette er det meste kjøringen kan koste. Et søkeord som rangerte før og nå mangler, eller der sjekken ikke ga resultater, sjekkes én gang til. De fleste sjekker koster halvparten.",
+      "marketInactive": "Dette markedet er ikke lenger aktivt. Gjenoppta det før du starter en posisjonssjekk.",
+      "keywordsArchived": "Disse søkeordene er arkivert. Oppdater siden for å velge et annet omfang.",
+      "measurementPolicy": "Måleretningslinje",
+      "configureMeasurementPolicy": "Konfigurer retningslinje",
+      "measurementPolicyUnconfigured": "Konfigurer måleretningslinje før du kjører nye posisjonssjekker.",
+      "measurementPolicyUnsupported": "Måleretningslinjen samsvarer ikke lenger med gjeldende adaptere. Gå gjennom og konfigurer den på nytt.",
+      "nextScheduledCheck": "Neste planlagte posisjonssjekk",
+      "futureScheduledCheck": "{count, plural, one {# av disse søkeordene har} other {# av disse søkeordene har}} en posisjonssjekk planlagt til {time}. Du kan også sjekke nå."
+    },
+    "realtime": {
+      "newResults": "Nye resultater",
+      "show": "Vis"
+    },
+    "reviewedDefaults": {
+      "title": "Gå gjennom fremtidige standardinnstillinger",
+      "scope": "{place}, {language}, {device}; dybde {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; variasjon {jitter} minutter.",
+      "impact": "Ingen eksisterende mål får ny målretting, og ingen mål opprettes. {count} eksisterende mål arver prosjektdybden.",
+      "estimateUnknown": "Fremtidig gjentakende forbruk for denne dybdeendringen er ukjent. Gå gjennom hver betalt kjøring for seg.",
+      "estimateUnchanged": "Forbruket ved arvet dybde er uendret. Denne lagringen starter ingen måling.",
+      "policyUnknown": "Retningslinjene for måling er ikke tilgjengelige. Hvis du lagrer valg for senere bruk, blir retningslinjene ikke satt opp, og betalte kjøringer blir ikke aktivert.",
+      "expiry": "Denne gjennomgangen utløper {time}.",
+      "consent": "Jeg har gjennomgått akkurat disse fremtidige standardinnstillingene og eventuelt ukjent forbruk.",
+      "recover": "Lagringsresultatet er ikke bekreftet. Gjenopprett samme kommando før du redigerer.",
+      "retry": "Gjenopprett samme lagring",
+      "review": "Gå gjennom endringer",
+      "confirmSave": "Bekreft gjennomgått lagring",
+      "stopAtMatch": "Stopp når målet er funnet.",
+      "scanFullDepth": "Fortsett gjennom hele den gjennomgåtte dybden."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Kjøringen venter på planlagt tidspunkt."
+        },
+        "blocked": {
+          "description": "Et problem, for eksempel oppbrukt budsjett eller manglende leverandør, stopper kjøringen."
+        },
+        "queued": {
+          "description": "Kjøringen er akseptert og venter på den første sjekken."
+        },
+        "running": {
+          "description": "Kjøringen sjekker målene sine."
+        },
+        "cancelling": {
+          "description": "Kjøringen stopper når sjekkene som er startet, er ferdige."
+        },
+        "succeeded": {
+          "description": "Alle mål fikk et resultat."
+        },
+        "partial": {
+          "description": "Noen mål fikk et resultat, andre ikke."
+        },
+        "deferred": {
+          "description": "Kjøringen utsatte målene og belastet ingenting for dem."
+        },
+        "failed": {
+          "description": "Ingen mål fikk et resultat fordi sjekkene mislyktes eller ble hoppet over."
+        },
+        "cancelled": {
+          "description": "Kjøringen stoppet på forespørsel og beholder resultatene den allerede har."
+        },
+        "not_confirmed": {
+          "description": "Kjøringen er ferdig, men uten et registrert resultat."
+        },
+        "skipped": {
+          "description": "Ingen aktive søkeord"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "I kø",
+          "description": "Importen venter på å starte."
+        },
+        "importing": {
+          "label": "Importerer",
+          "description": "Importen henter søkedata fra Google."
+        },
+        "paused": {
+          "label": "På pause",
+          "description": "En bruker har satt importen på pause til noen gjenopptar den."
+        },
+        "waiting_for_google": {
+          "label": "Venter på Google",
+          "description": "Google begrenser forespørsler, og importen fortsetter av seg selv når den kan."
+        },
+        "reconnect_required": {
+          "label": "Må kobles til på nytt",
+          "description": "Importen krever at du kobler til Search Console på nytt."
+        },
+        "waiting_for_data": {
+          "label": "Venter på data",
+          "description": "Google har ingen endelige søkedata for dette området ennå."
+        },
+        "delayed": {
+          "label": "Forsinket",
+          "description": "Importen kan ikke fortsette fordi bakgrunnsprosessen er utilgjengelig."
+        },
+        "failed": {
+          "label": "Mislykket",
+          "description": "Det siste importforsøket mislyktes og må prøves på nytt."
+        },
+        "completed": {
+          "label": "Fullført",
+          "description": "Importen er fullført."
+        },
+        "status_unavailable": {
+          "label": "Status utilgjengelig",
+          "description": "Appen kan ikke hente gjeldende importstatus akkurat nå."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Egendefinert · {expression}",
+      "daily": "Daglig {time}",
+      "monthly": "Månedlig · {day} {time}",
+      "noFixedTime": "Ingen fast tid",
+      "weekly": "Ukentlig · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# søkeord trenger gjennomgang av tidsplan} few {# søkeord trenger gjennomgang av tidsplan} many {# søkeord trenger gjennomgang av tidsplan} other {# søkeord trenger gjennomgang av tidsplan}}",
+      "detail": "Automatiske posisjonssjekker er satt på pause for disse søkeordene. Velg en tidsplan for dem under Tidsplaner. Andre søkeord fortsetter som konfigurert.",
+      "review": "Vis berørte søkeord",
+      "schedules": "Åpne Tidsplaner",
+      "affected": "Berørte søkeord",
+      "detailShort": "Automatiske posisjonssjekker er på pause til du velger en tidsplan.",
+      "reviewShort": "Vis søkeord"
+    },
+    "setupVideo": {
+      "fallback": "Nettleseren din støtter ikke video.",
+      "open": "Åpne videoen"
+    },
+    "siteNotFound": {
+      "backToApp": "Tilbake til appen",
+      "description": "Vi sporet alle URL-ene vi kunne finne, og denne fikk ingen posisjon. Den kan ha blitt flyttet, eller aldri ha eksistert.",
+      "docsLink": "Står du fast? Les dokumentasjonen",
+      "goToHomepage": "Gå til forsiden",
+      "goToSignIn": "Gå til innlogging",
+      "kicker": "404 - IKKE FUNNET",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "prøv en av disse i stedet",
+      "title": "Denne siden er ikke i indeksen"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-repositorium",
+      "githubStars": "{count, plural, one {# stjerne} other {# stjerner}} på GitHub",
+      "remove": "Fjern {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Per",
+        "title": "Forbruk",
+        "customerCharges": "Kundebelastninger",
+        "loading": "Laster forbrukssammendrag.",
+        "empty": "Ikke noe forbruk i denne perioden.",
+        "forbidden": "Du kan ikke se forbruk for dette omfanget.",
+        "failed": "Forbrukssammendraget er utilgjengelig akkurat nå.",
+        "incomplete": "Sammendraget kunne ikke dekke hele perioden. Avgrens perioden, og prøv igjen.",
+        "unknownOperations": "Operasjoner med ukjente målinger"
+      },
+      "cost": {
+        "asOf": "Per",
+        "title": "Leverandørkostnad",
+        "description": "Leverandørbelastninger for sporet forbruk i denne perioden.",
+        "loading": "Laster kostnadssammendrag.",
+        "empty": "Ingen registrerte kostnader i denne perioden.",
+        "forbidden": "Du kan ikke se kostnader for dette omfanget.",
+        "failed": "Kostnadssammendraget er utilgjengelig akkurat nå.",
+        "incomplete": "Hele perioden kunne ikke oppsummeres. Kostnaden er utilgjengelig.",
+        "byok": "Egen nøkkel",
+        "platform": "Plattformfinansiert",
+        "costOwner": "Kostnadseier",
+        "funding": "Etter finansieringskilde"
+      },
+      "table": {
+        "title": "Forbruksdetaljer",
+        "funding": "Finansieringskilde",
+        "byok": "Egen nøkkel",
+        "platform": "Plattformfinansiert",
+        "cost": "Kostnad",
+        "customerCharges": "Kundebelastninger",
+        "cents": "cent",
+        "certainty": "Sikkerhetsgrad",
+        "unknownOperations": "Ukjente operasjoner",
+        "measured": "Målt",
+        "estimated": "Estimert",
+        "unknown": "Ukjent",
+        "unavailable": "Utilgjengelig",
+        "loading": "Laster forbruk.",
+        "empty": "Ikke noe forbruk i denne perioden.",
+        "forbidden": "Du kan ikke se forbruk for dette omfanget.",
+        "failed": "Forbruket er utilgjengelig akkurat nå.",
+        "next": "Neste side",
+        "first": "Første side"
+      },
+      "exceptions": {
+        "title": "Trenger oppfølging",
+        "next": "Neste side",
+        "first": "Første side",
+        "operation": "Operasjon",
+        "provider": "Leverandør",
+        "principal": "Aktør",
+        "kind": "Unntak",
+        "state": "Tilstand",
+        "age": "Alder",
+        "reservation_expired": "Reservasjon utløpt",
+        "lease_expired": "Lås utløpt",
+        "pending": "Avventer bevis",
+        "loading": "Laster unntak.",
+        "empty": "Ingen unntak i denne perioden.",
+        "forbidden": "Du kan ikke se operasjoner for dette omfanget.",
+        "failed": "Unntakene er utilgjengelige akkurat nå."
+      },
+      "budget": {
+        "used": "Brukt",
+        "reserved": "Reservert",
+        "remaining": "Gjenstår",
+        "limit": "Grense",
+        "hardLimit": "Hard grense",
+        "alert": "Varsel",
+        "resets": "Nullstilles",
+        "noReset": "Ingen nullstilling",
+        "unlimited": "Ubegrenset",
+        "unavailable": "Utilgjengelig",
+        "unknown": "Ukjent",
+        "redacted": "Dette delte budsjettet gjelder, men tallene er skjult for deg.",
+        "block": "Blokkerer ved grensen",
+        "allow": "Tillater overskridelse",
+        "ok": "Innenfor budsjettet",
+        "warning": "Advarsel",
+        "exceeded": "Over grensen",
+        "loading": "Laster budsjetter.",
+        "empty": "Ingen budsjetter gjelder.",
+        "forbidden": "Du kan ikke se disse budsjettene.",
+        "failed": "Budsjettene er utilgjengelige akkurat nå.",
+        "noLimit": "Ingen grense",
+        "setLimit": "Angi grense",
+        "perMonth": "/ måned",
+        "overBy": "{amount} over",
+        "reservedHint": "Holdes for sjekker som kjører eller står i kø. Oppdateres automatisk og kan ikke redigeres.",
+        "reservedInfo": "Om reservert forbruk"
+      },
+      "overview": {
+        "unknown": "Ukjent forbruk",
+        "empty": "Ingen tilkoblinger ennå.",
+        "ok": "Innenfor budsjettet",
+        "warning": "Nær grensen",
+        "exceeded": "Over grensen",
+        "partial": "Måler fortsatt",
+        "loading": "Laster forbruk."
+      },
+      "measurement": {
+        "measured": "Målt",
+        "estimated": "Estimert",
+        "unknown": "Ukjent",
+        "unavailable": "Utilgjengelig",
+        "cents": "cent"
+      },
+      "units": {
+        "cents": "cent",
+        "customer_cents": "Kreditter",
+        "units": "Faktureringsenheter",
+        "searches": "Søk",
+        "apiUnits": "API-enheter",
+        "requests": "Forespørsler",
+        "budget_cents": "cent",
+        "paid_attempts": "Betalte forsøk"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {faktureringsenhet} other {faktureringsenheter}}",
+        "searches": "{count, plural, one {søk} other {søk}}",
+        "apiUnits": "{count, plural, one {API-enhet} other {API-enheter}}"
+      },
+      "dimensions": {
+        "connection": "Tilkobling",
+        "provider": "Leverandør",
+        "surface": "Søkeflate",
+        "source": "Kilde"
+      },
+      "other": {
+        "project": "Prosjekt",
+        "retained": "Beholdt tilkobling",
+        "app": "App og tidsplaner",
+        "programmatic": "API og agenter",
+        "any": "All trafikk",
+        "rank_check": "Posisjonssjekk",
+        "operation": "Annen operasjon",
+        "worker": "Planlagt bakgrunnsprosess",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Reservert operasjon",
+        "dispatch_intended": "Klar for utsending",
+        "pending": "Venter",
+        "settled": "Avregnet",
+        "released": "Frigitt"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Styrken til backlink-profilen din på en logaritmisk skala fra 0 til 100.",
+      "attribution": "Domain Rating fra Ahrefs",
+      "chartLabel": "Domain Rating-historikk for {domain}",
+      "daily": "Én sjekk per dag",
+      "own": "Ahrefs-nøkkelen din",
+      "hosted": "Administrert tilkobling",
+      "noSource": "Ingen Ahrefs-tilkobling",
+      "connect": "Koble til Ahrefs",
+      "manageConnection": "Administrer tilkobling",
+      "settings": "Sporingsinnstillinger",
+      "empty": "Domain Rating-historikken din starter her",
+      "emptyHelp": "Koble til Ahrefs for å registrere den første målingen. Daglige sjekker bygger historikken automatisk.",
+      "waiting": "Venter på den første daglige sjekken. Tilkoblingen er klar.",
+      "paused": "Sporing på pause",
+      "noDomain": "Legg til et prosjektdomene for å starte sporing.",
+      "failure": "Den siste sjekken mislyktes. Historikken er beholdt, og neste sjekk kjøres i morgen.",
+      "latest": "Siste rating",
+      "change": "{value} i denne perioden",
+      "unchanged": "Ingen endring i denne perioden",
+      "single": "Første observasjon",
+      "noValue": "Ingen måling ennå",
+      "range": "Historikkperiode",
+      "days": "{count} dager",
+      "trackingTitle": "Domain Rating-sporing",
+      "trackingHelp": "Registrer én måling av Ahrefs Domain Rating for dette prosjektdomenet hver dag (UTC). Historikken beholdes hvis du slår det av.",
+      "enable": "Spor Domain Rating daglig",
+      "save": "Lagre",
+      "saved": "Sporingsinnstillingene er lagret.",
+      "saveError": "Kunne ikke lagre sporingsinnstillingene. Prøv igjen.",
+      "lastSuccess": "Siste vellykkede sjekk: {date}",
+      "unknown": "Ingen sjekk er fullført ennå",
+      "missing": "Ingen måling",
+      "history": "Målehistorikk",
+      "date": "Dato",
+      "rating": "Rating"
+    },
+    "chartMarkers": {
+      "note": "Notat",
+      "deploy": "Utrulling",
+      "content": "Innhold",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google-oppdatering",
+      "fromAnnotations": "Markørene kommer fra Merknader.",
+      "openAnnotations": "Åpne Merknader",
+      "hideMarkers": "Skjul markører",
+      "showMarkers": "Vis markører",
+      "legendAria": "Merknadsmarkører",
+      "markers": "Markører",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# merknad} other {# merknader}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# merknad} other {# merknader}}",
+      "clusterMore": "+{count, number} til",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# merknad} other {# merknader}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Innhold oppdatert",
+      "deindexedTitle": "URL fjernet fra indeksen",
+      "deployFallback": "Utrulling",
+      "noteFallback": "Notat",
+      "sitemapTitle": "Sitemap: {added, plural, one {# lagt til} other {# lagt til}}, {removed, plural, one {# fjernet} other {# fjernet}}",
+      "primaryConversion": "Primær konverteringskilde endret fra {from} til {to}",
+      "conversionSource": {
+        "none": "ingen",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Se gjennom tidsplankostnad",
+      "description": "Estimert leverandørkostnad for de neste 30 dagene.",
+      "before": "Før",
+      "after": "Etter",
+      "unknown": "Ukjent",
+      "cancel": "Avbryt",
+      "confirm": "Bekreft",
+      "changed": "Kostnaden er endret. Se gjennom det oppdaterte estimatet før du bekrefter.",
+      "emptyScheduleCreated": "Den tomme tidsplanen er opprettet. Hvis du avbryter, forblir den tom, og disse søkeordene beholder de gjeldende tidsplanene.",
+      "capacity": "Denne endringen går over grensen i planen din. Hvis du bekrefter, blir lagringen avvist med mindre planen tillater det.",
+      "capacityDetail": "{dimension}: anslått {projected}, grense {limit}.",
+      "reasons": {
+        "cost_increase": "Den estimerte løpende kostnaden øker.",
+        "manual_to_scheduled": "Manuelle søkeord får automatiske sjekker.",
+        "provider_route_change": "Leverandøren for sjekkene endres.",
+        "price_unknown": "Noen leverandørpriser er ukjente. Den endelige kostnaden kan variere."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Planlagte søkeord",
+        "scheduleFrequencies": "Sjekker per uke",
+        "promptSchedules": "Prompt-sjekker per uke"
+      },
+      "previewFailed": "Kunne ikke forhåndsvise denne endringen. Prøv igjen."
+    }
+  }
+}

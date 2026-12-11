@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Paketti, palveluntarjoajien budjetit ja SEO-kustannus yhteensä.",
+    "lifetimeHint": "Elinikäisen lisenssin kustannus jaetaan 36 kuukaudelle. Vajaat kuukaudet suhteutetaan.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO-kustannus tässä kuussa",
+      "seoHint": "Tämän projektin osuus",
+      "provider": "Palveluntarjoajan toiminnot",
+      "providerHint": "Sijoitustarkistukset, tutkimus ja AI-ajot",
+      "subscriptions": "Tilaukset",
+      "subscriptionsHint": "Jatkuvat työkalutilaukset",
+      "custom": "Mukautetut kohteet",
+      "customHint": "Kertaerät",
+      "empty": "Tälle kuulle ei ole kirjattu mitään."
+    },
+    "card": {
+      "title": "Tilaukset",
+      "description": "Maksamasi summat, ei toimittajan hinnasto.",
+      "add": "Lisää kustannus",
+      "emptyTitle": "Seuraa SEO-kustannuksiasi",
+      "emptyDescription": "Lisää maksamasi työkalut, jotta raporteissa näkyy kustannus tulosten rinnalla. Yhdistettyjen palveluntarjoajien käyttö kirjautuu automaattisesti.",
+      "menu": "Toiminnot: {name}",
+      "edit": "Muokkaa",
+      "end": "Lopeta",
+      "delete": "Poista",
+      "deleteTitle": "Poistetaanko tämä kustannus?",
+      "deleteBody": "Tämä poistaa kohteen {name} SEO-kustannuksistasi.",
+      "cancel": "Peruuta",
+      "columns": {
+        "item": "Kohde",
+        "type": "Tyyppi",
+        "plan": "Paketti",
+        "perMonth": "Kuukausikustannus",
+        "actions": "Toiminnot",
+        "project": "Tämän projektin osuus"
+      },
+      "deleteShared": "Tätä kohdetta käyttää myös {count, plural, one {# muu projekti} other {# muuta projektia}}. Poistaminen poistaa sen kaikista projekteista."
+    },
+    "kinds": {
+      "seo_tool": "SEO-työkalu",
+      "ai": "AI",
+      "analytics": "Analytiikka",
+      "custom": "Mukautettu"
+    },
+    "billing": {
+      "monthly": "Kuukausittain",
+      "yearly": "Vuosittain",
+      "lifetime": "Elinikäinen",
+      "one_off": "Kertaluonteinen"
+    },
+    "notes": {
+      "trialUntil": "kokeilu {date} asti",
+      "discountUntil": "-{percent, number} % {date} asti"
+    },
+    "drawer": {
+      "addTitle": "Lisää kustannus",
+      "editTitle": "Muokkaa kustannusta",
+      "tool": "Työkalu",
+      "name": "Mukautettu työkalu",
+      "suggest": "Puuttuuko listalta? Ehdota sitä",
+      "plan": "Paketti",
+      "planHint": "Kirjoita paketin nimi tai valitse tyypillinen.",
+      "billing": "Laskutus",
+      "amount": "Summa",
+      "currency": "Valuutta",
+      "priceChanges": "Kokeilu ja alennukset",
+      "trialUntil": "Maksuton kokeilu päättyy",
+      "discount": "Alennus",
+      "percent": "Prosentti",
+      "money": "Summa",
+      "forMonths": "Kuukausimääräksi",
+      "untilDate": "Päivämäärään asti",
+      "months": "Kuukaudet",
+      "none": "Ei mitään",
+      "partial": "Vain osa tästä kustannuksesta kuuluu tähän projektiin",
+      "partialHint": "Vain valittu osuus lasketaan tähän projektiin.",
+      "lands": "{amount} kuukaudessa kohdistuu tähän projektiin",
+      "landsOnce": "{amount} kohdistuu tähän projektiin",
+      "started": "Alkanut",
+      "footnote": "Maksamasi summa, ei toimittajan hinnasto",
+      "cancel": "Peruuta",
+      "submit": "Lisää kustannus",
+      "save": "Tallenna",
+      "then": "sitten",
+      "until": "päättyy",
+      "aMonth": "kuukaudessa",
+      "saveError": "Kustannusta ei voitu tallentaa.",
+      "errors": {
+        "amount": "Anna summa.",
+        "name": "Anna nimi.",
+        "projects": "Sisällytä tämä projekti.",
+        "percent": "Anna prosentti väliltä 0-100, enintään kaksi desimaalia.",
+        "trial": "Kokeilun on päätyttävä alkamispäivänä tai sen jälkeen.",
+        "discount": "Anna alennus ja sen päättymisaika.",
+        "date": "Anna kelvollinen päivämäärä.",
+        "customType": "Anna enintään 80 merkkiä."
+      },
+      "nameHint": "Nimi, jolla työkalu näkyy tilausten listassa.",
+      "description": "Seuraa projektin kuluja, jotta kustannuskatsaus on selkeämpi.",
+      "customType": "Mukautettu tyyppi",
+      "customTypeHint": "Esimerkiksi hosting, CRM tai suunnittelu."
+    }
+  }
+}

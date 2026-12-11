@@ -3,23 +3,23 @@
     "providerSpend": {
       "headerUnavailable": "Zużycie niedostępne",
       "headerUsageUnknown": "Zużycie nieznane",
-      "headerCapTooltip": "Limity dostawców i szczegóły znajdziesz w Usage.",
+      "headerCapTooltip": "Limity dostawców i szczegóły znajdziesz w sekcji „Zużycie”.",
       "headerNoCap": "Brak budżetu · Ustaw",
       "headerNoCapAria": "Brak budżetu, ustaw go",
       "headerUsed": "Wykorzystano {percent}%",
       "headerAtLeastUsed": "Wykorzystano co najmniej {percent}%",
       "headerUnderOne": "Wykorzystano mniej niż 1%",
-      "headerAtLeastUnderOne": "Co najmniej niewielkie zużycie",
+      "headerAtLeastUnderOne": "Zarejestrowano niewielkie zużycie",
       "headerExceeded": "Przekroczono budżet",
-      "headerUsageAria": "Zużycie budżetów: {status}. Zobacz szczegóły",
+      "headerUsageAria": "Wykorzystanie budżetu: {status}. Zobacz szczegóły",
       "headerNoLimit": "Bez limitu",
-      "headerWarning": "Ostrzeżenie budżetu",
+      "headerWarning": "Ostrzeżenie budżetowe",
       "headerDetailsTitle": "Wydatki projektu",
       "headerCredits": "Kredyty",
       "headerOwnKeys": "Własne klucze",
       "headerProject": "Budżet projektu",
       "headerPartialDetail": "Część zużycia nie jest potwierdzona.",
-      "headerReviewRequired": "Rozliczenie do sprawdzenia"
+      "headerReviewRequired": "Zużycie do sprawdzenia"
     },
     "status": {
       "unavailable": "Szacowany koszt jest niedostępny.",

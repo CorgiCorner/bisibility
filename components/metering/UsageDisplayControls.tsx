@@ -13,7 +13,7 @@ export function UsageDisplayControls() {
   const t = useTranslations("projectSettingsUsage.meter.display");
   const { options, setOptions, canEdit, pending, error } = useUsageDisplaySettings();
   return (
-    <Card id="usage-display" className={`${settingsCardNaturalFrameClassName} space-y-3`}>
+    <Card id="usage-display" size="lg" className={`${settingsCardNaturalFrameClassName} space-y-3`}>
       <div className="flex items-center gap-1">
         <SectionTitle>{t("title")}</SectionTitle>
         <InfoTooltip text={t("help")} />

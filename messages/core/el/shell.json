@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Ενέργειες",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: προσθήκη λέξης-κλειδιού",
+        "exportKeywords": "Παρακολούθηση θέσεων: εξαγωγή λέξεων-κλειδιών",
+        "importCsv": "Παρακολούθηση θέσεων: εισαγωγή CSV",
+        "signOut": "Αποσύνδεση",
+        "toggleTheme": "Εναλλαγή θέματος",
+        "newProject": "New project"
+      },
+      "close": "κλείσιμο",
+      "closeAriaLabel": "Κλείσιμο παλέτας εντολών",
+      "dialogAriaLabel": "Παλέτα εντολών",
+      "groups": {
+        "keywords": "Λέξεις-κλειδιά",
+        "markets": "Αγορές",
+        "navigate": "Περιήγηση",
+        "onThisPage": "Σε αυτή τη σελίδα",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Λογαριασμός",
+        "downloadFile": "Λήψη αρχείου",
+        "goTo": "Μετάβαση",
+        "keyword": "Λέξη-κλειδί",
+        "market": "Αγορά",
+        "newKeyword": "Νέα λέξη-κλειδί",
+        "theme": "Θέμα",
+        "uploadFile": "Μεταφόρτωση αρχείου",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} στην αγορά {market}",
+      "navigation": {
+        "docs": "Τεκμηρίωση και self-hosting"
+      },
+      "noMatches": "Κανένα αποτέλεσμα",
+      "open": "άνοιγμα",
+      "placeholder": "Αναζήτηση λέξεων-κλειδιών, προβολών και ενεργειών...",
+      "search": "Αναζήτηση",
+      "searchTooltip": "Αναζήτηση ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Σύμπτυξη πλευρικής στήλης",
+      "expandSidebar": "Ανάπτυξη πλευρικής στήλης",
+      "badges": {
+        "experimental": "Πειραματικό",
+        "new": "νέο"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Παρακολούθησε θέσεις, κάνε έρευνα για λέξεις-κλειδιά, ιστότοπους και backlinks και έλεγξε την κατάσταση λειτουργίας του ιστότοπου."
+        },
+        "ai": {
+          "label": "Ορατότητα AI",
+          "tag": "AI",
+          "tooltip": "Παρακολούθησε την ορατότητα του brand σου στις απαντήσεις AI."
+        },
+        "reports": {
+          "label": "Δεδομένα και αναφορές",
+          "tag": "ΔΕΔΟΜΕΝΑ",
+          "tooltip": "Δες τα συνδεδεμένα δεδομένα αναζήτησης και τις αποθηκευμένες αναφορές."
+        },
+        "project": {
+          "label": "Έργο",
+          "tag": "ΕΡΓΟ",
+          "tooltip": "Ρύθμιση του έργου και κοινές λειτουργίες."
+        }
+      },
+      "items": {
+        "alerts": "Προειδοποιήσεις",
+        "backlinks": "Backlinks",
+        "competitors": "Ανταγωνιστές",
+        "dashboard": "Πίνακας ελέγχου",
+        "domainOverview": "Domain Overview",
+        "install": "Εγκατάσταση",
+        "integrations": "Πάροχοι",
+        "keywordResearch": "Έρευνα λέξεων-κλειδιών",
+        "markets": "Αγορές",
+        "rankTracker": "Παρακολούθηση θέσεων",
+        "runs": "Εκτελέσεις",
+        "schedules": "Προγραμματισμοί",
+        "usage": "Χρήση",
+        "pages": "Σελίδες",
+        "searchConsole": "Search Console",
+        "annotations": "Επισημάνσεις",
+        "settings": "Ρυθμίσεις",
+        "aiVisibility": "Ορατότητα επωνυμίας",
+        "promptResearch": "Έρευνα prompts",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Πλαίσιο έργου",
+        "agentReports": "Αναφορές",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "αναζήτηση ai",
+          "promptTracker": "παρακολούθηση prompts",
+          "promptResearch": "έρευνα prompts",
+          "brandVisibility": "ορατότητα επωνυμίας"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompt playground",
+          "compareModels": "σύγκριση μοντέλων",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "αναφορές agents"
+        }
+      },
+      "menu": "Μενού"
+    },
+    "notifications": {
+      "empty": "Καμία ειδοποίηση",
+      "markAllRead": "Σήμανση όλων ως αναγνωσμένων",
+      "markReadError": "Οι ειδοποιήσεις δεν σημάνθηκαν ως αναγνωσμένες. Δοκίμασε ξανά.",
+      "title": "Ειδοποιήσεις",
+      "incident": {
+        "title": "Έλεγχος στοιχείων παρόχου",
+        "resolved": "Ο έλεγχος στοιχείων παρόχου ολοκληρώθηκε.",
+        "noRepeat": "Αυτοί οι έλεγχοι δεν επαναλήφθηκαν αυτόματα.",
+        "counts": "{results} · {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# αποτέλεσμα υπό έλεγχο} other {# αποτελέσματα υπό έλεγχο}}",
+        "resultRecoveredCount": "{count, plural, one {# ανακτημένο αποτέλεσμα} other {# ανακτημένα αποτελέσματα}}",
+        "resultPartialCount": "{count, plural, one {# μερικό αποτέλεσμα} other {# μερικά αποτελέσματα}}",
+        "resultProviderErrorCount": "{count, plural, one {# σφάλμα παρόχου} other {# σφάλματα παρόχου}}",
+        "resultMissingCount": "{count, plural, one {# αποτέλεσμα που λείπει} other {# αποτελέσματα που λείπουν}}",
+        "costMeasuredCount": "{count, plural, one {μετρημένο κόστος για # έλεγχο} other {μετρημένο κόστος για # ελέγχους}}",
+        "costUnknownCount": "{count, plural, one {άγνωστο κόστος για # έλεγχο} other {άγνωστο κόστος για # ελέγχους}}",
+        "costUnderReviewCount": "{count, plural, one {κόστος υπό έλεγχο για # έλεγχο} other {κόστος υπό έλεγχο για # ελέγχους}}",
+        "costConflictCount": "{count, plural, one {σύγκρουση κόστους για # έλεγχο} other {συγκρούσεις κόστους για # ελέγχους}}"
+      },
+      "summary": {
+        "manualTitle": "Σύνοψη χειροκίνητου ελέγχου",
+        "scheduledTitle": "Προγραμματισμένοι έλεγχοι: {window} UTC",
+        "down": "{count, plural, one {# πτώση} other {# πτώσεις}}",
+        "up": "{count, plural, one {# άνοδος} other {# άνοδοι}}",
+        "failed": "{count, plural, one {# αποτυχία} other {# αποτυχίες}}",
+        "under_review": "{count, plural, one {# υπό έλεγχο} other {# υπό έλεγχο}}",
+        "unchanged": "{count, plural, one {# χωρίς μεταβολή} other {# χωρίς μεταβολή}}",
+        "new": "{count, plural, one {# νέα} other {# νέες}}",
+        "linkedIncidents": "{count, plural, one {# συνδεδεμένο συμβάν} other {# συνδεδεμένα συμβάντα}}",
+        "clientScheduledTitle": "Προγραμματισμένοι έλεγχοι: {window} ({timeZone})",
+        "viewRuns": "Προβολή εκτελέσεων",
+        "viewIncident": "Προβολή συμβάντος"
+      },
+      "openIncidents": "Ανοιχτά συμβάντα",
+      "allNotifications": "Όλες οι ειδοποιήσεις",
+      "filterError": "Τα ανοιχτά συμβάντα δεν φορτώθηκαν.",
+      "allTab": "Όλα",
+      "incidentsTab": "Συμβάντα",
+      "accountBlock": {
+        "title": "Η σύνδεση {provider} είναι σε παύση",
+        "body": "Έλεγξε τον λογαριασμό του παρόχου στους «Παρόχους». Ο προγραμματισμός σου έχει αποθηκευτεί.",
+        "resolvedTitle": "Ο λογαριασμός {provider} επαληθεύτηκε",
+        "resolvedBody": "Οι μελλοντικοί έλεγχοι μπορούν να χρησιμοποιήσουν αυτή τη σύνδεση, με την επιφύλαξη τυχόν εκκρεμούς δέσμευσης εκκαθάρισης. Οι έλεγχοι που χάθηκαν δεν επαναλαμβάνονται αυτόματα.",
+        "billing": "Έλεγξε την πληρωμή ή τη διαθέσιμη χωρητικότητα του λογαριασμού παρόχου στους «Παρόχους».",
+        "credentials": "Ζήτησε από έναν ιδιοκτήτη του έργου να ενημερώσει τα διαπιστευτήρια του παρόχου στους «Παρόχους».",
+        "restricted": "Έλεγξε τα δικαιώματα του λογαριασμού παρόχου στους Παρόχους."
+      }
+    },
+    "operations": {
+      "actionError": "Δεν ήταν δυνατή η ενημέρωση αυτής της ενέργειας. Ανανέωσε και δοκίμασε ξανά.",
+      "activity": "Δραστηριότητα",
+      "closeActivity": "Κλείσιμο δραστηριότητας",
+      "gsc": {
+        "states": {
+          "completed": "Ολοκληρώθηκε",
+          "delayed": "Με καθυστέρηση",
+          "failed": "Απέτυχε",
+          "importing": "Γίνεται εισαγωγή",
+          "paused": "Σε παύση",
+          "queued": "Στην ουρά",
+          "reconnectRequired": "Απαιτείται επανασύνδεση",
+          "statusUnavailable": "Μη διαθέσιμη κατάσταση",
+          "waitingForData": "Αναμονή για δεδομένα",
+          "waitingForGoogle": "Αναμονή για την Google"
+        },
+        "title": "Εισαγωγή Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Κόστος παρόχου που αναφέρθηκε αυτόν τον μήνα (UTC): {spent}. Μηνιαίο όριο προϋπολογισμού του έργου: {cap}. Έλεγξε τη χρήση για τα τρέχοντα όρια και για τυχόν εκκρεμή εκκαθάριση.",
+          "budgetWithoutAmounts": "Η χρήση χρειάζεται έλεγχο. Δες τον προϋπολογισμό και την εκκρεμή εκκαθάριση πριν δοκιμάσεις ξανά.",
+          "keywordArchived": "Αυτή η λέξη-κλειδί αρχειοθετήθηκε πριν ξεκινήσει ο έλεγχος, οπότε εκείνος σταμάτησε πριν υπάρξει χρέωση.",
+          "marketInactive": "Η αγορά αυτής της λέξης-κλειδιού είναι σε παύση, οπότε ο έλεγχος σταμάτησε πριν υπάρξει χρέωση.",
+          "noProvider": "Έλεγξε την επιλεγμένη πηγή δεδομένων στους «Παρόχους» για να ξεκινήσει αυτή η εκτέλεση.",
+          "providerUnavailable": "Ο πάροχος δεν είναι προσβάσιμος αυτή τη στιγμή. Η εκτέλεση ξεκινά μόνη της μόλις συνδεθεί ξανά.",
+          "waiting": "Αυτή η εκτέλεση περιμένει να ξεκινήσει. Συνεχίζει αυτόματα μόλις μπορέσει.",
+          "workerCloud": "Ο worker στο παρασκήνιο δεν είναι προσβάσιμος αυτή τη στιγμή. Η εκτέλεση ξεκινά μόνη της μόλις συνδεθεί ξανά.",
+          "workerSelfHost": "Ο worker στο παρασκήνιο δεν τρέχει. Επανεκκίνησέ τον και η εκτέλεση ξεκινά μόνη της."
+        },
+        "keywordCount": "{count, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+        "scope": "{keywords} · {selection}",
+        "selectionKinds": {
+          "all": "όλες τις παρακολουθούμενες λέξεις-κλειδιά",
+          "filter": "φίλτρο",
+          "legacy_schedule": "προγραμματισμό",
+          "rerun": "επιλογή επανεκτέλεσης",
+          "retry_failed": "αποτυχημένους στόχους",
+          "scheduled_due": "μέλη προγραμματισμού προς έλεγχο",
+          "selected": "επιλεγμένες λέξεις-κλειδιά",
+          "single": "μία λέξη-κλειδί"
+        },
+        "targetUnit": "{count, plural, one {στόχος} other {στόχοι}}",
+        "titles": {
+          "api": "Εκτέλεση API",
+          "manual": "Χειροκίνητη εκτέλεση",
+          "retry": "Εκτέλεση επανάληψης",
+          "scheduled": "Προγραμματισμένη εκτέλεση"
+        }
+      },
+      "emptyDescription": "Δεν υπάρχει έλεγχος θέσεων ή εισαγωγή σε εξέλιξη. Οι ολοκληρωμένοι έλεγχοι θέσεων μένουν στις «Εκτελέσεις» και οι εισαγωγές στο «Search Console».",
+      "emptyTitle": "Τίποτα σε εξέλιξη",
+      "pillAria": "{count, plural, =0 {Καμία ενέργεια} one {# ενέργεια {state}, άνοιγμα δραστηριότητας} other {# ενέργειες {state}, άνοιγμα δραστηριότητας}}",
+      "pillTitle": "{count, plural, =0 {Καμία ενέργεια} one {# ενέργεια {state}} other {# ενέργειες {state}}}",
+      "runs": "Εκτελέσεις",
+      "stale": "Οι ζωντανές ενημερώσεις δεν είναι διαθέσιμες. Εμφανίζονται οι τελευταίες γνωστές λειτουργίες.",
+      "states": {
+        "blocked": "σε φραγή",
+        "failed": "με αποτυχία",
+        "running": "σε εξέλιξη",
+        "waiting": "σε αναμονή"
+      },
+      "viewAll": "Προβολή όλων των εκτελέσεων",
+      "recent": {
+        "title": "Πρόσφατες εκτελέσεις",
+        "pill": "πρόσφατες",
+        "dismiss": "Απόρριψη",
+        "counts": "{completed, plural, one {# ολοκληρώθηκε} other {# ολοκληρώθηκαν}} · {up, plural, one {# άνοδος} other {# άνοδοι}} · {down, plural, one {# πτώση} other {# πτώσεις}} · {failed, plural, one {# απέτυχε} other {# απέτυχαν}}",
+        "underReview": "{count, number} υπό έλεγχο",
+        "incident": "Προβολή συμβάντος",
+        "outcomes": {
+          "succeeded": "Ολοκληρώθηκε",
+          "partial": "Ολοκληρώθηκε μερικώς",
+          "failed": "Απέτυχε",
+          "deferred": "Αναβλήθηκε",
+          "unconfirmed": "Δεν επιβεβαιώθηκε"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Δοκιμή",
+      "trialDaysShort": "{days, plural, one {Δοκιμή · # ημέρα} other {Δοκιμή · # ημέρες}}",
+      "trialDays": "{days, plural, one {Δοκιμή · απομένει # ημέρα} other {Δοκιμή · απομένουν # ημέρες}}",
+      "free": "Free",
+      "freeTitle": "Πλάνο Free. Η ρύθμισή σου έχει αποθηκευτεί και δεν εκτελούνται έλεγχοι. Ενεργοποίησε ένα πλάνο επί πληρωμή για να ξεκινήσουν οι έλεγχοι."
+    },
+    "userMenu": {
+      "accountMenu": "Μενού λογαριασμού",
+      "accountSettings": "Ρυθμίσεις λογαριασμού",
+      "discord": "Discord",
+      "docs": "Τεκμηρίωση και self-hosting",
+      "feedback": "Αποστολή σχολίων",
+      "homepage": "Αρχική σελίδα",
+      "github": "GitHub",
+      "roleInProject": "{role} στο έργο {project}",
+      "roles": {
+        "admin": "Διαχειριστής",
+        "auditor": "Ελεγκτής",
+        "member": "Μέλος",
+        "owner": "Ιδιοκτήτης",
+        "viewer": "Θεατής"
+      },
+      "signOut": "Αποσύνδεση",
+      "signOutError": "Η αποσύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
+      "fallbackName": "Ο λογαριασμός σου",
+      "opensInNewTab": "{label} (ανοίγει σε νέα καρτέλα)",
+      "activity": "Δραστηριότητα και σήματα"
+    },
+    "market": {
+      "add": "Προσθήκη αγοράς",
+      "all": "Όλες οι ενεργές αγορές",
+      "count": "{count, plural, =0 {κενό} one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+      "dialog": "Αλλαγή αγοράς",
+      "empty": "Πρόσθεσε την πρώτη σου αγορά για να διαλέξεις πού και σε ποια γλώσσα παρακολουθείς λέξεις-κλειδιά.",
+      "find": "Εύρεση αγοράς",
+      "findPlaceholder": "Εύρεση αγοράς...",
+      "list": "Αγορές",
+      "noMatches": "Καμία αγορά δεν ταιριάζει.",
+      "noMarkets": "Καμία αγορά",
+      "paused": "Σε παύση"
+    },
+    "header": {
+      "toolbar": "Στοιχεία ελέγχου κεφαλίδας",
+      "changeContext": "Αλλαγή πλαισίου",
+      "copyRunId": "Αντιγραφή αναγνωριστικού εκτέλεσης",
+      "gettingStartedProgress": "Πρώτα βήματα, ολοκλήρωση {settled} από {total, plural, one {# βήμα} other {# βήματα}}",
+      "noMarkets": "Καμία αγορά",
+      "subtitles": {
+        "account": "Διαχειρίσου τον χρήστη σου στο bisibility, χωριστά από τις ρυθμίσεις του έργου.",
+        "alerts": "Λάβε ειδοποίηση όταν αλλάζουν οι θέσεις.",
+        "audit": "Δες τις αλλαγές του έργου και τα συμβάντα ασφαλείας.",
+        "backlinks": "Δες ποιοι παραπέμπουν σε έναν ιστότοπο, τι άλλαξε και το κόστος πριν από κάθε εκτέλεση.",
+        "competitors": "Σύγκρινε τους ανταγωνιστές στις λέξεις-κλειδιά που παρακολουθείς.",
+        "docs": "Εγκατάσταση, ρύθμιση και self-hosting του bisibility.",
+        "domainOverview": "Ανάλυσε την εκτιμώμενη οργανική ορατότητα για οποιοδήποτε domain.",
+        "gettingStartedComplete": "Έτοιμο. Ό,τι ακολουθεί είναι προαιρετικό.",
+        "gettingStartedIncomplete": "Τέσσερα βήματα μέχρι τις πρώτες σου θέσεις.",
+        "integrations": "Σύνδεσε παρόχους δεδομένων και πηγές αναλυτικών.",
+        "install": "Ο AI agent, ο editor ή τα scripts σου μπορούν να χρησιμοποιούν τα ίδια δεδομένα που βλέπεις εδώ.",
+        "importFromAnotherInstance": "Μετέφερε δεδομένα σε αυτό το έργο με token μεταφοράς μίας χρήσης.",
+        "instanceAdministration": "Ανάπτυξη, κατανάλωση και διαχείριση λογαριασμών.",
+        "instanceAdministrationAudit": "Δραστηριότητα και αποτελέσματα του διαχειριστή εγκατάστασης.",
+        "instanceAdministrationOverview": "Υγεία του worker και διαγνωστικά του χειριστή.",
+        "keywordResearch": "Βρες φράσεις που αξίζει να παρακολουθείς, με το κόστος ορατό πριν από κάθε αναζήτηση.",
+        "markets": "Διαχειρίσου τοποθεσίες, προεπιλογές λέξεων-κλειδιών και τον κύκλο ζωής της αγοράς.",
+        "preferences": "Θέμα και προσωπικές προεπιλογές.",
+        "runs": "Έλεγχοι θέσεων, Prompt Tracker και εισαγωγές Search Console για αυτό το έργο.",
+        "pages": "Τα γνωστά URL του έργου, μία γραμμή το καθένα.",
+        "searchConsole": "Τι ανέφερε η Google, τι απέκρυψε και τι κρατάς εσύ.",
+        "security": "Κωδικός, συνεδρίες και προστασία του λογαριασμού.",
+        "timeline": "Οι σημειώσεις σου μαζί με ενημερώσεις της Google, deploys, αλλαγές περιεχομένου και sitemap.",
+        "annotations": "Οι σημειώσεις σου μαζί με ενημερώσεις της Google, deploys, αλλαγές περιεχομένου και sitemap.",
+        "aiVisibility": "Αναφορές επωνυμίας και παραπομπές από διαθέσιμες παρατηρήσεις παρόχων.",
+        "promptResearch": "Βρες ερωτήσεις από σύνολα δεδομένων που θέτουν οι χρήστες στην AI για την αγορά σου και τους ιστότοπους στους οποίους παραπέμπουν οι απαντήσεις.",
+        "promptExplorer": "Μία ερώτηση, πολλά μοντέλα. Σύγκρινε ποιους κατονομάζουν και σε ποιες σελίδες παραπέμπουν.",
+        "siteAudit": "Ανίχνευσε τον ιστότοπο του έργου και εξέτασε τα προβλήματα ανά URL.",
+        "projectContext": "Επιχείρηση, κοινό, προϊόντα και στόχοι για τους agents σου.",
+        "agentReports": "Αποθηκευμένες αναλύσεις κοινές για τα μέλη αυτού του έργου.",
+        "aiTracking": "Παρακολούθησε σε βάθος χρόνου τις απαντήσεις AI, τις αναφορές brand και τις πηγές που εμφανίζονται στις παραπομπές."
+      },
+      "titles": {
+        "account": "Ρυθμίσεις λογαριασμού",
+        "alerts": "Προειδοποιήσεις",
+        "audit": "Αρχείο καταγραφής",
+        "backlinks": "Backlinks",
+        "competitors": "Ανταγωνιστές",
+        "dashboard": "Πίνακας ελέγχου",
+        "docs": "Τεκμηρίωση",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Πρώτα βήματα",
+        "integrations": "Πάροχοι",
+        "install": "Εγκατάσταση",
+        "importFromAnotherInstance": "Εισαγωγή από άλλη εγκατάσταση",
+        "instanceAdministration": "Διαχείριση εγκατάστασης",
+        "keywordDetails": "Λεπτομέρειες λέξης-κλειδιού",
+        "keywordResearch": "Έρευνα λέξεων-κλειδιών",
+        "markets": "Αγορές",
+        "overview": "Επισκόπηση",
+        "preferences": "Προτιμήσεις",
+        "rankTracker": "Rank Tracker",
+        "run": "Εκτέλεση",
+        "runs": "Εκτελέσεις",
+        "schedules": "Προγραμματισμοί",
+        "usage": "Χρήση",
+        "pages": "Σελίδες",
+        "searchConsole": "Search Console",
+        "security": "Ασφάλεια",
+        "settings": "Ρυθμίσεις",
+        "timeline": "Επισημάνσεις",
+        "annotations": "Επισημάνσεις",
+        "aiVisibility": "Ορατότητα επωνυμίας",
+        "promptResearch": "Έρευνα prompts",
+        "promptExplorer": "Model Playground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Πλαίσιο έργου",
+        "agentReports": "Αναφορές",
+        "aiTracking": "Παρακολούθηση prompts",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP Playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Διαχείριση εγκατάστασης",
+        "manualMode": "Διαχείριση εγκατάστασης · Χειροκίνητη λειτουργία",
+        "schemaDrift": "Διαχείριση εγκατάστασης · Απόκλιση σχήματος",
+        "workerDifferentQueues": "Διαχείριση εγκατάστασης · Worker σε άλλες ουρές",
+        "workerDown": "Διαχείριση εγκατάστασης · Worker εκτός",
+        "workerStatusUnknown": "Διαχείριση εγκατάστασης · Άγνωστη κατάσταση worker"
+      },
+      "privacyChoices": "Επιλογές απορρήτου"
+    },
+    "workspace": {
+      "create": "Δημιουργία έργου",
+      "createDescription": "Συνεργάσου με άλλους σε ένα νέο έργο",
+      "empty": "Τα έργα που δημιουργείς ή στα οποία συμμετέχεις εμφανίζονται εδώ για γρήγορη αλλαγή πλαισίου.",
+      "find": "Εύρεση έργου",
+      "findPlaceholder": "Εύρεση έργου...",
+      "newProject": "Νέο έργο",
+      "noData": "{count, number} στην ουρά - χωρίς δεδομένα",
+      "project": "Έργο",
+      "projects": "Έργα",
+      "sample": "Δείγμα",
+      "switch": "Αλλαγή έργου",
+      "keywordCount": "{count, plural, =0 {# λέξεις-κλειδιά} one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}",
+      "defaultProject": {
+        "error": "Το προεπιλεγμένο έργο σου δεν ενημερώθηκε. Δοκίμασε ξανά.",
+        "isDefault": "Προεπιλεγμένο έργο",
+        "isDefaultDescription": "Επίλεξέ το για να μην ανοίγει αυτό το έργο πρώτο.",
+        "label": "Προεπιλεγμένο έργο: {name}",
+        "makeDefault": "Ορισμός ως προεπιλεγμένο έργο",
+        "makeDefaultDescription": "Ανοίγει πρώτο όταν συνδέεσαι."
+      },
+      "limitReached": "{limit, plural, one {Συμπληρώθηκε το όριο του # έργου} other {Συμπληρώθηκε το όριο των # έργων}}",
+      "limitHelp": "Ο λογαριασμός σου μπορεί να έχει στην ιδιοκτησία του έως {limit, plural, one {# έργο} other {# έργα}}. Πάτησε για να επικοινωνήσεις με την υποστήριξη και να αυξηθεί το όριο ή διάγραψε ένα έργο που δεν χρειάζεσαι πια.",
+      "limitSupportMessage": "Γεια, θα ήθελα να αυξήσω το όριο έργων μου. Ο λογαριασμός μου μπορεί να έχει στην ιδιοκτησία του έως {limit, plural, one {# έργο} other {# έργα}}.",
+      "allProjects": "Όλα τα έργα"
+    },
+    "writeMode": {
+      "migrationSettings": "Ρυθμίσεις μετεγκατάστασης",
+      "reasons": {
+        "migrated": "Το έργο μετεγκαταστάθηκε και απενεργοποιήθηκε",
+        "migrationHold": "Μόνο για ανάγνωση κατά τη δέσμευση μετεγκατάστασης"
+      },
+      "migrated": {
+        "detail": "Αυτό το έργο μεταφέρθηκε σε άλλη εγκατάσταση του bisibility. Δεν γίνονται εγγραφές ούτε έλεγχοι θέσεων μέχρι να το ενεργοποιήσεις ξανά στις ρυθμίσεις.",
+        "title": "Το έργο μετεγκαταστάθηκε - απενεργοποιημένο σε αυτή την εγκατάσταση."
+      },
+      "migrationHold": {
+        "detail": "Οι αναγνώσεις λειτουργούν ακόμη. Οι εγγραφές, οι εισαγωγές, οι αλλαγές παρόχων και οι εκκινήσεις ελέγχων θέσεων είναι σε παύση. Ακύρωσε τη μετεγκατάσταση στις ρυθμίσεις για να συνεχιστούν οι εγγραφές. Η ενότητα «Προχωρημένα» δείχνει πότε η αναστολή μπορεί να αρθεί αυτόματα. Ο ωριαίος worker την αίρει λίγο αργότερα.",
+        "title": "Το έργο είναι μόνο για ανάγνωση - μετεγκατάσταση σε εξέλιξη."
+      }
+    },
+    "demo": {
+      "createAccount": "Δημιουργία του λογαριασμού σου",
+      "editableOwner": {
+        "message": "Οι αλλαγές που κάνεις εδώ φαίνονται στους επισκέπτες της επίδειξης.",
+        "title": "Χώρος εργασίας επίδειξης."
+      },
+      "editableViewer": {
+        "message": "Περιηγήσου σε αποθηκευμένα δεδομένα μόνο για ανάγνωση. Οι αλλαγές και οι νέοι έλεγχοι είναι απενεργοποιημένοι."
+      },
+      "legacy": {
+        "message": "Εξερεύνησε τις αποθηκευμένες θέσεις. Οι αλλαγές και οι νέοι έλεγχοι είναι απενεργοποιημένοι."
+      },
+      "readOnlyTitle": "Επίδειξη μόνο για ανάγνωση.",
+      "snapshot": "Στιγμιότυπο: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Ακύρωση",
+      "duration": "Συνήθως κάτω από ένα λεπτό",
+      "errors": {
+        "keywordLimit": "Αυτό το πακέτο μπορεί να περιλαμβάνει έως {limit, plural, one {# λέξη-κλειδί} other {# λέξεις-κλειδιά}}.",
+        "rankCheckLimit": "Αυτό το πακέτο μπορεί να περιλαμβάνει έως {limit, plural, one {# έλεγχο θέσεων} other {# ελέγχους θέσεων}} ανά λέξη-κλειδί.",
+        "unsupportedHistory": "Αυτό το πακέτο περιέχει ιστορικό που δεν μπορεί να εξαχθεί."
+      },
+      "exportError": "Απέτυχε η εξαγωγή του πακέτου εισαγωγής εγκατάστασης.",
+      "exporting": "Γίνεται εξαγωγή...",
+      "exportPackage": "Εξαγωγή πακέτου",
+      "included": "Περιλαμβάνεται",
+      "lastExport": {
+        "days": "Τελευταία εξαγωγή πριν από {count, number} ημ.",
+        "hours": "Τελευταία εξαγωγή πριν από {count, number} ώ.",
+        "justNow": "Τελευταία εξαγωγή μόλις τώρα",
+        "minutes": "Τελευταία εξαγωγή πριν από {count, number} λεπ.",
+        "never": "Δεν έγινε ποτέ εξαγωγή",
+        "yesterday": "Τελευταία εξαγωγή χθες"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Όρια, στόχοι και κανάλια παράδοσης",
+          "label": "Κανόνες προειδοποιήσεων"
+        },
+        "competitors": {
+          "description": "Παρακολουθούμενα domain και οι ετικέτες τους",
+          "label": "Ανταγωνιστές"
+        },
+        "keywords": {
+          "description": "Ονόματα, ετικέτες και URL στόχοι",
+          "label": "Λέξεις-κλειδιά και ετικέτες"
+        },
+        "notification_preferences": {
+          "description": "Επιλογές ειδοποιήσεων του έργου",
+          "label": "Προτιμήσεις ειδοποιήσεων"
+        },
+        "projects": {
+          "description": "Όνομα, domain και μεταδεδομένα εισαγωγής",
+          "label": "Στοιχεία έργου"
+        },
+        "rank_checks": {
+          "description": "Κάθε διατηρημένη θέση και URL κατάταξης",
+          "label": "Ιστορικό θέσεων"
+        },
+        "saved_views": {
+          "description": "Ονόματα και ρυθμίσεις φίλτρων του έργου",
+          "label": "Αποθηκευμένες προβολές"
+        }
+      },
+      "subtitle": "Ένα πλήρες αντίγραφο του {projectName} που μπορείς να επαναφέρεις σε self-hosting",
+      "success": "Το πακέτο εξήχθη και λήφθηκε.",
+      "title": "Εξαγωγή δεδομένων έργου"
+    },
+    "announcements": {
+      "learnMore": "Περισσότερες πληροφορίες"
+    },
+    "realtime": {
+      "live": "Ζωντανά",
+      "reconnecting": "Επανασύνδεση",
+      "connecting": "Σύνδεση"
+    },
+    "activation": {
+      "action": "Ενεργοποίηση πλάνου"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Παγωμένο"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Ενέργειες έργου",
+        "runCheck": "Εκτέλεση ελέγχου…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Αυτό το έργο είναι παγωμένο. <verify>Επιβεβαιώστε την ιδιοκτησία του ιστοτόπου σας</verify> για να το ενεργοποιήσετε.",
+      "quickCheck": {
+        "title": "Εκτέλεση ελέγχου",
+        "description": "Επιλέξτε τι θέλετε να ελέγξετε για αυτό το έργο.",
+        "rankCheckTitle": "Έλεγχος θέσεων",
+        "rankCheckDescription": "{count, plural, one {Ελέγξτε # παρακολουθούμενη λέξη-κλειδί και δείτε το κόστος πριν την έναρξη.} other {Ελέγξτε όλες τις # παρακολουθούμενες λέξεις-κλειδιά και δείτε το κόστος πριν την έναρξη.}}",
+        "rankCheckEmpty": "Δεν υπάρχουν ακόμη παρακολουθούμενες λέξεις-κλειδιά. Ανοίξτε το Rank Tracker για προσθήκη.",
+        "siteAuditTitle": "Έλεγχος ιστοτόπου",
+        "siteAuditDescription": "Ανιχνεύστε σελίδες για τεχνική υγεία και προβλήματα SEO.",
+        "domainOverviewTitle": "Επισκόπηση τομέα",
+        "domainOverviewDescription": "Δείτε οργανική επισκεψιμότητα, λέξεις-κλειδιά και ιστορικό τομέα.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Ελέγξτε Domain Rating, τομείς αναφοράς και προφίλ συνδέσμων.",
+        "allKeywordsTitle": "Έλεγχος όλων των λέξεων-κλειδιών ({count})",
+        "sampleProjectNotice": "Τα δείγματα έργων δεν εκτελούν πραγματικούς ελέγχους. Επιλέξτε ή δημιουργήστε το δικό σας έργο για ζωντανούς ελέγχους.",
+        "paymentUnavailableError": "Η τιμολόγηση για τη σύνδεση παρόχου αυτού του έργου δεν είναι διαθέσιμη αυτήν τη στιγμή. Ελέγξτε τους Παρόχους ή δοκιμάστε ξανά.",
+        "activationRequiredError": "Επαληθεύστε το domain σας ή ενεργοποιήστε το πλάνο σας πριν εκτελέσετε ζωντανούς ελέγχους.",
+        "subscriptionRequiredError": "Απαιτείται επί πληρωμή πλάνο για την εκτέλεση αυτού του ελέγχου.",
+        "contextLoadError": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων εκκίνησης. Δοκιμάστε ξανά."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

@@ -8,11 +8,16 @@ import { FileCsvIcon as FileCsv } from "@phosphor-icons/react/dist/csr/FileCsv";
 import { FileXlsIcon as FileXls } from "@phosphor-icons/react/dist/csr/FileXls";
 import { UploadSimpleIcon as UploadSimple } from "@phosphor-icons/react/dist/csr/UploadSimple";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 const importAccept = [
   ".csv",
+  ".tsv",
+  ".txt",
   ".xlsx",
   "text/csv",
+  "text/tab-separated-values",
+  "text/plain",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ].join(",");
 
@@ -30,14 +35,16 @@ type KeywordImportDropzoneProps = {
 };
 
 function fileKind(file: File) {
-  if (/\.csv$/i.test(file.name) || file.type === "text/csv") return "csv";
+  if (
+    /\.(csv|tsv|txt)$/i.test(file.name) ||
+    file.type === "text/csv" ||
+    file.type === "text/tab-separated-values" ||
+    file.type === "text/plain"
+  )
+    return "csv";
   if (/\.xls$/i.test(file.name)) return "legacy-workbook";
   if (/\.xlsx$/i.test(file.name) || workbookTypes.has(file.type)) return "workbook";
   return null;
-}
-
-function handleDragOver(event: React.DragEvent<HTMLLabelElement>) {
-  event.preventDefault();
 }
 
 export function KeywordImportDropzone({
@@ -49,6 +56,7 @@ export function KeywordImportDropzone({
   selectedFileName,
 }: Readonly<KeywordImportDropzoneProps>) {
   const t = useTranslations("projectRankTracker.keywordImport.csvWizard.dropzone");
+  const [isDragging, setIsDragging] = useState(false);
   async function handleFile(file: File) {
     const kind = fileKind(file);
     if (kind === "csv") {
@@ -70,8 +78,24 @@ export function KeywordImportDropzone({
     onUnsupportedFile();
   }
 
+  function handleDragEnter(event: React.DragEvent<HTMLLabelElement>) {
+    event.preventDefault();
+    setIsDragging(true);
+  }
+
+  function handleDragOver(event: React.DragEvent<HTMLLabelElement>) {
+    event.preventDefault();
+    if (!isDragging) setIsDragging(true);
+  }
+
+  function handleDragLeave(event: React.DragEvent<HTMLLabelElement>) {
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    setIsDragging(false);
+  }
+
   async function handleDrop(event: React.DragEvent<HTMLLabelElement>) {
     event.preventDefault();
+    setIsDragging(false);
     const file = event.dataTransfer.files[0];
     if (file) await handleFile(file);
   }
@@ -90,7 +114,14 @@ export function KeywordImportDropzone({
 
   return (
     <label
-      className="flex cursor-pointer flex-col items-center gap-2 rounded-card border border-dashed border-border-control bg-transparent px-4 py-8 text-center hover:border-accent focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid"
+      className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border border-dashed px-4 py-8 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid ${
+        isDragging
+          ? "border-accent bg-accent-soft/40"
+          : "border-border-control bg-transparent hover:border-accent"
+      }`}
+      data-dragging={isDragging || undefined}
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={(event) => void handleDrop(event)}
     >

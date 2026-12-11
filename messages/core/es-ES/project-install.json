@@ -22,14 +22,14 @@
       "chatgpt": {
         "label": "ChatGPT",
         "hint": "aplicación",
-        "note": "Abre Plugins en ChatGPT, selecciona + y Add custom MCP server. Introduce la URL MCP y elige OAuth.",
+        "note": "Abre Plugins en ChatGPT, selecciona + y Add custom MCP server. Introduce la URL de MCP y elige OAuth.",
         "caveat": "El acceso depende de las políticas del espacio de trabajo. Esta conexión de bisibility solicita acceso de solo lectura."
       },
       "grok-bot": {
         "label": "Grok Bot",
         "hint": "asistente",
-        "note": "Pega esto en un chat de Grok Bot, confirma que añades el servidor MCP personalizado y después inicia sesión desde la tarjeta de conexión. La pantalla de consentimiento de bisibility puede nombrar al cliente Cursor y decir que se registró automáticamente; eso es lo esperado para Grok Bot.",
-        "caveat": "Las operaciones de pago, como las comprobaciones de posición y el análisis de backlinks, son herramientas de escritura y se cargan a la fuente de pago de tu proyecto. Pide al bot que confirme el coste antes de ejecutarlas."
+        "note": "Pega esto en un chat de Grok Bot, confirma que quieres añadir el servidor MCP personalizado y después inicia sesión desde la tarjeta de conexión. La pantalla de consentimiento de bisibility puede mostrar Cursor como cliente e indicar que se registró automáticamente; es el comportamiento esperado con Grok Bot.",
+        "caveat": "Las operaciones con coste, como las comprobaciones de posiciones y el análisis de backlinks, son herramientas de escritura y se cargan al método de pago de tu proyecto. Pide al bot que confirme el coste antes de ejecutarlas."
       },
       "claude-desktop": {
         "label": "Claude (web y escritorio)",
@@ -48,28 +48,28 @@
       "description": "¿Usas una herramienta que no está en la lista? Pega esta dirección en ella e inicia sesión con tu cuenta de bisibility.",
       "copy": "Copiar la URL de MCP",
       "selfHosted": "¿autoalojas bisibility? usa tu propia dirección: '<your-instance>'/api/mcp",
-      "toolScope": "{readOnly} de {total} herramientas están marcadas como de solo lectura. Los clientes y los permisos aprobados pueden limitar su disponibilidad. Las operaciones de pago, como las comprobaciones de posición y el análisis de backlinks, son herramientas de escritura. Los informes guardados y las estimaciones de costes son de solo lectura."
+      "toolScope": "{readOnly} de {total} herramientas están marcadas como de solo lectura. Los clientes y los permisos aprobados pueden limitar su disponibilidad. Las operaciones con coste, como las comprobaciones de posiciones y el análisis de backlinks, son herramientas de escritura. Los informes guardados y las estimaciones de costes son de solo lectura."
     },
     "apiKey": {
       "heading": "Clave de API",
-      "scope": "ámbito: {scope}",
+      "scope": "alcance: {scope}",
       "scopeRead": "Solo lectura",
       "scopeWrite": "Lectura y escritura",
       "scopeAdmin": "Acceso completo",
       "description": "Úsala cuando algo tenga que ejecutarse sin ti, como un script nocturno.{created, select, none {} other { {created}.}}",
       "created": "Creada el {date}",
       "manage": "Gestionar en Ajustes, Desarrolladores",
-      "none": "Todavía no hay ninguna clave de API. Los administradores del proyecto pueden crear una en Ajustes → Desarrolladores.",
+      "none": "Todavía no hay ninguna clave de API. Los administradores del proyecto pueden crear una en «Ajustes → Desarrolladores».",
       "copyCurl": "Copiar el ejemplo de curl"
     },
     "skills": {
-      "heading": "Habilidades",
+      "heading": "Skills",
       "planned": "previsto",
-      "description": "Instala todas las habilidades de Bisibility para Claude Code, Codex, Cursor y otros clientes de Agent Skills.",
-      "footer": "Copia el comando de una habilidad o descarga el archivo cuando aparezca.",
+      "description": "Instala todos los skills de Bisibility para Claude Code, Codex, Cursor y otros clientes de Agent Skills.",
+      "footer": "Copia el comando de un skill o descarga el paquete cuando aparezca.",
       "copyCommand": "Copiar el comando de instalación",
       "copySkill": "Copiar el comando de instalación de {skill}",
-      "archiveDownload": "Descargar archivo",
+      "archiveDownload": "Descargar paquete",
       "keyword-import": "Importar y eliminar duplicados",
       "provider-setup": "Conectar y verificar claves",
       "weekly-report": "Resumen de cambios",
@@ -77,23 +77,23 @@
       "seo-audit": "Priorizar mejoras de SEO",
       "availableCount": "{count, plural, one {# disponible} other {# disponibles}}",
       "domain-onboarding": "Configurar el primer dominio",
-      "bisibility": "Elegir la habilidad adecuada",
+      "bisibility": "Elegir el skill adecuado",
       "ai-visibility-audit": "Revisar visibilidad de marca",
       "keyword-opportunity-research": "Descubrir oportunidades de palabras clave",
       "rank-tracking-report": "Revisar cambios de posiciones",
       "alert-triage": "Investigar alertas de posiciones",
-      "backlink-profile-analysis": "Evaluar calidad de enlaces",
-      "team-api-governance": "Gestionar acceso a la API",
-      "self-host-health": "Comprobar salud de la instancia",
+      "backlink-profile-analysis": "Evaluar calidad de backlinks",
+      "team-api-governance": "Gestionar el acceso del equipo a la API",
+      "self-host-health": "Comprobar el estado de la instancia",
       "competitor-analysis": "Comparar rendimiento de competidores",
       "competitive-landscape": "Analizar el panorama competitivo",
-      "ai-prompt-research": "Elegir preguntas para seguir",
-      "local-seo": "Leer la visibilidad en mapas",
+      "ai-prompt-research": "Elegir preguntas para monitorizar",
+      "local-seo": "Analizar la visibilidad en mapas locales",
       "project-setup": "Guardar el contexto del proyecto y configurar el seguimiento",
-      "seo-coach": "Elegir la siguiente habilidad SEO",
+      "seo-coach": "Elegir el siguiente skill de SEO",
       "groups": {
         "seo": "SEO",
-        "ai-visibility": "Visibilidad en IA",
+        "ai-visibility": "AI Visibility",
         "setup-admin": "Configuración y gestión"
       }
     },
@@ -103,13 +103,13 @@
       "download": "Descargar PNG",
       "heading": "Icono de la aplicación MCP",
       "imageAlt": "Icono de la aplicación de bisibility",
-      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, number} bytes) · menos de 10 KB"
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# byte} other {# bytes}}) · menos de 10 KB"
     },
     "gettingStarted": {
       "addApp": {
         "copyMcpUrl": "Copiar la URL de MCP para ChatGPT",
-        "description": "Crea el plugin con la URL MCP, elige OAuth e inicia sesión en bisibility. Instala el plugin creado.",
-        "title": "2. Añadir bisibility"
+        "description": "Crea el plugin con la URL de MCP, elige OAuth e inicia sesión en bisibility. Instala el plugin creado.",
+        "title": "2. Añade bisibility"
       },
       "description": "Conecta bisibility con ChatGPT.",
       "developerMode": {
@@ -118,12 +118,12 @@
       },
       "dismiss": "Ocultar «Cómo empezar»",
       "firstChat": {
-        "description": "En un chat nuevo, escribe @ y selecciona bisibility. Prueba: \"{prompt}\"",
+        "description": "En un chat nuevo, escribe @ y selecciona bisibility. Prueba: «{prompt}»",
         "prompt": {
           "withChecks": "¿Qué palabras clave han perdido posiciones esta semana?",
           "withoutChecks": "¿Qué proyectos y palabras clave puedo consultar?"
         },
-        "title": "3. Iniciar una conversación"
+        "title": "3. Inicia una conversación"
       },
       "guideLink": "Guía de configuración de ChatGPT",
       "heading": "Cómo empezar",

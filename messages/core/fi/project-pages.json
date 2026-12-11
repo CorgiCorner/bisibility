@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Lisää tagi valituille",
+      "choose": "Lisää tagi",
+      "check": "Tarkista Core Web Vitals",
+      "clear": "Tyhjennä",
+      "remove": "Poista tagi",
+      "selected": "{count, plural, one {# valittu} other {# valittua}}"
+    },
+    "byTag": {
+      "addToPages": "Lisää sivuille",
+      "cancel": "Peruuta",
+      "columns": {
+        "actions": "Toiminnot",
+        "existing": "Olemassa olevat",
+        "keywords": "Avainsanat",
+        "new": "Uudet",
+        "removed": "Poistetut",
+        "pages": "Sivut",
+        "rule": "Sääntö",
+        "tag": "Tagi",
+        "type": "Tyyppi"
+      },
+      "edit": "Muokkaa sääntöä",
+      "empty": "Sivuilla ei ole vielä tageja.",
+      "hide": "Piilota",
+      "keywordOnly": "{count, plural, one {# muu tagi on vain avainsanoilla: {names}} other {# muuta tagia on vain avainsanoilla: {names}}}",
+      "kind": {
+        "manual": "Käsin",
+        "path_pattern": "Polkumalli",
+        "sitemap": "Sivustokartta",
+        "url_list": "URL-luettelo"
+      },
+      "lead": "Samat tagit koko projektissa: samaa tagia voi käyttää sekä sivuilla että avainsanoilla.",
+      "manage": "Hallitse tageja asetuksissa",
+      "remove": "Poista sivuilta",
+      "removeBody": "Tagi säilyy avainsanoilla. Tagin liitokset sivuihin ja sivusääntö poistetaan.",
+      "removeConfirm": "Poista sivuilta",
+      "removeTitle": "Poista {name} sivuilta",
+      "ruleHand": "lisätty käsin",
+      "ruleUrls": "{count, plural, one {# URL} other {# URL:ää}}",
+      "show": "Näytä",
+      "tableLabel": "Tagit sivuilla"
+    },
+    "columns": {
+      "aiCitations": "AI-viittaukset",
+      "clicks": "Klikkaukset",
+      "conversions": "Konv.",
+      "conversionsConnect": "Yhdistä analytiikka",
+      "conversionsEmpty": "Tällä sivulla ei ole konversioita valitulla jaksolla.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Näyt.",
+      "index": "Indeksi",
+      "keywords": "Avainsanat",
+      "openUrl": "Avaa {path}",
+      "page": "Sivu",
+      "position": "Sij.",
+      "sessions": "Istunnot",
+      "sitemap": "Sivustokartta",
+      "status": "Tila",
+      "tags": "Tagit",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Lisää muistiinpano",
+      "annotationLabel": "Muutoshetki",
+      "annotationOption": "Merkintä · {date} · {title}",
+      "caveat": "Tämä näyttää suunnan, mutta ei ole todiste. Muut tapahtumat, kuten Googlen päivitykset, vaikuttavat molempiin ryhmiin. Katso G-merkit.",
+      "changed": "Muuttuneet",
+      "chartLabel": "Indeksoitu muutos",
+      "chooseAnnotation": "Valitse merkintä",
+      "dayOf": "Päivä {day, number}/28. Prosenttimuutos ({metric}) verrattuna {day, plural, one {muutosta edeltävään päivään} other {# päivän jaksoon ennen muutosta}}.",
+      "differenceLabel": "Ero",
+      "emptyAnnotations": "Ei vielä merkintöjä.",
+      "emptyAnnotationsAction": "Lisää muistiinpano",
+      "emptyOverlap": "Nämä tagit kattavat samat sivut, joten muuttumatonta ryhmää ei ole.",
+      "emptyTags": "Ei vielä sivutageja.",
+      "emptyTagsAction": "Lisää tageja sivuille",
+      "finished": "Valmis",
+      "forecastLabel": "Odotettu tähän mennessä",
+      "forecastUnavailable": "Ennuste ei ole saatavilla tässä versiossa",
+      "groupDetail": "{count, plural, one {# sivu} other {# sivua}}, {metric} aiempaan verrattuna",
+      "madeToday": "Muutos tehtiin tänään. Tuloksia alkaa kertyä huomenna.",
+      "metric": {
+        "clicks": "Klikkaukset",
+        "impressions": "Näyttökerrat",
+        "sessions": "Istunnot"
+      },
+      "metricLabel": "Mittari",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Seurannassa",
+      "notEnough": "Ei tarpeeksi tietoja",
+      "notEnoughClicks": "Ei tarpeeksi tietoja klikkauksista. Kokeile näyttökertoja.",
+      "overlap": "{count, plural, one {# sivu on molemmissa tageissa ja jää pois molemmista ryhmistä.} other {# sivua on molemmissa tageissa ja jää pois molemmista ryhmistä.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} p muuttumattomiin sivuihin verrattuna} negative {{points, number} p muuttumattomiin sivuihin verrattuna} other {0 p muuttumattomiin sivuihin verrattuna}}",
+      "seriesChanged": "Muuttuneet sivut",
+      "seriesUnchanged": "Muuttumattomat sivut",
+      "source": {
+        "analytics": "ensisijainen analytiikka",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tagi: {name} · {pages, plural, one {# sivu} other {# sivua}}",
+      "unchanged": "Muuttumattomat",
+      "unconnected": "Yhdistä {source}, jotta voit käyttää tätä mittaria",
+      "waiting": "Odottaa"
+    },
+    "cwv": {
+      "checked": "Tarkistettu {count, plural, one {# sivu} other {# sivua}}.",
+      "error": {
+        "invalid_key": "PageSpeed Insights -API-avain hylättiin.",
+        "no_sample": "Valitse tähän projektiin kuuluvat sivut.",
+        "not_connected": "Yhdistä PageSpeed Insights ennen tarkistusta.",
+        "quota": "PageSpeed Insights -kiintiö täyttyi. Yritä myöhemmin uudelleen."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Parannettavaa",
+      "none": "-",
+      "pass": "Kunnossa",
+      "poor": "Huono",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Kenttädata oikeilta käyttäjiltä",
+        "lab": "Lab-arvio",
+        "origin": "Origin-tason kenttädata"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Myöhemmin lisätyt sivut liitetään mukaan automaattisesti",
+      "cancel": "Peruuta",
+      "errors": {
+        "exclude_invalid": "Anna poissulkeva malli, joka alkaa merkillä /.",
+        "invalid_url": "Anna tämän sivuston polku tai URL.",
+        "must_start_with_slash": "Mallin on alettava merkillä /.",
+        "required": "Anna kuvio.",
+        "sitemap_required": "Valitse sivustokartta.",
+        "tag_required": "Anna tagin nimi.",
+        "too_long": "Malli on liian pitkä.",
+        "too_many_urls": "Säännössä voi olla enintään 2 000 URL-osoitetta.",
+        "too_many_wildcards": "Mallissa voi olla enintään 16 jokerimerkkiä."
+      },
+      "exclude": "Sulje pois",
+      "excludeAdd": "Lisää",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Poista {pattern}",
+      "handNote": "Mikään sääntö ei täsmää sivuihin. Lisää tämä tagi sivuille käsin.",
+      "keywordHint": "{name} on jo käytössä ({count, plural, one {# avainsana} other {# avainsanaa}})",
+      "pattern": "Malli",
+      "patternHint": "'{slug}' = yksi polun osa. * = mitä tahansa.",
+      "preview": "Osumia: {count, plural, one {# sivu} other {# sivua}}",
+      "previewFailed": "Esikatselua ei voitu ladata.",
+      "previewMore": "ja {count, number} lisää",
+      "rule": "Sääntö",
+      "save": "Tallenna tagi",
+      "saveFailed": "Tagia ei voitu tallentaa.",
+      "sitemap": "Sivustokartta",
+      "sitemapChoose": "Valitse sivustokartta",
+      "sitemapEmpty": "Sivustokartan URL-osoitetta ei vielä tiedetä.",
+      "tag": "Tagi",
+      "tagHint": "Valitse olemassa oleva tagi tai kirjoita uusi.",
+      "tagKeywords": "Lisää tagi myös näihin sivuihin kohdistuville avainsanoille",
+      "titleEdit": "Muokkaa: {name}",
+      "titleNew": "Uusi tagi",
+      "urls": "URL-luettelo",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Sivu ilmestyy tänne, kun jokin lähde havaitsee sen URL-osoitteen. Nämä lähteet voivat tuoda sivuja.",
+      "filtered": "Yksikään sivu ei vastaa näitä suodattimia.",
+      "title": "Ei vielä sivuja"
+    },
+    "existing": {
+      "allTags": "Kaikki tagit",
+      "columns": {
+        "existing": "Olemassa olevat",
+        "existingMetric": "Olemassa olevat, {metric}",
+        "fresh": "Uudet",
+        "freshMetric": "Uudet, {metric}",
+        "share": "Osuus uusista",
+        "tag": "Tagi"
+      },
+      "disabled": "{source} ei ole yhdistetty",
+      "disabledConversions": "Yhdistä analytiikka konversiokaaviota varten",
+      "emptyBody": "Tilannekuva on päivämäärä ja luettelo silloin olemassa olleista URL-osoitteista. Kukin lähde säilyttää omat mittarinsa, joten minkä tahansa mittarin voi jakaa tilannekuvapäivänä olemassa olleisiin ja myöhemmin lisättyihin sivuihin.",
+      "emptyTitle": "Ei vielä sivujen tilannekuvaa",
+      "metric": {
+        "ai_cites": "AI-viittaukset",
+        "clicks": "Klikkaukset",
+        "conversions": "Konversiot",
+        "option": "{metric} · {source}",
+        "sessions": "Istunnot"
+      },
+      "metricLabel": "Mittari",
+      "noSource": "Yhdistä Search Console, analytiikka tai AI Visibility, jotta voit verrata tilannekuvapäivän sivuja myöhemmin lisättyihin sivuihin.",
+      "rolling": "Istunnot käyttävät viimeisintä liikkuvaa 28 päivän jaksoa, eivät päiväkohtaista summaa.",
+      "series": {
+        "existing": "Olemassa olevat sivut",
+        "fresh": "Uudet sivut",
+        "removed": "Poistetut sivut"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Viimeiset 28 päivää",
+        "since": "Tilannekuvasta alkaen"
+      },
+      "spanLabel": "Jakso",
+      "summaryExisting": "Olemassa olevat sivut {total, number} · {pages, number}/{snapshot, plural, one {# sivu} other {# sivua}}",
+      "summaryFresh": "Uudet sivut {total, number} · {pages, plural, one {# sivu} other {# sivua}} lisätty tilannekuvan jälkeen",
+      "summaryRemoved": "Poistetut {total, number} · {pages, plural, one {# sivu} other {# sivua}} poistui sivustokartasta",
+      "tableLabel": "Olemassa olevat ja uudet sivut tageittain",
+      "title": "{metric} yhteensä tilannekuvasta alkaen"
+    },
+    "filters": {
+      "any": "Mikä tahansa",
+      "clear": "Tyhjennä suodattimet",
+      "index": "Indeksi",
+      "label": "Suodattimet",
+      "sitemap": "Sivustokartta",
+      "source": "Lähde",
+      "title": "Suodattimet",
+      "coverage": "Kattavuuden tila",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Ei tarkistettu",
+        "needs_work": "Parannettavaa",
+        "pass": "Kunnossa",
+        "poor": "Huono"
+      },
+      "clearCoverage": "Tyhjennä kattavuuden tila {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indeksissä",
+      "inspection_failed": "Tarkastus epäonnistui",
+      "not_checked": "Ei tarkistettu",
+      "not_indexed": "Ei indeksissä"
+    },
+    "columnNotConnected": "{source} ei ole yhdistetty",
+    "keywordsLink": "Avainsanat polulle {path}",
+    "loadFailed": "Sivuluetteloa ei voitu ladata.",
+    "missing": "Tälle sivulle ei ole tietoja lähteestä {source}.",
+    "paste": {
+      "added": "{count, plural, one {# lisätty} other {# lisätty}}",
+      "cancel": "Peruuta",
+      "description": "Yksi URL tai polku riville, enintään 500 riviä.",
+      "existing": "{count, plural, one {# jo luettelossa} other {# jo luettelossa}}",
+      "label": "URL-osoitteet",
+      "line": "Rivi {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Hylätyt rivit",
+      "submit": "Lisää sivut",
+      "title": "Liitä URL-osoitteet"
+    },
+    "plausibleWindow": "Plausible käyttää liikkuvaa 28 päivän jaksoa.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Tämä URL on toisella sivustolla.",
+      "invalid": "Anna tämän sivuston URL tai polku.",
+      "missingDomain": "Tällä projektilla ei ole sivuston domainia.",
+      "tooMany": "Yhdessä päivityksessä voi lisätä enintään 50 000 URL-osoitetta.",
+      "tooManyLines": "Liitä enintään 500 riviä."
+    },
+    "refresh": {
+      "done": "Sivut päivitetty ({count, number}).",
+      "failed": "Sivuja ei voitu päivittää."
+    },
+    "search": {
+      "label": "Hae polun mukaan",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Kaikki",
+      "inSnapshot": "Tilannekuvassa",
+      "listed": "Sivustokartassa",
+      "new": "Uudet",
+      "notListed": "Ei sivustokartassa",
+      "removed": "Poistetut"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# sivu} other {# sivua}}",
+      "bannerRegistry": "Projektilla ei ollut sivustokarttaa, joten tilannekuva luettelee kaikki rekisterin sivut. Mittareita ei kopioida. Jokainen lähde säilyttää oman päivähistoriansa.",
+      "bannerSitemap": "Mittareita ei kopioida. Jokainen lähde säilyttää oman päivähistoriansa, joten minkä tahansa mittarin voi jakaa kyseisenä päivänä olemassa olleisiin ja myöhemmin lisättyihin sivuihin.",
+      "bannerTitle": "{label}-tilannekuva · {date}",
+      "button": "Tallenna sivujen tilannekuva",
+      "cancel": "Peruuta",
+      "confirmBody": "Uusi tilannekuva on vertailun lähtötaso. Nykyinen arkistoidaan, ei poisteta.",
+      "confirmTitle": "Tallennetaanko uusi sivujen tilannekuva?",
+      "dateLabel": "Lähtötaso {date}",
+      "failed": "Tilannekuvaa ei voitu tallentaa.",
+      "openAnnotations": "Näytä merkinnöissä",
+      "replace": "Tallenna uusi tilannekuva",
+      "taken": "Sivujen tilannekuva tallennettu ({count, plural, one {# sivu} other {# sivua}}).",
+      "results": "Näytä tulokset tästä tilannekuvasta alkaen"
+    },
+    "status": {
+      "gone": "Poissa · päivä {day, number}",
+      "in_snapshot": "Tilannekuvassa",
+      "new": "Uusi · päivä {day, number}",
+      "redirected": "Uudelleenohjattu · päivä {day, number}",
+      "removed": "Poistettu · päivä {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Listattu",
+      "notListed": "Ei listattu",
+      "notChecked": "Sivustokarttaa ei tarkistettu",
+      "notCheckedCell": "Ei tarkistettu",
+      "notCheckedHint": "Käytettävissä, kun sivustokarttamonitori on lukenut projektin sivustokartan.",
+      "lastRead": "Viimeisin onnistunut lukukerta: {date} UTC",
+      "freshnessHint": "Mukanaolo perustuu viimeisten 48 tunnin onnistuneisiin lukukertoihin. Sivustokartan lukemisen jälkeen ensi kertaa havaitut sivut pysyvät tarkistamattomina, kunnes jokainen sivustokartta on luettu uudelleen.",
+      "absenceNotChecked": "Ei sivustokartassa: ei tarkistettu"
+    },
+    "sourceKind": {
+      "ai_citation": "AI-viittaukset",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytiikka",
+      "analyticsConversions": "Analytiikka / konversiot",
+      "manual": "Manuaalinen",
+      "page_indexing": "Indeksi",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sivustokartta"
+    },
+    "sourcesLine": {
+      "add": "Lisää lähde",
+      "connect": "Yhdistä",
+      "hint": "Ensisijainen lähde istunnoille ja konversioille. Vaihda napsauttamalla.",
+      "label": "Sarakkeet lähteestä",
+      "paste": "Liitä URL-osoitteet",
+      "refresh": "Päivitä nyt",
+      "refreshing": "Päivitetään",
+      "state": {
+        "beta": "Beeta",
+        "connected": "Yhdistetty",
+        "not_connected": "Ei yhdistetty"
+      }
+    },
+    "tableLabel": "Projektin sivut",
+    "tabs": {
+      "all": "Kaikki sivut",
+      "byTag": "Tageittain",
+      "compare": "Vertaa",
+      "existingVsNew": "Olemassa olevat ja uudet",
+      "navigation": "Sivujen näkymät"
+    },
+    "tags": {
+      "all": "Kaikki tagit",
+      "new": "Uusi tagi"
+    },
+    "export": {
+      "csv": "Vie CSV",
+      "hint": "Vie kaikki vastaavat rivit ja näkyvät sarakkeet, enintään 5 000 riviä. Tagien erotin on välilyönti, pystyviiva ja välilyönti ( | ).",
+      "empty": "Ei vastaavia sivuja vietäväksi.",
+      "tooLarge": "Tässä näkymässä on yli {count, number} sivua. Rajaa hakua tai suodattimia ja vie uudelleen. Tiedostoa ei ladattu.",
+      "failed": "Sivuja ei voitu viedä. Yritä uudelleen."
+    }
+  }
+}

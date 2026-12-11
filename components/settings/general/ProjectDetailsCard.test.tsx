@@ -91,15 +91,24 @@ describe("ProjectDetailsCard", () => {
     await user.click(screen.getByRole("button", { name: "Change domain" }));
 
     const dialog = screen.getByRole("dialog", { name: "Confirm a new project domain" });
+    expect(dialog).toHaveTextContent("Updates which domain this project tracks in new checks.");
+    expect(dialog).toHaveTextContent("Best for projects without data yet");
     expect(dialog).toHaveTextContent(
-      "Change the domain this project uses to identify its matching results.",
+      "If this project already has history, create a new project instead so old and new domains don't mix.",
+    );
+    expect(screen.getByRole("link", { name: "Create a new project" })).toHaveAttribute(
+      "href",
+      "/onboarding?new=1",
     );
     expect(dialog).toHaveTextContent(
-      "Existing checks keep their original results. Future checks use the new domain and its subdomains to identify project matches.",
+      "Past checks stay unchanged. New checks match the new domain and its subdomains.",
     );
     expect(dialog).toHaveTextContent(
-      "Competitor history stays tied to the domain that was used when each check ran.",
+      "Past competitor results stay tied to the old domain; new checks compare against the new one.",
     );
+    const docsLink = screen.getByRole("link", { name: "How domain changes affect history" });
+    expect(docsLink).toHaveAttribute("href", "https://bisibility.com/docs/guides/project-domain");
+    expect(docsLink).toHaveAttribute("target", "_blank");
     expect(dialog).not.toHaveTextContent("Stop at first match");
     expect(dialog).toHaveTextContent("Type example.com to confirm");
     expect(screen.getByRole("button", { name: "Confirm domain change" })).toBeDisabled();

@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Vir",
+    "projects": "projekti",
+    "scheduledKeywords": "ključne besede v urniku",
+    "scheduleFrequencies": "pogostost urnika",
+    "trackedPrompts": "spremljani prompti",
+    "promptSchedules": "pogostost urnika promptov",
+    "competitorsPerProject": "konkurenti na projekt",
+    "alertRulesAndWebhooks": "pravila opozoril in webhooki",
+    "usage": "Porabljeno {used} od {limit}. Zahtevano: {requested}.",
+    "crawlPagesPerCrawl": "strani na pajkanje",
+    "concurrentCrawls": "sočasna pajkanja",
+    "teamMembers": "člani ekipe"
+  }
+}

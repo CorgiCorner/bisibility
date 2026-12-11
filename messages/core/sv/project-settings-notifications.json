@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanaler",
+      "description": "Vart en bevakning skickas när den utlöses. Bevakningsvillkor konfigureras på sidan ”Bevakningar”.",
+      "eventsAndChannels": "Händelser och kanaler",
+      "event": "Händelse",
+      "inApp": "I appen",
+      "email": "E-post",
+      "alertFired": "Bevakning utlöst",
+      "checkComplete": "Kontrollaviseringar",
+      "importFinished": "Import klar",
+      "invite": "Inbjudan",
+      "weeklyReport": "Veckorapport",
+      "unavailable": "{label} är inte tillgänglig",
+      "unavailableHelp": "Ett streck betyder att kanalen inte finns för den händelsen. Veckorapporten skickas bara en gång i veckan, via e-post. Inbjudningar skickas som transaktionsmejl till den som bjudits in och påverkas inte av de här inställningarna.",
+      "saveError": "Sparstatus kunde inte bekräftas. Visar de sparade inställningarna.",
+      "providerIncident": "Leverantörsincidenter"
+    },
+    "delivery": {
+      "title": "Mottagaradress",
+      "description": "Adressen som tar emot aviseringsmejl.",
+      "manageEmail": "Hantera e-post",
+      "deliveredTo": "Aviseringar levereras till <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Kontrollaviseringar",
+      "modes": {
+        "all": "Alla",
+        "important": "Viktiga",
+        "none": "Inga"
+      },
+      "descriptions": {
+        "all": "Manuella sammanfattningar och alla schemalagda kontrollfönster.",
+        "important": "Manuella sammanfattningar, betydande förändringar och fel.",
+        "none": "Inga kontrollsammanfattningar. Leverantörsincidenter har ett eget reglage."
+      },
+      "checkNotificationTopN": "In eller ut ur topp-N",
+      "checkNotificationPositionMove": "Minsta positionsförändring",
+      "thresholdError": "Ange ett heltal mellan 1 och 100.",
+      "significantChange": "Betydande förändring",
+      "positions": "positioner",
+      "optionDescriptions": {
+        "all": "Alla kontrollsammanfattningar",
+        "important": "Betydande förändringar och fel",
+        "none": "Kontrollsammanfattningar avstängda"
+      }
+    }
+  }
+}

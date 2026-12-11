@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Membros",
+      "description": "Todas as pessoas com acesso a {domain}.",
+      "thisProject": "este projeto",
+      "accessSince": "Acesso ao projeto desde {date}.",
+      "you": "você",
+      "updatingRole": "Atualizando a função...",
+      "inviteMember": "Convidar membro",
+      "viewerAudit": "Leitor / auditoria",
+      "role": {
+        "admin": "Administrador",
+        "editor": "Editor",
+        "owner": "Proprietário",
+        "viewer": "Leitor"
+      },
+      "roleDescription": {
+        "admin": "Configurações, membros e chaves",
+        "editor": "Palavras-chave, alertas e visualizações",
+        "viewer": "Dashboards e exportações"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "Ações para {name}",
+      "auditExplanation": "Leitor / auditoria é uma função de auditoria gerenciada e não pode ser representada como uma função normal atribuível.",
+      "changeRole": "Alterar função",
+      "transferOwnership": "Transferir propriedade",
+      "removeFromProject": "Remover do projeto",
+      "backToActions": "Voltar às ações"
+    },
+    "invite": {
+      "done": "Concluído",
+      "cancel": "Cancelar",
+      "sending": "Enviando",
+      "send": "Enviar convite",
+      "title": "Convidar colega de equipe",
+      "description": "Essa pessoa terá acesso a {domain}.",
+      "sentTitle": "Convite enviado",
+      "sentDescription": "Enviamos um convite por e-mail para {email}. Você também pode compartilhar este link diretamente.",
+      "copyLink": "Copiar link do convite",
+      "email": "Endereço de e-mail",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Informe o e-mail de um colega de equipe.",
+      "role": "Função",
+      "roleDescription": {
+        "admin": "Pode gerenciar configurações, membros da equipe e chaves.",
+        "editor": "Pode gerenciar palavras-chave, tags e regras de alerta.",
+        "viewer": "Pode ver dashboards, exportações e relatórios."
+      }
+    },
+    "pending": {
+      "title": "Convites pendentes",
+      "description": "Enviados e ainda não aceitos.",
+      "empty": "Nenhum convite pendente.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "Enviado por {inviter}",
+      "expired": "Expirado",
+      "resend": "Reenviar",
+      "revokeFor": "Revogar convite para {email}",
+      "resendSuccess": "Um novo convite foi enviado para {email}.",
+      "expiresIn": "{unit, select, hour {expira em {count, plural, one {# hora} many {# horas} other {# horas}}} day {expira em {count, plural, one {# dia} many {# dias} other {# dias}}} other {expira em breve}}",
+      "expiredAgo": "{unit, select, hour {expirou há {count, plural, one {# hora} many {# horas} other {# horas}}} day {expirou há {count, plural, one {# dia} many {# dias} other {# dias}}} other {expirou}}",
+      "invitedAgo": "{unit, select, hour {convidado há {count, plural, one {# hora} many {# horas} other {# horas}}} day {convidado há {count, plural, one {# dia} many {# dias} other {# dias}}} other {convidado}}",
+      "invitedNow": "convidado agora"
+    },
+    "roles": {
+      "title": "Funções e acesso",
+      "description": "O que cada função pode fazer; a função é alterada na linha do membro.",
+      "capability": "Permissão",
+      "view": "Ver dashboards, palavras-chave e exportações",
+      "edit": "Adicionar e editar palavras-chave, alertas e visualizações",
+      "delete": "Excluir palavras-chave, alertas e concorrentes",
+      "keys": "Criar e revogar chaves de API e webhooks",
+      "manage": "Convidar e gerenciar membros",
+      "audit": "Ler o registro de auditoria",
+      "billing": "Faturamento",
+      "ownership": "Transferir propriedade, excluir projeto",
+      "permission": "{role}: {capability}: {allowed, select, true {permitido} other {não permitido}}",
+      "footnote": "O proprietário é único e pode transferir a propriedade. Toda alteração de função é registrada no registro de auditoria. Concessões de auditoria existentes aparecem nas linhas dos membros e não podem ser atribuídas aqui."
+    },
+    "errors": {
+      "teamChange": "A alteração da equipe falhou.",
+      "roleChange": "Não foi possível alterar a função.",
+      "inviteSend": "Não foi possível enviar o convite.",
+      "inviteUnavailable": "Os convites não estão disponíveis para este projeto.",
+      "inviteMailer": "O envio de e-mail não está configurado para convites da equipe.",
+      "memberExists": "Este usuário já é membro.",
+      "memberNotEditable": "Este membro não pode ser editado.",
+      "inviteNotFound": "Convite não encontrado.",
+      "lastManager": "Pelo menos um administrador ou proprietário deve permanecer no projeto.",
+      "chooseNewOwner": "Escolha outro membro do projeto para ser o proprietário.",
+      "inviteTemporarilyUnavailable": "Os convites estão temporariamente indisponíveis. Tente de novo em instantes.",
+      "inviteRateLimitedSeconds": "Muitos convites foram enviados. Tente de novo em {count, plural, one {# segundo} many {# segundos} other {# segundos}}.",
+      "inviteRateLimitedMinutes": "Muitos convites foram enviados. Tente de novo em {count, plural, one {# minuto} many {# minutos} other {# minutos}}.",
+      "inviteRecentlySentSeconds": "Este convite foi enviado recentemente. Tente de novo em {count, plural, one {# segundo} many {# segundos} other {# segundos}}.",
+      "inviteRecentlySentMinutes": "Este convite foi enviado recentemente. Tente de novo em {count, plural, one {# minuto} many {# minutos} other {# minutos}}.",
+      "action": "Não foi possível concluir a ação da equipe."
+    }
+  }
+}

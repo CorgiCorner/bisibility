@@ -11,8 +11,12 @@ import { useMemo } from "react";
 import { useAdminTableSort } from "./AdminTableState";
 
 export function AdminProviderUsageTable({
+  flush = false,
   usage,
-}: Readonly<{ usage: InstanceAdminDashboard["stats"]["providerUsage"] }>) {
+}: Readonly<{
+  flush?: boolean;
+  usage: InstanceAdminDashboard["stats"]["providerUsage"];
+}>) {
   const format = useFormatter();
   const t = useTranslations("instanceAdmin.providerUsage");
   const [sorting, setSorting] = useAdminTableSort("referenceUsage");
@@ -20,11 +24,19 @@ export function AdminProviderUsageTable({
   const columns = useMemo(() => adminProviderUsageColumns(t, format), [format, t]);
 
   if (usage.length === 0) {
-    return <p className="mt-4 text-xs text-fg-muted">{t("empty")}</p>;
+    return (
+      <p
+        className={
+          flush ? "m-0 px-4 py-8 text-center text-xs text-fg-muted" : "mt-4 text-xs text-fg-muted"
+        }
+      >
+        {t("empty")}
+      </p>
+    );
   }
 
   return (
-    <div className="mt-4">
+    <div className={flush ? "" : "mt-4"}>
       <DataTable
         bordered={false}
         ariaLabel={t("tableLabel")}
@@ -36,7 +48,13 @@ export function AdminProviderUsageTable({
         sorting={sorting}
         sortingMode="client"
       />
-      <p className="mb-0 mt-2 text-[11px] leading-relaxed text-fg-muted">{t("note")}</p>
+      {flush ? (
+        <footer className="border-t border-border bg-bg-subtle/30 px-4 py-2.5">
+          <p className="m-0 text-[11px] leading-relaxed text-fg-muted">{t("note")}</p>
+        </footer>
+      ) : (
+        <p className="mb-0 mt-2 text-[11px] leading-relaxed text-fg-muted">{t("note")}</p>
+      )}
     </div>
   );
 }

@@ -13,8 +13,8 @@
       "results": "Znaleziono {count, plural, one {# ustawienie} few {# ustawienia} many {# ustawień} other {# ustawienia}}",
       "resultsLabel": "Pasujące ustawienia",
       "sections": {
-        "providerConnections": "Dostawcy / Połączenia",
-        "providerUsage": "Dostawcy / Zużycie"
+        "providerConnections": "Integracje / Połączenia",
+        "providerUsage": "Integracje / Zużycie"
       },
       "entries": {
         "apiKeys": {
@@ -23,7 +23,7 @@
         },
         "applicationPlan": {
           "label": "Plan aplikacji",
-          "keywords": "rozliczenia cena subskrypcja cloud samodzielny hosting"
+          "keywords": "rozliczenia cena subskrypcja cloud self-hosting"
         },
         "checkFrequency": {
           "label": "Częstotliwość sprawdzeń",
@@ -31,7 +31,7 @@
         },
         "competitors": {
           "label": "Konkurenci i aliasy marki",
-          "keywords": "konkurencyjność wzmianki cytowania"
+          "keywords": "konkurencja wzmianki cytowania"
         },
         "defaultDevice": {
           "label": "Domyślne urządzenie",
@@ -47,7 +47,7 @@
         },
         "deployWebhooks": {
           "label": "Webhooki wdrożeń",
-          "keywords": "punkt końcowy sekret wdrożenie hook"
+          "keywords": "punkt końcowy klucz tajny wdrożenie hook"
         },
         "domainMatching": {
           "label": "Dopasowanie domeny",
@@ -79,7 +79,7 @@
         },
         "providerConnections": {
           "label": "Połączenia z dostawcami",
-          "keywords": "połącz odłącz dane uwierzytelniające dataforseo serpapi google search console analytics"
+          "keywords": "podłącz odłącz dane uwierzytelniające dataforseo serpapi google search console analytics"
         },
         "scheduleTimezone": {
           "label": "Strefa czasowa harmonogramu",
@@ -114,8 +114,8 @@
           "keywords": "firma odbiorcy produkty cele agenci kontekst"
         },
         "businessLocations": {
-          "label": "Placówki firmy",
-          "keywords": "firma oddział placówka cid place id lokalny podmiot"
+          "label": "Lokalizacje firmy",
+          "keywords": "firma lokalizacja cid place id lokalny podmiot"
         }
       }
     },
@@ -134,7 +134,7 @@
       "team": "Zespół",
       "tracking": "Monitorowanie",
       "context": "Kontekst projektu",
-      "businessLocations": "Placówki firmy"
+      "businessLocations": "Lokalizacje firmy"
     },
     "groups": {
       "project": "Projekt",

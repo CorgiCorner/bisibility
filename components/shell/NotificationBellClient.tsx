@@ -24,6 +24,7 @@ export type NotificationBellClientProps = {
   markNotificationRead: (input: { notificationId: string }) => Promise<{ updated: number }>;
   projectRef: string;
   refreshNotificationFeed: (openIncidents?: boolean) => Promise<NotificationFeed>;
+  showProjectName?: boolean;
   transport?: NotificationTransport;
   timeZone?: string;
 };
@@ -98,6 +99,7 @@ function NotificationBellView({
   markAllNotificationsRead,
   markNotificationRead,
   refreshNotificationFeed,
+  showProjectName = false,
   timeZone,
 }: Readonly<NotificationBellClientProps>) {
   const t = useTranslations("shell.notifications");
@@ -261,6 +263,7 @@ function NotificationBellView({
             <OpenIncidentRows
               initialFeed={incidentFeed}
               refreshFeed={refreshNotificationFeed}
+              showProjectName={showProjectName}
               onNavigate={(item) => {
                 markItemRead(item);
                 close();
@@ -271,6 +274,7 @@ function NotificationBellView({
             items.map((item) => (
               <NotificationRow
                 item={item}
+                showProjectName={showProjectName}
                 timeZone={timeZone}
                 key={item.id}
                 onNavigate={() => {

@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Preferințe de e-mail"
+    },
+    "page": {
+      "back": "Înapoi la bisibility",
+      "docsLink": "Tot ești blocat? Citește documentația",
+      "invalidDescription": "Linkul nu a putut fi verificat. Răspunde la email și îți vom actualiza preferința.",
+      "invalidTitle": "Acest link de dezabonare este invalid",
+      "kicker": "PREFERINȚE EMAIL",
+      "successDescription": "Nu îți vom mai trimite e-mailuri ulterioare de bun venit sau alte e-mailuri de marketing. Mesajele legate de cont și de serviciu nu sunt afectate.",
+      "successTitle": "Ai fost dezabonat",
+      "validDescription": "Nu vei mai primi mesaje periodice de la fondator și alte e-mailuri de marketing. Mesajele legate de cont și de serviciu vor sosi în continuare.",
+      "validTitle": "Oprești mesajele periodice de la fondator?",
+      "notificationTitle": "Oprești aceste emailuri de proiect?",
+      "notificationDescription": "Nu vei mai primi acest tip de email pentru acest proiect. Celelalte preferințe email rămân neschimbate.",
+      "notificationSuccess": "Nu vei mai primi acest tip de email pentru acest proiect."
+    },
+    "button": {
+      "error": "Nu am putut actualiza preferința ta. Încearcă din nou.",
+      "idle": "Dezabonează-te",
+      "pending": "Se actualizează..."
+    }
+  }
+}

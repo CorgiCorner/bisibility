@@ -25,7 +25,7 @@ export async function createProject(input: unknown) {
   return withCapacityFailure(async () => {
     const data = parseActionInput(createProjectSchema, input);
     const actor = await getActionActor();
-    authorize(actor, "create", { ownerId: actor.id, requiredRole: "member", type: "project" });
+    authorize(actor, "create", { requiredRole: "member", type: "project" });
     const project = await createProjectRecord(data, actor.id);
     recordAppAction(actor);
     revalidateSettingsViews();

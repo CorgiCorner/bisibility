@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Appen kunde inte rendera den här sidan. Ladda om för att försöka igen.",
+      "retry": "Ladda om appen",
+      "title": "Något gick fel"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tillbaka till appen",
+        "description": "Spåraren kunde inte slutföra den här begäran. Försök igen eller gå tillbaka till appen tills den här sidan fungerar igen.",
+        "retry": "Försök igen",
+        "status": "500 - serverfel",
+        "title": "Spåraren stötte på ett fel"
+      },
+      "notFound": {
+        "backToApp": "Tillbaka till appen",
+        "description": "Den här sidan kan ha flyttats, eller så har den aldrig funnits.",
+        "status": "404 - hittades inte",
+        "title": "Den här sidan är inte tillgänglig"
+      }
+    }
+  }
+}

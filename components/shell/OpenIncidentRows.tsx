@@ -8,11 +8,13 @@ import { NotificationRow } from "./NotificationRow";
 export function OpenIncidentRows({
   initialFeed,
   refreshFeed,
+  showProjectName = false,
   onNavigate,
   isUnread,
 }: {
   initialFeed: NotificationFeed;
   refreshFeed: (openIncidents?: boolean) => Promise<NotificationFeed>;
+  showProjectName?: boolean;
   onNavigate: (item: NotificationFeedItem) => void;
   isUnread: (item: NotificationFeedItem) => boolean;
 }) {
@@ -25,6 +27,7 @@ export function OpenIncidentRows({
       <NotificationRow
         key={item.id}
         item={item}
+        showProjectName={showProjectName}
         unread={isUnread(item)}
         onNavigate={() => onNavigate(item)}
       />

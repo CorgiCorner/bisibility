@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverteringar definieras en gång för det här projektet. Varje ansluten analyskälla har sina egna dagliga antal, och den primära källan är standardvyn.",
+    "sources": {
+      "title": "Källor",
+      "description": "Välj primär källa för standardvyn. Ett byte behåller data från alla källor och lägger till en notering i diagrammet.",
+      "connected": "Ansluten",
+      "notConnected": "Inte ansluten",
+      "connect": "Anslut",
+      "primary": "Primär",
+      "primaryFor": "Primär källa: {source}",
+      "last28": "{count} under de senaste 28 dagarna",
+      "lastDay": "Senaste dag med data: {date}",
+      "noData": "Ingen konverteringsdata än",
+      "ga4Together": "GA4 rapporterar alla nyckelhändelser tillsammans.",
+      "plausibleOrganic": "Målkonverteringar från organisk sökning, ett dagligt antal per landningssida.",
+      "syncNow": "Synka nu",
+      "syncing": "Synkar...",
+      "syncError": "Källan kunde inte synkas.",
+      "syncActivation": "Att synka den här källan kräver en betalplan. Aktivera en betalplan för att synka den. Data som redan har importerats finns kvar.",
+      "confirmTitle": "Ändra primär konverteringskälla?",
+      "confirmBody": "Diagrammen använder {source} som standardvy. Befintlig data finns kvar och en notering läggs till så att hopp i kurvan får en förklaring.",
+      "confirmAction": "Ändra primär källa",
+      "cancel": "Avbryt",
+      "error": "Den primära källan kunde inte sparas."
+    },
+    "comparison": {
+      "title": "Alla källor sida vid sida",
+      "description": "Aktiverade konverteringar under de senaste 28 dagarna, en kolumn per ansluten källa.",
+      "goal": "Konvertering",
+      "primary": "Primär",
+      "notReported": "Inte rapporterat",
+      "empty": "Inga aktiverade konverteringar under de senaste 28 dagarna.",
+      "tableLabel": "Konverteringar per källa"
+    },
+    "goals": {
+      "title": "Konverteringar",
+      "description": "Byt namn på en konvertering för det här projektet, eller sluta räkna den. Namnet i verktyget står kvar så som källan rapporterar det.",
+      "emptyTitle": "Inga konverteringar än",
+      "emptyDescription": "När en ansluten källa rapporterar en konvertering visas den här.",
+      "sourceName": "Namn i verktyget",
+      "displayNameLabel": "Visningsnamn för {name}",
+      "enabled": "Aktiv",
+      "countsRevenue": "Räknar intäkter",
+      "last28": "Senaste 28 dagarna",
+      "error": "Konverteringen kunde inte sparas."
+    }
+  }
+}

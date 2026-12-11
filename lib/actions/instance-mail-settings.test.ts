@@ -18,6 +18,7 @@ vi.mock("@/lib/db/prisma", () => ({ prisma: { user: { findUnique: mocks.findUser
 vi.mock("@/lib/api/ratelimit", () => ({ consume: mocks.consume }));
 vi.mock("@/lib/deployment/deployment", () => ({
   deploymentMode: mocks.deploymentMode,
+  isLocalDevelopmentDeployment: () => false,
 }));
 vi.mock("@/lib/email/instance-mail-store", () => ({
   InstanceMailSettingsError: class InstanceMailSettingsError extends Error {},

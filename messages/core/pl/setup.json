@@ -47,7 +47,7 @@
     "success": {
       "adminPanel": "Otwórz panel administratora",
       "continue": "Przejdź do projektu",
-      "description": "Konfiguracja zakończona. Ta instancja należy do Ciebie – teraz połącz dostawcę danych i dodaj pierwsze słowa kluczowe.",
+      "description": "Konfiguracja zakończona. Ta instancja należy do Ciebie – teraz podłącz dostawcę danych i dodaj pierwsze słowa kluczowe.",
       "emailDescription": "Kody logowania dla innych osób wymagają działającej wysyłki e-maili – dodaj ją do konfiguracji serwera, zanim kogoś zaprosisz.",
       "emailTitle": "Następny krok: skonfiguruj wysyłkę e-maili.",
       "title": "Jesteś administratorem"

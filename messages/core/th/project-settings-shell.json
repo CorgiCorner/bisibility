@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "บันทึก",
+      "saved": "บันทึกแล้ว"
+    },
+    "mobileSectionLabel": "ส่วนการตั้งค่า",
+    "navigationLabel": "ส่วนของการตั้งค่า",
+    "search": {
+      "empty": "ไม่พบการตั้งค่า ลองค้นหา \"เขตเวลา\", \"คีย์ API\" หรือ \"งบประมาณ\"",
+      "label": "ค้นหาการตั้งค่า",
+      "placeholder": "ค้นหาการตั้งค่า...",
+      "results": "{count, plural, other {พบ # การตั้งค่า}}",
+      "resultsLabel": "การตั้งค่าที่ตรงกัน",
+      "sections": {
+        "providerConnections": "ผู้ให้บริการ / การเชื่อมต่อ",
+        "providerUsage": "ผู้ให้บริการ / การใช้งาน"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "คีย์ API",
+          "keywords": "api key token access credentials คีย์ โทเค็น การเข้าถึง ข้อมูลรับรอง"
+        },
+        "applicationPlan": {
+          "label": "แพ็กเกจแอปพลิเคชัน",
+          "keywords": "billing price subscription cloud self hosted การเรียกเก็บเงิน ราคา การสมัครสมาชิก คลาวด์ โฮสต์เอง"
+        },
+        "checkFrequency": {
+          "label": "ความถี่การตรวจสอบ",
+          "keywords": "schedule manual daily weekly monthly cron automatic กำหนดเวลา ด้วยตนเอง รายวัน รายสัปดาห์ รายเดือน อัตโนมัติ"
+        },
+        "competitors": {
+          "label": "คู่แข่งและชื่อเรียกอื่นของแบรนด์",
+          "keywords": "competition mentions citations การแข่งขัน การกล่าวถึง การอ้างอิง"
+        },
+        "defaultDevice": {
+          "label": "อุปกรณ์เริ่มต้น",
+          "keywords": "mobile desktop มือถือ เดสก์ท็อป"
+        },
+        "defaultLocation": {
+          "label": "ตำแหน่งที่ตั้งเริ่มต้น",
+          "keywords": "country city market region language ประเทศ เมือง ตลาดเป้าหมาย ภูมิภาค ภาษา"
+        },
+        "defaultSerpDepth": {
+          "label": "ความลึก SERP เริ่มต้น",
+          "keywords": "top 10 20 50 100 rank check results การตรวจสอบอันดับ ผลลัพธ์"
+        },
+        "deployWebhooks": {
+          "label": "Deploy Webhook",
+          "keywords": "endpoint secret deploy hook เอนด์พอยต์ รหัสลับ"
+        },
+        "domainMatching": {
+          "label": "การจับคู่โดเมน",
+          "keywords": "subdomain exact root url scope ซับโดเมน ตรงทั้งหมด ราก ขอบเขต"
+        },
+        "experimentalFeatures": {
+          "label": "ฟีเจอร์ทดลอง",
+          "keywords": "modules preview beta alpha features โมดูล ตัวอย่าง ฟีเจอร์"
+        },
+        "members": {
+          "label": "สมาชิกและคำเชิญ",
+          "keywords": "users invite role access permissions ผู้ใช้ เชิญ บทบาท การเข้าถึง สิทธิ์"
+        },
+        "notificationChannels": {
+          "label": "ช่องทางการแจ้งเตือน",
+          "keywords": "email slack webhook alerts digest อีเมล การเตือน สรุป"
+        },
+        "projectManagement": {
+          "label": "การจัดการโปรเจกต์",
+          "keywords": "backup export migration self host delete project audit history สำรองข้อมูล ส่งออก ย้ายข้อมูล โฮสต์เอง ลบโปรเจกต์ ตรวจสอบ ประวัติ"
+        },
+        "projectName": {
+          "label": "ชื่อโปรเจกต์",
+          "keywords": "rename project workspace เปลี่ยนชื่อ โปรเจกต์ พื้นที่ทำงาน"
+        },
+        "providerBudgets": {
+          "label": "งบประมาณและการใช้งานของผู้ให้บริการ",
+          "keywords": "allocation spending spend cost balance quota credits searches limit การจัดสรร ค่าใช้จ่าย ยอดคงเหลือ โควตา เครดิต การค้นหา ขีดจำกัด"
+        },
+        "providerConnections": {
+          "label": "การเชื่อมต่อผู้ให้บริการ",
+          "keywords": "connect disconnect credentials dataforseo serpapi google search console analytics เชื่อมต่อ ยกเลิกการเชื่อมต่อ ข้อมูลรับรอง การวิเคราะห์"
+        },
+        "scheduleTimezone": {
+          "label": "เขตเวลาของกำหนดเวลา",
+          "keywords": "time zone clock utc เขตเวลา นาฬิกา"
+        },
+        "searchDataSync": {
+          "label": "การซิงก์ข้อมูลการค้นหา",
+          "keywords": "gsc retention months import pause pace การเก็บรักษา เดือน นำเข้า หยุดชั่วคราว ความเร็ว"
+        },
+        "stopOnMatch": {
+          "label": "หยุดการตรวจสอบเมื่อพบรายการแรกที่ตรงกัน",
+          "keywords": "domain first result depth cost โดเมน ผลลัพธ์แรก ความลึก ค่าใช้จ่าย"
+        },
+        "tagsAndSegments": {
+          "label": "แท็ก",
+          "keywords": "organize pages keywords labels rules merge segments จัดระเบียบ หน้า คีย์เวิร์ด ป้ายกำกับ กฎ รวม เซกเมนต์"
+        },
+        "conversions": {
+          "label": "คอนเวอร์ชัน",
+          "keywords": "conversion goal primary source key events revenue เป้าหมาย แหล่งหลัก คีย์อีเวนต์ รายได้"
+        },
+        "urlInspectionLimit": {
+          "label": "ขีดจำกัดการตรวจสอบ URL",
+          "keywords": "daily quota indexing google search console โควตารายวัน การทำดัชนี"
+        },
+        "websiteDomain": {
+          "label": "โดเมนเว็บไซต์",
+          "keywords": "website url change domain เว็บไซต์ เปลี่ยนโดเมน"
+        },
+        "projectContext": {
+          "label": "บริบทของโปรเจกต์",
+          "keywords": "business audience products goals agents context ธุรกิจ กลุ่มเป้าหมาย ผลิตภัณฑ์ เป้าหมาย เอเจนต์ บริบท"
+        },
+        "businessLocations": {
+          "label": "สถานที่ตั้งธุรกิจ",
+          "keywords": "business branch location cid place id local subject ธุรกิจ สาขา ตำแหน่งที่ตั้ง ในพื้นที่"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "ขั้นสูง",
+      "billing": "การเรียกเก็บเงิน",
+      "usage": "การใช้งาน",
+      "competitors": "คู่แข่ง",
+      "dataSources": "แหล่งข้อมูล",
+      "conversions": "คอนเวอร์ชัน",
+      "developers": "นักพัฒนา",
+      "experimental": "ทดลอง",
+      "general": "ทั่วไป",
+      "tags": "แท็ก",
+      "notifications": "การแจ้งเตือน",
+      "team": "ทีม",
+      "tracking": "การติดตาม",
+      "context": "บริบทของโปรเจกต์",
+      "businessLocations": "สถานที่ตั้งธุรกิจ"
+    },
+    "groups": {
+      "project": "โปรเจกต์",
+      "measurement": "การวัดผล",
+      "team": "ทีมและการเรียกเก็บเงิน",
+      "administration": "การดูแลระบบ"
+    }
+  }
+}

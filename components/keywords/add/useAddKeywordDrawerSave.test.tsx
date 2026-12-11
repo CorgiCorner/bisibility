@@ -1,4 +1,19 @@
-import { renderWithSharedMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import {
+  projectRankTrackerFeatureTestMessages,
+  renderWithFeatureMessages,
+  sharedControlTestMessages,
+} from "@/i18n/test-support/render-with-feature-messages";
+import type { ReactElement } from "react";
+
+const testMessages = {
+  ...sharedControlTestMessages,
+  ...projectRankTrackerFeatureTestMessages,
+};
+
+function render(ui: ReactElement) {
+  return renderWithFeatureMessages(ui, { messages: testMessages });
+}
+
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAddKeywordDrawerSave } from "./useAddKeywordDrawerSave";

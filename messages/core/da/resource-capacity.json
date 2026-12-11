@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Ressource",
+    "projects": "projekter",
+    "scheduledKeywords": "planlagte keywords",
+    "scheduleFrequencies": "tidsplanfrekvens",
+    "trackedPrompts": "overvågede prompts",
+    "promptSchedules": "frekvens for prompt-tidsplan",
+    "competitorsPerProject": "konkurrenter pr. projekt",
+    "alertRulesAndWebhooks": "alert-regler og webhooks",
+    "usage": "{used} brugt af {limit}. Ønsket: {requested}.",
+    "crawlPagesPerCrawl": "sider pr. crawl",
+    "concurrentCrawls": "samtidige crawls",
+    "teamMembers": "teammedlemmer"
+  }
+}

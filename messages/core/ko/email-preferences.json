@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "이메일 설정"
+    },
+    "page": {
+      "back": "bisibility로 돌아가기",
+      "docsLink": "문제가 해결되지 않나요? 문서 보기",
+      "invalidDescription": "링크를 확인하지 못했어요. 해당 이메일에 회신해 주시면 설정을 대신 변경해 드릴게요.",
+      "invalidTitle": "유효하지 않은 수신 거부 링크예요",
+      "kicker": "이메일 설정",
+      "successDescription": "환영 안내 및 기타 마케팅 이메일을 더 이상 보내지 않아요. 계정 및 서비스 필수 안내는 계속 발송돼요.",
+      "successTitle": "수신 거부가 완료되었어요",
+      "validDescription": "창업자 안부 메일 및 기타 마케팅 이메일 수신을 중단해요. 계정 및 서비스 필수 안내는 계속 발송돼요.",
+      "validTitle": "창업자 안부 메일 수신을 중단할까요?",
+      "notificationTitle": "이 프로젝트 이메일 수신을 중단할까요?",
+      "notificationDescription": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요. 다른 이메일 설정은 그대로 유지돼요.",
+      "notificationSuccess": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요."
+    },
+    "button": {
+      "error": "설정을 업데이트하지 못했어요. 다시 시도하세요.",
+      "idle": "수신 거부",
+      "pending": "업데이트 중..."
+    }
+  }
+}

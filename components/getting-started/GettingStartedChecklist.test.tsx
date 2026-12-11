@@ -393,4 +393,152 @@ describe("GettingStartedChecklist", () => {
     await user.click(screen.getByRole("button", { name: "Close sheet" }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
+
+  it("hides ordinary run_first_check CTA buttons when hideOrdinaryRunCta is true", () => {
+    setViewport(true);
+    render(
+      <GettingStartedChecklist
+        competitorActions={competitorActions}
+        context={contextFor({ cta: { id: "run_first_check" }, family: "action" })}
+        hideOrdinaryRunCta
+        now={now}
+        onCta={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Run first check" })).toBeNull();
+  });
+
+  it("sorts completed steps above incomplete steps and selects the first open step", () => {
+    setViewport(true);
+    const outOfOrder = context({
+      completedCheckCount: 84,
+      competitorSetupOutcome: null,
+      keywordCount: 42,
+      project: {
+        exists: true,
+        name: "Linear",
+        publicRef: "prj_01h00000000000000000000000",
+      },
+      providerExists: false,
+    });
+
+    const { container } = render(
+      <GettingStartedChecklist
+        competitorActions={competitorActions}
+        context={outOfOrder}
+        now={now}
+        onCta={vi.fn()}
+      />,
+    );
+
+    const stepOrder = [...container.querySelectorAll("li[data-step-id]")].map((node) =>
+      node.getAttribute("data-step-id"),
+    );
+    expect(stepOrder).toEqual([
+      "create_project",
+      "add_keywords",
+      "first_check",
+      "connect_source",
+      "confirm_competitors",
+    ]);
+    expect(screen.getByRole("button", { name: "Connect a data source" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it.each([false, true])(
+    "runs FLIP translateY animation on reorder only when reduced-motion is %s",
+    (reducedMotion) => {
+      window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+        matches:
+          query === "(min-width:1024px)"
+            ? true
+            : query === "(prefers-reduced-motion: reduce)"
+              ? reducedMotion
+              : false,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }));
+
+      const animateSpy = vi.fn();
+      const origGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+      const origAnimate = HTMLElement.prototype.animate;
+      let phase: "before" | "after" = "before";
+      const beforeTops: Record<string, number> = {
+        create_project: 0,
+        add_keywords: 60,
+        first_check: 120,
+        connect_source: 180,
+        confirm_competitors: 240,
+      };
+      const afterTops: Record<string, number> = {
+        create_project: 0,
+        add_keywords: 60,
+        first_check: 120,
+        confirm_competitors: 180,
+        connect_source: 240,
+      };
+      HTMLElement.prototype.getBoundingClientRect = function mockRect() {
+        const id = this.getAttribute?.("data-step-id") ?? "";
+        const top = phase === "before" ? (beforeTops[id] ?? 0) : (afterTops[id] ?? 0);
+        return { top, left: 0, right: 0, bottom: top + 60, width: 400, height: 60 } as DOMRect;
+      };
+      HTMLElement.prototype.animate = animateSpy;
+
+      try {
+        const base = context({
+          completedCheckCount: 84,
+          competitorSetupOutcome: null,
+          keywordCount: 42,
+          project: {
+            exists: true,
+            name: "Linear",
+            publicRef: "prj_01h00000000000000000000000",
+          },
+          providerExists: false,
+        });
+        const { rerender } = render(
+          <GettingStartedChecklist
+            competitorActions={competitorActions}
+            context={base}
+            now={now}
+            onCta={vi.fn()}
+          />,
+        );
+
+        phase = "after";
+        rerender(
+          <GettingStartedChecklist
+            competitorActions={competitorActions}
+            context={{ ...base, competitorSetupOutcome: "confirmed" }}
+            now={now}
+            onCta={vi.fn()}
+          />,
+        );
+
+        if (reducedMotion) {
+          expect(animateSpy).not.toHaveBeenCalled();
+        } else {
+          expect(animateSpy).toHaveBeenCalledTimes(2);
+          expect(animateSpy).toHaveBeenCalledWith(
+            [{ transform: "translateY(60px)" }, { transform: "translateY(0)" }],
+            expect.objectContaining({ duration: 320 }),
+          );
+          expect(animateSpy).toHaveBeenCalledWith(
+            [{ transform: "translateY(-60px)" }, { transform: "translateY(0)" }],
+            expect.objectContaining({ duration: 320 }),
+          );
+        }
+      } finally {
+        HTMLElement.prototype.getBoundingClientRect = origGetBoundingClientRect;
+        HTMLElement.prototype.animate = origAnimate;
+      }
+    },
+  );
 });

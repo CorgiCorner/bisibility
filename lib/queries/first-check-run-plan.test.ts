@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   keywordCount: vi.fn(),
   keywordFindMany: vi.fn(),
   monthlySpend: vi.fn().mockResolvedValue(120),
+  offerPlan: vi.fn().mockResolvedValue(null),
   projectMarket: { findMany: vi.fn().mockResolvedValue([{ locationId: "loc_active" }]) },
 }));
 
@@ -29,6 +30,9 @@ vi.mock("@/lib/metering/project-budget-read", () => ({
 vi.mock("@/lib/metering/usage-read", () => ({ monthlySpendCents: mocks.monthlySpend }));
 vi.mock("@/lib/rank-check/provider-chain-loader", () => ({
   loadSerpProviderChain: mocks.chain,
+}));
+vi.mock("@/lib/rank-check/first-check-offer-extension", () => ({
+  resolveFirstCheckOfferPlan: mocks.offerPlan,
 }));
 
 import { prisma } from "@/lib/db/prisma";
@@ -64,6 +68,7 @@ describe("first-check run plan", () => {
     mocks.monthlySpend.mockResolvedValue(120);
     mocks.defaults.mockResolvedValue({ serpDepth: 100 });
     mocks.keywordCount.mockResolvedValue(2);
+    mocks.offerPlan.mockResolvedValue(null);
   });
 
   it("estimates upper-bound operations at each target's effective depth for a quota provider", async () => {
@@ -154,6 +159,57 @@ describe("first-check run plan", () => {
     const split = await buildFirstCheckRunPlan("prj_1");
     expect(split.budget).toEqual({ capCents: 100, spentCents: 30 });
     expect(split.budgetExhausted).toBe(false);
+  });
+
+  it("does not advertise $0 or providerReady when freeFirstCheckOffer.canLaunchNow is false", async () => {
+    mocks.chain.mockResolvedValue([]);
+    mocks.keywordFindMany.mockResolvedValue([readyKeyword("kw_plain")]);
+    mocks.keywordCount.mockResolvedValue(1);
+    mocks.budgetStatus.mockResolvedValue({
+      budget: { limit: { value: 5000n, scale: 0, unit: "budget_cents" } },
+      reserved: { value: 5000n, scale: 0, unit: "budget_cents" },
+      uncertain: false,
+    });
+    mocks.offerPlan.mockResolvedValueOnce({
+      available: true,
+      canLaunchNow: false,
+      domainVerified: false,
+      maxKeywords: 25,
+      cappedKeywordCount: 1,
+      depth: 10,
+      priority: "normal",
+      costCents: 0,
+    });
+
+    const plan = await buildFirstCheckRunPlan("prj_1");
+    expect(plan.providerReady).toBe(false);
+    expect(plan.estimatedCostPerCheckCents).not.toBe(0);
+    expect(plan.budgetExhausted).toBe(true);
+    expect(plan.scope.depth).toBe(100);
+    expect(plan.freeFirstCheckOffer?.canLaunchNow).toBe(false);
+  });
+
+  it("applies $0, providerReady, capped count, and depth 10 overrides only when canLaunchNow is true", async () => {
+    mocks.chain.mockResolvedValue([]);
+    mocks.keywordFindMany.mockResolvedValue([readyKeyword("kw_plain")]);
+    mocks.keywordCount.mockResolvedValue(40);
+    mocks.offerPlan.mockResolvedValueOnce({
+      available: true,
+      canLaunchNow: true,
+      domainVerified: true,
+      maxKeywords: 25,
+      cappedKeywordCount: 25,
+      depth: 10,
+      priority: "normal",
+      costCents: 0,
+    });
+
+    const plan = await buildFirstCheckRunPlan("prj_1");
+    expect(plan.providerReady).toBe(true);
+    expect(plan.estimatedCostPerCheckCents).toBe(0);
+    expect(plan.budgetExhausted).toBe(false);
+    expect(plan.readyCount).toBe(25);
+    expect(plan.scope.depth).toBe(10);
   });
 });
 

@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Πόρος",
+    "projects": "έργα",
+    "scheduledKeywords": "προγραμματισμένες λέξεις-κλειδιά",
+    "scheduleFrequencies": "συχνότητα προγραμματισμού",
+    "trackedPrompts": "παρακολουθούμενα prompts",
+    "promptSchedules": "συχνότητα προγραμματισμού prompts",
+    "competitorsPerProject": "ανταγωνιστές ανά έργο",
+    "alertRulesAndWebhooks": "κανόνες προειδοποίησης και webhook",
+    "usage": "{used} από {limit} σε χρήση. Ζητήθηκαν: {requested}.",
+    "crawlPagesPerCrawl": "σελίδες ανά ανίχνευση",
+    "concurrentCrawls": "ταυτόχρονες ανιχνεύσεις",
+    "teamMembers": "μέλη ομάδας"
+  }
+}

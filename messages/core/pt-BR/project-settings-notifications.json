@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Canais",
+      "description": "Para onde um alerta vai quando é disparado. As condições do alerta são configuradas na tela “Alertas”.",
+      "eventsAndChannels": "Eventos e canais",
+      "event": "Evento",
+      "inApp": "No aplicativo",
+      "email": "E-mail",
+      "alertFired": "Alerta disparado",
+      "checkComplete": "Notificações de verificação",
+      "importFinished": "Importação concluída",
+      "invite": "Convite",
+      "weeklyReport": "Relatório semanal",
+      "unavailable": "{label} não está disponível",
+      "unavailableHelp": "Um traço significa que o canal não existe para esse evento - o relatório semanal é um e-mail e só é enviado uma vez por semana. Os e-mails de convite são transacionais e enviados ao convidado; estas preferências não os controlam.",
+      "saveError": "Não foi possível confirmar o salvamento. Exibindo as preferências salvas.",
+      "providerIncident": "Incidentes do provedor"
+    },
+    "delivery": {
+      "title": "Endereço de recebimento",
+      "description": "O endereço que recebe os e-mails de notificação.",
+      "manageEmail": "Gerenciar e-mail",
+      "deliveredTo": "As notificações são enviadas para <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Notificações de verificação",
+      "modes": {
+        "all": "Todas",
+        "important": "Importantes",
+        "none": "Nenhuma"
+      },
+      "descriptions": {
+        "all": "Resumos manuais e todas as janelas de verificação agendada.",
+        "important": "Resumos manuais, mudanças significativas e falhas.",
+        "none": "Nenhum resumo de verificação. Os incidentes do provedor têm uma opção separada."
+      },
+      "checkNotificationTopN": "Entrada ou saída do top N",
+      "checkNotificationPositionMove": "Variação mínima de posição",
+      "thresholdError": "Informe um número inteiro de 1 a 100.",
+      "significantChange": "Mudança significativa",
+      "positions": "posições",
+      "optionDescriptions": {
+        "all": "Todos os resumos de verificação",
+        "important": "Mudanças significativas e falhas",
+        "none": "Resumos de verificação desativados"
+      }
+    }
+  }
+}

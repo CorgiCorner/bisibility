@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Programai nepavyko atvaizduoti šio puslapio. Įkelkite iš naujo ir bandykite dar kartą.",
+      "retry": "Iš naujo įkelti programą",
+      "title": "Įvyko klaida"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Grįžti į programą",
+        "description": "Pozicijų sekimo įrankiui nepavyko užbaigti šios užklausos. Bandykite dar kartą arba grįžkite į programą, kol šis puslapis vėl pradės veikti.",
+        "retry": "Bandyti dar kartą",
+        "status": "500 - serverio klaida",
+        "title": "Pozicijų sekimo įrankyje įvyko klaida"
+      },
+      "notFound": {
+        "backToApp": "Grįžti į programą",
+        "description": "Šis puslapis galėjo būti perkeltas arba niekada neegzistavo.",
+        "status": "404 - nerasta",
+        "title": "Šis puslapis nepasiekiamas"
+      }
+    }
+  }
+}

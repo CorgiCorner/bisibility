@@ -24,6 +24,8 @@ export type OnboardingStep = {
 type OnboardingStepTranslationKey =
   | "steps.website.title"
   | "steps.website.description"
+  | "steps.verifyDomain.title"
+  | "steps.verifyDomain.description"
   | "steps.provider.title"
   | "steps.provider.description"
   | "steps.keywords.title"

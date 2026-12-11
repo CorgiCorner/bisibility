@@ -156,7 +156,7 @@ describe("KeywordRankedImport", () => {
     fireEvent.click(screen.getByRole("button", { name: /Import from DataForSEO/ }));
     const table = await screen.findByRole("table", { name: "Ranked keyword suggestions" });
     expect(within(table).getByText("SEO api")).toBeInTheDocument();
-    expect(within(table).getByText("+1 variants")).toBeInTheDocument();
+    expect(within(table).getByText("+1 variant")).toBeInTheDocument();
     expect(within(table).getByText("Already tracked")).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Select already here" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Add 1 keyword" })).toBeInTheDocument();

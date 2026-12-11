@@ -1,0 +1,16 @@
+{
+  "resourceCapacity": {
+    "resource": "Resursă",
+    "projects": "proiecte",
+    "scheduledKeywords": "cuvinte-cheie programate",
+    "scheduleFrequencies": "frecvență de programare",
+    "trackedPrompts": "prompt-uri urmărite",
+    "promptSchedules": "frecvență de programare a prompt-urilor",
+    "competitorsPerProject": "competitori per proiect",
+    "alertRulesAndWebhooks": "reguli de alertă și webhook-uri",
+    "usage": "{used} utilizat din {limit}. Solicitat: {requested}.",
+    "crawlPagesPerCrawl": "pagini per crawl",
+    "concurrentCrawls": "crawl-uri simultane",
+    "teamMembers": "membri ai echipei"
+  }
+}

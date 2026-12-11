@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Tạo token chuyển dữ liệu dùng một lần để cho phép bản cài đặt self-host đẩy dữ liệu vào dự án trên Cloud này.",
+      "cloudLayoutDescription": "Cloud: các tác vụ thiết lập và nhập dữ liệu chuyên biệt cho dự án của bạn.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Nhập từ bản cài đặt khác",
+      "instanceDescription": "Tạo token chuyển dữ liệu dùng một lần để cho phép một bản cài đặt bisibility khác đẩy dữ liệu vào dự án này.",
+      "instanceTitle": "Nhập từ bản cài đặt khác"
+    },
+    "screen": {
+      "backToSetup": "Quay lại thiết lập",
+      "cloudSubtitle": "Tạo token dùng một lần để cho phép bản cài đặt self-host đẩy dữ liệu vào dự án này.",
+      "cloudTitle": "Nhập từ self-host",
+      "instanceSubtitle": "Tạo token dùng một lần để hệ thống khác có thể gửi dữ liệu vào dự án này.",
+      "instanceTitle": "Nhập từ bản cài đặt khác",
+      "onboardSubtitle": "Đây sẽ trở thành dự án trên Cloud mới của bạn.",
+      "onboardTitle": "Nhập dữ liệu self-host của bạn",
+      "settings": "Cài đặt"
+    },
+    "source": {
+      "instance": "bản cài đặt nguồn",
+      "selfHost": "bản cài đặt self-host"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Dự án",
+      "setupProgress": "Bước {current, number} trên {total, number}"
+    },
+    "token": {
+      "activeDescription": "Giá trị của token được ẩn. Hãy tạo lại token nếu bạn cần sao chép.",
+      "activeTitle": "Đã có token đang hoạt động",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Cho phép một {source} đẩy bản xuất dữ liệu vào <workspace>{project}</workspace>.",
+      "copy": "Sao chép {label}",
+      "createdBy": "Tạo bởi {email}",
+      "createdTitle": "Đã tạo token",
+      "create": "Tạo token chuyển dữ liệu",
+      "creating": "Đang tạo token",
+      "defaultSource": "hệ thống self-host",
+      "destinationUrl": "URL đích",
+      "error": {
+        "create": "Không thể tạo token",
+        "generic": "Thao tác với token chuyển dữ liệu thất bại. Hãy thử lại.",
+        "notActive": "Token chuyển dữ liệu này không còn hoạt động. Hãy tạo token mới để tiếp tục.",
+        "rateLimited": "Có quá nhiều yêu cầu liên quan đến token chuyển dữ liệu. Hãy thử lại sau ít phút.",
+        "regenerate": "Không thể tạo lại token",
+        "revoke": "Không thể thu hồi token",
+        "tokenUsed": "Token chuyển dữ liệu này đã được sử dụng. Hãy tạo token mới để tiếp tục.",
+        "writeLocked": "Các tùy chọn token chuyển dữ liệu không khả dụng khi dự án này ở chế độ chỉ đọc. Hãy quay lại cài đặt \"Chuyển dữ liệu\" để hoàn tất hoặc hủy quá trình chuyển dữ liệu trước."
+      },
+      "expires": "Hết hạn",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Hết hạn ngay} other {Hết hạn sau # phút}}",
+      "header": "Token chuyển dữ liệu",
+      "noneDescription": "Tạo token để bắt đầu nhập. Token chỉ hiển thị một lần, hết hạn sau 60 phút và bị hủy sau khi nhập thành công.",
+      "noneTitle": "Không có token đang hoạt động",
+      "noTokenIssued": "Chưa có token nào được cấp. Không có gì bị lộ.",
+      "readOnlyRole": "Chỉ quản trị viên và chủ sở hữu dự án mới có quyền thao tác chuyển dữ liệu.",
+      "regenerating": "Đang tạo lại token",
+      "remaining": "{count, plural, =0 {hết hạn ngay} other {còn # phút}}",
+      "reusable": "Dùng nhiều lần",
+      "reusableDetails": "dùng nhiều lần",
+      "revoke": "Thu hồi token",
+      "revoking": "Đang thu hồi",
+      "roll": "Tạo lại token",
+      "scope": "Phạm vi {scope}",
+      "scopeFull": "Toàn bộ dự án",
+      "scopeKeywords": "Từ khóa",
+      "security": {
+        "cloud": "Token chỉ cấp quyền nhập dữ liệu vào dự án này, tuyệt đối không cấp quyền truy cập nhà cung cấp hay thanh toán của bạn. Token tự động hết hạn và bạn có thể thu hồi bất cứ lúc nào trước khi dùng.",
+        "instance": "Token chỉ cấp quyền nhập dữ liệu vào dự án này, tuyệt đối không cấp quyền truy cập thông tin xác thực của nhà cung cấp. Token tự động hết hạn và bạn có thể thu hồi bất cứ lúc nào trước khi dùng."
+      },
+      "singleUse": "Dùng một lần",
+      "singleUseDetails": "dùng một lần",
+      "scopeLabel": "Phạm vi",
+      "targetProject": "Dự án đích",
+      "tryAgain": "Thử lại",
+      "valueHidden": "Hãy sao chép token này ngay bây giờ. Vì lý do bảo mật, token không thể hiển thị lại sau khi bạn làm mới hoặc rời khỏi trang này."
+    },
+    "reachability": {
+      "copy": "Sao chép lệnh",
+      "destinationFollowUp": "Dùng URL HTTPS được tạo làm \"URL đích\" trên hệ thống nguồn và giữ lệnh chạy cho đến khi quá trình chuyển hoàn tất. <learnMore>Tìm hiểu thêm</learnMore>.",
+      "intro": "Địa chỉ này chỉ truy cập được trên máy này. Hãy công khai tạm thời bằng Quick Tunnel.",
+      "runningLocal": "Đang chạy cục bộ?",
+      "sourceFollowUp": "Dán URL HTTPS được tạo vào đây, sau đó chạy lại bước kiểm tra tương thích. <learnMore>Tìm hiểu thêm</learnMore>.",
+      "unreachable": "Nếu bản cài đặt này không truy cập được đích, hãy dùng Cloudflare Tunnel tạm thời hoặc nhập gói ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Đã chuyển xong. {visibility, select, none {} other {{visibility} }}Hãy kết nối lại nhà cung cấp để tiếp tục kiểm tra.",
+        "imported": "Đã nhập {items}. {visibility, select, none {} other {{visibility} }}Hãy kết nối lại nhà cung cấp để tiếp tục kiểm tra.",
+        "importedWithSkipped": "Đã nhập {items}. Bỏ qua {skipped}. {visibility, select, none {} other {{visibility} }}Hãy kết nối lại nhà cung cấp để tiếp tục kiểm tra.",
+        "visibilityNote": "{count, plural, other {# dòng lịch sử nhận được có độ sâu không xác định.}} Các lần kiểm tra có độ sâu không xác định không cập nhật Mức độ hiển thị. Các từ khóa bị ảnh hưởng vẫn được tính vào tổng độ phủ."
+      },
+      "counts": {
+        "alertRules": "{count, plural, other {# quy tắc cảnh báo}}",
+        "alertRulesSkipped": "{count, plural, other {# quy tắc cảnh báo}}",
+        "competitors": "{count, plural, other {# đối thủ cạnh tranh}}",
+        "competitorsSkipped": "{count, plural, other {# đối thủ cạnh tranh}}",
+        "history": "{count, plural, other {# dòng lịch sử}}",
+        "historySkipped": "{count, plural, other {# dòng lịch sử}}",
+        "historyUnknownDepth": "{count, plural, other {# dòng lịch sử nhận được có độ sâu không xác định}}",
+        "keywords": "{count, plural, other {# từ khóa}}",
+        "keywordsCreated": "{count, plural, other {# từ khóa mới}}",
+        "keywordsSkipped": "{count, plural, other {# từ khóa}}",
+        "notificationPreferences": "{count, plural, other {# tùy chọn thông báo}}",
+        "notificationPreferencesSkipped": "{count, plural, other {# tùy chọn thông báo}}",
+        "savedViews": "{count, plural, other {# chế độ xem đã lưu}}",
+        "savedViewsSkipped": "{count, plural, other {# chế độ xem đã lưu}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, other {# quy tắc cảnh báo đã nhập}}",
+        "alertRulesSkipped": "{count, plural, other {# quy tắc cảnh báo bị bỏ qua}}",
+        "competitors": "{count, plural, other {# đối thủ cạnh tranh đã nhập}}",
+        "competitorsSkipped": "{count, plural, other {# đối thủ cạnh tranh bị bỏ qua}}",
+        "history": "{count, plural, other {# dòng lịch sử đã nhập}}",
+        "historySkipped": "{count, plural, other {# dòng lịch sử bị bỏ qua}}",
+        "historyUnknownDepth": "{count, plural, other {# dòng lịch sử nhận được có độ sâu không xác định}}",
+        "keywords": "{count, plural, other {# từ khóa đã nhập}}",
+        "keywordsCreated": "{count, plural, other {# từ khóa mới được tạo}}",
+        "keywordsSkipped": "{count, plural, other {# từ khóa bị bỏ qua}}",
+        "notificationPreferences": "{count, plural, other {# tùy chọn thông báo đã nhập}}",
+        "notificationPreferencesSkipped": "{count, plural, other {# tùy chọn thông báo bị bỏ qua}}",
+        "savedViews": "Đã nhập {count, plural, other {# chế độ xem đã lưu}}",
+        "savedViewsSkipped": "{count, plural, other {# chế độ xem đã lưu bị bỏ qua}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Tải xuống nhật ký lỗi",
+      "failed": {
+        "fallback": "Không thể hoàn tất việc nhập. Hãy tạo token mới và đẩy lại.",
+        "followUp": "Mọi thứ đã được nhập vẫn được giữ trong dự án này.",
+        "stopped": "Quá trình chuyển dừng ở {progress, number}%.",
+        "timedOut": "Việc nhập đã hết thời gian chờ. Hãy tạo token mới và đẩy lại."
+      },
+      "importingDescription": "Đang chuyển từ khóa, lịch sử thứ hạng, thẻ và quy tắc cảnh báo vào dự án này.",
+      "importingPill": "Đang chuyển",
+      "importingTitle": "Đang chuyển dữ liệu",
+      "importJob": "Tác vụ nhập",
+      "newToken": "Token mới",
+      "notesPill": "Ghi chú",
+      "notesTitle": "Đã khôi phục kèm ghi chú",
+      "openProject": "Mở dự án",
+      "pending": "đang chờ",
+      "readyDescription": "Chia sẻ token dùng một lần với hệ thống nguồn để bắt đầu chuyển dữ liệu.",
+      "readyPill": "Sẵn sàng",
+      "readyTitle": "Sẵn sàng nhận",
+      "receivingDescription": "Đang nhận gói xuất từ {source}.",
+      "receivingPill": "Đang nhận",
+      "receivingTitle": "Đang nhận gói",
+      "retryFromSource": "Sau đó đẩy lại từ nguồn.",
+      "successPill": "Xong",
+      "successTitle": "Chuyển dữ liệu hoàn tất",
+      "failedPill": "Thất bại",
+      "failedTitle": "Chuyển dữ liệu thất bại"
+    }
+  }
+}

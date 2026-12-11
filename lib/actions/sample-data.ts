@@ -53,7 +53,7 @@ export async function installSampleData() {
       "Only instance administrators can load sample projects.",
     );
   }
-  authorize(actor, "create", { ownerId: actor.id, requiredRole: "member", type: "project" });
+  authorize(actor, "create", { requiredRole: "member", type: "project" });
 
   const result = await prisma.$transaction(async (tx) => {
     const lockKey = `sample:${actor.id}`;

@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Conversies worden één keer vastgelegd voor dit project. Elke gekoppelde analyticsbron houdt eigen dagtotalen bij, en de primaire bron is de standaardweergave.",
+    "sources": {
+      "title": "Bronnen",
+      "description": "Kies de primaire bron voor de standaardweergave. Bij een wijziging blijven de gegevens van elke bron behouden en wordt een notitie aan de grafiek toegevoegd.",
+      "connected": "Gekoppeld",
+      "notConnected": "Niet gekoppeld",
+      "connect": "Koppelen",
+      "primary": "Primair",
+      "primaryFor": "Primaire bron: {source}",
+      "last28": "{count} in de afgelopen 28 dagen",
+      "lastDay": "Laatste dag met gegevens: {date}",
+      "noData": "Nog geen conversiegegevens",
+      "ga4Together": "GA4 rapporteert alle belangrijke gebeurtenissen samen.",
+      "plausibleOrganic": "Doelconversies uit organisch zoeken, één dagtotaal per landingspagina.",
+      "syncNow": "Nu synchroniseren",
+      "syncing": "Synchroniseren...",
+      "syncError": "De bron kon niet worden gesynchroniseerd.",
+      "syncActivation": "Voor het synchroniseren van deze bron is een betaald plan nodig. Activeer een betaald plan om te synchroniseren. Al geïmporteerde gegevens blijven beschikbaar.",
+      "confirmTitle": "Primaire conversiebron wijzigen?",
+      "confirmBody": "Grafieken gebruiken {source} als standaardweergave. Bestaande gegevens blijven behouden en er komt een notitie bij, zodat een sprong te verklaren is.",
+      "confirmAction": "Primaire bron wijzigen",
+      "cancel": "Annuleren",
+      "error": "De primaire bron kon niet worden opgeslagen."
+    },
+    "comparison": {
+      "title": "Alle bronnen naast elkaar",
+      "description": "Ingeschakelde conversies in de afgelopen 28 dagen, één kolom per gekoppelde bron.",
+      "goal": "Conversie",
+      "primary": "Primair",
+      "notReported": "Niet gerapporteerd",
+      "empty": "Geen ingeschakelde conversies in de afgelopen 28 dagen.",
+      "tableLabel": "Conversies per bron"
+    },
+    "goals": {
+      "title": "Conversies",
+      "description": "Hernoem een conversie voor dit project, of laat die niet meer meetellen. De naam in de tool blijft de naam die de bron rapporteert.",
+      "emptyTitle": "Nog geen conversies",
+      "emptyDescription": "Zodra een gekoppelde bron een conversie rapporteert, verschijnt die hier.",
+      "sourceName": "Naam in de tool",
+      "displayNameLabel": "Weergavenaam voor {name}",
+      "enabled": "Ingeschakeld",
+      "countsRevenue": "Telt omzet mee",
+      "last28": "Afgelopen 28 dagen",
+      "error": "De conversie kon niet worden opgeslagen."
+    }
+  }
+}

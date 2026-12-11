@@ -40,9 +40,9 @@
         "inDraft": "In draft",
         "metric": "{value, number}",
         "metricUnavailable": "-",
-        "monthlyChecks": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo",
-        "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ < {minimum, number, ::currency/USD}/mo",
-        "monthlyChecksCost": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, number} checks/mo ~ {cost, number, ::currency/USD}/mo",
+        "monthlyChecks": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo",
+        "monthlyChecksCostBelowCent": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ < {minimum, number, ::currency/USD}/mo",
+        "monthlyChecksCost": "+{count, plural, one {# keyword} other {# keywords}} = +{checks, plural, one {# check} other {# checks}}/mo ~ {cost, number, ::currency/USD}/mo",
         "query": "Query",
         "selected": "{count, plural, one {# selected} other {# selected}}",
         "selectionCount": "+{count, plural, one {# keyword} other {# keywords}}",
@@ -92,7 +92,7 @@
         "top": "Top 3 by traffic",
         "tracked": "Already tracked",
         "use": "Use {count, plural, one {# keyword} other {# keywords}}",
-        "variants": "+{count, number} variants",
+        "variants": "+{count, plural, one {# variant} other {# variants}}",
         "volume": "Volume"
       },
       "csvWizard": {
@@ -134,7 +134,7 @@
         "checkingRows": "Checking rows before import.",
         "reviewReady": "{rows, plural, one {# valid row ready} other {# valid rows ready}} after removing {duplicates, plural, =0 {no duplicates} one {# duplicate} other {# duplicates}} from this file.",
         "complete": "Import complete",
-        "summary": "{created, number} added, {skipped, number} skipped, {failed, number} failed.",
+        "summary": "{created, plural, one {# added} other {# added}}, {skipped, plural, one {# skipped} other {# skipped}}, {failed, plural, one {# failed} other {# failed}}.",
         "keyword": "keyword",
         "title": "Import keywords",
         "subtitle": "Bulk-add keywords from CSV or XLSX.",
@@ -166,7 +166,7 @@
         "dropzone": {
           "readError": "Could not read the CSV file.",
           "drop": "Drop CSV or XLSX here",
-          "accept": "CSV or XLSX",
+          "accept": "CSV, TSV, TXT, or XLSX",
           "parsed": "{count, plural, one {# keyword parsed} other {# keywords parsed}}",
           "inMemory": "Files are parsed in memory for import and never stored."
         },
@@ -269,7 +269,7 @@
           "minutesAgo": "{count, number}m ago",
           "hoursAgo": "{count, number}h ago",
           "yesterday": "yesterday",
-          "daysAgo": "{count, number}d ago",
+          "daysAgo": "{count, plural, other {#d ago}}",
           "changeUp": "Up {count, number}",
           "changeDown": "Down {count, number}",
           "noChange": "No change",
@@ -856,7 +856,7 @@
           "researchOneAtATime": "Research one keyword at a time.",
           "toolbar": "Actions for selected keywords",
           "relative": {
-            "daysAgo": "{count, number}d ago",
+            "daysAgo": "{count, plural, other {#d ago}}",
             "hoursAgo": "{count, number}h ago",
             "justNow": "just now",
             "minutesAgo": "{count, number}m ago",
@@ -864,7 +864,7 @@
           },
           "sourceAria": "{source} / {location}",
           "snapshotStale": "Saved snapshot is getting stale",
-          "variants": "+{count, number} variants",
+          "variants": "+{count, plural, one {# variant} other {# variants}}",
           "emptyTitle": "Nothing saved yet",
           "emptyDescription": "Keep keyword ideas here until you’re ready to track them.",
           "browseResearch": "Find keyword ideas",
@@ -968,7 +968,7 @@
           "locationNoMatching": "No matching locations. Try another name or select the country.",
           "locationRegion": "Region",
           "locationCity": "City",
-          "marketLimit": "This project can track up to {count, number} markets.",
+          "marketLimit": "This project can track up to {count, plural, one {# market} other {# markets}}.",
           "marketsAddFailed": "Markets could not be added.",
           "marketArchived": "Market {market} is not tracked by this project. Add it in Markets first.",
           "marketUnavailableResearch": "no volume/KD",
@@ -996,8 +996,15 @@
           "marketDrawerTitle": "Markets and devices",
           "marketDrawerKeywordDescription": "This keyword is tracked for every selected market and device.",
           "marketDrawerTargetChange": "Keyword target change",
-          "marketDrawerChecksPerRun": "{markets, plural, one {# market} other {# markets}} x {devices, plural, one {# device} other {# devices}} = {checks, number} checks per run",
-          "marketDrawerSelectionRequired": "Select at least one market and device."
+          "marketDrawerChecksPerRun": "{markets, plural, one {# market} other {# markets}} x {devices, plural, one {# device} other {# devices}} = {checks, plural, one {# check} other {# checks}} per run",
+          "marketDrawerSelectionRequired": "Select at least one market and device.",
+          "uploadFile": "CSV or TXT",
+          "quotaCount": "{count} / {max}",
+          "duplicateLines": "{count} duplicate(s) in list",
+          "alreadyTracked": "{count} already tracked",
+          "tooLongLines": "{count} over {max} chars",
+          "addedToast": "{created} keyword(s) added",
+          "addedWithSkippedToast": "{created} added, {skipped} already tracked"
         }
       }
     }

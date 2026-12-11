@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "Sovellus ei voinut näyttää tätä sivua. Lataa uudelleen ja yritä uudestaan.",
+      "retry": "Lataa sovellus uudelleen",
+      "title": "Jokin meni vikaan"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Takaisin sovellukseen",
+        "description": "Sijoitusseuranta ei saanut tätä pyyntöä valmiiksi. Yritä uudelleen tai palaa sovellukseen siksi aikaa, kun tämä näkymä palautuu.",
+        "retry": "Yritä uudelleen",
+        "status": "500 - palvelinvirhe",
+        "title": "Sijoitusseurannassa tapahtui virhe"
+      },
+      "notFound": {
+        "backToApp": "Takaisin sovellukseen",
+        "description": "Tämä sivu on voinut siirtyä, tai sitä ei ole koskaan ollut olemassa.",
+        "status": "404 - ei löydy",
+        "title": "Tämä sivu ei ole käytettävissä"
+      }
+    }
+  }
+}

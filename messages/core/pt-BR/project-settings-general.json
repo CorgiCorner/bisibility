@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Depois da confirmação",
+      "cancel": "Cancelar",
+      "competitorHistory": "Resultados antigos de concorrentes continuam ligados ao domínio antigo; os novos comparam com o novo.",
+      "confirmationFirst": "Deixe a confirmação em branco para definir o primeiro domínio",
+      "confirmationFirstError": "Deixe a confirmação em branco para definir o primeiro domínio deste projeto.",
+      "confirmationMustMatch": "A confirmação deve corresponder a {domain}.",
+      "confirmationWithDomain": "Digite {domain} para confirmar",
+      "confirm": "Confirmar alteração de domínio",
+      "confirming": "Confirmando",
+      "description": "Altera qual domínio este projeto acompanha em novas verificações.",
+      "error": "Não foi possível alterar o domínio.",
+      "futureChecks": "Verificações anteriores não mudam. Novas verificações usam o novo domínio e seus subdomínios.",
+      "newDomain": "Novo domínio",
+      "title": "Confirmar um novo domínio do projeto",
+      "recommendNewProjectTitle": "Melhor para projetos ainda sem dados",
+      "recommendNewProjectBody": "Se o projeto já tiver histórico, crie um novo projeto para não misturar dados do domínio antigo e do novo.",
+      "createNewProject": "Criar um novo projeto",
+      "learnMoreDocs": "Como a troca de domínio afeta o histórico"
+    },
+    "projectDetails": {
+      "changeDomain": "Alterar domínio",
+      "copyProjectId": "Copiar ID do projeto",
+      "description": "Nome, domínio e ID deste projeto.",
+      "domain": "Domínio",
+      "domainHelp": "Uma verificação considera o resultado como seu quando este domínio aparece nele. A alteração exige confirmação.",
+      "name": "Nome do projeto",
+      "nameRequired": "Informe um nome de projeto.",
+      "nameTooLong": "Nomes de projeto têm no máximo 120 caracteres.",
+      "projectId": "ID do projeto",
+      "saveError": "Não foi possível salvar os detalhes do projeto.",
+      "title": "Detalhes do projeto"
+    },
+    "validation": {
+      "confirmationTooLong": "A confirmação tem no máximo 253 caracteres.",
+      "domainTooLong": "Domínios têm no máximo 253 caracteres.",
+      "invalidDomain": "Informe um domínio como example.com."
+    },
+    "domainVerification": {
+      "title": "Verificação de domínio",
+      "description": "Verifique a propriedade para liberar recursos do seu domínio.",
+      "verifiedDns": "Verificado por DNS",
+      "verifiedSearch": "Verificado pelo Search Console",
+      "unverified": "Não verificado",
+      "recordHost": "Host do registro TXT",
+      "recordValue": "Valor do registro TXT",
+      "copy": "Copiar valor",
+      "startDns": "Usar DNS TXT",
+      "startSearch": "Usar o Search Console",
+      "check": "Verificar agora",
+      "error": "Não foi possível atualizar a verificação do domínio. Tente novamente.",
+      "copied": "Copiado.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Adicione o registro TXT acima no Cloudflare DNS com o status de Proxy definido como Somente DNS (TTL Auto) e clique em Verificar agora.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Conecte uma propriedade verificada do Google Search Console para este domínio e depois clique em Verificar agora.",
+      "searchConsoleConnect": "Conectar Google Search Console",
+      "notFound": "Comprovação de verificação ainda não encontrada. Adicione o registro ou conecte o Search Console e tente novamente.",
+      "recordFullHost": "Host completo"
+    }
+  }
+}

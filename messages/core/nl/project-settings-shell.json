@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Opslaan",
+      "saved": "Opgeslagen"
+    },
+    "mobileSectionLabel": "Instellingensectie",
+    "navigationLabel": "Instellingensecties",
+    "search": {
+      "empty": "Geen instellingen gevonden. Probeer tijdzone, API-sleutel of budget.",
+      "label": "Instellingen zoeken",
+      "placeholder": "Instellingen zoeken...",
+      "results": "{count, plural, one {# instelling gevonden} other {# instellingen gevonden}}",
+      "resultsLabel": "Overeenkomende instellingen",
+      "sections": {
+        "providerConnections": "Providers / Verbindingen",
+        "providerUsage": "Providers / Verbruik"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-sleutels",
+          "keywords": "api-sleutel token toegang inloggegevens"
+        },
+        "applicationPlan": {
+          "label": "Applicatieplan",
+          "keywords": "facturering prijs abonnement cloud zelf hosten"
+        },
+        "checkFrequency": {
+          "label": "Controlefrequentie",
+          "keywords": "planning handmatig dagelijks wekelijks maandelijks cron automatisch"
+        },
+        "competitors": {
+          "label": "Concurrenten en merkaliassen",
+          "keywords": "concurrentie vermeldingen citaties"
+        },
+        "defaultDevice": {
+          "label": "Standaardapparaat",
+          "keywords": "mobiel desktop"
+        },
+        "defaultLocation": {
+          "label": "Standaardlocatie",
+          "keywords": "land stad markt regio taal"
+        },
+        "defaultSerpDepth": {
+          "label": "Standaard SERP-diepte",
+          "keywords": "top 10 20 50 100 positiecheck resultaten"
+        },
+        "deployWebhooks": {
+          "label": "Deploy-webhooks",
+          "keywords": "eindpunt geheime sleutel deploy-hook webhook"
+        },
+        "domainMatching": {
+          "label": "Domeinovereenkomst",
+          "keywords": "subdomein exact hoofddomein url bereik"
+        },
+        "experimentalFeatures": {
+          "label": "Experimentele functies",
+          "keywords": "modules preview beta alpha functies"
+        },
+        "members": {
+          "label": "Leden en uitnodigingen",
+          "keywords": "gebruikers uitnodiging rol toegang rechten"
+        },
+        "notificationChannels": {
+          "label": "Meldingskanalen",
+          "keywords": "e-mail slack webhook alerts samenvatting"
+        },
+        "projectManagement": {
+          "label": "Projectbeheer",
+          "keywords": "back-up export migratie zelf hosten verwijderen project audit geschiedenis"
+        },
+        "projectName": {
+          "label": "Projectnaam",
+          "keywords": "hernoemen project werkruimte"
+        },
+        "providerBudgets": {
+          "label": "Providerbudgetten en verbruik",
+          "keywords": "toewijzing uitgaven kosten saldo quotum credits zoekopdrachten limiet"
+        },
+        "providerConnections": {
+          "label": "Providerverbindingen",
+          "keywords": "koppelen ontkoppelen inloggegevens dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Tijdzone van de planning",
+          "keywords": "tijdzone klok utc"
+        },
+        "searchDataSync": {
+          "label": "Synchronisatie van zoekdata",
+          "keywords": "gsc bewaartermijn maanden import pauze tempo"
+        },
+        "stopOnMatch": {
+          "label": "Positiechecks stoppen bij de eerste treffer",
+          "keywords": "domein eerste treffer diepte kosten"
+        },
+        "tagsAndSegments": {
+          "label": "Tags",
+          "keywords": "organiseren pagina’s zoekwoorden labels regels samenvoegen segmenten"
+        },
+        "conversions": {
+          "label": "Conversies",
+          "keywords": "conversie doel primaire bron belangrijke gebeurtenissen omzet"
+        },
+        "urlInspectionLimit": {
+          "label": "Limiet voor URL-inspectie",
+          "keywords": "dagelijks quotum indexering google search console"
+        },
+        "websiteDomain": {
+          "label": "Websitedomein",
+          "keywords": "website url domein wijzigen"
+        },
+        "projectContext": {
+          "label": "Project Context",
+          "keywords": "bedrijf doelgroep producten doelen agents context"
+        },
+        "businessLocations": {
+          "label": "Bedrijfslocaties",
+          "keywords": "bedrijf vestiging locatie cid place id lokaal onderwerp"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Geavanceerd",
+      "billing": "Facturering",
+      "usage": "Verbruik",
+      "competitors": "Concurrenten",
+      "dataSources": "Gegevensbronnen",
+      "conversions": "Conversies",
+      "developers": "Ontwikkelaars",
+      "experimental": "Experimenteel",
+      "general": "Algemeen",
+      "tags": "Tags",
+      "notifications": "Meldingen",
+      "team": "Team",
+      "tracking": "Positietracking",
+      "context": "Project Context",
+      "businessLocations": "Bedrijfslocaties"
+    },
+    "groups": {
+      "project": "Project",
+      "measurement": "Metingen",
+      "team": "Team en facturering",
+      "administration": "Beheer"
+    }
+  }
+}

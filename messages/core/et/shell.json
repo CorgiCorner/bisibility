@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Toimingud",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: lisa märksõna",
+        "exportKeywords": "Rank Tracker: ekspordi märksõnad",
+        "importCsv": "Rank Tracker: impordi CSV",
+        "signOut": "Logi välja",
+        "toggleTheme": "Vaheta teemat",
+        "newProject": "New project"
+      },
+      "close": "sulge",
+      "closeAriaLabel": "Sulge käsupalett",
+      "dialogAriaLabel": "Käsupalett",
+      "groups": {
+        "keywords": "Märksõnad",
+        "markets": "Turud",
+        "navigate": "Navigeeri",
+        "onThisPage": "Sellel lehel",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Konto",
+        "downloadFile": "Laadi fail alla",
+        "goTo": "Mine",
+        "keyword": "Märksõna",
+        "market": "Turg",
+        "newKeyword": "Uus märksõna",
+        "theme": "Teema",
+        "uploadFile": "Laadi fail üles",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} ({market})",
+      "navigation": {
+        "docs": "Dokumentatsioon ja isemajutus"
+      },
+      "noMatches": "Vasteid ei leitud",
+      "open": "ava",
+      "placeholder": "Otsi märksõnu, vaateid ja toiminguid...",
+      "search": "Otsi",
+      "searchTooltip": "Otsi ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Ahenda külgriba",
+      "expandSidebar": "Laienda külgriba",
+      "badges": {
+        "experimental": "Katsejärgus",
+        "new": "uus"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Jälgi positsioone ning uuri märksõnu, veebilehti, tagasilinke ja lehe tervist."
+        },
+        "ai": {
+          "label": "AI-nähtavus",
+          "tag": "AI",
+          "tooltip": "Jälgi brändi nähtavust AI-vastustes."
+        },
+        "reports": {
+          "label": "Andmed ja aruanded",
+          "tag": "ANDMED",
+          "tooltip": "Vaata ühendatud otsinguandmeid ja salvestatud aruandeid."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Projekti seadistus ja jagatud toimingud."
+        }
+      },
+      "items": {
+        "alerts": "Märguanded",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurendid",
+        "dashboard": "Töölaud",
+        "domainOverview": "Domain Overview",
+        "install": "Paigaldus",
+        "integrations": "Teenusepakkujad",
+        "keywordResearch": "Märksõnauuring",
+        "markets": "Turud",
+        "rankTracker": "Rank Tracker",
+        "runs": "Käivitused",
+        "schedules": "Ajakavad",
+        "usage": "Kasutus",
+        "pages": "Lehed",
+        "searchConsole": "Search Console",
+        "annotations": "Märkmed",
+        "settings": "Seaded",
+        "aiVisibility": "Brändi nähtavus",
+        "promptResearch": "Promptiuuring",
+        "promptExplorer": "Mudelite katseala",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekti kontekst",
+        "agentReports": "Aruanded",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-katseala"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai otsing",
+          "promptTracker": "promptide jälgija",
+          "promptResearch": "promptiuuring",
+          "brandVisibility": "brändi nähtavus"
+        },
+        "modelPlayground": {
+          "promptPlayground": "prompti katseala",
+          "compareModels": "võrdle mudeleid",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agendi aruanded"
+        }
+      },
+      "menu": "Menüü"
+    },
+    "notifications": {
+      "empty": "Teavitusi pole",
+      "markAllRead": "Märgi kõik loetuks",
+      "markReadError": "Teavitusi ei õnnestunud loetuks märkida. Proovi uuesti.",
+      "title": "Teavitused",
+      "incident": {
+        "title": "Teenusepakkuja kinnitusandmete ülevaatus",
+        "resolved": "Teenusepakkuja kinnitusandmete ülevaatus on lõpetatud.",
+        "noRepeat": "Neid kontrolle ei proovitud automaatselt uuesti.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# tulemus ülevaatusel} other {# tulemust ülevaatusel}}",
+        "resultRecoveredCount": "{count, plural, one {# taastatud tulemus} other {# taastatud tulemust}}",
+        "resultPartialCount": "{count, plural, one {# osaline tulemus} other {# osalist tulemust}}",
+        "resultProviderErrorCount": "{count, plural, one {# teenusepakkuja viga} other {# teenusepakkuja viga}}",
+        "resultMissingCount": "{count, plural, one {# puuduv tulemus} other {# puuduvat tulemust}}",
+        "costMeasuredCount": "{count, plural, one {# kontrolli kulu mõõdetud} other {# kontrolli kulu mõõdetud}}",
+        "costUnknownCount": "{count, plural, one {# kontrolli kulu teadmata} other {# kontrolli kulu teadmata}}",
+        "costUnderReviewCount": "{count, plural, one {# kontrolli kulu ülevaatusel} other {# kontrolli kulu ülevaatusel}}",
+        "costConflictCount": "{count, plural, one {# kontrolli kulu vastuolus} other {# kontrolli kulu vastuolus}}"
+      },
+      "summary": {
+        "manualTitle": "Käsitsi kontrolli kokkuvõte",
+        "scheduledTitle": "Ajastatud kontrollid: {window} UTC",
+        "down": "{count, plural, one {# langes} other {# langes}}",
+        "up": "{count, plural, one {# tõusis} other {# tõusis}}",
+        "failed": "{count, plural, one {# ebaõnnestus} other {# ebaõnnestus}}",
+        "under_review": "{count, plural, one {# ülevaatusel} other {# ülevaatusel}}",
+        "unchanged": "{count, plural, one {# muutuseta} other {# muutuseta}}",
+        "new": "{count, plural, one {# uus} other {# uut}}",
+        "linkedIncidents": "{count, plural, one {# seotud intsident} other {# seotud intsidenti}}",
+        "clientScheduledTitle": "Ajastatud kontrollid: {window} ({timeZone})",
+        "viewRuns": "Vaata käivitusi",
+        "viewIncident": "Vaata intsidenti"
+      },
+      "openIncidents": "Avatud intsidendid",
+      "allNotifications": "Kõik teavitused",
+      "filterError": "Avatud intsidente ei õnnestunud laadida.",
+      "allTab": "Kõik",
+      "incidentsTab": "Intsidendid",
+      "accountBlock": {
+        "title": "Teenusepakkuja {provider} ühendus on peatatud",
+        "body": "Kontrolli teenusepakkuja kontot jaotises „Teenusepakkujad“. Sinu olemasolev ajakava on alles.",
+        "resolvedTitle": "Teenusepakkuja {provider} konto on kinnitatud",
+        "resolvedBody": "Tulevased kontrollid saavad seda ühendust kasutada, arvestades võimalikke pooleliolevaid arvelduspiiranguid. Vahelejäänud kontrolle ei proovita automaatselt uuesti.",
+        "billing": "Kontrolli teenusepakkuja konto makset või vaba mahtu jaotises „Teenusepakkujad“.",
+        "credentials": "Palu projekti omanikul uuendada teenusepakkuja juurdepääsuandmeid jaotises „Teenusepakkujad“.",
+        "restricted": "Kontrolli teenusepakkuja konto õigusi jaotises „Teenusepakkujad“."
+      }
+    },
+    "operations": {
+      "actionError": "Seda toimingut ei õnnestunud uuendada. Värskenda lehte ja proovi uuesti.",
+      "activity": "Tegevus",
+      "closeActivity": "Sulge tegevus",
+      "gsc": {
+        "states": {
+          "completed": "Valmis",
+          "delayed": "Viibib",
+          "failed": "Ebaõnnestus",
+          "importing": "Importimine",
+          "paused": "Peatatud",
+          "queued": "Järjekorras",
+          "reconnectRequired": "Vajab uuesti ühendamist",
+          "statusUnavailable": "Olek pole saadaval",
+          "waitingForData": "Andmete ootel",
+          "waitingForGoogle": "Google’i ootel"
+        },
+        "title": "Search Console’i import"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Selle kuu teatatud teenusepakkuja kulu (UTC): {spent}. Projekti kuine eelarvepiirmäär: {cap}. Vaata kasutusest üle kehtivad piirmäärad ja lahendamata arveldused.",
+          "budgetWithoutAmounts": "Kasutus vajab ülevaatamist. Kontrolli enne uuesti proovimist eelarvet ja lahendamata arveldusi.",
+          "keywordArchived": "See märksõna arhiveeriti enne kontrolli algust, seega peatati kontroll enne kulude tekkimist.",
+          "marketInactive": "Selle märksõna turg on peatatud, seega peatati kontroll enne kulude tekkimist.",
+          "noProvider": "Selle käivituse alustamiseks vaata jaotises „Teenusepakkujad“ üle valitud andmeallikas.",
+          "providerUnavailable": "Teenusepakkuja pole praegu kättesaadav. Käivitus algab iseenesest, kui ühendus taastub.",
+          "waiting": "See käivitus ootab alustamist. See jätkub automaatselt esimesel võimalusel.",
+          "workerCloud": "Taustaprotsess pole praegu kättesaadav. Käivitus algab iseenesest, kui ühendus taastub.",
+          "workerSelfHost": "Taustaprotsess ei tööta. Taaskäivita see ja käivitus algab iseenesest."
+        },
+        "keywordCount": "{count, plural, one {# märksõna} other {# märksõna}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "kõik jälgitavad märksõnad",
+          "filter": "filter",
+          "legacy_schedule": "ajakava",
+          "rerun": "korduskäivituse valik",
+          "retry_failed": "ebaõnnestunud kontrolliga sihtobjektid",
+          "scheduled_due": "tähtajani jõudnud ajakava kirjed",
+          "selected": "valitud märksõnad",
+          "single": "üks märksõna"
+        },
+        "targetUnit": "{count, plural, one {sihtobjekt} other {sihtobjekti}}",
+        "titles": {
+          "api": "API-käivitus",
+          "manual": "Käsitsi käivitus",
+          "retry": "Korduskäivitus",
+          "scheduled": "Ajastatud käivitus"
+        }
+      },
+      "emptyDescription": "Ühtegi positsioonikontrolli ega importi pole käimas. Lõpetatud positsioonikontrollid leiad jaotisest „Käivitused“, impordid jaotisest „Search Console“.",
+      "emptyTitle": "Aktiivseid toiminguid pole",
+      "pillAria": "{count, plural, =0 {Toiminguid pole} one {# toiming {state}, ava tegevus} other {# toimingut {state}, ava tegevus}}",
+      "pillTitle": "{count, plural, =0 {Toiminguid pole} one {# toiming {state}} other {# toimingut {state}}}",
+      "runs": "Käivitused",
+      "stale": "Reaalajas uuendused pole saadaval. Kuvatakse viimati teadaolevad toimingud.",
+      "states": {
+        "blocked": "blokeeritud",
+        "failed": "ebaõnnestunud",
+        "running": "käimas",
+        "waiting": "ootel"
+      },
+      "viewAll": "Vaata kõiki käivitusi",
+      "recent": {
+        "title": "Hiljutised käivitused",
+        "pill": "hiljutised",
+        "dismiss": "Sulge",
+        "counts": "{completed, plural, one {# valmis} other {# valmis}} · {up, plural, one {# tõusis} other {# tõusis}} · {down, plural, one {# langes} other {# langes}} · {failed, plural, one {# ebaõnnestus} other {# ebaõnnestus}}",
+        "underReview": "{count, number} ülevaatusel",
+        "incident": "Vaata intsidenti",
+        "outcomes": {
+          "succeeded": "Valmis",
+          "partial": "Osaliselt valmis",
+          "failed": "Ebaõnnestus",
+          "deferred": "Edasi lükatud",
+          "unconfirmed": "Kinnitamata"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Prooviperiood",
+      "trialDaysShort": "{days, plural, one {Prooviperiood · # päev} other {Prooviperiood · # päeva}}",
+      "trialDays": "{days, plural, one {Prooviperiood · # päev alles} other {Prooviperiood · # päeva alles}}",
+      "free": "Free",
+      "freeTitle": "Pakett Free. Sinu seadistus on salvestatud ja kontrolle ei käivitata. Käivitamiseks aktiveeri tasuline pakett."
+    },
+    "userMenu": {
+      "accountMenu": "Kontomenüü",
+      "accountSettings": "Konto seaded",
+      "discord": "Discord",
+      "docs": "Dokumentatsioon ja isemajutus",
+      "feedback": "Saada tagasisidet",
+      "homepage": "Avaleht",
+      "github": "GitHub",
+      "roleInProject": "{role} projektis {project}",
+      "roles": {
+        "admin": "Administraator",
+        "auditor": "Audiitor",
+        "member": "Liige",
+        "owner": "Omanik",
+        "viewer": "Vaataja"
+      },
+      "signOut": "Logi välja",
+      "signOutError": "Väljalogimine ebaõnnestus. Proovi uuesti.",
+      "fallbackName": "Sinu konto",
+      "opensInNewTab": "{label} (avaneb uuel vahelehel)",
+      "activity": "Tegevus ja märgid"
+    },
+    "market": {
+      "add": "Lisa turg",
+      "all": "Kõik aktiivsed turud",
+      "count": "{count, plural, =0 {tühi} one {# märksõna} other {# märksõna}}",
+      "dialog": "Vaheta turgu",
+      "empty": "Lisa oma esimene turg, et valida, kus ja mis keeles märksõnu jälgida.",
+      "find": "Otsi turgu",
+      "findPlaceholder": "Otsi turgu...",
+      "list": "Turud",
+      "noMatches": "Ükski turg ei vasta otsingule.",
+      "noMarkets": "Turge pole",
+      "paused": "Peatatud"
+    },
+    "header": {
+      "toolbar": "Päise juhtelemendid",
+      "changeContext": "Vaheta konteksti",
+      "copyRunId": "Kopeeri käivituse ID",
+      "gettingStartedProgress": "Alustamine: {settled} / {total, plural, one {# samm} other {# sammu}} valmis",
+      "noMarkets": "Turge pole",
+      "subtitles": {
+        "account": "Halda oma bisibility kasutajakontot projekti seadetest eraldi.",
+        "alerts": "Saa teavitusi, kui positsioonid muutuvad.",
+        "audit": "Vaata projekti muudatusi ja turvasündmusi.",
+        "backlinks": "Vaata, kes veebilehele viitab ja mis on muutunud. Iga käivituse hinda näed enne alustamist.",
+        "competitors": "Võrdle konkurente oma jälgitavate märksõnade lõikes.",
+        "docs": "bisibility paigaldamine, seadistamine ja isemajutus.",
+        "domainOverview": "Analüüsi mis tahes domeeni hinnangulist orgaanilist nähtavust.",
+        "gettingStartedComplete": "Valmis. Kõik allolev on valikuline.",
+        "gettingStartedIncomplete": "Neli sammu esimeste positsioonideni.",
+        "integrations": "Ühenda andmepakkujad ja analüütikaallikad.",
+        "install": "Lase oma AI-agendil, redaktoril või skriptidel kasutada samu andmeid, mida siin näed.",
+        "importFromAnotherInstance": "Tõsta andmed sellesse projekti ühekordse migreerimistõendiga.",
+        "instanceAdministration": "Kasv, kasutusmaht ja kontode haldus.",
+        "instanceAdministrationAudit": "Instantsi administraatorite tegevus ja tulemused.",
+        "instanceAdministrationOverview": "Taustaprotsessi tervis ja operaatori diagnostika.",
+        "keywordResearch": "Leia jälgimist väärt fraase – kulu on näha enne iga päringut.",
+        "markets": "Halda asukohti, märksõnade vaikesätteid ja turgude olekut.",
+        "preferences": "Teema ja isiklikud vaikesätted.",
+        "runs": "Selle projekti positsioonikontrollid, Prompt Tracker ja Search Console’i impordid.",
+        "pages": "Teadaolevad projekti URL-id, üks rea kohta.",
+        "searchConsole": "Mida Google raporteeris, mida varjas ja mis sulle alles jääb.",
+        "security": "Parool, seansid ja konto kaitse.",
+        "timeline": "Sinu märkmed ning Google’i uuendused, juurutused, sisu- ja saidikaardi muudatused.",
+        "annotations": "Sinu märkmed ning Google’i uuendused, juurutused, sisu- ja saidikaardi muudatused.",
+        "aiVisibility": "Brändi mainimised ja viited teenusepakkujate kogutud andmetest.",
+        "promptResearch": "Leia andmestikust küsimusi, mida inimesed AI-lt sinu turu kohta küsivad, ning veebisaite, millele vastustes viidatakse.",
+        "promptExplorer": "Üks küsimus, mitu mudelit. Võrdle, keda nad nimetavad ja millistele lehtedele viitavad.",
+        "siteAudit": "Käivita oma projekti veebilehe roomamine ja kontrolli probleeme URL-i kaupa.",
+        "projectContext": "Ettevõte, sihtrühm, tooted ja eesmärgid sinu agentidele.",
+        "agentReports": "Salvestatud analüüsid, mis on jagatud selle projekti liikmetega.",
+        "aiTracking": "Jälgi aja jooksul AI-vastuseid, brändi mainimisi ja viidatud allikaid."
+      },
+      "titles": {
+        "account": "Konto seaded",
+        "alerts": "Märguanded",
+        "audit": "Auditilogi",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurendid",
+        "dashboard": "Töölaud",
+        "docs": "Dokumentatsioon",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Alustamine",
+        "integrations": "Teenusepakkujad",
+        "install": "Paigaldus",
+        "importFromAnotherInstance": "Impordi teisest instantsist",
+        "instanceAdministration": "Instantsi haldus",
+        "keywordDetails": "Märksõna üksikasjad",
+        "keywordResearch": "Märksõnauuring",
+        "markets": "Turud",
+        "overview": "Ülevaade",
+        "preferences": "Eelistused",
+        "rankTracker": "Rank Tracker",
+        "run": "Käivitus",
+        "runs": "Käivitused",
+        "schedules": "Ajakavad",
+        "usage": "Kasutus",
+        "pages": "Lehed",
+        "searchConsole": "Search Console",
+        "security": "Turvalisus",
+        "settings": "Seaded",
+        "timeline": "Märkmed",
+        "annotations": "Märkmed",
+        "aiVisibility": "Brändi nähtavus",
+        "promptResearch": "Promptiuuring",
+        "promptExplorer": "Mudelite katseala",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projekti kontekst",
+        "agentReports": "Aruanded",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-katseala"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instantsi haldus",
+        "manualMode": "Instantsi haldus · Käsirežiim",
+        "schemaDrift": "Instantsi haldus · Skeemierinevus",
+        "workerDifferentQueues": "Instantsi haldus · Taustaprotsess teistes järjekordades",
+        "workerDown": "Instantsi haldus · Taustaprotsess maas",
+        "workerStatusUnknown": "Instantsi haldus · Taustaprotsessi olek teadmata"
+      },
+      "privacyChoices": "Privaatsusvalikud"
+    },
+    "workspace": {
+      "create": "Loo projekt",
+      "createDescription": "Tee teistega uues projektis koostööd",
+      "empty": "Projektid, mille oled loonud või millega liitunud, kuvatakse siin kiireks vahetamiseks.",
+      "find": "Otsi projekti",
+      "findPlaceholder": "Otsi projekti...",
+      "newProject": "Uus projekt",
+      "noData": "{count, number} järjekorras – andmed puuduvad",
+      "project": "Projekt",
+      "projects": "Projektid",
+      "sample": "Näidis",
+      "switch": "Vaheta projekti",
+      "keywordCount": "{count, plural, =0 {# märksõna} one {# märksõna} other {# märksõna}}",
+      "defaultProject": {
+        "error": "Vaikeprojekti ei õnnestunud uuendada. Proovi uuesti.",
+        "isDefault": "Vaikeprojekt",
+        "isDefaultDescription": "Vali, et see projekt ei avaneks enam esimesena.",
+        "label": "Vaikeprojekt: {name}",
+        "makeDefault": "Määra vaikeprojektiks",
+        "makeDefaultDescription": "Avaneb sisselogimisel esimesena."
+      },
+      "limitReached": "{limit, plural, one {# projekti} other {# projekti}} piirmäär on täis",
+      "limitHelp": "Sinu kontol võib olla kuni {limit, plural, one {# projekt} other {# projekti}}. Kliki, et võtta ühendust klienditoega piirmäära tõstmiseks, või kustuta projekt, mida sa enam ei vaja.",
+      "limitSupportMessage": "Tere! Sooviksin tõsta oma projektide piirmäära. Minu kontol võib praegu olla kuni {limit, plural, one {# projekt} other {# projekti}}.",
+      "allProjects": "Kõik projektid"
+    },
+    "writeMode": {
+      "migrationSettings": "Migreerimise seaded",
+      "reasons": {
+        "migrated": "Projekt on migreeritud ja keelatud",
+        "migrationHold": "Migreerimise ootel kirjutuskaitstud"
+      },
+      "migrated": {
+        "detail": "See projekt viidi üle teise bisibility instantsi. Muudatused ja positsioonikontrollid jäävad väljalülitatuks, kuni selle seadetes uuesti aktiveerid.",
+        "title": "Projekt on migreeritud – selles instantsis keelatud."
+      },
+      "migrationHold": {
+        "detail": "Lugemine töötab endiselt. Muudatused, impordid, teenusepakkuja muudatused ja positsioonikontrollide käivitamised on peatatud. Muudatuste jätkamiseks tühista migreerimine seadetes. Jaotises „Täpsemad seaded“ näed, millal blokeeringu saab automaatselt eemaldada; kord tunnis töötav taustaprotsess eemaldab selle varsti pärast seda.",
+        "title": "Projekt on kirjutuskaitstud – migreerimine on pooleli."
+      }
+    },
+    "demo": {
+      "createAccount": "Loo konto",
+      "editableOwner": {
+        "message": "Siin tehtud muudatused on nähtavad demo külastajatele.",
+        "title": "Demo tööruum."
+      },
+      "editableViewer": {
+        "message": "Sirvi kirjutuskaitstud salvestatud andmeid. Muudatused ja uued kontrollid on keelatud."
+      },
+      "legacy": {
+        "message": "Tutvu salvestatud positsioonidega. Muudatused ja uued kontrollid on keelatud."
+      },
+      "readOnlyTitle": "Kirjutuskaitstud demo.",
+      "snapshot": "Hetktõmmis: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Tühista",
+      "duration": "Tavaliselt alla minuti",
+      "errors": {
+        "keywordLimit": "See andmepakett võib sisaldada kuni {limit, plural, one {# märksõna} other {# märksõna}}.",
+        "rankCheckLimit": "See andmepakett võib sisaldada kuni {limit, plural, one {# positsioonikontrolli} other {# positsioonikontrolli}} märksõna kohta.",
+        "unsupportedHistory": "See andmepakett sisaldab ajalugu, mida ei saa eksportida."
+      },
+      "exportError": "Instantsi impordipaketi eksport ebaõnnestus.",
+      "exporting": "Eksportimine...",
+      "exportPackage": "Ekspordi andmepakett",
+      "included": "Kaasatud",
+      "lastExport": {
+        "days": "Viimane eksport {count, number} p tagasi",
+        "hours": "Viimane eksport {count, number} t tagasi",
+        "justNow": "Viimane eksport just praegu",
+        "minutes": "Viimane eksport {count, number} min tagasi",
+        "never": "Pole kordagi eksporditud",
+        "yesterday": "Viimane eksport eile"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Lävendid, sihtobjektid ja edastuskanalid",
+          "label": "Märguandereeglid"
+        },
+        "competitors": {
+          "description": "Jälgitavad domeenid ja nende sildid",
+          "label": "Konkurendid"
+        },
+        "keywords": {
+          "description": "Nimed, sildid ja siht-URL-id",
+          "label": "Märksõnad ja sildid"
+        },
+        "notification_preferences": {
+          "description": "Projekti teavituseelistused",
+          "label": "Teavituseelistused"
+        },
+        "projects": {
+          "description": "Nimi, domeen ja impordi metaandmed",
+          "label": "Projekti üksikasjad"
+        },
+        "rank_checks": {
+          "description": "Kõik säilitatud positsioonid ja positsioonil olevad URL-id",
+          "label": "Positsioonide ajalugu"
+        },
+        "saved_views": {
+          "description": "Nimed ja projekti filtriseadistused",
+          "label": "Salvestatud vaated"
+        }
+      },
+      "subtitle": "Projekti {projectName} täiskoopia, mille saad taastada isemajutatud instantsis",
+      "success": "Andmepakett eksporditi ja laaditi alla.",
+      "title": "Ekspordi projekti andmed"
+    },
+    "announcements": {
+      "learnMore": "Loe lähemalt"
+    },
+    "realtime": {
+      "live": "Reaalajas",
+      "reconnecting": "Taasühendamine",
+      "connecting": "Ühendamine"
+    },
+    "activation": {
+      "action": "Aktiveeri pakett"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Külmutatud"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projekti toimingud",
+        "runCheck": "Käivita kontroll…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "See projekt on külmutatud. <verify>Kinnitage oma veebisaidi omandiõigus</verify>, et see aktiveerida.",
+      "quickCheck": {
+        "title": "Käivita kontroll",
+        "description": "Valige, mida selle projekti jaoks kontrollida.",
+        "rankCheckTitle": "Positsioonide kontroll",
+        "rankCheckDescription": "{count, plural, one {Kontrolli # jälgitavat märksõna ja vaata hinda enne alustamist.} other {Kontrolli kõiki # jälgitavat märksõna ja vaata hinda enne alustamist.}}",
+        "rankCheckEmpty": "Jälgitavaid märksõnu pole veel. Avage Rank Tracker, et neid lisada.",
+        "siteAuditTitle": "Saidi audit",
+        "siteAuditDescription": "Kontrollige lehtede tehnilist seisukorda ja SEO-probleeme.",
+        "domainOverviewTitle": "Domeeni ülevaade",
+        "domainOverviewDescription": "Vaadake orgaanilist liiklust, märksõnu ja domeeni ajalugu.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Vaadake Domain Ratingut, viitavaid domeene ja lingiprofiili.",
+        "allKeywordsTitle": "Kontrolli kõiki märksõnu ({count})",
+        "sampleProjectNotice": "Näidisprojektid ei käivita päris kontrolle. Valige või looge oma projekt, et käivitada reaalajas kontrolle.",
+        "paymentUnavailableError": "Hinnakujundus pole selle projekti teenusepakkuja ühenduse jaoks praegu saadaval. Kontrollige Teenusepakkujaid või proovige uuesti.",
+        "activationRequiredError": "Kinnitage oma domeen või aktiveerige oma pakett enne reaalajas kontrollide käivitamist.",
+        "subscriptionRequiredError": "Selle kontrolli käivitamiseks on vajalik tasuline pakett.",
+        "contextLoadError": "Käivitamise seadete laadimine ebaõnnestus. Proovige uuesti."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

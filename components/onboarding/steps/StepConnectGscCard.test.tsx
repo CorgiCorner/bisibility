@@ -52,6 +52,7 @@ describe("StepConnectGscCard", () => {
     render(<StepConnectGscCard configured projectId="prj_1" />);
 
     expect(screen.queryByLabelText("Search Console property")).not.toBeInTheDocument();
+    expect(screen.queryByText("Ready to connect")).not.toBeInTheDocument();
     const connectButton = screen.getByRole("link", { name: "Connect" });
     expect(connectButton).toHaveAttribute("href", expect.not.stringContaining("property="));
     expect(connectButton).toHaveAttribute("data-variant", "secondary");
@@ -99,6 +100,7 @@ describe("StepConnectGscCard", () => {
     );
 
     expect(screen.queryByText("Connected to example.com")).not.toBeInTheDocument();
+    expect(screen.getByText("Connected")).toBeInTheDocument();
     expect(screen.queryByText(/sc-domain:/)).not.toBeInTheDocument();
     const changeButton = screen.getByRole("button", { name: "Change property" });
     expect(changeButton).not.toHaveClass("mt-4");

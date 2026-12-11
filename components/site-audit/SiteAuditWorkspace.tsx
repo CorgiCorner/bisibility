@@ -14,6 +14,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CoreWebVitalsCard } from "./CoreWebVitalsCard";
 import { SiteAuditForm } from "./SiteAuditForm";
+import { SiteAuditHealthStrip } from "./SiteAuditHealthStrip";
 import type { SiteAuditIssueActions } from "./SiteAuditIssues";
 import { SiteAuditResultsLoading } from "./SiteAuditLoading";
 import { SiteAuditPages, type SiteAuditPagesAction } from "./SiteAuditPages";
@@ -233,6 +234,7 @@ function Workspace({
               {t("saved", { time: date(saved.createdAt), stored: saved.cached ? t("stored") : "" })}
             </span>
           </p>
+          <SiteAuditHealthStrip summary={saved.result.summary} />
           <SiteAuditReportPanel
             active={active}
             busy={busy}

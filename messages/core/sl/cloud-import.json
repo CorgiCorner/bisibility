@@ -1,0 +1,159 @@
+{
+  "cloudImport": {
+    "metadata": {
+      "cloudDescription": "Ustvarite enkratni žeton za migracijo, ki primerku z lastnim gostovanjem omogoči prenos podatkov v ta gostovani projekt.",
+      "cloudLayoutDescription": "Cloud: usmerjena nastavitev in opravila uvoza za vaš projekt.",
+      "cloudLayoutTitle": "Cloud",
+      "cloudTitle": "Uvoz primerka",
+      "instanceDescription": "Ustvarite enkratni žeton za migracijo, ki drugemu primerku bisibility omogoči prenos podatkov v ta projekt.",
+      "instanceTitle": "Uvoz iz drugega primerka"
+    },
+    "screen": {
+      "backToSetup": "Nazaj na nastavitev",
+      "cloudSubtitle": "Ustvarite enkratni žeton, ki primerku z lastnim gostovanjem omogoči prenos podatkov v ta projekt.",
+      "cloudTitle": "Uvoz iz lastnega gostovanja",
+      "instanceSubtitle": "Ustvarite enkratni žeton, ki drugemu primerku omogoči prenos podatkov v ta projekt.",
+      "instanceTitle": "Uvoz iz drugega primerka",
+      "onboardSubtitle": "To postane vaš novi gostovani projekt.",
+      "onboardTitle": "Uvozite podatke iz lastnega gostovanja",
+      "settings": "Nastavitve"
+    },
+    "source": {
+      "instance": "izvorni primerek",
+      "selfHost": "primerek z lastnim gostovanjem"
+    },
+    "topBar": {
+      "beta": "Cloud",
+      "fallbackWorkspace": "Projekt",
+      "setupProgress": "Korak {current, number} od {total, number}"
+    },
+    "token": {
+      "activeDescription": "Njegova vrednost je skrita. Če ga morate kopirati, zamenjajte žeton.",
+      "activeTitle": "Obstaja aktiven žeton",
+      "actionFailedCode": "token_action_failed",
+      "authorizes": "Pooblašča en {source} za prenos izvoza v <workspace>{project}</workspace>.",
+      "copy": "Kopirajte {label}",
+      "createdBy": "Ustvaril {email}",
+      "createdTitle": "Žeton je ustvarjen",
+      "create": "Ustvarite žeton za migracijo",
+      "creating": "Ustvarjanje žetona",
+      "defaultSource": "primerek z lastnim gostovanjem",
+      "destinationUrl": "Ciljni URL",
+      "error": {
+        "create": "Žetona ni bilo mogoče ustvariti",
+        "generic": "Dejanje z žetonom za selitev ni uspelo. Poskusite znova.",
+        "notActive": "Ta žeton za migracijo ni več aktiven. Za nadaljevanje ustvarite nov žeton.",
+        "rateLimited": "Preveč zahtevkov za izdajo žetona za migracijo. Poskusite znova čez trenutek.",
+        "regenerate": "Žetona ni bilo mogoče zamenjati",
+        "revoke": "Žetona ni bilo mogoče razveljaviti",
+        "tokenUsed": "Ta žeton za migracijo je bil že uporabljen. Za nadaljevanje ustvarite nov žeton.",
+        "writeLocked": "Žetonov za migracijo ne morete upravljati, dokler je projekt na voljo samo za branje. Vrnite se v nastavitve migracije in jo najprej dokončajte ali prekličite."
+      },
+      "expires": "Poteče",
+      "expiryDetails": "{remaining} · {kind}",
+      "expiresIn": "{count, plural, =0 {Poteče zdaj} one {Poteče čez # minuto} two {Poteče čez # minuti} few {Poteče čez # minute} other {Poteče čez # minut}}",
+      "header": "Žeton za selitev",
+      "noneDescription": "Ustvarite žeton za začetek uvoza. Prikaže se samo enkrat, poteče po 60 minutah in se porabi po uspešnem uvozu.",
+      "noneTitle": "Ni aktivnega žetona",
+      "noTokenIssued": "Noben žeton ni bil izdan. Nič ni bilo razkrito.",
+      "readOnlyRole": "Upravljanje selitve je na voljo skrbnikom in lastnikom projekta.",
+      "regenerating": "Zamenjevanje žetona",
+      "remaining": "{count, plural, =0 {poteče zdaj} one {še # minuta} two {še # minuti} few {še # minute} other {še # minut}}",
+      "reusable": "Za večkratno uporabo",
+      "reusableDetails": "za večkratno uporabo",
+      "revoke": "Razveljavite žeton",
+      "revoking": "Razveljavljanje",
+      "roll": "Zamenjajte žeton",
+      "scope": "Obseg: {scope}",
+      "scopeFull": "Celoten projekt",
+      "scopeKeywords": "Ključne besede",
+      "security": {
+        "cloud": "Žeton omogoča dostop za uvoz samo za ta projekt, nikoli za vaše ponudnike ali obračun. Samodejno poteče in ga je mogoče kadar koli pred uporabo razveljaviti.",
+        "instance": "Žeton omogoča dostop za uvoz samo za ta projekt, nikoli za poverilnice ponudnikov. Samodejno poteče in ga je mogoče kadar koli pred uporabo razveljaviti."
+      },
+      "singleUse": "Za enkratno uporabo",
+      "singleUseDetails": "za enkratno uporabo",
+      "scopeLabel": "Obseg",
+      "targetProject": "Ciljni projekt",
+      "tryAgain": "Poskusite znova",
+      "valueHidden": "Kopirajte ta žeton zdaj. Zaradi varnosti po osvežitvi ali zaprtju te strani ne bo več prikazan."
+    },
+    "reachability": {
+      "copy": "Kopirajte ukaz",
+      "destinationFollowUp": "Ustvarjeni HTTPS URL uporabite kot ciljni URL na viru in ukaza ne prekinjajte, dokler se prenos ne konča. <learnMore>Več informacij</learnMore>.",
+      "intro": "Ta naslov je dosegljiv samo v tem računalniku. Začasno ga objavite s storitvijo Quick Tunnel.",
+      "runningLocal": "Poganjate lokalno?",
+      "sourceFollowUp": "Tukaj prilepite ustvarjeni HTTPS URL in znova zaženite preverjanje združljivosti. <learnMore>Več informacij</learnMore>.",
+      "unreachable": "Če cilj ni dosegljiv s tega primerka, uporabite začasni Cloudflare Tunnel ali pa uvozite paket ZIP."
+    },
+    "transfer": {
+      "completion": {
+        "empty": "Prenos je končan. {visibility, select, none {} other {{visibility} }}Za nadaljevanje preverjanj znova povežite ponudnike.",
+        "imported": "Uvoženo: {items}. {visibility, select, none {} other {{visibility} }}Za nadaljevanje preverjanj znova povežite ponudnike.",
+        "importedWithSkipped": "Uvoženo: {items}. Preskočeno: {skipped}. {visibility, select, none {} other {{visibility} }}Za nadaljevanje preverjanj znova povežite ponudnike.",
+        "visibilityNote": "{count, plural, one {# prejeta vrstica zgodovine ima neznano globino.} two {# prejeti vrstici zgodovine imata neznano globino.} few {# prejete vrstice zgodovine imajo neznano globino.} other {# prejetih vrstic zgodovine ima neznano globino.}} Preverjanja z neznano globino ne posodabljajo vidnosti. Prizadete ključne besede še vedno štejejo v skupno pokritost."
+      },
+      "counts": {
+        "alertRules": "{count, plural, one {# opozorilno pravilo} two {# opozorilni pravili} few {# opozorilna pravila} other {# opozorilnih pravil}}",
+        "alertRulesSkipped": "{count, plural, one {# opozorilno pravilo} two {# opozorilni pravili} few {# opozorilna pravila} other {# opozorilnih pravil}}",
+        "competitors": "{count, plural, one {# konkurent} two {# konkurenta} few {# konkurenti} other {# konkurentov}}",
+        "competitorsSkipped": "{count, plural, one {# konkurent} two {# konkurenta} few {# konkurenti} other {# konkurentov}}",
+        "history": "{count, plural, one {# vrstica zgodovine} two {# vrstici zgodovine} few {# vrstice zgodovine} other {# vrstic zgodovine}}",
+        "historySkipped": "{count, plural, one {# vrstica zgodovine} two {# vrstici zgodovine} few {# vrstice zgodovine} other {# vrstic zgodovine}}",
+        "historyUnknownDepth": "{count, plural, one {# prejeta vrstica zgodovine z neznano globino} two {# prejeti vrstici zgodovine z neznano globino} few {# prejete vrstice zgodovine z neznano globino} other {# prejetih vrstic zgodovine z neznano globino}}",
+        "keywords": "{count, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+        "keywordsCreated": "{count, plural, one {# nova ključna beseda} two {# novi ključni besedi} few {# nove ključne besede} other {# novih ključnih besed}}",
+        "keywordsSkipped": "{count, plural, one {# ključna beseda} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+        "notificationPreferences": "{count, plural, one {# nastavitev obvestil} two {# nastavitvi obvestil} few {# nastavitve obvestil} other {# nastavitev obvestil}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# nastavitev obvestil} two {# nastavitvi obvestil} few {# nastavitve obvestil} other {# nastavitev obvestil}}",
+        "savedViews": "{count, plural, one {# shranjen pogled} two {# shranjena pogleda} few {# shranjeni pogledi} other {# shranjenih pogledov}}",
+        "savedViewsSkipped": "{count, plural, one {# shranjen pogled} two {# shranjena pogleda} few {# shranjeni pogledi} other {# shranjenih pogledov}}",
+        "unknown": "{count, number} {key}"
+      },
+      "tiles": {
+        "alertRules": "{count, plural, one {# uvoženo opozorilno pravilo} two {# uvoženi opozorilni pravili} few {# uvožena opozorilna pravila} other {# uvoženih opozorilnih pravil}}",
+        "alertRulesSkipped": "{count, plural, one {# preskočeno opozorilno pravilo} two {# preskočeni opozorilni pravili} few {# preskočena opozorilna pravila} other {# preskočenih opozorilnih pravil}}",
+        "competitors": "{count, plural, one {# uvožen konkurent} two {# uvožena konkurenta} few {# uvoženi konkurenti} other {# uvoženih konkurentov}}",
+        "competitorsSkipped": "{count, plural, one {# preskočen konkurent} two {# preskočena konkurenta} few {# preskočeni konkurenti} other {# preskočenih konkurentov}}",
+        "history": "{count, plural, one {# uvožena vrstica zgodovine} two {# uvoženi vrstici zgodovine} few {# uvožene vrstice zgodovine} other {# uvoženih vrstic zgodovine}}",
+        "historySkipped": "{count, plural, one {# preskočena vrstica zgodovine} two {# preskočeni vrstici zgodovine} few {# preskočene vrstice zgodovine} other {# preskočenih vrstic zgodovine}}",
+        "historyUnknownDepth": "{count, plural, one {# prejeta vrstica zgodovine z neznano globino} two {# prejeti vrstici zgodovine z neznano globino} few {# prejete vrstice zgodovine z neznano globino} other {# prejetih vrstic zgodovine z neznano globino}}",
+        "keywords": "{count, plural, one {# uvožena ključna beseda} two {# uvoženi ključni besedi} few {# uvožene ključne besede} other {# uvoženih ključnih besed}}",
+        "keywordsCreated": "{count, plural, one {# ustvarjena nova ključna beseda} two {# ustvarjeni novi ključni besedi} few {# ustvarjene nove ključne besede} other {# ustvarjenih novih ključnih besed}}",
+        "keywordsSkipped": "{count, plural, one {# preskočena ključna beseda} two {# preskočeni ključni besedi} few {# preskočene ključne besede} other {# preskočenih ključnih besed}}",
+        "notificationPreferences": "{count, plural, one {# uvožena nastavitev obvestil} two {# uvoženi nastavitvi obvestil} few {# uvožene nastavitve obvestil} other {# uvoženih nastavitev obvestil}}",
+        "notificationPreferencesSkipped": "{count, plural, one {# preskočena nastavitev obvestil} two {# preskočeni nastavitvi obvestil} few {# preskočene nastavitve obvestil} other {# preskočenih nastavitev obvestil}}",
+        "savedViews": "{count, plural, one {# uvožen shranjen pogled} two {# uvožena shranjena pogleda} few {# uvoženi shranjeni pogledi} other {# uvoženih shranjenih pogledov}}",
+        "savedViewsSkipped": "{count, plural, one {# preskočen shranjen pogled} two {# preskočena shranjena pogleda} few {# preskočeni shranjeni pogledi} other {# preskočenih shranjenih pogledov}}",
+        "unknown": "{count, number} {key}"
+      },
+      "downloadErrorLog": "Prenesite dnevnik napak",
+      "failed": {
+        "fallback": "Uvoza ni bilo mogoče dokončati. Ustvarite nov žeton in znova pošljite podatke.",
+        "followUp": "Vse, kar je bilo že uvoženo, ostane v tem projektu.",
+        "stopped": "Prenos se je ustavil pri {progress, number} %.",
+        "timedOut": "Čas za uvoz je potekel. Ustvarite nov žeton in znova pošljite podatke."
+      },
+      "importingDescription": "Prenašanje ključnih besed, zgodovine pozicij, oznak in opozorilnih pravil v ta projekt.",
+      "importingPill": "Prenašanje",
+      "importingTitle": "Prenos v teku",
+      "importJob": "Opravilo uvoza",
+      "newToken": "Nov žeton",
+      "notesPill": "Opombe",
+      "notesTitle": "Obnovljeno z opombami",
+      "openProject": "Odprite projekt",
+      "pending": "na čakanju",
+      "readyDescription": "Za začetek prenosa delite enkratni žeton z izvornim primerkom.",
+      "readyPill": "Pripravljeno",
+      "readyTitle": "Pripravljeno za sprejem",
+      "receivingDescription": "Prejemanje izvoznega paketa (vir: {source}).",
+      "receivingPill": "Prejemanje",
+      "receivingTitle": "Prejemanje paketa",
+      "retryFromSource": "Nato znova pošljite podatke iz vira.",
+      "successPill": "Končano",
+      "successTitle": "Prenos je končan",
+      "failedPill": "Neuspešno",
+      "failedTitle": "Prenos ni uspel"
+    }
+  }
+}

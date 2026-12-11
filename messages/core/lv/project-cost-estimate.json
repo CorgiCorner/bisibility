@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Lietojums nav pieejams",
+      "headerUsageUnknown": "Lietojums nav zināms",
+      "headerCapTooltip": "Atveriet sadaļu „Lietojums“, lai skatītu pakalpojumu sniedzēja limitus un sīkāku informāciju.",
+      "headerNoCap": "Nav budžeta · Iestatīt",
+      "headerNoCapAria": "Nav budžeta, iestatiet to",
+      "headerUsed": "Izlietots {percent} %",
+      "headerAtLeastUsed": "Izlietots vismaz {percent} %",
+      "headerUnderOne": "Izlietots mazāk par 1 %",
+      "headerAtLeastUnderOne": "Vismaz neliels lietojums",
+      "headerExceeded": "Budžets pārsniegts",
+      "headerUsageAria": "Budžeta lietojums: {status}. Skatīt detaļas",
+      "headerNoLimit": "Nav limita",
+      "headerWarning": "Budžeta brīdinājums",
+      "headerDetailsTitle": "Projekta izdevumi",
+      "headerCredits": "Kredīti",
+      "headerOwnKeys": "Jūsu atslēgas",
+      "headerProject": "Projekta budžets",
+      "headerPartialDetail": "Daļa lietojuma nav apstiprināta.",
+      "headerReviewRequired": "Lietojums jāpārskata"
+    },
+    "status": {
+      "unavailable": "Novērtējums nav pieejams.",
+      "retry": "Mēģināt vēlreiz",
+      "updating": "Atjaunina novērtējumu..."
+    },
+    "spendInfo": {
+      "aria": "Par pakalpojumu sniedzēja izdevumiem",
+      "description": "Jūsu mēneša pakalpojumu sniedzēja limits un pašreizējais lietojums.",
+      "session": "{spent} šajā sesijā",
+      "details": "Informācija",
+      "setBudget": "Iestatīt budžetu"
+    }
+  }
+}

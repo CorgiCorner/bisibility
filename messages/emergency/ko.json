@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "페이지를 렌더링하지 못했어요. 새로고침해서 다시 시도하세요.",
+      "retry": "앱 새로고침",
+      "title": "문제가 발생했어요"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "앱으로 돌아가기",
+        "description": "Rank Tracker에서 요청을 완료하지 못했어요. 다시 시도하거나 이 페이지가 복구되는 동안 앱으로 돌아가세요.",
+        "retry": "다시 시도",
+        "status": "500 - 서버 오류",
+        "title": "Rank Tracker에서 오류가 발생했어요"
+      },
+      "notFound": {
+        "backToApp": "앱으로 돌아가기",
+        "description": "이 페이지는 다른 주소로 옮겨졌거나 처음부터 없었을 수 있어요.",
+        "status": "404 - 페이지를 찾을 수 없음",
+        "title": "이 페이지를 사용할 수 없어요"
+      }
+    }
+  }
+}

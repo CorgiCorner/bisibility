@@ -3,13 +3,13 @@
     "providerSpend": {
       "headerUnavailable": "Uso no disponible",
       "headerUsageUnknown": "Consumo desconocido",
-      "headerCapTooltip": "Abre Uso para ver los límites de proveedores y los detalles.",
+      "headerCapTooltip": "Abre «Uso» para ver los límites de proveedores y los detalles.",
       "headerNoCap": "Sin presupuesto · Definir uno",
       "headerNoCapAria": "Sin presupuesto, definir uno",
       "headerUsed": "{percent}% usado",
       "headerAtLeastUsed": "Al menos {percent}% usado",
       "headerUnderOne": "Menos del 1% usado",
-      "headerAtLeastUnderOne": "Al menos algo de uso",
+      "headerAtLeastUnderOne": "Al menos algo de consumo",
       "headerExceeded": "Presupuesto excedido",
       "headerUsageAria": "Uso del presupuesto: {status}. Ver detalles",
       "headerNoLimit": "Sin límite",
@@ -18,7 +18,7 @@
       "headerCredits": "Créditos",
       "headerOwnKeys": "Tus claves",
       "headerProject": "Presupuesto del proyecto",
-      "headerPartialDetail": "Parte del uso no está confirmado.",
+      "headerPartialDetail": "Parte del uso está sin confirmar.",
       "headerReviewRequired": "Uso pendiente de revisión"
     },
     "status": {

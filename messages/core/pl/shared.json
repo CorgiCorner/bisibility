@@ -5,25 +5,25 @@
       "description": "Sprawdź cenę przed uruchomieniem.",
       "confirm": "Uruchom",
       "cancel": "Anuluj",
-      "payer": "Zapłać przez",
+      "payer": "Źródło płatności",
       "byok": "Twoje konto dostawcy",
       "platform": "Kredyty",
       "wallet": "Dostępne: {amount}",
-      "freeUntil": "Bezpłatnie z pamięci do {date}",
+      "freeUntil": "Bezpłatnie z pamięci podręcznej do {date}",
       "cacheWindow": "Wynik można otworzyć ponownie bez opłaty przez {duration}",
       "changeCache": "Zmień",
       "refreshEstimate": "Odśwież wycenę",
       "addCredits": "Dodaj kredyty",
       "loading": "Sprawdzanie ceny…",
       "unavailable": "Dane płatności niedostępne",
-      "expired": "Ta cena wygasła. Odśwież, aby sprawdzić aktualny koszt.",
+      "expired": "Ta wycena wygasła. Odśwież, aby sprawdzić aktualny koszt.",
       "blocked": "Ta opcja jest niedostępna. Wybierz inną lub sprawdź swoje konto.",
       "pending": "Opłata oczekuje",
       "unknown": "Opłata niepotwierdzona",
       "byokRoute": "Z Twojego klucza {provider}",
       "maximum": "Maksymalnie: {amount}",
       "total": "Łącznie",
-      "originalCharge": "Pierwotne pobranie:",
+      "originalCharge": "Pierwotne sprawdzenie:",
       "reviewPrice": "Sprawdź cenę",
       "insufficientCredits": "Za mało kredytów.",
       "refreshPrice": "Odśwież cenę",
@@ -41,9 +41,9 @@
       },
       "banner": {
         "ariaLabel": "Zgoda na analitykę",
-        "body": "Liczymy wizyty i działania w produkcie, takie jak rejestracja i kroki konfiguracji, bez plików cookie, trwałego profilu ani powiązania z Twoim kontem. Opcjonalne analityczne pliki cookie i nagrania pomagają nam ulepszać bisibility.",
+        "body": "Liczymy wizyty i działania w produkcie, takie jak rejestracja i kroki konfiguracji, bez plików cookie, trwałego profilu ani powiązania z Twoim kontem. Opcjonalne analityczne pliki cookie i nagrania z maskowaniem danych pomagają nam ulepszać bisibility.",
         "saveError": "Nie udało się zapisać wyboru. Wyłączone opcje pozostają wyłączone. Spróbuj ponownie.",
-        "update": "Nagrania mogą obejmować ekrany aplikacji. Sprawdź swój wybór. Analityka pozostaje bez zmian."
+        "update": "Nagrania z maskowaniem danych mogą obejmować ekrany aplikacji. Sprawdź swój wybór. Analityka pozostaje bez zmian."
       },
       "modal": {
         "alwaysOn": "Zawsze włączone",
@@ -51,21 +51,21 @@
           "body": "Wymagane do logowania, bezpieczeństwa i zapisanych ustawień.",
           "title": "Niezbędne"
         },
-        "footer": "Akceptację zapamiętujemy na 6 miesięcy, a odrzucenie obu opcji na 7 dni. Wybór możesz zmienić w każdej chwili w sekcji Wybory prywatności w stopce.",
-        "intro": "Wybierz osobno analitykę i nagrania. Niezbędne pliki cookie pozostają włączone.",
+        "footer": "Akceptację zapamiętujemy na 6 miesięcy, a odrzucenie obu opcji na 7 dni. Wybór możesz zmienić w każdej chwili w sekcji „Ustawienia prywatności” w stopce.",
+        "intro": "Wybierz osobno analitykę i nagrania z maskowaniem danych. Niezbędne pliki cookie pozostają włączone.",
         "privacyPolicy": "Polityka prywatności",
         "replay": {
-          "body": "Opcjonalne nagrania pomagają nam ulepszać stronę i konfigurację. W aplikacji nagrania mogą obejmować pierwsze sprawdzenie i monitor pozycji. Pola formularzy i dane projektu są maskowane. Ekrany logowania, konta i płatności, dane uwierzytelniające oraz dane z Google są wyłączone.",
+          "body": "Opcjonalne nagrania pomagają nam ulepszać stronę i konfigurację. W aplikacji nagrania mogą obejmować pierwsze sprawdzenie i Rank Tracker. Pola formularzy i dane projektu są maskowane. Ekrany logowania, konta i płatności, dane uwierzytelniające oraz dane z Google są wyłączone.",
           "title": "Nagrania z maskowaniem danych"
         },
         "saveError": "Nie udało się zapisać zmian. Wyłączone opcje pozostają wyłączone. Spróbuj ponownie.",
         "usage": {
           "body": "Strony i kroki konfiguracji, z których korzystasz, łączone między wizytami analitycznym plikiem cookie.",
-          "title": "Analityka użycia"
+          "title": "Analityka użytkowania"
         },
         "visitCounts": "Jeśli odrzucisz opcjonalną analitykę, nadal będziemy liczyć wizyty i działania w produkcie, takie jak rejestracja i kroki konfiguracji, bez plików cookie, trwałego profilu ani powiązania z Twoim kontem."
       },
-      "title": "Wybory prywatności"
+      "title": "Ustawienia prywatności"
     },
     "appError": {
       "cloudMessage": "Aplikacja działa dalej, więc Twoje dane są bezpieczne. Otwórz widok jeszcze raz – jeśli błąd się powtarza, przekaż numer referencyjny błędu do <support>wsparcia</support>.",
@@ -74,16 +74,16 @@
       "diagnostics": {
         "copied": "Skopiowano",
         "copyDetails": "Kopiuj szczegóły",
-        "hideTrace": "Ukryj ślad",
+        "hideTrace": "Ukryj zrzut stosu",
         "noReference": "brak numeru referencyjnego",
         "publicReview": "Te szczegóły mogą zawierać ścieżkę Twojego projektu. Sprawdź je, zanim udostępnisz je publicznie.",
-        "showTrace": "Pokaż ślad",
-        "stackTrace": "Ślad stosu"
+        "showTrace": "Pokaż zrzut stosu",
+        "stackTrace": "Zrzut stosu"
       },
       "goToOverview": "Przejdź do przeglądu",
       "retrying": "Ponawianie",
       "selfHostMessage": "Aplikacja działa dalej, więc Twoje dane są bezpieczne. Otwórz widok jeszcze raz – jeśli błąd się powtarza, skopiuj szczegóły i <issue>zgłoś problem</issue>.",
-      "title": "Ten widok przestał się renderować",
+      "title": "Nie udało się wyświetlić tego widoku",
       "tryAgain": "Spróbuj ponownie",
       "urlCopied": "Skopiowano URL",
       "viewError": "Błąd widoku"
@@ -98,18 +98,18 @@
       "title": "Strona niedostępna"
     },
     "businessLocations": {
-      "locations": "Placówki biznesowe",
-      "locationsHelp": "Oddziały zachowują osobne tożsamości, nawet gdy mają wspólną witrynę. Wybór na tej liście nie przypisuje celu pomiaru.",
-      "locationVisibility": "Pokaż placówki",
-      "noLocations": "Brak placówek w tym stanie.",
-      "readOnly": "Możesz przeglądać placówki. Edycja jest niedostępna.",
-      "createLocation": "Dodaj placówkę",
+      "locations": "Lokalizacje firmy",
+      "locationsHelp": "Lokalizacje zachowują osobne tożsamości, nawet gdy mają wspólną witrynę. Wybór na tej liście nie przypisuje celu pomiaru.",
+      "locationVisibility": "Pokaż lokalizacje",
+      "noLocations": "Brak lokalizacji w tym stanie.",
+      "readOnly": "Możesz przeglądać lokalizacje. Edycja jest niedostępna.",
+      "createLocation": "Dodaj lokalizację firmy",
       "editIdentity": "Edytuj tożsamość",
       "archive": "Archiwizuj",
       "restore": "Przywróć",
-      "identityRevision": "Rewizja tożsamości {revision}",
-      "identityVersionHelp": "Zapis tworzy nową rewizję tożsamości. Historyczne obserwacje pozostają bez zmian.",
-      "identityHelp": "Zachowaj CID i Place ID jako tekst. Witryna to słaba przesłanka, nie identyfikator oddziału. Linki Maps nie są pobierane.",
+      "identityRevision": "Wersja tożsamości {revision}",
+      "identityVersionHelp": "Zapis tworzy nową wersję tożsamości. Historyczne obserwacje pozostają bez zmian.",
+      "identityHelp": "Zachowaj CID i Place ID jako tekst. Witryna to słaba przesłanka, nie identyfikator lokalizacji. Adresy URL Google Maps nie są pobierane.",
       "save": "Zapisz tożsamość",
       "cancel": "Anuluj",
       "saving": "Zapisywanie…",
@@ -117,7 +117,7 @@
       "conflict": "Wystąpił konflikt zapisu. Przejrzyj aktualne dane przed kontynuacją; szkic jest zachowany.",
       "saveError": "Nie udało się zapisać. Szkic jest zachowany; spróbuj ponownie.",
       "selectionChanged": "Wybrany zasób zmienił się. Zamknij edytor i otwórz aktualny wybór.",
-      "currentUnavailable": "Aktualne dane są niedostępne. Poproś o autoryzowane odświeżenie przed przeglądem konfliktu.",
+      "currentUnavailable": "Aktualne dane są niedostępne. Poproś o autoryzowane odświeżenie, zanim przejrzysz konflikt.",
       "reviewCurrent": "Przejrzyj aktualne dane",
       "reviewChangedFields": "Porównaj aktualne wartości ze szkicem. Zachowanie zmian odświeży też niezmienione pola.",
       "current": "Aktualne dane",
@@ -125,23 +125,23 @@
       "notProvided": "Nie podano",
       "keepChangedFields": "Zachowaj moje zmienione pola",
       "useCurrent": "Użyj aktualnych wartości",
-      "editConflictingIdentity": "Przejrzyj i edytuj konflikt tożsamości",
-      "unavailableBranch": "Niedostępna placówka",
+      "editConflictingIdentity": "Przejrzyj i edytuj kolidującą tożsamość",
+      "unavailableBranch": "Niedostępna lokalizacja",
       "archiveHelp": "Archiwizacja zachowuje historię tożsamości i dopasowań. Zarchiwizowane cele są niedostępne; przywrócenie ponownie sprawdza aktywne identyfikatory.",
-      "archiveConfirmation": "Przejrzałem wpływ na przypisane cele pomiaru.",
+      "archiveConfirmation": "Rozumiem wpływ na przypisane cele pomiaru.",
       "currentState": "Aktualny stan: {state}; wersja {version}.",
-      "reviewState": "Użyj przejrzanej wersji stanu",
+      "reviewState": "Użyj sprawdzonej wersji stanu",
       "confirmAction": "Potwierdź zmianę stanu",
       "assignSubject": "Przypisz cel lokalny",
-      "assignmentHelp": "Jawnie wybierz aktywną placówkę docelową i aktualną rewizję jej tożsamości dla słowa lub rynku. Żadna placówka nie jest wybierana automatycznie.",
-      "staleAssignment": "Ta tożsamość celu jest zarchiwizowana lub nieaktualna. Wybierz dostępną rewizję placówki albo usuń przypisanie.",
-      "subject": "Placówka docelowa",
+      "assignmentHelp": "Wybierz ręcznie aktywną lokalizację docelową i aktualną wersję jej tożsamości dla tego słowa kluczowego lub rynku. Żadna lokalizacja nie jest wybierana automatycznie.",
+      "staleAssignment": "Ta tożsamość celu jest zarchiwizowana lub nieaktualna. Wybierz dostępną wersję lokalizacji lub usuń przypisanie.",
+      "subject": "Lokalizacja docelowa",
       "noSubject": "Brak przypisanego celu",
       "saveSubject": "Zapisz przypisanie celu",
-      "currentAssignment": "Aktualny cel: {name}; rewizja przypisania {revision}.",
-      "reviewAssignmentKeepChoice": "Użyj przejrzanej rewizji przypisania i zachowaj mój wybór",
+      "currentAssignment": "Aktualny cel: {name}; wersja przypisania {revision}.",
+      "reviewAssignmentKeepChoice": "Użyj sprawdzonej wersji przypisania i zachowaj mój wybór",
       "reviewCandidate": "Przejrzyj kandydata",
-      "candidateBranch": "Placówka: {name}",
+      "candidateBranch": "Lokalizacja: {name}",
       "candidateItem": "Zaobserwowana firma",
       "candidateDomain": "Zaobserwowana witryna",
       "surface": "Rodzaj wyników Google",
@@ -153,21 +153,21 @@
       "sourcePage": "Oryginalna strona",
       "sourceOrdinal": "Oryginalny indeks elementu",
       "confirmationBlocked": "Tego elementu nie można ręcznie potwierdzić jako słabego kandydata. Konflikty identyfikatorów i brak danych przeglądu pozostają nierozstrzygnięte.",
-      "reviewOnlyThisItem": "Potwierdzenie dotyczy tylko tego zachowanego elementu. Nie potwierdza przyszłych wyników ani nie zmienia nieznanych/promowanych w organiczne.",
-      "reviewAction": "Działanie przeglądu",
+      "reviewOnlyThisItem": "Potwierdzenie dotyczy tylko tego zapisanego elementu. Nie potwierdza przyszłych wyników ani nie zmienia nieznanych lub promowanych pozycji w wyniki organiczne.",
+      "reviewAction": "Decyzja weryfikacji",
       "confirmCandidate": "Potwierdź tego kandydata",
       "rejectCandidate": "Odrzuć ten element",
-      "candidateConfirmation": "Przejrzałem tę placówkę i ten konkretny zaobserwowany element.",
-      "saveReview": "Zapisz przegląd elementu",
-      "candidateConflictHelp": "Decyzja lub tożsamość zmieniła się. Odśwież albo ponownie dopasuj zachowane dane, potem przejrzyj nową decyzję.",
+      "candidateConfirmation": "Potwierdzam sprawdzenie tej lokalizacji i tego konkretnego zaobserwowanego elementu.",
+      "saveReview": "Zapisz wynik weryfikacji",
+      "candidateConflictHelp": "Decyzja lub tożsamość zmieniła się. Odśwież albo ponownie dopasuj zapisane dane, a potem przejrzyj nową decyzję.",
       "reviewLatestDecision": "Przejrzyj najnowszą decyzję",
-      "rematch": "Ponownie dopasuj zachowane wyniki",
-      "rematchHelp": "Oceń ponownie tylko wybraną zachowaną obserwację i dokładne bieżące decyzje. Nie wysyła to żądania do dostawcy ani nie zmienia poprzednich decyzji.",
-      "missingRetainedEvidence": "Wymagane zachowane dane są niedostępne. Ponowne dopasowanie jest zablokowane.",
-      "rematchConfirmation": "Przejrzałem wybraną zachowaną obserwację i bieżące decyzje.",
-      "confirmRematch": "Dopasuj zachowaną obserwację",
+      "rematch": "Ponownie dopasuj zapisane wyniki",
+      "rematchHelp": "Oceń ponownie tylko wybraną zapisaną obserwację i bieżące decyzje. Ta operacja nie wysyła żądania do dostawcy ani nie zmienia poprzednich decyzji.",
+      "missingRetainedEvidence": "Wymagane zapisane dane są niedostępne. Ponowne dopasowanie jest zablokowane.",
+      "rematchConfirmation": "Potwierdzam sprawdzenie wybranej zapisanej obserwacji i bieżących decyzji.",
+      "confirmRematch": "Dopasuj zapisaną obserwację",
       "fields": {
-        "name": "Nazwa placówki",
+        "name": "Nazwa lokalizacji",
         "address": "Adres",
         "domain": "Domena witryny",
         "cid": "Google CID (tekst)",
@@ -176,7 +176,7 @@
         "latitude": "Szerokość geograficzna",
         "longitude": "Długość geograficzna",
         "reason": "Powód",
-        "role": "Przeznaczenie placówki"
+        "role": "Przeznaczenie lokalizacji"
       },
       "roles": {
         "subject": "Cel pomiaru",
@@ -203,25 +203,25 @@
         "unknown": "Nieznane"
       },
       "validation": {
-        "name": "Wpisz prawidłową nazwę placówki.",
-        "address": "Użyj najwyżej 500 znaków adresu.",
+        "name": "Wpisz prawidłową nazwę lokalizacji.",
+        "address": "Adres może mieć maksymalnie 500 znaków.",
         "domain": "Wpisz prawidłową domenę witryny.",
-        "cid": "Wpisz CID jako tekst z cyframi; bez konwersji na liczbę.",
+        "cid": "Wpisz CID jako ciąg cyfr (tekst), bez konwersji na liczbę.",
         "placeId": "Wpisz prawidłowy tekstowy Place ID bez białych znaków.",
         "mapsUrl": "Użyj obsługiwanego linku HTTPS Google Maps bez danych logowania.",
-        "coordinates": "Wpisz obie skończone współrzędne: szerokość od −90 do 90, długość od −180 do 180.",
+        "coordinates": "Wpisz obie prawidłowe współrzędne: szerokość od −90 do 90, długość od −180 do 180.",
         "reason": "Wpisz powód zawierający 1–500 znaków.",
         "confirmed": "Przejrzyj i potwierdź działanie.",
-        "noChange": "Zmień pole tożsamości przed zapisem rewizji."
+        "noChange": "Zmień pole tożsamości przed zapisaniem nowej wersji."
       },
       "reasons": {
-        "exact_identifier": "Równy stały identyfikator",
+        "exact_identifier": "Zgodny stały identyfikator",
         "stable_identifier_conflict": "Sprzeczny stały identyfikator",
         "contradictory_identifiers": "Sprzeczne identyfikatory",
-        "ambiguous_exact_items": "Wiele dokładnych elementów",
-        "ambiguous_registry_identity": "Wiele dopasowanych placówek",
+        "ambiguous_exact_items": "Wiele dokładnych dopasowań",
+        "ambiguous_registry_identity": "Wiele dopasowanych lokalizacji",
         "invalid_identifier": "Nieprawidłowy identyfikator",
-        "unsafe_numeric_identifier": "Niebezpieczny liczbowy identyfikator",
+        "unsafe_numeric_identifier": "Niebezpieczny identyfikator liczbowy",
         "invalid_ordinals": "Nieprawidłowe pozycje źródłowe",
         "duplicate_observation_identity": "Powtórzona tożsamość obserwacji",
         "weak_name": "Podobna nazwa",
@@ -231,14 +231,14 @@
         "manually_confirmed_item": "Ten element potwierdzono ręcznie",
         "manually_rejected_item": "Ten element odrzucono ręcznie"
       },
-      "chooseAssignmentScope": "Wybierz frazę lub rynek",
+      "chooseAssignmentScope": "Wybierz słowo kluczowe lub rynek",
       "assignmentScopeKind": "Zakres przypisania",
-      "keywordScope": "Fraza",
+      "keywordScope": "Słowo kluczowe",
       "marketScope": "Rynek",
       "searchScope": "Szukaj",
-      "noScopes": "Brak pasujących aktywnych fraz lub rynków.",
+      "noScopes": "Brak pasujących aktywnych słów kluczowych lub rynków.",
       "nextScopes": "Następne wyniki",
-      "scopeSelectionHelp": "Wyszukaj i świadomie wybierz zakres. Wybór placówki powyżej nie przypisuje jej do pomiarów.",
+      "scopeSelectionHelp": "Wyszukaj i świadomie wybierz zakres. Wybór lokalizacji powyżej nie przypisuje jej do pomiarów.",
       "readError": "Nie udało się odczytać aktualnych danych. Zachowano Twój wybór.",
       "loading": "Ładowanie…",
       "devices": {
@@ -246,42 +246,42 @@
         "mobile": "Telefon"
       },
       "retainedMatches": "Zapisane dopasowania",
-      "chooseRetainedObservation": "Wybierz istniejącą obserwację do przeglądu tej placówki. Odczyt i ponowne dopasowanie korzystają z zachowanych danych.",
+      "chooseRetainedObservation": "Wybierz istniejącą obserwację do przeglądu tej lokalizacji. Odczyt i ponowne dopasowanie korzystają z zapisanych danych.",
       "readObservations": "Odczytaj zapisane obserwacje",
       "recordedAt": "Zapisano",
       "noRetainedObservations": "Brak dostępnych zapisanych obserwacji lokalnych.",
-      "retainedBatch": "Przeglądasz {included} z {total} znormalizowanych elementów w tej paczce.",
-      "noMatchDecisions": "Brak decyzji dopasowania w tej paczce. Ponownie dopasuj zachowane dane, aby je ocenić.",
+      "retainedBatch": "Przeglądasz {included} z {total} znormalizowanych elementów w tej partii.",
+      "noMatchDecisions": "Brak decyzji dopasowania w tej partii. Ponownie dopasuj zapisane dane, aby je ocenić.",
       "identityHistory": "Historia tożsamości",
       "identityHistoryHelp": "Poprzednie tożsamości pozostają zapisane. Odczyt wersji nie zmienia interpretacji jej obserwacji.",
       "readIdentityHistory": "Odczytaj historię tożsamości",
       "identityEffectiveFrom": "Obowiązuje od",
-      "identifierClaimed": "Inny aktywny oddział ma już ten CID lub PlaceID. Popraw identyfikatory albo rozwiąż istniejące przypisanie przed ponowieniem.",
-      "mapsIdentifierConflict": "URL Maps nie zgadza się z CID lub PlaceID tej tożsamości. Sprawdź oba przed zapisem.",
-      "invalidMapsIdentifier": "URL Maps zawiera niepoprawne lub sprzeczne identyfikatory. Użyj obsługiwanego, jawnego URL Maps.",
+      "identifierClaimed": "Inna aktywna lokalizacja ma już przypisany ten CID lub PlaceID. Popraw identyfikatory lub rozwiąż istniejący konflikt przed ponowieniem.",
+      "mapsIdentifierConflict": "Adres URL Google Maps nie zgadza się z CID lub PlaceID tej tożsamości. Sprawdź oba przed zapisem.",
+      "invalidMapsIdentifier": "Adres URL Google Maps zawiera nieprawidłowe lub sprzeczne identyfikatory. Użyj obsługiwanego, bezpośredniego adresu URL Google Maps.",
       "idempotencyConflict": "Ten klucz polecenia został użyty do innego żądania. Zamknij podgląd i rozpocznij nową czynność.",
       "decisionSource": "Źródło decyzji",
       "decisionRecordedAt": "Zapisano decyzję",
-      "matcherVersion": "Wersja dopasowania",
-      "sourceGroup": "Oryginalna grupa Maps",
+      "matcherVersion": "Wersja mechanizmu dopasowania",
+      "sourceGroup": "Oryginalna grupa w Google Maps",
       "sourceScale": "Oryginalna skala pozycji",
-      "reviewSnapshotAt": "Stan podglądu z",
+      "reviewSnapshotAt": "Stan na moment przeglądu",
       "previousCandidates": "Poprzednia partia kandydatów",
       "nextCandidates": "Następna partia kandydatów",
       "decisionSources": {
         "automatic": "Oryginalne automatyczne dopasowanie",
         "manual": "Ręczny przegląd",
-        "rematch": "Pochodne ponowne dopasowanie"
+        "rematch": "Wynik ponownego dopasowania"
       },
-      "locationsSummary": "Zarządzaj tożsamościami oddziałów i ich archiwum.",
-      "scopeSelectionSummary": "Wybierz zakres przypisania oddziału.",
-      "identitySummary": "Aktualizuj dane tego oddziału.",
-      "assignmentSummary": "Wybierz oddział dla słowa kluczowego lub rynku.",
+      "locationsSummary": "Zarządzaj tożsamościami lokalizacji i ich archiwum.",
+      "scopeSelectionSummary": "Wybierz zakres przypisania lokalizacji.",
+      "identitySummary": "Aktualizuj dane tej lokalizacji.",
+      "assignmentSummary": "Wybierz lokalizację dla słowa kluczowego lub rynku.",
       "helpLabel": "Informacje: {section}"
     },
     "checkErrors": {
       "providerBilling": "Dostawca nie mógł rozliczyć żądania. Możliwą przyczyną jest brak środków lub wyczerpanie limitu wyszukiwań.",
-      "capacityUnavailable": "Brakowało dostępnej przepustowości u dostawcy, aby rozpocząć sprawdzenie.",
+      "capacityUnavailable": "U dostawcy brakowało dostępnych zasobów, aby rozpocząć sprawdzenie.",
       "credentialsRejected": "Dostawca odrzucił dane uwierzytelniające użyte w żądaniu.",
       "accountRestricted": "Dostawca ograniczył dostęp dla tego konta.",
       "requestLimit": "Dostawca otrzymał więcej żądań, niż przewiduje limit częstotliwości.",
@@ -292,7 +292,7 @@
       "unusableResult": "Bisibility nie mogło ustalić pozycji na podstawie otrzymanej odpowiedzi.",
       "incompleteDepth": "Otrzymane wyniki nie objęły całej żądanej głębokości wyszukiwania.",
       "unclassifiedResult": "Bisibility nie mogło sklasyfikować wyniku zwróconego przez dostawcę.",
-      "checkDeferred": "Bisibility odłożyło sprawdzenie, ponieważ nie mogło go rozpocząć lub ukończyć.",
+      "checkDeferred": "Bisibility odroczyło sprawdzenie, ponieważ nie mogło go rozpocząć lub ukończyć.",
       "searchEngineError": "DataForSEO wysłało żądanie do wyszukiwarki. Wyszukiwarka zwróciła błąd, więc nie udało się pobrać wyników pozycji.",
       "noSearchResults": "Wyszukiwarka nie zwróciła wyników dla tych parametrów.",
       "taskFailed": "Dostawca nie mógł ukończyć tego zadania.",
@@ -345,15 +345,15 @@
         "deleteProjectDangerLabel": "Usuń projekt",
         "deleteProjectTitle": "Usunąć projekt?",
         "deleteProjectToastMessage": "Usunięto projekt",
-        "deleteRunBody": "Usunąć ten przebieg z historii? Pozycje słów kluczowych i zapisane wydatki u dostawcy zostają zachowane. Tej operacji nie można cofnąć.",
-        "deleteRunDangerLabel": "Usuń przebieg",
-        "deleteRunTitle": "Usunąć przebieg?",
-        "deleteRunToastMessage": "Usunięto przebieg",
+        "deleteRunBody": "Usunąć to uruchomienie z historii? Pozycje słów kluczowych i zapisane wydatki u dostawcy zostają zachowane. Tej operacji nie można cofnąć.",
+        "deleteRunDangerLabel": "Usuń uruchomienie",
+        "deleteRunTitle": "Usunąć uruchomienie?",
+        "deleteRunToastMessage": "Usunięto uruchomienie",
         "deleteAlertRuleBody": "Usunięcie reguły usuwa także historię jej alertów. Tej operacji nie można cofnąć.",
         "deleteAlertRuleDangerLabel": "Usuń regułę",
-        "deleteAlertRuleTitle": "Usuń regułę alertu",
+        "deleteAlertRuleTitle": "Usunąć regułę alertu?",
         "deleteAlertRuleToastMessage": "Reguła alertu została usunięta",
-        "deleteWebhookEndpointBody": "Wstrzymuje przyszłe dostarczenia do tego punktu końcowego i usuwa jego powiązanie z historią dostarczeń. Tej operacji nie można cofnąć.",
+        "deleteWebhookEndpointBody": "Wstrzymuje przyszłą wysyłkę do tego punktu końcowego i usuwa jego powiązanie z historią doręczeń. Tej operacji nie można cofnąć.",
         "deleteWebhookEndpointDangerLabel": "Usuń punkt końcowy",
         "deleteWebhookEndpointTitle": "Usunąć punkt końcowy webhooka?",
         "deleteWebhookEndpointToastMessage": "Usunięto punkt końcowy webhooka",
@@ -361,7 +361,7 @@
         "reactivateAccountDangerLabel": "Aktywuj konto ponownie",
         "reactivateAccountTitle": "Aktywować konto ponownie?",
         "reactivateAccountToastMessage": "Zgłoszono operację na koncie",
-        "removeIntegrationBody": "To usunie połączenie z tym dostawcą i zapisane dane logowania. Sprawdzanie może być kontynuowane tylko przez inne włączone źródło.",
+        "removeIntegrationBody": "Usuwa połączenie z tym dostawcą i zapisane dane uwierzytelniające. Sprawdzenia będą mogły działać tylko przez inne włączone źródło.",
         "removeIntegrationDangerLabel": "Odłącz dostawcę",
         "removeIntegrationTitle": "Odłączyć dostawcę?",
         "removeIntegrationToastMessage": "Odłączono dostawcę",
@@ -374,14 +374,14 @@
         "removeSearchConsoleConnectionTitle": "Odłączyć Search Console?",
         "removeSearchConsoleConnectionToastMessage": "Odłączono Search Console",
         "removeTeamMemberBody": "Usuwa tę osobę z projektu. Jej konto i dostęp do innych projektów pozostają bez zmian.",
-        "removeTeamMemberDangerLabel": "Usuń członka z projektu",
-        "removeTeamMemberTitle": "Usunąć członka z projektu?",
-        "removeTeamMemberToastMessage": "Usunięto członka z projektu",
-        "resetAccountLimitsBody": "Wyczyść limity żądań tego konta.",
+        "removeTeamMemberDangerLabel": "Usuń członka zespołu",
+        "removeTeamMemberTitle": "Usunąć tę osobę z projektu?",
+        "removeTeamMemberToastMessage": "Usunięto osobę z projektu",
+        "resetAccountLimitsBody": "Resetuje limity zapytań tego konta.",
         "resetAccountLimitsDangerLabel": "Zresetuj limity zapytań",
         "resetAccountLimitsTitle": "Zresetować limity zapytań?",
         "resetAccountLimitsToastMessage": "Zgłoszono reset limitów zapytań",
-        "revokeKeyBody": "Każda aplikacja lub skrypt korzystające z tego klucza natychmiast przestaną działać. Wygeneruj nowy klucz, aby przywrócić dostęp.",
+        "revokeKeyBody": "Aplikacje i skrypty korzystające z tego klucza natychmiast przestaną działać. Wygeneruj nowy klucz, aby przywrócić dostęp.",
         "revokeKeyDangerLabel": "Unieważnij klucz",
         "revokeKeyTitle": "Unieważnić klucz API?",
         "revokeKeyToastMessage": "Unieważniono klucz API",
@@ -393,7 +393,7 @@
         "rollMigrationTokenDangerLabel": "Wymień token",
         "rollMigrationTokenTitle": "Wymienić token?",
         "rollMigrationTokenToastMessage": "Wymieniono token",
-        "transferProjectOwnershipBody": "Czyni tę osobę właścicielem projektu. Twoja rola w projekcie zmieni się na administratora, a ponownie przenieść własność będzie mógł tylko nowy właściciel.",
+        "transferProjectOwnershipBody": "Przekazuje własność projektu tej osobie. Twoja rola w projekcie zmieni się na administratora, a ponownie przenieść własność będzie mógł tylko nowy właściciel.",
         "transferProjectOwnershipDangerLabel": "Przenieś własność",
         "transferProjectOwnershipTitle": "Przenieść własność projektu?",
         "transferProjectOwnershipToastMessage": "Przeniesiono własność projektu",
@@ -494,7 +494,7 @@
         "submitFailed": "Nie udało się teraz dołączyć.",
         "validation": {
           "emailInvalid": "Podaj prawidłowy adres e-mail.",
-          "emailTooLong": "Podaj adres e-mail krótszy niż {maximum, number} znaków.",
+          "emailTooLong": "Podaj adres e-mail krótszy niż {maximum, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}.",
           "workEmail": "Użyj służbowego adresu e-mail."
         }
       },
@@ -563,7 +563,7 @@
         "input": "Nazwa nowego tagu",
         "validation": {
           "required": "Podaj nazwę tagu.",
-          "tooLong": "Nazwa tagu może mieć maksymalnie {maximum, number} znaków."
+          "tooLong": "Nazwa tagu może mieć maksymalnie {maximum, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}."
         }
       },
       "theme": {
@@ -591,24 +591,24 @@
       "clear": "Usuń zapamiętane porównanie",
       "saved": "Porównanie zapamiętane. Domyślny dashboard pozostaje bez zmian.",
       "cleared": "Zapamiętane porównanie usunięte.",
-      "conflict": "Preferencje się zmieniły. Wczytaj je przed zapisem odwołania.",
+      "conflict": "Preferencje się zmieniły. Odśwież je przed zapisaniem tego porównania.",
       "saveError": "Nie udało się zapamiętać porównania. Dotychczasowa preferencja pozostaje zachowana.",
       "desktop": "Komputer",
       "mobile": "Telefon",
-      "title": "Udział konkurentów w widoczności",
+      "title": "Share of Voice konkurentów",
       "unknown": "Nieznane",
       "domain": "Domena",
       "current": "Bieżący",
       "baseline": "Bazowy",
       "change": "Zmiana",
-      "percentagePoints": "{value} pp",
-      "fixedCohort": "Te same {count} wybrane cele i zamrożone wagi wolumenu w obu okresach.",
+      "percentagePoints": "{value} p.p.",
+      "fixedCohort": "Ten sam zestaw celów ({count}) i zamrożone wagi wolumenu w obu okresach.",
       "comparisonCoverage": "Porównywalne cele: {comparable} / {expected}. Zmiany są niedostępne, gdy nie można porównać całej wybranej grupy.",
       "scope": "{location} / {language} / {device}",
-      "coverage": "Rozstrzygnięte: {measured} / {expected}. Pokrycie obserwacji: {observed}. Pokrycie świeżych danych: {fresh}.",
+      "coverage": "Rozstrzygnięte: {measured} / {expected}. Pokrycie obserwacji: {observed}. Pokrycie aktualnych danych: {fresh}.",
       "asOf": "Stan raportu na:",
       "baselineAsOf": "Żądany moment odniesienia:",
-      "providerConnected": "Provider pozycji jest podłączony. Ten odczyt nie uruchamia kontroli.",
+      "providerConnected": "Dostawca danych o pozycjach jest podłączony. Ten odczyt nie uruchamia sprawdzeń.",
       "providerMissing": "Nie skonfigurowano źródła danych rankingowych. Zapisane obserwacje nadal można odczytywać.",
       "state": {
         "missing": "Wybierz zapisane porównanie, aby zobaczyć wyniki.",
@@ -616,11 +616,11 @@
         "unavailable": "To zapisane porównanie jest niedostępne. Wybierz inne.",
         "capacity": "To porównanie obejmuje zbyt wiele celów. Wybierz mniejsze zapisane porównanie."
       },
-      "reloadRevision": "Sprawdź aktualną rewizję preferencji",
+      "reloadRevision": "Sprawdź aktualną wersję preferencji",
       "reloadUnavailable": "Nowsza zgodna preferencja jest niedostępna. Odśwież stronę, aby sprawdzić jej zakres.",
-      "reviewRevision": "Wczytano rewizję {revision}. Sprawdź wybrane porównanie i jawnie wybierz Zapamiętaj lub Wyczyść.",
+      "reviewRevision": "Wczytano wersję {revision}. Sprawdź wybrane porównanie i wybierz „Zapamiętaj” lub „Wyczyść”.",
       "emptyTitle": "Brak zapisanych porównań",
-      "emptyDescription": "Skonfiguruj i zapisz porównanie na stronie Konkurenci, aby używać go tutaj.",
+      "emptyDescription": "Skonfiguruj i zapisz porównanie na stronie „Konkurenci”, aby używać go tutaj.",
       "configureComparison": "Skonfiguruj porównanie"
     },
     "conversions": {
@@ -632,7 +632,7 @@
     "dashboardLayout": {
       "title": "Dostosuj dashboard",
       "presentationOnly": "Tylko osobisty wygląd. Harmonogramy i płatne sprawdzenia się nie zmieniają.",
-      "preset": "Preset dashboardu",
+      "preset": "Szablon dashboardu",
       "resetPreset": "Przywróć szablon",
       "show": "Pokaż: {title}",
       "hide": "Ukryj: {title}",
@@ -644,8 +644,8 @@
       "save": "Zapisz",
       "cancel": "Anuluj",
       "saving": "Zapisywanie preferencji wyglądu.",
-      "conflict": "Preferencje zmieniono w innym miejscu. Draft jest zachowany; przed zapisem przejrzyj obecny układ.",
-      "saveError": "Zapis się nie udał. Draft i poprzedni domyślny układ pozostają zachowane.",
+      "conflict": "Preferencje zmieniono w innym miejscu. Twój szkic został zachowany - przed zapisem przejrzyj aktualny układ.",
+      "saveError": "Nie udało się zapisać. Twój szkic i poprzedni domyślny układ zostały zachowane.",
       "saved": "Preferencje wyglądu zapisane.",
       "moved": "Przeniesiono {title} na miejsce {position}.",
       "shellUnavailable": "Kontekst nie jest dostępny. To nie oznacza zera.",
@@ -657,51 +657,51 @@
       "widgets": {
         "organic_kpis": {
           "label": "Metryki organiczne",
-          "description": "Czytaj zapisane metryki organiczne razem z wersją, pokryciem i porównywalną kohortą."
+          "description": "Wyświetla zapisane metryki organiczne wraz z wersją, pokryciem i porównywalną grupą."
         },
         "position_trend": {
           "label": "Historia pozycji",
-          "description": "Czytaj oryginalne daty obserwacji i zgodne dodatnie pozycje, z zachowaniem luk."
+          "description": "Wyświetla oryginalne daty obserwacji i zgodne dodatnie pozycje z zachowaniem luk w danych."
         },
         "position_distribution": {
           "label": "Rozkład pozycji",
-          "description": "Grupuj potwierdzone pozycje organiczne; nieznane wyniki nie otrzymują sztucznych pozycji."
+          "description": "Grupuje potwierdzone pozycje organiczne; nieznane wyniki nie otrzymują sztucznych pozycji."
         },
         "recent_targets": {
-          "label": "Ostatnio dodane targety",
-          "description": "Pokaż ostatnio dodane targety w rozstrzygniętym zakresie wyszukiwania."
+          "label": "Ostatnio dodane cele",
+          "description": "Wyświetla ostatnio dodane cele w ustalonym zakresie wyszukiwania."
         },
         "data_source": {
           "label": "Źródło danych",
-          "description": "Czytaj zapisane informacje o połączeniu i dostawcy; wyświetlenie nie uruchamia sprawdzenia."
+          "description": "Wyświetla zapisane informacje o połączeniu i dostawcy bez uruchamiania sprawdzeń."
         },
         "by_market": {
           "label": "Według rynku",
-          "description": "Czytaj odrębne raporty rynków w ramach wspólnego okresu i filtrów."
+          "description": "Wyświetla odrębne raporty rynków w ramach wspólnego okresu i filtrów."
         },
         "movers": {
           "label": "Zmiany pozycji",
-          "description": "Czytaj porównywalne zmiany oraz odrębne stany wejścia, wyjścia i nieznanego wyniku."
+          "description": "Wyświetla porównywalne zmiany oraz odrębne stany wejścia, wyjścia i nieznanego wyniku."
         },
         "local_business_results": {
           "label": "Lokalne wyniki Google",
-          "description": "Wyniki firm z mapą w zwykłych wynikach Google dla jawnie wybranej, potwierdzonej placówki."
+          "description": "Wyniki firm z mapą w zwykłych wynikach Google dla ręcznie wybranej, potwierdzonej lokalizacji."
         },
         "competitor_comparison": {
           "label": "Porównanie konkurentów",
-          "description": "Czytaj jawnie wybrany zestaw konkurentów; to nie cały rynek."
+          "description": "Wyświetla ręcznie wybrany zestaw konkurentów; to nie cały rynek."
         },
         "visibility_history": {
           "label": "Historia widoczności",
-          "description": "Czytaj wersjonowaną, zapisaną historię widoczności, gdy dostępny jest zgodny raport."
+          "description": "Wyświetla wersjonowaną, zapisaną historię widoczności, gdy dostępny jest zgodny raport."
         },
         "contributors": {
-          "label": "Wkłady targetów",
-          "description": "Czytaj wkłady targetów z autorytatywnego raportu, bez obliczeń po stronie klienta."
+          "label": "Udział celów",
+          "description": "Wyświetla udział poszczególnych celów z raportu źródłowego, bez obliczeń po stronie klienta."
         },
         "quality_history": {
           "label": "Historia jakości",
-          "description": "Czytaj osobno liczniki obserwacji, świeżych wyników i porównywalnych targetów z zapisanych raportów jakości."
+          "description": "Wyświetla osobno liczniki obserwacji, aktualnych wyników i porównywalnych celów z zapisanych raportów jakości."
         },
         "domain_rating": {
           "label": "Domain Rating",
@@ -709,7 +709,7 @@
         },
         "organic_conversions": {
           "label": "Konwersje organiczne",
-          "description": "Konwersje z okresu pulpitu, z dziennym trendem i najmocniejszymi stronami."
+          "description": "Konwersje z wybranego okresu na dashboardzie, z dziennym trendem i najlepszymi stronami."
         },
         "seo_cost": {
           "label": "Koszt SEO",
@@ -718,11 +718,11 @@
       },
       "reasons": {
         "missing_project_access": "Wymagany jest dostęp do odczytu projektu.",
-        "preset_mismatch": "Wybierz odpowiedni widok dashboardu, aby korzystać z tej sekcji.",
+        "preset_mismatch": "Wybierz odpowiedni szablon dashboardu, aby korzystać z tej sekcji.",
         "missing_competitors_access": "Wymagany jest dostęp do odczytu konkurentów.",
-        "missing_local_subject": "Wybierz jawną wersję tożsamości placówki dla Local SEO.",
-        "foreign_local_subject": "Wybrana placówka nie należy do tego projektu.",
-        "missing_competitor_scope": "Wybierz jawny zakres porównania konkurentów.",
+        "missing_local_subject": "Wybierz konkretną wersję tożsamości lokalizacji dla Local SEO.",
+        "foreign_local_subject": "Wybrana lokalizacja nie należy do tego projektu.",
+        "missing_competitor_scope": "Wybierz konkretny zakres porównania konkurentów.",
         "foreign_competitor_scope": "Zakres konkurentów nie należy do tego projektu.",
         "missing_capability": "Ta sekcja nie jest jeszcze dostępna w tym projekcie."
       },
@@ -742,15 +742,15 @@
         "standard": "Standardowa",
         "wide": "Szeroka"
       },
-      "setDefault": "Ustaw jako mój domyślny",
+      "setDefault": "Ustaw jako domyślny układ",
       "defaultSaved": "Zapisano Twój domyślny dashboard.",
       "reviewCurrent": "Sprawdź aktualny zapisany układ",
       "keepDraft": "Zachowaj mój szkic",
       "useCurrent": "Użyj aktualnego układu",
       "readOnly": "Projekt tylko do odczytu. Ustawienia widoku pozostają osobiste.",
-      "healthClear": "Brak nieudanych pomiarów w ostatnich 24 godzinach.",
-      "budgetBlocked": "Bieżący budżet blokuje płatne pomiary.",
-      "budgetReadOnly": "Odczyt zapisanych raportów nie uruchamia płatnego pomiaru.",
+      "healthClear": "Brak nieudanych sprawdzeń w ostatnich 24 godzinach.",
+      "budgetBlocked": "Bieżący budżet blokuje płatne sprawdzenia.",
+      "budgetReadOnly": "Odczyt zapisanych raportów nie uruchamia płatnego sprawdzenia.",
       "coverageSummary": "Wyniki są dostępne dla {measured} z {expected} słów kluczowych.",
       "coverageEmpty": "Dodaj słowa kluczowe, aby zobaczyć tutaj ich pozycje.",
       "coverageFilteredEmpty": "Żadne słowa kluczowe nie pasują do tego widoku.",
@@ -759,21 +759,21 @@
       "rankingEmptyFailed": "Pierwsze sprawdzenie pozycji nie powiodło się, więc w tym widoku nie ma jeszcze wyników.",
       "rankingEmptyRunDetails": "Zobacz szczegóły sprawdzenia",
       "rankingEmptyFailedRuns": "Zobacz nieudane uruchomienia",
-      "freshnessUnknown": "Pokrycie świeżymi danymi jest nieznane.",
-      "freshCoverage": "Świeże rozstrzygnięte targety: {count}.",
-      "invalidPreset": "Ten zestaw widoku jest niedostępny. Wybierz dostępny zestaw.",
-      "scopeNotMeasured": "Zakres jest nierozstrzygnięty. Nie obliczono metryki rankingu.",
+      "freshnessUnknown": "Pokrycie aktualnymi danymi jest nieznane.",
+      "freshCoverage": "Aktualne, potwierdzone cele: {count}.",
+      "invalidPreset": "Ten szablon dashboardu jest niedostępny. Wybierz dostępny szablon.",
+      "scopeNotMeasured": "Zakres nie został ustalony. Nie obliczono metryk pozycji.",
       "widgetLoadOnSave": "Zapisz układ, aby wczytać dane tej sekcji.",
-      "healthUnknown": "Stan kontroli jest niedostępny. Nie oznacza to braku błędów.",
-      "budgetUnknown": "Stan budżetu jest nieznany. Ten widok nie uruchamia płatnych kontroli.",
+      "healthUnknown": "Stan sprawdzeń jest niedostępny. Nie oznacza to braku błędów.",
+      "budgetUnknown": "Stan budżetu jest nieznany. Ten widok nie uruchamia płatnych sprawdzeń.",
       "preferenceUnavailable": "Zapisany układ dashboardu jest niedostępny w tej wersji.",
-      "preferencePreserved": "Zapisany układ i szkic pozostają zachowane. Zapis jest zablokowany do przeglądu zgodnej bieżącej wersji.",
+      "preferencePreserved": "Zapisany układ i szkic zostały zachowane. Zapis pozostaje zablokowany do czasu sprawdzenia zgodnej bieżącej wersji.",
       "reloadPreference": "Wczytaj zapisany układ",
-      "preferenceReloadFailed": "Nie udało się wczytać układu. Szkic pozostaje zachowany.",
+      "preferenceReloadFailed": "Nie udało się wczytać układu. Szkic został zachowany.",
       "preferenceRevision": "Bieżąca wersja układu: {revision}",
       "unsavedDraft": "Niezapisany szkic układu. Zapisany układ pozostaje bez zmian.",
       "viewDetails": "O tym widoku",
-      "viewHelp": "Ten widok pokazuje zapisane wyniki. Nie uruchamia pomiarów.",
+      "viewHelp": "Ten widok pokazuje zapisane wyniki. Nie uruchamia sprawdzeń.",
       "viewHelpClose": "Zamknij"
     },
     "durationUnits": {
@@ -799,31 +799,31 @@
     },
     "errors": {
       "walletBudgetExhausted": "Budżet wydatków dla tej instalacji został wyczerpany.",
-      "budgetMissing": "Brakuje budżetu wydatków projektu. Poproś właściciela projektu o skonfigurowanie miesięcznego budżetu w Ustawieniach > Zużycie.",
+      "budgetMissing": "Brakuje budżetu wydatków projektu. Poproś właściciela projektu o skonfigurowanie miesięcznego budżetu w sekcji „Ustawienia > Zużycie”.",
       "genericFallback": "Nie udało się wykonać tej operacji.",
       "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie później.",
       "serverComponentDigest": "Sprawdzenie nie powiodło się po naszej stronie (ref. {digest}). Ponów za chwilę.",
       "staleDeployment": "bisibility zostało zaktualizowane, gdy ta strona była otwarta. Odśwież aplikację, aby kontynuować. Niezapisane zmiany zostaną utracone.",
       "verificationFailed": "Weryfikacja nie powiodła się. Spróbuj ponownie.",
-      "usageReconciliationRequired": "Koszt użycia dostawcy nie jest w pełni potwierdzony. Sprawdź i uzgodnij historię użycia przed kolejnym płatnym żądaniem."
+      "usageReconciliationRequired": "Zużycie u dostawcy nie zostało w pełni potwierdzone. Sprawdź i uzgodnij historię zużycia przed kolejnym płatnym żądaniem."
     },
     "firstCheck": {
       "action": "Uruchom pierwsze sprawdzenie",
       "cancel": "Anuluj",
       "confirm": "Potwierdź i uruchom",
-      "loading": "Wczytywanie szczegółów przebiegu…",
-      "manualRunDescription": "Ten przebieg ręczny uruchamia sprawdzenia od razu, poza harmonogramem.",
+      "loading": "Wczytywanie szczegółów uruchomienia…",
+      "manualRunDescription": "To ręczne uruchomienie rozpoczyna sprawdzenia od razu, poza harmonogramem.",
       "providerOrder": "Kolejność dostawców zapasowych",
       "providerOrderAriaLabel": "Kolejność zapasowych dostawców SERP",
       "retry": "Ponów",
       "starting": "Uruchamianie…",
       "title": "Uruchom pierwsze sprawdzenie",
-      "unavailable": "Szczegóły przebiegu są niedostępne.",
+      "unavailable": "Szczegóły uruchomienia są niedostępne.",
       "errors": {
         "checkInProgress": "Sprawdzenie pozycji dla tego słowa kluczowego już trwa.",
         "keywordArchived": "To słowo kluczowe nie jest już dostępne do sprawdzenia pozycji.",
-        "loadPlan": "Nie udało się wczytać szczegółów przebiegu.",
-        "marketInactive": "Ten rynek jest nieaktywny i nie może wykonywać sprawdzeń pozycji.",
+        "loadPlan": "Nie udało się wczytać szczegółów uruchomienia.",
+        "marketInactive": "Ten rynek jest nieaktywny. Nie można dla niego uruchamiać sprawdzeń pozycji.",
         "start": "Nie udało się uruchomić pierwszego sprawdzenia pozycji."
       },
       "notices": {
@@ -831,8 +831,8 @@
         "noneReady": "Żadne słowo kluczowe nie jest gotowe do pierwszego sprawdzenia.",
         "providerMissing": "Wybierz źródło danych przed uruchomieniem sprawdzania.",
         "raiseBudget": "Zwiększ budżet",
-        "sampleProject": "Projekty przykładowe nie wykonują prawdziwych sprawdzeń.",
-        "reviewUsage": "Sprawdź użycie"
+        "sampleProject": "W projektach przykładowych nie można uruchamiać rzeczywistych sprawdzeń.",
+        "reviewUsage": "Sprawdź zużycie"
       },
       "scope": {
         "allReady": "Wszystkie gotowe ({count, number})",
@@ -847,7 +847,7 @@
         "frequency": "Częstotliwość",
         "location": "Lokalizacja",
         "mobile": "Telefon",
-        "runAriaLabel": "Zakres przebiegu – {count, number} {count, plural, one {gotowe słowo kluczowe} few {gotowe słowa kluczowe} many {gotowych słów kluczowych} other {gotowego słowa kluczowego}}",
+        "runAriaLabel": "Zakres uruchomienia – {count, number} {count, plural, one {gotowe słowo kluczowe} few {gotowe słowa kluczowe} many {gotowych słów kluczowych} other {gotowego słowa kluczowego}}",
         "title": "Zakres sprawdzenia",
         "queueDetail": "Pierwsze słowo kluczowe rusza od razu; pozostałe {count, number} {count, plural, one {słowo kluczowe trafia} few {słowa kluczowe trafiają} many {słów kluczowych trafia} other {słowa kluczowego trafia}} do kolejki sprawdzeń."
       },
@@ -868,7 +868,7 @@
       }
     },
     "globalError": {
-      "description": "Aplikacja nie mogła wyrenderować tej strony. Odśwież, aby spróbować ponownie.",
+      "description": "Aplikacja nie mogła wyświetlić tej strony. Odśwież, aby spróbować ponownie.",
       "retry": "Odśwież aplikację",
       "title": "Coś poszło nie tak"
     },
@@ -892,16 +892,16 @@
       "manageSubjects": "Zarządzaj lokalizacjami firmy",
       "reviewIntegrations": "Sprawdź dostawców",
       "setupOnly": "Zapis monitora zachowuje konfigurację. Nie uruchamia sprawdzeń ani nie nalicza opłat.",
-      "noSubjects": "Najpierw dodaj aktywną lokalizację firmy, a następnie wybierz ją jawnie.",
+      "noSubjects": "Najpierw dodaj aktywną lokalizację firmy, a następnie wybierz ją ręcznie.",
       "moreSubjects": "Więcej lokalizacji",
       "useCurrentIdentity": "Użyj aktualnych danych lokalizacji",
       "keywords": "Słowa kluczowe",
       "searchKeywords": "Szukaj istniejących słów kluczowych",
       "search": "Szukaj",
       "selectedKeywords": "Wybrano: {count} (maksymalnie 20)",
-      "noKeywords": "Brak słów na tej stronie. Spróbuj innego wyszukiwania.",
+      "noKeywords": "Brak słów kluczowych na tej stronie. Spróbuj innego wyszukiwania.",
       "moreKeywords": "Więcej słów kluczowych",
-      "targetCount": "Kombinacje słów i punktów: {count} (maksymalnie 100)",
+      "targetCount": "Kombinacje słów kluczowych i punktów: {count} (maksymalnie 100)",
       "validation": "Sprawdź nazwę, lokalizację, słowa kluczowe, współrzędne, obsługiwany język, system operacyjny, powiększenie mapy i limit 100 celów.",
       "save": "Zapisz konfigurację",
       "saving": "Zapisywanie…",
@@ -914,16 +914,16 @@
       "includingArchived": "Uwzględnij archiwalne",
       "moreMonitors": "Więcej monitorów",
       "empty": "Brak monitorów. Utwórz monitor dla istniejącej lokalizacji firmy.",
-      "readOnly": "Możesz przeglądać konfigurację. Edytor projektu może ją zmienić.",
+      "readOnly": "Możesz przeglądać konfigurację. Może ją zmienić osoba z uprawnieniami do edycji projektu.",
       "readError": "Nie udało się wczytać zapisanych danych. Spróbuj ponownie.",
       "back": "Wróć do monitorów",
       "archive": "Archiwizuj",
       "archiveConfirm": "Zarchiwizować monitor? Konfiguracja i historia zostaną zachowane.",
       "confirmArchive": "Potwierdź archiwizację",
       "mode": "Zapisane ustawienie harmonogramu",
-      "launchUnavailable": "Uruchamianie sprawdzeń tego monitora nie jest jeszcze dostępne. Sprawdź dostępność dostawców w sekcji Dostawcy.",
+      "launchUnavailable": "Uruchamianie sprawdzeń tego monitora nie jest jeszcze dostępne. Sprawdź dostępność dostawców w sekcji „Integracje”.",
       "configuredPoints": "Skonfigurowane punkty",
-      "pointHelp": "To zapisane współrzędne pomiarów. Wyniki będą dostępne po jawnym powiązaniu uruchomienia z tą wersją monitora.",
+      "pointHelp": "To zapisane współrzędne pomiarów. Wyniki będą dostępne po ręcznym powiązaniu uruchomienia z tą wersją monitora.",
       "point": "Punkt",
       "row": "Wiersz",
       "column": "Kolumna",
@@ -933,14 +933,14 @@
       "revisionNumber": "Wersja {revision}",
       "showHistory": "Pokaż zapisane wersje",
       "moreHistory": "Wcześniejsze wersje",
-      "axesHelp": "Wybierz system operacyjny i powiększenie mapy dla Maps. Zapis zmienionych opcji tworzy rewizję; przed uruchomieniem sprawdź koszt i ponownie potwierdź.",
+      "axesHelp": "Wybierz system operacyjny i powiększenie mapy dla Map. Zapisanie zmian tworzy nową wersję; przed uruchomieniem sprawdź koszt i ponownie go potwierdź.",
       "fields": {
         "name": "Nazwa",
-        "latitude": "Szerokość środka",
-        "longitude": "Długość środka",
+        "latitude": "Szerokość geograficzna środka",
+        "longitude": "Długość geograficzna środka",
         "language": "Kod języka wyszukiwania",
-        "spacing": "Odstęp punktów (metry)",
-        "cutoff": "Maksimum wyników na punkt",
+        "spacing": "Odstęp między punktami (metry)",
+        "cutoff": "Maks. liczba wyników na punkt",
         "surface": "Rodzaj wyszukiwania",
         "device": "Urządzenie",
         "grid": "Rozmiar siatki",
@@ -978,7 +978,7 @@
       },
       "modes": {
         "archived": "Zarchiwizowany harmonogram",
-        "manual": "Ręcznie",
+        "manual": "Ręczny",
         "paused": "Wstrzymany",
         "scheduled": "Zapisany harmonogram",
         "unknown": "Nieznany"
@@ -986,11 +986,11 @@
       "readiness": {
         "archived": "Monitor jest zarchiwizowany.",
         "subject_changed": "Dane lokalizacji zmieniły się. Sprawdź i zapisz nową wersję.",
-        "keyword_changed": "Wybrane słowo zmieniło się lub jest niedostępne. Sprawdź wybór.",
-        "manual": "Cykliczne wykonywanie nie jest włączone.",
+        "keyword_changed": "Wybrane słowo kluczowe zmieniło się lub jest niedostępne. Sprawdź wybór.",
+        "manual": "Cykliczne uruchamianie nie jest włączone.",
         "paused": "Zapisany harmonogram jest wstrzymany.",
         "schedule_archived": "Zapisany harmonogram jest zarchiwizowany. Sprawdzenia ręczne nadal korzystają z tego monitora.",
-        "definition_changed": "Harmonogram wskazuje wcześniejszą konfigurację.",
+        "definition_changed": "Harmonogram odnosi się do wcześniejszej konfiguracji.",
         "calendar_changed": "Kalendarz zmienił się lub jest niedostępny. Sprawdź go przed planowaniem."
       },
       "errors": {
@@ -1008,15 +1008,15 @@
       "metres": "{count} m",
       "minutes": "{count} min",
       "resultKinds": {
-        "local_pack": "Pakiet lokalny",
+        "local_pack": "Local Pack",
         "map_listing": "Wpis w Mapach",
-        "listing": "Wpis Local Finder"
+        "listing": "Wpis w Local Finderze"
       },
       "rankScales": {
-        "pack_slot": "Miejsce w pakiecie lokalnym",
+        "pack_slot": "Miejsce w Local Packu",
         "maps_organic": "Pozycja organiczna w Mapach",
-        "finder_organic": "Pozycja organiczna w Local Finder",
-        "finder_group": "Grupa wyników Local Finder (z miejscami reklam)"
+        "finder_organic": "Pozycja organiczna w Local Finderze",
+        "finder_group": "Grupa wyników w Local Finderze (z miejscami reklam)"
       },
       "frequencies": {
         "daily": "Codziennie",
@@ -1026,13 +1026,13 @@
       },
       "manual": {
         "title": "Uruchom ten monitor",
-        "help": "Wybierz połączenie, sprawdź liczbę zadań i opłatę dostawcy, a następnie potwierdź. Otwarcie panelu i odświeżenie zapisanego stanu nie kontaktuje się z dostawcą.",
+        "help": "Wybierz połączenie, sprawdź liczbę zadań i opłatę dostawcy, a następnie potwierdź. Otwarcie tego panelu ani odświeżenie zapisanego stanu nie powoduje wysłania żądania do dostawcy.",
         "connection": "Połączenie dostawcy",
         "chooseConnection": "Wybierz połączenie",
-        "noConnection": "Aby uruchomić monitor, podłącz obsługiwanego dostawcę w sekcji Dostawcy.",
+        "noConnection": "Aby uruchomić monitor, podłącz obsługiwanego dostawcę w sekcji „Integracje”.",
         "preview": "Sprawdź uruchomienie",
         "consent": "Potwierdź opłatę dostawcy",
-        "taskCount": "To uruchomienie wyśle {count} zadań słowo–punkt.",
+        "taskCount": "Liczba zadań (słowo kluczowe – punkt) wysyłanych w tym uruchomieniu: {count}.",
         "expires": "Wycena wygasa: {time}",
         "consentHelp": "Potwierdzenie dotyczy tylko tego uruchomienia. Nie włącza harmonogramu.",
         "confirmLaunch": "Potwierdź i uruchom",
@@ -1040,7 +1040,7 @@
         "noRun": "Brak zapisanych uruchomień.",
         "recordedRun": "Ostatnie zapisane uruchomienie",
         "progress": "Ukończono {complete} z {total} zadań",
-        "receiptHelp": "Nieznane przyjęcie pozostaje nierozstrzygnięte. Odświeżenie nie wysyła zadań ponownie ani nie pobiera wyników od dostawcy.",
+        "receiptHelp": "Nieznany status przyjęcia pozostaje nierozstrzygnięty. Odświeżenie nie wysyła zadań ponownie ani nie pobiera wyników od dostawcy.",
         "keyword": "Słowo kluczowe",
         "point": "Punkt",
         "coordinate": "Współrzędne",
@@ -1051,13 +1051,13 @@
         "errors": {
           "forbidden": "Nie możesz uruchomić tego monitora.",
           "invalid": "Sprawdź wybrane ustawienia uruchomienia.",
-          "conflict": "Monitor lub połączenie uległy zmianie. Sprawdź nowe uruchomienie.",
-          "expired": "Wycena wygasła. Sprawdź nowe uruchomienie.",
+          "conflict": "Monitor lub połączenie się zmieniły. Przygotuj nowy podgląd uruchomienia.",
+          "expired": "Wycena wygasła. Przygotuj nowy podgląd uruchomienia.",
           "unavailable": "Uruchomienie jest obecnie niedostępne. Przed ponowną próbą odśwież zapisany stan."
         },
         "unavailable": {
           "capability_unregistered": "Ta funkcja wyszukiwania lokalnego nie jest zarejestrowana. Wybierz obsługiwaną konfigurację.",
-          "connection_unavailable": "Połączenie jest niedostępne. Sprawdź je w sekcji Dostawcy.",
+          "connection_unavailable": "Połączenie jest niedostępne. Sprawdź je w sekcji „Integracje”.",
           "unsupported": "Dostawca nie obsługuje tej konfiguracji monitora. Edytuj ustawienia wyszukiwania.",
           "pricing_unavailable": "Pełna opłata dostawcy jest nieznana. Płatne uruchomienie nie może się rozpocząć.",
           "worker_unavailable": "Worker wykonujący zadania jest wyłączony. Włącz go przed zapisaniem uruchomienia w kolejce."
@@ -1065,8 +1065,8 @@
         "states": {
           "awaiting_dispatch": "Oczekiwanie na rozpoczęcie",
           "cancelled": "Anulowano",
-          "needs_provider_evidence": "Przyjęcie przez dostawcę jest nieznane",
-          "pending_reconciliation": "Dowód wymaga sprawdzenia",
+          "needs_provider_evidence": "Nieznany status przyjęcia przez dostawcę",
+          "pending_reconciliation": "Potwierdzenie wymaga sprawdzenia",
           "accounting_pending": "Potwierdzanie opłaty dostawcy",
           "awaiting_collection": "Przyjęto; oczekiwanie na wyniki",
           "owner_release_pending": "Kończenie zapisu wyniku",
@@ -1076,20 +1076,20 @@
         "queue": {
           "queued": "Uruchomienie zapisane w kolejce. Worker sprawdzi zatwierdzony zakres i cenę przed rozpoczęciem.",
           "running": "Worker przetwarza to uruchomienie.",
-          "blocked": "To uruchomienie wymaga sprawdzenia. Zapisane wyniki i nierozstrzygnięte opłaty pozostają zachowane.",
+          "blocked": "To uruchomienie wymaga sprawdzenia. Zapisane wyniki i nierozstrzygnięte opłaty zostały zachowane.",
           "complete": "Worker zakończył to uruchomienie."
         },
         "loadingRecorded": "Wczytywanie zapisanego stanu…",
-        "activationRequired": "Aktywuj płatny plan, aby uruchomić tę akcję."
+        "activationRequired": "Aktywuj płatny plan, aby wykonać tę operację."
       },
       "recurring": {
         "title": "Cykliczne pomiary Local",
         "loading": "Wczytywanie zapisanego harmonogramu…",
         "unavailable": "Nie udało się sprawdzić harmonogramu. Odśwież i sprawdź dostęp, zmiany źródeł lub konfigurację workera.",
-        "disabled": "Automatyczne pomiary Local są wyłączone. Operator musi jawnie włączyć istniejący worker przed zatwierdzeniem. Zapisane wyniki pozostają dostępne.",
+        "disabled": "Automatyczne pomiary Local są wyłączone. Operator musi wyraźnie włączyć istniejący worker przed zatwierdzeniem. Zapisane wyniki pozostają dostępne.",
         "calendar": "Kalendarz",
         "chooseCalendar": "Wybierz istniejący kalendarz",
-        "projectTimezone": "Strefa projektu",
+        "projectTimezone": "Strefa czasowa projektu",
         "connection": "Połączenie z własnym kluczem",
         "chooseConnection": "Wybierz połączenie",
         "perOccurrence": "Limit jednego pomiaru (USD)",
@@ -1097,23 +1097,23 @@
         "maximumOccurrences": "Maksymalna liczba pomiarów",
         "validUntil": "Koniec zgody (Twój czas lokalny)",
         "invalid": "Sprawdź wymagane pola i limity.",
-        "policy": "Zgoda obejmuje tę siatkę i kalendarz. Każdy należny pomiar otrzyma nową wycenę zgodną z zapisaną wersją cen i limitem. Całkowicie pominięte okresy są opuszczane, a nieznany wynik przyjęcia blokuje ponowny zakup. Wystawione wyceny ostrożnie pomniejszają łączny limit, także gdy nic nie wysłano.",
+        "policy": "Zgoda obejmuje tę siatkę i kalendarz. Każdy zaplanowany pomiar otrzyma nową wycenę zgodną z zapisaną wersją cen i limitem. Całkowicie pominięte okresy są opuszczane, a nieznany status przyjęcia blokuje ponowny zakup. Wystawione wyceny są zapobiegawczo wliczane do łącznego limitu, nawet jeśli nie wysłano żadnego zadania.",
         "review": "Sprawdź zgodę cykliczną",
         "next": "Następny skonfigurowany termin",
         "validThrough": "Koniec zgody",
-        "issuedCeiling": "Wystawiony limit wycen",
+        "issuedCeiling": "Limit wystawionych wycen",
         "status": "Zapisany status",
         "noApproval": "Ta wersja harmonogramu nie ma aktywnej zgody na płatne pomiary cykliczne.",
         "tooManyChoices": "Lista przekracza zakres formularza. Ogranicz lub zarchiwizuj kalendarze albo połączenia.",
         "pause": "Wstrzymaj przyszłe pomiary",
-        "reviewNotice": "Zatwierdzenie uprawnia do przyszłych pomiarów do podanego terminu i limitów. Teraz nie wysyła żadnego żądania do dostawcy.",
+        "reviewNotice": "Zatwierdzenie uprawnia do przyszłych pomiarów w ramach wybranych limitów do podanego terminu. Nie powoduje teraz wysłania żadnego żądania do dostawcy.",
         "capturedCalendar": "Kalendarz: {frequency}, {timezone}",
         "quoted": "Bieżąca dokładna wycena",
         "approve": "Zatwierdź pomiary cykliczne",
         "cancel": "Anuluj",
         "states": {
           "active": "Aktywna zgoda",
-          "blocked": "Zablokowane; sprawdź ponownie",
+          "blocked": "Zablokowana; sprawdź ponownie",
           "finished": "Zgoda zakończona"
         },
         "frequencies": {
@@ -1122,44 +1122,44 @@
           "monthly": "co miesiąc",
           "custom_cron": "kalendarz własny"
         },
-        "activationRequired": "Aktywuj płatny plan, aby uruchomić tę akcję."
+        "activationRequired": "Aktywuj płatny plan, aby wykonać tę operację."
       },
       "results": {
         "title": "Wyniki uruchomienia",
         "history": "Historia uruchomień",
         "rank": "Zakwalifikowana pozycja firmy",
         "unknown": "Nieznane",
-        "evidence": "Dowód",
+        "evidence": "Dane potwierdzające",
         "freshness": "Aktualność",
         "observedAt": "Czas obserwacji",
         "receipt": "Stan rozliczenia",
         "points": "Zmierzone punkty",
-        "grid": "Siatka punktów próbki",
+        "grid": "Siatka punktów pomiarowych",
         "business": "Firma",
         "nativeGroup": "Natywna pozycja w grupie",
         "nativeAbsolute": "Natywna pozycja absolutna",
         "promotion": "Promowanie",
         "identityMatch": "Dopasowanie tożsamości",
         "pointEvidence": "Zachowane wpisy dla punktu",
-        "scope": "Zachowany zakres",
-        "reason": "Przyczyna jakości",
+        "scope": "Zapisany zakres",
+        "reason": "Powód oceny jakości",
         "none": "Brak",
         "observedRank": "Pozycja obserwowana przed kwalifikacją zakresu",
-        "loading": "Ładowanie zachowanych dowodów…",
-        "seedHelp": "Współrzędne są punktami zapytania potwierdzonymi przez dostawcę. Nie dowodzą dokładnego miejsca obserwacji. Brak potwierdzenia pozostaje nieznany.",
-        "unavailable": "Zachowane uruchomienie jest niedostępne dla wybranego projektu, monitora lub czasu.",
-        "empty": "Brak zachowanych uruchomień. Uruchomienie wymaga jawnego podglądu i potwierdzenia kosztu.",
+        "loading": "Wczytywanie zapisanych danych potwierdzających…",
+        "seedHelp": "Współrzędne są punktami zapytania potwierdzonymi przez dostawcę i nie potwierdzają dokładnego miejsca obserwacji. W przypadku braku potwierdzenia wartość pozostaje nieznana.",
+        "unavailable": "Zapisane uruchomienie jest niedostępne dla wybranego projektu, monitora lub czasu.",
+        "empty": "Brak zapisanych uruchomień. Uruchomienie wymaga wyraźnego podglądu i potwierdzenia kosztu.",
         "asOf": "Stan raportu na",
-        "accountingHelp": "Dowody są wybierane na czas raportu. Stan przyjęcia i rozliczenia pokazuje stan bieżący.",
+        "accountingHelp": "Dane potwierdzające są dobierane według czasu raportu. Status przyjęcia i rozliczenia odzwierciedla stan bieżący.",
         "topN": "Zaobserwowane Top {n}",
         "observedCoverage": "Pokrycie obserwacji",
         "dataCoverage": "Pokrycie aktualnych danych",
         "bounds": "Granice próbki",
-        "comparisonHelp": "Świeżość wynika z obecnej polityki projektu i pierwotnej konfiguracji monitora. Porównanie wymaga zgodnych zapisanych zakresów.",
-        "exportCsv": "Eksport lokalnego CSV v1",
-        "exportJson": "Eksport lokalnego JSON v1",
+        "comparisonHelp": "Aktualność danych wynika z obecnej polityki projektu i pierwotnej konfiguracji monitora. Porównanie wymaga zgodnych zapisanych zakresów.",
+        "exportCsv": "Eksportuj CSV (Local v1)",
+        "exportJson": "Eksportuj JSON (Local v1)",
         "pointHistory": "Historia punktu",
-        "pointHistoryHelp": "Zapisane próby dla tego samego punktu, frazy, tożsamości i polityki w wybranym okresie. Zmiana zakresu rozpoczyna osobną historię.",
+        "pointHistoryHelp": "Zapisane próby dla tego samego punktu, słowa kluczowego, tożsamości i polityki w wybranym okresie. Zmiana zakresu rozpoczyna osobną historię.",
         "pointHistoryMore": "Wczytaj wcześniejsze próby",
         "evidenceStates": {
           "positive": "Potwierdzona pozycja",
@@ -1187,44 +1187,44 @@
         "reasonStates": {
           "not_completed": "Nieukończone",
           "unsupported": "Nieobsługiwany zakres",
-          "missing_scope": "Brak dowodu zakresu",
+          "missing_scope": "Brak potwierdzenia zakresu",
           "scope_mismatch": "Inny zakres",
-          "missing_normalization": "Brak dowodu normalizacji",
+          "missing_normalization": "Brak potwierdzenia normalizacji",
           "invalid_position": "Nieprawidłowa pozycja natywna",
           "insufficient_depth": "Za mała głębokość",
           "current_scope_unavailable": "Bieżący zakres niedostępny",
           "unproven_absence": "Nieobecność niepotwierdzona",
-          "future_observation": "Przyszła obserwacja",
+          "future_observation": "Data obserwacji w przyszłości",
           "missing_observation_time": "Brak czasu obserwacji"
         },
         "historyWindow": "Okres historii",
         "allHistory": "Cała zachowana historia",
         "historyDays": "Ostatnie {days} dni",
         "customHistory": "Własny przedział",
-        "historyWindowHelp": "Okres kończy się w czasie zapisanego raportu i obejmuje dni po 24 godziny. Daty pokazujemy w strefie czasowej raportu. Odczyt historii nie uruchamia skanu.",
+        "historyWindowHelp": "Okres kończy się w momencie wygenerowania zapisanego raportu i obejmuje pełne 24-godzinne doby. Daty są wyświetlane w strefie czasowej raportu. Odczyt historii nie uruchamia skanu.",
         "historyBounds": "Od {from} do {to}",
-        "historyCount": "{count, plural, one {# zapisany pomiar w tym okresie} few {# zapisane pomiary w tym okresie} many {# zapisanych pomiarów w tym okresie} other {# zapisanego pomiaru w tym okresie}}",
-        "matcherVersionMixed": "W tym skanie użyto różnych zasad dopasowania. Wyniki poszczególnych punktów są dostępne, ale wspólna metryka rankingu nie jest wyliczana."
+        "historyCount": "{count, plural, one {# zapisane uruchomienie w tym okresie} few {# zapisane uruchomienia w tym okresie} many {# zapisanych uruchomień w tym okresie} other {# zapisanego uruchomienia w tym okresie}}",
+        "matcherVersionMixed": "W tym skanie użyto różnych zasad dopasowania. Wyniki poszczególnych punktów są dostępne, ale wspólna metryka pozycji nie jest wyliczana."
       },
       "retry": {
-        "title": "Ponów wybrane nieudane punkty",
-        "help": "Wybierz tylko oryginalne zadania z potwierdzonym odrzuceniem lub brakiem wysłania. To nowy płatny przebieg z nową wyceną. Zaakceptowane i nierozstrzygnięte zadania wymagają odbioru lub uzgodnienia w oryginalnym przebiegu.",
-        "parentCount": "Oryginalny przebieg: {count} celów.",
-        "childScope": "Wybrane ponowienie: {selected} z {parent} oryginalnych celów. Pokrycie dotyczy tylko tego wyboru.",
+        "title": "Ponów wybrane punkty z błędem",
+        "help": "Wybierz tylko oryginalne zadania, które na pewno zostały odrzucone lub nigdy nie zostały wysłane. To nowe płatne uruchomienie z nową wyceną. Zaakceptowane i nierozstrzygnięte zadania wymagają pobrania wyników lub uzgodnienia w oryginalnym uruchomieniu.",
+        "parentCount": "Oryginalne uruchomienie – liczba celów: {count}.",
+        "childScope": "Wybrane do ponowienia: {selected} z {parent} oryginalnych celów. Pokrycie dotyczy tylko tego wyboru.",
         "selection": "Oryginalne punkty",
         "point": "Punkt {point}",
-        "confirm": "Potwierdź płatne ponowienie wyboru",
+        "confirm": "Potwierdź płatne ponowienie wybranych punktów",
         "queued": "Ponowienie w kolejce: {id}",
         "reasons": {
           "eligible_rejected": "Potwierdzone odrzucenie",
-          "eligible_unsent": "Potwierdzony brak wysłania",
-          "accepted_original": "Zaakceptowane: odbierz oryginalne zadanie",
+          "eligible_unsent": "Potwierdzone: nie wysłano",
+          "accepted_original": "Zaakceptowane: pobierz wyniki oryginalnego zadania",
           "unknown_acceptance": "Nierozstrzygnięte przyjęcie: uzgodnij oryginalne zadanie",
           "in_progress": "Oryginalne zadanie jest w toku",
           "accounting_pending": "Rozliczenie jest w toku",
           "reconciliation_pending": "Uzgodnienie jest w toku",
           "owner_retained": "Oryginalna blokada pozostaje aktywna",
-          "proof_unavailable": "Brak natywnego dowodu zakończenia"
+          "proof_unavailable": "Brak natywnego potwierdzenia zakończenia"
         }
       },
       "center": {
@@ -1233,7 +1233,7 @@
         "choose": "Wybierz zapisaną lokalizację",
         "search": "Szukaj nazwy lub adresu",
         "missingCoordinates": "Brak zapisanych współrzędnych",
-        "empty": "Brak zapisanych współrzędnych. Dodaj je do placówki lub wpisz poniżej.",
+        "empty": "Brak zapisanych współrzędnych. Dodaj je do lokalizacji firmy lub wpisz poniżej.",
         "manual": "Zaawansowane: wpisz współrzędne",
         "previewEmpty": "Wybierz środek, aby zobaczyć punkty pomiaru.",
         "preview": "{count, plural, one {# zaplanowany punkt} few {# zaplanowane punkty} many {# zaplanowanych punktów} other {# zaplanowanego punktu}}",
@@ -1288,19 +1288,19 @@
       "contextError": "Kontekst raportu nie jest dostępny. To nie oznacza wyniku zero.",
       "unknownValue": "Nieznane",
       "counts": {
-        "expected": "Oczekiwane targety",
-        "measured": "Targety z rozstrzygniętą obserwacją",
-        "ranked": "Sklasyfikowane targety",
+        "expected": "Oczekiwane cele",
+        "measured": "Cele z rozstrzygniętą obserwacją",
+        "ranked": "Sklasyfikowane cele",
         "knownAbsent": "Potwierdzona nieobecność",
         "unknown": "Nieznane wyniki",
         "neverChecked": "Nigdy niezaobserwowane",
         "failed": "Nieudane próby",
         "stale": "Nieaktualne obserwacje",
         "unsupported": "Nieobsługiwane",
-        "freshDeterminate": "Świeże rozstrzygnięte targety",
-        "comparable": "Porównywalne pary targetów",
-        "metricEligible": "Targety kwalifikujące się do metryki",
-        "unknownFreshness": "Targety o nieznanej świeżości"
+        "freshDeterminate": "Aktualne rozstrzygnięte cele",
+        "comparable": "Porównywalne pary celów",
+        "metricEligible": "Cele kwalifikujące się do metryki",
+        "unknownFreshness": "Cele o nieznanej aktualności"
       },
       "entries": {
         "organic_visibility_top20": {
@@ -1308,7 +1308,7 @@
           "versions": {
             "v1": {
               "definition": "Wersjonowany indeks wyników organicznych na pierwszych 20 pozycjach.",
-              "interpretation": "Czytaj indeks razem z pokryciem obserwacji, liczbą świeżych rozstrzygniętych wyników i porównywalnych targetów.",
+              "interpretation": "Analizuj indeks razem z pokryciem obserwacji, liczbą aktualnych rozstrzygniętych wyników i porównywalnych celów.",
               "limitation": "To nie ruch ani leady. Nieznany wynik nie oznacza potwierdzonej nieobecności; sama zmiana pokrycia nie dowodzi poprawy."
             }
           }
@@ -1317,9 +1317,9 @@
           "title": "Udział w organicznym Top 10",
           "versions": {
             "qualified-v1": {
-              "definition": "Udział kwalifikujących się targetów z rozstrzygniętym wynikiem, potwierdzonych w organicznym Top 10.",
-              "interpretation": "Czytaj udział razem z liczbą oczekiwanych, zmierzonych i sklasyfikowanych targetów w tym samym zakresie.",
-              "limitation": "Nieznane targety nie są sklasyfikowane ani potwierdzone jako nieobecne. Ten sam procent może oznaczać różne pokrycie; porównanie wymaga porównywalnej kohorty."
+              "definition": "Udział kwalifikujących się celów z rozstrzygniętym wynikiem, potwierdzonych w organicznym Top 10.",
+              "interpretation": "Analizuj udział razem z liczbą oczekiwanych, zmierzonych i sklasyfikowanych celów w tym samym zakresie.",
+              "limitation": "Nieznane cele nie są sklasyfikowane ani potwierdzone jako nieobecne. Ten sam odsetek może oznaczać różne pokrycie; porównanie wymaga porównywalnej grupy."
             }
           }
         },
@@ -1338,7 +1338,7 @@
           "versions": {
             "help-v1": {
               "definition": "Czy zaobserwowano blok wyników, np. Lokalne wyniki Google: wyniki firm z mapą w zwykłych wynikach Google.",
-              "interpretation": "Widoczny blok i potwierdzony target w tym bloku to odrębne obserwacje.",
+              "interpretation": "Widoczny blok i potwierdzony cel w tym bloku to odrębne obserwacje.",
               "limitation": "Brak zaobserwowanego bloku, brak potwierdzonej firmy, nieznana tożsamość i nieobsługiwany pomiar mają różne znaczenia."
             }
           }
@@ -1347,8 +1347,8 @@
           "title": "Lokalne wyniki Google",
           "versions": {
             "help-v1": {
-              "definition": "Wyniki firm z mapą w zwykłych wynikach Google; miejsce firmy dotyczy wyraźnie potwierdzonej placówki.",
-              "interpretation": "Stała tożsamość placówki oraz oryginalny blok, strona i miejsce identyfikują obserwację.",
+              "definition": "Wyniki firm z mapą w zwykłych wynikach Google; miejsce firmy dotyczy wyraźnie potwierdzonej lokalizacji.",
+              "interpretation": "Stała tożsamość lokalizacji oraz oryginalny blok, strona i miejsce identyfikują obserwację.",
               "limitation": "Wspólna domena lub podobna nazwa wskazuje tylko kandydata. Wyniki promowane lub z nieznanym statusem promocji nie kwalifikują się jako organiczne; Mapy i Local Finder mają odrębne skale."
             }
           }
@@ -1358,18 +1358,18 @@
           "versions": {
             "help-v1": {
               "definition": "Potwierdzone miejsce wyniku w Mapach Google, na odrębnej skali rankingu.",
-              "interpretation": "Oddzielaj obserwacje z Map od zwykłych wyników Google i Local Finder.",
+              "interpretation": "Oddzielaj obserwacje z Map od zwykłych wyników Google i Local Findera.",
               "limitation": "To objaśnienie nie oznacza dostępności pomiaru Map. Nieobsługiwany pomiar to nie brak firmy ani pozycja zero."
             }
           }
         },
         "local_finder_rank": {
-          "title": "Pozycja w Local Finder",
+          "title": "Pozycja w Local Finderze",
           "versions": {
             "help-v1": {
               "definition": "Potwierdzone miejsce w rozszerzonym widoku lokalnych wyników Google, na odrębnej skali.",
-              "interpretation": "Oddzielaj obserwacje Local Finder od miejsc firm w zwykłych wynikach i od Map.",
-              "limitation": "To objaśnienie nie włącza pomiaru Local Finder. Nieznane lub nieobsługiwane obserwacje nie dowodzą nieobecności."
+              "interpretation": "Oddzielaj obserwacje z Local Findera od miejsc firm w zwykłych wynikach i od Map.",
+              "limitation": "To objaśnienie nie włącza pomiaru w Local Finderze. Nieznane lub nieobsługiwane obserwacje nie dowodzą nieobecności."
             }
           }
         },
@@ -1377,9 +1377,9 @@
           "title": "Średnia pozycja wśród sklasyfikowanych",
           "versions": {
             "help-v1": {
-              "definition": "Średnia pozycja targetów z potwierdzonym dodatnim rankingiem w jednym zgodnym zakresie i skali.",
-              "interpretation": "Czytaj średnią razem z liczbą sklasyfikowanych targetów i pokryciem.",
-              "limitation": "Nieobecne i nieznane targety nie otrzymują pozycji zero ani 101. Sama utrata obserwacji nie dowodzi poprawy."
+              "definition": "Średnia pozycja celów z potwierdzoną pozycją w rankingu w jednym zgodnym zakresie i na jednej skali.",
+              "interpretation": "Analizuj średnią razem z liczbą sklasyfikowanych celów i pokryciem.",
+              "limitation": "Nieobecne i nieznane cele nie otrzymują pozycji zero ani 101. Sama utrata obserwacji nie dowodzi poprawy."
             }
           }
         },
@@ -1388,7 +1388,7 @@
           "versions": {
             "help-v1": {
               "definition": "Moment zaobserwowania wyniku wyszukiwania, a nie odczytu raportu lub pamięci podręcznej.",
-              "interpretation": "Czas zamówienia, zapisu, obserwacji i stan raportu na daną chwilę mają różne znaczenia.",
+              "interpretation": "Czas zlecenia, zapisu, obserwacji i stan raportu na daną chwilę mają różne znaczenia.",
               "limitation": "Odczyt z pamięci podręcznej nie tworzy nowej obserwacji ani nie odświeża starych danych. Brakujące historyczne daty pozostają nieznane."
             }
           }
@@ -1397,9 +1397,9 @@
           "title": "Jakość i pokrycie danych",
           "versions": {
             "help-v1": {
-              "definition": "Pokrycie obserwacji dotyczy zachowanych rozstrzygniętych wyników; świeże pokrycie wymaga dodatkowo jawnej polityki świeżości.",
-              "interpretation": "Czytaj osobno liczbę oczekiwanych, zaobserwowanych, świeżych rozstrzygniętych, nieznanych i porównywalnych targetów. Liczba porównywalnych opisuje pary, nie pokrycie.",
-              "limitation": "Nieznana świeżość to nie świeży wynik. Nieudana próba może współistnieć z zachowaną udaną obserwacją; liczniki jakości nie muszą być rozłączne."
+              "definition": "Pokrycie obserwacji dotyczy zapisanych rozstrzygniętych wyników; pokrycie aktualnych danych wymaga dodatkowo wyraźnej polityki aktualności.",
+              "interpretation": "Analizuj osobno liczbę oczekiwanych, zaobserwowanych, aktualnych rozstrzygniętych, nieznanych i porównywalnych celów. Liczba porównywalnych opisuje pary, nie pokrycie.",
+              "limitation": "Nieznana aktualność nie oznacza aktualnego wyniku. Nieudana próba może współistnieć z zapisaną udaną obserwacją; liczniki jakości nie muszą być rozłączne."
             }
           }
         },
@@ -1407,8 +1407,8 @@
           "title": "Porównywalna zmiana",
           "versions": {
             "help-v1": {
-              "definition": "Zmiana między obserwacjami o zgodnym zakresie, metodologii, tożsamości i dowodach.",
-              "interpretation": "Czytaj liczbę porównywalnych par i oryginalne daty obserwacji. Zmiana w punktach procentowych różni się od względnej zmiany procentowej.",
+              "definition": "Zmiana między obserwacjami o zgodnym zakresie, metodologii, tożsamości i danych potwierdzających.",
+              "interpretation": "Analizuj liczbę porównywalnych par i oryginalne daty obserwacji. Zmiana w punktach procentowych różni się od względnej zmiany procentowej.",
               "limitation": "Brak punktu odniesienia, zmiana zakresu, wejście, wyjście lub powrót to nie zwykła zmiana liczbowa. Sama zmiana składu nie dowodzi poprawy."
             }
           }
@@ -1418,17 +1418,17 @@
           "versions": {
             "help-v1": {
               "definition": "Zaobserwowany URL to strona znaleziona w tej obserwacji; oczekiwany URL to skonfigurowany cel.",
-              "interpretation": "Czytając historyczny wynik, używaj URL zaobserwowanego w konkretnym sprawdzeniu.",
-              "limitation": "Dzisiejszy lub oczekiwany URL nie uzupełnia brakującego historycznego URL. Brakujące dowody pozostają niedostępne."
+              "interpretation": "Analizując historyczny wynik, używaj adresu URL zaobserwowanego w konkretnym sprawdzeniu.",
+              "limitation": "Dzisiejszy lub oczekiwany URL nie uzupełnia brakującego historycznego adresu URL. Brakujące dane potwierdzające pozostają niedostępne."
             }
           }
         },
         "provider_cost": {
-          "title": "Użycie i koszt dostawcy",
+          "title": "Zużycie i koszt u dostawcy",
           "versions": {
             "help-v1": {
-              "definition": "Estymata przed wykonaniem różni się od potwierdzonego użycia lub kosztu dostawcy po rozliczeniu.",
-              "interpretation": "Czytaj wartości w ich jednostce natywnej. Koszt dostawcy, opłata klienta i kredyty aplikacji to odrębne miary.",
+              "definition": "Wycena przed uruchomieniem różni się od potwierdzonego zużycia lub kosztu u dostawcy po rozliczeniu.",
+              "interpretation": "Analizuj wartości w ich jednostce natywnej. Koszt dostawcy, opłata klienta i kredyty aplikacji to odrębne miary.",
               "limitation": "Limit wyszukiwań to nie USD. Nieznana opłata nie oznacza zera; odczyt pamięci podręcznej to nie nowe płatne żądanie. Pomoc nie pobiera aktualnych cen ani nie uruchamia sprawdzeń."
             }
           }
@@ -1437,9 +1437,9 @@
           "title": "Głębokość wyników",
           "versions": {
             "help-v1": {
-              "definition": "Zamówiony zakres wyników różni się od zakresu, którego kompletność potwierdza obserwacja.",
-              "interpretation": "Interpretuj brak targetu na podstawie zaobserwowanego zakresu, rodzaju wyniku, skali i dowodu kompletności.",
-              "limitation": "Sama zamówiona głębokość nie dowodzi nieobecności. Nieznana kompletność pozostaje nieznana; kompletność organiczna nie dowodzi kompletności bloku lokalnego."
+              "definition": "Żądany zakres wyników różni się od zakresu, którego kompletność potwierdza obserwacja.",
+              "interpretation": "Interpretuj brak celu na podstawie zaobserwowanego zakresu, rodzaju wyniku, skali i potwierdzenia kompletności.",
+              "limitation": "Sama żądana głębokość nie dowodzi nieobecności. Nieznana kompletność pozostaje nieznana; kompletność organiczna nie dowodzi kompletności bloku lokalnego."
             }
           }
         },
@@ -1447,9 +1447,9 @@
           "title": "Lokalizacja wyszukiwania",
           "versions": {
             "help-v1": {
-              "definition": "Miejsce symulowanego wyszukiwania; różni się od adresu firmy i tożsamości placówki.",
-              "interpretation": "Gdy dostawca zastępuje lokalizację, czytaj skonfigurowany i faktyczny zakres wyszukiwania.",
-              "limitation": "Jedna obserwacja dla miasta nie obejmuje każdego jego punktu. Zastąpienie miasta krajem nie daje dowodu dla żądanego miasta."
+              "definition": "Miejsce symulowanego wyszukiwania; różni się od adresu firmy i tożsamości lokalizacji.",
+              "interpretation": "Gdy dostawca zastępuje lokalizację, sprawdzaj skonfigurowany i faktyczny zakres wyszukiwania.",
+              "limitation": "Jedna obserwacja dla miasta nie obejmuje każdego jego punktu. Zastąpienie miasta krajem nie daje potwierdzenia dla żądanego miasta."
             }
           }
         },
@@ -1457,8 +1457,8 @@
           "title": "Harmonogram i odświeżanie",
           "versions": {
             "help-v1": {
-              "definition": "Harmonogram zamawia nowe obserwacje; odświeżenie widoku odczytuje zapisane dane raportu.",
-              "interpretation": "Czytaj oryginalny czas obserwacji i jawną politykę świeżości niezależnie od odświeżenia widoku.",
+              "definition": "Harmonogram zleca nowe obserwacje; odświeżenie widoku odczytuje zapisane dane raportu.",
+              "interpretation": "Analizuj oryginalny czas obserwacji i wyraźną politykę aktualności niezależnie od odświeżenia widoku.",
               "limitation": "Otwarcie pomocy lub odczyt widżetu nie uruchamia sprawdzenia dostawcy, nie zmienia harmonogramu ani nie tworzy nowej obserwacji z pamięci podręcznej."
             }
           }
@@ -1468,23 +1468,23 @@
           "versions": {
             "visibility-top20-v1": {
               "definition": "Wersjonowany indeks wyników organicznych na pierwszych 20 pozycjach.",
-              "interpretation": "Czytaj indeks razem z pokryciem obserwacji, liczbą świeżych rozstrzygniętych wyników i porównywalnych targetów.",
+              "interpretation": "Analizuj indeks razem z pokryciem obserwacji, liczbą aktualnych rozstrzygniętych wyników i porównywalnych celów.",
               "limitation": "To nie ruch ani leady. Nieznany wynik nie oznacza potwierdzonej nieobecności; sama zmiana pokrycia nie dowodzi poprawy."
             },
             "visibility-top20-v2": {
               "definition": "Siła pozycji w Google Top 20, ważona liczbą wyszukiwań.",
-              "interpretation": "100% oznacza pierwszą pozycję każdej zmierzonej frazy. Potwierdzone pozycje ze sprawdzeń Top 10 też się liczą.",
-              "limitation": "Brak wyniku pozostaje nieznany, dopóki dane nie potwierdzą nieobecności w całym Top 20. Sprawdzaj też pokrycie danych."
+              "interpretation": "100% oznacza pierwszą pozycję każdego zmierzonego słowa kluczowego. Potwierdzone pozycje ze sprawdzeń Top 10 też się liczą.",
+              "limitation": "Brakujący wynik ma status nieznanego, dopóki dane nie potwierdzą nieobecności w całym Top 20. Sprawdzaj też pokrycie danych."
             }
           }
         },
         "competitor_share_of_voice_top10": {
-          "title": "Udział widoczności wśród konkurentów",
+          "title": "Share of Voice wśród konkurentów",
           "versions": {
             "bisibility-sov-top10-v2": {
               "definition": "Udział wybranej domeny w liniowym wyniku Top 10 wszystkich wybranych domen, ważonym wolumenem wyszukiwań.",
-              "interpretation": "Wszystkie domeny korzystają z tego samego kwalifikowanego zestawu fraz i tych samych wag. Czytaj procent razem z pokryciem obserwacji i świeżych danych.",
-              "limitation": "To względny indeks wybranych domen, a nie udział w rynku, ruch ani liczba leadów. Obserwacje nieznane i nieaktualne są wykluczane; zerowa suma wyników oznacza brak procentu. Wersja 2 zmienia wcześniejsze traktowanie brakujących wolumenów i niepełnych obserwacji."
+              "interpretation": "Wszystkie domeny korzystają z tego samego kwalifikowanego zestawu słów kluczowych i tych samych wag. Analizuj odsetek razem z pokryciem obserwacji i aktualnych danych.",
+              "limitation": "To względny indeks wybranych domen, a nie udział w rynku, ruch ani liczba leadów. Obserwacje nieznane i nieaktualne są wykluczane; zerowa suma wyników oznacza brak wartości procentowej. Wersja 2 zmienia wcześniejsze traktowanie brakujących wolumenów i niepełnych obserwacji."
             }
           }
         }
@@ -1498,43 +1498,43 @@
       "enabled": "Włączony",
       "paused": "Wstrzymany",
       "unavailable": "Niedostępna opcja",
-      "invalidSettings": "Przejrzyj oznaczone ustawienia. Użyj obsługiwanej godziny, strefy, wyboru kalendarza i jitter od 0 do 120 minut.",
+      "invalidSettings": "Sprawdź oznaczone ustawienia. Podaj obsługiwaną godzinę, strefę czasową, kalendarz oraz rozrzut czasu uruchomienia od 0 do 120 minut.",
       "preview": "Przejrzyj wycenę pomiaru",
       "cancel": "Anuluj",
-      "selectionChanged": "Wybrany zakres zmienił się. Zamknij i ponownie otwórz te kontrolki.",
+      "selectionChanged": "Wybrany zakres się zmienił. Zamknij i ponownie otwórz ten panel.",
       "quoteReview": "Przegląd wyceny i zakresu",
-      "scopeReview": "Skonfigurowany i efektywny zakres",
+      "scopeReview": "Skonfigurowany i faktyczny zakres",
       "configured": "Skonfigurowany zakres",
-      "effective": "Efektywny zakres",
-      "effectiveUnknown": "Efektywny zakres jest nieznany; konfiguracja nie dowodzi geolokalizacji dostawcy.",
-      "geoHelp": "Miasto lub punkt wybiera jeden zakres zapytania, nie pokrycie całego obszaru. Adres placówki i miejsce wyszukiwania to osobne dane.",
-      "counts": "Słowa: {keywords}; targety: {targets}; dostępne targety: {eligible}.",
+      "effective": "Faktyczny zakres",
+      "effectiveUnknown": "Faktyczny zakres jest nieznany; skonfigurowany zakres nie potwierdza geolokalizacji dostawcy.",
+      "geoHelp": "Miasto lub punkt wybiera jeden zakres zapytania, a nie pokrycie całego obszaru. Adres lokalizacji firmy i lokalizacja wyszukiwania to osobne dane.",
+      "counts": "Słowa kluczowe: {keywords}; cele: {targets}; kwalifikujące się cele: {eligible}.",
       "overlaps": "Inne aktywne pomiary w tym zakresie: {count}.",
-      "manualEstimate": "Szacowane użycie jednego ręcznego pomiaru",
-      "amountUnknown": "Nieznana ilość",
-      "estimateHelp": "To estymaty w natywnej jednostce każdego dostawcy, nie potwierdzone użycie. Częściowe kwoty obejmują tylko znane targety; unknown nie jest zerem. Waluty ani jednostki nie są sumowane.",
+      "manualEstimate": "Szacowane zużycie dla jednego ręcznego pomiaru",
+      "amountUnknown": "Nieznana wartość",
+      "estimateHelp": "To szacunki w natywnej jednostce każdego dostawcy, a nie potwierdzone zużycie. Częściowe kwoty obejmują tylko znane cele; status nieznany nie oznacza zera. Waluty ani jednostki nie są sumowane.",
       "scheduleForecast": "Prognoza harmonogramu",
       "calendarWindow": "Zaplanowane wystąpienia: {count}, od {start} do {end} ({timezone}), według kalendarza serwera.",
       "nextRun": "Następne planowane wystąpienie: {time} ({timezone}).",
       "nextRunUnknown": "Nie ustalono następnego wystąpienia.",
       "noScheduleForecast": "Prognoza harmonogramu jest niedostępna.",
-      "quoteMetadata": "Capability {capability}; stawka {rate}; wycena wygasa {expiry}.",
+      "quoteMetadata": "Funkcja {capability}; stawka {rate}; wycena wygasa {expiry}.",
       "budgetRecheck": "Budżet i warunki uruchomienia są ponownie sprawdzane przy starcie. Wycena nie jest rezerwacją ani rozliczonym kosztem.",
       "scheduleDraft": "Przyszły harmonogram",
       "scheduleHelp": "Edycja szkicu zachowuje bieżący harmonogram. Zapis zmienia przyszłe wystąpienia i nie uruchamia natychmiastowego skanu.",
       "manualLaunch": "Uruchom ręczny pomiar",
-      "manualConsent": "Przejrzałem ten dokładny zakres i natywną estymatę; zlecam jeden ręczny pomiar.",
+      "manualConsent": "Potwierdzam ten dokładny zakres i wycenę w jednostce natywnej; zlecam jeden ręczny pomiar.",
       "launch": "Zleć ręczny pomiar",
-      "saveSchedule": "Zapisz intencję przyszłego harmonogramu",
-      "scheduleConsent": "Przejrzałem kalendarz i estymaty; stosuję tę zmianę do przyszłych wystąpień.",
+      "saveSchedule": "Zapisz konfigurację przyszłego harmonogramu",
+      "scheduleConsent": "Potwierdzam przegląd kalendarza i szacunków; stosuję tę zmianę do przyszłych wystąpień.",
       "saveScheduleButton": "Zapisz przyszły harmonogram",
-      "recoverLaunch": "Odzyskaj ten sam zamiar uruchomienia",
+      "recoverLaunch": "Odzyskaj to samo zlecenie uruchomienia",
       "recoverSchedule": "Odzyskaj ten sam zapis harmonogramu",
       "actionFailed": "Nie potwierdzono wyniku działania. Szkic jest zachowany.",
-      "revisionConflict": "Rewizja ustawień zmieniła się: szkic {base}, aktualna {current}.",
-      "reviewConflictHelp": "Porównaj bieżące ustawienia i szkic. Zachowanie szkicu przyjmuje przejrzaną rewizję i wymaga nowej wyceny.",
+      "revisionConflict": "Wersja ustawień się zmieniła: szkic {base}, bieżąca {current}.",
+      "reviewConflictHelp": "Porównaj bieżące ustawienia i szkic. Zachowanie szkicu przyjmuje przejrzaną wersję i wymaga nowej wyceny.",
       "reviewCurrent": "Odśwież bieżące ustawienia",
-      "keepDraftNewRevision": "Zachowaj szkic z przejrzaną rewizją",
+      "keepDraftNewRevision": "Zachowaj szkic z przejrzaną wersją",
       "current": "Bieżące ustawienia",
       "yourDraft": "Twój szkic",
       "fields": {
@@ -1548,7 +1548,7 @@
         "frequency": "Częstotliwość",
         "timezone": "Strefa czasowa harmonogramu",
         "timeOfDay": "Czas lokalny (HH:mm)",
-        "jitter": "Jitter w minutach",
+        "jitter": "Rozrzut w minutach",
         "weekday": "Dzień tygodnia",
         "dayOfMonth": "Dzień miesiąca",
         "cron": "Własne wyrażenie cron"
@@ -1589,33 +1589,33 @@
         "test": "jednostek testowych"
       },
       "certainty": {
-        "estimate": "Estymata",
-        "partial": "Znana część; nierozstrzygnięte targety: {count}",
-        "unknown": "Estymata nieznana; targety: {count}"
+        "estimate": "Oszacowanie",
+        "partial": "Znana część; nierozstrzygnięte cele: {count}",
+        "unknown": "Wycena nieznana; cele: {count}"
       },
       "sources": {
         "project": "Odziedziczone z projektu",
         "schedule": "Odziedziczone z harmonogramu",
-        "keyword": "Odziedziczone ze słowa",
-        "explicit": "Jawne nadpisanie",
+        "keyword": "Odziedziczone ze słowa kluczowego",
+        "explicit": "Ręczne nadpisanie",
         "unknown": "Nieznane źródło"
       },
       "degradation": {
         "none": "Nie zgłoszono degradacji zakresu. Nie dowodzi to kompletności przyszłych wyników.",
-        "location_coarsened": "Efektywna lokalizacja była ogólniejsza od konfiguracji; nie jest porównywalna jako wybrane miasto lub punkt.",
+        "location_coarsened": "Faktyczna lokalizacja była ogólniejsza niż skonfigurowana; nie jest porównywalna jako wybrane miasto lub punkt.",
         "location_unverified": "Lokalizacja dostawcy nie została zweryfikowana.",
-        "language_unverified": "Efektywny język wyszukiwania nie został zweryfikowany.",
-        "device_unverified": "Efektywne urządzenie nie zostało zweryfikowane.",
-        "point_unverified": "Efektywny punkt nie został dowiedziony; nie zakładaj dokładnego pokrycia punktu.",
-        "scope_unknown": "Efektywny zakres jest nieznany."
+        "language_unverified": "Faktyczny język wyszukiwania nie został zweryfikowany.",
+        "device_unverified": "Faktyczne urządzenie nie zostało zweryfikowane.",
+        "point_unverified": "Faktyczny punkt nie został potwierdzony; nie zakładaj dokładnego pokrycia punktu.",
+        "scope_unknown": "Faktyczny zakres jest nieznany."
       },
       "phases": {
         "previewing": "Odczyt wyceny…",
         "launching": "Zlecanie pomiaru…",
-        "saving_schedule": "Zapis intencji harmonogramu…",
-        "launch_unknown": "Wynik uruchomienia jest nieznany. Zachowaj zamiar i odzyskaj go tym samym kluczem. Nie twórz drugiego płatnego żądania.",
-        "schedule_unknown": "Wynik zapisu jest nieznany. Zachowaj zamiar i odzyskaj go przed kolejnym zapisem.",
-        "started": "Pomiar zlecony; to nie potwierdzone użycie dostawcy.",
+        "saving_schedule": "Zapisywanie konfiguracji harmonogramu…",
+        "launch_unknown": "Wynik uruchomienia jest nieznany. Zachowaj to zlecenie i odzyskaj je tym samym kluczem. Nie twórz kolejnego płatnego żądania.",
+        "schedule_unknown": "Wynik zapisu jest nieznany. Zachowaj tę operację i odzyskaj ją przed kolejnym zapisem.",
+        "started": "Pomiar zlecony; nie jest to jeszcze potwierdzone zużycie u dostawcy.",
         "saved": "Przyszły harmonogram zapisany; nie rozpoczęto ręcznego skanu.",
         "error": "Nie udało się odczytać wyceny. Szkic jest zachowany.",
         "conflict": "Konflikt ustawień wymaga przeglądu bieżących danych.",
@@ -1624,17 +1624,17 @@
         "intent_unknown": "Nie potwierdzono zapisu. Sprawdź tę samą operację przed zmianą zakresu."
       },
       "blocks": {
-        "no_provider": "Brak dostępnego podłączonego dostawcy.",
+        "no_provider": "Żaden podłączony dostawca nie jest dostępny.",
         "provider_disabled": "Skonfigurowane połączenie jest wyłączone.",
         "needs_reauth": "Skonfigurowane połączenie wymaga autoryzacji.",
-        "unsupported_surface": "Wdrożony adapter nie obsługuje wybranej powierzchni.",
-        "capability_changed": "Wersja capability zmieniła się; jawnie przejrzyj dostawcę i powierzchnię, potem ponów podgląd.",
+        "unsupported_surface": "Ten adapter nie obsługuje wybranego rodzaju wyników.",
+        "capability_changed": "Wersja funkcji się zmieniła; sprawdź dostawcę i rodzaj wyników, a następnie ponów podgląd.",
         "unsupported_device": "Wybrane urządzenie nie jest obsługiwane.",
         "unsupported_geo": "Wybrana lokalizacja nie jest obsługiwana.",
         "unsupported_language": "Wybrany język wyszukiwania nie jest obsługiwany.",
         "unsupported_depth": "Wybrana głębokość nie jest obsługiwana.",
-        "ambiguous_capability": "Dowód capability jest niejednoznaczny; żadna opcja nie jest wybierana automatycznie.",
-        "settings_conflict": "Ustawienia zmieniły się; przejrzyj bieżącą rewizję i ponów wycenę.",
+        "ambiguous_capability": "Potwierdzenie funkcji jest niejednoznaczne; żadna opcja nie jest wybierana automatycznie.",
+        "settings_conflict": "Ustawienia się zmieniły; sprawdź bieżącą wersję i ponów wycenę.",
         "preview_required": "Najpierw uzyskaj i przejrzyj bieżącą wycenę.",
         "invalid_quote": "Wycena nie zawiera prawidłowych danych zakresu, kosztu lub kalendarza. Ponów podgląd.",
         "preview_expired": "Wycena wygasła. Ponów podgląd.",
@@ -1643,40 +1643,40 @@
         "rate_unavailable": "Bieżąca wersja stawki jest niedostępna. Nie przyjmujemy domyślnej ceny.",
         "budget_missing": "Brakuje wymaganego budżetu.",
         "budget_exhausted": "Bieżący budżet jest wyczerpany.",
-        "usage_reconciliation_required": "Przed płatną pracą trzeba uzgodnić użycie.",
+        "usage_reconciliation_required": "Przed płatnym uruchomieniem wymagane jest uzgodnienie zużycia.",
         "duplicate": "Aktywny pomiar już obejmuje ten zakres.",
         "budget_blocked": "Budżet blokuje to uruchomienie.",
-        "nothing_eligible": "Brak targetów dostępnych dla ręcznego pomiaru.",
+        "nothing_eligible": "Brak celów kwalifikujących się do ręcznego pomiaru.",
         "payment_already_executed": "Ta płatność została już użyta do pomiaru.",
-        "payment_unavailable": "Dane płatności dla tego dostawcy są niedostępne. Sprawdź źródło płatności w sekcji Zużycie.",
-        "cost_limit_exceeded": "Estymata operacji przekracza jej limit kosztu.",
-        "sample_project": "Projekt przykładowy nie uruchamia płatnych pomiarów.",
+        "payment_unavailable": "Dane płatności dla tego dostawcy są niedostępne. Sprawdź źródło płatności w sekcji „Zużycie”.",
+        "cost_limit_exceeded": "Szacowany koszt operacji przekracza jej limit.",
+        "sample_project": "W projektach przykładowych nie można uruchamiać płatnych pomiarów.",
         "preview_failed": "Nie udało się odczytać wyceny. Szkic jest zachowany.",
         "action_failed": "Nie potwierdzono wyniku działania.",
         "invalid_settings": "Serwer odrzucił ustawienia bez ich zapisania.",
         "forbidden": "Nie masz uprawnień do zmiany tych ustawień.",
-        "unsupported_capability": "Serwer odrzucił nieobsługiwane capability.",
+        "unsupported_capability": "Serwer odrzucił nieobsługiwaną funkcję.",
         "measurement_policy_unconfigured": "Skonfiguruj politykę pomiarów przed nowymi sprawdzeniami.",
         "measurement_policy_unsupported": "Polityka pomiarów nie odpowiada obecnym adapterom. Sprawdź i skonfiguruj ją ponownie.",
         "save_intent_first": "Najpierw zapisz lokalizację, język lub urządzenie, a potem ponownie sprawdź harmonogram.",
-        "scheduler_calendar_unavailable": "Prognoza dla bieżącego trybu harmonogramu jest niedostępna. Możesz uruchomić pomiar ręcznie lub jawnie wstrzymać harmonogram."
+        "scheduler_calendar_unavailable": "Prognoza dla bieżącego trybu harmonogramu jest niedostępna. Możesz uruchomić pomiar ręcznie lub wyraźnie wstrzymać harmonogram."
       },
       "basis": {
-        "resolved_request": "Efektywne opcje opisują planowane rozwiązane żądanie, nie zweryfikowaną geolokalizację Google.",
-        "retained_observation": "Efektywny zakres odnosi się do zachowanej obserwacji, nie dowodu następnego pomiaru.",
-        "unknown": "Brak dowodu efektywnego zakresu."
+        "resolved_request": "Faktyczne opcje opisują planowane docelowe żądanie, a nie zweryfikowaną geolokalizację Google.",
+        "retained_observation": "Faktyczny zakres odnosi się do zachowanej obserwacji, a nie do potwierdzenia następnego pomiaru.",
+        "unknown": "Brak potwierdzenia faktycznego zakresu."
       },
-      "effectiveAt": "Dowód zakresu zaobserwowano {time}.",
+      "effectiveAt": "Potwierdzenie zakresu zaobserwowano {time}.",
       "recoverIntent": "Sprawdź wynik tego samego zapisu",
       "hostSchedule": "Harmonogram do przeglądu",
-      "intentConsent": "Sprawdzono przyszłe ustawienia i ewentualną nieznaną prognozę.",
-      "scheduleScope": "Cały harmonogram: {keywords} fraz, {targets} celów w {locations} lokalizacjach, {languages} językach i na {devices} urządzeniach.",
+      "intentConsent": "Potwierdzam przegląd przyszłych ustawień domyślnych oraz ewentualnych nieznanych szacunków.",
+      "scheduleScope": "Cały harmonogram – słowa kluczowe: {keywords}, cele: {targets}, lokalizacje: {locations}, języki: {languages}, urządzenia: {devices}.",
       "hostUnavailable": {
-        "measurement_policy_unconfigured": "Skonfiguruj zasady pomiaru przed przeglądem uruchomienia.",
-        "measurement_policy_unsupported": "Zapisane zasady wymagają przeglądu dla bieżącego adaptera dostawcy.",
+        "measurement_policy_unconfigured": "Skonfiguruj politykę pomiarów przed przeglądem uruchomienia.",
+        "measurement_policy_unsupported": "Zapisana polityka wymaga przeglądu dla bieżącego adaptera dostawcy.",
         "source_unavailable": "Bieżące ustawienia celów lub dostawcy są niedostępne.",
         "settings_revision_unavailable": "Bieżącej wersji ustawień nie można przedstawić w tym edytorze.",
-        "default_geo_unavailable": "Domyślne miejsce jest niedostępne w aktywnym rynku.",
+        "default_geo_unavailable": "Domyślna lokalizacja jest niedostępna na aktywnym rynku.",
         "defaults_missing": "Nie skonfigurowano ustawień projektu.",
         "needs_reauth": "Połączenie dostawcy wymaga ponownego uwierzytelnienia.",
         "provider_disabled": "Połączenia dostawców są wyłączone.",
@@ -1684,25 +1684,25 @@
         "provider_missing": "Nie skonfigurowano połączenia dostawcy.",
         "unsupported_capability": "Wybrana możliwość adaptera jest niedostępna."
       },
-      "intentScopeHelp": "Zmiana nie tworzy ani nie przenosi istniejących celów. {count} istniejących celów dziedziczy głębokość projektu.",
+      "intentScopeHelp": "Zmiana nie tworzy ani nie przenosi istniejących celów. Liczba istniejących celów dziedziczących głębokość projektu: {count}.",
       "intentHelp": "Lokalizacja, język i urządzenie dotyczą nowych celów. Głębokość dotyczy pomiarów, które ją dziedziczą. Zapis nie zmienia tożsamości istniejących celów i nie uruchamia pomiaru. Dostawca dotyczy pomiaru ręcznego lub wybranego harmonogramu.",
       "existingCalendar": "Obecna faza harmonogramu",
       "intentForecastUnknown": "Przyszłe cykliczne zużycie po zmianie dziedziczonej głębokości jest nieznane. Wyceny pomiaru ręcznego i wybranego harmonogramu są odrębne.",
       "readFailed": "Nie udało się odczytać bieżących ustawień. Szkic jest zachowany.",
-      "configurePolicy": "Skonfiguruj zasady pomiaru",
+      "configurePolicy": "Skonfiguruj politykę pomiarów",
       "saveIntent": "Zapisz domyślne ustawienia projektu",
       "quoteExpires": "Wycena ważna do {expiry}.",
       "saveIntentButton": "Zapisz ustawienia domyślne",
       "defaultDepthReview": "Obecna głębokość projektu: {current}. Zapisane ustawienia użyją wartości {chosen}.",
       "capabilityEvidence": {
-        "title": "Jakie dowody zachowuje adapter",
+        "title": "Jakie dane potwierdzające zachowuje adapter",
         "retained_provider_ids": "Stałe identyfikatory dostawcy są dostępne tylko w zachowanych wynikach.",
         "unavailable": "Ten adapter nie dostarcza stałych identyfikatorów miejsc.",
-        "organic_group_and_provider_axes_when_retained": "Pozycja w grupie organicznej i osie pozycji dostawcy pozostają oddzielne.",
+        "organic_group_and_provider_axes_when_retained": "Pozycja w grupie organicznej i skale pozycji dostawcy pozostają rozdzielone.",
         "organic_group": "Adapter dostarcza pozycję w grupie organicznej.",
         "coverage": "Pokrycie każdego rodzaju wyniku wymaga utrwalonych metadanych obserwacji.",
-        "pagination": "Brak wyniku wymaga dowodu kompletnego prefiksu; żądana głębokość nie wystarcza.",
-        "freshness": "Świeżość wymaga utrwalonej polityki i czasu dostawcy. Brak dowodu pozostaje nieznany."
+        "pagination": "Potwierdzenie nieobecności wymaga zapisu kompletnego prefiksu; sama żądana głębokość nie wystarcza.",
+        "freshness": "Aktualność wymaga utrwalonej polityki i czasu dostawcy. W przypadku braku potwierdzenia status pozostaje nieznany."
       },
       "excluded": {
         "paused": "Wstrzymany harmonogram",
@@ -1710,12 +1710,12 @@
         "in_progress": "Już trwa",
         "no_provider": "Brak gotowego dostawcy",
         "other_project": "Poza tym projektem",
-        "keyword_archived": "Zarchiwizowane słowo",
+        "keyword_archived": "Zarchiwizowane słowo kluczowe",
         "market_inactive": "Nieaktywny rynek"
       },
       "excludedTitle": "Wykluczone cele",
       "impact": {
-        "scope_changed": "Zmiana miejsca, języka, urządzenia lub powierzchni wymaga niezależnego dowodu definicji przed porównaniem historii. Dawne obserwacje pozostają.",
+        "scope_changed": "Zmiana lokalizacji, języka, urządzenia lub rodzaju wyników wymaga niezależnego potwierdzenia definicji przed porównaniem historii. Wcześniejsze obserwacje zostają zachowane.",
         "policy_changed": "Zmieniono głębokość lub politykę dostawcy. Porównywalność zależy od zachowanych definicji, a nie tego podglądu.",
         "cadence_only": "Zmieniono tylko harmonogram. Zakres celów pozostaje; jakość historii nadal wynika z utrwalonych definicji.",
         "unchanged": "Zakres i harmonogram odpowiadają punktowi wyjścia. Jakość historii nadal wynika z utrwalonych definicji."
@@ -1727,26 +1727,26 @@
         "policy": "Skonfiguruj politykę pomiarów",
         "review": "Wczytaj aktualne ustawienia"
       },
-      "runAccepted": "Zachowano przebieg dla {keywords} słów i {targets} celów.",
-      "runReceipt": "Potwierdzenie zachowanego przebiegu",
-      "runReceiptHelp": "Kolejka nie oznacza gotowej obserwacji. Zachowany przebieg pokazuje przyjęte, zablokowane i odroczone zadania.",
+      "runAccepted": "Zachowano uruchomienie (słowa kluczowe: {keywords}, cele: {targets}).",
+      "runReceipt": "Potwierdzenie zachowanego uruchomienia",
+      "runReceiptHelp": "Kolejka nie oznacza gotowej obserwacji. Zachowane uruchomienie pokazuje przyjęte, zablokowane i odroczone zadania.",
       "runStatuses": {
-        "planned": "Zaplanowany",
-        "blocked": "Zablokowany",
+        "planned": "Zaplanowane",
+        "blocked": "Zablokowane",
         "queued": "W kolejce",
         "running": "Trwa",
         "cancelling": "Zażądano anulowania",
-        "completed": "Zakończony",
-        "cancelled": "Anulowany"
+        "completed": "Zakończone",
+        "cancelled": "Anulowane"
       },
-      "viewRun": "Otwórz wyniki przebiegu"
+      "viewRun": "Otwórz wyniki uruchomienia"
     },
     "nativeUsage": {
       "estimated": "Szacowane zużycie",
       "usage": "Zużycie",
       "monthly": "Miesięczne zużycie",
       "unknown": "Brak danych",
-      "operations": "{count, number} operacji",
+      "operations": "{count, plural, one {# operacja} few {# operacje} many {# operacji} other {# operacji}}",
       "belowCent": "< 0,01 USD",
       "monthlyEstimate": "Szacowane miesięczne zużycie: {usage}",
       "delta": "Zmiana miesięcznego zużycia: {usage}"
@@ -1763,8 +1763,8 @@
           "tip": "Wstrzymuje import po bieżącym miesiącu. Nic, co już zaimportowano, nie zostaje odrzucone."
         },
         "reconnect": {
-          "label": "Połącz ponownie",
-          "tip": "Połącz ponownie Search Console dla tej usługi."
+          "label": "Podłącz ponownie",
+          "tip": "Podłącz ponownie Search Console dla tej usługi."
         },
         "resume": {
           "label": "Wznów",
@@ -1775,8 +1775,8 @@
           "tip": "Ponawia dokładnie tę operację z jej zapisanego stanu."
         }
       },
-      "etaMinutes": "pozostało ~{count, plural, one {# min} few {# min} many {# min} other {# min}}",
-      "etaSeconds": "pozostało ~{count, plural, one {# s} few {# s} many {# s} other {# s}}",
+      "etaMinutes": "~{count, plural, one {# min} few {# min} many {# min} other {# min}} do końca",
+      "etaSeconds": "~{count, plural, one {# s} few {# s} many {# s} other {# s}} do końca",
       "items": "elementy",
       "nextCheck": "{kind} sprawdzenie {when}",
       "nextCheckFirst": "Pierwsze",
@@ -1793,9 +1793,9 @@
         "budget": "Osiągnięto miesięczny limit{hasResumeDate, select, no { – pozostałe elementy są pomijane.} other { – reszta jest pomijana do {resumeDate}.}}",
         "cancelled": "{hasActor, select, no {Anulowano – zachowano to, co zdążyło się ukończyć.} other {Anulowano przez: {actor} – zachowano to, co zdążyło się ukończyć.}}",
         "cancelling": "Anulowanie – sprawdzenia wysłane już do dostawcy zostaną dokończone.",
-        "deferred": "Odroczono z powodu limitów zapytań dostawcy – zostaną ponowione przy następnym zaplanowanym przebiegu.",
+        "deferred": "Odroczono z powodu limitów zapytań dostawcy – zostaną ponowione przy następnym zaplanowanym uruchomieniu.",
         "failed": "Nic nie zostało ukończone – wszystkie żądania odrzucił dostawca {provider}.",
-        "notConfirmed": "Przebieg zakończył się, ale jego wynik nie został potwierdzony.",
+        "notConfirmed": "Uruchomienie zakończyło się, ale jego wynik nie został potwierdzony.",
         "partial": "Zakończono z {failed, plural, one {# błędem} few {# błędami} many {# błędami} other {# błędu}} – ponowienie wyśle tylko te pozycje i nic więcej.",
         "queued": "Oczekiwanie na rozpoczęcie pierwszego sprawdzenia.",
         "quota": "Osiągnięto limit u dostawcy {provider}. Import wznowi się automatycznie, gdy będzie to możliwe.",
@@ -1815,7 +1815,7 @@
       "delete": "Usuń widok",
       "discard": "Odrzuć zmiany",
       "failed": "Nie udało się zapisać widoku. Twoje zmiany pozostają dostępne.",
-      "general": "General",
+      "general": "Ogólny",
       "modified": "Niezapisane zmiany",
       "name": "Nazwa",
       "personal": "Osobisty",
@@ -1825,18 +1825,18 @@
       "saved": "Zapisano",
       "saveChanges": "Zapisz zmiany",
       "saving": "Zapisywanie",
-      "setDefault": "Ustaw jako mój domyślny",
-      "unavailableDefault": "Zapisany widok domyślny jest niedostępny. Wyświetlamy General.",
-      "unavailableView": "Ten widok jest niedostępny. Wybierz General, aby jawnie zmienić zakres.",
+      "setDefault": "Ustaw jako domyślny widok",
+      "unavailableDefault": "Zapisany widok domyślny jest niedostępny. Wyświetlamy widok Ogólny.",
+      "unavailableView": "Ten widok jest niedostępny. Wybierz ręcznie widok Ogólny, aby zmienić zakres.",
       "visibility": "Widoczność",
       "unavailable_scope": "Ten zakres jest niedostępny. Wybierz inny widok lub usuń niedostępny filtr.",
-      "invalid_url": "Link zawiera nieprawidłowe filtry. Popraw link lub wybierz General.",
-      "unavailable_view": "Ten widok jest niedostępny. Wybierz General, aby jawnie zmienić zakres.",
+      "invalid_url": "Link zawiera nieprawidłowe filtry. Popraw link lub wybierz widok Ogólny.",
+      "unavailable_view": "Ten widok jest niedostępny. Wybierz ręcznie widok Ogólny, aby zmienić zakres.",
       "columnOrder": "Kolejność kolumn",
       "moveUp": "Przenieś wyżej",
       "moveDown": "Przenieś niżej",
       "privateUnavailable": "Prywatne widoki nie są jeszcze dostępne.",
-      "privateSharing": "Wybierz Projekt, aby udostępnić widok w projekcie."
+      "privateSharing": "Wybierz opcję „Projektowy”, aby udostępnić widok w projekcie."
     },
     "projectItemNotFound": {
       "backToProjects": "Wróć do swoich projektów",
@@ -1848,14 +1848,14 @@
     "providerAccess": {
       "connect": "Wybierz źródło danych, aby korzystać z tych pól.",
       "supported": "Obsługiwani dostawcy: {providers}.",
-      "unavailable": "Otwórz Dostawców, aby sprawdzić połączenia i rozpocząć.",
-      "action": "Otwórz dostawców",
-      "reconnect": "Połącz ponownie wybrane źródło danych, aby korzystać z tych pól.",
-      "reconnectAction": "Połącz ponownie",
+      "unavailable": "Otwórz „Integracje”, aby sprawdzić połączenia i rozpocząć.",
+      "action": "Otwórz Integracje",
+      "reconnect": "Podłącz ponownie wybrane źródło danych, aby korzystać z tych pól.",
+      "reconnectAction": "Podłącz ponownie",
       "emptyTitle": "Wybierz źródło danych",
-      "reconnectTitle": "Połącz ponownie wybrane źródło danych",
-      "emptyDescription": "Wybierz obsługiwane źródło danych w sekcji Dostawcy, aby rozpocząć wyszukiwanie.",
-      "reconnectDescription": "Przed kolejnym wyszukiwaniem połącz ponownie wybrane źródło danych w sekcji Dostawcy.",
+      "reconnectTitle": "Podłącz ponownie wybrane źródło danych",
+      "emptyDescription": "Wybierz obsługiwane źródło danych w sekcji „Integracje”, aby rozpocząć wyszukiwanie.",
+      "reconnectDescription": "Przed kolejnym wyszukiwaniem podłącz ponownie wybrane źródło danych w sekcji „Integracje”.",
       "connectAction": "Wybierz źródło danych",
       "askAdmin": "Poproś administratora projektu o wybór źródła danych do sprawdzania.",
       "unavailableTitle": "Wybierz źródło danych"
@@ -1872,33 +1872,33 @@
     },
     "rankPreflight": {
       "budget": "Budżet",
-      "budgetBlocked": "Ten przebieg jest wstrzymany, ponieważ osiągnięto limit budżetu.",
+      "budgetBlocked": "To uruchomienie jest wstrzymane, ponieważ osiągnięto limit budżetu.",
       "cancel": "Anuluj",
       "configuredProvider": "Jako dostawcę głównego ustawiono {provider}.",
-      "couldNotLoad": "Nie udało się wczytać szacunku przebiegu. Spróbuj ponownie.",
-      "couldNotRefresh": "Nie udało się zaktualizować szacunku. Spróbuj ponownie.",
-      "couldNotStart": "Nie udało się uruchomić tego przebiegu. Spróbuj ponownie.",
+      "couldNotLoad": "Nie udało się wczytać wyceny uruchomienia. Spróbuj ponownie.",
+      "couldNotRefresh": "Nie udało się zaktualizować wyceny. Spróbuj ponownie.",
+      "couldNotStart": "Nie udało się rozpocząć tego uruchomienia. Spróbuj ponownie.",
       "depth": "Głębokość",
       "depthAria": "Głębokość wyników",
       "devices": "{count, plural, one {# urządzenie} few {# urządzenia} many {# urządzeń} other {# urządzenia}}",
-      "duplicate": "Każde wybrane słowo kluczowe jest właśnie sprawdzane w innym przebiegu, więc nie ma czego uruchomić.",
+      "duplicate": "Każde wybrane słowo kluczowe jest właśnie sprawdzane w innym uruchomieniu, więc nie ma czego uruchomić.",
       "editBudget": "Edytuj budżet",
       "noProvider": "Brak dostawcy",
-      "noProviderBlocked": "Przed uruchomieniem tych sprawdzeń wybierz źródło danych w sekcji Dostawcy.",
-      "openIntegrations": "Otwórz dostawców",
-      "openRun": "Otwórz przebieg",
+      "noProviderBlocked": "Przed uruchomieniem tych sprawdzeń wybierz źródło danych w sekcji „Integracje”.",
+      "openIntegrations": "Otwórz Integracje",
+      "openRun": "Otwórz uruchomienie",
       "pricePerTarget": "cena za cel",
       "primaryProvider": "Dostawca główny",
       "primaryProviderAria": "Dostawca główny",
-      "paymentUnavailable": "Dane płatności dla tego dostawcy są niedostępne. Sprawdź źródło płatności w sekcji Zużycie.",
-      "previewChanged": "Szczegóły przebiegu się zmieniły. Odśwież, aby sprawdzić aktualny szacunek.",
-      "runInProgress": "Przebieg w toku",
-      "runOptions": "Opcje przebiegu",
-      "runScope": "Zakres przebiegu",
+      "paymentUnavailable": "Dane płatności dla tego dostawcy są niedostępne. Sprawdź źródło płatności w sekcji „Zużycie”.",
+      "previewChanged": "Szczegóły uruchomienia się zmieniły. Odśwież, aby sprawdzić aktualną wycenę.",
+      "runInProgress": "Uruchomienie w toku",
+      "runOptions": "Opcje uruchomienia",
+      "runScope": "Zakres uruchomienia",
       "markets": "{count, plural, one {# rynek} few {# rynki} many {# rynków} other {# rynku}}",
-      "startRun": "Uruchom przebieg",
-      "sampleProject": "Projekty przykładowe nie wykonują prawdziwych sprawdzeń.",
-      "scopeDescription": "Nic nie trafi do dostawcy, dopóki nie uruchomisz.",
+      "startRun": "Rozpocznij uruchomienie",
+      "sampleProject": "W projektach przykładowych nie można uruchamiać rzeczywistych sprawdzeń.",
+      "scopeDescription": "Nic nie trafi do dostawcy, dopóki nie uruchomisz sprawdzeń.",
       "scopeEquation": "{keywords, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} · {market} · {devices} = {targets, plural, one {# cel} few {# cele} many {# celów} other {# celu}}",
       "scopeMany": "Sprawdź {count, plural, one {# wybrane słowo kluczowe} few {# wybrane słowa kluczowe} many {# wybranych słów kluczowych} other {# wybranego słowa kluczowego}} na rynku {market}",
       "scopeOne": "Sprawdź {keyword} na rynku {market}",
@@ -1906,29 +1906,29 @@
       "starting": "Uruchamianie…",
       "topDepth": "Top {depth, number}",
       "alreadyScheduled": "Już zaplanowane",
-      "cancelRun": "Anuluj przebieg",
+      "cancelRun": "Anuluj uruchomienie",
       "cancellingRun": "Anulowanie…",
-      "couldNotCancel": "Nie udało się anulować tamtego przebiegu. Spróbuj ponownie.",
-      "overlapCancelHint": "Anuluj tamten przebieg albo zostaw oba i zapłać dwa razy za te pozycje.",
-      "overlapKeepHint": "Uruchomienie tego przebiegu oznacza podwójną opłatę za te pozycje.",
-      "overlapMessage": "{count, plural, one {# z tych słów kluczowych jest} few {# z tych słów kluczowych są} many {# z tych słów kluczowych jest} other {# z tych słów kluczowych jest}} też w przebiegu, który {status, select, planned {jest zaplanowany na {time}} running {właśnie trwa} cancelling {jest anulowany} blocked {jest wstrzymany} other {czeka w kolejce}}.",
-      "overlapMore": "+{count, plural, one {# kolejny przebieg} few {# kolejne przebiegi} many {# kolejnych przebiegów} other {# kolejnego przebiegu}}",
-      "runMarket": "Sprawdź cały market",
-      "scopeMarket": "Sprawdź wszystkie frazy w {market}",
-      "marketDescription": "Obejmuje wszystkie śledzone frazy i urządzenia w tym markecie, niezależnie od filtrów i strony tabeli. Harmonogram śledzenia pozostaje bez zmian.",
-      "runCounts": "{keywords, plural, one {# fraza} few {# frazy} many {# fraz} other {# frazy}} · {targets, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}",
-      "nothingToCheck": "Brak fraz dostępnych do sprawdzenia w tym zakresie.",
-      "startUnconfirmed": "Utracono odpowiedź na uruchomienie. Ponów, aby odzyskać ten sam przebieg bez uruchamiania go drugi raz.",
+      "couldNotCancel": "Nie udało się anulować tamtego uruchomienia. Spróbuj ponownie.",
+      "overlapCancelHint": "Anuluj tamto uruchomienie albo zostaw oba i zapłać dwa razy za te pozycje.",
+      "overlapKeepHint": "Rozpoczęcie tego uruchomienia oznacza podwójną opłatę za te pozycje.",
+      "overlapMessage": "{count, plural, one {# z tych słów kluczowych jest} few {# z tych słów kluczowych są} many {# z tych słów kluczowych jest} other {# z tych słów kluczowych jest}} też w uruchomieniu, które {status, select, planned {jest zaplanowane na {time}} running {właśnie trwa} cancelling {jest anulowane} blocked {jest wstrzymane} other {czeka w kolejce}}.",
+      "overlapMore": "+{count, plural, one {# kolejne uruchomienie} few {# kolejne uruchomienia} many {# kolejnych uruchomień} other {# kolejnego uruchomienia}}",
+      "runMarket": "Sprawdź cały rynek",
+      "scopeMarket": "Sprawdź wszystkie słowa kluczowe na rynku {market}",
+      "marketDescription": "Obejmuje wszystkie śledzone słowa kluczowe i urządzenia na tym rynku, niezależnie od filtrów i strony tabeli. Harmonogram śledzenia pozostaje bez zmian.",
+      "runCounts": "{keywords, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} · {targets, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}",
+      "nothingToCheck": "Brak słów kluczowych dostępnych do sprawdzenia w tym zakresie.",
+      "startUnconfirmed": "Utracono odpowiedź po starcie. Ponów, aby odzyskać to samo uruchomienie bez rozpoczynania go drugi raz.",
       "refreshEstimate": "Odśwież wycenę",
-      "maximumCost": "To maksymalny koszt tego przebiegu. Fraza, która wcześniej miała pozycję, a teraz jej brakuje, albo której odczyt nie zwrócił wyników, jest odczytywana jeszcze raz; większość sprawdzeń kosztuje połowę.",
-      "marketInactive": "Ten market nie jest już aktywny. Wznów go przed uruchomieniem sprawdzenia.",
-      "keywordsArchived": "Te frazy zostały zarchiwizowane. Odśwież stronę, aby wybrać inny zakres.",
+      "maximumCost": "To maksymalny koszt tego uruchomienia. Słowo kluczowe, które wcześniej miało pozycję, a teraz jej brakuje, albo którego odczyt nie zwrócił wyników, jest odczytywane jeszcze raz; większość sprawdzeń kosztuje połowę.",
+      "marketInactive": "Ten rynek nie jest już aktywny. Wznów go przed uruchomieniem sprawdzenia.",
+      "keywordsArchived": "Te słowa kluczowe zostały zarchiwizowane. Odśwież stronę, aby wybrać inny zakres.",
       "measurementPolicy": "Polityka pomiarów",
       "configureMeasurementPolicy": "Skonfiguruj politykę",
       "measurementPolicyUnconfigured": "Skonfiguruj politykę pomiarów przed nowymi sprawdzeniami.",
       "measurementPolicyUnsupported": "Polityka pomiarów nie odpowiada obecnym adapterom. Sprawdź i skonfiguruj ją ponownie.",
       "nextScheduledCheck": "Następne sprawdzenie",
-      "futureScheduledCheck": "{count, plural, one {# z tych słów ma} few {# z tych słów mają} other {# z tych słów ma}} sprawdzenie zaplanowane na {time}. Możesz też sprawdzić teraz."
+      "futureScheduledCheck": "{count, plural, one {# z tych słów kluczowych ma} few {# z tych słów kluczowych mają} many {# z tych słów kluczowych ma} other {# z tych słów kluczowych ma}} sprawdzenie zaplanowane na {time}. Możesz też sprawdzić teraz."
     },
     "realtime": {
       "newResults": "Nowe wyniki",
@@ -1937,36 +1937,36 @@
     "reviewedDefaults": {
       "title": "Przejrzyj przyszłe ustawienia",
       "scope": "{place}, {language}, {device}; głębokość {depth}.",
-      "cadence": "{frequency}; {timezone}; cron {cron}; przesunięcie {jitter} minut.",
-      "impact": "Nie zmieniamy tożsamości ani nie tworzymy celów. {count} istniejących celów dziedziczy głębokość projektu.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; rozrzut {jitter} min.",
+      "impact": "Nie zmieniamy tożsamości ani nie tworzymy celów. Liczba istniejących celów dziedziczących głębokość projektu: {count}.",
       "estimateUnknown": "Przyszłe cykliczne zużycie po tej zmianie głębokości jest nieznane. Każdy płatny pomiar wymaga osobnego przeglądu.",
       "estimateUnchanged": "Zużycie dla dziedziczonej głębokości pozostaje bez zmian. Zapis nie uruchamia pomiaru.",
-      "policyUnknown": "Polityka pomiarów jest niedostępna. Zapis przyszłych ustawień nie konfiguruje jej ani nie włącza płatnego wykonania.",
+      "policyUnknown": "Polityka pomiarów jest niedostępna. Zapis przyszłych ustawień nie konfiguruje jej ani nie włącza płatnych pomiarów.",
       "expiry": "Ten przegląd wygasa {time}.",
-      "consent": "Sprawdziłem te dokładne przyszłe ustawienia i nieznane zużycie.",
+      "consent": "Potwierdzam przegląd tych przyszłych ustawień domyślnych oraz ewentualnego nieznanego zużycia.",
       "recover": "Wynik zapisu nie jest potwierdzony. Odzyskaj tę samą operację przed edycją.",
       "retry": "Odzyskaj ten sam zapis",
       "review": "Przejrzyj zmiany",
-      "confirmSave": "Potwierdź sprawdzony zapis",
+      "confirmSave": "Potwierdź zapis po przeglądzie",
       "stopAtMatch": "Zatrzymaj po znalezieniu celu.",
       "scanFullDepth": "Sprawdź całą uzgodnioną głębokość."
     },
     "runStatuses": {
       "rank": {
         "planned": {
-          "description": "Przebieg czeka na zaplanowany termin."
+          "description": "Uruchomienie czeka na zaplanowany termin."
         },
         "blocked": {
-          "description": "Problem, na przykład wyczerpany budżet lub brak dostawcy, zatrzymuje przebieg."
+          "description": "Problem, na przykład wyczerpany budżet lub brak dostawcy, zatrzymuje uruchomienie."
         },
         "queued": {
-          "description": "Przebieg jest przyjęty i czeka na pierwsze sprawdzenie."
+          "description": "Uruchomienie zostało przyjęte i czeka na pierwsze sprawdzenie."
         },
         "running": {
-          "description": "Przebieg sprawdza swoje cele."
+          "description": "Uruchomienie sprawdza swoje cele."
         },
         "cancelling": {
-          "description": "Przebieg zatrzyma się, gdy rozpoczęte sprawdzenia się zakończą."
+          "description": "Uruchomienie zatrzyma się, gdy rozpoczęte sprawdzenia się zakończą."
         },
         "succeeded": {
           "description": "Każdy cel ma wynik."
@@ -1975,16 +1975,16 @@
           "description": "Część celów ma wynik, a pozostałe go nie mają."
         },
         "deferred": {
-          "description": "Przebieg odłożył swoje cele i nic za nie nie naliczył."
+          "description": "Uruchomienie odroczyło swoje cele i nic za nie nie naliczyło."
         },
         "failed": {
           "description": "Żaden cel nie ma wyniku, bo sprawdzenia nie powiodły się lub zostały pominięte."
         },
         "cancelled": {
-          "description": "Przebieg zatrzymano na żądanie i zachowuje już uzyskane wyniki."
+          "description": "Uruchomienie zostało zatrzymane na żądanie i zachowuje już uzyskane wyniki."
         },
         "not_confirmed": {
-          "description": "Przebieg się zakończył, ale nie ma zapisanego wyniku."
+          "description": "Uruchomienie się zakończyło, ale nie ma zapisanego wyniku."
         },
         "skipped": {
           "description": "Brak aktywnych słów kluczowych"
@@ -2008,8 +2008,8 @@
           "description": "Google ogranicza żądania, a import wznowi się sam, gdy to będzie możliwe."
         },
         "reconnect_required": {
-          "label": "Wymagane ponowne połączenie",
-          "description": "Import wymaga ponownego połączenia Search Console."
+          "label": "Wymagane ponowne podłączenie",
+          "description": "Import wymaga ponownego podłączenia Search Console."
         },
         "waiting_for_data": {
           "label": "Oczekiwanie na dane",
@@ -2017,7 +2017,7 @@
         },
         "delayed": {
           "label": "Opóźniono",
-          "description": "Import nie może kontynuować, bo jego proces roboczy jest niedostępny."
+          "description": "Import nie może być kontynuowany, bo jego proces roboczy jest niedostępny."
         },
         "failed": {
           "label": "Nie powiodło się",
@@ -2036,18 +2036,18 @@
     "scheduleName": {
       "custom": "Niestandardowy · {expression}",
       "daily": "Codziennie {time}",
-      "monthly": "Miesięcznie · {day} {time}",
+      "monthly": "Co miesiąc · {day} {time}",
       "noFixedTime": "Bez stałej godziny",
       "weekly": "Co tydzień · {weekday} {time}"
     },
     "schedulerUpgrade": {
       "title": "{count, plural, one {# słowo kluczowe wymaga sprawdzenia harmonogramu} few {# słowa kluczowe wymagają sprawdzenia harmonogramu} many {# słów kluczowych wymaga sprawdzenia harmonogramu} other {# słowa kluczowego wymaga sprawdzenia harmonogramu}}",
-      "detail": "Automatyczne sprawdzenia tych słów są wstrzymane. Wybierz dla nich harmonogram w sekcji Harmonogramy. Pozostałe słowa działają zgodnie z ustawieniami.",
-      "review": "Pokaż słowa wymagające poprawienia",
+      "detail": "Automatyczne sprawdzenia tych słów kluczowych są wstrzymane. Wybierz dla nich harmonogram w sekcji „Harmonogramy”. Pozostałe słowa kluczowe działają zgodnie z ustawieniami.",
+      "review": "Pokaż słowa kluczowe wymagające poprawienia",
       "schedules": "Otwórz harmonogramy",
-      "affected": "Słowa wymagające poprawienia",
+      "affected": "Słowa kluczowe wymagające poprawienia",
       "detailShort": "Automatyczne sprawdzenia są wstrzymane, dopóki nie wybierzesz harmonogramu.",
-      "reviewShort": "Pokaż słowa"
+      "reviewShort": "Pokaż słowa kluczowe"
     },
     "setupVideo": {
       "fallback": "Twoja przeglądarka nie obsługuje wideo.",
@@ -2066,17 +2066,17 @@
     },
     "tokens": {
       "githubRepository": "Repozytorium GitHub",
-      "githubStars": "Gwiazdki w serwisie GitHub: {count, number}",
+      "githubStars": "{count, plural, one {# gwiazdka} few {# gwiazdki} many {# gwiazdek} other {# gwiazdki}} na GitHubie",
       "remove": "Usuń {value}"
     },
     "usageViews": {
       "summary": {
         "asOf": "Stan na",
-        "title": "Wykorzystanie",
+        "title": "Zużycie",
         "customerCharges": "Opłaty klienta",
         "loading": "Wczytywanie podsumowania.",
-        "empty": "Brak użycia w tym okresie.",
-        "forbidden": "Nie masz dostępu do tego użycia.",
+        "empty": "Brak zużycia w tym okresie.",
+        "forbidden": "Nie masz dostępu do danych o zużyciu dla tego zakresu.",
         "failed": "Podsumowanie jest teraz niedostępne.",
         "incomplete": "Podsumowanie nie obejmuje całego okresu. Wybierz krótszy okres.",
         "unknownOperations": "Operacje z nieznanymi pomiarami"
@@ -2084,7 +2084,7 @@
       "cost": {
         "asOf": "Stan na",
         "title": "Koszt dostawcy",
-        "description": "Opłaty dostawcy za zarejestrowane użycie w tym okresie.",
+        "description": "Opłaty dostawcy za zarejestrowane zużycie w tym okresie.",
         "loading": "Wczytywanie kosztów.",
         "empty": "Brak kosztów w tym okresie.",
         "forbidden": "Nie masz dostępu do kosztów.",
@@ -2096,7 +2096,7 @@
         "funding": "Według źródła finansowania"
       },
       "table": {
-        "title": "Szczegóły użycia",
+        "title": "Szczegóły zużycia",
         "funding": "Źródło finansowania",
         "byok": "Własny klucz",
         "platform": "Kredyty konta",
@@ -2109,10 +2109,10 @@
         "estimated": "Szacowane",
         "unknown": "Nieznane",
         "unavailable": "Niedostępne",
-        "loading": "Wczytywanie użycia.",
-        "empty": "Brak użycia w tym okresie.",
-        "forbidden": "Nie masz dostępu do tego użycia.",
-        "failed": "Użycie jest niedostępne.",
+        "loading": "Wczytywanie zużycia.",
+        "empty": "Brak zużycia w tym okresie.",
+        "forbidden": "Nie masz dostępu do danych o zużyciu dla tego zakresu.",
+        "failed": "Dane o zużyciu są obecnie niedostępne.",
         "next": "Następna strona",
         "first": "Pierwsza strona"
       },
@@ -2125,9 +2125,9 @@
         "principal": "Podmiot",
         "kind": "Wyjątek",
         "state": "Stan",
-        "age": "Wiek",
+        "age": "Czas trwania",
         "reservation_expired": "Rezerwacja wygasła",
-        "lease_expired": "Dzierżawa wygasła",
+        "lease_expired": "Blokada wygasła",
         "pending": "Oczekuje na potwierdzenie",
         "loading": "Wczytywanie wyjątków.",
         "empty": "Brak wyjątków w tym okresie.",
@@ -2164,13 +2164,13 @@
         "reservedInfo": "Informacje o rezerwacji"
       },
       "overview": {
-        "unknown": "Użycie nieznane",
+        "unknown": "Nieznane zużycie",
         "empty": "Brak połączeń.",
         "ok": "W ramach budżetu",
         "warning": "Blisko limitu",
         "exceeded": "Limit przekroczony",
         "partial": "Pomiar w toku",
-        "loading": "Wczytywanie użycia."
+        "loading": "Wczytywanie zużycia."
       },
       "measurement": {
         "measured": "Zmierzone",
@@ -2181,7 +2181,7 @@
       },
       "units": {
         "cents": "centy USD",
-        "customer_cents": "Credits",
+        "customer_cents": "Kredyty",
         "units": "Jednostki rozliczeniowe",
         "searches": "Wyszukiwania",
         "apiUnits": "Jednostki API",
@@ -2232,11 +2232,11 @@
       "own": "Twój klucz Ahrefs",
       "hosted": "Połączenie zarządzane",
       "noSource": "Brak połączenia z Ahrefs",
-      "connect": "Połącz Ahrefs",
+      "connect": "Podłącz Ahrefs",
       "manageConnection": "Zarządzaj połączeniem",
       "settings": "Ustawienia śledzenia",
       "empty": "Tu zaczyna się historia Domain Rating",
-      "emptyHelp": "Połącz Ahrefs, aby zapisać pierwszy pomiar. Codzienne pomiary automatycznie zbudują historię.",
+      "emptyHelp": "Podłącz Ahrefs, aby zapisać pierwszy pomiar. Codzienne pomiary automatycznie zbudują historię.",
       "waiting": "Oczekiwanie na pierwszy pomiar dzienny. Połączenie jest gotowe.",
       "paused": "Śledzenie wstrzymane",
       "noDomain": "Dodaj domenę projektu, aby rozpocząć śledzenie.",
@@ -2267,26 +2267,26 @@
       "content": "Treść",
       "sitemap": "Mapa witryny",
       "searchEngine": "Aktualizacja Google",
-      "fromAnnotations": "Znaczniki pochodzą z Adnotacji.",
+      "fromAnnotations": "Znaczniki pochodzą z sekcji „Adnotacje”.",
       "openAnnotations": "Otwórz adnotacje",
       "hideMarkers": "Ukryj znaczniki",
       "showMarkers": "Pokaż znaczniki",
       "legendAria": "Znaczniki adnotacji",
       "markers": "Znaczniki",
       "pinLabel": "{type}, {date}",
-      "pinClusterLabel": "{count, number} adnotacji, {date}",
+      "pinClusterLabel": "{count, plural, one {# adnotacja} few {# adnotacje} many {# adnotacji} other {# adnotacji}}, {date}",
       "tooltipHeading": "{type} · {date}",
-      "clusterHeading": "{date} · {count, number} adnotacji",
+      "clusterHeading": "{date} · {count, plural, one {# adnotacja} few {# adnotacje} many {# adnotacji} other {# adnotacji}}",
       "clusterMore": "+{count, number} więcej",
       "sourceLine": "{type} · {source}",
       "pinName": "{title}, {date}",
-      "pinClusterName": "{count, number} adnotacji, {date}. {titles}",
+      "pinClusterName": "{count, plural, one {# adnotacja} few {# adnotacje} many {# adnotacji} other {# adnotacji}}, {date}. {titles}",
       "tooltipItem": "{letter} {title}",
       "contentFallback": "Zaktualizowano treść",
       "deindexedTitle": "Adres usunięty z indeksu",
       "deployFallback": "Wdrożenie",
       "noteFallback": "Notatka",
-      "sitemapTitle": "Mapa witryny: dodano {added, number}, usunięto {removed, number}",
+      "sitemapTitle": "Mapa witryny: dodano {added, plural, one {#} few {#} many {#} other {#}}, usunięto {removed, plural, one {#} few {#} many {#} other {#}}",
       "primaryConversion": "Główne źródło konwersji zmieniono z {from} na {to}",
       "conversionSource": {
         "none": "brak",
@@ -2296,7 +2296,7 @@
     },
     "scheduleReview": {
       "title": "Sprawdź koszt harmonogramu",
-      "description": "Szacowany koszt dostawcy przez następne 30 dni.",
+      "description": "Szacowany koszt dostawcy w ciągu następnych 30 dni.",
       "before": "Przed zmianą",
       "after": "Po zmianie",
       "unknown": "Nieznany",
@@ -2308,7 +2308,7 @@
       "capacityDetail": "{dimension}: po zmianie {projected}, limit {limit}.",
       "reasons": {
         "cost_increase": "Szacowany koszt cyklicznych sprawdzeń rośnie.",
-        "manual_to_scheduled": "Ręczne słowa kluczowe będą sprawdzane automatycznie.",
+        "manual_to_scheduled": "Słowa kluczowe sprawdzane ręcznie będą teraz sprawdzane automatycznie.",
         "provider_route_change": "Zmienia się dostawca sprawdzeń.",
         "price_unknown": "Niektóre ceny dostawców są nieznane. Końcowy koszt może się różnić."
       },

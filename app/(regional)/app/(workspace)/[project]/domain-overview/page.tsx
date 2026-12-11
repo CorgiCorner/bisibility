@@ -128,17 +128,38 @@ export default async function DomainOverviewPage({
   const { publicId } = await resolveProjectAccess(project);
   const context = await getDomainOverviewPageContext(publicId);
   const requestedScope = first(query.researchScope);
+  const explicitTarget = first(query.domain)?.trim() ?? "";
+  const autoCachedRecent =
+    !explicitTarget && context.defaultTarget
+      ? (context.recentTargets.find(
+          (item) =>
+            new Date(item.cachedUntil).getTime() > Date.now() &&
+            (item.target.toLowerCase() === context.defaultTarget.toLowerCase() ||
+              context.defaultTarget.toLowerCase().endsWith(`.${item.target.toLowerCase()}`)),
+        ) ?? null)
+      : null;
+  const allScopes = [
+    context.defaultScope,
+    ...context.trackedScopes,
+    ...context.catalogScopes,
+  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
   const researchScope = requestedScope
-    ? ([context.defaultScope, ...context.trackedScopes, ...context.catalogScopes].find(
-        (item) => item && researchScopeKey(item) === requestedScope,
-      ) ?? context.defaultScope)
-    : context.defaultScope;
-  const normalTarget = first(query.domain)?.trim() ?? "";
+    ? (allScopes.find((item) => researchScopeKey(item) === requestedScope) ?? context.defaultScope)
+    : autoCachedRecent
+      ? (allScopes.find(
+          (item) =>
+            item.providerLocationCode === autoCachedRecent.locationCode &&
+            item.languageCode === autoCachedRecent.languageCode,
+        ) ?? context.defaultScope)
+      : context.defaultScope;
+  const normalTarget = explicitTarget || autoCachedRecent?.target || "";
   const requestedNormalScope = first(query.scope);
   const normalScope =
     requestedNormalScope === "root" || requestedNormalScope === "subdomain"
       ? requestedNormalScope
-      : undefined;
+      : !explicitTarget && autoCachedRecent
+        ? autoCachedRecent.scope
+        : undefined;
   const canLookup =
     context.providerStatus === "connected" &&
     researchScope?.providerLocationCode != null &&

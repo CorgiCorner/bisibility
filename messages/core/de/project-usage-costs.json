@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Tarif, Anbieterbudgets und was SEO dich insgesamt kostet.",
+    "lifetimeHint": "Kosten für lebenslange Tarife werden auf 36 Monate verteilt. Angebrochene Monate werden anteilig berechnet.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO-Kosten diesen Monat",
+      "seoHint": "Anteil dieses Projekts",
+      "provider": "Anbietervorgänge",
+      "providerHint": "Rank-Checks, Recherche und KI-Durchläufe",
+      "subscriptions": "Abonnements",
+      "subscriptionsHint": "Laufende Tool-Abos",
+      "custom": "Eigene Posten",
+      "customHint": "Einmalige Posten",
+      "empty": "Für diesen Monat ist nichts erfasst."
+    },
+    "card": {
+      "title": "Abonnements",
+      "description": "Beträge, die du zahlst, keine Herstellerpreise.",
+      "add": "Kosten hinzufügen",
+      "emptyTitle": "Erfasse, was SEO dich kostet",
+      "emptyDescription": "Füge die Tools hinzu, für die du zahlst, damit Berichte die Kosten neben den Ergebnissen zeigen können. Die Nutzung verbundener Anbieter wird automatisch erfasst.",
+      "menu": "Aktionen für {name}",
+      "edit": "Bearbeiten",
+      "end": "Beenden",
+      "delete": "Löschen",
+      "deleteTitle": "Diese Kosten löschen?",
+      "deleteBody": "Damit wird {name} aus deinen SEO-Kosten entfernt.",
+      "cancel": "Abbrechen",
+      "columns": {
+        "item": "Posten",
+        "type": "Typ",
+        "plan": "Tarif",
+        "perMonth": "Monatliche Kosten",
+        "actions": "Aktionen",
+        "project": "Anteil dieses Projekts"
+      },
+      "deleteShared": "Dieser Posten wird auch von {count, plural, one {# weiterem Projekt} other {# weiteren Projekten}} genutzt. Das Löschen entfernt ihn aus jedem Projekt."
+    },
+    "kinds": {
+      "seo_tool": "SEO-Tool",
+      "ai": "KI",
+      "analytics": "Analytics",
+      "custom": "Benutzerdefiniert"
+    },
+    "billing": {
+      "monthly": "Monatlich",
+      "yearly": "Jährlich",
+      "lifetime": "Lebenslang",
+      "one_off": "Einmalig"
+    },
+    "notes": {
+      "trialUntil": "Testphase bis {date}",
+      "discountUntil": "-{percent, number} % bis {date}"
+    },
+    "drawer": {
+      "addTitle": "Kosten hinzufügen",
+      "editTitle": "Kosten bearbeiten",
+      "tool": "Tool",
+      "name": "Eigenes Tool",
+      "suggest": "Nicht dabei? Vorschlagen",
+      "plan": "Tarif",
+      "planHint": "Gib einen Tarifnamen ein, oder wähle einen typischen.",
+      "billing": "Abrechnung",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "priceChanges": "Testphase und Rabatte",
+      "trialUntil": "Kostenlose Testphase bis",
+      "discount": "Rabatt",
+      "percent": "Prozent",
+      "money": "Betrag",
+      "forMonths": "Anzahl Monate",
+      "untilDate": "Bis Datum",
+      "months": "Monate",
+      "none": "Keine",
+      "partial": "Nur ein Teil dieser Kosten gehört zu diesem Projekt",
+      "partialHint": "Nur der gewählte Anteil zählt für dieses Projekt.",
+      "lands": "{amount} pro Monat für dieses Projekt",
+      "landsOnce": "{amount} für dieses Projekt",
+      "started": "Beginn",
+      "footnote": "Betrag, den du zahlst, kein Herstellerpreis",
+      "cancel": "Abbrechen",
+      "submit": "Kosten hinzufügen",
+      "save": "Speichern",
+      "then": "danach",
+      "until": "bis",
+      "aMonth": "pro Monat",
+      "saveError": "Diese Kosten konnten nicht gespeichert werden.",
+      "errors": {
+        "amount": "Gib einen Betrag ein.",
+        "name": "Gib einen Namen ein.",
+        "projects": "Beziehe dieses Projekt ein.",
+        "percent": "Gib einen Prozentwert von 0 bis 100 mit höchstens zwei Nachkommastellen ein.",
+        "trial": "Die Testphase darf frühestens am Startdatum enden.",
+        "discount": "Gib einen Rabatt und dessen Enddatum an.",
+        "date": "Gib ein gültiges Datum ein.",
+        "customType": "Gib höchstens 80 Zeichen ein."
+      },
+      "nameHint": "Dein Name für dieses Tool, angezeigt in der Liste der Abonnements.",
+      "description": "Erfasse die Projektausgaben für eine klarere Kostenübersicht.",
+      "customType": "Benutzerdefinierter Typ",
+      "customTypeHint": "Zum Beispiel Hosting, CRM oder Design."
+    }
+  }
+}

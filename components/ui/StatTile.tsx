@@ -83,7 +83,11 @@ export function StatTile({
         <span
           className={cn(
             "inline-flex items-center gap-1.5 font-sans tabular-nums text-ui-caption",
-            delta.direction === "up" ? "text-green-text" : "text-fg-muted",
+            delta.direction === "up"
+              ? "text-green-text"
+              : delta.direction === "down"
+                ? "text-red-text"
+                : "text-fg-muted",
           )}
         >
           {Arrow ? <Arrow aria-hidden className="shrink-0" size={12} weight="regular" /> : null}

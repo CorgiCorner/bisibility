@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Configuração inicial",
+      "progress": "{settled, number} de {total, number} {total, plural, one {passo} many {passos} other {passos}}"
+    },
+    "steps": {
+      "create_project": "Cria o teu projeto",
+      "connect_source": "Liga uma fonte de dados",
+      "add_keywords": "Monitoriza as tuas primeiras palavras-chave",
+      "first_check": "Executa a tua primeira verificação de rankings",
+      "confirm_competitors": "Confirma os concorrentes"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# verificação de rankings concluída} other {# verificações de rankings concluídas}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {e mais # concorrente} other {e mais # concorrentes}}",
+        "keywords": "{count, plural, one {e mais # palavra-chave} other {e mais # palavras-chave}}",
+        "sources": "{count, plural, one {e mais # fonte de dados} other {e mais # fontes de dados}}"
+      }
+    },
+    "cta": {
+      "create_project": "Criar projeto",
+      "connect_source": "Ligar fonte de dados",
+      "add_keywords": "Adicionar palavras-chave",
+      "run_first_check": "Executar primeira verificação",
+      "run_first_check_now": "Executar agora"
+    },
+    "state": {
+      "needs_data_source": "Precisa primeiro de uma fonte de dados",
+      "needs_keywords": "Precisa primeiro de palavras-chave",
+      "needs_first_check": "Precisa dos resultados da primeira verificação",
+      "running": "Em execução - {completed, number} de {total, plural, one {# verificada} many {# verificadas} other {# verificadas}}",
+      "scheduledToday": "Agendado - corre hoje às {time} ({timezone})",
+      "scheduledTomorrow": "Agendado - corre amanhã às {time} ({timezone})",
+      "scheduledInDays": "Agendado - corre dentro de {days, number} {days, plural, one {dia} many {dias} other {dias}} às {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Dá um nome ao projeto que queres monitorizar. Podes atualizar os detalhes mais tarde nas definições do projeto.",
+        "done": "Isto foi o que aconteceu quando criaste o projeto: um domínio, com todas as verificações e importações delimitadas a ele. O nome e o domínio ficam nas definições do projeto."
+      },
+      "add_keywords": {
+        "active": "Escreve ou cola as tuas palavras-chave, uma por linha. Removemos duplicados face ao que já monitorizas.",
+        "done": "Isto foi o que aconteceu quando adicionaste as tuas primeiras palavras-chave. Cada palavra-chave tem o seu próprio mercado e dispositivo - edita-os na linha da palavra-chave no Rank Tracker."
+      },
+      "connect_source": {
+        "active": "A Search Console adiciona dados de tráfego gratuitos. Escolhe uma fonte de dados de rankings para verificações de posições em tempo real.",
+        "done": "A tua fonte de dados de rankings está configurada. Revê a origem e as definições de utilização em \"Fornecedores\"."
+      },
+      "first_check": {
+        "active": "Executa a primeira verificação para recolher as posições das palavras-chave monitorizadas. As definições das verificações estão nas definições de monitorização do projeto.",
+        "done": "A tua primeira verificação concluída guardou as posições e os URLs posicionados dos seus alvos. As novas palavras-chave mantêm-se manuais até serem atribuídas a um agendamento em \"Execuções\" → \"Agendamentos\".",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "As sugestões usam as tuas verificações de rankings concluídas. Este passo abre depois da tua primeira verificação.",
+      "ready": "Escolhe os concorrentes a monitorizar. Podes alterar isto mais tarde nas Definições.",
+      "skipped": "Ignorado. Nada é monitorizado como concorrente e o share of voice mantém-se desativado até confirmares um conjunto.",
+      "confirmed": "Confirmado. Os concorrentes que selecionaste estão agora monitorizados.",
+      "none": "Ainda não há sugestões. Adiciona um concorrente ou faz isto mais tarde nas Definições.",
+      "review": "Rever concorrentes",
+      "addOwn": "Adicionar manualmente",
+      "skip": "Ignorar por agora",
+      "modalAdd": "Adicionar concorrente",
+      "modalReview": "Rever concorrentes",
+      "trackSelected": "Monitorizar selecionados",
+      "trackCount": "Monitorizar {count, number} {count, plural, one {concorrente} many {concorrentes} other {concorrentes}}",
+      "saving": "A guardar...",
+      "select": "Seleciona os domínios que queres monitorizar.",
+      "noneLeft": "Já não há sugestões. Podes adicionar um concorrente manualmente.",
+      "back": "Voltar",
+      "cancel": "Cancelar",
+      "confirmError": "Não foi possível confirmar todos os concorrentes selecionados. Tenta novamente.",
+      "dismissError": "Não foi possível remover o concorrente.",
+      "skipError": "Não foi possível ignorar a configuração de concorrentes.",
+      "manual": {
+        "domain": "Domínio",
+        "domainError": "Introduz um domínio.",
+        "domainInvalid": "Introduz um domínio de concorrente válido.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Nomes alternativos da marca (opcional)",
+        "aliasesPlaceholder": "Nomes de marcas, separados por vírgulas",
+        "aliasesHelp": "Outros nomes de marcas a corresponder nas citações, separados por vírgulas.",
+        "adding": "A adicionar...",
+        "add": "Adicionar concorrente",
+        "addError": "Não foi possível adicionar o concorrente."
+      },
+      "suggestions": {
+        "suggestedTitle": "Concorrentes sugeridos",
+        "suggestedDescription": "Aparecem em pelo menos duas palavras-chave genéricas diferentes.",
+        "otherTitle": "Outros domínios nos resultados",
+        "otherDescription": "Estes resultados, por si só, não demonstram concorrência. Adiciona um domínio apenas se competir com o teu site.",
+        "evidence": "visto em {seenOn, number} de {of, plural, one {# palavra-chave} many {# palavras-chave} other {# palavras-chave}} / melhor #{bestPosition, number}",
+        "platform": "{coverage} - Plataforma ou diretório",
+        "limited": "{coverage} - Dados limitados",
+        "remove": "Remover"
+      }
+    },
+    "completion": {
+      "allComplete": "Todos os passos de configuração concluídos",
+      "heading": "O que se segue",
+      "acknowledged": "A tua configuração está concluída. Podes voltar aqui sempre que precisares de rever como o projeto está ligado.",
+      "helper": "Confirma a configuração quando quiseres. O teu projeto mantém os dados e as definições existentes.",
+      "finish": "Concluir configuração",
+      "checklistError": "Conclui todos os passos de configuração antes de terminar.",
+      "writeError": "Não foi possível guardar a conclusão da configuração. Tenta novamente."
+    },
+    "goFurther": {
+      "heading": "Vai mais longe",
+      "ai": {
+        "title": "Liga um assistente de IA",
+        "description": "Liga o Claude, o ChatGPT ou qualquer cliente MCP."
+      },
+      "github": {
+        "title": "Dá uma estrela ao bisibility no GitHub",
+        "description": "Gratuito e open source - uma estrela ajuda."
+      },
+      "team": {
+        "title": "Convidar membros para a equipa",
+        "description": "Convida membros para a equipa e atribui-lhes funções."
+      }
+    },
+    "video": {
+      "aria": "Vídeo passo a passo",
+      "heading": "Vídeos passo a passo",
+      "description": "Cada passo abre com a sua versão escrita. Os clips aparecem aqui à medida que forem publicados."
+    }
+  }
+}

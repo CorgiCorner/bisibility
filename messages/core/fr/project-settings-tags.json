@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Mots-clés",
+      "pages": "Pages",
+      "rule": "Règle",
+      "tag": "Étiquette",
+      "actions": "Actions",
+      "usedIn": "Utilisée dans"
+    },
+    "delete": {
+      "cancel": "Annuler",
+      "confirm": "Retirer l’étiquette",
+      "error": "L’étiquette n’a pas pu être retirée.",
+      "title": "Retirer {name} ?",
+      "usageBothManyKeywords": "Cette étiquette est associée à des mots-clés ({keywordCount, number}) et à {segmentCount, plural, one {# segment} many {# segments} other {# segments}}.",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 mot-clé et # segment l’utilisent.} many {1 mot-clé et # segments l’utilisent.} other {1 mot-clé et # segments l’utilisent.}}",
+      "usageKeywordOnly": "{count, plural, one {# mot-clé l’utilise.} many {# mots-clés l’utilisent.} other {# mots-clés l’utilisent.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment l’utilise.} many {# segments l’utilisent.} other {# segments l’utilisent.}}"
+    },
+    "empty": "Aucune étiquette pour le moment.",
+    "lead": "Un seul ensemble d’étiquettes pour tout le projet, utilisé sur les pages et les mots-clés.",
+    "menu": "Autres actions pour {name}",
+    "menuDelete": "Supprimer",
+    "menuEdit": "Modifier la règle",
+    "menuMerge": "Fusionner dans…",
+    "menuRename": "Renommer",
+    "merge": {
+      "alerts": "{count, plural, one {# alerte} many {# alertes} other {# alertes}}",
+      "cancel": "Annuler",
+      "choose": "Étiquette",
+      "confirm": "Fusionner",
+      "error": "L’étiquette n’a pas pu être fusionnée.",
+      "keywordSegments": "{count, plural, one {# segment de mots-clés} many {# segments de mots-clés} other {# segments de mots-clés}}",
+      "keywords": "{count, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}}",
+      "none": "Rien d’autre n’utilise cette étiquette. Elle sera supprimée.",
+      "pages": "{count, plural, one {# page} many {# pages} other {# pages}}",
+      "rule": "La règle de page est déplacée, car {target} n’en a aucune.",
+      "savedViews": "{count, plural, one {# vue enregistrée} many {# vues enregistrées} other {# vues enregistrées}}",
+      "summary": "À déplacer vers {target} : {counts}.",
+      "title": "Fusionner {name} dans"
+    },
+    "new": "Nouvelle étiquette",
+    "rename": {
+      "cancel": "Annuler",
+      "confirm": "Renommer",
+      "error": "L’étiquette n’a pas pu être renommée.",
+      "exists": "{name} existe déjà. Fusionne-la plutôt avec l’étiquette existante.",
+      "label": "Nouveau nom",
+      "required": "Saisis un nom d’étiquette.",
+      "title": "Renommer {name}",
+      "tooLong": "Un nom d’étiquette peut contenir au plus 48 caractères."
+    },
+    "rule": {
+      "hand": "Manuellement",
+      "none": "-",
+      "sitemap": "Sitemap",
+      "urls": "{count, plural, one {# URL} many {# URL} other {# URL}}"
+    },
+    "ruleLead": "Une règle conserve l’étiquette sur les pages correspondantes, y compris les pages ajoutées plus tard.",
+    "tableLabel": "Étiquettes du projet",
+    "usage": {
+      "alert": "{count, plural, one {# alerte} many {# alertes} other {# alertes}}",
+      "keywordSegment": "{count, plural, one {# segment de mots-clés} many {# segments de mots-clés} other {# segments de mots-clés}}",
+      "none": "Pas encore utilisée",
+      "savedView": "{count, plural, one {# vue enregistrée} many {# vues enregistrées} other {# vues enregistrées}}",
+      "tooltipAlerts": "Alertes : {names}",
+      "tooltipKeywordSegments": "Segments de mots-clés : {names}",
+      "tooltipSavedViews": "Vues enregistrées : {names}"
+    },
+    "where": {
+      "body": "Filtre « Pages », « Par étiquette » et « Comparer ». Filtre Rank Tracker et vues enregistrées. Cible de règle d’alerte. Filtre « Toutes les étiquettes » du tableau de bord.",
+      "title": "Où les étiquettes sont utilisées"
+    }
+  }
+}

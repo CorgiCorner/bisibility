@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanalai",
+      "description": "Kur nukreipiamas įspėjimas jį suaktyvinus. Įspėjimų sąlygos konfigūruojamos ekrane „Įspėjimai“.",
+      "eventsAndChannels": "Įvykiai ir kanalai",
+      "event": "Įvykis",
+      "inApp": "Programoje",
+      "email": "El. paštas",
+      "alertFired": "Suaktyvintas įspėjimas",
+      "checkComplete": "Patikrų pranešimai",
+      "importFinished": "Importas baigtas",
+      "invite": "Pakvietimas",
+      "weeklyReport": "Savaitinė ataskaita",
+      "unavailable": "{label} neprieinamas",
+      "unavailableHelp": "Brūkšnys reiškia, kad tam įvykiui kanalo nėra - savaitinė ataskaita yra el. laiškas ir siunčiama tik kartą per savaitę. Pakvietimo el. laiškai yra transakciniai ir siunčiami kviečiamajam; šie nustatymai jų nevaldo.",
+      "saveError": "Nepavyko patvirtinti įrašymo būsenos. Rodomi įrašyti nustatymai.",
+      "providerIncident": "Tiekėjų incidentai"
+    },
+    "delivery": {
+      "title": "Pristatymo adresas",
+      "description": "Adresas, kuriam siunčiami pranešimų el. laiškai.",
+      "manageEmail": "Valdyti el. paštą",
+      "deliveredTo": "Pranešimai siunčiami į <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Patikrų pranešimai",
+      "modes": {
+        "all": "Visi",
+        "important": "Svarbūs",
+        "none": "Nėra"
+      },
+      "descriptions": {
+        "all": "Rankiniai apibendrinimai ir visi suplanuoti patikrų laiko langai.",
+        "important": "Rankiniai apibendrinimai, reikšmingi pokyčiai ir klaidos.",
+        "none": "Jokių patikrų apibendrinimų. Tiekėjų incidentai turi atskirą jungiklį."
+      },
+      "checkNotificationTopN": "Patekimas į Top-N arba iškritimas",
+      "checkNotificationPositionMove": "Minimalus pozicijos pokytis",
+      "thresholdError": "Įveskite sveikąjį skaičių nuo 1 iki 100.",
+      "significantChange": "Reikšmingas pokytis",
+      "positions": "pozicijos",
+      "optionDescriptions": {
+        "all": "Visi patikrų apibendrinimai",
+        "important": "Reikšmingi pokyčiai ir klaidos",
+        "none": "Patikrų apibendrinimai išjungti"
+      }
+    }
+  }
+}

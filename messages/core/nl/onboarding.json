@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Je hebt het inloggen met Google afgerond terwijl je bij een ander bisibility-account was ingelogd. Log weer in bij het account dat de koppeling startte en probeer het opnieuw.",
+        "credentialsDecrypt": "Inloggen met Google is gelukt, maar we konden de opgeslagen koppeling niet afronden. Verwijder de app-toegang in je Google-account en koppel opnieuw.",
+        "denied": "Google meldt dat de koppeling is geweigerd.",
+        "generic": "De Google-koppeling is niet voltooid. Probeer het opnieuw met het account dat de property beheert.",
+        "noRefreshToken": "Google stuurde geen refresh token terug. Verwijder de app-toegang en koppel opnieuw.",
+        "stateExpired": "De inlogflow is verlopen of opnieuw gestart. Probeer het één keer opnieuw, in één tabblad.",
+        "storeFailed": "Inloggen met Google is gelukt, maar onze server kon de koppeling niet afronden. Dit ligt aan ons. Probeer het opnieuw en neem contact op als dit opnieuw gebeurt."
+      },
+      "searchConsoleSync": "De synchronisatie met Search Console is niet afgerond. Waargenomen gegevens kunnen even op zich laten wachten. Je kunt het opnieuw proberen via Providers."
+    },
+    "firstCheck": {
+      "back": "Terug",
+      "connect": "Koppelen",
+      "completion": {
+        "manual": "Je {keywords, plural, one {# zoekwoord is} other {# zoekwoorden zijn}} klaar. Er draait niets - en er wordt niets uitgegeven - totdat jij dat aangeeft: start {objectPronoun} op elk moment via <tracker>Rank Tracker</tracker>, of kies in <schedules>Planningen</schedules> een planning voor automatisch bijhouden.",
+        "paused": "Je {keywords, plural, one {# zoekwoord is} other {# zoekwoorden zijn}} gepauzeerd. Er worden geen geplande positiechecks uitgevoerd tot je de positietracking hervat in <schedules>Planningen</schedules>. Je kunt {objectPronoun} nog steeds starten via <tracker>Rank Tracker</tracker>.",
+        "scheduled": "Je {keywords, plural, one {# zoekwoord wordt} other {# zoekwoorden worden}} automatisch gecontroleerd volgens je planning: {frequency}{nextRun, select, none {} other { - volgende run: {nextRun}}}. Je kunt {objectPronoun} ook op elk moment via <tracker>Rank Tracker</tracker> laten controleren.",
+        "it": "het",
+        "them": "ze"
+      },
+      "dataSource": "Databron",
+      "device": {
+        "desktop": "Desktop",
+        "mobile": "Mobiel"
+      },
+      "description": {
+        "completed": "Je eerste resultaten zijn klaar.",
+        "manual": "Alles staat klaar. Start je eerste positiecheck wanneer je wilt - er draait niets tot je hem start.",
+        "noKeywords": "Nog geen zoekwoorden toegevoegd. Ga terug om zoekwoorden toe te voegen, of open de app en voeg ze later toe.",
+        "noProvider": "Je zoekwoorden zijn klaar. Kies een databron wanneer je positiechecks wilt uitvoeren.",
+        "paused": "Alles staat klaar. Positiechecks blijven gepauzeerd tot je de planning hervat.",
+        "scheduled": "Je planning staat op {frequency}. Je kunt nu ook een voorbeeldpositiecheck uitvoeren."
+      },
+      "errors": {
+        "complete": "Onboarding kon niet worden afgerond. Probeer het opnieuw.",
+        "keyword": "Het voorbeeldzoekwoord kon niet worden geladen. Probeer het opnieuw.",
+        "preview": "De voorbeeldpositiecheck kon niet worden gestart. Probeer het opnieuw.",
+        "previewUnavailable": "Het voorbeeld van de eerste positiecheck is niet beschikbaar in deze versie.",
+        "retryKeyword": "Zoekwoord opnieuw laden",
+        "sampleProject": "Voorbeeldprojecten voeren geen echte positiechecks uit.",
+        "selectKeyword": "Kies één zoekwoord voor de voorbeeldpositiechecks.",
+        "statusUnavailable": "De status van de positiecheck kon niet worden vernieuwd. We proberen het automatisch opnieuw. Je kunt de app alvast openen terwijl de positiecheck wordt afgerond.",
+        "timezone": "De tijdzone kon niet worden opgeslagen. Probeer het opnieuw.",
+        "unavailableKeyword": "Dit zoekwoord is niet meer beschikbaar. Ga terug om een zoekwoord te kiezen.",
+        "waitingForProvider": "Kies een databron voordat je positiechecks uitvoert."
+      },
+      "footer": {
+        "hint": "Optioneel: positiecheck voor 1 zoekwoord. Je planning blijft ongewijzigd.",
+        "openApp": "App openen",
+        "queued": "In de wachtrij",
+        "run": "Positiecheck starten",
+        "running": "{count, plural, one {Bezig met # voorbeeldpositiecheck} other {Bezig met # voorbeeldpositiechecks}}",
+        "viewDashboard": "Dashboard bekijken",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Aangepaste cron",
+        "daily": "Dagelijks",
+        "manual": "Handmatig",
+        "monthly": "Maandelijks",
+        "paused": "Gepauzeerd",
+        "weekly": "Wekelijks"
+      },
+      "matrix": "1 zoekwoord · {markets, plural, one {# markt} other {# markten}} · {devices} · {checks, plural, one {# positiecheck} other {# positiechecks}}",
+      "notConnected": "Niet gekoppeld",
+      "queue": {
+        "completed": "Voorbeeld{checks, plural, one {positiecheck} other {positiechecks}} afgerond. Voeg zoekwoorden toe aan een planning voor automatische positiechecks.",
+        "completedWithFailures": "De voorbeeld{checks, plural, one {positiecheck is} other {positiechecks zijn}} afgerond met een probleem. Je kunt de mislukte {checks, plural, one {positiecheck} other {positiechecks}} hieronder opnieuw proberen.",
+        "initial": "{checks, plural, one {# positiecheck draait nu één keer, zodat je ziet dat hij werkt.} other {# positiechecks draaien nu één keer, zodat je ziet dat ze werken.}} Verder draait er niets automatisch.",
+        "manual": "Positiechecks draaien alleen wanneer je ze start.",
+        "queued": "Voorbeeldpositiechecks staan in de wachtrij. Je kunt het dashboard openen terwijl de achtergrondtaak ze start.",
+        "running": "De voorbeeldpositiechecks zijn bezig. Je kunt het dashboard openen terwijl ze worden afgerond.",
+        "sample": "Voorbeeldprojecten behouden hun synthetische positiegeschiedenis."
+      },
+      "results": {
+        "checking": "Controleren...",
+        "completed": "{completed, number} van {total, number} {total, plural, one {positiecheck} other {positiechecks}} · ${cost, number, ::.0000} geregistreerde kosten",
+        "completedUnavailable": "{completed, number} van {total, number} {total, plural, one {positiecheck} other {positiechecks}} · Geregistreerde kosten niet beschikbaar",
+        "completedWithOutcomes": "{completed, number} van {total, number} {total, plural, one {positiecheck} other {positiechecks}} afgerond. Bekijk de status van de overige resultaten.",
+        "device": "{device}-apparaat",
+        "failed": "{failed, plural, =1 {De voorbeeldpositiecheck is mislukt. Probeer hem hieronder opnieuw.} other {# van {total, number} positiechecks zijn mislukt. Geslaagde resultaten blijven bewaard.}}",
+        "failure": {
+          "budgetExhausted": "Maandbudget voor positiechecks bereikt.",
+          "blocked": "Deze positiecheck is geblokkeerd.",
+          "cancelled": "Deze positiecheck is geannuleerd.",
+          "client": "De voorbeeldpositiecheck kon niet worden gestart. Probeer het opnieuw.",
+          "deferred": "Deze positiecheck is uitgesteld.",
+          "failed": "We konden deze positiecheck niet uitvoeren. Probeer het zo opnieuw.",
+          "noProvider": "Kies een databron voordat je positiechecks uitvoert.",
+          "projectReadOnly": "Dit project is nu alleen-lezen.",
+          "rateLimited": "De verzoeklimiet van de provider is bereikt. Probeer het zo opnieuw.",
+          "sampleProject": "Voorbeeldprojecten voeren geen echte positiechecks uit.",
+          "sendUnconfirmed": "We konden niet bevestigen dat deze positiecheck is verstuurd, dus hij is niet opnieuw geprobeerd. Voer hem opnieuw uit als je hem nodig hebt.",
+          "skipped": "Deze positiecheck is overgeslagen.",
+          "unexpected": "De positiecheck is aan onze kant mislukt. Probeer het zo opnieuw.",
+          "measurementPolicy": "Stel het meetbeleid in voordat je nieuwe positiechecks uitvoert."
+        },
+        "live": "Live positiechecks geven meestal binnen een minuut resultaat.",
+        "notChecked": "Nog niet uitgevoerd",
+        "notRanked": "Niet in de top {depth, number}",
+        "queued": "In de wachtrij",
+        "queuedNote": "Positiechecks in de wachtrij starten wanneer de achtergrondtaak de run oppakt.",
+        "retry": "Mislukte opnieuw proberen",
+        "retryNote": "Voer een voorbeeldpositiecheck uit voor de resterende doelen wanneer je zover bent.",
+        "coverageUnknown": "Dekking onbekend"
+      },
+      "review": {
+        "dataSourceWaiting": "Positiechecks starten zodra een provider is gekoppeld.",
+        "bothDevices": "beide apparaten",
+        "devices": "{count, plural, one {# apparaat} other {# apparaten}}",
+        "manual": "Handmatig - positiechecks draaien wanneer je ze start",
+        "paused": "Gepauzeerd - geen positiechecks ingepland",
+        "projectTimezone": "Projecttijdzone",
+        "schedule": "Planning",
+        "searchTimezone": "Stad of regio",
+        "tracking": "Positietracking",
+        "trackingSummary": "{keywords, plural, one {# zoekwoord} other {# zoekwoorden}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Eerste positiecheck",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Niet jij?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Telt ook docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} en elk ander subdomein mee.",
+        "title": "Alle subdomeinen"
+      },
+      "rootAndWww": {
+        "description": "Telt {domains} mee op HTTP en HTTPS. Andere subdomeinen blijven apart.",
+        "title": "Primair domein + www"
+      },
+      "urlPrefix": {
+        "description": "Telt alleen pagina’s onder een specifiek pad, bijvoorbeeld {example}.",
+        "title": "Alleen URL-prefix"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Providerkosten schatten",
+      "monthlyLine": "{schedule, select, manual {Handmatige positiechecks bij Top {depth, number}} paused {Positiechecks gepauzeerd bij Top {depth, number}} custom {sluit aangepaste cron-planning uit bij Top {depth, number}} other {≈ {pages, plural, one {# resultatenpagina/maand} other {# resultatenpagina’s/maand}} bij Top {depth, number}}}",
+      "perRun": "Maximaal {pages, plural, one {# resultatenpagina} other {# resultatenpagina’s}} per run · {markets, plural, one {# markt} other {# markten}}"
+    },
+    "keywords": {
+      "approachingLimit": "nadert de importlimiet van 500 zoekwoorden",
+      "description": "Plak zoekwoorden of importeer suggesties uit de databronnen die je hebt gekoppeld.",
+      "empty": "Voeg minstens één zoekwoord toe.",
+      "import": {
+        "added": "{count, plural, one {# zoekopdracht toegevoegd} other {# zoekopdrachten toegevoegd}}",
+        "choose": "Zoekopdrachten kiezen",
+        "drawer": {
+          "add": "{count, plural, one {# zoekwoord} other {# zoekwoorden}} toevoegen",
+          "cancel": "Annuleren",
+          "clear": "Wissen",
+          "clicks": "Klikken",
+          "description": "Opgeschoonde zoekopdrachten uit Search Console. Kies welke je wilt bijhouden.",
+          "filterAria": "Suggesties filteren",
+          "filterPlaceholder": "Zoekopdrachten filteren",
+          "hidden": "{count, plural, one {# zoekopdracht van lage kwaliteit verborgen.} other {# zoekopdrachten van lage kwaliteit verborgen.}}",
+          "hide": "Verbergen",
+          "impressions": "Vert.",
+          "inDraft": "In concept",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, one {# zoekwoord} other {# zoekwoorden}} = +{checks, plural, one {# positiecheck} other {# positiechecks}}/mnd",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# zoekwoord} other {# zoekwoorden}} = +{checks, plural, one {# positiecheck} other {# positiechecks}}/mnd ~ < {minimum, number, ::currency/USD}/mnd",
+          "monthlyChecksCost": "+{count, plural, one {# zoekwoord} other {# zoekwoorden}} = +{checks, plural, one {# positiecheck} other {# positiechecks}}/mnd ~ {cost, number, ::currency/USD}/mnd",
+          "query": "Zoekopdracht",
+          "selected": "{count, plural, one {# geselecteerd} other {# geselecteerd}}",
+          "selectionCount": "+{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+          "selectAll": "Alles selecteren",
+          "show": "Toch tonen",
+          "title": "Importeren uit Search Console",
+          "top": "Top {count, number} op klikken",
+          "tracked": "Bijgehouden",
+          "use": "{count, plural, one {# zoekwoord} other {# zoekwoorden}} gebruiken"
+        },
+        "empty": "Nog geen zoekopdrachten gevonden - bij nieuwe Search Console-properties kan het een paar dagen duren.",
+        "expiredAuthorization": "De Google-autorisatie is verlopen.",
+        "import": "Topzoekopdrachten importeren uit Search Console",
+        "importing": "Topzoekopdrachten importeren...",
+        "loadError": "Zoekopdrachten konden niet worden geladen. Probeer het opnieuw.",
+        "noSource": "Geen analyticsbron gekoppeld.",
+        "rateLimited": "Search Console is tijdelijk overbelast. Probeer het zo opnieuw.",
+        "reconnect": "Google-account opnieuw koppelen"
+      },
+      "limit": "Voeg maximaal {maximum, plural, one {# zoekwoord} other {# zoekwoorden}} toe per import.",
+      "marketRequired": "Voeg minstens één markt toe om verder te gaan.",
+      "ranked": {
+        "added": "{count, plural, one {# zoekwoord toegevoegd} other {# zoekwoorden toegevoegd}}",
+        "add": "{count, plural, one {# zoekwoord} other {# zoekwoorden}} toevoegen",
+        "alreadyTracked": "Al bijgehouden",
+        "aboutPage": "(ongeveer {cost, number, ::currency/USD}/pagina)",
+        "budgetExhausted": "Maandbudget voor positiechecks bereikt.",
+        "cancel": "Annuleren",
+        "choose": "Zoekwoorden kiezen",
+        "clear": "Wissen",
+        "connection": "Koppeling",
+        "connectionLabel": "DataForSEO-koppeling",
+        "description": "Gebruikt je DataForSEO-account. Gecachte resultaten kun je gratis opnieuw openen tot ze verlopen.",
+        "drawerDescription": "Zoekwoorden waarop je site al een positie heeft, gesorteerd op geschat verkeer.",
+        "drawerTitle": "Importeren uit DataForSEO",
+        "estimatedTraffic": "Gesch. verkeer",
+        "import": "Importeren uit DataForSEO",
+        "importFor": "Zoekwoorden importeren waarop {domain} een positie heeft",
+        "inDraft": "In concept",
+        "keyword": "Zoekwoord",
+        "load": "Volgende 100 laden",
+        "lookupFailed": "Het opzoeken van zoekwoorden met een positie is mislukt. Probeer het opnieuw.",
+        "needsReauth": "De DataForSEO-autorisatie is verlopen.",
+        "noDomain": "Voeg een geldig projectdomein toe voordat je zoekwoorden met een positie opzoekt.",
+        "noSource": "Er is geen geschikte DataForSEO-koppeling beschikbaar.",
+        "position": "Positie",
+        "rateLimited": "De verzoeklimiet van de provider is bereikt. Probeer het zo opnieuw.",
+        "raiseBudget": "Budget verhogen",
+        "reconnect": "DataForSEO opnieuw koppelen",
+        "remaining": "{selected, number} van {available, number} geselecteerd",
+        "select": "{keyword} selecteren",
+        "selectAll": "Alles selecteren",
+        "selectKeyword": "Zoekwoord selecteren",
+        "spent": "Uitgegeven deze sessie: {cost, number, ::currency/USD}{cached, select, yes {. Pagina {page, number} uit cache.} other {}}",
+        "table": "Suggesties voor zoekwoorden met een positie",
+        "top": "Top 3 op verkeer",
+        "tracked": "Al bijgehouden",
+        "unsupportedLocation": "Zoekwoorden met een positie opzoeken is bij DataForSEO niet beschikbaar voor deze locatie.",
+        "use": "{count, plural, one {# zoekwoord} other {# zoekwoorden}} gebruiken",
+        "variants": "+{count, plural, one {# variant} other {# varianten}}",
+        "volume": "Zoekvolume"
+      },
+      "placeholder": "Eén zoekwoord per regel",
+      "saveError": "De zoekwoorden konden niet worden opgeslagen. Probeer het opnieuw.",
+      "summary": "{keywords, plural, one {# uniek zoekwoord} other {# unieke zoekwoorden}}{duplicates, plural, =0 {} one { · # dubbele regel genegeerd} other { · # dubbele regels genegeerd}}",
+      "tooLong": "{count, plural, one {# regel overschrijdt} other {# regels overschrijden}} de limiet van {maximum, plural, one {# teken} other {# tekens}} per zoekwoord.",
+      "skip": "Zoekwoorden overslaan en eerste positiecheck openen",
+      "skipLabel": "Voorlopig overslaan",
+      "title": "Zoekwoorden",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Uitloggen",
+    "navigation": {
+      "back": "Terug",
+      "continue": "Doorgaan",
+      "savingKeywords": "Zoekwoorden opslaan...",
+      "viewDashboard": "Dashboard bekijken"
+    },
+    "metadata": {
+      "description": "Stel een bisibility-project in.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Markt toevoegen",
+      "another": "Nog een markt",
+      "drawer": {
+        "active": "{market} is al actief.",
+        "allLanguages": "Alle talen",
+        "archived": "{market} is gearchiveerd. Herstel hem via Markten voordat je hem gebruikt.",
+        "cancel": "Annuleren",
+        "country": "Land",
+        "create": "Markt aanmaken",
+        "createFailed": "De markt kon niet worden aangemaakt.",
+        "customName": "Eigen naam (optioneel)",
+        "description": "Een locatie en een taal die je samen bijhoudt.",
+        "language": "Taal",
+        "location": "Locatie",
+        "locationHint": "Standaard is het hele land geselecteerd. Zoek om in plaats daarvan een stad of regio bij te houden.",
+        "marketDefinition": "Marktdefinitie",
+        "marketName": "Marktnaam",
+        "newMarket": "Nieuwe markt",
+        "newSchedule": "Nieuwe planning",
+        "noLocationResults": "Geen overeenkomende regio of stad. Probeer een andere naam of selecteer het hele land.",
+        "searchAllLanguages": "Alle talen doorzoeken",
+        "searchLocations": "Regio’s en steden zoeken",
+        "searchingLocations": "Regio’s en steden zoeken...",
+        "suggested": "Voorgesteld",
+        "backToMarket": "Terug naar markt"
+      },
+      "errors": {
+        "createProjectFirst": "Maak eerst het project aan voordat je markten toevoegt."
+      },
+      "maximum": "Maximum van {count, plural, one {# markt} other {# markten}} bereikt.",
+      "remove": "{market} / {language} verwijderen",
+      "title": "Markten"
+    },
+    "page": {
+      "description": "Een paar korte stappen om positietracking voor je website te starten.",
+      "title": "Je project instellen",
+      "backToProjects": "Terug naar projecten"
+    },
+    "projectOptions": {
+      "importError": "Project importeren kon niet worden geopend.",
+      "openingImport": "Import openen...",
+      "restoreProject": "Project herstellen",
+      "restoreProjectTooltip": "Importeer een projectpakket uit een andere bisibility-instance. We maken één lokaal project en herstellen de gegevens. Providergegevens en API-sleutels zitten er niet bij.",
+      "sampleProject": "Voorbeeldproject laden",
+      "sampleHelp": "Laadt een tijdelijk voorbeeldproject en slaat de rest van het instellen over.",
+      "moreOptions": "Meer"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "affiliate-link",
+        "balance": "Saldo: {balance, number}",
+        "dataforseo": {
+          "capability": "Ook voor zoekwoordenonderzoek en moeilijkheidsgraad.",
+          "costCaption": "Betalen per positiecheck - van ~$ 0,004 tot ~$ 0,008",
+          "costDetail": "Gefactureerd in USD, afhankelijk van de ingestelde diepte. Voor de top 10 lopen de kosten van ongeveer $ 0,004 tot $ 0,008 en voor de top 100 van ongeveer $ 0,022 tot $ 0,044, omdat een resultaat dat gewijzigd lijkt nog een keer wordt opgehaald. Je kunt herstelde resultaten per project uitzetten in de instellingen om per positiecheck één pagina op te halen. Nieuwe accounts krijgen $ 1 proeftegoed. Opwaarderen kan vanaf $ 50 en is geen maandbedrag.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "API-gegevens ophalen",
+        "group": "SERP-provider",
+        "label": "Kies je provider",
+        "notice": "Koppelingen worden per provider opgeslagen - wisselen verbreekt ze niet.",
+        "serpapi": {
+          "capability": "Alleen positiechecks.",
+          "costCaption": "Op basis van een plan - maandelijks zoekquotum, 250 opvragingen/mnd gratis",
+          "costDetail": "Plannen bevatten een maandelijks aantal opvragingen; het gratis plan heeft er 250. Een Top-N-positiecheck gebruikt maximaal één opvraging per 10 resultaten, vaak minder als er vroeg een treffer is.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Gekoppeld",
+          "dirty": "Niet-opgeslagen wijzigingen",
+          "failed": "Test mislukt",
+          "idle": "Niet gekoppeld",
+          "tested": "Geverifieerd"
+        },
+        "tooltip": "Live posities komen van een ondersteunde dataprovider. Bij Providers kies je hoe je die gebruikt. Je kunt eerst zoekwoorden toevoegen en later een bron kiezen."
+      },
+      "credentials": {
+        "connected": "{provider} gekoppeld",
+        "fields": {
+          "apiKey": "API-sleutel",
+          "apiLogin": "API-login",
+          "apiPassword": "API-wachtwoord",
+          "apiPasswordDescription": "Gebruik je API-wachtwoord, niet het wachtwoord van je account.",
+          "apiPasswordPlaceholder": "API-wachtwoord",
+          "apiKeyPlaceholder": "Je privé-API-sleutel",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Opgeslagen en versleuteld. Laat leeg om de huidige waarde te houden, of vul een nieuwe in om die te vervangen.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Laat de gegevens leeg om de opgeslagen koppeling te houden.",
+        "save": "Koppeling opslaan",
+        "saveHint": "Test de gegevens en sla op.",
+        "test": "Koppeling testen",
+        "failed": "De koppelingstest is mislukt. Controleer de gegevens en probeer het opnieuw.",
+        "title": "API-gegevens",
+        "verified": "{provider} geverifieerd"
+      },
+      "errors": {
+        "costPrecision": "Gebruik maximaal 4 decimalen.",
+        "credentialTooLong": "De gegevens mogen maximaal {maximum, plural, one {# teken} other {# tekens}} lang zijn.",
+        "loginRequired": "Vul je API-login in.",
+        "save": "De providerkoppeling kon niet worden opgeslagen. Probeer het opnieuw.",
+        "saveBeforeContinue": "Sla een provider op voordat je verdergaat.",
+        "secretRequired": "Vul je API-wachtwoord in.",
+        "test": "De providerkoppeling kon niet worden getest. Probeer het opnieuw.",
+        "testBeforeConnect": "Test {provider} voordat je die koppelt."
+      },
+      "modal": {
+        "cancel": "Annuleren",
+        "save": "Koppeling opslaan",
+        "title": "Een provider koppelen"
+      },
+      "searchConsole": {
+        "label": "Search Console · Optioneel",
+        "tooltip": "Search Console toont de zoekopdrachten waarop je site al een positie heeft. Gratis import voor zoekwoordsuggesties; posities controleren kan niet."
+      },
+      "title": "Positiegegevens",
+      "skip": "Provider overslaan en zoekwoorden gepauzeerd toevoegen",
+      "skipLabel": "Voorlopig overslaan",
+      "video": {
+        "dataforseo": {
+          "description": "Maak een account aan, zoek je API-toegangsgegevens op en verifieer je account.",
+          "title": "DataForSEO-account instellen"
+        },
+        "serpapi": {
+          "description": "Maak een account aan en zoek je API-sleutel op.",
+          "title": "SerpApi-account instellen"
+        },
+        "watch": "Uitlegvideo bekijken"
+      },
+      "description": "Kies hoe je positiechecks worden uitgevoerd. Je kunt dit later wijzigen bij Providers."
+    },
+    "residency": {
+      "message": "Je gegevens worden opgeslagen en verwerkt in de {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Property wijzigen",
+        "connect": "Koppelen",
+        "connecting": "Koppelen...",
+        "loading": "Properties laden...",
+        "otherAccount": "Ander account gebruiken",
+        "select": "Property selecteren",
+        "useSelected": "Geselecteerde property gebruiken"
+      },
+      "description": "Gratis - importeer echte zoekopdrachten, klikken en vertoningen. Geen API-sleutel nodig.",
+      "drawer": {
+        "description": "Kies een property van je gekoppelde Google-account.",
+        "noProperties": "Dit account heeft geen geverifieerde Search Console-properties. Verifieer er een of koppel een ander Google-account.",
+        "property": "Search Console-property",
+        "title": "Search Console-property selecteren"
+      },
+      "errors": {
+        "connectionFailed": "Koppeling met Search Console mislukt.",
+        "propertiesLoad": "Properties konden niet worden geladen. Probeer het opnieuw of koppel het account opnieuw.",
+        "reconnect": "Koppel het Google-account opnieuw om de property te wijzigen.",
+        "selectionUnavailable": "Property kiezen is niet beschikbaar."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "voor hoe je ze aanmaakt.",
+        "before": "Search Console OAuth is niet ingesteld op deze instance. Stel in:",
+        "guide": "installatiegids",
+        "guideBefore": "Zie de",
+        "message": "Search Console OAuth is niet ingesteld op deze instance. Stel <clientId>GOOGLE_CLIENT_ID</clientId> en <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret> in. Zie de <guide>installatiegids</guide> om te zien hoe je ze aanmaakt."
+      },
+      "status": {
+        "connected": "Gekoppeld",
+        "ready": "Klaar om te koppelen"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Voer hem uit en open je dashboard",
+        "title": "Eerste positiecheck"
+      },
+      "keywords": {
+        "description": "Zoekwoorden en standaardinstellingen",
+        "title": "Zoekwoorden"
+      },
+      "provider": {
+        "description": "Positiechecks en zoekinzichten",
+        "title": "Positiegegevens"
+      },
+      "website": {
+        "description": "Naam en domein",
+        "title": "Website"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Domein verifiëren",
+        "description": "Optioneel - ontgrendel je gratis controle"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, afgerond",
+      "steps": "Onboardingstappen",
+      "progress": "Voortgang van de onboarding",
+      "stepCount": "Stap {currentStep, number} van {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Instellen",
+      "watchProviderSetup": "Uitlegvideo voor provider bekijken",
+      "watchSetup": "Uitlegvideo bekijken"
+    },
+    "tracking": {
+      "bothDevices": "Desktop, mobiel",
+      "depth": "SERP-diepte",
+      "depthHelp": "Controleert de eerste {depth, number} resultaten. Lagere posities gelden als niet gevonden en activeren geen alerts. {visibilityDepth, plural, =0 {} other {Kies Top # of dieper om Zichtbaarheid bij te werken.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Geldt voor deze zoekwoorden. Je kunt elk zoekwoord later wijzigen.",
+      "devices": "Apparaten",
+      "frequency": "Frequentie",
+      "moreChecks": "Meer locaties of apparaten geven meer positiechecks bij de provider.",
+      "title": "Standaardinstellingen voor tracking",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Website controleren...",
+      "description": "Vul de website in die je wilt bijhouden.",
+      "errors": {
+        "projectLimit": "Dit account is beperkt tot {limit, plural, one {# project} other {# projecten}}. Verwijder een project voordat je een nieuw project aanmaakt.",
+        "invalid": "Vul een website in zoals example.com.",
+        "required": "Vul je website in.",
+        "tooLong": "Vul een kortere website-URL in.",
+        "updateUnavailable": "Wijzigen van de website is niet beschikbaar. Probeer het opnieuw."
+      },
+      "label": "Je website",
+      "matchingHint": "www en elk subdomein van je domein tellen als van jou - wat meetelt ligt nu vast, per bereik instellen volgt later.",
+      "placeholder": "https://example.com",
+      "projectName": "Projectnaam: {name}",
+      "projectNameFallback": "We gebruiken de website als projectnaam.",
+      "saving": "Project opslaan...",
+      "trackingStarted": "Positietracking van {domain} sinds {date}",
+      "trackingStartedDescription": "Deze website heeft positiechecks. Maak een nieuw project om een andere website bij te houden.",
+      "title": "Website",
+      "freeCheckHint": "Bevestig in de volgende stap het domeineigendom om 1 gratis controle voor maximaal 25 zoekwoorden (0 USD) te ontgrendelen."
+    },
+    "verifyDomain": {
+      "title": "Bevestig domeineigendom",
+      "optionalBadge": "Optioneel",
+      "description": "Bevestig dat je eigenaar bent van deze website om 1 gratis positiecontrole voor maximaal 25 zoekwoorden (0 USD, pagina 1) te ontgrendelen. Je kunt dit ook later doen in de projectinstellingen.",
+      "verifiedBanner": "Domein geverifieerd - je gratis controle voor maximaal 25 zoekwoorden (0 USD) is ontgrendeld. Ga verder om zoekwoorden toe te voegen.",
+      "gscTitle": "Snelste optie: Google Search Console",
+      "gscDescription": "Verificatie met 1 klik als je Google-account deze property al beheert, plus zoekopdracht-suggesties in de volgende stap.",
+      "dnsTitle": "Of verifieer met een DNS TXT-record",
+      "dnsDescription": "Voeg één TXT-record toe bij je DNS-provider en controleer de verificatie direct hier.",
+      "haveOwnKey": "Heb je een eigen SERP API-sleutel?",
+      "connectOwnKey": "API-sleutel koppelen",
+      "skipForNow": "Nu overslaan",
+      "backToVerifyPrompt": "Liever eerst je gratis controle voor maximaal 25 zoekwoorden (0 USD)?",
+      "backToVerify": "Domein verifiëren",
+      "freeCheckBadge": "1 gratis controle · max. 25 zoekwoorden · 0 USD",
+      "gscBadge": "Snelste",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Project aanmaken",
+      "description": "Vul de URL van je website in — de rest kun je later in de app instellen.",
+      "submit": "Project aanmaken",
+      "freeCheckNote": "Verifieer na het aanmaken je domein bij Aan de slag om 1 gratis controle voor maximaal 25 zoekwoorden (0 USD) te ontgrendelen."
+    }
+  }
+}

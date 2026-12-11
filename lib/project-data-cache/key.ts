@@ -139,3 +139,24 @@ export function sharedPromptResearchKey(indexKey: string) {
   const hash = /^ai:prompt-research-project-v2:[a-zA-Z0-9_-]+:([a-f0-9]{64})$/.exec(indexKey)?.[1];
   return hash ? `ai:prompt-research-v2:${hash}` : null;
 }
+
+export function lookupCacheScope(key: string): {
+  projectId: string | null;
+  module: string | null;
+} {
+  const parts = key.split(":");
+  if (parts.length >= 3 && /^[a-zA-Z0-9_-]+$/.test(parts[2])) {
+    const info = identifyProjectCacheKey(key, parts[2]);
+    if (info) return { projectId: parts[2], module: info.module };
+    if (parts[0] === "ai-catalog" && parts[1] === "v1") {
+      return { projectId: parts[2], module: "ai_catalog" };
+    }
+  }
+  if (key.startsWith("ai:prompt-research-v2:")) {
+    return { projectId: null, module: "prompt_research_shared" };
+  }
+  if (key.startsWith("provider-availability:v1:")) {
+    return { projectId: null, module: "provider_availability" };
+  }
+  return { projectId: null, module: null };
+}

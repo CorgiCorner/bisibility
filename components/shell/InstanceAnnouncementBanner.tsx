@@ -5,13 +5,16 @@ export function InstanceAnnouncementBanner({
   announcement,
   defaultLinkLabel,
   live = true,
+  bordered = true,
 }: Readonly<{
   announcement: AnnouncementContent;
   defaultLinkLabel: string;
   live?: boolean;
+  bordered?: boolean;
 }>) {
   return (
     <InlineNoticeBanner
+      bordered={bordered}
       testId="instance-announcement"
       live={live}
       regionLabel={announcement.title}

@@ -71,6 +71,7 @@ const kindForType: Record<NotificationFeedItem["type"], NotificationKind> = {
 type NotificationRowProps = {
   item: NotificationFeedItem;
   onNavigate?: () => void;
+  showProjectName?: boolean;
   unread: boolean;
   timeZone?: string;
 };
@@ -78,6 +79,7 @@ type NotificationRowProps = {
 export function NotificationRow({
   item,
   onNavigate,
+  showProjectName = false,
   unread,
   timeZone: zone,
 }: Readonly<NotificationRowProps>) {
@@ -158,6 +160,11 @@ export function NotificationRow({
         <Icon aria-hidden size={16} weight="regular" />
       </span>
       <span className="min-w-0 flex-1">
+        {showProjectName && item.projectName ? (
+          <span className="block truncate text-[10.5px] font-medium text-fg-muted">
+            {item.projectName}
+          </span>
+        ) : null}
         <span
           className={cn(
             "block text-[13px] font-medium leading-[1.35] text-fg",

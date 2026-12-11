@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Plan, leverantörsbudgetar och vad SEO kostar dig totalt.",
+    "lifetimeHint": "Livstidskostnaden fördelas över 36 månader. Ofullständiga månader beräknas proportionellt.",
+    "dash": "-",
+    "tiles": {
+      "seo": "SEO-kostnad den här månaden",
+      "seoHint": "Det här projektets andel",
+      "provider": "Leverantörsåtgärder",
+      "providerHint": "Rankningskontroller, research och AI-körningar",
+      "subscriptions": "Abonnemang",
+      "subscriptionsHint": "Återkommande verktyg",
+      "custom": "Egna poster",
+      "customHint": "Engångsposter",
+      "empty": "Inget registrerat för den här månaden."
+    },
+    "card": {
+      "title": "Abonnemang",
+      "description": "Belopp du betalar, inte leverantörernas listpriser.",
+      "add": "Lägg till en kostnad",
+      "emptyTitle": "Spåra vad SEO kostar dig",
+      "emptyDescription": "Lägg till verktygen du betalar för, så att rapporter kan visa kostnad bredvid resultat. Användning från anslutna leverantörer spåras automatiskt.",
+      "menu": "Åtgärder för {name}",
+      "edit": "Redigera",
+      "end": "Avsluta",
+      "delete": "Ta bort",
+      "deleteTitle": "Ta bort den här kostnaden?",
+      "deleteBody": "Det här tar bort {name} från dina SEO-kostnader.",
+      "cancel": "Avbryt",
+      "columns": {
+        "item": "Post",
+        "type": "Typ",
+        "plan": "Plan",
+        "perMonth": "Månadskostnad",
+        "actions": "Åtgärder",
+        "project": "Det här projektets andel"
+      },
+      "deleteShared": "Den här posten används också av {count, plural, one {# annat projekt} other {# andra projekt}}. Om du tar bort den försvinner den från alla projekt."
+    },
+    "kinds": {
+      "seo_tool": "SEO-verktyg",
+      "ai": "AI",
+      "analytics": "Analys",
+      "custom": "Egen"
+    },
+    "billing": {
+      "monthly": "Månadsvis",
+      "yearly": "Årsvis",
+      "lifetime": "Livstid",
+      "one_off": "Engångskostnad"
+    },
+    "notes": {
+      "trialUntil": "provperiod till {date}",
+      "discountUntil": "-{percent, number} % till {date}"
+    },
+    "drawer": {
+      "addTitle": "Lägg till kostnad",
+      "editTitle": "Redigera kostnad",
+      "tool": "Verktyg",
+      "name": "Eget verktyg",
+      "suggest": "Verktyget saknas? Föreslå det",
+      "plan": "Plan",
+      "planHint": "Skriv in ett plannamn eller välj ett vanligt.",
+      "billing": "Fakturering",
+      "amount": "Belopp",
+      "currency": "Valuta",
+      "priceChanges": "Provperiod och rabatter",
+      "trialUntil": "Gratis provperiod till",
+      "discount": "Rabatt",
+      "percent": "Procent",
+      "money": "Belopp",
+      "forMonths": "Antal månader",
+      "untilDate": "Fram till",
+      "months": "Månader",
+      "none": "Ingen",
+      "partial": "Bara en del av den här kostnaden hör till projektet",
+      "partialHint": "Bara den valda andelen räknas för det här projektet.",
+      "lands": "{amount} per månad fördelas på det här projektet",
+      "landsOnce": "{amount} fördelas på det här projektet",
+      "started": "Startdatum",
+      "footnote": "Belopp du betalar, inte leverantörernas listpris",
+      "cancel": "Avbryt",
+      "submit": "Lägg till kostnad",
+      "save": "Spara",
+      "then": "sedan",
+      "until": "till",
+      "aMonth": "per månad",
+      "saveError": "Kostnaden kunde inte sparas.",
+      "errors": {
+        "amount": "Ange ett belopp.",
+        "name": "Ange ett namn.",
+        "projects": "Inkludera det här projektet.",
+        "percent": "Ange en procentsats mellan 0 och 100 med högst två decimaler.",
+        "trial": "Provperioden får inte sluta före startdatumet.",
+        "discount": "Ange en rabatt och när den slutar gälla.",
+        "date": "Ange ett giltigt datum.",
+        "customType": "Ange högst 80 tecken."
+      },
+      "nameHint": "Ditt namn på verktyget, visas i abonnemangslistan.",
+      "description": "Spåra projektutgifter för en tydligare kostnadsöversikt.",
+      "customType": "Egen typ",
+      "customTypeHint": "Till exempel hosting, CRM eller design."
+    }
+  }
+}

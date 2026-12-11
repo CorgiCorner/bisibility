@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Mise en place",
+      "progress": "{settled, number} sur {total, number} {total, plural, one {étape} many {étapes} other {étapes}}"
+    },
+    "steps": {
+      "create_project": "Créer ton projet",
+      "connect_source": "Connecter une source de données",
+      "add_keywords": "Suivre tes premiers mots-clés",
+      "first_check": "Lancer ta première vérification de positionnement",
+      "confirm_competitors": "Confirmer les concurrents"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# vérification de positionnement terminée} other {# vérifications de positionnement terminées}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {et # autre concurrent} other {et # autres concurrents}}",
+        "keywords": "{count, plural, one {et # autre mot-clé} other {et # autres mots-clés}}",
+        "sources": "{count, plural, one {et # autre source de données} other {et # autres sources de données}}"
+      }
+    },
+    "cta": {
+      "create_project": "Créer le projet",
+      "connect_source": "Connecter une source de données",
+      "add_keywords": "Ajouter des mots-clés",
+      "run_first_check": "Lancer la première vérification",
+      "run_first_check_now": "La lancer maintenant à la place"
+    },
+    "state": {
+      "needs_data_source": "Nécessite d’abord une source de données",
+      "needs_keywords": "Nécessite d’abord des mots-clés",
+      "needs_first_check": "Nécessite les résultats de la première vérification",
+      "running": "En cours. Vérifications effectuées : {completed, number} sur {total, plural, one {#} many {#} other {#}}",
+      "scheduledToday": "Planifié - s’exécute aujourd’hui à {time} ({timezone})",
+      "scheduledTomorrow": "Planifié - s’exécute demain à {time} ({timezone})",
+      "scheduledInDays": "Planifié - s’exécute dans {days, number} {days, plural, one {jour} many {jours} other {jours}} à {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Nomme le projet que tu veux suivre. Tu pourras modifier ses détails plus tard dans les paramètres du projet.",
+        "done": "Voici ce qui a été défini à la création du projet : un domaine, et chaque vérification et chaque importation y sont limitées. Le nom et le domaine se trouvent dans les paramètres du projet."
+      },
+      "add_keywords": {
+        "active": "Saisis ou colle tes mots-clés, un par ligne. Nous retirons les doublons par rapport à ce que tu suis déjà.",
+        "done": "Voici ce qui a été défini à l’ajout de tes premiers mots-clés. Chaque mot-clé a son propre marché et son propre appareil - modifie-les sur sa ligne dans Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console ajoute gratuitement des données de trafic. Choisis une source de données de positionnement pour les vérifications de position en direct.",
+        "done": "Ta source de données de positionnement est configurée. Vérifie ses paramètres de source et d’utilisation dans « Fournisseurs »."
+      },
+      "first_check": {
+        "active": "Lance la première vérification pour recueillir les positions des mots-clés suivis. Les paramètres de vérification se trouvent dans les paramètres de suivi du projet.",
+        "done": "Ta première vérification terminée a enregistré les positions et les URL classées de ses cibles. Les nouveaux mots-clés restent en mode manuel tant qu’ils ne sont pas associés à une planification dans « Exécutions → Planifications ».",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Les suggestions s’appuient sur tes vérifications de positionnement terminées. Cette étape s’ouvre après ta première vérification.",
+      "ready": "Choisis les concurrents à suivre. Tu pourras modifier ce choix plus tard dans les paramètres.",
+      "skipped": "Ignorée. Aucun concurrent n’est suivi, et la part de voix reste désactivée tant que tu n’as pas confirmé une sélection.",
+      "confirmed": "Confirmée. Les concurrents que tu as sélectionnés sont maintenant suivis.",
+      "none": "Pas encore de suggestions. Ajoute un concurrent, ou fais-le plus tard dans les paramètres.",
+      "review": "Examiner les concurrents",
+      "addOwn": "Ajouter manuellement",
+      "skip": "Passer pour l’instant",
+      "modalAdd": "Ajouter un concurrent",
+      "modalReview": "Examiner les concurrents",
+      "trackSelected": "Suivre la sélection",
+      "trackCount": "Suivre {count, number} {count, plural, one {concurrent} many {concurrents} other {concurrents}}",
+      "saving": "Enregistrement…",
+      "select": "Sélectionne les domaines à suivre.",
+      "noneLeft": "Plus aucune suggestion. Tu peux ajouter ton propre concurrent.",
+      "back": "Retour",
+      "cancel": "Annuler",
+      "confirmError": "Impossible de confirmer tous les concurrents sélectionnés. Réessaie.",
+      "dismissError": "Impossible de retirer le concurrent.",
+      "skipError": "Impossible d’ignorer la configuration des concurrents.",
+      "manual": {
+        "domain": "Domaine",
+        "domainError": "Saisis un domaine.",
+        "domainInvalid": "Saisis un domaine de concurrent valide.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Alias de marque (facultatif)",
+        "aliasesPlaceholder": "Noms de marque, séparés par des virgules",
+        "aliasesHelp": "D’autres noms de marque à reconnaître dans les citations, séparés par des virgules.",
+        "adding": "Ajout…",
+        "add": "Ajouter un concurrent",
+        "addError": "Impossible d’ajouter le concurrent."
+      },
+      "suggestions": {
+        "suggestedTitle": "Concurrents suggérés",
+        "suggestedDescription": "Ils apparaissent sur au moins deux mots-clés hors marque différents.",
+        "otherTitle": "Autres domaines dans les résultats",
+        "otherDescription": "Ces résultats, à eux seuls, ne suffisent pas à établir une concurrence. N’ajoute un domaine que s’il est en concurrence avec ton site.",
+        "evidence": "vu sur {seenOn, number}/{of, plural, one {# mot-clé} many {# mots-clés} other {# mots-clés}} / meilleure position : #{bestPosition, number}",
+        "platform": "{coverage} - Plateforme ou annuaire",
+        "limited": "{coverage} - Preuves limitées",
+        "remove": "Retirer"
+      }
+    },
+    "completion": {
+      "allComplete": "Toutes les étapes de configuration sont terminées",
+      "heading": "Et ensuite",
+      "acknowledged": "Ta configuration est terminée. Tu peux revenir ici dès que tu as besoin d’un rappel sur la façon dont le projet est connecté.",
+      "helper": "Confirme la configuration quand tu es prêt. Ton projet conserve les données et les paramètres déjà enregistrés.",
+      "finish": "Terminer la configuration",
+      "checklistError": "Termine toutes les étapes de configuration avant de finir.",
+      "writeError": "Impossible d’enregistrer la fin de la configuration. Réessaie."
+    },
+    "goFurther": {
+      "heading": "Aller plus loin",
+      "ai": {
+        "title": "Connecter un assistant IA",
+        "description": "Connecte Claude, ChatGPT ou n’importe quel client MCP."
+      },
+      "github": {
+        "title": "Mettre une étoile à bisibility sur GitHub",
+        "description": "Libre et open source - chaque étoile compte."
+      },
+      "team": {
+        "title": "Inviter des membres",
+        "description": "Invite des membres de l’équipe et attribue des rôles."
+      }
+    },
+    "video": {
+      "aria": "Vidéo pas à pas",
+      "heading": "Vidéos pas à pas",
+      "description": "Chaque étape s’ouvre sur sa version écrite. Les extraits apparaissent ici au fur et à mesure de leur publication."
+    }
+  }
+}

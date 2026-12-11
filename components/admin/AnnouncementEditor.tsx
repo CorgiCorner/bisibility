@@ -107,6 +107,7 @@ export function AnnouncementEditor({
           <p className="mb-2 text-xs font-medium text-fg-muted">{t("preview")}</p>
           <div className="overflow-hidden rounded-control border border-border">
             <InstanceAnnouncementBanner
+              bordered={false}
               live={false}
               announcement={{
                 ...preview,

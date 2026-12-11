@@ -167,7 +167,7 @@ describe("AiScheduleDrawerHost", () => {
     mocks.mutate.mockRejectedValue(new Error("Explicit budget consent is required."));
     const { onSaved } = host();
     const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByText(/1 saved prompts/)).toBeVisible();
+    expect(within(dialog).getByText(/1 saved prompt\./)).toBeVisible();
     expect(within(dialog).getByText(/consumer_scrape.*Poland/)).toBeVisible();
     await user.click(within(dialog).getByRole("button", { name: /^Save schedule/ }));
     expect(mocks.preview).not.toHaveBeenCalled();

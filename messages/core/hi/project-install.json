@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI एजेंट",
+      "description": "अपना टूल चुनें, एक कमांड कॉपी करें और उसे अपने टर्मिनल में पेस्ट करें। बस इतना ही सेटअप है।",
+      "copyCommand": "{agent} कमांड कॉपी करें",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "फिर साइन इन करने के लिए Claude Code के अंदर /mcp चलाएं।"
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex उसी OAuth फ़्लो से साइन इन करता है।"
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "एडिटर",
+        "note": "सेटिंग्स, MCP, फिर mcp.json में पेस्ट करें।"
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "ऐप",
+        "note": "ChatGPT Plugins खोलें, + चुनें, फिर Add custom MCP server चुनें। MCP URL और OAuth का उपयोग करें।",
+        "caveat": "एक्सेस आपके वर्कस्पेस की नीति पर निर्भर करता है। यह bisibility कनेक्शन केवल पढ़ने की अनुमति मांगता है।"
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "असिस्टेंट",
+        "note": "इसे Grok Bot चैट में पेस्ट करें, कस्टम MCP सर्वर जोड़ने की पुष्टि करें, फिर कनेक्ट कार्ड से साइन इन करें। bisibility की सहमति स्क्रीन क्लाइंट का नाम Cursor दिखा सकती है और बता सकती है कि वह अपने आप रजिस्टर हुआ था; Grok Bot के लिए यह सामान्य है।",
+        "caveat": "रैंक चेक और बैकलिंक विश्लेषण जैसे पेड टूल राइट ऑपरेशन करते हैं। इनका शुल्क आपके प्रोजेक्ट के भुगतान स्रोत से लिया जाता है। इन्हें चलाने से पहले बॉट से लागत की पुष्टि करने को कहें।"
+      },
+      "claude-desktop": {
+        "label": "Claude (वेब और डेस्कटॉप)",
+        "hint": "कनेक्टर",
+        "note": "Customize, Connectors, Add custom connector चुनें, URL पेस्ट करें, फिर साइन-इन को मंज़ूर करें।",
+        "caveat": "Claude हर टूल उपलब्ध कराता है। हर राइट टूल को पहली बार चलाने से पहले वह आपसे पूछता है। \"Allow always\" सिर्फ़ उन टूल के लिए चुनें जिन पर आपको बिना निगरानी भी भरोसा है। \"Research\" मोड बिना पूछे टूल चलाता है, इसलिए वहां राइट टूल बंद कर दें।"
+      },
+      "other": {
+        "label": "कोई भी MCP क्लाइंट",
+        "hint": "मैन्युअल",
+        "note": "OAuth साइन-इन के साथ Streamable HTTP। URL में कोई कुंजी नहीं होती।"
+      }
+    },
+    "endpoint": {
+      "heading": "MCP एंडपॉइंट",
+      "description": "क्या आपका टूल सूची में नहीं है? यह पता उसमें पेस्ट करें और अपने bisibility अकाउंट से साइन इन करें।",
+      "copy": "MCP URL कॉपी करें",
+      "selfHosted": "सेल्फ़-होस्ट कर रहे हैं? इसकी जगह अपना पता इस्तेमाल करें: '<your-instance>'/api/mcp",
+      "toolScope": "कुल {total} टूल में से {readOnly} के लिए रीड-ओनली स्टेटस सेट है। क्लाइंट और मंज़ूर किए गए स्कोप टूल की उपलब्धता सीमित कर सकते हैं। रैंक चेक और बैकलिंक विश्लेषण जैसे पेड टूल राइट ऑपरेशन करते हैं। सहेजी हुई रिपोर्ट और अनुमानित लागत रीड-ओनली हैं।"
+    },
+    "apiKey": {
+      "heading": "API कुंजी",
+      "scope": "स्कोप: {scope}",
+      "scopeRead": "केवल पढ़ने के लिए",
+      "scopeWrite": "पढ़ना और लिखना",
+      "scopeAdmin": "पूर्ण एक्सेस",
+      "description": "इसका उपयोग तब करें जब कुछ आपके बिना चलना हो, जैसे रोज़ रात चलने वाली स्क्रिप्ट।{created, select, none {} other { {created}।}}",
+      "created": "{date} को बनाई गई",
+      "manage": "सेटिंग्स, डेवलपर्स में प्रबंधित करें",
+      "none": "अभी कोई API कुंजी नहीं है। प्रोजेक्ट एडमिन इसे \"सेटिंग्स → डेवलपर्स\" में बना सकते हैं।",
+      "copyCurl": "curl उदाहरण कॉपी करें"
+    },
+    "skills": {
+      "heading": "स्किल",
+      "planned": "तय",
+      "description": "Claude Code, Codex, Cursor और अन्य Agent Skills क्लाइंट के लिए Bisibility की सभी स्किल इंस्टॉल करता है।",
+      "footer": "कोई एक स्किल कमांड कॉपी करें, या जहां आर्काइव सूचीबद्ध हो वहां से डाउनलोड करें।",
+      "copyCommand": "इंस्टॉल कमांड कॉपी करें",
+      "copySkill": "{skill} इंस्टॉल कमांड कॉपी करें",
+      "archiveDownload": "आर्काइव डाउनलोड करें",
+      "keyword-import": "एक साथ जोड़ें, डुप्लिकेट हटाएं",
+      "provider-setup": "कनेक्ट करें, कुंजियां जांचें",
+      "weekly-report": "बदलावों का डाइजेस्ट",
+      "keyword-clustering": "इंटेंट के अनुसार समूह बनाएं",
+      "seo-audit": "प्राथमिकता वाले SEO सुधार",
+      "availableCount": "{count, plural, one {# उपलब्ध} other {# उपलब्ध}}",
+      "domain-onboarding": "पहला डोमेन सेटअप",
+      "bisibility": "सही स्किल खोजें",
+      "ai-visibility-audit": "ब्रांड विज़िबिलिटी जांचें",
+      "keyword-opportunity-research": "कीवर्ड के अवसर खोजें",
+      "rank-tracking-report": "रैंकिंग बदलाव देखें",
+      "alert-triage": "रैंकिंग अलर्ट की जांच करें",
+      "backlink-profile-analysis": "बैकलिंक की गुणवत्ता आंकें",
+      "team-api-governance": "टीम का API एक्सेस प्रबंधित करें",
+      "self-host-health": "इंस्टेंस हेल्थ जांचें",
+      "competitor-analysis": "प्रतिस्पर्धियों के प्रदर्शन की तुलना करें",
+      "competitive-landscape": "प्रतिस्पर्धी परिदृश्य समझें",
+      "ai-prompt-research": "ट्रैक करने के लिए सवाल चुनें",
+      "local-seo": "लोकल मैप विज़िबिलिटी समझें",
+      "project-setup": "प्रोजेक्ट कॉन्टेक्स्ट और ट्रैकिंग सेटअप सहेजें",
+      "seo-coach": "अगली SEO स्किल चुनें",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI विज़िबिलिटी",
+        "setup-admin": "सेटअप और प्रबंधन"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "आइकन URL कॉपी करें",
+      "description": "bisibility को कस्टम MCP ऐप के रूप में जोड़ते समय इस आइकन का उपयोग करें।",
+      "download": "PNG डाउनलोड करें",
+      "heading": "MCP ऐप आइकन",
+      "imageAlt": "bisibility ऐप आइकन",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# बाइट} other {# बाइट}}) · 10 KB से कम"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "ChatGPT MCP URL कॉपी करें",
+        "description": "नीचे दिए MCP URL से प्लगइन बनाएं, OAuth चुनें और bisibility में साइन इन करें। बने हुए प्लगइन को इंस्टॉल करें।",
+        "title": "2. bisibility जोड़ें"
+      },
+      "description": "bisibility को ChatGPT से कनेक्ट करें।",
+      "developerMode": {
+        "description": "ChatGPT Plugins खोलें। आपके वर्कस्पेस में कस्टम MCP सर्वर की अनुमति होनी चाहिए।",
+        "title": "1. Plugins खोलें"
+      },
+      "dismiss": "शुरुआत कैसे करें छिपाएं",
+      "firstChat": {
+        "description": "नई चैट में @ टाइप करें और bisibility चुनें। यह आज़माएं: \"{prompt}\"",
+        "prompt": {
+          "withChecks": "इस हफ़्ते किन कीवर्ड की पोज़िशन गिरी?",
+          "withoutChecks": "मेरे लिए कौन से प्रोजेक्ट और कीवर्ड उपलब्ध हैं?"
+        },
+        "title": "3. बातचीत शुरू करें"
+      },
+      "guideLink": "ChatGPT सेटअप गाइड",
+      "heading": "शुरुआत कैसे करें",
+      "note": "हो सकता है आपके वर्कस्पेस एडमिन को कस्टम MCP सर्वर की अनुमति देनी पड़े।",
+      "show": "शुरुआत कैसे करें दिखाएं",
+      "clientSwitcher": "AI असिस्टेंट",
+      "accessTitle": "केवल पढ़ने का एक्सेस",
+      "accessDescription": "यह ChatGPT कनेक्शन प्रोजेक्ट और रैंक डेटा पढ़ सकता है। यह प्रोजेक्ट बदल या हटा नहीं सकता, सदस्यों का प्रबंधन नहीं कर सकता और API कुंजियां नहीं बना सकता।",
+      "claude": {
+        "description": "bisibility को Claude से कनेक्ट करें।",
+        "accessTitle": "पढ़ने और लिखने का एक्सेस",
+        "accessDescription": "आपके मंज़ूर किए गए स्कोप और मौजूदा प्रोजेक्ट अनुमतियों के दायरे में, Claude डेटा पढ़ सकता है और उपलब्ध राइट टूल इस्तेमाल कर सकता है।",
+        "developerMode": {
+          "title": "1. कनेक्टर खोलें",
+          "description": "Claude में Settings → Connectors खोलें और Add custom connector चुनें।"
+        },
+        "addApp": {
+          "title": "2. bisibility जोड़ें",
+          "description": "इसका नाम bisibility रखें और नीचे दिया MCP URL पेस्ट करें। कनेक्टर जोड़ें, फिर Connect चुनें और एक्सेस देखने के लिए bisibility में साइन इन करें।",
+          "copyMcpUrl": "Claude MCP URL कॉपी करें"
+        },
+        "firstChat": {
+          "description": "नई चैट में + मेनू खोलें, Connectors चुनें और bisibility चालू करें। यह आज़माएं: \"{prompt}\""
+        },
+        "note": "हो सकता है आपके वर्कस्पेस एडमिन को कस्टम कनेक्टर जोड़ने या चालू करने पड़ें।",
+        "guideLink": "Claude सेटअप गाइड"
+      }
+    }
+  }
+}

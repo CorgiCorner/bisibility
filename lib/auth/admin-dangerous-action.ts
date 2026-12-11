@@ -2,7 +2,7 @@ import "server-only";
 
 import type { AuthSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
-import { deploymentMode } from "@/lib/deployment/deployment";
+import { deploymentMode, isLocalDevelopmentDeployment } from "@/lib/deployment/deployment";
 
 export class AdminTwoFactorRequiredError extends Error {
   readonly code = "two_factor_required";
@@ -14,6 +14,9 @@ export class AdminTwoFactorRequiredError extends Error {
 }
 
 export function adminRequiresTwoFactor() {
+  if (isLocalDevelopmentDeployment() && process.env.ADMIN_REQUIRE_TWO_FACTOR === "false") {
+    return false;
+  }
   return deploymentMode() === "cloud" || process.env.ADMIN_REQUIRE_TWO_FACTOR !== "false";
 }
 

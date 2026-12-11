@@ -1,6 +1,10 @@
 import { addKeywordsSchema, KEYWORD_IMPORT_MAX } from "@/lib/schemas/keyword";
 import { describe, expect, it } from "vitest";
-import { parseKeywordImportCsvKeywords, parseKeywordImportCsvRows } from "./import-csv-parser";
+import {
+  parseKeywordImportCsvKeywords,
+  parseKeywordImportCsvRows,
+  parseKeywordImportCsvTable,
+} from "./import-csv-parser";
 
 describe("keyword import CSV parser", () => {
   it("parses structured rows from reordered columns", () => {
@@ -76,20 +80,14 @@ describe("keyword import CSV parser", () => {
     ]);
   });
 
-  it("rejects semicolon-delimited files with actionable guidance", () => {
-    expect(() =>
-      parseKeywordImportCsvRows("keyword;country;device\nrank tracker;PL;desktop"),
-    ).toThrow(
-      "This file appears to use semicolons (;) as separators. Export it as comma-separated CSV and try again.",
-    );
+  it("parses semicolon-delimited files exported from Polish and European Excel", () => {
+    const rows = parseKeywordImportCsvRows("keyword;country;device\nrank tracker;PL;desktop");
+    expect(rows).toMatchObject([{ keyword: "rank tracker", location: "PL", device: "desktop" }]);
   });
 
-  it("rejects tab-delimited files with actionable guidance", () => {
-    expect(() =>
-      parseKeywordImportCsvRows("keyword\tcountry\tdevice\nrank tracker\tPL\tdesktop"),
-    ).toThrow(
-      "This file appears to use tabs as separators. Export it as comma-separated CSV and try again.",
-    );
+  it("parses tab-delimited TSV files and spreadsheet pastes", () => {
+    const rows = parseKeywordImportCsvRows("keyword\tcountry\tdevice\nrank tracker\tPL\tdesktop");
+    expect(rows).toMatchObject([{ keyword: "rank tracker", location: "PL", device: "desktop" }]);
   });
 
   it("keeps legitimate single-column comma CSV files valid", () => {
@@ -107,10 +105,29 @@ describe("keyword import CSV parser", () => {
     ]);
   });
 
-  it("detects semicolon delimiters after a UTF-8 BOM", () => {
-    expect(() => parseKeywordImportCsvRows("\uFEFFkeyword;country\nrank tracker;PL")).toThrow(
-      "This file appears to use semicolons (;) as separators.",
+  it("parses semicolon CSV files with a leading UTF-8 BOM and Polish headers", () => {
+    const table = parseKeywordImportCsvTable(
+      "\uFEFFSłowo kluczowe;Kraj;Urządzenie\npozycjonowanie stron;PL;desktop",
     );
+    expect(table.hasHeader).toBe(true);
+    expect(table.sourceColumns).toEqual([
+      { index: 0, label: "Słowo kluczowe", sample: "pozycjonowanie stron" },
+      { index: 1, label: "Kraj", sample: "PL" },
+      { index: 2, label: "Urządzenie", sample: "desktop" },
+    ]);
+    expect(table.columns.keyword).toBe(0);
+    expect(table.columns.location).toBe(1);
+    expect(table.columns.device).toBe(2);
+  });
+
+  it("strips UTF-8 BOM from headerless keyword lists and recognizes Ahrefs/GSC headers", () => {
+    expect(parseKeywordImportCsvKeywords("\uFEFFfirst keyword\nsecond keyword")).toEqual([
+      "first keyword",
+      "second keyword",
+    ]);
+    expect(
+      parseKeywordImportCsvRows("Top queries,Landing page\nrank tracker,/pricing"),
+    ).toMatchObject([{ keyword: "rank tracker", targetUrl: "/pricing" }]);
   });
 
   it("returns no rows for an empty CSV payload", () => {

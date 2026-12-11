@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Tallenna",
+      "saved": "Tallennettu"
+    },
+    "mobileSectionLabel": "Asetusosio",
+    "navigationLabel": "Asetusosiot",
+    "search": {
+      "empty": "Asetuksia ei löytynyt. Kokeile aikavyöhykettä, API-avainta tai budjettia.",
+      "label": "Hae asetuksista",
+      "placeholder": "Hae asetuksista…",
+      "results": "{count, plural, one {# asetus löytyi} other {# asetusta löytyi}}",
+      "resultsLabel": "Täsmäävät asetukset",
+      "sections": {
+        "providerConnections": "Palveluntarjoajat / Yhteydet",
+        "providerUsage": "Palveluntarjoajat / Käyttö"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-avaimet",
+          "keywords": "api-avain tunnus käyttöoikeus tunnistetiedot"
+        },
+        "applicationPlan": {
+          "label": "Sovelluksen paketti",
+          "keywords": "laskutus hinta tilaus pilvi self-hostaus self-hostattu"
+        },
+        "checkFrequency": {
+          "label": "Tarkistustiheys",
+          "keywords": "ajastus manuaalinen päivittäin viikoittain kuukausittain cron automaattinen"
+        },
+        "competitors": {
+          "label": "Kilpailijat ja brändialiakset",
+          "keywords": "kilpailu maininnat viittaukset"
+        },
+        "defaultDevice": {
+          "label": "Oletuslaite",
+          "keywords": "mobiili tietokone"
+        },
+        "defaultLocation": {
+          "label": "Oletussijainti",
+          "keywords": "maa kaupunki markkina alue kieli"
+        },
+        "defaultSerpDepth": {
+          "label": "SERP-oletussyvyys",
+          "keywords": "top 10 20 50 100 sijoitustarkistus tulokset"
+        },
+        "deployWebhooks": {
+          "label": "Deploy-webhookit",
+          "keywords": "päätepiste salaisuus deploy-hook"
+        },
+        "domainMatching": {
+          "label": "Domainin tunnistus",
+          "keywords": "alidomain tarkka juuri url laajuus"
+        },
+        "experimentalFeatures": {
+          "label": "Kokeelliset ominaisuudet",
+          "keywords": "moduulit esikatselu beeta alfa ominaisuudet"
+        },
+        "members": {
+          "label": "Jäsenet ja kutsut",
+          "keywords": "käyttäjät kutsu rooli käyttöoikeus oikeudet"
+        },
+        "notificationChannels": {
+          "label": "Ilmoituskanavat",
+          "keywords": "sähköposti slack webhook hälytykset kooste"
+        },
+        "projectManagement": {
+          "label": "Projektin hallinta",
+          "keywords": "varmuuskopio vienti migraatio self-hostaus poista projekti tarkastusloki historia"
+        },
+        "projectName": {
+          "label": "Projektin nimi",
+          "keywords": "nimeä uudelleen projekti työtila"
+        },
+        "providerBudgets": {
+          "label": "Palveluntarjoajan budjetit ja käyttö",
+          "keywords": "kohdennus kulutus kulu kustannus saldo kiintiö krediitit haut raja"
+        },
+        "providerConnections": {
+          "label": "Palveluntarjoajan yhteydet",
+          "keywords": "yhdistä katkaise tunnistetiedot dataforseo serpapi google search console analytics analytiikka"
+        },
+        "scheduleTimezone": {
+          "label": "Ajastuksen aikavyöhyke",
+          "keywords": "aikavyöhyke kello utc"
+        },
+        "searchDataSync": {
+          "label": "Hakudatan synkronointi",
+          "keywords": "gsc säilytys kuukaudet tuonti tauko tahti"
+        },
+        "stopOnMatch": {
+          "label": "Pysäytä tarkistukset ensimmäiseen osumaan",
+          "keywords": "domain ensimmäinen tulos syvyys kulu"
+        },
+        "tagsAndSegments": {
+          "label": "Tagit",
+          "keywords": "järjestä sivut avainsanat tagit säännöt yhdistä segmentit"
+        },
+        "conversions": {
+          "label": "Konversiot",
+          "keywords": "konversio tavoite ensisijainen lähde avaintapahtumat tulot"
+        },
+        "urlInspectionLimit": {
+          "label": "URL-tarkastusraja",
+          "keywords": "päiväkiintiö indeksointi google search console"
+        },
+        "websiteDomain": {
+          "label": "Sivuston domain",
+          "keywords": "verkkosivusto url vaihda domain"
+        },
+        "projectContext": {
+          "label": "Projektikonteksti",
+          "keywords": "liiketoiminta yleisö tuotteet tavoitteet agentit konteksti"
+        },
+        "businessLocations": {
+          "label": "Toimipisteet",
+          "keywords": "toimipiste sijainti cid place id paikallinen kohde"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Lisäasetukset",
+      "billing": "Laskutus",
+      "usage": "Käyttö",
+      "competitors": "Kilpailijat",
+      "dataSources": "Tietolähteet",
+      "conversions": "Konversiot",
+      "developers": "Kehittäjät",
+      "experimental": "Kokeellinen",
+      "general": "Yleiset",
+      "tags": "Tagit",
+      "notifications": "Ilmoitukset",
+      "team": "Tiimi",
+      "tracking": "Seuranta",
+      "context": "Projektikonteksti",
+      "businessLocations": "Toimipisteet"
+    },
+    "groups": {
+      "project": "Projekti",
+      "measurement": "Mittaukset",
+      "team": "Tiimi ja laskutus",
+      "administration": "Ylläpito"
+    }
+  }
+}

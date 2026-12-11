@@ -5,7 +5,7 @@ This report includes root production dependencies and installed transitive runti
 Optional dependencies that are not installed on this platform are skipped.
 
 Root production dependencies: 69
-Installed packages listed: 669
+Installed packages listed: 664
 
 | Package | Version | Scope | License | Source |
 | --- | --- | --- | --- | --- |
@@ -107,8 +107,10 @@ Installed packages listed: 669
 | `@jsonjoy.com/util` | 1.9.0 | transitive | Apache-2.0 | jsonjoy-com/util |
 | `@jsonjoy.com/util` | 17.67.0 | transitive | Apache-2.0 | jsonjoy-com/util |
 | `@modelcontextprotocol/sdk` | 1.32.1 | direct | MIT | git+https://github.com/modelcontextprotocol/typescript-sdk.git |
-| `@next/env` | 16.4.6 | transitive | MIT | https://github.com/vercel/next.js |
-| `@next/swc-darwin-arm64` | 16.4.6 | transitive | MIT | https://github.com/vercel/next.js |
+| `@next/env` | 16.5.1 | transitive | MIT | https://github.com/vercel/next.js |
+| `@next/safe-image-optimization` | 0.0.5 | transitive | MIT | git+https://github.com/vercel-labs/next-safe-image-optimization.git |
+| `@next/safe-image-optimization-darwin-arm64` | 0.0.5 | transitive | MIT | git+https://github.com/vercel-labs/next-safe-image-optimization.git |
+| `@next/swc-darwin-arm64` | 16.5.1 | transitive | MIT | https://github.com/vercel/next.js |
 | `@noble/ciphers` | 2.2.0 | transitive | MIT | git+https://github.com/paulmillr/noble-ciphers.git |
 | `@noble/hashes` | 2.2.0 | direct | MIT | git+https://github.com/paulmillr/noble-hashes.git |
 | `@openrouter/ai-sdk-provider` | 3.1.0 | direct | Apache-2.0 | git+https://github.com/OpenRouterTeam/ai-sdk-provider.git |
@@ -223,7 +225,7 @@ Installed packages listed: 669
 | `@swc/core` | 1.16.2 | transitive | Apache-2.0 | git+https://github.com/swc-project/swc.git |
 | `@swc/core-darwin-arm64` | 1.16.2 | transitive | Apache-2.0 AND MIT | git+https://github.com/swc-project/swc.git |
 | `@swc/counter` | 0.1.3 | transitive | Apache-2.0 | git+https://github.com/swc-project/pkgs.git |
-| `@swc/helpers` | 0.5.23 | transitive | Apache-2.0 | git+https://github.com/swc-project/swc.git |
+| `@swc/helpers` | 0.5.24 | transitive | Apache-2.0 | git+https://github.com/swc-project/swc.git |
 | `@swc/types` | 0.1.28 | transitive | Apache-2.0 | git+https://github.com/swc-project/swc.git |
 | `@tanstack/query-core` | 5.104.1 | transitive | MIT | git+https://github.com/TanStack/query.git |
 | `@tanstack/react-query` | 5.104.1 | direct | MIT | git+https://github.com/TanStack/query.git |
@@ -303,11 +305,9 @@ Installed packages listed: 669
 | `baseline-browser-mapping` | 2.11.20 | transitive | Apache-2.0 | git+https://github.com/web-platform-dx/baseline-browser-mapping.git |
 | `better-auth` | 1.7.26 | direct | MIT | git+https://github.com/better-auth/better-auth.git |
 | `better-call` | 1.4.6 | direct | MIT | git+https://github.com/better-auth/better-call.git |
-| `big-integer` | 1.6.52 | transitive | Unlicense | git@github.com:peterolson/BigInteger.js.git |
 | `bignumber.js` | 9.3.1 | transitive | MIT | https://github.com/MikeMcl/bignumber.js.git |
-| `binary` | 0.3.0 | transitive | MIT | http://github.com/substack/node-binary.git |
 | `bl` | 4.1.0 | transitive | MIT | https://github.com/rvagg/bl.git |
-| `bluebird` | 3.4.7 | transitive | MIT | git://github.com/petkaantonov/bluebird.git |
+| `bluebird` | 3.7.2 | transitive | MIT | git://github.com/petkaantonov/bluebird.git |
 | `body-parser` | 2.4.0 | transitive | MIT | expressjs/body-parser |
 | `bowser` | 2.14.1 | transitive | MIT | git+https://github.com/bowser-js/bowser.git |
 | `brace-expansion` | 1.1.21 | transitive | MIT | git://github.com/juliangruber/brace-expansion.git |
@@ -317,14 +317,11 @@ Installed packages listed: 669
 | `buffer` | 5.7.1 | transitive | MIT | git://github.com/feross/buffer.git |
 | `buffer-crc32` | 0.2.13 | transitive | MIT | git://github.com/brianloveswords/buffer-crc32.git |
 | `buffer-from` | 1.1.2 | transitive | MIT | LinusU/buffer-from |
-| `buffer-indexof-polyfill` | 1.0.2 | transitive | MIT | git+https://github.com/sarosia/buffer-indexof-polyfill.git |
-| `buffers` | 0.1.1 | transitive | UNKNOWN | http://github.com/substack/node-buffers.git |
 | `bytes` | 3.1.2 | transitive | MIT | visionmedia/bytes.js |
 | `call-bind-apply-helpers` | 1.0.2 | transitive | MIT | git+https://github.com/ljharb/call-bind-apply-helpers.git |
 | `call-bound` | 1.0.4 | transitive | MIT | git+https://github.com/ljharb/call-bound.git |
 | `caniuse-lite` | 1.0.30001810 | transitive | CC-BY-4.0 | browserslist/caniuse-lite |
 | `canvas-confetti` | 1.9.4 | direct | ISC | git+https://github.com/catdad/canvas-confetti.git |
-| `chainsaw` | 0.1.0 | transitive | MIT/X11 | http://github.com/substack/node-chainsaw.git |
 | `chrome-trace-event` | 1.0.4 | transitive | MIT | github:samccone/chrome-trace-event |
 | `cjs-module-lexer` | 2.3.0 | transitive | MIT | git+https://github.com/nodejs/cjs-module-lexer.git |
 | `class-variance-authority` | 0.7.1 | direct | Apache-2.0 | https://github.com/joe-bell/cva.git |
@@ -351,7 +348,7 @@ Installed packages listed: 669
 | `crc-32` | 1.2.2 | transitive | Apache-2.0 | git://github.com/SheetJS/js-crc32.git |
 | `crc32-stream` | 4.0.3 | transitive | MIT | https://github.com/archiverjs/node-crc32-stream.git |
 | `cron-parser` | 5.6.2 | direct | MIT | https://github.com/harrisiirak/cron-parser.git |
-| `cross-spawn` | 7.1.0 | transitive | MIT | git@github.com:moxystudio/node-cross-spawn.git |
+| `cross-spawn` | 7.1.1 | transitive | MIT | git@github.com:moxystudio/node-cross-spawn.git |
 | `d3-array` | 3.2.4 | transitive | ISC | https://github.com/d3/d3-array.git |
 | `d3-color` | 3.1.0 | transitive | ISC | https://github.com/d3/d3-color.git |
 | `d3-ease` | 3.0.1 | transitive | BSD-3-Clause | https://github.com/d3/d3-ease.git |
@@ -370,7 +367,7 @@ Installed packages listed: 669
 | `depd` | 2.0.0 | transitive | MIT | dougwilson/nodejs-depd |
 | `detect-libc` | 2.1.2 | transitive | Apache-2.0 | git://github.com/lovell/detect-libc.git |
 | `detect-node-es` | 1.1.0 | transitive | MIT | https://github.com/thekashey/detect-node |
-| `dompurify` | 3.4.17 | transitive | (MPL-2.0 OR Apache-2.0) | git://github.com/cure53/DOMPurify.git |
+| `dompurify` | 3.5.1 | transitive | (MPL-2.0 OR Apache-2.0) | git://github.com/cure53/DOMPurify.git |
 | `dotenv` | 17.4.2 | transitive | BSD-2-Clause | git://github.com/motdotla/dotenv.git |
 | `dunder-proto` | 1.0.1 | transitive | MIT | git+https://github.com/es-shims/dunder-proto.git |
 | `duplexer2` | 0.1.4 | transitive | BSD-3-Clause | deoxxa/duplexer2 |
@@ -414,10 +411,10 @@ Installed packages listed: 669
 | `forwarded` | 0.2.0 | transitive | MIT | jshttp/forwarded |
 | `fresh` | 2.0.0 | transitive | MIT | jshttp/fresh |
 | `fs-constants` | 1.0.0 | transitive | MIT | https://github.com/mafintosh/fs-constants.git |
+| `fs-extra` | 11.3.1 | transitive | MIT | https://github.com/jprichardson/node-fs-extra |
 | `fs-monkey` | 1.1.0 | transitive | Unlicense | https://github.com/streamich/fs-monkey.git |
 | `fs.realpath` | 1.0.0 | transitive | ISC | git+https://github.com/isaacs/fs.realpath.git |
 | `fsevents` | 2.3.3 | transitive | MIT | https://github.com/fsevents/fsevents.git |
-| `fstream` | 1.0.12 | transitive | ISC | https://github.com/npm/fstream.git |
 | `function-bind` | 1.1.2 | transitive | MIT | https://github.com/Raynos/function-bind.git |
 | `geist` | 1.7.2 | direct | SIL OPEN FONT LICENSE | git+https://github.com/vercel/geist-font |
 | `gensync` | 1.0.0-beta.2 | transitive | MIT | https://github.com/loganfsmyth/gensync.git |
@@ -467,11 +464,11 @@ Installed packages listed: 669
 | `json-schema-traverse` | 1.0.0 | transitive | MIT | git+https://github.com/epoberezkin/json-schema-traverse.git |
 | `json-schema-typed` | 8.0.2 | transitive | BSD-2-Clause | https://github.com/RemyRylan/json-schema-typed.git |
 | `json5` | 2.2.3 | transitive | MIT | git+https://github.com/json5/json5.git |
+| `jsonfile` | 6.2.1 | transitive | MIT | git@github.com:jprichardson/node-jsonfile.git |
 | `jszip` | 3.10.1 | transitive | (MIT OR GPL-3.0-or-later) | https://github.com/Stuk/jszip.git |
 | `kysely` | 0.29.2 | transitive | MIT | git+https://github.com/kysely-org/kysely.git |
 | `lazystream` | 1.0.1 | transitive | MIT | https://github.com/jpommerening/node-lazystream.git |
 | `lie` | 3.3.0 | transitive | MIT | https://github.com/calvinmetcalf/lie.git |
-| `listenercount` | 1.0.1 | transitive | ISC | git@github.com:jden/node-listenercount.git |
 | `locate-path` | 6.0.0 | transitive | MIT | sindresorhus/locate-path |
 | `lodash.camelcase` | 4.3.0 | transitive | MIT | lodash/lodash |
 | `lodash.defaults` | 4.2.0 | transitive | MIT | lodash/lodash |
@@ -502,10 +499,8 @@ Installed packages listed: 669
 | `minimatch` | 10.2.6 | transitive | BlueOak-1.0.0 | git@github.com:isaacs/minimatch |
 | `minimatch` | 3.1.5 | transitive | ISC | git://github.com/isaacs/minimatch.git |
 | `minimatch` | 5.1.9 | transitive | ISC | git://github.com/isaacs/minimatch.git |
-| `minimist` | 1.2.8 | transitive | MIT | git://github.com/minimistjs/minimist.git |
 | `minimizer-webpack-plugin` | 5.6.1 | transitive | MIT | webpack/minimizer-webpack-plugin |
 | `minipass` | 7.1.3 | transitive | BlueOak-1.0.0 | https://github.com/isaacs/minipass |
-| `mkdirp` | 0.5.6 | transitive | MIT | https://github.com/substack/node-mkdirp.git |
 | `module-details-from-path` | 1.0.4 | transitive | MIT | git+https://github.com/watson/module-details-from-path.git |
 | `ms` | 2.1.3 | transitive | MIT | vercel/ms |
 | `ms` | 3.0.0-canary.1 | transitive | MIT | vercel/ms |
@@ -513,12 +508,13 @@ Installed packages listed: 669
 | `nanostores` | 1.4.0 | transitive | MIT | nanostores/nanostores |
 | `negotiator` | 1.0.0 | transitive | MIT | jshttp/negotiator |
 | `neo-async` | 2.6.2 | transitive | MIT | git@github.com:suguru03/neo-async.git |
-| `next` | 16.4.6 | direct | MIT | vercel/next.js |
+| `next` | 16.5.1 | direct | MIT | vercel/next.js |
 | `next-intl` | 4.14.4 | direct | MIT | git+https://github.com/amannn/next-intl.git |
 | `next-intl-swc-plugin-extractor` | 4.14.4 | transitive | MIT | git+https://github.com/amannn/next-intl.git |
 | `nexus-rpc` | 0.0.2 | transitive | MIT | git+https://github.com/nexus-rpc/sdk-typescript.git |
 | `node-addon-api` | 7.1.1 | transitive | MIT | git://github.com/nodejs/node-addon-api.git |
 | `node-fetch` | 2.7.0 | transitive | MIT | https://github.com/bitinn/node-fetch.git |
+| `node-int64` | 0.4.0 | transitive | MIT | https://github.com/broofa/node-int64 |
 | `node-releases` | 2.0.54 | transitive | MIT | https://github.com/chicoxyzzy/node-releases.git |
 | `nodemailer` | 10.1.4 | direct | MIT-0 | https://github.com/nodemailer/nodemailer.git |
 | `normalize-path` | 3.0.0 | transitive | MIT | jonschlinkert/normalize-path |
@@ -586,7 +582,6 @@ Installed packages listed: 669
 | `require-from-string` | 2.0.2 | transitive | MIT | floatdrop/require-from-string |
 | `require-in-the-middle` | 8.0.1 | transitive | MIT | git+https://github.com/nodejs/require-in-the-middle.git |
 | `reselect` | 5.2.0 | transitive | MIT | https://github.com/reduxjs/reselect.git |
-| `rimraf` | 2.7.1 | transitive | ISC | git://github.com/isaacs/rimraf.git |
 | `rollup` | 4.62.0 | transitive | MIT | git+https://github.com/rollup/rollup.git |
 | `rou3` | 0.9.2 | transitive | MIT | h3js/rou3 |
 | `router` | 2.2.0 | transitive | MIT | pillarjs/router |
@@ -639,7 +634,6 @@ Installed packages listed: 669
 | `tmp` | 0.2.7 | transitive | MIT | https://github.com/raszi/node-tmp.git |
 | `toidentifier` | 1.0.1 | transitive | MIT | component/toidentifier |
 | `tr46` | 0.0.3 | transitive | MIT | git+https://github.com/Sebmaster/tr46.js.git |
-| `traverse` | 0.3.9 | transitive | MIT/X11 | http://github.com/substack/js-traverse.git |
 | `tree-dump` | 1.1.0 | transitive | Apache-2.0 | streamich/tree-dump |
 | `tslib` | 2.8.1 | transitive | 0BSD | https://github.com/Microsoft/tslib.git |
 | `type-fest` | 0.7.1 | transitive | (MIT OR CC0-1.0) | sindresorhus/type-fest |
@@ -648,8 +642,9 @@ Installed packages listed: 669
 | `undici` | 8.12.2 | direct | MIT | git+https://github.com/nodejs/undici.git |
 | `undici-types` | 8.3.0 | transitive | MIT | git+https://github.com/nodejs/undici.git |
 | `unionfs` | 4.6.0 | transitive | Unlicense | https://github.com/streamich/unionfs.git |
+| `universalify` | 2.0.1 | transitive | MIT | git+https://github.com/RyanZim/universalify.git |
 | `unpipe` | 1.0.0 | transitive | MIT | stream-utils/unpipe |
-| `unzipper` | 0.10.14 | transitive | MIT | https://github.com/ZJONSSON/node-unzipper.git |
+| `unzipper` | 0.12.5 | transitive | MIT | https://github.com/ZJONSSON/node-unzipper.git |
 | `update-browserslist-db` | 1.3.2 | transitive | MIT | browserslist/update-db |
 | `use-callback-ref` | 1.3.3 | transitive | MIT | https://github.com/theKashey/use-callback-ref/ |
 | `use-intl` | 4.14.4 | transitive | MIT | git+https://github.com/amannn/next-intl.git |

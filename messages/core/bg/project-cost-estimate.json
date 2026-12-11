@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Потреблението е недостъпно",
+      "headerUsageUnknown": "Неизвестно потребление",
+      "headerCapTooltip": "Отворете „Потребление“ за лимити на доставчици и подробности.",
+      "headerNoCap": "Без бюджет · Задайте",
+      "headerNoCapAria": "Без бюджет, задайте бюджет",
+      "headerUsed": "{percent} % използвани",
+      "headerAtLeastUsed": "Поне {percent} % използвани",
+      "headerUnderOne": "Под 1 % използвани",
+      "headerAtLeastUnderOne": "Има отчетено потребление",
+      "headerExceeded": "Надвишен бюджет",
+      "headerUsageAria": "Използване на бюджета: {status}. Преглед на подробностите",
+      "headerNoLimit": "Без лимит",
+      "headerWarning": "Предупреждение за бюджет",
+      "headerDetailsTitle": "Разходи на проекта",
+      "headerCredits": "Кредити",
+      "headerOwnKeys": "Ваши ключове",
+      "headerProject": "Бюджет на проекта",
+      "headerPartialDetail": "Част от потреблението не е потвърдена.",
+      "headerReviewRequired": "Потреблението изисква преглед"
+    },
+    "status": {
+      "unavailable": "Оценката е недостъпна.",
+      "retry": "Опитайте отново",
+      "updating": "Актуализиране на оценката..."
+    },
+    "spendInfo": {
+      "aria": "Относно разхода при доставчици",
+      "description": "Вашият месечен лимит за доставчици и текущото потребление.",
+      "session": "{spent} в тази сесия",
+      "details": "Подробности",
+      "setBudget": "Задайте бюджет"
+    }
+  }
+}

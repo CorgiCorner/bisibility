@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Veiciet iestatīšanu",
+      "progress": "{settled, number} no {total, number} {total, plural, one {soļa} zero {soļiem} other {soļiem}}"
+    },
+    "steps": {
+      "create_project": "Izveidojiet savu projektu",
+      "connect_source": "Pievienojiet datu avotu",
+      "add_keywords": "Izsekojiet savus pirmos atslēgvārdus",
+      "first_check": "Veiciet pirmo pozīciju pārbaudi",
+      "confirm_competitors": "Apstipriniet konkurentus"
+    },
+    "result": {
+      "completedChecks": "{count, plural, zero {# pabeigtu pozīciju pārbaužu} one {# pabeigta pozīciju pārbaude} other {# pabeigtas pozīciju pārbaudes}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, zero {un vēl # konkurentu} one {un vēl # konkurents} other {un vēl # konkurenti}}",
+        "keywords": "{count, plural, zero {un vēl # atslēgvārdu} one {un vēl # atslēgvārds} other {un vēl # atslēgvārdi}}",
+        "sources": "{count, plural, zero {un vēl # datu avotu} one {un vēl # datu avots} other {un vēl # datu avoti}}"
+      }
+    },
+    "cta": {
+      "create_project": "Izveidot projektu",
+      "connect_source": "Pievienot datu avotu",
+      "add_keywords": "Pievienot atslēgvārdus",
+      "run_first_check": "Veikt pirmo pārbaudi",
+      "run_first_check_now": "Izpildīt to tagad"
+    },
+    "state": {
+      "needs_data_source": "Vispirms nepieciešams datu avots",
+      "needs_keywords": "Vispirms nepieciešami atslēgvārdi",
+      "needs_first_check": "Nepieciešami pirmās pārbaudes rezultāti",
+      "running": "Notiek izpilde - pārbaudīts: {completed, number} no {total, plural, zero {#} one {#} other {#}}",
+      "scheduledToday": "Ieplānots - izpilde šodien plkst. {time} ({timezone})",
+      "scheduledTomorrow": "Ieplānots - izpilde rīt plkst. {time} ({timezone})",
+      "scheduledInDays": "Ieplānots - izpilde pēc {days, number} {days, plural, one {dienas} zero {dienām} other {dienām}} plkst. {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Piešķiriet nosaukumu projektam, kuru vēlaties izsekot. Tā informāciju vēlāk varat atjaunināt sadaļā „Projekta iestatījumi“.",
+        "done": "Kad izveidojāt projektu, tika izveidots viens domēns, un visas pārbaudes un importi attiecas tikai uz to. Nosaukums un domēns atrodas projekta iestatījumos."
+      },
+      "add_keywords": {
+        "active": "Ievadiet vai ielīmējiet atslēgvārdus, katru atsevišķā rindā. Dublējumus ar jau izsekojamajiem izslēdzam automātiski.",
+        "done": "Tas notika, kad pievienojāt pirmos atslēgvārdus. Katram atslēgvārdam ir savs tirgus un ierīce - tos varat labot atslēgvārda rindā modulī Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console pievieno bezmaksas datplūsmas datus. Izvēlieties pozīciju datu avotu aktuālām pozīciju pārbaudēm.",
+        "done": "Jūsu pozīciju datu avots ir iestatīts. Tā avotu un lietojuma iestatījumus varat pārskatīt sadaļā „Pakalpojumu sniedzēji“."
+      },
+      "first_check": {
+        "active": "Veiciet pirmo pārbaudi, lai iegūtu izsekojamo atslēgvārdu pozīcijas. Pārbaudes iestatījumi atrodas projekta izsekošanas iestatījumos.",
+        "done": "Jūsu pirmā pabeigtā pārbaude saglabāja pozīcijas un ierindotos URL katram mērķim. Jauni atslēgvārdi paliek manuālajā režīmā, līdz tiek pievienoti grafikam sadaļā „Izpildes → Grafiki“.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Ieteikumi izmanto Jūsu pabeigtās pozīciju pārbaudes. Šī darbība tiks atvērta pēc Jūsu pirmās pārbaudes.",
+      "ready": "Izvēlieties izsekojamos konkurentus. To vēlāk varat mainīt sadaļā „Iestatījumi“.",
+      "skipped": "Izlaists. Nekas netiek izsekots kā konkurents, un share of voice paliek izslēgts, līdz apstiprināsiet konkurentu sarakstu.",
+      "confirmed": "Apstiprināts. Jūsu izvēlētie konkurenti tagad tiek izsekoti.",
+      "none": "Pagaidām nav ieteikumu. Pievienojiet konkurentu vai dariet to vēlāk sadaļā „Iestatījumi“.",
+      "review": "Pārskatīt konkurentus",
+      "addOwn": "Pievienot savu",
+      "skip": "Pagaidām izlaist",
+      "modalAdd": "Pievienot konkurentu",
+      "modalReview": "Pārskatīt konkurentus",
+      "trackSelected": "Izsekot atlasītos",
+      "trackCount": "Izsekot {count, number} {count, plural, one {konkurentu} zero {konkurentu} other {konkurentus}}",
+      "saving": "Saglabā...",
+      "select": "Atlasiet domēnus, kurus vēlaties izsekot.",
+      "noneLeft": "Ieteikumu vairs nav. Varat pievienot savu konkurentu.",
+      "back": "Atpakaļ",
+      "cancel": "Atcelt",
+      "confirmError": "Neizdevās apstiprināt visus atlasītos konkurentus. Mēģiniet vēlreiz.",
+      "dismissError": "Konkurentu neizdevās noņemt.",
+      "skipError": "Konkurentu iestatīšanu neizdevās izlaist.",
+      "manual": {
+        "domain": "Domēns",
+        "domainError": "Ievadiet domēnu.",
+        "domainInvalid": "Ievadiet derīgu konkurenta domēnu.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Zīmola aizstājvārdi (pēc izvēles)",
+        "aliasesPlaceholder": "Zīmolu nosaukumi, atdalīti ar komatu",
+        "aliasesHelp": "Citi zīmola nosaukumi atbilstībai citātos, atdalīti ar komatu.",
+        "adding": "Pievieno...",
+        "add": "Pievienot konkurentu",
+        "addError": "Konkurentu neizdevās pievienot."
+      },
+      "suggestions": {
+        "suggestedTitle": "Ieteiktie konkurenti",
+        "suggestedDescription": "Parādās vismaz divos dažādos atslēgvārdos bez zīmola nosaukuma.",
+        "otherTitle": "Citi rezultātu domēni",
+        "otherDescription": "Šie rezultāti paši par sevi neapstiprina konkurenci. Pievienojiet domēnu tikai tad, ja tas konkurē ar Jūsu vietni.",
+        "evidence": "sastopams {seenOn, number} no {of, plural, zero {# atslēgvārdiem} one {# atslēgvārda} other {# atslēgvārdiem}} / labākā #{bestPosition, number}",
+        "platform": "{coverage} - Platforma vai katalogs",
+        "limited": "{coverage} - Ierobežoti dati",
+        "remove": "Noņemt"
+      }
+    },
+    "completion": {
+      "allComplete": "Visi iestatīšanas soļi pabeigti",
+      "heading": "Kas tālāk",
+      "acknowledged": "Jūsu iestatīšana ir pabeigta. Šeit varat atgriezties jebkurā laikā, ja vēlaties pārliecināties, kā projekts ir savienots ar datu avotiem.",
+      "helper": "Apstipriniet iestatīšanu, kad esat gatavs. Jūsu projekts saglabā esošos datus un iestatījumus.",
+      "finish": "Pabeigt iestatīšanu",
+      "checklistError": "Izpildiet visus iestatīšanas soļus, pirms pabeidzat iestatīšanu.",
+      "writeError": "Neizdevās saglabāt iestatīšanas pabeigšanu. Mēģiniet vēlreiz."
+    },
+    "goFurther": {
+      "heading": "Dodieties tālāk",
+      "ai": {
+        "title": "Savienojiet AI asistentu",
+        "description": "Savienojiet Claude, ChatGPT vai jebkuru MCP klientu."
+      },
+      "github": {
+        "title": "Ielieciet zvaigznīti bisibility repozitorijā GitHub",
+        "description": "Bezmaksas programmatūra ar atvērtu pirmkodu. Zvaigznīte palīdz."
+      },
+      "team": {
+        "title": "Uzaiciniet komandas locekļus",
+        "description": "Uzaiciniet komandas locekļus un piešķiriet lomas."
+      }
+    },
+    "video": {
+      "aria": "Video pamācība",
+      "heading": "Video pamācības",
+      "description": "Katra soļa atvēršanā redzama arī tā rakstiskā versija. Videoklipi šeit parādīsies, tiklīdz tiks publicēti."
+    }
+  }
+}

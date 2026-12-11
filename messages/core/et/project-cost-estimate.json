@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Kasutus pole saadaval",
+      "headerUsageUnknown": "Kasutus teadmata",
+      "headerCapTooltip": "Teenusepakkujate piirangute ja üksikasjade nägemiseks ava „Kasutus“.",
+      "headerNoCap": "Eelarvet pole · Määra",
+      "headerNoCapAria": "Eelarvet pole, määra see",
+      "headerUsed": "{percent}% kasutatud",
+      "headerAtLeastUsed": "Vähemalt {percent}% kasutatud",
+      "headerUnderOne": "Alla 1% kasutatud",
+      "headerAtLeastUnderOne": "Mõningane kasutus",
+      "headerExceeded": "Eelarve ületatud",
+      "headerUsageAria": "Eelarve kasutus: {status}. Vaata üksikasju",
+      "headerNoLimit": "Piirangut pole",
+      "headerWarning": "Eelarve hoiatus",
+      "headerDetailsTitle": "Projekti kulud",
+      "headerCredits": "Krediidid",
+      "headerOwnKeys": "Sinu võtmed",
+      "headerProject": "Projekti eelarve",
+      "headerPartialDetail": "Osa kasutusest on kinnitamata.",
+      "headerReviewRequired": "Kasutus vajab ülevaatamist"
+    },
+    "status": {
+      "unavailable": "Hinnang pole saadaval.",
+      "retry": "Proovi uuesti",
+      "updating": "Hinnangu uuendamine..."
+    },
+    "spendInfo": {
+      "aria": "Teave teenusepakkuja kulude kohta",
+      "description": "Sinu teenusepakkuja kuine piirang ja praegune kasutus.",
+      "session": "{spent} selles seansis",
+      "details": "Üksikasjad",
+      "setBudget": "Määra eelarve"
+    }
+  }
+}

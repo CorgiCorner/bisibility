@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Pievienot birku atlasītajiem",
+      "choose": "Birka",
+      "check": "Pārbaudīt Core Web Vitals",
+      "clear": "Notīrīt",
+      "remove": "Noņemt birku",
+      "selected": "{count, plural, one {# atlasīts} zero {# atlasīti} other {# atlasīti}}"
+    },
+    "byTag": {
+      "addToPages": "Pievienot lapām",
+      "cancel": "Atcelt",
+      "columns": {
+        "actions": "Darbības",
+        "existing": "Esošās",
+        "keywords": "Atslēgvārdi",
+        "new": "Jaunās",
+        "removed": "Noņemtās",
+        "pages": "Lapas",
+        "rule": "Nosacījums",
+        "tag": "Birka",
+        "type": "Tips"
+      },
+      "edit": "Rediģēt nosacījumu",
+      "empty": "Lapām vēl nav piešķirtu birku.",
+      "hide": "Slēpt",
+      "keywordOnly": "{count, plural, one {Vēl # birka ir tikai atslēgvārdiem: {names}} zero {Vēl # birku ir tikai atslēgvārdiem: {names}} other {Vēl # birkas ir tikai atslēgvārdiem: {names}}}",
+      "kind": {
+        "manual": "Manuāli",
+        "path_pattern": "Ceļa shēma",
+        "sitemap": "Sitemap",
+        "url_list": "URL saraksts"
+      },
+      "lead": "Viena birku kopa visam projektam: viena un tā pati birka var būt piešķirta gan lapām, gan atslēgvārdiem.",
+      "manage": "Pārvaldīt birkas sadaļā „Iestatījumi“",
+      "remove": "Noņemt no lapām",
+      "removeBody": "Birka paliek piešķirta atslēgvārdiem. Piesaistes lapām un lapu nosacījums tiks noņemti.",
+      "removeConfirm": "Noņemt no lapām",
+      "removeTitle": "Noņemt {name} no lapām",
+      "ruleHand": "pievienots manuāli",
+      "ruleUrls": "{count, plural, one {# URL} zero {# URL} other {# URL}}",
+      "show": "Rādīt",
+      "tableLabel": "Birkas lapās"
+    },
+    "columns": {
+      "aiCitations": "AI citāti",
+      "clicks": "Klikšķi",
+      "conversions": "Konv.",
+      "conversionsConnect": "Pieslēgt analītiku",
+      "conversionsEmpty": "Šai lapai šajā periodā nav konversiju.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Rād.",
+      "index": "Indekss",
+      "keywords": "Atslēgvārdi",
+      "openUrl": "Atvērt {path}",
+      "page": "Lapa",
+      "position": "Poz.",
+      "sessions": "Sesijas",
+      "sitemap": "Sitemap",
+      "status": "Statuss",
+      "tags": "Birkas",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Pievienot piezīmi",
+      "annotationLabel": "Izmaiņas brīdis",
+      "annotationOption": "Piezīme · {date} · {title}",
+      "caveat": "Tas rāda virzienu, nevis pierādījumu. Arī citi notikumi, piemēram, Google atjauninājumi, ietekmē abas grupas. Skatiet G atzīmes.",
+      "changed": "Izmainītās",
+      "chartLabel": "Indeksētā izmaiņa",
+      "chooseAnnotation": "Izvēlieties piezīmi",
+      "dayOf": "{day, number}. diena no 28. Rādītāja {metric} izmaiņas procentos salīdzinājumā ar {day, plural, one {# dienu} zero {# dienām} other {# dienām}} pirms veiktās izmaiņas.",
+      "differenceLabel": "Starpība",
+      "emptyAnnotations": "Vēl nav piezīmju.",
+      "emptyAnnotationsAction": "Pievienot piezīmi",
+      "emptyOverlap": "Šīs birkas aptver tās pašas lapas, tāpēc nav neizmainīto lapu grupas.",
+      "emptyTags": "Vēl nav lapu birku.",
+      "emptyTagsAction": "Pievienot birkas lapām",
+      "finished": "Pabeigts",
+      "forecastLabel": "Prognozēts līdz šim",
+      "forecastUnavailable": "Prognoze šajā versijā nav pieejama",
+      "groupDetail": "{count, plural, one {# lapa} zero {# lapas} other {# lapas}}, {metric} pret iepriekšējo",
+      "madeToday": "Izmaiņa veikta šodien. Rezultāti sāks parādīties rīt.",
+      "metric": {
+        "clicks": "Klikšķi",
+        "impressions": "Rādījumi",
+        "sessions": "Sesijas"
+      },
+      "metricLabel": "Rādītājs",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Novērošana",
+      "notEnough": "Nepietiek datu",
+      "notEnoughClicks": "Klikšķiem nepietiek datu, izmēģiniet rādījumus",
+      "overlap": "{count, plural, one {# lapa ir abās birkās un tiek izslēgta no abām grupām.} zero {# lapas ir abās birkās un tiek izslēgtas no abām grupām.} other {# lapas ir abās birkās un tiek izslēgtas no abām grupām.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} pkt. salīdzinājumā ar neizmainītajām lapām} negative {{points, number} pkt. salīdzinājumā ar neizmainītajām lapām} other {0 pkt. salīdzinājumā ar neizmainītajām lapām}}",
+      "seriesChanged": "Izmainītās lapas",
+      "seriesUnchanged": "Neizmainītās lapas",
+      "source": {
+        "analytics": "primārā analītika",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Birka: {name} · {pages, plural, one {# lapa} zero {# lapas} other {# lapas}}",
+      "unchanged": "Neizmainītās",
+      "unconnected": "Pieslēdziet {source}, lai izmantotu šo rādītāju",
+      "waiting": "Gaida"
+    },
+    "cwv": {
+      "checked": "{count, plural, zero {Pārbaudīts # lapu} one {Pārbaudīta # lapa} other {Pārbaudītas # lapas}}.",
+      "error": {
+        "invalid_key": "PageSpeed Insights API atslēga tika noraidīta.",
+        "no_sample": "Atlasiet šim projektam piederošas lapas.",
+        "not_connected": "Pirms pārbaudes pieslēdziet PageSpeed Insights.",
+        "quota": "Sasniegta PageSpeed Insights kvota. Mēģiniet vēlreiz vēlāk."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Jāuzlabo",
+      "none": "-",
+      "pass": "Atbilst",
+      "poor": "Slikti",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Reālo lietotāju dati",
+        "lab": "Laboratorijas novērtējums",
+        "origin": "Reālo lietotāju dati vietnes (origin) līmenī"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Vēlāk pievienotās lapas tiek iekļautas automātiski",
+      "cancel": "Atcelt",
+      "errors": {
+        "exclude_invalid": "Ievadiet izslēgšanas shēmu, kas sākas ar /.",
+        "invalid_url": "Ievadiet ceļu vai URL šajā vietnē.",
+        "must_start_with_slash": "Shēmai jāsākas ar /.",
+        "required": "Ievadiet shēmu.",
+        "sitemap_required": "Izvēlieties sitemap.",
+        "tag_required": "Ievadiet birkas nosaukumu.",
+        "too_long": "Šī shēma ir pārāk gara.",
+        "too_many_urls": "Nosacījumā var būt ne vairāk par 2 000 URL.",
+        "too_many_wildcards": "Shēmā var izmantot ne vairāk par 16 aizstājējzīmēm."
+      },
+      "exclude": "Izslēgt",
+      "excludeAdd": "Pievienot",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "Noņemt {pattern}",
+      "handNote": "Nav automātiska nosacījuma lapu atlasīšanai. Pievienojiet šo birku lapām manuāli.",
+      "keywordHint": "{name} jau ir piešķirta {count, plural, one {# atslēgvārdam} zero {# atslēgvārdiem} other {# atslēgvārdiem}}",
+      "pattern": "Shēma",
+      "patternHint": "'{slug}' = viens ceļa segments. * = jebkas.",
+      "preview": "Atbilst {count, plural, one {# lapa} zero {# lapas} other {# lapas}}",
+      "previewFailed": "Priekšskatījumu neizdevās ielādēt.",
+      "previewMore": "un vēl {count, number}",
+      "rule": "Nosacījums",
+      "save": "Saglabāt birku",
+      "saveFailed": "Birku neizdevās saglabāt.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Izvēlieties sitemap",
+      "sitemapEmpty": "Vēl nav zināms neviens sitemap URL.",
+      "tag": "Birka",
+      "tagHint": "Izvēlieties esošu birku vai ievadiet jaunu.",
+      "tagKeywords": "Pievienot birku arī atslēgvārdiem, kas attiecas uz šīm lapām",
+      "titleEdit": "Rediģēt {name}",
+      "titleNew": "Jauna birka",
+      "urls": "URL saraksts",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Lapa šeit parādās, tiklīdz kāds datu avots konstatē tās URL. Lapas var iegūt no šiem avotiem.",
+      "filtered": "Neviena lapa neatbilst šiem filtriem.",
+      "title": "Vēl nav lapu"
+    },
+    "existing": {
+      "allTags": "Visas birkas",
+      "columns": {
+        "existing": "Esošās",
+        "existingMetric": "Esošās: {metric}",
+        "fresh": "Jaunās",
+        "freshMetric": "Jaunās: {metric}",
+        "share": "Daļa no jaunajām",
+        "tag": "Birka"
+      },
+      "disabled": "{source} nav pieslēgts",
+      "disabledConversions": "Pieslēdziet analītiku, lai diagrammā attēlotu konversijas",
+      "emptyBody": "Momentuzņēmums ir datums un tajā dienā esošo URL saraksts. Rādītāji paliek piesaistīti katram avotam, tāpēc jebkuru rādītāju var sadalīt pēc lapām, kas bija momentuzņēmuma dienā, un vēlāk pievienotajām lapām.",
+      "emptyTitle": "Vēl nav lapu momentuzņēmuma",
+      "metric": {
+        "ai_cites": "AI citāti",
+        "clicks": "Klikšķi",
+        "conversions": "Konversijas",
+        "option": "{metric} · {source}",
+        "sessions": "Sesijas"
+      },
+      "metricLabel": "Rādītājs",
+      "noSource": "Pieslēdziet Search Console, analītiku vai AI redzamību, lai salīdzinātu lapas, kas pastāvēja momentuzņēmuma dienā, ar vēlāk pievienotajām lapām.",
+      "rolling": "Sesiju skaitu rāda par pēdējām 28 dienām, nevis par vienu dienu.",
+      "series": {
+        "existing": "Esošās lapas",
+        "fresh": "Jaunās lapas",
+        "removed": "Noņemtās lapas"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Pēdējās 28 dienas",
+        "since": "Kopš momentuzņēmuma"
+      },
+      "spanLabel": "Periods",
+      "summaryExisting": "Esošās lapas {total, number} · {pages, number} no {snapshot, plural, zero {# lapām} one {# lapas} other {# lapām}}",
+      "summaryFresh": "Jaunās lapas {total, number} · {pages, plural, zero {# lapas, kas pievienotas} one {# lapa, kas pievienota} other {# lapas, kas pievienotas}} pēc momentuzņēmuma",
+      "summaryRemoved": "Noņemts: {total, number} · {pages, plural, zero {# lapu} one {# lapa} other {# lapas}} vairs nav vietnes kartē",
+      "tableLabel": "Esošās un jaunās lapas pēc birkām",
+      "title": "{metric} kopā kopš momentuzņēmuma"
+    },
+    "filters": {
+      "any": "Jebkurš",
+      "clear": "Notīrīt filtrus",
+      "index": "Indekss",
+      "label": "Filtri",
+      "sitemap": "Sitemap",
+      "source": "Avots",
+      "title": "Filtri",
+      "coverage": "Pārklājuma stāvoklis",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Nav pārbaudīts",
+        "needs_work": "Jāuzlabo",
+        "pass": "Atbilst",
+        "poor": "Slikti"
+      },
+      "clearCoverage": "Notīrīt pārklājuma stāvokli {reason}"
+    },
+    "indexGroup": {
+      "indexed": "Indeksēts",
+      "inspection_failed": "Pārbaude neizdevās",
+      "not_checked": "Nav pārbaudīts",
+      "not_indexed": "Nav indeksēts"
+    },
+    "columnNotConnected": "{source} nav savienots",
+    "keywordsLink": "Atslēgvārdi lapai {path}",
+    "loadFailed": "Lapu sarakstu neizdevās ielādēt.",
+    "missing": "Šai lapai nav {source} datu.",
+    "paste": {
+      "added": "{count, plural, zero {# pievienoti} one {# pievienots} other {# pievienoti}}",
+      "cancel": "Atcelt",
+      "description": "Katrā rindā viens URL vai ceļš, ne vairāk par 500 rindām.",
+      "existing": "{count, plural, zero {# jau sarakstā} one {# jau sarakstā} other {# jau sarakstā}}",
+      "label": "URL",
+      "line": "Rinda {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Noraidītās rindas",
+      "submit": "Pievienot lapas",
+      "title": "Ielīmēt URL"
+    },
+    "plausibleWindow": "Plausible uztur slīdošo 28 dienu periodu.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Šis URL pieder citai vietnei.",
+      "invalid": "Ievadiet URL vai ceļu šajā vietnē.",
+      "missingDomain": "Šim projektam nav vietnes domēna.",
+      "tooMany": "Vienā atjauninājumā var pievienot tikai 50 000 URL.",
+      "tooManyLines": "Ielīmējiet ne vairāk par 500 rindām."
+    },
+    "refresh": {
+      "done": "Lapas atsvaidzinātas ({count, number}).",
+      "failed": "Lapas neizdevās atsvaidzināt."
+    },
+    "search": {
+      "label": "Meklēt pēc ceļa",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Visas",
+      "inSnapshot": "Momentuzņēmumā",
+      "listed": "Ir sitemap failā",
+      "new": "Jaunas",
+      "notListed": "Nav sitemap",
+      "removed": "Noņemtas"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, zero {# lapu} one {# lapa} other {# lapas}}",
+      "bannerRegistry": "Šim projektam nebija sitemap, tāpēc momentuzņēmumā iekļauta katra reģistra lapa. Rādītāji netiek kopēti. Katrs avots saglabā savu ikdienas vēsturi.",
+      "bannerSitemap": "Rādītāji netiek kopēti. Katrs avots saglabā savu vēsturi pa dienām, tāpēc jebkuru rādītāju var sadalīt pēc lapām, kas bija šajā dienā, un vēlāk pievienotajām lapām.",
+      "bannerTitle": "{label} momentuzņēmums · {date}",
+      "button": "Saglabāt lapu momentuzņēmumu",
+      "cancel": "Atcelt",
+      "confirmBody": "Jaunais momentuzņēmums kļūs par salīdzinājuma atskaites punktu. Pašreizējais tiks arhivēts, nevis dzēsts.",
+      "confirmTitle": "Saglabāt jaunu lapu momentuzņēmumu?",
+      "dateLabel": "Atskaites punkts {date}",
+      "failed": "Momentuzņēmumu neizdevās saglabāt.",
+      "openAnnotations": "Atvērt sadaļā „Piezīmes“",
+      "replace": "Saglabāt jaunu momentuzņēmumu",
+      "taken": "Lapu momentuzņēmums saglabāts ({count, plural, zero {# lapu} one {# lapa} other {# lapas}}).",
+      "results": "Skatīt rezultātus kopš šī momentuzņēmuma"
+    },
+    "status": {
+      "gone": "Zudusi · {day, number}. diena",
+      "in_snapshot": "Momentuzņēmumā",
+      "new": "Jauna · {day, number}. diena",
+      "redirected": "Pāradresēta · {day, number}. diena",
+      "removed": "Noņemta · {day, number}. diena"
+    },
+    "sitemapState": {
+      "listed": "Iekļauts",
+      "notListed": "Nav iekļauts",
+      "notChecked": "Sitemap nav pārbaudīts",
+      "notCheckedCell": "Nav pārbaudīts",
+      "notCheckedHint": "Pieejams pēc tam, kad projekta sitemap ir nolasījis tā sitemap monitors.",
+      "lastRead": "Pēdējais veiksmīgais nolasījums: {date} UTC",
+      "freshnessHint": "Iekļaušana tiek noteikta pēc veiksmīgiem nolasījumiem pēdējo 48 stundu laikā. Lapas, kas pirmo reizi konstatētas pēc sitemap faila nolasīšanas, paliek nepārbaudītas, līdz visi sitemap faili tiek nolasīti atkārtoti.",
+      "absenceNotChecked": "Nav sitemap: nav pārbaudīts"
+    },
+    "sourceKind": {
+      "ai_citation": "AI citāti",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analītika",
+      "analyticsConversions": "Analītika / Konversijas",
+      "manual": "Manuāli",
+      "page_indexing": "Indekss",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Pievienot avotu",
+      "connect": "Savienot",
+      "hint": "Primārais avots sesijām un konversijām. Noklikšķiniet, lai mainītu.",
+      "label": "Kolonnas no",
+      "paste": "Ielīmēt URL",
+      "refresh": "Atsvaidzināt tagad",
+      "refreshing": "Atsvaidzina",
+      "state": {
+        "beta": "Beta",
+        "connected": "Savienots",
+        "not_connected": "Nav savienots"
+      }
+    },
+    "tableLabel": "Projekta lapas",
+    "tabs": {
+      "all": "Visas lapas",
+      "byTag": "Pēc birkām",
+      "compare": "Salīdzināt",
+      "existingVsNew": "Esošās un jaunās",
+      "navigation": "Lapu skatījumi"
+    },
+    "tags": {
+      "all": "Visas birkas",
+      "new": "Jauna birka"
+    },
+    "export": {
+      "csv": "Eksportēt CSV",
+      "hint": "Tiek eksportētas visas atbilstošās rindas un redzamās kolonnas, ne vairāk par 5 000 rindām. Birkas tiek atdalītas ar atstarpi, vertikālo svītru un atstarpi ( | ).",
+      "empty": "Nav atbilstošu lapu, ko eksportēt.",
+      "tooLarge": "Šajā skatā lapu skaits pārsniedz {count, number}. Sašauriniet meklēšanas nosacījumus vai filtrus un eksportējiet vēlreiz. Fails netika lejupielādēts.",
+      "failed": "Lapas neizdevās eksportēt. Mēģiniet vēlreiz."
+    }
+  }
+}

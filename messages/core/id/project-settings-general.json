@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Setelah kamu mengonfirmasi",
+      "cancel": "Batal",
+      "competitorHistory": "Hasil kompetitor lama tetap terkait dengan domain lama; pemeriksaan baru membandingkan domain baru.",
+      "confirmationFirst": "Kosongkan konfirmasi untuk menetapkan domain pertama",
+      "confirmationFirstError": "Kosongkan konfirmasi untuk menetapkan domain pertama proyek ini.",
+      "confirmationMustMatch": "Konfirmasi harus cocok dengan {domain}.",
+      "confirmationWithDomain": "Ketik {domain} untuk mengonfirmasi",
+      "confirm": "Konfirmasi perubahan domain",
+      "confirming": "Mengonfirmasi",
+      "description": "Mengubah domain yang dilacak proyek ini pada pemeriksaan baru.",
+      "error": "Domain tidak bisa diubah.",
+      "futureChecks": "Pemeriksaan sebelumnya tetap sama. Pemeriksaan baru mencocokkan domain baru dan subdomainnya.",
+      "newDomain": "Domain baru",
+      "title": "Konfirmasi domain proyek baru",
+      "recommendNewProjectTitle": "Terbaik untuk proyek yang belum punya data",
+      "recommendNewProjectBody": "Jika proyek ini sudah memiliki riwayat, buat proyek baru agar data domain lama dan baru tidak tercampur.",
+      "createNewProject": "Buat proyek baru",
+      "learnMoreDocs": "Bagaimana perubahan domain memengaruhi riwayat"
+    },
+    "projectDetails": {
+      "changeDomain": "Ubah domain",
+      "copyProjectId": "Salin ID proyek",
+      "description": "Nama, domain, dan ID untuk proyek ini.",
+      "domain": "Domain",
+      "domainHelp": "Pengecekan akan menganggap hasil sebagai milikmu saat domain ini muncul di dalamnya. Mengubahnya memerlukan konfirmasi.",
+      "name": "Nama proyek",
+      "nameRequired": "Masukkan nama proyek.",
+      "nameTooLong": "Nama proyek maksimal 120 karakter.",
+      "projectId": "ID proyek",
+      "saveError": "Detail proyek tidak bisa disimpan.",
+      "title": "Detail proyek"
+    },
+    "validation": {
+      "confirmationTooLong": "Konfirmasi maksimal 253 karakter.",
+      "domainTooLong": "Domain maksimal 253 karakter.",
+      "invalidDomain": "Masukkan domain seperti example.com."
+    },
+    "domainVerification": {
+      "title": "Verifikasi domain",
+      "description": "Verifikasi kepemilikan untuk membuka fitur bagi domainmu.",
+      "verifiedDns": "Terverifikasi dengan DNS",
+      "verifiedSearch": "Terverifikasi dengan Search Console",
+      "unverified": "Belum terverifikasi",
+      "recordHost": "Host record TXT",
+      "recordValue": "Nilai record TXT",
+      "copy": "Salin nilai",
+      "startDns": "Pakai DNS TXT",
+      "startSearch": "Pakai Search Console",
+      "check": "Periksa sekarang",
+      "error": "Verifikasi domain tidak bisa diperbarui. Coba lagi.",
+      "copied": "Tersalin.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Tambahkan data TXT di atas ke Cloudflare DNS dengan status Proxy diatur ke Hanya DNS (TTL Auto), lalu klik Periksa sekarang.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Hubungkan properti Google Search Console terverifikasi untuk domain ini, lalu klik Periksa sekarang.",
+      "searchConsoleConnect": "Hubungkan Google Search Console",
+      "notFound": "Bukti verifikasi belum ditemukan. Tambahkan data atau hubungkan Search Console, lalu coba lagi.",
+      "recordFullHost": "Host lengkap"
+    }
+  }
+}

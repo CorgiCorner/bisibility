@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Tất cả lần chạy",
+      "alphabeticalByKeyword": "Theo thứ tự bảng chữ cái của từ khóa.",
+      "alphabetical": "Theo bảng chữ cái",
+      "allTargets": "Tất cả",
+      "api": "API",
+      "archived": "Đã lưu trữ",
+      "cancel": "Hủy",
+      "cancelling": "Đang hủy",
+      "cancelRun": "Hủy lần chạy",
+      "copyParentRunId": "Sao chép ID lần chạy gốc",
+      "copyRunId": "Sao chép ID lần chạy {id}",
+      "cost": "Chi phí",
+      "duration": "Thời lượng",
+      "emptyDescription": "Các lần chạy xuất hiện ở đây khi một lần chạy bắt đầu - thủ công, theo lịch trình hoặc qua API.",
+      "emptyTitle": "Chưa có lần chạy nào",
+      "firstCheck": "Lần kiểm tra đầu tiên {relative}",
+      "firstCheckIn": "Lần kiểm tra đầu tiên sau",
+      "filterTargets": "Lọc mục tiêu",
+      "from": "từ",
+      "history": "Lịch sử",
+      "inProgress": "Đang tiến hành",
+      "keepRun": "Giữ lần chạy",
+      "keyword": "Từ khóa",
+      "launchedBy": "Khởi chạy bởi",
+      "loadMore": "Tải thêm",
+      "loadTwentyMore": "Tải thêm 20",
+      "loadingTargets": "Không thể tải thêm mục tiêu. Hãy thử lại.",
+      "manualRun": "Chạy thủ công",
+      "manageSchedules": "Quản lý lịch trình",
+      "newRunsWhileReading": "{count, plural, other {# lần chạy đã bắt đầu trong lúc bạn đang xem}}",
+      "newestFirst": "Mới nhất trước",
+      "newestFirstActive": "Mới nhất trước, trong khi lần chạy này đang hoạt động.",
+      "nextCheck": "Lần kiểm tra tiếp theo {relative}",
+      "nextSevenDays": "7 ngày tới · sớm nhất trước",
+      "noScheduledRuns": "Không có lần chạy theo lịch nào đến hạn trong 7 ngày tới.",
+      "notStarted": "Chưa bắt đầu",
+      "nothingBilled": "không tính phí",
+      "nothingSent": "Chưa gửi gì.",
+      "planned": "Đã lên kế hoạch",
+      "plannedRun": "Lần chạy đã lên kế hoạch",
+      "plannedRunCount": "{count, plural, other {# lần chạy đã lên kế hoạch}}",
+      "progress": "Tiến độ",
+      "progressAria": "Tiến độ lần chạy: {progress}",
+      "provider": "Nhà cung cấp",
+      "aTeamMember": "một thành viên nhóm",
+      "durationMinutes": "{count, plural, other {# phút}}",
+      "durationSeconds": "{count, plural, other {# giây}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} giây} other {{minutes, number} phút {seconds, number} giây}}} other {# giờ {minutes, number} phút {seconds, number} giây}}",
+      "keywordsAndTargets": "{keywords, plural, other {# từ khóa}} · {targets, plural, other {# mục tiêu}}",
+      "keywordsSlashTargets": "{keywords, plural, other {# từ khóa}} / {targets, plural, other {# mục tiêu}}",
+      "relative": {
+        "days": "sau {count, number} ngày",
+        "dueNow": "đến hạn ngay",
+        "hours": "sau {count, number} giờ",
+        "minutes": "sau {count, number} phút",
+        "notScheduled": "Chưa lên lịch",
+        "shortDays": "{count, number} ngày",
+        "shortHours": "{count, number} giờ",
+        "shortMinutes": "{count, number} phút"
+      },
+      "selectionKinds": {
+        "all": "Tất cả từ khóa đang theo dõi",
+        "filter": "Từ khóa đã lọc",
+        "legacy_schedule": "Từ khóa theo lịch",
+        "rerun": "Lựa chọn chạy lại",
+        "retry_failed": "Mục tiêu thất bại",
+        "scheduled_due": "Các mục thuộc lịch trình đến hạn",
+        "selected": "Từ khóa đã chọn",
+        "single": "Một từ khóa"
+      },
+      "remaining": "Còn lại",
+      "retry": "Thử lại",
+      "retryDeferred": "Thử lại {count, number} {count, plural, other {mục tiêu}} đã hoãn",
+      "retryFailed": "Thử lại {count, number} {count, plural, other {mục tiêu}} thất bại",
+      "retryRun": "Thử lại lần chạy",
+      "retryNow": "Thử lại ngay",
+      "run": "Lần chạy",
+      "runCount": "{count, plural, other {# lần chạy}}",
+      "runCounters": "Bộ đếm lần chạy",
+      "runInProgress": "Lần chạy đang tiến hành",
+      "runNotices": "Thông báo lần chạy",
+      "runOptions": "Tùy chọn lần chạy",
+      "runScope": "Phạm vi lần chạy",
+      "runTargetFilters": "Lọc mục tiêu",
+      "runTargets": "Mục tiêu trong lần chạy này",
+      "runs": "Lần chạy",
+      "runsCouldNotLoad": "Không thể tải các lần chạy. Hãy thử lại.",
+      "runsRefreshFailed": "Không thể làm mới các lần chạy đã kết thúc. Hãy thử lại.",
+      "scheduled": "Theo lịch",
+      "scheduleActor": "Lịch trình",
+      "scheduledRun": "Lần chạy theo lịch",
+      "selection": "Lựa chọn",
+      "show": "Hiện",
+      "showingMore": "Hiển thị {count, number} - còn nữa",
+      "skipOnce": "Bỏ qua một lần",
+      "skipped": "Bị bỏ qua",
+      "startRun": "Chạy ngay",
+      "started": "Đã bắt đầu",
+      "status": "Trạng thái",
+      "target": "{count, plural, other {# mục tiêu}}",
+      "targets": "{count, plural, other {# mục tiêu}}",
+      "targetsInRun": "Mục tiêu trong lần chạy này",
+      "unavailable": "-",
+      "unknownDate": "một ngày không rõ",
+      "updateFailed": "Không thể cập nhật lần chạy. Hãy thử lại.",
+      "you": "Bạn",
+      "actions": {
+        "editBudget": "Sửa ngân sách",
+        "connectionSettings": "Cài đặt kết nối",
+        "workerStatus": "Trạng thái worker",
+        "reviewUsage": "Xem mức sử dụng"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Chi phí nhà cung cấp đã ghi nhận tháng này (UTC): {spent}. Giới hạn ngân sách dự án hằng tháng: {cap}. } other {}}Xem mục \"Mức sử dụng\" để biết giới hạn hiện tại và các khoản đối soát chi phí chưa xử lý.",
+        "budgetReached": "Đã chạm giới hạn ngân sách",
+        "guidance": "Hướng dẫn cho lần chạy bị chặn",
+        "keywordArchived": "Từ khóa đã lưu trữ",
+        "keywordArchivedDescription": "Từ khóa này đã được lưu trữ trước khi lần kiểm tra bắt đầu, nên hệ thống đã dừng lần kiểm tra mà không phát sinh chi phí.",
+        "locationLanguageUnavailable": "Cặp ngôn ngữ và địa điểm ngoài danh mục",
+        "marketInactive": "Thị trường không hoạt động",
+        "marketInactiveDescription": "Thị trường của từ khóa này đang tạm dừng, nên lần kiểm tra đã dừng trước khi phát sinh chi phí.",
+        "noProvider": "Không có nhà cung cấp hoạt động",
+        "noProviderDescription": "Hãy xem lại nguồn dữ liệu đã chọn trong mục \"Nhà cung cấp\" để bắt đầu lần chạy này.",
+        "providerUnavailable": "Nhà cung cấp không khả dụng",
+        "providerUnavailableDescription": "Hiện không thể kết nối đến nhà cung cấp. Lần chạy sẽ tự bắt đầu khi kết nối lại.",
+        "targetPaused": "Mục tiêu đang tạm dừng - tiếp tục khi bạn bỏ tạm dừng",
+        "waiting": "Đang chờ bắt đầu",
+        "waitingDescription": "Hãy xem điều gì đang ngăn lần chạy này bắt đầu.",
+        "workerCloudDescription": "Hiện không thể kết nối đến worker nền. Lần chạy sẽ tự bắt đầu khi kết nối lại.",
+        "workerSelfHostDescription": "Worker nền không chạy. Hãy khởi động lại và lần chạy sẽ tự bắt đầu.",
+        "workerWaiting": "Đang chờ worker nền",
+        "reviewUsage": "Xem ngân sách và mức sử dụng",
+        "reviewUsageDescription": "Lần chạy này bị chặn. Hãy xem mục \"Mức sử dụng\" và các khoản đối soát chi phí chưa xử lý trước khi thử lại. Việc đặt lại hằng tháng có thể không giải quyết được vấn đề.",
+        "usageUnconfirmed": "Mức sử dụng cần xác nhận",
+        "usageUnconfirmedDescription": "Mức sử dụng trước đó chưa được xác nhận. Hãy xem mức sử dụng trước khi thử lại.",
+        "planRequired": "Bị chặn: cần gói dịch vụ",
+        "verifyProvider": "Bị chặn: cần xác minh nhà cung cấp",
+        "reason": "Bị chặn: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Việc hủy chỉ ảnh hưởng đến lần chạy này, không thay đổi lịch trình hay xóa kết quả đã hoàn tất.",
+        "completedKept": "Giữ lại các mục tiêu đã hoàn tất cùng kết quả tương ứng.",
+        "outcome": "Kết quả của việc hủy",
+        "providerFinishes": "Các mục tiêu đã gửi đến nhà cung cấp sẽ hoàn tất và bị tính phí.",
+        "stateLine": "{count, plural, other {# mục tiêu có thể vẫn đang ở phía nhà cung cấp.}}",
+        "title": "Hủy lần chạy này?",
+        "unsentStop": "Các mục tiêu chưa được gửi sẽ dừng ngay lập tức."
+      },
+      "counters": {
+        "cancelledNote": "dừng trước khi gửi",
+        "completedNote": "lần kiểm tra đã hoàn tất",
+        "deferredNote": "thử lại ở lần chạy tiếp theo",
+        "failedNote": "chưa ghi vị trí nào",
+        "notTerminal": "đang chờ hoặc đang chạy",
+        "skippedBeforeStart": "{count, plural, other {# bị bỏ qua trước khi bắt đầu}}",
+        "showReviewTargets": "{count, plural, other {Hiện # mục tiêu cần xem xét}}",
+        "unconfirmedTargets": "{count, plural, other {# mục tiêu chưa xác nhận}}",
+        "checkedRanked": "Đã kiểm tra {checked, number}, có thứ hạng {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Đã chạm giới hạn ngân sách trước khi lần kiểm tra này được tính giá.",
+          "label": "Đã chạm giới hạn ngân sách"
+        },
+        "budget_missing": {
+          "detail": "Chưa cấu hình ngân sách hằng tháng cho dự án này.",
+          "label": "Thiếu ngân sách"
+        },
+        "credentials_unavailable": {
+          "detail": "Không có thông tin xác thực nhà cung cấp cho lần kiểm tra này.",
+          "label": "Không có thông tin xác thực"
+        },
+        "credits_exhausted": {
+          "detail": "Số dư thanh toán đã hết trước khi lần kiểm tra này chạy.",
+          "label": "Hết credit"
+        },
+        "dispatcher_disabled": {
+          "detail": "Bộ điều phối kiểm tra thứ hạng đang tắt trên bản cài đặt này.",
+          "label": "Bộ điều phối đang tắt"
+        },
+        "keyword_archived": {
+          "detail": "Từ khóa đã được lưu trữ trước khi lần kiểm tra này có thể bắt đầu.",
+          "label": "Từ khóa đã lưu trữ"
+        },
+        "market_inactive": {
+          "detail": "Thị trường của từ khóa này không còn hoạt động.",
+          "label": "Thị trường không hoạt động"
+        },
+        "migration_hold": {
+          "detail": "Các lần kiểm tra tạm dừng trong thời gian dự án bị tạm khóa chuyển dữ liệu.",
+          "label": "Tạm khóa chuyển dữ liệu"
+        },
+        "no_provider": {
+          "detail": "Không có nhà cung cấp nào khả dụng cho lần kiểm tra này.",
+          "label": "Không có nhà cung cấp"
+        },
+        "openIntegrations": "Mở mục \"Nhà cung cấp\"",
+        "primary_provider_not_dataforseo": {
+          "detail": "Các lần kiểm tra theo lịch trong hàng đợi chỉ chạy khi DataForSEO là nhà cung cấp chính.",
+          "label": "Các lần kiểm tra trong hàng đợi cần DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Dự án này không đủ điều kiện cho các lần kiểm tra thứ hạng theo lịch.",
+          "label": "Dự án không thể chạy kiểm tra"
+        },
+        "provider_account_blocked": {
+          "detail": "Lần kiểm tra này chưa được gửi vì tài khoản nhà cung cấp cần kiểm tra.",
+          "label": "Tài khoản nhà cung cấp cần kiểm tra"
+        },
+        "project_read_only": {
+          "detail": "Dự án này ở chế độ chỉ đọc, nên lần kiểm tra đã bị hoãn.",
+          "label": "Dự án ở chế độ chỉ đọc"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Các lần kiểm tra DataForSEO theo lịch đang tắt trên bản cài đặt này.",
+          "label": "Kiểm tra theo lịch đang tắt"
+        },
+        "queued_submission_disabled": {
+          "detail": "Việc gửi kiểm tra thứ hạng trong hàng đợi đang tắt ở chế độ bộ lập lịch hiện tại.",
+          "label": "Đã tắt gửi kiểm tra"
+        },
+        "quote_unavailable": {
+          "detail": "Không có giá từ nhà cung cấp. Mục tiêu này sẽ được thử lại ở lần chạy tiếp theo.",
+          "label": "Không có giá"
+        },
+        "rate_limited": {
+          "detail": "Giới hạn tốc độ của nhà cung cấp đã hoãn lần kiểm tra này đến lần chạy tiếp theo.",
+          "label": "Bị giới hạn tốc độ"
+        },
+        "reviewBudget": "Xem xét ngân sách",
+        "schedule_ineligible": {
+          "detail": "Lịch trình từ khóa này không còn cho phép kiểm tra tự động.",
+          "label": "Lịch trình không tự động"
+        },
+        "unknown": {
+          "detail": "Lần kiểm tra này đã bị hoãn và sẽ được thử lại ở lần chạy tiếp theo.",
+          "label": "Đã hoãn"
+        },
+        "usage_unconfirmed": {
+          "detail": "Mức sử dụng của nhà cung cấp chưa được xác nhận đầy đủ, nên lần kiểm tra này đã bị hoãn.",
+          "label": "Mức sử dụng chưa được xác nhận"
+        }
+      },
+      "facts": {
+        "actual": "thực tế",
+        "blockedSince": "Bị chặn từ",
+        "chosenAtLaunch": "chọn khi khởi chạy",
+        "cost": "Chi phí",
+        "deferredBeforeProvider": "đã hoãn trước khi chọn nhà cung cấp",
+        "elapsed": "Đã trôi qua",
+        "estimated": "Chi phí ước tính",
+        "estimate": "ước tính",
+        "estimateWithCost": "ước tính {cost}",
+        "finished": "Kết thúc {time}",
+        "firstCheck": "Lần kiểm tra đầu tiên sau",
+        "noRateYet": "chưa có tốc độ",
+        "notChosen": "chưa chọn",
+        "notChosenYet": "chưa được chọn",
+        "notFinished": "Chưa kết thúc",
+        "nothingBilled": "không tính phí",
+        "scheduledOccurrence": "lần chạy theo lịch",
+        "selection": "Lựa chọn",
+        "setWhenPlanned": "được đặt khi lên kế hoạch",
+        "spreadAcrossDay": "trải đều trong ngày",
+        "spreadAcrossInterval": "trải đều trong khoảng thời gian",
+        "spent": "Đã chi đến nay",
+        "started": "Bắt đầu {time}",
+        "startsAtScheduledTime": "bắt đầu vào giờ đã lên lịch",
+        "startsIn": "Bắt đầu sau",
+        "startsWithinMinutes": "bắt đầu trong vòng {count, number} phút kể từ giờ đã lên lịch",
+        "waitingToStart": "Đang chờ bắt đầu",
+        "waitingForWorker": "Đang chờ worker",
+        "executedBy": "Nhà cung cấp đã thực thi"
+      },
+      "filters": {
+        "all": "Tất cả",
+        "targets": "{count, plural, other {# mục tiêu}}"
+      },
+      "notices": {
+        "budgetReached": "Các mục tiêu bị tạm dừng vì đã chạm giới hạn ngân sách.",
+        "checksRunning": "Các mục tiêu thứ hạng đang chạy.",
+        "dismiss": "Đóng",
+        "dismissAria": "Đóng thông báo này",
+        "editBudget": "Sửa ngân sách",
+        "failedTargets": "{count, plural, other {# mục tiêu đã thất bại trong 24 giờ qua.}}",
+        "keywordDetail": "Dữ liệu thứ hạng sẽ xuất hiện sau khi các mục tiêu đang chạy hoàn tất.",
+        "resume": "Hãy sửa ngân sách để tiếp tục kiểm tra các mục tiêu.",
+        "retry": "Thử lại",
+        "retryAria": "Thử lại các mục tiêu thất bại",
+        "viewRuns": "Xem các lần chạy"
+      },
+      "plannedSection": {
+        "budgetReached": "Các mục tiêu bị tạm dừng vì đã chạm giới hạn ngân sách.",
+        "editBudget": "Sửa ngân sách",
+        "runNow": "Chạy ngay",
+        "running": "Đang chạy",
+        "scheduled": "Theo lịch"
+      },
+      "summary": {
+        "matched": "Đã bắt đầu {started, number} trên {total, number} mục tiêu được chọn",
+        "processed": "Đã xử lý {processed, number} trên {total, number} mục tiêu",
+        "selected": "{count, plural, other {Đã chọn # mục tiêu}}",
+        "skippedBy": "Do {name} bỏ qua vào {date}",
+        "skippedExplanation": "Các mục tiêu bị bỏ qua không bao giờ đến nhà cung cấp và không tốn phí.",
+        "resultNotConfirmed": "Kết quả chưa được xác nhận",
+        "viewCheckLog": "Xem nhật ký kiểm tra",
+        "unconfirmedPosition": "Không lưu vị trí đã xác nhận nào cho các lần kiểm tra bị ảnh hưởng. Cần một lần kiểm tra riêng để tìm vị trí mới.",
+        "unconfirmedResults": "{count, plural, other {Chúng tôi không thể xác nhận kết quả của nhà cung cấp cho một hoặc nhiều lần kiểm tra. Các lần kiểm tra đó không được thử lại để tránh tính trùng mức sử dụng.}}"
+      },
+      "table": {
+        "actual": "thực tế",
+        "archived": "Đã lưu trữ",
+        "cost": "Chi phí",
+        "device": "Thiết bị",
+        "keyword": "Từ khóa",
+        "market": "Thị trường",
+        "next": "Tiếp theo",
+        "perRun": "mỗi lần chạy",
+        "position": "Vị trí",
+        "progress": "Tiến độ",
+        "progressValue": "{processed, number} / {total, number} mục tiêu",
+        "run": "Lần chạy",
+        "scheduledBy": "Do {name} bỏ qua · chưa gửi đi",
+        "selection": "Lựa chọn",
+        "started": "Bắt đầu",
+        "status": "Trạng thái"
+      },
+      "targetPresentation": {
+        "note": "Ghi chú",
+        "providerAuth": "Cần kết nối lại thông tin xác thực nhà cung cấp.",
+        "providerBilling": "Tài khoản nhà cung cấp cần được nạp tiền trước khi lần kiểm tra này có thể chạy.",
+        "providerRateLimited": "Nhà cung cấp tạm thời bị giới hạn tốc độ.",
+        "providerRestricted": "Nhà cung cấp đã hạn chế tài khoản này.",
+        "providerTransient": "Nhà cung cấp tạm thời không khả dụng.",
+        "providerUnknown": "Nhà cung cấp không thể hoàn tất lần kiểm tra này.",
+        "skippedBeforeStart": "Bị bỏ qua trước khi bắt đầu",
+        "sendUnconfirmed": "Không thử lại để tránh tính trùng mức sử dụng.",
+        "stoppedAfterStart": "Đã dừng sau khi bắt đầu",
+        "providerCapacityUnavailable": "Các lần kiểm tra tạm thời không khả dụng cho nhà cung cấp này. Bạn không bị tính phí. Hãy thử lại sau, hoặc kết nối khóa nhà cung cấp của riêng bạn.",
+        "costNotRecorded": "Chưa ghi nhận chi phí",
+        "scheduleChanged": "Lịch trình đã thay đổi. Đã hủy trước khi bắt đầu.",
+        "organicDepthNotCovered": "Các kết quả tự nhiên trả về chưa đủ độ sâu được yêu cầu, nên không thể xác định vị trí hay xác nhận việc không xuất hiện.",
+        "waiting": "Đang chờ",
+        "notInTop": "Không nằm trong top {depth, number}",
+        "fallback": "{failed} thất bại ({detail}), hoàn tất bằng {completed}",
+        "coverageUnknown": "Chưa rõ mức phủ"
+      },
+      "operations": "Thao tác",
+      "usageNotRecorded": "Chưa ghi nhận",
+      "estimatedOperations": "ước tính {count}",
+      "needsReview": "Cần xem xét",
+      "retryReview": {
+        "title": "Xem lại các lần kiểm tra đã hoãn",
+        "cancel": "Hủy",
+        "confirm": "Thử lại các lần kiểm tra này",
+        "warning": "Mỗi lần thử lại là một lượt thử mới có tính phí và phụ thuộc vào trạng thái tài khoản nhà cung cấp hiện tại. Kết nối bị chặn có thể khiến lần kiểm tra bị hoãn lần nữa.",
+        "targets": "{count, plural, other {# lần kiểm tra cần thử lại}}",
+        "loadFailed": "Không thể tải các lần kiểm tra. Hãy đóng hộp thoại này và thử lại.",
+        "desktop": "Máy tính",
+        "mobile": "Di động"
+      },
+      "verifyConnection": "Xác minh kết nối {provider} của bạn",
+      "connectionVerified": "Đã xác minh kết nối. Các lần kiểm tra này vẫn bị hoãn. Lần chạy theo lịch tiếp theo có thể dùng kết nối này.",
+      "sealedAccountPaused": "Nhà cung cấp đã được duyệt hiện đang tạm dừng. Hãy bắt đầu lần chạy mới để xem ước tính chi phí mới trước khi thanh toán cho lượt thử khác.",
+      "startNewRun": "Bắt đầu lần chạy mới",
+      "accountBlock": {
+        "provider_billing": "{provider}: chưa gửi vì thanh toán hoặc hạn mức cần kiểm tra.",
+        "provider_auth": "{provider}: chưa gửi vì thông tin xác thực bị từ chối.",
+        "provider_account_restricted": "{provider}: chưa gửi vì quyền truy cập bị hạn chế.",
+        "not_verified": "{provider}: chưa gửi vì tài khoản chưa được xác minh.",
+        "accounting_review": "{provider}: chưa gửi, đang chờ đối soát chi phí."
+      },
+      "retryLinks": "Các lần chạy liên quan",
+      "retryOf": "Lần thử lại của {id}",
+      "retriedIn": "Đã thử lại trong {id}"
+    }
+  }
+}

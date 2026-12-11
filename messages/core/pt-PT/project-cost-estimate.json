@@ -1,0 +1,37 @@
+{
+  "projectCostEstimate": {
+    "providerSpend": {
+      "headerUnavailable": "Utilização indisponível",
+      "headerUsageUnknown": "Utilização desconhecida",
+      "headerCapTooltip": "Abre \"Utilização\" para veres os limites dos fornecedores e os detalhes.",
+      "headerNoCap": "Sem orçamento · Definir",
+      "headerNoCapAria": "Sem orçamento, definir",
+      "headerUsed": "{percent}% usado",
+      "headerAtLeastUsed": "Pelo menos {percent}% usado",
+      "headerUnderOne": "Menos de 1% usado",
+      "headerAtLeastUnderOne": "Pelo menos alguma utilização",
+      "headerExceeded": "Orçamento excedido",
+      "headerUsageAria": "Utilização do orçamento: {status}. Ver detalhes",
+      "headerNoLimit": "Sem limite",
+      "headerWarning": "Aviso de orçamento",
+      "headerDetailsTitle": "Gasto do projeto",
+      "headerCredits": "Créditos",
+      "headerOwnKeys": "As tuas chaves",
+      "headerProject": "Orçamento do projeto",
+      "headerPartialDetail": "Parte da utilização não está confirmada.",
+      "headerReviewRequired": "A utilização precisa de revisão"
+    },
+    "status": {
+      "unavailable": "Estimativa indisponível.",
+      "retry": "Tentar novamente",
+      "updating": "A atualizar a estimativa..."
+    },
+    "spendInfo": {
+      "aria": "Sobre os gastos com o fornecedor",
+      "description": "O teu limite mensal de fornecedor e a utilização atual.",
+      "session": "{spent} nesta sessão",
+      "details": "Detalhes",
+      "setBudget": "Definir orçamento"
+    }
+  }
+}

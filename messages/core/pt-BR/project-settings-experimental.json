@@ -1,0 +1,10 @@
+{
+  "projectSettingsExperimental": {
+    "title": "Módulos experimentais",
+    "description": "Ative um módulo experimental para este projeto. Módulos desativados não ficam disponíveis na navegação.",
+    "module": {
+      "competitors": "Concorrentes"
+    },
+    "saveError": "Não foi possível salvar os módulos experimentais."
+  }
+}

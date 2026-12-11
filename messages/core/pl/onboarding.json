@@ -2,23 +2,23 @@
   "onboarding": {
     "errors": {
       "google": {
-        "actorMismatch": "Logowanie Google zostało ukończone na innym koncie bisibility. Zaloguj się ponownie na konto, które rozpoczęło łączenie, i spróbuj jeszcze raz.",
-        "credentialsDecrypt": "Logowanie Google się powiodło, ale nie udało się dokończyć zapisanego połączenia. Cofnij dostęp aplikacji na koncie Google i połącz ponownie.",
+        "actorMismatch": "Logowanie przez Google zostało ukończone na innym koncie bisibility. Zaloguj się ponownie na konto, z którego rozpoczęto podłączanie, i spróbuj jeszcze raz.",
+        "credentialsDecrypt": "Logowanie przez Google się powiodło, ale nie udało się dokończyć zapisanego połączenia. Cofnij dostęp aplikacji na koncie Google i podłącz ponownie.",
         "denied": "Google zgłosiło odrzucenie połączenia.",
         "generic": "Połączenie z Google nie zostało ukończone. Spróbuj ponownie na koncie, które jest właścicielem usługi.",
-        "noRefreshToken": "Google nie zwróciło tokena odświeżania. Cofnij dostęp aplikacji i połącz ponownie.",
+        "noRefreshToken": "Google nie zwróciło tokena odświeżania. Cofnij dostęp aplikacji i podłącz ponownie.",
         "stateExpired": "Proces logowania wygasł lub został uruchomiony od nowa. Spróbuj jeszcze raz, w jednej karcie.",
-        "storeFailed": "Logowanie Google się powiodło, ale nasz serwer nie zdołał dokończyć połączenia. To problem po naszej stronie – ponów próbę, a jeśli się powtórzy, skontaktuj się z nami."
+        "storeFailed": "Logowanie przez Google się powiodło, ale nasz serwer nie zdołał dokończyć połączenia. To problem po naszej stronie – ponów próbę, a jeśli się powtórzy, skontaktuj się z nami."
       },
-      "searchConsoleSync": "Synchronizacja z Search Console nie została ukończona. Dane obserwowane mogą pojawić się z opóźnieniem. Możesz ponowić próbę w sekcji Dostawcy."
+      "searchConsoleSync": "Synchronizacja z Search Console nie została ukończona. Dane obserwowane mogą pojawić się z opóźnieniem. Możesz ponowić próbę w sekcji „Integracje”."
     },
     "firstCheck": {
       "back": "Wstecz",
-      "connect": "Połącz",
+      "connect": "Podłącz",
       "completion": {
-        "manual": "{keywords, plural, one {# słowo kluczowe jest gotowe} few {# słowa kluczowe są gotowe} many {# słów kluczowych jest gotowych} other {# słowa kluczowego jest gotowe}}. Nic się nie uruchomi – ani nie wygeneruje kosztów – dopóki nie zdecydujesz: uruchom {objectPronoun} w dowolnej chwili w <tracker>Monitorze pozycji</tracker> albo przełącz się na harmonogram w <schedules>Harmonogramach</schedules>, aby śledzenie działało bez Twojego udziału.",
-        "paused": "{keywords, plural, one {# słowo kluczowe jest wstrzymane} few {# słowa kluczowe są wstrzymane} many {# słów kluczowych jest wstrzymanych} other {# słowa kluczowego jest wstrzymane}}. Żadne zaplanowane sprawdzenia nie działają, dopóki nie wznowisz monitorowania w <schedules>Harmonogramach</schedules>. Nadal możesz uruchomić {objectPronoun} w <tracker>Monitorze pozycji</tracker>.",
-        "scheduled": "{keywords, plural, one {# słowo kluczowe jest sprawdzane automatycznie} few {# słowa kluczowe są sprawdzane automatycznie} many {# słów kluczowych jest sprawdzanych automatycznie} other {# słowa kluczowego jest sprawdzane automatycznie}}. Harmonogram: {frequency}{nextRun, select, none {} other { – następny przebieg {nextRun}}}. Możesz też uruchomić {objectPronoun} w dowolnej chwili w <tracker>Monitorze pozycji</tracker>.",
+        "manual": "{keywords, plural, one {# słowo kluczowe jest gotowe} few {# słowa kluczowe są gotowe} many {# słów kluczowych jest gotowych} other {# słowa kluczowego jest gotowe}}. Nic się nie uruchomi – ani nie wygeneruje kosztów – dopóki nie zdecydujesz: uruchom {objectPronoun} w dowolnej chwili w <tracker>Rank Trackerze</tracker> albo przełącz się na harmonogram w <schedules>Harmonogramach</schedules>, aby śledzenie działało bez Twojego udziału.",
+        "paused": "{keywords, plural, one {# słowo kluczowe jest wstrzymane} few {# słowa kluczowe są wstrzymane} many {# słów kluczowych jest wstrzymanych} other {# słowa kluczowego jest wstrzymane}}. Żadne zaplanowane sprawdzenia nie działają, dopóki nie wznowisz monitorowania w <schedules>Harmonogramach</schedules>. Nadal możesz uruchomić {objectPronoun} w <tracker>Rank Trackerze</tracker>.",
+        "scheduled": "{keywords, plural, one {# słowo kluczowe jest sprawdzane automatycznie} few {# słowa kluczowe są sprawdzane automatycznie} many {# słów kluczowych jest sprawdzanych automatycznie} other {# słowa kluczowego jest sprawdzane automatycznie}}. Harmonogram: {frequency}{nextRun, select, none {} other { – następne uruchomienie {nextRun}}}. Możesz też uruchomić {objectPronoun} w dowolnej chwili w <tracker>Rank Trackerze</tracker>.",
         "it": "je",
         "them": "je"
       },
@@ -36,10 +36,10 @@
         "scheduled": "Harmonogram: {frequency}. Możesz też uruchomić teraz przykładowe sprawdzenie."
       },
       "errors": {
-        "complete": "Nie udało się ukończyć konfiguracji. Spróbuj ponownie.",
+        "complete": "Nie udało się ukończyć wstępnej konfiguracji. Spróbuj ponownie.",
         "keyword": "Nie udało się wczytać przykładowego słowa kluczowego. Spróbuj ponownie.",
         "preview": "Nie udało się uruchomić przykładowego sprawdzenia. Spróbuj ponownie.",
-        "previewUnavailable": "Podgląd pierwszego sprawdzenia nie jest dostępny w tej kompilacji.",
+        "previewUnavailable": "Podgląd pierwszego sprawdzenia nie jest dostępny w tej wersji.",
         "retryKeyword": "Ponów wczytywanie słowa kluczowego",
         "sampleProject": "Projekty przykładowe nie wykonują prawdziwych sprawdzeń.",
         "selectKeyword": "Wybierz jedno słowo kluczowe do przykładowych sprawdzeń.",
@@ -54,7 +54,8 @@
         "queued": "W kolejce",
         "run": "Uruchom sprawdzenie",
         "running": "{count, plural, one {Trwa # przykładowe sprawdzenie} few {Trwają # przykładowe sprawdzenia} many {Trwa # przykładowych sprawdzeń} other {Trwa # przykładowego sprawdzenia}}",
-        "viewDashboard": "Otwórz pulpit"
+        "viewDashboard": "Otwórz pulpit",
+        "skipToApp": "Pomiń na razie - otwórz aplikację"
       },
       "frequency": {
         "customCron": "Własny cron",
@@ -67,11 +68,11 @@
       "matrix": "1 słowo kluczowe · {markets, plural, one {# rynek} few {# rynki} many {# rynków} other {# rynku}} · {devices} · {checks, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}",
       "notConnected": "Nie połączono",
       "queue": {
-        "completed": "{checks, plural, one {Przykładowe sprawdzenie zakończone.} other {Przykładowe sprawdzenia zakończone.}} Dodaj słowa do harmonogramu, aby sprawdzać je automatycznie.",
-        "completedWithFailures": "{checks, plural, one {Przykładowe sprawdzenie zakończyło się z błędem.} other {Przykładowe sprawdzenia zakończyły się z błędem.}} Możesz ponowić {checks, plural, one {nieudane sprawdzenie} other {nieudane sprawdzenia}} poniżej.",
-        "initial": "{checks, plural, one {# sprawdzenie uruchomi się teraz jednorazowo.} other {# sprawdzeń uruchomi się teraz jednorazowo.}} Nic innego nie uruchomi się automatycznie.",
+        "completed": "{checks, plural, one {Przykładowe sprawdzenie zakończone.} few {Przykładowe sprawdzenia zakończone.} many {Przykładowe sprawdzenia zakończone.} other {Przykładowe sprawdzenia zakończone.}} Dodaj słowa kluczowe do harmonogramu, aby sprawdzać je automatycznie.",
+        "completedWithFailures": "{checks, plural, one {Przykładowe sprawdzenie zakończyło się z błędem.} few {Przykładowe sprawdzenia zakończyły się z błędem.} many {Przykładowe sprawdzenia zakończyły się z błędem.} other {Przykładowe sprawdzenia zakończyły się z błędem.}} Możesz ponowić {checks, plural, one {nieudane sprawdzenie} few {nieudane sprawdzenia} many {nieudane sprawdzenia} other {nieudane sprawdzenia}} poniżej.",
+        "initial": "{checks, plural, one {# sprawdzenie uruchomi się teraz jednorazowo.} few {# sprawdzenia uruchomią się teraz jednorazowo.} many {# sprawdzeń uruchomi się teraz jednorazowo.} other {# sprawdzenia uruchomi się teraz jednorazowo.}} Nic innego nie uruchomi się automatycznie.",
         "manual": "Sprawdzenia uruchamiają się tylko na Twoje polecenie.",
-        "queued": "Przykładowe sprawdzenia czekają w kolejce. Możesz otworzyć pulpit, zanim worker je uruchomi.",
+        "queued": "Przykładowe sprawdzenia czekają w kolejce. Możesz otworzyć pulpit, zanim system je uruchomi.",
         "running": "Przykładowe sprawdzenia są w toku. Możesz otworzyć pulpit, zanim się zakończą.",
         "sample": "Projekty przykładowe zachowują swoją syntetyczną historię pozycji."
       },
@@ -81,7 +82,7 @@
         "completedUnavailable": "{completed, number} z {total, number} {total, plural, one {sprawdzenia} few {sprawdzeń} many {sprawdzeń} other {sprawdzenia}} · zarejestrowany koszt niedostępny",
         "completedWithOutcomes": "Ukończono {completed, number} z {total, number} {total, plural, one {sprawdzenia} few {sprawdzeń} many {sprawdzeń} other {sprawdzenia}}. Sprawdź statusy pozostałych wyników.",
         "device": "Urządzenie: {device}",
-        "failed": "{failed, plural, one {Przykładowe sprawdzenie nie powiodło się. Ponów je poniżej.} few {# z {total, number} sprawdzeń nie powiodły się. Udane wyniki zostają zachowane.} many {# z {total, number} sprawdzeń nie powiodło się. Udane wyniki zostają zachowane.} other {# z {total, number} sprawdzeń nie powiodło się. Udane wyniki zostają zachowane.}}",
+        "failed": "{failed, plural, =1 {Przykładowe sprawdzenie nie powiodło się. Ponów je poniżej.} few {# z {total, number} sprawdzeń nie powiodły się. Udane wyniki zostają zachowane.} many {# z {total, number} sprawdzeń nie powiodło się. Udane wyniki zostają zachowane.} other {# z {total, number} sprawdzeń nie powiodło się. Udane wyniki zostają zachowane.}}",
         "failure": {
           "budgetExhausted": "Osiągnięto miesięczny budżet sprawdzeń pozycji.",
           "blocked": "To sprawdzenie jest zablokowane.",
@@ -102,13 +103,13 @@
         "notChecked": "Jeszcze nie sprawdzono",
         "notRanked": "Poza Top {depth, number}",
         "queued": "W kolejce",
-        "queuedNote": "Sprawdzenia z kolejki ruszą, gdy worker przejmie przebieg.",
+        "queuedNote": "Sprawdzenia z kolejki ruszą, gdy system przejmie zadanie.",
         "retry": "Ponów nieudane",
-        "retryNote": "Uruchom przykładowe sprawdzenie dla pozostałych celów, kiedy zechcesz.",
+        "retryNote": "Uruchom przykładowe sprawdzenie dla pozostałych celów śledzenia, kiedy zechcesz.",
         "coverageUnknown": "Nieznany zakres wyników"
       },
       "review": {
-        "dataSourceWaiting": "Sprawdzenia ruszą, gdy połączysz dostawcę.",
+        "dataSourceWaiting": "Sprawdzenia ruszą, gdy podłączysz dostawcę.",
         "bothDevices": "oba urządzenia",
         "devices": "{count, plural, one {# urządzenie} few {# urządzenia} many {# urządzeń} other {# urządzenia}}",
         "manual": "Ręcznie – sprawdzenia ruszają, gdy je uruchomisz",
@@ -119,7 +120,11 @@
         "tracking": "Monitorowanie",
         "trackingSummary": "{keywords, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} · {engine} · {markets} · {devices}"
       },
-      "title": "Pierwsze sprawdzenie"
+      "title": "Pierwsze sprawdzenie",
+      "freeOffer": {
+        "connectOwnKey": "Podłącz dostawcę",
+        "haveOwnKey": "Masz własny klucz API?"
+      }
     },
     "layout": {
       "copyright": "© 2026 bisibility",
@@ -127,26 +132,26 @@
     },
     "matchingScope": {
       "includeSubdomains": {
-        "description": "Liczy też docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} i każdą inną subdomenę.",
+        "description": "Uwzględnia też docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} i każdą inną subdomenę.",
         "title": "Wszystkie subdomeny"
       },
       "rootAndWww": {
-        "description": "Liczy {domains} w HTTP i HTTPS. Pozostałe subdomeny są liczone osobno.",
+        "description": "Uwzględnia {domains} w HTTP i HTTPS. Pozostałe subdomeny są traktowane osobno.",
         "title": "Domena główna + www"
       },
       "urlPrefix": {
-        "description": "Liczy tylko strony w konkretnej ścieżce, na przykład {example}.",
+        "description": "Uwzględnia tylko strony w konkretnej ścieżce, na przykład {example}.",
         "title": "Tylko prefiks adresu URL"
       }
     },
     "keywordSummary": {
-      "estimate": "Oszacuj koszt dostawcy",
+      "estimate": "Oszacuj koszt u dostawcy",
       "monthlyLine": "{schedule, select, manual {Sprawdzenia ręczne dla Top {depth, number}} paused {Sprawdzenia wstrzymane dla Top {depth, number}} custom {bez własnego harmonogramu cron dla Top {depth, number}} other {≈ {pages, plural, one {# strona wyników/mies.} few {# strony wyników/mies.} many {# stron wyników/mies.} other {# strony wyników/mies.}} dla Top {depth, number}}}",
-      "perRun": "Do {pages, plural, one {# strony wyników} few {# stron wyników} many {# stron wyników} other {# strony wyników}} na przebieg · {markets, plural, one {# rynek} few {# rynki} many {# rynków} other {# rynku}}"
+      "perRun": "Do {pages, plural, one {# strony wyników} few {# stron wyników} many {# stron wyników} other {# strony wyników}} na uruchomienie · {markets, plural, one {# rynek} few {# rynki} many {# rynków} other {# rynku}}"
     },
     "keywords": {
       "approachingLimit": "Zbliżasz się do limitu 500 słów kluczowych na import",
-      "description": "Wklej słowa kluczowe lub zaimportuj propozycje z połączonych źródeł danych.",
+      "description": "Wklej słowa kluczowe lub zaimportuj propozycje z podłączonych źródeł danych.",
       "empty": "Dodaj co najmniej jedno słowo kluczowe.",
       "import": {
         "added": "Dodano {count, plural, one {# zapytanie} few {# zapytania} many {# zapytań} other {# zapytania}}",
@@ -156,7 +161,7 @@
           "cancel": "Anuluj",
           "clear": "Wyczyść",
           "clicks": "Kliknięcia",
-          "description": "Oczyszczone zapytania z Search Console. Wybierz te, które chcesz śledzić.",
+          "description": "Odfiltrowane zapytania z Search Console. Wybierz te, które chcesz śledzić.",
           "filterAria": "Filtruj propozycje",
           "filterPlaceholder": "Filtruj zapytania",
           "hidden": "Ukryto {count, plural, one {# zapytanie niskiej jakości} few {# zapytania niskiej jakości} many {# zapytań niskiej jakości} other {# zapytania niskiej jakości}}.",
@@ -165,9 +170,9 @@
           "inDraft": "W szkicu",
           "metric": "{value, number}",
           "metricUnavailable": "-",
-          "monthlyChecks": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, number} sprawdzeń/mies.",
-          "monthlyChecksCostBelowCent": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, number} sprawdzeń/mies. ~ < {minimum, number, ::currency/USD}/mies.",
-          "monthlyChecksCost": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, number} sprawdzeń/mies. ~ {cost, number, ::currency/USD}/mies.",
+          "monthlyChecks": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}/mies.",
+          "monthlyChecksCostBelowCent": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}/mies. ~ < {minimum, number, ::currency/USD}/mies.",
+          "monthlyChecksCost": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} = +{checks, plural, one {# sprawdzenie} few {# sprawdzenia} many {# sprawdzeń} other {# sprawdzenia}}/mies. ~ {cost, number, ::currency/USD}/mies.",
           "query": "Zapytanie",
           "selected": "{count, plural, one {# wybrane} few {# wybrane} many {# wybranych} other {# wybranego}}",
           "selectionCount": "+{count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
@@ -183,11 +188,11 @@
         "import": "Importuj najlepsze zapytania z Search Console",
         "importing": "Importowanie najlepszych zapytań…",
         "loadError": "Nie udało się wczytać zapytań. Spróbuj ponownie.",
-        "noSource": "Nie połączono żadnego źródła analityki.",
+        "noSource": "Nie podłączono żadnego źródła analityki.",
         "rateLimited": "W Search Console jest teraz duży ruch. Spróbuj ponownie za chwilę.",
-        "reconnect": "Połącz ponownie konto Google"
+        "reconnect": "Podłącz ponownie konto Google"
       },
-      "limit": "Dodaj maksymalnie {maximum, number} słów kluczowych w jednym imporcie.",
+      "limit": "Dodaj maksymalnie {maximum, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}} w jednym imporcie.",
       "marketRequired": "Dodaj co najmniej jeden rynek, aby przejść dalej.",
       "ranked": {
         "added": "Dodano {count, plural, one {# słowo kluczowe} few {# słowa kluczowe} many {# słów kluczowych} other {# słowa kluczowego}}",
@@ -216,7 +221,7 @@
         "position": "Pozycja",
         "rateLimited": "Osiągnięto limit zapytań u dostawcy. Spróbuj ponownie za chwilę.",
         "raiseBudget": "Zwiększ budżet",
-        "reconnect": "Połącz ponownie DataForSEO",
+        "reconnect": "Podłącz ponownie DataForSEO",
         "remaining": "Wybrano {selected, number} z {available, number}",
         "select": "Wybierz słowo kluczowe {keyword}",
         "selectAll": "Zaznacz wszystko",
@@ -227,16 +232,21 @@
         "tracked": "Już śledzone",
         "unsupportedLocation": "Wyszukiwanie słów kluczowych z pozycjami nie jest dostępne dla tej lokalizacji w DataForSEO.",
         "use": "Użyj {count, plural, one {# słowa kluczowego} few {# słów kluczowych} many {# słów kluczowych} other {# słowa kluczowego}}",
-        "variants": "warianty: +{count, number}",
+        "variants": "+{count, plural, one {# wariant} few {# warianty} many {# wariantów} other {# wariantu}}",
         "volume": "Wolumen"
       },
       "placeholder": "Jedno słowo kluczowe w wierszu",
       "saveError": "Nie udało się zapisać słów kluczowych. Spróbuj ponownie.",
       "summary": "{keywords, plural, one {# unikalne słowo kluczowe} few {# unikalne słowa kluczowe} many {# unikalnych słów kluczowych} other {# unikalnego słowa kluczowego}}{duplicates, plural, =0 {} one { · pominięto # zduplikowany wiersz} few { · pominięto # zduplikowane wiersze} many { · pominięto # zduplikowanych wierszy} other { · pominięto # zduplikowanego wiersza}}",
-      "tooLong": "{count, plural, one {# wiersz przekracza} few {# wiersze przekraczają} many {# wierszy przekracza} other {# wiersza przekracza}} limit {maximum, number} znaków na słowo kluczowe.",
+      "tooLong": "{count, plural, one {# wiersz przekracza} few {# wiersze przekraczają} many {# wierszy przekracza} other {# wiersza przekracza}} limit {maximum, plural, one {# znaku} few {# znaków} many {# znaków} other {# znaku}} na słowo kluczowe.",
       "skip": "Pomiń dodawanie słów kluczowych i przejdź do pierwszego sprawdzenia",
       "skipLabel": "Pomiń na razie",
-      "title": "Słowa kluczowe"
+      "title": "Słowa kluczowe",
+      "freeCheck": {
+        "empty": "Darmowe pierwsze sprawdzenie obejmuje do {limit, number} wierszy fraz (frazy × rynki × urządzenia).",
+        "overflow": "Pierwsze {limit, number} z {count, number} wierszy uruchomi się w darmowym sprawdzeniu. {overflow, plural, one {Pozostały # wiersz zostanie zapisany} few {Pozostałe # wiersze zostaną zapisane} many {Pozostałych # wierszy zostanie zapisanych} other {Pozostałe # wiersza zostanie zapisane}} na płatny plan.",
+        "withinLimit": "Wybrano {count, number} z {limit, number} wierszy darmowego sprawdzenia - wszystkie uruchomią się za 0 USD."
+      }
     },
     "logout": "Wyloguj się",
     "navigation": {
@@ -247,7 +257,7 @@
     },
     "metadata": {
       "description": "Skonfiguruj projekt w bisibility.",
-      "title": "Pierwsze kroki"
+      "title": "Wstępna konfiguracja"
     },
     "markets": {
       "add": "Dodaj rynek",
@@ -255,7 +265,7 @@
       "drawer": {
         "active": "Rynek {market} jest już aktywny.",
         "allLanguages": "Wszystkie języki",
-        "archived": "Rynek {market} został zarchiwizowany. Przywróć go w Rynkach, zanim go użyjesz.",
+        "archived": "Rynek {market} został zarchiwizowany. Przywróć go w sekcji „Rynki”, zanim go użyjesz.",
         "cancel": "Anuluj",
         "country": "Kraj",
         "create": "Utwórz rynek",
@@ -279,7 +289,7 @@
       "errors": {
         "createProjectFirst": "Utwórz projekt, zanim dodasz rynki."
       },
-      "maximum": "Wybrano maksymalną liczbę rynków: {count, number}.",
+      "maximum": "Wybrano maksimum: {count, plural, one {# rynek} few {# rynki} many {# rynków} other {# rynku}}.",
       "remove": "Usuń rynek {market} / {language}",
       "title": "Rynki"
     },
@@ -294,16 +304,17 @@
       "restoreProject": "Przywróć projekt",
       "restoreProjectTooltip": "Zaimportuj pakiet projektu z innej instancji bisibility. Utworzymy jeden lokalny projekt i przywrócimy jego dane. Dane uwierzytelniające dostawców i klucze API nie są dołączane.",
       "sampleProject": "Wczytaj projekt przykładowy",
-      "sampleHelp": "Wczytuje tymczasowy projekt przykładowy i pomija resztę konfiguracji."
+      "sampleHelp": "Wczytuje tymczasowy projekt przykładowy i pomija resztę konfiguracji.",
+      "moreOptions": "Więcej"
     },
     "provider": {
       "cards": {
         "affiliate": "link afiliacyjny",
         "balance": "Saldo: {balance, number}",
         "dataforseo": {
-          "capability": "Zasila też analizę słów kluczowych i trudność.",
+          "capability": "Obsługuje też badanie słów kluczowych i ocenę ich trudności.",
           "costCaption": "Płatność za sprawdzenie - od ~0,004 USD do ~0,008 USD",
-          "costDetail": "Rozliczenie w USD według ustawionej głębokości - od około 0,004 USD do 0,008 USD przy Top 10 i od około 0,022 USD do 0,044 USD przy Top 100, bo sprawdzenie, które wygląda na zmienione, jest odczytywane raz jeszcze. Projekt może wyłączyć odtwarzanie w ustawieniach, żeby płacić za jedną stronę na sprawdzenie. Nowe konta dostają 1 USD kredytu próbnego; doładowania zaczynają się od 50 USD i nie są opłatą miesięczną.",
+          "costDetail": "Rozliczenie w USD według ustawionej głębokości – od około 0,004 USD do 0,008 USD przy Top 10 i od około 0,022 USD do 0,044 USD przy Top 100, ponieważ sprawdzenie wyglądające na zmienione jest odczytywane jeszcze raz. W ustawieniach projektu można wyłączyć ponowne odczytywanie wyników, aby płacić za jedną stronę na sprawdzenie. Nowe konta otrzymują 1 USD środków próbnych; doładowania zaczynają się od 50 USD i nie są opłatą miesięczną.",
           "label": "DataForSEO"
         },
         "getCredentials": "Pobierz dane uwierzytelniające API",
@@ -313,7 +324,7 @@
         "serpapi": {
           "capability": "Tylko sprawdzenia pozycji.",
           "costCaption": "Według planu – miesięczny limit wyszukiwań, 250 wyszukiwań/mies. bezpłatnie",
-          "costDetail": "Plany obejmują miesięczną pulę wyszukiwań; plan bezpłatny ma 250. Sprawdzenie Top N zużywa maksymalnie jedno wyszukiwanie na 10 wyników, a często mniej, gdy dopasowanie znajdzie się wcześnie.",
+          "costDetail": "Plany obejmują miesięczną pulę wyszukiwań; w planie bezpłatnym jest ich 250. Sprawdzenie Top N zużywa maksymalnie jedno wyszukiwanie na 10 wyników, a często mniej, gdy wynik zostanie znaleziony szybciej.",
           "label": "SerpApi"
         },
         "status": {
@@ -323,7 +334,7 @@
           "idle": "Nie połączono",
           "tested": "Zweryfikowano"
         },
-        "tooltip": "Aktualne pozycje pochodzą od obsługiwanego dostawcy danych. W sekcji Dostawcy wybierzesz sposób korzystania z niego. Możesz najpierw dodać słowa kluczowe, a źródło wybrać później."
+        "tooltip": "Aktualne pozycje pochodzą od obsługiwanego dostawcy danych. W sekcji „Integracje” wybierzesz sposób korzystania z niego. Możesz najpierw dodać słowa kluczowe, a źródło wybrać później."
       },
       "credentials": {
         "connected": "Połączono z dostawcą {provider}",
@@ -338,7 +349,7 @@
           "savedDescription": "Zapisane i zaszyfrowane. Zostaw puste, aby zachować obecną wartość, albo wpisz nową, aby ją zastąpić.",
           "savedPlaceholder": "••••••••"
         },
-        "keepStored": "Zostaw dane uwierzytelniające puste, aby zachować zapisane połączenie.",
+        "keepStored": "Zostaw pola danych uwierzytelniających puste, aby zachować zapisane połączenie.",
         "save": "Zapisz połączenie",
         "saveHint": "Przetestuj dane uwierzytelniające i zapisz.",
         "test": "Przetestuj połączenie",
@@ -348,25 +359,25 @@
       },
       "errors": {
         "costPrecision": "Podaj maksymalnie 4 miejsca po przecinku.",
-        "credentialTooLong": "Dane uwierzytelniające mogą mieć maksymalnie {maximum, number} znaków.",
+        "credentialTooLong": "Dane uwierzytelniające mogą mieć maksymalnie {maximum, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}.",
         "loginRequired": "Podaj login API.",
         "save": "Nie udało się zapisać połączenia z dostawcą. Spróbuj ponownie.",
         "saveBeforeContinue": "Zapisz dostawcę, zanim przejdziesz dalej.",
         "secretRequired": "Podaj hasło API.",
         "test": "Nie udało się przetestować połączenia z dostawcą. Spróbuj ponownie.",
-        "testBeforeConnect": "Przetestuj dostawcę {provider}, zanim go połączysz."
+        "testBeforeConnect": "Przetestuj dostawcę {provider}, zanim go podłączysz."
       },
       "modal": {
         "cancel": "Anuluj",
         "save": "Zapisz połączenie",
-        "title": "Połącz dostawcę"
+        "title": "Podłącz dostawcę"
       },
       "searchConsole": {
         "label": "Search Console · Opcjonalnie",
         "tooltip": "Search Console pokazuje zapytania, na które Twoja witryna już zajmuje pozycje. Bezpłatny import propozycji słów kluczowych; nie sprawdza pozycji."
       },
       "title": "Dane o pozycjach",
-      "skip": "Pomiń łączenie dostawcy i dodaj słowa kluczowe jako wstrzymane",
+      "skip": "Pomiń podłączanie dostawcy i dodaj słowa kluczowe jako wstrzymane",
       "skipLabel": "Pomiń na razie",
       "video": {
         "dataforseo": {
@@ -379,7 +390,7 @@
         },
         "watch": "Obejrzyj przewodnik konfiguracji"
       },
-      "description": "Wybierz źródło danych do sprawdzania pozycji. Możesz je później zmienić w sekcji Dostawcy."
+      "description": "Wybierz źródło danych do sprawdzania pozycji. Możesz je później zmienić w sekcji „Integracje”."
     },
     "residency": {
       "message": "Twoje dane są przechowywane i przetwarzane w regionie {region}."
@@ -387,8 +398,8 @@
     "searchConsole": {
       "actions": {
         "change": "Zmień usługę",
-        "connect": "Połącz",
-        "connecting": "Łączenie…",
+        "connect": "Podłącz",
+        "connecting": "Podłączanie…",
         "loading": "Wczytywanie usług…",
         "otherAccount": "Użyj innego konta",
         "select": "Wybierz usługę",
@@ -396,15 +407,15 @@
       },
       "description": "Bezpłatnie – importuj prawdziwe zapytania, kliknięcia i wyświetlenia. Klucz API nie jest potrzebny.",
       "drawer": {
-        "description": "Wybierz usługę zwróconą przez połączone konto Google.",
-        "noProperties": "To konto nie ma zweryfikowanych usług w Search Console. Zweryfikuj usługę albo połącz inne konto Google.",
+        "description": "Wybierz usługę zwróconą przez podłączone konto Google.",
+        "noProperties": "To konto nie ma zweryfikowanych usług w Search Console. Zweryfikuj usługę albo podłącz inne konto Google.",
         "property": "Usługa w Search Console",
         "title": "Wybierz usługę w Search Console"
       },
       "errors": {
         "connectionFailed": "Nie udało się połączyć z Search Console.",
-        "propertiesLoad": "Nie udało się wczytać usług. Spróbuj ponownie albo połącz konto ponownie.",
-        "reconnect": "Połącz ponownie konto Google, aby zmienić jego usługę.",
+        "propertiesLoad": "Nie udało się wczytać usług. Spróbuj ponownie albo podłącz konto ponownie.",
+        "reconnect": "Podłącz ponownie konto Google, aby zmienić jego usługę.",
         "selectionUnavailable": "Wybór usługi jest niedostępny."
       },
       "name": "Search Console",
@@ -417,7 +428,7 @@
       },
       "status": {
         "connected": "Połączono",
-        "ready": "Gotowe do połączenia"
+        "ready": "Gotowe do podłączenia"
       }
     },
     "steps": {
@@ -436,12 +447,20 @@
       "website": {
         "description": "Nazwa i domena",
         "title": "Witryna"
+      },
+      "verifyAndRun": {
+        "description": "Potwierdź domenę i uruchom darmowe sprawdzenie",
+        "title": "Potwierdź i uruchom"
+      },
+      "verifyDomain": {
+        "title": "Potwierdź domenę",
+        "description": "Opcjonalnie - odblokuj darmowe sprawdzenie"
       }
     },
     "stepper": {
       "completed": "{title}, ukończono",
-      "steps": "Kroki konfiguracji",
-      "progress": "Postęp konfiguracji",
+      "steps": "Kroki wstępnej konfiguracji",
+      "progress": "Postęp wstępnej konfiguracji",
       "stepCount": "Krok {currentStep, number} z {totalSteps, number}"
     },
     "video": {
@@ -454,11 +473,13 @@
       "depth": "Głębokość SERP",
       "depthHelp": "Sprawdza pierwsze {depth, number} wyników. Dalsze pozycje są raportowane jako nieznalezione i nie uruchamiają alertów. {visibilityDepth, plural, =0 {} one {Wybierz Top # lub głębiej, aby aktualizować widoczność.} few {Wybierz Top # lub głębiej, aby aktualizować widoczność.} many {Wybierz Top # lub głębiej, aby aktualizować widoczność.} other {Wybierz Top # lub głębiej, aby aktualizować widoczność.}}",
       "depthOption": "Top {depth, number}",
-      "description": "Stosowane do tych słów kluczowych. Każde słowo kluczowe zmienisz później.",
+      "description": "Dotyczy tych słów kluczowych. Ustawienia każdego z nich możesz zmienić później.",
       "devices": "Urządzenia",
       "frequency": "Częstotliwość",
       "moreChecks": "Więcej lokalizacji lub urządzeń to więcej sprawdzeń u dostawcy.",
-      "title": "Domyślne ustawienia monitorowania"
+      "title": "Domyślne ustawienia monitorowania",
+      "changeDefaults": "Zmień domyślne",
+      "hideDefaults": "Ukryj domyślne"
     },
     "website": {
       "checking": "Sprawdzanie witryny…",
@@ -471,14 +492,39 @@
         "updateUnavailable": "Zmiana witryny jest niedostępna. Spróbuj ponownie."
       },
       "label": "Twoja witryna",
-      "matchingHint": "www i każda subdomena Twojej domeny liczą się jako Twoje – dopasowanie jest dziś stałe, sterowanie zakresem jest w planach.",
+      "matchingHint": "Wersja www i wszystkie subdomeny Twojej domeny są uwzględniane jako Twoje – reguły dopasowania są obecnie stałe, a wybór zakresu jest w planach.",
       "placeholder": "https://example.com",
       "projectName": "Nazwa projektu: {name}",
       "projectNameFallback": "Jako nazwy projektu użyjemy adresu witryny.",
       "saving": "Zapisywanie projektu…",
       "trackingStarted": "Śledzenie domeny {domain} od {date}",
       "trackingStartedDescription": "Ta witryna ma już sprawdzenia pozycji. Aby śledzić inną witrynę, utwórz nowy projekt.",
-      "title": "Witryna"
+      "title": "Witryna",
+      "freeCheckHint": "Potwierdź własność domeny w kolejnym kroku, aby odblokować 1 darmowe sprawdzenie do 25 fraz (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Potwierdź własność domeny",
+      "optionalBadge": "Opcjonalny",
+      "description": "Potwierdź, że witryna należy do Ciebie, aby odblokować 1 darmowe sprawdzenie do 25 fraz (0 USD, strona 1). Możesz to też zrobić później w ustawieniach projektu.",
+      "verifiedBanner": "Domena potwierdzona - darmowe sprawdzenie do 25 fraz (0 USD) jest odblokowane. Przejdź dalej, aby dodać słowa kluczowe.",
+      "gscTitle": "Najszybciej: Google Search Console",
+      "gscDescription": "Weryfikacja jednym kliknięciem, jeśli konto Google ma dostęp do tej usługi, plus podpowiedzi fraz w kolejnym kroku.",
+      "dnsTitle": "Lub potwierdź rekordem DNS TXT",
+      "dnsDescription": "Dodaj jeden rekord TXT u swojego dostawcy DNS i sprawdź weryfikację bezpośrednio tutaj.",
+      "haveOwnKey": "Masz własny klucz API do SERP?",
+      "connectOwnKey": "Podłącz własny klucz",
+      "skipForNow": "Pomiń na razie",
+      "backToVerifyPrompt": "Wolisz najpierw darmowe sprawdzenie do 25 fraz (0 USD)?",
+      "backToVerify": "Potwierdź domenę",
+      "freeCheckBadge": "1 darmowe sprawdzenie · do 25 fraz · 0 USD",
+      "gscBadge": "Najszybciej",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Utwórz projekt",
+      "description": "Wpisz adres swojej witryny – resztę skonfigurujesz później w aplikacji.",
+      "submit": "Utwórz projekt",
+      "freeCheckNote": "Po utworzeniu projektu możesz potwierdzić domenę w Pierwszych krokach i odebrać darmowe sprawdzenie do 25 fraz (0 USD)."
     }
   }
 }

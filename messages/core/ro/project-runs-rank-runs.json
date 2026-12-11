@@ -1,0 +1,381 @@
+{
+  "projectRuns": {
+    "rankRuns": {
+      "allRuns": "Toate rulările",
+      "alphabeticalByKeyword": "Alfabetic după cuvântul-cheie.",
+      "alphabetical": "Alfabetic",
+      "allTargets": "Toate",
+      "api": "API",
+      "archived": "Arhivate",
+      "cancel": "Anulează",
+      "cancelling": "Se anulează",
+      "cancelRun": "Anulează rularea",
+      "copyParentRunId": "Copiază ID-ul rulării părinte",
+      "copyRunId": "Copiază ID-ul rulării {id}",
+      "cost": "Cost",
+      "duration": "Durată",
+      "emptyDescription": "Rulările apar aici când pornește o rulare - manual, dintr-o programare sau prin API.",
+      "emptyTitle": "Nicio rulare încă",
+      "firstCheck": "Prima verificare {relative}",
+      "firstCheckIn": "Prima verificare în",
+      "filterTargets": "Filtrează țintele",
+      "from": "de la",
+      "history": "Istoric",
+      "inProgress": "În curs",
+      "keepRun": "Păstrează rularea",
+      "keyword": "Cuvânt-cheie",
+      "launchedBy": "Lansată de",
+      "loadMore": "Încarcă mai multe",
+      "loadTwentyMore": "Mai încarcă 20",
+      "loadingTargets": "Nu s-au putut încărca alte ținte. Încearcă din nou.",
+      "manualRun": "Rulare manuală",
+      "manageSchedules": "Gestionează programările",
+      "newRunsWhileReading": "{count, plural, few {# rulări au pornit în timp ce citeai} one {# rulare a pornit în timp ce citeai} other {# de rulări au pornit în timp ce citeai}}",
+      "newestFirst": "Mai întâi cele mai recente",
+      "newestFirstActive": "Cât timp această rulare este activă, apar mai întâi cele mai recente.",
+      "nextCheck": "Următoarea verificare {relative}",
+      "nextSevenDays": "Următoarele 7 zile · în ordine cronologică",
+      "noScheduledRuns": "Nu este programată nicio rulare în următoarele 7 zile.",
+      "notStarted": "Neîncepute",
+      "nothingBilled": "nimic facturat",
+      "nothingSent": "Nimic nu a fost trimis.",
+      "planned": "Planificate",
+      "plannedRun": "Rulare planificată",
+      "plannedRunCount": "{count, plural, few {# rulări planificate} one {# rulare planificată} other {# de rulări planificate}}",
+      "progress": "Progres",
+      "progressAria": "Progresul rulării: {progress}",
+      "provider": "Furnizor",
+      "aTeamMember": "un membru al echipei",
+      "durationMinutes": "{count, plural, few {#m} one {#m} other {#m}}",
+      "durationSeconds": "{count, plural, few {#s} one {#s} other {#s}}",
+      "elapsedValue": "{hours, plural, =0 {{minutes, plural, =0 {{seconds, number} s} other {{minutes, number} min {seconds, number} s}}} other {# h {minutes, number} min {seconds, number} s}}",
+      "keywordsAndTargets": "{keywords, plural, few {# cuvinte-cheie} one {# cuvânt-cheie} other {# de cuvinte-cheie}} · {targets, plural, few {# ținte} one {# țintă} other {# de ținte}}",
+      "keywordsSlashTargets": "{keywords, plural, few {# cuvinte-cheie} one {# cuvânt-cheie} other {# de cuvinte-cheie}} / {targets, plural, few {# ținte} one {# țintă} other {# de ținte}}",
+      "relative": {
+        "days": "în {count, number}z",
+        "dueNow": "programată acum",
+        "hours": "în {count, number}h",
+        "minutes": "în {count, number} min",
+        "notScheduled": "Nu este programată",
+        "shortDays": "{count, number}z",
+        "shortHours": "{count, number}h",
+        "shortMinutes": "{count, number}m"
+      },
+      "selectionKinds": {
+        "all": "Toate cuvintele-cheie monitorizate",
+        "filter": "Cuvinte-cheie filtrate",
+        "legacy_schedule": "Cuvinte-cheie programate",
+        "rerun": "Selecție reluată",
+        "retry_failed": "Ținte eșuate",
+        "scheduled_due": "Ținte programate acum",
+        "selected": "Cuvinte-cheie selectate",
+        "single": "Un cuvânt-cheie"
+      },
+      "remaining": "Rămase",
+      "retry": "Reîncearcă",
+      "retryDeferred": "Reîncearcă {count, number} {count, plural, few {ținte amânate} one {țintă amânată} other {de ținte amânate}}",
+      "retryFailed": "Reîncearcă {count, number} {count, plural, few {ținte eșuate} one {țintă eșuată} other {de ținte eșuate}}",
+      "retryRun": "Reia rularea",
+      "retryNow": "Reîncearcă acum",
+      "run": "Rulare",
+      "runCount": "{count, plural, few {# rulări} one {# rulare} other {# de rulări}}",
+      "runCounters": "Contoarele rulării",
+      "runInProgress": "Rulare în curs",
+      "runNotices": "Notificări privind rularea",
+      "runOptions": "Opțiuni de rulare",
+      "runScope": "Domeniul de aplicare al rulării",
+      "runTargetFilters": "Filtrează țintele",
+      "runTargets": "Ținte în această rulare",
+      "runs": "Rulări",
+      "runsCouldNotLoad": "Rulările nu au putut fi încărcate. Încearcă din nou.",
+      "runsRefreshFailed": "Rulările finalizate nu au putut fi actualizate. Încearcă din nou.",
+      "scheduled": "Programate",
+      "scheduleActor": "Programare",
+      "scheduledRun": "Rulare programată",
+      "selection": "Selecție",
+      "show": "Afișează",
+      "showingMore": "Se afișează {count, number} - mai multe disponibile",
+      "skipOnce": "Omite o dată",
+      "skipped": "Omise",
+      "startRun": "Rulează acum",
+      "started": "Începute",
+      "status": "Stare",
+      "target": "{count, plural, few {# ținte} one {# țintă} other {# de ținte}}",
+      "targets": "{count, plural, few {# ținte} one {# țintă} other {# de ținte}}",
+      "targetsInRun": "Ținte în această rulare",
+      "unavailable": "-",
+      "unknownDate": "o dată necunoscută",
+      "updateFailed": "Rularea nu a putut fi actualizată. Încearcă din nou.",
+      "you": "Tu",
+      "actions": {
+        "editBudget": "Editează bugetul",
+        "connectionSettings": "Setări de conexiune",
+        "workerStatus": "Stare worker",
+        "reviewUsage": "Verifică utilizarea"
+      },
+      "blocked": {
+        "budgetDescription": "{withBudget, select, yes {Costul furnizorului raportat luna aceasta (UTC): {spent}. Limita bugetului lunar al proiectului: {cap}. } other {}}Verifică utilizarea pentru limitele curente și eventualele înregistrări de cost nerezolvate.",
+        "budgetReached": "Buget atins",
+        "guidance": "Ghid pentru rulările blocate",
+        "keywordArchived": "Cuvânt-cheie arhivat",
+        "keywordArchivedDescription": "Acest cuvânt-cheie a fost arhivat înainte de începerea verificării, deci a fost oprit înainte să coste ceva.",
+        "locationLanguageUnavailable": "Pereche limbă-locație în afara catalogului",
+        "marketInactive": "Piață inactivă",
+        "marketInactiveDescription": "Piața acestui cuvânt-cheie este suspendată, deci verificarea a fost oprită înainte să coste ceva.",
+        "noProvider": "Niciun furnizor funcțional",
+        "noProviderDescription": "Verifică sursa de date selectată în secțiunea „Furnizori” pentru a porni această rulare.",
+        "providerUnavailable": "Furnizor indisponibil",
+        "providerUnavailableDescription": "Furnizorul nu este accesibil momentan. Rularea pornește automat după reconectare.",
+        "targetPaused": "Țintă suspendată - se reia când o reactivezi",
+        "waiting": "Așteaptă pornirea",
+        "waitingDescription": "Verifică ce împiedică pornirea acestei rulări.",
+        "workerCloudDescription": "Workerul din fundal nu este accesibil momentan. Rularea pornește automat după reconectare.",
+        "workerSelfHostDescription": "Workerul din fundal nu rulează. Repornește-l și rularea pornește automat.",
+        "workerWaiting": "Se așteaptă workerul din fundal",
+        "reviewUsage": "Verifică bugetul și utilizarea",
+        "reviewUsageDescription": "Această rulare este blocată. Verifică utilizarea și eventualele înregistrări de cost nerezolvate înainte de a încerca din nou. Resetarea lunară s-ar putea să nu rezolve problema.",
+        "usageUnconfirmed": "Utilizarea necesită confirmare",
+        "usageUnconfirmedDescription": "Utilizarea anterioară nu a fost confirmată. Verifică utilizarea înainte de a încerca din nou.",
+        "planRequired": "Blocată: plan necesar",
+        "verifyProvider": "Blocată: verifică furnizorul",
+        "reason": "Blocată: {reason}"
+      },
+      "cancelDialog": {
+        "body": "Anularea modifică doar această rulare. Nu schimbă programarea și nu elimină rezultatele finalizate.",
+        "completedKept": "Țintele finalizate și rezultatele lor sunt păstrate.",
+        "outcome": "Rezultatul anulării",
+        "providerFinishes": "Țintele aflate deja la furnizor se finalizează și sunt facturate.",
+        "stateLine": "{count, plural, few {# ținte s-ar putea să fie încă la furnizor.} one {# țintă s-ar putea să fie încă la furnizor.} other {# de ținte s-ar putea să fie încă la furnizor.}}",
+        "title": "Anulezi această rulare?",
+        "unsentStop": "Țintele care nu au fost trimise se opresc imediat."
+      },
+      "counters": {
+        "cancelledNote": "oprită înainte de trimitere",
+        "completedNote": "verificări finalizate",
+        "deferredNote": "reîncercare la următoarea rulare",
+        "failedNote": "nicio poziție salvată",
+        "notTerminal": "în așteptare sau în curs",
+        "skippedBeforeStart": "{count, plural, few {# omise înainte de start} one {# omisă înainte de start} other {# omise înainte de start}}",
+        "showReviewTargets": "{count, plural, one {Afișează # țintă care necesită revizuire} few {Afișează # ținte care necesită revizuire} other {Afișează # de ținte care necesită revizuire}}",
+        "unconfirmedTargets": "{count, plural, one {# țintă neconfirmată} few {# ținte neconfirmate} other {# de ținte neconfirmate}}",
+        "checkedRanked": "Verificate: {checked, number}, clasate: {ranked, number}"
+      },
+      "deferral": {
+        "budget_exhausted": {
+          "detail": "Bugetul a fost atins înainte de estimarea costului acestei verificări.",
+          "label": "Buget atins"
+        },
+        "budget_missing": {
+          "detail": "Nu este configurat un buget lunar pentru acest proiect.",
+          "label": "Buget lipsă"
+        },
+        "credentials_unavailable": {
+          "detail": "Datele de autentificare ale furnizorului pentru această verificare nu sunt disponibile.",
+          "label": "Date de autentificare indisponibile"
+        },
+        "credits_exhausted": {
+          "detail": "Soldul de plată a fost epuizat înainte ca această verificare să ruleze.",
+          "label": "Credite epuizate"
+        },
+        "dispatcher_disabled": {
+          "detail": "Dispecerul de verificare a pozițiilor este oprit pe această instalare.",
+          "label": "Dispecer oprit"
+        },
+        "keyword_archived": {
+          "detail": "Cuvântul-cheie a fost arhivat înainte ca această verificare să poată porni.",
+          "label": "Cuvânt-cheie arhivat"
+        },
+        "market_inactive": {
+          "detail": "Piața pentru acest cuvânt-cheie nu mai este activă.",
+          "label": "Piață inactivă"
+        },
+        "migration_hold": {
+          "detail": "Verificările sunt suspendate cât timp acest proiect este în pauză de migrare.",
+          "label": "Pauză de migrare"
+        },
+        "no_provider": {
+          "detail": "Niciun furnizor nu a fost disponibil pentru această verificare.",
+          "label": "Niciun furnizor"
+        },
+        "openIntegrations": "Deschide „Furnizori”",
+        "primary_provider_not_dataforseo": {
+          "detail": "Verificările programate în coadă rulează doar când DataForSEO este furnizorul principal.",
+          "label": "Verificările din coadă necesită DataForSEO"
+        },
+        "project_ineligible": {
+          "detail": "Acest proiect nu este eligibil pentru verificări programate de poziții.",
+          "label": "Proiectul nu poate rula verificări"
+        },
+        "provider_account_blocked": {
+          "detail": "Această verificare nu a fost trimisă deoarece contul furnizorului necesită atenție.",
+          "label": "Contul furnizorului necesită atenție"
+        },
+        "project_read_only": {
+          "detail": "Acest proiect este doar pentru citire, deci verificarea a fost amânată.",
+          "label": "Proiectul este doar pentru citire"
+        },
+        "queued_dataforseo_disabled": {
+          "detail": "Verificările DataForSEO programate sunt oprite pe această instalare.",
+          "label": "Verificări programate oprite"
+        },
+        "queued_submission_disabled": {
+          "detail": "Trimiterea în coadă a verificărilor de poziții este oprită pentru modul curent al planificatorului.",
+          "label": "Trimitere oprită"
+        },
+        "quote_unavailable": {
+          "detail": "Prețul furnizorului nu a fost disponibil. Această țintă este reîncercată la următoarea rulare.",
+          "label": "Preț indisponibil"
+        },
+        "rate_limited": {
+          "detail": "Limita de cereri a furnizorului a amânat această verificare până la următoarea rulare.",
+          "label": "Limită de cereri atinsă"
+        },
+        "reviewBudget": "Verifică bugetul",
+        "schedule_ineligible": {
+          "detail": "Programarea acestui cuvânt-cheie nu mai permite o verificare automată.",
+          "label": "Programarea nu este automată"
+        },
+        "unknown": {
+          "detail": "Această verificare a fost amânată și va fi reîncercată la următoarea rulare.",
+          "label": "Amânată"
+        },
+        "usage_unconfirmed": {
+          "detail": "Utilizarea furnizorului nu este confirmată pe deplin, deci această verificare a fost amânată.",
+          "label": "Utilizare neconfirmată"
+        }
+      },
+      "facts": {
+        "actual": "real",
+        "blockedSince": "Blocată din",
+        "chosenAtLaunch": "ales la lansare",
+        "cost": "Cost",
+        "deferredBeforeProvider": "amânată înainte de alegerea unui furnizor",
+        "elapsed": "Timp scurs",
+        "estimated": "Cost estimat",
+        "estimate": "estimare",
+        "estimateWithCost": "estimare {cost}",
+        "finished": "Finalizată: {time}",
+        "firstCheck": "Prima verificare în",
+        "noRateYet": "niciun tarif încă",
+        "notChosen": "neales",
+        "notChosenYet": "încă neales",
+        "notFinished": "Nefinalizată",
+        "nothingBilled": "nimic facturat",
+        "scheduledOccurrence": "execuție programată",
+        "selection": "Selecție",
+        "setWhenPlanned": "setat la planificare",
+        "spreadAcrossDay": "distribuite pe parcursul zilei",
+        "spreadAcrossInterval": "distribuite pe parcursul intervalului",
+        "spent": "Cheltuit până acum",
+        "started": "Începută: {time}",
+        "startsAtScheduledTime": "pornește la ora programată",
+        "startsIn": "Pornește în",
+        "startsWithinMinutes": "pornește la cel mult {count, number} min de ora programată",
+        "waitingToStart": "Așteaptă pornirea",
+        "waitingForWorker": "Se așteaptă workerul",
+        "executedBy": "Furnizor de execuție"
+      },
+      "filters": {
+        "all": "Toate",
+        "targets": "{count, plural, few {# ținte} one {# țintă} other {# de ținte}}"
+      },
+      "notices": {
+        "budgetReached": "Țintele sunt suspendate deoarece bugetul a fost atins.",
+        "checksRunning": "Țintele de verificare a pozițiilor rulează.",
+        "dismiss": "Ascunde",
+        "dismissAria": "Ascunde această notificare",
+        "editBudget": "Editează bugetul",
+        "failedTargets": "{count, plural, few {# ținte au eșuat în ultimele 24 de ore.} one {# țintă a eșuat în ultimele 24 de ore.} other {# de ținte au eșuat în ultimele 24 de ore.}}",
+        "keywordDetail": "Datele de poziții vor apărea după ce se finalizează țintele în curs.",
+        "resume": "Editează bugetul pentru a relua țintele.",
+        "retry": "Reîncearcă",
+        "retryAria": "Reîncearcă țintele eșuate",
+        "viewRuns": "Vezi rulările"
+      },
+      "plannedSection": {
+        "budgetReached": "Țintele sunt suspendate deoarece bugetul a fost atins.",
+        "editBudget": "Editează bugetul",
+        "runNow": "Rulează acum",
+        "running": "În curs",
+        "scheduled": "Programate"
+      },
+      "summary": {
+        "matched": "Ținte selectate pentru care a început procesarea: {started, number} din {total, number}",
+        "processed": "Ținte procesate: {processed, number} din {total, number}",
+        "selected": "{count, plural, few {# ținte selectate} one {# țintă selectată} other {# de ținte selectate}}",
+        "skippedBy": "Omisă de {name} pe {date}",
+        "skippedExplanation": "Țintele omise nu ajung niciodată la un furnizor și nu costă nimic.",
+        "resultNotConfirmed": "Rezultat neconfirmat",
+        "viewCheckLog": "Vezi jurnalul verificării",
+        "unconfirmedPosition": "Pentru verificările afectate nu a fost salvată nicio poziție confirmată. Ar fi nevoie de o verificare separată pentru a căuta o poziție nouă.",
+        "unconfirmedResults": "{count, plural, one {Nu am putut confirma rezultatul furnizorului pentru o verificare. Verificarea nu a fost reîncercată, pentru a evita utilizarea duplicată.} few {Nu am putut confirma rezultatele furnizorului pentru mai multe verificări. Acele verificări nu au fost reîncercate, pentru a evita utilizarea duplicată.} other {Nu am putut confirma rezultatele furnizorului pentru mai multe verificări. Acele verificări nu au fost reîncercate, pentru a evita utilizarea duplicată.}}"
+      },
+      "table": {
+        "actual": "real",
+        "archived": "Arhivat",
+        "cost": "Cost",
+        "device": "Dispozitiv",
+        "keyword": "Cuvânt-cheie",
+        "market": "Piață",
+        "next": "Următoarea",
+        "perRun": "pe rulare",
+        "position": "Poziție",
+        "progress": "Progres",
+        "progressValue": "Ținte: {processed, number} / {total, number}",
+        "run": "Rulare",
+        "scheduledBy": "Omisă de {name} · netrimisă",
+        "selection": "Selecție",
+        "started": "Începută",
+        "status": "Stare"
+      },
+      "targetPresentation": {
+        "note": "Notă",
+        "providerAuth": "Datele de autentificare ale furnizorului trebuie reconectate.",
+        "providerBilling": "Contul furnizorului necesită fonduri înainte ca această verificare să poată rula.",
+        "providerRateLimited": "Furnizorul a atins temporar limita de cereri.",
+        "providerRestricted": "Furnizorul a restricționat acest cont.",
+        "providerTransient": "Furnizorul este temporar indisponibil.",
+        "providerUnknown": "Furnizorul nu a putut finaliza această verificare.",
+        "skippedBeforeStart": "Omisă înainte de start",
+        "sendUnconfirmed": "Fără reîncercare, pentru a evita utilizarea dublă.",
+        "stoppedAfterStart": "Oprită după pornire",
+        "providerCapacityUnavailable": "Verificările sunt temporar indisponibile pentru acest furnizor. Nu ți s-a facturat nimic. Încearcă din nou mai târziu sau conectează-ți propriile chei de furnizor.",
+        "costNotRecorded": "Cost neînregistrat",
+        "scheduleChanged": "Programarea s-a schimbat. Anulată înainte de pornire.",
+        "organicDepthNotCovered": "Rezultatele organice returnate nu au acoperit adâncimea solicitată, astfel încât nu s-a putut stabili nici poziția, nici absența din rezultate.",
+        "waiting": "În așteptare",
+        "notInTop": "Nu este în top {depth, number}",
+        "fallback": "{failed} a eșuat ({detail}), finalizată cu {completed}",
+        "coverageUnknown": "Acoperire necunoscută"
+      },
+      "operations": "Operațiuni",
+      "usageNotRecorded": "Neînregistrată",
+      "estimatedOperations": "estimare {count}",
+      "needsReview": "Necesită revizuire",
+      "retryReview": {
+        "title": "Examinează verificările amânate",
+        "cancel": "Anulează",
+        "confirm": "Reîncearcă aceste verificări",
+        "warning": "Fiecare reîncercare este o nouă încercare plătită și depinde de starea curentă a contului furnizorului. O conexiune blocată poate duce din nou la amânare.",
+        "targets": "{count, plural, few {# verificări de reîncercat} one {# verificare de reîncercat} other {# de verificări de reîncercat}}",
+        "loadFailed": "Verificările nu au putut fi încărcate. Închide această fereastră și încearcă din nou.",
+        "desktop": "Desktop",
+        "mobile": "Mobil"
+      },
+      "verifyConnection": "Verifică-ți conexiunea la {provider}",
+      "connectionVerified": "Conexiune verificată. Aceste verificări rămân amânate. Următoarea rulare programată poate folosi această conexiune.",
+      "sealedAccountPaused": "Furnizorul aprobat este suspendat. Pornește o rulare nouă pentru a vedea o estimare actualizată a costurilor înainte de a plăti pentru o nouă încercare.",
+      "startNewRun": "Pornește o rulare nouă",
+      "accountBlock": {
+        "provider_billing": "{provider}: netrimisă deoarece facturarea sau capacitatea necesită atenție.",
+        "provider_auth": "{provider}: netrimisă deoarece datele de autentificare au fost respinse.",
+        "provider_account_restricted": "{provider}: netrimisă deoarece accesul a fost restricționat.",
+        "not_verified": "{provider}: netrimisă deoarece contul nu a fost verificat.",
+        "accounting_review": "{provider}: netrimisă în așteptarea revizuirii contabile."
+      },
+      "retryLinks": "Rulări asociate",
+      "retryOf": "Reîncercare a rulării {id}",
+      "retriedIn": "Reîncercată în rularea {id}"
+    }
+  }
+}

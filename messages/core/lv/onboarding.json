@@ -1,0 +1,530 @@
+{
+  "onboarding": {
+    "errors": {
+      "google": {
+        "actorMismatch": "Jūs pabeidzāt Google pierakstīšanos, kamēr bijāt pierakstījušies citā bisibility kontā. Pierakstieties atpakaļ kontā, ar kuru uzsākāt savienošanu, un mēģiniet vēlreiz.",
+        "credentialsDecrypt": "Google pierakstīšanās izdevās, taču nevarējām pabeigt saglabāto savienojumu. Noņemiet lietotnes piekļuvi savā Google kontā un pieslēdzieties vēlreiz.",
+        "denied": "Google ziņoja, ka savienojums tika noraidīts.",
+        "generic": "Google savienojums netika pabeigts. Mēģiniet vēlreiz ar kontu, kuram pieder īpašums.",
+        "noRefreshToken": "Google neatgrieza piekļuves atjaunošanas marķieri. Atsauciet lietotnes piekļuvi un izveidojiet savienojumu vēlreiz.",
+        "stateExpired": "Pierakstīšanās procesa derīguma termiņš ir beidzies vai tas tika restartēts. Mēģiniet vēlreiz tikai vienā cilnē.",
+        "storeFailed": "Google pierakstīšanās izdevās, taču mūsu serveris nevarēja pabeigt savienojumu. Tā ir mūsu vaina - mēģiniet vēlreiz un sazinieties ar mums, ja tas atkārtojas."
+      },
+      "searchConsoleSync": "Search Console sinhronizācija netika pabeigta. Novēroto datu parādīšanās var aizņemt brīdi. Varat mēģināt vēlreiz sadaļā „Pakalpojumu sniedzēji“."
+    },
+    "firstCheck": {
+      "back": "Atpakaļ",
+      "connect": "Savienot",
+      "completion": {
+        "manual": "{keywords, plural, one {Jūsu # atslēgvārds ir gatavs} zero {Ir gatavs # Jūsu atslēgvārdu} other {Jūsu # atslēgvārdi ir gatavi}}. Nekas netiek palaists un nekas netiek iztērēts, kamēr Jūs to neizlemjat: palaidiet {objectPronoun} jebkurā laikā sadaļā <tracker>Rank Tracker</tracker> vai pārslēdzieties uz grafiku sadaļā <schedules>Grafiki</schedules>, lai izsekošana notiktu automātiski.",
+        "paused": "{keywords, plural, one {Jūsu # atslēgvārds ir apturēts} zero {Ir apturēts # Jūsu atslēgvārdu} other {Jūsu # atslēgvārdi ir apturēti}}. Plānotās pārbaudes nedarbosies, līdz atsāksiet izsekošanu sadaļā <schedules>Grafiki</schedules>. Joprojām varat palaist {objectPronoun} sadaļā <tracker>Rank Tracker</tracker>.",
+        "scheduled": "{keywords, plural, one {Jūsu # atslēgvārds tiek automātiski palaists} zero {Tiek automātiski palaists # Jūsu atslēgvārdu} other {Jūsu # atslēgvārdi tiek automātiski palaisti}} pēc Jūsu {frequency} grafika{nextRun, select, none {} other { - nākamā izpilde {nextRun}}}. Vai arī palaidiet {objectPronoun} jebkurā laikā sadaļā <tracker>Rank Tracker</tracker>.",
+        "it": "to",
+        "them": "tos"
+      },
+      "dataSource": "Datu avots",
+      "device": {
+        "desktop": "Dators",
+        "mobile": "Mobilā ierīce"
+      },
+      "description": {
+        "completed": "Jūsu pirmie rezultāti ir gatavi.",
+        "manual": "Viss ir gatavs. Palaidiet pirmo pārbaudi, kad vēlaties - nekas netiek palaists, līdz to sākat.",
+        "noKeywords": "Vēl nav pievienotu atslēgvārdu. Atgriezieties, lai pievienotu atslēgvārdus, vai atveriet lietotni un pievienojiet tos vēlāk.",
+        "noProvider": "Jūsu atslēgvārdi ir gatavi. Izvēlieties datu avotu, kad būsiet gatavi veikt pārbaudes.",
+        "paused": "Viss ir gatavs. Pārbaudes ir apturētas, līdz atsākat grafiku.",
+        "scheduled": "Jūsu grafiks ir iestatīts uz {frequency}. Varat arī tūlīt palaist parauga pārbaudi."
+      },
+      "errors": {
+        "complete": "Onboarding procesu neizdevās pabeigt. Mēģiniet vēlreiz.",
+        "keyword": "Parauga atslēgvārdu nevarēja ielādēt. Mēģiniet vēlreiz.",
+        "preview": "Parauga pārbaudi nevarēja sākt. Mēģiniet vēlreiz.",
+        "previewUnavailable": "Pirmās pārbaudes priekšskatījums šajā versijā nav pieejams.",
+        "retryKeyword": "Ielādēt atslēgvārdu vēlreiz",
+        "sampleProject": "Parauga projekti neveic īstas pārbaudes.",
+        "selectKeyword": "Izvēlieties vienu atslēgvārdu parauga pārbaudēm.",
+        "statusUnavailable": "Neizdevās atsvaidzināt pārbaudes statusu. Tiks mēģināts vēlreiz automātiski. Varat atvērt lietotni, kamēr tas notiek.",
+        "timezone": "Laika joslu nevarēja saglabāt. Mēģiniet vēlreiz.",
+        "unavailableKeyword": "Šis atslēgvārds vairs nav pieejams. Atgriezieties, lai izvēlētos atslēgvārdu.",
+        "waitingForProvider": "Izvēlieties datu avotu, pirms palaižat pārbaudes."
+      },
+      "footer": {
+        "hint": "Pēc izvēles: tūlīt pārbaudiet 1 atslēgvārdu. Jūsu grafiks paliks nemainīgs.",
+        "openApp": "Atvērt lietotni",
+        "queued": "Rindā",
+        "run": "Palaist pārbaudi",
+        "running": "{count, plural, one {Notiek # parauga pārbaude} zero {Notiek # parauga pārbaužu} other {Notiek # parauga pārbaudes}}",
+        "viewDashboard": "Skatīt pārskata paneli",
+        "skipToApp": "Skip for now - open app"
+      },
+      "frequency": {
+        "customCron": "Pielāgots cron",
+        "daily": "Katru dienu",
+        "manual": "Manuāli",
+        "monthly": "Katru mēnesi",
+        "paused": "Apturēts",
+        "weekly": "Katru nedēļu"
+      },
+      "matrix": "1 atslēgvārds · {markets, plural, one {# tirgus} zero {# tirgu} other {# tirgi}} · {devices} · {checks, plural, one {# pārbaude} zero {# pārbaužu} other {# pārbaudes}}",
+      "notConnected": "Nav savienots",
+      "queue": {
+        "completed": "Parauga {checks, plural, one {pārbaude ir pabeigta} zero {pārbaudes ir pabeigtas} other {pārbaudes ir pabeigtas}}. Pievienojiet atslēgvārdus grafikam, lai pārbaudes notiktu automātiski.",
+        "completedWithFailures": "Parauga {checks, plural, one {pārbaude ir pabeigta ar problēmu} zero {pārbaudes ir pabeigtas ar problēmu} other {pārbaudes ir pabeigtas ar problēmu}}. Zemāk varat atkārtot {checks, plural, one {neveiksmīgo pārbaudi} zero {neveiksmīgās pārbaudes} other {neveiksmīgās pārbaudes}}.",
+        "initial": "{checks, plural, one {# pārbaude tagad tiek palaista vienu reizi, lai Jūs redzētu, kā tā darbojas.} zero {# pārbaužu tagad tiek palaistas vienu reizi, lai Jūs redzētu, kā tās darbojas.} other {# pārbaudes tagad tiek palaistas vienu reizi, lai Jūs redzētu, kā tās darbojas.}} Nekas cits netiek palaists automātiski.",
+        "manual": "Pārbaudes notiek tikai tad, kad Jūs tās palaižat.",
+        "queued": "Parauga pārbaudes ir rindā. Varat atvērt pārskata paneli, kamēr worker tās palaiž.",
+        "running": "Parauga pārbaudes notiek. Varat atvērt pārskata paneli, kamēr tās tiek pabeigtas.",
+        "sample": "Parauga projekti saglabā savu sintētisko pozīciju vēsturi."
+      },
+      "results": {
+        "checking": "Pārbauda...",
+        "completed": "Pabeigtas: {completed, number} no {total, number} {total, plural, one {pārbaudes} zero {pārbaudēm} other {pārbaudēm}} · reģistrētās izmaksas {cost, number, ::.0000} USD",
+        "completedUnavailable": "Pabeigtas: {completed, number} no {total, number} {total, plural, one {pārbaudes} zero {pārbaudēm} other {pārbaudēm}} · Reģistrētās izmaksas nav pieejamas",
+        "completedWithOutcomes": "Pabeigtas: {completed, number} no {total, number} {total, plural, one {pārbaudes} zero {pārbaudēm} other {pārbaudēm}}. Pārskatiet atlikušo rezultātu statusus.",
+        "device": "Ierīce: {device}",
+        "failed": "{failed, plural, =1 {Parauga pārbaude neizdevās. Atkārtojiet to zemāk.} zero {# no {total, number} pārbaudēm neizdevās. Veiksmīgie rezultāti tiek saglabāti.} one {# no {total, number} pārbaudēm neizdevās. Veiksmīgie rezultāti tiek saglabāti.} other {# no {total, number} pārbaudēm neizdevās. Veiksmīgie rezultāti tiek saglabāti.}}",
+        "failure": {
+          "budgetExhausted": "Sasniegts mēneša pozīciju pārbaužu budžets.",
+          "blocked": "Šī pārbaude ir bloķēta.",
+          "cancelled": "Šī pārbaude tika atcelta.",
+          "client": "Parauga pārbaudi nevarēja sākt. Mēģiniet vēlreiz.",
+          "deferred": "Šī pārbaude tika atlikta.",
+          "failed": "Nevarējām palaist šo pārbaudi. Pēc brīža mēģiniet vēlreiz.",
+          "noProvider": "Izvēlieties datu avotu, pirms palaižat pārbaudes.",
+          "projectReadOnly": "Šis projekts pašlaik ir tikai lasīšanas režīmā.",
+          "rateLimited": "Sasniegts pakalpojumu sniedzēja pieprasījumu ierobežojums. Pēc brīža mēģiniet vēlreiz.",
+          "sampleProject": "Parauga projekti neveic īstas pārbaudes.",
+          "sendUnconfirmed": "Nevarējām apstiprināt, ka šī pārbaude tika nosūtīta, tāpēc tā netika atkārtota. Palaidiet to vēlreiz, ja nepieciešams.",
+          "skipped": "Šī pārbaude tika izlaista.",
+          "unexpected": "Pārbaude neizdevās mūsu pusē. Pēc brīža mēģiniet vēlreiz.",
+          "measurementPolicy": "Konfigurējiet mērījumu politiku, pirms palaižat jaunas pārbaudes."
+        },
+        "live": "Tiešo pārbaužu rezultāti parasti ir gatavi minūtes laikā.",
+        "notChecked": "Vēl nav pārbaudīts",
+        "notRanked": "Nav top {depth, number}",
+        "queued": "Rindā",
+        "queuedNote": "Rindā esošās pārbaudes sākas, kad fona process pārņem izpildi.",
+        "retry": "Atkārtot neveiksmīgās",
+        "retryNote": "Kad esat gatavs, palaidiet parauga pārbaudi atlikušajiem mērķiem.",
+        "coverageUnknown": "Pārklājums nav zināms"
+      },
+      "review": {
+        "dataSourceWaiting": "Pārbaudes sāksies, tiklīdz būs savienots pakalpojumu sniedzējs.",
+        "bothDevices": "abas ierīces",
+        "devices": "{count, plural, one {# ierīce} zero {# ierīču} other {# ierīces}}",
+        "manual": "Manuāli - pārbaudes notiek, kad Jūs tās palaižat",
+        "paused": "Apturēts - nav plānotu pārbaužu",
+        "projectTimezone": "Projekta laika josla",
+        "schedule": "Grafiks",
+        "searchTimezone": "Pilsēta vai reģions",
+        "tracking": "Izsekošana",
+        "trackingSummary": "{keywords, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}} · {engine} · {markets} · {devices}"
+      },
+      "title": "Pirmā pārbaude",
+      "freeOffer": {
+        "connectOwnKey": "Connect a provider",
+        "haveOwnKey": "Have your own API key?"
+      }
+    },
+    "layout": {
+      "copyright": "© 2026 bisibility",
+      "notYou": "Ne Jūs?"
+    },
+    "matchingScope": {
+      "includeSubdomains": {
+        "description": "Ieskaita arī docs.{rootDomain}, app.{rootDomain}, blog.{rootDomain} un jebkuru citu apakšdomēnu.",
+        "title": "Visi apakšdomēni"
+      },
+      "rootAndWww": {
+        "description": "Uzskaita {domains} gan HTTP, gan HTTPS ietvaros. Pārējie apakšdomēni paliek atsevišķi.",
+        "title": "Primārais domēns + www"
+      },
+      "urlPrefix": {
+        "description": "Uzskaita tikai lapas ar konkrētu URL ceļu, piemēram, {example}.",
+        "title": "Tikai URL prefikss"
+      }
+    },
+    "keywordSummary": {
+      "estimate": "Novērtēt pakalpojumu sniedzēja izmaksas",
+      "monthlyLine": "{schedule, select, manual {Manuālas pārbaudes ar top {depth, number}} paused {Pārbaudes apturētas ar top {depth, number}} custom {neietver pielāgotu cron grafiku ar top {depth, number}} other {≈ {pages, plural, one {# rezultātu lapa mēnesī} zero {# rezultātu lapu mēnesī} other {# rezultātu lapas mēnesī}} ar top {depth, number}}}",
+      "perRun": "Līdz {pages, plural, one {# rezultātu lapai} zero {# rezultātu lapām} other {# rezultātu lapām}} vienā izpildē · {markets, plural, one {# tirgus} zero {# tirgu} other {# tirgi}}"
+    },
+    "keywords": {
+      "approachingLimit": "tuvojas 500 atslēgvārdu importa ierobežojumam",
+      "description": "Ielīmējiet atslēgvārdus vai importējiet ieteikumus no pieslēgtajiem datu avotiem.",
+      "empty": "Pievienojiet vismaz vienu atslēgvārdu.",
+      "import": {
+        "added": "{count, plural, one {# pievienots vaicājums} zero {# pievienotu vaicājumu} other {# pievienoti vaicājumi}}",
+        "choose": "Izvēlēties vaicājumus",
+        "drawer": {
+          "add": "Pievienot {count, plural, one {# atslēgvārdu} zero {# atslēgvārdu} other {# atslēgvārdus}}",
+          "cancel": "Atcelt",
+          "clear": "Notīrīt",
+          "clicks": "Klikšķi",
+          "description": "Attīrīti Search Console vaicājumi. Izvēlieties tos, ko izsekot.",
+          "filterAria": "Filtrēt ieteikumus",
+          "filterPlaceholder": "Filtrēt vaicājumus",
+          "hidden": "{count, plural, one {# zemas kvalitātes vaicājums paslēpts.} zero {# zemas kvalitātes vaicājumu paslēpts.} other {# zemas kvalitātes vaicājumi paslēpti.}}",
+          "hide": "Slēpt",
+          "impressions": "Rād.",
+          "inDraft": "Melnrakstā",
+          "metric": "{value, number}",
+          "metricUnavailable": "-",
+          "monthlyChecks": "+{count, plural, zero {# atslēgvārdu} one {# atslēgvārds} other {# atslēgvārdi}} = +{checks, plural, zero {# pārbaužu} one {# pārbaude} other {# pārbaudes}}/mēn.",
+          "monthlyChecksCostBelowCent": "+{count, plural, zero {# atslēgvārdu} one {# atslēgvārds} other {# atslēgvārdi}} = +{checks, plural, zero {# pārbaužu} one {# pārbaude} other {# pārbaudes}}/mēn. ~ < {minimum, number, ::currency/USD}/mēn.",
+          "monthlyChecksCost": "+{count, plural, zero {# atslēgvārdu} one {# atslēgvārds} other {# atslēgvārdi}} = +{checks, plural, zero {# pārbaužu} one {# pārbaude} other {# pārbaudes}}/mēn. ~ {cost, number, ::currency/USD}/mēn.",
+          "query": "Vaicājums",
+          "selected": "{count, plural, one {# atlasīts} zero {# atlasītu} other {# atlasīti}}",
+          "selectionCount": "+{count, plural, one {# atslēgvārds} zero {# atslēgvārdu} other {# atslēgvārdi}}",
+          "selectAll": "Atlasīt visus",
+          "show": "Tik un tā rādīt",
+          "title": "Importēt no Search Console",
+          "top": "Top {count, number} pēc klikšķiem",
+          "tracked": "Izsekots",
+          "use": "Izmantot {count, plural, one {# atslēgvārdu} zero {# atslēgvārdu} other {# atslēgvārdus}}"
+        },
+        "empty": "Vēl nav neviena novērota vaicājuma - jaunām Search Console vietnēm var paiet dažas dienas.",
+        "expiredAuthorization": "Google autorizācija ir beigusies.",
+        "import": "Importēt populārākos vaicājumus no Search Console",
+        "importing": "Notiek populārāko vaicājumu importēšana...",
+        "loadError": "Vaicājumus neizdevās ielādēt. Mēģiniet vēlreiz.",
+        "noSource": "Nav pievienots analītikas avots.",
+        "rateLimited": "Search Console ir pārslogots. Pēc brīža mēģiniet vēlreiz.",
+        "reconnect": "Atjaunot savienojumu ar Google kontu"
+      },
+      "limit": "Vienā importā pievienojiet ne vairāk kā {maximum, plural, zero {# atslēgvārdu} one {# atslēgvārdu} other {# atslēgvārdus}}.",
+      "marketRequired": "Lai turpinātu, pievienojiet vismaz vienu tirgu.",
+      "ranked": {
+        "added": "{count, plural, one {# atslēgvārds pievienots} zero {# atslēgvārdu pievienots} other {# atslēgvārdi pievienoti}}",
+        "add": "Pievienot {count, plural, one {# atslēgvārdu} zero {# atslēgvārdu} other {# atslēgvārdus}}",
+        "alreadyTracked": "Jau izsekots",
+        "aboutPage": "(aptuveni {cost, number, ::currency/USD} par lapu)",
+        "budgetExhausted": "Sasniegts mēneša pozīciju pārbaužu budžets.",
+        "cancel": "Atcelt",
+        "choose": "Izvēlēties atslēgvārdus",
+        "clear": "Notīrīt",
+        "connection": "Savienojums",
+        "connectionLabel": "DataForSEO savienojums",
+        "description": "Izmanto Jūsu DataForSEO kontu. Kešatmiņā saglabātos rezultātus var atkārtoti atvērt bez maksas, līdz to derīguma termiņš beidzas.",
+        "drawerDescription": "Atslēgvārdi, pēc kuriem Jūsu vietne jau ieņem pozīcijas, sakārtoti pēc aplēstās datplūsmas.",
+        "drawerTitle": "Importēt no DataForSEO",
+        "estimatedTraffic": "Apt. datplūsma",
+        "import": "Importēt no DataForSEO",
+        "importFor": "Importēt atslēgvārdus, pēc kuriem {domain} jau ieņem pozīcijas",
+        "inDraft": "Melnrakstā",
+        "keyword": "Atslēgvārds",
+        "load": "Ielādēt nākamos 100",
+        "lookupFailed": "Atslēgvārdu ar pozīcijām meklēšana neizdevās. Mēģiniet vēlreiz.",
+        "needsReauth": "DataForSEO autorizācija ir beigusies.",
+        "noDomain": "Pirms atslēgvārdu ar pozīcijām meklēšanas pievienojiet derīgu projekta domēnu.",
+        "noSource": "Nav pieejams piemērots DataForSEO savienojums.",
+        "position": "Pozīcija",
+        "rateLimited": "Sasniegts pakalpojumu sniedzēja pieprasījumu ierobežojums. Pēc brīža mēģiniet vēlreiz.",
+        "raiseBudget": "Paaugstināt budžetu",
+        "reconnect": "Atjaunot DataForSEO savienojumu",
+        "remaining": "{selected, number} no {available, number} atlasīti",
+        "select": "Atlasīt {keyword}",
+        "selectAll": "Atlasīt visus",
+        "selectKeyword": "Atlasīt atslēgvārdu",
+        "spent": "Iztērēts šajā sesijā: {cost, number, ::currency/USD}{cached, select, yes {. Lapa {page, number} ir kešatmiņā.} other {}}",
+        "table": "Atslēgvārdu ar pozīcijām ieteikumi",
+        "top": "Top 3 pēc datplūsmas",
+        "tracked": "Jau izsekots",
+        "unsupportedLocation": "DataForSEO neatbalsta atslēgvārdu ar pozīcijām meklēšanu šai atrašanās vietai.",
+        "use": "Izmantot {count, plural, one {# atslēgvārdu} zero {# atslēgvārdu} other {# atslēgvārdus}}",
+        "variants": "+{count, plural, zero {# variantu} one {# variants} other {# varianti}}",
+        "volume": "Apjoms"
+      },
+      "placeholder": "Viens atslēgvārds katrā rindā",
+      "saveError": "Atslēgvārdus neizdevās saglabāt. Mēģiniet vēlreiz.",
+      "summary": "{keywords, plural, one {# unikāls atslēgvārds} zero {# unikālu atslēgvārdu} other {# unikāli atslēgvārdi}}{duplicates, plural, =0 {} one { · ignorēta # dublēta rinda} zero { · ignorēts # dublētu rindu} other { · ignorētas # dublētas rindas}}",
+      "tooLong": "{count, plural, zero {# rindu pārsniedz} one {# rinda pārsniedz} other {# rindas pārsniedz}} atslēgvārdam noteikto {maximum, plural, zero {# rakstzīmju} one {# rakstzīmes} other {# rakstzīmju}} robežu.",
+      "skip": "Izlaist atslēgvārdu pievienošanu un atvērt pirmo pārbaudi",
+      "skipLabel": "Pagaidām izlaist",
+      "title": "Atslēgvārdi",
+      "freeCheck": {
+        "empty": "Up to {limit, number} keyword rows (keywords × markets × devices) are included in your free first check.",
+        "overflow": "First {limit, number} of {count, number} rows will run in your free check. The remaining {overflow, plural, one {# row stays} other {# rows stay}} saved for a paid plan.",
+        "withinLimit": "{count, number} of {limit, number} free check rows selected - all of them will run at $0 cost."
+      }
+    },
+    "logout": "Izrakstīties",
+    "navigation": {
+      "back": "Atpakaļ",
+      "continue": "Turpināt",
+      "savingKeywords": "Notiek atslēgvārdu saglabāšana...",
+      "viewDashboard": "Skatīt pārskata paneli"
+    },
+    "metadata": {
+      "description": "Iestatiet bisibility projektu.",
+      "title": "Onboarding"
+    },
+    "markets": {
+      "add": "Pievienot tirgu",
+      "another": "Cits tirgus",
+      "drawer": {
+        "active": "{market} jau ir aktīvs.",
+        "allLanguages": "Visas valodas",
+        "archived": "{market} tika arhivēts. Pirms izmantošanas atjaunojiet to sadaļā „Tirgi“.",
+        "cancel": "Atcelt",
+        "country": "Valsts",
+        "create": "Izveidot tirgu",
+        "createFailed": "Tirgu neizdevās izveidot.",
+        "customName": "Pielāgots nosaukums (neobligāti)",
+        "description": "Atrašanās vieta un valoda, kas tiek izsekotas kopā.",
+        "language": "Valoda",
+        "location": "Atrašanās vieta",
+        "locationHint": "Pēc noklusējuma atlasīta visa valsts. Meklējiet, lai izsekotu pilsētu vai reģionu.",
+        "marketDefinition": "Tirgus definīcija",
+        "marketName": "Tirgus nosaukums",
+        "newMarket": "Jauns tirgus",
+        "newSchedule": "Jauns grafiks",
+        "noLocationResults": "Nav atbilstošu reģionu vai pilsētu. Mēģiniet citu nosaukumu vai atlasiet visu valsti.",
+        "searchAllLanguages": "Meklēt visās valodās",
+        "searchLocations": "Meklēt reģionus un pilsētas",
+        "searchingLocations": "Notiek reģionu un pilsētu meklēšana...",
+        "suggested": "Ieteikumi",
+        "backToMarket": "Atpakaļ pie tirgus"
+      },
+      "errors": {
+        "createProjectFirst": "Pirms tirgu pievienošanas izveidojiet projektu."
+      },
+      "maximum": "Sasniegts maksimālais atlasīto tirgu skaits ({count, plural, zero {# tirgu} one {# tirgus} other {# tirgi}}).",
+      "remove": "Noņemt {market} / {language}",
+      "title": "Tirgi"
+    },
+    "page": {
+      "description": "Daži ātri soļi, lai sāktu izsekot savu vietni.",
+      "title": "Iestatiet savu projektu",
+      "backToProjects": "Atpakaļ pie projektiem"
+    },
+    "projectOptions": {
+      "importError": "Sadaļu „Importēt projektu“ neizdevās atvērt.",
+      "openingImport": "Notiek importa atvēršana...",
+      "restoreProject": "Atjaunot projektu",
+      "restoreProjectTooltip": "Importējiet projekta pakotni no citas bisibility instances. Tiks izveidots viens lokāls projekts un atjaunoti tā dati. Pakalpojumu sniedzēju piekļuves dati un API atslēgas nav iekļautas.",
+      "sampleProject": "Ielādēt paraugprojektu",
+      "sampleHelp": "Ielādē pagaidu paraugprojektu un izlaiž pārējo iestatīšanu.",
+      "moreOptions": "Vairāk"
+    },
+    "provider": {
+      "cards": {
+        "affiliate": "partneru saite",
+        "balance": "Atlikums: {balance, number}",
+        "dataforseo": {
+          "capability": "Nodrošina arī atslēgvārdu izpēti un to grūtības pakāpi.",
+          "costCaption": "Maksa par pārbaudi - no ~0,004 USD līdz ~0,008 USD",
+          "costDetail": "Maksa tiek aprēķināta USD atbilstoši Jūsu iestatītajam dziļumam - no aptuveni 0,004 USD līdz 0,008 USD ar Top 10 un no aptuveni 0,022 USD līdz 0,044 USD ar Top 100, jo pārbaude, kas izskatās izmainīta, tiek nolasīta vēlreiz. Projekta iestatījumos var izslēgt atjaunotos rezultātus, lai katrā pārbaudē tiktu nolasīta viena lapa. Jauniem kontiem tiek piešķirts 1 USD izmēģinājuma kredīts; papildināšana sākas no 50 USD un nav mēneša maksa.",
+          "label": "DataForSEO"
+        },
+        "getCredentials": "Iegūt API akreditācijas datus",
+        "group": "SERP pakalpojumu sniedzējs",
+        "label": "Izvēlieties savu pakalpojumu sniedzēju",
+        "notice": "Savienojumi tiek saglabāti atsevišķi katram pakalpojumu sniedzējam - pārslēgšanās savienojumu nepārtrauc.",
+        "serpapi": {
+          "capability": "Tikai pozīciju pārbaudes.",
+          "costCaption": "Pēc plāna - mēneša meklējumu kvota, 250 bezmaksas meklējumu/mēn.",
+          "costDetail": "Plāni ietver ikmēneša meklējumus; bezmaksas plānā ir 250. Top-N pārbaude izmanto ne vairāk kā vienu meklējumu uz katriem 10 rezultātiem, bieži mazāk, ja atbilsme tiek atrasta agrāk.",
+          "label": "SerpApi"
+        },
+        "status": {
+          "connected": "Savienots",
+          "dirty": "Nesaglabātas izmaiņas",
+          "failed": "Tests neizdevās",
+          "idle": "Nav savienots",
+          "tested": "Pārbaudīts"
+        },
+        "tooltip": "Reāllaika pozīcijas tiek iegūtas no atbalstīta datu pakalpojumu sniedzēja. Izvēlieties, kā to izmantot, sadaļā „Pakalpojumu sniedzēji“. Varat vispirms pievienot atslēgvārdus un avotu izvēlēties vēlāk."
+      },
+      "credentials": {
+        "connected": "{provider} savienots",
+        "fields": {
+          "apiKey": "API atslēga",
+          "apiLogin": "API lietotājvārds",
+          "apiPassword": "API parole",
+          "apiPasswordDescription": "Izmantojiet savu API paroli, nevis konta paroli.",
+          "apiPasswordPlaceholder": "API parole",
+          "apiKeyPlaceholder": "Jūsu privātā API atslēga",
+          "loginPlaceholder": "you@company.com",
+          "savedDescription": "Saglabāts un šifrēts. Atstājiet tukšu, lai paturētu pašreizējo vērtību, vai ievadiet jaunu, lai to aizstātu.",
+          "savedPlaceholder": "••••••••"
+        },
+        "keepStored": "Atstājiet piekļuves datus tukšus, lai paturētu saglabāto savienojumu.",
+        "save": "Saglabāt savienojumu",
+        "saveHint": "Pārbaudiet piekļuves datus un saglabājiet tos.",
+        "test": "Pārbaudīt savienojumu",
+        "failed": "Savienojuma pārbaude neizdevās. Pārbaudiet piekļuves datus un mēģiniet vēlreiz.",
+        "title": "API piekļuves dati",
+        "verified": "{provider} pārbaudīts"
+      },
+      "errors": {
+        "costPrecision": "Izmantojiet ne vairāk kā 4 zīmes aiz komata.",
+        "credentialTooLong": "Piekļuves datu garums var būt līdz {maximum, plural, zero {# rakstzīmēm} one {# rakstzīmei} other {# rakstzīmēm}}.",
+        "loginRequired": "Ievadiet savu API lietotājvārdu.",
+        "save": "Pakalpojumu sniedzēja savienojumu neizdevās saglabāt. Mēģiniet vēlreiz.",
+        "saveBeforeContinue": "Pirms turpināt, saglabājiet pakalpojumu sniedzēju.",
+        "secretRequired": "Ievadiet savu API paroli.",
+        "test": "Pakalpojumu sniedzēja savienojumu neizdevās pārbaudīt. Mēģiniet vēlreiz.",
+        "testBeforeConnect": "Pirms savienošanas pārbaudiet {provider}."
+      },
+      "modal": {
+        "cancel": "Atcelt",
+        "save": "Saglabāt savienojumu",
+        "title": "Savienot pakalpojumu sniedzēju"
+      },
+      "searchConsole": {
+        "label": "Search Console · Neobligāti",
+        "tooltip": "Search Console parāda vaicājumus, pēc kuriem Jūsu vietne jau ieņem pozīcijas. Bezmaksas imports atslēgvārdu ieteikumiem; pozīcijas tas pārbaudīt nevar."
+      },
+      "title": "Pozīciju dati",
+      "skip": "Izlaist pakalpojumu sniedzēja savienošanu un pievienot atslēgvārdus kā apturētus",
+      "skipLabel": "Izlaist pagaidām",
+      "video": {
+        "dataforseo": {
+          "description": "Izveidojiet kontu, atrodiet savus API piekļuves datus un pārbaudiet kontu.",
+          "title": "DataForSEO konta iestatīšana"
+        },
+        "serpapi": {
+          "description": "Izveidojiet kontu un atrodiet savu API atslēgu.",
+          "title": "SerpApi konta iestatīšana"
+        },
+        "watch": "Skatīties iestatīšanas ceļvedi"
+      },
+      "description": "Izvēlieties, kā nodrošināt pozīciju pārbaudes. To varēsiet mainīt vēlāk sadaļā „Pakalpojumu sniedzēji“."
+    },
+    "residency": {
+      "message": "Jūsu dati tiek glabāti un apstrādāti reģionā {region}."
+    },
+    "searchConsole": {
+      "actions": {
+        "change": "Mainīt īpašumu",
+        "connect": "Savienot",
+        "connecting": "Savieno...",
+        "loading": "Ielādē īpašumus...",
+        "otherAccount": "Izmantot citu kontu",
+        "select": "Izvēlēties īpašumu",
+        "useSelected": "Izmantot atlasīto īpašumu"
+      },
+      "description": "Importējiet reālus vaicājumus, klikšķus un rādījumus bez maksas. API atslēga nav nepieciešama.",
+      "drawer": {
+        "description": "Izvēlieties īpašumu, ko atgriež savienotais Google konts.",
+        "noProperties": "Šim kontam nav neviena apstiprināta Search Console īpašuma. Apstipriniet kādu īpašumu vai savienojiet citu Google kontu.",
+        "property": "Search Console īpašums",
+        "title": "Izvēlieties Search Console īpašumu"
+      },
+      "errors": {
+        "connectionFailed": "Search Console savienojums neizdevās.",
+        "propertiesLoad": "Īpašumus neizdevās ielādēt. Mēģiniet vēlreiz vai atkārtoti savienojiet kontu.",
+        "reconnect": "Lai mainītu īpašumu, atkārtoti savienojiet Google kontu.",
+        "selectionUnavailable": "Īpašuma atlasīšana nav pieejama."
+      },
+      "name": "Search Console",
+      "notConfigured": {
+        "after": "par to, kā tos izveidot.",
+        "before": "Search Console OAuth nav konfigurēts šajā instancē. Iestatiet",
+        "guide": "iestatīšanas ceļvedi",
+        "guideBefore": "Skatiet",
+        "message": "Search Console OAuth nav konfigurēts šajā instancē. Iestatiet <clientId>GOOGLE_CLIENT_ID</clientId> un <clientSecret>GOOGLE_CLIENT_SECRET</clientSecret>. Skatiet <guide>iestatīšanas ceļvedi</guide>, lai uzzinātu, kā tos izveidot."
+      },
+      "status": {
+        "connected": "Savienots",
+        "ready": "Gatavs savienošanai"
+      }
+    },
+    "steps": {
+      "firstCheck": {
+        "description": "Izpildiet to un atveriet pārskata paneli",
+        "title": "Pirmā pārbaude"
+      },
+      "keywords": {
+        "description": "Atslēgvārdi un izsekošanas noklusējumi",
+        "title": "Atslēgvārdi"
+      },
+      "provider": {
+        "description": "Pozīciju pārbaudes un meklēšanas ieskati",
+        "title": "Pozīciju dati"
+      },
+      "website": {
+        "description": "Nosaukums un domēns",
+        "title": "Vietne"
+      },
+      "verifyAndRun": {
+        "description": "Confirm domain and run free check",
+        "title": "Verify & run"
+      },
+      "verifyDomain": {
+        "title": "Apstiprināt domēnu",
+        "description": "Neobligāti - atbloķējiet bezmaksas pārbaudi"
+      }
+    },
+    "stepper": {
+      "completed": "{title}, pabeigts",
+      "steps": "Onboarding soļi",
+      "progress": "Onboarding progress",
+      "stepCount": "Solis {currentStep, number} no {totalSteps, number}"
+    },
+    "video": {
+      "fallbackTitle": "Iestatīšana",
+      "watchProviderSetup": "Skatīties pakalpojumu sniedzēja iestatīšanu",
+      "watchSetup": "Skatīties iestatīšanas video"
+    },
+    "tracking": {
+      "bothDevices": "Dators, mobilā ierīce",
+      "depth": "SERP dziļums",
+      "depthHelp": "Pārbauda pirmos {depth, number} rezultātus. Zemākas pozīcijas tiek uzrādītas kā „nav atrasts“ un neizraisa brīdinājumus. {visibilityDepth, plural, =0 {} other {Izvēlieties Top # vai lielāku dziļumu, lai atjauninātu redzamību.}}",
+      "depthOption": "Top {depth, number}",
+      "description": "Attiecas uz šiem atslēgvārdiem. Katru atslēgvārdu varēsiet mainīt vēlāk.",
+      "devices": "Ierīces",
+      "frequency": "Biežums",
+      "moreChecks": "Vairāk atrašanās vietu vai ierīču rada vairāk pakalpojumu sniedzēja pārbaužu.",
+      "title": "Izsekošanas noklusējumi",
+      "changeDefaults": "Change defaults",
+      "hideDefaults": "Hide defaults"
+    },
+    "website": {
+      "checking": "Pārbauda vietni...",
+      "description": "Ievadiet vietni, kuru vēlaties izsekot.",
+      "errors": {
+        "projectLimit": "Šis konts ir ierobežots līdz {limit, plural, one {# projektam} zero {# projektiem} other {# projektiem}}. Pirms izveidojat vēl vienu, dzēsiet kādu projektu.",
+        "invalid": "Ievadiet vietni, piemēram, example.com.",
+        "required": "Ievadiet savu vietni.",
+        "tooLong": "Ievadiet īsāku vietnes URL.",
+        "updateUnavailable": "Vietnes izmaiņas nav pieejamas. Mēģiniet vēlreiz."
+      },
+      "label": "Jūsu vietne",
+      "matchingHint": "www un visi Jūsu domēna apakšdomēni tiek uzskatīti par Jūsu vietni - atbilstības noteikšana šobrīd ir fiksēta, un atsevišķu tvērumu pārvaldība ir iekļauta attīstības plānā.",
+      "placeholder": "https://example.com",
+      "projectName": "Projekta nosaukums: {name}",
+      "projectNameFallback": "Par projekta nosaukumu tiks izmantota vietne.",
+      "saving": "Saglabā projektu...",
+      "trackingStarted": "Izseko {domain} kopš {date}",
+      "trackingStartedDescription": "Šai vietnei ir pozīciju pārbaudes. Lai izsekotu citu vietni, izveidojiet jaunu projektu.",
+      "title": "Vietne",
+      "freeCheckHint": "Nākamajā solī apstipriniet domēna īpašumtiesības, lai atbloķētu 1 bezmaksas pārbaudi līdz 25 atslēgvārdiem (0 USD)."
+    },
+    "verifyDomain": {
+      "title": "Apstipriniet domēna īpašumtiesības",
+      "optionalBadge": "Neobligāti",
+      "description": "Apstipriniet, ka šī vietne pieder jums, lai atbloķētu 1 bezmaksas pozīciju pārbaudi līdz 25 atslēgvārdiem (0 USD, 1. lapa). Varat to izdarīt arī vēlāk projekta iestatījumos.",
+      "verifiedBanner": "Domēns apstiprināts - bezmaksas pārbaude līdz 25 atslēgvārdiem (0 USD) ir atbloķēta. Turpiniet, lai pievienotu atslēgvārdus.",
+      "gscTitle": "Ātrākais: Google Search Console",
+      "gscDescription": "Apstiprināšana ar 1 klikšķi, ja jūsu Google kontā šis īpašums jau ir pievienots, kā arī pieprasījumu ieteikumi nākamajā solī.",
+      "dnsTitle": "Vai apstipriniet ar DNS TXT ierakstu",
+      "dnsDescription": "Pievienojiet vienu TXT ierakstu pie sava DNS pakalpojumu sniedzēja un pārbaudiet šeit.",
+      "haveOwnKey": "Vai jums ir sava SERP API atslēga?",
+      "connectOwnKey": "Pievienot API atslēgu",
+      "skipForNow": "Pagaidām izlaist",
+      "backToVerifyPrompt": "Vispirms vēlaties izmantot bezmaksas pārbaudi līdz 25 atslēgvārdiem (0 USD)?",
+      "backToVerify": "Apstiprināt domēnu",
+      "freeCheckBadge": "1 bezmaksas pārbaude · līdz 25 atslēgvārdiem · 0 USD",
+      "gscBadge": "Ātrākais",
+      "gscCardTitle": "Google Search Console"
+    },
+    "quickCreate": {
+      "title": "Izveidot projektu",
+      "description": "Ievadiet savas vietnes URL — visu pārējo varēsiet iestatīt vēlāk lietotnē.",
+      "submit": "Izveidot projektu",
+      "freeCheckNote": "Pēc izveides apstipriniet savu domēnu sadaļā Darba sākšana, lai atbloķētu 1 bezmaksas pārbaudi līdz 25 atslēgvārdiem (0 USD)."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanály",
+      "description": "Kam se upozornění odešle, jakmile se spustí. Podmínky upozornění se nastavují na obrazovce „Upozornění“.",
+      "eventsAndChannels": "Události a kanály",
+      "event": "Událost",
+      "inApp": "V aplikaci",
+      "email": "E-mail",
+      "alertFired": "Spuštění upozornění",
+      "checkComplete": "Oznámení o kontrolách",
+      "importFinished": "Import dokončen",
+      "invite": "Pozvánka",
+      "weeklyReport": "Týdenní report",
+      "unavailable": "{label} není k dispozici",
+      "unavailableHelp": "Pomlčka znamená, že pro danou událost kanál neexistuje - týdenní report je e-mail a odesílá se vždy jen jednou týdně. E-maily s pozvánkou jsou transakční a odcházejí pozvanému; tyto předvolby je neovlivňují.",
+      "saveError": "Stav uložení se nepodařilo potvrdit. Zobrazují se uložené předvolby.",
+      "providerIncident": "Incidenty poskytovatele"
+    },
+    "delivery": {
+      "title": "Doručovací adresa",
+      "description": "Adresa, na kterou přicházejí e-maily s oznámeními.",
+      "manageEmail": "Spravovat e-mail",
+      "deliveredTo": "Oznámení se doručují na <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Oznámení o kontrolách",
+      "modes": {
+        "all": "Vše",
+        "important": "Důležité",
+        "none": "Žádné"
+      },
+      "descriptions": {
+        "all": "Ruční souhrny a každé naplánované období kontrol.",
+        "important": "Ruční souhrny, výrazné změny a selhání.",
+        "none": "Žádné souhrny kontrol. Incidenty poskytovatele mají samostatný přepínač."
+      },
+      "checkNotificationTopN": "Vstup do Top N nebo výstup z něj",
+      "checkNotificationPositionMove": "Minimální posun pozice",
+      "thresholdError": "Zadejte celé číslo od 1 do 100.",
+      "significantChange": "Výrazná změna",
+      "positions": "pozice",
+      "optionDescriptions": {
+        "all": "Každý souhrn kontroly",
+        "important": "Výrazné změny a selhání",
+        "none": "Souhrny kontrol vypnuté"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "shared": {
+    "globalError": {
+      "description": "De app kon deze pagina niet weergeven. Laad opnieuw om het nog eens te proberen.",
+      "retry": "App opnieuw laden",
+      "title": "Er is iets misgegaan"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Terug naar de app",
+        "description": "De positietracker kon dit verzoek niet afronden. Probeer het opnieuw, of ga terug naar de app terwijl deze route herstelt.",
+        "retry": "Opnieuw proberen",
+        "status": "500 - serverfout",
+        "title": "Fout in de positietracker"
+      },
+      "notFound": {
+        "backToApp": "Terug naar de app",
+        "description": "Deze pagina is mogelijk verplaatst, of heeft nooit bestaan.",
+        "status": "404 - niet gevonden",
+        "title": "Deze pagina is niet beschikbaar"
+      }
+    }
+  }
+}

@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Költség áttekintése",
+      "description": "Ellenőrizd az árat indítás előtt.",
+      "confirm": "Indítás",
+      "cancel": "Mégse",
+      "payer": "Fizetési mód",
+      "byok": "Saját szolgáltatói fiók",
+      "platform": "Kreditek",
+      "wallet": "Elérhető: {amount}",
+      "freeUntil": "A gyorsítótárból eddig ingyenes: {date}",
+      "cacheWindow": "Az eredmény {duration} ideig ingyenesen újra megnyitható",
+      "changeCache": "Módosítás",
+      "refreshEstimate": "Becslés frissítése",
+      "addCredits": "Kreditfeltöltés",
+      "loading": "Ár ellenőrzése…",
+      "unavailable": "A fizetési adatok nem érhetők el",
+      "expired": "Ez az ár lejárt. Frissíts, hogy ellenőrizhesd az aktuális költséget.",
+      "blocked": "Ez a lehetőség nem érhető el. Válassz másikat, vagy ellenőrizd a fiókod.",
+      "pending": "Terhelés függőben",
+      "unknown": "A terhelés nincs megerősítve",
+      "byokRoute": "A saját {provider} kulcsoddal",
+      "maximum": "Maximum: {amount}",
+      "total": "Összesen",
+      "originalCharge": "Eredeti lekérés:",
+      "reviewPrice": "Ár áttekintése",
+      "insufficientCredits": "Nincs elég kredit.",
+      "refreshPrice": "Ár frissítése",
+      "forecast": "Előrejelzés",
+      "forecastRisk": "A tényleges szolgáltatói költségek ennél az előrejelzésnél magasabbak is lehetnek.",
+      "estimateSettlement": "Az összeg becslés. A végleges terhelést a szolgáltató válasza után számoljuk el; magasabb vagy alacsonyabb is lehet, és késéssel jelenik meg.",
+      "requestUnconfirmed": "Nézd át az előző kérést, mielőtt újra indítod."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Összes elfogadása",
+        "rejectAll": "Összes elutasítása",
+        "save": "Mentés",
+        "settings": "Beállítások"
+      },
+      "banner": {
+        "ariaLabel": "Analitikai hozzájárulás",
+        "body": "Látogatásokat és termékműveleteket számolunk, például regisztrációkat és beállítási lépéseket, sütik, tartós profil vagy a fiókodhoz kötés nélkül. Az opcionális analitikai sütik és a maszkolt felvételek segítenek a bisibility fejlesztésében.",
+        "saveError": "A választásod mentése nem sikerült. A kikapcsolt beállítások kikapcsolva maradnak. Próbáld újra.",
+        "update": "A maszkolt felvételek tartalmazhatnak alkalmazásképernyőket. Nézd át a választásod. Az analitika nem változik."
+      },
+      "modal": {
+        "alwaysOn": "Mindig bekapcsolva",
+        "essential": {
+          "body": "A bejelentkezéshez, a biztonsághoz és a mentett beállításaidhoz szükséges.",
+          "title": "Alapvető"
+        },
+        "footer": "Az elfogadott beállításokat 6 hónapig, mindkettő elutasítását 7 napig őrizzük meg. A döntésedet bármikor módosíthatod a lábléc „Adatvédelmi lehetőségek” pontjában.",
+        "intro": "Az analitikáról és a maszkolt felvételekről külön dönthetsz. Az alapvető sütik bekapcsolva maradnak.",
+        "privacyPolicy": "Adatvédelmi irányelvek",
+        "replay": {
+          "body": "Az opcionális felvételek segítenek a weboldal és a beállítás fejlesztésében. Az alkalmazásban a felvételek tartalmazhatják az első ellenőrzést és a Rank Trackert. A megadott adatok és a projektadatok maszkoltak. A bejelentkezési, fiók- és számlázási képernyők, a hitelesítő adatok és a Google-adatok nem szerepelnek a felvételeken.",
+          "title": "Maszkolt felvételek"
+        },
+        "saveError": "A módosításaid mentése nem sikerült. A kikapcsolt beállítások kikapcsolva maradnak. Próbáld újra.",
+        "usage": {
+          "body": "A használt oldalak és beállítási lépések, amelyeket analitikai süti köt össze a látogatások között.",
+          "title": "Használati analitika"
+        },
+        "visitCounts": "Ha elutasítod az opcionális analitikát, akkor is számolunk látogatásokat és termékműveleteket, például regisztrációkat és beállítási lépéseket, sütik, tartós profil vagy a fiókodhoz kötés nélkül."
+      },
+      "title": "Adatvédelmi lehetőségek"
+    },
+    "appError": {
+      "cloudMessage": "Az alkalmazás továbbra is fut, így az adataid biztonságban vannak. Töltsd be újra a nézetet - ha továbbra sem sikerül, küldd el a hibahivatkozást az <support>ügyfélszolgálatnak</support>.",
+      "copied": "Kimásolva",
+      "copyUrl": "URL másolása",
+      "diagnostics": {
+        "copied": "Kimásolva",
+        "copyDetails": "Részletek másolása",
+        "hideTrace": "Nyomkövetés elrejtése",
+        "noReference": "nincs hivatkozás",
+        "publicReview": "A részletek tartalmazhatják a projekt elérési útvonalát. Nézd át őket, mielőtt nyilvánosan megosztod.",
+        "showTrace": "Nyomkövetés megjelenítése",
+        "stackTrace": "Veremkövetés"
+      },
+      "goToOverview": "Ugrás az áttekintésre",
+      "retrying": "Újrapróbálkozás",
+      "selfHostMessage": "Az alkalmazás továbbra is fut, így az adataid biztonságban vannak. Töltsd be újra a nézetet - ha továbbra sem sikerül, másold ki a részleteket, és <issue>nyiss egy hibajelentést</issue>.",
+      "title": "A nézet renderelése leállt",
+      "tryAgain": "Próbáld újra",
+      "urlCopied": "URL kimásolva",
+      "viewError": "Nézethiba"
+    },
+    "appNotFound": {
+      "backToProjects": "Vissza a projektjeidhez",
+      "description": "Ez a projekt nem létezik, vagy ezzel a fiókkal nem vagy a tagja.",
+      "descriptionSignedIn": "Bejelentkezve: {email}. Ez a projekt vagy nem létezik, vagy ez a fiók nem tagja a projektnek. Ha egy csapattag küldte a linket, lehet, hogy más fiókot használ, mint amit itt használsz.",
+      "footnote": "404 - Nem található",
+      "pageTitle": "Ez az oldal nem érhető el",
+      "signInDifferentAccount": "Bejelentkezés másik fiókkal",
+      "title": "Az oldal nem érhető el"
+    },
+    "businessLocations": {
+      "locations": "Üzleti helyszínek",
+      "locationsHelp": "A fióktelepek akkor is külön identitást őriznek meg, ha közös a weboldaluk. A fióktelep kiválasztása itt nem rendel hozzá célfióktelepet.",
+      "locationVisibility": "Helyszínek megjelenítése",
+      "noLocations": "Nincs helyszín ebben az állapotban.",
+      "readOnly": "Ezeket a helyszíneket megtekintheted. A szerkesztés nem érhető el.",
+      "createLocation": "Üzleti helyszín hozzáadása",
+      "editIdentity": "Identitás szerkesztése",
+      "archive": "Archiválás",
+      "restore": "Visszaállítás",
+      "identityRevision": "Identitás-revízió: {revision}",
+      "identityVersionHelp": "A mentés új identitás-revíziót hoz létre. A korábbi megfigyelések nem változnak.",
+      "identityHelp": "A CID-t és a Place ID-t szövegként add meg. A weboldal gyenge jelzés, nem a fióktelep azonosítója. A Maps URL-eket nem kérjük le.",
+      "save": "Identitás mentése",
+      "cancel": "Mégse",
+      "saving": "Mentés…",
+      "saved": "Mentve.",
+      "conflict": "A mentés ütközött. Folytatás előtt nézd át az aktuális adatokat; a piszkozatod megmarad.",
+      "saveError": "A mentés nem sikerült. A piszkozatod megmarad; próbáld újra.",
+      "selectionChanged": "A kijelölt erőforrás megváltozott. Zárd be ezt a szerkesztőt, és nyisd meg az aktuális kijelölést.",
+      "currentUnavailable": "Az aktuális adatok nem érhetők el. Kérj hitelesített frissítést, mielőtt átnézed az ütközést.",
+      "reviewCurrent": "Aktuális adatok áttekintése",
+      "reviewChangedFields": "Hasonlítsd össze az aktuális értékeket a piszkozatoddal. A változtatások megtartása az érintetlen mezőket is frissíti.",
+      "current": "Aktuális",
+      "yourDraft": "A piszkozatod",
+      "notProvided": "Nincs megadva",
+      "keepChangedFields": "A módosított mezőim megtartása",
+      "useCurrent": "Aktuális értékek használata",
+      "editConflictingIdentity": "Ütköző identitás áttekintése és szerkesztése",
+      "unavailableBranch": "Nem elérhető fióktelep",
+      "archiveHelp": "Az archiválás megőrzi az identitást és az illeszkedési előzményeket. Az archivált célfióktelepek elérhetetlenné válnak; a visszaállítás újraellenőrzi az aktív azonosítófoglalásokat.",
+      "archiveConfirmation": "Átnéztem, hogyan érinti ez a hozzárendelt célfióktelepeket.",
+      "currentState": "Aktuális állapot: {state}; verzió: {version}.",
+      "reviewState": "Átnézett állapotverzió használata",
+      "confirmAction": "Állapotváltozás megerősítése",
+      "assignSubject": "Helyi célfióktelep hozzárendelése",
+      "assignmentHelp": "Válassz ki manuálisan egy aktív célfióktelepet és annak aktuális identitás-revízióját ehhez a kulcsszóhoz vagy piachoz. Automatikusan egyetlen fióktelepet sem választunk ki.",
+      "staleAssignment": "Ez a célfióktelep archivált vagy már nem aktuális. Válassz egy megfelelő fióktelepverziót, vagy töröld a hozzárendelést.",
+      "subject": "Célfióktelep",
+      "noSubject": "Nincs hozzárendelt célfióktelep",
+      "saveSubject": "Tárgy hozzárendelésének mentése",
+      "currentAssignment": "Aktuális célfióktelep: {name}. A hozzárendelés verziója: {revision}.",
+      "reviewAssignmentKeepChoice": "Átnézett hozzárendelési revízió használata és a választásom megtartása",
+      "reviewCandidate": "Jelölt áttekintése",
+      "candidateBranch": "Fióktelep: {name}",
+      "candidateItem": "Megfigyelt vállalkozás",
+      "candidateDomain": "Megfigyelt weboldal",
+      "surface": "Google-találati felület",
+      "matchStatus": "Illeszkedési állapot",
+      "matchReason": "Illeszkedési ok",
+      "observedAt": "Megfigyelve",
+      "promotion": "Hirdetési jelzés",
+      "sourceSlot": "Eredeti hely",
+      "sourcePage": "Eredeti oldal",
+      "sourceOrdinal": "Eredeti tételsorszám",
+      "confirmationBlocked": "Ez a tétel gyenge jelöltként nem erősíthető meg manuálisan. A kizáró ütközések és a hiányzó átnézési részletek tisztázatlanok maradnak.",
+      "reviewOnlyThisItem": "A megerősítés csak erre a megőrzött tételre vonatkozik. Nem erősíti meg a jövőbeli találatokat, és nem alakítja az ismeretlen vagy hirdetett tételeket organikus találattá.",
+      "reviewAction": "Átnézési művelet",
+      "confirmCandidate": "Jelölt megerősítése",
+      "rejectCandidate": "Tétel elutasítása",
+      "candidateConfirmation": "Átnéztem ezt a fióktelepet és ezt a konkrét megfigyelt tételt.",
+      "saveReview": "Tétel átnézésének mentése",
+      "candidateConflictHelp": "A döntés vagy az identitás megváltozott. Frissítsd vagy illeszd újra a megőrzött adatokat, majd nézd át az új döntést.",
+      "reviewLatestDecision": "Legutóbbi döntés áttekintése",
+      "rematch": "Megőrzött találatok újraillesztése",
+      "rematchHelp": "Csak a kijelölt megőrzött megfigyelést és a pontos aktuális döntési állapotokat értékeli újra. Ez nem küld szolgáltatói kérést, és nem módosítja a korábbi döntéseket.",
+      "missingRetainedEvidence": "A szükséges megőrzött adatok nem érhetők el. Az újraillesztés nem végezhető el.",
+      "rematchConfirmation": "Átnéztem a kijelölt megőrzött megfigyelést és a döntési állapotokat.",
+      "confirmRematch": "Megőrzött megfigyelés újraillesztése",
+      "fields": {
+        "name": "Fióktelep neve",
+        "address": "Cím",
+        "domain": "Weboldal-domain",
+        "cid": "Google CID (szöveg)",
+        "placeId": "Google Place ID (szöveg)",
+        "mapsUrl": "Google Maps URL",
+        "latitude": "Szélesség",
+        "longitude": "Hosszúság",
+        "reason": "Indok",
+        "role": "Üzleti cél"
+      },
+      "roles": {
+        "subject": "Célfióktelep",
+        "competitor": "Versenytárs"
+      },
+      "states": {
+        "active": "Aktív",
+        "archived": "Archivált"
+      },
+      "surfaces": {
+        "web_serp": "Google webes találatok",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Megerősítve",
+        "candidate": "Jelölt",
+        "rejected": "Elutasítva",
+        "unresolved": "Tisztázatlan"
+      },
+      "promotions": {
+        "organic": "Organikus",
+        "promoted": "Hirdetett",
+        "unknown": "Ismeretlen"
+      },
+      "validation": {
+        "name": "Adj meg egy érvényes fióktelepnevet.",
+        "address": "A cím legfeljebb 500 karakter lehet.",
+        "domain": "Adj meg egy érvényes weboldal-domaint.",
+        "cid": "Add meg a CID-t számjegyekből álló szövegként, soha ne számformátumra alakítva.",
+        "placeId": "Adj meg egy érvényes Place ID-t szóközök nélkül, változatlan formában.",
+        "mapsUrl": "Használj támogatott HTTPS Google Maps URL-t hitelesítő adatok nélkül.",
+        "coordinates": "Add meg mindkét véges koordinátát: szélesség −90-től 90-ig, hosszúság −180-tól 180-ig.",
+        "reason": "Az indoklás 1-500 karakter legyen.",
+        "confirmed": "Nézd át, és erősítsd meg ezt a műveletet.",
+        "noChange": "Módosíts egy identitásmezőt, mielőtt új revíziót mentesz."
+      },
+      "reasons": {
+        "exact_identifier": "Azonos stabil azonosító",
+        "stable_identifier_conflict": "Ütköző stabil azonosító",
+        "contradictory_identifiers": "Ellentmondó azonosítók",
+        "ambiguous_exact_items": "Több pontos egyezés",
+        "ambiguous_registry_identity": "Több illeszkedő fióktelep",
+        "invalid_identifier": "Hibás formátumú azonosító",
+        "unsafe_numeric_identifier": "Nem biztonságos numerikus azonosító",
+        "invalid_ordinals": "Érvénytelen eredeti pozíciók",
+        "duplicate_observation_identity": "Duplikált megfigyelési identitás",
+        "weak_name": "Hasonló név",
+        "weak_domain": "Közös weboldal",
+        "weak_name_and_domain": "Hasonló név és közös weboldal",
+        "insufficient_evidence": "Elégtelen adat",
+        "manually_confirmed_item": "Ezt a tételt kézzel erősítették meg",
+        "manually_rejected_item": "Ezt a tételt kézzel utasították el"
+      },
+      "chooseAssignmentScope": "Kulcsszó vagy piac kiválasztása",
+      "assignmentScopeKind": "Hozzárendelés hatóköre",
+      "keywordScope": "Kulcsszó",
+      "marketScope": "Piac",
+      "searchScope": "Keresés",
+      "noScopes": "Nincs egyező aktív kulcsszó vagy piac.",
+      "nextScopes": "Következő találatok",
+      "scopeSelectionHelp": "Keress rá, és válassz ki manuálisan egy hatókört. A fenti helyszín kiválasztása még nem rendeli hozzá.",
+      "readError": "Az aktuális adatokat nem sikerült beolvasni. A kijelölésed megmarad.",
+      "loading": "Betöltés…",
+      "devices": {
+        "desktop": "Asztali",
+        "mobile": "Mobil"
+      },
+      "retainedMatches": "Megőrzött illeszkedések",
+      "chooseRetainedObservation": "Válassz egy meglévő megfigyelést ennek a fióktelepnek az átnézéséhez. Az olvasás és az újraillesztés megőrzött adatokat használ.",
+      "readObservations": "Mentett megfigyelések olvasása",
+      "recordedAt": "Rögzítve",
+      "noRetainedObservations": "Nincs elérhető mentett helyi megfigyelés.",
+      "retainedBatch": "{included} / {total} normalizált tétel átnézése ebben a kötegben.",
+      "noMatchDecisions": "Nincs illeszkedési döntés ehhez a köteghez. Az értékeléshez illeszd újra a megőrzött adatokat.",
+      "identityHistory": "Azonosító adatok előzményei",
+      "identityHistoryHelp": "A korábbi identitások rögzítve maradnak. Egy revízió olvasása nem értelmezi újra a megfigyeléseit.",
+      "readIdentityHistory": "Azonosító adatok előzményeinek lekérdezése",
+      "identityEffectiveFrom": "Hatály kezdete",
+      "identifierClaimed": "Egy másik aktív fióktelep már használja ezt a CID-t vagy PlaceID-t. Javítsd az azonosítókat, vagy szüntesd meg azt a hozzárendelést, mielőtt újrapróbálod.",
+      "mapsIdentifierConflict": "A Maps URL nem egyezik az identitás CID-jével vagy PlaceID-jével. Nézd át mindkettőt mentés előtt.",
+      "invalidMapsIdentifier": "A Maps URL érvénytelen vagy ütköző azonosítókat tartalmaz. Használj támogatott, explicit Maps URL-t.",
+      "idempotencyConflict": "Ezt a parancskulcsot már egy másik kéréshez használták. Zárd be ezt az átnézést, és indíts új műveletet.",
+      "decisionSource": "Döntés forrása",
+      "decisionRecordedAt": "Döntés rögzítve",
+      "matcherVersion": "Illesztő verziója",
+      "sourceGroup": "Eredeti Maps-csoport",
+      "sourceScale": "Eredeti pozícióskála",
+      "reviewSnapshotAt": "Átnézési pillanatkép",
+      "previousCandidates": "Előző jelöltköteg",
+      "nextCandidates": "Következő jelöltköteg",
+      "decisionSources": {
+        "automatic": "Eredeti automatikus illeszkedés",
+        "manual": "Kézi átnézés",
+        "rematch": "Származtatott újraillesztés"
+      },
+      "locationsSummary": "Fióktelep-identitások és archivált helyszínek kezelése.",
+      "scopeSelectionSummary": "Válaszd ki, hova rendeled hozzá a célfióktelepet.",
+      "identitySummary": "Tartsd naprakészen a fióktelep adatait.",
+      "assignmentSummary": "Válassz fióktelepet ehhez a kulcsszóhoz vagy piachoz.",
+      "helpLabel": "A(z) {section} leírása"
+    },
+    "checkErrors": {
+      "providerBilling": "A szolgáltató nem tudta kiszámlázni ezt a kérést. Ez akkor fordulhat elő, ha a fióknak nincs fedezete vagy elfogytak a keresései.",
+      "capacityUnavailable": "Nem volt elérhető szolgáltatói kapacitás az ellenőrzés indításához.",
+      "credentialsRejected": "A szolgáltató elutasította a kéréshez használt hitelesítő adatokat.",
+      "accountRestricted": "A szolgáltató korlátozta a fiók hozzáférését.",
+      "requestLimit": "A szolgáltató több kérést kapott, mint amennyit a sebességkorlátja enged.",
+      "temporaryFailure": "A Bisibility átmenetinek minősítette a hibát. A mentett szolgáltatói üzenet pontosabb okot adhat meg.",
+      "usageUnconfirmed": "A szolgáltatói kérés kimenetelét vagy költségét nem sikerült ellenőrizni.",
+      "resultUnconfirmed": "Az eredményt nem sikerült megerősíteni. A Bisibility a dupla használat elkerülése érdekében nem próbálta automatikusan újra.",
+      "unresolvedRedirects": "A szolgáltató olyan linkeket adott vissza, amelyek végső célját nem sikerült feloldani.",
+      "unusableResult": "A Bisibility nem tudta felhasználni a választ a pozíció meghatározásához.",
+      "incompleteDepth": "A találatok nem fedték le a kért keresési mélységet.",
+      "unclassifiedResult": "A Bisibility nem tudta besorolni a szolgáltató által visszaadott egyik találatot.",
+      "checkDeferred": "A Bisibility elhalasztotta az ellenőrzést, mert egy feltétel megakadályozta az indítását vagy befejezését.",
+      "searchEngineError": "A DataForSEO elküldte a kérést a keresőnek. A kereső hibát adott vissza, ezért nem álltak rendelkezésre rangsorolási eredmények.",
+      "noSearchResults": "A kereső nem adott vissza találatot ezekre a keresési paraméterekre.",
+      "taskFailed": "A szolgáltató nem tudta befejezni ezt a feladatot.",
+      "verifyAccount": "A szolgáltató fiókhitelesítést kér, mielőtt engedélyezi az API-kéréseket.",
+      "taskDeleted": "A feladatot törölték, az eredménye nem érhető el.",
+      "partialResults": "A szolgáltató a kért oldalaknak csak egy részét kérte le.",
+      "costLimit": "A fiók elérte a beállított költési korlátját.",
+      "concurrencyLimit": "A fiók elérte az egyidejű kérésekre vonatkozó korlátját.",
+      "insufficientFunds": "A szolgáltatói fióknak nem volt elég fedezete a kérés feldolgozásához.",
+      "resourceMissing": "A szolgáltató nem találta a kért erőforrást.",
+      "resultsExpired": "A tárolt keresési találatok lejártak, és már nem kérhetők le.",
+      "invalidRequest": "A szolgáltató nem tudta feldolgozni a kérést. Lehet, hogy egy paraméter hiányzik vagy érvénytelen.",
+      "providerServerError": "A szolgáltató szerverén hiba történt a kérés feldolgozása közben.",
+      "upstreamUnavailable": "A szolgáltató által használt egyik adatforrás nem volt elérhető, vagy hibát adott vissza.",
+      "providerTimeout": "A szolgáltató nem fejezte be a kérés feldolgozását az időkorláton belül.",
+      "permissionDenied": "A szolgáltatói fióknak nincs jogosultsága ennek a kérésnek a futtatásához.",
+      "serpApiRequestLimit": "A fiók elérte az óránkénti kéréskorlátját, vagy elfogytak a keresései.",
+      "matchedFromMessage": "A mentett üzenet alapján azonosítva"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Riasztás elvetése"
+      },
+      "confirmation": {
+        "cancel": "Mégse",
+        "failure": "A műveletet nem sikerült végrehajtani. Próbáld újra.",
+        "typeToConfirm": "A megerősítéshez írd be: <strong>{word}</strong>",
+        "working": "Feldolgozás...",
+        "clearTargetUrlsBody": "Eltávolítja a beállított cél-URL-t a kijelölt kulcsszavaknál. Ez nem érinti a pozícióelőzményeket.",
+        "clearTargetUrlsDangerLabel": "Cél-URL-ek törlése",
+        "clearTargetUrlsTitle": "Cél-URL-ek törlése",
+        "clearTargetUrlsToastMessage": "Cél-URL-ek törölve",
+        "deactivateAccountBody": "A deaktiválás letiltja a bejelentkezést, és minden munkamenetet visszavon. Szünetelteti az e fiókhoz tartozó ütemezett ellenőrzéseket, és véglegesen visszavonja a hozzá tartozó személyes hozzáférési tokeneket. A példány adminisztrátorai védettek.",
+        "deactivateAccountDangerLabel": "Fiók deaktiválása",
+        "deactivateAccountTitle": "Fiók deaktiválása",
+        "deactivateAccountToastMessage": "Fiókművelet kezdeményezve",
+        "deleteAccountBody": "Véglegesen törli a fiókodat, a projektjeidet és minden bennük követett adatot. A művelet nem vonható vissza.",
+        "deleteAccountDangerLabel": "Fiók törlése",
+        "deleteAccountTitle": "Fiók törlése",
+        "deleteAccountToastMessage": "Fiók törölve",
+        "deleteBulkBody": "Eltávolítja a kijelölt kulcsszavakat és az előzményeiket. A művelet nem vonható vissza.",
+        "deleteBulkDangerLabel": "Kulcsszavak törlése",
+        "deleteBulkTitle": "Kijelölt kulcsszavak törlése",
+        "deleteBulkToastMessage": "Kijelölt kulcsszavak törölve",
+        "deleteKeywordBody": "Leállítja ennek a kulcsszónak a követését, és törli a pozícióelőzményeit. A művelet nem vonható vissza.",
+        "deleteKeywordDangerLabel": "Kulcsszó törlése",
+        "deleteKeywordTitle": "Kulcsszó törlése",
+        "deleteKeywordToastMessage": "Kulcsszó törölve",
+        "deleteProjectBody": "Véglegesen törli ezt a projektet és az összes követett kulcsszót, előzményt és API-kulcsot. A művelet nem vonható vissza.",
+        "deleteProjectDangerLabel": "Projekt törlése",
+        "deleteProjectTitle": "Projekt törlése",
+        "deleteProjectToastMessage": "Projekt törölve",
+        "deleteRunBody": "Törlöd ezt a futást az előzményekből? A kulcsszó-pozíciók és a rögzített szolgáltatói kiadások megmaradnak. A művelet nem vonható vissza.",
+        "deleteRunDangerLabel": "Futás törlése",
+        "deleteRunTitle": "Futás törlése",
+        "deleteRunToastMessage": "Futás törölve",
+        "deleteAlertRuleBody": "A szabály törlése a riasztási előzményeit is törli. A művelet nem vonható vissza.",
+        "deleteAlertRuleDangerLabel": "Szabály törlése",
+        "deleteAlertRuleTitle": "Riasztási szabály törlése",
+        "deleteAlertRuleToastMessage": "Riasztási szabály törölve",
+        "deleteWebhookEndpointBody": "Leállítja a jövőbeni kézbesítéseket erre a végpontra, és megszünteti a kézbesítési előzmények társítását. A művelet nem vonható vissza.",
+        "deleteWebhookEndpointDangerLabel": "Végpont törlése",
+        "deleteWebhookEndpointTitle": "Webhook végpont törlése",
+        "deleteWebhookEndpointToastMessage": "Webhook végpont törölve",
+        "reactivateAccountBody": "Újra engedélyezi a bejelentkezést. A korábban visszavont személyes hozzáférési tokenek visszavonva maradnak, és újra létre kell hozni őket. Az ütemezett ellenőrzéseket az ütemezés-egyeztető fogja újra összehangolni.",
+        "reactivateAccountDangerLabel": "Fiók újraaktiválása",
+        "reactivateAccountTitle": "Fiók újraaktiválása",
+        "reactivateAccountToastMessage": "Fiókművelet kezdeményezve",
+        "removeIntegrationBody": "Eltávolítja ezt a szolgáltatói kapcsolatot és a tárolt hitelesítő adatait. Az ellenőrzések csak másik engedélyezett forráson keresztül folytatódhatnak.",
+        "removeIntegrationDangerLabel": "Szolgáltató leválasztása",
+        "removeIntegrationTitle": "Szolgáltató leválasztása",
+        "removeIntegrationToastMessage": "Szolgáltató leválasztva",
+        "removeSampleDataBody": "Törli a mintaprojektet és a hozzá generált demóadatokat. Ez a többi projektedet nem érinti.",
+        "removeSampleDataDangerLabel": "Mintaadatok eltávolítása",
+        "removeSampleDataTitle": "Mintaadatok eltávolítása",
+        "removeSampleDataToastMessage": "Mintaadatok eltávolítva",
+        "removeSearchConsoleConnectionBody": "Eltávolítja a mentett kapcsolatot és az engedélyezési tokeneket ebből a projektből. A már importált Search Console mutatók elérhetők maradnak.",
+        "removeSearchConsoleConnectionDangerLabel": "Search Console leválasztása",
+        "removeSearchConsoleConnectionTitle": "Search Console leválasztása",
+        "removeSearchConsoleConnectionToastMessage": "Search Console leválasztva",
+        "removeTeamMemberBody": "Eltávolítja ezt a tagot a projektből. Ez a fiókját és a többi projekthez való hozzáférését nem érinti.",
+        "removeTeamMemberDangerLabel": "Tag eltávolítása",
+        "removeTeamMemberTitle": "Projekttag eltávolítása",
+        "removeTeamMemberToastMessage": "Projekttag eltávolítva",
+        "resetAccountLimitsBody": "Törli ennek a fióknak a sebességkorlát-gyűjtőit.",
+        "resetAccountLimitsDangerLabel": "Sebességkorlátok visszaállítása",
+        "resetAccountLimitsTitle": "Sebességkorlátok visszaállítása",
+        "resetAccountLimitsToastMessage": "Sebességkorlát-visszaállítás kezdeményezve",
+        "revokeKeyBody": "Minden alkalmazás vagy szkript, amely ezt a kulcsot használja, azonnal leáll. A hozzáférés visszaállításához készíts új kulcsot.",
+        "revokeKeyDangerLabel": "Kulcs visszavonása",
+        "revokeKeyTitle": "API-kulcs visszavonása",
+        "revokeKeyToastMessage": "API-kulcs visszavonva",
+        "revokeMigrationTokenBody": "Ez érvényteleníti az aktuális tokent. Egyetlen vele végzett átvitel sem fog többé működni.",
+        "revokeMigrationTokenDangerLabel": "Token visszavonása",
+        "revokeMigrationTokenTitle": "Migrációs token visszavonása",
+        "revokeMigrationTokenToastMessage": "Migrációs token visszavonva",
+        "rollMigrationTokenBody": "Ez érvényteleníti az aktuális tokent. Egyetlen vele végzett átvitel sem fog többé működni.",
+        "rollMigrationTokenDangerLabel": "Token cseréje",
+        "rollMigrationTokenTitle": "Token cseréje",
+        "rollMigrationTokenToastMessage": "Token lecserélve",
+        "transferProjectOwnershipBody": "Ez a tag lesz a projekt tulajdonosa. A projektszerepköröd adminná változik, és csak az új tulajdonos adhatja át újra a tulajdonjogot.",
+        "transferProjectOwnershipDangerLabel": "Tulajdonjog átadása",
+        "transferProjectOwnershipTitle": "Projekt tulajdonjogának átadása",
+        "transferProjectOwnershipToastMessage": "Projekt tulajdonjoga átadva",
+        "deleteTimelineNoteBody": "Törlöd ezt a jegyzetet? A művelet nem vonható vissza.",
+        "deleteTimelineNoteDangerLabel": "Jegyzet törlése",
+        "deleteTimelineNoteTitle": "Törlöd ezt a jegyzetet?",
+        "deleteTimelineNoteToastMessage": "Jegyzet törölve.",
+        "removeProviderKeyTitle": "Eltávolítod a mentett kulcsot?",
+        "removeProviderKeyBody": "Eltávolítja a mentett kulcsot, és leválasztja ezt a szolgáltatót. A további használatához válassz másik forrást.",
+        "removeProviderKeyDangerLabel": "Kulcs eltávolítása",
+        "removeProviderKeyToastMessage": "Kulcs eltávolítva"
+      },
+      "copy": {
+        "action": "Másolás",
+        "copied": "Kimásolva!",
+        "failed": "A másolás nem sikerült",
+        "id": "ID másolása"
+      },
+      "calendar": {
+        "april": "április",
+        "august": "augusztus",
+        "chooseDate": "Válassz dátumot",
+        "december": "december",
+        "february": "február",
+        "friday": "P",
+        "january": "január",
+        "july": "július",
+        "june": "június",
+        "march": "március",
+        "may": "május",
+        "monthYear": "{year}. {month}",
+        "monday": "H",
+        "nextMonth": "Következő hónap",
+        "november": "november",
+        "october": "október",
+        "previousMonth": "Előző hónap",
+        "saturday": "Szo",
+        "september": "szeptember",
+        "sunday": "V",
+        "thursday": "Cs",
+        "tuesday": "K",
+        "wednesday": "Sze"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (az időzónád szerint)"
+      },
+      "checkStatus": {
+        "completed": "Befejezve",
+        "failed": "Sikertelen",
+        "pending": "Függőben",
+        "running": "Fut"
+      },
+      "countrySelect": {
+        "catalog": "Összes ország",
+        "noResults": "Nincs a keresésnek megfelelő ország.",
+        "searchPlaceholder": "Országok keresése",
+        "tracked": "Követett országok"
+      },
+      "dataTable": {
+        "clearSort": "Rendezés törlése: {column}",
+        "column": "Oszlop",
+        "columns": "Oszlopok",
+        "compact": "Sűrű",
+        "comfortable": "Kényelmes",
+        "density": "Táblázatsűrűség",
+        "hideColumn": "A(z) {column} oszlop elrejtése",
+        "nextPage": "Következő oldal",
+        "number": "{value, number}",
+        "pageRange": "{start, number}-{end, number} / {total, number}",
+        "previousPage": "Előző oldal",
+        "reorderColumn": "{column} oszlop áthelyezése",
+        "reorderListInstructions": "Húzd az átrendezéshez. Billentyűzetről használd az Alt + Fel vagy Le kombinációt.",
+        "reorderInstructions": "Húzd az átrendezéshez. Billentyűzetről használd az Alt + Balra vagy Jobbra kombinációt.",
+        "columnMoved": "{column} áthelyezve a(z) {position, number}. pozícióra.",
+        "resizeColumn": "A(z) {column} oszlop átméretezése",
+        "resizeInstructions": "Húzd az átméretezéshez. Dupla kattintás a visszaállításhoz.",
+        "resetLayout": "Elrendezés visszaállítása",
+        "rows": "Sorok",
+        "rowsPerPage": "Sorok száma oldalanként",
+        "selectRow": "{row} kiválasztása",
+        "selectVisibleRows": "Látható sorok kiválasztása",
+        "collapseRow": "{row} összecsukása",
+        "expandRow": "{row} kibontása",
+        "showColumn": "A(z) {column} oszlop megjelenítése",
+        "sortAscending": "A(z) {column} rendezése növekvő sorrendbe",
+        "sortDescending": "A(z) {column} rendezése csökkenő sorrendbe",
+        "standard": "Normál",
+        "toggleColumns": "Oszlopok ki-/bekapcsolása"
+      },
+      "drawer": {
+        "close": "Oldalpanel bezárása"
+      },
+      "emailCapture": {
+        "emailAddress": "E-mail-cím",
+        "joining": "Csatlakozás...",
+        "submitFailed": "Most nem lehet csatlakozni.",
+        "validation": {
+          "emailInvalid": "Adj meg egy érvényes e-mail-címet.",
+          "emailTooLong": "Adj meg {maximum, plural, one {# karakternél} other {# karakternél}} rövidebb e-mail-címet.",
+          "workEmail": "Használd a munkahelyi e-mail-címedet."
+        }
+      },
+      "expandableCard": {
+        "expand": "Kibontás",
+        "expandNamed": "A(z) {title} kibontása"
+      },
+      "expiryChoice": {
+        "label": "Lejárat"
+      },
+      "menuMultiSelect": {
+        "noResults": "Nincs találat",
+        "searchPlaceholder": "Keresés...",
+        "selected": "{count, plural, one {# kijelölve} other {# kijelölve}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Több lehetőség is elérhető. Gépelj a kereséshez.",
+        "noResults": "Nincs találat",
+        "searchPlaceholder": "Keresés..."
+      },
+      "modal": {
+        "close": "Párbeszédablak bezárása"
+      },
+      "password": {
+        "hide": "Jelszó elrejtése",
+        "show": "Jelszó megjelenítése"
+      },
+      "sheet": {
+        "close": "Panel bezárása"
+      },
+      "status": {
+        "blocked": "Blokkolva",
+        "cancelled": "Megszakítva",
+        "cancelling": "Megszakítás alatt",
+        "completed": "Befejezve",
+        "deferred": "Elhalasztva",
+        "fallback": "Állapot",
+        "notConfirmed": "Nincs megerősítve",
+        "partial": "Részleges",
+        "primary": "Elsődleges",
+        "queued": "Sorban áll",
+        "running": "Fut",
+        "skipped": "Kihagyva",
+        "succeeded": "Sikeres",
+        "connected": "Csatlakoztatva",
+        "needsReauth": "Újracsatlakozás szükséges",
+        "ready": "Kész",
+        "planned": "Tervezett",
+        "optional": "Opcionális",
+        "success": "Sikeres",
+        "failed": "Sikertelen",
+        "matches": "Egyezik",
+        "wrongUrl": "Hibás URL",
+        "disabled": "Letiltva",
+        "create": "Létrehozás",
+        "update": "Frissítés",
+        "delete": "Törlés",
+        "import": "Importálás",
+        "export": "Exportálás",
+        "login": "Bejelentkezés"
+      },
+      "tagAdder": {
+        "action": "Címke hozzáadása",
+        "cancel": "Címke hozzáadásának elvetése",
+        "enter": "Enter",
+        "input": "Új címke neve",
+        "validation": {
+          "required": "Adj meg egy címkenevet.",
+          "tooLong": "A címkenév legfeljebb {maximum, plural, one {# karakter} other {# karakter}} lehet."
+        }
+      },
+      "theme": {
+        "dark": "Sötét",
+        "label": "Téma",
+        "light": "Világos",
+        "system": "Rendszer"
+      },
+      "toast": {
+        "undo": "Visszavonás",
+        "undoFailed": "A visszavonás nem sikerült. Próbáld újra."
+      },
+      "toolbarSearch": {
+        "clear": "{label} törlése"
+      },
+      "noticeMotion": {
+        "pause": "Görgetés szüneteltetése",
+        "resume": "Görgetés folytatása"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Versenytárs-összevetés",
+      "choose": "Válassz mentett összevetést",
+      "remember": "Összevetés megjegyzése",
+      "clear": "Megjegyzett összevetés törlése",
+      "saved": "Az összevetés megjegyezve. A dashboard alapbeállítása nem változik.",
+      "cleared": "Megjegyzett összevetés törölve.",
+      "conflict": "A preferenciák megváltoztak. Töltsd újra, mielőtt elmented ezt a hivatkozást.",
+      "saveError": "Az összevetés megjegyzése nem sikerült. A meglévő beállításod megmarad.",
+      "desktop": "Asztali",
+      "mobile": "Mobil",
+      "title": "Versenytársi share of voice",
+      "unknown": "Ismeretlen",
+      "domain": "Domain",
+      "current": "Aktuális",
+      "baseline": "Kiindulási alap",
+      "change": "Változás",
+      "percentagePoints": "{value} százalékpont",
+      "fixedCohort": "Mindkét időszakban ugyanazzal a(z) {count} kijelölt követési céllal és ugyanazokkal a rögzített volumensúlyokkal számolunk.",
+      "comparisonCoverage": "Összevethető célok: {comparable} / {expected}. A változások nem érhetők el, ha a teljes kijelölt kohorsz nem hasonlítható össze.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Meghatározott: {measured} / {expected}. Megfigyelt lefedettség: {observed}. Friss lefedettség: {fresh}.",
+      "asOf": "Jelentés időpontja:",
+      "baselineAsOf": "Kért kiindulási referenciaidőpont:",
+      "providerConnected": "Rangsorolási szolgáltató van csatlakoztatva. Ez a lekérés nem indít ellenőrzéseket.",
+      "providerMissing": "Nincs rangsorolási adatforrás beállítva. A tárolt megfigyelések olvashatók maradnak.",
+      "state": {
+        "missing": "Válassz egy mentett összevetést az eredmények megtekintéséhez.",
+        "invalid": "Ez az összevetési link érvénytelen. Válassz egy mentett összevetést.",
+        "unavailable": "Ez a mentett összevetés nem érhető el. Válassz másik összevetést.",
+        "capacity": "Ez az összevetés túl sok célt tartalmaz. Válassz egy kisebb mentett összevetést."
+      },
+      "reloadRevision": "Aktuális preferencia-revízió áttekintése",
+      "reloadUnavailable": "Nem érhető el újabb kompatibilis preferencia. Töltsd újra az oldalt a hatókör áttekintéséhez.",
+      "reviewRevision": "A(z) {revision}. revízió betöltve. Nézd át a kiválasztott összevetést, majd a véglegesítéshez válaszd a „Megjegyzés” vagy a „Törlés” lehetőséget.",
+      "emptyTitle": "Nincs mentett összevetés",
+      "emptyDescription": "Állíts be és ments el egy összevetést a „Versenytársak” oldalon, hogy itt használni tudd.",
+      "configureComparison": "Összevetés beállítása"
+    },
+    "conversions": {
+      "connect": "Analitika csatlakoztatása",
+      "primary": "Elsődleges",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konverziós forrás"
+    },
+    "dashboardLayout": {
+      "title": "Dashboard testreszabása",
+      "presentationOnly": "Csak személyes megjelenítés. Az ütemezések és a fizetett ellenőrzések nem változnak.",
+      "preset": "Dashboard-előbeállítás",
+      "resetPreset": "Visszaállítás előbeállításra",
+      "show": "A(z) {title} megjelenítése",
+      "hide": "A(z) {title} elrejtése",
+      "moveUp": "A(z) {title} felfelé mozgatása",
+      "moveDown": "A(z) {title} lefelé mozgatása",
+      "reorder": "A(z) {title} átrendezése",
+      "reorderHint": "Húzd a fogantyút, vagy használd a nyílbillentyűket, a Home és az End gombot az átrendezéshez.",
+      "widgetHelp": "A(z) {title} leírása",
+      "save": "Mentés",
+      "cancel": "Mégse",
+      "saving": "Megjelenítési beállítások mentése.",
+      "conflict": "A beállítások máshol megváltoztak. A piszkozatod megmarad; nézd át az aktuális elrendezést mentés előtt.",
+      "saveError": "A mentés nem sikerült. A piszkozatod és a korábbi alapbeállítás megmarad.",
+      "saved": "Megjelenítési beállítások mentve.",
+      "moved": "A(z) {title} áthelyezve a(z) {position}. pozícióba.",
+      "shellUnavailable": "A kontextus nem érhető el. Ez nem nullát jelent.",
+      "widgetUnavailable": "Ennek a szakasznak a tárolt jelentése nem érhető el.",
+      "widgetNoData": "Nincs megjeleníthető adat",
+      "widgetLoading": "Tárolt jelentés betöltése...",
+      "widgetError": "Ezt a szakaszt nem sikerült beolvasni. A többi szakasz továbbra is elérhető.",
+      "span": "A(z) {title} szélessége",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Organikus mutatók",
+          "description": "A tárolt organikus mutatók olvasása verziójukkal, lefedettségükkel és összevethető kohorszukkal."
+        },
+        "position_trend": {
+          "label": "Pozícióelőzmények",
+          "description": "Eredeti megfigyelési dátumok és kompatibilis pozitív pozíciók megjelenítése, a hiányok megőrzésével."
+        },
+        "position_distribution": {
+          "label": "Pozíciómegoszlás",
+          "description": "Megerősített organikus pozíciók csoportosítása; az ismeretlen találatok nem szintetikus pozíciók."
+        },
+        "recent_targets": {
+          "label": "Legutóbbi célok",
+          "description": "A nemrég hozzáadott célok megjelenítése a feloldott keresési hatókörben."
+        },
+        "data_source": {
+          "label": "Adatforrás",
+          "description": "Tárolt kapcsolat- és szolgáltatói információk olvasása; a megjelenítés nem indít ellenőrzést."
+        },
+        "by_market": {
+          "label": "Piacok szerint",
+          "description": "Külön piaci jelentések olvasása a közös időtartományban és szűrőkkel."
+        },
+        "movers": {
+          "label": "Elmozdulások",
+          "description": "Összevethető változások, valamint külön belépési, kilépési és ismeretlen állapotok olvasása."
+        },
+        "local_business_results": {
+          "label": "Helyi Google-találatok",
+          "description": "Térképes vállalkozástalálatok a normál Google-találatok között, egy manuálisan kiválasztott, megerősített fióktelephez."
+        },
+        "competitor_comparison": {
+          "label": "Versenytárs-összevetés",
+          "description": "A kifejezetten kiválasztott versenytárs-hatókör olvasása; ez nem a teljes piac."
+        },
+        "visibility_history": {
+          "label": "Láthatósági előzmények",
+          "description": "Verziózott tárolt láthatósági előzmények olvasása, ha kompatibilis jelentés érhető el."
+        },
+        "contributors": {
+          "label": "Hozzájáruló tényezők",
+          "description": "A célok hozzájárulásainak olvasása az elsődleges riportból, nem kliensoldali számításból."
+        },
+        "quality_history": {
+          "label": "Minőségi előzmények",
+          "description": "Megfigyelt, friss és összevethető darabszámok külön olvasása a tárolt minőségi riportokból."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Napi backlink-autoritási előzmények a projekt domainjéhez. A megjelenítési beállítások nem változtatják meg az adatgyűjtést."
+        },
+        "organic_conversions": {
+          "label": "Organikus konverziók",
+          "description": "A dashboard időszakának konverziói, napi trenddel és a legjobb oldalokkal."
+        },
+        "seo_cost": {
+          "label": "SEO-költség",
+          "description": "A projekt e havi hányada a szolgáltatói műveletekből, az előfizetésekből és az egyszeri költségekből."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Projekt-olvasási hozzáférés szükséges.",
+        "preset_mismatch": "A szekció használatához válaszd ki a hozzá tartozó dashboard-előbeállítást.",
+        "missing_competitors_access": "Versenytárs-olvasási hozzáférés szükséges.",
+        "missing_local_subject": "Válassz ki manuálisan egy üzleti identitás-revíziót a „Helyi SEO” nézethez.",
+        "foreign_local_subject": "A kiválasztott vállalkozás nem ehhez a projekthez tartozik.",
+        "missing_competitor_scope": "Válassz ki manuálisan egy versenytárs-összevetési hatókört.",
+        "foreign_competitor_scope": "A versenytárs-hatókör nem ehhez a projekthez tartozik.",
+        "missing_capability": "Ez a szekció ehhez a projekthez még nem érhető el."
+      },
+      "shell": {
+        "scope": "Közös keresési hatókör",
+        "mode": "Projektmód",
+        "health": "Ellenőrzés állapota",
+        "budget": "Költségkeret állapota",
+        "coverage": "Adatlefedettség"
+      },
+      "presets": {
+        "general": "Általános",
+        "local": "Helyi SEO",
+        "competitors": "Versenytársak"
+      },
+      "spans": {
+        "standard": "Normál",
+        "wide": "Széles"
+      },
+      "setDefault": "Beállítás alapértelmezettként",
+      "defaultSaved": "Az alapértelmezett dashboardod elmentve.",
+      "reviewCurrent": "A jelenlegi mentett elrendezés áttekintése",
+      "keepDraft": "Piszkozatom megtartása",
+      "useCurrent": "A jelenlegi elrendezés használata",
+      "readOnly": "Csak olvasható projekt. A megjelenítési beállítások személyesek maradnak.",
+      "healthClear": "Az elmúlt 24 órában nem volt sikertelen ellenőrzés.",
+      "budgetBlocked": "A fizetős ellenőrzéseket a jelenlegi költségkeret blokkolja.",
+      "budgetReadOnly": "A mentett jelentések megtekintése nem indít fizetős ellenőrzést.",
+      "coverageSummary": "{expected} kulcsszóból {measured} esetében van eredmény.",
+      "coverageEmpty": "Adj hozzá kulcsszavakat, hogy itt lásd a pozícióidat.",
+      "coverageFilteredEmpty": "Ehhez a nézethez nincs illeszkedő kulcsszó.",
+      "rankingEmptyTitle": "Még nincs rangsorolási adat",
+      "rankingEmptyWaiting": "A pozíciók itt jelennek meg, miután egy ellenőrzés használható eredményt ad.",
+      "rankingEmptyFailed": "Az első pozícióellenőrzés sikertelen volt, ezért ebben a nézetben nincs megjeleníthető eredmény.",
+      "rankingEmptyRunDetails": "Ellenőrzés részleteinek megtekintése",
+      "rankingEmptyFailedRuns": "Sikertelen futások megtekintése",
+      "freshnessUnknown": "A frissesség lefedettsége ismeretlen.",
+      "freshCoverage": "Friss, feloldott célok: {count}.",
+      "invalidPreset": "Ez a dashboard-előbeállítás nem érhető el. Válassz elérhető előbeállítást.",
+      "scopeNotMeasured": "Ez a hatókör nincs meghatározva. Nem számítottunk ki pozíciómutatót.",
+      "widgetLoadOnSave": "Mentsd az elrendezést, hogy a szakasz adatai betöltődjenek.",
+      "healthUnknown": "Az ellenőrzés állapota nem érhető el. Ebből nem következik, hogy nem volt sikertelen ellenőrzés.",
+      "budgetUnknown": "A költségkeret állapota ismeretlen. Ez a nézet nem indít fizetős ellenőrzést.",
+      "preferenceUnavailable": "A tárolt dashboard-elrendezés ebben a verzióban nem érhető el.",
+      "preferencePreserved": "A tárolt elrendezésed és a piszkozatod megmarad. A mentés tiltva van, amíg egy kompatibilis, aktuális revíziót át nem nézel.",
+      "reloadPreference": "Tárolt elrendezés újratöltése",
+      "preferenceReloadFailed": "A tárolt elrendezést nem sikerült újratölteni. A piszkozatod megmarad.",
+      "preferenceRevision": "Az elrendezés aktuális revíziója: {revision}",
+      "unsavedDraft": "Mentetlen elrendezéspiszkozat. A tárolt elrendezés nem változott.",
+      "viewDetails": "Erről a nézetről",
+      "viewHelp": "Ez a nézet mentett eredményeket mutat. Ellenőrzést nem futtat.",
+      "viewHelpClose": "Bezárás"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# perc} other {# perc}}",
+      "hours": "{count, plural, one {# óra} other {# óra}}",
+      "days": "{count, plural, one {# nap} other {# nap}}",
+      "weeks": "{count, plural, one {# hét} other {# hét}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Vissza az alkalmazásba",
+        "description": "A pozíciókövető nem tudta befejezni ezt a kérést. Próbáld újra, vagy térj vissza az alkalmazásba, amíg ez az oldal helyreáll.",
+        "retry": "Újrapróbálás",
+        "status": "500 - szerverhiba",
+        "title": "A pozíciókövető hibába ütközött"
+      },
+      "notFound": {
+        "backToApp": "Vissza az alkalmazásba",
+        "description": "Ezt az oldalt áthelyezhették, vagy lehet, hogy sosem létezett.",
+        "status": "404 - nem található",
+        "title": "Ez az oldal nem érhető el"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "A telepítés költési kerete kimerült.",
+      "budgetMissing": "Hiányzik a projekt költési kerete. Kérd meg a projekt tulajdonosát, hogy a „Beállítások > Használat” lapon állítson be havi keretet.",
+      "genericFallback": "A műveletet nem sikerült elvégezni.",
+      "rateLimited": "Túl sok a kérés. Próbáld újra később.",
+      "serverComponentDigest": "Az ellenőrzés nálunk nem sikerült (hivatkozás: {digest}). Próbáld újra egy pillanat múlva.",
+      "staleDeployment": "A bisibility frissült, miközben ez az oldal nyitva volt. A folytatáshoz töltsd újra az alkalmazást. Minden nem mentett módosítás elvész.",
+      "verificationFailed": "Az ellenőrzés nem sikerült. Próbáld újra.",
+      "usageReconciliationRequired": "A szolgáltatói használat nincs teljesen megerősítve. Újabb fizetős kérés előtt nézd át, és egyeztesd a használat előzményeit."
+    },
+    "firstCheck": {
+      "action": "Első ellenőrzés indítása",
+      "cancel": "Mégse",
+      "confirm": "Megerősítés és indítás",
+      "loading": "Futásadatok betöltése...",
+      "manualRunDescription": "Ez a kézi futás most indít ellenőrzéseket, az ütemezésen kívül.",
+      "providerOrder": "Szolgáltatói tartaléksorrend",
+      "providerOrderAriaLabel": "A SERP-szolgáltatók tartaléksorrendje",
+      "retry": "Újrapróbálás",
+      "starting": "Indítás...",
+      "title": "Első ellenőrzés indítása",
+      "unavailable": "A futás adatai nem érhetők el.",
+      "errors": {
+        "checkInProgress": "Ehhez a kulcsszóhoz már folyamatban van egy pozícióellenőrzés.",
+        "keywordArchived": "Ez a kulcsszó már nem érhető el pozícióellenőrzésre.",
+        "loadPlan": "A futás adatait nem sikerült betölteni.",
+        "marketInactive": "Ez a piac inaktív, ezért nem futtatható rajta pozícióellenőrzés.",
+        "start": "Az első pozícióellenőrzést nem sikerült elindítani."
+      },
+      "notices": {
+        "budgetExhausted": "A havi pozícióellenőrzési költségkeret betelt.",
+        "noneReady": "Nincs első ellenőrzésre kész kulcsszó.",
+        "providerMissing": "Ellenőrzés előtt válassz adatforrást.",
+        "raiseBudget": "Költségkeret emelése",
+        "sampleProject": "A mintaprojektek nem futtatnak valódi ellenőrzést.",
+        "reviewUsage": "Használat áttekintése"
+      },
+      "scope": {
+        "allReady": "Összes kész ({count, number})",
+        "budget": "Keret",
+        "depth": "Mélység",
+        "depthValue": "Top {value, number}",
+        "desktop": "Asztali",
+        "device": "Eszköz",
+        "engine": "Kereső",
+        "google": "Google",
+        "firstKeyword": "Első kulcsszó",
+        "frequency": "Gyakoriság",
+        "location": "Helyszín",
+        "mobile": "Mobil",
+        "runAriaLabel": "Futás hatóköre - {count, number} {count, plural, one {kulcsszó} other {kulcsszó}} kész",
+        "title": "Ellenőrzés hatóköre",
+        "queueDetail": "Az első kulcsszó ellenőrzése azonnal elindul; a fennmaradó {count, number} {count, plural, one {kulcsszó bekerül} other {kulcsszó bekerül}} az ellenőrzési sorba."
+      },
+      "frequency": {
+        "custom_cron": "Egyéni cron",
+        "daily": "Naponta",
+        "manual": "Kézi",
+        "monthly": "Havonta",
+        "paused": "Szüneteltetve",
+        "weekly": "Hetente"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} / {cap}",
+        "budgetWithoutCap": "{spent} ebben a hónapban",
+        "estimated": "Becsült költség",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Az alkalmazás nem tudta megjeleníteni ezt az oldalt. Töltsd újra, és próbáld meg ismét.",
+      "retry": "Alkalmazás újratöltése",
+      "title": "Valami hiba történt"
+    },
+    "humanVerification": {
+      "ariaLabel": "Emberi mivolt ellenőrzése",
+      "complete": "Az ellenőrzés kész.",
+      "expired": "Az ellenőrzés lejárt. Végezd el újra.",
+      "failed": "Az ellenőrzés nem sikerült. Próbáld újra.",
+      "unavailable": "Az emberi mivolt ellenőrzése jelenleg nem érhető el."
+    },
+    "language": {
+      "english": "Angol",
+      "label": "Nyelv"
+    },
+    "localMonitors": {
+      "title": "Helyi figyelők",
+      "create": "Figyelő létrehozása",
+      "edit": "Figyelő szerkesztése",
+      "definition": "Figyelőkonfiguráció",
+      "subject": "Üzleti helyszín",
+      "manageSubjects": "Üzleti helyszínek kezelése",
+      "reviewIntegrations": "Szolgáltatók áttekintése",
+      "setupOnly": "A figyelő mentése a konfigurációját rögzíti. Ellenőrzést nem indít, és nem jár költséggel.",
+      "noSubjects": "Először adj hozzá egy aktív üzleti helyszínt, majd válaszd ki manuálisan.",
+      "moreSubjects": "További üzleti helyszínek",
+      "useCurrentIdentity": "A jelenlegi helyszínidentitás használata",
+      "keywords": "Kulcsszavak",
+      "searchKeywords": "Meglévő kulcsszavak keresése",
+      "search": "Keresés",
+      "selectedKeywords": "{count} kiválasztva (legfeljebb 20)",
+      "noKeywords": "Ezen az oldalon nincs kulcsszó. Próbálj másik keresést.",
+      "moreKeywords": "További kulcsszavak",
+      "targetCount": "{count} kulcsszó-pont kombináció (legfeljebb 100)",
+      "validation": "Ellenőrizd a nevet, a helyszínt, a kulcsszavakat, a koordinátákat, a támogatott nyelvet, az operációs rendszert, a térképnagyítást és a legfeljebb 100 követési célra vonatkozó korlátot.",
+      "save": "Konfiguráció mentése",
+      "saving": "Mentés…",
+      "cancel": "Mégse",
+      "status": "Állapot",
+      "points": "Pontok",
+      "revision": "Revízió",
+      "visibility": "Figyelők megjelenítése",
+      "activeOnly": "Aktív figyelők",
+      "includingArchived": "Archivált figyelőkkel együtt",
+      "moreMonitors": "További figyelők",
+      "empty": "Még nincs figyelő. Hozz létre egyet egy meglévő üzleti helyszínnel.",
+      "readOnly": "Ezt a konfigurációt megtekintheted. A projekt szerkesztője módosíthatja.",
+      "readError": "A mentett adatokat nem sikerült betölteni. Próbáld újra.",
+      "back": "Vissza a figyelőkhöz",
+      "archive": "Archiválás",
+      "archiveConfirm": "Archiválod ezt a figyelőt? A konfigurációja és az előzményei megmaradnak.",
+      "confirmArchive": "Archiválás megerősítése",
+      "mode": "Mentett ütemezési terv",
+      "launchUnavailable": "Ebből a figyelőből még nem indíthatsz ellenőrzést. A szolgáltatók elérhetőségét a Szolgáltatók nézetben nézheted meg.",
+      "configuredPoints": "Beállított pontok",
+      "pointHelp": "Ezek a mentett mintavételi koordináták. Eredmény csak akkor lesz, ha egy futást kifejezetten ehhez a figyelőrevízióhoz kapcsolsz.",
+      "point": "Pont",
+      "row": "Sor",
+      "column": "Oszlop",
+      "result": "Rögzített eredmény",
+      "resultUnavailable": "Nem érhető el",
+      "definitionHistory": "Konfiguráció előzményei",
+      "revisionNumber": "{revision}. revízió",
+      "showHistory": "Mentett revíziók megjelenítése",
+      "moreHistory": "Korábbi revíziók",
+      "axesHelp": "Válassz operációs rendszert és térképnagyítást a Mapshoz. A módosított beállítások mentése új revíziót hoz létre; ellenőrzés előtt nézd meg a költségét, és erősítsd meg újra.",
+      "fields": {
+        "name": "Név",
+        "latitude": "Középpont földrajzi szélessége",
+        "longitude": "Középpont földrajzi hosszúsága",
+        "language": "Keresési nyelvkód",
+        "spacing": "Ponttávolság (méter)",
+        "cutoff": "Találatok maximuma pontonként",
+        "surface": "Keresési felület",
+        "device": "Eszköz",
+        "grid": "Rácsméret",
+        "subjectReference": "Üzleti helyszín hivatkozása",
+        "identityRevision": "Helyszínidentitás revíziója",
+        "engine": "Keresőmotor",
+        "resultKind": "Találattípus",
+        "rankScale": "Pozícióskála",
+        "operatingSystem": "Operációs rendszer",
+        "zoom": "Térképnagyítás",
+        "calendarReference": "Naptárhivatkozás",
+        "calendarEpoch": "Naptárverzió",
+        "frequency": "Gyakoriság",
+        "cron": "Cron-kifejezés",
+        "timeOfDay": "Napi időpont",
+        "timezone": "Naptár időzónája",
+        "jitter": "Ütemezési szórás",
+        "configuredDepth": "Beállított naptármélység",
+        "providerPolicy": "Beállított szolgáltatói szabályzat",
+        "retainedGrid": "7 × 7 (megőrzött előzmény)",
+        "gridPilotHelp": "A kísérleti változat az 1 × 1-es, a 3 × 3-as és az 5 × 5-ös rácsot támogatja. Nagyobb rácshoz külön hatókör- és keretjóváhagyás kell."
+      },
+      "surfaces": {
+        "maps": "Maps-találatok",
+        "local_finder": "Local Finder-találatok"
+      },
+      "devices": {
+        "desktop": "Asztali",
+        "mobile": "Mobil",
+        "unknown": "Ismeretlen eszköz"
+      },
+      "states": {
+        "active": "Aktív",
+        "archived": "Archivált"
+      },
+      "modes": {
+        "archived": "Archivált ütemezés",
+        "manual": "Kézi",
+        "paused": "Szüneteltetve",
+        "scheduled": "Tervezett ütemezés",
+        "unknown": "Ismeretlen"
+      },
+      "readiness": {
+        "archived": "Ez a figyelő archiválva van.",
+        "subject_changed": "Az üzleti helyszín megváltozott. Nézd át, és ments új revíziót.",
+        "keyword_changed": "Egy kiválasztott kulcsszó megváltozott, vagy már nem érhető el. Nézd át a kijelölést.",
+        "manual": "Nincs bekapcsolva ismétlődő végrehajtás.",
+        "paused": "A mentett ütemezési terv szünetel.",
+        "schedule_archived": "A mentett ütemezés archiválva van. A kézi ellenőrzések továbbra is ezt a figyelőt használják.",
+        "definition_changed": "Az ütemezés egy korábbi konfigurációra hivatkozik.",
+        "calendar_changed": "A naptár megváltozott, vagy nem érhető el. Ütemezés előtt nézd át."
+      },
+      "errors": {
+        "conflict": "A mentett konfiguráció megváltozott. Töltsd be újra, és nézd át, mielőtt újra mented.",
+        "invalid": "Néhány konfigurációs mező érvénytelen. Nézd át az űrlapot.",
+        "forbidden": "Már nincs jogosultságod a projekt módosítására.",
+        "unavailable": "A kért helyszín vagy figyelő nem érhető el. Töltsd újra, és próbáld meg újra."
+      },
+      "reload": "Aktuális konfiguráció újratöltése",
+      "capturedScope": "Mentett mérési hatókör",
+      "capturedCalendar": "Mentett naptár",
+      "noSavedCalendar": "Ehhez az ütemezési tervhez nincs mentett naptár.",
+      "unrestricted": "Korlátlan",
+      "notSet": "Nincs beállítva",
+      "metres": "{count} m",
+      "minutes": "{count} perc",
+      "resultKinds": {
+        "local_pack": "Helyi találatcsomag",
+        "map_listing": "Maps-bejegyzés",
+        "listing": "Local Finder-bejegyzés"
+      },
+      "rankScales": {
+        "pack_slot": "Helyi találatcsomag helye",
+        "maps_organic": "Organikus pozíció a Maps felületén",
+        "finder_organic": "Organikus pozíció a Local Finder felületén",
+        "finder_group": "Local Finder-bejegyzéscsoport (hirdetési helyekkel)"
+      },
+      "frequencies": {
+        "daily": "Naponta",
+        "weekly": "Hetente",
+        "monthly": "Havonta",
+        "custom_cron": "Egyéni cron"
+      },
+      "manual": {
+        "title": "Figyelő futtatása",
+        "help": "Válassz kapcsolatot, nézd át a teljes feladatszámot és a szolgáltatói díjat, majd erősítsd meg. A panel megnyitása vagy a mentett állapot újratöltése nem küld kérést a szolgáltatónak.",
+        "connection": "Szolgáltatói kapcsolat",
+        "chooseConnection": "Kapcsolat kiválasztása",
+        "noConnection": "A figyelő futtatásához csatlakoztass egy támogatott szolgáltatót a „Szolgáltatók” menüben.",
+        "preview": "Futás áttekintése",
+        "consent": "Szolgáltatói díj megerősítése",
+        "taskCount": "Ez a futás {count} kulcsszó-pont feladatot küld be.",
+        "expires": "Az árajánlat lejár: {time}",
+        "consentHelp": "A megerősítés csak ezt a futást engedélyezi. Ütemezést nem kapcsol be.",
+        "confirmLaunch": "Megerősítés és indítás",
+        "refreshRecorded": "Mentett állapot újratöltése",
+        "noRun": "Még nincs mentett futás.",
+        "recordedRun": "Legutóbbi mentett futás",
+        "progress": "{total} feladatból {complete} kész",
+        "receiptHelp": "Az ismeretlen állapotú elfogadás tisztázatlan marad. Az újratöltés nem adja fel újra a feladatot, és nem gyűjti be a szolgáltató eredményeit.",
+        "keyword": "Kulcsszó",
+        "point": "Pont",
+        "coordinate": "Koordináták",
+        "status": "Mentett állapot",
+        "pointNumber": "{number}. pont",
+        "unknown": "Ismeretlen",
+        "nativeCents": "USA-cent",
+        "errors": {
+          "forbidden": "Ezt a figyelőt nem indíthatod el.",
+          "invalid": "Ellenőrizd a futás kiválasztott beállításait.",
+          "conflict": "A figyelő vagy a kapcsolata megváltozott. Nézz át egy új futást.",
+          "expired": "Az árajánlat lejárt. Nézz át egy új futást.",
+          "unavailable": "Ez a futás jelenleg nem érhető el. Újrapróbálás előtt töltsd újra a mentett állapotot."
+        },
+        "unavailable": {
+          "capability_unregistered": "Ez a helyi keresési képesség nincs a rendszerben. Válassz támogatott konfigurációt.",
+          "connection_unavailable": "Ez a kapcsolat nem érhető el. Nézd meg a Szolgáltatók menüben.",
+          "unsupported": "A szolgáltató nem támogatja ezt a figyelőkonfigurációt. Módosítsd a keresési beállításait.",
+          "pricing_unavailable": "A teljes szolgáltatói díj ismeretlen. Fizetős futás nem indulhat.",
+          "worker_unavailable": "A végrehajtó feldolgozó ki van kapcsolva. Futás sorba állítása előtt kapcsold be."
+        },
+        "states": {
+          "awaiting_dispatch": "Indításra vár",
+          "cancelled": "Megszakítva",
+          "needs_provider_evidence": "A szolgáltatói elfogadás ismeretlen",
+          "pending_reconciliation": "A bizonyíték áttekintést igényel",
+          "accounting_pending": "Szolgáltatói díj megerősítése folyamatban",
+          "awaiting_collection": "Elfogadva; eredményre vár",
+          "owner_release_pending": "Mentett eredmény véglegesítése",
+          "complete": "Kész",
+          "unavailable": "Nem érhető el"
+        },
+        "queue": {
+          "queued": "A futás sorban van. Indítás előtt a feldolgozó újra ellenőrzi a jóváhagyott hatókört és az árat.",
+          "running": "A feldolgozó ezt a futást dolgozza fel.",
+          "blocked": "Ez a futás áttekintést igényel. A mentett eredmények és a tisztázatlan díjak megmaradnak.",
+          "complete": "A feldolgozó befejezte ezt a futást."
+        },
+        "loadingRecorded": "Mentett állapot betöltése…",
+        "activationRequired": "A művelethez aktiválj egy fizetős csomagot."
+      },
+      "recurring": {
+        "title": "Ismétlődő helyi mérések",
+        "loading": "Tárolt ütemezés betöltése…",
+        "unavailable": "Az ütemezést nem sikerült áttekinteni. Töltsd újra, és ellenőrizd a hozzáférést, a forrás változásait vagy a feldolgozó konfigurációját.",
+        "disabled": "A helyi ellenőrzések automatikus futtatása ezen a telepítésen ki van kapcsolva. Jóváhagyás előtt egy üzemeltetőnek kifejezetten engedélyeznie kell a meglévő feldolgozót. A tárolt futások olvashatók maradnak.",
+        "calendar": "Naptár",
+        "chooseCalendar": "Meglévő naptár kiválasztása",
+        "projectTimezone": "A projekt időzónája",
+        "connection": "Saját kulcsos kapcsolat",
+        "chooseConnection": "Kapcsolat kiválasztása",
+        "perOccurrence": "Mérésenkénti maximum (USD)",
+        "total": "Teljes kibocsátási plafon (USD)",
+        "maximumOccurrences": "Mérések maximális száma",
+        "validUntil": "Jóváhagyás vége (a helyi időd szerint)",
+        "invalid": "Nézd át a kötelező mezőket és a korlátokat.",
+        "policy": "Hagyd jóvá pontosan ezt a rácsot és naptárt. Minden esedékes mérés friss árajánlatot kap a rögzített árváltozat szerint, a felső korláton belül. A teljesen kimaradt időközöket a rendszer nem pótolja; a bizonytalan kimenetelű, már elfogadott feladat megakadályozza az újbóli megvásárlást. A kiadott árajánlatok óvatosan számolva akkor is terhelik a teljes felső korlátot, ha egyetlen feladatot sem küldünk el.",
+        "review": "Ismétlődő jóváhagyás áttekintése",
+        "next": "Következő beállított alkalom",
+        "validThrough": "A jóváhagyás vége",
+        "issuedCeiling": "Kiadott árajánlat-felhatalmazás",
+        "status": "Tárolt állapot",
+        "noApproval": "Ennél az ütemezési tervnél nincs érvényben jóváhagyás az ismétlődő fizetős futásokhoz.",
+        "tooManyChoices": "A választható elemek száma meghaladja az űrlap korlátját. Áttekintés előtt szűkítsd vagy archiváld a naptárakat és a kapcsolatokat.",
+        "pause": "Jövőbeli mérések szüneteltetése",
+        "reviewNotice": "Ez a megerősítés a választott lejáratig és a megadott korlátokig engedélyezi a jövőbeli méréseket. Most nem küld kérést a szolgáltatónak.",
+        "capturedCalendar": "Naptár: {frequency}, {timezone}",
+        "quoted": "Aktuális pontos árajánlat",
+        "approve": "Ismétlődő mérések jóváhagyása",
+        "cancel": "Mégse",
+        "states": {
+          "active": "Aktív felhatalmazás",
+          "blocked": "Blokkolva; nézd át újra",
+          "finished": "A felhatalmazás lezárult"
+        },
+        "frequencies": {
+          "daily": "napi",
+          "weekly": "heti",
+          "monthly": "havi",
+          "custom_cron": "egyéni naptár"
+        },
+        "activationRequired": "A művelethez aktiválj egy fizetős csomagot."
+      },
+      "results": {
+        "title": "Futáseredmények",
+        "history": "Futáselőzmények",
+        "rank": "Minősített üzleti pozíció",
+        "unknown": "Ismeretlen",
+        "evidence": "Bizonyíték",
+        "freshness": "Frissesség",
+        "observedAt": "Megfigyelés ideje",
+        "receipt": "Visszaigazolás állapota",
+        "points": "Mért pontok",
+        "grid": "Mintavételezett pontrács",
+        "business": "Vállalkozás",
+        "nativeGroup": "Natív csoportpozíció",
+        "nativeAbsolute": "Natív abszolút pozíció",
+        "promotion": "Kiemelés",
+        "identityMatch": "Identitásillesztés",
+        "pointEvidence": "Megőrzött pontbejegyzések",
+        "scope": "Rögzített hatókör",
+        "reason": "Minőség oka",
+        "none": "Nincs",
+        "observedRank": "Megfigyelt pozíció a hatókör minősítése előtt",
+        "loading": "Megőrzött bizonyíték betöltése…",
+        "seedHelp": "A koordináták a szolgáltató által visszaigazolt lekérdezési kiindulópontok, nem a megfigyelő pontos földrajzi helyének bizonyítékai. A hiányzó visszaigazolás ismeretlen marad.",
+        "unavailable": "Ez a mentett futás a kiválasztott projekthez, figyelőhöz vagy időponthoz nem érhető el.",
+        "empty": "Még nincs mentett futás. Futáshoz kifejezett előnézet és költségmegerősítés kell.",
+        "asOf": "Jelentés vonatkoztatási ideje",
+        "accountingHelp": "A bizonyíték a jelentés vonatkoztatási ideje szerinti. A visszaigazolás és a könyvelés a mostani állapotot mutatja.",
+        "topN": "Megfigyelt Top {n}",
+        "observedCoverage": "Megfigyelt lefedettség",
+        "dataCoverage": "Friss adatlefedettség",
+        "bounds": "Minta határai",
+        "comparisonHelp": "A frissesség a projekt jelenlegi szabályzatát és a figyelő eredeti, mentett célbeállítását használja. Az összehasonlításhoz kompatibilis, rögzített hatókör kell.",
+        "exportCsv": "Helyi CSV v1 exportálása",
+        "exportJson": "Helyi JSON v1 exportálása",
+        "pointHistory": "Pontelőzmények",
+        "pointHistoryHelp": "Mentett kísérletek ehhez a konkrét ponthoz, kulcsszóhoz, identitáshoz és szabályzathoz, a kiválasztott időszakban. Ha a hatókör változik, külön előzmény indul.",
+        "pointHistoryMore": "Korábbi kísérletek betöltése",
+        "evidenceStates": {
+          "positive": "Megerősített pozitív pozíció",
+          "known_absent": "Bizonyított hiány",
+          "unknown": "Ismeretlen",
+          "unsupported": "Nem támogatott",
+          "not_observed": "Nem megfigyelt"
+        },
+        "freshnessStates": {
+          "fresh": "Friss",
+          "stale": "Elavult",
+          "unknown": "Ismeretlen"
+        },
+        "matchStates": {
+          "confirmed": "Megerősítve",
+          "candidate": "Jelölt",
+          "rejected": "Elutasítva",
+          "unavailable": "Nem érhető el"
+        },
+        "promotionStates": {
+          "organic": "Organikus",
+          "promoted": "Kiemelt",
+          "unknown": "Ismeretlen"
+        },
+        "reasonStates": {
+          "not_completed": "Nincs befejezve",
+          "unsupported": "Nem támogatott hatókör",
+          "missing_scope": "Hiányzik a hatókör bizonyítéka",
+          "scope_mismatch": "A hatókör eltér",
+          "missing_normalization": "Hiányzik a normalizálás bizonyítéka",
+          "invalid_position": "Érvénytelen natív pozíció",
+          "insufficient_depth": "Túl kicsi a rögzítési mélység",
+          "current_scope_unavailable": "A jelenlegi hatókör nem érhető el",
+          "unproven_absence": "A hiány nincs bizonyítva",
+          "future_observation": "Jövőbeli megfigyelés",
+          "missing_observation_time": "Hiányzik a megfigyelés ideje"
+        },
+        "historyWindow": "Előzményidőszak",
+        "allHistory": "Teljes megőrzött előzmény",
+        "historyDays": "Elmúlt {days} nap",
+        "customHistory": "Egyéni időszak",
+        "historyWindowHelp": "Az időszakok a mentett jelentés vonatkoztatási idején érnek véget, és eltelt 24 órás napokkal számolnak. A dátumok a jelentés időzónáját használják. Az előzmények olvasása nem indít vizsgálatot.",
+        "historyBounds": "{from} - {to}",
+        "historyCount": "{count, plural, one {# mentett futás ebben az időszakban} other {# mentett futás ebben az időszakban}}",
+        "matcherVersionMixed": "Ez a vizsgálat eltérő illesztési szabályokat használ. Az egyes pontok eredményei elérhetők; az összevont pozíciómetrika nem érhető el."
+      },
+      "retry": {
+        "title": "Kiválasztott sikertelen pontok újrapróbálása",
+        "help": "Csak bizonyítottan elutasított vagy bizonyítottan el nem küldött eredeti feladatot válassz. Ez új, fizetős futás, friss árajánlattal. Az elfogadott vagy tisztázatlan feladatok begyűjtését vagy egyeztetését az eredeti futáson kell befejezni.",
+        "parentCount": "Eredeti futás: {count} cél.",
+        "childScope": "Kiválasztott újrapróbálás: {parent} eredeti célból {selected}. A lefedettség csak ezt a kijelölést írja le.",
+        "selection": "Eredeti pontok",
+        "point": "{point}. pont",
+        "confirm": "Fizetős részleges újrapróbálás megerősítése",
+        "queued": "Újrapróbálás sorba állítva: {id}",
+        "reasons": {
+          "eligible_rejected": "Bizonyítottan elutasítva",
+          "eligible_unsent": "Bizonyítottan el nem küldve",
+          "accepted_original": "Elfogadva: az eredeti feladat begyűjtése",
+          "unknown_acceptance": "Tisztázatlan elfogadás: az eredeti feladat egyeztetése",
+          "in_progress": "Az eredeti feladat folyamatban van",
+          "accounting_pending": "A könyvelés függőben van",
+          "reconciliation_pending": "Az egyeztetés függőben van",
+          "owner_retained": "Az eredeti tulajdonos megmarad",
+          "proof_unavailable": "A natív lezáró bizonyíték nem érhető el"
+        }
+      },
+      "center": {
+        "title": "Mérési középpont",
+        "help": "Válassz mentett helyszínt a koordináták másolásához. A követett vállalkozás ugyanaz marad.",
+        "choose": "Mentett helyszín kiválasztása",
+        "search": "Név vagy cím keresése",
+        "missingCoordinates": "Nincs mentett koordináta",
+        "empty": "Még nincs mentett koordináta. Adj meg koordinátákat egy üzleti helyszínnél, vagy írd be őket alább.",
+        "manual": "Haladó: koordináták megadása",
+        "previewEmpty": "Válassz középpontot a mérési pontok előnézetéhez.",
+        "preview": "{count, plural, one {# tervezett pont} other {# tervezett pont}}",
+        "previewSpacing": "Ponttávolság: {metres} m",
+        "previewHelp": "A pontok elrendezése, észak felül. Még nincs mért eredmény.",
+        "showPoints": "Pontkoordináták megtekintése",
+        "previewInvalid": "Ezekkel a beállításokkal nem hozható létre rács. Ellenőrizd a koordinátákat és a ponttávolságot."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Válassz piacot",
+      "paused": "Szüneteltetve",
+      "add": "{count, plural, one {Piac hozzáadása} other {# piac hozzáadása}}",
+      "addMarkets": "Piacok hozzáadása",
+      "allLanguages": "Minden nyelv",
+      "cancel": "Mégse",
+      "catalog": "Katalógus",
+      "desktop": "Asztali",
+      "estimateProviderCost": "Szolgáltatói költségbecslés",
+      "languages": "Nyelvek",
+      "location": "Helyszín",
+      "locationCity": "Város",
+      "locationClearSearch": "Helyszínkeresés törlése",
+      "locationCountries": "Országok",
+      "locationNoMatching": "Nincs illeszkedő helyszín. Próbálj másik nevet, vagy válaszd ki az országot.",
+      "locationRegion": "Régió",
+      "locationRegionsAndCities": "Régiók és városok",
+      "locationSearching": "Helyszínek keresése...",
+      "markets": "Piacok",
+      "mobile": "Mobil",
+      "moreLanguages": "További nyelvek",
+      "newMarket": "Új piac",
+      "noMatchingLanguages": "Nincs a keresésnek megfelelő támogatott nyelv.",
+      "noVolume": "nincs volumen/KD",
+      "researchUnavailable": "{language}: ehhez a piachoz nincs keresési volumen vagy nehézségi adat - a pozíciók követése a szokásos módon megy.",
+      "searchAllLanguages": "Összes támogatott nyelv keresése",
+      "searchMarkets": "Piacok keresése...",
+      "searchMoreLanguages": "További nyelvek keresése",
+      "selected": "{count, plural, one {# piac kiválasztva} other {# piac kiválasztva}}",
+      "suggestedLanguages": "Javasolt nyelvek",
+      "suggestedOnly": "Csak a javasoltak",
+      "tracked": "Követett",
+      "trackedMarkets": "Követett piacok"
+    },
+    "measurementHelp": {
+      "explain": "Magyarázat: {title}",
+      "close": "Bezárás",
+      "glossary": "Teljes magyarázat: {title}",
+      "unknownVersion": "Ehhez a verzióhoz nincs részletes definíció.",
+      "neutralDefinition": "Ez a jelentés azonosít egy mérést, de a részletes definíciója nem érhető el.",
+      "contextLoading": "A jelentés kontextusa töltődik. A definíció elérhető marad.",
+      "contextError": "A jelentés kontextusa nem érhető el. Ez nem jelent nulla eredményt.",
+      "unknownValue": "Ismeretlen",
+      "counts": {
+        "expected": "Várt célok",
+        "measured": "Meghatározott megfigyelt célok",
+        "ranked": "Rangsorolt célok",
+        "knownAbsent": "Megerősített hiány",
+        "unknown": "Ismeretlen eredmények",
+        "neverChecked": "Soha nem megfigyelt",
+        "failed": "Sikertelen kísérletek",
+        "stale": "Elavult megfigyelések",
+        "unsupported": "Nem támogatott",
+        "freshDeterminate": "Friss meghatározott célok",
+        "comparable": "Összehasonlítható párosított célok",
+        "metricEligible": "Metrikára alkalmas célok",
+        "unknownFreshness": "Ismeretlen frissességű célok"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Organikus láthatóság",
+          "versions": {
+            "v1": {
+              "definition": "Az organikus találatok verziózott indexe az első 20 pozícióban.",
+              "interpretation": "Az indexet a megfigyelt lefedettséggel, a friss meghatározott darabszámokkal és az összehasonlítható célokkal együtt nézd.",
+              "limitation": "Ez nem forgalmat és nem érdeklődőket jelent. Az ismeretlen eredmény nem megerősített hiány; a lefedettség változása önmagában nem igazol javulást."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Organikus Top 10 arány",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Az alkalmas, meghatározott célok közül azok aránya, amelyek bizonyítottan az organikus Top 10-ben szerepelnek.",
+              "interpretation": "Az arányt ugyanabban a hatókörben a várt, a mért és a rangsorolt darabszám mellett nézd.",
+              "limitation": "Az ismeretlen cél sem rangsorolt, sem hiányzó. Ugyanaz a százalék eltérő lefedettséget is takarhat; összehasonlításhoz összehasonlítható csoport kell."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Organikus pozíció",
+          "versions": {
+            "help-v1": {
+              "definition": "Egy organikus találat megerősített pozíciója a megadott pozícióskálán.",
+              "interpretation": "Pozíciót csak kompatibilis keresési hatókörben és módszertannal hasonlíts össze.",
+              "limitation": "Az üzleti hely, a Maps-bejegyzés vagy egy keresési funkció jelenléte nem organikus pozíció. Az ismeretlen vagy hiányzó találat nem kap mesterséges pozíciót."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Keresési funkció jelenléte",
+          "versions": {
+            "help-v1": {
+              "definition": "Az, hogy megfigyelhető volt-e egy keresőtalálati blokk, például a helyi Google-találatok: vállalkozások térképpel a szokásos Google-találatok között.",
+              "interpretation": "A látható blokk és a blokkban megerősített cél külön megfigyelés.",
+              "limitation": "A meg nem figyelt blokk, a meg nem erősített vállalkozás, az ismeretlen identitás és a nem támogatott mérés nem ugyanazt jelenti."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Helyi Google-találatok",
+          "versions": {
+            "help-v1": {
+              "definition": "Vállalkozások térképpel a szokásos Google-találatok között; az üzleti hely a kifejezetten megerősített telephelyet jelenti.",
+              "interpretation": "A megfigyelést a telephely stabil identitása, valamint az eredeti blokk, oldal és hely azonosítja.",
+              "limitation": "A közös domain vagy a hasonló név csak jelölt. A kiemelt találat, és az, amelynek a kiemelése ismeretlen, nem vehető organikusnak; a Maps és a Local Finder külön skálát használ."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Maps-pozíció",
+          "versions": {
+            "help-v1": {
+              "definition": "A megerősített bejegyzés pozíciója a Google Maps felületén, a saját pozícióskáláján.",
+              "interpretation": "A Maps megfigyeléseit tartsd külön a szokásos Google-találatoktól és a Local Findertől.",
+              "limitation": "Ez a magyarázat nem jelenti azt, hogy a Maps-mérés elérhető. A nem támogatott mérés nem hiányzó vállalkozás, és nem nulla pozíció."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finder-pozíció",
+          "versions": {
+            "help-v1": {
+              "definition": "A megerősített bejegyzés pozíciója a Google kibővített helyi találati nézetében, a saját skáláján.",
+              "interpretation": "A Local Finder megfigyeléseit tartsd külön a szokásos találatok üzleti helyeitől és a Mapstől.",
+              "limitation": "Ez a magyarázat nem teszi elérhetővé a Local Finder mérését. Az ismeretlen vagy nem támogatott megfigyelés nem igazol hiányt."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Átlagos rangsorolt pozíció",
+          "versions": {
+            "help-v1": {
+              "definition": "Átlagos pozíció azok között a célok között, amelyeknek egy kompatibilis hatókörben és pozícióskálán megerősített, pozitív pozíciójuk van.",
+              "interpretation": "A rangsorolt darabszámot és a lefedettséget az átlag mellett nézd.",
+              "limitation": "A hiányzó és az ismeretlen cél nem kap 0. vagy 101. pozíciót. A kieső megfigyelések önmagukban nem igazolnak javulást."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Megfigyelés ideje",
+          "versions": {
+            "help-v1": {
+              "definition": "Amikor a keresési találatot megfigyelték, nem amikor a jelentést vagy a gyorsítótárat olvasták.",
+              "interpretation": "A kért idő, a rögzített idő, a megfigyelés ideje és a jelentés vonatkoztatási ideje mást jelent.",
+              "limitation": "A gyorsítótárazott eredmény lekérése nem hoz létre új megfigyelést, és nem frissíti a régi adatokat. A korábbi adatok hiányzó időbélyegei továbbra is ismeretlenek."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Adatminőség és lefedettség",
+          "versions": {
+            "help-v1": {
+              "definition": "A megfigyelt lefedettség a meghatározott, megőrzött megfigyeléseket írja le; a friss lefedettséghez ezen felül kifejezett frissességi szabályzat kell.",
+              "interpretation": "A várt, a megfigyelt, a friss meghatározott, az ismeretlen és az összehasonlítható darabszámot külön nézd. Az összehasonlítható darabszám párosított célokat ír le, lefedettséget nem.",
+              "limitation": "Az ismeretlen frissesség nem friss. Sikertelen kísérlet mellett is megmaradhat egy sikeres megfigyelés; a minőségi darabszámok nem feltétlenül zárják ki egymást."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Összehasonlítható változás",
+          "versions": {
+            "help-v1": {
+              "definition": "Változás olyan megfigyelések között, amelyek hatóköre, módszertana, identitása és bizonyítéka kompatibilis.",
+              "interpretation": "Nézd a párosított, összehasonlítható darabszámot és az eredeti megfigyelési dátumokat. A százalékpontos változás nem ugyanaz, mint a relatív százalékos változás.",
+              "limitation": "A hiányzó kiindulópont, a megváltozott hatókör, a belépés, a kilépés vagy az újbóli belépés nem közönséges számszerű mozgás. A halmaz összetételének változása önmagában nem igazol javulást."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Megfigyelt és kívánt URL",
+          "versions": {
+            "help-v1": {
+              "definition": "A megfigyelt URL az adott megfigyelésben ténylegesen megtalált oldal; a kívánt URL a beállított cél.",
+              "interpretation": "Az eredmény értelmezésekor mindig az adott korábbi ellenőrzés során megfigyelt URL-t használd.",
+              "limitation": "Ha egy korábbi ellenőrzésből hiányzik a megfigyelt URL, azt sem a mai URL, sem a kívánt URL nem pótolhatja. A hiányzó bizonyíték továbbra sem érhető el."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Szolgáltatói használat és költség",
+          "versions": {
+            "help-v1": {
+              "definition": "A végrehajtás előtti becslés nem azonos az elszámolás után megerősített szolgáltatói használattal vagy költséggel.",
+              "interpretation": "Az összegeket a saját mértékegységükben értelmezd. A szolgáltatói költség, az ügyfél terhelése és az alkalmazás kreditjei külön mértékek.",
+              "limitation": "A keresési kvóta nem USD. Az ismeretlen terhelés nem nulla; a gyorsítótárazott olvasás nem új, fizetett kérés. A súgó nem kér le aktuális árakat, és nem futtat ellenőrzéseket."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Találati mélység",
+          "versions": {
+            "help-v1": {
+              "definition": "A kért találati horizont eltér attól a horizonttól, amelyet a megfigyelés teljesnek igazolt.",
+              "interpretation": "A hiányzó célokat a megfigyelt hatókör, a találattípus, a pozícióskála és a teljességi bizonyíték alapján értelmezd.",
+              "limitation": "A kért mélység önmagában nem bizonyítja a hiányt. Az ismeretlen teljesség ismeretlen marad; az organikus teljesség nem bizonyítja a helyi blokk teljességét."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Keresési helyszín",
+          "versions": {
+            "help-v1": {
+              "definition": "Az a helyszín, ahol a keresést szimuláljuk; ez eltér a vállalkozás címétől és a telephely identitásától.",
+              "interpretation": "Ha egy szolgáltató helyszínt helyettesít, olvasd le a beállított és a tényleges keresési hatókört.",
+              "limitation": "Egyetlen városi megfigyelés sem fedi le a város minden pontját. Az országos helyettesítés nem bizonyíték a kért városra."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Ütemezés és frissítés",
+          "versions": {
+            "help-v1": {
+              "definition": "Az ütemezés új megfigyeléseket kér; a nézet frissítése tárolt jelentésadatokat olvas.",
+              "interpretation": "Az eredeti megfigyelési időpontot és a kifejezett frissességi szabályzatot attól függetlenül értelmezd, mikor frissült a nézet.",
+              "limitation": "A súgó megnyitása vagy egy widget olvasása nem indít szolgáltatói ellenőrzést, nem módosítja az ütemezést, és nem teszi a gyorsítótárazott megfigyelést újjá."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Organikus láthatóság",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Az első 20 pozíció organikus találatainak verziózott indexe.",
+              "interpretation": "Az indexet a megfigyelt lefedettséggel, a friss, meghatározott számokkal és az összehasonlítható célokkal együtt értelmezd.",
+              "limitation": "Ez nem forgalmat és nem érdeklődőket jelent. Az ismeretlen találat nem igazolt hiány; a lefedettség változása önmagában nem bizonyít javulást."
+            },
+            "visibility-top20-v2": {
+              "definition": "Volumennel súlyozott rangsorolási erő a Google Top 20-ban.",
+              "interpretation": "A 100 % azt jelenti, hogy minden mért kulcsszó az első helyen áll. A Top 10 ellenőrzésekből származó igazolt pozíciók is beszámítanak.",
+              "limitation": "A hiányzó találatok ismeretlenek maradnak, hacsak a lefedettség nem bizonyítja a hiányt a 20. pozícióig. Ellenőrizd a lefedettséget a pontszám mellett."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Versenytársi share of voice",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "A kiválasztott domain részesedése a kiválasztott domainek volumennel súlyozott, lineáris Top 10 pontszámaiból.",
+              "interpretation": "Minden domain ugyanazt a minősített kulcsszócsoportot és ugyanazokat a súlyokat használja. A megfigyelt és a friss lefedettséget a százalék mellett értelmezd.",
+              "limitation": "Ez a kiválasztott domainek relatív indexe, nem piaci részesedés, forgalom vagy érdeklődőszám. Az ismeretlen és az elavult megfigyelések kizártak; a nulla összpontszám nem ad százalékot. A 2. verzió megváltoztatja a hiányzó volumenek és a hiányos megfigyelések korábbi kezelését."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Mérési beállítások",
+      "displayHelp": "A nézet szerkesztése, olvasása vagy elrejtése nem indít mérést, és nem módosítja az ütemezést.",
+      "readOnly": "A beállításokat átnézheted. A mérési és ütemezési módosítások nem érhetők el.",
+      "manualOnly": "Csak kézi mérések; itt nem jön létre ütemezés.",
+      "enabled": "Engedélyezve",
+      "paused": "Szüneteltetve",
+      "unavailable": "Nem elérhető opció",
+      "invalidSettings": "Nézd át a megjelölt beállításokat. Használj támogatott időpontot, időzónát, naptárbeállítást, valamint 0 és 120 perc közötti ütemezési szórást.",
+      "preview": "Mérési ajánlat áttekintése",
+      "cancel": "Mégse",
+      "selectionChanged": "A kiválasztott hatókör megváltozott. Zárd be, majd nyisd meg újra ezeket a vezérlőket.",
+      "quoteReview": "Ajánlat- és hatóköráttekintés",
+      "scopeReview": "Beállított és tényleges hatókör",
+      "configured": "Beállított hatókör",
+      "effective": "Tényleges hatókör",
+      "effectiveUnknown": "A tényleges hatókör ismeretlen; a beállított hatókör nem bizonyítja a szolgáltató geolokációját.",
+      "geoHelp": "Egy város vagy pont megadásával egyetlen keresési hatókört jelölsz ki. A keresés nem fedi le a teljes területet. A telephely címe és a keresés helyszíne két külön adat.",
+      "counts": "{keywords} kulcsszó; {targets} cél; {eligible} alkalmas cél.",
+      "overlaps": "{count} másik aktív futás átfedésben van ezzel a kiválasztással.",
+      "manualEstimate": "Egy kézi futás becsült használata",
+      "amountUnknown": "Ismeretlen összeg",
+      "estimateHelp": "Ezek az egyes szolgáltatók saját mértékegységében kifejezett becslések, nem igazolt használat. A részösszegek csak az ismert célokat fedik le; az ismeretlen sosem nulla. Valutát és mértékegységet nem vonunk össze.",
+      "scheduleForecast": "Ütemezési előrejelzés",
+      "calendarWindow": "{count} esedékes előfordulás {start} és {end} között ({timezone}), a kiszolgálói naptár szerint.",
+      "nextRun": "Következő tervezett előfordulás: {time} ({timezone}).",
+      "nextRunUnknown": "Nincs meghatározott következő előfordulás.",
+      "noScheduleForecast": "Nincs elérhető ütemezési előrejelzés.",
+      "quoteMetadata": "Képesség: {capability}; díjszabás: {rate}; lejárat: {expiry}.",
+      "budgetRecheck": "Az indításkor megismétlődnek a költségkeret- és végrehajtásellenőrzések. Az ajánlat nem foglalás, és nem végleges terhelés.",
+      "scheduleDraft": "Jövőbeli ütemezés",
+      "scheduleHelp": "A piszkozat szerkesztése nem változtatja meg a jelenlegi ütemezést. A mentés a jövőbeli előfordulásokat módosítja, és sosem indít azonnali mérést.",
+      "manualLaunch": "Kézi mérés indítása",
+      "manualConsent": "Átnéztem ezt a pontos hatókört és a natív egységű becslést; kérek egy kézi futást.",
+      "launch": "Kézi futás kérése",
+      "saveSchedule": "Jövőbeli ütemezési terv mentése",
+      "scheduleConsent": "Átnéztem a naptárat és a becsléseket; alkalmazd ezt a módosítást a jövőbeli előfordulásokra.",
+      "saveScheduleButton": "Jövőbeli ütemezés mentése",
+      "recoverLaunch": "Ugyanazon indítási kérés helyreállítása",
+      "recoverSchedule": "Ugyanazon ütemezési mentés helyreállítása",
+      "actionFailed": "A műveletet nem sikerült megerősíteni. A piszkozatod megmaradt.",
+      "revisionConflict": "A beállítások revíziója megváltozott: piszkozat {base}, jelenlegi {current}.",
+      "reviewConflictHelp": "Hasonlítsd össze a jelenlegi beállításokat a piszkozatoddal. A piszkozat megtartása az átnézett revízió átvételét jelenti, és új ajánlatot igényel.",
+      "reviewCurrent": "Jelenlegi beállítások frissítése",
+      "keepDraftNewRevision": "Piszkozat megtartása az átnézett revízióval",
+      "current": "Jelenlegi",
+      "yourDraft": "Saját piszkozat",
+      "fields": {
+        "provider": "Szolgáltató",
+        "surface": "Google-találatok",
+        "geo": "Keresési helyszín",
+        "language": "Keresési nyelv",
+        "device": "Eszköz",
+        "depth": "Kért mélység",
+        "enabled": "Jövőbeli ütemezett mérések engedélyezése",
+        "frequency": "Gyakoriság",
+        "timezone": "Ütemezés időzónája",
+        "timeOfDay": "Helyi idő (HH:mm)",
+        "jitter": "Ütemezési szórás (perc)",
+        "weekday": "Hét napja",
+        "dayOfMonth": "A hónap napja",
+        "cron": "Egyéni cron-kifejezés"
+      },
+      "devices": {
+        "desktop": "Asztali",
+        "mobile": "Mobil"
+      },
+      "surfaces": {
+        "web_serp": "Google webtalálatok",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Ország",
+        "region": "Régió",
+        "city": "Város",
+        "point": "Pont"
+      },
+      "cadences": {
+        "daily": "Napi",
+        "weekly": "Heti",
+        "monthly": "Havi",
+        "custom_cron": "Egyéni cron"
+      },
+      "weekdays": {
+        "Monday": "Hétfő",
+        "Tuesday": "Kedd",
+        "Wednesday": "Szerda",
+        "Thursday": "Csütörtök",
+        "Friday": "Péntek",
+        "Saturday": "Szombat",
+        "Sunday": "Vasárnap"
+      },
+      "units": {
+        "cents": "cent",
+        "searches": "keresés",
+        "test": "tesztegység"
+      },
+      "certainty": {
+        "estimate": "Becslés",
+        "partial": "Ismert részösszeg; {count} cél továbbra is ismeretlen",
+        "unknown": "A becslés {count} célra ismeretlen"
+      },
+      "sources": {
+        "project": "Projektből öröklött",
+        "schedule": "Ütemezésből öröklött",
+        "keyword": "Kulcsszóból öröklött",
+        "explicit": "Kifejezett felülírás",
+        "unknown": "Ismeretlen forrás"
+      },
+      "basis": {
+        "resolved_request": "A tényleges beállítások a tervezett, véglegesített kérést írják le, nem az ellenőrzött Google-geolokációt.",
+        "retained_observation": "A tényleges hatókör megőrzött megfigyelési bizonyítékra utal, nem a következő futás bizonyítéka.",
+        "unknown": "Nincs elérhető bizonyíték a tényleges hatókörre."
+      },
+      "effectiveAt": "Hatókörbizonyíték megfigyelési időpontja: {time}.",
+      "degradation": {
+        "none": "Nem jeleztek meghatározott hatókörromlást. Ez nem igazolja a jövőbeli találatok teljességét.",
+        "location_coarsened": "A tényleges helyszín tágabb volt a beállítottnál; a beállított városként vagy pontként nem hasonlítható össze.",
+        "location_unverified": "A szolgáltató helyszínét nem ellenőrizték.",
+        "language_unverified": "A tényleges keresési nyelvet nem ellenőrizték.",
+        "device_unverified": "A tényleges eszközt nem ellenőrizték.",
+        "point_unverified": "A tényleges pont nem igazolt; ne következtess pontos pontszintű lefedettségre.",
+        "scope_unknown": "A tényleges hatókör ismeretlen."
+      },
+      "phases": {
+        "previewing": "Ajánlat lekérése…",
+        "launching": "Futás kérése…",
+        "saving_schedule": "Ütemezési terv mentése…",
+        "launch_unknown": "Az indítás eredménye ismeretlen. Tartsd meg ezt az indítási kérést; állítsd helyre ugyanazzal a kulccsal. Ne hozz létre még egy fizetős kérést.",
+        "schedule_unknown": "A mentés eredménye ismeretlen. Tartsd meg ezt a mentési kérést, és állítsd helyre, mielőtt új mentést indítasz.",
+        "started": "Futás kérve; ez nem igazolt szolgáltatói használat.",
+        "saved": "A jövőbeli ütemezés mentve; nem indult kézi mérés.",
+        "error": "Az ajánlatot nem sikerült lekérni. A piszkozatod megmaradt.",
+        "conflict": "Beállítási ütközés miatt át kell nézni az aktuális adatokat.",
+        "blocked": "A művelet blokkolva.",
+        "saving_intent": "Jövőbeli alapértékek mentése…",
+        "intent_unknown": "A mentést nem sikerült megerősíteni. Állítsd helyre ugyanazt a műveletet, mielőtt hatókört változtatsz."
+      },
+      "blocks": {
+        "no_provider": "Nincs elérhető csatlakoztatott szolgáltató.",
+        "provider_disabled": "A beállított kapcsolat le van tiltva.",
+        "needs_reauth": "A beállított kapcsolat engedélyezésre szorul.",
+        "unsupported_surface": "Ez a megvalósított adapter nem támogatja a kiválasztott felületet.",
+        "capability_changed": "A képesség verziója megváltozott; nézd át kifejezetten a szolgáltatót/felületet, és kérj újra előnézetet.",
+        "unsupported_device": "A kiválasztott eszköz nem támogatott.",
+        "unsupported_geo": "A kiválasztott helyszín nem támogatott.",
+        "unsupported_language": "A kiválasztott keresési nyelv nem támogatott.",
+        "unsupported_depth": "A kiválasztott mélység nem támogatott.",
+        "ambiguous_capability": "A képességbizonyíték kétértelmű; a rendszer egyik opciót sem választja ki automatikusan.",
+        "settings_conflict": "A beállítások megváltoztak; nézd át a jelenlegi revíziót, és kérj újra ajánlatot.",
+        "preview_required": "Először kérj és nézz át egy aktuális ajánlatot.",
+        "invalid_quote": "Az ajánlatból hiányzik az érvényes hatókör-, költség- vagy naptárbizonyíték. Kérj újra előnézetet.",
+        "preview_expired": "Az ajánlat lejárt. Kérj újra előnézetet.",
+        "preview_mismatch": "A hatókör vagy az ár megváltozott. Kérj újra előnézetet.",
+        "rate_changed": "A díjszabás verziója megváltozott. Kérj újra előnézetet.",
+        "rate_unavailable": "A jelenlegi díjszabásverzió nem elérhető. Nincs feltételezett ár.",
+        "budget_missing": "Egy szükséges költségkeret hiányzik.",
+        "budget_exhausted": "A jelenlegi költségkeret kimerült.",
+        "usage_reconciliation_required": "Fizetett munka előtt egyeztetni kell a használatot.",
+        "duplicate": "Egy aktív futás már lefedi ezt a kiválasztást.",
+        "budget_blocked": "A költségkeret blokkolja ezt az indítást.",
+        "nothing_eligible": "Ehhez a manuális futáshoz nincs alkalmas követési cél.",
+        "payment_already_executed": "Ez a fizetés már fel lett használva egy futásra.",
+        "payment_unavailable": "A szolgáltató fizetési adatai nem elérhetők. Ellenőrizd a fizetési forrást a „Használat” nézetben.",
+        "cost_limit_exceeded": "A becsült művelet túllépi a költséghatárát.",
+        "sample_project": "A mintaprojektek nem indíthatnak fizetett méréseket.",
+        "preview_failed": "Az ajánlatot nem sikerült lekérni. A piszkozatod megmaradt.",
+        "action_failed": "A műveletet nem sikerült megerősíteni.",
+        "invalid_settings": "A kiszolgáló mentés nélkül elutasította ezeket a beállításokat.",
+        "forbidden": "Nincs jogosultságod ezeknek a beállításoknak a módosításához.",
+        "unsupported_capability": "A kiszolgáló elutasított egy nem támogatott képességet.",
+        "measurement_policy_unconfigured": "Állítsd be a mérési szabályzatot, mielőtt új ellenőrzéseket futtatsz.",
+        "measurement_policy_unsupported": "A mérési szabályzat már nem kompatibilis a jelenlegi adapterekkel. Nézd át, és állítsd be újra.",
+        "save_intent_first": "Mentsd el először a helyszín-, nyelv- vagy eszközalapértékeket, majd nézd át újra az ütemezést.",
+        "scheduler_calendar_unavailable": "Az aktuális ütemező módban nem érhető el előrejelzés. A kézi futások és az ütemezés kifejezett szüneteltetése továbbra is elérhető."
+      },
+      "recoverIntent": "Ugyanazon alapértékmentés helyreállítása",
+      "hostSchedule": "Átnézendő ütemezés",
+      "intentConsent": "Átnéztem a jövőbeli alapértékeket és az esetleges ismeretlen becslést.",
+      "scheduleScope": "Teljes ütemezés: {keywords} kulcsszó, {targets} cél {locations} helyszínen, {languages} nyelven és {devices} eszközön.",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Állítsd be a mérési szabályzatot, mielőtt futást nézel át.",
+        "measurement_policy_unsupported": "A mentett szabályzat a jelenlegi szolgáltatói adapter szempontjából átnézésre szorul.",
+        "source_unavailable": "A jelenlegi cél- vagy szolgáltatóbeállítások nem elérhetők.",
+        "settings_revision_unavailable": "A jelenlegi beállításrevízió nem jeleníthető meg ezekkel a vezérlőkkel.",
+        "default_geo_unavailable": "Az alapértelmezett földrajzi beállítás nem érhető el aktív piacon.",
+        "defaults_missing": "A projekt alapértékei nincsenek beállítva.",
+        "needs_reauth": "A szolgáltatói kapcsolat ismételt hitelesítést igényel.",
+        "provider_disabled": "A szolgáltatói kapcsolatok le vannak tiltva.",
+        "provider_disconnected": "Nincs kész szolgáltatói kapcsolat.",
+        "provider_missing": "Nincs beállított szolgáltatói kapcsolat.",
+        "unsupported_capability": "A kiválasztott adapterképesség nem érhető el."
+      },
+      "intentScopeHelp": "Ez a módosítás nem hoz létre új célokat, és a meglévőket sem módosítja. {count} meglévő cél örökli a projekt mélységét.",
+      "intentHelp": "A helyszín, a nyelv és az eszköz az új célokra vonatkozik. A mélység ott alkalmazandó, ahol öröklődik. A mentés megőrzi a meglévő célok identitását, és nem indít mérést. A szolgáltató kiválasztása a kézi futáshoz vagy a kiválasztott ütemezéshez tartozik.",
+      "existingCalendar": "Meglévő ütemezési szakasz",
+      "intentForecastUnknown": "Az örökölt mélység módosításának jövőbeli, ismétlődő használata ismeretlen. A kézi és a kiválasztott ütemezés ajánlatai elkülönülnek.",
+      "readFailed": "A jelenlegi beállításokat nem sikerült betölteni. A piszkozatod megmaradt.",
+      "configurePolicy": "Mérési szabályzat beállítása",
+      "saveIntent": "Projekt alapértékeinek mentése",
+      "quoteExpires": "Az ajánlat érvényes eddig: {expiry}.",
+      "saveIntentButton": "Alapértékek mentése",
+      "defaultDepthReview": "A projekt jelenlegi mélysége: {current}. Az alapértékek mentése a(z) {chosen} értéket fogja használni.",
+      "capabilityEvidence": {
+        "title": "Mit őrizhet meg ez az adapter",
+        "retained_provider_ids": "Stabil szolgáltatói azonosítók csak akkor érhetők el, ha szerepelnek a megőrzött találatokban.",
+        "unavailable": "Ez az adapter nem szolgáltat stabil helyazonosítókat.",
+        "organic_group_and_provider_axes_when_retained": "Az organikus csoport rangsora és a szolgáltatói pozíció tengelye megőrzés esetén is elkülönül.",
+        "organic_group": "Ez az adapter szolgáltatja az organikus csoport rangsorát.",
+        "coverage": "A lefedettséget a rögzített megfigyelési metaadatok találati típusonként külön igazolják.",
+        "pagination": "A hiány bizonyításához rögzített, teljes kezdeti találati lista szükséges; a kért mélység önmagában nem elegendő.",
+        "freshness": "A frissességhez rögzített szabályzat és szolgáltatói idő szükséges. A hiányzó bizonyíték ismeretlen marad."
+      },
+      "excluded": {
+        "paused": "Szüneteltetett ütemezés",
+        "manual": "Csak kézi ütemezés",
+        "in_progress": "Már folyamatban",
+        "no_provider": "Nincs futtatható szolgáltató",
+        "other_project": "Ezen a projekten kívül",
+        "keyword_archived": "Archivált kulcsszó",
+        "market_inactive": "Inaktív piac"
+      },
+      "excludedTitle": "Kizárt célok",
+      "impact": {
+        "scope_changed": "Ha a helyszín, a nyelv, az eszköz vagy a felület változik, a korábbi adatokkal való összehasonlítás előtt függetlenül igazolni kell a mérési definíciót. A régi megfigyelések megmaradnak.",
+        "policy_changed": "A mélység- vagy szolgáltatói szabályzat megváltozott. Az összehasonlíthatóság a megőrzött definícióktól függ; erre ebből az előnézetből nem lehet következtetni.",
+        "cadence_only": "Csak a gyakoriság változott. A követési cél hatóköre megmarad. A korábbi mérések minőségét továbbra is a rögzített mérési definíciók határozzák meg.",
+        "unchanged": "A kiválasztott hatókör és gyakoriság megegyezik a kiindulási állapottal. A korábbi mérések minőségét továbbra is a rögzített mérési definíciók határozzák meg."
+      },
+      "recovery": {
+        "provider": "Szolgáltatói kapcsolat áttekintése",
+        "market": "Aktív piacok áttekintése",
+        "defaults": "Projekt alapértékek áttekintése",
+        "policy": "Mérési szabályzat beállítása",
+        "review": "Jelenlegi beállítások újratöltése"
+      },
+      "runAccepted": "A futást rögzítettük {keywords} kulcsszóra és {targets} célra.",
+      "runReceipt": "Megőrzött futás nyugtája",
+      "runReceiptHelp": "A sorba állított munka nem kész megfigyelés. Nyisd meg a megőrzött futást az elfogadott, blokkolt vagy elhalasztott elemek eredményeiért.",
+      "runStatuses": {
+        "planned": "Tervezett",
+        "blocked": "Blokkolt",
+        "queued": "Sorban",
+        "running": "Fut",
+        "cancelling": "Megszakítás kérve",
+        "completed": "Befejezve",
+        "cancelled": "Megszakítva"
+      },
+      "viewRun": "Futás eredményeinek megnyitása"
+    },
+    "nativeUsage": {
+      "estimated": "Becsült használat",
+      "usage": "Használat",
+      "monthly": "Havi használat",
+      "unknown": "Ismeretlen",
+      "operations": "{count, plural, one {# művelet} other {# művelet}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Becsült havi használat: {usage}",
+      "delta": "Havi használat változása: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {nap} other {nap}}",
+      "actions": {
+        "cancel": {
+          "label": "Mégse",
+          "tip": "Megállítja azokat az ellenőrzéseket, amelyeket még nem küldtünk el. A szolgáltatónál már lévő ellenőrzések befejeződnek, és kiszámlázzák őket."
+        },
+        "pause": {
+          "label": "Szüneteltetés",
+          "tip": "Az aktuális hónap után szünetelteti az importálást. A már importált adatok megmaradnak."
+        },
+        "reconnect": {
+          "label": "Újracsatlakozás",
+          "tip": "Csatlakoztasd újra a Search Console-t ehhez a tulajdonhoz."
+        },
+        "resume": {
+          "label": "Folytatás",
+          "tip": "Visszaállítja ezt az importálást a mentett sorába."
+        },
+        "retry": {
+          "label": "Újrapróbálás",
+          "tip": "Pontosan ezt a műveletet próbálja újra a mentett állapotából."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# perc hátra} other {# perc hátra}}",
+      "etaSeconds": "~{count, plural, one {# mp hátra} other {# mp hátra}}",
+      "items": "elem",
+      "nextCheck": "{kind} ellenőrzés {when}",
+      "nextCheckFirst": "Első",
+      "nextCheckNext": "Következő",
+      "provider": "Szolgáltató",
+      "relative": {
+        "dueNow": "most esedékes",
+        "inDays": "{count, plural, one {# nap múlva} other {# nap múlva}}",
+        "inHours": "{count, plural, one {# óra múlva} other {# óra múlva}}",
+        "inMinutes": "{count, plural, one {# perc múlva} other {# perc múlva}}"
+      },
+      "progress": "{title}: {processed, number}/{total, number} {unit} feldolgozva, {completed, number} kész, {failed, number} sikertelen, {deferred, number} elhalasztva",
+      "states": {
+        "budget": "Havi limit elérve{hasResumeDate, select, no { - a fennmaradó elemek kimaradnak.} other { - a többi {resumeDate} időpontig kimarad.}}",
+        "cancelled": "{hasActor, select, no {Megszakítva - ami korábban befejeződött, megmarad.} other {Megszakította: {actor} - ami korábban befejeződött, megmarad.}}",
+        "cancelling": "Megszakítás folyamatban - a szolgáltatónak már elküldött ellenőrzések még befejeződnek.",
+        "deferred": "A szolgáltatói kérési korlátok miatt elhalasztva - a következő ütemezett futásnál a rendszer újrapróbálja őket.",
+        "failed": "Semmi sem fejeződött be - a(z) {provider} elutasított minden kérést.",
+        "notConfirmed": "A futás befejeződött, de az eredménye nem lett megerősítve.",
+        "partial": "Befejeződött {failed, plural, one {# sikertelen elemmel} other {# sikertelen elemmel}} - az újrapróbálás csak ezeket küldi el, semmi mást.",
+        "queued": "Várakozás az első ellenőrzés indulására.",
+        "quota": "Kimerült a(z) {provider} kvótája. Az importálás automatikusan folytatódik, amint újra lehetséges.",
+        "retrying": "Sikertelen ellenőrzések újrapróbálása{hasEta, select, no {.} other { - {eta}.}}",
+        "running": "A(z) {provider} küldi az eredményeket{hasEta, select, no {.} other { - {eta}.}}",
+        "succeeded": "Minden elem elkészült.",
+        "worker": "Az importfeldolgozó állapota késik. Frissíts az ismételt ellenőrzéshez."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Legújabb revízió",
+      "openLatest": "Legújabb nézet megnyitása új lapon",
+      "reloadLatest": "Legújabb revízió újratöltése",
+      "reviewLatest": "Piszkozat megtartása a legújabb revízióval",
+      "cancel": "Mégse",
+      "conflict": "Ez a nézet megváltozott. Nézd át a legújabb verziót mentés előtt.",
+      "delete": "Nézet törlése",
+      "discard": "Módosítások elvetése",
+      "failed": "A nézetet nem sikerült menteni. A módosításaid megmaradtak.",
+      "general": "Általános",
+      "modified": "Nem mentett módosítások",
+      "name": "Név",
+      "personal": "Személyes",
+      "project": "Projekt",
+      "save": "Mentés",
+      "saveAs": "Mentés másként",
+      "saved": "Mentve",
+      "saveChanges": "Módosítások mentése",
+      "saving": "Mentés...",
+      "setDefault": "Beállítás saját alapértelmezésként",
+      "unavailableDefault": "A mentett alapértelmezésed nem elérhető. Az Általános jelenik meg.",
+      "unavailableView": "Ez a nézet nem érhető el. A hatókör módosításához válaszd kifejezetten az Általánost.",
+      "visibility": "Láthatóság",
+      "unavailable_scope": "Ez a hatókör nem érhető el. Válassz másik nézetet, vagy távolítsd el a nem elérhető szűrőt.",
+      "invalid_url": "A hivatkozás érvénytelen szűrőket tartalmaz. Javítsd a hivatkozást, vagy válaszd az Általánost.",
+      "unavailable_view": "Ez a nézet nem érhető el. A hatókör módosításához válaszd kifejezetten az Általánost.",
+      "columnOrder": "Oszlopsorrend",
+      "moveUp": "Mozgatás felfelé",
+      "moveDown": "Mozgatás lefelé",
+      "privateUnavailable": "A privát nézetek még nem érhetők el.",
+      "privateSharing": "Válaszd a Projekt lehetőséget, hogy megoszd ezt a nézetet a projekttel."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Vissza a projektjeidhez",
+      "description": "Ez a projekt meg van nyitva, de a hivatkozott oldal nem tartozik hozzá. Lehet, hogy törölték az elemet, vagy a cím elavult.",
+      "footnote": "404 - Nem található",
+      "pageTitle": "Ezt az oldalt nem találtuk meg",
+      "title": "Az oldal nem található"
+    },
+    "providerAccess": {
+      "connect": "A mezők használatához válassz adatforrást.",
+      "supported": "Támogatott szolgáltatók: {providers}.",
+      "unavailable": "Nyisd meg a „Szolgáltatók” nézetet a kapcsolataid ellenőrzéséhez és a kezdéshez.",
+      "action": "Szolgáltatók megnyitása",
+      "reconnect": "A mezők használatához csatlakoztasd újra a kiválasztott adatforrást.",
+      "reconnectAction": "Szolgáltató újracsatlakoztatása",
+      "emptyTitle": "Válassz adatforrást",
+      "reconnectTitle": "Kiválasztott adatforrás újracsatlakoztatása",
+      "emptyDescription": "A keresés futtatásához válassz támogatott adatforrást a „Szolgáltatók” nézetben.",
+      "reconnectDescription": "Csatlakoztasd újra a kiválasztott adatforrást a „Szolgáltatók” nézetben, mielőtt új keresést futtatsz.",
+      "connectAction": "Adatforrás választása",
+      "askAdmin": "Kérj meg egy projektadminisztrátort, hogy válasszon adatforrást, mielőtt az ellenőrzések indulhatnak.",
+      "unavailableTitle": "Válassz adatforrást"
+    },
+    "rankEvidence": {
+      "position": "{position, number}. pozíció",
+      "partialNoMatch": "Nincs egyezés a hiányos találatokban",
+      "noMatch": "Nincs egyezés",
+      "partialUnknownDepth": "Hiányos találatok; az ellenőrzött mélység ismeretlen",
+      "partialDepth": "Hiányos · #{depth, number} pozícióig",
+      "originalTime": "Eredeti ellenőrzés: {date}",
+      "costUnknown": "A költség továbbra is ismeretlen",
+      "recovered": "Helyreállítva"
+    },
+    "rankPreflight": {
+      "budget": "Költségkeret",
+      "budgetBlocked": "Ez a futás szünetel, mert a költségkeret kimerült.",
+      "cancel": "Mégse",
+      "configuredProvider": "A(z) {provider} elsődleges szolgáltatóként van beállítva.",
+      "couldNotLoad": "A futás becslését nem sikerült betölteni. Próbáld újra.",
+      "couldNotRefresh": "A becslést nem sikerült frissíteni. Próbáld újra.",
+      "couldNotStart": "Ezt a futást nem sikerült elindítani. Próbáld újra.",
+      "depth": "Mélység",
+      "depthAria": "Találati mélység",
+      "devices": "{count, plural, one {# eszköz} other {# eszköz}}",
+      "duplicate": "Minden kiválasztott kulcsszót épp ellenőriz egy másik futás, így nincs mit elindítani.",
+      "editBudget": "Költségkeret szerkesztése",
+      "noProvider": "Nincs szolgáltató",
+      "noProviderBlocked": "Válassz adatforrást a Szolgáltatókban, mielőtt elindítod ezeket az ellenőrzéseket.",
+      "openIntegrations": "Szolgáltatók megnyitása",
+      "openRun": "Futás megnyitása",
+      "pricePerTarget": "ár célonként",
+      "primaryProvider": "Elsődleges szolgáltató",
+      "primaryProviderAria": "Elsődleges szolgáltató",
+      "paymentUnavailable": "A szolgáltató fizetési adatai nem elérhetők. Ellenőrizd a fizetési forrást a „Használat” nézetben.",
+      "previewChanged": "A futás részletei megváltoztak. Frissíts az aktuális becslés átnézéséhez.",
+      "runInProgress": "Futás folyamatban",
+      "runOptions": "Futásbeállítások",
+      "runScope": "Futás hatóköre",
+      "markets": "{count, plural, one {# piac} other {# piac}}",
+      "startRun": "Futás indítása",
+      "sampleProject": "A mintaprojektek nem futtatnak valódi ellenőrzéseket.",
+      "scopeDescription": "Semmit sem küldünk el a szolgáltatónak, amíg el nem indítod.",
+      "scopeEquation": "{keywords, plural, one {# kulcsszó} other {# kulcsszó}} · {market} · {devices} = {targets, plural, one {# cél} other {# cél}}",
+      "scopeMany": "{count, plural, one {# kiválasztott kulcsszó} other {# kiválasztott kulcsszó}} ellenőrzése itt: {market}",
+      "scopeOne": "{keyword} ellenőrzése itt: {market}",
+      "scopeSubtitle": "Nézd át a hatókört, mielőtt elindítod.",
+      "starting": "Indítás...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Már ütemezve",
+      "cancelRun": "Futás megszakítása",
+      "cancellingRun": "Megszakítás...",
+      "couldNotCancel": "Nem sikerült megszakítani azt a futást. Próbáld újra.",
+      "overlapCancelHint": "Szakítsd meg azt a futást, vagy tartsd meg mindkettőt, és fizess kétszer ezekért a pozíciókért.",
+      "overlapKeepHint": "Ennek a futásnak az indítása kétszeres fizetést jelent ezekért a pozíciókért.",
+      "overlapMessage": "Ezekből a kulcsszavakból {count, plural, one {#} other {#}} olyan futásban is szerepel, amely {status, select, planned {a tervek szerint ekkor indul: {time}} running {éppen fut} cancelling {megszakítás alatt áll} blocked {blokkolt állapotban van} other {a sorban vár}}.",
+      "overlapMore": "+{count, plural, one {# további futás} other {# további futás}}",
+      "runMarket": "Ellenőrzések futtatása a teljes piacon",
+      "scopeMarket": "Az összes kulcsszó ellenőrzése itt: {market}",
+      "marketDescription": "A piac minden követett kulcsszavát és eszközét tartalmazza, a táblázatszűrőktől és az oldaltól függetlenül. A követési ütemezésed változatlan marad.",
+      "runCounts": "{keywords, plural, one {# kulcsszó} other {# kulcsszó}} · {targets, plural, one {# ellenőrzés} other {# ellenőrzés}}",
+      "nothingToCheck": "Ebben a hatókörben nincs ellenőrizhető kulcsszó.",
+      "startUnconfirmed": "Az indításra adott válasz elveszett. Újrapróbálással helyreállíthatod ugyanazt a futást anélkül, hogy kétszer indítanád el.",
+      "refreshEstimate": "Becslés frissítése",
+      "maximumCost": "Ennyibe kerülhet legfeljebb a futás. Azt a kulcsszót, amely korábban rangsorolt, de most hiányzik, vagy amelynek lekérése nem adott találatot, még egyszer lekérjük; a legtöbb ellenőrzés ennek a felébe kerül.",
+      "marketInactive": "Ez a piac már nem aktív. Először aktiváld újra, mielőtt ellenőrzést indítasz.",
+      "keywordsArchived": "Ezek a kulcsszavak archiválva lettek. Frissítsd az oldalt, és válassz másik hatókört.",
+      "measurementPolicy": "Mérési szabályzat",
+      "configureMeasurementPolicy": "Szabályzat beállítása",
+      "measurementPolicyUnconfigured": "Állítsd be a mérési szabályzatot, mielőtt új ellenőrzéseket futtatsz.",
+      "measurementPolicyUnsupported": "A mérési szabályzat már nem felel meg a jelenlegi adaptereknek. Nézd át, és állítsd be újra.",
+      "nextScheduledCheck": "Következő ütemezett ellenőrzés",
+      "futureScheduledCheck": "A tervek szerint {time} időpontban {count, plural, one {# ilyen kulcsszót} other {# ilyen kulcsszót}} ellenőrzünk. Most is ellenőrizhetsz."
+    },
+    "realtime": {
+      "newResults": "Új eredmények",
+      "show": "Megjelenítés"
+    },
+    "reviewedDefaults": {
+      "title": "Jövőbeli alapértékek áttekintése",
+      "scope": "{place}, {language}, {device}; mélység: {depth}.",
+      "cadence": "{frequency}; {timezone}; cron: {cron}; szórás: {jitter} perc.",
+      "impact": "Egyetlen meglévő követési célt sem irányítunk át, és nem hozunk létre újat. {count} meglévő követési cél örökli a projekt mélységét.",
+      "estimateUnknown": "Ehhez a mélységmódosításhoz tartozó jövőbeli, ismétlődő használat ismeretlen. Minden fizetett futást nézz át külön.",
+      "estimateUnchanged": "Az örökölt mélység használata változatlan. Ez a mentés nem indít mérést.",
+      "policyUnknown": "A mérési szabályzat nem érhető el. A jövőbeli alapértékek mentése nem állítja be, és nem engedélyezi a fizetős végrehajtást.",
+      "expiry": "Ez az áttekintés lejár ekkor: {time}.",
+      "consent": "Átnéztem pontosan ezeket a jövőbeli alapértékeket és az esetleges ismeretlen használatot.",
+      "recover": "A mentés eredménye nincs megerősítve. Szerkesztés előtt állítsd helyre ugyanazt a parancsot.",
+      "retry": "Ugyanazon mentés helyreállítása",
+      "review": "Módosítások áttekintése",
+      "confirmSave": "Átnézett mentés megerősítése",
+      "stopAtMatch": "Leállítás a cél megtalálásakor.",
+      "scanFullDepth": "Folytatás a teljes átnézett mélységig."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "A futás az ütemezett időpontjára vár."
+        },
+        "blocked": {
+          "description": "Egy probléma, például kimerült költségkeret vagy hiányzó szolgáltató, megállítja a futást."
+        },
+        "queued": {
+          "description": "A futást elfogadtuk, és az első ellenőrzésére vár."
+        },
+        "running": {
+          "description": "A futás ellenőrzi a céljait."
+        },
+        "cancelling": {
+          "description": "A futás akkor áll le, amikor az elindított ellenőrzései befejeződnek."
+        },
+        "succeeded": {
+          "description": "Minden cél kapott eredményt."
+        },
+        "partial": {
+          "description": "Néhány cél eredményt kapott, mások nem."
+        },
+        "deferred": {
+          "description": "A futás elhalasztotta a céljait, és nem számolt fel értük díjat."
+        },
+        "failed": {
+          "description": "Egyetlen cél sem kapott eredményt, mert az ellenőrzései sikertelenek voltak vagy kimaradtak."
+        },
+        "cancelled": {
+          "description": "A futás kérésre leállt, és megtartja a már megszerzett eredményeket."
+        },
+        "not_confirmed": {
+          "description": "A futás befejeződött, de nincs rögzített eredménye."
+        },
+        "skipped": {
+          "description": "Nincsenek aktív kulcsszavak"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Sorban",
+          "description": "Az importálás az indulásra vár."
+        },
+        "importing": {
+          "label": "Importálás",
+          "description": "Az importálás keresési adatokat kér le a Google-től."
+        },
+        "paused": {
+          "label": "Szüneteltetve",
+          "description": "Egy felhasználó szüneteltette az importálást, amíg valaki nem folytatja."
+        },
+        "waiting_for_google": {
+          "label": "Várakozás a Google-re",
+          "description": "A Google korlátozza a kéréseket, az importálás pedig automatikusan folytatódik, amint lehetséges."
+        },
+        "reconnect_required": {
+          "label": "Újracsatlakozás szükséges",
+          "description": "Az importáláshoz újra kell csatlakoztatnod a Search Console-t."
+        },
+        "waiting_for_data": {
+          "label": "Várakozás adatokra",
+          "description": "A Google még nem rendelkezik végleges keresési adatokkal ehhez a tulajdonhoz."
+        },
+        "delayed": {
+          "label": "Késleltetve",
+          "description": "Az importálás nem folytatható, mert a feldolgozója nem elérhető."
+        },
+        "failed": {
+          "label": "Sikertelen",
+          "description": "Az utolsó importálási kísérlet sikertelen volt, és újrapróbálást igényel."
+        },
+        "completed": {
+          "label": "Befejezve",
+          "description": "Az importálás befejeződött."
+        },
+        "status_unavailable": {
+          "label": "Állapot nem elérhető",
+          "description": "Az alkalmazás most nem tudja kiolvasni az importálás jelenlegi állapotát."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Egyéni · {expression}",
+      "daily": "Napi {time}",
+      "monthly": "Havi · {day} {time}",
+      "noFixedTime": "Nincs rögzített időpont",
+      "weekly": "Heti · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# kulcsszó ütemezési áttekintést igényel} other {# kulcsszó ütemezési áttekintést igényel}}",
+      "detail": "Az automatikus ellenőrzések szünetelnek ezeknél a kulcsszavaknál. Válassz nekik ütemezést az „Ütemezések” nézetben. A többi kulcsszó követése a beállítottak szerint folytatódik.",
+      "review": "Érintett kulcsszavak megjelenítése",
+      "schedules": "Ütemezések megnyitása",
+      "affected": "Érintett kulcsszavak",
+      "detailShort": "Az automatikus ellenőrzések szünetelnek, amíg nem választasz ütemezést.",
+      "reviewShort": "Kulcsszavak megjelenítése"
+    },
+    "setupVideo": {
+      "fallback": "A böngésződ nem támogatja a videót.",
+      "open": "Videó megnyitása"
+    },
+    "siteNotFound": {
+      "backToApp": "Vissza az alkalmazásba",
+      "description": "Követtünk minden URL-t, amit csak találtunk, és ez nem rangsorolt. Lehet, hogy átköltözött, vagy sosem létezett.",
+      "docsLink": "Elakadtál? Olvasd el a dokumentációt",
+      "goToHomepage": "Ugrás a kezdőlapra",
+      "goToSignIn": "Ugrás a bejelentkezéshez",
+      "kicker": "404 - NEM TALÁLHATÓ",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "próbáld inkább ezek egyikét",
+      "title": "Ez az oldal nincs az indexben"
+    },
+    "tokens": {
+      "githubRepository": "GitHub-tároló",
+      "githubStars": "{count, plural, one {# csillag} other {# csillag}} a GitHubon",
+      "remove": "{value} eltávolítása"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Ekkor:",
+        "title": "Használat",
+        "customerCharges": "Ügyfélterhelések",
+        "loading": "Használati összegzés betöltése.",
+        "empty": "Nincs használat ebben az időszakban.",
+        "forbidden": "Nem tekintheted meg a használatot ehhez a hatókörhöz.",
+        "failed": "A használati összegzés jelenleg nem elérhető.",
+        "incomplete": "Az összegzés nem fedte le a teljes időszakot. Szűkítsd az időszakot, és próbáld újra.",
+        "unknownOperations": "Ismeretlen méréssel rendelkező műveletek"
+      },
+      "cost": {
+        "asOf": "Ekkor:",
+        "title": "Szolgáltatói költség",
+        "description": "Szolgáltatói terhelések a nyomon követett használatért ebben az időszakban.",
+        "loading": "Költségösszegzés betöltése.",
+        "empty": "Nincs nyilvántartott költség ebben az időszakban.",
+        "forbidden": "Ehhez a hatókörhöz nem tekintheted meg a költségeket.",
+        "failed": "A költségösszegzés jelenleg nem érhető el.",
+        "incomplete": "A teljes időszak nem összesíthető. A költség nem érhető el.",
+        "byok": "Saját kulcs",
+        "platform": "Platformfinanszírozott",
+        "costOwner": "Költségviselő",
+        "funding": "Finanszírozási forrás szerint"
+      },
+      "table": {
+        "title": "Használat részletei",
+        "funding": "Finanszírozási forrás",
+        "byok": "Saját kulcs",
+        "platform": "Platformfinanszírozott",
+        "cost": "Költség",
+        "customerCharges": "Ügyfél terhelése",
+        "cents": "cent",
+        "certainty": "Bizonyosság",
+        "unknownOperations": "Ismeretlen műveletek",
+        "measured": "Mért",
+        "estimated": "Becsült",
+        "unknown": "Ismeretlen",
+        "unavailable": "Nem érhető el",
+        "loading": "Használat betöltése.",
+        "empty": "Nincs használat ebben az időszakban.",
+        "forbidden": "Ehhez a hatókörhöz nem tekintheted meg a használatot.",
+        "failed": "A használat jelenleg nem érhető el.",
+        "next": "Következő oldal",
+        "first": "Első oldal"
+      },
+      "exceptions": {
+        "title": "Figyelmet igényel",
+        "next": "Következő oldal",
+        "first": "Első oldal",
+        "operation": "Művelet",
+        "provider": "Szolgáltató",
+        "principal": "Kezdeményező",
+        "kind": "Kivétel",
+        "state": "Állapot",
+        "age": "Eltelt idő",
+        "reservation_expired": "Lejárt foglalás",
+        "lease_expired": "Lejárt zárolás",
+        "pending": "Függőben lévő bizonyíték",
+        "loading": "Kivételek betöltése.",
+        "empty": "Nincs kivétel ebben az időszakban.",
+        "forbidden": "Ehhez a hatókörhöz nem tekintheted meg a műveleteket.",
+        "failed": "A kivételek jelenleg nem érhetők el."
+      },
+      "budget": {
+        "used": "Felhasználva",
+        "reserved": "Foglalt",
+        "remaining": "Hátralévő",
+        "limit": "Limit",
+        "hardLimit": "Szigorú limit",
+        "alert": "Riasztás",
+        "resets": "Nullázás",
+        "noReset": "Nincs nullázás",
+        "unlimited": "Korlátlan",
+        "unavailable": "Nem érhető el",
+        "unknown": "Ismeretlen",
+        "redacted": "Ez a megosztott költségkeret vonatkozik rád, de a számait nem láthatod.",
+        "block": "Leállít a limit elérésekor",
+        "allow": "Engedi a túllépést",
+        "ok": "Kereten belül",
+        "warning": "Figyelmeztetés",
+        "exceeded": "Limit felett",
+        "loading": "Költségkeretek betöltése.",
+        "empty": "Nincs érvényes költségkeret.",
+        "forbidden": "Ezeket a költségkereteket nem tekintheted meg.",
+        "failed": "A költségkeretek jelenleg nem érhetők el.",
+        "noLimit": "Nincs limit",
+        "setLimit": "Limit beállítása",
+        "perMonth": "/ hónap",
+        "overBy": "Túllépés: {amount}",
+        "reservedHint": "Futó vagy sorban álló ellenőrzésekhez foglalva. Automatikusan frissül; nem szerkeszthető.",
+        "reservedInfo": "A foglalt használatról"
+      },
+      "overview": {
+        "unknown": "Ismeretlen használat",
+        "empty": "Még nincsenek kapcsolatok.",
+        "ok": "Kereten belül",
+        "warning": "A limit közelében",
+        "exceeded": "Limit felett",
+        "partial": "Mérés folyamatban",
+        "loading": "Használat betöltése."
+      },
+      "measurement": {
+        "measured": "Mért",
+        "estimated": "Becsült",
+        "unknown": "Ismeretlen",
+        "unavailable": "Nem érhető el",
+        "cents": "cent"
+      },
+      "units": {
+        "cents": "cent",
+        "customer_cents": "Kreditek",
+        "units": "Számlázási egységek",
+        "searches": "Keresések",
+        "apiUnits": "API-egységek",
+        "requests": "Kérések",
+        "budget_cents": "cent",
+        "paid_attempts": "Fizetett kísérletek"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {számlázási egység} other {számlázási egység}}",
+        "searches": "{count, plural, one {keresés} other {keresés}}",
+        "apiUnits": "{count, plural, one {API-egység} other {API-egység}}"
+      },
+      "dimensions": {
+        "connection": "Kapcsolat",
+        "provider": "Szolgáltató",
+        "surface": "Felület",
+        "source": "Forrás"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Megőrzött kapcsolat",
+        "app": "App és ütemezések",
+        "programmatic": "API és ágensek",
+        "any": "Bármilyen forgalom",
+        "rank_check": "Pozícióellenőrzés",
+        "operation": "Egyéb művelet",
+        "worker": "Ütemezett feldolgozó",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proxy"
+      },
+      "states": {
+        "reserved": "Foglalt művelet",
+        "dispatch_intended": "Indítás tervezve",
+        "pending": "Függőben",
+        "settled": "Elszámolt",
+        "released": "Feloldva"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "A backlink-profilod erőssége a 0-tól 100-ig terjedő logaritmikus skálán.",
+      "attribution": "Ahrefs Domain Rating",
+      "chartLabel": "A(z) {domain} Domain Rating előzményei",
+      "daily": "Naponta egy ellenőrzés",
+      "own": "Saját Ahrefs-kulcs",
+      "hosted": "Kezelt kapcsolat",
+      "noSource": "Nincs Ahrefs-kapcsolat",
+      "connect": "Ahrefs csatlakoztatása",
+      "manageConnection": "Kapcsolat kezelése",
+      "settings": "Követési beállítások",
+      "empty": "A Domain Rating előzményeid itt kezdődnek",
+      "emptyHelp": "Csatlakoztass Ahrefs-fiókot az első mérésed rögzítéséhez. A napi ellenőrzések automatikusan felépítik az előzményeidet.",
+      "waiting": "Várakozás az első napi ellenőrzésre. A kapcsolat készen áll.",
+      "paused": "Követés szüneteltetve",
+      "noDomain": "Adj hozzá egy projektdomaint a követés megkezdéséhez.",
+      "failure": "Az utolsó ellenőrzés nem sikerült. Az előzményeid megmaradtak; a következő ellenőrzés holnap lefut.",
+      "latest": "Legutolsó érték",
+      "change": "{value} ebben az időszakban",
+      "unchanged": "Nincs változás ebben az időszakban",
+      "single": "Első megfigyelés",
+      "noValue": "Még nincs mérés",
+      "range": "Előzmények időtartama",
+      "days": "{count} nap",
+      "trackingTitle": "Domain Rating-követés",
+      "trackingHelp": "Naponta rögzít egy Ahrefs Domain Rating mérést ehhez a projektdomainhez (UTC). A kikapcsolása megőrzi az előzményeidet.",
+      "enable": "Domain Rating követése naponta",
+      "save": "Mentés",
+      "saved": "Követési beállítások mentve.",
+      "saveError": "A követési beállításokat nem sikerült menteni. Próbáld újra.",
+      "lastSuccess": "Legutolsó sikeres ellenőrzés: {date}",
+      "unknown": "Még nincs befejezett ellenőrzés",
+      "missing": "Nincs mérés",
+      "history": "Mérési előzmények",
+      "date": "Dátum",
+      "rating": "Érték"
+    },
+    "chartMarkers": {
+      "note": "Megjegyzés",
+      "deploy": "Élesítés",
+      "content": "Tartalom",
+      "sitemap": "Sitemap",
+      "searchEngine": "Google-frissítés",
+      "fromAnnotations": "A jelölők az „Annotációk” nézetből származnak.",
+      "openAnnotations": "Annotációk megnyitása",
+      "hideMarkers": "Jelölők elrejtése",
+      "showMarkers": "Jelölők megjelenítése",
+      "legendAria": "Annotációs jelölők",
+      "markers": "Jelölők",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# annotáció} other {# annotáció}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# annotáció} other {# annotáció}}",
+      "clusterMore": "+{count, number} további",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# annotáció} other {# annotáció}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Tartalom frissítve",
+      "deindexedTitle": "URL eltávolítva az indexből",
+      "deployFallback": "Élesítés",
+      "noteFallback": "Megjegyzés",
+      "sitemapTitle": "Sitemap: {added, plural, one {# hozzáadva} other {# hozzáadva}}, {removed, plural, one {# eltávolítva} other {# eltávolítva}}",
+      "primaryConversion": "Az elsődleges konverziós forrás megváltozott: {from} helyett most {to}.",
+      "conversionSource": {
+        "none": "nincs",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Ütemezés költségének áttekintése",
+      "description": "Becsült szolgáltatói költség a következő 30 napra.",
+      "before": "Előtte",
+      "after": "Utána",
+      "unknown": "Ismeretlen",
+      "cancel": "Mégse",
+      "confirm": "Megerősítés",
+      "changed": "A költség megváltozott. Megerősítés előtt nézd át a frissített becslést.",
+      "emptyScheduleCreated": "Az üres ütemezés létrejött. Ha megszakítod, üresen marad, és ezek a kulcsszavak megtartják a jelenlegi ütemezésüket.",
+      "capacity": "Ez a módosítás túllépi a csomagod limitjét. Ha megerősíted, a rendszer elutasítja a mentést, hacsak a csomagod ezt nem engedi.",
+      "capacityDetail": "{dimension}: várható {projected}, limit {limit}.",
+      "reasons": {
+        "cost_increase": "A becsült ismétlődő költség nő.",
+        "manual_to_scheduled": "A manuális kulcsszavak automatikus ellenőrzést kapnak.",
+        "provider_route_change": "Az ellenőrzésekhez használt szolgáltató változik.",
+        "price_unknown": "Egyes szolgáltatói árak ismeretlenek. A végleges költség eltérhet."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Ütemezett kulcsszavak",
+        "scheduleFrequencies": "Heti ellenőrzések",
+        "promptSchedules": "Heti prompt-ellenőrzések"
+      },
+      "previewFailed": "Nem sikerült betölteni a módosítás előnézetét. Próbáld újra."
+    }
+  }
+}

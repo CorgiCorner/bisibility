@@ -1,0 +1,76 @@
+{
+  "projectSettingsTags": {
+    "columns": {
+      "keywords": "Zoekwoorden",
+      "pages": "Pagina’s",
+      "rule": "Regel",
+      "tag": "Tag",
+      "actions": "Acties",
+      "usedIn": "Gebruikt in"
+    },
+    "delete": {
+      "cancel": "Annuleren",
+      "confirm": "Tag verwijderen",
+      "error": "De tag kon niet worden verwijderd.",
+      "title": "{name} verwijderen?",
+      "usageBothManyKeywords": "{keywordCount, number} zoekwoorden en {segmentCount, plural, one {# segment gebruiken hem.} other {# segmenten gebruiken hem.}}",
+      "usageBothOneKeyword": "{segmentCount, plural, one {1 zoekwoord en # segment gebruiken hem.} other {1 zoekwoord en # segmenten gebruiken hem.}}",
+      "usageKeywordOnly": "{count, plural, one {# zoekwoord gebruikt hem.} other {# zoekwoorden gebruiken hem.}}",
+      "usageSegmentOnly": "{count, plural, one {# segment gebruikt hem.} other {# segmenten gebruiken hem.}}"
+    },
+    "empty": "Nog geen tags.",
+    "lead": "Eén set tags voor het hele project, gebruikt op pagina’s en zoekwoorden.",
+    "menu": "Meer acties voor {name}",
+    "menuDelete": "Verwijderen",
+    "menuEdit": "Regel bewerken",
+    "menuMerge": "Samenvoegen met...",
+    "menuRename": "Hernoemen",
+    "merge": {
+      "alerts": "{count, plural, one {# alert} other {# alerts}}",
+      "cancel": "Annuleren",
+      "choose": "Tag",
+      "confirm": "Samenvoegen",
+      "error": "De tag kon niet worden samengevoegd.",
+      "keywordSegments": "{count, plural, one {# zoekwoordsegment} other {# zoekwoordsegmenten}}",
+      "keywords": "{count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+      "none": "Niets anders gebruikt deze tag. Die wordt verwijderd.",
+      "pages": "{count, plural, one {# pagina} other {# pagina’s}}",
+      "rule": "De paginaregel gaat mee omdat {target} er geen heeft.",
+      "savedViews": "{count, plural, one {# opgeslagen weergave} other {# opgeslagen weergaven}}",
+      "summary": "{counts} gaan naar {target}.",
+      "title": "{name} samenvoegen met"
+    },
+    "new": "Nieuwe tag",
+    "rename": {
+      "cancel": "Annuleren",
+      "confirm": "Hernoemen",
+      "error": "De tag kon niet worden hernoemd.",
+      "exists": "{name} bestaat al. Voeg deze in plaats daarvan samen met die tag.",
+      "label": "Nieuwe naam",
+      "required": "Voer een tagnaam in.",
+      "title": "{name} hernoemen",
+      "tooLong": "Tagnamen mogen maximaal 48 tekens bevatten."
+    },
+    "rule": {
+      "hand": "handmatig",
+      "none": "-",
+      "sitemap": "sitemap",
+      "urls": "{count, plural, one {# URL} other {# URL’s}}"
+    },
+    "ruleLead": "Een regel past een tag blijvend toe op overeenkomende pagina’s, ook op pagina’s die later worden toegevoegd.",
+    "tableLabel": "Projecttags",
+    "usage": {
+      "alert": "{count, plural, one {# alert} other {# alerts}}",
+      "keywordSegment": "{count, plural, one {# zoekwoordsegment} other {# zoekwoordsegmenten}}",
+      "none": "nog niet gebruikt",
+      "savedView": "{count, plural, one {# opgeslagen weergave} other {# opgeslagen weergaven}}",
+      "tooltipAlerts": "Alerts: {names}",
+      "tooltipKeywordSegments": "Zoekwoordsegmenten: {names}",
+      "tooltipSavedViews": "Opgeslagen weergaven: {names}"
+    },
+    "where": {
+      "body": "Filter op „Pagina’s”, „Per tag” en „Vergelijken”. Filter en opgeslagen weergaven in Rank Tracker. Doel van een alertregel. Filter „Alle tags” op het dashboard.",
+      "title": "Waar tags werken"
+    }
+  }
+}

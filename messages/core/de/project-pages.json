@@ -1,0 +1,363 @@
+{
+  "projectPages": {
+    "bulk": {
+      "add": "Ausgewählte taggen",
+      "choose": "Tag",
+      "check": "Core Web Vitals prüfen",
+      "clear": "Auswahl aufheben",
+      "remove": "Tag entfernen",
+      "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}"
+    },
+    "byTag": {
+      "addToPages": "Zu Seiten hinzufügen",
+      "cancel": "Abbrechen",
+      "columns": {
+        "actions": "Aktionen",
+        "existing": "Bestehend",
+        "keywords": "Keywords",
+        "new": "Neu",
+        "removed": "Entfernt",
+        "pages": "Seiten",
+        "rule": "Regel",
+        "tag": "Tag",
+        "type": "Typ"
+      },
+      "edit": "Regel bearbeiten",
+      "empty": "Seiten sind noch keine Tags zugeordnet.",
+      "hide": "Ausblenden",
+      "keywordOnly": "{count, plural, one {# weiteres Tag ist nur Keywords zugeordnet: {names}.} other {# weitere Tags sind nur Keywords zugeordnet: {names}.}}",
+      "kind": {
+        "manual": "Von Hand",
+        "path_pattern": "Pfad-Muster",
+        "sitemap": "Sitemap",
+        "url_list": "URL-Liste"
+      },
+      "lead": "Ein gemeinsamer Tag-Bestand für das gesamte Projekt: Dasselbe Tag lässt sich sowohl Seiten als auch Keywords zuordnen.",
+      "manage": "Tags in den Einstellungen verwalten",
+      "remove": "Von Seiten entfernen",
+      "removeBody": "Der Tag bleibt auf den Keywords. Zuordnungen zu Seiten und die Seitenregel werden entfernt.",
+      "removeConfirm": "Von Seiten entfernen",
+      "removeTitle": "{name} von Seiten entfernen",
+      "ruleHand": "von Hand hinzugefügt",
+      "ruleUrls": "{count, plural, one {# URL} other {# URLs}}",
+      "show": "Anzeigen",
+      "tableLabel": "Tags auf Seiten"
+    },
+    "columns": {
+      "aiCitations": "KI-Zitationen",
+      "clicks": "Klicks",
+      "conversions": "Conv.",
+      "conversionsConnect": "Analytics verbinden",
+      "conversionsEmpty": "Keine Conversions für diese Seite in diesem Zeitraum.",
+      "conversionsSource": "{source}",
+      "cwv": "CWV",
+      "impressions": "Impr.",
+      "index": "Index",
+      "keywords": "Keywords",
+      "openUrl": "{path} öffnen",
+      "page": "Seite",
+      "position": "Pos.",
+      "sessions": "Sitzungen",
+      "sitemap": "Sitemap",
+      "status": "Status",
+      "tags": "Tags",
+      "tagsMore": "+{count, number}"
+    },
+    "compare": {
+      "addNote": "Notiz hinzufügen",
+      "annotationLabel": "Zeitpunkt der Änderung",
+      "annotationOption": "Annotation · {date} · {title}",
+      "caveat": "Das zeigt eine Tendenz, keinen Beweis. Andere Ereignisse, etwa Google-Updates, betreffen beide Gruppen. Achte auf die G-Markierungen.",
+      "changed": "Geändert",
+      "chartLabel": "Indexierte Änderung",
+      "chooseAnnotation": "Annotation wählen",
+      "dayOf": "Tag {day, number} von 28. Prozentuale Änderung bei {metric} gegenüber {day, plural, one {dem Tag} other {den # Tagen}} vor der Änderung.",
+      "differenceLabel": "Differenz",
+      "emptyAnnotations": "Noch keine Annotationen.",
+      "emptyAnnotationsAction": "Notiz hinzufügen",
+      "emptyOverlap": "Diese Tags decken dieselben Seiten ab, daher gibt es keine unveränderte Gruppe.",
+      "emptyTags": "Noch keine Seiten-Tags.",
+      "emptyTagsAction": "Seiten taggen",
+      "finished": "Abgeschlossen",
+      "forecastLabel": "Bis jetzt erwartet",
+      "forecastUnavailable": "Eine Prognose ist in dieser Version nicht verfügbar.",
+      "groupDetail": "{count, plural, one {# Seite} other {# Seiten}}, {metric} gegenüber vorher",
+      "madeToday": "Die Änderung wurde heute vorgenommen. Ergebnisse gibt es ab morgen.",
+      "metric": {
+        "clicks": "Klicks",
+        "impressions": "Impressionen",
+        "sessions": "Sitzungen"
+      },
+      "metricLabel": "Metrik",
+      "metricOption": "{metric} · {source}",
+      "monitoring": "Beobachtung",
+      "notEnough": "Zu wenig Daten",
+      "notEnoughClicks": "Zu wenig Daten für Klicks. Versuche es mit Impressionen.",
+      "overlap": "{count, plural, one {# Seite hat beide Tags und wird aus beiden Gruppen ausgeschlossen.} other {# Seiten haben beide Tags und werden aus beiden Gruppen ausgeschlossen.}}",
+      "percent": "{direction, select, positive {+{percent, number} %} negative {{percent, number} %} other {0 %}}",
+      "points": "{direction, select, positive {+{points, number} Pkt. gegenüber unveränderten Seiten} negative {{points, number} Pkt. gegenüber unveränderten Seiten} other {0 Pkt. gegenüber unveränderten Seiten}}",
+      "seriesChanged": "Geänderte Seiten",
+      "seriesUnchanged": "Unveränderte Seiten",
+      "source": {
+        "analytics": "primäre Analytics",
+        "search_console": "Search Console"
+      },
+      "tagOption": "Tag: {name} · {pages, plural, one {# Seite} other {# Seiten}}",
+      "unchanged": "Unverändert",
+      "unconnected": "Verbinde {source}, um diese Metrik zu nutzen.",
+      "waiting": "Wartet"
+    },
+    "cwv": {
+      "checked": "{count, plural, one {# Seite} other {# Seiten}} geprüft.",
+      "error": {
+        "invalid_key": "Der API-Schlüssel für PageSpeed Insights wurde abgelehnt.",
+        "no_sample": "Wähle Seiten, die zu diesem Projekt gehören.",
+        "not_connected": "Verbinde PageSpeed Insights vor der Prüfung.",
+        "quota": "Das Kontingent von PageSpeed Insights ist erreicht. Versuche es später erneut."
+      },
+      "milliseconds": "{value} ms",
+      "needsWork": "Verbesserungsbedarf",
+      "none": "-",
+      "pass": "Bestanden",
+      "poor": "Schlecht",
+      "seconds": "{value} s",
+      "source": {
+        "field": "Felddaten von echten Nutzern",
+        "lab": "Schätzung aus Labordaten",
+        "origin": "Felddaten auf Origin-Ebene"
+      },
+      "tooltip": "LCP {lcp}, INP {inp}, CLS {cls}. {source}"
+    },
+    "drawer": {
+      "autoJoin": "Später hinzugefügte Seiten kommen automatisch dazu.",
+      "cancel": "Abbrechen",
+      "errors": {
+        "exclude_invalid": "Gib ein Ausschlussmuster ein, das mit / beginnt.",
+        "invalid_url": "Gib einen Pfad oder eine URL auf dieser Website ein.",
+        "must_start_with_slash": "Ein Muster muss mit / beginnen.",
+        "required": "Gib ein Muster ein.",
+        "sitemap_required": "Wähle eine Sitemap.",
+        "tag_required": "Gib einen Tag-Namen ein.",
+        "too_long": "Dieses Muster ist zu lang.",
+        "too_many_urls": "Eine Regel kann höchstens 2.000 URLs enthalten.",
+        "too_many_wildcards": "Ein Muster kann höchstens 16 Platzhalter enthalten."
+      },
+      "exclude": "Ausschließen",
+      "excludeAdd": "Hinzufügen",
+      "excludePlaceholder": "/draft/*",
+      "excludeRemove": "{pattern} entfernen",
+      "handNote": "Keine Regel erfasst Seiten. Füge diesen Tag von Hand zu den Seiten hinzu.",
+      "keywordHint": "{name} ist bereits {count, plural, one {# Keyword} other {# Keywords}} zugeordnet.",
+      "pattern": "Muster",
+      "patternHint": "'{slug}' = ein Pfadsegment. * = alles.",
+      "preview": "Trifft auf {count, plural, one {# Seite} other {# Seiten}} zu",
+      "previewFailed": "Die Vorschau konnte nicht geladen werden.",
+      "previewMore": "und {count, number} mehr",
+      "rule": "Regel",
+      "save": "Tag speichern",
+      "saveFailed": "Der Tag konnte nicht gespeichert werden.",
+      "sitemap": "Sitemap",
+      "sitemapChoose": "Sitemap wählen",
+      "sitemapEmpty": "Noch ist keine Sitemap-URL bekannt.",
+      "tag": "Tag",
+      "tagHint": "Wähle einen vorhandenen Tag oder gib einen neuen ein.",
+      "tagKeywords": "Auch Keywords mit diesen Zielseiten taggen",
+      "titleEdit": "{name} bearbeiten",
+      "titleNew": "Neues Tag",
+      "urls": "URL-Liste",
+      "urlsPlaceholder": "/docs"
+    },
+    "empty": {
+      "description": "Eine Seite erscheint hier, sobald eine Quelle ihre URL erfasst. Diese Quellen können Seiten liefern.",
+      "filtered": "Keine Seiten entsprechen diesen Filtern.",
+      "title": "Noch keine Seiten"
+    },
+    "existing": {
+      "allTags": "Alle Tags",
+      "columns": {
+        "existing": "Bestehend",
+        "existingMetric": "Bestehende {metric}",
+        "fresh": "Neu",
+        "freshMetric": "Neue {metric}",
+        "share": "Anteil neu",
+        "tag": "Tag"
+      },
+      "disabled": "{source} ist nicht verbunden.",
+      "disabledConversions": "Verbinde Analytics, um Conversions im Diagramm zu sehen.",
+      "emptyBody": "Ein Snapshot ist das Datum und die Liste der URLs, die an diesem Tag vorhanden waren. Die Metriken bleiben bei der jeweiligen Quelle, sodass sich jede Metrik in Seiten vom Snapshot-Tag und später hinzugefügte Seiten teilen lässt.",
+      "emptyTitle": "Noch kein Seiten-Snapshot",
+      "metric": {
+        "ai_cites": "KI-Zitationen",
+        "clicks": "Klicks",
+        "conversions": "Conversions",
+        "option": "{metric} · {source}",
+        "sessions": "Sitzungen"
+      },
+      "metricLabel": "Metrik",
+      "noSource": "Verbinde Search Console, Analytics oder AI Visibility, um Seiten vom Snapshot-Tag mit später hinzugefügten Seiten zu vergleichen.",
+      "rolling": "Sitzungen nutzen das aktuelle rollierende 28-Tage-Fenster, keine Tagessumme.",
+      "series": {
+        "existing": "Bestehende Seiten",
+        "fresh": "Neue Seiten",
+        "removed": "Entfernte Seiten"
+      },
+      "share": "{share, number} %",
+      "span": {
+        "28": "Letzte 28 Tage",
+        "since": "Seit dem Snapshot"
+      },
+      "spanLabel": "Zeitraum",
+      "summaryExisting": "Bestehende Seiten {total, number} · {pages, number} von {snapshot, plural, one {# Seite} other {# Seiten}}",
+      "summaryFresh": "Neue Seiten {total, number} · {pages, plural, one {# Seite} other {# Seiten}} nach dem Snapshot hinzugefügt",
+      "summaryRemoved": "Entfernt {total, number} · {pages, plural, one {# Seite} other {# Seiten}} nicht mehr in der Sitemap",
+      "tableLabel": "Bestehende und neue Seiten nach Tag",
+      "title": "{metric} seit dem Snapshot aufsummiert"
+    },
+    "filters": {
+      "any": "Beliebig",
+      "clear": "Filter zurücksetzen",
+      "index": "Index",
+      "label": "Filter",
+      "sitemap": "Sitemap",
+      "source": "Quelle",
+      "title": "Filter",
+      "coverage": "Abdeckungsstatus",
+      "cwv": "Core Web Vitals",
+      "cwvValue": {
+        "missing": "Nicht geprüft",
+        "needs_work": "Verbesserungsbedarf",
+        "pass": "Bestanden",
+        "poor": "Schlecht"
+      },
+      "clearCoverage": "Abdeckungsstatus {reason} entfernen"
+    },
+    "indexGroup": {
+      "indexed": "Indexiert",
+      "inspection_failed": "Prüfung fehlgeschlagen",
+      "not_checked": "Nicht geprüft",
+      "not_indexed": "Nicht indexiert"
+    },
+    "columnNotConnected": "{source} ist nicht verbunden.",
+    "keywordsLink": "Keywords für {path}",
+    "loadFailed": "Die Seitenliste konnte nicht geladen werden.",
+    "missing": "Keine {source}-Daten für diese Seite.",
+    "paste": {
+      "added": "{count, plural, one {# hinzugefügt} other {# hinzugefügt}}",
+      "cancel": "Abbrechen",
+      "description": "Eine URL oder ein Pfad pro Zeile, höchstens 500 Zeilen.",
+      "existing": "{count, plural, one {# bereits vorhanden} other {# bereits vorhanden}}",
+      "label": "URLs",
+      "line": "Zeile {line, number}: {value} - {reason}",
+      "placeholder": "/docs",
+      "rejected": "Abgelehnte Zeilen",
+      "submit": "Seiten hinzufügen",
+      "title": "URLs einfügen"
+    },
+    "plausibleWindow": "Plausible liefert ein rollierendes Fenster von 28 Tagen.",
+    "providers": {
+      "ga4": "GA4",
+      "plausible": "Plausible"
+    },
+    "reasons": {
+      "foreign": "Diese URL gehört zu einer anderen Website.",
+      "invalid": "Gib eine URL oder einen Pfad auf dieser Website ein.",
+      "missingDomain": "Dieses Projekt hat keine Website-Domain.",
+      "tooMany": "In einem Update lassen sich höchstens 50.000 URLs hinzufügen.",
+      "tooManyLines": "Füge höchstens 500 Zeilen ein."
+    },
+    "refresh": {
+      "done": "Seiten aktualisiert ({count, number}).",
+      "failed": "Die Seiten konnten nicht aktualisiert werden."
+    },
+    "search": {
+      "label": "Nach Pfad suchen",
+      "placeholder": "/docs"
+    },
+    "segments": {
+      "all": "Alle",
+      "inSnapshot": "Im Snapshot",
+      "listed": "In der Sitemap",
+      "new": "Neu",
+      "notListed": "Nicht in der Sitemap",
+      "removed": "Entfernt"
+    },
+    "snapshot": {
+      "bannerCount": "{count, plural, one {# Seite} other {# Seiten}}",
+      "bannerRegistry": "Dieses Projekt hatte keine Sitemap, daher enthält der Snapshot jede Seite aus dem Register. Metriken werden nicht kopiert. Jede Quelle behält ihren eigenen Tagesverlauf.",
+      "bannerSitemap": "Metriken werden nicht kopiert. Jede Quelle behält ihren eigenen Tagesverlauf, daher lässt sich jede Metrik in Seiten aufteilen, die an diesem Tag vorhanden waren, und in später hinzugefügte Seiten.",
+      "bannerTitle": "{label}-Snapshot · {date}",
+      "button": "Seiten-Snapshot speichern",
+      "cancel": "Abbrechen",
+      "confirmBody": "Der neue Snapshot wird die Vergleichsbasis. Der aktuelle wird archiviert, nicht gelöscht.",
+      "confirmTitle": "Neuen Seiten-Snapshot speichern?",
+      "dateLabel": "Basis {date}",
+      "failed": "Der Snapshot konnte nicht gespeichert werden.",
+      "openAnnotations": "In Annotationen öffnen",
+      "replace": "Neuen Snapshot speichern",
+      "taken": "Seiten-Snapshot gespeichert ({count, plural, one {# Seite} other {# Seiten}}).",
+      "results": "Ergebnisse seit diesem Snapshot ansehen"
+    },
+    "status": {
+      "gone": "Nicht mehr vorhanden · Tag {day, number}",
+      "in_snapshot": "Im Snapshot",
+      "new": "Neu · Tag {day, number}",
+      "redirected": "Weitergeleitet · Tag {day, number}",
+      "removed": "Entfernt · Tag {day, number}"
+    },
+    "sitemapState": {
+      "listed": "Gelistet",
+      "notListed": "Nicht gelistet",
+      "notChecked": "Sitemap nicht geprüft",
+      "notCheckedCell": "Nicht geprüft",
+      "notCheckedHint": "Verfügbar, sobald der Sitemap-Monitor die Sitemap des Projekts gelesen hat.",
+      "lastRead": "Letzter erfolgreicher Abruf: {date} UTC",
+      "freshnessHint": "Die Zugehörigkeit richtet sich nach erfolgreichen Abrufen der letzten 48 Stunden. Seiten, die erst nach einem Sitemap-Abruf erfasst wurden, bleiben ungeprüft, bis alle Sitemaps erneut abgerufen wurden.",
+      "absenceNotChecked": "Nicht in der Sitemap: nicht geprüft"
+    },
+    "sourceKind": {
+      "ai_citation": "KI-Zitationen",
+      "ai_visibility": "AI Visibility",
+      "analytics": "Analytics",
+      "analyticsConversions": "Analytics / Conversions",
+      "manual": "Manuell",
+      "page_indexing": "Index",
+      "pagespeed": "PageSpeed",
+      "rank_tracker": "Rank Tracker",
+      "search_console": "Search Console",
+      "sitemap": "Sitemap"
+    },
+    "sourcesLine": {
+      "add": "Quelle hinzufügen",
+      "connect": "Verbinden",
+      "hint": "Primäre Quelle für Sitzungen und Conv. Klicke, um sie zu wechseln.",
+      "label": "Spalten von",
+      "paste": "URLs einfügen",
+      "refresh": "Jetzt aktualisieren",
+      "refreshing": "Wird aktualisiert",
+      "state": {
+        "beta": "Beta",
+        "connected": "Verbunden",
+        "not_connected": "Nicht verbunden"
+      }
+    },
+    "tableLabel": "Projektseiten",
+    "tabs": {
+      "all": "Alle Seiten",
+      "byTag": "Nach Tag",
+      "compare": "Vergleich",
+      "existingVsNew": "Bestehend vs. neu",
+      "navigation": "Seitenansichten"
+    },
+    "tags": {
+      "all": "Alle Tags",
+      "new": "Neues Tag"
+    },
+    "export": {
+      "csv": "CSV exportieren",
+      "hint": "Exportiert alle Zeilen, die den Filtern entsprechen, sowie die sichtbaren Spalten, höchstens 5.000 Zeilen. Tags nutzen das Trennzeichen Leerzeichen-Pipe-Leerzeichen ( | ).",
+      "empty": "Keine passenden Seiten zum Exportieren.",
+      "tooLarge": "Diese Ansicht hat zu viele Seiten, mehr als {count, number}. Grenze die Suche oder die Filter ein und exportiere erneut. Es wurde keine Datei heruntergeladen.",
+      "failed": "Seiten konnten nicht exportiert werden. Versuche es erneut."
+    }
+  }
+}

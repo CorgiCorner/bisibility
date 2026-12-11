@@ -1,0 +1,146 @@
+{
+  "projectSettingsShell": {
+    "card": {
+      "save": "Spara",
+      "saved": "Sparat"
+    },
+    "mobileSectionLabel": "Inställningsavsnitt",
+    "navigationLabel": "Inställningsavsnitt",
+    "search": {
+      "empty": "Inga inställningar hittades. Prova tidszon, API-nyckel eller budget.",
+      "label": "Sök i inställningar",
+      "placeholder": "Sök i inställningar...",
+      "results": "{count, plural, one {# inställning hittad} other {# inställningar hittade}}",
+      "resultsLabel": "Matchande inställningar",
+      "sections": {
+        "providerConnections": "Leverantörer / Anslutningar",
+        "providerUsage": "Leverantörer / Användning"
+      },
+      "entries": {
+        "apiKeys": {
+          "label": "API-nycklar",
+          "keywords": "api nyckel token åtkomst inloggningsuppgifter"
+        },
+        "applicationPlan": {
+          "label": "Applikationsplan",
+          "keywords": "fakturering pris abonnemang moln self host"
+        },
+        "checkFrequency": {
+          "label": "Kontrollfrekvens",
+          "keywords": "schema manuellt dagligen veckovis månadsvis cron automatiskt"
+        },
+        "competitors": {
+          "label": "Konkurrenter och varumärkesalias",
+          "keywords": "konkurrens omnämnanden citeringar"
+        },
+        "defaultDevice": {
+          "label": "Standardenhet",
+          "keywords": "mobil dator"
+        },
+        "defaultLocation": {
+          "label": "Standardplats",
+          "keywords": "land stad marknad region språk"
+        },
+        "defaultSerpDepth": {
+          "label": "Standarddjup för SERP",
+          "keywords": "topp 10 20 50 100 rankningskontroll resultat"
+        },
+        "deployWebhooks": {
+          "label": "Deploy-webhooks",
+          "keywords": "slutpunkt hemlighet deploy hook"
+        },
+        "domainMatching": {
+          "label": "Domänmatchning",
+          "keywords": "underdomän exakt rot url omfattning"
+        },
+        "experimentalFeatures": {
+          "label": "Experimentella funktioner",
+          "keywords": "moduler förhandsvisning beta alpha funktioner"
+        },
+        "members": {
+          "label": "Medlemmar och inbjudningar",
+          "keywords": "användare bjud in roll åtkomst behörigheter"
+        },
+        "notificationChannels": {
+          "label": "Aviseringskanaler",
+          "keywords": "e-post slack webhook bevakningar sammandrag"
+        },
+        "projectManagement": {
+          "label": "Projekthantering",
+          "keywords": "backup export migrering self host ta bort projekt audit historik"
+        },
+        "projectName": {
+          "label": "Projektnamn",
+          "keywords": "byt namn projekt arbetsyta"
+        },
+        "providerBudgets": {
+          "label": "Leverantörsbudgetar och användning",
+          "keywords": "allokering utgifter förbrukning kostnad saldo kvot krediter sökningar gräns"
+        },
+        "providerConnections": {
+          "label": "Leverantörsanslutningar",
+          "keywords": "anslut koppla från inloggningsuppgifter dataforseo serpapi google search console analytics"
+        },
+        "scheduleTimezone": {
+          "label": "Tidszon för schema",
+          "keywords": "tidszon klocka utc"
+        },
+        "searchDataSync": {
+          "label": "Synkronisering av sökdata",
+          "keywords": "gsc lagring månader import paus takt"
+        },
+        "stopOnMatch": {
+          "label": "Stoppa kontroller vid första träff",
+          "keywords": "domän första resultat djup kostnad"
+        },
+        "tagsAndSegments": {
+          "label": "Taggar",
+          "keywords": "organisera sidor sökord etiketter regler slå ihop segment"
+        },
+        "conversions": {
+          "label": "Konverteringar",
+          "keywords": "konvertering mål primär källa nyckelhändelser intäkter"
+        },
+        "urlInspectionLimit": {
+          "label": "URL-inspektionsgräns",
+          "keywords": "daglig kvot indexering google search console"
+        },
+        "websiteDomain": {
+          "label": "Webbplatsdomän",
+          "keywords": "webbplats url ändra domän"
+        },
+        "projectContext": {
+          "label": "Projektkontext",
+          "keywords": "företag målgrupp produkter mål agenter kontext"
+        },
+        "businessLocations": {
+          "label": "Verksamhetsplatser",
+          "keywords": "företag filial plats cid place id lokalt ämne"
+        }
+      }
+    },
+    "sections": {
+      "advanced": "Avancerat",
+      "billing": "Fakturering",
+      "usage": "Användning",
+      "competitors": "Konkurrenter",
+      "dataSources": "Datakällor",
+      "conversions": "Konverteringar",
+      "developers": "Utvecklare",
+      "experimental": "Experimentellt",
+      "general": "Allmänt",
+      "tags": "Taggar",
+      "notifications": "Aviseringar",
+      "team": "Team",
+      "tracking": "Spårning",
+      "context": "Projektkontext",
+      "businessLocations": "Verksamhetsplatser"
+    },
+    "groups": {
+      "project": "Projekt",
+      "measurement": "Mätningar",
+      "team": "Team och fakturering",
+      "administration": "Administration"
+    }
+  }
+}

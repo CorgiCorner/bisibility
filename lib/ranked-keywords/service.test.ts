@@ -329,10 +329,10 @@ describe("ranked-keyword service", () => {
     expect(mocks.withCache).toHaveBeenCalledWith(expect.objectContaining({ key: "rk:key" }));
   });
 
-  it("passes through without cache or locks when Redis is disabled", async () => {
+  it("reads durable lookup cache without Redis locks when Redis is disabled", async () => {
     mocks.redisConfigured.mockReturnValue(false);
     await expect(run()).resolves.toMatchObject({ cached: false, ok: true });
-    expect(mocks.readCache).not.toHaveBeenCalled();
+    expect(mocks.readCache).toHaveBeenCalledWith("rk:key");
     expect(mocks.acquireLock).not.toHaveBeenCalled();
   });
 

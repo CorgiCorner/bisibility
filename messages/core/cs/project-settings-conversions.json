@@ -1,0 +1,49 @@
+{
+  "projectSettingsConversions": {
+    "intro": "Konverze se pro tento projekt nastavují jednou. Každý připojený analytický zdroj si ponechá vlastní denní počty a primární zdroj je výchozí zobrazení.",
+    "sources": {
+      "title": "Zdroje",
+      "description": "Zvolte primární zdroj pro výchozí zobrazení. Při změně zůstanou data všech zdrojů a do grafu se přidá poznámka.",
+      "connected": "Připojeno",
+      "notConnected": "Nepřipojeno",
+      "connect": "Připojit",
+      "primary": "Primární",
+      "primaryFor": "Primární zdroj: {source}",
+      "last28": "{count} za posledních 28 dní",
+      "lastDay": "Poslední den s daty: {date}",
+      "noData": "Zatím žádná data konverzí",
+      "ga4Together": "GA4 vykazuje všechny klíčové události dohromady.",
+      "plausibleOrganic": "Konverze cílů z organického vyhledávání, jeden denní údaj na vstupní stránku.",
+      "syncNow": "Synchronizovat teď",
+      "syncing": "Synchronizace...",
+      "syncError": "Zdroj se nepodařilo synchronizovat.",
+      "syncActivation": "Synchronizace tohoto zdroje vyžaduje placený tarif. Aktivujte placený tarif, abyste ho mohli synchronizovat. Už naimportovaná data zůstanou k dispozici.",
+      "confirmTitle": "Změnit primární zdroj konverzí?",
+      "confirmBody": "Grafy budou používat {source} jako výchozí zobrazení. Stávající data zůstanou a přidá se poznámka, která případný výkyv vysvětlí.",
+      "confirmAction": "Změnit primární zdroj",
+      "cancel": "Zrušit",
+      "error": "Primární zdroj se nepodařilo uložit."
+    },
+    "comparison": {
+      "title": "Všechny zdroje vedle sebe",
+      "description": "Zapnuté konverze za posledních 28 dní, jeden sloupec na každý připojený zdroj.",
+      "goal": "Konverze",
+      "primary": "Primární",
+      "notReported": "Nevykazováno",
+      "empty": "Za posledních 28 dní nejsou žádné zapnuté konverze.",
+      "tableLabel": "Konverze podle zdroje"
+    },
+    "goals": {
+      "title": "Konverze",
+      "description": "Přejmenujte konverzi pro tento projekt, nebo ji přestaňte započítávat. Název ve zdroji zůstane tak, jak ho zdroj vykazuje.",
+      "emptyTitle": "Zatím žádné konverze",
+      "emptyDescription": "Jakmile připojený zdroj zaznamená konverzi, objeví se zde.",
+      "sourceName": "Název ve zdroji",
+      "displayNameLabel": "Zobrazovaný název pro {name}",
+      "enabled": "Zapnuto",
+      "countsRevenue": "Počítá tržby",
+      "last28": "Posledních 28 dní",
+      "error": "Konverzi se nepodařilo uložit."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Šiame egzemplioriuje dar nėra paskyrų. Sukurkite administratoriaus paskyrą, kad užbaigtumėte sąranką.",
+      "email": "El. pašto adresas",
+      "name": "Jūsų vardas",
+      "notice": "Pirmoji paskyra tampa egzemplioriaus administratoriumi. Visi kiti po sąrankos prisijungia įprastai.",
+      "sendCode": "Tęsti",
+      "sendingCode": "Siunčiamas kodas...",
+      "title": "Sveiki atvykę į bisibility"
+    },
+    "errors": {
+      "alreadyCompleted": "Administratoriaus sąranka jau užbaigta. Prisijunkite, kad tęstumėte.",
+      "complete": "Nepavyko užbaigti sąrankos. Bandykite dar kartą.",
+      "expiredCode": "Kodas neteisingas arba nebegalioja. Paprašykite naujo kodo ir bandykite dar kartą.",
+      "requestCode": "Nepavyko išsiųsti kodo. Patikrinkite serverio el. pašto konfigūraciją ir bandykite dar kartą."
+    },
+    "frame": {
+      "version": "savarankiškas talpinimas · v{version}"
+    },
+    "metadata": {
+      "description": "Sukurkite šio bisibility diegimo administratoriaus paskyrą.",
+      "title": "bisibility sąranka"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "El. laiškų siuntimas dar nesukonfigūruotas, todėl jūsų kodą įrašėme į serverio žurnalus. Perskaitę jį ten, patvirtinate, kad valdote šį serverį.",
+      "title": "Raskite kodą žurnaluose"
+    },
+    "recovery": {
+      "complete": "Užbaigti sąranką",
+      "completing": "Užbaigiama sąranka"
+    },
+    "status": {
+      "administratorExists": "Šis egzempliorius jau turi administratorių. Jei jums reikia administratoriaus prieigos, kreipkitės į jį arba paprašykite serverio operatoriaus priskirti šį vaidmenį per komandinę eilutę.",
+      "complete": "Sąranka užbaigta",
+      "finish": "Užbaigti administratoriaus sąranką",
+      "goToApp": "Eiti į programą",
+      "pending": "Šis diegimas neturi administratoriaus. Paskyra, prie kurios esate prisijungę, dabar gali užbaigti sąranką.",
+      "switchAccount": "Pakeisti paskyrą",
+      "switchAccountAria": "Atsijungti ir pakeisti paskyrą"
+    },
+    "stepper": {
+      "label": "Egzemplioriaus sąranka",
+      "progress": "Sąrankos eiga"
+    },
+    "success": {
+      "adminPanel": "Atidaryti administravimo skydelį",
+      "continue": "Eiti į projektą",
+      "description": "Sąranka užbaigta. Egzempliorius paruoštas naudoti - toliau prijunkite duomenų tiekėją ir pridėkite pirmuosius raktinius žodžius.",
+      "emailDescription": "Prisijungimo kodams kitiems naudotojams reikalingas veikiantis el. pašto tiekėjas - pridėkite jį prie serverio konfigūracijos prieš siųsdami pakvietimus.",
+      "emailTitle": "Toliau: sukonfigūruokite el. laiškų siuntimą.",
+      "title": "Esate administratorius"
+    },
+    "verify": {
+      "changeEmail": "Naudoti kitą el. pašto adresą",
+      "description": "Išsiuntėme 6 skaitmenų kodą adresu <recipient>{email}</recipient>. Įveskite jį, kad patvirtintumėte adresą.",
+      "resend": "Siųsti kodą dar kartą",
+      "submit": "Patvirtinti ir sukurti paskyrą",
+      "submitting": "Kuriama administratoriaus paskyra...",
+      "title": "Patikrinkite el. paštą"
+    },
+    "validation": {
+      "email": "Įveskite galiojantį el. pašto adresą.",
+      "nameLong": "Vardas turi būti trumpesnis nei 100 simbolių.",
+      "nameRequired": "Įveskite savo vardą.",
+      "otp": "Įveskite 6 skaitmenų kodą."
+    }
+  }
+}

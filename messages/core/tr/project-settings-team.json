@@ -1,0 +1,101 @@
+{
+  "projectSettingsTeam": {
+    "members": {
+      "title": "Üyeler",
+      "description": "{domain} için erişimi olan herkes.",
+      "thisProject": "bu proje",
+      "accessSince": "{date} tarihinden beri proje erişimi var.",
+      "you": "siz",
+      "updatingRole": "Rol güncelleniyor...",
+      "inviteMember": "Üye davet et",
+      "viewerAudit": "Görüntüleyici / denetim",
+      "role": {
+        "admin": "Yönetici",
+        "editor": "Düzenleyici",
+        "owner": "Sahip",
+        "viewer": "Görüntüleyici"
+      },
+      "roleDescription": {
+        "admin": "Ayarlar, üyeler ve anahtarlar",
+        "editor": "Anahtar kelimeler, uyarılar ve görünümler",
+        "viewer": "Dashboard’lar ve dışa aktarmalar"
+      }
+    },
+    "memberActions": {
+      "actionsFor": "{name} için işlemler",
+      "auditExplanation": "Görüntüleyici / denetim, yönetilen bir denetim rolüdür ve normal atanabilir bir rol olarak gösterilemez.",
+      "changeRole": "Rolü değiştir",
+      "transferOwnership": "Sahipliği devret",
+      "removeFromProject": "Projeden kaldır",
+      "backToActions": "İşlemlere dön"
+    },
+    "invite": {
+      "done": "Bitti",
+      "cancel": "İptal",
+      "sending": "Gönderiliyor",
+      "send": "Davet gönder",
+      "title": "Ekip üyesini davet et",
+      "description": "{domain} için erişim alır.",
+      "sentTitle": "Davet gönderildi",
+      "sentDescription": "{email} adresine bir davet e-postası gönderdik. Bu bağlantıyı doğrudan da paylaşabilirsiniz.",
+      "copyLink": "Davet bağlantısını kopyala",
+      "email": "E-posta adresi",
+      "emailPlaceholder": "teammate@acme.dev",
+      "emailInvalid": "Bir ekip üyesi e-postası girin.",
+      "role": "Rol",
+      "roleDescription": {
+        "admin": "Ayarları, ekip üyelerini ve anahtarları yönetebilir.",
+        "editor": "Anahtar kelimeleri, etiketleri ve uyarı kurallarını yönetebilir.",
+        "viewer": "Dashboard’ları, dışa aktarmaları ve raporları görüntüleyebilir."
+      }
+    },
+    "pending": {
+      "title": "Bekleyen davetler",
+      "description": "Gönderildi ve henüz kabul edilmedi.",
+      "empty": "Bekleyen davet yok.",
+      "details": "{role} · {invited} · {expires}",
+      "invitedBy": "{inviter} tarafından davet edildi",
+      "expired": "Süresi doldu",
+      "resend": "Yeniden gönder",
+      "revokeFor": "{email} davetini geri al",
+      "resendSuccess": "{email} adresine yeni bir davet gönderildi.",
+      "expiresIn": "{unit, select, hour {{count, plural, one {# saat} other {# saat}} içinde sona erer} day {{count, plural, one {# gün} other {# gün}} içinde sona erer} other {yakında sona erer}}",
+      "expiredAgo": "{unit, select, hour {{count, plural, one {# saat} other {# saat}} önce süresi doldu} day {{count, plural, one {# gün} other {# gün}} önce süresi doldu} other {süresi doldu}}",
+      "invitedAgo": "{unit, select, hour {{count, plural, one {# saat} other {# saat}} önce davet edildi} day {{count, plural, one {# gün} other {# gün}} önce davet edildi} other {davet edildi}}",
+      "invitedNow": "az önce davet edildi"
+    },
+    "roles": {
+      "title": "Roller ve erişim",
+      "description": "Her rolün yapabildikleri; rol, üyenin satırından değiştirilir.",
+      "capability": "Yetki",
+      "view": "Dashboard’ları, anahtar kelimeleri ve dışa aktarmaları görüntüleme",
+      "edit": "Anahtar kelime, uyarı ve görünüm ekleme ve düzenleme",
+      "delete": "Anahtar kelime, uyarı ve rakip silme",
+      "keys": "API anahtarları ve webhook’lar oluşturma ve iptal etme",
+      "manage": "Üye davet etme ve yönetme",
+      "audit": "Denetim günlüğünü okuma",
+      "billing": "Faturalandırma",
+      "ownership": "Sahipliği devretme, projeyi silme",
+      "permission": "{role}: {capability}: {allowed, select, true {izin var} other {izin yok}}",
+      "footnote": "Sahip tektir ve sahipliği devredebilir. Her rol değişikliği denetim günlüğüne yazılır. Mevcut denetim yetkileri üye satırlarında gösterilir ve buradan atanamaz."
+    },
+    "errors": {
+      "teamChange": "Ekip değişikliği başarısız oldu.",
+      "roleChange": "Rol değiştirilemedi.",
+      "inviteSend": "Davet gönderilemedi.",
+      "inviteUnavailable": "Bu proje için davet kullanılamıyor.",
+      "inviteMailer": "Ekip davetleri için e-posta gönderimi yapılandırılmamış.",
+      "memberExists": "Bu kullanıcı zaten üye.",
+      "memberNotEditable": "Bu üye düzenlenemez.",
+      "inviteNotFound": "Davet bulunamadı.",
+      "lastManager": "Projede en az bir yönetici veya sahip kalmalıdır.",
+      "chooseNewOwner": "Sahip olması için başka bir proje üyesi seçin.",
+      "inviteTemporarilyUnavailable": "Davetler geçici olarak kullanılamıyor. Kısa süre sonra yeniden deneyin.",
+      "inviteRateLimitedSeconds": "Çok fazla davet gönderildi. {count, plural, one {# saniye} other {# saniye}} sonra yeniden deneyin.",
+      "inviteRateLimitedMinutes": "Çok fazla davet gönderildi. {count, plural, one {# dakika} other {# dakika}} sonra yeniden deneyin.",
+      "inviteRecentlySentSeconds": "Bu davet kısa süre önce gönderildi. {count, plural, one {# saniye} other {# saniye}} sonra yeniden deneyin.",
+      "inviteRecentlySentMinutes": "Bu davet kısa süre önce gönderildi. {count, plural, one {# dakika} other {# dakika}} sonra yeniden deneyin.",
+      "action": "Ekip işlemi tamamlanamadı."
+    }
+  }
+}

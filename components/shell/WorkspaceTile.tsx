@@ -37,14 +37,19 @@ export function WorkspaceTile({
   return (
     <span
       aria-hidden
-      className={`relative grid flex-none place-items-center overflow-hidden border border-border-strong bg-white font-semibold leading-none text-neutral-800 ${size === 20 ? "h-5 w-5 text-[9px]" : "h-7 w-7 text-[12px]"} ${className}`}
+      className={`relative grid flex-none place-items-center overflow-hidden bg-white bg-clip-padding font-semibold leading-none text-neutral-800 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-border-strong has-[[data-testid='workspace-tile-favicon']]:bg-transparent ${size === 20 ? "h-5 w-5 text-[9px]" : "h-7 w-7 text-[12px]"} ${className}`}
       style={{ borderRadius: `${radius}px` }}
     >
       {workspaceTileLetter(domain)}
       {/* The painted favicon is a background layer, not a visible <img>. An unresolved background
           does not paint, avoids a broken-image glyph, and leaves the letter for missing or
           corporate-blocked icon networks. */}
-      <DomainIconLayer size={64} src={src} testId="workspace-tile-favicon" />
+      <DomainIconLayer
+        layerClassName="scale-[1.03]"
+        size={64}
+        src={src}
+        testId="workspace-tile-favicon"
+      />
     </span>
   );
 }

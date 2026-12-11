@@ -1,0 +1,50 @@
+{
+  "projectSettingsNotifications": {
+    "channels": {
+      "title": "Kanalid",
+      "description": "Kuhu märguanne pärast käivitumist saadetakse. Märguannete tingimused seadistatakse vaates „Märguanded“.",
+      "eventsAndChannels": "Sündmused ja kanalid",
+      "event": "Sündmus",
+      "inApp": "Rakenduses",
+      "email": "E-post",
+      "alertFired": "Märguanne käivitus",
+      "checkComplete": "Kontrollide teavitused",
+      "importFinished": "Import lõppes",
+      "invite": "Kutse",
+      "weeklyReport": "Nädalaaruanne",
+      "unavailable": "{label} pole saadaval",
+      "unavailableHelp": "Kriips tähendab, et selle sündmuse jaoks kanalit pole – nädalaaruanne on e-kiri ja see saadetakse ainult kord nädalas. Kutsekirjad on automaatsed süsteemikirjad ja saadetakse kutsutule; need eelistused neid ei mõjuta.",
+      "saveError": "Salvestamise olekut ei õnnestunud kinnitada. Kuvatakse salvestatud eelistused.",
+      "providerIncident": "Teenusepakkujate intsidendid"
+    },
+    "delivery": {
+      "title": "Saaja aadress",
+      "description": "Aadress, kuhu teavituskirjad saadetakse.",
+      "manageEmail": "Halda e-posti",
+      "deliveredTo": "Teavitused saadetakse aadressile <address>{email}</address>."
+    },
+    "checks": {
+      "mode": "Kontrollide teavitused",
+      "modes": {
+        "all": "Kõik",
+        "important": "Olulised",
+        "none": "Puuduvad"
+      },
+      "descriptions": {
+        "all": "Käsitsi kontrollide kokkuvõtted ja iga ajastatud kontrolliaken.",
+        "important": "Käsitsi kontrollide kokkuvõtted, olulised muutused ja tõrked.",
+        "none": "Kontrollide kokkuvõtteid pole. Teenusepakkujate intsidentidel on eraldi lüliti."
+      },
+      "checkNotificationTopN": "Top N-i sisenemine või sealt väljumine",
+      "checkNotificationPositionMove": "Minimaalne positsiooni muutus",
+      "thresholdError": "Sisesta täisarv vahemikus 1–100.",
+      "significantChange": "Oluline muutus",
+      "positions": "positsiooni",
+      "optionDescriptions": {
+        "all": "Kõik kontrollide kokkuvõtted",
+        "important": "Olulised muutused ja tõrked",
+        "none": "Kontrollide kokkuvõtted väljas"
+      }
+    }
+  }
+}

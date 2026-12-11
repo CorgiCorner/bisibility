@@ -1,0 +1,26 @@
+{
+  "emailPreferences": {
+    "metadata": {
+      "title": "Preferenze email"
+    },
+    "page": {
+      "back": "Torna a bisibility",
+      "docsLink": "Serve ancora aiuto? Leggi la documentazione",
+      "invalidDescription": "Impossibile verificare il link. Rispondi all’email e aggiorneremo la preferenza per te.",
+      "invalidTitle": "Questo link di disiscrizione non è valido",
+      "kicker": "Preferenze email",
+      "successDescription": "Non ti invieremo più le email di benvenuto successive né altre email di marketing. I messaggi di account e di servizio restano invariati.",
+      "successTitle": "Disiscrizione completata",
+      "validDescription": "Non riceverai più le email dal fondatore né altre email di marketing. I messaggi di account e di servizio continueranno ad arrivare.",
+      "validTitle": "Vuoi interrompere le email dal fondatore?",
+      "notificationTitle": "Vuoi interrompere queste email di progetto?",
+      "notificationDescription": "Non riceverai più questo tipo di email per questo progetto. Le altre preferenze email restano invariate.",
+      "notificationSuccess": "Non riceverai più questo tipo di email per questo progetto."
+    },
+    "button": {
+      "error": "Impossibile aggiornare la preferenza. Riprova.",
+      "idle": "Disiscriviti",
+      "pending": "Aggiornamento..."
+    }
+  }
+}

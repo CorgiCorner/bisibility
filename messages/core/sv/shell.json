@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Åtgärder",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: Lägg till sökord",
+        "exportKeywords": "Rank Tracker: Exportera sökord",
+        "importCsv": "Rank Tracker: Importera CSV",
+        "signOut": "Logga ut",
+        "toggleTheme": "Växla tema",
+        "newProject": "New project"
+      },
+      "close": "stäng",
+      "closeAriaLabel": "Stäng kommandopaletten",
+      "dialogAriaLabel": "Kommandopalett",
+      "groups": {
+        "keywords": "Sökord",
+        "markets": "Marknader",
+        "navigate": "Navigering",
+        "onThisPage": "På denna sida",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Konto",
+        "downloadFile": "Hämta fil",
+        "goTo": "Gå till",
+        "keyword": "Sökord",
+        "market": "Marknad",
+        "newKeyword": "Nytt sökord",
+        "theme": "Tema",
+        "uploadFile": "Ladda upp fil",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} i {market}",
+      "navigation": {
+        "docs": "Dokumentation och self-host"
+      },
+      "noMatches": "Inga träffar",
+      "open": "öppna",
+      "placeholder": "Sök bland sökord, vyer och åtgärder...",
+      "search": "Sök",
+      "searchTooltip": "Sök ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Fäll ihop sidomenyn",
+      "expandSidebar": "Fäll ut sidomenyn",
+      "badges": {
+        "experimental": "Experimentell",
+        "new": "ny"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Spåra rankningar och utforska sökord, webbplatser, backlinks och webbplatshälsa."
+        },
+        "ai": {
+          "label": "AI-synlighet",
+          "tag": "AI",
+          "tooltip": "Spåra varumärkessynlighet i AI-svar."
+        },
+        "reports": {
+          "label": "Data och rapporter",
+          "tag": "DATA",
+          "tooltip": "Granska ansluten sökdata och sparade rapporter."
+        },
+        "project": {
+          "label": "Projekt",
+          "tag": "PROJEKT",
+          "tooltip": "Projektkonfiguration och delade operationer."
+        }
+      },
+      "items": {
+        "alerts": "Bevakningar",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurrenter",
+        "dashboard": "Dashboard",
+        "domainOverview": "Domain Overview",
+        "install": "Installation",
+        "integrations": "Leverantörer",
+        "keywordResearch": "Sökordsanalys",
+        "markets": "Marknader",
+        "rankTracker": "Rank Tracker",
+        "runs": "Körningar",
+        "schedules": "Scheman",
+        "usage": "Användning",
+        "pages": "Sidor",
+        "searchConsole": "Search Console",
+        "annotations": "Anteckningar",
+        "settings": "Inställningar",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Promptanalys",
+        "promptExplorer": "Modellplayground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontext",
+        "agentReports": "Rapporter",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-playground"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "ai-sökning",
+          "promptTracker": "promptspårare",
+          "promptResearch": "promptanalys",
+          "brandVisibility": "varumärkessynlighet"
+        },
+        "modelPlayground": {
+          "promptPlayground": "promptplayground",
+          "compareModels": "jämför modeller",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "agentrapporter"
+        }
+      },
+      "menu": "Meny"
+    },
+    "notifications": {
+      "empty": "Inga aviseringar",
+      "markAllRead": "Markera alla som lästa",
+      "markReadError": "Kunde inte markera aviseringar som lästa. Försök igen.",
+      "title": "Aviseringar",
+      "incident": {
+        "title": "Granskning av leverantörsunderlag",
+        "resolved": "Granskningen av leverantörsunderlaget är klar.",
+        "noRepeat": "Vi försökte inte köra dessa kontroller igen automatiskt.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# resultat under granskning} other {# resultat under granskning}}",
+        "resultRecoveredCount": "{count, plural, one {# återskapat resultat} other {# återskapade resultat}}",
+        "resultPartialCount": "{count, plural, one {# partiellt resultat} other {# partiella resultat}}",
+        "resultProviderErrorCount": "{count, plural, one {# leverantörsfel} other {# leverantörsfel}}",
+        "resultMissingCount": "{count, plural, one {# saknat resultat} other {# saknade resultat}}",
+        "costMeasuredCount": "{count, plural, one {kostnad uppmätt för # kontroll} other {kostnad uppmätt för # kontroller}}",
+        "costUnknownCount": "{count, plural, one {kostnad okänd för # kontroll} other {kostnad okänd för # kontroller}}",
+        "costUnderReviewCount": "{count, plural, one {kostnad under granskning för # kontroll} other {kostnad under granskning för # kontroller}}",
+        "costConflictCount": "{count, plural, one {kostnadskonflikt för # kontroll} other {kostnadskonflikt för # kontroller}}"
+      },
+      "summary": {
+        "manualTitle": "Sammanfattning av manuell kontroll",
+        "scheduledTitle": "Schemalagda kontroller: {window} UTC",
+        "down": "{count, plural, one {# ned} other {# ned}}",
+        "up": "{count, plural, one {# upp} other {# upp}}",
+        "failed": "{count, plural, one {# misslyckat} other {# misslyckade}}",
+        "under_review": "{count, plural, one {# under granskning} other {# under granskning}}",
+        "unchanged": "{count, plural, one {# oförändrat} other {# oförändrade}}",
+        "new": "{count, plural, one {# nytt} other {# nya}}",
+        "linkedIncidents": "{count, plural, one {# kopplad incident} other {# kopplade incidenter}}",
+        "clientScheduledTitle": "Schemalagda kontroller: {window} ({timeZone})",
+        "viewRuns": "Visa körningar",
+        "viewIncident": "Visa incident"
+      },
+      "openIncidents": "Öppna incidenter",
+      "allNotifications": "Alla aviseringar",
+      "filterError": "Kunde inte läsa in öppna incidenter.",
+      "allTab": "Alla",
+      "incidentsTab": "Incidenter",
+      "accountBlock": {
+        "title": "{provider}-anslutningen är pausad",
+        "body": "Kontrollera leverantörskontot under Leverantörer. Ditt befintliga schema är sparat.",
+        "resolvedTitle": "{provider}-kontot är verifierat",
+        "resolvedBody": "Framtida kontroller kan använda denna anslutning om ingen redovisningsspärr återstår. Missade kontroller körs inte igen automatiskt.",
+        "billing": "Kontrollera betalning eller tillgänglig kapacitet för leverantörskontot under Leverantörer.",
+        "credentials": "Be en projektägare uppdatera autentiseringsuppgifterna för leverantören under Leverantörer.",
+        "restricted": "Kontrollera behörigheterna för leverantörskontot under Leverantörer."
+      }
+    },
+    "operations": {
+      "actionError": "Kunde inte uppdatera denna operation. Ladda om och försök igen.",
+      "activity": "Aktivitet",
+      "closeActivity": "Stäng aktiviteten",
+      "gsc": {
+        "states": {
+          "completed": "Slutförd",
+          "delayed": "Fördröjd",
+          "failed": "Misslyckad",
+          "importing": "Importerar",
+          "paused": "Pausad",
+          "queued": "Köad",
+          "reconnectRequired": "Återanslutning krävs",
+          "statusUnavailable": "Status inte tillgänglig",
+          "waitingForData": "Väntar på data",
+          "waitingForGoogle": "Väntar på Google"
+        },
+        "title": "Search Console-import"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Rapporterad leverantörskostnad den här månaden (UTC): {spent}. Projektets budgettak per månad: {cap}. Granska användningen för att se aktuella gränser och eventuella olösta redovisningsfrågor.",
+          "budgetWithoutAmounts": "Användningen behöver granskas. Kontrollera budgeten och eventuella olösta redovisningsfrågor innan du försöker igen.",
+          "keywordArchived": "Sökordet arkiverades innan kontrollen startade, så den stoppades innan den kostade något.",
+          "marketInactive": "Sökordets marknad är pausad, så kontrollen stoppades innan den kostade något.",
+          "noProvider": "Granska den valda datakällan under Leverantörer för att starta denna körning.",
+          "providerUnavailable": "Leverantören går inte att nå just nu. Körningen startar av sig själv när anslutningen återupprättas.",
+          "waiting": "Denna körning väntar på att starta. Den fortsätter automatiskt när det är möjligt.",
+          "workerCloud": "Bakgrundsprocessen går inte att nå just nu. Körningen startar av sig själv när anslutningen återupprättas.",
+          "workerSelfHost": "Bakgrundsprocessen körs inte. Starta om den, så startar körningen av sig själv."
+        },
+        "keywordCount": "{count, plural, one {# sökord} other {# sökord}}",
+        "scope": "{keywords} via {selection}",
+        "selectionKinds": {
+          "all": "alla spårade sökord",
+          "filter": "filter",
+          "legacy_schedule": "schema",
+          "rerun": "urval för omkörning",
+          "retry_failed": "misslyckade mål",
+          "scheduled_due": "schemalagda mål på tur",
+          "selected": "valda sökord",
+          "single": "ett sökord"
+        },
+        "targetUnit": "{count, plural, one {mål} other {mål}}",
+        "titles": {
+          "api": "API-körning",
+          "manual": "Manuell körning",
+          "retry": "Omkörning",
+          "scheduled": "Schemalagd körning"
+        }
+      },
+      "emptyDescription": "Ingen rankningskontroll eller import pågår just nu. Avslutade rankningskontroller finns kvar i Körningar och importer i Search Console.",
+      "emptyTitle": "Inget pågår",
+      "pillAria": "{count, plural, =0 {Inga åtgärder} one {# {state} åtgärd, öppna aktiviteten} other {# åtgärder ({state}), öppna aktiviteten}}",
+      "pillTitle": "{count, plural, =0 {Inga åtgärder} one {# {state} åtgärd} other {# åtgärder ({state})}}",
+      "runs": "Körningar",
+      "stale": "Liveuppdateringar är inte tillgängliga. De senast kända operationerna visas.",
+      "states": {
+        "blocked": "blockerad",
+        "failed": "misslyckad",
+        "running": "pågående",
+        "waiting": "väntande"
+      },
+      "viewAll": "Visa alla körningar",
+      "recent": {
+        "title": "Senaste körningar",
+        "pill": "senaste",
+        "dismiss": "Stäng",
+        "counts": "{completed, plural, one {# slutfört} other {# slutförda}} · {up, plural, one {# upp} other {# upp}} · {down, plural, one {# ned} other {# ned}} · {failed, plural, one {# misslyckat} other {# misslyckade}}",
+        "underReview": "{count, number} under granskning",
+        "incident": "Visa incident",
+        "outcomes": {
+          "succeeded": "Slutförd",
+          "partial": "Delvis slutförd",
+          "failed": "Misslyckad",
+          "deferred": "Uppskjuten",
+          "unconfirmed": "Obekräftad"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Testperiod",
+      "trialDaysShort": "{days, plural, one {Testperiod · # dag} other {Testperiod · # dagar}}",
+      "trialDays": "{days, plural, one {Testperiod · # dag kvar} other {Testperiod · # dagar kvar}}",
+      "free": "Free",
+      "freeTitle": "Free-planen. Din konfiguration är sparad och inga kontroller körs. Aktivera en betalplan för att köra dem."
+    },
+    "userMenu": {
+      "accountMenu": "Kontomeny",
+      "accountSettings": "Kontoinställningar",
+      "discord": "Discord",
+      "docs": "Dokumentation och self-host",
+      "feedback": "Skicka feedback",
+      "homepage": "Startsida",
+      "github": "GitHub",
+      "roleInProject": "{role} i {project}",
+      "roles": {
+        "admin": "Admin",
+        "auditor": "Granskare",
+        "member": "Medlem",
+        "owner": "Ägare",
+        "viewer": "Läsare"
+      },
+      "signOut": "Logga ut",
+      "signOutError": "Kunde inte logga ut. Försök igen.",
+      "fallbackName": "Ditt konto",
+      "opensInNewTab": "{label} (öppnas i en ny flik)",
+      "activity": "Aktivitet och märken"
+    },
+    "market": {
+      "add": "Lägg till marknad",
+      "all": "Alla aktiva marknader",
+      "count": "{count, plural, =0 {tom} one {# sökord} other {# sökord}}",
+      "dialog": "Byt marknad",
+      "empty": "Lägg till din första marknad för att välja var och på vilket språk sökord ska spåras.",
+      "find": "Hitta marknad",
+      "findPlaceholder": "Hitta marknad...",
+      "list": "Marknader",
+      "noMatches": "Ingen marknad matchar det.",
+      "noMarkets": "Inga marknader",
+      "paused": "Pausad"
+    },
+    "header": {
+      "toolbar": "Kontroller i sidhuvudet",
+      "changeContext": "Byt kontext",
+      "copyRunId": "Kopiera körnings-ID",
+      "gettingStartedProgress": "Kom igång, {settled} av {total, plural, one {# steg} other {# steg}} klara",
+      "noMarkets": "Inga marknader",
+      "subtitles": {
+        "account": "Hantera din bisibility-användare, skilt från projektinställningarna.",
+        "alerts": "Få aviseringar när rankningar ändras.",
+        "audit": "Granska projektändringar och säkerhetshändelser.",
+        "backlinks": "Se vem som länkar till en webbplats, vad som har ändrats och kostnaden före varje körning.",
+        "competitors": "Jämför konkurrenter på dina spårade sökord.",
+        "docs": "Installera, konfigurera och kör bisibility med self-host.",
+        "domainOverview": "Analysera uppskattad organisk synlighet för valfri domän.",
+        "gettingStartedComplete": "Klart. Allt nedan är valfritt.",
+        "gettingStartedIncomplete": "Fyra steg till dina första positioner.",
+        "integrations": "Anslut dataleverantörer och analyskällor.",
+        "install": "Låt din AI-agent, din kodredigerare eller dina skript använda samma data som du ser här.",
+        "importFromAnotherInstance": "Flytta data till detta projekt med en engångstoken för migrering.",
+        "instanceAdministration": "Tillväxt, förbrukning och kontoadministration.",
+        "instanceAdministrationAudit": "Aktivitet och resultat för instansadministratörer.",
+        "instanceAdministrationOverview": "Status för bakgrundsprocesser och operatörsdiagnostik.",
+        "keywordResearch": "Hitta fraser värda att spåra, med kostnaden synlig före varje sökning.",
+        "markets": "Hantera platser, standardvärden för sökord och marknadens livscykel.",
+        "preferences": "Tema och personliga standardval.",
+        "runs": "Rankningskontroller, Prompt Tracker och Search Console-importer för det här projektet.",
+        "pages": "Kända projekt-URL:er, en rad per URL.",
+        "searchConsole": "Vad Google rapporterade, vad som undanhölls och vad du behåller.",
+        "security": "Lösenord, sessioner och kontoskydd.",
+        "timeline": "Dina anteckningar plus Google-uppdateringar, driftsättningar samt innehålls- och sitemapändringar.",
+        "annotations": "Dina anteckningar plus Google-uppdateringar, driftsättningar samt innehålls- och sitemapändringar.",
+        "aiVisibility": "Varumärkesomnämnanden och citeringar från tillgängliga leverantörsobservationer.",
+        "promptResearch": "Sök i datamängden efter frågor som folk ställer till AI om din marknad. Se vilka webbplatser svaren citerar.",
+        "promptExplorer": "En fråga, flera modeller. Jämför vilka de namnger och vilka sidor de citerar.",
+        "siteAudit": "Crawla projektets webbplats och granska problem per URL.",
+        "projectContext": "Verksamhet, målgrupp, produkter och mål för dina agenter.",
+        "agentReports": "Sparade analyser delade med medlemmar i detta projekt.",
+        "aiTracking": "Följ AI-svar, varumärkesomnämnanden och citerade källor över tid."
+      },
+      "titles": {
+        "account": "Kontoinställningar",
+        "alerts": "Bevakningar",
+        "audit": "Granskningslogg",
+        "backlinks": "Backlinks",
+        "competitors": "Konkurrenter",
+        "dashboard": "Dashboard",
+        "docs": "Dokumentation",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Kom igång",
+        "integrations": "Leverantörer",
+        "install": "Installation",
+        "importFromAnotherInstance": "Importera från annan instans",
+        "instanceAdministration": "Instansadministration",
+        "keywordDetails": "Sökordsdetaljer",
+        "keywordResearch": "Sökordsanalys",
+        "markets": "Marknader",
+        "overview": "Översikt",
+        "preferences": "Preferenser",
+        "rankTracker": "Rank Tracker",
+        "run": "Körning",
+        "runs": "Körningar",
+        "schedules": "Scheman",
+        "usage": "Användning",
+        "pages": "Sidor",
+        "searchConsole": "Search Console",
+        "security": "Säkerhet",
+        "settings": "Inställningar",
+        "timeline": "Anteckningar",
+        "annotations": "Anteckningar",
+        "aiVisibility": "Brand Visibility",
+        "promptResearch": "Promptanalys",
+        "promptExplorer": "Modellplayground",
+        "siteAudit": "Site Audit",
+        "projectContext": "Projektkontext",
+        "agentReports": "Rapporter",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "SERP-playground"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Instansadmin",
+        "manualMode": "Instansadmin · Manuellt läge",
+        "schemaDrift": "Instansadmin · Schemaavvikelse",
+        "workerDifferentQueues": "Instansadmin · Bakgrundsprocess på andra köer",
+        "workerDown": "Instansadmin · Bakgrundsprocess nere",
+        "workerStatusUnknown": "Instansadmin · Status för bakgrundsprocess okänd"
+      },
+      "privacyChoices": "Integritetsval"
+    },
+    "workspace": {
+      "create": "Skapa projekt",
+      "createDescription": "Samarbeta med andra i ett nytt projekt",
+      "empty": "Projekt som du skapar och går med i visas här för att snabbt kunna växla kontext.",
+      "find": "Hitta projekt",
+      "findPlaceholder": "Hitta projekt...",
+      "newProject": "Nytt projekt",
+      "noData": "{count, number} i kö – ingen data",
+      "project": "Projekt",
+      "projects": "Projekt",
+      "sample": "Exempel",
+      "switch": "Byt projekt",
+      "keywordCount": "{count, plural, =0 {# sökord} one {# sökord} other {# sökord}}",
+      "defaultProject": {
+        "error": "Kunde inte uppdatera ditt standardprojekt. Försök igen.",
+        "isDefault": "Standardprojekt",
+        "isDefaultDescription": "Välj för att sluta öppna detta projekt först.",
+        "label": "Standardprojekt: {name}",
+        "makeDefault": "Gör till standardprojekt",
+        "makeDefaultDescription": "Öppnas först när du loggar in."
+      },
+      "limitReached": "Gränsen på {limit, plural, one {# projekt} other {# projekt}} är nådd",
+      "limitHelp": "Ditt konto kan äga upp till {limit, plural, one {# projekt} other {# projekt}}. Klicka för att kontakta supporten och höja gränsen, eller ta bort ett projekt du inte längre behöver.",
+      "limitSupportMessage": "Hej, jag skulle vilja höja min projektgräns. Mitt konto kan äga upp till {limit, plural, one {# projekt} other {# projekt}}.",
+      "allProjects": "Alla projekt"
+    },
+    "writeMode": {
+      "migrationSettings": "Migreringsinställningar",
+      "reasons": {
+        "migrated": "Projekt migrerat och inaktiverat",
+        "migrationHold": "Skrivskyddat under migreringsstopp"
+      },
+      "migrated": {
+        "detail": "Detta projekt har flyttats till en annan bisibility-instans. Skrivningar och rankningskontroller förblir avstängda tills du återaktiverar det i inställningarna.",
+        "title": "Projektet migrerat – inaktiverat på denna instans."
+      },
+      "migrationHold": {
+        "detail": "Läsning fungerar fortfarande. Skrivningar, importer, leverantörsändringar och start av rankningskontroller är pausade. Avbryt migreringen i inställningarna för att återuppta skrivningar. Under ”Avancerat” visas när stoppet kan släppas automatiskt; bakgrundsprocessen som körs varje timme släpper det kort därefter.",
+        "title": "Projektet är skrivskyddat – migrering pågår."
+      }
+    },
+    "demo": {
+      "createAccount": "Skapa ditt konto",
+      "editableOwner": {
+        "message": "Ändringar du gör här syns för demobesökare.",
+        "title": "Demoarbetsyta."
+      },
+      "editableViewer": {
+        "message": "Du kan visa sparade data men inte ändra dem eller starta nya kontroller."
+      },
+      "legacy": {
+        "message": "Utforska sparade rankningar. Ändringar och nya kontroller är inaktiverade."
+      },
+      "readOnlyTitle": "Skrivskyddad demo.",
+      "snapshot": "Ögonblicksbild: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Avbryt",
+      "duration": "Vanligtvis under en minut",
+      "errors": {
+        "keywordLimit": "Detta paket kan innehålla upp till {limit, plural, one {# sökord} other {# sökord}}.",
+        "rankCheckLimit": "Detta paket kan innehålla upp till {limit, plural, one {# rankningskontroll} other {# rankningskontroller}} per sökord.",
+        "unsupportedHistory": "Detta paket innehåller historik som inte kan exporteras."
+      },
+      "exportError": "Export av instansens importpaket misslyckades.",
+      "exporting": "Exporterar...",
+      "exportPackage": "Exportera paket",
+      "included": "Ingår",
+      "lastExport": {
+        "days": "Senaste export för {count, number} d sedan",
+        "hours": "Senaste export för {count, number} h sedan",
+        "justNow": "Senaste export nyss",
+        "minutes": "Senaste export för {count, number} min sedan",
+        "never": "Aldrig exporterat",
+        "yesterday": "Senaste export igår"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Trösklar, mål och leveranskanaler",
+          "label": "Bevakningsregler"
+        },
+        "competitors": {
+          "description": "Spårade domäner och deras etiketter",
+          "label": "Konkurrenter"
+        },
+        "keywords": {
+          "description": "Namn, taggar och mål-URL:er",
+          "label": "Sökord och taggar"
+        },
+        "notification_preferences": {
+          "description": "Projektets aviseringsval",
+          "label": "Aviseringsinställningar"
+        },
+        "projects": {
+          "description": "Namn, domän och importmetadata",
+          "label": "Projektdetaljer"
+        },
+        "rank_checks": {
+          "description": "Varje bevarad position och ranknings-URL",
+          "label": "Rankningshistorik"
+        },
+        "saved_views": {
+          "description": "Namn och projektens filterkonfigurationer",
+          "label": "Sparade vyer"
+        }
+      },
+      "subtitle": "En fullständig kopia av {projectName} som du kan återställa till self-host",
+      "success": "Paketet har exporterats och hämtats.",
+      "title": "Exportera projektdata"
+    },
+    "announcements": {
+      "learnMore": "Läs mer"
+    },
+    "realtime": {
+      "live": "Live",
+      "reconnecting": "Återansluter",
+      "connecting": "Ansluter"
+    },
+    "activation": {
+      "action": "Aktivera en plan"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Fryst"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Projektåtgärder",
+        "runCheck": "Kör kontroll…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Det här projektet är fryst. <verify>Verifiera ägarskapet för din webbplats</verify> för att aktivera det.",
+      "quickCheck": {
+        "title": "Kör kontroll",
+        "description": "Välj vad du vill kontrollera för det här projektet.",
+        "rankCheckTitle": "Rankingskontroll",
+        "rankCheckDescription": "{count, plural, one {Kontrollera # spårat sökord och se kostnaden innan start.} other {Kontrollera alla # spårade sökord och se kostnaden innan start.}}",
+        "rankCheckEmpty": "Inga spårade sökord ännu. Öppna Rank Tracker för att lägga till.",
+        "siteAuditTitle": "Webbplatsgranskning",
+        "siteAuditDescription": "Crawla sidor för teknisk hälsa och SEO-problem.",
+        "domainOverviewTitle": "Domänöversikt",
+        "domainOverviewDescription": "Se organisk trafik, rankade sökord och domänhistorik.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Granska Domain Rating, hänvisande domäner och länkprofil.",
+        "allKeywordsTitle": "Kontrollera alla sökord ({count})",
+        "sampleProjectNotice": "Exempelprojekt kör inga riktiga kontroller. Välj eller skapa ett eget projekt för att köra livekontroller.",
+        "paymentUnavailableError": "Prissättning är inte tillgänglig för det här projektets leverantörsanslutning just nu. Kontrollera Leverantörer eller försök igen.",
+        "activationRequiredError": "Verifiera din domän eller aktivera din plan innan du kör livekontroller.",
+        "subscriptionRequiredError": "En betald plan krävs för att köra den här kontrollen.",
+        "contextLoadError": "Det gick inte att läsa in startinställningarna. Försök igen."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

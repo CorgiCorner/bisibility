@@ -28,20 +28,19 @@ export function GettingStartedHeaderProgress({
   return (
     <div className="flex min-w-0 items-center justify-between gap-4">
       <div
-        className="flex min-w-0 items-center gap-2"
+        className="flex min-w-0 items-center gap-3"
         aria-label={`${t("label")}, ${progressLabel}`}
       >
         <span className="text-[15px] font-semibold leading-[1.35] text-fg">{t("label")}</span>
-        <span aria-hidden className="text-[13.5px] leading-[1.35] text-fg-muted">
-          ·
+        <span className="inline-flex items-center gap-2">
+          <span className="size-[22px] shrink-0" data-testid="setup-progress-indicator">
+            <SetupProgressRing
+              settledCount={progress.settledCount}
+              totalCount={progress.totalCount}
+            />
+          </span>
+          <span className="text-[13.5px] leading-[1.35] text-fg-muted">{progressLabel}</span>
         </span>
-        <span className="size-[22px] shrink-0" data-testid="setup-progress-indicator">
-          <SetupProgressRing
-            settledCount={progress.settledCount}
-            totalCount={progress.totalCount}
-          />
-        </span>
-        <span className="text-[13.5px] leading-[1.35] text-fg-muted">{progressLabel}</span>
       </div>
     </div>
   );

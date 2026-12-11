@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Võta kutse vastu",
+    "alreadyUsed": "See kutse on juba kasutatud",
+    "alreadyUsedBody": "Kutse on juba vastu võetud või asendatud uuema kutsega.",
+    "expires": "Aegub",
+    "expired": "See kutse on aegunud",
+    "expiredBody": "Palu projekti administraatoril saata uus kutse.",
+    "goToSignIn": "Mine sisselogimislehele",
+    "invalid": "Kutset ei leitud",
+    "invalidBody": "Kontrolli linki või palu saatjal kutse uuesti saata.",
+    "invitedEmail": "Kutsutud e-post",
+    "join": "Liitu projektiga {project}",
+    "metadataDescription": "Võta vastu bisibility projekti kutse.",
+    "mismatchedAccount": "Oled sisse logitud kontoga {current}. Kutse vastuvõtmiseks logi sisse kontoga {invited}.",
+    "oneTimeCodeSent": "Saatsime ühekordse koodi aadressile <address>{email}</address>.",
+    "role": "Roll",
+    "roles": {
+      "admin": "Administraator",
+      "member": "Toimetaja",
+      "viewer": "Vaataja"
+    },
+    "sendSignInCode": "Saada sisselogimiskood",
+    "signInCode": "Sisselogimiskood",
+    "signOut": "Logi välja",
+    "teamInvite": "Meeskonnakutse",
+    "validEmail": "Sisesta kehtiv e-posti aadress.",
+    "verifyAndReturn": "Kinnita ja naase kutse juurde",
+    "verifyCode": "Sisesta 6-kohaline kood.",
+    "verifyFailed": "Midagi läks valesti. Proovi uuesti.",
+    "capacityReached": "See konto ei saa rohkem meeskonnaliikmeid lisada. Palu projekti omanikul oma pakett üle vaadata."
+  }
+}

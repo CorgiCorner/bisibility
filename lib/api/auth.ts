@@ -72,6 +72,7 @@ export type PersonalTokenAuth = {
     id: string;
     name: string;
     publicId: string | null;
+    role?: Role | null;
   };
 };
 
@@ -110,6 +111,7 @@ async function authenticatePersonalToken(rawKey: string): Promise<PersonalTokenA
           memberships: { select: { projectId: true, role: true } },
           name: true,
           publicId: true,
+          role: true,
         },
       },
       userId: true,
@@ -155,6 +157,7 @@ async function authenticatePersonalToken(rawKey: string): Promise<PersonalTokenA
       id: token.user.id,
       name: token.user.name,
       publicId: token.user.publicId,
+      role: token.user.role,
     },
   };
 }

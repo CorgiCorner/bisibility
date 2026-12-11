@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Thiết lập",
+      "progress": "{settled, number} trên {total, number} {total, plural, other {bước}}"
+    },
+    "steps": {
+      "create_project": "Tạo dự án của bạn",
+      "connect_source": "Kết nối nguồn dữ liệu",
+      "add_keywords": "Theo dõi những từ khóa đầu tiên",
+      "first_check": "Chạy lần kiểm tra thứ hạng đầu tiên",
+      "confirm_competitors": "Xác nhận đối thủ cạnh tranh"
+    },
+    "result": {
+      "completedChecks": "{count, plural, other {# lần kiểm tra thứ hạng đã hoàn tất}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, other {và # đối thủ cạnh tranh khác}}",
+        "keywords": "{count, plural, other {và # từ khóa khác}}",
+        "sources": "{count, plural, other {và # nguồn dữ liệu khác}}"
+      }
+    },
+    "cta": {
+      "create_project": "Tạo dự án",
+      "connect_source": "Kết nối nguồn dữ liệu",
+      "add_keywords": "Thêm từ khóa",
+      "run_first_check": "Chạy lần kiểm tra đầu tiên",
+      "run_first_check_now": "Chạy ngay bây giờ"
+    },
+    "state": {
+      "needs_data_source": "Cần nguồn dữ liệu trước",
+      "needs_keywords": "Cần từ khóa trước",
+      "needs_first_check": "Cần kết quả lần kiểm tra đầu tiên",
+      "running": "Đang chạy - đã kiểm tra {completed, number} trên {total, plural, other {#}}",
+      "scheduledToday": "Đã lên lịch - chạy hôm nay lúc {time} ({timezone})",
+      "scheduledTomorrow": "Đã lên lịch - chạy ngày mai lúc {time} ({timezone})",
+      "scheduledInDays": "Đã lên lịch - chạy sau {days, number} {days, plural, other {ngày}} lúc {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Đặt tên cho dự án bạn muốn theo dõi. Bạn có thể cập nhật chi tiết sau trong mục \"Cài đặt dự án\".",
+        "done": "Bước này đã được thực hiện khi bạn tạo dự án: một tên miền, với mọi lượt kiểm tra và nhập dữ liệu đều giới hạn trong tên miền đó. Tên và tên miền nằm trong mục \"Cài đặt dự án\"."
+      },
+      "add_keywords": {
+        "active": "Gõ hoặc dán từ khóa của bạn, mỗi dòng một từ khóa. Chúng tôi sẽ loại bỏ các từ khóa trùng với những từ khóa bạn đang theo dõi.",
+        "done": "Bước này đã được thực hiện khi bạn thêm những từ khóa đầu tiên. Mỗi từ khóa có thị trường và thiết bị riêng - hãy chỉnh sửa trên dòng của từ khóa trong Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console bổ sung dữ liệu lưu lượng miễn phí. Chọn nguồn dữ liệu thứ hạng để kiểm tra vị trí trực tiếp.",
+        "done": "Nguồn dữ liệu thứ hạng của bạn đã được thiết lập. Xem lại cài đặt nguồn và mức sử dụng trong Nhà cung cấp."
+      },
+      "first_check": {
+        "active": "Chạy lần kiểm tra đầu tiên để thu thập vị trí cho các từ khóa đang theo dõi. Cài đặt kiểm tra nằm trong cài đặt theo dõi của dự án.",
+        "done": "Lần kiểm tra đầu tiên đã hoàn tất và lưu vị trí cùng URL xếp hạng cho các mục tiêu. Từ khóa mới sẽ ở chế độ thủ công cho đến khi được gán vào một lịch trình trong Lần chạy → Lịch trình.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Gợi ý dựa trên các lần kiểm tra thứ hạng đã hoàn tất. Bước này sẽ mở sau lần kiểm tra đầu tiên.",
+      "ready": "Chọn các đối thủ cạnh tranh để theo dõi. Bạn có thể thay đổi sau trong mục \"Cài đặt\".",
+      "skipped": "Đã bỏ qua. Chưa theo dõi đối thủ cạnh tranh nào, và thị phần hiển thị sẽ tắt cho đến khi bạn xác nhận danh sách đối thủ.",
+      "confirmed": "Đã xác nhận. Các đối thủ cạnh tranh bạn chọn hiện đang được theo dõi.",
+      "none": "Chưa có gợi ý. Hãy thêm đối thủ cạnh tranh hoặc thực hiện sau trong mục \"Cài đặt\".",
+      "review": "Xem lại đối thủ cạnh tranh",
+      "addOwn": "Tự thêm",
+      "skip": "Để sau",
+      "modalAdd": "Thêm đối thủ cạnh tranh",
+      "modalReview": "Xem lại đối thủ cạnh tranh",
+      "trackSelected": "Theo dõi mục đã chọn",
+      "trackCount": "Theo dõi {count, number} {count, plural, other {đối thủ cạnh tranh}}",
+      "saving": "Đang lưu...",
+      "select": "Chọn các tên miền bạn muốn theo dõi.",
+      "noneLeft": "Không còn gợi ý nào. Bạn có thể tự thêm đối thủ cạnh tranh.",
+      "back": "Quay lại",
+      "cancel": "Hủy",
+      "confirmError": "Không thể xác nhận tất cả đối thủ cạnh tranh đã chọn. Hãy thử lại.",
+      "dismissError": "Không thể gỡ đối thủ cạnh tranh.",
+      "skipError": "Không thể bỏ qua bước thiết lập đối thủ cạnh tranh.",
+      "manual": {
+        "domain": "Tên miền",
+        "domainError": "Hãy nhập tên miền.",
+        "domainInvalid": "Hãy nhập tên miền đối thủ cạnh tranh hợp lệ.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Tên thương hiệu khác (không bắt buộc)",
+        "aliasesPlaceholder": "Tên thương hiệu, cách nhau bằng dấu phẩy",
+        "aliasesHelp": "Các tên thương hiệu khác để khớp trong trích dẫn, cách nhau bằng dấu phẩy.",
+        "adding": "Đang thêm...",
+        "add": "Thêm đối thủ cạnh tranh",
+        "addError": "Không thể thêm đối thủ cạnh tranh."
+      },
+      "suggestions": {
+        "suggestedTitle": "Đối thủ cạnh tranh được gợi ý",
+        "suggestedDescription": "Xuất hiện ở ít nhất hai từ khóa khác nhau không chứa tên thương hiệu.",
+        "otherTitle": "Tên miền khác trong kết quả",
+        "otherDescription": "Riêng các kết quả này chưa đủ để xác định đây là đối thủ cạnh tranh. Chỉ thêm tên miền nếu tên miền đó cạnh tranh với trang web của bạn.",
+        "evidence": "xuất hiện ở {seenOn, number} trên {of, plural, other {# từ khóa}} / tốt nhất #{bestPosition, number}",
+        "platform": "{coverage} - Nền tảng hoặc danh bạ",
+        "limited": "{coverage} - Ít dữ liệu",
+        "remove": "Gỡ"
+      }
+    },
+    "completion": {
+      "allComplete": "Đã hoàn tất mọi bước thiết lập",
+      "heading": "Tiếp theo",
+      "acknowledged": "Bạn đã thiết lập xong. Bạn có thể quay lại đây bất cứ lúc nào cần xem lại cách dự án được kết nối.",
+      "helper": "Hãy xác nhận thiết lập khi bạn sẵn sàng. Dự án vẫn giữ nguyên dữ liệu và cài đặt hiện có.",
+      "finish": "Hoàn tất thiết lập",
+      "checklistError": "Hãy hoàn thành mọi bước thiết lập trước khi kết thúc.",
+      "writeError": "Không thể lưu trạng thái hoàn tất thiết lập. Hãy thử lại."
+    },
+    "goFurther": {
+      "heading": "Khám phá thêm",
+      "ai": {
+        "title": "Kết nối trợ lý AI",
+        "description": "Kết nối Claude, ChatGPT hoặc bất kỳ ứng dụng khách MCP nào."
+      },
+      "github": {
+        "title": "Gắn sao bisibility trên GitHub",
+        "description": "Miễn phí và mã nguồn mở - một ngôi sao là sự ủng hộ lớn."
+      },
+      "team": {
+        "title": "Mời thành viên nhóm",
+        "description": "Mời thành viên nhóm và phân quyền vai trò."
+      }
+    },
+    "video": {
+      "aria": "Video hướng dẫn",
+      "heading": "Video hướng dẫn",
+      "description": "Mỗi bước mở đầu bằng hướng dẫn dạng văn bản. Video sẽ xuất hiện tại đây khi được đăng."
+    }
+  }
+}

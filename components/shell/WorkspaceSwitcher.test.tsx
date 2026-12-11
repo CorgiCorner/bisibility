@@ -1,10 +1,15 @@
 import { mockWorkspaces } from "@/components/shell/workspaces.mock";
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import { setNavigationState } from "@/tests/next-navigation";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 vi.mock("@/components/ui/Tooltip", () => import("@/tests/tooltip-stub"));
+
+beforeEach(() => {
+  setNavigationState({ pathname: "/app/prj_1/dashboard" });
+});
 
 describe("WorkspaceSwitcher", () => {
   it.each([true, false])(
@@ -22,6 +27,10 @@ describe("WorkspaceSwitcher", () => {
       await screen.findByRole("menu", { name: "Projects" });
 
       expect(screen.getAllByText(mockWorkspaces[0].name).length).toBeGreaterThan(0);
+      expect(screen.getByRole("menuitem", { name: "All projects" })).toHaveAttribute(
+        "href",
+        "/app/projects",
+      );
       expect(Boolean(screen.queryByRole("menuitem", { name: "Create project" }))).toBe(
         canCreateWorkspace,
       );
@@ -262,27 +271,22 @@ describe("WorkspaceSwitcher", () => {
     expect(trigger.className).toContain("bg-bg-elev");
   });
 
-  it("uses a compact 20px workspace favicon in the sidebar trigger", () => {
+  it("uses a compact 20px workspace favicon in the sidebar trigger without darkening on hover", () => {
     render(
       <WorkspaceSwitcher
         activeProjectId={mockWorkspaces[0].id}
         canCreateWorkspace
+        collapsed
         workspaces={mockWorkspaces}
       />,
     );
 
-    const expectElevatedTile = () => {
-      const trigger = screen.getByRole("button", { name: "Switch project" });
-      const tile = trigger.querySelector("[aria-hidden]");
+    const trigger = screen.getByRole("button", { name: "Switch project" });
+    const tile = trigger.querySelector("[aria-hidden]");
 
-      expect(tile).toHaveClass("bg-white");
-      expect(tile).not.toHaveClass("bg-bg-sunken");
-    };
-
-    expectElevatedTile();
-    expect(
-      screen.getByRole("button", { name: "Switch project" }).querySelector("[aria-hidden]"),
-    ).toHaveClass("h-5", "w-5");
+    expect(trigger).toHaveClass("hover:bg-bg-sunken");
+    expect(tile).toHaveClass("bg-white", "h-5", "w-5");
+    expect(tile).not.toHaveClass("group-hover:bg-bg-sunken");
   });
 
   it("aligns a compact header favicon to the navigation icon axis", () => {
@@ -356,5 +360,31 @@ describe("WorkspaceSwitcher", () => {
     await waitFor(() => {
       expect(screen.queryByRole("menu", { name: "Projects" })).toBeNull();
     });
+  });
+
+  it("highlights All projects when viewing /app/projects instead of a single project", async () => {
+    setNavigationState({ pathname: "/app/projects" });
+    render(
+      <WorkspaceSwitcher
+        activeProjectId={mockWorkspaces[0].id}
+        canCreateWorkspace
+        workspaces={mockWorkspaces}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Switch project" });
+    expect(trigger).toHaveTextContent("All projects");
+    expect(trigger.querySelector("[data-testid='workspace-tile-favicon']")).toBeNull();
+
+    fireEvent.click(trigger);
+    await screen.findByRole("menu", { name: "Projects" });
+
+    expect(screen.getByRole("menuitem", { name: "All projects" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(
+      screen.getByRole("menuitem", { name: new RegExp(mockWorkspaces[0].name) }),
+    ).not.toHaveAttribute("aria-current", "true");
   });
 });

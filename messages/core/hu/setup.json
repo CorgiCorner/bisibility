@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "account": {
+      "description": "Ezen a példányon még nincs fiók. A beállítás befejezéséhez hozd létre a rendszergazdai fiókot.",
+      "email": "E-mail-cím",
+      "name": "Neved",
+      "notice": "Az első fiók lesz a példány rendszergazdája. A beállítás után mindenki más a szokásos módon jelentkezhet be.",
+      "sendCode": "Folytatás",
+      "sendingCode": "Kód küldése...",
+      "title": "Üdv a bisibility-ben"
+    },
+    "errors": {
+      "alreadyCompleted": "A rendszergazdai beállítás már megtörtént. A folytatáshoz jelentkezz be.",
+      "complete": "A beállítást nem sikerült befejezni. Próbáld újra.",
+      "expiredCode": "Ez a kód helytelen vagy lejárt. Kérj új kódot, és próbáld újra.",
+      "requestCode": "A kódot nem sikerült elküldeni. Ellenőrizd a kiszolgáló e-mail-beállításait, és próbáld újra."
+    },
+    "frame": {
+      "version": "saját üzemeltetésű · v{version}"
+    },
+    "metadata": {
+      "description": "Hozd létre a rendszergazdai fiókot ehhez a bisibility telepítéshez.",
+      "title": "A bisibility beállítása"
+    },
+    "noMailer": {
+      "codeLog": "[auth] sign-in OTP for {email}: ******",
+      "description": "Az e-mail-kézbesítés még nincs beállítva, ezért a kódot a szervernaplókba írtuk ki. A kód kiolvasásával igazolod, hogy te kezeled ezt a szervert.",
+      "title": "Keresd ki a kódot a naplókból"
+    },
+    "recovery": {
+      "complete": "Beállítás befejezése",
+      "completing": "Befejezés..."
+    },
+    "status": {
+      "administratorExists": "A példányon már van rendszergazda. Ha rendszergazdai hozzáférésre van szükséged, fordulj hozzá - vagy egy szerverüzemeltető is újra kioszthatja a szerepkört parancssorból.",
+      "complete": "A beállítás befejeződött",
+      "finish": "Rendszergazdai beállítás befejezése",
+      "goToApp": "Ugrás az alkalmazáshoz",
+      "pending": "A példányon nincs rendszergazda. A bejelentkezett fiókoddal most befejezheted a beállítást.",
+      "switchAccount": "Fiókváltás",
+      "switchAccountAria": "Kijelentkezés és fiókváltás"
+    },
+    "stepper": {
+      "label": "Példánybeállítás",
+      "progress": "Beállítás állapota"
+    },
+    "success": {
+      "adminPanel": "Adminpanel megnyitása",
+      "continue": "Ugrás a projekthez",
+      "description": "A beállítás befejeződött. A példány innentől a tiéd - csatlakoztass egy adatszolgáltatót, majd add hozzá az első kulcsszavaidat.",
+      "emailDescription": "A többi felhasználó bejelentkezési kódjaihoz működő e-mail-szolgáltató kell - adj meg egyet a kiszolgáló konfigurációjában, mielőtt bárkit meghívsz.",
+      "emailTitle": "Következő lépés: e-mail-kézbesítés beállítása.",
+      "title": "Te vagy a rendszergazda"
+    },
+    "verify": {
+      "changeEmail": "Más e-mail-cím használata",
+      "description": "Küldtünk egy 6 számjegyű kódot a(z) <recipient>{email}</recipient> címre. Add meg a kódot a cím megerősítéséhez.",
+      "resend": "Kód újraküldése",
+      "submit": "Ellenőrzés és fiók létrehozása",
+      "submitting": "Rendszergazdai fiók létrehozása...",
+      "title": "Nézd meg a postaládádat"
+    },
+    "validation": {
+      "email": "Adj meg egy érvényes e-mail-címet.",
+      "nameLong": "A neved legyen 100 karakternél rövidebb.",
+      "nameRequired": "Add meg a neved.",
+      "otp": "Add meg a 6 számjegyű kódot."
+    }
+  }
+}

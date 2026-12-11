@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Aan de slag",
+      "progress": "{settled, number} van {total, number} {total, plural, one {stap} other {stappen}}"
+    },
+    "steps": {
+      "create_project": "Je project aanmaken",
+      "connect_source": "Een gegevensbron koppelen",
+      "add_keywords": "Je eerste zoekwoorden volgen",
+      "first_check": "Je eerste positiecheck uitvoeren",
+      "confirm_competitors": "Concurrenten bevestigen"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# voltooide positiecheck} other {# voltooide positiechecks}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {en # andere concurrent} other {en # andere concurrenten}}",
+        "keywords": "{count, plural, one {en # ander zoekwoord} other {en # andere zoekwoorden}}",
+        "sources": "{count, plural, one {en # andere gegevensbron} other {en # andere gegevensbronnen}}"
+      }
+    },
+    "cta": {
+      "create_project": "Project aanmaken",
+      "connect_source": "Gegevensbron koppelen",
+      "add_keywords": "Zoekwoorden toevoegen",
+      "run_first_check": "Eerste positiecheck uitvoeren",
+      "run_first_check_now": "Nu meteen uitvoeren"
+    },
+    "state": {
+      "needs_data_source": "Eerst een gegevensbron nodig",
+      "needs_keywords": "Eerst zoekwoorden nodig",
+      "needs_first_check": "Resultaten van de eerste positiecheck nodig",
+      "running": "Bezig - {completed, number} van {total, plural, one {#} other {#}} gecontroleerd",
+      "scheduledToday": "Gepland - draait vandaag om {time} ({timezone})",
+      "scheduledTomorrow": "Gepland - draait morgen om {time} ({timezone})",
+      "scheduledInDays": "Gepland - draait over {days, number} {days, plural, one {dag} other {dagen}} om {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Geef het project dat je wilt volgen een naam. De gegevens kun je later wijzigen in Projectinstellingen.",
+        "done": "Dit gebeurde toen je het project aanmaakte: één domein, en elke controle en elke import geldt alleen daarvoor. De naam en het domein staan in Projectinstellingen."
+      },
+      "add_keywords": {
+        "active": "Typ of plak je zoekwoorden, één per regel. We ontdubbelen ze ten opzichte van wat je al volgt.",
+        "done": "Dit gebeurde toen je je eerste zoekwoorden toevoegde. Elk zoekwoord heeft een eigen markt en apparaat - pas die aan in de rij van het zoekwoord in Rank Tracker."
+      },
+      "connect_source": {
+        "active": "Search Console voegt gratis verkeersgegevens toe. Kies een gegevensbron voor live positiechecks.",
+        "done": "Je gegevensbron voor posities is ingesteld. Bekijk de instellingen voor bron en verbruik onder „Providers”."
+      },
+      "first_check": {
+        "active": "Voer de eerste positiecheck uit om posities op te halen voor de gevolgde zoekwoorden. De instellingen daarvoor staan in de trackinginstellingen van het project.",
+        "done": "Je eerste voltooide check heeft posities en ranking-URL’s opgeslagen voor de doelen. Nieuwe zoekwoorden blijven handmatig tot je ze in Runs → Planningen aan een planning toewijst.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Suggesties gebruiken je voltooide positiechecks. Deze stap wordt beschikbaar na je eerste check.",
+      "ready": "Kies concurrenten om te volgen. Je kunt dit later wijzigen in Instellingen.",
+      "skipped": "Overgeslagen. Er wordt niets als concurrent gevolgd, en share of voice blijft uit tot je een set concurrenten bevestigt.",
+      "confirmed": "Bevestigd. Je geselecteerde concurrenten worden nu gevolgd.",
+      "none": "Nog geen suggesties. Voeg een concurrent toe of doe dit later in Instellingen.",
+      "review": "Concurrenten controleren",
+      "addOwn": "Zelf toevoegen",
+      "skip": "Voorlopig overslaan",
+      "modalAdd": "Concurrent toevoegen",
+      "modalReview": "Concurrenten controleren",
+      "trackSelected": "Geselecteerde volgen",
+      "trackCount": "{count, number} {count, plural, one {concurrent} other {concurrenten}} volgen",
+      "saving": "Opslaan...",
+      "select": "Selecteer de domeinen die je wilt volgen.",
+      "noneLeft": "Geen suggesties meer. Je kunt zelf een concurrent toevoegen.",
+      "back": "Terug",
+      "cancel": "Annuleren",
+      "confirmError": "Niet alle geselecteerde concurrenten konden worden bevestigd. Probeer het opnieuw.",
+      "dismissError": "De concurrent kon niet worden verwijderd.",
+      "skipError": "Het instellen van concurrenten kon niet worden overgeslagen.",
+      "manual": {
+        "domain": "Domein",
+        "domainError": "Voer een domein in.",
+        "domainInvalid": "Voer een geldig domein van een concurrent in.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Merkaliassen (optioneel)",
+        "aliasesPlaceholder": "Merknamen, kommagescheiden",
+        "aliasesHelp": "Andere merknamen om in citaties te herkennen, gescheiden door komma’s.",
+        "adding": "Toevoegen...",
+        "add": "Concurrent toevoegen",
+        "addError": "De concurrent kon niet worden toegevoegd."
+      },
+      "suggestions": {
+        "suggestedTitle": "Voorgestelde concurrenten",
+        "suggestedDescription": "Verschijnen bij minstens twee verschillende niet-merkgebonden zoekwoorden.",
+        "otherTitle": "Andere domeinen in de resultaten",
+        "otherDescription": "Alleen deze resultaten bewijzen geen concurrentie. Voeg een domein alleen toe als het met je site concurreert.",
+        "evidence": "waargenomen bij {seenOn, number} van {of, plural, one {# zoekwoord} other {# zoekwoorden}} / beste #{bestPosition, number}",
+        "platform": "{coverage} - Platform of webgids",
+        "limited": "{coverage} - Beperkte gegevens",
+        "remove": "Verwijderen"
+      }
+    },
+    "completion": {
+      "allComplete": "Alle instelstappen afgerond",
+      "heading": "Wat nu",
+      "acknowledged": "Het instellen is afgerond. Je kunt hier terugkomen als je wilt zien hoe het project is ingericht.",
+      "helper": "Bevestig de inrichting wanneer je zover bent. Je project behoudt de bestaande gegevens en instellingen.",
+      "finish": "Instellen afronden",
+      "checklistError": "Rond elke instelstap af voordat je afrondt.",
+      "writeError": "De afronding kon niet worden opgeslagen. Probeer het opnieuw."
+    },
+    "goFurther": {
+      "heading": "Haal er meer uit",
+      "ai": {
+        "title": "Een AI-assistent koppelen",
+        "description": "Koppel Claude, ChatGPT of een willekeurige MCP-client."
+      },
+      "github": {
+        "title": "Geef bisibility een ster op GitHub",
+        "description": "Gratis en open source - een ster helpt."
+      },
+      "team": {
+        "title": "Teamleden uitnodigen",
+        "description": "Nodig teamleden uit en wijs rollen toe."
+      }
+    },
+    "video": {
+      "aria": "Videorondleiding",
+      "heading": "Videorondleidingen",
+      "description": "Elke stap opent met de geschreven versie. Fragmenten verschijnen hier zodra ze zijn gepubliceerd."
+    }
+  }
+}

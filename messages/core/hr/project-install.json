@@ -1,0 +1,156 @@
+{
+  "projectInstall": {
+    "agents": {
+      "heading": "AI agenti",
+      "description": "Odaberite svoj alat, kopirajte jednu naredbu i zalijepite je u terminal. To je cijelo postavljanje.",
+      "copyCommand": "Kopiraj naredbu za {agent}",
+      "claude-code": {
+        "label": "Claude Code",
+        "hint": "CLI",
+        "note": "Zatim pokrenite /mcp u alatu Claude Code i prijavite se."
+      },
+      "codex": {
+        "label": "Codex",
+        "hint": "CLI",
+        "note": "Codex se prijavljuje istim OAuth tijekom."
+      },
+      "cursor": {
+        "label": "Cursor",
+        "hint": "editor",
+        "note": "Settings, MCP, zatim zalijepite u mcp.json."
+      },
+      "chatgpt": {
+        "label": "ChatGPT",
+        "hint": "Aplikacija",
+        "note": "Otvorite ChatGPT Plugins, odaberite +, a zatim Add custom MCP server. Koristite MCP URL i OAuth.",
+        "caveat": "Pristup ovisi o pravilima Vašeg radnog prostora. Ova bisibility veza traži pristup samo za čitanje."
+      },
+      "grok-bot": {
+        "label": "Grok Bot",
+        "hint": "Pomoćnik",
+        "note": "Zalijepite ovo u Grok Bot razgovor, potvrdite dodavanje prilagođenog MCP poslužitelja, a zatim se prijavite s kartice za povezivanje. Zaslon za pristanak sustava bisibility može kao klijenta prikazati Cursor i navesti da je automatski registriran; to je očekivano za Grok Bot.",
+        "caveat": "Plaćene operacije poput provjera pozicija i analize backlinkova alati su za pisanje i terete izvor plaćanja Vašeg projekta. Prije pokretanja zatražite od bota potvrdu troška."
+      },
+      "claude-desktop": {
+        "label": "Claude (web i desktop)",
+        "hint": "konektor",
+        "note": "Customize, Connectors, Add custom connector, zalijepite URL, a zatim odobrite prijavu.",
+        "caveat": "Claude ima pristup svim alatima. Prvi put traži potvrdu prije svakog alata za pisanje; koristite Allow always samo za alate kojima vjerujete da rade bez nadzora. Način Research pokreće alate bez traženja potvrde, pa tamo onemogućite alate za pisanje."
+      },
+      "other": {
+        "label": "Bilo koji MCP klijent",
+        "hint": "ručno",
+        "note": "Streamable HTTP s OAuth prijavom. Bez ključa u URL-u."
+      }
+    },
+    "endpoint": {
+      "heading": "MCP endpoint",
+      "description": "Koristite alat koji nije na popisu? Zalijepite ovu adresu u njega i prijavite se svojim bisibility računom.",
+      "copy": "Kopiraj MCP URL",
+      "selfHosted": "self-hosting? umjesto toga koristite vlastitu adresu: '<your-instance>'/api/mcp",
+      "toolScope": "Alati označeni samo za čitanje: {readOnly} od {total}. Klijenti i odobreni opsezi mogu ograničiti dostupnost alata. Plaćene operacije poput provjera pozicije i analize backlinkova alati su za pisanje. Pohranjena izvješća i procjene troška dostupni su samo za čitanje."
+    },
+    "apiKey": {
+      "heading": "API ključ",
+      "scope": "opseg: {scope}",
+      "scopeRead": "Samo čitanje",
+      "scopeWrite": "Čitanje i pisanje",
+      "scopeAdmin": "Puni pristup",
+      "description": "Koristite ovo kada nešto mora raditi bez Vas, poput noćne skripte.{created, select, none {} other { {created}.}}",
+      "created": "Stvoreno {date}",
+      "manage": "Upravljajte u odjeljku „Postavke → Developeri”",
+      "none": "Još nema API ključa. Administratori projekta mogu ga stvoriti u odjeljku „Postavke → Developeri”.",
+      "copyCurl": "Kopiraj curl primjer"
+    },
+    "skills": {
+      "heading": "Skills",
+      "planned": "planirano",
+      "description": "Instalira sve Bisibility skillove za Claude Code, Codex, Cursor i druge Agent Skills klijente.",
+      "footer": "Kopirajte naredbu za pojedinačni skill ili preuzmite arhivu tamo gdje je navedena.",
+      "copyCommand": "Kopiraj naredbu za instalaciju",
+      "copySkill": "Kopiraj naredbu za instalaciju {skill}",
+      "archiveDownload": "Preuzmi arhivu",
+      "keyword-import": "Skupno dodavanje, uklanjanje duplikata",
+      "provider-setup": "Povezivanje, provjera ključeva",
+      "weekly-report": "Sažetak kretanja",
+      "keyword-clustering": "Grupiranje po namjeri",
+      "seo-audit": "Prioritetni SEO ispravci",
+      "availableCount": "{count, plural, one {# dostupan} few {# dostupna} other {# dostupnih}}",
+      "domain-onboarding": "Postavljanje prve domene",
+      "bisibility": "Pronađite odgovarajući skill",
+      "ai-visibility-audit": "Provjeri vidljivost brenda",
+      "keyword-opportunity-research": "Pronađite prilike za ključne riječi",
+      "rank-tracking-report": "Pregledaj promjene u pozicijama",
+      "alert-triage": "Istraži upozorenja o pozicijama",
+      "backlink-profile-analysis": "Ocijeni kvalitetu backlinkova",
+      "team-api-governance": "Upravljaj API pristupom tima",
+      "self-host-health": "Provjeri stanje instance",
+      "competitor-analysis": "Usporedi rezultate konkurenata",
+      "competitive-landscape": "Mapiraj konkurenciju",
+      "ai-prompt-research": "Odaberi pitanja za praćenje",
+      "local-seo": "Pregledajte lokalnu vidljivost na kartama",
+      "project-setup": "Spremite kontekst projekta i postavke praćenja",
+      "seo-coach": "Odaberi sljedeći SEO skill",
+      "groups": {
+        "seo": "SEO",
+        "ai-visibility": "AI vidljivost",
+        "setup-admin": "Postavljanje i upravljanje"
+      }
+    },
+    "chatgptIcon": {
+      "copyUrl": "Kopiraj URL ikone",
+      "description": "Koristite ovu ikonu kada dodajete bisibility kao prilagođenu MCP aplikaciju.",
+      "download": "Preuzmi PNG",
+      "heading": "Ikona MCP aplikacije",
+      "imageAlt": "ikona aplikacije bisibility",
+      "meta": "PNG · {width, number} × {height, number} px · {kilobytes} KB ({bytes, plural, one {# bajt} few {# bajta} other {# bajtova}}) · manje od 10 KB"
+    },
+    "gettingStarted": {
+      "addApp": {
+        "copyMcpUrl": "Kopiraj ChatGPT MCP URL",
+        "description": "Stvorite dodatak pomoću MCP URL-a ispod, odaberite OAuth i prijavite se u bisibility. Instalirajte dobiveni dodatak.",
+        "title": "2. Dodajte bisibility"
+      },
+      "description": "Povežite bisibility i ChatGPT.",
+      "developerMode": {
+        "description": "Otvorite ChatGPT Plugins. Vaš radni prostor mora dopuštati prilagođene MCP poslužitelje.",
+        "title": "1. Otvorite Plugins"
+      },
+      "dismiss": "Sakrij „Kako početi”",
+      "firstChat": {
+        "description": "U novom razgovoru upišite @ i odaberite bisibility. Pokušajte: „{prompt}”",
+        "prompt": {
+          "withChecks": "Koje ključne riječi su izgubile pozicije ovaj tjedan?",
+          "withoutChecks": "Koje projekte i ključne riječi mogu vidjeti?"
+        },
+        "title": "3. Započnite razgovor"
+      },
+      "guideLink": "Vodič za postavljanje ChatGPT-a",
+      "heading": "Kako početi",
+      "note": "Vaš administrator radnog prostora možda će morati dopustiti prilagođene MCP poslužitelje.",
+      "show": "Prikaži „Kako početi”",
+      "clientSwitcher": "AI pomoćnik",
+      "accessTitle": "Pristup samo za čitanje",
+      "accessDescription": "Ova ChatGPT veza može čitati podatke o projektima i pozicijama. Ne može mijenjati ni izbrisati projekte, upravljati članovima niti stvarati API ključeve.",
+      "claude": {
+        "description": "Povežite bisibility i Claude.",
+        "accessTitle": "Pristup za čitanje i pisanje",
+        "accessDescription": "Claude može čitati podatke i koristiti dostupne alate za pisanje, u okviru opsega koje odobrite i postojećih dozvola Vašeg projekta.",
+        "developerMode": {
+          "title": "1. Otvorite Connectors",
+          "description": "U aplikaciji Claude otvorite Settings → Connectors i odaberite Add custom connector."
+        },
+        "addApp": {
+          "title": "2. Dodajte bisibility",
+          "description": "Nazovite ga bisibility i zalijepite MCP URL ispod. Dodajte konektor, a zatim odaberite Connect i prijavite se u aplikaciju bisibility kako biste pregledali pristup.",
+          "copyMcpUrl": "Kopiraj Claude MCP URL"
+        },
+        "firstChat": {
+          "description": "U novom razgovoru otvorite izbornik +, odaberite Connectors i omogućite bisibility. Pokušajte: „{prompt}”"
+        },
+        "note": "Vaš administrator radnog prostora možda će morati dodati ili omogućiti prilagođene konektore.",
+        "guideLink": "Vodič za postavljanje Claudea"
+      }
+    }
+  }
+}

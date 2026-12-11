@@ -22,14 +22,14 @@ describe("EmptyState", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 
-  it("renders bullets as a first-class centered list", () => {
+  it("renders bullets as a centered row of compact chips", () => {
     render(
       <EmptyState bullets={["First point", "Second point", "Third point"]} title="Bulleted" />,
     );
 
     const list = screen.getByRole("list");
     expect(list.tagName).toBe("UL");
-    expect(list).toHaveClass("w-fit", "mx-auto", "list-none", "p-0");
+    expect(list).toHaveClass("flex", "flex-wrap", "justify-center", "list-none", "p-0");
     expect(list).not.toHaveClass("list-disc");
     const checks = list.querySelectorAll('svg[data-empty-state-bullet="true"]');
     expect(checks).toHaveLength(3);
@@ -41,9 +41,11 @@ describe("EmptyState", () => {
       expect(check).not.toHaveClass("mt-[2px]", "text-accent-solid");
       expect(check).toHaveAttribute("data-empty-state-bullet-kind", "check");
     }
-    expect(list.parentElement).toHaveClass("max-w-[430px]");
+    expect(list.parentElement).toHaveClass("max-w-[580px]");
     const items = screen.getAllByRole("listitem");
-    for (const item of items) expect(item).toHaveClass("gap-2.5");
+    for (const item of items) {
+      expect(item).toHaveClass("rounded-full", "border-border", "bg-bg-subtle", "gap-1.5");
+    }
     expect(items.map((item) => item.textContent)).toEqual([
       "First point",
       "Second point",
@@ -54,18 +56,18 @@ describe("EmptyState", () => {
   it("keeps the description optional", () => {
     render(<EmptyState bullets={["Only bullet"]} title="No description" />);
 
-    // Bullet list follows the title directly, so it gets the title gap.
-    expect(screen.getByRole("list").parentElement).toHaveClass("mt-2.5");
+    // Bullet chips follow the title directly, so they get the tighter title gap.
+    expect(screen.getByRole("list").parentElement).toHaveClass("mt-3");
     expect(screen.getByText("No description")).toBeInTheDocument();
   });
 
-  it("tightens bullet spacing when a description precedes it", () => {
+  it("adds breathing room when a description precedes the chips", () => {
     render(
       <EmptyState bullets={["Follow-up bullet"]} description="Leading description" title="Both" />,
     );
 
     expect(screen.getByText("Leading description")).toBeInTheDocument();
-    expect(screen.getByRole("list").parentElement).toHaveClass("mt-1.5");
+    expect(screen.getByRole("list").parentElement).toHaveClass("mt-4");
   });
 
   it("renders neither block when no copy is supplied", () => {

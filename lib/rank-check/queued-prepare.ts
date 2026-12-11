@@ -16,6 +16,7 @@ import { ProviderQuoteUnavailableError } from "@/lib/provider-rates/native-quote
 import { TASKSET_TRANSACTION_OPTIONS } from "@/lib/provider-usage/taskset-timeouts";
 import type { QueuedRankCheckWorkflowInput } from "@/lib/temporal/queued-rank-check-contract";
 import { storedDeferralReason } from "./deferral-reason";
+import { resolveRankRunQueuePriorityOverride } from "./first-check-offer-extension";
 import { queuedBatchBudgetDeferral, queuedBatchOrigin } from "./queued-attribution";
 import { queuedRankCheckConfig } from "./queued-config";
 import { queuedDefinitionLegacyRun } from "./queued-definition-run";
@@ -56,6 +57,12 @@ export async function prepareQueuedRankCheckBatch(
   const result = await notificationTransaction(async (tx) => {
     const context = await loadContext(tx, input);
     let runItems = await resolveRunItems(tx, input);
+    const priorityOverride = await resolveRankRunQueuePriorityOverride(tx, runItems.runId);
+    const effectivePriority = priorityOverride ?? config.priority;
+    const effectiveMaxQueueAgeSeconds =
+      priorityOverride === "normal"
+        ? Math.max(config.maxQueueAgeSeconds, 3600)
+        : config.maxQueueAgeSeconds;
     let prepared = context.keywords.map((keyword) =>
       preparedKeyword(keyword, context.project.defaults, runItems.byKeyword.has(keyword.id)),
     );
@@ -87,7 +94,7 @@ export async function prepareQueuedRankCheckBatch(
         costs = await queuedRequestCosts(
           context.connection,
           prepared.filter((item) => item !== null),
-          config.priority,
+          effectivePriority,
           tx,
           now,
         );
@@ -119,7 +126,7 @@ export async function prepareQueuedRankCheckBatch(
             item ? [{ depth: item.depth, estimatedCostCents: costs[index] }] : [],
           ),
         },
-        { now, priority: config.priority, projectId: input.projectId },
+        { now, priority: effectivePriority, projectId: input.projectId },
         tx,
       );
     }
@@ -131,9 +138,9 @@ export async function prepareQueuedRankCheckBatch(
         error: deferredReason,
         expiresAt: deferredReason ? terminalExpiry(now) : null,
         id: input.batchId,
-        priority: config.priority,
+        priority: effectivePriority,
         projectId: input.projectId,
-        queueDeadlineAt: new Date(now.getTime() + config.maxQueueAgeSeconds * 1000),
+        queueDeadlineAt: new Date(now.getTime() + effectiveMaxQueueAgeSeconds * 1000),
         secondReadAllowed: true,
         ...(runItems.runId ? { runId: runItems.runId } : {}),
         state: deferredReason ? "deferred" : "prepared",
@@ -230,7 +237,7 @@ export async function prepareQueuedRankCheckBatch(
     }
     return {
       batchId: batch.id,
-      maxQueueAgeSeconds: config.maxQueueAgeSeconds,
+      maxQueueAgeSeconds: effectiveMaxQueueAgeSeconds,
       pollIntervalSeconds: config.pollIntervalSeconds,
       secondReadAllowed: true,
       startedAt: batch.createdAt.toISOString(),

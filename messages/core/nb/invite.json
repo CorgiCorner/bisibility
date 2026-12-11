@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Godta invitasjon",
+    "alreadyUsed": "Denne invitasjonen er allerede brukt",
+    "alreadyUsedBody": "Invitasjonen er allerede godtatt eller erstattet av en nyere.",
+    "expires": "Utløper",
+    "expired": "Denne invitasjonen har utløpt",
+    "expiredBody": "Be en prosjektadministrator om å sende en ny invitasjon.",
+    "goToSignIn": "Gå til innlogging",
+    "invalid": "Fant ikke invitasjonen",
+    "invalidBody": "Sjekk lenken, eller be avsenderen sende invitasjonen på nytt.",
+    "invitedEmail": "Invitert e-post",
+    "join": "Bli med i {project}",
+    "metadataDescription": "Godta en invitasjon til et bisibility-prosjekt.",
+    "mismatchedAccount": "Du er logget inn som {current}. Logg inn som {invited} for å godta denne invitasjonen.",
+    "oneTimeCodeSent": "Vi sendte en engangskode til <address>{email}</address>.",
+    "role": "Rolle",
+    "roles": {
+      "admin": "Administrator",
+      "member": "Redaktør",
+      "viewer": "Leser"
+    },
+    "sendSignInCode": "Send innloggingskode",
+    "signInCode": "Innloggingskode",
+    "signOut": "Logg ut",
+    "teamInvite": "Teaminvitasjon",
+    "validEmail": "Skriv inn en gyldig e-postadresse.",
+    "verifyAndReturn": "Bekreft og gå tilbake til invitasjonen",
+    "verifyCode": "Skriv inn den 6-sifrede koden.",
+    "verifyFailed": "Noe gikk galt. Prøv igjen.",
+    "capacityReached": "Denne kontoen kan ikke legge til et nytt teammedlem. Be prosjekteieren se over planen sin."
+  }
+}

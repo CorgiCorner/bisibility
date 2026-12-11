@@ -1,0 +1,105 @@
+{
+  "projectUsageCosts": {
+    "lead": "Gói dịch vụ, ngân sách nhà cung cấp và tổng chi phí SEO của bạn.",
+    "lifetimeHint": "Chi phí trọn đời được chia đều trong 36 tháng. Các tháng lẻ được tính theo tỷ lệ.",
+    "dash": "-",
+    "tiles": {
+      "seo": "Chi phí SEO tháng này",
+      "seoHint": "Phần của dự án này",
+      "provider": "Hoạt động nhà cung cấp",
+      "providerHint": "Kiểm tra thứ hạng, nghiên cứu và lần chạy AI",
+      "subscriptions": "Gói đăng ký",
+      "subscriptionsHint": "Công cụ định kỳ",
+      "custom": "Mục tùy chỉnh",
+      "customHint": "Khoản chi một lần",
+      "empty": "Chưa có gì được ghi nhận cho tháng này."
+    },
+    "card": {
+      "title": "Gói đăng ký",
+      "description": "Số tiền bạn trả, không phải giá niêm yết của nhà cung cấp.",
+      "add": "Thêm chi phí",
+      "emptyTitle": "Theo dõi chi phí SEO của bạn",
+      "emptyDescription": "Thêm các công cụ bạn trả phí để báo cáo có thể hiển thị chi phí bên cạnh kết quả. Mức sử dụng từ các nhà cung cấp đã kết nối được theo dõi tự động.",
+      "menu": "Thao tác cho {name}",
+      "edit": "Sửa",
+      "end": "Kết thúc",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa chi phí này?",
+      "deleteBody": "Thao tác này sẽ xóa {name} khỏi chi phí SEO của bạn.",
+      "cancel": "Hủy",
+      "columns": {
+        "item": "Mục",
+        "type": "Loại",
+        "plan": "Gói",
+        "perMonth": "Chi phí hằng tháng",
+        "actions": "Thao tác",
+        "project": "Phần của dự án này"
+      },
+      "deleteShared": "Mục này cũng đang được dùng trong {count, plural, other {# dự án khác}}. Nếu xóa, mục này sẽ bị gỡ khỏi mọi dự án."
+    },
+    "kinds": {
+      "seo_tool": "Công cụ SEO",
+      "ai": "AI",
+      "analytics": "Phân tích",
+      "custom": "Tùy chỉnh"
+    },
+    "billing": {
+      "monthly": "Hằng tháng",
+      "yearly": "Hằng năm",
+      "lifetime": "Trọn đời",
+      "one_off": "Một lần"
+    },
+    "notes": {
+      "trialUntil": "dùng thử đến {date}",
+      "discountUntil": "-{percent, number}% đến {date}"
+    },
+    "drawer": {
+      "addTitle": "Thêm chi phí",
+      "editTitle": "Sửa chi phí",
+      "tool": "Công cụ",
+      "name": "Công cụ tùy chỉnh",
+      "suggest": "Không có trong danh sách? Hãy đề xuất",
+      "plan": "Gói",
+      "planHint": "Nhập tên gói hoặc chọn một gói phổ biến.",
+      "billing": "Thanh toán",
+      "amount": "Số tiền",
+      "currency": "Tiền tệ",
+      "priceChanges": "Dùng thử và giảm giá",
+      "trialUntil": "Dùng thử miễn phí đến",
+      "discount": "Giảm giá",
+      "percent": "Phần trăm",
+      "money": "Số tiền",
+      "forMonths": "Theo số tháng",
+      "untilDate": "Đến ngày",
+      "months": "Số tháng",
+      "none": "Không",
+      "partial": "Chỉ một phần chi phí này thuộc về dự án này",
+      "partialHint": "Chỉ phần đã chọn được tính cho dự án này.",
+      "lands": "{amount} mỗi tháng được tính vào dự án này",
+      "landsOnce": "{amount} được tính vào dự án này",
+      "started": "Bắt đầu",
+      "footnote": "Số tiền bạn trả, không phải giá niêm yết của nhà cung cấp",
+      "cancel": "Hủy",
+      "submit": "Thêm chi phí",
+      "save": "Lưu",
+      "then": "sau đó",
+      "until": "đến",
+      "aMonth": "mỗi tháng",
+      "saveError": "Không thể lưu chi phí này.",
+      "errors": {
+        "amount": "Nhập số tiền.",
+        "name": "Nhập tên.",
+        "projects": "Hãy chọn cả dự án này.",
+        "percent": "Nhập phần trăm từ 0 đến 100, tối đa hai chữ số thập phân.",
+        "trial": "Thời gian dùng thử phải kết thúc vào hoặc sau ngày bắt đầu.",
+        "discount": "Nhập mức giảm giá và thời điểm kết thúc.",
+        "date": "Nhập một ngày hợp lệ.",
+        "customType": "Nhập tối đa 80 ký tự."
+      },
+      "nameHint": "Tên bạn đặt cho công cụ này, hiển thị trong danh sách gói đăng ký.",
+      "description": "Theo dõi các khoản chi của dự án để nắm rõ tổng chi phí hơn.",
+      "customType": "Loại tùy chỉnh",
+      "customTypeHint": "Ví dụ: hosting, CRM hoặc thiết kế."
+    }
+  }
+}

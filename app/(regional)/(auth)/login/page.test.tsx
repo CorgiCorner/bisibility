@@ -290,6 +290,13 @@ describe("login page runtime rendering", () => {
     expect(html).not.toContain("Self-hosted");
   });
 
+  it("highlights credits or own keys in Cloud deployments", async () => {
+    const { html } = await renderLoginPage({ DEPLOYMENT_MODE: "cloud" });
+
+    expect(html).toContain("Credits or own keys");
+    expect(html).not.toContain("Bring your own keys");
+  });
+
   it("renders a safe remembered-website cue for an onboarding destination", async () => {
     const website = "https://www.Example.com/path?<script>alert(1)</script>";
     const next = `/onboarding?${new URLSearchParams({ website })}`;

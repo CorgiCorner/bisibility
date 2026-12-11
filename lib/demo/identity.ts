@@ -1,5 +1,6 @@
 import "server-only";
 
+import { AuthorizationError } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import {
   demoIdentityAllowed,
@@ -59,8 +60,12 @@ export async function loadConfiguredDemoActor(userId: string) {
 export async function assertEditableDemoAccountMutable(userId: string) {
   const config = readDemoConfig();
   if (config.kind === "disabled") return;
-  if (config.kind === "legacy-read-only") throw new Error(DEMO_ACCOUNT_LOCKED);
-  if ((await loadEditableDemoOwner())?.id !== userId) throw new Error(DEMO_ACCOUNT_LOCKED);
+  if (config.kind === "legacy-read-only") {
+    throw new AuthorizationError("forbidden", DEMO_ACCOUNT_LOCKED);
+  }
+  if ((await loadEditableDemoOwner())?.id !== userId) {
+    throw new AuthorizationError("forbidden", DEMO_ACCOUNT_LOCKED);
+  }
 }
 
 export async function assertEditableDemoIdentityPreserved(userId: string) {

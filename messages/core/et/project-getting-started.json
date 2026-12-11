@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Seadista",
+      "progress": "{settled, number} / {total, number} {total, plural, one {samm} other {sammu}}"
+    },
+    "steps": {
+      "create_project": "Loo oma projekt",
+      "connect_source": "Ühenda andmeallikas",
+      "add_keywords": "Jälgi oma esimesi märksõnu",
+      "first_check": "Käivita esimene positsioonikontroll",
+      "confirm_competitors": "Kinnita konkurendid"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# lõpetatud positsioonikontroll} other {# lõpetatud positsioonikontrolli}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {ja veel # konkurent} other {ja veel # konkurenti}}",
+        "keywords": "{count, plural, one {ja veel # märksõna} other {ja veel # märksõna}}",
+        "sources": "{count, plural, one {ja veel # andmeallikas} other {ja veel # andmeallikat}}"
+      }
+    },
+    "cta": {
+      "create_project": "Loo projekt",
+      "connect_source": "Ühenda andmeallikas",
+      "add_keywords": "Lisa märksõnad",
+      "run_first_check": "Käivita esimene kontroll",
+      "run_first_check_now": "Käivita hoopis kohe"
+    },
+    "state": {
+      "needs_data_source": "Kõigepealt on vaja andmeallikat",
+      "needs_keywords": "Kõigepealt on vaja märksõnu",
+      "needs_first_check": "Vaja on esimese kontrolli tulemusi",
+      "running": "Käib – kontrollitud {completed, number}/{total, plural, one {#} other {#}}",
+      "scheduledToday": "Ajastatud – käivitub täna kell {time} ({timezone})",
+      "scheduledTomorrow": "Ajastatud – käivitub homme kell {time} ({timezone})",
+      "scheduledInDays": "Ajastatud – käivitub {days, number} {days, plural, one {päeva} other {päeva}} pärast kell {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Anna jälgitavale projektile nimi. Selle andmeid saad hiljem muuta projekti seadetes.",
+        "done": "See juhtus projekti loomisel: üks domeen, mille piires toimuvad kõik kontrollid ja impordid. Nimi ja domeen on projekti seadetes."
+      },
+      "add_keywords": {
+        "active": "Sisesta või kleebi oma märksõnad, üks rea kohta. Eemaldame duplikaadid, mida sa juba jälgid.",
+        "done": "See juhtus esimeste märksõnade lisamisel. Igal märksõnal on oma turg ja seade – muuda neid märksõna real Rank Trackeris."
+      },
+      "connect_source": {
+        "active": "Search Console lisab tasuta liiklusandmed. Reaalajas positsioonikontrollide jaoks vali positsiooniandmete allikas.",
+        "done": "Sinu positsiooniandmete allikas on seadistatud. Vaata selle allika- ja kasutusseaded üle jaotises „Teenusepakkujad“."
+      },
+      "first_check": {
+        "active": "Käivita esimene kontroll, et koguda jälgitavate märksõnade positsioonid. Kontrolli seaded on projekti jälgimisseadetes.",
+        "done": "Sinu esimene lõpetatud kontroll salvestas oma sihtobjektide positsioonid ja positsioonil olevad URL-id. Uued märksõnad jäävad käsitsi kontrollitavaks, kuni need on määratud ajakavasse jaotises „Käivitused → Ajakavad“.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Soovitused põhinevad sinu lõpetatud positsioonikontrollidel. See samm avaneb pärast esimest kontrolli.",
+      "ready": "Vali jälgitavad konkurendid. Saad seda hiljem seadetes muuta.",
+      "skipped": "Vahele jäetud. Ühtegi konkurenti ei jälgita ja nähtavuse osakaal jääb välja lülitatuks, kuni kinnitad konkurentide valiku.",
+      "confirmed": "Kinnitatud. Sinu valitud konkurente nüüd jälgitakse.",
+      "none": "Soovitusi veel pole. Lisa konkurent või tee seda hiljem seadetes.",
+      "review": "Vaata konkurendid üle",
+      "addOwn": "Lisa oma",
+      "skip": "Jäta praegu vahele",
+      "modalAdd": "Lisa konkurent",
+      "modalReview": "Vaata konkurendid üle",
+      "trackSelected": "Jälgi valituid",
+      "trackCount": "Jälgi {count, number} {count, plural, one {konkurenti} other {konkurenti}}",
+      "saving": "Salvestamine...",
+      "select": "Vali domeenid, mida soovid jälgida.",
+      "noneLeft": "Soovitusi rohkem pole. Saad lisada oma konkurendi.",
+      "back": "Tagasi",
+      "cancel": "Tühista",
+      "confirmError": "Kõiki valitud konkurente ei õnnestunud kinnitada. Proovi uuesti.",
+      "dismissError": "Konkurenti ei õnnestunud eemaldada.",
+      "skipError": "Konkurentide seadistamist ei õnnestunud vahele jätta.",
+      "manual": {
+        "domain": "Domeen",
+        "domainError": "Sisesta domeen.",
+        "domainInvalid": "Sisesta konkurendi kehtiv domeen.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Brändi aliased (valikuline)",
+        "aliasesPlaceholder": "Brändinimed, komadega eraldatud",
+        "aliasesHelp": "Muud komadega eraldatud brändinimed, mida viidetes tuvastada.",
+        "adding": "Lisamine...",
+        "add": "Lisa konkurent",
+        "addError": "Konkurenti ei õnnestunud lisada."
+      },
+      "suggestions": {
+        "suggestedTitle": "Soovitatud konkurendid",
+        "suggestedDescription": "Esinevad vähemalt kahe erineva brändivälise märksõna puhul.",
+        "otherTitle": "Muud domeenid tulemustes",
+        "otherDescription": "Need tulemused üksi ei tõenda konkurentsi. Lisa domeen ainult siis, kui see konkureerib sinu saidiga.",
+        "evidence": "nähtud {seenOn, number}/{of, plural, one {# märksõna} other {# märksõna}} puhul / parim #{bestPosition, number}",
+        "platform": "{coverage} – platvorm või kataloog",
+        "limited": "{coverage} – vähe tõendeid",
+        "remove": "Eemalda"
+      }
+    },
+    "completion": {
+      "allComplete": "Kõik seadistussammud on tehtud",
+      "heading": "Mis edasi",
+      "acknowledged": "Sinu seadistus on valmis. Saad siia naasta alati, kui soovid meelde tuletada, kuidas projekt on ühendatud.",
+      "helper": "Kinnita seadistus, kui oled valmis. Sinu projekt säilitab olemasolevad andmed ja seaded.",
+      "finish": "Lõpeta seadistus",
+      "checklistError": "Enne lõpetamist tee läbi kõik seadistussammud.",
+      "writeError": "Seadistuse lõpetamist ei õnnestunud salvestada. Proovi uuesti."
+    },
+    "goFurther": {
+      "heading": "Lisavõimalused",
+      "ai": {
+        "title": "Ühenda AI-assistent",
+        "description": "Ühenda Claude, ChatGPT või mis tahes MCP-klient."
+      },
+      "github": {
+        "title": "Anna bisibilityle GitHubis täht",
+        "description": "Tasuta ja avatud lähtekoodiga – GitHubis tärni andmine aitab."
+      },
+      "team": {
+        "title": "Kutsu meeskonnaliikmeid",
+        "description": "Kutsu meeskonnaliikmeid ja määra rolle."
+      }
+    },
+    "video": {
+      "aria": "Videojuhend",
+      "heading": "Videojuhendid",
+      "description": "Iga samm avaneb kirjaliku versiooniga. Klipid ilmuvad siia nende avaldamisel."
+    }
+  }
+}

@@ -12,7 +12,11 @@ import {
 } from "@/lib/markets/last-market-cookie";
 import { appAnchorRedirect, legacyKeywordPathRedirect } from "@/lib/routing/app-route-redirects";
 import { additionalAppSurfacePaths } from "@/lib/routing/app-surface-extension";
-import { extendRequestHeaders, extendResponse } from "@/lib/routing/request-extension";
+import {
+  extendRequestHeaders,
+  extendRequestRedirect,
+  extendResponse,
+} from "@/lib/routing/request-extension";
 import { securityHeaders } from "@/lib/routing/security-headers";
 import { unsupportedProbeResponse } from "@/lib/routing/unsupported-probe-path";
 import { type NextRequest, NextResponse } from "next/server";
@@ -270,6 +274,11 @@ export function proxy(request: NextRequest) {
   const localeRedirect = localePrefixRedirect(request);
   if (localeRedirect) {
     return withResponsePolicies(request, localeRedirect);
+  }
+
+  const extendedRedirect = extendRequestRedirect(request);
+  if (extendedRedirect) {
+    return withResponsePolicies(request, extendedRedirect);
   }
 
   const protectedPath =

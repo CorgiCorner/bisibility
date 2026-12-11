@@ -1,0 +1,219 @@
+{
+  "projectRuns": {
+    "navigation": {
+      "runs": "รอบการตรวจสอบ",
+      "runsSections": "ส่วนของรอบการตรวจสอบ",
+      "schedules": "กำหนดเวลา"
+    },
+    "filters": {
+      "active": "ใช้งานอยู่",
+      "all": "ทั้งหมด",
+      "allSources": "ทุกแหล่งที่มา",
+      "allStatuses": "ทุกสถานะ",
+      "finished": "เสร็จสิ้น",
+      "needsAttention": "ต้องตรวจสอบ",
+      "rankChecks": "การตรวจสอบอันดับ",
+      "runSource": "แหล่งที่มาของรอบ",
+      "runStatus": "สถานะของรอบ",
+      "searchConsole": "Search Console",
+      "source": "แหล่งที่มา:",
+      "status": "สถานะ:",
+      "aiTracking": "Prompt Tracker"
+    },
+    "content": {
+      "activeDescription": "ดูประวัติรอบการตรวจสอบ หรือเลือกสถานะอื่นเพื่อค้นหางานที่เสร็จแล้ว",
+      "activeTitle": "ไม่มีรอบการตรวจสอบที่กำลังดำเนินการ",
+      "clearFilters": "ล้างตัวกรอง",
+      "filteredDescription": "เปลี่ยนหรือล้างตัวกรองเพื่อดูรอบอื่น",
+      "filteredTitle": "ไม่มีรอบการตรวจสอบที่ตรงกัน",
+      "historyDescription": "การตรวจสอบอันดับ รอบ Prompt Tracker และการนำเข้า Search Console จะแสดงที่นี่",
+      "historyTitle": "ยังไม่มีรอบการตรวจสอบ",
+      "loadError": "โหลดรอบการตรวจสอบไม่สำเร็จ",
+      "manageSchedules": "จัดการกำหนดเวลา",
+      "nextPage": "หน้าถัดไป",
+      "openSearchConsole": "เปิด Search Console",
+      "plannedDescription": "การตรวจสอบอันดับตามกำหนดเวลาจะแสดงที่นี่ก่อนเริ่มทำงาน",
+      "plannedSearchConsoleDescription": "การนำเข้า Search Console ไม่มีกำหนดเวลา",
+      "plannedSearchConsoleTitle": "ไม่มีรอบ Search Console ที่กำลังจะมาถึง",
+      "plannedTitle": "ไม่มีรอบการตรวจสอบที่กำลังจะมาถึง",
+      "returnToFirstPage": "กลับไปหน้าแรก",
+      "runCount": "{count, plural, other {# รอบการตรวจสอบ}}",
+      "runs": "รอบการตรวจสอบ",
+      "searchConsoleDescription": "นำเข้าข้อมูล Search Console เพื่อเก็บประวัติรอบการตรวจสอบไว้ที่นี่",
+      "searchConsoleTitle": "ยังไม่มีรอบ Search Console",
+      "staleDescription": "ตำแหน่งหน้าข้อมูลไม่ตรงกับตัวกรองเหล่านี้อีกต่อไป กลับไปหน้าแรกเพื่อดำเนินการต่อ",
+      "staleTitle": "ข้อมูลในหน้ารอบการตรวจสอบนี้ไม่ใช่ข้อมูลล่าสุด",
+      "tryAgainDescription": "ลองอีกครั้ง หากปัญหายังอยู่ ให้กลับไปหน้าแรก",
+      "upcomingRuns": "รอบการตรวจสอบที่กำลังจะมาถึง",
+      "viewHistory": "ดูประวัติรอบการตรวจสอบ"
+    },
+    "table": {
+      "actions": "การดำเนินการ",
+      "actual": "ตามจริง",
+      "cost": "ค่าใช้จ่าย",
+      "finalizedDays": "วันที่สรุปผลแล้ว",
+      "notAvailable": "ไม่พร้อมใช้งาน",
+      "notStarted": "ยังไม่เริ่ม",
+      "operation": "งาน",
+      "plannedUpdateFailed": "อัปเดตรอบที่วางแผนไว้ไม่สำเร็จ ลองอีกครั้ง",
+      "progress": "ความคืบหน้า",
+      "progressValue": "{completed, number} / {total, number}",
+      "projectRuns": "รอบการตรวจสอบของโปรเจกต์",
+      "rankCheck": "การตรวจสอบอันดับ",
+      "rankCheckApi": "การตรวจสอบอันดับผ่าน API",
+      "rankCheckManual": "การตรวจสอบอันดับด้วยตนเอง",
+      "rankCheckRetry": "การตรวจสอบอันดับซ้ำ",
+      "rankCheckScheduled": "การตรวจสอบอันดับตามกำหนดเวลา",
+      "scope": "ขอบเขต",
+      "searchConsole": "Search Console",
+      "searchConsoleImport": "การนำเข้า Search Console",
+      "started": "เริ่มเมื่อ",
+      "status": "สถานะ",
+      "statusLegend": "ความหมายของสถานะ",
+      "submitted": "ส่งเมื่อ",
+      "targets": "เป้าหมาย",
+      "type": "ประเภท",
+      "unit": "หน่วย",
+      "updatingPlannedRun": "กำลังอัปเดตรอบที่วางแผนไว้",
+      "keywordCount": "{count, plural, other {# คีย์เวิร์ด}}",
+      "reviewIssue": "ตรวจสอบปัญหา",
+      "reviewUsage": "ตรวจสอบงบประมาณและการใช้งาน",
+      "usageUnconfirmed": "การใช้งานต้องได้รับการยืนยัน",
+      "connectProvider": "เชื่อมต่อผู้ให้บริการที่รองรับ",
+      "providerUnavailable": "ผู้ให้บริการไม่พร้อมใช้งาน",
+      "workerUnavailable": "Worker ไม่พร้อมใช้งาน",
+      "marketPaused": "ตลาดเป้าหมายหยุดชั่วคราว",
+      "noActiveKeywords": "ไม่มีคีย์เวิร์ดที่ใช้งานอยู่",
+      "reviewBlocker": "ตรวจสอบสาเหตุที่บล็อกรอบการตรวจสอบนี้",
+      "targetProgress": "{completed, number} / {total, plural, other {# เป้าหมาย}}",
+      "dayProgress": "{completed, number} / {total, plural, other {# วันที่สรุปผลแล้ว}}",
+      "aiTrackingRun": "การวัดผล Prompt Tracker",
+      "sampleCount": "ตัวอย่าง: {count, number}",
+      "sampleProgress": "{completed, number} / {total, plural, other {# ตัวอย่าง}}",
+      "costUnknown": "ยังไม่ยืนยันค่าใช้จ่าย",
+      "knownCost": "ค่าใช้จ่ายที่ทราบ {cost} + ส่วนที่ยังไม่ยืนยัน",
+      "actualCost": "ค่าใช้จ่าย {cost}",
+      "planRequired": "ถูกบล็อก: ต้องมีแพ็กเกจ",
+      "verifyProvider": "ถูกบล็อก: ยืนยันผู้ให้บริการ",
+      "blockReason": "ถูกบล็อก: {reason}"
+    },
+    "actions": {
+      "actionsFor": "การดำเนินการสำหรับ {title}",
+      "deleteRun": "ลบรอบการตรวจสอบ",
+      "plannedUpdateFailed": "อัปเดตรอบที่วางแผนไว้ไม่สำเร็จ ลองอีกครั้ง",
+      "runNow": "เริ่มทันที",
+      "skipOnce": "ข้ามครั้งเดียว",
+      "viewDetails": "ดูรายละเอียด"
+    },
+    "timeline": {
+      "all": "ทั้งหมด",
+      "active": "กำลังดำเนินการ",
+      "upcoming": "รอเริ่มต้น",
+      "history": "ประวัติ",
+      "sections": "ไทม์ไลน์รอบการตรวจสอบ",
+      "activeHint": "เริ่มก่อนอยู่ด้านบน",
+      "upcomingHint": "เร็วที่สุดก่อน",
+      "historyHint": "เสร็จล่าสุดอยู่ด้านบน",
+      "noActiveKeywords": "ไม่มีคีย์เวิร์ดที่ใช้งานอยู่",
+      "when": "เวลา",
+      "finishedAt": "เสร็จเมื่อ",
+      "plannedFor": "กำหนดไว้สำหรับ",
+      "retryFrom": "ลองใหม่ตั้งแต่",
+      "readyFrom": "พร้อมตั้งแต่",
+      "parallelWorkers": "Worker ทำงานพร้อมกันได้",
+      "oldestFirst": "เก่าสุดก่อน",
+      "newestFirst": "ใหม่สุดก่อน",
+      "waiting": "รอเริ่มต้น",
+      "waitingHint": "รอบที่รออยู่ วันที่แสดงตามที่บันทึกไว้",
+      "due": "เลยเวลาเริ่มแล้ว",
+      "dueHint": "งานที่รออยู่ซึ่งเลยเวลาเริ่มหรือเวลาลองใหม่ที่บันทึกไว้แล้ว",
+      "later": "กำหนดไว้ภายหลัง",
+      "laterHint": "รอเวลาตามกำหนดในอนาคต",
+      "pastFailuresHint": "รอบที่ผ่านมาซึ่งจบลงด้วยปัญหา ไม่ใช่รอบที่รออยู่ในปัจจุบัน",
+      "attention": "ต้องตรวจสอบ",
+      "pastScheduled": "เลยเวลาที่กำหนด",
+      "pastScheduledDays": "ยังไม่เริ่ม · {count, plural, other {เลยเวลาที่กำหนด # วัน}}"
+    },
+    "aiStatuses": {
+      "planned": {
+        "label": "วางแผนไว้",
+        "description": "การวัดผล AI กำลังรอเริ่มต้น"
+      },
+      "running": {
+        "label": "กำลังทำงาน",
+        "description": "กำลังประมวลผลตัวอย่างการวัดผล AI"
+      },
+      "completed": {
+        "label": "เสร็จสมบูรณ์",
+        "description": "การวัดผล AI เสร็จสิ้น"
+      },
+      "partial": {
+        "label": "สำเร็จบางส่วน",
+        "description": "การวัดผล AI สำเร็จเพียงบางส่วน"
+      },
+      "blocked": {
+        "label": "ถูกบล็อก",
+        "description": "การวัดผล AI ดำเนินการต่อไม่ได้"
+      },
+      "failed": {
+        "label": "ล้มเหลว",
+        "description": "การวัดผล AI ล้มเหลว"
+      },
+      "cancelled": {
+        "label": "ยกเลิกแล้ว",
+        "description": "การวัดผล AI ถูกยกเลิก"
+      },
+      "skipped": {
+        "label": "ข้ามแล้ว",
+        "description": "การวัดผล AI ถูกข้าม ตรวจสอบสาเหตุ"
+      },
+      "cost_limit_exceeded": {
+        "label": "เกินขีดจำกัดค่าใช้จ่าย",
+        "description": "การวัดผล AI ถูกข้ามเพราะเกินขีดจำกัดค่าใช้จ่าย"
+      },
+      "status_unavailable": {
+        "label": "ไม่มีข้อมูลสถานะ",
+        "description": "ระบุสถานะของการวัดผล AI ไม่ได้"
+      }
+    },
+    "aiResults": {
+      "title": "ผลลัพธ์ Prompt Tracker",
+      "back": "กลับไปที่รอบการตรวจสอบ",
+      "next": "ตัวอย่างถัดไป",
+      "empty": "ไม่มีตัวอย่างที่เก็บไว้สำหรับรอบนี้",
+      "answer": "คำตอบที่เก็บไว้",
+      "citations": "หน้าที่ถูกอ้างอิง",
+      "observed": "ตรวจพบเมื่อ",
+      "model": "โมเดล",
+      "measurement": "การวัดผล",
+      "measurements": {
+        "answer_present": "มีคำตอบ",
+        "aio_not_present": "ไม่พบ AI Overview",
+        "partial": "ผลลัพธ์บางส่วน",
+        "unavailable": "ไม่พร้อมใช้งาน",
+        "failed": "ล้มเหลว",
+        "unknown": "ไม่ทราบ"
+      }
+    },
+    "summary": {
+      "title": "สรุปการตรวจสอบ",
+      "withdrawn": "สรุปนี้ถูกยกเลิกแล้ว",
+      "down": "อันดับตกลง",
+      "up": "อันดับขยับขึ้น",
+      "failed": "ล้มเหลว",
+      "under_review": "อยู่ระหว่างตรวจสอบ",
+      "quiet": "ไม่เปลี่ยนแปลง / ใหม่",
+      "unavailable": "การตรวจสอบที่ไม่พร้อมใช้งาน",
+      "openRuns": "เปิดในหน้ารอบการตรวจสอบ",
+      "thresholds": "Top {topN}; เปลี่ยนแปลง {positionMove}+ อันดับ",
+      "version": "สรุปเวอร์ชัน {version}",
+      "keyword": "คีย์เวิร์ด",
+      "market": "ตลาดเป้าหมาย",
+      "positions": "ก่อนหน้า → ปัจจุบัน",
+      "incident": "{count, plural, other {เหตุการณ์ที่เชื่อมโยง # รายการ}}",
+      "run": "รอบ {run}",
+      "classification": "การจัดประเภทขณะเรียกดูข้อมูล: {classification}",
+      "noResult": "ไม่มีผลลัพธ์"
+    }
+  }
+}

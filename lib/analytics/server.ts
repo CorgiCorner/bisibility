@@ -21,6 +21,9 @@ import { cookies, headers } from "next/headers";
 export interface ServerAnalyticsEventRegistry {
   analytics_data_synced: true;
   consent_updated: true;
+  free_check_granted: true;
+  free_check_offered: true;
+  free_check_refused: true;
   free_request_used: true;
   keywords_added: true;
   onboarding_completed: true;

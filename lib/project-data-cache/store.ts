@@ -9,7 +9,11 @@ import {
   instanceLookupTtl,
   withProjectCachePolicy,
 } from "@/lib/provider-lookups/project-cache-policy";
-import { listRedisDataCache, removeRedisDataCache, removeStoredRedisCopies } from "./redis-store";
+import {
+  listLookupDataCache,
+  removeLookupDataCache,
+  removeStoredLookupCopies,
+} from "./lookup-store";
 import type { DataCacheEntry, DataCachePage } from "./schema";
 
 type Cursor = { stage: number; position: string };
@@ -37,8 +41,8 @@ export async function listProjectDataCache(
   let available = true;
   for (let attempt = 0; attempt < 5; attempt += 1) {
     if (state.stage === 0) {
-      if (!/^\d+$/.test(state.position)) throw new Error("Invalid cache cursor.");
-      const page = await listRedisDataCache(projectId, state.position, ttl, providers);
+      if (!/^[a-zA-Z0-9_-]+$/.test(state.position)) throw new Error("Invalid cache cursor.");
+      const page = await listLookupDataCache(projectId, state.position, ttl, providers);
       available &&= page.available;
       const next =
         page.cursor === "0" || !page.available
@@ -213,7 +217,8 @@ async function storedPage(
 }
 export async function removeProjectDataCache(projectId: string, token: string) {
   const [kind, id] = token.split(":");
-  if (!/^[a-zA-Z0-9_-]+$/.test(id ?? "")) return removeRedisDataCache(projectId, token);
+  if (!/^[a-zA-Z0-9_-]+$/.test(id ?? "")) return "invalid" as const;
+  if (kind === "dbl") return removeLookupDataCache(projectId, token);
   if (kind === "dbb") {
     const row = await prisma.backlinkSnapshot.findFirst({
       where: { id, projectId },
@@ -227,7 +232,7 @@ export async function removeProjectDataCache(projectId: string, token: string) {
       },
     });
     if (!row) return "invalid" as const;
-    const outcome = await removeStoredRedisCopies(projectId, {
+    const outcome = await removeStoredLookupCopies(projectId, {
       module: "backlinks",
       target: row.target,
       scope: row.targetScope,
@@ -256,7 +261,7 @@ export async function removeProjectDataCache(projectId: string, token: string) {
       },
     });
     if (!row) return "invalid" as const;
-    const outcome = await removeStoredRedisCopies(projectId, {
+    const outcome = await removeStoredLookupCopies(projectId, {
       module: "domain_overview",
       target: row.target,
       provider: row.provider,
@@ -278,5 +283,5 @@ export async function removeProjectDataCache(projectId: string, token: string) {
     });
     return result.count === 1 ? ("removed" as const) : ("invalid" as const);
   }
-  return removeRedisDataCache(projectId, token);
+  return "invalid" as const;
 }

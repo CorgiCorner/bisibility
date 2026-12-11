@@ -64,14 +64,14 @@ export function getProjectRole(actor: Actor, projectId: string | null | undefine
   return membership?.role ?? null;
 }
 
-function resourceRole(actor: Actor, resource: Resource) {
+function resourceRole(actor: Actor, action: Action, resource: Resource) {
   const membershipRole = getProjectRole(actor, resource.projectId);
 
   if (resource.projectId) {
     return membershipRole;
   }
 
-  if (resource.ownerId && resource.ownerId === actor.id) {
+  if (action !== "create" && resource.ownerId && resource.ownerId === actor.id) {
     return "owner";
   }
 
@@ -110,7 +110,7 @@ export function authorize(
     throw new AuthorizationError("unauthenticated", "Authentication is required.");
   }
 
-  const role = resourceRole(actor, resource);
+  const role = resourceRole(actor, action, resource);
   const requiredRole = requiredRoleFor(action, resource.type, resource.requiredRole);
 
   if (

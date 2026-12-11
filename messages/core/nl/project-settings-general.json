@@ -1,0 +1,71 @@
+{
+  "projectSettingsGeneral": {
+    "domainChange": {
+      "afterConfirmation": "Na bevestiging",
+      "cancel": "Annuleren",
+      "competitorHistory": "Oude concurrentieresultaten blijven bij het oude domein; nieuwe controles vergelijken met het nieuwe.",
+      "confirmationFirst": "Laat de bevestiging leeg om het eerste domein in te stellen",
+      "confirmationFirstError": "Laat de bevestiging leeg om het eerste domein van dit project in te stellen.",
+      "confirmationMustMatch": "De bevestiging moet overeenkomen met {domain}.",
+      "confirmationWithDomain": "Typ {domain} om te bevestigen",
+      "confirm": "Domeinwijziging bevestigen",
+      "confirming": "Bezig met bevestigen",
+      "description": "Wijzigt welk domein dit project volgt bij nieuwe controles.",
+      "error": "Het domein kon niet worden gewijzigd.",
+      "futureChecks": "Eerdere controles blijven ongewijzigd. Nieuwe controles gebruiken het nieuwe domein en subdomeinen.",
+      "newDomain": "Nieuw domein",
+      "title": "Nieuw projectdomein bevestigen",
+      "recommendNewProjectTitle": "Het beste voor projecten zonder gegevens",
+      "recommendNewProjectBody": "Heeft dit project al geschiedenis? Maak dan een nieuw project aan zodat oude en nieuwe domeinen niet mixen.",
+      "createNewProject": "Nieuw project aanmaken",
+      "learnMoreDocs": "Hoe een domeinwijziging geschiedenis beïnvloedt"
+    },
+    "projectDetails": {
+      "changeDomain": "Domein wijzigen",
+      "copyProjectId": "Project-ID kopiëren",
+      "description": "Naam, domein en ID van dit project.",
+      "domain": "Domein",
+      "domainHelp": "Een check rekent een resultaat als van jou wanneer dit domein erin voorkomt. Wijzigen vereist een bevestiging.",
+      "name": "Projectnaam",
+      "nameRequired": "Voer een projectnaam in.",
+      "nameTooLong": "Projectnamen mogen maximaal 120 tekens bevatten.",
+      "projectId": "Project-ID",
+      "saveError": "Projectgegevens konden niet worden opgeslagen.",
+      "title": "Projectgegevens"
+    },
+    "validation": {
+      "confirmationTooLong": "De bevestiging mag maximaal 253 tekens bevatten.",
+      "domainTooLong": "Domeinen mogen maximaal 253 tekens bevatten.",
+      "invalidDomain": "Voer een domein in zoals example.com."
+    },
+    "domainVerification": {
+      "title": "Domeinverificatie",
+      "description": "Verifieer het eigendom om functies voor je domein te ontgrendelen.",
+      "verifiedDns": "Geverifieerd via DNS",
+      "verifiedSearch": "Geverifieerd via Search Console",
+      "unverified": "Niet geverifieerd",
+      "recordHost": "Host van het TXT-record",
+      "recordValue": "Waarde van het TXT-record",
+      "copy": "Waarde kopiëren",
+      "startDns": "DNS-TXT gebruiken",
+      "startSearch": "Search Console gebruiken",
+      "check": "Nu controleren",
+      "error": "Domeinverificatie kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "copied": "Gekopieerd.",
+      "cloudflareDetectedHint": "Cloudflare DNS detected. Choose DNS TXT for guided Cloudflare setup.",
+      "cloudflareTitle": "Cloudflare DNS detected",
+      "cloudflareDescription": "Voeg het bovenstaande TXT-record toe in Cloudflare DNS met proxystatus Alleen DNS (TTL Auto) en klik op Nu controleren.",
+      "cloudflareMeta": "Type: TXT · Name: {name} · TTL: Auto",
+      "cloudflareOpen": "Open Cloudflare DNS",
+      "copyName": "Copy {name}",
+      "domainConnectButton": "Connect with {provider}",
+      "domainConnectHint": "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.",
+      "domainConnectConnecting": "Connecting to {provider}...",
+      "domainConnectReturnedChecking": "Returned from DNS provider — checking verification record...",
+      "searchConsoleHint": "Koppel een geverifieerde Google Search Console-property voor dit domein en klik daarna op Nu controleren.",
+      "searchConsoleConnect": "Google Search Console koppelen",
+      "notFound": "Verificatiebewijs nog niet gevonden. Voeg het record toe of koppel Search Console en probeer opnieuw.",
+      "recordFullHost": "Volledige host"
+    }
+  }
+}

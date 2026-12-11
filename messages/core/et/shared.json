@@ -1,0 +1,2323 @@
+{
+  "shared": {
+    "actionPayment": {
+      "title": "Vaata kulu üle",
+      "description": "Kontrolli hinda enne alustamist.",
+      "confirm": "Alusta",
+      "cancel": "Tühista",
+      "payer": "Makseviis",
+      "byok": "Sinu teenusepakkuja konto",
+      "platform": "Krediidid",
+      "wallet": "Saadaval: {amount}",
+      "freeUntil": "Vahemälust tasuta kuni {date}",
+      "cacheWindow": "Tulemuse uuesti avamine on tasuta ({duration})",
+      "changeCache": "Muuda",
+      "refreshEstimate": "Värskenda hinnangut",
+      "addCredits": "Lisa krediiti",
+      "loading": "Hinna kontrollimine…",
+      "unavailable": "Makseandmed pole saadaval",
+      "expired": "See hind aegus. Värskenda, et näha kehtivat kulu.",
+      "blocked": "See valik pole saadaval. Vali teine või kontrolli oma kontot.",
+      "pending": "Tasu ootel",
+      "unknown": "Tasu pole kinnitatud",
+      "byokRoute": "Sinu {provider} võtmega",
+      "maximum": "Maksimum: {amount}",
+      "total": "Kokku",
+      "originalCharge": "Algne päring:",
+      "reviewPrice": "Vaata hind üle",
+      "insufficientCredits": "Krediiti pole piisavalt.",
+      "refreshPrice": "Värskenda hinda",
+      "forecast": "Prognoos",
+      "forecastRisk": "Teenusepakkuja tegelik kulu võib seda prognoosi ületada.",
+      "estimateSettlement": "Summa on hinnanguline. Lõplik tasu arvestatakse pärast teenusepakkuja vastust, see võib olla suurem või väiksem ning ilmub viivitusega.",
+      "requestUnconfirmed": "Kontrolli enne uuesti alustamist eelmist päringut."
+    },
+    "analyticsConsent": {
+      "actions": {
+        "acceptAll": "Nõustu kõigiga",
+        "rejectAll": "Keeldu kõigist",
+        "save": "Salvesta",
+        "settings": "Seaded"
+      },
+      "banner": {
+        "ariaLabel": "Analüütika nõusolek",
+        "body": "Loendame külastusi ja tootetoiminguid (nt registreerumisi ja seadistussamme) ilma küpsisteta, püsiva profiilita ja sinu kontoga sidumata. Valikulised analüütikaküpsised ja peidetud andmetega taasesitused aitavad meil teenust bisibility täiustada.",
+        "saveError": "Sinu valikut ei õnnestunud salvestada. Välja lülitatud valikud jäävad välja lülitatuks. Proovi uuesti.",
+        "update": "Peidetud andmetega taasesitused võivad hõlmata rakenduse vaateid. Vaata oma valik üle. Analüütika jääb muutmata."
+      },
+      "modal": {
+        "alwaysOn": "Alati sees",
+        "essential": {
+          "body": "Vajalik sisselogimiseks, turvalisuseks ja sinu salvestatud seadete säilitamiseks.",
+          "title": "Hädavajalikud"
+        },
+        "footer": "Kinnitatud valikud salvestatakse 6 kuuks; mõlemast keeldumine salvestatakse 7 päevaks. Saad oma valikut igal ajal muuta jaluses oleva lingi „Privaatsusvalikud“ kaudu.",
+        "intro": "Vali analüütika ja peidetud andmetega taasesitused eraldi. Hädavajalikud küpsised jäävad sisselülitatuks.",
+        "privacyPolicy": "Privaatsuspoliitika",
+        "replay": {
+          "body": "Valikulised salvestused aitavad meil veebilehte ja seadistust paremaks muuta. Rakenduses võivad salvestused hõlmata esimest kontrolli ja Rank Trackeri vaadet. Sisestused ja projekti andmed peidetakse. Sisselogimise, konto ja arvelduse vaated, sisselogimisandmed ning Google’i andmed on välistatud.",
+          "title": "Peidetud andmetega taasesitused"
+        },
+        "saveError": "Sinu muudatusi ei õnnestunud salvestada. Välja lülitatud valikud jäävad välja lülitatuks. Proovi uuesti.",
+        "usage": {
+          "body": "Lehed ja seadistussammud, mida kasutad, seotuna külastuste vahel analüütikaküpsisega.",
+          "title": "Kasutusanalüütika"
+        },
+        "visitCounts": "Kui keeldud valikulisest analüütikast, loendame siiski külastusi ja tootetoiminguid (nt registreerumisi ja seadistussamme) ilma küpsisteta, püsiva profiilita ja sinu kontoga sidumata."
+      },
+      "title": "Privaatsusvalikud"
+    },
+    "appError": {
+      "cloudMessage": "Rakendus jätkas tööd, nii et sinu andmed on kaitstud. Proovi vaadet uuesti – kui viga kordub, jaga veaviidet <support>klienditoega</support>.",
+      "copied": "Kopeeritud",
+      "copyUrl": "Kopeeri URL",
+      "diagnostics": {
+        "copied": "Kopeeritud",
+        "copyDetails": "Kopeeri üksikasjad",
+        "hideTrace": "Peida jälg",
+        "noReference": "viide puudub",
+        "publicReview": "Need üksikasjad võivad sisaldada sinu projekti teed. Vaata need enne avalikku postitamist üle.",
+        "showTrace": "Näita jälge",
+        "stackTrace": "Pinujälg"
+      },
+      "goToOverview": "Mine ülevaatesse",
+      "retrying": "Uuesti proovimine",
+      "selfHostMessage": "Rakendus jätkas tööd, nii et sinu andmed on kaitstud. Proovi vaadet uuesti – kui viga kordub, kopeeri üksikasjad ja <issue>ava veateade</issue>.",
+      "title": "Selle vaate kuvamine katkes",
+      "tryAgain": "Proovi uuesti",
+      "urlCopied": "URL kopeeritud",
+      "viewError": "Vaate viga"
+    },
+    "appNotFound": {
+      "backToProjects": "Tagasi projektide juurde",
+      "description": "Seda projekti pole olemas või sinu konto pole selle liige.",
+      "descriptionSignedIn": "Oled sisse logitud kontoga {email}. Seda projekti pole olemas või see konto pole selle liige. Kui lingi saatis meeskonnaliige, võib ta kasutada teist kontot kui sina.",
+      "footnote": "404 – Ei leitud",
+      "pageTitle": "See leht pole saadaval",
+      "signInDifferentAccount": "Logi sisse teise kontoga",
+      "title": "Leht pole saadaval"
+    },
+    "businessLocations": {
+      "locations": "Ettevõtte asukohad",
+      "locationsHelp": "Esindustel on eraldi identiteedid ka siis, kui neil on ühine veebileht. Esinduse valimine siin ei määra seda sihtesinduseks.",
+      "locationVisibility": "Kuva asukohad",
+      "noLocations": "Selles olekus asukohti pole.",
+      "readOnly": "Saad neid asukohti vaadata. Muutmine pole saadaval.",
+      "createLocation": "Lisa ettevõtte asukoht",
+      "editIdentity": "Muuda identiteeti",
+      "archive": "Arhiveeri",
+      "restore": "Taasta",
+      "identityRevision": "Identiteedi redaktsioon {revision}",
+      "identityVersionHelp": "Salvestamine loob uue identiteedi redaktsiooni. Ajaloolised vaatlused jäävad muutmata.",
+      "identityHelp": "Säilita CID ja Place ID tekstina. Veebileht on nõrk signaal, mitte esinduse identifikaator. Mapsi URL-e ei laadita.",
+      "save": "Salvesta identiteet",
+      "cancel": "Tühista",
+      "saving": "Salvestamine…",
+      "saved": "Salvestatud.",
+      "conflict": "Salvestamisel tekkis konflikt. Vaata enne jätkamist üle praegused andmed; sinu mustand on alles.",
+      "saveError": "Salvestamine ebaõnnestus. Sinu mustand on alles; proovi uuesti.",
+      "selectionChanged": "Valitud ressurss muutus. Sulge see redaktor ja ava praegune valik.",
+      "currentUnavailable": "Praegused andmed pole saadaval. Enne konflikti ülevaatamist taotle volitatud värskendust.",
+      "reviewCurrent": "Vaata praegused andmed üle",
+      "reviewChangedFields": "Võrdle praeguseid väärtusi oma mustandiga. Muudatuste säilitamine värskendab ka muutmata väljad.",
+      "current": "Praegune",
+      "yourDraft": "Sinu mustand",
+      "notProvided": "Esitamata",
+      "keepChangedFields": "Säilita minu muudetud väljad",
+      "useCurrent": "Kasuta praeguseid väärtusi",
+      "editConflictingIdentity": "Vaata üle ja muuda konfliktiga identiteeti",
+      "unavailableBranch": "Kättesaamatu esindus",
+      "archiveHelp": "Arhiveerimine säilitab identiteedi ja vastete ajaloo. Arhiveeritud sihtesindused muutuvad kättesaamatuks; taastamine kontrollib uuesti aktiivsete identifikaatorite kasutust.",
+      "archiveConfirmation": "Vaatasin üle mõju määratud sihtesindustele.",
+      "currentState": "Praegune olek: {state}; versioon {version}.",
+      "reviewState": "Kasuta ülevaadatud oleku versiooni",
+      "confirmAction": "Kinnita oleku muutus",
+      "assignSubject": "Määra kohalik sihtesindus",
+      "assignmentHelp": "Vali selle märksõna või turu jaoks selgesõnaliselt aktiivne sihtesindus ja selle praegune identiteedi redaktsioon. Ühtegi esindust ei valita automaatselt.",
+      "staleAssignment": "See sihtesinduse identiteet on arhiveeritud või pole enam kehtiv. Vali sobiv esinduse redaktsioon või tühjenda määramine.",
+      "subject": "Sihtesindus",
+      "noSubject": "Sihtesindust pole määratud",
+      "saveSubject": "Salvesta sihtesinduse määramine",
+      "currentAssignment": "Praegune sihtesindus: {name}; määramise redaktsioon {revision}.",
+      "reviewAssignmentKeepChoice": "Kasuta ülevaadatud määramise redaktsiooni ja säilita minu valik",
+      "reviewCandidate": "Vaata kandidaat üle",
+      "candidateBranch": "Esindus: {name}",
+      "candidateItem": "Vaadeldud ettevõte",
+      "candidateDomain": "Vaadeldud veebileht",
+      "surface": "Google’i tulemuste vaade",
+      "matchStatus": "Vaste olek",
+      "matchReason": "Vaste põhjus",
+      "observedAt": "Vaatlusaeg",
+      "promotion": "Reklaami tunnus",
+      "sourceSlot": "Algne koht",
+      "sourcePage": "Algne leht",
+      "sourceOrdinal": "Algne järjekorranumber",
+      "confirmationBlocked": "Seda kirjet ei saa nõrga kandidaadina käsitsi kinnitada. Välistavad konfliktid ja puuduvad ülevaatusandmed jäävad lahendamata.",
+      "reviewOnlyThisItem": "Kinnitus kehtib ainult sellele talletatud kirjele. See ei kinnita kunagi tulevasi tulemusi ega muuda teadmata või reklaamitud kirjeid orgaanilisteks tulemusteks.",
+      "reviewAction": "Ülevaatustoiming",
+      "confirmCandidate": "Kinnita see kandidaat",
+      "rejectCandidate": "Lükka see kirje tagasi",
+      "candidateConfirmation": "Vaatasin üle selle esinduse ja selle konkreetse vaadeldud kirje.",
+      "saveReview": "Salvesta kirje ülevaatus",
+      "candidateConflictHelp": "Otsus või identiteet muutus. Värskenda või sobita talletatud tõendid uuesti, seejärel vaata uus otsus üle.",
+      "reviewLatestDecision": "Vaata uusim otsus üle",
+      "rematch": "Sobita talletatud tulemused uuesti",
+      "rematchHelp": "Hinda uuesti ainult valitud talletatud vaatlust ja täpseid praeguseid kehtivaid otsuseid. See ei saada teenusepakkujale päringut ega muuda varasemaid otsuseid.",
+      "missingRetainedEvidence": "Nõutud talletatud tõendid pole saadaval. Uuesti sobitamine on blokeeritud.",
+      "rematchConfirmation": "Vaatasin üle valitud talletatud vaatluse ja kehtivad otsused.",
+      "confirmRematch": "Sobita talletatud vaatlus uuesti",
+      "fields": {
+        "name": "Esinduse nimi",
+        "address": "Aadress",
+        "domain": "Veebilehe domeen",
+        "cid": "Google CID (tekst)",
+        "placeId": "Google Place ID (tekst)",
+        "mapsUrl": "Google Mapsi URL",
+        "latitude": "Laiuskraad",
+        "longitude": "Pikkuskraad",
+        "reason": "Põhjus",
+        "role": "Ettevõtte roll"
+      },
+      "roles": {
+        "subject": "Sihtesindus",
+        "competitor": "Konkurent"
+      },
+      "states": {
+        "active": "Aktiivne",
+        "archived": "Arhiveeritud"
+      },
+      "surfaces": {
+        "web_serp": "Google’i veebitulemused",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "matchStates": {
+        "confirmed": "Kinnitatud",
+        "candidate": "Kandidaat",
+        "rejected": "Tagasi lükatud",
+        "unresolved": "Lahendamata"
+      },
+      "promotions": {
+        "organic": "Orgaaniline",
+        "promoted": "Reklaamitud",
+        "unknown": "Teadmata"
+      },
+      "validation": {
+        "name": "Sisesta kehtiv esinduse nimi.",
+        "address": "Aadress võib olla kuni 500 tähemärki pikk.",
+        "domain": "Sisesta kehtiv veebilehe domeen.",
+        "cid": "Sisesta CID numbritena tekstivormingus, mitte arvväärtusena.",
+        "placeId": "Sisesta kehtiv tühikuteta Place ID.",
+        "mapsUrl": "Kasuta toetatud HTTPS Google Mapsi URL-i ilma sisselogimisandmeteta.",
+        "coordinates": "Sisesta mõlemad koordinaadid arvväärtustena: laiuskraad −90 kuni 90, pikkuskraad −180 kuni 180.",
+        "reason": "Sisesta põhjus pikkusega 1–500 tähemärki.",
+        "confirmed": "Vaata see toiming üle ja kinnita see.",
+        "noChange": "Muuda enne redaktsiooni salvestamist mõnda identiteedivälja."
+      },
+      "reasons": {
+        "exact_identifier": "Identne püsiv identifikaator",
+        "stable_identifier_conflict": "Konfliktiga püsiv identifikaator",
+        "contradictory_identifiers": "Vastuolulised identifikaatorid",
+        "ambiguous_exact_items": "Mitu täpset kirjet",
+        "ambiguous_registry_identity": "Mitu sobivat esindust",
+        "invalid_identifier": "Vigases vormingus identifikaator",
+        "unsafe_numeric_identifier": "Ebaturvaline numbriline identifikaator",
+        "invalid_ordinals": "Vigased algsed positsioonid",
+        "duplicate_observation_identity": "Korduv vaatluse identiteet",
+        "weak_name": "Sarnane nimi",
+        "weak_domain": "Ühine veebileht",
+        "weak_name_and_domain": "Sarnane nimi ja ühine veebileht",
+        "insufficient_evidence": "Ebapiisavad tõendid",
+        "manually_confirmed_item": "See kirje kinnitati käsitsi",
+        "manually_rejected_item": "See kirje lükati käsitsi tagasi"
+      },
+      "chooseAssignmentScope": "Vali märksõna või turg",
+      "assignmentScopeKind": "Määramise ulatus",
+      "keywordScope": "Märksõna",
+      "marketScope": "Turg",
+      "searchScope": "Otsi",
+      "noScopes": "Sobivaid aktiivseid märksõnu ega turge ei leitud.",
+      "nextScopes": "Järgmised tulemused",
+      "scopeSelectionHelp": "Otsi ja vali ulatus selgesõnaliselt. Asukoha valimine ülal ei määra seda.",
+      "readError": "Praeguste andmete lugemine ebaõnnestus. Sinu valik on säilitatud.",
+      "loading": "Laadimine…",
+      "devices": {
+        "desktop": "Lauaarvuti",
+        "mobile": "Mobiil"
+      },
+      "retainedMatches": "Talletatud vasted",
+      "chooseRetainedObservation": "Vali selle esinduse ülevaatamiseks olemasolev vaatlus. Lugemine ja uuesti sobitamine kasutavad talletatud andmeid.",
+      "readObservations": "Loe salvestatud vaatlusi",
+      "recordedAt": "Salvestatud",
+      "noRetainedObservations": "Salvestatud kohalikke vaatlusi pole saadaval.",
+      "retainedBatch": "Ülevaatusel on {included} / {total} selle partii normaliseeritud kirjet.",
+      "noMatchDecisions": "Selle partii kohta vasteotsuseid pole. Hindamiseks sobita talletatud tõendid uuesti.",
+      "identityHistory": "Identiteedi ajalugu",
+      "identityHistoryHelp": "Varasemad identiteedid jäävad salvestatuks. Redaktsiooni lugemine ei tõlgenda selle vaatlusi ümber.",
+      "readIdentityHistory": "Loe identiteedi ajalugu",
+      "identityEffectiveFrom": "Kehtiv alates",
+      "identifierClaimed": "Teine aktiivne esindus kasutab juba seda CID-d või PlaceID-d. Paranda identifikaatorid või lahenda see konflikt enne uuesti proovimist.",
+      "mapsIdentifierConflict": "Mapsi URL ei ühti selle identiteedi CID või PlaceID-ga. Vaata enne salvestamist mõlemad üle.",
+      "invalidMapsIdentifier": "Mapsi URL sisaldab vigaseid või vastuolulisi identifikaatoreid. Kasuta toetatud selgesõnalist Mapsi URL-i.",
+      "idempotencyConflict": "Seda käsuvõtit kasutati teise päringu jaoks. Sulge see ülevaatus ja alusta uut toimingut.",
+      "decisionSource": "Otsuse allikas",
+      "decisionRecordedAt": "Otsus salvestatud",
+      "matcherVersion": "Sobitaja versioon",
+      "sourceGroup": "Algne Mapsi rühm",
+      "sourceScale": "Algne positsiooniskaala",
+      "reviewSnapshotAt": "Ülevaatuse hetktõmmis",
+      "previousCandidates": "Eelmine kandidaatide partii",
+      "nextCandidates": "Järgmine kandidaatide partii",
+      "decisionSources": {
+        "automatic": "Algne automaatne vaste",
+        "manual": "Käsitsi tehtud ülevaatus",
+        "rematch": "Tuletatud uuesti sobitamine"
+      },
+      "locationsSummary": "Halda esinduste identiteete ja arhiveeritud asukohti.",
+      "scopeSelectionSummary": "Vali, kuhu sihtesindus määrata.",
+      "identitySummary": "Hoia selle esinduse andmed ajakohasena.",
+      "assignmentSummary": "Vali selle märksõna või turu jaoks esindus.",
+      "helpLabel": "Teave: {section}"
+    },
+    "checkErrors": {
+      "providerBilling": "Teenusepakkuja ei saanud selle päringu eest tasu võtta. See võib juhtuda, kui kontol pole raha või otsinguid alles.",
+      "capacityUnavailable": "Kontrolli alustamiseks polnud teenusepakkuja juures vaba mahtu.",
+      "credentialsRejected": "Teenusepakkuja lükkas selle päringu juurdepääsuandmed tagasi.",
+      "accountRestricted": "Teenusepakkuja piiras selle konto ligipääsu.",
+      "requestLimit": "Teenusepakkuja sai rohkem päringuid, kui tema kiirusepiirang lubab.",
+      "temporaryFailure": "Bisibility liigitas tõrke ajutiseks. Teenusepakkuja salvestatud teade võib anda täpsema põhjuse.",
+      "usageUnconfirmed": "Teenusepakkuja päringu tulemust või kulu ei õnnestunud kontrollida.",
+      "resultUnconfirmed": "Tulemust ei õnnestunud kinnitada. Bisibility vältis automaatset kordust, et ei tekiks topeltkasutust.",
+      "unresolvedRedirects": "Teenusepakkuja tagastas lingid, mille lõplikke sihtkohti ei õnnestunud tuvastada.",
+      "unusableResult": "Bisibility ei saanud vastust positsiooni määramiseks kasutada.",
+      "incompleteDepth": "Tulemused hõlmasid soovitud otsingusügavusest vähem.",
+      "unclassifiedResult": "Bisibility ei suutnud teenusepakkuja tagastatud tulemust liigitada.",
+      "checkDeferred": "Bisibility lükkas kontrolli edasi, sest mõni tingimus takistas selle alustamist või lõpetamist.",
+      "searchEngineError": "DataForSEO saatis päringu otsingumootorile. Otsingumootor tagastas vea, seega positsioonitulemusi polnud saadaval.",
+      "noSearchResults": "Otsingumootor ei tagastanud nende otsinguparameetritega ühtegi tulemust.",
+      "taskFailed": "Teenusepakkuja ei suutnud seda ülesannet lõpule viia.",
+      "verifyAccount": "Teenusepakkuja nõuab enne API-päringute lubamist konto kinnitamist.",
+      "taskDeleted": "Ülesanne kustutati ja selle tulemus pole saadaval.",
+      "partialResults": "Teenusepakkuja hankis ainult osa soovitud lehtedest.",
+      "costLimit": "Konto jõudis seadistatud kulupiirini.",
+      "concurrencyLimit": "Konto jõudis samaaegsete päringute piirini.",
+      "insufficientFunds": "Teenusepakkuja kontol polnud selle päringu töötlemiseks piisavalt raha.",
+      "resourceMissing": "Teenusepakkuja ei leidnud soovitud ressurssi.",
+      "resultsExpired": "Salvestatud otsingutulemused aegusid ja neid ei saa enam kätte.",
+      "invalidRequest": "Teenusepakkuja ei suutnud päringut töödelda. Mõni parameeter võib puududa või olla vigane.",
+      "providerServerError": "Teenusepakkuja serveris tekkis päringu töötlemisel viga.",
+      "upstreamUnavailable": "Teenusepakkuja kasutatud andmeallikas polnud saadaval või tagastas vea.",
+      "providerTimeout": "Teenusepakkuja ei jõudnud päringut oma ajapiiri jooksul töödelda.",
+      "permissionDenied": "Teenusepakkuja kontol pole õigust seda päringut käivitada.",
+      "serpApiRequestLimit": "Konto jõudis tunnise päringulimiidini või sellel pole otsinguid alles.",
+      "matchedFromMessage": "Tuvastatud salvestatud teate põhjal"
+    },
+    "controls": {
+      "alert": {
+        "dismiss": "Sulge märguanne"
+      },
+      "confirmation": {
+        "cancel": "Tühista",
+        "failure": "Toimingut ei õnnestunud lõpule viia. Proovi uuesti.",
+        "typeToConfirm": "Kinnitamiseks sisesta <strong>{word}</strong>",
+        "working": "Töötlemine...",
+        "clearTargetUrlsBody": "Eemalda valitud märksõnadelt seadistatud siht-URL. Positsioonide ajalugu ei muutu.",
+        "clearTargetUrlsDangerLabel": "Tühjenda siht-URL-id",
+        "clearTargetUrlsTitle": "Tühjenda siht-URL-id",
+        "clearTargetUrlsToastMessage": "Siht-URL-id tühjendatud",
+        "deactivateAccountBody": "Deaktiveerimine blokeerib sisselogimise ja tühistab kõik seansid. See peatab sellele kontole kuuluvad ajastatud kontrollid. Kõik sellega seotud isiklikud juurdepääsutokenid tühistatakse jäädavalt. Instantsi administraatorid on kaitstud.",
+        "deactivateAccountDangerLabel": "Deaktiveeri konto",
+        "deactivateAccountTitle": "Deaktiveeri konto",
+        "deactivateAccountToastMessage": "Kontotoiming taotletud",
+        "deleteAccountBody": "See kustutab jäädavalt sinu konto, sinu projektid ja kõik nendes jälgitavad andmed. Seda ei saa tagasi võtta.",
+        "deleteAccountDangerLabel": "Kustuta konto",
+        "deleteAccountTitle": "Kustuta konto",
+        "deleteAccountToastMessage": "Konto kustutatud",
+        "deleteBulkBody": "Eemalda valitud märksõnad ja nende ajalugu. Seda ei saa tagasi võtta.",
+        "deleteBulkDangerLabel": "Kustuta märksõnad",
+        "deleteBulkTitle": "Kustuta valitud märksõnad",
+        "deleteBulkToastMessage": "Valitud märksõnad kustutatud",
+        "deleteKeywordBody": "Lõpeta selle märksõna jälgimine ja eemalda selle positsioonide ajalugu. Seda ei saa tagasi võtta.",
+        "deleteKeywordDangerLabel": "Kustuta märksõna",
+        "deleteKeywordTitle": "Kustuta märksõna",
+        "deleteKeywordToastMessage": "Märksõna kustutatud",
+        "deleteProjectBody": "See kustutab jäädavalt selle projekti ning kõik jälgitavad märksõnad, ajaloo ja API-võtmed. Seda ei saa tagasi võtta.",
+        "deleteProjectDangerLabel": "Kustuta projekt",
+        "deleteProjectTitle": "Kustuta projekt",
+        "deleteProjectToastMessage": "Projekt kustutatud",
+        "deleteRunBody": "Kas kustutada see käivitus ajaloost? Märksõnade positsioonid ja teenusepakkuja salvestatud kulu säilitatakse. Seda ei saa tagasi võtta.",
+        "deleteRunDangerLabel": "Kustuta käivitus",
+        "deleteRunTitle": "Kustuta käivitus",
+        "deleteRunToastMessage": "Käivitus kustutatud",
+        "deleteAlertRuleBody": "Selle reegli kustutamine kustutab ka selle märguannete ajaloo. Seda ei saa tagasi võtta.",
+        "deleteAlertRuleDangerLabel": "Kustuta reegel",
+        "deleteAlertRuleTitle": "Kustuta märguandereegel",
+        "deleteAlertRuleToastMessage": "Märguandereegel kustutatud",
+        "deleteWebhookEndpointBody": "Peata edasised edastused sellesse lõpp-punkti ja eemalda selle seos edastusajalooga. Seda ei saa tagasi võtta.",
+        "deleteWebhookEndpointDangerLabel": "Kustuta lõpp-punkt",
+        "deleteWebhookEndpointTitle": "Kustuta webhook’i lõpp-punkt",
+        "deleteWebhookEndpointToastMessage": "Webhook’i lõpp-punkt kustutatud",
+        "reactivateAccountBody": "Luba uuesti sisselogimine. Varem tühistatud isiklikud juurdepääsutokenid jäävad tühistatuks ja tuleb uuesti luua. Ajastatud kontrollid taastuvad ajakava ühtlustaja kaudu.",
+        "reactivateAccountDangerLabel": "Taasaktiveeri konto",
+        "reactivateAccountTitle": "Taasaktiveeri konto",
+        "reactivateAccountToastMessage": "Kontotoiming taotletud",
+        "removeIntegrationBody": "See eemaldab selle teenusepakkuja ühenduse ja salvestatud sisselogimisandmed. Kontrollid saavad jätkuda ainult mõne teise lubatud allika kaudu.",
+        "removeIntegrationDangerLabel": "Ühenda teenusepakkuja lahti",
+        "removeIntegrationTitle": "Ühenda teenusepakkuja lahti",
+        "removeIntegrationToastMessage": "Teenusepakkuja lahti ühendatud",
+        "removeSampleDataBody": "See kustutab näidisprojekti ja selle loodud demoandmed. Sinu teisi projekte see ei mõjuta.",
+        "removeSampleDataDangerLabel": "Eemalda näidisandmed",
+        "removeSampleDataTitle": "Eemalda näidisandmed",
+        "removeSampleDataToastMessage": "Näidisandmed eemaldatud",
+        "removeSearchConsoleConnectionBody": "See eemaldab sellest projektist salvestatud ühenduse ja autoriseerimistokenid. Juba imporditud Search Console’i mõõdikud jäävad alles.",
+        "removeSearchConsoleConnectionDangerLabel": "Ühenda Search Console lahti",
+        "removeSearchConsoleConnectionTitle": "Ühenda Search Console lahti",
+        "removeSearchConsoleConnectionToastMessage": "Search Console lahti ühendatud",
+        "removeTeamMemberBody": "Eemalda see liige projektist. Tema kontot ja ligipääsu teistele projektidele see ei mõjuta.",
+        "removeTeamMemberDangerLabel": "Eemalda liige",
+        "removeTeamMemberTitle": "Eemalda projektiliige",
+        "removeTeamMemberToastMessage": "Projektiliige eemaldatud",
+        "resetAccountLimitsBody": "Tühjenda selle konto päringupiirangute loendurid.",
+        "resetAccountLimitsDangerLabel": "Lähtesta päringupiirangud",
+        "resetAccountLimitsTitle": "Lähtesta päringupiirangud",
+        "resetAccountLimitsToastMessage": "Päringupiirangute lähtestamine taotletud",
+        "revokeKeyBody": "Kõik seda võtit kasutavad rakendused ja skriptid lakkavad kohe töötamast. Juurdepääsu taastamiseks loo uus võti.",
+        "revokeKeyDangerLabel": "Tühista võti",
+        "revokeKeyTitle": "Tühista API-võti",
+        "revokeKeyToastMessage": "API-võti tühistatud",
+        "revokeMigrationTokenBody": "See muudab praeguse tokeni kehtetuks. Ükski seda kasutav andmete ülekandmine enam ei tööta.",
+        "revokeMigrationTokenDangerLabel": "Tühista token",
+        "revokeMigrationTokenTitle": "Tühista migreerimistoken",
+        "revokeMigrationTokenToastMessage": "Migreerimistoken tühistatud",
+        "rollMigrationTokenBody": "See muudab praeguse tokeni kehtetuks. Ükski seda kasutav andmete ülekandmine enam ei tööta.",
+        "rollMigrationTokenDangerLabel": "Vaheta token",
+        "rollMigrationTokenTitle": "Vaheta token",
+        "rollMigrationTokenToastMessage": "Token vahetatud",
+        "transferProjectOwnershipBody": "Määra see liige projekti omanikuks. Sinu roll projektis muutub administraatoriks ja omandiõigust saab uuesti üle anda ainult uus omanik.",
+        "transferProjectOwnershipDangerLabel": "Anna omandiõigus üle",
+        "transferProjectOwnershipTitle": "Anna projekti omandiõigus üle",
+        "transferProjectOwnershipToastMessage": "Projekti omandiõigus üle antud",
+        "deleteTimelineNoteBody": "Kas kustutada see märge? Seda ei saa tagasi võtta.",
+        "deleteTimelineNoteDangerLabel": "Kustuta märge",
+        "deleteTimelineNoteTitle": "Kas kustutada see märge?",
+        "deleteTimelineNoteToastMessage": "Märge kustutatud.",
+        "removeProviderKeyTitle": "Kas eemaldada salvestatud võti?",
+        "removeProviderKeyBody": "See eemaldab salvestatud võtme ja ühendab selle teenusepakkuja lahti. Kasutamise jätkamiseks vali teine allikas.",
+        "removeProviderKeyDangerLabel": "Eemalda võti",
+        "removeProviderKeyToastMessage": "Võti eemaldatud"
+      },
+      "copy": {
+        "action": "Kopeeri",
+        "copied": "Kopeeritud!",
+        "failed": "Kopeerimine ebaõnnestus",
+        "id": "Kopeeri ID"
+      },
+      "calendar": {
+        "april": "Aprill",
+        "august": "August",
+        "chooseDate": "Vali kuupäev",
+        "december": "Detsember",
+        "february": "Veebruar",
+        "friday": "R",
+        "january": "Jaanuar",
+        "july": "Juuli",
+        "june": "Juuni",
+        "march": "Märts",
+        "may": "Mai",
+        "monthYear": "{month} {year}",
+        "monday": "E",
+        "nextMonth": "Järgmine kuu",
+        "november": "November",
+        "october": "Oktoober",
+        "previousMonth": "Eelmine kuu",
+        "saturday": "L",
+        "september": "September",
+        "sunday": "P",
+        "thursday": "N",
+        "tuesday": "T",
+        "wednesday": "K"
+      },
+      "zonedTime": {
+        "plain": "{time}",
+        "timeZone": "{time} ({timeZone})",
+        "yourTime": "{time} (sinu aeg)"
+      },
+      "checkStatus": {
+        "completed": "Lõpetatud",
+        "failed": "Ebaõnnestunud",
+        "pending": "Ootel",
+        "running": "Käimas"
+      },
+      "countrySelect": {
+        "catalog": "Kõik riigid",
+        "noResults": "Ükski riik ei vasta sellele otsingule.",
+        "searchPlaceholder": "Otsi riike",
+        "tracked": "Jälgitavad riigid"
+      },
+      "dataTable": {
+        "clearSort": "Eemalda veeru {column} sortimine",
+        "column": "Veerg",
+        "columns": "Veerud",
+        "compact": "Kompaktne",
+        "comfortable": "Avar",
+        "density": "Tabeli tihedus",
+        "hideColumn": "Peida veerg {column}",
+        "nextPage": "Järgmine leht",
+        "number": "{value, number}",
+        "pageRange": "{start, number}–{end, number} / {total, number}",
+        "previousPage": "Eelmine leht",
+        "reorderColumn": "Muuda veeru {column} järjekorda",
+        "reorderListInstructions": "Lohista järjekorra muutmiseks. Klaviatuuril kasuta Alt + üles või alla.",
+        "reorderInstructions": "Lohista järjekorra muutmiseks. Klaviatuuril kasuta Alt + vasak või parem.",
+        "columnMoved": "Veerg {column} viidi kohale {position, number}.",
+        "resizeColumn": "Muuda veeru {column} laiust",
+        "resizeInstructions": "Suuruse muutmiseks lohista. Lähtestamiseks tee topeltklikk.",
+        "resetLayout": "Lähtesta paigutus",
+        "rows": "Read",
+        "rowsPerPage": "Ridu lehel",
+        "selectRow": "Vali {row}",
+        "selectVisibleRows": "Vali nähtavad read",
+        "collapseRow": "Ahenda {row}",
+        "expandRow": "Laienda {row}",
+        "showColumn": "Kuva veerg {column}",
+        "sortAscending": "Sordi veerg {column} kasvavalt",
+        "sortDescending": "Sordi veerg {column} kahanevalt",
+        "standard": "Tavaline",
+        "toggleColumns": "Kuva või peida veerud"
+      },
+      "drawer": {
+        "close": "Sulge paneel"
+      },
+      "emailCapture": {
+        "emailAddress": "E-posti aadress",
+        "joining": "Liitumine...",
+        "submitFailed": "Praegu ei saa liituda.",
+        "validation": {
+          "emailInvalid": "Sisesta kehtiv e-posti aadress.",
+          "emailTooLong": "Sisesta e-posti aadress, mis on lühem kui {maximum, plural, one {# tähemärk} other {# tähemärki}}.",
+          "workEmail": "Kasuta töö e-posti aadressi."
+        }
+      },
+      "expandableCard": {
+        "expand": "Laienda",
+        "expandNamed": "Laienda: {title}"
+      },
+      "expiryChoice": {
+        "label": "Aegub"
+      },
+      "menuMultiSelect": {
+        "noResults": "Tulemusi pole",
+        "searchPlaceholder": "Otsi...",
+        "selected": "{count, plural, one {# valitud} other {# valitud}}"
+      },
+      "menuSelect": {
+        "moreOptionsHint": "Valikuid on veel. Otsimiseks hakka kirjutama.",
+        "noResults": "Tulemusi pole",
+        "searchPlaceholder": "Otsi..."
+      },
+      "modal": {
+        "close": "Sulge aken"
+      },
+      "password": {
+        "hide": "Peida parool",
+        "show": "Kuva parool"
+      },
+      "sheet": {
+        "close": "Sulge paneel"
+      },
+      "status": {
+        "blocked": "Blokeeritud",
+        "cancelled": "Tühistatud",
+        "cancelling": "Tühistamisel",
+        "completed": "Lõpetatud",
+        "deferred": "Edasi lükatud",
+        "fallback": "Olek",
+        "notConfirmed": "Kinnitamata",
+        "partial": "Osaline",
+        "primary": "Peamine",
+        "queued": "Järjekorras",
+        "running": "Käimas",
+        "skipped": "Vahele jäetud",
+        "succeeded": "Õnnestunud",
+        "connected": "Ühendatud",
+        "needsReauth": "Vajab uuesti ühendamist",
+        "ready": "Valmis",
+        "planned": "Kavandatud",
+        "optional": "Valikuline",
+        "success": "Õnnestus",
+        "failed": "Ebaõnnestunud",
+        "matches": "Ühtib",
+        "wrongUrl": "Vale URL",
+        "disabled": "Keelatud",
+        "create": "Loomine",
+        "update": "Uuendamine",
+        "delete": "Kustutamine",
+        "import": "Importimine",
+        "export": "Eksportimine",
+        "login": "Sisselogimine"
+      },
+      "tagAdder": {
+        "action": "Lisa silt",
+        "cancel": "Tühista sildi lisamine",
+        "enter": "Enter",
+        "input": "Uue sildi nimi",
+        "validation": {
+          "required": "Sisesta sildi nimi.",
+          "tooLong": "Sildi nimi võib olla kuni {maximum, plural, one {# tähemärk} other {# tähemärki}}."
+        }
+      },
+      "theme": {
+        "dark": "Tume",
+        "label": "Teema",
+        "light": "Hele",
+        "system": "Süsteemi järgi"
+      },
+      "toast": {
+        "undo": "Võta tagasi",
+        "undoFailed": "Tagasivõtmine ebaõnnestus. Proovi uuesti."
+      },
+      "toolbarSearch": {
+        "clear": "Tühjenda: {label}"
+      },
+      "noticeMotion": {
+        "pause": "Peata kerimine",
+        "resume": "Jätka kerimist"
+      }
+    },
+    "dashboardComparison": {
+      "selection": "Konkurentide võrdlus",
+      "choose": "Vali salvestatud võrdlus",
+      "remember": "Jäta see võrdlus meelde",
+      "clear": "Tühjenda meeldejäetud võrdlus",
+      "saved": "Võrdlus jäeti meelde. Sinu töölaua vaikeväärtus jäi muutmata.",
+      "cleared": "Meeldejäetud võrdlus tühjendatud.",
+      "conflict": "Eelistused muutusid. Laadi leht uuesti enne selle viite salvestamist.",
+      "saveError": "Võrdlust ei õnnestunud meelde jätta. Sinu olemasolev eelistus säilitati.",
+      "desktop": "Lauaarvuti",
+      "mobile": "Mobiil",
+      "title": "Konkurentide nähtavuse osakaal",
+      "unknown": "Teadmata",
+      "domain": "Domeen",
+      "current": "Praegune",
+      "baseline": "Võrdlusbaas",
+      "change": "Muutus",
+      "percentagePoints": "{value} pp",
+      "fixedCohort": "Mõlemal perioodil kasutatakse samu valitud sihtobjekte ({count}) ja samu fikseeritud otsingumahu kaale.",
+      "comparisonCoverage": "Võrreldavaid sihtobjekte: {comparable} / {expected}. Muutused pole kättesaadavad, kui kogu valitud kogumit ei saa võrrelda.",
+      "scope": "{location} / {language} / {device}",
+      "coverage": "Määratletud: {measured} / {expected}. Vaadeldud katvus: {observed}. Värske katvus: {fresh}.",
+      "asOf": "Aruande seis:",
+      "baselineAsOf": "Taotletud võrdlusbaasi piirpunkt:",
+      "providerConnected": "Positsioonide teenusepakkuja on ühendatud. Andmete vaatamine ei käivita kontrolle.",
+      "providerMissing": "Positsioonide andmeallikat pole seadistatud. Salvestatud vaatlused jäävad loetavaks.",
+      "state": {
+        "missing": "Tulemuste nägemiseks vali salvestatud võrdlus.",
+        "invalid": "See võrdluse link on vigane. Vali salvestatud võrdlus.",
+        "unavailable": "See salvestatud võrdlus pole saadaval. Vali teine võrdlus.",
+        "capacity": "Selles võrdluses on liiga palju sihtobjekte. Vali salvestatud võrdlus, milles on neid vähem."
+      },
+      "reloadRevision": "Vaata üle praegune eelistuste redaktsioon",
+      "reloadUnavailable": "Uuem ühilduv eelistus pole saadaval. Selle ulatuse ülevaatamiseks laadi leht uuesti.",
+      "reviewRevision": "Redaktsioon {revision} laaditud. Vaata oma valitud võrdlus üle ja vali selgesõnaliseks salvestamiseks „Jäta meelde“ või „Tühjenda“.",
+      "emptyTitle": "Salvestatud võrdlusi pole",
+      "emptyDescription": "Loo ja salvesta võrdlus lehel „Konkurendid“, et seda siin kasutada.",
+      "configureComparison": "Seadista võrdlus"
+    },
+    "conversions": {
+      "connect": "Ühenda analüütika",
+      "primary": "Peamine",
+      "primaryOption": "{label} · {mark}",
+      "switchLabel": "Konversiooniallikas"
+    },
+    "dashboardLayout": {
+      "title": "Kohanda töölauda",
+      "presentationOnly": "Ainult isiklik kuva. Ajakavad ja tasulised kontrollid ei muutu.",
+      "preset": "Töölaua eelseadistus",
+      "resetPreset": "Lähtesta eelseadistusele",
+      "show": "Kuva: {title}",
+      "hide": "Peida: {title}",
+      "moveUp": "Liiguta üles: {title}",
+      "moveDown": "Liiguta alla: {title}",
+      "reorder": "Muuda järjekorda: {title}",
+      "reorderHint": "Järjekorra muutmiseks lohista pidet või kasuta nooleklahve ning klahve Home ja End.",
+      "widgetHelp": "Teave: {title}",
+      "save": "Salvesta",
+      "cancel": "Tühista",
+      "saving": "Kuvaeelistuste salvestamine.",
+      "conflict": "Eelistusi muudeti mujal. Sinu mustand on alles; vaata enne salvestamist üle praegune paigutus.",
+      "saveError": "Salvestamine ebaõnnestus. Sinu mustand ja eelmine vaikeväärtus säilitati.",
+      "saved": "Kuvaeelistused salvestatud.",
+      "moved": "Jaotis {title} liigutati kohale {position}.",
+      "shellUnavailable": "Kontekst pole saadaval. See ei tähenda nulli.",
+      "widgetUnavailable": "Selle jaotise salvestatud aruanne pole saadaval.",
+      "widgetNoData": "Kuvatavaid andmeid pole",
+      "widgetLoading": "Salvestatud aruande laadimine.",
+      "widgetError": "Seda jaotist ei õnnestunud lugeda. Teised jaotised jäävad saadavale.",
+      "span": "Laius: {title}",
+      "widgets": {
+        "organic_kpis": {
+          "label": "Orgaanilised mõõdikud",
+          "description": "Loe salvestatud orgaanilisi mõõdikuid koos nende versiooni, katvuse ja võrreldava valimiga."
+        },
+        "position_trend": {
+          "label": "Positsioonide ajalugu",
+          "description": "Loe algseid vaatluskuupäevi ja ühilduvaid positiivseid positsioone koos säilitatud lünkadega."
+        },
+        "position_distribution": {
+          "label": "Positsioonide jaotus",
+          "description": "Rühmita kinnitatud orgaanilised positsioonid; teadmata tulemused ei ole kunstlikud positsioonid."
+        },
+        "recent_targets": {
+          "label": "Hiljutised sihtobjektid",
+          "description": "Kuva hiljuti lisatud sihtobjektid määratud otsinguulatuses."
+        },
+        "data_source": {
+          "label": "Andmeallikas",
+          "description": "Loe salvestatud ühenduse ja teenusepakkuja teavet; selle kuvamine ei käivita kontrolli."
+        },
+        "by_market": {
+          "label": "Turgude lõikes",
+          "description": "Loe eraldi turuaruandeid ühise ajavahemiku ja filtrite piires."
+        },
+        "movers": {
+          "label": "Suurimad muutujad",
+          "description": "Loe võrreldavaid muutusi ning erista sisenemised, väljumised ja teadmata olekud."
+        },
+        "local_business_results": {
+          "label": "Kohalikud Google’i tulemused",
+          "description": "Kaardiga ettevõtted tavapärastes Google’i tulemustes selgesõnaliselt valitud kinnitatud esinduse jaoks."
+        },
+        "competitor_comparison": {
+          "label": "Konkurentide võrdlus",
+          "description": "Loe selgesõnaliselt valitud konkurentide komplekti ulatust; see ei hõlma kogu turgu."
+        },
+        "visibility_history": {
+          "label": "Nähtavuse ajalugu",
+          "description": "Loe versioonitud salvestatud nähtavuse ajalugu, kui ühilduv aruanne on saadaval."
+        },
+        "contributors": {
+          "label": "Panustajad",
+          "description": "Loe sihtobjektide panust aluseks olevast aruandest, mitte kliendipoolsest arvutusest."
+        },
+        "quality_history": {
+          "label": "Kvaliteedi ajalugu",
+          "description": "Loe tuvastatud, värskete ja võrreldavate tulemuste arvu eraldi salvestatud kvaliteediaruannetest."
+        },
+        "domain_rating": {
+          "label": "Domain Rating",
+          "description": "Projekti domeeni igapäevane tagasilinkide autoriteedi ajalugu. Kuvaseaded ei muuda andmete kogumist."
+        },
+        "organic_conversions": {
+          "label": "Orgaanilised konversioonid",
+          "description": "Töölaua perioodi konversioonid koos päevase trendi ja parimate lehtedega."
+        },
+        "seo_cost": {
+          "label": "SEO kulu",
+          "description": "Selle kuu projekti osa teenusepakkuja toimingutest, tellimustest ja ühekordsetest kuludest."
+        }
+      },
+      "reasons": {
+        "missing_project_access": "Vajalik on projekti lugemisõigus.",
+        "preset_mismatch": "Selle jaotise kasutamiseks vali vastav töölaua eelseadistus.",
+        "missing_competitors_access": "Vajalik on konkurentide lugemisõigus.",
+        "missing_local_subject": "Vali kohaliku SEO jaoks selgesõnaline ettevõtte identiteedi redaktsioon.",
+        "foreign_local_subject": "Valitud ettevõte ei kuulu sellesse projekti.",
+        "missing_competitor_scope": "Vali selgesõnaline konkurentide võrdluse ulatus.",
+        "foreign_competitor_scope": "Konkurentide ulatus ei kuulu sellesse projekti.",
+        "missing_capability": "See jaotis pole selle projekti jaoks veel saadaval."
+      },
+      "shell": {
+        "scope": "Ühine otsinguulatus",
+        "mode": "Projekti režiim",
+        "health": "Kontrollide seisund",
+        "budget": "Eelarve olek",
+        "coverage": "Andmete katvus"
+      },
+      "presets": {
+        "general": "Üldine",
+        "local": "Kohalik SEO",
+        "competitors": "Konkurendid"
+      },
+      "spans": {
+        "standard": "Standard",
+        "wide": "Lai"
+      },
+      "setDefault": "Määra minu vaikeväärtuseks",
+      "defaultSaved": "Sinu vaiketöölaud on salvestatud.",
+      "reviewCurrent": "Vaata praegune salvestatud paigutus üle",
+      "keepDraft": "Jäta minu mustand alles",
+      "useCurrent": "Kasuta praegust paigutust",
+      "readOnly": "Projekt on ainult lugemiseks. Kuvaeelistused jäävad isiklikuks.",
+      "healthClear": "Viimase 24 tunni jooksul pole ebaõnnestunud kontrolle.",
+      "budgetBlocked": "Praegune eelarve blokeerib tasulised kontrollid.",
+      "budgetReadOnly": "Salvestatud aruannete vaatamine ei käivita tasulist kontrolli.",
+      "coverageSummary": "Tulemused on saadaval {measured} / {expected} märksõna kohta.",
+      "coverageEmpty": "Lisa märksõnu, et siin oma positsioone näha.",
+      "coverageFilteredEmpty": "Ükski märksõna ei vasta sellele vaatele.",
+      "rankingEmptyTitle": "Positsiooniandmeid veel pole",
+      "rankingEmptyWaiting": "Positsioonid ilmuvad siia, kui kontroll tagastab kasutatavad tulemused.",
+      "rankingEmptyFailed": "Esimene positsioonikontroll ebaõnnestus, seega pole selles vaates tulemusi näidata.",
+      "rankingEmptyRunDetails": "Vaata kontrolli üksikasju",
+      "rankingEmptyFailedRuns": "Vaata ebaõnnestunud käivitusi",
+      "freshnessUnknown": "Andmete värskuse katvus on teadmata.",
+      "freshCoverage": "Värskeid määratletud sihtobjekte: {count}.",
+      "invalidPreset": "See töölaua eelseadistus pole saadaval. Vali mõni saadaolev eelseadistus.",
+      "scopeNotMeasured": "See ulatus pole määratletud. Ühtegi positsioonimõõdikut ei arvutatud.",
+      "widgetLoadOnSave": "Salvesta see paigutus, et laadida sektsiooni andmed.",
+      "healthUnknown": "Kontrollide seisund pole saadaval. See ei tähenda, et ebaõnnestumisi poleks.",
+      "budgetUnknown": "Eelarve olek on teadmata. See vaade ei käivita tasulisi kontrolle.",
+      "preferenceUnavailable": "Salvestatud töölaua paigutus pole selles versioonis saadaval.",
+      "preferencePreserved": "Sinu salvestatud paigutus ja mustand on säilinud. Salvestamine on blokeeritud, kuni ühilduv praegune redaktsioon on üle vaadatud.",
+      "reloadPreference": "Laadi salvestatud paigutus uuesti",
+      "preferenceReloadFailed": "Salvestatud paigutust ei õnnestunud uuesti laadida. Sinu mustand on säilinud.",
+      "preferenceRevision": "Praegune paigutuse redaktsioon: {revision}",
+      "unsavedDraft": "Salvestamata paigutuse mustand. Salvestatud paigutus pole muutunud.",
+      "viewDetails": "Selle vaate kohta",
+      "viewHelp": "See vaade näitab salvestatud tulemusi. See ei käivita kontrolle.",
+      "viewHelpClose": "Sulge"
+    },
+    "durationUnits": {
+      "minutes": "{count, plural, one {# minut} other {# minutit}}",
+      "hours": "{count, plural, one {# tund} other {# tundi}}",
+      "days": "{count, plural, one {# päev} other {# päeva}}",
+      "weeks": "{count, plural, one {# nädal} other {# nädalat}}"
+    },
+    "emergencyRecovery": {
+      "error": {
+        "backToApp": "Tagasi rakendusse",
+        "description": "Jälgija ei suutnud seda päringut lõpetada. Proovi uuesti või mine tagasi rakendusse, kuni see vaade taastub.",
+        "retry": "Proovi uuesti",
+        "status": "500 - serveri viga",
+        "title": "Jälgijas tekkis viga"
+      },
+      "notFound": {
+        "backToApp": "Tagasi rakendusse",
+        "description": "See leht võib olla mujale kolitud või pole seda kunagi eksisteerinud.",
+        "status": "404 - ei leitud",
+        "title": "See leht pole saadaval"
+      }
+    },
+    "errors": {
+      "walletBudgetExhausted": "Juurutuse kulueelarve on ammendatud.",
+      "budgetMissing": "Projekti kulueelarve puudub. Palu projekti omanikul seadistada kuueelarve jaotises „Seaded > Kasutus“.",
+      "genericFallback": "Toimingut ei õnnestunud lõpetada.",
+      "rateLimited": "Liiga palju päringuid. Proovi hiljem uuesti.",
+      "serverComponentDigest": "Kontroll ebaõnnestus meie poolel (viide {digest}). Proovi hetke pärast uuesti.",
+      "staleDeployment": "Teenust bisibility uuendati, kui see leht oli avatud. Jätkamiseks laadi rakendus uuesti. Salvestamata muudatused lähevad kaotsi.",
+      "verificationFailed": "Verifitseerimine ebaõnnestus. Proovi uuesti.",
+      "usageReconciliationRequired": "Teenusepakkuja kasutus pole täielikult kinnitatud. Vaata kasutuse ajalugu üle ja vii see vastavusse enne uue tasulise päringu käivitamist."
+    },
+    "firstCheck": {
+      "action": "Käivita esimene kontroll",
+      "cancel": "Tühista",
+      "confirm": "Kinnita ja käivita",
+      "loading": "Käivituse üksikasjade laadimine…",
+      "manualRunDescription": "See käsitsi tehtud käivitus alustab kontrolle kohe, väljaspool ajakava.",
+      "providerOrder": "Teenusepakkujate varujärjekord",
+      "providerOrderAriaLabel": "SERP-i teenusepakkujate varujärjekord",
+      "retry": "Proovi uuesti",
+      "starting": "Käivitamine…",
+      "title": "Käivita esimene kontroll",
+      "unavailable": "Käivituse üksikasjad pole saadaval.",
+      "errors": {
+        "checkInProgress": "Selle märksõna jaoks on positsioonikontroll juba käimas.",
+        "keywordArchived": "See märksõna pole enam positsioonikontrolli jaoks saadaval.",
+        "loadPlan": "Käivituse üksikasju ei õnnestunud laadida.",
+        "marketInactive": "See turg pole aktiivne ega saa positsioonikontrolle käivitada.",
+        "start": "Esmast positsioonikontrolli ei õnnestunud käivitada."
+      },
+      "notices": {
+        "budgetExhausted": "Kuu positsioonikontrolli eelarve on täis.",
+        "noneReady": "Ükski märksõna pole esimeseks kontrolliks valmis.",
+        "providerMissing": "Vali andmeallikas enne kontrollide käivitamist.",
+        "raiseBudget": "Suurenda eelarvet",
+        "sampleProject": "Näidisprojektid ei käivita tegelikke kontrolle.",
+        "reviewUsage": "Vaata kasutus üle"
+      },
+      "scope": {
+        "allReady": "Kõik valmis ({count, number})",
+        "budget": "Eelarve",
+        "depth": "Sügavus",
+        "depthValue": "Top {value, number}",
+        "desktop": "Lauaarvuti",
+        "device": "Seade",
+        "engine": "Otsingumootor",
+        "google": "Google",
+        "firstKeyword": "Esimene märksõna",
+        "frequency": "Sagedus",
+        "location": "Asukoht",
+        "mobile": "Mobiil",
+        "runAriaLabel": "Käivituse ulatus – {count, number} {count, plural, one {märksõna} other {märksõna}} on valmis",
+        "title": "Kontrolli ulatus",
+        "queueDetail": "Esimene märksõna käivitub kohe; ülejäänud {count, number} {count, plural, one {märksõna lisandub} other {märksõna lisandub}} kontrollijärjekorda."
+      },
+      "frequency": {
+        "custom_cron": "Kohandatud cron",
+        "daily": "Iga päev",
+        "manual": "Käsitsi",
+        "monthly": "Iga kuu",
+        "paused": "Peatatud",
+        "weekly": "Iga nädal"
+      },
+      "cost": {
+        "budgetWithCap": "{spent} / {cap}",
+        "budgetWithoutCap": "{spent} sel kuul",
+        "estimated": "Hinnanguline kulu",
+        "estimatedValue": "~{amount}",
+        "lessThanOneCent": "< {amount}"
+      }
+    },
+    "globalError": {
+      "description": "Rakendus ei suutnud seda lehte kuvada. Uuesti proovimiseks laadi see uuesti.",
+      "retry": "Laadi rakendus uuesti",
+      "title": "Midagi läks valesti"
+    },
+    "humanVerification": {
+      "ariaLabel": "Robotikaitse kontroll",
+      "complete": "Verifitseerimine on lõpetatud.",
+      "expired": "Verifitseerimine aegus. Palun soorita see uuesti.",
+      "failed": "Verifitseerimine ebaõnnestus. Proovi uuesti.",
+      "unavailable": "Robotikaitse kontroll pole praegu saadaval."
+    },
+    "language": {
+      "english": "Inglise",
+      "label": "Keel"
+    },
+    "localMonitors": {
+      "title": "Local Monitors",
+      "create": "Loo seire",
+      "edit": "Muuda seiret",
+      "definition": "Monitori konfiguratsioon",
+      "subject": "Ettevõtte asukoht",
+      "manageSubjects": "Halda ettevõtte asukohti",
+      "reviewIntegrations": "Vaata teenusepakkujad üle",
+      "setupOnly": "Monitori salvestamine talletab selle konfiguratsiooni. See ei käivita kontrolle ega tekita tasusid.",
+      "noSubjects": "Lisa esmalt aktiivne ettevõtte asukoht ja vali see seejärel konkreetselt.",
+      "moreSubjects": "Rohkem ettevõtte asukohti",
+      "useCurrentIdentity": "Kasuta praegust asukoha identiteeti",
+      "keywords": "Märksõnad",
+      "searchKeywords": "Otsi olemasolevaid märksõnu",
+      "search": "Otsi",
+      "selectedKeywords": "{count} valitud (maksimum 20)",
+      "noKeywords": "Sellel lehel pole märksõnu. Proovi mõne muu otsinguga.",
+      "moreKeywords": "Rohkem märksõnu",
+      "targetCount": "Märksõna ja punkti kombinatsioone: {count} (maksimum 100)",
+      "validation": "Kontrolli nime, asukohta, märksõnu, koordinaate, toetatud keelt, operatsioonisüsteemi ja kaardi suumi ning veendu, et sihtobjekte on kuni 100.",
+      "save": "Salvesta konfiguratsioon",
+      "saving": "Salvestamine…",
+      "cancel": "Tühista",
+      "status": "Olek",
+      "points": "Punktid",
+      "revision": "Redaktsioon",
+      "visibility": "Monitori nähtavus",
+      "activeOnly": "Aktiivsed seired",
+      "includingArchived": "Kaasa arhiveeritud monitorid",
+      "moreMonitors": "Rohkem monitore",
+      "empty": "Seireid veel pole. Loo esimene olemasoleva ettevõtte asukoha põhjal.",
+      "readOnly": "Seda konfiguratsiooni saad lugeda. Projekti redaktor saab seda muuta.",
+      "readError": "Salvestatud andmeid ei õnnestunud laadida. Proovi uuesti.",
+      "back": "Tagasi monitoride juurde",
+      "archive": "Arhiveeri",
+      "archiveConfirm": "Kas arhiveerida see seire? Selle seaded ja ajalugu säilitatakse.",
+      "confirmArchive": "Kinnita arhiveerimine",
+      "mode": "Salvestatud ajastuse eelistus",
+      "launchUnavailable": "Kontrollide käivitamine sellelt jälgijalt pole veel saadaval. Vaata teenusepakkujate saadavus üle.",
+      "configuredPoints": "Seadistatud punktid",
+      "pointHelp": "Need on salvestatud valimi koordinaadid. Tulemused pole saadaval, kuni käivitus pole selgelt seotud selle jälgija versiooniga.",
+      "point": "Punkt",
+      "row": "Rida",
+      "column": "Veerg",
+      "result": "Salvestatud tulemus",
+      "resultUnavailable": "Pole saadaval",
+      "definitionHistory": "Seadete ajalugu",
+      "revisionNumber": "Versioon {revision}",
+      "showHistory": "Näita salvestatud versioone",
+      "moreHistory": "Varasemad versioonid",
+      "axesHelp": "Vali Mapsi jaoks operatsioonisüsteem ja kaardi suum. Muudetud valikute salvestamine loob uue versiooni; vaata enne kontrollide käivitamist üle selle kulu ja kinnita uuesti.",
+      "fields": {
+        "name": "Nimi",
+        "latitude": "Keskme laiuskraad",
+        "longitude": "Keskme pikkuskraad",
+        "language": "Otsingu keelekood",
+        "spacing": "Punktide vahe (meetrid)",
+        "cutoff": "Maksimaalne tulemuste arv punkti kohta",
+        "surface": "Otsinguvaade",
+        "device": "Seade",
+        "grid": "Võrgu suurus",
+        "subjectReference": "Ettevõtte asukoha viide",
+        "identityRevision": "Asukoha identiteedi versioon",
+        "engine": "Otsingumootor",
+        "resultKind": "Tulemuse tüüp",
+        "rankScale": "Positsiooni skaala",
+        "operatingSystem": "Operatsioonisüsteem",
+        "zoom": "Kaardi suum",
+        "calendarReference": "Kalendri viide",
+        "calendarEpoch": "Kalendri versioon",
+        "frequency": "Sagedus",
+        "cron": "Croni avaldis",
+        "timeOfDay": "Kellaaeg",
+        "timezone": "Kalendri ajavöönd",
+        "jitter": "Ajakava kõikumine",
+        "configuredDepth": "Seadistatud kalendri sügavus",
+        "providerPolicy": "Seadistatud teenusepakkujate poliitika",
+        "retainedGrid": "7 × 7 (säilitatud ajalugu)",
+        "gridPilotHelp": "Piloot toetab 1 × 1, 3 × 3 ja 5 × 5 võrke. Suuremad võrgud nõuavad eraldi ulatuse ja eelarve heakskiitu."
+      },
+      "surfaces": {
+        "maps": "Tulemused Mapsis",
+        "local_finder": "Tulemused Local Finderis"
+      },
+      "devices": {
+        "desktop": "Lauaarvuti",
+        "mobile": "Mobiil",
+        "unknown": "Tundmatu seade"
+      },
+      "states": {
+        "active": "Aktiivne",
+        "archived": "Arhiveeritud"
+      },
+      "modes": {
+        "archived": "Arhiveeritud ajakava",
+        "manual": "Käsitsi",
+        "paused": "Peatatud",
+        "scheduled": "Plaanitud ajakava",
+        "unknown": "Tundmatu"
+      },
+      "readiness": {
+        "archived": "See jälgija on arhiveeritud.",
+        "subject_changed": "Ettevõtte asukoht on muutunud. Vaata üle ja salvesta uus versioon.",
+        "keyword_changed": "Valitud märksõna on muutunud või pole saadaval. Vaata valik üle.",
+        "manual": "Korduvkäivitus pole lubatud.",
+        "paused": "Salvestatud ajastuse eelistus on peatatud.",
+        "schedule_archived": "Salvestatud ajakava on arhiveeritud. Käsitsi tehtud kontrollid kasutavad jätkuvalt seda seiret.",
+        "definition_changed": "Ajakava viitab varasemale seadistusele.",
+        "calendar_changed": "Kalender on muutunud või pole saadaval. Vaata see enne ajastamist üle."
+      },
+      "errors": {
+        "conflict": "Salvestatud seadistus on muutunud. Laadi see uuesti ja vaata enne uut salvestamist üle.",
+        "invalid": "Mõned seadistuse väljad on vigased. Vaata vorm üle.",
+        "forbidden": "Sul pole enam õigust seda projekti muuta.",
+        "unavailable": "Soovitud asukoht või jälgija pole saadaval. Laadi uuesti ja proovi veel kord."
+      },
+      "reload": "Laadi praegune seadistus uuesti",
+      "capturedScope": "Salvestatud mõõtmisulatus",
+      "capturedCalendar": "Salvestatud kalender",
+      "noSavedCalendar": "Sellele ajakavale pole kalendrit salvestatud.",
+      "unrestricted": "Piiranguid pole",
+      "notSet": "Määramata",
+      "metres": "{count} m",
+      "minutes": "{count} min",
+      "resultKinds": {
+        "local_pack": "Local pack",
+        "map_listing": "Kirje Mapsis",
+        "listing": "Local Finderi kirje"
+      },
+      "rankScales": {
+        "pack_slot": "Local packi koht",
+        "maps_organic": "Orgaaniline positsioon Mapsis",
+        "finder_organic": "Orgaaniline positsioon Local Finderis",
+        "finder_group": "Local Finderi kirjerühm (hõlmab reklaamikohti)"
+      },
+      "frequencies": {
+        "daily": "Igapäevane",
+        "weekly": "Iganädalane",
+        "monthly": "Igakuine",
+        "custom_cron": "Kohandatud cron"
+      },
+      "manual": {
+        "title": "Käivita see jälgija",
+        "help": "Vali ühendus, vaata üle kogu ülesannete arv ja teenusepakkuja tasu ning kinnita. Selle paneeli avamine ega salvestatud oleku värskendamine ei võta teenusepakkujaga ühendust.",
+        "connection": "Teenusepakkuja ühendus",
+        "chooseConnection": "Vali ühendus",
+        "noConnection": "Selle seire käivitamiseks ühenda toetatud teenusepakkuja lehel „Teenusepakkujad“.",
+        "preview": "Käivituse ülevaade",
+        "consent": "Kinnita teenusepakkuja tasu",
+        "taskCount": "See käivitus esitab märksõna-punkti ülesandeid: {count}.",
+        "expires": "Hinnangu kehtivus lõpeb: {time}",
+        "consentHelp": "Kinnitamine autoriseerib ainult selle käivituse. See ei lülita ajakava sisse.",
+        "confirmLaunch": "Kinnita ja käivita",
+        "refreshRecorded": "Värskenda salvestatud olekut",
+        "noRun": "Salvestatud käivitusi pole veel.",
+        "recordedRun": "Viimane salvestatud käivitus",
+        "progress": "Valminud ülesandeid: {complete}/{total}",
+        "receiptHelp": "Teadmata olekuga päringud jäävad lahtiseks. Värskendamine ei saada kunagi ülesannet uuesti ega hangi teenusepakkuja tulemusi.",
+        "keyword": "Märksõna",
+        "point": "Punkt",
+        "coordinate": "Koordinaadid",
+        "status": "Salvestatud olek",
+        "pointNumber": "Punkt {number}",
+        "unknown": "Tundmatu",
+        "nativeCents": "USA-sendid",
+        "errors": {
+          "forbidden": "Sul pole õigust seda jälgijat käivitada.",
+          "invalid": "Kontrolli valitud käivituse seadeid.",
+          "conflict": "Jälgija või selle ühendus on muutunud. Vaata üle uus käivitus.",
+          "expired": "Hinnang on aegunud. Vaata üle uus käivitus.",
+          "unavailable": "See käivitus pole praegu saadaval. Värskenda salvestatud olekut enne uut katset."
+        },
+        "unavailable": {
+          "capability_unregistered": "See kohaliku otsingu võimalus pole registreeritud. Vali toetatud seadistus.",
+          "connection_unavailable": "See ühendus pole saadaval. Vaata see üle lehel „Teenusepakkujad“.",
+          "unsupported": "Teenusepakkuja ei toeta seda jälgija seadistust. Muuda jälgija otsinguseadeid.",
+          "pricing_unavailable": "Teenusepakkuja täielik tasu pole teada. Tasuline käivitus ei saa alata.",
+          "worker_unavailable": "Worker on keelatud. Lülita worker enne käivituse järjekorda lisamist sisse."
+        },
+        "states": {
+          "awaiting_dispatch": "Ootab alustamist",
+          "cancelled": "Tühistatud",
+          "needs_provider_evidence": "Pole teada, kas teenusepakkuja võttis päringu vastu",
+          "pending_reconciliation": "Tõend vajab ülevaatamist",
+          "accounting_pending": "Teenusepakkuja tasu kinnitamine",
+          "awaiting_collection": "Vastu võetud; tulemused ootel",
+          "owner_release_pending": "Salvestatud tulemuse lõpetamine",
+          "complete": "Lõpetatud",
+          "unavailable": "Pole saadaval"
+        },
+        "queue": {
+          "queued": "Käivitus on järjekorras. Worker kontrollib enne alustamist heakskiidetud ulatust ja hinda uuesti.",
+          "running": "Worker töötleb seda käivitust.",
+          "blocked": "See käivitus vajab ülevaatamist. Selle salvestatud tulemused ja lahtised tasud säilitatakse.",
+          "complete": "Worker on selle käivituse lõpetanud."
+        },
+        "loadingRecorded": "Salvestatud oleku laadimine…",
+        "activationRequired": "Selle tegevuse jaoks aktiveeri tasuline pakett."
+      },
+      "recurring": {
+        "title": "Korduvad kohaliku otsingu mõõtmised",
+        "loading": "Salvestatud ajakava laadimine…",
+        "unavailable": "Ajakava ei saanud üle vaadata. Laadi uuesti ja kontrolli pääsuõigusi, allika muudatusi või workeri seadistust.",
+        "disabled": "Automaatne kohaliku otsingu käivitamine on selles paigalduses keelatud. Haldaja peab enne heakskiitu olemasoleva workeri selgelt sisse lülitama. Salvestatud käivitused jäävad loetavaks.",
+        "calendar": "Kalender",
+        "chooseCalendar": "Vali olemasolev kalender",
+        "projectTimezone": "Projekti ajavöönd",
+        "connection": "Oma võtmega ühendus",
+        "chooseConnection": "Vali ühendus",
+        "perOccurrence": "Maksimum ühe mõõtmise kohta (USD)",
+        "total": "Kogu väljastamise ülempiir (USD)",
+        "maximumOccurrences": "Mõõtmiste maksimaalne arv",
+        "validUntil": "Kinnituse lõpp (sinu kohalik aeg)",
+        "invalid": "Kontrolli kohustuslikke välju ja limiite.",
+        "policy": "Kinnita just see ruudustik ja ajakava. Iga tähtajaks saabuv mõõtmine saab uue hinnapakkumise vastavalt salvestatud hinnaversioonile ja ülempiirile. Vahelejäänud täisintervallid jäetakse vahele; teadmata olekuga vastuvõetud ülesanded takistavad uut ostu. Väljastatud hinnapakkumised arvestatakse kogu ülempiiri suhtes varuga, isegi kui ülesannet ei saadeta.",
+        "review": "Korduva kinnituse läbivaatamine",
+        "next": "Järgmine kavandatud kord",
+        "validThrough": "Kinnituse lõpp",
+        "issuedCeiling": "Väljastatud hinnapakkumise volitus",
+        "status": "Salvestatud olek",
+        "noApproval": "Selle ajakava jaoks pole aktiivset tasulist korduvkinnitust.",
+        "tooManyChoices": "Valikud ületavad selle piiratud vormi. Kitsenda või arhiveeri ajakavasid/ühendusi enne läbivaatamist.",
+        "pause": "Peata tulevased mõõtmised",
+        "reviewNotice": "See kinnitus annab loa tulevasteks mõõtmisteks kuni valitud lõppajani ja limiitideni. See ei tee praegu teenusepakkujale ühtegi päringut.",
+        "capturedCalendar": "Ajakava: {frequency}, {timezone}",
+        "quoted": "Praegune täpne hinnapakkumine",
+        "approve": "Kinnita korduvad mõõtmised",
+        "cancel": "Tühista",
+        "states": {
+          "active": "Aktiivne volitus",
+          "blocked": "Blokeeritud; vaata uuesti üle",
+          "finished": "Volitus on lõppenud"
+        },
+        "frequencies": {
+          "daily": "iga päev",
+          "weekly": "iga nädal",
+          "monthly": "iga kuu",
+          "custom_cron": "kohandatud ajakava"
+        },
+        "activationRequired": "Selle tegevuse käivitamiseks aktiveeri tasuline pakett."
+      },
+      "results": {
+        "title": "Käivituse tulemused",
+        "history": "Käivituste ajalugu",
+        "rank": "Ettevõtte kvalifitseeritud positsioon",
+        "unknown": "Teadmata",
+        "evidence": "Tõend",
+        "freshness": "Värskus",
+        "observedAt": "Täheldatud",
+        "receipt": "Kviitungi olek",
+        "points": "Mõõdetud punktid",
+        "grid": "Valimipunktide ruudustik",
+        "business": "Ettevõte",
+        "nativeGroup": "Algne rühmapositsioon",
+        "nativeAbsolute": "Algne absoluutpositsioon",
+        "promotion": "Reklaam",
+        "identityMatch": "Identiteedi vaste",
+        "pointEvidence": "Punkti säilitatud kirjed",
+        "scope": "Salvestatud ulatus",
+        "reason": "Kvaliteedi põhjus",
+        "none": "Puudub",
+        "observedRank": "Täheldatud positsioon enne ulatuse kvalifitseerimist",
+        "loading": "Säilitatud tõendite laadimine…",
+        "seedHelp": "Koordinaadid on teenusepakkuja kinnitatud päringu lähtekoordinaadid, mitte tõend vaatleja täpse asukoha kohta. Puuduv kinnitus jääb teadmata.",
+        "unavailable": "See salvestatud käivitus pole valitud projekti, seire ega aja jaoks saadaval.",
+        "empty": "Salvestatud käivitusi pole veel. Käivitus nõuab selget eelvaadet ja kulude kinnitamist.",
+        "asOf": "Aruanne seisuga",
+        "accountingHelp": "Tõendid valitakse aruande ajahetke alusel. Kviitungi ja arvestuse olekud näitavad praegust seisundit.",
+        "topN": "Täheldatud Top {n}",
+        "observedCoverage": "Täheldatud katvus",
+        "dataCoverage": "Värskete andmete katvus",
+        "bounds": "Valimi piirid",
+        "comparisonHelp": "Värskus kasutab projekti praegust reeglistikku ja seire algset salvestatud seadistust. Võrdlus nõuab ühilduvaid salvestatud ulatusi.",
+        "exportCsv": "Ekspordi Local CSV v1",
+        "exportJson": "Ekspordi Local JSON v1",
+        "pointHistory": "Punkti ajalugu",
+        "pointHistoryHelp": "Salvestatud katsed selle täpselt sama punkti, märksõna, identiteedi ja reeglistikuga valitud vahemikus. Muudetud ulatus alustab eraldi ajaloo.",
+        "pointHistoryMore": "Laadi varasemad katsed",
+        "evidenceStates": {
+          "positive": "Kinnitatud positiivne positsioon",
+          "known_absent": "Tõestatult puuduv",
+          "unknown": "Teadmata",
+          "unsupported": "Mittetoetatud",
+          "not_observed": "Pole täheldatud"
+        },
+        "freshnessStates": {
+          "fresh": "Värske",
+          "stale": "Aegunud",
+          "unknown": "Teadmata"
+        },
+        "matchStates": {
+          "confirmed": "Kinnitatud",
+          "candidate": "Kandidaat",
+          "rejected": "Tagasi lükatud",
+          "unavailable": "Pole saadaval"
+        },
+        "promotionStates": {
+          "organic": "Orgaaniline",
+          "promoted": "Reklaamitud",
+          "unknown": "Teadmata"
+        },
+        "reasonStates": {
+          "not_completed": "Pole lõpetatud",
+          "unsupported": "Toetuseta ulatus",
+          "missing_scope": "Ulatusetõend puudub",
+          "scope_mismatch": "Ulatus erineb",
+          "missing_normalization": "Normaliseerimise tõend puudub",
+          "invalid_position": "Vigane algne positsioon",
+          "insufficient_depth": "Salvestamise sügavus on liiga väike",
+          "current_scope_unavailable": "Praegune ulatus pole saadaval",
+          "unproven_absence": "Puudumine on tõestamata",
+          "future_observation": "Tulevane mõõtmine",
+          "missing_observation_time": "Mõõtmisaeg puudub"
+        },
+        "historyWindow": "Ajaloo periood",
+        "allHistory": "Kogu säilitatud ajalugu",
+        "historyDays": "Viimased {days} päeva",
+        "customHistory": "Kohandatud vahemik",
+        "historyWindowHelp": "Perioodid lõpevad salvestatud aruande ajaga ja kasutavad möödunud 24-tunniseid päevi. Kuupäevad kasutavad sinu aruande ajavööndit. Ajaloo lugemine ei käivita skannimist.",
+        "historyBounds": "Vahemikus {from} kuni {to}",
+        "historyCount": "{count, plural, one {# salvestatud käivitus selles vahemikus} other {# salvestatud käivitust selles vahemikus}}",
+        "matcherVersionMixed": "See skannimine kasutab teistsuguseid vastavusreegleid. Üksikute punktide tulemused jäävad kättesaadavaks; kombineeritud positsioonimõõdik pole saadaval."
+      },
+      "retry": {
+        "title": "Käivita valitud nurjunud punktid uuesti",
+        "help": "Vali ainult algsed ülesanded, mis on tõestatult tagasi lükatud või mida pole kunagi saadetud. See on uus tasuline käivitus uue hinnapakkumisega. Vastu võetud või lahendamata ülesanded peavad oma algses käivituses kogumise või vastavuskontrolli lõpetama.",
+        "parentCount": "Algne käivitus – sihtobjekte: {count}.",
+        "childScope": "Valitud korduskatse: {selected} kokku {parent} algsest sihtobjektist. Katvus kirjeldab ainult seda valikut.",
+        "selection": "Algsed punktid",
+        "point": "Punkt {point}",
+        "confirm": "Kinnita tasuline osavaliku korduskatse",
+        "queued": "Korduskatse on järjekorras: {id}",
+        "reasons": {
+          "eligible_rejected": "Tõestatult tagasi lükatud",
+          "eligible_unsent": "Tõestatult mittesaadetud",
+          "accepted_original": "Vastu võetud: kogu algse ülesande tulemused",
+          "unknown_acceptance": "Vastuvõtt lahendamata: tee algsel ülesandel vastavuskontroll",
+          "in_progress": "Algne ülesanne on töös",
+          "accounting_pending": "Arvestus on ootel",
+          "reconciliation_pending": "Vastavuskontroll on ootel",
+          "owner_retained": "Algne omanik on säilitatud",
+          "proof_unavailable": "Teenusepakkuja lõpptõend pole saadaval"
+        }
+      },
+      "center": {
+        "title": "Mõõtmise keskpunkt",
+        "help": "Vali salvestatud asukoht, et kopeerida selle koordinaadid. Jälgitav ettevõte jääb samaks.",
+        "choose": "Vali salvestatud asukoht",
+        "search": "Otsi nime või aadressi",
+        "missingCoordinates": "Salvestatud koordinaate pole",
+        "empty": "Salvestatud koordinaate pole veel. Lisa need ettevõtte asukohta või sisesta all.",
+        "manual": "Täpsem: sisesta koordinaadid",
+        "previewEmpty": "Vali keskpunkt, et näha mõõtmispunktide eelvaadet.",
+        "preview": "{count, plural, one {# kavandatud punkt} other {# kavandatud punkti}}",
+        "previewSpacing": "Punktide vahemaa: {metres} m",
+        "previewHelp": "Punktide paigutus, põhi on üleval. Tulemusi pole veel mõõdetud.",
+        "showPoints": "Vaata punktide koordinaate",
+        "previewInvalid": "Need seaded ei anna ruudustikku. Kontrolli koordinaate ja punktide vahemaad."
+      }
+    },
+    "markets": {
+      "chooseMarket": "Vali turg",
+      "paused": "Peatatud",
+      "add": "Lisa {count, plural, one {turg} other {# turgu}}",
+      "addMarkets": "Lisa turud",
+      "allLanguages": "Kõik keeled",
+      "cancel": "Tühista",
+      "catalog": "Kataloog",
+      "desktop": "Lauaarvuti",
+      "estimateProviderCost": "Hinda teenusepakkuja kulu",
+      "languages": "Keeled",
+      "location": "Asukoht",
+      "locationCity": "Linn",
+      "locationClearSearch": "Tühjenda asukoha otsing",
+      "locationCountries": "Riigid",
+      "locationNoMatching": "Sobivaid asukohti ei leitud. Proovi teist nime või vali riik.",
+      "locationRegion": "Piirkond",
+      "locationRegionsAndCities": "Piirkonnad ja linnad",
+      "locationSearching": "Otsin asukohti...",
+      "markets": "Turud",
+      "mobile": "Mobiil",
+      "moreLanguages": "Rohkem keeli",
+      "newMarket": "Uus turg",
+      "noMatchingLanguages": "Ükski toetatud keel ei vasta sellele otsingule.",
+      "noVolume": "maht/KD puudub",
+      "researchUnavailable": "{language}: selle turu jaoks puuduvad otsingumahu ja raskuse andmed – positsioone jälgitakse tavapäraselt.",
+      "searchAllLanguages": "Otsi kõigist toetatud keeltest",
+      "searchMarkets": "Otsi turge...",
+      "searchMoreLanguages": "Otsi rohkem keeli",
+      "selected": "{count, plural, one {# turg valitud} other {# turgu valitud}}",
+      "suggestedLanguages": "Soovitatud keeled",
+      "suggestedOnly": "Ainult soovitatud",
+      "tracked": "Jälgitakse",
+      "trackedMarkets": "Jälgitavad turud"
+    },
+    "measurementHelp": {
+      "explain": "Selgita: {title}",
+      "close": "Sulge",
+      "glossary": "Täielik selgitus: {title}",
+      "unknownVersion": "Selle versiooni üksikasjalik definitsioon pole saadaval.",
+      "neutralDefinition": "See raport määratleb mõõtmise, kuid selle üksikasjalik definitsioon pole saadaval.",
+      "contextLoading": "Raporti konteksti laaditakse. Definitsioon jääb kättesaadavaks.",
+      "contextError": "Raporti kontekst pole saadaval. See ei tähenda nulltulemust.",
+      "unknownValue": "Teadmata",
+      "counts": {
+        "expected": "Oodatavad sihtobjektid",
+        "measured": "Mõõdetud sihtobjektid, mille tulemus on teada",
+        "ranked": "Positsioonil olevad sihtobjektid",
+        "knownAbsent": "Kinnitatud puuduvad",
+        "unknown": "Teadmata tulemused",
+        "neverChecked": "Pole kunagi vaadeldud",
+        "failed": "Ebaõnnestunud katsed",
+        "stale": "Aegunud vaatlused",
+        "unsupported": "Mittetoetatud",
+        "freshDeterminate": "Sihtobjektid, mille värske mõõtmistulemus on teada",
+        "comparable": "Paaritatud ja võrreldavad sihtobjektid",
+        "metricEligible": "Mõõdikule sobivad sihtobjektid",
+        "unknownFreshness": "Teadmata värskusega sihtobjektid"
+      },
+      "entries": {
+        "organic_visibility_top20": {
+          "title": "Orgaaniline nähtavus",
+          "versions": {
+            "v1": {
+              "definition": "Versioonitud indeks esimese 20 positsiooni orgaanilistest tulemustest.",
+              "interpretation": "Vaata indeksit koos tuvastatud katvuse, värskete kindlaksmääratud sihtobjektide arvu ja võrreldavate sihtobjektidega.",
+              "limitation": "See ei ole liiklus ega müügivihjed. Teadmata tulemused pole kinnitatud puudumine; üksnes katvuse muutus ei tõenda paranemist."
+            }
+          }
+        },
+        "organic_top10_rate": {
+          "title": "Orgaaniline Top 10 määr",
+          "versions": {
+            "qualified-v1": {
+              "definition": "Nende sobivate ja teadaoleva tulemusega sihtobjektide osakaal, mille koht orgaaniliste otsingutulemuste 10 parima seas on kinnitatud.",
+              "interpretation": "Loe määra koos samas ulatuses oodatud, mõõdetud ja positsiooniga sihtobjektide arvudega.",
+              "limitation": "Teadmata tulemusega sihtobjekte ei loeta positsioonil olevaks ega puuduvaks. Sama protsent võib kirjeldada erinevat katvust. Võrdlus eeldab võrreldavat kogumit."
+            }
+          }
+        },
+        "organic_rank": {
+          "title": "Orgaaniline positsioon",
+          "versions": {
+            "help-v1": {
+              "definition": "Orgaanilise lingi kinnitatud positsioon selle deklareeritud positsiooniskaalal.",
+              "interpretation": "Võrdle positsioone ainult ühilduva otsinguulatuse ja metoodika piires.",
+              "limitation": "Ettevõtte koht, Mapsi kirje või funktsiooni olemasolu pole orgaaniline positsioon. Teadmata või puuduvatel tulemustel puudub tehislik positsioon."
+            }
+          }
+        },
+        "feature_presence": {
+          "title": "Otsingufunktsiooni olemasolu",
+          "versions": {
+            "help-v1": {
+              "definition": "Kas otsingutulemuste plokki vaadeldi, näiteks Google’i kohalikud tulemused: tavalistes Google’i tulemustes kaardiga ettevõtted.",
+              "interpretation": "Ploki nähtavus ja sihtobjekti kinnitatud esinemine plokis on eraldi mõõtmistulemused.",
+              "limitation": "Plokki pole vaadeldud, ettevõte pole kinnitatud, identiteet on teadmata ja mõõtmine pole toetatud – need tähendavad erinevaid asju."
+            }
+          }
+        },
+        "business_slot": {
+          "title": "Google’i kohalikud tulemused",
+          "versions": {
+            "help-v1": {
+              "definition": "Tavalistes Google’i tulemustes kaardiga ettevõtted; ettevõtte koht viitab selgesõnaliselt kinnitatud filiaalile.",
+              "interpretation": "Filiaali püsiv identiteet ning algne plokk, leht ja koht määravad mõõtmistulemuse.",
+              "limitation": "Ühine domeen või sarnane nimi on ainult kandidaat. Reklaamitud või teadmata reklaamstaatusega tulemused ei sobi orgaanilisse mõõtmisse; Maps ja Local Finder kasutavad eraldi skaalasid."
+            }
+          }
+        },
+        "maps_rank": {
+          "title": "Mapsi positsioon",
+          "versions": {
+            "help-v1": {
+              "definition": "Kinnitatud kirje positsioon Google Mapsis, oma positsiooniskaalal.",
+              "interpretation": "Hoia Mapsi vaatlused eraldi tavalistest Google’i tulemustest ja Local Finderist.",
+              "limitation": "See selgitus ei tähenda, et Mapsi mõõtmine on saadaval. Mittetoetatud mõõtmine ei tähenda puuduvat ettevõtet ega nullpositsiooni."
+            }
+          }
+        },
+        "local_finder_rank": {
+          "title": "Local Finderi positsioon",
+          "versions": {
+            "help-v1": {
+              "definition": "Kinnitatud kirje positsioon Google’i laiendatud kohalike tulemuste vaates, oma skaalal.",
+              "interpretation": "Hoia Local Finderi vaatlused eraldi tavaliste tulemuste ettevõtte kohtadest ja Mapsist.",
+              "limitation": "See selgitus ei võimalda Local Finderi mõõtmist. Teadmata või mittetoetatud vaatlused ei tõenda puudumist."
+            }
+          }
+        },
+        "average_ranked_position": {
+          "title": "Positsioonil olevate sihtobjektide keskmine positsioon",
+          "versions": {
+            "help-v1": {
+              "definition": "Keskmine positsioon sihtobjektide hulgas, millel on kinnitatud positiivne positsioon ühes ühilduvas ulatuses ja positsiooniskaalas.",
+              "interpretation": "Loe keskmise kõrval positsiooniga sihtobjektide arvu ja katvust.",
+              "limitation": "Kui sihtobjekti ei leitud või selle tulemus on teadmata, ei määrata sellele positsiooniks 0 ega 101. Ainuüksi mõõtmistulemuste kadumine ei tõenda paranemist."
+            }
+          }
+        },
+        "observation_time": {
+          "title": "Vaatluse aeg",
+          "versions": {
+            "help-v1": {
+              "definition": "Millal otsingutulemust vaadeldi, mitte millal raportit või vahemälu loeti.",
+              "interpretation": "Soovitud aeg, salvestamise aeg, mõõtmise aeg ja raporti seisu aeg tähendavad erinevaid asju.",
+              "limitation": "Vahemälust loetud tulemus ei loo uut vaatlust ega muuda vanu andmeid värskeks. Puuduvad ajaloolised ajatemplid jäävad teadmata."
+            }
+          }
+        },
+        "data_quality": {
+          "title": "Andmete kvaliteet ja katvus",
+          "versions": {
+            "help-v1": {
+              "definition": "Tuvastatud katvus kirjeldab kindlaksmääratud säilitatud mõõtmistulemusi; värske katvus nõuab lisaks selgesõnalist värskusreeglit.",
+              "interpretation": "Vaata oodatud, tuvastatud, värskete kindlaksmääratud, teadmata ja võrreldavate sihtobjektide arve eraldi. Võrreldavate sihtobjektide arv kirjeldab paaris sihtobjekte, mitte katvust.",
+              "limitation": "Teadmata värskus pole värske. Ebaõnnestunud katse võib esineda koos säilitatud eduka mõõtmistulemusega; kvaliteedinäitajad ei pruugi üksteist välistada."
+            }
+          }
+        },
+        "rank_movement": {
+          "title": "Võrreldav muutus",
+          "versions": {
+            "help-v1": {
+              "definition": "Muutus vaatluste vahel, millel on ühilduv ulatus, metoodika, identiteet ja tõendusmaterjal.",
+              "interpretation": "Loe võrreldavate paaride arvu ja algseid mõõtmiskuupäevi. Protsendipunkti muutus erineb suhtelisest protsendimuutusest.",
+              "limitation": "Puuduv võrdlusalus, muutunud ulatus, sisenemine, väljumine või taassisenemine pole tavaline numbriline liikumine. Üksnes koosseisu muutus ei tõenda paranemist."
+            }
+          }
+        },
+        "ranking_url": {
+          "title": "Vaadeldud ja soovitud URL",
+          "versions": {
+            "help-v1": {
+              "definition": "Tuvastatud URL on mõõtmisel leitud lehe aadress. Soovitud URL on seadistatud sihtaadress.",
+              "interpretation": "Kasuta ajaloolise kontrolli tulemust lugedes selle vaadeldud URL-i.",
+              "limitation": "Tänane ega soovitud URL ei saa asendada puuduvat ajaloolist tuvastatud URL-i. Puuduv tõendusmaterjal jääb kättesaamatuks."
+            }
+          }
+        },
+        "provider_cost": {
+          "title": "Teenusepakkuja kasutus ja kulu",
+          "versions": {
+            "help-v1": {
+              "definition": "Hinnang enne käivitamist erineb kinnitatud teenusepakkuja kasutusest või kulust pärast arveldust.",
+              "interpretation": "Vaata koguseid nende algses ühikus. Teenusepakkuja kulu, klienditasu ja rakenduse krediidid on eraldi näitajad.",
+              "limitation": "Otsingukvoot ei ole USD. Teadmata tasu ei ole null; vahemälust lugemine ei ole uus tasuline päring. Abiinfo ei päri kehtivaid hindu ega käivita kontrolle."
+            }
+          }
+        },
+        "measurement_depth": {
+          "title": "Tulemuste sügavus",
+          "versions": {
+            "help-v1": {
+              "definition": "Taotletud tulemuste ulatus erineb ulatusest, mille täielikkus on vaatlusega tõendatud.",
+              "interpretation": "Kui sihtobjekti ei leitud, võta arvesse mõõtmise ulatust, tulemuse tüüpi, positsiooniskaalat ja tõendeid mõõtmise täielikkuse kohta.",
+              "limitation": "Ainuüksi taotletud sügavus ei tõenda puudumist. Teadmata täielikkus jääb teadmata; orgaaniliste tulemuste täielikkus ei tõenda kohalike tulemuste ploki täielikkust."
+            }
+          }
+        },
+        "search_location": {
+          "title": "Otsingu asukoht",
+          "versions": {
+            "help-v1": {
+              "definition": "Koht, kus otsingut simuleeritakse; see erineb ettevõtte aadressist ja filiaali identiteedist.",
+              "interpretation": "Kui teenusepakkuja asendab asukoha, võrdle seadistatud ja tegelikku otsingu ulatust.",
+              "limitation": "Üks linna vaatlus ei kata selle linna kõiki punkte. Riigitaseme asendus ei tõenda tulemusi taotletud linnas."
+            }
+          }
+        },
+        "refresh_schedule": {
+          "title": "Ajakava ja värskendamine",
+          "versions": {
+            "help-v1": {
+              "definition": "Ajakava tellib uued vaatlused; vaate värskendamine loeb salvestatud aruandeandmeid.",
+              "interpretation": "Vaata algset vaatlusaega ja määratud värskuspoliitikat sõltumata sellest, millal vaadet värskendati.",
+              "limitation": "Abiinfo avamine või vidina lugemine ei käivita teenusepakkuja kontrolli, ei muuda ajakava ega muuda vahemälus olevat vaatlust uueks."
+            }
+          }
+        },
+        "visibility_top20": {
+          "title": "Orgaaniline nähtavus",
+          "versions": {
+            "visibility-top20-v1": {
+              "definition": "Versioonitud indeks orgaanilistest tulemustest esimesel 20 positsioonil.",
+              "interpretation": "Tõlgenda indeksit koos tuvastatud katvuse, värskete kindlaksmääratud sihtobjektide arvu ja võrreldavate sihtobjektidega.",
+              "limitation": "See ei ole liiklus ega müügivihjed. Teadmata tulemused ei tähenda kinnitatud puudumist; ainuüksi katvuse muutumine ei tõenda paranemist."
+            },
+            "visibility-top20-v2": {
+              "definition": "Otsingumahuga kaalutud positsioonitugevus Google’i Top 20-s.",
+              "interpretation": "100% tähendab, et iga mõõdetud märksõna on esimesel positsioonil. Arvesse lähevad ka Top 10 kontrollide kinnitatud positsioonid.",
+              "limitation": "Puuduvad tulemused jäävad teadmata, kui katvus ei tõenda puudumist kuni 20. positsioonini. Vaata selle skoori kõrval alati ka katvust."
+            }
+          }
+        },
+        "competitor_share_of_voice_top10": {
+          "title": "Konkurentide nähtavuse osakaal",
+          "versions": {
+            "bisibility-sov-top10-v2": {
+              "definition": "Valitud domeeni osakaal kõigi valitud domeenide otsingumahuga kaalutud lineaarsetest Top 10 skooridest.",
+              "interpretation": "Kõik domeenid kasutavad sama kvalifitseeritud märksõnarühma ja kaale. Vaata protsendi kõrval ka vaadeldud ja värsket katvust.",
+              "limitation": "See on valitud domeenide suhteline indeks, mitte turuosa, liiklus ega müügivihjed. Teadmata ja aegunud mõõtmistulemused jäetakse välja; kui koguskoor on null, protsenti ei kuvata. Versioon 2 muudab varasemat käsitlust puuduvate otsingumahtude ja poolikute mõõtmistulemuste korral."
+            }
+          }
+        }
+      }
+    },
+    "measurementSettings": {
+      "title": "Mõõtmisseaded",
+      "displayHelp": "Selle vaate muutmine, lugemine ega peitmine ei käivita mõõtmist ega muuda ajakava.",
+      "readOnly": "Saad seadeid vaadata. Mõõtmise ja ajakava muudatused ei ole saadaval.",
+      "manualOnly": "Ainult käsitsi mõõtmised; siin ajakava ei looda.",
+      "enabled": "Lubatud",
+      "paused": "Peatatud",
+      "unavailable": "Valik pole saadaval",
+      "invalidSettings": "Vaata märgitud seaded üle. Kasuta toetatud kellaaega, ajavööndit, kalendrivalikut ja hajutust vahemikus 0–120 minutit.",
+      "preview": "Vaata mõõtmise eelhinnangut",
+      "cancel": "Tühista",
+      "selectionChanged": "Valitud ulatus on muutunud. Sulge need seaded ja ava uuesti.",
+      "quoteReview": "Eelhinnangu ja ulatuse ülevaatus",
+      "scopeReview": "Seadistatud ja tegelik ulatus",
+      "configured": "Seadistatud ulatus",
+      "effective": "Tegelik ulatus",
+      "effectiveUnknown": "Tegelik ulatus on teadmata; seadistatud ulatus ei tõenda teenusepakkuja geolokatsiooni.",
+      "geoHelp": "Linn või punkt määrab ühe päringu ulatuse, mitte kogu piirkonna katvuse. Filiaali aadress ja otsingu asukoht on eraldi.",
+      "counts": "Märksõnu: {keywords}, sihtobjekte: {targets}, sobivaid sihtobjekte: {eligible}.",
+      "overlaps": "Selle valikuga kattuvad muud aktiivsed käivitused ({count}).",
+      "manualEstimate": "Ühe käsitsi käivituse hinnanguline kasutus",
+      "amountUnknown": "Teadmata kogus",
+      "estimateHelp": "Need on hinnangulised kasutusandmed iga teenusepakkuja algses ühikus. Osalised kogused hõlmavad ainult sihtobjekte, mille hinnang on teada. Teadmata väärtus ei tähenda nulli. Valuutasid ega ühikuid kokku ei liideta.",
+      "scheduleForecast": "Ajakava prognoos",
+      "calendarWindow": "Planeeritud toimumiskordi: {count} vahemikus {start}–{end} ({timezone}), serveri kalendri järgi.",
+      "nextRun": "Järgmine planeeritud käivitus: {time} ({timezone}).",
+      "nextRunUnknown": "Järgmist käivitust ei õnnestunud määrata.",
+      "noScheduleForecast": "Ajakava prognoos pole saadaval.",
+      "quoteMetadata": "Võimekus: {capability}; tariif: {rate}; eelhinnang aegub {expiry}.",
+      "budgetRecheck": "Eelarve- ja käivituskontrolle korratakse käivitamisel. Eelhinnang ei ole broneering ega lõplik tasu.",
+      "scheduleDraft": "Tulevane ajakava",
+      "scheduleHelp": "Selle mustandi muutmine ei muuda kehtivat ajakava. Salvestamine muudab tulevasi käivitusi ega käivita kunagi kohest kontrolli.",
+      "manualLaunch": "Käivita käsitsi mõõtmine",
+      "manualConsent": "Vaatasin selle täpse ulatuse ja algühikus hinnangu üle ning taotlen ühte käsitsi käivitust.",
+      "launch": "Taotle käsitsi käivitust",
+      "saveSchedule": "Salvesta tulevase ajakava muudatus",
+      "scheduleConsent": "Vaatasin kalendri ja hinnangud üle ning rakendan selle muudatuse tulevastele käivitustele.",
+      "saveScheduleButton": "Salvesta tulevane ajakava",
+      "recoverLaunch": "Taasta sama käivitustaotlus",
+      "recoverSchedule": "Taasta sama ajakava salvestus",
+      "actionFailed": "Toimingut ei õnnestunud kinnitada. Sinu mustand on alles.",
+      "revisionConflict": "Seadete versioon on muutunud: mustand {base}, kehtiv {current}.",
+      "reviewConflictHelp": "Võrdle kehtivaid seadeid oma mustandiga. Mustandi allesjätmine võtab aluseks ülevaadatud versiooni ja nõuab uut eelhinnangut.",
+      "reviewCurrent": "Värskenda kehtivaid seadeid",
+      "keepDraftNewRevision": "Jäta mustand ülevaadatud versiooniga alles",
+      "current": "Kehtiv",
+      "yourDraft": "Sinu mustand",
+      "fields": {
+        "provider": "Teenusepakkuja",
+        "surface": "Google’i tulemused",
+        "geo": "Otsingu asukoht",
+        "language": "Otsingukeel",
+        "device": "Seade",
+        "depth": "Taotletud sügavus",
+        "enabled": "Luba tulevased ajastatud mõõtmised",
+        "frequency": "Sagedus",
+        "timezone": "Ajakava ajavöönd",
+        "timeOfDay": "Kohalik aeg (HH:mm)",
+        "jitter": "Hajutus (min)",
+        "weekday": "Nädalapäev",
+        "dayOfMonth": "Kuu päev",
+        "cron": "Kohandatud cron-avaldis"
+      },
+      "devices": {
+        "desktop": "Lauaarvuti",
+        "mobile": "Mobiil"
+      },
+      "surfaces": {
+        "web_serp": "Google’i veebitulemused",
+        "maps": "Google Maps",
+        "local_finder": "Google Local Finder"
+      },
+      "geoKinds": {
+        "country": "Riik",
+        "region": "Piirkond",
+        "city": "Linn",
+        "point": "Punkt"
+      },
+      "cadences": {
+        "daily": "Iga päev",
+        "weekly": "Iga nädal",
+        "monthly": "Iga kuu",
+        "custom_cron": "Kohandatud cron"
+      },
+      "weekdays": {
+        "Monday": "esmaspäev",
+        "Tuesday": "teisipäev",
+        "Wednesday": "kolmapäev",
+        "Thursday": "neljapäev",
+        "Friday": "reede",
+        "Saturday": "laupäev",
+        "Sunday": "pühapäev"
+      },
+      "units": {
+        "cents": "senti",
+        "searches": "otsingut",
+        "test": "testühikut"
+      },
+      "certainty": {
+        "estimate": "Hinnang",
+        "partial": "Teadaolev vahesumma (teadmata hinnanguga sihtobjekte: {count})",
+        "unknown": "Hinnang on teadmata (sihtobjekte: {count})"
+      },
+      "sources": {
+        "project": "Päritud projektist",
+        "schedule": "Päritud ajakavast",
+        "keyword": "Päritud märksõnalt",
+        "explicit": "Otsene ülekirjutus",
+        "unknown": "Allikas teadmata"
+      },
+      "basis": {
+        "resolved_request": "Tegelikud valikud kirjeldavad lõplikku planeeritud päringut, mitte kinnitatud Google’i geolokatsiooni.",
+        "retained_observation": "Tegelik ulatus viitab salvestatud vaatluse tõenditele, mitte järgmise käivituse kinnitusele.",
+        "unknown": "Tegeliku ulatuse tõendid puuduvad."
+      },
+      "effectiveAt": "Ulatuse tõendite vaatlusaeg: {time}.",
+      "degradation": {
+        "none": "Ulatuse täpsuse langusest ei teatatud. See ei kinnita tulevaste tulemuste täielikkust.",
+        "location_coarsened": "Tegelik asukoht oli seadistatust üldisem; see ei ole võrreldav seadistatud linna või punktiga.",
+        "location_unverified": "Teenusepakkuja asukohta ei kinnitatud.",
+        "language_unverified": "Tegelikku otsingukeelt ei kinnitatud.",
+        "device_unverified": "Tegelikku seadet ei kinnitatud.",
+        "point_unverified": "Tegelikku punkti ei tõendatud; ära eelda täpse punkti katvust.",
+        "scope_unknown": "Tegelik ulatus on teadmata."
+      },
+      "phases": {
+        "previewing": "Eelhinnangu laadimine…",
+        "launching": "Käivituse taotlemine…",
+        "saving_schedule": "Ajakava muudatuse salvestamine…",
+        "launch_unknown": "Käivituse tulemus on teadmata. Hoia see taotlus alles ja taasta sama võtmega. Ära loo uut tasulist päringut.",
+        "schedule_unknown": "Salvestamise tulemus on teadmata. Hoia see muudatus alles ja taasta see enne uut salvestamist.",
+        "started": "Käivitus on taotletud; see ei ole veel kinnitatud teenusepakkuja kasutus.",
+        "saved": "Tulevane ajakava on salvestatud. Käsitsi tehtavat kontrolli ei käivitatud.",
+        "error": "Eelhinnangut ei õnnestunud laadida. Sinu mustand on alles.",
+        "conflict": "Seadete konflikt nõuab kehtivate andmete ülevaatamist.",
+        "blocked": "Toiming on blokeeritud.",
+        "saving_intent": "Tulevaste vaikeväärtuste salvestamine…",
+        "intent_unknown": "Salvestamist ei õnnestunud kinnitada. Taasta sama toiming enne ulatuse muutmist."
+      },
+      "blocks": {
+        "no_provider": "Ühtegi ühendatud teenusepakkujat pole saadaval.",
+        "provider_disabled": "Seadistatud ühendus on keelatud.",
+        "needs_reauth": "Seadistatud ühendus vajab autoriseerimist.",
+        "unsupported_surface": "See adapter ei toeta valitud otsingupinda.",
+        "capability_changed": "Võimekuse versioon on muutunud; vaata teenusepakkuja ja otsingupind üle ning koosta eelhinnang uuesti.",
+        "unsupported_device": "Valitud seade ei ole toetatud.",
+        "unsupported_geo": "Valitud asukoht ei ole toetatud.",
+        "unsupported_language": "Valitud otsingukeel ei ole toetatud.",
+        "unsupported_depth": "Valitud sügavus ei ole toetatud.",
+        "ambiguous_capability": "Võimekuse tõendid on mitmeti mõistetavad; ühtegi valikut ei tehta automaatselt.",
+        "settings_conflict": "Seaded on muutunud; vaata kehtiv versioon üle ja koosta eelhinnang uuesti.",
+        "preview_required": "Telli ja vaata esmalt üle kehtiv eelhinnang.",
+        "invalid_quote": "Eelhinnangul puuduvad kehtivad ulatuse, kulu või kalendri tõendid. Koosta eelhinnang uuesti.",
+        "preview_expired": "Eelhinnang on aegunud. Koosta eelhinnang uuesti.",
+        "preview_mismatch": "Ulatus või hind on muutunud. Koosta eelhinnang uuesti.",
+        "rate_changed": "Tariifi versioon on muutunud. Koosta eelhinnang uuesti.",
+        "rate_unavailable": "Kehtiv tariifi versioon pole saadaval. Hinda ei eeldata.",
+        "budget_missing": "Nõutud eelarve puudub.",
+        "budget_exhausted": "Kehtiv eelarve on ammendunud.",
+        "usage_reconciliation_required": "Enne tasulisi toiminguid tuleb kasutusandmed ühtlustada.",
+        "duplicate": "See valik on juba aktiivses käivituses.",
+        "budget_blocked": "Eelarve blokeerib selle käivituse.",
+        "nothing_eligible": "Selleks käsitsi käivituseks ei sobi ükski sihtobjekt.",
+        "payment_already_executed": "Seda makset on käivituse jaoks juba kasutatud.",
+        "payment_unavailable": "Selle teenusepakkuja makseandmed pole saadaval. Kontrolli makseallikat jaotises „Kasutus“.",
+        "cost_limit_exceeded": "Hinnanguline toiming ületab kululimiidi.",
+        "sample_project": "Näidisprojektides ei saa tasulisi mõõtmisi käivitada.",
+        "preview_failed": "Eelhinnangut ei õnnestunud laadida. Sinu mustand on alles.",
+        "action_failed": "Toimingut ei õnnestunud kinnitada.",
+        "invalid_settings": "Server lükkas need seaded salvestamata tagasi.",
+        "forbidden": "Sul pole õigust neid seadeid muuta.",
+        "unsupported_capability": "Server lükkas mittetoetatud võimekuse tagasi.",
+        "measurement_policy_unconfigured": "Enne uute kontrollide käivitamist seadista mõõtmispoliitika.",
+        "measurement_policy_unsupported": "Mõõtmispoliitika ei vasta enam praegustele adapteritele. Vaata see üle ja seadista uuesti.",
+        "save_intent_first": "Salvesta esmalt asukoha, keele või seadme vaikeväärtused ja vaata seejärel ajakava uuesti üle.",
+        "scheduler_calendar_unavailable": "Praeguse ajastaja režiimi prognoos pole saadaval. Käsitsi käivitused ja ajakava peatamine jäävad kättesaadavaks."
+      },
+      "recoverIntent": "Taasta sama vaikeväärtuste salvestus",
+      "hostSchedule": "Ülevaadatav ajakava",
+      "intentConsent": "Vaatasin tulevased vaikeväärtused ja võimalikud teadmata hinnangud üle.",
+      "scheduleScope": "Kogu ajakava – märksõnu: {keywords}, sihtobjekte: {targets} (asukohti: {locations}, keeli: {languages}, seadmeid: {devices}).",
+      "hostUnavailable": {
+        "measurement_policy_unconfigured": "Enne käivituse ülevaatamist seadista mõõtmispoliitika.",
+        "measurement_policy_unsupported": "Salvestatud poliitika tuleb praeguse teenusepakkuja adapteri jaoks üle vaadata.",
+        "source_unavailable": "Sihtobjekti või teenusepakkuja praegused seaded pole kättesaadavad.",
+        "settings_revision_unavailable": "Praegust seadete versiooni ei saa selles vaates kuvada.",
+        "default_geo_unavailable": "Vaikimisi asukoht ei ole aktiivsel turul saadaval.",
+        "defaults_missing": "Projekti vaikeväärtused on seadistamata.",
+        "needs_reauth": "Teenusepakkuja ühendus vajab uuesti autentimist.",
+        "provider_disabled": "Teenusepakkuja ühendused on keelatud.",
+        "provider_disconnected": "Ükski teenusepakkuja ühendus pole valmis.",
+        "provider_missing": "Ühtegi teenusepakkuja ühendust pole seadistatud.",
+        "unsupported_capability": "Valitud adapteri võimekus pole saadaval."
+      },
+      "intentScopeHelp": "Muudatus ei lisa sihtobjekte ega määra olemasolevaid ümber. Projekti mõõtmissügavuse pärivaid sihtobjekte: {count}.",
+      "intentHelp": "Asukoht, keel ja seade kehtivad uutele sihtobjektidele. Projekti mõõtmissügavus kehtib sihtobjektidele, mis selle pärivad. Salvestamisel jäävad olemasolevad sihtobjektid samaks ja kontrolli ei käivitata. Teenusepakkuja valid käsitsi käivituse või valitud ajakava jaoks.",
+      "existingCalendar": "Kehtiva ajakava faas",
+      "intentForecastUnknown": "Päritud sügavuse muutmise tulevane korduv kasutus on teadmata. Käsitsi käivituse ja valitud ajakava eelhinnangud on eraldi.",
+      "readFailed": "Kehtivaid seadeid ei õnnestunud laadida. Sinu mustand on alles.",
+      "configurePolicy": "Seadista mõõtmispoliitika",
+      "saveIntent": "Salvesta projekti vaikeväärtused",
+      "quoteExpires": "Eelhinnang kehtib kuni {expiry}.",
+      "saveIntentButton": "Salvesta vaikeväärtused",
+      "defaultDepthReview": "Praegune projekti sügavus: {current}. Nende vaikeväärtuste salvestamisel võetakse kasutusele {chosen}.",
+      "capabilityEvidence": {
+        "title": "Mida see adapter suudab säilitada",
+        "retained_provider_ids": "Püsivad teenusepakkuja ID-d on saadaval ainult siis, kui need on salvestatud tulemustes olemas.",
+        "unavailable": "See adapter ei paku püsivaid koha ID-sid.",
+        "organic_group_and_provider_axes_when_retained": "Orgaanilise rühma järjekord ja teenusepakkuja positsiooniteljed jäävad salvestamisel eraldiseisvaks.",
+        "organic_group": "See adapter pakub orgaanilise rühma järjekorda.",
+        "coverage": "Katvust tõendatakse iga tulemuse tüübi kohta eraldi jäädvustatud vaatluse metaandmetega.",
+        "pagination": "Puudumise tõendamiseks on vaja jäädvustatud täielikku algusosa; ainuüksi taotletud sügavusest ei piisa.",
+        "freshness": "Värskus nõuab jäädvustatud poliitikat ja teenusepakkuja ajatemplit. Puuduv tõend jääb teadmata."
+      },
+      "excluded": {
+        "paused": "Peatatud ajakava",
+        "manual": "Ainult käsitsi ajakava",
+        "in_progress": "Juba käimas",
+        "no_provider": "Käivitatav teenusepakkuja puudub",
+        "other_project": "Väljaspool seda projekti",
+        "keyword_archived": "Arhiveeritud märksõna",
+        "market_inactive": "Mitteaktiivne turg"
+      },
+      "excludedTitle": "Välja jäetud sihtobjektid",
+      "impact": {
+        "scope_changed": "Asukoha, keele, seadme või otsingupinna muutmine nõuab enne ajaloolist võrdlust sõltumatut definitsiooni tõendit. Vanad vaatlused säilitatakse.",
+        "policy_changed": "Sügavus- või teenusepakkuja poliitika on muutunud. Võrreldavus sõltub salvestatud definitsioonidest ega tulene sellest eelvaatest.",
+        "cadence_only": "Muutus ainult sagedus. Sihtmärkide ulatus säilib; ajalooline kvaliteet sõltub endiselt jäädvustatud definitsioonidest.",
+        "unchanged": "Valitud ulatus ja sagedus ühtivad alusväärtustega. Ajalooline kvaliteet sõltub endiselt jäädvustatud definitsioonidest."
+      },
+      "recovery": {
+        "provider": "Vaata teenusepakkuja ühendus üle",
+        "market": "Vaata aktiivsed turud üle",
+        "defaults": "Vaata projekti vaikeväärtused üle",
+        "policy": "Seadista mõõtmispoliitika",
+        "review": "Laadi kehtivad seaded uuesti"
+      },
+      "runAccepted": "Käivitus on salvestatud – märksõnu: {keywords}, sihtobjekte: {targets}.",
+      "runReceipt": "Salvestatud käivituse kinnitus",
+      "runReceiptHelp": "Järjekorras töö ei ole veel lõpetatud vaatlus. Ava salvestatud käivitus, et näha vastu võetud, blokeeritud või edasi lükatud üksuste tulemusi.",
+      "runStatuses": {
+        "planned": "Planeeritud",
+        "blocked": "Blokeeritud",
+        "queued": "Järjekorras",
+        "running": "Käimas",
+        "cancelling": "Tühistamine taotletud",
+        "completed": "Lõpetatud",
+        "cancelled": "Tühistatud"
+      },
+      "viewRun": "Ava käivituse tulemused"
+    },
+    "nativeUsage": {
+      "estimated": "Hinnanguline kasutus",
+      "usage": "Kasutus",
+      "monthly": "Igakuine kasutus",
+      "unknown": "Teadmata",
+      "operations": "{count, plural, one {# toiming} other {# toimingut}}",
+      "belowCent": "< 0,01 $",
+      "monthlyEstimate": "Hinnanguline igakuine kasutus: {usage}",
+      "delta": "Igakuise kasutuse muutus: {usage}"
+    },
+    "operationRow": {
+      "days": "{count, plural, one {päev} other {päeva}}",
+      "actions": {
+        "cancel": {
+          "label": "Tühista",
+          "tip": "Peatab veel saatmata kontrollid. Juba teenusepakkujale saadetud kontrollid lõpetatakse ja arveldatakse."
+        },
+        "pause": {
+          "label": "Peata",
+          "tip": "Peatab impordi pärast praegust kuud. Juba imporditud andmeid ei kustutata."
+        },
+        "reconnect": {
+          "label": "Ühenda uuesti",
+          "tip": "Ühenda Search Console selle vara jaoks uuesti."
+        },
+        "resume": {
+          "label": "Jätka",
+          "tip": "Lisab selle impordi tagasi salvestatud järjekorda."
+        },
+        "retry": {
+          "label": "Proovi uuesti",
+          "tip": "Proovib seda sama toimingut salvestatud olekust uuesti."
+        }
+      },
+      "etaMinutes": "~{count, plural, one {# min jäänud} other {# min jäänud}}",
+      "etaSeconds": "~{count, plural, one {# s jäänud} other {# s jäänud}}",
+      "items": "üksust",
+      "nextCheck": "{kind} kontroll {when}",
+      "nextCheckFirst": "Esimene",
+      "nextCheckNext": "Järgmine",
+      "provider": "Teenusepakkuja",
+      "relative": {
+        "dueNow": "käivitub kohe",
+        "inDays": "{count, plural, one {# päeva} other {# päeva}} pärast",
+        "inHours": "{count, plural, one {# tunni} other {# tunni}} pärast",
+        "inMinutes": "{count, plural, one {# minuti} other {# minuti}} pärast"
+      },
+      "progress": "{title}: {processed, number}/{total, number} {unit} töödeldud, {completed, number} lõpetatud, {failed, number} ebaõnnestus, {deferred, number} edasi lükatud",
+      "states": {
+        "budget": "Kuulimiit on täis{hasResumeDate, select, no { – ülejäänud üksused jäetakse vahele.} other { – ülejäänud jäetakse vahele kuni {resumeDate}.}}",
+        "cancelled": "{hasActor, select, no {Tühistatud – varem valminud tulemused jäävad alles.} other {Tühistas {actor} – varem valminud tulemused jäävad alles.}}",
+        "cancelling": "Tühistamisel – teenusepakkujale juba saadetud kontrollid viiakse siiski lõpule.",
+        "deferred": "Teenusepakkuja päringulimiidi tõttu edasi lükatud – neid proovitakse uuesti järgmisel ajastatud käivitusel.",
+        "failed": "Midagi ei valminud – {provider} lükkas kõik päringud tagasi.",
+        "notConfirmed": "Käivitus lõppes, kuid selle tulemust ei kinnitatud.",
+        "partial": "Lõppes {failed, plural, one {# veaga} other {# veaga}} – uuesti proovimisel saadetakse ainult need.",
+        "queued": "Esimese kontrolli alguse ootel.",
+        "quota": "{provider} kvoot on täis. Import jätkub automaatselt, kui see on taas lubatud.",
+        "retrying": "Ebaõnnestunud kontrollide uuesti proovimine{hasEta, select, no {.} other { – {eta}.}}",
+        "running": "{provider} tagastab tulemusi{hasEta, select, no {.} other { – {eta}.}}",
+        "succeeded": "Kõik üksused on lõpetatud.",
+        "worker": "Imporditöötleja olek viibib. Uuesti kontrollimiseks värskenda."
+      }
+    },
+    "personalViews": {
+      "latestRevision": "Uusim versioon",
+      "openLatest": "Ava uusim vaade uuel vahekaardil",
+      "reloadLatest": "Laadi uusim versioon uuesti",
+      "reviewLatest": "Jäta mustand alles ja kasuta uusimat versiooni",
+      "cancel": "Tühista",
+      "conflict": "See vaade on muutunud. Vaata enne salvestamist üle uusim versioon.",
+      "delete": "Kustuta vaade",
+      "discard": "Loobu muudatustest",
+      "failed": "Vaadet ei õnnestunud salvestada. Sinu muudatused on alles.",
+      "general": "Üldine",
+      "modified": "Salvestamata muudatused",
+      "name": "Nimi",
+      "personal": "Isiklik",
+      "project": "Projekt",
+      "save": "Salvesta",
+      "saveAs": "Salvesta kui",
+      "saved": "Salvestatud",
+      "saveChanges": "Salvesta muudatused",
+      "saving": "Salvestamine",
+      "setDefault": "Määra minu vaikevaateks",
+      "unavailableDefault": "Sinu salvestatud vaikevaade pole saadaval. Kuvatakse vaade „Üldine“.",
+      "unavailableView": "See vaade pole saadaval. Ulatuse muutmiseks vali vaade „Üldine“.",
+      "visibility": "Nähtavus",
+      "unavailable_scope": "See ulatus pole saadaval. Vali mõni teine vaade või eemalda kättesaamatu filter.",
+      "invalid_url": "Link sisaldab vigaseid filtreid. Paranda link või vali vaade „Üldine“.",
+      "unavailable_view": "See vaade pole saadaval. Ulatuse muutmiseks vali vaade „Üldine“.",
+      "columnOrder": "Veergude järjekord",
+      "moveUp": "Liiguta üles",
+      "moveDown": "Liiguta alla",
+      "privateUnavailable": "Privaatsed vaated pole veel saadaval.",
+      "privateSharing": "Selle vaate jagamiseks projektiga vali „Projekt“."
+    },
+    "projectItemNotFound": {
+      "backToProjects": "Tagasi projektide juurde",
+      "description": "See projekt on avatud, kuid lingil olev leht ei kuulu selle juurde. Üksus võib olla kustutatud või aadress aegunud.",
+      "footnote": "404 – Ei leitud",
+      "pageTitle": "Seda lehte ei õnnestunud leida",
+      "title": "Lehte ei leitud"
+    },
+    "providerAccess": {
+      "connect": "Nende väljade kasutamiseks vali andmeallikas.",
+      "supported": "Toetatud teenusepakkujad: {providers}.",
+      "unavailable": "Ühenduste kontrollimiseks ja alustamiseks ava „Teenusepakkujad“.",
+      "action": "Ava teenusepakkujad",
+      "reconnect": "Nende väljade kasutamiseks ühenda valitud andmeallikas uuesti.",
+      "reconnectAction": "Ühenda teenusepakkuja uuesti",
+      "emptyTitle": "Vali andmeallikas",
+      "reconnectTitle": "Ühenda valitud andmeallikas uuesti",
+      "emptyDescription": "Otsingu käivitamiseks vali toetatud andmeallikas jaotises „Teenusepakkujad“.",
+      "reconnectDescription": "Enne uue otsingu käivitamist ühenda valitud andmeallikas jaotises „Teenusepakkujad“ uuesti.",
+      "connectAction": "Vali andmeallikas",
+      "askAdmin": "Palu projekti administraatoril valida andmeallikas, enne kui kontrollid saavad alata.",
+      "unavailableTitle": "Vali andmeallikas"
+    },
+    "rankEvidence": {
+      "position": "Positsioon {position, number}",
+      "partialNoMatch": "Poolikutes tulemustes vaste puudub",
+      "noMatch": "Vaste puudub",
+      "partialUnknownDepth": "Poolikud tulemused; kontrollitud sügavus teadmata",
+      "partialDepth": "Poolik · kuni #{depth, number}",
+      "originalTime": "Algne kontroll: {date}",
+      "costUnknown": "Kulu jääb teadmata",
+      "recovered": "Taastatud"
+    },
+    "rankPreflight": {
+      "budget": "Eelarve",
+      "budgetBlocked": "See käivitus on peatatud, sest eelarve on täis.",
+      "cancel": "Tühista",
+      "configuredProvider": "Peamiseks teenusepakkujaks on määratud {provider}.",
+      "couldNotLoad": "Käivituse hinnangut ei õnnestunud laadida. Proovi uuesti.",
+      "couldNotRefresh": "Hinnangut ei õnnestunud uuendada. Proovi uuesti.",
+      "couldNotStart": "Seda käivitust ei õnnestunud alustada. Proovi uuesti.",
+      "depth": "Sügavus",
+      "depthAria": "Tulemuste sügavus",
+      "devices": "{count, plural, one {# seade} other {# seadet}}",
+      "duplicate": "Kõiki valitud märksõnu kontrollib praegu juba teine käivitus, seega pole midagi alustada.",
+      "editBudget": "Muuda eelarvet",
+      "noProvider": "Teenusepakkuja puudub",
+      "noProviderBlocked": "Enne nende kontrollide käivitamist vali jaotises „Teenusepakkujad“ andmeallikas.",
+      "openIntegrations": "Ava teenusepakkujad",
+      "openRun": "Ava käivitus",
+      "pricePerTarget": "hind sihtobjekti kohta",
+      "primaryProvider": "Peamine teenusepakkuja",
+      "primaryProviderAria": "Peamine teenusepakkuja",
+      "paymentUnavailable": "Selle teenusepakkuja makseandmed pole saadaval. Kontrolli makseallikat jaotises „Kasutus“.",
+      "previewChanged": "Käivituse andmed on muutunud. Kehtiva hinnangu vaatamiseks värskenda.",
+      "runInProgress": "Käivitus on pooleli",
+      "runOptions": "Käivituse valikud",
+      "runScope": "Käivituse ulatus",
+      "markets": "{count, plural, one {# turg} other {# turgu}}",
+      "startRun": "Alusta käivitust",
+      "sampleProject": "Näidisprojektides ei tehta päris kontrolle.",
+      "scopeDescription": "Teenusepakkujale ei saadeta midagi enne, kui alustad.",
+      "scopeEquation": "{keywords, plural, one {# märksõna} other {# märksõna}} · {market} · {devices} = {targets, plural, one {# sihtobjekt} other {# sihtobjekti}}",
+      "scopeMany": "Kontrolli {count, plural, one {# valitud märksõna} other {# valitud märksõna}} turul {market}",
+      "scopeOne": "Kontrolli märksõna {keyword} turul {market}",
+      "scopeSubtitle": "Vaata enne alustamist ulatus üle.",
+      "starting": "Alustamine...",
+      "topDepth": "Top {depth, number}",
+      "alreadyScheduled": "Juba ajastatud",
+      "cancelRun": "Tühista käivitus",
+      "cancellingRun": "Tühistamine...",
+      "couldNotCancel": "Seda käivitust ei õnnestunud tühistada. Proovi uuesti.",
+      "overlapCancelHint": "Tühista see käivitus või jäta mõlemad alles ja maksa nende positsioonide eest topelt.",
+      "overlapKeepHint": "Selle käivituse alustamisel maksad nende positsioonide eest topelt.",
+      "overlapMessage": "{count, plural, one {# neist märksõnadest on} other {# neist märksõnadest on}} samuti käivituses, mis on {status, select, planned {planeeritud ajaks {time}} running {käimas} cancelling {tühistamisel} blocked {blokeeritud} other {järjekorras}}.",
+      "overlapMore": "+{count, plural, one {# käivitus} other {# käivitust}} lisaks",
+      "runMarket": "Käivita kontrollid kogu turule",
+      "scopeMarket": "Kontrolli kõiki märksõnu turul {market}",
+      "marketDescription": "Hõlmab kõiki selle turu jälgitavaid märksõnu ja seadmeid sõltumata tabeli filtritest või lehest. Sinu jälgimise ajakava ei muutu.",
+      "runCounts": "{keywords, plural, one {# märksõna} other {# märksõna}} · {targets, plural, one {# kontroll} other {# kontrolli}}",
+      "nothingToCheck": "Selles ulatuses pole kontrollitavaid märksõnu.",
+      "startUnconfirmed": "Käivituse vastus läks kaduma. Proovi uuesti, et taastada sama käivitus ilma seda kaks korda alustamata.",
+      "refreshEstimate": "Värskenda hinnangut",
+      "maximumCost": "See on käivituse maksimaalne kulu. Märksõna, mis oli varem positsioonil ja nüüd puudub või mille päring ei andnud tulemusi, kontrollitakse veel korra; enamik kontrolle maksab poole vähem.",
+      "marketInactive": "See turg ei ole enam aktiivne. Aktiveeri see enne kontrolli alustamist.",
+      "keywordsArchived": "Need märksõnad on arhiveeritud. Teise ulatuse valimiseks värskenda lehte.",
+      "measurementPolicy": "Mõõtmispoliitika",
+      "configureMeasurementPolicy": "Seadista poliitika",
+      "measurementPolicyUnconfigured": "Enne uute kontrollide käivitamist seadista mõõtmispoliitika.",
+      "measurementPolicyUnsupported": "Mõõtmispoliitika ei vasta enam praegustele adapteritele. Vaata see üle ja seadista uuesti.",
+      "nextScheduledCheck": "Järgmine ajastatud kontroll",
+      "futureScheduledCheck": "{count, plural, one {# neist märksõnadest} other {# neist märksõnadest}} on kavas kontrollida ({time}). Võid kontrollida ka kohe."
+    },
+    "realtime": {
+      "newResults": "Uued tulemused",
+      "show": "Kuva"
+    },
+    "reviewedDefaults": {
+      "title": "Vaata tulevased vaikeväärtused üle",
+      "scope": "{place}, {language}, {device}; sügavus {depth}.",
+      "cadence": "{frequency}; {timezone}; cron {cron}; hajutus {jitter} min.",
+      "impact": "Olemasolevaid sihtobjekte ei määrata ümber ja uusi ei lisata. Projekti mõõtmissügavuse pärivaid sihtobjekte: {count}.",
+      "estimateUnknown": "Selle sügavuse muudatuse tulevane korduv kasutus on teadmata. Vaata iga tasuline käivitus eraldi üle.",
+      "estimateUnchanged": "Päritud sügavuse kasutus ei muutu. See salvestus ei käivita mõõtmist.",
+      "policyUnknown": "Mõõtmispoliitika pole saadaval. Tulevaste vaikeväärtuste salvestamine ei seadista seda ega luba tasulisi käivitusi.",
+      "expiry": "See ülevaatus aegub: {time}.",
+      "consent": "Vaatasin need täpsed tulevased vaikeväärtused ja võimaliku teadmata kasutuse üle.",
+      "recover": "Salvestamise tulemus ei ole kinnitatud. Taasta enne muutmist sama käsk.",
+      "retry": "Taasta sama salvestus",
+      "review": "Vaata muudatused üle",
+      "confirmSave": "Kinnita ülevaadatud salvestus",
+      "stopAtMatch": "Lõpeta kontroll, kui sihtobjekt on leitud.",
+      "scanFullDepth": "Jätka kogu ülevaadatud sügavuse ulatuses."
+    },
+    "runStatuses": {
+      "rank": {
+        "planned": {
+          "description": "Käivitus ootab ajastatud aega."
+        },
+        "blocked": {
+          "description": "Käivituse peatab probleem, näiteks ammendunud eelarve või puuduv teenusepakkuja."
+        },
+        "queued": {
+          "description": "Käivitus on vastu võetud ja ootab esimest kontrolli."
+        },
+        "running": {
+          "description": "Sihtobjektide kontroll on pooleli."
+        },
+        "cancelling": {
+          "description": "Käivitus peatub, kui alustatud kontrollid lõpevad."
+        },
+        "succeeded": {
+          "description": "Iga sihtobjekti kohta saadi tulemus."
+        },
+        "partial": {
+          "description": "Osa sihtobjekte sai tulemuse, osa jäi tulemuseta."
+        },
+        "deferred": {
+          "description": "Sihtobjektide kontroll lükati edasi ja selle eest tasu ei võetud."
+        },
+        "failed": {
+          "description": "Ühegi sihtobjekti kohta ei saadud tulemust, sest kontrollid ebaõnnestusid või jäeti vahele."
+        },
+        "cancelled": {
+          "description": "Käivitus peatati taotlusel ja juba saadud tulemused jäävad alles."
+        },
+        "not_confirmed": {
+          "description": "Käivitus lõppes, kuid sellel puudub salvestatud tulemus."
+        },
+        "skipped": {
+          "description": "Aktiivseid märksõnu pole"
+        }
+      },
+      "searchConsole": {
+        "queued": {
+          "label": "Järjekorras",
+          "description": "Import ootab algust."
+        },
+        "importing": {
+          "label": "Importimine",
+          "description": "Import toob Google’ist otsinguandmeid."
+        },
+        "paused": {
+          "label": "Peatatud",
+          "description": "Kasutaja peatas impordi, kuni keegi seda jätkab."
+        },
+        "waiting_for_google": {
+          "label": "Google’i ootel",
+          "description": "Google piirab päringuid ja import jätkub võimalusel automaatselt."
+        },
+        "reconnect_required": {
+          "label": "Vajalik uuesti ühendamine",
+          "description": "Impordi jätkamiseks ühenda Search Console uuesti."
+        },
+        "waiting_for_data": {
+          "label": "Andmete ootel",
+          "description": "Google’il pole selle vara kohta veel lõplikke otsinguandmeid."
+        },
+        "delayed": {
+          "label": "Viibib",
+          "description": "Import ei saa jätkuda, sest selle töötleja pole saadaval."
+        },
+        "failed": {
+          "label": "Ebaõnnestus",
+          "description": "Viimane impordikatse ebaõnnestus ja vajab uuesti proovimist."
+        },
+        "completed": {
+          "label": "Lõpetatud",
+          "description": "Import on lõpetatud."
+        },
+        "status_unavailable": {
+          "label": "Olek pole saadaval",
+          "description": "Rakendus ei saa praegu impordi olekut lugeda."
+        }
+      }
+    },
+    "scheduleName": {
+      "custom": "Kohandatud · {expression}",
+      "daily": "Iga päev {time}",
+      "monthly": "Iga kuu · {day} {time}",
+      "noFixedTime": "Kindla kellaajata",
+      "weekly": "Iga nädal · {weekday} {time}"
+    },
+    "schedulerUpgrade": {
+      "title": "{count, plural, one {# märksõna vajab ajakava ülevaatust} other {# märksõna vajab ajakava ülevaatust}}",
+      "detail": "Automaatsed kontrollid on nende märksõnade jaoks peatatud. Vali neile ajakava jaotises „Ajakavad“. Teised märksõnad jätkavad seadistatud viisil.",
+      "review": "Kuva mõjutatud märksõnad",
+      "schedules": "Ava ajakavad",
+      "affected": "Mõjutatud märksõnad",
+      "detailShort": "Automaatsed kontrollid on peatatud, kuni valid ajakava.",
+      "reviewShort": "Kuva märksõnad"
+    },
+    "setupVideo": {
+      "fallback": "Sinu brauser ei toeta videot.",
+      "open": "Ava video"
+    },
+    "siteNotFound": {
+      "backToApp": "Tagasi rakendusse",
+      "description": "Jälgisime iga URL-i, mille leidsime, ja see ei jõudnud positsioonile. See võib olla teisaldatud või seda pole kunagi olemas olnud.",
+      "docsLink": "Ikka ummikus? Loe dokumentatsiooni",
+      "goToHomepage": "Mine avalehele",
+      "goToSignIn": "Mine sisselogimislehele",
+      "kicker": "404 – EI LEITUD",
+      "statusLabel": "HTTP 404",
+      "terminalNote": "proovi hoopis ühte neist",
+      "title": "Seda lehte pole indeksis"
+    },
+    "tokens": {
+      "githubRepository": "GitHubi repositoorium",
+      "githubStars": "{count, plural, one {# täht} other {# tähte}} GitHubis",
+      "remove": "Eemalda {value}"
+    },
+    "usageViews": {
+      "summary": {
+        "asOf": "Seisuga",
+        "title": "Kasutus",
+        "customerCharges": "Klienditasud",
+        "loading": "Kasutuse kokkuvõtte laadimine.",
+        "empty": "Sel perioodil kasutus puudub.",
+        "forbidden": "Sul pole õigust selle ulatuse kasutust vaadata.",
+        "failed": "Kasutuse kokkuvõte pole praegu saadaval.",
+        "incomplete": "Kokkuvõte ei katnud kogu perioodi. Kitsenda perioodi ja proovi uuesti.",
+        "unknownOperations": "Teadmata mõõtmistega toimingud"
+      },
+      "cost": {
+        "asOf": "Seisuga",
+        "title": "Teenusepakkuja kulu",
+        "description": "Teenusepakkuja tasud jälgitud kasutuse eest sel perioodil.",
+        "loading": "Kulukokkuvõtte laadimine.",
+        "empty": "Sel perioodil pole jälgitud kulusid.",
+        "forbidden": "Sul pole õigust selle ulatuse kulusid vaadata.",
+        "failed": "Kulukokkuvõte pole praegu saadaval.",
+        "incomplete": "Kogu perioodi ei saanud kokku võtta. Kulu pole saadaval.",
+        "byok": "Oma võti",
+        "platform": "Platvormi kulul",
+        "costOwner": "Kulu kandja",
+        "funding": "Rahastusallika järgi"
+      },
+      "table": {
+        "title": "Kasutuse üksikasjad",
+        "funding": "Rahastusallikas",
+        "byok": "Oma võti",
+        "platform": "Platvormi kulul",
+        "cost": "Kulu",
+        "customerCharges": "Klienditasud",
+        "cents": "senti",
+        "certainty": "Täpsus",
+        "unknownOperations": "Teadmata kasutusega toimingud",
+        "measured": "Mõõdetud",
+        "estimated": "Hinnanguline",
+        "unknown": "Teadmata",
+        "unavailable": "Pole saadaval",
+        "loading": "Kasutuse laadimine.",
+        "empty": "Sel perioodil kasutus puudub.",
+        "forbidden": "Sul pole õigust selle ulatuse kasutust vaadata.",
+        "failed": "Kasutusandmed pole praegu saadaval.",
+        "next": "Järgmine leht",
+        "first": "Esimene leht"
+      },
+      "exceptions": {
+        "title": "Vajab tähelepanu",
+        "next": "Järgmine leht",
+        "first": "Esimene leht",
+        "operation": "Toiming",
+        "provider": "Teenusepakkuja",
+        "principal": "Algataja",
+        "kind": "Erand",
+        "state": "Olek",
+        "age": "Vanus",
+        "reservation_expired": "Broneering aegus",
+        "lease_expired": "Lukustus aegus",
+        "pending": "Ootab kinnitusandmeid",
+        "loading": "Erandite laadimine.",
+        "empty": "Sel perioodil erandeid pole.",
+        "forbidden": "Sul pole õigust selle ulatuse toiminguid vaadata.",
+        "failed": "Erandid pole praegu saadaval."
+      },
+      "budget": {
+        "used": "Kasutatud",
+        "reserved": "Broneeritud",
+        "remaining": "Alles",
+        "limit": "Piirmäär",
+        "hardLimit": "Range piirmäär",
+        "alert": "Märguanne",
+        "resets": "Lähtestub",
+        "noReset": "Ei lähtestu",
+        "unlimited": "Piiramatu",
+        "unavailable": "Pole saadaval",
+        "unknown": "Teadmata",
+        "redacted": "See jagatud eelarve kehtib, kuid selle summad on sinu eest peidetud.",
+        "block": "Blokeerib piirmäära täitumisel",
+        "allow": "Lubab ületamise",
+        "ok": "Eelarve piires",
+        "warning": "Hoiatus",
+        "exceeded": "Üle piirmäära",
+        "loading": "Eelarvete laadimine.",
+        "empty": "Ükski eelarve ei kehti.",
+        "forbidden": "Sul pole õigust neid eelarveid vaadata.",
+        "failed": "Eelarved pole praegu saadaval.",
+        "noLimit": "Piirmäärata",
+        "setLimit": "Määra piirmäär",
+        "perMonth": "/ kuu",
+        "overBy": "Ületatud {amount} võrra",
+        "reservedHint": "Hoitakse käimasolevate või järjekorras kontrollide jaoks. Uueneb automaatselt; ei saa muuta.",
+        "reservedInfo": "Broneeritud kasutuse teave"
+      },
+      "overview": {
+        "unknown": "Kasutus teadmata",
+        "empty": "Ühendusi veel pole.",
+        "ok": "Eelarve piires",
+        "warning": "Piirmäära lähedal",
+        "exceeded": "Üle piirmäära",
+        "partial": "Mõõtmine pooleli",
+        "loading": "Kasutuse laadimine."
+      },
+      "measurement": {
+        "measured": "Mõõdetud",
+        "estimated": "Hinnanguline",
+        "unknown": "Teadmata",
+        "unavailable": "Pole saadaval",
+        "cents": "senti"
+      },
+      "units": {
+        "cents": "senti",
+        "customer_cents": "Krediidid",
+        "units": "Arveldusühikud",
+        "searches": "Otsingud",
+        "apiUnits": "API-ühikud",
+        "requests": "Päringud",
+        "budget_cents": "senti",
+        "paid_attempts": "Tasulised katsed"
+      },
+      "unitCounts": {
+        "units": "{count, plural, one {arveldusühik} other {arveldusühikut}}",
+        "searches": "{count, plural, one {otsing} other {otsingut}}",
+        "apiUnits": "{count, plural, one {API-ühik} other {API-ühikut}}"
+      },
+      "dimensions": {
+        "connection": "Ühendus",
+        "provider": "Teenusepakkuja",
+        "surface": "Kanal",
+        "source": "Allikas"
+      },
+      "other": {
+        "project": "Projekt",
+        "retained": "Säilitatud ühendus",
+        "app": "Rakendus ja ajakavad",
+        "programmatic": "API ja agendid",
+        "any": "Kogu liiklus",
+        "rank_check": "Positsioonikontroll",
+        "operation": "Muu toiming",
+        "worker": "Ajastatud taustaprotsess",
+        "api": "API",
+        "sdk": "SDK",
+        "cli": "CLI",
+        "mcp": "MCP",
+        "proxy": "Proksi"
+      },
+      "states": {
+        "reserved": "Broneeritud toiming",
+        "dispatch_intended": "Käivitamiseks määratud",
+        "pending": "Ootel",
+        "settled": "Arveldatud",
+        "released": "Vabastatud"
+      }
+    },
+    "domainRating": {
+      "title": "Domain Rating",
+      "definition": "Sinu tagasilinkide profiili tugevus logaritmilisel skaalal 0–100.",
+      "attribution": "Ahrefsi Domain Rating",
+      "chartLabel": "Domeeni {domain} Domain Ratingu ajalugu",
+      "daily": "Üks kontroll päevas",
+      "own": "Sinu Ahrefsi võti",
+      "hosted": "Hallatud ühendus",
+      "noSource": "Ahrefsi ühendus puudub",
+      "connect": "Ühenda Ahrefs",
+      "manageConnection": "Halda ühendust",
+      "settings": "Jälgimise seaded",
+      "empty": "Sinu Domain Ratingu ajalugu algab siit",
+      "emptyHelp": "Ühenda Ahrefs, et salvestada esimene mõõtmine. Igapäevased kontrollid koguvad ajaloo automaatselt.",
+      "waiting": "Esimese igapäevase kontrolli ootel. Sinu ühendus on valmis.",
+      "paused": "Jälgimine peatatud",
+      "noDomain": "Jälgimise alustamiseks lisa projekti domeen.",
+      "failure": "Viimane kontroll ebaõnnestus. Sinu ajalugu on alles; järgmine kontroll käivitub homme.",
+      "latest": "Viimane reiting",
+      "change": "{value} sellel perioodil",
+      "unchanged": "Sellel perioodil muutuseta",
+      "single": "Esimene mõõtmine",
+      "noValue": "Mõõtmisi veel pole",
+      "range": "Ajaloo vahemik",
+      "days": "Päevi: {count}",
+      "trackingTitle": "Domain Ratingu jälgimine",
+      "trackingHelp": "Salvestab selle projekti domeeni kohta ühe Ahrefsi Domain Ratingu mõõtmise päevas (UTC). Väljalülitamisel jääb ajalugu alles.",
+      "enable": "Jälgi Domain Ratingut iga päev",
+      "save": "Salvesta",
+      "saved": "Jälgimise seaded salvestatud.",
+      "saveError": "Jälgimise seadeid ei õnnestunud salvestada. Proovi uuesti.",
+      "lastSuccess": "Viimane õnnestunud kontroll: {date}",
+      "unknown": "Ühtegi kontrolli pole veel tehtud",
+      "missing": "Mõõtmine puudub",
+      "history": "Mõõtmiste ajalugu",
+      "date": "Kuupäev",
+      "rating": "Reiting"
+    },
+    "chartMarkers": {
+      "note": "Märge",
+      "deploy": "Juurutus",
+      "content": "Sisu",
+      "sitemap": "Saidikaart",
+      "searchEngine": "Google’i uuendus",
+      "fromAnnotations": "Tähised pärinevad jaotisest „Märkmed“.",
+      "openAnnotations": "Ava märkmed",
+      "hideMarkers": "Peida tähised",
+      "showMarkers": "Kuva tähised",
+      "legendAria": "Märkmete tähised",
+      "markers": "Tähised",
+      "pinLabel": "{type}, {date}",
+      "pinClusterLabel": "{count, plural, one {# märge} other {# märget}}, {date}",
+      "tooltipHeading": "{type} · {date}",
+      "clusterHeading": "{date} · {count, plural, one {# märge} other {# märget}}",
+      "clusterMore": "+{count, number} lisaks",
+      "sourceLine": "{type} · {source}",
+      "pinName": "{title}, {date}",
+      "pinClusterName": "{count, plural, one {# märge} other {# märget}}, {date}. {titles}",
+      "tooltipItem": "{letter} {title}",
+      "contentFallback": "Sisu uuendatud",
+      "deindexedTitle": "URL eemaldati indeksist",
+      "deployFallback": "Juurutus",
+      "noteFallback": "Märge",
+      "sitemapTitle": "Saidikaart: {added, plural, one {# lisatud} other {# lisatud}}, {removed, plural, one {# eemaldatud} other {# eemaldatud}}",
+      "primaryConversion": "Peamine konversiooniallikas muutus: {from} → {to}",
+      "conversionSource": {
+        "none": "puudub",
+        "ga4": "Google Analytics 4",
+        "plausible": "Plausible"
+      }
+    },
+    "scheduleReview": {
+      "title": "Vaata ajakava kulu üle",
+      "description": "Hinnanguline teenusepakkuja kulu järgmiseks 30 päevaks.",
+      "before": "Enne",
+      "after": "Pärast",
+      "unknown": "Teadmata",
+      "cancel": "Tühista",
+      "confirm": "Kinnita",
+      "changed": "Kulu muutus. Vaata uuendatud hinnang enne kinnitamist üle.",
+      "emptyScheduleCreated": "Tühi ajakava on loodud. Kui tühistad, jääb see tühjaks ja neil märksõnadel säilivad senised ajakavad.",
+      "capacity": "See muudatus ületab sinu paketi piirmäära. Kinnitamisel lükatakse salvestamine tagasi, kui sinu pakett seda ei luba.",
+      "capacityDetail": "{dimension}: prognoos {projected}, piirmäär {limit}.",
+      "reasons": {
+        "cost_increase": "Hinnanguline korduv kulu suureneb.",
+        "manual_to_scheduled": "Käsitsi kontrollitavad märksõnad saavad automaatsed kontrollid.",
+        "provider_route_change": "Kontrollideks kasutatav teenusepakkuja muutub.",
+        "price_unknown": "Mõne teenusepakkuja hinnad on teadmata. Lõplik kulu võib erineda."
+      },
+      "dimensions": {
+        "scheduledKeywords": "Ajastatud märksõnad",
+        "scheduleFrequencies": "Kontrolle nädalas",
+        "promptSchedules": "Promptikontrolle nädalas"
+      },
+      "previewFailed": "Selle muudatuse eelvaadet ei õnnestunud laadida. Proovi uuesti."
+    }
+  }
+}

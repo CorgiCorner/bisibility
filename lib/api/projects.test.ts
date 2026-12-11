@@ -188,7 +188,12 @@ async function callReviewedDefaults(body: object) {
   return call("PATCH", `/projects/${project.publicId}/defaults`, await reviewed.req.json());
 }
 
-function personalContext(body: unknown): PersonalApiContext {
+function personalContext(
+  body: unknown,
+  options: { role?: "owner" | "admin" | "member" | "auditor" | "viewer" | null } = {
+    role: "owner",
+  },
+): PersonalApiContext {
   const req = request("POST", "/projects", body);
   return {
     auth: {
@@ -207,6 +212,7 @@ function personalContext(body: unknown): PersonalApiContext {
         id: "user_1",
         name: "Owner",
         publicId: "usr_a00000000000000000000000",
+        ...("role" in options ? { role: options.role } : {}),
       },
     },
     headers: new Headers(),
@@ -515,6 +521,23 @@ describe("project write API routes", () => {
     });
     expect(mocks.prisma.project.create).not.toHaveBeenCalled();
   });
+
+  it.each(["viewer", "auditor", null, undefined] as const)(
+    "denies personal-token project creation for role %s before reading the database",
+    async (role) => {
+      await expect(
+        projectHandlers.createProjectForUser(
+          personalContext(
+            { domain: "example.com", name: "Example" },
+            role === undefined ? {} : { role },
+          ),
+        ),
+      ).rejects.toThrow("You are not authorized to perform this action.");
+
+      expect(mocks.prisma.project.count).not.toHaveBeenCalled();
+      expect(mocks.prisma.project.create).not.toHaveBeenCalled();
+    },
+  );
 
   it("ignores legacy cadence writes without moving keyword markets", async () => {
     mocks.prisma.keyword.findMany.mockResolvedValue([

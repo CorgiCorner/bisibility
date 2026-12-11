@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Acceptér invitation",
+    "alreadyUsed": "Invitationen er allerede brugt",
+    "alreadyUsedBody": "Invitationen er allerede accepteret eller erstattet af en nyere.",
+    "expires": "Udløber",
+    "expired": "Invitationen er udløbet",
+    "expiredBody": "Bed en projektadministrator om at sende en ny invitation.",
+    "goToSignIn": "Gå til login",
+    "invalid": "Invitationen blev ikke fundet",
+    "invalidBody": "Tjek linket, eller bed afsenderen om at sende invitationen igen.",
+    "invitedEmail": "Inviteret e-mail",
+    "join": "Deltag i {project}",
+    "metadataDescription": "Acceptér en projektinvitation til bisibility.",
+    "mismatchedAccount": "Du er logget ind som {current}. Log ind som {invited} for at acceptere invitationen.",
+    "oneTimeCodeSent": "Vi har sendt en engangskode til <address>{email}</address>.",
+    "role": "Rolle",
+    "roles": {
+      "admin": "Admin",
+      "member": "Redaktør",
+      "viewer": "Læser"
+    },
+    "sendSignInCode": "Send login-kode",
+    "signInCode": "Login-kode",
+    "signOut": "Log ud",
+    "teamInvite": "Teaminvitation",
+    "validEmail": "Indtast en gyldig e-mailadresse.",
+    "verifyAndReturn": "Bekræft, og vend tilbage til invitationen",
+    "verifyCode": "Indtast den 6-cifrede kode.",
+    "verifyFailed": "Noget gik galt. Prøv igen.",
+    "capacityReached": "Denne konto kan ikke tilføje endnu et teammedlem. Bed projektejeren om at gennemgå sin plan."
+  }
+}

@@ -243,7 +243,7 @@ export async function completeGoogleOAuthInstall(input: {
   const property = state.property ? pendingProperty(state) : undefined;
   const where = { projectId_provider: { projectId: project.id, provider: state.provider } };
   const before = await prisma.providerConnection.findUnique({ where });
-  await assertRequestAccess(project.id);
+  await assertRequestAccess(project.id, { provider: state.provider });
   let exchanged: Awaited<ReturnType<typeof exchangeGoogleCode>>;
   try {
     exchanged = await exchangeGoogleCode(code, state.redirectUri);

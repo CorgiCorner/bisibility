@@ -1,0 +1,33 @@
+{
+  "invite": {
+    "accept": "Uitnodiging accepteren",
+    "alreadyUsed": "Deze uitnodiging is al gebruikt",
+    "alreadyUsedBody": "De uitnodiging is al geaccepteerd of vervangen door een nieuwere.",
+    "expires": "Verloopt",
+    "expired": "Deze uitnodiging is verlopen",
+    "expiredBody": "Vraag een projectbeheerder om een nieuwe uitnodiging te sturen.",
+    "goToSignIn": "Naar inloggen",
+    "invalid": "Uitnodiging niet gevonden",
+    "invalidBody": "Controleer de link of vraag de afzender om de uitnodiging opnieuw te sturen.",
+    "invitedEmail": "Uitgenodigd e-mailadres",
+    "join": "Deelnemen aan {project}",
+    "metadataDescription": "Accepteer een projectuitnodiging van bisibility.",
+    "mismatchedAccount": "Je bent ingelogd als {current}. Log in als {invited} om deze uitnodiging te accepteren.",
+    "oneTimeCodeSent": "We hebben een eenmalige code gestuurd naar <address>{email}</address>.",
+    "role": "Rol",
+    "roles": {
+      "admin": "Beheerder",
+      "member": "Bewerker",
+      "viewer": "Lezer"
+    },
+    "sendSignInCode": "Inlogcode versturen",
+    "signInCode": "Inlogcode",
+    "signOut": "Uitloggen",
+    "teamInvite": "Teamuitnodiging",
+    "validEmail": "Vul een geldig e-mailadres in.",
+    "verifyAndReturn": "Verifiëren en terug naar de uitnodiging",
+    "verifyCode": "Vul de 6-cijferige code in.",
+    "verifyFailed": "Er ging iets mis. Probeer het opnieuw.",
+    "capacityReached": "Dit account kan geen extra teamlid toevoegen. Vraag de projecteigenaar om het plan te controleren."
+  }
+}

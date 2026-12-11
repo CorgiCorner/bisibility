@@ -1,0 +1,7 @@
+{
+  "account": {
+    "preferences": {
+      "savedCount": "{count, plural, =0 {저장된 환경설정이 없어요} other {환경설정 #개를 저장했어요}}"
+    }
+  }
+}

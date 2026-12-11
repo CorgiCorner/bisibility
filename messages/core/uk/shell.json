@@ -1,0 +1,625 @@
+{
+  "shell": {
+    "commandPalette": {
+      "actions": "Дії",
+      "actionItems": {
+        "addKeyword": "Rank Tracker: додати ключове слово",
+        "exportKeywords": "Rank Tracker: експортувати ключові слова",
+        "importCsv": "Rank Tracker: імпортувати CSV",
+        "signOut": "Вийти",
+        "toggleTheme": "Змінити тему",
+        "newProject": "New project"
+      },
+      "close": "закрити",
+      "closeAriaLabel": "Закрити палітру команд",
+      "dialogAriaLabel": "Палітра команд",
+      "groups": {
+        "keywords": "Ключові слова",
+        "markets": "Ринки",
+        "navigate": "Перехід",
+        "onThisPage": "На цій сторінці",
+        "projects": "Projects"
+      },
+      "hints": {
+        "account": "Акаунт",
+        "downloadFile": "Завантажити файл",
+        "goTo": "Перейти",
+        "keyword": "Ключове слово",
+        "market": "Ринок",
+        "newKeyword": "Нове ключове слово",
+        "theme": "Тема",
+        "uploadFile": "Додати файл",
+        "project": "Project"
+      },
+      "marketNavigation": "{section} на ринку {market}",
+      "navigation": {
+        "docs": "Документація та самостійний хостинг"
+      },
+      "noMatches": "Збігів не знайдено",
+      "open": "відкрити",
+      "placeholder": "Пошук ключових слів, розділів і дій...",
+      "search": "Пошук",
+      "searchTooltip": "Пошук ({shortcut})",
+      "placeholderAllProjects": "Search projects and actions..."
+    },
+    "navigation": {
+      "collapseSidebar": "Згорнути бічну панель",
+      "expandSidebar": "Розгорнути бічну панель",
+      "badges": {
+        "experimental": "Експериментально",
+        "new": "нове"
+      },
+      "groups": {
+        "seo": {
+          "label": "SEO",
+          "tag": "SEO",
+          "tooltip": "Відстежуйте позиції та досліджуйте ключові слова, вебсайти, зворотні посилання й стан сайту."
+        },
+        "ai": {
+          "label": "Видимість у ШІ",
+          "tag": "ШІ",
+          "tooltip": "Відстежуйте видимість бренду у відповідях ШІ."
+        },
+        "reports": {
+          "label": "Дані та звіти",
+          "tag": "ДАНІ",
+          "tooltip": "Переглядайте підключені пошукові дані та збережені звіти."
+        },
+        "project": {
+          "label": "Проєкт",
+          "tag": "ПРОЄКТ",
+          "tooltip": "Конфігурація проєкту та спільні операції."
+        }
+      },
+      "items": {
+        "alerts": "Алерти",
+        "backlinks": "Backlinks",
+        "competitors": "Конкуренти",
+        "dashboard": "Дашборд",
+        "domainOverview": "Domain Overview",
+        "install": "Встановлення",
+        "integrations": "Провайдери",
+        "keywordResearch": "Дослідження ключових слів",
+        "markets": "Ринки",
+        "rankTracker": "Rank Tracker",
+        "runs": "Запуски",
+        "schedules": "Розклади",
+        "usage": "Використання",
+        "pages": "Сторінки",
+        "searchConsole": "Search Console",
+        "annotations": "Анотації",
+        "settings": "Налаштування",
+        "aiVisibility": "Видимість бренду",
+        "promptResearch": "Дослідження промптів",
+        "promptExplorer": "Пісочниця моделей",
+        "siteAudit": "Site Audit",
+        "projectContext": "Контекст проєкту",
+        "agentReports": "Звіти",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Пісочниця SERP"
+      },
+      "keywords": {
+        "aiVisibilityModule": {
+          "geo": "geo",
+          "aeo": "aeo",
+          "llm": "llm",
+          "llmo": "llmo",
+          "chatgpt": "chatgpt",
+          "aiSearch": "пошук ші",
+          "promptTracker": "трекер промптів",
+          "promptResearch": "дослідження промптів",
+          "brandVisibility": "видимість бренду"
+        },
+        "modelPlayground": {
+          "promptPlayground": "пісочниця промптів",
+          "compareModels": "порівняння моделей",
+          "llm": "llm"
+        },
+        "agentReports": {
+          "legacy": "звіти агентів"
+        }
+      },
+      "menu": "Меню"
+    },
+    "notifications": {
+      "empty": "Немає сповіщень",
+      "markAllRead": "Позначити всі як прочитані",
+      "markReadError": "Не вдалося позначити сповіщення як прочитані. Спробуйте ще раз.",
+      "title": "Сповіщення",
+      "incident": {
+        "title": "Перевірка даних провайдера",
+        "resolved": "Перевірку даних провайдера завершено.",
+        "noRepeat": "Ми не повторювали ці перевірки автоматично.",
+        "counts": "{results}; {costs}.",
+        "resultUnderReviewCount": "{count, plural, one {# результат на перевірці} few {# результати на перевірці} many {# результатів на перевірці} other {# результату на перевірці}}",
+        "resultRecoveredCount": "{count, plural, one {# відновлений результат} few {# відновлені результати} many {# відновлених результатів} other {# відновленого результату}}",
+        "resultPartialCount": "{count, plural, one {# частковий результат} few {# часткові результати} many {# часткових результатів} other {# часткового результату}}",
+        "resultProviderErrorCount": "{count, plural, one {# помилка провайдера} few {# помилки провайдера} many {# помилок провайдера} other {# помилки провайдера}}",
+        "resultMissingCount": "{count, plural, one {# відсутній результат} few {# відсутні результати} many {# відсутніх результатів} other {# відсутнього результату}}",
+        "costMeasuredCount": "{count, plural, one {вартість виміряно для # перевірки} few {вартість виміряно для # перевірок} many {вартість виміряно для # перевірок} other {вартість виміряно для # перевірки}}",
+        "costUnknownCount": "{count, plural, one {вартість невідома для # перевірки} few {вартість невідома для # перевірок} many {вартість невідома для # перевірок} other {вартість невідома для # перевірки}}",
+        "costUnderReviewCount": "{count, plural, one {вартість на перевірці для # перевірки} few {вартість на перевірці для # перевірок} many {вартість на перевірці для # перевірок} other {вартість на перевірці для # перевірки}}",
+        "costConflictCount": "{count, plural, one {конфлікт вартості для # перевірки} few {конфлікт вартості для # перевірок} many {конфлікт вартості для # перевірок} other {конфлікт вартості для # перевірки}}"
+      },
+      "summary": {
+        "manualTitle": "Підсумок ручної перевірки",
+        "scheduledTitle": "Заплановані перевірки: {window} UTC",
+        "down": "{count, plural, one {# нижче} few {# нижче} many {# нижче} other {# нижче}}",
+        "up": "{count, plural, one {# вище} few {# вище} many {# вище} other {# вище}}",
+        "failed": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
+        "under_review": "{count, plural, one {# на перевірці} few {# на перевірці} many {# на перевірці} other {# на перевірці}}",
+        "unchanged": "{count, plural, one {# без змін} few {# без змін} many {# без змін} other {# без змін}}",
+        "new": "{count, plural, one {# нове} few {# нові} many {# нових} other {# нового}}",
+        "linkedIncidents": "{count, plural, one {# пов’язаний інцидент} few {# пов’язані інциденти} many {# пов’язаних інцидентів} other {# пов’язаного інциденту}}",
+        "clientScheduledTitle": "Заплановані перевірки: {window} ({timeZone})",
+        "viewRuns": "Переглянути запуски",
+        "viewIncident": "Переглянути інцидент"
+      },
+      "openIncidents": "Відкриті інциденти",
+      "allNotifications": "Усі сповіщення",
+      "filterError": "Не вдалося завантажити відкриті інциденти.",
+      "allTab": "Усі",
+      "incidentsTab": "Інциденти",
+      "accountBlock": {
+        "title": "Підключення {provider} призупинено",
+        "body": "Перевірте акаунт провайдера в розділі «Провайдери». Наявний розклад збережено.",
+        "resolvedTitle": "Акаунт {provider} підтверджено",
+        "resolvedBody": "Наступні перевірки зможуть використовувати це підключення, якщо немає інших обмежень обліку. Пропущені перевірки не повторюються автоматично.",
+        "billing": "Перевірте оплату або доступний ліміт акаунта провайдера в розділі «Провайдери».",
+        "credentials": "Попросіть власника проєкту оновити облікові дані провайдера в розділі «Провайдери».",
+        "restricted": "Перевірте права доступу акаунта провайдера в розділі «Провайдери»."
+      }
+    },
+    "operations": {
+      "actionError": "Не вдалося оновити цю операцію. Оновіть сторінку та спробуйте ще раз.",
+      "activity": "Активність",
+      "closeActivity": "Закрити панель активності",
+      "gsc": {
+        "states": {
+          "completed": "Завершено",
+          "delayed": "Затримано",
+          "failed": "Помилка",
+          "importing": "Імпортується",
+          "paused": "Призупинено",
+          "queued": "У черзі",
+          "reconnectRequired": "Потрібне повторне підключення",
+          "statusUnavailable": "Статус недоступний",
+          "waitingForData": "Очікування даних",
+          "waitingForGoogle": "Очікування Google"
+        },
+        "title": "Імпорт із Search Console"
+      },
+      "rank": {
+        "blocked": {
+          "budgetWithAmounts": "Зафіксовані витрати на провайдерів за цей місяць (UTC): {spent}. Місячний ліміт бюджету проєкту: {cap}. Перевірте використання, щоб побачити поточні ліміти та незавершені розрахунки.",
+          "budgetWithoutAmounts": "Використання потребує перевірки. Перевірте бюджет і незавершені розрахунки перед повторною спробою.",
+          "keywordArchived": "Це ключове слово архівовано до початку перевірки, тому її зупинено без витрат.",
+          "marketInactive": "Ринок цього ключового слова призупинено, тому перевірку зупинено без витрат.",
+          "noProvider": "Перевірте вибране джерело даних у розділі «Провайдери», щоб виконати цей запуск.",
+          "providerUnavailable": "Провайдер зараз недоступний. Запуск почнеться автоматично, щойно з’єднання відновиться.",
+          "waiting": "Цей запуск ще не почався. Він стартує автоматично, щойно це стане можливо.",
+          "workerCloud": "Фоновий процес зараз недоступний. Запуск почнеться автоматично, щойно з’єднання відновиться.",
+          "workerSelfHost": "Фоновий воркер не працює. Перезапустіть його, і перевірки почнуться автоматично."
+        },
+        "keywordCount": "{count, plural, one {# ключове слово} few {# ключові слова} many {# ключових слів} other {# ключового слова}}",
+        "scope": "{keywords} ({selection})",
+        "selectionKinds": {
+          "all": "усі відстежувані ключові слова",
+          "filter": "фільтр",
+          "legacy_schedule": "розклад",
+          "rerun": "повторний запуск вибірки",
+          "retry_failed": "цілі з помилкою",
+          "scheduled_due": "заплановані до виконання",
+          "selected": "вибрані ключові слова",
+          "single": "одне ключове слово"
+        },
+        "targetUnit": "{count, plural, one {ціль} few {цілі} many {цілей} other {цілі}}",
+        "titles": {
+          "api": "Запуск через API",
+          "manual": "Ручний запуск",
+          "retry": "Повторний запуск",
+          "scheduled": "Запуск за розкладом"
+        }
+      },
+      "emptyDescription": "Наразі немає активних перевірок позицій або імпортів. Завершені перевірки зберігаються в розділі «Запуски», а імпорти – у Search Console.",
+      "emptyTitle": "Немає активних завдань",
+      "pillAria": "{count, plural, =0 {Немає операцій} one {# операція ({state}), відкрити активність} few {# операції ({state}), відкрити активність} many {# операцій ({state}), відкрити активність} other {# операції ({state}), відкрити активність}}",
+      "pillTitle": "{count, plural, =0 {Немає операцій} one {# операція ({state})} few {# операції ({state})} many {# операцій ({state})} other {# операції ({state})}}",
+      "runs": "Запуски",
+      "stale": "Оновлення в реальному часі недоступні. Показано останні відомі операції.",
+      "states": {
+        "blocked": "заблоковано",
+        "failed": "із помилкою",
+        "running": "у роботі",
+        "waiting": "в очікуванні"
+      },
+      "viewAll": "Переглянути всі запуски",
+      "recent": {
+        "title": "Останні запуски",
+        "pill": "останні",
+        "dismiss": "Приховати",
+        "counts": "{completed, plural, one {# завершено} few {# завершено} many {# завершено} other {# завершено}} · {up, plural, one {# вище} few {# вище} many {# вище} other {# вище}} · {down, plural, one {# нижче} few {# нижче} many {# нижче} other {# нижче}} · {failed, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
+        "underReview": "{count, number} на перевірці",
+        "incident": "Переглянути інцидент",
+        "outcomes": {
+          "succeeded": "Завершено",
+          "partial": "Завершено частково",
+          "failed": "Помилка",
+          "deferred": "Відкладено",
+          "unconfirmed": "Не підтверджено"
+        }
+      }
+    },
+    "planStatus": {
+      "agency": "Agency",
+      "founder": "Founder",
+      "pro": "Pro",
+      "solo": "Solo",
+      "trial": "Пробний період",
+      "trialDaysShort": "{days, plural, one {Пробний період · # день} few {Пробний період · # дні} many {Пробний період · # днів} other {Пробний період · # дня}}",
+      "trialDays": "{days, plural, one {Пробний період · залишився # день} few {Пробний період · залишилися # дні} many {Пробний період · залишилося # днів} other {Пробний період · залишилося # дня}}",
+      "free": "Free",
+      "freeTitle": "Тариф Free. Ваші налаштування збережено, але перевірки не виконуються. Активуйте платний тариф, щоб запускати їх."
+    },
+    "userMenu": {
+      "accountMenu": "Меню акаунта",
+      "accountSettings": "Налаштування акаунта",
+      "discord": "Discord",
+      "docs": "Документація та самостійний хостинг",
+      "feedback": "Надіслати відгук",
+      "homepage": "Головна сторінка",
+      "github": "GitHub",
+      "roleInProject": "{role} у проєкті {project}",
+      "roles": {
+        "admin": "Адміністратор",
+        "auditor": "Аудитор",
+        "member": "Учасник",
+        "owner": "Власник",
+        "viewer": "Спостерігач"
+      },
+      "signOut": "Вийти",
+      "signOutError": "Не вдалося вийти. Спробуйте ще раз.",
+      "fallbackName": "Ваш акаунт",
+      "opensInNewTab": "{label} (відкриється в новій вкладці)",
+      "activity": "Активність і відзнаки"
+    },
+    "market": {
+      "add": "Додати ринок",
+      "all": "Усі активні ринки",
+      "count": "{count, plural, =0 {порожньо} one {# ключове слово} few {# ключові слова} many {# ключових слів} other {# ключового слова}}",
+      "dialog": "Перемкнути ринок",
+      "empty": "Додайте перший ринок, щоб вибрати, де і якою мовою відстежувати ключові слова.",
+      "find": "Знайти ринок",
+      "findPlaceholder": "Знайти ринок...",
+      "list": "Ринки",
+      "noMatches": "Жоден ринок не відповідає запиту.",
+      "noMarkets": "Немає ринків",
+      "paused": "Призупинено"
+    },
+    "header": {
+      "toolbar": "Елементи керування верхньої панелі",
+      "changeContext": "Змінити контекст",
+      "copyRunId": "Скопіювати ID запуску",
+      "gettingStartedProgress": "Початок роботи: виконано {settled} із {total, plural, one {# кроку} few {# кроків} many {# кроків} other {# кроку}}",
+      "noMarkets": "Немає ринків",
+      "subtitles": {
+        "account": "Керуйте вашим акаунтом bisibility окремо від налаштувань проєкту.",
+        "alerts": "Отримуйте сповіщення про зміни позицій.",
+        "audit": "Переглядайте зміни в проєкті та події безпеки.",
+        "backlinks": "Дізнавайтеся, хто посилається на сайт, що змінилося, та переглядайте вартість перед кожним запуском.",
+        "competitors": "Порівнюйте конкурентів за відстежуваними ключовими словами.",
+        "docs": "Встановлюйте, налаштовуйте та запускайте самостійний хостинг bisibility.",
+        "domainOverview": "Аналізуйте орієнтовну органічну видимість будь-якого домену.",
+        "gettingStartedComplete": "Готово. Усе наведене нижче – необов’язкове.",
+        "gettingStartedIncomplete": "Чотири кроки до перших позицій.",
+        "integrations": "Підключайте провайдерів даних і джерела аналітики.",
+        "install": "Дозвольте вашому ШІ-агенту, редактору чи скриптам працювати з тими самими даними, які ви бачите тут.",
+        "importFromAnotherInstance": "Перенесіть дані до цього проєкту за допомогою одноразового токена міграції.",
+        "instanceAdministration": "Зростання, споживання та адміністрування акаунтів.",
+        "instanceAdministrationAudit": "Дії адміністраторів інстансу та їх результати.",
+        "instanceAdministrationOverview": "Стан воркера та діагностика оператора.",
+        "keywordResearch": "Знаходьте фрази, які варто відстежувати, із прозорою вартістю перед кожним запитом.",
+        "markets": "Керуйте локаціями, типовими параметрами ключових слів і життєвим циклом ринків.",
+        "preferences": "Тема оформлення й особисті типові параметри.",
+        "runs": "Перевірки позицій, Prompt Tracker та імпорти із Search Console для цього проєкту.",
+        "pages": "Відомі URL проєкту, по одному в рядку.",
+        "searchConsole": "Що надав Google, що приховав і що зберігаєте ви.",
+        "security": "Пароль, сесії та захист акаунта.",
+        "timeline": "Ваші нотатки, а також оновлення Google, деплої, зміни контенту й sitemap.",
+        "annotations": "Ваші нотатки, а також оновлення Google, деплої, зміни контенту й sitemap.",
+        "aiVisibility": "Згадки бренду та цитування на основі доступних спостережень провайдерів.",
+        "promptResearch": "Знаходьте запитання з наборів даних, які люди ставлять ШІ про ваш ринок, і сайти, на які посилаються відповіді.",
+        "promptExplorer": "Одне запитання, кілька моделей. Порівнюйте, кого вони називають і які сторінки цитують.",
+        "siteAudit": "Скануйте сайт проєкту та перевіряйте проблеми за URL.",
+        "projectContext": "Бізнес, аудиторія, продукти та цілі для ваших агентів.",
+        "agentReports": "Збережені звіти аналізу, доступні учасникам цього проєкту.",
+        "aiTracking": "Відстежуйте відповіді ШІ, згадки бренду та цитовані джерела в динаміці."
+      },
+      "titles": {
+        "account": "Налаштування акаунта",
+        "alerts": "Алерти",
+        "audit": "Журнал аудиту",
+        "backlinks": "Backlinks",
+        "competitors": "Конкуренти",
+        "dashboard": "Дашборд",
+        "docs": "Документація",
+        "domainOverview": "Domain Overview",
+        "gettingStarted": "Початок роботи",
+        "integrations": "Провайдери",
+        "install": "Встановлення",
+        "importFromAnotherInstance": "Імпорт з іншого інстансу",
+        "instanceAdministration": "Адміністрування інстансу",
+        "keywordDetails": "Деталі ключового слова",
+        "keywordResearch": "Дослідження ключових слів",
+        "markets": "Ринки",
+        "overview": "Огляд",
+        "preferences": "Параметри",
+        "rankTracker": "Rank Tracker",
+        "run": "Запуск",
+        "runs": "Запуски",
+        "schedules": "Розклади",
+        "usage": "Використання",
+        "pages": "Сторінки",
+        "searchConsole": "Search Console",
+        "security": "Безпека",
+        "settings": "Налаштування",
+        "timeline": "Анотації",
+        "annotations": "Анотації",
+        "aiVisibility": "Видимість бренду",
+        "promptResearch": "Дослідження промптів",
+        "promptExplorer": "Пісочниця моделей",
+        "siteAudit": "Site Audit",
+        "projectContext": "Контекст проєкту",
+        "agentReports": "Звіти",
+        "aiTracking": "Prompt Tracker",
+        "aiVisibilityModule": "AI Visibility",
+        "serpPlayground": "Пісочниця SERP"
+      }
+    },
+    "footer": {
+      "instanceStatus": {
+        "healthy": "Адмін інстансу",
+        "manualMode": "Адмін інстансу · Ручний режим",
+        "schemaDrift": "Адмін інстансу · Розбіжність схеми",
+        "workerDifferentQueues": "Адмін інстансу · Воркер на інших чергах",
+        "workerDown": "Адмін інстансу · Воркер не працює",
+        "workerStatusUnknown": "Адмін інстансу · Стан воркера невідомий"
+      },
+      "privacyChoices": "Налаштування приватності"
+    },
+    "workspace": {
+      "create": "Створити проєкт",
+      "createDescription": "Працюйте разом з іншими в новому проєкті",
+      "empty": "Проєкти, які ви створюєте або до яких приєднуєтеся, з’являться тут для швидкого перемикання контексту.",
+      "find": "Знайти проєкт",
+      "findPlaceholder": "Знайти проєкт...",
+      "newProject": "Новий проєкт",
+      "noData": "У черзі: {count, number} – немає даних",
+      "project": "Проєкт",
+      "projects": "Проєкти",
+      "sample": "Приклад",
+      "switch": "Перемкнути проєкт",
+      "keywordCount": "{count, plural, =0 {# ключових слів} one {# ключове слово} few {# ключові слова} many {# ключових слів} other {# ключового слова}}",
+      "defaultProject": {
+        "error": "Не вдалося змінити типовий проєкт. Спробуйте ще раз.",
+        "isDefault": "Типовий проєкт",
+        "isDefaultDescription": "Натисніть, щоб цей проєкт більше не відкривався першим.",
+        "label": "Типовий проєкт: {name}",
+        "makeDefault": "Зробити типовим проєктом",
+        "makeDefaultDescription": "Відкривається першим після входу."
+      },
+      "limitReached": "Досягнуто ліміту: {limit, plural, one {# проєкт} few {# проєкти} many {# проєктів} other {# проєкту}}",
+      "limitHelp": "Ваш акаунт може мати у власності до {limit, plural, one {# проєкту} few {# проєктів} many {# проєктів} other {# проєкту}}. Натисніть, щоб зв’язатися з підтримкою для збільшення ліміту, або видаліть проєкт, який вам більше не потрібен.",
+      "limitSupportMessage": "Вітаю! Хочу збільшити ліміт проєктів. Мій акаунт може мати у власності до {limit, plural, one {# проєкту} few {# проєктів} many {# проєктів} other {# проєкту}}.",
+      "allProjects": "Усі проєкти"
+    },
+    "writeMode": {
+      "migrationSettings": "Налаштування міграції",
+      "reasons": {
+        "migrated": "Проєкт перенесено й вимкнено",
+        "migrationHold": "Лише читання, доки діє блокування для міграції"
+      },
+      "migrated": {
+        "detail": "Цей проєкт перенесено на інший інстанс bisibility. Запис і перевірки позицій залишатимуться вимкненими, доки ви не активуєте його знову в налаштуваннях.",
+        "title": "Проєкт перенесено – вимкнено на цьому інстансі."
+      },
+      "migrationHold": {
+        "detail": "Читання й надалі працює. Запис, імпорти, зміни провайдерів і запуск перевірок позицій призупинено. Скасуйте міграцію в налаштуваннях, щоб відновити запис. У розділі «Додатково» зазначено, коли блокування можна буде зняти автоматично; погодинний воркер зніме його невдовзі після цього.",
+        "title": "Проєкт у режимі лише читання – триває міграція."
+      }
+    },
+    "demo": {
+      "createAccount": "Створити акаунт",
+      "editableOwner": {
+        "message": "Зміни, які ви вносите тут, бачать відвідувачі демоверсії.",
+        "title": "Демонстраційний робочий простір."
+      },
+      "editableViewer": {
+        "message": "Переглядайте збережені дані в режимі лише читання. Редагування та нові перевірки вимкнено."
+      },
+      "legacy": {
+        "message": "Досліджуйте збережені позиції. Редагування та нові перевірки вимкнено."
+      },
+      "readOnlyTitle": "Демо в режимі лише читання.",
+      "snapshot": "Знімок: {date} UTC"
+    },
+    "backup": {
+      "cancel": "Скасувати",
+      "duration": "Зазвичай менше хвилини",
+      "errors": {
+        "keywordLimit": "Цей пакет може містити до {limit, plural, one {# ключового слова} few {# ключових слів} many {# ключових слів} other {# ключового слова}}.",
+        "rankCheckLimit": "Цей пакет може містити до {limit, plural, one {# перевірки позицій} few {# перевірок позицій} many {# перевірок позицій} other {# перевірки позицій}} на ключове слово.",
+        "unsupportedHistory": "Цей пакет містить історію, яку неможливо експортувати."
+      },
+      "exportError": "Не вдалося експортувати пакет імпорту інстансу.",
+      "exporting": "Експортування...",
+      "exportPackage": "Експортувати пакет",
+      "included": "Включено",
+      "lastExport": {
+        "days": "Останній експорт {count, number} дн. тому",
+        "hours": "Останній експорт {count, number} год тому",
+        "justNow": "Останній експорт щойно",
+        "minutes": "Останній експорт {count, number} хв тому",
+        "never": "Ще не експортувалося",
+        "yesterday": "Останній експорт учора"
+      },
+      "sections": {
+        "alert_rules": {
+          "description": "Порогові значення, цілі та канали доставки",
+          "label": "Правила алертів"
+        },
+        "competitors": {
+          "description": "Відстежувані домени та їхні мітки",
+          "label": "Конкуренти"
+        },
+        "keywords": {
+          "description": "Назви, теги та цільові URL",
+          "label": "Ключові слова та теги"
+        },
+        "notification_preferences": {
+          "description": "Параметри сповіщень проєкту",
+          "label": "Налаштування сповіщень"
+        },
+        "projects": {
+          "description": "Назва, домен і метадані імпорту",
+          "label": "Дані проєкту"
+        },
+        "rank_checks": {
+          "description": "Усі збережені позиції та URL у видачі",
+          "label": "Історія позицій"
+        },
+        "saved_views": {
+          "description": "Назви та конфігурації фільтрів проєкту",
+          "label": "Збережені перегляди"
+        }
+      },
+      "subtitle": "Повна копія проєкту {projectName}, яку можна відновити в самостійному хостингу",
+      "success": "Пакет експортовано та завантажено.",
+      "title": "Експорт даних проєкту"
+    },
+    "announcements": {
+      "learnMore": "Докладніше"
+    },
+    "realtime": {
+      "live": "Наживо",
+      "reconnecting": "Повторне підключення",
+      "connecting": "Підключення"
+    },
+    "activation": {
+      "action": "Активувати тариф"
+    },
+    "projectsOverview": {
+      "title": "Projects",
+      "newProject": "New project",
+      "searchPlaceholder": "Filter projects...",
+      "sortLabel": "Sort projects",
+      "noMatches": "No projects match this filter.",
+      "tabs": {
+        "overview": "Overview",
+        "rankTracker": "Rank Tracker",
+        "searchConsole": "Search Console"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "A to Z",
+        "keywords": "Most keywords"
+      },
+      "status": {
+        "verified": "Verified",
+        "unverified": "Unverified",
+        "verificationNeeded": "Verification needed",
+        "frozen": "Заморожено"
+      },
+      "actions": {
+        "open": "Open",
+        "gettingStarted": "Getting started",
+        "settings": "Project settings",
+        "verifyDomain": "Verify domain",
+        "addKeywords": "Add keywords",
+        "runAudit": "Run audit",
+        "openRankTracker": "Open Rank Tracker",
+        "connectGsc": "Connect Search Console",
+        "menu": "Дії проєкту",
+        "runCheck": "Запустити перевірку…",
+        "refreshSchedule": "Refresh schedule"
+      },
+      "verifyPrompt": "Verify site ownership to unlock 1 free check for up to 25 keywords ($0) and domain data.",
+      "gscPrompt": "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.",
+      "columns": {
+        "healthScore": "Health Score",
+        "domainRating": "Domain Rating",
+        "referringDomains": "Referring domains",
+        "organicTraffic": "Organic traffic",
+        "organicKeywords": "Organic keywords",
+        "trackedKeywords": "Tracked keywords"
+      },
+      "meta": {
+        "crawled": "{count, number} crawled",
+        "errors": "{count, number} errors",
+        "warnings": "{count, number} warnings",
+        "top3": "#1-3",
+        "top10": "#4-10",
+        "top20": "#11-20",
+        "pos21Plus": "#21+",
+        "clicks": "Clicks (28d)",
+        "impressions": "Impressions (28d)",
+        "ctr": "CTR",
+        "avgPosition": "Avg. position",
+        "noData": "No data"
+      },
+      "frozenPrompt": "Цей проєкт заморожено. <verify>Підтвердьте право власності на ваш вебсайт</verify>, щоб активувати його.",
+      "quickCheck": {
+        "title": "Запустити перевірку",
+        "description": "Виберіть, що хочете перевірити для цього проєкту.",
+        "rankCheckTitle": "Перевірка позицій",
+        "rankCheckDescription": "{count, plural, one {Перевірте # відстежуване слово та перегляньте вартість перед запуском.} few {Перевірте # відстежувані слова та перегляньте вартість перед запуском.} many {Перевірте # відстежуваних слів та перегляньте вартість перед запуском.} other {Перевірте всі # відстежуваних слів та перегляньте вартість перед запуском.}}",
+        "rankCheckEmpty": "Ще немає відстежуваних слів. Відкрийте Rank Tracker, щоб додати.",
+        "siteAuditTitle": "Аудит сайту",
+        "siteAuditDescription": "Проскануйте сторінки для перевірки технічного стану й помилок SEO.",
+        "domainOverviewTitle": "Огляд домену",
+        "domainOverviewDescription": "Перегляньте органічний трафік, ключові слова та історію домену.",
+        "backlinksTitle": "Backlinks",
+        "backlinksDescription": "Перевірте Domain Rating, домени-донори та профіль посилань.",
+        "allKeywordsTitle": "Перевірити всі ключові слова ({count})",
+        "sampleProjectNotice": "Зразкові проєкти не запускають реальних перевірок. Виберіть або створіть власний проєкт для запуску перевірок.",
+        "paymentUnavailableError": "Ціноутворення для підключення постачальника цього проєкту зараз недоступне. Перевірте Постачальників або спробуйте ще раз.",
+        "activationRequiredError": "Підтвердьте домен або активуйте тарифний план перед запуском реальних перевірок.",
+        "subscriptionRequiredError": "Для запуску цієї перевірки потрібен платний тарифний план.",
+        "contextLoadError": "Не вдалося завантажити налаштування запуску. Спробуйте ще раз."
+      },
+      "schedule": {
+        "title": "Refresh schedule",
+        "description": "Set automatic background refreshes for {domain}.",
+        "cancel": "Cancel",
+        "save": "Save schedule",
+        "saving": "Saving…",
+        "loadFailed": "Could not load the project refresh schedule.",
+        "saveFailed": "Could not save the refresh schedule.",
+        "optInDisabledError": "Optional paid schedules are disabled by the instance administrator.",
+        "disabledByAdmin": "Scheduled refreshes are currently disabled by the instance administrator.",
+        "domainOverviewLabel": "Domain Overview",
+        "domainOverviewInheritOff": "Default (Off)",
+        "domainOverviewInheritIncluded": "Default ({cadence}, included in plan)",
+        "fundingIncluded": "Included in plan ($0.00) using verified domain snapshots.",
+        "fundingProjectProvider": "Runs via your connected project provider.",
+        "fundingOff": "Automatic Domain Overview refreshes are off.",
+        "backlinksLabel": "Backlinks",
+        "backlinksHint": "Optional monthly snapshot via your project provider.",
+        "siteAuditLabel": "Site Audit",
+        "siteAuditMaxPagesLabel": "Pages per audit",
+        "siteAuditWorkerHint": "Requires background crawler worker to execute automatically.",
+        "estimatedMonthlyCost": "Estimated monthly cost",
+        "costZero": "$0.00 / mo",
+        "costEstimateMonthly": "~{amount} / mo",
+        "cadences": {
+          "off": "Off",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        }
+      }
+    }
+  }
+}

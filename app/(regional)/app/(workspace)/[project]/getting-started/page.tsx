@@ -5,6 +5,7 @@ import { GettingStartedHeaderProgress } from "@/components/getting-started/Getti
 import { GoFurtherCards } from "@/components/getting-started/GoFurtherCards";
 import { setupProgressSummary } from "@/components/getting-started/getting-started-header-progress";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { renderFirstCheckOfferSlot } from "@/components/onboarding/FirstCheckOfferExtension";
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -43,7 +44,19 @@ export default async function GettingStartedPage({ params }: Readonly<GettingSta
     getCheckHealth(project),
     loadSetupAcknowledgedAt(session.user.id, project),
   ]);
-  const progress = resolveSetupProgress(context);
+  const baseProgress = resolveSetupProgress(context);
+  const freeCheckOfferSlot = baseProgress.completed
+    ? null
+    : await renderFirstCheckOfferSlot({
+        locale: runtime.locale,
+        projectRef: project,
+        returnPath: `/app/${project}/getting-started`,
+        surface: "getting_started",
+      });
+  const effectiveContext = freeCheckOfferSlot
+    ? { ...context, freeFirstCheckAvailable: true }
+    : context;
+  const progress = freeCheckOfferSlot ? resolveSetupProgress(effectiveContext) : baseProgress;
   const completed = progress.completed;
   const acknowledged = completed && isSetupAcknowledgedAt(setupAcknowledgedAt);
 
@@ -75,13 +88,17 @@ export default async function GettingStartedPage({ params }: Readonly<GettingSta
             <GoFurtherCards projectRef={project} />
           </>
         ) : (
-          <GettingStartedFirstCheckController
-            context={context}
-            now={new Date()}
-            providerRate={checkHealth.providerRate}
-            rows={rows}
-            runCheckNowAction={runCheckNow}
-          />
+          <>
+            {freeCheckOfferSlot}
+            <GettingStartedFirstCheckController
+              context={effectiveContext}
+              hideOrdinaryRunCta={Boolean(freeCheckOfferSlot)}
+              now={new Date()}
+              providerRate={checkHealth.providerRate}
+              rows={rows}
+              runCheckNowAction={runCheckNow}
+            />
+          </>
         )}
       </PageContent>
     </FeatureMessagesProvider>

@@ -6,6 +6,7 @@ import { maxUnitCostCentsFor } from "@/lib/cost-estimate/project-estimate";
 import { prisma } from "@/lib/db/prisma";
 import { connectionFunding } from "@/lib/metering/project-funding-budgets";
 import { rankCheckBudgetAmounts } from "@/lib/metering/rank-check-budget-read";
+import { resolveFirstCheckOfferPlan } from "@/lib/rank-check/first-check-offer-extension";
 import { loadSerpProviderChain } from "@/lib/rank-check/provider-chain-loader";
 import { activeMarketLocationIds, runnableKeywordWhere } from "@/lib/rank-check/runnable";
 import {
@@ -28,27 +29,29 @@ function previewSerpDepth(value: number | null | undefined) {
 export async function buildFirstCheckRunPlan(projectId: string): Promise<FirstCheckRunPlan> {
   const activeLocationIds = await activeMarketLocationIds(projectId, prisma);
   const runnable = runnableKeywordWhere(activeLocationIds);
-  const [readyCount, connections, defaults, project, keywords] = await Promise.all([
-    prisma.keyword.count({
-      where: { ...runnable, projectId, rankChecks: { none: { status: "completed" } } },
-    }),
-    loadSerpProviderChain(projectId),
-    prisma.projectDefaults.findUnique({ where: { projectId } }),
-    prisma.project.findUnique({
-      where: { id: projectId },
-      select: { restoreAlteredSerpResults: true },
-    }),
-    prisma.keyword.findMany({
-      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-      select: {
-        ...keywordMarketSelect,
-        checkSchedule: { select: { serpDepth: true } },
-        rankChecks: { select: { id: true }, take: 1, where: { status: "completed" } },
-        schedule: { select: { serpDepth: true } },
-      },
-      where: { ...runnable, projectId },
-    }),
-  ]);
+  const [readyCount, connections, defaults, project, keywords, freeFirstCheckOffer] =
+    await Promise.all([
+      prisma.keyword.count({
+        where: { ...runnable, projectId, rankChecks: { none: { status: "completed" } } },
+      }),
+      loadSerpProviderChain(projectId),
+      prisma.projectDefaults.findUnique({ where: { projectId } }),
+      prisma.project.findUnique({
+        where: { id: projectId },
+        select: { restoreAlteredSerpResults: true },
+      }),
+      prisma.keyword.findMany({
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        select: {
+          ...keywordMarketSelect,
+          checkSchedule: { select: { serpDepth: true } },
+          rankChecks: { select: { id: true }, take: 1, where: { status: "completed" } },
+          schedule: { select: { serpDepth: true } },
+        },
+        where: { ...runnable, projectId },
+      }),
+      resolveFirstCheckOfferPlan(projectId),
+    ]);
   const reading = await rankCheckBudgetAmounts(
     projectId,
     new Date(),
@@ -74,27 +77,32 @@ export async function buildFirstCheckRunPlan(projectId: string): Promise<FirstCh
         scheduleDepth: keyword.schedule?.serpDepth,
       }),
     );
+  const canUseFreeFirstCheck = freeFirstCheckOffer?.canLaunchNow === true;
   return {
     nativeEstimate: estimateRankUsage(readyDepths, nativeRate),
     firstTargetEstimate: estimateRankUsage(readyDepths.slice(0, 1), nativeRate),
     budget: { capCents, spentCents },
-    budgetReason: !reading.present
-      ? "budget_missing"
-      : reading.uncertain
-        ? "usage_reconciliation_required"
-        : undefined,
-    budgetExhausted:
-      !reading.present ||
-      reading.uncertain ||
-      (reading.limited && spentCents + reservedCents >= capCents),
+    budgetReason: canUseFreeFirstCheck
+      ? undefined
+      : !reading.present
+        ? "budget_missing"
+        : reading.uncertain
+          ? "usage_reconciliation_required"
+          : undefined,
+    budgetExhausted: canUseFreeFirstCheck
+      ? false
+      : !reading.present ||
+        reading.uncertain ||
+        (reading.limited && spentCents + reservedCents >= capCents),
     // The first-check price is shown before the check runs, so it covers every read it may make.
-    estimatedCostPerCheckCents: maxUnitCostCentsFor(nativeRate, depth),
+    estimatedCostPerCheckCents: canUseFreeFirstCheck ? 0 : maxUnitCostCentsFor(nativeRate, depth),
+    freeFirstCheckOffer,
     isSampleProject: false,
-    providerReady: providers.length > 0,
+    providerReady: canUseFreeFirstCheck || providers.length > 0,
     providers,
-    readyCount,
+    readyCount: canUseFreeFirstCheck ? freeFirstCheckOffer.cappedKeywordCount : readyCount,
     scope: {
-      depth,
+      depth: canUseFreeFirstCheck ? freeFirstCheckOffer.depth : depth,
       device: market.device,
       engine: SERP_ENGINE.id,
       frequency: "manual",

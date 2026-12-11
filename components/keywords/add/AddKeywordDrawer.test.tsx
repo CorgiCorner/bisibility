@@ -629,26 +629,18 @@ describe("AddKeywordDrawer", () => {
   });
 
   it.each([
-    [
-      "semicolon",
-      "keyword;target_url;tags;country;device\nrank tracker;/rank;Core;US;desktop",
-      "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.",
-    ],
-    [
-      "tab",
-      "keyword\ttarget_url\ttags\tcountry\tdevice\nrank tracker\t/rank\tCore\tUS\tdesktop",
-      "This CSV uses an unsupported delimiter. Export it as comma-separated CSV and try again.",
-    ],
-  ])("shows %s CSV parser guidance and blocks review", async (_separator, csv, message) => {
+    ["semicolon", "keyword;target_url;tags;country;device\nrank tracker;/rank;Core;US;desktop"],
+    ["tab", "keyword\ttarget_url\ttags\tcountry\tdevice\nrank tracker\t/rank\tCore\tUS\tdesktop"],
+  ])("parses %s CSV inputs natively and opens review", async (_separator, csv) => {
     const { addKeywordsAction } = renderDrawer({ initialTab: "csv" });
 
     fireEvent.change(screen.getByLabelText("Paste CSV"), { target: { value: csv } });
-    expect(await screen.findByText(message)).toBeInTheDocument();
-    expect(screen.getByText("0 keywords parsed")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /review keywords/i })).toBeDisabled();
+    expect(await screen.findByText("1 keyword parsed")).toBeInTheDocument();
+    const review = screen.getByRole("button", { name: /review keywords/i });
+    expect(review).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: /review keywords/i }));
-    expect(screen.queryByRole("heading", { name: "Review keywords" })).not.toBeInTheDocument();
+    fireEvent.click(review);
+    expect(await screen.findByRole("heading", { name: "Review keywords" })).toBeInTheDocument();
     expect(addKeywordsAction).not.toHaveBeenCalled();
   });
 
@@ -727,12 +719,16 @@ describe("AddKeywordDrawer", () => {
   it("does not let a hidden CSV error disable manual keyword submission", async () => {
     renderDrawer({ initialTab: "csv" });
     fireEvent.change(screen.getByLabelText("Paste CSV"), {
-      target: { value: "keyword;country\nrank tracker;US" },
+      target: { value: 'keyword,country\n"rank tracker,US' },
     });
     expect(screen.getByRole("button", { name: /review keywords/i })).toBeDisabled();
 
     fireEvent.click(screen.getByRole("radio", { name: "Manual" }));
-    fireEvent.change(screen.getByLabelText("Keywords"), { target: { value: "rank tracker" } });
+    fireEvent.change(screen.getByLabelText("Keywords"), {
+      target: { value: "rank tracker\nrank tracker\nseo tool" },
+    });
+    expect(screen.getByText("2 / 500")).toBeInTheDocument();
+    expect(screen.getByText("1 duplicate(s) in list")).toBeInTheDocument();
     const submit = screen.getByRole("button", { name: "Add keywords" });
     expect(submit).toBeEnabled();
     fireEvent.click(submit);

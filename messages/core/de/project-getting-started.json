@@ -1,0 +1,132 @@
+{
+  "projectGettingStarted": {
+    "header": {
+      "label": "Erste Schritte",
+      "progress": "{settled, number} von {total, number} {total, plural, one {Schritt} other {Schritten}}"
+    },
+    "steps": {
+      "create_project": "Dein Projekt erstellen",
+      "connect_source": "Eine Datenquelle verbinden",
+      "add_keywords": "Deine ersten Keywords tracken",
+      "first_check": "Deinen ersten Rank-Check ausführen",
+      "confirm_competitors": "Wettbewerber bestätigen"
+    },
+    "result": {
+      "completedChecks": "{count, plural, one {# abgeschlossener Rank-Check} other {# abgeschlossene Rank-Checks}}",
+      "moreCount": "+{count, number}",
+      "more": {
+        "competitors": "{count, plural, one {und # weiterer Wettbewerber} other {und # weitere Wettbewerber}}",
+        "keywords": "{count, plural, one {und # weiteres Keyword} other {und # weitere Keywords}}",
+        "sources": "{count, plural, one {und # weitere Datenquelle} other {und # weitere Datenquellen}}"
+      }
+    },
+    "cta": {
+      "create_project": "Projekt erstellen",
+      "connect_source": "Datenquelle verbinden",
+      "add_keywords": "Keywords hinzufügen",
+      "run_first_check": "Ersten Rank-Check ausführen",
+      "run_first_check_now": "Stattdessen jetzt ausführen"
+    },
+    "state": {
+      "needs_data_source": "Braucht zuerst eine Datenquelle",
+      "needs_keywords": "Braucht zuerst Keywords",
+      "needs_first_check": "Braucht zuerst Ergebnisse des Rank-Checks",
+      "running": "Läuft - {completed, number} von {total, plural, one {#} other {#}} geprüft",
+      "scheduledToday": "Geplant - läuft heute um {time} ({timezone})",
+      "scheduledTomorrow": "Geplant - läuft morgen um {time} ({timezone})",
+      "scheduledInDays": "Geplant - läuft in {days, number} {days, plural, one {Tag} other {Tagen}} um {time} ({timezone})"
+    },
+    "walkthrough": {
+      "create_project": {
+        "active": "Benenne das Projekt, das du tracken willst. Die Angaben kannst du später in den Projekteinstellungen ändern.",
+        "done": "Das ist beim Anlegen des Projekts passiert: eine Domain, auf die jeder Rank-Check und jeder Import beschränkt ist. Name und Domain stehen in den Projekteinstellungen."
+      },
+      "add_keywords": {
+        "active": "Tippe oder füge deine Keywords ein, eines pro Zeile. Wir entfernen Duplikate gegenüber bereits getrackten Keywords.",
+        "done": "Das ist passiert, als du deine ersten Keywords hinzugefügt hast. Jedes Keyword hat einen eigenen Markt und ein eigenes Gerät - bearbeite sie in der Zeile des Keywords in „Rank Tracker“."
+      },
+      "connect_source": {
+        "active": "Search Console ergänzt kostenlose Traffic-Daten. Wähle eine Ranking-Datenquelle für aktuelle Positionsprüfungen.",
+        "done": "Deine Ranking-Datenquelle ist eingerichtet. Prüfe unter „Anbieter“ die Einstellungen zu Quelle und Nutzung."
+      },
+      "first_check": {
+        "active": "Führe den ersten Rank-Check aus, um die Positionen der getrackten Keywords zu erfassen. Die Einstellungen für Rank-Checks stehen in den Tracking-Einstellungen des Projekts.",
+        "done": "Dein erster abgeschlossener Rank-Check hat Positionen und Ranking-URLs für seine Ziele gespeichert. Neue Keywords bleiben manuell, bis sie unter „Durchläufe → Zeitpläne“ einem Zeitplan zugeordnet werden.",
+        "ready": "Verify your domain in the card above to run your first rank check free."
+      }
+    },
+    "competitors": {
+      "blocked": "Vorschläge beruhen auf deinen abgeschlossenen Rank-Checks. Dieser Schritt öffnet sich nach dem ersten Rank-Check.",
+      "ready": "Wähle Wettbewerber, die du tracken willst. Das kannst du später in den Einstellungen ändern.",
+      "skipped": "Übersprungen. Es wird nichts als Wettbewerber getrackt, und Share of Voice bleibt deaktiviert, bis du eine Auswahl bestätigst.",
+      "confirmed": "Bestätigt. Deine ausgewählten Wettbewerber werden jetzt getrackt.",
+      "none": "Noch keine Vorschläge. Füge einen Wettbewerber hinzu oder erledige das später in den Einstellungen.",
+      "review": "Wettbewerber prüfen",
+      "addOwn": "Eigenen hinzufügen",
+      "skip": "Vorerst überspringen",
+      "modalAdd": "Wettbewerber hinzufügen",
+      "modalReview": "Wettbewerber prüfen",
+      "trackSelected": "Auswahl tracken",
+      "trackCount": "{count, number} {count, plural, one {Wettbewerber} other {Wettbewerber}} tracken",
+      "saving": "Wird gespeichert...",
+      "select": "Wähle die Domains, die du tracken willst.",
+      "noneLeft": "Keine Vorschläge mehr. Du kannst einen eigenen Wettbewerber hinzufügen.",
+      "back": "Zurück",
+      "cancel": "Abbrechen",
+      "confirmError": "Nicht alle ausgewählten Wettbewerber konnten bestätigt werden. Versuche es erneut.",
+      "dismissError": "Der Wettbewerber konnte nicht entfernt werden.",
+      "skipError": "Die Wettbewerber-Einrichtung konnte nicht übersprungen werden.",
+      "manual": {
+        "domain": "Domain",
+        "domainError": "Gib eine Domain ein.",
+        "domainInvalid": "Gib eine gültige Wettbewerber-Domain ein.",
+        "domainPlaceholder": "competitor.example.org",
+        "aliases": "Markenaliase (optional)",
+        "aliasesPlaceholder": "Markennamen, kommagetrennt",
+        "aliasesHelp": "Weitere Markennamen, die in Zitationen erkannt werden, durch Kommas getrennt.",
+        "adding": "Wird hinzugefügt...",
+        "add": "Wettbewerber hinzufügen",
+        "addError": "Der Wettbewerber konnte nicht hinzugefügt werden."
+      },
+      "suggestions": {
+        "suggestedTitle": "Vorgeschlagene Wettbewerber",
+        "suggestedDescription": "Sie erscheinen bei mindestens zwei verschiedenen Keywords ohne Markenbezug.",
+        "otherTitle": "Weitere Domains in den Suchergebnissen",
+        "otherDescription": "Diese Ergebnisse allein belegen noch keinen Wettbewerb. Füge eine Domain nur hinzu, wenn sie mit deiner Website konkurriert.",
+        "evidence": "gesehen bei {seenOn, number} von {of, plural, one {# Keyword} other {# Keywords}} / beste #{bestPosition, number}",
+        "platform": "{coverage} - Plattform oder Verzeichnis",
+        "limited": "{coverage} - Begrenzte Datenlage",
+        "remove": "Entfernen"
+      }
+    },
+    "completion": {
+      "allComplete": "Alle Einrichtungsschritte abgeschlossen",
+      "heading": "Wie es weitergeht",
+      "acknowledged": "Deine Einrichtung ist abgeschlossen. Du kannst jederzeit hierher zurückkehren, wenn du nachlesen willst, wie das Projekt angebunden ist.",
+      "helper": "Bestätige die Einrichtung, wenn du so weit bist. Dein Projekt behält die vorhandenen Daten und Einstellungen.",
+      "finish": "Einrichtung abschließen",
+      "checklistError": "Schließe alle Einrichtungsschritte ab, bevor du die Einrichtung beendest.",
+      "writeError": "Der Abschluss der Einrichtung konnte nicht gespeichert werden. Versuche es erneut."
+    },
+    "goFurther": {
+      "heading": "Weiteres",
+      "ai": {
+        "title": "KI-Assistenten verbinden",
+        "description": "Verbinde Claude, ChatGPT oder einen beliebigen MCP-Client."
+      },
+      "github": {
+        "title": "Star für bisibility auf GitHub",
+        "description": "Kostenlos und quelloffen - ein Star hilft."
+      },
+      "team": {
+        "title": "Teammitglieder einladen",
+        "description": "Lade Teammitglieder ein und weise Rollen zu."
+      }
+    },
+    "video": {
+      "aria": "Videoanleitung",
+      "heading": "Videoanleitungen",
+      "description": "Zu jedem Schritt gibt es zuerst die schriftliche Fassung. Clips erscheinen hier, sobald sie veröffentlicht werden."
+    }
+  }
+}
