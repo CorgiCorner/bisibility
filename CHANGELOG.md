@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.53.2] - 2026-12-13
+
+### Fixed
+
+- Fixed release distribution manifest metadata and checksums for self-host assets.
+
 ## [0.53.1] - 2026-12-13
 
 ### Fixed
