@@ -282,6 +282,20 @@
           "threshold": "Enter a whole percentage from 1 to {max, number}.",
           "minimum": "Enter a whole number from 0 to {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Choose a percent change.",
+        "competitorDomain": "Enter a competitor domain.",
+        "ctrDrop": "Choose a CTR drop percentage.",
+        "ctrDropMax": "CTR drop percentage cannot exceed 100.",
+        "dropPositions": "Choose a position drop.",
+        "name": "Name the rule.",
+        "percentRange": "Enter a percentage from {min, number} to {max, number}.",
+        "rankRange": "Enter a whole rank from {min, number} to {max, number}.",
+        "serpFeature": "Enter a SERP feature.",
+        "target": "Choose at least one target.",
+        "thresholdPosition": "Choose a threshold position.",
+        "topN": "Choose the top-N boundary."
       }
     },
     "webhook": {

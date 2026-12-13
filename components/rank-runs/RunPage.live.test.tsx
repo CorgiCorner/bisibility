@@ -3,6 +3,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RunPage } from "./RunPage";
 import { runPageFixture } from "./RunPageFixtures";
+import { liveRun } from "./RunPageModel";
 import type { RunPageItem } from "./RunPageTypes";
 
 const realtime = vi.hoisted(() => ({ version: 0 }));
@@ -102,5 +103,31 @@ describe("run targets held realtime results", () => {
     await screen.findByText("Gamma");
     expect(screen.queryByText("New results")).toBeNull();
     expect(order()).toEqual(["Beta", "Gamma", "Zeta"]);
+  });
+
+  it("liveRun ignores recent tray snapshots so mixed recent summary counts do not overwrite run counts", () => {
+    const base = {
+      ...runPageFixture.run,
+      counts: {
+        requested: 3,
+        total: 3,
+        completed: 0,
+        failed: 3,
+        deferred: 0,
+        skipped: 0,
+        cancelled: 0,
+      },
+    };
+    const recentSnapshot = {
+      ...base,
+      counts: { ...base.counts, skipped: 3 },
+      recent: { up: 0, down: 0, underReview: 0, incidentHref: null },
+    };
+    expect(liveRun(base, [recentSnapshot])).toEqual(base);
+    const liveSnapshot = {
+      ...base,
+      counts: { ...base.counts, completed: 1, failed: 2 },
+    };
+    expect(liveRun(base, [recentSnapshot, liveSnapshot]).counts).toEqual(liveSnapshot.counts);
   });
 });

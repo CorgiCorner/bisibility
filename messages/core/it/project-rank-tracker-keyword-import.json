@@ -648,6 +648,7 @@
           "delete": "Elimina",
           "clear": "Cancella",
           "scheduleLoadFailed": "Non è stato possibile caricare le pianificazioni. Riprova.",
+          "moreActions": "Altre azioni per la keyword",
           "toolbar": "Azioni per le keyword selezionate"
         },
         "filters": {

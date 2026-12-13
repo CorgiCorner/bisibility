@@ -164,6 +164,63 @@ describe("sendEmail orchestration", () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
+  it.each([
+    "http://localhost:3000/api/email/unsubscribe/one-click?token=opaque",
+    "http://127.0.0.1:3000/api/email/unsubscribe/one-click?token=opaque",
+    "http://[::1]:3000/api/email/unsubscribe/one-click?token=opaque",
+  ])(
+    "omits RFC 8058 headers for local self-host loopback URL %s while keeping unrelated headers",
+    async (listUnsubscribeUrl) => {
+      sendMock.mockResolvedValue({ MessageId: "ses-message" });
+      clearEmailEnv();
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEPLOYMENT_ENV", "development");
+      vi.stubEnv("DEPLOYMENT_MODE", "self-host");
+      vi.stubEnv("EMAIL_PROVIDER", "ses");
+      vi.stubEnv("SES_REGION", "eu-central-1");
+      vi.stubEnv("EMAIL_FROM", "reports@example.com");
+
+      await sendEmail({
+        ...input,
+        headers: {
+          "X-Custom": "kept",
+          "list-unsubscribe": `<${listUnsubscribeUrl}>`,
+          "LIST-UNSUBSCRIBE-POST": "List-Unsubscribe=One-Click",
+        },
+        listUnsubscribeUrl,
+      });
+
+      expect(sendMock.mock.calls[0]?.[0]?.input.Content.Simple.Headers).toEqual([
+        { Name: "X-Custom", Value: "kept" },
+      ]);
+    },
+  );
+
+  it.each([
+    ["production", "self-host", "http://localhost:3000/unsub", "production NODE_ENV"],
+    ["development", "cloud", "http://localhost:3000/unsub", "cloud deployment mode"],
+    ["development", "self-host", "http://localhost.example.com/unsub", "lookalike host"],
+    [
+      "development",
+      "self-host",
+      Object.assign(new URL("http://localhost:3000/unsub"), {
+        username: "user",
+        password: "pass",
+      }).toString(),
+      "embedded credentials",
+    ],
+  ])(
+    "rejects non-HTTPS unsubscribe URL under %s/%s (%s)",
+    async (nodeEnv, mode, listUnsubscribeUrl) => {
+      clearEmailEnv();
+      vi.stubEnv("NODE_ENV", nodeEnv);
+      vi.stubEnv("DEPLOYMENT_ENV", "development");
+      vi.stubEnv("DEPLOYMENT_MODE", mode);
+
+      await expect(sendEmail({ ...input, listUnsubscribeUrl })).rejects.toThrow();
+    },
+  );
+
   it("rejects an insecure unsubscribe URL", async () => {
     await expect(
       sendEmail({ ...input, listUnsubscribeUrl: "http://example.com/" }),

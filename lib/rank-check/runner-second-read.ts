@@ -3,6 +3,7 @@ import { ActionPaymentError } from "@/lib/action-payment/token";
 import { type ProviderRequestAttribution, providerTagForRead } from "@/lib/provider-usage/tag";
 import { providerErrorCodeFromError } from "@/lib/providers/call-error";
 import { consumeProviderLimit, writeCooldown } from "@/lib/providers/rate-limit";
+import { UnresolvedRedirectError } from "@/lib/providers/serp/unresolved-redirect-error";
 import type { ProviderCredentials } from "@/lib/providers/types";
 import { isProviderAdmissionRefusal, ProviderUsagePersistenceError } from "@/lib/providers/usage";
 import type { RunnerRequestJournal } from "./runner-journal";
@@ -72,6 +73,7 @@ export function runnerSecondRead(input: {
         !stopsCheck(error) &&
         !isProviderAdmissionRefusal(error) &&
         !isProviderThrottleError(error) &&
+        !(error instanceof UnresolvedRedirectError) &&
         providerErrorCodeFromError(error) === "provider_transient",
       async beforeSecondRead() {
         const gate = await consumeProviderLimit(input.provider, input.credentials, {

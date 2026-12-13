@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import { reserveEmailDailyBudget } from "@/lib/email/budget";
 import { alertsEmailFrom } from "@/lib/email/from";
 import { describeEmailTransport } from "@/lib/email/idempotency";
+import { refreshInstanceMailRuntime } from "@/lib/email/instance-mail-store";
 import {
   NOTIFICATIONS_DISABLED_REASON,
   skipEmailNotification,
@@ -15,6 +16,7 @@ import { assertMailNotSuppressed } from "@/lib/email/provider-feedback-store";
 import { resolveEmailProvider } from "@/lib/email/registry";
 import { sendEmail } from "@/lib/email/send";
 import { EmailSuppressedError } from "@/lib/email/types";
+import { resolveListUnsubscribeHeaders } from "@/lib/email/unsubscribe-headers";
 import { resolveCanonicalOrigin } from "@/lib/seo/origin";
 import { classifyDeliveryFailure, deliveryFailureMessage } from "@/lib/temporal/delivery-failures";
 import { localizedAiSearchDeliveryCopy } from "./ai-search-delivery-copy";
@@ -52,13 +54,6 @@ async function digestEmailForRecipient(job: AlertDigestJob, userId: string) {
     },
     copy,
   ).email;
-}
-
-function listHeaders(url: string) {
-  return {
-    "List-Unsubscribe": `<${url}>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-  };
 }
 
 export async function deliverAlertDigestEmailActivity(input: {
@@ -102,6 +97,7 @@ export async function deliverAlertDigestEmailActivity(input: {
     const email = existing
       ? input.job.email
       : await digestEmailForRecipient(input.job, gate.userId);
+    await refreshInstanceMailRuntime();
     const provider = resolveEmailProvider();
     return await deliverPreparedEmail({
       checkSuppression: assertMailNotSuppressed,
@@ -118,7 +114,7 @@ export async function deliverAlertDigestEmailActivity(input: {
         const content = notificationUnsubscribeFooter(email, url);
         return {
           from: alertsEmailFrom(),
-          headers: listHeaders(url),
+          headers: resolveListUnsubscribeHeaders(url, "bulk") ?? {},
           html: content.html,
           listUnsubscribeUrl: url,
           subject: email.subject,

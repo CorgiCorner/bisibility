@@ -648,6 +648,7 @@
           "delete": "Supprimer",
           "clear": "Effacer",
           "scheduleLoadFailed": "Impossible de charger les planifications. Réessaie.",
+          "moreActions": "Autres actions du mot-clé",
           "toolbar": "Actions pour les mots-clés sélectionnés"
         },
         "filters": {

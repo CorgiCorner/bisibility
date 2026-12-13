@@ -648,6 +648,7 @@
           "delete": "Dzēst",
           "clear": "Notīrīt",
           "scheduleLoadFailed": "Neizdevās ielādēt grafikus. Mēģiniet vēlreiz.",
+          "moreActions": "Citas atslēgvārda darbības",
           "toolbar": "Darbības ar izvēlētajiem atslēgvārdiem"
         },
         "filters": {

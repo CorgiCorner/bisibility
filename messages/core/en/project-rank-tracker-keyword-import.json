@@ -648,6 +648,7 @@
           "delete": "Delete",
           "clear": "Clear",
           "scheduleLoadFailed": "Could not load schedules. Try again.",
+          "moreActions": "More keyword actions",
           "toolbar": "Actions for selected keywords"
         },
         "filters": {

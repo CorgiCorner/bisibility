@@ -420,7 +420,7 @@ describe("ImportCsvWizard", () => {
     expect(routerMock.refresh).toHaveBeenCalledOnce();
   });
 
-  it("starts a fresh import from the done step without closing the sheet", async () => {
+  it("starts a fresh import from the done step without closing the sheet and still refreshes on close", async () => {
     renderWizard();
     await reachReviewWithCsv();
 
@@ -430,6 +430,11 @@ describe("ImportCsvWizard", () => {
 
     expect(await screen.findByText("Template instructions")).toBeInTheDocument();
     expect(mocks.onClose).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Close sheet" }));
+    expect(mocks.onClose).toHaveBeenCalledOnce();
+    await waitFor(() => expect(mocks.refreshKeywordViewsAfterImport).toHaveBeenCalledOnce());
+    expect(routerMock.refresh).toHaveBeenCalledOnce();
   });
 
   it("submits only after the explicit Review confirmation", async () => {

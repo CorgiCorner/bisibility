@@ -648,6 +648,7 @@
           "delete": "Verwijderen",
           "clear": "Wissen",
           "scheduleLoadFailed": "De planningen konden niet worden geladen. Probeer het opnieuw.",
+          "moreActions": "Meer zoekwoordacties",
           "toolbar": "Acties voor geselecteerde zoekwoorden"
         },
         "filters": {

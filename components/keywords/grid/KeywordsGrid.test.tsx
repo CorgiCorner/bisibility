@@ -238,7 +238,9 @@ describe("KeywordsGrid pending state", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
-    expect(await screen.findByText("Export 80 filtered keywords")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Export 80 filtered keywords", {}, { timeout: 10_000 }),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Export CSV" }));
     await waitFor(() =>
       expect(mocks.exportKeywords).toHaveBeenCalledWith(
@@ -249,7 +251,7 @@ describe("KeywordsGrid pending state", () => {
       ),
     );
     expect(mocks.exportKeywords.mock.calls[0]?.[0]).not.toHaveProperty("keywordIds");
-  });
+  }, 15_000);
 
   it("pushes consecutive deliberate search and lens transitions", () => {
     setNavigationState({

@@ -648,6 +648,7 @@
           "delete": "Kustuta",
           "clear": "Tühjenda",
           "scheduleLoadFailed": "Ajakavasid ei õnnestunud laadida. Proovi uuesti.",
+          "moreActions": "Rohkem märksõna toiminguid",
           "toolbar": "Valitud märksõnade toimingud"
         },
         "filters": {

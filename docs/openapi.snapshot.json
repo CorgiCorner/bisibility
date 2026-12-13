@@ -12593,6 +12593,7 @@
               "provider_capacity_unavailable",
               "provider_auth",
               "provider_account_restricted",
+              "provider_validation",
               "provider_rate_limited",
               "provider_transient"
             ],
@@ -13947,6 +13948,7 @@
                       "provider_capacity_unavailable",
                       "provider_auth",
                       "provider_account_restricted",
+                      "provider_validation",
                       "provider_rate_limited",
                       "provider_transient"
                     ],

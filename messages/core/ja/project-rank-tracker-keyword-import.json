@@ -648,6 +648,7 @@
           "delete": "削除",
           "clear": "クリア",
           "scheduleLoadFailed": "スケジュールを読み込めませんでした。再試行してください。",
+          "moreActions": "キーワードのその他の操作",
           "toolbar": "選択したキーワードの操作"
         },
         "filters": {

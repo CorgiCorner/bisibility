@@ -5,6 +5,7 @@ import { LocalSubjectControl } from "@/components/dashboard-local/LocalSubjectCo
 import { localReportSummary } from "@/components/dashboard-local/report-summary";
 import { DomainRatingSection } from "@/components/domain-rating/DomainRatingSection";
 import { ViewAllKeywordsButton } from "@/components/overview/OverviewNoDataBottom";
+import { HashScrollAnchor } from "@/components/ui/HashScrollAnchor";
 import type { OverviewCompetitorComparison } from "@/lib/competitors/overview-comparison";
 import type { DashboardAccess, DashboardLayout, ProjectionId } from "@/lib/dashboard-layout/types";
 import type { LocalDashboardContext, LocalReport } from "@/lib/dashboard-local/model";
@@ -88,6 +89,7 @@ export async function OverviewPersonalDashboard({
             <div className="min-w-0 scroll-mt-24" id="domain-rating">
               <Suspense fallback={null}>
                 <DomainRatingSection projectRef={projectRef} />
+                <HashScrollAnchor targetId="domain-rating" />
               </Suspense>
             </div>,
           ),

@@ -282,6 +282,20 @@
           "threshold": "Ievadiet procentu vērtību no 1 līdz {max, number} kā veselu skaitli.",
           "minimum": "Ievadiet veselu skaitli no 0 līdz {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Izvēlieties procentuālās izmaiņas.",
+        "competitorDomain": "Ievadiet konkurenta domēnu.",
+        "ctrDrop": "Izvēlieties CTR krituma procentu.",
+        "ctrDropMax": "CTR kritums nedrīkst pārsniegt 100%.",
+        "dropPositions": "Izvēlieties pozīciju kritumu.",
+        "name": "Nosauciet kārtulu.",
+        "percentRange": "Ievadiet procentu no {min, number} līdz {max, number}.",
+        "rankRange": "Ievadiet veselu pozīciju no {min, number} līdz {max, number}.",
+        "serpFeature": "Ievadiet SERP funkciju.",
+        "target": "Izvēlieties vismaz vienu mērķi.",
+        "thresholdPosition": "Izvēlieties sliekšņa pozīciju.",
+        "topN": "Izvēlieties Top N robežu."
       }
     },
     "webhook": {

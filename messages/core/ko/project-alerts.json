@@ -282,6 +282,20 @@
           "threshold": "1부터 {max, number}까지의 정수로 백분율을 입력하세요.",
           "minimum": "0부터 {max, number}까지의 정수를 입력하세요."
         }
+      },
+      "errors": {
+        "changePct": "변화율을 선택하세요.",
+        "competitorDomain": "경쟁사 도메인을 입력하세요.",
+        "ctrDrop": "CTR 하락률을 선택하세요.",
+        "ctrDropMax": "CTR 하락률은 100%를 초과할 수 없습니다.",
+        "dropPositions": "순위 하락 폭을 선택하세요.",
+        "name": "규칙 이름을 입력하세요.",
+        "percentRange": "{min, number}에서 {max, number} 사이의 백분율을 입력하세요.",
+        "rankRange": "{min, number}에서 {max, number} 사이의 정수 순위를 입력하세요.",
+        "serpFeature": "SERP 기능을 입력하세요.",
+        "target": "대상을 하나 이상 선택하세요.",
+        "thresholdPosition": "기준 순위를 선택하세요.",
+        "topN": "Top N 경계를 선택하세요."
       }
     },
     "webhook": {

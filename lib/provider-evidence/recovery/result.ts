@@ -65,7 +65,7 @@ export async function captureRecoveryResult(
     payload.keyword !== keyword.text ||
     payload.device !== keyword.device ||
     payload.depth !== depth ||
-    originalDomain !== domain ||
+    (originalDomain !== null && originalDomain !== domain) ||
     (payload.location_code !== undefined
       ? payload.location_code !== keyword.locationRef.primaryGeoCode
       : payload.location_name !== keyword.locationRef.primaryGeoName) ||

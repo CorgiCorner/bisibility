@@ -648,6 +648,7 @@
           "delete": "Usuń",
           "clear": "Wyczyść",
           "scheduleLoadFailed": "Nie udało się wczytać harmonogramów. Spróbuj ponownie.",
+          "moreActions": "Więcej akcji dla słowa kluczowego",
           "toolbar": "Działania dla zaznaczonych słów kluczowych"
         },
         "filters": {

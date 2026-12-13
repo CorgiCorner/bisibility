@@ -648,6 +648,7 @@
           "delete": "Izbriši",
           "clear": "Očisti",
           "scheduleLoadFailed": "Rasporede nije bilo moguće učitati. Pokušajte ponovno.",
+          "moreActions": "Više radnji za ključnu riječ",
           "toolbar": "Radnje za odabrane ključne riječi"
         },
         "filters": {

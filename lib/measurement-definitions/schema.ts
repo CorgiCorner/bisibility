@@ -160,6 +160,7 @@ const legacyRequestSchema = z
 export const requestSchema = z.union([
   legacyRequestSchema,
   legacyRequestSchema.extend({ compilerVersion: z.literal(2) }).strict(),
+  legacyRequestSchema.extend({ compilerVersion: z.literal(3) }).strict(),
 ]);
 export const configurePolicySchema = z
   .object({ projectId: ref, expectedPolicyEpoch: epoch, config: persistedPolicySchema })

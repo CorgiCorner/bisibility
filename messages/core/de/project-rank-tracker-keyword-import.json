@@ -648,6 +648,7 @@
           "delete": "Löschen",
           "clear": "Leeren",
           "scheduleLoadFailed": "Zeitpläne konnten nicht geladen werden. Versuche es erneut.",
+          "moreActions": "Weitere Keyword-Aktionen",
           "toolbar": "Aktionen für ausgewählte Keywords"
         },
         "filters": {

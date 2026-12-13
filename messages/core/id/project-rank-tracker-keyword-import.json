@@ -648,6 +648,7 @@
           "delete": "Hapus",
           "clear": "Kosongkan",
           "scheduleLoadFailed": "Jadwal tidak dapat dimuat. Coba lagi.",
+          "moreActions": "Tindakan keyword lainnya",
           "toolbar": "Aksi untuk keyword terpilih"
         },
         "filters": {

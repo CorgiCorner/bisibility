@@ -648,6 +648,7 @@
           "delete": "Șterge",
           "clear": "Golește",
           "scheduleLoadFailed": "Programările nu au putut fi încărcate. Încearcă din nou.",
+          "moreActions": "Mai multe acțiuni pentru cuvântul-cheie",
           "toolbar": "Acțiuni pentru cuvintele-cheie selectate"
         },
         "filters": {

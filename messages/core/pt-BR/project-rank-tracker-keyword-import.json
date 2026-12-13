@@ -648,6 +648,7 @@
           "delete": "Excluir",
           "clear": "Limpar",
           "scheduleLoadFailed": "Não foi possível carregar os agendamentos. Tente novamente.",
+          "moreActions": "Mais ações da palavra-chave",
           "toolbar": "Ações das palavras-chave selecionadas"
         },
         "filters": {

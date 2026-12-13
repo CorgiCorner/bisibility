@@ -241,26 +241,21 @@ describe("synthetic provider accounting receipts", () => {
     },
   );
 
-  it.each(["depth", "stop on match", "tracked domain"] as const)(
-    "DataForSEO refuses a mismatching %s in the actual native task",
-    async (mismatch) => {
-      vi.stubEnv("BISIBILITY_FAKE_PROVIDER", "1");
-      // Top20 always crawls its full depth, so stop on match is only part of other depths.
-      const { binding, input } = rankFixture("dataforseo", "city", 100);
-      if (mismatch === "depth") input.depth = 50;
-      if (mismatch === "stop on match") input.stopOnMatch = false;
-      if (mismatch === "tracked domain") input.domain = "example.org";
-      const observer = proofObserver(binding);
-      await expect(
-        getSerpProvider("dataforseo").fetchRank({
-          ...input,
-          credentials: { usageObserver: observer },
-        }),
-      ).rejects.toMatchObject({ code: "measurement_definition_unavailable" });
-      expect(observer.beforeDispatch).not.toHaveBeenCalled();
-      expect(observer.settle).not.toHaveBeenCalled();
-    },
-  );
+  it("DataForSEO refuses a mismatching depth in the actual native task", async () => {
+    vi.stubEnv("BISIBILITY_FAKE_PROVIDER", "1");
+    // Organic DataForSEO tasks always crawl full depth without stop_crawl_on_match or target.
+    const { binding, input } = rankFixture("dataforseo", "city", 100);
+    input.depth = 50;
+    const observer = proofObserver(binding);
+    await expect(
+      getSerpProvider("dataforseo").fetchRank({
+        ...input,
+        credentials: { usageObserver: observer },
+      }),
+    ).rejects.toMatchObject({ code: "measurement_definition_unavailable" });
+    expect(observer.beforeDispatch).not.toHaveBeenCalled();
+    expect(observer.settle).not.toHaveBeenCalled();
+  });
 
   it.each(
     providerIds.flatMap((providerId) =>

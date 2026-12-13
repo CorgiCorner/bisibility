@@ -201,7 +201,16 @@ export function ResearchResults({
                   if (draft) onSave?.(draft);
                 }
           }
-          onSelectionChange={readOnly ? undefined : setSelectedKeywords}
+          onSelectionChange={
+            readOnly
+              ? undefined
+              : (next) => {
+                  setSelectedKeywords(next);
+                  if (next.length === 1) {
+                    setActiveKeyword(next[0]);
+                  }
+                }
+          }
           onToggleSave={
             readOnly
               ? undefined

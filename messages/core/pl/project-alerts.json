@@ -282,6 +282,20 @@
           "threshold": "Wpisz wartość procentową od 1 do {max, number} bez miejsc po przecinku.",
           "minimum": "Wpisz liczbę całkowitą od 0 do {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Podaj zmianę procentową.",
+        "competitorDomain": "Podaj domenę konkurenta.",
+        "ctrDrop": "Podaj procentowy spadek CTR.",
+        "ctrDropMax": "Spadek CTR nie może przekroczyć 100%.",
+        "dropPositions": "Wybierz spadek liczby pozycji.",
+        "name": "Nazwij regułę.",
+        "percentRange": "Wpisz wartość procentową od {min, number} do {max, number}.",
+        "rankRange": "Wpisz liczbę całkowitą od {min, number} do {max, number}.",
+        "serpFeature": "Podaj element SERP.",
+        "target": "Wybierz co najmniej jeden cel.",
+        "thresholdPosition": "Wybierz pozycję progową.",
+        "topN": "Wybierz próg Top N."
       }
     },
     "webhook": {

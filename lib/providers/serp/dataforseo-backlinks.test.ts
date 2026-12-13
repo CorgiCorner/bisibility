@@ -1,3 +1,4 @@
+import { nativeProviderCatalog } from "@/lib/provider-rates/catalog-source";
 import { describe, expect, it, vi } from "vitest";
 import { createDataForSeoBacklinksMethods } from "./dataforseo-backlinks";
 import type { DataForSeoResponse } from "./dataforseo-payload";
@@ -116,7 +117,6 @@ describe("createDataForSeoBacklinksMethods", () => {
       {
         backlinks_status_type: "all",
         exclude_internal_backlinks: true,
-        include_indirect_links: false,
         include_subdomains: true,
         limit: 300,
         mode: "one_per_domain",
@@ -125,5 +125,35 @@ describe("createDataForSeoBacklinksMethods", () => {
         target: "acme-store.com",
       },
     );
+  });
+
+  it("produces pricing-catalog-compatible payloads for summary, history, and backlink rows", async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(response(summarySuccess))
+      .mockResolvedValueOnce(response(historySuccess))
+      .mockResolvedValueOnce(response(backlinksSuccess));
+    const methods = createDataForSeoBacklinksMethods({
+      now: () => new Date("2026-07-24T15:00:00.000Z"),
+      request,
+    });
+
+    await methods.fetchBacklinksSummary(credentials, target);
+    await methods.fetchBacklinksHistory(credentials, target);
+    await methods.fetchBacklinksRows(credentials, {
+      ...target,
+      limit: 100,
+      mode: "as_is",
+      offset: 0,
+    });
+
+    for (const [url, , payload] of request.mock.calls) {
+      const matched = nativeProviderCatalog.match("dataforseo", {
+        method: "POST",
+        url,
+        body: [payload],
+      });
+      expect(matched.operation).not.toBe("unknown");
+    }
   });
 });

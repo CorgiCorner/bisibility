@@ -91,7 +91,8 @@ describe("KeywordsGrid actions", () => {
       ) as HTMLElement;
       fireEvent.click(within(keywordRow).getByRole("checkbox"));
       if (row === rows[0]) {
-        const research = screen.getByRole("link", { name: "Research" });
+        fireEvent.click(screen.getByRole("button", { name: "More keyword actions" }));
+        const research = screen.getByRole("menuitem", { name: "Research" });
         expect(research).toHaveAttribute(
           "href",
           expect.stringContaining(`seed=${encodeURIComponent(row.keyword).replace(/%20/g, "+")}`),
@@ -100,11 +101,18 @@ describe("KeywordsGrid actions", () => {
           "href",
           expect.stringContaining(`location=${encodeURIComponent(row.location.canonicalKey)}`),
         );
+        fireEvent.keyDown(screen.getByRole("menu", { name: "More keyword actions" }), {
+          key: "Escape",
+        });
       }
     }
-    expect(screen.getByRole("button", { name: "Research" })).toHaveAccessibleDescription(
-      "Research one keyword at a time.",
-    );
+    fireEvent.click(screen.getByRole("button", { name: "More keyword actions" }));
+    const disabledResearch = screen.getByRole("menuitem", { name: "Research" });
+    expect(disabledResearch).toHaveAttribute("aria-disabled", "true");
+    expect(disabledResearch).toHaveAccessibleDescription("Research one keyword at a time.");
+    fireEvent.keyDown(screen.getByRole("menu", { name: "More keyword actions" }), {
+      key: "Escape",
+    });
     const bar = screen.getByRole("toolbar", { name: "Actions for selected keywords" });
     expect(within(bar).getAllByRole("button").at(-2)).toHaveTextContent("Remove");
   });

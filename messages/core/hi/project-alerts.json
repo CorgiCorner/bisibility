@@ -282,6 +282,20 @@
           "threshold": "प्रतिशत के लिए 1 से {max, number} तक की पूर्ण संख्या दर्ज करें।",
           "minimum": "0 से {max, number} तक की पूर्ण संख्या दर्ज करें।"
         }
+      },
+      "errors": {
+        "changePct": "प्रतिशत परिवर्तन चुनें।",
+        "competitorDomain": "प्रतिस्पर्धी डोमेन दर्ज करें।",
+        "ctrDrop": "CTR गिरावट प्रतिशत चुनें।",
+        "ctrDropMax": "CTR गिरावट 100% से अधिक नहीं हो सकती।",
+        "dropPositions": "रैंक गिरावट चुनें।",
+        "name": "नियम को नाम दें।",
+        "percentRange": "{min, number} से {max, number} के बीच प्रतिशत दर्ज करें।",
+        "rankRange": "{min, number} से {max, number} के बीच पूर्णांक रैंक दर्ज करें।",
+        "serpFeature": "SERP फ़ीचर दर्ज करें।",
+        "target": "कम से कम एक लक्ष्य चुनें।",
+        "thresholdPosition": "सीमा स्थिति चुनें।",
+        "topN": "Top N सीमा चुनें।"
       }
     },
     "webhook": {

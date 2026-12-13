@@ -86,6 +86,15 @@ describe("floating drawer geometry", () => {
     expect(css).toContain(
       "animation: panel-enter var(--enter-duration) var(--panel-ease, var(--ease-drawer))",
     );
+    expect(css).toContain(
+      "animation: drawer-enter var(--enter-duration) var(--panel-ease, var(--ease-drawer))",
+    );
+    expect(css).toContain(
+      "@keyframes drawer-enter {\n    from {\n      transform: var(--panel-offset);",
+    );
+    expect(css).toContain(
+      "@keyframes drawer-exit {\n    to {\n      transform: var(--panel-offset);",
+    );
     expect(css).toContain('[data-placement="sheet"] footer > button');
     expect(css).toContain("flex: 1 1 0");
     expect(css).toContain("min-width: 0");

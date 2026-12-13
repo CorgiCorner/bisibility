@@ -60,7 +60,12 @@ export function NewRuleConditionSection({
       {isAiSearch ? (
         <AiSearchRuleFields form={form} onChoiceChange={onChoiceChange} properties={properties} />
       ) : (
-        <ConditionFields conditionType={conditionType} errors={errors} register={register} />
+        <ConditionFields
+          changePctValue={form.watch("changePct")}
+          conditionType={conditionType}
+          errors={errors}
+          register={register}
+        />
       )}
       <div className="flex items-center gap-[7px] font-sans tabular-nums text-[11.5px] text-fg-muted">
         <ClockCountdown weight="regular" aria-hidden size={13} />

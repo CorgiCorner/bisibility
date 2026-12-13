@@ -648,6 +648,7 @@
           "delete": "삭제",
           "clear": "선택 해제",
           "scheduleLoadFailed": "스케줄을 불러오지 못했어요. 다시 시도하세요.",
+          "moreActions": "키워드 작업 더 보기",
           "toolbar": "선택한 키워드 작업"
         },
         "filters": {

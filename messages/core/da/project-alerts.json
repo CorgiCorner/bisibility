@@ -282,6 +282,20 @@
           "threshold": "Indtast et helt procenttal fra 1 til {max, number}.",
           "minimum": "Indtast et helt tal fra 0 til {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Angiv en procentvis ændring.",
+        "competitorDomain": "Indtast et konkurrentdomæne.",
+        "ctrDrop": "Angiv en procentvis CTR-nedgang.",
+        "ctrDropMax": "CTR-nedgangen må ikke overstige 100 %.",
+        "dropPositions": "Vælg et fald i placeringer.",
+        "name": "Navngiv reglen.",
+        "percentRange": "Indtast en procentværdi fra {min, number} til {max, number}.",
+        "rankRange": "Indtast en hel placering fra {min, number} til {max, number}.",
+        "serpFeature": "Indtast en SERP-funktion.",
+        "target": "Vælg mindst ét mål.",
+        "thresholdPosition": "Vælg en grænseplacering.",
+        "topN": "Vælg top-N-grænsen."
       }
     },
     "webhook": {

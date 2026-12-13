@@ -267,3 +267,36 @@ it("shows clear feedback when Check now finds no verification proof yet", async 
     ),
   ).toBeVisible();
 });
+
+it("preserves Check now feedback when initial props refresh after revalidation", async () => {
+  const refreshed = {
+    ...pending,
+    last_checked_at: "2026-12-13T16:00:00.000Z",
+    last_check_result: "missing",
+    failures: 1,
+  };
+  vi.mocked(checkProjectDomainVerification).mockResolvedValue(refreshed);
+  const user = userEvent.setup();
+
+  const view = render(<DomainVerificationCard projectId="prj_example" canEdit initial={pending} />);
+  await user.click(screen.getByRole("button", { name: "Check now" }));
+  const feedback =
+    "Verification proof not found yet. Add the record or connect Search Console, then try again.";
+  expect(await screen.findByText(feedback)).toBeVisible();
+
+  view.rerender(<DomainVerificationCard projectId="prj_example" canEdit initial={refreshed} />);
+  expect(screen.getByText(feedback)).toBeVisible();
+});
+
+it("shows error feedback when Check now reports timeout or unavailable", async () => {
+  vi.mocked(checkProjectDomainVerification).mockResolvedValue({
+    ...pending,
+    last_check_result: "timeout",
+    failures: 1,
+  });
+  const user = userEvent.setup();
+
+  render(<DomainVerificationCard projectId="prj_example" canEdit initial={pending} />);
+  await user.click(screen.getByRole("button", { name: "Check now" }));
+  expect(await screen.findByText("Could not update domain verification. Try again.")).toBeVisible();
+});

@@ -282,6 +282,20 @@
           "threshold": "Anna kokonaislukuna prosentti väliltä 1–{max, number}.",
           "minimum": "Anna kokonaisluku väliltä 0–{max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Valitse prosenttimuutos.",
+        "competitorDomain": "Syötä kilpailijan verkkotunnus.",
+        "ctrDrop": "Valitse CTR-pudotuksen prosentti.",
+        "ctrDropMax": "CTR-pudotus ei voi ylittää 100 %.",
+        "dropPositions": "Valitse sijoituksen pudotus.",
+        "name": "Anna säännölle nimi.",
+        "percentRange": "Syötä prosenttiluku väliltä {min, number}–{max, number}.",
+        "rankRange": "Syötä kokonaisluku väliltä {min, number}–{max, number}.",
+        "serpFeature": "Syötä SERP-ominaisuus.",
+        "target": "Valitse vähintään yksi kohde.",
+        "thresholdPosition": "Valitse kynnysarvosijoitus.",
+        "topN": "Valitse Top N -raja."
       }
     },
     "webhook": {

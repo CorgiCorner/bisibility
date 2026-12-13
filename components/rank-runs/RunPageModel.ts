@@ -105,7 +105,7 @@ function hasCount(run: RunPageData, status: ItemStatus): boolean {
 export function liveRun(run: RunPageData, operations: OperationSnapshot[]): RunPageData {
   const operation = operations.find(
     (candidate): candidate is RankCheckOperation =>
-      candidate.kind === "rank_check" && candidate.id === run.id,
+      candidate.kind === "rank_check" && candidate.id === run.id && !candidate.recent,
   );
   return operation ? { ...run, ...operation } : run;
 }

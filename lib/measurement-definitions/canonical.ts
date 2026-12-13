@@ -3,6 +3,7 @@ import { trackedProjectDomain } from "@/lib/schemas/project";
 import {
   resolveEffectiveSerpDepth,
   resolveEffectiveSerpStopOnMatch,
+  resolveProviderSerpStopOnMatch,
   resolveSerpStopOnMatch,
   type SerpDepth,
 } from "@/lib/serp/constants";
@@ -50,7 +51,7 @@ function compileRequest(
   source: DefinitionSource,
   providerId: string,
   requestedDepth: SerpDepth | undefined,
-  compilerVersion: 1 | 2,
+  compilerVersion: 1 | 2 | 3,
 ): FrozenWebRequest {
   const config = source.policy.config;
   const adapter = config?.adapters.find((entry) => entry.providerId === providerId);
@@ -66,11 +67,13 @@ function compileRequest(
       : undefined,
   });
   const stopOnMatch =
-    compilerVersion === 2
-      ? resolveEffectiveSerpStopOnMatch(source.policy.defaults?.serpStopOnMatch, depth)
-      : resolveSerpStopOnMatch(source.policy.defaults?.serpStopOnMatch);
+    compilerVersion === 3
+      ? resolveProviderSerpStopOnMatch(providerId, source.policy.defaults?.serpStopOnMatch, depth)
+      : compilerVersion === 2
+        ? resolveEffectiveSerpStopOnMatch(source.policy.defaults?.serpStopOnMatch, depth)
+        : resolveSerpStopOnMatch(source.policy.defaults?.serpStopOnMatch);
   return requestSchema.parse({
-    ...(compilerVersion === 2 ? { compilerVersion: 2 } : {}),
+    ...(compilerVersion >= 2 ? { compilerVersion } : {}),
     engine: "google",
     surface: "web_serp",
     resultKind: "organic_result",
@@ -94,13 +97,13 @@ function compileRequest(
   });
 }
 
-/** New captures always use v2. Callers cannot choose legacy semantics. */
+/** New captures always use v3. Callers cannot choose legacy semantics. */
 export function frozenRequest(
   source: DefinitionSource,
   providerId: string,
   requestedDepth?: SerpDepth,
 ): FrozenWebRequest {
-  return compileRequest(source, providerId, requestedDepth, 2);
+  return compileRequest(source, providerId, requestedDepth, 3);
 }
 /** Equality only, not an execution grant. Callers must first read/verify the exact DB binding. */
 export function retainedRequestMatchesSource(
@@ -111,7 +114,7 @@ export function retainedRequestMatchesSource(
 ) {
   const parsed = requestSchema.safeParse(request);
   if (!parsed.success) return false;
-  const version = "compilerVersion" in parsed.data ? 2 : 1;
+  const version = "compilerVersion" in parsed.data ? parsed.data.compilerVersion : 1;
   return sameDefinitionBytes(request, compileRequest(source, providerId, requestedDepth, version));
 }
 

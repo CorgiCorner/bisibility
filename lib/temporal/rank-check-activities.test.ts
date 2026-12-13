@@ -1613,7 +1613,7 @@ describe("rank-check activities", () => {
     expect(mocks.paidProvider.fetchRank).not.toHaveBeenCalled();
   });
 
-  it("re-throws transient chain errors so Temporal retries them", async () => {
+  it("makes post-claim transient chain errors non-retryable so Temporal does not repeat claimed paid work", async () => {
     const chainError = new ProviderChainError([
       { provider: "primary", message: "timeout", code: "provider_transient" },
     ]);
@@ -1626,12 +1626,66 @@ describe("rank-check activities", () => {
       source: "manual",
     });
 
-    await expect(promise).rejects.toBe(chainError);
+    await expect(promise).rejects.toMatchObject({
+      nonRetryable: true,
+      type: "provider_transient",
+    });
     expect(mocks.prisma.rankCheck.updateMany).toHaveBeenCalledWith({
       data: {
         attempts: [{ message: "timeout", provider: "primary" }],
         errorCode: "provider_transient",
       },
+      where: { id: "rank_running_1", status: "running" },
+    });
+  });
+
+  it("makes provider validation errors non-retryable and stores provider_validation", async () => {
+    const chainError = new ProviderChainError([
+      { provider: "dataforseo", message: "Invalid Field", code: "provider_validation" },
+    ]);
+    mocks.runKeywordCheckWithFallback.mockRejectedValue(chainError);
+    mocks.prisma.rankCheck.updateMany.mockResolvedValue({ count: 1 });
+
+    await expect(
+      runRankCheckActivity({
+        keywordId: "keyword_1",
+        rankCheckId: "rank_running_1",
+        source: "manual",
+      }),
+    ).rejects.toMatchObject({
+      nonRetryable: true,
+      type: "provider_validation",
+    });
+    expect(mocks.prisma.rankCheck.updateMany).toHaveBeenCalledWith({
+      data: {
+        attempts: [{ message: "Invalid Field", provider: "dataforseo" }],
+        errorCode: "provider_validation",
+      },
+      where: { id: "rank_running_1", status: "running" },
+    });
+  });
+
+  it("converts post-claim RankCheckRunnerError to non-retryable and persists errorCode", async () => {
+    const { RankCheckRunnerError } = await import("../rank-check/runner-error");
+    const { ProviderCallError } = await import("../providers/call-error");
+    const runnerError = new RankCheckRunnerError("provider_failed", "Invalid Field", {
+      cause: new ProviderCallError("Invalid Field", 0, "provider_validation"),
+    });
+    mocks.runKeywordCheckWithFallback.mockRejectedValue(runnerError);
+    mocks.prisma.rankCheck.updateMany.mockResolvedValue({ count: 1 });
+
+    await expect(
+      runRankCheckActivity({
+        keywordId: "keyword_1",
+        rankCheckId: "rank_running_1",
+        source: "manual",
+      }),
+    ).rejects.toMatchObject({
+      nonRetryable: true,
+      type: "provider_failed",
+    });
+    expect(mocks.prisma.rankCheck.updateMany).toHaveBeenCalledWith({
+      data: { errorCode: "provider_validation" },
       where: { id: "rank_running_1", status: "running" },
     });
   });

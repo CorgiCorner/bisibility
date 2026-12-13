@@ -48,7 +48,10 @@ export function previewSourceHash({
       locationId: row.locationId,
       location: row.locationRef ?? null,
       depth: depths[index],
-      stopOnMatch: resolveEffectiveSerpStopOnMatch(stopOnMatch, depths[index]),
+      stopOnMatch:
+        provider?.provider === "dataforseo"
+          ? false
+          : resolveEffectiveSerpStopOnMatch(stopOnMatch, depths[index]),
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
   const capability = provider
@@ -57,7 +60,7 @@ export function previewSourceHash({
   return createHash("sha256")
     .update(
       JSON.stringify({
-        definitionVersion: 3,
+        definitionVersion: 4,
         measurementPolicy: measurementPolicy
           ? {
               state: measurementPolicy.state,

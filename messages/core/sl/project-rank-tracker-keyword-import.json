@@ -648,6 +648,7 @@
           "delete": "Izbriši",
           "clear": "Počisti",
           "scheduleLoadFailed": "Urnikov ni bilo mogoče naložiti. Poskusite znova.",
+          "moreActions": "Več dejanj za ključno besedo",
           "toolbar": "Dejanja za izbrane ključne besede"
         },
         "filters": {

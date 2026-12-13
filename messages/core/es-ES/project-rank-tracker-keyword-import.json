@@ -648,6 +648,7 @@
           "delete": "Eliminar",
           "clear": "Limpiar",
           "scheduleLoadFailed": "No se han podido cargar las programaciones. Inténtalo de nuevo.",
+          "moreActions": "Más acciones de la palabra clave",
           "toolbar": "Acciones para las palabras clave seleccionadas"
         },
         "filters": {

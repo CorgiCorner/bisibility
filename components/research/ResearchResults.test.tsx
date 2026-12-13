@@ -16,24 +16,43 @@ const render = (ui: React.ReactElement) =>
   renderWithFeatureMessages(ui, { messages: researchFeatureTestMessages });
 
 vi.mock("./ResearchDetailPanel", () => ({
-  ResearchDetailPanel: ({ metricsAvailable }: { metricsAvailable: boolean }) => (
-    <output aria-label="detail metrics available">{String(metricsAvailable)}</output>
+  ResearchDetailPanel: ({
+    active,
+    metricsAvailable,
+  }: {
+    active?: { keyword: string } | null;
+    metricsAvailable: boolean;
+  }) => (
+    <>
+      <output aria-label="detail metrics available">{String(metricsAvailable)}</output>
+      <output aria-label="detail active keyword">{active?.keyword ?? "none"}</output>
+    </>
   ),
 }));
 vi.mock("./ResearchFiltersDrawer", () => ({ ResearchFiltersDrawer: () => <div /> }));
 vi.mock("./ResearchResultsTable", () => ({
   ResearchResultsTable: ({
     metricsAvailable,
+    onSelectionChange,
     rows,
   }: {
     metricsAvailable: boolean;
+    onSelectionChange?: (keywords: string[]) => void;
     rows: Array<{
       cpcCents: number | null;
       difficulty: number | null;
+      keyword: string;
       searchVolume: number | null;
     }>;
   }) => (
-    <output aria-label="table metrics">{JSON.stringify({ metricsAvailable, row: rows[0] })}</output>
+    <>
+      <output aria-label="table metrics">
+        {JSON.stringify({ metricsAvailable, row: rows[0] })}
+      </output>
+      <button onClick={() => onSelectionChange?.(rows[0] ? [rows[0].keyword] : [])} type="button">
+        Select first
+      </button>
+    </>
   ),
 }));
 
@@ -245,5 +264,12 @@ describe("ResearchResults diagnostics", () => {
     expect(screen.getByText("Original lookup:")).toBeInTheDocument();
     expect(screen.getByText("4 tokens")).toBeInTheDocument();
     expect(screen.queryByText("Payment details unavailable")).not.toBeInTheDocument();
+  });
+
+  it("activates the sole selected keyword for detail preview when checked via selection change", () => {
+    renderResults(makeResult(resultLimitSkip));
+    expect(screen.getByLabelText("detail active keyword")).toHaveTextContent("none");
+    fireEvent.click(screen.getByRole("button", { name: "Select first" }));
+    expect(screen.getByLabelText("detail active keyword")).toHaveTextContent("seo tool");
   });
 });

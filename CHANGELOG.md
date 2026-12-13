@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.1] - 2026-12-13
+
+### Fixed
+
+- Fixed alert email delivery over local HTTP loopback, resolved concurrent daily email budget initialization races, and refreshed stored mail settings in workers.
+- Localized alert templates and validation across 32 locales, fixed Domain Rating scrolling, 1280px bulk overflow, CSV refresh, drawer backdrop, and keyword bars.
+- Fixed DataForSEO backlinks summary flags, disabled unsupported stop-crawl matching on organic rank checks, chunked redirect lookups, and avoided post-claim double-spending.
+
 ## [0.53.0] - 2026-12-13
 
 ### Added

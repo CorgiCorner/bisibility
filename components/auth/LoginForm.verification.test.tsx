@@ -155,7 +155,8 @@ describe("LoginForm resend human verification", () => {
     if (required) fireEvent.click(screen.getByRole("button", { name: "Complete challenge" }));
     fireEvent.click(screen.getByRole("button", { name: "Send login code" }));
     await screen.findByLabelText("Code");
-    await vi.advanceTimersByTimeAsync(60_000);
+    await vi.advanceTimersByTimeAsync(61_000);
+    await screen.findByRole("button", { name: "Resend code" });
   }
 
   it("requires a fresh Cloud challenge and submits its token", async () => {

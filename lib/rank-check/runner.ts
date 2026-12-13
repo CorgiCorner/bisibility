@@ -16,7 +16,7 @@ import { getSerpProvider } from "@/lib/providers/registry";
 import { providerAllocationMetadata } from "@/lib/providers/runtime-allocation-metadata";
 import type { ProviderCredentials, SerpRankResult } from "@/lib/providers/types";
 import { ProviderUsagePersistenceError } from "@/lib/providers/usage";
-import { DEFAULT_SERP_DEPTH, resolveSerpStopOnMatch } from "@/lib/serp/constants";
+import { DEFAULT_SERP_DEPTH, resolveProviderSerpStopOnMatch } from "@/lib/serp/constants";
 import { rankCheckCostCents } from "./cost";
 import { estimatedRankCheckCostCents } from "./default-cost";
 import { CURRENT_RANK_NORMALIZATION_VERSION } from "./normalization-version";
@@ -140,7 +140,7 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
       device: input.keyword.device,
       domain: input.keyword.domain,
       depth: requestedDepth,
-      stopOnMatch: resolveSerpStopOnMatch(input.stopOnMatch),
+      stopOnMatch: resolveProviderSerpStopOnMatch(provider.id, input.stopOnMatch, requestedDepth),
       ...(typeof input.restoreAlteredSerpResults === "boolean"
         ? { restoreAlteredSerpResults: input.restoreAlteredSerpResults }
         : {}),

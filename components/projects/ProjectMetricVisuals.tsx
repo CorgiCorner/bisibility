@@ -25,7 +25,11 @@ export function MetricCell({
   label: string;
 }>) {
   return (
-    <Link className={compact ? COMPACT_CELL_CLASS : CELL_CLASS} href={href}>
+    <Link
+      className={compact ? COMPACT_CELL_CLASS : CELL_CLASS}
+      href={href}
+      scroll={!href.includes("#")}
+    >
       <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-fg-muted">
         <span>{label}</span>
         <ArrowUpRight
@@ -180,7 +184,7 @@ export function TrackedDistributionBar({
       {total > 0 ? (
         <div
           aria-hidden
-          className="flex h-1.5 w-full overflow-hidden rounded-full bg-bg-inset gap-px"
+          className="flex h-[3px] w-full overflow-hidden rounded-full bg-bg-inset gap-px"
         >
           {buckets.map((bucket) =>
             bucket.count > 0 ? (

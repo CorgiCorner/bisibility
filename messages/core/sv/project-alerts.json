@@ -282,6 +282,20 @@
           "threshold": "Ange ett helt procenttal mellan 1 och {max, number}.",
           "minimum": "Ange ett heltal mellan 0 och {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Välj en procentuell förändring.",
+        "competitorDomain": "Ange en konkurrentdomän.",
+        "ctrDrop": "Välj en procentuell CTR-nedgång.",
+        "ctrDropMax": "CTR-nedgången får inte överstiga 100 %.",
+        "dropPositions": "Välj en positionsminskning.",
+        "name": "Namnge regeln.",
+        "percentRange": "Ange en procent från {min, number} till {max, number}.",
+        "rankRange": "Ange en hel placering från {min, number} till {max, number}.",
+        "serpFeature": "Ange en SERP-funktion.",
+        "target": "Välj minst ett mål.",
+        "thresholdPosition": "Välj en tröskelplacering.",
+        "topN": "Välj topp-N-gränsen."
       }
     },
     "webhook": {

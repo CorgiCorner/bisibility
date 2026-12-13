@@ -36,10 +36,9 @@ export async function reserveEmailDailyBudget(
 ) {
   const day = emailBudgetUtcDay(now);
   const limit = resolveEmailDailyBudget(category);
-  await client.emailDailyStat.upsert({
-    create: { category, day },
-    update: {},
-    where: { day_category: { category, day } },
+  await client.emailDailyStat.createMany({
+    data: [{ category, day }],
+    skipDuplicates: true,
   });
   const reservation = await client.emailDailyStat.updateMany({
     data: { count: { increment: 1 } },

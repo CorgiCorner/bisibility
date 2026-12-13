@@ -282,6 +282,20 @@
           "threshold": "Gib einen ganzzahligen Prozentwert zwischen 1 und {max, number} ein.",
           "minimum": "Gib eine ganze Zahl zwischen 0 und {max, number} ein."
         }
+      },
+      "errors": {
+        "changePct": "Wähle eine prozentuale Änderung.",
+        "competitorDomain": "Gib eine Wettbewerber-Domain ein.",
+        "ctrDrop": "Wähle einen CTR-Rückgang in Prozent.",
+        "ctrDropMax": "Der CTR-Rückgang darf 100 % nicht überschreiten.",
+        "dropPositions": "Wähle einen Positionsverlust.",
+        "name": "Benenne die Regel.",
+        "percentRange": "Gib einen Prozentwert zwischen {min, number} und {max, number} ein.",
+        "rankRange": "Gib eine ganze Position zwischen {min, number} und {max, number} ein.",
+        "serpFeature": "Gib ein SERP-Feature ein.",
+        "target": "Wähle mindestens ein Ziel aus.",
+        "thresholdPosition": "Wähle eine Schwellenposition.",
+        "topN": "Wähle die Top-N-Grenze."
       }
     },
     "webhook": {

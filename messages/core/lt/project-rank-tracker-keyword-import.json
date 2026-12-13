@@ -648,6 +648,7 @@
           "delete": "Ištrinti",
           "clear": "Išvalyti",
           "scheduleLoadFailed": "Nepavyko įkelti grafikų. Bandykite dar kartą.",
+          "moreActions": "Daugiau raktinio žodžio veiksmų",
           "toolbar": "Pasirinktų raktinių žodžių veiksmai"
         },
         "filters": {

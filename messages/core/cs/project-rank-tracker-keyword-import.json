@@ -648,6 +648,7 @@
           "delete": "Smazat",
           "clear": "Vymazat",
           "scheduleLoadFailed": "Rozvrhy se nepodařilo načíst. Zkuste to znovu.",
+          "moreActions": "Další akce klíčového slova",
           "toolbar": "Akce pro vybraná klíčová slova"
         },
         "filters": {

@@ -282,6 +282,20 @@
           "threshold": "1 から {max, number} までの整数で割合を入力してください。",
           "minimum": "0 から {max, number} までの整数を入力してください。"
         }
+      },
+      "errors": {
+        "changePct": "変化率を入力してください。",
+        "competitorDomain": "競合ドメインを入力してください。",
+        "ctrDrop": "CTR の低下率を入力してください。",
+        "ctrDropMax": "CTR の低下率は 100% を超えることはできません。",
+        "dropPositions": "順位の下落幅を入力してください。",
+        "name": "ルール名を入力してください。",
+        "percentRange": "{min, number} から {max, number} までの割合を入力してください。",
+        "rankRange": "{min, number} から {max, number} までの整数の順位を入力してください。",
+        "serpFeature": "SERP 機能を入力してください。",
+        "target": "対象を 1 つ以上選択してください。",
+        "thresholdPosition": "しきい値となる順位を入力してください。",
+        "topN": "Top N の境界を入力してください。"
       }
     },
     "webhook": {

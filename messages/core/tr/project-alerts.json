@@ -282,6 +282,20 @@
           "threshold": "1 ile {max, number} arasında bir tam yüzde girin.",
           "minimum": "0 ile {max, number} arasında bir tam sayı girin."
         }
+      },
+      "errors": {
+        "changePct": "Bir yüzde değişim seçin.",
+        "competitorDomain": "Bir rakip alan adı girin.",
+        "ctrDrop": "Bir CTR düşüş yüzdesi seçin.",
+        "ctrDropMax": "CTR düşüş yüzdesi 100'ü aşamaz.",
+        "dropPositions": "Bir sıra düşüşü seçin.",
+        "name": "Kuralı adlandırın.",
+        "percentRange": "{min, number} ile {max, number} arasında bir yüzde girin.",
+        "rankRange": "{min, number} ile {max, number} arasında bir tam sayı sıra girin.",
+        "serpFeature": "Bir SERP özelliği girin.",
+        "target": "En az bir hedef seçin.",
+        "thresholdPosition": "Bir eşik konumu seçin.",
+        "topN": "Top N sınırını seçin."
       }
     },
     "webhook": {

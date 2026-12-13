@@ -648,6 +648,7 @@
           "delete": "Törlés",
           "clear": "Kijelölés törlése",
           "scheduleLoadFailed": "Az ütemezéseket nem sikerült betölteni. Próbáld újra.",
+          "moreActions": "További kulcsszó-műveletek",
           "toolbar": "Műveletek a kijelölt kulcsszavakhoz"
         },
         "filters": {

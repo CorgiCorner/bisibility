@@ -648,6 +648,7 @@
           "delete": "Odstrániť",
           "clear": "Vyčistiť",
           "scheduleLoadFailed": "Harmonogramy sa nepodarilo načítať. Skús to znova.",
+          "moreActions": "Ďalšie akcie kľúčového slova",
           "toolbar": "Akcie pre vybrané kľúčové slová"
         },
         "filters": {

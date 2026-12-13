@@ -648,6 +648,7 @@
           "delete": "Ta bort",
           "clear": "Rensa",
           "scheduleLoadFailed": "Kunde inte läsa in scheman. Försök igen.",
+          "moreActions": "Fler sökordsåtgärder",
           "toolbar": "Åtgärder för valda sökord"
         },
         "filters": {

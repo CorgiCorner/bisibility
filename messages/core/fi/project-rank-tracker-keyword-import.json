@@ -648,6 +648,7 @@
           "delete": "Poista",
           "clear": "Tyhjennä",
           "scheduleLoadFailed": "Ajastuksia ei voitu ladata. Yritä uudelleen.",
+          "moreActions": "Lisää avainsanatoimintoja",
           "toolbar": "Valittujen avainsanojen toiminnot"
         },
         "filters": {

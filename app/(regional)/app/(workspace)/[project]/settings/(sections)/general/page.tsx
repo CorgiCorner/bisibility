@@ -80,7 +80,7 @@ export default async function GeneralSettingsPage({
           {showDomainVerification && (
             <div className="mt-5 max-w-[640px]" id="domain-verification">
               <DomainVerificationCard
-                key={`${access.project.publicId}:${settings.project.domain}:${JSON.stringify(domainVerification)}`}
+                key={`${access.project.publicId}:${settings.project.domain}`}
                 projectId={access.project.publicId}
                 initial={domainVerification}
                 canEdit={writable}

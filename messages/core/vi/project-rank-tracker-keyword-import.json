@@ -648,6 +648,7 @@
           "delete": "Xóa",
           "clear": "Bỏ chọn",
           "scheduleLoadFailed": "Không thể tải lịch trình. Hãy thử lại.",
+          "moreActions": "Thêm thao tác với từ khóa",
           "toolbar": "Thao tác với các từ khóa đã chọn"
         },
         "filters": {

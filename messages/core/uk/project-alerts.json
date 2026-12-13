@@ -282,6 +282,20 @@
           "threshold": "Введіть ціле значення відсотка від 1 до {max, number}.",
           "minimum": "Введіть ціле число від 0 до {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Виберіть відсоткову зміну.",
+        "competitorDomain": "Введіть домен конкурента.",
+        "ctrDrop": "Виберіть відсоток зниження CTR.",
+        "ctrDropMax": "Зниження CTR не може перевищувати 100%.",
+        "dropPositions": "Виберіть падіння позицій.",
+        "name": "Назвіть правило.",
+        "percentRange": "Введіть відсоток від {min, number} до {max, number}.",
+        "rankRange": "Введіть цілу позицію від {min, number} до {max, number}.",
+        "serpFeature": "Введіть елемент SERP.",
+        "target": "Виберіть принаймні одну ціль.",
+        "thresholdPosition": "Виберіть порогову позицію.",
+        "topN": "Виберіть межу Топ N."
       }
     },
     "webhook": {

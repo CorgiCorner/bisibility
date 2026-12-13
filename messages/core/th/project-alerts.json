@@ -282,6 +282,20 @@
           "threshold": "ป้อนค่าเปอร์เซ็นต์เป็นจำนวนเต็มตั้งแต่ 1 ถึง {max, number}",
           "minimum": "ป้อนจำนวนเต็มตั้งแต่ 0 ถึง {max, number}"
         }
+      },
+      "errors": {
+        "changePct": "เลือกการเปลี่ยนแปลงเป็นเปอร์เซ็นต์",
+        "competitorDomain": "ป้อนโดเมนของคู่แข่ง",
+        "ctrDrop": "เลือกเปอร์เซ็นต์การลดลงของ CTR",
+        "ctrDropMax": "การลดลงของ CTR ต้องไม่เกิน 100%",
+        "dropPositions": "เลือกจำนวนอันดับที่ลดลง",
+        "name": "ตั้งชื่อกฎ",
+        "percentRange": "ป้อนค่าเปอร์เซ็นต์ตั้งแต่ {min, number} ถึง {max, number}",
+        "rankRange": "ป้อนอันดับเป็นจำนวนเต็มตั้งแต่ {min, number} ถึง {max, number}",
+        "serpFeature": "ป้อนฟีเจอร์ SERP",
+        "target": "เลือกเป้าหมายอย่างน้อยหนึ่งรายการ",
+        "thresholdPosition": "เลือกตำแหน่งเกณฑ์",
+        "topN": "เลือกขอบเขต Top N"
       }
     },
     "webhook": {

@@ -648,6 +648,7 @@
           "delete": "Slett",
           "clear": "Tøm",
           "scheduleLoadFailed": "Kunne ikke laste inn tidsplanene. Prøv igjen.",
+          "moreActions": "Flere handlinger for søkeordet",
           "toolbar": "Handlinger for valgte søkeord"
         },
         "filters": {

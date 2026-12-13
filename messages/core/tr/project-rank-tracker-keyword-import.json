@@ -648,6 +648,7 @@
           "delete": "Sil",
           "clear": "Temizle",
           "scheduleLoadFailed": "Zamanlamalar yüklenemedi. Yeniden deneyin.",
+          "moreActions": "Diğer anahtar kelime işlemleri",
           "toolbar": "Seçili anahtar kelimeler için işlemler"
         },
         "filters": {

@@ -648,6 +648,7 @@
           "delete": "Slet",
           "clear": "Ryd",
           "scheduleLoadFailed": "Tidsplaner kunne ikke indlæses. Prøv igen.",
+          "moreActions": "Flere keyword-handlinger",
           "toolbar": "Handlinger for valgte keywords"
         },
         "filters": {

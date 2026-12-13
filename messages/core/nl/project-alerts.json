@@ -282,6 +282,20 @@
           "threshold": "Voer een geheel percentage van 1 tot en met {max, number} in.",
           "minimum": "Voer een geheel getal van 0 tot en met {max, number} in."
         }
+      },
+      "errors": {
+        "changePct": "Kies een procentuele verandering.",
+        "competitorDomain": "Voer een domein van een concurrent in.",
+        "ctrDrop": "Kies een CTR-dalingspercentage.",
+        "ctrDropMax": "De CTR-daling mag niet groter zijn dan 100%.",
+        "dropPositions": "Kies een positiedaling.",
+        "name": "Geef de regel een naam.",
+        "percentRange": "Voer een percentage van {min, number} tot {max, number} in.",
+        "rankRange": "Voer een geheel positienummer van {min, number} tot {max, number} in.",
+        "serpFeature": "Voer een SERP-functie in.",
+        "target": "Kies ten minste één doel.",
+        "thresholdPosition": "Kies een drempelpositie.",
+        "topN": "Kies de Top-N-grens."
       }
     },
     "webhook": {
