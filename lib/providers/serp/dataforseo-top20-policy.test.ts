@@ -15,30 +15,34 @@ const input = {
     secondaryGeoName: "United States",
   },
 };
-describe("DataForSEO Top20 collection", () => {
-  it.each([true, false, undefined])(
-    "never sends a native early stop at Top20 with preference %s",
-    (stopOnMatch) => {
-      const source = nativeBindingFixture("dataforseo").source;
-      if (!source.policy.defaults) throw new Error("Missing fixture defaults");
-      source.policy.defaults.serpStopOnMatch = stopOnMatch ?? true;
-      const request = frozenRequest(source, "dataforseo", 20);
-      expect(request).toMatchObject({ compilerVersion: 2, stopOnMatch: false });
-      const task = dataForSeoRankTask({ ...input, depth: 20, stopOnMatch: request.stopOnMatch });
-      expect(task.depth).toBe(20);
+describe("DataForSEO stop-on-match policy", () => {
+  it.each([10, 20, 50, 100] as const)(
+    "compiles compilerVersion 3 with stopOnMatch false at depth %i and omits stop_crawl_on_match",
+    (depth) => {
+      for (const stopOnMatch of [true, false, undefined]) {
+        const source = nativeBindingFixture("dataforseo").source;
+        if (!source.policy.defaults) throw new Error("Missing fixture defaults");
+        source.policy.defaults.serpStopOnMatch = stopOnMatch ?? true;
+        const request = frozenRequest(source, "dataforseo", depth);
+        expect(request).toMatchObject({
+          compilerVersion: 3,
+          stopOnMatch: false,
+          findTargetsIn: null,
+        });
+        const task = dataForSeoRankTask({ ...input, depth, stopOnMatch: request.stopOnMatch });
+        expect(task.depth).toBe(depth);
+        expect(task).not.toHaveProperty("stop_crawl_on_match");
+        expect(task).not.toHaveProperty("find_targets_in");
+      }
+    },
+  );
+  it.each([10, 20, 50, 100] as const)(
+    "never emits stop_crawl_on_match at native transport even if legacy stopOnMatch is true (depth %i)",
+    (depth) => {
+      const task = dataForSeoRankTask({ ...input, depth, stopOnMatch: true });
+      expect(task.depth).toBe(depth);
       expect(task).not.toHaveProperty("stop_crawl_on_match");
       expect(task).not.toHaveProperty("find_targets_in");
     },
   );
-  it("honors a retained legacy Top20 early-stop boolean at native transport", () => {
-    expect(dataForSeoRankTask({ ...input, depth: 20, stopOnMatch: true })).toMatchObject({
-      depth: 20,
-      stop_crawl_on_match: [{ match_type: "with_subdomains", match_value: "example.com" }],
-    });
-  });
-  it.each([10, 50, 100] as const)("retains the native stop target at Top%i", (depth) => {
-    expect(dataForSeoRankTask({ ...input, depth, stopOnMatch: true })).toMatchObject({
-      stop_crawl_on_match: [{ match_type: "with_subdomains", match_value: "example.com" }],
-    });
-  });
 });

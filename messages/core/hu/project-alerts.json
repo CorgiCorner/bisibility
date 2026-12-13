@@ -282,6 +282,20 @@
           "threshold": "Adj meg egy egész százalékértéket 1 és {max, number} között.",
           "minimum": "Adj meg egy egész számot 0 és {max, number} között."
         }
+      },
+      "errors": {
+        "changePct": "Adjon meg egy százalékos változást.",
+        "competitorDomain": "Adja meg a versenytárs domainjét.",
+        "ctrDrop": "Adja meg a CTR-csökkenés százalékát.",
+        "ctrDropMax": "A CTR-csökkenés nem haladhatja meg a 100%-ot.",
+        "dropPositions": "Adja meg a pozícióesést.",
+        "name": "Nevezze el a szabályt.",
+        "percentRange": "Adjon meg egy százalékértéket {min, number} és {max, number} között.",
+        "rankRange": "Adjon meg egy egész pozíciót {min, number} és {max, number} között.",
+        "serpFeature": "Adjon meg egy SERP-elemet.",
+        "target": "Válasszon legalább egy célt.",
+        "thresholdPosition": "Válasszon küszöbpozíciót.",
+        "topN": "Válassza ki a Top N határt."
       }
     },
     "webhook": {

@@ -21635,6 +21635,84 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.changePct",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.competitorDomain",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.ctrDrop",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.ctrDropMax",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.dropPositions",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.name",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "max",
+            2
+          ],
+          [
+            "min",
+            2
+          ]
+        ],
+        "key": "projectAlerts.drawer.errors.percentRange",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "max",
+            2
+          ],
+          [
+            "min",
+            2
+          ]
+        ],
+        "key": "projectAlerts.drawer.errors.rankRange",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.serpFeature",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.target",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.thresholdPosition",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectAlerts.drawer.errors.topN",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "mode",

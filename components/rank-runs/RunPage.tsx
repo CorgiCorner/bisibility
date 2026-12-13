@@ -123,7 +123,7 @@ export function RunPage({
   );
   const listFocus = useRef<HTMLDivElement>(null);
   const hasRealtimeRun = operations.some(
-    (operation) => operation.kind === "rank_check" && operation.id === run.id,
+    (operation) => operation.kind === "rank_check" && operation.id === run.id && !operation.recent,
   );
   const sawRealtimeRun = useRef(false);
   const now = useLiveNow(

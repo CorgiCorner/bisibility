@@ -10,6 +10,7 @@ import type {
   AlertTemplate,
 } from "@/lib/alerts/alert-data";
 import { isRuleTemplateId, type RuleTemplateId } from "@/lib/alerts/new-rule-data";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 type AlertTemplateButtonsProps = {
@@ -42,6 +43,7 @@ export function AlertTemplateButtons({
 }: Readonly<AlertTemplateButtonsProps>) {
   const [open, setOpen] = useState(false);
   const [template, setTemplate] = useState<RuleTemplateId>("slipped");
+  const t = useTranslations("projectAlerts.drawer");
   const { readOnly } = useProjectWriteMode();
   const resolvedProjectDomain = projectDomain ?? targets.projectDomain;
 
@@ -68,7 +70,7 @@ export function AlertTemplateButtons({
                 type="button"
                 variant="secondary"
               >
-                {item.label}
+                {t("templateLabel", { template: item.id })}
               </Button>
             </ProjectReadOnlyTooltip>
             {requiresGsc && item.requirement ? (
@@ -76,7 +78,7 @@ export function AlertTemplateButtons({
                 className="rounded-full bg-bg-sunken px-1.5 py-0.5 font-sans tabular-nums text-[8.5px] uppercase text-fg-muted outline-none transition-colors hover:text-accent-text focus-visible:text-accent-text"
                 href={gscInstallHref}
               >
-                {item.requirement}
+                {t("templateRequirement")}
               </a>
             ) : null}
           </span>

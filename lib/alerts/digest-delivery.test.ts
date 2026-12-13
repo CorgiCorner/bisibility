@@ -46,6 +46,9 @@ vi.mock("@/lib/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/email/send")>()),
   sendEmail: mocks.sendEmail,
 }));
+vi.mock("@/lib/email/instance-mail-store", () => ({
+  refreshInstanceMailRuntime: vi.fn(async () => undefined),
+}));
 vi.mock("@/lib/notifications/events", () => ({
   notifyTriggeredAlertsDelivered: mocks.notifyTriggeredAlertsDelivered,
 }));
@@ -211,20 +214,25 @@ describe("queued alert digest delivery", () => {
   );
 
   it("sends one email without recording per-alert attempts", async () => {
-    const digest = job();
-    await expect(
-      deliverAlertDigestEmailActivity({ job: digest, recipient: digest.recipients[0] }),
-    ).resolves.toEqual({ delivered: true, skipped: false });
-    expect(mocks.sendEmail).toHaveBeenCalledWith(
-      expect.objectContaining({
-        category: "bulk",
-        to: "owner@example.com",
-        listUnsubscribeUrl: expect.stringContaining("stream=notification"),
-        text: expect.stringContaining("Unsubscribe: https://"),
-        html: expect.stringContaining(">Unsubscribe</a>"),
-      }),
-    );
-    expect(mocks.prisma.deliveryAttempt.create).not.toHaveBeenCalled();
+    vi.stubEnv("SITE_URL", "https://app.example.com");
+    try {
+      const digest = job();
+      await expect(
+        deliverAlertDigestEmailActivity({ job: digest, recipient: digest.recipients[0] }),
+      ).resolves.toEqual({ delivered: true, skipped: false });
+      expect(mocks.sendEmail).toHaveBeenCalledWith(
+        expect.objectContaining({
+          category: "bulk",
+          to: "owner@example.com",
+          listUnsubscribeUrl: expect.stringContaining("stream=notification"),
+          text: expect.stringContaining("Unsubscribe: https://"),
+          html: expect.stringContaining(">Unsubscribe</a>"),
+        }),
+      );
+      expect(mocks.prisma.deliveryAttempt.create).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("renders keyword digest labels in the recipient locale", async () => {

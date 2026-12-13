@@ -33,14 +33,16 @@ describe("BulkActionBar", () => {
           selectedRows={[row]}
         />,
       );
-      fireEvent.click(screen.getByRole("button", { name: "Set schedule" }));
+      fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: "Set schedule" }));
       fireEvent.click(await screen.findByRole("button", { name: /^New schedule/ }));
       fireEvent.change(screen.getByRole("textbox", { name: "Name" }), {
         target: { value: "Draft cadence" },
       });
       fireEvent.click(screen.getByRole("button", { name: closeButton }));
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-      fireEvent.click(screen.getByRole("button", { name: "Set schedule" }));
+      fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: "Set schedule" }));
       expect(await screen.findByRole("radiogroup", { name: "Schedule" })).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: /^New schedule/ }));
       expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Daily 06:00");
@@ -129,14 +131,15 @@ describe("BulkActionBar", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Set schedule" }));
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Set schedule" }));
     const bar = screen.getByRole("toolbar", { name: "Actions for selected keywords" });
     expect(
       await within(bar).findByText("Could not load schedules. Try again."),
     ).toBeInTheDocument();
   });
 
-  it("uses the shared xs control height for every bulk action", () => {
+  it("uses the shared xs control height for visible bulk actions and moves secondary actions to the overflow menu", () => {
     render(
       <BulkActionBar
         {...actions}
@@ -152,14 +155,20 @@ describe("BulkActionBar", () => {
     for (const name of [
       "Run check (Top 100)",
       "Add tag",
-      "Change target URL",
-      "Set schedule",
+      "More table actions",
       "Remove",
       "Clear",
     ]) {
       expect(screen.getByRole("button", { name })).toHaveAttribute("data-size", "xs");
     }
-    expect(screen.getByRole("link", { name: "Research" })).toHaveAttribute("data-size", "xs");
+    expect(screen.queryByRole("button", { name: "Change target URL" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Set schedule" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    const menu = screen.getByRole("menu", { name: "More table actions" });
+    expect(within(menu).getByRole("menuitem", { name: "Change target URL" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Set schedule" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Research" })).toBeInTheDocument();
   });
 
   it("offers Connect a SERP provider instead of the depth picker when disconnected", () => {
@@ -256,7 +265,8 @@ describe("BulkActionBar", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Set schedule" }));
+    fireEvent.click(screen.getByRole("button", { name: "More table actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Set schedule" }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(fetchMock).toHaveBeenCalledWith(

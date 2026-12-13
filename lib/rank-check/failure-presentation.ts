@@ -60,6 +60,12 @@ const PRESENTATIONS: Record<ProviderErrorCode, Omit<ProviderFailurePresentation,
     showOpenIntegrations: true,
     showRetry: false,
   },
+  provider_validation: {
+    message:
+      "The provider rejected the rank check parameters. Review your tracking settings or report this issue before trying again.",
+    showOpenIntegrations: false,
+    showRetry: false,
+  },
   provider_rate_limited: {
     message:
       "The rank check could not run because the provider is temporarily rate limited. Try again in a few minutes.",

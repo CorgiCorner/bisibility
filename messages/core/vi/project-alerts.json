@@ -282,6 +282,20 @@
           "threshold": "Nhập số phần trăm nguyên từ 1 đến {max, number}.",
           "minimum": "Nhập số nguyên từ 0 đến {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Chọn mức thay đổi theo phần trăm.",
+        "competitorDomain": "Nhập tên miền đối thủ.",
+        "ctrDrop": "Chọn tỷ lệ phần trăm giảm CTR.",
+        "ctrDropMax": "Mức giảm CTR không thể vượt quá 100%.",
+        "dropPositions": "Chọn mức giảm thứ hạng.",
+        "name": "Đặt tên cho quy tắc.",
+        "percentRange": "Nhập phần trăm từ {min, number} đến {max, number}.",
+        "rankRange": "Nhập thứ hạng nguyên từ {min, number} đến {max, number}.",
+        "serpFeature": "Nhập tính năng SERP.",
+        "target": "Chọn ít nhất một mục tiêu.",
+        "thresholdPosition": "Chọn vị trí ngưỡng.",
+        "topN": "Chọn giới hạn Top N."
       }
     },
     "webhook": {

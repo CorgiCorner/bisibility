@@ -71,6 +71,37 @@ describe("queued capture parity", () => {
     expect(queue.completeness).toBe("unknown");
     expect(queue.items).toHaveLength(1);
   });
+  it("marks completeness complete when stop_crawl_on_match is omitted alongside an unfrozen stopOnMatch=false request", () => {
+    const queue = queuedDataForSeoObservation(
+      { data: { location_name: "City A", language_code: "en", device: "desktop" } },
+      items,
+      100,
+      at,
+      false,
+      {
+        stopOnMatch: false,
+        findTargetsIn: null,
+        location: {
+          id: "loc_1",
+          kind: "city",
+          displayName: "City A",
+          countryCode: "US",
+          regionCode: null,
+          cityName: "City A",
+          canonicalKey: "city-a",
+          gl: "us",
+          hl: "en",
+          languageCode: "en",
+          primaryGeoCode: 100,
+          primaryGeoName: "City A",
+          secondaryGeoName: "City A",
+        },
+        device: "desktop",
+      } as never,
+    );
+    expect(queue.completeness).toBe("complete");
+    expect(queue.requestPolicy).toMatchObject({ stopOnMatch: false, findTargetsIn: null });
+  });
   it("preserves opaque string IDs and rejects unsafe numeric identities", () => {
     expect(opaqueIdentifier("90071992547409931234")).toBe("90071992547409931234");
     expect(opaqueIdentifier(9_007_199_254_740_992)).toBeNull();

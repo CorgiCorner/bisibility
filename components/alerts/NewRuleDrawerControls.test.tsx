@@ -41,7 +41,7 @@ it.each(["all", "keyword", "tag"] as const)(
   (targetType) => {
     const { container } = render(
       <ScopeFields
-        errors={{ targetIds: { type: "custom", message: "Select at least one target." } }}
+        errors={{ targetIds: { type: "custom", message: "Choose at least one target." } }}
         register={register}
         setValue={vi.fn()}
         targetId=""
@@ -52,7 +52,7 @@ it.each(["all", "keyword", "tag"] as const)(
     const slot = container.querySelector("[data-alert-target-slot]");
     expect(slot?.className).not.toMatch(/(^|\s)h-/);
     if (targetType === "all") expect(screen.queryByRole("button", { name: "Target" })).toBeNull();
-    else expect(screen.getByText("Select at least one target.")).toBeVisible();
+    else expect(screen.getByText("Choose at least one target.")).toBeVisible();
   },
 );
 it.each([

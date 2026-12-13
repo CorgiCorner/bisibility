@@ -282,6 +282,20 @@
           "threshold": "Unesite cijeli postotak od 1 do {max, number}.",
           "minimum": "Unesite cijeli broj od 0 do {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Odaberite postotnu promjenu.",
+        "competitorDomain": "Unesite domenu konkurenta.",
+        "ctrDrop": "Odaberite postotak pada CTR-a.",
+        "ctrDropMax": "Pad CTR-a ne može biti veći od 100 %.",
+        "dropPositions": "Odaberite pad pozicija.",
+        "name": "Imenujte pravilo.",
+        "percentRange": "Unesite postotak od {min, number} do {max, number}.",
+        "rankRange": "Unesite cijelu poziciju od {min, number} do {max, number}.",
+        "serpFeature": "Unesite SERP značajku.",
+        "target": "Odaberite barem jedan cilj.",
+        "thresholdPosition": "Odaberite graničnu poziciju.",
+        "topN": "Odaberite Top N granicu."
       }
     },
     "webhook": {

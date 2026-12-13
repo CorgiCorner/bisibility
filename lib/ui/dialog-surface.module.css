@@ -50,6 +50,12 @@
   .panel[data-state="closed"] {
     animation: panel-exit var(--exit-duration) var(--panel-ease, var(--ease-drawer));
   }
+  .panel:is([data-side="right"], [data-side="left"], [data-side="bottom"])[data-state="open"] {
+    animation: drawer-enter var(--enter-duration) var(--panel-ease, var(--ease-drawer));
+  }
+  .panel:is([data-side="right"], [data-side="left"], [data-side="bottom"])[data-state="closed"] {
+    animation: drawer-exit var(--exit-duration) var(--panel-ease, var(--ease-drawer));
+  }
   .panel[data-side="right"] {
     --panel-offset: translateX(100%);
   }
@@ -117,6 +123,19 @@
   @keyframes panel-exit {
     to {
       opacity: 0;
+      transform: var(--panel-offset);
+    }
+  }
+  @keyframes drawer-enter {
+    from {
+      transform: var(--panel-offset);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes drawer-exit {
+    to {
       transform: var(--panel-offset);
     }
   }

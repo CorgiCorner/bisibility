@@ -15,6 +15,9 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/email/send", () => ({ sendEmail: mocks.sendEmail }));
+vi.mock("@/lib/email/instance-mail-store", () => ({
+  refreshInstanceMailRuntime: vi.fn(async () => undefined),
+}));
 vi.mock("@/lib/email/from", () => ({ alertsEmailFrom: () => "alerts@example.com" }));
 vi.mock("@/lib/email/notification-unsubscribe", () => ({
   notificationUnsubscribeUrl: () => "https://example.com/unsubscribe",

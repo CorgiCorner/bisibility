@@ -57,6 +57,9 @@ export function DomainVerificationCard({
   const t = useTranslations("projectSettingsGeneral.domainVerification");
   const router = useRouter();
   const [verification, setVerification] = useState(initial);
+  useEffect(() => {
+    setVerification(initial);
+  }, [initial]);
   const [dnsProvider, setDnsProvider] = useState<DnsProvider | null>(null);
   const [domainConnect, setDomainConnect] = useState<DomainConnectInfo | null>(null);
   const [message, setMessage] = useState<"error" | "copied" | "notFound" | "returning" | null>(
@@ -152,7 +155,11 @@ export function DomainVerificationCard({
         if (next?.verified_at) {
           finishVerified();
         } else if (!method) {
-          setMessage("notFound");
+          setMessage(
+            next?.last_check_result === "timeout" || next?.last_check_result === "unavailable"
+              ? "error"
+              : "notFound",
+          );
         }
       } catch {
         setMessage("error");

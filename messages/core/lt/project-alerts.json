@@ -282,6 +282,20 @@
           "threshold": "Įveskite sveikąjį procentų skaičių nuo 1 iki {max, number}.",
           "minimum": "Įveskite sveikąjį skaičių nuo 0 iki {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Pasirinkite procentinį pokytį.",
+        "competitorDomain": "Įveskite konkurento domeną.",
+        "ctrDrop": "Pasirinkite CTR kritimo procentą.",
+        "ctrDropMax": "CTR kritimas negali viršyti 100 %.",
+        "dropPositions": "Pasirinkite pozicijų kritimą.",
+        "name": "Pavadinkite taisyklę.",
+        "percentRange": "Įveskite procentą nuo {min, number} iki {max, number}.",
+        "rankRange": "Įveskite sveiką poziciją nuo {min, number} iki {max, number}.",
+        "serpFeature": "Įveskite SERP funkciją.",
+        "target": "Pasirinkite bent vieną tikslą.",
+        "thresholdPosition": "Pasirinkite slenkstinę poziciją.",
+        "topN": "Pasirinkite Top N ribą."
       }
     },
     "webhook": {

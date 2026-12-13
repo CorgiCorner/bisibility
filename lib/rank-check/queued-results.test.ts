@@ -839,7 +839,7 @@ describe("queued result persistence", () => {
     const cancellation = new Error("Cancelled fixture");
     const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
       const urls = JSON.parse(String(init.body))[0].goto_urls as string[];
-      if (urls.length === 1) {
+      if (urls.length === 11) {
         controller.abort(cancellation);
         throw cancellation;
       }
@@ -863,7 +863,7 @@ describe("queued result persistence", () => {
         persistReadyQueuedRankCheckTasks("batch_1", { signal: controller.signal }),
       ).rejects.toBe(cancellation);
       const progress = mocks.progress.get(mocks.tasks[0].id);
-      expect(Object.keys(progress?.mappings ?? {})).toHaveLength(100);
+      expect(Object.keys(progress?.mappings ?? {})).toHaveLength(90);
       expect(progress).toMatchObject({ attempts: 0, sequence: 1 });
       expect(mocks.tasks[0].state).toBe("ready");
       expect(mocks.persistFailed).not.toHaveBeenCalled();

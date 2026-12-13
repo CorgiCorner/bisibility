@@ -8,7 +8,6 @@ import type {
   SerpProvider,
   SerpRankInput,
 } from "@/lib/providers/types";
-import { resolveSerpStopOnMatch } from "@/lib/serp/constants";
 import { createDataForSeoBacklinksMethods } from "./dataforseo-backlinks";
 import {
   DATA_FOR_SEO_OK_STATUS,
@@ -26,6 +25,7 @@ import {
   DataForSeoBillingError,
   DataForSeoError,
   DataForSeoUnsupportedLocationError,
+  DataForSeoValidationError,
   messageWithSentParameters,
   redactedMessage,
   validationFailure,
@@ -38,11 +38,7 @@ import {
   dataForSeoRawPayload,
   dataForSeoResponseCostCents,
 } from "./dataforseo-payload";
-import {
-  dataForSeoRankRequest,
-  dataForSeoRankTask,
-  STOP_ON_MATCH_TYPE,
-} from "./dataforseo-rank-request";
+import { dataForSeoRankRequest, dataForSeoRankTask } from "./dataforseo-rank-request";
 import { dataForSeoRedirectTransport } from "./dataforseo-redirect-transport";
 import { createDataForSeoResearchMethods } from "./dataforseo-research";
 import { dataForSeoObservationRun } from "./observation-extract-dataforseo";
@@ -57,8 +53,14 @@ const RANKED_KEYWORDS_URL =
 const LABS_STATUS_URL = "https://api.dataforseo.com/v3/dataforseo_labs/status";
 // The synchronous SERP endpoint is slower than other calls; give it more headroom.
 const SERP_REQUEST_TIMEOUT_MS = 30_000;
-// A browser request never waits longer than this for redirect conversion.
-const LIVE_REDIRECT_TIMEOUT_MS = 10_000;
+// Full rank checks run inside Temporal (15m timeout); fresh Google /goto URLs can take
+// ~35-55s server-side on DataForSEO's converter. Previews (allowIncompleteResults) stay fast.
+const LIVE_REDIRECT_TIMEOUT_MS = 120_000;
+const LIVE_REDIRECT_BATCH_TIMEOUT_MS = 65_000;
+const PREVIEW_REDIRECT_TIMEOUT_MS = 20_000;
+const PREVIEW_REDIRECT_BATCH_TIMEOUT_MS = 15_000;
+const LIVE_REDIRECT_BATCH_SIZE = 6;
+const LIVE_REDIRECT_CONCURRENCY = 8;
 
 export { DataForSeoUnsupportedLocationError } from "./dataforseo-errors";
 
@@ -66,11 +68,15 @@ function classifyDataForSeoError(error: unknown): ProviderErrorCode {
   if (error instanceof ProviderCallError && error.code === "provider_account_restricted")
     return error.code;
   if (error instanceof DataForSeoBillingError) return "provider_billing";
+  if (error instanceof DataForSeoValidationError) return "provider_validation";
   if (error instanceof DataForSeoError) {
     const status = error.httpStatus;
     if (status === 402) return "provider_billing";
     if (status === 401 || status === 403) return "provider_auth";
     if (status === 429) return "provider_rate_limited";
+    if (error.statusCode === 40501 || error.statusCode === 40506 || error.statusCode === 40507) {
+      return "provider_validation";
+    }
     const message = error.message.toLowerCase();
     if (/payment required|negative balance|insufficient funds?/.test(message)) {
       return "provider_billing";
@@ -103,7 +109,7 @@ const domainMethods = createDataForSeoDomainMethods({
 async function fetchDataForSeoRank(input: SerpRankInput) {
   const credentials = input.credentials ?? {};
   const payload = dataForSeoRankTask(input);
-  const stopOnMatch = resolveSerpStopOnMatch(input.stopOnMatch);
+  const stopOnMatch = false;
   const native = dataForSeoRankRequest(input);
   const sentScope = dataForSeoSentScope(payload, input.location);
   const data = await requestEnvelope(
@@ -140,7 +146,16 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
       throw new ProviderCallError(message, costCents, "provider_account_restricted");
     }
     if (billingStatusCode !== undefined) throw new DataForSeoBillingError(message, costCents);
-    throw new DataForSeoError(message, false, undefined, costCents);
+    const statusCode =
+      task?.status_code !== undefined && task.status_code !== DATA_FOR_SEO_OK_STATUS
+        ? task.status_code
+        : data.status_code !== DATA_FOR_SEO_OK_STATUS
+          ? data.status_code
+          : undefined;
+    throw new DataForSeoError(message, false, undefined, costCents, {
+      statusCode,
+      statusMessage: rawMessage,
+    });
   }
 
   const items = noSearchResults
@@ -149,15 +164,23 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
       ? task.result.flatMap((result) => result.items ?? [])
       : [null];
   const sourceDecision = dataForSeoOrganicDecision(items, input.domain, payload.depth);
-  // The free converter also improves partial previews and results found before a redirect.
+  const redirectTimeoutMs = input.allowIncompleteResults
+    ? PREVIEW_REDIRECT_TIMEOUT_MS
+    : LIVE_REDIRECT_TIMEOUT_MS;
+  const redirectBatchTimeoutMs = input.allowIncompleteResults
+    ? PREVIEW_REDIRECT_BATCH_TIMEOUT_MS
+    : LIVE_REDIRECT_BATCH_TIMEOUT_MS;
+  // Resolve Google /goto redirect links in bounded parallel batches so large SERPs do not time out.
   const resolution = items.some(isRedirectRow)
     ? await resolveRedirectRows(
         items,
         dataForSeoRedirectTransport(
           credentials,
-          LIVE_REDIRECT_TIMEOUT_MS,
-          AbortSignal.timeout(LIVE_REDIRECT_TIMEOUT_MS),
+          redirectBatchTimeoutMs,
+          AbortSignal.timeout(redirectTimeoutMs),
         ),
+        {},
+        { batchSize: LIVE_REDIRECT_BATCH_SIZE, concurrency: LIVE_REDIRECT_CONCURRENCY },
       )
     : unresolvedRows(items);
   const candidateDecision =
@@ -208,7 +231,7 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
       items: resolution.candidates,
       requestPolicy: {
         depth: payload.depth,
-        findTargetsIn: stopOnMatch ? STOP_ON_MATCH_TYPE : null,
+        findTargetsIn: null,
         forcedAiOverview: false,
         stopOnMatch,
       },

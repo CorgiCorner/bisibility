@@ -282,6 +282,20 @@
           "threshold": "Въведете цяло число от 1 до {max, number} за процента.",
           "minimum": "Въведете цяло число от 0 до {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Изберете процентна промяна.",
+        "competitorDomain": "Въведете домейн на конкурент.",
+        "ctrDrop": "Изберете процент на спад в CTR.",
+        "ctrDropMax": "Процентът на спад в CTR не може да надвишава 100.",
+        "dropPositions": "Изберете спад на позиции.",
+        "name": "Дайте име на правилото.",
+        "percentRange": "Въведете процент от {min, number} до {max, number}.",
+        "rankRange": "Въведете цяло число за позиция от {min, number} до {max, number}.",
+        "serpFeature": "Въведете SERP елемент.",
+        "target": "Изберете поне една цел.",
+        "thresholdPosition": "Изберете прагова позиция.",
+        "topN": "Изберете граница Топ N."
       }
     },
     "webhook": {

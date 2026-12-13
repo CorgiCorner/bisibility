@@ -196,3 +196,68 @@ it("does not turn an archive failure into another converter request", async () =
   await expect(resolveRedirectRows(items, transport)).rejects.toBe(failure);
   expect(transport).toHaveBeenCalledOnce();
 });
+
+it("splits into bounded parallel batches and preserves original URL key order", async () => {
+  const rows = Array.from({ length: 71 }, (_, index) => ({
+    type: "organic",
+    rank_group: index + 1,
+    url: `https://www.google.com/goto?url=parallel-${index}&gsessionid=synthetic`,
+    domain: "google.com",
+  }));
+  let inFlight = 0;
+  let maxInFlight = 0;
+  const transport = vi.fn(async (urls: readonly string[]) => {
+    inFlight += 1;
+    maxInFlight = Math.max(maxInFlight, inFlight);
+    const delayMs = urls.length < 15 ? 5 : 25;
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    inFlight -= 1;
+    return urls.map((goto) => ({ goto, url: "https://example.com/resolved" }));
+  });
+
+  const result = await resolveRedirectRows(rows, transport, {}, { batchSize: 15, concurrency: 5 });
+
+  expect(transport.mock.calls.map(([batch]) => batch.length)).toEqual([15, 15, 15, 15, 11]);
+  expect(maxInFlight).toBeGreaterThan(1);
+  expect(maxInFlight).toBeLessThanOrEqual(5);
+  expect(Object.keys(result.mappings)).toEqual(rows.map((row) => row.url));
+  expect(result.resolutions.every((row) => row.status === "resolved")).toBe(true);
+});
+
+it("falls back safely when batchSize or concurrency is invalid", async () => {
+  const rows = [
+    { type: "organic", url: "https://www.google.com/goto?url=a" },
+    { type: "organic", url: "https://www.google.com/goto?url=b" },
+  ];
+  const transport = vi.fn(async (urls: readonly string[]) =>
+    urls.map((goto) => ({ goto, url: "https://example.com/ok" })),
+  );
+
+  const result = await resolveRedirectRows(
+    rows,
+    transport,
+    {},
+    { batchSize: Number.NaN, concurrency: 0 },
+  );
+
+  expect(transport).toHaveBeenCalledOnce();
+  expect(result.resolutions.map((row) => row.status)).toEqual(["resolved", "resolved"]);
+});
+
+it("stops claiming queued batches and rethrows ProviderUsagePersistenceError", async () => {
+  const rows = Array.from({ length: 45 }, (_, index) => ({
+    type: "organic",
+    url: `https://www.google.com/goto?url=err-${index}`,
+  }));
+  const failure = new ProviderUsagePersistenceError({ phase: "settlement" });
+  const transport = vi.fn(async (urls: readonly string[]) => {
+    if (urls[0]?.includes("err-0")) throw failure;
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    return urls.map((goto) => ({ goto, url: "https://example.com/ok" }));
+  });
+
+  await expect(
+    resolveRedirectRows(rows, transport, {}, { batchSize: 15, concurrency: 2 }),
+  ).rejects.toBe(failure);
+  expect(transport).toHaveBeenCalledTimes(2);
+});

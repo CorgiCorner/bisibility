@@ -18,6 +18,7 @@ import {
   EmailSuppressedError,
   SUPPORTED_EMAIL_PROVIDERS,
 } from "./types";
+import { resolveListUnsubscribeHeaders } from "./unsubscribe-headers";
 
 const SUBJECT_PREFIX = "[bisibility] ";
 
@@ -63,22 +64,7 @@ async function prepareEmail({
   requireProvider = false,
 }: SendEmailInput) {
   try {
-    let headers = suppliedHeaders;
-    if (listUnsubscribeUrl !== undefined) {
-      const url = new URL(listUnsubscribeUrl);
-      if (
-        category !== "bulk" ||
-        url.protocol !== "https:" ||
-        url.username ||
-        url.password ||
-        /[\s<>]/.test(listUnsubscribeUrl)
-      )
-        throw new Error("Invalid list unsubscribe URL.");
-      headers ??= {
-        "List-Unsubscribe": `<${listUnsubscribeUrl}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      };
-    }
+    const headers = resolveListUnsubscribeHeaders(listUnsubscribeUrl, category, suppliedHeaders);
     if (readOnlyDemoConfig()) throw new Error("Email delivery is disabled in the demo.");
     const demo = readDemoConfig();
     if (demo.kind !== "disabled") {

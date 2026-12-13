@@ -5,17 +5,29 @@ import { nativeBindingFixture } from "./worker-native.fixtures";
 
 describe("frozen request compiler protocol", () => {
   it.each(["dataforseo", "serpapi"] as const)(
-    "keeps exact historical %s request bytes and the current v2 policy distinct",
+    "keeps historical v1/v2 %s request bytes and the current v3 policy distinct",
     (provider) => {
       const source = nativeBindingFixture(provider).source;
       const current = frozenRequest(source, provider, 20);
       expect(current).toMatchObject({
-        compilerVersion: 2,
+        compilerVersion: 3,
         stopOnMatch: false,
         findTargetsIn: null,
       });
+      const current100 = frozenRequest(source, provider, 100);
+      expect(current100).toMatchObject({
+        compilerVersion: 3,
+        stopOnMatch: provider === "serpapi",
+        findTargetsIn: null,
+      });
       const { compilerVersion: _version, ...fields } = current as typeof current & {
-        compilerVersion?: 2;
+        compilerVersion?: 2 | 3;
+      };
+      const v2 = {
+        ...fields,
+        compilerVersion: 2 as const,
+        stopOnMatch: false,
+        findTargetsIn: null,
       };
       const legacy = {
         ...fields,
@@ -25,7 +37,9 @@ describe("frozen request compiler protocol", () => {
       expect(requestSchema.parse(legacy)).toEqual(legacy);
       expect(requestSchema.parse(legacy)).not.toHaveProperty("compilerVersion");
       expect(retainedRequestMatchesSource(source, legacy, provider, 20)).toBe(true);
+      expect(retainedRequestMatchesSource(source, v2, provider, 20)).toBe(true);
       expect(retainedRequestMatchesSource(source, current, provider, 20)).toBe(true);
+      expect(retainedRequestMatchesSource(source, current100, provider, 100)).toBe(true);
       expect(
         retainedRequestMatchesSource(
           source,
@@ -44,7 +58,7 @@ describe("frozen request compiler protocol", () => {
       ).toBe(false);
     },
   );
-  it.each([1, 3, null, "2"])(
+  it.each([1, 4, null, "2", "3"])(
     "rejects explicit unsupported compiler version %s",
     (compilerVersion) => {
       expect(

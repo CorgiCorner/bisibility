@@ -282,6 +282,20 @@
           "threshold": "Insira um percentual inteiro de 1 a {max, number}.",
           "minimum": "Insira um número inteiro de 0 a {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Escolha uma alteração percentual.",
+        "competitorDomain": "Informe o domínio de um concorrente.",
+        "ctrDrop": "Escolha uma porcentagem de queda de CTR.",
+        "ctrDropMax": "A queda de CTR não pode exceder 100%.",
+        "dropPositions": "Escolha uma queda de posições.",
+        "name": "Dê um nome à regra.",
+        "percentRange": "Informe uma porcentagem de {min, number} a {max, number}.",
+        "rankRange": "Informe uma posição inteira de {min, number} a {max, number}.",
+        "serpFeature": "Informe um recurso da SERP.",
+        "target": "Escolha pelo menos um alvo.",
+        "thresholdPosition": "Escolha uma posição limite.",
+        "topN": "Escolha o limite do Top N."
       }
     },
     "webhook": {

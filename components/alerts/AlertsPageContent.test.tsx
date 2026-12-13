@@ -743,7 +743,11 @@ describe("AlertsPageContent optimistic rollback", () => {
   });
 
   it("renders template buttons without decorative SVG icons", () => {
-    const templateLabels = ["Dropped more than 3", "Slipped", "Entered top 3"];
+    const templateLabels = [
+      "Dropped more than N positions",
+      "Slipped from top 10",
+      "Entered top 3",
+    ];
     renderAlerts({
       templates: [
         { id: "positiondrop", label: templateLabels[0], severity: "warning" },

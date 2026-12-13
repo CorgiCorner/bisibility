@@ -5,8 +5,8 @@ type Stat = { count: number; exhaustionNotifiedAt: Date | null };
 
 const mocks = vi.hoisted(() => ({
   emailDailyStat: {
+    createMany: vi.fn(),
     updateMany: vi.fn(),
-    upsert: vi.fn(),
   },
 }));
 
@@ -15,10 +15,16 @@ vi.mock("@/lib/db/prisma", () => ({ prisma: { emailDailyStat: mocks.emailDailySt
 function installAtomicStore() {
   const stats = new Map<string, Stat>();
   const key = (day: Date, category: string) => `${day.toISOString()}:${category}`;
-  mocks.emailDailyStat.upsert.mockImplementation(async ({ create }) => {
-    const statKey = key(create.day, create.category);
-    if (!stats.has(statKey)) stats.set(statKey, { count: 0, exhaustionNotifiedAt: null });
-    return {};
+  mocks.emailDailyStat.createMany.mockImplementation(async ({ data, skipDuplicates }) => {
+    let inserted = 0;
+    for (const row of data) {
+      const statKey = key(row.day, row.category);
+      if (!stats.has(statKey) || !skipDuplicates) {
+        stats.set(statKey, { count: 0, exhaustionNotifiedAt: null });
+        inserted += 1;
+      }
+    }
+    return { count: inserted };
   });
   mocks.emailDailyStat.updateMany.mockImplementation(async ({ data, where }) => {
     const stat = stats.get(key(where.day, where.category));
@@ -74,17 +80,15 @@ describe("email daily budget", () => {
       reserveEmailDailyBudget("transactional", new Date("2026-07-24T00:00:00.000Z")),
     ).resolves.toMatchObject({ granted: true });
 
-    expect(mocks.emailDailyStat.upsert).toHaveBeenNthCalledWith(
-      2,
-      expect.objectContaining({
-        where: {
-          day_category: {
-            category: "transactional",
-            day: new Date("2026-07-24T00:00:00.000Z"),
-          },
+    expect(mocks.emailDailyStat.createMany).toHaveBeenNthCalledWith(2, {
+      data: [
+        {
+          category: "transactional",
+          day: new Date("2026-07-24T00:00:00.000Z"),
         },
-      }),
-    );
+      ],
+      skipDuplicates: true,
+    });
   });
 
   it("keeps transactional and bulk reservations isolated", async () => {

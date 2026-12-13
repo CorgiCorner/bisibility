@@ -47,6 +47,7 @@ export function ImportCsvWizard({
   const router = useRouter();
   const [actionError, setActionError] = useState<string | null>(null);
   const [columnMapping, setColumnMapping] = useState<KeywordImportColumnMapping>({});
+  const [hasImported, setHasImported] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importFilePreview, setImportFilePreview] = useState<ImportFilePreview | null>(null);
   const [isReviewing, setIsReviewing] = useState(false);
@@ -114,7 +115,8 @@ export function ImportCsvWizard({
   }
 
   async function close() {
-    const shouldRefresh = result !== null;
+    const shouldRefresh = result !== null || hasImported;
+    setHasImported(false);
     resetWizard();
     onClose();
     if (shouldRefresh) {
@@ -227,11 +229,11 @@ export function ImportCsvWizard({
     setActionError(null);
     try {
       if (!hasMarkets || !review?.rows.length) return;
-      setResult(
-        await importKeywordsFromCsv(
-          keywordImportWizardInput({ ...values, file: importFile, columnMapping }),
-        ),
+      const imported = await importKeywordsFromCsv(
+        keywordImportWizardInput({ ...values, file: importFile, columnMapping }),
       );
+      setResult(imported);
+      setHasImported(true);
       setStep(5);
     } catch (error) {
       setActionError(presentSafeActionError(error, sharedErrors, t("importFailed")));

@@ -21,6 +21,9 @@ vi.mock("./send-gate", async (original) => ({
   requireAlertEmailSend: async () => ({ email: "person@example.test" }),
 }));
 vi.mock("@/lib/email/registry", () => ({ resolveEmailProvider: () => null }));
+vi.mock("@/lib/email/instance-mail-store", () => ({
+  refreshInstanceMailRuntime: vi.fn(async () => undefined),
+}));
 
 import { deliverAlertEmailActivity } from "./alert-email-activity";
 

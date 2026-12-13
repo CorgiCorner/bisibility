@@ -8,6 +8,7 @@ import type { NewRuleForm, RuleTemplateId } from "@/lib/alerts/new-rule-data";
 import { ruleSeverityMeta, ruleTemplates } from "@/lib/alerts/new-rule-data";
 import { useTranslations } from "next-intl";
 import type { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
+import { localizedRuleFieldError } from "./new-rule-condition-fields";
 
 export { ConditionFields } from "./NewRuleConditionFields";
 
@@ -92,6 +93,7 @@ export function ScopeFields({
   targetType: NewRuleForm["targetType"];
 }>) {
   const t = useTranslations("projectAlerts.drawer");
+  const targetError = localizedRuleFieldError("targetIds", errors.targetIds, {}, t);
   const scopeOptions = [
     { label: t("scopeAll"), value: "all" },
     { label: t("scopeKeyword"), value: "keyword" },
@@ -132,6 +134,8 @@ export function ScopeFields({
         {targetType !== "all" ? (
           <FormField htmlFor="alert-rule-target" label={t("target")}>
             <MenuSelect
+              ariaDescribedBy={targetError ? "alert-rule-target-error" : undefined}
+              ariaInvalid={Boolean(targetError)}
               ariaLabel={t("target")}
               id="alert-rule-target"
               onChange={(value) =>
@@ -144,8 +148,10 @@ export function ScopeFields({
               size="input"
               value={targetId}
             />
-            {errors.targetIds ? (
-              <span className="text-ui-caption text-red-text">{errors.targetIds.message}</span>
+            {targetError ? (
+              <span className="text-ui-caption text-red-text" id="alert-rule-target-error">
+                {targetError}
+              </span>
             ) : null}
           </FormField>
         ) : null}

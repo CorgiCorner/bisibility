@@ -359,6 +359,31 @@ describe("hosted second read", () => {
     });
     expect(off.options.maxReads).toBe(1);
   });
+
+  it("never triggers a second read after a provider_validation or unresolved redirect failure", async () => {
+    const { ProviderCallError } = await import("@/lib/providers/call-error");
+    const { UnresolvedRedirectError } = await import(
+      "@/lib/providers/serp/unresolved-redirect-error"
+    );
+    const secondRead = runnerSecondRead({
+      provider: "dataforseo",
+      hosted: true,
+      journal: null,
+      execution: { lastRequestCostCents: 0.4 },
+      credentials,
+    });
+    expect(
+      secondRead.options.repeatAfterFailure(
+        new ProviderCallError("Invalid Field", 0, "provider_validation"),
+      ),
+    ).toBe(false);
+    expect(secondRead.options.repeatAfterFailure(new UnresolvedRedirectError(0.4))).toBe(false);
+    expect(
+      secondRead.options.repeatAfterFailure(
+        new ProviderCallError("Transient", 0.4, "provider_transient"),
+      ),
+    ).toBe(true);
+  });
 });
 
 describe("a check never costs more than its accepted quote", () => {

@@ -89,6 +89,9 @@ vi.mock("../email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../email/send")>()),
   sendEmail: mocks.sendEmail,
 }));
+vi.mock("../email/instance-mail-store", () => ({
+  refreshInstanceMailRuntime: vi.fn(async () => undefined),
+}));
 vi.mock("../notifications/apns", () => ({ defaultPushSender: mocks.pushSender }));
 vi.mock("../alerts/push-delivery", () => ({ deliverPushToProject: mocks.deliverPushToProject }));
 vi.mock("../notifications/events", () => ({

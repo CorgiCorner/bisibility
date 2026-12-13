@@ -282,6 +282,20 @@
           "threshold": "Introduceți un procent întreg între 1 și {max, number}.",
           "minimum": "Introduceți un număr întreg între 0 și {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Alegeți o modificare procentuală.",
+        "competitorDomain": "Introduceți domeniul unui competitor.",
+        "ctrDrop": "Alegeți procentul de scădere CTR.",
+        "ctrDropMax": "Scăderea CTR nu poate depăși 100%.",
+        "dropPositions": "Alegeți o scădere de poziții.",
+        "name": "Denumiți regula.",
+        "percentRange": "Introduceți un procent între {min, number} și {max, number}.",
+        "rankRange": "Introduceți o poziție întreagă între {min, number} și {max, number}.",
+        "serpFeature": "Introduceți o funcționalitate SERP.",
+        "target": "Alegeți cel puțin o țintă.",
+        "thresholdPosition": "Alegeți o poziție prag.",
+        "topN": "Alegeți limita Top N."
       }
     },
     "webhook": {

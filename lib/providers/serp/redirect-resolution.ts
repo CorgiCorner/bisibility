@@ -86,10 +86,18 @@ export function unresolvedRows<T>(rows: readonly T[]): RedirectRowsResolution<T>
   return applyMappings(rows, resolvableUrls(rows), new Map(), false);
 }
 
+export type ResolveRedirectOptions = { batchSize?: number; concurrency?: number };
+
+function positiveInt(value: number | undefined, fallback: number, max: number) {
+  if (value === undefined || !Number.isFinite(value)) return fallback;
+  return Math.max(1, Math.min(max, Math.trunc(value)));
+}
+
 export async function resolveRedirectRows<T>(
   rows: readonly T[],
   transport: RedirectTransport,
   previous: Readonly<Record<string, string>> = {},
+  options?: ResolveRedirectOptions,
 ): Promise<RedirectRowsResolution<T>> {
   const urls = resolvableUrls(rows);
   const mappings = new Map<string, string>();
@@ -98,20 +106,43 @@ export async function resolveRedirectRows<T>(
     if (resolved) mappings.set(url, resolved);
   }
   const remaining = urls.filter((url) => !mappings.has(url));
-  let failed = false;
-  for (let offset = 0; offset < remaining.length; offset += 100) {
-    const batch = remaining.slice(offset, offset + 100);
-    try {
-      const accepted = new Set(batch);
-      for (const entry of await transport(batch)) {
-        if (typeof entry.goto !== "string" || !accepted.has(entry.goto)) continue;
-        const resolved = destination(entry.url);
-        if (resolved) mappings.set(entry.goto, resolved);
-      }
-    } catch (error) {
-      if (error instanceof ProviderUsagePersistenceError) throw error;
-      failed = true;
-    }
+  const batchSize = positiveInt(options?.batchSize, 100, 100);
+  const concurrency = positiveInt(options?.concurrency, 1, 100);
+  const batches: string[][] = [];
+  for (let offset = 0; offset < remaining.length; offset += batchSize) {
+    batches.push(remaining.slice(offset, offset + batchSize));
   }
-  return applyMappings(rows, urls, mappings, failed);
+  let nextIndex = 0;
+  let failed = false;
+  let persistenceError: ProviderUsagePersistenceError | null = null;
+  const workerCount = Math.min(concurrency, batches.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (persistenceError === null) {
+      const index = nextIndex++;
+      if (index >= batches.length) return;
+      const batch = batches[index];
+      try {
+        const accepted = new Set(batch);
+        for (const entry of await transport(batch)) {
+          if (typeof entry.goto !== "string" || !accepted.has(entry.goto)) continue;
+          const resolved = destination(entry.url);
+          if (resolved) mappings.set(entry.goto, resolved);
+        }
+      } catch (error) {
+        if (error instanceof ProviderUsagePersistenceError) {
+          persistenceError ??= error;
+          return;
+        }
+        failed = true;
+      }
+    }
+  });
+  await Promise.all(workers);
+  if (persistenceError) throw persistenceError;
+  const orderedMappings = new Map<string, string>();
+  for (const url of urls) {
+    const resolved = mappings.get(url);
+    if (resolved) orderedMappings.set(url, resolved);
+  }
+  return applyMappings(rows, urls, orderedMappings, failed);
 }

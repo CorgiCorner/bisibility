@@ -26,11 +26,11 @@ export function queuedDataForSeoObservation(
     (typeof data?.location_code === "number" ? `code:${data.location_code}` : "");
   const language = text(data?.language_code) || text(first?.language_code);
   const device = text(data?.device) || text(first?.device);
-  const stopPolicyKnown = data !== null && Object.hasOwn(data, "stop_crawl_on_match");
-  const stopOnMatch =
-    stopPolicyKnown &&
-    Array.isArray(data?.stop_crawl_on_match) &&
-    data.stop_crawl_on_match.length > 0;
+  const stopPolicyKnown =
+    data !== null && (Object.hasOwn(data, "stop_crawl_on_match") || original !== undefined);
+  const stopOnMatch = Object.hasOwn(data ?? {}, "stop_crawl_on_match")
+    ? Array.isArray(data?.stop_crawl_on_match) && data.stop_crawl_on_match.length > 0
+    : (original?.stopOnMatch ?? false);
   const sentScope = dataForSeoSentScope(data, original?.location);
   return dataForSeoObservationRun({
     sentScope,

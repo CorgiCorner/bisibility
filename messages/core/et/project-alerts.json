@@ -282,6 +282,20 @@
           "threshold": "Sisesta täisarvuline protsent vahemikus 1 kuni {max, number}.",
           "minimum": "Sisesta täisarv vahemikus 0 kuni {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Valige protsentuaalne muutus.",
+        "competitorDomain": "Sisestage konkurendi domeen.",
+        "ctrDrop": "Valige CTR-i languse protsent.",
+        "ctrDropMax": "CTR-i langus ei tohi ületada 100%.",
+        "dropPositions": "Valige positsiooni langus.",
+        "name": "Pange reeglile nimi.",
+        "percentRange": "Sisestage protsent vahemikus {min, number} kuni {max, number}.",
+        "rankRange": "Sisestage täisarvuline positsioon vahemikus {min, number} kuni {max, number}.",
+        "serpFeature": "Sisestage SERP-i element.",
+        "target": "Valige vähemalt üks sihtmärk.",
+        "thresholdPosition": "Valige lävendpositsioon.",
+        "topN": "Valige Top N piir."
       }
     },
     "webhook": {

@@ -239,7 +239,7 @@ export function NewRuleDrawer({
         className="flex flex-col gap-4"
         noValidate={isAiSearch}
         onSubmit={handleSubmit(save, (invalid) =>
-          setActionError(newRuleValidationMessage(invalid, isAiSearch, t)),
+          setActionError(newRuleValidationMessage(invalid, t, watch())),
         )}
         ref={formRef}
       >

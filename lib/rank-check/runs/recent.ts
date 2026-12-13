@@ -90,9 +90,9 @@ export async function readRecentRunOperations(
       counts: {
         requested: run.requestedCount,
         total: run.totalCount,
-        completed: counts.completed,
-        failed: counts.failed,
-        deferred: counts.deferred,
+        completed: run.completedCount,
+        failed: run.failedCount,
+        deferred: run.deferredCount,
         skipped: run.skippedCount,
         cancelled: run.cancelledCount,
       },

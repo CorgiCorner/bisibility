@@ -13,6 +13,7 @@ describe("PROVIDER_ERROR_CODES", () => {
       "provider_capacity_unavailable",
       "provider_auth",
       "provider_account_restricted",
+      "provider_validation",
       "provider_rate_limited",
       "provider_transient",
     ]);

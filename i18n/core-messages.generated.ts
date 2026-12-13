@@ -3922,6 +3922,20 @@ export type CoreMessages = {
       readonly dropPositions: "Drop positions";
       readonly editTitle: "Edit alert rule";
       readonly email: "Email";
+      readonly errors: {
+        readonly changePct: "Choose a percent change.";
+        readonly competitorDomain: "Enter a competitor domain.";
+        readonly ctrDrop: "Choose a CTR drop percentage.";
+        readonly ctrDropMax: "CTR drop percentage cannot exceed 100.";
+        readonly dropPositions: "Choose a position drop.";
+        readonly name: "Name the rule.";
+        readonly percentRange: "Enter a percentage from {min, number} to {max, number}.";
+        readonly rankRange: "Enter a whole rank from {min, number} to {max, number}.";
+        readonly serpFeature: "Enter a SERP feature.";
+        readonly target: "Choose at least one target.";
+        readonly thresholdPosition: "Choose a threshold position.";
+        readonly topN: "Choose the top-N boundary.";
+      };
       readonly evaluation: "Evaluation: {mode}";
       readonly inAppFeed: "In-app feed";
       readonly intro: "Rules are evaluated after each completed rank check.";

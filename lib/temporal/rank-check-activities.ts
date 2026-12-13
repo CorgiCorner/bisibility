@@ -12,7 +12,6 @@ import { ProjectDomainRequiredError } from "../projects/tracked-domain";
 import { markRecoveryAttemptStopped } from "../provider-evidence/recovery/capture";
 import { ProviderCallError } from "../providers/call-error";
 import { preflightDeploymentRankExecution } from "../providers/execution-extension";
-import { DeploymentAdmissionExhaustedError } from "../providers/execution-extension-errors";
 import { ProviderRateLimitedError } from "../providers/rate-limit";
 import { ProviderUsagePersistenceError } from "../providers/usage";
 import {
@@ -20,7 +19,7 @@ import {
   safeProviderUsageCause,
 } from "../providers/usage-failure-details";
 import { isBudgetExhaustedError } from "../rank-check/budget";
-import { ProviderChainError, runKeywordCheckWithFallback } from "../rank-check/fallback";
+import { runKeywordCheckWithFallback } from "../rank-check/fallback";
 import { RankCheckClosedBeforePersistenceError } from "../rank-check/persistence-errors";
 import { resolveRankCheckAttribution } from "../rank-check/run-attribution";
 import { activeMarketLocationIds, unrunnableKeywordReason } from "../rank-check/runnable";
@@ -29,7 +28,6 @@ import { SEND_UNCONFIRMED_REASON } from "../rank-check/runs/contract";
 import { finalizeRankCheckRun } from "../rank-check/runs/finalize";
 import {
   AUTOMATIC_EXECUTION_DISABLED_FAILURE,
-  BALANCE_EXHAUSTED_FAILURE,
   BUDGET_EXHAUSTED_FAILURE,
   OPERATION_ACCESS_DENIED_FAILURE,
   PROJECT_DOMAIN_REQUIRED_FAILURE,
@@ -40,6 +38,7 @@ import {
   type RunRankCheckActivityInput,
   WEEKLY_REQUEST_CAP_FAILURE,
 } from "./rank-check-activity-contract";
+import { handleRankCheckProviderFailure } from "./rank-check-activity-failure";
 import { indeterminateRankFailure } from "./rank-check-indeterminate";
 import { authorizeRankCheckExecutionActivity } from "./rank-check-mode-activities";
 
@@ -162,10 +161,11 @@ export async function runRankCheckActivity(
   await guardPaidCall(input);
   if (!input.rankCheckId) throw new Error("Rank check must be prepared before paid I/O.");
   const attribution = await resolveRankCheckAttribution(input, prisma);
+  let definitionPermit: Awaited<ReturnType<typeof claimPaidCall>> | undefined;
   let outcome: Awaited<ReturnType<typeof runKeywordCheckWithFallback>>;
   try {
     await preflightDeploymentRankExecution({ ...input, rankCheckId: input.rankCheckId });
-    const definitionPermit = await claimPaidCall(input.rankCheckId, input.inline === true);
+    definitionPermit = await claimPaidCall(input.rankCheckId, input.inline === true);
     outcome = await runKeywordCheckWithFallback({
       definitionPermit,
       credential: attribution.credential,
@@ -253,41 +253,12 @@ export async function runRankCheckActivity(
         type: BUDGET_EXHAUSTED_FAILURE,
       });
     }
-    // biome-ignore format: compact chain handling keeps this activity module under the line cap.
-    if (error instanceof ProviderChainError) {
-      if (input.rankCheckId) {
-        const result = await prisma.rankCheck.updateMany({
-          data: { attempts: error.attempts.map(({ message, provider, reason }) => ({ message, provider, ...(reason ? { reason } : {}) })), errorCode: error.deferralReason ? null : error.dominantCode },
-          where: { id: input.rankCheckId, status: "running" },
-        });
-        if (result.count === 0) throw ApplicationFailure.create({ message: "Rank check was closed before its result could be persisted.", nonRetryable: true, type: RANK_CHECK_CLOSED_FAILURE });
-      }
-      if (error.deferralReason) throw ApplicationFailure.create({ message: error.deferralReason, nonRetryable: true, type: error.deferralReason });
-      if (error.attempts.some((attempt) => attempt.reason === "account_blocked") && error.attempts.some((attempt) => attempt.reason === "provider_failed"))
-        throw ApplicationFailure.create({ message: error.message, nonRetryable: true, type: "provider_chain_failed" });
-      const allocationExhausted =
-        error.attempts.length > 0 &&
-        error.attempts.every((attempt) => attempt.reason === "allocation_exhausted" || attempt.reason === "funding_exhausted");
-      if (allocationExhausted || error.fundingExhaustion || error.admissionExhaustion instanceof DeploymentAdmissionExhaustedError) {
-        if (input.inline && (error.fundingExhaustion || error.admissionExhaustion instanceof DeploymentAdmissionExhaustedError)) throw error;
-        throw ApplicationFailure.create({
-          message: error.message,
-          nonRetryable: true,
-          type: error.admissionExhaustion instanceof DeploymentAdmissionExhaustedError && error.admissionExhaustion.reason === "balance"
-            ? BALANCE_EXHAUSTED_FAILURE
-            : BUDGET_EXHAUSTED_FAILURE,
-        });
-      }
-      const { dominantCode } = error;
-      if (dominantCode === "provider_capacity_unavailable" || dominantCode === "provider_billing" || dominantCode === "provider_auth" || dominantCode === "provider_account_restricted") {
-        throw ApplicationFailure.create({
-          message: error.message, nonRetryable: true,
-          type: dominantCode,
-        });
-      }
-      throw error;
-    }
-    throw error;
+    throw await handleRankCheckProviderFailure({
+      error,
+      rankCheckId: input.rankCheckId,
+      inline: input.inline,
+      paidCallClaimed: Boolean(definitionPermit),
+    });
   }
   return {
     attempts: outcome.attempts,

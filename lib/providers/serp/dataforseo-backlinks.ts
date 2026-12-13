@@ -29,7 +29,6 @@ function commonPayload(input: Parameters<BacklinksMethods["fetchBacklinksSummary
   return {
     backlinks_status_type: "all",
     exclude_internal_backlinks: true,
-    include_indirect_links: false,
     include_subdomains: input.includeSubdomains,
     rank_scale: "one_hundred",
     ...(input.tag ? { tag: input.tag } : {}),
@@ -40,7 +39,10 @@ function commonPayload(input: Parameters<BacklinksMethods["fetchBacklinksSummary
 export function createDataForSeoBacklinksMethods(deps: Dependencies): BacklinksMethods {
   return {
     async fetchBacklinksSummary(credentials, input) {
-      const data = await deps.request(SUMMARY_URL, credentials, commonPayload(input));
+      const data = await deps.request(SUMMARY_URL, credentials, {
+        ...commonPayload(input),
+        include_indirect_links: false,
+      });
       return dataForSeoBacklinksSummary(data);
     },
     async fetchBacklinksHistory(credentials, input) {

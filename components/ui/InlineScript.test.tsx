@@ -21,8 +21,7 @@ describe("InlineScript", () => {
       });
 
       const queueScript = container.querySelector("script");
-      expect(queueScript?.textContent).toContain("(self.__next_s=self.__next_s||[]).push(");
-      expect(queueScript?.textContent).toContain('"id":"pre-paint-init"');
+      expect(queueScript).toBeNull();
 
       const messages = consoleError.mock.calls.map(([message]) => String(message));
       expect(

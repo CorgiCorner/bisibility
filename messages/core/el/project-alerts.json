@@ -282,6 +282,20 @@
           "threshold": "Εισαγάγετε ένα ακέραιο ποσοστό από 1 έως {max, number}.",
           "minimum": "Εισαγάγετε έναν ακέραιο αριθμό από 0 έως {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Επιλέξτε ποσοστιαία αλλαγή.",
+        "competitorDomain": "Εισαγάγετε τομέα ανταγωνιστή.",
+        "ctrDrop": "Επιλέξτε ποσοστό πτώσης CTR.",
+        "ctrDropMax": "Η πτώση CTR δεν μπορεί να υπερβαίνει το 100%.",
+        "dropPositions": "Επιλέξτε πτώση θέσεων.",
+        "name": "Ονομάστε τον κανόνα.",
+        "percentRange": "Εισαγάγετε ποσοστό από {min, number} έως {max, number}.",
+        "rankRange": "Εισαγάγετε ακέραια θέση από {min, number} έως {max, number}.",
+        "serpFeature": "Εισαγάγετε λειτουργία SERP.",
+        "target": "Επιλέξτε τουλάχιστον έναν στόχο.",
+        "thresholdPosition": "Επιλέξτε θέση ορίου.",
+        "topN": "Επιλέξτε το όριο Top N."
       }
     },
     "webhook": {

@@ -4,6 +4,7 @@ import type { LookupAddress } from "node:dns";
 import type { LookupFunction } from "node:net";
 import { prisma } from "@/lib/db/prisma";
 import { alertsEmailFrom } from "@/lib/email/from";
+import { refreshInstanceMailRuntime } from "@/lib/email/instance-mail-store";
 import {
   notificationUnsubscribeFooter,
   notificationUnsubscribeUrl,
@@ -143,6 +144,7 @@ export async function sendAlertEmail(
   payload: TriggeredAlertDeliveryPayload,
   beforeProviderSend?: (message: { to: string }) => Promise<void>,
 ) {
+  await refreshInstanceMailRuntime();
   const url = notificationUnsubscribeUrl(
     { userId: recipient.userId, projectId: recipient.projectId, stream: "alert" },
     resolveCanonicalOrigin(),

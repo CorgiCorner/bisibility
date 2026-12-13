@@ -6,6 +6,7 @@ describe("providerFailurePresentation", () => {
     ["provider_account_restricted", "restricted access", false, true],
     ["provider_billing", "insufficient funds", true, true],
     ["provider_auth", "credentials were rejected", false, true],
+    ["provider_validation", "rejected the rank check parameters", false, false],
     ["provider_rate_limited", "temporarily rate limited", true, false],
     ["provider_transient", "temporarily unavailable", true, false],
     ["provider_unresolved_redirects", "no position", false, false],

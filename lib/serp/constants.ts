@@ -57,3 +57,12 @@ export function resolveSerpStopOnMatch(value: boolean | null | undefined) {
 export function resolveEffectiveSerpStopOnMatch(value: boolean | null | undefined, depth: number) {
   return depth === 20 ? false : resolveSerpStopOnMatch(value);
 }
+
+/** DataForSEO Google organic SERP rejects `stop_crawl_on_match`; compile full depth for it. */
+export function resolveProviderSerpStopOnMatch(
+  providerId: string | null | undefined,
+  value: boolean | null | undefined,
+  depth: number,
+) {
+  return providerId === "dataforseo" ? false : resolveEffectiveSerpStopOnMatch(value, depth);
+}

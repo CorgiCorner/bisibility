@@ -2,7 +2,6 @@
 
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
 import type { KeywordWorkspaceActions } from "@/components/keywords/action-utils";
-import { KeywordResearchAction } from "@/components/keywords/KeywordResearchAction";
 import { useKeywordDeletion } from "@/components/keywords/use-keyword-deletion";
 import { ProjectReadOnlyTooltip } from "@/components/shell/ProjectWriteModeNotices";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
@@ -13,15 +12,15 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import type { CostRateInfo } from "@/lib/cost-estimate/project-estimate";
 import type { MarketScope } from "@/lib/markets/market-scope";
 import type { KeywordRow } from "@/lib/queries/keywords";
+import { appPath } from "@/lib/routing/app-path";
 import type { SerpDepth } from "@/lib/serp/constants";
-import { CalendarDotsIcon as CalendarDots } from "@phosphor-icons/react/dist/csr/CalendarDots";
-import { LinkSimpleIcon as LinkSimple } from "@phosphor-icons/react/dist/csr/LinkSimple";
 import { TagIcon as Tag } from "@phosphor-icons/react/dist/csr/Tag";
 import { TrashIcon as Trash } from "@phosphor-icons/react/dist/csr/Trash";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BulkActionModal, type BulkMode } from "./BulkActionModal";
+import { BulkOverflowMenu } from "./BulkOverflowMenu";
 import { BulkRunChecksControls } from "./BulkRunChecksControls";
 import { presentBulkActionError } from "./bulk-action-error";
 import { bulkDeleteButtonStyle } from "./bulk-action-styles";
@@ -59,6 +58,8 @@ export function BulkActionBar({
   selectedRows,
 }: BulkActionBarProps) {
   const t = useTranslations("projectRankTracker.keywordImport.management.bulk");
+  const tSaved = useTranslations("projectRankTracker.keywordImport.management.saved");
+  const tToolbar = useTranslations("projectRankTracker.list.toolbar");
   const sharedErrors = useSharedErrorMessages();
   const router = useRouter();
   const [actionError, setActionError] = useState<string | null>(null);
@@ -77,6 +78,16 @@ export function BulkActionBar({
   const chosenDepth = depthOverride?.key === selectionKey ? depthOverride.depth : null;
   const targetView = bulkTargetView(selectedRows);
   const hasSelection = selectedRows.length > 0;
+  const singleSelection =
+    selectedRows.length === 1 && selectedRows[0]
+      ? {
+          keyword: selectedRows[0].keyword,
+          location: selectedRows[0].location.canonicalKey,
+        }
+      : null;
+  const researchHref = singleSelection
+    ? `${appPath(projectId, "keyword-research")}?${new URLSearchParams(singleSelection)}`
+    : null;
 
   function finishAction() {
     setMode(null);
@@ -168,48 +179,21 @@ export function BulkActionBar({
             </Tooltip>
           </ProjectReadOnlyTooltip>
         ) : null}
-        {canUpdateKeyword ? (
-          <ProjectReadOnlyTooltip focusable>
-            <Tooltip content={t("targetTooltip")} semantics="description" disabled={readOnly}>
-              <Button
-                disabled={readOnly}
-                onClick={() => setMode(mode === "target" ? null : "target")}
-                size="xs"
-                startIcon={<LinkSimple weight="regular" size={15} />}
-                variant="secondary"
-              >
-                {t(targetView.actionKey)}
-              </Button>
-            </Tooltip>
-          </ProjectReadOnlyTooltip>
-        ) : null}
-        {canUpdateKeyword ? (
-          <ProjectReadOnlyTooltip focusable>
-            <Tooltip content={t("scheduleTooltip")} semantics="description" disabled={readOnly}>
-              <Button
-                disabled={readOnly || scheduleLoading}
-                loading={scheduleLoading}
-                loadingLabel={t("loading")}
-                onClick={() => void openScheduleModal()}
-                size="xs"
-                startIcon={<CalendarDots weight="regular" size={15} />}
-                variant="secondary"
-              >
-                {t("setSchedule")}
-              </Button>
-            </Tooltip>
-          </ProjectReadOnlyTooltip>
-        ) : null}
-        <KeywordResearchAction
-          projectRef={projectId}
-          selection={
-            selectedRows.length === 1 && selectedRows[0]
-              ? {
-                  keyword: selectedRows[0].keyword,
-                  location: selectedRows[0].location.canonicalKey,
-                }
-              : null
-          }
+        <BulkOverflowMenu
+          canUpdateKeyword={canUpdateKeyword}
+          loadingLabel={t("loading")}
+          moreLabel={tToolbar("moreActions")}
+          onOpenResearch={() => {
+            if (researchHref) router.push(researchHref);
+          }}
+          onOpenSchedule={() => void openScheduleModal()}
+          onToggleTarget={() => setMode(mode === "target" ? null : "target")}
+          readOnly={readOnly}
+          researchDisabled={!researchHref}
+          researchLabel={tSaved("research")}
+          scheduleLabel={t("setSchedule")}
+          scheduleLoading={scheduleLoading}
+          targetLabel={t(targetView.actionKey)}
         />
         {canDeleteKeyword ? (
           <ProjectReadOnlyTooltip focusable>

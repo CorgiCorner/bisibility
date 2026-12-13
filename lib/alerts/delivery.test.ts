@@ -39,6 +39,9 @@ vi.mock("undici", () => ({
   },
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
+vi.mock("@/lib/email/instance-mail-store", () => ({
+  refreshInstanceMailRuntime: vi.fn(async () => undefined),
+}));
 vi.mock("@/lib/email/provider-feedback-store", () => ({
   assertMailNotSuppressed: vi.fn(async () => undefined),
   recordMailReceipt: vi.fn(async () => undefined),
@@ -366,6 +369,7 @@ describe("alert delivery transports", () => {
 
   it("escapes HTML in alert email bodies", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubEnv("SITE_URL", "https://app.example.com");
     vi.stubEnv("EMAIL_PROVIDER", "resend");
     vi.stubEnv("RESEND_API_KEY", "email-key");
     vi.stubEnv("EMAIL_FROM", "bisibility <alerts@example.com>");

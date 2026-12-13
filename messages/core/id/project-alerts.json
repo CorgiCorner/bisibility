@@ -282,6 +282,20 @@
           "threshold": "Masukkan persentase bulat dari 1 hingga {max, number}.",
           "minimum": "Masukkan bilangan bulat dari 0 hingga {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Pilih perubahan persentase.",
+        "competitorDomain": "Masukkan domain kompetitor.",
+        "ctrDrop": "Pilih persentase penurunan CTR.",
+        "ctrDropMax": "Penurunan CTR tidak boleh melebihi 100%.",
+        "dropPositions": "Pilih penurunan posisi.",
+        "name": "Beri nama aturan.",
+        "percentRange": "Masukkan persentase dari {min, number} hingga {max, number}.",
+        "rankRange": "Masukkan peringkat bilangan bulat dari {min, number} hingga {max, number}.",
+        "serpFeature": "Masukkan fitur SERP.",
+        "target": "Pilih setidaknya satu target.",
+        "thresholdPosition": "Pilih posisi ambang batas.",
+        "topN": "Pilih batas Top N."
       }
     },
     "webhook": {

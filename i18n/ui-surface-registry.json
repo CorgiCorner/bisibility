@@ -7535,6 +7535,11 @@
     },
     {
       "kind": "render",
+      "path": "components/keywords/grid/BulkOverflowMenu.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/keywords/grid/BulkRunChecksControls.tsx",
       "status": "migrated"
     },
@@ -12615,6 +12620,11 @@
       "kind": "render",
       "path": "components/ui/GithubStars.tsx",
       "status": "excluded"
+    },
+    {
+      "kind": "render",
+      "path": "components/ui/HashScrollAnchor.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",

@@ -8,6 +8,7 @@ const bisibilityErrors = {
   provider_capacity_unavailable: "capacityUnavailable",
   provider_auth: "credentialsRejected",
   provider_account_restricted: "accountRestricted",
+  provider_validation: "invalidRequest",
   provider_rate_limited: "requestLimit",
   provider_transient: "temporaryFailure",
   provider_usage_unconfirmed: "usageUnconfirmed",

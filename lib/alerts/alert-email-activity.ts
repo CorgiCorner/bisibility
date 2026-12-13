@@ -6,6 +6,7 @@ import { renderAlertEmailBody } from "@/lib/alerts/keyed-alert-delivery";
 import { reserveEmailDailyBudget } from "@/lib/email/budget";
 import { alertsEmailFrom } from "@/lib/email/from";
 import { describeEmailTransport } from "@/lib/email/idempotency";
+import { refreshInstanceMailRuntime } from "@/lib/email/instance-mail-store";
 import {
   NOTIFICATIONS_DISABLED_REASON,
   skipEmailNotification,
@@ -18,6 +19,7 @@ import { assertMailNotSuppressed } from "@/lib/email/provider-feedback-store";
 import { resolveEmailProvider } from "@/lib/email/registry";
 import { sendEmail } from "@/lib/email/send";
 import { EmailSuppressedError } from "@/lib/email/types";
+import { resolveListUnsubscribeHeaders } from "@/lib/email/unsubscribe-headers";
 import { resolveCanonicalOrigin } from "@/lib/seo/origin";
 import { classifyDeliveryFailure, deliveryFailureMessage } from "@/lib/temporal/delivery-failures";
 import {
@@ -34,13 +36,6 @@ import {
   resolveAlertEmailIds,
 } from "./send-gate";
 
-function listHeaders(url: string) {
-  return {
-    "List-Unsubscribe": `<${url}>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-  };
-}
-
 function renderAlertEmail(
   to: string,
   scope: { projectId: string; userId: string },
@@ -53,7 +48,7 @@ function renderAlertEmail(
   const content = notificationUnsubscribeFooter(renderAlertEmailBody(payload), url);
   return {
     from: alertsEmailFrom(),
-    headers: listHeaders(url),
+    headers: resolveListUnsubscribeHeaders(url, "bulk") ?? {},
     html: content.html,
     listUnsubscribeUrl: url,
     subject: `[bisibility] ${payload.headline}`,
@@ -95,6 +90,7 @@ export async function deliverAlertEmailActivity(input: {
     if (existing?.state === "prepared" && latest && latest.email !== existing.to) {
       await prismaPreparedEmailStore.compareAndSet(identity, "prepared", { to: latest.email });
     }
+    await refreshInstanceMailRuntime();
     const provider = resolveEmailProvider();
     const result = await deliverPreparedEmail({
       checkSuppression: assertMailNotSuppressed,

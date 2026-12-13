@@ -5,9 +5,11 @@ import { Input } from "@/components/ui/Input";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
 import { useTranslations } from "next-intl";
 import type { FieldErrors, UseFormRegister, UseFormRegisterReturn } from "react-hook-form";
+import { localizedRuleFieldError } from "./new-rule-condition-fields";
 
 export function ConditionFields(
   props: Readonly<{
+    changePctValue?: number | null;
     conditionType: NewRuleForm["conditionType"];
     errors: FieldErrors<NewRuleForm>;
     register: UseFormRegister<NewRuleForm>;
@@ -21,10 +23,12 @@ export function ConditionFields(
 }
 
 function ConditionalField({
+  changePctValue,
   conditionType,
   errors,
   register,
 }: Readonly<{
+  changePctValue?: number | null;
   conditionType: NewRuleForm["conditionType"];
   errors: FieldErrors<NewRuleForm>;
   register: UseFormRegister<NewRuleForm>;
@@ -34,7 +38,12 @@ function ConditionalField({
   if (conditionType === "change_pct" || conditionType === "ctr_drop") {
     return (
       <NumberField
-        error={errors.changePct?.message}
+        error={localizedRuleFieldError(
+          "changePct",
+          errors.changePct,
+          { changePctValue, conditionType },
+          t,
+        )}
         label={conditionType === "ctr_drop" ? t("ctrDrop") : t("changePct")}
         max={conditionType === "ctr_drop" ? 100 : undefined}
         register={register("changePct")}
@@ -45,7 +54,7 @@ function ConditionalField({
   if (conditionType === "threshold") {
     return (
       <NumberField
-        error={errors.thresholdPosition?.message}
+        error={localizedRuleFieldError("thresholdPosition", errors.thresholdPosition, {}, t)}
         label={t("thresholdPosition")}
         register={register("thresholdPosition")}
       />
@@ -54,7 +63,7 @@ function ConditionalField({
   if (conditionType === "position_drop") {
     return (
       <NumberField
-        error={errors.dropPositions?.message}
+        error={localizedRuleFieldError("dropPositions", errors.dropPositions, {}, t)}
         label={t("dropPositions")}
         register={register("dropPositions")}
       />
@@ -63,7 +72,7 @@ function ConditionalField({
   if (conditionType === "competitor_overtake") {
     return (
       <TextField
-        error={errors.competitorDomain?.message}
+        error={localizedRuleFieldError("competitorDomain", errors.competitorDomain, {}, t)}
         label={t("competitorDomain")}
         register={register("competitorDomain")}
       />
@@ -72,7 +81,7 @@ function ConditionalField({
   if (conditionType === "serp_feature") {
     return (
       <TextField
-        error={errors.serpFeature?.message}
+        error={localizedRuleFieldError("serpFeature", errors.serpFeature, {}, t)}
         label={t("serpFeature")}
         register={register("serpFeature")}
       />
@@ -81,7 +90,13 @@ function ConditionalField({
   if (conditionType === "url_mismatch" || conditionType === "downtrend") {
     return null;
   }
-  return <NumberField error={errors.topN?.message} label={t("topN")} register={register("topN")} />;
+  return (
+    <NumberField
+      error={localizedRuleFieldError("topN", errors.topN, {}, t)}
+      label={t("topN")}
+      register={register("topN")}
+    />
+  );
 }
 
 function NumberField({

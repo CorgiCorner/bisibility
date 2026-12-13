@@ -282,6 +282,20 @@
           "threshold": "Zadejte celé procento od 1 do {max, number}.",
           "minimum": "Zadejte celé číslo od 0 do {max, number}."
         }
+      },
+      "errors": {
+        "changePct": "Zadejte procentuální změnu.",
+        "competitorDomain": "Zadejte doménu konkurenta.",
+        "ctrDrop": "Zadejte procentuální pokles CTR.",
+        "ctrDropMax": "Pokles CTR nesmí překročit 100 %.",
+        "dropPositions": "Zadejte pokles pozic.",
+        "name": "Pojmenujte pravidlo.",
+        "percentRange": "Zadejte procento od {min, number} do {max, number}.",
+        "rankRange": "Zadejte celé číslo pozice od {min, number} do {max, number}.",
+        "serpFeature": "Zadejte prvek SERP.",
+        "target": "Vyberte alespoň jeden cíl.",
+        "thresholdPosition": "Vyberte prahovou pozici.",
+        "topN": "Vyberte hranici Top N."
       }
     },
     "webhook": {

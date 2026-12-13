@@ -79,11 +79,6 @@ function abortError() {
   return Object.assign(new Error("The operation was aborted."), { name: "AbortError" });
 }
 
-const stopOnMatchParams = {
-  find_targets_in: ["organic"],
-  stop_crawl_on_match: [{ match_type: "with_subdomains", match_value: "example.com" }],
-};
-
 describe("dataForSeoProvider", () => {
   it.each([
     ["server error", () => Promise.resolve(new Response("{}", { status: 503 }))],
@@ -94,15 +89,17 @@ describe("dataForSeoProvider", () => {
       const fetchMock = vi
         .fn()
         .mockResolvedValueOnce(jsonResponse(gotoSource))
-        .mockImplementationOnce(failure);
+        .mockImplementation(failure);
       vi.stubGlobal("fetch", fetchMock);
       const error = await dataForSeoProvider
         .fetchRank(rankInput({ domain: "site18.example.com", depth: 20 }))
         .catch((caught: unknown) => caught);
       expect(error).toBeInstanceOf(UnresolvedRedirectError);
       expect(error).toMatchObject({ message: "Provider redirects could not be resolved." });
-      expect(fetchMock).toHaveBeenCalledTimes(2);
-      expect(String(fetchMock.mock.calls[1][0])).toContain("/appendix/goto_url_converter");
+      expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+      for (const [url] of fetchMock.mock.calls.slice(1)) {
+        expect(String(url)).toContain("/appendix/goto_url_converter");
+      }
     },
   );
 
@@ -114,21 +111,23 @@ describe("dataForSeoProvider", () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(jsonResponse(source))
-      .mockResolvedValueOnce(jsonResponse(gotoConverter.response));
+      .mockResolvedValue(jsonResponse(gotoConverter.response));
     vi.stubGlobal("fetch", fetchMock);
     const result = await dataForSeoProvider.fetchRank(
       rankInput({ domain: "site1.example.com", depth: 20 }),
     );
     expect(result).toMatchObject({ position: 2, rankingUrl: "https://site1.example.com/page-1" });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[1][0])).toContain("/appendix/goto_url_converter");
+    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+    for (const [url] of fetchMock.mock.calls.slice(1)) {
+      expect(String(url)).toContain("/appendix/goto_url_converter");
+    }
   });
 
   it("resolves a live result within the separate conversion phase", async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(jsonResponse(gotoSource))
-      .mockResolvedValueOnce(jsonResponse(gotoConverter.response));
+      .mockResolvedValue(jsonResponse(gotoConverter.response));
     vi.stubGlobal("fetch", fetchMock);
     const result = await dataForSeoProvider.fetchRank(
       rankInput({ domain: "site18.example.com", depth: 20 }),
@@ -145,9 +144,11 @@ describe("dataForSeoProvider", () => {
         ]),
       },
     });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[1][0])).toContain("/appendix/goto_url_converter");
-    expect(fetchMock.mock.calls[1][1].signal).toBeInstanceOf(AbortSignal);
+    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+    for (const [url, init] of fetchMock.mock.calls.slice(1)) {
+      expect(String(url)).toContain("/appendix/goto_url_converter");
+      expect(init.signal).toBeInstanceOf(AbortSignal);
+    }
   });
 
   it.each(["match", "miss", "empty"] as const)(
@@ -363,7 +364,6 @@ describe("dataForSeoProvider", () => {
         resolve_poisoned_results: true,
         language_code: "de",
         location_name: "Germany",
-        ...stopOnMatchParams,
       },
     ]);
   });
@@ -409,7 +409,6 @@ describe("dataForSeoProvider", () => {
         resolve_poisoned_results: true,
         language_code: "en",
         location_code: 1026339,
-        ...stopOnMatchParams,
       },
     ]);
   });
@@ -496,7 +495,6 @@ describe("dataForSeoProvider", () => {
         resolve_poisoned_results: true,
         language_code: "en",
         location_name: "United Kingdom",
-        ...stopOnMatchParams,
       },
     ]);
   });
@@ -513,7 +511,7 @@ describe("dataForSeoProvider", () => {
   });
 
   it.each([true, false])(
-    "asks the provider to restore poisoned organic results with stop on match %s",
+    "asks the provider to restore poisoned organic results without stop_crawl_on_match when stopOnMatch is %s",
     async (stopOnMatch) => {
       const fetchMock = vi.fn().mockResolvedValue(jsonResponse(serpEnvelope([])));
       vi.stubGlobal("fetch", fetchMock);
@@ -522,8 +520,8 @@ describe("dataForSeoProvider", () => {
 
       const [payload] = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
       expect(payload.resolve_poisoned_results).toBe(true);
-      expect(Object.hasOwn(payload, "stop_crawl_on_match")).toBe(stopOnMatch);
-      expect(Object.hasOwn(payload, "find_targets_in")).toBe(stopOnMatch);
+      expect(Object.hasOwn(payload, "stop_crawl_on_match")).toBe(false);
+      expect(Object.hasOwn(payload, "find_targets_in")).toBe(false);
       // The provider rejects the field together with a Web-mode parameter.
       expect(payload.search_param).toBe("&nfpr=1");
       expect(payload).not.toHaveProperty("url");
@@ -1434,9 +1432,10 @@ describe("DataForSEO observation capture", () => {
 
     const result = await dataForSeoProvider.fetchRank(rankInput({ stopOnMatch: true }));
 
-    expect(result.observation?.completeness).toBe("truncated_by_stop_on_match");
+    expect(result.observation?.completeness).toBe("complete");
     if (result.observation?.surface !== "web_serp") throw new Error("Expected web observation");
-    expect(result.observation.requestPolicy.findTargetsIn).toBe("with_subdomains");
+    expect(result.observation.requestPolicy.findTargetsIn).toBeNull();
+    expect(result.observation.requestPolicy.stopOnMatch).toBe(false);
   });
 });
 
@@ -1511,6 +1510,22 @@ describe("dataForSeoProvider error classification", () => {
     );
     await expect(dataForSeoProvider.fetchRank(rankInput())).rejects.toMatchObject({
       code: "provider_transient",
+    });
+  });
+
+  it("maps 40501 parameter validation errors to provider_validation and preserves statusCode", async () => {
+    const failure = {
+      status_code: 40501,
+      status_message: "Invalid Field: 'stop_crawl_on_match' is not supported for 'google'.",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonResponse({ status_code: 20000, tasks: [failure] })),
+    );
+    await expect(dataForSeoProvider.fetchRank(rankInput())).rejects.toMatchObject({
+      code: "provider_validation",
+      statusCode: 40501,
+      statusMessage: failure.status_message,
     });
   });
 
@@ -1635,6 +1650,22 @@ describe("dataForSeoProvider error classification", () => {
       code: "provider_transient",
     });
   });
+
+  it("maps 40501 parameter validation errors to provider_validation and preserves statusCode", async () => {
+    const failure = {
+      status_code: 40501,
+      status_message: "Invalid Field: 'stop_crawl_on_match' is not supported for 'google'.",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonResponse({ status_code: 20000, tasks: [failure] })),
+    );
+    await expect(dataForSeoProvider.fetchRank(rankInput())).rejects.toMatchObject({
+      code: "provider_validation",
+      statusCode: 40501,
+      statusMessage: failure.status_message,
+    });
+  });
 });
 
 describe("DataForSEO observation completeness and policy", () => {
@@ -1662,12 +1693,12 @@ describe("DataForSEO observation completeness and policy", () => {
 
     const result = await dataForSeoProvider.fetchRank(rankInput({ stopOnMatch: true }));
 
-    expect(result.observation?.completeness).toBe("truncated_by_stop_on_match");
+    expect(result.observation?.completeness).toBe("complete");
     if (result.observation?.surface !== "web_serp") throw new Error("Expected web observation");
-    expect(result.observation.requestPolicy.findTargetsIn).toBe("with_subdomains");
+    expect(result.observation.requestPolicy.findTargetsIn).toBeNull();
   });
 
-  it("keeps an armed but unfired stop-on-match policy unknown", async () => {
+  it("records complete observation even when stopOnMatch input was true for non-matching SERP", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -1686,9 +1717,9 @@ describe("DataForSEO observation completeness and policy", () => {
 
     const result = await dataForSeoProvider.fetchRank(rankInput({ stopOnMatch: true }));
 
-    expect(result.observation?.completeness).toBe("unknown");
+    expect(result.observation?.completeness).toBe("complete");
     if (result.observation?.surface !== "web_serp") throw new Error("Expected web observation");
-    expect(result.observation.requestPolicy.findTargetsIn).toBe("with_subdomains");
+    expect(result.observation.requestPolicy.findTargetsIn).toBeNull();
   });
 
   it("records a complete observation without a stop-on-match policy", async () => {
@@ -1745,7 +1776,7 @@ it("retains an incomplete SERP after a free conversion without inventing missing
     .mockResolvedValueOnce(
       jsonResponse(serpEnvelope([...items, { type: "ai_overview", items: [] }])),
     )
-    .mockResolvedValueOnce(
+    .mockResolvedValue(
       jsonResponse({
         status_code: 20000,
         tasks: [
@@ -1763,6 +1794,8 @@ it("retains an incomplete SERP after a free conversion without inventing missing
   expect(result.raw?.normalization).toBeUndefined();
   expect(result.raw?.serp_features).toContain("ai overview");
   expect(result.raw?.organic_results?.[0].url).toBe("https://other.example/");
-  expect(fetch).toHaveBeenCalledTimes(2);
-  expect(String(fetch.mock.calls[1][0])).toContain("/appendix/goto_url_converter");
+  expect(fetch).toHaveBeenCalledTimes(5);
+  for (const [url] of fetch.mock.calls.slice(1)) {
+    expect(String(url)).toContain("/appendix/goto_url_converter");
+  }
 });

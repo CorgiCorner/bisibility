@@ -11,6 +11,7 @@ import {
 } from "@/components/shell/DashboardActivationExtension";
 import { PageContent } from "@/components/shell/PageContent";
 import { DashboardLoadingContent } from "@/components/tracking-loading/DashboardLoading";
+import { HashScrollAnchor } from "@/components/ui/HashScrollAnchor";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import type { AppLocale } from "@/i18n/config";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -202,6 +203,7 @@ async function OverviewData({
         <div className="mt-4 grid grid-cols-1 gap-4 scroll-mt-24" id="domain-rating">
           <Suspense fallback={null}>
             <DomainRatingSection projectRef={projectRef} />
+            <HashScrollAnchor targetId="domain-rating" />
           </Suspense>
         </div>
       ) : null}

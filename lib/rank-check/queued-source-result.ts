@@ -255,6 +255,7 @@ export async function collectQueuedSource(
       AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
     ),
     progress?.mappings,
+    { batchSize: 15, concurrency: 2 },
   );
   // Cancellation is not a converter failure: keep new mappings without spending an attempt.
   const interrupted = signal.aborted;
