@@ -132,3 +132,11 @@ it.each(["counts", "rows"] as const)("does not repeat metric joins in %s coverag
   expect(sql.match(/LEFT JOIN "page_vitals"/g)).toHaveLength(1);
   expect(sql.match(/LEFT JOIN presence ON/g)).toHaveLength(1);
 });
+
+it.each(["aiClicks", "aiImpressions", "aiCtr"] as const)("sorts %s with nulls last", (by) => {
+  const { rows } = query({ gscProperty: "sc-domain:example.com", sort: { by, dir: "asc" } });
+  expect(rows.sql).toContain(`filtered."${by}" ASC NULLS LAST`);
+  expect(rows.sql).toMatch(
+    /gsc_ai AS \([\s\S]*GROUP BY path[\s\S]*LEFT JOIN gsc_ai ON gsc_ai.path = page.path/u,
+  );
+});

@@ -1,4 +1,4 @@
-import { alertCreateInput } from "@/lib/api/alert-input";
+import { alertCreateInput, alertUpdateInput } from "@/lib/api/alert-input";
 import { describe, expect, it } from "vitest";
 import { newRuleSchema, ruleTemplates } from "./new-rule-data";
 import { alertRuleUpdateFormSchema } from "./schema";
@@ -116,5 +116,60 @@ describe("alert market scope schema", () => {
         marketIds: ["kw_a00000000000000000000000"],
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("app-only AI Search rule schema", () => {
+  const input = {
+    name: "AI Search drop",
+    projectId: "prj_a00000000000000000000000",
+    conditionType: "ai_search_metric_change",
+    targetType: "search_property",
+    targetKey: "sc-domain:example.com",
+  };
+
+  it("accepts the app rule and leaves both REST input schemas unchanged", () => {
+    expect(alertRuleFormServerSchema.safeParse(input).success).toBe(true);
+    expect(alertCreateInput.safeParse(input).success).toBe(false);
+    expect(alertUpdateInput.safeParse(input).success).toBe(false);
+  });
+
+  it("accepts a 1000% CTR rise and a zero volume floor", () => {
+    expect(
+      alertRuleFormServerSchema.safeParse({
+        ...input,
+        metric: "ctr",
+        direction: "rise",
+        changePct: 1000,
+        minVolume: "0",
+        windowDays: 28,
+      }),
+    ).toMatchObject({ success: true, data: { minVolume: 0 } });
+  });
+
+  it.each([
+    { targetType: "all" },
+    { targetKey: undefined },
+    { conditionType: "downtrend" },
+    { changePct: 100.1 },
+    { changePct: 101 },
+    { changePct: 10.5 },
+    { changePct: null },
+    { direction: null },
+    { metric: null },
+    { windowDays: null },
+    { minVolume: null },
+    { direction: "rise", changePct: 1001 },
+    { changePct: 0.5 },
+    { metric: "position" },
+    { direction: "sideways" },
+    { windowDays: 14 },
+    { minVolume: -1 },
+    { minVolume: 1_000_001 },
+    { minVolume: 1.5 },
+    { marketIds: ["pmkt_a00000000000000000000000"] },
+    { targetIds: ["kw_a00000000000000000000000"] },
+  ])("rejects mismatched AI Search input %j", (overrides) => {
+    expect(alertRuleFormServerSchema.safeParse({ ...input, ...overrides }).success).toBe(false);
   });
 });

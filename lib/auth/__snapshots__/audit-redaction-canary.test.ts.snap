@@ -256,7 +256,7 @@ exports[`audit redaction canaries > enumerates every application audit payload p
     "action": ""alert_rule.set_enabled"",
     "after": "{ enabled: rule.enabled }",
     "before": "{ enabled: before.enabled }",
-    "input": "{ action: "alert_rule.set_enabled", actorId: actor.id, after: { enabled: rule.enabled }, before: { enabled: before.enabled }, projectId: project.id, targetId: requiredPublicAuditId(rule.publicId, "alr", "Alert rule"), targetType: "alert_rule", }",
+    "input": "{ action: "alert_rule.set_enabled", actorId: actor.id, after: { enabled: rule.enabled }, before: { enabled: before.enabled }, projectId: scope.projectId, targetId: requiredPublicAuditId(rule.publicId, "alr", "Alert rule"), targetType: "alert_rule", }",
     "occurrence": 1,
     "path": "lib/actions/alerts.ts",
     "statusReason": null,

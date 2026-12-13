@@ -179,9 +179,23 @@ const costTile = available({
   totalMinor: count.nullable(),
 });
 
+const googleAiSearch = z
+  .object({
+    clicks: count,
+    ctr: z.number().nonnegative().nullable(),
+    impressions: count,
+    shareOfWebClicks: z.number().min(0).max(1).nullable(),
+    topPages: z
+      .array(z.object({ page: z.string().min(1).max(400), clicks: count }).strict())
+      .max(3),
+    window: z.object({ start: dateKey, end: dateKey }).strict(),
+  })
+  .strict();
+
 export const challengeReportBodySchema = z
   .object({
     generatedAt: z.iso.datetime(),
+    googleAiSearch: googleAiSearch.optional(),
     lessons: challengeLessonsSchema,
     journey: z
       .object({ workDays: count, calendarDays: count, checkIns: count.optional() })
@@ -227,6 +241,18 @@ export const challengeReportBodySchema = z
   .superRefine((value, ctx) => {
     if (new TextEncoder().encode(JSON.stringify(value)).byteLength > MAX_BODY_BYTES) {
       ctx.addIssue({ code: "custom", message: "Challenge report body is too large." });
+    }
+    if (
+      value.googleAiSearch &&
+      (value.googleAiSearch.window.start < value.period.from ||
+        value.googleAiSearch.window.end > value.period.to ||
+        value.googleAiSearch.window.end < value.googleAiSearch.window.start)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["googleAiSearch", "window"],
+        message: "AI Search dates must fall within the report period.",
+      });
     }
     if (!CHALLENGE_TILE_IDS.every((id) => id in value.tiles)) {
       ctx.addIssue({ code: "custom", message: "Challenge report is missing a tile." });

@@ -152,6 +152,7 @@ describe("alert feed window", () => {
           locationRef: { displayName: "United States" },
         },
         keywordId: "keyword_1",
+        subjectKind: "keyword",
         payload: null,
         publicId: "al_abcdefghijklmnopqrstuvwx",
         rule: {
@@ -193,6 +194,84 @@ describe("alert feed window", () => {
     );
   });
 
+  it("loads the property event for app history and omits it from the legacy list", async () => {
+    const evidence = {
+      condition: "ai_search_metric_change",
+      direction: "drop",
+      metric: "clicks",
+      thresholdPct: 25,
+      windowDays: 7,
+      current: { start: "2026-07-06", end: "2026-07-12" },
+      previous: { start: "2026-06-29", end: "2026-07-05" },
+      matchingItemCount: 123,
+      storedItemCount: 123,
+      capHit: false,
+      version: 3,
+    };
+    const pages = Array.from({ length: 8 }, (_, index) => ({
+      later: 150,
+      earlier: 200,
+      page: `https://example.com/${index}`,
+    }));
+    const subject = {
+      key: "sc-domain:example.com",
+      kind: "search_property",
+      occurrence: "2026-07-12",
+      scope: "web",
+    };
+    const propertyAlert = {
+      beforePosition: null,
+      afterPosition: null,
+      deliveryAttempts: [],
+      deliveryState: "digested",
+      firedAt: new Date("2026-07-15T11:54:00.000Z"),
+      id: "alert_1",
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: subject.occurrence,
+      payload: evidence,
+      publicId: "al_abcdefghijklmnopqrstuvwx",
+      rankCheckId: null,
+      rule: {
+        changePct: 25,
+        conditionType: "ai_search_metric_change",
+        name: "AI Search",
+        severity: "warning",
+      },
+      status: "firing",
+      subjectKey: subject.key,
+      subjectKind: subject.kind,
+      subjectScope: subject.scope,
+    };
+    mocks.prisma.triggeredAlert.findMany.mockResolvedValue([
+      propertyAlert,
+      // A kind written by a newer release is skipped, never shown as a keyword event.
+      { ...propertyAlert, id: "alert_2", subjectKind: "social_profile" },
+    ]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce(
+      pages.map((page) => ({ ...page, alertId: propertyAlert.id })),
+    );
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      await expect(listTriggeredAlertFeedViews("project_1")).resolves.toEqual([
+        expect.objectContaining({
+          device: null,
+          keyword: null,
+          subjectEvent: {
+            conditionType: "ai_search_metric_change",
+            evidence: { ...evidence, pages },
+            subject,
+          },
+        }),
+      ]);
+      expect(logged).toHaveBeenCalledOnce();
+      expect(mocks.prisma.$queryRaw).toHaveBeenCalledOnce();
+    } finally {
+      logged.mockRestore();
+    }
+    await expect(listTriggeredAlertViews("project_1")).resolves.toEqual([]);
+  });
+
   it("keeps a triggered event's stored severity after its rule is later edited", async () => {
     mocks.prisma.triggeredAlert.findMany.mockResolvedValue([
       {
@@ -208,6 +287,7 @@ describe("alert feed window", () => {
           locationRef: { displayName: "United States", languageLabel: null },
         },
         keywordId: "keyword_1",
+        subjectKind: "keyword",
         payload: { severity: "urgent" },
         publicId: "al_abcdefghijklmnopqrstuvwx",
         rule: {
@@ -246,6 +326,7 @@ describe("alert feed window", () => {
         locationRef: { displayName: "United States" },
       },
       keywordId: "keyword_1",
+      subjectKind: "keyword",
       payload: null,
       publicId: "al_abcdefghijklmnopqrstuvwx",
       rule: {
@@ -324,6 +405,7 @@ describe("alert feed window", () => {
           locationRef: { displayName: "United States" },
         },
         keywordId: "keyword_1",
+        subjectKind: "keyword",
         payload: null,
         publicId: "al_abcdefghijklmnopqrstuvwx",
         rule: {
@@ -358,6 +440,7 @@ describe("alert feed window", () => {
           locationRef: { displayName: "Warsaw, Poland" },
         },
         keywordId: "keyword_1",
+        subjectKind: "keyword",
         payload: null,
         publicId: "al_abcdefghijklmnopqrstuvwx",
         rule: {

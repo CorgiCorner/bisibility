@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konverziós forrás"
     },
+    "aiSearch": {
+      "title": "A Google AI-keresése",
+      "clicks": "AI kattintások",
+      "impressions": "AI megjelenések",
+      "ctr": "AI-CTR",
+      "share": "Az AI aránya a webes keresésben",
+      "points": "{value} pp",
+      "noData": "Nincs adat",
+      "new": "Új",
+      "noProperty": "Csatlakoztassa a Google Search Console-t",
+      "empty": "Ebben az időszakban nincs AI kattintás vagy megjelenítés.",
+      "topPages": "Top oldalak",
+      "previous": "az előző, azonos hosszúságú időszakhoz képest",
+      "topRiser": "Legnagyobb növekedésű oldal",
+      "compareTitle": "Változások az AI Searchben",
+      "compareUnavailable": "Az AI Search oldaladatai hiányosak ezekre az időszakokra.",
+      "subset": "Az AI Search a webes keresés részhalmaza. Az értékeit ne add hozzá a webes keresés összesített adataihoz.",
+      "importing": "Az AI Search adatainak importálása még folyamatban van.",
+      "openReport": "Jelentés megnyitása"
+    },
     "dashboardLayout": {
       "title": "Dashboard testreszabása",
       "presentationOnly": "Csak személyes megjelenítés. Az ütemezések és a fizetett ellenőrzések nem változnak.",
@@ -655,6 +675,10 @@
       "widgetError": "Ezt a szakaszt nem sikerült beolvasni. A többi szakasz továbbra is elérhető.",
       "span": "A(z) {title} szélessége",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI-keresés (GSC)",
+          "description": "Az AI Overviews és az AI Mode eredményeiből származó kattintások, megjelenések és CTR a Search Console adatai alapján. A Google ezeknél a találatoknál nem közöl keresőkifejezéseket vagy átlagos pozíciót."
+        },
         "organic_kpis": {
           "label": "Organikus mutatók",
           "description": "A tárolt organikus mutatók olvasása verziójukkal, lefedettségükkel és összevethető kohorszukkal."

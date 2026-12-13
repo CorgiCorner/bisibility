@@ -192,6 +192,39 @@
       "lagP50": "Lag p50",
       "lagP95": "Lag p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Terpicu",
+        "no_match": "Tidak ada kecocokan",
+        "skipped_invalid_params": "Parameter tidak valid",
+        "skipped_incomplete_data": "Data tidak lengkap",
+        "skipped_cooldown_only": "Semua kecocokan dalam masa tunggu",
+        "duplicate_prevented": "Duplikat dicegah",
+        "failed": "Gagal"
+      },
+      "title": "Evaluasi peringatan",
+      "description": "Tinjau hasil AI Search, kebaruan properti, dan ukuran data peringatan tersimpan.",
+      "unavailable": "Diagnostik evaluasi peringatan tidak tersedia.",
+      "capHits": "Batas item tercapai",
+      "evidence": "Ukuran data peringatan (7 hari)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Kata kunci maks.",
+      "keywordP95": "Kata kunci p95",
+      "largest": "Peristiwa AI Search terbesar: {rule} · {size}",
+      "issues": "Kegagalan, aturan tidak valid, dan batas tercapai terbaru (7 hari)",
+      "noIssues": "Tidak ada kegagalan, aturan tidak valid, atau batas tercapai.",
+      "rule": "Aturan",
+      "result": "Hasil",
+      "freshness": "Kebaruan properti Search Console",
+      "noProperties": "Tidak ada properti aktif dengan aturan AI Search yang diaktifkan.",
+      "property": "Properti",
+      "lastSuccess": "Keberhasilan terakhir",
+      "never": "Belum ada evaluasi yang berhasil",
+      "stale": "Lebih dari 3 hari yang lalu",
+      "capDetail": "{stored, number} dari {matching, number} item disimpan",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Waktu dalam {timeZone}",
       "rankChecks": {

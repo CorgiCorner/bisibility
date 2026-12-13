@@ -547,6 +547,24 @@
       "tooMany": "Voit lisätä enintään 50 nimeä.",
       "couldNotSave": "Näitä nimiä ei voitu tallentaa.",
       "couldNotPreview": "Näitä nimiä ei voitu esikatsella."
+    },
+    "searchConsole": {
+      "title": "Googlen tekoälyhaku (Search Console)",
+      "clicks": "AI-klikkaukset",
+      "impressions": "AI-näyttökerrat",
+      "share": "Tekoälyn osuus verkkohausta",
+      "shareDescription": "Tekoälyhaun klikkausten osuus verkkohaun kaikista klikkauksista päivinä, joilta molemmat luvut on tallennettu.",
+      "connect": "Yhdistä Google Search Console",
+      "connectHint": "AI Search käyttää Search Console -mittauskokonaisuutta, joka on yhdistetty Suorituskykyyn.",
+      "open": "Avaa tekoälyhaku",
+      "waiting": "Tältä ajanjaksolta ei vielä ole tekoälyhaun tietoja.",
+      "unavailable": "-",
+      "overviewCaption": "Google raportoi AI Overviews- ja AI Mode -liikenteen. Malli- ja kehotesuodattimet koskevat vain synteettisten kehotteiden seurantaa.",
+      "sourcesCaption": "Search Console -luvut koskevat omia URL-osoitteita valitulla ajanjaksolla. Malli- ja kehotesuodattimet vaikuttavat vain viittauksiin.",
+      "sourceColumns": {
+        "clicks": "GSC AI-klikkaukset",
+        "impressions": "GSC AI-näyttökerrat"
+      }
     }
   }
 }

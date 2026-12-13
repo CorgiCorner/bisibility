@@ -5,6 +5,7 @@ import { auditTargetPolicy } from "@/lib/audit/target-policy";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId, type PublicIdPrefix, parsePublicId } from "@/lib/db/public-id-resources";
 import { Prisma as PrismaRuntime } from "@/lib/generated/prisma/client";
+import { redactGscCreatorProfiles } from "@/lib/providers/analytics/gsc-property";
 import { auditPayloadPolicy } from "./audit-field-declarations";
 import { sanitizeDeclaredAuditPayload } from "./audit-payload-policy";
 import {
@@ -88,7 +89,7 @@ function sanitizeStatusReason(reason: string | undefined) {
   if (sensitiveStatusPattern.test(cleaned)) {
     return redacted;
   }
-  return cleaned.slice(0, MAX_STATUS_REASON_LENGTH);
+  return redactGscCreatorProfiles(cleaned).slice(0, MAX_STATUS_REASON_LENGTH);
 }
 
 async function resolveRequestContext(requestContext: AuditRequestContext | undefined) {

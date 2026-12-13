@@ -27,6 +27,7 @@ export const PRODUCT_MODULES = [
 export const MARKETING_CTA_PAGES = [
   "ai-tracking",
   "ai-research",
+  "ai-search",
   "project-context",
   "agent-reports",
   "site-audit",

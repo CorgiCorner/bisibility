@@ -169,6 +169,12 @@
         "billing": "Hãy kiểm tra thanh toán hoặc hạn mức khả dụng của tài khoản nhà cung cấp trong mục \"Nhà cung cấp\".",
         "credentials": "Hãy nhờ chủ sở hữu dự án cập nhật thông tin xác thực của nhà cung cấp trong Nhà cung cấp.",
         "restricted": "Hãy kiểm tra quyền của tài khoản nhà cung cấp trong Nhà cung cấp."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Lượt nhấp giảm} rise {AI Search · Lượt nhấp tăng} other {Thay đổi chỉ số AI Search}}} impressions {{direction, select, drop {AI Search · Lượt hiển thị giảm} rise {AI Search · Lượt hiển thị tăng} other {Thay đổi chỉ số AI Search}}} ctr {{direction, select, drop {AI Search · CTR giảm} rise {AI Search · CTR tăng} other {Thay đổi chỉ số AI Search}}} other {Thay đổi chỉ số AI Search}}",
+        "period": "{previous} so với {current}",
+        "counts": "{metric, select, clicks {Lượt nhấp: {before} → {after}} impressions {Lượt hiển thị: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Thêm {count, number} trang"
       }
     },
     "operations": {

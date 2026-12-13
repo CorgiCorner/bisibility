@@ -66,6 +66,11 @@ describe("capabilities catalog", () => {
       ).toBe(true);
     }
 
+    expect(entryByName("getAiSearchPerformance")).toMatchObject({
+      mcp_tool: "get_ai_search_performance",
+      operationId: "getAiSearchPerformance",
+      input_schema: { required: ["project_id"], additionalProperties: false },
+    });
     expect(entryByName("listKeywords")?.mcp_tool).toBe("list_keywords");
     expect(entryByName("estimateSerpCost")?.mcp_tool).toBe("get_cost_estimate");
   });

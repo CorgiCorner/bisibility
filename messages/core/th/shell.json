@@ -169,6 +169,12 @@
         "billing": "ตรวจสอบการชำระเงินหรือโควตาคงเหลือของบัญชีผู้ให้บริการในหน้าผู้ให้บริการ",
         "credentials": "ขอให้เจ้าของโปรเจกต์อัปเดตข้อมูลรับรองของผู้ให้บริการในหน้าผู้ให้บริการ",
         "restricted": "ตรวจสอบสิทธิ์ของบัญชีผู้ให้บริการในหน้าผู้ให้บริการ"
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · คลิกลดลง} rise {AI Search · คลิกเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} impressions {{direction, select, drop {AI Search · การแสดงผลลดลง} rise {AI Search · การแสดงผลเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} ctr {{direction, select, drop {AI Search · CTRลดลง} rise {AI Search · CTRเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} other {การเปลี่ยนแปลงเมตริก AI Search}}",
+        "period": "{previous} เทียบกับ {current}",
+        "counts": "{metric, select, clicks {คลิก: {before} → {after}} impressions {การแสดงผล: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "อีก {count, number} หน้า"
       }
     },
     "operations": {

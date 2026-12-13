@@ -547,6 +547,24 @@
       "tooMany": "Tu peux ajouter jusqu’à 50 noms.",
       "couldNotSave": "Impossible d’enregistrer ces noms.",
       "couldNotPreview": "Impossible de prévisualiser ces noms."
+    },
+    "searchConsole": {
+      "title": "Recherche IA de Google (Search Console)",
+      "clicks": "Clics IA",
+      "impressions": "Impressions IA",
+      "share": "Part de l’IA dans la recherche Web",
+      "shareDescription": "Part des clics IA dans l’ensemble des clics de recherche Web, pour les jours où les deux données sont enregistrées.",
+      "connect": "Connecter Google Search Console",
+      "connectHint": "La recherche IA utilise la propriété Search Console connectée dans Performances.",
+      "open": "Ouvrir la recherche IA",
+      "waiting": "Aucune donnée de recherche IA pour cette période pour le moment.",
+      "unavailable": "-",
+      "overviewCaption": "Google mesure le trafic d’AI Overviews et d’AI Mode. Les filtres de moteur et de prompt s’appliquent uniquement au suivi de prompts synthétiques.",
+      "sourcesCaption": "Les métriques Search Console concernent vos URL sur la période choisie. Les filtres de moteur et de prompt modifient uniquement les citations.",
+      "sourceColumns": {
+        "clicks": "GSC Clics IA",
+        "impressions": "GSC Impressions IA"
+      }
     }
   }
 }

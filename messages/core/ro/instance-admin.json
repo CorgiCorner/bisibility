@@ -192,6 +192,39 @@
       "lagP50": "Lag p50",
       "lagP95": "Lag p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Declanșată",
+        "no_match": "Nicio potrivire",
+        "skipped_invalid_params": "Parametri nevalizi",
+        "skipped_incomplete_data": "Date incomplete",
+        "skipped_cooldown_only": "Toate potrivirile sunt în așteptare",
+        "duplicate_prevented": "Duplicat prevenit",
+        "failed": "Eșec"
+      },
+      "title": "Evaluarea alertelor",
+      "description": "Verifică rezultatele AI Search, actualitatea proprietăților și dimensiunea datelor de alertă stocate.",
+      "unavailable": "Diagnosticul evaluării alertelor nu este disponibil.",
+      "capHits": "Limita de elemente atinsă",
+      "evidence": "Dimensiunea datelor (7 zile)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Cuvinte cheie max.",
+      "keywordP95": "Cuvinte cheie p95",
+      "largest": "Cel mai mare eveniment AI Search: {rule} · {size}",
+      "issues": "Erori recente, reguli nevalide și limite atinse (7 zile)",
+      "noIssues": "Nicio eroare, regulă nevalidă sau limită atinsă.",
+      "rule": "Regulă",
+      "result": "Rezultat",
+      "freshness": "Actualitatea proprietăților Search Console",
+      "noProperties": "Nicio proprietate activă cu reguli AI Search activate.",
+      "property": "Proprietate",
+      "lastSuccess": "Ultimul succes",
+      "never": "Încă nicio evaluare reușită",
+      "stale": "Mai veche de 3 zile",
+      "capDetail": "{stored, number} din {matching, number} elemente stocate",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Ore în {timeZone}",
       "rankChecks": {

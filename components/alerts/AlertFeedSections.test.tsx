@@ -1,7 +1,10 @@
 import { renderWithAlertMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import { aiSearchAlertPreviewFixture } from "@/lib/alerts/ai-search-alert.test-fixture";
+import { AI_SEARCH_RULE_DEFAULTS } from "@/lib/alerts/ai-search-rule-params";
 import type { TriggeredAlertFeedView } from "@/lib/alerts/alert-data";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { AiSearchAlertPages } from "./AiSearchAlertPages";
 import { UnreadSummary } from "./AlertFeedSections";
 
 const alerts: TriggeredAlertFeedView[] = [
@@ -89,4 +92,30 @@ describe("UnreadSummary", () => {
       expect(dot).not.toHaveClass("rounded-control");
     }
   });
+});
+
+it("renders an eight-page history preview and counts matches beyond stored evidence", () => {
+  const subject = {
+    key: "sc-domain:example.com",
+    kind: "search_property",
+    occurrence: "2026-10-28",
+    scope: "web",
+  } as const;
+  const evidence = aiSearchAlertPreviewFixture(
+    {
+      current: { start: "2026-10-22", end: subject.occurrence },
+      previous: { start: "2026-10-15", end: "2026-10-21" },
+    },
+    Array.from({ length: 100 }, (_, index) => ({
+      earlier: 200,
+      later: 150,
+      page: `https://example.com/${index}`,
+    })),
+    AI_SEARCH_RULE_DEFAULTS,
+    123,
+  );
+  render(<AiSearchAlertPages evidence={evidence} subject={subject} />);
+  expect(within(screen.getByRole("list")).getAllByRole("listitem")).toHaveLength(8);
+  expect(screen.getByText("+115 more pages")).toBeVisible();
+  expect(screen.queryByText("https://example.com/8")).not.toBeInTheDocument();
 });

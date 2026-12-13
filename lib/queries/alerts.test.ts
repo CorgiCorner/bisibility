@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
   cacheEntries: new Map<unknown, Map<string, unknown>>(),
   prisma: {
     alertRule: { findMany: vi.fn() },
+    slackConnection: { findUnique: vi.fn().mockResolvedValue(null) },
+    searchInsightsPropertyRegistry: { findMany: vi.fn().mockResolvedValue([]) },
     keyword: { findMany: vi.fn() },
     projectDefaults: { findUnique: vi.fn() },
     projectMarket: { findMany: vi.fn() },
@@ -105,7 +107,7 @@ describe("getAlertsView", () => {
     expect(view.targets.webhookPrivateNetworkAllowed).toBe(false);
   });
 
-  it("loads bounded endpoint history and derives the delivery event from the rank-check trigger", async () => {
+  it("loads bounded endpoint history with the fired and digest events for each subject", async () => {
     mocks.prisma.webhookEndpoint.findMany.mockResolvedValue([
       {
         createdAt: new Date(),
@@ -115,14 +117,50 @@ describe("getAlertsView", () => {
             error: "Webhook failed with status 500.",
             id: "attempt_1",
             status: "failed",
-            triggeredAlert: { rankCheck: { trigger: "scheduled" } },
+            triggeredAlert: { rankCheck: { trigger: "scheduled" }, subjectKind: "keyword" },
           },
           {
             attemptedAt: new Date("2026-07-25T12:00:00.000Z"),
             error: null,
             id: "attempt_2",
             status: "sent",
-            triggeredAlert: { rankCheck: { trigger: "manual" } },
+            triggeredAlert: { rankCheck: { trigger: "manual" }, subjectKind: "keyword" },
+          },
+          {
+            attemptedAt: new Date("2026-07-25T11:59:00.000Z"),
+            error: null,
+            id: "attempt_3",
+            status: "sent",
+            triggeredAlert: {
+              deliveryState: "digested",
+              digestSubmissionStarted: true,
+              rankCheck: null,
+              subjectKind: "search_property",
+            },
+          },
+          {
+            attemptedAt: new Date("2026-07-25T11:58:00.000Z"),
+            error: "Webhook failed with status 500.",
+            id: "attempt_4",
+            status: "failed",
+            triggeredAlert: {
+              deliveryState: "dead_letter",
+              digestSubmissionStarted: true,
+              rankCheck: null,
+              subjectKind: "search_property",
+            },
+          },
+          {
+            attemptedAt: new Date("2026-07-25T11:57:00.000Z"),
+            error: null,
+            id: "attempt_5",
+            status: "sent",
+            triggeredAlert: {
+              deliveryState: "delivered",
+              digestSubmissionStarted: false,
+              rankCheck: null,
+              subjectKind: "search_property",
+            },
           },
         ],
         description: null,
@@ -147,6 +185,9 @@ describe("getAlertsView", () => {
     expect(view.targets.webhookEndpoints?.[0]?.deliveryAttempts).toEqual([
       expect.objectContaining({ event: "alert.digest", status: "failed" }),
       expect.objectContaining({ event: "alert.fired", status: "sent" }),
+      expect.objectContaining({ event: "alert.subject.digest", status: "sent" }),
+      expect.objectContaining({ event: "alert.subject.digest", status: "failed" }),
+      expect.objectContaining({ event: "alert.subject.fired", status: "sent" }),
     ]);
     expect(view.targets.webhookEndpoints?.[0]?.deliveryAttempts?.[0]).not.toHaveProperty("id");
     expect(JSON.stringify(view.targets.webhookEndpoints)).not.toContain("attempt_1");

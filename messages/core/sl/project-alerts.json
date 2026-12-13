@@ -104,7 +104,29 @@
       "deliveryCounts": "Sprejeto: {accepted, plural, one {#} two {#} few {#} other {#}}/{total, number} (neuspešno: {failed, plural, one {#} two {#} few {#} other {#}}, neznano: {unknown, plural, one {#} two {#} few {#} other {#}})",
       "attemptStatusPartial": "Delno",
       "acceptanceUnknown": "Sprejem neznan",
-      "partialDelivery": "Delni sprejem"
+      "partialDelivery": "Delni sprejem",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · padec metrike Kliki} rise {AI Search · rast metrike Kliki} other {Sprememba metrike AI Search}}} impressions {{direction, select, drop {AI Search · padec metrike Prikazi} rise {AI Search · rast metrike Prikazi} other {Sprememba metrike AI Search}}} ctr {{direction, select, drop {AI Search · padec metrike CTR} rise {AI Search · rast metrike CTR} other {Sprememba metrike AI Search}}} other {Sprememba metrike AI Search}}",
+        "period": "{previous} v primerjavi z obdobjem {current}",
+        "counts": "{metric, select, clicks {Kliki: {before} → {after}} impressions {Prikazi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Spletna stran",
+          "webMultimodal": "Spletna stran (multimodalna)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Opozorila AI Search ({count, number})",
+        "digestBody": "{title} · Predogled s površine {surface}: {page} · {values}",
+        "deliveryAction": "Odprite Opozorila za pregled prizadetih strani.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Več strani v Opozorilih ({count, number})",
+        "more": "Dodatne strani ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Pravilo",
+        "project": "Projekt",
+        "condition": "Pogoj"
+      }
     },
     "delivery": {
       "deadLetter": "Neuspešno / nedostavljeno",
@@ -151,7 +173,9 @@
       "statusActive": "Aktivno",
       "statusPaused": "Začasno ustavljeno",
       "statusLearning": "Učenje",
-      "statusSetup": "Potrebuje nastavitev"
+      "statusSetup": "Potrebuje nastavitev",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · padec metrike Kliki · {percent, number}%} rise {AI Search · rast metrike Kliki · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · padec metrike Prikazi · {percent, number}%} rise {AI Search · rast metrike Prikazi · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · padec metrike CTR · {percent, number}%} rise {AI Search · rast metrike CTR · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} other {Sprememba metrike AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dni"
     },
     "drawer": {
       "savePaused": "Shranite kot začasno ustavljeno",
@@ -225,7 +249,40 @@
       "keepEditing": "Nadaljujte urejanje",
       "discard": "Zavrzite spremembe",
       "savePending": "Shranjevanje še poteka. Pred zaprtjem počakajte na rezultat.",
-      "recipientsSummary": "Prejemniki: {recipients}"
+      "recipientsSummary": "Prejemniki: {recipients}",
+      "aiSearch": {
+        "title": "Sprememba metrike AI Search",
+        "activePropertyRequired": "Izberite aktivno znamko spletnega mesta.",
+        "threshold": "Prag (%)",
+        "period": "Oceni se po sinhronizaciji posebej za vsako stran in vrsto iskanja.",
+        "property": "Znamka",
+        "chooseProperty": "Izberite cilj",
+        "metricLabel": "Metrika",
+        "metric": {
+          "clicks": "Kliki",
+          "impressions": "Prikazi",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Smer",
+        "direction": {
+          "drop": "Padec",
+          "rise": "Rast"
+        },
+        "windowLabel": "Obdobje primerjave",
+        "days": "{days, number} dni",
+        "minimum": {
+          "clicks": "Najmanjše število klikov v prejšnjem obdobju",
+          "impressions": "Najmanjše število prikazov v prejšnjem obdobju"
+        },
+        "help": "Pravilo se sproži, če stran v prejšnjem obdobju doseže najmanjši promet in se metrika v izbrani smeri spremeni vsaj za prag. Sprememba CTR je relativna, ne v odstotnih točkah.",
+        "errors": {
+          "metric": "Izberite metriko.",
+          "direction": "Izberite smer spremembe.",
+          "window": "Izberite obdobje 7 ali 28 dni.",
+          "threshold": "Vnesite cel odstotek od 1 do {max, number}.",
+          "minimum": "Vnesite celo število od 0 do {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Dogodki: alert.fired, alert.digest in alert.daily_cap_reached. Vsaka omogočena končna točka v tem projektu prejme vsako opozorilo prek kanala webhook. Skrivnost HMAC je šifrirana v mirovanju, namenjena le pisanju in je ni mogoče znova prebrati.",

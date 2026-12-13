@@ -54,7 +54,12 @@ export default async function AlertsPage({ params, searchParams }: Readonly<Aler
   ]);
   const canCreateKeyword = canProjectAction(active.role, "create", "keyword");
 
-  if (active.keywordCount === 0 && view.rules.length === 0 && feedStats.totalCount === 0) {
+  if (
+    active.keywordCount === 0 &&
+    !(view.targets.aiSearchRulesEnabled && view.targets.aiSearchProperties?.length) &&
+    view.rules.length === 0 &&
+    feedStats.totalCount === 0
+  ) {
     return (
       <FeatureMessagesProvider
         locale={runtime.locale}

@@ -169,6 +169,12 @@
         "billing": "프로바이더 메뉴에서 계정 결제 상태나 잔여 한도를 확인하세요.",
         "credentials": "프로젝트 소유자에게 프로바이더 메뉴에서 인증 정보를 업데이트해 달라고 요청하세요.",
         "restricted": "프로바이더 메뉴에서 계정 권한을 확인하세요."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · 클릭 수 하락} rise {AI Search · 클릭 수 상승} other {AI Search 지표 변화}}} impressions {{direction, select, drop {AI Search · 노출 수 하락} rise {AI Search · 노출 수 상승} other {AI Search 지표 변화}}} ctr {{direction, select, drop {AI Search · CTR 하락} rise {AI Search · CTR 상승} other {AI Search 지표 변화}}} other {AI Search 지표 변화}}",
+        "period": "{previous}와 {current} 비교",
+        "counts": "{metric, select, clicks {클릭 수: {before} → {after}} impressions {노출 수: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "페이지 {count, number}개 더 있음"
       }
     },
     "operations": {

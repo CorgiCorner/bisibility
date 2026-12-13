@@ -169,6 +169,12 @@
         "billing": "Controlla il pagamento dell’account del provider o la capacità disponibile in «Provider».",
         "credentials": "Chiedi a un proprietario del progetto di aggiornare le credenziali del provider in «Provider».",
         "restricted": "Controlla i permessi dell’account del provider in «Provider»."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · calo della metrica Clic} rise {AI Search · aumento della metrica Clic} other {Variazione di una metrica di AI Search}}} impressions {{direction, select, drop {AI Search · calo della metrica Impressioni} rise {AI Search · aumento della metrica Impressioni} other {Variazione di una metrica di AI Search}}} ctr {{direction, select, drop {AI Search · calo della metrica CTR} rise {AI Search · aumento della metrica CTR} other {Variazione di una metrica di AI Search}}} other {Variazione di una metrica di AI Search}}",
+        "period": "{previous} rispetto a {current}",
+        "counts": "{metric, select, clicks {Clic: {before} → {after}} impressions {Impressioni: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Altre pagine ({count, number})"
       }
     },
     "operations": {

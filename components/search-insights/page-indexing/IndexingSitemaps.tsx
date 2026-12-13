@@ -48,6 +48,8 @@ export function IndexingSitemaps({
         if (result.status === "activation_required") {
           setActivationRefused(true);
           showToast(t("sitemapReadActivationRequired"), { severity: "info" });
+        } else if (result.status === "platform_property") {
+          showToast(copy("platformIndexingDescription"), { severity: "info" });
         } else if (result.status !== "ok")
           showToast(
             t(result.status === "rate_limited" ? "sitemapReadRateLimited" : "sitemapReadFailed"),
@@ -62,6 +64,7 @@ export function IndexingSitemaps({
     });
   };
   const t = useTranslations("projectSearchInsights.indexing");
+  const copy = useTranslations("projectSearchInsights.copy");
   const format = useFormatter();
   const timeZone = useViewerTimeZone();
   const date = (value: string | null) =>

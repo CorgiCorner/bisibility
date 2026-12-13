@@ -98,7 +98,7 @@ export function TeamMemberActionsMenu({
           aria-expanded={open}
           aria-haspopup="menu"
           aria-label={t("actionsFor", { name: memberName })}
-          className="grid h-[30px] w-[30px] place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted hover:border-accent hover:text-accent-text disabled:cursor-wait disabled:opacity-60"
+          className="grid h-[30px] w-[30px] place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted hover:border-border-control-hover hover:text-accent-text disabled:cursor-wait disabled:opacity-60"
           disabled={pending}
           onClick={(event) => setAnchor(event.currentTarget)}
           type="button"

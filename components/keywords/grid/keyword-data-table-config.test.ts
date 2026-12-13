@@ -42,7 +42,7 @@ describe("keyword data table configuration", () => {
 });
 
 const typographySources = [
-  "components/charts/TimeSeriesChart.tsx",
+  "components/charts/TimeSeriesAxes.tsx",
   "components/overview/PositionDistributionCard.tsx",
 ] as const;
 

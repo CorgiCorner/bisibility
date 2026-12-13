@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} many {#} other {#}}/{total, number} aceites ({failed, plural, one {# falhado} many {# falhados} other {# falhados}}, {unknown, plural, one {# desconhecido} many {# desconhecidos} other {# desconhecidos}})",
       "attemptStatusPartial": "Parcial",
       "acceptanceUnknown": "Aceitação desconhecida",
-      "partialDelivery": "Aceitação parcial"
+      "partialDelivery": "Aceitação parcial",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · descida em Cliques} rise {AI Search · subida em Cliques} other {Variação de métrica do AI Search}}} impressions {{direction, select, drop {AI Search · descida em Impressões} rise {AI Search · subida em Impressões} other {Variação de métrica do AI Search}}} ctr {{direction, select, drop {AI Search · descida em CTR} rise {AI Search · subida em CTR} other {Variação de métrica do AI Search}}} other {Variação de métrica do AI Search}}",
+        "period": "{previous} em comparação com {current}",
+        "counts": "{metric, select, clicks {Cliques: {before} → {after}} impressions {Impressões: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Alertas do AI Search ({count, number})",
+        "digestBody": "{title} · Pré-visualização de {surface}: {page} · {values}",
+        "deliveryAction": "Abra Alertas para analisar as páginas afetadas.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Mais {count, number} páginas em Alertas",
+        "more": "Páginas adicionais ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Regra",
+        "project": "Projeto",
+        "condition": "Condição"
+      }
     },
     "delivery": {
       "deadLetter": "Com falha / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Ativa",
       "statusPaused": "Pausada",
       "statusLearning": "Em aprendizagem",
-      "statusSetup": "Por configurar"
+      "statusSetup": "Por configurar",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · descida em Cliques · {percent, number}%} rise {AI Search · subida em Cliques · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · descida em Impressões · {percent, number}%} rise {AI Search · subida em Impressões · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · descida em CTR · {percent, number}%} rise {AI Search · subida em CTR · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} other {Variação de métrica do AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dias"
     },
     "drawer": {
       "savePaused": "Guardar pausada",
@@ -225,7 +249,40 @@
       "keepEditing": "Continuar a editar",
       "discard": "Descartar alterações",
       "savePending": "Ainda está a guardar. Espera pelo resultado antes de fechares.",
-      "recipientsSummary": "Destinatários: {recipients}"
+      "recipientsSummary": "Destinatários: {recipients}",
+      "aiSearch": {
+        "title": "Variação de métrica do AI Search",
+        "activePropertyRequired": "Selecione uma propriedade de site ativa.",
+        "threshold": "Limiar (%)",
+        "period": "Avaliada após a sincronização, separadamente por página e tipo de pesquisa.",
+        "property": "Propriedade",
+        "chooseProperty": "Escolher alvo",
+        "metricLabel": "Métrica",
+        "metric": {
+          "clicks": "Cliques",
+          "impressions": "Impressões",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Sentido",
+        "direction": {
+          "drop": "Descida",
+          "rise": "Subida"
+        },
+        "windowLabel": "Período de comparação",
+        "days": "{days, number} dias",
+        "minimum": {
+          "clicks": "Mínimo de cliques no período anterior",
+          "impressions": "Mínimo de impressões no período anterior"
+        },
+        "help": "A regra é acionada se a página atingir o tráfego mínimo no período anterior e a métrica variar pelo menos o limiar no sentido escolhido. A variação de CTR é relativa, não em pontos percentuais.",
+        "errors": {
+          "metric": "Selecione uma métrica.",
+          "direction": "Selecione um sentido de variação.",
+          "window": "Selecione um período de 7 ou 28 dias.",
+          "threshold": "Introduza uma percentagem inteira entre 1 e {max, number}.",
+          "minimum": "Introduza um número inteiro entre 0 e {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Eventos: alert.fired, alert.digest e alert.daily_cap_reached. Cada endpoint ativado neste projeto recebe todos os alertas do canal webhook. O segredo HMAC fica cifrado em repouso, é só de escrita e não pode voltar a ser lido.",

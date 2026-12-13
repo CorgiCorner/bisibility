@@ -2,16 +2,11 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import type { SearchAnalyticsImport } from "@/lib/generated/prisma/client";
-import { decryptProviderCredentials } from "@/lib/providers/crypto";
+import { hasGscCreatorProfilePrefix } from "@/lib/providers/analytics/gsc-property";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { getRequestProjectDefaults } from "@/lib/queries/workspace-request-data";
-import {
-  resolveSearchInsightsConnectionState,
-  type SearchInsightsConnectionStatus,
-} from "@/lib/search-insights/connection-state";
 import { FIRST_LOOK_WINDOW, WINDOW_PRESETS } from "@/lib/search-insights/constants";
 import { dateKey, type FinalizedWindow, finalizedWindow } from "@/lib/search-insights/dates";
-import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
 import { SEARCH_INSIGHTS_SOURCE } from "@/lib/search-insights/sync/credentials";
 import { searchSyncRequestSetsPerHour } from "@/lib/search-insights/sync/plan";
 import { resolveSearchSyncSettings } from "@/lib/settings/search-sync-config";
@@ -29,6 +24,11 @@ import type { ImportObservabilityFacts } from "./import-observability";
 import * as importObservabilityDb from "./import-observability-db";
 import { readSearchImportQueueFacts, type SearchImportQueueFacts } from "./import-queue";
 import {
+  readSearchInsightsPropertyScope,
+  type SearchInsightsConnection,
+  type SearchInsightsPropertyView,
+} from "./property-scope";
+import {
   importStateView,
   type OrganicSessionsContext,
   readOrganicSessionsContext,
@@ -38,15 +38,8 @@ import {
 import { readWindowFacts } from "./window-facts";
 
 export type { SearchInsightsPeriod, SearchInsightsProperty } from "./context-model";
-
-export type SearchInsightsPropertyView = "active" | "archived";
-
-export type SearchInsightsConnection = {
-  property: SearchInsightsProperty | null;
-  status: SearchInsightsConnectionStatus;
-};
-
 export type { SearchInsightsCounts } from "./counts";
+export type { SearchInsightsConnection, SearchInsightsPropertyView } from "./property-scope";
 export type { SearchInsightsImportState } from "./sessions-context";
 
 export type SearchInsightsContext = {
@@ -93,51 +86,6 @@ export type ScopedOptions = SearchInsightsViewOptions & {
   scope?: SearchInsightsScope;
 };
 
-async function readConnection(projectId: string): Promise<SearchInsightsConnection> {
-  const connection = await prisma.providerConnection.findUnique({
-    select: { credentialsEncrypted: true, status: true },
-    where: { projectId_provider: { projectId, provider: SEARCH_INSIGHTS_SOURCE } },
-  });
-  if (!connection) return { property: null, status: "not_connected" };
-
-  let stored: string | undefined;
-  try {
-    stored = decryptProviderCredentials(connection.credentialsEncrypted).login;
-  } catch {
-    stored = undefined;
-  }
-  const state = resolveSearchInsightsConnectionState({
-    providerStatus: connection.status,
-    storedProperty: stored,
-  });
-  return {
-    property: state.propertyKey ? searchInsightsProperty(state.propertyKey) : null,
-    status: state.status,
-  };
-}
-
-async function resolvePropertyView(
-  projectId: string,
-  activeProperty: string | null,
-  requestedProperty: string | undefined,
-) {
-  const requested = requestedProperty ? searchInsightsPropertyKey(requestedProperty) : null;
-  if (!requested || requested === activeProperty) {
-    return { ga4PropertyId: null, property: activeProperty, view: "active" as const };
-  }
-  const archived = await prisma.searchInsightsPropertyRegistry.findFirst({
-    select: { ga4PropertyId: true, propertyKey: true },
-    where: { projectId, propertyKey: requested, status: "archived" },
-  });
-  return archived
-    ? {
-        ga4PropertyId: archived.ga4PropertyId,
-        property: archived.propertyKey,
-        view: "archived" as const,
-      }
-    : { ga4PropertyId: null, property: activeProperty, view: "active" as const };
-}
-
 function readyImportPeriod(
   raw: string | undefined,
   facts: ImportObservabilityFacts | null,
@@ -164,24 +112,25 @@ export async function loadSearchInsightsScope(
   options: SearchInsightsViewOptions = {},
 ): Promise<SearchInsightsScope> {
   const { project } = await requireReadableProject(projectRef);
-  const connection = await readConnection(project.id);
-  const selection = await resolvePropertyView(
+  const { connection, selection } = await readSearchInsightsPropertyScope(
     project.id,
-    connection.property?.value ?? null,
     options.property,
   );
   const property = selection.property;
+  const emptySessions: OrganicSessionsContext = {
+    importState: null,
+    keyEventsConfigured: null,
+    property: null,
+    status: "not_connected",
+  };
   const organicSessions =
-    selection.view === "active"
-      ? await readOrganicSessionsContext(project.id)
-      : selection.ga4PropertyId
-        ? await readStoredOrganicSessionsContext(project.id, selection.ga4PropertyId)
-        : {
-            importState: null,
-            keyEventsConfigured: null,
-            property: null,
-            status: "not_connected" as const,
-          };
+    property && hasGscCreatorProfilePrefix(property)
+      ? emptySessions
+      : selection.view === "active"
+        ? await readOrganicSessionsContext(project.id)
+        : selection.ga4PropertyId
+          ? await readStoredOrganicSessionsContext(project.id, selection.ga4PropertyId)
+          : emptySessions;
 
   const importRow = property
     ? await prisma.searchAnalyticsImport.findUnique({

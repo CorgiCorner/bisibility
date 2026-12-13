@@ -358,6 +358,16 @@
       "empty": "Nema odgovarajućih stranica za izvoz.",
       "tooLarge": "Broj stranica u ovom prikazu premašuje ograničenje od {count, number}. Suzite pretraživanje ili prilagodite filtre pa ponovno pokrenite izvoz. Nijedna datoteka nije preuzeta.",
       "failed": "Stranice se nisu mogle izvesti. Pokušajte ponovno."
+    },
+    "aiSearch": {
+      "aiClicks": "AI klikovi",
+      "aiImpressions": "AI prikazi",
+      "aiCtr": "CTR za AI",
+      "all": "Sve stranice",
+      "cited_with_clicks": "Citati i klikovi iz AI-ja",
+      "high_impressions_low_ctr": "Puno AI prikaza, nizak CTR",
+      "filtersLabel": "Filtriraj stranice prema signalu",
+      "source": "Google pretraživanje uz AI (Search Console)"
     }
   }
 }

@@ -192,6 +192,39 @@
       "lagP50": "Opóźnienie p50",
       "lagP95": "Opóźnienie p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Wyzwolono alert",
+        "no_match": "Brak dopasowań",
+        "skipped_invalid_params": "Nieprawidłowe parametry",
+        "skipped_incomplete_data": "Niepełne dane",
+        "skipped_cooldown_only": "Wszystkie wyniki objęte karencją",
+        "duplicate_prevented": "Zapobiegnięto duplikatowi",
+        "failed": "Błąd"
+      },
+      "title": "Oceny reguł alertów",
+      "description": "Sprawdź wyniki oceny AI Search, aktualność usług i rozmiar zapisanych danych alertów.",
+      "unavailable": "Diagnostyka oceny alertów jest niedostępna.",
+      "capHits": "Osiągnięty limit pozycji",
+      "evidence": "Rozmiar danych alertów (7 dni)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Słowa kluczowe maks.",
+      "keywordP95": "Słowa kluczowe p95",
+      "largest": "Największe zdarzenie AI Search: {rule} · {size}",
+      "issues": "Ostatnie błędy, nieprawidłowe reguły i osiągnięte limity (7 dni)",
+      "noIssues": "Brak błędów, nieprawidłowych reguł i przekroczeń limitu.",
+      "rule": "Reguła",
+      "result": "Wynik",
+      "freshness": "Aktualność usług Search Console",
+      "noProperties": "Brak aktywnych usług z włączonymi regułami AI Search.",
+      "property": "Usługa",
+      "lastSuccess": "Ostatni sukces",
+      "never": "Brak udanej oceny",
+      "stale": "Ponad 3 dni temu",
+      "capDetail": "Zapisano {stored, number} z {matching, number} pozycji",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Godziny w strefie {timeZone}",
       "rankChecks": {

@@ -36,8 +36,9 @@ export async function deliverFencedAlertDigestPushActivity(job: AlertDigestJob) 
         const result = await sender.send(
           recipient.token,
           recipient.environment,
-          digestPushMessage({
+          await digestPushMessage({
             alerts: job.alerts,
+            locale: recipient.locale,
             projectDomain: job.projectDomain,
             projectId: first.projectId,
             ruleId: first.ruleId,

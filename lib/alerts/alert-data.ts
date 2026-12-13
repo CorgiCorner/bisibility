@@ -6,8 +6,11 @@ import type {
 import type { AlertSeverity as AlertSeverityValue } from "@/lib/alerts/severity";
 import type { FeedRowMetadata } from "@/lib/feeds/facets";
 import type { Device } from "@/lib/generated/prisma/client";
+import type { AiSearchRuleParams } from "./ai-search-rule-params";
 import type { DeliveryCounts, DeliverySummary } from "./delivery-counts";
+import type { KeyedAlertEvent } from "./keyed-alert-event";
 import { ruleTemplates } from "./new-rule-data";
+import type { AlertDeliveryWebhookEvent } from "./webhook-envelope";
 
 export type { Device };
 
@@ -85,7 +88,8 @@ export type TriggeredAlertFeedView = {
     webhookEndpoint: { id: string; label: string } | null;
   }[];
   deliveryState: AlertDeliveryStateView;
-  device: Device;
+  device: Device | null;
+  subjectEvent?: KeyedAlertEvent;
   feedMeta?: FeedRowMetadata;
   firedAt: string;
   id: string;
@@ -109,6 +113,9 @@ export type AlertTargetOptions = {
   markets: { canonicalKey: string; id: string; label: string }[];
   members: { id: string; label: string }[];
   projectDomain?: string;
+  aiSearchProperties?: string[];
+  aiSearchRulesEnabled?: boolean;
+  aiSearchSlackAvailable?: boolean;
   tags: { id: string; label: string }[];
   webhookEndpoints?: WebhookEndpointView[];
   webhookPrivateNetworkAllowed?: boolean;
@@ -118,7 +125,7 @@ export type WebhookEndpointView = {
   deliveryAttempts?: {
     attemptedAt: string;
     error: string | null;
-    event: "alert.digest" | "alert.fired";
+    event: AlertDeliveryWebhookEvent;
     status: string;
   }[];
   description: string | null;
@@ -130,6 +137,7 @@ export type WebhookEndpointView = {
 
 export type AlertRuleView = {
   channels: AlertChannelInput[];
+  aiSearchParams?: AiSearchRuleParams;
   changePct: number | null;
   conditionType: AlertConditionTypeInput;
   competitorDomain: string | null;
@@ -141,7 +149,8 @@ export type AlertRuleView = {
   marketIds: string[];
   marketScope?: { count: number; label?: string };
   name: string;
-  period: "ctr_baseline" | "each_check";
+  period: "ctr_baseline" | "each_check" | "ai_search_window";
+  targetKey?: string;
   recipientIds: string[];
   scope: { labels: string[]; targetType: AlertTargetTypeInput };
   serpFeature: string | null;

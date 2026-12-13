@@ -169,6 +169,12 @@
         "billing": "Provjerite plaćanje ili dostupan kapacitet računa pružatelja u odjeljku „Pružatelji”.",
         "credentials": "Zamolite vlasnika projekta da ažurira pristupne podatke pružatelja u odjeljku „Pružatelji”.",
         "restricted": "Provjerite dopuštenja računa pružatelja u odjeljku „Pružatelji”."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · pad metrike Klikovi} rise {AI Search · rast metrike Klikovi} other {Promjena metrike AI Searcha}}} impressions {{direction, select, drop {AI Search · pad metrike Prikazi} rise {AI Search · rast metrike Prikazi} other {Promjena metrike AI Searcha}}} ctr {{direction, select, drop {AI Search · pad metrike CTR} rise {AI Search · rast metrike CTR} other {Promjena metrike AI Searcha}}} other {Promjena metrike AI Searcha}}",
+        "period": "{previous} u usporedbi s {current}",
+        "counts": "{metric, select, clicks {Klikovi: {before} → {after}} impressions {Prikazi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Još stranica ({count, number})"
       }
     },
     "operations": {

@@ -169,6 +169,12 @@
         "billing": "Перевірте оплату або доступний ліміт акаунта провайдера в розділі «Провайдери».",
         "credentials": "Попросіть власника проєкту оновити облікові дані провайдера в розділі «Провайдери».",
         "restricted": "Перевірте права доступу акаунта провайдера в розділі «Провайдери»."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · падіння показника «Кліки»} rise {AI Search · зростання показника «Кліки»} other {Зміна показника AI Search}}} impressions {{direction, select, drop {AI Search · падіння показника «Покази»} rise {AI Search · зростання показника «Покази»} other {Зміна показника AI Search}}} ctr {{direction, select, drop {AI Search · падіння показника «CTR»} rise {AI Search · зростання показника «CTR»} other {Зміна показника AI Search}}} other {Зміна показника AI Search}}",
+        "period": "{previous} порівняно з {current}",
+        "counts": "{metric, select, clicks {Кліки: {before} → {after}} impressions {Покази: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Інші сторінки ({count, number})"
       }
     },
     "operations": {

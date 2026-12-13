@@ -13,7 +13,7 @@ export function HistoryFilterChip({
     <Button
       aria-pressed={selected}
       className={cn(
-        "rounded-full border border-border-control text-ui-caption hover:border-accent focus-visible:border-accent",
+        "rounded-full border border-border-control text-ui-caption hover:border-border-control-hover focus-visible:border-accent",
         selected
           ? "bg-accent-soft text-accent-text"
           : "bg-bg-elev text-fg-muted hover:text-accent-text focus-visible:text-accent-text",

@@ -185,6 +185,7 @@ export async function removeManagedCompetitorFor(
   await prisma.$transaction(async (tx) => {
     const alertRuleWhere = {
       competitorDomain: { equals: before.domain, mode: "insensitive" as const },
+      conditionType: "competitor_overtake" as const,
       projectId: project.id,
     };
     const affectedAlertRules = await tx.alertRule.findMany({

@@ -91,7 +91,7 @@ export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTablePr
         <div className="flex items-center gap-2">
           {hiddenCount > 0 ? (
             <button
-              className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-xs font-semibold text-fg-muted hover:border-accent hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid"
+              className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-xs font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid"
               onClick={() => setExpanded((value) => !value)}
               type="button"
             >
@@ -99,7 +99,7 @@ export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTablePr
             </button>
           ) : null}
           <button
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-3 text-xs font-semibold text-fg-muted outline-none transition-colors hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-3 text-xs font-semibold text-fg-muted outline-none transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text"
             onClick={onExport}
             type="button"
           >
@@ -166,7 +166,7 @@ export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTablePr
             <div className="flex items-center justify-between gap-3 px-4.5 py-3 text-xs text-fg-muted">
               <span>{t("showingKeywords", { count: rows.length, total: market.rows.length })}</span>
               <button
-                className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 font-semibold text-fg-muted hover:border-accent hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid"
+                className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid"
                 onClick={() => setVisibleRows((count) => count + ROW_PAGE_SIZE)}
                 type="button"
               >

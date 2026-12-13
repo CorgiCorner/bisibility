@@ -358,6 +358,16 @@
       "empty": "Geen overeenkomende pagina’s om te exporteren.",
       "tooLarge": "Deze weergave bevat meer dan {count, number} pagina’s. Verfijn de zoekopdracht of de filters en exporteer opnieuw. Er is geen bestand gedownload.",
       "failed": "Pagina’s konden niet worden geëxporteerd. Probeer het opnieuw."
+    },
+    "aiSearch": {
+      "aiClicks": "AI-klikken",
+      "aiImpressions": "AI-vertoningen",
+      "aiCtr": "AI-CTR",
+      "all": "Alle pagina's",
+      "cited_with_clicks": "AI-citaties en AI-klikken",
+      "high_impressions_low_ctr": "Veel AI-vertoningen, lage CTR",
+      "filtersLabel": "Pagina's filteren op signaal",
+      "source": "Google AI-zoeken (Search Console)"
     }
   }
 }

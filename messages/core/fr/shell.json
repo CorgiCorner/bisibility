@@ -169,6 +169,12 @@
         "billing": "Vérifie le paiement ou la capacité disponible du compte fournisseur dans « Fournisseurs ».",
         "credentials": "Demande au propriétaire du projet de mettre à jour les identifiants du fournisseur dans « Fournisseurs ».",
         "restricted": "Vérifie les autorisations du compte fournisseur dans « Fournisseurs »."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · baisse de l’indicateur Clics} rise {AI Search · hausse de l’indicateur Clics} other {Variation d’un indicateur AI Search}}} impressions {{direction, select, drop {AI Search · baisse de l’indicateur Impressions} rise {AI Search · hausse de l’indicateur Impressions} other {Variation d’un indicateur AI Search}}} ctr {{direction, select, drop {AI Search · baisse de l’indicateur CTR} rise {AI Search · hausse de l’indicateur CTR} other {Variation d’un indicateur AI Search}}} other {Variation d’un indicateur AI Search}}",
+        "period": "{previous} par rapport à {current}",
+        "counts": "{metric, select, clicks {Clics: {before} → {after}} impressions {Impressions: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Autres pages ({count, number})"
       }
     },
     "operations": {

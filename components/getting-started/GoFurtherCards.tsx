@@ -17,7 +17,7 @@ const cardIcons: Record<GoFurtherCard["id"], ReactNode> = {
 };
 
 const cardClassName =
-  "group flex min-w-0 flex-col rounded-card border border-border bg-bg-elev px-4 py-3.5 no-underline shadow-none transition-colors hover:border-border-control";
+  "group flex min-w-0 flex-col rounded-card border border-border bg-bg-elev px-4 py-3.5 no-underline shadow-none transition-colors hover:border-border-control-hover";
 
 function CardContent({ card }: Readonly<{ card: GoFurtherCard }>) {
   const t = useTranslations("projectGettingStarted.goFurther");

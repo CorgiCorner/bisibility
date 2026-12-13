@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Conversiebron"
     },
+    "aiSearch": {
+      "title": "Google AI-zoeken",
+      "clicks": "AI-klikken",
+      "impressions": "AI-vertoningen",
+      "ctr": "AI-CTR",
+      "share": "AI-aandeel in webzoekopdrachten",
+      "points": "{value} pp",
+      "noData": "Geen gegevens",
+      "new": "Nieuw",
+      "noProperty": "Google Search Console verbinden",
+      "empty": "Geen AI-klikken of vertoningen in deze periode.",
+      "topPages": "Toppagina’s",
+      "previous": "vergeleken met de vorige periode van dezelfde lengte",
+      "topRiser": "Pagina met de grootste groei",
+      "compareTitle": "Veranderingen in AI Search",
+      "compareUnavailable": "De paginagegevens van AI Search zijn onvolledig voor deze perioden.",
+      "subset": "AI Search is een onderdeel van zoeken op het web. Tel de cijfers nooit op bij de webzoektotalen.",
+      "importing": "De gegevens van AI Search worden nog geïmporteerd.",
+      "openReport": "Rapport openen"
+    },
     "dashboardLayout": {
       "title": "Dashboard aanpassen",
       "presentationOnly": "Alleen persoonlijke weergave. Planningen en betaalde positiechecks veranderen niet.",
@@ -655,6 +675,10 @@
       "widgetError": "Deze sectie kon niet worden gelezen. Andere secties blijven beschikbaar.",
       "span": "Breedte van {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI-zoeken (GSC)",
+          "description": "Klikken, vertoningen en CTR van AI Overviews en AI Mode, zoals gerapporteerd door Search Console. Google rapporteert geen zoekopdrachten of gemiddelde positie voor deze resultaten."
+        },
         "organic_kpis": {
           "label": "Organische statistieken",
           "description": "Lees opgeslagen organische statistieken met hun versie, dekking en vergelijkbare groep."

@@ -24,7 +24,7 @@ type ManagedCompetitorControlsProps = {
 };
 
 const iconButtonClass =
-  "grid h-7 w-7 place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted outline-none transition-colors hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text disabled:opacity-50";
+  "grid h-7 w-7 place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted outline-none transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text disabled:opacity-50";
 
 export function ManagedCompetitorControls({
   canDelete,

@@ -1,25 +1,27 @@
 import type { GooglePropertyOption } from "@/lib/integrations/types";
 import type { Ga4PropertySummary, GoogleSite } from "./google-client";
+import { gscPropertyLabel, parseGscProperty } from "./gsc-property";
 
-function propertyKind(siteUrl: string): GooglePropertyOption["kind"] {
-  return siteUrl.startsWith("sc-domain:") ? "domain" : "url-prefix";
-}
+const PROPERTY_ORDER = { domain: 0, "url-prefix": 1, platform: 2, ga4: 3 } as const;
 
-function propertyLabel(siteUrl: string) {
-  return siteUrl.startsWith("sc-domain:") ? siteUrl.slice("sc-domain:".length) : siteUrl;
+export function gscPropertyOption(site: GoogleSite): GooglePropertyOption | null {
+  const property = parseGscProperty(site.siteUrl);
+  return property && site.permissionLevel !== "siteUnverifiedUser"
+    ? {
+        kind: property.kind,
+        label: gscPropertyLabel(property, site.platformProperty),
+        permissionLevel: site.permissionLevel,
+        value: property.value,
+      }
+    : null;
 }
 
 export function gscPropertyOptions(sites: readonly GoogleSite[]): GooglePropertyOption[] {
   return sites
-    .filter((site) => site.permissionLevel !== "siteUnverifiedUser")
-    .map((site) => ({
-      kind: propertyKind(site.siteUrl),
-      label: propertyLabel(site.siteUrl),
-      permissionLevel: site.permissionLevel,
-      value: site.siteUrl,
-    }))
+    .map(gscPropertyOption)
+    .filter((option) => option !== null)
     .sort((left, right) => {
-      const kindDelta = Number(left.kind === "url-prefix") - Number(right.kind === "url-prefix");
+      const kindDelta = PROPERTY_ORDER[left.kind] - PROPERTY_ORDER[right.kind];
       return kindDelta || left.label.localeCompare(right.label);
     });
 }

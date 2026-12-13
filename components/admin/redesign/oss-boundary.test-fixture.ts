@@ -9,7 +9,7 @@ export const allowedOssSections: Record<string, readonly string[]> = {
   Checks: ["admin-rank-checks", "admin-url-presence"],
   "Data sources": ["admin-data-sources"],
   Tasks: ["oss-tasks", "oss-partial-evidence"],
-  Notifications: ["admin-ops-events"],
+  Notifications: ["admin-ops-events", "admin-alert-evaluations"],
   Accounts: ["oss-accounts", "oss-account-lookup"],
   "Sending today": ["admin-email-allowance"],
   Settings: ["oss-mail-warning", "oss-mail", "oss-mail-settings"],

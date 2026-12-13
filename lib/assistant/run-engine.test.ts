@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   runUpdate: vi.fn(),
   conversationUpdate: vi.fn(),
   project: vi.fn(),
+  aiSearch: vi.fn(),
   history: vi.fn(),
   step: vi.fn(),
   tools: vi.fn(),
@@ -27,6 +28,9 @@ vi.mock("./access", () => ({
   AssistantRequestError: class extends Error {
     code = "permission_denied";
   },
+}));
+vi.mock("@/lib/search-insights/queries/ai-search-summary", () => ({
+  readProjectAiSearchSummary: mocks.aiSearch,
 }));
 vi.mock("./run-history", () => ({ assistantRunHistory: mocks.history }));
 vi.mock("./run-step", () => ({ runAssistantStep: mocks.step }));
@@ -88,7 +92,8 @@ function fixture() {
 }
 beforeEach(() => {
   vi.resetAllMocks();
-  mocks.project.mockResolvedValue({});
+  mocks.project.mockResolvedValue({ id: "project" });
+  mocks.aiSearch.mockResolvedValue({ status: "noProperty" });
   mocks.history.mockResolvedValue({
     history: [{ type: "user", text: "hello" }],
     groups: [],
@@ -301,4 +306,22 @@ test("the short-tier Haiku bound rejects UTF-8 prompt bytes before any paid step
   });
   expect(mocks.step).not.toHaveBeenCalled();
   expect(f.events.at(-1)).toMatchObject({ type: "run.finished", run: { status: "failed" } });
+});
+
+test("uses the authorized project's stored AI summary in the actual provider prompt", async () => {
+  const { input } = fixture();
+  mocks.aiSearch.mockResolvedValue({
+    status: "ready",
+    summary: {
+      clicks: 20,
+      ctr: 0.1,
+      impressions: 200,
+      shareOfWebClicks: 0.25,
+      topPages: [],
+      window: { start: "2026-11-01", end: "2026-11-28" },
+    },
+  });
+  await executeAssistantRun(input);
+  expect(mocks.aiSearch).toHaveBeenCalledExactlyOnceWith("project", 28);
+  expect(JSON.stringify(mocks.step.mock.calls[0]?.[0])).toContain("Google AI Search is a subset");
 });

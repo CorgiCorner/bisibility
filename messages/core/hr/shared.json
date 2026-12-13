@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Izvor konverzija"
     },
+    "aiSearch": {
+      "title": "Google pretraživanje uz AI",
+      "clicks": "AI klikovi",
+      "impressions": "AI prikazi",
+      "ctr": "CTR za AI",
+      "share": "Udio AI-ja u web pretraživanju",
+      "points": "{value} pp",
+      "noData": "Nema podataka",
+      "new": "Novo",
+      "noProperty": "Poveži Google Search Console",
+      "empty": "U ovom razdoblju nema AI klikova ili prikaza.",
+      "topPages": "Najbolje stranice",
+      "previous": "u odnosu na prethodno jednako dugo razdoblje",
+      "topRiser": "Stranica s najvećim rastom",
+      "compareTitle": "Promjene u AI Searchu",
+      "compareUnavailable": "Podaci o stranicama iz AI Searcha nisu potpuni za ta razdoblja.",
+      "subset": "AI Search je podskup pretraživanja weba. Njegove podatke nemojte dodavati ukupnim vrijednostima pretraživanja weba.",
+      "importing": "Podaci iz AI Searcha još se uvoze.",
+      "openReport": "Otvori izvješće"
+    },
     "dashboardLayout": {
       "title": "Prilagodi dashboard",
       "presentationOnly": "Samo osobni prikaz. Rasporedi i plaćene provjere se ne mijenjaju.",
@@ -655,6 +675,10 @@
       "widgetError": "Ovaj odjeljak nije moguće pročitati. Ostali odjeljci ostaju dostupni.",
       "span": "Širina za {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI pretraživanje (GSC)",
+          "description": "Klikovi, prikazi i CTR iz AI Overviews i AI Mode, prema podacima Search Consolea. Google ne izvještava o upitima ili prosječnoj poziciji za ove rezultate."
+        },
         "organic_kpis": {
           "label": "Organski pokazatelji",
           "description": "Čita spremljene organske pokazatelje s njihovom verzijom, pokrivenošću i usporedivom kohortom."

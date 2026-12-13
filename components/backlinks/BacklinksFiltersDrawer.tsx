@@ -184,7 +184,7 @@ export function BacklinksFiltersDrawer({
         <div className="mt-3 grid grid-cols-2 gap-[7px]">
           {backlinksLinkTypeOptions.map((option) => (
             <label
-              className="flex cursor-pointer items-center gap-[9px] rounded-control border border-border-control bg-bg-elev px-[11px] py-[9px] hover:border-accent focus-within:border-accent"
+              className="flex cursor-pointer items-center gap-[9px] rounded-control border border-border-control bg-bg-elev px-[11px] py-[9px] hover:border-border-control-hover focus-within:border-accent"
               htmlFor={`backlinks-link-type-${option.id}`}
               key={option.id}
             >

@@ -1,3 +1,4 @@
+import { AI_SEARCH_RULE_DEFAULTS } from "@/lib/alerts/ai-search-rule-params";
 import type { AlertRuleView } from "@/lib/alerts/alert-data";
 import type { useTranslations } from "next-intl";
 
@@ -10,6 +11,12 @@ function numberOrZero(value: number | null) {
 export function presentAlertRule(rule: AlertRuleView, t: Translate) {
   const condition = (() => {
     switch (rule.conditionType) {
+      case "ai_search_metric_change":
+        return t("aiSearchCondition", {
+          metric: rule.aiSearchParams?.metric ?? AI_SEARCH_RULE_DEFAULTS.metric,
+          direction: rule.aiSearchParams?.direction ?? AI_SEARCH_RULE_DEFAULTS.direction,
+          percent: numberOrZero(rule.changePct),
+        });
       case "change_pct":
         return t("conditionChangePct", { percent: numberOrZero(rule.changePct) });
       case "competitor_overtake":
@@ -51,8 +58,15 @@ export function presentAlertRule(rule: AlertRuleView, t: Translate) {
   return {
     condition,
     fires: t("firesThisWeek", { count: rule.firedThisWeek }),
-    marketScope,
-    period: rule.period === "ctr_baseline" ? t("periodCtrBaseline") : t("periodEachCheck"),
+    marketScope: rule.targetKey ? null : marketScope,
+    period:
+      rule.period === "ai_search_window"
+        ? t("aiSearchPeriod", {
+            days: rule.aiSearchParams?.windowDays ?? AI_SEARCH_RULE_DEFAULTS.windowDays,
+          })
+        : rule.period === "ctr_baseline"
+          ? t("periodCtrBaseline")
+          : t("periodEachCheck"),
     scope,
   };
 }

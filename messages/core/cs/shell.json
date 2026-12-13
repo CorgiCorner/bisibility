@@ -169,6 +169,12 @@
         "billing": "V sekci „Poskytovatelé“ zkontrolujte platbu účtu poskytovatele nebo dostupnou kapacitu.",
         "credentials": "Požádejte vlastníka projektu o aktualizaci přihlašovacích údajů poskytovatele v sekci „Poskytovatelé“.",
         "restricted": "V sekci „Poskytovatelé“ zkontrolujte oprávnění účtu poskytovatele."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Kliknutí zaznamenaly pokles} rise {AI Search · Kliknutí zaznamenaly nárůst} other {Změna metriky AI Search}}} impressions {{direction, select, drop {AI Search · Zobrazení zaznamenaly pokles} rise {AI Search · Zobrazení zaznamenaly nárůst} other {Změna metriky AI Search}}} ctr {{direction, select, drop {AI Search · CTR poklesla} rise {AI Search · CTR vzrostla} other {Změna metriky AI Search}}} other {Změna metriky AI Search}}",
+        "period": "{previous} oproti {current}",
+        "counts": "{metric, select, clicks {Kliknutí: {before} → {after}} impressions {Zobrazení: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Další stránky ({count, number})"
       }
     },
     "operations": {

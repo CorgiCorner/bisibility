@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Досягнуто ліміту запитів Google. Спробуйте пізніше.",
       "googlePropertyTemporary": "Google тимчасово недоступний. Спробуйте ще раз.",
       "googlePropertyUnknown": "Не вдалося завантажити ресурси. Спробуйте ще раз.",
-      "googlePropertyScope": "Перепідключіть акаунт Google і надайте цьому застосунку запитані дозволи."
+      "googlePropertyScope": "Перепідключіть акаунт Google і надайте цьому застосунку запитані дозволи.",
+      "platformProperty": "Ресурс платформи"
     },
     "provider": {
       "logo": "Логотип {provider}",

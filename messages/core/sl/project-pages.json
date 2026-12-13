@@ -358,6 +358,16 @@
       "empty": "Ni ustreznih strani za izvoz.",
       "tooLarge": "V tem pogledu je število strani večje od {count, number}. Zožite iskanje ali filtre in znova izvozite. Datoteka ni bila prenesena.",
       "failed": "Strani ni bilo mogoče izvoziti. Poskusite znova."
+    },
+    "aiSearch": {
+      "aiClicks": "AI klikovi",
+      "aiImpressions": "AI prikazi",
+      "aiCtr": "CTR rezultatov UI",
+      "all": "Vse strani",
+      "cited_with_clicks": "Navedbe in kliki iz UI",
+      "high_impressions_low_ctr": "Veliko prikazov UI, nizek CTR",
+      "filtersLabel": "Filtriraj strani po signalu",
+      "source": "Iskanje Google z UI (Search Console)"
     }
   }
 }

@@ -2,7 +2,10 @@ import "server-only";
 import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { getInspectionBudget } from "@/lib/presence/inspection-budget";
-import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  GscPlatformPropertyError,
+  GscPropertyUrlError,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { loadIndexingOverview } from "./indexing-overview";
 import { getPageIndexingReport } from "./report";
@@ -13,13 +16,16 @@ import { indexingBackgroundRun } from "./ui-schedule";
 import { storedIndexingSitemaps, storedNotIndexedCount } from "./ui-storage";
 import { listPageIndexingUrls } from "./urls";
 
-export async function loadNotIndexedCount(projectRef: string) {
+export async function loadSearchConsoleNavigation(projectRef: string) {
   const { project } = await requireReadableProject(projectRef);
   try {
     const { property } = await connectionForProject(project.id);
-    return await storedNotIndexedCount(project.id, property);
-  } catch {
-    return null;
+    return {
+      notIndexed: await storedNotIndexedCount(project.id, property),
+      platformProperty: false,
+    };
+  } catch (error) {
+    return { notIndexed: null, platformProperty: error instanceof GscPlatformPropertyError };
   }
 }
 
@@ -66,6 +72,8 @@ export async function loadPageIndexing(projectRef: string) {
       },
     };
   } catch (error) {
+    if (error instanceof GscPlatformPropertyError)
+      return { canInspect: false, data: null, platformUnavailable: true };
     if (error instanceof SearchIndexConnectionError || error instanceof GscPropertyUrlError)
       return { canInspect: false, data: null };
     throw error;

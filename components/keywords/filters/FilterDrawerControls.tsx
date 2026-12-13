@@ -55,7 +55,7 @@ export function FilterCheckTile({
 }>) {
   return (
     <button
-      className={`flex items-center gap-[9px] rounded-control border bg-bg-elev px-[11px] py-[9px] text-left outline-none transition-colors hover:border-accent focus-visible:border-accent ${
+      className={`flex items-center gap-[9px] rounded-control border bg-bg-elev px-[11px] py-[9px] text-left outline-none transition-colors hover:border-border-control-hover focus-visible:border-accent ${
         active ? "border-accent" : "border-border-control"
       }`}
       onClick={onClick}

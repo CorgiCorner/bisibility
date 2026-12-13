@@ -192,6 +192,39 @@
       "lagP50": "Ritardo p50",
       "lagP95": "Ritardo p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Attivato",
+        "no_match": "Nessuna corrispondenza",
+        "skipped_invalid_params": "Parametri non validi",
+        "skipped_incomplete_data": "Dati incompleti",
+        "skipped_cooldown_only": "Tutte le corrispondenze in attesa",
+        "duplicate_prevented": "Duplicato impedito",
+        "failed": "Non riuscita"
+      },
+      "title": "Valutazione degli avvisi",
+      "description": "Controlla i risultati di AI Search, l’aggiornamento delle proprietà e le dimensioni dei dati degli avvisi.",
+      "unavailable": "La diagnostica della valutazione degli avvisi non è disponibile.",
+      "capHits": "Limite di elementi raggiunto",
+      "evidence": "Dimensione dei dati (7 giorni)",
+      "aiMax": "AI Search max",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Parole chiave max",
+      "keywordP95": "Parole chiave p95",
+      "largest": "Evento AI Search più grande: {rule} · {size}",
+      "issues": "Ultimi errori, regole non valide e limiti raggiunti (7 giorni)",
+      "noIssues": "Nessun errore, regola non valida o limite raggiunto.",
+      "rule": "Regola",
+      "result": "Risultato",
+      "freshness": "Aggiornamento delle proprietà Search Console",
+      "noProperties": "Nessuna proprietà attiva con regole AI Search abilitate.",
+      "property": "Proprietà",
+      "lastSuccess": "Ultimo successo",
+      "never": "Nessuna valutazione riuscita",
+      "stale": "Più di 3 giorni fa",
+      "capDetail": "Salvati {stored, number} elementi su {matching, number}",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Orari in {timeZone}",
       "rankChecks": {

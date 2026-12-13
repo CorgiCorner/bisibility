@@ -55,7 +55,7 @@ export function DashboardWidgetRow({
       className={cn(
         "relative flex flex-wrap items-center gap-x-2.5 gap-y-2 rounded-card border px-2.5 py-2 transition-colors sm:flex-nowrap",
         selection.visible
-          ? "border-border bg-bg-elev hover:border-border-control"
+          ? "border-border bg-bg-elev hover:border-border-control-hover"
           : "border-border/70 bg-bg-inset/60 opacity-75 hover:opacity-100",
         dragging && "border-accent bg-accent-soft opacity-100 shadow-sm",
         dropEdge === "before" &&

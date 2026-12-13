@@ -14,6 +14,7 @@ import { SearchInsightsTrustStrip } from "@/components/search-insights/SearchIns
 import type { SearchInsightsImportAction } from "@/lib/actions/search-insights";
 import type { LoadSearchInsightsRowsAction } from "@/lib/actions/search-insights-rows";
 import { loadConversionReport } from "@/lib/conversions/report";
+import { hasGscCreatorProfilePrefix } from "@/lib/providers/analytics/gsc-property";
 import { appPath, asProjectRef } from "@/lib/routing/app-path";
 import { dateFromKey, type FinalizedWindow } from "@/lib/search-insights/dates";
 import type { SearchInsightsImportState } from "@/lib/search-insights/queries/context";
@@ -188,9 +189,10 @@ export async function SearchInsightsBodySection({
   syncPlan?: SearchSyncPreflightPlan;
   view: Promise<SearchInsightsFirstView>;
 }>) {
+  const isPlatform = hasGscCreatorProfilePrefix(property);
   const conversionsPromise = conversionsPresentation(
     projectId,
-    conversionWindow,
+    isPlatform ? null : conversionWindow,
     conversionRequest,
     period,
   );
@@ -211,7 +213,7 @@ export async function SearchInsightsBodySection({
         returnPath={returnPath}
         syncPlan={syncPlan}
       />
-    ) : data.organicSessions.status === "not_connected" ? (
+    ) : !isPlatform && data.organicSessions.status === "not_connected" ? (
       <SearchInsightsSessionsCard projectId={projectId} />
     ) : null;
   return (

@@ -35,9 +35,12 @@ export function groupSearchInsightsProperties({
   });
 
   return {
+    platforms: available.filter((option) => option.kind === "platform"),
     archived: uniqueArchived,
     matching: available.filter((option) => matchesProjectDomain(option, projectDomain)),
-    other: available.filter((option) => !matchesProjectDomain(option, projectDomain)),
+    other: available.filter(
+      (option) => option.kind !== "platform" && !matchesProjectDomain(option, projectDomain),
+    ),
   };
 }
 

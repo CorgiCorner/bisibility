@@ -57,6 +57,19 @@ describe("connected property proof", () => {
     });
     expect(mocks.sites).not.toHaveBeenCalled();
   });
+  it("refuses creator proof for the matching host before looking up proof or calling Google", async () => {
+    mocks.decrypt.mockReturnValue({
+      apiKey: "fixture",
+      login: "sc-creator-profile:www.example.com/@Creator",
+    });
+    await expect(checkSearchConsoleProof("project", "example.com")).resolves.toEqual({
+      result: "missing",
+      scope: null,
+    });
+    expect(mocks.registry).not.toHaveBeenCalled();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+
   it("rejects an archived property without a provider call", async () => {
     mocks.registry.mockResolvedValue({ status: "archived" });
     await expect(checkSearchConsoleProof("project", "example.com")).resolves.toMatchObject({

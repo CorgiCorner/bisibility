@@ -96,6 +96,54 @@
     },
     {
       "body": {
+        "detail": "This operation requires a website property in Search Console.",
+        "docs_url": "https://bisibility.com/docs/api/errors#platform_property",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/search-index/inspections",
+        "status": 400,
+        "title": "Website property required",
+        "type": "https://bisibility.com/problems/platform_property",
+        "code": "platform_property"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "inspectSearchIndexUrls",
+      "path": "/projects/{project_id}/search-index/inspections",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "This operation requires a website property in Search Console.",
+        "docs_url": "https://bisibility.com/docs/api/errors#platform_property",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/search-index/sitemaps",
+        "status": 400,
+        "title": "Website property required",
+        "type": "https://bisibility.com/problems/platform_property",
+        "code": "platform_property"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listSearchIndexSitemaps",
+      "path": "/projects/{project_id}/search-index/sitemaps",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "This operation requires a website property in Search Console.",
+        "docs_url": "https://bisibility.com/docs/api/errors#platform_property",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/search-index/sitemaps/https%3A%2F%2Fexample.com%2Fsitemap.xml",
+        "status": 400,
+        "title": "Website property required",
+        "type": "https://bisibility.com/problems/platform_property",
+        "code": "platform_property"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getSearchIndexSitemap",
+      "path": "/projects/{project_id}/search-index/sitemaps/{path}",
+      "status": 400
+    },
+    {
+      "body": {
         "property": "https://example.com/blog/",
         "results": [
           {

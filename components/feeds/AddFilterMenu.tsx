@@ -36,7 +36,7 @@ export function AddFilterMenu({ facets, labels, onAdd, options }: Readonly<AddFi
       <button
         aria-expanded={Boolean(anchor)}
         aria-haspopup="menu"
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-dashed border-border-control bg-transparent px-3 text-[12px] font-semibold text-fg-muted transition-colors hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:outline-none"
+        className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-dashed border-border-control bg-transparent px-3 text-[12px] font-semibold text-fg-muted transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:outline-none"
         onClick={(event) => setAnchor(event.currentTarget)}
         type="button"
       >

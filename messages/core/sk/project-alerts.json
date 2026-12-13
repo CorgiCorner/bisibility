@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} few {#} many {#} other {#}}/{total, number} prijatých ({failed, plural, one {# neúspešné} few {# neúspešné} many {# neúspešného} other {# neúspešných}}, {unknown, plural, one {# neznáme} few {# neznáme} many {# neznámeho} other {# neznámych}})",
       "attemptStatusPartial": "Čiastočné",
       "acceptanceUnknown": "Neznáme prijatie",
-      "partialDelivery": "Čiastočné prijatie"
+      "partialDelivery": "Čiastočné prijatie",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · pokles metriky Kliknutia} rise {AI Search · nárast metriky Kliknutia} other {Zmena metriky AI Search}}} impressions {{direction, select, drop {AI Search · pokles metriky Zobrazenia} rise {AI Search · nárast metriky Zobrazenia} other {Zmena metriky AI Search}}} ctr {{direction, select, drop {AI Search · pokles metriky CTR} rise {AI Search · nárast metriky CTR} other {Zmena metriky AI Search}}} other {Zmena metriky AI Search}}",
+        "period": "{previous} v porovnaní s {current}",
+        "counts": "{metric, select, clicks {Kliknutia: {before} → {after}} impressions {Zobrazenia: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodálny)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Upozornenia AI Search ({count, number})",
+        "digestBody": "{title} · Ukážka z plochy {surface}: {page} · {values}",
+        "deliveryAction": "Otvorte Upozornenia a pozrite si dotknuté stránky.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Ďalšie stránky v Upozorneniach ({count, number})",
+        "more": "Ďalšie stránky ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Pravidlo",
+        "project": "Projekt",
+        "condition": "Podmienka"
+      }
     },
     "delivery": {
       "deadLetter": "Zlyhalo / nedoručiteľné",
@@ -151,7 +173,9 @@
       "statusActive": "Aktívne",
       "statusPaused": "Pozastavené",
       "statusLearning": "Učí sa",
-      "statusSetup": "Treba nastaviť"
+      "statusSetup": "Treba nastaviť",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · pokles metriky Kliknutia · {percent, number}%} rise {AI Search · nárast metriky Kliknutia · {percent, number}%} other {Zmena metriky AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · pokles metriky Zobrazenia · {percent, number}%} rise {AI Search · nárast metriky Zobrazenia · {percent, number}%} other {Zmena metriky AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · pokles metriky CTR · {percent, number}%} rise {AI Search · nárast metriky CTR · {percent, number}%} other {Zmena metriky AI Search · {percent, number}%}}} other {Zmena metriky AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dní"
     },
     "drawer": {
       "savePaused": "Uložiť ako pozastavené",
@@ -225,7 +249,40 @@
       "keepEditing": "Pokračovať v úpravách",
       "discard": "Zahodiť zmeny",
       "savePending": "Ukladanie ešte prebieha. Pred zatvorením počkaj na výsledok.",
-      "recipientsSummary": "Príjemcovia: {recipients}"
+      "recipientsSummary": "Príjemcovia: {recipients}",
+      "aiSearch": {
+        "title": "Zmena metriky AI Search",
+        "activePropertyRequired": "Vyberte aktívne vlastníctvo webu.",
+        "threshold": "Prahová hodnota (%)",
+        "period": "Vyhodnocuje sa po synchronizácii osobitne pre každú stránku a typ vyhľadávania.",
+        "property": "Vlastníctvo",
+        "chooseProperty": "Vybrať cieľ",
+        "metricLabel": "Metrika",
+        "metric": {
+          "clicks": "Kliknutia",
+          "impressions": "Zobrazenia",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Smer",
+        "direction": {
+          "drop": "Pokles",
+          "rise": "Nárast"
+        },
+        "windowLabel": "Porovnávacie obdobie",
+        "days": "{days, number} dní",
+        "minimum": {
+          "clicks": "Minimum kliknutí v skoršom období",
+          "impressions": "Minimum zobrazení v skoršom období"
+        },
+        "help": "Pravidlo sa spustí, keď stránka v skoršom období dosiahne minimálnu návštevnosť a metrika sa zmení v zvolenom smere aspoň o prahovú hodnotu. Zmena CTR je relatívna, nie v percentuálnych bodoch.",
+        "errors": {
+          "metric": "Vyberte metriku.",
+          "direction": "Vyberte smer zmeny.",
+          "window": "Vyberte obdobie 7 alebo 28 dní.",
+          "threshold": "Zadajte celé percento od 1 do {max, number}.",
+          "minimum": "Zadajte celé číslo od 0 do {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Udalosti: alert.fired, alert.digest a alert.daily_cap_reached. Každý zapnutý koncový bod v tomto projekte dostane každé upozornenie odoslané cez webhook. Tajný kľúč HMAC je pri uložení šifrovaný, určený len na zápis a nedá sa spätne načítať.",

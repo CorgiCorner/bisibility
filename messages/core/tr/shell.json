@@ -169,6 +169,12 @@
         "billing": "Sağlayıcı hesabının ödemesini veya kullanılabilir kapasitesini Sağlayıcılar’da kontrol edin.",
         "credentials": "Bir proje sahibinden sağlayıcı kimlik bilgilerini “Sağlayıcılar” bölümünde güncellemesini isteyin.",
         "restricted": "Sağlayıcı hesabının izinlerini Sağlayıcılar’da kontrol edin."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Tıklamalar metriği düştü} rise {AI Search · Tıklamalar metriği yükseldi} other {AI Search metriğinde değişim}}} impressions {{direction, select, drop {AI Search · Gösterimler metriği düştü} rise {AI Search · Gösterimler metriği yükseldi} other {AI Search metriğinde değişim}}} ctr {{direction, select, drop {AI Search · CTR metriği düştü} rise {AI Search · CTR metriği yükseldi} other {AI Search metriğinde değişim}}} other {AI Search metriğinde değişim}}",
+        "period": "{previous} ile {current} karşılaştırması",
+        "counts": "{metric, select, clicks {Tıklamalar: {before} → {after}} impressions {Gösterimler: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Diğer sayfalar ({count, number})"
       }
     },
     "operations": {

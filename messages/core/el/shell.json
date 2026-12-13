@@ -169,6 +169,12 @@
         "billing": "Έλεγξε την πληρωμή ή τη διαθέσιμη χωρητικότητα του λογαριασμού παρόχου στους «Παρόχους».",
         "credentials": "Ζήτησε από έναν ιδιοκτήτη του έργου να ενημερώσει τα διαπιστευτήρια του παρόχου στους «Παρόχους».",
         "restricted": "Έλεγξε τα δικαιώματα του λογαριασμού παρόχου στους Παρόχους."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · πτώση στη μέτρηση «Κλικ»} rise {AI Search · άνοδος στη μέτρηση «Κλικ»} other {Μεταβολή μέτρησης AI Search}}} impressions {{direction, select, drop {AI Search · πτώση στη μέτρηση «Εμφανίσεις»} rise {AI Search · άνοδος στη μέτρηση «Εμφανίσεις»} other {Μεταβολή μέτρησης AI Search}}} ctr {{direction, select, drop {AI Search · πτώση στη μέτρηση «CTR»} rise {AI Search · άνοδος στη μέτρηση «CTR»} other {Μεταβολή μέτρησης AI Search}}} other {Μεταβολή μέτρησης AI Search}}",
+        "period": "{previous} σε σύγκριση με {current}",
+        "counts": "{metric, select, clicks {Κλικ: {before} → {after}} impressions {Εμφανίσεις: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Επιπλέον σελίδες ({count, number})"
       }
     },
     "operations": {

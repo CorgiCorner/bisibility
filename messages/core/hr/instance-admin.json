@@ -192,6 +192,39 @@
       "lagP50": "Kašnjenje p50",
       "lagP95": "Kašnjenje p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Aktivirano",
+        "no_match": "Nema podudaranja",
+        "skipped_invalid_params": "Nevažeći parametri",
+        "skipped_incomplete_data": "Nepotpuni podaci",
+        "skipped_cooldown_only": "Sva podudaranja na čekanju",
+        "duplicate_prevented": "Duplikat spriječen",
+        "failed": "Nije uspjelo"
+      },
+      "title": "Vrednovanje upozorenja",
+      "description": "Pregledajte rezultate AI Searcha, ažurnost entiteta i veličinu spremljenih podataka upozorenja.",
+      "unavailable": "Dijagnostika vrednovanja upozorenja nije dostupna.",
+      "capHits": "Dosegnut limit stavki",
+      "evidence": "Veličina podataka upozorenja (7 dana)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Ključne riječi maks.",
+      "keywordP95": "Ključne riječi p95",
+      "largest": "Najveći događaj AI Searcha: {rule} · {size}",
+      "issues": "Nedavne pogreške, nevažeća pravila i dosegnuti limiti (7 dana)",
+      "noIssues": "Nema pogrešaka, nevažećih pravila ni dosegnutih limita.",
+      "rule": "Pravilo",
+      "result": "Rezultat",
+      "freshness": "Ažurnost entiteta u Search Consoleu",
+      "noProperties": "Nema aktivnih entiteta s uključenim pravilima AI Searcha.",
+      "property": "Entitet",
+      "lastSuccess": "Zadnji uspjeh",
+      "never": "Još nema uspješnog vrednovanja",
+      "stale": "Starije od 3 dana",
+      "capDetail": "Spremljeno {stored, number} od {matching, number} stavki",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Vremena u zoni {timeZone}",
       "rankChecks": {

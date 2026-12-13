@@ -393,56 +393,62 @@ describe("pending Google OAuth property selection", () => {
     });
   });
 
-  it("persists only a property returned by the connected account", async () => {
-    mocks.prisma.providerConnection.findUnique.mockResolvedValue(null);
-    mocks.prisma.providerConnection.upsert.mockResolvedValue({
-      id: "connection_1",
-      publicId: "conn_abcdefghijklmnopqrstuvwx",
-    });
+  it.each(["sc-domain:example.com", "sc-creator-profile:example.org/channel/ChannelId/"])(
+    "persists %s as returned by the connected account",
+    async (property) => {
+      mocks.listGoogleSites.mockResolvedValue([
+        { siteUrl: property, permissionLevel: "siteOwner" },
+      ]);
+      mocks.prisma.providerConnection.findUnique.mockResolvedValue(null);
+      mocks.prisma.providerConnection.upsert.mockResolvedValue({
+        id: "connection_1",
+        publicId: "conn_abcdefghijklmnopqrstuvwx",
+      });
 
-    await expect(
-      completePendingGooglePropertySelection({
-        projectId: "prj_1",
-        property: "sc-domain:example.com",
-      }),
-    ).resolves.toEqual({ property: "sc-domain:example.com" });
-
-    expect(mocks.encryptSecret).toHaveBeenCalledWith(
-      JSON.stringify({ apiKey: "refresh_token", login: "sc-domain:example.com" }),
-    );
-    expect(mocks.verifyProviderConnectionBeforeSave).toHaveBeenCalledWith({
-      credentials: { apiKey: "refresh_token", login: "sc-domain:example.com" },
-      hasStoredCredentials: false,
-      projectId: "project_1",
-      provider: expect.objectContaining({ id: "gsc", kind: "analytics" }),
-    });
-    expect(mocks.prisma.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
-      mocks.prisma.providerConnection.upsert.mock.invocationCallOrder[0] ?? 0,
-    );
-    expect(mocks.prisma.providerConnection.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({
-        create: expect.objectContaining({
-          credentialsEncrypted: "encrypted_credentials",
-          firstSyncFinishedAt: null,
-          firstSyncRequestedAt: expect.any(Date),
-          firstSyncStartedAt: null,
-          projectId: "project_1",
-          provider: "gsc",
-          publicId: expect.stringMatching(/^conn_[a-z0-9]{24}$/),
-          status: "connected",
+      await expect(
+        completePendingGooglePropertySelection({
+          projectId: "prj_1",
+          property,
         }),
-      }),
-    );
-    expect(mocks.cookieStore.delete).toHaveBeenCalledWith("google_oauth_pending");
-    expect(mocks.writeAudit).toHaveBeenCalledWith(
-      expect.objectContaining({
-        targetId: "conn_abcdefghijklmnopqrstuvwx",
-        targetType: "provider_connection",
-      }),
-      mocks.prisma,
-    );
-    expect(mocks.revalidateProviderViews).toHaveBeenCalledOnce();
-  });
+      ).resolves.toEqual({ property });
+
+      expect(mocks.encryptSecret).toHaveBeenCalledWith(
+        JSON.stringify({ apiKey: "refresh_token", login: property }),
+      );
+      expect(mocks.verifyProviderConnectionBeforeSave).toHaveBeenCalledWith({
+        credentials: { apiKey: "refresh_token", login: property },
+        hasStoredCredentials: false,
+        projectId: "project_1",
+        provider: expect.objectContaining({ id: "gsc", kind: "analytics" }),
+      });
+      expect(mocks.prisma.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+        mocks.prisma.providerConnection.upsert.mock.invocationCallOrder[0] ?? 0,
+      );
+      expect(mocks.prisma.providerConnection.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          create: expect.objectContaining({
+            credentialsEncrypted: "encrypted_credentials",
+            firstSyncFinishedAt: null,
+            firstSyncRequestedAt: expect.any(Date),
+            firstSyncStartedAt: null,
+            projectId: "project_1",
+            provider: "gsc",
+            publicId: expect.stringMatching(/^conn_[a-z0-9]{24}$/),
+            status: "connected",
+          }),
+        }),
+      );
+      expect(mocks.cookieStore.delete).toHaveBeenCalledWith("google_oauth_pending");
+      expect(mocks.writeAudit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          targetId: "conn_abcdefghijklmnopqrstuvwx",
+          targetType: "provider_connection",
+        }),
+        mocks.prisma,
+      );
+      expect(mocks.revalidateProviderViews).toHaveBeenCalledOnce();
+    },
+  );
 
   it("persists the durable Google account email inside encrypted credentials", async () => {
     mocks.decryptSecret.mockReturnValue(

@@ -192,6 +192,39 @@
       "lagP50": "Etterslep p50",
       "lagP95": "Etterslep p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Utløst",
+        "no_match": "Ingen treff",
+        "skipped_invalid_params": "Ugyldige parametere",
+        "skipped_incomplete_data": "Ufullstendige data",
+        "skipped_cooldown_only": "Alle treff i sperreperiode",
+        "duplicate_prevented": "Duplikat forhindret",
+        "failed": "Mislyktes"
+      },
+      "title": "Evaluering av varsler",
+      "description": "Se AI Search-resultater, hvor ferske egenskapene er og størrelsen på lagrede varseldata.",
+      "unavailable": "Diagnostikk for varsler er ikke tilgjengelig.",
+      "capHits": "Elementgrensen nådd",
+      "evidence": "Datastørrelse (7 dager)",
+      "aiMax": "AI Search maks",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Søkeord maks",
+      "keywordP95": "Søkeord p95",
+      "largest": "Største AI Search-hendelse: {rule} · {size}",
+      "issues": "Nylige feil, ugyldige regler og nådde grenser (7 dager)",
+      "noIssues": "Ingen feil, ugyldige regler eller nådde grenser.",
+      "rule": "Regel",
+      "result": "Resultat",
+      "freshness": "Aktualitet for Search Console-områder",
+      "noProperties": "Ingen aktive områder med aktiverte AI Search-regler.",
+      "property": "Område",
+      "lastSuccess": "Siste vellykkede",
+      "never": "Ingen vellykket evaluering ennå",
+      "stale": "Eldre enn 3 dager",
+      "capDetail": "{stored, number} av {matching, number} elementer lagret",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Tider i {timeZone}",
       "rankChecks": {

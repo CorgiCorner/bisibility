@@ -4,6 +4,8 @@ const mocks = vi.hoisted(() => ({
   findFirst: vi.fn(),
   findMany: vi.fn(),
   project: vi.fn(),
+  report: vi.fn(),
+  searchConsole: vi.fn().mockResolvedValue({ status: "not_connected" }),
   topics: vi.fn(),
   competitors: vi.fn(),
 }));
@@ -16,6 +18,12 @@ vi.mock("@/lib/db/prisma", () => ({
     project: { findUnique: mocks.project },
   },
 }));
+
+vi.mock("./search-console-context", () => ({
+  readAiVisibilitySearchConsole: mocks.searchConsole,
+}));
+
+vi.mock("@/lib/observability/server-message", () => ({ reportServerMessage: mocks.report }));
 
 import { AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT } from "../overview-model";
 import { loadAiVisibilityOverview, overviewAnswerWhere } from "./overview";
@@ -79,6 +87,21 @@ describe("loadAiVisibilityOverview", () => {
       projectId: "project",
       promptRevision: { prompt: { topic: { publicId: "ait_abcdefghijklmnopqrstuvwx" } } },
     });
+  });
+
+  it("keeps the overview available when the AI Search read fails", async () => {
+    mocks.findMany.mockResolvedValue([sample("sample_1")]);
+    mocks.searchConsole.mockRejectedValueOnce(new Error("AI Search read failed"));
+    const loaded = await loadAiVisibilityOverview({
+      canAddCompetitor: true,
+      now: new Date("2026-11-10T00:00:00Z"),
+      projectId: "project",
+      query: {},
+      timeZone: "UTC",
+    });
+    expect(loaded.overview.totalAnswers).toBe(1);
+    expect(loaded.searchConsole).toEqual({ status: "waiting" });
+    expect(mocks.report).toHaveBeenCalledOnce();
   });
 
   it("keeps the newest 2,000 answers and reports truncation", async () => {

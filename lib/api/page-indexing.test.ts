@@ -1,5 +1,6 @@
 import "./search-index.test-support";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { errorToolResult, restFailureToolError } from "@/lib/mcp/result";
 import { dispatchMcpTool } from "@/lib/mcp/tools";
 import { propertyQuotaKey, readPropertyQuota } from "@/lib/presence/property-quota";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -145,6 +146,32 @@ describe("stored Page indexing REST and MCP", () => {
       noGoogleCalls();
     },
   );
+  it.each([
+    "get_page_indexing_report",
+    "list_page_indexing_urls",
+    "get_page_indexing_settings",
+    "update_page_indexing_settings",
+    "list_search_index_sitemaps",
+  ])("returns platform_property through the router and MCP for %s", async (name) => {
+    mocks.credentials.mockReturnValue({ login: "sc-creator-profile:example.com/channel/Creator" });
+    const data = await dispatchMcpTool(
+      name,
+      { project_id: projectId, ...(name.startsWith("update") ? { budget_mode: "off" } : {}) },
+      "test",
+    );
+    expect(data).toMatchObject({
+      ok: false,
+      status: 400,
+      payload: { code: "platform_property" },
+    });
+    if (!data || !("payload" in data)) throw new Error("Missing MCP response");
+    expect(errorToolResult(restFailureToolError(data.payload, data.status))).toMatchObject({
+      isError: true,
+      structuredContent: { error: { code: "platform_property", status: 400 } },
+    });
+    expect(mocks.prisma.projectDefaults.upsert).not.toHaveBeenCalled();
+    noGoogleCalls();
+  });
   it("refuses settings without a connection before any write or audit", async () => {
     mocks.prisma.providerConnection.findFirst.mockResolvedValue(null);
     expect((await request("PATCH", "settings", { budget_mode: "off" })).status).toBe(404);

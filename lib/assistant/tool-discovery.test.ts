@@ -53,3 +53,14 @@ test("only writable discovery offers schedule change previews", () => {
     "preview_schedule_change",
   );
 });
+
+test("AI Search and Search Console requests discover the performance read", () => {
+  for (const [text, path] of [
+    ["show AI Overviews clicks", "/project"],
+    ["show performance", "/project/search-console"],
+  ]) {
+    expect(discoverAssistantTools(text, path, [], true).map((tool) => tool.name)).toContain(
+      "get_ai_search_performance",
+    );
+  }
+});

@@ -547,6 +547,24 @@
       "tooMany": "Legfeljebb 50 nevet adhatsz hozzá.",
       "couldNotSave": "Ezeket a neveket nem sikerült menteni.",
       "couldNotPreview": "Ezekről a nevekről nem sikerült előnézetet készíteni."
+    },
+    "searchConsole": {
+      "title": "A Google AI-keresése (Search Console)",
+      "clicks": "AI kattintások",
+      "impressions": "AI megjelenések",
+      "share": "Az AI aránya a webes keresésben",
+      "shareDescription": "Az AI-kattintások aránya az összes webes keresési kattintáson belül azokon a napokon, amelyekre mindkét adat rendelkezésre áll.",
+      "connect": "Csatlakoztassa a Google Search Console-t",
+      "connectHint": "Az AI Keresés a Performance-ben csatlakoztatott Search Console tulajdon adatait használja.",
+      "open": "AI-keresés megnyitása",
+      "waiting": "Erre az időszakra még nincsenek AI-keresési adatok.",
+      "unavailable": "-",
+      "overviewCaption": "A Google az AI Overviews és az AI Mode forgalmát jelenti. A motor- és promptszűrők csak a szintetikus promptok követésére vonatkoznak.",
+      "sourcesCaption": "A Search Console mutatói a saját URL-ekre és a kiválasztott időszakra vonatkoznak. A motor- és promptszűrők csak az idézeteket befolyásolják.",
+      "sourceColumns": {
+        "clicks": "GSC AI kattintások",
+        "impressions": "GSC AI megjelenések"
+      }
     }
   }
 }

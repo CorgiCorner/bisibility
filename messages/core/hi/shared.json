@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "कन्वर्ज़न स्रोत"
     },
+    "aiSearch": {
+      "title": "Google की AI खोज",
+      "clicks": "AI क्लिक्स",
+      "impressions": "AI इंप्रेशन",
+      "ctr": "AI का CTR",
+      "share": "वेब खोज में AI की हिस्सेदारी",
+      "points": "{value} pp",
+      "noData": "कोई डेटा नहीं",
+      "new": "नया",
+      "noProperty": "Google Search Console कनेक्ट करें",
+      "empty": "इस अवधि में कोई AI क्लिक या इंप्रेशन नहीं है।",
+      "topPages": "शीर्ष पेज",
+      "previous": "इसी अवधि के पिछले समय से तुलना",
+      "topRiser": "सबसे ज़्यादा बढ़त वाला पेज",
+      "compareTitle": "AI Search में बदलाव",
+      "compareUnavailable": "इन अवधियों के लिए AI Search के पेज का डेटा अधूरा है।",
+      "subset": "AI Search, वेब खोज का एक हिस्सा है। इसके आँकड़े वेब खोज के कुल में कभी न जोड़ें।",
+      "importing": "AI Search का डेटा अभी आयात हो रहा है।",
+      "openReport": "रिपोर्ट खोलें"
+    },
     "dashboardLayout": {
       "title": "डैशबोर्ड कस्टमाइज़ करें",
       "presentationOnly": "केवल आपके अपने डिस्प्ले के लिए। शेड्यूल और पेड चेक नहीं बदलते।",
@@ -655,6 +675,10 @@
       "widgetError": "यह सेक्शन पढ़ा नहीं जा सका। अन्य सेक्शन उपलब्ध हैं।",
       "span": "{title} की चौड़ाई",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI खोज (GSC)",
+          "description": "Search Console में दिए गए AI Overviews और AI Mode के क्लिक, इंप्रेशन और CTR। Google इन नतीजों के लिए खोज क्वेरी या औसत पोज़िशन की जानकारी नहीं देता।"
+        },
         "organic_kpis": {
           "label": "ऑर्गेनिक मेट्रिक",
           "description": "संग्रहीत ऑर्गेनिक मेट्रिक को उनके वर्ज़न, कवरेज और तुलनीय समूह के साथ पढ़ें।"

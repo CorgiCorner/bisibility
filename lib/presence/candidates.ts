@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/db/prisma";
 import { isActivationRequiredError } from "@/lib/operations/access-error";
-import { gscPropertyContainsUrl } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  assertGscProperty,
+  gscPropertyContainsUrl,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import type { GscSitemapStatus } from "@/lib/providers/analytics/gsc-sitemaps";
 import { inspectionDay } from "./inspection-budget";
 import { discoverSitemapCandidates } from "./sitemap-candidates";
@@ -15,6 +18,7 @@ export async function refreshInspectionCandidates(input: {
   clock?: () => number;
   listSitemaps: () => Promise<GscSitemapStatus[]>;
 }) {
+  assertGscProperty(input.property);
   const targets = await prisma.keyword.findMany({
     select: { targetUrl: true },
     where: { projectId: input.projectId, targetUrl: { not: null } },

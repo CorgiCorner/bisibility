@@ -99,7 +99,7 @@ export function ProjectDashboardPulse({
           ) : (
             <Link
               aria-label={t("actions.settings")}
-              className="inline-flex size-7 items-center justify-center rounded-control border border-border bg-bg-elev text-fg-muted transition-colors hover:border-border-control hover:text-fg"
+              className="inline-flex size-7 items-center justify-center rounded-control border border-border bg-bg-elev text-fg-muted transition-colors hover:border-border-control-hover hover:text-fg"
               href={settingsHref}
               title={t("actions.settings")}
             >

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google’ın istek sınırına ulaşıldı. Daha sonra yeniden deneyin.",
       "googlePropertyTemporary": "Google geçici olarak kullanılamıyor. Yeniden deneyin.",
       "googlePropertyUnknown": "Mülkler yüklenemedi. Yeniden deneyin.",
-      "googlePropertyScope": "Google hesabınızı yeniden bağlayın ve bu uygulama için istenen izinleri onaylayın."
+      "googlePropertyScope": "Google hesabınızı yeniden bağlayın ve bu uygulama için istenen izinleri onaylayın.",
+      "platformProperty": "Platform mülkü"
     },
     "provider": {
       "logo": "{provider} logosu",

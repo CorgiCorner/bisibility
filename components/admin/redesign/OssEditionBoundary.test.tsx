@@ -32,7 +32,7 @@ const sections: Record<(typeof pages)[number], string[]> = {
   OperationsChecks: ["admin-rank-checks", "admin-url-presence"],
   OperationsDataSources: ["admin-data-sources"],
   OperationsTasks: ["Recovery console", "Partial and unresolved evidence"],
-  OperationsNotifications: ["admin-ops-events"],
+  OperationsNotifications: ["admin-ops-events", "admin-alert-evaluations"],
   UsersAccounts: ["Accounts (1)", "oss-account-heading"],
   EmailSendingToday: ["admin-email-allowance"],
   EmailSettings: ["oss-mail-heading", "admin-mail-settings-heading"],

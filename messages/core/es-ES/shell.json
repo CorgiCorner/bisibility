@@ -169,6 +169,12 @@
         "billing": "Revisa el pago o la capacidad disponible de la cuenta del proveedor en «Proveedores».",
         "credentials": "Pide a un propietario del proyecto que actualice las credenciales del proveedor en «Proveedores».",
         "restricted": "Revisa los permisos de la cuenta del proveedor en «Proveedores»."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · bajada en Clics} rise {AI Search · subida en Clics} other {Cambio de métrica de AI Search}}} impressions {{direction, select, drop {AI Search · bajada en Impresiones} rise {AI Search · subida en Impresiones} other {Cambio de métrica de AI Search}}} ctr {{direction, select, drop {AI Search · bajada en CTR} rise {AI Search · subida en CTR} other {Cambio de métrica de AI Search}}} other {Cambio de métrica de AI Search}}",
+        "period": "{previous} frente a {current}",
+        "counts": "{metric, select, clicks {Clics: {before} → {after}} impressions {Impresiones: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Más páginas ({count, number})"
       }
     },
     "operations": {

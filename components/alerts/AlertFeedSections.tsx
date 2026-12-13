@@ -23,6 +23,7 @@ import { SirenIcon as Siren } from "@phosphor-icons/react/dist/csr/Siren";
 import { WarningIcon as Warning } from "@phosphor-icons/react/dist/csr/Warning";
 import type { Icon } from "@phosphor-icons/react/lib";
 import { useFormatter, useTranslations } from "next-intl";
+import { AiSearchAlertPages } from "./AiSearchAlertPages";
 
 const severityOrder: AlertSeverity[] = ["urgent", "warning", "info"];
 
@@ -202,7 +203,7 @@ export function AlertFeedRow({
   const Icon = severityIcons[alert.severity];
 
   return (
-    <article className="flex gap-3.5 border-border border-b px-4.5 py-[15px]">
+    <article className="flex gap-3.5 border-border border-b px-4.5 py-[15px] last:border-b-0">
       <span
         className="mt-0.5 grid h-8.5 w-[34px] shrink-0 place-items-center rounded-control"
         style={{ backgroundColor: meta.background, color: meta.color }}
@@ -211,21 +212,42 @@ export function AlertFeedRow({
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="m-0 text-[13.5px] font-semibold leading-snug">{presentation.headline}</h3>
+          <h3 className="m-0 text-[13.5px] font-semibold leading-snug">
+            {alert.subjectEvent
+              ? t("aiSearch.title", {
+                  metric: alert.subjectEvent.evidence.metric,
+                  direction: alert.subjectEvent.evidence.direction,
+                })
+              : presentation.headline}
+          </h3>
           {unread ? <span className="h-[7px] w-[7px] rounded-full bg-accent" /> : null}
         </div>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans tabular-nums text-xs">
-          <span className="font-semibold text-fg">{presentation.keyword}</span>
-          <span className="inline-flex min-w-0 items-center gap-1.5 text-fg-muted">
-            <span className="truncate">{presentation.previous}</span>
-            <ArrowRight aria-hidden size={10} weight="regular" />
-            <span className="truncate font-semibold text-fg">{presentation.current}</span>
-          </span>
-        </div>
-        <p className="m-0 mt-2 flex items-center gap-1.5 text-[12.5px] text-fg-muted">
-          <Lightbulb weight="regular" aria-hidden className="shrink-0 text-accent-text" size={13} />
-          {presentation.action}
-        </p>
+        {alert.subjectEvent ? (
+          <AiSearchAlertPages
+            evidence={alert.subjectEvent.evidence}
+            subject={alert.subjectEvent.subject}
+          />
+        ) : (
+          <>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans tabular-nums text-xs">
+              <span className="font-semibold text-fg">{presentation.keyword}</span>
+              <span className="inline-flex min-w-0 items-center gap-1.5 text-fg-muted">
+                <span className="truncate">{presentation.previous}</span>
+                <ArrowRight aria-hidden size={10} weight="regular" />
+                <span className="truncate font-semibold text-fg">{presentation.current}</span>
+              </span>
+            </div>
+            <p className="m-0 mt-2 flex items-center gap-1.5 text-[12.5px] text-fg-muted">
+              <Lightbulb
+                weight="regular"
+                aria-hidden
+                className="shrink-0 text-accent-text"
+                size={13}
+              />
+              {presentation.action}
+            </p>
+          </>
+        )}
         {alert.targetUrl && alert.rankingUrl ? (
           <div className="mt-2 grid gap-1 font-sans tabular-nums text-[10.5px] text-fg-muted">
             <span className="truncate">{t("targetUrl", { url: alert.targetUrl })}</span>
@@ -233,10 +255,12 @@ export function AlertFeedRow({
           </div>
         ) : null}
         <div className="mt-2 flex flex-wrap items-center gap-2 font-sans tabular-nums text-[10.5px] text-fg-muted">
-          <FeedMetadataTokens
-            device={deviceLabel(alert.device, t)}
-            metadata={presentation.metadata}
-          />
+          {alert.device ? (
+            <FeedMetadataTokens
+              device={deviceLabel(alert.device, t)}
+              metadata={presentation.metadata}
+            />
+          ) : null}
           <span>{alert.rule}</span>
           <span>{presentation.when}</span>
         </div>
@@ -256,7 +280,7 @@ export function AlertFeedRow({
           canUpdate={canUpdate}
           onSnoozed={onSnoozed}
           alertId={alert.id}
-          ctas={presentation.ctas}
+          ctas={alert.subjectEvent ? [] : presentation.ctas}
           keyword={presentation.keyword}
           onError={onError}
           onSnooze={onSnooze}

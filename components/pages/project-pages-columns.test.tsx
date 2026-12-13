@@ -107,3 +107,18 @@ describe("project page metric cells", () => {
     );
   });
 });
+
+it.each([
+  ["aiClicks", "5"],
+  ["aiImpressions", "200"],
+  ["aiCtr", "0.025"],
+] as const)("uses the optional sortable column contract for %s", (column, value) => {
+  const sources = [pageSource("search_console", "connected")];
+  const row = pageRow({ aiSearch: { clicks: 5, ctr: 0.025, impressions: 200 } });
+  expect(columnAt(sources, column).meta).toMatchObject({ sortable: true, sortField: column });
+  expect(columnAt(sources, column).meta?.lockVisible).toBeUndefined();
+  renderColumns(cell(sources, column, row));
+  expect(screen.getByText(value)).toBeInTheDocument();
+  renderColumns(cell(sources, column));
+  expect(screen.getByText("-")).toBeInTheDocument();
+});

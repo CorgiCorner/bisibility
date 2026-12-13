@@ -42,14 +42,7 @@ function Openers() {
         className={button}
         onClick={() =>
           drawers.openPage({
-            clicks: 0,
-            ctr: 0,
-            engagementRate: null,
-            impressions: 0,
-            keyEvents: null,
             path: storyPageDetail.path,
-            position: 0,
-            sessions: null,
             url: storyPageDetail.url,
           })
         }

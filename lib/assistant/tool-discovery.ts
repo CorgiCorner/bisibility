@@ -40,7 +40,7 @@ const intent: Record<AssistantToolGroup, RegExp> = {
   ai_visibility: /prompt|ai visibility|brand visibility/i,
   site_audit: /audit|site health/i,
   indexing: /index|sitemap/i,
-  traffic: /traffic|search console/i,
+  traffic: /traffic|search console|search-console|ai search|ai overviews?|ai mode/i,
   reports: /report|summary|summarize|context/i,
   saved_views: /saved view|saved keyword/i,
 };

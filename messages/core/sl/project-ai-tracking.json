@@ -547,6 +547,24 @@
       "tooMany": "Dodate lahko največ 50 imen.",
       "couldNotSave": "Teh imen ni bilo mogoče shraniti.",
       "couldNotPreview": "Predogled teh imen ni bil mogoč."
+    },
+    "searchConsole": {
+      "title": "Iskanje Google z UI (Search Console)",
+      "clicks": "AI klikovi",
+      "impressions": "AI prikazi",
+      "share": "Delež UI v spletnem iskanju",
+      "shareDescription": "Delež klikov iz UI med vsemi kliki iz spletnega iskanja v dneh, za katere sta shranjeni obe vrednosti.",
+      "connect": "Poveži Google Search Console",
+      "connectHint": "AI Search uporablja znamko Search Console, povezano v Uspešnost.",
+      "open": "Odpri iskanje z UI",
+      "waiting": "Za to obdobje še ni podatkov o iskanju z UI.",
+      "unavailable": "-",
+      "overviewCaption": "Google poroča o prometu iz AI Overviews in AI Mode. Filtri modelov in pozivov veljajo le za spremljanje sintetičnih pozivov.",
+      "sourcesCaption": "Metrike Search Console veljajo za vaše URL-je v izbranem obdobju. Filtri modelov in pozivov vplivajo samo na navedbe.",
+      "sourceColumns": {
+        "clicks": "GSC AI klikovi",
+        "impressions": "GSC AI prikazi"
+      }
     }
   }
 }

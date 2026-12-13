@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Googlen pyyntöraja täyttyi. Yritä myöhemmin uudelleen.",
       "googlePropertyTemporary": "Google ei ole juuri nyt käytettävissä. Yritä uudelleen.",
       "googlePropertyUnknown": "Omaisuuksia ei voitu ladata. Yritä uudelleen.",
-      "googlePropertyScope": "Yhdistä Google-tilisi uudelleen ja hyväksy sovelluksen pyytämät käyttöoikeudet."
+      "googlePropertyScope": "Yhdistä Google-tilisi uudelleen ja hyväksy sovelluksen pyytämät käyttöoikeudet.",
+      "platformProperty": "Alustaomaisuus"
     },
     "provider": {
       "logo": "{provider}-logo",

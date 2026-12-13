@@ -547,6 +547,24 @@
       "tooMany": "Varat pievienot līdz 50 nosaukumiem.",
       "couldNotSave": "Šos nosaukumus neizdevās saglabāt.",
       "couldNotPreview": "Neizdevās priekšskatīt šos nosaukumus."
+    },
+    "searchConsole": {
+      "title": "Google MI meklēšana (Search Console)",
+      "clicks": "AI klikšķi",
+      "impressions": "AI rādījumi",
+      "share": "MI daļa tīmekļa meklēšanā",
+      "shareDescription": "MI klikšķu īpatsvars no visiem tīmekļa meklēšanas klikšķiem dienās, kad saglabāti abu veidu dati.",
+      "connect": "Pieslēdz Google Search Console",
+      "connectHint": "AI Search izmesto Search Console īpašumu, kas pieslēgts Efektivitātei.",
+      "open": "Atvērt MI meklēšanu",
+      "waiting": "Šim periodam vēl nav MI meklēšanas datu.",
+      "unavailable": "-",
+      "overviewCaption": "Google ziņo par datplūsmu no AI Overviews un AI Mode. Dzinēju un uzvedņu filtri attiecas tikai uz sintētisko uzvedņu izsekošanu.",
+      "sourcesCaption": "Search Console rādītāji attiecas uz jūsu URL izvēlētajā periodā. Dzinēju un uzvedņu filtri ietekmē tikai citātus.",
+      "sourceColumns": {
+        "clicks": "GSC AI klikšķi",
+        "impressions": "GSC AI rādījumi"
+      }
     }
   }
 }

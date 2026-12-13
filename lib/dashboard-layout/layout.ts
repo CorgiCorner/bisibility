@@ -34,6 +34,7 @@ const general: readonly WidgetId[] = [
   "organic_kpis",
   "position_trend",
   "position_distribution",
+  "ai_search_gsc",
   "recent_targets",
   "data_source",
   "by_market",

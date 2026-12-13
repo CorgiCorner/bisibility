@@ -46,7 +46,7 @@ export function GettingStartedNavLink({
         aria-current={active ? "page" : undefined}
         aria-label={collapsed ? progressLabel : undefined}
         className={[
-          "flex h-9 items-center rounded-control border border-border bg-bg-elev text-[13.5px] font-semibold text-fg transition-colors duration-150 hover:border-border-control hover:bg-bg-sunken active:bg-bg-inset focus-visible:-outline-offset-2",
+          "flex h-9 items-center rounded-control border border-border bg-bg-elev text-[13.5px] font-semibold text-fg transition-colors duration-150 hover:border-border-control-hover hover:bg-bg-sunken active:bg-bg-inset focus-visible:-outline-offset-2",
           collapsed
             ? "ml-5.5 mb-2 w-9 justify-center p-0"
             : "ml-2.5 mb-2 w-[calc(100%-10px)] gap-2.5 pr-[11px] pl-[1px]",

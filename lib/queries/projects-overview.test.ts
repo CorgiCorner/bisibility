@@ -1,3 +1,4 @@
+import { encryptSecret } from "@/lib/providers/crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
@@ -79,6 +80,58 @@ describe("getProjectOverviewSnapshot", () => {
     gscFindManyMock.mockResolvedValue([]);
     providerConnectionFindManyMock.mockResolvedValue([]);
     metricPointsFindManyMock.mockResolvedValue([]);
+  });
+
+  it.each([
+    ["HTTPS://Example.org", "https://example.org/"],
+    [
+      "sc-creator-profile:example.com/channel/Creator",
+      "sc-creator-profile:example.com/channel/Creator",
+    ],
+  ])("counts only the current property after switching to %s", async (stored, property) => {
+    const projectId = "internal_1";
+    providerConnectionFindManyMock.mockResolvedValueOnce([
+      {
+        projectId,
+        credentialsEncrypted: encryptSecret(JSON.stringify({ login: stored })),
+        status: "connected",
+      },
+    ]);
+    const date = new Date();
+    const rows = [
+      {
+        projectId,
+        property: "sc-domain:example.com",
+        clicks: 50,
+        date,
+        impressions: 100,
+        position: 5,
+      },
+      { projectId, property, clicks: 8, date, impressions: 20, position: 3 },
+      { projectId: "another_project", property, clicks: 100, date, impressions: 200, position: 8 },
+    ];
+    gscFindManyMock.mockImplementationOnce(async ({ where }) =>
+      rows.filter(
+        (row) =>
+          where.OR?.some(
+            (scope: { projectId: string; property: string }) =>
+              row.projectId === scope.projectId && row.property === scope.property,
+          ) ?? where.projectId.in.includes(row.projectId),
+      ),
+    );
+
+    const result = await getProjectOverviewSnapshot("prj_linear0000000000000001" as never);
+    expect(result?.gsc).toMatchObject({
+      clicks: 8,
+      clicksSeries: [8],
+      connected: true,
+      impressions: 20,
+    });
+    expect(gscFindManyMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ OR: [{ projectId, property }] }),
+      }),
+    );
   });
 
   it("returns snapshot for matching projectRef and null for unknown project", async () => {

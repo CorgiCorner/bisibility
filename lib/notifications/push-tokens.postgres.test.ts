@@ -69,13 +69,14 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)("device push tokens"
     await prisma.notificationPreference.create({
       data: { alertPush: false, projectId: project.id, userId: optedOut },
     });
+    await prisma.user.update({ where: { id: owner }, data: { uiLocale: "pl" } });
     const ownerToken = token();
     await registerPushToken(owner, input(ownerToken));
     await registerPushToken(member, { ...input(token()), bundleId: "com.example.other" });
     await registerPushToken(optedOut, input(token()));
     const recipients = await projectPushRecipients(project.id, "com.example.app");
     expect(recipients).toEqual([
-      { environment: "sandbox", token: ownerToken.toLowerCase(), userId: owner },
+      { environment: "sandbox", locale: "pl", token: ownerToken.toLowerCase(), userId: owner },
     ]);
   });
 

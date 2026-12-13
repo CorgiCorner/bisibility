@@ -1,9 +1,11 @@
+import { keyedAlertDeliveryFields } from "../alerts/keyed-alert-delivery";
 import "server-only";
 
 import { trackedProjectDomain } from "@/lib/schemas/project";
-import { recordSuppressed, reserveDeliveryBudgetOnce } from "../alerts/daily-cap";
+import { loadAlertItemPreviews } from "../alerts/alert-item-previews";
+import { readAlertSubject } from "../alerts/alert-subject";
 import type { AlertDeliveryChannel, AlertExternalDeliveryPayload } from "../alerts/delivery";
-import { sendAlertOverflowNotice } from "../alerts/overflow-notice";
+import { logSkippedAlertEvent, readKeyedAlertEvent } from "../alerts/keyed-alert-event";
 import { alertPushMessage } from "../alerts/push-content";
 import {
   type AlertEmailRecipient,
@@ -12,9 +14,13 @@ import {
 } from "../alerts/recipients";
 import { deliverableAlertWhere } from "../alerts/transitions";
 import { prisma } from "../db/prisma";
-import { isPublicIdOfType } from "../db/public-id";
 import type { PushMessage } from "../notifications/apns";
-import { startAlertDeliveryWorkflow } from "./alert-delivery-client";
+import { type OwnedAlertInput, requireDeliveryPublicId } from "./alert-delivery-identity";
+
+export {
+  reserveAlertDeliveryBudgetActivity,
+  sweepAlertDeliveriesActivity,
+} from "./alert-delivery-admission";
 
 export type AlertDeliveryContext = {
   channels: AlertDeliveryChannel[];
@@ -29,15 +35,6 @@ export type AlertDeliveryContext = {
   triggeredAlertId: string;
   webhookEndpointIds: string[];
 };
-
-type OwnedAlertInput = { alertId: string; deliveryClaimToken: string };
-
-function requireDeliveryPublicId(value: string | null, prefix: "al" | "alr" | "kw" | "prj") {
-  if (!value || !isPublicIdOfType(value, prefix)) {
-    throw new Error(`Alert delivery requires a v3 ${prefix} public ID.`);
-  }
-  return value;
-}
 
 export async function claimAlertDeliveryActivity(input: OwnedAlertInput) {
   const now = new Date();
@@ -106,7 +103,13 @@ export async function loadAlertDeliveryContextActivity(
       beforePosition: true,
       firedAt: true,
       id: true,
+      occurrenceKey: true,
       publicId: true,
+      rankCheckId: true,
+      keywordId: true,
+      subjectKey: true,
+      subjectKind: true,
+      subjectScope: true,
       keyword: {
         select: {
           project: {
@@ -125,6 +128,15 @@ export async function loadAlertDeliveryContextActivity(
       payload: true,
       rule: {
         select: {
+          project: {
+            select: {
+              domain: true,
+              id: true,
+              publicId: true,
+              slackConnection: { select: { enabled: true, id: true } },
+              webhookEndpoints: { select: { id: true } },
+            },
+          },
           channels: true,
           conditionType: true,
           topN: true,
@@ -162,24 +174,46 @@ export async function loadAlertDeliveryContextActivity(
     return null;
   }
 
-  const project = alert.keyword.project;
+  const subject = readAlertSubject(alert);
+  const previews = await loadAlertItemPreviews([alert]);
+  const event = readKeyedAlertEvent(subject, alert.payload, previews.get(alert.id) ?? []);
+  if (!subject || (subject.kind === "keyword" ? !alert.keyword : !event)) {
+    logSkippedAlertEvent("delivery", alert.id, alert.subjectKind);
+    await prisma.triggeredAlert.updateMany({
+      data: { deliveryClaimedAt: null, deliveryClaimToken: null, deliveryState: "skipped" },
+      where: {
+        deliveryClaimToken: input.deliveryClaimToken,
+        deliveryState: "delivering",
+        id: alert.id,
+      },
+    });
+    return null;
+  }
+  const project = alert.keyword?.project ?? alert.rule.project;
   const presentation = payloadStrings(alert.payload);
   const configuredRecipients = resolveAlertRuleRecipients(alert.rule);
   const recipients = await filterAlertEmailRecipients(project.id, configuredRecipients);
-  const payload: AlertExternalDeliveryPayload = {
-    ...presentation,
-    afterPosition: alert.afterPosition,
-    alertId: requireDeliveryPublicId(alert.publicId, "al"),
-    beforePosition: alert.beforePosition,
-    conditionType: alert.rule.conditionType,
-    firedAt: alert.firedAt.toISOString(),
-    keyword: alert.keyword.text,
-    keywordId: requireDeliveryPublicId(alert.keyword.publicId, "kw"),
+  const common = {
     projectDomain: trackedProjectDomain(project.domain) ?? "",
     projectId: requireDeliveryPublicId(project.publicId, "prj"),
     ruleId: requireDeliveryPublicId(alert.rule.publicId, "alr"),
     ruleName: alert.rule.name,
   };
+  const alertId = requireDeliveryPublicId(alert.publicId, "al");
+  const firedAt = alert.firedAt.toISOString();
+  const payload: AlertExternalDeliveryPayload = event
+    ? { ...keyedAlertDeliveryFields(event), alertId, firedAt, ...common }
+    : {
+        ...presentation,
+        afterPosition: alert.afterPosition,
+        alertId,
+        beforePosition: alert.beforePosition,
+        conditionType: alert.rule.conditionType,
+        firedAt,
+        keyword: alert.keyword?.text ?? "",
+        keywordId: requireDeliveryPublicId(alert.keyword?.publicId ?? null, "kw"),
+        ...common,
+      };
   return {
     channels: alert.rule.channels,
     emailRecipientsConfigured: configuredRecipients.length > 0,
@@ -192,120 +226,4 @@ export async function loadAlertDeliveryContextActivity(
     triggeredAlertId: alert.id,
     webhookEndpointIds: project.webhookEndpoints.map(({ id }) => id),
   };
-}
-
-export async function reserveAlertDeliveryBudgetActivity(input: OwnedAlertInput) {
-  const alert = await prisma.triggeredAlert.findFirst({
-    select: {
-      keyword: {
-        select: {
-          project: {
-            select: {
-              id: true,
-              publicId: true,
-              slackConnection: { select: { enabled: true, id: true } },
-              webhookEndpoints: {
-                where: { enabled: true },
-                select: { hmacSecret: true, id: true, url: true },
-              },
-            },
-          },
-        },
-      },
-      rule: {
-        select: {
-          channels: true,
-          id: true,
-          publicId: true,
-          name: true,
-        },
-      },
-    },
-    where: {
-      deliveryClaimToken: input.deliveryClaimToken,
-      deliveryState: "delivering",
-      id: input.alertId,
-    },
-  });
-  if (!alert) return { granted: false };
-
-  const now = new Date();
-  const budget = await reserveDeliveryBudgetOnce({
-    alertId: input.alertId,
-    deliveryClaimToken: input.deliveryClaimToken,
-    deliveryState: "delivering",
-    now,
-    ruleId: alert.rule.id,
-  });
-  if (budget.granted) return { granted: true };
-
-  const suppression = await prisma.triggeredAlert.updateMany({
-    data: {
-      deliveryClaimedAt: null,
-      deliveryClaimToken: null,
-      deliveryState: "suppressed",
-    },
-    where: {
-      deliveryClaimToken: input.deliveryClaimToken,
-      deliveryState: "delivering",
-      id: input.alertId,
-    },
-  });
-  if (suppression.count === 0) return { granted: false };
-  const suppressed = await recordSuppressed(alert.rule.id, now, 1);
-  if (suppressed.overflowNoticeDue) {
-    await sendAlertOverflowNotice({
-      channels: alert.rule.channels,
-      projectId: alert.keyword.project.id,
-      projectPublicId: requireDeliveryPublicId(alert.keyword.project.publicId, "prj"),
-      ruleId: alert.rule.id,
-      rulePublicId: requireDeliveryPublicId(alert.rule.publicId, "alr"),
-      ruleName: alert.rule.name,
-      slackConnection: alert.keyword.project.slackConnection,
-      suppressedCount: 1,
-      webhooks: alert.keyword.project.webhookEndpoints,
-    });
-  }
-  return { granted: false };
-}
-
-export async function sweepAlertDeliveriesActivity(): Promise<{
-  scanned: number;
-  started: number;
-}> {
-  const now = Date.now();
-  const staleCandidates = {
-    OR: [
-      { deliveryState: "pending" as const, firedAt: { lt: new Date(now - 2 * 60_000) } },
-      {
-        deliveryClaimedAt: { lt: new Date(now - 60 * 60_000) },
-        deliveryState: "delivering" as const,
-      },
-    ],
-  };
-  await prisma.triggeredAlert.updateMany({
-    data: {
-      deliveryClaimedAt: null,
-      deliveryClaimToken: null,
-      deliveryState: "skipped",
-    },
-    where: { AND: [staleCandidates, { NOT: deliverableAlertWhere(new Date(now)) }] },
-  });
-  const alerts = await prisma.triggeredAlert.findMany({
-    orderBy: { firedAt: "asc" },
-    select: { id: true },
-    take: 100,
-    where: {
-      AND: [staleCandidates, deliverableAlertWhere(new Date(now))],
-    },
-  });
-  let started = 0;
-  for (const { id } of alerts) {
-    await startAlertDeliveryWorkflow(id)
-      .then(() => {
-        started += 1;
-      })
-      .catch(() => undefined);
-  }
-  return { scanned: alerts.length, started };
 }

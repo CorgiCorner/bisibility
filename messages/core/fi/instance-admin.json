@@ -192,6 +192,39 @@
       "lagP50": "Viive p50",
       "lagP95": "Viive p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Laukaistu",
+        "no_match": "Ei osumia",
+        "skipped_invalid_params": "Virheelliset parametrit",
+        "skipped_incomplete_data": "Puutteelliset tiedot",
+        "skipped_cooldown_only": "Kaikki osumat odotusajalla",
+        "duplicate_prevented": "Toisto estetty",
+        "failed": "Epäonnistui"
+      },
+      "title": "Hälytysten arvioinnit",
+      "description": "Tarkista AI Search -tulokset, sivustojen ajantasaisuus ja tallennettujen hälytystietojen koko.",
+      "unavailable": "Hälytysten arviointidiagnostiikka ei ole saatavilla.",
+      "capHits": "Kohderaja saavutettu",
+      "evidence": "Hälytystietojen koko (7 päivää)",
+      "aiMax": "AI Search enint.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Avainsanat enint.",
+      "keywordP95": "Avainsanat p95",
+      "largest": "Suurin AI Search -tapahtuma: {rule} · {size}",
+      "issues": "Viimeisimmät virheet, virheelliset säännöt ja saavutetut rajat (7 päivää)",
+      "noIssues": "Ei virheitä, virheellisiä sääntöjä tai saavutettuja rajoja.",
+      "rule": "Sääntö",
+      "result": "Tulos",
+      "freshness": "Search Console -sivustojen ajantasaisuus",
+      "noProperties": "Ei aktiivisia sivustoja, joilla olisi käytössä AI Search -sääntöjä.",
+      "property": "Sivusto",
+      "lastSuccess": "Viimeisin onnistunut",
+      "never": "Ei vielä onnistunutta arviointia",
+      "stale": "Yli 3 päivää vanha",
+      "capDetail": "Tallennettu {stored, number}/{matching, number} kohdetta",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Ajat aikavyöhykkeessä {timeZone}",
       "rankChecks": {

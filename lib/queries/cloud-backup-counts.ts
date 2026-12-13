@@ -1,5 +1,6 @@
 import "server-only";
 
+import { keywordAlertRuleWhere } from "@/lib/alerts/keyword-rule-filter";
 import { whereExecutedChecks } from "@/lib/checks/status";
 import { prisma } from "@/lib/db/prisma";
 import {
@@ -13,7 +14,8 @@ export async function getCloudBackupCounts(projectId: string): Promise<CloudBack
   const { actor, project } = await requireReadableProject(projectId);
   const projectWhere = { where: { projectId: project.id } };
   const loaders = {
-    alertRules: () => prisma.alertRule.count(projectWhere),
+    alertRules: () =>
+      prisma.alertRule.count({ where: { ...projectWhere.where, ...keywordAlertRuleWhere } }),
     competitors: () => prisma.competitor.count(projectWhere),
     keywords: () => prisma.keyword.count(projectWhere),
     notificationPreferences: () =>

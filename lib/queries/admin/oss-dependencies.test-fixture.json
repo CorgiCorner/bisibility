@@ -106,7 +106,16 @@
     "lib/queries/instance-admin-operational.ts",
     "lib/queries/admin/oss-access.ts"
   ],
+  "lib/queries/admin/alert-evaluation-data.ts": [
+    "lib/alerts/ai-search-evidence.ts",
+    "lib/alerts/ai-search-rule-params.ts",
+    "lib/db/prisma.ts",
+    "lib/generated/prisma/client.ts",
+    "lib/queries/admin/alert-evaluation-types.ts"
+  ],
+  "lib/queries/admin/alert-evaluation-types.ts": [],
   "lib/queries/instance-admin-operational.ts": [
+    "lib/queries/admin/alert-evaluation-data.ts",
     "lib/db/prisma.ts",
     "lib/ops/config.ts",
     "lib/ops/heartbeat-operational.ts",

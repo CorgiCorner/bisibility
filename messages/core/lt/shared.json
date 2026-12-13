@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konversijų šaltinis"
     },
+    "aiSearch": {
+      "title": "Google DI paieška",
+      "clicks": "AI spustelėjimai",
+      "impressions": "AI rodymai",
+      "ctr": "DI rezultatų CTR",
+      "share": "DI dalis žiniatinklio paieškoje",
+      "points": "{value} pp",
+      "noData": "Duomenų nėra",
+      "new": "Nauja",
+      "noProperty": "Prisijungti prie Google Search Console",
+      "empty": "Šiame laikotarpyje nėra AI paspaudimų ar rodymų.",
+      "topPages": "Populiariausi puslapiai",
+      "previous": "palyginti su ankstesniu tokios pat trukmės laikotarpiu",
+      "topRiser": "Sparčiausiai augantis puslapis",
+      "compareTitle": "AI Search pokyčiai",
+      "compareUnavailable": "Šių laikotarpių AI Search puslapių duomenys neišsamūs.",
+      "subset": "AI Search yra žiniatinklio paieškos dalis. Niekada nepridėkite jos duomenų prie bendrų žiniatinklio paieškos rodiklių.",
+      "importing": "AI Search duomenys vis dar importuojami.",
+      "openReport": "Atidaryti ataskaitą"
+    },
     "dashboardLayout": {
       "title": "Tinkinti skydelį",
       "presentationOnly": "Taikoma tik jūsų rodiniui. Grafikai ir mokamos patikros nesikeičia.",
@@ -655,6 +675,10 @@
       "widgetError": "Šios skilties nepavyko nuskaityti. Kitos skiltys lieka pasiekiamos.",
       "span": "Plotis: {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "DI paieška (GSC)",
+          "description": "AI Overviews ir AI Mode paspaudimai, parodymai ir CTR pagal Search Console duomenis. Google neteikia šių rezultatų paieškos užklausų ar vidutinės pozicijos."
+        },
         "organic_kpis": {
           "label": "Organiniai rodikliai",
           "description": "Išsaugoti organiniai rodikliai su jų versija, aprėptimi ir palyginamąja grupe."

@@ -143,3 +143,13 @@ describe("project pages URL state", () => {
     expect(period.window.current.end < period.window.current.start).toBe(false);
   });
 });
+
+it.each(["cited_with_clicks", "high_impressions_low_ctr"] as const)(
+  "round-trips the AI filter %s and AI sort across the URL",
+  (ai) => {
+    const query = parseProjectPagesQuery({ ai, sort: "aiCtr" });
+    expect(query).toMatchObject({ ai, sort: "aiCtr" });
+    expect(projectPagesSearchParams(query).toString()).toBe(`sort=aiCtr&ai=${ai}`);
+    expect(parseProjectPagesQuery({ ai: "unknown" }).ai).toBeUndefined();
+  },
+);

@@ -64,7 +64,7 @@ export function TrackingDefaultsFields({
       {defaultCollapsed ? (
         <button
           aria-expanded={isOpen}
-          className="flex w-full items-center justify-between gap-3 rounded-control border border-border bg-bg-subtle px-3.5 py-2.5 text-left transition-colors hover:border-border-control"
+          className="flex w-full items-center justify-between gap-3 rounded-control border border-border bg-bg-subtle px-3.5 py-2.5 text-left transition-colors hover:border-border-control-hover"
           data-testid="tracking-defaults-toggle"
           onClick={() => setExpanded((current) => !current)}
           type="button"

@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "전환 소스"
     },
+    "aiSearch": {
+      "title": "Google AI 검색",
+      "clicks": "AI 클릭",
+      "impressions": "AI 노출 수",
+      "ctr": "AI 검색 CTR",
+      "share": "웹 검색에서 AI가 차지하는 비중",
+      "points": "{value} pp",
+      "noData": "데이터 없음",
+      "new": "신규",
+      "noProperty": "Google Search Console 연결",
+      "empty": "이 기간 동안 AI 클릭 또는 노출 수가 없습니다.",
+      "topPages": "상위 페이지",
+      "previous": "같은 길이의 직전 기간 대비",
+      "topRiser": "가장 많이 증가한 페이지",
+      "compareTitle": "AI Search 변화량",
+      "compareUnavailable": "이 기간의 AI Search 페이지 데이터가 불완전합니다.",
+      "subset": "AI Search는 웹 검색의 일부입니다. AI Search 수치를 웹 검색 합계에 더하지 마세요.",
+      "importing": "AI Search 데이터를 아직 가져오는 중입니다.",
+      "openReport": "리포트 열기"
+    },
     "dashboardLayout": {
       "title": "대시보드 맞춤 설정",
       "presentationOnly": "내 화면에만 적용돼요. 스케줄과 유료 조회는 변경되지 않아요.",
@@ -655,6 +675,10 @@
       "widgetError": "이 섹션을 불러오지 못했어요. 다른 섹션은 계속 이용할 수 있어요.",
       "span": "{title} 너비",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI 검색 (GSC)",
+          "description": "Search Console에서 제공하는 AI Overviews 및 AI Mode의 클릭수, 노출수, CTR입니다. Google은 이 결과의 검색어와 평균 순위를 제공하지 않습니다."
+        },
         "organic_kpis": {
           "label": "자연 검색 지표",
           "description": "저장된 자연 검색 지표를 버전, 커버리지, 비교 가능한 코호트와 함께 조회해요."

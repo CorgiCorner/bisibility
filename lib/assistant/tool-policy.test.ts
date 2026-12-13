@@ -10,10 +10,10 @@ import {
   findAssistantTool,
 } from "./tool-policy";
 
-test("each canonical tool has exactly one policy and exclusions are explicit", () => {
+test("each served tool has exactly one policy and exclusions are explicit", () => {
   expect(canonicalTools).toHaveLength(154);
-  expect(ASSISTANT_TOOL_POLICY).toHaveLength(canonicalTools.length);
-  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(154);
+  expect(ASSISTANT_TOOL_POLICY).toHaveLength(155);
+  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(155);
   for (const entry of ASSISTANT_TOOL_POLICY) {
     expect(["read", "paid", "mutation", "destructive", "excluded"]).toContain(entry.category);
     if (entry.category === "excluded") expect(EXCLUDED_ASSISTANT_TOOLS).toContain(entry.tool.name);
@@ -36,6 +36,7 @@ test("paid, mutations, destructive tools and sensitive routes remain distinct", 
   expect(findAssistantTool("estimate_keyword_research_cost")?.category).toBe("read");
   expect(findAssistantTool("list_keywords")?.category).toBe("read");
   expect(findAssistantTool("get_search_performance_totals")?.category).toBe("read");
+  expect(findAssistantTool("get_ai_search_performance")?.category).toBe("read");
   expect(findAssistantTool("add_keywords")?.category).toBe("mutation");
   expect(findAssistantTool("bulk_update_keywords")?.category).toBe("destructive");
   expect(findAssistantTool("create_api_key")?.category).toBe("excluded");

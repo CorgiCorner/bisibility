@@ -547,6 +547,24 @@
       "tooMany": "Kamu bisa menambahkan hingga 50 nama.",
       "couldNotSave": "Gagal menyimpan nama ini.",
       "couldNotPreview": "Gagal menampilkan pratinjau nama ini."
+    },
+    "searchConsole": {
+      "title": "Penelusuran AI Google (Search Console)",
+      "clicks": "Klik AI",
+      "impressions": "Tayangan AI",
+      "share": "Porsi AI dalam Penelusuran Web",
+      "shareDescription": "Porsi klik AI dari semua klik Penelusuran Web pada hari saat kedua data tersimpan.",
+      "connect": "Hubungkan Google Search Console",
+      "connectHint": "AI Search menggunakan properti Search Console yang terhubung di Performa.",
+      "open": "Buka Penelusuran AI",
+      "waiting": "Belum ada data Penelusuran AI untuk periode ini.",
+      "unavailable": "-",
+      "overviewCaption": "Google melaporkan traffic dari AI Overviews dan AI Mode. Filter mesin dan prompt hanya berlaku untuk pelacakan prompt sintetis.",
+      "sourcesCaption": "Metrik Search Console mencakup URL milik Anda dalam periode terpilih. Filter mesin dan prompt hanya memengaruhi kutipan.",
+      "sourceColumns": {
+        "clicks": "GSC Klik AI",
+        "impressions": "GSC Tayangan AI"
+      }
     }
   }
 }

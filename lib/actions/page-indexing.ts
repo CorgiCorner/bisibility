@@ -3,7 +3,10 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import { consume } from "@/lib/api/ratelimit";
 import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { assertRequestAccess, withRequestAccessScope } from "@/lib/operations/access-extension";
-import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  GscPlatformPropertyError,
+  GscPropertyUrlError,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import { requireReadableProject } from "@/lib/queries/_auth";
 import { searchConsolePath } from "@/lib/routing/app-path";
 import { errorLogFields } from "@/lib/search-index/error-log-fields";
@@ -11,7 +14,7 @@ import { notIndexedUrlsCsv } from "@/lib/search-index/not-indexed-csv";
 import { readProjectSitemaps } from "@/lib/search-index/read-sitemaps";
 import { searchIndexInspectionSchema } from "@/lib/search-index/schema";
 import { connectionForProject, inspectSearchIndexUrls } from "@/lib/search-index/service";
-import type { InspectionFeedback } from "@/lib/search-index/ui-model";
+import type { InspectionFeedback, ReadSitemapsAction } from "@/lib/search-index/ui-model";
 import { storedIndexingDetail } from "@/lib/search-index/ui-storage";
 import { pageIndexingTableQuerySchema } from "@/lib/search-index/url-page";
 import { listPageIndexingUrls } from "@/lib/search-index/urls";
@@ -48,6 +51,8 @@ export async function inspectPageIndexingUrls(input: unknown): Promise<Inspectio
   } catch (error) {
     if (isActivationRequiredError(error))
       return urls.map((url) => ({ url, status: "failure", reason: "activation_required" }));
+    if (error instanceof GscPlatformPropertyError)
+      return urls.map((url) => ({ url, status: "failure", reason: error.code }));
     if (error instanceof GscPropertyUrlError)
       return urls.map((url) => ({ url, status: "outside" }));
     // Provider details can contain sensitive transport context; expose only catalog keys.
@@ -74,9 +79,7 @@ export async function exportNotIndexedUrls(input: unknown) {
   return notIndexedUrlsCsv(project.id);
 }
 
-export async function readPageIndexingSitemaps(
-  input: unknown,
-): Promise<{ status: "ok" | "rate_limited" | "error" | "activation_required" }> {
+export async function readPageIndexingSitemaps(input: unknown): ReturnType<ReadSitemapsAction> {
   const { projectId } = z.object({ projectId: projectRef }).parse(input);
   const { project } = await requireReadableProject(projectId);
   try {
@@ -95,6 +98,7 @@ export async function readPageIndexingSitemaps(
     });
   } catch (error) {
     if (isActivationRequiredError(error)) return { status: "activation_required" };
+    if (error instanceof GscPlatformPropertyError) return { status: error.code };
     console.error("[search-index] sitemap read failed", {
       ...errorLogFields(error),
       projectId: project.id,

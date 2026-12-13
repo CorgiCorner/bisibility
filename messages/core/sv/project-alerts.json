@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} accepterade ({failed, plural, one {# misslyckad} other {# misslyckade}}, {unknown, plural, one {# okänd} other {# okända}})",
       "attemptStatusPartial": "Delvis",
       "acceptanceUnknown": "Okänt om leveransen accepterades",
-      "partialDelivery": "Delvis accepterad"
+      "partialDelivery": "Delvis accepterad",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klick minskade} rise {AI Search · Klick ökade} other {Förändring av AI Search-mått}}} impressions {{direction, select, drop {AI Search · Visningar minskade} rise {AI Search · Visningar ökade} other {Förändring av AI Search-mått}}} ctr {{direction, select, drop {AI Search · CTR minskade} rise {AI Search · CTR ökade} other {Förändring av AI Search-mått}}} other {Förändring av AI Search-mått}}",
+        "period": "{previous} jämfört med {current}",
+        "counts": "{metric, select, clicks {Klick: {before} → {after}} impressions {Visningar: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Webb",
+          "webMultimodal": "Webb (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search-varningar ({count, number})",
+        "digestBody": "{title} · Förhandsvisning från {surface}: {page} · {values}",
+        "deliveryAction": "Öppna Varningar för att granska de berörda sidorna.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "{count, number} fler sidor i Varningar",
+        "more": "Ytterligare {count, number} sidor"
+      },
+      "digestLabels": {
+        "rule": "Regel",
+        "project": "Projekt",
+        "condition": "Villkor"
+      }
     },
     "delivery": {
       "deadLetter": "Misslyckad / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Aktiv",
       "statusPaused": "Pausad",
       "statusLearning": "Inlärning",
-      "statusSetup": "Behöver konfigureras"
+      "statusSetup": "Behöver konfigureras",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klick minskade · {percent, number}%} rise {AI Search · Klick ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Visningar minskade · {percent, number}%} rise {AI Search · Visningar ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR minskade · {percent, number}%} rise {AI Search · CTR ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} other {Förändring av AI Search-mått · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dagar"
     },
     "drawer": {
       "savePaused": "Spara pausad",
@@ -225,7 +249,40 @@
       "keepEditing": "Fortsätt redigera",
       "discard": "Kassera ändringar",
       "savePending": "Ändringarna sparas fortfarande. Vänta på resultatet innan du stänger.",
-      "recipientsSummary": "Mottagare: {recipients}"
+      "recipientsSummary": "Mottagare: {recipients}",
+      "aiSearch": {
+        "title": "Förändring av AI Search-mått",
+        "activePropertyRequired": "Välj en aktiv webbplatsegendom.",
+        "threshold": "Tröskel (%)",
+        "period": "Utvärderas efter synkronisering, separat per sida och söktyp.",
+        "property": "Egendom",
+        "chooseProperty": "Välj mål",
+        "metricLabel": "Mått",
+        "metric": {
+          "clicks": "Klick",
+          "impressions": "Visningar",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Riktning",
+        "direction": {
+          "drop": "Minskning",
+          "rise": "Ökning"
+        },
+        "windowLabel": "Jämförelseperiod",
+        "days": "{days, number} dagar",
+        "minimum": {
+          "clicks": "Minsta antal klick i den tidigare perioden",
+          "impressions": "Minsta antal exponeringar i den tidigare perioden"
+        },
+        "help": "Regeln utlöses när sidan når den lägsta trafiknivån i den tidigare perioden och måttet ändras minst med tröskelvärdet i vald riktning. CTR-förändringen är relativ, inte i procentenheter.",
+        "errors": {
+          "metric": "Välj ett mätvärde.",
+          "direction": "Välj en riktning.",
+          "window": "Välj en period på 7 eller 28 dagar.",
+          "threshold": "Ange ett helt procenttal mellan 1 och {max, number}.",
+          "minimum": "Ange ett heltal mellan 0 och {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Händelser: alert.fired, alert.digest och alert.daily_cap_reached. Varje aktiverad slutpunkt i det här projektet tar emot alla bevakningar via webhook-kanalen. HMAC-hemligheten lagras krypterad. Den kan anges men inte läsas ut.",

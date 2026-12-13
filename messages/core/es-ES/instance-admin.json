@@ -192,6 +192,39 @@
       "lagP50": "Retardo p50",
       "lagP95": "Retardo p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Activada",
+        "no_match": "Sin coincidencias",
+        "skipped_invalid_params": "Parámetros no válidos",
+        "skipped_incomplete_data": "Datos incompletos",
+        "skipped_cooldown_only": "Todas las coincidencias en espera",
+        "duplicate_prevented": "Duplicado evitado",
+        "failed": "Error"
+      },
+      "title": "Evaluación de alertas",
+      "description": "Consulta los resultados de AI Search, la vigencia de las propiedades y el tamaño de los datos de las alertas.",
+      "unavailable": "El diagnóstico de evaluación de alertas no está disponible.",
+      "capHits": "Límite de elementos alcanzado",
+      "evidence": "Tamaño de los datos (7 días)",
+      "aiMax": "AI Search máx.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Palabras clave máx.",
+      "keywordP95": "Palabras clave p95",
+      "largest": "Evento de AI Search más grande: {rule} · {size}",
+      "issues": "Últimos fallos, reglas no válidas y límites alcanzados (7 días)",
+      "noIssues": "No hay fallos, reglas no válidas ni límites alcanzados.",
+      "rule": "Regla",
+      "result": "Resultado",
+      "freshness": "Vigencia de las propiedades de Search Console",
+      "noProperties": "No hay propiedades activas con reglas de AI Search habilitadas.",
+      "property": "Propiedad",
+      "lastSuccess": "Último éxito",
+      "never": "Sin evaluaciones correctas",
+      "stale": "Hace más de 3 días",
+      "capDetail": "{stored, number} de {matching, number} elementos guardados",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Horas en {timeZone}",
       "rankChecks": {

@@ -547,6 +547,24 @@
       "tooMany": "Du kannst bis zu 50 Namen hinzufügen.",
       "couldNotSave": "Diese Namen konnten nicht gespeichert werden.",
       "couldNotPreview": "Diese Namen konnten nicht in der Vorschau geprüft werden."
+    },
+    "searchConsole": {
+      "title": "Google KI-Suche (Search Console)",
+      "clicks": "KI-Klicks",
+      "impressions": "KI-Impressionen",
+      "share": "KI-Anteil an der Websuche",
+      "shareDescription": "Anteil der KI-Klicks an allen Klicks der Websuche an Tagen, für die beide Werte vorliegen.",
+      "connect": "Google Search Console verbinden",
+      "connectHint": "Die KI-Suche verwendet die Property, die unter „Leistung“ mit Search Console verbunden ist.",
+      "open": "KI-Suche öffnen",
+      "waiting": "Für diesen Zeitraum liegen noch keine Daten zur KI-Suche vor.",
+      "unavailable": "-",
+      "overviewCaption": "Google meldet Zugriffe aus AI Overviews und AI Mode. Filter für Modelle und Prompts gelten nur für das synthetische Prompt-Tracking.",
+      "sourcesCaption": "Die Search Console zeigt Werte für eigene URLs im gewählten Zeitraum. Filter für Modelle und Prompts ändern nur die Zitate.",
+      "sourceColumns": {
+        "clicks": "GSC KI-Klicks",
+        "impressions": "GSC KI-Impressionen"
+      }
     }
   }
 }

@@ -169,6 +169,12 @@
         "billing": "Ellenőrizd a szolgáltatói fiók fizetését vagy elérhető kapacitását a Szolgáltatók oldalon.",
         "credentials": "Kérj meg egy projekttulajdonost, hogy frissítse a szolgáltatói hitelesítő adatokat a Szolgáltatók oldalon.",
         "restricted": "Ellenőrizd a szolgáltatói fiók jogosultságait a Szolgáltatók oldalon."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Kattintások csökkent} rise {AI Search · Kattintások nőtt} other {AI Search-mutató változása}}} impressions {{direction, select, drop {AI Search · Megjelenítések csökkent} rise {AI Search · Megjelenítések nőtt} other {AI Search-mutató változása}}} ctr {{direction, select, drop {AI Search · CTR csökkent} rise {AI Search · CTR nőtt} other {AI Search-mutató változása}}} other {AI Search-mutató változása}}",
+        "period": "{previous} és {current} összehasonlítása",
+        "counts": "{metric, select, clicks {Kattintások: {before} → {after}} impressions {Megjelenítések: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "További oldalak ({count, number})"
       }
     },
     "operations": {

@@ -1,5 +1,6 @@
 "use client";
 import { parseLocale } from "@/i18n/config";
+import { readSerializedKeyedAlertEvent } from "@/lib/alerts/keyed-alert-event";
 import { evidenceRunsPath } from "@/lib/checks/evidence-runs-query";
 import { summaryRunsHref } from "@/lib/notifications/check-summaries/details-model";
 import { formatCheckWindowLabel } from "@/lib/notifications/check-summaries/window-label";
@@ -13,6 +14,7 @@ import { WarningCircleIcon as WarningCircle } from "@phosphor-icons/react/dist/c
 import type { Icon } from "@phosphor-icons/react/lib";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { NotificationAiSearchDetail } from "./NotificationAiSearchDetail";
 import { useViewerTimeZone } from "./use-viewer-time-zone";
 
 type NotificationKind = "check" | "error" | "rank" | "system" | "team";
@@ -93,7 +95,14 @@ export function NotificationRow({
       ? item.payload
       : {};
   const summary = item.type === "manual_run_summary" || item.type === "scheduled_window_summary";
-  let title = item.title;
+  // An unknown subject or evidence keeps the stored title and is never drawn as a keyword.
+  const keyedEvent = item.type === "alert_fired" ? readSerializedKeyedAlertEvent(data) : null;
+  let title = keyedEvent
+    ? t("aiSearch.title", {
+        metric: keyedEvent.evidence.metric,
+        direction: keyedEvent.evidence.direction,
+      })
+    : item.title;
   let runsHref: string | null = null;
   const incidents = Array.isArray(data.linkedIncidentIds)
     ? data.linkedIncidentIds.filter((id): id is string => typeof id === "string")
@@ -180,7 +189,7 @@ export function NotificationRow({
             summary && "min-h-4 break-words leading-4 tabular-nums",
           )}
         >
-          {detail}
+          {keyedEvent ? <NotificationAiSearchDetail evidence={keyedEvent.evidence} /> : detail}
         </span>
       </span>
       <span className="flex flex-none flex-col items-end gap-[5px]">

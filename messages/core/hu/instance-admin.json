@@ -192,6 +192,39 @@
       "lagP50": "Késés p50",
       "lagP95": "Késés p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Aktiválva",
+        "no_match": "Nincs egyezés",
+        "skipped_invalid_params": "Érvénytelen paraméterek",
+        "skipped_incomplete_data": "Hiányos adatok",
+        "skipped_cooldown_only": "Minden találat várakozási időben",
+        "duplicate_prevented": "Ismétlés megakadályozva",
+        "failed": "Sikertelen"
+      },
+      "title": "Riasztások kiértékelése",
+      "description": "Ellenőrizze az AI Search eredményeit, a tulajdonok frissességét és a tárolt riasztási adatok méretét.",
+      "unavailable": "A riasztások kiértékelési diagnosztikája nem érhető el.",
+      "capHits": "Tételkorlát elérve",
+      "evidence": "Riasztási adatok mérete (7 nap)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Kulcsszavak max.",
+      "keywordP95": "Kulcsszavak p95",
+      "largest": "Legnagyobb AI Search-esemény: {rule} · {size}",
+      "issues": "Legutóbbi hibák, érvénytelen szabályok és elért korlátok (7 nap)",
+      "noIssues": "Nincs hiba, érvénytelen szabály vagy elért korlát.",
+      "rule": "Szabály",
+      "result": "Eredmény",
+      "freshness": "Search Console-tulajdonok frissessége",
+      "noProperties": "Nincs aktív tulajdon engedélyezett AI Search-szabállyal.",
+      "property": "Tulajdon",
+      "lastSuccess": "Utolsó siker",
+      "never": "Még nem volt sikeres kiértékelés",
+      "stale": "3 napnál régebbi",
+      "capDetail": "{stored, number} tétel tárolva összesen {matching, number} tételből",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Időpontok időzónája: {timeZone}",
       "rankChecks": {

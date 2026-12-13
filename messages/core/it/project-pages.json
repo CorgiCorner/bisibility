@@ -358,6 +358,16 @@
       "empty": "Nessuna pagina corrispondente da esportare.",
       "tooLarge": "Questa vista ha più di {count, number} pagine. Restringi la ricerca o i filtri, poi esporta di nuovo. Nessun file è stato scaricato.",
       "failed": "Non è stato possibile esportare le pagine. Riprova."
+    },
+    "aiSearch": {
+      "aiClicks": "Clic da IA",
+      "aiImpressions": "Impressioni da IA",
+      "aiCtr": "CTR da IA",
+      "all": "Tutte le pagine",
+      "cited_with_clicks": "Citazioni e clic da IA",
+      "high_impressions_low_ctr": "Molte impressioni IA, CTR basso",
+      "filtersLabel": "Filtra le pagine per segnale",
+      "source": "Ricerca con IA di Google (Search Console)"
     }
   }
 }

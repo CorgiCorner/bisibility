@@ -547,6 +547,24 @@
       "tooMany": "En fazla 50 ad ekleyebilirsiniz.",
       "couldNotSave": "Bu adlar kaydedilemedi.",
       "couldNotPreview": "Bu adlar önizlenemedi."
+    },
+    "searchConsole": {
+      "title": "Google’da yapay zekâ ile arama (Search Console)",
+      "clicks": "AI tıklamaları",
+      "impressions": "AI gösterimleri",
+      "share": "Web aramasında yapay zekâ payı",
+      "shareDescription": "Her iki değerin de kaydedildiği günlerde yapay zekâ tıklamalarının tüm web araması tıklamalarına oranı.",
+      "connect": "Google Search Console'ı Bağla",
+      "connectHint": "AI Arama, Performans bölümünde bağlanmış Search Console mülkünü kullanır.",
+      "open": "AI aramasını aç",
+      "waiting": "Bu dönem için henüz AI arama verisi yok.",
+      "unavailable": "-",
+      "overviewCaption": "Google, AI Overviews ve AI Mode kaynaklı trafiği raporlar. Motor ve istem filtreleri yalnızca sentetik istem takibini etkiler.",
+      "sourcesCaption": "Search Console metrikleri, seçili dönemdeki size ait URL’ler içindir. Motor ve istem filtreleri yalnızca alıntıları etkiler.",
+      "sourceColumns": {
+        "clicks": "GSC AI tıklamaları",
+        "impressions": "GSC AI gösterimleri"
+      }
     }
   }
 }

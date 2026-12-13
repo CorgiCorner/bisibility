@@ -104,7 +104,29 @@
       "deliveryCounts": "ตอบรับแล้ว {accepted, plural, other {#}}/{total, number} (ล้มเหลว {failed, plural, other {#}}, ไม่ทราบ {unknown, plural, other {#}})",
       "attemptStatusPartial": "บางส่วน",
       "acceptanceUnknown": "ไม่ทราบสถานะการตอบรับ",
-      "partialDelivery": "ตอบรับบางส่วน"
+      "partialDelivery": "ตอบรับบางส่วน",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · คลิกลดลง} rise {AI Search · คลิกเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} impressions {{direction, select, drop {AI Search · การแสดงผลลดลง} rise {AI Search · การแสดงผลเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} ctr {{direction, select, drop {AI Search · CTRลดลง} rise {AI Search · CTRเพิ่มขึ้น} other {การเปลี่ยนแปลงเมตริก AI Search}}} other {การเปลี่ยนแปลงเมตริก AI Search}}",
+        "period": "{previous} เทียบกับ {current}",
+        "counts": "{metric, select, clicks {คลิก: {before} → {after}} impressions {การแสดงผล: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "เว็บ",
+          "webMultimodal": "เว็บ (มัลติโมดัล)",
+          "discover": "Discover"
+        },
+        "digestTitle": "การแจ้งเตือน AI Search ({count, number} รายการ)",
+        "digestBody": "{title} · ตัวอย่างจาก {surface}: {page} · {values}",
+        "deliveryAction": "เปิดการแจ้งเตือนเพื่อดูหน้าที่ได้รับผลกระทบ",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "อีก {count, number} หน้าในการแจ้งเตือน",
+        "more": "อีก {count, number} หน้า"
+      },
+      "digestLabels": {
+        "rule": "กฎ",
+        "project": "โปรเจกต์",
+        "condition": "เงื่อนไข"
+      }
     },
     "delivery": {
       "deadLetter": "ล้มเหลว / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "ใช้งานอยู่",
       "statusPaused": "หยุดชั่วคราว",
       "statusLearning": "กำลังเรียนรู้",
-      "statusSetup": "ต้องตั้งค่า"
+      "statusSetup": "ต้องตั้งค่า",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · คลิกลดลง · {percent, number}%} rise {AI Search · คลิกเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · การแสดงผลลดลง · {percent, number}%} rise {AI Search · การแสดงผลเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTRลดลง · {percent, number}%} rise {AI Search · CTRเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} วัน"
     },
     "drawer": {
       "savePaused": "บันทึกแบบหยุดชั่วคราว",
@@ -225,7 +249,40 @@
       "keepEditing": "แก้ไขต่อ",
       "discard": "ละทิ้งการเปลี่ยนแปลง",
       "savePending": "กำลังบันทึกอยู่ โปรดรอผลลัพธ์ก่อนปิด",
-      "recipientsSummary": "ผู้รับ: {recipients}"
+      "recipientsSummary": "ผู้รับ: {recipients}",
+      "aiSearch": {
+        "title": "การเปลี่ยนแปลงเมตริก AI Search",
+        "activePropertyRequired": "เลือกพร็อพเพอร์ตี้เว็บไซต์ที่ใช้งานอยู่",
+        "threshold": "เกณฑ์ (%)",
+        "period": "ประเมินหลังซิงค์ แยกตามหน้าและประเภทการค้นหา",
+        "property": "พร็อพเพอร์ตี",
+        "chooseProperty": "เลือกเป้าหมาย",
+        "metricLabel": "เมตริก",
+        "metric": {
+          "clicks": "คลิก",
+          "impressions": "การแสดงผล",
+          "ctr": "CTR"
+        },
+        "directionLabel": "ทิศทาง",
+        "direction": {
+          "drop": "ลดลง",
+          "rise": "เพิ่มขึ้น"
+        },
+        "windowLabel": "ช่วงเวลาเปรียบเทียบ",
+        "days": "{days, number} วัน",
+        "minimum": {
+          "clicks": "จำนวนคลิกขั้นต่ำในช่วงก่อนหน้า",
+          "impressions": "จำนวนการแสดงผลขั้นต่ำในช่วงก่อนหน้า"
+        },
+        "help": "กฎจะทำงานเมื่อหน้าเว็บมีการเข้าชมถึงขั้นต่ำในช่วงก่อนหน้า และเมตริกเปลี่ยนไปในทิศทางที่เลือกอย่างน้อยเท่ากับเกณฑ์ การเปลี่ยนแปลงของ CTR เป็นแบบสัมพัทธ์ ไม่ใช่ผลต่างเป็นจุดเปอร์เซ็นต์",
+        "errors": {
+          "metric": "เลือกเมตริก",
+          "direction": "เลือกทิศทางการเปลี่ยนแปลง",
+          "window": "เลือกช่วงเวลา 7 หรือ 28 วัน",
+          "threshold": "ป้อนค่าเปอร์เซ็นต์เป็นจำนวนเต็มตั้งแต่ 1 ถึง {max, number}",
+          "minimum": "ป้อนจำนวนเต็มตั้งแต่ 0 ถึง {max, number}"
+        }
+      }
     },
     "webhook": {
       "description": "เหตุการณ์: alert.fired, alert.digest และ alert.daily_cap_reached ทุกเอนด์พอยต์ที่เปิดใช้งานในโปรเจกต์นี้จะได้รับการเตือนทุกครั้งที่ส่งผ่านช่องทาง Webhook คีย์ลับ HMAC ถูกเข้ารหัสขณะจัดเก็บ เขียนได้อย่างเดียว และอ่านย้อนกลับไม่ได้",

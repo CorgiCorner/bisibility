@@ -26,7 +26,9 @@ export const OverviewParity = overviewParity(overviewParityDashboard, {
 
 export const OverviewUnavailable = overviewParity({
   ...overviewParityDashboard,
+  alertEvaluations: null,
   availability: {
+    alertEvaluations: false,
     dataSources: false,
     opsDelivery: false,
     opsEvents: false,

@@ -547,6 +547,24 @@
       "tooMany": "Poți adăuga maximum 50 de nume.",
       "couldNotSave": "Aceste nume nu au putut fi salvate.",
       "couldNotPreview": "Aceste nume nu au putut fi previzualizate."
+    },
+    "searchConsole": {
+      "title": "Căutare Google cu IA (Search Console)",
+      "clicks": "Clicuri AI",
+      "impressions": "Impresii AI",
+      "share": "Ponderea IA în căutarea pe web",
+      "shareDescription": "Ponderea clicurilor din IA în totalul clicurilor din căutarea pe web, pentru zilele cu ambele valori stocate.",
+      "connect": "Conectează Google Search Console",
+      "connectHint": "Google AI Search folosește proprietatea Search Console conectată în Performanță.",
+      "open": "Deschide căutarea cu IA",
+      "waiting": "Încă nu există date de căutare cu IA pentru această perioadă.",
+      "unavailable": "-",
+      "overviewCaption": "Google raportează traficul din AI Overviews și AI Mode. Filtrele de motor și prompt se aplică doar urmăririi prompturilor sintetice.",
+      "sourcesCaption": "Valorile Search Console sunt pentru URL-urile proprii din perioada aleasă. Filtrele de motor și prompt afectează doar citările.",
+      "sourceColumns": {
+        "clicks": "GSC Clicuri AI",
+        "impressions": "GSC Impresii AI"
+      }
     }
   }
 }

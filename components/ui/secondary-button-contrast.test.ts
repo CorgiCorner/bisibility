@@ -37,15 +37,21 @@ describe.each(["light", "dark"] as const)("secondary button in %s", (theme) => {
     return reference ? color(tokens.get(reference) ?? reference) : value;
   }
 
-  it.each(["--bg", "--bg-elev"])("has a 3:1 boundary on %s", (surface) => {
-    const border = color(secondary.get("--button-border") ?? "missing");
+  // Light controls use a subtle resting border and a separate high-contrast focus outline.
+  const minimumBoundary = theme === "light" ? 1.2 : 3;
+
+  it.each(["--bg", "--bg-elev"])("has a visible boundary on %s", (surface) => {
     const background = color(`var(${surface})`);
-    for (const property of ["--button-bg", "--button-hover-bg"]) {
-      const boundary =
-        border === "transparent" ? color(secondary.get(property) ?? "missing") : border;
-      expect(boundary).not.toBe(background);
-      expect(contrast(boundary, background)).toBeGreaterThanOrEqual(3);
+    for (const property of ["--button-border", "--button-hover-border"]) {
+      const boundary = color(secondary.get(property) ?? "missing");
+      expect(contrast(boundary, background)).toBeGreaterThanOrEqual(minimumBoundary);
     }
+  });
+
+  it.each([".secondary", ".outline"])("uses the hover border on %s", (variant) => {
+    const styles = declarations("Button.module.css", variant);
+    expect(styles.get("--button-hover-border")).toBe("var(--border-control-hover)");
+    expect(styles.get("--button-hover-bg")).toBe("var(--button-secondary-hover-bg)");
   });
 
   it.each(["--button-bg", "--button-hover-bg"])(

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Dosegnuto je Googleovo ograničenje zahtjeva. Pokušajte ponovno kasnije.",
       "googlePropertyTemporary": "Google je privremeno nedostupan. Pokušajte ponovno.",
       "googlePropertyUnknown": "Propertyje nije bilo moguće učitati. Pokušajte ponovno.",
-      "googlePropertyScope": "Ponovno povežite svoj Google račun i odobrite zatražene dozvole za ovu aplikaciju."
+      "googlePropertyScope": "Ponovno povežite svoj Google račun i odobrite zatražene dozvole za ovu aplikaciju.",
+      "platformProperty": "Svojstvo platforme"
     },
     "provider": {
       "logo": "{provider} logo",

@@ -358,6 +358,16 @@
       "empty": "내보낼 페이지가 없어요.",
       "tooLarge": "이 보기의 페이지가 {count, number}개를 넘어요. 검색 조건이나 필터 범위를 좁힌 뒤 다시 내보내세요. 파일은 다운로드되지 않았어요.",
       "failed": "페이지를 내보내지 못했어요. 다시 시도하세요."
+    },
+    "aiSearch": {
+      "aiClicks": "AI 클릭",
+      "aiImpressions": "AI 노출 수",
+      "aiCtr": "AI 검색 CTR",
+      "all": "모든 페이지",
+      "cited_with_clicks": "AI 인용 및 클릭 있음",
+      "high_impressions_low_ctr": "AI 노출이 많고 CTR이 낮음",
+      "filtersLabel": "신호로 페이지 필터링",
+      "source": "Google AI 검색 (Search Console)"
     }
   }
 }

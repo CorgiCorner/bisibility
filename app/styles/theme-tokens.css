@@ -3,12 +3,12 @@
   --radius-control: 6px;
   --radius-card: 12px;
   --error-contrast: var(--bg-sidebar);
-  --bg: #f5f5f5;
+  --bg: #fcfcfc;
   --bg-elev: #ffffff;
-  --bg-sidebar: #e8e8e8;
-  --bg-sunken: #f0f0f0;
-  --bg-band: #ececec;
-  --bg-inset: #e8e8e8;
+  --bg-sidebar: #fafafa;
+  --bg-sunken: #f9f9f9;
+  --bg-band: #f5f5f5;
+  --bg-inset: #f0f0f0;
   --contrast-bg: #1a1a1a;
   --contrast-surface: #262626;
   --contrast-fg: #f2f2f2;
@@ -16,20 +16,21 @@
   --contrast-border: #444444;
   --contrast-accent: #d8d8d8;
   --table-header-bg: transparent;
-  --fg: #202020;
-  --fg-muted: #585858;
-  --border: #d6d6d6;
-  --border-soft: #ebebeb;
-  --border-control: #7c7c7c;
-  --nav-active: #dddddd;
-  --meter-track: #dcdcdc;
+  --fg: #0a0a0a;
+  --fg-muted: #6d6d6d;
+  --border: #ececec;
+  --border-soft: #f0f0f0;
+  --border-control: #e5e5e5;
+  --border-control-hover: #d6d6d6;
+  --nav-active: #f0f0f0;
+  --meter-track: #e5e5e5;
   --accent: #171717;
-  --accent-hover: #303030;
+  --accent-hover: #262626;
   --accent-text: #171717;
-  --accent-soft: #e5e5e5;
+  --accent-soft: #f5f5f5;
   /* Primary labels and focus indicators meet the contrast contract in both schemes. */
   --accent-solid: #171717;
-  --accent-solid-hover: #303030;
+  --accent-solid-hover: #262626;
   --accent-on-solid: #fafafa;
   --button-secondary-bg: #f5f5f5;
   --button-secondary-hover-bg: #ebebeb;
@@ -51,7 +52,7 @@
   --yellow-text: #77580f;
   --red-text: #a32d27;
   /* Select arrow fill tracks --fg-muted; asserted in globals.test.ts. */
-  --select-arrow-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 256 256' fill='%23585858'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80A8 8 8 0 0 1 53.66 90.34L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E");
+  --select-arrow-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 256 256' fill='%236D6D6D'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80A8 8 8 0 0 1 53.66 90.34L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E");
   --code-bg: #1a1a1a;
   --code-fg: #ededed;
   --code-faint: #aaaaaa;
@@ -97,6 +98,7 @@
   --border: #262626;
   --border-soft: #1f1f1f;
   --border-control: #878787;
+  --border-control-hover: #e5e5e5;
   --nav-active: #232323;
   --meter-track: #696969;
   --accent: #e5e5e5;

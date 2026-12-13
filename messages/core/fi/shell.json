@@ -169,6 +169,12 @@
         "billing": "Tarkista Palveluntarjoajat-sivulta tilin maksu tai käytettävissä oleva kapasiteetti.",
         "credentials": "Pyydä projektin omistajaa päivittämään palveluntarjoajan tunnukset Palveluntarjoajat-sivulla.",
         "restricted": "Tarkista palveluntarjoajan tilin oikeudet Palveluntarjoajat-sivulla."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · mittari Klikkaukset laski} rise {AI Search · mittari Klikkaukset nousi} other {AI Searchin mittarin muutos}}} impressions {{direction, select, drop {AI Search · mittari Näyttökerrat laski} rise {AI Search · mittari Näyttökerrat nousi} other {AI Searchin mittarin muutos}}} ctr {{direction, select, drop {AI Search · mittari CTR laski} rise {AI Search · mittari CTR nousi} other {AI Searchin mittarin muutos}}} other {AI Searchin mittarin muutos}}",
+        "period": "{previous} verrattuna jaksoon {current}",
+        "counts": "{metric, select, clicks {Klikkaukset: {before} → {after}} impressions {Näyttökerrat: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Lisää sivuja ({count, number})"
       }
     },
     "operations": {

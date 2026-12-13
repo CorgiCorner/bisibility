@@ -1,5 +1,5 @@
 import type { AlertRuleForm } from "@/lib/alerts/schema";
-import { alertRuleFormBaseSchema, refineAlertRuleForm } from "@/lib/alerts/schema";
+import { appAlertRuleFormBaseSchema, refineAppAlertRuleForm } from "@/lib/alerts/schema";
 import { type AlertSeverity, alertSeverities } from "@/lib/alerts/severity";
 import { z } from "zod";
 
@@ -190,11 +190,11 @@ export function ruleTemplatesForDomain(projectDomain?: string | null) {
 
 export const newRuleSchema = z
   .object({
-    ...alertRuleFormBaseSchema.shape,
+    ...appAlertRuleFormBaseSchema.shape,
     severity: z.enum(alertSeverities),
     template: z.enum(ruleTemplateIds),
   })
-  .superRefine(refineAlertRuleForm);
+  .superRefine(refineAppAlertRuleForm);
 
 export type NewRuleForm = z.infer<typeof newRuleSchema>;
 

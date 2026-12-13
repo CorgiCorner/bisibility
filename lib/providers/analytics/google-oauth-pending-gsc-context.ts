@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { dateKey } from "@/lib/search-insights/dates";
+import { gscPropertyOption } from "./google-property-options";
 
 export async function pendingGscContext(projectId: string) {
   const [project, rows] = await Promise.all([
@@ -19,17 +20,8 @@ export async function pendingGscContext(projectId: string) {
         select: { date: true },
         where: { projectId, property: row.propertyKey, source: "gsc" },
       });
-      if (!partition) return null;
-      const kind = row.propertyKey.startsWith("sc-domain:") ? "domain" : "url-prefix";
-      return {
-        kind,
-        label: row.propertyKey.startsWith("sc-domain:")
-          ? row.propertyKey.slice(10)
-          : row.propertyKey,
-        lastSyncedDate: dateKey(partition.date),
-        permissionLevel: "",
-        value: row.propertyKey,
-      } as const;
+      const option = gscPropertyOption({ permissionLevel: "", siteUrl: row.propertyKey });
+      return partition && option ? { ...option, lastSyncedDate: dateKey(partition.date) } : null;
     }),
   );
   return {

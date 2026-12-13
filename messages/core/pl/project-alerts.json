@@ -104,7 +104,29 @@
       "deliveryCounts": "Przyjęte: {accepted, plural, one {#} few {#} many {#} other {#}}/{total, number} (nieudane: {failed, plural, one {#} few {#} many {#} other {#}}, nieznane: {unknown, plural, one {#} few {#} many {#} other {#}})",
       "attemptStatusPartial": "Częściowo",
       "acceptanceUnknown": "Status przyjęcia nieznany",
-      "partialDelivery": "Częściowo przyjęto"
+      "partialDelivery": "Częściowo przyjęto",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · spadek wskaźnika „Kliknięcia”} rise {AI Search · wzrost wskaźnika „Kliknięcia”} other {Zmiana wskaźnika AI Search}}} impressions {{direction, select, drop {AI Search · spadek wskaźnika „Wyświetlenia”} rise {AI Search · wzrost wskaźnika „Wyświetlenia”} other {Zmiana wskaźnika AI Search}}} ctr {{direction, select, drop {AI Search · spadek wskaźnika „CTR”} rise {AI Search · wzrost wskaźnika „CTR”} other {Zmiana wskaźnika AI Search}}} other {Zmiana wskaźnika AI Search}}",
+        "period": "{previous} w porównaniu z {current}",
+        "counts": "{metric, select, clicks {Kliknięcia: {before} → {after}} impressions {Wyświetlenia: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Internet",
+          "webMultimodal": "Internet (multimodalny)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Alerty AI Search ({count, number})",
+        "digestBody": "{title} · Podgląd z powierzchni {surface}: {page} · {values}",
+        "deliveryAction": "Otwórz Alerty, aby zobaczyć strony objęte regułą.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Więcej stron w Alertach ({count, number})",
+        "more": "Pozostałe strony ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Reguła",
+        "project": "Projekt",
+        "condition": "Warunek"
+      }
     },
     "delivery": {
       "deadLetter": "Nie powiodło się / niedostarczone",
@@ -151,7 +173,9 @@
       "statusActive": "Aktywna",
       "statusPaused": "Wstrzymana",
       "statusLearning": "Uczy się",
-      "statusSetup": "Wymaga konfiguracji"
+      "statusSetup": "Wymaga konfiguracji",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · spadek wskaźnika „Kliknięcia” · {percent, number}%} rise {AI Search · wzrost wskaźnika „Kliknięcia” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · spadek wskaźnika „Wyświetlenia” · {percent, number}%} rise {AI Search · wzrost wskaźnika „Wyświetlenia” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · spadek wskaźnika „CTR” · {percent, number}%} rise {AI Search · wzrost wskaźnika „CTR” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} other {Zmiana wskaźnika AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dni"
     },
     "drawer": {
       "savePaused": "Zapisz i wstrzymaj",
@@ -225,7 +249,40 @@
       "keepEditing": "Kontynuuj edycję",
       "discard": "Odrzuć zmiany",
       "savePending": "Zapisywanie trwa. Poczekaj na wynik przed zamknięciem.",
-      "recipientsSummary": "Odbiorcy: {recipients}"
+      "recipientsSummary": "Odbiorcy: {recipients}",
+      "aiSearch": {
+        "title": "Zmiana wskaźnika AI Search",
+        "activePropertyRequired": "Wybierz aktywną usługę witryny.",
+        "threshold": "Próg (%)",
+        "period": "Ocena po synchronizacji, oddzielnie dla każdej strony i typu wyszukiwania.",
+        "property": "Usługa",
+        "chooseProperty": "Wybierz cel",
+        "metricLabel": "Wskaźnik",
+        "metric": {
+          "clicks": "Kliknięcia",
+          "impressions": "Wyświetlenia",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Kierunek",
+        "direction": {
+          "drop": "Spadek",
+          "rise": "Wzrost"
+        },
+        "windowLabel": "Okno porównania",
+        "days": "{days, number} dni",
+        "minimum": {
+          "clicks": "Minimalna liczba kliknięć we wcześniejszym okresie",
+          "impressions": "Minimalna liczba wyświetleń we wcześniejszym okresie"
+        },
+        "help": "Reguła zadziała, jeśli strona osiągnie minimalny ruch we wcześniejszym okresie, a wskaźnik zmieni się w wybranym kierunku o co najmniej ustawiony próg. Zmiana CTR jest względna, nie w punktach procentowych.",
+        "errors": {
+          "metric": "Wybierz wskaźnik.",
+          "direction": "Wybierz kierunek zmiany.",
+          "window": "Wybierz okres 7 lub 28 dni.",
+          "threshold": "Wpisz wartość procentową od 1 do {max, number} bez miejsc po przecinku.",
+          "minimum": "Wpisz liczbę całkowitą od 0 do {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Zdarzenia: alert.fired, alert.digest i alert.daily_cap_reached. Każdy włączony punkt końcowy w tym projekcie otrzymuje wszystkie alerty z kanału webhook. Klucz tajny HMAC jest szyfrowany podczas przechowywania, dostępny tylko do zapisu i nie można go ponownie odczytać.",

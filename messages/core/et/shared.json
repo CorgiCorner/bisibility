@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konversiooniallikas"
     },
+    "aiSearch": {
+      "title": "Google'i AI-otsing",
+      "clicks": "AI klikid",
+      "impressions": "AI näitamised",
+      "ctr": "AI-tulemuste CTR",
+      "share": "AI osakaal veebiotsingus",
+      "points": "{value} pp",
+      "noData": "Andmeid pole",
+      "new": "Uus",
+      "noProperty": "Ühenda Google Search Console",
+      "empty": "Selles ajavahemikus pole AI klikke ega näitamisi.",
+      "topPages": "Populaarsed lehed",
+      "previous": "võrreldes eelmise sama pika perioodiga",
+      "topRiser": "Suurima kasvuga leht",
+      "compareTitle": "Muutused AI Searchis",
+      "compareUnavailable": "Nende perioodide AI Searchi leheandmed on puudulikud.",
+      "subset": "AI Search on veebiotsingu alamhulk. Ära liida neid andmeid veebiotsingu koondnäitajatele.",
+      "importing": "AI Searchi andmete import on veel pooleli.",
+      "openReport": "Ava aruanne"
+    },
     "dashboardLayout": {
       "title": "Kohanda töölauda",
       "presentationOnly": "Ainult isiklik kuva. Ajakavad ja tasulised kontrollid ei muutu.",
@@ -655,6 +675,10 @@
       "widgetError": "Seda jaotist ei õnnestunud lugeda. Teised jaotised jäävad saadavale.",
       "span": "Laius: {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI-otsing (GSC)",
+          "description": "AI Overviews ja AI Mode'i klikid, näitamised ja CTR Search Console'i andmetel. Google ei esita nende tulemuste otsingupäringuid ega keskmist positsiooni."
+        },
         "organic_kpis": {
           "label": "Orgaanilised mõõdikud",
           "description": "Loe salvestatud orgaanilisi mõõdikuid koos nende versiooni, katvuse ja võrreldava valimiga."

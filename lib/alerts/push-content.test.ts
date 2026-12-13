@@ -55,9 +55,9 @@ describe("alert push content", () => {
     });
   });
 
-  it("summarizes a digest in one notification", () => {
+  it("summarizes a digest in one notification", async () => {
     expect(
-      digestPushMessage({
+      await digestPushMessage({
         alerts: [payload, payload, payload],
         projectDomain: "example.com",
         projectId: payload.projectId,

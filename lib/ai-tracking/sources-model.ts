@@ -6,6 +6,7 @@ import {
   type OverviewMarketOption,
   type OverviewPromptKind,
 } from "@/lib/ai-tracking/overview-model";
+import type { GoogleAiSearchMetrics } from "./search-console-context";
 import type { SourceCatalog } from "./source-catalog";
 import {
   classifySourceDomain,
@@ -22,6 +23,7 @@ export type AiSourcePlanState = (typeof AI_SOURCE_PLAN_STATES)[number];
 export type AiSourceRow = {
   answers: number;
   domain: string;
+  gscAi?: GoogleAiSearchMetrics;
   id: string;
   links: number;
   origin: SourceOrigin;
@@ -56,6 +58,7 @@ export type AiVisibilitySourcesLoad = {
   engines: readonly string[];
   filters: OverviewFilters;
   hasAnswers: boolean;
+  searchConsoleConnected?: boolean;
   markets: readonly OverviewMarketOption[];
   sources: AiVisibilitySources;
   topics: readonly { id: string; name: string }[];

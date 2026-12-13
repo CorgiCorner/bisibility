@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { parseGscProperty } from "@/lib/providers/analytics/gsc-property";
 import { getDomain } from "tldts";
 import { z } from "zod";
 
@@ -79,21 +80,9 @@ export function matchesSearchProperty(
     !["siteOwner", "siteFullUser"].includes(property.permissionLevel ?? "")
   )
     return false;
-  if (property.propertyKey.startsWith("sc-domain:"))
-    return property.propertyKey.slice(10).toLowerCase() === domain;
-  try {
-    const url = new URL(property.propertyKey);
-    return (
-      ["https:", "http:"].includes(url.protocol) &&
-      url.hostname.toLowerCase() === host &&
-      url.pathname === "/" &&
-      !url.port &&
-      !url.username &&
-      !url.password &&
-      !url.search &&
-      !url.hash
-    );
-  } catch {
-    return false;
-  }
+  const parsed = parseGscProperty(property.propertyKey);
+  if (!parsed || parsed.kind === "platform") return false;
+  if (parsed.kind === "domain") return parsed.domain === domain;
+  const { url } = parsed;
+  return url.hostname === host && url.pathname === "/" && !url.port && !url.search && !url.hash;
 }

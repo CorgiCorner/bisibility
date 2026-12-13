@@ -358,6 +358,16 @@
       "empty": "Žádné odpovídající stránky k exportu.",
       "tooLarge": "Počet stránek v tomto zobrazení překračuje limit {count, number}. Upřesněte vyhledávání nebo upravte filtry a exportujte znovu. Soubor nebyl stažen.",
       "failed": "Stránky se nepodařilo exportovat. Zkuste to znovu."
+    },
+    "aiSearch": {
+      "aiClicks": "Kliknutí AI",
+      "aiImpressions": "Zobrazení AI",
+      "aiCtr": "CTR AI",
+      "all": "Všechny stránky",
+      "cited_with_clicks": "Citace v AI a kliknutí z AI",
+      "high_impressions_low_ctr": "Hodně zobrazení AI, nízké CTR",
+      "filtersLabel": "Filtrujte stránky podle signálu",
+      "source": "Vyhledávání Google s AI (Search Console)"
     }
   }
 }

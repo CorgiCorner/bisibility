@@ -79,4 +79,17 @@ describe("sanitizeErrorReport", () => {
     expect(sanitized.message).toBe("Search Console rejected sc-domain:<redacted>");
     expect(sanitized.stack).toBe("Error: property sc-domain:<redacted> is unavailable");
   });
+  it("redacts raw and encoded creator property ids from messages, stacks and paths", () => {
+    const property = "sc-creator-profile:example.com/channel/PrivateCreator";
+    const encoded = encodeURIComponent(property);
+    const sanitized = sanitizeErrorReport({
+      message: `Search Console rejected "${property}"`,
+      pathname: `/sites/${encoded}`,
+      stack: `Error: failed to load https://example.org/sites/${encoded}/searchAnalytics/query`,
+    });
+    expect(sanitized.message).toBe('Search Console rejected "sc-creator-profile:<redacted>"');
+    expect(sanitized.pathname).toBe("/sites/sc-creator-profile:<redacted>");
+    expect(sanitized.stack).toContain("sc-creator-profile:<redacted>");
+    expect(JSON.stringify(sanitized)).not.toContain("PrivateCreator");
+  });
 });

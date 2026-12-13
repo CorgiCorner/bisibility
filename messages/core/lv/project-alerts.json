@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, zero {#} one {#} other {#}}/{total, number} pieņemti ({failed, plural, zero {# neizdevās} one {# neizdevās} other {# neizdevās}}, {unknown, plural, zero {# nezināmi} one {# nezināms} other {# nezināmi}})",
       "attemptStatusPartial": "Daļēji",
       "acceptanceUnknown": "Pieņemšanas statuss nezināms",
-      "partialDelivery": "Daļēja pieņemšana"
+      "partialDelivery": "Daļēja pieņemšana",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · rādītāja „Klikšķi” kritums} rise {AI Search · rādītāja „Klikšķi” kāpums} other {AI Search rādītāja izmaiņas}}} impressions {{direction, select, drop {AI Search · rādītāja „Rādījumi” kritums} rise {AI Search · rādītāja „Rādījumi” kāpums} other {AI Search rādītāja izmaiņas}}} ctr {{direction, select, drop {AI Search · rādītāja „CTR” kritums} rise {AI Search · rādītāja „CTR” kāpums} other {AI Search rādītāja izmaiņas}}} other {AI Search rādītāja izmaiņas}}",
+        "period": "{previous} salīdzinājumā ar {current}",
+        "counts": "{metric, select, clicks {Klikšķi: {before} → {after}} impressions {Rādījumi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodāls)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search brīdinājumi ({count, number})",
+        "digestBody": "{title} · Priekšskatījums no virsmas {surface}: {page} · {values}",
+        "deliveryAction": "Atveriet Brīdinājumus, lai skatītu skartās lapas.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Brīdinājumos vēl {count, number} lpp.",
+        "more": "Papildu lapas ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Noteikums",
+        "project": "Projekts",
+        "condition": "Nosacījums"
+      }
     },
     "delivery": {
       "deadLetter": "Neizdevās / nepiegādājams",
@@ -151,7 +173,9 @@
       "statusActive": "Aktīvs",
       "statusPaused": "Apturēts",
       "statusLearning": "Mācās",
-      "statusSetup": "Nepieciešama iestatīšana"
+      "statusSetup": "Nepieciešama iestatīšana",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · rādītāja „Klikšķi” kritums · {percent, number}%} rise {AI Search · rādītāja „Klikšķi” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} impressions {{direction, select, drop {AI Search · rādītāja „Rādījumi” kritums · {percent, number}%} rise {AI Search · rādītāja „Rādījumi” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} ctr {{direction, select, drop {AI Search · rādītāja „CTR” kritums · {percent, number}%} rise {AI Search · rādītāja „CTR” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} other {AI Search rādītāja izmaiņas · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dienas"
     },
     "drawer": {
       "savePaused": "Saglabāt apturētu",
@@ -225,7 +249,40 @@
       "keepEditing": "Turpināt rediģēšanu",
       "discard": "Atmest izmaiņas",
       "savePending": "Saglabāšana joprojām notiek. Uzgaidiet rezultātu pirms aizvēršanas.",
-      "recipientsSummary": "Saņēmēji: {recipients}"
+      "recipientsSummary": "Saņēmēji: {recipients}",
+      "aiSearch": {
+        "title": "AI Search rādītāja izmaiņas",
+        "activePropertyRequired": "Atlasiet aktīvu vietnes īpašumu.",
+        "threshold": "Slieksnis (%)",
+        "period": "Pēc sinhronizācijas vērtē atsevišķi katrai lapai un meklēšanas veidam.",
+        "property": "Īpašums",
+        "chooseProperty": "Izvēlieties mērķi",
+        "metricLabel": "Rādītājs",
+        "metric": {
+          "clicks": "Klikšķi",
+          "impressions": "Rādījumi",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Virziens",
+        "direction": {
+          "drop": "Kritums",
+          "rise": "Kāpums"
+        },
+        "windowLabel": "Salīdzināšanas periods",
+        "days": "{days, number} dienas",
+        "minimum": {
+          "clicks": "Minimālais klikšķu skaits iepriekšējā periodā",
+          "impressions": "Minimālais seansu skaits iepriekšējā periodā"
+        },
+        "help": "Kārtula nostrādā, ja lapa iepriekšējā periodā sasniedz minimālo datplūsmu un rādītāja izmaiņas izvēlētajā virzienā sasniedz slieksni. CTR izmaiņas ir relatīvas, nevis procentpunktos.",
+        "errors": {
+          "metric": "Izvēlieties rādītāju.",
+          "direction": "Izvēlieties izmaiņu virzienu.",
+          "window": "Izvēlieties 7 vai 28 dienu periodu.",
+          "threshold": "Ievadiet procentu vērtību no 1 līdz {max, number} kā veselu skaitli.",
+          "minimum": "Ievadiet veselu skaitli no 0 līdz {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Notikumi: alert.fired, alert.digest un alert.daily_cap_reached. Katrs šajā projektā aktivizētais galapunkts saņem visus webhook kanāla brīdinājumus. HMAC slepenā atslēga glabāšanas laikā ir šifrēta, to var tikai ierakstīt, un to nevar nolasīt atkārtoti.",

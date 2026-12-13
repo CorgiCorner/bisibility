@@ -1,5 +1,8 @@
 import { GoogleRequestError } from "@/lib/providers/analytics/google-failure";
-import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  GscPlatformPropertyError,
+  GscPropertyUrlError,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { ProviderHttpError } from "@/lib/providers/failure-class";
 import {
@@ -25,6 +28,8 @@ export async function searchIndexApi(ctx: ApiContext, projectId: string, path?: 
     return resourceResponse(snakeizeKeys(result), { headers: ctx.headers });
   } catch (error) {
     const init = { headers: ctx.headers, instance: ctx.instance };
+    if (error instanceof GscPlatformPropertyError)
+      return errorResponse(error.code, error.message, 400, init);
     if (error instanceof GscPropertyUrlError)
       return errorResponse("validation_failed", error.message, 400, {
         ...init,

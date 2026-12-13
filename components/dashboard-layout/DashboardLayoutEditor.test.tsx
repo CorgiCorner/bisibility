@@ -13,12 +13,14 @@ function Harness({
   save = () => undefined,
   conflict = false,
   personalSave = true,
+  saved = presetDashboardLayout(),
 }: {
   save?: (request: DashboardSaveRequest) => void;
   conflict?: boolean;
   personalSave?: boolean;
+  saved?: ReturnType<typeof presetDashboardLayout>;
 }) {
-  const [state, setState] = useState(() => beginDashboardDraft(presetDashboardLayout(), 7));
+  const [state, setState] = useState(() => beginDashboardDraft(saved, 7));
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
   return (
@@ -59,6 +61,17 @@ function Harness({
 }
 
 describe("controlled dashboard layout editor", () => {
+  it("lists the AI Search widget as off for an older saved layout", async () => {
+    const preset = presetDashboardLayout();
+    renderWithSharedMessages(
+      <Harness
+        saved={{ ...preset, widgets: preset.widgets.filter(({ id }) => id !== "ai_search_gsc") }}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Customize" }));
+    expect(screen.getByRole("switch", { name: "AI Search (GSC)" })).not.toBeChecked();
+  });
+
   it("closes on Escape, restores the saved layout, and returns focus to Customize", async () => {
     const user = userEvent.setup();
     renderWithSharedMessages(<Harness />);

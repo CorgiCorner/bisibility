@@ -45,6 +45,7 @@ export function sitemapOnlySources(): ProjectPageColumnSource[] {
 export function pageRow(patch: Partial<ProjectPageRow> = {}): ProjectPageRow {
   return {
     aiCitations: 3,
+    aiSearch: null,
     conversions: null,
     firstSeenAt: new Date("2026-01-01T00:00:00.000Z"),
     index: {

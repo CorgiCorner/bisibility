@@ -514,6 +514,7 @@ describe("evaluateKeywordAlerts", () => {
     expect(mocks.loadGscCtrMetrics).toHaveBeenCalledWith({
       checkedAt,
       keywordId: "keyword_1",
+      projectId: "project_1",
     });
     expect(mocks.prisma.triggeredAlert.create).toHaveBeenCalledWith({
       data: expect.objectContaining({

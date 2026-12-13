@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} kabul edildi ({failed, plural, one {# başarısız} other {# başarısız}}, {unknown, plural, one {# bilinmiyor} other {# bilinmiyor}})",
       "attemptStatusPartial": "Kısmi",
       "acceptanceUnknown": "Kabul bilinmiyor",
-      "partialDelivery": "Kısmi kabul"
+      "partialDelivery": "Kısmi kabul",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Tıklamalar metriği düştü} rise {AI Search · Tıklamalar metriği yükseldi} other {AI Search metriğinde değişim}}} impressions {{direction, select, drop {AI Search · Gösterimler metriği düştü} rise {AI Search · Gösterimler metriği yükseldi} other {AI Search metriğinde değişim}}} ctr {{direction, select, drop {AI Search · CTR metriği düştü} rise {AI Search · CTR metriği yükseldi} other {AI Search metriğinde değişim}}} other {AI Search metriğinde değişim}}",
+        "period": "{previous} ile {current} karşılaştırması",
+        "counts": "{metric, select, clicks {Tıklamalar: {before} → {after}} impressions {Gösterimler: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (çok modlu)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search uyarıları ({count, number})",
+        "digestBody": "{title} · {surface} üzerinden önizleme: {page} · {values}",
+        "deliveryAction": "Etkilenen sayfaları görmek için Uyarılar’ı açın.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Uyarılar’da {count, number} sayfa daha",
+        "more": "{count, number} sayfa daha"
+      },
+      "digestLabels": {
+        "rule": "Kural",
+        "project": "Proje",
+        "condition": "Koşul"
+      }
     },
     "delivery": {
       "deadLetter": "Başarısız / teslim edilemedi",
@@ -151,7 +173,9 @@
       "statusActive": "Etkin",
       "statusPaused": "Duraklatıldı",
       "statusLearning": "Öğreniyor",
-      "statusSetup": "Kurulum gerekli"
+      "statusSetup": "Kurulum gerekli",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Tıklamalar metriği düştü · {percent, number}%} rise {AI Search · Tıklamalar metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Gösterimler metriği düştü · {percent, number}%} rise {AI Search · Gösterimler metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR metriği düştü · {percent, number}%} rise {AI Search · CTR metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} other {AI Search metriğinde değişim · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} gün"
     },
     "drawer": {
       "savePaused": "Duraklatılmış olarak kaydet",
@@ -225,7 +249,40 @@
       "keepEditing": "Düzenlemeye devam et",
       "discard": "Değişiklikleri at",
       "savePending": "Kaydetme hâlâ sürüyor. Kapatmadan önce sonucu bekleyin.",
-      "recipientsSummary": "Alıcılar: {recipients}"
+      "recipientsSummary": "Alıcılar: {recipients}",
+      "aiSearch": {
+        "title": "AI Search metriğinde değişim",
+        "activePropertyRequired": "Etkin bir web sitesi mülkü seçin.",
+        "threshold": "Eşik (%)",
+        "period": "Senkronizasyondan sonra her sayfa ve arama türü için ayrı değerlendirilir.",
+        "property": "Mülk",
+        "chooseProperty": "Hedef seçin",
+        "metricLabel": "Metrik",
+        "metric": {
+          "clicks": "Tıklamalar",
+          "impressions": "Gösterimler",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Yön",
+        "direction": {
+          "drop": "Düşüş",
+          "rise": "Artış"
+        },
+        "windowLabel": "Karşılaştırma dönemi",
+        "days": "{days, number} gün",
+        "minimum": {
+          "clicks": "Önceki dönemde minimum tıklama sayısı",
+          "impressions": "Önceki dönemde minimum gösterim sayısı"
+        },
+        "help": "Sayfa önceki dönemde minimum trafiğe ulaşır ve metrik seçilen yönde en az eşik kadar değişirse kural tetiklenir. CTR değişimi yüzde puanla değil, göreli olarak ölçülür.",
+        "errors": {
+          "metric": "Bir metrik seçin.",
+          "direction": "Değişimin yönünü seçin.",
+          "window": "7 veya 28 günlük bir dönem seçin.",
+          "threshold": "1 ile {max, number} arasında bir tam yüzde girin.",
+          "minimum": "0 ile {max, number} arasında bir tam sayı girin."
+        }
+      }
     },
     "webhook": {
       "description": "Olaylar: alert.fired, alert.digest ve alert.daily_cap_reached. Bu projedeki her etkin uç nokta, webhook kanalındaki her uyarıyı alır. HMAC gizli anahtarı saklanırken şifrelenir, yalnızca yazılabilir ve geri okunamaz.",

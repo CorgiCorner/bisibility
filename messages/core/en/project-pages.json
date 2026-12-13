@@ -358,6 +358,16 @@
       "empty": "No matching pages to export.",
       "tooLarge": "This view has more than {count, number} pages. Narrow the search or filters, then export again. No file was downloaded.",
       "failed": "Could not export pages. Try again."
+    },
+    "aiSearch": {
+      "aiClicks": "AI clicks",
+      "aiImpressions": "AI impressions",
+      "aiCtr": "AI CTR",
+      "all": "All pages",
+      "cited_with_clicks": "Cited in AI + AI clicks",
+      "high_impressions_low_ctr": "High AI impressions, low CTR",
+      "filtersLabel": "Filter pages by signal",
+      "source": "Google AI Search (Search Console)"
     }
   }
 }

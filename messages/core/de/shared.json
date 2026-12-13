@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Conversion-Quelle"
     },
+    "aiSearch": {
+      "title": "Google KI-Suche",
+      "clicks": "KI-Klicks",
+      "impressions": "KI-Impressionen",
+      "ctr": "KI-CTR",
+      "share": "KI-Anteil an der Websuche",
+      "points": "{value} Pp.",
+      "noData": "Keine Daten",
+      "new": "Neu",
+      "noProperty": "Google Search Console verbinden",
+      "empty": "Keine KI-Klicks oder -Impressionen in diesem Zeitraum.",
+      "topPages": "Top-Seiten",
+      "previous": "gegenüber dem vorherigen gleich langen Zeitraum",
+      "topRiser": "Seite mit dem stärksten Zuwachs",
+      "compareTitle": "Änderungen in AI Search",
+      "compareUnavailable": "Die Seitendaten aus AI Search sind für diese Zeiträume unvollständig.",
+      "subset": "AI Search ist eine Teilmenge der Websuche. Addiere diese Zahlen nie zu den Gesamtwerten der Websuche.",
+      "importing": "Die Daten aus AI Search werden noch importiert.",
+      "openReport": "Bericht öffnen"
+    },
     "dashboardLayout": {
       "title": "Dashboard anpassen",
       "presentationOnly": "Nur persönliche Anzeige. Zeitpläne und kostenpflichtige Rank-Checks ändern sich nicht.",
@@ -655,6 +675,10 @@
       "widgetError": "Dieser Abschnitt konnte nicht gelesen werden. Die anderen Abschnitte bleiben verfügbar.",
       "span": "Breite von {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "KI-Suche (GSC)",
+          "description": "Klicks, Impressionen und CTR aus AI Overviews und AI Mode laut Search Console. Google meldet für diese Ergebnisse weder Suchanfragen noch die durchschnittliche Position."
+        },
         "organic_kpis": {
           "label": "Organische Kennzahlen",
           "description": "Gespeicherte organische Kennzahlen mit Version, Abdeckung und vergleichbarer Kohorte lesen."

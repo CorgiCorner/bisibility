@@ -1,18 +1,24 @@
 // Pure, deterministic workflow code. Provider calls, Prisma writes and quota accounting
 // all live in the activities; the workflow only decides how long to wait and when to
 // hand the remaining days to a fresh execution.
+import { WorkflowExecutionAlreadyStartedError, WorkflowIdReusePolicy } from "@temporalio/common";
 import {
   ApplicationFailure,
   continueAsNew,
+  isCancellation,
+  log,
+  ParentClosePolicy,
   patched,
   proxyActivities,
   sleep,
+  startChild,
 } from "@temporalio/workflow";
 import type {
   SearchInsightsIncrementalActivityInput,
   SearchInsightsIncrementalActivityResult,
   SearchInsightsIncrementalForAllActivityResult,
 } from "./search-insights-activities";
+import { searchInsightsAiSyncWorkflow } from "./search-insights-ai-workflows";
 import {
   SEARCH_INSIGHTS_NEEDS_REAUTH_FAILURE,
   SEARCH_INSIGHTS_RATE_LIMITED_FAILURE,
@@ -22,6 +28,7 @@ import {
   type SearchInsightsBackfillWorkflowResult,
   type SearchInsightsImportRef,
   type SearchInsightsSyncWorkflowInput,
+  searchInsightsAiSyncWorkflowId,
 } from "./search-insights-contract";
 
 type SearchInsightsActivities = {
@@ -76,6 +83,22 @@ function nextBackoffMinutes(previous: number) {
   return Math.min(next, MAX_BACKOFF_MINUTES);
 }
 
+async function startProjectAiSync(projectId: string) {
+  if (!patched("search-insights-chain-ai-sync-v1")) return;
+  try {
+    await startChild(searchInsightsAiSyncWorkflow, {
+      args: [{ projectId }],
+      parentClosePolicy: ParentClosePolicy.ABANDON,
+      workflowId: searchInsightsAiSyncWorkflowId(projectId),
+      workflowIdReusePolicy: WorkflowIdReusePolicy.ALLOW_DUPLICATE,
+    });
+  } catch (error) {
+    if (isCancellation(error)) throw error;
+    if (error instanceof WorkflowExecutionAlreadyStartedError) return;
+    log.warn("Could not start AI Search after Search Console sync", { projectId });
+  }
+}
+
 export async function searchInsightsBackfillWorkflow(
   input: SearchInsightsBackfillWorkflowInput,
 ): Promise<SearchInsightsBackfillWorkflowResult> {
@@ -112,6 +135,7 @@ export async function searchInsightsBackfillWorkflow(
 
     if (batch) {
       if (batch.waitingForFirstData) return { days, status: "waiting_for_first_data" };
+      const firstStoredBatch = days === 0 && batch.daysProcessed > 0;
       days += batch.daysProcessed;
       // Nothing to import yet, or nothing readable: stop without claiming the window is done.
       if (batch.blocked)
@@ -128,15 +152,16 @@ export async function searchInsightsBackfillWorkflow(
           milestone: "first_28",
         });
       }
-      if (batch.done) {
-        if (batch.importId) {
-          await deliverSearchInsightsMilestoneActivity({
-            importId: batch.importId,
-            milestone: "full",
-          });
-        }
-        return { days, status: "completed" };
+      if (batch.done && batch.importId) {
+        await deliverSearchInsightsMilestoneActivity({
+          importId: batch.importId,
+          milestone: "full",
+        });
       }
+      if (input.source !== "ga4" && (firstStoredBatch || batch.done)) {
+        await startProjectAiSync(input.projectId);
+      }
+      if (batch.done) return { days, status: "completed" };
       if (input.requestSetsPerHour && batch.requestSets > 0) {
         const targetMs = (batch.requestSets * 60 * 60 * 1000) / input.requestSetsPerHour;
         const remainingMs = Math.max(0, Math.round(targetMs - batch.batchElapsedMs));
@@ -160,6 +185,8 @@ export async function searchInsightsSyncWorkflow(
 ): Promise<
   SearchInsightsIncrementalActivityResult | SearchInsightsIncrementalForAllActivityResult
 > {
-  if (input?.projectId) return runSearchInsightsIncrementalActivity({ projectId: input.projectId });
-  return runSearchInsightsIncrementalForAllActivity();
+  if (!input?.projectId) return runSearchInsightsIncrementalForAllActivity();
+  const result = await runSearchInsightsIncrementalActivity({ projectId: input.projectId });
+  await startProjectAiSync(input.projectId);
+  return result;
 }

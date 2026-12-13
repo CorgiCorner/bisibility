@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} elfogadva ({failed, plural, one {# sikertelen} other {# sikertelen}}, {unknown, plural, one {# ismeretlen} other {# ismeretlen}})",
       "attemptStatusPartial": "Részleges",
       "acceptanceUnknown": "Elfogadás ismeretlen",
-      "partialDelivery": "Részleges elfogadás"
+      "partialDelivery": "Részleges elfogadás",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Kattintások csökkent} rise {AI Search · Kattintások nőtt} other {AI Search-mutató változása}}} impressions {{direction, select, drop {AI Search · Megjelenítések csökkent} rise {AI Search · Megjelenítések nőtt} other {AI Search-mutató változása}}} ctr {{direction, select, drop {AI Search · CTR csökkent} rise {AI Search · CTR nőtt} other {AI Search-mutató változása}}} other {AI Search-mutató változása}}",
+        "period": "{previous} és {current} összehasonlítása",
+        "counts": "{metric, select, clicks {Kattintások: {before} → {after}} impressions {Megjelenítések: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodális)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search-riasztások ({count, number})",
+        "digestBody": "{title} · Előnézet erről a felületről: {surface} – {page} · {values}",
+        "deliveryAction": "Nyisd meg a Riasztásokat az érintett oldalak megtekintéséhez.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "További {count, number} oldal a Riasztásokban",
+        "more": "További {count, number} oldal"
+      },
+      "digestLabels": {
+        "rule": "Szabály",
+        "project": "Projekt",
+        "condition": "Feltétel"
+      }
     },
     "delivery": {
       "deadLetter": "Sikertelen / kézbesíthetetlen",
@@ -151,7 +173,9 @@
       "statusActive": "Aktív",
       "statusPaused": "Szüneteltetve",
       "statusLearning": "Tanulás",
-      "statusSetup": "Beállítás szükséges"
+      "statusSetup": "Beállítás szükséges",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Kattintások csökkent · {percent, number}%} rise {AI Search · Kattintások nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Megjelenítések csökkent · {percent, number}%} rise {AI Search · Megjelenítések nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR csökkent · {percent, number}%} rise {AI Search · CTR nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} other {AI Search-mutató változása · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} nap"
     },
     "drawer": {
       "savePaused": "Mentés szüneteltetéssel",
@@ -225,7 +249,40 @@
       "keepEditing": "Szerkesztés folytatása",
       "discard": "Módosítások elvetése",
       "savePending": "A mentés még tart. Bezárás előtt várd meg az eredményt.",
-      "recipientsSummary": "Címzettek: {recipients}"
+      "recipientsSummary": "Címzettek: {recipients}",
+      "aiSearch": {
+        "title": "AI Search-mutató változása",
+        "activePropertyRequired": "Válassz aktív webhelytulajdont.",
+        "threshold": "Küszöbérték (%)",
+        "period": "Szinkronizálás után, oldalanként és kereséstípusonként külön értékelve.",
+        "property": "Tulajdon",
+        "chooseProperty": "Cél kiválasztása",
+        "metricLabel": "Mutató",
+        "metric": {
+          "clicks": "Kattintások",
+          "impressions": "Megjelenítések",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Irány",
+        "direction": {
+          "drop": "Csökkenés",
+          "rise": "Növekedés"
+        },
+        "windowLabel": "Összehasonlítási időszak",
+        "days": "{days, number} nap",
+        "minimum": {
+          "clicks": "Kattintások minimális száma a korábbi időszakban",
+          "impressions": "Megjelenítések minimális száma a korábbi időszakban"
+        },
+        "help": "A szabály akkor jelez, ha az oldal korábbi forgalma eléri a minimumot, és a mutató a választott irányban legalább a küszöbértékkel változik. A CTR változása relatív, nem százalékpontban értendő.",
+        "errors": {
+          "metric": "Válassz mutatót.",
+          "direction": "Válassz irányt.",
+          "window": "Válassz 7 vagy 28 napos időszakot.",
+          "threshold": "Adj meg egy egész százalékértéket 1 és {max, number} között.",
+          "minimum": "Adj meg egy egész számot 0 és {max, number} között."
+        }
+      }
     },
     "webhook": {
       "description": "Események: alert.fired, alert.digest és alert.daily_cap_reached. A projekt minden engedélyezett végpontja megkapja a webhook-csatorna minden riasztását. A HMAC titkos kulcs tároláskor titkosított, csak írható, és nem olvasható vissza.",

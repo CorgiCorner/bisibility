@@ -138,6 +138,7 @@ describe("audit targets", () => {
     "https://user:pass@example.com",
     "https://example.com:8443",
     "file:///etc/passwd",
+    "sc-creator-profile:example.com/@Creator",
   ])("rejects %s", (input) => expect(() => auditTarget(input)).toThrow());
   it("rejects links outside the origin, credentials, query variants and protocols", () => {
     const base = new URL("https://example.com/");

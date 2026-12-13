@@ -358,6 +358,16 @@
       "empty": "Tidak ada halaman yang cocok untuk diekspor.",
       "tooLarge": "Tampilan ini punya lebih dari {count, number} halaman. Persempit pencarian atau filternya, lalu ekspor lagi. Tidak ada file yang diunduh.",
       "failed": "Halaman tidak bisa diekspor. Coba lagi."
+    },
+    "aiSearch": {
+      "aiClicks": "Klik AI",
+      "aiImpressions": "Tayangan AI",
+      "aiCtr": "CTR dari AI",
+      "all": "Semua halaman",
+      "cited_with_clicks": "Dikutip AI dan mendapat klik AI",
+      "high_impressions_low_ctr": "Tayangan AI tinggi, CTR rendah",
+      "filtersLabel": "Saring halaman berdasarkan sinyal",
+      "source": "Penelusuran AI Google (Search Console)"
     }
   }
 }

@@ -169,6 +169,12 @@
         "billing": "Periksa pembayaran akun provider atau kapasitas yang tersedia di Provider.",
         "credentials": "Minta pemilik proyek memperbarui kredensial provider di Provider.",
         "restricted": "Periksa izin akun provider di bagian \"Provider\"."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klik turun} rise {AI Search · Klik naik} other {Perubahan metrik AI Search}}} impressions {{direction, select, drop {AI Search · Tayangan turun} rise {AI Search · Tayangan naik} other {Perubahan metrik AI Search}}} ctr {{direction, select, drop {AI Search · CTR turun} rise {AI Search · CTR naik} other {Perubahan metrik AI Search}}} other {Perubahan metrik AI Search}}",
+        "period": "{previous} dibandingkan dengan {current}",
+        "counts": "{metric, select, clicks {Klik: {before} → {after}} impressions {Tayangan: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Halaman lainnya ({count, number})"
       }
     },
     "operations": {

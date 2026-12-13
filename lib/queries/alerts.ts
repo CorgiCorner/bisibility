@@ -1,5 +1,6 @@
 import "server-only";
 
+import { listAiSearchAlertProperties } from "@/lib/alerts/ai-search-property";
 import type { AlertTargetOptions } from "@/lib/alerts/alert-data";
 import { getRequestAlertKeywordData } from "@/lib/alerts/alert-request-data";
 import {
@@ -7,6 +8,7 @@ import {
   minimumTargetedDepth,
   type TargetedDepthKeyword,
 } from "@/lib/alerts/depth-conflict";
+import { ALERT_WEBHOOK_ENVELOPE_CONTRACT, SUBJECT_WEBHOOK } from "@/lib/alerts/webhook-envelope";
 import { privateNetworkAllowed } from "@/lib/alerts/webhook-target";
 import {
   type AlertFeedQuery,
@@ -16,6 +18,7 @@ import {
 import { listWebhookEndpointsWithHistory } from "@/lib/api/webhook-service";
 import { prisma } from "@/lib/db/prisma";
 import { type PublicIdPrefix, parsePublicId } from "@/lib/db/public-id";
+import { aiSearchAlertRulesEnabled } from "@/lib/deployment/deployment";
 import {
   type FeedFacet,
   type FeedFacetOptions,
@@ -74,6 +77,9 @@ function alertFacetQuery(
   const language = feedFacetValues(facets, "language");
   const severity = feedFacetValues(facets, "severity");
 
+  if (feedFacetValues(facets, "module").includes("rank")) {
+    where.push({ subjectKind: "keyword" });
+  }
   if (marketIds.length) {
     where.push({
       keyword: { locationId: { in: marketIds.flatMap((id) => marketLocationIds.get(id) ?? []) } },
@@ -97,7 +103,15 @@ function alertFacetQuery(
 }
 
 async function loadTargets(projectId: string) {
-  const [keywordData, tags, members, webhookEndpoints, markets] = await Promise.all([
+  const [
+    keywordData,
+    tags,
+    members,
+    webhookEndpoints,
+    markets,
+    aiSearchProperties,
+    slackConnection,
+  ] = await Promise.all([
     getRequestAlertKeywordData(projectId),
     prisma.tag.findMany({
       orderBy: { name: "asc" },
@@ -117,6 +131,8 @@ async function loadTargets(projectId: string) {
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       where: { projectId, status: "active" },
     }),
+    listAiSearchAlertProperties(projectId),
+    prisma.slackConnection.findUnique({ where: { projectId }, select: { enabled: true } }),
   ]);
 
   return {
@@ -131,6 +147,9 @@ async function loadTargets(projectId: string) {
       }),
     ),
     options: {
+      aiSearchProperties,
+      aiSearchRulesEnabled: aiSearchAlertRulesEnabled(),
+      aiSearchSlackAvailable: slackConnection?.enabled === true,
       keywords: keywordData.keywords.map((keyword) => ({
         id: requiredPublicId(keyword.publicId, "kw", "Keyword"),
         label: keyword.text,
@@ -150,15 +169,24 @@ async function loadTargets(projectId: string) {
       })),
       webhookEndpoints: webhookEndpoints.map(
         ({ deliveryAttempts, description, enabled, lastDeliveryAt, publicId, url }) => ({
-          deliveryAttempts: deliveryAttempts.map((attempt) => ({
-            attemptedAt: attempt.attemptedAt.toISOString(),
-            error: attempt.error,
-            event:
-              attempt.triggeredAlert.rankCheck?.trigger === "scheduled"
-                ? ("alert.digest" as const)
-                : ("alert.fired" as const),
-            status: attempt.status,
-          })),
+          deliveryAttempts: deliveryAttempts.map(
+            ({ attemptedAt, error, status, triggeredAlert }) => {
+              const events =
+                triggeredAlert.subjectKind === "keyword"
+                  ? ALERT_WEBHOOK_ENVELOPE_CONTRACT.events
+                  : SUBJECT_WEBHOOK;
+              const digest =
+                triggeredAlert.digestSubmissionStarted ||
+                triggeredAlert.deliveryState === "digested" ||
+                triggeredAlert.rankCheck?.trigger === "scheduled";
+              return {
+                attemptedAt: attemptedAt.toISOString(),
+                error,
+                event: digest ? events.digest : events.fired,
+                status,
+              };
+            },
+          ),
           description,
           enabled,
           id: requiredPublicId(publicId, "we", "Webhook endpoint"),
@@ -183,7 +211,7 @@ export async function getAlertsView(projectId: string, searchParams: FeedFacetSe
   const facetOptions = alertFacetOptions(targets.feedMarkets);
   const { facets } = parseFeedFacets(searchParams, facetOptions);
   const [rules, alerts] = await Promise.all([
-    listAlertRuleViews(project.id),
+    listAlertRuleViews(project.id, true),
     listTriggeredAlertFeedViews(project.id, alertFacetQuery(facets, targets.feedMarkets)),
   ]);
 

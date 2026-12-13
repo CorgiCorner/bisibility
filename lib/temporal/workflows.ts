@@ -164,6 +164,7 @@ export { rankCheckRunWorkflow } from "./rank-check-run-workflows";
 // Re-export into workflowsPath so the worker can resolve the reconciler by name
 // inside the same sandbox bundle.
 export { reconcileRankCheckSchedulesWorkflow } from "./reconcile-workflows";
+export { searchInsightsAiSyncWorkflow } from "./search-insights-ai-workflows";
 export { reconcileQueuedSearchInsightsImportsWorkflow } from "./search-insights-reconciliation-workflow";
 export {
   searchInsightsBackfillWorkflow,

@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, other {#}}/{total, number} diterima ({failed, plural, other {# gagal}}, {unknown, plural, other {# tidak diketahui}})",
       "attemptStatusPartial": "Sebagian",
       "acceptanceUnknown": "Penerimaan tidak diketahui",
-      "partialDelivery": "Diterima sebagian"
+      "partialDelivery": "Diterima sebagian",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klik turun} rise {AI Search · Klik naik} other {Perubahan metrik AI Search}}} impressions {{direction, select, drop {AI Search · Tayangan turun} rise {AI Search · Tayangan naik} other {Perubahan metrik AI Search}}} ctr {{direction, select, drop {AI Search · CTR turun} rise {AI Search · CTR naik} other {Perubahan metrik AI Search}}} other {Perubahan metrik AI Search}}",
+        "period": "{previous} dibandingkan dengan {current}",
+        "counts": "{metric, select, clicks {Klik: {before} → {after}} impressions {Tayangan: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Peringatan AI Search ({count, number})",
+        "digestBody": "{title} · Pratinjau dari {surface}: {page} · {values}",
+        "deliveryAction": "Buka Peringatan untuk meninjau halaman yang terdampak.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "{count, number} halaman lainnya di Peringatan",
+        "more": "{count, number} halaman lainnya"
+      },
+      "digestLabels": {
+        "rule": "Aturan",
+        "project": "Proyek",
+        "condition": "Kondisi"
+      }
     },
     "delivery": {
       "deadLetter": "Gagal / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Aktif",
       "statusPaused": "Dijeda",
       "statusLearning": "Mempelajari",
-      "statusSetup": "Perlu penyiapan"
+      "statusSetup": "Perlu penyiapan",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klik turun · {percent, number}%} rise {AI Search · Klik naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Tayangan turun · {percent, number}%} rise {AI Search · Tayangan naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR turun · {percent, number}%} rise {AI Search · CTR naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} other {Perubahan metrik AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} hari"
     },
     "drawer": {
       "savePaused": "Simpan (dijeda)",
@@ -225,7 +249,40 @@
       "keepEditing": "Lanjut mengedit",
       "discard": "Buang perubahan",
       "savePending": "Penyimpanan masih berlangsung. Tunggu hasilnya sebelum menutup.",
-      "recipientsSummary": "Penerima: {recipients}"
+      "recipientsSummary": "Penerima: {recipients}",
+      "aiSearch": {
+        "title": "Perubahan metrik AI Search",
+        "activePropertyRequired": "Pilih properti situs web yang aktif.",
+        "threshold": "Ambang (%)",
+        "period": "Dievaluasi setelah sinkronisasi, secara terpisah untuk setiap halaman dan jenis penelusuran.",
+        "property": "Properti",
+        "chooseProperty": "Pilih target",
+        "metricLabel": "Metrik",
+        "metric": {
+          "clicks": "Klik",
+          "impressions": "Tayangan",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Arah",
+        "direction": {
+          "drop": "Turun",
+          "rise": "Naik"
+        },
+        "windowLabel": "Periode perbandingan",
+        "days": "{days, number} hari",
+        "minimum": {
+          "clicks": "Klik minimum pada periode sebelumnya",
+          "impressions": "Tayangan minimum pada periode sebelumnya"
+        },
+        "help": "Aturan terpicu jika halaman memenuhi trafik minimum pada periode sebelumnya dan metrik berubah setidaknya sebesar ambang ke arah yang dipilih. Perubahan CTR bersifat relatif, bukan dalam poin persentase.",
+        "errors": {
+          "metric": "Pilih metrik.",
+          "direction": "Pilih arah perubahan.",
+          "window": "Pilih periode 7 atau 28 hari.",
+          "threshold": "Masukkan persentase bulat dari 1 hingga {max, number}.",
+          "minimum": "Masukkan bilangan bulat dari 0 hingga {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Event: alert.fired, alert.digest, dan alert.daily_cap_reached. Setiap endpoint yang aktif di proyek ini menerima semua peringatan dari kanal webhook. Secret HMAC dienkripsi saat tersimpan, hanya bisa ditulis, dan tidak bisa dibaca kembali.",

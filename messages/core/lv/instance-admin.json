@@ -192,6 +192,39 @@
       "lagP50": "Kavējums p50",
       "lagP95": "Kavējums p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Iedarbināts",
+        "no_match": "Nav atbilstības",
+        "skipped_invalid_params": "Nederīgi parametri",
+        "skipped_incomplete_data": "Nepilnīgi dati",
+        "skipped_cooldown_only": "Visām atbilstībām ir gaidīšanas periods",
+        "duplicate_prevented": "Novērsts dublikāts",
+        "failed": "Neizdevās"
+      },
+      "title": "Brīdinājumu izvērtēšana",
+      "description": "Pārskatiet AI Search rezultātus, īpašumu datu aktualitāti un saglabāto brīdinājuma datu apjomu.",
+      "unavailable": "Brīdinājumu izvērtēšanas diagnostika nav pieejama.",
+      "capHits": "Sasniegts vienumu limits",
+      "evidence": "Brīdinājumu datu apjoms (7 dienas)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Atslēgvārdi maks.",
+      "keywordP95": "Atslēgvārdi p95",
+      "largest": "Lielākais AI Search notikums: {rule} · {size}",
+      "issues": "Nesenās kļūdas, nederīgie noteikumi un sasniegtie limiti (7 dienas)",
+      "noIssues": "Nav kļūdu, nederīgu noteikumu vai sasniegtu limitu.",
+      "rule": "Noteikums",
+      "result": "Rezultāts",
+      "freshness": "Search Console īpašumu aktualitāte",
+      "noProperties": "Nav aktīvu īpašumu ar iespējotiem AI Search noteikumiem.",
+      "property": "Īpašums",
+      "lastSuccess": "Pēdējā sekme",
+      "never": "Vēl nav veiksmīgas izvērtēšanas",
+      "stale": "Vecāks par 3 dienām",
+      "capDetail": "Saglabāti {stored, number} no {matching, number} vienumiem",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Laiki: {timeZone}",
       "rankChecks": {

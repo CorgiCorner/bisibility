@@ -65,12 +65,17 @@ describe("normalizeGa4PropertyId", () => {
 
 describe("normalizeGscProperty", () => {
   it.each([
-    "sc-domain:example.com",
-    "sc-domain:www.example.com",
-    "https://example.com/",
-    "http://example.com/path?query=value",
-  ])("accepts %j", (input) => {
-    expect(normalizeGscProperty(input)).toEqual({ ok: true, value: input });
+    ["sc-domain:example.com", "sc-domain:example.com"],
+    [" SC-DOMAIN:WWW.Example.com/ ", "sc-domain:www.example.com"],
+    ["https://example.com/", "https://example.com/"],
+    ["HTTP://Example.com/Path?query=value", "http://example.com/Path/?query=value"],
+    ["HTTPS://Example.org", "https://example.org/"],
+    ["https://example.com/Article Name", "https://example.com/Article%20Name/"],
+    ["SC-CREATOR-PROFILE:Example.org/user/Handle/", "sc-creator-profile:Example.org/user/Handle/"],
+    [" sc-creator-profile:example.com/@Handle ", "sc-creator-profile:example.com/@Handle"],
+  ])("normalizes %j", (input, value) => {
+    expect(normalizeGscProperty(input)).toEqual({ ok: true, value });
+    expect(normalizeStoredGscProperty(input)).toEqual({ ok: true, value });
   });
 
   it("trims a valid property", () => {
@@ -84,6 +89,9 @@ describe("normalizeGscProperty", () => {
     "example.com",
     "sc-domain:",
     "sc-domain:https://example.com",
+    "https:///example.com",
+    "https://user@example.com/",
+    "sc-domain:bad-.example.com",
     "ftp://example.com",
     "not a property",
     "",
@@ -96,6 +104,18 @@ describe("normalizeGscProperty", () => {
     expect(result.error.message).toContain(JSON.stringify(input.trim()));
     expect(result.error.message).toContain("sc-domain:example.com");
     expect(result.error.message).toContain("http:// or https:// URL");
+  });
+  it.each([
+    "sc-creator-profile:",
+    "sc-creator-profile:example.com",
+    "sc-creator-profile:example.com//",
+    "sc-creator-profile:https://example.com/@Handle",
+    "sc-creator-profile:example.com/@Handle?debug=1",
+    "sc-creator-profile:example.com/@Handle#fragment",
+  ])("rejects malformed profile %j without reproducing the value", (input) => {
+    const result = normalizeGscProperty(input);
+    expect(result).toMatchObject({ ok: false, error: { code: "invalid" } });
+    expect(JSON.stringify(result)).not.toContain(input);
   });
 });
 

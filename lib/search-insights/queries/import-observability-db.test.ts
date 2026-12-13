@@ -62,7 +62,11 @@ describe("readImportObservability", () => {
     });
 
     expect(mocks.partitions).not.toHaveBeenCalled();
-    expect(mocks.requests).toHaveBeenCalledTimes(1);
+    expect(mocks.requests).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        where: { projectId: "p1", property: "sc-domain:example.com", source: "gsc" },
+      }),
+    );
     expect(result.lastProbeAt).toBeNull();
   });
 });

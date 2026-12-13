@@ -63,6 +63,19 @@ beforeEach(() => {
     urls: new Map([["https://example.com/sitemap-url", "https://example.com/sitemap.xml"]]),
   });
 });
+it("rejects a creator profile before sitemap discovery or candidate writes", async () => {
+  const listSitemaps = vi.fn();
+  await expect(
+    refreshInspectionCandidates({
+      ...input,
+      property: "sc-creator-profile:example.com/@Creator",
+      listSitemaps,
+    }),
+  ).rejects.toMatchObject({ name: "GscPlatformPropertyError" });
+  expect(listSitemaps).not.toHaveBeenCalled();
+  expect(state.discover).not.toHaveBeenCalled();
+  expect(state.transaction).not.toHaveBeenCalled();
+});
 it("locks before retained reads and commits all candidate writes and discovery metadata in one transaction", async () => {
   expect(await refreshInspectionCandidates(input)).toEqual([
     "https://example.com/target",

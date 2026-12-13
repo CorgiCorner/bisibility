@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { isActivationRequiredError } from "@/lib/operations/access-error";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { type GscUrlInspectionSession, gscAnalyticsProvider } from "@/lib/providers/analytics/gsc";
+import { hasGscCreatorProfilePrefix } from "@/lib/providers/analytics/gsc-property";
 import { ProviderAuthError } from "@/lib/providers/auth-error";
 import { markProviderNeedsReauth } from "@/lib/providers/auth-state";
 import { decryptProviderCredentials } from "@/lib/providers/crypto";
@@ -94,7 +95,9 @@ async function gscConnection(projectId: string): Promise<Connection | null> {
   if (!connection?.credentialsEncrypted) return null;
   const credentials = decryptProviderCredentials(connection.credentialsEncrypted);
   const property = credentials.login?.trim();
-  return property ? { credentials, id: connection.id, property } : null;
+  return property && !hasGscCreatorProfilePrefix(property)
+    ? { credentials, id: connection.id, property }
+    : null;
 }
 
 export async function syncPresenceForProject(

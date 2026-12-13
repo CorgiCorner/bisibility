@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} accepted ({failed, plural, one {# failed} other {# failed}}, {unknown, plural, one {# unknown} other {# unknown}})",
       "attemptStatusPartial": "Partial",
       "acceptanceUnknown": "Acceptance unknown",
-      "partialDelivery": "Partial acceptance"
+      "partialDelivery": "Partial acceptance",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped} rise {AI Search clicks rose} other {AI Search metric change}}} impressions {{direction, select, drop {AI Search impressions dropped} rise {AI Search impressions rose} other {AI Search metric change}}} ctr {{direction, select, drop {AI Search CTR dropped} rise {AI Search CTR rose} other {AI Search metric change}}} other {AI Search metric change}}",
+        "period": "{previous} vs {current}",
+        "counts": "{metric, select, clicks {Clicks: {before} → {after}} impressions {Impressions: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "{count, number} AI Search alerts",
+        "digestBody": "{title} · Preview from {surface}: {page} · {values}",
+        "deliveryAction": "Open Alerts to review the affected pages.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "+{count, number} more pages in Alerts",
+        "more": "+{count, number} more pages"
+      },
+      "digestLabels": {
+        "rule": "Rule",
+        "project": "Project",
+        "condition": "Condition"
+      }
     },
     "delivery": {
       "deadLetter": "Failed / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Active",
       "statusPaused": "Paused",
       "statusLearning": "Learning",
-      "statusSetup": "Needs setup"
+      "statusSetup": "Needs setup",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped · {percent, number}%} rise {AI Search clicks rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} impressions {{direction, select, drop {AI Search impressions dropped · {percent, number}%} rise {AI Search impressions rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} ctr {{direction, select, drop {AI Search CTR dropped · {percent, number}%} rise {AI Search CTR rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} other {AI Search metric change · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} days"
     },
     "drawer": {
       "savePaused": "Save paused",
@@ -225,7 +249,40 @@
       "keepEditing": "Keep editing",
       "discard": "Discard changes",
       "savePending": "Saving is still in progress. Wait for the result before closing.",
-      "recipientsSummary": "Recipients: {recipients}"
+      "recipientsSummary": "Recipients: {recipients}",
+      "aiSearch": {
+        "title": "AI Search metric change",
+        "activePropertyRequired": "Choose an active website property.",
+        "threshold": "Threshold (%)",
+        "period": "Evaluated after sync, separately for each page and search type.",
+        "property": "Property",
+        "chooseProperty": "Choose target",
+        "metricLabel": "Metric",
+        "metric": {
+          "clicks": "Clicks",
+          "impressions": "Impressions",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Direction",
+        "direction": {
+          "drop": "Drop",
+          "rise": "Rise"
+        },
+        "windowLabel": "Comparison window",
+        "days": "{days, number} days",
+        "minimum": {
+          "clicks": "Minimum clicks in the earlier period",
+          "impressions": "Minimum impressions in the earlier period"
+        },
+        "help": "A page triggers this rule if it meets the minimum traffic in the earlier period and the metric changes by at least the threshold in the selected direction. CTR change is relative, not measured in percentage points.",
+        "errors": {
+          "metric": "Choose a metric.",
+          "direction": "Choose a direction.",
+          "window": "Choose a 7- or 28-day window.",
+          "threshold": "Enter a whole percentage from 1 to {max, number}.",
+          "minimum": "Enter a whole number from 0 to {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Events: alert.fired, alert.digest, and alert.daily_cap_reached. Every enabled endpoint in this project receives every webhook-channel alert. The HMAC secret is encrypted at rest, write-only, and cannot be read back.",

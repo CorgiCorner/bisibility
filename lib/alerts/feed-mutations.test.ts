@@ -91,6 +91,21 @@ describe("triggered alert mutation core", () => {
     );
   });
 
+  it("limits both mutations to the keyword subject for public callers", async () => {
+    const publicContext = { actor, projectId: projectPublicId, subjectKind: "keyword" as const };
+    mocks.prisma.triggeredAlert.updateMany.mockImplementation(async ({ where }) => ({
+      count: where.subjectKind === "keyword" ? 1 : 2,
+    }));
+    mocks.prisma.triggeredAlert.findFirst.mockImplementation(async ({ where }) =>
+      where.subjectKind === "keyword" ? null : { id: "hidden", publicId: alertPublicId },
+    );
+    await expect(markProjectAlertsRead(publicContext)).resolves.toEqual({ updated: 1 });
+    await expect(muteTriggeredAlert({ ...publicContext, alertId: alertPublicId })).rejects.toThrow(
+      "Triggered alert not found.",
+    );
+    expect(mocks.prisma.triggeredAlert.update).not.toHaveBeenCalled();
+  });
+
   it("rejects alerts outside the authorized project", async () => {
     mocks.prisma.triggeredAlert.findFirst.mockResolvedValue(null);
     await expect(

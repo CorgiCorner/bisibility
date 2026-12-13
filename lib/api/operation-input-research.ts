@@ -16,6 +16,7 @@ import { performanceTotalsQuery } from "@/lib/search-insights/performance-totals
 import { siteAuditPagesQuery, siteAuditWorkerSchema } from "@/lib/site-audit/schema";
 import { z } from "zod";
 import { snapshotQuery } from "./analytics";
+import { aiSearchQuery } from "./analytics-ai-search-input";
 import { queryStatsQuery } from "./analytics-query-stats";
 import { analyzeQuerySchema, rowsBodySchema } from "./backlinks";
 import {
@@ -146,6 +147,7 @@ export const researchOperationInputs = {
   listSearchIndexSitemaps: noInput,
   getSearchIndexSitemap: noInput,
   inspectSearchIndexUrls: { body: zodInput(searchIndexInspectionSchema, { keys: "wire" }) },
+  getAiSearchPerformance: { query: zodInput(aiSearchQuery, { keys: "wire" }) },
   getSearchPerformanceTotals: { query: zodInput(performanceTotalsQuery, { keys: "wire" }) },
   listSearchPerformanceQueryStats: { query: zodInput(queryStatsQuery) },
   listSiteAudits: noInput,

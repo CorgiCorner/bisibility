@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { FormField } from "@/components/ui/FieldLabel";
 import type { AlertTargetOptions } from "@/lib/alerts/alert-data";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
 import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
@@ -47,43 +48,42 @@ export function NewRuleMarketFields({
 
   return (
     <section aria-label={t("marketsAria")}>
-      <div className="mb-[9px] font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
-        {t("markets")}
-      </div>
-      <div className="flex flex-wrap gap-[7px]">
-        <Button
-          size="input"
-          variant="secondary"
-          aria-pressed={marketIds.length === 0}
-          className={`${chipClass} ${marketIds.length === 0 ? "border-accent bg-accent-soft text-fg" : "border-border-control bg-transparent text-fg"}`}
-          onClick={() => setValue("marketIds", [], { shouldDirty: true })}
-          type="button"
-        >
-          {marketIds.length === 0 ? <Check aria-hidden size={10} weight="regular" /> : null}
-          {t("allMarkets")}
-        </Button>
-        {markets.map((market) => {
-          const selected = marketIds.includes(market.id);
-          return (
-            <Button
-              size="input"
-              variant="secondary"
-              aria-pressed={selected}
-              className={`${chipClass} ${selected ? "border-accent bg-accent-soft text-fg" : "border-border-control bg-transparent text-fg"}`}
-              key={market.id}
-              onClick={() => toggle(market.id)}
-              title={market.canonicalKey}
-              type="button"
-            >
-              {selected ? <Check aria-hidden size={10} weight="regular" /> : null}
-              {market.label}
-            </Button>
-          );
-        })}
-      </div>
-      <p className="m-0 mt-[9px] font-sans tabular-nums text-[10.5px] leading-[1.5] text-fg-muted">
-        {t("marketScope", { scope: scopeLabel })}
-      </p>
+      <FormField label={t("markets")}>
+        <div className="flex flex-wrap gap-[7px]">
+          <Button
+            size="input"
+            variant="secondary"
+            aria-pressed={marketIds.length === 0}
+            className={`${chipClass} ${marketIds.length === 0 ? "border-accent bg-accent-soft text-fg" : "border-border-control bg-transparent text-fg"}`}
+            onClick={() => setValue("marketIds", [], { shouldDirty: true })}
+            type="button"
+          >
+            {marketIds.length === 0 ? <Check aria-hidden size={10} weight="regular" /> : null}
+            {t("allMarkets")}
+          </Button>
+          {markets.map((market) => {
+            const selected = marketIds.includes(market.id);
+            return (
+              <Button
+                size="input"
+                variant="secondary"
+                aria-pressed={selected}
+                className={`${chipClass} ${selected ? "border-accent bg-accent-soft text-fg" : "border-border-control bg-transparent text-fg"}`}
+                key={market.id}
+                onClick={() => toggle(market.id)}
+                title={market.canonicalKey}
+                type="button"
+              >
+                {selected ? <Check aria-hidden size={10} weight="regular" /> : null}
+                {market.label}
+              </Button>
+            );
+          })}
+        </div>
+        <p className="m-0 text-ui-caption text-fg-muted">
+          {t("marketScope", { scope: scopeLabel })}
+        </p>
+      </FormField>
     </section>
   );
 }
@@ -99,7 +99,7 @@ export function RulePreview({
       <div className="mb-[9px] font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
         {heading ?? t("preview")}
       </div>
-      <div className="rounded-control border border-border bg-bg-sunken px-[15px] py-3.5 text-[13.5px] leading-[1.55]">
+      <div className="rounded-control border border-border bg-bg-sunken px-[15px] py-3.5 wrap-anywhere text-[13.5px] leading-[1.55]">
         {children}
       </div>
     </section>
@@ -118,6 +118,13 @@ export function CurrentRulePreview({
   targets: AlertTargetOptions;
 }>) {
   const t = useTranslations("projectAlerts.drawer");
+  if (values.conditionType === "ai_search_metric_change") {
+    return (
+      <RulePreview heading={heading}>
+        {values.targetKey ?? t("aiSearch.activePropertyRequired")}
+      </RulePreview>
+    );
+  }
   const choices = values.targetType === "tag" ? targets.tags : targets.keywords;
   const targetScope =
     values.targetType === "all"
@@ -175,17 +182,16 @@ export function RuleSaveStatus({
           values={persistedRule}
         />
       ) : null}
-      <div className="h-14 overflow-y-auto" data-testid="alert-rule-action-error">
-        {actionError ? (
-          <p
-            className="m-0 flex items-start gap-1.5 font-sans tabular-nums text-[11.5px] text-red-text"
-            role="alert"
-          >
-            <X aria-hidden className="mt-0.5 shrink-0" size={12} weight="regular" />
-            {actionError}
-          </p>
-        ) : null}
-      </div>
+      {actionError ? (
+        <p
+          className="m-0 flex items-start gap-1.5 font-sans tabular-nums text-[11.5px] text-red-text"
+          data-testid="alert-rule-action-error"
+          role="alert"
+        >
+          <X aria-hidden className="mt-0.5 shrink-0" size={12} weight="regular" />
+          {actionError}
+        </p>
+      ) : null}
       {actionWarning ? (
         <p className="m-0 flex items-start gap-1.5 font-sans tabular-nums text-[11.5px] text-yellow-text">
           <WarningCircle aria-hidden className="mt-0.5 shrink-0" size={12} weight="regular" />

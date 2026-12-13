@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Das Anfragelimit von Google wurde erreicht. Versuche es später erneut.",
       "googlePropertyTemporary": "Google ist vorübergehend nicht verfügbar. Versuche es erneut.",
       "googlePropertyUnknown": "Die Properties konnten nicht geladen werden. Versuche es erneut.",
-      "googlePropertyScope": "Verbinde dein Google-Konto neu und erteile die angeforderten Berechtigungen für diese App."
+      "googlePropertyScope": "Verbinde dein Google-Konto neu und erteile die angeforderten Berechtigungen für diese App.",
+      "platformProperty": "Plattform-Property"
     },
     "provider": {
       "logo": "{provider}-Logo",

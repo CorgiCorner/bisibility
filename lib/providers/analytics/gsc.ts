@@ -8,6 +8,7 @@ import type {
 } from "@/lib/providers/types";
 import { listGoogleSites, refreshGoogleAccessToken } from "./google-client";
 import { preserveGoogleRequestFailure } from "./google-failure";
+import { gscPropertyOption } from "./google-property-options";
 import { readGscCredentials as readCredentials } from "./gsc-credentials";
 import {
   createGscUrlInspectionSession,
@@ -15,6 +16,7 @@ import {
   type GscUrlInspectionResult,
   type GscUrlInspectionSession,
 } from "./gsc-inspection";
+import { hasGscCreatorProfilePrefix } from "./gsc-property";
 import {
   fetchGscQueryStats,
   filterGscQueryStats,
@@ -38,6 +40,7 @@ export type {
   GscDataState,
   GscQueryInput,
   GscRow,
+  GscScope,
   GscSearchAnalyticsEnvelope,
   GscSearchAnalyticsMetadata,
   GscSearchType,
@@ -134,14 +137,16 @@ export const gscAnalyticsProvider: GscAnalyticsProvider = {
       const { property, refreshToken } = readCredentials(creds);
       const accessToken = await refreshGoogleAccessToken(refreshToken, creds.onRefreshToken);
       const sites = await listGoogleSites(accessToken);
-      const match = sites.find((site) => site.siteUrl === property);
+      const match = sites.map(gscPropertyOption).find((site) => site?.value === property);
+      const platform = hasGscCreatorProfilePrefix(property);
+      const display = platform ? "the platform property" : property;
       if (!match) {
         return {
-          message: `Connected, but ${property} is not in this account's verified sites.`,
+          message: `Connected, but ${display} is not in this account's verified sites.`,
           ok: false,
         };
       }
-      return { message: `Connected · ${property} (${match.permissionLevel}).`, ok: true };
+      return { message: `Connected · ${display} (${match.permissionLevel}).`, ok: true };
     } catch (error) {
       preserveGoogleRequestFailure(error);
       return {

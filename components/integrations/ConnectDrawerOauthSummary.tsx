@@ -3,14 +3,11 @@ import { PillBadge } from "@/components/ui/Pill";
 import { ProviderLogo } from "@/components/ui/ProviderLogo";
 import { googlePropertyDisplayName } from "@/lib/integrations/google-property-grouping";
 import type { IntegrationProviderData } from "@/lib/integrations/types";
+import { parseGscProperty } from "@/lib/providers/analytics/gsc-property";
 import { CheckCircleIcon as CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { useTranslations } from "next-intl";
-import { GoogleScopes } from "./ConnectDrawerScopes";
+import { GoogleScopes, googlePropertyBadge } from "./ConnectDrawerScopes";
 import type { OAuthScope } from "./provider-auth";
-
-function kindBadge(property: string) {
-  return property.startsWith("sc-domain:") ? "DOMAIN" : "URL PREFIX";
-}
 
 export function GoogleConnectionIntro({
   connected,
@@ -65,6 +62,7 @@ export function GoogleConnectedSummary({
 }: Readonly<{ property?: string; providerId: string }>) {
   const t = useTranslations("projectIntegrations.oauth");
   const isGsc = providerId === "gsc";
+  const kind = isGsc && property ? parseGscProperty(property, true)?.kind : undefined;
   return (
     <div className="rounded-control border border-border bg-bg-elev p-3.5">
       <div className="flex items-center gap-2 text-[12.5px] font-semibold text-green-text">
@@ -83,7 +81,7 @@ export function GoogleConnectedSummary({
                   : property
                 : t("notSelected")}
             </span>
-            {property && isGsc ? <PillBadge size="xs">{kindBadge(property)}</PillBadge> : null}
+            {kind ? <PillBadge size="xs">{googlePropertyBadge(kind, t)}</PillBadge> : null}
           </dd>
         </div>
       </dl>

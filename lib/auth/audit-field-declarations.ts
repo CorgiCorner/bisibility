@@ -73,15 +73,8 @@ const keyword = {
 };
 const keywordRows = list(keyword);
 const alertRule = {
-  ...strings(
-    "competitorDomain",
-    "conditionType",
-    "id",
-    "name",
-    "serpFeature",
-    "severity",
-    "targetType",
-  ),
+  ...strings("competitorDomain", "conditionType", "id", "name", "serpFeature"),
+  ...strings("severity", "targetKey", "targetType"),
   ...f.numbers("changePct", "dropPositions", "thresholdPosition", "topN"),
   ...f.booleans("enabled"),
   channels: list("string"),

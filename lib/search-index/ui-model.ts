@@ -72,13 +72,13 @@ export type IndexingData = {
 };
 export type { IndexingOverview };
 export type IndexingDrop = DeindexRow;
-export type ReadSitemapsAction = (input: {
-  projectId: string;
-}) => Promise<{ status: "ok" | "rate_limited" | "error" | "activation_required" }>;
+export type ReadSitemapsAction = (input: { projectId: string }) => Promise<{
+  status: "ok" | "rate_limited" | "error" | "activation_required" | "platform_property";
+}>;
 export type InspectionFeedback = {
   url: string;
   status: InspectionStatus;
-  reason?: "activation_required";
+  reason?: "activation_required" | "platform_property";
 };
 export type InspectionStatus = "success" | "outside" | "daily" | "minute" | "failure";
 export type InspectAction = (input: {
@@ -115,7 +115,7 @@ export type ExportNotIndexedAction = (input: { projectId: string }) => Promise<{
   rows: number;
   truncated: boolean;
 }>;
-export type SearchConsoleTabId = "page-indexing" | "performance" | "sitemaps";
+export type SearchConsoleTabId = "ai-search" | "page-indexing" | "performance" | "sitemaps";
 
 // Whole percentages sum to 100; a non-zero group rounded to zero remains visible.
 export function groupPercentages(counts: readonly number[]) {
@@ -133,15 +133,19 @@ export function groupPercentages(counts: readonly number[]) {
 
 export function searchConsoleTab(value: string | string[] | undefined): SearchConsoleTabId {
   const tab = Array.isArray(value) ? value[0] : value;
-  if (tab === "page-indexing" || tab === "sitemaps") return tab;
+  if (tab === "ai-search" || tab === "page-indexing" || tab === "sitemaps") return tab;
   return "performance";
 }
 
 export function searchConsoleTabHref(base: string, query: string, tab: string) {
   const params = new URLSearchParams(query);
   if (tab === "performance") params.delete("tab");
-  else if (tab === "sitemaps" || tab === "page-indexing") params.set("tab", tab);
+  else if (tab === "sitemaps" || tab === "page-indexing" || tab === "ai-search")
+    params.set("tab", tab);
   else params.delete("tab");
+  // AI Search has no comparison mode, and the surface switch belongs to AI Search alone.
+  if (tab === "ai-search") params.delete("comparison");
+  else params.delete("surface");
   return `${base}${params.size ? `?${params}` : ""}`;
 }
 
@@ -149,7 +153,7 @@ export function searchConsolePreservedQuery(query: Record<string, string | strin
   return new URLSearchParams(
     Object.entries(query).flatMap(([key, value]) => {
       const selected = Array.isArray(value) ? value[0] : value;
-      return selected && ["property", "period", "comparison"].includes(key)
+      return selected && ["property", "period", "comparison", "surface"].includes(key)
         ? [[key, selected]]
         : [];
     }),

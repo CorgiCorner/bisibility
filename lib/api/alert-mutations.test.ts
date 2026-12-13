@@ -1,17 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAlertRuleForProject, updateAlertRuleById } from "./alerts";
+import {
+  createAlertRuleForProject,
+  markProjectTriggeredAlertsRead,
+  muteProjectTriggeredAlert,
+  updateAlertRuleById,
+} from "./alerts";
 import type { ApiContext } from "./context";
 
 const mocks = vi.hoisted(() => ({
   alertRuleApiResources: vi.fn(),
   createAlertRuleRecord: vi.fn(),
   listAlertRuleViews: vi.fn(),
+  markRead: vi.fn(),
+  mute: vi.fn(),
   updateAlertRuleRecord: vi.fn(),
 }));
 
 vi.mock("@/lib/alerts/feed-mutations", () => ({
-  markProjectAlertsRead: vi.fn(),
-  muteTriggeredAlert: vi.fn(),
+  markProjectAlertsRead: mocks.markRead,
+  muteTriggeredAlert: mocks.mute,
 }));
 vi.mock("./alert-list", () => ({
   listAlertRuleViews: mocks.listAlertRuleViews,
@@ -121,6 +128,24 @@ describe("alert-rule REST mutations", () => {
       id: "rule_db_1",
       publicId: "alr_a00000000000000000000000",
     });
+  });
+
+  it("passes the list's keyword subject scope to both public feed mutations", async () => {
+    const projectId = "prj_a00000000000000000000000";
+    const alertId = "al_a00000000000000000000000";
+    const ctx = context(`/projects/${projectId}/triggered-alerts/mark-read`, {});
+    mocks.markRead.mockResolvedValue({ updated: 1 });
+    mocks.mute.mockResolvedValue({ muted: true, snoozedUntil: new Date("2026-07-26T00:00Z") });
+    const read = await markProjectTriggeredAlertsRead(ctx, projectId);
+    const mute = await muteProjectTriggeredAlert(ctx, projectId, alertId);
+    await expect(read.json()).resolves.toEqual({ updated: 1 });
+    await expect(mute.json()).resolves.toMatchObject({ muted: true });
+    expect(mocks.markRead).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: "project_db_1", subjectKind: "keyword" }),
+    );
+    expect(mocks.mute).toHaveBeenCalledWith(
+      expect.objectContaining({ alertId, projectId: "project_db_1", subjectKind: "keyword" }),
+    );
   });
 
   it("serializes created rules with public rule, recipient, and target IDs", async () => {

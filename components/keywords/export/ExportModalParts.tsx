@@ -115,7 +115,7 @@ export function ExportOptionRow({
 }>) {
   return (
     <button
-      className="flex w-full items-center gap-3 rounded-control border-[1.5px] px-[13px] py-[11px] text-left outline-none transition-colors hover:border-accent focus-visible:border-accent"
+      className="flex w-full items-center gap-3 rounded-control border-[1.5px] px-[13px] py-[11px] text-left outline-none transition-colors hover:border-border-control-hover focus-visible:border-accent"
       onClick={onClick}
       style={{
         backgroundColor: active ? "var(--accent-soft)" : "var(--bg-elev)",

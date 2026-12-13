@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 
 export { ACTIVATION_REQUIRED_DETAIL };
 export const ACTIVATION_REQUIRED_TYPE = "https://bisibility.com/problems/activation-required";
+export const PLATFORM_PROPERTY_TYPE = "https://bisibility.com/problems/platform_property";
 
 export type ApiErrorCode =
   | "activation_required"
@@ -33,6 +34,7 @@ export type ApiErrorCode =
   | "sample_project"
   | "snapshot_expired"
   | "plan_limit_reached"
+  | "platform_property"
   | "subscription_required"
   | "saved_view_conflict"
   | "unauthorized"
@@ -113,6 +115,7 @@ const errorTitles = {
   self_import: "Self import blocked",
   snapshot_expired: "Snapshot expired",
   plan_limit_reached: "Capacity limit reached",
+  platform_property: "Website property required",
   subscription_required: "Paid access required",
   saved_view_conflict: "Conflict",
   unauthorized: "Unauthorized",
@@ -170,7 +173,12 @@ export function buildProblemDetails(
     type: `https://bisibility.com/problems/${slug}`,
   };
   if (code.startsWith("schedule_") || code.startsWith("data_sync_")) body.code = code;
-  if (code === "activation_required" || code === "plan_limit_reached") body.code = code;
+  if (
+    code === "activation_required" ||
+    code === "plan_limit_reached" ||
+    code === "platform_property"
+  )
+    body.code = code;
   if (code === "subscription_required") {
     body.code = code;
     body.subscriptionRequired = true;

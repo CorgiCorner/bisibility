@@ -3,6 +3,18 @@ import { GSC_QUERY_STATS_PAGE_SIZE } from "@/lib/providers/analytics/gsc-query-p
 // Search type stored on every row. Web, Discover and News are never mixed.
 export const SEARCH_INSIGHTS_SEARCH_TYPE = "web";
 
+// First calendar day Google Search Console serves scope="generativeAi" metrics.
+export const GSC_GEN_AI_HISTORY_START = "2026-05-18";
+
+// Separate provenance and partition source for generativeAi rows so overall coverage and
+// performance readiness never treat AI-only reads as overall web coverage.
+export const SEARCH_INSIGHTS_AI_SOURCE = "gsc_ai";
+
+export {
+  SEARCH_INSIGHTS_AI_SEARCH_TYPES,
+  type SearchInsightsAiSearchType,
+} from "./sync/ai-sync-contract";
+
 // How far back the provider still serves data; everything older survives only in stored rows.
 export const RETENTION_MONTHS = 16;
 

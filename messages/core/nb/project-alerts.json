@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} godtatt ({failed, plural, one {# feilet} other {# feilet}}, {unknown, plural, one {# ukjent} other {# ukjente}})",
       "attemptStatusPartial": "Delvis",
       "acceptanceUnknown": "Aksept ukjent",
-      "partialDelivery": "Delvis aksept"
+      "partialDelivery": "Delvis aksept",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klikk falt} rise {AI Search · Klikk økte} other {Endring i AI Search-måling}}} impressions {{direction, select, drop {AI Search · Eksponeringer falt} rise {AI Search · Eksponeringer økte} other {Endring i AI Search-måling}}} ctr {{direction, select, drop {AI Search · CTR falt} rise {AI Search · CTR økte} other {Endring i AI Search-måling}}} other {Endring i AI Search-måling}}",
+        "period": "{previous} sammenlignet med {current}",
+        "counts": "{metric, select, clicks {Klikk: {before} → {after}} impressions {Eksponeringer: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search-varsler ({count, number})",
+        "digestBody": "{title} · Forhåndsvisning fra {surface}: {page} · {values}",
+        "deliveryAction": "Åpne Varsler for å se de berørte sidene.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "{count, number} flere sider i Varsler",
+        "more": "Ytterligere {count, number} sider"
+      },
+      "digestLabels": {
+        "rule": "Regel",
+        "project": "Prosjekt",
+        "condition": "Betingelse"
+      }
     },
     "delivery": {
       "deadLetter": "Mislyktes / kunne ikke leveres",
@@ -151,7 +173,9 @@
       "statusActive": "Aktiv",
       "statusPaused": "På pause",
       "statusLearning": "Under læring",
-      "statusSetup": "Trenger oppsett"
+      "statusSetup": "Trenger oppsett",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klikk falt · {percent, number}%} rise {AI Search · Klikk økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Eksponeringer falt · {percent, number}%} rise {AI Search · Eksponeringer økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR falt · {percent, number}%} rise {AI Search · CTR økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} other {Endring i AI Search-måling · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dager"
     },
     "drawer": {
       "savePaused": "Lagre på pause",
@@ -225,7 +249,40 @@
       "keepEditing": "Fortsett å redigere",
       "discard": "Forkast endringer",
       "savePending": "Lagringen pågår fortsatt. Vent på resultatet før du lukker.",
-      "recipientsSummary": "Mottakere: {recipients}"
+      "recipientsSummary": "Mottakere: {recipients}",
+      "aiSearch": {
+        "title": "Endring i AI Search-måling",
+        "activePropertyRequired": "Velg en aktiv nettstedseiendom.",
+        "threshold": "Terskel (%)",
+        "period": "Vurderes etter synkronisering, separat for hver side og søketype.",
+        "property": "Område",
+        "chooseProperty": "Velg mål",
+        "metricLabel": "Måling",
+        "metric": {
+          "clicks": "Klikk",
+          "impressions": "Eksponeringer",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Retning",
+        "direction": {
+          "drop": "Fall",
+          "rise": "Økning"
+        },
+        "windowLabel": "Sammenligningsperiode",
+        "days": "{days, number} dager",
+        "minimum": {
+          "clicks": "Minste antall klikk i forrige periode",
+          "impressions": "Minste antall visninger i forrige periode"
+        },
+        "help": "Regelen utløses hvis siden når minstekravet til trafikk i forrige periode og målingen endres minst med terskelverdien i valgt retning. CTR-endringen er relativ, ikke i prosentpoeng.",
+        "errors": {
+          "metric": "Velg en måling.",
+          "direction": "Velg en retning.",
+          "window": "Velg en periode på 7 eller 28 dager.",
+          "threshold": "Angi en heltallsprosent mellom 1 og {max, number}.",
+          "minimum": "Angi et heltall mellom 0 og {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Hendelser: alert.fired, alert.digest og alert.daily_cap_reached. Hvert aktivert endepunkt i dette prosjektet mottar alle varsler på webhook-kanalen. Den hemmelige HMAC-nøkkelen er kryptert ved lagring, kan bare skrives og kan ikke vises igjen.",

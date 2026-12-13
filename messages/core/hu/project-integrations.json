@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Elérted a Google kéréskorlátját. Próbáld újra később.",
       "googlePropertyTemporary": "A Google átmenetileg nem érhető el. Próbáld újra.",
       "googlePropertyUnknown": "Nem sikerült betölteni a tulajdonokat. Próbáld újra.",
-      "googlePropertyScope": "Csatlakoztasd újra a Google-fiókod, és hagyd jóvá az alkalmazás által kért jogosultságokat."
+      "googlePropertyScope": "Csatlakoztasd újra a Google-fiókod, és hagyd jóvá az alkalmazás által kért jogosultságokat.",
+      "platformProperty": "Platformtulajdon"
     },
     "provider": {
       "logo": "{provider} logó",

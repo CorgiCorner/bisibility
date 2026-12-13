@@ -169,6 +169,12 @@
         "billing": "Sjekk betaling eller ledig kapasitet på leverandørkontoen under «Leverandører».",
         "credentials": "Be en prosjekteier om å oppdatere tilgangsopplysningene for leverandøren under «Leverandører».",
         "restricted": "Sjekk tillatelsene på leverandørkontoen under «Leverandører»."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klikk falt} rise {AI Search · Klikk økte} other {Endring i AI Search-måling}}} impressions {{direction, select, drop {AI Search · Eksponeringer falt} rise {AI Search · Eksponeringer økte} other {Endring i AI Search-måling}}} ctr {{direction, select, drop {AI Search · CTR falt} rise {AI Search · CTR økte} other {Endring i AI Search-måling}}} other {Endring i AI Search-måling}}",
+        "period": "{previous} sammenlignet med {current}",
+        "counts": "{metric, select, clicks {Klikk: {before} → {after}} impressions {Eksponeringer: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Flere sider ({count, number})"
       }
     },
     "operations": {

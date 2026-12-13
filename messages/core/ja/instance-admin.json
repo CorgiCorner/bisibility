@@ -192,6 +192,39 @@
       "lagP50": "遅延p50",
       "lagP95": "遅延p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "発動",
+        "no_match": "該当なし",
+        "skipped_invalid_params": "無効なパラメータ",
+        "skipped_incomplete_data": "データ不足",
+        "skipped_cooldown_only": "該当項目はすべて再通知待機中",
+        "duplicate_prevented": "重複を防止",
+        "failed": "失敗"
+      },
+      "title": "アラートの評価",
+      "description": "AI Search の評価結果、プロパティの鮮度、保存したアラート根拠のサイズを確認します。",
+      "unavailable": "アラート評価の診断データを利用できません。",
+      "capHits": "項目上限に達した回数",
+      "evidence": "アラート根拠のサイズ（7日間）",
+      "aiMax": "AI Search 最大",
+      "aiP95": "AI Search 95パーセンタイル",
+      "keywordMax": "キーワード 最大",
+      "keywordP95": "キーワード 95パーセンタイル",
+      "largest": "最大の AI Search イベント：{rule} · {size}",
+      "issues": "最近の失敗、無効なルール、上限到達（7日間）",
+      "noIssues": "失敗、無効なルール、上限到達はありません。",
+      "rule": "ルール",
+      "result": "結果",
+      "freshness": "Search Console プロパティの鮮度",
+      "noProperties": "AI Search ルールが有効なアクティブプロパティはありません。",
+      "property": "プロパティ",
+      "lastSuccess": "最終成功",
+      "never": "成功した評価はまだありません",
+      "stale": "3日より前",
+      "capDetail": "{matching, number} 件中 {stored, number} 件を保存",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "時刻：{timeZone}",
       "rankChecks": {

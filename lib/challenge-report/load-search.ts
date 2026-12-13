@@ -4,6 +4,7 @@ import type { ChartMarker } from "@/lib/annotations/marker-style";
 import { completeSeriesEnd } from "@/lib/charts/complete-day";
 import { prisma } from "@/lib/db/prisma";
 import { pagePathForProject } from "@/lib/pages/page-path";
+import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import { readChartAnnotations } from "@/lib/queries/chart-annotations";
 import { SEARCH_INSIGHTS_SEARCH_TYPE } from "@/lib/search-insights/constants";
 import { dateFromKey, dateKey } from "@/lib/search-insights/dates";
@@ -70,8 +71,9 @@ export async function loadClicksTile(
 }
 
 export async function loadTopPagesTile(projectId: string, period: ChallengePeriod) {
-  const connection = await readSearchInsightsConnection(projectId);
-  if (!connection.connection) return unavailableTile("not_connected", "search_console");
+  const { connection } = await readSearchInsightsConnection(projectId);
+  const property = gscWebsiteProperty(connection?.property);
+  if (!property) return unavailableTile("not_connected", "search_console");
   const project = await prisma.project.findUnique({
     select: { domain: true },
     where: { id: projectId },
@@ -82,7 +84,7 @@ export async function loadTopPagesTile(projectId: string, period: ChallengePerio
     where: {
       date: { gte: dateFromKey(period.from), lte: dateFromKey(period.to) },
       projectId,
-      property: connection.connection.property,
+      property,
       searchType: SEARCH_INSIGHTS_SEARCH_TYPE,
     },
   });
@@ -120,8 +122,9 @@ export async function loadExistingVsNewTile(
       newClicks: 0,
       newPages: 0,
     });
-  const connection = await readSearchInsightsConnection(projectId);
-  if (!connection.connection) {
+  const { connection } = await readSearchInsightsConnection(projectId);
+  const property = gscWebsiteProperty(connection?.property);
+  if (!property) {
     return buildExistingVsNewTile({
       connected: false,
       existingClicks: 0,
@@ -143,7 +146,7 @@ export async function loadExistingVsNewTile(
       where: {
         date: { gte: dateFromKey(period.from), lte: dateFromKey(period.to) },
         projectId,
-        property: connection.connection.property,
+        property,
         searchType: SEARCH_INSIGHTS_SEARCH_TYPE,
       },
     }),

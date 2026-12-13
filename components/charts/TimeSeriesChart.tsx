@@ -23,6 +23,7 @@ import { ChartMarkerGuides } from "./ChartMarkerGuides";
 import { ChartMarkerBands, ChartMarkerPins } from "./ChartMarkerPins";
 import { chartHasVisibleMarkers, layoutChartMarkers } from "./chart-marker-layout";
 import { markersForPreference, useChartMarkerPreference } from "./chart-marker-preference";
+import { TimeSeriesSecondaryAxis, timeSeriesTickStyle } from "./TimeSeriesAxes";
 import { TimeSeriesTooltips } from "./TimeSeriesTooltips";
 
 export type TimeSeries = {
@@ -32,6 +33,7 @@ export type TimeSeries = {
   fill?: boolean;
   dots?: boolean;
   baseline?: number;
+  axis?: "secondary";
   curve?: "linear" | "monotoneX";
   formatValue?: (value: number) => string;
 };
@@ -68,12 +70,6 @@ export type TimeSeriesChartProps = {
   areaOpacity?: number;
   margin?: { top: number; right: number; bottom: number; left: number };
   children?: ReactNode;
-};
-const axisStyle = {
-  fill: "var(--fg-muted)",
-  fontFamily: "var(--font-sans), system-ui, sans-serif",
-  fontSize: 11,
-  style: { fontVariantNumeric: "tabular-nums" },
 };
 const defaultMargin = { top: 12, right: 16, bottom: 0, left: 0 };
 
@@ -127,13 +123,14 @@ export function TimeSeriesChart({
   const markerLayout =
     visibleMarkers.length > 0 ? layoutChartMarkers(dateKeys ?? [], visibleMarkers) : null;
   const hasMarkers = chartHasVisibleMarkers(markerLayout);
+  const secondarySeries = series.filter((item) => item.axis === "secondary");
   const axis = resolveTimeSeriesAxis({
     ...(formatValue ? { formatValue } : {}),
     labelCount: labels.length,
     locale: dateDisplay.locale,
     ...(max !== undefined ? { max } : {}),
     min,
-    series,
+    series: secondarySeries.length ? series.filter((item) => !item.axis) : series,
     ...(xTickIndexes ? { xTickIndexes } : {}),
     ...(yTicks ? { yTicks } : {}),
     yWidth,
@@ -190,7 +187,7 @@ export function TimeSeriesChart({
                   const last = payload.value === labels.length - 1 && labels.length > 1;
                   return (
                     <Text
-                      {...axisStyle}
+                      {...timeSeriesTickStyle}
                       x={first || last ? payload.coordinate : x}
                       y={y}
                       verticalAnchor="start"
@@ -200,7 +197,7 @@ export function TimeSeriesChart({
                     </Text>
                   );
                 }
-              : axisStyle
+              : timeSeriesTickStyle
           }
           tickFormatter={(index) => axisLabelAt(Number(index))}
           ticks={axis.categoryTicks.length > 0 ? axis.categoryTicks : undefined}
@@ -217,10 +214,19 @@ export function TimeSeriesChart({
           tickLine={false}
           ticks={yTicks}
           tickCount={5}
-          tick={axisStyle}
+          tick={timeSeriesTickStyle}
           tickFormatter={axis.formatTick}
           allowDecimals={false}
         />
+        {secondarySeries.length ? (
+          <TimeSeriesSecondaryAxis
+            labelCount={labels.length}
+            locale={dateDisplay.locale}
+            series={secondarySeries}
+            showYAxis={showYAxis}
+            yWidth={yWidth}
+          />
+        ) : null}
         <TimeSeriesTooltips
           formatValue={formatValue}
           hasMarkers={hasMarkers}
@@ -240,6 +246,7 @@ export function TimeSeriesChart({
               key={`${item.label}-${index}`}
               name={item.label}
               dataKey={`value${index}`}
+              yAxisId={item.axis}
               type={item.curve ?? "linear"}
               baseValue={item.baseline ?? min}
               stroke={item.color}
@@ -258,6 +265,7 @@ export function TimeSeriesChart({
               key={`${item.label}-${index}`}
               name={item.label}
               dataKey={`value${index}`}
+              yAxisId={item.axis}
               type={item.curve ?? "linear"}
               stroke={item.color}
               strokeWidth={strokeWidth}

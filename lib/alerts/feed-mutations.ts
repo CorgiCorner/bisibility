@@ -12,6 +12,7 @@ type MutationContext = {
   actor: Actor;
   auditActorId?: string | null;
   projectId: string;
+  subjectKind?: "keyword";
 };
 
 async function writableProject(actor: Actor, projectId: string) {
@@ -49,7 +50,11 @@ export async function markProjectAlertsRead(context: MutationContext, onCommitte
       acknowledgedByName: user?.name ?? null,
       status: "acknowledged",
     },
-    where: { rule: { projectId: project.id }, status: "firing" },
+    where: {
+      rule: { projectId: project.id },
+      status: "firing",
+      ...(context.subjectKind ? { subjectKind: context.subjectKind } : {}),
+    },
   });
 
   if (result.count > 0) onCommitted?.();
@@ -75,7 +80,11 @@ export async function muteTriggeredAlert(
   }
   const before = await prisma.triggeredAlert.findFirst({
     select: { id: true, publicId: true, snoozedUntil: true, status: true },
-    where: { publicId: context.alertId, rule: { projectId: project.id } },
+    where: {
+      publicId: context.alertId,
+      rule: { projectId: project.id },
+      ...(context.subjectKind ? { subjectKind: context.subjectKind } : {}),
+    },
   });
   if (!before) throw new Error("Triggered alert not found.");
 

@@ -28,7 +28,10 @@ import type { PropertyPickerProps } from "./SearchInsightsPropertyPicker.types";
 import { SearchInsightsPropertyPickerFooter } from "./SearchInsightsPropertyPickerFooter";
 import { groupSearchInsightsProperties } from "./SearchInsightsPropertyPickerGrouping";
 import { PropertyKindPill, PropertyName } from "./SearchInsightsPropertyRow";
-import { searchInsightsPropertyViewPath } from "./search-insights-return-path";
+import {
+  searchInsightsCurrentReturnPath,
+  searchInsightsPropertyViewPath,
+} from "./search-insights-return-path";
 
 export function SearchInsightsPropertyPicker({
   connection,
@@ -55,11 +58,18 @@ export function SearchInsightsPropertyPicker({
   const [selectPending, startSelectTransition] = useTransition();
   const navigationPending = viewPending || selectPending;
   const property = connection.property;
-  const displayedProperty = viewedProperty ?? property;
+  const shownProperty = viewedProperty ?? property;
+  const displayedProperty =
+    options?.find(
+      (option) => option.kind === "platform" && option.value === shownProperty?.value,
+    ) ?? shownProperty;
+  const aiSearch = searchParams.get("tab") === "ai-search";
   const connectHref = googleInstallUrl({
     projectId,
     provider: "gsc",
-    returnPath: searchConsolePath(asProjectRef(projectId)),
+    returnPath: aiSearch
+      ? searchInsightsCurrentReturnPath(pathname, searchParams)
+      : searchConsolePath(asProjectRef(projectId)),
   });
   const needsConnection =
     connection.status === "not_connected" || connection.status === "needs_reauth";
@@ -127,6 +137,11 @@ export function SearchInsightsPropertyPicker({
           showToast(googlePropertyInsightsFailureMessage(result.failure, t), { severity: "error" });
           return;
         }
+        if (aiSearch && searchParams.has("property")) {
+          router.replace(
+            searchInsightsPropertyViewPath(pathname, searchParams, option.value, false),
+          );
+        }
         router.refresh();
       } catch (error) {
         showToast(actionErrorMessage(error, t("selectFailed")), { severity: "error" });
@@ -166,7 +181,7 @@ export function SearchInsightsPropertyPicker({
         aria-expanded={!needsConnection ? Boolean(anchorEl) : undefined}
         aria-haspopup={!needsConnection ? "listbox" : undefined}
         aria-label={t("propertyMenuLabel")}
-        className="max-w-105"
+        className="max-w-full sm:max-w-105"
         href={needsConnection ? connectHref : undefined}
         loading={navigationPending}
         loadingIndicator={
@@ -218,10 +233,11 @@ export function SearchInsightsPropertyPicker({
         {!busy && notice ? <SearchInsightsMenuNotice>{notice}</SearchInsightsMenuNotice> : null}
         {!busy ? (
           <SearchInsightsPropertyMenuGroups
-            active={property}
+            active={options?.find((option) => option.value === property?.value) ?? property}
             archived={groupedOptions.archived}
             displayed={displayedProperty}
             matching={groupedOptions.matching}
+            platforms={groupedOptions.platforms}
             onActiveSelect={(option) => viewProperty(option.value)}
             onArchivedSelect={(option) => viewProperty(option.value)}
             onPropertySelect={requestChange}

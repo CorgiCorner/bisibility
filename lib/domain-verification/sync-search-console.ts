@@ -4,6 +4,10 @@ import { recordDomainVerifiedMilestone } from "@/lib/activity/account-milestone-
 import { writeAudit } from "@/lib/auth/audit";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/access-extension";
+import {
+  hasGscCreatorProfilePrefix,
+  parseGscProperty,
+} from "@/lib/providers/analytics/gsc-property";
 import { after } from "next/server";
 import { domainVerificationEnabled } from "./feature";
 import {
@@ -32,6 +36,7 @@ export async function syncSearchConsoleDomainVerification(
 ): Promise<{ projectId: string; verified: boolean; ownerId: string | null; at: Date }> {
   const now = input.now ?? new Date();
   if (
+    hasGscCreatorProfilePrefix(input.propertyKey) ||
     !tx.instanceSetting?.findUnique ||
     !tx.project?.findUnique ||
     !tx.projectDomainVerification?.upsert
@@ -78,7 +83,8 @@ export async function syncSearchConsoleDomainVerification(
         where: { projectId_domain: { projectId: input.projectId, domain: apex } },
       })
     : null;
-  const proofScope = input.propertyKey.startsWith("sc-domain:") ? "domain" : `host:${host}`;
+  const proofScope =
+    parseGscProperty(input.propertyKey)?.kind === "domain" ? "domain" : `host:${host}`;
   const data = {
     method: "search_console",
     token: existing?.token ?? newVerificationToken(),

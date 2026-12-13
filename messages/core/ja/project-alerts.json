@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, other {#}}/{total, number}件受理（失敗{failed, plural, other {#件}}、不明{unknown, plural, other {#件}}）",
       "attemptStatusPartial": "一部受理",
       "acceptanceUnknown": "受理状況不明",
-      "partialDelivery": "一部受理"
+      "partialDelivery": "一部受理",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · クリック数が減少} rise {AI Search · クリック数が増加} other {AI Search 指標の変化}}} impressions {{direction, select, drop {AI Search · 表示回数が減少} rise {AI Search · 表示回数が増加} other {AI Search 指標の変化}}} ctr {{direction, select, drop {AI Search · CTRが減少} rise {AI Search · CTRが増加} other {AI Search 指標の変化}}} other {AI Search 指標の変化}}",
+        "period": "{previous} と {current} の比較",
+        "counts": "{metric, select, clicks {クリック数: {before} → {after}} impressions {表示回数: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web（マルチモーダル）",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search のアラート（{count, number} 件）",
+        "digestBody": "{title} · {surface} のプレビュー：{page} · {values}",
+        "deliveryAction": "アラートを開いて対象ページを確認してください。",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "他 {count, number} ページはアラートで確認できます",
+        "more": "ほか {count, number} ページ"
+      },
+      "digestLabels": {
+        "rule": "ルール",
+        "project": "プロジェクト",
+        "condition": "条件"
+      }
     },
     "delivery": {
       "deadLetter": "失敗 / デッドレター",
@@ -151,7 +173,9 @@
       "statusActive": "有効",
       "statusPaused": "一時停止中",
       "statusLearning": "学習中",
-      "statusSetup": "要設定"
+      "statusSetup": "要設定",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · クリック数が減少 · {percent, number}%} rise {AI Search · クリック数が増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} impressions {{direction, select, drop {AI Search · 表示回数が減少 · {percent, number}%} rise {AI Search · 表示回数が増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTRが減少 · {percent, number}%} rise {AI Search · CTRが増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} other {AI Search 指標の変化 · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} 日間"
     },
     "drawer": {
       "savePaused": "一時停止で保存",
@@ -225,7 +249,40 @@
       "keepEditing": "編集を続ける",
       "discard": "変更を破棄",
       "savePending": "保存中です。結果を待ってから閉じてください。",
-      "recipientsSummary": "宛先：{recipients}"
+      "recipientsSummary": "宛先：{recipients}",
+      "aiSearch": {
+        "title": "AI Search 指標の変化",
+        "activePropertyRequired": "有効なウェブサイト プロパティを選択してください。",
+        "threshold": "しきい値（%）",
+        "period": "同期後にページと検索タイプごとに判定します。",
+        "property": "プロパティ",
+        "chooseProperty": "対象を選択",
+        "metricLabel": "指標",
+        "metric": {
+          "clicks": "クリック数",
+          "impressions": "表示回数",
+          "ctr": "CTR"
+        },
+        "directionLabel": "方向",
+        "direction": {
+          "drop": "減少",
+          "rise": "増加"
+        },
+        "windowLabel": "比較期間",
+        "days": "{days, number} 日間",
+        "minimum": {
+          "clicks": "前の期間の最小クリック数",
+          "impressions": "前の期間の最小表示回数"
+        },
+        "help": "前の期間のトラフィックが最小値を満たし、選んだ方向に指標がしきい値以上変化すると通知されます。CTR の変化は相対的な割合で、パーセントポイント差ではありません。",
+        "errors": {
+          "metric": "指標を選択してください。",
+          "direction": "変化の方向を選択してください。",
+          "window": "7 日間または 28 日間を選択してください。",
+          "threshold": "1 から {max, number} までの整数で割合を入力してください。",
+          "minimum": "0 から {max, number} までの整数を入力してください。"
+        }
+      }
     },
     "webhook": {
       "description": "イベント：alert.fired、alert.digest、alert.daily_cap_reached。このプロジェクトで有効なすべてのエンドポイントが、Webhookチャネルのすべてのアラートを受信します。HMACシークレットは保存時に暗号化され、書き込み専用のため、後から確認することはできません。",

@@ -547,6 +547,24 @@
       "tooMany": "You can add up to 50 names.",
       "couldNotSave": "Could not save these names.",
       "couldNotPreview": "Could not preview these names."
+    },
+    "searchConsole": {
+      "title": "Google AI Search (Search Console)",
+      "clicks": "AI clicks",
+      "impressions": "AI impressions",
+      "share": "AI share of Web Search",
+      "shareDescription": "AI clicks as a share of all web clicks, on days both are stored.",
+      "connect": "Connect Google Search Console",
+      "connectHint": "AI Search uses the Search Console property connected in Performance.",
+      "open": "Open AI Search",
+      "waiting": "No AI Search data for this period yet.",
+      "unavailable": "-",
+      "overviewCaption": "Google reports traffic from AI Overviews and AI Mode. Engine and prompt filters apply only to synthetic prompt tracking.",
+      "sourcesCaption": "Search Console metrics are for owned URLs in the selected period. Engine and prompt filters only affect citations.",
+      "sourceColumns": {
+        "clicks": "GSC AI clicks",
+        "impressions": "GSC AI impressions"
+      }
     }
   }
 }

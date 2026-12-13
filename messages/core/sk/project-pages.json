@@ -358,6 +358,16 @@
       "empty": "Žiadne zodpovedajúce stránky na export.",
       "tooLarge": "Počet stránok v tomto pohľade presahuje {count, number}. Zúž vyhľadávanie alebo filtre a exportuj znova. Súbor sa nestiahol.",
       "failed": "Stránky sa nepodarilo exportovať. Skús to znova."
+    },
+    "aiSearch": {
+      "aiClicks": "Kliknutia AI",
+      "aiImpressions": "Zobrazenia AI",
+      "aiCtr": "CTR výsledkov s AI",
+      "all": "Všetky stránky",
+      "cited_with_clicks": "Citácie a kliknutia z AI",
+      "high_impressions_low_ctr": "Veľa zobrazení AI, nízke CTR",
+      "filtersLabel": "Filtrovať stránky podľa signálu",
+      "source": "Vyhľadávanie Google s AI (Search Console)"
     }
   }
 }

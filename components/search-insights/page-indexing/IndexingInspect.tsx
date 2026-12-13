@@ -50,6 +50,7 @@ export function IndexingInspect({
   onExited: () => void;
 }>) {
   const t = useTranslations("projectSearchInsights.indexing");
+  const copy = useTranslations("projectSearchInsights.copy");
   const router = useRouter();
   const [loadingUrls, setLoadingUrls] = useState(false);
   const [feedback, setFeedback] = useState<InspectionFeedback[]>([]);
@@ -135,7 +136,9 @@ export function IndexingInspect({
             <span className="break-all">{item.url}</span>{" "}
             {item.reason === "activation_required"
               ? t("feedback.activationRequired")
-              : t(`feedback.${item.status}`)}
+              : item.reason === "platform_property"
+                ? copy("platformIndexingDescription")
+                : t(`feedback.${item.status}`)}
             {item.status === "success" ? (
               <Button size="input" variant="ghost" onClick={() => onStoredResult(item.url)}>
                 {t("viewStored")}

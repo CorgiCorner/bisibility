@@ -113,7 +113,7 @@ function InvalidInvite({
         <h1 className="mt-4 mb-0 text-[24px] font-semibold leading-tight">{title}</h1>
         <p className="mt-2 mb-0 text-[14px] leading-relaxed text-fg-muted">{body}</p>
         <Link
-          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-control border border-border-control bg-bg-elev px-4 text-[13px] font-semibold text-fg hover:border-accent hover:text-accent-text"
+          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-control border border-border-control bg-bg-elev px-4 text-[13px] font-semibold text-fg hover:border-border-control-hover hover:text-accent-text"
           href="/login"
         >
           {signInLabel}

@@ -39,6 +39,7 @@ const mocks = vi.hoisted(() => ({
   purgeExpiredSessions: vi.fn(),
   purgeExpiredQueuedRankCheckBatches: vi.fn(),
   sweepExpiredQueuedSourceEvidence: vi.fn(),
+  pruneAlertEvaluationRuns: vi.fn(),
   purgeRankCheckRawPayloads: vi.fn(),
   sendWeeklyDigestForProject: vi.fn(),
   sweepRankCheckRawPurgeProgress: vi.fn(),
@@ -50,6 +51,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@temporalio/activity", () => ({
   Context: { current: () => mocks.activityContext },
+}));
+vi.mock("../alerts/alert-evaluation-runs", () => ({
+  pruneAlertEvaluationRuns: mocks.pruneAlertEvaluationRuns,
 }));
 vi.mock("../audit/retention", () => ({ purgeAuditLogs: mocks.purgeAuditLogs }));
 vi.mock("../auth/session-retention", () => ({ purgeExpiredSessions: mocks.purgeExpiredSessions }));
@@ -263,6 +267,7 @@ describe("maintenance activities", () => {
       verificationsDeleted: 2,
     });
     expect(mocks.purgeExpiredSessions).toHaveBeenCalledOnce();
+    expect(mocks.pruneAlertEvaluationRuns).toHaveBeenCalledOnce();
     expect(mocks.purgeExpiredSessions.mock.calls[0]).toEqual([]);
   });
 

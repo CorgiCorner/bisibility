@@ -86,6 +86,16 @@ describe("syncProjectPages", () => {
     });
   });
 
+  it("excludes creator rows from both analytics sources before deriving website paths", async () => {
+    await syncProjectPages("project_1", { now });
+    const query = mocks.queryRaw.mock.calls.find((call) =>
+      sqlText(call[0]).includes("search_analytics_ai_page_daily"),
+    );
+    expect(query?.slice(1).filter((value) => value === "sc-creator-profile:%")).toHaveLength(2);
+    expect(sqlText(query?.[0]).match(/property NOT LIKE/g)).toHaveLength(2);
+    expect(sqlText(query?.[0]).match(/AND impressions > 0/g)).toHaveLength(2);
+  });
+
   it("writes one page per project path and ignores another host", async () => {
     const first = await syncProjectPages("project_1", { now });
     const second = await syncProjectPages("project_1", { now });
@@ -114,6 +124,35 @@ describe("syncProjectPages", () => {
     expect(
       mocks.executeRaw.mock.calls[0]?.[0] ? sqlText(mocks.executeRaw.mock.calls[0][0]) : "",
     ).toContain("ON CONFLICT");
+  });
+
+  it("registers an AI-only URL as a Search Console page", async () => {
+    const queryRaw = mocks.queryRaw.getMockImplementation();
+    mocks.queryRaw.mockImplementation((query: TemplateStringsArray, ...values: unknown[]) => {
+      if (sqlText(query).includes("search_analytics_page_daily")) {
+        expect(sqlText(query)).toContain('FROM "search_analytics_ai_page_daily"');
+        return [
+          { firstSeenAt: earlier, lastSeenAt: later, page: "https://example.com/pricing" },
+          { firstSeenAt: earlier, lastSeenAt: later, page: "https://www.example.com/ai-only/" },
+        ];
+      }
+      return queryRaw?.(query, ...values);
+    });
+
+    await expect(syncProjectPages("project_1", { now })).resolves.toMatchObject({
+      pages: 4,
+      status: "ok",
+    });
+    const insert = mocks.queryRaw.mock.calls.find((call) =>
+      sqlText(call[0]).includes('INSERT INTO "project_pages"'),
+    );
+    expect(insert).toContainEqual(["/ai-only", "/manual", "/old", "/pricing"]);
+    const stamp = mocks.executeRaw.mock.calls.find((call) =>
+      sqlText(call[0]).includes('INSERT INTO "project_page_sources"'),
+    );
+    const pageIds = stamp?.find((value) => Array.isArray(value) && value.includes("page_/ai-only"));
+    const kinds = stamp?.find((value) => Array.isArray(value) && value.includes("search_console"));
+    expect(kinds?.[pageIds?.indexOf("page_/ai-only") ?? -1]).toBe("search_console");
   });
 
   it("returns a skipped result instead of throwing when the project has no domain", async () => {

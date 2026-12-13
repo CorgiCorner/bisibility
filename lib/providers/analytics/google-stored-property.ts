@@ -25,8 +25,12 @@ import {
   refreshGoogleAccessToken,
 } from "./google-client";
 import { googlePropertyFailureCopy, logGooglePropertyFailure } from "./google-failure";
-import { ga4PropertyOptions, gscPropertyOptions } from "./google-property-options";
-import { normalizeGa4PropertyId } from "./property-id";
+import {
+  ga4PropertyOptions,
+  gscPropertyOption,
+  gscPropertyOptions,
+} from "./google-property-options";
+import { normalizeGa4PropertyId, normalizeGscProperty } from "./property-id";
 
 type StoredConnection = {
   credentialsEncrypted: string | null;
@@ -75,7 +79,7 @@ function selectedProperty(
   const property =
     provider === "ga4"
       ? normalizeGa4PropertyId(requestedProperty)
-      : { ok: true as const, value: requestedProperty.trim() };
+      : normalizeGscProperty(requestedProperty);
   if (!property.ok) throw new Error(property.error.message);
   const selected = properties.find((option) => option.value === property.value);
   if (!selected) {
@@ -100,17 +104,8 @@ async function storedGscContext(projectId: string) {
         select: { date: true },
         where: { projectId, property: row.propertyKey, source: "gsc" },
       });
-      if (!partition) return null;
-      const kind = row.propertyKey.startsWith("sc-domain:") ? "domain" : "url-prefix";
-      return {
-        kind,
-        label: row.propertyKey.startsWith("sc-domain:")
-          ? row.propertyKey.slice("sc-domain:".length)
-          : row.propertyKey,
-        lastSyncedDate: dateKey(partition.date),
-        permissionLevel: "",
-        value: row.propertyKey,
-      } as const;
+      const option = gscPropertyOption({ permissionLevel: "", siteUrl: row.propertyKey });
+      return partition && option ? { ...option, lastSyncedDate: dateKey(partition.date) } : null;
     }),
   );
   return {

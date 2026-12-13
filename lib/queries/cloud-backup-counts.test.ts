@@ -59,7 +59,11 @@ describe("Cloud backup count query", () => {
       where: { projectId: "project_1" },
     });
     expect(mocks.counts.alertRule).toHaveBeenCalledWith({
-      where: { projectId: "project_1" },
+      where: {
+        projectId: "project_1",
+        conditionType: { not: "ai_search_metric_change" },
+        targetType: { not: "search_property" },
+      },
     });
     expect(mocks.counts.savedView).toHaveBeenCalledWith({
       where: { projectId: "project_1", visibility: "project" },

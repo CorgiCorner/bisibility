@@ -197,6 +197,25 @@ describe("Page indexing normalized URLs and provider failures", () => {
       expect(await response.json()).toMatchObject({ detail });
     },
   );
+  it.each([
+    ["GET", "sitemaps"],
+    ["GET", `sitemaps/${encodeURIComponent("https://example.com/sitemap.xml")}`],
+    ["POST", "inspections"],
+  ] as const)("returns a platform-property problem for %s %s", async (method, tail) => {
+    mocks.credentials.mockReturnValue({ login: "sc-creator-profile:example.com/channel/Creator" });
+    const response = await request(
+      method,
+      tail,
+      method === "POST" ? { urls: ["https://example.com/"] } : undefined,
+    );
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      code: "platform_property",
+      type: "https://bisibility.com/problems/platform_property",
+      detail: "This operation requires a website property in Search Console.",
+    });
+    noGoogleCalls();
+  });
   it("keeps sitemap rate limits on the existing 429 path", async () => {
     mocks.provider.listSitemaps.mockRejectedValueOnce(new ProviderRateLimitedError("gsc"));
     expect((await request("GET", "sitemaps")).status).toBe(429);

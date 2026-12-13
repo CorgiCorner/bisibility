@@ -27,6 +27,22 @@ describe("searchInsightsCurrentReturnPath", () => {
     ).toBe("/app/prj_1/search-console?period=90");
   });
 
+  it.each(["discover", "webMultimodal"] as const)(
+    "preserves %s with the AI tab and period on return and archived-property selection",
+    (surface) => {
+      const base = "/app/prj_1/search-console";
+      const params = new URLSearchParams(
+        `tab=ai-search&surface=${surface}&period=90&comparison=yoy&google=select&property=sc-domain%3Aexample.com`,
+      );
+      expect(searchInsightsCurrentReturnPath(base, params)).toBe(
+        `${base}?property=sc-domain%3Aexample.com&period=90&tab=ai-search&surface=${surface}`,
+      );
+      expect(searchInsightsPropertyViewPath(base, params, "sc-domain:example.org", false)).toBe(
+        `${base}?property=sc-domain%3Aexample.org&period=90&tab=ai-search&surface=${surface}`,
+      );
+    },
+  );
+
   it("keeps a clean active URL clean", () => {
     expect(
       searchInsightsCurrentReturnPath("/app/prj_1/search-console", new URLSearchParams()),

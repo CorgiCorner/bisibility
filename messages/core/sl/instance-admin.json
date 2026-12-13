@@ -192,6 +192,39 @@
       "lagP50": "Zamik p50",
       "lagP95": "Zamik p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Sproženo",
+        "no_match": "Ni ujemanj",
+        "skipped_invalid_params": "Neveljavni parametri",
+        "skipped_incomplete_data": "Nepopolni podatki",
+        "skipped_cooldown_only": "Vsa ujemanja v čakalnem obdobju",
+        "duplicate_prevented": "Dvojnik preprečen",
+        "failed": "Ni uspelo"
+      },
+      "title": "Vrednotenje opozoril",
+      "description": "Preverite rezultate AI Search, svežino znamk in velikost shranjenih podatkov opozoril.",
+      "unavailable": "Diagnostika vrednotenja opozoril ni na voljo.",
+      "capHits": "Dosežena omejitev postavk",
+      "evidence": "Velikost podatkov (7 dni)",
+      "aiMax": "AI Search največ",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Ključne besede največ",
+      "keywordP95": "Ključne besede p95",
+      "largest": "Največji dogodek AI Search: {rule} · {size}",
+      "issues": "Nedavne napake, neveljavna pravila in dosežene omejitve (7 dni)",
+      "noIssues": "Ni napak, neveljavnih pravil ali doseženih omejitev.",
+      "rule": "Pravilo",
+      "result": "Rezultat",
+      "freshness": "Svežina znamk Search Console",
+      "noProperties": "Ni aktivnih znamk z omogočenimi pravili AI Search.",
+      "property": "Znamka",
+      "lastSuccess": "Zadnji uspeh",
+      "never": "Brez uspešnega vrednotenja",
+      "stale": "Starejše od 3 dni",
+      "capDetail": "Shranjenih {stored, number} od {matching, number} postavk",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Časi v časovnem pasu {timeZone}",
       "rankChecks": {

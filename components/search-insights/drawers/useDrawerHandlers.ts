@@ -13,7 +13,8 @@ export type SearchInsightsDrawerHandlers = {
   adding: ReadonlySet<string>;
   /** The chip's own count travels with the click, so a list frame is titled before it loads. */
   openList: (which: SearchInsightsListKind, count: number, namedQueryCount: number) => void;
-  openPage: (row: SearchInsightsPageRow) => void;
+  openPage: (row: Pick<SearchInsightsPageRow, "path" | "url">) => void;
+  pageProperty?: string;
   openQuery: (row: { query: string }) => void;
   track: (row: { query: string }) => void;
   /** Normalized query texts added in this session, before the server view catches up. */

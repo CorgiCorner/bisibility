@@ -1,12 +1,21 @@
-import { normalizeGscProperty } from "./gsc-property";
+import { hasGscCreatorProfilePrefix, parseGscProperty } from "./gsc-property";
 
 export class GscPropertyUrlError extends Error {
   readonly code = "url_outside_property";
-  constructor() {
-    super(
-      "URL must be a valid HTTP(S) URL within the project's connected Search Console property.",
-    );
+  constructor(
+    message = "URL must be a valid HTTP(S) URL within the project's connected Search Console property.",
+  ) {
+    super(message);
     this.name = "GscPropertyUrlError";
+  }
+}
+
+export class GscPlatformPropertyError extends Error {
+  readonly code = "platform_property";
+
+  constructor() {
+    super("This operation requires a website property in Search Console.");
+    this.name = "GscPlatformPropertyError";
   }
 }
 
@@ -26,26 +35,21 @@ function httpUrl(value: string) {
 }
 
 export function gscPropertyContainsUrl(rawProperty: string, rawUrl: string): boolean {
-  const property = normalizeGscProperty(rawProperty);
+  const property = parseGscProperty(rawProperty, true);
   const url = httpUrl(rawUrl);
-  if (!url) return false;
-  if (property.startsWith("sc-domain:")) {
-    const domain = property.slice("sc-domain:".length);
-    return Boolean(domain) && (url.hostname === domain || url.hostname.endsWith(`.${domain}`));
+  if (!url || !property || property.kind === "platform") return false;
+  if (property.kind === "domain") {
+    return url.hostname === property.domain || url.hostname.endsWith(`.${property.domain}`);
   }
-  const prefix = httpUrl(property);
-  return Boolean(prefix && url.origin === prefix.origin && url.href.startsWith(prefix.href));
+  return url.origin === property.url.origin && url.href.startsWith(property.value);
 }
 
 export function assertGscPropertyUrl(property: string, url: string) {
   if (!gscPropertyContainsUrl(property, url)) throw new GscPropertyUrlError();
 }
 
-// Listing has no URL input; validate the root represented by the stored property.
+// A website-only operation without a URL still needs a valid website property.
 export function assertGscProperty(property: string) {
-  const normalized = normalizeGscProperty(property);
-  const root = normalized.startsWith("sc-domain:")
-    ? `https://${normalized.slice("sc-domain:".length)}/`
-    : normalized;
-  assertGscPropertyUrl(normalized, root);
+  if (hasGscCreatorProfilePrefix(property)) throw new GscPlatformPropertyError();
+  if (!parseGscProperty(property, true)) throw new GscPropertyUrlError();
 }

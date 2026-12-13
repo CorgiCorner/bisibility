@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Forespørgselsgrænsen hos Google blev nået. Prøv igen senere.",
       "googlePropertyTemporary": "Google er midlertidigt utilgængelig. Prøv igen.",
       "googlePropertyUnknown": "Ejendomme kunne ikke indlæses. Prøv igen.",
-      "googlePropertyScope": "Forbind din Google-konto igen, og godkend de tilladelser, appen beder om."
+      "googlePropertyScope": "Forbind din Google-konto igen, og godkend de tilladelser, appen beder om.",
+      "platformProperty": "Platformsejendom"
     },
     "provider": {
       "logo": "{provider}-logo",

@@ -3,6 +3,7 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import { postSignedWebhookTest } from "@/lib/alerts/delivery";
 import { webhookTestFailure } from "@/lib/alerts/delivery-http-error";
 import { getAlertRuleDepthWarning } from "@/lib/alerts/depth-conflict.server";
+import { assertAlertRuleRollout } from "@/lib/alerts/rule-rollout";
 import { alertServerSchemas } from "@/lib/alerts/schema.server";
 import { assertWebhookUrlAllowed } from "@/lib/alerts/webhook-guard";
 import type { WebhookEndpointInput } from "@/lib/alerts/webhook-schema";
@@ -44,6 +45,7 @@ export async function createAlertRule(input: unknown) {
   return withCapacityFailure(async () => {
     const data = parseActionInput(alertServerSchemas.ruleForm, input);
     const { actor, scope } = await alertRuleScope("create", data.projectId);
+    assertAlertRuleRollout(data.conditionType, true, data.targetType);
     const warning = await getAlertRuleDepthWarning(data, scope.projectId);
     const rule = await createAlertRuleRecord(data, scope).catch((error: unknown) => {
       if (error instanceof ApiConflictError) {
@@ -51,9 +53,7 @@ export async function createAlertRule(input: unknown) {
       }
       throw error;
     });
-    if ("ok" in rule) {
-      return rule;
-    }
+    if ("ok" in rule) return rule;
     if (!("replayed" in rule && rule.replayed)) recordAppAction(actor);
     revalidateAlertViews();
     const id = requiredPublicAuditId(rule.publicId, "alr", "Alert rule");
@@ -85,12 +85,13 @@ export async function createKeywordAlertRule(input: { keywordId?: unknown; proje
 }
 export async function updateAlertRule(input: unknown) {
   return withCapacityFailure(async () => {
-    const data = parseActionInput(alertServerSchemas.ruleForm, input);
+    const data = parseActionInput(alertServerSchemas.ruleUpdate, input);
     if (!data.ruleId) {
       throw new Error("Alert rule id is required.");
     }
 
     const { actor, scope } = await alertRuleScope("update", data.projectId);
+    assertAlertRuleRollout(data.conditionType, data.enabled, data.targetType);
     const warning = await getAlertRuleDepthWarning(data, scope.projectId);
     const rule = await updateAlertRuleRecord(data, scope);
     recordAppAction(actor);
@@ -102,21 +103,19 @@ export async function updateAlertRule(input: unknown) {
 export async function setAlertRuleEnabled(input: unknown) {
   return withCapacityFailure(async () => {
     const data = parseActionInput(alertServerSchemas.ruleToggle, input);
-    const actor = await getActionActor();
-    const project = await requireProjectScope(actor, "update", data.projectId, {
-      type: "alert_rule",
-    });
-    const before = await requireAlertRule(project.id, data.ruleId);
+    const { actor, scope } = await alertRuleScope("update", data.projectId);
+    const before = await requireAlertRule(scope.projectId, data.ruleId);
     const rule = await prisma.$transaction(async (tx) => {
       const admission = await prepareResourceCapacity(tx, {
-        projectId: project.id,
+        projectId: scope.projectId,
         dimensions: [],
       });
       const current = admission.enabled
         ? await tx.alertRule.findUniqueOrThrow({ where: { id: before.id } })
         : before;
+      assertAlertRuleRollout(current.conditionType, data.enabled, current.targetType);
       const capacity = await prepareResourceCapacity(tx, {
-        projectId: project.id,
+        projectId: scope.projectId,
         dimensions: ["alertRulesAndWebhooks"],
         activating: data.enabled && !current.enabled,
       });
@@ -134,7 +133,7 @@ export async function setAlertRuleEnabled(input: unknown) {
       actorId: actor.id,
       after: { enabled: rule.enabled },
       before: { enabled: before.enabled },
-      projectId: project.id,
+      projectId: scope.projectId,
       targetId: requiredPublicAuditId(rule.publicId, "alr", "Alert rule"),
       targetType: "alert_rule",
     });

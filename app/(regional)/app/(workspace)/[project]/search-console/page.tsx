@@ -37,7 +37,8 @@ import { getProjectRole } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { addKeywordsMatrix } from "@/lib/capacity/client-actions";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
-import { searchConsoleTab } from "@/lib/search-index/ui-model";
+import { searchConsolePath } from "@/lib/routing/app-path";
+import { searchConsolePreservedQuery, searchConsoleTab } from "@/lib/search-index/ui-model";
 import {
   getSearchInsightsContext,
   loadSearchInsightsScope,
@@ -52,6 +53,7 @@ import { createRenderPhaseRecorder } from "@/lib/search-insights/render-phases";
 import { loadSearchInsightsStatus } from "@/lib/search-insights/status-facts";
 import { loadSearchSyncPreflightPlan } from "@/lib/settings/search-sync-metrics";
 import { Suspense } from "react";
+import { AiSearchView } from "./AiSearchSection";
 import { PageIndexingView, SearchConsoleNavigation } from "./PageIndexingSection";
 import {
   SearchInsightsBodySection,
@@ -73,6 +75,7 @@ type SearchInsightsPageProps = {
     property?: SearchParamValue;
     provider?: SearchParamValue;
     reason?: SearchParamValue;
+    surface?: SearchParamValue;
   }>;
 };
 
@@ -95,29 +98,21 @@ export default async function SearchInsightsPage({
     "projectSearchInsights",
   ]);
   const t = createIntlTranslator(runtime.locale, messages, { timeZone: runtime.timeZone });
-  const loadingLabels = {
-    bodyAriaLabel: t("projectSearchInsights.copy.searchInsightsDataLoading"),
-    pageAriaLabel: t("projectSearchInsights.copy.searchInsightsPageLoading"),
-  };
+  const loadingLabel = t("projectSearchInsights.copy.searchInsightsDataLoading");
   const { publicId } = await resolveProjectAccess(project);
   const navigation = (
     <Suspense fallback={null}>
       <SearchConsoleNavigation projectId={publicId} query={query} />
     </Suspense>
   );
-  if (searchConsoleTab(query.tab) !== "performance")
-    return (
-      <PageIndexingView
-        loadingLabel={loadingLabels.bodyAriaLabel}
-        messages={messages}
-        navigation={navigation}
-        projectId={publicId}
-        runtime={runtime}
-        tab={searchConsoleTab(query.tab) === "sitemaps" ? "sitemaps" : "page-indexing"}
-      />
-    );
+  const tab = searchConsoleTab(query.tab);
+  const tabViewProps = { loadingLabel, messages, navigation, projectId: publicId, runtime };
+  if (tab === "ai-search")
+    return <AiSearchView {...tabViewProps} addKeywordsAction={addKeywordsMatrix} query={query} />;
+  if (tab !== "performance") return <PageIndexingView {...tabViewProps} query={query} tab={tab} />;
   const comparison = first(query.comparison);
   const period = first(query.period);
+  const selection = { comparison, period, property: first(query.property) };
   // Every latency figure this module has was measured per statement on a container shaped like the
   // production instance class. That sums the database cost and cannot see the function cold start,
   // the round trips or the render, which is the difference between a budget and what a user waits
@@ -127,13 +122,7 @@ export default async function SearchInsightsPage({
   // the context bar and the first view otherwise repeat every one of them on each render.
   const [scope, oauth, syncPlan, readable] = await phases.measure("prefix", () =>
     Promise.all([
-      phases.measure("scope", () =>
-        loadSearchInsightsScope(publicId, {
-          comparison,
-          period,
-          property: first(query.property),
-        }),
-      ),
+      phases.measure("scope", () => loadSearchInsightsScope(publicId, selection)),
       phases.measure("oauth", () =>
         resolveSearchInsightsOauthReturn(publicId, {
           google: first(query.google),
@@ -151,12 +140,7 @@ export default async function SearchInsightsPage({
   // Started once from the same authorized scope and not awaited: the strip and body share the
   // view, while the chips resolve independently without repeating any stored-row lane.
   const view = scope.property
-    ? getSearchInsightsFirstView(publicId, {
-        comparison,
-        period,
-        property: first(query.property),
-        scope,
-      })
+    ? getSearchInsightsFirstView(publicId, { ...selection, scope })
     : null;
   const clicksChart =
     scope.property && scope.window
@@ -178,20 +162,11 @@ export default async function SearchInsightsPage({
   void signals?.catch(() => undefined);
   const connected = Boolean(scope.property);
   const currentReturnPath = searchInsightsCurrentReturnPath(
-    `/app/${publicId}/search-console`,
-    new URLSearchParams({
-      ...(first(query.property) ? { property: first(query.property) as string } : {}),
-      ...(period ? { period } : {}),
-      ...(comparison ? { comparison } : {}),
-    }),
+    searchConsolePath(publicId),
+    new URLSearchParams(searchConsolePreservedQuery(query)),
   );
   const context = await phases.measure("context", () =>
-    getSearchInsightsContext(publicId, {
-      comparison,
-      period,
-      property: first(query.property),
-      scope,
-    }),
+    getSearchInsightsContext(publicId, { ...selection, scope }),
   );
   const drawers =
     connected && scope.property
@@ -262,7 +237,7 @@ export default async function SearchInsightsPage({
           {view && signals && context.window && scope.property ? (
             <Suspense
               key={viewKey}
-              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabels.bodyAriaLabel} />}
+              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}
             >
               <SearchInsightsBodySection
                 cancelAction={cancelGooglePropertySelection}
@@ -293,7 +268,7 @@ export default async function SearchInsightsPage({
           {view && !context.window ? (
             <Suspense
               key={viewKey}
-              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabels.bodyAriaLabel} />}
+              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}
             >
               <SearchInsightsNoDataSection
                 canManageProviders={canManageProviders}

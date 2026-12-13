@@ -169,6 +169,12 @@
         "billing": "\"प्रोवाइडर\" में प्रोवाइडर अकाउंट का भुगतान या उपलब्ध क्षमता जांचें।",
         "credentials": "\"प्रोवाइडर\" में प्रोवाइडर के क्रेडेंशियल अपडेट करने के लिए किसी प्रोजेक्ट ओनर से कहें।",
         "restricted": "\"प्रोवाइडर\" में प्रोवाइडर अकाउंट की अनुमतियां जांचें।"
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · क्लिक में गिरावट} rise {AI Search · क्लिक में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} impressions {{direction, select, drop {AI Search · इंप्रेशन में गिरावट} rise {AI Search · इंप्रेशन में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} ctr {{direction, select, drop {AI Search · CTR में गिरावट} rise {AI Search · CTR में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} other {AI Search मेट्रिक में बदलाव}}",
+        "period": "{previous} की तुलना {current} से",
+        "counts": "{metric, select, clicks {क्लिक: {before} → {after}} impressions {इंप्रेशन: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "अतिरिक्त पेज ({count, number})"
       }
     },
     "operations": {

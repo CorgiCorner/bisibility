@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} hyväksytty ({failed, plural, one {# epäonnistunut} other {# epäonnistunutta}}, {unknown, plural, one {# tuntematon} other {# tuntematonta}})",
       "attemptStatusPartial": "Osittainen",
       "acceptanceUnknown": "Hyväksyntä tuntematon",
-      "partialDelivery": "Osittainen hyväksyntä"
+      "partialDelivery": "Osittainen hyväksyntä",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · mittari Klikkaukset laski} rise {AI Search · mittari Klikkaukset nousi} other {AI Searchin mittarin muutos}}} impressions {{direction, select, drop {AI Search · mittari Näyttökerrat laski} rise {AI Search · mittari Näyttökerrat nousi} other {AI Searchin mittarin muutos}}} ctr {{direction, select, drop {AI Search · mittari CTR laski} rise {AI Search · mittari CTR nousi} other {AI Searchin mittarin muutos}}} other {AI Searchin mittarin muutos}}",
+        "period": "{previous} verrattuna jaksoon {current}",
+        "counts": "{metric, select, clicks {Klikkaukset: {before} → {after}} impressions {Näyttökerrat: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (monimuotoinen)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search -hälytykset ({count, number})",
+        "digestBody": "{title} · Esikatselu pinnalta {surface}: {page} · {values}",
+        "deliveryAction": "Katso sivut avaamalla Hälytykset.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "{count, number} sivua lisää Hälytyksissä",
+        "more": "Lisää sivuja ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Sääntö",
+        "project": "Projekti",
+        "condition": "Ehto"
+      }
     },
     "delivery": {
       "deadLetter": "Epäonnistui / toimituskelvoton",
@@ -151,7 +173,9 @@
       "statusActive": "Aktiivinen",
       "statusPaused": "Keskeytetty",
       "statusLearning": "Oppimassa",
-      "statusSetup": "Vaatii määrityksen"
+      "statusSetup": "Vaatii määrityksen",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · mittari Klikkaukset laski · {percent, number}%} rise {AI Search · mittari Klikkaukset nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} impressions {{direction, select, drop {AI Search · mittari Näyttökerrat laski · {percent, number}%} rise {AI Search · mittari Näyttökerrat nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} ctr {{direction, select, drop {AI Search · mittari CTR laski · {percent, number}%} rise {AI Search · mittari CTR nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} other {AI Searchin mittarin muutos · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} päivää"
     },
     "drawer": {
       "savePaused": "Tallenna keskeytettynä",
@@ -225,7 +249,40 @@
       "keepEditing": "Jatka muokkausta",
       "discard": "Hylkää muutokset",
       "savePending": "Tallennus on kesken. Odota tulosta ennen sulkemista.",
-      "recipientsSummary": "Vastaanottajat: {recipients}"
+      "recipientsSummary": "Vastaanottajat: {recipients}",
+      "aiSearch": {
+        "title": "AI Searchin mittarin muutos",
+        "activePropertyRequired": "Valitse aktiivinen verkkosivuston omaisuus.",
+        "threshold": "Kynnys (%)",
+        "period": "Arvioidaan synkronoinnin jälkeen erikseen kullekin sivulle ja hakutyypille.",
+        "property": "Mittauskokonaisuus",
+        "chooseProperty": "Valitse kohde",
+        "metricLabel": "Mittari",
+        "metric": {
+          "clicks": "Klikkaukset",
+          "impressions": "Näyttökerrat",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Suunta",
+        "direction": {
+          "drop": "Lasku",
+          "rise": "Nousu"
+        },
+        "windowLabel": "Vertailujakso",
+        "days": "{days, number} päivää",
+        "minimum": {
+          "clicks": "Klikkausten vähimmäismäärä aiemmalla jaksolla",
+          "impressions": "Näyttökertojen vähimmäismäärä aiemmalla jaksolla"
+        },
+        "help": "Sääntö laukeaa, kun sivu täyttää aiemman jakson liikenteen vähimmäisvaatimuksen ja mittari muuttuu valittuun suuntaan vähintään kynnysarvon verran. CTR:n muutos on suhteellinen, ei prosenttiyksikköinä.",
+        "errors": {
+          "metric": "Valitse mittari.",
+          "direction": "Valitse suunta.",
+          "window": "Valitse 7 tai 28 päivän jakso.",
+          "threshold": "Anna kokonaislukuna prosentti väliltä 1–{max, number}.",
+          "minimum": "Anna kokonaisluku väliltä 0–{max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Tapahtumat: alert.fired, alert.digest ja alert.daily_cap_reached. Jokainen tämän projektin käytössä oleva päätepiste vastaanottaa kaikki webhook-kanavan hälytykset. Salainen HMAC-avain tallennetaan salattuna. Se on vain kirjoitettavissa eikä sitä voi lukea jälkikäteen.",

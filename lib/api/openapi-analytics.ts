@@ -1,3 +1,4 @@
+import { aiSearchParameters, withAiSearchProblems } from "./openapi-analytics-ai-search";
 import { performanceTotalsParameters } from "./openapi-analytics-totals";
 import type { schemas } from "./openapi-components";
 import { problemResponse } from "./openapi-problem";
@@ -44,6 +45,17 @@ export function analyticsPaths(input: {
   ref: (name: keyof typeof schemas) => object;
 }) {
   return {
+    "/projects/{project_id}/analytics/ai-search": {
+      get: withAiSearchProblems(
+        input.bearer(
+          "Get AI Search performance",
+          "getAiSearchPerformance",
+          input.ref("AiSearchPerformanceResponse"),
+          undefined,
+          aiSearchParameters,
+        ),
+      ),
+    },
     "/projects/{project_id}/analytics/totals": {
       get: withUnprocessable(
         input.bearer(

@@ -2018,6 +2018,7 @@
       "components/alerts/alert-feed-presentation.ts",
       "components/alerts/alert-rule-enabled-queue.ts",
       "components/alerts/alert-rule-presentation.ts",
+      "components/alerts/new-rule-condition-fields.ts",
       "components/alerts/new-rule-form-defaults.ts",
       "components/alerts/new-rule-save-outcome.ts",
       "components/alerts/use-alert-snoozes.ts",
@@ -2270,6 +2271,8 @@
       "components/schedules/useScheduleMemberRemoval.ts",
       "components/schedules/useScheduleNameLabels.ts",
       "components/search-insights/SearchInsightsPropertyPickerGrouping.ts",
+      "components/search-insights/ai-search/ai-search-links.ts",
+      "components/search-insights/ai-search/country-label.ts",
       "components/search-insights/drawers/drawer-model.ts",
       "components/search-insights/drawers/drawer-story-fixtures.ts",
       "components/search-insights/drawers/track-dialog-model.ts",
@@ -2848,6 +2851,11 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/search-console/AiSearchSection.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/search-console/loading.tsx",
       "status": "migrated"
     },
@@ -2859,7 +2867,7 @@
     {
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/search-console/PageIndexingSection.tsx",
-      "status": "pending"
+      "status": "migrated"
     },
     {
       "kind": "render",
@@ -3978,6 +3986,11 @@
     },
     {
       "kind": "render",
+      "path": "components/admin/AdminAlertEvaluations.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/admin/AdminAnnouncements.tsx",
       "status": "migrated"
     },
@@ -4853,6 +4866,11 @@
     },
     {
       "kind": "render",
+      "path": "components/ai-tracking/AiVisibilitySearchConsoleCard.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/ai-tracking/AiVisibilitySourceActions.tsx",
       "status": "migrated"
     },
@@ -5122,6 +5140,16 @@
       "status": "pending"
     },
     {
+      "kind": "render",
+      "path": "components/alerts/AiSearchAlertPages.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/alerts/AiSearchRuleFields.tsx",
+      "status": "pending"
+    },
+    {
       "kind": "ui-data",
       "path": "components/alerts/alert-feed-facet-labels.ts",
       "status": "migrated"
@@ -5198,6 +5226,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/alerts/new-rule-condition-fields.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/alerts/new-rule-form-defaults.ts",
       "status": "migrated"
     },
@@ -5215,6 +5248,11 @@
       "kind": "render",
       "path": "components/alerts/NewRuleConditionFields.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/alerts/NewRuleConditionSection.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -5240,6 +5278,11 @@
       "kind": "render",
       "path": "components/alerts/NewRuleMarketFields.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/alerts/NewRuleSubjectFields.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -5847,6 +5890,11 @@
     },
     {
       "kind": "render",
+      "path": "components/challenge-report/ChallengeReportAiSearch.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/challenge-report/ChallengeReportDialog.tsx",
       "status": "migrated"
     },
@@ -5944,6 +5992,11 @@
       "kind": "render",
       "path": "components/charts/Sparkline.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/charts/TimeSeriesAxes.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -9285,6 +9338,11 @@
     },
     {
       "kind": "render",
+      "path": "components/overview/AiSearchDashboardCard.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/overview/by-market-table-columns.tsx",
       "status": "migrated"
     },
@@ -9485,6 +9543,11 @@
     },
     {
       "kind": "render",
+      "path": "components/pages/PagesCompareAiDeltas.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/pages/PagesCompareChart.tsx",
       "status": "migrated"
     },
@@ -9520,6 +9583,11 @@
     },
     {
       "kind": "render",
+      "path": "components/pages/project-pages-ai-columns.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/pages/project-pages-columns.tsx",
       "status": "migrated"
     },
@@ -9541,6 +9609,11 @@
     {
       "kind": "render",
       "path": "components/pages/project-pages-status-column.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/pages/ProjectPagesAiFilters.tsx",
       "status": "migrated"
     },
     {
@@ -10560,6 +10633,56 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/search-insights/ai-search/ai-search-links.ts",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchBreakdownCard.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchChart.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchDrawerTile.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchKpiRow.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchLiveTable.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchSignalFilter.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchTable.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/ai-search/AiSearchWorkspace.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/search-insights/ai-search/country-label.ts",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/search-insights/drawers/drawer-model.ts",
       "status": "excluded"
     },
@@ -10597,6 +10720,11 @@
       "kind": "render",
       "path": "components/search-insights/drawers/SearchInsightsDrawerRows.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/drawers/SearchInsightsWebsiteDrawerScope.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -10747,6 +10875,11 @@
       "kind": "render",
       "path": "components/search-insights/page-indexing/PageIndexingTab.tsx",
       "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/page-indexing/PlatformIndexingUnavailable.tsx",
+      "status": "migrated"
     },
     {
       "kind": "render",
@@ -11792,6 +11925,11 @@
       "kind": "render",
       "path": "components/shell/MobileNav.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/shell/NotificationAiSearchDetail.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",

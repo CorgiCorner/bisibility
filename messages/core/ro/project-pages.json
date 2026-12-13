@@ -358,6 +358,16 @@
       "empty": "Nu există pagini corespunzătoare de exportat.",
       "tooLarge": "Această vizualizare depășește limita de pagini pentru export ({count, number}). Restrânge căutarea sau filtrele, apoi exportă din nou. Niciun fișier nu a fost descărcat.",
       "failed": "Paginile nu au putut fi exportate. Încearcă din nou."
+    },
+    "aiSearch": {
+      "aiClicks": "Clicuri AI",
+      "aiImpressions": "Impresii AI",
+      "aiCtr": "CTR AI",
+      "all": "Toate paginile",
+      "cited_with_clicks": "Citări și clicuri din IA",
+      "high_impressions_low_ctr": "Multe afișări IA, CTR scăzut",
+      "filtersLabel": "Filtru pagini după semnal",
+      "source": "Căutare Google cu IA (Search Console)"
     }
   }
 }

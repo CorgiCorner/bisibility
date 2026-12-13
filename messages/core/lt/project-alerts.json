@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} few {#} many {#} other {#}}/{total, number} priimta ({failed, plural, one {# nepavyko} few {# nepavyko} many {# nepavyko} other {# nepavyko}}, {unknown, plural, one {# nežinoma} few {# nežinoma} many {# nežinoma} other {# nežinoma}})",
       "attemptStatusPartial": "Dalinis",
       "acceptanceUnknown": "Priėmimas nežinomas",
-      "partialDelivery": "Dalinis priėmimas"
+      "partialDelivery": "Dalinis priėmimas",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · rodiklis „Spustelėjimai“ sumažėjo} rise {AI Search · rodiklis „Spustelėjimai“ padidėjo} other {AI Search rodiklio pokytis}}} impressions {{direction, select, drop {AI Search · rodiklis „Rodymai“ sumažėjo} rise {AI Search · rodiklis „Rodymai“ padidėjo} other {AI Search rodiklio pokytis}}} ctr {{direction, select, drop {AI Search · rodiklis „CTR“ sumažėjo} rise {AI Search · rodiklis „CTR“ padidėjo} other {AI Search rodiklio pokytis}}} other {AI Search rodiklio pokytis}}",
+        "period": "{previous} palyginti su {current}",
+        "counts": "{metric, select, clicks {Spustelėjimai: {before} → {after}} impressions {Rodymai: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Tiesioginis",
+          "webMultimodal": "Tiesioginis (daugiareikšmis)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search įspėjimai ({count, number})",
+        "digestBody": "{title} · Paviršiaus „{surface}“ peržiūra: {page} · {values}",
+        "deliveryAction": "Paveiktus puslapius peržiūrėkite skiltyje „Įspėjimai“.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Dar {count, number} psl. skiltyje „Įspėjimai“",
+        "more": "Papildomi puslapiai ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Taisyklė",
+        "project": "Projektas",
+        "condition": "Sąlyga"
+      }
     },
     "delivery": {
       "deadLetter": "Nepavyko / prarastas pranešimas",
@@ -151,7 +173,9 @@
       "statusActive": "Aktyvi",
       "statusPaused": "Pristabdyta",
       "statusLearning": "Mokymasis",
-      "statusSetup": "Reikia nustatymų"
+      "statusSetup": "Reikia nustatymų",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · rodiklis „Spustelėjimai“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „Spustelėjimai“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} impressions {{direction, select, drop {AI Search · rodiklis „Rodymai“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „Rodymai“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} ctr {{direction, select, drop {AI Search · rodiklis „CTR“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „CTR“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} other {AI Search rodiklio pokytis · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} d."
     },
     "drawer": {
       "savePaused": "Įrašyti pristabdytą",
@@ -225,7 +249,40 @@
       "keepEditing": "Tęsti redagavimą",
       "discard": "Atmesti pakeitimus",
       "savePending": "Įrašymas vis dar vyksta. Prieš uždarydami palaukite rezultato.",
-      "recipientsSummary": "Gavėjai: {recipients}"
+      "recipientsSummary": "Gavėjai: {recipients}",
+      "aiSearch": {
+        "title": "AI Search rodiklio pokytis",
+        "activePropertyRequired": "Pasirinkite aktyvią svetainės nuosavybę.",
+        "threshold": "Slenkstis (%)",
+        "period": "Vertinama po sinchronizavimo atskirai kiekvienam puslapiui ir paieškos tipui.",
+        "property": "Nuosavybė",
+        "chooseProperty": "Pasirinkti tikslą",
+        "metricLabel": "Rodiklis",
+        "metric": {
+          "clicks": "Spustelėjimai",
+          "impressions": "Rodymai",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Kryptis",
+        "direction": {
+          "drop": "Kritimas",
+          "rise": "Augimas"
+        },
+        "windowLabel": "Palyginimo laikotarpis",
+        "days": "{days, number} d.",
+        "minimum": {
+          "clicks": "Mažiausias paspaudimų skaičius ankstesniu laikotarpiu",
+          "impressions": "Mažiausias parodymų skaičius ankstesniu laikotarpiu"
+        },
+        "help": "Taisyklė suveikia, kai puslapis ankstesniu laikotarpiu pasiekia mažiausią srautą ir rodiklis pasirinkta kryptimi pasikeičia bent per slenkstį. CTR pokytis santykinis, ne procentiniais punktais.",
+        "errors": {
+          "metric": "Pasirinkite rodiklį.",
+          "direction": "Pasirinkite pokyčio kryptį.",
+          "window": "Pasirinkite 7 arba 28 dienų laikotarpį.",
+          "threshold": "Įveskite sveikąjį procentų skaičių nuo 1 iki {max, number}.",
+          "minimum": "Įveskite sveikąjį skaičių nuo 0 iki {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Įvykiai: alert.fired, alert.digest ir alert.daily_cap_reached. Kiekvienas šiame projekte įjungtas galinis taškas gauna visus įspėjimus, siunčiamus webhook kanalu. HMAC slaptasis raktas saugomas užšifruotas, skirtas tik įrašymui ir jo nebegalima perskaityti.",

@@ -104,7 +104,29 @@
       "deliveryCounts": "{total, number} में से {accepted, plural, one {# स्वीकार किया गया} other {# स्वीकार किए गए}} ({failed, plural, one {# विफल} other {# विफल}}, {unknown, plural, one {# अज्ञात} other {# अज्ञात}})",
       "attemptStatusPartial": "आंशिक",
       "acceptanceUnknown": "स्वीकृति अज्ञात",
-      "partialDelivery": "आंशिक स्वीकृति"
+      "partialDelivery": "आंशिक स्वीकृति",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · क्लिक में गिरावट} rise {AI Search · क्लिक में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} impressions {{direction, select, drop {AI Search · इंप्रेशन में गिरावट} rise {AI Search · इंप्रेशन में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} ctr {{direction, select, drop {AI Search · CTR में गिरावट} rise {AI Search · CTR में बढ़ोतरी} other {AI Search मेट्रिक में बदलाव}}} other {AI Search मेट्रिक में बदलाव}}",
+        "period": "{previous} की तुलना {current} से",
+        "counts": "{metric, select, clicks {क्लिक: {before} → {after}} impressions {इंप्रेशन: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "वेब",
+          "webMultimodal": "वेब (मल्टीमोडल)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search अलर्ट ({count, number})",
+        "digestBody": "{title} · {surface} से झलक: {page} · {values}",
+        "deliveryAction": "प्रभावित पेज देखने के लिए अलर्ट खोलें।",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "अलर्ट में {count, number} और पेज",
+        "more": "{count, number} और पेज"
+      },
+      "digestLabels": {
+        "rule": "नियम",
+        "project": "प्रोजेक्ट",
+        "condition": "शर्त"
+      }
     },
     "delivery": {
       "deadLetter": "विफल / डेड लेटर",
@@ -151,7 +173,9 @@
       "statusActive": "सक्रिय",
       "statusPaused": "रुका हुआ",
       "statusLearning": "सीख रहा है",
-      "statusSetup": "सेटअप चाहिए"
+      "statusSetup": "सेटअप चाहिए",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · क्लिक में गिरावट · {percent, number}%} rise {AI Search · क्लिक में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} impressions {{direction, select, drop {AI Search · इंप्रेशन में गिरावट · {percent, number}%} rise {AI Search · इंप्रेशन में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR में गिरावट · {percent, number}%} rise {AI Search · CTR में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} दिन"
     },
     "drawer": {
       "savePaused": "पॉज़ स्थिति में सहेजें",
@@ -225,7 +249,40 @@
       "keepEditing": "संपादन जारी रखें",
       "discard": "बदलाव छोड़ें",
       "savePending": "सहेजना अभी जारी है। बंद करने से पहले नतीजे का इंतज़ार करें।",
-      "recipientsSummary": "प्राप्तकर्ता: {recipients}"
+      "recipientsSummary": "प्राप्तकर्ता: {recipients}",
+      "aiSearch": {
+        "title": "AI Search मेट्रिक में बदलाव",
+        "activePropertyRequired": "एक सक्रिय वेबसाइट प्रॉपर्टी चुनें।",
+        "threshold": "सीमा (%)",
+        "period": "सिंक के बाद हर पेज और खोज के प्रकार का अलग से मूल्यांकन होता है।",
+        "property": "प्रॉपर्टी",
+        "chooseProperty": "टारगेट चुनें",
+        "metricLabel": "मेट्रिक",
+        "metric": {
+          "clicks": "क्लिक",
+          "impressions": "इंप्रेशन",
+          "ctr": "CTR"
+        },
+        "directionLabel": "दिशा",
+        "direction": {
+          "drop": "गिरावट",
+          "rise": "बढ़ोतरी"
+        },
+        "windowLabel": "तुलना की अवधि",
+        "days": "{days, number} दिन",
+        "minimum": {
+          "clicks": "पिछली अवधि में न्यूनतम क्लिक",
+          "impressions": "पिछली अवधि में न्यूनतम इंप्रेशन"
+        },
+        "help": "नियम तब सक्रिय होता है जब पेज पिछली अवधि में न्यूनतम ट्रैफ़िक तक पहुँचता है और चुनी गई दिशा में मेट्रिक कम से कम तय सीमा जितना बदलता है। CTR का बदलाव सापेक्ष है, प्रतिशत अंकों में नहीं।",
+        "errors": {
+          "metric": "कोई मेट्रिक चुनें।",
+          "direction": "बदलाव की दिशा चुनें।",
+          "window": "7 या 28 दिनों की अवधि चुनें।",
+          "threshold": "प्रतिशत के लिए 1 से {max, number} तक की पूर्ण संख्या दर्ज करें।",
+          "minimum": "0 से {max, number} तक की पूर्ण संख्या दर्ज करें।"
+        }
+      }
     },
     "webhook": {
       "description": "इवेंट: alert.fired, alert.digest और alert.daily_cap_reached। इस प्रोजेक्ट का हर सक्रिय एंडपॉइंट वेबहुक चैनल के हर अलर्ट को प्राप्त करता है। HMAC सीक्रेट स्टोरेज में एन्क्रिप्टेड रहता है, केवल लिखा जा सकता है और वापस पढ़ा नहीं जा सकता।",

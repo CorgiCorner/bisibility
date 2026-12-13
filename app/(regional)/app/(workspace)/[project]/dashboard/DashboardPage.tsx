@@ -28,11 +28,13 @@ import { optionalDashboardRead } from "@/lib/queries/dashboard-optional-read";
 import { loadDashboardPersonalContext } from "@/lib/queries/dashboard-personal-context";
 import { getOverview, parseOverviewFilters } from "@/lib/queries/overview";
 import { getOverviewCompetitors } from "@/lib/queries/overview-competitors";
+import { overviewComparisonDays } from "@/lib/queries/overview-filters";
 import { getProjectOverviewSnapshot } from "@/lib/queries/projects-overview";
 import {
   RankReportCapacityError,
   RankReportSnapshotConflictError,
 } from "@/lib/rank-reports/errors";
+import { readProjectAiSearchSummary } from "@/lib/search-insights/queries/ai-search-summary";
 import { Suspense } from "react";
 
 type OverviewPageProps = {
@@ -99,6 +101,13 @@ async function OverviewData({
       ? Promise.resolve({ state: "ready" as const, value: null })
       : optionalDashboardRead(() => getOverviewCompetitors(projectRef, filters, now), reauthorize),
     optionalDashboardRead(() => getProjectOverviewSnapshot(projectRef), reauthorize),
+    personal?.composition.projections.all.includes("ai_search_gsc")
+      ? optionalDashboardRead(
+          () =>
+            readProjectAiSearchSummary(readable.project.id, overviewComparisonDays(filters.range)),
+          reauthorize,
+        )
+      : null,
   ]).catch((error: unknown) => {
     if (
       personal?.local &&
@@ -132,12 +141,13 @@ async function OverviewData({
       />
     );
   }
-  const [overview, healthRead, competitorRead, snapshotRead] = result;
+  const [overview, healthRead, competitorRead, snapshotRead, aiSearch] = result;
   const checkHealth = healthRead.value;
   const competitors = competitorRead.value;
   const projectSnapshot = snapshotRead.value;
   const isCloud = deploymentMode() === "cloud";
   const failedProjections: ProjectionId[] = [
+    ...(aiSearch?.state === "error" ? ["ai_search_gsc" as const] : []),
     ...(healthRead.state === "error" ? ["connection_details" as const] : []),
     ...(competitorRead.state === "error" ? ["competitor_comparison" as const] : []),
   ];
@@ -152,6 +162,7 @@ async function OverviewData({
     return (
       <OverviewPersonalDashboard
         overview={{ ...overview, state }}
+        aiSearch={aiSearch?.value ?? null}
         checkHealth={checkHealth}
         failedProjections={failedProjections}
         competitors={competitors}

@@ -81,6 +81,7 @@ function alert(
     ruleId: "rule_1",
     snoozedUntil: null,
     status: "firing",
+    subjectKind: "keyword",
     updatedAt: new Date("2026-07-21T10:00:00.000Z"),
   } as unknown as MutableAlert;
 }

@@ -358,6 +358,16 @@
       "empty": "Inga matchande sidor att exportera.",
       "tooLarge": "Den här vyn har fler än {count, number} sidor. Förfina sökningen eller filtren och exportera igen. Ingen fil hämtades.",
       "failed": "Sidorna kunde inte exporteras. Försök igen."
+    },
+    "aiSearch": {
+      "aiClicks": "AI-klick",
+      "aiImpressions": "AI-visningar",
+      "aiCtr": "AI-CTR",
+      "all": "Alla sidor",
+      "cited_with_clicks": "Citerad av AI och med AI-klick",
+      "high_impressions_low_ctr": "Många AI-visningar, låg CTR",
+      "filtersLabel": "Filtrera sidor efter signal",
+      "source": "Google AI-sökning (Search Console)"
     }
   }
 }

@@ -358,6 +358,16 @@
       "empty": "Ingen matchende sider at eksportere.",
       "tooLarge": "Denne visning har mere end {count, number} sider. Indsnævr søgningen eller filtrene, og eksportér igen. Ingen fil blev downloadet.",
       "failed": "Siderne kunne ikke eksporteres. Prøv igen."
+    },
+    "aiSearch": {
+      "aiClicks": "AI-klik",
+      "aiImpressions": "AI-visninger",
+      "aiCtr": "AI-CTR",
+      "all": "Alle sider",
+      "cited_with_clicks": "Citeret af AI og med AI-klik",
+      "high_impressions_low_ctr": "Mange AI-visninger, lav CTR",
+      "filtersLabel": "Filtrer sider efter signal",
+      "source": "Google AI-søgning (Search Console)"
     }
   }
 }

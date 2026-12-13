@@ -192,6 +192,39 @@
       "lagP50": "Закъснение p50",
       "lagP95": "Закъснение p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Задействан",
+        "no_match": "Няма съвпадение",
+        "skipped_invalid_params": "Невалидни параметри",
+        "skipped_incomplete_data": "Непълни данни",
+        "skipped_cooldown_only": "Всички съвпадения са в период на изчакване",
+        "duplicate_prevented": "Предотвратен дубликат",
+        "failed": "Неуспешно"
+      },
+      "title": "Оценяване на сигнали",
+      "description": "Проверете резултатите от AI Search, актуалността на собственостите и размера на запазените данни за сигнали.",
+      "unavailable": "Диагностиката на оценяването на сигнали не е налична.",
+      "capHits": "Достигнат лимит за записи",
+      "evidence": "Размер на данните (7 дни)",
+      "aiMax": "AI Search макс.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Ключови думи макс.",
+      "keywordP95": "Ключови думи p95",
+      "largest": "Най-голямо събитие в AI Search: {rule} · {size}",
+      "issues": "Последни грешки, невалидни правила и достигнати лимити (7 дни)",
+      "noIssues": "Няма грешки, невалидни правила или достигнати лимити.",
+      "rule": "Правило",
+      "result": "Резултат",
+      "freshness": "Актуалност на собственостите в Search Console",
+      "noProperties": "Няма активни собствености с включени правила за AI Search.",
+      "property": "Собственост",
+      "lastSuccess": "Последен успех",
+      "never": "Няма успешна оценка",
+      "stale": "Преди повече от 3 дни",
+      "capDetail": "Запазени са {stored, number} от {matching, number} записа",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Часовете са в {timeZone}",
       "rankChecks": {

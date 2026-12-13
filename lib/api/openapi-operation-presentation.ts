@@ -68,6 +68,7 @@ export const openApiOperationPresentation: Record<string, OperationPresentation>
   updatePageIndexingSettings: {
     summary: "Update Page indexing settings",
   },
+  getAiSearchPerformance: { summary: "Get AI Search performance" },
   getSearchPerformanceTotals: { summary: "Get search performance totals" },
   listSearchPerformanceQueryStats: { summary: "List search query statistics" },
   listSitemapMonitors: {

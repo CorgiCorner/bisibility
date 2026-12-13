@@ -95,7 +95,7 @@ export function AddKeywordManualPanel({
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           {onLoadFileKeywords ? (
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-2.5 py-1 text-[11.5px] font-medium text-fg-muted transition-colors hover:border-border-control hover:text-fg focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-2.5 py-1 text-[11.5px] font-medium text-fg-muted transition-colors hover:border-border-control-hover hover:text-fg focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid">
               <UploadSimple aria-hidden size={14} weight="regular" />
               <span>{t("uploadFile")}</span>
               <input

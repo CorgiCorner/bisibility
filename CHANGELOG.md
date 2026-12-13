@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.53.0] - 2026-12-13
+
+### Added
+
+- Added Google AI Search (AI Overviews and AI Mode) clicks, impressions and CTR to Search Console, Pages, AI Visibility, the dashboard, Pages Compare and challenge reports.
+- Added `GET /projects/{project_id}/analytics/ai-search` and the `get_ai_search_performance` MCP tool for AI Search data by date, page, country or device.
+- Added Search Console AI Search page alerts (`AI_SEARCH_ALERT_RULES_ENABLED`) with `alert.subject.fired` and `alert.subject.digest` webhook events.
+- Search Console creator profile properties can now be connected for Search Analytics, while website-only tools mark them as unavailable.
+
+### Changed
+
+- Lightened workspace backgrounds and borders in light mode and made hover feedback more consistent across buttons, filters, and checkboxes.
+
+### Fixed
+
+- AI Search now syncs on first Search Console import and Sync now, and the daily sweep fills full page history for connected properties in one run.
+- Localized alert digest Rule, Project and Condition labels, fixed competitor removal pausing unrelated alert rules, and scoped overview GSC data to the current property.
+
 ## [0.52.0] - 2026-12-10
 
 ### Added

@@ -91,6 +91,7 @@ export function livePerformancePeriods(
       seen.has(date) ||
       !Number.isInteger(row.clicks) ||
       !Number.isInteger(row.impressions) ||
+      typeof row.position !== "number" ||
       ![row.clicks, row.impressions, row.position].every((n) => Number.isFinite(n) && n >= 0)
     ) {
       throw new Error("Invalid search-performance date series.");
@@ -120,7 +121,7 @@ export function livePerformancePeriods(
       ...windowTotals({
         clicks: rows.reduce((n, row) => n + row.clicks, 0),
         impressions: rows.reduce((n, row) => n + row.impressions, 0),
-        positionWeight: rows.reduce((n, row) => n + row.position * row.impressions, 0),
+        positionWeight: rows.reduce((n, row) => n + (row.position ?? 0) * row.impressions, 0),
       }),
       start_date: dates.start,
       end_date: dates.end,

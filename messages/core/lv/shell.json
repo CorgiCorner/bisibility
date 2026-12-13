@@ -169,6 +169,12 @@
         "billing": "Pārbaudiet pakalpojumu sniedzēja konta maksājumu vai pieejamo kapacitāti sadaļā „Pakalpojumu sniedzēji“.",
         "credentials": "Lūdziet projekta īpašniekam atjaunināt pakalpojumu sniedzēja piekļuves datus sadaļā „Pakalpojumu sniedzēji“.",
         "restricted": "Pārbaudiet pakalpojumu sniedzēja konta atļaujas sadaļā „Pakalpojumu sniedzēji“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · rādītāja „Klikšķi” kritums} rise {AI Search · rādītāja „Klikšķi” kāpums} other {AI Search rādītāja izmaiņas}}} impressions {{direction, select, drop {AI Search · rādītāja „Rādījumi” kritums} rise {AI Search · rādītāja „Rādījumi” kāpums} other {AI Search rādītāja izmaiņas}}} ctr {{direction, select, drop {AI Search · rādītāja „CTR” kritums} rise {AI Search · rādītāja „CTR” kāpums} other {AI Search rādītāja izmaiņas}}} other {AI Search rādītāja izmaiņas}}",
+        "period": "{previous} salīdzinājumā ar {current}",
+        "counts": "{metric, select, clicks {Klikšķi: {before} → {after}} impressions {Rādījumi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Citas lapas ({count, number})"
       }
     },
     "operations": {

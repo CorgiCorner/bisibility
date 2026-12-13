@@ -146,7 +146,8 @@
       "googlePropertyQuota": "La limite de requêtes de Google est atteinte. Réessaie plus tard.",
       "googlePropertyTemporary": "Google est temporairement indisponible. Réessaie.",
       "googlePropertyUnknown": "Les propriétés n’ont pas pu être chargées. Réessaie.",
-      "googlePropertyScope": "Reconnecte ton compte Google et approuve les autorisations demandées pour cette application."
+      "googlePropertyScope": "Reconnecte ton compte Google et approuve les autorisations demandées pour cette application.",
+      "platformProperty": "Propriété de plateforme"
     },
     "provider": {
       "logo": "Logo {provider}",

@@ -1,11 +1,14 @@
 import { DateDisplayProvider, DateFormatProvider } from "@/components/dates/DateFormatProvider";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { AiSearchChart } from "@/components/search-insights/ai-search/AiSearchChart";
+import { SearchInsightsClicksChart } from "@/components/search-insights/SearchInsightsClicksChart";
 import { DEFAULT_TIME_ZONE } from "@/i18n/formats";
+import { renderWithSearchInsightsMessages } from "@/i18n/test-support/render-with-feature-messages";
 import { timeSeriesAxisNumber, timeSeriesCategoryTicks } from "@/lib/charts/time-series-axis";
 import sharedMessages from "@/messages/core/en/shared.json";
 import plSharedMessages from "@/messages/core/pl/shared.json";
 import { stubResizeObserver } from "@/tests/observers";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { act, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import {
@@ -466,4 +469,63 @@ describe("TimeSeriesChart axis defaults", () => {
       ticks.length,
     );
   });
+});
+
+it("scales each AI Search metric independently in Both mode and retains real tooltip counts", () => {
+  const observers = stubResizeObserver();
+  const { container } = renderWithSearchInsightsMessages(
+    <AiSearchChart
+      context="example.com"
+      points={[
+        { clicks: 20, dateKey: "2026-06-01", impressions: 2100 },
+        { clicks: 60, dateKey: "2026-06-02", impressions: 3100 },
+        { clicks: 40, dateKey: "2026-06-03", impressions: 1200 },
+      ]}
+      projectId="prj_1"
+    />,
+  );
+  act(() => {
+    for (const controller of observers) {
+      controller.trigger([{ contentRect: { height: 256, width: 600 } } as ResizeObserverEntry]);
+    }
+  });
+  expect(container.querySelectorAll(".recharts-yAxis")).toHaveLength(2);
+  const clicks = [...container.querySelectorAll(".recharts-line-dots")][0];
+  const clickY = [...(clicks?.querySelectorAll("circle") ?? [])].map((dot) =>
+    Number(dot.getAttribute("cy")),
+  );
+  expect(clickY).toHaveLength(3);
+  expect(Math.max(...clickY) - Math.min(...clickY)).toBeGreaterThan(80);
+
+  const chart = screen.getByRole("application");
+  act(() => {
+    chart.focus();
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+  });
+  const tooltip = within(chart.parentElement ?? container).getByRole("status");
+  expect(within(tooltip).getByText("60")).toBeInTheDocument();
+  expect(within(tooltip).getByText("3,100")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("radio", { name: "Impressions" }));
+  expect(container.querySelectorAll(".recharts-yAxis")).toHaveLength(1);
+});
+
+it("renders the existing Performance clicks chart on a single axis", () => {
+  const observers = stubResizeObserver();
+  const { container } = renderWithSearchInsightsMessages(
+    <SearchInsightsClicksChart
+      points={[
+        { clicks: 20, dateKey: "2026-06-01" },
+        { clicks: 60, dateKey: "2026-06-02" },
+      ]}
+      projectId="prj_1"
+    />,
+  );
+  act(() => {
+    for (const controller of observers) {
+      controller.trigger([{ contentRect: { height: 256, width: 600 } } as ResizeObserverEntry]);
+    }
+  });
+  expect(container.querySelectorAll(".recharts-yAxis")).toHaveLength(1);
+  expect(container.querySelectorAll(".recharts-area-area")).toHaveLength(1);
 });

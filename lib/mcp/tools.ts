@@ -1,6 +1,7 @@
 import "server-only";
 import type { ApiOperationId } from "@/lib/api/operation-policy";
 import { dispatchAgentToolRoute } from "./agent-tool-routes";
+import { dispatchAiSearchTool } from "./ai-search-tool-route";
 import { dispatchPromptTrackerTool } from "./ai-tracking-tools";
 import { internalMcpToolName } from "./canonical-tools";
 import { dispatchDomainVerification } from "./domain-verification-tools";
@@ -39,6 +40,8 @@ function call(
 
 function dispatchToRest(name: string, input: ToolArgs): RestCall {
   validateMcpPublicIds(name, input);
+  const aiSearchRoute = dispatchAiSearchTool(name, input);
+  if (aiSearchRoute) return aiSearchRoute;
   const domainRoute = dispatchDomainVerification(name, input);
   if (domainRoute) return domainRoute;
   const rankRunRoute = dispatchRankRunTool(name, input);

@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 import { isBlockedWebhookAddress } from "@/lib/alerts/webhook-target";
+import { hasGscCreatorProfilePrefix } from "@/lib/providers/analytics/gsc-property";
 import { parse } from "tldts";
 
 export const urlHash = (url: string) => createHash("sha256").update(url).digest("hex");
 
 export function auditTarget(value: string) {
+  if (hasGscCreatorProfilePrefix(value)) throw new Error("Site audit requires a project website.");
   const url = new URL(value.includes("://") ? value : `https://${value}`);
   const hostname = url.hostname.toLowerCase();
   if (

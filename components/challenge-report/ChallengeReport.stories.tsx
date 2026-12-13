@@ -1,3 +1,4 @@
+import { DateDisplayProvider } from "@/components/dates/DateFormatProvider";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { disconnectedChallengeBody, sampleChallengeBody } from "@/lib/challenge-report/fixtures";
 import type { ChallengeTileId } from "@/lib/challenge-report/tile-state";
@@ -14,7 +15,7 @@ const catalog = { ...shared, ...workspace, ...messages };
 function Frame({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <FeatureMessagesProvider locale="en" messages={catalog} timeZone="UTC">
-      {children}
+      <DateDisplayProvider>{children}</DateDisplayProvider>
     </FeatureMessagesProvider>
   );
 }
@@ -76,4 +77,24 @@ export const Draft: Story = {
       saveLessonsAction={async () => ({ ok: true })}
     />
   ),
+};
+
+const report = sampleChallengeBody();
+
+export const WithAiSearch: Story = {
+  args: {
+    body: {
+      ...report,
+      googleAiSearch: {
+        clicks: 128,
+        ctr: 0.064,
+        impressions: 2000,
+        shareOfWebClicks: 0.062,
+        topPages: [
+          { page: "https://example.com/learn/search/understanding-search-performance", clicks: 82 },
+        ],
+        window: { start: report.period.from, end: report.period.to },
+      },
+    },
+  },
 };

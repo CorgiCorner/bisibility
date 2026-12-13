@@ -196,3 +196,47 @@ it("renders a changed filter and projection without remounting the overview", ()
   rerender(<AiVisibilityOverviewView {...props} model={model} />);
   expect(screen.getAllByText("guides.example.com").length).toBeGreaterThan(0);
 });
+
+it("shows Google results and keeps the prompt filter scope explicit", () => {
+  renderOverview({
+    ...overviewFixture(),
+    searchConsole: {
+      status: "ready",
+      clicks: 320,
+      ctr: 320 / 12000,
+      impressions: 12000,
+      propertyLabel: "example.com",
+      shareOfWebClicks: 0.16,
+      window: { start: "2026-06-01", end: "2026-06-28" },
+    },
+  });
+  const card = screen.getByRole("region", { name: "Google AI Search (Search Console)" });
+  expect(card).toHaveTextContent(
+    "Engine and prompt filters apply only to synthetic prompt tracking.",
+  );
+  expect(card).toHaveTextContent("320");
+  expect(card).toHaveTextContent("12,000");
+  expect(card).toHaveTextContent("16%");
+  expect(card).toHaveTextContent("example.com");
+  expect(card).toHaveTextContent("AI CTR");
+  expect(card).toHaveTextContent("2.67%");
+  expect(card.textContent).toMatch(/Jun 1.*28, 2026/);
+  expect(screen.getByRole("link", { name: "Open AI Search" })).toHaveAttribute(
+    "href",
+    `/app/${overviewProjectId}/search-console?tab=ai-search`,
+  );
+});
+
+it("offers a quiet Search Console connection hint without synthetic answers", () => {
+  renderOverview({ ...emptyOverviewFixture(), searchConsole: { status: "not_connected" } });
+  expect(screen.getByRole("link", { name: "Connect Google Search Console" })).toBeVisible();
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(screen.queryByText("AI share of Web Search")).toBeNull();
+});
+
+it("shows the waiting state when the connected property has no data in this period", () => {
+  renderOverview({ ...overviewFixture(), searchConsole: { status: "waiting" } });
+  expect(screen.getByText("No AI Search data for this period yet.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Open AI Search" })).toBeVisible();
+  expect(screen.queryByText("AI share of Web Search")).toBeNull();
+});

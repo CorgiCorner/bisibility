@@ -104,7 +104,29 @@
       "deliveryCounts": "Прийнято {accepted, plural, one {#} few {#} many {#} other {#}}/{total, number} ({failed, plural, one {помилок: #} few {помилок: #} many {помилок: #} other {помилок: #}}, {unknown, plural, one {невідомо: #} few {невідомо: #} many {невідомо: #} other {невідомо: #}})",
       "attemptStatusPartial": "Частково",
       "acceptanceUnknown": "Статус прийняття невідомий",
-      "partialDelivery": "Частково прийнято"
+      "partialDelivery": "Частково прийнято",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · падіння показника «Кліки»} rise {AI Search · зростання показника «Кліки»} other {Зміна показника AI Search}}} impressions {{direction, select, drop {AI Search · падіння показника «Покази»} rise {AI Search · зростання показника «Покази»} other {Зміна показника AI Search}}} ctr {{direction, select, drop {AI Search · падіння показника «CTR»} rise {AI Search · зростання показника «CTR»} other {Зміна показника AI Search}}} other {Зміна показника AI Search}}",
+        "period": "{previous} порівняно з {current}",
+        "counts": "{metric, select, clicks {Кліки: {before} → {after}} impressions {Покази: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (мультимодальний)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Сповіщення AI Search ({count, number})",
+        "digestBody": "{title} · Попередній перегляд із поверхні {surface}: {page} · {values}",
+        "deliveryAction": "Відкрийте Сповіщення, щоб переглянути відповідні сторінки.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Інші сторінки в Сповіщеннях ({count, number})",
+        "more": "Інші сторінки ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Правило",
+        "project": "Проєкт",
+        "condition": "Умова"
+      }
     },
     "delivery": {
       "deadLetter": "Помилка / черга недоставлених",
@@ -151,7 +173,9 @@
       "statusActive": "Активне",
       "statusPaused": "Призупинено",
       "statusLearning": "Збір даних",
-      "statusSetup": "Потребує налаштування"
+      "statusSetup": "Потребує налаштування",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · падіння показника «Кліки» · {percent, number}%} rise {AI Search · зростання показника «Кліки» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · падіння показника «Покази» · {percent, number}%} rise {AI Search · зростання показника «Покази» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · падіння показника «CTR» · {percent, number}%} rise {AI Search · зростання показника «CTR» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} other {Зміна показника AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} днів"
     },
     "drawer": {
       "savePaused": "Зберегти призупиненим",
@@ -225,7 +249,40 @@
       "keepEditing": "Продовжити редагування",
       "discard": "Скасувати зміни",
       "savePending": "Збереження ще триває. Дочекайтеся результату, перш ніж закривати.",
-      "recipientsSummary": "Одержувачі: {recipients}"
+      "recipientsSummary": "Одержувачі: {recipients}",
+      "aiSearch": {
+        "title": "Зміна показника AI Search",
+        "activePropertyRequired": "Виберіть активний ресурс вебсайту.",
+        "threshold": "Поріг (%)",
+        "period": "Оцінюється після синхронізації окремо для кожної сторінки й типу пошуку.",
+        "property": "Ресурс",
+        "chooseProperty": "Виберіть ціль",
+        "metricLabel": "Показник",
+        "metric": {
+          "clicks": "Кліки",
+          "impressions": "Покази",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Напрям",
+        "direction": {
+          "drop": "Падіння",
+          "rise": "Зростання"
+        },
+        "windowLabel": "Період порівняння",
+        "days": "{days, number} днів",
+        "minimum": {
+          "clicks": "Мінімум кліків у попередньому періоді",
+          "impressions": "Мінімум показів у попередньому періоді"
+        },
+        "help": "Правило спрацьовує, якщо сторінка досягає мінімального трафіку в попередньому періоді, а показник змінюється у вибраному напрямі щонайменше на поріг. Зміна CTR є відносною, а не у відсоткових пунктах.",
+        "errors": {
+          "metric": "Виберіть показник.",
+          "direction": "Виберіть напрямок зміни.",
+          "window": "Виберіть період 7 або 28 днів.",
+          "threshold": "Введіть ціле значення відсотка від 1 до {max, number}.",
+          "minimum": "Введіть ціле число від 0 до {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Події: alert.fired, alert.digest і alert.daily_cap_reached. Кожна ввімкнена кінцева точка в цьому проєкті отримує всі алерти каналу вебхуків. Секрет HMAC зберігається в зашифрованому вигляді, доступний лише для запису і не може бути прочитаний.",

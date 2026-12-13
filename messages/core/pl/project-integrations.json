@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Osiągnięto limit zapytań Google. Spróbuj ponownie później.",
       "googlePropertyTemporary": "Google jest chwilowo niedostępne. Spróbuj ponownie.",
       "googlePropertyUnknown": "Nie udało się wczytać usług. Spróbuj ponownie.",
-      "googlePropertyScope": "Podłącz konto Google ponownie i zaakceptuj uprawnienia, o które prosi aplikacja."
+      "googlePropertyScope": "Podłącz konto Google ponownie i zaakceptuj uprawnienia, o które prosi aplikacja.",
+      "platformProperty": "Usługa platformowa"
     },
     "provider": {
       "logo": "Logo dostawcy {provider}",

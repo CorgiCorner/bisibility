@@ -25,6 +25,7 @@ function widget(
 export const dashboardWidgetRegistry: readonly WidgetDefinition[] = Object.freeze([
   widget("domain_rating", [], [], { resultKinds: [] }),
   widget("organic_kpis", ["organic_summary"], ["organic_reports"]),
+  widget("ai_search_gsc", ["ai_search_gsc"], [], { resultKinds: [] }),
   widget("position_trend", ["position_history"], ["position_history"]),
   widget("position_distribution", ["organic_summary"], ["organic_reports"]),
   widget("recent_targets", ["keyword_highlights"], ["keyword_highlights"]),

@@ -18,7 +18,7 @@ export type PushDeliveryResult = DeliveryCounts & {
 export async function deliverPushToProject(
   sender: PushSender,
   projectInternalId: string,
-  message: PushMessage,
+  message: PushMessage | ((locale?: string) => Promise<PushMessage>),
 ): Promise<PushDeliveryResult> {
   const recipients = await projectPushRecipients(projectInternalId, sender.topic);
   const result: PushDeliveryResult = {
@@ -32,7 +32,8 @@ export async function deliverPushToProject(
   };
   for (const recipient of recipients) {
     try {
-      const outcome = await sender.send(recipient.token, recipient.environment, message);
+      const payload = typeof message === "function" ? await message(recipient.locale) : message;
+      const outcome = await sender.send(recipient.token, recipient.environment, payload);
       if (outcome.kind === "sent") {
         result.sent += 1;
         result.acceptedCount += 1;

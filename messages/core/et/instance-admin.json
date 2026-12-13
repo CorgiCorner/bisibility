@@ -192,6 +192,39 @@
       "lagP50": "Viivitus p50",
       "lagP95": "Viivitus p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Käivitatud",
+        "no_match": "Vaste puudub",
+        "skipped_invalid_params": "Vigased parameetrid",
+        "skipped_incomplete_data": "Puudulikud andmed",
+        "skipped_cooldown_only": "Kõik vasted ooteajal",
+        "duplicate_prevented": "Duplikaat välditud",
+        "failed": "Nurjus"
+      },
+      "title": "Hoiatuste hindamine",
+      "description": "Vaadake AI Searchi tulemusi, atribuutide ajakohasust ja salvestatud hoiatusandmete mahtu.",
+      "unavailable": "Hoiatuste hindamise diagnostika pole saadaval.",
+      "capHits": "Kirjete piir täis",
+      "evidence": "Hoiatusandmete maht (7 päeva)",
+      "aiMax": "AI Search max",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Märksõnad max",
+      "keywordP95": "Märksõnad p95",
+      "largest": "Suurim AI Searchi sündmus: {rule} · {size}",
+      "issues": "Viimased vead, vigased reeglid ja täitunud piirid (7 päeva)",
+      "noIssues": "Vigu, vigaseid reegleid ega täitunud piire pole.",
+      "rule": "Reegel",
+      "result": "Tulemus",
+      "freshness": "Search Console’i atribuutide ajakohasus",
+      "noProperties": "Aktiivseid atribuute lubatud AI Searchi reeglitega pole.",
+      "property": "Atribuut",
+      "lastSuccess": "Viimane edu",
+      "never": "Edukad hindamised puuduvad",
+      "stale": "Vanem kui 3 päeva",
+      "capDetail": "Salvestatud {stored, number} kirjet {matching, number} kirjest",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Ajad vööndis {timeZone}",
       "rankChecks": {

@@ -358,6 +358,16 @@
       "empty": "Ingen samsvarende sider å eksportere.",
       "tooLarge": "Denne visningen har flere sider enn {count, number}. Avgrens søket eller filtrene, og eksporter på nytt. Ingen fil ble lastet ned.",
       "failed": "Kunne ikke eksportere sider. Prøv igjen."
+    },
+    "aiSearch": {
+      "aiClicks": "AI-klikk",
+      "aiImpressions": "AI-eksponeringer",
+      "aiCtr": "AI-CTR",
+      "all": "Alle sider",
+      "cited_with_clicks": "Sitert i KI og med KI-klikk",
+      "high_impressions_low_ctr": "Mange KI-visninger, lav CTR",
+      "filtersLabel": "Filtrer sider etter signal",
+      "source": "Google KI-søk (Search Console)"
     }
   }
 }

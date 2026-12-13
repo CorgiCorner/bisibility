@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { getActivePageSnapshot } from "@/lib/pages/snapshot-read";
+import { readProjectAiSearchSummary } from "@/lib/search-insights/queries/ai-search-summary";
 import { assembleChallengeReport, settleChallengeTiles } from "./assemble";
 import { loadCostTile } from "./load-cost";
 import {
@@ -52,16 +53,21 @@ export async function buildChallengeReport(input: {
   const period = periodFromStart(input.from, input.days);
   const previous = previousPeriod(period);
   const generatedAt = input.generatedAt ?? new Date();
-  const settled = await settleChallengeTiles({
-    activeDays: () => loadReportWork(input, period),
-    aiAnswers: () => loadAiAnswersTile(input.projectId, period),
-    clicks: () => loadClicksTile(input.projectId, period, previous),
-    conversions: () => loadConversionsTile(input.projectId, period, previous, generatedAt),
-    cost: () => loadCostTile(input.projectId, period),
-    existingVsNew: () => loadExistingVsNewTile(input.projectId, period, input.snapshotId),
-    top10: () => loadTop10Tile(input.projectId, period),
-    topPages: () => loadTopPagesTile(input.projectId, period),
-  });
+  const [settled, aiSearch] = await Promise.all([
+    settleChallengeTiles({
+      activeDays: () => loadReportWork(input, period),
+      aiAnswers: () => loadAiAnswersTile(input.projectId, period),
+      clicks: () => loadClicksTile(input.projectId, period, previous),
+      conversions: () => loadConversionsTile(input.projectId, period, previous, generatedAt),
+      cost: () => loadCostTile(input.projectId, period),
+      existingVsNew: () => loadExistingVsNewTile(input.projectId, period, input.snapshotId),
+      top10: () => loadTop10Tile(input.projectId, period),
+      topPages: () => loadTopPagesTile(input.projectId, period),
+    }),
+    readProjectAiSearchSummary(input.projectId, { start: period.from, end: period.to }).catch(
+      () => null,
+    ),
+  ]);
   return challengeReportBodySchema.parse({
     ...assembleChallengeReport({
       generatedAt: generatedAt.toISOString(),
@@ -70,6 +76,7 @@ export async function buildChallengeReport(input: {
       settled,
       stage: stageForDays(period.days),
     }),
+    ...(aiSearch?.status === "ready" ? { googleAiSearch: aiSearch.summary } : {}),
     ...(input.journey ? { journey: input.journey } : {}),
     ...(input.work ? { workScope: input.work } : {}),
   });

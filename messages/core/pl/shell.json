@@ -169,6 +169,12 @@
         "billing": "Sprawdź płatności lub dostępny limit konta dostawcy w sekcji „Integracje”.",
         "credentials": "Poproś właściciela projektu o aktualizację danych dostępowych dostawcy w sekcji „Integracje”.",
         "restricted": "Sprawdź uprawnienia konta dostawcy w sekcji „Integracje”."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · spadek wskaźnika „Kliknięcia”} rise {AI Search · wzrost wskaźnika „Kliknięcia”} other {Zmiana wskaźnika AI Search}}} impressions {{direction, select, drop {AI Search · spadek wskaźnika „Wyświetlenia”} rise {AI Search · wzrost wskaźnika „Wyświetlenia”} other {Zmiana wskaźnika AI Search}}} ctr {{direction, select, drop {AI Search · spadek wskaźnika „CTR”} rise {AI Search · wzrost wskaźnika „CTR”} other {Zmiana wskaźnika AI Search}}} other {Zmiana wskaźnika AI Search}}",
+        "period": "{previous} w porównaniu z {current}",
+        "counts": "{metric, select, clicks {Kliknięcia: {before} → {after}} impressions {Wyświetlenia: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Więcej stron ({count, number})"
       }
     },
     "operations": {

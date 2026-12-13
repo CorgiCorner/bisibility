@@ -17,6 +17,9 @@ export const projectPagesExportColumns = [
   "clicks",
   "impressions",
   "position",
+  "aiClicks",
+  "aiImpressions",
+  "aiCtr",
   "sessions",
   "conversions",
   "keywords",
@@ -41,6 +44,9 @@ const headers: Record<ProjectPagesExportColumn, string[]> = {
   clicks: ["clicks"],
   impressions: ["impressions"],
   position: ["avg_position"],
+  aiClicks: ["ai_clicks"],
+  aiImpressions: ["ai_impressions"],
+  aiCtr: ["ai_ctr"],
   sessions: ["sessions"],
   conversions: ["conversions"],
   keywords: ["keywords"],
@@ -89,6 +95,12 @@ function values(
       return [connected("search_console") ? (row.searchConsole?.impressions ?? null) : null];
     case "position":
       return [connected("search_console") ? (row.searchConsole?.position ?? null) : null];
+    case "aiClicks":
+      return [row.aiSearch?.clicks ?? null];
+    case "aiImpressions":
+      return [row.aiSearch?.impressions ?? null];
+    case "aiCtr":
+      return [row.aiSearch?.ctr ?? null];
     case "sessions":
       return [connected("analytics") ? (row.sessions?.value ?? null) : null];
     case "conversions":

@@ -13,12 +13,14 @@ import { formatDisplayDate } from "@/lib/dates/format";
 import { TileMotion } from "@/lib/report-sharing/tile-motion";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { ChallengeReportAiSearch } from "./ChallengeReportAiSearch";
 import { CostTile, TopPagesTile } from "./ChallengeReportLists";
 import { ActiveDaysTile, AiTile } from "./ChallengeReportMeters";
 import { ClicksTile, ConversionsTile, ExistingTile, Top10Tile } from "./ChallengeReportTiles";
 import { usePublicReportMotion } from "./use-public-report-motion";
 
 export type ChallengeReportViewBody = {
+  googleAiSearch?: ChallengeReportBody["googleAiSearch"];
   lessons: ChallengeReportBody["lessons"] | null;
   period: ChallengeReportBody["period"];
   sources: ChallengeReportBody["sources"];
@@ -81,6 +83,7 @@ export function ChallengeReportView({
           </ChallengeBentoItem>
         ))}
       </ChallengeBento>
+      {body.googleAiSearch ? <ChallengeReportAiSearch summary={body.googleAiSearch} /> : null}
       {lessonSlot ? (
         <Card className="grid gap-4 p-4">{lessonSlot}</Card>
       ) : written.length ? (

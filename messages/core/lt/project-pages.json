@@ -358,6 +358,16 @@
       "empty": "Nėra atitinkančių puslapių, kuriuos būtų galima eksportuoti.",
       "tooLarge": "Šiame rodinyje puslapių skaičius viršija {count, number}. Susiaurinkite paiešką arba filtrus ir eksportuokite dar kartą. Failas nebuvo atsisiųstas.",
       "failed": "Nepavyko eksportuoti puslapių. Bandykite dar kartą."
+    },
+    "aiSearch": {
+      "aiClicks": "AI spustelėjimai",
+      "aiImpressions": "AI rodymai",
+      "aiCtr": "DI rezultatų CTR",
+      "all": "Visi puslapiai",
+      "cited_with_clicks": "DI citatos ir spustelėjimai",
+      "high_impressions_low_ctr": "Daug DI rodymų, mažas CTR",
+      "filtersLabel": "Filtruoti puslapius pagal signalą",
+      "source": "Google DI paieška (Search Console)"
     }
   }
 }

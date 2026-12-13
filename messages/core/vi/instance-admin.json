@@ -192,6 +192,39 @@
       "lagP50": "Độ trễ p50",
       "lagP95": "Độ trễ p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Đã kích hoạt",
+        "no_match": "Không có kết quả khớp",
+        "skipped_invalid_params": "Thông số không hợp lệ",
+        "skipped_incomplete_data": "Dữ liệu chưa đầy đủ",
+        "skipped_cooldown_only": "Mọi kết quả khớp đều đang chờ",
+        "duplicate_prevented": "Đã ngăn trùng lặp",
+        "failed": "Thất bại"
+      },
+      "title": "Đánh giá cảnh báo",
+      "description": "Xem kết quả AI Search, độ mới của tài sản và kích thước dữ liệu cảnh báo đã lưu.",
+      "unavailable": "Không có dữ liệu chẩn đoán đánh giá cảnh báo.",
+      "capHits": "Đạt giới hạn mục",
+      "evidence": "Kích thước dữ liệu cảnh báo (7 ngày)",
+      "aiMax": "AI Search tối đa",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Từ khóa tối đa",
+      "keywordP95": "Từ khóa p95",
+      "largest": "Sự kiện AI Search lớn nhất: {rule} · {size}",
+      "issues": "Lỗi, quy tắc không hợp lệ và giới hạn đã đạt gần đây (7 ngày)",
+      "noIssues": "Không có lỗi, quy tắc không hợp lệ hoặc giới hạn đã đạt.",
+      "rule": "Quy tắc",
+      "result": "Kết quả",
+      "freshness": "Độ mới của tài sản Search Console",
+      "noProperties": "Không có tài sản hoạt động nào được bật quy tắc AI Search.",
+      "property": "Tài sản",
+      "lastSuccess": "Lần thành công cuối",
+      "never": "Chưa đánh giá thành công",
+      "stale": "Cách đây hơn 3 ngày",
+      "capDetail": "Đã lưu {stored, number} trên {matching, number} mục",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Thời gian theo {timeZone}",
       "rankChecks": {

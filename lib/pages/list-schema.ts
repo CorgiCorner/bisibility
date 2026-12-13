@@ -2,6 +2,7 @@ import { CONVERSION_SOURCES } from "@/lib/conversions/types";
 import { z } from "zod";
 import {
   pageStatusFilters,
+  projectPageAiFilters,
   projectPageCoverageState,
   projectPageCwvFilters,
   projectPageIndexGroups,
@@ -11,6 +12,7 @@ import {
 
 const projectSchema = z.object({ projectId: z.string().trim().min(1).max(120) });
 export const projectPagesLoadSchema = projectSchema.extend({
+  ai: z.enum(projectPageAiFilters).optional(),
   conv: z.enum(CONVERSION_SOURCES).optional(),
   dir: z.enum(["asc", "desc"]),
   index: z.enum(projectPageIndexGroups).optional(),

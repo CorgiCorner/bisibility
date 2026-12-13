@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Googles gräns för antal förfrågningar har nåtts. Försök igen senare.",
       "googlePropertyTemporary": "Google är tillfälligt otillgängligt. Försök igen.",
       "googlePropertyUnknown": "Properties kunde inte läsas in. Försök igen.",
-      "googlePropertyScope": "Anslut ditt Google-konto igen och godkänn de begärda behörigheterna för appen."
+      "googlePropertyScope": "Anslut ditt Google-konto igen och godkänn de begärda behörigheterna för appen.",
+      "platformProperty": "Plattformsegendom"
     },
     "provider": {
       "logo": "{provider}-logotyp",

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Dosiahol sa limit požiadaviek Google. Skús to neskôr.",
       "googlePropertyTemporary": "Google je dočasne nedostupný. Skús to znova.",
       "googlePropertyUnknown": "Vlastníctva sa nepodarilo načítať. Skús to znova.",
-      "googlePropertyScope": "Znova pripoj svoj účet Google a schváľ požadované oprávnenia pre túto aplikáciu."
+      "googlePropertyScope": "Znova pripoj svoj účet Google a schváľ požadované oprávnenia pre túto aplikáciu.",
+      "platformProperty": "Vlastníctvo platformy"
     },
     "provider": {
       "logo": "Logo {provider}",

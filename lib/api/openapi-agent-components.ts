@@ -1,4 +1,5 @@
 import { paymentReceiptWireSchema, paymentResponseFields } from "./openapi-action-payment";
+import { aiSearchSchemas } from "./openapi-analytics-ai-search";
 import { analyticsSchemas } from "./openapi-analytics-schemas";
 import { performanceTotalsSchemas } from "./openapi-analytics-totals";
 import { publicIdSchema } from "./openapi-public-id";
@@ -15,6 +16,7 @@ const trafficMetrics = {
 export const agentSchemas = {
   ...loopClosureSchemas,
   ...analyticsSchemas,
+  ...aiSearchSchemas,
   ...performanceTotalsSchemas,
   AnalyticsConnection: {
     properties: {
@@ -109,7 +111,7 @@ export const agentSchemas = {
           properties: {
             provider: { type: "string" },
             reason: {
-              enum: ["no_capability", "rate_limited"],
+              enum: ["no_capability", "platform_property", "rate_limited"],
               type: "string",
               ...openEnum("TrafficSyncSkipReason"),
             },

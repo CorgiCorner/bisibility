@@ -5,6 +5,7 @@ import type { AlertExternalDeliveryPayload } from "@/lib/alerts/alert-delivery-p
 import { NotificationType, type Prisma } from "@/lib/generated/prisma/client";
 import { appPath } from "@/lib/routing/app-path";
 import { notificationCreateData } from "./create";
+import type { NotificationPayload } from "./format";
 import { queueNotificationAfterCommit, queueNotificationEvent } from "./transaction";
 
 export type TriggeredAlertNotificationInput = {
@@ -13,8 +14,37 @@ export type TriggeredAlertNotificationInput = {
   triggeredAlertId: string;
 };
 
-export function triggeredAlertNotificationInput(input: TriggeredAlertNotificationInput) {
+export function triggeredAlertNotificationInput(input: TriggeredAlertNotificationInput): {
+  body: string;
+  hrefSegments: string[];
+  idempotencyKey: string;
+  payload: Record<string, NotificationPayload>;
+  projectId: string;
+  title: string;
+  type: typeof NotificationType.alert_fired;
+} {
   const { payload } = input;
+  if (payload.subject) {
+    return {
+      body: payload.action,
+      hrefSegments: ["alerts"],
+      idempotencyKey: `triggered-alert:${input.triggeredAlertId}:delivered`,
+      payload: {
+        alertId: payload.alertId,
+        conditionType: payload.conditionType,
+        evidence: payload.evidence,
+        firedAt: payload.firedAt,
+        matchingItemCount: payload.matchingItemCount,
+        ruleId: payload.ruleId,
+        ruleName: payload.ruleName,
+        subject: payload.subject,
+        test: payload.test === true,
+      },
+      projectId: input.projectInternalId,
+      title: payload.headline,
+      type: NotificationType.alert_fired,
+    };
+  }
   return {
     body: payload.action,
     hrefSegments: ["alerts"],

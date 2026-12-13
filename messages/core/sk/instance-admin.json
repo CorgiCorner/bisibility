@@ -192,6 +192,39 @@
       "lagP50": "Oneskorenie p50",
       "lagP95": "Oneskorenie p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Spustené",
+        "no_match": "Bez zhody",
+        "skipped_invalid_params": "Neplatné parametre",
+        "skipped_incomplete_data": "Neúplné údaje",
+        "skipped_cooldown_only": "Všetky zhody v ochrannej lehote",
+        "duplicate_prevented": "Duplicita zablokovaná",
+        "failed": "Zlyhalo"
+      },
+      "title": "Vyhodnocovanie upozornení",
+      "description": "Skontrolujte výsledky AI Search, aktuálnosť vlastníctiev a veľkosť uložených údajov o upozorneniach.",
+      "unavailable": "Diagnostika vyhodnocovania upozornení nie je dostupná.",
+      "capHits": "Dosiahnutý limit položiek",
+      "evidence": "Veľkosť údajov upozornení (7 dní)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Kľúčové slová max.",
+      "keywordP95": "Kľúčové slová p95",
+      "largest": "Najväčšia udalosť AI Search: {rule} · {size}",
+      "issues": "Nedávne zlyhania, neplatné pravidlá a dosiahnuté limity (7 dní)",
+      "noIssues": "Žiadne zlyhania, neplatné pravidlá ani dosiahnuté limity.",
+      "rule": "Pravidlo",
+      "result": "Výsledok",
+      "freshness": "Aktuálnosť vlastníctiev Search Console",
+      "noProperties": "Žiadne aktívne vlastníctva so zapnutými pravidlami AI Search.",
+      "property": "Vlastníctvo",
+      "lastSuccess": "Posledný úspech",
+      "never": "Zatiaľ bez úspešného vyhodnotenia",
+      "stale": "Staršie ako 3 dni",
+      "capDetail": "Uložených {stored, number} z {matching, number} položiek",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Časy v {timeZone}",
       "rankChecks": {

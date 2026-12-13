@@ -37,7 +37,7 @@ const register = vi.fn((name: keyof NewRuleForm) => ({
   ref: vi.fn(),
 })) as unknown as UseFormRegister<NewRuleForm>;
 it.each(["all", "keyword", "tag"] as const)(
-  "reserves the target and error slot for %s scope",
+  "sizes the target slot to its content for %s scope",
   (targetType) => {
     const { container } = render(
       <ScopeFields
@@ -50,7 +50,7 @@ it.each(["all", "keyword", "tag"] as const)(
       />,
     );
     const slot = container.querySelector("[data-alert-target-slot]");
-    expect(slot).toHaveClass("h-[100px]");
+    expect(slot?.className).not.toMatch(/(^|\s)h-/);
     if (targetType === "all") expect(screen.queryByRole("button", { name: "Target" })).toBeNull();
     else expect(screen.getByText("Select at least one target.")).toBeVisible();
   },
@@ -66,7 +66,7 @@ it.each([
   "serp_feature",
   "url_mismatch",
   "downtrend",
-] as const)("reserves the condition and error slot for %s", (conditionType) => {
+] as const)("sizes the condition slot to its content for %s", (conditionType) => {
   const { container } = render(
     <ConditionFields
       conditionType={conditionType}
@@ -74,5 +74,5 @@ it.each([
       register={register}
     />,
   );
-  expect(container.querySelector("[data-alert-condition-slot]")).toHaveClass("h-[100px]");
+  expect(container.querySelector("[data-alert-condition-slot]")?.className).not.toMatch(/(^|\s)h-/);
 });

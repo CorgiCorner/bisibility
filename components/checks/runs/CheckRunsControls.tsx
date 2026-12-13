@@ -147,7 +147,7 @@ export function CheckRunStats({ counts, filter, onFilterChange }: Readonly<Filte
             className={`min-w-0 rounded-card border px-3 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-solid ${
               active
                 ? "border-accent bg-accent-soft"
-                : "border-border-control bg-bg-elev hover:border-border-control hover:bg-bg-sunken"
+                : "border-border-control bg-bg-elev hover:border-border-control-hover hover:bg-bg-sunken"
             }`}
             key={tile.filter}
             onClick={() => onFilterChange(tile.filter)}

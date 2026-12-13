@@ -16,7 +16,9 @@ import {
 import { projectAiVisibilityOverview } from "@/lib/ai-tracking/overview-projection";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { reportServerMessage } from "@/lib/observability/server-message";
 import { serpLanguageCatalog } from "@/lib/serp/generated/serp-language-catalog";
+import { readAiVisibilitySearchConsole } from "./search-console-context";
 
 const answerSelect = {
   answerText: true,
@@ -41,53 +43,63 @@ export async function loadAiVisibilityOverview(input: {
   const filters = overviewFiltersFromQuery(input.query);
   const from = overviewPeriodStart(filters.period, input.now);
   const where = overviewAnswerWhere(input.projectId, filters, from);
-  const [project, competitors, topics, answers, facets, anyAnswer] = await Promise.all([
-    prisma.project.findUnique({
-      select: {
-        brandAliases: true,
-        brandExcludedNames: true,
-        domain: true,
-        name: true,
-        publicId: true,
-      },
-      where: { id: input.projectId },
-    }),
-    prisma.competitor.findMany({
-      orderBy: { domain: "asc" },
-      select: { aliases: true, domain: true, excludedNames: true, label: true, publicId: true },
-      where: { projectId: input.projectId },
-    }),
-    prisma.aiTopic.findMany({
-      orderBy: { name: "asc" },
-      select: { name: true, publicId: true },
-      take: 30,
-      where: { archivedAt: null, projectId: input.projectId },
-    }),
-    prisma.aiTrackingSample.findMany({
-      orderBy: [{ finishedAt: "desc" }, { id: "desc" }],
-      select: answerSelect,
-      take: AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT + 1,
-      where,
-    }),
-    prisma.aiTrackingSample.findMany({
-      orderBy: [{ finishedAt: "desc" }, { id: "desc" }],
-      select: facetSelect,
-      take: AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT,
-      where: overviewAnswerWhere(
-        input.projectId,
-        { ...filters, engine: null, market: null, topic: null },
-        from,
+  const [project, competitors, topics, answers, facets, anyAnswer, searchConsole] =
+    await Promise.all([
+      prisma.project.findUnique({
+        select: {
+          brandAliases: true,
+          brandExcludedNames: true,
+          domain: true,
+          name: true,
+          publicId: true,
+        },
+        where: { id: input.projectId },
+      }),
+      prisma.competitor.findMany({
+        orderBy: { domain: "asc" },
+        select: { aliases: true, domain: true, excludedNames: true, label: true, publicId: true },
+        where: { projectId: input.projectId },
+      }),
+      prisma.aiTopic.findMany({
+        orderBy: { name: "asc" },
+        select: { name: true, publicId: true },
+        take: 30,
+        where: { archivedAt: null, projectId: input.projectId },
+      }),
+      prisma.aiTrackingSample.findMany({
+        orderBy: [{ finishedAt: "desc" }, { id: "desc" }],
+        select: answerSelect,
+        take: AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT + 1,
+        where,
+      }),
+      prisma.aiTrackingSample.findMany({
+        orderBy: [{ finishedAt: "desc" }, { id: "desc" }],
+        select: facetSelect,
+        take: AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT,
+        where: overviewAnswerWhere(
+          input.projectId,
+          { ...filters, engine: null, market: null, topic: null },
+          from,
+        ),
+      }),
+      prisma.aiTrackingSample.findFirst({
+        select: { id: true },
+        where: {
+          answerText: { not: null },
+          measurement: "answer_present",
+          projectId: input.projectId,
+        },
+      }),
+      readAiVisibilitySearchConsole({ from, now: input.now, projectId: input.projectId }).catch(
+        () => {
+          void reportServerMessage("AI Visibility overview: Search Console metrics unavailable", {
+            level: "warning",
+            extra: { projectId: input.projectId },
+          });
+          return { status: "waiting" as const };
+        },
       ),
-    }),
-    prisma.aiTrackingSample.findFirst({
-      select: { id: true },
-      where: {
-        answerText: { not: null },
-        measurement: "answer_present",
-        projectId: input.projectId,
-      },
-    }),
-  ]);
+    ]);
   if (!project) throw new Error("Project not found.");
   const truncated = answers.length > AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT;
   const kept = truncated ? answers.slice(0, AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT) : answers;
@@ -127,6 +139,7 @@ export async function loadAiVisibilityOverview(input: {
       timeZone: input.timeZone,
       truncated,
     }),
+    searchConsole,
     topics: topics.map((topic) => ({ id: topic.publicId, name: topic.name })),
     windowFrom: from?.toISOString() ?? null,
   };

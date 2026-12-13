@@ -3,6 +3,11 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { makePublicId } from "@/lib/db/public-id";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import {
+  alertSubjectIdentityWhere,
+  KEYWORD_ALERT_SUBJECT,
+  readAlertSubject,
+} from "./alert-subject";
 import { downtrendStateKnown } from "./downtrend";
 import type { AlertRankSnapshot } from "./evaluate";
 import type { AlertConditionTypeInput } from "./schema";
@@ -87,15 +92,6 @@ function openIncidentLockKey(ruleId: string, keywordId: string) {
   return `alert-open-incident:${ruleId}:${keywordId}`;
 }
 
-function sameCheckWhere(data: { keywordId: string; rankCheckId?: string | null; ruleId: string }) {
-  if (data.rankCheckId == null) return null;
-  return {
-    keywordId: data.keywordId,
-    rankCheckId: data.rankCheckId,
-    ruleId: data.ruleId,
-  };
-}
-
 export function newerResolvedIncidentWhere(
   keywordId: string,
   ruleId: string,
@@ -166,7 +162,16 @@ export async function createTriggeredAlertOnce(
   data: Omit<Prisma.TriggeredAlertUncheckedCreateInput, "publicId"> & { publicId?: string },
   client: TriggeredAlertStore = prisma,
 ) {
-  const identity = sameCheckWhere(data);
+  // An omitted kind is the column default, the keyword subject.
+  const subject = readAlertSubject({
+    keywordId: data.keywordId ?? null,
+    occurrenceKey: data.occurrenceKey ?? null,
+    rankCheckId: data.rankCheckId ?? null,
+    subjectKey: data.subjectKey ?? null,
+    subjectKind: data.subjectKind ?? KEYWORD_ALERT_SUBJECT,
+    subjectScope: data.subjectScope ?? null,
+  });
+  const identity = subject ? alertSubjectIdentityWhere(data.ruleId, subject) : null;
   if (identity) {
     const prior = await client.triggeredAlert.findFirst({ where: identity });
     if (prior) return null;

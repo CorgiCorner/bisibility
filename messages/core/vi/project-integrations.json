@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Đã đạt giới hạn yêu cầu của Google. Hãy thử lại sau.",
       "googlePropertyTemporary": "Google tạm thời không khả dụng. Hãy thử lại.",
       "googlePropertyUnknown": "Không tải được tài sản. Hãy thử lại.",
-      "googlePropertyScope": "Hãy kết nối lại tài khoản Google và chấp thuận các quyền được yêu cầu cho ứng dụng này."
+      "googlePropertyScope": "Hãy kết nối lại tài khoản Google và chấp thuận các quyền được yêu cầu cho ứng dụng này.",
+      "platformProperty": "Thuộc tính nền tảng"
     },
     "provider": {
       "logo": "Logo {provider}",

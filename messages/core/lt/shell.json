@@ -169,6 +169,12 @@
         "billing": "Patikrinkite tiekėjo paskyros mokėjimą arba turimą limitą skiltyje „Tiekėjai“.",
         "credentials": "Paprašykite projekto savininko atnaujinti tiekėjo prisijungimo duomenis skiltyje „Tiekėjai“.",
         "restricted": "Patikrinkite tiekėjo paskyros teises skiltyje „Tiekėjai“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · rodiklis „Spustelėjimai“ sumažėjo} rise {AI Search · rodiklis „Spustelėjimai“ padidėjo} other {AI Search rodiklio pokytis}}} impressions {{direction, select, drop {AI Search · rodiklis „Rodymai“ sumažėjo} rise {AI Search · rodiklis „Rodymai“ padidėjo} other {AI Search rodiklio pokytis}}} ctr {{direction, select, drop {AI Search · rodiklis „CTR“ sumažėjo} rise {AI Search · rodiklis „CTR“ padidėjo} other {AI Search rodiklio pokytis}}} other {AI Search rodiklio pokytis}}",
+        "period": "{previous} palyginti su {current}",
+        "counts": "{metric, select, clicks {Spustelėjimai: {before} → {after}} impressions {Rodymai: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Daugiau puslapių ({count, number})"
       }
     },
     "operations": {

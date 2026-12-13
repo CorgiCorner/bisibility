@@ -1,4 +1,5 @@
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { redactGscCreatorProfiles } from "@/lib/providers/analytics/gsc-property";
 
 export type AuditFieldPolicy =
   | "boolean"
@@ -36,7 +37,7 @@ function fields(names: string[], policy: AuditFieldPolicy) {
 }
 
 function sanitizeString(value: string) {
-  return credentialBearingUrlPattern.test(value) ? redacted : value;
+  return credentialBearingUrlPattern.test(value) ? redacted : redactGscCreatorProfiles(value);
 }
 
 function sanitizeUrl(value: string) {
@@ -49,7 +50,7 @@ function sanitizeUrl(value: string) {
     parsed.password = "";
     parsed.search = "";
     parsed.hash = "";
-    return parsed.toString();
+    return redactGscCreatorProfiles(parsed.toString());
   } catch {
     return redacted;
   }

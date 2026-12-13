@@ -47,7 +47,7 @@ export function DomainOverviewRecentTargets({
       <div className="flex gap-2 overflow-x-auto pb-1">
         {visible.map((target) => (
           <button
-            className="flex shrink-0 items-center gap-2 rounded-full border border-border-control bg-bg-elev px-3 py-1.5 text-left transition-colors hover:border-accent"
+            className="flex shrink-0 items-center gap-2 rounded-full border border-border-control bg-bg-elev px-3 py-1.5 text-left transition-colors hover:border-border-control-hover"
             key={`${target.target}:${target.scope}:${target.locationCode}:${target.languageCode}`}
             onClick={() => onOpen(target)}
             type="button"

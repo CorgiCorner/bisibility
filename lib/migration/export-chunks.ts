@@ -1,5 +1,6 @@
 import "server-only";
 
+import { keywordAlertRuleWhere } from "@/lib/alerts/keyword-rule-filter";
 import { whereCompletedChecks } from "@/lib/checks/status";
 import { prisma } from "@/lib/db/prisma";
 import { requirePublicId } from "@/lib/db/public-id";
@@ -174,7 +175,7 @@ export async function exportSectionsChunk({ projectId, userId }: ExportSectionsC
         },
       },
       orderBy: { createdAt: "desc" },
-      where: { projectId },
+      where: { projectId, ...keywordAlertRuleWhere },
     }),
     prisma.competitor.findMany({
       orderBy: { createdAt: "desc" },

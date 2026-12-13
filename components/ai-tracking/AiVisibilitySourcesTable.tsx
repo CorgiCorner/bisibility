@@ -1,12 +1,15 @@
 "use client";
 
+import { useSearchInsightsDrawerHandlers } from "@/components/search-insights/drawers/useDrawerHandlers";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { ValueBar } from "@/components/ui/ValueBar";
 import type { SourceOverrideType } from "@/lib/ai-tracking/source-types";
 import type { AiSourceRow } from "@/lib/ai-tracking/sources-model";
-import { useTranslations } from "next-intl";
+import { gscPropertyContainsUrl } from "@/lib/providers/analytics/gsc-property-membership";
+import { pagePath } from "@/lib/search-insights/queries/top-rows-model";
+import { useFormatter, useTranslations } from "next-intl";
 import { AiVisibilitySourceActions } from "./AiVisibilitySourceActions";
 import { aiVisibilityTableLayouts } from "./ai-visibility-column-layout";
 import { sourceTypeLabel } from "./source-copy";
@@ -20,6 +23,7 @@ export function AiVisibilitySourcesTable({
   onSetType,
   pending,
   rows,
+  searchConsoleConnected,
   totalAnswers,
 }: Readonly<{
   canWrite: boolean;
@@ -30,9 +34,12 @@ export function AiVisibilitySourcesTable({
   onSetType: (domain: string, type: SourceOverrideType) => void;
   pending: boolean;
   rows: readonly AiSourceRow[];
+  searchConsoleConnected?: boolean;
   totalAnswers: number;
 }>) {
   const t = useTranslations("projectAiTracking");
+  const format = useFormatter();
+  const { openPage, pageProperty } = useSearchInsightsDrawerHandlers();
   const layout = aiVisibilityTableLayouts.sources;
   const widest = Math.max(1, ...rows.map((row) => row.links));
   const columns: DataTableColumn<AiSourceRow>[] = [
@@ -80,6 +87,21 @@ export function AiVisibilitySourcesTable({
       id: "links",
       size: layout.links.size,
     },
+    ...(group === "pages"
+      ? (["clicks", "impressions"] as const).map(
+          (metric) =>
+            ({
+              cell: ({ row }) => {
+                const value = row.original.gscAi?.[metric];
+                return value == null ? t("searchConsole.unavailable") : format.number(value);
+              },
+              header: t(`searchConsole.sourceColumns.${metric}`),
+              id: `gscAi-${metric}`,
+              meta: { align: "end" as const },
+              size: layout[metric].size,
+            }) satisfies DataTableColumn<AiSourceRow>,
+        )
+      : []),
     {
       cell: ({ row }) => (
         <AiVisibilitySourceActions
@@ -93,22 +115,41 @@ export function AiVisibilitySourcesTable({
         />
       ),
       header: "",
-      id: "action",
+      id: "actions",
       meta: { lockResize: layout.action.lockResize },
       minSize: layout.action.minSize,
       size: layout.action.size,
     },
   ];
   return (
-    <DataTable
-      ariaLabel={t("sources.tableLabel")}
-      columns={columns}
-      density="compact"
-      emptyState={<p className="m-0 text-ui-body text-fg-muted">{t("sources.tableEmpty")}</p>}
-      id="ai-visibility-sources"
-      rows={[...rows]}
-      sorting={null}
-      onSortingChange={() => undefined}
-    />
+    <div className="min-w-0 space-y-2">
+      {group === "pages" ? (
+        <p className="m-0 text-ui-caption text-fg-muted">
+          {t(searchConsoleConnected ? "searchConsole.sourcesCaption" : "searchConsole.connectHint")}
+        </p>
+      ) : null}
+      <DataTable
+        ariaLabel={t("sources.tableLabel")}
+        columns={columns}
+        density="compact"
+        emptyState={<p className="m-0 text-ui-body text-fg-muted">{t("sources.tableEmpty")}</p>}
+        id="ai-visibility-sources"
+        rows={[...rows]}
+        sorting={null}
+        onRowClick={
+          group === "pages" && pageProperty
+            ? ({ url }) => {
+                if (url) openPage({ path: pagePath(url), url });
+              }
+            : undefined
+        }
+        rowClickable={({ origin, url }) =>
+          Boolean(
+            origin === "you" && url && pageProperty && gscPropertyContainsUrl(pageProperty, url),
+          )
+        }
+        onSortingChange={() => undefined}
+      />
+    </div>
   );
 }

@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Vir konverzij"
     },
+    "aiSearch": {
+      "title": "Iskanje Google z UI",
+      "clicks": "AI klikovi",
+      "impressions": "AI prikazi",
+      "ctr": "CTR rezultatov UI",
+      "share": "Delež UI v spletnem iskanju",
+      "points": "{value} pp",
+      "noData": "Ni podatkov",
+      "new": "Novo",
+      "noProperty": "Poveži Google Search Console",
+      "empty": "V tem obdobju ni klikov ali prikazov za AI Search.",
+      "topPages": "Najboljše strani",
+      "previous": "v primerjavi s prejšnjim enako dolgim obdobjem",
+      "topRiser": "Stran z največjo rastjo",
+      "compareTitle": "Spremembe v AI Search",
+      "compareUnavailable": "Podatki AI Search za strani so za ta obdobja nepopolni.",
+      "subset": "AI Search je podmnožica spletnega iskanja. Njegovih podatkov ne prištevajte k skupnim vrednostim spletnega iskanja.",
+      "importing": "Uvoz podatkov AI Search še poteka.",
+      "openReport": "Odprite poročilo"
+    },
     "dashboardLayout": {
       "title": "Prilagodite nadzorno ploščo",
       "presentationOnly": "Samo osebni prikaz. Urniki in plačljiva preverjanja se ne spremenijo.",
@@ -655,6 +675,10 @@
       "widgetError": "Tega razdelka ni bilo mogoče prebrati. Drugi razdelki ostajajo na voljo.",
       "span": "Širina razdelka {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Iskanje z UI (GSC)",
+          "description": "Klikovi, prikazi in CTR iz AI Overviews in AI Mode, kot jih poroča Search Console. Google ne poroča vprašanj ali povprečne pozicije za te rezultate."
+        },
         "organic_kpis": {
           "label": "Organske metrike",
           "description": "Branje shranjenih organskih metrik z njihovo različico, pokritostjo in primerljivim naborom."

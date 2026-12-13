@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konverteringskälla"
     },
+    "aiSearch": {
+      "title": "Google AI-sökning",
+      "clicks": "AI-klick",
+      "impressions": "AI-visningar",
+      "ctr": "AI-CTR",
+      "share": "AI:s andel av webbsökning",
+      "points": "{value} pp",
+      "noData": "Inga data",
+      "new": "Ny",
+      "noProperty": "Anslut Google Search Console",
+      "empty": "Inga AI-klick eller visningar i detta intervall.",
+      "topPages": "Toppsidor",
+      "previous": "jämfört med föregående lika långa period",
+      "topRiser": "Sidan med störst ökning",
+      "compareTitle": "Förändringar i AI Search",
+      "compareUnavailable": "AI Search-siddata är ofullständiga för dessa perioder.",
+      "subset": "AI Search är en delmängd av webbsökning. Lägg aldrig till dess siffror i totalsiffrorna för webbsökning.",
+      "importing": "AI Search-data importeras fortfarande.",
+      "openReport": "Öppna rapport"
+    },
     "dashboardLayout": {
       "title": "Anpassa dashboard",
       "presentationOnly": "Endast personlig visning. Scheman och betalda kontroller ändras inte.",
@@ -655,6 +675,10 @@
       "widgetError": "Den här sektionen kunde inte läsas. Andra sektioner förblir tillgängliga.",
       "span": "Bredd på {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI-sökning (GSC)",
+          "description": "Klick, visningar och CTR från AI Overviews och AI Mode enligt Search Console. Google rapporterar varken sökfrågor eller genomsnittlig position för de här resultaten."
+        },
         "organic_kpis": {
           "label": "Organiska mätvärden",
           "description": "Läs lagrade organiska mätvärden med deras version, täckning och jämförbara kohort."

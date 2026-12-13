@@ -128,6 +128,7 @@ function triggeredAlertRow() {
       locationRef: { displayName: "United States" },
     },
     keywordId: "keyword_1",
+    subjectKind: "keyword",
     payload: null,
     publicId: "al_a00000000000000000000000",
     rule: {
@@ -199,7 +200,13 @@ describe("alert API routes", () => {
 
     expect(response.status).toBe(200);
     expect(mocks.prisma.alertRule.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { projectId: "project_1" } }),
+      expect.objectContaining({
+        where: {
+          projectId: "project_1",
+          conditionType: { not: "ai_search_metric_change" },
+          targetType: { not: "search_property" },
+        },
+      }),
     );
   });
 
@@ -330,6 +337,7 @@ describe("alert API routes", () => {
         where: expect.objectContaining({
           OR: [{ snoozedUntil: null }, { snoozedUntil: { lte: expect.any(Date) } }],
           rule: { projectId: "project_1" },
+          subjectKind: "keyword",
         }),
       }),
     );

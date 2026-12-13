@@ -169,6 +169,12 @@
         "billing": "Kontrollera betalning eller tillgänglig kapacitet för leverantörskontot under Leverantörer.",
         "credentials": "Be en projektägare uppdatera autentiseringsuppgifterna för leverantören under Leverantörer.",
         "restricted": "Kontrollera behörigheterna för leverantörskontot under Leverantörer."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klick minskade} rise {AI Search · Klick ökade} other {Förändring av AI Search-mått}}} impressions {{direction, select, drop {AI Search · Visningar minskade} rise {AI Search · Visningar ökade} other {Förändring av AI Search-mått}}} ctr {{direction, select, drop {AI Search · CTR minskade} rise {AI Search · CTR ökade} other {Förändring av AI Search-mått}}} other {Förändring av AI Search-mått}}",
+        "period": "{previous} jämfört med {current}",
+        "counts": "{metric, select, clicks {Klick: {before} → {after}} impressions {Visningar: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Fler sidor ({count, number})"
       }
     },
     "operations": {

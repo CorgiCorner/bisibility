@@ -9,12 +9,14 @@ import {
   projectAiVisibilitySources,
 } from "@/lib/ai-tracking/sources-model";
 import { prisma } from "@/lib/db/prisma";
+import { reportServerMessage } from "@/lib/observability/server-message";
 import {
   overviewAnswerFromSample,
   overviewAnswerWhere,
   overviewMarketOptions,
   overviewMarketsWithSelection,
 } from "./overview";
+import { readAiVisibilitySearchConsolePages } from "./search-console-context";
 
 const answerSelect = {
   answerText: true,
@@ -99,6 +101,30 @@ export async function loadAiVisibilitySources(input: {
   const kept = truncated ? answers.slice(0, AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT) : answers;
   const markets = overviewMarketOptions(facets.map((row) => row.plan));
   const engines = [...new Set(facets.map((row) => row.engine))].sort();
+  const sources = projectAiVisibilitySources({
+    answers: kept.flatMap((row) => overviewAnswerFromSample(row) ?? []),
+    competitors,
+    overrides,
+    own: {
+      aliases: project.brandAliases ?? [],
+      domain: project.domain,
+      excludedNames: project.brandExcludedNames ?? [],
+      label: project.name,
+    },
+    plan,
+    promptKind: filters.promptKind,
+    truncated,
+  });
+  const searchConsole = await readAiVisibilitySearchConsolePages(
+    { from, now: input.now, projectId: input.projectId },
+    sources.pages.flatMap((page) => (page.origin === "you" && page.url ? [page.url] : [])),
+  ).catch(() => {
+    void reportServerMessage("AI Visibility sources: Search Console metrics unavailable", {
+      level: "warning",
+      extra: { projectId: input.projectId },
+    });
+    return null;
+  });
   return {
     canWrite: input.canWrite,
     engines:
@@ -108,20 +134,14 @@ export async function loadAiVisibilitySources(input: {
     filters,
     hasAnswers: Boolean(anyAnswer),
     markets: filters.market ? overviewMarketsWithSelection(markets, filters.market) : markets,
-    sources: projectAiVisibilitySources({
-      answers: kept.flatMap((row) => overviewAnswerFromSample(row) ?? []),
-      competitors,
-      overrides,
-      own: {
-        aliases: project.brandAliases ?? [],
-        domain: project.domain,
-        excludedNames: project.brandExcludedNames ?? [],
-        label: project.name,
-      },
-      plan,
-      promptKind: filters.promptKind,
-      truncated,
-    }),
+    searchConsoleConnected: searchConsole?.connected,
+    sources: {
+      ...sources,
+      pages: sources.pages.map((page) => {
+        const metrics = page.origin === "you" && page.url && searchConsole?.byPage.get(page.url);
+        return metrics ? { ...page, gscAi: metrics } : page;
+      }),
+    },
     topics: topics.map((topic) => ({ id: topic.publicId, name: topic.name })),
   };
 }

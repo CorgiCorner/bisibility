@@ -41,6 +41,7 @@ export type SearchInsightsOauthReturnProps = {
   completeAction: CompleteGooglePropertySelectionAction;
   disconnectAction: DisconnectGoogleSearchConsoleAction;
   projectId: string;
+  returnPath?: string;
   setup: GoogleOAuthSetup;
   syncPlan?: SearchSyncPreflightPlan;
 };
@@ -55,6 +56,7 @@ export function SearchInsightsOauthReturn({
   completeAction,
   disconnectAction,
   projectId,
+  returnPath,
   setup,
   syncPlan,
 }: Readonly<SearchInsightsOauthReturnProps>) {
@@ -144,7 +146,7 @@ export function SearchInsightsOauthReturn({
   const switchAccountHref = googleInstallUrl({
     projectId,
     provider: isGa4 ? "ga4" : "gsc",
-    returnPath: searchConsolePath(asProjectRef(projectId)),
+    returnPath: returnPath ?? searchConsolePath(asProjectRef(projectId)),
   });
 
   return (

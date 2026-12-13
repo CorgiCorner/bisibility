@@ -1,3 +1,4 @@
+import { encryptSecret } from "@/lib/providers/crypto";
 import { dateFromFrozenNow } from "@/tests/clock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -8,14 +9,20 @@ import {
 } from "./ctr-drop";
 
 const mocks = vi.hoisted(() => ({
-  prisma: { keywordTrafficSnapshot: { findFirst: vi.fn() } },
+  prisma: {
+    keywordTrafficSnapshot: { findFirst: vi.fn() },
+    providerConnection: { findUnique: vi.fn() },
+  },
 }));
 
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 
 describe("CTR drop evaluation", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    mocks.prisma.keywordTrafficSnapshot.findFirst.mockReset();
+    mocks.prisma.providerConnection.findUnique.mockResolvedValue({
+      credentialsEncrypted: encryptSecret(JSON.stringify({ login: "sc-domain:example.com" })),
+    });
   });
 
   it("matches a threshold drop when average rank remains stable", () => {
@@ -108,6 +115,7 @@ describe("CTR drop evaluation", () => {
       loadGscCtrMetrics({
         checkedAt: new Date("2026-07-16T18:00:00.000Z"),
         keywordId: "keyword_1",
+        projectId: "project_1",
       }),
     ).resolves.toEqual({
       baselineCtr: 0.1,
@@ -162,6 +170,7 @@ describe("CTR drop evaluation", () => {
       loadGscCtrMetrics({
         checkedAt: new Date("2026-07-16T18:00:00.000Z"),
         keywordId: "keyword_1",
+        projectId: "project_1",
       }),
     ).resolves.toEqual({
       baselineCtr: 0.1,
@@ -169,6 +178,30 @@ describe("CTR drop evaluation", () => {
       currentCtr: 0.07,
       currentPosition: 4.8,
     });
+  });
+
+  it("ignores existing website snapshots after switching to a creator property", async () => {
+    mocks.prisma.providerConnection.findUnique.mockResolvedValueOnce({
+      credentialsEncrypted: encryptSecret(
+        JSON.stringify({ login: "sc-creator-profile:example.com/channel/Creator" }),
+      ),
+    });
+    mocks.prisma.keywordTrafficSnapshot.findFirst
+      .mockResolvedValueOnce({ ctr: 0.1, impressions: 100, position: 4 })
+      .mockResolvedValueOnce({ ctr: 0.05, impressions: 100, position: 4 });
+
+    await expect(
+      loadGscCtrMetrics({
+        checkedAt: new Date("2026-07-16T18:00:00.000Z"),
+        keywordId: "keyword_1",
+        projectId: "project_1",
+      }),
+    ).resolves.toBeNull();
+    expect(mocks.prisma.providerConnection.findUnique).toHaveBeenCalledWith({
+      select: { credentialsEncrypted: true },
+      where: { projectId_provider: { projectId: "project_1", provider: "gsc" } },
+    });
+    expect(mocks.prisma.keywordTrafficSnapshot.findFirst).not.toHaveBeenCalled();
   });
 
   it("returns no metrics when seven-day snapshot history is unavailable", async () => {
@@ -185,6 +218,7 @@ describe("CTR drop evaluation", () => {
       loadGscCtrMetrics({
         checkedAt: new Date("2026-07-16T18:00:00.000Z"),
         keywordId: "keyword_1",
+        projectId: "project_1",
       }),
     ).resolves.toBeNull();
   });

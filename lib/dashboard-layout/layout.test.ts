@@ -19,6 +19,7 @@ describe("dashboard layout and projection planning", () => {
       "organic_kpis",
       "position_trend",
       "position_distribution",
+      "ai_search_gsc",
       "recent_targets",
       "data_source",
       "by_market",
@@ -29,6 +30,28 @@ describe("dashboard layout and projection planning", () => {
     ]);
     expect(result.composition.projections.all).not.toContain("local_business_observations");
     expect(result.composition.projections.all).not.toContain("competitor_comparison");
+  });
+
+  it("adds the AI widget to customization without changing a saved version-one layout", () => {
+    const saved = {
+      schemaVersion: 1,
+      preset: "general",
+      widgets: [{ id: "seo_cost", visible: true, span: "wide" }],
+    };
+    const result = resolveDashboardLayout(saved, organicAccess);
+    if (result.status !== "resolved") throw new Error("Expected existing layout to resolve");
+    expect(result.composition.layout.widgets[0]).toEqual(saved.widgets[0]);
+    expect(
+      result.composition.widgets.find(({ selection }) => selection.id === "ai_search_gsc"),
+    ).toMatchObject({
+      definition: { labelKey: "widgets.ai_search_gsc.label", projections: ["ai_search_gsc"] },
+      reason: null,
+      selection: { visible: false },
+    });
+    expect(result.composition.projections.all).not.toContain("ai_search_gsc");
+    expect(
+      composeDashboardLayout(presetDashboardLayout(), organicAccess).projections.all,
+    ).toContain("ai_search_gsc");
   });
 
   it("rejects executable config, duplicate/unknown IDs, arbitrary span, and unsupported schema without a scope fallback", () => {

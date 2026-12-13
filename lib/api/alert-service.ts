@@ -2,18 +2,29 @@ import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import { createRecipientIds, recipientCreates } from "./alert-recipients";
 import "server-only";
 
+import { activeAiSearchAlertProperty } from "@/lib/alerts/ai-search-property";
 import { MAX_ALERT_RULES_PER_PROJECT } from "@/lib/alerts/limits";
-import type { AlertRuleForm, AlertRuleUpdateForm } from "@/lib/alerts/schema";
+import { assertAlertRuleRollout } from "@/lib/alerts/rule-rollout";
+import {
+  AI_SEARCH_METRIC_CHANGE,
+  type AlertRuleForm,
+  type AlertRuleUpdateForm,
+  normalizedAlertConditionFields,
+} from "@/lib/alerts/schema";
 import { type AlertSeverity, defaultAlertSeverity } from "@/lib/alerts/severity";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { isPublicIdOfType, makePublicId } from "@/lib/db/public-id";
-import { type AlertConditionType, Prisma } from "@/lib/generated/prisma/client";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { alertRuleAuditResource } from "./audit-resources";
 import { ApiConflictError } from "./errors";
 import { requireApiPublicId } from "./public-id";
 
-export type AlertMutationContext = { actorId: string | null; projectId: string };
+export type AlertMutationContext = {
+  actorId: string | null;
+  projectId: string;
+  keywordRulesOnly?: boolean;
+};
 
 const ruleInclude = {
   markets: { include: { projectMarket: { select: { publicId: true } } } },
@@ -29,10 +40,6 @@ type MarketCreate = { projectMarketId: string };
 
 function uniqueIds(ids: string[]) {
   return Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)));
-}
-
-function prismaConditionType(conditionType: AlertRuleForm["conditionType"]): AlertConditionType {
-  return conditionType;
 }
 
 async function targetCreates(projectId: string, targetType: string, rawIds: string[]) {
@@ -88,23 +95,38 @@ function ruleData(
   targets: TargetCreate[],
   markets: MarketCreate[],
   severity: AlertSeverity,
+  targetKey: string | null,
+  fields: ReturnType<typeof normalizedAlertConditionFields>,
 ) {
   return {
+    ...fields,
     channels: data.channels,
-    changePct: data.changePct ?? null,
-    competitorDomain: data.competitorDomain ?? null,
-    conditionType: prismaConditionType(data.conditionType),
-    dropPositions: data.dropPositions ?? null,
+    conditionType: data.conditionType,
     enabled: data.enabled,
     markets: markets.length ? { create: markets } : undefined,
     name: data.name,
-    serpFeature: data.serpFeature ?? null,
+    targetKey,
     severity,
     targetType: data.targetType,
     targets: targets.length ? { create: targets } : undefined,
-    thresholdPosition: data.thresholdPosition ?? null,
-    topN: data.topN ?? null,
   };
+}
+
+async function ruleTargetKey(
+  tx: Prisma.TransactionClient,
+  projectId: string,
+  data: AlertRuleUpdateForm,
+) {
+  if (data.conditionType !== AI_SEARCH_METRIC_CHANGE) return null;
+  const targetKey = await activeAiSearchAlertProperty(projectId, data.targetKey ?? "", tx);
+  if (!targetKey) throw new Error("Choose an active website property.");
+  return targetKey;
+}
+
+function requireKeywordRule(context: AlertMutationContext, rule: { conditionType: string }) {
+  if (context.keywordRulesOnly && rule.conditionType === AI_SEARCH_METRIC_CHANGE) {
+    throw new Error("Alert rule not found.");
+  }
 }
 
 export async function requireAlertRule(projectId: string, ruleId: string) {
@@ -114,9 +136,7 @@ export async function requireAlertRule(projectId: string, ruleId: string) {
       ? { projectId, publicId: ruleId }
       : { id: ruleId, projectId },
   });
-  if (!rule) {
-    throw new Error("Alert rule not found.");
-  }
+  if (!rule) throw new Error("Alert rule not found.");
   return rule;
 }
 
@@ -124,6 +144,7 @@ export async function createAlertRuleRecord(
   data: AlertRuleForm & { requestId?: string },
   context: AlertMutationContext,
 ) {
+  assertAlertRuleRollout(data.conditionType, true, data.targetType);
   const existing = async () => {
     if (!data.requestId || !context.actorId) return null;
     return prisma.alertRule.findFirst({
@@ -137,6 +158,7 @@ export async function createAlertRuleRecord(
   };
   const prior = await existing();
   if (prior) return { ...prior, replayed: true as const };
+  const fields = normalizedAlertConditionFields(data);
   const targets = await targetCreates(context.projectId, data.targetType, data.targetIds);
   const markets = await marketCreates(context.projectId, data.marketIds ?? []);
   const requestedRecipients = await createRecipientIds(data, context);
@@ -163,6 +185,8 @@ export async function createAlertRuleRecord(
               targets,
               markets,
               data.severity ?? defaultAlertSeverity(data.conditionType),
+              await ruleTargetKey(tx, context.projectId, data),
+              fields,
             ),
             createdById: context.actorId,
             publicId: data.requestId ?? makePublicId("alr"),
@@ -203,11 +227,17 @@ export async function updateAlertRuleRecord(
   data: AlertRuleUpdateForm,
   context: AlertMutationContext,
 ) {
-  if (!data.ruleId) {
-    throw new Error("Alert rule id is required.");
-  }
+  assertAlertRuleRollout(data.conditionType, data.enabled, data.targetType);
+  if (!data.ruleId) throw new Error("Alert rule id is required.");
 
   const before = await requireAlertRule(context.projectId, data.ruleId);
+  requireKeywordRule(context, before);
+  if (
+    (before.conditionType === AI_SEARCH_METRIC_CHANGE) !==
+    (data.conditionType === AI_SEARCH_METRIC_CHANGE)
+  ) {
+    throw new Error("The subject of an existing alert rule cannot change.");
+  }
   const targets = await targetCreates(context.projectId, data.targetType, data.targetIds);
   const replacesMarkets = data.marketIds !== undefined;
   const markets = replacesMarkets
@@ -225,6 +255,9 @@ export async function updateAlertRuleRecord(
     const current = admission.enabled
       ? await tx.alertRule.findUniqueOrThrow({ where: { id: before.id } })
       : before;
+    requireKeywordRule(context, current);
+    const targetKey = await ruleTargetKey(tx, context.projectId, data);
+    const fields = normalizedAlertConditionFields(data, current);
     const capacity = await prepareResourceCapacity(tx, {
       projectId: context.projectId,
       dimensions: ["alertRulesAndWebhooks"],
@@ -239,7 +272,7 @@ export async function updateAlertRuleRecord(
     }
     const updated = await tx.alertRule.update({
       data: {
-        ...ruleData(data, targets, markets, data.severity ?? before.severity),
+        ...ruleData(data, targets, markets, data.severity ?? before.severity, targetKey, fields),
         recipients: recipients.length ? { create: recipients } : undefined,
       },
       include: ruleInclude,
@@ -267,6 +300,7 @@ export async function deleteAlertRuleRecord(
   context: AlertMutationContext,
 ) {
   const before = await requireAlertRule(context.projectId, ruleId);
+  requireKeywordRule(context, before);
   await prisma.$transaction(async (tx) => {
     await tx.alertRule.delete({ where: { id: before.id } });
     await writeAudit(

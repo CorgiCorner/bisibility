@@ -2,23 +2,19 @@
 
 import { AlertSeveritySelect } from "@/components/alerts/AlertSeveritySelect";
 import { NewRuleDeliveryFields } from "@/components/alerts/NewRuleDeliveryFields";
-import {
-  ConditionFields,
-  conditionOptions,
-  ScopeFields,
-  TemplatePicker,
-} from "@/components/alerts/NewRuleDrawerControls";
+import { TemplatePicker } from "@/components/alerts/NewRuleDrawerControls";
 import { NewRuleDrawerFooter } from "@/components/alerts/NewRuleDrawerFooter";
-import {
-  CurrentRulePreview,
-  NewRuleMarketFields,
-  RuleSaveStatus,
-} from "@/components/alerts/NewRuleMarketFields";
+import { CurrentRulePreview, RuleSaveStatus } from "@/components/alerts/NewRuleMarketFields";
 import { localizedNewRuleFormDefaults } from "@/components/alerts/new-rule-form-defaults";
 import { readRuleSaveOutcome } from "@/components/alerts/new-rule-save-outcome";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
-import { MenuSelect } from "@/components/ui/MenuSelect";
 import { Sheet } from "@/components/ui/Sheet";
+import {
+  AI_SEARCH_METRIC_CHANGE,
+  AI_SEARCH_RULE_DEFAULTS,
+  type AiSearchDirection,
+  type AiSearchMetric,
+} from "@/lib/alerts/ai-search-rule-params";
 import type {
   AlertActionHandlers,
   AlertRuleView,
@@ -33,10 +29,15 @@ import {
 import { makePublicId } from "@/lib/db/public-id";
 import { useZodForm } from "@/lib/forms/use-zod-form";
 import { actionErrorMessage } from "@/lib/ui/action-error";
-import { ClockCountdownIcon as ClockCountdown } from "@phosphor-icons/react/dist/csr/ClockCountdown";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
+import { NewRuleSubjectFields } from "./NewRuleSubjectFields";
+import {
+  changeNewRuleCondition,
+  clearAiSearchFields,
+  newRuleValidationMessage,
+} from "./new-rule-condition-fields";
 import { RuleDrawerCloseConfirm } from "./RuleDrawerCloseConfirm";
 import { RuleNameField } from "./RuleNameField";
 
@@ -58,7 +59,6 @@ type NewRuleDrawerProps = {
   projectId: string;
   targets: AlertTargetOptions;
 };
-const selectTriggerClass = "mb-3 normal-case tracking-normal";
 export function NewRuleDrawer({
   actions,
   canManageEndpoints,
@@ -71,6 +71,7 @@ export function NewRuleDrawer({
   targets,
 }: Readonly<NewRuleDrawerProps>) {
   const t = useTranslations("projectAlerts.drawer");
+  const aiSearchCopy = useTranslations("projectAlerts.feed.aiSearch");
   const router = useRouter();
   const [confirmClose, setConfirmClose] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -97,10 +98,23 @@ export function NewRuleDrawer({
   const templates = ruleTemplatesForDomain(projectDomain);
   const selectedId = watch("template");
   const selectedSeverity = watch("severity");
+  const conditionType = watch("conditionType");
+  const isAiSearch = conditionType === AI_SEARCH_METRIC_CHANGE;
+  const properties = targets.aiSearchProperties ?? [];
   const isEdit = Boolean(initialRule || watch("ruleId"));
   const { readOnly } = useProjectWriteMode();
   const formRef = useRef<HTMLFormElement>(null);
   const requestId = useRef<string | null>(null);
+  const nameEdited = useRef(Boolean(initialRule));
+
+  function changeAiSearchChoices(metric: AiSearchMetric, direction: AiSearchDirection) {
+    const validate = { shouldDirty: true, shouldValidate: true };
+    setValue("metric", metric, validate);
+    setValue("direction", direction, validate);
+    if (!nameEdited.current)
+      setValue("name", aiSearchCopy("title", { metric, direction }), validate);
+    void form.trigger("changePct");
+  }
 
   function handleClose() {
     setConfirmClose(false);
@@ -108,6 +122,7 @@ export function NewRuleDrawer({
     setActionWarning(null);
     setPersistedRule(null);
     requestId.current = null;
+    nameEdited.current = Boolean(initialRule);
     reset(
       localizedNewRuleFormDefaults(
         projectId,
@@ -125,6 +140,8 @@ export function NewRuleDrawer({
     if (next.disabled) {
       return;
     }
+    if (isAiSearch) clearAiSearchFields(setValue);
+    nameEdited.current = false;
     setValue("template", templateId, { shouldDirty: true });
     setValue("name", t("templateName", { template: templateId }), {
       shouldDirty: true,
@@ -136,12 +153,23 @@ export function NewRuleDrawer({
     }
   }
 
+  function changeCondition(value: NewRuleForm["conditionType"]) {
+    changeNewRuleCondition(setValue, value, isAiSearch, properties, () =>
+      changeAiSearchChoices(AI_SEARCH_RULE_DEFAULTS.metric, AI_SEARCH_RULE_DEFAULTS.direction),
+    );
+  }
+
   async function save(values: NewRuleForm) {
-    if (readOnly) {
-      return;
-    }
+    if (readOnly) return;
     setActionError(null);
     setActionWarning(null);
+    if (
+      values.conditionType === AI_SEARCH_METRIC_CHANGE &&
+      (!values.targetKey || !properties.includes(values.targetKey))
+    ) {
+      form.setError("targetKey", { type: "validate" });
+      return;
+    }
     try {
       if (!values.ruleId && !requestId.current) requestId.current = makePublicId("alr");
       const result = await (values.ruleId
@@ -152,7 +180,11 @@ export function NewRuleDrawer({
           }));
       const outcome = readRuleSaveOutcome(result, projectId, t("alreadyCreated"));
       if (outcome.kind === "error") {
-        setActionError(outcome.message);
+        setActionError(
+          outcome.message === "Choose an active website property."
+            ? t("aiSearch.activePropertyRequired")
+            : outcome.message,
+        );
         return;
       }
       if (outcome.kind === "stay") {
@@ -180,6 +212,7 @@ export function NewRuleDrawer({
     <Sheet
       footer={
         <NewRuleDrawerFooter
+          inputSized={isAiSearch}
           isEdit={isEdit}
           isSubmitting={isSubmitting}
           onSubmitWithEnabled={submitWithEnabled}
@@ -194,18 +227,19 @@ export function NewRuleDrawer({
       title={
         <span className="block">
           {isEdit ? t("editTitle") : t("newTitle")}
-          <span className="mt-[3px] block text-[13px] font-normal tracking-normal text-fg-muted">
-            {t("intro")}
-          </span>
+          {isAiSearch ? null : (
+            <span className="mt-[3px] block text-[13px] font-normal tracking-normal text-fg-muted">
+              {t("intro")}
+            </span>
+          )}
         </span>
       }
     >
       <form
-        className="flex flex-col gap-5.5"
+        className="flex flex-col gap-4"
+        noValidate={isAiSearch}
         onSubmit={handleSubmit(save, (invalid) =>
-          setActionError(
-            Object.values(invalid).find((issue) => issue?.message)?.message ?? t("reviewFields"),
-          ),
+          setActionError(newRuleValidationMessage(invalid, isAiSearch, t)),
         )}
         ref={formRef}
       >
@@ -213,55 +247,29 @@ export function NewRuleDrawer({
         <input type="hidden" {...register("ruleId")} />
         <input type="hidden" {...register("severity")} />
         <input type="hidden" {...register("template")} />
-        <TemplatePicker onSelect={selectTemplate} selectedId={selectedId} />
-        <RuleNameField error={errors.name} register={register} />
+        {!(isEdit && isAiSearch) ? (
+          <TemplatePicker onSelect={selectTemplate} selectedId={selectedId} />
+        ) : null}
+        <RuleNameField
+          error={errors.name}
+          onEdit={() => {
+            nameEdited.current = true;
+          }}
+          register={register}
+        />
         <AlertSeveritySelect
           onChange={(value) =>
             setValue("severity", value, { shouldDirty: true, shouldValidate: true })
           }
           value={selectedSeverity}
         />
-        <ScopeFields
-          errors={errors}
-          register={register}
-          setValue={setValue}
-          targetId={watch("targetIds")?.[0] ?? ""}
+        <NewRuleSubjectFields
+          form={form}
+          isEdit={isEdit}
+          onConditionChange={changeCondition}
+          onChoiceChange={changeAiSearchChoices}
           targets={targets}
-          targetType={watch("targetType")}
         />
-        <NewRuleMarketFields
-          marketIds={watch("marketIds")}
-          markets={targets.markets}
-          setValue={setValue}
-        />
-        <section>
-          <div className="mb-2 font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
-            {t("condition")}
-          </div>
-          <input type="hidden" {...register("conditionType")} />
-          <MenuSelect
-            size="input"
-            ariaLabel={t("conditionAria")}
-            onChange={(value) =>
-              setValue("conditionType", value as NewRuleForm["conditionType"], {
-                shouldDirty: true,
-                shouldValidate: true,
-              })
-            }
-            options={conditionOptions(t)}
-            triggerClassName={selectTriggerClass}
-            value={watch("conditionType")}
-          />
-          <ConditionFields
-            conditionType={watch("conditionType")}
-            errors={errors}
-            register={register}
-          />
-          <div className="mt-[9px] flex items-center gap-[7px] font-sans tabular-nums text-[11.5px] text-fg-muted">
-            <ClockCountdown weight="regular" aria-hidden size={13} />
-            {t("evaluation", { mode: t("templateEvaluation", { template: selectedId }) })}
-          </div>
-        </section>
         <NewRuleDeliveryFields
           deleteWebhookEndpointAction={
             canManageEndpoints ? actions.deleteWebhookEndpointAction : undefined
@@ -285,7 +293,9 @@ export function NewRuleDrawer({
           savedHeading={t("savedRule")}
           targets={targets}
         />
-        <CurrentRulePreview projectDomain={projectDomain} targets={targets} values={watch()} />
+        {isAiSearch ? null : (
+          <CurrentRulePreview projectDomain={projectDomain} targets={targets} values={watch()} />
+        )}
       </form>
       <RuleDrawerCloseConfirm
         open={confirmClose}

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Googles forespørselsgrense er nådd. Prøv igjen senere.",
       "googlePropertyTemporary": "Google er midlertidig utilgjengelig. Prøv igjen.",
       "googlePropertyUnknown": "Kunne ikke laste inn områder. Prøv igjen.",
-      "googlePropertyScope": "Koble til Google-kontoen din på nytt, og godkjenn de forespurte tillatelsene for denne appen."
+      "googlePropertyScope": "Koble til Google-kontoen din på nytt, og godkjenn de forespurte tillatelsene for denne appen.",
+      "platformProperty": "Plattformområde"
     },
     "provider": {
       "logo": "{provider}-logo",

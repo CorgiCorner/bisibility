@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "แหล่งที่มาของคอนเวอร์ชัน"
     },
+    "aiSearch": {
+      "title": "การค้นหาด้วย AI ของ Google",
+      "clicks": "คลิกจาก AI",
+      "impressions": "การแสดงผลจาก AI",
+      "ctr": "CTR จาก AI",
+      "share": "สัดส่วนของ AI ในการค้นหาเว็บ",
+      "points": "{value} จุด",
+      "noData": "ไม่มีข้อมูล",
+      "new": "ใหม่",
+      "noProperty": "เชื่อมต่อกับ Google Search Console",
+      "empty": "ไม่มีคลิกหรือการแสดงผลจาก AI Overviews ในช่วงเวลานี้",
+      "topPages": "หน้ายอดนิยม",
+      "previous": "เทียบกับช่วงก่อนหน้าที่มีระยะเวลาเท่ากัน",
+      "topRiser": "หน้าที่เติบโตสูงสุด",
+      "compareTitle": "การเปลี่ยนแปลงใน AI Search",
+      "compareUnavailable": "ข้อมูลหน้าจาก AI Search สำหรับช่วงเวลาเหล่านี้ยังไม่ครบ",
+      "subset": "AI Search เป็นส่วนหนึ่งของการค้นเว็บ อย่านำตัวเลขนี้ไปบวกกับยอดรวมของการค้นเว็บ",
+      "importing": "กำลังนำเข้าข้อมูล AI Search",
+      "openReport": "เปิดรายงาน"
+    },
     "dashboardLayout": {
       "title": "ปรับแต่งแดชบอร์ด",
       "presentationOnly": "เป็นการแสดงผลส่วนตัวเท่านั้น กำหนดเวลาและการตรวจสอบที่มีค่าใช้จ่ายไม่เปลี่ยนแปลง",
@@ -655,6 +675,10 @@
       "widgetError": "อ่านส่วนนี้ไม่ได้ ส่วนอื่นยังใช้งานได้",
       "span": "ความกว้างของ {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "การค้นหาด้วย AI (GSC)",
+          "description": "จำนวนคลิก จำนวนการแสดงผล และ CTR จาก AI Overviews และ AI Mode ตามที่ Search Console รายงาน Google ไม่รายงานคำค้นหาหรือตำแหน่งเฉลี่ยสำหรับผลลัพธ์เหล่านี้"
+        },
         "organic_kpis": {
           "label": "เมตริกออร์แกนิก",
           "description": "แสดงเมตริกออร์แกนิกที่จัดเก็บไว้พร้อมเวอร์ชัน ความครอบคลุม และกลุ่มที่เปรียบเทียบได้"

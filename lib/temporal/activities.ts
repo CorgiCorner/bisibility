@@ -116,6 +116,16 @@ export {
   runSearchInsightsIncrementalActivity,
   runSearchInsightsIncrementalForAllActivity,
 } from "./search-insights-activities";
+export type {
+  SearchInsightsAiSyncActivityInput,
+  SearchInsightsAiSyncActivityResult,
+} from "./search-insights-ai-activities";
+export {
+  listSearchInsightsAiProjectIdsActivity,
+  runSearchInsightsAiProjectActivity,
+  runSearchInsightsAiSyncActivity,
+  verifySearchInsightsAiScopeActivity,
+} from "./search-insights-ai-activities";
 export type { SearchInsightsQueueReconciliationActivityResult } from "./search-insights-reconciliation-activity";
 export { reconcileQueuedSearchInsightsImportsActivity } from "./search-insights-reconciliation-activity";
 export { resolveSerpUrlsActivity } from "./serp-url-repair-activity";

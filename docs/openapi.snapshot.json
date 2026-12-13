@@ -123,6 +123,152 @@
         "required": ["type", "title", "status", "detail", "instance", "docs_url", "code"],
         "type": "object"
       },
+      "AiSearchCoverage": {
+        "properties": {
+          "data_through": {
+            "description": "Newest finalized partition for a stored dimension, or the end of the successful finalized live request. Null when no partition is stored for the dimension.",
+            "format": "date",
+            "type": ["string", "null"]
+          },
+          "fully_covered": {
+            "description": "Every requested day is covered by finalized data for both the breakdown and the aggregate totals. This describes calendar coverage, independent of source row limits.",
+            "type": "boolean"
+          },
+          "history_floor": {
+            "description": "Earliest possible AI Search date.",
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": ["data_through", "history_floor", "fully_covered"],
+        "type": "object"
+      },
+      "AiSearchMetrics": {
+        "properties": {
+          "clicks": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ctr": {
+            "description": "Clicks divided by impressions. Null when there are no impressions.",
+            "minimum": 0,
+            "type": ["number", "null"]
+          },
+          "impressions": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": ["clicks", "impressions", "ctr"],
+        "type": "object"
+      },
+      "AiSearchPagination": {
+        "properties": {
+          "next_offset": {
+            "description": "Offset for the next available page within the supported range, or null.",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": ["integer", "null"]
+          },
+          "row_cap": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "rows_returned": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": ["next_offset", "row_cap", "rows_returned"],
+        "type": "object"
+      },
+      "AiSearchPerformanceResponse": {
+        "description": "For Web Search, finalized AI Search numbers are a subset of Web Search totals and must not be added to them. The same rule applies within other search surfaces. Query and position are unsupported.",
+        "properties": {
+          "coverage": {
+            "$ref": "#/components/schemas/AiSearchCoverage"
+          },
+          "dimension": {
+            "enum": ["date", "page", "country", "device"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "AiSearchDimension"
+          },
+          "end_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AiSearchPagination"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/AiSearchRow"
+            },
+            "type": "array"
+          },
+          "search_type": {
+            "enum": ["web", "webMultimodal", "discover"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "AiSearchType"
+          },
+          "source": {
+            "enum": ["stored", "live"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "AiSearchSource"
+          },
+          "start_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/AiSearchMetrics",
+            "description": "Stored site-wide date aggregates for the window, independent of the breakdown and page. With incomplete aggregate coverage, totals include only available data."
+          }
+        },
+        "required": [
+          "property",
+          "search_type",
+          "dimension",
+          "start_date",
+          "end_date",
+          "source",
+          "rows",
+          "totals",
+          "coverage",
+          "result"
+        ],
+        "type": "object"
+      },
+      "AiSearchRow": {
+        "properties": {
+          "clicks": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ctr": {
+            "description": "Clicks divided by impressions. Null when there are no impressions.",
+            "minimum": 0,
+            "type": ["number", "null"]
+          },
+          "impressions": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "key": {
+            "description": "The date, page URL, country code or device value.",
+            "type": "string"
+          }
+        },
+        "required": ["key", "clicks", "impressions", "ctr"],
+        "type": "object"
+      },
       "AlertRule": {
         "anyOf": [
           {
@@ -44593,7 +44739,7 @@
                   "type": "string"
                 },
                 "reason": {
-                  "enum": ["no_capability", "rate_limited"],
+                  "enum": ["no_capability", "platform_property", "rate_limited"],
                   "type": "string",
                   "x-bisibility-enum": "open",
                   "x-bisibility-name": "TrafficSyncSkipReason"
@@ -53707,6 +53853,268 @@
             "ts": ["createAlertRule"]
           },
           "method": "create"
+        }
+      }
+    },
+    "/projects/{project_id}/analytics/ai-search": {
+      "get": {
+        "operationId": "getAiSearchPerformance",
+        "parameters": [
+          {
+            "description": "API contract version requested by the client. Omit this header to use the current backward-compatible behavior.",
+            "in": "header",
+            "name": "Bisibility-API-Version",
+            "required": false,
+            "schema": {
+              "enum": ["v1"],
+              "type": "string",
+              "x-bisibility-enum": "open",
+              "x-bisibility-name": "ApiVersion"
+            }
+          },
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "description": "Public project ID; membership and token scope are enforced.",
+              "example": "prj_a00000000000000000000000",
+              "pattern": "^prj_[a-z][a-z0-9]{23}$",
+              "type": "string",
+              "x-bisibility-public-id": "prj"
+            }
+          },
+          {
+            "description": "Search Console property. Defaults to the project's current property. An archived property supports stored dimensions only.",
+            "in": "query",
+            "name": "property",
+            "schema": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Search surface.",
+            "in": "query",
+            "name": "search_type",
+            "schema": {
+              "default": "web",
+              "enum": ["web", "webMultimodal", "discover"],
+              "type": "string",
+              "x-bisibility-enum": "closed",
+              "x-bisibility-name": "AiSearchTypeInput"
+            }
+          },
+          {
+            "description": "Group by date, page, country or device. Date and page use stored data. Country and device make a quota-accounted, cached live read.",
+            "in": "query",
+            "name": "dimension",
+            "schema": {
+              "default": "date",
+              "enum": ["date", "page", "country", "device"],
+              "type": "string",
+              "x-bisibility-enum": "closed",
+              "x-bisibility-name": "AiSearchDimensionInput"
+            }
+          },
+          {
+            "description": "Trailing days ending on the latest finalized AI Search day and clipped to the history floor. Defaults to 28 when no dates are supplied.",
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "enum": ["7", "28", "90"],
+              "type": "string",
+              "x-bisibility-enum": "closed",
+              "x-bisibility-name": "AiSearchPeriodInput"
+            }
+          },
+          {
+            "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. A window contains at most 366 days and ends on or before the latest finalized AI Search day.",
+            "in": "query",
+            "name": "start_date",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. A window contains at most 366 days and ends on or before the latest finalized AI Search day.",
+            "in": "query",
+            "name": "end_date",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of rows to return.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of rows to skip. Use result.next_offset to continue.",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/SourceHeader"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiSearchPerformanceResponse"
+                }
+              }
+            },
+            "description": "JSON response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ActivationRequiredProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "ActivationForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["activationRequired", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
+                }
+              }
+            },
+            "description": "Forbidden, or activation_required: activate a paid plan"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "No eligible property, finalized data, or live source for this dimension."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported API version"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Provider authorization must be renewed."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited or weekly_request_cap_reached. Weekly capacity resets at details.resetsAt.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until retry is allowed.",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "504": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The Search Console read deadline was reached."
+          }
+        },
+        "security": [
+          {
+            "ProjectApiKey": []
+          },
+          {
+            "PersonalAccessToken": []
+          },
+          {
+            "AppOAuth": ["api:read"]
+          }
+        ],
+        "summary": "Get AI Search performance",
+        "tags": ["analytics"],
+        "x-bisibility-cost": {
+          "kind": "free"
+        },
+        "x-bisibility-idempotency": "none",
+        "x-bisibility-pagination": {
+          "style": "none"
+        },
+        "x-bisibility-sdk": {
+          "group": "analytics.aiSearch",
+          "legacy": {
+            "go": [],
+            "python": [],
+            "ts": []
+          },
+          "method": "get"
         }
       }
     },
@@ -87328,7 +87736,7 @@
                 }
               }
             },
-            "description": "URL must belong to the connected property or request validation failed."
+            "description": "Invalid request or URL outside the connected property. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -87506,7 +87914,7 @@
                 }
               }
             },
-            "description": "Invalid Page indexing filters or settings."
+            "description": "Invalid Page indexing filters or settings. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -87664,7 +88072,7 @@
                 }
               }
             },
-            "description": "Invalid Page indexing filters or settings."
+            "description": "Invalid Page indexing filters or settings. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -87833,7 +88241,7 @@
                 }
               }
             },
-            "description": "Invalid Page indexing filters or settings."
+            "description": "Invalid Page indexing filters or settings. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -87991,7 +88399,7 @@
                 }
               }
             },
-            "description": "URL must belong to the connected property or request validation failed."
+            "description": "Invalid request or URL outside the connected property. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -88182,7 +88590,7 @@
                 }
               }
             },
-            "description": "URL must belong to the connected property or request validation failed."
+            "description": "Invalid request or URL outside the connected property. A platform property returns code platform_property."
           },
           "401": {
             "content": {
@@ -88459,7 +88867,7 @@
                 }
               }
             },
-            "description": "Invalid Page indexing filters or settings."
+            "description": "Invalid Page indexing filters or settings. A platform property returns code platform_property."
           },
           "401": {
             "content": {

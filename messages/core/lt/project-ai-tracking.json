@@ -547,6 +547,24 @@
       "tooMany": "Galite pridėti iki 50 pavadinimų.",
       "couldNotSave": "Nepavyko įrašyti šių pavadinimų.",
       "couldNotPreview": "Nepavyko peržiūrėti šių pavadinimų."
+    },
+    "searchConsole": {
+      "title": "Google DI paieška (Search Console)",
+      "clicks": "AI spustelėjimai",
+      "impressions": "AI rodymai",
+      "share": "DI dalis žiniatinklio paieškoje",
+      "shareDescription": "DI paspaudimų dalis tarp visų žiniatinklio paieškos paspaudimų tomis dienomis, kurių abu rodikliai išsaugoti.",
+      "connect": "Prisijungti prie Google Search Console",
+      "connectHint": "AI Search naudoja Search Console nuosavybę, prijungtą Našumui.",
+      "open": "Atverti DI paiešką",
+      "waiting": "Šio laikotarpio DI paieškos duomenų dar nėra.",
+      "unavailable": "-",
+      "overviewCaption": "Google pateikia srautą iš AI Overviews ir AI Mode. Modelio ir užklausos filtrai taikomi tik sintetinių užklausų stebėjimui.",
+      "sourcesCaption": "Search Console rodikliai apima jūsų URL pasirinktu laikotarpiu. Modelio ir užklausos filtrai veikia tik citatas.",
+      "sourceColumns": {
+        "clicks": "GSC AI spustelėjimai",
+        "impressions": "GSC AI rodymai"
+      }
     }
   }
 }

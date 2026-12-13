@@ -1,12 +1,10 @@
 "use client";
 
+import { FormField } from "@/components/ui/FieldLabel";
 import { Input } from "@/components/ui/Input";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
 import { useTranslations } from "next-intl";
 import type { FieldErrors, UseFormRegister, UseFormRegisterReturn } from "react-hook-form";
-
-const labelClass =
-  "flex flex-col gap-[7px] font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted";
 
 export function ConditionFields(
   props: Readonly<{
@@ -16,7 +14,7 @@ export function ConditionFields(
   }>,
 ) {
   return (
-    <div className="h-[100px] min-w-0" data-alert-condition-slot="">
+    <div className="min-w-0" data-alert-condition-slot="">
       <ConditionalField {...props} />
     </div>
   );
@@ -100,8 +98,7 @@ function NumberField({
   step?: number;
 }>) {
   return (
-    <label className={labelClass} htmlFor={`alert-${register.name}`}>
-      {label}
+    <FormField htmlFor={`alert-${register.name}`} label={label}>
       <Input
         id={`alert-${register.name}`}
         max={max}
@@ -110,8 +107,8 @@ function NumberField({
         type="number"
         {...register}
       />
-      {error ? <span className="text-red-text">{error}</span> : null}
-    </label>
+      {error ? <span className="text-ui-caption text-red-text">{error}</span> : null}
+    </FormField>
   );
 }
 
@@ -125,10 +122,9 @@ function TextField({
   register: UseFormRegisterReturn;
 }>) {
   return (
-    <label className={labelClass} htmlFor={`alert-${register.name}`}>
-      {label}
+    <FormField htmlFor={`alert-${register.name}`} label={label}>
       <Input id={`alert-${register.name}`} {...register} />
-      {error ? <span className="text-red-text">{error}</span> : null}
-    </label>
+      {error ? <span className="text-ui-caption text-red-text">{error}</span> : null}
+    </FormField>
   );
 }

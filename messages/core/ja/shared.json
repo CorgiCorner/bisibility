@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "コンバージョンのソース"
     },
+    "aiSearch": {
+      "title": "Google の AI 検索",
+      "clicks": "AI クリック数",
+      "impressions": "AI 表示回数",
+      "ctr": "AI 検索の CTR",
+      "share": "ウェブ検索に占める AI の割合",
+      "points": "{value} ポイント",
+      "noData": "データなし",
+      "new": "新規",
+      "noProperty": "Google Search Console を接続",
+      "empty": "この期間中に AI クリックまたは表示回数はありません。",
+      "topPages": "上位ページ",
+      "previous": "直前の同じ長さの期間との比較",
+      "topRiser": "最も伸びたページ",
+      "compareTitle": "AI Search の増減",
+      "compareUnavailable": "これらの期間では、AI Search のページデータが揃っていません。",
+      "subset": "AI Search はウェブ検索に含まれます。ウェブ検索の合計値に AI Search の数値を加算しないでください。",
+      "importing": "AI Search のデータをインポート中です。",
+      "openReport": "レポートを開く"
+    },
     "dashboardLayout": {
       "title": "ダッシュボードをカスタマイズ",
       "presentationOnly": "個人の表示設定のみです。スケジュールや有料チェックは変わりません。",
@@ -655,6 +675,10 @@
       "widgetError": "このセクションを読み込めませんでした。他のセクションは引き続き利用できます。",
       "span": "{title}の幅",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI 検索 (GSC)",
+          "description": "AI Overviews および AI Mode からのクリック数、表示回数、CTR は Search Console で報告されています。Google はこれらの結果のクエリや平均順位を報告しません。"
+        },
         "organic_kpis": {
           "label": "オーガニック指標",
           "description": "保存済みのオーガニック指標を、定義バージョン、カバレッジ、比較対象コホートと合わせて確認します。"

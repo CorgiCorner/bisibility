@@ -547,6 +547,24 @@
       "tooMany": "Du kan legge til opptil 50 navn.",
       "couldNotSave": "Kunne ikke lagre disse navnene.",
       "couldNotPreview": "Kunne ikke forhåndsvise disse navnene."
+    },
+    "searchConsole": {
+      "title": "Google KI-søk (Search Console)",
+      "clicks": "AI-klikk",
+      "impressions": "AI-eksponeringer",
+      "share": "KI-andel av nettsøk",
+      "shareDescription": "KI-klikk som andel av alle nettsøkklikk på dager der begge tallene er lagret.",
+      "connect": "Koble til Google Search Console",
+      "connectHint": "AI Search bruker Search Console-området koblet til i Ytelse.",
+      "open": "Åpne KI-søk",
+      "waiting": "Det finnes ennå ingen KI-søkedata for denne perioden.",
+      "unavailable": "-",
+      "overviewCaption": "Google rapporterer trafikk fra AI Overviews og AI Mode. Filtre for motorer og ledetekster gjelder bare syntetisk ledetekstsporing.",
+      "sourcesCaption": "Search Console-tallene gjelder egne nettadresser i perioden. Filtre for motorer og ledetekster påvirker bare sitatene.",
+      "sourceColumns": {
+        "clicks": "GSC AI-klikk",
+        "impressions": "GSC AI-eksponeringer"
+      }
     }
   }
 }

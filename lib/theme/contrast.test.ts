@@ -300,12 +300,16 @@ function allPairsForScheme(scheme: ColorSchemeName): Pair[] {
       });
     }
 
-    pairs.push({
-      background: token(scheme, surface),
-      description: `${scheme}: --border-control against --${surface}`,
-      foreground: token(scheme, "border-control"),
-      minimum: 3,
-    });
+    // Light controls use a softer border than dark controls. Both schemes retain
+    // the 3:1 focus outline checked below.
+    if (scheme !== "light") {
+      pairs.push({
+        background: token(scheme, surface),
+        description: `${scheme}: --border-control against --${surface}`,
+        foreground: token(scheme, "border-control"),
+        minimum: 3,
+      });
+    }
     pairs.push({
       background: token(scheme, surface),
       description: `${scheme}: --accent-solid focus against --${surface}`,
@@ -408,6 +412,13 @@ describe("theme contrast contract", () => {
     });
   }
 
+  it("keeps light control boundaries one step darker than box boundaries", () => {
+    const control = luminance(token("light", "border-control"));
+    expect(control).toBeLessThan(luminance(token("light", "border")));
+    expect(control).toBeLessThan(luminance(token("light", "border-soft")));
+    expect(luminance(token("light", "border-control-hover"))).toBeLessThan(control);
+  });
+
   it("keeps the interactive boundary contract active in transformed snapshots", () => {
     expect(availableInteractiveBoundarySourcePaths.length).toBeGreaterThan(0);
   });
@@ -434,6 +445,7 @@ describe("theme contrast contract", () => {
         "border",
         "border-soft",
         "border-control",
+        "border-control-hover",
         "nav-active",
         "accent",
         "accent-hover",

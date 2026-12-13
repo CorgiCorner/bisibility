@@ -8,6 +8,7 @@ vi.mock("@/components/dashboard-competitors/DashboardComparisonSurface", () => (
 }));
 const mocks = vi.hoisted(() => ({
   access: vi.fn(),
+  aiSearch: vi.fn(),
   personal: vi.fn(),
   overview: vi.fn(),
   health: vi.fn(),
@@ -30,7 +31,10 @@ vi.mock("@/lib/queries/dashboard-personal-context", () => ({
 }));
 vi.mock("@/lib/queries/overview", () => ({
   getOverview: mocks.overview,
-  parseOverviewFilters: () => ({}),
+  parseOverviewFilters: () => ({ range: "7d" }),
+}));
+vi.mock("@/lib/search-insights/queries/ai-search-summary", () => ({
+  readProjectAiSearchSummary: mocks.aiSearch,
 }));
 vi.mock("@/lib/queries/check-health", () => ({ getCheckHealth: mocks.health }));
 vi.mock("@/lib/queries/overview-competitors", () => ({
@@ -100,6 +104,21 @@ describe("dashboard optional read isolation", () => {
       expect(result.props.canRunChecks).toBe(false);
     },
   );
+  it("only loads AI Search for the planned widget and keeps its failure isolated", async () => {
+    await readData();
+    expect(mocks.aiSearch).not.toHaveBeenCalled();
+    const context = personal();
+    context.composition.projections.all.push("ai_search_gsc");
+    mocks.personal.mockResolvedValue(context);
+    mocks.aiSearch.mockResolvedValueOnce({ status: "importing" });
+    expect((await readData()).props.aiSearch).toEqual({ status: "importing" });
+    expect(mocks.aiSearch).toHaveBeenCalledWith("p", 7);
+    mocks.aiSearch.mockRejectedValueOnce(new Error("storage unavailable"));
+    const failed = await readData();
+    expect(failed.props.failedProjections).toContain("ai_search_gsc");
+    expect(failed.props.overview.retained).toBe("organic-data");
+  });
+
   it("keeps organic data and exposes an error for a failed optional competitor read", async () => {
     mocks.competitors.mockRejectedValue(new Error("private DB detail"));
     const result = await readData();

@@ -192,6 +192,39 @@
       "lagP50": "Gecikme p50",
       "lagP95": "Gecikme p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Tetiklendi",
+        "no_match": "Eşleşme yok",
+        "skipped_invalid_params": "Geçersiz parametreler",
+        "skipped_incomplete_data": "Eksik veri",
+        "skipped_cooldown_only": "Tüm eşleşmeler beklemede",
+        "duplicate_prevented": "Yineleme önlendi",
+        "failed": "Başarısız"
+      },
+      "title": "Uyarı değerlendirmeleri",
+      "description": "AI Search sonuçlarını, mülklerin güncelliğini ve saklanan uyarı verilerinin boyutunu inceleyin.",
+      "unavailable": "Uyarı değerlendirme tanı verileri kullanılamıyor.",
+      "capHits": "Öğe sınırına ulaşıldı",
+      "evidence": "Uyarı verisi boyutu (7 gün)",
+      "aiMax": "AI Search azami",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Anahtar kelime azami",
+      "keywordP95": "Anahtar kelime p95",
+      "largest": "En büyük AI Search olayı: {rule} · {size}",
+      "issues": "Son hatalar, geçersiz kurallar ve ulaşılan sınırlar (7 gün)",
+      "noIssues": "Hata, geçersiz kural veya ulaşılan sınır yok.",
+      "rule": "Kural",
+      "result": "Sonuç",
+      "freshness": "Search Console mülklerinin güncelliği",
+      "noProperties": "AI Search kuralları etkin olan aktif mülk yok.",
+      "property": "Mülk",
+      "lastSuccess": "Son başarı",
+      "never": "Henüz başarılı değerlendirme yok",
+      "stale": "3 günden eski",
+      "capDetail": "{matching, number} öğeden {stored, number} tanesi saklandı",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Saatler {timeZone} diliminde",
       "rankChecks": {

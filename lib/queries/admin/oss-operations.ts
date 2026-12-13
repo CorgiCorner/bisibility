@@ -29,5 +29,5 @@ export async function getOssDataSources(now = new Date()) {
 
 export async function getOssNotifications(now = new Date()) {
   if (!(await ossAdminSession())) return null;
-  return { data: await getInstanceAdminOperationalData(now) };
+  return { data: await getInstanceAdminOperationalData(now, undefined, true) };
 }

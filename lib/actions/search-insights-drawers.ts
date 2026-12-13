@@ -4,7 +4,11 @@ import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import { getProjectCostContext } from "@/lib/queries/cost-calculator";
 import { getKeywordDefaultMarket } from "@/lib/queries/keywords";
 import { getProjectMarkets, type ProjectMarketsView } from "@/lib/queries/project-markets";
-import { DRAWER_LIST_CAP } from "@/lib/search-insights/constants";
+import {
+  DRAWER_LIST_CAP,
+  SEARCH_INSIGHTS_AI_SEARCH_TYPES,
+  type SearchInsightsAiSearchType,
+} from "@/lib/search-insights/constants";
 import {
   loadPositionBandQueries,
   type SearchInsightsBandRow,
@@ -106,6 +110,19 @@ export async function loadSearchInsightsPageDetail(
     page: data.page,
     period: data.period,
     property: data.property,
+  });
+}
+
+export async function loadAiSearchPageDetail(
+  searchType: SearchInsightsAiSearchType,
+  input: unknown,
+): Promise<SearchInsightsPageDetail> {
+  const data = parseActionInput(pageDetailSchema, input);
+  return loadPageDetail(data.projectId, {
+    page: data.page,
+    period: data.period,
+    property: data.property,
+    searchType: parseActionInput(z.enum(SEARCH_INSIGHTS_AI_SEARCH_TYPES), searchType),
   });
 }
 

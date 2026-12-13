@@ -358,6 +358,16 @@
       "empty": "Keine passenden Seiten zum Exportieren.",
       "tooLarge": "Diese Ansicht hat zu viele Seiten, mehr als {count, number}. Grenze die Suche oder die Filter ein und exportiere erneut. Es wurde keine Datei heruntergeladen.",
       "failed": "Seiten konnten nicht exportiert werden. Versuche es erneut."
+    },
+    "aiSearch": {
+      "aiClicks": "KI-Klicks",
+      "aiImpressions": "KI-Impressionen",
+      "aiCtr": "KI-CTR",
+      "all": "Alle Seiten",
+      "cited_with_clicks": "In KI zitiert und mit KI-Klicks",
+      "high_impressions_low_ctr": "Viele KI-Impressionen, niedrige CTR",
+      "filtersLabel": "Seiten nach Signal filtern",
+      "source": "Google KI-Suche (Search Console)"
     }
   }
 }

@@ -86,6 +86,27 @@ enum ProviderCredentialSource {
   hosted
 }
 
+enum AlertMetric {
+  clicks
+  impressions
+  ctr
+}
+
+enum AlertDirection {
+  drop
+  rise
+}
+
+enum AlertEvaluationOutcome {
+  fired
+  no_match
+  skipped_invalid_params
+  skipped_incomplete_data
+  skipped_cooldown_only
+  duplicate_prevented
+  failed
+}
+
 enum AlertConditionType {
   threshold
   change_pct
@@ -97,6 +118,7 @@ enum AlertConditionType {
   competitor_overtake
   serp_feature
   url_mismatch
+  ai_search_metric_change
 }
 
 enum AlertSeverity {
@@ -109,6 +131,14 @@ enum AlertTargetType {
   keyword
   tag
   all
+  search_property
+}
+
+/// What a triggered alert is about. Kinds other than keyword are identified by
+/// subjectKey, subjectScope and occurrenceKey.
+enum AlertSubjectKind {
+  keyword
+  search_property
 }
 
 enum AlertChannel {
@@ -748,6 +778,8 @@ model Project {
   searchAnalyticsQueryDaily        SearchAnalyticsQueryDaily[]
   searchAnalyticsPageDaily         SearchAnalyticsPageDaily[]
   searchAnalyticsQueryPageDaily    SearchAnalyticsQueryPageDaily[]
+  searchAnalyticsAiDaily           SearchAnalyticsAiDaily[]
+  searchAnalyticsAiPageDaily       SearchAnalyticsAiPageDaily[]
   searchAnalyticsImports           SearchAnalyticsImport[]
   searchAnalyticsSyncPartitions    SearchAnalyticsSyncPartition[]
   observationRuns                  ObservationRun[]
@@ -1968,6 +2000,12 @@ model AlertRule {
   severity          AlertSeverity
   enabled           Boolean              @default(true)
   targetType        AlertTargetType      @default(all)
+  /// Stored identifier of a non-keyword target, such as a normalized Search Console property.
+  targetKey         String?
+  metric            AlertMetric?
+  direction         AlertDirection?
+  windowDays        Int?
+  minVolume         Int?
   thresholdPosition Int?
   changePct         Decimal?
   dropPositions     Int?
@@ -1979,6 +2017,7 @@ model AlertRule {
   markets           AlertRuleMarket[]
   recipients        AlertRuleRecipient[]
   triggered         TriggeredAlert[]
+  evaluationRuns    AlertEvaluationRun[]
   dailyStats        AlertRuleDailyStat[]
   createdById       String?
   createdBy         User?                @relation(fields: [createdById], references: [id], onDelete: SetNull)
@@ -2039,10 +2078,19 @@ model TriggeredAlert {
   publicId                 String               @unique
   ruleId                   String
   rule                     AlertRule            @relation(fields: [ruleId], references: [id], onDelete: Cascade)
-  keywordId                String
-  keyword                  Keyword              @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+  keywordId                String?
+  keyword                  Keyword?             @relation(fields: [keywordId], references: [id], onDelete: Cascade)
   rankCheckId              String?
   rankCheck                RankCheck?           @relation(fields: [rankCheckId], references: [id], onDelete: SetNull)
+  subjectKind              AlertSubjectKind     @default(keyword)
+  /// Non-keyword identity: the subject, its scope (never null for these kinds) and the occurrence.
+  /// Unique per rule through the SQL-owned partial index triggered_alerts_subject_occurrence_key.
+  subjectKey               String?
+  subjectScope             String?
+  occurrenceKey            String?
+  /// Frozen evidence dimensions for indexed cooldown without decoding the JSON.
+  evidenceMetric           AlertMetric?
+  evidenceDirection        AlertDirection?
   firedAt                  DateTime             @default(now())
   beforePosition           Int?
   afterPosition            Int?
@@ -2063,6 +2111,7 @@ model TriggeredAlert {
   digestSends              AlertDigestSend[]
   deliveryBudgetReservedAt DateTime?
   deliveryAttempts         DeliveryAttempt[]
+  items                    TriggeredAlertItem[]
   createdAt                DateTime             @default(now())
   updatedAt                DateTime             @updatedAt
 
@@ -2073,7 +2122,51 @@ model TriggeredAlert {
   @@index([snoozedUntil])
   @@index([deliveryState, firedAt])
   @@index([firedAt])
+  @@index([createdAt])
   @@map("triggered_alerts")
+}
+
+model TriggeredAlertItem {
+  id               String         @id @default(cuid())
+  triggeredAlertId String
+  triggeredAlert   TriggeredAlert @relation(fields: [triggeredAlertId], references: [id], onDelete: Cascade)
+  ruleId           String
+  subjectScope     String
+  itemKey          String
+  /// Fixed-width index key keeps long URLs usable without truncating itemKey.
+  itemKeyHash      String         @db.Char(64)
+  position         Int
+  earlierValue     Float
+  laterValue       Float
+  earlierVolume    Float
+  changeRatio      Float
+
+  @@unique([triggeredAlertId, itemKeyHash])
+  @@index([ruleId, subjectScope, itemKeyHash])
+  @@index([triggeredAlertId, position])
+  @@map("triggered_alert_items")
+}
+
+model AlertEvaluationRun {
+  id                String                 @id @default(cuid())
+  ruleId            String
+  rule              AlertRule              @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  projectId         String
+  conditionType     AlertConditionType
+  /// Snapshot the evaluated property so a rule edit cannot move its successful runs.
+  propertyKey       String?
+  startedAt         DateTime
+  finishedAt        DateTime
+  outcome           AlertEvaluationOutcome
+  periodEnd         DateTime?              @db.Date
+  matchingItemCount Int                    @default(0)
+  storedItemCount   Int                    @default(0)
+  evidenceBytes     Int?
+  errorCode         String?                @db.VarChar(32)
+
+  @@index([finishedAt])
+  @@index([ruleId, finishedAt])
+  @@map("alert_evaluation_runs")
 }
 
 model AlertDigestSend {
@@ -2569,6 +2662,55 @@ model SearchAnalyticsQueryPageDaily {
 
   @@unique([projectId, property, searchType, date, keyHash], map: "search_analytics_query_page_daily_partition_key")
   @@map("search_analytics_query_page_daily")
+}
+
+/// Aggregate daily totals from Search Console requests with scope "generativeAi" and
+/// dimensions ["date"]. Google does not report average position for generative AI results.
+model SearchAnalyticsAiDaily {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// The normalized property key produced by searchInsightsPropertyKey, e.g. "sc-domain:example.com".
+  property    String
+  /// Allowed values: "web", "webMultimodal", "discover".
+  searchType  String   @default("web")
+  date        DateTime @db.Date
+  clicks      Int
+  impressions Int
+  ctr         Float
+  fetchedAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([projectId, property, searchType, date], map: "search_analytics_ai_daily_partition_key")
+  @@map("search_analytics_ai_daily")
+}
+
+/// Dimensional daily rows from Search Console requests with scope "generativeAi" and
+/// dimensions ["page"] for one day. Google does not report queries or average position.
+model SearchAnalyticsAiPageDaily {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// The normalized property key produced by searchInsightsPropertyKey, e.g. "sc-domain:example.com".
+  property    String
+  /// Allowed values: "web", "webMultimodal", "discover".
+  searchType  String   @default("web")
+  date        DateTime @db.Date
+  /// The absolute URL exactly as the provider returns it.
+  page        String
+  /// sha256 hex of the page URL, used as the unique key so long text never exceeds the btree row limit.
+  keyHash     String
+  clicks      Int
+  impressions Int
+  ctr         Float
+  fetchedAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([projectId, property, searchType, date, keyHash], map: "search_analytics_ai_page_daily_partition_key")
+  @@index([projectId, property, searchType, keyHash, date], map: "search_analytics_ai_page_daily_drawer_idx")
+  @@map("search_analytics_ai_page_daily")
 }
 
 /// Organic-search sessions per day, total for the property.

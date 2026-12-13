@@ -358,6 +358,16 @@
       "empty": "No hay páginas coincidentes para exportar.",
       "tooLarge": "Esta vista tiene más de {count, number} páginas. Acota la búsqueda o los filtros y vuelve a exportar. No se ha descargado ningún archivo.",
       "failed": "No se han podido exportar las páginas. Inténtalo de nuevo."
+    },
+    "aiSearch": {
+      "aiClicks": "Clics de IA",
+      "aiImpressions": "Impresiones de IA",
+      "aiCtr": "CTR de IA",
+      "all": "Todas las páginas",
+      "cited_with_clicks": "Con citas y clics de IA",
+      "high_impressions_low_ctr": "Muchas impresiones de IA, CTR bajo",
+      "filtersLabel": "Filtrar páginas por señal",
+      "source": "Búsqueda con IA de Google (Search Console)"
     }
   }
 }

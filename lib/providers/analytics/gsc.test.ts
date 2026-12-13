@@ -125,6 +125,25 @@ describe("gsc analytics provider", () => {
     ).toBe(false);
   });
 
+  it.each(["sc-domain:example.org", "sc-creator-profile:example.com/channel/Creator"])(
+    "rejects a listed but unverified property (%s)",
+    async (login) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL | Request) =>
+          String(url).includes("oauth2.googleapis.com/token")
+            ? Response.json(tokenResponse)
+            : Response.json({
+                siteEntry: [{ permissionLevel: "siteUnverifiedUser", siteUrl: login }],
+              }),
+        ),
+      );
+      await expect(
+        gscAnalyticsProvider.testConnection({ apiKey: "refresh_token", login }),
+      ).resolves.toMatchObject({ ok: false });
+    },
+  );
+
   it("fetches top queries from Search Analytics over the last 28 days", async () => {
     await expect(
       gscAnalyticsProvider.fetchTopQueries(
@@ -152,6 +171,31 @@ describe("gsc analytics provider", () => {
       "Content-Type": "application/json",
     });
   });
+
+  it.each(["overall", "generativeAi"] as const)(
+    "queries %s for the exact creator property id returned by the account",
+    async (scope) => {
+      const property = "sc-creator-profile:example.com/channel/ChannelId/";
+      const rows = await gscAnalyticsProvider.fetchSearchAnalytics({
+        credentials: { apiKey: "refresh_token", login: property },
+        dimensions: ["page"],
+        endDate: "2026-07-03",
+        scope,
+        startDate: "2026-07-01",
+        type: "web",
+      });
+      expect(rows).toHaveLength(2);
+      const queryCall = vi
+        .mocked(fetch)
+        .mock.calls.find(([url]) => String(url).includes("/searchAnalytics/query"));
+      expect(String(queryCall?.[0])).toContain(
+        `/sites/${encodeURIComponent(property)}/searchAnalytics/query`,
+      );
+      const body = JSON.parse(String(queryCall?.[1]?.body));
+      expect(body.scope ?? "overall").toBe(scope);
+      expect(body.type).toBe("web");
+    },
+  );
 
   it("fetches query stats for an explicit date range", async () => {
     const rows = await gscAnalyticsProvider.fetchQueryStats(

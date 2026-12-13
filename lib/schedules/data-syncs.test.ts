@@ -203,6 +203,16 @@ it.each(["missing", "disabled", "needs_reauth", "unreadable"])(
     expect(rows.find((row) => row.sync_kind === "sitemap")?.state_reason).toBeNull();
   },
 );
+it("keeps the Search Analytics import available while blocking creator Page indexing", async () => {
+  const property = "sc-creator-profile:example.com/channel/CreatorId";
+  mocks.gsc.mockResolvedValue({ connection: { property }, problem: null });
+  const rows = await listDataSyncSchedules("project", now);
+  expect(rows.find(({ sync_kind }) => sync_kind === "search_console")?.state_reason).toBeNull();
+  expect(rows.find(({ sync_kind }) => sync_kind === "page_indexing")?.state_reason).toBe(
+    "integration_disconnected",
+  );
+});
+
 it("does not invent executions for a project without retained evidence", async () => {
   for (const mock of [mocks.rating, mocks.sitemap, mocks.indexing, mocks.imported])
     mock.mockResolvedValue(null);

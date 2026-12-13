@@ -7,6 +7,7 @@ import type { ProjectPageTagOption } from "@/lib/pages/tag-view";
 import type { ProjectPageColumnSource, ProjectPagesListResult } from "@/lib/pages/types";
 import type { ProjectPagesQuery } from "@/lib/pages/url-state";
 import { useTranslations } from "next-intl";
+import { ProjectPagesAiFilters } from "./ProjectPagesAiFilters";
 import { ProjectPagesEmpty } from "./ProjectPagesEmpty";
 import { ProjectPagesSources } from "./ProjectPagesSources";
 import { ProjectPagesTable } from "./ProjectPagesTable";
@@ -93,6 +94,10 @@ export function ProjectPagesAllPanel({
         projectId={projectId}
         sources={sources}
       />
+      <ProjectPagesAiFilters
+        onChange={(ai) => onQuery({ ...query, ai, page: 1 })}
+        value={query.ai}
+      />
       {list.counts.all === 0 && !narrowed ? (
         <ProjectPagesEmpty
           canWrite={canWrite}
@@ -112,7 +117,7 @@ export function ProjectPagesAllPanel({
                 ? t("sitemapState.freshnessHint")
                 : t("empty.filtered")
           }
-          key={`${query.page}:${query.tag ?? ""}:${query.search}`}
+          key={`${query.page}:${query.tag ?? ""}:${query.search}:${query.ai ?? ""}`}
           list={list}
           onQuery={onQuery}
           onSetTags={onSetTags}

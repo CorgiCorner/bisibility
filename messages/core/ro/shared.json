@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Sursă de conversii"
     },
+    "aiSearch": {
+      "title": "Căutare Google cu IA",
+      "clicks": "Clicuri AI",
+      "impressions": "Impresii AI",
+      "ctr": "CTR AI",
+      "share": "Ponderea IA în căutarea pe web",
+      "points": "{value} pp",
+      "noData": "Fără date",
+      "new": "Nou",
+      "noProperty": "Conectează Google Search Console",
+      "empty": "Fără clickuri AI sau impressions în acest interval.",
+      "topPages": "Pagini de top",
+      "previous": "față de perioada anterioară de aceeași durată",
+      "topRiser": "Pagina cu cea mai mare creștere",
+      "compareTitle": "Modificări în AI Search",
+      "compareUnavailable": "Datele AI Search pentru pagini sunt incomplete în aceste perioade.",
+      "subset": "AI Search este un subset al căutării pe web. Nu adăuga datele sale la totalurile căutării pe web.",
+      "importing": "Datele AI Search sunt încă în curs de import.",
+      "openReport": "Deschide raportul"
+    },
     "dashboardLayout": {
       "title": "Personalizează dashboard-ul",
       "presentationOnly": "Afectează doar afișarea ta. Programările și verificările plătite nu se modifică.",
@@ -655,6 +675,10 @@
       "widgetError": "Această secțiune nu a putut fi încărcată. Celelalte secțiuni rămân disponibile.",
       "span": "Lățimea pentru {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Căutare cu IA (GSC)",
+          "description": "Clicuri, impresii și CTR din AI Overviews și AI Mode, conform Search Console. Google nu raportează interogări sau poziția medie pentru aceste rezultate."
+        },
         "organic_kpis": {
           "label": "Metrici organice",
           "description": "Afișează metricile organice stocate împreună cu versiunea, acoperirea și grupul comparabil."

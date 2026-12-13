@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Googleのリクエスト上限に達しました。しばらくしてからもう一度お試しください。",
       "googlePropertyTemporary": "Googleは一時的に利用できません。もう一度お試しください。",
       "googlePropertyUnknown": "プロパティを読み込めませんでした。もう一度お試しください。",
-      "googlePropertyScope": "Googleアカウントを再連携し、このアプリが要求する権限を承認してください。"
+      "googlePropertyScope": "Googleアカウントを再連携し、このアプリが要求する権限を承認してください。",
+      "platformProperty": "プラットフォーム プロパティ"
     },
     "provider": {
       "logo": "{provider}のロゴ",

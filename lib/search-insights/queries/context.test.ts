@@ -360,4 +360,18 @@ describe("getSearchInsightsContext", () => {
       status: "connected",
     });
   });
+
+  it("uses the creator property for Performance without resolving a website sessions connection", async () => {
+    const profile = "sc-creator-profile:example.com/channel/CreatorId";
+    mocks.prisma.providerConnection.findUnique.mockResolvedValueOnce({
+      credentialsEncrypted: "fixture",
+      status: "connected",
+    });
+    mocks.decrypt.mockReturnValueOnce({ login: profile });
+    const result = await loadSearchInsightsScope("prj_test");
+    expect(result.property).toBe(profile);
+    expect(result.connection.property).toMatchObject({ kind: "platform", value: profile });
+    expect(result.organicSessions.property).toBeNull();
+    expect(mocks.prisma.providerConnection.findUnique).toHaveBeenCalledTimes(1);
+  });
 });

@@ -192,6 +192,39 @@
       "lagP50": "Lag p50",
       "lagP95": "Lag p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Fired",
+        "no_match": "No match",
+        "skipped_invalid_params": "Invalid parameters",
+        "skipped_incomplete_data": "Incomplete data",
+        "skipped_cooldown_only": "All matches in cooldown",
+        "duplicate_prevented": "Duplicate prevented",
+        "failed": "Failed"
+      },
+      "title": "Alert evaluations",
+      "description": "Review AI Search evaluation outcomes, property freshness, and the size of stored alert evidence.",
+      "unavailable": "Alert evaluation diagnostics are unavailable.",
+      "capHits": "Item cap hits",
+      "evidence": "Evidence size (7 days)",
+      "aiMax": "AI Search max",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Keyword max",
+      "keywordP95": "Keyword p95",
+      "largest": "Largest AI Search event: {rule} · {size}",
+      "issues": "Recent failures, invalid rules and cap hits (7 days)",
+      "noIssues": "No failures, invalid rules or cap hits.",
+      "rule": "Rule",
+      "result": "Result",
+      "freshness": "Search Console property freshness",
+      "noProperties": "No active properties with enabled AI Search rules.",
+      "property": "Property",
+      "lastSuccess": "Last success",
+      "never": "Not yet evaluated successfully",
+      "stale": "Older than 3 days",
+      "capDetail": "{stored, number} of {matching, number} items stored",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Times in {timeZone}",
       "rankChecks": {

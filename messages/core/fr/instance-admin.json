@@ -192,6 +192,39 @@
       "lagP50": "Délai p50",
       "lagP95": "Délai p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Déclenchée",
+        "no_match": "Aucune correspondance",
+        "skipped_invalid_params": "Paramètres non valides",
+        "skipped_incomplete_data": "Données incomplètes",
+        "skipped_cooldown_only": "Tous les résultats en délai d’attente",
+        "duplicate_prevented": "Doublon évité",
+        "failed": "Échec"
+      },
+      "title": "Évaluation des alertes",
+      "description": "Consultez les résultats AI Search, la fraîcheur des propriétés et la taille des données d’alerte stockées.",
+      "unavailable": "Le diagnostic d’évaluation des alertes est indisponible.",
+      "capHits": "Limite d’éléments atteinte",
+      "evidence": "Taille des données d’alerte (7 jours)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Mots-clés max.",
+      "keywordP95": "Mots-clés p95",
+      "largest": "Plus grand événement AI Search : {rule} · {size}",
+      "issues": "Derniers échecs, règles non valides et limites atteintes (7 jours)",
+      "noIssues": "Aucun échec, aucune règle non valide ni limite atteinte.",
+      "rule": "Règle",
+      "result": "Résultat",
+      "freshness": "Fraîcheur des propriétés Search Console",
+      "noProperties": "Aucune propriété active avec des règles AI Search activées.",
+      "property": "Propriété",
+      "lastSuccess": "Dernier succès",
+      "never": "Aucune évaluation réussie",
+      "stale": "Plus de 3 jours",
+      "capDetail": "{stored, number} éléments stockés sur {matching, number}",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Heures en {timeZone}",
       "rankChecks": {

@@ -239,7 +239,7 @@ export function ExportModal({ onClose, open, projectId, target }: Readonly<Expor
                 const active = values.columns[column];
                 return (
                   <button
-                    className="inline-flex items-center gap-[9px] rounded-control border border-border bg-bg-elev px-2.5 py-2 text-left outline-none hover:border-accent focus-visible:border-accent"
+                    className="inline-flex items-center gap-[9px] rounded-control border border-border bg-bg-elev px-2.5 py-2 text-left outline-none hover:border-border-control-hover focus-visible:border-accent"
                     key={column}
                     onClick={() => setValue(`columns.${column}`, !active)}
                     type="button"

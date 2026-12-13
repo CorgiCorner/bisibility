@@ -1,3 +1,4 @@
+import { redactGscCreatorProfiles } from "@/lib/providers/analytics/gsc-property";
 import {
   appPathContext,
   appRootPath,
@@ -62,9 +63,11 @@ function sanitizeUrl(value: string) {
 }
 
 function sanitizeErrorText(value: string) {
-  return value
-    .replace(ABSOLUTE_URL_PATTERN, sanitizeUrl)
-    .replace(SEARCH_CONSOLE_DOMAIN_PATTERN, "sc-domain:<redacted>");
+  return redactGscCreatorProfiles(
+    value
+      .replace(ABSOLUTE_URL_PATTERN, sanitizeUrl)
+      .replace(SEARCH_CONSOLE_DOMAIN_PATTERN, "sc-domain:<redacted>"),
+  );
 }
 
 /** Removes customer-identifying route and integration data from a report that leaves the app. */
@@ -72,7 +75,7 @@ export function sanitizeErrorReport<T extends ErrorReportContent>(details: T) {
   return {
     ...details,
     message: sanitizeErrorText(details.message),
-    pathname: sanitizeProjectPath(details.pathname),
+    pathname: redactGscCreatorProfiles(sanitizeProjectPath(details.pathname)),
     stack: details.stack ? sanitizeErrorText(details.stack) : undefined,
   };
 }

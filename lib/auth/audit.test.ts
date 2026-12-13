@@ -156,6 +156,25 @@ describe("writeAudit", () => {
     });
   });
 
+  it("redacts creator handles from provider audit payloads and status reasons", async () => {
+    const property = "sc-creator-profile:example.com/channel/PrivateCreator";
+    await writeAudit({
+      action: "provider.update",
+      actorId: "user_1",
+      after: { property, provider: "gsc" },
+      statusReason: `Property ${property} was rejected`,
+      targetId: publicId("conn"),
+      targetType: "provider_connection",
+    });
+
+    expect(mocks.prisma.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        after: expect.objectContaining({ property: "sc-creator-profile:<redacted>" }),
+        statusReason: "Property sc-creator-profile:<redacted> was rejected",
+      }),
+    });
+  });
+
   it("writes no payload fields for an undeclared action", async () => {
     await writeAudit({
       action: "audit.new_producer",

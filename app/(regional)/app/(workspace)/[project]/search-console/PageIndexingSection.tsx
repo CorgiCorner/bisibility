@@ -1,5 +1,6 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { PageIndexingTab } from "@/components/search-insights/page-indexing/PageIndexingTab";
+import { PlatformIndexingUnavailable } from "@/components/search-insights/page-indexing/PlatformIndexingUnavailable";
 import { SearchConsoleSitemapsTab } from "@/components/search-insights/page-indexing/SearchConsoleSitemapsTab";
 import { SearchConsoleTabs } from "@/components/search-insights/page-indexing/SearchConsoleTabs";
 import { SearchInsightsBodyLoading } from "@/components/search-insights/SearchInsightsLoadingSkeletons";
@@ -16,9 +17,10 @@ import {
   type SearchConsoleTabId,
   searchConsolePreservedQuery,
   searchConsoleTab,
+  searchConsoleTabHref,
 } from "@/lib/search-index/ui-model";
-import { loadNotIndexedCount, loadPageIndexing } from "@/lib/search-index/ui-queries";
-import { type ComponentProps, type ReactNode, Suspense } from "react";
+import { loadPageIndexing, loadSearchConsoleNavigation } from "@/lib/search-index/ui-queries";
+import { type ComponentProps, type ReactNode, Suspense, use } from "react";
 
 type SearchConsoleQuery = Record<string, string | string[] | undefined>;
 type FeatureMessagesProps = ComponentProps<typeof FeatureMessagesProvider>;
@@ -27,13 +29,13 @@ export async function SearchConsoleNavigation({
   projectId,
   query,
 }: Readonly<{ projectId: string; query: SearchConsoleQuery }>) {
-  const count = await loadNotIndexedCount(projectId);
+  const navigation = await loadSearchConsoleNavigation(projectId);
   return (
     <SearchConsoleTabs
       active={searchConsoleTab(query.tab)}
       base={searchConsolePath(projectId)}
       query={searchConsolePreservedQuery(query)}
-      notIndexed={count}
+      {...navigation}
     />
   );
 }
@@ -43,6 +45,7 @@ export function PageIndexingView({
   messages,
   navigation,
   projectId,
+  query,
   runtime,
   tab,
 }: Readonly<{
@@ -50,9 +53,16 @@ export function PageIndexingView({
   messages: FeatureMessagesProps["messages"];
   navigation: ReactNode;
   projectId: string;
+  query: SearchConsoleQuery;
   runtime: { locale: FeatureMessagesProps["locale"]; timeZone: FeatureMessagesProps["timeZone"] };
-  tab: Exclude<SearchConsoleTabId, "performance">;
+  tab: Exclude<SearchConsoleTabId, "ai-search" | "performance">;
 }>) {
+  const aiSearchHref = searchConsoleTabHref(
+    searchConsolePath(projectId),
+    searchConsolePreservedQuery(query),
+    "ai-search",
+  );
+  const indexing = loadPageIndexing(projectId);
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
@@ -62,19 +72,40 @@ export function PageIndexingView({
       <PageContent className="flex flex-col gap-4" variant="analytics">
         {navigation}
         <Suspense fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}>
-          {tab === "sitemaps" ? (
-            <SitemapsSection projectId={projectId} />
-          ) : (
-            <PageIndexingSection projectId={projectId} />
-          )}
+          <WebsiteIndexingSection
+            aiSearchHref={aiSearchHref}
+            indexing={indexing}
+            projectId={projectId}
+            tab={tab}
+          />
         </Suspense>
       </PageContent>
     </FeatureMessagesProvider>
   );
 }
 
-async function PageIndexingSection({ projectId }: Readonly<{ projectId: string }>) {
-  const { data, canInspect } = await loadPageIndexing(projectId);
+function WebsiteIndexingSection({
+  aiSearchHref,
+  indexing,
+  projectId,
+  tab,
+}: Readonly<{
+  aiSearchHref: string;
+  indexing: ReturnType<typeof loadPageIndexing>;
+  projectId: string;
+  tab: "page-indexing" | "sitemaps";
+}>) {
+  const { data, canInspect, platformUnavailable } = use(indexing);
+  if (platformUnavailable) return <PlatformIndexingUnavailable aiSearchHref={aiSearchHref} />;
+  if (tab === "sitemaps") {
+    return (
+      <SearchConsoleSitemapsTab
+        data={data}
+        projectId={projectId}
+        readSitemapsAction={readPageIndexingSitemaps}
+      />
+    );
+  }
   return (
     <PageIndexingTab
       data={data}
@@ -84,17 +115,6 @@ async function PageIndexingSection({ projectId }: Readonly<{ projectId: string }
       loadDetailAction={loadPageIndexingDetail}
       loadUrlsAction={loadPageIndexingUrls}
       exportAction={exportNotIndexedUrls}
-    />
-  );
-}
-
-async function SitemapsSection({ projectId }: Readonly<{ projectId: string }>) {
-  const { data } = await loadPageIndexing(projectId);
-  return (
-    <SearchConsoleSitemapsTab
-      data={data}
-      projectId={projectId}
-      readSitemapsAction={readPageIndexingSitemaps}
     />
   );
 }

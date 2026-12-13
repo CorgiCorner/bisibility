@@ -169,6 +169,12 @@
         "billing": "Tjek betaling eller ledig kapacitet på provider-kontoen under Providere.",
         "credentials": "Bed en projektejer om at opdatere providerens adgangsoplysninger under Providere.",
         "restricted": "Tjek provider-kontoens rettigheder under Providere."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Klik faldt} rise {AI Search · Klik steg} other {Ændring i AI Search-måling}}} impressions {{direction, select, drop {AI Search · Visninger faldt} rise {AI Search · Visninger steg} other {Ændring i AI Search-måling}}} ctr {{direction, select, drop {AI Search · CTR faldt} rise {AI Search · CTR steg} other {Ændring i AI Search-måling}}} other {Ændring i AI Search-måling}}",
+        "period": "{previous} sammenlignet med {current}",
+        "counts": "{metric, select, clicks {Klik: {before} → {after}} impressions {Visninger: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Flere sider ({count, number})"
       }
     },
     "operations": {

@@ -2,10 +2,17 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
-import { DRAWER_LIST_ROWS } from "@/lib/search-insights/constants";
-import type { DateWindow } from "@/lib/search-insights/dates";
+import { DRAWER_LIST_ROWS, type SearchInsightsAiSearchType } from "@/lib/search-insights/constants";
+import { type DateWindow, dateKey } from "@/lib/search-insights/dates";
 import { normalizeLandingPath } from "@/lib/search-insights/join";
 import { dimensionKeyHash } from "@/lib/search-insights/keys";
+import { readAiSearchCoverage, readAiSearchCoveredDates, readAiSearchPageDays } from "./ai-search";
+import {
+  type AiSearchPageSummary,
+  aiSearchPageSummary,
+  aiSearchPeriod,
+  aiSearchWindow,
+} from "./ai-search-model";
 import { loadSearchInsightsScope } from "./context";
 import {
   EMPTY_LIST,
@@ -24,6 +31,8 @@ import { pagePath } from "./top-rows-model";
 import { searchInsightsWindowFilter } from "./window-filter";
 
 export type SearchInsightsPageDetail = {
+  /** Web AI Search totals (AI Overviews and AI Mode) for this page, when any are stored. */
+  aiSearch?: AiSearchPageSummary | null;
   engagementRate: number | null;
   keyEvents: number | null;
   path: string;
@@ -71,9 +80,10 @@ export async function getPageDetail(
   window: DateWindow,
   page: string,
   sessionsProperty: string | null = null,
+  searchType: SearchInsightsAiSearchType = "web",
 ): Promise<SearchInsightsPageDetail> {
   const filter = searchInsightsWindowFilter(projectId, property, window);
-  const [days, queries, sessions] = await Promise.all([
+  const [days, queries, sessions, aiPage] = await Promise.all([
     prisma.$queryRaw<DayRow[]>(Prisma.sql`
       SELECT
         "date",
@@ -116,8 +126,26 @@ export async function getPageDetail(
             AND "keyHash" = ${dimensionKeyHash([normalizeLandingPath(page)])}
         `)
       : Promise.resolve([]),
+    // The AI tile is additive; a failed read hides it instead of failing the whole drawer.
+    Promise.all([
+      readAiSearchPageDays({ page, projectId, property, searchType, window }),
+      readAiSearchCoveredDates({ projectId, property, searchType }, window),
+    ]).catch((error: unknown) => {
+      console.error("[search-insights] AI search page read failed", { error });
+      return null;
+    }),
   ]);
   const sessionMetrics = sessions[0];
+  const aiSearch = aiPage
+    ? aiSearchPageSummary(
+        aiPage[0],
+        searchType === "web"
+          ? days.map((day) => ({ clicks: Number(day.clicks), dateKey: dateKey(day.date) }))
+          : [],
+        window,
+        aiPage[1].pages,
+      )
+    : null;
   const sessionCount =
     sessionsProperty && sessionMetrics?.sessions != null ? Number(sessionMetrics.sessions) : null;
   const engagedSessions =
@@ -126,6 +154,7 @@ export async function getPageDetail(
       : null;
 
   return {
+    aiSearch,
     engagementRate:
       sessionCount === null || sessionCount === 0 || engagedSessions === null
         ? null
@@ -145,16 +174,41 @@ export async function getPageDetail(
 
 export async function loadPageDetail(
   projectRef: string,
-  input: { comparison?: string; page: string; period?: string; property?: string },
+  input: {
+    comparison?: string;
+    page: string;
+    period?: string;
+    property?: string;
+    searchType?: SearchInsightsAiSearchType;
+  },
 ): Promise<SearchInsightsPageDetail> {
   const scope = await loadSearchInsightsScope(projectRef, {
     ...(input.comparison ? { comparison: input.comparison } : {}),
     period: input.period,
     property: input.property,
   });
+  if (input.searchType && scope.property && scope.property === input.property) {
+    const { projectId, property } = scope;
+    const searchType = input.searchType;
+    const coverage = await readAiSearchCoverage({ projectId, property, searchType });
+    if (coverage.aggregateThrough) {
+      const { current } = aiSearchWindow(coverage.aggregateThrough, aiSearchPeriod(input.period));
+      return getPageDetail(projectId, property, current, input.page, null, searchType);
+    }
+    // A website drawer can still show overall Web data before the first AI Search sync.
+    if (searchType !== "web") {
+      return { ...EMPTY_PAGE_DETAIL, path: pagePath(input.page), url: input.page };
+    }
+  }
+
   const finalized = scope.window;
   const window = finalized?.current ?? null;
-  if (!scope.property || !finalized || !window) {
+  if (
+    (input.searchType && (input.searchType !== "web" || scope.property !== input.property)) ||
+    !scope.property ||
+    !finalized ||
+    !window
+  ) {
     return { ...EMPTY_PAGE_DETAIL, path: pagePath(input.page), url: input.page };
   }
   return getPageDetail(

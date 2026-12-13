@@ -102,7 +102,7 @@ export async function getAlertCtaTargets(input: unknown) {
       rule: { projectId: project.id },
     },
   });
-  if (!alert) {
+  if (!alert?.keyword) {
     throw new Error("Triggered alert not found.");
   }
 
@@ -129,7 +129,7 @@ export async function setAlertKeywordTargetUrl(input: unknown) {
       rule: { projectId: project.id },
     },
   });
-  if (!alert) {
+  if (!alert?.keyword) {
     throw new Error("Triggered alert not found.");
   }
 

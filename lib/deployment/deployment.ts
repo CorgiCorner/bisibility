@@ -50,5 +50,15 @@ export function isLocalDevelopmentDeployment(
   );
 }
 
+/** Web-only rollout gate. Production deployments must opt in after updating their workers. */
+export function aiSearchAlertRulesEnabled(
+  value = process.env.AI_SEARCH_ALERT_RULES_ENABLED,
+  mode = process.env.NODE_ENV,
+) {
+  const configured = value?.trim().toLowerCase();
+  if (configured) return configured === "true";
+  return mode === "development" || mode === "test";
+}
+
 export const isCloud = deploymentMode() === "cloud";
 export const isSelfHost = !isCloud;

@@ -91,6 +91,10 @@ export const Monitoring: Story = {
     compare: view({
       empty: null,
       result: {
+        aiSearch: {
+          changed: { clicks: 24, impressions: 210, ctrPoints: 1.2 },
+          unchanged: { clicks: -2, impressions: 12, ctrPoints: -0.5 },
+        },
         annotation,
         changed: { lowVolume: false, pageCount: 6, percent: 20 },
         day: monitored.day,

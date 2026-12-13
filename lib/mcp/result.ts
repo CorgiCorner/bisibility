@@ -3,6 +3,7 @@ import {
   ACTIVATION_REQUIRED_DETAIL,
   ACTIVATION_REQUIRED_TYPE,
   buildProblemDetails,
+  PLATFORM_PROPERTY_TYPE,
 } from "@/lib/api/responses";
 import { CapacityLimitError } from "@/lib/capacity/errors";
 import { MISSING_PROJECT_BUDGET_MESSAGE } from "@/lib/metering/budget-denial";
@@ -237,6 +238,19 @@ export function restFailureToolError(
       status: 402,
     };
   }
+  if (
+    status === 400 &&
+    payload &&
+    typeof payload === "object" &&
+    (payload as { type?: unknown }).type === PLATFORM_PROPERTY_TYPE &&
+    typeof (payload as { detail?: unknown }).detail === "string"
+  )
+    return {
+      code: "platform_property",
+      message: (payload as { detail: string }).detail,
+      payload,
+      status,
+    };
   if (isBudgetExhaustedProblem(payload)) {
     return {
       code: "budget_exhausted",

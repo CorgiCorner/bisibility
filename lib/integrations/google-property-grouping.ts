@@ -1,16 +1,15 @@
 import type { ArchivedGoogleProperty, GooglePropertyOption } from "@/lib/integrations/types";
+import { gscPropertyLabel, parseGscProperty } from "@/lib/providers/analytics/gsc-property";
 
 export function googlePropertyDisplayName(value: string) {
-  return value.startsWith("sc-domain:") ? value.slice("sc-domain:".length) : value;
+  const property = parseGscProperty(value);
+  return property ? gscPropertyLabel(property) : value;
 }
 
 function normalizedHost(value: string) {
-  if (value.startsWith("sc-domain:")) return value.slice("sc-domain:".length).toLowerCase();
-  try {
-    return new URL(value).hostname.toLowerCase();
-  } catch {
-    return "";
-  }
+  const property = parseGscProperty(value);
+  if (property?.kind === "domain") return property.domain;
+  return property?.kind === "url-prefix" ? property.url.hostname : "";
 }
 
 export function googlePropertyMatchesDomain(value: string, domain: string) {
@@ -61,7 +60,7 @@ export function groupGoogleProperties(input: {
       {
         ...entry,
         available: Boolean(live),
-        ...(live ? { permissionLevel: live.permissionLevel } : {}),
+        ...(live ? { label: live.label, permissionLevel: live.permissionLevel } : {}),
       },
     ];
   });

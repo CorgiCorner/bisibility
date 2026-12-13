@@ -1,4 +1,5 @@
 "use client";
+import { AdminAlertEvaluationsPanel } from "@/components/admin/AdminAlertEvaluations";
 import { AdminFailureBreakdown } from "@/components/admin/AdminFailureBreakdown";
 import { Badge, displayTime, Metric, Panel, RankWindow } from "@/components/admin/AdminPrimitives";
 import { AdminProviderHealth } from "@/components/admin/AdminProviderHealth";
@@ -138,55 +139,63 @@ export function OssOperationalDetails({
         </Panel>
       )}
       {view === "Notifications" && (
-        <Panel
-          description={t("dashboard.ops.description")}
-          id="admin-ops-events"
-          title={t("dashboard.ops.title")}
-        >
-          {data.availability.opsDelivery && (
+        <>
+          <Panel
+            description={t("dashboard.ops.description")}
+            id="admin-ops-events"
+            title={t("dashboard.ops.title")}
+          >
+            {data.availability.opsDelivery && (
+              <div className="mb-3">
+                <Badge status={data.ops.undeliveredCount ? "warning" : "ok"}>
+                  {t("shellHealth.undelivered", { count: data.ops.undeliveredCount })}
+                </Badge>
+              </div>
+            )}
+            {!data.ops.configured ? (
+              <div className="mb-3 rounded-card bg-yellow/10 p-3">
+                <p className="m-0 text-[13px] leading-relaxed text-yellow-text">
+                  {t("dashboard.ops.slackMissing")}
+                </p>
+                <ExternalLink
+                  className="mt-2 text-[13px] font-semibold text-accent-text hover:underline"
+                  href={`${DOCS_URL}/self-hosting/operations`}
+                >
+                  {t("dashboard.ops.slackMissingLink")}
+                </ExternalLink>
+              </div>
+            ) : null}
             <div className="mb-3">
-              <Badge status={data.ops.undeliveredCount ? "warning" : "ok"}>
-                {t("shellHealth.undelivered", { count: data.ops.undeliveredCount })}
-              </Badge>
+              <OssOpsActions
+                onSendTest={onSendTest}
+                onRunSweep={onRunSweep}
+                slackConfigured={data.ops.configured && data.ops.enabled}
+              />
             </div>
-          )}
-          {!data.ops.configured ? (
-            <div className="mb-3 rounded-card bg-yellow/10 p-3">
-              <p className="m-0 text-[13px] leading-relaxed text-yellow-text">
-                {t("dashboard.ops.slackMissing")}
-              </p>
-              <ExternalLink
-                className="mt-2 text-[13px] font-semibold text-accent-text hover:underline"
-                href={`${DOCS_URL}/self-hosting/operations`}
-              >
-                {t("dashboard.ops.slackMissingLink")}
-              </ExternalLink>
-            </div>
-          ) : null}
-          <div className="mb-3">
-            <OssOpsActions
-              onSendTest={onSendTest}
-              onRunSweep={onRunSweep}
-              slackConfigured={data.ops.configured && data.ops.enabled}
-            />
-          </div>
-          {!data.availability.opsDelivery ? (
-            <div className="mb-3">
+            {!data.availability.opsDelivery ? (
+              <div className="mb-3">
+                <AdminSectionUnavailable>
+                  {t("dashboard.ops.deliveryUnavailable")}
+                </AdminSectionUnavailable>
+              </div>
+            ) : null}
+            {!data.availability.opsEvents ? (
               <AdminSectionUnavailable>
-                {t("dashboard.ops.deliveryUnavailable")}
+                {t("dashboard.ops.historyUnavailable")}
               </AdminSectionUnavailable>
-            </div>
-          ) : null}
-          {!data.availability.opsEvents ? (
-            <AdminSectionUnavailable>
-              {t("dashboard.ops.historyUnavailable")}
-            </AdminSectionUnavailable>
-          ) : data.ops.events.length === 0 ? (
-            <p className="text-[13px] leading-relaxed text-fg-muted">{t("dashboard.ops.empty")}</p>
-          ) : (
-            <AdminDashboardOpsEventsTable events={data.ops.events} />
-          )}
-        </Panel>
+            ) : data.ops.events.length === 0 ? (
+              <p className="text-[13px] leading-relaxed text-fg-muted">
+                {t("dashboard.ops.empty")}
+              </p>
+            ) : (
+              <AdminDashboardOpsEventsTable events={data.ops.events} />
+            )}
+          </Panel>
+          <AdminAlertEvaluationsPanel
+            available={data.availability.alertEvaluations}
+            data={data.alertEvaluations}
+          />
+        </>
       )}
     </div>
   );

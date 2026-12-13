@@ -1,4 +1,5 @@
 import { alertRuleToolSchema } from "@/lib/alerts/tool-schema";
+import { aiSearchPerformanceTool } from "@/lib/mcp/ai-search-contract";
 import { pageIndexingToolSchemas } from "@/lib/mcp/page-indexing-contract";
 import { performanceTotalsTool } from "@/lib/mcp/performance-totals-contract";
 import { researchWorkspaceSchemas } from "@/lib/mcp/research-workspace-contract";
@@ -71,6 +72,7 @@ const scheduleSchema = {
 } as const;
 
 export const toolInputSchemas = {
+  getAiSearchPerformance: aiSearchPerformanceTool.inputSchema,
   getSearchPerformanceTotals: performanceTotalsTool.inputSchema as {
     type: "object";
     properties: Record<string, object>;

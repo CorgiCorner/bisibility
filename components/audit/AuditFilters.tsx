@@ -35,7 +35,7 @@ export type AuditFiltersProps = {
 // weight 500, --fg, 1px --border-control, --bg-elev, radius 9, padding 7px 11px.
 const toolbarButtonClass = cn(
   toolbarControlClassName,
-  "inline-flex items-center gap-1.5 px-[11px] py-[7px] outline-none transition-colors hover:border-accent focus:border-accent",
+  "inline-flex items-center gap-1.5 px-[11px] py-[7px] outline-none transition-colors hover:border-border-control-hover focus:border-accent",
 );
 
 type AuditFiltersTranslations = ReturnType<typeof useTranslations<"projectAudit.filters">>;

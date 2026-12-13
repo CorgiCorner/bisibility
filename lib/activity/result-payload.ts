@@ -38,7 +38,13 @@ export function hasNotificationResult(type: string, payload: unknown): boolean {
   const row = payload as Record<string, unknown>;
   if (row.test === true) return false;
   if (type === "alert_fired")
-    return typeof row.afterPosition === "number" || typeof row.beforePosition === "number";
+    return (
+      typeof row.afterPosition === "number" ||
+      typeof row.beforePosition === "number" ||
+      (row.conditionType === "ai_search_metric_change" &&
+        typeof row.matchingItemCount === "number" &&
+        row.matchingItemCount > 0)
+    );
   if (!["manual_run_summary", "scheduled_window_summary"].includes(type)) return false;
   if (!row.counts || typeof row.counts !== "object") return false;
   const counts = row.counts as Record<string, unknown>;

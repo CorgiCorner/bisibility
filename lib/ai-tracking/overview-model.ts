@@ -2,6 +2,7 @@ import { type AiVisibilityQuery, firstQueryValue } from "@/lib/ai-tracking/ai-vi
 import { TRACKING_ENGINES, type TrackingEngine } from "@/lib/ai-tracking/contract";
 import { isPublicIdOfType } from "@/lib/db/public-id-resources";
 import { normalizeDomain } from "@/lib/domains/normalize";
+import type { AiVisibilitySearchConsoleContext } from "./search-console-context";
 
 /**
  * Answer limit for one Overview request. The loader keeps the newest rows and
@@ -155,6 +156,7 @@ export type AiVisibilityOverviewLoad = {
   hasAnswers: boolean;
   markets: readonly OverviewMarketOption[];
   overview: AiVisibilityOverview;
+  searchConsole?: AiVisibilitySearchConsoleContext;
   topics: readonly { id: string; name: string }[];
   windowFrom: string | null;
 };

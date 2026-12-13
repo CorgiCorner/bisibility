@@ -148,6 +148,7 @@ Set a pricing `version` for each model and use the provider's rates in integer m
 | `ALERT_DELIVERY_SWEEP_ENABLED` | Alert delivery sweep switch. Set to `0` to disable alert delivery sweeps. Enabled by default. |
 | `ALERT_DELIVERY_WINDOW_HOURS`, `ALERT_DELIVERY_MIN_ATTEMPTS`, `ALERT_DELIVERY_FAILURE_RATE_THRESHOLD` | Alert delivery health window, minimum sample size, and failure-rate threshold. Defaults are `24`, `10`, and `0.25`. |
 | `ALERT_FIRE_SPIKE_MIN`, `ALERT_FIRE_SPIKE_MULTIPLIER` | Minimum daily alert count and trailing-average multiplier used to detect alert-fire spikes. Defaults are `20` and `3`. |
+| `AI_SEARCH_ALERT_RULES_ENABLED` | Web-only. Defaults to off in production. Set to `true` after the app and all workers run a release that supports AI Search metric-change rules, then recreate the app. Before rolling a worker back to an older release, turn the switch off and disable all AI Search rules. |
 | `ALERT_DIGEST_FLUSH_ENABLED`, `ALERT_DIGEST_FLUSH_INTERVAL` | Alert digest delivery switch and interval. Digest flushing is enabled by default and is independent of scheduled maintenance. |
 | `AUDIT_PURGE_CRON`, `RANK_CHECK_RAW_PURGE_CRON`, `QUEUED_RANK_CHECK_RETENTION_CRON`, `SESSION_PURGE_CRON`, `WEEKLY_DIGEST_CRON` | Optional cron overrides for maintenance schedules controlled by `SCHEDULED_MAINTENANCE_ENABLED`. |
 | `SITEMAP_SYNC_ENABLED`, `SITEMAP_SYNC_CRON` | Opt in to worker-owned sitemap sync and optionally override its cron expression. See [Sitemap monitoring](/guides/sitemap-monitoring). |

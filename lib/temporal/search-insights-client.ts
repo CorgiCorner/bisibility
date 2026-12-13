@@ -11,7 +11,9 @@ import {
 } from "@temporalio/common";
 import { TEMPORAL_TASK_QUEUE } from "./client";
 import { getSchedulerTemporalClient } from "./scheduler-client";
+import { SEARCH_INSIGHTS_AI_SYNC_WORKFLOW_TYPE } from "./search-insights-ai-bootstrap";
 import { SEARCH_INSIGHTS_SYNC_WORKFLOW_TYPE } from "./search-insights-bootstrap";
+import { searchInsightsAiSyncWorkflowId } from "./search-insights-contract";
 
 export const SEARCH_INSIGHTS_BACKFILL_WORKFLOW_TYPE = "searchInsightsBackfillWorkflow";
 
@@ -73,15 +75,36 @@ export async function startSearchInsightsBackfillWorkflow(input: {
   }
 }
 
-/** Start one project's incremental sync, or join the execution already running. */
-export async function startSearchInsightsSyncWorkflow(input: { projectId: string }) {
+async function startProjectSyncWorkflow(
+  workflowType: string,
+  workflowId: string,
+  projectId: string,
+) {
   const client = await getSchedulerTemporalClient();
-  const handle = await client.workflow.start(SEARCH_INSIGHTS_SYNC_WORKFLOW_TYPE, {
-    args: [{ projectId: input.projectId }],
+  const handle = await client.workflow.start(workflowType, {
+    args: [{ projectId }],
     taskQueue: TEMPORAL_TASK_QUEUE,
-    workflowId: searchInsightsSyncWorkflowId(input.projectId),
+    workflowId,
     workflowIdConflictPolicy: WorkflowIdConflictPolicy.USE_EXISTING,
     workflowIdReusePolicy: WorkflowIdReusePolicy.ALLOW_DUPLICATE,
   });
   return { runId: handle.firstExecutionRunId, workflowId: handle.workflowId };
+}
+
+/** Start one project's incremental sync, or join the execution already running. */
+export async function startSearchInsightsSyncWorkflow(input: { projectId: string }) {
+  return startProjectSyncWorkflow(
+    SEARCH_INSIGHTS_SYNC_WORKFLOW_TYPE,
+    searchInsightsSyncWorkflowId(input.projectId),
+    input.projectId,
+  );
+}
+
+/** Start one project's AI Search sync, or join the execution already running. */
+export async function startSearchInsightsAiSyncWorkflow(input: { projectId: string }) {
+  return startProjectSyncWorkflow(
+    SEARCH_INSIGHTS_AI_SYNC_WORKFLOW_TYPE,
+    searchInsightsAiSyncWorkflowId(input.projectId),
+    input.projectId,
+  );
 }

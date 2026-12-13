@@ -5,6 +5,27 @@ import { IdChip } from "@/components/ui/IdChip";
 import type { GooglePropertyOption } from "@/lib/integrations/types";
 import { useTranslations } from "next-intl";
 
+type OAuthTranslations = ReturnType<typeof useTranslations<"projectIntegrations.oauth">>;
+
+function googlePropertyKindLabel(kind: GooglePropertyOption["kind"], t: OAuthTranslations) {
+  switch (kind) {
+    case "domain":
+      return t("domainProperty");
+    case "url-prefix":
+      return t("urlPrefixProperty");
+    case "platform":
+      return t("platformProperty");
+    case "ga4":
+      return "GA4";
+  }
+}
+
+const PROPERTY_BADGES = { domain: "DOMAIN", ga4: "GA4", "url-prefix": "URL PREFIX" } as const;
+
+export function googlePropertyBadge(kind: GooglePropertyOption["kind"], t: OAuthTranslations) {
+  return kind === "platform" ? t("platformProperty") : PROPERTY_BADGES[kind];
+}
+
 export function GooglePropertyDetails({ property }: Readonly<{ property: GooglePropertyOption }>) {
   const t = useTranslations("projectIntegrations.oauth");
   return (
@@ -15,7 +36,7 @@ export function GooglePropertyDetails({ property }: Readonly<{ property: GoogleP
           <IdChip copyLabel={t("copyPropertyId")} size="xs" value={property.value} />
         </span>
       ) : (
-        `${permissionLabel(property.permissionLevel, t)} · ${property.kind === "domain" ? t("domainProperty") : t("urlPrefixProperty")}`
+        `${permissionLabel(property.permissionLevel, t)} · ${googlePropertyKindLabel(property.kind, t)}`
       )}
     </p>
   );

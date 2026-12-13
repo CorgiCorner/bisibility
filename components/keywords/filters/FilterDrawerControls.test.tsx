@@ -18,7 +18,7 @@ describe("FilterCheckTile", () => {
 
     expect(tile).toHaveClass("border-border-control");
     expect(checkbox).toHaveClass("border-border-control");
-    expect(tile).toHaveClass("hover:border-accent", "focus-visible:border-accent");
+    expect(tile).toHaveClass("hover:border-border-control-hover", "focus-visible:border-accent");
   });
 
   it("uses accent borders for its active tile and checkbox", () => {
@@ -26,7 +26,7 @@ describe("FilterCheckTile", () => {
 
     expect(tile).toHaveClass("border-accent");
     expect(checkbox).toHaveClass("border-accent");
-    expect(tile).toHaveClass("hover:border-accent", "focus-visible:border-accent");
+    expect(tile).toHaveClass("hover:border-border-control-hover", "focus-visible:border-accent");
   });
 });
 

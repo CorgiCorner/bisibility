@@ -108,9 +108,10 @@ export function AlertsPageContent({
 
   function snoozeAlert(id: string) {
     setFeedError(null);
+    const alert = alerts.find((item) => item.id === id);
     return snoozes.snooze(
       id,
-      alerts.find((alert) => alert.id === id)?.keyword ?? t("unknownKeyword"),
+      alert?.subjectEvent?.subject.key ?? alert?.keyword ?? t("unknownKeyword"),
     );
   }
 
@@ -148,7 +149,9 @@ export function AlertsPageContent({
           })}
         </p>
       ))}
-      {!hasTrackedKeywords ? (
+      {!hasTrackedKeywords &&
+      !(targets.aiSearchRulesEnabled && targets.aiSearchProperties?.length) &&
+      !rules.some((rule) => rule.targetKey) ? (
         <AlertBanner
           action={{
             href: appPath(projectRef, "rank-tracker?add=1"),

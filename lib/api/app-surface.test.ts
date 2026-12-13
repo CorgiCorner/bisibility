@@ -293,11 +293,11 @@ describe("public API app surface routes", () => {
     );
     expect(mocks.alertService.updateAlertRuleRecord).toHaveBeenCalledWith(
       expect.objectContaining({ projectId: "project_1", ruleId: ids.rule }),
-      { actorId: null, projectId: "project_1" },
+      { actorId: null, projectId: "project_1", keywordRulesOnly: true },
     );
     expect(mocks.alertService.deleteAlertRuleRecord).toHaveBeenCalledWith(
       { ruleId: ids.rule },
-      { actorId: null, projectId: "project_1" },
+      { actorId: null, projectId: "project_1", keywordRulesOnly: true },
     );
   });
 

@@ -57,7 +57,9 @@ function metricCte(input: CompareMetricQuery) {
   )`;
 }
 
-function grouped(input: CompareMetricQuery) {
+function compareGroups(
+  input: Pick<CompareMetricQuery, "projectId" | "changedTagId" | "unchangedTagId">,
+) {
   return Prisma.sql`
     WITH tagged AS (
       SELECT page.path, tag."publicId" AS tag_id
@@ -71,16 +73,15 @@ function grouped(input: CompareMetricQuery) {
       SELECT path FROM tagged GROUP BY path HAVING COUNT(DISTINCT tag_id) > 1
     ),
     groups AS (
-      SELECT tagged.path, tagged.tag_id
+      SELECT DISTINCT tagged.path, tagged.tag_id
       FROM tagged
       WHERE NOT EXISTS (SELECT 1 FROM overlap WHERE overlap.path = tagged.path)
-    ),
-    ${metricCte(input)}
+    )
   `;
 }
 
 export function compareGroupQueries(input: CompareMetricQuery) {
-  const withGroups = grouped(input);
+  const withGroups = Prisma.sql`${compareGroups(input)}, ${metricCte(input)}`;
   return {
     counts: Prisma.sql`
       ${withGroups}
@@ -98,4 +99,34 @@ export function compareGroupQueries(input: CompareMetricQuery) {
       ORDER BY metric.day
     `,
   };
+}
+
+export function compareAiGroupQuery(
+  input: Omit<CompareMetricQuery, "metric" | "ga4Property" | "gscProperty"> & {
+    property: string;
+    moment: Date;
+  },
+) {
+  return Prisma.sql`
+    ${compareGroups(input)},
+    ai AS (
+      SELECT path, "after", SUM(clicks) AS clicks, SUM(impressions) AS impressions
+      FROM (
+        SELECT ${canonicalPagePathSql(Prisma.sql`daily.page`, input.host)} AS path,
+          daily.date >= ${input.moment}::date AS "after", daily.clicks, daily.impressions
+        FROM "search_analytics_ai_page_daily" daily
+        WHERE daily."projectId" = ${input.projectId}
+          AND daily.property = ${input.property}
+          AND daily."searchType" = 'web'
+          AND daily.date BETWEEN ${input.from}::date AND ${input.to}::date
+      ) raw
+      WHERE path IS NOT NULL
+      GROUP BY path, "after"
+    )
+    SELECT groups.tag_id AS "tagId", ai."after",
+      SUM(ai.clicks)::float8 AS clicks, SUM(ai.impressions)::float8 AS impressions
+    FROM groups
+    JOIN ai ON ai.path = groups.path
+    GROUP BY groups.tag_id, ai."after"
+  `;
 }

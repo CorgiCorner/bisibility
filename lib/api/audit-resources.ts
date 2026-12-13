@@ -66,6 +66,11 @@ export function alertRuleAuditResource(value: {
   enabled: boolean;
   markets?: { projectMarket: { publicId: string | null } }[];
   name: string;
+  targetKey?: string | null;
+  direction?: string | null;
+  metric?: string | null;
+  minVolume?: number | null;
+  windowDays?: number | null;
   publicId: string | null;
   serpFeature?: string | null;
   severity: string;
@@ -85,6 +90,15 @@ export function alertRuleAuditResource(value: {
       requireApiPublicId(projectMarket.publicId ?? "", "pmkt"),
     ),
     name: value.name,
+    ...(value.targetKey
+      ? {
+          targetKey: value.targetKey,
+          direction: value.direction,
+          metric: value.metric,
+          minVolume: value.minVolume,
+          windowDays: value.windowDays,
+        }
+      : {}),
     serpFeature: value.serpFeature ?? null,
     severity: value.severity,
     targetType: value.targetType,

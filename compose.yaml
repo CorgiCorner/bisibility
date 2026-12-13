@@ -98,7 +98,7 @@ x-app-env: &app-env
 
 services:
   db-migrations:
-    image: ${BISIBILITY_IMAGE:-docker.io/corgicorner/bisibility:0.52.0}
+    image: ${BISIBILITY_IMAGE:-docker.io/corgicorner/bisibility:0.53.0}
     pull_policy: ${BISIBILITY_PULL_POLICY:-missing}
     command: >
       sh -c 'npm run db:migrate
@@ -109,12 +109,14 @@ services:
         condition: service_healthy
 
   app:
-    image: ${BISIBILITY_IMAGE:-docker.io/corgicorner/bisibility:0.52.0}
+    image: ${BISIBILITY_IMAGE:-docker.io/corgicorner/bisibility:0.53.0}
     pull_policy: ${BISIBILITY_PULL_POLICY:-missing}
     restart: unless-stopped
     ports:
       - "127.0.0.1:${APP_HOST_PORT:-3000}:3000"
-    environment: *app-env
+    environment:
+      <<: *app-env
+      AI_SEARCH_ALERT_RULES_ENABLED: ${AI_SEARCH_ALERT_RULES_ENABLED:-false}
     depends_on:
       db-migrations:
         condition: service_completed_successfully

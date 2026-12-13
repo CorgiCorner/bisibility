@@ -37,11 +37,11 @@ import { useTrackFocus } from "./useTrackFocus";
 export type AddKeywordsMatrixAction = typeof addKeywordsMatrix;
 
 export type SearchInsightsDrawerHostProps = SearchInsightsDrawerActions & {
-  addKeywordsAction: AddKeywordsMatrixAction;
+  addKeywordsAction?: AddKeywordsMatrixAction;
   canCreateKeyword: boolean;
   children: ReactNode;
   comparison?: string;
-  loadTrackDialogAction: LoadSearchInsightsTrackDialogAction;
+  loadTrackDialogAction?: LoadSearchInsightsTrackDialogAction;
   period: string;
   projectId: string;
   property: string;
@@ -88,7 +88,7 @@ export function SearchInsightsDrawerHost({
   const [namedQueryCounts, setNamedQueryCounts] = useState({ band: 0, overlap: 0 });
 
   async function confirm(query: string, choice: TrackQueryConfirm) {
-    if (!trackDialog) return;
+    if (!trackDialog || !addKeywordsAction) return;
     // One entry per write in flight: two rows started together must each keep their own label.
     setAdding((current) => new Set(current).add(query));
     try {
@@ -152,6 +152,7 @@ export function SearchInsightsDrawerHost({
 
   /** The click that opens the dialog is also what the caret returns to once it closes. */
   function startTrack(query: string, source: "drawer" | "row") {
+    if (!canCreateKeyword || !loadTrackDialogAction || !addKeywordsAction) return;
     focus.capture();
     setTarget(query);
     track("search_insights_track_clicked", { source });
@@ -179,6 +180,7 @@ export function SearchInsightsDrawerHost({
           drawers.open({ kind: "list", which });
         },
         openPage: (row) => drawers.open({ kind: "page", path: row.path, url: row.url }),
+        pageProperty: property,
         openQuery: (row) => drawers.open({ kind: "query", query: row.query }),
         track: (row) => startTrack(row.query, "row"),
         tracked,
@@ -189,7 +191,7 @@ export function SearchInsightsDrawerHost({
         adding={adding}
         back={drawers.back}
         bodyRef={drawers.bodyRef}
-        canTrack={canCreateKeyword}
+        canTrack={Boolean(canCreateKeyword && addKeywordsAction && loadTrackDialogAction)}
         counts={counts}
         entry={drawers.entry}
         frame={drawers.frame}

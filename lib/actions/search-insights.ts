@@ -74,9 +74,9 @@ export type SearchInsightsPropertiesResult = {
 // The stored option label already embeds the property type, and the picker renders that type as
 // its own pill, so the option is rebuilt from `kind` instead of reusing the composed label.
 function propertyOption(option: GooglePropertyOption): SearchInsightsPropertyOption {
-  const kind = option.kind === "domain" ? "domain" : "url-prefix";
+  const kind = option.kind === "ga4" ? "url-prefix" : option.kind;
   return {
-    displayName: propertyDisplayName(option.value),
+    displayName: kind === "platform" ? option.label : propertyDisplayName(option.value),
     kind,
     kindLabel: PROPERTY_KIND_LABELS[kind],
     permissionLevel: option.permissionLevel,

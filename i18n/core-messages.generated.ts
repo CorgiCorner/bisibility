@@ -1505,6 +1505,39 @@ export type CoreMessages = {
         readonly title: "Email provider not configured";
       };
     };
+    readonly alertEvaluation: {
+      readonly aiMax: "AI Search max";
+      readonly aiP95: "AI Search p95";
+      readonly bytes: "{value, number} B";
+      readonly capDetail: "{stored, number} of {matching, number} items stored";
+      readonly capHits: "Item cap hits";
+      readonly description: "Review AI Search evaluation outcomes, property freshness, and the size of stored alert evidence.";
+      readonly evidence: "Evidence size (7 days)";
+      readonly freshness: "Search Console property freshness";
+      readonly issues: "Recent failures, invalid rules and cap hits (7 days)";
+      readonly keywordMax: "Keyword max";
+      readonly keywordP95: "Keyword p95";
+      readonly largest: "Largest AI Search event: {rule} · {size}";
+      readonly lastSuccess: "Last success";
+      readonly never: "Not yet evaluated successfully";
+      readonly noIssues: "No failures, invalid rules or cap hits.";
+      readonly noProperties: "No active properties with enabled AI Search rules.";
+      readonly outcomes: {
+        readonly duplicate_prevented: "Duplicate prevented";
+        readonly failed: "Failed";
+        readonly fired: "Fired";
+        readonly no_match: "No match";
+        readonly skipped_cooldown_only: "All matches in cooldown";
+        readonly skipped_incomplete_data: "Incomplete data";
+        readonly skipped_invalid_params: "Invalid parameters";
+      };
+      readonly property: "Property";
+      readonly result: "Result";
+      readonly rule: "Rule";
+      readonly stale: "Older than 3 days";
+      readonly title: "Alert evaluations";
+      readonly unavailable: "Alert evaluation diagnostics are unavailable.";
+    };
     readonly announcements: {
       readonly cancel: "Cancel";
       readonly create: "New announcement";
@@ -3707,6 +3740,24 @@ export type CoreMessages = {
     readonly scheduleName: "Schedule name";
     readonly schedules: "Schedules";
     readonly schedulesUseAnExactConfigurationAndAnExplicit: "Schedules use an exact configuration and an explicit budget approval. Disabled schedules skip execution. Missed runs are never caught up automatically.";
+    readonly searchConsole: {
+      readonly clicks: "AI clicks";
+      readonly connect: "Connect Google Search Console";
+      readonly connectHint: "AI Search uses the Search Console property connected in Performance.";
+      readonly impressions: "AI impressions";
+      readonly open: "Open AI Search";
+      readonly overviewCaption: "Google reports traffic from AI Overviews and AI Mode. Engine and prompt filters apply only to synthetic prompt tracking.";
+      readonly share: "AI share of Web Search";
+      readonly shareDescription: "AI clicks as a share of all web clicks, on days both are stored.";
+      readonly sourceColumns: {
+        readonly clicks: "GSC AI clicks";
+        readonly impressions: "GSC AI impressions";
+      };
+      readonly sourcesCaption: "Search Console metrics are for owned URLs in the selected period. Engine and prompt filters only affect citations.";
+      readonly title: "Google AI Search (Search Console)";
+      readonly unavailable: "-";
+      readonly waiting: "No AI Search data for this period yet.";
+    };
     readonly searchResultsNotCitedInTheAnswerAre: "Search results not cited in the answer are excluded. Brand alias matches are heuristic observations, not sentiment or ranking metrics.";
     readonly selectedPrompts: "{count, number} prompts selected";
     readonly source: "Source";
@@ -3808,6 +3859,39 @@ export type CoreMessages = {
       readonly suppressed: "Suppressed by daily delivery-batch limit";
     };
     readonly drawer: {
+      readonly aiSearch: {
+        readonly activePropertyRequired: "Choose an active website property.";
+        readonly chooseProperty: "Choose target";
+        readonly days: "{days, number} days";
+        readonly direction: {
+          readonly drop: "Drop";
+          readonly rise: "Rise";
+        };
+        readonly directionLabel: "Direction";
+        readonly errors: {
+          readonly direction: "Choose a direction.";
+          readonly metric: "Choose a metric.";
+          readonly minimum: "Enter a whole number from 0 to {max, number}.";
+          readonly threshold: "Enter a whole percentage from 1 to {max, number}.";
+          readonly window: "Choose a 7- or 28-day window.";
+        };
+        readonly help: "A page triggers this rule if it meets the minimum traffic in the earlier period and the metric changes by at least the threshold in the selected direction. CTR change is relative, not measured in percentage points.";
+        readonly metric: {
+          readonly clicks: "Clicks";
+          readonly ctr: "CTR";
+          readonly impressions: "Impressions";
+        };
+        readonly metricLabel: "Metric";
+        readonly minimum: {
+          readonly clicks: "Minimum clicks in the earlier period";
+          readonly impressions: "Minimum impressions in the earlier period";
+        };
+        readonly period: "Evaluated after sync, separately for each page and search type.";
+        readonly property: "Property";
+        readonly threshold: "Threshold (%)";
+        readonly title: "AI Search metric change";
+        readonly windowLabel: "Comparison window";
+      };
       readonly allMarkets: "All markets";
       readonly alreadyCreated: "This rule was already created. Your edits are still here.";
       readonly alwaysOn: "always on";
@@ -3909,6 +3993,23 @@ export type CoreMessages = {
       readonly actionSerpFeature: "Inspect the SERP feature and adjust the page snippet if needed.";
       readonly actionUrlMismatch: "Review the ranking page against the target URL.";
       readonly addKeyword: "Add keyword";
+      readonly aiSearch: {
+        readonly counts: "{metric, select, clicks {Clicks: {before} → {after}} impressions {Impressions: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}";
+        readonly deliveryAction: "Open Alerts to review the affected pages.";
+        readonly deliveryMore: "+{count, number} more pages in Alerts";
+        readonly deliveryPage: "{page} · {values}";
+        readonly deliverySubject: "{property} ({surface})";
+        readonly digestBody: "{title} · Preview from {surface}: {page} · {values}";
+        readonly digestTitle: "{count, number} AI Search alerts";
+        readonly more: "+{count, number} more pages";
+        readonly period: "{previous} vs {current}";
+        readonly surface: {
+          readonly discover: "Discover";
+          readonly web: "Web";
+          readonly webMultimodal: "Web (multimodal)";
+        };
+        readonly title: "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped} rise {AI Search clicks rose} other {AI Search metric change}}} impressions {{direction, select, drop {AI Search impressions dropped} rise {AI Search impressions rose} other {AI Search metric change}}} ctr {{direction, select, drop {AI Search CTR dropped} rise {AI Search CTR rose} other {AI Search metric change}}} other {AI Search metric change}}";
+      };
       readonly all: "All";
       readonly attempt: "{channel} {status}{endpoint, select, none {} other { ({endpoint})}}{error, select, none {} other {: {error}}} / {when}";
       readonly attemptStatusFailed: "Failed";
@@ -3931,6 +4032,11 @@ export type CoreMessages = {
       readonly deliveryCounts: "{accepted, plural, one {#} other {#}}/{total, number} accepted ({failed, plural, one {# failed} other {# failed}}, {unknown, plural, one {# unknown} other {# unknown}})";
       readonly deviceDesktop: "Desktop";
       readonly deviceMobile: "Mobile";
+      readonly digestLabels: {
+        readonly condition: "Condition";
+        readonly project: "Project";
+        readonly rule: "Rule";
+      };
       readonly empty: "No alerts match this filter.";
       readonly facetAddFeedFilter: "Add feed filter";
       readonly facetAddFilter: "Add filter";
@@ -3988,6 +4094,8 @@ export type CoreMessages = {
       readonly urgent: "Urgent";
     };
     readonly rules: {
+      readonly aiSearchCondition: "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped · {percent, number}%} rise {AI Search clicks rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} impressions {{direction, select, drop {AI Search impressions dropped · {percent, number}%} rise {AI Search impressions rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} ctr {{direction, select, drop {AI Search CTR dropped · {percent, number}%} rise {AI Search CTR rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} other {AI Search metric change · {percent, number}%}}";
+      readonly aiSearchPeriod: "{days, number} days";
       readonly allMarkets: "All markets";
       readonly conditionChangePct: "Position changes by {percent, number}%";
       readonly conditionCompetitor: "{domain} ranks above you";
@@ -5962,6 +6070,7 @@ export type CoreMessages = {
       readonly permissionFull: "Full user";
       readonly permissionOwner: "Owner";
       readonly permissionRestricted: "Restricted user";
+      readonly platformProperty: "Platform property";
       readonly propertyId: "Property ID";
       readonly propertySelectionUnavailable: "Property selection is unavailable.";
       readonly reconnect: "Reconnect account";
@@ -6338,6 +6447,16 @@ export type CoreMessages = {
     readonly visibility: "Visibility";
   };
   readonly projectPages: {
+    readonly aiSearch: {
+      readonly aiClicks: "AI clicks";
+      readonly aiCtr: "AI CTR";
+      readonly aiImpressions: "AI impressions";
+      readonly all: "All pages";
+      readonly cited_with_clicks: "Cited in AI + AI clicks";
+      readonly filtersLabel: "Filter pages by signal";
+      readonly high_impressions_low_ctr: "High AI impressions, low CTR";
+      readonly source: "Google AI Search (Search Console)";
+    };
     readonly bulk: {
       readonly add: "Tag selected";
       readonly check: "Check Core Web Vitals";
@@ -10205,6 +10324,88 @@ export type CoreMessages = {
     };
   };
   readonly projectSearchInsights: {
+    readonly aiSearch: {
+      readonly archivedNote: "Archived property: stored days only. Live country and device breakdowns are unavailable.";
+      readonly backToActive: "Back to active property";
+      readonly breakdownTitle: "Breakdown";
+      readonly chartAria: "Daily AI Search chart";
+      readonly chartBoth: "Both";
+      readonly chartEmpty: "No AI clicks or impressions in this window.";
+      readonly chartFloor: "Google reports generative AI metrics from {date}.";
+      readonly chartImpressions: "Impressions {value}";
+      readonly chartSeries: "AI clicks";
+      readonly chartTitle: "AI Search daily trend";
+      readonly colChange: "Click change";
+      readonly colClicks: "Clicks";
+      readonly colCountry: "Country";
+      readonly colCtr: "CTR";
+      readonly colDevice: "Device";
+      readonly colImpressions: "Impressions";
+      readonly colPage: "Page";
+      readonly colSignal: "Signal";
+      readonly colWebShare: "% of Web clicks";
+      readonly deltaNew: "New";
+      readonly deltaNoData: "No data";
+      readonly deltaPoints: "{value} pp";
+      readonly description: "Clicks, impressions and CTR from AI Overviews and AI Mode, as reported by Search Console. Google does not report queries or average position for these results.";
+      readonly deviceDesktop: "Desktop";
+      readonly deviceMobile: "Mobile";
+      readonly deviceTablet: "Tablet";
+      readonly drawerDays: "{count, plural, one {# stored day} other {# stored days}} in this window";
+      readonly drawerShare: "{value} of this page's web clicks";
+      readonly drawerSourceNote: "Search Console does not report queries or average position for AI Search.";
+      readonly drawerTitle: "Google AI Search";
+      readonly drawerTrend: "AI clicks per day (last 14 days)";
+      readonly filterPages: "Filter pages";
+      readonly kpiClicks: "AI clicks";
+      readonly kpiCtr: "AI CTR";
+      readonly kpiImpressions: "AI impressions";
+      readonly kpiNoPrevious: "No previous period";
+      readonly kpiPrevious: "Previous period: {value}";
+      readonly kpiShare: "AI share of Web Search";
+      readonly kpiSource: "Search Console";
+      readonly liveActivationRequired: "Activate this project to load live breakdowns.";
+      readonly liveEmpty: "Google reported no rows for this breakdown.";
+      readonly liveFailed: "This breakdown could not be loaded.";
+      readonly liveLoading: "Loading from Search Console…";
+      readonly liveNeedsReauth: "Reconnect Search Console to load this breakdown.";
+      readonly liveNote: "Read live from Search Console and cached for a few hours.";
+      readonly liveRateLimited: "Search Console is busy. Try again in a few minutes.";
+      readonly liveRetry: "Try again";
+      readonly liveUnavailable: "Live breakdowns are available for the active, connected property only.";
+      readonly noPropertyAction: "Open Performance";
+      readonly noPropertyDescription: "AI Search uses the Search Console property connected in Performance.";
+      readonly noPropertyTitle: "Connect Google Search Console";
+      readonly openPage: "Open details for {page}";
+      readonly pagesEmpty: "No pages match this filter.";
+      readonly pagesLimit: "Showing the top {count} pages by AI clicks.";
+      readonly pagesPending: "Page rows are still syncing for this window.";
+      readonly periodDays: "{days, plural, one {# day} other {# days}}";
+      readonly periodLabel: "Period";
+      readonly propertyLabel: "Property: {property}";
+      readonly shareCaption: "AI clicks as a share of all web clicks, on days both are stored.";
+      readonly shareImpressions: "{value} of Web Search impressions";
+      readonly shareUnavailable: "AI share requires comparable overall data for this surface.";
+      readonly signalAll: "All";
+      readonly signalCount: "{label} ({count})";
+      readonly signalDropping: "Dropping";
+      readonly signalFilterLabel: "Filter pages by signal";
+      readonly signalLowCtr: "Low CTR";
+      readonly signalRising: "Rising";
+      readonly subsetNote: "AI Search is a subset of Web Search. Web totals already include AI Overviews and AI Mode.";
+      readonly surfaceDescription: "Clicks, impressions and CTR for this surface, as reported by Search Console.";
+      readonly surfaceDiscover: "Discover";
+      readonly surfaceLabel: "Search surface";
+      readonly surfaceWeb: "Web";
+      readonly surfaceWebMultimodal: "Web (multimodal)";
+      readonly tabCountries: "Countries";
+      readonly tabDevices: "Devices";
+      readonly tabPages: "Top pages";
+      readonly title: "Google AI Search";
+      readonly waitingDescription: "Bisibility reads AI Overviews and AI Mode data once a day. Google reports these metrics from {date}.";
+      readonly waitingTitle: "Waiting for the first AI Search sync";
+      readonly windowLabel: "Finalized days {start} to {end}";
+    };
     readonly body: {
       readonly noTraffic: "Google reported no search traffic for this property in this window.";
       readonly queriesWithheld: "Google named no queries in this window. The traffic in Top pages is real - its query text is withheld for privacy.";
@@ -10221,6 +10422,7 @@ export type CoreMessages = {
       readonly averagePosition: "Avg pos";
       readonly avgPositionTip: "Average position in Google's results over the selected window, weighted by impressions. Decimals because it is an average, not a single rank.";
       readonly backfillSyncTitle: "The {months, plural, one {#-month} other {#-month}} import is still running. A manual sync queues behind it and would spend load quota twice.";
+      readonly backToAiSearch: "Back to AI Search";
       readonly cancel: "Cancel";
       readonly chooseProperty: "Choose a property";
       readonly clicks: "Clicks";
@@ -10409,6 +10611,10 @@ export type CoreMessages = {
       readonly periodMenuLabel: "Comparison window";
       readonly periodPacificTooltip: "Google finalizes days in Pacific time";
       readonly periodReadyIn: "ready in ~{eta}";
+      readonly platformIndexingDescription: "This tab requires a website property. Use Performance or AI Search to view platform data.";
+      readonly platformIndexingTitle: "Unavailable for platform properties";
+      readonly platformProperties: "Platform properties";
+      readonly platformProperty: "Platform property";
       readonly prefixTip: "Covers only URLs starting with this exact address.";
       readonly propertiesEmpty: "No properties on this account.";
       readonly propertiesFailed: "Properties could not be loaded. Try again.";
@@ -10583,6 +10789,7 @@ export type CoreMessages = {
       readonly yearOverYearNeeds: "Needs {required, plural, one {# month} other {# months}} of history - {imported, number} of {target, number} imported";
     };
     readonly indexing: {
+      readonly aiSearch: "AI Search";
       readonly allChanges: "All changes";
       readonly allSitemaps: "All sitemaps";
       readonly allStates: "All indexing states";
@@ -13282,6 +13489,26 @@ export type CoreMessages = {
       readonly unknown: "Charge not confirmed";
       readonly wallet: "Available: {amount}";
     };
+    readonly aiSearch: {
+      readonly clicks: "AI clicks";
+      readonly compareTitle: "AI Search changes";
+      readonly compareUnavailable: "AI page data is incomplete for these windows.";
+      readonly ctr: "AI CTR";
+      readonly empty: "No AI clicks or impressions in this window.";
+      readonly importing: "AI Search data is still importing.";
+      readonly impressions: "AI impressions";
+      readonly new: "New";
+      readonly noData: "No data";
+      readonly noProperty: "Connect Google Search Console";
+      readonly openReport: "Open report";
+      readonly points: "{value} pp";
+      readonly previous: "vs. the previous equal window";
+      readonly share: "AI share of Web Search";
+      readonly subset: "AI Search is a subset of Web Search. Never add it to Web Search totals.";
+      readonly title: "Google AI Search";
+      readonly topPages: "Top pages";
+      readonly topRiser: "Top rising page";
+    };
     readonly analyticsConsent: {
       readonly actions: {
         readonly acceptAll: "Accept all";
@@ -13996,6 +14223,10 @@ export type CoreMessages = {
       readonly widgetLoadOnSave: "Save this layout to load the section data.";
       readonly widgetNoData: "No data to display";
       readonly widgets: {
+        readonly ai_search_gsc: {
+          readonly description: "Clicks, impressions and CTR from AI Overviews and AI Mode, as reported by Search Console. Google does not report queries or average position for these results.";
+          readonly label: "AI Search (GSC)";
+        };
         readonly by_market: {
           readonly description: "Read separate market reports within the shared range and filters.";
           readonly label: "By market";
@@ -15881,6 +16112,12 @@ export type CoreMessages = {
         readonly resolvedTitle: "{provider} account verified";
         readonly restricted: "Check the provider account permissions in Providers.";
         readonly title: "{provider} connection paused";
+      };
+      readonly aiSearch: {
+        readonly counts: "{metric, select, clicks {Clicks: {before} → {after}} impressions {Impressions: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}";
+        readonly more: "More pages ({count, number})";
+        readonly period: "{previous} vs {current}";
+        readonly title: "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped} rise {AI Search clicks rose} other {AI Search metric change}}} impressions {{direction, select, drop {AI Search impressions dropped} rise {AI Search impressions rose} other {AI Search metric change}}} ctr {{direction, select, drop {AI Search CTR dropped} rise {AI Search CTR rose} other {AI Search metric change}}} other {AI Search metric change}}";
       };
       readonly allNotifications: "All notifications";
       readonly allTab: "All";

@@ -1,5 +1,6 @@
 import { DeliveryHttpError } from "@/lib/alerts/delivery-http-error";
 import { PRIVATE_NETWORK_WEBHOOK_ERROR } from "@/lib/alerts/webhook-target";
+import * as alertService from "@/lib/api/alert-service";
 import { unwrapCapacityResult } from "@/lib/capacity/action";
 import { decryptSecret } from "@/lib/providers/crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,6 +9,7 @@ import {
   createKeywordAlertRule,
   deleteAlertRule,
   deleteWebhookEndpoint,
+  setAlertRuleEnabled,
   testWebhookEndpoint,
   updateAlertRule,
   upsertWebhookEndpoint,
@@ -51,6 +53,7 @@ const mocks = vi.hoisted(() => {
     keyword: { findMany: vi.fn() },
     project: { findFirst: vi.fn() },
     projectMarket: { findMany: vi.fn() },
+    searchInsightsPropertyRegistry: { findFirst: vi.fn() },
     slackConnection: { findUnique: vi.fn(), update: vi.fn() },
     tag: { findMany: vi.fn() },
     user: { findMany: vi.fn(), findUnique: vi.fn() },
@@ -131,6 +134,7 @@ function mockProject() {
 
 describe("alert actions", () => {
   beforeEach(() => {
+    vi.restoreAllMocks();
     vi.clearAllMocks();
     vi.unstubAllEnvs();
     mockActor("admin");
@@ -157,6 +161,87 @@ describe("alert actions", () => {
     await expect(createAlertRule({ name: "", projectId: projectPublicId })).rejects.toThrow();
 
     expect(mocks.requireSession).not.toHaveBeenCalled();
+  });
+
+  it("does not enable an AI Search rule before the worker rollout", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "false");
+    mocks.prisma.alertRule.findFirst.mockResolvedValue({
+      conditionType: "ai_search_metric_change",
+      targetType: "search_property",
+      enabled: false,
+      id: "rule_1",
+      publicId: rulePublicId,
+    });
+    await expect(
+      setAlertRuleEnabled({ enabled: true, ruleId: rulePublicId, projectId: projectPublicId }),
+    ).rejects.toThrow("AI Search alert rules are not enabled");
+    expect(mocks.prisma.alertRule.update).not.toHaveBeenCalled();
+  });
+
+  it("rejects AI Search enabling through the edit action before hitting the service", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "false");
+    const update = vi.spyOn(alertService, "updateAlertRuleRecord");
+    await expect(
+      updateAlertRule({
+        conditionType: "ai_search_metric_change",
+        enabled: true,
+        name: "AI Search",
+        projectId: projectPublicId,
+        ruleId: rulePublicId,
+        targetType: "search_property",
+        targetKey: "sc-domain:example.com",
+      }),
+    ).rejects.toThrow("AI Search alert rules are not enabled");
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("preserves omitted AI Search settings and validates against the stored direction", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "true");
+    const saved = {
+      changePct: 300,
+      direction: "rise",
+      metric: "ctr",
+      minVolume: 0,
+      windowDays: 28,
+    };
+    const input = {
+      conditionType: "ai_search_metric_change",
+      name: "Rising CTR",
+      projectId: projectPublicId,
+      ruleId: rulePublicId,
+      targetKey: "sc-domain:example.com",
+      targetType: "search_property",
+      changePct: 350,
+    };
+    mocks.prisma.alertRule.findFirst.mockResolvedValue({
+      ...saved,
+      id: "rule_1",
+      publicId: rulePublicId,
+      conditionType: input.conditionType,
+    });
+    mocks.prisma.searchInsightsPropertyRegistry.findFirst.mockResolvedValue({
+      propertyKey: input.targetKey,
+    });
+    mocks.prisma.alertRule.update.mockResolvedValue({ publicId: rulePublicId });
+    await updateAlertRule(input);
+    expect(mocks.prisma.alertRule.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ ...saved, changePct: 350 }) }),
+    );
+  });
+
+  it("rejects AI Search creation at the action before hitting the service", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "false");
+    const create = vi.spyOn(alertService, "createAlertRuleRecord");
+    await expect(
+      createAlertRule({
+        conditionType: "ai_search_metric_change",
+        name: "AI Search",
+        projectId: projectPublicId,
+        targetType: "search_property",
+        targetKey: "sc-domain:example.com",
+      }),
+    ).rejects.toThrow("AI Search alert rules are not enabled");
+    expect(create).not.toHaveBeenCalled();
   });
 
   it("creates a keyword-targeted rule only after target ownership is verified", async () => {

@@ -125,6 +125,7 @@ export function AiVisibilitySourcesView({
                 onSetType={onSetType}
                 pending={pending}
                 rows={rows}
+                searchConsoleConnected={model.searchConsoleConnected}
                 totalAnswers={sources.totalAnswers}
               />
             </div>

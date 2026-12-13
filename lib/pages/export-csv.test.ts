@@ -48,3 +48,14 @@ it.each([
     `tags\n${expected}`,
   );
 });
+
+it("exports AI values beside Web clicks and leaves missing AI values blank", () => {
+  const rows = [
+    pageRow({ aiSearch: { clicks: 3, ctr: 0.015, impressions: 200 } }),
+    pageRow(),
+    pageRow({ aiSearch: { clicks: 0, ctr: null, impressions: 0 } }),
+  ];
+  expect(
+    projectPagesCsv(rows, ["clicks", "aiClicks", "aiImpressions", "aiCtr"], connectedSources()),
+  ).toBe("clicks,ai_clicks,ai_impressions,ai_ctr\n8,3,200,0.015\n8,,,\n8,0,0,");
+});

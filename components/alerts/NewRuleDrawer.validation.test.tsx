@@ -43,21 +43,22 @@ it("keeps validation slots mounted, associates the name error and blocks invalid
     />,
   );
   const name = screen.getByRole("textbox", { name: "Rule name" });
-  const nameSlot = document.getElementById("alert-rule-name-error");
-  const actionSlot = screen.getByTestId("alert-rule-action-error");
-  expect(nameSlot).toHaveClass("h-8", "overflow-y-auto");
-  expect(actionSlot).toHaveClass("h-14", "overflow-y-auto");
+  // No space is reserved for messages: they appear only with an error.
+  expect(document.getElementById("alert-rule-name-error")).toBeNull();
+  expect(screen.queryByTestId("alert-rule-action-error")).toBeNull();
+  expect(name).not.toHaveAttribute("aria-describedby");
   fireEvent.change(name, { target: { value: "" } });
   fireEvent.click(screen.getByRole("button", { name: "Create paused" }));
   await waitFor(() => expect(name).toHaveAttribute("aria-invalid", "true"));
   expect(name).toHaveAccessibleDescription("Name the rule.");
-  expect(document.getElementById("alert-rule-name-error")).toBe(nameSlot);
+  expect(name.closest("[data-form-field]")).toContainElement(
+    document.getElementById("alert-rule-name-error"),
+  );
   expect(screen.getByRole("alert")).toHaveTextContent("Name the rule.");
   expect(create).not.toHaveBeenCalled();
   fireEvent.change(name, { target: { value: "app-ux-test-rule" } });
   await waitFor(() => expect(name).toHaveAttribute("aria-invalid", "false"));
-  expect(nameSlot).toBeEmptyDOMElement();
-  expect(screen.getByTestId("alert-rule-action-error")).toBe(actionSlot);
+  expect(document.getElementById("alert-rule-name-error")).toBeNull();
 });
 
 it("confirms a dirty drawer close and preserves edits when cancelled", async () => {

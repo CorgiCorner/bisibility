@@ -49,3 +49,7 @@ export type SearchInsightsBackfillWorkflowResult = {
 export type SearchInsightsSyncWorkflowInput = {
   projectId?: string;
 };
+
+export function searchInsightsAiSyncWorkflowId(projectId: string) {
+  return `search-insights-ai-sync:${projectId}`;
+}

@@ -77,6 +77,20 @@ describe("push delivery", () => {
     expect(mocks.deleteInvalid).toHaveBeenCalledWith("bb");
   });
 
+  it("uses each recipient's locale for localized message factories", async () => {
+    const sender = fakeSender({});
+    mocks.recipients.mockResolvedValue([
+      { environment: "production", locale: "pl", token: "aa", userId: "u1" },
+      { environment: "sandbox", locale: "ja", token: "bb", userId: "u2" },
+    ]);
+    const render = vi.fn(async (locale?: string) => ({ ...message, title: locale ?? "en" }));
+    await expect(deliverPushToProject(sender, "project_1", render)).resolves.toMatchObject({
+      sent: 2,
+    });
+    expect(sender.send).toHaveBeenNthCalledWith(1, "aa", "production", { ...message, title: "pl" });
+    expect(sender.send).toHaveBeenNthCalledWith(2, "bb", "sandbox", { ...message, title: "ja" });
+  });
+
   it("reports retryable failures without hiding sent devices", async () => {
     const sender = fakeSender({
       aa: { kind: "retryable", reason: "TooManyRequests" },

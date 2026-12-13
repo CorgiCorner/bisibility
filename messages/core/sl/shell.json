@@ -169,6 +169,12 @@
         "billing": "Preverite plačilo ali razpoložljivo zmogljivost računa pri ponudniku v razdelku Ponudniki.",
         "credentials": "Prosite lastnika projekta, da posodobi poverilnice ponudnika v razdelku Ponudniki.",
         "restricted": "Preverite dovoljenja računa pri ponudniku v razdelku Ponudniki."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · padec metrike Kliki} rise {AI Search · rast metrike Kliki} other {Sprememba metrike AI Search}}} impressions {{direction, select, drop {AI Search · padec metrike Prikazi} rise {AI Search · rast metrike Prikazi} other {Sprememba metrike AI Search}}} ctr {{direction, select, drop {AI Search · padec metrike CTR} rise {AI Search · rast metrike CTR} other {Sprememba metrike AI Search}}} other {Sprememba metrike AI Search}}",
+        "period": "{previous} v primerjavi z obdobjem {current}",
+        "counts": "{metric, select, clicks {Kliki: {before} → {after}} impressions {Prikazi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Dodatne strani ({count, number})"
       }
     },
     "operations": {

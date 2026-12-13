@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { deploymentMode } from "@/lib/deployment/deployment";
 import type { Role } from "@/lib/generated/prisma/client";
 import { resolveOwnersPaidCoverage } from "@/lib/operations/access-extension";
+import { readStoredGscProperty } from "@/lib/providers/analytics/gsc-credentials";
 import type { ProjectRef } from "@/lib/routing/app-path";
 import { cache } from "react";
 import {
@@ -43,6 +44,29 @@ const perRequestCache: typeof cache = typeof cache === "function" ? cache : (fn)
 
 type ListedWorkspace = Awaited<ReturnType<typeof listWorkspaces>>[number];
 
+async function loadOverviewGsc(projectIds: string[], since: Date) {
+  // REST/MCP can replace a connection before the Search Console registry is reconciled.
+  const connections = await prisma.providerConnection.findMany({
+    where: { projectId: { in: projectIds }, provider: "gsc" },
+    select: { projectId: true, credentialsEncrypted: true, status: true },
+  });
+  const properties = connections.flatMap(({ projectId, credentialsEncrypted }) => {
+    const property = readStoredGscProperty(credentialsEncrypted);
+    return property ? [{ projectId, property: property.value }] : [];
+  });
+  const daily = properties.length
+    ? await prisma.searchAnalyticsDaily.findMany({
+        where: { OR: properties, date: { gte: since }, searchType: "web" },
+        orderBy: { date: "asc" },
+        select: { projectId: true, date: true, clicks: true, impressions: true, position: true },
+      })
+    : [];
+  const connected = new Set(
+    connections.filter(({ status }) => status === "connected").map(({ projectId }) => projectId),
+  );
+  return { connected, daily };
+}
+
 async function hydrateProjectsOverview(
   workspaces: ListedWorkspace[],
   now: Date,
@@ -67,8 +91,7 @@ async function hydrateProjectsOverview(
     backlinks,
     drChecks,
     audits,
-    gscDaily,
-    gscConns,
+    { daily: gscDaily, connected: gscSet },
     ownConns,
     metricPoints,
     paidOwnerIds,
@@ -115,15 +138,7 @@ async function hydrateProjectsOverview(
       orderBy: { createdAt: "desc" },
       select: { projectId: true, body: true },
     }),
-    prisma.searchAnalyticsDaily.findMany({
-      where: { projectId: { in: projectIds }, date: { gte: gscSince }, searchType: "web" },
-      orderBy: { date: "asc" },
-      select: { projectId: true, date: true, clicks: true, impressions: true, position: true },
-    }),
-    prisma.providerConnection.findMany({
-      where: { projectId: { in: projectIds }, provider: "gsc", status: "connected" },
-      select: { projectId: true },
-    }),
+    loadOverviewGsc(projectIds, gscSince),
     prisma.providerConnection.findMany({
       where: {
         projectId: { in: projectIds },
@@ -154,7 +169,6 @@ async function hydrateProjectsOverview(
       : Promise.resolve(new Set<string>()),
   ]);
 
-  const gscSet = new Set(gscConns.map((c) => c.projectId));
   const ownKeySet = new Set(ownConns.map((c) => c.projectId));
 
   return workspaces.map((ws) => {

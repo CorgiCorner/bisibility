@@ -43,7 +43,7 @@ export function RevokeSessionButton({
     <span className="flex flex-col items-end gap-1">
       <button
         aria-label={failed ? t("retryRevokeAriaLabel") : t("revokeAriaLabel")}
-        className="flex-none rounded-control border border-border-control bg-bg-elev px-[11px] py-1.5 text-[11.5px] font-semibold text-fg-muted hover:border-accent hover:text-accent-text disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-fg-muted"
+        className="flex-none rounded-control border border-border-control bg-bg-elev px-[11px] py-1.5 text-[11.5px] font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-fg-muted"
         disabled={isPending}
         onClick={onClick}
         type="button"

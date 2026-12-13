@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konversiolähde"
     },
+    "aiSearch": {
+      "title": "Googlen tekoälyhaku",
+      "clicks": "AI-klikkaukset",
+      "impressions": "AI-näyttökerrat",
+      "ctr": "AI-CTR",
+      "share": "Tekoälyn osuus verkkohausta",
+      "points": "{value} pp",
+      "noData": "Ei tietoja",
+      "new": "Uusi",
+      "noProperty": "Yhdistä Google Search Console",
+      "empty": "Tässä aikavälissä ei ole AI-klikkauksia tai näyttökertoja.",
+      "topPages": "Kärkisivut",
+      "previous": "verrattuna edelliseen yhtä pitkään jaksoon",
+      "topRiser": "Eniten noussut sivu",
+      "compareTitle": "Muutokset AI Searchissa",
+      "compareUnavailable": "AI Searchin sivutiedot ovat puutteelliset näiltä jaksoilta.",
+      "subset": "AI Search on verkkohaun osa. Älä lisää sen lukuja verkkohaun kokonaislukuihin.",
+      "importing": "AI Searchin tietojen tuonti on vielä kesken.",
+      "openReport": "Avaa raportti"
+    },
     "dashboardLayout": {
       "title": "Mukauta kojelautaa",
       "presentationOnly": "Vain henkilökohtainen näkymä. Ajastukset ja maksulliset tarkistukset eivät muutu.",
@@ -655,6 +675,10 @@
       "widgetError": "Tätä osiota ei voitu lukea. Muut osiot ovat yhä käytettävissä.",
       "span": "Leveys: {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Tekoälyhaku (GSC)",
+          "description": "Search Consolen raportoimat AI Overviews- ja AI Mode -tulosten klikkaukset, näyttökerrat ja CTR. Google ei ilmoita näille tuloksille hakukyselyjä eikä keskimääräistä sijaintia."
+        },
         "organic_kpis": {
           "label": "Orgaaniset mittarit",
           "description": "Lue tallennetut orgaaniset mittarit sekä niiden versio, kattavuus ja vertailukelpoinen joukko."

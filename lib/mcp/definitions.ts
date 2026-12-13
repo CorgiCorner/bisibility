@@ -1,6 +1,7 @@
 import "server-only";
 
 import { availableInspectionModes } from "@/lib/presence/budget-mode";
+import { aiSearchPerformanceTool } from "./ai-search-contract";
 import canonicalContract from "./canonical-contract.json";
 import { performanceTotalsTool } from "./performance-totals-contract";
 import type { McpToolDefinition } from "./types";
@@ -13,7 +14,8 @@ export function getMcpToolDefinitions(): McpToolDefinition[] {
   const mode = (settings?.inputSchema.properties as Record<string, { enum?: string[] }> | undefined)
     ?.budget_mode;
   if (mode) mode.enum = availableInspectionModes();
-  if (!tools.some((tool) => tool.name === performanceTotalsTool.name))
-    tools.push(structuredClone(performanceTotalsTool));
+  for (const addition of [performanceTotalsTool, aiSearchPerformanceTool]) {
+    if (!tools.some((tool) => tool.name === addition.name)) tools.push(structuredClone(addition));
+  }
   return tools;
 }

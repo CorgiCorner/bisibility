@@ -677,6 +677,49 @@ describe("SearchInsightsPropertyPicker", () => {
     expect(screen.getAllByRole("option", { name: /archive\.example\.com/i })).toHaveLength(1);
   });
 
+  it("lists platform options by handle and keeps AI filters when saving a platform", async () => {
+    const base = "/app/prj_1/search-console";
+    const platform = {
+      displayName: "YouTube · @Creator",
+      kind: "platform" as const,
+      kindLabel: "platform",
+      permissionLevel: "siteOwner",
+      value: "sc-creator-profile:example.com/channel/ChannelId",
+    };
+    setNavigationState({
+      pathname: base,
+      searchParams: new URLSearchParams(
+        "tab=ai-search&surface=discover&period=90&property=sc-domain%3Aexample.com",
+      ),
+    });
+    const selectPropertyAction = vi
+      .fn()
+      .mockResolvedValue({ property: platform.value, status: "saved" });
+    renderPicker({
+      loadPropertiesAction: vi.fn().mockResolvedValue({ properties: [...properties, platform] }),
+      selectPropertyAction,
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Search Console property" }));
+    const option = await screen.findByRole("option", { name: /YouTube · @Creator/ });
+    expect(option).toHaveTextContent("Platform property");
+    await userEvent.click(option);
+    await userEvent.click(screen.getByRole("button", { name: "Switch property" }));
+    expect(selectPropertyAction).toHaveBeenCalledWith({
+      projectId: "prj_1",
+      property: platform.value,
+    });
+    await waitFor(() => expect(routerMock.replace).toHaveBeenCalled());
+    const href = routerMock.replace.mock.lastCall?.[0];
+    const query = new URL(href, "https://example.com").searchParams;
+    expect(Object.fromEntries(query)).toEqual({
+      property: platform.value,
+      period: "90",
+      tab: "ai-search",
+      surface: "discover",
+    });
+  });
+
   it("saves a different property and refreshes the server render", async () => {
     const { selectPropertyAction } = renderPicker();
 

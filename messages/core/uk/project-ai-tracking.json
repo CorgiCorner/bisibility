@@ -547,6 +547,24 @@
       "tooMany": "Можна додати до 50 назв.",
       "couldNotSave": "Не вдалося зберегти ці назви.",
       "couldNotPreview": "Не вдалося переглянути ці назви."
+    },
+    "searchConsole": {
+      "title": "Пошук Google зі ШІ (Search Console)",
+      "clicks": "Кліки AI",
+      "impressions": "Покази AI",
+      "share": "Частка ШІ у вебпошуку",
+      "shareDescription": "Частка кліків із ШІ серед усіх кліків із вебпошуку за дні, для яких збережено обидва показники.",
+      "connect": "Підключити Google Search Console",
+      "connectHint": "AI Search використовує ресурс Search Console, підключений у розділі Ефективності.",
+      "open": "Відкрити пошук зі ШІ",
+      "waiting": "За цей період ще немає даних пошуку зі ШІ.",
+      "unavailable": "-",
+      "overviewCaption": "Google звітує про трафік з AI Overviews і AI Mode. Фільтри за моделлю та промптом діють лише для відстеження синтетичних промптів.",
+      "sourcesCaption": "Показники Search Console стосуються ваших URL за вибраний період. Фільтри за моделлю та промптом впливають лише на цитування.",
+      "sourceColumns": {
+        "clicks": "GSC Кліки AI",
+        "impressions": "GSC Покази AI"
+      }
     }
   }
 }

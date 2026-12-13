@@ -358,6 +358,16 @@
       "empty": "Eksportimiseks sobivaid lehti pole.",
       "tooLarge": "Selles vaates on üle {count, number} lehe. Kitsenda otsingut või filtreid ja ekspordi uuesti. Faili ei laaditud alla.",
       "failed": "Lehti ei õnnestunud eksportida. Proovi uuesti."
+    },
+    "aiSearch": {
+      "aiClicks": "AI klikid",
+      "aiImpressions": "AI näitamised",
+      "aiCtr": "AI-tulemuste CTR",
+      "all": "Kõik lehed",
+      "cited_with_clicks": "AI viited ja klikid",
+      "high_impressions_low_ctr": "Palju AI näitamisi, madal CTR",
+      "filtersLabel": "Filtreeri lehti signaali järgi",
+      "source": "Google'i AI-otsing (Search Console)"
     }
   }
 }

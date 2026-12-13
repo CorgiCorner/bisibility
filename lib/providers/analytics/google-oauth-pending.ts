@@ -38,7 +38,7 @@ import {
 } from "./google-failure";
 import { pendingGscContext } from "./google-oauth-pending-gsc-context";
 import { ga4PropertyOptions, gscPropertyOptions } from "./google-property-options";
-import { normalizeGa4PropertyId } from "./property-id";
+import { normalizeGa4PropertyId, normalizeGscProperty } from "./property-id";
 
 const GOOGLE_OAUTH_PENDING_COOKIE = "google_oauth_pending";
 export const GOOGLE_OAUTH_PENDING_TTL_MS = 10 * 60 * 1000;
@@ -190,7 +190,8 @@ export async function completePendingGooglePropertySelection(
     if (!normalized.ok) throw new Error(normalized.error.message);
     property = normalized.value;
   } else {
-    property = input.property.trim();
+    const normalized = normalizeGscProperty(input.property);
+    if (!normalized.ok) throw new Error(normalized.error.message);
     let sites: Awaited<ReturnType<typeof listGoogleSites>>;
     try {
       const accessToken = await refreshGoogleAccessToken(context.pending.refreshToken);
@@ -198,13 +199,11 @@ export async function completePendingGooglePropertySelection(
     } catch (error) {
       return googlePropertySaveFailure(context.pending.provider, error);
     }
-    const selected = sites.find(
-      (site) => site.siteUrl === property && site.permissionLevel !== "siteUnverifiedUser",
-    );
+    const selected = gscPropertyOptions(sites).find((site) => site.value === normalized.value);
     if (!selected) {
       throw new Error("Select a verified Search Console property from the connected account.");
     }
-    property = selected.siteUrl;
+    property = selected.value;
     permissionLevel = selected.permissionLevel;
   }
   const provider = context.pending.provider;

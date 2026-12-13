@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { AssistantModel } from "./model-config";
-import { assistantPromptBody } from "./provider-prompt";
+import { assistantPromptBody, assistantSystemPrompt } from "./provider-prompt";
 
 const model: AssistantModel = {
   id: "m",
@@ -92,4 +92,24 @@ test("signed reasoning leads the assistant turn that holds the tool calls", () =
       { type: "tool-call", toolCallId: "a", toolName: "read", input: {} },
     ],
   });
+});
+
+test("frames stored Google AI Search as a subset and supplies dates, Web share and top pages", () => {
+  const project = { name: "Example", domain: "example.com" };
+  const withoutData = assistantSystemPrompt(project, "byok");
+  expect(withoutData).not.toContain("Google AI Search");
+  const prompt = assistantSystemPrompt(project, "byok", undefined, {
+    clicks: 20,
+    impressions: 120,
+    ctr: 1 / 6,
+    shareOfWebClicks: 0.25,
+    topPages: [{ page: "https://example.com/guide", clicks: 12 }],
+    window: { start: "2026-11-01", end: "2026-11-28" },
+  });
+  expect(prompt).toContain(
+    "Google AI Search is a subset of Web Search. Never add AI Search metrics to Web Search totals.",
+  );
+  expect(prompt).toContain('"shareOfWebClicks":0.25');
+  expect(prompt).toContain('"topPages":[{"page":"https://example.com/guide","clicks":12}]');
+  expect(prompt).toContain('"start":"2026-11-01","end":"2026-11-28"');
 });

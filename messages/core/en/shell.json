@@ -169,6 +169,12 @@
         "billing": "Check the provider account payment or available capacity in Providers.",
         "credentials": "Ask a project owner to update the provider credentials in Providers.",
         "restricted": "Check the provider account permissions in Providers."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped} rise {AI Search clicks rose} other {AI Search metric change}}} impressions {{direction, select, drop {AI Search impressions dropped} rise {AI Search impressions rose} other {AI Search metric change}}} ctr {{direction, select, drop {AI Search CTR dropped} rise {AI Search CTR rose} other {AI Search metric change}}} other {AI Search metric change}}",
+        "period": "{previous} vs {current}",
+        "counts": "{metric, select, clicks {Clicks: {before} → {after}} impressions {Impressions: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "More pages ({count, number})"
       }
     },
     "operations": {

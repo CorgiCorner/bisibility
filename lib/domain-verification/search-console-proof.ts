@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { listGoogleSites, refreshGoogleAccessToken } from "@/lib/providers/analytics/google-client";
+import { parseGscProperty } from "@/lib/providers/analytics/gsc-property";
 import { decryptProviderCredentials } from "@/lib/providers/crypto";
 import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
 import { type CheckResult, domainApex, domainHost, matchesSearchProperty } from "./model";
@@ -37,9 +38,10 @@ export async function checkSearchConsoleProof(
   }
   if (!credentials.apiKey || !credentials.login) return { result: "missing", scope: null };
   const propertyKey = searchInsightsPropertyKey(credentials.login);
-  if (!propertyKey) return { result: "missing", scope: null };
+  const parsed = propertyKey ? parseGscProperty(propertyKey) : null;
+  if (!parsed || parsed.kind === "platform") return { result: "missing", scope: null };
   const property = await prisma.searchInsightsPropertyRegistry.findUnique({
-    where: { projectId_propertyKey: { projectId, propertyKey } },
+    where: { projectId_propertyKey: { projectId, propertyKey: parsed.value } },
   });
   if (property?.status !== "active") return { result: "missing", scope: null };
   try {
@@ -69,7 +71,7 @@ export async function checkSearchConsoleProof(
       matchesSearchProperty(domain, { ...property, permissionLevel }, host)
       ? {
           result: "verified",
-          scope: property.propertyKey.startsWith("sc-domain:") ? "domain" : `host:${host}`,
+          scope: parsed.kind === "domain" ? "domain" : `host:${host}`,
         }
       : { result: "missing", scope: null };
   } catch {

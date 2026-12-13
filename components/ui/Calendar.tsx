@@ -248,7 +248,7 @@ function MonthNavButton({
   return (
     <button
       aria-label={label}
-      className="grid h-7 w-7 place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted outline-none transition-colors hover:border-accent hover:text-fg focus-visible:border-accent disabled:pointer-events-none disabled:opacity-35"
+      className="grid h-7 w-7 place-items-center rounded-control border border-border-control bg-bg-elev text-fg-muted outline-none transition-colors hover:border-border-control-hover hover:text-fg focus-visible:border-accent disabled:pointer-events-none disabled:opacity-35"
       disabled={disabled}
       onClick={onClick}
       type="button"

@@ -31,6 +31,12 @@ describe("ops Slack payloads", () => {
     );
   });
 
+  it("redacts creator ids before forwarding diagnostic text", () => {
+    expect(redactOpsText(new Error("Rejected sc-creator-profile:example.com/@Creator"))).toBe(
+      "Rejected sc-creator-profile:<redacted>",
+    );
+  });
+
   it("formats capped Block Kit values as readable full-width sections", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("APP_VERSION", "1.2.3");

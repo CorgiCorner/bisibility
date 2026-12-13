@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Source de conversion"
     },
+    "aiSearch": {
+      "title": "Recherche IA de Google",
+      "clicks": "Clics IA",
+      "impressions": "Impressions IA",
+      "ctr": "CTR IA",
+      "share": "Part de l’IA dans la recherche Web",
+      "points": "{value} pt",
+      "noData": "Aucune donnée",
+      "new": "Nouveau",
+      "noProperty": "Connecter Google Search Console",
+      "empty": "Aucun clic ou impression IA dans cette période.",
+      "topPages": "Pages principales",
+      "previous": "par rapport à la période précédente de même durée",
+      "topRiser": "Page en plus forte hausse",
+      "compareTitle": "Évolutions dans AI Search",
+      "compareUnavailable": "Les données de pages d’AI Search sont incomplètes pour ces périodes.",
+      "subset": "AI Search est un sous-ensemble de la recherche Web. N’ajoutez jamais ses chiffres aux totaux de la recherche Web.",
+      "importing": "L’importation des données d’AI Search est toujours en cours.",
+      "openReport": "Ouvrir le rapport"
+    },
     "dashboardLayout": {
       "title": "Personnaliser le tableau de bord",
       "presentationOnly": "Affichage personnel uniquement. Les planifications et les vérifications payantes ne changent pas.",
@@ -655,6 +675,10 @@
       "widgetError": "Impossible de lire cette section. Les autres sections restent disponibles.",
       "span": "Largeur de {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Recherche IA (GSC)",
+          "description": "Clics, impressions et CTR issus d’AI Overviews et d’AI Mode, tels que rapportés par Search Console. Google ne fournit ni les requêtes ni la position moyenne pour ces résultats."
+        },
         "organic_kpis": {
           "label": "Métriques organiques",
           "description": "Lecture des métriques organiques enregistrées, avec leur version, leur couverture et la cohorte comparable."

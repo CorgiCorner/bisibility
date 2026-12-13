@@ -73,7 +73,9 @@ export async function updateAlertRuleById(ctx: ApiContext, ruleId: string) {
     rule_id: ruleId,
   });
   requireApiAlertRulePublicIds(input);
-  const rule = await runDomain(() => updateAlertRuleRecord(input, alertContext(ctx)));
+  const rule = await runDomain(() =>
+    updateAlertRuleRecord(input, { ...alertContext(ctx), keywordRulesOnly: true }),
+  );
   const resource = await runDomain(() =>
     alertRuleMutationResource(ctx.auth.project.id, requireApiPublicId(rule.publicId ?? "", "alr")),
   );
@@ -92,7 +94,10 @@ export async function deleteAlertRuleById(ctx: ApiContext, ruleId: string, proje
     rule_id: ruleId,
   });
   const result = await runDomain(() =>
-    deleteAlertRuleRecord({ ruleId: input.ruleId }, alertContext(ctx)),
+    deleteAlertRuleRecord(
+      { ruleId: input.ruleId },
+      { ...alertContext(ctx), keywordRulesOnly: true },
+    ),
   );
 
   return resourceResponse(snakeizeKeys(result), { headers: ctx.headers });
@@ -118,6 +123,7 @@ export async function markProjectTriggeredAlertsRead(ctx: ApiContext, projectId:
       actor: ctx.actor as NonNullable<ApiContext["actor"]>,
       auditActorId: ctx.actorId,
       projectId: ctx.auth.project.id,
+      subjectKind: "keyword",
     }),
   );
   return resourceResponse(snakeizeKeys(result), { headers: ctx.headers });
@@ -136,6 +142,7 @@ export async function muteProjectTriggeredAlert(
       alertId,
       auditActorId: ctx.actorId,
       projectId: ctx.auth.project.id,
+      subjectKind: "keyword",
     }),
   );
   return resourceResponse(snakeizeKeys(result), { headers: ctx.headers });

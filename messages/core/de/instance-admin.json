@@ -192,6 +192,39 @@
       "lagP50": "Verzögerung p50",
       "lagP95": "Verzögerung p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Ausgelöst",
+        "no_match": "Kein Treffer",
+        "skipped_invalid_params": "Ungültige Parameter",
+        "skipped_incomplete_data": "Unvollständige Daten",
+        "skipped_cooldown_only": "Alle Treffer in der Sperrfrist",
+        "duplicate_prevented": "Duplikat verhindert",
+        "failed": "Fehlgeschlagen"
+      },
+      "title": "Alarmauswertungen",
+      "description": "Ergebnisse der AI Search-Auswertung, Aktualität der Properties und Größe der gespeicherten Alarmdaten.",
+      "unavailable": "Diagnosedaten zur Alarmauswertung sind nicht verfügbar.",
+      "capHits": "Elementlimit erreicht",
+      "evidence": "Größe der Alarmdaten (7 Tage)",
+      "aiMax": "AI Search Maximum",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Keywords Maximum",
+      "keywordP95": "Keywords p95",
+      "largest": "Größtes AI Search-Ereignis: {rule} · {size}",
+      "issues": "Letzte Fehler, ungültige Regeln und Limitfälle (7 Tage)",
+      "noIssues": "Keine Fehler, ungültigen Regeln oder Limitfälle.",
+      "rule": "Regel",
+      "result": "Ergebnis",
+      "freshness": "Aktualität der Search Console-Properties",
+      "noProperties": "Keine aktiven Properties mit aktivierten AI Search-Regeln.",
+      "property": "Property",
+      "lastSuccess": "Letzter Erfolg",
+      "never": "Noch keine erfolgreiche Auswertung",
+      "stale": "Älter als 3 Tage",
+      "capDetail": "{stored, number} von {matching, number} Elementen gespeichert",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Zeiten in {timeZone}",
       "rankChecks": {

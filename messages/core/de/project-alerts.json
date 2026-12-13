@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} akzeptiert ({failed, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}, {unknown, plural, one {# unbekannt} other {# unbekannt}})",
       "attemptStatusPartial": "Teilweise",
       "acceptanceUnknown": "Annahme unbekannt",
-      "partialDelivery": "Teilweise angenommen"
+      "partialDelivery": "Teilweise angenommen",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Rückgang bei Klicks} rise {AI Search · Anstieg bei Klicks} other {Änderung einer AI Search-Kennzahl}}} impressions {{direction, select, drop {AI Search · Rückgang bei Impressionen} rise {AI Search · Anstieg bei Impressionen} other {Änderung einer AI Search-Kennzahl}}} ctr {{direction, select, drop {AI Search · Rückgang bei CTR} rise {AI Search · Anstieg bei CTR} other {Änderung einer AI Search-Kennzahl}}} other {Änderung einer AI Search-Kennzahl}}",
+        "period": "{previous} im Vergleich zu {current}",
+        "counts": "{metric, select, clicks {Klicks: {before} → {after}} impressions {Impressionen: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search-Warnungen ({count, number})",
+        "digestBody": "{title} · Vorschau aus {surface}: {page} · {values}",
+        "deliveryAction": "Öffne die Warnungen, um die betroffenen Seiten zu sehen.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "{count, number} weitere Seiten in den Warnungen",
+        "more": "{count, number} weitere Seiten"
+      },
+      "digestLabels": {
+        "rule": "Regel",
+        "project": "Projekt",
+        "condition": "Bedingung"
+      }
     },
     "delivery": {
       "deadLetter": "Fehlgeschlagen / unzustellbar",
@@ -151,7 +173,9 @@
       "statusActive": "Aktiv",
       "statusPaused": "Pausiert",
       "statusLearning": "Lernphase",
-      "statusSetup": "Einrichtung nötig"
+      "statusSetup": "Einrichtung nötig",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Rückgang bei Klicks · {percent, number}%} rise {AI Search · Anstieg bei Klicks · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Rückgang bei Impressionen · {percent, number}%} rise {AI Search · Anstieg bei Impressionen · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} ctr {{direction, select, drop {AI Search · Rückgang bei CTR · {percent, number}%} rise {AI Search · Anstieg bei CTR · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} Tage"
     },
     "drawer": {
       "savePaused": "Pausiert speichern",
@@ -225,7 +249,40 @@
       "keepEditing": "Weiter bearbeiten",
       "discard": "Änderungen verwerfen",
       "savePending": "Das Speichern läuft noch. Warte auf das Ergebnis, bevor du schließt.",
-      "recipientsSummary": "Empfänger: {recipients}"
+      "recipientsSummary": "Empfänger: {recipients}",
+      "aiSearch": {
+        "title": "Änderung einer AI Search-Kennzahl",
+        "activePropertyRequired": "Wähle eine aktive Website-Property aus.",
+        "threshold": "Schwellenwert (%)",
+        "period": "Auswertung nach der Synchronisierung, getrennt nach Seite und Suchtyp.",
+        "property": "Website-Property",
+        "chooseProperty": "Ziel wählen",
+        "metricLabel": "Kennzahl",
+        "metric": {
+          "clicks": "Klicks",
+          "impressions": "Impressionen",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Richtung",
+        "direction": {
+          "drop": "Rückgang",
+          "rise": "Anstieg"
+        },
+        "windowLabel": "Vergleichszeitraum",
+        "days": "{days, number} Tage",
+        "minimum": {
+          "clicks": "Mindestanzahl an Klicks im früheren Zeitraum",
+          "impressions": "Mindestanzahl an Impressionen im früheren Zeitraum"
+        },
+        "help": "Die Regel löst aus, wenn eine Seite im früheren Zeitraum den Mindestwert erreicht und sich die Kennzahl in der gewählten Richtung mindestens um den Schwellenwert ändert. CTR-Änderungen sind relativ, nicht in Prozentpunkten.",
+        "errors": {
+          "metric": "Wähle eine Kennzahl aus.",
+          "direction": "Wähle eine Richtung aus.",
+          "window": "Wähle einen Zeitraum von 7 oder 28 Tagen.",
+          "threshold": "Gib einen ganzzahligen Prozentwert zwischen 1 und {max, number} ein.",
+          "minimum": "Gib eine ganze Zahl zwischen 0 und {max, number} ein."
+        }
+      }
     },
     "webhook": {
       "description": "Ereignisse: alert.fired, alert.digest und alert.daily_cap_reached. Jeder aktivierte Endpunkt in diesem Projekt erhält jeden Alert des Webhook-Kanals. Das HMAC-Secret wird verschlüsselt gespeichert, kann nur geschrieben und nicht wieder ausgelesen werden.",

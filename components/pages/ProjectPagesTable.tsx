@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchInsightsDrawerHandlers } from "@/components/search-insights/drawers/useDrawerHandlers";
 import { Button } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import type { DataTableColumn, DataTableSort } from "@/components/ui/data-table/data-table-types";
@@ -11,6 +12,7 @@ import { MenuSelect } from "@/components/ui/MenuSelect";
 import type { ProjectPageTagOption } from "@/lib/pages/tag-view";
 import { type ProjectPagesListResult, projectPageSortKeys } from "@/lib/pages/types";
 import { PROJECT_PAGES_PAGE_SIZE, type ProjectPagesQuery } from "@/lib/pages/url-state";
+import { gscPropertyContainsUrl } from "@/lib/providers/analytics/gsc-property-membership";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { ProjectPagesTableRow } from "./project-pages-columns";
@@ -39,6 +41,7 @@ export function ProjectPagesTable({
   tags: readonly ProjectPageTagOption[];
 }>) {
   const t = useTranslations("projectPages");
+  const { openPage, pageProperty } = useSearchInsightsDrawerHandlers();
   const rows: ProjectPagesTableRow[] = list.rows.map((row) => ({ ...row, id: row.path }));
   const sorting: DataTableSort = { direction: query.dir, field: query.sort };
   const [selection, setSelection] = useState<ReadonlySet<string>>(new Set());
@@ -81,6 +84,10 @@ export function ProjectPagesTable({
         emptyState={<p className="px-3 py-6 text-ui-caption text-fg-muted">{empty}</p>}
         id="project-pages"
         onPaginationChange={(next) => onQuery({ ...query, page: next.page })}
+        onRowClick={pageProperty ? ({ path, url }) => openPage({ path, url }) : undefined}
+        rowClickable={({ url }) =>
+          Boolean(pageProperty && gscPropertyContainsUrl(pageProperty, url))
+        }
         onSelectionChange={canWrite ? setSelection : undefined}
         selectable={canWrite ? undefined : () => false}
         onSortingChange={(next) => {

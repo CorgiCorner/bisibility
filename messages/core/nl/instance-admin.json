@@ -192,6 +192,39 @@
       "lagP50": "Vertraging p50",
       "lagP95": "Vertraging p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Geactiveerd",
+        "no_match": "Geen overeenkomst",
+        "skipped_invalid_params": "Ongeldige parameters",
+        "skipped_incomplete_data": "Onvolledige gegevens",
+        "skipped_cooldown_only": "Alle resultaten in wachttijd",
+        "duplicate_prevented": "Duplicaat voorkomen",
+        "failed": "Mislukt"
+      },
+      "title": "Waarschuwingsevaluaties",
+      "description": "Bekijk AI Search-resultaten, de actualiteit van property's en de omvang van opgeslagen waarschuwingsgegevens.",
+      "unavailable": "Diagnosegegevens voor waarschuwingsevaluaties zijn niet beschikbaar.",
+      "capHits": "Itemlimiet bereikt",
+      "evidence": "Omvang waarschuwingsgegevens (7 dagen)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Zoekwoorden max.",
+      "keywordP95": "Zoekwoorden p95",
+      "largest": "Grootste AI Search-gebeurtenis: {rule} · {size}",
+      "issues": "Recente fouten, ongeldige regels en bereikte limieten (7 dagen)",
+      "noIssues": "Geen fouten, ongeldige regels of bereikte limieten.",
+      "rule": "Regel",
+      "result": "Resultaat",
+      "freshness": "Actualiteit van Search Console-property's",
+      "noProperties": "Geen actieve property's met ingeschakelde AI Search-regels.",
+      "property": "Property",
+      "lastSuccess": "Laatste succes",
+      "never": "Nog geen geslaagde evaluatie",
+      "stale": "Ouder dan 3 dagen",
+      "capDetail": "{stored, number} van {matching, number} items opgeslagen",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Tijden in {timeZone}",
       "rankChecks": {

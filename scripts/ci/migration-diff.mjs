@@ -40,6 +40,76 @@ export async function verifyProviderIncidentIndex(client, schema) {
     throw new Error("SQL-owned provider incident index does not match its migration contract.");
 }
 
+/** Non-keyword alert events are unique per occurrence through a SQL-owned partial index. */
+export async function verifyAlertSubjectIndex(client, schema) {
+  const { rows } = await client.query(`
+    SELECT idx.relname AS name, i.indisunique AS "unique", i.indisvalid AS valid,
+      i.indisready AS ready, am.amname AS method, i.indnkeyatts::int AS "keyCount",
+      i.indexprs IS NOT NULL AS "hasExpressions", pg_get_expr(i.indpred, i.indrelid) AS predicate,
+      ARRAY(SELECT a.attname::text FROM unnest(i.indkey) WITH ORDINALITY k(id, ord)
+        JOIN pg_catalog.pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = k.id
+        ORDER BY k.ord) AS columns
+    FROM pg_catalog.pg_index i
+    JOIN pg_catalog.pg_class t ON t.oid=i.indrelid
+    JOIN pg_catalog.pg_class idx ON idx.oid=i.indexrelid
+    JOIN pg_catalog.pg_namespace ns ON ns.oid=t.relnamespace
+    JOIN pg_catalog.pg_am am ON am.oid=idx.relam
+    WHERE ns.nspname=$1 AND t.relname='triggered_alerts'
+      AND idx.relname='triggered_alerts_subject_occurrence_key'
+  `, [schema]);
+  const expected = {
+    name: "triggered_alerts_subject_occurrence_key", unique: true, valid: true, ready: true,
+    method: "btree", keyCount: 5, hasExpressions: false,
+    predicate: `("subjectKind" <> 'keyword'::"AlertSubjectKind")`,
+    columns: ["ruleId", "subjectKind", "subjectKey", "subjectScope", "occurrenceKey"],
+  };
+  // pg_get_expr qualifies the enum type with its schema when that schema is not on the
+  // search path, as in the per-test schemas CI uses; the contract is schema-independent.
+  const qualifiers = [`"${schema.replaceAll('"', '""')}".`, `${schema}.`];
+  const unqualified = rows.map((row) => ({
+    ...row,
+    predicate: qualifiers.reduce(
+      (predicate, prefix) => predicate?.replaceAll(`::${prefix}"AlertSubjectKind"`, '::"AlertSubjectKind"'),
+      row.predicate,
+    ),
+  }));
+  if (!isDeepStrictEqual(unqualified, [expected]))
+    throw new Error("SQL-owned alert subject index does not match its migration contract.");
+}
+
+const alertStorageIndexes = [
+  ["alert_evaluation_runs_finishedAt_idx", "alert_evaluation_runs", false, ["finishedAt"]],
+  ["alert_evaluation_runs_ruleId_finishedAt_idx", "alert_evaluation_runs", false, ["ruleId", "finishedAt"]],
+  ["triggered_alert_items_ruleId_subjectScope_itemKeyHash_idx", "triggered_alert_items", false, ["ruleId", "subjectScope", "itemKeyHash"]],
+  ["triggered_alert_items_triggeredAlertId_itemKeyHash_key", "triggered_alert_items", true, ["triggeredAlertId", "itemKeyHash"]],
+  ["triggered_alert_items_triggeredAlertId_position_idx", "triggered_alert_items", false, ["triggeredAlertId", "position"]],
+  ["triggered_alerts_createdAt_idx", "triggered_alerts", false, ["createdAt"]],
+];
+
+export async function verifyAlertStorageIndexes(client, schema) {
+  const { rows } = await client.query(`
+    SELECT idx.relname AS name, t.relname AS "table", i.indisunique AS "unique",
+      i.indisvalid AS valid, i.indisready AS ready, am.amname AS method,
+      pg_get_expr(i.indpred, i.indrelid) AS predicate, i.indnatts::int AS "attributeCount",
+      ARRAY(SELECT a.attname::text FROM unnest(i.indkey) WITH ORDINALITY k(id, ord)
+        JOIN pg_catalog.pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = k.id
+        ORDER BY k.ord) AS columns
+    FROM pg_catalog.pg_index i
+    JOIN pg_catalog.pg_class t ON t.oid = i.indrelid
+    JOIN pg_catalog.pg_class idx ON idx.oid = i.indexrelid
+    JOIN pg_catalog.pg_namespace ns ON ns.oid = t.relnamespace
+    JOIN pg_catalog.pg_am am ON am.oid = idx.relam
+    WHERE ns.nspname = $1 AND idx.relname = ANY($2::text[])
+    ORDER BY idx.relname COLLATE "C"
+  `, [schema, alertStorageIndexes.map(([name]) => name)]);
+  const expected = alertStorageIndexes.map(([name, table, unique, columns]) => ({
+    name, table, unique, columns, valid: true, ready: true, method: "btree", predicate: null,
+    attributeCount: columns.length,
+  }));
+  if (!isDeepStrictEqual(rows, expected))
+    throw new Error("Alert storage indexes do not match their migration contract.");
+}
+
 /** The project/time access path is SQL-owned because Prisma cannot model expression indexes. */
 export async function verifyMeteringProjectIndex(client, schema) {
   const { rows } = await client.query(`
@@ -92,6 +162,8 @@ export async function verifyMigrationDiff(env, {
   verifyAdditional = verifyAdditionalMigrationConstraints,
   verifyIncidentIndex = verifyProviderIncidentIndex,
   verifyProjectIndex = verifyMeteringProjectIndex,
+  verifySubjectIndex = verifyAlertSubjectIndex,
+  verifyStorageIndexes = verifyAlertStorageIndexes,
   verifyScheduleColumns = verifyRetiredScheduleColumns,
   capture = spawnSync,
 } = {}) {
@@ -105,6 +177,8 @@ export async function verifyMigrationDiff(env, {
     await verifyScheduleColumns(client, schema);
     await verifyIncidentIndex(client, schema);
     await verifyProjectIndex(client, schema);
+    await verifySubjectIndex(client, schema);
+    await verifyStorageIndexes(client, schema);
   } finally {
     await client.end();
   }

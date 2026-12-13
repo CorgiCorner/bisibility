@@ -358,6 +358,16 @@
       "empty": "Không có trang nào khớp điều kiện để xuất.",
       "tooLarge": "Chế độ xem này có hơn {count, number} trang. Hãy thu hẹp tìm kiếm hoặc bộ lọc rồi xuất lại. Chưa có tệp nào được tải xuống.",
       "failed": "Không thể xuất các trang. Vui lòng thử lại."
+    },
+    "aiSearch": {
+      "aiClicks": "Lượt nhấp AI",
+      "aiImpressions": "Lượt hiển thị AI",
+      "aiCtr": "CTR của kết quả AI",
+      "all": "Tất cả trang",
+      "cited_with_clicks": "Có trích dẫn và lượt nhấp AI",
+      "high_impressions_low_ctr": "Nhiều lượt hiển thị AI, CTR thấp",
+      "filtersLabel": "Lọc trang theo tín hiệu",
+      "source": "Tìm kiếm bằng AI trên Google (Search Console)"
     }
   }
 }

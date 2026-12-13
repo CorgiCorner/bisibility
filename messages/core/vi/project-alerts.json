@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, other {#}}/{total, number} đã được chấp nhận ({failed, plural, other {# thất bại}}, {unknown, plural, other {# không rõ}})",
       "attemptStatusPartial": "Một phần",
       "acceptanceUnknown": "Chưa rõ đã được chấp nhận chưa",
-      "partialDelivery": "Được chấp nhận một phần"
+      "partialDelivery": "Được chấp nhận một phần",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Lượt nhấp giảm} rise {AI Search · Lượt nhấp tăng} other {Thay đổi chỉ số AI Search}}} impressions {{direction, select, drop {AI Search · Lượt hiển thị giảm} rise {AI Search · Lượt hiển thị tăng} other {Thay đổi chỉ số AI Search}}} ctr {{direction, select, drop {AI Search · CTR giảm} rise {AI Search · CTR tăng} other {Thay đổi chỉ số AI Search}}} other {Thay đổi chỉ số AI Search}}",
+        "period": "{previous} so với {current}",
+        "counts": "{metric, select, clicks {Lượt nhấp: {before} → {after}} impressions {Lượt hiển thị: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (đa phương thức)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Cảnh báo AI Search ({count, number})",
+        "digestBody": "{title} · Bản xem trước từ {surface}: {page} · {values}",
+        "deliveryAction": "Mở Cảnh báo để xem các trang bị ảnh hưởng.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Còn {count, number} trang trong Cảnh báo",
+        "more": "Còn {count, number} trang"
+      },
+      "digestLabels": {
+        "rule": "Quy tắc",
+        "project": "Dự án",
+        "condition": "Điều kiện"
+      }
     },
     "delivery": {
       "deadLetter": "Thất bại / hàng đợi lỗi",
@@ -151,7 +173,9 @@
       "statusActive": "Đang hoạt động",
       "statusPaused": "Đã tạm dừng",
       "statusLearning": "Đang học",
-      "statusSetup": "Cần thiết lập"
+      "statusSetup": "Cần thiết lập",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Lượt nhấp giảm · {percent, number}%} rise {AI Search · Lượt nhấp tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Lượt hiển thị giảm · {percent, number}%} rise {AI Search · Lượt hiển thị tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR giảm · {percent, number}%} rise {AI Search · CTR tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} other {Thay đổi chỉ số AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} ngày"
     },
     "drawer": {
       "savePaused": "Lưu ở trạng thái tạm dừng",
@@ -225,7 +249,40 @@
       "keepEditing": "Tiếp tục chỉnh sửa",
       "discard": "Bỏ thay đổi",
       "savePending": "Đang lưu. Hãy chờ kết quả trước khi đóng.",
-      "recipientsSummary": "Người nhận: {recipients}"
+      "recipientsSummary": "Người nhận: {recipients}",
+      "aiSearch": {
+        "title": "Thay đổi chỉ số AI Search",
+        "activePropertyRequired": "Chọn một tài sản trang web đang hoạt động.",
+        "threshold": "Ngưỡng (%)",
+        "period": "Đánh giá sau khi đồng bộ, riêng cho từng trang và loại tìm kiếm.",
+        "property": "Tài sản",
+        "chooseProperty": "Chọn mục tiêu",
+        "metricLabel": "Chỉ số",
+        "metric": {
+          "clicks": "Lượt nhấp",
+          "impressions": "Lượt hiển thị",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Hướng",
+        "direction": {
+          "drop": "Giảm",
+          "rise": "Tăng"
+        },
+        "windowLabel": "Khoảng thời gian so sánh",
+        "days": "{days, number} ngày",
+        "minimum": {
+          "clicks": "Số lượt nhấp tối thiểu trong kỳ trước",
+          "impressions": "Số lượt hiển thị tối thiểu trong kỳ trước"
+        },
+        "help": "Quy tắc kích hoạt khi trang đạt lưu lượng tối thiểu trong kỳ trước và chỉ số thay đổi theo hướng đã chọn ít nhất bằng ngưỡng. Mức thay đổi CTR là tương đối, không phải chênh lệch điểm phần trăm.",
+        "errors": {
+          "metric": "Chọn một chỉ số.",
+          "direction": "Chọn hướng thay đổi.",
+          "window": "Chọn khoảng thời gian 7 hoặc 28 ngày.",
+          "threshold": "Nhập số phần trăm nguyên từ 1 đến {max, number}.",
+          "minimum": "Nhập số nguyên từ 0 đến {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Sự kiện: alert.fired, alert.digest và alert.daily_cap_reached. Mọi endpoint đang bật trong dự án này đều nhận mọi cảnh báo qua kênh webhook. Khóa bí mật HMAC được mã hóa khi lưu trữ, chỉ cho phép ghi và không thể đọc lại.",

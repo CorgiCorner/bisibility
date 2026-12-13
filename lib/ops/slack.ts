@@ -1,4 +1,5 @@
 import type { OpsConfig } from "@/lib/ops/config";
+import { redactGscCreatorProfiles } from "@/lib/providers/analytics/gsc-property";
 import { appRootPath } from "@/lib/routing/app-path";
 
 export type OpsSeverity = "error" | "info" | "warning";
@@ -56,7 +57,7 @@ function stripUrlQuery(raw: string) {
 export function redactOpsText(value: unknown, limit = MAX_ERROR_LENGTH) {
   const text = value instanceof Error ? value.message : String(value ?? "");
   return cap(
-    text
+    redactGscCreatorProfiles(text)
       .replace(SLACK_WEBHOOK, "[REDACTED]")
       .replace(URL_CREDENTIALS, "$1[REDACTED]@")
       .replace(URL_WITH_QUERY, stripUrlQuery)

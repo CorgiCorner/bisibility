@@ -358,6 +358,16 @@
       "empty": "Nincs exportálható illeszkedő oldal.",
       "tooLarge": "Ebben a nézetben több mint {count, number} oldal van. Szűkítsd a keresést vagy a szűrőket, majd exportálj újra. Nem töltődött le fájl.",
       "failed": "Az oldalak exportálása nem sikerült. Próbáld újra."
+    },
+    "aiSearch": {
+      "aiClicks": "AI kattintások",
+      "aiImpressions": "AI megjelenések",
+      "aiCtr": "AI-CTR",
+      "all": "Összes oldal",
+      "cited_with_clicks": "AI-idézet és AI-kattintás",
+      "high_impressions_low_ctr": "Sok AI-megjelenés, alacsony CTR",
+      "filtersLabel": "Oldalak szűrése jelzés alapján",
+      "source": "A Google AI-keresése (Search Console)"
     }
   }
 }

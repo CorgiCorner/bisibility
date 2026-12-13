@@ -1,7 +1,10 @@
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import { aiSearchAlertPreviewFixture } from "@/lib/alerts/ai-search-alert.test-fixture";
+import { AI_SEARCH_RULE_DEFAULTS } from "@/lib/alerts/ai-search-rule-params";
 import type { NotificationFeed, NotificationFeedItem } from "@/lib/queries/notifications";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { NotificationAiSearchDetail } from "./NotificationAiSearchDetail";
 import { NotificationBellClient } from "./NotificationBellClient";
 
 const mocks = vi.hoisted(() => ({ feed: null as NotificationFeed | null }));
@@ -139,4 +142,19 @@ describe("UI-1 evidence bell", () => {
       expect(document.querySelector(".bg-accent")).toHaveStyle({ visibility: "hidden" });
     },
   );
+});
+
+it("counts the pages omitted from the bell preview using the evidence total", () => {
+  const evidence = aiSearchAlertPreviewFixture(
+    {
+      current: { start: "2026-10-22", end: "2026-10-28" },
+      previous: { start: "2026-10-15", end: "2026-10-21" },
+    },
+    [{ earlier: 200, later: 20, page: "https://example.com/guide" }],
+    AI_SEARCH_RULE_DEFAULTS,
+    123,
+  );
+  render(<NotificationAiSearchDetail evidence={evidence} />);
+  expect(screen.getByText("https://example.com/guide")).toBeVisible();
+  expect(screen.getByText("More pages (122)")).toBeVisible();
 });

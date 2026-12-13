@@ -97,3 +97,31 @@ it("replaces filtered source rows when the server model changes", () => {
   expect(screen.queryByRole("row", { name: /directory.example.org/ })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Period" })).toHaveTextContent("7");
 });
+
+it("shows Google metrics in the Pages grouping and explains what citation filters affect", async () => {
+  const model = sourcesDataFixture();
+  const ownedUrl = "https://acme.example.com/guide";
+  const pages = [
+    ...model.sources.pages,
+    {
+      answers: 1,
+      domain: "acme.example.com",
+      gscAi: { clicks: 51, impressions: 1200 },
+      id: ownedUrl,
+      links: 1,
+      origin: "you" as const,
+      planState: null,
+      type: "you" as const,
+      url: ownedUrl,
+    },
+  ];
+  renderSources({ ...model, searchConsoleConnected: true, sources: { ...model.sources, pages } });
+  expect(screen.queryByRole("columnheader", { name: "GSC AI clicks" })).toBeNull();
+  await userEvent.click(screen.getByRole("radio", { name: "Pages" }));
+  expect(screen.getByRole("columnheader", { name: "GSC AI clicks" })).toBeVisible();
+  expect(screen.getByRole("columnheader", { name: "GSC AI impressions" })).toBeVisible();
+  expect(screen.getByText(/Engine and prompt filters only affect citations/)).toBeVisible();
+  const owned = screen.getByRole("row", { name: /https:\/\/acme\.example\.com/ });
+  expect(owned).toHaveTextContent("51");
+  expect(owned).toHaveTextContent("1,200");
+});

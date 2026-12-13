@@ -547,6 +547,24 @@
       "tooMany": "Du kan lägga till högst 50 namn.",
       "couldNotSave": "Kunde inte spara namnen.",
       "couldNotPreview": "Kunde inte förhandsgranska namnen."
+    },
+    "searchConsole": {
+      "title": "Google AI-sökning (Search Console)",
+      "clicks": "AI-klick",
+      "impressions": "AI-visningar",
+      "share": "AI:s andel av webbsökning",
+      "shareDescription": "Andelen AI-klick av alla klick från webbsökning de dagar då båda uppgifterna finns sparade.",
+      "connect": "Anslut Google Search Console",
+      "connectHint": "AI-sökning använder Search Console-egendomen som är ansluten i Prestanda.",
+      "open": "Öppna AI-sökning",
+      "waiting": "Det finns ännu inga data från AI-sökning för perioden.",
+      "unavailable": "-",
+      "overviewCaption": "Google rapporterar trafik från AI Overviews och AI Mode. Filter för motorer och promptar gäller bara för syntetisk promptspårning.",
+      "sourcesCaption": "Värdena från Search Console gäller egna webbadresser under den valda perioden. Filter för motorer och promptar påverkar bara citeringarna.",
+      "sourceColumns": {
+        "clicks": "GSC AI-klick",
+        "impressions": "GSC AI-visningar"
+      }
     }
   }
 }

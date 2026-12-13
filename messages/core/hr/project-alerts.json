@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} few {#} other {#}}/{total, number} prihvaćeno ({failed, plural, one {# neuspješno} few {# neuspješno} other {# neuspješno}}, {unknown, plural, one {# nepoznato} few {# nepoznato} other {# nepoznato}})",
       "attemptStatusPartial": "Djelomično",
       "acceptanceUnknown": "Prihvaćanje nepoznato",
-      "partialDelivery": "Djelomično prihvaćanje"
+      "partialDelivery": "Djelomično prihvaćanje",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · pad metrike Klikovi} rise {AI Search · rast metrike Klikovi} other {Promjena metrike AI Searcha}}} impressions {{direction, select, drop {AI Search · pad metrike Prikazi} rise {AI Search · rast metrike Prikazi} other {Promjena metrike AI Searcha}}} ctr {{direction, select, drop {AI Search · pad metrike CTR} rise {AI Search · rast metrike CTR} other {Promjena metrike AI Searcha}}} other {Promjena metrike AI Searcha}}",
+        "period": "{previous} u usporedbi s {current}",
+        "counts": "{metric, select, clicks {Klikovi: {before} → {after}} impressions {Prikazi: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Upozorenja za AI Search ({count, number})",
+        "digestBody": "{title} · Pregled za {surface}: {page} · {values}",
+        "deliveryAction": "Otvorite Upozorenja za pregled pogođenih stranica.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Još {count, number} stranica u Upozorenjima",
+        "more": "Dodatne stranice ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Pravilo",
+        "project": "Projekt",
+        "condition": "Uvjet"
+      }
     },
     "delivery": {
       "deadLetter": "Neuspjelo / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Aktivno",
       "statusPaused": "Pauzirano",
       "statusLearning": "Učenje",
-      "statusSetup": "Zahtijeva postavljanje"
+      "statusSetup": "Zahtijeva postavljanje",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · pad metrike Klikovi · {percent, number}%} rise {AI Search · rast metrike Klikovi · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} impressions {{direction, select, drop {AI Search · pad metrike Prikazi · {percent, number}%} rise {AI Search · rast metrike Prikazi · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} ctr {{direction, select, drop {AI Search · pad metrike CTR · {percent, number}%} rise {AI Search · rast metrike CTR · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} other {Promjena metrike AI Searcha · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dana"
     },
     "drawer": {
       "savePaused": "Spremi kao pauzirano",
@@ -225,7 +249,40 @@
       "keepEditing": "Nastavi uređivati",
       "discard": "Odbaci promjene",
       "savePending": "Spremanje je još u tijeku. Pričekajte rezultat prije zatvaranja.",
-      "recipientsSummary": "Primatelji: {recipients}"
+      "recipientsSummary": "Primatelji: {recipients}",
+      "aiSearch": {
+        "title": "Promjena metrike AI Searcha",
+        "activePropertyRequired": "Odaberite aktivni entitet web-lokacije.",
+        "threshold": "Prag (%)",
+        "period": "Evaluira se nakon sinkronizacije za svaku stranicu i vrstu pretraživanja zasebno.",
+        "property": "Entitet",
+        "chooseProperty": "Odaberite cilj",
+        "metricLabel": "Metrika",
+        "metric": {
+          "clicks": "Klikovi",
+          "impressions": "Prikazi",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Smjer",
+        "direction": {
+          "drop": "Pad",
+          "rise": "Rast"
+        },
+        "windowLabel": "Razdoblje usporedbe",
+        "days": "{days, number} dana",
+        "minimum": {
+          "clicks": "Najmanji broj klikova u prethodnom razdoblju",
+          "impressions": "Najmanji broj prikaza u prethodnom razdoblju"
+        },
+        "help": "Pravilo se aktivira kad stranica u prethodnom razdoblju dosegne minimalan promet, a metrika se u odabranom smjeru promijeni barem za zadani prag. Promjena CTR-a relativna je, ne izražava se u postotnim bodovima.",
+        "errors": {
+          "metric": "Odaberite metriku.",
+          "direction": "Odaberite smjer.",
+          "window": "Odaberite razdoblje od 7 ili 28 dana.",
+          "threshold": "Unesite cijeli postotak od 1 do {max, number}.",
+          "minimum": "Unesite cijeli broj od 0 do {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Događaji: alert.fired, alert.digest i alert.daily_cap_reached. Svaka omogućena krajnja točka u ovom projektu prima svako upozorenje putem webhook kanala. HMAC tajna šifrirana je pri pohrani, dostupna samo za upis i ne može se naknadno pročitati.",

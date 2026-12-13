@@ -146,6 +146,51 @@ describe("stored Google property selection", () => {
     expect(mocks.prisma.providerConnection.update).toHaveBeenCalledTimes(0);
   });
 
+  it("saves a verified creator identifier as one active property and queues analytics", async () => {
+    const property = "sc-creator-profile:example.com/channel/CreatorId/";
+    mocks.listGoogleSites.mockResolvedValue([
+      {
+        permissionLevel: "siteOwner",
+        siteUrl: property,
+        platformProperty: { platform: "youtube" },
+      },
+    ]);
+    await expect(
+      saveStoredGoogleProperty({
+        actorId: "owner",
+        projectId: "project_1",
+        provider: "gsc",
+        property,
+      }),
+    ).resolves.toEqual({ property, status: "saved" });
+    expect(mocks.verifyProviderConnectionBeforeSave).toHaveBeenCalledWith(
+      expect.objectContaining({ credentials: expect.objectContaining({ login: property }) }),
+    );
+    expect(mocks.prisma.searchInsightsPropertyRegistry.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({ propertyKey: property, status: "active" }),
+      }),
+    );
+    expect(mocks.queueSearchInsightsImport).toHaveBeenCalledWith({
+      projectId: "project_1",
+      source: "gsc",
+      property,
+    });
+  });
+
+  it("refuses a creator identifier from outside the connected account", async () => {
+    await expect(
+      saveStoredGoogleProperty({
+        actorId: "owner",
+        projectId: "project_1",
+        provider: "gsc",
+        property: "sc-creator-profile:example.com/@Unlisted",
+      }),
+    ).rejects.toThrow("Select a property returned by the connected account.");
+    expect(mocks.verifyProviderConnectionBeforeSave).not.toHaveBeenCalled();
+    expect(mocks.prisma.providerConnection.update).not.toHaveBeenCalled();
+  });
+
   it("returns only property metadata and never exposes stored tokens", async () => {
     const result = await loadStoredGoogleProperties({ projectId: "project_1", provider: "gsc" });
 

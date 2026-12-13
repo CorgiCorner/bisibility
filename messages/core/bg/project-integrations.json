@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Лимитът за заявки към Google е достигнат. Опитайте отново по-късно.",
       "googlePropertyTemporary": "Google е временно недостъпен. Опитайте отново.",
       "googlePropertyUnknown": "Собственостите не можаха да бъдат заредени. Опитайте отново.",
-      "googlePropertyScope": "Свържете отново Вашия профил в Google и одобрете заявените права за това приложение."
+      "googlePropertyScope": "Свържете отново Вашия профил в Google и одобрете заявените права за това приложение.",
+      "platformProperty": "Собственост за платформа"
     },
     "provider": {
       "logo": "Лого на {provider}",

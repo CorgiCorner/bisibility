@@ -62,7 +62,7 @@ export const menuSelectHeaderClass =
 
 export const menuSelectTriggerClass = cn(
   toolbarControlClassName,
-  "inline-flex items-center gap-1.5 px-[11px] outline-none transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none",
+  "inline-flex items-center gap-1.5 px-[11px] outline-none transition-colors hover:border-border-control-hover focus-visible:border-accent focus-visible:outline-none",
 );
 
 export const menuSelectInputClass = cn(

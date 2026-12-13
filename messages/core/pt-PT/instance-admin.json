@@ -192,6 +192,39 @@
       "lagP50": "Atraso p50",
       "lagP95": "Atraso p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Acionado",
+        "no_match": "Sem correspondências",
+        "skipped_invalid_params": "Parâmetros inválidos",
+        "skipped_incomplete_data": "Dados incompletos",
+        "skipped_cooldown_only": "Todas as correspondências em espera",
+        "duplicate_prevented": "Duplicado evitado",
+        "failed": "Falhou"
+      },
+      "title": "Avaliações de alertas",
+      "description": "Consulte os resultados da AI Search, a atualidade das propriedades e o tamanho dos dados de alertas guardados.",
+      "unavailable": "O diagnóstico da avaliação de alertas está indisponível.",
+      "capHits": "Limite de itens atingido",
+      "evidence": "Tamanho dos dados de alertas (7 dias)",
+      "aiMax": "AI Search máx.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Palavras-chave máx.",
+      "keywordP95": "Palavras-chave p95",
+      "largest": "Maior evento da AI Search: {rule} · {size}",
+      "issues": "Falhas, regras inválidas e limites atingidos recentes (7 dias)",
+      "noIssues": "Sem falhas, regras inválidas ou limites atingidos.",
+      "rule": "Regra",
+      "result": "Resultado",
+      "freshness": "Atualidade das propriedades da Search Console",
+      "noProperties": "Não há propriedades ativas com regras da AI Search ativadas.",
+      "property": "Propriedade",
+      "lastSuccess": "Último sucesso",
+      "never": "Ainda sem avaliação bem-sucedida",
+      "stale": "Há mais de 3 dias",
+      "capDetail": "{stored, number} de {matching, number} itens guardados",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Horas em {timeZone}",
       "rankChecks": {

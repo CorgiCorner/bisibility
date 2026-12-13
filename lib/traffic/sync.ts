@@ -37,15 +37,12 @@ import {
   recordTrafficOperationalRun,
   trafficFailureDiagnostic,
 } from "./sync-observability";
+import { hasPlatformProperty, type TrafficConnectionSkip } from "./traffic-connection-policy";
 import { loadTrafficConnections, type TrafficConnectionLoadOptions } from "./traffic-connections";
 
 type TrafficSyncOptions = TrafficConnectionLoadOptions & {
   actorId?: string | null;
   analyticsTrigger?: "manual" | "scheduled" | "api" | "unknown";
-};
-export type TrafficConnectionSkip = {
-  provider: string;
-  reason: "needs_reauth" | "no_capability" | "rate_limited";
 };
 export type TrafficSyncRunStatus =
   | "succeeded_with_data"
@@ -139,11 +136,15 @@ export async function syncTrafficForProject(
         const provider = getAnalyticsProvider(connection.provider);
         const canQuery = hasQueryStats(provider);
         const canPage = hasPageStats(provider);
-        if (!canQuery && !canPage) {
+        const credentials = canQuery || canPage ? trafficRuntimeCredentials(connection) : null;
+        const platform = hasPlatformProperty(connection.provider, credentials?.login);
+        if (!credentials || platform) {
           status = "not_applicable";
-          summary.skipped.push({ provider: connection.provider, reason: "no_capability" });
+          summary.skipped.push({
+            provider: connection.provider,
+            reason: platform ? "platform_property" : "no_capability",
+          });
         } else {
-          const credentials = trafficRuntimeCredentials(connection);
           // Providers consume quota per request, so pre-consumption would double-count.
           // Isolate connections so one failure cannot skip later project sources.
           if (canQuery) {

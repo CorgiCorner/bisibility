@@ -92,6 +92,30 @@ describe("AlertsPage", () => {
     expect(mocks.getAlertFeedStats).toHaveBeenCalledWith("project_1");
   });
 
+  it("allows AI Search rule creation for a website with no tracked keywords", async () => {
+    const id = "prj_abcdefghijklmnopqrstuvwx";
+    const project = { domain: "example.com", id, name: "Example", publicId: id };
+    mocks.listWorkspaces.mockResolvedValue([
+      { ...project, keywordCount: 0, plan: "free", role: "owner" },
+    ]);
+    mocks.getAlertsView.mockResolvedValue({
+      project,
+      alerts: [],
+      rules: [],
+      targets: {
+        aiSearchRulesEnabled: true,
+        aiSearchProperties: ["sc-domain:example.com"],
+        keywords: [],
+        markets: [],
+        members: [],
+        tags: [],
+      },
+    });
+    render(await AlertsPage({ params: Promise.resolve({ project: id }) }));
+    expect(screen.getAllByRole("button", { name: /new rule/i }).length).toBeGreaterThan(0);
+    expect(screen.queryByText("No keywords are currently tracked.")).not.toBeInTheDocument();
+  });
+
   it("renders existing rules when the project currently has no keywords", async () => {
     mocks.listWorkspaces.mockResolvedValue([
       {

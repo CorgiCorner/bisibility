@@ -2,6 +2,7 @@ import { PillBadge } from "@/components/ui/Pill";
 import { Tooltip } from "@/components/ui/Tooltip";
 import type { SearchInsightsPropertyOption } from "@/lib/actions/search-insights";
 import type { SearchInsightsConnection } from "@/lib/search-insights/queries/context";
+import type { SearchInsightsPropertyKind } from "@/lib/search-insights/queries/context-model";
 import { cn } from "@/lib/ui/cn";
 import { GlobeHemisphereWestIcon as GlobeHemisphereWest } from "@phosphor-icons/react/dist/csr/GlobeHemisphereWest";
 import { LinkSimpleIcon as LinkSimple } from "@phosphor-icons/react/dist/csr/LinkSimple";
@@ -10,18 +11,22 @@ import { propertyTruncation } from "./search-insights-workspace-model";
 
 type Property = SearchInsightsPropertyOption | NonNullable<SearchInsightsConnection["property"]>;
 
-export function PropertyKindPill({ kind }: Readonly<{ kind: "domain" | "url-prefix" }>) {
+export function PropertyKindPill({ kind }: Readonly<{ kind: SearchInsightsPropertyKind }>) {
   const t = useTranslations("projectSearchInsights.copy");
   return (
     <span className="shrink-0 justify-self-end" data-slot="property-kind">
-      <Tooltip
-        content={kind === "domain" ? t("domainTip") : t("prefixTip")}
-        semantics="description"
-      >
-        <PillBadge className="cursor-help whitespace-nowrap">
-          {kind === "domain" ? t("domainProperty") : t("urlPrefixProperty")}
-        </PillBadge>
-      </Tooltip>
+      {kind === "platform" ? (
+        <PillBadge className="whitespace-nowrap">{t("platformProperty")}</PillBadge>
+      ) : (
+        <Tooltip
+          content={kind === "domain" ? t("domainTip") : t("prefixTip")}
+          semantics="description"
+        >
+          <PillBadge className="cursor-help whitespace-nowrap">
+            {kind === "domain" ? t("domainProperty") : t("urlPrefixProperty")}
+          </PillBadge>
+        </Tooltip>
+      )}
     </span>
   );
 }
@@ -63,7 +68,13 @@ export function PropertyListRow({
       ) : (
         <LinkSimple weight="regular" aria-hidden className="shrink-0 text-fg-muted" size={15} />
       )}
-      <PropertyName name={option.displayName} value={option.value} />
+      {option.kind === "platform" ? (
+        <span className="min-w-0 break-words text-ui-caption" data-slot="property-name">
+          {option.displayName}
+        </span>
+      ) : (
+        <PropertyName name={option.displayName} value={option.value} />
+      )}
       <PropertyKindPill kind={option.kind} />
       {metadata ? (
         <span

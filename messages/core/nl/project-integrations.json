@@ -146,7 +146,8 @@
       "googlePropertyQuota": "De aanvraaglimiet van Google is bereikt. Probeer het later opnieuw.",
       "googlePropertyTemporary": "Google is tijdelijk niet beschikbaar. Probeer het opnieuw.",
       "googlePropertyUnknown": "De properties konden niet worden geladen. Probeer het opnieuw.",
-      "googlePropertyScope": "Koppel je Google-account opnieuw en keur de gevraagde rechten voor deze app goed."
+      "googlePropertyScope": "Koppel je Google-account opnieuw en keur de gevraagde rechten voor deze app goed.",
+      "platformProperty": "Platformproperty"
     },
     "provider": {
       "logo": "Logo van {provider}",

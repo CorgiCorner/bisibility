@@ -57,7 +57,12 @@ export function listWebhookEndpointsWithHistory(projectId: string) {
           id: true,
           status: true,
           triggeredAlert: {
-            select: { rankCheck: { select: { trigger: true } } },
+            select: {
+              deliveryState: true,
+              digestSubmissionStarted: true,
+              rankCheck: { select: { trigger: true } },
+              subjectKind: true,
+            },
           },
         },
         take: 10,

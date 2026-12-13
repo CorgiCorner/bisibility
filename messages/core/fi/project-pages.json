@@ -358,6 +358,16 @@
       "empty": "Ei vastaavia sivuja vietäväksi.",
       "tooLarge": "Tässä näkymässä on yli {count, number} sivua. Rajaa hakua tai suodattimia ja vie uudelleen. Tiedostoa ei ladattu.",
       "failed": "Sivuja ei voitu viedä. Yritä uudelleen."
+    },
+    "aiSearch": {
+      "aiClicks": "AI-klikkaukset",
+      "aiImpressions": "AI-näyttökerrat",
+      "aiCtr": "AI-CTR",
+      "all": "Kaikki sivut",
+      "cited_with_clicks": "AI-viittauksia ja AI-klikkauksia",
+      "high_impressions_low_ctr": "Paljon AI-näyttöjä, matala CTR",
+      "filtersLabel": "Suodata sivuja signaalilla",
+      "source": "Googlen tekoälyhaku (Search Console)"
     }
   }
 }

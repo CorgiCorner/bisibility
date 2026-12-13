@@ -547,6 +547,24 @@
       "tooMany": "Saad lisada kuni 50 nime.",
       "couldNotSave": "Neid nimesid ei õnnestunud salvestada.",
       "couldNotPreview": "Nende nimede eelvaadet ei õnnestunud kuvada."
+    },
+    "searchConsole": {
+      "title": "Google'i AI-otsing (Search Console)",
+      "clicks": "AI klikid",
+      "impressions": "AI näitamised",
+      "share": "AI osakaal veebiotsingus",
+      "shareDescription": "AI-klikkide osakaal kõigist veebiotsingu klikkidest päevadel, mil mõlema näitajad on salvestatud.",
+      "connect": "Ühenda Google Search Console",
+      "connectHint": "AI Search kasutab Search Console atribuuti, mis on ühendatud Tulemuslikkuse lõikes.",
+      "open": "Ava AI-otsing",
+      "waiting": "Selle perioodi AI-otsingu andmed pole veel saadaval.",
+      "unavailable": "-",
+      "overviewCaption": "Google kajastab liiklust teenustest AI Overviews ja AI Mode. Mootori ja viiba filtrid kehtivad vaid sünteetiliste viipade jälgimisele.",
+      "sourcesCaption": "Search Console näitab teie URL-ide mõõdikuid valitud perioodil. Mootori ja viiba filtrid mõjutavad ainult viiteid.",
+      "sourceColumns": {
+        "clicks": "GSC AI klikid",
+        "impressions": "GSC AI näitamised"
+      }
     }
   }
 }

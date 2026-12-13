@@ -358,6 +358,16 @@
       "empty": "एक्सपोर्ट करने के लिए कोई मेल खाता पेज नहीं है।",
       "tooLarge": "इस व्यू में {count, number} से अधिक पेज हैं। खोज या फ़िल्टर सीमित करें, फिर दोबारा एक्सपोर्ट करें। कोई फ़ाइल डाउनलोड नहीं हुई।",
       "failed": "पेज एक्सपोर्ट नहीं हो सके। फिर कोशिश करें।"
+    },
+    "aiSearch": {
+      "aiClicks": "AI क्लिक्स",
+      "aiImpressions": "AI इंप्रेशन",
+      "aiCtr": "AI का CTR",
+      "all": "सभी पेज",
+      "cited_with_clicks": "AI में उद्धृत और AI क्लिक वाले",
+      "high_impressions_low_ctr": "ज़्यादा AI इंप्रेशन, कम CTR",
+      "filtersLabel": "सिग्नल के आधार पर पेज फ़िल्टर करें",
+      "source": "Google की AI खोज (Search Console)"
     }
   }
 }

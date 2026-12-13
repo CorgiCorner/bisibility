@@ -180,7 +180,14 @@ export type CompareGroupView = {
   percent: number | null;
 };
 
+export type CompareAiDelta = {
+  clicks: number;
+  impressions: number;
+  ctrPoints: number | null;
+};
+
 export type CompareResult = {
+  aiSearch?: { changed: CompareAiDelta | null; unchanged: CompareAiDelta | null } | null;
   annotation: CompareAnnotationOption;
   changed: CompareGroupView;
   day: number;

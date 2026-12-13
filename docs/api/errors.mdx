@@ -23,6 +23,7 @@ Errors use `application/problem+json`.
 | - | -: | - |
 | <span id="bad_request"></span>`bad_request` | 400, 413, or 422 | Request body, query, or JSON could not be parsed, payload is too large, or a required project input is unavailable. |
 | <span id="validation_failed"></span>`validation_failed` | 400 | Zod validation failed. |
+| <span id="platform_property"></span>`platform_property` | 400 | The connected Search Console property is a creator profile. This operation requires a website property. REST returns `code: "platform_property"` in the problem body and MCP returns the same code in `structuredContent.error.code`. |
 | <span id="invalid_cursor"></span>`invalid_cursor` | 400 | Pagination cursor is malformed or not a supported v3 cursor. |
 | <span id="invalid_public_id"></span>`invalid_public_id` | 400 | A path or payload ID is malformed, has the wrong resource prefix, or is not a public ID. |
 | <span id="unauthorized"></span>`unauthorized` | 401 | Missing or invalid bearer API key. |

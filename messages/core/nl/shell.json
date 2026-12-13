@@ -169,6 +169,12 @@
         "billing": "Controleer de betaling of de beschikbare capaciteit van het provideraccount in Providers.",
         "credentials": "Vraag een projecteigenaar om de inloggegevens van de provider bij te werken in Providers.",
         "restricted": "Controleer de rechten van het provideraccount in Providers."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · daling bij Klikken} rise {AI Search · stijging bij Klikken} other {Wijziging in AI Search-statistiek}}} impressions {{direction, select, drop {AI Search · daling bij Vertoningen} rise {AI Search · stijging bij Vertoningen} other {Wijziging in AI Search-statistiek}}} ctr {{direction, select, drop {AI Search · daling bij CTR} rise {AI Search · stijging bij CTR} other {Wijziging in AI Search-statistiek}}} other {Wijziging in AI Search-statistiek}}",
+        "period": "{previous} vergeleken met {current}",
+        "counts": "{metric, select, clicks {Klikken: {before} → {after}} impressions {Vertoningen: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Meer pagina’s ({count, number})"
       }
     },
     "operations": {

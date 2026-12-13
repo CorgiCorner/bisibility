@@ -3,6 +3,7 @@ import "server-only";
 import { chartMarkersFromRecords } from "@/lib/annotations/chart-markers";
 import { annotationDayKey } from "@/lib/annotations/ruler";
 import { prisma } from "@/lib/db/prisma";
+import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import {
   annotationSignalWhere,
   annotationUpdateWhere,
@@ -18,6 +19,7 @@ import {
   SEARCH_INSIGHTS_SOURCE,
 } from "@/lib/search-insights/sync/credentials";
 import { readOrganicSessionsConnection } from "@/lib/search-insights/sync/sessions-credentials";
+import { readCompareAiDeltas } from "./compare-ai-read";
 import { getCompareForecast } from "./compare-forecast";
 import {
   COMPARE_ANNOTATION_LOOKBACK_DAYS,
@@ -124,13 +126,14 @@ export async function loadPagesCompare(
         ...(marker.removed != null ? { removed: marker.removed } : {}),
       }),
     );
-  const metrics = metricOptions(search.connection !== null, sessions.connection !== null);
+  const gscProperty = gscWebsiteProperty(search.connection?.property);
+  const metrics = metricOptions(gscProperty !== null, sessions.connection !== null);
   const metric = selectedMetric(input.metric, metrics);
   const changedTagId = knownTag(input.changedTagId, tags) ?? tags[0]?.id ?? null;
   const explicitUnchanged = knownTag(input.unchangedTagId, tags);
   const unchangedTagId =
     explicitUnchanged ?? tags.find((tag) => tag.id !== changedTagId)?.id ?? null;
-  const through = await finalizedThrough(project.id, search.connection?.property ?? null);
+  const through = await finalizedThrough(project.id, gscProperty);
   const annotation = defaultCompareAnnotation(annotations, through, input.annotationId);
   const view: CompareView = {
     annotationId: annotation?.id ?? null,
@@ -152,17 +155,18 @@ export async function loadPagesCompare(
   const domain = trackedProjectDomain(project.domain);
   const host = domain ? canonicalProjectHost(domain) : null;
   if (!host) return { ...view, result: await emptyResult(annotation, window, project.id) };
-  const queries = compareGroupQueries({
+  const scope = {
     changedTagId,
     from: dateFromKey(window.before[0] ?? annotation.dateKey),
     ga4Property: sessions.connection?.property ?? null,
-    gscProperty: search.connection?.property ?? null,
+    gscProperty,
     host,
     metric,
     projectId: project.id,
     to: dateFromKey(window.after.at(-1) ?? annotation.dateKey),
     unchangedTagId,
-  });
+  };
+  const queries = compareGroupQueries(scope);
   const [counts, daily] = await Promise.all([
     prisma.$queryRaw<{ changed: number; overlap: number; unchanged: number }[]>(queries.counts),
     prisma.$queryRaw<{ day: string; tagId: string; value: number }[]>(queries.daily),
@@ -190,14 +194,23 @@ export async function loadPagesCompare(
     day,
     value: changedValues.get(day) ?? 0,
   }));
-  const forecast = await getCompareForecast({ history, horizonDays: window.day });
-  const markers = await readChartAnnotations(project.id, {
-    fromKey: window.before[0] ?? annotation.dateKey,
-    toKey: window.after.at(-1) ?? annotation.dateKey,
-  });
+  const [forecast, markers, aiSearch] = await Promise.all([
+    getCompareForecast({ history, horizonDays: window.day }),
+    readChartAnnotations(project.id, {
+      fromKey: window.before[0] ?? annotation.dateKey,
+      toKey: window.after.at(-1) ?? annotation.dateKey,
+    }),
+    window.day && scope.gscProperty
+      ? readCompareAiDeltas(scope, scope.gscProperty, window, {
+          changed: changedPages,
+          unchanged: unchangedPages,
+        }).catch(() => null)
+      : undefined,
+  ]);
   return {
     ...view,
     result: {
+      ...(aiSearch !== undefined ? { aiSearch } : {}),
       annotation,
       changed: {
         lowVolume: changed.lowVolume,

@@ -547,6 +547,24 @@
       "tooMany": "Możesz dodać najwyżej 50 nazw.",
       "couldNotSave": "Nie udało się zapisać tych nazw.",
       "couldNotPreview": "Nie udało się wyświetlić podglądu dla tych nazw."
+    },
+    "searchConsole": {
+      "title": "Wyszukiwanie AI w Google (Search Console)",
+      "clicks": "Kliknięcia AI",
+      "impressions": "Wyświetlenia AI",
+      "share": "Udział AI w wyszukiwaniu w sieci",
+      "shareDescription": "Udział kliknięć z AI we wszystkich kliknięciach z wyszukiwania w sieci w dniach, dla których zapisano obie wartości.",
+      "connect": "Połącz Google Search Console",
+      "connectHint": "Wyszukiwanie AI korzysta z usługi Search Console podłączonej w Skuteczności.",
+      "open": "Otwórz wyszukiwanie AI",
+      "waiting": "Za ten okres nie ma jeszcze danych z wyszukiwania AI.",
+      "unavailable": "-",
+      "overviewCaption": "Google raportuje ruch z AI Overviews i AI Mode. Filtry silnika i promptu obejmują tylko śledzenie syntetycznych promptów.",
+      "sourcesCaption": "Wskaźniki Search Console dotyczą własnych adresów URL w wybranym okresie. Filtry silnika i promptu wpływają tylko na cytowania.",
+      "sourceColumns": {
+        "clicks": "GSC Kliknięcia AI",
+        "impressions": "GSC Wyświetlenia AI"
+      }
     }
   }
 }

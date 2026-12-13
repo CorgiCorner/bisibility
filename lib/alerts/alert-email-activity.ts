@@ -2,8 +2,8 @@ import "server-only";
 import { recordResultReceipt } from "@/lib/activity/result-receipt-extension";
 import type { TriggeredAlertDeliveryPayload } from "@/lib/alerts/alert-delivery-payload";
 import { recordDeliveryAttempt } from "@/lib/alerts/delivery";
+import { renderAlertEmailBody } from "@/lib/alerts/keyed-alert-delivery";
 import { reserveEmailDailyBudget } from "@/lib/email/budget";
-import { escapeHtml } from "@/lib/email/escape-html";
 import { alertsEmailFrom } from "@/lib/email/from";
 import { describeEmailTransport } from "@/lib/email/idempotency";
 import {
@@ -50,13 +50,7 @@ function renderAlertEmail(
     { projectId: scope.projectId, stream: "alert", userId: scope.userId },
     resolveCanonicalOrigin(),
   );
-  const content = notificationUnsubscribeFooter(
-    {
-      html: `<p><strong>${escapeHtml(payload.headline)}</strong></p><p>${escapeHtml(payload.action)}</p>`,
-      text: `${payload.headline}\n\n${payload.action}`,
-    },
-    url,
-  );
+  const content = notificationUnsubscribeFooter(renderAlertEmailBody(payload), url);
   return {
     from: alertsEmailFrom(),
     headers: listHeaders(url),
@@ -144,7 +138,9 @@ export async function deliverAlertEmailActivity(input: {
         result.delivered &&
         existing?.state !== "accepted" &&
         input.payload.test !== true &&
-        (input.payload.afterPosition !== null || input.payload.beforePosition !== null),
+        (input.payload.subject
+          ? input.payload.matchingItemCount > 0
+          : input.payload.afterPosition !== null || input.payload.beforePosition !== null),
     });
     return result;
   } catch (error) {

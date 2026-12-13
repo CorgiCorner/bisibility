@@ -5,6 +5,7 @@ import { getConversionSources } from "@/lib/conversions/queries";
 import { disconnectedConversionSource, resolveConversionSource } from "@/lib/conversions/selection";
 import { prisma } from "@/lib/db/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import { syncPauseSelection } from "@/lib/schedules/sync-pauses";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { readSearchInsightsConnection } from "@/lib/search-insights/sync/credentials";
@@ -130,15 +131,17 @@ async function readProjectPages(projectId: string, input: ProjectPagesListInput,
       getStoredSitemapRead(project.id),
     ],
   );
+  const gscProperty = gscWebsiteProperty(search.connection?.property);
   const conversions = resolveConversionSource({
     requested: input.conversionSource,
     sources: conversionSources,
   });
   const queryInput: ProjectPagesQueryInput = {
+    ai: input.ai,
     conversionSource: conversions.selected,
     from: input.period.from,
     ga4Property: sessionsConnection.connection?.property ?? null,
-    gscProperty: search.connection?.property ?? null,
+    gscProperty,
     host,
     coverageState: input.coverageState,
     cwv: input.cwv,
@@ -236,11 +239,12 @@ export async function getProjectPageSources(projectId: string) {
     }),
     getStoredSitemapRead(project.id),
   ]);
+  const gscProperty = gscWebsiteProperty(search.connection?.property);
   const facts = await readColumnFacts(
     project.id,
     {
       ga4Property: sessions.connection?.property ?? null,
-      gscProperty: search.connection?.property ?? null,
+      gscProperty,
     },
     sitemapRead,
   );
@@ -248,7 +252,7 @@ export async function getProjectPageSources(projectId: string) {
   return projectPageColumnSources(facts, {
     aiConnected: connections.some((connection) => connection.provider === AI_RESEARCH_PROVIDER_ID),
     ga4Connected: sessions.connection !== null,
-    gscConnected: search.connection !== null,
+    gscConnected: gscProperty !== null,
     pagespeedConnected: connections.some((connection) => connection.provider === "pagespeed"),
     plausibleConnected: connections.some((connection) => connection.provider === "plausible"),
     rankConnected: serp || facts.keywords > 0,

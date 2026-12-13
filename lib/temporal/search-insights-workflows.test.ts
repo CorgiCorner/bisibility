@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { searchInsightsAiSyncWorkflow } from "./search-insights-ai-workflows";
 import {
   SEARCH_INSIGHTS_NEEDS_REAUTH_FAILURE,
   SEARCH_INSIGHTS_RATE_LIMITED_FAILURE,
@@ -18,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   backfill: vi.fn(),
   continueAsNew: vi.fn(),
   incremental: vi.fn(),
+  startAi: vi.fn(),
   milestone: vi.fn(),
   patched: vi.fn(),
   incrementalForAll: vi.fn(),
@@ -29,6 +31,8 @@ vi.mock("@temporalio/workflow", () => ({
   ApplicationFailure: mocks.ApplicationFailure,
   continueAsNew: mocks.continueAsNew,
   patched: mocks.patched,
+  ParentClosePolicy: { ABANDON: "ABANDON" },
+  startChild: mocks.startAi,
   proxyActivities: () => ({
     deliverSearchInsightsMilestoneActivity: mocks.milestone,
     markSearchInsightsImportFailedActivity: mocks.markFailed,
@@ -39,6 +43,15 @@ vi.mock("@temporalio/workflow", () => ({
   sleep: mocks.sleep,
 }));
 
+const aiChild = [
+  searchInsightsAiSyncWorkflow,
+  expect.objectContaining({
+    args: [{ projectId: "project_1" }],
+    workflowId: "search-insights-ai-sync:project_1",
+    parentClosePolicy: "ABANDON",
+    workflowIdReusePolicy: "ALLOW_DUPLICATE",
+  }),
+];
 const input = { projectId: "project_1", property: "sc-domain:example.com" };
 
 function activityFailure(type: string) {
@@ -78,6 +91,10 @@ describe("searchInsightsBackfillWorkflow", () => {
     });
     expect(mocks.backfill).toHaveBeenCalledTimes(2);
     expect(mocks.backfill).toHaveBeenCalledWith(input);
+    expect(mocks.startAi.mock.calls).toEqual([aiChild, aiChild]);
+    expect(mocks.startAi.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.backfill.mock.invocationCallOrder[1],
+    );
   });
 
   it("attempts first_data before the existing milestones for every durable batch", async () => {
@@ -85,6 +102,7 @@ describe("searchInsightsBackfillWorkflow", () => {
 
     await searchInsightsBackfillWorkflow(input);
 
+    expect(mocks.startAi).toHaveBeenCalledExactlyOnceWith(...aiChild);
     expect(mocks.milestone.mock.calls).toEqual([
       [{ importId: "imp_1", milestone: "first_data" }],
       [{ importId: "imp_1", milestone: "first_28" }],
@@ -195,6 +213,7 @@ describe("searchInsightsBackfillWorkflow", () => {
       status: "waiting_for_first_data",
     });
     expect(mocks.milestone).not.toHaveBeenCalled();
+    expect(mocks.startAi).not.toHaveBeenCalled();
   });
 
   it("marks the import failed only when an unexpected failure ends the run", async () => {
@@ -205,6 +224,7 @@ describe("searchInsightsBackfillWorkflow", () => {
       status: "failed",
     });
     expect(mocks.markFailed).toHaveBeenCalledWith(input);
+    expect(mocks.startAi).not.toHaveBeenCalled();
   });
 
   it("hands the remaining days to a fresh execution every twenty batches", async () => {
@@ -213,6 +233,7 @@ describe("searchInsightsBackfillWorkflow", () => {
 
     await searchInsightsBackfillWorkflow(input);
 
+    expect(mocks.startAi).toHaveBeenCalledExactlyOnceWith(...aiChild);
     expect(mocks.backfill).toHaveBeenCalledTimes(20);
     expect(mocks.continueAsNew).toHaveBeenCalledWith({
       ...input,
@@ -222,18 +243,28 @@ describe("searchInsightsBackfillWorkflow", () => {
     });
   });
 
+  it("keeps GA4 independent of AI Search through completion", async () => {
+    mocks.backfill.mockResolvedValueOnce(batch()).mockResolvedValueOnce(batch({ done: true }));
+    await searchInsightsBackfillWorkflow({ ...input, source: "ga4" });
+    expect(mocks.startAi).not.toHaveBeenCalled();
+  });
+
   it("carries the counters forward when a continued run finishes the window", async () => {
-    mocks.backfill.mockResolvedValue(batch({ daysProcessed: 4, done: true }));
+    mocks.backfill
+      .mockResolvedValueOnce(batch({ daysProcessed: 2 }))
+      .mockResolvedValueOnce(batch({ daysProcessed: 2, done: true }));
 
     await expect(
       searchInsightsBackfillWorkflow({ ...input, batches: 20, days: 140 }),
     ).resolves.toEqual({ days: 144, status: "completed" });
+    expect(mocks.startAi).toHaveBeenCalledExactlyOnceWith(...aiChild);
   });
 });
 
 describe("searchInsightsSyncWorkflow", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.patched.mockReturnValue(true);
   });
 
   it("syncs one project when the caller names it", async () => {
@@ -246,6 +277,7 @@ describe("searchInsightsSyncWorkflow", () => {
     await expect(searchInsightsSyncWorkflow({ projectId: "project_1" })).resolves.toMatchObject({
       status: "synced",
     });
+    expect(mocks.startAi).toHaveBeenCalledExactlyOnceWith(...aiChild);
     expect(mocks.incrementalForAll).not.toHaveBeenCalled();
   });
 
@@ -253,6 +285,7 @@ describe("searchInsightsSyncWorkflow", () => {
     mocks.incrementalForAll.mockResolvedValue({ projects: [] });
 
     await expect(searchInsightsSyncWorkflow()).resolves.toEqual({ projects: [] });
+    expect(mocks.startAi).not.toHaveBeenCalled();
     expect(mocks.incremental).not.toHaveBeenCalled();
   });
 });

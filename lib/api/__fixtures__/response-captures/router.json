@@ -18,6 +18,77 @@
         "apiVersions": ["v1"],
         "data": [
           {
+            "description": "Get AI Search performance",
+            "input_schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["project_id"],
+              "properties": {
+                "project_id": {
+                  "pattern": "^prj_[a-z][a-z0-9]{23}$",
+                  "type": "string",
+                  "description": "Project with a Search Console property."
+                },
+                "property": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "Search Console property. Defaults to the project's current property. An archived property supports stored dimensions only."
+                },
+                "search_type": {
+                  "type": "string",
+                  "enum": ["web", "webMultimodal", "discover"],
+                  "default": "web",
+                  "x-bisibility-enum": "closed",
+                  "x-bisibility-name": "00000000000000000",
+                  "description": "Search surface."
+                },
+                "dimension": {
+                  "type": "string",
+                  "enum": ["date", "page", "country", "device"],
+                  "default": "date",
+                  "x-bisibility-enum": "closed",
+                  "x-bisibility-name": "0000000000000000000000",
+                  "description": "Group by date, page, country or device. Date and page use stored data. Country and device make a quota-accounted, cached live read."
+                },
+                "period": {
+                  "type": "string",
+                  "enum": ["7", "28", "90"],
+                  "x-bisibility-enum": "closed",
+                  "x-bisibility-name": "0000000000000000000",
+                  "description": "Trailing days ending on the latest finalized AI Search day and clipped to the history floor. Defaults to 28 when no dates are supplied."
+                },
+                "start_date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. A window contains at most 366 days and ends on or before the latest finalized AI Search day."
+                },
+                "end_date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. A window contains at most 366 days and ends on or before the latest finalized AI Search day."
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "default": 50,
+                  "description": "Maximum number of rows to return."
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "default": 0,
+                  "maximum": 10000,
+                  "description": "Number of rows to skip. Use result.next_offset to continue."
+                }
+              }
+            },
+            "mcp_tool": "get_ai_search_performance",
+            "name": "0000000000000000000000",
+            "operationId": "0000000000000000000000"
+          },
+          {
             "description": "Get search performance totals",
             "input_schema": {
               "type": "object",

@@ -7,7 +7,7 @@ import {
   type UrlInspectionResponse,
 } from "./gsc-inspection-result";
 import { normalizeGscProperty } from "./gsc-property";
-import { assertGscPropertyUrl } from "./gsc-property-membership";
+import { assertGscProperty, assertGscPropertyUrl } from "./gsc-property-membership";
 import { withInspectionDeadline } from "./inspection-deadline";
 
 export type { GscUrlInspectionResult } from "./gsc-inspection-result";
@@ -31,6 +31,7 @@ export async function createGscUrlInspectionSession(
   if (!storedProperty) {
     throw new Error("Google Search Console connection is missing a site. Reconnect the account.");
   }
+  assertGscProperty(storedProperty);
   let accessToken: string | undefined;
 
   return {

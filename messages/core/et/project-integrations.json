@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google’i päringupiirang on täis. Proovi hiljem uuesti.",
       "googlePropertyTemporary": "Google pole ajutiselt saadaval. Proovi uuesti.",
       "googlePropertyUnknown": "Atribuute ei õnnestunud laadida. Proovi uuesti.",
-      "googlePropertyScope": "Ühenda oma Google’i konto uuesti ja kinnita selle rakenduse taotletud õigused."
+      "googlePropertyScope": "Ühenda oma Google’i konto uuesti ja kinnita selle rakenduse taotletud õigused.",
+      "platformProperty": "Platvormivara"
     },
     "provider": {
       "logo": "Teenusepakkuja {provider} logo",

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Limita de cereri Google a fost atinsă. Încearcă din nou mai târziu.",
       "googlePropertyTemporary": "Google este temporar indisponibil. Încearcă din nou.",
       "googlePropertyUnknown": "Proprietățile nu au putut fi încărcate. Încearcă din nou.",
-      "googlePropertyScope": "Reconectează contul tău Google și aprobă permisiunile solicitate pentru această aplicație."
+      "googlePropertyScope": "Reconectează contul tău Google și aprobă permisiunile solicitate pentru această aplicație.",
+      "platformProperty": "Proprietate de platformă"
     },
     "provider": {
       "logo": "Logo {provider}",

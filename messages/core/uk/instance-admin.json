@@ -192,6 +192,39 @@
       "lagP50": "Затримка p50",
       "lagP95": "Затримка p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Спрацювало",
+        "no_match": "Немає збігів",
+        "skipped_invalid_params": "Некоректні параметри",
+        "skipped_incomplete_data": "Неповні дані",
+        "skipped_cooldown_only": "Усі збіги в періоді очікування",
+        "duplicate_prevented": "Дублікату запобігли",
+        "failed": "Помилка"
+      },
+      "title": "Оцінювання сповіщень",
+      "description": "Перевірте результати AI Search, актуальність ресурсів і розмір збережених даних сповіщень.",
+      "unavailable": "Діагностика оцінювання сповіщень недоступна.",
+      "capHits": "Досягнуто ліміту елементів",
+      "evidence": "Розмір даних (7 днів)",
+      "aiMax": "AI Search макс.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Ключові слова макс.",
+      "keywordP95": "Ключові слова p95",
+      "largest": "Найбільша подія AI Search: {rule} · {size}",
+      "issues": "Останні помилки, некоректні правила й досягнуті ліміти (7 днів)",
+      "noIssues": "Немає помилок, некоректних правил чи досягнутих лімітів.",
+      "rule": "Правило",
+      "result": "Результат",
+      "freshness": "Актуальність ресурсів Search Console",
+      "noProperties": "Немає активних ресурсів з увімкненими правилами AI Search.",
+      "property": "Ресурс",
+      "lastSuccess": "Останній успіх",
+      "never": "Ще не було успішного оцінювання",
+      "stale": "Понад 3 дні тому",
+      "capDetail": "Збережено {stored, number} з {matching, number} елементів",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Час у поясі {timeZone}",
       "rankChecks": {

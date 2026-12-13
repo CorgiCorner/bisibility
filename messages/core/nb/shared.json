@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konverteringskilde"
     },
+    "aiSearch": {
+      "title": "Google KI-søk",
+      "clicks": "AI-klikk",
+      "impressions": "AI-eksponeringer",
+      "ctr": "AI-CTR",
+      "share": "KI-andel av nettsøk",
+      "points": "{value} pp",
+      "noData": "Ingen data",
+      "new": "Ny",
+      "noProperty": "Koble til Google Search Console",
+      "empty": "Ingen AI-klikk eller eksponeringer i dette vinduet.",
+      "topPages": "Toppsider",
+      "previous": "mot forrige periode av samme lengde",
+      "topRiser": "Siden med størst vekst",
+      "compareTitle": "Endringer i AI Search",
+      "compareUnavailable": "Sidedata fra AI Search er ufullstendige for disse periodene.",
+      "subset": "AI Search er en delmengde av nettsøk. Legg aldri tallene til totalene for nettsøk.",
+      "importing": "Data fra AI Search importeres fortsatt.",
+      "openReport": "Åpne rapport"
+    },
     "dashboardLayout": {
       "title": "Tilpass dashbord",
       "presentationOnly": "Bare personlig visning. Tidsplaner og betalte posisjonssjekker endres ikke.",
@@ -655,6 +675,10 @@
       "widgetError": "Denne delen kunne ikke leses. Andre deler er fortsatt tilgjengelige.",
       "span": "Bredde for {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "KI-søk (GSC)",
+          "description": "Klikk, eksponeringer og CTR fra AI Overviews og AI Mode, rapportert av Search Console. Google rapporterer ikke forespørsler eller gjennomsnittlig posisjon for disse resultatene."
+        },
         "organic_kpis": {
           "label": "Organiske målinger",
           "description": "Les lagrede organiske målinger med versjon, dekning og sammenlignbart utvalg."

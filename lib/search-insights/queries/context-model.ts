@@ -1,3 +1,5 @@
+import { googlePropertyDisplayName } from "@/lib/integrations/google-property-grouping";
+import { type GscProperty, parseGscProperty } from "@/lib/providers/analytics/gsc-property";
 import {
   DEFAULT_COMPARISON_MODE,
   DEFAULT_WINDOW_ID,
@@ -17,7 +19,7 @@ export type SearchInsightsPeriod = {
   label: string;
 };
 
-export type SearchInsightsPropertyKind = "domain" | "url-prefix";
+export type SearchInsightsPropertyKind = GscProperty["kind"];
 
 export type SearchInsightsProperty = {
   displayName: string;
@@ -31,21 +33,17 @@ export type SearchInsightsYoy = {
   required: number;
 };
 
-const DOMAIN_PREFIX = "sc-domain:";
-
 export const PROPERTY_KIND_LABELS = {
   domain: "domain",
+  platform: "platform",
   "url-prefix": "url prefix",
 } as const satisfies Record<SearchInsightsPropertyKind, string>;
 
 export function propertyKind(value: string): SearchInsightsPropertyKind {
-  return value.startsWith(DOMAIN_PREFIX) ? "domain" : "url-prefix";
+  return parseGscProperty(value)?.kind ?? "url-prefix";
 }
 
-// The sc-domain: prefix is request syntax, not a name, so it never reaches the screen.
-export function propertyDisplayName(value: string) {
-  return value.startsWith(DOMAIN_PREFIX) ? value.slice(DOMAIN_PREFIX.length) : value;
-}
+export const propertyDisplayName = googlePropertyDisplayName;
 
 export function searchInsightsProperty(value: string): SearchInsightsProperty {
   const kind = propertyKind(value);

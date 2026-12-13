@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Sumber konversi"
     },
+    "aiSearch": {
+      "title": "Penelusuran AI Google",
+      "clicks": "Klik AI",
+      "impressions": "Tayangan AI",
+      "ctr": "CTR dari AI",
+      "share": "Porsi AI dalam Penelusuran Web",
+      "points": "{value} pp",
+      "noData": "Tidak ada data",
+      "new": "Baru",
+      "noProperty": "Hubungkan Google Search Console",
+      "empty": "Tidak ada klik atau tayangan AI dalam periode ini.",
+      "topPages": "Halaman teratas",
+      "previous": "dibandingkan periode sebelumnya dengan durasi yang sama",
+      "topRiser": "Halaman dengan kenaikan tertinggi",
+      "compareTitle": "Perubahan di AI Search",
+      "compareUnavailable": "Data halaman AI Search belum lengkap untuk periode ini.",
+      "subset": "AI Search merupakan bagian dari penelusuran web. Jangan menambahkannya ke total penelusuran web.",
+      "importing": "Data AI Search masih diimpor.",
+      "openReport": "Buka laporan"
+    },
     "dashboardLayout": {
       "title": "Sesuaikan dashboard",
       "presentationOnly": "Hanya tampilan pribadi. Jadwal dan pengecekan berbayar tidak berubah.",
@@ -655,6 +675,10 @@
       "widgetError": "Bagian ini tidak bisa dibaca. Bagian lain tetap tersedia.",
       "span": "Lebar {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Penelusuran AI (GSC)",
+          "description": "Klik, tayangan, dan CTR dari AI Overviews dan AI Mode, sesuai laporan Search Console. Google tidak melaporkan query atau posisi rata-rata untuk hasil ini."
+        },
         "organic_kpis": {
           "label": "Metrik organik",
           "description": "Baca metrik organik tersimpan beserta versi, cakupan, dan kohort yang bisa dibandingkan."

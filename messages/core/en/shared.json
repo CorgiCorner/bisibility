@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Conversion source"
     },
+    "aiSearch": {
+      "title": "Google AI Search",
+      "clicks": "AI clicks",
+      "impressions": "AI impressions",
+      "ctr": "AI CTR",
+      "share": "AI share of Web Search",
+      "points": "{value} pp",
+      "noData": "No data",
+      "new": "New",
+      "noProperty": "Connect Google Search Console",
+      "empty": "No AI clicks or impressions in this window.",
+      "topPages": "Top pages",
+      "previous": "vs. the previous equal window",
+      "topRiser": "Top rising page",
+      "compareTitle": "AI Search changes",
+      "compareUnavailable": "AI page data is incomplete for these windows.",
+      "subset": "AI Search is a subset of Web Search. Never add it to Web Search totals.",
+      "importing": "AI Search data is still importing.",
+      "openReport": "Open report"
+    },
     "dashboardLayout": {
       "title": "Customize dashboard",
       "presentationOnly": "Personal display only. Schedules and paid checks do not change.",
@@ -655,6 +675,10 @@
       "widgetError": "This section could not be read. Other sections remain available.",
       "span": "Width of {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI Search (GSC)",
+          "description": "Clicks, impressions and CTR from AI Overviews and AI Mode, as reported by Search Console. Google does not report queries or average position for these results."
+        },
         "organic_kpis": {
           "label": "Organic metrics",
           "description": "Read stored organic metrics with their version, coverage, and comparable cohort."

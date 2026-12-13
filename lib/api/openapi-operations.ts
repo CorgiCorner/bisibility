@@ -54,6 +54,7 @@ export function withCreditsExhausted<T extends object>(operation: T) {
 const activationSensitiveStorageOperations = new Set([
   "updatePromptTrackerPrompt",
   "updatePromptTrackerTopic",
+  "getAiSearchPerformance",
   "getModelPlaygroundCatalog",
   "previewModelPlaygroundRun",
 ]);

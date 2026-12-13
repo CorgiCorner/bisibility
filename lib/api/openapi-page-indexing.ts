@@ -36,7 +36,9 @@ export function pageIndexingPaths(input: {
       description: pageIndexingDescriptions[id],
       responses: {
         ...(base as { responses: object }).responses,
-        "400": problemResponse("Invalid Page indexing filters or settings."),
+        "400": problemResponse(
+          "Invalid Page indexing filters or settings. A platform property returns code platform_property.",
+        ),
         "404": problemResponse("No connected Search Console property."),
       },
     };

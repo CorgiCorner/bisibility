@@ -547,6 +547,24 @@
       "tooMany": "เพิ่มได้สูงสุด 50 ชื่อ",
       "couldNotSave": "ไม่สามารถบันทึกชื่อเหล่านี้ได้",
       "couldNotPreview": "ไม่สามารถดูตัวอย่างชื่อเหล่านี้ได้"
+    },
+    "searchConsole": {
+      "title": "การค้นหาด้วย AI ของ Google (Search Console)",
+      "clicks": "คลิกจาก AI",
+      "impressions": "การแสดงผลจาก AI",
+      "share": "สัดส่วนของ AI ในการค้นหาเว็บ",
+      "shareDescription": "สัดส่วนการคลิกจาก AI เทียบกับการคลิกจากการค้นหาเว็บทั้งหมดในวันที่บันทึกข้อมูลไว้ทั้งสองประเภท",
+      "connect": "เชื่อมต่อกับ Google Search Console",
+      "connectHint": "AI Search ใช้พร็อพเพอร์ตี Search Console ที่เชื่อมต่อใน Performance",
+      "open": "เปิดการค้นหาด้วย AI",
+      "waiting": "ยังไม่มีข้อมูลการค้นหาด้วย AI สำหรับช่วงเวลานี้",
+      "unavailable": "-",
+      "overviewCaption": "Google รายงานการเข้าชมจาก AI Overviews และ AI Mode ตัวกรองเอนจินและพรอมต์ใช้กับการติดตามพรอมต์สังเคราะห์เท่านั้น",
+      "sourcesCaption": "เมตริกจาก Search Console ใช้กับ URL ของคุณในช่วงที่เลือก ตัวกรองเอนจินและพรอมต์มีผลเฉพาะการอ้างอิง",
+      "sourceColumns": {
+        "clicks": "GSC คลิกจาก AI",
+        "impressions": "GSC การแสดงผลจาก AI"
+      }
     }
   }
 }

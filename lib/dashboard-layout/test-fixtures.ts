@@ -60,6 +60,7 @@ const messages: Record<string, string> = {
 };
 const widgetLabels: Record<string, string> = {
   organic_kpis: "Organic metrics",
+  ai_search_gsc: "AI Search (GSC)",
   position_trend: "Position history",
   position_distribution: "Position distribution",
   recent_targets: "Recent targets",

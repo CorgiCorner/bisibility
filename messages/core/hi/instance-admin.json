@@ -192,6 +192,39 @@
       "lagP50": "लैग p50",
       "lagP95": "लैग p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "सक्रिय हुआ",
+        "no_match": "कोई मेल नहीं",
+        "skipped_invalid_params": "अमान्य पैरामीटर",
+        "skipped_incomplete_data": "अधूरा डेटा",
+        "skipped_cooldown_only": "सभी मेल प्रतीक्षा अवधि में हैं",
+        "duplicate_prevented": "डुप्लिकेट रोका गया",
+        "failed": "विफल"
+      },
+      "title": "अलर्ट का मूल्यांकन",
+      "description": "AI Search के नतीजे, प्रॉपर्टी की नवीनता और सहेजे गए अलर्ट डेटा का आकार देखें।",
+      "unavailable": "अलर्ट के मूल्यांकन की निदान जानकारी उपलब्ध नहीं है।",
+      "capHits": "आइटम की सीमा पूरी हुई",
+      "evidence": "अलर्ट डेटा का आकार (7 दिन)",
+      "aiMax": "AI Search अधिकतम",
+      "aiP95": "AI Search p95",
+      "keywordMax": "कीवर्ड अधिकतम",
+      "keywordP95": "कीवर्ड p95",
+      "largest": "सबसे बड़ा AI Search इवेंट: {rule} · {size}",
+      "issues": "हाल की विफलताएँ, अमान्य नियम और पूरी हुई सीमाएँ (7 दिन)",
+      "noIssues": "कोई विफलता, अमान्य नियम या पूरी हुई सीमा नहीं है।",
+      "rule": "नियम",
+      "result": "नतीजा",
+      "freshness": "Search Console प्रॉपर्टी की नवीनता",
+      "noProperties": "AI Search नियम चालू रखने वाली कोई सक्रिय प्रॉपर्टी नहीं है।",
+      "property": "प्रॉपर्टी",
+      "lastSuccess": "पिछली सफलता",
+      "never": "अब तक कोई सफल मूल्यांकन नहीं",
+      "stale": "3 दिन से पुराना",
+      "capDetail": "{matching, number} में से {stored, number} आइटम सहेजे गए",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "समय {timeZone} में",
       "rankChecks": {

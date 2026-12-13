@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google's request limit was reached. Try again later.",
       "googlePropertyTemporary": "Google is temporarily unavailable. Try again.",
       "googlePropertyUnknown": "Properties could not be loaded. Try again.",
-      "googlePropertyScope": "Reconnect your Google account and approve the requested permissions for this app."
+      "googlePropertyScope": "Reconnect your Google account and approve the requested permissions for this app.",
+      "platformProperty": "Platform property"
     },
     "provider": {
       "logo": "{provider} logo",

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Se ha alcanzado el límite de peticiones de Google. Inténtalo más tarde.",
       "googlePropertyTemporary": "Google no está disponible temporalmente. Inténtalo de nuevo.",
       "googlePropertyUnknown": "No se han podido cargar las propiedades. Inténtalo de nuevo.",
-      "googlePropertyScope": "Vuelve a conectar tu cuenta de Google y acepta los permisos que solicita esta aplicación."
+      "googlePropertyScope": "Vuelve a conectar tu cuenta de Google y acepta los permisos que solicita esta aplicación.",
+      "platformProperty": "Propiedad de plataforma"
     },
     "provider": {
       "logo": "Logotipo de {provider}",

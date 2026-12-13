@@ -358,6 +358,16 @@
       "empty": "Nav atbilstošu lapu, ko eksportēt.",
       "tooLarge": "Šajā skatā lapu skaits pārsniedz {count, number}. Sašauriniet meklēšanas nosacījumus vai filtrus un eksportējiet vēlreiz. Fails netika lejupielādēts.",
       "failed": "Lapas neizdevās eksportēt. Mēģiniet vēlreiz."
+    },
+    "aiSearch": {
+      "aiClicks": "AI klikšķi",
+      "aiImpressions": "AI rādījumi",
+      "aiCtr": "MI rezultātu CTR",
+      "all": "Visas lapas",
+      "cited_with_clicks": "MI citāti un klikšķi",
+      "high_impressions_low_ctr": "Daudz MI rādījumu, zems CTR",
+      "filtersLabel": "Filtrēt lapas pēc signāla",
+      "source": "Google MI meklēšana (Search Console)"
     }
   }
 }

@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Nguồn chuyển đổi"
     },
+    "aiSearch": {
+      "title": "Tìm kiếm bằng AI trên Google",
+      "clicks": "Lượt nhấp AI",
+      "impressions": "Lượt hiển thị AI",
+      "ctr": "CTR của kết quả AI",
+      "share": "Tỷ trọng AI trong tìm kiếm trên web",
+      "points": "{value} pp",
+      "noData": "Không có dữ liệu",
+      "new": "Mới",
+      "noProperty": "Kết nối Google Search Console",
+      "empty": "Không có lượt nhấp hoặc lượt hiển thị AI trong khoảng thời gian này.",
+      "topPages": "Trang hàng đầu",
+      "previous": "so với kỳ liền trước có cùng độ dài",
+      "topRiser": "Trang tăng mạnh nhất",
+      "compareTitle": "Mức thay đổi trong AI Search",
+      "compareUnavailable": "Dữ liệu trang của AI Search chưa đầy đủ trong các kỳ này.",
+      "subset": "AI Search là một phần của tìm kiếm trên web. Không cộng số liệu này vào tổng của tìm kiếm trên web.",
+      "importing": "Dữ liệu AI Search vẫn đang được nhập.",
+      "openReport": "Mở báo cáo"
+    },
     "dashboardLayout": {
       "title": "Tùy chỉnh bảng điều khiển",
       "presentationOnly": "Chỉ áp dụng cho chế độ hiển thị cá nhân. Lịch trình và các lần kiểm tra tính phí không thay đổi.",
@@ -655,6 +675,10 @@
       "widgetError": "Không thể đọc phần này. Các phần khác vẫn khả dụng.",
       "span": "Độ rộng của {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Tìm kiếm bằng AI (GSC)",
+          "description": "Lượt nhấp, lượt hiển thị và CTR từ AI Overviews và AI Mode theo báo cáo của Search Console. Google không cung cấp truy vấn tìm kiếm hoặc vị trí trung bình cho các kết quả này."
+        },
         "organic_kpis": {
           "label": "Chỉ số organic",
           "description": "Đọc các chỉ số tìm kiếm tự nhiên đã lưu, kèm phiên bản, độ phủ và nhóm dữ liệu có thể so sánh."

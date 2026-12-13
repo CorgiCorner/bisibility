@@ -16,6 +16,12 @@ import {
   googleRetryAfterMs,
 } from "./google-quota";
 import {
+  type GoogleSite,
+  type GoogleSitesResponse,
+  normalizeGoogleSites,
+  stringValue,
+} from "./google-response-values";
+import {
   cachedGoogleToken,
   type GoogleTokenGrant,
   invalidateGoogleAccessToken,
@@ -49,9 +55,7 @@ export function googleAnalyticsScopes(provider: GoogleProviderId): readonly stri
   return [...GOOGLE_BASE_SCOPES, provider === "ga4" ? GA4_SCOPE : GSC_SCOPE];
 }
 
-export function stringValue(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
+export { type GoogleSite, stringValue } from "./google-response-values";
 
 // Connect reuses the social-login OAuth client (GOOGLE_CLIENT_ID/SECRET) with extra scopes.
 export function isGoogleOAuthConfigured(): boolean {
@@ -263,22 +267,12 @@ export async function googleApiFetch<T>(
   return (payload ?? {}) as T;
 }
 
-export type GoogleSite = { permissionLevel: string; siteUrl: string };
-
 export async function listGoogleSites(
   accessToken: string,
   signal?: AbortSignal,
 ): Promise<GoogleSite[]> {
-  const data = await googleApiFetch<{
-    siteEntry?: Array<{ permissionLevel?: unknown; siteUrl?: unknown }>;
-  }>(GSC_SITES_URL, accessToken, { signal });
-
-  return (data.siteEntry ?? [])
-    .map((entry) => ({
-      permissionLevel: stringValue(entry.permissionLevel) ?? "",
-      siteUrl: stringValue(entry.siteUrl) ?? "",
-    }))
-    .filter((entry) => entry.siteUrl);
+  const data = await googleApiFetch<GoogleSitesResponse>(GSC_SITES_URL, accessToken, { signal });
+  return normalizeGoogleSites(data);
 }
 
 export type Ga4PropertySummary = {

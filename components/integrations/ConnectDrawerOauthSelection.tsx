@@ -27,7 +27,7 @@ import { WarningCircleIcon as WarningCircle } from "@phosphor-icons/react/dist/c
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { ga4DiscoveryFailure } from "./ConnectDrawerOauthSelection.ga4-failure";
-import { GooglePropertyDetails } from "./ConnectDrawerScopes";
+import { GooglePropertyDetails, googlePropertyBadge } from "./ConnectDrawerScopes";
 import { Ga4PropertyManualEntry } from "./Ga4PropertyManualEntry";
 
 type SearchSyncSelection = Pick<SearchSyncPreflightPlan, "pace" | "retentionMonths">;
@@ -47,21 +47,12 @@ const planFields = [
   ["retentionMonths", "Import depth", depthOptions],
   ["pace", "Import speed", paceOptions],
 ] as const;
-function propertyLabel(option: GoogleOAuthSetup["properties"][number]) {
-  return option.kind === "ga4" ? option.label : googlePropertyDisplayName(option.value);
-}
-function propertyBadge(kind: GoogleOAuthSetup["properties"][number]["kind"]) {
-  return kind === "domain" ? "DOMAIN" : kind === "url-prefix" ? "URL PREFIX" : "GA4";
-}
 function propertySelectionLabel(option: MenuSelectOption | undefined): ReactNode {
   if (!option) return null;
-  const property = option as GoogleOAuthSetup["properties"][number];
   return (
     <span className="grid min-w-0 grid-cols-[minmax(0,1fr)_max-content] items-center gap-2">
-      <span className="min-w-0 truncate">{propertyLabel(property)}</span>
-      <PillBadge className="justify-self-end" size="xs">
-        {propertyBadge(property.kind)}
-      </PillBadge>
+      <span className="min-w-0 truncate">{option.label}</span>
+      {option.trailing}
     </span>
   );
 }
@@ -130,9 +121,12 @@ export function ConnectDrawerOauthSelection({
   const menuOption = (option: GooglePropertyOption, secondary?: string, disabled = false) => ({
     ...option,
     disabled,
-    label: propertyLabel(option),
+    label:
+      option.kind === "platform" || option.kind === "ga4"
+        ? option.label
+        : googlePropertyDisplayName(option.value),
     secondary,
-    trailing: <PillBadge size="xs">{propertyBadge(option.kind)}</PillBadge>,
+    trailing: <PillBadge size="xs">{googlePropertyBadge(option.kind, t)}</PillBadge>,
   });
   const groups = grouped
     ? [

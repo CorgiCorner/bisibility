@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} geaccepteerd ({failed, plural, one {# mislukt} other {# mislukt}}, {unknown, plural, one {# onbekend} other {# onbekend}})",
       "attemptStatusPartial": "Gedeeltelijk",
       "acceptanceUnknown": "Acceptatie onbekend",
-      "partialDelivery": "Gedeeltelijke acceptatie"
+      "partialDelivery": "Gedeeltelijke acceptatie",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · daling bij Klikken} rise {AI Search · stijging bij Klikken} other {Wijziging in AI Search-statistiek}}} impressions {{direction, select, drop {AI Search · daling bij Vertoningen} rise {AI Search · stijging bij Vertoningen} other {Wijziging in AI Search-statistiek}}} ctr {{direction, select, drop {AI Search · daling bij CTR} rise {AI Search · stijging bij CTR} other {Wijziging in AI Search-statistiek}}} other {Wijziging in AI Search-statistiek}}",
+        "period": "{previous} vergeleken met {current}",
+        "counts": "{metric, select, clicks {Klikken: {before} → {after}} impressions {Vertoningen: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search-meldingen ({count, number})",
+        "digestBody": "{title} · Voorbeeld van {surface}: {page} · {values}",
+        "deliveryAction": "Open Waarschuwingen om de betrokken pagina’s te bekijken.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Nog {count, number} pagina’s in Waarschuwingen",
+        "more": "Nog {count, number} pagina’s"
+      },
+      "digestLabels": {
+        "rule": "Regel",
+        "project": "Project",
+        "condition": "Voorwaarde"
+      }
     },
     "delivery": {
       "deadLetter": "Mislukt / onbestelbaar",
@@ -151,7 +173,9 @@
       "statusActive": "Actief",
       "statusPaused": "Gepauzeerd",
       "statusLearning": "In leerfase",
-      "statusSetup": "Instellen nodig"
+      "statusSetup": "Instellen nodig",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · daling bij Klikken · {percent, number}%} rise {AI Search · stijging bij Klikken · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} impressions {{direction, select, drop {AI Search · daling bij Vertoningen · {percent, number}%} rise {AI Search · stijging bij Vertoningen · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} ctr {{direction, select, drop {AI Search · daling bij CTR · {percent, number}%} rise {AI Search · stijging bij CTR · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} other {Wijziging in AI Search-statistiek · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} dagen"
     },
     "drawer": {
       "savePaused": "Gepauzeerd opslaan",
@@ -225,7 +249,40 @@
       "keepEditing": "Verder bewerken",
       "discard": "Wijzigingen verwerpen",
       "savePending": "Het opslaan is nog bezig. Wacht op het resultaat voordat je sluit.",
-      "recipientsSummary": "Ontvangers: {recipients}"
+      "recipientsSummary": "Ontvangers: {recipients}",
+      "aiSearch": {
+        "title": "Wijziging in AI Search-statistiek",
+        "activePropertyRequired": "Kies een actieve websiteproperty.",
+        "threshold": "Drempel (%)",
+        "period": "Na synchronisatie apart beoordeeld per pagina en zoektype.",
+        "property": "Site",
+        "chooseProperty": "Doel kiezen",
+        "metricLabel": "Statistiek",
+        "metric": {
+          "clicks": "Klikken",
+          "impressions": "Vertoningen",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Richting",
+        "direction": {
+          "drop": "Daling",
+          "rise": "Stijging"
+        },
+        "windowLabel": "Vergelijkingsperiode",
+        "days": "{days, number} dagen",
+        "minimum": {
+          "clicks": "Minimumaantal klikken in de eerdere periode",
+          "impressions": "Minimumaantal vertoningen in de eerdere periode"
+        },
+        "help": "De regel gaat af als de pagina in de eerdere periode het minimumverkeer haalt en de statistiek in de gekozen richting minstens de ingestelde drempel verandert. De CTR-verandering is relatief, niet in procentpunten.",
+        "errors": {
+          "metric": "Kies een statistiek.",
+          "direction": "Kies een richting.",
+          "window": "Kies een periode van 7 of 28 dagen.",
+          "threshold": "Voer een geheel percentage van 1 tot en met {max, number} in.",
+          "minimum": "Voer een geheel getal van 0 tot en met {max, number} in."
+        }
+      }
     },
     "webhook": {
       "description": "Gebeurtenissen: alert.fired, alert.digest en alert.daily_cap_reached. Elk ingeschakeld eindpunt in dit project ontvangt elke alert via het webhookkanaal. De geheime HMAC-sleutel wordt versleuteld opgeslagen, is alleen-schrijven en kan niet worden teruggelezen.",

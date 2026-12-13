@@ -11,6 +11,7 @@ import { getTemporalSnapshot } from "@/lib/ops/temporal-snapshot";
 import { compareWorkerTemporalIdentity } from "@/lib/ops/worker-temporal-identity";
 import { schedulerDriver } from "@/lib/scheduler/driver";
 import { temporalDeploymentConfig } from "@/lib/temporal/deployment-config";
+import { readAdminAlertEvaluations } from "./admin/alert-evaluation-data";
 import { loadDashboardSection } from "./instance-admin-section";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -62,63 +63,74 @@ const unavailableRankHeartbeat: AdminRankHeartbeat = {
 export async function getInstanceAdminOperationalData(
   now = new Date(),
   collectRanks = collectOperationalRankHeartbeatWindows,
+  includeAlertEvaluations = false,
 ) {
   const oneDayAgo = new Date(now.getTime() - DAY_MS);
   const sevenDaysAgo = new Date(now.getTime() - 7 * DAY_MS);
   const opsConfig = getOpsConfig();
   const driver = schedulerDriver();
-  const [workerResult, databaseResult, ranksResult, temporalResult, eventsResult, presenceResult] =
-    await Promise.all([
-      driver === "none"
-        ? Promise.resolve({
-            available: true,
-            data: { ...unavailableWorker, schedulerDriver: "none" as const },
-          })
-        : loadDashboardSection(
-            "worker heartbeat",
-            () => getWorkerLivenessDetails(now),
-            unavailableWorker,
-          ),
-      loadDashboardSection(
-        "operational heartbeat",
-        () => collectOperationalHeartbeat(now),
-        unavailableOperationalHeartbeat,
-      ),
-      loadDashboardSection(
-        "rank heartbeat",
-        () => collectRanks(now, { rank24h: oneDayAgo, rank7d: sevenDaysAgo }, ["rank24h"]),
-        { rank24h: unavailableRankHeartbeat, rank7d: unavailableRankHeartbeat },
-      ),
-      driver === "none"
-        ? Promise.resolve({ available: true, data: null })
-        : loadDashboardSection("Temporal snapshot", () => getTemporalSnapshot(now), null),
-      loadDashboardSection(
-        "ops events",
-        () =>
-          prisma.opsEvent.findMany({
-            orderBy: { createdAt: "desc" },
-            select: {
-              attempts: true,
-              createdAt: true,
-              deliveredAt: true,
-              kind: true,
-              severity: true,
-            },
-            take: 20,
-          }),
-        [],
-      ),
-      loadDashboardSection(
-        "presence event",
-        () =>
-          prisma.opsEvent.findFirst({
-            orderBy: { createdAt: "desc" },
-            select: { createdAt: true, fields: true },
-            where: { kind: "presence_inspection_budget" },
-          }),
-        null,
-      ),
-    ]);
+  const [
+    workerResult,
+    databaseResult,
+    ranksResult,
+    temporalResult,
+    eventsResult,
+    presenceResult,
+    alertEvaluations,
+  ] = await Promise.all([
+    driver === "none"
+      ? Promise.resolve({
+          available: true,
+          data: { ...unavailableWorker, schedulerDriver: "none" as const },
+        })
+      : loadDashboardSection(
+          "worker heartbeat",
+          () => getWorkerLivenessDetails(now),
+          unavailableWorker,
+        ),
+    loadDashboardSection(
+      "operational heartbeat",
+      () => collectOperationalHeartbeat(now),
+      unavailableOperationalHeartbeat,
+    ),
+    loadDashboardSection(
+      "rank heartbeat",
+      () => collectRanks(now, { rank24h: oneDayAgo, rank7d: sevenDaysAgo }, ["rank24h"]),
+      { rank24h: unavailableRankHeartbeat, rank7d: unavailableRankHeartbeat },
+    ),
+    driver === "none"
+      ? Promise.resolve({ available: true, data: null })
+      : loadDashboardSection("Temporal snapshot", () => getTemporalSnapshot(now), null),
+    loadDashboardSection(
+      "ops events",
+      () =>
+        prisma.opsEvent.findMany({
+          orderBy: { createdAt: "desc" },
+          select: {
+            attempts: true,
+            createdAt: true,
+            deliveredAt: true,
+            kind: true,
+            severity: true,
+          },
+          take: 20,
+        }),
+      [],
+    ),
+    loadDashboardSection(
+      "presence event",
+      () =>
+        prisma.opsEvent.findFirst({
+          orderBy: { createdAt: "desc" },
+          select: { createdAt: true, fields: true },
+          where: { kind: "presence_inspection_budget" },
+        }),
+      null,
+    ),
+    includeAlertEvaluations
+      ? loadDashboardSection("alert evaluations", () => readAdminAlertEvaluations(now), null)
+      : Promise.resolve({ available: false, data: null }),
+  ]);
   const workerLiveness = workerResult.data;
   const worker = {
     ...workerLiveness,
@@ -153,7 +165,9 @@ export async function getInstanceAdminOperationalData(
   const providerHealth = buildProviderHealthMatrix(database.traffic, now);
 
   return {
+    alertEvaluations: alertEvaluations.data,
     availability: {
+      alertEvaluations: alertEvaluations.available,
       dataSources: databaseResult.available,
       opsDelivery: databaseResult.available,
       opsEvents: eventsResult.available,

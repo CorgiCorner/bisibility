@@ -169,6 +169,12 @@
         "billing": "Skontroluj platbu alebo dostupnú kapacitu účtu poskytovateľa v časti „Poskytovatelia“.",
         "credentials": "Požiadaj vlastníka projektu, aby v časti „Poskytovatelia“ aktualizoval prihlasovacie údaje poskytovateľa.",
         "restricted": "Skontroluj oprávnenia účtu poskytovateľa v časti „Poskytovatelia“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · pokles metriky Kliknutia} rise {AI Search · nárast metriky Kliknutia} other {Zmena metriky AI Search}}} impressions {{direction, select, drop {AI Search · pokles metriky Zobrazenia} rise {AI Search · nárast metriky Zobrazenia} other {Zmena metriky AI Search}}} ctr {{direction, select, drop {AI Search · pokles metriky CTR} rise {AI Search · nárast metriky CTR} other {Zmena metriky AI Search}}} other {Zmena metriky AI Search}}",
+        "period": "{previous} v porovnaní s {current}",
+        "counts": "{metric, select, clicks {Kliknutia: {before} → {after}} impressions {Zobrazenia: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Ďalšie stránky ({count, number})"
       }
     },
     "operations": {

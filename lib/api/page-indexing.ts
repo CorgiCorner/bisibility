@@ -1,3 +1,4 @@
+import { GscPlatformPropertyError } from "@/lib/providers/analytics/gsc-property-membership";
 import { getPageIndexingReport } from "@/lib/search-index/report";
 import { pageIndexingUrlsQuerySchema } from "@/lib/search-index/report-schema";
 import { SearchIndexConnectionError } from "@/lib/search-index/service";
@@ -27,6 +28,11 @@ export async function pageIndexingApi(ctx: ApiContext, projectId: string, action
             : await getPageIndexingSettings(id);
     return resourceResponse(snakeizeKeys(result), { headers: ctx.headers });
   } catch (error) {
+    if (error instanceof GscPlatformPropertyError)
+      return errorResponse(error.code, error.message, 400, {
+        headers: ctx.headers,
+        instance: ctx.instance,
+      });
     if (error instanceof SearchIndexConnectionError)
       return errorResponse("not_found", error.message, 404, {
         headers: ctx.headers,

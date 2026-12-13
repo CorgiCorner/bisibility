@@ -10,7 +10,7 @@ import { runAssistantEffort } from "./effort";
 import { assistantMaxSteps, remainingAssistantOutput, runAssistantOutputLimit } from "./limits";
 import type { AssistantModel } from "./model-config";
 import { assistantPromptBody, assistantSystemPrompt } from "./provider-prompt";
-import { assistantRunHistory } from "./run-history";
+import { assistantRunContext } from "./run-context";
 import { runAssistantStep } from "./run-step";
 import { discoverAssistantTools } from "./tool-discovery";
 import { processAssistantToolCalls } from "./tool-steps";
@@ -124,13 +124,8 @@ export async function executeAssistantRun(input: EngineInput) {
     partial = true,
     usageUnknown = false;
   try {
-    await assistantProject(input.project.publicId, input.principal.userId);
-    const loaded = await assistantRunHistory(
-      input.run.conversationId,
-      input.run.id,
-      input.principal.userId,
-      input.retry ? input.userText : undefined,
-    );
+    const project = await assistantProject(input.project.publicId, input.principal.userId);
+    const { aiSearch, loaded } = await assistantRunContext(project.id, input);
     const funding = z.enum(FUNDING_MODES).parse(input.run.funding);
     const history = loaded.history,
       groups = loaded.groups;
@@ -183,7 +178,7 @@ export async function executeAssistantRun(input: EngineInput) {
       );
       const body = assistantPromptBody(
         model,
-        assistantSystemPrompt(input.project, funding, input.context),
+        assistantSystemPrompt(input.project, funding, input.context, aiSearch),
         history,
         tools,
       );

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Pasiektas Google užklausų limitas. Bandykite vėliau.",
       "googlePropertyTemporary": "Google laikinai neprieinamas. Bandykite dar kartą.",
       "googlePropertyUnknown": "Nuosavybių nepavyko įkelti. Bandykite dar kartą.",
-      "googlePropertyScope": "Iš naujo prijunkite Google paskyrą ir patvirtinkite programai prašomus leidimus."
+      "googlePropertyScope": "Iš naujo prijunkite Google paskyrą ir patvirtinkite programai prašomus leidimus.",
+      "platformProperty": "Platformos nuosavybė"
     },
     "provider": {
       "logo": "{provider} logotipas",

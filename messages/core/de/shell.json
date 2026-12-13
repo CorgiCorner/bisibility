@@ -169,6 +169,12 @@
         "billing": "Prüfe unter „Anbieter“ die Zahlung oder die verfügbare Kapazität des Anbieterkontos.",
         "credentials": "Bitte den Projektinhaber, die Zugangsdaten des Anbieters unter „Anbieter“ zu aktualisieren.",
         "restricted": "Prüfe die Berechtigungen des Anbieterkontos unter „Anbieter“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · Rückgang bei Klicks} rise {AI Search · Anstieg bei Klicks} other {Änderung einer AI Search-Kennzahl}}} impressions {{direction, select, drop {AI Search · Rückgang bei Impressionen} rise {AI Search · Anstieg bei Impressionen} other {Änderung einer AI Search-Kennzahl}}} ctr {{direction, select, drop {AI Search · Rückgang bei CTR} rise {AI Search · Anstieg bei CTR} other {Änderung einer AI Search-Kennzahl}}} other {Änderung einer AI Search-Kennzahl}}",
+        "period": "{previous} im Vergleich zu {current}",
+        "counts": "{metric, select, clicks {Klicks: {before} → {after}} impressions {Impressionen: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Weitere Seiten ({count, number})"
       }
     },
     "operations": {

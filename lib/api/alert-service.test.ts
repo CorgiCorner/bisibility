@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => {
     alertRuleMarket: { deleteMany: vi.fn() },
     alertRuleRecipient: { deleteMany: vi.fn() },
     alertRuleTarget: { deleteMany: vi.fn() },
+    searchInsightsPropertyRegistry: { findFirst: vi.fn() },
     auditLog: { create: vi.fn() },
   };
   const prisma = {
@@ -69,6 +70,9 @@ function rule(overrides: Record<string, unknown> = {}) {
     severity: "urgent",
     targets: [],
     thresholdPosition: 10,
+    ...(overrides.conditionType === "ai_search_metric_change"
+      ? { changePct: 25, direction: "drop", metric: "clicks", minVolume: 200, windowDays: 7 }
+      : {}),
     ...overrides,
   };
 }
@@ -95,6 +99,207 @@ describe("alert service", () => {
     });
     mocks.tx.alertRule.update.mockResolvedValue(rule({ name: "Updated" }));
     mocks.writeAudit.mockResolvedValue({});
+  });
+
+  const aiRule = {
+    conditionType: "ai_search_metric_change",
+    targetType: "search_property",
+    targetKey: "sc-domain:example.com",
+  };
+  it("refuses AI Search creation and enabling while the rollout gate is closed", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "false");
+    try {
+      mocks.prisma.alertRule.findFirst.mockResolvedValue(rule({ ...aiRule, enabled: false }));
+      mocks.tx.searchInsightsPropertyRegistry.findFirst.mockResolvedValue({
+        propertyKey: aiRule.targetKey,
+      });
+      await expect(
+        createAlertRuleRecord(form({ ...aiRule, enabled: false }), context),
+      ).rejects.toThrow("AI Search alert rules are not enabled");
+      await expect(
+        updateAlertRuleRecord(form({ ...aiRule, ruleId: "rule_1" }), context),
+      ).rejects.toThrow("AI Search alert rules are not enabled");
+      expect(mocks.tx.alertRule.create).not.toHaveBeenCalled();
+      expect(mocks.tx.alertRule.update).not.toHaveBeenCalled();
+      await updateAlertRuleRecord(form({ ...aiRule, enabled: false, ruleId: "rule_1" }), context);
+      expect(mocks.tx.alertRule.update).toHaveBeenCalledOnce();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("stores omitted AI Search parameters with defaults and preserves explicit edits", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "true");
+    try {
+      mocks.tx.searchInsightsPropertyRegistry.findFirst.mockResolvedValue({
+        propertyKey: aiRule.targetKey,
+      });
+      await createAlertRuleRecord(form(aiRule), context);
+      expect(mocks.tx.alertRule.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            changePct: 25,
+            direction: "drop",
+            metric: "clicks",
+            minVolume: 200,
+            windowDays: 7,
+          }),
+        }),
+      );
+      const params = {
+        changePct: 1000,
+        direction: "rise",
+        metric: "ctr",
+        minVolume: 0,
+        windowDays: 28,
+      };
+      mocks.prisma.alertRule.findFirst.mockResolvedValue(rule(aiRule));
+      await updateAlertRuleRecord(form({ ...aiRule, ...params, ruleId: "rule_1" }), context);
+      expect(mocks.tx.alertRule.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: expect.objectContaining(params) }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("merges omitted AI Search edit fields with the stored rule before validation", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "true");
+    const saved = {
+      changePct: 300,
+      direction: "rise",
+      metric: "ctr",
+      minVolume: 0,
+      windowDays: 28,
+    };
+    try {
+      mocks.prisma.alertRule.findFirst.mockResolvedValue(rule({ ...aiRule, ...saved }));
+      mocks.tx.searchInsightsPropertyRegistry.findFirst.mockResolvedValue({
+        propertyKey: aiRule.targetKey,
+      });
+      await updateAlertRuleRecord(form({ ...aiRule, ruleId: "rule_1" }), context);
+      expect(mocks.tx.alertRule.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: expect.objectContaining(saved) }),
+      );
+      await expect(
+        updateAlertRuleRecord(form({ ...aiRule, ruleId: "rule_1", direction: "drop" }), context),
+      ).rejects.toThrow();
+      expect(mocks.tx.alertRule.update).toHaveBeenCalledOnce();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("rejects invalid AI Search values at the service boundary", async () => {
+    vi.stubEnv("AI_SEARCH_ALERT_RULES_ENABLED", "true");
+    try {
+      mocks.tx.searchInsightsPropertyRegistry.findFirst.mockResolvedValue({
+        propertyKey: aiRule.targetKey,
+      });
+      await expect(
+        createAlertRuleRecord(form({ ...aiRule, changePct: 101 }), context),
+      ).rejects.toThrow();
+      await expect(
+        createAlertRuleRecord(form({ ...aiRule, minVolume: null }), context),
+      ).rejects.toThrow();
+      expect(mocks.tx.alertRule.create).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("does not persist fields for another condition", async () => {
+    await createAlertRuleRecord(
+      form({
+        changePct: 20,
+        direction: "rise",
+        metric: "ctr",
+        minVolume: 0,
+        windowDays: 28,
+        competitorDomain: "example.org",
+        dropPositions: 5,
+        serpFeature: "snippet",
+        topN: 6,
+      }),
+      context,
+    );
+    expect(mocks.tx.alertRule.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          changePct: null,
+          direction: null,
+          metric: null,
+          minVolume: null,
+          windowDays: null,
+          competitorDomain: null,
+          dropPositions: null,
+          serpFeature: null,
+          thresholdPosition: 10,
+          topN: null,
+        }),
+      }),
+    );
+  });
+
+  it("normalizes the active property when creating the rule and preserves it when editing", async () => {
+    mocks.tx.searchInsightsPropertyRegistry.findFirst.mockImplementation(({ where }) =>
+      where.status === "active" &&
+      where.projectId === context.projectId &&
+      where.propertyKey === aiRule.targetKey
+        ? { propertyKey: aiRule.targetKey }
+        : null,
+    );
+    await createAlertRuleRecord(form({ ...aiRule, targetKey: "SC-Domain:Example.com/" }), context);
+    expect(mocks.tx.alertRule.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ ...aiRule, changePct: 25 }),
+      }),
+    );
+    mocks.prisma.alertRule.findFirst.mockResolvedValue(rule(aiRule));
+    await updateAlertRuleRecord(form({ ...aiRule, ruleId: "rule_1", changePct: 40 }), context);
+    expect(mocks.tx.alertRule.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ ...aiRule, changePct: 40 }),
+      }),
+    );
+  });
+
+  it.each(["sc-domain:example.org", "sc-creator-profile:example.com/channel/CreatorId"])(
+    "refuses an archived website or creator profile %s on create and edit",
+    async (propertyKey) => {
+      mocks.prisma.alertRule.findFirst.mockResolvedValue(rule(aiRule));
+      mocks.tx.searchInsightsPropertyRegistry.findFirst.mockImplementation(({ where }) =>
+        where.status !== "active" || propertyKey.startsWith("sc-creator-profile:")
+          ? { propertyKey }
+          : null,
+      );
+      const data = form({ ...aiRule, ruleId: "rule_1", targetKey: propertyKey });
+      await expect(createAlertRuleRecord(data, context)).rejects.toThrow("active website property");
+      await expect(updateAlertRuleRecord(data, context)).rejects.toThrow("active website property");
+      expect(mocks.tx.alertRule.create).not.toHaveBeenCalled();
+      expect(mocks.tx.alertRule.update).not.toHaveBeenCalled();
+    },
+  );
+
+  it("refuses a public update or delete against an app-only rule", async () => {
+    mocks.prisma.alertRule.findFirst.mockResolvedValue(rule(aiRule));
+    const api = { ...context, keywordRulesOnly: true };
+    await expect(updateAlertRuleRecord(form({ ruleId: "rule_1" }), api)).rejects.toThrow(
+      "not found",
+    );
+    await expect(deleteAlertRuleRecord({ ruleId: "rule_1" }, api)).rejects.toThrow("not found");
+  });
+
+  it("keeps an existing rule's subject stable during edits", async () => {
+    mocks.prisma.alertRule.findFirst.mockResolvedValue(rule(aiRule));
+    await expect(updateAlertRuleRecord(form({ ruleId: "rule_1" }), context)).rejects.toThrow(
+      "subject of an existing alert rule",
+    );
+    mocks.prisma.alertRule.findFirst.mockResolvedValue(rule());
+    await expect(
+      updateAlertRuleRecord(form({ ...aiRule, ruleId: "rule_1" }), context),
+    ).rejects.toThrow("subject of an existing alert rule");
+    expect(mocks.tx.alertRule.update).not.toHaveBeenCalled();
   });
 
   it("uses a transaction for create and delete audit", async () => {

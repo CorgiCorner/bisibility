@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { resolveDomainRatingCredentials } from "@/lib/domain-rating/credentials";
 import { effectiveInspectionMode } from "@/lib/presence/budget-mode";
+import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import { ProviderCredentialsDecryptError } from "@/lib/providers/crypto";
 import { scheduledMaintenanceEnabled } from "@/lib/rank-check/scheduled-maintenance";
 import { trackedProjectDomain } from "@/lib/schemas/project";
@@ -163,7 +164,7 @@ export async function listDataSyncSchedules(
       "Page indexing",
       {
         instance: enabledFlag(process.env.PRESENCE_SYNC_ENABLED),
-        connected: Boolean(gsc.connection),
+        connected: gscWebsiteProperty(gsc.connection?.property) !== null,
         // An inspection budget of off (or fixed at 0) skips the daily run.
         external: inspectionBudgetOff ? { reason: "inspection_budget_off" } : null,
       },

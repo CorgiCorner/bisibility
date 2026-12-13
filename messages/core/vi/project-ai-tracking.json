@@ -547,6 +547,24 @@
       "tooMany": "Bạn có thể thêm tối đa 50 tên.",
       "couldNotSave": "Không thể lưu các tên này.",
       "couldNotPreview": "Không thể xem trước các tên này."
+    },
+    "searchConsole": {
+      "title": "Tìm kiếm bằng AI trên Google (Search Console)",
+      "clicks": "Lượt nhấp AI",
+      "impressions": "Lượt hiển thị AI",
+      "share": "Tỷ trọng AI trong tìm kiếm trên web",
+      "shareDescription": "Tỷ lệ lượt nhấp từ AI trong tổng số lượt nhấp từ tìm kiếm trên web vào những ngày đã lưu cả hai số liệu.",
+      "connect": "Kết nối Google Search Console",
+      "connectHint": "Tìm kiếm AI sử dụng dữ liệu từ Tài sản Search Console được kết nối trong mục Hiệu suất.",
+      "open": "Mở tìm kiếm bằng AI",
+      "waiting": "Chưa có dữ liệu tìm kiếm bằng AI cho khoảng thời gian này.",
+      "unavailable": "-",
+      "overviewCaption": "Google báo cáo lưu lượng từ AI Overviews và AI Mode. Bộ lọc công cụ và câu lệnh chỉ áp dụng cho việc theo dõi câu lệnh tổng hợp.",
+      "sourcesCaption": "Chỉ số Search Console dành cho URL của bạn trong khoảng thời gian đã chọn. Bộ lọc công cụ và câu lệnh chỉ ảnh hưởng đến lượt trích dẫn.",
+      "sourceColumns": {
+        "clicks": "GSC Lượt nhấp AI",
+        "impressions": "GSC Lượt hiển thị AI"
+      }
     }
   }
 }

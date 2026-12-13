@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Omejitev zahtevkov Google je bila dosežena. Poskusite pozneje.",
       "googlePropertyTemporary": "Google začasno ni na voljo. Poskusite znova.",
       "googlePropertyUnknown": "Znamk ni bilo mogoče naložiti. Poskusite znova.",
-      "googlePropertyScope": "Ponovno povežite svoj račun Google in odobrite zahtevana dovoljenja za to aplikacijo."
+      "googlePropertyScope": "Ponovno povežite svoj račun Google in odobrite zahtevana dovoljenja za to aplikacijo.",
+      "platformProperty": "Znamka platforme"
     },
     "provider": {
       "logo": "Logotip {provider}",

@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} vastu võetud ({failed, plural, one {# ebaõnnestus} other {# ebaõnnestus}}, {unknown, plural, one {# teadmata} other {# teadmata}})",
       "attemptStatusPartial": "Osaline",
       "acceptanceUnknown": "Vastuvõtmine teadmata",
-      "partialDelivery": "Osaline vastuvõtmine"
+      "partialDelivery": "Osaline vastuvõtmine",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · mõõdiku „Klikid” langus} rise {AI Search · mõõdiku „Klikid” tõus} other {AI Searchi mõõdiku muutus}}} impressions {{direction, select, drop {AI Search · mõõdiku „Näitamised” langus} rise {AI Search · mõõdiku „Näitamised” tõus} other {AI Searchi mõõdiku muutus}}} ctr {{direction, select, drop {AI Search · mõõdiku „CTR” langus} rise {AI Search · mõõdiku „CTR” tõus} other {AI Searchi mõõdiku muutus}}} other {AI Searchi mõõdiku muutus}}",
+        "period": "{previous} võrreldes perioodiga {current}",
+        "counts": "{metric, select, clicks {Klikid: {before} → {after}} impressions {Näitamised: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Veeb",
+          "webMultimodal": "Veeb (multimoodaalne)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Searchi teavitused ({count, number})",
+        "digestBody": "{title} · Eelvaade pinnalt {surface}: {page} · {values}",
+        "deliveryAction": "Mõjutatud lehtede vaatamiseks ava Märguanded.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Märguannetes on veel {count, number} lehte",
+        "more": "Veel lehti ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Reegel",
+        "project": "Projekt",
+        "condition": "Tingimus"
+      }
     },
     "delivery": {
       "deadLetter": "Ebaõnnestus / kohaletoimetamatu",
@@ -151,7 +173,9 @@
       "statusActive": "Aktiivne",
       "statusPaused": "Peatatud",
       "statusLearning": "Õpib",
-      "statusSetup": "Vajab seadistamist"
+      "statusSetup": "Vajab seadistamist",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · mõõdiku „Klikid” langus · {percent, number}%} rise {AI Search · mõõdiku „Klikid” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} impressions {{direction, select, drop {AI Search · mõõdiku „Näitamised” langus · {percent, number}%} rise {AI Search · mõõdiku „Näitamised” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} ctr {{direction, select, drop {AI Search · mõõdiku „CTR” langus · {percent, number}%} rise {AI Search · mõõdiku „CTR” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} other {AI Searchi mõõdiku muutus · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} päeva"
     },
     "drawer": {
       "savePaused": "Salvesta peatatuna",
@@ -225,7 +249,40 @@
       "keepEditing": "Jätka muutmist",
       "discard": "Loobu muudatustest",
       "savePending": "Salvestamine on veel pooleli. Oota enne sulgemist tulemust.",
-      "recipientsSummary": "Saajad: {recipients}"
+      "recipientsSummary": "Saajad: {recipients}",
+      "aiSearch": {
+        "title": "AI Searchi mõõdiku muutus",
+        "activePropertyRequired": "Vali aktiivne veebisaidi atribuut.",
+        "threshold": "Lävi (%)",
+        "period": "Hinnatakse pärast sünkroonimist iga lehe ja otsingutüübi kohta eraldi.",
+        "property": "Atribuut",
+        "chooseProperty": "Vali sihtobjekt",
+        "metricLabel": "Mõõdik",
+        "metric": {
+          "clicks": "Klikid",
+          "impressions": "Näitamised",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Suund",
+        "direction": {
+          "drop": "Langus",
+          "rise": "Tõus"
+        },
+        "windowLabel": "Võrdlusperiood",
+        "days": "{days, number} päeva",
+        "minimum": {
+          "clicks": "Minimaalne klikkide arv varasemal perioodil",
+          "impressions": "Minimaalne näitamiste arv varasemal perioodil"
+        },
+        "help": "Reegel käivitub, kui leht saavutab varasemal perioodil minimaalse liikluse ja mõõdik muutub valitud suunas vähemalt läve võrra. CTR-i muutus on suhteline, mitte protsendipunktides.",
+        "errors": {
+          "metric": "Vali mõõdik.",
+          "direction": "Vali suund.",
+          "window": "Vali 7- või 28-päevane periood.",
+          "threshold": "Sisesta täisarvuline protsent vahemikus 1 kuni {max, number}.",
+          "minimum": "Sisesta täisarv vahemikus 0 kuni {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Sündmused: alert.fired, alert.digest ja alert.daily_cap_reached. Iga selle projekti lubatud lõpp-punkt saab iga webhooki kanali märguande. HMAC-salavõti on salvestatult krüpteeritud, ainult kirjutatav ja seda ei saa hiljem lugeda.",

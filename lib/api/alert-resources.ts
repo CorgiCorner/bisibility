@@ -78,6 +78,8 @@ function legacyCondition(rule: AlertRuleView) {
       return `${rule.serpFeature} appears`;
     case "url_mismatch":
       return "ranking URL differs from target URL";
+    case "ai_search_metric_change":
+      throw new Error("Alert rule is outside the API contract.");
   }
 }
 

@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Batas permintaan Google tercapai. Coba lagi nanti.",
       "googlePropertyTemporary": "Google sementara tidak tersedia. Coba lagi.",
       "googlePropertyUnknown": "Properti tidak bisa dimuat. Coba lagi.",
-      "googlePropertyScope": "Hubungkan ulang akun Google kamu dan setujui izin yang diminta aplikasi ini."
+      "googlePropertyScope": "Hubungkan ulang akun Google kamu dan setujui izin yang diminta aplikasi ini.",
+      "platformProperty": "Properti platform"
     },
     "provider": {
       "logo": "Logo {provider}",

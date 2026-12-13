@@ -58,6 +58,20 @@ describe("syncSearchConsoleDomainVerification", () => {
     vi.clearAllMocks();
   });
 
+  it("never grants automatic domain verification from a creator property", async () => {
+    const { tx, upsert } = makeTx();
+    await expect(
+      syncSearchConsoleDomainVerification(tx, {
+        projectId: "proj_internal",
+        actorId: "user_actor",
+        permissionLevel: "siteOwner",
+        propertyKey: "sc-creator-profile:example.com/@Creator",
+      }),
+    ).resolves.toMatchObject({ verified: false });
+    expect(upsert).not.toHaveBeenCalled();
+    expect(mocks.audit).not.toHaveBeenCalled();
+  });
+
   it("grants domain verification and writes audit when GSC property matches project domain", async () => {
     const now = new Date("2026-12-08T12:00:00Z");
     const { tx, upsert } = makeTx();

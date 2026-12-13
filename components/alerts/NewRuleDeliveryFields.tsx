@@ -3,6 +3,7 @@ import { RecipientFields } from "@/components/alerts/NewRuleDrawerControls";
 import { WebhookEndpointEditor } from "@/components/alerts/WebhookEndpointEditor";
 import type { AlertTargetOptions } from "@/lib/alerts/alert-data";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
+import { AI_SEARCH_METRIC_CHANGE } from "@/lib/alerts/schema";
 import { useTranslations } from "next-intl";
 import type { UseFormReturn } from "react-hook-form";
 
@@ -30,7 +31,13 @@ export function NewRuleDeliveryFields({
       <div className="mb-[9px] font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
         {t("delivery")}
       </div>
-      <DeliveryChannelsField setValue={setValue} watch={watch} />
+      <DeliveryChannelsField
+        setValue={setValue}
+        slackAvailable={
+          watch("conditionType") === AI_SEARCH_METRIC_CHANGE && targets.aiSearchSlackAvailable
+        }
+        watch={watch}
+      />
       {watch("channels").includes("email") ? (
         <RecipientFields
           recipientIds={watch("recipientIds") ?? []}

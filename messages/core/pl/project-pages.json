@@ -358,6 +358,16 @@
       "empty": "Brak pasujących stron do eksportu.",
       "tooLarge": "Ten widok zawiera więcej niż {count, number} stron. Zawęź wyszukiwanie lub filtry i wyeksportuj ponownie. Nie pobrano pliku.",
       "failed": "Nie udało się wyeksportować stron. Spróbuj ponownie."
+    },
+    "aiSearch": {
+      "aiClicks": "Kliknięcia AI",
+      "aiImpressions": "Wyświetlenia AI",
+      "aiCtr": "CTR AI",
+      "all": "Wszystkie strony",
+      "cited_with_clicks": "Cytowania i kliknięcia AI",
+      "high_impressions_low_ctr": "Dużo wyświetleń AI, niski CTR",
+      "filtersLabel": "Filtruj strony według sygnału",
+      "source": "Wyszukiwanie AI w Google (Search Console)"
     }
   }
 }

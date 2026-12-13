@@ -547,6 +547,24 @@
       "tooMany": "이름은 최대 50개까지 추가할 수 있어요.",
       "couldNotSave": "이 이름들을 저장하지 못했어요.",
       "couldNotPreview": "이름 미리보기를 불러오지 못했어요."
+    },
+    "searchConsole": {
+      "title": "Google AI 검색 (Search Console)",
+      "clicks": "AI 클릭",
+      "impressions": "AI 노출 수",
+      "share": "웹 검색에서 AI가 차지하는 비중",
+      "shareDescription": "두 데이터가 모두 저장된 날을 기준으로 전체 웹 검색 클릭수에서 AI 클릭수가 차지하는 비중입니다.",
+      "connect": "Google Search Console 연결",
+      "connectHint": "AI 검색은 실적에서 연결한 Search Console 속성을 사용합니다.",
+      "open": "AI 검색 열기",
+      "waiting": "이 기간의 AI 검색 데이터가 아직 없습니다.",
+      "unavailable": "-",
+      "overviewCaption": "Google이 AI Overviews 및 AI Mode에서 발생한 트래픽을 보고합니다. 엔진 및 프롬프트 필터는 합성 프롬프트 추적에만 적용됩니다.",
+      "sourcesCaption": "Search Console 지표는 선택 기간의 자체 URL에 해당합니다. 엔진 및 프롬프트 필터는 인용에만 적용됩니다.",
+      "sourceColumns": {
+        "clicks": "GSC AI 클릭",
+        "impressions": "GSC AI 노출 수"
+      }
     }
   }
 }

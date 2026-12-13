@@ -84,6 +84,21 @@ describe("presence sync", () => {
     expect(result).toMatchObject({ reason: "user_paused", status: "skipped" });
   });
 
+  it("skips the crawler and inspection budget when a creator profile is connected", async () => {
+    mocks.decryptProviderCredentials.mockReturnValue({
+      apiKey: "fixture",
+      login: "sc-creator-profile:example.com/@Creator",
+    });
+    const provider = { listSitemaps: vi.fn(), createUrlInspectionSession: vi.fn() };
+    await expect(syncPresenceForProject("project_1", now, provider)).resolves.toMatchObject({
+      reason: "no_connection",
+      status: "skipped",
+    });
+    expect(provider.listSitemaps).not.toHaveBeenCalled();
+    expect(provider.createUrlInspectionSession).not.toHaveBeenCalled();
+    expect(mocks.reserveInspections).not.toHaveBeenCalled();
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

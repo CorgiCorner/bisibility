@@ -1,0 +1,256 @@
+{
+  "captures": [
+    {
+      "body": {
+        "detail": "API key scope does not allow this operation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "Activate a paid plan to run this action.",
+        "docs_url": "https://bisibility.com/docs/api/errors#activation-required",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 403,
+        "title": "Activation required",
+        "type": "https://bisibility.com/problems/activation-required",
+        "code": "activation_required"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "No live Search Console source is available for this property.",
+        "docs_url": "https://bisibility.com/docs/api/errors#provider_unavailable",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 404,
+        "title": "Provider unavailable",
+        "type": "https://bisibility.com/problems/provider_unavailable"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 404
+    },
+    {
+      "body": {
+        "detail": "Provider authorization must be renewed.",
+        "docs_url": "https://bisibility.com/docs/api/errors#provider_unavailable",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 422,
+        "title": "Provider unavailable",
+        "type": "https://bisibility.com/problems/provider_unavailable"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 422
+    },
+    {
+      "body": {
+        "detail": "Provider request deadline reached.",
+        "docs_url": "https://bisibility.com/docs/api/errors#provider_unavailable",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 504,
+        "title": "Provider unavailable",
+        "type": "https://bisibility.com/problems/provider_unavailable"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 504
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": ["Unrecognized keys: \"query\", \"position\""],
+          "fieldErrors": {}
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "offset": ["Too big: expected number to be <=10000"]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "The Search Console request is rate limited.",
+        "docs_url": "https://bisibility.com/docs/api/errors#rate_limited",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/analytics/ai-search",
+        "status": 429,
+        "title": "Rate limit exceeded",
+        "type": "https://bisibility.com/problems/rate_limited"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 429
+    },
+    {
+      "body": {
+        "property": "sc-domain:example.com",
+        "search_type": "discover",
+        "dimension": "country",
+        "start_date": "2026-05-18",
+        "end_date": "2026-05-19",
+        "source": "live",
+        "rows": [
+          {
+            "key": "usa",
+            "clicks": 2,
+            "impressions": 8,
+            "ctr": 0.25
+          }
+        ],
+        "totals": {
+          "clicks": 3,
+          "ctr": 0.2,
+          "impressions": 15
+        },
+        "coverage": {
+          "data_through": "2026-05-19",
+          "history_floor": "2026-05-18",
+          "fully_covered": true
+        },
+        "result": {
+          "next_offset": 1,
+          "row_cap": 1,
+          "rows_returned": 1
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 200
+    },
+    {
+      "body": {
+        "property": "sc-domain:example.com",
+        "search_type": "web",
+        "dimension": "date",
+        "start_date": "2026-05-18",
+        "end_date": "2026-05-19",
+        "source": "stored",
+        "rows": [
+          {
+            "key": "2026-05-18",
+            "clicks": 3,
+            "impressions": 15,
+            "ctr": 0.2
+          },
+          {
+            "key": "2026-05-19",
+            "clicks": 0,
+            "impressions": 0,
+            "ctr": null
+          }
+        ],
+        "totals": {
+          "clicks": 3,
+          "ctr": 0.2,
+          "impressions": 15
+        },
+        "coverage": {
+          "data_through": "2026-05-19",
+          "history_floor": "2026-05-18",
+          "fully_covered": true
+        },
+        "result": {
+          "next_offset": null,
+          "row_cap": 50,
+          "rows_returned": 2
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 200
+    },
+    {
+      "body": {
+        "property": "sc-domain:example.com",
+        "search_type": "web",
+        "dimension": "page",
+        "start_date": "2026-05-18",
+        "end_date": "2026-05-19",
+        "source": "stored",
+        "rows": [
+          {
+            "key": "https://example.com/",
+            "clicks": 2,
+            "impressions": 10,
+            "ctr": 0.2
+          }
+        ],
+        "totals": {
+          "clicks": 3,
+          "ctr": 0.2,
+          "impressions": 15
+        },
+        "coverage": {
+          "data_through": "2026-05-18",
+          "history_floor": "2026-05-18",
+          "fully_covered": false
+        },
+        "result": {
+          "next_offset": null,
+          "row_cap": 50,
+          "rows_returned": 1
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getAiSearchPerformance",
+      "path": "/projects/{project_id}/analytics/ai-search",
+      "status": 200
+    }
+  ],
+  "source": "lib/api/analytics-ai-search-router.test.ts"
+}

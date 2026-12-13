@@ -5,13 +5,16 @@ import {
   WorkflowIdReusePolicy,
 } from "@temporalio/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { SEARCH_INSIGHTS_AI_SYNC_WORKFLOW_TYPE } from "./search-insights-ai-bootstrap";
 import {
   SEARCH_INSIGHTS_BACKFILL_WORKFLOW_TYPE,
   searchInsightsBackfillWorkflowId,
   searchInsightsSyncWorkflowId,
+  startSearchInsightsAiSyncWorkflow,
   startSearchInsightsBackfillWorkflow,
   startSearchInsightsSyncWorkflow,
 } from "./search-insights-client";
+import { searchInsightsAiSyncWorkflowId } from "./search-insights-contract";
 
 const mocks = vi.hoisted(() => ({ findDefaults: vi.fn(), start: vi.fn() }));
 
@@ -147,5 +150,41 @@ describe("search insights workflow client", () => {
       workflowIdConflictPolicy: WorkflowIdConflictPolicy.USE_EXISTING,
       workflowIdReusePolicy: WorkflowIdReusePolicy.ALLOW_DUPLICATE,
     });
+  });
+
+  it("derives a deterministic AI Search sync workflow id separate from incremental sync", () => {
+    const workflowId = searchInsightsAiSyncWorkflowId("project_1");
+
+    expect(workflowId).toBe("search-insights-ai-sync:project_1");
+    expect(searchInsightsAiSyncWorkflowId("project_1")).toBe(workflowId);
+    expect(workflowId).not.toBe(searchInsightsSyncWorkflowId("project_1"));
+  });
+
+  it("starts AI Search sync for one project with deduplication and reuse policies", async () => {
+    mocks.start.mockResolvedValue({
+      firstExecutionRunId: "run_ai_1",
+      workflowId: "search-insights-ai-sync:project_1",
+    });
+
+    await expect(startSearchInsightsAiSyncWorkflow({ projectId: "project_1" })).resolves.toEqual({
+      runId: "run_ai_1",
+      workflowId: "search-insights-ai-sync:project_1",
+    });
+    expect(SEARCH_INSIGHTS_AI_SYNC_WORKFLOW_TYPE).toBe("searchInsightsAiSyncWorkflow");
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith(SEARCH_INSIGHTS_AI_SYNC_WORKFLOW_TYPE, {
+      args: [{ projectId: "project_1" }],
+      taskQueue: "rank-checks",
+      workflowId: "search-insights-ai-sync:project_1",
+      workflowIdConflictPolicy: WorkflowIdConflictPolicy.USE_EXISTING,
+      workflowIdReusePolicy: WorkflowIdReusePolicy.ALLOW_DUPLICATE,
+    });
+  });
+
+  it("surfaces unexpected failures when starting AI Search sync", async () => {
+    mocks.start.mockRejectedValue(new Error("temporal unavailable"));
+
+    await expect(startSearchInsightsAiSyncWorkflow({ projectId: "project_1" })).rejects.toThrow(
+      "temporal unavailable",
+    );
   });
 });

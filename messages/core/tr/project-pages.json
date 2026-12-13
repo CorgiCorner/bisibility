@@ -358,6 +358,16 @@
       "empty": "Dışa aktarılacak eşleşen sayfa yok.",
       "tooLarge": "Bu görünümde {count, number} sayfadan fazla kayıt var. Aramayı veya filtreleri daraltıp yeniden dışa aktarın. Dosya indirilmedi.",
       "failed": "Sayfalar dışa aktarılamadı. Yeniden deneyin."
+    },
+    "aiSearch": {
+      "aiClicks": "AI tıklamaları",
+      "aiImpressions": "AI gösterimleri",
+      "aiCtr": "Yapay zekâ CTR",
+      "all": "Tüm sayfalar",
+      "cited_with_clicks": "AI alıntısı ve AI tıklaması var",
+      "high_impressions_low_ctr": "Yüksek AI gösterimi, düşük CTR",
+      "filtersLabel": "Sayfaları sinyale göre filtrele",
+      "source": "Google’da yapay zekâ ile arama (Search Console)"
     }
   }
 }

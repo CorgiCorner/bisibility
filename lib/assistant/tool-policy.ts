@@ -1,3 +1,4 @@
+import { aiSearchPerformanceTool } from "@/lib/mcp/ai-search-contract";
 import canonicalTools from "@/lib/mcp/canonical-contract.json";
 import { PHASE_C_PENDING_TOOL_NAMES } from "@/lib/mcp/canonical-tools";
 import type { ToolCategory } from "./wire";
@@ -84,7 +85,12 @@ const paid = new Set([
   "prompt_research_suggestions_generate",
 ]);
 
-export type AssistantCanonicalTool = (typeof canonicalTools)[number];
+// Include the hosted AI Search read while the standalone contract catches up.
+const assistantTools = canonicalTools.some(({ name }) => name === aiSearchPerformanceTool.name)
+  ? canonicalTools
+  : [...canonicalTools, aiSearchPerformanceTool];
+
+export type AssistantCanonicalTool = (typeof assistantTools)[number];
 export function assistantToolCategory(tool: AssistantCanonicalTool): ToolCategory {
   if (excluded.has(tool.name)) return "excluded";
   if (paid.has(tool.name)) return "paid";
@@ -94,7 +100,7 @@ export function assistantToolCategory(tool: AssistantCanonicalTool): ToolCategor
   if (schema.includes('"max_cost_cents"') || schema.includes('"cost_policy"')) return "paid";
   return "mutation";
 }
-export const ASSISTANT_TOOL_POLICY = canonicalTools.map((tool) => ({
+export const ASSISTANT_TOOL_POLICY = assistantTools.map((tool) => ({
   tool,
   category: assistantToolCategory(tool),
 }));

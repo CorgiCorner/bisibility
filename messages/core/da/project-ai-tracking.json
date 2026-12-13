@@ -547,6 +547,24 @@
       "tooMany": "Du kan tilføje op til 50 navne.",
       "couldNotSave": "Kunne ikke gemme disse navne.",
       "couldNotPreview": "Kunne ikke forhåndsvise disse navne."
+    },
+    "searchConsole": {
+      "title": "Google AI-søgning (Search Console)",
+      "clicks": "AI-klik",
+      "impressions": "AI-visninger",
+      "share": "AI's andel af websøgning",
+      "shareDescription": "AI-klik som andel af alle klik fra websøgning på dage med gemte data for begge.",
+      "connect": "Tilslut Google Search Console",
+      "connectHint": "AI Search bruger Search Console-ejendommen, der er tilsluttet i Performance.",
+      "open": "Åbn AI-søgning",
+      "waiting": "Der er endnu ingen data om AI-søgning for denne periode.",
+      "unavailable": "-",
+      "overviewCaption": "Google rapporterer trafik fra AI Overviews og AI Mode. Filtre for motorer og prompter gælder kun for syntetisk promptsporing.",
+      "sourcesCaption": "Tallene fra Search Console gælder egne webadresser i den valgte periode. Filtre for motorer og prompter påvirker kun citaterne.",
+      "sourceColumns": {
+        "clicks": "GSC AI-klik",
+        "impressions": "GSC AI-visninger"
+      }
     }
   }
 }

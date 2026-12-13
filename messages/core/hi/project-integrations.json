@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google की अनुरोध सीमा पूरी हो गई। बाद में फिर कोशिश करें।",
       "googlePropertyTemporary": "Google अस्थायी रूप से उपलब्ध नहीं है। फिर कोशिश करें।",
       "googlePropertyUnknown": "प्रॉपर्टी लोड नहीं हो सकीं। फिर कोशिश करें।",
-      "googlePropertyScope": "अपना Google खाता दोबारा कनेक्ट करें और इस ऐप के लिए मांगी गई अनुमतियां मंज़ूर करें।"
+      "googlePropertyScope": "अपना Google खाता दोबारा कनेक्ट करें और इस ऐप के लिए मांगी गई अनुमतियां मंज़ूर करें।",
+      "platformProperty": "प्लैटफ़ॉर्म प्रॉपर्टी"
     },
     "provider": {
       "logo": "{provider} लोगो",

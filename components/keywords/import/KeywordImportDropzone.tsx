@@ -117,7 +117,7 @@ export function KeywordImportDropzone({
       className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border border-dashed px-4 py-8 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-solid ${
         isDragging
           ? "border-accent bg-accent-soft/40"
-          : "border-border-control bg-transparent hover:border-accent"
+          : "border-border-control bg-transparent hover:border-border-control-hover"
       }`}
       data-dragging={isDragging || undefined}
       onDragEnter={handleDragEnter}

@@ -123,7 +123,9 @@ describe("alert delivery context", () => {
       beforePosition: 8,
       firedAt: new Date("2026-07-21T20:00:00.000Z"),
       id: "alert_1",
+      keywordId: "keyword_1",
       publicId: publicId("al"),
+      subjectKind: "keyword",
       keyword: {
         project: {
           domain: "example.com",
@@ -190,7 +192,9 @@ describe("alert delivery context", () => {
         beforePosition: 8,
         firedAt: new Date("2026-07-21T20:00:00.000Z"),
         id: "alert_1",
+        keywordId: "keyword_1",
         publicId: publicId("al"),
+        subjectKind: "keyword",
         keyword: {
           project: {
             domain: "example.com",
@@ -223,6 +227,35 @@ describe("alert delivery context", () => {
       });
     },
   );
+
+  it("skips an owned event of an unknown subject kind instead of delivering it as a keyword", async () => {
+    mocks.prisma.triggeredAlert.findFirst.mockResolvedValue({
+      firedAt: new Date("2026-07-21T20:00:00.000Z"),
+      id: "alert_1",
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: "run_1",
+      payload: { condition: "scheduled_audit_failed", version: 1 },
+      publicId: publicId("al"),
+      rankCheckId: null,
+      rule: { channels: ["email"], conditionType: "exits_top_n", id: "rule_1" },
+      subjectKey: "site",
+      subjectKind: "site_audit",
+      subjectScope: "all",
+    });
+    mocks.prisma.triggeredAlert.updateMany.mockResolvedValue({ count: 1 });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      await expect(loadAlertDeliveryContextActivity(ownedInput)).resolves.toBeNull();
+      expect(logged).toHaveBeenCalledOnce();
+    } finally {
+      logged.mockRestore();
+    }
+    expect(mocks.prisma.triggeredAlert.updateMany).toHaveBeenCalledWith({
+      data: { deliveryClaimedAt: null, deliveryClaimToken: null, deliveryState: "skipped" },
+      where: { deliveryClaimToken: "claim_1", deliveryState: "delivering", id: "alert_1" },
+    });
+  });
 
   it("load terminalizes an owned alert that becomes ineligible", async () => {
     mocks.prisma.triggeredAlert.findFirst.mockResolvedValue(null);

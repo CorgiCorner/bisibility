@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { FormField } from "@/components/ui/FieldLabel";
 import { MenuMultiSelect, MenuSelect } from "@/components/ui/MenuSelect";
 import type { AlertTargetOptions } from "@/lib/alerts/alert-data";
 import type { NewRuleForm, RuleTemplateId } from "@/lib/alerts/new-rule-data";
@@ -10,9 +11,6 @@ import type { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-f
 
 export { ConditionFields } from "./NewRuleConditionFields";
 
-const labelClass =
-  "flex flex-col gap-[7px] font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted";
-const selectTriggerClass = "normal-case tracking-normal";
 export function conditionOptions(t: ReturnType<typeof useTranslations<"projectAlerts.drawer">>) {
   return [
     { label: t("conditionPositionDrop"), value: "position_drop" },
@@ -111,31 +109,31 @@ export function ScopeFields({
   }
 
   return (
-    <div className="grid gap-3.5 sm:grid-cols-2">
-      <div
-        className={`${labelClass} sm:row-start-1 ${targetType === "all" ? "sm:col-span-2" : ""}`}
+    <div className="grid gap-4 sm:grid-cols-2">
+      <FormField
+        className={`self-start sm:row-start-1 ${targetType === "all" ? "sm:col-span-2" : ""}`}
+        htmlFor="alert-rule-scope"
+        label={t("scope")}
       >
-        <span>{t("scope")}</span>
         <input type="hidden" {...register("targetType")} />
         <MenuSelect
-          size="input"
           ariaLabel={t("scope")}
+          id="alert-rule-scope"
           onChange={(value) => updateTargetType(value as NewRuleForm["targetType"])}
           options={scopeOptions}
-          triggerClassName={selectTriggerClass}
+          size="input"
           value={targetType}
         />
-      </div>
+      </FormField>
       <div
-        className={`h-[100px] min-w-0 sm:col-start-2 sm:row-start-1 ${targetType === "all" ? "pointer-events-none" : ""}`}
+        className={`min-w-0 sm:col-start-2 sm:row-start-1 ${targetType === "all" ? "pointer-events-none" : ""}`}
         data-alert-target-slot=""
       >
         {targetType !== "all" ? (
-          <div className={labelClass}>
-            <span>{t("target")}</span>
+          <FormField htmlFor="alert-rule-target" label={t("target")}>
             <MenuSelect
-              size="input"
               ariaLabel={t("target")}
+              id="alert-rule-target"
               onChange={(value) =>
                 setValue("targetIds", value ? [value] : [], {
                   shouldDirty: true,
@@ -143,13 +141,13 @@ export function ScopeFields({
                 })
               }
               options={targetOptions}
-              triggerClassName={selectTriggerClass}
+              size="input"
               value={targetId}
             />
             {errors.targetIds ? (
-              <span className="text-red-text">{errors.targetIds.message}</span>
+              <span className="text-ui-caption text-red-text">{errors.targetIds.message}</span>
             ) : null}
-          </div>
+          </FormField>
         ) : null}
       </div>
     </div>
@@ -168,13 +166,10 @@ export function RecipientFields({
   const t = useTranslations("projectAlerts.drawer");
 
   return (
-    <div className="mt-3 flex flex-col gap-[7px]">
-      <span className="font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
-        {t("recipients")}
-      </span>
+    <FormField className="mt-3" htmlFor="alert-rule-recipients" label={t("recipients")}>
       <MenuMultiSelect
-        size="input"
         ariaLabel={t("recipientsAria")}
+        id="alert-rule-recipients"
         minSelected={0}
         onChange={(values) =>
           setValue("recipientIds", values, { shouldDirty: true, shouldValidate: true })
@@ -182,9 +177,9 @@ export function RecipientFields({
         options={targets.members.map((member) => ({ label: member.label, value: member.id }))}
         placeholder={t("creatorDefault")}
         searchable
-        triggerClassName={selectTriggerClass}
+        size="input"
         values={recipientIds}
       />
-    </div>
+    </FormField>
   );
 }

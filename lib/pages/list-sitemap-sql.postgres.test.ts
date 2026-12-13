@@ -296,3 +296,52 @@ it.each([
   expect(result.rows).toMatchObject([{ path: "/b", listed: false }]);
   expect(result.rows).toHaveLength(1);
 });
+
+it("aggregates AI before joining and keeps its clicks apart from Web counts", async () => {
+  await db.exec(`
+    CREATE TABLE search_analytics_page_daily (
+      "projectId" text, property text, "searchType" text, date date,
+      page text, clicks int, impressions int, position float8
+    );
+    CREATE TABLE search_analytics_ai_page_daily (
+      "projectId" text, property text, "searchType" text, date date,
+      page text, clicks int, impressions int
+    );
+    INSERT INTO search_analytics_page_daily VALUES
+      ('project_1','sc-domain:example.com','web','2026-10-01','https://example.com/a',10,500,2);
+    INSERT INTO search_analytics_ai_page_daily VALUES
+      ('project_1','sc-domain:example.com','web','2026-10-01','https://example.com/a',1,20),
+      ('project_1','sc-domain:example.com','web','2026-10-02','https://www.example.com/a/',2,280),
+      ('project_1','sc-domain:example.com','web','2026-10-02','https://example.com/ai-only',10,200),
+      ('project_1','sc-domain:example.com','discover','2026-10-02','https://example.com/a',50,100),
+      ('project_1','sc-domain:example.org','web','2026-10-02','https://example.com/a',50,100),
+      ('project_1','sc-domain:example.com','web','2026-09-01','https://example.com/a',50,100);
+    INSERT INTO project_pages VALUES ('ai','project_1','/ai-only','2026-10-02','2026-10-02');
+    INSERT INTO ai_tracking_samples VALUES ('sample','project_1','2026-10-02','2026-10-02');
+    INSERT INTO ai_tracking_citations VALUES ('sample','https://example.com/a'),('sample','https://www.example.com/a/');
+  `);
+  const query = (ai?: ProjectPagesQueryInput["ai"]) =>
+    queries(undefined, 100, null, {
+      ai,
+      gscProperty: "sc-domain:example.com",
+      sort: { by: "aiClicks", dir: "desc" },
+    });
+
+  expect(await execute(query().rows)).toMatchObject([
+    { path: "/ai-only", clicks: null, aiClicks: 10, aiImpressions: 200, aiCtr: 0.05 },
+    {
+      path: "/a",
+      clicks: 10,
+      impressions: 500,
+      aiCitations: 2,
+      aiClicks: 3,
+      aiImpressions: 300,
+      aiCtr: 0.01,
+    },
+    { path: "/b", clicks: null, aiClicks: null, aiImpressions: null, aiCtr: null },
+  ]);
+  for (const filter of ["cited_with_clicks", "high_impressions_low_ctr"] as const) {
+    expect(await execute(query(filter).counts)).toMatchObject([{ all: 3, total: 1 }]);
+    expect(await execute(query(filter).rows)).toMatchObject([{ path: "/a" }]);
+  }
+});

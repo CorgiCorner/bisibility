@@ -1,7 +1,11 @@
 import { isPublicIdOfType, type PublicIdPrefix } from "@/lib/db/public-id";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { trackedProjectDomain } from "@/lib/schemas/project";
+import type { AiSearchAlertPage } from "./ai-search-evidence";
+import { readAlertSubject } from "./alert-subject";
 import type { TriggeredAlertDeliveryPayload } from "./delivery";
+import { keyedAlertDeliveryFields } from "./keyed-alert-delivery";
+import { readKeyedAlertEvent } from "./keyed-alert-event";
 
 export const pendingAlertInclude = {
   keyword: { select: { publicId: true, text: true } },
@@ -42,7 +46,26 @@ export function requireDigestPublicId(value: string | null, prefix: PublicIdPref
   return value;
 }
 
-export function deliveryPayload(alert: PendingAlertDigestRecord): TriggeredAlertDeliveryPayload {
+/** Returns null for an event this release cannot render; the caller logs and skips it. */
+export function deliveryPayload(
+  alert: PendingAlertDigestRecord,
+  pages: readonly AiSearchAlertPage[] = [],
+): TriggeredAlertDeliveryPayload | null {
+  const subject = readAlertSubject(alert);
+  if (!subject) return null;
+  if (subject.kind !== "keyword" || !alert.keyword) {
+    const event = readKeyedAlertEvent(subject, alert.payload, pages);
+    if (!event) return null;
+    return {
+      ...keyedAlertDeliveryFields(event),
+      alertId: requireDigestPublicId(alert.publicId, "al"),
+      firedAt: alert.firedAt.toISOString(),
+      projectDomain: trackedProjectDomain(alert.rule.project.domain) ?? "",
+      projectId: requireDigestPublicId(alert.rule.project.publicId, "prj"),
+      ruleId: requireDigestPublicId(alert.rule.publicId, "alr"),
+      ruleName: alert.rule.name,
+    };
+  }
   const stored = payloadRecord(alert.payload);
   return {
     action: String(stored.action ?? "Review the alert in bisibility."),

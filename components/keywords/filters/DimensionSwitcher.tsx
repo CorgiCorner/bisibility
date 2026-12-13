@@ -138,7 +138,7 @@ export function DimensionSwitcher({
       className={cn(
         quietChipVariants({ size: "lg" }),
         chipShape,
-        "font-sans tabular-nums text-fg outline-none transition-colors hover:border-border-control hover:bg-bg-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-fg-muted",
+        "font-sans tabular-nums text-fg outline-none transition-colors hover:border-border-control-hover hover:bg-bg-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-fg-muted",
       )}
       disabled={!canTrack || readOnly}
       onClick={(event) => {

@@ -203,7 +203,11 @@ export async function evaluateKeywordAlerts(
       },
       targets: { select: { keywordId: true, tagId: true } },
     },
-    where: { enabled: true, projectId: keyword.projectId },
+    where: {
+      enabled: true,
+      projectId: keyword.projectId,
+      targetType: { not: "search_property" },
+    },
   });
   const targetRules = rules.filter(
     (rule) =>
@@ -224,6 +228,7 @@ export async function evaluateKeywordAlerts(
       ? loadGscCtrMetrics({
           checkedAt: afterSnapshot.checkedAt ?? new Date(),
           keywordId: keyword.id,
+          projectId: keyword.projectId,
         }).catch(() => null)
       : undefined,
   ]);

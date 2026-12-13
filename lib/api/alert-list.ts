@@ -1,12 +1,20 @@
 import "server-only";
+
+import type { AiSearchAlertPage } from "@/lib/alerts/ai-search-evidence";
+import {
+  AI_SEARCH_METRIC_CHANGE,
+  aiSearchRuleParamsSchema,
+} from "@/lib/alerts/ai-search-rule-params";
 import type {
   AlertRuleView,
   TriggeredAlertFeedView,
   TriggeredAlertView,
 } from "@/lib/alerts/alert-data";
+import { loadAlertItemPreviews } from "@/lib/alerts/alert-item-previews";
 import { getRequestAlertKeywordData } from "@/lib/alerts/alert-request-data";
+import { readAlertSubject } from "@/lib/alerts/alert-subject";
 import { storedDeliveryCounts, storedDeliverySummary } from "@/lib/alerts/delivery-counts";
-import { visibleAlertSnoozeWhere } from "@/lib/alerts/snooze";
+import { logSkippedAlertEvent, readKeyedAlertEvent } from "@/lib/alerts/keyed-alert-event";
 import {
   legacyPositionText,
   legacyRelativeTime,
@@ -14,10 +22,10 @@ import {
   payloadString,
   payloadStrings,
 } from "@/lib/api/alert-payload-values";
-import { prisma } from "@/lib/db/prisma";
 import { type PublicIdPrefix, parsePublicId } from "@/lib/db/public-id";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { loadAlertDeliveryOutcomes } from "./alert-delivery-outcomes";
+import { loadAlerts, loadRules } from "./alert-read-store";
 
 export type AlertFeedQuery = {
   marketsByLocation?: ReadonlyMap<string, { id: string; label: string; language: string }>;
@@ -48,8 +56,14 @@ function ruleView(
   rule: Awaited<ReturnType<typeof loadRules>>[number],
   keywordLabels: ReadonlyMap<string, string>,
 ): AlertRuleView {
+  const changePct = rule.changePct == null ? null : Number(rule.changePct);
+  const params =
+    rule.conditionType === AI_SEARCH_METRIC_CHANGE
+      ? aiSearchRuleParamsSchema.safeParse({ ...rule, changePct })
+      : null;
   return {
-    changePct: rule.changePct === null ? null : Number(rule.changePct),
+    ...(params?.success ? { aiSearchParams: params.data } : {}),
+    changePct,
     channels: rule.channels,
     conditionType: rule.conditionType,
     competitorDomain: rule.competitorDomain,
@@ -61,11 +75,19 @@ function ruleView(
       requiredPublicId(projectMarket.publicId, "Project market", "pmkt"),
     ),
     name: rule.name,
-    period: rule.conditionType === "ctr_drop" ? "ctr_baseline" : "each_check",
+    period: rule.targetKey
+      ? "ai_search_window"
+      : rule.conditionType === "ctr_drop"
+        ? "ctr_baseline"
+        : "each_check",
+    ...(rule.targetKey ? { targetKey: rule.targetKey } : {}),
     recipientIds: rule.recipients.map(({ user }) =>
       requiredPublicId(user.publicId, "Recipient", "usr"),
     ),
-    scope: { labels: scopeValues(rule, keywordLabels), targetType: rule.targetType },
+    scope: {
+      labels: rule.targetKey ? [rule.targetKey] : scopeValues(rule, keywordLabels),
+      targetType: rule.targetType,
+    },
     serpFeature: rule.serpFeature,
     severity: rule.severity,
     status: rule.enabled ? "active" : "paused",
@@ -81,8 +103,18 @@ function ruleView(
     topN: rule.topN,
   };
 }
+type AlertRow = Awaited<ReturnType<typeof loadAlerts>>[number];
+type KeywordAlertRow = AlertRow & {
+  keyword: NonNullable<AlertRow["keyword"]>;
+  keywordId: string;
+};
+
+function isKeywordAlert(alert: AlertRow): alert is KeywordAlertRow {
+  return alert.subjectKind === "keyword" && alert.keyword != null && alert.keywordId != null;
+}
+
 function alertView(
-  alert: Awaited<ReturnType<typeof loadAlerts>>[number],
+  alert: KeywordAlertRow,
   keywordLabels: ReadonlyMap<string, string>,
   marketsByLocation: AlertFeedQuery["marketsByLocation"],
 ): TriggeredAlertView {
@@ -135,8 +167,12 @@ function alertFeedView(
   alert: Awaited<ReturnType<typeof loadAlerts>>[number],
   keywordLabels: ReadonlyMap<string, string>,
   marketsByLocation: AlertFeedQuery["marketsByLocation"],
-): TriggeredAlertFeedView {
-  const market = marketsByLocation?.get(alert.keyword.locationId);
+  pages: readonly AiSearchAlertPage[],
+): TriggeredAlertFeedView | null {
+  const subject = readAlertSubject(alert);
+  const subjectEvent = readKeyedAlertEvent(subject, alert.payload, pages);
+  if (!subject || (subject.kind === "keyword" ? !alert.keyword : !subjectEvent)) return null;
+  const market = alert.keyword && marketsByLocation?.get(alert.keyword.locationId);
   const storedSeverity = payloadString(alert.payload, "severity") ?? alert.rule.severity;
   const visibleSeverity =
     storedSeverity === "info" || storedSeverity === "urgent" ? storedSeverity : "warning";
@@ -154,14 +190,16 @@ function alertFeedView(
     afterPosition: alert.afterPosition,
     beforePosition: alert.beforePosition,
     condition: {
-      changePct: alert.rule.changePct === null ? null : Number(alert.rule.changePct),
+      changePct:
+        subjectEvent?.evidence.thresholdPct ??
+        (alert.rule.changePct === null ? null : Number(alert.rule.changePct)),
       competitorDomain: alert.rule.competitorDomain,
       dropPositions: alert.rule.dropPositions,
       serpFeature: alert.rule.serpFeature,
       thresholdPosition: alert.rule.thresholdPosition,
       topN: alert.rule.topN,
     },
-    conditionType: alert.rule.conditionType,
+    conditionType: subjectEvent?.conditionType ?? alert.rule.conditionType,
     deliveryAttempts: alert.deliveryAttempts.map((attempt) => ({
       attemptedAt: attempt.attemptedAt.toISOString(),
       ...(storedDeliveryCounts(attempt) ? { counts: storedDeliveryCounts(attempt) } : {}),
@@ -176,20 +214,23 @@ function alertFeedView(
         : null,
     })),
     deliveryState: alert.deliveryState,
-    device: alert.keyword.device,
-    feedMeta: {
-      engine: "Google",
-      ...(alert.keyword.locationRef.languageLabel
-        ? { language: alert.keyword.locationRef.languageLabel }
-        : {}),
-      ...(market ? { market: { id: market.id, label: market.label } } : {}),
-      module: "rank",
-      severity: visibleSeverity,
-      source: "RANK",
-    },
+    device: alert.keyword?.device ?? null,
+    ...(subjectEvent ? { subjectEvent } : {}),
+    feedMeta: alert.keyword
+      ? {
+          engine: "Google",
+          ...(alert.keyword.locationRef.languageLabel
+            ? { language: alert.keyword.locationRef.languageLabel }
+            : {}),
+          ...(market ? { market: { id: market.id, label: market.label } } : {}),
+          module: "rank",
+          severity: visibleSeverity,
+          source: "RANK",
+        }
+      : { severity: visibleSeverity },
     firedAt: alert.firedAt.toISOString(),
     id: requiredPublicId(alert.publicId, "Triggered alert", "al"),
-    keyword: keywordLabels.get(alert.keywordId) ?? null,
+    keyword: alert.keywordId ? (keywordLabels.get(alert.keywordId) ?? null) : null,
     rankingUrl: payloadString(alert.payload, "rankingUrl"),
     rule: alert.rule.name,
     severity: visibleSeverity,
@@ -197,78 +238,14 @@ function alertFeedView(
     unread: alert.status === "firing",
   };
 }
-async function loadRules(projectId: string) {
-  const weekAgo = new Date(Date.now() - 7 * 86_400_000);
-  return prisma.alertRule.findMany({
-    include: {
-      markets: { include: { projectMarket: { select: { publicId: true } } } },
-      recipients: { select: { user: { select: { publicId: true } } } },
-      targets: {
-        include: {
-          keyword: { select: { publicId: true } },
-          tag: { select: { name: true, publicId: true } },
-        },
-      },
-      triggered: {
-        select: { id: true },
-        where: { firedAt: { gte: weekAgo } },
-      },
-    },
-    orderBy: { createdAt: "desc" },
-    where: { projectId },
-  });
-}
-async function loadAlerts(
-  projectId: string,
-  where: readonly Prisma.TriggeredAlertWhereInput[] = [],
-) {
-  const now = new Date();
-  const baseWhere = {
-    firedAt: { gte: new Date(now.getTime() - 48 * 60 * 60 * 1000) },
-    rule: { projectId },
-    ...visibleAlertSnoozeWhere(now),
-  };
-  return prisma.triggeredAlert.findMany({
-    include: {
-      deliveryAttempts: {
-        include: {
-          webhookEndpoint: { select: { description: true, publicId: true, url: true } },
-        },
-        orderBy: { attemptedAt: "desc" },
-        take: 3,
-      },
-      keyword: {
-        select: {
-          device: true,
-          locationId: true,
-          locationRef: { select: { displayName: true, languageLabel: true } },
-        },
-      },
-      rule: {
-        select: {
-          changePct: true,
-          competitorDomain: true,
-          conditionType: true,
-          dropPositions: true,
-          name: true,
-          projectId: true,
-          serpFeature: true,
-          severity: true,
-          thresholdPosition: true,
-          topN: true,
-        },
-      },
-    },
-    orderBy: { firedAt: "desc" },
-    take: 50,
-    where: where.length ? { AND: [baseWhere, ...where] } : baseWhere,
-  });
-}
 
 export { getAlertFeedStats } from "./alert-feed-stats";
-export async function listAlertRuleViews(projectId: string): Promise<AlertRuleView[]> {
+export async function listAlertRuleViews(
+  projectId: string,
+  includeAiSearch = false,
+): Promise<AlertRuleView[]> {
   const [rules, keywordData] = await Promise.all([
-    loadRules(projectId),
+    loadRules(projectId, includeAiSearch),
     getRequestAlertKeywordData(projectId),
   ]);
   return rules.map((rule) => ruleView(rule, keywordData.labels));
@@ -278,10 +255,12 @@ export async function listTriggeredAlertViews(
   query: AlertFeedQuery = {},
 ): Promise<TriggeredAlertView[]> {
   const [alerts, keywordData] = await Promise.all([
-    loadAlerts(projectId, query.where),
+    loadAlerts(projectId, query.where, true),
     getRequestAlertKeywordData(projectId),
   ]);
-  return alerts.map((alert) => alertView(alert, keywordData.labels, query.marketsByLocation));
+  return alerts
+    .filter(isKeywordAlert)
+    .map((alert) => alertView(alert, keywordData.labels, query.marketsByLocation));
 }
 
 export async function listTriggeredAlertFeedViews(
@@ -292,13 +271,25 @@ export async function listTriggeredAlertFeedViews(
     loadAlerts(projectId, query.where),
     getRequestAlertKeywordData(projectId),
   ]);
-  const deliveryOutcomes = await loadAlertDeliveryOutcomes(
-    alerts
-      .filter((alert) => storedDeliverySummary(alert.deliverySummary).length === 0)
-      .map((alert) => alert.id),
-  );
-  return alerts.map((alert) => ({
-    ...alertFeedView(alert, keywordData.labels, query.marketsByLocation),
-    deliveryOutcomes: deliveryOutcomes.get(alert.id),
-  }));
+  const [deliveryOutcomes, previews] = await Promise.all([
+    loadAlertDeliveryOutcomes(
+      alerts
+        .filter((alert) => storedDeliverySummary(alert.deliverySummary).length === 0)
+        .map((alert) => alert.id),
+    ),
+    loadAlertItemPreviews(alerts),
+  ]);
+  return alerts.flatMap((alert) => {
+    const view = alertFeedView(
+      alert,
+      keywordData.labels,
+      query.marketsByLocation,
+      previews.get(alert.id) ?? [],
+    );
+    if (!view) {
+      logSkippedAlertEvent("feed", alert.id, alert.subjectKind);
+      return [];
+    }
+    return [{ ...view, deliveryOutcomes: deliveryOutcomes.get(alert.id) }];
+  });
 }

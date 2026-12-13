@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Zdroj konverzií"
     },
+    "aiSearch": {
+      "title": "Vyhľadávanie Google s AI",
+      "clicks": "Kliknutia AI",
+      "impressions": "Zobrazenia AI",
+      "ctr": "CTR výsledkov s AI",
+      "share": "Podiel AI vo vyhľadávaní na webe",
+      "points": "{value} pp",
+      "noData": "Žiadne údaje",
+      "new": "Nové",
+      "noProperty": "Pripojte Google Search Console",
+      "empty": "V tomto období žiadne kliky ani zobrazenia AI.",
+      "topPages": "Top stránky",
+      "previous": "oproti predchádzajúcemu rovnako dlhému obdobiu",
+      "topRiser": "Stránka s najväčším rastom",
+      "compareTitle": "Zmeny v AI Search",
+      "compareUnavailable": "Údaje AI Search o stránkach sú pre tieto obdobia neúplné.",
+      "subset": "AI Search je podmnožinou vyhľadávania na webe. Nepripočítavajte jeho údaje k celkovým hodnotám vyhľadávania na webe.",
+      "importing": "Údaje AI Search sa ešte importujú.",
+      "openReport": "Otvoriť report"
+    },
     "dashboardLayout": {
       "title": "Prispôsobiť dashboard",
       "presentationOnly": "Len osobné zobrazenie. Harmonogramy a platené kontroly sa nemenia.",
@@ -655,6 +675,10 @@
       "widgetError": "Túto sekciu sa nepodarilo načítať. Ostatné sekcie zostávajú k dispozícii.",
       "span": "Šírka sekcie „{title}“",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Vyhľadávanie s AI (GSC)",
+          "description": "Kliknutia, zobrazenia a CTR z AI Overviews a AI Mode, ako je hlásené v Search Console. Google neposkytuje dáta o dotazoch ani priemernú pozíciu pre tieto výsledky."
+        },
         "organic_kpis": {
           "label": "Organické metriky",
           "description": "Načítava uložené organické metriky s verziou, pokrytím a porovnateľným súborom."

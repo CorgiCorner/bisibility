@@ -192,6 +192,39 @@
       "lagP50": "Forsinkelse p50",
       "lagP95": "Forsinkelse p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Udløst",
+        "no_match": "Intet match",
+        "skipped_invalid_params": "Ugyldige parametre",
+        "skipped_incomplete_data": "Ufuldstændige data",
+        "skipped_cooldown_only": "Alle match i ventetid",
+        "duplicate_prevented": "Dublet forhindret",
+        "failed": "Mislykkedes"
+      },
+      "title": "Evaluering af advarsler",
+      "description": "Gennemgå AI Search-resultater, ejendommenes aktualitet og størrelsen på gemte advarselsdata.",
+      "unavailable": "Diagnostik for evaluering af advarsler er ikke tilgængelig.",
+      "capHits": "Elementgrænsen nået",
+      "evidence": "Datastørrelse (7 dage)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Søgeord maks.",
+      "keywordP95": "Søgeord p95",
+      "largest": "Største AI Search-hændelse: {rule} · {size}",
+      "issues": "Seneste fejl, ugyldige regler og nåede grænser (7 dage)",
+      "noIssues": "Ingen fejl, ugyldige regler eller nåede grænser.",
+      "rule": "Regel",
+      "result": "Resultat",
+      "freshness": "Aktualitet for Search Console-ejendomme",
+      "noProperties": "Ingen aktive ejendomme med aktiverede AI Search-regler.",
+      "property": "Ejendom",
+      "lastSuccess": "Seneste succes",
+      "never": "Ingen gennemført evaluering endnu",
+      "stale": "Ældre end 3 dage",
+      "capDetail": "{stored, number} af {matching, number} elementer gemt",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Tider i {timeZone}",
       "rankChecks": {

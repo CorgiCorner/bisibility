@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   overrides: vi.fn(),
   plan: vi.fn(),
   project: vi.fn(),
+  report: vi.fn(),
+  searchConsolePages: vi.fn(),
   topics: vi.fn(),
 }));
 
@@ -20,6 +22,12 @@ vi.mock("@/lib/db/prisma", () => ({
     project: { findUnique: mocks.project },
   },
 }));
+
+vi.mock("./search-console-context", () => ({
+  readAiVisibilitySearchConsolePages: mocks.searchConsolePages,
+}));
+
+vi.mock("@/lib/observability/server-message", () => ({ reportServerMessage: mocks.report }));
 
 import { AI_VISIBILITY_OVERVIEW_ANSWER_LIMIT } from "../overview-model";
 import { loadAiVisibilitySources } from "./sources";
@@ -54,6 +62,7 @@ describe("loadAiVisibilitySources", () => {
     mocks.overrides.mockResolvedValue([]);
     mocks.plan.mockResolvedValue([]);
     mocks.findFirst.mockResolvedValue({ id: "present" });
+    mocks.searchConsolePages.mockResolvedValue({ connected: false, byPage: new Map() });
     mocks.findMany.mockResolvedValue([sample("sample_1")]);
   });
 
@@ -82,5 +91,49 @@ describe("loadAiVisibilitySources", () => {
     ]);
     expect(loaded.canWrite).toBe(false);
     expect(loaded.filters.promptKind).toBe("unbranded");
+  });
+
+  it("keeps citation columns available when the AI Search read fails", async () => {
+    const owned = "https://acme.example.com/guide";
+    mocks.findMany.mockResolvedValue([{ ...sample("sample_1"), citations: [{ url: owned }] }]);
+    mocks.searchConsolePages.mockRejectedValueOnce(new Error("AI page read failed"));
+    const loaded = await loadAiVisibilitySources({
+      canWrite: false,
+      now: new Date("2026-11-10T00:00:00Z"),
+      projectId: "project",
+      query: {},
+    });
+    expect(loaded.sources.totalAnswers).toBe(1);
+    expect(loaded.sources.pages).toEqual([expect.objectContaining({ url: owned })]);
+    expect(loaded.sources.pages[0]?.gscAi).toBeUndefined();
+    expect(mocks.report).toHaveBeenCalledOnce();
+  });
+
+  it("batches only listed owned URLs and joins Google metrics by URL", async () => {
+    const owned = "https://acme.example.com/guide";
+    const other = "https://example.org/guide";
+    const metrics = { clicks: 4, impressions: 120 };
+    mocks.searchConsolePages.mockResolvedValue({
+      connected: true,
+      byPage: new Map([[owned, metrics]]),
+    });
+    mocks.findMany.mockResolvedValue([
+      { ...sample("sample_1"), citations: [{ url: owned }, { url: other }] },
+    ]);
+    const now = new Date("2026-11-10T00:00:00.000Z");
+    const loaded = await loadAiVisibilitySources({
+      canWrite: false,
+      now,
+      projectId: "project",
+      query: { engine: "chat_gpt", range: "7d" },
+    });
+    expect(mocks.searchConsolePages).toHaveBeenCalledTimes(1);
+    expect(mocks.searchConsolePages).toHaveBeenCalledWith(
+      { projectId: "project", now, from: new Date("2026-11-03T00:00:00.000Z") },
+      [owned],
+    );
+    expect(loaded.searchConsoleConnected).toBe(true);
+    expect(loaded.sources.pages.find(({ url }) => url === owned)?.gscAi).toEqual(metrics);
+    expect(loaded.sources.pages.find(({ url }) => url === other)?.gscAi).toBeUndefined();
   });
 });

@@ -26,7 +26,10 @@ vi.mock("@/lib/search-index/ui-storage", () => ({ storedIndexingDetail: mocks.de
 vi.mock("@/lib/search-index/urls", () => ({ listPageIndexingUrls: mocks.list }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
-import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  GscPlatformPropertyError,
+  GscPropertyUrlError,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import {
   inspectPageIndexingUrls,
   loadPageIndexingDetail,
@@ -100,6 +103,13 @@ describe("inspection action boundary", () => {
     );
     expect(mocks.inspect).not.toHaveBeenCalled();
   });
+  it("returns a platform-property refusal for an inspection from a stale website view", async () => {
+    mocks.inspect.mockRejectedValueOnce(new GscPlatformPropertyError());
+    const urls = ["https://example.com/", "https://example.org/"];
+    await expect(inspectPageIndexingUrls({ projectId: "prj_test", urls })).resolves.toEqual(
+      urls.map((url) => ({ url, status: "failure", reason: "platform_property" })),
+    );
+  });
   it("translates outside-property rejection without exposing transport messages", async () => {
     mocks.inspect.mockRejectedValueOnce(new GscPropertyUrlError());
     await expect(
@@ -151,6 +161,19 @@ describe("explicit sitemap read", () => {
     });
     expect(mocks.readSitemaps).not.toHaveBeenCalled();
   });
+  it("returns an expected refusal for platform properties without logging an error", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mocks.readSitemaps.mockRejectedValueOnce(new GscPlatformPropertyError());
+      await expect(readPageIndexingSitemaps({ projectId: "prj_test" })).resolves.toEqual({
+        status: "platform_property",
+      });
+      expect(log).not.toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("does not expose raw provider failures", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     mocks.readSitemaps.mockRejectedValueOnce(

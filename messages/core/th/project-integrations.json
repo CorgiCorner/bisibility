@@ -146,7 +146,8 @@
       "googlePropertyQuota": "ถึงขีดจำกัดคำขอของ Google แล้ว ลองอีกครั้งภายหลัง",
       "googlePropertyTemporary": "Google ไม่พร้อมใช้งานชั่วคราว ลองอีกครั้ง",
       "googlePropertyUnknown": "ไม่สามารถโหลดพร็อพเพอร์ตี้ได้ ลองอีกครั้ง",
-      "googlePropertyScope": "เชื่อมต่อบัญชี Google ของคุณใหม่และอนุมัติสิทธิ์ที่แอปนี้ร้องขอ"
+      "googlePropertyScope": "เชื่อมต่อบัญชี Google ของคุณใหม่และอนุมัติสิทธิ์ที่แอปนี้ร้องขอ",
+      "platformProperty": "พร็อพเพอร์ตี้แพลตฟอร์ม"
     },
     "provider": {
       "logo": "โลโก้ {provider}",

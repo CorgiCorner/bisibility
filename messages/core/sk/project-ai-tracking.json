@@ -547,6 +547,24 @@
       "tooMany": "Môžeš pridať najviac 50 názvov.",
       "couldNotSave": "Tieto názvy sa nepodarilo uložiť.",
       "couldNotPreview": "Tieto názvy sa nepodarilo zobraziť v náhľade."
+    },
+    "searchConsole": {
+      "title": "Vyhľadávanie Google s AI (Search Console)",
+      "clicks": "Kliknutia AI",
+      "impressions": "Zobrazenia AI",
+      "share": "Podiel AI vo vyhľadávaní na webe",
+      "shareDescription": "Podiel kliknutí z AI na všetkých kliknutiach z vyhľadávania na webe v dňoch, za ktoré sú uložené oba údaje.",
+      "connect": "Pripojte Google Search Console",
+      "connectHint": "AI Search používa vlastník Search Console pripojený v Výkone.",
+      "open": "Otvoriť vyhľadávanie s AI",
+      "waiting": "Pre toto obdobie zatiaľ nie sú údaje z vyhľadávania s AI.",
+      "unavailable": "-",
+      "overviewCaption": "Google vykazuje návštevnosť z AI Overviews a AI Mode. Filtre podľa modelu a zadania platia iba pre sledovanie syntetických zadaní.",
+      "sourcesCaption": "Metriky Search Console sa týkajú vlastných adries URL vo vybranom období. Filtre podľa modelu a zadania ovplyvňujú len citácie.",
+      "sourceColumns": {
+        "clicks": "GSC Kliknutia AI",
+        "impressions": "GSC Zobrazenia AI"
+      }
     }
   }
 }

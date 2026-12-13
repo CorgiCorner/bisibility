@@ -7,6 +7,7 @@ import {
   ensureSingletonSchedule,
 } from "./bootstrap";
 import { isScheduledMaintenanceEnabled } from "./maintenance-schedule-bootstrap";
+import { ensureSearchInsightsAiSyncSchedule } from "./search-insights-ai-bootstrap";
 
 export const SEARCH_INSIGHTS_SYNC_SCHEDULE_ID = "maintenance-search-insights-sync";
 export const SEARCH_INSIGHTS_SYNC_WORKFLOW_TYPE = "searchInsightsSyncWorkflow";
@@ -31,4 +32,8 @@ export function ensureSearchInsightsSyncSchedule(
     },
     client,
   );
+}
+
+export function ensureSearchInsightsSchedules() {
+  return [ensureSearchInsightsSyncSchedule(), ensureSearchInsightsAiSyncSchedule()];
 }

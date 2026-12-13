@@ -192,6 +192,39 @@
       "lagP50": "Fördröjning p50",
       "lagP95": "Fördröjning p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Utlöst",
+        "no_match": "Ingen träff",
+        "skipped_invalid_params": "Ogiltiga parametrar",
+        "skipped_incomplete_data": "Ofullständiga data",
+        "skipped_cooldown_only": "Alla träffar i spärrtid",
+        "duplicate_prevented": "Dubblett förhindrad",
+        "failed": "Misslyckades"
+      },
+      "title": "Utvärdering av aviseringar",
+      "description": "Granska AI Search-resultat, egenskapernas aktualitet och storleken på sparade aviseringsdata.",
+      "unavailable": "Diagnostik för aviseringsutvärdering är inte tillgänglig.",
+      "capHits": "Postgränsen nådd",
+      "evidence": "Datastorlek (7 dagar)",
+      "aiMax": "AI Search max",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Sökord max",
+      "keywordP95": "Sökord p95",
+      "largest": "Största AI Search-händelse: {rule} · {size}",
+      "issues": "Senaste fel, ogiltiga regler och nådda gränser (7 dagar)",
+      "noIssues": "Inga fel, ogiltiga regler eller nådda gränser.",
+      "rule": "Regel",
+      "result": "Resultat",
+      "freshness": "Aktualitet för Search Console-egenskaper",
+      "noProperties": "Inga aktiva egenskaper med aktiverade AI Search-regler.",
+      "property": "Egenskap",
+      "lastSuccess": "Senaste lyckade",
+      "never": "Ingen lyckad utvärdering ännu",
+      "stale": "Äldre än 3 dagar",
+      "capDetail": "{stored, number} av {matching, number} poster sparade",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Tider i {timeZone}",
       "rankChecks": {

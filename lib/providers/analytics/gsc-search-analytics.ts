@@ -6,7 +6,24 @@ import { readGscCredentials } from "./gsc-credentials";
 import { gscDimensionFilterGroups } from "./gsc-query-pagination";
 
 // Search Console never mixes surfaces in one response, so a request names exactly one.
-export type GscSearchType = "discover" | "googleNews" | "image" | "news" | "video" | "web";
+export type GscSearchType =
+  | "discover"
+  | "googleNews"
+  | "image"
+  | "news"
+  | "video"
+  | "web"
+  | "webMultimodal";
+
+// Omitting `scope` or passing "overall" returns total Search Console data (which already includes
+// AI Overviews and AI Mode). "generativeAi" isolates supported generative AI search features only.
+export type GscScope = "overall" | "generativeAi";
+
+const GENERATIVE_AI_SEARCH_TYPES: ReadonlySet<GscSearchType> = new Set([
+  "discover",
+  "web",
+  "webMultimodal",
+]);
 
 // "final" returns only days Google considers settled; "all" adds the fresh tail and
 // the metadata naming the first day that is still incomplete.
@@ -23,6 +40,7 @@ export type GscQueryInput = {
   pagePath?: AnalyticsQueryStatsInput["pagePath"];
   query?: string;
   rowLimit?: number;
+  scope?: GscScope;
   startRow?: number;
   startDate: string;
   type?: GscSearchType;
@@ -33,7 +51,7 @@ export type GscRow = {
   ctr: number;
   impressions: number;
   keys: string[];
-  position: number;
+  position?: number;
 };
 
 export type GscSearchAnalyticsMetadata = {
@@ -83,15 +101,35 @@ function gscQueryUrl(property: string) {
   )}/searchAnalytics/query`;
 }
 
+function assertValidGscQuery(input: GscSearchAnalyticsQuery) {
+  if (input.scope !== "generativeAi") return;
+  if (input.type && !GENERATIVE_AI_SEARCH_TYPES.has(input.type)) {
+    throw new Error(`Search Console generativeAi scope does not support type "${input.type}".`);
+  }
+  if (input.dimensions === undefined) {
+    throw new Error(
+      "Search Console generativeAi queries must specify dimensions explicitly (query is not supported).",
+    );
+  }
+  if (input.dimensions.includes("query")) {
+    throw new Error("Search Console generativeAi scope does not support the query dimension.");
+  }
+  if (input.query) {
+    throw new Error("Search Console generativeAi scope does not support filtering by query.");
+  }
+}
+
 // An empty `dimensions` array is a real request shape - it asks for the aggregate
 // totals row - so it reaches the body untouched instead of falling back to a default.
 function searchAnalyticsBody(input: GscSearchAnalyticsQuery) {
+  assertValidGscQuery(input);
   return {
     ...(input.dataState ? { dataState: input.dataState } : {}),
     dimensions: input.dimensions ?? ["query"],
     endDate: input.endDate,
     ...gscDimensionFilterGroups(input),
     rowLimit: input.rowLimit ?? 100,
+    ...(input.scope ? { scope: input.scope } : {}),
     ...(input.startRow === undefined ? {} : { startRow: input.startRow }),
     startDate: input.startDate,
     ...(input.type ? { type: input.type } : {}),

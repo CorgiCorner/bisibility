@@ -13,8 +13,8 @@ export const emergencyRecoveryStyles = {
     minHeight: "100dvh",
     placeItems: "center",
     padding: "24px",
-    background: "var(--bg, #f5f5f5)",
-    color: "var(--fg, #202020)",
+    background: "var(--bg, #fcfcfc)",
+    color: "var(--fg, #0a0a0a)",
     fontFamily: "var(--font-sans, system-ui, sans-serif)",
     textAlign: "center",
   },
@@ -24,14 +24,14 @@ export const emergencyRecoveryStyles = {
     fontSize: "11px",
     letterSpacing: "0.5px",
     textTransform: "uppercase",
-    color: "var(--fg-muted, #585858)",
+    color: "var(--fg-muted, #6d6d6d)",
   },
   title: { margin: "12px 0 0", fontSize: "24px", lineHeight: 1.3, fontWeight: 600 },
   description: {
     margin: "12px 0 0",
     fontSize: "14px",
     lineHeight: "24px",
-    color: "var(--fg-muted, #585858)",
+    color: "var(--fg-muted, #6d6d6d)",
   },
   actions: {
     display: "flex",
@@ -61,9 +61,9 @@ export const emergencyRecoveryStyles = {
     color: "var(--accent-on-solid, #fafafa)",
   },
   secondary: {
-    border: "1px solid var(--border-control, #7c7c7c)",
+    border: "1px solid var(--border-control, #e5e5e5)",
     background: "var(--bg-elev, #ffffff)",
-    color: "var(--fg, #202020)",
+    color: "var(--fg, #0a0a0a)",
   },
 } satisfies Record<string, CSSProperties>;
 

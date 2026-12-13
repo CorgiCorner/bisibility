@@ -192,6 +192,39 @@
       "lagP50": "지연 p50",
       "lagP95": "지연 p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "발생",
+        "no_match": "일치 없음",
+        "skipped_invalid_params": "잘못된 매개변수",
+        "skipped_incomplete_data": "불완전한 데이터",
+        "skipped_cooldown_only": "모든 일치 항목이 재알림 대기 중",
+        "duplicate_prevented": "중복 방지",
+        "failed": "실패"
+      },
+      "title": "알림 평가",
+      "description": "AI Search 평가 결과, 속성의 최신 상태, 저장된 알림 근거의 크기를 확인합니다.",
+      "unavailable": "알림 평가 진단을 사용할 수 없습니다.",
+      "capHits": "항목 한도 도달",
+      "evidence": "알림 근거 크기(7일)",
+      "aiMax": "AI Search 최댓값",
+      "aiP95": "AI Search p95",
+      "keywordMax": "키워드 최댓값",
+      "keywordP95": "키워드 p95",
+      "largest": "가장 큰 AI Search 이벤트: {rule} · {size}",
+      "issues": "최근 실패, 잘못된 규칙, 한도 도달(7일)",
+      "noIssues": "실패, 잘못된 규칙 또는 한도 도달이 없습니다.",
+      "rule": "규칙",
+      "result": "결과",
+      "freshness": "Search Console 속성 최신 상태",
+      "noProperties": "AI Search 규칙이 사용 설정된 활성 속성이 없습니다.",
+      "property": "속성",
+      "lastSuccess": "마지막 성공",
+      "never": "아직 성공한 평가 없음",
+      "stale": "3일보다 오래됨",
+      "capDetail": "{matching, number}개 중 {stored, number}개 항목 저장",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "{timeZone} 기준 시간",
       "rankChecks": {

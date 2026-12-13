@@ -129,7 +129,7 @@ function AuditFields({
               }}
             />
             <button
-              className="shrink-0 cursor-pointer rounded border border-border bg-bg-subtle px-2 py-0.5 text-[11.5px] font-medium leading-4 text-fg-muted transition-colors hover:border-border-control hover:bg-surface-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-45"
+              className="shrink-0 cursor-pointer rounded border border-border bg-bg-subtle px-2 py-0.5 text-[11.5px] font-medium leading-4 text-fg-muted transition-colors hover:border-border-control-hover hover:bg-surface-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-45"
               disabled={disabled}
               onClick={() => setValue("maxPages", limit, { shouldValidate: true })}
               type="button"

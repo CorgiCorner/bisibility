@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} few {#} other {#}}/{total, number} acceptate ({failed, plural, one {# eșuată} few {# eșuate} other {# eșuate}}, {unknown, plural, one {# necunoscută} few {# necunoscute} other {# necunoscute}})",
       "attemptStatusPartial": "Parțial",
       "acceptanceUnknown": "Acceptare necunoscută",
-      "partialDelivery": "Acceptare parțială"
+      "partialDelivery": "Acceptare parțială",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · scădere pentru Clicuri} rise {AI Search · creștere pentru Clicuri} other {Variația unei valori AI Search}}} impressions {{direction, select, drop {AI Search · scădere pentru Impresii} rise {AI Search · creștere pentru Impresii} other {Variația unei valori AI Search}}} ctr {{direction, select, drop {AI Search · scădere pentru CTR} rise {AI Search · creștere pentru CTR} other {Variația unei valori AI Search}}} other {Variația unei valori AI Search}}",
+        "period": "{previous} față de {current}",
+        "counts": "{metric, select, clicks {Clicuri: {before} → {after}} impressions {Impresii: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (multimodal)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Alerte AI Search ({count, number})",
+        "digestBody": "{title} · Previzualizare din {surface}: {page} · {values}",
+        "deliveryAction": "Deschide Alerte pentru a vedea paginile afectate.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Alte {count, number} pagini în Alerte",
+        "more": "Alte pagini ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Regulă",
+        "project": "Proiect",
+        "condition": "Condiție"
+      }
     },
     "delivery": {
       "deadLetter": "Eșuat / nelivrabil",
@@ -151,7 +173,9 @@
       "statusActive": "Activă",
       "statusPaused": "În pauză",
       "statusLearning": "În calibrare",
-      "statusSetup": "Necesită configurare"
+      "statusSetup": "Necesită configurare",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · scădere pentru Clicuri · {percent, number}%} rise {AI Search · creștere pentru Clicuri · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · scădere pentru Impresii · {percent, number}%} rise {AI Search · creștere pentru Impresii · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · scădere pentru CTR · {percent, number}%} rise {AI Search · creștere pentru CTR · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} other {Variația unei valori AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} zile"
     },
     "drawer": {
       "savePaused": "Salvează în pauză",
@@ -225,7 +249,40 @@
       "keepEditing": "Continuă editarea",
       "discard": "Renunță la modificări",
       "savePending": "Salvarea este încă în curs. Așteaptă rezultatul înainte de a închide.",
-      "recipientsSummary": "Destinatari: {recipients}"
+      "recipientsSummary": "Destinatari: {recipients}",
+      "aiSearch": {
+        "title": "Variația unei valori AI Search",
+        "activePropertyRequired": "Alegeți o proprietate web activă.",
+        "threshold": "Prag (%)",
+        "period": "Evaluare după sincronizare, separat pentru fiecare pagină și tip de căutare.",
+        "property": "Proprietate",
+        "chooseProperty": "Alege ținta",
+        "metricLabel": "Valoare",
+        "metric": {
+          "clicks": "Clicuri",
+          "impressions": "Impresii",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Direcție",
+        "direction": {
+          "drop": "Scădere",
+          "rise": "Creștere"
+        },
+        "windowLabel": "Perioadă de comparație",
+        "days": "{days, number} zile",
+        "minimum": {
+          "clicks": "Număr minim de clicuri în perioada anterioară",
+          "impressions": "Număr minim de afișări în perioada anterioară"
+        },
+        "help": "Regula se declanșează dacă pagina atinge traficul minim în perioada anterioară și valoarea se schimbă în direcția aleasă cu cel puțin pragul stabilit. Variația CTR este relativă, nu în puncte procentuale.",
+        "errors": {
+          "metric": "Alegeți o valoare de măsurat.",
+          "direction": "Alegeți direcția schimbării.",
+          "window": "Alegeți o perioadă de 7 sau 28 de zile.",
+          "threshold": "Introduceți un procent întreg între 1 și {max, number}.",
+          "minimum": "Introduceți un număr întreg între 0 și {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Evenimente: alert.fired, alert.digest și alert.daily_cap_reached. Fiecare endpoint activat din acest proiect primește toate alertele de pe canalul webhook. Secretul HMAC este criptat la stocare, poate fi doar scris și nu poate fi citit ulterior.",

@@ -547,6 +547,24 @@
       "tooMany": "आप अधिकतम 50 नाम जोड़ सकते हैं।",
       "couldNotSave": "ये नाम सहेजे नहीं जा सके।",
       "couldNotPreview": "इन नामों का प्रीव्यू नहीं दिखाया जा सका।"
+    },
+    "searchConsole": {
+      "title": "Google की AI खोज (Search Console)",
+      "clicks": "AI क्लिक्स",
+      "impressions": "AI इंप्रेशन",
+      "share": "वेब खोज में AI की हिस्सेदारी",
+      "shareDescription": "वेब खोज के सभी क्लिक में AI क्लिक का हिस्सा, उन दिनों के लिए जिनमें दोनों के आँकड़े सेव हैं।",
+      "connect": "Google Search Console कनेक्ट करें",
+      "connectHint": "AI खोज, परफ़ॉर्मेंस में कनेक्ट की गई Search Console प्रॉपर्टी का इस्तेमाल करती है।",
+      "open": "AI खोज खोलें",
+      "waiting": "इस अवधि के लिए अभी AI खोज का डेटा नहीं है।",
+      "unavailable": "-",
+      "overviewCaption": "Google, AI Overviews और AI Mode से आने वाला ट्रैफ़िक दिखाता है। इंजन और प्रॉम्प्ट फ़िल्टर केवल सिंथेटिक प्रॉम्प्ट ट्रैकिंग पर लागू होते हैं।",
+      "sourcesCaption": "Search Console के मेट्रिक चुनी गई अवधि में आपके अपने URL के लिए हैं। इंजन और प्रॉम्प्ट फ़िल्टर केवल उद्धरणों पर असर डालते हैं।",
+      "sourceColumns": {
+        "clicks": "GSC AI क्लिक्स",
+        "impressions": "GSC AI इंप्रेशन"
+      }
     }
   }
 }

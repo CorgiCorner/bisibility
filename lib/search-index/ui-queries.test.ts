@@ -40,9 +40,12 @@ vi.mock("./indexing-overview", () => ({
   })),
 }));
 
-import { GscPropertyUrlError } from "@/lib/providers/analytics/gsc-property-membership";
+import {
+  GscPlatformPropertyError,
+  GscPropertyUrlError,
+} from "@/lib/providers/analytics/gsc-property-membership";
 import { SearchIndexConnectionError } from "./service";
-import { loadNotIndexedCount, loadPageIndexing } from "./ui-queries";
+import { loadPageIndexing, loadSearchConsoleNavigation } from "./ui-queries";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -55,7 +58,10 @@ beforeEach(() => {
   mocks.settings.mockResolvedValue({ budgetMode: "fixed", inspectionDailyLimit: 50 });
 });
 it("the tab counter reads only the stored not-indexed count", async () => {
-  expect(await loadNotIndexedCount("prj_test")).toBe(248);
+  expect(await loadSearchConsoleNavigation("prj_test")).toEqual({
+    notIndexed: 248,
+    platformProperty: false,
+  });
   expect(mocks.count).toHaveBeenCalledWith("internal", "sc-domain:example.com");
   expect(mocks.report).not.toHaveBeenCalled();
   expect(mocks.list).not.toHaveBeenCalled();
@@ -68,21 +74,43 @@ it.each([new SearchIndexConnectionError(), new GscPropertyUrlError(), new Error(
   "returns an unknown counter on connection errors: %s",
   async (error) => {
     mocks.connection.mockRejectedValueOnce(error);
-    expect(await loadNotIndexedCount("prj_test")).toBeNull();
+    expect(await loadSearchConsoleNavigation("prj_test")).toEqual({
+      notIndexed: null,
+      platformProperty: false,
+    });
   },
 );
 it("returns an unknown counter on storage failure", async () => {
   mocks.count.mockRejectedValueOnce(new Error("database"));
-  expect(await loadNotIndexedCount("prj_test")).toBeNull();
+  expect(await loadSearchConsoleNavigation("prj_test")).toEqual({
+    notIndexed: null,
+    platformProperty: false,
+  });
 });
 it("preserves authorization errors", async () => {
   mocks.readable.mockRejectedValue(new Error("forbidden"));
-  await expect(loadNotIndexedCount("p")).rejects.toThrow("forbidden");
+  await expect(loadSearchConsoleNavigation("p")).rejects.toThrow("forbidden");
   await expect(loadPageIndexing("p")).rejects.toThrow("forbidden");
 });
 it("treats an invalid stored property as no connection", async () => {
   mocks.report.mockRejectedValueOnce(new GscPropertyUrlError());
   expect(await loadPageIndexing("p")).toEqual({ canInspect: false, data: null });
+});
+it("reports platform unavailability without querying website data", async () => {
+  mocks.connection.mockRejectedValueOnce(new GscPlatformPropertyError());
+  expect(await loadSearchConsoleNavigation("p")).toEqual({
+    notIndexed: null,
+    platformProperty: true,
+  });
+  expect(mocks.count).not.toHaveBeenCalled();
+  mocks.report.mockRejectedValueOnce(new GscPlatformPropertyError());
+  expect(await loadPageIndexing("p")).toEqual({
+    canInspect: false,
+    data: null,
+    platformUnavailable: true,
+  });
+  expect(mocks.list).not.toHaveBeenCalled();
+  expect(mocks.sitemaps).not.toHaveBeenCalled();
 });
 it("loads the project allowance without widening the settings contract", async () => {
   mocks.report.mockResolvedValue({ property: "sc-domain:example.com" });

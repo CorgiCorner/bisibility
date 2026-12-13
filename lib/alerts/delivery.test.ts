@@ -2,6 +2,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { encryptSecret } from "@/lib/providers/crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { KeywordAlertDeliveryPayload } from "./alert-delivery-payload";
 import {
   buildAlertFiredWebhookBody,
   DeliveryHttpError,
@@ -10,7 +11,6 @@ import {
   sendAlertEmail,
   sendSlackAlert,
   stampWebhookDelivery,
-  type TriggeredAlertDeliveryPayload,
 } from "./delivery";
 import { ALERT_WEBHOOK_ENVELOPE_CONTRACT } from "./webhook-envelope";
 
@@ -50,7 +50,7 @@ vi.mock("@/lib/email/budget", () => ({
 const publicId = (prefix: string) => `${prefix}_a${"0".repeat(23)}`;
 const TEST_WEBHOOK_SECRET = randomBytes(32).toString("hex");
 
-function payload(): TriggeredAlertDeliveryPayload {
+function payload(): KeywordAlertDeliveryPayload {
   return {
     action: "Review the keyword detail.",
     afterPosition: 14,

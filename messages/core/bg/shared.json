@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Източник на конверсии"
     },
+    "aiSearch": {
+      "title": "Търсене с AI в Google",
+      "clicks": "Кликвания от AI",
+      "impressions": "Импресии от AI",
+      "ctr": "CTR от AI",
+      "share": "Дял на AI в търсенето в мрежата",
+      "points": "{value} п.п.",
+      "noData": "Няма данни",
+      "new": "Ново",
+      "noProperty": "Свържете Google Search Console",
+      "empty": "Няма AI кликове или импресии в този период.",
+      "topPages": "Водещи страници",
+      "previous": "спрямо предишния период със същата дължина",
+      "topRiser": "Страница с най-голям ръст",
+      "compareTitle": "Промени в AI Search",
+      "compareUnavailable": "Данните за страниците от AI Search са непълни за тези периоди.",
+      "subset": "AI Search е част от търсенето в мрежата. Не добавяйте тези данни към общите му стойности.",
+      "importing": "Данните от AI Search все още се импортират.",
+      "openReport": "Отворете отчета"
+    },
     "dashboardLayout": {
       "title": "Персонализирайте таблото",
       "presentationOnly": "Само личен изглед. Графиците и платените проверки не се променят.",
@@ -655,6 +675,10 @@
       "widgetError": "Неуспешно зареждане на този раздел. Другите раздели остават налични.",
       "span": "Ширина на {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Търсене с AI (GSC)",
+          "description": "Кликвания, импресии и CTR от AI Overviews и AI Mode, както се отчитат от Search Console. Google не отчита заявки или средна позиция за тези резултати."
+        },
         "organic_kpis": {
           "label": "Органични метрики",
           "description": "Показване на запазените органични метрики с тяхната версия, покритие и сравнима група."

@@ -10,6 +10,9 @@ import type { ProjectPageIndexGroup, ProjectPageRow, ProjectPageSourceKind } fro
 
 export type ProjectPageListRecord = {
   aiCitations: number | bigint;
+  aiClicks?: number | null;
+  aiCtr?: number | null;
+  aiImpressions?: number | null;
   checkedAt: Date | null;
   clicks: number | null;
   conversionValue?: number | null;
@@ -105,6 +108,10 @@ export function mapProjectPageRow(
         };
   return {
     aiCitations: Number(row.aiCitations),
+    aiSearch:
+      row.aiClicks == null || row.aiImpressions == null
+        ? null
+        : { clicks: row.aiClicks, impressions: row.aiImpressions, ctr: row.aiCtr ?? null },
     firstSeenAt: row.firstSeenAt,
     pageId: row.id ?? row.path,
     tags: [],

@@ -95,7 +95,7 @@ export function MatchingScopeFields<T extends FieldValues>({
               "flex cursor-pointer items-start gap-3 rounded-control border p-3.5",
               selected
                 ? "border-accent bg-accent-soft"
-                : "border-border-control bg-bg-elev hover:border-accent",
+                : "border-border-control bg-bg-elev hover:border-border-control-hover",
             )}
             htmlFor={inputId}
             key={option.field}

@@ -105,6 +105,7 @@ export type PushRecipientToken = {
   environment: PushEnvironment;
   token: string;
   userId: string;
+  locale?: string;
 };
 
 /**
@@ -129,7 +130,7 @@ export async function projectPushRecipients(
   });
   const blocked = new Set(optedOut.map((row) => row.userId));
   const tokens = await prisma.devicePushToken.findMany({
-    select: { environment: true, token: true, userId: true },
+    select: { environment: true, token: true, userId: true, user: { select: { uiLocale: true } } },
     where: {
       bundleId: topic,
       revokedAt: null,
@@ -138,6 +139,7 @@ export async function projectPushRecipients(
   });
   return tokens.map((row) => ({
     environment: row.environment === "sandbox" ? "sandbox" : "production",
+    locale: row.user.uiLocale,
     token: row.token,
     userId: row.userId,
   }));

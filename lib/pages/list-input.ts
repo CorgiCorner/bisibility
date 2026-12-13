@@ -8,6 +8,7 @@ type ListRequest = Partial<Omit<ReturnType<typeof projectPagesLoadRequest>, "pro
 export function projectPagesListInput(query: ListRequest, now = new Date()): ProjectPagesListInput {
   const period = projectPagesPeriod(query.period, now);
   return {
+    ai: query.ai,
     conversionSource: query.conv,
     coverageState: query.coverage,
     cwv: query.cwv,

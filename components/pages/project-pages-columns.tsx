@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { ProjectPageTagsCell } from "./ProjectPageTagsCell";
+import { projectPagesAiColumns } from "./project-pages-ai-columns";
 import {
   conversionsColumn,
   PageColumnHeading,
@@ -109,6 +110,7 @@ export function projectPagesColumns({
             aria-label={t("columns.openUrl", { path: row.original.path })}
             className="inline-grid size-6 shrink-0 place-items-center rounded-control text-fg-muted"
             href={row.original.url}
+            onClick={(event) => event.stopPropagation()}
             rel="noreferrer"
             target="_blank"
           >
@@ -221,6 +223,7 @@ export function projectPagesColumns({
         );
       },
     },
+    ...projectPagesAiColumns({ disconnected: disconnected(search), format, t }),
     {
       ...number("sessions", t("columns.sessions"), "analytics", sessionsHint),
       cell: ({ row }) =>
@@ -244,6 +247,7 @@ export function projectPagesColumns({
           <Link
             aria-label={t("keywordsLink", { path: row.original.path })}
             href={projectPageKeywordHref(projectId, row.original.url)}
+            onClick={(event) => event.stopPropagation()}
           >
             {format.number(row.original.keywords)}
           </Link>

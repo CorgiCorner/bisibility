@@ -1,4 +1,5 @@
 import { Prisma } from "@/lib/generated/prisma/client";
+import type { SearchPageScope } from "./list-ai-sql";
 import { canonicalPagePathSql } from "./page-path";
 import { sitemapListedSql } from "./sitemap-sql";
 import type { ProjectPageCwvFilter, ProjectPageSourceKind } from "./types";
@@ -95,5 +96,32 @@ export function tagFilter(tagId: string | undefined) {
     JOIN "tags" tag_row ON tag_row.id = page_tag."tagId"
     WHERE page_tag."pageId" = page.id
       AND (tag_row.id = ${tagId} OR tag_row."publicId" = ${tagId})
+  )`;
+}
+
+export function gscCte(input: SearchPageScope) {
+  if (!input.gscProperty) {
+    return Prisma.sql`gsc AS (
+      SELECT NULL::text AS path, NULL::int AS clicks, NULL::int AS impressions, NULL::float8 AS position
+      WHERE false
+    )`;
+  }
+  return Prisma.sql`gsc AS (
+    SELECT path,
+      SUM(clicks)::int AS clicks,
+      SUM(impressions)::int AS impressions,
+      SUM(position * impressions) / NULLIF(SUM(impressions), 0) AS position
+    FROM (
+      SELECT ${canonicalPagePathSql(Prisma.sql`daily.page`, input.host)} AS path,
+        daily.clicks, daily.impressions, daily.position
+      FROM "search_analytics_page_daily" daily
+      WHERE daily."projectId" = ${input.projectId}
+        AND daily.property = ${input.gscProperty}
+        AND daily."searchType" = 'web'
+        AND daily.date >= ${input.from}::date
+        AND daily.date <= ${input.to}::date
+    ) raw
+    WHERE path IS NOT NULL
+    GROUP BY path
   )`;
 }

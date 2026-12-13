@@ -1,5 +1,6 @@
 import "server-only";
 import { notificationTransaction } from "@/lib/notifications/transaction";
+import { loadAlertItemPreviews } from "./alert-item-previews";
 import { authorizeDigestRelease } from "./digest-claim-owner";
 import { deliveryPayload, pendingAlertInclude } from "./digest-record";
 import { terminalizeDigest } from "./digest-terminalization";
@@ -20,6 +21,17 @@ export async function recoverStaleDigestClaims(now: Date) {
         orderBy: { id: "asc" },
         take: PENDING_ALERT_FLUSH_BATCH_LIMIT,
       });
+      const terminalIds = rows
+        .filter((row) => row.digestSubmissionStarted !== false || !row.deliveryClaimToken)
+        .map(({ id }) => id);
+      const details = terminalIds.length
+        ? await tx.triggeredAlert.findMany({
+            where: { id: { in: terminalIds } },
+            include: pendingAlertInclude,
+          })
+        : [];
+      const detailsById = new Map(details.map((alert) => [alert.id, alert]));
+      const previews = await loadAlertItemPreviews(details, tx);
       let count = 0;
       for (const row of rows) {
         const where = {
@@ -46,17 +58,16 @@ export async function recoverStaleDigestClaims(now: Date) {
             });
           continue;
         }
-        const detail = await tx.triggeredAlert.findUnique({
-          where: { id: row.id },
-          include: pendingAlertInclude,
-        });
+        const detail = detailsById.get(row.id);
         if (!detail) continue;
         const updated = await terminalizeDigest(
           tx,
           {
             job: {
               alertIds: [row.id],
-              alerts: [deliveryPayload(detail)],
+              alerts: [detail].flatMap(
+                (alert) => deliveryPayload(alert, previews.get(alert.id)) ?? [],
+              ),
               channels: detail.rule.channels,
               deliveryClaimToken: row.deliveryClaimToken,
               projectId: detail.rule.projectId,

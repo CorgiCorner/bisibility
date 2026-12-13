@@ -104,7 +104,29 @@
       "deliveryCounts": "수락 {accepted, plural, other {#}}/{total, number}건(실패 {failed, plural, other {#}}건, 알 수 없음 {unknown, plural, other {#}}건)",
       "attemptStatusPartial": "일부 수락",
       "acceptanceUnknown": "수락 여부 알 수 없음",
-      "partialDelivery": "일부 수락"
+      "partialDelivery": "일부 수락",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · 클릭 수 하락} rise {AI Search · 클릭 수 상승} other {AI Search 지표 변화}}} impressions {{direction, select, drop {AI Search · 노출 수 하락} rise {AI Search · 노출 수 상승} other {AI Search 지표 변화}}} ctr {{direction, select, drop {AI Search · CTR 하락} rise {AI Search · CTR 상승} other {AI Search 지표 변화}}} other {AI Search 지표 변화}}",
+        "period": "{previous}와 {current} 비교",
+        "counts": "{metric, select, clicks {클릭 수: {before} → {after}} impressions {노출 수: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "웹",
+          "webMultimodal": "웹 (다중 모드)",
+          "discover": "Discover"
+        },
+        "digestTitle": "AI Search 알림 {count, number}개",
+        "digestBody": "{title} · {surface} 미리보기: {page} · {values}",
+        "deliveryAction": "알림을 열어 영향을 받은 페이지를 확인하세요.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "알림에 페이지 {count, number}개 더 있음",
+        "more": "외 {count, number}개 페이지"
+      },
+      "digestLabels": {
+        "rule": "규칙",
+        "project": "프로젝트",
+        "condition": "조건"
+      }
     },
     "delivery": {
       "deadLetter": "실패 / 데드 레터",
@@ -151,7 +173,9 @@
       "statusActive": "활성",
       "statusPaused": "일시중지됨",
       "statusLearning": "학습 중",
-      "statusSetup": "설정 필요"
+      "statusSetup": "설정 필요",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · 클릭 수 하락 · {percent, number}%} rise {AI Search · 클릭 수 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} impressions {{direction, select, drop {AI Search · 노출 수 하락 · {percent, number}%} rise {AI Search · 노출 수 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR 하락 · {percent, number}%} rise {AI Search · CTR 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} other {AI Search 지표 변화 · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number}일"
     },
     "drawer": {
       "savePaused": "일시중지 상태로 저장",
@@ -225,7 +249,40 @@
       "keepEditing": "계속 편집",
       "discard": "변경 사항 취소",
       "savePending": "저장이 아직 진행 중이에요. 결과가 나올 때까지 기다린 후 닫아 주세요.",
-      "recipientsSummary": "수신자: {recipients}"
+      "recipientsSummary": "수신자: {recipients}",
+      "aiSearch": {
+        "title": "AI Search 지표 변화",
+        "activePropertyRequired": "활성 웹사이트 속성을 선택하세요.",
+        "threshold": "임계값(%)",
+        "period": "동기화 후 페이지와 검색 유형별로 따로 평가합니다.",
+        "property": "속성",
+        "chooseProperty": "대상 선택",
+        "metricLabel": "지표",
+        "metric": {
+          "clicks": "클릭 수",
+          "impressions": "노출 수",
+          "ctr": "CTR"
+        },
+        "directionLabel": "방향",
+        "direction": {
+          "drop": "하락",
+          "rise": "상승"
+        },
+        "windowLabel": "비교 기간",
+        "days": "{days, number}일",
+        "minimum": {
+          "clicks": "이전 기간의 최소 클릭 수",
+          "impressions": "이전 기간의 최소 노출 수"
+        },
+        "help": "이전 기간에 페이지 트래픽이 최솟값을 충족하고 지표가 선택한 방향으로 임계값 이상 변하면 규칙이 실행됩니다. CTR 변화는 퍼센트포인트가 아닌 상대 변화율입니다.",
+        "errors": {
+          "metric": "측정항목을 선택하세요.",
+          "direction": "변화 방향을 선택하세요.",
+          "window": "7일 또는 28일을 선택하세요.",
+          "threshold": "1부터 {max, number}까지의 정수로 백분율을 입력하세요.",
+          "minimum": "0부터 {max, number}까지의 정수를 입력하세요."
+        }
+      }
     },
     "webhook": {
       "description": "이벤트: alert.fired, alert.digest, alert.daily_cap_reached. 이 프로젝트에서 활성화된 모든 엔드포인트가 웹훅 채널의 모든 알럿을 받아요. HMAC 시크릿은 암호화되어 저장되며, 쓰기 전용이라 다시 확인할 수 없어요.",

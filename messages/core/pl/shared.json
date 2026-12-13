@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Źródło konwersji"
     },
+    "aiSearch": {
+      "title": "Wyszukiwanie AI w Google",
+      "clicks": "Kliknięcia AI",
+      "impressions": "Wyświetlenia AI",
+      "ctr": "CTR AI",
+      "share": "Udział AI w wyszukiwaniu w sieci",
+      "points": "{value} pp",
+      "noData": "Brak danych",
+      "new": "Nowy",
+      "noProperty": "Połącz Google Search Console",
+      "empty": "Brak kliknięć ani wyświetleń AI w tym okresie.",
+      "topPages": "Najczęściej klikane strony",
+      "previous": "w porównaniu z poprzednim okresem o tej samej długości",
+      "topRiser": "Strona z największym wzrostem",
+      "compareTitle": "Zmiany w AI Search",
+      "compareUnavailable": "Dane stron z AI Search są niekompletne dla tych okresów.",
+      "subset": "AI Search jest częścią wyszukiwania w sieci. Nie dodawaj jego wyników do sum z wyszukiwania w sieci.",
+      "importing": "Import danych z AI Search nadal trwa.",
+      "openReport": "Otwórz raport"
+    },
     "dashboardLayout": {
       "title": "Dostosuj dashboard",
       "presentationOnly": "Tylko osobisty wygląd. Harmonogramy i płatne sprawdzenia się nie zmieniają.",
@@ -655,6 +675,10 @@
       "widgetError": "Nie udało się odczytać tej sekcji. Pozostałe sekcje pozostają dostępne.",
       "span": "Szerokość: {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Wyszukiwanie AI (GSC)",
+          "description": "Kliknięcia, wyświetlenia i CTR z AI Overviews i AI Mode, zgodnie z raportem Search Console. Google nie raportuje zapytań ani średniej pozycji dla tych wyników."
+        },
         "organic_kpis": {
           "label": "Metryki organiczne",
           "description": "Wyświetla zapisane metryki organiczne wraz z wersją, pokryciem i porównywalną grupą."

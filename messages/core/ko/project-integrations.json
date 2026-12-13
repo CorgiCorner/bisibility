@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google의 요청 한도에 도달했어요. 나중에 다시 시도하세요.",
       "googlePropertyTemporary": "Google을 일시적으로 사용할 수 없어요. 다시 시도하세요.",
       "googlePropertyUnknown": "속성을 불러오지 못했어요. 다시 시도하세요.",
-      "googlePropertyScope": "Google 계정을 다시 연결하고 이 앱에 요청된 권한을 승인하세요."
+      "googlePropertyScope": "Google 계정을 다시 연결하고 이 앱에 요청된 권한을 승인하세요.",
+      "platformProperty": "플랫폼 속성"
     },
     "provider": {
       "logo": "{provider} 로고",

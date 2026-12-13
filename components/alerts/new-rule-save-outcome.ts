@@ -1,10 +1,13 @@
 import { newRuleFormDefaults } from "@/components/alerts/new-rule-form-defaults";
+import { aiSearchRuleParamsSchema } from "@/lib/alerts/ai-search-rule-params";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
 import {
+  AI_SEARCH_METRIC_CHANGE,
   type AlertConditionTypeInput,
   type AlertTargetTypeInput,
   alertConditionTypes,
   alertTargetTypes,
+  SEARCH_PROPERTY_TARGET,
 } from "@/lib/alerts/schema";
 
 export type RuleSaveOutcome =
@@ -18,11 +21,14 @@ export type RuleSaveOutcome =
     };
 
 function isCondition(value: unknown): value is AlertConditionTypeInput {
-  return alertConditionTypes.some((condition) => condition === value);
+  return (
+    value === AI_SEARCH_METRIC_CHANGE ||
+    alertConditionTypes.some((condition) => condition === value)
+  );
 }
 
 function isTarget(value: unknown): value is AlertTargetTypeInput {
-  return alertTargetTypes.some((target) => target === value);
+  return value === SEARCH_PROPERTY_TARGET || alertTargetTypes.some((target) => target === value);
 }
 
 function finiteNumber(value: unknown, fallback: number) {
@@ -33,8 +39,13 @@ function persistedPreview(projectId: string, value: unknown) {
   if (!value || typeof value !== "object") return null;
   const snapshot = value as Record<string, unknown>;
   const base = newRuleFormDefaults(projectId, "slipped");
+  const params =
+    snapshot.conditionType === AI_SEARCH_METRIC_CHANGE
+      ? aiSearchRuleParamsSchema.safeParse(snapshot)
+      : null;
   return {
     ...base,
+    ...(params?.success ? params.data : {}),
     changePct: finiteNumber(snapshot.changePct, base.changePct ?? 0),
     competitorDomain:
       typeof snapshot.competitorDomain === "string"
@@ -48,6 +59,7 @@ function persistedPreview(projectId: string, value: unknown) {
       ? snapshot.marketIds.filter((id): id is string => typeof id === "string")
       : base.marketIds,
     name: typeof snapshot.name === "string" ? snapshot.name : base.name,
+    targetKey: typeof snapshot.targetKey === "string" ? snapshot.targetKey : undefined,
     ruleId: undefined,
     serpFeature: typeof snapshot.serpFeature === "string" ? snapshot.serpFeature : base.serpFeature,
     targetIds: Array.isArray(snapshot.targetIds)

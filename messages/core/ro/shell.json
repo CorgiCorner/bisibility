@@ -169,6 +169,12 @@
         "billing": "Verifică plata contului furnizorului sau capacitatea disponibilă în „Furnizori”.",
         "credentials": "Cere unui proprietar de proiect să actualizeze datele de autentificare ale furnizorului în „Furnizori”.",
         "restricted": "Verifică permisiunile contului furnizorului în „Furnizori”."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · scădere pentru Clicuri} rise {AI Search · creștere pentru Clicuri} other {Variația unei valori AI Search}}} impressions {{direction, select, drop {AI Search · scădere pentru Impresii} rise {AI Search · creștere pentru Impresii} other {Variația unei valori AI Search}}} ctr {{direction, select, drop {AI Search · scădere pentru CTR} rise {AI Search · creștere pentru CTR} other {Variația unei valori AI Search}}} other {Variația unei valori AI Search}}",
+        "period": "{previous} față de {current}",
+        "counts": "{metric, select, clicks {Clicuri: {before} → {after}} impressions {Impresii: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Alte pagini ({count, number})"
       }
     },
     "operations": {

@@ -26,16 +26,19 @@ export async function deliverAlertDigestPushActivity(job: AlertDigestJob) {
     throw nonRetryableFailure("Push delivery is not configured.", PUSH_NOT_CONFIGURED_TYPE);
   const [first] = job.alerts;
   if (!first) return digestRefusal("No registered devices.");
-  const result = await deliverPushToProject(
-    sender,
-    job.projectId,
+  const message = (locale?: string) =>
     digestPushMessage({
       alerts: job.alerts,
+      locale,
       projectDomain: job.projectDomain,
       projectId: first.projectId,
       ruleId: first.ruleId,
       ruleName: job.ruleName,
-    }),
+    });
+  const result = await deliverPushToProject(
+    sender,
+    job.projectId,
+    first.subject ? message : await message(),
   );
   const counts = {
     acceptedCount: result.acceptedCount,

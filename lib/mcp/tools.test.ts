@@ -55,13 +55,15 @@ describe("MCP tool dispatch", () => {
     vi.clearAllMocks();
   });
 
-  it("publishes the 154-tool canonical mirror", () => {
+  it("publishes the 154-tool standalone mirror and the hosted AI Search read", () => {
     const definitions = getMcpToolDefinitions();
 
-    expect(canonicalContract.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
+    expect(canonicalContract.map((tool) => tool.name)).toEqual(
+      MCP_TOOL_NAMES.filter((name) => name !== "get_ai_search_performance"),
+    );
     expect(canonicalContract.length).toBe(154);
     expect(definitions.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
-    expect(definitions).toHaveLength(154);
+    expect(definitions).toHaveLength(155);
     expect(definitions.some((tool) => tool.name === "preview_project_defaults")).toBe(true);
     expect(definitions.every((tool) => /^[a-z][a-z0-9_]*$/.test(tool.name))).toBe(true);
     expect(definitions.some((tool) => tool.name.startsWith("bisibility_"))).toBe(false);

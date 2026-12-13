@@ -1,3 +1,7 @@
+import {
+  AI_SEARCH_METRIC_CHANGE,
+  AI_SEARCH_RULE_DEFAULTS,
+} from "@/lib/alerts/ai-search-rule-params";
 import type { AlertRuleView } from "@/lib/alerts/alert-data";
 import { type NewRuleForm, type RuleTemplateId, ruleTemplates } from "@/lib/alerts/new-rule-data";
 
@@ -12,7 +16,14 @@ export function newRuleFormDefaults(
 
   return {
     channels: rule?.channels ?? [],
-    changePct: rule?.changePct ?? template.defaults.changePct,
+    ...(rule?.conditionType === AI_SEARCH_METRIC_CHANGE
+      ? (rule.aiSearchParams ?? AI_SEARCH_RULE_DEFAULTS)
+      : {}),
+    changePct:
+      rule?.changePct ??
+      (rule?.conditionType === AI_SEARCH_METRIC_CHANGE
+        ? AI_SEARCH_RULE_DEFAULTS.changePct
+        : template.defaults.changePct),
     competitorDomain: rule?.competitorDomain ?? template.defaults.competitorDomain,
     conditionType: rule?.conditionType ?? template.defaults.conditionType,
     dropPositions: rule?.dropPositions ?? template.defaults.dropPositions,
@@ -20,6 +31,7 @@ export function newRuleFormDefaults(
     marketIds: (rule?.marketIds ?? []).filter((id) => availableMarkets?.has(id) ?? true),
     name: rule?.name ?? template.name,
     projectId,
+    ...(rule?.targetKey ? { targetKey: rule.targetKey } : {}),
     recipientIds: rule?.recipientIds ?? [],
     ruleId: rule?.id,
     serpFeature: rule?.serpFeature ?? template.defaults.serpFeature,

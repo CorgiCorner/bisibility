@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konversiju avots"
     },
+    "aiSearch": {
+      "title": "Google MI meklēšana",
+      "clicks": "AI klikšķi",
+      "impressions": "AI rādījumi",
+      "ctr": "MI rezultātu CTR",
+      "share": "MI daļa tīmekļa meklēšanā",
+      "points": "{value} pp",
+      "noData": "Nav datu",
+      "new": "Jauns",
+      "noProperty": "Pieslēdz Google Search Console",
+      "empty": "Šajā periodā nav AI Search klikšķu vai Rādījumu.",
+      "topPages": "Populārākās lapas",
+      "previous": "salīdzinājumā ar iepriekšējo tikpat ilgo periodu",
+      "topRiser": "Lapa ar lielāko kāpumu",
+      "compareTitle": "AI Search izmaiņas",
+      "compareUnavailable": "AI Search lapu dati par šiem periodiem nav pilnīgi.",
+      "subset": "AI Search ir tīmekļa meklēšanas apakškopa. Nepieskaitiet šos datus tīmekļa meklēšanas kopsummām.",
+      "importing": "AI Search datu importēšana vēl turpinās.",
+      "openReport": "Atvērt pārskatu"
+    },
     "dashboardLayout": {
       "title": "Pielāgot pārskata paneli",
       "presentationOnly": "Tikai personīgais skats. Grafiki un maksas pārbaudes nemainās.",
@@ -655,6 +675,10 @@
       "widgetError": "Šo sadaļu neizdevās nolasīt. Pārējās sadaļas joprojām ir pieejamas.",
       "span": "{title} platums",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "MI meklēšana (GSC)",
+          "description": "Klikšķi, rādījumi un CTR no AI Overviews un AI Mode, kā to ziņo Search Console. Google neziņo par vaicājumiem vai vidējo pozīciju šiem rezultātiem."
+        },
         "organic_kpis": {
           "label": "Organiskie rādītāji",
           "description": "Nolasa saglabātos organiskos rādītājus ar to versiju, pārklājumu un salīdzināmo izlasi."

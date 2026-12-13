@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { GSC_CREATOR_PROFILE_PREFIX } from "@/lib/providers/analytics/gsc-property";
 import { SEARCH_INSIGHTS_SEARCH_TYPE } from "@/lib/search-insights/constants";
 import { MAX_PROJECT_PAGES_PER_SYNC } from "./observations";
 
@@ -30,10 +31,21 @@ export async function readPageSyncSources(projectId: string): Promise<PageSyncRe
   const [searchPages, snapshots, presences, keywords, citations, manual] = await Promise.all([
     prisma.$queryRaw<{ firstSeenAt: Date; lastSeenAt: Date; page: string }[]>`
       SELECT page, MIN(date) AS "firstSeenAt", MAX(date) AS "lastSeenAt"
-      FROM "search_analytics_page_daily"
-      WHERE "projectId" = ${projectId}
-        AND "searchType" = ${SEARCH_INSIGHTS_SEARCH_TYPE}
-        AND impressions > 0
+      FROM (
+        SELECT page, date
+        FROM "search_analytics_page_daily"
+        WHERE "projectId" = ${projectId}
+          AND property NOT LIKE ${`${GSC_CREATOR_PROFILE_PREFIX}%`}
+          AND "searchType" = ${SEARCH_INSIGHTS_SEARCH_TYPE}
+          AND impressions > 0
+        UNION ALL
+        SELECT page, date
+        FROM "search_analytics_ai_page_daily"
+        WHERE "projectId" = ${projectId}
+          AND property NOT LIKE ${`${GSC_CREATOR_PROFILE_PREFIX}%`}
+          AND "searchType" = ${SEARCH_INSIGHTS_SEARCH_TYPE}
+          AND impressions > 0
+      ) observations
       GROUP BY page
       ORDER BY page ASC
       LIMIT ${READ_LIMIT}

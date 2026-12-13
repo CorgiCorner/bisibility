@@ -146,7 +146,8 @@
       "googlePropertyQuota": "Google pieprasījumu limits ir sasniegts. Mēģiniet vēlreiz vēlāk.",
       "googlePropertyTemporary": "Google ir īslaicīgi nepieejams. Mēģiniet vēlreiz.",
       "googlePropertyUnknown": "Īpašumus neizdevās ielādēt. Mēģiniet vēlreiz.",
-      "googlePropertyScope": "Savienojiet Google kontu atkārtoti un apstipriniet lietotnei pieprasītās atļaujas."
+      "googlePropertyScope": "Savienojiet Google kontu atkārtoti un apstipriniet lietotnei pieprasītās atļaujas.",
+      "platformProperty": "Platformas īpašums"
     },
     "provider": {
       "logo": "{provider} logotips",

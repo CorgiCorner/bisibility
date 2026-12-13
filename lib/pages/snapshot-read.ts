@@ -4,6 +4,7 @@ import { AI_RESEARCH_PROVIDER_ID } from "@/lib/ai-research/catalog-types";
 import { getConversionSources } from "@/lib/conversions/queries";
 import { resolveConversionSource } from "@/lib/conversions/selection";
 import { prisma } from "@/lib/db/prisma";
+import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import { readChartAnnotations } from "@/lib/queries/chart-annotations";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { readSearchInsightsConnection } from "@/lib/search-insights/sync/credentials";
@@ -131,13 +132,14 @@ export async function loadExistingVsNew(
     requested: input.conversionSource,
     sources: conversionSources,
   });
+  const gscProperty = gscWebsiteProperty(search.connection?.property);
   const ga4 = sessionsConnection.connection !== null;
   const plausible = connections.some((connection) => connection.provider === "plausible");
   const metrics = metricOptions({
     ai: connections.some((connection) => connection.provider === AI_RESEARCH_PROVIDER_ID),
     conversionsReady: conversionSelection.options.some((source) => source.hasData),
     ga4,
-    gsc: search.connection !== null,
+    gsc: gscProperty !== null,
     plausible,
   }).map((option) =>
     option.id === "conversions" ? { ...option, provider: conversionSelection.selected } : option,
@@ -166,7 +168,7 @@ export async function loadExistingVsNew(
     conversionSource: conversionSelection.selected,
     from: window.from,
     ga4Property: sessionsConnection.connection?.property ?? null,
-    gscProperty: search.connection?.property ?? null,
+    gscProperty,
     host,
     metric: selected,
     projectId: project.id,

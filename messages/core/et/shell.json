@@ -169,6 +169,12 @@
         "billing": "Kontrolli teenusepakkuja konto makset või vaba mahtu jaotises „Teenusepakkujad“.",
         "credentials": "Palu projekti omanikul uuendada teenusepakkuja juurdepääsuandmeid jaotises „Teenusepakkujad“.",
         "restricted": "Kontrolli teenusepakkuja konto õigusi jaotises „Teenusepakkujad“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · mõõdiku „Klikid” langus} rise {AI Search · mõõdiku „Klikid” tõus} other {AI Searchi mõõdiku muutus}}} impressions {{direction, select, drop {AI Search · mõõdiku „Näitamised” langus} rise {AI Search · mõõdiku „Näitamised” tõus} other {AI Searchi mõõdiku muutus}}} ctr {{direction, select, drop {AI Search · mõõdiku „CTR” langus} rise {AI Search · mõõdiku „CTR” tõus} other {AI Searchi mõõdiku muutus}}} other {AI Searchi mõõdiku muutus}}",
+        "period": "{previous} võrreldes perioodiga {current}",
+        "counts": "{metric, select, clicks {Klikid: {before} → {after}} impressions {Näitamised: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Veel lehti ({count, number})"
       }
     },
     "operations": {

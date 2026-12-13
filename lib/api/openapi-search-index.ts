@@ -34,7 +34,7 @@ export function searchIndexPaths(input: {
       responses: {
         ...(base as { responses: object }).responses,
         "400": problemResponse(
-          "URL must belong to the connected property or request validation failed.",
+          "Invalid request or URL outside the connected property. A platform property returns code platform_property.",
         ),
         "404": problemResponse(
           id === "getSearchIndexSitemap"

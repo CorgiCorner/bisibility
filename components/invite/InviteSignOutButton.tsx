@@ -19,7 +19,7 @@ export function InviteSignOutButton({ returnTo }: Readonly<{ returnTo: string }>
 
   return (
     <button
-      className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-3 text-[12.5px] font-semibold text-fg hover:border-accent hover:text-accent-text disabled:bg-bg-sunken disabled:text-fg-muted"
+      className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-3 text-[12.5px] font-semibold text-fg hover:border-border-control-hover hover:text-accent-text disabled:bg-bg-sunken disabled:text-fg-muted"
       disabled={pending}
       onClick={() => void handleSignOut()}
       type="button"

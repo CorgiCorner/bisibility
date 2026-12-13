@@ -132,7 +132,7 @@ function Pagination({
     <nav className="flex items-center justify-between gap-3" aria-label={t("pagesAria")}>
       {view.hasPreviousPage ? (
         <Link
-          className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-[12px] font-semibold text-fg-muted hover:border-accent hover:text-accent-text"
+          className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-[12px] font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text"
           href={timelineHref({
             facets: view.facets,
             filter: view.filter,
@@ -152,7 +152,7 @@ function Pagination({
       </span>
       {view.hasNextPage ? (
         <Link
-          className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-[12px] font-semibold text-fg-muted hover:border-accent hover:text-accent-text"
+          className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 text-[12px] font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text"
           href={timelineHref({
             facets: view.facets,
             filter: view.filter,

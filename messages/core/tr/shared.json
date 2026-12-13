@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Dönüşüm kaynağı"
     },
+    "aiSearch": {
+      "title": "Google’da yapay zekâ ile arama",
+      "clicks": "AI tıklamaları",
+      "impressions": "AI gösterimleri",
+      "ctr": "Yapay zekâ CTR",
+      "share": "Web aramasında yapay zekâ payı",
+      "points": "{value} pp",
+      "noData": "Veri yok",
+      "new": "Yeni",
+      "noProperty": "Google Search Console'ı Bağla",
+      "empty": "Bu zaman aralığında AI tıklaması veya gösterim bulunmamaktadır.",
+      "topPages": "En iyi sayfalar",
+      "previous": "aynı uzunluktaki önceki döneme göre",
+      "topRiser": "En çok yükselen sayfa",
+      "compareTitle": "AI Search değişimleri",
+      "compareUnavailable": "Bu dönemler için AI Search sayfa verileri eksik.",
+      "subset": "AI Search, web aramasının bir alt kümesidir. Bu verileri web araması toplamlarına eklemeyin.",
+      "importing": "AI Search verileri hâlâ içe aktarılıyor.",
+      "openReport": "Raporu aç"
+    },
     "dashboardLayout": {
       "title": "Dashboard’u özelleştir",
       "presentationOnly": "Yalnızca kişisel görünüm. Zamanlamalar ve ücretli kontroller değişmez.",
@@ -655,6 +675,10 @@
       "widgetError": "Bu bölüm yüklenemedi. Diğer bölümlere erişmeye devam edebilirsiniz.",
       "span": "{title} genişliği",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Yapay zekâ ile arama (GSC)",
+          "description": "AI Overviews ve AI Mode'dan gelen tıklamalar, gösterimler ve CTR değerleri Search Console tarafından raporlanır. Google, bu sonuçlar için sorguları veya ortalama pozisyonu raporlamaz."
+        },
         "organic_kpis": {
           "label": "Organik metrikler",
           "description": "Kayıtlı organik metrikleri sürüm, kapsam ve karşılaştırılabilir gruplarıyla görüntüleyin."

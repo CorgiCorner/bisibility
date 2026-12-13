@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {# αποδεκτή} other {# αποδεκτές}} από {total, number} ({failed, plural, one {# απέτυχε} other {# απέτυχαν}}, {unknown, plural, one {# άγνωστη} other {# άγνωστες}})",
       "attemptStatusPartial": "Μερική",
       "acceptanceUnknown": "Άγνωστη αποδοχή",
-      "partialDelivery": "Μερική αποδοχή"
+      "partialDelivery": "Μερική αποδοχή",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · πτώση στη μέτρηση «Κλικ»} rise {AI Search · άνοδος στη μέτρηση «Κλικ»} other {Μεταβολή μέτρησης AI Search}}} impressions {{direction, select, drop {AI Search · πτώση στη μέτρηση «Εμφανίσεις»} rise {AI Search · άνοδος στη μέτρηση «Εμφανίσεις»} other {Μεταβολή μέτρησης AI Search}}} ctr {{direction, select, drop {AI Search · πτώση στη μέτρηση «CTR»} rise {AI Search · άνοδος στη μέτρηση «CTR»} other {Μεταβολή μέτρησης AI Search}}} other {Μεταβολή μέτρησης AI Search}}",
+        "period": "{previous} σε σύγκριση με {current}",
+        "counts": "{metric, select, clicks {Κλικ: {before} → {after}} impressions {Εμφανίσεις: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (πολυτροπικό)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Ειδοποιήσεις AI Search ({count, number})",
+        "digestBody": "{title} · Προεπισκόπηση από {surface}: {page} · {values}",
+        "deliveryAction": "Άνοιξε τις Ειδοποιήσεις για να δεις τις επηρεαζόμενες σελίδες.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Άλλες {count, number} σελίδες στις Ειδοποιήσεις",
+        "more": "Επιπλέον σελίδες ({count, number})"
+      },
+      "digestLabels": {
+        "rule": "Κανόνας",
+        "project": "Έργο",
+        "condition": "Συνθήκη"
+      }
     },
     "delivery": {
       "deadLetter": "Απέτυχε / dead letter",
@@ -151,7 +173,9 @@
       "statusActive": "Ενεργός",
       "statusPaused": "Σε παύση",
       "statusLearning": "Σε εκμάθηση",
-      "statusSetup": "Χρειάζεται ρύθμιση"
+      "statusSetup": "Χρειάζεται ρύθμιση",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · πτώση στη μέτρηση «Κλικ» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «Κλικ» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · πτώση στη μέτρηση «Εμφανίσεις» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «Εμφανίσεις» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · πτώση στη μέτρηση «CTR» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «CTR» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} ημέρες"
     },
     "drawer": {
       "savePaused": "Αποθήκευση σε παύση",
@@ -225,7 +249,40 @@
       "keepEditing": "Συνέχεια επεξεργασίας",
       "discard": "Απόρριψη αλλαγών",
       "savePending": "Η αποθήκευση εξακολουθεί να εκτελείται. Περίμενε το αποτέλεσμα πριν κλείσεις.",
-      "recipientsSummary": "Παραλήπτες: {recipients}"
+      "recipientsSummary": "Παραλήπτες: {recipients}",
+      "aiSearch": {
+        "title": "Μεταβολή μέτρησης AI Search",
+        "activePropertyRequired": "Επιλέξτε μια ενεργή ιδιοκτησία ιστοτόπου.",
+        "threshold": "Όριο (%)",
+        "period": "Αξιολόγηση μετά τον συγχρονισμό, χωριστά για κάθε σελίδα και τύπο αναζήτησης.",
+        "property": "Ιδιοκτησία",
+        "chooseProperty": "Επιλογή στόχου",
+        "metricLabel": "Μέτρηση",
+        "metric": {
+          "clicks": "Κλικ",
+          "impressions": "Εμφανίσεις",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Κατεύθυνση",
+        "direction": {
+          "drop": "Πτώση",
+          "rise": "Άνοδος"
+        },
+        "windowLabel": "Περίοδος σύγκρισης",
+        "days": "{days, number} ημέρες",
+        "minimum": {
+          "clicks": "Ελάχιστα κλικ στην προηγούμενη περίοδο",
+          "impressions": "Ελάχιστες εμφανίσεις στην προηγούμενη περίοδο"
+        },
+        "help": "Ο κανόνας ενεργοποιείται όταν η σελίδα φτάνει την ελάχιστη επισκεψιμότητα στην προηγούμενη περίοδο και η μέτρηση αλλάζει τουλάχιστον κατά το όριο στην επιλεγμένη κατεύθυνση. Η μεταβολή CTR είναι σχετική, όχι σε ποσοστιαίες μονάδες.",
+        "errors": {
+          "metric": "Επιλέξτε μια μέτρηση.",
+          "direction": "Επιλέξτε κατεύθυνση.",
+          "window": "Επιλέξτε περίοδο 7 ή 28 ημερών.",
+          "threshold": "Εισαγάγετε ένα ακέραιο ποσοστό από 1 έως {max, number}.",
+          "minimum": "Εισαγάγετε έναν ακέραιο αριθμό από 0 έως {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Γεγονότα: alert.fired, alert.digest και alert.daily_cap_reached. Κάθε ενεργό endpoint σε αυτό το έργο λαμβάνει κάθε προειδοποίηση του καναλιού webhook. Το μυστικό HMAC κρυπτογραφείται στην αποθήκευση, διατίθεται μόνο για εγγραφή και δεν μπορεί να αναγνωστεί ξανά.",

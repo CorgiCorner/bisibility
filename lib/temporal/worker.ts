@@ -52,7 +52,7 @@ import { ensureProviderUsageReconciliationSchedule } from "./provider-usage-reco
 import { ensureRankCheckSearchAttributes } from "./search-attribute-bootstrap";
 // Imported directly, not through bootstrap.ts: search-insights-bootstrap.ts already depends on
 // bootstrap.ts for the calendar helpers, so re-exporting it there would close an import cycle.
-import { ensureSearchInsightsSyncSchedule } from "./search-insights-bootstrap";
+import { ensureSearchInsightsSchedules } from "./search-insights-bootstrap";
 import { ensureSearchInsightsQueueReconciliationSchedule } from "./search-insights-reconciliation-bootstrap";
 import { withSiteAuditIntentProcessor } from "./site-audit-runtime";
 import { deleteRetiredTrafficIntentSweepSchedule } from "./traffic-bootstrap";
@@ -211,7 +211,7 @@ async function run() {
         ensureMigrationHoldReleaseSchedule(),
         ensureWeeklyDigestSchedule(),
         ...ensureTrafficRuntimeSchedules(),
-        ensureSearchInsightsSyncSchedule(),
+        ...ensureSearchInsightsSchedules(),
         ensureSearchInsightsQueueReconciliationSchedule(),
         ensureProviderUsageReconciliationSchedule(),
         ensureProviderAccountCheckSchedule(),

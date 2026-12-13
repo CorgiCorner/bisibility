@@ -29,7 +29,8 @@ it("documents activation and subscription refusals where they can occur", () => 
     const paid =
       Boolean(operationSpend(operation.operationId)) ||
       ["runSiteAudit", "resumeSiteAuditRun"].includes(operation.operationId);
-    const storage = [
+    const activationSensitive = [
+      "getAiSearchPerformance",
       "updatePromptTrackerPrompt",
       "updatePromptTrackerTopic",
       "getModelPlaygroundCatalog",
@@ -38,7 +39,7 @@ it("documents activation and subscription refusals where they can occur", () => 
     const forbidden = JSON.stringify(operation.responses["403"]);
     expect(forbidden.includes("#/components/schemas/SubscriptionRequiredProblem")).toBe(paid);
     expect(forbidden.includes("#/components/schemas/ActivationRequiredProblem")).toBe(
-      paid || storage,
+      paid || activationSensitive,
     );
     if (paid) expect(operation.responses["403"].description).toContain("subscription_required");
   }

@@ -547,6 +547,24 @@
       "tooMany": "Je kunt maximaal 50 namen toevoegen.",
       "couldNotSave": "Deze namen konden niet worden opgeslagen.",
       "couldNotPreview": "Het voorbeeld van deze namen kon niet worden geladen."
+    },
+    "searchConsole": {
+      "title": "Google AI-zoeken (Search Console)",
+      "clicks": "AI-klikken",
+      "impressions": "AI-vertoningen",
+      "share": "AI-aandeel in webzoekopdrachten",
+      "shareDescription": "AI-klikken als aandeel van alle klikken via zoeken op het web op dagen waarvoor beide cijfers zijn opgeslagen.",
+      "connect": "Google Search Console verbinden",
+      "connectHint": "AI Search gebruikt de Search Console Property die is verbonden in Prestaties.",
+      "open": "AI-zoeken openen",
+      "waiting": "Er zijn nog geen AI-zoekgegevens voor deze periode.",
+      "unavailable": "-",
+      "overviewCaption": "Google rapporteert verkeer uit AI Overviews en AI Mode. Filters voor modellen en prompts gelden alleen voor synthetische prompttracking.",
+      "sourcesCaption": "De Search Console-cijfers gelden voor eigen URL’s in de gekozen periode. Filters voor modellen en prompts hebben alleen invloed op citaties.",
+      "sourceColumns": {
+        "clicks": "GSC AI-klikken",
+        "impressions": "GSC AI-vertoningen"
+      }
     }
   }
 }

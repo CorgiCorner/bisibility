@@ -67,6 +67,7 @@ export const openApiSdkOperations: Partial<Record<string, SdkOperationExtensions
     python: [],
     ts: [],
   }),
+  getAiSearchPerformance: read("analytics.aiSearch", "get", { go: [], python: [], ts: [] }),
   getSearchPerformanceTotals: read("analytics.searchPerformance", "totals", {
     go: [],
     python: [],
@@ -229,6 +230,7 @@ export const openApiSdkOperations: Partial<Record<string, SdkOperationExtensions
 /** The first operations to be generated; each must pass every extension rule. */
 export const sdkFirstWaveOperationIds = [
   ...Object.keys(modelPlaygroundPolicies),
+  "getAiSearchPerformance",
   "getAnalyticsConsent",
   "updateAnalyticsConsent",
   "registerDevicePushToken",

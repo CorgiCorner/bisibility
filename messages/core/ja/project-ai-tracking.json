@@ -547,6 +547,24 @@
       "tooMany": "名前は50件まで追加できます。",
       "couldNotSave": "これらの名前を保存できませんでした。",
       "couldNotPreview": "これらの名前をプレビューできませんでした。"
+    },
+    "searchConsole": {
+      "title": "Google の AI 検索 (Search Console)",
+      "clicks": "AI クリック数",
+      "impressions": "AI 表示回数",
+      "share": "ウェブ検索に占める AI の割合",
+      "shareDescription": "両方のデータが保存されている日について、ウェブ検索の全クリック数に占める AI 検索のクリック数の割合です。",
+      "connect": "Google Search Console を接続",
+      "connectHint": "AI Search は Performance で接続された Search Console プロパティを使用します。",
+      "open": "AI 検索を開く",
+      "waiting": "この期間の AI 検索データはまだありません。",
+      "unavailable": "-",
+      "overviewCaption": "Google が AI Overviews と AI Mode からのトラフィックを報告します。エンジンとプロンプトのフィルターは、合成プロンプトの追跡にのみ適用されます。",
+      "sourcesCaption": "Search Console の指標は、選択した期間の自サイトの URL が対象です。エンジンとプロンプトのフィルターは引用にのみ適用されます。",
+      "sourceColumns": {
+        "clicks": "GSC AI クリック数",
+        "impressions": "GSC AI 表示回数"
+      }
     }
   }
 }

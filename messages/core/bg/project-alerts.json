@@ -104,7 +104,29 @@
       "deliveryCounts": "{accepted, plural, one {#} other {#}}/{total, number} приети ({failed, plural, one {# неуспешна} other {# неуспешни}}, {unknown, plural, one {# неизвестна} other {# неизвестни}})",
       "attemptStatusPartial": "Частично",
       "acceptanceUnknown": "Приемането е неизвестно",
-      "partialDelivery": "Частично приемане"
+      "partialDelivery": "Частично приемане",
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · спад на Кликвания} rise {AI Search · ръст на Кликвания} other {Промяна в показател на AI Search}}} impressions {{direction, select, drop {AI Search · спад на Импресии} rise {AI Search · ръст на Импресии} other {Промяна в показател на AI Search}}} ctr {{direction, select, drop {AI Search · спад на CTR} rise {AI Search · ръст на CTR} other {Промяна в показател на AI Search}}} other {Промяна в показател на AI Search}}",
+        "period": "{previous} спрямо {current}",
+        "counts": "{metric, select, clicks {Кликвания: {before} → {after}} impressions {Импресии: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "surface": {
+          "web": "Web",
+          "webMultimodal": "Web (мултимодално)",
+          "discover": "Discover"
+        },
+        "digestTitle": "Сигнали от AI Search ({count, number})",
+        "digestBody": "{title} · Преглед от {surface}: {page} · {values}",
+        "deliveryAction": "Отворете Известия, за да прегледате засегнатите страници.",
+        "deliverySubject": "{property} ({surface})",
+        "deliveryPage": "{page} · {values}",
+        "deliveryMore": "Още {count, number} страници в Известия",
+        "more": "Още {count, number} страници"
+      },
+      "digestLabels": {
+        "rule": "Правило",
+        "project": "Проект",
+        "condition": "Условие"
+      }
     },
     "delivery": {
       "deadLetter": "Неуспешно / недоставено",
@@ -151,7 +173,9 @@
       "statusActive": "Активно",
       "statusPaused": "На пауза",
       "statusLearning": "Обучава се",
-      "statusSetup": "Изисква настройка"
+      "statusSetup": "Изисква настройка",
+      "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · спад на Кликвания · {percent, number}%} rise {AI Search · ръст на Кликвания · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · спад на Импресии · {percent, number}%} rise {AI Search · ръст на Импресии · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · спад на CTR · {percent, number}%} rise {AI Search · ръст на CTR · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} other {Промяна в показател на AI Search · {percent, number}%}}",
+      "aiSearchPeriod": "{days, number} дни"
     },
     "drawer": {
       "savePaused": "Запазете на пауза",
@@ -225,7 +249,40 @@
       "keepEditing": "Продължете редактирането",
       "discard": "Отхвърлете промените",
       "savePending": "Запазването все още е в ход. Изчакайте резултата, преди да затворите.",
-      "recipientsSummary": "Получатели: {recipients}"
+      "recipientsSummary": "Получатели: {recipients}",
+      "aiSearch": {
+        "title": "Промяна в показател на AI Search",
+        "activePropertyRequired": "Изберете активна собственост на уебсайт.",
+        "threshold": "Праг (%)",
+        "period": "Оценява се след синхронизиране, поотделно за всяка страница и вид търсене.",
+        "property": "Собственост",
+        "chooseProperty": "Изберете цел",
+        "metricLabel": "Показател",
+        "metric": {
+          "clicks": "Кликвания",
+          "impressions": "Импресии",
+          "ctr": "CTR"
+        },
+        "directionLabel": "Посока",
+        "direction": {
+          "drop": "Спад",
+          "rise": "Ръст"
+        },
+        "windowLabel": "Период за сравнение",
+        "days": "{days, number} дни",
+        "minimum": {
+          "clicks": "Минимум кликвания в по-ранния период",
+          "impressions": "Минимум импресии в по-ранния период"
+        },
+        "help": "Страницата задейства правилото, ако достигне минималния трафик в по-ранния период и показателят се промени поне с прага в избраната посока. Промяната в CTR е относителна, не в процентни пункта.",
+        "errors": {
+          "metric": "Изберете показател.",
+          "direction": "Изберете посока.",
+          "window": "Изберете период от 7 или 28 дни.",
+          "threshold": "Въведете цяло число от 1 до {max, number} за процента.",
+          "minimum": "Въведете цяло число от 0 до {max, number}."
+        }
+      }
     },
     "webhook": {
       "description": "Събития: alert.fired, alert.digest и alert.daily_cap_reached. Всяка включена крайна точка в този проект получава всеки сигнал по канала за уебхук. Тайният HMAC ключ е шифрован при съхранение, достъпен само за запис и не може да бъде прегледан отново.",

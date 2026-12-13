@@ -169,6 +169,12 @@
         "billing": "Проверете плащането или наличния капацитет на акаунта на доставчика в „Доставчици“.",
         "credentials": "Помолете собственика на проекта да актуализира идентификационните данни на доставчика в „Доставчици“.",
         "restricted": "Проверете правата на акаунта на доставчика в „Доставчици“."
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · спад на Кликвания} rise {AI Search · ръст на Кликвания} other {Промяна в показател на AI Search}}} impressions {{direction, select, drop {AI Search · спад на Импресии} rise {AI Search · ръст на Импресии} other {Промяна в показател на AI Search}}} ctr {{direction, select, drop {AI Search · спад на CTR} rise {AI Search · ръст на CTR} other {Промяна в показател на AI Search}}} other {Промяна в показател на AI Search}}",
+        "period": "{previous} спрямо {current}",
+        "counts": "{metric, select, clicks {Кликвания: {before} → {after}} impressions {Импресии: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "Още {count, number} стр."
       }
     },
     "operations": {

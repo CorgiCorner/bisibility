@@ -6,7 +6,9 @@ description: "Read sitemaps and explicitly inspect Google's known indexed state 
 These operations return Google's indexed state as already known to Google, not a
 live test. Results may be partial or delayed. All paths are relative to `/api/v1`.
 The property comes from the project's existing Search Console connection. Requests
-cannot supply a different property. This is separate from sitemap monitoring.
+cannot supply a different property. Page indexing and sitemap operations require
+a website property. A creator profile returns HTTP `400` with problem code
+[`platform_property`](/api/errors#platform_property).
 
 ## Sitemaps
 

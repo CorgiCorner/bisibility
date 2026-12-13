@@ -25,6 +25,7 @@ import { AiVisibilityOverviewInsight } from "./AiVisibilityOverviewInsight";
 import { AiVisibilityOverviewSpellings } from "./AiVisibilityOverviewSpellings";
 import { AiVisibilityOverviewStats } from "./AiVisibilityOverviewStats";
 import { AiVisibilityOverviewTrend } from "./AiVisibilityOverviewTrend";
+import { AiVisibilitySearchConsoleCard } from "./AiVisibilitySearchConsoleCard";
 
 type NameTarget = { entityId: string; entityKind: "competitor" | "project" };
 
@@ -119,9 +120,12 @@ export function AiVisibilityOverviewView({
       {model.hasAnswers && overview.totalAnswers === 0 ? (
         <p className="m-0 text-ui-body text-fg-muted">{t("overview.filteredEmpty")}</p>
       ) : null}
+      {ready ? <AiVisibilityOverviewStats overview={overview} /> : null}
+      {model.searchConsole ? (
+        <AiVisibilitySearchConsoleCard context={model.searchConsole} projectId={projectId} />
+      ) : null}
       {ready ? (
         <>
-          <AiVisibilityOverviewStats overview={overview} />
           <AiVisibilityOverviewInsight
             insight={overview.insight}
             projectId={projectId}

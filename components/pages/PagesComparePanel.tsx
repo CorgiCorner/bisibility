@@ -16,6 +16,7 @@ import type {
 import { type ProjectPagesQuery, projectPagesHref } from "@/lib/pages/url-state";
 import { appPath } from "@/lib/routing/app-path";
 import { useFormatter, useTranslations } from "next-intl";
+import { PagesCompareAiDeltas } from "./PagesCompareAiDeltas";
 import { PagesCompareChart } from "./PagesCompareChart";
 
 type PagesCopy = ReturnType<typeof useTranslations<"projectPages">>;
@@ -267,6 +268,7 @@ export function PagesComparePanel({
             {result.points.length > 0 ? (
               <PagesCompareChart projectId={projectId} result={result} />
             ) : null}
+            {result.aiSearch !== undefined ? <PagesCompareAiDeltas data={result.aiSearch} /> : null}
           </div>
         </Card>
       ) : null}

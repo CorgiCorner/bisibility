@@ -192,6 +192,39 @@
       "lagP50": "Zpoždění p50",
       "lagP95": "Zpoždění p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Spuštěno",
+        "no_match": "Bez shody",
+        "skipped_invalid_params": "Neplatné parametry",
+        "skipped_incomplete_data": "Neúplná data",
+        "skipped_cooldown_only": "Všechny shody v ochranné lhůtě",
+        "duplicate_prevented": "Duplicitě zabráněno",
+        "failed": "Selhalo"
+      },
+      "title": "Vyhodnocování upozornění",
+      "description": "Zkontrolujte výsledky AI Search, aktuálnost služeb a velikost uložených dat upozornění.",
+      "unavailable": "Diagnostika vyhodnocování upozornění není k dispozici.",
+      "capHits": "Dosažen limit položek",
+      "evidence": "Velikost dat upozornění (7 dní)",
+      "aiMax": "AI Search max.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Klíčová slova max.",
+      "keywordP95": "Klíčová slova p95",
+      "largest": "Největší událost AI Search: {rule} · {size}",
+      "issues": "Nedávné chyby, neplatná pravidla a dosažené limity (7 dní)",
+      "noIssues": "Žádné chyby, neplatná pravidla ani dosažené limity.",
+      "rule": "Pravidlo",
+      "result": "Výsledek",
+      "freshness": "Aktuálnost služeb Search Console",
+      "noProperties": "Žádné aktivní služby se zapnutými pravidly AI Search.",
+      "property": "Služba",
+      "lastSuccess": "Poslední úspěch",
+      "never": "Dosud bez úspěšného vyhodnocení",
+      "stale": "Starší než 3 dny",
+      "capDetail": "Uloženo {stored, number} z {matching, number} položek",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Časy v {timeZone}",
       "rankChecks": {

@@ -40,12 +40,14 @@
     --button-fg: var(--fg);
     --button-border: var(--border-control);
     --button-hover-bg: var(--button-secondary-hover-bg);
+    --button-hover-border: var(--border-control-hover);
   }
   .outline {
     --button-bg: var(--bg-elev);
     --button-fg: var(--fg);
     --button-border: var(--border-control);
     --button-hover-bg: var(--button-secondary-hover-bg);
+    --button-hover-border: var(--border-control-hover);
   }
   .ghost {
     border: var(--control-border, none);

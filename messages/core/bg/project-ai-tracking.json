@@ -547,6 +547,24 @@
       "tooMany": "Можете да добавите до 50 имена.",
       "couldNotSave": "Неуспешно запазване на тези имена.",
       "couldNotPreview": "Неуспешен предварителен преглед на тези имена."
+    },
+    "searchConsole": {
+      "title": "Търсене с AI в Google (Search Console)",
+      "clicks": "Кликвания от AI",
+      "impressions": "Импресии от AI",
+      "share": "Дял на AI в търсенето в мрежата",
+      "shareDescription": "Дял на кликванията от AI сред всички кликвания от търсенето в мрежата за дните с данни и за двете.",
+      "connect": "Свържете Google Search Console",
+      "connectHint": "AI Search използва собствеността от Search Console, свързана в Ефективност.",
+      "open": "Отворете търсенето с AI",
+      "waiting": "Все още няма данни от търсенето с AI за този период.",
+      "unavailable": "-",
+      "overviewCaption": "Google отчита трафика от AI Overviews и AI Mode. Филтрите по модел и подкана важат само за синтетичното проследяване.",
+      "sourcesCaption": "Показателите от Search Console са за собствените URL адреси през избрания период. Филтрите по модел и подкана засягат само цитиранията.",
+      "sourceColumns": {
+        "clicks": "GSC Кликвания от AI",
+        "impressions": "GSC Импресии от AI"
+      }
     }
   }
 }

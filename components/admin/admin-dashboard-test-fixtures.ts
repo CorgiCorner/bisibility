@@ -22,7 +22,9 @@ const rankWindow = {
 };
 
 export const baseData = {
+  alertEvaluations: null,
   availability: {
+    alertEvaluations: false,
     dataSources: true,
     opsDelivery: true,
     opsEvents: true,

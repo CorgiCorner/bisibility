@@ -358,6 +358,16 @@
       "empty": "エクスポートするページがありません。",
       "tooLarge": "表示対象が{count, number}ページを超えています。検索やフィルターで絞り込んでから再度エクスポートしてください。ファイルはダウンロードされていません。",
       "failed": "ページをエクスポートできませんでした。もう一度お試しください。"
+    },
+    "aiSearch": {
+      "aiClicks": "AI クリック数",
+      "aiImpressions": "AI 表示回数",
+      "aiCtr": "AI 検索の CTR",
+      "all": "すべてのページ",
+      "cited_with_clicks": "AI の引用とクリックあり",
+      "high_impressions_low_ctr": "AI 表示回数が多く CTR が低い",
+      "filtersLabel": "シグナルでページをフィルタ",
+      "source": "Google の AI 検索 (Search Console)"
     }
   }
 }

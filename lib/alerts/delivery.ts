@@ -3,7 +3,6 @@ import { createHmac } from "node:crypto";
 import type { LookupAddress } from "node:dns";
 import type { LookupFunction } from "node:net";
 import { prisma } from "@/lib/db/prisma";
-import { escapeHtml } from "@/lib/email/escape-html";
 import { alertsEmailFrom } from "@/lib/email/from";
 import {
   notificationUnsubscribeFooter,
@@ -18,6 +17,11 @@ import { Agent, type Dispatcher } from "undici";
 import type { TriggeredAlertDeliveryPayload } from "./alert-delivery-payload";
 import type { DeliveryCounts } from "./delivery-counts";
 import { DeliveryHttpError } from "./delivery-http-error";
+import {
+  keyedAlertDeliveryLines,
+  renderAlertEmailBody,
+  slackEvidenceLine,
+} from "./keyed-alert-delivery";
 import { buildAlertFiredWebhookBody, buildWebhookTestBody } from "./webhook-envelope";
 import {
   resolveAllowedWebhookAddresses,
@@ -143,13 +147,7 @@ export async function sendAlertEmail(
     { userId: recipient.userId, projectId: recipient.projectId, stream: "alert" },
     resolveCanonicalOrigin(),
   );
-  const content = notificationUnsubscribeFooter(
-    {
-      html: `<p><strong>${escapeHtml(payload.headline)}</strong></p><p>${escapeHtml(payload.action)}</p>`,
-      text: `${payload.headline}\n\n${payload.action}`,
-    },
-    url,
-  );
+  const content = notificationUnsubscribeFooter(renderAlertEmailBody(payload), url);
   return sendEmail({
     purpose: "alert",
     category: "bulk",
@@ -166,7 +164,12 @@ function positionLabel(position: number | null) {
   return position ? `#${position}` : "No rank";
 }
 
-function slackMessageText(payload: TriggeredAlertDeliveryPayload) {
+export function slackMessageText(payload: TriggeredAlertDeliveryPayload) {
+  if (payload.subject) {
+    return [payload.headline, ...keyedAlertDeliveryLines(payload), payload.action]
+      .map(slackEvidenceLine)
+      .join("\n");
+  }
   return [
     payload.headline,
     `${payload.keyword} on ${payload.projectDomain}: ${positionLabel(payload.beforePosition)} to ${positionLabel(payload.afterPosition)}`,

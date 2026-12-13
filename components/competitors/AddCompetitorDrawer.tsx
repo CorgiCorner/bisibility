@@ -182,7 +182,7 @@ export function AddCompetitorDrawer({
                   </span>
                 </span>
                 <button
-                  className="inline-flex shrink-0 items-center gap-1 rounded-control border border-border-control bg-bg-elev px-3 py-1.5 text-xs font-semibold text-fg outline-none transition-colors hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-control border border-border-control bg-bg-elev px-3 py-1.5 text-xs font-semibold text-fg outline-none transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text"
                   disabled={isSubmitting}
                   onClick={() => pickSuggestion(suggestion.domain)}
                   type="button"

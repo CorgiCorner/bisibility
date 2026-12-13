@@ -136,4 +136,27 @@ describe("accountSearchAnalyticsRequests", () => {
       where: { id: "req_1" },
     });
   });
+
+  it("tags generativeAi requests with source gsc_ai while defaulting to gsc", async () => {
+    const aiSession = accountSearchAnalyticsRequests({
+      operation: "aggregate",
+      projectId: "prj_1",
+      property: "sc-domain:example.com",
+      session: { property: "sc-domain:example.com", fetchEnvelope: mocks.fetch },
+      source: "gsc_ai",
+    });
+    await aiSession.fetchEnvelope({
+      dimensions: ["date"],
+      endDate: "2026-07-07",
+      scope: "generativeAi",
+      startDate: "2026-05-18",
+      type: "web",
+    });
+    expect(mocks.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        searchType: "web",
+        source: "gsc_ai",
+      }),
+    });
+  });
 });

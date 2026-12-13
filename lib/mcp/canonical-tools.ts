@@ -1,3 +1,4 @@
+import { aiSearchPerformanceTool } from "./ai-search-contract";
 import { scheduleToolNames } from "./schedule-tool-scope";
 import { promptTrackerToolNames } from "./tracking-contract";
 
@@ -126,6 +127,7 @@ export const MCP_TOOL_NAMES = [
   "get_page_indexing_settings",
   "update_page_indexing_settings",
   "get_search_performance_totals",
+  aiSearchPerformanceTool.name,
 ] as const;
 
 // Phase C ships list_stored_reports and get_stored_report in the standalone

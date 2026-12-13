@@ -358,6 +358,16 @@
       "empty": "ไม่มีหน้าที่ตรงเงื่อนไขให้ส่งออก",
       "tooLarge": "มุมมองนี้มีมากกว่า {count, number} หน้า ลดขอบเขตการค้นหาหรือตัวกรอง แล้วส่งออกอีกครั้ง ยังไม่มีการดาวน์โหลดไฟล์",
       "failed": "ไม่สามารถส่งออกหน้าได้ ลองอีกครั้ง"
+    },
+    "aiSearch": {
+      "aiClicks": "คลิกจาก AI",
+      "aiImpressions": "การแสดงผลจาก AI",
+      "aiCtr": "CTR จาก AI",
+      "all": "ทุกหน้า",
+      "cited_with_clicks": "AI อ้างอิงและมีคลิกจาก AI",
+      "high_impressions_low_ctr": "AI แสดงผลสูง แต่ CTR ต่ำ",
+      "filtersLabel": "กรองหน้าตามสัญญาณ",
+      "source": "การค้นหาด้วย AI ของ Google (Search Console)"
     }
   }
 }

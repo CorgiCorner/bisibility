@@ -14,8 +14,10 @@ export function accountSearchAnalyticsRequests(input: {
   projectId: string;
   property: string;
   session: GscSearchAnalyticsSession;
+  source?: "gsc" | "gsc_ai";
   onSuccessfulAttempt?: (id: string) => void;
 }): GscSearchAnalyticsSession {
+  const source = input.source ?? "gsc";
   return {
     property: input.session.property,
     async fetchEnvelope(query: GscSearchAnalyticsQuery) {
@@ -30,7 +32,7 @@ export function accountSearchAnalyticsRequests(input: {
           property: input.property,
           rowLimit,
           searchType: query.type ?? "web",
-          source: "gsc",
+          source,
           startDate: dateFromKey(query.startDate),
           startRow: query.startRow ?? 0,
         },

@@ -146,6 +146,27 @@ it("asks for a paid plan when inspection is refused and does not offer it again"
   expect(within(dialog).getByRole("button", { name: "Inspect URL" })).toBeDisabled();
   expect(inspectAction).toHaveBeenCalledTimes(1);
 });
+it("explains the website-property requirement when the inspection view is stale", async () => {
+  const user = userEvent.setup();
+  inspectAction.mockResolvedValueOnce([
+    { url: "https://example.com/a", status: "failure", reason: "platform_property" },
+  ]);
+  renderTab();
+  await user.click(screen.getByRole("button", { name: "Inspect URL" }));
+  const dialog = screen.getByRole("dialog");
+  fireEvent.change(within(dialog).getByLabelText("URLs"), {
+    target: { value: "https://example.com/a" },
+  });
+  await user.click(within(dialog).getByRole("button", { name: "Inspect URL" }));
+  expect(
+    await within(dialog).findByText(
+      messages.projectSearchInsights.copy.platformIndexingDescription,
+    ),
+  ).toBeInTheDocument();
+  expect(
+    within(dialog).queryByText(messages.projectSearchInsights.indexing.feedback.outside),
+  ).not.toBeInTheDocument();
+});
 it("shows the no-connection state without loading or inspecting", () => {
   renderTab({ data: null });
   expect(

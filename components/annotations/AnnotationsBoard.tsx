@@ -174,8 +174,8 @@ export function AnnotationsBoard({
               className={cn(
                 "inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-control border px-3 text-sm font-semibold",
                 selectedFilter
-                  ? "border-border-control bg-accent-soft text-accent-text hover:border-accent focus-visible:border-accent"
-                  : "border-border-control bg-bg-elev text-fg-muted hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text",
+                  ? "border-border-control bg-accent-soft text-accent-text hover:border-border-control-hover focus-visible:border-accent"
+                  : "border-border-control bg-bg-elev text-fg-muted hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text",
               )}
               key={key}
               onClick={() => navigate({ filter: key })}

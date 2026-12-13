@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { hasGscCreatorProfilePrefix } from "@/lib/providers/analytics/gsc-property";
 import { normalizeLandingPath } from "@/lib/search-insights/join";
 
 /**
@@ -38,7 +39,7 @@ export const PAGE_PATH_WWW_PATTERN = "^www\\.";
 
 export function canonicalProjectHost(domain: string): string | null {
   const trimmed = domain.trim().toLowerCase();
-  if (!trimmed) return null;
+  if (!trimmed || hasGscCreatorProfilePrefix(trimmed)) return null;
   const withoutScheme = trimmed.replace(/^[a-z][a-z\d+.-]*:\/\//, "");
   const authority = withoutScheme.split("/")[0]?.split("@").pop() ?? "";
   const host = authority.split(":")[0] ?? "";
@@ -149,6 +150,7 @@ export function pagePathHash(path: string) {
 }
 
 export function projectPageUrl(domain: string, path: string) {
+  if (hasGscCreatorProfilePrefix(domain)) throw new Error("A project website domain is required.");
   const host = domain
     .trim()
     .replace(/^[a-z][a-z\d+.-]*:\/\//i, "")
@@ -170,6 +172,7 @@ function trimmedPath(path: Prisma.Sql) {
  * in TypeScript before a path is stored.
  */
 export function canonicalPagePathSql(raw: Prisma.Sql, host: string): Prisma.Sql {
+  if (hasGscCreatorProfilePrefix(host)) return Prisma.sql`NULL::text`;
   const source = Prisma.sql`CASE
     WHEN btrim(${raw}) LIKE '//%' THEN 'https:' || btrim(${raw})
     ELSE btrim(${raw})

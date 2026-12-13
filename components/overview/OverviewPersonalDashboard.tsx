@@ -12,8 +12,10 @@ import type { DashboardSurfacePreference } from "@/lib/project-surface-preferenc
 import type { CheckHealth } from "@/lib/queries/check-health";
 import { overviewComparisonDays } from "@/lib/queries/overview-filters";
 import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
+import type { AiSearchDashboardModel } from "@/lib/search-insights/queries/ai-search-summary-model";
 import { getTranslations } from "next-intl/server";
 import { type ReactNode, Suspense } from "react";
+import { AiSearchDashboardCard } from "./AiSearchDashboardCard";
 import { ByMarketRollup } from "./ByMarketRollup";
 import { DataSourcePanel } from "./DataSourcePanel";
 import { HighlightLists } from "./HighlightLists";
@@ -34,6 +36,7 @@ import type { OverviewView } from "./types";
 
 export async function OverviewPersonalDashboard({
   overview,
+  aiSearch = null,
   checkHealth,
   competitors,
   canCreateKeyword,
@@ -48,6 +51,7 @@ export async function OverviewPersonalDashboard({
   failedProjections = [],
 }: {
   overview: OverviewView;
+  aiSearch?: AiSearchDashboardModel | null;
   checkHealth: CheckHealth | null;
   failedProjections?: readonly ProjectionId[];
   competitors: OverviewCompetitorComparison | null;
@@ -123,6 +127,10 @@ export async function OverviewPersonalDashboard({
         trend={overview.trend}
         visibilityCoverage={overview.visibilityCoverage}
       />,
+    ),
+    ai_search_gsc: loaded(
+      "ai_search_gsc",
+      aiSearch && <AiSearchDashboardCard model={aiSearch} projectRef={projectRef} />,
     ),
     organic_conversions: loaded(
       "organic_conversions",

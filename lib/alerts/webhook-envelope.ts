@@ -1,5 +1,15 @@
 import { isPublicIdOfType, type PublicIdPrefix } from "@/lib/db/public-id";
-import type { TriggeredAlertDeliveryPayload } from "./alert-delivery-payload";
+import type {
+  KeyedAlertDeliveryPayload,
+  KeywordAlertDeliveryPayload,
+  TriggeredAlertDeliveryPayload,
+} from "./alert-delivery-payload";
+import {
+  type KeyedAlertWebhookEvidence,
+  type KeyedAlertWebhookSubject,
+  keyedAlertWebhookEvidence,
+  keyedAlertWebhookSubject,
+} from "./keyed-alert-webhook";
 
 export const ALERT_WEBHOOK_ENVELOPE_CONTRACT = {
   events: {
@@ -9,6 +19,12 @@ export const ALERT_WEBHOOK_ENVELOPE_CONTRACT = {
     test: "webhook.test",
   },
   schemaVersion: 3,
+} as const;
+
+export const SUBJECT_WEBHOOK = {
+  digest: "alert.subject.digest",
+  fired: "alert.subject.fired",
+  schemaVersion: 1,
 } as const;
 
 export type AlertWebhookEvent =
@@ -25,9 +41,9 @@ type VersionedAlertWebhookEnvelope<TEvent extends AlertWebhookEvent, TData> = {
   schemaVersion: typeof ALERT_WEBHOOK_ENVELOPE_CONTRACT.schemaVersion;
 };
 
-export type AlertDigestWebhookData = {
+type AlertDigestWebhookData<Payload> = {
   alert_count: number;
-  alerts: AlertWebhookPayload[];
+  alerts: Payload[];
   condition_type: string;
   project_domain: string;
   project_id: string;
@@ -43,7 +59,7 @@ export type AlertDailyCapReachedWebhookData = {
   suppressed_count: number;
 };
 
-export type AlertWebhookPayload = {
+type KeywordAlertWebhookPayload = {
   action: string;
   after_position: number | null;
   alert_id: string;
@@ -60,6 +76,20 @@ export type AlertWebhookPayload = {
   test?: boolean;
 };
 
+type KeyedAlertWebhookPayload = Omit<
+  KeywordAlertWebhookPayload,
+  "after_position" | "before_position" | "keyword" | "keyword_id"
+> & {
+  evidence: KeyedAlertWebhookEvidence;
+  subject: KeyedAlertWebhookSubject;
+};
+type SubjectWebhookEnvelope<Event, Data> = {
+  created_at: string;
+  data: Data;
+  event: Event;
+  schemaVersion: typeof SUBJECT_WEBHOOK.schemaVersion;
+};
+
 export type WebhookTestData = {
   project_domain: string;
   project_id: string;
@@ -68,13 +98,29 @@ export type WebhookTestData = {
 
 export type AlertFiredWebhookEnvelope = VersionedAlertWebhookEnvelope<
   typeof ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.fired,
-  AlertWebhookPayload
+  KeywordAlertWebhookPayload
 >;
 
-export type AlertDigestWebhookEnvelope = VersionedAlertWebhookEnvelope<
-  typeof ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.digest,
-  AlertDigestWebhookData
+export type AlertDigestWebhookEnvelope =
+  | VersionedAlertWebhookEnvelope<
+      typeof ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.digest,
+      AlertDigestWebhookData<KeywordAlertWebhookPayload>
+    >
+  | SubjectWebhookEnvelope<
+      typeof SUBJECT_WEBHOOK.digest,
+      AlertDigestWebhookData<KeyedAlertWebhookPayload>
+    >;
+
+type SubjectFiredWebhookEnvelope = SubjectWebhookEnvelope<
+  typeof SUBJECT_WEBHOOK.fired,
+  KeyedAlertWebhookPayload
 >;
+
+export type AlertDeliveryWebhookEvent = (
+  | AlertFiredWebhookEnvelope
+  | SubjectFiredWebhookEnvelope
+  | AlertDigestWebhookEnvelope
+)["event"];
 
 export type AlertDailyCapReachedWebhookEnvelope = VersionedAlertWebhookEnvelope<
   typeof ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.dailyCapReached,
@@ -90,6 +136,7 @@ export type AlertWebhookEnvelope =
   | AlertDailyCapReachedWebhookEnvelope
   | AlertDigestWebhookEnvelope
   | AlertFiredWebhookEnvelope
+  | SubjectFiredWebhookEnvelope
   | WebhookTestEnvelope;
 
 function buildAlertWebhookEnvelope<TEvent extends AlertWebhookEvent, TData>(
@@ -105,7 +152,24 @@ function buildAlertWebhookEnvelope<TEvent extends AlertWebhookEvent, TData>(
   };
 }
 
-function publicPayload(data: TriggeredAlertDeliveryPayload): AlertWebhookPayload {
+function keyedPayload(data: KeyedAlertDeliveryPayload): KeyedAlertWebhookPayload {
+  return {
+    action: data.action,
+    alert_id: requireWebhookPublicId(data.alertId, "al"),
+    condition_type: data.conditionType,
+    evidence: keyedAlertWebhookEvidence(data),
+    fired_at: data.firedAt,
+    headline: data.headline,
+    project_domain: data.projectDomain,
+    project_id: requireWebhookPublicId(data.projectId, "prj"),
+    rule_id: requireWebhookPublicId(data.ruleId, "alr"),
+    rule_name: data.ruleName,
+    subject: keyedAlertWebhookSubject(data),
+    ...(data.test === undefined ? {} : { test: data.test }),
+  };
+}
+
+function keywordPayload(data: KeywordAlertDeliveryPayload): KeywordAlertWebhookPayload {
   return {
     action: data.action,
     after_position: data.afterPosition,
@@ -134,23 +198,42 @@ function requireWebhookPublicId(value: string, prefix: PublicIdPrefix) {
 export function buildAlertFiredWebhookBody(
   data: TriggeredAlertDeliveryPayload,
   createdAt = new Date().toISOString(),
-): AlertFiredWebhookEnvelope {
+): AlertFiredWebhookEnvelope | SubjectFiredWebhookEnvelope {
+  if (data.subject) {
+    return {
+      created_at: createdAt,
+      data: keyedPayload(data),
+      event: SUBJECT_WEBHOOK.fired,
+      schemaVersion: SUBJECT_WEBHOOK.schemaVersion,
+    };
+  }
   return buildAlertWebhookEnvelope(
     ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.fired,
-    publicPayload(data),
+    keywordPayload(data),
     createdAt,
   );
 }
 
 export function buildAlertDigestWebhookBody(
-  data: Omit<AlertDigestWebhookData, "alerts"> & { alerts: TriggeredAlertDeliveryPayload[] },
+  data: AlertDigestWebhookData<TriggeredAlertDeliveryPayload>,
   createdAt: string,
 ): AlertDigestWebhookEnvelope {
-  return buildAlertWebhookEnvelope(
-    ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.digest,
-    { ...data, alerts: data.alerts.map(publicPayload) },
-    createdAt,
-  );
+  if (data.alerts.every((alert) => !alert.subject)) {
+    return buildAlertWebhookEnvelope(
+      ALERT_WEBHOOK_ENVELOPE_CONTRACT.events.digest,
+      { ...data, alerts: data.alerts.map(keywordPayload) },
+      createdAt,
+    );
+  }
+  if (data.alerts.every((alert) => !!alert.subject)) {
+    return {
+      created_at: createdAt,
+      data: { ...data, alerts: data.alerts.map(keyedPayload) },
+      event: SUBJECT_WEBHOOK.digest,
+      schemaVersion: SUBJECT_WEBHOOK.schemaVersion,
+    };
+  }
+  throw new Error("Webhook digests must group keyword and non-keyword alerts separately.");
 }
 
 export function buildAlertDailyCapReachedWebhookBody(

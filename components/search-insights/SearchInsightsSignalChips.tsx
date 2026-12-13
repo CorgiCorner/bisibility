@@ -48,7 +48,7 @@ function Chip({
   const t = useTranslations("projectSearchInsights.copy");
   return (
     <button
-      className="flex items-center gap-3 rounded-card border border-border bg-bg-elev px-4 py-3 text-left hover:border-border-control"
+      className="flex items-center gap-3 rounded-card border border-border bg-bg-elev px-4 py-3 text-left hover:border-border-control-hover"
       onClick={() => {
         track("search_insights_chip_opened", { which });
         onOpen?.();

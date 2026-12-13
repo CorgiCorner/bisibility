@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Zdroj konverzí"
     },
+    "aiSearch": {
+      "title": "Vyhledávání Google s AI",
+      "clicks": "Kliknutí AI",
+      "impressions": "Zobrazení AI",
+      "ctr": "CTR AI",
+      "share": "Podíl AI na vyhledávání na webu",
+      "points": "{value} pp",
+      "noData": "Žádná data",
+      "new": "Nové",
+      "noProperty": "Připojte Google Search Console",
+      "empty": "V tomto období nejsou žádná kliknutí ani zobrazení v AI Search.",
+      "topPages": "Nejlepší stránky",
+      "previous": "oproti předchozímu stejně dlouhému období",
+      "topRiser": "Nejvíce rostoucí stránka",
+      "compareTitle": "Změny v AI Search",
+      "compareUnavailable": "Údaje AI Search o stránkách jsou pro tato období neúplné.",
+      "subset": "AI Search je součástí vyhledávání na webu. Jeho údaje nepřičítejte k celkovým hodnotám vyhledávání na webu.",
+      "importing": "Údaje AI Search se stále importují.",
+      "openReport": "Otevřít report"
+    },
     "dashboardLayout": {
       "title": "Přizpůsobit přehled",
       "presentationOnly": "Jen osobní zobrazení. Rozvrhy a placené kontroly se nemění.",
@@ -655,6 +675,10 @@
       "widgetError": "Tuto sekci se nepodařilo načíst. Ostatní sekce zůstávají k dispozici.",
       "span": "Šířka: {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "Vyhledávání s AI (GSC)",
+          "description": "Kliknutí, zobrazení a CTR z AI Overviews a AI Mode podle údajů ve Search Console. Google tyto výsledky nezahrnuje do dotazů ani průměrné pozice."
+        },
         "organic_kpis": {
           "label": "Organické metriky",
           "description": "Načte uložené organické metriky s verzí, pokrytím a srovnatelnou skupinou."

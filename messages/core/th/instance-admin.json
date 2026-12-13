@@ -192,6 +192,39 @@
       "lagP50": "ความหน่วง p50",
       "lagP95": "ความหน่วง p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "ทริกเกอร์แล้ว",
+        "no_match": "ไม่พบรายการที่ตรงกัน",
+        "skipped_invalid_params": "พารามิเตอร์ไม่ถูกต้อง",
+        "skipped_incomplete_data": "ข้อมูลไม่สมบูรณ์",
+        "skipped_cooldown_only": "รายการที่ตรงกันทั้งหมดอยู่ในระยะรอ",
+        "duplicate_prevented": "ป้องกันรายการซ้ำแล้ว",
+        "failed": "ล้มเหลว"
+      },
+      "title": "การประเมินการแจ้งเตือน",
+      "description": "ตรวจสอบผล AI Search ความใหม่ของพร็อพเพอร์ตี้ และขนาดข้อมูลการแจ้งเตือนที่จัดเก็บ",
+      "unavailable": "ไม่สามารถดูข้อมูลวินิจฉัยการประเมินการแจ้งเตือนได้",
+      "capHits": "ถึงขีดจำกัดรายการ",
+      "evidence": "ขนาดข้อมูลการแจ้งเตือน (7 วัน)",
+      "aiMax": "AI Search สูงสุด",
+      "aiP95": "AI Search p95",
+      "keywordMax": "คีย์เวิร์ดสูงสุด",
+      "keywordP95": "คีย์เวิร์ด p95",
+      "largest": "เหตุการณ์ AI Search ที่ใหญ่ที่สุด: {rule} · {size}",
+      "issues": "ข้อผิดพลาด กฎที่ไม่ถูกต้อง และการถึงขีดจำกัดล่าสุด (7 วัน)",
+      "noIssues": "ไม่มีข้อผิดพลาด กฎที่ไม่ถูกต้อง หรือการถึงขีดจำกัด",
+      "rule": "กฎ",
+      "result": "ผลลัพธ์",
+      "freshness": "ความใหม่ของพร็อพเพอร์ตี้ Search Console",
+      "noProperties": "ไม่มีพร็อพเพอร์ตี้ที่ใช้งานอยู่และเปิดใช้กฎ AI Search",
+      "property": "พร็อพเพอร์ตี้",
+      "lastSuccess": "สำเร็จครั้งล่าสุด",
+      "never": "ยังไม่มีการประเมินที่สำเร็จ",
+      "stale": "นานกว่า 3 วัน",
+      "capDetail": "จัดเก็บ {stored, number} จาก {matching, number} รายการ",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "เวลาใน {timeZone}",
       "rankChecks": {

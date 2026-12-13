@@ -547,6 +547,24 @@
       "tooMany": "Možete dodati do 50 naziva.",
       "couldNotSave": "Nije moguće spremiti ove nazive.",
       "couldNotPreview": "Nije moguće pregledati ove nazive."
+    },
+    "searchConsole": {
+      "title": "Google pretraživanje uz AI (Search Console)",
+      "clicks": "AI klikovi",
+      "impressions": "AI prikazi",
+      "share": "Udio AI-ja u web pretraživanju",
+      "shareDescription": "Udio AI klikova u svim klikovima iz web pretraživanja za dane s pohranjenim podacima za oba.",
+      "connect": "Poveži Google Search Console",
+      "connectHint": "AI Search koristi entitet Search Consolea povezan u Izvedbi.",
+      "open": "Otvori AI pretraživanje",
+      "waiting": "Za ovo razdoblje još nema podataka o AI pretraživanju.",
+      "unavailable": "-",
+      "overviewCaption": "Google izvještava o prometu iz AI Overviews i AI Mode. Filtri modela i upita vrijede samo za sintetičko praćenje upita.",
+      "sourcesCaption": "Metrike iz Search Console odnose se na vlastite URL-ove u odabranom razdoblju. Filtri modela i upita utječu samo na citate.",
+      "sourceColumns": {
+        "clicks": "GSC AI klikovi",
+        "impressions": "GSC AI prikazi"
+      }
     }
   }
 }

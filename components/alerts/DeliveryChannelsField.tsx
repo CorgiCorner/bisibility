@@ -16,10 +16,15 @@ import type { UseFormSetValue, UseFormWatch } from "react-hook-form";
 
 type DeliveryChannelsFieldProps = {
   setValue: UseFormSetValue<NewRuleForm>;
+  slackAvailable?: boolean;
   watch: UseFormWatch<NewRuleForm>;
 };
 
-export function DeliveryChannelsField({ setValue, watch }: Readonly<DeliveryChannelsFieldProps>) {
+export function DeliveryChannelsField({
+  setValue,
+  slackAvailable = false,
+  watch,
+}: Readonly<DeliveryChannelsFieldProps>) {
   const t = useTranslations("projectAlerts.drawer");
   const channels = watch("channels") ?? [];
   const deliveryChannels = [
@@ -62,7 +67,7 @@ export function DeliveryChannelsField({ setValue, watch }: Readonly<DeliveryChan
       </label>
       {deliveryChannels.map(({ Icon, label, name }) => {
         const checked = channels.includes(name);
-        const unavailable = name === "slack";
+        const unavailable = name === "slack" && !slackAvailable;
 
         return (
           <label
@@ -71,7 +76,7 @@ export function DeliveryChannelsField({ setValue, watch }: Readonly<DeliveryChan
                 ? "cursor-not-allowed border-border-control bg-transparent text-fg-muted"
                 : checked
                   ? "border-accent bg-accent-soft"
-                  : "cursor-pointer border-border-control bg-bg-elev hover:border-accent"
+                  : "cursor-pointer border-border-control bg-bg-elev hover:border-border-control-hover"
             }`}
             htmlFor={`delivery-channel-${name}`}
             key={name}

@@ -1,5 +1,7 @@
 import { encryptSecret } from "@/lib/providers/crypto";
+import { dateOnlyFromFrozenNow } from "@/tests/clock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as delivery from "./delivery";
 import { flushAlertDigests, type PendingAlertDigestRecord } from "./digest";
 
 const mocks = vi.hoisted(() => ({
@@ -86,6 +88,7 @@ function pendingAlerts(
     ruleId,
     snoozedUntil: null,
     status: "firing",
+    subjectKind: "keyword",
     updatedAt: new Date("2026-07-21T10:00:00.000Z"),
   })) as unknown as PendingAlertDigestRecord[];
 }
@@ -93,6 +96,7 @@ function pendingAlerts(
 describe("alert digest flush", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.prisma.$queryRaw.mockReset().mockResolvedValue([]);
     mocks.prisma.$transaction.mockImplementation((callback) =>
       callback({
         ...mocks.prisma,
@@ -129,6 +133,55 @@ describe("alert digest flush", () => {
     expect(mocks.reserveDeliveryBudgetOnce).toHaveBeenCalledWith(
       expect.objectContaining({ alertId: "alert_2" }),
     );
+  });
+
+  it("sends separate webhook digests even if one batch contains both subject kinds", async () => {
+    const longUrl = "https://example.com/".padEnd(4000, "x");
+    const [keyword, page] = pendingAlerts(2, { channels: ["webhook"], endpoints: 1 });
+    Object.assign(page, {
+      keyword: null,
+      keywordId: null,
+      rankCheckId: null,
+      subjectKind: "search_property",
+      subjectKey: "sc-domain:example.com",
+      subjectScope: "web",
+      occurrenceKey: "2026-07-18",
+      payload: {
+        condition: "ai_search_metric_change",
+        direction: "drop",
+        metric: "clicks",
+        thresholdPct: 25,
+        windowDays: 7,
+        matchingItemCount: 1,
+        storedItemCount: 1,
+        capHit: false,
+        version: 3,
+        current: { start: "2026-07-12", end: "2026-07-18" },
+        previous: { start: "2026-07-05", end: dateOnlyFromFrozenNow({ days: 1 }) },
+      },
+    });
+    mocks.prisma.triggeredAlert.findMany.mockResolvedValue([keyword, page]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce([
+      { alertId: page.id, earlier: 200, later: 0, page: longUrl },
+    ]);
+    const result = await flushAlertDigests(new Date("2026-07-21T11:00:00.000Z"));
+    expect(result).toMatchObject({ alertsQueued: 2, digestsQueued: 2 });
+    const jobs = mocks.enqueueAlertDigestJob.mock.calls.map(([job]) => job);
+    expect(JSON.stringify(jobs[1])).not.toContain(longUrl);
+    expect(jobs[1].alerts[0].evidence.pages[0].page).toBe(`${longUrl.slice(0, 499)}…`);
+    const bodies = jobs.map((job) => job.webhookBody);
+    expect(bodies).toMatchObject([
+      {
+        event: "alert.digest",
+        schemaVersion: 3,
+        data: { alert_count: 1, alerts: [{ keyword: "keyword-1" }] },
+      },
+      {
+        event: "alert.subject.digest",
+        schemaVersion: 1,
+        data: { alert_count: 1, alerts: [{ subject: { kind: "search_property" } }] },
+      },
+    ]);
   });
 
   it("coalesces pending alerts into one email per rule", async () => {
@@ -217,6 +270,100 @@ describe("alert digest flush", () => {
       expect.objectContaining({ data: { deliveryState: "skipped" } }),
     );
     expect(mocks.prisma.deliveryAttempt.create).not.toHaveBeenCalled();
+  });
+
+  it("skips events this release cannot render and still sends the known ones", async () => {
+    const [keywordAlert, unknownKind, unknownEvidence] = pendingAlerts(3);
+    // Rows a newer release could write: a kind without a reader, and known identity
+    // with an evidence version this release does not know.
+    Object.assign(unknownKind as object, {
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: "run_1",
+      rankCheckId: null,
+      subjectKey: "profile",
+      subjectKind: "social_profile",
+      subjectScope: "all",
+    });
+    Object.assign(unknownEvidence as object, {
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: "2026-07-20",
+      payload: { condition: "ai_search_metric_change", version: 99 },
+      rankCheckId: null,
+      subjectKey: "sc-domain:example.com",
+      subjectKind: "search_property",
+      subjectScope: "web",
+    });
+    mocks.prisma.triggeredAlert.findMany.mockResolvedValue([
+      keywordAlert,
+      unknownKind,
+      unknownEvidence,
+    ]);
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      await flushAlertDigests(new Date("2026-07-21T11:00:00.000Z"));
+      expect(logged).toHaveBeenCalledTimes(2);
+    } finally {
+      logged.mockRestore();
+    }
+
+    expect(mocks.prisma.triggeredAlert.updateMany).toHaveBeenCalledWith({
+      data: { deliveryState: "skipped" },
+      where: { deliveryState: "digest_pending", id: { in: ["alert_2", "alert_3"] } },
+    });
+    expect(mocks.enqueueAlertDigestJob).toHaveBeenCalledOnce();
+    const job = mocks.enqueueAlertDigestJob.mock.calls[0]?.[0];
+    expect(job.alertIds).toEqual(["alert_1"]);
+    expect(job.alerts).toEqual([expect.objectContaining({ keyword: "keyword-1" })]);
+    expect(job.email.text).not.toContain("profile");
+  });
+
+  it("renders a property event from its stored condition after the rule changed", async () => {
+    const [propertyAlert] = pendingAlerts(1);
+    Object.assign(propertyAlert as object, {
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: "2026-07-20",
+      payload: {
+        condition: "ai_search_metric_change",
+        direction: "drop",
+        metric: "clicks",
+        thresholdPct: 25,
+        windowDays: 7,
+        current: { end: "2026-07-20", start: "2026-07-14" },
+        previous: { end: "2026-07-13", start: "2026-07-07" },
+        matchingItemCount: 1,
+        storedItemCount: 1,
+        capHit: false,
+        version: 3,
+      },
+      rankCheckId: null,
+      subjectKey: "sc-domain:example.com",
+      subjectKind: "search_property",
+      subjectScope: "web",
+    });
+    mocks.prisma.triggeredAlert.findMany.mockResolvedValue([propertyAlert]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce([
+      { alertId: propertyAlert.id, earlier: 200, later: 0, page: "https://example.com/guide" },
+    ]);
+
+    await flushAlertDigests(new Date("2026-07-21T11:00:00.000Z"));
+
+    const job = mocks.enqueueAlertDigestJob.mock.calls[0]?.[0];
+    expect(job.alerts).toEqual([
+      expect.objectContaining({
+        conditionType: "ai_search_metric_change",
+        matchingItemCount: 1,
+        subject: {
+          key: "sc-domain:example.com",
+          kind: "search_property",
+          occurrence: "2026-07-20",
+          scope: "web",
+        },
+      }),
+    ]);
+    expect(job.email.text).toContain("https://example.com/guide · Clicks: 200 → 0");
   });
 
   it("queues one digest with every webhook endpoint id", async () => {
@@ -343,5 +490,64 @@ describe("alert digest flush", () => {
     });
     expect(mocks.sendEmail).not.toHaveBeenCalled();
     expect(mocks.prisma.deliveryAttempt.create).not.toHaveBeenCalled();
+  });
+
+  it("sends the version 3 cap notice for an app-only AI Search rule", async () => {
+    const now = new Date("2026-07-21T11:00:00.000Z");
+    const [alert] = pendingAlerts(1, { channels: ["webhook"], endpoints: 1 });
+    Object.assign(alert, {
+      keyword: null,
+      keywordId: null,
+      occurrenceKey: "2026-07-20",
+      payload: {
+        condition: "ai_search_metric_change",
+        direction: "drop",
+        metric: "clicks",
+        thresholdPct: 25,
+        windowDays: 7,
+        current: { end: "2026-07-20", start: "2026-07-14" },
+        previous: { end: "2026-07-13", start: "2026-07-07" },
+        matchingItemCount: 1,
+        storedItemCount: 1,
+        capHit: false,
+        version: 3,
+      },
+      rankCheckId: null,
+      subjectKey: "sc-domain:example.com",
+      subjectKind: "search_property",
+      subjectScope: "web",
+    });
+    Object.assign(alert.rule, {
+      conditionType: "ai_search_metric_change",
+      name: "AI Search clicks drop",
+    });
+    alert.rule.project.webhookEndpoints[0].enabled = true;
+    mocks.prisma.triggeredAlert.findMany.mockResolvedValue([alert]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce([
+      { alertId: alert.id, earlier: 200, later: 0, page: "https://example.com/guide" },
+    ]);
+    mocks.reserveDeliveryBudgetOnce.mockResolvedValue({ granted: false, reused: false });
+    mocks.recordSuppressed.mockResolvedValue({ overflowNoticeDue: true });
+    const post = vi
+      .spyOn(delivery, "postSignedBody")
+      .mockResolvedValue({ latencyMs: 0, status: 200 });
+    vi.setSystemTime(now);
+    try {
+      await expect(flushAlertDigests(now)).resolves.toMatchObject({ alertsSuppressed: 1 });
+      expect(post).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: "webhook_1" }), {
+        created_at: now.toISOString(),
+        data: {
+          project_id: publicId("prj"),
+          rule_id: publicId("alr"),
+          rule_name: "AI Search clicks drop",
+          suppressed_count: 1,
+        },
+        event: "alert.daily_cap_reached",
+        schemaVersion: 3,
+      });
+    } finally {
+      vi.useRealTimers();
+      post.mockRestore();
+    }
   });
 });

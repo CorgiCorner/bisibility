@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { readStoredGscProperty } from "@/lib/providers/analytics/gsc-credentials";
 import { QUERY_STATS_LAG_DAYS } from "@/lib/traffic/constants";
 
 const CURRENT_WINDOW_DAYS = 7;
@@ -108,7 +109,19 @@ function metricsFromRows(
   } satisfies CtrDropMetrics;
 }
 
-export async function loadGscCtrMetrics(input: { checkedAt: Date; keywordId: string }) {
+export async function loadGscCtrMetrics(input: {
+  checkedAt: Date;
+  keywordId: string;
+  projectId: string;
+}) {
+  const connection = await prisma.providerConnection.findUnique({
+    select: { credentialsEncrypted: true },
+    where: { projectId_provider: { projectId: input.projectId, provider: "gsc" } },
+  });
+  const property = readStoredGscProperty(connection?.credentialsEncrypted);
+  if (!property || property.kind === "platform") return null;
+
+  // These snapshots have no property provenance. Only a website connection can use them.
   const dates = ctrDropSnapshotDates(input.checkedAt);
   const snapshot = (date: Date, windowDays: number) =>
     prisma.keywordTrafficSnapshot.findFirst({

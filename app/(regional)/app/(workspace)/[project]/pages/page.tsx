@@ -1,6 +1,7 @@
 import { ProjectChallengeCard } from "@/components/challenge-report/ProjectChallengeCard";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { ProjectPagesScreen } from "@/components/pages/ProjectPagesScreen";
+import { SearchInsightsWebsiteDrawerScope } from "@/components/search-insights/drawers/SearchInsightsWebsiteDrawerScope";
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -83,6 +84,42 @@ export default async function ProjectPagesPage({ params, searchParams }: Readonl
   const compareQuery = fillProjectPagesCompareQuery(query, view.compare);
   if (compareQuery) redirect(projectPagesHref(publicId, compareQuery));
 
+  const canOpenSearchConsole = view.sources.some(
+    ({ kind, state }) => kind === "search_console" && state === "connected",
+  );
+  const pages = (
+    <ProjectPagesScreen
+      actions={{
+        exportCsv: exportProjectPagesCsv,
+        addManual: addManualProjectPagesAction,
+        checkVitals: checkSelectedPageVitalsAction,
+        load: loadProjectPagesAction,
+        loadCompare: loadPagesCompareAction.bind(null, publicId),
+        loadComparison: loadExistingVsNewAction.bind(null, publicId),
+        loadTags: loadPageTags.bind(null, { projectId: publicId }),
+        previewRule: previewTagPageRule.bind(null, publicId),
+        refresh: refreshProjectPagesAction,
+        removeFromPages: removeTagFromPages.bind(null, publicId),
+        saveRule: saveTagPageRule.bind(null, publicId),
+        setManual: setManualPageTags.bind(null, publicId),
+        takeSnapshot: takePageSnapshotAction,
+      }}
+      canCreateTags={canCreateTags}
+      canDeleteTags={canDeleteTags}
+      canEditTags={canEditTags}
+      canWrite={canWrite}
+      canExport={canProjectAction(role, "read", "project")}
+      initialCompare={view.compare}
+      initialComparison={view.comparison}
+      initialList={view.list}
+      initialQuery={query}
+      initialSnapshot={view.snapshot}
+      initialTags={view.tags}
+      projectId={publicId}
+      sources={view.sources}
+    />
+  );
+
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
@@ -99,36 +136,13 @@ export default async function ProjectPagesPage({ params, searchParams }: Readonl
             start={startProjectChallengeAction}
           />
         ) : null}
-        <ProjectPagesScreen
-          actions={{
-            exportCsv: exportProjectPagesCsv,
-            addManual: addManualProjectPagesAction,
-            checkVitals: checkSelectedPageVitalsAction,
-            load: loadProjectPagesAction,
-            loadCompare: loadPagesCompareAction.bind(null, publicId),
-            loadComparison: loadExistingVsNewAction.bind(null, publicId),
-            loadTags: loadPageTags.bind(null, { projectId: publicId }),
-            previewRule: previewTagPageRule.bind(null, publicId),
-            refresh: refreshProjectPagesAction,
-            removeFromPages: removeTagFromPages.bind(null, publicId),
-            saveRule: saveTagPageRule.bind(null, publicId),
-            setManual: setManualPageTags.bind(null, publicId),
-            takeSnapshot: takePageSnapshotAction,
-          }}
-          canCreateTags={canCreateTags}
-          canDeleteTags={canDeleteTags}
-          canEditTags={canEditTags}
-          canWrite={canWrite}
-          canExport={canProjectAction(role, "read", "project")}
-          initialCompare={view.compare}
-          initialComparison={view.comparison}
-          initialList={view.list}
-          initialQuery={query}
-          initialSnapshot={view.snapshot}
-          initialTags={view.tags}
-          projectId={publicId}
-          sources={view.sources}
-        />
+        {canOpenSearchConsole ? (
+          <SearchInsightsWebsiteDrawerScope period={query.period} projectId={publicId}>
+            {pages}
+          </SearchInsightsWebsiteDrawerScope>
+        ) : (
+          pages
+        )}
       </PageContent>
     </FeatureMessagesProvider>
   );

@@ -93,7 +93,7 @@ export type ProviderConsumerStatuses = {
 };
 
 export type GooglePropertyOption = {
-  kind: "domain" | "ga4" | "url-prefix";
+  kind: "domain" | "ga4" | "platform" | "url-prefix";
   label: string;
   permissionLevel: string;
   value: string;

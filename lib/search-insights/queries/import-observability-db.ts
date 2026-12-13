@@ -45,7 +45,11 @@ export async function readImportObservability(input: {
     prisma.searchAnalyticsRequestUsage.findFirst({
       orderBy: { attemptedAt: "desc" },
       select: { attemptedAt: true },
-      where: { projectId: input.projectId, property: input.property },
+      where: {
+        projectId: input.projectId,
+        property: input.property,
+        source: SEARCH_INSIGHTS_SOURCE,
+      },
     }),
     boundary && coverageStart
       ? prisma.searchAnalyticsRequestUsage.findMany({

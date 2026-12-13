@@ -99,3 +99,11 @@ describe("pagePathForProject", () => {
     expect(sql.sql).not.toContain("example.com");
   });
 });
+
+it("refuses website paths and host derivation for a creator property", () => {
+  const profile = "sc-creator-profile:example.com/@Creator";
+  expect(pagePathForProject(profile, "/about")).toBeNull();
+  expect(pagePathSqlRules(profile, "/about")).toBeNull();
+  expect(canonicalPagePathSql(Prisma.sql`url`, profile).sql).toBe("NULL::text");
+  expect(() => projectPageUrl(profile, "/about")).toThrow("A project website domain is required.");
+});

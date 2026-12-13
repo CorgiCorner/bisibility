@@ -42,6 +42,8 @@ export const aiVisibilityTableLayouts = {
   sources: {
     action: { lockResize: true, minSize: 240, size: 240 },
     answers: { size: 110 },
+    clicks: { size: 120 },
+    impressions: { size: 164 },
     domain: { flex: 1, minSize: 180, size: 320 },
     links: { size: 140 },
     type: { size: 140 },

@@ -1,4 +1,5 @@
 import "server-only";
+import { prisma } from "@/lib/db/prisma";
 import { reserveEmailDailyBudget } from "@/lib/email/budget";
 import { alertsEmailFrom } from "@/lib/email/from";
 import { describeEmailTransport } from "@/lib/email/idempotency";
@@ -16,7 +17,9 @@ import { sendEmail } from "@/lib/email/send";
 import { EmailSuppressedError } from "@/lib/email/types";
 import { resolveCanonicalOrigin } from "@/lib/seo/origin";
 import { classifyDeliveryFailure, deliveryFailureMessage } from "@/lib/temporal/delivery-failures";
+import { localizedAiSearchDeliveryCopy } from "./ai-search-delivery-copy";
 import { legacyDigestAdmission } from "./digest-legacy-admission";
+import { renderAlertDigest } from "./digest-render";
 import type { AlertDigestJob } from "./digest-types";
 import {
   deliverPreparedEmail,
@@ -33,6 +36,23 @@ import {
   digestRefusal,
   requireAlertEmailSend,
 } from "./send-gate";
+
+async function digestEmailForRecipient(job: AlertDigestJob, userId: string) {
+  const first = job.alerts?.[0];
+  // Jobs queued before alert payloads were stored keep their prerendered email.
+  if (!first) return job.email;
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { uiLocale: true } });
+  const copy = await localizedAiSearchDeliveryCopy(user?.uiLocale ?? undefined);
+  return renderAlertDigest(
+    {
+      ...job,
+      createdAt: new Date(job.createdAt),
+      projectId: first.projectId,
+      ruleId: first.ruleId,
+    },
+    copy,
+  ).email;
+}
 
 function listHeaders(url: string) {
   return {
@@ -79,6 +99,9 @@ export async function deliverAlertDigestEmailActivity(input: {
             ruleId: input.job.ruleId,
             userId: input.recipient.userId,
           });
+    const email = existing
+      ? input.job.email
+      : await digestEmailForRecipient(input.job, gate.userId);
     const provider = resolveEmailProvider();
     return await deliverPreparedEmail({
       checkSuppression: assertMailNotSuppressed,
@@ -92,13 +115,13 @@ export async function deliverAlertDigestEmailActivity(input: {
           { projectId: input.job.projectId, stream: "alert", userId: input.recipient.userId },
           resolveCanonicalOrigin(),
         );
-        const content = notificationUnsubscribeFooter(input.job.email, url);
+        const content = notificationUnsubscribeFooter(email, url);
         return {
           from: alertsEmailFrom(),
           headers: listHeaders(url),
           html: content.html,
           listUnsubscribeUrl: url,
-          subject: input.job.email.subject,
+          subject: email.subject,
           text: content.text,
           to: latest?.email ?? gate.email,
         };

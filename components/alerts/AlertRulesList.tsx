@@ -195,11 +195,11 @@ export function AlertRulesList({
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1.5 font-sans tabular-nums text-[11.5px] text-fg-muted">
                   <span className="text-fg-muted">{presentation.condition}</span>
-                  <span className="inline-flex items-center gap-1">
-                    <FunnelSimple weight="regular" aria-hidden size={12} />
-                    {presentation.scope}
+                  <span className="inline-flex min-w-0 items-center gap-1">
+                    <FunnelSimple className="shrink-0" weight="regular" aria-hidden size={12} />
+                    <span className="wrap-anywhere">{presentation.scope}</span>
                   </span>
-                  <span>{presentation.marketScope}</span>
+                  {presentation.marketScope ? <span>{presentation.marketScope}</span> : null}
                   <span className="inline-flex items-center gap-1">
                     <ClockCountdown weight="regular" aria-hidden size={12} />
                     {presentation.period}

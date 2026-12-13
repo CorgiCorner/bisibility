@@ -3,6 +3,8 @@ import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { enqueueAlertDigestJob } from "@/lib/temporal/alert-delivery-client";
+import type { AiSearchAlertPage } from "./ai-search-evidence";
+import { loadAlertItemPreviews } from "./alert-item-previews";
 import { recordSuppressed, reserveDeliveryBudgetOnce, utcDay } from "./daily-cap";
 import {
   claimPendingDigest,
@@ -21,6 +23,7 @@ export type { PendingAlertDigestRecord } from "./digest-record";
 
 import { renderAlertDigest } from "./digest-render";
 import type { AlertDigestJob } from "./digest-types";
+import { logSkippedAlertEvent } from "./keyed-alert-event";
 import { ALERT_DIGEST_JOB_MAX_ALERTS, PENDING_ALERT_FLUSH_BATCH_LIMIT } from "./limits";
 import { sendAlertOverflowNotice } from "./overflow-notice";
 import { filterAlertEmailRecipients, resolveAlertRuleRecipients } from "./recipients";
@@ -52,28 +55,36 @@ type DigestBuildContext = {
   createdAt: Date;
   deliveryClaimToken: string;
   suppressedByRule: ReadonlyMap<string, number>;
+  previews?: ReadonlyMap<string, readonly AiSearchAlertPage[]>;
 };
 
-// Group construction stays pure so Batch 4 can enqueue these jobs instead of delivering inline.
+// Keep webhook contracts in different jobs so delivery and retries are independently fenced.
+function groupDigestAlerts(alerts: PendingAlertDigestRecord[]) {
+  const groups = new Map<string, PendingAlertDigestRecord[]>();
+  for (const alert of alerts) {
+    const key = `${alert.ruleId}:${alert.subjectKind}`;
+    const group = groups.get(key) ?? [];
+    group.push(alert);
+    groups.set(key, group);
+  }
+  return groups.values();
+}
+
 export function buildAlertDigestGroups(
   pendingAlerts: PendingAlertDigestRecord[],
   context: DigestBuildContext,
 ): AlertDigestJob[] {
-  const groups = new Map<string, PendingAlertDigestRecord[]>();
-  for (const alert of pendingAlerts) {
-    const group = groups.get(alert.ruleId) ?? [];
-    group.push(alert);
-    groups.set(alert.ruleId, group);
-  }
-
-  return [...groups.values()].map((group) => {
+  return [...groupDigestAlerts(pendingAlerts)].map((group) => {
     const first = group[0];
     if (!first) throw new Error("Alert digest group cannot be empty.");
     const recipients = resolveAlertRuleRecipients(first.rule);
-    const alerts = group.map(deliveryPayload);
+    const alerts = group.flatMap(
+      (alert) => deliveryPayload(alert, context.previews?.get(alert.id)) ?? [],
+    );
+    const conditionType = alerts[0]?.subject ? alerts[0].conditionType : first.rule.conditionType;
     const rendered = renderAlertDigest({
       alerts,
-      conditionType: first.rule.conditionType,
+      conditionType,
       createdAt: context.createdAt,
       projectDomain: trackedProjectDomain(first.rule.project.domain) ?? "",
       projectId: requireDigestPublicId(first.rule.project.publicId, "prj"),
@@ -86,7 +97,7 @@ export function buildAlertDigestGroups(
       alertIds: group.map((alert) => alert.id),
       alerts,
       channels: first.rule.channels,
-      conditionType: first.rule.conditionType,
+      conditionType,
       createdAt: context.createdAt.toISOString(),
       deliveryClaimToken: context.deliveryClaimToken,
       email: rendered.email,
@@ -149,6 +160,24 @@ async function suppressGroup(
   }
 }
 
+// An event this release cannot render is skipped, never sent as a keyword event, so it
+// cannot hold the batch or fail a digest that also carries known events.
+async function skipUnrenderableAlerts(
+  pending: PendingAlertDigestRecord[],
+  previews: ReadonlyMap<string, readonly AiSearchAlertPage[]>,
+) {
+  const unknown = pending.filter((alert) => !deliveryPayload(alert, previews.get(alert.id)));
+  if (!unknown.length) return pending;
+  for (const alert of unknown) {
+    logSkippedAlertEvent("digest", alert.id, alert.subjectKind);
+  }
+  await prisma.triggeredAlert.updateMany({
+    data: { deliveryState: "skipped" },
+    where: { deliveryState: "digest_pending", id: { in: unknown.map(({ id }) => id) } },
+  });
+  return pending.filter((alert) => !unknown.includes(alert));
+}
+
 export async function flushAlertDigests(
   now = new Date(),
   dependencies: FlushAlertDigestDependencies = defaultDependencies,
@@ -166,10 +195,8 @@ export async function flushAlertDigests(
     take: PENDING_ALERT_FLUSH_BATCH_LIMIT,
     where: { deliveryState: "digest_pending", ...deliverableAlertWhere(now) },
   });
-  const rawGroups = new Map<string, PendingAlertDigestRecord[]>();
-  for (const alert of pending) {
-    rawGroups.set(alert.ruleId, [...(rawGroups.get(alert.ruleId) ?? []), alert]);
-  }
+  const previews = await loadAlertItemPreviews(pending);
+  const groups = groupDigestAlerts(await skipUnrenderableAlerts(pending, previews));
 
   const result: FlushAlertDigestsResult = {
     alertsQueued: 0,
@@ -178,12 +205,14 @@ export async function flushAlertDigests(
     groupsFailed: 0,
   };
   let groupIndex = 0;
-  for (const group of rawGroups.values()) {
+  for (const group of groups) {
     const first = group[0];
     if (!first) continue;
     groupIndex += 1;
     await checkpoint?.({ groupIndex, ruleId: first.ruleId });
-    const digestGroup = group.slice(0, ALERT_DIGEST_JOB_MAX_ALERTS);
+    // A property can report three search types in one batch, each with page evidence.
+    const maxAlerts = first.subjectKind !== "keyword" ? 3 : ALERT_DIGEST_JOB_MAX_ALERTS;
+    const digestGroup = group.slice(0, maxAlerts);
     const digestIds = digestGroup.map((alert) => alert.id);
     const digestFirst = digestGroup[0];
     if (!digestFirst) continue;
@@ -214,6 +243,7 @@ export async function flushAlertDigests(
       const job = buildAlertDigestGroups(digestGroup, {
         createdAt: now,
         deliveryClaimToken,
+        previews,
         suppressedByRule,
       })[0];
       if (!job) continue;

@@ -4,4 +4,4 @@ export const headerIconButtonClassName =
 
 /** Quiet shell utilities, distinct from workspace primary actions. */
 export const headerUtilityControlClassName =
-  "cursor-pointer border border-border bg-transparent text-fg transition-colors hover:border-border-control hover:bg-bg-band focus-visible:bg-bg-band focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-accent-solid focus-visible:outline-offset-2 aria-expanded:border-border-control aria-expanded:bg-bg-band motion-reduce:transition-none";
+  "cursor-pointer border border-border bg-transparent text-fg transition-colors hover:border-border-control-hover hover:bg-bg-band focus-visible:bg-bg-band focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-accent-solid focus-visible:outline-offset-2 aria-expanded:border-border-control aria-expanded:bg-bg-band motion-reduce:transition-none";

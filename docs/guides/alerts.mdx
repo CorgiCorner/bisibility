@@ -1,10 +1,11 @@
 ---
 title: "Configure alerts"
-description: "Create rank-change rules with in-app, email, and signed webhook delivery."
+description: "Create rank-change and AI Search metric-change rules with in-app, email, and signed webhook delivery."
 ---
 
-Alerts are evaluated after a completed rank check. Creating a rule does not
-immediately query a SERP provider or evaluate historical checks.
+Rank alerts are evaluated after a completed rank check. Creating a rank rule does
+not immediately query a SERP provider or evaluate historical checks. AI Search
+metric-change alerts are evaluated after AI Search sync.
 
 ## Check summaries
 
@@ -45,6 +46,39 @@ treated as unknown, not as recovery. An existing downtrend alert remains open
 until five complete checks show that the condition cleared. It can be manually
 muted while the state is unknown.
 
+## AI Search metric change
+
+In **Alerts** > **New rule**, select **AI Search metric change**. Configure the
+rule, choose your delivery channels, and save it.
+
+| Setting | What it controls |
+| - | - |
+| Property | One active Search Console website property. Switching the connected property does not change the stored rule. Archived properties and creator profiles are ineligible. |
+| Metric | Clicks, impressions, or CTR (clicks divided by impressions for the entire period). Defaults to clicks. |
+| Direction | A drop or a rise. Defaults to a drop. |
+| Threshold | The minimum relative change that triggers an alert, expressed as a whole percent. Defaults to 25%. A drop accepts 1–100%, and a rise accepts 1–1,000%. |
+| Comparison window | Two adjacent periods of 7 or 28 days each. Defaults to 7 days. |
+| Minimum traffic | Earlier-period clicks for a clicks rule, or earlier-period impressions for an impressions or CTR rule. Accepts 0 to 1,000,000 and defaults to 200. |
+
+The rule evaluates each page and search type separately. It chooses the newest
+pair of fully covered, finalized and settled periods within seven days of the
+sync cutoff. Missing or truncated data does not qualify. A page missing from
+the later period contributes zero clicks and impressions if that period is
+fully covered. The earlier metric must be greater than zero, and CTR requires
+impressions in both periods. CTR changes are relative, not percentage points:
+a move from 10% to 13% CTR is a 30% rise.
+
+Once a page has fired for a rule, property and search type, it cannot fire again
+for that combination until one comparison window has elapsed. Other pages can
+still trigger the same rule during that time. The rule does not alert on
+property-wide totals.
+
+The alert feed shows the dates and metric values for affected pages. Delivery
+uses the existing digest schedule and channels, including the
+[AI Search webhook payload](/api/webhooks#ai-search-metric-changes). Manage this
+rule in **Alerts**. Project backup and export packages omit AI Search rules.
+Recreate them on the destination project after a transfer.
+
 ## Delivery channels
 
 - **In-app:** successful external delivery creates an in-app notification and
@@ -56,8 +90,12 @@ muted while the state is unknown.
   Workspace installation and channel management are not yet exposed in the
   dashboard. Create rules with `channels: ["slack"]` through the [alert rules
   API](/api/alert-rules).
+- **Push** delivers to registered devices when mobile push is configured.
 - **Webhook:** sends signed JSON to every enabled project endpoint when the rule
   includes the webhook channel.
+
+For app-only AI Search rules, the Alerts drawer offers Slack delivery only
+when the project already has an enabled Slack connection.
 
 Webhook targets resolving to loopback, link-local, or private networks are
 blocked by default. `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` is limited to trusted

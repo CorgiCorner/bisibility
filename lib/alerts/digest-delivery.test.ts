@@ -1,6 +1,7 @@
 import { EmailBudgetExceededError } from "@/lib/email/send";
 import { ApplicationFailure } from "@temporalio/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { KeywordAlertDeliveryPayload } from "./alert-delivery-payload";
 import { DeliveryHttpError } from "./delivery";
 import {
   deliverAlertDigestEmailActivity,
@@ -26,6 +27,7 @@ const mocks = vi.hoisted(() => ({
     deliveryAttempt: { create: vi.fn() },
     preparedEmailMessage: { create: vi.fn(), findUnique: vi.fn(), updateMany: vi.fn() },
     triggeredAlert: { findMany: vi.fn(), updateMany: vi.fn(), updateManyAndReturn: vi.fn() },
+    user: { findUnique: vi.fn() },
     webhookEndpoint: { findUnique: vi.fn(), updateMany: vi.fn() },
   },
   sendEmail: vi.fn(),
@@ -80,7 +82,7 @@ vi.mock("./push-delivery", () => ({ deliverPushToProject: mocks.deliverPushToPro
 
 const publicId = (prefix: string, first = "a") => `${prefix}_${first}${"0".repeat(23)}`;
 
-function job(): AlertDigestJob {
+function job(): AlertDigestJob & { alerts: KeywordAlertDeliveryPayload[] } {
   const alert = {
     action: "Review it.",
     afterPosition: 14,
@@ -143,6 +145,7 @@ describe("queued alert digest delivery", () => {
     mocks.prisma.$queryRaw.mockResolvedValue([{ id: "webhook_1" }, { id: "webhook_2" }]);
     mocks.postSignedBody.mockResolvedValue(undefined);
     mocks.prisma.deliveryAttempt.create.mockResolvedValue({});
+    mocks.prisma.user.findUnique.mockResolvedValue({ uiLocale: null });
     mocks.prisma.triggeredAlert.findMany.mockResolvedValue([
       { id: "triggered_alert_1", publicId: publicId("al") },
       { id: "triggered_alert_2", publicId: publicId("al", "b") },
@@ -222,6 +225,17 @@ describe("queued alert digest delivery", () => {
       }),
     );
     expect(mocks.prisma.deliveryAttempt.create).not.toHaveBeenCalled();
+  });
+
+  it("renders keyword digest labels in the recipient locale", async () => {
+    mocks.prisma.user.findUnique.mockResolvedValue({ uiLocale: "pl" });
+    const digest = job();
+    await deliverAlertDigestEmailActivity({ job: digest, recipient: digest.recipients[0] });
+    const message = mocks.sendEmail.mock.calls[0][0];
+    expect(message.text).toContain("Reguła: ");
+    expect(message.text).toContain("Projekt: ");
+    expect(message.html).toContain("<strong>Reguła:</strong>");
+    expect(message.text).not.toMatch(/^Rule: /m);
   });
 
   it("pairs raw claimed IDs with public payloads before rendering a partial digest", async () => {

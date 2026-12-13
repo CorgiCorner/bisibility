@@ -7,6 +7,7 @@ export const mcpToolNameByCapability = {
   ...promptTrackerToolNames,
   ...scheduleToolNames,
   ...researchWorkspaceToolNames,
+  getAiSearchPerformance: "get_ai_search_performance",
   getSearchPerformanceTotals: "get_search_performance_totals",
   addCompetitor: "add_competitor",
   addKeywords: "add_keywords",

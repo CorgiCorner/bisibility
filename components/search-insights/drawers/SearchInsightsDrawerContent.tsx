@@ -1,5 +1,6 @@
 "use client";
 
+import { AiSearchDrawerTile } from "@/components/search-insights/ai-search/AiSearchDrawerTile";
 import { Button } from "@/components/ui/Button";
 import type { SearchInsightsDay } from "@/lib/search-insights/queries/detail-model";
 import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
@@ -194,6 +195,9 @@ export function SearchInsightsDrawerContent({
   return (
     <>
       <StatQuad content={content} />
+      {content.kind === "page" && content.detail.aiSearch ? (
+        <AiSearchDrawerTile summary={content.detail.aiSearch} />
+      ) : null}
       <section className="mt-4.5">
         <div className="mb-2 flex items-baseline justify-between gap-2.5">
           <h3

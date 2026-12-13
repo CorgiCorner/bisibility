@@ -72,14 +72,7 @@ export function Openers() {
       <button
         onClick={() =>
           drawers.openPage({
-            clicks: 0,
-            ctr: 0,
-            engagementRate: null,
-            impressions: 0,
-            keyEvents: null,
             path: "/guides/rank-tracking",
-            position: 0,
-            sessions: null,
             url: "https://example.com/guides/rank-tracking",
           })
         }

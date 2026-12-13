@@ -12,6 +12,7 @@ import {
   googleApiFetch,
   isGoogleOAuthConfigured,
   listGa4Properties,
+  listGoogleSites,
   refreshGoogleAccessToken,
 } from "./google-client";
 
@@ -222,6 +223,38 @@ describe("googleApiFetch provider gating", () => {
 describe("listGa4Properties", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it("retains supported platform metadata only on creator sites", async () => {
+    const owner = "siteOwner";
+    const property = "sc-creator-profile:example.com/channel/ChannelId";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          siteEntry: [
+            {
+              siteUrl: property,
+              permissionLevel: owner,
+              platformProperty: { platform: "youtube", handle: "@Creator" },
+            },
+            {
+              siteUrl: "sc-domain:example.com",
+              permissionLevel: owner,
+              platformProperty: { platform: "youtube", handle: "@Ignore" },
+            },
+          ],
+        }),
+      ),
+    );
+    await expect(listGoogleSites("fixture")).resolves.toEqual([
+      {
+        siteUrl: property,
+        permissionLevel: owner,
+        platformProperty: { platform: "youtube", handle: "@Creator" },
+      },
+      { siteUrl: "sc-domain:example.com", permissionLevel: owner },
+    ]);
   });
 
   it("lists every GA4 property from paginated account summaries", async () => {

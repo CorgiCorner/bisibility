@@ -33,6 +33,9 @@ export const projectPageSortKeys = [
   "sessions",
   "conversions",
   "keywords",
+  "aiClicks",
+  "aiImpressions",
+  "aiCtr",
   "aiCitations",
   "firstSeen",
 ] as const;
@@ -68,7 +71,11 @@ export const projectPageCwvFilters = ["pass", "needs_work", "poor", "missing"] a
 
 export type ProjectPageCwvFilter = (typeof projectPageCwvFilters)[number];
 
+export const projectPageAiFilters = ["cited_with_clicks", "high_impressions_low_ctr"] as const;
+export type ProjectPageAiFilter = (typeof projectPageAiFilters)[number];
+
 export type ProjectPagesListInput = {
+  ai?: ProjectPageAiFilter;
   conversionSource?: string | null;
   coverageState?: string;
   cwv?: ProjectPageCwvFilter;
@@ -91,6 +98,7 @@ export type ProjectPageSourceStamp = {
 
 export type ProjectPageRow = {
   aiCitations: number;
+  aiSearch: { clicks: number; impressions: number; ctr: number | null } | null;
   firstSeenAt: Date;
   pageId: string;
   tags: ProjectPageTagChip[];
@@ -209,6 +217,9 @@ export function assertProjectPagesListInput(input: ProjectPagesListInput) {
   }
   if (Number.isNaN(input.period.from.getTime()) || Number.isNaN(input.period.to.getTime())) {
     throw new Error("Period dates are invalid.");
+  }
+  if (input.ai && !projectPageAiFilters.includes(input.ai)) {
+    throw new Error("AI filter is not supported.");
   }
   if (input.source && !projectPageSourceKinds.includes(input.source)) {
     throw new Error("Source is not supported.");

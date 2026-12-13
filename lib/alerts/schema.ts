@@ -1,4 +1,15 @@
 import { z } from "zod";
+import {
+  AI_SEARCH_METRIC_CHANGE,
+  type AiSearchRuleParams,
+  aiSearchRuleFields,
+  aiSearchRuleParamsSchema,
+  aiSearchRulePatchSchema,
+  mergeAiSearchRuleInputs,
+} from "./ai-search-rule-params";
+
+export { AI_SEARCH_METRIC_CHANGE } from "./ai-search-rule-params";
+
 import { alertSeverities } from "./severity";
 
 export const ALERT_RULE_CTR_DROP_PERCENT_MAX = 100;
@@ -36,9 +47,32 @@ export const alertConditionTypes = [
 export const alertChannels = ["email", "slack", "webhook", "push"] as const;
 export const alertTargetTypes = ["all", "keyword", "tag"] as const;
 
-export type AlertConditionTypeInput = (typeof alertConditionTypes)[number];
+// Rules bound to one stored target key, such as a normalized Search Console property.
+export const SEARCH_PROPERTY_TARGET = "search_property";
+
+export type AlertConditionTypeInput =
+  | (typeof alertConditionTypes)[number]
+  | typeof AI_SEARCH_METRIC_CHANGE;
+export const alertConditionFields = {
+  changePct: ["change_pct", "ctr_drop", AI_SEARCH_METRIC_CHANGE],
+  competitorDomain: ["competitor_overtake"],
+  dropPositions: ["position_drop"],
+  serpFeature: ["serp_feature"],
+  thresholdPosition: ["threshold"],
+  topN: ["enters_top_n", "exits_top_n"],
+} satisfies Record<string, readonly AlertConditionTypeInput[]>;
+
+export function alertConditionUsesField(
+  condition: AlertConditionTypeInput,
+  field: keyof typeof alertConditionFields,
+) {
+  return (alertConditionFields[field] as readonly AlertConditionTypeInput[]).includes(condition);
+}
+
 export type AlertChannelInput = (typeof alertChannels)[number];
-export type AlertTargetTypeInput = (typeof alertTargetTypes)[number];
+export type AlertTargetTypeInput =
+  | (typeof alertTargetTypes)[number]
+  | typeof SEARCH_PROPERTY_TARGET;
 
 const nullableRankNumber = z.preprocess(
   emptyToNull,
@@ -87,12 +121,22 @@ export const alertRuleFormBaseSchema = z.object({
   topN: nullableRankNumber,
 });
 
-type AlertRuleRefinementInput = Omit<z.infer<typeof alertRuleFormBaseSchema>, "marketIds"> & {
+export const appAlertRuleFormBaseSchema = alertRuleFormBaseSchema.extend({
+  ...aiSearchRuleFields,
+  conditionType: z.enum([...alertConditionTypes, AI_SEARCH_METRIC_CHANGE]),
+  targetKey: z.string().trim().min(1).optional(),
+  targetType: z.enum([...alertTargetTypes, SEARCH_PROPERTY_TARGET]).default("all"),
+});
+
+type AlertRuleRefinementInput = Omit<z.infer<typeof appAlertRuleFormBaseSchema>, "marketIds"> & {
   marketIds?: string[];
 };
 
 export function refineAlertRuleForm(value: AlertRuleRefinementInput, ctx: z.RefinementCtx) {
-  if (value.targetType !== "all" && value.targetIds.length === 0) {
+  if (
+    (value.targetType === "keyword" || value.targetType === "tag") &&
+    value.targetIds.length === 0
+  ) {
     ctx.addIssue({
       code: "custom",
       message: "Choose at least one target.",
@@ -170,6 +214,38 @@ export function refineAlertRuleForm(value: AlertRuleRefinementInput, ctx: z.Refi
   }
 }
 
+export function refineAppAlertRuleForm(
+  value: AlertRuleRefinementInput,
+  ctx: z.RefinementCtx,
+  mode: "form" | "create" | "patch" = "form",
+) {
+  refineAlertRuleForm(value, ctx);
+  const isAi = value.conditionType === AI_SEARCH_METRIC_CHANGE;
+  if (isAi !== (value.targetType === SEARCH_PROPERTY_TARGET) || isAi !== Boolean(value.targetKey)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["targetKey"],
+      message: "Choose an active website property.",
+    });
+  }
+  if (!isAi) return;
+  if (value.targetIds.length || value.marketIds?.length) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["targetKey"],
+      message: "Choose only one website property.",
+    });
+  }
+  const input = mode === "create" ? mergeAiSearchRuleInputs(value) : value;
+  const schema = mode === "patch" ? aiSearchRulePatchSchema : aiSearchRuleParamsSchema;
+  const params = schema.safeParse(input);
+  if (!params.success) {
+    for (const { path, message } of params.error.issues) {
+      ctx.addIssue({ code: "custom", path, message });
+    }
+  }
+}
+
 export const alertRuleFormSchema = alertRuleFormBaseSchema.superRefine(refineAlertRuleForm);
 export const alertRuleUpdateFormSchema = alertRuleFormBaseSchema
   .extend({
@@ -194,6 +270,36 @@ export const slackConnectionPlaceholderSchema = z.object({
   projectId: idSchema,
 });
 
-export type AlertRuleForm = z.infer<typeof alertRuleFormSchema>;
-export type AlertRuleUpdateForm = z.infer<typeof alertRuleUpdateFormSchema>;
+export type AlertRuleForm = z.infer<typeof appAlertRuleFormBaseSchema>;
+export type AlertRuleUpdateForm = Omit<AlertRuleForm, "marketIds"> & { marketIds?: string[] };
 export type AlertRuleToggleInput = z.infer<typeof alertRuleToggleSchema>;
+
+export function normalizedAlertConditionFields(
+  data: AlertRuleUpdateForm,
+  stored?: Record<keyof AiSearchRuleParams, unknown>,
+) {
+  function field<K extends keyof typeof alertConditionFields>(key: K) {
+    return alertConditionUsesField(data.conditionType, key) ? (data[key] ?? null) : null;
+  }
+
+  const storedParams = stored && {
+    ...stored,
+    changePct: stored.changePct === null ? null : Number(stored.changePct),
+  };
+  return {
+    ...(data.conditionType === AI_SEARCH_METRIC_CHANGE
+      ? aiSearchRuleParamsSchema.parse(mergeAiSearchRuleInputs(data, storedParams))
+      : {
+          changePct: field("changePct"),
+          direction: null,
+          metric: null,
+          minVolume: null,
+          windowDays: null,
+        }),
+    competitorDomain: field("competitorDomain"),
+    dropPositions: field("dropPositions"),
+    serpFeature: field("serpFeature"),
+    thresholdPosition: field("thresholdPosition"),
+    topN: field("topN"),
+  };
+}

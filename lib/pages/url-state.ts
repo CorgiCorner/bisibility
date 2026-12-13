@@ -15,12 +15,14 @@ import {
 } from "./snapshot-view";
 import { defaultProjectPagesTab, type ProjectPagesTabId, resolveProjectPagesTab } from "./tabs";
 import {
+  type ProjectPageAiFilter,
   type ProjectPageCwvFilter,
   type ProjectPageIndexGroup,
   type ProjectPageSortKey,
   type ProjectPageSourceKind,
   type ProjectPageStatusFilter,
   pageStatusFilters,
+  projectPageAiFilters,
   projectPageCoverageState,
   projectPageCwvFilters,
   projectPageIndexGroups,
@@ -34,6 +36,7 @@ const SITEMAP_STATES = ["listed", "not_listed"] as const;
 type SitemapState = (typeof SITEMAP_STATES)[number];
 
 export type ProjectPagesQuery = {
+  ai?: ProjectPageAiFilter;
   annotation?: string;
   changed?: string;
   conv?: ConversionSource;
@@ -94,6 +97,7 @@ export function parseProjectPagesQuery(
   const compareMetric = oneOf(first(params?.cmetric), compareMetrics);
   const status = oneOf(first(params?.status), pageStatusFilters);
   const coverage = projectPageCoverageState(first(params?.coverage));
+  const ai = oneOf(first(params?.ai), projectPageAiFilters);
   const cwv = oneOf(first(params?.cwv), projectPageCwvFilters);
   const annotation = tagId(first(params?.annotation));
   const conv = first(params?.[CONVERSION_SOURCE_PARAM]);
@@ -115,6 +119,7 @@ export function parseProjectPagesQuery(
     ...(changed ? { changed } : {}),
     ...(compareMetric ? { compareMetric } : {}),
     ...(coverage ? { coverage } : {}),
+    ...(ai ? { ai } : {}),
     ...(cwv ? { cwv } : {}),
     ...(metric ? { metric } : {}),
     ...(status ? { status } : {}),
@@ -137,6 +142,7 @@ export function projectPagesSearchParams(query: ProjectPagesQuery) {
   if (query.span !== defaultProjectPagesQuery.span) params.set("span", query.span);
   if (query.index) params.set("index", query.index);
   if (query.coverage) params.set("coverage", query.coverage);
+  if (query.ai) params.set("ai", query.ai);
   if (query.cwv) params.set("cwv", query.cwv);
   if (query.source) params.set("source", query.source);
   if (query.tag) params.set("tag", query.tag);
@@ -181,6 +187,7 @@ export function fillProjectPagesCompareQuery(
 
 export function projectPagesLoadRequest(projectId: string, query: ProjectPagesQuery) {
   return {
+    ai: query.ai,
     conv: query.conv,
     dir: query.dir,
     index: query.index,
@@ -208,6 +215,7 @@ export function projectPagesHref(projectId: string, query: ProjectPagesQuery) {
 export function projectPagesQueryActive(query: ProjectPagesQuery) {
   return Boolean(
     query.search ||
+      query.ai ||
       query.index ||
       query.coverage ||
       query.cwv ||

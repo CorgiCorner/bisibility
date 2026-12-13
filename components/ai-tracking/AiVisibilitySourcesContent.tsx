@@ -1,5 +1,6 @@
 import { AiVisibilitySources } from "@/components/ai-tracking/AiVisibilitySources";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { SearchInsightsWebsiteDrawerScope } from "@/components/search-insights/drawers/SearchInsightsWebsiteDrawerScope";
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -13,8 +14,9 @@ export async function AiVisibilitySourcesContent({
   const runtime = await resolveRegionalDocumentLocale();
   const [model, messages] = await Promise.all([
     getAiVisibilitySources(project, query),
-    loadCoreMessages(runtime.locale, ["shared", "projectAiTracking"]),
+    loadCoreMessages(runtime.locale, ["shared", "projectAiTracking", "projectSearchInsights"]),
   ]);
+  const sources = <AiVisibilitySources model={model} projectId={project} />;
   return (
     <FeatureMessagesProvider
       locale={runtime.locale}
@@ -22,7 +24,13 @@ export async function AiVisibilitySourcesContent({
       timeZone={runtime.timeZone}
     >
       <PageContent variant="section">
-        <AiVisibilitySources model={model} projectId={project} />
+        {model.searchConsoleConnected ? (
+          <SearchInsightsWebsiteDrawerScope projectId={project}>
+            {sources}
+          </SearchInsightsWebsiteDrawerScope>
+        ) : (
+          sources
+        )}
       </PageContent>
     </FeatureMessagesProvider>
   );

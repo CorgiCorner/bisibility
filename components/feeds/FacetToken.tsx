@@ -18,7 +18,7 @@ export function FacetToken({
   return (
     <button
       aria-label={labels.remove(facet.axis, label)}
-      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border-control bg-bg-elev px-2.5 font-sans tabular-nums text-[11px] text-fg transition-colors hover:border-accent hover:text-accent-text focus-visible:border-accent focus-visible:outline-none"
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border-control bg-bg-elev px-2.5 font-sans tabular-nums text-[11px] text-fg transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:outline-none"
       onClick={() => onRemove(facet)}
       type="button"
     >

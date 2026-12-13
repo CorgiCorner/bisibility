@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db/prisma";
 import type { GscSearchAnalyticsSession } from "@/lib/providers/analytics/gsc-search-analytics";
 import {
   SEARCH_ANALYTICS_ROW_LIMIT,
+  type SEARCH_INSIGHTS_AI_SOURCE,
   SEARCH_INSIGHTS_SEARCH_TYPE,
 } from "@/lib/search-insights/constants";
 import { addDays, dateFromKey, pacificToday } from "@/lib/search-insights/dates";
@@ -54,6 +55,7 @@ export async function probeFreshness(input: {
   session: GscSearchAnalyticsSession;
   projectId: string;
   property: string;
+  source?: typeof SEARCH_INSIGHTS_AI_SOURCE;
 }): Promise<FreshnessProbe> {
   const endDate = pacificToday(input.now);
   const session = accountSearchAnalyticsRequests({
@@ -61,6 +63,7 @@ export async function probeFreshness(input: {
     projectId: input.projectId,
     property: input.property,
     session: input.session,
+    source: input.source,
   });
   const envelope = await session.fetchEnvelope({
     dataState: "all",

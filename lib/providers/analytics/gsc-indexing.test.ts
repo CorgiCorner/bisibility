@@ -110,6 +110,19 @@ describe("Page indexing provider responses", () => {
       expect(fetch).not.toHaveBeenCalled();
     },
   );
+  it("rejects inspection and sitemap calls for a creator property before authentication", async () => {
+    const platform = { ...creds, login: "sc-creator-profile:example.com/@Creator" };
+    const refusal = { name: "GscPlatformPropertyError", code: "platform_property" };
+    await expect(gscAnalyticsProvider.createUrlInspectionSession(platform)).rejects.toMatchObject(
+      refusal,
+    );
+    await expect(gscAnalyticsProvider.listSitemaps(platform)).rejects.toMatchObject(refusal);
+    await expect(
+      gscAnalyticsProvider.getSitemapStatus(platform, "https://example.com/sitemap.xml"),
+    ).rejects.toMatchObject(refusal);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("rejects a URL-prefix mismatch with a typed error and zero client calls", async () => {
     await expect(
       gscAnalyticsProvider.getSitemapStatus(

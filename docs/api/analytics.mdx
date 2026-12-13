@@ -46,6 +46,37 @@ incomplete date alone does not prove finality. Stored `fetched_at` is a
 conservative persistence timestamp for the covering aggregate requests.
 A current, connected Search Console property is required for either source.
 
+## Get AI Search performance
+
+```http
+GET /projects/{project_id}/analytics/ai-search?search_type=web&dimension=page&period=28&limit=50
+```
+
+Choose `period` of `7`, `28`, or `90` days, or supply both `start_date` and
+`end_date` as inclusive Pacific calendar dates. The default is 28 days ending
+on the latest finalized AI Search day. Explicit windows can contain up to 366
+days, cannot start before 2026-05-18, and cannot end after the latest finalized
+AI Search day for the property and search type.
+
+`search_type` accepts `web` (default), `webMultimodal`, and `discover`.
+`dimension` accepts `date` (default), `page`, `country`, and `device`. Date
+and page use stored data. Country and device make a cached, quota-accounted
+live read. The optional `property` defaults to the current Search Console
+property. Archived properties support stored dimensions only.
+
+Rows contain a dimension `key`, clicks, impressions, and CTR. `totals`
+uses stored site-wide date aggregates across the requested window regardless of
+row pagination. CTR is null when impressions are zero. Coverage reports the
+history floor, the latest data date for the selected source, and whether the
+window has finalized coverage for both the breakdown and the totals.
+`limit` defaults to 50 and has a maximum of 200. `offset` has a maximum of
+10,000. Follow `result.next_offset` until it is null.
+
+For Web Search, AI Search metrics are a subset of Web Search totals and must
+not be added to them. The same rule applies within other search surfaces.
+Requests for query or position return a validation error. The hosted MCP tool
+`get_ai_search_performance` accepts the same inputs.
+
 ## List live search-performance query statistics
 
 ```http
@@ -74,6 +105,7 @@ project in read-only migration mode cannot start a sync.
 - [`GET /projects/{project_id}/overview`](/api-reference/analytics/get-a-numeric-project-overview) (`getProjectOverview`)
 - [`GET /projects/{project_id}/analytics/query-stats`](/api-reference/analytics/list-search-query-statistics) (`listSearchPerformanceQueryStats`)
 - [`GET /projects/{project_id}/analytics/totals`](/api-reference/analytics/get-search-performance-totals) (`getSearchPerformanceTotals`)
+- [`GET /projects/{project_id}/analytics/ai-search`](/api-reference/analytics/get-ai-search-performance) (`getAiSearchPerformance`)
 - [`POST /projects/{project_id}/analytics/sync`](/api-reference/analytics/sync-analytics-traffic) (`syncProjectTraffic`)
 - [`GET /projects/{project_id}/analytics/traffic-snapshots`](/api-reference/analytics/list-stored-page-traffic-snapshots) (`listTrafficSnapshots`)
 

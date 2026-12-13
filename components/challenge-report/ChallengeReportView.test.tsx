@@ -20,6 +20,25 @@ function renderView(body = sampleChallengeBody()) {
 }
 
 describe("challenge report view", () => {
+  it("renders a saved Google AI Search summary as a subset of Web Search", () => {
+    const body = sampleChallengeBody();
+    renderView({
+      ...body,
+      googleAiSearch: {
+        clicks: 16,
+        impressions: 160,
+        ctr: 0.1,
+        shareOfWebClicks: 0.125,
+        topPages: [{ page: "https://example.com/guide", clicks: 12 }],
+        window: { start: body.period.from, end: body.period.to },
+      },
+    });
+    expect(screen.getByRole("heading", { name: "Google AI Search" })).toBeVisible();
+    expect(screen.getByText(/Never add it to Web Search totals/)).toBeVisible();
+    expect(screen.getByText("12.5%")).toBeVisible();
+    expect(screen.getByText("https://example.com/guide")).toBeVisible();
+  });
+
   it("renders every tile from the body", () => {
     renderView();
     for (const id of [

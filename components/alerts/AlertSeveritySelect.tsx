@@ -1,5 +1,6 @@
 "use client";
 
+import { FormField } from "@/components/ui/FieldLabel";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import { ruleSeverityMeta } from "@/lib/alerts/new-rule-data";
 import { type AlertSeverity, alertSeverities } from "@/lib/alerts/severity";
@@ -32,11 +33,9 @@ export function AlertSeveritySelect({
   }));
 
   return (
-    <div className="flex flex-col gap-[7px]">
-      <span className="font-sans tabular-nums text-[10px] uppercase tracking-[0.5px] text-fg-muted">
-        {t("severity")}
-      </span>
+    <FormField htmlFor="alert-rule-severity" label={t("severity")}>
       <MenuSelect
+        id="alert-rule-severity"
         size="input"
         ariaLabel={t("severity")}
         leadingIcon={
@@ -47,9 +46,9 @@ export function AlertSeveritySelect({
         }
         onChange={(next) => onChange(next as AlertSeverity)}
         options={options}
-        triggerClassName="mb-3 [&>span:nth-of-type(2)]:flex-1 [&>span:nth-of-type(2)]:text-left"
+        triggerClassName="[&>span:nth-of-type(2)]:flex-1 [&>span:nth-of-type(2)]:text-left"
         value={value}
       />
-    </div>
+    </FormField>
   );
 }

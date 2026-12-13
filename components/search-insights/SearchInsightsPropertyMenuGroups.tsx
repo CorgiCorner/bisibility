@@ -20,6 +20,7 @@ type PropertyMenuGroupsProps = {
   archived: readonly ArchivedSearchInsightsProperty[];
   displayed: Property | null;
   matching: readonly SearchInsightsPropertyOption[];
+  platforms: readonly SearchInsightsPropertyOption[];
   onActiveSelect: (option: Property) => void;
   onArchivedSelect: (option: ArchivedSearchInsightsProperty) => void;
   onPropertySelect: (option: SearchInsightsPropertyOption) => void;
@@ -34,6 +35,7 @@ export function SearchInsightsPropertyMenuGroups({
   onActiveSelect,
   onArchivedSelect,
   onPropertySelect,
+  platforms,
   projectDomain,
 }: Readonly<PropertyMenuGroupsProps>) {
   const dateDisplay = useDateDisplay();
@@ -82,21 +84,26 @@ export function SearchInsightsPropertyMenuGroups({
           )),
         }
       : null,
-    matching.length > 0
-      ? {
-          id: "matching",
-          label: t("matchingProperties"),
-          options: matching.map((option) => (
-            <SearchInsightsMenuOption
-              key={option.value}
-              onSelect={() => onPropertySelect(option)}
-              selected={option.value === displayed?.value}
-            >
-              <PropertyListRow option={option} />
-            </SearchInsightsMenuOption>
-          )),
-        }
-      : null,
+    ...[
+      { id: "matching", label: t("matchingProperties"), entries: matching },
+      { id: "platform", label: t("platformProperties"), entries: platforms },
+    ].map(({ id, label, entries }) =>
+      entries.length === 0
+        ? null
+        : {
+            id,
+            label,
+            options: entries.map((option) => (
+              <SearchInsightsMenuOption
+                key={option.value}
+                onSelect={() => onPropertySelect(option)}
+                selected={option.value === displayed?.value}
+              >
+                <PropertyListRow option={option} />
+              </SearchInsightsMenuOption>
+            )),
+          },
+    ),
   ].filter((group) => group !== null);
 
   return groups.flatMap((group, index) => [

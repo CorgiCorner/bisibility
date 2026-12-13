@@ -629,6 +629,26 @@
       "primaryOption": "{label} · {mark}",
       "switchLabel": "Konverteringskilde"
     },
+    "aiSearch": {
+      "title": "Google AI-søgning",
+      "clicks": "AI-klik",
+      "impressions": "AI-visninger",
+      "ctr": "AI-CTR",
+      "share": "AI's andel af websøgning",
+      "points": "{value} pct. point",
+      "noData": "Ingen data",
+      "new": "Ny",
+      "noProperty": "Tilslut Google Search Console",
+      "empty": "Ingen AI-klik eller visninger i dette tidsrum.",
+      "topPages": "Topsider",
+      "previous": "mod den foregående periode af samme længde",
+      "topRiser": "Siden med størst fremgang",
+      "compareTitle": "Ændringer i AI Search",
+      "compareUnavailable": "Sidedata fra AI Search er ufuldstændige for disse perioder.",
+      "subset": "AI Search er en delmængde af websøgning. Læg aldrig AI-tallene til de samlede tal for websøgning.",
+      "importing": "Data fra AI Search importeres stadig.",
+      "openReport": "Åbn rapport"
+    },
     "dashboardLayout": {
       "title": "Tilpas dashboard",
       "presentationOnly": "Kun personlig visning. Tidsplaner og betalte tjek ændres ikke.",
@@ -655,6 +675,10 @@
       "widgetError": "Denne sektion kunne ikke læses. Andre sektioner er stadig tilgængelige.",
       "span": "Bredde for {title}",
       "widgets": {
+        "ai_search_gsc": {
+          "label": "AI-søgning (GSC)",
+          "description": "Klik, visninger og CTR fra AI Overviews og AI Mode, som rapporteres af Search Console. Google rapporterer ikke forespørgsler eller gennemsnitlig position for disse resultater."
+        },
         "organic_kpis": {
           "label": "Organiske nøgletal",
           "description": "Læs gemte organiske nøgletal med deres version, dækning og sammenlignelige kohorte."

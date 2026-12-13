@@ -1,5 +1,6 @@
 export const widgetIds = [
   "organic_kpis",
+  "ai_search_gsc",
   "position_trend",
   "position_distribution",
   "recent_targets",
@@ -31,6 +32,7 @@ export type ProjectionId =
   | "budget_status"
   | "coverage_summary"
   | "organic_summary"
+  | "ai_search_gsc"
   | "position_history"
   | "keyword_highlights"
   | "connection_details"

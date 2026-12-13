@@ -169,6 +169,12 @@
         "billing": "「プロバイダー」画面でプロバイダーの支払い状況または利用可能な枠を確認してください。",
         "credentials": "プロジェクトのオーナーに「プロバイダー」画面でプロバイダーの認証情報を更新するよう依頼してください。",
         "restricted": "「プロバイダー」画面でプロバイダーアカウントの権限を確認してください。"
+      },
+      "aiSearch": {
+        "title": "{metric, select, clicks {{direction, select, drop {AI Search · クリック数が減少} rise {AI Search · クリック数が増加} other {AI Search 指標の変化}}} impressions {{direction, select, drop {AI Search · 表示回数が減少} rise {AI Search · 表示回数が増加} other {AI Search 指標の変化}}} ctr {{direction, select, drop {AI Search · CTRが減少} rise {AI Search · CTRが増加} other {AI Search 指標の変化}}} other {AI Search 指標の変化}}",
+        "period": "{previous} と {current} の比較",
+        "counts": "{metric, select, clicks {クリック数: {before} → {after}} impressions {表示回数: {before} → {after}} ctr {CTR: {before} → {after}} other {{before} → {after}}}",
+        "more": "ほか {count, number} ページ"
       }
     },
     "operations": {

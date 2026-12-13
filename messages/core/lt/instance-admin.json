@@ -192,6 +192,39 @@
       "lagP50": "Atsilikimas p50",
       "lagP95": "Atsilikimas p95"
     },
+    "alertEvaluation": {
+      "outcomes": {
+        "fired": "Suaktyvinta",
+        "no_match": "Nėra atitikčių",
+        "skipped_invalid_params": "Netinkami parametrai",
+        "skipped_incomplete_data": "Neišsamūs duomenys",
+        "skipped_cooldown_only": "Visoms atitiktims taikomas laukimo laikotarpis",
+        "duplicate_prevented": "Išvengta dublikato",
+        "failed": "Nepavyko"
+      },
+      "title": "Įspėjimų vertinimai",
+      "description": "Peržiūrėkite AI Search rezultatus, nuosavybių aktualumą ir saugomų įspėjimų duomenų dydį.",
+      "unavailable": "Įspėjimų vertinimo diagnostika nepasiekiama.",
+      "capHits": "Pasiektas elementų limitas",
+      "evidence": "Įspėjimų duomenų dydis (7 dienos)",
+      "aiMax": "AI Search maks.",
+      "aiP95": "AI Search p95",
+      "keywordMax": "Raktiniai žodžiai maks.",
+      "keywordP95": "Raktiniai žodžiai p95",
+      "largest": "Didžiausias AI Search įvykis: {rule} · {size}",
+      "issues": "Paskutinės klaidos, netinkamos taisyklės ir pasiekti limitai (7 dienos)",
+      "noIssues": "Nėra klaidų, netinkamų taisyklių ar pasiektų limitų.",
+      "rule": "Taisyklė",
+      "result": "Rezultatas",
+      "freshness": "Search Console nuosavybių aktualumas",
+      "noProperties": "Nėra aktyvių nuosavybių su įjungtomis AI Search taisyklėmis.",
+      "property": "Nuosavybė",
+      "lastSuccess": "Paskutinė sėkmė",
+      "never": "Dar nėra sėkmingų vertinimų",
+      "stale": "Seniau nei prieš 3 dienas",
+      "capDetail": "Išsaugota {stored, number} iš {matching, number} elementų",
+      "bytes": "{value, number} B"
+    },
     "dashboard": {
       "timeZone": "Laikas {timeZone} laiko juostoje",
       "rankChecks": {

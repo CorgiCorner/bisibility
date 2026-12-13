@@ -48,7 +48,7 @@ export function AdminRouteChrome({
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             <AdminRouteRefresh loading={loading} />
             <Link
-              className="shrink-0 rounded-control border border-border bg-bg-elev px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-border-control"
+              className="shrink-0 rounded-control border border-border bg-bg-elev px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-border-control-hover"
               href="/app"
             >
               {labels.back}

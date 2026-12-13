@@ -1,7 +1,9 @@
 import { conversionsCte } from "@/lib/conversions/page-sql";
 import type { ConversionSource } from "@/lib/conversions/types";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { aiPageCte, aiPagePredicate, aiPageSortExpressions } from "./list-ai-sql";
 import {
+  gscCte,
   searchFilter,
   sessionsCte,
   sitemapPredicate,
@@ -19,6 +21,7 @@ import {
   snapshotStatusCtes,
 } from "./status-sql";
 import type {
+  ProjectPageAiFilter,
   ProjectPageCwvFilter,
   ProjectPageIndexGroup,
   ProjectPageSortKey,
@@ -27,6 +30,7 @@ import type {
 } from "./types";
 
 export type ProjectPagesQueryInput = {
+  ai?: ProjectPageAiFilter;
   conversionSource?: ConversionSource | null;
   coverageState?: string;
   cwv?: ProjectPageCwvFilter;
@@ -70,6 +74,7 @@ const indexGroupSql = Prisma.sql`CASE
 END`;
 
 const sortExpressions: Record<ProjectPageSortKey, Prisma.Sql> = {
+  ...aiPageSortExpressions,
   aiCitations: Prisma.sql`filtered."aiCitations"`,
   clicks: Prisma.sql`filtered.clicks`,
   firstSeen: Prisma.sql`filtered."firstSeenAt"`,
@@ -92,33 +97,6 @@ function statusPredicate(status: ProjectPageStatusFilter | undefined, kind: Pris
   return Prisma.sql`TRUE`;
 }
 
-function gscCte(input: ProjectPagesQueryInput) {
-  if (!input.gscProperty) {
-    return Prisma.sql`gsc AS (
-      SELECT NULL::text AS path, NULL::int AS clicks, NULL::int AS impressions, NULL::float8 AS position
-      WHERE false
-    )`;
-  }
-  return Prisma.sql`gsc AS (
-    SELECT path,
-      SUM(clicks)::int AS clicks,
-      SUM(impressions)::int AS impressions,
-      SUM(position * impressions) / NULLIF(SUM(impressions), 0) AS position
-    FROM (
-      SELECT ${canonicalPagePathSql(Prisma.sql`daily.page`, input.host)} AS path,
-        daily.clicks, daily.impressions, daily.position
-      FROM "search_analytics_page_daily" daily
-      WHERE daily."projectId" = ${input.projectId}
-        AND daily.property = ${input.gscProperty}
-        AND daily."searchType" = 'web'
-        AND daily.date >= ${input.from}::date
-        AND daily.date <= ${input.to}::date
-    ) raw
-    WHERE path IS NOT NULL
-    GROUP BY path
-  )`;
-}
-
 function fromClause(input: ProjectPagesQueryInput, includeMetrics = true) {
   return Prisma.sql`
     FROM "project_pages" page
@@ -132,6 +110,7 @@ function fromClause(input: ProjectPagesQueryInput, includeMetrics = true) {
       includeMetrics
         ? Prisma.sql`
     LEFT JOIN gsc ON gsc.path = page.path
+    LEFT JOIN gsc_ai ON gsc_ai.path = page.path
     LEFT JOIN sessions ON sessions.path = page.path
     LEFT JOIN conversions ON conversions.path = page.path
     LEFT JOIN keywords ON keywords.path = page.path
@@ -168,6 +147,7 @@ function withClause(input: ProjectPagesQueryInput) {
       ORDER BY path, "checkedAt" DESC NULLS LAST, id ASC
     ),
     ${gscCte(input)},
+    ${aiPageCte(input)},
     ${sessionsCte(input)},
     ${conversionsCte({
       from: input.from,
@@ -239,6 +219,7 @@ export function projectPagesListQuery(input: ProjectPagesQueryInput) {
           WHERE ${sitemapPredicate(input.sitemapState)}
             AND ${statusPredicate(input.status, pageStatusKindSql())}
             AND ${vitalsPredicate(input.cwv, Prisma.sql`vitals.status`)}
+            AND ${aiPagePredicate(input.ai)}
         )::int AS total
       ${fromClause(input)}
     `,
@@ -254,6 +235,7 @@ export function projectPagesListQuery(input: ProjectPagesQueryInput) {
           presence."checkedAt" AS "checkedAt",
           presence.verdict,
           gsc.clicks, gsc.impressions, gsc.position,
+          gsc_ai.clicks AS "aiClicks", gsc_ai.impressions AS "aiImpressions", gsc_ai.ctr AS "aiCtr",
           sessions.value AS "sessionValue",
           conversions.value AS "conversionValue",
           COALESCE(keywords.keywords, 0)::int AS keywords,
@@ -274,6 +256,7 @@ export function projectPagesListQuery(input: ProjectPagesQueryInput) {
             WHERE source."pageId" = page.id
           ) AS sources
         ${fromClause(input)}
+          AND ${aiPagePredicate(input.ai)}
       )
       SELECT * FROM filtered
       WHERE ${sitemapPredicate(input.sitemapState, Prisma.sql`filtered.listed`)}

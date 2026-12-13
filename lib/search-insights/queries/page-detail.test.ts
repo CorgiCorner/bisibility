@@ -1,10 +1,22 @@
 import { DRAWER_LIST_ROWS } from "@/lib/search-insights/constants";
+import { addDays, dateFromKey } from "@/lib/search-insights/dates";
 import { dimensionKeyHash } from "@/lib/search-insights/keys";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ prisma: { $queryRaw: vi.fn() }, scope: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  coverage: vi.fn(),
+  coveredDates: vi.fn(),
+  aiDays: vi.fn(),
+  prisma: { $queryRaw: vi.fn() },
+  scope: vi.fn(),
+}));
 
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
+vi.mock("./ai-search", () => ({
+  readAiSearchCoverage: mocks.coverage,
+  readAiSearchCoveredDates: mocks.coveredDates,
+  readAiSearchPageDays: mocks.aiDays,
+}));
 vi.mock("./context", () => ({ loadSearchInsightsScope: mocks.scope }));
 
 const { getPageDetail, loadPageDetail } = await import("./page-detail");
@@ -25,9 +37,14 @@ const queries = [
   { clicks: 3n, position: 7.8, query: "another stored query", total: 12n },
 ];
 
+beforeEach(() => {
+  vi.resetAllMocks();
+  mocks.aiDays.mockResolvedValue([]);
+  mocks.coveredDates.mockResolvedValue({ pages: new Set(["2026-07-08"]) });
+});
+
 describe("getPageDetail", () => {
   beforeEach(() => {
-    mocks.prisma.$queryRaw.mockReset();
     mocks.prisma.$queryRaw.mockResolvedValueOnce(days).mockResolvedValueOnce(queries);
   });
 
@@ -149,7 +166,6 @@ describe("getPageDetail", () => {
 
 describe("loadPageDetail", () => {
   it("re-resolves the requested archived property through the authorized scope", async () => {
-    vi.clearAllMocks();
     mocks.scope.mockResolvedValue({ projectId: "project_1", property: null, window: null });
 
     await loadPageDetail("prj_1", {
@@ -165,7 +181,6 @@ describe("loadPageDetail", () => {
   });
 
   it("still names the page when the property has no finalized window", async () => {
-    vi.clearAllMocks();
     mocks.scope.mockResolvedValue({ projectId: "project_1", property: null, window: null });
 
     const detail = await loadPageDetail("prj_1", { page: "https://example.com/guide" });
@@ -176,7 +191,6 @@ describe("loadPageDetail", () => {
   });
 
   it("does not join sessions until their import covers the full compared window", async () => {
-    vi.clearAllMocks();
     mocks.prisma.$queryRaw.mockResolvedValueOnce(days).mockResolvedValueOnce(queries);
     mocks.scope.mockResolvedValue({
       organicSessions: {
@@ -208,5 +222,100 @@ describe("loadPageDetail", () => {
 
     expect(detail.sessions).toBeNull();
     expect(mocks.prisma.$queryRaw).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("AI Search drawer reads", () => {
+  const page = "https://example.com/guide";
+  const property = "sc-domain:example.com";
+  const input = { page, period: "7", property, searchType: "discover" } as const;
+
+  it.each([true, false])(
+    "includes all covered Web days and keeps uncovered gaps (%s)",
+    async (fullyCovered) => {
+      const dates = Array.from({ length: 28 }, (_, index) => addDays("2026-07-01", index));
+      const window = { start: "2026-07-01", end: "2026-07-28" };
+      const covered = new Set(fullyCovered ? dates : dates.slice(0, -1));
+      mocks.coveredDates.mockResolvedValue({ pages: covered });
+      mocks.aiDays.mockResolvedValue(
+        [
+          { clicks: 10, impressions: 100, dateKey: "2026-07-28" },
+          { clicks: 10, impressions: 100, dateKey: "2026-07-27" },
+        ].slice(fullyCovered ? 1 : 0),
+      );
+      mocks.prisma.$queryRaw
+        .mockResolvedValueOnce(
+          dates.map((date) => ({ ...days[0], clicks: 100n, date: dateFromKey(date) })),
+        )
+        .mockResolvedValueOnce([]);
+      const detail = await getPageDetail("project_1", property, window, page);
+      expect(detail.aiSearch).toMatchObject({
+        days: 1,
+        shareOfWebClicks: 10 / ((fullyCovered ? 28 : 27) * 100),
+        recentClicks: [...Array(12).fill(0), 10, fullyCovered ? 0 : null],
+      });
+      expect(mocks.coveredDates).toHaveBeenCalledWith(
+        { projectId: "project_1", property, searchType: "web" },
+        window,
+      );
+    },
+  );
+
+  it("does not show an AI tile for a page with no row on a covered day", async () => {
+    mocks.coveredDates.mockResolvedValue({ pages: new Set(["2026-07-07"]) });
+    mocks.aiDays.mockResolvedValue([{ clicks: 4, dateKey: "2026-07-08", impressions: 20 }]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce(days).mockResolvedValueOnce([]);
+    await expect(getPageDetail("project_1", property, window, page)).resolves.toMatchObject({
+      aiSearch: null,
+    });
+  });
+
+  it("uses the chosen surface and its finalized window even while Performance is waiting", async () => {
+    mocks.scope.mockResolvedValue({ projectId: "project_1", property, window: null });
+    mocks.coverage.mockResolvedValue({ aggregateThrough: "2026-07-08" });
+    mocks.aiDays.mockResolvedValue([{ clicks: 4, dateKey: "2026-07-08", impressions: 20 }]);
+    mocks.prisma.$queryRaw.mockResolvedValueOnce(days).mockResolvedValueOnce(queries);
+
+    const detail = await loadPageDetail("prj_1", input);
+
+    expect(mocks.aiDays).toHaveBeenCalledWith({
+      page,
+      projectId: "project_1",
+      property,
+      searchType: "discover",
+      window: { start: "2026-07-02", end: "2026-07-08" },
+    });
+    expect(detail.aiSearch).toMatchObject({
+      clicks: 4,
+      ctr: 0.2,
+      impressions: 20,
+      shareOfWebClicks: null,
+    });
+  });
+
+  it("can show Web page data before the first AI import for the selected property", async () => {
+    mocks.coverage.mockResolvedValue({ aggregateThrough: null });
+    mocks.scope.mockResolvedValue({
+      projectId: "project_1",
+      property,
+      organicSessions: { status: "not_connected" },
+      window: { current: window },
+    });
+    mocks.prisma.$queryRaw.mockResolvedValueOnce(days).mockResolvedValueOnce([]);
+    await expect(loadPageDetail("prj_1", { ...input, searchType: "web" })).resolves.toMatchObject({
+      aiSearch: null,
+      stats: { clicks: 8 },
+    });
+  });
+
+  it("never substitutes the active property when an AI page request has the wrong property", async () => {
+    mocks.scope.mockResolvedValue({
+      projectId: "project_1",
+      property: "sc-domain:example.org",
+      window: null,
+    });
+    await expect(loadPageDetail("prj_1", input)).resolves.toMatchObject({ path: "/guide" });
+    expect(mocks.coverage).not.toHaveBeenCalled();
+    expect(mocks.prisma.$queryRaw).not.toHaveBeenCalled();
   });
 });

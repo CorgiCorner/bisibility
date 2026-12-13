@@ -8,6 +8,7 @@ import { routerMock } from "@/tests/next-navigation";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { makeAlertRule } from "./AlertsPageContent.fixtures";
 import { NewRuleDrawer } from "./NewRuleDrawer";
 
 vi.mock("@/components/ui/Button", () => ({
@@ -108,6 +109,151 @@ function renderDrawer(
 
 describe("NewRuleDrawer", () => {
   beforeEach(() => vi.clearAllMocks());
+
+  it("does not offer AI Search when the rollout gate is closed", () => {
+    renderDrawer({ createAlertRuleAction: vi.fn(), updateAlertRuleAction: vi.fn() }, vi.fn(), {
+      ...targets,
+      aiSearchProperties: ["sc-domain:example.com"],
+      aiSearchRulesEnabled: false,
+    } as AlertTargetOptions);
+    expect(
+      screen.queryByRole("option", { name: "AI Search metric change" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("updates the default name and traffic unit until the user edits the name", async () => {
+    const createAlertRuleAction = vi.fn().mockResolvedValue({ id: "rule_1" });
+    renderDrawer({ createAlertRuleAction, updateAlertRuleAction: vi.fn() }, vi.fn(), {
+      ...targets,
+      aiSearchProperties: ["sc-domain:example.com"],
+      aiSearchRulesEnabled: true,
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Condition" }), {
+      target: { value: "ai_search_metric_change" },
+    });
+    const name = screen.getByRole("textbox", { name: "Rule name" });
+    expect(name).toHaveValue("AI Search clicks dropped");
+    expect(
+      screen.getByRole("spinbutton", { name: "Minimum clicks in the earlier period" }),
+    ).toHaveValue(200);
+    fireEvent.change(screen.getByRole("combobox", { name: "Metric" }), {
+      target: { value: "ctr" },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Direction" }), {
+      target: { value: "rise" },
+    });
+    expect(name).toHaveValue("AI Search CTR rose");
+    expect(screen.getByRole("spinbutton", { name: "Threshold (%)" })).toHaveAttribute(
+      "max",
+      "1000",
+    );
+    fireEvent.change(name, { target: { value: "My CTR rule" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Metric" }), {
+      target: { value: "impressions" },
+    });
+    expect(name).toHaveValue("My CTR rule");
+    fireEvent.change(screen.getByRole("combobox", { name: "Comparison window" }), {
+      target: { value: "28" },
+    });
+    fireEvent.change(
+      screen.getByRole("spinbutton", { name: "Minimum impressions in the earlier period" }),
+      { target: { value: "0" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Create rule" }));
+    await waitFor(() =>
+      expect(createAlertRuleAction).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: "My CTR rule",
+          metric: "impressions",
+          direction: "rise",
+          changePct: 25,
+          windowDays: 28,
+          minVolume: 0,
+        }),
+      ),
+    );
+  });
+
+  it("marks the threshold field when switching a 300% rise to a drop", async () => {
+    renderDrawer({ createAlertRuleAction: vi.fn(), updateAlertRuleAction: vi.fn() }, vi.fn(), {
+      ...targets,
+      aiSearchProperties: ["sc-domain:example.com"],
+      aiSearchRulesEnabled: true,
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Condition" }), {
+      target: { value: "ai_search_metric_change" },
+    });
+    const direction = screen.getByRole("combobox", { name: "Direction" });
+    fireEvent.change(direction, { target: { value: "rise" } });
+    const threshold = screen.getByRole("spinbutton", { name: "Threshold (%)" });
+    fireEvent.change(threshold, { target: { value: "300" } });
+    expect(threshold).not.toHaveAttribute("aria-invalid", "true");
+    fireEvent.change(direction, { target: { value: "drop" } });
+    await waitFor(() => {
+      expect(threshold).toHaveAttribute("aria-invalid", "true");
+      expect(threshold).toHaveAccessibleDescription("Enter a whole percentage from 1 to 100.");
+    });
+    fireEvent.change(direction, { target: { value: "rise" } });
+    await waitFor(() => expect(threshold).not.toHaveAttribute("aria-invalid", "true"));
+  });
+
+  it("shows and submits stored parameters for an existing rule", async () => {
+    const updateAlertRuleAction = vi.fn().mockResolvedValue({ id: "rule_1" });
+    const targetKey = "sc-domain:example.com";
+    const params = {
+      metric: "ctr",
+      direction: "rise",
+      changePct: 325,
+      windowDays: 28,
+      minVolume: 0,
+    } as const;
+    renderDrawer(
+      { createAlertRuleAction: vi.fn(), updateAlertRuleAction },
+      vi.fn(),
+      {
+        ...targets,
+        aiSearchProperties: [targetKey],
+        aiSearchRulesEnabled: true,
+      },
+      makeAlertRule({
+        name: "Saved rule",
+        changePct: params.changePct,
+        aiSearchParams: params,
+        targetKey,
+        conditionType: "ai_search_metric_change",
+        targetType: "search_property",
+      }),
+    );
+    expect(screen.getByRole("combobox", { name: "Metric" })).toHaveValue("ctr");
+    expect(screen.getByRole("combobox", { name: "Direction" })).toHaveValue("rise");
+    expect(screen.getByRole("combobox", { name: "Comparison window" })).toHaveValue("28");
+    expect(screen.getByRole("spinbutton", { name: "Threshold (%)" })).toHaveValue(325);
+    fireEvent.click(screen.getByRole("button", { name: "Save and enable" }));
+    await waitFor(() =>
+      expect(updateAlertRuleAction).toHaveBeenCalledWith(
+        expect.objectContaining({
+          ...params,
+          name: "Saved rule",
+          targetKey,
+        }),
+      ),
+    );
+  });
+
+  it("drops the previous condition's inputs when switching conditions", async () => {
+    const createAlertRuleAction = vi.fn().mockResolvedValue({ id: "rule_1" });
+    renderDrawer({ createAlertRuleAction, updateAlertRuleAction: vi.fn() });
+    const condition = screen.getByRole("combobox", { name: "Condition" });
+    fireEvent.change(condition, { target: { value: "competitor_overtake" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Competitor domain" }), {
+      target: { value: "example.org" },
+    });
+    fireEvent.change(condition, { target: { value: "url_mismatch" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create rule" }));
+    await waitFor(() => expect(createAlertRuleAction).toHaveBeenCalledOnce());
+    expect(createAlertRuleAction.mock.calls[0][0].competitorDomain).toBeNull();
+    expect(createAlertRuleAction.mock.calls[0][0].topN).toBeNull();
+  });
 
   it("uses the shared form geometry for the rule name and selectors", () => {
     renderDrawer({ createAlertRuleAction: vi.fn(), updateAlertRuleAction: vi.fn() });
